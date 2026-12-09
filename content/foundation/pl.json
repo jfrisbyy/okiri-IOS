@@ -11072,6 +11072,1635 @@
           "exEn": "No problem, I will wait."
         }
       ]
+    },
+    {
+      "id": "aspect-pairs",
+      "level": "A2",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Choose aspect according to how you present the action. An imperfective can describe a process or repeated activity. A perfective presents one event as a bounded whole, often with a result. Learn pairs together: pisać/napisać, kupować/kupić, brać/wziąć.",
+        "examples": [
+          {
+            "fr": "Wczoraj pisałem list przez godzinę.",
+            "en": "Yesterday I spent an hour writing a letter.",
+            "note": "Pisałem presents the process."
+          },
+          {
+            "fr": "Wreszcie napisałem cały list.",
+            "en": "At last I wrote the whole letter.",
+            "note": "Napisałem presents the result."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Codziennie kupowałam tu chleb.",
+            "en": "I used to buy bread here every day.",
+            "note": "Kupowałam describes repeated shopping."
+          }
+        ],
+        "commonMistake": "An imperfective past does not state that the work failed to finish. It leaves its endpoint outside the focus."
+      },
+      "items": [
+        {
+          "id": "aspect-pairs.1",
+          "fr": "Wczoraj pisałem list przez godzinę.",
+          "en": "Yesterday I spent an hour writing a letter.",
+          "ex": "Wczoraj pisałem list przez godzinę.",
+          "exEn": "Yesterday I spent an hour writing a letter.",
+          "note": "Pisałem presents the process.",
+          "blank": "pisałem",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "aspect-pairs.2",
+          "fr": "Wreszcie napisałem cały list.",
+          "en": "At last I wrote the whole letter.",
+          "ex": "Wreszcie napisałem cały list.",
+          "exEn": "At last I wrote the whole letter.",
+          "note": "Napisałem presents the result.",
+          "blank": "napisałem",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "aspect-pairs.3",
+          "fr": "Codziennie kupowałam tu chleb.",
+          "en": "I used to buy bread here every day.",
+          "ex": "Codziennie kupowałam tu chleb.",
+          "exEn": "I used to buy bread here every day.",
+          "note": "Kupowałam describes repeated shopping.",
+          "blank": "kupowałam",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "aspect-pairs.4",
+          "fr": "W końcu kupiłam ten rower.",
+          "en": "In the end I bought that bike.",
+          "ex": "W końcu kupiłam ten rower.",
+          "exEn": "In the end I bought that bike.",
+          "note": "Kupiłam presents one purchase.",
+          "blank": "kupiłam",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "aspect-pairs.5",
+          "fr": "Zwykle brałem torbę do pracy.",
+          "en": "I usually took a bag to work.",
+          "ex": "Zwykle brałem torbę do pracy.",
+          "exEn": "I usually took a bag to work.",
+          "note": "Brałem presents a habit.",
+          "blank": "brałem",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "aspect-pairs.6",
+          "fr": "Wczoraj wziąłem jedną torbę.",
+          "en": "Yesterday I took one bag.",
+          "ex": "Wczoraj wziąłem jedną torbę.",
+          "exEn": "Yesterday I took one bag.",
+          "note": "Wziąłem presents a single act.",
+          "blank": "wziąłem",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "aspect-pairs.7",
+          "fr": "Co wieczór czytała dziecku.",
+          "en": "She read to her child every evening.",
+          "ex": "Co wieczór czytała dziecku.",
+          "exEn": "She read to her child every evening.",
+          "note": "Czytała describes repeated activity.",
+          "blank": "czytała",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "aspect-pairs.8",
+          "fr": "Przeczytała książkę od początku do końca.",
+          "en": "She read the book from beginning to end.",
+          "ex": "Przeczytała książkę od początku do końca.",
+          "exEn": "She read the book from beginning to end.",
+          "note": "Przeczytała presents the complete reading.",
+          "blank": "Przeczytała",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "aspect-pairs.9",
+          "fr": "Co rano robiłam kawę.",
+          "en": "I made coffee every morning.",
+          "ex": "Co rano robiłam kawę.",
+          "exEn": "I made coffee every morning.",
+          "note": "Robiłam frames the routine.",
+          "blank": "robiłam",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "aspect-pairs.10",
+          "fr": "Zrobiłam kawę i postawiłam ją na stole.",
+          "en": "I made coffee and put it on the table.",
+          "ex": "Zrobiłam kawę i postawiłam ją na stole.",
+          "exEn": "I made coffee and put it on the table.",
+          "note": "Zrobiłam presents one finished preparation.",
+          "blank": "Zrobiłam",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "aspect-pairs.p1",
+          "ask": "Choose the verb that explicitly presents a finished letter ready to send. Wreszcie ___ cały list. (ja, mężczyzna)",
+          "fr": "Wreszcie ___ cały list. (ja, mężczyzna)",
+          "en": "napisałem",
+          "options": [
+            "pisałem",
+            "piszę",
+            "pisaliśmy"
+          ],
+          "ex": "Wreszcie napisałem cały list.",
+          "exEn": "At last I wrote the whole letter."
+        },
+        {
+          "id": "aspect-pairs.p2",
+          "ask": "Choose the natural verb for a daily repeated purchase, as a habit. Codziennie ___ tu gazetę. (ja, kobieta)",
+          "fr": "Codziennie ___ tu gazetę. (ja, kobieta)",
+          "en": "kupowałam",
+          "options": [
+            "kupiłam",
+            "kupię",
+            "kupił"
+          ],
+          "ex": "Codziennie kupowałam tu gazetę.",
+          "exEn": "I used to buy the paper here every day."
+        },
+        {
+          "id": "aspect-pairs.p3",
+          "ask": "Which pair joins an imperfective and its perfective for taking?",
+          "fr": "brać",
+          "en": "brać / wziąć",
+          "options": [
+            "brać / dawać",
+            "brać / nosić",
+            "brać / nieść"
+          ],
+          "ex": "Chcę wziąć bilet.",
+          "exEn": "I want to take a ticket."
+        }
+      ]
+    },
+    {
+      "id": "future-tense",
+      "level": "A2",
+      "category": "grammar",
+      "teaching": {
+        "rule": "For an imperfective future, combine a form of być with the infinitive or a gendered past stem, as in będę pisać or będę pisała. A perfective verb uses its own conjugated form for the future, such as napiszę.",
+        "examples": [
+          {
+            "fr": "Jutro będę czytać w domu.",
+            "en": "Tomorrow I will be reading at home.",
+            "note": "Będę plus an imperfective infinitive."
+          },
+          {
+            "fr": "Ola będzie czytała po obiedzie.",
+            "en": "Ola will be reading after lunch.",
+            "note": "The feminine stem can replace the infinitive."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Jan będzie czytał wieczorem.",
+            "en": "Jan will be reading in the evening.",
+            "note": "The masculine stem agrees with Jan."
+          }
+        ],
+        "commonMistake": "Do not add będę to the perfective infinitive napisać to make an ordinary future. Use napiszę."
+      },
+      "items": [
+        {
+          "id": "future-tense.1",
+          "fr": "Jutro będę czytać w domu.",
+          "en": "Tomorrow I will be reading at home.",
+          "ex": "Jutro będę czytać w domu.",
+          "exEn": "Tomorrow I will be reading at home.",
+          "note": "Będę plus an imperfective infinitive.",
+          "blank": "będę",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "future-tense.2",
+          "fr": "Ola będzie czytała po obiedzie.",
+          "en": "Ola will be reading after lunch.",
+          "ex": "Ola będzie czytała po obiedzie.",
+          "exEn": "Ola will be reading after lunch.",
+          "note": "The feminine stem can replace the infinitive.",
+          "blank": "czytała",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "future-tense.3",
+          "fr": "Jan będzie czytał wieczorem.",
+          "en": "Jan will be reading in the evening.",
+          "ex": "Jan będzie czytał wieczorem.",
+          "exEn": "Jan will be reading in the evening.",
+          "note": "The masculine stem agrees with Jan.",
+          "blank": "czytał",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "future-tense.4",
+          "fr": "Przeczytam ten list jutro.",
+          "en": "I will read this letter through tomorrow.",
+          "ex": "Przeczytam ten list jutro.",
+          "exEn": "I will read this letter through tomorrow.",
+          "note": "A conjugated perfective gives a future event.",
+          "blank": "Przeczytam",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "future-tense.5",
+          "fr": "Czy będziesz pracować rano?",
+          "en": "Will you be working in the morning?",
+          "ex": "Czy będziesz pracować rano?",
+          "exEn": "Will you be working in the morning?",
+          "note": "Będziesz is second-person singular.",
+          "blank": "będziesz",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "future-tense.6",
+          "fr": "Będziemy czekać przed domem.",
+          "en": "We will wait outside the house.",
+          "ex": "Będziemy czekać przed domem.",
+          "exEn": "We will wait outside the house.",
+          "note": "Będziemy takes the imperfective infinitive.",
+          "blank": "Będziemy",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "future-tense.7",
+          "fr": "Oni będą mieszkać w Polsce.",
+          "en": "They will live in Poland.",
+          "ex": "Oni będą mieszkać w Polsce.",
+          "exEn": "They will live in Poland.",
+          "note": "Będą is the plural auxiliary.",
+          "blank": "będą",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "future-tense.8",
+          "fr": "Napiszę do ciebie w piątek.",
+          "en": "I will write to you on Friday.",
+          "ex": "Napiszę do ciebie w piątek.",
+          "exEn": "I will write to you on Friday.",
+          "note": "Napiszę presents the future letter as one event.",
+          "blank": "Napiszę",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "future-tense.9",
+          "fr": "Zrobisz jutro zakupy?",
+          "en": "Will you do the shopping tomorrow?",
+          "ex": "Zrobisz jutro zakupy?",
+          "exEn": "Will you do the shopping tomorrow?",
+          "note": "Zrobisz is the perfective future.",
+          "blank": "Zrobisz",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "future-tense.10",
+          "fr": "Jutro będę gotować cały dzień.",
+          "en": "Tomorrow I will be cooking all day.",
+          "ex": "Jutro będę gotować cały dzień.",
+          "exEn": "Tomorrow I will be cooking all day.",
+          "note": "Będę gotować highlights the activity.",
+          "blank": "gotować",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "future-tense.p1",
+          "ask": "Which future presents the completed writing of a particular message?",
+          "fr": "one completed message",
+          "en": "Napiszę wiadomość.",
+          "options": [
+            "Piszę wiadomość.",
+            "Pisałem wiadomość.",
+            "Czytam wiadomość."
+          ],
+          "ex": "Napiszę wiadomość.",
+          "exEn": "I will write the message."
+        },
+        {
+          "id": "future-tense.p2",
+          "ask": "Which is a standard alternative to Będę czytać for a woman speaking?",
+          "fr": "Będę czytać.",
+          "en": "Będę czytała.",
+          "options": [
+            "Będę czytałam.",
+            "Będę przeczytać.",
+            "Byłam czytać."
+          ],
+          "ex": "Będę czytała.",
+          "exEn": "I will be reading."
+        },
+        {
+          "id": "future-tense.p3",
+          "ask": "Complete an imperfective future for a group including the speaker. My ___ pracować.",
+          "fr": "My ___ pracować.",
+          "en": "będziemy",
+          "options": [
+            "będę",
+            "będą",
+            "będzie"
+          ],
+          "ex": "My będziemy pracować.",
+          "exEn": "We will be working."
+        }
+      ]
+    },
+    {
+      "id": "genitive-case",
+      "level": "A2",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Learn the genitive after common prepositions such as do, od, bez, dla, z in the sense from, and u for being at someone’s place. It can also identify the owner. Learn masculine endings with each noun, such as domu but brata.",
+        "examples": [
+          {
+            "fr": "Idę do lekarza.",
+            "en": "I am going to the doctor.",
+            "note": "Do takes genitive lekarza."
+          },
+          {
+            "fr": "Wracam od mamy.",
+            "en": "I am coming back from Mum's.",
+            "note": "Od takes mamy."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "To prezent dla brata.",
+            "en": "It is a present for my brother.",
+            "note": "Dla takes brata."
+          }
+        ],
+        "commonMistake": "Z can mean from as well as with. Z domu uses a genitive origin; z bratem uses the instrumental for a companion."
+      },
+      "items": [
+        {
+          "id": "genitive-case.1",
+          "fr": "Idę do lekarza.",
+          "en": "I am going to the doctor.",
+          "ex": "Idę do lekarza.",
+          "exEn": "I am going to the doctor.",
+          "note": "Do takes genitive lekarza.",
+          "blank": "lekarza",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "genitive-case.2",
+          "fr": "Wracam od mamy.",
+          "en": "I am coming back from Mum's.",
+          "ex": "Wracam od mamy.",
+          "exEn": "I am coming back from Mum's.",
+          "note": "Od takes mamy.",
+          "blank": "mamy",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "genitive-case.3",
+          "fr": "To prezent dla brata.",
+          "en": "It is a present for my brother.",
+          "ex": "To prezent dla brata.",
+          "exEn": "It is a present for my brother.",
+          "note": "Dla takes brata.",
+          "blank": "brata",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "genitive-case.4",
+          "fr": "Piję kawę bez mleka.",
+          "en": "I drink coffee without milk.",
+          "ex": "Piję kawę bez mleka.",
+          "exEn": "I drink coffee without milk.",
+          "note": "Bez takes mleka.",
+          "blank": "mleka",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "genitive-case.5",
+          "fr": "Wracam z Krakowa.",
+          "en": "I am coming back from Kraków.",
+          "ex": "Wracam z Krakowa.",
+          "exEn": "I am coming back from Kraków.",
+          "note": "Z here means from.",
+          "blank": "Krakowa",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "genitive-case.6",
+          "fr": "Byłam u siostry.",
+          "en": "I was at my sister's place.",
+          "ex": "Byłam u siostry.",
+          "exEn": "I was at my sister's place.",
+          "note": "U takes siostry.",
+          "blank": "siostry",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "genitive-case.7",
+          "fr": "Dom stoi obok parku.",
+          "en": "The house stands beside the park.",
+          "ex": "Dom stoi obok parku.",
+          "exEn": "The house stands beside the park.",
+          "note": "Obok takes parku.",
+          "blank": "parku",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "genitive-case.8",
+          "fr": "To rower mojego taty.",
+          "en": "That is my dad's bike.",
+          "ex": "To rower mojego taty.",
+          "exEn": "That is my dad's bike.",
+          "note": "Taty marks the owner.",
+          "blank": "taty",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "genitive-case.9",
+          "fr": "Nie wychodzę bez telefonu.",
+          "en": "I do not go out without my phone.",
+          "ex": "Nie wychodzę bez telefonu.",
+          "exEn": "I do not go out without my phone.",
+          "note": "Telefon takes telefonu.",
+          "blank": "telefonu",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "genitive-case.10",
+          "fr": "Idziemy do lasu.",
+          "en": "We are going to the forest.",
+          "ex": "Idziemy do lasu.",
+          "exEn": "We are going to the forest.",
+          "note": "Las takes lasu.",
+          "blank": "lasu",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "genitive-case.p1",
+          "ask": "After bez, choose the form of cukier. Herbata bez ___.",
+          "fr": "Herbata bez ___.",
+          "en": "cukru",
+          "options": [
+            "cukier",
+            "cukrem",
+            "cukrowi"
+          ],
+          "ex": "Herbata bez cukru.",
+          "exEn": "Tea without sugar."
+        },
+        {
+          "id": "genitive-case.p2",
+          "ask": "Which form names the owner of the phone in “Ania’s phone”? telefon ___",
+          "fr": "telefon ___",
+          "en": "Ani",
+          "options": [
+            "Anię",
+            "Anią",
+            "Ania"
+          ],
+          "ex": "To telefon Ani.",
+          "exEn": "This is Ania’s phone."
+        },
+        {
+          "id": "genitive-case.p3",
+          "ask": "Say you are at your brother’s place. Jestem u ___.",
+          "fr": "Jestem u ___.",
+          "en": "brata",
+          "options": [
+            "bratem",
+            "bratu",
+            "brat"
+          ],
+          "ex": "Jestem u brata.",
+          "exEn": "I am at my brother's place."
+        }
+      ]
+    },
+    {
+      "id": "dative-case",
+      "level": "A2",
+      "category": "grammar",
+      "teaching": {
+        "rule": "The dative often marks a recipient or the person helped or thanked. Learn the form along with the verb, as in pomagam mamie and daję bratu klucz. Dzięki and wbrew also take the dative.",
+        "examples": [
+          {
+            "fr": "Pomagam mamie w kuchni.",
+            "en": "I help Mum in the kitchen.",
+            "note": "Pomagać takes a dative person."
+          },
+          {
+            "fr": "Daję bratu nowy klucz.",
+            "en": "I give my brother a new key.",
+            "note": "Bratu marks the recipient."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Dziękuję pani za pomoc.",
+            "en": "I thank you for your help, ma'am.",
+            "note": "Pani is the dative here."
+          }
+        ],
+        "commonMistake": "The thing given and its recipient have different jobs: daję mamie książkę names Mum as recipient and the book as the object."
+      },
+      "items": [
+        {
+          "id": "dative-case.1",
+          "fr": "Pomagam mamie w kuchni.",
+          "en": "I help Mum in the kitchen.",
+          "ex": "Pomagam mamie w kuchni.",
+          "exEn": "I help Mum in the kitchen.",
+          "note": "Pomagać takes a dative person.",
+          "blank": "mamie",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "dative-case.2",
+          "fr": "Daję bratu nowy klucz.",
+          "en": "I give my brother a new key.",
+          "ex": "Daję bratu nowy klucz.",
+          "exEn": "I give my brother a new key.",
+          "note": "Bratu marks the recipient.",
+          "blank": "bratu",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "dative-case.3",
+          "fr": "Dziękuję pani za pomoc.",
+          "en": "I thank you for your help, ma'am.",
+          "ex": "Dziękuję pani za pomoc.",
+          "exEn": "I thank you for your help, ma'am.",
+          "note": "Pani is the dative here.",
+          "blank": "pani",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "dative-case.4",
+          "fr": "Wierzę mojej siostrze.",
+          "en": "I believe my sister.",
+          "ex": "Wierzę mojej siostrze.",
+          "exEn": "I believe my sister.",
+          "note": "Wierzyć takes a dative person.",
+          "blank": "siostrze",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "dative-case.5",
+          "fr": "Dzięki tobie mam pracę.",
+          "en": "Thanks to you I have a job.",
+          "ex": "Dzięki tobie mam pracę.",
+          "exEn": "Thanks to you I have a job.",
+          "note": "Dzięki takes the full dative tobie.",
+          "blank": "tobie",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "dative-case.6",
+          "fr": "Kupiłam dziecku mleko.",
+          "en": "I bought the child some milk.",
+          "ex": "Kupiłam dziecku mleko.",
+          "exEn": "I bought the child some milk.",
+          "note": "Dziecku is the beneficiary.",
+          "blank": "dziecku",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "dative-case.7",
+          "fr": "Podaj tacie wodę.",
+          "en": "Pass Dad the water.",
+          "ex": "Podaj tacie wodę.",
+          "exEn": "Pass Dad the water.",
+          "note": "Tacie names the recipient.",
+          "blank": "tacie",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "dative-case.8",
+          "fr": "Napisałem koledze wiadomość.",
+          "en": "I wrote a message to a male friend.",
+          "ex": "Napisałem koledze wiadomość.",
+          "exEn": "I wrote a message to a male friend.",
+          "note": "Kolega changes to koledze.",
+          "blank": "koledze",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "dative-case.9",
+          "fr": "Wbrew radzie mamy wyszedł.",
+          "en": "He went out against his mum's advice.",
+          "ex": "Wbrew radzie mamy wyszedł.",
+          "exEn": "He went out against his mum's advice.",
+          "note": "Wbrew takes radzie.",
+          "blank": "radzie",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "dative-case.10",
+          "fr": "Opowiem Ani o spotkaniu.",
+          "en": "I will tell Ania about the meeting.",
+          "ex": "Opowiem Ani o spotkaniu.",
+          "exEn": "I will tell Ania about the meeting.",
+          "note": "Ani names the listener.",
+          "blank": "Ani",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "dative-case.p1",
+          "ask": "Complete “I help my brother.” Pomagam ___.",
+          "fr": "Pomagam ___.",
+          "en": "bratu",
+          "options": [
+            "brata",
+            "bratem",
+            "brat"
+          ],
+          "ex": "Pomagam bratu.",
+          "exEn": "I help my brother."
+        },
+        {
+          "id": "dative-case.p2",
+          "ask": "Who receives the key in Daję siostrze klucz?",
+          "fr": "Daję siostrze klucz.",
+          "en": "the sister",
+          "options": [
+            "the speaker",
+            "the key",
+            "the brother"
+          ],
+          "ex": "Daję siostrze klucz.",
+          "exEn": "I give my sister the key."
+        },
+        {
+          "id": "dative-case.p3",
+          "ask": "Which form follows dzięki when you mean “thanks to YOU”? dzięki ___",
+          "fr": "dzięki ___",
+          "en": "tobie",
+          "options": [
+            "ciebie",
+            "tobą",
+            "ty"
+          ],
+          "ex": "Dzięki tobie rozumiem.",
+          "exEn": "Thanks to you I understand."
+        }
+      ]
+    },
+    {
+      "id": "locative-case-full",
+      "level": "A2",
+      "category": "grammar",
+      "teaching": {
+        "rule": "The locative follows prepositions such as w, na, o, przy and po in their relevant uses. Compare o szkole, w parku and przy oknie. Endings and sometimes the stem vary, so learn the noun and its locative together.",
+        "examples": [
+          {
+            "fr": "Mówimy o szkole.",
+            "en": "We are talking about school.",
+            "note": "Szkoła becomes szkole."
+          },
+          {
+            "fr": "Stoję przy oknie.",
+            "en": "I am standing by the window.",
+            "note": "Okno becomes oknie."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Spotkamy się po pracy.",
+            "en": "We will meet after work.",
+            "note": "Praca becomes pracy."
+          }
+        ],
+        "commonMistake": "Do not use the dictionary form after o meaning about. Compare sklep and o sklepie."
+      },
+      "items": [
+        {
+          "id": "locative-case-full.1",
+          "fr": "Mówimy o szkole.",
+          "en": "We are talking about school.",
+          "ex": "Mówimy o szkole.",
+          "exEn": "We are talking about school.",
+          "note": "Szkoła becomes szkole.",
+          "blank": "szkole",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "locative-case-full.2",
+          "fr": "Stoję przy oknie.",
+          "en": "I am standing by the window.",
+          "ex": "Stoję przy oknie.",
+          "exEn": "I am standing by the window.",
+          "note": "Okno becomes oknie.",
+          "blank": "oknie",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "locative-case-full.3",
+          "fr": "Spotkamy się po pracy.",
+          "en": "We will meet after work.",
+          "ex": "Spotkamy się po pracy.",
+          "exEn": "We will meet after work.",
+          "note": "Praca becomes pracy.",
+          "blank": "pracy",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "locative-case-full.4",
+          "fr": "Odpoczywam w lesie.",
+          "en": "I am resting in the forest.",
+          "ex": "Odpoczywam w lesie.",
+          "exEn": "I am resting in the forest.",
+          "note": "Las becomes lesie.",
+          "blank": "lesie",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "locative-case-full.5",
+          "fr": "Notes leży na biurku.",
+          "en": "The notebook is on the desk.",
+          "ex": "Notes leży na biurku.",
+          "exEn": "The notebook is on the desk.",
+          "note": "Biurko becomes biurku.",
+          "blank": "biurku",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "locative-case-full.6",
+          "fr": "Siedzimy przy stole.",
+          "en": "We are sitting at the table.",
+          "ex": "Siedzimy przy stole.",
+          "exEn": "We are sitting at the table.",
+          "note": "Stół becomes stole.",
+          "blank": "stole",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "locative-case-full.7",
+          "fr": "Czytałam o morzu.",
+          "en": "I read about the sea.",
+          "ex": "Czytałam o morzu.",
+          "exEn": "I read about the sea.",
+          "note": "Morze becomes morzu.",
+          "blank": "morzu",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "locative-case-full.8",
+          "fr": "W hotelu jest ciepło.",
+          "en": "It is warm in the hotel.",
+          "ex": "W hotelu jest ciepło.",
+          "exEn": "It is warm in the hotel.",
+          "note": "Hotel takes hotelu.",
+          "blank": "hotelu",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "locative-case-full.9",
+          "fr": "Spacerujemy po mieście.",
+          "en": "We are walking around the city.",
+          "ex": "Spacerujemy po mieście.",
+          "exEn": "We are walking around the city.",
+          "note": "Miasto becomes mieście.",
+          "blank": "mieście",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "locative-case-full.10",
+          "fr": "Rozmawiamy o rodzinie.",
+          "en": "We are talking about the family.",
+          "ex": "Rozmawiamy o rodzinie.",
+          "exEn": "We are talking about the family.",
+          "note": "Rodzina becomes rodzinie.",
+          "blank": "rodzinie",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "locative-case-full.p1",
+          "ask": "Choose the locative of okno. przy ___",
+          "fr": "przy ___",
+          "en": "oknie",
+          "options": [
+            "okno",
+            "okna",
+            "oknem"
+          ],
+          "ex": "Krzesło stoi przy oknie.",
+          "exEn": "The chair stands by the window."
+        },
+        {
+          "id": "locative-case-full.p2",
+          "ask": "Name the topic with o and szkoła. Mówię o ___.",
+          "fr": "Mówię o ___.",
+          "en": "szkole",
+          "options": [
+            "szkołą",
+            "szkołę",
+            "szkoła"
+          ],
+          "ex": "Mówię o szkole.",
+          "exEn": "I am talking about school."
+        },
+        {
+          "id": "locative-case-full.p3",
+          "ask": "Use the fixed location of a notebook, on a desk. Notes leży na ___.",
+          "fr": "Notes leży na ___.",
+          "en": "biurku",
+          "options": [
+            "biurko",
+            "biurka",
+            "biurkiem"
+          ],
+          "ex": "Notes leży na biurku.",
+          "exEn": "The notebook is on the desk."
+        }
+      ]
+    },
+    {
+      "id": "consonant-alternations",
+      "level": "A2",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Some forms change inside the noun as well as at the ending. Learn common pairs aloud: siostra and siostrze, ręka and ręce, miasto and mieście, Kraków and Krakowie. The same spelling change will not apply to every noun.",
+        "examples": [
+          {
+            "fr": "Myślę o siostrze.",
+            "en": "I am thinking about my sister.",
+            "note": "Siostra shows r to rz before the ending."
+          },
+          {
+            "fr": "Mam zegarek na ręce.",
+            "en": "I have a watch on my wrist.",
+            "note": "Ręka changes k to c."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Mieszkają w mieście.",
+            "en": "They live in the city.",
+            "note": "Miasto changes several sounds in mieście."
+          }
+        ],
+        "commonMistake": "Do not build w mieście by simply placing -e after miast-. Learn the whole locative."
+      },
+      "items": [
+        {
+          "id": "consonant-alternations.1",
+          "fr": "Myślę o siostrze.",
+          "en": "I am thinking about my sister.",
+          "ex": "Myślę o siostrze.",
+          "exEn": "I am thinking about my sister.",
+          "note": "Siostra shows r to rz before the ending.",
+          "blank": "siostrze",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "consonant-alternations.2",
+          "fr": "Mam zegarek na ręce.",
+          "en": "I have a watch on my wrist.",
+          "ex": "Mam zegarek na ręce.",
+          "exEn": "I have a watch on my wrist.",
+          "note": "Ręka changes k to c.",
+          "blank": "ręce",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "consonant-alternations.3",
+          "fr": "Mieszkają w mieście.",
+          "en": "They live in the city.",
+          "ex": "Mieszkają w mieście.",
+          "exEn": "They live in the city.",
+          "note": "Miasto changes several sounds in mieście.",
+          "blank": "mieście",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "consonant-alternations.4",
+          "fr": "Jesteśmy w Krakowie.",
+          "en": "We are in Kraków.",
+          "ex": "Jesteśmy w Krakowie.",
+          "exEn": "We are in Kraków.",
+          "note": "Kraków changes ó to o.",
+          "blank": "Krakowie",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "consonant-alternations.5",
+          "fr": "W lesie rosną drzewa.",
+          "en": "Trees grow in the forest.",
+          "ex": "W lesie rosną drzewa.",
+          "exEn": "Trees grow in the forest.",
+          "note": "Las changes a to e.",
+          "blank": "lesie",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "consonant-alternations.6",
+          "fr": "Przy nodze stoi pies.",
+          "en": "A dog stands by the leg.",
+          "ex": "Przy nodze stoi pies.",
+          "exEn": "A dog stands by the leg.",
+          "note": "Noga changes g to dz.",
+          "blank": "nodze",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "consonant-alternations.7",
+          "fr": "Po drodze kupię chleb.",
+          "en": "I will buy bread on the way.",
+          "ex": "Po drodze kupię chleb.",
+          "exEn": "I will buy bread on the way.",
+          "note": "Droga becomes drodze.",
+          "blank": "drodze",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "consonant-alternations.8",
+          "fr": "List leży na stole.",
+          "en": "The letter lies on the table.",
+          "ex": "List leży na stole.",
+          "exEn": "The letter lies on the table.",
+          "note": "Stół becomes stole, changing ó and ł.",
+          "blank": "stole",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "consonant-alternations.9",
+          "fr": "Dziękuję kobiecie za pomoc.",
+          "en": "I thank the woman for her help.",
+          "ex": "Dziękuję kobiecie za pomoc.",
+          "exEn": "I thank the woman for her help.",
+          "note": "Kobieta becomes kobiecie.",
+          "blank": "kobiecie",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "consonant-alternations.10",
+          "fr": "Rozmawiamy o świecie.",
+          "en": "We are talking about the world.",
+          "ex": "Rozmawiamy o świecie.",
+          "exEn": "We are talking about the world.",
+          "note": "Świat becomes świecie in the locative.",
+          "blank": "świecie",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "consonant-alternations.p1",
+          "ask": "Which locative belongs to ręka? na ___",
+          "fr": "na ___",
+          "en": "ręce",
+          "options": [
+            "rękie",
+            "ręka",
+            "ręką"
+          ],
+          "ex": "Na ręce mam zegarek.",
+          "exEn": "I have a watch on my wrist."
+        },
+        {
+          "id": "consonant-alternations.p2",
+          "ask": "Choose the changed form of droga in “on the way.” po ___",
+          "fr": "po ___",
+          "en": "drodze",
+          "options": [
+            "drogie",
+            "drogę",
+            "drogą"
+          ],
+          "ex": "Po drodze wstąpię do sklepu.",
+          "exEn": "I will stop by the shop on the way."
+        },
+        {
+          "id": "consonant-alternations.p3",
+          "ask": "How does the written vowel change in Kraków → w Krakowie?",
+          "fr": "Kraków → Krakowie",
+          "en": "ó becomes o",
+          "options": [
+            "o becomes ó",
+            "a becomes e",
+            "e becomes a"
+          ],
+          "ex": "Mieszka w Krakowie.",
+          "exEn": "She lives in Kraków."
+        }
+      ]
+    },
+    {
+      "id": "instrumental-case-full",
+      "level": "A2",
+      "category": "grammar",
+      "teaching": {
+        "rule": "The instrumental can name a tool, a means of travel, a role after być or a companion after z. For a fixed location after przed, za, nad or pod it also marks the landmark, as in przed domem.",
+        "examples": [
+          {
+            "fr": "Piszę długopisem.",
+            "en": "I am writing with a pen.",
+            "note": "The bare instrumental gives the tool."
+          },
+          {
+            "fr": "Jedziemy pociągiem.",
+            "en": "We are travelling by train.",
+            "note": "The bare instrumental names transport."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Czekam przed domem.",
+            "en": "I am waiting in front of the house.",
+            "note": "Fixed przed takes domem."
+          }
+        ],
+        "commonMistake": "Pisać długopisem says which tool you use. Do not add z just to mean by means of that tool."
+      },
+      "items": [
+        {
+          "id": "instrumental-case-full.1",
+          "fr": "Piszę długopisem.",
+          "en": "I am writing with a pen.",
+          "ex": "Piszę długopisem.",
+          "exEn": "I am writing with a pen.",
+          "note": "The bare instrumental gives the tool.",
+          "blank": "długopisem",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "instrumental-case-full.2",
+          "fr": "Jedziemy pociągiem.",
+          "en": "We are travelling by train.",
+          "ex": "Jedziemy pociągiem.",
+          "exEn": "We are travelling by train.",
+          "note": "The bare instrumental names transport.",
+          "blank": "pociągiem",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "instrumental-case-full.3",
+          "fr": "Czekam przed domem.",
+          "en": "I am waiting in front of the house.",
+          "ex": "Czekam przed domem.",
+          "exEn": "I am waiting in front of the house.",
+          "note": "Fixed przed takes domem.",
+          "blank": "domem",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "instrumental-case-full.4",
+          "fr": "Sklep jest za szkołą.",
+          "en": "The shop is behind the school.",
+          "ex": "Sklep jest za szkołą.",
+          "exEn": "The shop is behind the school.",
+          "note": "Fixed za takes szkołą.",
+          "blank": "szkołą",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "instrumental-case-full.5",
+          "fr": "Most jest nad rzeką.",
+          "en": "The bridge is over the river.",
+          "ex": "Most jest nad rzeką.",
+          "exEn": "The bridge is over the river.",
+          "note": "Nad takes rzeką here.",
+          "blank": "rzeką",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "instrumental-case-full.6",
+          "fr": "Pies śpi pod stołem.",
+          "en": "The dog sleeps under the table.",
+          "ex": "Pies śpi pod stołem.",
+          "exEn": "The dog sleeps under the table.",
+          "note": "Fixed pod takes stołem.",
+          "blank": "stołem",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "instrumental-case-full.7",
+          "fr": "Kroję chleb nożem.",
+          "en": "I am cutting bread with a knife.",
+          "ex": "Kroję chleb nożem.",
+          "exEn": "I am cutting bread with a knife.",
+          "note": "Nóż becomes nożem as a tool.",
+          "blank": "nożem",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "instrumental-case-full.8",
+          "fr": "Płacę kartą.",
+          "en": "I am paying by card.",
+          "ex": "Płacę kartą.",
+          "exEn": "I am paying by card.",
+          "note": "Kartą gives the means of payment.",
+          "blank": "kartą",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "instrumental-case-full.9",
+          "fr": "Ania została lekarką.",
+          "en": "Ania became a doctor.",
+          "ex": "Ania została lekarką.",
+          "exEn": "Ania became a doctor.",
+          "note": "After została the role takes lekarką.",
+          "blank": "lekarką",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "instrumental-case-full.10",
+          "fr": "Wracam z przyjacielem.",
+          "en": "I am returning with a friend.",
+          "ex": "Wracam z przyjacielem.",
+          "exEn": "I am returning with a friend.",
+          "note": "The companion takes przyjacielem.",
+          "blank": "przyjacielem",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "instrumental-case-full.p1",
+          "ask": "Which answers “with what tool” in Piszę …? Piszę ___.",
+          "fr": "Piszę ___.",
+          "en": "długopisem",
+          "options": [
+            "długopis",
+            "długopisu",
+            "długopisowi"
+          ],
+          "ex": "Piszę długopisem.",
+          "exEn": "I write with a pen."
+        },
+        {
+          "id": "instrumental-case-full.p2",
+          "ask": "The dog is already under the chair. Choose the stationary location. Pies jest pod ___.",
+          "fr": "Pies jest pod ___.",
+          "en": "krzesłem",
+          "options": [
+            "krzesło",
+            "krzesła",
+            "krzesłu"
+          ],
+          "ex": "Pies jest pod krzesłem.",
+          "exEn": "The dog is under the chair."
+        },
+        {
+          "id": "instrumental-case-full.p3",
+          "ask": "How do you say “by train” as a means of travel?",
+          "fr": "transport",
+          "en": "pociągiem",
+          "options": [
+            "do pociągu",
+            "z pociągu",
+            "przed pociągiem"
+          ],
+          "ex": "Wrócę pociągiem.",
+          "exEn": "I will return by train."
+        }
+      ]
+    },
+    {
+      "id": "pronoun-case-forms",
+      "level": "A2",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Choose personal pronouns by their job in the phrase. Short forms like mi, ci and go normally stay unstressed. Use a longer form for contrast, as in mnie rather than mi, and after prepositions use forms such as niego, niej or nimi.",
+        "examples": [
+          {
+            "fr": "Daj mi kubek.",
+            "en": "Give me the mug.",
+            "note": "Mi is an unstressed dative."
+          },
+          {
+            "fr": "To mnie dała klucz, nie jemu.",
+            "en": "It was me she gave the key to, not him.",
+            "note": "Mnie carries the contrast."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Pokażę ci drogę.",
+            "en": "I will show you the way.",
+            "note": "Ci is an unstressed dative."
+          }
+        ],
+        "commonMistake": "Do not put the short form go after dla. Say dla niego."
+      },
+      "items": [
+        {
+          "id": "pronoun-case-forms.1",
+          "fr": "Daj mi kubek.",
+          "en": "Give me the mug.",
+          "ex": "Daj mi kubek.",
+          "exEn": "Give me the mug.",
+          "note": "Mi is an unstressed dative.",
+          "blank": "mi",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "pronoun-case-forms.2",
+          "fr": "To mnie dała klucz, nie jemu.",
+          "en": "It was me she gave the key to, not him.",
+          "ex": "To mnie dała klucz, nie jemu.",
+          "exEn": "It was me she gave the key to, not him.",
+          "note": "Mnie carries the contrast.",
+          "blank": "mnie",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "pronoun-case-forms.3",
+          "fr": "Pokażę ci drogę.",
+          "en": "I will show you the way.",
+          "ex": "Pokażę ci drogę.",
+          "exEn": "I will show you the way.",
+          "note": "Ci is an unstressed dative.",
+          "blank": "ci",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "pronoun-case-forms.4",
+          "fr": "To dla ciebie, Olu.",
+          "en": "This is for you, Ola.",
+          "ex": "To dla ciebie, Olu.",
+          "exEn": "This is for you, Ola.",
+          "note": "Ciebie follows dla.",
+          "blank": "ciebie",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "pronoun-case-forms.5",
+          "fr": "Widzę go na ulicy.",
+          "en": "I can see him on the street.",
+          "ex": "Widzę go na ulicy.",
+          "exEn": "I can see him on the street.",
+          "note": "Go is a short object form.",
+          "blank": "go",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "pronoun-case-forms.6",
+          "fr": "Idę do niego.",
+          "en": "I am going to his place.",
+          "ex": "Idę do niego.",
+          "exEn": "I am going to his place.",
+          "note": "Do takes niego.",
+          "blank": "niego",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "pronoun-case-forms.7",
+          "fr": "Wyszedłem z nią.",
+          "en": "I went out with her.",
+          "ex": "Wyszedłem z nią.",
+          "exEn": "I went out with her.",
+          "note": "Z takes nią for the companion.",
+          "blank": "nią",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "pronoun-case-forms.8",
+          "fr": "Rozmawiam z nimi.",
+          "en": "I am talking with them.",
+          "ex": "Rozmawiam z nimi.",
+          "exEn": "I am talking with them.",
+          "note": "Nimi is instrumental plural.",
+          "blank": "nimi",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "pronoun-case-forms.9",
+          "fr": "Ona nas zna.",
+          "en": "She knows us.",
+          "ex": "Ona nas zna.",
+          "exEn": "She knows us.",
+          "note": "Nas here is a direct object.",
+          "blank": "nas",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "pronoun-case-forms.10",
+          "fr": "Myślę o niej.",
+          "en": "I am thinking about her.",
+          "ex": "Myślę o niej.",
+          "exEn": "I am thinking about her.",
+          "note": "Niej follows o.",
+          "blank": "niej",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "pronoun-case-forms.p1",
+          "ask": "After dla, choose the form for him. Mam coś dla ___.",
+          "fr": "Mam coś dla ___.",
+          "en": "niego",
+          "options": [
+            "go",
+            "mu",
+            "on"
+          ],
+          "ex": "Mam coś dla niego.",
+          "exEn": "I have something for him."
+        },
+        {
+          "id": "pronoun-case-forms.p2",
+          "ask": "Select the short unstressed dative form of ty. Dam ___ znać.",
+          "fr": "Dam ___ znać.",
+          "en": "ci",
+          "options": [
+            "ciebie",
+            "tobą",
+            "ty"
+          ],
+          "ex": "Dam ci znać.",
+          "exEn": "I will let you know."
+        },
+        {
+          "id": "pronoun-case-forms.p3",
+          "ask": "They are my companions. Which form follows z? Idę z ___. (oni)",
+          "fr": "Idę z ___. (oni)",
+          "en": "nimi",
+          "options": [
+            "ich",
+            "im",
+            "oni"
+          ],
+          "ex": "Idę z nimi.",
+          "exEn": "I am going with them."
+        }
+      ]
+    },
+    {
+      "id": "virile-plural",
+      "level": "A2",
+      "category": "grammar",
+      "teaching": {
+        "rule": "In plural agreement, a group that includes male persons normally takes masculine-personal forms, such as ci nauczyciele przyszli. Groups of women, things and animals take the other plural pattern, as in te osoby przyszły or te psy przyszły. The noun used also matters.",
+        "examples": [
+          {
+            "fr": "Ci panowie już są.",
+            "en": "These gentlemen are here already.",
+            "note": "Panowie is masculine-personal."
+          },
+          {
+            "fr": "Te panie już weszły.",
+            "en": "These ladies have come in already.",
+            "note": "Panie takes the other plural agreement."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Moi bracia wrócili.",
+            "en": "My brothers have come back.",
+            "note": "Bracia takes -li."
+          }
+        ],
+        "commonMistake": "Do not assign the masculine-personal form to dogs simply because of their sex. Psy takes the other plural pattern."
+      },
+      "items": [
+        {
+          "id": "virile-plural.1",
+          "fr": "Ci panowie już są.",
+          "en": "These gentlemen are here already.",
+          "ex": "Ci panowie już są.",
+          "exEn": "These gentlemen are here already.",
+          "note": "Panowie is masculine-personal.",
+          "blank": "panowie",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "virile-plural.2",
+          "fr": "Te panie już weszły.",
+          "en": "These ladies have come in already.",
+          "ex": "Te panie już weszły.",
+          "exEn": "These ladies have come in already.",
+          "note": "Panie takes the other plural agreement.",
+          "blank": "panie",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "virile-plural.3",
+          "fr": "Moi bracia wrócili.",
+          "en": "My brothers have come back.",
+          "ex": "Moi bracia wrócili.",
+          "exEn": "My brothers have come back.",
+          "note": "Bracia takes -li.",
+          "blank": "wrócili",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "virile-plural.4",
+          "fr": "Moje siostry wróciły.",
+          "en": "My sisters have come back.",
+          "ex": "Moje siostry wróciły.",
+          "exEn": "My sisters have come back.",
+          "note": "Siostry takes -ły.",
+          "blank": "wróciły",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "virile-plural.5",
+          "fr": "Psy spały na podłodze.",
+          "en": "The dogs slept on the floor.",
+          "ex": "Psy spały na podłodze.",
+          "exEn": "The dogs slept on the floor.",
+          "note": "Psy takes non-masculine-personal agreement.",
+          "blank": "spały",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "virile-plural.6",
+          "fr": "Ania i Jan przyszli razem.",
+          "en": "Ania and Jan came together.",
+          "ex": "Ania i Jan przyszli razem.",
+          "exEn": "Ania and Jan came together.",
+          "note": "The mixed group takes -li.",
+          "blank": "przyszli",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "virile-plural.7",
+          "fr": "Ania i Ola poszły do kina.",
+          "en": "Ania and Ola went to the cinema.",
+          "ex": "Ania i Ola poszły do kina.",
+          "exEn": "Ania and Ola went to the cinema.",
+          "note": "Two women take -ły.",
+          "blank": "poszły",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "virile-plural.8",
+          "fr": "Ci lekarze pracują tutaj.",
+          "en": "These male doctors work here.",
+          "ex": "Ci lekarze pracują tutaj.",
+          "exEn": "These male doctors work here.",
+          "note": "Use ci with masculine-personal lekarze.",
+          "blank": "Ci",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "virile-plural.9",
+          "fr": "Te dzieci już śpią.",
+          "en": "These children are already asleep.",
+          "ex": "Te dzieci już śpią.",
+          "exEn": "These children are already asleep.",
+          "note": "Use te with dzieci.",
+          "blank": "Te",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "virile-plural.10",
+          "fr": "Oni to moi koledzy.",
+          "en": "They are my male friends.",
+          "ex": "Oni to moi koledzy.",
+          "exEn": "They are my male friends.",
+          "note": "Oni refers to the masculine-personal group.",
+          "blank": "Oni",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "virile-plural.p1",
+          "ask": "Complete the verb for a group of two women. Ola i Ewa ___ rano.",
+          "fr": "Ola i Ewa ___ rano.",
+          "en": "wyszły",
+          "options": [
+            "wyszli",
+            "wyszedł",
+            "wyszła"
+          ],
+          "ex": "Ola i Ewa wyszły rano.",
+          "exEn": "Ola and Ewa went out in the morning."
+        },
+        {
+          "id": "virile-plural.p2",
+          "ask": "Complete the verb for a mixed group named as Jan and Ewa. Jan i Ewa ___ razem.",
+          "fr": "Jan i Ewa ___ razem.",
+          "en": "wrócili",
+          "options": [
+            "wróciły",
+            "wróciła",
+            "wrócił"
+          ],
+          "ex": "Jan i Ewa wrócili razem.",
+          "exEn": "Jan and Ewa returned together."
+        },
+        {
+          "id": "virile-plural.p3",
+          "ask": "Which demonstrative fits psy? ___ psy",
+          "fr": "___ psy",
+          "en": "te",
+          "options": [
+            "ci",
+            "ta",
+            "ten"
+          ],
+          "ex": "Te psy są duże.",
+          "exEn": "These dogs are big."
+        }
+      ]
     }
   ]
 }

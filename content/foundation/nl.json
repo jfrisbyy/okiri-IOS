@@ -338,7 +338,7 @@
             "de artsen"
           ],
           "mode": "recognition",
-          "ask": "Complete the simple profession label meaning “She is a doctor.”"
+          "ask": "Zij is ___ . — Complete the simple profession label meaning “She is a doctor.”"
         },
         {
           "id": "indefinite-article-een.p2",
@@ -352,7 +352,7 @@
             "een paar"
           ],
           "mode": "recognition",
-          "ask": "Which spelling makes the contrast in number explicit?"
+          "ask": "___ kaart, niet twee — Which spelling makes the contrast in number explicit?"
         },
         {
           "id": "indefinite-article-een.p3",
@@ -1439,7 +1439,7 @@
             "Mijn broer woont hier."
           ],
           "mode": "recognition",
-          "ask": "Which statement starts with Hier and says where my brother lives?"
+          "ask": "hier • wonen • mijn broer — Which statement starts with Hier and says where my brother lives?"
         },
         {
           "id": "verb-second.p2",
@@ -1453,7 +1453,7 @@
             "De winkel sluit om vier uur."
           ],
           "mode": "recognition",
-          "ask": "Start with Om vier uur. Which word order works?"
+          "ask": "om vier uur • de winkel • sluiten — Start with Om vier uur. Which word order works?"
         },
         {
           "id": "verb-second.p3",
@@ -1467,7 +1467,7 @@
             "Sam belt zijn moeder"
           ],
           "mode": "recognition",
-          "ask": "Start a statement with Na het eten. Which words come next?"
+          "ask": "Na het eten • Sam • bellen — Start a statement with Na het eten. Which words come next?"
         }
       ]
     },
@@ -2175,7 +2175,7 @@
             "deze"
           ],
           "mode": "recognition",
-          "ask": "Which definite article goes with the singular diminutive?"
+          "ask": "de tafel → ___ tafeltje — Which definite article goes with the singular diminutive?"
         },
         {
           "id": "diminutive-je.p2",
@@ -4408,7 +4408,7 @@
             "kamer"
           ],
           "mode": "recognition",
-          "ask": "Which word names the type of object?"
+          "ask": "huissleutel — Which word names the type of object?"
         }
       ]
     },
@@ -4564,7 +4564,7 @@
             "letter"
           ],
           "mode": "recognition",
-          "ask": "In this sentence, what does “rekening” mean?"
+          "ask": "Mag ik de rekening? — In this sentence, what does “rekening” mean?"
         },
         {
           "id": "everyday-vocab.p2",
@@ -4578,7 +4578,7 @@
             "ticket"
           ],
           "mode": "recognition",
-          "ask": "In this sentence, what does “bon” mean?"
+          "ask": "Bewaar de bon. — In this sentence, what does “bon” mean?"
         },
         {
           "id": "everyday-vocab.p3",
@@ -4592,7 +4592,7 @@
             "phone"
           ],
           "mode": "recognition",
-          "ask": "In this sentence, what does “sleutel” mean?"
+          "ask": "Die sleutel is van Noor. — In this sentence, what does “sleutel” mean?"
         }
       ]
     },
@@ -4748,7 +4748,7 @@
             "thirty-one"
           ],
           "mode": "recognition",
-          "ask": "In this sentence, what does “eenentwintig” mean?"
+          "ask": "Het kost eenentwintig euro. — In this sentence, what does “eenentwintig” mean?"
         },
         {
           "id": "numbers-time.p2",
@@ -4762,7 +4762,7 @@
             "a quarter past four"
           ],
           "mode": "recognition",
-          "ask": "In this sentence, what does “kwart voor vijf” mean?"
+          "ask": "Kom om kwart voor vijf. — In this sentence, what does “kwart voor vijf” mean?"
         },
         {
           "id": "numbers-time.p3",
@@ -4776,7 +4776,7 @@
             "10:15"
           ],
           "mode": "recognition",
-          "ask": "In this sentence, what does “half tien” mean?"
+          "ask": "De film begint om half tien. — In this sentence, what does “half tien” mean?"
         }
       ]
     },
@@ -4932,7 +4932,7 @@
             "sisters"
           ],
           "mode": "recognition",
-          "ask": "In this sentence, what does “ouders” mean?"
+          "ask": "Mijn ouders komen vandaag. — In this sentence, what does “ouders” mean?"
         },
         {
           "id": "family-vocab.p2",
@@ -4946,7 +4946,7 @@
             "sister"
           ],
           "mode": "recognition",
-          "ask": "In this sentence, what does “dochter” mean?"
+          "ask": "Hun dochter studeert. — In this sentence, what does “dochter” mean?"
         },
         {
           "id": "family-vocab.p3",
@@ -4960,7 +4960,7 @@
             "daughter"
           ],
           "mode": "recognition",
-          "ask": "In this sentence, what does “tante” mean?"
+          "ask": "Ik ga met mijn tante. — In this sentence, what does “tante” mean?"
         }
       ]
     },
@@ -5116,7 +5116,7 @@
             "orange"
           ],
           "mode": "recognition",
-          "ask": "In this sentence, what does “ei” mean?"
+          "ask": "Ik eet een ei. — In this sentence, what does “ei” mean?"
         },
         {
           "id": "food-drink-vocab.p2",
@@ -5130,7 +5130,7 @@
             "bread"
           ],
           "mode": "recognition",
-          "ask": "In this sentence, what does “kaas” mean?"
+          "ask": "Wil je wat kaas? — In this sentence, what does “kaas” mean?"
         },
         {
           "id": "food-drink-vocab.p3",
@@ -5144,7 +5144,7 @@
             "salt"
           ],
           "mode": "recognition",
-          "ask": "In this sentence, what does “boter” mean?"
+          "ask": "Doe wat boter op het brood. — In this sentence, what does “boter” mean?"
         }
       ]
     },
@@ -5300,7 +5300,7 @@
             "hallway"
           ],
           "mode": "recognition",
-          "ask": "In this sentence, what does “badkamer” mean?"
+          "ask": "De badkamer is vrij. — In this sentence, what does “badkamer” mean?"
         },
         {
           "id": "home-vocab.p2",
@@ -5314,7 +5314,7 @@
             "bed"
           ],
           "mode": "recognition",
-          "ask": "In this sentence, what does “bank” mean?"
+          "ask": "Ze zit op de bank. — In this sentence, what does “bank” mean?"
         },
         {
           "id": "home-vocab.p3",
@@ -5328,7 +5328,7 @@
             "bathroom"
           ],
           "mode": "recognition",
-          "ask": "In this sentence, what does “voordeur” mean?"
+          "ask": "Ik zoek de voordeur. — In this sentence, what does “voordeur” mean?"
         }
       ]
     },
@@ -5484,7 +5484,7 @@
             "gray"
           ],
           "mode": "recognition",
-          "ask": "In this sentence, what does “geel” mean?"
+          "ask": "De banaan is geel. — In this sentence, what does “geel” mean?"
         },
         {
           "id": "colors-vocab.p2",
@@ -5498,7 +5498,7 @@
             "white"
           ],
           "mode": "recognition",
-          "ask": "In this sentence, what does “grijs” mean?"
+          "ask": "De muren zijn grijs. — In this sentence, what does “grijs” mean?"
         },
         {
           "id": "colors-vocab.p3",
@@ -5512,7 +5512,7 @@
             "red"
           ],
           "mode": "recognition",
-          "ask": "In this sentence, what does “blauw” mean?"
+          "ask": "Haar muts is blauw. — In this sentence, what does “blauw” mean?"
         }
       ]
     },
@@ -5668,7 +5668,7 @@
             "lips"
           ],
           "mode": "recognition",
-          "ask": "In this sentence, what does “ogen” mean?"
+          "ask": "Ze sluit haar ogen. — In this sentence, what does “ogen” mean?"
         },
         {
           "id": "body-vocab.p2",
@@ -5682,7 +5682,7 @@
             "shoulder"
           ],
           "mode": "recognition",
-          "ask": "In this sentence, what does “knie” mean?"
+          "ask": "Mijn knie is dik. — In this sentence, what does “knie” mean?"
         },
         {
           "id": "body-vocab.p3",
@@ -5696,7 +5696,7 @@
             "arm"
           ],
           "mode": "recognition",
-          "ask": "In this sentence, what does “buik” mean?"
+          "ask": "Ik heb pijn in mijn buik. — In this sentence, what does “buik” mean?"
         }
       ]
     },
@@ -5852,7 +5852,7 @@
             "shirt"
           ],
           "mode": "recognition",
-          "ask": "In this sentence, what does “jurk” mean?"
+          "ask": "Haar jurk is blauw. — In this sentence, what does “jurk” mean?"
         },
         {
           "id": "clothing-vocab.p2",
@@ -5866,7 +5866,7 @@
             "scarves"
           ],
           "mode": "recognition",
-          "ask": "In this sentence, what does “sokken” mean?"
+          "ask": "Ik zoek schone sokken. — In this sentence, what does “sokken” mean?"
         },
         {
           "id": "clothing-vocab.p3",
@@ -5880,7 +5880,7 @@
             "socks"
           ],
           "mode": "recognition",
-          "ask": "In this sentence, what does “handschoenen” mean?"
+          "ask": "Deze handschoenen zijn klein. — In this sentence, what does “handschoenen” mean?"
         }
       ]
     },
@@ -6036,7 +6036,7 @@
             "is clearing up"
           ],
           "mode": "recognition",
-          "ask": "In this sentence, what does “regent” mean?"
+          "ask": "Het regent de hele dag. — In this sentence, what does “regent” mean?"
         },
         {
           "id": "weather-vocab.p2",
@@ -6050,7 +6050,7 @@
             "sun"
           ],
           "mode": "recognition",
-          "ask": "In this sentence, what does “mist” mean?"
+          "ask": "Door de mist zie ik weinig. — In this sentence, what does “mist” mean?"
         },
         {
           "id": "weather-vocab.p3",
@@ -6064,7 +6064,7 @@
             "cold"
           ],
           "mode": "recognition",
-          "ask": "In this sentence, what does “zonnig” mean?"
+          "ask": "Het wordt erg zonnig. — In this sentence, what does “zonnig” mean?"
         }
       ]
     },
@@ -6220,7 +6220,7 @@
             "museum"
           ],
           "mode": "recognition",
-          "ask": "In this sentence, what does “bibliotheek” mean?"
+          "ask": "Ik leen een boek bij de bibliotheek. — In this sentence, what does “bibliotheek” mean?"
         },
         {
           "id": "places-town-vocab.p2",
@@ -6234,7 +6234,7 @@
             "hospital"
           ],
           "mode": "recognition",
-          "ask": "In this sentence, what does “stadhuis” mean?"
+          "ask": "Het stadhuis staat aan het plein. — In this sentence, what does “stadhuis” mean?"
         },
         {
           "id": "places-town-vocab.p3",
@@ -6248,7 +6248,7 @@
             "school"
           ],
           "mode": "recognition",
-          "ask": "In this sentence, what does “bakker” mean?"
+          "ask": "Bij de bakker kopen we brood. — In this sentence, what does “bakker” mean?"
         }
       ]
     },
@@ -6404,7 +6404,7 @@
             "backward"
           ],
           "mode": "recognition",
-          "ask": "In this sentence, what does “rechtdoor” mean?"
+          "ask": "Loop rechtdoor. — In this sentence, what does “rechtdoor” mean?"
         },
         {
           "id": "directions-vocab.p2",
@@ -6418,7 +6418,7 @@
             "beside"
           ],
           "mode": "recognition",
-          "ask": "In this sentence, what does “tegenover” mean?"
+          "ask": "De winkel is tegenover het hotel. — In this sentence, what does “tegenover” mean?"
         },
         {
           "id": "directions-vocab.p3",
@@ -6432,7 +6432,7 @@
             "straight ahead"
           ],
           "mode": "recognition",
-          "ask": "In this sentence, what does “linksaf” mean?"
+          "ask": "Ga linksaf na de school. — In this sentence, what does “linksaf” mean?"
         }
       ]
     },
@@ -6588,7 +6588,7 @@
             "driver"
           ],
           "mode": "recognition",
-          "ask": "In this sentence, what does “bakker” mean?"
+          "ask": "De bakker maakt het brood. — In this sentence, what does “bakker” mean?"
         },
         {
           "id": "jobs-vocab.p2",
@@ -6602,7 +6602,7 @@
             "driver"
           ],
           "mode": "recognition",
-          "ask": "In this sentence, what does “verpleegkundige” mean?"
+          "ask": "De verpleegkundige werkt vannacht. — In this sentence, what does “verpleegkundige” mean?"
         },
         {
           "id": "jobs-vocab.p3",
@@ -6616,7 +6616,7 @@
             "nurse"
           ],
           "mode": "recognition",
-          "ask": "In this sentence, what does “docent” mean?"
+          "ask": "Zij is docent Nederlands. — In this sentence, what does “docent” mean?"
         }
       ]
     },
@@ -6772,7 +6772,7 @@
             "at noon"
           ],
           "mode": "recognition",
-          "ask": "In this sentence, what does “'s avonds” mean?"
+          "ask": "Wij lezen 's avonds. — In this sentence, what does “'s avonds” mean?"
         },
         {
           "id": "days-months-seasons.p2",
@@ -6786,7 +6786,7 @@
             "winter"
           ],
           "mode": "recognition",
-          "ask": "In this sentence, what does “herfst” mean?"
+          "ask": "In de herfst valt veel regen. — In this sentence, what does “herfst” mean?"
         },
         {
           "id": "days-months-seasons.p3",
@@ -6800,7 +6800,7 @@
             "Sunday"
           ],
           "mode": "recognition",
-          "ask": "In this sentence, what does “donderdag” mean?"
+          "ask": "De winkel is op donderdag dicht. — In this sentence, what does “donderdag” mean?"
         }
       ]
     },
@@ -6956,7 +6956,7 @@
             "small"
           ],
           "mode": "recognition",
-          "ask": "In this sentence, what does “zwaar” mean?"
+          "ask": "De tas is zwaar. — In this sentence, what does “zwaar” mean?"
         },
         {
           "id": "common-adjectives.p2",
@@ -6970,7 +6970,7 @@
             "heavy"
           ],
           "mode": "recognition",
-          "ask": "In this sentence, what does “leeg” mean?"
+          "ask": "De doos is leeg. — In this sentence, what does “leeg” mean?"
         },
         {
           "id": "common-adjectives.p3",
@@ -6984,7 +6984,7 @@
             "warm"
           ],
           "mode": "recognition",
-          "ask": "In this sentence, what does “vers” mean?"
+          "ask": "Het brood is nog vers. — In this sentence, what does “vers” mean?"
         }
       ]
     },
@@ -7140,7 +7140,7 @@
             "wash"
           ],
           "mode": "recognition",
-          "ask": "In this sentence, what does “brengen” mean?"
+          "ask": "Wij brengen de fles. — In this sentence, what does “brengen” mean?"
         },
         {
           "id": "common-verbs.p2",
@@ -7154,7 +7154,7 @@
             "loses"
           ],
           "mode": "recognition",
-          "ask": "In this sentence, what does “vindt” mean?"
+          "ask": "Hij vindt zijn bril. — In this sentence, what does “vindt” mean?"
         },
         {
           "id": "common-verbs.p3",
@@ -7168,7 +7168,7 @@
             "rents"
           ],
           "mode": "recognition",
-          "ask": "In this sentence, what does “tekent” mean?"
+          "ask": "Ella tekent een huis. — In this sentence, what does “tekent” mean?"
         }
       ]
     },
@@ -7324,7 +7324,7 @@
             "neither word"
           ],
           "mode": "recognition",
-          "ask": "Which word means boat and has the long vowel?"
+          "ask": "bot • boot — Which word means boat and has the long vowel?"
         },
         {
           "id": "vowel-length-and-spelling.p2",
@@ -7338,7 +7338,7 @@
             "It becomes a schwa."
           ],
           "mode": "recognition",
-          "ask": "What happens to the first vowel when raam becomes ramen?"
+          "ask": "raam • ramen — What happens to the first vowel when raam becomes ramen?"
         },
         {
           "id": "vowel-length-and-spelling.p3",
@@ -7352,7 +7352,7 @@
             "It is a diphthong written ou."
           ],
           "mode": "recognition",
-          "ask": "Which statement describes the first vowel of bomen?"
+          "ask": "boom • bomen — Which statement describes the first vowel of bomen?"
         }
       ]
     },
@@ -7508,7 +7508,7 @@
             "neither word"
           ],
           "mode": "recognition",
-          "ask": "Which word begins with h rather than the g-like friction sound?"
+          "ask": "hand • geld — Which word begins with h rather than the g-like friction sound?"
         },
         {
           "id": "g-and-ch-sounds.p2",
@@ -7522,7 +7522,7 @@
             "an h sound"
           ],
           "mode": "recognition",
-          "ask": "What does final ng represent in this word?"
+          "ask": "lang — What does final ng represent in this word?"
         },
         {
           "id": "g-and-ch-sounds.p3",
@@ -7536,7 +7536,7 @@
             "a missing first consonant"
           ],
           "mode": "recognition",
-          "ask": "A Belgian standard speaker uses a softer g at the beginning. How should you interpret it?"
+          "ask": "geld — A Belgian standard speaker uses a softer g at the beginning. How should you interpret it?"
         }
       ]
     },
@@ -7692,7 +7692,7 @@
             "Ei ends in a spoken consonant."
           ],
           "mode": "recognition",
-          "ask": "Which statement about the vowels of ijs and ei fits the usual standard pronunciation?"
+          "ask": "ijs • ei — Which statement about the vowels of ijs and ei fits the usual standard pronunciation?"
         },
         {
           "id": "diphthongs-ui-eu-ij.p2",
@@ -7720,7 +7720,7 @@
             "re"
           ],
           "mode": "recognition",
-          "ask": "Which spelling in trein normally sounds like ij in fijn?"
+          "ask": "trein • fijn — Which spelling in trein normally sounds like ij in fijn?"
         }
       ]
     },
@@ -7876,7 +7876,7 @@
             "neither can mean one"
           ],
           "mode": "recognition",
-          "ask": "Which form explicitly emphasizes the number one?"
+          "ask": "een kaart • één kaart — Which form explicitly emphasizes the number one?"
         },
         {
           "id": "schwa-and-final-n.p2",
@@ -7890,7 +7890,7 @@
             "the sound written oe"
           ],
           "mode": "recognition",
-          "ask": "What is usual for the vowel of unstressed -lijk here?"
+          "ask": "mogelijk — What is usual for the vowel of unstressed -lijk here?"
         },
         {
           "id": "schwa-and-final-n.p3",
@@ -7904,7 +7904,7 @@
             "The final n always becomes ng."
           ],
           "mode": "recognition",
-          "ask": "Which is consistent with standard regional variation in the final -en?"
+          "ask": "tekenen — Which is consistent with standard regional variation in the final -en?"
         }
       ]
     },
@@ -8244,7 +8244,7 @@
             "It loses its first letter."
           ],
           "mode": "recognition",
-          "ask": "A speaker pronounces the initial z with little voicing. What happens to the spelling of this word?"
+          "ask": "zon — A speaker pronounces the initial z with little voicing. What happens to the spelling of this word?"
         },
         {
           "id": "w-v-f-z-s-sounds.p2",
@@ -8258,7 +8258,7 @@
             "W changes the number of the verb."
           ],
           "mode": "recognition",
-          "ask": "Which describes standard regional w variation?"
+          "ask": "weet — Which describes standard regional w variation?"
         },
         {
           "id": "w-v-f-z-s-sounds.p3",
@@ -8272,7 +8272,7 @@
             "soep and sap"
           ],
           "mode": "recognition",
-          "ask": "Which pair contrasts the written initial letters v and f?"
+          "ask": "vos — Which pair contrasts the written initial letters v and f?"
         }
       ]
     },
@@ -8442,7 +8442,7 @@
             "an English sh sound"
           ],
           "mode": "recognition",
-          "ask": "What is the last consonant sound in this ending?"
+          "ask": "praktisch — What is the last consonant sound in this ending?"
         },
         {
           "id": "sch-and-clusters.p3",
@@ -8456,7 +8456,7 @@
             "starting with a consonant"
           ],
           "mode": "recognition",
-          "ask": "What should you avoid when pronouncing these initial clusters?"
+          "ask": "schuur • straat — What should you avoid when pronouncing these initial clusters?"
         }
       ]
     },
@@ -8612,7 +8612,7 @@
             "neither contains d"
           ],
           "mode": "recognition",
-          "ask": "Which form lets you hear the d before a vowel?"
+          "ask": "hond • honden — Which form lets you hear the d before a vowel?"
         },
         {
           "id": "final-devoicing.p2",
@@ -8980,7 +8980,7 @@
             "no pitch movement is possible"
           ],
           "mode": "recognition",
-          "ask": "What is a common final melody for this neutral yes/no question?"
+          "ask": "Kom je straks? — What is a common final melody for this neutral yes/no question?"
         },
         {
           "id": "question-intonation.p2",
@@ -8994,7 +8994,7 @@
             "a forced final rise in every context"
           ],
           "mode": "recognition",
-          "ask": "Which melody can be ordinary in this neutral open question?"
+          "ask": "Wanneer kom je precies? — Which melody can be ordinary in this neutral open question?"
         },
         {
           "id": "question-intonation.p3",
@@ -9008,7 +9008,7 @@
             "a different spelling of woont"
           ],
           "mode": "recognition",
-          "ask": "Which can distinguish these when heard rather than read?"
+          "ask": "Jij woont hier. / Jij woont hier? — Which can distinguish these when heard rather than read?"
         }
       ]
     },
@@ -10071,7 +10071,7 @@
             "Smakelijk eten!"
           ],
           "mode": "recognition",
-          "ask": "What do you say to a friend going to bed?"
+          "ask": "Het is laat en je vriend gaat slapen. — What do you say to a friend going to bed?"
         },
         {
           "id": "greetings-politeness.p2",
@@ -10437,7 +10437,7 @@
             "binnen we blijven"
           ],
           "mode": "recognition",
-          "ask": "Which order starts the following main clause?"
+          "ask": "Als het regent, ___ . — Which order starts the following main clause?"
         },
         {
           "id": "verb-final-subordinate-clauses.p2",
@@ -10451,7 +10451,7 @@
             "haal op"
           ],
           "mode": "recognition",
-          "ask": "Choose the verb form that closes this clause."
+          "ask": "Ik wacht omdat Bas mij ___ . — Choose the verb form that closes this clause."
         },
         {
           "id": "verb-final-subordinate-clauses.p3",
@@ -10465,7 +10465,7 @@
             "vroeg begint de les"
           ],
           "mode": "recognition",
-          "ask": "Which clause tells you that class starts early?"
+          "ask": "Ze denkt dat ___ . — Which clause tells you that class starts early?"
         }
       ]
     },
@@ -11385,7 +11385,7 @@
             "even"
           ],
           "mode": "recognition",
-          "ask": "Which word completes this unequal comparison in standard written Dutch?"
+          "ask": "De gele jas is warmer ___ de blauwe. — Which word completes this unequal comparison in standard written Dutch?"
         }
       ]
     },
@@ -11569,7 +11569,7 @@
             "the speaker and the listener"
           ],
           "mode": "recognition",
-          "ask": "Who was seen in the second sentence?"
+          "ask": "Je ouders zijn al binnen. Ik heb ze gezien. — Who was seen in the second sentence?"
         }
       ]
     },
@@ -12093,7 +12093,7 @@
             "Zulke"
           ],
           "mode": "recognition",
-          "ask": "Which pointing pronoun refers back to this singular het-word?"
+          "ask": "Het boek? ___ ligt nog in de auto. — Which pointing pronoun refers back to this singular het-word?"
         },
         {
           "id": "pronoun-reference-by-gender.p2",
@@ -12107,7 +12107,7 @@
             "Dit"
           ],
           "mode": "recognition",
-          "ask": "Which pointing pronoun refers back to the de-word when you mean “that one”?"
+          "ask": "De foto? ___ wil mijn zus graag hebben. — Which pointing pronoun refers back to the de-word when you mean “that one”?"
         },
         {
           "id": "pronoun-reference-by-gender.p3",
@@ -12121,7 +12121,7 @@
             "het raam"
           ],
           "mode": "recognition",
-          "ask": "Which noun does Dat refer back to?"
+          "ask": "Mijn horloge? Dat ligt op de plank. — Which noun does Dat refer back to?"
         }
       ]
     },
@@ -12645,7 +12645,7 @@
             "the person being addressed"
           ],
           "mode": "recognition",
-          "ask": "What does er stand for in the reply?"
+          "ask": "Wil je appels? Ik heb er vier. — What does er stand for in the reply?"
         },
         {
           "id": "er-basic-uses.p2",
@@ -12659,7 +12659,7 @@
             "to an unspecified town"
           ],
           "mode": "recognition",
-          "ask": "Where does the speaker often go?"
+          "ask": "Ik ken die winkel. Ik kom er vaak. — Where does the speaker often go?"
         },
         {
           "id": "er-basic-uses.p3",
@@ -12673,7 +12673,7 @@
             "shopping bags"
           ],
           "mode": "recognition",
-          "ask": "What is she saying she already has enough of?"
+          "ask": "Ze koopt geen broodjes meer; ze heeft er genoeg. — What is she saying she already has enough of?"
         }
       ]
     },
@@ -12829,7 +12829,7 @@
             "describing a habit"
           ],
           "mode": "recognition",
-          "ask": "What is the speaker doing?"
+          "ask": "Zal ik de deur voor je openen? — What is the speaker doing?"
         },
         {
           "id": "zullen-offers-and-future.p2",
@@ -12843,7 +12843,7 @@
             "a report about yesterday"
           ],
           "mode": "recognition",
-          "ask": "What is being expressed?"
+          "ask": "Het zal vannacht wel vriezen. — What is being expressed?"
         },
         {
           "id": "zullen-offers-and-future.p3",
@@ -12857,7 +12857,1842 @@
             "Zullen we eerst buiten kijken?"
           ],
           "mode": "recognition",
-          "ask": "Which response accepts this suggestion?"
+          "ask": "Zullen we de tafel bij het raam kiezen? — Which response accepts this suggestion?"
+        }
+      ]
+    },
+    {
+      "id": "time-prepositions-geleden-sinds",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "Place geleden after a duration to say how long ago an event happened. Use over for a future interval, sinds with a starting point and al with a duration that continues into the present. Voor and na place one event around another.",
+        "examples": [
+          {
+            "fr": "Ik zag haar drie dagen geleden.",
+            "en": "I saw her three days ago.",
+            "note": "Place geleden after a duration to say how long ago an event happened. Use over for a future interval, sinds with a starting point and al with a duration that continues into the present. Voor and na place one event around another."
+          },
+          {
+            "fr": "De bus komt over vijf minuten.",
+            "en": "The bus will come in five minutes.",
+            "note": "Place geleden after a duration to say how long ago an event happened. Use over for a future interval, sinds with a starting point and al with a duration that continues into the present. Voor and na place one event around another."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Hij werkt hier sinds maandag.",
+            "en": "He has worked here since Monday.",
+            "note": "Sinds combines with the starting point maandag."
+          }
+        ],
+        "commonMistake": "A continuing state commonly takes the present tense in Dutch. Compare ik woon hier al een jaar with English “I have lived here for a year”."
+      },
+      "items": [
+        {
+          "id": "time-prepositions-geleden-sinds.1",
+          "fr": "Ik zag haar drie dagen geleden.",
+          "en": "I saw her three days ago.",
+          "note": "Place geleden after a duration to say how long ago an event happened. Use over for a future interval, sinds with a starting point and al with a duration that continues into the present. Voor and na place one event around another.",
+          "ex": "Ik zag haar drie dagen geleden.",
+          "exEn": "I saw her three days ago.",
+          "blank": "geleden",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "time-prepositions-geleden-sinds.2",
+          "fr": "De bus komt over vijf minuten.",
+          "en": "The bus will come in five minutes.",
+          "note": "Place geleden after a duration to say how long ago an event happened. Use over for a future interval, sinds with a starting point and al with a duration that continues into the present. Voor and na place one event around another.",
+          "ex": "De bus komt over vijf minuten.",
+          "exEn": "The bus will come in five minutes.",
+          "blank": "over",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "time-prepositions-geleden-sinds.3",
+          "fr": "Hij werkt hier sinds maandag.",
+          "en": "He has worked here since Monday.",
+          "note": "Sinds combines with the starting point maandag.",
+          "ex": "Hij werkt hier sinds maandag.",
+          "exEn": "He has worked here since Monday.",
+          "blank": "sinds",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "time-prepositions-geleden-sinds.4",
+          "fr": "We wonen al twee jaar boven de winkel.",
+          "en": "We have lived above the shop for two years now.",
+          "note": "Place geleden after a duration to say how long ago an event happened. Use over for a future interval, sinds with a starting point and al with a duration that continues into the present. Voor and na place one event around another.",
+          "ex": "We wonen al twee jaar boven de winkel.",
+          "exEn": "We have lived above the shop for two years now.",
+          "blank": "al",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "time-prepositions-geleden-sinds.5",
+          "fr": "Na de les ga ik zwemmen.",
+          "en": "After the lesson I am going swimming.",
+          "note": "Place geleden after a duration to say how long ago an event happened. Use over for a future interval, sinds with a starting point and al with a duration that continues into the present. Voor and na place one event around another.",
+          "ex": "Na de les ga ik zwemmen.",
+          "exEn": "After the lesson I am going swimming.",
+          "blank": "Na",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "time-prepositions-geleden-sinds.6",
+          "fr": "Kom voor het eten thuis.",
+          "en": "Come home before dinner.",
+          "note": "Place geleden after a duration to say how long ago an event happened. Use over for a future interval, sinds with a starting point and al with a duration that continues into the present. Voor and na place one event around another.",
+          "ex": "Kom voor het eten thuis.",
+          "exEn": "Come home before dinner.",
+          "blank": "voor",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "time-prepositions-geleden-sinds.7",
+          "fr": "Het museum ging een maand geleden open.",
+          "en": "The museum opened a month ago.",
+          "note": "Place geleden after a duration to say how long ago an event happened. Use over for a future interval, sinds with a starting point and al with a duration that continues into the present. Voor and na place one event around another.",
+          "ex": "Het museum ging een maand geleden open.",
+          "exEn": "The museum opened a month ago.",
+          "blank": "geleden",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "time-prepositions-geleden-sinds.8",
+          "fr": "Ik ken haar sinds mijn eerste schooldag.",
+          "en": "I have known her since my first day of school.",
+          "note": "Place geleden after a duration to say how long ago an event happened. Use over for a future interval, sinds with a starting point and al with a duration that continues into the present. Voor and na place one event around another.",
+          "ex": "Ik ken haar sinds mijn eerste schooldag.",
+          "exEn": "I have known her since my first day of school.",
+          "blank": "sinds",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "time-prepositions-geleden-sinds.9",
+          "fr": "Over een week is mijn zus jarig.",
+          "en": "My sister's birthday is in a week.",
+          "note": "Place geleden after a duration to say how long ago an event happened. Use over for a future interval, sinds with a starting point and al with a duration that continues into the present. Voor and na place one event around another.",
+          "ex": "Over een week is mijn zus jarig.",
+          "exEn": "My sister's birthday is in a week.",
+          "blank": "Over",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "time-prepositions-geleden-sinds.10",
+          "fr": "We wachten al een uur op de arts.",
+          "en": "We have been waiting for the doctor for an hour now.",
+          "note": "Place geleden after a duration to say how long ago an event happened. Use over for a future interval, sinds with a starting point and al with a duration that continues into the present. Voor and na place one event around another.",
+          "ex": "We wachten al een uur op de arts.",
+          "exEn": "We have been waiting for the doctor for an hour now.",
+          "blank": "al",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "time-prepositions-geleden-sinds.p1",
+          "fr": "Ik zag haar drie dagen ___.",
+          "en": "geleden",
+          "ex": "Ik zag haar drie dagen geleden.",
+          "exEn": "I saw her three days ago.",
+          "options": [
+            "over",
+            "sinds",
+            "voor"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “I saw her three days ago.”: Ik zag haar drie dagen ___."
+        },
+        {
+          "id": "time-prepositions-geleden-sinds.p2",
+          "fr": "Hij werkt hier ___ maandag.",
+          "en": "sinds",
+          "ex": "Hij werkt hier sinds maandag.",
+          "exEn": "He has worked here since Monday.",
+          "options": [
+            "geleden",
+            "naartoe",
+            "binnenin"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “He has worked here since Monday.”: Hij werkt hier ___ maandag."
+        },
+        {
+          "id": "time-prepositions-geleden-sinds.p3",
+          "fr": "Mijn dochter is twee weken ___ verhuisd.",
+          "en": "geleden",
+          "ex": "Mijn dochter is twee weken geleden verhuisd.",
+          "exEn": "My daughter moved house two weeks ago.",
+          "options": [
+            "over",
+            "sinds",
+            "tijdens"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “My daughter moved house two weeks ago.”: Mijn dochter is twee weken ___ verhuisd."
+        }
+      ]
+    },
+    {
+      "id": "toen-and-als",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "Use toen for a particular past occasion. Als introduces repeated occasions or a future condition, while wanneer can mean “when”. As a separate adverb, toen means “then” and the finite verb follows it in a main clause.",
+        "examples": [
+          {
+            "fr": "Toen ik gisteren thuiskwam, lag het pakket bij de deur.",
+            "en": "When I got home yesterday, the parcel was by the door.",
+            "note": "Use toen for a particular past occasion. Als introduces repeated occasions or a future condition, while wanneer can mean “when”. As a separate adverb, toen means “then” and the finite verb follows it in a main clause."
+          },
+          {
+            "fr": "Als ik laat werk, kookt mijn partner.",
+            "en": "Whenever I work late, my partner cooks.",
+            "note": "Use toen for a particular past occasion. Als introduces repeated occasions or a future condition, while wanneer can mean “when”. As a separate adverb, toen means “then” and the finite verb follows it in a main clause."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Eerst aten we iets. Toen vertrok de trein.",
+            "en": "First we ate something. Then the train left.",
+            "note": "Toen starts a new main clause here."
+          }
+        ],
+        "commonMistake": "A single past arrival and a general habit take different connectors. Als in a past story often signals “whenever”."
+      },
+      "items": [
+        {
+          "id": "toen-and-als.1",
+          "fr": "Toen ik gisteren thuiskwam, lag het pakket bij de deur.",
+          "en": "When I got home yesterday, the parcel was by the door.",
+          "note": "Use toen for a particular past occasion. Als introduces repeated occasions or a future condition, while wanneer can mean “when”. As a separate adverb, toen means “then” and the finite verb follows it in a main clause.",
+          "ex": "Toen ik gisteren thuiskwam, lag het pakket bij de deur.",
+          "exEn": "When I got home yesterday, the parcel was by the door.",
+          "blank": "Toen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "toen-and-als.2",
+          "fr": "Als ik laat werk, kookt mijn partner.",
+          "en": "Whenever I work late, my partner cooks.",
+          "note": "Use toen for a particular past occasion. Als introduces repeated occasions or a future condition, while wanneer can mean “when”. As a separate adverb, toen means “then” and the finite verb follows it in a main clause.",
+          "ex": "Als ik laat werk, kookt mijn partner.",
+          "exEn": "Whenever I work late, my partner cooks.",
+          "blank": "Als",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "toen-and-als.3",
+          "fr": "Eerst aten we iets. Toen vertrok de trein.",
+          "en": "First we ate something. Then the train left.",
+          "note": "Toen starts a new main clause here.",
+          "ex": "Eerst aten we iets. Toen vertrok de trein.",
+          "exEn": "First we ate something. Then the train left.",
+          "blank": "Toen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "toen-and-als.4",
+          "fr": "Als je morgen komt, zet ik thee.",
+          "en": "If you come tomorrow, I will make tea.",
+          "note": "Use toen for a particular past occasion. Als introduces repeated occasions or a future condition, while wanneer can mean “when”. As a separate adverb, toen means “then” and the finite verb follows it in a main clause.",
+          "ex": "Als je morgen komt, zet ik thee.",
+          "exEn": "If you come tomorrow, I will make tea.",
+          "blank": "Als",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "toen-and-als.5",
+          "fr": "Ik bel je wanneer ik klaar ben.",
+          "en": "I will call you when I am ready.",
+          "note": "Use toen for a particular past occasion. Als introduces repeated occasions or a future condition, while wanneer can mean “when”. As a separate adverb, toen means “then” and the finite verb follows it in a main clause.",
+          "ex": "Ik bel je wanneer ik klaar ben.",
+          "exEn": "I will call you when I am ready.",
+          "blank": "wanneer",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "toen-and-als.6",
+          "fr": "Toen de leraar binnenkwam, werd het stil.",
+          "en": "When the teacher entered, it went quiet.",
+          "note": "Use toen for a particular past occasion. Als introduces repeated occasions or a future condition, while wanneer can mean “when”. As a separate adverb, toen means “then” and the finite verb follows it in a main clause.",
+          "ex": "Toen de leraar binnenkwam, werd het stil.",
+          "exEn": "When the teacher entered, it went quiet.",
+          "blank": "Toen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "toen-and-als.7",
+          "fr": "Vroeger speelden we binnen als het regende.",
+          "en": "We used to play indoors whenever it rained.",
+          "note": "Use toen for a particular past occasion. Als introduces repeated occasions or a future condition, while wanneer can mean “when”. As a separate adverb, toen means “then” and the finite verb follows it in a main clause.",
+          "ex": "Vroeger speelden we binnen als het regende.",
+          "exEn": "We used to play indoors whenever it rained.",
+          "blank": "als",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "toen-and-als.8",
+          "fr": "Ik had een rode fiets toen ik acht was.",
+          "en": "I had a red bike when I was eight.",
+          "note": "Use toen for a particular past occasion. Als introduces repeated occasions or a future condition, while wanneer can mean “when”. As a separate adverb, toen means “then” and the finite verb follows it in a main clause.",
+          "ex": "Ik had een rode fiets toen ik acht was.",
+          "exEn": "I had a red bike when I was eight.",
+          "blank": "toen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "toen-and-als.9",
+          "fr": "We praten verder als de kinderen slapen.",
+          "en": "We will talk more when the children are asleep.",
+          "note": "Use toen for a particular past occasion. Als introduces repeated occasions or a future condition, while wanneer can mean “when”. As a separate adverb, toen means “then” and the finite verb follows it in a main clause.",
+          "ex": "We praten verder als de kinderen slapen.",
+          "exEn": "We will talk more when the children are asleep.",
+          "blank": "als",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "toen-and-als.10",
+          "fr": "Mijn tas viel. Toen keek iedereen om.",
+          "en": "My bag fell. Then everyone turned around.",
+          "note": "Use toen for a particular past occasion. Als introduces repeated occasions or a future condition, while wanneer can mean “when”. As a separate adverb, toen means “then” and the finite verb follows it in a main clause.",
+          "ex": "Mijn tas viel. Toen keek iedereen om.",
+          "exEn": "My bag fell. Then everyone turned around.",
+          "blank": "Toen",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "toen-and-als.p1",
+          "fr": "Als ik laat werk, kookt mijn partner.",
+          "en": "a recurring arrangement",
+          "ex": "Als ik laat werk, kookt mijn partner.",
+          "exEn": "Whenever I work late, my partner cooks.",
+          "options": [
+            "one specific meal yesterday",
+            "a finished phone call",
+            "a request for a recipe"
+          ],
+          "mode": "recognition",
+          "ask": "Als ik laat werk, kookt mijn partner. — What kind of situation does als introduce here?"
+        },
+        {
+          "id": "toen-and-als.p2",
+          "fr": "Eerst aten we iets. Toen vertrok de trein.",
+          "en": "what happened next",
+          "ex": "Eerst aten we iets. Toen vertrok de trein.",
+          "exEn": "First we ate something. Then the train left.",
+          "options": [
+            "what happens every week",
+            "what might happen tomorrow",
+            "what had happened before the meal"
+          ],
+          "mode": "recognition",
+          "ask": "Eerst aten we iets. Toen vertrok de trein. — What does Toen tell us here?"
+        },
+        {
+          "id": "toen-and-als.p3",
+          "fr": "___ ik dinsdag mijn sleutel verloor, belde ik mijn broer.",
+          "en": "Toen",
+          "ex": "Toen ik dinsdag mijn sleutel verloor, belde ik mijn broer.",
+          "exEn": "When I lost my key on Tuesday, I called my brother.",
+          "options": [
+            "Morgen",
+            "Telkens als",
+            "Zodra straks"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “When I lost my key on Tuesday, I called my brother.”: ___ ik dinsdag mijn sleutel verloor, belde ik mijn broer."
+        }
+      ]
+    },
+    {
+      "id": "hoeven-niet",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "Use niet hoeven te to remove an obligation. Use niet mogen when an action is forbidden and moeten when it is necessary. Geen can already supply the negative with hoeven. In conversation, niet moeten can mean different things depending on context.",
+        "examples": [
+          {
+            "fr": "Je hoeft vandaag niet te betalen.",
+            "en": "You do not have to pay today.",
+            "note": "Use niet hoeven te to remove an obligation. Use niet mogen when an action is forbidden and moeten when it is necessary. Geen can already supply the negative with hoeven. In conversation, niet moeten can mean different things depending on context."
+          },
+          {
+            "fr": "Je mag hier niet roken.",
+            "en": "You are not allowed to smoke here.",
+            "note": "Use niet hoeven te to remove an obligation. Use niet mogen when an action is forbidden and moeten when it is necessary. Geen can already supply the negative with hoeven. In conversation, niet moeten can mean different things depending on context."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Wij hoeven geen kaartje te kopen.",
+            "en": "We need not buy a ticket.",
+            "note": "Geen already makes this expression negative."
+          }
+        ],
+        "commonMistake": "You need not come and you must not come have different consequences. Listen for hoeven or mogen before deciding whether an action is allowed."
+      },
+      "items": [
+        {
+          "id": "hoeven-niet.1",
+          "fr": "Je hoeft vandaag niet te betalen.",
+          "en": "You do not have to pay today.",
+          "note": "Use niet hoeven te to remove an obligation. Use niet mogen when an action is forbidden and moeten when it is necessary. Geen can already supply the negative with hoeven. In conversation, niet moeten can mean different things depending on context.",
+          "ex": "Je hoeft vandaag niet te betalen.",
+          "exEn": "You do not have to pay today.",
+          "blank": "hoeft",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "hoeven-niet.2",
+          "fr": "Je mag hier niet roken.",
+          "en": "You are not allowed to smoke here.",
+          "note": "Use niet hoeven te to remove an obligation. Use niet mogen when an action is forbidden and moeten when it is necessary. Geen can already supply the negative with hoeven. In conversation, niet moeten can mean different things depending on context.",
+          "ex": "Je mag hier niet roken.",
+          "exEn": "You are not allowed to smoke here.",
+          "blank": "mag",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "hoeven-niet.3",
+          "fr": "Wij hoeven geen kaartje te kopen.",
+          "en": "We need not buy a ticket.",
+          "note": "Geen already makes this expression negative.",
+          "ex": "Wij hoeven geen kaartje te kopen.",
+          "exEn": "We need not buy a ticket.",
+          "blank": "hoeven",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "hoeven-niet.4",
+          "fr": "Ik moet voor zes uur thuis zijn.",
+          "en": "I have to be home before six.",
+          "note": "Use niet hoeven te to remove an obligation. Use niet mogen when an action is forbidden and moeten when it is necessary. Geen can already supply the negative with hoeven. In conversation, niet moeten can mean different things depending on context.",
+          "ex": "Ik moet voor zes uur thuis zijn.",
+          "exEn": "I have to be home before six.",
+          "blank": "moet",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "hoeven-niet.5",
+          "fr": "Hoeft je broer niet te werken?",
+          "en": "Does your brother not have to work?",
+          "note": "Use niet hoeven te to remove an obligation. Use niet mogen when an action is forbidden and moeten when it is necessary. Geen can already supply the negative with hoeven. In conversation, niet moeten can mean different things depending on context.",
+          "ex": "Hoeft je broer niet te werken?",
+          "exEn": "Does your brother not have to work?",
+          "blank": "te",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "hoeven-niet.6",
+          "fr": "Je hoeft alleen je naam te geven.",
+          "en": "You only need to give your name.",
+          "note": "Use niet hoeven te to remove an obligation. Use niet mogen when an action is forbidden and moeten when it is necessary. Geen can already supply the negative with hoeven. In conversation, niet moeten can mean different things depending on context.",
+          "ex": "Je hoeft alleen je naam te geven.",
+          "exEn": "You only need to give your name.",
+          "blank": "hoeft",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "hoeven-niet.7",
+          "fr": "De kinderen mogen niet alleen het water in.",
+          "en": "The children are not allowed to go into the water alone.",
+          "note": "Use niet hoeven te to remove an obligation. Use niet mogen when an action is forbidden and moeten when it is necessary. Geen can already supply the negative with hoeven. In conversation, niet moeten can mean different things depending on context.",
+          "ex": "De kinderen mogen niet alleen het water in.",
+          "exEn": "The children are not allowed to go into the water alone.",
+          "blank": "mogen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "hoeven-niet.8",
+          "fr": "Morgen hoef ik niet vroeg op te staan.",
+          "en": "I do not need to get up early tomorrow.",
+          "note": "Use niet hoeven te to remove an obligation. Use niet mogen when an action is forbidden and moeten when it is necessary. Geen can already supply the negative with hoeven. In conversation, niet moeten can mean different things depending on context.",
+          "ex": "Morgen hoef ik niet vroeg op te staan.",
+          "exEn": "I do not need to get up early tomorrow.",
+          "blank": "op te staan",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "hoeven-niet.9",
+          "fr": "Jullie hoeven het boek niet mee te nemen.",
+          "en": "You all do not have to bring the book.",
+          "note": "Use niet hoeven te to remove an obligation. Use niet mogen when an action is forbidden and moeten when it is necessary. Geen can already supply the negative with hoeven. In conversation, niet moeten can mean different things depending on context.",
+          "ex": "Jullie hoeven het boek niet mee te nemen.",
+          "exEn": "You all do not have to bring the book.",
+          "blank": "hoeven",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "hoeven-niet.10",
+          "fr": "Ze moeten een helm dragen.",
+          "en": "They have to wear a helmet.",
+          "note": "Use niet hoeven te to remove an obligation. Use niet mogen when an action is forbidden and moeten when it is necessary. Geen can already supply the negative with hoeven. In conversation, niet moeten can mean different things depending on context.",
+          "ex": "Ze moeten een helm dragen.",
+          "exEn": "They have to wear a helmet.",
+          "blank": "moeten",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "hoeven-niet.p1",
+          "fr": "Je mag hier niet roken.",
+          "en": "You are not allowed to smoke here.",
+          "ex": "Je mag hier niet roken.",
+          "exEn": "You are not allowed to smoke here.",
+          "options": [
+            "You need not smoke here.",
+            "You must smoke here.",
+            "You are allowed to smoke here."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "hoeven-niet.p2",
+          "fr": "Morgen hoef ik niet vroeg ___.",
+          "en": "op te staan",
+          "ex": "Morgen hoef ik niet vroeg op te staan.",
+          "exEn": "I do not need to get up early tomorrow.",
+          "options": [
+            "te opstaan",
+            "staat op",
+            "op stond"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “I do not need to get up early tomorrow.”: Morgen hoef ik niet vroeg ___."
+        },
+        {
+          "id": "hoeven-niet.p3",
+          "fr": "U hoeft de doos niet te bewaren.",
+          "en": "You do not have to keep the box.",
+          "ex": "U hoeft de doos niet te bewaren.",
+          "exEn": "You do not have to keep the box.",
+          "options": [
+            "You must not keep the box.",
+            "You have to keep the box.",
+            "You have already kept the box."
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "zou-politeness-forms",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "Use zou je or zou u with an infinitive to soften a request. Ik zou graag ... willen states a wish politely. Kunt u is also common in service encounters. Choose u or je according to how you address your listener.",
+        "examples": [
+          {
+            "fr": "Zou u mij even kunnen helpen?",
+            "en": "Could you help me for a moment?",
+            "note": "Use zou je or zou u with an infinitive to soften a request. Ik zou graag ... willen states a wish politely. Kunt u is also common in service encounters. Choose u or je according to how you address your listener."
+          },
+          {
+            "fr": "Ik zou graag een tafel willen reserveren.",
+            "en": "I would like to reserve a table.",
+            "note": "Use zou je or zou u with an infinitive to soften a request. Ik zou graag ... willen states a wish politely. Kunt u is also common in service encounters. Choose u or je according to how you address your listener."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Kunt u dat woord opschrijven?",
+            "en": "Could you write that word down?",
+            "note": "Kunt u is a direct but courteous request."
+          }
+        ],
+        "commonMistake": "Keep the main infinitive at the end and keep the chosen form of address consistent. A polite request normally asks for action, even if phrased as a question about ability."
+      },
+      "items": [
+        {
+          "id": "zou-politeness-forms.1",
+          "fr": "Zou u mij even kunnen helpen?",
+          "en": "Could you help me for a moment?",
+          "note": "Use zou je or zou u with an infinitive to soften a request. Ik zou graag ... willen states a wish politely. Kunt u is also common in service encounters. Choose u or je according to how you address your listener.",
+          "ex": "Zou u mij even kunnen helpen?",
+          "exEn": "Could you help me for a moment?",
+          "blank": "Zou",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "zou-politeness-forms.2",
+          "fr": "Ik zou graag een tafel willen reserveren.",
+          "en": "I would like to reserve a table.",
+          "note": "Use zou je or zou u with an infinitive to soften a request. Ik zou graag ... willen states a wish politely. Kunt u is also common in service encounters. Choose u or je according to how you address your listener.",
+          "ex": "Ik zou graag een tafel willen reserveren.",
+          "exEn": "I would like to reserve a table.",
+          "blank": "reserveren",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "zou-politeness-forms.3",
+          "fr": "Kunt u dat woord opschrijven?",
+          "en": "Could you write that word down?",
+          "note": "Kunt u is a direct but courteous request.",
+          "ex": "Kunt u dat woord opschrijven?",
+          "exEn": "Could you write that word down?",
+          "blank": "Kunt",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "zou-politeness-forms.4",
+          "fr": "Zou je de muziek iets zachter kunnen zetten?",
+          "en": "Could you turn the music down a little?",
+          "note": "Use zou je or zou u with an infinitive to soften a request. Ik zou graag ... willen states a wish politely. Kunt u is also common in service encounters. Choose u or je according to how you address your listener.",
+          "ex": "Zou je de muziek iets zachter kunnen zetten?",
+          "exEn": "Could you turn the music down a little?",
+          "blank": "je",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "zou-politeness-forms.5",
+          "fr": "Ik zou graag een kaart van de stad willen.",
+          "en": "I would like a map of the city.",
+          "note": "Use zou je or zou u with an infinitive to soften a request. Ik zou graag ... willen states a wish politely. Kunt u is also common in service encounters. Choose u or je according to how you address your listener.",
+          "ex": "Ik zou graag een kaart van de stad willen.",
+          "exEn": "I would like a map of the city.",
+          "blank": "zou",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "zou-politeness-forms.6",
+          "fr": "Zou u de bon willen mailen?",
+          "en": "Would you email the receipt?",
+          "note": "Use zou je or zou u with an infinitive to soften a request. Ik zou graag ... willen states a wish politely. Kunt u is also common in service encounters. Choose u or je according to how you address your listener.",
+          "ex": "Zou u de bon willen mailen?",
+          "exEn": "Would you email the receipt?",
+          "blank": "mailen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "zou-politeness-forms.7",
+          "fr": "Zouden jullie nog even willen wachten?",
+          "en": "Would you all wait a little longer?",
+          "note": "Use zou je or zou u with an infinitive to soften a request. Ik zou graag ... willen states a wish politely. Kunt u is also common in service encounters. Choose u or je according to how you address your listener.",
+          "ex": "Zouden jullie nog even willen wachten?",
+          "exEn": "Would you all wait a little longer?",
+          "blank": "wachten",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "zou-politeness-forms.8",
+          "fr": "Kunt u me vertellen waar de lift is?",
+          "en": "Could you tell me where the lift is?",
+          "note": "Use zou je or zou u with an infinitive to soften a request. Ik zou graag ... willen states a wish politely. Kunt u is also common in service encounters. Choose u or je according to how you address your listener.",
+          "ex": "Kunt u me vertellen waar de lift is?",
+          "exEn": "Could you tell me where the lift is?",
+          "blank": "waar",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "zou-politeness-forms.9",
+          "fr": "Zou je mijn fiets buiten willen zetten?",
+          "en": "Would you put my bicycle outside?",
+          "note": "Use zou je or zou u with an infinitive to soften a request. Ik zou graag ... willen states a wish politely. Kunt u is also common in service encounters. Choose u or je according to how you address your listener.",
+          "ex": "Zou je mijn fiets buiten willen zetten?",
+          "exEn": "Would you put my bicycle outside?",
+          "blank": "zetten",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "zou-politeness-forms.10",
+          "fr": "Ik zou graag bij het raam willen zitten.",
+          "en": "I would like to sit by the window.",
+          "note": "Use zou je or zou u with an infinitive to soften a request. Ik zou graag ... willen states a wish politely. Kunt u is also common in service encounters. Choose u or je according to how you address your listener.",
+          "ex": "Ik zou graag bij het raam willen zitten.",
+          "exEn": "I would like to sit by the window.",
+          "blank": "zitten",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "zou-politeness-forms.p1",
+          "fr": "Zou u mij even kunnen helpen?",
+          "en": "Natuurlijk, waarmee kan ik u helpen?",
+          "ex": "Zou u mij even kunnen helpen?",
+          "exEn": "Could you help me for a moment?",
+          "options": [
+            "Nee, ik heb geen tijd.",
+            "Daar kan ik helaas niet bij helpen.",
+            "Vraag het liever straks aan iemand anders."
+          ],
+          "mode": "recognition",
+          "ask": "Zou u mij even kunnen helpen? — Which reply agrees to help?"
+        },
+        {
+          "id": "zou-politeness-forms.p2",
+          "fr": "Zou u de bon willen mailen?",
+          "en": "Would you email the receipt?",
+          "ex": "Zou u de bon willen mailen?",
+          "exEn": "Would you email the receipt?",
+          "options": [
+            "Would you print the receipt?",
+            "Would you pay by email?",
+            "Did you lose the receipt?"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "zou-politeness-forms.p3",
+          "fr": "Zou u iets langzamer willen spreken?",
+          "en": "Would you speak a little more slowly?",
+          "ex": "Zou u iets langzamer willen spreken?",
+          "exEn": "Would you speak a little more slowly?",
+          "options": [
+            "Would you write that down?",
+            "Would you speak a little louder?",
+            "Would you repeat the address?"
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "shopping-money-vocab",
+      "category": "vocabulary",
+      "level": "A2",
+      "teaching": {
+        "rule": "In a shop, distinguish the object you buy, its weight or size, the discount, the total and how you pay. A kassabon is the proof of purchase and wisselgeld is the money returned after a cash payment.",
+        "examples": [
+          {
+            "fr": "De kassabon zit in mijn jas.",
+            "en": "The receipt is in my coat.",
+            "note": "In a shop, distinguish the object you buy, its weight or size, the discount, the total and how you pay. A kassabon is the proof of purchase and wisselgeld is the money returned after a cash payment."
+          },
+          {
+            "fr": "Deze jas is deze week in de aanbieding.",
+            "en": "This coat is on special offer this week.",
+            "note": "In a shop, distinguish the object you buy, its weight or size, the discount, the total and how you pay. A kassabon is the proof of purchase and wisselgeld is the money returned after a cash payment."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Hoeveel wisselgeld krijg ik terug?",
+            "en": "How much change do I get back?",
+            "note": "Wisselgeld is money returned after paying."
+          }
+        ],
+        "commonMistake": "Korting lowers the price. It is different from the total amount that you still need to pay."
+      },
+      "items": [
+        {
+          "id": "shopping-money-vocab.1",
+          "fr": "De kassabon zit in mijn jas.",
+          "en": "The receipt is in my coat.",
+          "note": "In a shop, distinguish the object you buy, its weight or size, the discount, the total and how you pay. A kassabon is the proof of purchase and wisselgeld is the money returned after a cash payment.",
+          "ex": "De kassabon zit in mijn jas.",
+          "exEn": "The receipt is in my coat.",
+          "blank": "kassabon",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "shopping-money-vocab.2",
+          "fr": "Deze jas is deze week in de aanbieding.",
+          "en": "This coat is on special offer this week.",
+          "note": "In a shop, distinguish the object you buy, its weight or size, the discount, the total and how you pay. A kassabon is the proof of purchase and wisselgeld is the money returned after a cash payment.",
+          "ex": "Deze jas is deze week in de aanbieding.",
+          "exEn": "This coat is on special offer this week.",
+          "blank": "aanbieding",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "shopping-money-vocab.3",
+          "fr": "Hoeveel wisselgeld krijg ik terug?",
+          "en": "How much change do I get back?",
+          "note": "Wisselgeld is money returned after paying.",
+          "ex": "Hoeveel wisselgeld krijg ik terug?",
+          "exEn": "How much change do I get back?",
+          "blank": "wisselgeld",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "shopping-money-vocab.4",
+          "fr": "Ik wil een halve kilo appels.",
+          "en": "I would like half a kilo of apples.",
+          "note": "In a shop, distinguish the object you buy, its weight or size, the discount, the total and how you pay. A kassabon is the proof of purchase and wisselgeld is the money returned after a cash payment.",
+          "ex": "Ik wil een halve kilo appels.",
+          "exEn": "I would like half a kilo of apples.",
+          "blank": "halve kilo",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "shopping-money-vocab.5",
+          "fr": "Kan ik dit bedrag pinnen?",
+          "en": "Can I pay this amount by debit card?",
+          "note": "In a shop, distinguish the object you buy, its weight or size, the discount, the total and how you pay. A kassabon is the proof of purchase and wisselgeld is the money returned after a cash payment.",
+          "ex": "Kan ik dit bedrag pinnen?",
+          "exEn": "Can I pay this amount by debit card?",
+          "blank": "pinnen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "shopping-money-vocab.6",
+          "fr": "De prijs staat op het kaartje.",
+          "en": "The price is on the tag.",
+          "note": "In a shop, distinguish the object you buy, its weight or size, the discount, the total and how you pay. A kassabon is the proof of purchase and wisselgeld is the money returned after a cash payment.",
+          "ex": "De prijs staat op het kaartje.",
+          "exEn": "The price is on the tag.",
+          "blank": "prijs",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "shopping-money-vocab.7",
+          "fr": "Bij de bakker bestel ik een heel brood.",
+          "en": "I order a whole loaf at the bakery.",
+          "note": "In a shop, distinguish the object you buy, its weight or size, the discount, the total and how you pay. A kassabon is the proof of purchase and wisselgeld is the money returned after a cash payment.",
+          "ex": "Bij de bakker bestel ik een heel brood.",
+          "exEn": "I order a whole loaf at the bakery.",
+          "blank": "heel brood",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "shopping-money-vocab.8",
+          "fr": "Met deze kaart krijg je korting.",
+          "en": "This card gives you a discount.",
+          "note": "In a shop, distinguish the object you buy, its weight or size, the discount, the total and how you pay. A kassabon is the proof of purchase and wisselgeld is the money returned after a cash payment.",
+          "ex": "Met deze kaart krijg je korting.",
+          "exEn": "This card gives you a discount.",
+          "blank": "korting",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "shopping-money-vocab.9",
+          "fr": "Sorry, ik heb geen contant geld bij me.",
+          "en": "Sorry, I have no cash with me.",
+          "note": "In a shop, distinguish the object you buy, its weight or size, the discount, the total and how you pay. A kassabon is the proof of purchase and wisselgeld is the money returned after a cash payment.",
+          "ex": "Sorry, ik heb geen contant geld bij me.",
+          "exEn": "Sorry, I have no cash with me.",
+          "blank": "contant geld",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "shopping-money-vocab.10",
+          "fr": "Waar vind ik de paskamers?",
+          "en": "Where can I find the fitting rooms?",
+          "note": "In a shop, distinguish the object you buy, its weight or size, the discount, the total and how you pay. A kassabon is the proof of purchase and wisselgeld is the money returned after a cash payment.",
+          "ex": "Waar vind ik de paskamers?",
+          "exEn": "Where can I find the fitting rooms?",
+          "blank": "paskamers",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "shopping-money-vocab.p1",
+          "fr": "Deze jas is deze week in de aanbieding.",
+          "en": "on special offer",
+          "ex": "Deze jas is deze week in de aanbieding.",
+          "exEn": "This coat is on special offer this week.",
+          "options": [
+            "sold out",
+            "made to order",
+            "reserved for collection"
+          ],
+          "mode": "recognition",
+          "ask": "Deze jas is deze week in de aanbieding. — In this sentence, what does “aanbieding” mean?"
+        },
+        {
+          "id": "shopping-money-vocab.p2",
+          "fr": "Hoeveel wisselgeld krijg ik terug?",
+          "en": "change",
+          "ex": "Hoeveel wisselgeld krijg ik terug?",
+          "exEn": "How much change do I get back?",
+          "options": [
+            "delivery fee",
+            "discount",
+            "deposit"
+          ],
+          "mode": "recognition",
+          "ask": "Hoeveel wisselgeld krijg ik terug? — In this sentence, what does “wisselgeld” mean?"
+        },
+        {
+          "id": "shopping-money-vocab.p3",
+          "fr": "Deze broek past niet. Mag ik hem ruilen?",
+          "en": "exchange",
+          "ex": "Deze broek past niet. Mag ik hem ruilen?",
+          "exEn": "These trousers do not fit. May I exchange them?",
+          "options": [
+            "shorten",
+            "weigh",
+            "wrap"
+          ],
+          "mode": "recognition",
+          "ask": "Deze broek past niet. Mag ik hem ruilen? — In this sentence, what does “ruilen” mean?"
+        }
+      ]
+    },
+    {
+      "id": "travel-transport-vocab",
+      "category": "vocabulary",
+      "level": "A2",
+      "teaching": {
+        "rule": "Station information distinguishes the departure time, the platform or track, changing services and a delay. In the Netherlands, inchecken and uitchecken refer to recording the start and end of a trip with a travel card or supported payment method.",
+        "examples": [
+          {
+            "fr": "De trein vertrekt van spoor twee.",
+            "en": "The train leaves from track two.",
+            "note": "Station information distinguishes the departure time, the platform or track, changing services and a delay. In the Netherlands, inchecken and uitchecken refer to recording the start and end of a trip with a travel card or supported payment method."
+          },
+          {
+            "fr": "In Utrecht moet je overstappen.",
+            "en": "You need to change trains in Utrecht.",
+            "note": "Station information distinguishes the departure time, the platform or track, changing services and a delay. In the Netherlands, inchecken and uitchecken refer to recording the start and end of a trip with a travel card or supported payment method."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Bij de volgende halte ga ik uitstappen.",
+            "en": "I will get off at the next stop.",
+            "note": "You can uitstappen without taking another vehicle."
+          }
+        ],
+        "commonMistake": "Overstappen means changing services during a journey. Uitstappen simply means getting off, even at your final destination."
+      },
+      "items": [
+        {
+          "id": "travel-transport-vocab.1",
+          "fr": "De trein vertrekt van spoor twee.",
+          "en": "The train leaves from track two.",
+          "note": "Station information distinguishes the departure time, the platform or track, changing services and a delay. In the Netherlands, inchecken and uitchecken refer to recording the start and end of a trip with a travel card or supported payment method.",
+          "ex": "De trein vertrekt van spoor twee.",
+          "exEn": "The train leaves from track two.",
+          "blank": "spoor",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "travel-transport-vocab.2",
+          "fr": "In Utrecht moet je overstappen.",
+          "en": "You need to change trains in Utrecht.",
+          "note": "Station information distinguishes the departure time, the platform or track, changing services and a delay. In the Netherlands, inchecken and uitchecken refer to recording the start and end of a trip with a travel card or supported payment method.",
+          "ex": "In Utrecht moet je overstappen.",
+          "exEn": "You need to change trains in Utrecht.",
+          "blank": "overstappen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "travel-transport-vocab.3",
+          "fr": "Bij de volgende halte ga ik uitstappen.",
+          "en": "I will get off at the next stop.",
+          "note": "You can uitstappen without taking another vehicle.",
+          "ex": "Bij de volgende halte ga ik uitstappen.",
+          "exEn": "I will get off at the next stop.",
+          "blank": "uitstappen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "travel-transport-vocab.4",
+          "fr": "De tram heeft tien minuten vertraging.",
+          "en": "The tram is ten minutes late.",
+          "note": "Station information distinguishes the departure time, the platform or track, changing services and a delay. In the Netherlands, inchecken and uitchecken refer to recording the start and end of a trip with a travel card or supported payment method.",
+          "ex": "De tram heeft tien minuten vertraging.",
+          "exEn": "The tram is ten minutes late.",
+          "blank": "vertraging",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "travel-transport-vocab.5",
+          "fr": "Vergeet niet in te checken voor vertrek.",
+          "en": "Remember to check in before departure.",
+          "note": "Station information distinguishes the departure time, the platform or track, changing services and a delay. In the Netherlands, inchecken and uitchecken refer to recording the start and end of a trip with a travel card or supported payment method.",
+          "ex": "Vergeet niet in te checken voor vertrek.",
+          "exEn": "Remember to check in before departure.",
+          "blank": "in te checken",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "travel-transport-vocab.6",
+          "fr": "Na de rit moet je uitchecken.",
+          "en": "After the journey you must check out.",
+          "note": "Station information distinguishes the departure time, the platform or track, changing services and a delay. In the Netherlands, inchecken and uitchecken refer to recording the start and end of a trip with a travel card or supported payment method.",
+          "ex": "Na de rit moet je uitchecken.",
+          "exEn": "After the journey you must check out.",
+          "blank": "uitchecken",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "travel-transport-vocab.7",
+          "fr": "De fietsenstalling is onder het station.",
+          "en": "The cycle parking area is under the station.",
+          "note": "Station information distinguishes the departure time, the platform or track, changing services and a delay. In the Netherlands, inchecken and uitchecken refer to recording the start and end of a trip with a travel card or supported payment method.",
+          "ex": "De fietsenstalling is onder het station.",
+          "exEn": "The cycle parking area is under the station.",
+          "blank": "fietsenstalling",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "travel-transport-vocab.8",
+          "fr": "Bij welke halte stopt lijn zes?",
+          "en": "At which stop does route six stop?",
+          "note": "Station information distinguishes the departure time, the platform or track, changing services and a delay. In the Netherlands, inchecken and uitchecken refer to recording the start and end of a trip with a travel card or supported payment method.",
+          "ex": "Bij welke halte stopt lijn zes?",
+          "exEn": "At which stop does route six stop?",
+          "blank": "halte",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "travel-transport-vocab.9",
+          "fr": "Op het perron wacht een grote groep.",
+          "en": "A large group is waiting on the platform.",
+          "note": "Station information distinguishes the departure time, the platform or track, changing services and a delay. In the Netherlands, inchecken and uitchecken refer to recording the start and end of a trip with a travel card or supported payment method.",
+          "ex": "Op het perron wacht een grote groep.",
+          "exEn": "A large group is waiting on the platform.",
+          "blank": "perron",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "travel-transport-vocab.10",
+          "fr": "Ik koop een retour naar Leiden.",
+          "en": "I am buying a return ticket to Leiden.",
+          "note": "Station information distinguishes the departure time, the platform or track, changing services and a delay. In the Netherlands, inchecken and uitchecken refer to recording the start and end of a trip with a travel card or supported payment method.",
+          "ex": "Ik koop een retour naar Leiden.",
+          "exEn": "I am buying a return ticket to Leiden.",
+          "blank": "retour",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "travel-transport-vocab.p1",
+          "fr": "In Utrecht moet je overstappen.",
+          "en": "change trains",
+          "ex": "In Utrecht moet je overstappen.",
+          "exEn": "You need to change trains in Utrecht.",
+          "options": [
+            "get a refund",
+            "reserve seats",
+            "end the journey"
+          ],
+          "mode": "recognition",
+          "ask": "In Utrecht moet je overstappen. — In this sentence, what does “overstappen” mean?"
+        },
+        {
+          "id": "travel-transport-vocab.p2",
+          "fr": "De fietsenstalling is onder het station.",
+          "en": "cycle parking area",
+          "ex": "De fietsenstalling is onder het station.",
+          "exEn": "The cycle parking area is under the station.",
+          "options": [
+            "bike shop",
+            "bus shelter",
+            "ticket office"
+          ],
+          "mode": "recognition",
+          "ask": "De fietsenstalling is onder het station. — In this sentence, what does “fietsenstalling” mean?"
+        },
+        {
+          "id": "travel-transport-vocab.p3",
+          "fr": "De dienstregeling hangt naast de kaart.",
+          "en": "timetable",
+          "ex": "De dienstregeling hangt naast de kaart.",
+          "exEn": "The timetable is posted next to the map.",
+          "options": [
+            "seat reservation",
+            "station exit",
+            "fare supplement"
+          ],
+          "mode": "recognition",
+          "ask": "De dienstregeling hangt naast de kaart. — In this sentence, what does “dienstregeling” mean?"
+        }
+      ]
+    },
+    {
+      "id": "health-vocab",
+      "category": "vocabulary",
+      "level": "A2",
+      "teaching": {
+        "rule": "At the huisarts, say where it hurts and how long it has been happening. A recept can be a prescription in a medical setting. An apotheek prepares or supplies medicine, and an afspraak fixes a time for the visit.",
+        "examples": [
+          {
+            "fr": "Ik maak een afspraak bij de huisarts.",
+            "en": "I make an appointment with the GP.",
+            "note": "At the huisarts, say where it hurts and how long it has been happening. A recept can be a prescription in a medical setting. An apotheek prepares or supplies medicine, and an afspraak fixes a time for the visit."
+          },
+          {
+            "fr": "Met dit recept haal ik de medicijnen op.",
+            "en": "I collect the medicine with this prescription.",
+            "note": "At the huisarts, say where it hurts and how long it has been happening. A recept can be a prescription in a medical setting. An apotheek prepares or supplies medicine, and an afspraak fixes a time for the visit."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "De apotheek sluit om zes uur.",
+            "en": "The pharmacy closes at six.",
+            "note": "The apotheek supplies medicine; the huisarts examines patients."
+          }
+        ],
+        "commonMistake": "A huisarts is the general practitioner, not the building or the pharmacy. Use ik heb pijn in ... to identify the affected area."
+      },
+      "items": [
+        {
+          "id": "health-vocab.1",
+          "fr": "Ik maak een afspraak bij de huisarts.",
+          "en": "I make an appointment with the GP.",
+          "note": "At the huisarts, say where it hurts and how long it has been happening. A recept can be a prescription in a medical setting. An apotheek prepares or supplies medicine, and an afspraak fixes a time for the visit.",
+          "ex": "Ik maak een afspraak bij de huisarts.",
+          "exEn": "I make an appointment with the GP.",
+          "blank": "huisarts",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "health-vocab.2",
+          "fr": "Met dit recept haal ik de medicijnen op.",
+          "en": "I collect the medicine with this prescription.",
+          "note": "At the huisarts, say where it hurts and how long it has been happening. A recept can be a prescription in a medical setting. An apotheek prepares or supplies medicine, and an afspraak fixes a time for the visit.",
+          "ex": "Met dit recept haal ik de medicijnen op.",
+          "exEn": "I collect the medicine with this prescription.",
+          "blank": "recept",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "health-vocab.3",
+          "fr": "De apotheek sluit om zes uur.",
+          "en": "The pharmacy closes at six.",
+          "note": "The apotheek supplies medicine; the huisarts examines patients.",
+          "ex": "De apotheek sluit om zes uur.",
+          "exEn": "The pharmacy closes at six.",
+          "blank": "apotheek",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "health-vocab.4",
+          "fr": "Mijn dochter heeft koorts.",
+          "en": "My daughter has a fever.",
+          "note": "At the huisarts, say where it hurts and how long it has been happening. A recept can be a prescription in a medical setting. An apotheek prepares or supplies medicine, and an afspraak fixes a time for the visit.",
+          "ex": "Mijn dochter heeft koorts.",
+          "exEn": "My daughter has a fever.",
+          "blank": "koorts",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "health-vocab.5",
+          "fr": "Ik heb keelpijn sinds gisteren.",
+          "en": "I have had a sore throat since yesterday.",
+          "note": "At the huisarts, say where it hurts and how long it has been happening. A recept can be a prescription in a medical setting. An apotheek prepares or supplies medicine, and an afspraak fixes a time for the visit.",
+          "ex": "Ik heb keelpijn sinds gisteren.",
+          "exEn": "I have had a sore throat since yesterday.",
+          "blank": "keelpijn",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "health-vocab.6",
+          "fr": "Mijn enkel is dik na de val.",
+          "en": "My ankle is swollen after the fall.",
+          "note": "At the huisarts, say where it hurts and how long it has been happening. A recept can be a prescription in a medical setting. An apotheek prepares or supplies medicine, and an afspraak fixes a time for the visit.",
+          "ex": "Mijn enkel is dik na de val.",
+          "exEn": "My ankle is swollen after the fall.",
+          "blank": "enkel",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "health-vocab.7",
+          "fr": "Ik moet vaak hoesten.",
+          "en": "I have to cough often.",
+          "note": "At the huisarts, say where it hurts and how long it has been happening. A recept can be a prescription in a medical setting. An apotheek prepares or supplies medicine, and an afspraak fixes a time for the visit.",
+          "ex": "Ik moet vaak hoesten.",
+          "exEn": "I have to cough often.",
+          "blank": "hoesten",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "health-vocab.8",
+          "fr": "De arts vraagt of ik duizelig ben.",
+          "en": "The doctor asks if I am dizzy.",
+          "note": "At the huisarts, say where it hurts and how long it has been happening. A recept can be a prescription in a medical setting. An apotheek prepares or supplies medicine, and an afspraak fixes a time for the visit.",
+          "ex": "De arts vraagt of ik duizelig ben.",
+          "exEn": "The doctor asks if I am dizzy.",
+          "blank": "duizelig",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "health-vocab.9",
+          "fr": "Welke klachten hebt u?",
+          "en": "What symptoms do you have?",
+          "note": "At the huisarts, say where it hurts and how long it has been happening. A recept can be a prescription in a medical setting. An apotheek prepares or supplies medicine, and an afspraak fixes a time for the visit.",
+          "ex": "Welke klachten hebt u?",
+          "exEn": "What symptoms do you have?",
+          "blank": "klachten",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "health-vocab.10",
+          "fr": "De wachtkamer is op de eerste verdieping.",
+          "en": "The waiting room is on the first floor.",
+          "note": "At the huisarts, say where it hurts and how long it has been happening. A recept can be a prescription in a medical setting. An apotheek prepares or supplies medicine, and an afspraak fixes a time for the visit.",
+          "ex": "De wachtkamer is op de eerste verdieping.",
+          "exEn": "The waiting room is on the first floor.",
+          "blank": "wachtkamer",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "health-vocab.p1",
+          "fr": "Met dit recept haal ik de medicijnen op.",
+          "en": "prescription",
+          "ex": "Met dit recept haal ik de medicijnen op.",
+          "exEn": "I collect the medicine with this prescription.",
+          "options": [
+            "appointment card",
+            "waiting list",
+            "bill"
+          ],
+          "mode": "recognition",
+          "ask": "Met dit recept haal ik de medicijnen op. — In this sentence, what does “recept” mean?"
+        },
+        {
+          "id": "health-vocab.p2",
+          "fr": "Ik heb keelpijn sinds gisteren.",
+          "en": "a sore throat",
+          "ex": "Ik heb keelpijn sinds gisteren.",
+          "exEn": "I have had a sore throat since yesterday.",
+          "options": [
+            "a headache",
+            "an earache",
+            "a stomach ache"
+          ],
+          "mode": "recognition",
+          "ask": "Ik heb keelpijn sinds gisteren. — In this sentence, what does “keelpijn” mean?"
+        },
+        {
+          "id": "health-vocab.p3",
+          "fr": "Ik heb een pleister voor mijn vinger nodig.",
+          "en": "plaster",
+          "ex": "Ik heb een pleister voor mijn vinger nodig.",
+          "exEn": "I need a plaster for my finger.",
+          "options": [
+            "thermometer",
+            "walking stick",
+            "hot-water bottle"
+          ],
+          "mode": "recognition",
+          "ask": "Ik heb een pleister voor mijn vinger nodig. — In this sentence, what does “pleister” mean?"
+        }
+      ]
+    },
+    {
+      "id": "daily-routine-vocab",
+      "category": "vocabulary",
+      "level": "A2",
+      "teaching": {
+        "rule": "Use reflexive forms for routines such as zich aankleden, and separate a particle in a finite main-clause verb such as ik sta op. Everyday time expressions help a listener put the steps of a routine in order.",
+        "examples": [
+          {
+            "fr": "Mijn wekker gaat af om kwart over zes.",
+            "en": "My alarm goes off at a quarter past six.",
+            "note": "Use reflexive forms for routines such as zich aankleden, and separate a particle in a finite main-clause verb such as ik sta op. Everyday time expressions help a listener put the steps of a routine in order."
+          },
+          {
+            "fr": "Ik word wakker van de radio.",
+            "en": "I wake up to the radio.",
+            "note": "Use reflexive forms for routines such as zich aankleden, and separate a particle in a finite main-clause verb such as ik sta op. Everyday time expressions help a listener put the steps of a routine in order."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Pas om zeven uur sta ik op.",
+            "en": "I only get up at seven.",
+            "note": "Opstaan describes getting out of bed after waking."
+          }
+        ],
+        "commonMistake": "Distinguish wakker worden from opstaan. It is possible to wake up and stay in bed for a while."
+      },
+      "items": [
+        {
+          "id": "daily-routine-vocab.1",
+          "fr": "Mijn wekker gaat af om kwart over zes.",
+          "en": "My alarm goes off at a quarter past six.",
+          "note": "Use reflexive forms for routines such as zich aankleden, and separate a particle in a finite main-clause verb such as ik sta op. Everyday time expressions help a listener put the steps of a routine in order.",
+          "ex": "Mijn wekker gaat af om kwart over zes.",
+          "exEn": "My alarm goes off at a quarter past six.",
+          "blank": "gaat af",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "daily-routine-vocab.2",
+          "fr": "Ik word wakker van de radio.",
+          "en": "I wake up to the radio.",
+          "note": "Use reflexive forms for routines such as zich aankleden, and separate a particle in a finite main-clause verb such as ik sta op. Everyday time expressions help a listener put the steps of a routine in order.",
+          "ex": "Ik word wakker van de radio.",
+          "exEn": "I wake up to the radio.",
+          "blank": "word wakker",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "daily-routine-vocab.3",
+          "fr": "Pas om zeven uur sta ik op.",
+          "en": "I only get up at seven.",
+          "note": "Opstaan describes getting out of bed after waking.",
+          "ex": "Pas om zeven uur sta ik op.",
+          "exEn": "I only get up at seven.",
+          "blank": "sta",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "daily-routine-vocab.4",
+          "fr": "Na het douchen droog ik me af.",
+          "en": "After showering I dry myself.",
+          "note": "Use reflexive forms for routines such as zich aankleden, and separate a particle in a finite main-clause verb such as ik sta op. Everyday time expressions help a listener put the steps of a routine in order.",
+          "ex": "Na het douchen droog ik me af.",
+          "exEn": "After showering I dry myself.",
+          "blank": "droog",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "daily-routine-vocab.5",
+          "fr": "Voor het ontbijt kleed ik me aan.",
+          "en": "Before breakfast I get dressed.",
+          "note": "Use reflexive forms for routines such as zich aankleden, and separate a particle in a finite main-clause verb such as ik sta op. Everyday time expressions help a listener put the steps of a routine in order.",
+          "ex": "Voor het ontbijt kleed ik me aan.",
+          "exEn": "Before breakfast I get dressed.",
+          "blank": "kleed",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "daily-routine-vocab.6",
+          "fr": "Mijn zoon poetst zijn tanden.",
+          "en": "My son brushes his teeth.",
+          "note": "Use reflexive forms for routines such as zich aankleden, and separate a particle in a finite main-clause verb such as ik sta op. Everyday time expressions help a listener put the steps of a routine in order.",
+          "ex": "Mijn zoon poetst zijn tanden.",
+          "exEn": "My son brushes his teeth.",
+          "blank": "poetst",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "daily-routine-vocab.7",
+          "fr": "We smeren brood voor onderweg.",
+          "en": "We make sandwiches for the journey.",
+          "note": "Use reflexive forms for routines such as zich aankleden, and separate a particle in a finite main-clause verb such as ik sta op. Everyday time expressions help a listener put the steps of a routine in order.",
+          "ex": "We smeren brood voor onderweg.",
+          "exEn": "We make sandwiches for the journey.",
+          "blank": "smeren",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "daily-routine-vocab.8",
+          "fr": "Na het werk haal ik de kinderen op.",
+          "en": "After work I pick the children up.",
+          "note": "Use reflexive forms for routines such as zich aankleden, and separate a particle in a finite main-clause verb such as ik sta op. Everyday time expressions help a listener put the steps of a routine in order.",
+          "ex": "Na het werk haal ik de kinderen op.",
+          "exEn": "After work I pick the children up.",
+          "blank": "haal",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "daily-routine-vocab.9",
+          "fr": "Voor het eten dek ik de tafel.",
+          "en": "Before dinner I set the table.",
+          "note": "Use reflexive forms for routines such as zich aankleden, and separate a particle in a finite main-clause verb such as ik sta op. Everyday time expressions help a listener put the steps of a routine in order.",
+          "ex": "Voor het eten dek ik de tafel.",
+          "exEn": "Before dinner I set the table.",
+          "blank": "dek",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "daily-routine-vocab.10",
+          "fr": "Ik ga naar bed als ik moe ben.",
+          "en": "I go to bed when I am tired.",
+          "note": "Use reflexive forms for routines such as zich aankleden, and separate a particle in a finite main-clause verb such as ik sta op. Everyday time expressions help a listener put the steps of a routine in order.",
+          "ex": "Ik ga naar bed als ik moe ben.",
+          "exEn": "I go to bed when I am tired.",
+          "blank": "ga naar bed",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "daily-routine-vocab.p1",
+          "fr": "Mijn wekker gaat af om kwart over zes.",
+          "en": "goes off",
+          "ex": "Mijn wekker gaat af om kwart over zes.",
+          "exEn": "My alarm goes off at a quarter past six.",
+          "options": [
+            "runs slow",
+            "stops working",
+            "gets set"
+          ],
+          "mode": "recognition",
+          "ask": "Mijn wekker gaat af om kwart over zes. — In this sentence, what does “gaat af” mean?"
+        },
+        {
+          "id": "daily-routine-vocab.p2",
+          "fr": "Mijn zoon poetst zijn tanden.",
+          "en": "brushes",
+          "ex": "Mijn zoon poetst zijn tanden.",
+          "exEn": "My son brushes his teeth.",
+          "options": [
+            "counts",
+            "checks",
+            "loses"
+          ],
+          "mode": "recognition",
+          "ask": "Mijn zoon poetst zijn tanden. — In this sentence, what does “poetst” mean?"
+        },
+        {
+          "id": "daily-routine-vocab.p3",
+          "fr": "Na het ontbijt ruim ik de keuken op.",
+          "en": "After breakfast I tidy the kitchen.",
+          "ex": "Na het ontbijt ruim ik de keuken op.",
+          "exEn": "After breakfast I tidy the kitchen.",
+          "options": [
+            "After breakfast I leave the kitchen.",
+            "Before breakfast I tidy the kitchen.",
+            "After lunch I clean the bathroom."
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "leisure-sports-vocab",
+      "category": "vocabulary",
+      "level": "A2",
+      "teaching": {
+        "rule": "Free-time vocabulary distinguishes an activity, a club you join, a match and a practice session. Use op with some organised activities, such as op voetbal zitten, and naar for going to a venue or an event.",
+        "examples": [
+          {
+            "fr": "Op woensdag heeft mijn team training.",
+            "en": "My team has practice on Wednesdays.",
+            "note": "Free-time vocabulary distinguishes an activity, a club you join, a match and a practice session. Use op with some organised activities, such as op voetbal zitten, and naar for going to a venue or an event."
+          },
+          {
+            "fr": "Zondag spelen we een wedstrijd.",
+            "en": "We play a match on Sunday.",
+            "note": "Free-time vocabulary distinguishes an activity, a club you join, a match and a practice session. Use op with some organised activities, such as op voetbal zitten, and naar for going to a venue or an event."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Mijn zus is lid van een vereniging.",
+            "en": "My sister belongs to a club.",
+            "note": "A vereniging is an organisation you can join."
+          }
+        ],
+        "commonMistake": "Training is practice; a wedstrijd is a match or competition. They can happen on different days at the same club."
+      },
+      "items": [
+        {
+          "id": "leisure-sports-vocab.1",
+          "fr": "Op woensdag heeft mijn team training.",
+          "en": "My team has practice on Wednesdays.",
+          "note": "Free-time vocabulary distinguishes an activity, a club you join, a match and a practice session. Use op with some organised activities, such as op voetbal zitten, and naar for going to a venue or an event.",
+          "ex": "Op woensdag heeft mijn team training.",
+          "exEn": "My team has practice on Wednesdays.",
+          "blank": "training",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "leisure-sports-vocab.2",
+          "fr": "Zondag spelen we een wedstrijd.",
+          "en": "We play a match on Sunday.",
+          "note": "Free-time vocabulary distinguishes an activity, a club you join, a match and a practice session. Use op with some organised activities, such as op voetbal zitten, and naar for going to a venue or an event.",
+          "ex": "Zondag spelen we een wedstrijd.",
+          "exEn": "We play a match on Sunday.",
+          "blank": "wedstrijd",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "leisure-sports-vocab.3",
+          "fr": "Mijn zus is lid van een vereniging.",
+          "en": "My sister belongs to a club.",
+          "note": "A vereniging is an organisation you can join.",
+          "ex": "Mijn zus is lid van een vereniging.",
+          "exEn": "My sister belongs to a club.",
+          "blank": "vereniging",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "leisure-sports-vocab.4",
+          "fr": "In mijn vrije tijd ga ik graag wielrennen.",
+          "en": "In my free time I enjoy road cycling.",
+          "note": "Free-time vocabulary distinguishes an activity, a club you join, a match and a practice session. Use op with some organised activities, such as op voetbal zitten, and naar for going to a venue or an event.",
+          "ex": "In mijn vrije tijd ga ik graag wielrennen.",
+          "exEn": "In my free time I enjoy road cycling.",
+          "blank": "wielrennen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "leisure-sports-vocab.5",
+          "fr": "We gaan vanavond uit eten.",
+          "en": "We are going out for dinner this evening.",
+          "note": "Free-time vocabulary distinguishes an activity, a club you join, a match and a practice session. Use op with some organised activities, such as op voetbal zitten, and naar for going to a venue or an event.",
+          "ex": "We gaan vanavond uit eten.",
+          "exEn": "We are going out for dinner this evening.",
+          "blank": "uit eten",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "leisure-sports-vocab.6",
+          "fr": "Hij schaatst op de ijsbaan.",
+          "en": "He skates at the ice rink.",
+          "note": "Free-time vocabulary distinguishes an activity, a club you join, a match and a practice session. Use op with some organised activities, such as op voetbal zitten, and naar for going to a venue or an event.",
+          "ex": "Hij schaatst op de ijsbaan.",
+          "exEn": "He skates at the ice rink.",
+          "blank": "schaatst",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "leisure-sports-vocab.7",
+          "fr": "Ik leen een bal van mijn teamgenoot.",
+          "en": "I borrow a ball from my teammate.",
+          "note": "Free-time vocabulary distinguishes an activity, a club you join, a match and a practice session. Use op with some organised activities, such as op voetbal zitten, and naar for going to a venue or an event.",
+          "ex": "Ik leen een bal van mijn teamgenoot.",
+          "exEn": "I borrow a ball from my teammate.",
+          "blank": "teamgenoot",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "leisure-sports-vocab.8",
+          "fr": "Na schooltijd gaat Noor zwemmen.",
+          "en": "After school, Noor goes swimming.",
+          "note": "Free-time vocabulary distinguishes an activity, a club you join, a match and a practice session. Use op with some organised activities, such as op voetbal zitten, and naar for going to a venue or an event.",
+          "ex": "Na schooltijd gaat Noor zwemmen.",
+          "exEn": "After school, Noor goes swimming.",
+          "blank": "zwemmen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "leisure-sports-vocab.9",
+          "fr": "Voor het concert koop ik twee kaartjes.",
+          "en": "I am buying two tickets for the concert.",
+          "note": "Free-time vocabulary distinguishes an activity, a club you join, a match and a practice session. Use op with some organised activities, such as op voetbal zitten, and naar for going to a venue or an event.",
+          "ex": "Voor het concert koop ik twee kaartjes.",
+          "exEn": "I am buying two tickets for the concert.",
+          "blank": "kaartjes",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "leisure-sports-vocab.10",
+          "fr": "We volgen een dansles in de buurt.",
+          "en": "We take a dance class nearby.",
+          "note": "Free-time vocabulary distinguishes an activity, a club you join, a match and a practice session. Use op with some organised activities, such as op voetbal zitten, and naar for going to a venue or an event.",
+          "ex": "We volgen een dansles in de buurt.",
+          "exEn": "We take a dance class nearby.",
+          "blank": "dansles",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "leisure-sports-vocab.p1",
+          "fr": "Op woensdag heeft mijn team training.",
+          "en": "practice",
+          "ex": "Op woensdag heeft mijn team training.",
+          "exEn": "My team has practice on Wednesdays.",
+          "options": [
+            "a final",
+            "an awards ceremony",
+            "a day off"
+          ],
+          "mode": "recognition",
+          "ask": "Op woensdag heeft mijn team training. — In this sentence, what does “training” mean?"
+        },
+        {
+          "id": "leisure-sports-vocab.p2",
+          "fr": "Ik leen een bal van mijn teamgenoot.",
+          "en": "teammate",
+          "ex": "Ik leen een bal van mijn teamgenoot.",
+          "exEn": "I borrow a ball from my teammate.",
+          "options": [
+            "opponent",
+            "coach",
+            "spectator"
+          ],
+          "mode": "recognition",
+          "ask": "Ik leen een bal van mijn teamgenoot. — In this sentence, what does “teamgenoot” mean?"
+        },
+        {
+          "id": "leisure-sports-vocab.p3",
+          "fr": "De scheidsrechter fluit aan het einde van de wedstrijd.",
+          "en": "referee",
+          "ex": "De scheidsrechter fluit aan het einde van de wedstrijd.",
+          "exEn": "The referee blows the whistle at the end of the match.",
+          "options": [
+            "goalkeeper",
+            "captain",
+            "commentator"
+          ],
+          "mode": "recognition",
+          "ask": "De scheidsrechter fluit aan het einde van de wedstrijd. — In this sentence, what does “scheidsrechter” mean?"
+        }
+      ]
+    },
+    {
+      "id": "describing-people",
+      "category": "vocabulary",
+      "level": "A2",
+      "teaching": {
+        "rule": "Describe a person using a physical feature, clothes or a character trait. A descriptive adjective after zijn keeps its basic form, while an adjective before a noun may acquire -e. Use heeft for visible features such as hair or a beard.",
+        "examples": [
+          {
+            "fr": "Mijn buurman heeft een korte baard.",
+            "en": "My neighbour has a short beard.",
+            "note": "Describe a person using a physical feature, clothes or a character trait. A descriptive adjective after zijn keeps its basic form, while an adjective before a noun may acquire -e. Use heeft for visible features such as hair or a beard."
+          },
+          {
+            "fr": "De nieuwe trainer is erg geduldig.",
+            "en": "The new coach is very patient.",
+            "note": "Describe a person using a physical feature, clothes or a character trait. A descriptive adjective after zijn keeps its basic form, while an adjective before a noun may acquire -e. Use heeft for visible features such as hair or a beard."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ze heeft krullend haar.",
+            "en": "She has curly hair.",
+            "note": "Haar is a singular het-word here, with no article or adjective ending."
+          }
+        ],
+        "commonMistake": "Compare haar and haren. For someone's hair as a whole, Dutch commonly uses haar in the singular, as in ze heeft lang haar."
+      },
+      "items": [
+        {
+          "id": "describing-people.1",
+          "fr": "Mijn buurman heeft een korte baard.",
+          "en": "My neighbour has a short beard.",
+          "note": "Describe a person using a physical feature, clothes or a character trait. A descriptive adjective after zijn keeps its basic form, while an adjective before a noun may acquire -e. Use heeft for visible features such as hair or a beard.",
+          "ex": "Mijn buurman heeft een korte baard.",
+          "exEn": "My neighbour has a short beard.",
+          "blank": "baard",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "describing-people.2",
+          "fr": "De nieuwe trainer is erg geduldig.",
+          "en": "The new coach is very patient.",
+          "note": "Describe a person using a physical feature, clothes or a character trait. A descriptive adjective after zijn keeps its basic form, while an adjective before a noun may acquire -e. Use heeft for visible features such as hair or a beard.",
+          "ex": "De nieuwe trainer is erg geduldig.",
+          "exEn": "The new coach is very patient.",
+          "blank": "geduldig",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "describing-people.3",
+          "fr": "Ze heeft krullend haar.",
+          "en": "She has curly hair.",
+          "note": "Haar is a singular het-word here, with no article or adjective ending.",
+          "ex": "Ze heeft krullend haar.",
+          "exEn": "She has curly hair.",
+          "blank": "krullend",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "describing-people.4",
+          "fr": "De vriendelijke vrouw wijst ons de weg.",
+          "en": "The friendly woman shows us the way.",
+          "note": "Describe a person using a physical feature, clothes or a character trait. A descriptive adjective after zijn keeps its basic form, while an adjective before a noun may acquire -e. Use heeft for visible features such as hair or a beard.",
+          "ex": "De vriendelijke vrouw wijst ons de weg.",
+          "exEn": "The friendly woman shows us the way.",
+          "blank": "vriendelijke",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "describing-people.5",
+          "fr": "Hij draagt een ronde bril.",
+          "en": "He wears round glasses.",
+          "note": "Describe a person using a physical feature, clothes or a character trait. A descriptive adjective after zijn keeps its basic form, while an adjective before a noun may acquire -e. Use heeft for visible features such as hair or a beard.",
+          "ex": "Hij draagt een ronde bril.",
+          "exEn": "He wears round glasses.",
+          "blank": "bril",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "describing-people.6",
+          "fr": "Mijn zus is vrij verlegen bij nieuwe mensen.",
+          "en": "My sister is rather shy with new people.",
+          "note": "Describe a person using a physical feature, clothes or a character trait. A descriptive adjective after zijn keeps its basic form, while an adjective before a noun may acquire -e. Use heeft for visible features such as hair or a beard.",
+          "ex": "Mijn zus is vrij verlegen bij nieuwe mensen.",
+          "exEn": "My sister is rather shy with new people.",
+          "blank": "verlegen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "describing-people.7",
+          "fr": "Ik herken hem aan zijn brede schouders.",
+          "en": "I recognise him by his broad shoulders.",
+          "note": "Describe a person using a physical feature, clothes or a character trait. A descriptive adjective after zijn keeps its basic form, while an adjective before a noun may acquire -e. Use heeft for visible features such as hair or a beard.",
+          "ex": "Ik herken hem aan zijn brede schouders.",
+          "exEn": "I recognise him by his broad shoulders.",
+          "blank": "schouders",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "describing-people.8",
+          "fr": "Haar vingers zijn lang en dun.",
+          "en": "Her fingers are long and thin.",
+          "note": "Describe a person using a physical feature, clothes or a character trait. A descriptive adjective after zijn keeps its basic form, while an adjective before a noun may acquire -e. Use heeft for visible features such as hair or a beard.",
+          "ex": "Haar vingers zijn lang en dun.",
+          "exEn": "Her fingers are long and thin.",
+          "blank": "lang",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "describing-people.9",
+          "fr": "Mijn collega is eerlijk over fouten.",
+          "en": "My colleague is honest about mistakes.",
+          "note": "Describe a person using a physical feature, clothes or a character trait. A descriptive adjective after zijn keeps its basic form, while an adjective before a noun may acquire -e. Use heeft for visible features such as hair or a beard.",
+          "ex": "Mijn collega is eerlijk over fouten.",
+          "exEn": "My colleague is honest about mistakes.",
+          "blank": "eerlijk",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "describing-people.10",
+          "fr": "De jongen met sproeten zit vooraan.",
+          "en": "The boy with freckles sits at the front.",
+          "note": "Describe a person using a physical feature, clothes or a character trait. A descriptive adjective after zijn keeps its basic form, while an adjective before a noun may acquire -e. Use heeft for visible features such as hair or a beard.",
+          "ex": "De jongen met sproeten zit vooraan.",
+          "exEn": "The boy with freckles sits at the front.",
+          "blank": "sproeten",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "describing-people.p1",
+          "fr": "Ze heeft krullend haar.",
+          "en": "curly",
+          "ex": "Ze heeft krullend haar.",
+          "exEn": "She has curly hair.",
+          "options": [
+            "straight",
+            "blond",
+            "short"
+          ],
+          "mode": "recognition",
+          "ask": "Ze heeft krullend haar. — In this sentence, what does “krullend” mean?"
+        },
+        {
+          "id": "describing-people.p2",
+          "fr": "Mijn zus is vrij verlegen bij nieuwe mensen.",
+          "en": "shy",
+          "ex": "Mijn zus is vrij verlegen bij nieuwe mensen.",
+          "exEn": "My sister is rather shy with new people.",
+          "options": [
+            "noisy",
+            "impatient",
+            "careless"
+          ],
+          "mode": "recognition",
+          "ask": "Mijn zus is vrij verlegen bij nieuwe mensen. — In this sentence, what does “verlegen” mean?"
+        },
+        {
+          "id": "describing-people.p3",
+          "fr": "Onze buurvrouw is behulpzaam; ze draagt vaak mijn tas.",
+          "en": "helpful",
+          "ex": "Onze buurvrouw is behulpzaam; ze draagt vaak mijn tas.",
+          "exEn": "Our neighbour is helpful; she often carries my bag.",
+          "options": [
+            "absent-minded",
+            "jealous",
+            "stubborn"
+          ],
+          "mode": "recognition",
+          "ask": "Onze buurvrouw is behulpzaam; ze draagt vaak mijn tas. — In this sentence, what does “behulpzaam” mean?"
         }
       ]
     }

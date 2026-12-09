@@ -363,7 +363,7 @@
             "It is a polite form of address.",
             "It is a personal name."
           ],
-          "ask": "Why does Schwimmen begin with a capital here?"
+          "ask": "Das Schwimmen macht mir Spaß. — Why does Schwimmen begin with a capital here?"
         }
       ]
     },
@@ -1426,7 +1426,7 @@
             "Am der Kurs nächsten Montag beginnt."
           ],
           "mode": "recognition",
-          "ask": "Which statement says that the course starts next Monday?"
+          "ask": "Der Kurs • beginnen • am nächsten Montag — Which statement says that the course starts next Monday?"
         },
         {
           "id": "verb-second-word-order.p2",
@@ -1440,7 +1440,7 @@
             "Der Zug kommt jetzt."
           ],
           "mode": "recognition",
-          "ask": "Start the statement with Jetzt. Which order works?"
+          "ask": "jetzt • der Zug • kommen — Start the statement with Jetzt. Which order works?"
         },
         {
           "id": "verb-second-word-order.p3",
@@ -1454,7 +1454,7 @@
             "Nach ruft dem Essen Nina an.",
             "Nach dem Essen an Nina ruft."
           ],
-          "ask": "Build a statement starting with Nach dem Essen. Which order works?"
+          "ask": "Nach dem Essen • Nina • anrufen — Build a statement starting with Nach dem Essen. Which order works?"
         }
       ]
     },
@@ -1610,7 +1610,7 @@
             "Wie heißt du?",
             "Wer kommt heute?"
           ],
-          "ask": "Which question asks about a person's origin?"
+          "ask": "das Herkunftsland — Which question asks about a person's origin?"
         },
         {
           "id": "questions-w-and-verb-first.p2",
@@ -1624,7 +1624,7 @@
             "Wie schmeckt das Brot?"
           ],
           "mode": "recognition",
-          "ask": "Which question asks for the price?"
+          "ask": "der Preis — Which question asks for the price?"
         },
         {
           "id": "questions-w-and-verb-first.p3",
@@ -1638,7 +1638,7 @@
             "Wer arbeitet bei der Post?",
             "Wann öffnet die Post?"
           ],
-          "ask": "Which question asks what time the post office closes?"
+          "ask": "die Schließzeit — Which question asks what time the post office closes?"
         }
       ]
     },
@@ -3269,7 +3269,7 @@
             "Bleiben Sie bitte im Haus!",
             "Wir bleiben im Haus."
           ],
-          "ask": "Which command addresses several friends together?"
+          "ask": "mehrere Freunde — Which command addresses several friends together?"
         }
       ]
     },
@@ -3972,7 +3972,7 @@
             "aber",
             "denn"
           ],
-          "ask": "You need both things. Which word joins them?"
+          "ask": "Wir brauchen Brot ___ Butter. — You need both things. Which word joins them?"
         },
         {
           "id": "coordinating-conjunctions.p2",
@@ -3986,7 +3986,7 @@
             "denn",
             "weil"
           ],
-          "ask": "Offer a choice between two drinks. Which word fits?"
+          "ask": "Möchtest du Tee ___ Saft? — Offer a choice between two drinks. Which word fits?"
         },
         {
           "id": "coordinating-conjunctions.p3",
@@ -4000,7 +4000,7 @@
             "und",
             "denn"
           ],
-          "ask": "Choose the connector that explicitly marks a contrast."
+          "ask": "Es ist kalt, ___ die Sonne scheint. — Choose the connector that explicitly marks a contrast."
         }
       ]
     },
@@ -7241,7 +7241,7 @@
             "sind"
           ],
           "mode": "recognition",
-          "ask": "Which word means to offer and has a long first vowel?"
+          "ask": "Wir ___ Hilfe an. — Which word means to offer and has a long first vowel?"
         },
         {
           "id": "vowel-length.p2",
@@ -7255,7 +7255,7 @@
             "Stamm"
           ],
           "mode": "recognition",
-          "ask": "Which word means state and has a long vowel?"
+          "ask": "ein Land mit einer Regierung — Which word means state and has a long vowel?"
         },
         {
           "id": "vowel-length.p3",
@@ -7269,7 +7269,7 @@
             "Brett",
             "Bettchen"
           ],
-          "ask": "Which spelling means a flower bed and has a long vowel?"
+          "ask": "Wir säen Blumen ins ___. — Which spelling means a flower bed and has a long vowel?"
         }
       ]
     },
@@ -7425,7 +7425,7 @@
             "Schein"
           ],
           "mode": "recognition",
-          "ask": "Which word means already?"
+          "ask": "bereits — Which word means already?"
         },
         {
           "id": "umlauts.p2",
@@ -7439,7 +7439,7 @@
             "Vogels"
           ],
           "mode": "recognition",
-          "ask": "What is the plural of Vogel?"
+          "ask": "ein Vogel, mehrere ___ — What is the plural of Vogel?"
         },
         {
           "id": "umlauts.p3",
@@ -7453,7 +7453,7 @@
             "Biero"
           ],
           "mode": "recognition",
-          "ask": "Which spelling preserves the umlaut when ü cannot be typed?"
+          "ask": "Büro — Which spelling preserves the umlaut when ü cannot be typed?"
         }
       ]
     },
@@ -7637,7 +7637,7 @@
             "Kinder"
           ],
           "mode": "recognition",
-          "ask": "Which word switches from back ch in the singular to front ch in the plural?"
+          "ask": "ein Buch, zwei ___ — Which word switches from back ch in the singular to front ch in the plural?"
         }
       ]
     },
@@ -7793,7 +7793,7 @@
             "Ring"
           ],
           "mode": "recognition",
-          "ask": "Which word has a written final d that sounds like t?"
+          "ask": "die Räder, ein ___ — Which word has a written final d that sounds like t?"
         },
         {
           "id": "final-devoicing.p2",
@@ -7807,7 +7807,7 @@
             "Haare"
           ],
           "mode": "recognition",
-          "ask": "Which plural helps explain the spelling of Hund?"
+          "ask": "der Hund — Which plural helps explain the spelling of Hund?"
         },
         {
           "id": "final-devoicing.p3",
@@ -8005,7 +8005,7 @@
             "rot"
           ],
           "mode": "recognition",
-          "ask": "Which word has r after a long vowel?"
+          "ask": "langes O + r — Which word has r after a long vowel?"
         }
       ]
     },
@@ -8727,7 +8727,7 @@
             "Dein Vater ist da?"
           ],
           "mode": "recognition",
-          "ask": "Which is an open information question?"
+          "ask": "eine Frage nach dem Arbeitsort — Which is an open information question?"
         },
         {
           "id": "question-intonation.p3",
@@ -8741,7 +8741,7 @@
             "Um drei Uhr."
           ],
           "mode": "recognition",
-          "ask": "Which reply gives the information that Wer brings into focus?"
+          "ask": "Wer bringt den Kuchen? — Which reply gives the information that Wer brings into focus?"
         }
       ]
     },
@@ -11621,7 +11621,7 @@
             "wir bleiben hier"
           ],
           "mode": "recognition",
-          "ask": "Which order completes Wenn es regnet, ___?"
+          "ask": "Wenn es regnet, ___ . — Which order completes Wenn es regnet, ___?"
         },
         {
           "id": "verb-final-subordinate-clauses.p2",
@@ -11635,7 +11635,7 @@
             "geholt ab"
           ],
           "mode": "recognition",
-          "ask": "Which ending follows weil Anna mich ...?"
+          "ask": "Ich warte, weil Anna mich ___ . — Which ending follows weil Anna mich ...?"
         },
         {
           "id": "verb-final-subordinate-clauses.p3",
@@ -11649,7 +11649,7 @@
             "möchte spreche"
           ],
           "mode": "recognition",
-          "ask": "Which words finish weil ich Deutsch ...?"
+          "ask": "Ich lerne, weil ich Deutsch ___ . — Which words finish weil ich Deutsch ...?"
         }
       ]
     },
@@ -13618,7 +13618,7 @@
             "denn",
             "oder"
           ],
-          "ask": "Replace the rejected ingredient with the right one. Which connector does that?"
+          "ask": "Wir brauchen nicht Zucker, ___ Salz. — Replace the rejected ingredient with the right one. Which connector does that?"
         },
         {
           "id": "sondern-vs-aber.p2",
@@ -13632,7 +13632,7 @@
             "denn",
             "oder"
           ],
-          "ask": "Add a contrasting disadvantage, without correcting the first statement. Which connector fits?"
+          "ask": "Das Zimmer ist hell, ___ ziemlich laut. — Add a contrasting disadvantage, without correcting the first statement. Which connector fits?"
         },
         {
           "id": "sondern-vs-aber.p3",
@@ -15979,7 +15979,7 @@
             "a compulsory long h after the vowel",
             "an extra full syllable between the words"
           ],
-          "ask": "When the stressed noun Ei begins after das, which onset may you hear?"
+          "ask": "das Ei — When the stressed noun Ei begins after das, which onset may you hear?"
         },
         {
           "id": "glottal-stop-onsets.p2",
@@ -16007,7 +16007,7 @@
             "Abende and Sen"
           ],
           "mode": "recognition",
-          "ask": "Which pair of word parts makes Abendessen?"
+          "ask": "Das ist unser ___. — Which pair of word parts makes Abendessen?"
         }
       ]
     },
@@ -16191,7 +16191,7 @@
             "-em"
           ],
           "mode": "recognition",
-          "ask": "Which ending in Wasser is usually pronounced as an unstressed vowel-like sound?"
+          "ask": "Das ___ läuft. — Which ending in Wasser is usually pronounced as an unstressed vowel-like sound?"
         }
       ]
     },
@@ -16349,7 +16349,7 @@
             "k then v"
           ],
           "mode": "recognition",
-          "ask": "Which sounds begin Zeit?"
+          "ask": "Die ___ reicht noch. — Which sounds begin Zeit?"
         },
         {
           "id": "affricates-and-clusters.p2",
@@ -16363,7 +16363,7 @@
             "k then s"
           ],
           "mode": "recognition",
-          "ask": "Which sounds begin Pferd?"
+          "ask": "Ein ___ läuft los. — Which sounds begin Pferd?"
         },
         {
           "id": "affricates-and-clusters.p3",
@@ -16377,7 +16377,7 @@
             "la"
           ],
           "mode": "recognition",
-          "ask": "Which letters represent ts in Platz?"
+          "ask": "Der ___ ist besetzt. — Which letters represent ts in Platz?"
         }
       ]
     },
@@ -16541,7 +16541,7 @@
             "ts"
           ],
           "mode": "recognition",
-          "ask": "In Swiss standard spelling, which letter sequence replaces ß in Straße?"
+          "ask": "In der Schweiz schreibt man ___. — In Swiss standard spelling, which letter sequence replaces ß in Straße?"
         },
         {
           "id": "s-sounds.p2",
@@ -16555,7 +16555,7 @@
             "an unstressed schwa"
           ],
           "mode": "recognition",
-          "ask": "What is the stressed vowel in Tasse like?"
+          "ask": "Die ___ steht im Schrank. — What is the stressed vowel in Tasse like?"
         },
         {
           "id": "s-sounds.p3",
@@ -16569,7 +16569,7 @@
             "grots"
           ],
           "mode": "recognition",
-          "ask": "When writing in Switzerland, which spelling corresponds to groß?"
+          "ask": "Der Koffer ist ___. — When writing in Switzerland, which spelling corresponds to groß?"
         }
       ]
     },
@@ -16739,7 +16739,7 @@
             "the r at the end of both words",
             "the long vowel in both words"
           ],
-          "ask": "Compare stressed Paar and Bar in the same speaker's carefully articulated German Standard German. Which onset typically has the stronger puff of air?"
+          "ask": "Paar – Bar — Compare stressed Paar and Bar in the same speaker's carefully articulated German Standard German. Which onset typically has the stronger puff of air?"
         },
         {
           "id": "aspirated-fortis-plosives.p3",
@@ -16935,7 +16935,7 @@
             "denn"
           ],
           "mode": "recognition",
-          "ask": "Which opening signals the next step in time?"
+          "ask": "Wir essen, ___ gehen wir heim. — Which opening signals the next step in time?"
         }
       ]
     },

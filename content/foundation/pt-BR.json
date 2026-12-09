@@ -5431,6 +5431,1816 @@
           "exEn": "The sky was cloudy in the morning."
         }
       ]
+    },
+    {
+      "id": "places-town-vocab",
+      "category": "vocabulary",
+      "level": "A1",
+      "teaching": {
+        "rule": "Read the sign and connect it to the service. A padaria sells bread, a farmácia sells medicines, and ponto de ônibus is a bus stop. Rodoviária names a terminal for buses between cities.",
+        "examples": [
+          {
+            "fr": "A padaria abre às seis.",
+            "en": "The bakery opens at six.",
+            "note": "Read the sign and connect it to the service. A padaria sells bread, a farmácia sells medicines, and ponto de ônibus is a bus stop. Rodoviária names a terminal for buses between cities."
+          },
+          {
+            "fr": "Encontrei o remédio na farmácia.",
+            "en": "I found the medicine at the pharmacy.",
+            "note": "Read the sign and connect it to the service. A padaria sells bread, a farmácia sells medicines, and ponto de ônibus is a bus stop. Rodoviária names a terminal for buses between cities."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Espero no ponto de ônibus.",
+            "en": "I wait at the bus stop.",
+            "note": "Read the sign and connect it to the service. A padaria sells bread, a farmácia sells medicines, and ponto de ônibus is a bus stop. Rodoviária names a terminal for buses between cities."
+          }
+        ],
+        "commonMistake": "An ônibus is a vehicle. Ponto de ônibus is where you wait for it. Say o ponto de ônibus when using the definite article."
+      },
+      "items": [
+        {
+          "id": "places-town-vocab.1",
+          "fr": "A padaria abre às seis.",
+          "en": "The bakery opens at six.",
+          "note": "Read the sign and connect it to the service. A padaria sells bread, a farmácia sells medicines, and ponto de ônibus is a bus stop. Rodoviária names a terminal for buses between cities.",
+          "ex": "A padaria abre às seis.",
+          "exEn": "The bakery opens at six.",
+          "blank": "padaria",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "places-town-vocab.2",
+          "fr": "Encontrei o remédio na farmácia.",
+          "en": "I found the medicine at the pharmacy.",
+          "note": "Read the sign and connect it to the service. A padaria sells bread, a farmácia sells medicines, and ponto de ônibus is a bus stop. Rodoviária names a terminal for buses between cities.",
+          "ex": "Encontrei o remédio na farmácia.",
+          "exEn": "I found the medicine at the pharmacy.",
+          "blank": "farmácia",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "places-town-vocab.3",
+          "fr": "Espero no ponto de ônibus.",
+          "en": "I wait at the bus stop.",
+          "note": "Read the sign and connect it to the service. A padaria sells bread, a farmácia sells medicines, and ponto de ônibus is a bus stop. Rodoviária names a terminal for buses between cities.",
+          "ex": "Espero no ponto de ônibus.",
+          "exEn": "I wait at the bus stop.",
+          "blank": "ponto",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "places-town-vocab.4",
+          "fr": "A rodoviária fica longe.",
+          "en": "The bus terminal is far away.",
+          "note": "Read the sign and connect it to the service. A padaria sells bread, a farmácia sells medicines, and ponto de ônibus is a bus stop. Rodoviária names a terminal for buses between cities.",
+          "ex": "A rodoviária fica longe.",
+          "exEn": "The bus terminal is far away.",
+          "blank": "rodoviária",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "places-town-vocab.5",
+          "fr": "Vou ao banco pagar a conta.",
+          "en": "I'm going to the bank to pay the bill.",
+          "note": "Read the sign and connect it to the service. A padaria sells bread, a farmácia sells medicines, and ponto de ônibus is a bus stop. Rodoviária names a terminal for buses between cities.",
+          "ex": "Vou ao banco pagar a conta.",
+          "exEn": "I'm going to the bank to pay the bill.",
+          "blank": "banco",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "places-town-vocab.6",
+          "fr": "O mercado vende frutas.",
+          "en": "The market sells fruit.",
+          "note": "Read the sign and connect it to the service. A padaria sells bread, a farmácia sells medicines, and ponto de ônibus is a bus stop. Rodoviária names a terminal for buses between cities.",
+          "ex": "O mercado vende frutas.",
+          "exEn": "The market sells fruit.",
+          "blank": "mercado",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "places-town-vocab.7",
+          "fr": "As crianças brincam na praça.",
+          "en": "The children play in the square.",
+          "note": "Read the sign and connect it to the service. A padaria sells bread, a farmácia sells medicines, and ponto de ônibus is a bus stop. Rodoviária names a terminal for buses between cities.",
+          "ex": "As crianças brincam na praça.",
+          "exEn": "The children play in the square.",
+          "blank": "praça",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "places-town-vocab.8",
+          "fr": "A escola fica ao lado.",
+          "en": "The school is next door.",
+          "note": "Read the sign and connect it to the service. A padaria sells bread, a farmácia sells medicines, and ponto de ônibus is a bus stop. Rodoviária names a terminal for buses between cities.",
+          "ex": "A escola fica ao lado.",
+          "exEn": "The school is next door.",
+          "blank": "escola",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "places-town-vocab.9",
+          "fr": "Há livros na biblioteca.",
+          "en": "There are books in the library.",
+          "note": "Read the sign and connect it to the service. A padaria sells bread, a farmácia sells medicines, and ponto de ônibus is a bus stop. Rodoviária names a terminal for buses between cities.",
+          "ex": "Há livros na biblioteca.",
+          "exEn": "There are books in the library.",
+          "blank": "biblioteca",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "places-town-vocab.10",
+          "fr": "Meu ônibus sai da estação.",
+          "en": "My bus leaves from the station.",
+          "note": "Read the sign and connect it to the service. A padaria sells bread, a farmácia sells medicines, and ponto de ônibus is a bus stop. Rodoviária names a terminal for buses between cities.",
+          "ex": "Meu ônibus sai da estação.",
+          "exEn": "My bus leaves from the station.",
+          "blank": "estação",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "places-town-vocab.p1",
+          "fr": "Quero comprar pão fresco.",
+          "ask": "Where should you go to buy bread? «Quero comprar pão fresco.»",
+          "en": "à padaria",
+          "options": [
+            "à escola",
+            "à farmácia",
+            "ao banco"
+          ],
+          "ex": "Passei na padaria antes do trabalho.",
+          "exEn": "I stopped by the bakery before work."
+        },
+        {
+          "id": "places-town-vocab.p2",
+          "fr": "Ponto de ônibus",
+          "ask": "What does this sign identify? «Ponto de ônibus»",
+          "en": "a bus stop",
+          "options": [
+            "a bus ticket",
+            "a taxi rank",
+            "a train station"
+          ],
+          "ex": "O ponto de ônibus mudou.",
+          "exEn": "The bus stop has moved."
+        },
+        {
+          "id": "places-town-vocab.p3",
+          "fr": "Preciso pegar um livro emprestado.",
+          "ask": "Which destination lends books? «Preciso pegar um livro emprestado.»",
+          "en": "a biblioteca",
+          "options": [
+            "a rodoviária",
+            "a praça",
+            "o mercado"
+          ],
+          "ex": "A biblioteca do bairro empresta livros.",
+          "exEn": "The neighborhood library lends books."
+        }
+      ]
+    },
+    {
+      "id": "directions-vocab",
+      "category": "vocabulary",
+      "level": "A1",
+      "teaching": {
+        "rule": "Follow the sequence of a route: siga em frente means continue straight, vire à esquerda means turn left, and na esquina locates an action at the corner. Uma quadra is one city block.",
+        "examples": [
+          {
+            "fr": "Vire à direita na esquina.",
+            "en": "Turn right at the corner.",
+            "note": "Follow the sequence of a route: siga em frente means continue straight, vire à esquerda means turn left, and na esquina locates an action at the corner. Uma quadra is one city block."
+          },
+          {
+            "fr": "Siga em frente até a praça.",
+            "en": "Keep going straight to the square.",
+            "note": "Follow the sequence of a route: siga em frente means continue straight, vire à esquerda means turn left, and na esquina locates an action at the corner. Uma quadra is one city block."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "A loja fica à esquerda.",
+            "en": "The shop is on the left.",
+            "note": "Follow the sequence of a route: siga em frente means continue straight, vire à esquerda means turn left, and na esquina locates an action at the corner. Uma quadra is one city block."
+          }
+        ],
+        "commonMistake": "À direita means on the right or to the right. The adjective direita by itself does not tell you to keep going straight."
+      },
+      "items": [
+        {
+          "id": "directions-vocab.1",
+          "fr": "Vire à direita na esquina.",
+          "en": "Turn right at the corner.",
+          "note": "Follow the sequence of a route: siga em frente means continue straight, vire à esquerda means turn left, and na esquina locates an action at the corner. Uma quadra is one city block.",
+          "ex": "Vire à direita na esquina.",
+          "exEn": "Turn right at the corner.",
+          "blank": "direita",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "directions-vocab.2",
+          "fr": "Siga em frente até a praça.",
+          "en": "Keep going straight to the square.",
+          "note": "Follow the sequence of a route: siga em frente means continue straight, vire à esquerda means turn left, and na esquina locates an action at the corner. Uma quadra is one city block.",
+          "ex": "Siga em frente até a praça.",
+          "exEn": "Keep going straight to the square.",
+          "blank": "frente",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "directions-vocab.3",
+          "fr": "A loja fica à esquerda.",
+          "en": "The shop is on the left.",
+          "note": "Follow the sequence of a route: siga em frente means continue straight, vire à esquerda means turn left, and na esquina locates an action at the corner. Uma quadra is one city block.",
+          "ex": "A loja fica à esquerda.",
+          "exEn": "The shop is on the left.",
+          "blank": "esquerda",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "directions-vocab.4",
+          "fr": "Ande uma quadra.",
+          "en": "Walk one block.",
+          "note": "Follow the sequence of a route: siga em frente means continue straight, vire à esquerda means turn left, and na esquina locates an action at the corner. Uma quadra is one city block.",
+          "ex": "Ande uma quadra.",
+          "exEn": "Walk one block.",
+          "blank": "quadra",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "directions-vocab.5",
+          "fr": "Pare na esquina.",
+          "en": "Stop at the corner.",
+          "note": "Follow the sequence of a route: siga em frente means continue straight, vire à esquerda means turn left, and na esquina locates an action at the corner. Uma quadra is one city block.",
+          "ex": "Pare na esquina.",
+          "exEn": "Stop at the corner.",
+          "blank": "esquina",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "directions-vocab.6",
+          "fr": "O banco fica perto daqui.",
+          "en": "The bank is near here.",
+          "note": "Follow the sequence of a route: siga em frente means continue straight, vire à esquerda means turn left, and na esquina locates an action at the corner. Uma quadra is one city block.",
+          "ex": "O banco fica perto daqui.",
+          "exEn": "The bank is near here.",
+          "blank": "perto",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "directions-vocab.7",
+          "fr": "O estádio fica longe.",
+          "en": "The stadium is far away.",
+          "note": "Follow the sequence of a route: siga em frente means continue straight, vire à esquerda means turn left, and na esquina locates an action at the corner. Uma quadra is one city block.",
+          "ex": "O estádio fica longe.",
+          "exEn": "The stadium is far away.",
+          "blank": "longe",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "directions-vocab.8",
+          "fr": "A escola fica ao lado do banco.",
+          "en": "The school is beside the bank.",
+          "note": "Follow the sequence of a route: siga em frente means continue straight, vire à esquerda means turn left, and na esquina locates an action at the corner. Uma quadra is one city block.",
+          "ex": "A escola fica ao lado do banco.",
+          "exEn": "The school is beside the bank.",
+          "blank": "lado",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "directions-vocab.9",
+          "fr": "A entrada fica em frente à igreja.",
+          "en": "The entrance is opposite the church.",
+          "note": "Follow the sequence of a route: siga em frente means continue straight, vire à esquerda means turn left, and na esquina locates an action at the corner. Uma quadra is one city block.",
+          "ex": "A entrada fica em frente à igreja.",
+          "exEn": "The entrance is opposite the church.",
+          "blank": "frente",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "directions-vocab.10",
+          "fr": "Cruze a rua aqui.",
+          "en": "Cross the street here.",
+          "note": "Follow the sequence of a route: siga em frente means continue straight, vire à esquerda means turn left, and na esquina locates an action at the corner. Uma quadra is one city block.",
+          "ex": "Cruze a rua aqui.",
+          "exEn": "Cross the street here.",
+          "blank": "rua",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "directions-vocab.p1",
+          "fr": "Ande uma quadra e vire à esquerda.",
+          "ask": "Which turn is next? «Ande uma quadra e vire à esquerda.»",
+          "en": "left",
+          "options": [
+            "right",
+            "back",
+            "straight on"
+          ],
+          "ex": "Depois da ponte, entre à esquerda.",
+          "exEn": "After the bridge, turn left."
+        },
+        {
+          "id": "directions-vocab.p2",
+          "fr": "A loja fica ao lado da escola.",
+          "ask": "Where is the shop? «A loja fica ao lado da escola.»",
+          "en": "beside the school",
+          "options": [
+            "inside the school",
+            "across from the school",
+            "behind the school"
+          ],
+          "ex": "A padaria também fica ao lado da escola.",
+          "exEn": "The bakery is also next to the school."
+        },
+        {
+          "id": "directions-vocab.p3",
+          "fr": "Siga em frente por duas quadras.",
+          "ask": "How far should you walk? «Siga em frente por duas quadras.»",
+          "en": "two blocks",
+          "options": [
+            "one block",
+            "two streets to the right",
+            "one kilometer"
+          ],
+          "ex": "Andei duas quadras até a casa.",
+          "exEn": "I walked two blocks to the house."
+        }
+      ]
+    },
+    {
+      "id": "jobs-vocab",
+      "category": "vocabulary",
+      "level": "A1",
+      "teaching": {
+        "rule": "Use ser to give a profession, often without an article when no description follows. Some forms change with gender, such as médico and médica. Others keep one form, such as jornalista.",
+        "examples": [
+          {
+            "fr": "Sou professora.",
+            "en": "I'm a teacher.",
+            "note": "Use ser to give a profession, often without an article when no description follows. Some forms change with gender, such as médico and médica. Others keep one form, such as jornalista."
+          },
+          {
+            "fr": "Meu irmão é médico.",
+            "en": "My brother is a doctor.",
+            "note": "Use ser to give a profession, often without an article when no description follows. Some forms change with gender, such as médico and médica. Others keep one form, such as jornalista."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ela é jornalista.",
+            "en": "She's a journalist.",
+            "note": "Use ser to give a profession, often without an article when no description follows. Some forms change with gender, such as médico and médica. Others keep one form, such as jornalista."
+          }
+        ],
+        "commonMistake": "Use sou professor for a plain statement of occupation. An article can appear when you add a description, as in ele é um ótimo professor."
+      },
+      "items": [
+        {
+          "id": "jobs-vocab.1",
+          "fr": "Sou professora.",
+          "en": "I'm a teacher.",
+          "note": "Use ser to give a profession, often without an article when no description follows. Some forms change with gender, such as médico and médica. Others keep one form, such as jornalista.",
+          "ex": "Sou professora.",
+          "exEn": "I'm a teacher.",
+          "blank": "professora",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "jobs-vocab.2",
+          "fr": "Meu irmão é médico.",
+          "en": "My brother is a doctor.",
+          "note": "Use ser to give a profession, often without an article when no description follows. Some forms change with gender, such as médico and médica. Others keep one form, such as jornalista.",
+          "ex": "Meu irmão é médico.",
+          "exEn": "My brother is a doctor.",
+          "blank": "médico",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "jobs-vocab.3",
+          "fr": "Ela é jornalista.",
+          "en": "She's a journalist.",
+          "note": "Use ser to give a profession, often without an article when no description follows. Some forms change with gender, such as médico and médica. Others keep one form, such as jornalista.",
+          "ex": "Ela é jornalista.",
+          "exEn": "She's a journalist.",
+          "blank": "jornalista",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "jobs-vocab.4",
+          "fr": "Lia é engenheira.",
+          "en": "Lia is an engineer.",
+          "note": "Use ser to give a profession, often without an article when no description follows. Some forms change with gender, such as médico and médica. Others keep one form, such as jornalista.",
+          "ex": "Lia é engenheira.",
+          "exEn": "Lia is an engineer.",
+          "blank": "engenheira",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "jobs-vocab.5",
+          "fr": "Ele é motorista de ônibus.",
+          "en": "He's a bus driver.",
+          "note": "Use ser to give a profession, often without an article when no description follows. Some forms change with gender, such as médico and médica. Others keep one form, such as jornalista.",
+          "ex": "Ele é motorista de ônibus.",
+          "exEn": "He's a bus driver.",
+          "blank": "motorista",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "jobs-vocab.6",
+          "fr": "Minha mãe é dentista.",
+          "en": "My mother is a dentist.",
+          "note": "Use ser to give a profession, often without an article when no description follows. Some forms change with gender, such as médico and médica. Others keep one form, such as jornalista.",
+          "ex": "Minha mãe é dentista.",
+          "exEn": "My mother is a dentist.",
+          "blank": "dentista",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "jobs-vocab.7",
+          "fr": "Ela é cozinheira.",
+          "en": "She's a cook.",
+          "note": "Use ser to give a profession, often without an article when no description follows. Some forms change with gender, such as médico and médica. Others keep one form, such as jornalista.",
+          "ex": "Ela é cozinheira.",
+          "exEn": "She's a cook.",
+          "blank": "cozinheira",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "jobs-vocab.8",
+          "fr": "Meu pai é vendedor.",
+          "en": "My father is a salesperson.",
+          "note": "Use ser to give a profession, often without an article when no description follows. Some forms change with gender, such as médico and médica. Others keep one form, such as jornalista.",
+          "ex": "Meu pai é vendedor.",
+          "exEn": "My father is a salesperson.",
+          "blank": "vendedor",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "jobs-vocab.9",
+          "fr": "Meu tio é enfermeiro.",
+          "en": "My uncle is a nurse.",
+          "note": "Use ser to give a profession, often without an article when no description follows. Some forms change with gender, such as médico and médica. Others keep one form, such as jornalista.",
+          "ex": "Meu tio é enfermeiro.",
+          "exEn": "My uncle is a nurse.",
+          "blank": "enfermeiro",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "jobs-vocab.10",
+          "fr": "Rui é advogado.",
+          "en": "Rui is a lawyer.",
+          "note": "Use ser to give a profession, often without an article when no description follows. Some forms change with gender, such as médico and médica. Others keep one form, such as jornalista.",
+          "ex": "Rui é advogado.",
+          "exEn": "Rui is a lawyer.",
+          "blank": "advogado",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "jobs-vocab.p1",
+          "fr": "Laura é ___.",
+          "ask": "Choose the usual feminine form of médico. «Laura é ___.»",
+          "en": "médica",
+          "options": [
+            "médico",
+            "médicas",
+            "médicos"
+          ],
+          "ex": "A irmã dele é médica.",
+          "exEn": "His sister is a doctor."
+        },
+        {
+          "id": "jobs-vocab.p2",
+          "fr": "Quem dirige um ônibus?",
+          "ask": "Who drives for a living? «Quem dirige um ônibus?»",
+          "en": "o motorista",
+          "options": [
+            "o dentista",
+            "o cozinheiro",
+            "o jornalista"
+          ],
+          "ex": "O motorista conhece a rota.",
+          "exEn": "The driver knows the route."
+        },
+        {
+          "id": "jobs-vocab.p3",
+          "fr": "profissões",
+          "ask": "Which profession keeps the same word for men and women? «profissões»",
+          "en": "jornalista",
+          "options": [
+            "professor",
+            "enfermeiro",
+            "advogado"
+          ],
+          "ex": "A jornalista trabalha no rádio.",
+          "exEn": "The journalist works in radio."
+        }
+      ]
+    },
+    {
+      "id": "days-months-seasons",
+      "category": "vocabulary",
+      "level": "A1",
+      "teaching": {
+        "rule": "Weekdays start with segunda-feira for Monday and run to sexta-feira for Friday. Write days, months and seasons in lower case. In most of Brazil, December is the start of summer.",
+        "examples": [
+          {
+            "fr": "A aula é na segunda-feira.",
+            "en": "Class is on Monday.",
+            "note": "Weekdays start with segunda-feira for Monday and run to sexta-feira for Friday. Write days, months and seasons in lower case. In most of Brazil, December is the start of summer."
+          },
+          {
+            "fr": "O almoço é na terça-feira.",
+            "en": "Lunch is on Tuesday.",
+            "note": "Weekdays start with segunda-feira for Monday and run to sexta-feira for Friday. Write days, months and seasons in lower case. In most of Brazil, December is the start of summer."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Volto na quarta-feira.",
+            "en": "I return on Wednesday.",
+            "note": "Weekdays start with segunda-feira for Monday and run to sexta-feira for Friday. Write days, months and seasons in lower case. In most of Brazil, December is the start of summer."
+          }
+        ],
+        "commonMistake": "Terça-feira is Tuesday. Avoid reading it as the third day of an English working week."
+      },
+      "items": [
+        {
+          "id": "days-months-seasons.1",
+          "fr": "A aula é na segunda-feira.",
+          "en": "Class is on Monday.",
+          "note": "Weekdays start with segunda-feira for Monday and run to sexta-feira for Friday. Write days, months and seasons in lower case. In most of Brazil, December is the start of summer.",
+          "ex": "A aula é na segunda-feira.",
+          "exEn": "Class is on Monday.",
+          "blank": "segunda-feira",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "days-months-seasons.2",
+          "fr": "O almoço é na terça-feira.",
+          "en": "Lunch is on Tuesday.",
+          "note": "Weekdays start with segunda-feira for Monday and run to sexta-feira for Friday. Write days, months and seasons in lower case. In most of Brazil, December is the start of summer.",
+          "ex": "O almoço é na terça-feira.",
+          "exEn": "Lunch is on Tuesday.",
+          "blank": "terça-feira",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "days-months-seasons.3",
+          "fr": "Volto na quarta-feira.",
+          "en": "I return on Wednesday.",
+          "note": "Weekdays start with segunda-feira for Monday and run to sexta-feira for Friday. Write days, months and seasons in lower case. In most of Brazil, December is the start of summer.",
+          "ex": "Volto na quarta-feira.",
+          "exEn": "I return on Wednesday.",
+          "blank": "quarta-feira",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "days-months-seasons.4",
+          "fr": "A prova é na quinta-feira.",
+          "en": "The test is on Thursday.",
+          "note": "Weekdays start with segunda-feira for Monday and run to sexta-feira for Friday. Write days, months and seasons in lower case. In most of Brazil, December is the start of summer.",
+          "ex": "A prova é na quinta-feira.",
+          "exEn": "The test is on Thursday.",
+          "blank": "quinta-feira",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "days-months-seasons.5",
+          "fr": "O jogo é na sexta-feira.",
+          "en": "The game is on Friday.",
+          "note": "Weekdays start with segunda-feira for Monday and run to sexta-feira for Friday. Write days, months and seasons in lower case. In most of Brazil, December is the start of summer.",
+          "ex": "O jogo é na sexta-feira.",
+          "exEn": "The game is on Friday.",
+          "blank": "sexta-feira",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "days-months-seasons.6",
+          "fr": "No sábado, fico em casa.",
+          "en": "I stay home on Saturday.",
+          "note": "Weekdays start with segunda-feira for Monday and run to sexta-feira for Friday. Write days, months and seasons in lower case. In most of Brazil, December is the start of summer.",
+          "ex": "No sábado, fico em casa.",
+          "exEn": "I stay home on Saturday.",
+          "blank": "sábado",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "days-months-seasons.7",
+          "fr": "O parque abre no domingo.",
+          "en": "The park opens on Sunday.",
+          "note": "Weekdays start with segunda-feira for Monday and run to sexta-feira for Friday. Write days, months and seasons in lower case. In most of Brazil, December is the start of summer.",
+          "ex": "O parque abre no domingo.",
+          "exEn": "The park opens on Sunday.",
+          "blank": "domingo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "days-months-seasons.8",
+          "fr": "Em janeiro, faz calor aqui.",
+          "en": "It's hot here in January.",
+          "note": "Weekdays start with segunda-feira for Monday and run to sexta-feira for Friday. Write days, months and seasons in lower case. In most of Brazil, December is the start of summer.",
+          "ex": "Em janeiro, faz calor aqui.",
+          "exEn": "It's hot here in January.",
+          "blank": "janeiro",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "days-months-seasons.9",
+          "fr": "No Sul, o inverno começa em junho.",
+          "en": "In the South, winter starts in June.",
+          "note": "Weekdays start with segunda-feira for Monday and run to sexta-feira for Friday. Write days, months and seasons in lower case. In most of Brazil, December is the start of summer.",
+          "ex": "No Sul, o inverno começa em junho.",
+          "exEn": "In the South, winter starts in June.",
+          "blank": "inverno",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "days-months-seasons.10",
+          "fr": "A primavera vem depois do inverno.",
+          "en": "Spring comes after winter.",
+          "note": "Weekdays start with segunda-feira for Monday and run to sexta-feira for Friday. Write days, months and seasons in lower case. In most of Brazil, December is the start of summer.",
+          "ex": "A primavera vem depois do inverno.",
+          "exEn": "Spring comes after winter.",
+          "blank": "primavera",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "days-months-seasons.p1",
+          "fr": "Consulta na quinta-feira.",
+          "ask": "Which day is scheduled? «Consulta na quinta-feira.»",
+          "en": "Thursday",
+          "options": [
+            "Tuesday",
+            "Wednesday",
+            "Friday"
+          ],
+          "ex": "A loja fecha nesta quinta-feira.",
+          "exEn": "The store closes this Thursday."
+        },
+        {
+          "id": "days-months-seasons.p2",
+          "fr": "dezembro no Sul do Brasil",
+          "ask": "Which season begins in December in southern Brazil? «dezembro no Sul do Brasil»",
+          "en": "verão",
+          "options": [
+            "inverno",
+            "outono",
+            "primavera"
+          ],
+          "ex": "O verão no Sul começa em dezembro.",
+          "exEn": "Summer in the South begins in December."
+        },
+        {
+          "id": "days-months-seasons.p3",
+          "fr": "Vou viajar em ___.",
+          "ask": "Choose the usual spelling inside a sentence. «Vou viajar em ___.»",
+          "en": "março",
+          "options": [
+            "marso",
+            "março-feira",
+            "marços"
+          ],
+          "ex": "O curso começa em março.",
+          "exEn": "The course starts in March."
+        }
+      ]
+    },
+    {
+      "id": "common-adjectives",
+      "category": "vocabulary",
+      "level": "A1",
+      "teaching": {
+        "rule": "Use high-frequency opposites to describe something clearly: grande and pequeno for size, caro and barato for price, novo and velho for age. The ending can change to agree with the noun.",
+        "examples": [
+          {
+            "fr": "O hotel é caro.",
+            "en": "The hotel is expensive.",
+            "note": "Use high-frequency opposites to describe something clearly: grande and pequeno for size, caro and barato for price, novo and velho for age. The ending can change to agree with the noun."
+          },
+          {
+            "fr": "O bilhete é barato.",
+            "en": "The ticket is cheap.",
+            "note": "Use high-frequency opposites to describe something clearly: grande and pequeno for size, caro and barato for price, novo and velho for age. The ending can change to agree with the noun."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "A caixa é pequena.",
+            "en": "The box is small.",
+            "note": "Use high-frequency opposites to describe something clearly: grande and pequeno for size, caro and barato for price, novo and velho for age. The ending can change to agree with the noun."
+          }
+        ],
+        "commonMistake": "Barato describes a low price. Pequeno describes size. A small object can still be expensive."
+      },
+      "items": [
+        {
+          "id": "common-adjectives.1",
+          "fr": "O hotel é caro.",
+          "en": "The hotel is expensive.",
+          "note": "Use high-frequency opposites to describe something clearly: grande and pequeno for size, caro and barato for price, novo and velho for age. The ending can change to agree with the noun.",
+          "ex": "O hotel é caro.",
+          "exEn": "The hotel is expensive.",
+          "blank": "caro",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-adjectives.2",
+          "fr": "O bilhete é barato.",
+          "en": "The ticket is cheap.",
+          "note": "Use high-frequency opposites to describe something clearly: grande and pequeno for size, caro and barato for price, novo and velho for age. The ending can change to agree with the noun.",
+          "ex": "O bilhete é barato.",
+          "exEn": "The ticket is cheap.",
+          "blank": "barato",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-adjectives.3",
+          "fr": "A caixa é pequena.",
+          "en": "The box is small.",
+          "note": "Use high-frequency opposites to describe something clearly: grande and pequeno for size, caro and barato for price, novo and velho for age. The ending can change to agree with the noun.",
+          "ex": "A caixa é pequena.",
+          "exEn": "The box is small.",
+          "blank": "pequena",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-adjectives.4",
+          "fr": "O jardim é grande.",
+          "en": "The garden is big.",
+          "note": "Use high-frequency opposites to describe something clearly: grande and pequeno for size, caro and barato for price, novo and velho for age. The ending can change to agree with the noun.",
+          "ex": "O jardim é grande.",
+          "exEn": "The garden is big.",
+          "blank": "grande",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-adjectives.5",
+          "fr": "Meu celular é novo.",
+          "en": "My phone is new.",
+          "note": "Use high-frequency opposites to describe something clearly: grande and pequeno for size, caro and barato for price, novo and velho for age. The ending can change to agree with the noun.",
+          "ex": "Meu celular é novo.",
+          "exEn": "My phone is new.",
+          "blank": "novo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-adjectives.6",
+          "fr": "O portão é velho.",
+          "en": "The gate is old.",
+          "note": "Use high-frequency opposites to describe something clearly: grande and pequeno for size, caro and barato for price, novo and velho for age. The ending can change to agree with the noun.",
+          "ex": "O portão é velho.",
+          "exEn": "The gate is old.",
+          "blank": "velho",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-adjectives.7",
+          "fr": "O pão está duro.",
+          "en": "The bread is hard.",
+          "note": "Use high-frequency opposites to describe something clearly: grande and pequeno for size, caro and barato for price, novo and velho for age. The ending can change to agree with the noun.",
+          "ex": "O pão está duro.",
+          "exEn": "The bread is hard.",
+          "blank": "duro",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-adjectives.8",
+          "fr": "O bolo está bom.",
+          "en": "The cake is good.",
+          "note": "Use high-frequency opposites to describe something clearly: grande and pequeno for size, caro and barato for price, novo and velho for age. The ending can change to agree with the noun.",
+          "ex": "O bolo está bom.",
+          "exEn": "The cake is good.",
+          "blank": "bom",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-adjectives.9",
+          "fr": "A questão é fácil.",
+          "en": "The question is easy.",
+          "note": "Use high-frequency opposites to describe something clearly: grande and pequeno for size, caro and barato for price, novo and velho for age. The ending can change to agree with the noun.",
+          "ex": "A questão é fácil.",
+          "exEn": "The question is easy.",
+          "blank": "fácil",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-adjectives.10",
+          "fr": "O exercício é difícil.",
+          "en": "The exercise is difficult.",
+          "note": "Use high-frequency opposites to describe something clearly: grande and pequeno for size, caro and barato for price, novo and velho for age. The ending can change to agree with the noun.",
+          "ex": "O exercício é difícil.",
+          "exEn": "The exercise is difficult.",
+          "blank": "difícil",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "common-adjectives.p1",
+          "fr": "Custou muito pouco.",
+          "ask": "Which adjective describes a low price? «Custou muito pouco.»",
+          "en": "barato",
+          "options": [
+            "caro",
+            "pesado",
+            "antigo"
+          ],
+          "ex": "Achei um quarto barato.",
+          "exEn": "I found an inexpensive room."
+        },
+        {
+          "id": "common-adjectives.p2",
+          "fr": "A prova foi difícil.",
+          "ask": "What does the speaker say about the test? «A prova foi difícil.»",
+          "en": "It was difficult.",
+          "options": [
+            "It was short.",
+            "It was easy.",
+            "It was cheap."
+          ],
+          "ex": "O teste de ontem foi difícil.",
+          "exEn": "Yesterday's test was difficult."
+        },
+        {
+          "id": "common-adjectives.p3",
+          "fr": "uma mesa grande",
+          "ask": "Which word gives the opposite size? «uma mesa grande»",
+          "en": "pequena",
+          "options": [
+            "nova",
+            "cara",
+            "dura"
+          ],
+          "ex": "Só cabe uma mesa pequena.",
+          "exEn": "Only a small table will fit."
+        }
+      ]
+    },
+    {
+      "id": "common-verbs",
+      "category": "vocabulary",
+      "level": "A1",
+      "teaching": {
+        "rule": "Follow common verbs in daily actions. Abrir and fechar act on doors or shops; chegar and sair mark arrival and departure. Levar moves something away with you, while trazer brings it toward the reference point.",
+        "examples": [
+          {
+            "fr": "Vou abrir a janela.",
+            "en": "I'm going to open the window.",
+            "note": "Follow common verbs in daily actions. Abrir and fechar act on doors or shops; chegar and sair mark arrival and departure. Levar moves something away with you, while trazer brings it toward the reference point."
+          },
+          {
+            "fr": "Preciso fechar a mala.",
+            "en": "I need to close the suitcase.",
+            "note": "Follow common verbs in daily actions. Abrir and fechar act on doors or shops; chegar and sair mark arrival and departure. Levar moves something away with you, while trazer brings it toward the reference point."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Acabei de chegar em casa.",
+            "en": "I just arrived home.",
+            "note": "Follow common verbs in daily actions. Abrir and fechar act on doors or shops; chegar and sair mark arrival and departure. Levar moves something away with you, while trazer brings it toward the reference point."
+          }
+        ],
+        "commonMistake": "Compare levar o livro para a escola with trazer o livro para cá. The point of view determines the verb."
+      },
+      "items": [
+        {
+          "id": "common-verbs.1",
+          "fr": "Vou abrir a janela.",
+          "en": "I'm going to open the window.",
+          "note": "Follow common verbs in daily actions. Abrir and fechar act on doors or shops; chegar and sair mark arrival and departure. Levar moves something away with you, while trazer brings it toward the reference point.",
+          "ex": "Vou abrir a janela.",
+          "exEn": "I'm going to open the window.",
+          "blank": "abrir",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-verbs.2",
+          "fr": "Preciso fechar a mala.",
+          "en": "I need to close the suitcase.",
+          "note": "Follow common verbs in daily actions. Abrir and fechar act on doors or shops; chegar and sair mark arrival and departure. Levar moves something away with you, while trazer brings it toward the reference point.",
+          "ex": "Preciso fechar a mala.",
+          "exEn": "I need to close the suitcase.",
+          "blank": "fechar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-verbs.3",
+          "fr": "Acabei de chegar em casa.",
+          "en": "I just arrived home.",
+          "note": "Follow common verbs in daily actions. Abrir and fechar act on doors or shops; chegar and sair mark arrival and departure. Levar moves something away with you, while trazer brings it toward the reference point.",
+          "ex": "Acabei de chegar em casa.",
+          "exEn": "I just arrived home.",
+          "blank": "chegar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-verbs.4",
+          "fr": "Quero sair antes das oito.",
+          "en": "I want to leave before eight.",
+          "note": "Follow common verbs in daily actions. Abrir and fechar act on doors or shops; chegar and sair mark arrival and departure. Levar moves something away with you, while trazer brings it toward the reference point.",
+          "ex": "Quero sair antes das oito.",
+          "exEn": "I want to leave before eight.",
+          "blank": "sair",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-verbs.5",
+          "fr": "Vou levar a pasta ao escritório.",
+          "en": "I'll take the folder to the office.",
+          "note": "Follow common verbs in daily actions. Abrir and fechar act on doors or shops; chegar and sair mark arrival and departure. Levar moves something away with you, while trazer brings it toward the reference point.",
+          "ex": "Vou levar a pasta ao escritório.",
+          "exEn": "I'll take the folder to the office.",
+          "blank": "levar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-verbs.6",
+          "fr": "Pode trazer água aqui?",
+          "en": "Can you bring water here?",
+          "note": "Follow common verbs in daily actions. Abrir and fechar act on doors or shops; chegar and sair mark arrival and departure. Levar moves something away with you, while trazer brings it toward the reference point.",
+          "ex": "Pode trazer água aqui?",
+          "exEn": "Can you bring water here?",
+          "blank": "trazer",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-verbs.7",
+          "fr": "Ela vai comprar pão.",
+          "en": "She's going to buy bread.",
+          "note": "Follow common verbs in daily actions. Abrir and fechar act on doors or shops; chegar and sair mark arrival and departure. Levar moves something away with you, while trazer brings it toward the reference point.",
+          "ex": "Ela vai comprar pão.",
+          "exEn": "She's going to buy bread.",
+          "blank": "comprar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-verbs.8",
+          "fr": "Vamos vender o sofá.",
+          "en": "We're going to sell the sofa.",
+          "note": "Follow common verbs in daily actions. Abrir and fechar act on doors or shops; chegar and sair mark arrival and departure. Levar moves something away with you, while trazer brings it toward the reference point.",
+          "ex": "Vamos vender o sofá.",
+          "exEn": "We're going to sell the sofa.",
+          "blank": "vender",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-verbs.9",
+          "fr": "Gosto de ler no ônibus.",
+          "en": "I like reading on the bus.",
+          "note": "Follow common verbs in daily actions. Abrir and fechar act on doors or shops; chegar and sair mark arrival and departure. Levar moves something away with you, while trazer brings it toward the reference point.",
+          "ex": "Gosto de ler no ônibus.",
+          "exEn": "I like reading on the bus.",
+          "blank": "ler",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-verbs.10",
+          "fr": "Aprendi a escrever meu nome.",
+          "en": "I learned to write my name.",
+          "note": "Follow common verbs in daily actions. Abrir and fechar act on doors or shops; chegar and sair mark arrival and departure. Levar moves something away with you, while trazer brings it toward the reference point.",
+          "ex": "Aprendi a escrever meu nome.",
+          "exEn": "I learned to write my name.",
+          "blank": "escrever",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "common-verbs.p1",
+          "fr": "abrir a porta",
+          "ask": "Which verb means the opposite of opening? «abrir a porta»",
+          "en": "fechar",
+          "options": [
+            "levar",
+            "chegar",
+            "ler"
+          ],
+          "ex": "Lembre de fechar a porta.",
+          "exEn": "Remember to close the door."
+        },
+        {
+          "id": "common-verbs.p2",
+          "fr": "Acabei de chegar ao hotel.",
+          "ask": "What did the speaker just do? «Acabei de chegar ao hotel.»",
+          "en": "arrived at the hotel",
+          "options": [
+            "left the hotel",
+            "bought the hotel",
+            "closed the hotel"
+          ],
+          "ex": "Cheguei ao hotel às sete.",
+          "exEn": "I arrived at the hotel at seven."
+        },
+        {
+          "id": "common-verbs.p3",
+          "fr": "Vem para cá. Pode ___ uma caneta?",
+          "ask": "Which verb asks a friend to bring a pen here? «Vem para cá. Pode ___ uma caneta?»",
+          "en": "trazer",
+          "options": [
+            "fechar",
+            "sair",
+            "vender"
+          ],
+          "ex": "Pode trazer uma caneta para mim?",
+          "exEn": "Can you bring me a pen?"
+        }
+      ]
+    },
+    {
+      "id": "nasal-vowels-and-diphthongs",
+      "category": "pronunciation",
+      "level": "A1",
+      "teaching": {
+        "rule": "Nasal vowels let air pass through the nose. A tilde can mark nasality, as in lã, but m or n before a consonant can also cue it. Nasal diphthongs occur in pão, mãe, põe and bem. The printed patterns prepare you to listen.",
+        "examples": [
+          {
+            "fr": "O pão está quente.",
+            "en": "The bread is warm.",
+            "note": "Nasal vowels let air pass through the nose. A tilde can mark nasality, as in lã, but m or n before a consonant can also cue it. Nasal diphthongs occur in pão, mãe, põe and bem. The printed patterns prepare you to listen."
+          },
+          {
+            "fr": "Minha mãe gosta de chá.",
+            "en": "My mother likes tea.",
+            "note": "Nasal vowels let air pass through the nose. A tilde can mark nasality, as in lã, but m or n before a consonant can also cue it. Nasal diphthongs occur in pão, mãe, põe and bem. The printed patterns prepare you to listen."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ela põe a mesa.",
+            "en": "She sets the table.",
+            "note": "Nasal vowels let air pass through the nose. A tilde can mark nasality, as in lã, but m or n before a consonant can also cue it. Nasal diphthongs occur in pão, mãe, põe and bem. The printed patterns prepare you to listen."
+          }
+        ],
+        "commonMistake": "In a word like campo the m before p normally signals the nasal vowel. Do not turn it into a separate full syllable."
+      },
+      "items": [
+        {
+          "id": "nasal-vowels-and-diphthongs.1",
+          "fr": "O pão está quente.",
+          "en": "The bread is warm.",
+          "note": "Nasal vowels let air pass through the nose. A tilde can mark nasality, as in lã, but m or n before a consonant can also cue it. Nasal diphthongs occur in pão, mãe, põe and bem. The printed patterns prepare you to listen.",
+          "ex": "O pão está quente.",
+          "exEn": "The bread is warm.",
+          "blank": "pão",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "nasal-vowels-and-diphthongs.2",
+          "fr": "Minha mãe gosta de chá.",
+          "en": "My mother likes tea.",
+          "note": "Nasal vowels let air pass through the nose. A tilde can mark nasality, as in lã, but m or n before a consonant can also cue it. Nasal diphthongs occur in pão, mãe, põe and bem. The printed patterns prepare you to listen.",
+          "ex": "Minha mãe gosta de chá.",
+          "exEn": "My mother likes tea.",
+          "blank": "mãe",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "nasal-vowels-and-diphthongs.3",
+          "fr": "Ela põe a mesa.",
+          "en": "She sets the table.",
+          "note": "Nasal vowels let air pass through the nose. A tilde can mark nasality, as in lã, but m or n before a consonant can also cue it. Nasal diphthongs occur in pão, mãe, põe and bem. The printed patterns prepare you to listen.",
+          "ex": "Ela põe a mesa.",
+          "exEn": "She sets the table.",
+          "blank": "põe",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "nasal-vowels-and-diphthongs.4",
+          "fr": "Tudo bem por aqui.",
+          "en": "Everything's fine here.",
+          "note": "Nasal vowels let air pass through the nose. A tilde can mark nasality, as in lã, but m or n before a consonant can also cue it. Nasal diphthongs occur in pão, mãe, põe and bem. The printed patterns prepare you to listen.",
+          "ex": "Tudo bem por aqui.",
+          "exEn": "Everything's fine here.",
+          "blank": "bem",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "nasal-vowels-and-diphthongs.5",
+          "fr": "A blusa é de lã.",
+          "en": "The blouse is made of wool.",
+          "note": "Nasal vowels let air pass through the nose. A tilde can mark nasality, as in lã, but m or n before a consonant can also cue it. Nasal diphthongs occur in pão, mãe, põe and bem. The printed patterns prepare you to listen.",
+          "ex": "A blusa é de lã.",
+          "exEn": "The blouse is made of wool.",
+          "blank": "lã",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "nasal-vowels-and-diphthongs.6",
+          "fr": "O campo está verde.",
+          "en": "The field is green.",
+          "note": "Nasal vowels let air pass through the nose. A tilde can mark nasality, as in lã, but m or n before a consonant can also cue it. Nasal diphthongs occur in pão, mãe, põe and bem. The printed patterns prepare you to listen.",
+          "ex": "O campo está verde.",
+          "exEn": "The field is green.",
+          "blank": "campo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "nasal-vowels-and-diphthongs.7",
+          "fr": "Comi uma maçã.",
+          "en": "I ate an apple.",
+          "note": "Nasal vowels let air pass through the nose. A tilde can mark nasality, as in lã, but m or n before a consonant can also cue it. Nasal diphthongs occur in pão, mãe, põe and bem. The printed patterns prepare you to listen.",
+          "ex": "Comi uma maçã.",
+          "exEn": "I ate an apple.",
+          "blank": "maçã",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "nasal-vowels-and-diphthongs.8",
+          "fr": "A tinta é azul.",
+          "en": "The paint is blue.",
+          "note": "Nasal vowels let air pass through the nose. A tilde can mark nasality, as in lã, but m or n before a consonant can also cue it. Nasal diphthongs occur in pão, mãe, põe and bem. The printed patterns prepare you to listen.",
+          "ex": "A tinta é azul.",
+          "exEn": "The paint is blue.",
+          "blank": "tinta",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "nasal-vowels-and-diphthongs.9",
+          "fr": "A ponte fica perto.",
+          "en": "The bridge is nearby.",
+          "note": "Nasal vowels let air pass through the nose. A tilde can mark nasality, as in lã, but m or n before a consonant can also cue it. Nasal diphthongs occur in pão, mãe, põe and bem. The printed patterns prepare you to listen.",
+          "ex": "A ponte fica perto.",
+          "exEn": "The bridge is nearby.",
+          "blank": "ponte",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "nasal-vowels-and-diphthongs.10",
+          "fr": "Vi um peixe no rio.",
+          "en": "I saw a fish in the river.",
+          "note": "Nasal vowels let air pass through the nose. A tilde can mark nasality, as in lã, but m or n before a consonant can also cue it. Nasal diphthongs occur in pão, mãe, põe and bem. The printed patterns prepare you to listen.",
+          "ex": "Vi um peixe no rio.",
+          "exEn": "I saw a fish in the river.",
+          "blank": "um",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "nasal-vowels-and-diphthongs.p1",
+          "fr": "lá / lã",
+          "ask": "Which word means wool and has the nasal vowel? «lá / lã»",
+          "en": "lã",
+          "options": [
+            "lá",
+            "lei",
+            "lua"
+          ],
+          "ex": "A lã está lá.",
+          "exEn": "The wool is over there."
+        },
+        {
+          "id": "nasal-vowels-and-diphthongs.p2",
+          "fr": "palavras do dia a dia",
+          "ask": "Which word has the nasal diphthong written ãe? «palavras do dia a dia»",
+          "en": "mãe",
+          "options": [
+            "mesa",
+            "mapa",
+            "mola"
+          ],
+          "ex": "Minha mãe leu o bilhete.",
+          "exEn": "My mother read the note."
+        },
+        {
+          "id": "nasal-vowels-and-diphthongs.p3",
+          "fr": "campo",
+          "ask": "What does m before p usually signal here? «campo»",
+          "en": "nasality of the preceding vowel",
+          "options": [
+            "a separate syllable after ca",
+            "a silent initial c",
+            "stress on the last syllable"
+          ],
+          "ex": "O campo fica vazio à noite.",
+          "exEn": "The field is empty at night."
+        }
+      ]
+    },
+    {
+      "id": "unstressed-vowel-reduction",
+      "category": "pronunciation",
+      "level": "A1",
+      "teaching": {
+        "rule": "In many Brazilian accents unstressed final e sounds close to i and unstressed final o close to u. Final a is usually weaker than stressed a. Regional patterns vary, especially before the stressed syllable.",
+        "examples": [
+          {
+            "fr": "O leite acabou.",
+            "en": "The milk ran out.",
+            "note": "In many Brazilian accents unstressed final e sounds close to i and unstressed final o close to u. Final a is usually weaker than stressed a. Regional patterns vary, especially before the stressed syllable."
+          },
+          {
+            "fr": "O livro caiu.",
+            "en": "The book fell.",
+            "note": "In many Brazilian accents unstressed final e sounds close to i and unstressed final o close to u. Final a is usually weaker than stressed a. Regional patterns vary, especially before the stressed syllable."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "A casa fica aqui.",
+            "en": "The house is here.",
+            "note": "In many Brazilian accents unstressed final e sounds close to i and unstressed final o close to u. Final a is usually weaker than stressed a. Regional patterns vary, especially before the stressed syllable."
+          }
+        ],
+        "commonMistake": "An i-like sound at the end of leite does not change the written final e. Reading these words establishes a spelling cue, not a listening result."
+      },
+      "items": [
+        {
+          "id": "unstressed-vowel-reduction.1",
+          "fr": "O leite acabou.",
+          "en": "The milk ran out.",
+          "note": "In many Brazilian accents unstressed final e sounds close to i and unstressed final o close to u. Final a is usually weaker than stressed a. Regional patterns vary, especially before the stressed syllable.",
+          "ex": "O leite acabou.",
+          "exEn": "The milk ran out.",
+          "blank": "leite",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "unstressed-vowel-reduction.2",
+          "fr": "O livro caiu.",
+          "en": "The book fell.",
+          "note": "In many Brazilian accents unstressed final e sounds close to i and unstressed final o close to u. Final a is usually weaker than stressed a. Regional patterns vary, especially before the stressed syllable.",
+          "ex": "O livro caiu.",
+          "exEn": "The book fell.",
+          "blank": "livro",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "unstressed-vowel-reduction.3",
+          "fr": "A casa fica aqui.",
+          "en": "The house is here.",
+          "note": "In many Brazilian accents unstressed final e sounds close to i and unstressed final o close to u. Final a is usually weaker than stressed a. Regional patterns vary, especially before the stressed syllable.",
+          "ex": "A casa fica aqui.",
+          "exEn": "The house is here.",
+          "blank": "casa",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "unstressed-vowel-reduction.4",
+          "fr": "A chave quebrou.",
+          "en": "The key broke.",
+          "note": "In many Brazilian accents unstressed final e sounds close to i and unstressed final o close to u. Final a is usually weaker than stressed a. Regional patterns vary, especially before the stressed syllable.",
+          "ex": "A chave quebrou.",
+          "exEn": "The key broke.",
+          "blank": "chave",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "unstressed-vowel-reduction.5",
+          "fr": "Gosto de bolo.",
+          "en": "I like cake.",
+          "note": "In many Brazilian accents unstressed final e sounds close to i and unstressed final o close to u. Final a is usually weaker than stressed a. Regional patterns vary, especially before the stressed syllable.",
+          "ex": "Gosto de bolo.",
+          "exEn": "I like cake.",
+          "blank": "bolo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "unstressed-vowel-reduction.6",
+          "fr": "A Ana mora longe da escola.",
+          "en": "Ana lives far from school.",
+          "note": "In many Brazilian accents unstressed final e sounds close to i and unstressed final o close to u. Final a is usually weaker than stressed a. Regional patterns vary, especially before the stressed syllable.",
+          "ex": "A Ana mora longe da escola.",
+          "exEn": "Ana lives far from school.",
+          "blank": "longe",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "unstressed-vowel-reduction.7",
+          "fr": "O gato voltou.",
+          "en": "The cat came back.",
+          "note": "In many Brazilian accents unstressed final e sounds close to i and unstressed final o close to u. Final a is usually weaker than stressed a. Regional patterns vary, especially before the stressed syllable.",
+          "ex": "O gato voltou.",
+          "exEn": "The cat came back.",
+          "blank": "gato",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "unstressed-vowel-reduction.8",
+          "fr": "A fruta está madura.",
+          "en": "The fruit is ripe.",
+          "note": "In many Brazilian accents unstressed final e sounds close to i and unstressed final o close to u. Final a is usually weaker than stressed a. Regional patterns vary, especially before the stressed syllable.",
+          "ex": "A fruta está madura.",
+          "exEn": "The fruit is ripe.",
+          "blank": "fruta",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "unstressed-vowel-reduction.9",
+          "fr": "A ponte é nova.",
+          "en": "The bridge is new.",
+          "note": "In many Brazilian accents unstressed final e sounds close to i and unstressed final o close to u. Final a is usually weaker than stressed a. Regional patterns vary, especially before the stressed syllable.",
+          "ex": "A ponte é nova.",
+          "exEn": "The bridge is new.",
+          "blank": "ponte",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "unstressed-vowel-reduction.10",
+          "fr": "O peixe já está pronto.",
+          "en": "The fish is ready.",
+          "note": "In many Brazilian accents unstressed final e sounds close to i and unstressed final o close to u. Final a is usually weaker than stressed a. Regional patterns vary, especially before the stressed syllable.",
+          "ex": "O peixe já está pronto.",
+          "exEn": "The fish is ready.",
+          "blank": "peixe",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "unstressed-vowel-reduction.p1",
+          "fr": "chave",
+          "ask": "In many Brazilian accents, which sound can unstressed final e approach? «chave»",
+          "en": "an i-like sound",
+          "options": [
+            "a strong a",
+            "a nasal ão",
+            "an initial r"
+          ],
+          "ex": "Perdi a chave do quarto.",
+          "exEn": "I lost the room key."
+        },
+        {
+          "id": "unstressed-vowel-reduction.p2",
+          "fr": "o gat___",
+          "ask": "Which letter remains in the written word even if the ending sounds u-like? «o gat___»",
+          "en": "o",
+          "options": [
+            "u",
+            "a",
+            "e"
+          ],
+          "ex": "O gato correu para fora.",
+          "exEn": "The cat ran outside."
+        },
+        {
+          "id": "unstressed-vowel-reduction.p3",
+          "fr": "mesa",
+          "ask": "Which syllable is unstressed in mesa?",
+          "en": "the final sa",
+          "options": [
+            "the initial me",
+            "both syllables equally",
+            "neither syllable"
+          ],
+          "ex": "A mesa ficou perto da janela.",
+          "exEn": "The table ended up near the window."
+        }
+      ]
+    },
+    {
+      "id": "t-d-palatalisation",
+      "category": "pronunciation",
+      "level": "A1",
+      "teaching": {
+        "rule": "In many Brazilian accents t and d before an i sound have ch-like and j-like releases. This can happen before written i or a final written e that sounds like i. Other accents keep a plain t or d in the same words.",
+        "examples": [
+          {
+            "fr": "Minha tia chegou cedo.",
+            "en": "My aunt arrived early.",
+            "note": "In many Brazilian accents t and d before an i sound have ch-like and j-like releases. This can happen before written i or a final written e that sounds like i. Other accents keep a plain t or d in the same words."
+          },
+          {
+            "fr": "O dia está lindo.",
+            "en": "The day is beautiful.",
+            "note": "In many Brazilian accents t and d before an i sound have ch-like and j-like releases. This can happen before written i or a final written e that sounds like i. Other accents keep a plain t or d in the same words."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Saí à noite.",
+            "en": "I went out at night.",
+            "note": "In many Brazilian accents t and d before an i sound have ch-like and j-like releases. This can happen before written i or a final written e that sounds like i. Other accents keep a plain t or d in the same words."
+          }
+        ],
+        "commonMistake": "A speaker who says tia with a plain t can use the same spelling and meaning as one who begins it with a ch-like sound."
+      },
+      "items": [
+        {
+          "id": "t-d-palatalisation.1",
+          "fr": "Minha tia chegou cedo.",
+          "en": "My aunt arrived early.",
+          "note": "In many Brazilian accents t and d before an i sound have ch-like and j-like releases. This can happen before written i or a final written e that sounds like i. Other accents keep a plain t or d in the same words.",
+          "ex": "Minha tia chegou cedo.",
+          "exEn": "My aunt arrived early.",
+          "blank": "tia",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "t-d-palatalisation.2",
+          "fr": "O dia está lindo.",
+          "en": "The day is beautiful.",
+          "note": "In many Brazilian accents t and d before an i sound have ch-like and j-like releases. This can happen before written i or a final written e that sounds like i. Other accents keep a plain t or d in the same words.",
+          "ex": "O dia está lindo.",
+          "exEn": "The day is beautiful.",
+          "blank": "dia",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "t-d-palatalisation.3",
+          "fr": "Saí à noite.",
+          "en": "I went out at night.",
+          "note": "In many Brazilian accents t and d before an i sound have ch-like and j-like releases. This can happen before written i or a final written e that sounds like i. Other accents keep a plain t or d in the same words.",
+          "ex": "Saí à noite.",
+          "exEn": "I went out at night.",
+          "blank": "noite",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "t-d-palatalisation.4",
+          "fr": "A cidade cresceu.",
+          "en": "The city grew.",
+          "note": "In many Brazilian accents t and d before an i sound have ch-like and j-like releases. This can happen before written i or a final written e that sounds like i. Other accents keep a plain t or d in the same words.",
+          "ex": "A cidade cresceu.",
+          "exEn": "The city grew.",
+          "blank": "cidade",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "t-d-palatalisation.5",
+          "fr": "O time ganhou.",
+          "en": "The team won.",
+          "note": "In many Brazilian accents t and d before an i sound have ch-like and j-like releases. This can happen before written i or a final written e that sounds like i. Other accents keep a plain t or d in the same words.",
+          "ex": "O time ganhou.",
+          "exEn": "The team won.",
+          "blank": "time",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "t-d-palatalisation.6",
+          "fr": "O dente está limpo.",
+          "en": "The tooth is clean.",
+          "note": "In many Brazilian accents t and d before an i sound have ch-like and j-like releases. This can happen before written i or a final written e that sounds like i. Other accents keep a plain t or d in the same words.",
+          "ex": "O dente está limpo.",
+          "exEn": "The tooth is clean.",
+          "blank": "dente",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "t-d-palatalisation.7",
+          "fr": "O piso está quente.",
+          "en": "The floor is warm.",
+          "note": "In many Brazilian accents t and d before an i sound have ch-like and j-like releases. This can happen before written i or a final written e that sounds like i. Other accents keep a plain t or d in the same words.",
+          "ex": "O piso está quente.",
+          "exEn": "The floor is warm.",
+          "blank": "quente",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "t-d-palatalisation.8",
+          "fr": "Fale a verdade.",
+          "en": "Tell the truth.",
+          "note": "In many Brazilian accents t and d before an i sound have ch-like and j-like releases. This can happen before written i or a final written e that sounds like i. Other accents keep a plain t or d in the same words.",
+          "ex": "Fale a verdade.",
+          "exEn": "Tell the truth.",
+          "blank": "verdade",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "t-d-palatalisation.9",
+          "fr": "Comi doce de leite.",
+          "en": "I ate dulce de leche.",
+          "note": "In many Brazilian accents t and d before an i sound have ch-like and j-like releases. This can happen before written i or a final written e that sounds like i. Other accents keep a plain t or d in the same words.",
+          "ex": "Comi doce de leite.",
+          "exEn": "I ate dulce de leche.",
+          "blank": "doce",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "t-d-palatalisation.10",
+          "fr": "Temos uma dica.",
+          "en": "We have a tip.",
+          "note": "In many Brazilian accents t and d before an i sound have ch-like and j-like releases. This can happen before written i or a final written e that sounds like i. Other accents keep a plain t or d in the same words.",
+          "ex": "Temos uma dica.",
+          "exEn": "We have a tip.",
+          "blank": "dica",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "t-d-palatalisation.p1",
+          "fr": "dia / dado",
+          "ask": "Where can d have a j-like release before an i sound? «dia / dado»",
+          "en": "at the beginning of dia",
+          "options": [
+            "at the beginning of dado",
+            "at both d sounds in dado",
+            "only after a nasal vowel"
+          ],
+          "ex": "O dia passou depressa.",
+          "exEn": "The day went by quickly."
+        },
+        {
+          "id": "t-d-palatalisation.p2",
+          "fr": "noite",
+          "ask": "Why can the t sound ch-like in this word? «noite»",
+          "en": "final e can sound like i",
+          "options": [
+            "the o is always silent",
+            "initial n changes every t",
+            "the t is doubled"
+          ],
+          "ex": "A noite estava calma.",
+          "exEn": "The night was calm."
+        },
+        {
+          "id": "t-d-palatalisation.p3",
+          "fr": "tia",
+          "ask": "What does a plain t in tia tell you?",
+          "en": "it can reflect a regional pronunciation",
+          "options": [
+            "the speaker must mean day",
+            "the word must be spelled dia",
+            "the vowel must be nasal"
+          ],
+          "ex": "Minha tia mora no Sul.",
+          "exEn": "My aunt lives in the South."
+        }
+      ]
+    },
+    {
+      "id": "r-sounds-br",
+      "category": "pronunciation",
+      "level": "A1",
+      "teaching": {
+        "rule": "Between vowels one r usually represents a short tap; rr represents a strong r. Initial r is also strong. Syllable-final r varies by region, so the spelling can stay constant across different sounds.",
+        "examples": [
+          {
+            "fr": "O carro parou.",
+            "en": "The car stopped.",
+            "note": "Between vowels one r usually represents a short tap; rr represents a strong r. Initial r is also strong. Syllable-final r varies by region, so the spelling can stay constant across different sounds."
+          },
+          {
+            "fr": "O almoço saiu caro.",
+            "en": "Lunch turned out expensive.",
+            "note": "Between vowels one r usually represents a short tap; rr represents a strong r. Initial r is also strong. Syllable-final r varies by region, so the spelling can stay constant across different sounds."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "A rua está vazia.",
+            "en": "The street is empty.",
+            "note": "Between vowels one r usually represents a short tap; rr represents a strong r. Initial r is also strong. Syllable-final r varies by region, so the spelling can stay constant across different sounds."
+          }
+        ],
+        "commonMistake": "Caro and carro differ in meaning. Do not replace double rr with a single r merely because a speaker's strong r sounds different from yours."
+      },
+      "items": [
+        {
+          "id": "r-sounds-br.1",
+          "fr": "O carro parou.",
+          "en": "The car stopped.",
+          "note": "Between vowels one r usually represents a short tap; rr represents a strong r. Initial r is also strong. Syllable-final r varies by region, so the spelling can stay constant across different sounds.",
+          "ex": "O carro parou.",
+          "exEn": "The car stopped.",
+          "blank": "carro",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "r-sounds-br.2",
+          "fr": "O almoço saiu caro.",
+          "en": "Lunch turned out expensive.",
+          "note": "Between vowels one r usually represents a short tap; rr represents a strong r. Initial r is also strong. Syllable-final r varies by region, so the spelling can stay constant across different sounds.",
+          "ex": "O almoço saiu caro.",
+          "exEn": "Lunch turned out expensive.",
+          "blank": "caro",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "r-sounds-br.3",
+          "fr": "A rua está vazia.",
+          "en": "The street is empty.",
+          "note": "Between vowels one r usually represents a short tap; rr represents a strong r. Initial r is also strong. Syllable-final r varies by region, so the spelling can stay constant across different sounds.",
+          "ex": "A rua está vazia.",
+          "exEn": "The street is empty.",
+          "blank": "rua",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "r-sounds-br.4",
+          "fr": "O rato sumiu.",
+          "en": "The mouse disappeared.",
+          "note": "Between vowels one r usually represents a short tap; rr represents a strong r. Initial r is also strong. Syllable-final r varies by region, so the spelling can stay constant across different sounds.",
+          "ex": "O rato sumiu.",
+          "exEn": "The mouse disappeared.",
+          "blank": "rato",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "r-sounds-br.5",
+          "fr": "Ela fechou a porta.",
+          "en": "She closed the door.",
+          "note": "Between vowels one r usually represents a short tap; rr represents a strong r. Initial r is also strong. Syllable-final r varies by region, so the spelling can stay constant across different sounds.",
+          "ex": "Ela fechou a porta.",
+          "exEn": "She closed the door.",
+          "blank": "porta",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "r-sounds-br.6",
+          "fr": "O prato caiu.",
+          "en": "The plate fell.",
+          "note": "Between vowels one r usually represents a short tap; rr represents a strong r. Initial r is also strong. Syllable-final r varies by region, so the spelling can stay constant across different sounds.",
+          "ex": "O prato caiu.",
+          "exEn": "The plate fell.",
+          "blank": "prato",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "r-sounds-br.7",
+          "fr": "A pera está madura.",
+          "en": "The pear is ripe.",
+          "note": "Between vowels one r usually represents a short tap; rr represents a strong r. Initial r is also strong. Syllable-final r varies by region, so the spelling can stay constant across different sounds.",
+          "ex": "A pera está madura.",
+          "exEn": "The pear is ripe.",
+          "blank": "pera",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "r-sounds-br.8",
+          "fr": "A terra está seca.",
+          "en": "The soil is dry.",
+          "note": "Between vowels one r usually represents a short tap; rr represents a strong r. Initial r is also strong. Syllable-final r varies by region, so the spelling can stay constant across different sounds.",
+          "ex": "A terra está seca.",
+          "exEn": "The soil is dry.",
+          "blank": "terra",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "r-sounds-br.9",
+          "fr": "O mar está calmo.",
+          "en": "The sea is calm.",
+          "note": "Between vowels one r usually represents a short tap; rr represents a strong r. Initial r is also strong. Syllable-final r varies by region, so the spelling can stay constant across different sounds.",
+          "ex": "O mar está calmo.",
+          "exEn": "The sea is calm.",
+          "blank": "mar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "r-sounds-br.10",
+          "fr": "Vou correr no parque.",
+          "en": "I'm going to run in the park.",
+          "note": "Between vowels one r usually represents a short tap; rr represents a strong r. Initial r is also strong. Syllable-final r varies by region, so the spelling can stay constant across different sounds.",
+          "ex": "Vou correr no parque.",
+          "exEn": "I'm going to run in the park.",
+          "blank": "correr",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "r-sounds-br.p1",
+          "fr": "caro / carro",
+          "ask": "Which word has a single intervocalic r normally pronounced as a tap? «caro / carro»",
+          "en": "caro",
+          "options": [
+            "carro",
+            "rua",
+            "rato"
+          ],
+          "ex": "Esse caderno está caro.",
+          "exEn": "This notebook is expensive."
+        },
+        {
+          "id": "r-sounds-br.p2",
+          "fr": "caro / carro",
+          "ask": "Why does carro use rr while caro uses r? «caro / carro»",
+          "en": "it distinguishes the strong r from the tap",
+          "options": [
+            "it makes the a nasal",
+            "it marks a plural",
+            "it moves the stress to o"
+          ],
+          "ex": "O carro novo foi caro.",
+          "exEn": "The new car was expensive."
+        },
+        {
+          "id": "r-sounds-br.p3",
+          "fr": "porta",
+          "ask": "What may vary between accents without changing the word? «porta»",
+          "en": "the syllable-final r",
+          "options": [
+            "the number of written vowels",
+            "the position of t",
+            "whether p is written"
+          ],
+          "ex": "A porta da sala fechou.",
+          "exEn": "The living-room door closed."
+        }
+      ]
     }
   ]
 }

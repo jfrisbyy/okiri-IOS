@@ -3681,6 +3681,1846 @@
           "ask": "Choose the missing object that answers what. Can ne yedi? Can ___ yedi."
         }
       ]
+    },
+    {
+      "id": "locative-da",
+      "level": "A1",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Use -da, -de, -ta or -te to say where someone or something is. The same ending can give a clock time. Choose the vowel by harmony and use t after a voiceless consonant.",
+        "examples": [
+          {
+            "fr": "Çantam arabada.",
+            "en": "My bag is in the car.",
+            "note": "Araba takes -da."
+          },
+          {
+            "fr": "Saat beşte buluşalım.",
+            "en": "Let's meet at five.",
+            "note": "A clock time can take -te."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Çocuklar okulda.",
+            "en": "The children are at school.",
+            "note": "Okulda tells where they are."
+          }
+        ],
+        "commonMistake": "Distinguish a location from a destination. Evde is at home. Eve is to the house."
+      },
+      "items": [
+        {
+          "id": "locative-da.1",
+          "fr": "Çantam arabada.",
+          "en": "My bag is in the car.",
+          "ex": "Çantam arabada.",
+          "exEn": "My bag is in the car.",
+          "blank": "arabada",
+          "note": "Araba takes -da.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "locative-da.2",
+          "fr": "Saat beşte buluşalım.",
+          "en": "Let's meet at five.",
+          "ex": "Saat beşte buluşalım.",
+          "exEn": "Let's meet at five.",
+          "blank": "beşte",
+          "note": "A clock time can take -te.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "locative-da.3",
+          "fr": "Çocuklar okulda.",
+          "en": "The children are at school.",
+          "ex": "Çocuklar okulda.",
+          "exEn": "The children are at school.",
+          "blank": "okulda",
+          "note": "Okulda tells where they are.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "locative-da.4",
+          "fr": "Bilet cebimde.",
+          "en": "The ticket is in my pocket.",
+          "ex": "Bilet cebimde.",
+          "exEn": "The ticket is in my pocket.",
+          "blank": "cebimde",
+          "note": "The location follows the possessive ending.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "locative-da.5",
+          "fr": "Bu akşam evde kalıyorum.",
+          "en": "I am staying home this evening.",
+          "ex": "Bu akşam evde kalıyorum.",
+          "exEn": "I am staying home this evening.",
+          "blank": "evde",
+          "note": "The location is stable.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "locative-da.6",
+          "fr": "İzmir'de yaşıyorum.",
+          "en": "I live in İzmir.",
+          "ex": "İzmir'de yaşıyorum.",
+          "exEn": "I live in İzmir.",
+          "blank": "İzmir'de",
+          "note": "A proper place name takes an apostrophe.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "locative-da.7",
+          "fr": "Anahtar masada.",
+          "en": "The key is on the table.",
+          "ex": "Anahtar masada.",
+          "exEn": "The key is on the table.",
+          "blank": "masada",
+          "note": "Masada can express on the table.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "locative-da.8",
+          "fr": "Bahçede bir kedi var.",
+          "en": "There is a cat in the garden.",
+          "ex": "Bahçede bir kedi var.",
+          "exEn": "There is a cat in the garden.",
+          "blank": "Bahçede",
+          "note": "The location starts the sentence.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "locative-da.9",
+          "fr": "Seni köşede bekliyorum.",
+          "en": "I am waiting for you on the corner.",
+          "ex": "Seni köşede bekliyorum.",
+          "exEn": "I am waiting for you on the corner.",
+          "blank": "köşede",
+          "note": "Köşe takes -de.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "locative-da.10",
+          "fr": "Kardeşim sınıfta.",
+          "en": "My sibling is in the classroom.",
+          "ex": "Kardeşim sınıfta.",
+          "exEn": "My sibling is in the classroom.",
+          "blank": "sınıfta",
+          "note": "The final f selects -ta.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "locative-da.p1",
+          "fr": "Nerede? Ankara___.",
+          "en": "Ankara'da",
+          "options": [
+            "Ankara'ya",
+            "Ankara'dan",
+            "Ankara'yı"
+          ],
+          "ex": "Ankara'da kalıyorum.",
+          "exEn": "I am staying in Ankara.",
+          "mode": "recognition",
+          "ask": "Choose the complete word meaning in Ankara. Nerede? Ankara___."
+        },
+        {
+          "id": "locative-da.p2",
+          "fr": "Saat kaçta? Saat ___. (üç)",
+          "en": "üçte",
+          "options": [
+            "üçe",
+            "üçten",
+            "üçü"
+          ],
+          "ex": "Saat üçte başlıyor.",
+          "exEn": "It starts at three.",
+          "mode": "recognition",
+          "ask": "Which form gives the starting time? Saat kaçta? Saat ___. (üç)"
+        },
+        {
+          "id": "locative-da.p3",
+          "fr": "Çorba nerede? ___. (mutfak)",
+          "en": "Mutfakta",
+          "options": [
+            "Mutfağa",
+            "Mutfaktan",
+            "Mutfağı"
+          ],
+          "ex": "Çorba mutfakta.",
+          "exEn": "The soup is in the kitchen.",
+          "mode": "recognition",
+          "ask": "Choose the location. Çorba nerede? ___. (mutfak)"
+        }
+      ]
+    },
+    {
+      "id": "dative-a",
+      "level": "A1",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Use -(y)a or -(y)e for the destination of a movement or the recipient of something. Ev takes eve, and oda needs a linking y in odaya. The last vowel usually picks a or e.",
+        "examples": [
+          {
+            "fr": "Eve dönüyorum.",
+            "en": "I am returning home.",
+            "note": "Ev takes -e."
+          },
+          {
+            "fr": "Okula gidiyoruz.",
+            "en": "We are going to school.",
+            "note": "Okul takes -a."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Kitabı Ece'ye verdim.",
+            "en": "I gave the book to Ece.",
+            "note": "The recipient takes the same direction ending."
+          }
+        ],
+        "commonMistake": "Do not use the location ending when somebody is heading somewhere. Okula gidiyorum names the destination."
+      },
+      "items": [
+        {
+          "id": "dative-a.1",
+          "fr": "Eve dönüyorum.",
+          "en": "I am returning home.",
+          "ex": "Eve dönüyorum.",
+          "exEn": "I am returning home.",
+          "blank": "Eve",
+          "note": "Ev takes -e.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "dative-a.2",
+          "fr": "Okula gidiyoruz.",
+          "en": "We are going to school.",
+          "ex": "Okula gidiyoruz.",
+          "exEn": "We are going to school.",
+          "blank": "Okula",
+          "note": "Okul takes -a.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "dative-a.3",
+          "fr": "Kitabı Ece'ye verdim.",
+          "en": "I gave the book to Ece.",
+          "ex": "Kitabı Ece'ye verdim.",
+          "exEn": "I gave the book to Ece.",
+          "blank": "Ece'ye",
+          "note": "The recipient takes the same direction ending.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "dative-a.4",
+          "fr": "Masaya oturduk.",
+          "en": "We sat down at the table.",
+          "ex": "Masaya oturduk.",
+          "exEn": "We sat down at the table.",
+          "blank": "Masaya",
+          "note": "Masa takes linking y before -a.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "dative-a.5",
+          "fr": "İşe yürüyorum.",
+          "en": "I walk to work.",
+          "ex": "İşe yürüyorum.",
+          "exEn": "I walk to work.",
+          "blank": "İşe",
+          "note": "İş takes -e.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "dative-a.6",
+          "fr": "Kapıya bak.",
+          "en": "Look toward the door.",
+          "ex": "Kapıya bak.",
+          "exEn": "Look toward the door.",
+          "blank": "Kapıya",
+          "note": "Kapı takes -ya.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "dative-a.7",
+          "fr": "Otele geldik.",
+          "en": "We arrived at the hotel.",
+          "ex": "Otele geldik.",
+          "exEn": "We arrived at the hotel.",
+          "blank": "Otele",
+          "note": "The hotel is the destination.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "dative-a.8",
+          "fr": "Komşuma yazdım.",
+          "en": "I wrote to my neighbor.",
+          "ex": "Komşuma yazdım.",
+          "exEn": "I wrote to my neighbor.",
+          "blank": "Komşuma",
+          "note": "The recipient ending follows my in komşum.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "dative-a.9",
+          "fr": "Bahçeye çıktılar.",
+          "en": "They went out into the garden.",
+          "ex": "Bahçeye çıktılar.",
+          "exEn": "They went out into the garden.",
+          "blank": "Bahçeye",
+          "note": "The final e needs linking y.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "dative-a.10",
+          "fr": "İstanbul'a uçuyor.",
+          "en": "She is flying to Istanbul.",
+          "ex": "İstanbul'a uçuyor.",
+          "exEn": "She is flying to Istanbul.",
+          "blank": "İstanbul'a",
+          "note": "The destination ending follows the apostrophe.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "dative-a.p1",
+          "fr": "Nereye? ___ gidiyorum. (park)",
+          "en": "Parka",
+          "options": [
+            "Parkta",
+            "Parktan",
+            "Parkı"
+          ],
+          "ex": "Parka gidiyorum.",
+          "exEn": "I am going to the park.",
+          "mode": "recognition",
+          "ask": "Choose the destination. Nereye? ___ gidiyorum. (park)"
+        },
+        {
+          "id": "dative-a.p2",
+          "fr": "Çiçeği ___ verdik. (anne)",
+          "en": "anneye",
+          "options": [
+            "annede",
+            "anneden",
+            "anneyi"
+          ],
+          "ex": "Çiçeği anneye verdik.",
+          "exEn": "We gave the flower to the mother.",
+          "mode": "recognition",
+          "ask": "Choose the recipient. Çiçeği ___ verdik. (anne)"
+        },
+        {
+          "id": "dative-a.p3",
+          "fr": "Nereye? ___. (köy)",
+          "en": "Köye",
+          "options": [
+            "Köyde",
+            "Köyden",
+            "Köyü"
+          ],
+          "ex": "Köye dönüyorum.",
+          "exEn": "I am going back to the village.",
+          "mode": "recognition",
+          "ask": "Choose the place someone is heading to. Nereye? ___. (köy)"
+        }
+      ]
+    },
+    {
+      "id": "ablative-dan",
+      "level": "A1",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Use -dan, -den, -tan or -ten for where a movement begins. It can also show the person you get something from. Choose the vowel by harmony and d or t by the last consonant.",
+        "examples": [
+          {
+            "fr": "Evden çıkıyorum.",
+            "en": "I am leaving home.",
+            "note": "Evden names the starting point."
+          },
+          {
+            "fr": "Okuldan dönüyor.",
+            "en": "He is coming back from school.",
+            "note": "Okul takes -dan."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Marketten ekmek aldım.",
+            "en": "I bought bread from the market.",
+            "note": "The final t in market takes -ten."
+          }
+        ],
+        "commonMistake": "Keep the starting point and destination distinct. Evden means from home. Eve tells where you are going."
+      },
+      "items": [
+        {
+          "id": "ablative-dan.1",
+          "fr": "Evden çıkıyorum.",
+          "en": "I am leaving home.",
+          "ex": "Evden çıkıyorum.",
+          "exEn": "I am leaving home.",
+          "blank": "Evden",
+          "note": "Evden names the starting point.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "ablative-dan.2",
+          "fr": "Okuldan dönüyor.",
+          "en": "He is coming back from school.",
+          "ex": "Okuldan dönüyor.",
+          "exEn": "He is coming back from school.",
+          "blank": "Okuldan",
+          "note": "Okul takes -dan.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "ablative-dan.3",
+          "fr": "Marketten ekmek aldım.",
+          "en": "I bought bread from the market.",
+          "ex": "Marketten ekmek aldım.",
+          "exEn": "I bought bread from the market.",
+          "blank": "Marketten",
+          "note": "The final t in market takes -ten.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "ablative-dan.4",
+          "fr": "Ankara'dan geldik.",
+          "en": "We came from Ankara.",
+          "ex": "Ankara'dan geldik.",
+          "exEn": "We came from Ankara.",
+          "blank": "Ankara'dan",
+          "note": "The place name takes an apostrophe.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "ablative-dan.5",
+          "fr": "Otobüsten indim.",
+          "en": "I got off the bus.",
+          "ex": "Otobüsten indim.",
+          "exEn": "I got off the bus.",
+          "blank": "Otobüsten",
+          "note": "The final s takes -ten.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "ablative-dan.6",
+          "fr": "Senden haber bekliyorum.",
+          "en": "I am waiting to hear from you.",
+          "ex": "Senden haber bekliyorum.",
+          "exEn": "I am waiting to hear from you.",
+          "blank": "Senden",
+          "note": "Senden means from you.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "ablative-dan.7",
+          "fr": "Bahçeden ses geliyor.",
+          "en": "A sound is coming from the garden.",
+          "ex": "Bahçeden ses geliyor.",
+          "exEn": "A sound is coming from the garden.",
+          "blank": "Bahçeden",
+          "note": "Bahçe takes -den.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "ablative-dan.8",
+          "fr": "Pencereden bakıyorum.",
+          "en": "I am looking out of the window.",
+          "ex": "Pencereden bakıyorum.",
+          "exEn": "I am looking out of the window.",
+          "blank": "Pencereden",
+          "note": "Pencereden marks the point you look out from.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "ablative-dan.9",
+          "fr": "Köyden mektup geldi.",
+          "en": "A letter came from the village.",
+          "ex": "Köyden mektup geldi.",
+          "exEn": "A letter came from the village.",
+          "blank": "Köyden",
+          "note": "Köyden tells its origin.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "ablative-dan.10",
+          "fr": "Arkadaşımdan öğrendim.",
+          "en": "I learned it from my friend.",
+          "ex": "Arkadaşımdan öğrendim.",
+          "exEn": "I learned it from my friend.",
+          "blank": "Arkadaşımdan",
+          "note": "The ending follows the possessive -ım.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "ablative-dan.p1",
+          "fr": "Nereden? ___ çıktım. (iş)",
+          "en": "İşten",
+          "options": [
+            "İşe",
+            "İşte",
+            "İşi"
+          ],
+          "ex": "İşten çıktım.",
+          "exEn": "I got off work.",
+          "mode": "recognition",
+          "ask": "Choose the source. Nereden? ___ çıktım. (iş)"
+        },
+        {
+          "id": "ablative-dan.p2",
+          "fr": "Mektup ___ geldi. (İzmir)",
+          "en": "İzmir'den",
+          "options": [
+            "İzmir'e",
+            "İzmir'de",
+            "İzmir'i"
+          ],
+          "ex": "Mektup İzmir'den geldi.",
+          "exEn": "The letter came from İzmir.",
+          "mode": "recognition",
+          "ask": "Complete the origin of the letter. Mektup ___ geldi. (İzmir)"
+        },
+        {
+          "id": "ablative-dan.p3",
+          "fr": "Bunu ___ aldım. (sen)",
+          "en": "senden",
+          "options": [
+            "sana",
+            "sende",
+            "seni"
+          ],
+          "ex": "Bunu senden aldım.",
+          "exEn": "I got this from you.",
+          "mode": "recognition",
+          "ask": "Choose from you. Bunu ___ aldım. (sen)"
+        }
+      ]
+    },
+    {
+      "id": "accusative-specific-object",
+      "level": "A1",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Use -(y)ı, -(y)i, -(y)u or -(y)ü when a direct object is specific. Bare nouns right before a verb can describe an activity or an unspecified thing. Compare kitap okuyorum and kitabı okuyorum.",
+        "examples": [
+          {
+            "fr": "Bu kitabı okuyorum.",
+            "en": "I am reading this book.",
+            "note": "Bu identifies a particular book."
+          },
+          {
+            "fr": "Kitap okuyorum.",
+            "en": "I am reading a book.",
+            "note": "The bare object leaves the book unspecified."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Suyu içtim.",
+            "en": "I drank the water.",
+            "note": "Suyu refers to the water already in question."
+          }
+        ],
+        "commonMistake": "The object ending marks a particular item. Do not add it to every noun that happens to follow an English the in some translation."
+      },
+      "items": [
+        {
+          "id": "accusative-specific-object.1",
+          "fr": "Bu kitabı okuyorum.",
+          "en": "I am reading this book.",
+          "ex": "Bu kitabı okuyorum.",
+          "exEn": "I am reading this book.",
+          "blank": "kitabı",
+          "note": "Bu identifies a particular book.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "accusative-specific-object.2",
+          "fr": "Kitap okuyorum.",
+          "en": "I am reading a book.",
+          "ex": "Kitap okuyorum.",
+          "exEn": "I am reading a book.",
+          "blank": "Kitap",
+          "note": "The bare object leaves the book unspecified.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "accusative-specific-object.3",
+          "fr": "Suyu içtim.",
+          "en": "I drank the water.",
+          "ex": "Suyu içtim.",
+          "exEn": "I drank the water.",
+          "blank": "Suyu",
+          "note": "Suyu refers to the water already in question.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "accusative-specific-object.4",
+          "fr": "Biraz su içtim.",
+          "en": "I drank some water.",
+          "ex": "Biraz su içtim.",
+          "exEn": "I drank some water.",
+          "blank": "su",
+          "note": "The amount is unspecified.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "accusative-specific-object.5",
+          "fr": "Kapıyı kapat.",
+          "en": "Close the door.",
+          "ex": "Kapıyı kapat.",
+          "exEn": "Close the door.",
+          "blank": "Kapıyı",
+          "note": "Kapıyı refers to the known door.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "accusative-specific-object.6",
+          "fr": "Gazete alıyor.",
+          "en": "She is buying a newspaper.",
+          "ex": "Gazete alıyor.",
+          "exEn": "She is buying a newspaper.",
+          "blank": "Gazete",
+          "note": "The particular newspaper is not identified.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "accusative-specific-object.7",
+          "fr": "O gazeteyi aldım.",
+          "en": "I bought that newspaper.",
+          "ex": "O gazeteyi aldım.",
+          "exEn": "I bought that newspaper.",
+          "blank": "gazeteyi",
+          "note": "O identifies the newspaper.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "accusative-specific-object.8",
+          "fr": "Kediyi gördük.",
+          "en": "We saw the cat.",
+          "ex": "Kediyi gördük.",
+          "exEn": "We saw the cat.",
+          "blank": "Kediyi",
+          "note": "The object is a known cat.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "accusative-specific-object.9",
+          "fr": "Annem çorba içiyor.",
+          "en": "My mother is having soup.",
+          "ex": "Annem çorba içiyor.",
+          "exEn": "My mother is having soup.",
+          "blank": "çorba",
+          "note": "This names what she is having in general.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "accusative-specific-object.10",
+          "fr": "Telefonumu buldum.",
+          "en": "I found my phone.",
+          "ex": "Telefonumu buldum.",
+          "exEn": "I found my phone.",
+          "blank": "Telefonumu",
+          "note": "The object ending follows the possessive ending.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "accusative-specific-object.p1",
+          "fr": "Bu ___ bitirdim. (öykü)",
+          "en": "öyküyü",
+          "options": [
+            "öyküye",
+            "öyküde",
+            "öyküden"
+          ],
+          "ex": "Bu öyküyü bitirdim.",
+          "exEn": "I finished this story.",
+          "mode": "recognition",
+          "ask": "Choose the specific direct object. Bu ___ bitirdim. (öykü)"
+        },
+        {
+          "id": "accusative-specific-object.p2",
+          "fr": "O ___ tanıyorum. (çocuk)",
+          "en": "çocuğu",
+          "options": [
+            "çocuğa",
+            "çocuktan",
+            "çocukta"
+          ],
+          "ex": "O çocuğu tanıyorum.",
+          "exEn": "I know that child.",
+          "mode": "recognition",
+          "ask": "Which form identifies the person known? O ___ tanıyorum. (çocuk)"
+        },
+        {
+          "id": "accusative-specific-object.p3",
+          "fr": "Kahve içiyorum.",
+          "en": "I am drinking coffee.",
+          "options": [
+            "I want that coffee.",
+            "I am making the coffee.",
+            "The coffee is cold."
+          ],
+          "ex": "Kahve içiyorum.",
+          "exEn": "I am drinking coffee.",
+          "mode": "recognition",
+          "ask": "What does the bare object say here? Kahve içiyorum."
+        }
+      ]
+    },
+    {
+      "id": "with-ile-la",
+      "level": "A1",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Use ile or attach -(y)la or -(y)le to express company, means or an instrument. Otobüsle means by bus. With a vowel-final noun, use linking y as in arabayla.",
+        "examples": [
+          {
+            "fr": "Otobüsle geldim.",
+            "en": "I came by bus.",
+            "note": "The vehicle takes -le."
+          },
+          {
+            "fr": "Annemle yürüdüm.",
+            "en": "I walked with my mother.",
+            "note": "-le follows the possessive ending."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Arabayla dönelim.",
+            "en": "Let's go back by car.",
+            "note": "Araba needs linking y."
+          }
+        ],
+        "commonMistake": "Look at the action to decide whether English needs with or by. Trenle gittik describes transport."
+      },
+      "items": [
+        {
+          "id": "with-ile-la.1",
+          "fr": "Otobüsle geldim.",
+          "en": "I came by bus.",
+          "ex": "Otobüsle geldim.",
+          "exEn": "I came by bus.",
+          "blank": "Otobüsle",
+          "note": "The vehicle takes -le.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "with-ile-la.2",
+          "fr": "Annemle yürüdüm.",
+          "en": "I walked with my mother.",
+          "ex": "Annemle yürüdüm.",
+          "exEn": "I walked with my mother.",
+          "blank": "Annemle",
+          "note": "-le follows the possessive ending.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "with-ile-la.3",
+          "fr": "Arabayla dönelim.",
+          "en": "Let's go back by car.",
+          "ex": "Arabayla dönelim.",
+          "exEn": "Let's go back by car.",
+          "blank": "Arabayla",
+          "note": "Araba needs linking y.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "with-ile-la.4",
+          "fr": "Trenle gidiyoruz.",
+          "en": "We are going by train.",
+          "ex": "Trenle gidiyoruz.",
+          "exEn": "We are going by train.",
+          "blank": "Trenle",
+          "note": "The ending names the means of travel.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "with-ile-la.5",
+          "fr": "Kalemle yazdım.",
+          "en": "I wrote with a pen.",
+          "ex": "Kalemle yazdım.",
+          "exEn": "I wrote with a pen.",
+          "blank": "Kalemle",
+          "note": "Kalem names the instrument.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "with-ile-la.6",
+          "fr": "Kaşıkla ye.",
+          "en": "Eat with a spoon.",
+          "ex": "Kaşıkla ye.",
+          "exEn": "Eat with a spoon.",
+          "blank": "Kaşıkla",
+          "note": "Kaşık takes -la.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "with-ile-la.7",
+          "fr": "Ece'yle konuştuk.",
+          "en": "We spoke with Ece.",
+          "ex": "Ece'yle konuştuk.",
+          "exEn": "We spoke with Ece.",
+          "blank": "Ece'yle",
+          "note": "The attached ending follows an apostrophe after the name.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "with-ile-la.8",
+          "fr": "Arkadaşlarımla buluştum.",
+          "en": "I met up with my friends.",
+          "ex": "Arkadaşlarımla buluştum.",
+          "exEn": "I met up with my friends.",
+          "blank": "Arkadaşlarımla",
+          "note": "-la follows my friends.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "with-ile-la.9",
+          "fr": "Bisikletle işe gidiyor.",
+          "en": "He goes to work by bicycle.",
+          "ex": "Bisikletle işe gidiyor.",
+          "exEn": "He goes to work by bicycle.",
+          "blank": "Bisikletle",
+          "note": "The ending names how he travels.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "with-ile-la.10",
+          "fr": "Bıçakla kestim.",
+          "en": "I cut it with a knife.",
+          "ex": "Bıçakla kestim.",
+          "exEn": "I cut it with a knife.",
+          "blank": "Bıçakla",
+          "note": "The knife is the instrument.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "with-ile-la.p1",
+          "fr": "Ben işe ___ gidiyorum. (metro)",
+          "en": "metroyla",
+          "options": [
+            "metroya",
+            "metrodan",
+            "metroyu"
+          ],
+          "ex": "Ben işe metroyla gidiyorum.",
+          "exEn": "I go to work by metro.",
+          "mode": "recognition",
+          "ask": "Choose by metro. Ben işe ___ gidiyorum. (metro)"
+        },
+        {
+          "id": "with-ile-la.p2",
+          "fr": "___ konuşuyorum. (kardeşim)",
+          "en": "Kardeşimle",
+          "options": [
+            "Kardeşimden",
+            "Kardeşimi",
+            "Kardeşimde"
+          ],
+          "ex": "Kardeşimle konuşuyorum.",
+          "exEn": "I am talking with my sibling.",
+          "mode": "recognition",
+          "ask": "Choose the person I am speaking with. ___ konuşuyorum. (kardeşim)"
+        },
+        {
+          "id": "with-ile-la.p3",
+          "fr": "Uçakla geldiler.",
+          "en": "They came by plane.",
+          "options": [
+            "They missed the plane.",
+            "They saw a plane.",
+            "They bought a plane."
+          ],
+          "ex": "Uçakla geldiler.",
+          "exEn": "They came by plane.",
+          "mode": "recognition",
+          "ask": "What does uçakla express here? Uçakla geldiler."
+        }
+      ]
+    },
+    {
+      "id": "demonstratives-bu-su-o",
+      "level": "A1",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Bu points to something close or currently in view. Şu draws attention to something you are indicating. O can pick out a more distant or already identified thing. Bunu, şunu and onu are their object forms.",
+        "examples": [
+          {
+            "fr": "Bu benim kalemim.",
+            "en": "This is my pen.",
+            "note": "Bu singles out the pen at hand."
+          },
+          {
+            "fr": "Şu binaya bak.",
+            "en": "Look at that building there.",
+            "note": "Şu directs the listener's attention."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "O uzaktaki ev bizim.",
+            "en": "That house in the distance is ours.",
+            "note": "O goes with the explicit distance clue."
+          }
+        ],
+        "commonMistake": "Combine pointing and context before choosing. A textbook distance rule alone cannot tell you whether a speaker will use şu."
+      },
+      "items": [
+        {
+          "id": "demonstratives-bu-su-o.1",
+          "fr": "Bu benim kalemim.",
+          "en": "This is my pen.",
+          "ex": "Bu benim kalemim.",
+          "exEn": "This is my pen.",
+          "blank": "Bu",
+          "note": "Bu singles out the pen at hand.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "demonstratives-bu-su-o.2",
+          "fr": "Şu binaya bak.",
+          "en": "Look at that building there.",
+          "ex": "Şu binaya bak.",
+          "exEn": "Look at that building there.",
+          "blank": "Şu",
+          "note": "Şu directs the listener's attention.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "demonstratives-bu-su-o.3",
+          "fr": "O uzaktaki ev bizim.",
+          "en": "That house in the distance is ours.",
+          "ex": "O uzaktaki ev bizim.",
+          "exEn": "That house in the distance is ours.",
+          "blank": "O",
+          "note": "O goes with the explicit distance clue.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "demonstratives-bu-su-o.4",
+          "fr": "Bunu istiyorum.",
+          "en": "I want this one.",
+          "ex": "Bunu istiyorum.",
+          "exEn": "I want this one.",
+          "blank": "Bunu",
+          "note": "Bunu is the direct object.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "demonstratives-bu-su-o.5",
+          "fr": "Şunu uzatır mısın?",
+          "en": "Could you pass me that one there?",
+          "ex": "Şunu uzatır mısın?",
+          "exEn": "Could you pass me that one there?",
+          "blank": "Şunu",
+          "note": "Şunu points to a particular object.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "demonstratives-bu-su-o.6",
+          "fr": "Onu gördün mü?",
+          "en": "Did you see that one?",
+          "ex": "Onu gördün mü?",
+          "exEn": "Did you see that one?",
+          "blank": "Onu",
+          "note": "Onu can refer back to something already identified.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "demonstratives-bu-su-o.7",
+          "fr": "Burada bekleyelim.",
+          "en": "Let's wait here.",
+          "ex": "Burada bekleyelim.",
+          "exEn": "Let's wait here.",
+          "blank": "Burada",
+          "note": "Burada names the speaker's location.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "demonstratives-bu-su-o.8",
+          "fr": "Şurada bir sandalye var.",
+          "en": "There is a chair right over there.",
+          "ex": "Şurada bir sandalye var.",
+          "exEn": "There is a chair right over there.",
+          "blank": "Şurada",
+          "note": "Şurada draws attention to a spot.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "demonstratives-bu-su-o.9",
+          "fr": "Orası çok uzak.",
+          "en": "That place is very far away.",
+          "ex": "Orası çok uzak.",
+          "exEn": "That place is very far away.",
+          "blank": "Orası",
+          "note": "Orası refers to the place being discussed.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "demonstratives-bu-su-o.10",
+          "fr": "Burası bizim evimiz.",
+          "en": "This place is our home.",
+          "ex": "Burası bizim evimiz.",
+          "exEn": "This place is our home.",
+          "blank": "Burası",
+          "note": "Burası names the place where the speaker is.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "demonstratives-bu-su-o.p1",
+          "fr": "Elimdeki ___ kitap benim.",
+          "en": "bu",
+          "options": [
+            "oradan",
+            "şuna",
+            "onu"
+          ],
+          "ex": "Elimdeki bu kitap benim.",
+          "exEn": "This book in my hand is mine.",
+          "mode": "recognition",
+          "ask": "Choose the demonstrative before the noun. Elimdeki ___ kitap benim."
+        },
+        {
+          "id": "demonstratives-bu-su-o.p2",
+          "fr": "Bu değil, şunu istiyorum.",
+          "en": "I want that one there, not this one.",
+          "options": [
+            "I want both of these.",
+            "I do not want anything.",
+            "I want to go there."
+          ],
+          "ex": "Bu değil, şunu istiyorum.",
+          "exEn": "I want that one there, not this one.",
+          "mode": "recognition",
+          "ask": "Which choice is the speaker making? Bu değil, şunu istiyorum."
+        },
+        {
+          "id": "demonstratives-bu-su-o.p3",
+          "fr": "___ kalalım. (here)",
+          "en": "Burada",
+          "options": [
+            "Buraya",
+            "Buradan",
+            "Burayı"
+          ],
+          "ex": "Burada kalalım.",
+          "exEn": "Let's stay here.",
+          "mode": "recognition",
+          "ask": "Choose the location meaning here. ___ kalalım. (here)"
+        }
+      ]
+    },
+    {
+      "id": "apostrophe-proper-nouns",
+      "level": "A1",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Separate a personal or place name from its inflectional ending with an apostrophe. Do this after numerals written in digits and many abbreviations too. Derivations such as İstanbullu are written together.",
+        "examples": [
+          {
+            "fr": "Ankara'da çalışıyor.",
+            "en": "He works in Ankara.",
+            "note": "Separate the place name and its case ending."
+          },
+          {
+            "fr": "Ece'ye bir not yazdım.",
+            "en": "I wrote a note to Ece.",
+            "note": "The name keeps its spelling before the apostrophe."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "O İstanbullu.",
+            "en": "She is from Istanbul.",
+            "note": "The derivational ending is attached directly."
+          }
+        ],
+        "commonMistake": "Ordinary nouns take no apostrophe. Pick the ending of an abbreviation according to how its final sound is pronounced."
+      },
+      "items": [
+        {
+          "id": "apostrophe-proper-nouns.1",
+          "fr": "Ankara'da çalışıyor.",
+          "en": "He works in Ankara.",
+          "ex": "Ankara'da çalışıyor.",
+          "exEn": "He works in Ankara.",
+          "blank": "Ankara'da",
+          "note": "Separate the place name and its case ending.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "apostrophe-proper-nouns.2",
+          "fr": "Ece'ye bir not yazdım.",
+          "en": "I wrote a note to Ece.",
+          "ex": "Ece'ye bir not yazdım.",
+          "exEn": "I wrote a note to Ece.",
+          "blank": "Ece'ye",
+          "note": "The name keeps its spelling before the apostrophe.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "apostrophe-proper-nouns.3",
+          "fr": "O İstanbullu.",
+          "en": "She is from Istanbul.",
+          "ex": "O İstanbullu.",
+          "exEn": "She is from Istanbul.",
+          "blank": "İstanbullu",
+          "note": "The derivational ending is attached directly.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "apostrophe-proper-nouns.4",
+          "fr": "İzmir'e gidiyoruz.",
+          "en": "We are going to İzmir.",
+          "ex": "İzmir'e gidiyoruz.",
+          "exEn": "We are going to İzmir.",
+          "blank": "İzmir'e",
+          "note": "The direction ending follows the apostrophe.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "apostrophe-proper-nouns.5",
+          "fr": "Ali'nin odası boş.",
+          "en": "Ali's room is empty.",
+          "ex": "Ali'nin odası boş.",
+          "exEn": "Ali's room is empty.",
+          "blank": "Ali'nin",
+          "note": "The genitive on a personal name is separated.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "apostrophe-proper-nouns.6",
+          "fr": "Türkiye'den geldim.",
+          "en": "I came from Türkiye.",
+          "ex": "Türkiye'den geldim.",
+          "exEn": "I came from Türkiye.",
+          "blank": "Türkiye'den",
+          "note": "The source ending follows the apostrophe.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "apostrophe-proper-nouns.7",
+          "fr": "Ders 5'te biter.",
+          "en": "Class ends at five.",
+          "ex": "Ders 5'te biter.",
+          "exEn": "Class ends at five.",
+          "blank": "5'te",
+          "note": "The digit is read beş, so it takes -te.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "apostrophe-proper-nouns.8",
+          "fr": "Deniz'i çağırdım.",
+          "en": "I called Deniz over.",
+          "ex": "Deniz'i çağırdım.",
+          "exEn": "I called Deniz over.",
+          "blank": "Deniz'i",
+          "note": "The direct-object ending is separated.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "apostrophe-proper-nouns.9",
+          "fr": "Türkçe öğreniyorum.",
+          "en": "I am learning Turkish.",
+          "ex": "Türkçe öğreniyorum.",
+          "exEn": "I am learning Turkish.",
+          "blank": "Türkçe",
+          "note": "-çe makes a language name and takes no apostrophe.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "apostrophe-proper-nouns.10",
+          "fr": "PTT'ye gittim.",
+          "en": "I went to the post office.",
+          "ex": "PTT'ye gittim.",
+          "exEn": "I went to the post office.",
+          "blank": "PTT'ye",
+          "note": "The letter name ends in a vowel, so the ending includes y.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "apostrophe-proper-nouns.p1",
+          "fr": "Ayşe / yön: ___.",
+          "en": "Ayşe'ye",
+          "options": [
+            "Ayşeye",
+            "Ayşe'ya",
+            "Ayşe ye"
+          ],
+          "ex": "Ayşe'ye söyledim.",
+          "exEn": "I told Ayşe.",
+          "mode": "recognition",
+          "ask": "Choose the standard spelling for to Ayşe. Ayşe / yön: ___."
+        },
+        {
+          "id": "apostrophe-proper-nouns.p2",
+          "fr": "Saat ___ buluşalım. (3)",
+          "en": "3'te",
+          "options": [
+            "3te",
+            "3'de",
+            "3 de"
+          ],
+          "ex": "Saat 3'te buluşalım.",
+          "exEn": "Let's meet at three.",
+          "mode": "recognition",
+          "ask": "Choose the standard spelling with a digit. Saat ___ buluşalım. (3)"
+        },
+        {
+          "id": "apostrophe-proper-nouns.p3",
+          "fr": "O ___. (Ankara, memleket)",
+          "en": "Ankaralı",
+          "options": [
+            "Ankara'lı",
+            "Ankara lı",
+            "Ankara'li"
+          ],
+          "ex": "O Ankaralı.",
+          "exEn": "He is from Ankara.",
+          "mode": "recognition",
+          "ask": "Choose the derived word for someone from Ankara. O ___. (Ankara, memleket)"
+        }
+      ]
+    },
+    {
+      "id": "want-istemek-infinitive",
+      "level": "A1",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Put an infinitive in -mak or -mek before istemek when you want to do the action yourself. To want a thing, put the noun directly before istemek. The person ending goes on istiyorum or its other forms.",
+        "examples": [
+          {
+            "fr": "Gitmek istiyorum.",
+            "en": "I want to go.",
+            "note": "The infinitive goes before istiyorum."
+          },
+          {
+            "fr": "Biraz su istiyorum.",
+            "en": "I want some water.",
+            "note": "A noun can be the thing wanted."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Dinlenmek istiyoruz.",
+            "en": "We want to rest.",
+            "note": "The person is on istiyoruz."
+          }
+        ],
+        "commonMistake": "Keep the first verb as an infinitive in this pattern. Gitmek istiyorum expresses I want to go."
+      },
+      "items": [
+        {
+          "id": "want-istemek-infinitive.1",
+          "fr": "Gitmek istiyorum.",
+          "en": "I want to go.",
+          "ex": "Gitmek istiyorum.",
+          "exEn": "I want to go.",
+          "blank": "Gitmek",
+          "note": "The infinitive goes before istiyorum.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "want-istemek-infinitive.2",
+          "fr": "Biraz su istiyorum.",
+          "en": "I want some water.",
+          "ex": "Biraz su istiyorum.",
+          "exEn": "I want some water.",
+          "blank": "su",
+          "note": "A noun can be the thing wanted.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "want-istemek-infinitive.3",
+          "fr": "Dinlenmek istiyoruz.",
+          "en": "We want to rest.",
+          "ex": "Dinlenmek istiyoruz.",
+          "exEn": "We want to rest.",
+          "blank": "Dinlenmek",
+          "note": "The person is on istiyoruz.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "want-istemek-infinitive.4",
+          "fr": "Yüzmek istiyor musun?",
+          "en": "Do you want to swim?",
+          "ex": "Yüzmek istiyor musun?",
+          "exEn": "Do you want to swim?",
+          "blank": "Yüzmek",
+          "note": "The first verb stays an infinitive.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "want-istemek-infinitive.5",
+          "fr": "Bu kitabı istiyorum.",
+          "en": "I want this book.",
+          "ex": "Bu kitabı istiyorum.",
+          "exEn": "I want this book.",
+          "blank": "kitabı",
+          "note": "A particular noun can take the object ending.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "want-istemek-infinitive.6",
+          "fr": "Oturmak istiyor.",
+          "en": "She wants to sit down.",
+          "ex": "Oturmak istiyor.",
+          "exEn": "She wants to sit down.",
+          "blank": "Oturmak",
+          "note": "Otur- takes -mak.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "want-istemek-infinitive.7",
+          "fr": "Öğrenmek istiyorum.",
+          "en": "I want to learn.",
+          "ex": "Öğrenmek istiyorum.",
+          "exEn": "I want to learn.",
+          "blank": "Öğrenmek",
+          "note": "Öğren- takes -mek.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "want-istemek-infinitive.8",
+          "fr": "Ne yemek istersin?",
+          "en": "What would you like to eat?",
+          "ex": "Ne yemek istersin?",
+          "exEn": "What would you like to eat?",
+          "blank": "yemek",
+          "note": "Yemek means to eat in this sentence.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "want-istemek-infinitive.9",
+          "fr": "Konuşmak istemiyorum.",
+          "en": "I do not want to talk.",
+          "ex": "Konuşmak istemiyorum.",
+          "exEn": "I do not want to talk.",
+          "blank": "Konuşmak",
+          "note": "The negative goes on istemiyorum.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "want-istemek-infinitive.10",
+          "fr": "Eve dönmek istiyoruz.",
+          "en": "We want to go back home.",
+          "ex": "Eve dönmek istiyoruz.",
+          "exEn": "We want to go back home.",
+          "blank": "dönmek",
+          "note": "Dönmek stays an infinitive.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "want-istemek-infinitive.p1",
+          "fr": "Ben uyumak ___.",
+          "en": "istiyorum",
+          "options": [
+            "istiyorsun",
+            "istiyoruz",
+            "istiyorlar"
+          ],
+          "ex": "Ben uyumak istiyorum.",
+          "exEn": "I want to sleep.",
+          "mode": "recognition",
+          "ask": "Choose the form for I. Ben uyumak ___."
+        },
+        {
+          "id": "want-istemek-infinitive.p2",
+          "fr": "Kahve ___ istiyor. (içmek)",
+          "en": "içmek",
+          "options": [
+            "içtim",
+            "içiyor",
+            "içtik"
+          ],
+          "ex": "Kahve içmek istiyor.",
+          "exEn": "She wants to drink coffee.",
+          "mode": "recognition",
+          "ask": "Choose the infinitive. Kahve ___ istiyor. (içmek)"
+        },
+        {
+          "id": "want-istemek-infinitive.p3",
+          "fr": "Yürümek istiyor musun?",
+          "en": "Do you want to walk?",
+          "options": [
+            "Are you walking now?",
+            "Did you walk yesterday?",
+            "Do you have a car?"
+          ],
+          "ex": "Yürümek istiyor musun?",
+          "exEn": "Do you want to walk?",
+          "mode": "recognition",
+          "ask": "What is being asked? Yürümek istiyor musun?"
+        }
+      ]
+    },
+    {
+      "id": "simple-past-di",
+      "level": "A1",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Use the -di family to report a completed event directly. Harmony gives -dı, -di, -du or -dü and a voiceless final consonant gives t. Add the short person ending after the past marker.",
+        "examples": [
+          {
+            "fr": "Dün eve geldim.",
+            "en": "I came home yesterday.",
+            "note": "Gel- takes -di and first-person -m."
+          },
+          {
+            "fr": "Kapıyı açtık.",
+            "en": "We opened the door.",
+            "note": "Ç gives -tı, then -k marks we."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Sen ne yaptın?",
+            "en": "What did you do?",
+            "note": "The final -n identifies you."
+          }
+        ],
+        "commonMistake": "Distinguish geldim, I came, and geldik, we came. The last consonant after the past vowel identifies the person."
+      },
+      "items": [
+        {
+          "id": "simple-past-di.1",
+          "fr": "Dün eve geldim.",
+          "en": "I came home yesterday.",
+          "ex": "Dün eve geldim.",
+          "exEn": "I came home yesterday.",
+          "blank": "geldim",
+          "note": "Gel- takes -di and first-person -m.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "simple-past-di.2",
+          "fr": "Kapıyı açtık.",
+          "en": "We opened the door.",
+          "ex": "Kapıyı açtık.",
+          "exEn": "We opened the door.",
+          "blank": "açtık",
+          "note": "Ç gives -tı, then -k marks we.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "simple-past-di.3",
+          "fr": "Sen ne yaptın?",
+          "en": "What did you do?",
+          "ex": "Sen ne yaptın?",
+          "exEn": "What did you do?",
+          "blank": "yaptın",
+          "note": "The final -n identifies you.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "simple-past-di.4",
+          "fr": "Kardeşim uyudu.",
+          "en": "My sibling slept.",
+          "ex": "Kardeşim uyudu.",
+          "exEn": "My sibling slept.",
+          "blank": "uyudu",
+          "note": "The third person has no extra ending.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "simple-past-di.5",
+          "fr": "Bir elma yedim.",
+          "en": "I ate an apple.",
+          "ex": "Bir elma yedim.",
+          "exEn": "I ate an apple.",
+          "blank": "yedim",
+          "note": "Yedim is the completed action.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "simple-past-di.6",
+          "fr": "Kitabı buldun mu?",
+          "en": "Did you find the book?",
+          "ex": "Kitabı buldun mu?",
+          "exEn": "Did you find the book?",
+          "blank": "buldun",
+          "note": "Bul- takes -du and second-person -n.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "simple-past-di.7",
+          "fr": "Parkta koştuk.",
+          "en": "We ran in the park.",
+          "ex": "Parkta koştuk.",
+          "exEn": "We ran in the park.",
+          "blank": "koştuk",
+          "note": "The final ş gives t.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "simple-past-di.8",
+          "fr": "Çay içtiler.",
+          "en": "They drank tea.",
+          "ex": "Çay içtiler.",
+          "exEn": "They drank tea.",
+          "blank": "içtiler",
+          "note": "The plural ending follows the past marker.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "simple-past-di.9",
+          "fr": "Siz ne zaman geldiniz?",
+          "en": "When did you arrive?",
+          "ex": "Siz ne zaman geldiniz?",
+          "exEn": "When did you arrive?",
+          "blank": "geldiniz",
+          "note": "The ending can address someone politely.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "simple-past-di.10",
+          "fr": "Resmi gördüm.",
+          "en": "I saw the picture.",
+          "ex": "Resmi gördüm.",
+          "exEn": "I saw the picture.",
+          "blank": "gördüm",
+          "note": "Gör- takes rounded front -dü.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "simple-past-di.p1",
+          "fr": "Biz dün eve ___. (dönmek)",
+          "en": "döndük",
+          "options": [
+            "döndüm",
+            "döndün",
+            "döndüler"
+          ],
+          "ex": "Biz dün eve döndük.",
+          "exEn": "We came back home yesterday.",
+          "mode": "recognition",
+          "ask": "Choose the past for we. Biz dün eve ___. (dönmek)"
+        },
+        {
+          "id": "simple-past-di.p2",
+          "fr": "Sen su ___. (içmek)",
+          "en": "içtin",
+          "options": [
+            "içtim",
+            "içtik",
+            "içtiler"
+          ],
+          "ex": "Sen su içtin.",
+          "exEn": "You drank water.",
+          "mode": "recognition",
+          "ask": "Choose the past for one listener. Sen su ___. (içmek)"
+        },
+        {
+          "id": "simple-past-di.p3",
+          "fr": "Ben seni ___. (görmek)",
+          "en": "gördüm",
+          "options": [
+            "gördün",
+            "gördük",
+            "gördüler"
+          ],
+          "ex": "Ben seni gördüm.",
+          "exEn": "I saw you.",
+          "mode": "recognition",
+          "ask": "Choose the past for I. Ben seni ___. (görmek)"
+        }
+      ]
+    },
+    {
+      "id": "imperative-and-in",
+      "level": "A1",
+      "category": "grammar",
+      "teaching": {
+        "rule": "For a direct instruction to one familiar listener, use the verb stem. For several people or a polite request, use -(y)ın and its harmonic variants. The negative adds -ma or -me before the polite ending.",
+        "examples": [
+          {
+            "fr": "Gel, sana göstereyim.",
+            "en": "Come, let me show you.",
+            "note": "Gel is the bare stem."
+          },
+          {
+            "fr": "Lütfen oturun.",
+            "en": "Please sit down.",
+            "note": "-un addresses someone politely."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Burada bekleme.",
+            "en": "Do not wait here.",
+            "note": "Bekle- takes -me for the familiar negative."
+          }
+        ],
+        "commonMistake": "Distinguish the audience. Gel can sound abrupt to a stranger, while Lütfen gelin is a polite invitation."
+      },
+      "items": [
+        {
+          "id": "imperative-and-in.1",
+          "fr": "Gel, sana göstereyim.",
+          "en": "Come, let me show you.",
+          "ex": "Gel, sana göstereyim.",
+          "exEn": "Come, let me show you.",
+          "blank": "Gel",
+          "note": "Gel is the bare stem.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "imperative-and-in.2",
+          "fr": "Lütfen oturun.",
+          "en": "Please sit down.",
+          "ex": "Lütfen oturun.",
+          "exEn": "Please sit down.",
+          "blank": "oturun",
+          "note": "-un addresses someone politely.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "imperative-and-in.3",
+          "fr": "Burada bekleme.",
+          "en": "Do not wait here.",
+          "ex": "Burada bekleme.",
+          "exEn": "Do not wait here.",
+          "blank": "bekleme",
+          "note": "Bekle- takes -me for the familiar negative.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "imperative-and-in.4",
+          "fr": "Kapıyı aç.",
+          "en": "Open the door.",
+          "ex": "Kapıyı aç.",
+          "exEn": "Open the door.",
+          "blank": "aç",
+          "note": "Aç addresses one familiar person.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "imperative-and-in.5",
+          "fr": "Biraz dinlenin.",
+          "en": "Please rest a little.",
+          "ex": "Biraz dinlenin.",
+          "exEn": "Please rest a little.",
+          "blank": "dinlenin",
+          "note": "The polite ending follows dinlen-.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "imperative-and-in.6",
+          "fr": "Girmeyin, yerler ıslak.",
+          "en": "Do not go in, the floor is wet.",
+          "ex": "Girmeyin, yerler ıslak.",
+          "exEn": "Do not go in, the floor is wet.",
+          "blank": "Girmeyin",
+          "note": "Linking y joins the negative and polite ending.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "imperative-and-in.7",
+          "fr": "Bana bak.",
+          "en": "Look at me.",
+          "ex": "Bana bak.",
+          "exEn": "Look at me.",
+          "blank": "bak",
+          "note": "Bak is a familiar instruction.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "imperative-and-in.8",
+          "fr": "Lütfen buraya yazın.",
+          "en": "Please write here.",
+          "ex": "Lütfen buraya yazın.",
+          "exEn": "Please write here.",
+          "blank": "yazın",
+          "note": "Yaz- takes polite -ın.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "imperative-and-in.9",
+          "fr": "Kitabı kapat.",
+          "en": "Close the book.",
+          "ex": "Kitabı kapat.",
+          "exEn": "Close the book.",
+          "blank": "kapat",
+          "note": "Kapat is the bare stem.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "imperative-and-in.10",
+          "fr": "Unutma, saat üçte.",
+          "en": "Don't forget, it is at three.",
+          "ex": "Unutma, saat üçte.",
+          "exEn": "Don't forget, it is at three.",
+          "blank": "Unutma",
+          "note": "Unut- takes negative -ma.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "imperative-and-in.p1",
+          "fr": "Çocuklar, lütfen içeri ___. (gelmek)",
+          "en": "gelin",
+          "options": [
+            "geldim",
+            "gelirsin",
+            "geliyor"
+          ],
+          "ex": "Çocuklar, lütfen içeri gelin.",
+          "exEn": "Children, please come inside.",
+          "mode": "recognition",
+          "ask": "Choose the instruction to the whole group. Çocuklar, lütfen içeri ___. (gelmek)"
+        },
+        {
+          "id": "imperative-and-in.p2",
+          "fr": "Sen kapıyı ___. (açmak, olumsuz)",
+          "en": "açma",
+          "options": [
+            "açmayın",
+            "açtık",
+            "açıyor"
+          ],
+          "ex": "Sen kapıyı açma.",
+          "exEn": "You, don't open the door.",
+          "mode": "recognition",
+          "ask": "Choose the familiar negative instruction. Sen kapıyı ___. (açmak, olumsuz)"
+        },
+        {
+          "id": "imperative-and-in.p3",
+          "fr": "Lütfen burada ___. (beklemek)",
+          "en": "bekleyin",
+          "options": [
+            "bekledim",
+            "bekliyoruz",
+            "bekliyorlar"
+          ],
+          "ex": "Lütfen burada bekleyin.",
+          "exEn": "Please wait here.",
+          "mode": "recognition",
+          "ask": "Choose the polite instruction. Lütfen burada ___. (beklemek)"
+        }
+      ]
     }
   ]
 }

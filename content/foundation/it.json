@@ -14121,9 +14121,9 @@
           "ex": "Non ho ancora letto la mail.",
           "exEn": "I haven't read the email yet.",
           "options": [
-            "già ieri",
-            "bene ancora mai",
-            "sempre da ora"
+            "qui",
+            "bene",
+            "volentieri"
           ],
           "mode": "recognition",
           "ask": "For “I haven't read the email yet.” choose the missing Italian: Non ho ___ letto la mail."
@@ -15783,6 +15783,2030 @@
           ],
           "mode": "recognition",
           "ask": "For “We know this neighbourhood well.” choose the missing Italian: Noi ___ bene questo quartiere."
+        }
+      ]
+    },
+    {
+      "id": "open-closed-e-o",
+      "level": "A2",
+      "category": "pronunciation",
+      "teaching": {
+        "rule": "In the reference pronunciation, stressed e and o each have an open and a closed quality. Ordinary spelling often leaves that contrast unmarked. Regional pronunciations vary. Recognize the contrast where you hear it and use context to recover meaning.",
+        "examples": [
+          {
+            "fr": "La pesca è dolce e matura.",
+            "en": "The peach is sweet and ripe.",
+            "note": "Pesca names fruit here. Reference dictionaries may mark the first vowel as open."
+          },
+          {
+            "fr": "Mio zio pratica la pesca in mare.",
+            "en": "My uncle goes fishing at sea.",
+            "note": "The activity has a closed stressed e in the reference distinction."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Dal contesto capisco quale pesca intendi.",
+            "en": "From the context I understand which meaning of pesca you mean.",
+            "note": "Ordinary spelling can be identical."
+          }
+        ],
+        "commonMistake": "Do not infer the sound of every e or o from its printed letter. A written example alone cannot test what someone heard."
+      },
+      "items": [
+        {
+          "id": "open-closed-e-o.1",
+          "fr": "La pesca è dolce e matura.",
+          "en": "The peach is sweet and ripe.",
+          "note": "Pesca names fruit here. Reference dictionaries may mark the first vowel as open.",
+          "ex": "La pesca è dolce e matura.",
+          "exEn": "The peach is sweet and ripe.",
+          "blank": "pesca",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "open-closed-e-o.2",
+          "fr": "Mio zio pratica la pesca in mare.",
+          "en": "My uncle goes fishing at sea.",
+          "note": "The activity has a closed stressed e in the reference distinction.",
+          "ex": "Mio zio pratica la pesca in mare.",
+          "exEn": "My uncle goes fishing at sea.",
+          "blank": "pesca",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "open-closed-e-o.3",
+          "fr": "Dal contesto capisco quale pesca intendi.",
+          "en": "From the context I understand which meaning of pesca you mean.",
+          "note": "Ordinary spelling can be identical.",
+          "ex": "Dal contesto capisco quale pesca intendi.",
+          "exEn": "From the context I understand which meaning of pesca you mean.",
+          "blank": "contesto",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "open-closed-e-o.4",
+          "fr": "La botte è piena di vino.",
+          "en": "The barrel is full of wine.",
+          "note": "The container has closed stressed o in the reference pronunciation.",
+          "ex": "La botte è piena di vino.",
+          "exEn": "The barrel is full of wine.",
+          "blank": "botte",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "open-closed-e-o.5",
+          "fr": "Il racconto parla delle botte ricevute.",
+          "en": "The story talks about the blows someone received.",
+          "note": "In the reference distinction this plural has open stressed o.",
+          "ex": "Il racconto parla delle botte ricevute.",
+          "exEn": "The story talks about the blows someone received.",
+          "blank": "botte",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "open-closed-e-o.6",
+          "fr": "Prendo un caffè al banco.",
+          "en": "I'll have a coffee at the counter.",
+          "note": "The grave accent marks the stressed final open e here.",
+          "ex": "Prendo un caffè al banco.",
+          "exEn": "I'll have a coffee at the counter.",
+          "blank": "caffè",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "open-closed-e-o.7",
+          "fr": "Non capisco perché ridi.",
+          "en": "I don't understand why you're laughing.",
+          "note": "The acute accent marks final closed e here.",
+          "ex": "Non capisco perché ridi.",
+          "exEn": "I don't understand why you're laughing.",
+          "blank": "perché",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "open-closed-e-o.8",
+          "fr": "Marco è già in sala.",
+          "en": "Marco is already in the hall.",
+          "note": "The verb è has an open stressed vowel in the reference pronunciation.",
+          "ex": "Marco è già in sala.",
+          "exEn": "Marco is already in the hall.",
+          "blank": "è",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "open-closed-e-o.9",
+          "fr": "Ho trovato tre sedie libere.",
+          "en": "I found three free chairs.",
+          "note": "Reference pronunciation has closed e in tre.",
+          "ex": "Ho trovato tre sedie libere.",
+          "exEn": "I found three free chairs.",
+          "blank": "tre",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "open-closed-e-o.10",
+          "fr": "Il nome del paese è breve.",
+          "en": "The name of the village is short.",
+          "note": "Only stressed e or o has this reference open/closed contrast.",
+          "ex": "Il nome del paese è breve.",
+          "exEn": "The name of the village is short.",
+          "blank": "nome",
+          "alts": [],
+          "testable": false
+        }
+      ],
+      "probes": [
+        {
+          "id": "open-closed-e-o.p1",
+          "fr": "La pesca cresce sull’albero.",
+          "en": "a peach",
+          "ex": "La pesca cresce sull’albero.",
+          "exEn": "The peach grows on the tree.",
+          "options": [
+            "fishing",
+            "a barrel",
+            "a fishing boat"
+          ],
+          "mode": "recognition",
+          "ask": "In La pesca cresce sull’albero, which meaning does the context select?"
+        },
+        {
+          "id": "open-closed-e-o.p2",
+          "fr": "Ha comprato una pesca al mercato.",
+          "en": "the fruit-buying context",
+          "ex": "Ha comprato una pesca al mercato.",
+          "exEn": "She bought a peach at the market.",
+          "options": [
+            "an extra letter in ordinary spelling",
+            "the speaker's age alone",
+            "the number of letters"
+          ],
+          "mode": "recognition",
+          "ask": "A friend pronounces the vowel in pesca differently and says she bought the fruit. What gives you the intended meaning?"
+        },
+        {
+          "id": "open-closed-e-o.p3",
+          "fr": "Vorrei un caffè, grazie.",
+          "en": "a stressed open e",
+          "ex": "Vorrei un caffè, grazie.",
+          "exEn": "I'd like a coffee, thank you.",
+          "options": [
+            "an unstressed e",
+            "a silent consonant",
+            "a second syllable after the e"
+          ],
+          "mode": "recognition",
+          "ask": "In the reference pronunciation of caffè, what does the final è signal?"
+        }
+      ]
+    },
+    {
+      "id": "s-and-z-voicing",
+      "level": "A2",
+      "category": "pronunciation",
+      "teaching": {
+        "rule": "Italian s and z can represent voiced or voiceless sounds. The pronunciation between vowels can vary across regions. A written z is not the English z sound alone. A listening example is needed to assess actual sound identification.",
+        "examples": [
+          {
+            "fr": "Questa casa ha due piani.",
+            "en": "This house has two storeys.",
+            "note": "Intervocalic s in casa can sound different across regions."
+          },
+          {
+            "fr": "Ho messo una rosa nel vaso.",
+            "en": "I put a rose in the vase.",
+            "note": "Rosa provides another s between vowels."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "La pasta è pronta.",
+            "en": "The pasta is ready.",
+            "note": "The s before voiceless t gives a clear contrasting environment."
+          }
+        ],
+        "commonMistake": "The spelling of an unfamiliar word does not settle every voicing question. Accept ordinary regional pronunciations of the same word."
+      },
+      "items": [
+        {
+          "id": "s-and-z-voicing.1",
+          "fr": "Questa casa ha due piani.",
+          "en": "This house has two storeys.",
+          "note": "Intervocalic s in casa can sound different across regions.",
+          "ex": "Questa casa ha due piani.",
+          "exEn": "This house has two storeys.",
+          "blank": "casa",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "s-and-z-voicing.2",
+          "fr": "Ho messo una rosa nel vaso.",
+          "en": "I put a rose in the vase.",
+          "note": "Rosa provides another s between vowels.",
+          "ex": "Ho messo una rosa nel vaso.",
+          "exEn": "I put a rose in the vase.",
+          "blank": "rosa",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "s-and-z-voicing.3",
+          "fr": "La pasta è pronta.",
+          "en": "The pasta is ready.",
+          "note": "The s before voiceless t gives a clear contrasting environment.",
+          "ex": "La pasta è pronta.",
+          "exEn": "The pasta is ready.",
+          "blank": "pasta",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "s-and-z-voicing.4",
+          "fr": "La sveglia è sul tavolo.",
+          "en": "The alarm clock is on the table.",
+          "note": "In the reference variety s before voiced v is voiced.",
+          "ex": "La sveglia è sul tavolo.",
+          "exEn": "The alarm clock is on the table.",
+          "blank": "sveglia",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "s-and-z-voicing.5",
+          "fr": "Metti lo zaino sulla sedia.",
+          "en": "Put the backpack on the chair.",
+          "note": "Z can begin with a brief stop before friction.",
+          "ex": "Metti lo zaino sulla sedia.",
+          "exEn": "Put the backpack on the chair.",
+          "blank": "zaino",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "s-and-z-voicing.6",
+          "fr": "Mi piace questa pizza sottile.",
+          "en": "I like this thin pizza.",
+          "note": "In the reference pronunciation pizza has a voiceless affricate.",
+          "ex": "Mi piace questa pizza sottile.",
+          "exEn": "I like this thin pizza.",
+          "blank": "pizza",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "s-and-z-voicing.7",
+          "fr": "Vorrei un pezzo di formaggio.",
+          "en": "I'd like a piece of cheese.",
+          "note": "Listen to pezzo for another example with written zz.",
+          "ex": "Vorrei un pezzo di formaggio.",
+          "exEn": "I'd like a piece of cheese.",
+          "blank": "formaggio",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "s-and-z-voicing.8",
+          "fr": "Allo zoo abbiamo visto una zebra.",
+          "en": "We saw a zebra at the zoo.",
+          "note": "Zoo provides a contrasting voiced affricate in reference pronunciation.",
+          "ex": "Allo zoo abbiamo visto una zebra.",
+          "exEn": "We saw a zebra at the zoo.",
+          "blank": "zoo",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "s-and-z-voicing.9",
+          "fr": "Il sale è vicino all’olio.",
+          "en": "The salt is next to the oil.",
+          "note": "Initial s before a vowel provides a voiceless example.",
+          "ex": "Il sale è vicino all’olio.",
+          "exEn": "The salt is next to the oil.",
+          "blank": "sale",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "s-and-z-voicing.10",
+          "fr": "La frase è facile da leggere.",
+          "en": "The sentence is easy to read.",
+          "note": "Frase contains one written s between vowels.",
+          "ex": "La frase è facile da leggere.",
+          "exEn": "The sentence is easy to read.",
+          "blank": "frase",
+          "alts": [],
+          "testable": false
+        }
+      ],
+      "probes": [
+        {
+          "id": "s-and-z-voicing.p1",
+          "fr": "La mia casa è qui.",
+          "en": "The same word can have a regional sound difference.",
+          "ex": "La mia casa è qui.",
+          "exEn": "My house is here.",
+          "options": [
+            "One speaker has changed the tense.",
+            "The word has changed gender.",
+            "The spelling must change."
+          ],
+          "mode": "recognition",
+          "ask": "When the s in casa sounds different in two regional pronunciations, what is the safest interpretation?"
+        },
+        {
+          "id": "s-and-z-voicing.p2",
+          "fr": "Scegli la risposta.",
+          "en": "rosa",
+          "ex": "La rosa è rossa.",
+          "exEn": "The rose is red.",
+          "options": [
+            "pasta",
+            "sale",
+            "sveglia"
+          ],
+          "mode": "recognition",
+          "ask": "Which word has written s between two vowels?"
+        },
+        {
+          "id": "s-and-z-voicing.p3",
+          "fr": "La pizza è calda.",
+          "en": "a voiceless stop followed by friction, as a single affricate",
+          "ex": "La pizza è calda.",
+          "exEn": "The pizza is hot.",
+          "options": [
+            "a silent letter",
+            "an English-style z alone",
+            "two separate vowel sounds"
+          ],
+          "mode": "recognition",
+          "ask": "In the reference pronunciation of pizza, which description fits zz?"
+        }
+      ]
+    },
+    {
+      "id": "elision-and-truncation",
+      "level": "A2",
+      "category": "pronunciation",
+      "teaching": {
+        "rule": "Elision drops a final vowel and marks the gap with an apostrophe, as in l’amica. Truncation can give a shorter form without an apostrophe, as in buon giorno or qual è. Some fixed shortened forms have their own spelling, such as un po’.",
+        "examples": [
+          {
+            "fr": "È un’amica di mia zia.",
+            "en": "She's a friend of my aunt.",
+            "note": "Feminine una elides before amica."
+          },
+          {
+            "fr": "È un amico di mio zio.",
+            "en": "He's a friend of my uncle.",
+            "note": "Masculine un has no apostrophe here."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Qual è la tua fermata?",
+            "en": "Which is your stop?",
+            "note": "Write qual è without an apostrophe."
+          }
+        ],
+        "commonMistake": "Un amico has no apostrophe. Un’amica has one. The two spellings follow different paths to the form before the noun."
+      },
+      "items": [
+        {
+          "id": "elision-and-truncation.1",
+          "fr": "È un’amica di mia zia.",
+          "en": "She's a friend of my aunt.",
+          "note": "Feminine una elides before amica.",
+          "ex": "È un’amica di mia zia.",
+          "exEn": "She's a friend of my aunt.",
+          "blank": "un’amica",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "elision-and-truncation.2",
+          "fr": "È un amico di mio zio.",
+          "en": "He's a friend of my uncle.",
+          "note": "Masculine un has no apostrophe here.",
+          "ex": "È un amico di mio zio.",
+          "exEn": "He's a friend of my uncle.",
+          "blank": "un amico",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "elision-and-truncation.3",
+          "fr": "Qual è la tua fermata?",
+          "en": "Which is your stop?",
+          "note": "Write qual è without an apostrophe.",
+          "ex": "Qual è la tua fermata?",
+          "exEn": "Which is your stop?",
+          "blank": "Qual è",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "elision-and-truncation.4",
+          "fr": "Vorrei un po’ di zucchero nel tè.",
+          "en": "I'd like a bit of sugar in my tea.",
+          "note": "Po’ is a conventional shortened spelling.",
+          "ex": "Vorrei un po’ di zucchero nel tè.",
+          "exEn": "I'd like a bit of sugar in my tea.",
+          "blank": "un po’",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "elision-and-truncation.5",
+          "fr": "L’acqua del rubinetto è fresca.",
+          "en": "The tap water is cool.",
+          "note": "La becomes l’ before acqua.",
+          "ex": "L’acqua del rubinetto è fresca.",
+          "exEn": "The tap water is cool.",
+          "blank": "L’acqua",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "elision-and-truncation.6",
+          "fr": "È un buon momento per parlare.",
+          "en": "It's a good time to talk.",
+          "note": "Buon has no apostrophe.",
+          "ex": "È un buon momento per parlare.",
+          "exEn": "It's a good time to talk.",
+          "blank": "un buon",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "elision-and-truncation.7",
+          "fr": "Ho ricevuto un’altra chiamata.",
+          "en": "I received another call.",
+          "note": "Chiamata is feminine and una elides before altra.",
+          "ex": "Ho ricevuto un’altra chiamata.",
+          "exEn": "I received another call.",
+          "blank": "un’altra",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "elision-and-truncation.8",
+          "fr": "Prendo un altro autobus stasera.",
+          "en": "I'm taking another bus tonight.",
+          "note": "Masculine un stands without an apostrophe.",
+          "ex": "Prendo un altro autobus stasera.",
+          "exEn": "I'm taking another bus tonight.",
+          "blank": "un altro",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "elision-and-truncation.9",
+          "fr": "Mi sveglio all’alba ogni lunedì.",
+          "en": "I wake up at dawn every Monday.",
+          "note": "Alla elides before alba.",
+          "ex": "Mi sveglio all’alba ogni lunedì.",
+          "exEn": "I wake up at dawn every Monday.",
+          "blank": "all’alba",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "elision-and-truncation.10",
+          "fr": "Ho un bell’ombrello blu.",
+          "en": "I have a lovely blue umbrella.",
+          "note": "Bello elides before ombrello.",
+          "ex": "Ho un bell’ombrello blu.",
+          "exEn": "I have a lovely blue umbrella.",
+          "blank": "un bell’ombrello",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "elision-and-truncation.p1",
+          "fr": "È ___ di mio zio.",
+          "en": "un amico",
+          "ex": "È un amico di mio zio.",
+          "exEn": "He's a friend of my uncle.",
+          "options": [
+            "un’amico",
+            "uno amico",
+            "un’amica"
+          ],
+          "mode": "recognition",
+          "ask": "For “He's a friend of my uncle.” choose the missing Italian: È ___ di mio zio."
+        },
+        {
+          "id": "elision-and-truncation.p2",
+          "fr": "___ la tua fermata?",
+          "en": "Qual è",
+          "ex": "Qual è la tua fermata?",
+          "exEn": "Which is your stop?",
+          "options": [
+            "Qual’è",
+            "Quale’ è",
+            "Qualé"
+          ],
+          "mode": "recognition",
+          "ask": "For “Which is your stop?” choose the missing Italian: ___ la tua fermata?"
+        },
+        {
+          "id": "elision-and-truncation.p3",
+          "fr": "Vorrei ___ di zucchero nel tè.",
+          "en": "un po’",
+          "ex": "Vorrei un po’ di zucchero nel tè.",
+          "exEn": "I'd like a bit of sugar in my tea.",
+          "options": [
+            "un pò",
+            "um po’",
+            "un poò"
+          ],
+          "mode": "recognition",
+          "ask": "For “I'd like a bit of sugar in my tea.” choose the missing Italian: Vorrei ___ di zucchero nel tè."
+        }
+      ]
+    },
+    {
+      "id": "voiceless-stops-unaspirated",
+      "level": "A2",
+      "category": "pronunciation",
+      "teaching": {
+        "rule": "Italian p, t and the hard c sound can start a stressed syllable without the strong puff of air often heard in English. In the reference variety, the tongue is close to the upper teeth for t and d. These are cues to listen for in recorded speech.",
+        "examples": [
+          {
+            "fr": "Il pane è ancora caldo.",
+            "en": "The bread is still warm.",
+            "note": "The initial p is a place to listen for a light release."
+          },
+          {
+            "fr": "Sei pronto per il tè?",
+            "en": "Are you ready for tea?",
+            "note": "The t starts the stressed syllable."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Il cane corre verso di me.",
+            "en": "The dog runs towards me.",
+            "note": "The c before a is a hard k sound."
+          }
+        ],
+        "commonMistake": "A printed p or t does not demonstrate a learner's airflow or tongue position. Use the spellings to locate the sounds and practise them with a recording."
+      },
+      "items": [
+        {
+          "id": "voiceless-stops-unaspirated.1",
+          "fr": "Il pane è ancora caldo.",
+          "en": "The bread is still warm.",
+          "note": "The initial p is a place to listen for a light release.",
+          "ex": "Il pane è ancora caldo.",
+          "exEn": "The bread is still warm.",
+          "blank": "pane",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "voiceless-stops-unaspirated.2",
+          "fr": "Sei pronto per il tè?",
+          "en": "Are you ready for tea?",
+          "note": "The t starts the stressed syllable.",
+          "ex": "Sei pronto per il tè?",
+          "exEn": "Are you ready for tea?",
+          "blank": "tè",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "voiceless-stops-unaspirated.3",
+          "fr": "Il cane corre verso di me.",
+          "en": "The dog runs towards me.",
+          "note": "The c before a is a hard k sound.",
+          "ex": "Il cane corre verso di me.",
+          "exEn": "The dog runs towards me.",
+          "blank": "cane",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "voiceless-stops-unaspirated.4",
+          "fr": "Paolo apre la porta.",
+          "en": "Paolo opens the door.",
+          "note": "Listen to the onset of the name Paolo.",
+          "ex": "Paolo apre la porta.",
+          "exEn": "Paolo opens the door.",
+          "blank": "Paolo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "voiceless-stops-unaspirated.5",
+          "fr": "Il tetto oggi è bagnato.",
+          "en": "The roof is wet today.",
+          "note": "Initial t is made toward the teeth.",
+          "ex": "Il tetto oggi è bagnato.",
+          "exEn": "The roof is wet today.",
+          "blank": "tetto",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "voiceless-stops-unaspirated.6",
+          "fr": "Prendo un caffè prima del viaggio.",
+          "en": "I'll have a coffee before the trip.",
+          "note": "Initial c is a hard sound before a.",
+          "ex": "Prendo un caffè prima del viaggio.",
+          "exEn": "I'll have a coffee before the trip.",
+          "blank": "caffè",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "voiceless-stops-unaspirated.7",
+          "fr": "Stringi il dado con la mano.",
+          "en": "Tighten the nut with your hand.",
+          "note": "D is voiced and is formed near the teeth too.",
+          "ex": "Stringi il dado con la mano.",
+          "exEn": "Tighten the nut with your hand.",
+          "blank": "dado",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "voiceless-stops-unaspirated.8",
+          "fr": "La torta è per tua madre.",
+          "en": "The cake is for your mother.",
+          "note": "Initial t gives another practice onset.",
+          "ex": "La torta è per tua madre.",
+          "exEn": "The cake is for your mother.",
+          "blank": "torta",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "voiceless-stops-unaspirated.9",
+          "fr": "Il pacco è per la vicina.",
+          "en": "The parcel is for the neighbour.",
+          "note": "The first consonant is p.",
+          "ex": "Il pacco è per la vicina.",
+          "exEn": "The parcel is for the neighbour.",
+          "blank": "pacco",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "voiceless-stops-unaspirated.10",
+          "fr": "Metto tutto nella borsa blu.",
+          "en": "I put everything in the blue bag.",
+          "note": "The initial t and later double tt offer different practice points.",
+          "ex": "Metto tutto nella borsa blu.",
+          "exEn": "I put everything in the blue bag.",
+          "blank": "tutto",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "voiceless-stops-unaspirated.p1",
+          "fr": "Taglio il pane per tutti.",
+          "en": "a p with little puff of air",
+          "ex": "Taglio il pane per tutti.",
+          "exEn": "I'm cutting the bread for everyone.",
+          "options": [
+            "a silent p",
+            "a long h before the p",
+            "a vowel before the p"
+          ],
+          "mode": "recognition",
+          "ask": "What should you listen for at the start of pane in ordinary Italian?"
+        },
+        {
+          "id": "voiceless-stops-unaspirated.p2",
+          "fr": "Vedo il tetto da qui.",
+          "en": "near the upper teeth",
+          "ex": "Vedo il tetto da qui.",
+          "exEn": "I see the roof from here.",
+          "options": [
+            "at the lips",
+            "at the back of the throat",
+            "against the lower lip"
+          ],
+          "mode": "recognition",
+          "ask": "For the initial t of tetto, where does the tongue make contact in the reference variety?"
+        },
+        {
+          "id": "voiceless-stops-unaspirated.p3",
+          "fr": "Scegli la risposta.",
+          "en": "cane",
+          "ex": "Il cane ci segue.",
+          "exEn": "The dog follows us.",
+          "options": [
+            "cena",
+            "cibo",
+            "giro"
+          ],
+          "mode": "recognition",
+          "ask": "Which of these begins with the hard k sound described here?"
+        }
+      ]
+    },
+    {
+      "id": "everyday-connectors",
+      "level": "A2",
+      "category": "phrasing",
+      "teaching": {
+        "rule": "Join two ideas by naming the relationship. Use perché for a reason, quindi for a result and però or ma for a contrast. Use poi to place one action after the other and quando to set the time.",
+        "examples": [
+          {
+            "fr": "Prendo la giacca perché fuori fa freddo.",
+            "en": "I'm taking the jacket because it's cold outside.",
+            "note": "The next clause explains the reason."
+          },
+          {
+            "fr": "Fuori nevica, quindi resto in casa.",
+            "en": "It's snowing outside, so I'm staying in.",
+            "note": "Quindi introduces the result."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Il negozio è piccolo, però vende anche libri.",
+            "en": "The shop is small, yet it sells books too.",
+            "note": "Però introduces something unexpected."
+          }
+        ],
+        "commonMistake": "Check the order of cause and result. Resto a casa perché piove gives the reason second. Piove, quindi resto a casa gives the result second."
+      },
+      "items": [
+        {
+          "id": "everyday-connectors.1",
+          "fr": "Prendo la giacca perché fuori fa freddo.",
+          "en": "I'm taking the jacket because it's cold outside.",
+          "note": "The next clause explains the reason.",
+          "ex": "Prendo la giacca perché fuori fa freddo.",
+          "exEn": "I'm taking the jacket because it's cold outside.",
+          "blank": "perché",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-connectors.2",
+          "fr": "Fuori nevica, quindi resto in casa.",
+          "en": "It's snowing outside, so I'm staying in.",
+          "note": "Quindi introduces the result.",
+          "ex": "Fuori nevica, quindi resto in casa.",
+          "exEn": "It's snowing outside, so I'm staying in.",
+          "blank": "quindi",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-connectors.3",
+          "fr": "Il negozio è piccolo, però vende anche libri.",
+          "en": "The shop is small, yet it sells books too.",
+          "note": "Però introduces something unexpected.",
+          "ex": "Il negozio è piccolo, però vende anche libri.",
+          "exEn": "The shop is small, yet it sells books too.",
+          "blank": "però",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-connectors.4",
+          "fr": "Bevo un caffè e leggo il giornale.",
+          "en": "I drink a coffee and read the newspaper.",
+          "note": "E adds a second action.",
+          "ex": "Bevo un caffè e leggo il giornale.",
+          "exEn": "I drink a coffee and read the newspaper.",
+          "blank": "e",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-connectors.5",
+          "fr": "Prima lavo le mele, poi le taglio.",
+          "en": "First I wash the apples, then I cut them.",
+          "note": "Poi orders events.",
+          "ex": "Prima lavo le mele, poi le taglio.",
+          "exEn": "First I wash the apples, then I cut them.",
+          "blank": "poi",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-connectors.6",
+          "fr": "Ti scrivo quando arrivo in albergo.",
+          "en": "I'll write to you when I arrive at the hotel.",
+          "note": "Quando gives the time.",
+          "ex": "Ti scrivo quando arrivo in albergo.",
+          "exEn": "I'll write to you when I arrive at the hotel.",
+          "blank": "quando",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-connectors.7",
+          "fr": "Vorrei uscire ma devo studiare.",
+          "en": "I'd like to go out but I have to study.",
+          "note": "Ma joins contrasting ideas.",
+          "ex": "Vorrei uscire ma devo studiare.",
+          "exEn": "I'd like to go out but I have to study.",
+          "blank": "ma",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-connectors.8",
+          "fr": "Non c’è il bus. Allora andiamo a piedi.",
+          "en": "There's no bus. In that case let's walk.",
+          "note": "Allora introduces a response to the situation.",
+          "ex": "Non c’è il bus. Allora andiamo a piedi.",
+          "exEn": "There's no bus. In that case let's walk.",
+          "blank": "Allora",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-connectors.9",
+          "fr": "Chiudo la porta perché il gatto dorme.",
+          "en": "I'm closing the door because the cat is sleeping.",
+          "note": "The second clause gives the reason.",
+          "ex": "Chiudo la porta perché il gatto dorme.",
+          "exEn": "I'm closing the door because the cat is sleeping.",
+          "blank": "perché",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-connectors.10",
+          "fr": "Passo in banca, poi torno da te.",
+          "en": "I'll go to the bank, then I'll come back to your place.",
+          "note": "Poi marks the following action.",
+          "ex": "Passo in banca, poi torno da te.",
+          "exEn": "I'll go to the bank, then I'll come back to your place.",
+          "blank": "poi",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "everyday-connectors.p1",
+          "fr": "Prendo la giacca ___ fuori fa freddo.",
+          "en": "perché",
+          "ex": "Prendo la giacca perché fuori fa freddo.",
+          "exEn": "I'm taking the jacket because it's cold outside.",
+          "options": [
+            "quindi",
+            "invece",
+            "oppure"
+          ],
+          "mode": "recognition",
+          "ask": "For “I'm taking the jacket because it's cold outside.” choose the missing Italian: Prendo la giacca ___ fuori fa freddo."
+        },
+        {
+          "id": "everyday-connectors.p2",
+          "fr": "Fuori nevica, ___ resto in casa.",
+          "en": "quindi",
+          "ex": "Fuori nevica, quindi resto in casa.",
+          "exEn": "It's snowing outside, so I'm staying in.",
+          "options": [
+            "perché",
+            "prima di",
+            "oppure"
+          ],
+          "mode": "recognition",
+          "ask": "For “It's snowing outside, so I'm staying in.” choose the missing Italian: Fuori nevica, ___ resto in casa."
+        },
+        {
+          "id": "everyday-connectors.p3",
+          "fr": "Ti scrivo ___ arrivo in albergo.",
+          "en": "quando",
+          "ex": "Ti scrivo quando arrivo in albergo.",
+          "exEn": "I'll write to you when I arrive at the hotel.",
+          "options": [
+            "oppure",
+            "quindi",
+            "infatti"
+          ],
+          "mode": "recognition",
+          "ask": "For “I'll write to you when I arrive at the hotel.” choose the missing Italian: Ti scrivo ___ arrivo in albergo."
+        }
+      ]
+    },
+    {
+      "id": "invitations-and-arrangements",
+      "level": "A2",
+      "category": "phrasing",
+      "teaching": {
+        "rule": "Invite someone with ti va di plus an infinitive or with a short future plan. To make the arrangement practical, agree on a time and a meeting point. Decline gently with a reason or a different proposal.",
+        "examples": [
+          {
+            "fr": "Ti va di mangiare insieme domani?",
+            "en": "Do you feel like eating together tomorrow?",
+            "note": "Ti va di introduces an informal invitation."
+          },
+          {
+            "fr": "Volentieri, a che ora ci vediamo?",
+            "en": "Gladly, what time shall we meet?",
+            "note": "Volentieri accepts."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Mi dispiace, domani lavoro fino a tardi.",
+            "en": "I'm sorry, I work late tomorrow.",
+            "note": "This is a gentle way to begin a refusal."
+          }
+        ],
+        "commonMistake": "Alle otto sets a time. Verso le otto leaves it approximate. Make the difference clear when fixing a meeting."
+      },
+      "items": [
+        {
+          "id": "invitations-and-arrangements.1",
+          "fr": "Ti va di mangiare insieme domani?",
+          "en": "Do you feel like eating together tomorrow?",
+          "note": "Ti va di introduces an informal invitation.",
+          "ex": "Ti va di mangiare insieme domani?",
+          "exEn": "Do you feel like eating together tomorrow?",
+          "blank": "Ti va di",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "invitations-and-arrangements.2",
+          "fr": "Volentieri, a che ora ci vediamo?",
+          "en": "Gladly, what time shall we meet?",
+          "note": "Volentieri accepts.",
+          "ex": "Volentieri, a che ora ci vediamo?",
+          "exEn": "Gladly, what time shall we meet?",
+          "blank": "Volentieri",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "invitations-and-arrangements.3",
+          "fr": "Mi dispiace, domani lavoro fino a tardi.",
+          "en": "I'm sorry, I work late tomorrow.",
+          "note": "This is a gentle way to begin a refusal.",
+          "ex": "Mi dispiace, domani lavoro fino a tardi.",
+          "exEn": "I'm sorry, I work late tomorrow.",
+          "blank": "Mi dispiace",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "invitations-and-arrangements.4",
+          "fr": "Facciamo alle otto davanti al bar?",
+          "en": "Shall we make it eight outside the café?",
+          "note": "Alle fixes the time.",
+          "ex": "Facciamo alle otto davanti al bar?",
+          "exEn": "Shall we make it eight outside the café?",
+          "blank": "alle otto",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "invitations-and-arrangements.5",
+          "fr": "Arrivo verso le otto, se non c’è traffico.",
+          "en": "I'll arrive around eight if there isn't any traffic.",
+          "note": "Verso gives an approximate time.",
+          "ex": "Arrivo verso le otto, se non c’è traffico.",
+          "exEn": "I'll arrive around eight if there isn't any traffic.",
+          "blank": "verso le otto",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "invitations-and-arrangements.6",
+          "fr": "Ci troviamo all’ingresso del cinema.",
+          "en": "Let's meet at the cinema entrance.",
+          "note": "A meeting point completes the plan.",
+          "ex": "Ci troviamo all’ingresso del cinema.",
+          "exEn": "Let's meet at the cinema entrance.",
+          "blank": "all’ingresso",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "invitations-and-arrangements.7",
+          "fr": "Che ne dici di sabato sera?",
+          "en": "How about Saturday evening?",
+          "note": "Che ne dici di asks for a reaction.",
+          "ex": "Che ne dici di sabato sera?",
+          "exEn": "How about Saturday evening?",
+          "blank": "Che ne dici",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "invitations-and-arrangements.8",
+          "fr": "Per me va benissimo venerdì.",
+          "en": "Friday works very well for me.",
+          "note": "The speaker confirms the day.",
+          "ex": "Per me va benissimo venerdì.",
+          "exEn": "Friday works very well for me.",
+          "blank": "va benissimo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "invitations-and-arrangements.9",
+          "fr": "Possiamo rimandare la cena a domenica?",
+          "en": "Can we postpone dinner until Sunday?",
+          "note": "Rimandare changes the date.",
+          "ex": "Possiamo rimandare la cena a domenica?",
+          "exEn": "Can we postpone dinner until Sunday?",
+          "blank": "rimandare",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "invitations-and-arrangements.10",
+          "fr": "Ci vediamo lì dopo la lezione.",
+          "en": "See you there after class.",
+          "note": "Lì refers back to the agreed place.",
+          "ex": "Ci vediamo lì dopo la lezione.",
+          "exEn": "See you there after class.",
+          "blank": "Ci vediamo lì",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "invitations-and-arrangements.p1",
+          "fr": "___ mangiare insieme domani?",
+          "en": "Ti va di",
+          "ex": "Ti va di mangiare insieme domani?",
+          "exEn": "Do you feel like eating together tomorrow?",
+          "options": [
+            "Hai appena",
+            "Sei stata",
+            "Devi già"
+          ],
+          "mode": "recognition",
+          "ask": "For “Do you feel like eating together tomorrow?” choose the missing Italian: ___ mangiare insieme domani?"
+        },
+        {
+          "id": "invitations-and-arrangements.p2",
+          "fr": "___, a che ora ci vediamo?",
+          "en": "Volentieri",
+          "ex": "Volentieri, a che ora ci vediamo?",
+          "exEn": "Gladly, what time shall we meet?",
+          "options": [
+            "Purtroppo no",
+            "Non posso",
+            "Magari un’altra volta"
+          ],
+          "mode": "recognition",
+          "ask": "For “Gladly, what time shall we meet?” choose the missing Italian: ___, a che ora ci vediamo?"
+        },
+        {
+          "id": "invitations-and-arrangements.p3",
+          "fr": "Arrivo ___, se non c’è traffico.",
+          "en": "verso le otto",
+          "ex": "Arrivo verso le otto, se non c’è traffico.",
+          "exEn": "I'll arrive around eight if there isn't any traffic.",
+          "options": [
+            "esattamente alle otto",
+            "prima delle sette",
+            "dopo le nove"
+          ],
+          "mode": "recognition",
+          "ask": "For “I'll arrive around eight if there isn't any traffic.” choose the missing Italian: Arrivo ___, se non c’è traffico."
+        }
+      ]
+    },
+    {
+      "id": "online-transactions",
+      "level": "A2",
+      "category": "phrasing",
+      "teaching": {
+        "rule": "Follow the steps of an online purchase or booking: select the item, check the amount, confirm, and keep the receipt or confirmation. A message that something is in the cart does not mean it has been paid for.",
+        "examples": [
+          {
+            "fr": "Ho aggiunto il libro al carrello.",
+            "en": "I added the book to the cart.",
+            "note": "The purchase has yet to be confirmed."
+          },
+          {
+            "fr": "Controlla l’indirizzo di consegna prima di pagare.",
+            "en": "Check the delivery address before paying.",
+            "note": "The goods will be sent to this address."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Il messaggio dice pagamento riuscito.",
+            "en": "The message says payment successful.",
+            "note": "This confirms the outcome of payment."
+          }
+        ],
+        "commonMistake": "Ordine ricevuto means the order was received. Pagamento riuscito explicitly refers to the payment."
+      },
+      "items": [
+        {
+          "id": "online-transactions.1",
+          "fr": "Ho aggiunto il libro al carrello.",
+          "en": "I added the book to the cart.",
+          "note": "The purchase has yet to be confirmed.",
+          "ex": "Ho aggiunto il libro al carrello.",
+          "exEn": "I added the book to the cart.",
+          "blank": "al carrello",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "online-transactions.2",
+          "fr": "Controlla l’indirizzo di consegna prima di pagare.",
+          "en": "Check the delivery address before paying.",
+          "note": "The goods will be sent to this address.",
+          "ex": "Controlla l’indirizzo di consegna prima di pagare.",
+          "exEn": "Check the delivery address before paying.",
+          "blank": "l’indirizzo di consegna",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "online-transactions.3",
+          "fr": "Il messaggio dice pagamento riuscito.",
+          "en": "The message says payment successful.",
+          "note": "This confirms the outcome of payment.",
+          "ex": "Il messaggio dice pagamento riuscito.",
+          "exEn": "The message says payment successful.",
+          "blank": "pagamento riuscito",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "online-transactions.4",
+          "fr": "Dove inserisco il codice sconto?",
+          "en": "Where do I enter the discount code?",
+          "note": "A code can reduce the total.",
+          "ex": "Dove inserisco il codice sconto?",
+          "exEn": "Where do I enter the discount code?",
+          "blank": "codice sconto",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "online-transactions.5",
+          "fr": "La spedizione costa tre euro.",
+          "en": "Shipping costs three euros.",
+          "note": "Spedizione is the delivery service here.",
+          "ex": "La spedizione costa tre euro.",
+          "exEn": "Shipping costs three euros.",
+          "blank": "spedizione",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "online-transactions.6",
+          "fr": "Il sito mi chiede di confermare la data.",
+          "en": "The website asks me to confirm the date.",
+          "note": "Confermare makes the selection final.",
+          "ex": "Il sito mi chiede di confermare la data.",
+          "exEn": "The website asks me to confirm the date.",
+          "blank": "confermare",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "online-transactions.7",
+          "fr": "Non ho ricevuto la conferma della prenotazione.",
+          "en": "I haven't received the booking confirmation.",
+          "note": "The noun names the confirmation.",
+          "ex": "Non ho ricevuto la conferma della prenotazione.",
+          "exEn": "I haven't received the booking confirmation.",
+          "blank": "conferma",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "online-transactions.8",
+          "fr": "La camera è disponibile per sabato.",
+          "en": "The room is available for Saturday.",
+          "note": "Available means it can be booked.",
+          "ex": "La camera è disponibile per sabato.",
+          "exEn": "The room is available for Saturday.",
+          "blank": "disponibile",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "online-transactions.9",
+          "fr": "Posso annullare questo ordine oggi?",
+          "en": "Can I cancel this order today?",
+          "note": "Annullare reverses the order if permitted.",
+          "ex": "Posso annullare questo ordine oggi?",
+          "exEn": "Can I cancel this order today?",
+          "blank": "annullare",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "online-transactions.10",
+          "fr": "Ho salvato la ricevuta sul telefono.",
+          "en": "I saved the receipt on my phone.",
+          "note": "A receipt records the transaction.",
+          "ex": "Ho salvato la ricevuta sul telefono.",
+          "exEn": "I saved the receipt on my phone.",
+          "blank": "ricevuta",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "online-transactions.p1",
+          "fr": "Ho aggiunto il libro ___.",
+          "en": "al carrello",
+          "ex": "Ho aggiunto il libro al carrello.",
+          "exEn": "I added the book to the cart.",
+          "options": [
+            "al mittente",
+            "al medico",
+            "al binario"
+          ],
+          "mode": "recognition",
+          "ask": "For “I added the book to the cart.” choose the missing Italian: Ho aggiunto il libro ___."
+        },
+        {
+          "id": "online-transactions.p2",
+          "fr": "Il messaggio dice ___.",
+          "en": "pagamento riuscito",
+          "ex": "Il messaggio dice pagamento riuscito.",
+          "exEn": "The message says payment successful.",
+          "options": [
+            "ordine annullato",
+            "pagamento rifiutato",
+            "camera esaurita"
+          ],
+          "mode": "recognition",
+          "ask": "For “The message says payment successful.” choose the missing Italian: Il messaggio dice ___."
+        },
+        {
+          "id": "online-transactions.p3",
+          "fr": "La ___ costa tre euro.",
+          "en": "spedizione",
+          "ex": "La spedizione costa tre euro.",
+          "exEn": "Shipping costs three euros.",
+          "options": [
+            "conferma",
+            "ricevuta",
+            "scelta"
+          ],
+          "mode": "recognition",
+          "ask": "For “Shipping costs three euros.” choose the missing Italian: La ___ costa tre euro."
+        }
+      ]
+    },
+    {
+      "id": "relaying-the-main-point",
+      "level": "A2",
+      "category": "phrasing",
+      "teaching": {
+        "rule": "When passing on a short notice, keep the action, time and place that matter to the listener. A simple dice che plus a short clause is often enough. Keep any negative or change of time.",
+        "examples": [
+          {
+            "fr": "L’avviso dice che il museo apre alle dieci.",
+            "en": "The notice says the museum opens at ten.",
+            "note": "Pass on the opening time."
+          },
+          {
+            "fr": "Il messaggio dice che il museo chiude alle dieci.",
+            "en": "The message says the museum closes at ten.",
+            "note": "A different verb changes the whole message."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "La guida dice che oggi non si entra.",
+            "en": "The guide says there is no entry today.",
+            "note": "Keep the negative in the report."
+          }
+        ],
+        "commonMistake": "If a notice says apre alle dieci, do not report that the shop closes at ten. Preserve which event the time belongs to."
+      },
+      "items": [
+        {
+          "id": "relaying-the-main-point.1",
+          "fr": "L’avviso dice che il museo apre alle dieci.",
+          "en": "The notice says the museum opens at ten.",
+          "note": "Pass on the opening time.",
+          "ex": "L’avviso dice che il museo apre alle dieci.",
+          "exEn": "The notice says the museum opens at ten.",
+          "blank": "apre alle dieci",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relaying-the-main-point.2",
+          "fr": "Il messaggio dice che il museo chiude alle dieci.",
+          "en": "The message says the museum closes at ten.",
+          "note": "A different verb changes the whole message.",
+          "ex": "Il messaggio dice che il museo chiude alle dieci.",
+          "exEn": "The message says the museum closes at ten.",
+          "blank": "chiude alle dieci",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relaying-the-main-point.3",
+          "fr": "La guida dice che oggi non si entra.",
+          "en": "The guide says there is no entry today.",
+          "note": "Keep the negative in the report.",
+          "ex": "La guida dice che oggi non si entra.",
+          "exEn": "The guide says there is no entry today.",
+          "blank": "non si entra",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relaying-the-main-point.4",
+          "fr": "Ci scrivono che la lezione è in aula due.",
+          "en": "They write that the lesson is in room two.",
+          "note": "Keep the room number.",
+          "ex": "Ci scrivono che la lezione è in aula due.",
+          "exEn": "They write that the lesson is in room two.",
+          "blank": "è in aula due",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relaying-the-main-point.5",
+          "fr": "Hanno detto che il treno parte più tardi.",
+          "en": "They said the train leaves later.",
+          "note": "The important information is a delay.",
+          "ex": "Hanno detto che il treno parte più tardi.",
+          "exEn": "They said the train leaves later.",
+          "blank": "parte più tardi",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relaying-the-main-point.6",
+          "fr": "Il cartello dice di usare l’altra porta.",
+          "en": "The sign says to use the other door.",
+          "note": "The instruction names a different entrance.",
+          "ex": "Il cartello dice di usare l’altra porta.",
+          "exEn": "The sign says to use the other door.",
+          "blank": "usare l’altra porta",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relaying-the-main-point.7",
+          "fr": "Luca chiede di portare una penna.",
+          "en": "Luca asks us to bring a pen.",
+          "note": "The main point is the item needed.",
+          "ex": "Luca chiede di portare una penna.",
+          "exEn": "Luca asks us to bring a pen.",
+          "blank": "portare una penna",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relaying-the-main-point.8",
+          "fr": "Al telefono hanno detto che il negozio resta aperto.",
+          "en": "They said on the phone that the shop is staying open.",
+          "note": "Keep the opening status.",
+          "ex": "Al telefono hanno detto che il negozio resta aperto.",
+          "exEn": "They said on the phone that the shop is staying open.",
+          "blank": "resta aperto",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relaying-the-main-point.9",
+          "fr": "Il sito dice che l’ingresso è gratuito.",
+          "en": "The website says admission is free.",
+          "note": "Gratuito reports the cost.",
+          "ex": "Il sito dice che l’ingresso è gratuito.",
+          "exEn": "The website says admission is free.",
+          "blank": "è gratuito",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relaying-the-main-point.10",
+          "fr": "La mail dice che l’incontro è domani.",
+          "en": "The email says the meeting is tomorrow.",
+          "note": "The day matters to the listener.",
+          "ex": "La mail dice che l’incontro è domani.",
+          "exEn": "The email says the meeting is tomorrow.",
+          "blank": "è domani",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "relaying-the-main-point.p1",
+          "fr": "Scegli la risposta.",
+          "en": "La lezione è in aula tre.",
+          "ex": "La lezione è in aula tre.",
+          "exEn": "The lesson is in room three.",
+          "options": [
+            "La lezione è annullata.",
+            "La lezione è domani.",
+            "La lezione costa tre euro."
+          ],
+          "mode": "recognition",
+          "ask": "A notice says Lezione spostata in aula 3. What should you tell your classmate?"
+        },
+        {
+          "id": "relaying-the-main-point.p2",
+          "fr": "Scegli la risposta.",
+          "en": "alle sei",
+          "ex": "Marta arriva alle sei.",
+          "exEn": "Marta is arriving at six.",
+          "options": [
+            "alle cinque",
+            "alle sette",
+            "a mezzogiorno"
+          ],
+          "mode": "recognition",
+          "ask": "A text says Arrivo alle sei, non alle cinque. Which time should you pass on?"
+        },
+        {
+          "id": "relaying-the-main-point.p3",
+          "fr": "Scegli la risposta.",
+          "en": "Oggi si entra senza pagare.",
+          "ex": "Oggi si entra senza pagare.",
+          "exEn": "Admission is free today.",
+          "options": [
+            "Oggi il posto è chiuso.",
+            "Oggi si entra solo alle otto.",
+            "Oggi si paga il doppio."
+          ],
+          "mode": "recognition",
+          "ask": "A sign says Oggi ingresso gratuito. What is the main point?"
+        }
+      ]
+    },
+    {
+      "id": "group-task-language",
+      "level": "A2",
+      "category": "phrasing",
+      "teaching": {
+        "rule": "For a shared task, suggest an action, ask the others for their view, and say who will take each job. Use io for your own offer and noi or insieme for work that the group will do together.",
+        "examples": [
+          {
+            "fr": "Che cosa ne pensate di questo titolo?",
+            "en": "What do you all think of this title?",
+            "note": "The plural question invites several opinions."
+          },
+          {
+            "fr": "Scrivo io la prima parte, se volete.",
+            "en": "I'll write the first part, if you like.",
+            "note": "The speaker volunteers."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Puoi scrivere tu la seconda parte?",
+            "en": "Can you write the second part?",
+            "note": "The speaker asks a teammate."
+          }
+        ],
+        "commonMistake": "Distinguish handing someone a task from volunteering. Posso scrivere io offers your own help. Puoi scrivere tu? asks a teammate."
+      },
+      "items": [
+        {
+          "id": "group-task-language.1",
+          "fr": "Che cosa ne pensate di questo titolo?",
+          "en": "What do you all think of this title?",
+          "note": "The plural question invites several opinions.",
+          "ex": "Che cosa ne pensate di questo titolo?",
+          "exEn": "What do you all think of this title?",
+          "blank": "Che cosa ne pensate",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "group-task-language.2",
+          "fr": "Scrivo io la prima parte, se volete.",
+          "en": "I'll write the first part, if you like.",
+          "note": "The speaker volunteers.",
+          "ex": "Scrivo io la prima parte, se volete.",
+          "exEn": "I'll write the first part, if you like.",
+          "blank": "Scrivo io",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "group-task-language.3",
+          "fr": "Puoi scrivere tu la seconda parte?",
+          "en": "Can you write the second part?",
+          "note": "The speaker asks a teammate.",
+          "ex": "Puoi scrivere tu la seconda parte?",
+          "exEn": "Can you write the second part?",
+          "blank": "Puoi scrivere tu",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "group-task-language.4",
+          "fr": "Sono d’accordo con la tua proposta.",
+          "en": "I agree with your proposal.",
+          "note": "Say which idea you support.",
+          "ex": "Sono d’accordo con la tua proposta.",
+          "exEn": "I agree with your proposal.",
+          "blank": "Sono d’accordo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "group-task-language.5",
+          "fr": "Dividiamo il lavoro in tre parti.",
+          "en": "Let's divide the work into three parts.",
+          "note": "The noi form includes the group.",
+          "ex": "Dividiamo il lavoro in tre parti.",
+          "exEn": "Let's divide the work into three parts.",
+          "blank": "Dividiamo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "group-task-language.6",
+          "fr": "Chi si occupa delle foto per il cartello?",
+          "en": "Who's taking care of the photos for the sign?",
+          "note": "Si occupa di names responsibility.",
+          "ex": "Chi si occupa delle foto per il cartello?",
+          "exEn": "Who's taking care of the photos for the sign?",
+          "blank": "si occupa",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "group-task-language.7",
+          "fr": "Proviamo prima con una frase breve.",
+          "en": "Let's try a short sentence first.",
+          "note": "This is a group proposal.",
+          "ex": "Proviamo prima con una frase breve.",
+          "exEn": "Let's try a short sentence first.",
+          "blank": "Proviamo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "group-task-language.8",
+          "fr": "Ti do una mano con la lista.",
+          "en": "I'll give you a hand with the list.",
+          "note": "The speaker offers help.",
+          "ex": "Ti do una mano con la lista.",
+          "exEn": "I'll give you a hand with the list.",
+          "blank": "Ti do una mano",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "group-task-language.9",
+          "fr": "Controlliamo insieme i nomi prima di inviare.",
+          "en": "Let's check the names together before sending.",
+          "note": "Insieme keeps the review collaborative.",
+          "ex": "Controlliamo insieme i nomi prima di inviare.",
+          "exEn": "Let's check the names together before sending.",
+          "blank": "Controlliamo insieme",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "group-task-language.10",
+          "fr": "Manca ancora la data in alto.",
+          "en": "The date is still missing at the top.",
+          "note": "Tell the group which item remains.",
+          "ex": "Manca ancora la data in alto.",
+          "exEn": "The date is still missing at the top.",
+          "blank": "Manca ancora",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "group-task-language.p1",
+          "fr": "___ la prima parte, se volete.",
+          "en": "Scrivo io",
+          "ex": "Scrivo io la prima parte, se volete.",
+          "exEn": "I'll write the first part, if you like.",
+          "options": [
+            "Scrivi tu",
+            "Scrivete voi",
+            "Scrive lei"
+          ],
+          "mode": "recognition",
+          "ask": "For “I'll write the first part, if you like.” choose the missing Italian: ___ la prima parte, se volete."
+        },
+        {
+          "id": "group-task-language.p2",
+          "fr": "___ con la tua proposta.",
+          "en": "Sono d’accordo",
+          "ex": "Sono d’accordo con la tua proposta.",
+          "exEn": "I agree with your proposal.",
+          "options": [
+            "Sono in ritardo",
+            "Sono in fila",
+            "Sono di turno"
+          ],
+          "mode": "recognition",
+          "ask": "For “I agree with your proposal.” choose the missing Italian: ___ con la tua proposta."
+        },
+        {
+          "id": "group-task-language.p3",
+          "fr": "___ con la lista.",
+          "en": "Ti do una mano",
+          "ex": "Ti do una mano con la lista.",
+          "exEn": "I'll give you a hand with the list.",
+          "options": [
+            "Ti aspetto domani",
+            "Ti chiamo dopo",
+            "Ti chiedo una mano"
+          ],
+          "mode": "recognition",
+          "ask": "For “I'll give you a hand with the list.” choose the missing Italian: ___ con la lista."
+        }
+      ]
+    },
+    {
+      "id": "polite-requests",
+      "level": "A2",
+      "category": "register",
+      "teaching": {
+        "rule": "Use vorrei to say what you would like and potrebbe to ask one person formally for help. Treat these as ready-to-use polite forms. Add per favore or grazie when it suits the exchange.",
+        "examples": [
+          {
+            "fr": "Vorrei una camera tranquilla per stanotte.",
+            "en": "I'd like a quiet room for tonight.",
+            "note": "Vorrei softens the request."
+          },
+          {
+            "fr": "Signora, potrebbe indicarmi l’uscita?",
+            "en": "Madam, could you show me the exit?",
+            "note": "Potrebbe is the formal singular form."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Leo, potresti tenere il mio posto?",
+            "en": "Leo, could you hold my place?",
+            "note": "Potresti speaks to a friend."
+          }
+        ],
+        "commonMistake": "Potresti is familiar singular. Potrebbe fits formal Lei. The infinitive after either form stays unchanged."
+      },
+      "items": [
+        {
+          "id": "polite-requests.1",
+          "fr": "Vorrei una camera tranquilla per stanotte.",
+          "en": "I'd like a quiet room for tonight.",
+          "note": "Vorrei softens the request.",
+          "ex": "Vorrei una camera tranquilla per stanotte.",
+          "exEn": "I'd like a quiet room for tonight.",
+          "blank": "Vorrei",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "polite-requests.2",
+          "fr": "Signora, potrebbe indicarmi l’uscita?",
+          "en": "Madam, could you show me the exit?",
+          "note": "Potrebbe is the formal singular form.",
+          "ex": "Signora, potrebbe indicarmi l’uscita?",
+          "exEn": "Madam, could you show me the exit?",
+          "blank": "potrebbe",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "polite-requests.3",
+          "fr": "Leo, potresti tenere il mio posto?",
+          "en": "Leo, could you hold my place?",
+          "note": "Potresti speaks to a friend.",
+          "ex": "Leo, potresti tenere il mio posto?",
+          "exEn": "Leo, could you hold my place?",
+          "blank": "potresti",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "polite-requests.4",
+          "fr": "Mi scusi, posso passare con la valigia?",
+          "en": "Excuse me, may I get past with my suitcase?",
+          "note": "Mi scusi is a formal opening.",
+          "ex": "Mi scusi, posso passare con la valigia?",
+          "exEn": "Excuse me, may I get past with my suitcase?",
+          "blank": "Mi scusi",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "polite-requests.5",
+          "fr": "Le dispiace chiudere la finestra, signore?",
+          "en": "Would you mind closing the window, sir?",
+          "note": "Le addresses the listener politely.",
+          "ex": "Le dispiace chiudere la finestra, signore?",
+          "exEn": "Would you mind closing the window, sir?",
+          "blank": "Le dispiace",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "polite-requests.6",
+          "fr": "Potrei avere un altro modulo?",
+          "en": "Could I have another form?",
+          "note": "The verb after potrei stays in the infinitive.",
+          "ex": "Potrei avere un altro modulo?",
+          "exEn": "Could I have another form?",
+          "blank": "avere",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "polite-requests.7",
+          "fr": "Mi può aiutare con questo modulo, signora?",
+          "en": "Can you help me with this form, madam?",
+          "note": "Può is also possible in formal address.",
+          "ex": "Mi può aiutare con questo modulo, signora?",
+          "exEn": "Can you help me with this form, madam?",
+          "blank": "può aiutare",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "polite-requests.8",
+          "fr": "Per cortesia, dove posso lasciare il cappotto?",
+          "en": "Please, where can I leave my coat?",
+          "note": "Per cortesia softens the question.",
+          "ex": "Per cortesia, dove posso lasciare il cappotto?",
+          "exEn": "Please, where can I leave my coat?",
+          "blank": "Per cortesia",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "polite-requests.9",
+          "fr": "La ringrazio per il suo tempo, signore.",
+          "en": "Thank you for your time, sir.",
+          "note": "La ringrazio addresses one person formally.",
+          "ex": "La ringrazio per il suo tempo, signore.",
+          "exEn": "Thank you for your time, sir.",
+          "blank": "La ringrazio",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "polite-requests.10",
+          "fr": "Vorrei chiederle un’informazione, signora.",
+          "en": "I'd like to ask you for some information, madam.",
+          "note": "Le attaches to chiedere.",
+          "ex": "Vorrei chiederle un’informazione, signora.",
+          "exEn": "I'd like to ask you for some information, madam.",
+          "blank": "chiederle",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "polite-requests.p1",
+          "fr": "Signora, ___ indicarmi l’uscita?",
+          "en": "potrebbe",
+          "ex": "Signora, potrebbe indicarmi l’uscita?",
+          "exEn": "Madam, could you show me the exit?",
+          "options": [
+            "potresti",
+            "potreste",
+            "potremmo"
+          ],
+          "mode": "recognition",
+          "ask": "For “Madam, could you show me the exit?” choose the missing Italian: Signora, ___ indicarmi l’uscita?"
+        },
+        {
+          "id": "polite-requests.p2",
+          "fr": "Leo, ___ tenere il mio posto?",
+          "en": "potresti",
+          "ex": "Leo, potresti tenere il mio posto?",
+          "exEn": "Leo, could you hold my place?",
+          "options": [
+            "potreste",
+            "potrebbe",
+            "potremmo"
+          ],
+          "mode": "recognition",
+          "ask": "For “Leo, could you hold my place?” choose the missing Italian: Leo, ___ tenere il mio posto?"
+        },
+        {
+          "id": "polite-requests.p3",
+          "fr": "Potrei ___ un altro modulo?",
+          "en": "avere",
+          "ex": "Potrei avere un altro modulo?",
+          "exEn": "Could I have another form?",
+          "options": [
+            "avuto",
+            "avevo",
+            "avrò"
+          ],
+          "mode": "recognition",
+          "ask": "For “Could I have another form?” choose the missing Italian: Potrei ___ un altro modulo?"
+        }
+      ]
+    },
+    {
+      "id": "informal-messages",
+      "level": "A2",
+      "category": "register",
+      "teaching": {
+        "rule": "When writing to a friend, you can open with ciao, introduce your reason briefly and close with a presto or a dopo. Short forms such as cmq appear in informal chat. Write the full word comunque in a formal message.",
+        "examples": [
+          {
+            "fr": "Ciao Vale, hai già mangiato?",
+            "en": "Hi Vale, have you eaten yet?",
+            "note": "Ciao plus a familiar name opens a chat."
+          },
+          {
+            "fr": "A dopo, ci vediamo al parco.",
+            "en": "See you later, we'll meet at the park.",
+            "note": "A dopo is a near-term closing."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Gentile signora Rossi, le scrivo per l’appuntamento.",
+            "en": "Dear Ms Rossi, I'm writing about the appointment.",
+            "note": "Gentile marks a different, more formal relationship."
+          }
+        ],
+        "commonMistake": "An affectionate closing fits someone you know well. Choose the greeting and closing according to the relationship, especially in a first message."
+      },
+      "items": [
+        {
+          "id": "informal-messages.1",
+          "fr": "Ciao Vale, hai già mangiato?",
+          "en": "Hi Vale, have you eaten yet?",
+          "note": "Ciao plus a familiar name opens a chat.",
+          "ex": "Ciao Vale, hai già mangiato?",
+          "exEn": "Hi Vale, have you eaten yet?",
+          "blank": "Ciao Vale",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "informal-messages.2",
+          "fr": "A dopo, ci vediamo al parco.",
+          "en": "See you later, we'll meet at the park.",
+          "note": "A dopo is a near-term closing.",
+          "ex": "A dopo, ci vediamo al parco.",
+          "exEn": "See you later, we'll meet at the park.",
+          "blank": "A dopo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "informal-messages.3",
+          "fr": "Gentile signora Rossi, le scrivo per l’appuntamento.",
+          "en": "Dear Ms Rossi, I'm writing about the appointment.",
+          "note": "Gentile marks a different, more formal relationship.",
+          "ex": "Gentile signora Rossi, le scrivo per l’appuntamento.",
+          "exEn": "Dear Ms Rossi, I'm writing about the appointment.",
+          "blank": "Gentile signora Rossi",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "informal-messages.4",
+          "fr": "Scusa il ritardo, ero in autobus.",
+          "en": "Sorry I'm late, I was on the bus.",
+          "note": "Scusa is the familiar singular form.",
+          "ex": "Scusa il ritardo, ero in autobus.",
+          "exEn": "Sorry I'm late, I was on the bus.",
+          "blank": "Scusa il ritardo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "informal-messages.5",
+          "fr": "Ti mando la foto della cena.",
+          "en": "I'm sending you the photo of dinner.",
+          "note": "Ti speaks to one familiar person.",
+          "ex": "Ti mando la foto della cena.",
+          "exEn": "I'm sending you the photo of dinner.",
+          "blank": "Ti mando",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "informal-messages.6",
+          "fr": "Un abbraccio da tutti noi!",
+          "en": "A hug from all of us!",
+          "note": "An affectionate closing suits someone close.",
+          "ex": "Un abbraccio da tutti noi!",
+          "exEn": "A hug from all of us!",
+          "blank": "Un abbraccio",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "informal-messages.7",
+          "fr": "Ci sentiamo domani, va bene?",
+          "en": "Let's be in touch tomorrow, okay?",
+          "note": "Sentirsi can refer to contacting each other.",
+          "ex": "Ci sentiamo domani, va bene?",
+          "exEn": "Let's be in touch tomorrow, okay?",
+          "blank": "Ci sentiamo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "informal-messages.8",
+          "fr": "Comunque io vengo anche se piove.",
+          "en": "Anyway, I'm coming even if it rains.",
+          "note": "The full word also appears as cmq in informal texts.",
+          "ex": "Comunque io vengo anche se piove.",
+          "exEn": "Anyway, I'm coming even if it rains.",
+          "blank": "Comunque",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "informal-messages.9",
+          "fr": "Grazie mille per ieri sera!",
+          "en": "Thanks so much for last night!",
+          "note": "A short warm thank-you fits this message.",
+          "ex": "Grazie mille per ieri sera!",
+          "exEn": "Thanks so much for last night!",
+          "blank": "Grazie mille",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "informal-messages.10",
+          "fr": "A presto, spero di rivederti prima di giugno.",
+          "en": "See you soon, I hope to see you again before June.",
+          "note": "A presto leaves the exact date open.",
+          "ex": "A presto, spero di rivederti prima di giugno.",
+          "exEn": "See you soon, I hope to see you again before June.",
+          "blank": "A presto",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "informal-messages.p1",
+          "fr": "Scegli la risposta.",
+          "en": "comunque",
+          "ex": "Comunque ci sono anch’io.",
+          "exEn": "Anyway, I'll be there too.",
+          "options": [
+            "quando",
+            "quanto",
+            "qualcuno"
+          ],
+          "mode": "recognition",
+          "ask": "What does cmq stand for in a friend's chat message?"
+        },
+        {
+          "id": "informal-messages.p2",
+          "fr": "Ciao Leo, come va?",
+          "en": "Ciao Leo!",
+          "ex": "Ciao Leo, come va?",
+          "exEn": "Hi Leo, how's it going?",
+          "options": [
+            "Gentile direttrice,",
+            "Spettabile ufficio,",
+            "Egregio professore,"
+          ],
+          "mode": "recognition",
+          "ask": "Which greeting fits a casual message to a close friend?"
+        },
+        {
+          "id": "informal-messages.p3",
+          "fr": "A dopo, ci vediamo in centro.",
+          "en": "A dopo!",
+          "ex": "A dopo, ci vediamo in centro.",
+          "exEn": "See you later, we'll meet downtown.",
+          "options": [
+            "Buon compleanno!",
+            "Condoglianze.",
+            "Buona guarigione!"
+          ],
+          "mode": "recognition",
+          "ask": "Your friend expects to see you later today. Which closing communicates that?"
         }
       ]
     }

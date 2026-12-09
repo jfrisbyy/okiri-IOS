@@ -20,32 +20,42 @@
 - Pin the active curriculum snapshot for each language. A partial batch can pass structural validation. Full level validation fails for every missing concept.
 - Use FoundationContent v2 wire keys with an explicit top-level language. Keep linguistic, pedagogy and resolution records in separately named files inside the authorized docs/codex/C2-*.md scope.
 
+- Authoring concurrency temporarily exceeded three when volatile writer assignments overlapped. Subsequent authoring is allocated at most three active languages, while prior candidates remain frozen.
+
 ## Next step
 
-Continue the remaining authoring, collect separate accuracy/pedagogy reports for each source version, and resolve learner-facing findings. German and Italian writers own their separate drafts. Keep early drafts out of release admission pending independent review.
+Continue the remaining authoring, collect separate accuracy/pedagogy reports for each source version, and resolve learner-facing findings. On this checkpoint the active authoring lanes are Dutch, Polish and Turkish. Brazilian Portuguese is frozen at 40. Preserve independent review status before release.
 
 ## Commit log
 
-- 412d5de: initial progress checkpoint.
-- b29ba5c: pinned all nine curriculum maps and added multilingual validation.
-- First ten Spanish A1 concepts: 100 practice items and 30 probes pass structural validation. Independent content reviews tracked separately.
-
-- es: 20 structurally checked A1 skills at this draft checkpoint.
-- de: 30 structurally checked A1 skills at this draft checkpoint.
-- it: 10 structurally checked A1 skills at this draft checkpoint.
-
-- Spanish A1 reached 55/55 in the full structural validator; listening, independent editorial coverage and word-band review are tracked separately.
+- 412d5de Start Foundation content package and its acceptance ledger
+- b29ba5c Validate multilingual Foundation packs against pinned nine-language maps
+- dc83095 Author first ten Spanish A1 Foundation concepts for review
+- 810a41c Add independently authored Spanish, German and Italian review batches
+- 3541cbc Expand Spanish and German A1 Foundation practice
+- a0355c9 Address independent probe reviews and expand three Foundation drafts
+- da9bb7b Complete Spanish A1 structural inventory and preserve scoped review resolutions
+- f061f1d Add Spanish past-time and pronoun work; extend verified draft coverage
+- 231bf1e Complete full structural German A1/A2 inventory and add Spanish A2 forms
+- 91cf538 Add Polish and Dutch Foundation batches with additional Spanish A2 practice
+- b70a76e Cover Spanish A2 health, routines and script-aware pronunciation contrasts
+- 64abb87 Complete Spanish 103-skill A1/A2 draft with recognition-only regional coverage
+- 7a871bb Start Brazilian Portuguese Foundation content and record independent review evidence
+- 416f17f Extend five Foundation packs and record independent Polish accuracy findings
+- 58c4b94 Expand six Foundation packs and repair rendered assessment prompts
 
 ## Current structural inventory
 
+| Target | A1 | A2 | Practice items | Probes |
+|---|---:|---:|---:|---:|
 | es | 55/55 | 48/48 | 1030 | 309 |
 | de | 55/55 | 47/47 | 1020 | 306 |
-| it | 52/52 | 34/45 | 860 | 258 |
-| pt-BR | 30/51 | 0/49 | 300 | 90 |
-| nl | 56/56 | 14/47 | 700 | 210 |
+| it | 52/52 | 45/45 | 970 | 291 |
+| pt-BR | 40/51 | 0/49 | 400 | 120 |
+| nl | 56/56 | 24/47 | 800 | 240 |
 | sv | 0/58 | 0/47 | 0 | 0 |
-| pl | 61/61 | 0/46 | 610 | 183 |
-| tr | 20/65 | 0/47 | 200 | 60 |
+| pl | 61/61 | 9/46 | 700 | 210 |
+| tr | 30/65 | 0/47 | 300 | 90 |
 | id | 0/55 | 0/46 | 0 | 0 |
 
 The report and individual review files identify the exact stage reached.

@@ -6,14 +6,14 @@ Working candidate on codex/p24-content. Counts identify authored skill blocks in
 |---|---:|---:|---:|---:|
 | es | 55/55 | 48/48 | 1030 | 309 |
 | de | 55/55 | 47/47 | 1020 | 306 |
-| it | 52/52 | 34/45 | 860 | 258 |
-| pt-BR | 30/51 | 0/49 | 300 | 90 |
-| nl | 56/56 | 14/47 | 700 | 210 |
+| it | 52/52 | 45/45 | 970 | 291 |
+| pt-BR | 40/51 | 0/49 | 400 | 120 |
+| nl | 56/56 | 24/47 | 800 | 240 |
 | sv | 0/58 | 0/47 | 0 | 0 |
-| pl | 61/61 | 0/46 | 610 | 183 |
-| tr | 20/65 | 0/47 | 200 | 60 |
+| pl | 61/61 | 9/46 | 700 | 210 |
+| tr | 30/65 | 0/47 | 300 | 90 |
 | id | 0/55 | 0/46 | 0 | 0 |
 
-There are 472/930 mapped A1/A2 skills with draft material. Each present skill must pass the shared structural validator. Use the language-specific review receipts and resolution documents in this directory for the reviewed scope, open findings and immutable source identifiers. The vocabulary-band supplement at a0355c9 identifies unresolved items that structural tests cannot settle. The written pronunciation material has no acoustic observation; hearing and speech judgments remain separate.
+There are 522/930 mapped A1/A2 skills with draft material. Each present skill must pass the shared structural validator. Use the language-specific review receipts and resolution documents in this directory for the reviewed scope, open findings and immutable source identifiers. The vocabulary-band supplement at a0355c9 identifies unresolved items that structural tests cannot settle. The written pronunciation material has no acoustic observation; hearing and speech judgments remain separate.
 
 Rerun a complete level with `python ios/tools/validate_language_content.py content/foundation/<code>.json --lang <code> --level A1 --full`, substituting the real code. Repeat with A2. A nonzero result names the missing or malformed concepts. Shared validator regressions run with `python -m unittest discover -s content/foundation/tests`.

@@ -417,3 +417,50 @@ export async function resolveRosterProgressGrant(
   if (error) throw new Error("Classroom progress grant lookup failed", { cause: error });
   return data as ClassProgressGrant | null;
 }
+
+export interface ClassProgressAuditDatabase {
+  // This client carries the same signed-in actor's access token as the request.
+  rpc(
+    name: "confirm_classroom_progress_read",
+    args: {
+      p_class_id: string;
+      p_student_id: string | null;
+      p_target_language: string;
+      p_from: string;
+      p_until: string;
+      p_for_export: boolean;
+      p_revision: string;
+    },
+  ): PromiseLike<{ data: unknown; error: unknown }>;
+}
+
+/** Connect the service-only roster/snapshot reads and the signed-in S08 audit. */
+export function rosterClassProgressDependencies(
+  db: ClassProgressAuthorityDatabase & ClassProgressDatabase,
+  actorDb: ClassProgressAuditDatabase,
+  assurance: ClassProgressAssurance,
+  now: () => Date,
+): ClassProgressDependencies {
+  return {
+    now,
+    authorize: (read) => resolveRosterProgressGrant(db, read, assurance, now()),
+    readSnapshot: (scope) => readClassroomProgressSnapshot(db, scope),
+    async confirmAndAudit(read, revision, scope) {
+      const { data, error } = await actorDb.rpc("confirm_classroom_progress_read", {
+        p_class_id: scope.classId,
+        p_student_id: read.filter.studentId ?? null,
+        p_target_language: scope.targetLanguage,
+        p_from: scope.from,
+        p_until: scope.until,
+        p_for_export: read.purpose === "progress_dataset",
+        p_revision: revision,
+      });
+      if (error) {
+        const code = typeof error === "object" && error !== null && "code" in error ? error.code : null;
+        if (code === "OK401" || code === "OK403" || code === "OK428") return false;
+        throw new Error("Classroom progress audit failed", { cause: error });
+      }
+      return data === true;
+    },
+  };
+}

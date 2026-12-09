@@ -89,8 +89,9 @@ insert into public.classroom_activity_ledger (
 
 select pg_temp.expect(
   not has_function_privilege('authenticated', 'public.read_classroom_progress_snapshot(uuid,text,uuid[],jsonb,timestamptz,timestamptz,timestamptz)', 'EXECUTE')
-  and not has_function_privilege('anon', 'public.resolve_classroom_progress_grant(uuid,uuid,uuid,boolean,boolean,boolean,timestamptz)', 'EXECUTE'),
-  'Only the service may resolve progress grants and read rollups'
+  and not has_function_privilege('anon', 'public.resolve_classroom_progress_grant(uuid,uuid,uuid,boolean,boolean,boolean,timestamptz)', 'EXECUTE')
+  and not has_function_privilege('service_role', 'public.confirm_classroom_progress_read(uuid,uuid,text,timestamptz,timestamptz,boolean,text)', 'EXECUTE'),
+  'Only the service may resolve progress grants and read rollups; only signed-in actors may confirm delivery'
 );
 
 set local role service_role;
@@ -148,6 +149,22 @@ select set_config('request.jwt.claims', jsonb_build_object(
 select public.school_student_record(:'class_a', 'fr', :'student', 'read', 'instruction') as audited_view \gset
 select public.school_student_record(:'class_a', 'fr', :'student', 'export', 'gradebook') as audited_export \gset
 select pg_temp.expect(
+  public.confirm_classroom_progress_read(:'class_a', null, 'fr', :'date_from', :'date_until', false, :'grant'::jsonb ->> 'revision')
+  and public.confirm_classroom_progress_read(:'class_a', null, 'fr', :'date_from', :'date_until', true, :'grant'::jsonb ->> 'revision'),
+  'Signed-in confirmation audits both date-filtered delivery paths against the exact grant'
+);
+select pg_temp.expect(
+  not public.confirm_classroom_progress_read(:'class_a', null, 'fr', :'history_from', :'date_until', false, :'grant'::jsonb ->> 'revision')
+  and not public.confirm_classroom_progress_read(:'class_b', null, 'fr', :'date_from', :'date_until', false, :'grant'::jsonb ->> 'revision'),
+  'Out-of-term filter and a different French class cannot confirm delivery'
+);
+select set_config('request.headers', '{"prefer":"tx=rollback"}', true) \gset
+select pg_temp.expect(
+  not public.confirm_classroom_progress_read(:'class_a', null, 'fr', :'date_from', :'date_until', true, :'grant'::jsonb ->> 'revision'),
+  'Rollback preference cannot confirm an export'
+);
+select set_config('request.headers', '', true) \gset
+select pg_temp.expect(
   :'audited_view'::jsonb -> 'summaries' = :'audited_export'::jsonb -> 'summaries'
   and :'audited_view'::jsonb #>> '{summaries,0,activity,0,activeSeconds}' = '80'
   and :'audited_view'::jsonb #>> '{summaries,0,assignments,0,firstAttemptAccuracy}' = '0',
@@ -156,12 +173,45 @@ select pg_temp.expect(
 
 reset role;
 select pg_temp.expect(
-  (select count(*) = 2 and count(distinct action) = 2 from school.data_access_log
+  (select count(*) = 4 and count(distinct action) = 2 from school.data_access_log
     where actor_id = :'teacher' and subject_id = :'student' and class_id = :'class_a' and target_language = 'fr')
   and not has_table_privilege('service_role', 'school.data_access_log', 'INSERT')
   and not has_table_privilege('authenticated', 'school.class_record_rollups', 'SELECT'),
-  'S08 writes both exact-scope audit rows and the private view and audit cannot be bypassed'
+  'S08 writes all four exact-scope audits; private view and audit cannot be bypassed'
 );
+
+insert into school.class_memberships (class_id, actor_id, role, age_band, valid_from)
+values (:'class_a', :'b_student', 'student', '18_plus', :'term_start');
+select public.resolve_classroom_progress_grant(:'teacher', :'class_a', null, true, true, true, :'view_at') as expanded_grant \gset
+
+create function public.classroom_progress_fixture_reject_audit() returns trigger language plpgsql as $$
+begin
+  if new.subject_id = '25000000-0000-4000-8000-000000000005' then return null; end if;
+  return new;
+end;
+$$;
+create trigger classroom_progress_fixture_reject_audit before insert on school.data_access_log
+for each row execute function public.classroom_progress_fixture_reject_audit();
+
+create function pg_temp.expect_audit_failure(p_sql text) returns text language plpgsql as $$
+begin
+  execute p_sql;
+  raise exception 'FAILED: audit failure should withhold date-filtered snapshot';
+exception when sqlstate 'OK550' then
+  return 'Second audit failure withholds the date-filtered snapshot';
+end;
+$$;
+
+set local role authenticated;
+select pg_temp.expect_audit_failure(format(
+  'select public.confirm_classroom_progress_read(%L, null, ''fr'', %L, %L, true, %L)',
+  :'class_a', :'date_from', :'date_until', :'expanded_grant'::jsonb ->> 'revision'
+));
+reset role;
+select pg_temp.expect((select count(*) = 4 from school.data_access_log where class_id = :'class_a'),
+  'When one subject audit fails, earlier audits in that confirmation roll back');
+drop trigger classroom_progress_fixture_reject_audit on school.data_access_log;
+drop function public.classroom_progress_fixture_reject_audit();
 
 set local role service_role;
 update school.class_memberships set revoked_at = :'view_at' where id = :'a_grant';
@@ -171,6 +221,14 @@ select pg_temp.expect(
   and public.resolve_classroom_progress_grant(:'teacher', :'class_a', null, true, true, true, :'view_at') ->> 'revision' <> (:'grant'::jsonb ->> 'revision'),
   'Revoking A changes the scoped teacher revision and keeps B available'
 );
+set local role authenticated;
+select pg_temp.expect(
+  not public.confirm_classroom_progress_read(
+    :'class_a', null, 'fr', :'date_from', :'date_until', true, :'expanded_grant'::jsonb ->> 'revision'
+  ),
+  'A gathered snapshot with the old revision cannot be delivered after revocation'
+);
+set local role service_role;
 
 update public.classrooms set lifecycle_state = 'archiving' where id = :'class_a';
 select pg_temp.expect(

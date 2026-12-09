@@ -6,6 +6,7 @@ import {
   type ClassProgressSnapshot,
   readClassDashboard,
   readClassProgressDataset,
+  rosterClassProgressDependencies,
 } from "../_shared/classroom_progress.ts";
 
 const CLASS_A = "10000000-0000-4000-8000-0000000000a1";
@@ -168,4 +169,50 @@ Deno.test("S08 historical staff decision may read in-term records after term but
   grant.role = "co_teacher";
   deps.now = () => new Date("2027-01-11T00:00:00Z");
   assert.deepEqual(await readClassDashboard(TEACHER, FILTER, deps), { ok: false, reason: "forbidden" });
+});
+
+Deno.test("roster progress adapter withholds rows until signed-in audit confirms the exact query", async () => {
+  const { grant, snapshot } = synthetic();
+  const calls: { procedure: string; args: unknown }[] = [];
+  const serviceDb = {
+    rpc(procedure: string, args: unknown) {
+      calls.push({ procedure, args });
+      if (procedure === "resolve_classroom_progress_grant") return Promise.resolve({ data: grant, error: null });
+      assert.equal(procedure, "read_classroom_progress_snapshot");
+      return Promise.resolve({ data: snapshot, error: null });
+    },
+  };
+  const auditError = { code: "OK550" };
+  let auditResponse: { data: unknown; error: unknown } = { data: true, error: null };
+  const deps = rosterClassProgressDependencies(
+    serviceDb,
+    {
+      rpc(procedure, args) {
+        calls.push({ procedure, args });
+        return Promise.resolve(auditResponse);
+      },
+    },
+    { staffMfa: true, exportReauthenticated: true },
+    () => NOW,
+  );
+  const filter = { ...FILTER, studentId: LEARNER };
+  assert((await readClassProgressDataset(TEACHER, filter, deps)).ok);
+  assert.deepEqual(calls.map((call) => call.procedure), [
+    "resolve_classroom_progress_grant",
+    "read_classroom_progress_snapshot",
+    "confirm_classroom_progress_read",
+  ]);
+  assert.deepEqual(calls[2].args, {
+    p_class_id: CLASS_A,
+    p_student_id: LEARNER,
+    p_target_language: "fr",
+    p_from: FILTER.from,
+    p_until: FILTER.until,
+    p_for_export: true,
+    p_revision: grant.revision,
+  });
+  auditResponse = { data: null, error: { code: "OK403" } };
+  assert.deepEqual(await readClassProgressDataset(TEACHER, filter, deps), { ok: false, reason: "forbidden" });
+  auditResponse = { data: null, error: auditError };
+  await assert.rejects(readClassDashboard(TEACHER, filter, deps), { message: "Classroom progress audit failed", cause: auditError });
 });

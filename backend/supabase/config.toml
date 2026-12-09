@@ -191,3 +191,10 @@ verify_jwt = false
 verify_jwt = false
 
 # Signed-in endpoints verify the caller before resolving a classroom grant or returning audited progress.
+
+# These routes verify caller identity and live class grants inside the handlers.
+[functions.classroom-progress]
+verify_jwt = false
+
+[functions.class-social]
+verify_jwt = false

@@ -4352,7 +4352,7 @@ extension AppStore {
     /// and while Home has any sheet or cover of its own up, so it waits for that
     /// to close rather than collide with it.
     var shouldAskPreferences: Bool {
-        (hasCompletedAssessment || hasStartedContinuousPlacement) && loadError == nil && !hasSetPreferences
+        hasCompletedAssessment && loadError == nil && !hasSetPreferences
             && !isInFoundation && !isLessonInProgress && !isHomePresenting
     }
 
@@ -4371,7 +4371,7 @@ extension AppStore {
     /// (`alreadyShowing`) a reconcile starting mid-placement does not pull Home in
     /// under the learner. A reconciled record that already placed ends it.
     func showsFirstRunPlacement(reconciling: Bool, alreadyShowing: Bool) -> Bool {
-        guard !hasCompletedAssessment, !hasStartedContinuousPlacement, loadError == nil else { return false }
+        guard !hasCompletedAssessment, loadError == nil else { return false }
         return alreadyShowing || !reconciling
     }
 }
@@ -4386,7 +4386,7 @@ extension AppStore {
 
     /// Onboarding has the two languages. A learner placed before pass 2 had no
     /// language step and only one pair ever existed, so a placed record counts.
-    var hasChosenLanguages: Bool { languagePair != nil || hasCompletedAssessment || hasStartedContinuousPlacement }
+    var hasChosenLanguages: Bool { languagePair != nil || hasCompletedAssessment }
 
     /// Store the onboarding choice. Returns false (and stores nothing) for a pair
     /// that is not on offer — a "Coming soon" language can never be saved.
@@ -4432,7 +4432,7 @@ extension AppStore {
     /// Offer "Take a placement test" or "Let Okiri figure it out": the learner has
     /// an account and has not placed yet.
     var needsPlacementChoice: Bool {
-        !isGuest && !hasCompletedAssessment && !hasStartedContinuousPlacement && loadError == nil
+        !isGuest && !hasCompletedAssessment && loadError == nil
     }
 
     private var bundledPlacementIdentity: PlacementPackIdentity? {
@@ -4495,30 +4495,51 @@ extension AppStore {
     func applyPlacementTest(_ result: PlacementResult, now: Date = Date()) {
         guard let activation = result.activation, isCurrentActivation(activation),
               result.isDeclaredBeginner || result.packIdentity != nil else { return }
-        applyPlacement(result, isFirstRun: !hasCompletedAssessment && !hasStartedContinuousPlacement, now: now)
+        applyPlacement(result, isFirstRun: !hasCompletedAssessment, now: now)
+        // A taken test supersedes the no-test estimate: its evidence is the record now.
+        if !result.isDeclaredBeginner, hasStartedContinuousPlacement {
+            continuousPlacement.discard(learner: speakEvidenceLearner)
+        }
     }
 
     var hasStartedContinuousPlacement: Bool {
         continuousPlacement.hasStarted(learner: speakEvidenceLearner, languageCode: activeLanguageCode)
     }
 
-    /// Choose the no-test route without altering the existing placement or mastery record.
+    /// "Let Okiri figure it out". The learner is placed exactly as a declared
+    /// beginner (Foundation at A1, `hasCompletedAssessment`), so every surface
+    /// that waits for placement — Home, Profile, ListenView's "easiest first",
+    /// CloudSync — treats them as placed from the first tap. On top of that
+    /// placement the continuous estimator starts listening to eligible graded
+    /// lesson answers; once it commits a starting point above the placed level,
+    /// `commitContinuousStartingPoint` raises the level (never lowers it, D8).
+    /// A learner already placed by a test keeps their placement and gets no ledger.
     func startContinuousPlacement(now: Date = Date()) {
-        guard !hasCompletedAssessment, loadError == nil else { return }
-        if !hasStartedContinuousPlacement, placementInventory == nil, isInFoundation {
-            let starter = foundationSlice(conceptIds: FoundationSeeder.baseConceptIds,
-                                          excludedHeadwords: Set(gaps.map { FoundationSeeder.headwordKey($0.frenchWord) }),
-                                          existingIds: Set(gaps.map(\.id)), now: now)
-            if !starter.isEmpty {
-                gaps.append(contentsOf: starter)
-                save()
-                flush()
-            }
+        guard loadError == nil else { return }
+        if !hasStartedContinuousPlacement {
+            guard !hasCompletedAssessment else { return }
+            placeAsDeclaredBeginner(now: now)
+            guard hasCompletedAssessment else { return }
         }
         let variety = currentPlacementPackIdentity?.variety
             ?? languageConfig(code: activeLanguageCode)?.allowedVarieties.first ?? ""
         activateContinuousPlacement(variety: variety)
         continuousPlacement.start(now: now)
+    }
+
+    /// The estimate's first committed starting point, applied to the placed
+    /// record once. It only raises the level and ability (the declared-beginner
+    /// floor is A1); it never touches certified mastery.
+    @discardableResult
+    func commitContinuousStartingPoint(now: Date = Date()) -> CEFRLevel? {
+        guard hasStartedContinuousPlacement, hasCompletedAssessment, loadError == nil,
+              let band = continuousPlacementStartingPoint(now: now) else { return nil }
+        if band.order > assessedLevel.order {
+            assessedLevel = band
+            abilityTheta = max(abilityTheta, theta(for: band))
+            save()
+        }
+        return band
     }
 
     private func activateContinuousPlacement(variety: String) {
@@ -4535,7 +4556,7 @@ extension AppStore {
     func beginContinuousLessonAttempt(
         _ question: LessonQuestion, previouslyExposed: Bool, now: Date = Date()
     ) -> ContinuousPlacementAttempt? {
-        guard hasStartedContinuousPlacement, !hasCompletedAssessment, loadError == nil,
+        guard hasStartedContinuousPlacement, loadError == nil,
               !previouslyExposed, question.source == .local, !question.isRemedial,
               let pack = currentPlacementPackIdentity,
               let item = continuousLessonItem(question) else { return nil }
@@ -4547,11 +4568,12 @@ extension AppStore {
     func recordContinuousLessonOutcome(
         _ attempt: ContinuousPlacementAttempt, correct: Bool, assisted: Bool, now: Date = Date()
     ) {
-        guard hasStartedContinuousPlacement, !hasCompletedAssessment, loadError == nil,
+        guard hasStartedContinuousPlacement, loadError == nil,
               let pack = currentPlacementPackIdentity else { return }
         activateContinuousPlacement(variety: pack.variety)
         continuousPlacement.record(attempt, outcome: .graded(correct: correct, assisted: assisted),
                                    inventory: .init(pack: pack, items: [attempt.capturedItem]), now: now)
+        commitContinuousStartingPoint(now: now)
     }
 
     /// A working estimate for Personal content selection. Callers can use the

@@ -12,7 +12,7 @@ Legend: ✅ done · 🟡 done on `claude/p24-store`, waiting to land/deploy · �
 | A2 | 18+ statement in the app at every account entry | 🟡 9 Dec | `LegalLinks.ageStatement` in the agreement line on the first screen, sign-in screen and account ask (`AccountPromptSheet`); test in `PrivacyConsentTests` |
 | A3 | Privacy policy: Perplexity web search, Rork caption fallback, newsletter vendor, speech transcripts, training consent, no subscriptions | 🟡 9 Dec | `docs/legal/privacy-policy.md` §3.5–3.7, §3.9, §3.12, §5, §6, §8 |
 | A4 | Server enforces training consent (not the client's flag) | 🟡 9 Dec | `_shared/speak_transcribe.ts` checks `user_consents`; tests in `speak_transcribe_test.ts`. Deploy: session 4 |
-| A5 | Speech worker deletes transcripts after delivery and prunes jobs within 24 h | ⏳ | `speech-worker/okiri_speech/`. Deploy: owner/worker host |
+| A5 | Speech worker deletes transcripts after delivery and prunes jobs within 24 h | 🟡 9 Dec | `store.deliver_job`, `prune_jobs`; 83 tests pass. Deploy: worker redeploy + additive `delivered_at` column |
 | A6 | App privacy labels match the real flows and the manifest | 🟡 9 Dec | `docs/launch-kit/app-privacy-labels.md`; `privacy_manifest_lint.py` 0 problems |
 | A7 | Terms and site make no subscription claims (all-open launch) | 🟡 9 Dec | `terms.md` §5, `web/content/support.md`, `delete-account.md`, `web/build.mjs` |
 | A8 | Metadata with no subscription/trial claims, only ready languages | 🟡 9 Dec | Submission sheet §1–2 |

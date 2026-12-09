@@ -18,12 +18,16 @@ nonisolated struct WorkspaceOrigin: Codable, Hashable, Sendable {
 nonisolated struct WorkspaceRequest: Equatable, Sendable {
     fileprivate let generation = UUID()
     let origin: WorkspaceOrigin
+    fileprivate let requiredRole: WorkspaceGrant.Role?
+    fileprivate let requiredGrantID: UUID?
 }
 
 nonisolated struct WorkspaceGrant: Equatable, Sendable {
-    enum AgeTier: Sendable {
-        case adult
-        case teen
+    enum AgeTier: String, Decodable, Sendable {
+        case adult = "18_plus"
+        case teen = "13_17"
+        case child = "under_13"
+        case unknown
     }
 
     enum Role: String, Codable, Sendable {
@@ -56,8 +60,12 @@ nonisolated struct WorkspaceContext {
     private var grant: WorkspaceGrant?
 
     @discardableResult
-    mutating func begin(_ origin: WorkspaceOrigin) -> WorkspaceRequest {
-        let next = WorkspaceRequest(origin: origin)
+    mutating func begin(
+        _ origin: WorkspaceOrigin,
+        requiring role: WorkspaceGrant.Role? = nil,
+        grantID: UUID? = nil
+    ) -> WorkspaceRequest {
+        let next = WorkspaceRequest(origin: origin, requiredRole: role, requiredGrantID: grantID)
         request = next
         grant = nil
         return next
@@ -67,11 +75,15 @@ nonisolated struct WorkspaceContext {
     mutating func resolve(_ response: WorkspaceGrant, for completed: WorkspaceRequest, now: Date) -> Bool {
         guard completed == request, grant == nil, response.origin == completed.origin,
               response.expiresAt > now else { return false }
+        if let role = completed.requiredRole, response.role != role { return false }
+        if let grantID = completed.requiredGrantID, response.grantID != grantID { return false }
         switch response.origin.workspace {
         case .personal:
             guard response.ageTier == .adult, response.role == .learner, response.grantID == nil else { return false }
         case .classroom:
-            guard response.role != .learner, response.grantID != nil else { return false }
+            guard response.role != .learner, response.grantID != nil,
+                  response.ageTier != .child,
+                  response.ageTier != .unknown || response.role != .student else { return false }
         }
         grant = response
         return true

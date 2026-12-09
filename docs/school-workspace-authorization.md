@@ -43,6 +43,8 @@ curl --fail-with-body "$OKIRI_TEST_URL/functions/v1/school-scope" \
 
 Keep class replay bound to the operation’s captured `grantId`, role, actor, workspace and target. A new role or enrollment can authorize a fresh route, while a queued action using the old grant still fails `school_class_grant`. The first client context requires fresh resolution on restore and has no offline lease. Pass any future approved lease to the client separately from an ordinary server scope expiry.
 
+The iOS selector can use `WorkspaceScopeClient.resolve(_:)` with the origin from the active ticket created by `WorkspaceContext.begin(_:requiring:grantID:)`. Apply the response through `WorkspaceContext.resolve(_:for:now:)` on that same ticket. A protected learner route can bind to `.student` and its original grant ID. The client rejects a different actor, class, target, role or bound grant and requires a fresh resolution after relaunch or sign-out. An open Personal response is fresh for five minutes in memory. This is a refresh limit, and grants no offline restore authority.
+
 ## Role and action matrix
 
 | Effective authority | Resolve class workspace | Individual record read | Individual gradebook export |
@@ -105,6 +107,10 @@ const authorize = async (req: Request, language: string, signal: AbortSignal): P
 Run `bash backend/tools/pg-check/run_school_audit_check.sh` for the PostgreSQL 17 fixture. It calls the authenticated RPC directly with Supabase claim stubs and real roster functions. It verifies the adult’s French Personal, A and B decisions, the B-only learner’s denial, a teen’s adult-route denial, and exact class rollups for teacher views and exports. In A the teacher’s read and export each return 6 minutes, with B’s 24 minutes and Personal’s 99 minutes excluded. The fixture checks the two corresponding audit rows and forces an audit failure before any further record access.
 
 ## Integration and rollback
+
+For signed-in HTTP verification against disposable GoTrue, PostgREST and PostgreSQL, run `python3 backend/tools/pg-check/run_school_scope_http_check.py --deno /path/to/deno`. The runner uses synthetic accounts, real local sign-in and TOTP, the published Edge entry point, and S10’s persisted rollups. Use `--roster-ref` and `--classroom-ref` to record a specific pair of commits.
+
+The S10 join-code action needs to redeem against the same class lock as archive and create a fresh enrollment grant. Its current-route acceptance check should redeem a synthetic A code, verify the new grant ID, refuse the old queued A grant, preserve B, and reject a redemption while A is reconciling.
 
 Session 10’s `0049_classrooms.sql` goes between 0048 and 0050. For the combined database check, apply Session 10’s branch in a disposable integration worktree and run `bash backend/tools/pg-check/run_school_classroom_bridge_check.sh`. The roster-only fixture can run with `bash backend/tools/pg-check/run_school_roster_check.sh`. Run `PG_IMAGE=postgres:17 bash backend/tools/pg-check/run_privacy_check.sh` for the separate Personal deletion and school audit retention check.
 

@@ -73,4 +73,100 @@ struct WorkspaceContextTests {
         context.reset()
         #expect(!context.permitsResult(for: visit, now: now))
     }
+
+    @Test func scopeResponseBindsAccountClassLanguageAndGrant() throws {
+        let account = UUID()
+        let classID = UUID()
+        let grantID = UUID()
+        let origin = WorkspaceOrigin(accountID: account, workspace: .classroom(classID), language: "fr")
+        var context = WorkspaceContext()
+        let request = context.begin(origin)
+        let now = Date(timeIntervalSince1970: 1_800_000_000)
+        var body: [String: Any] = [
+            "v": 1, "actorId": account.uuidString, "workspaceId": classID.uuidString,
+            "classId": classID.uuidString, "grantId": grantID.uuidString, "targetLanguage": "fr",
+            "effectiveRole": "student", "ageTier": "13_17", "revision": "class-a-revision",
+            "validFrom": "2027-01-01T10:00:00.123456+00:00", "validUntil": "2027-03-01T10:00:00+00:00"
+        ]
+        let result = WorkspaceScopeClient.result(status: 200, data: try JSONSerialization.data(withJSONObject: body),
+                                                 for: origin, now: now)
+        guard case .granted(let grant) = result else {
+            Issue.record("Expected a current teen class grant")
+            return
+        }
+        #expect(grant.origin == origin)
+        #expect(grant.grantID == grantID)
+        #expect(grant.ageTier == .teen)
+        let resolved = context.resolve(grant, for: request, now: now)
+        #expect(resolved)
+        body["actorId"] = UUID().uuidString
+        let promisedDifferentAccount = WorkspaceScopeClient.result(
+            status: 200, data: try JSONSerialization.data(withJSONObject: body), for: origin, now: now
+        )
+        #expect(promisedDifferentAccount == .unavailable)
+
+        body["actorId"] = account.uuidString
+        body["classId"] = UUID().uuidString
+        let promisedDifferentClass = WorkspaceScopeClient.result(
+            status: 200, data: try JSONSerialization.data(withJSONObject: body), for: origin, now: now
+        )
+        #expect(promisedDifferentClass == .unavailable)
+        body["classId"] = classID.uuidString
+        body["targetLanguage"] = "de"
+        let promisedDifferentTarget = WorkspaceScopeClient.result(
+            status: 200, data: try JSONSerialization.data(withJSONObject: body), for: origin, now: now
+        )
+        #expect(promisedDifferentTarget == .unavailable)
+    }
+
+    @Test func personalAfterSignOutRequiresNewAdultResolution() throws {
+        let origin = WorkspaceOrigin(accountID: UUID(), workspace: .personal, language: "fr")
+        let now = Date(timeIntervalSince1970: 1_800_000_000)
+        var context = WorkspaceContext()
+        let request = context.begin(origin)
+        #expect(WorkspaceScopeClient.payload(for: origin)["requireAdult"] as? Bool == true)
+        #expect(WorkspaceScopeClient.payload(for: origin)["actorId"] == nil)
+        let body: [String: Any] = [
+            "v": 1, "actorId": origin.accountID.uuidString, "workspaceId": "personal", "targetLanguage": "fr",
+            "effectiveRole": "learner", "ageTier": "18_plus", "revision": "personal-revision"
+        ]
+        let data = try JSONSerialization.data(withJSONObject: body)
+        let result = WorkspaceScopeClient.result(status: 200, data: data, for: origin, now: now)
+        guard case .granted(let grant) = result else {
+            Issue.record("Expected an adult Personal grant")
+            return
+        }
+        let resolved = context.resolve(grant, for: request, now: now)
+        #expect(resolved)
+        context.reset()
+        let restored = context.begin(origin)
+        #expect(!context.permitsResult(for: restored, now: now))
+        let stale = context.resolve(grant, for: request, now: now)
+        #expect(!stale)
+        let denial = Data(#"{"v":1,"error":"adult_required"}"#.utf8)
+        #expect(WorkspaceScopeClient.result(status: 403, data: denial, for: origin, now: now) == .adultRequired)
+        #expect(WorkspaceScopeClient.result(status: 401, data: Data(), for: origin, now: now) == .authenticationRequired)
+    }
+
+
+    @Test func restoredStudentRouteCannotUseTeacherOrReplacementGrant() {
+        let origin = WorkspaceOrigin(accountID: UUID(), workspace: .classroom(UUID()), language: "fr")
+        let oldID = UUID()
+        let now = Date(timeIntervalSince1970: 1_800_000_000)
+        var context = WorkspaceContext()
+        let restored = context.begin(origin, requiring: .student, grantID: oldID)
+        let teacher = WorkspaceGrant(origin: origin, ageTier: .unknown, role: .teacher, grantID: UUID(),
+                                     policyRevision: "2", expiresAt: now.addingTimeInterval(60))
+        let switchedRole = context.resolve(teacher, for: restored, now: now)
+        #expect(!switchedRole)
+        let student = WorkspaceGrant(origin: origin, ageTier: .adult, role: .student, grantID: UUID(),
+                                     policyRevision: "3", expiresAt: now.addingTimeInterval(60))
+        let switchedEnrollment = context.resolve(student, for: restored, now: now)
+        #expect(!switchedEnrollment)
+        #expect(!context.permitsResult(for: restored, now: now))
+        let newVisit = context.begin(origin, requiring: .student)
+        let freshEnrollment = context.resolve(student, for: newVisit, now: now)
+        #expect(freshEnrollment)
+    }
+
 }

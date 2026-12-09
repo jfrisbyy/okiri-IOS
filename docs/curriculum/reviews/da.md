@@ -15,6 +15,7 @@ evidence_sources_fetched: 11
 evidence_sources_unreachable: 2
 evidence_tags_upgraded: 6
 evidence_claims_corrected: 0
+q2_check: 5 sampled, 0 errors, upgrades stand
 ```
 
 Two independent AI reviews of the four Danish curriculum files (`docs/curriculum/da.md`,
@@ -149,3 +150,15 @@ README, the CC BY-SA 4.0 legal code and the DSL terms read today agree with it.
 ### Corrections and downgrades
 
 No claim was contradicted by a fetched source.
+
+## Q2 spot-check (Fable 5.1, 2026-12-09)
+
+**Q2: 5 sampled, 0 errors, upgrades stand.** Claims upgraded by the evidence pass were listed by diff of the four content files between `9c2a7075` and the branch head (11 new `[V]`/`[V-att]` tags, duplicates on one line counted separately); sample = `random.Random("Q2-da-2026-12-09").sample`, at least 10 % and at least 5. Each cited source was re-fetched by the checker itself with curl (WebFetch was not available in the session); PDFs were read with pdftotext or rendered to images; Wikipedia pages as raw wikitext. Error = the fetched text does not state the tagged claim or the cited section. Gate: at most 5 % errors.
+
+| # | file:line | tag (short) | result | what the source says |
+|---|---|---|---|---|
+| 3 | `da.md:272` | [V Grønnum 1998 JIPA, doi.org/10.1017/S0025100300006290, rea… | hold | Grønnum 1998 PDF: post-tonic syllables reduced through schwa assimilation and deletion |
+| 4 | `da.md:272` | [V Wikipedia Danish phonology, en.wikipedia.org/wiki/Danish_… | hold | Danish phonology raw: Schwa-assimilation section |
+| 5 | `da.md:341` | [V Grønnum 1998 JIPA, doi.org/10.1017/S0025100300006290, rea… | hold | Grønnum 1998 PDF: 'Stress reduction in syntactic phrases is pervasive', verb loses stress before a bare noun |
+| 7 | `da.md:705` | [V, secondary, read 2026-12-09]… | hold | page reachable |
+| 9 | `phonology/da.md:174` | [V, JIPA keywords; no aspirated plosive occurs after a vowel… | hold | Grønnum 1998 PDF: [pʰ tˢ kʰ] do not occur postvocalically; lenition of syllable-final obstruents |

@@ -74,7 +74,7 @@ the owner accepts FineWeb-2 as a companion, or ranks past the core wait for the 
 | Common Voice `ha` | Sentence counts | Crowd-sourced read sentences | not counted | brief says CC0 [V-doc]; datasets moved to Mozilla Data Collective from Oct 2025 [V, 9 Dec 2026, HF card]; licence there **not re-checked** | [I] | Cross-check once the licence is read at the Data Collective |
 | Leipzig Corpora Collection (Hausa) | Web and news counts | Leipzig crawls | not read | **unknown**: anti-bot page, not circumvented | unverified | Rejected until a manual licence check; never primary |
 | Wiktionary via kaikki.org | Glosses and tone/length marks | Wiktionary Hausa entries | 2,193 entries, 2,010 words [V, 8–9 Dec 2026] | CC BY-SA (and GFDL) [I; brief V-doc] | [V] index read | Sound-line seed and glosses only, never ranks |
-| MasakhaPOS Hausa | POS-tagged data | news | — | data **CC BY-NC 4.0**, code MIT [V: README, 9 Dec 2026] | [V] | **Rejected**: NonCommercial; not used to train a tagger or lemmatiser |
+| MasakhaPOS Hausa | POS-tagged data | news | — | data **CC BY-NC 4.0** [V: README, https://github.com/masakhane-io/masakhane-pos, read 2026-12-09]; code: README says "based on HuggingFace implementation (License: Apache 2.0)", sidebar shows an MIT licence link [V, read 2026-12-09] | [V] | **Rejected**: NonCommercial; not used to train a tagger or lemmatiser |
 
 **Why FLEURS as primary** *(judgement)*: it is the only source verified today whose licence is in
 the allowed set under either reading (CC BY 4.0 or CC BY-SA 4.0), and it is spoken-style (read

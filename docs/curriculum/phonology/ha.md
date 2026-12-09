@@ -44,7 +44,7 @@ symbol (spelling: map and Wiki [V, secondary]).
 | Fricative, voiced | | z | | | | | |
 | Approximant | | l | | j ⟨y⟩ | | w | |
 | Approximant, creaky | | | | j̰ ⟨'y, ƴ⟩ | | | |
-| Vibrant | | r (apical tap or trill) | ɽ (retroflex flap; both spelled ⟨r⟩) | | | | |
+| Vibrant | | r (apical tap or trill) | ɽ (retroflex flap; both spelled ⟨r⟩ [I]: the fetched Wikipedia text gives no spelling) | | | | |
 
 Notes:
 - The three-way palatalised/plain/labialised contrast in velars occurs before *a*; before front

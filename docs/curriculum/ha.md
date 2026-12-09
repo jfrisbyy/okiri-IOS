@@ -89,7 +89,7 @@ brief is `docs/languages/ha.md`.
 
 **Variety taught: Standard Hausa, the Kano-based standard** [V, secondary: "The Daura
 (*Dauranci*) and Kano (*Kananci*) dialects are the standard"]. It is the Hausa of BBC News
-Hausa, Freedom Radio Kano, most northern Nigerian broadcasting, Kannywood films and published
+Hausa [V Wikipedia "Hausa language", https://en.wikipedia.org/wiki/Hausa_language, read 2026-12-09; Dialects: the standard dialects are used by the BBC, DW, RFI and VOA], Freedom Radio Kano, most northern Nigerian broadcasting, Kannywood films and published
 writing [I], and it is understood across northern Nigeria, southern Niger and the Hausa-speaking
 communities (*zongo*) of Ghana and beyond [I]. About 58 million people speak Hausa as a first
 language and about 36 million as a second [V, secondary].
@@ -649,7 +649,7 @@ normalisation and then checked by hand for the top 2,000.
 - **Tone:** high, low and falling [V, secondary]; lexical and grammatical; unwritten. Downdrift
   lowers successive highs in a phrase [I]. The card plays tone, never scores it at launch.
 - **Hooked consonants:** ɓ and ɗ implosive, ƙ ejective, 'y glottalised; ts is also an ejective
-  [I]. These are the most important consonant feedback for all six native languages, none of
+  [V Wikipedia "Hausa language", https://en.wikipedia.org/wiki/Hausa_language, read 2026-12-09]. These are the most important consonant feedback for all six native languages, none of
   which has them. Learners replace them with plain b, d, k, s, y, which changes words.
 - **Two r sounds** (a retroflex flap and an apical tap or trill) not separated in spelling [I]; both accepted.
 - **f, p and h:** Standard f is often [ɸ] and sometimes [p]; western dialects keep f where Standard has h in some words [I]; all accepted.

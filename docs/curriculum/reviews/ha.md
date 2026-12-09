@@ -12,6 +12,11 @@ applied: 22
 rejected: 0
 owner_rows: 11
 open: 0
+evidence_pass: 2026-12-09
+evidence_sources_fetched: 11
+evidence_sources_unreachable: 2
+evidence_tags_upgraded: 2
+evidence_claims_corrected: 1
 ```
 
 **What was reviewed.** `docs/curriculum/ha.md` (the map) and `docs/curriculum/notes/ha.md` (the
@@ -141,6 +146,7 @@ verify", calls 13–22, and call 6 for D3).
 | O8 | Curriculum index counts | — | — | `docs/curriculum/README.md` should read ha 210 (53/47/38/31/24/17), not 197 | Out of scope for this session (file owned elsewhere) | owner |
 | O9 | Author's open questions | — | Neither reviewer objected to the category | Sound-line fading (automatic from B2?); a joking-relationships (*abokin wasa*) concept; `typing-hooked-letters-ha` stays grammar *(judgement)* | Design decisions for the owner | owner |
 | M1 | Frequency primary licence under the standard (migration) | — | — | FineWeb-2's ODC-By 1.0 is commercial and has no ND term but is not in `STANDARD.md` §2.4's allowed set; FLEURS (CC BY 4.0, re-read 9 Dec 2026) is now the primary and FineWeb-2 a companion for ranks past ~300, pending the owner: add `odc-by-1.0` to the allowed set, accept it as a companion, or wait for the pool | The suite's licence rule; no source was dropped | owner |
+| E1 | MasakhaPOS code licence (evidence pass) | — | — | `frequency/ha.md` row corrected: README says the code is based on the HuggingFace implementation (Apache 2.0), the sidebar shows an MIT link; data is CC BY-NC | Reviewer text above says "code MIT"; the fetched README does not support MIT alone; no effect on the decision (data NonCommercial, rejected) | resolved |
 
 ---
 
@@ -323,3 +329,34 @@ C12), **0 rejected**, 0 open.
 - The gate counts above (findings_a/b, applied, owner_rows) are reviewers A and B's and were not
   changed: the suite does not count reviewer C's rows. `open` stays 0.
 - No earlier owner row asked for this check, so none is marked resolved.
+
+## Evidence pass (sources fetched)
+
+Date 2026-12-09. Reviewer text above is kept as written; the tables list what this pass read.
+
+| # | source | URL | result | claims checked | upgraded | corrected |
+|---|---|---|---|---|---|---|
+| 1 | Wikipedia, Hausa language (Phonology, writing, dialects, grammar, speakers) | https://en.wikipedia.org/wiki/Hausa_language | fetched 2026-12-09 (pages 0-200k chars; BBC/DW/RFI/VOA standard dialects, consonant and vowel tables, tones, gender, Zaria and Bauchi, speaker numbers, hooked consonants) | about 12; existing `[V, secondary]` tags hold; macron and Newman p. 397 not stated there | 2 | 1 downgrade (r spelling) |
+| 2 | CC BY-SA 4.0 legal code | https://creativecommons.org/licenses/by-sa/4.0/legalcode.en | fetched 2026-12-09 | 3 (2(a)(1), 3(b), no NC/ND) all hold | 0 | 0 |
+| 3 | CC BY 4.0 legal code | https://creativecommons.org/licenses/by/4.0/legalcode.en | fetched 2026-12-09 | 3 (2(a)(1), 3(a), no NC/ND) all hold | 0 | 0 |
+| 4 | ODC-By 1.0 | https://opendatacommons.org/licenses/by/1-0/ | fetched 2026-12-09 | 3 (3.1 quote, 4.2, 4.3) hold | 0 | 0 |
+| 5 | FLEURS dataset card (README raw) | https://huggingface.co/datasets/google/fleurs/raw/main/README.md | fetched 2026-12-09 (card page itself returned navigation only; the `data/ha_ng` tree page was truncated, file names not seen) | 4 (license cc-by-4.0, "CC-BY" sentence, 2009 n-way FLoRes sentences, ha_ng config) hold; file names not verified | 0 | 0 |
+| 6 | Hugging Face API, google/fleurs | https://huggingface.co/api/datasets/google/fleurs | fetched 2026-12-09 | 2 (commit 70bb2e84..., lastModified 2026-05-15) hold | 0 | 0 |
+| 7 | FLORES README | https://github.com/facebookresearch/flores | fetched 2026-12-09 | 1 (FLORES-200: CC-BY-SA 4.0) holds; dev/devtest content not stated there, so `[I]` stays | 0 | 0 |
+| 8 | MasakhaPOS README | https://github.com/masakhane-io/masakhane-pos | fetched 2026-12-09 | 2 (data CC BY-NC; code licence) | 0 | 1 |
+| 9 | kaikki.org Hausa | https://kaikki.org/dictionary/Hausa/index.html | fetched 2026-12-09 | 2: 2,010 words holds; 2,193 entries not found on the page; no licence line | 0 | 0 |
+| 10 | WALS Hausa | https://wals.info/languoid/lect/wals_code_hau | fetched 2026-12-09; feature table empty | 0 (family and codes only) | 0 | 0 |
+| 11 | PHOIBLE Hausa | https://phoible.org/languages/haus1257 | fetched 2026-12-09; lists 5 inventories (31-46 segments), no segment lists | 0 | 0 | 0 |
+| 12 | BBC News Hausa | https://www.bbc.com/hausa | unreachable: fetch tool blocked for this host | 0 (existing `[V-att: BBC Hausa]` tags untouched) | 0 | 0 |
+| 13 | Schuh and Yalwa, Hausa (JIPA / IPA Handbook) | no stable URL found (doi guess resolved to a different article) | unreachable: not located | 0 (read only via Wikipedia, kept `[V, secondary]`) | 0 | 0 |
+
+Sources 5-7: the file's licence tags were re-read and stand; `licence_checked` is unchanged.
+
+### Corrections and downgrades
+
+| # | file | concept or section | before | after | source |
+|---|---|---|---|---|---|
+| 1 | frequency/ha.md | Sources table, MasakhaPOS | code MIT [V: README] | code: README says "based on HuggingFace implementation (License: Apache 2.0)", sidebar MIT link | https://github.com/masakhane-io/masakhane-pos |
+| 2 | phonology/ha.md | Inventory, vibrant row | both r spelled ⟨r⟩ (under Wikipedia spelling tag) | marked [I]: Wikipedia text gives no spelling for r | https://en.wikipedia.org/wiki/Hausa_language |
+
+Upgrades: (1) `ha.md` "Hooked consonants" (implosive ɓ ɗ, ejective ƙ and ts, creaky 'y), now `[V Wikipedia]`; (2) `ha.md` "Hausa of BBC News Hausa" (standard dialects used by BBC, DW, RFI, VOA), now `[V Wikipedia]`. The rest of that sentence (Freedom Radio, Kannywood, published writing) stays `[I]`.

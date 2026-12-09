@@ -10,7 +10,7 @@ trap 'rm -rf "$work"' EXIT
 pack() { python3 -B "$tool/import_pack.py" "$@"; }
 
 mkdir -p "$work/edge"
-cp -R "$root/backend/supabase/functions/"{_shared,feed,lesson_starter} "$work/edge/"
+cp -R "$root/backend/supabase/functions/"{_shared,feed,lessons,lesson_starter} "$work/edge/"
 registry="$work/edge/_shared/active_target_packs.json"
 store="$work/target-packs.sqlite"
 

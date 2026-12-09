@@ -29,7 +29,7 @@
 [x] 25. ru — 20 independently checked pieces.
 [x] 26. el — 18 independently checked pieces.
 [x] 27. ja — 19 independently checked pieces.
-[ ] 28. ko — verify 15–30 eligible pieces.
+[x] 28. ko — 16 independently checked pieces.
 [x] 29. zh — 17 independently checked pieces.
 [ ] 30. hi — verify 15–30 eligible pieces.
 [x] 31. ar — 18 independently checked pieces.

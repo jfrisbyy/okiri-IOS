@@ -289,6 +289,140 @@
    "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ko/watering-a-steamer.md. B1 is a provisional reading estimate.",
    "status": "candidate",
    "text_checked": true
+  },
+  {
+   "id": "a-living-fruit",
+   "kind": "proverb",
+   "title": "죽은나무에산열ᄆᆡ",
+   "title_en": "A living fruit",
+   "author": "Traditional; collected by Eli Barr Landis",
+   "source": {
+    "url": "https://archive.org/download/thetrilingualpress_thekoreanrepository_v3_1896/page/n583.jpg",
+    "edition": "Eli Barr Landis, “Some Korean Proverbs,” The Korean Repository, vol. III (Seoul, the Trilingual Press, 1896), University of Michigan copy",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 396, numbered saying 43. Only the Hangul line is quoted. Preserve the edition’s original words without adding modern word breaks."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Korean Hangul spelling and spacing",
+    "spoken proverb",
+    "historical wording requires guidance",
+    "Unicode historical Jamo; render with a supporting font"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ko/a-living-fruit.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "a-pear-and-clean-teeth",
+   "kind": "proverb",
+   "title": "ᄇᆡ먹고니닥고",
+   "title_en": "A pear and clean teeth",
+   "author": "Traditional; collected by Eli Barr Landis",
+   "source": {
+    "url": "https://archive.org/download/thetrilingualpress_thekoreanrepository_v3_1896/page/n586.jpg",
+    "edition": "Eli Barr Landis, “Some Korean Proverbs,” The Korean Repository, vol. III (Seoul, the Trilingual Press, 1896), University of Michigan copy",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 399, numbered saying 69. Only the Hangul line is quoted. Preserve the edition’s original words without adding modern word breaks."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Korean Hangul spelling and spacing",
+    "spoken proverb",
+    "historical wording requires guidance",
+    "Unicode historical Jamo; render with a supporting font"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ko/a-pear-and-clean-teeth.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "height-and-growing-up",
+   "kind": "proverb",
+   "title": "키만크면어룬되게",
+   "title_en": "Height and growing up",
+   "author": "Traditional; collected by Eli Barr Landis",
+   "source": {
+    "url": "https://archive.org/download/thetrilingualpress_thekoreanrepository_v3_1896/page/n463.jpg",
+    "edition": "Eli Barr Landis, “Some Korean Proverbs,” The Korean Repository, vol. III (Seoul, the Trilingual Press, 1896), University of Michigan copy",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 316, numbered saying 33. Only the Hangul line is quoted. Preserve the edition’s original words without adding modern word breaks."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Korean Hangul spelling and spacing",
+    "spoken proverb",
+    "historical wording requires guidance"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ko/height-and-growing-up.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "size-of-a-pepper",
+   "kind": "proverb",
+   "title": "고초커서ᄆᆡ운가",
+   "title_en": "Size of a pepper",
+   "author": "Traditional; collected by Eli Barr Landis",
+   "source": {
+    "url": "https://archive.org/download/thetrilingualpress_thekoreanrepository_v3_1896/page/n463.jpg",
+    "edition": "Eli Barr Landis, “Some Korean Proverbs,” The Korean Repository, vol. III (Seoul, the Trilingual Press, 1896), University of Michigan copy",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 316, numbered saying 34. Only the Hangul line is quoted. Preserve the edition’s original words without adding modern word breaks."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Korean Hangul spelling and spacing",
+    "spoken proverb",
+    "historical wording requires guidance",
+    "Unicode historical Jamo; render with a supporting font"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ko/size-of-a-pepper.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "two-carrying-frames",
+   "kind": "proverb",
+   "title": "ᄒᆞᆫ몸에두지게질가",
+   "title_en": "Two carrying frames",
+   "author": "Traditional; collected by Eli Barr Landis",
+   "source": {
+    "url": "https://archive.org/download/thetrilingualpress_thekoreanrepository_v3_1896/page/n585.jpg",
+    "edition": "Eli Barr Landis, “Some Korean Proverbs,” The Korean Repository, vol. III (Seoul, the Trilingual Press, 1896), University of Michigan copy",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 398, numbered saying 59. Only the Hangul line is quoted. Preserve the edition’s original words without adding modern word breaks."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Korean Hangul spelling and spacing",
+    "spoken proverb",
+    "historical wording requires guidance",
+    "Unicode historical Jamo; render with a supporting font"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ko/two-carrying-frames.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
   }
  ]
 }

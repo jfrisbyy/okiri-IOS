@@ -12,7 +12,38 @@
 | **B** | `main` + F2's phase B fixes (`claude/p24-engine` at `ea30013`) | the real engine, Linux harness |
 | **C** | B + the launch upgrades proposed here | a Python port of the engine (the "lab"), beside the lab's own A and B |
 
-<!--SUMMARY-->
+## Summary
+
+**The answer in one paragraph.** Okiri already has a real engine: the server nominates about 150 candidates, the phone scores each one with a value model that mixes engagement and learning, a composer keeps the feed varied, and everything re-ranks after every swipe. F2's fixes (state B) repair its accuracy: on the real engine A meets 34 of 46 goldens and B meets 45 of 50. What neither A nor B can do is be smart **before there are users**: every item starts with the same prior, the level never moves once set, no prediction is checked against what happened, and no decision is recorded for later training. State C fixes those four things. It is narrower than the brief's list because each idea had to earn its place in measurement, and several did not.
+
+**Headline numbers.**
+
+| Measure | A | B | C | Measured on |
+|---|---|---|---|---|
+| Audit goldens met | 34 of 46 | 45 of 50 | B's, plus the three level goldens (lab) | real engine |
+| Backend goldens met | 33 of 33 | 33 of 33 | 33 of 33 | real modules |
+| Lab feed goldens met (22 with a bar) | 12 | 11 | **14** | lab, launch world |
+| Cold start: first 20 cards (0 random, 1 best possible) | 0.32 | 0.31 | **0.41** | lab, launch world |
+| Fit of a week of feed (same scale) | 0.31 | 0.30 | **0.37** | lab |
+| Exploration cards truly liked, × chance | 1.28 | 0.95 | **1.60** | lab |
+| Error of `P(complete)` (Brier, lower is better) | 0.280 | 0.276 | **0.233** | lab |
+| Days to the right level after a two-band misplacement | rarely (1 of 8 by day 14) | not within 30 | **about 5** | A, B real engine; C level lab |
+| Log loss of "will this answer be right" | 0.578 | 0.571 | **0.520** | knowledge-tracing lab |
+| Words learned per 15 minutes of feed | 3.7 | 3.7 | 3.4 | lab (no learning cards) |
+| Too-hard content for the worst-served viewer, 5,000-item catalogue | 3% | 3% | 2% | lab |
+| The same, **300-item catalogue** | 49% | 47% | 44% | lab |
+
+**Five findings that should shape the launch.**
+
+1. **Knowing the content beats knowing the viewer, at launch.** A perfect taste model (which cannot exist) adds less than a noisy quality estimate per item does (§4.8). Content-derived priors are the largest single gain (§4.4) and need no change on the phone.
+2. **Supply is the binding constraint.** At the live catalogue's size, close to half of a beginner's week is content they cannot follow, in every state (§4.5). Processing the 3,808 waiting videos is worth more than any upgrade here.
+3. **The level needs a check, and that is the owner's call.** On B the level never moves after placement; half of the "steady" learners in the harness sat one band off for a month. A belief over levels fed by a few cold questions a day fixes it in about five days without flapping (§4.6, decision D1).
+4. **Log decisions from day one.** Every learned method in the appendix depends on records that cannot be back-filled (§6).
+5. **Several fashionable ideas did not survive measurement.** A taste vector on the phone, a session-intent boost, an adaptive first session, value per minute, and difficulty learned from behaviour were built, tested and left out (§2.4). Two of this study's own first proposals were wrong and are recorded as such (§4.7, §4.6).
+
+**What C costs.** The launch set is seven items, 41–53 agent hours, none of which collides with F2 or F7 beyond a handful of hook lines (§5). Four owner decisions are needed (§5, D1–D4).
+
+**What is and is not proven.** A and B are measured on the real engine. C is measured in a Python port of the engine, beside that port's own A and B, because this study may not change product code. One upgrade, the content prior, runs through the real engine as data (§4.3). §4.1 shows how close the port is and §4.9 lists what none of this shows.
 
 ---
 
@@ -268,6 +299,61 @@ The lab is in the right range on most measures and wrong in level on a few. It i
 ### 4.2 The real engine on the audit's goldens: A and B
 
 <!--T1-->
+| Area | Golden | Bar | A | B | What |
+|---|---|---|---|---|---|
+| placement | P-false-beginner | <= 0.05 | 0.0000 | 0.0167 | false beginner (knows vocabulary, not grammar) read as a true beginner |
+| placement | P-beginner-exact | >= 0.95 | **0.8833** | 0.9833 | true beginner who takes the test reads A1 |
+| placement | P-beginner-display-gap | <= 0 | 0.0000 | 0.0000 | displayed (certified) level two+ bands from the ranking level after placement |
+| placement | P-A1-exact | >= 0.7 | **0.4667** | 0.9333 | A1 learner placed at A1 |
+| placement | P-A1-within1 | >= 0.97 | 0.9833 | 1.0000 | A1 learner placed within one band |
+| placement | P-A1-far | <= 0.01 | **0.0167** | 0.0000 | A1 learner placed two or more bands off |
+| placement | P-A1-display-gap | <= 0 | 0.0000 | 0.0000 | displayed (certified) level two+ bands from the ranking level after placement |
+| placement | P-A2-exact | >= 0.7 | 0.7333 | 0.7167 | A2 learner placed at A2 |
+| placement | P-A2-within1 | >= 0.97 | 1.0000 | 1.0000 | A2 learner placed within one band |
+| placement | P-A2-far | <= 0.01 | 0.0000 | 0.0000 | A2 learner placed two or more bands off |
+| placement | P-A2-display-gap | <= 0 | 0.0000 | 0.0000 | displayed (certified) level two+ bands from the ranking level after placement |
+| placement | P-B1-exact | >= 0.7 | **0.6333** | 0.9667 | B1 learner placed at B1 |
+| placement | P-B1-within1 | >= 0.97 | 1.0000 | 1.0000 | B1 learner placed within one band |
+| placement | P-B1-far | <= 0.01 | 0.0000 | 0.0000 | B1 learner placed two or more bands off |
+| placement | P-B1-display-gap | <= 0 | 0.0000 | 0.0000 | displayed (certified) level two+ bands from the ranking level after placement |
+| placement | P-B2-atLeastB1 | >= 0.95 | 0.9833 | 0.9833 | B2 learner (above the authored map) reads B1 or higher |
+| placement | P-B2-display-gap | <= 0 | 0.0000 | 0.0000 | displayed (certified) level two+ bands from the ranking level after placement |
+| level | L-over-down-by14 | >= 0.8 | **0.1250** | **0.1250** | true A1 placed B1 reads ≤ A2 by day 14 |
+| level | L-steady-changes | <= 2 | 1.0000 | 0.0000 | most band changes in 30 days for a correctly placed A2 learner |
+| level | L-steady-end | >= 1 | 1.0000 | 1.0000 | ends within one band of A2 |
+| level | L-under-A2-by7 | >= 0.8 | 1.0000 | **0.0000** | true B1 who declared beginner reads ≥ A2 by day 7 |
+| level | L-under-B1-by21 | >= 0.8 | **0.0000** | **0.0000** | true B1 who declared beginner reads B1 by day 21 |
+| level | L-rule-over-down-60 | >= 0.8 | not in A | 1.0000 | true A1 read as B1 reads ≤ A2 within 60 cold answers at the level read |
+| level | L-rule-under-up-160 | >= 0.8 | not in A | 0.9750 | true B1 read as A1 reads B1 within 160 cold answers, one in four a band above |
+| level | L-rule-steady-600 | >= 0.9 | not in A | 1.0000 | true A2 still reads A2 after 600 cold answers, one in four a band above |
+| level | L-rule-no-inflation | >= 1 | not in A | 1.0000 | true A2 on A2 items only never reads above A2 in 600 answers |
+| mastery | M-false-cert-0.0 | <= 0.02 | 0.0000 | 0.0000 | concept proven within 21 days at true ability 0.0 |
+| mastery | M-false-cert-0.3 | <= 0.02 | 0.0000 | 0.0000 | concept proven within 21 days at true ability 0.3 |
+| mastery | M-false-cert-0.5 | <= 0.02 | **0.0500** | 0.0167 | concept proven within 21 days at true ability 0.5 |
+| mastery | M-false-cert-0.65 | <= 0.2 | 0.1200 | 0.0767 | concept proven within 21 days at true ability 0.65 |
+| mastery | M-proven-0.8 | report | 0.6200 | 0.5467 | concept proven within 21 days at true ability 0.8 |
+| mastery | M-time-to-proof-0.95 | >= 0.9 | 0.9600 | 0.9367 | concept proven within 7 days at true ability 0.95 |
+| mastery | M-loop-precision | >= 0.9 | 1.0000 | 1.0000 | share of engine-mastered (non-provisional) concepts truly held at day 30 (A2 learner, 2 lessons/day) |
+| mastery | M-loop-recall | >= 0.5 | 0.9471 | 0.9519 | share of practised concepts truly held (truth ≥ 0.85) that the engine credits |
+| mastery | M-forgotten-demotes | >= 0.9 | 1.0000 | 1.0000 | a mastered concept answered at truth 0.3 leaves .mastered within 10 days |
+| review | R-same-session | <= 1.25 | **1.6857** | 1.0001 | stability growth from a second correct answer 60 s after the first |
+| review | R-monotone | <= 0 | **0.0008** | 0.0000 | share of reviews where a success shrinks stability or a miss is not sooner |
+| review | R-recall-overall | in [0.83, 0.97] | 0.9363 | 0.9363 | observed recall at the reviews the scheduler sets (target 0.9) |
+| review | R-recall-early | in [0.83, 0.97] | 0.9237 | 0.9237 | observed recall at reviews 2-3 |
+| review | R-recall-late | in [0.83, 0.97] | 0.9366 | 0.9366 | observed recall at reviews 5+ (runaway intervals show here) |
+| review | R-ece | <= 0.08 | 0.0363 | 0.0363 | calibration error of the engine's predicted recall |
+| feed | F-taste-lift | >= 2 | 2.0356 | 2.7223 | mean lift of true top-3 nodes, days 3+, over catalogue share |
+| feed | F-taste-rising | >= 1 | **0.6667** | **0.8333** | share of viewers whose top-3 share rose from day 0 to days 3+ |
+| feed | F-dislike-ratio | <= 0.34 | 0.2444 | 0.1978 | disliked-domain share days 2+ over its catalogue share |
+| feed | F-dislike-abs | <= 0.03 | **0.0341** | 0.0233 | worst disliked-domain share of content days 2+ |
+| feed | F-not-interested-node | <= 0.05 | 0.0071 | 0.0250 | worst share of later content from a node the viewer marked not interested |
+| feed | F-not-interested-creator | <= 0 | 0.0000 | 0.0000 | same-creator cards later in the session after not interested |
+| feed | F-repeats | <= 0 | 0.0000 | 0.0000 | content items shown twice in the week (not liked or saved) |
+| feed | F-incomprehensible | <= 0.05 | 0.0000 | 0.0073 | worst share of content truly incomprehensible to the viewer |
+| feed | F-hidden-interest | >= 0.5 | **0.1667** | **0.3333** | share of viewers whose hidden interest is shown above its catalogue share, days 3+ |
+
+A: 34 of 46 met. B: 45 of 50 met.
+<!--/T1-->
 
 **Reading.**
 - **B fixes what it set out to fix.** Placement (A1 placed exactly: 0.47 → 0.93; B1: 0.63 → 0.97; a guessing beginner read as A1: 0.88 → 0.98), false mastery at true ability 0.5 (5.0% → 1.7%), same-sitting repeats (stability ×1.69 → ×1.00).
@@ -287,47 +373,212 @@ The FE-1 simulation's server double sorts trending, fresh and interest by each i
 - **+ content prior**: the server orders by a noisy proxy (correlation 0.45 with true quality) and sends it as the item's prior with 12 pseudo-impressions. This is upgrade C2, running through the real engine.
 
 <!--T2-->
+| Golden | Bar | A, population | B, population | A, launch | B, launch | A + content prior | B + content prior | What |
+|---|---|---|---|---|---|---|---|---|
+| F3-taste-lift | report (>= 2) | 1.9698 | 2.1195 | – | – | – | – | three seeds: mean lift of true top-3 nodes, days 3+, over catalogue share |
+| F3-taste-rising | report (>= 1) | 0.6667 | 0.6111 | – | – | – | – | three seeds: share of viewer-runs whose top-3 share rose from day 0 to days 3+ |
+| F3-dislike-ratio | report (<= 0.34) | 0.2789 | 0.2387 | – | – | – | – | three seeds: disliked-domain share days 2+ over its catalogue share |
+| F3-hidden-interest | report (>= 0.5) | 0.1111 | 0.2222 | – | – | – | – | three seeds: share of viewer-runs whose hidden interest is shown above its catalogue share |
+| F3-incomprehensible | report (<= 0.05) | 0.0152 | 0.0076 | – | – | – | – | three seeds: worst share of content truly incomprehensible |
+| V-cold-20 | >= 0.25 | 0.4445 | 0.4584 | – | – | – | – | first 20 cards: expected completion, share of the way from random to the oracle |
+| V-cold-skip | <= 0.35 | 0.1611 | 0.1944 | – | – | – | – | first 20 cards: fast skips |
+| V-react-8 | >= 2 | 2.9268 | 2.5772 | – | – | – | – | after a like or save: that domain in the next 8 cards, over its catalogue share |
+| V-explore-hit | >= 0.5 | 0.7531 | 0.7771 | – | – | – | – | exploration cards (days 1+) completed or truly liked |
+| V-explore-lift | >= 1.5 | **1.1970** | **1.3990** | – | – | – | – | exploration cards truly liked, over a random eligible card |
+| V-div-domains | >= 4 | 5.4991 | 5.6539 | – | – | – | – | distinct domains per 12 consecutive content cards, days 1+ |
+| V-div-creator | <= 0.1 | 0.0462 | 0.0993 | – | – | – | – | largest share of one creator in a viewer's week |
+| V-div-spacing | <= 0 | 0.0000 | 0.0000 | – | – | – | – | same creator inside 4 content cards |
+| V-gain-15 | report | 5.6585 | 5.8565 | – | – | – | – | true words learned per 15 minutes of feed time |
+| V-i+1-minutes | >= 0.75 | 0.8359 | 0.8398 | – | – | – | – | share of watch time on cards truly in the comfort or stretch window |
+| V-completion | report | 0.6994 | 0.7172 | – | – | – | – | content cards watched to the end, days 1+ |
+| V-explore-cards | report | 19.2222 | 18.8889 | – | – | – | – | exploration cards per viewer-week (days 1+) |
+<!--/T2-->
 
 <!--T2READ-->
+**Reading.** The "launch" and "+ content prior" columns come from a run that was still in progress when this section was first written; see the status line at the end of §4.3.
+<!--/T2READ-->
 
 ### 4.4 The lab: A, B and C in the launch world
 
 The launch world: no population statistics; a quarter of items carry a sibling's topic tag; a third of what a viewer likes cuts across topics; a session mood; one Short in ten left looping. 5,000 items, six viewers, eight seeds, six simulated days of 24 content cards.
 
 <!--T3-->
+| Golden | Bar | A | B | C | What |
+|---|---|---|---|---|---|
+| F-taste-lift | >= 2 | **1.795** | **1.944** | 2.181 | mean lift of true top-3 nodes, days 3+, over catalogue share |
+| F-taste-rising | >= 1 | **0.500** | **0.521** | **0.708** | share of viewers whose top-3 share rose from day 0 to days 3+ |
+| F-dislike-ratio | <= 0.34 | **0.473** | **0.555** | **0.476** | disliked-domain share days 2+ over its catalogue share |
+| F-dislike-abs | <= 0.03 | **0.135** | **0.135** | **0.188** | worst disliked-domain share of content days 2+ |
+| F-not-interested-node | <= 0.05 | 0.029 | **0.056** | **0.062** | worst share of later content from a node marked not interested |
+| F-not-interested-creator | <= 0 | 0.000 | 0.000 | 0.000 | same-creator cards later in the session after not interested |
+| F-repeats | <= 0 | 0.000 | 0.000 | 0.000 | content items shown twice in the week (not liked or saved) |
+| F-incomprehensible | <= 0.05 | 0.028 | 0.028 | 0.021 | worst share of content truly incomprehensible to the viewer |
+| F-hidden-interest | >= 0.5 | **0.396** | **0.438** | **0.438** | share of viewers whose hidden interest is shown above its catalogue share, days 3+ |
+| V-cold-20 | >= 0.25 | 0.318 | 0.306 | 0.406 | first 20 cards: expected completion, share of the way from random to the oracle |
+| V-cold-skip | <= 0.35 | 0.223 | 0.214 | 0.185 | first 20 cards: fast skips |
+| V-react-8 | >= 2 | 2.558 | 2.508 | 2.376 | after a like or save: that domain in the next 8 cards, over its catalogue share |
+| V-adapt-swipes | <= 8 | **17.698** | **18.281** | **18.792** | cards from the first completed mood card until the mood holds 2 of the last 6 (median per viewer, mean) |
+| V-adapt-lift | >= 2 | **1.396** | **1.310** | **1.178** | mood-domain share in cards 9+ of the session over its catalogue share |
+| V-explore-hit | >= 0.5 | 0.651 | 0.608 | 0.714 | exploration cards (days 1+) completed or truly liked |
+| V-explore-lift | >= 1.5 | **1.278** | **0.945** | 1.604 | exploration cards truly liked, over a random eligible card |
+| V-div-domains | >= 4 | 6.272 | 6.517 | 6.283 | distinct domains per 12 consecutive content cards, days 1+ |
+| V-div-creator | <= 0.1 | 0.069 | 0.069 | 0.062 | largest share of one creator in a viewer's week |
+| V-div-spacing | <= 0 | 0.000 | 0.000 | 0.000 | same creator inside 4 cards |
+| V-gain-15 | report | 3.743 | 3.685 | 3.386 | true words learned per 15 minutes of feed time |
+| V-i+1-minutes | >= 0.75 | 0.801 | 0.798 | 0.794 | share of watch time on cards truly in the comfort or stretch window |
+| V-completion | report | 0.627 | 0.628 | 0.657 | cards watched to the end, days 1+ |
+| V-match | >= 0.35 | **0.309** | **0.302** | 0.370 | days 1+: expected completion of the cards shown, share of the way from random to the oracle |
+| V-taste-mean | report | 0.064 | 0.056 | 0.062 | days 1+: the viewer's true taste for the cards shown (-1 to 1) |
+| V-calibration | <= 0.22 | **0.280** | **0.276** | **0.233** | Brier score of P(complete), first 100 cards |
+
+A: 12 of 22 met, B: 11 of 22 met, C: 14 of 22 met
+<!--/T3-->
 
 **Reading.**
-- **Cold start**: the first 20 cards go from 31% to 42% of the way from a random card to the best possible 20. All of that gain is the content prior (ablation below).
-- **Fit of the whole week** (`V-match`): 0.30 → 0.38, and the viewer's true taste for what is shown rises from 0.056 to 0.089. Completion rises from 63% to 66%.
-- **Exploration** finds liked content at 1.32 times the chance rate, from 0.95 (B's least-seen rule is no better than chance in this world; A's 1.28 comes from picking the best card by value, which is not exploring).
-- **Calibration**: the Brier score of `P(complete)` falls from 0.276 to 0.236. It still misses the 0.22 bar.
-- **Not improved by C**: adaptation to a session mood (`V-adapt-*` fail in every state), words learned per 15 minutes (flat), the "not interested" leak (0.06 on B and C against a 0.05 bar), the two audit feed goldens that already failed.
+- **Goldens met** (of the 22 with a bar): A 12, B 11, C 14.
+- **Cold start**: the first 20 cards go from 31% to 41% of the way from a random card to the best possible 20. All of that gain is the content prior (ablation below).
+- **Fit of the whole week** (`V-match`): 0.30 → 0.37. Completion rises from 63% to 66%. The viewer's true taste for what is shown does not move (0.056 → 0.062): the week fits better because the items are better, not because taste is read better.
+- **Exploration** finds liked content at 1.60 times the chance rate and clears its bar, from 0.95 (B's least-seen rule is no better than chance in this world; A's 1.28 comes from picking the best card by value, which is not exploring).
+- **Calibration**: the Brier score of `P(complete)` falls from 0.276 to 0.233. It still misses the 0.22 bar.
+- **A cost to watch**: words learned per 15 minutes fall from 3.7 to 3.4. The lab's viewer learns a word by tapping it, at most three taps a card, so a viewer who finishes more cards spends more minutes per tap. It is on the edge of the noise, and the lab has no learning cards; the real-engine run in §4.3 is the check.
+- **Not improved by C**: adaptation to a session mood (`V-adapt-*` fail in every state), the "not interested" leak (0.06 on B and C against a 0.05 bar), dislike suppression, the hidden interest.
 - **Variety holds**: about six domains in any 12 cards, no creator above 7% of a week, no spacing breaks.
 
 **Ablation.** Each kept upgrade alone on B, and removed from C; then the six that were tested and left out.
 
 <!--T5-->
+| State | F-taste-lift | F-hidden-interest | V-cold-20 | V-explore-lift | V-match | V-taste-mean | V-completion | V-gain-15 | V-calibration | V-react-8 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| A | 1.861 | 0.389 | 0.311 | 1.185 | 0.315 | 0.062 | 0.631 | 3.749 | 0.277 | 2.561 |
+| B | 1.828 | 0.417 | 0.300 | 0.969 | 0.302 | 0.046 | 0.623 | 3.767 | 0.279 | 2.408 |
+| C | 2.247 | 0.472 | 0.410 | 1.506 | 0.365 | 0.053 | 0.651 | 3.486 | 0.236 | 2.369 |
+| B+content_priors | 1.739 | 0.278 | 0.422 | 1.069 | 0.359 | 0.041 | 0.645 | 3.524 | 0.263 | 2.484 |
+| C-content_priors | 1.966 | 0.389 | 0.300 | 1.460 | 0.306 | 0.064 | 0.631 | 3.446 | 0.236 | 2.727 |
+| B+calibrate | 1.618 | 0.444 | 0.287 | 0.931 | 0.299 | 0.051 | 0.618 | 3.580 | 0.244 | 2.595 |
+| C-calibrate | 1.961 | 0.500 | 0.418 | 1.414 | 0.354 | 0.050 | 0.651 | 3.648 | 0.265 | 2.399 |
+| B+smart_explore | 1.955 | 0.333 | 0.302 | 1.645 | 0.304 | 0.055 | 0.637 | 3.466 | 0.276 | 2.572 |
+| C-smart_explore | 1.915 | 0.361 | 0.412 | 0.963 | 0.362 | 0.056 | 0.651 | 3.536 | 0.233 | 2.321 |
+| B+embed_retrieval | 1.834 | 0.528 | 0.295 | 1.042 | 0.316 | 0.066 | 0.618 | 3.690 | 0.279 | 2.328 |
+| C-embed_retrieval | 1.959 | 0.417 | 0.404 | 1.343 | 0.366 | 0.052 | 0.637 | 3.538 | 0.237 | 2.498 |
+| B+sampled_choice | 1.913 | 0.444 | 0.289 | 1.088 | 0.294 | 0.039 | 0.617 | 3.476 | 0.286 | 2.359 |
+| C-sampled_choice | 1.741 | 0.333 | 0.409 | 1.624 | 0.372 | 0.058 | 0.659 | 3.638 | 0.235 | 2.532 |
+| B+fast_cold | 2.032 | 0.389 | 0.276 | 0.949 | 0.300 | 0.047 | 0.626 | 3.537 | 0.288 | 2.349 |
+| B+embed_taste | 1.993 | 0.528 | 0.290 | 0.918 | 0.300 | 0.047 | 0.625 | 3.536 | 0.286 | 2.395 |
+| B+session_intent | 1.652 | 0.389 | 0.286 | 1.076 | 0.300 | 0.052 | 0.614 | 3.707 | 0.285 | 3.115 |
+| B+adaptive_script | 1.923 | 0.472 | 0.288 | 0.957 | 0.291 | 0.033 | 0.616 | 3.593 | 0.281 | 2.651 |
+| B+time_aware | 1.875 | 0.472 | 0.281 | 0.908 | 0.289 | 0.047 | 0.619 | 3.533 | 0.274 | 2.459 |
+| B+learn_rate | 1.872 | 0.500 | 0.272 | 0.791 | 0.291 | 0.038 | 0.621 | 4.021 | 0.281 | 2.545 |
+<!--/T5-->
 
-<!--T5READ-->
+**Reading the ablation.**
+- **Content prior**: alone on B it lifts the first 20 cards from 0.30 to 0.42 and fit from 0.30 to 0.36; removed from C, both fall back to B's values. The largest single effect in the study.
+- **Calibration**: alone, the prediction error falls from 0.279 to 0.244; removed from C it rises from 0.236 to 0.265. It changes nothing else, which is the intended behaviour.
+- **Exploration by posterior**: alone, exploration lift 0.97 → 1.65; removed from C, 1.51 → 0.96.
+- **`similar` source**: alone it raises the true taste of what is shown (0.046 → 0.066) and the hidden interest (0.42 → 0.53); removed from C, fit and taste do not change. **At this tag quality its contribution is inside the noise.** It is in C for the case §4.5 shows, where tags are poor, and it sits tenth in the backlog.
+- **Sampled choice** (the price of a loggable probability): about 0.01 of fit (0.302 → 0.294 on B; 0.372 → 0.365 on C).
+- **Left out**: the six rows at the bottom. None moves fit or the first 20 cards. `session_intent` raises the reaction to a like (×2.4 → ×3.1) at the cost of the week's taste lift; `learn_rate` raises words per 15 minutes by 7%, inside the noise, with less fit.
 
 ### 4.5 The lab under other conditions
 
 <!--T6-->
+| Condition | State | F-incomprehensible | V-cold-20 | V-match | V-taste-mean | V-completion | V-explore-lift | V-i+1-minutes | V-div-spacing | F-taste-lift |
+|---|---|---|---|---|---|---|---|---|---|---|
+| launch world, 5,000 items | A | 0.028 | 0.318 | **0.309** | 0.064 | 0.627 | **1.278** | 0.801 | 0.000 | **1.795** |
+| launch world, 5,000 items | B | 0.028 | 0.306 | **0.302** | 0.056 | 0.628 | **0.945** | 0.798 | 0.000 | **1.944** |
+| launch world, 5,000 items | C | 0.021 | 0.406 | 0.370 | 0.062 | 0.657 | 1.604 | 0.794 | 0.000 | 2.181 |
+| 300 items | A | **0.489** | 0.361 | **-0.102** | -0.045 | 0.421 | **1.077** | 0.839 | **18.000** | **0.535** |
+| 300 items | B | **0.467** | 0.352 | **-0.105** | -0.052 | 0.417 | **1.153** | 0.842 | **16.000** | **0.529** |
+| 300 items | C | **0.444** | 0.361 | **-0.110** | -0.050 | 0.424 | **1.155** | 0.844 | **14.000** | **0.669** |
+| 600 items | A | **0.338** | 0.337 | **0.098** | -0.043 | 0.496 | **1.095** | 0.846 | **2.000** | **1.057** |
+| 600 items | B | **0.338** | 0.326 | **0.107** | -0.030 | 0.501 | **1.016** | 0.853 | **1.000** | **1.191** |
+| 600 items | C | **0.325** | 0.341 | **0.109** | -0.023 | 0.501 | **1.461** | 0.847 | 0.000 | **1.169** |
+| 1,000 items | A | **0.222** | 0.316 | **0.235** | -0.008 | 0.562 | **1.167** | 0.851 | 0.000 | **1.348** |
+| 1,000 items | B | **0.215** | 0.298 | **0.226** | -0.017 | 0.555 | **1.101** | 0.845 | 0.000 | **1.158** |
+| 1,000 items | C | **0.215** | 0.359 | **0.236** | -0.007 | 0.571 | 1.586 | 0.843 | 0.000 | **1.288** |
+| 2,000 items | A | **0.056** | 0.300 | **0.293** | 0.017 | 0.615 | **1.276** | 0.830 | 0.000 | **1.333** |
+| 2,000 items | B | 0.042 | 0.291 | **0.273** | 0.000 | 0.597 | **1.025** | 0.831 | 0.000 | **1.473** |
+| 2,000 items | C | 0.049 | 0.356 | **0.322** | 0.023 | 0.622 | **1.434** | 0.816 | 0.000 | **1.428** |
+| store mode (no lexical profile on video, 25% of level tags one band off) | A | **0.167** | **0.206** | **0.224** | 0.087 | 0.589 | **1.331** | 0.921 | 0.000 | 2.179 |
+| store mode (no lexical profile on video, 25% of level tags one band off) | B | **0.174** | **0.200** | **0.208** | 0.070 | 0.569 | **0.942** | 0.924 | 0.000 | 2.188 |
+| store mode (no lexical profile on video, 25% of level tags one band off) | C | **0.160** | 0.256 | **0.295** | 0.125 | 0.613 | 1.956 | 0.914 | 0.000 | 2.847 |
+| store mode (no lexical profile on video, 25% of level tags one band off) | C + behaviour offset | **0.160** | 0.255 | **0.288** | 0.116 | 0.614 | 1.753 | 0.918 | 0.000 | 2.483 |
+| 5% of topic tags wrong | A | 0.021 | 0.312 | **0.316** | 0.056 | 0.627 | **1.296** | 0.789 | 0.000 | **1.849** |
+| 5% of topic tags wrong | B | 0.028 | 0.285 | **0.304** | 0.046 | 0.620 | **1.148** | 0.792 | 0.000 | **1.928** |
+| 5% of topic tags wrong | C | 0.028 | 0.397 | 0.369 | 0.067 | 0.654 | **1.461** | 0.788 | 0.000 | 2.218 |
+| 50% of topic tags wrong | A | 0.035 | 0.273 | **0.319** | 0.053 | 0.620 | **1.312** | 0.788 | 0.000 | **1.806** |
+| 50% of topic tags wrong | B | 0.021 | 0.266 | **0.312** | 0.039 | 0.624 | **0.967** | 0.781 | 0.000 | **1.612** |
+| 50% of topic tags wrong | C | 0.014 | 0.375 | 0.358 | 0.038 | 0.646 | **1.296** | 0.793 | 0.000 | **1.469** |
+| quality proxy correlation 0.2 | A | 0.028 | 0.311 | **0.315** | 0.062 | 0.631 | **1.185** | 0.804 | 0.000 | **1.861** |
+| quality proxy correlation 0.2 | B | 0.028 | 0.300 | **0.302** | 0.046 | 0.623 | **0.969** | 0.801 | 0.000 | **1.828** |
+| quality proxy correlation 0.2 | C | 0.028 | 0.336 | **0.338** | 0.065 | 0.642 | **1.375** | 0.794 | 0.000 | **1.923** |
+| quality proxy correlation 0.7 | A | 0.028 | 0.311 | **0.315** | 0.062 | 0.631 | **1.185** | 0.804 | 0.000 | **1.861** |
+| quality proxy correlation 0.7 | B | 0.028 | 0.300 | **0.302** | 0.046 | 0.623 | **0.969** | 0.801 | 0.000 | **1.828** |
+| quality proxy correlation 0.7 | C | 0.042 | 0.445 | 0.398 | 0.055 | 0.676 | **1.351** | 0.796 | 0.000 | 2.109 |
+<!--/T6-->
 
 **Reading.**
-- **Catalogue size decides more than the engine does.** At 300 items (close to the live French catalogue on 9 December) the worst-served viewer finds 42–47% of their week truly incomprehensible in every state, creator spacing breaks, and the feed fits the viewer worse than a random card from a large catalogue would. At 1,000 items it is still 22%. The engine's safeguards hold from about 2,000 items. **No upgrade in this study substitutes for supply.**
-- **Store mode** (no lexical profile on third-party video, a quarter of level tags one band off): 17–18% incomprehensible in every state. The behaviour-learned offset does not lower it. C's other upgrades still raise fit (0.21 → 0.28).
-- **Tag quality**: <!--TAGREAD-->
-- **How good the prior has to be**: <!--PROXYREAD-->
-- **In FE-1's own world with population statistics** (T4 below), where the server already knows quality, C's cold-start gain disappears, as it should; the gains that remain are calibration (0.241 → 0.211, inside the bar), exploration (0.83 → 1.36) and taste lift (1.56 → 2.02).
+- **Catalogue size decides more than the engine does.** At 300 items (close to the live French catalogue on 9 December: 188 videos, 113 news items, 12 Discover pieces) the worst-served viewer, usually the beginner, finds 44–49% of their week truly incomprehensible in every state, creator spacing breaks 14 to 18 times, and the week fits the viewer worse than random picks from the eligible catalogue would (fit −0.10). At 600 items it is 33%, at 1,000 items 22%. The engine's safeguards hold from about 2,000 items. **No upgrade in this study substitutes for supply.**
+- **Store mode** (no lexical profile on third-party video, a quarter of level tags one band off): 16–17% incomprehensible in every state. The behaviour-learned offset does not lower it. C's other upgrades still raise fit (0.21 → 0.30) and the first 20 cards (0.20 → 0.26).
+- **Tag quality**: going from a quarter of tags wrong to 5% wrong changes almost nothing (C's taste lift 2.18 → 2.22; fit unchanged). At half wrong, taste lift falls by about a third (C 1.47, B 1.61) while fit holds. So a better tagger pays only if today's tags are worse than a quarter wrong, and nobody has measured them. **Measure 100 items before building the tagger** (backlog 8).
+- **Where the `similar` source earns its place**: in a harsher world (60% of tags wrong, most of taste cutting across topics; `scorecards/harsh-tags.txt`) it raises B's taste lift from 1.41 to 1.80, the true taste of what is shown from 0.031 to 0.065 and fit from 0.27 to 0.30. The taste vector on the phone reaches 1.64, 0.045 and 0.27 there.
+- **How good the prior has to be**: at a correlation of 0.2 with true quality the first 20 cards reach 0.34 (B: 0.30) and fit 0.34; at 0.45, 0.41 and 0.37; at 0.7, 0.45 and 0.40. A weak proxy still helps; the gain grows with its quality.
+- **In FE-1's own world with population statistics** (T4 below), where the server already knows quality, C's cold-start gain disappears, as it should (0.54 → 0.55). What remains: calibration (0.241 → 0.212, inside the bar), exploration (0.83 → 1.45) and fit (0.46 → 0.49).
 
 <!--T4-->
+**T4. The lab in FE-1's world with population statistics (8 seeds).**
+
+| Golden | Bar | A | B | C | What |
+|---|---|---|---|---|---|
+| F-taste-lift | >= 2 | **1.687** | **1.555** | **1.824** | mean lift of true top-3 nodes, days 3+, over catalogue share |
+| F-taste-rising | >= 1 | **0.562** | **0.562** | **0.458** | share of viewers whose top-3 share rose from day 0 to days 3+ |
+| F-dislike-ratio | <= 0.34 | **0.489** | **0.458** | **0.344** | disliked-domain share days 2+ over its catalogue share |
+| F-dislike-abs | <= 0.03 | **0.135** | **0.198** | **0.125** | worst disliked-domain share of content days 2+ |
+| F-not-interested-node | <= 0.05 | 0.014 | **0.062** | **0.053** | worst share of later content from a node marked not interested |
+| F-not-interested-creator | <= 0 | 0.000 | 0.000 | 0.000 | same-creator cards later in the session after not interested |
+| F-repeats | <= 0 | 0.000 | 0.000 | 0.000 | content items shown twice in the week (not liked or saved) |
+| F-incomprehensible | <= 0.05 | 0.028 | 0.021 | 0.028 | worst share of content truly incomprehensible to the viewer |
+| F-hidden-interest | >= 0.5 | **0.438** | **0.438** | **0.417** | share of viewers whose hidden interest is shown above its catalogue share, days 3+ |
+| V-cold-20 | >= 0.25 | 0.538 | 0.536 | 0.551 | first 20 cards: expected completion, share of the way from random to the oracle |
+| V-cold-skip | <= 0.35 | 0.150 | 0.157 | 0.140 | first 20 cards: fast skips |
+| V-react-8 | >= 2 | 2.613 | 2.329 | 2.409 | after a like or save: that domain in the next 8 cards, over its catalogue share |
+| V-adapt-swipes | <= 8 | **n/a** | **n/a** | **n/a** | cards from the first completed mood card until the mood holds 2 of the last 6 (median per viewer, mean) |
+| V-adapt-lift | >= 2 | **n/a** | **n/a** | **n/a** | mood-domain share in cards 9+ of the session over its catalogue share |
+| V-explore-hit | >= 0.5 | 0.734 | 0.699 | 0.740 | exploration cards (days 1+) completed or truly liked |
+| V-explore-lift | >= 1.5 | **1.164** | **0.831** | **1.449** | exploration cards truly liked, over a random eligible card |
+| V-div-domains | >= 4 | 6.294 | 6.579 | 6.269 | distinct domains per 12 consecutive content cards, days 1+ |
+| V-div-creator | <= 0.1 | 0.062 | 0.062 | 0.076 | largest share of one creator in a viewer's week |
+| V-div-spacing | <= 0 | 0.000 | 0.000 | 0.000 | same creator inside 4 cards |
+| V-gain-15 | report | 3.520 | 3.882 | 3.951 | true words learned per 15 minutes of feed time |
+| V-i+1-minutes | >= 0.75 | 0.794 | 0.795 | 0.793 | share of watch time on cards truly in the comfort or stretch window |
+| V-completion | report | 0.706 | 0.694 | 0.707 | cards watched to the end, days 1+ |
+| V-match | >= 0.35 | 0.459 | 0.456 | 0.487 | days 1+: expected completion of the cards shown, share of the way from random to the oracle |
+| V-taste-mean | report | 0.068 | 0.053 | 0.083 | days 1+: the viewer's true taste for the cards shown (-1 to 1) |
+| V-calibration | <= 0.22 | **0.243** | **0.241** | 0.212 | Brier score of P(complete), first 100 cards |
+
+A: 13 of 20 met, B: 12 of 20 met, C: 13 of 20 met
+<!--/T4-->
 
 ### 4.6 Time to the right level
 
 `levellab.py`: F2's ability rule ported line for line; 200 simulated learners per scenario; the answer model is deliberately not the rule's own curve. The **B** column of the lab reproduces what the real engine showed (no movement); the real engine's own values for B are 0.125, 0.0 and 0.0 on the first three rows.
 
 <!--T7-->
+| Golden | Bar | B | C-check | C-check+K | C-belief |
+|---|---|---|---|---|---|
+| L-over-down-by14 | >= 0.8 | **0.00** | **0.79** | 0.96 | 0.98 |
+| L-under-A2-by7 | >= 0.8 | **0.00** | 0.99 | 1.00 | 0.91 |
+| L-under-B1-by21 | >= 0.8 | **0.00** | 0.97 | 0.94 | 0.94 |
+| V-level-days-over(A1 placed B1) | report | 31.00 | 31.00 | 9.50 | 5.00 |
+| V-level-days-under(B1 as beginner) | report | 31.00 | 10.00 | 6.00 | 5.00 |
+| V-level-days-over1(A2 placed B1) | report | 31.00 | 18.00 | 2.00 | 5.00 |
+| V-level-days-under1(A2 placed A1) | report | 31.00 | 5.00 | 3.00 | 4.00 |
+| V-level-false(steady A2: max band changes) | <= 2 | 0.00 | **4.00** | **6.00** | 2.00 |
+| V-level-steady-end(within one band) | >= 1 | 1.00 | 1.00 | 1.00 | 1.00 |
+| V-level-steady-exact(reads A2 at day 30) | report | 1.00 | 0.83 | 0.80 | 0.96 |
+| V-level-steady-mean-changes | report | 0.00 | 0.45 | 1.25 | 0.34 |
+| V-level-probes(30 days, steady learner, mean) | report | 0.00 | 90.00 | 90.00 | 54.11 |
+| V-level-probes(30 days, over-placed learner, mean) | report | 0.00 | 90.00 | 90.00 | 55.70 |
+<!--/T7-->
 
 - **`C-belief` is the proposal.** It meets the three audit goldens that B defers, reaches the right level in about five days from one or two bands off, and a steady learner's level changes at most twice in 30 days (0.3 times on average).
 - The two θ-nudging variants are faster in places but flap (up to six band changes for a steady learner), which is why the proposal is a belief with a switching threshold.
@@ -338,6 +589,24 @@ The launch world: no population statistics; a quarter of items carry a sibling's
 `ktlab.py`: 300 simulated learners, 300 answers each over 15 days. Every predictor works per learner, with no logs from anyone else. Lower log loss and Brier are better; ECE is the calibration error.
 
 <!--T8-->
+| Predictor | log loss | Brier | ECE | AUC | log loss, first 60 answers |
+|---|---|---|---|---|---|
+| base | 0.6388 | 0.2240 | 0.0159 | 0.648 | 0.6457 |
+| beta-A (main today) | 0.5777 | 0.1973 | 0.0699 | 0.761 | 0.6407 |
+| beta-B (F2) | 0.5710 | 0.1953 | 0.0360 | 0.753 | 0.6242 |
+| bkt (fixed priors) | 0.5386 | 0.1807 | 0.0424 | 0.800 | 0.6248 |
+| elo | 0.5890 | 0.2006 | 0.1019 | 0.766 | 0.6225 |
+| elo+memory | 0.5878 | 0.1999 | 0.1099 | 0.773 | 0.6247 |
+| hybrid (C: bkt + ability prior + forgetting) | 0.5201 | 0.1737 | 0.0315 | 0.811 | 0.6014 |
+
+| Other learners' logs used to calibrate concept difficulty | log loss | ECE | AUC |
+|---|---|---|---|
+| 0 | 0.5201 | 0.0315 | 0.811 |
+| 30 | 0.5228 | 0.0307 | 0.808 |
+| 100 | 0.5227 | 0.0303 | 0.808 |
+| 300 | 0.5230 | 0.0301 | 0.808 |
+| 1000 | 0.5231 | 0.0302 | 0.808 |
+<!--/T8-->
 
 - **The first proposal was wrong and the lab said so.** An Elo-style ability score with a memory term is the worst calibrated of the six (ECE 0.11). It is listed as rejected.
 - **The hybrid** (per-concept tracing, a starting belief from ability against difficulty, forgetting) has the lowest log loss (0.520 against 0.578 for today's per-concept Beta and 0.571 for F2's guess-corrected one) and the best calibration (0.032).
@@ -348,9 +617,19 @@ The launch world: no population statistics; a quarter of items carry a sibling's
 A diagnostic, not a state. B is handed things no engine can have, to see how much each is worth.
 
 <!--T9-->
+| Golden | Bar | B | B+true-taste | B+quality-proxy | B+true-taste+quality-proxy | B+true-taste-in-retrieval-too | all-three |
+|---|---|---|---|---|---|---|---|
+| F-taste-lift | >= 2 | **1.828** | 2.185 | **1.739** | 2.407 | 2.979 | 3.586 |
+| F-hidden-interest | >= 0.5 | **0.417** | 0.611 | **0.278** | 0.500 | 0.694 | 0.750 |
+| V-cold-20 | >= 0.25 | 0.300 | 0.441 | 0.422 | 0.533 | 0.492 | 0.575 |
+| V-completion | report | 0.623 | 0.632 | 0.645 | 0.674 | 0.641 | 0.689 |
+| V-match | >= 0.35 | **0.302** | **0.331** | 0.359 | 0.398 | **0.342** | 0.429 |
+| V-taste-mean | report | 0.046 | 0.102 | 0.041 | 0.106 | 0.124 | 0.139 |
+| V-calibration | <= 0.22 | **0.279** | **0.242** | **0.263** | **0.225** | **0.229** | 0.216 |
+<!--/T9-->
 
-- A **perfect taste model in scoring** lifts fit from 0.30 to 0.33. Perfect taste in retrieval as well: 0.34.
-- A **realistic quality proxy** alone: 0.36.
+- A **perfect taste model in scoring** lifts fit from 0.30 to 0.33. Perfect taste in retrieval as well: 0.34 (and the taste lift from 1.8 to 3.0).
+- A **realistic quality proxy** alone (correlation 0.45): 0.36.
 - All three: 0.43.
 
 Knowing the content is worth more than knowing the viewer, at this stage, in this model of viewers. And a taste model's value is capped by retrieval: the phone can only choose among the 150 candidates the server sent.

@@ -146,3 +146,41 @@ Base hot-file work on `claude/p24-integrate` once "hub ready" is posted below; i
   fixes (`claude/p24-engine`, WIP), store phase B (`claude/p24-store`, in progress). **Session 9:** your branch has
   its own fix for `ContextualCaptureText` (`4c2fed7`, `ca9a426`); `main` now has `10129dd` and `9aef3a1` for the same
   two errors. Take the integrated version when you merge.
+
+## Engine v3 design study (`claude/p24-engine-v3-study`), 9 Dec ~23:20 UTC
+
+- **What it is.** A study, no product code: the smartest engine Okiri can launch with and how much smarter it is than
+  today. Three states: A = `main` (`a23d9e8`), B = `claude/p24-engine` (`ea30013`), C = B + launch upgrades.
+  - Document: `docs/engine-v3-design.md` (current state, launch target, A/B/C table, measured scorecards, ranked
+    backlog with owners, logging schema, privacy and Kids, "later at scale", sources).
+  - Owner explainer (artifact, private to the owner): https://claude.ai/artifact/JYxRsG6FPg3wpPeHjf7kgu
+    (source `docs/engine-v3-explainer.src.html`, built by `ios/tools/engine-eval/v3/build_explainer.py`).
+  - Tooling (evaluation only): `ios/tools/engine-eval/v3/` (Python lab: feed, level, knowledge tracing, scorecards);
+    `ios/OkiriTests/EngineEval/EvalLaunchFeedTests.swift` (launch goldens on the real `FeedModel`, three seeds);
+    `ios/OkiriTests/FeedSim/SimCandidateSource.swift` gains test-only modes for a server with no population
+    statistics and with content-derived priors (default behaviour unchanged).
+- **Measured on the real engine (Linux harness).** A: 34 of 46 audit goldens. B: 45 of 50 (the five misses:
+  `L-over-down-by14`, `L-under-A2-by7`, `L-under-B1-by21`, `F-taste-rising`, `F-hidden-interest`). Backend 33 of 33
+  on both. Launch goldens (new): 16 of 17 on both; `V-explore-lift` fails (A 1.20, B 1.40, bar 1.5).
+- **For F2 (session 5), found while measuring B:**
+  - `--filter FeedSim` on `ea30013`: five issues (three pinned numbers in `BeginnerDifficultyTests` lines 110, 117,
+    118; gate G2, learning-share deviation 0.05; gate G9, taste recall from session 3 at 10.1% against 12.6% on A).
+    A passes 13 of 13.
+  - On B the level read did not change once in 30 days for any of the 24 traced learners; 4 of 8 "steady" A2
+    learners sat one band off for the month because placement put them there. The level check your notes ask the
+    owner for is specified and measured in the document (§2.3 C6, §4.6).
+  - The audit's feed goldens read one seed; over 18 viewer-runs the standard error of a six-viewer mean of
+    `F-taste-lift` is about 0.8, so A (2.04) and B (2.72) are not separated. Three-seed values: 1.97 and 2.12.
+  - `events` rejects `source` = official, discover, reverse, so those impressions are dropped (backend map; not fixed
+    here).
+- **Owner decisions the backlog needs** (document §5): D1 allow a level check; D2 retention of de-identified training
+  rows; D3 YouTube statistics in an item's prior; D4 fund the LLM tagger and judge.
+- **Not verified.** State C is measured in a Python port of the engine, not in Swift (the study may not change
+  product code). Nothing ran on a simulator or a phone. The new Swift suite adds about eight minutes to an eval run;
+  it has been compiled and run on both `a23d9e8` and `ea30013` in its first form (two tests); the third test (the
+  no-population and content-prior modes) was still running when this line was written.
+- HANDOVER `claude/p24-engine-v3-study` @ (see the branch head): docs and evaluation tooling only; nothing for `main`
+  to build. Checks run: `EvalLaunchFeedTests` green on A and B (first form); `Eval[A-Za-z]+Tests` and
+  `backend_eval.ts` re-run on A and B; Python lab scripts run clean. Safe to merge as docs + test tooling once
+  session 1 has run the full harness on the integrated tree (the test double's default mode is unchanged, but that
+  is asserted only by the launch suite reproducing its earlier values, not by the full suite).

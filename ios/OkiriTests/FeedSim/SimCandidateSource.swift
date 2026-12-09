@@ -231,8 +231,17 @@ nonisolated final class SimCandidateSource: @unchecked Sendable {
             // the synthetic tree, the bandit's samples, what is blocked), as the real server does.
             let batch = v2Batch(hints: request.pool)
             let origins = originById
-            return SimWireBridge.throughWire(batch, language: request.language, level: context.level,
-                                             origin: { origins[$0] })
+            var wired = SimWireBridge.throughWire(batch, language: request.language, level: context.level,
+                                                  origin: { origins[$0] })
+            // SimWireBridge writes `priors: null`; a proxy server's priors are put back on the decoded items.
+            if case .proxy = Self.qualityKnowledge {
+                wired.items = wired.items.map { card in
+                    var card = card
+                    if let item = truthItem(for: card.id) { card.priors = Self.serverPriors(item) }
+                    return card
+                }
+            }
+            return wired
         }
     }
 
@@ -240,6 +249,45 @@ nonisolated final class SimCandidateSource: @unchecked Sendable {
     static func hashUniform(_ a: Int, _ b: Int) -> Double {
         var g = SeededGenerator(seed: UInt64(truncatingIfNeeded: a) &* 0x9E37_79B9 &+ UInt64(truncatingIfNeeded: b) &* 0x85EB_CA6B &+ 17)
         return g.uniform()
+    }
+
+    // MARK: what the server knows about quality
+
+    /// What the double's server knows about an item's hidden quality. `.truth` is the original
+    /// simulation (a server with population statistics); `.none` is launch day (zero users: no
+    /// information); `.proxy` is a content-derived guess correlated `correlation` with the truth,
+    /// which also travels on the wire as a prior (`serverPriors`).
+    enum QualityKnowledge: Sendable { case truth, none, proxy(correlation: Double) }
+
+    /// LIMITATION: a process-wide switch, not per instance. Tests that set it must run alone in
+    /// the process: the suite that sets it is `.serialized`, and it is always run with
+    /// `--filter 'EvalLaunchFeedTests'`; any other suite running in parallel in the same process
+    /// would see the mode too. Reset it to `.truth` when done. The simulations run on the main actor.
+    nonisolated(unsafe) static var qualityKnowledge: QualityKnowledge = .truth
+
+    /// The quality the v2 server orders and filters by (never used for ground truth or metrics).
+    static func serverQuality(_ item: SimItem) -> Double {
+        switch qualityKnowledge {
+        case .truth: return item.quality
+        case .none: return hashUniform(item.index, 7) - 0.5
+        case .proxy(let rho):
+            let u1 = max(1e-12, hashUniform(item.index, 8)), u2 = hashUniform(item.index, 9)
+            let z = (-2 * log(u1)).squareRoot() * cos(2 * Double.pi * u2)
+            return rho * item.quality + max(0, 1 - rho * rho).squareRoot() * z
+        }
+    }
+
+    /// In `.proxy` mode, the content-derived prior a server would attach to an item: the kind's
+    /// default completion rate shifted by half the proxy quality (logit scale); other rates at the
+    /// device defaults; n = 12. Otherwise nil, as before.
+    static func serverPriors(_ item: SimItem) -> FeedItemPriors? {
+        guard case .proxy = qualityKnowledge else { return nil }
+        let i = item.kind == .news ? 2 : (item.kind == .clip ? 1 : 0)
+        let base = Tuning.feedPriorComplete[i]
+        let logit = log(base / (1 - base)) + 0.5 * serverQuality(item)
+        return FeedItemPriors(complete: 1 / (1 + exp(-logit)), like: Tuning.feedPriorLike[i], save: Tuning.feedPriorSave[i],
+                              share: Tuning.feedPriorShare[i], fastSkip: Tuning.feedPriorSkip[i],
+                              notInterested: Tuning.feedPriorNotInterested[i], n: 12)
     }
 
     // MARK: v1 compatibility
@@ -352,6 +400,7 @@ nonisolated final class SimCandidateSource: @unchecked Sendable {
             card.topics = [FeedTopicWeight(id: SimTasteTree.nodeId(item.node), w: 1)]
             card.lex = catalogue.lexProfile(item)
             card.starterBand = item.band
+            card.priors = Self.serverPriors(item)
             out.append(card)
         }
         var batch = FeedSourceBatch()
@@ -412,6 +461,7 @@ nonisolated final class SimCandidateSource: @unchecked Sendable {
                 feedItem.topics = [FeedTopicWeight(id: SimTasteTree.nodeId(truth.node), w: 1)]
                 feedItem.lex = catalogue.lexProfile(truth)   // FE-10: the pool's lexical profile (ids and bands only)
                 if item.kind == .news { feedItem.publishedAt = date(ofDay: ctx.day).addingTimeInterval(-Self.hashUniform(item.index, 3) * 24 * 3_600) }
+                feedItem.priors = Self.serverPriors(truth)
                 out.append(feedItem)
             }
         }
@@ -427,12 +477,12 @@ nonisolated final class SimCandidateSource: @unchecked Sendable {
             case .adjacent where hints.hasTopics:
                 // §2.2: siblings of the top level-2 nodes the learner has not engaged with.
                 let near = hints.adjacentNodes()
-                picked = videos.filter { near.contains($0.node) && eligible($0) }.sorted { $0.quality > $1.quality }
+                picked = videos.filter { near.contains($0.node) && eligible($0) }.sorted { Self.serverQuality($0) > Self.serverQuality($1) }
             case .explore where !hints.domainSamples.isEmpty:
                 // §2.2: domains whose bandit sample is high and whose evidence is low (not in the
                 // learner's top nodes), above the domain's median quality.
                 let domains = hints.exploreDomains()
-                picked = videos.filter { domains.contains($0.domain) && $0.quality > 0 && eligible($0) }
+                picked = videos.filter { domains.contains($0.domain) && Self.serverQuality($0) > 0 && eligible($0) }
                     .sorted { a, b in
                         let ra = domains.firstIndex(of: a.domain) ?? 99, rb = domains.firstIndex(of: b.domain) ?? 99
                         if ra != rb { return ra < rb }
@@ -447,14 +497,14 @@ nonisolated final class SimCandidateSource: @unchecked Sendable {
                     near.insert((domain + count - 1) % count)
                 }
                 near.subtract(positiveDomains)
-                picked = videos.filter { near.contains($0.domain) && eligible($0) }.sorted { $0.quality > $1.quality }
+                picked = videos.filter { near.contains($0.domain) && eligible($0) }.sorted { Self.serverQuality($0) > Self.serverQuality($1) }
             case .trending:
-                picked = videos.filter(eligible).sorted { $0.quality + fresh($0) > $1.quality + fresh($1) }
+                picked = videos.filter(eligible).sorted { Self.serverQuality($0) + fresh($0) > Self.serverQuality($1) + fresh($1) }
             case .fresh:
-                picked = videos.filter { ctx.day - $0.publishDay <= Self.v2FreshDays && eligible($0) }.sorted { $0.quality > $1.quality }
+                picked = videos.filter { ctx.day - $0.publishDay <= Self.v2FreshDays && eligible($0) }.sorted { Self.serverQuality($0) > Self.serverQuality($1) }
             case .explore:
                 let low = Set((0..<SimTopicTree.domainCount).filter { abs(ctx.domainAffinity[$0] ?? 0) < Self.v2LowEvidence })
-                picked = videos.filter { low.contains($0.domain) && $0.quality > 0 && eligible($0) }
+                picked = videos.filter { low.contains($0.domain) && Self.serverQuality($0) > 0 && eligible($0) }
                     .sorted { Self.hashUniform($0.index, Int(ctx.day)) > Self.hashUniform($1.index, Int(ctx.day)) }
             case .news:
                 let stories: [SimItem] = catalogue.items.filter { $0.kind == .news && eligible($0) }
@@ -477,12 +527,12 @@ nonisolated final class SimCandidateSource: @unchecked Sendable {
         if hints.hasTopics {
             // §2.2: items tagged with the request's top nodes (or their children), sampled in
             // proportion to affinity; within a node, smoothed quality × freshness.
-            chosen = hints.interest(videos.filter(eligible), want: interestWant, fresh: fresh)
+            chosen = hints.interest(videos.filter(eligible), want: interestWant, fresh: fresh, quality: Self.serverQuality)
         } else {
             let interest = videos.filter { positiveDomains.contains($0.domain) && eligible($0) }
                 .sorted { a, b in
-                    let sa = (ctx.domainAffinity[a.domain] ?? 0) + 0.5 * a.quality + 0.5 * fresh(a)
-                    let sb = (ctx.domainAffinity[b.domain] ?? 0) + 0.5 * b.quality + 0.5 * fresh(b)
+                    let sa = (ctx.domainAffinity[a.domain] ?? 0) + 0.5 * Self.serverQuality(a) + 0.5 * fresh(a)
+                    let sb = (ctx.domainAffinity[b.domain] ?? 0) + 0.5 * Self.serverQuality(b) + 0.5 * fresh(b)
                     return sa != sb ? sa > sb : a.index < b.index
                 }
             chosen = Array(interest.prefix(interestWant))
@@ -491,7 +541,7 @@ nonisolated final class SimCandidateSource: @unchecked Sendable {
             // Nothing learned yet: the remainder is trending.
             let picked = Set(chosen.map { $0.index })
             chosen += videos.filter { eligible($0) && !picked.contains($0.index) }
-                .sorted { $0.quality + fresh($0) > $1.quality + fresh($1) }.prefix(interestWant - chosen.count)
+                .sorted { Self.serverQuality($0) + fresh($0) > Self.serverQuality($1) + fresh($1) }.prefix(interestWant - chosen.count)
         }
         add(chosen, source: .interest)
         var batch = FeedSourceBatch()
@@ -528,7 +578,7 @@ extension SimCandidateSource {
                     && $0.publishDay <= 0
             }.sorted { a, b in
                 if a.learnerFriendly != b.learnerFriendly { return a.learnerFriendly }
-                return a.quality != b.quality ? a.quality > b.quality : a.index < b.index
+                return Self.serverQuality(a) != Self.serverQuality(b) ? Self.serverQuality(a) > Self.serverQuality(b) : a.index < b.index
             }
             out += items.prefix(Tuning.starterItemsPerDomain)
         }

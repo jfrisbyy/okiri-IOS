@@ -82,7 +82,7 @@ def main():
         dict(name="Different subject areas in any 12 cards", a=f(A["V-div-domains"], 1), b=f(B["V-div-domains"], 1), c=f(C["V-div-domains"], 1), note="Variety holds. The bar is 4."),
         dict(name="Largest share of one creator in a week", a=f"{A['V-div-creator']*100:.0f}%", b=f"{B['V-div-creator']*100:.0f}%", c=f"{C['V-div-creator']*100:.0f}%", note="No creator takes over. The bar is 10%."),
         dict(name="Watch time on content at the right difficulty", a=f"{A['V-i+1-minutes']*100:.0f}%", b=f"{B['V-i+1-minutes']*100:.0f}%", c=f"{C['V-i+1-minutes']*100:.0f}%", note="Already good; unchanged."),
-        dict(name="Words picked up per 15 minutes of feed", a=f(A["V-gain-15"], 1), b=f(B["V-gain-15"], 1), c=f(C["V-gain-15"], 1), note="No change. Two ideas aimed at this were tested and dropped."),
+        dict(name="Words picked up per 15 minutes of feed", a=f(A["V-gain-15"], 1), b=f(B["V-gain-15"], 1), c=f(C["V-gain-15"], 1), note="Slightly lower for C in the lab, at the edge of chance; to be watched on the real engine. Two ideas aimed at raising it were tested and dropped."),
         dict(name="Cards until the feed follows today's mood", a=f(A["V-adapt-swipes"], 0), b=f(B["V-adapt-swipes"], 0), c=f(C["V-adapt-swipes"], 0), note="Not solved by any version (the bar is 8). An open problem."),
     ]
     supply = []

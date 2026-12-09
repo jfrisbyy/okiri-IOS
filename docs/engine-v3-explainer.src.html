@@ -71,7 +71,7 @@ header.top { display: flex; flex-direction: column; gap: 1rem; }
 svg { display: block; width: 100%; height: auto; overflow: visible; }
 svg text { font-family: var(--body); fill: var(--ink); font-variant-numeric: tabular-nums; }
 svg .axis { fill: var(--muted); font-size: 11px; }
-svg .val { font-size: 12.5px; font-weight: 600; }
+svg .val { font-size: 12.5px; font-weight: 600; paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
 svg .grid { stroke: var(--line); stroke-width: 1; }
 svg .target { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 4 3; }
 svg .bar { cursor: default; }
@@ -299,6 +299,11 @@ function panel(host, p) {
   const max = p.max;
   const x = v => left + (W - left - right) * Math.min(1, Math.max(0, v / max));
   svg.appendChild(el("line", { x1: left, x2: left, y1: top, y2: top + rows.length * rowH, class: "grid" }));
+  if (p.target != null) {
+    const tx = x(p.target);
+    svg.appendChild(el("line", { x1: tx, x2: tx, y1: top - 2, y2: top + rows.length * rowH + 2, class: "target" }));
+    svg.appendChild(el("text", { x: tx, y: top + rows.length * rowH + 16, class: "axis", "text-anchor": "middle" }, p.targetLabel));
+  }
   rows.forEach((r, i) => {
     const y = top + i * rowH + 5;
     svg.appendChild(el("text", { x: 0, y: y + 14, class: "axis" }, r.k));
@@ -309,11 +314,6 @@ function panel(host, p) {
     svg.appendChild(el("text", { x: left + w + 6, y: y + 14, class: "val" }, label));
     hover(bar, `${r.k}: ${label}${p.unit ? " " + p.unit : ""}. ${p.better === "lower" ? "Lower is better." : "Higher is better."}`);
   });
-  if (p.target != null) {
-    const tx = x(p.target);
-    svg.appendChild(el("line", { x1: tx, x2: tx, y1: top - 2, y2: top + rows.length * rowH + 2, class: "target" }));
-    svg.appendChild(el("text", { x: tx, y: top + rows.length * rowH + 16, class: "axis", "text-anchor": "middle" }, p.targetLabel));
-  }
   box.appendChild(svg);
   const src = document.createElement("div"); src.className = "src"; src.textContent = p.src; box.appendChild(src);
   host.appendChild(box);
@@ -363,7 +363,7 @@ DATA.panels.forEach(p => panel(document.getElementById("panels"), p));
   pts.forEach(p => svg.appendChild(el("text", { x: x(p.items), y: H - bottom + 18, class: "axis", "text-anchor": "middle" }, p.items.toLocaleString("en-US"))));
   svg.appendChild(el("text", { x: (left + W - right) / 2, y: H - 6, class: "axis", "text-anchor": "middle" }, "items in the catalogue"));
   svg.appendChild(el("line", { x1: left, x2: W - right, y1: y(0.05), y2: y(0.05), class: "target" }));
-  svg.appendChild(el("text", { x: W - right + 6, y: y(0.05) + 4, class: "axis" }, "bar: 5%"));
+  svg.appendChild(el("text", { x: left + 6, y: y(0.05) - 6, class: "axis" }, "bar: at most 5%"));
   [["B", "b"], ["C", "c"]].forEach(([k, f], si) => {
     const d = pts.map((p, i) => (i ? "L" : "M") + x(p.items).toFixed(1) + " " + y(p[f]).toFixed(1)).join(" ");
     svg.appendChild(el("path", { d, fill: "none", stroke: COLORS[k], "stroke-width": 2 }));
@@ -372,10 +372,10 @@ DATA.panels.forEach(p => panel(document.getElementById("panels"), p));
       svg.appendChild(c);
       hover(c, `${k}, ${p.items.toLocaleString("en-US")} items: ${Math.round(p[f] * 100)}% of cards truly too hard`);
     });
-    const last = pts[pts.length - 1], other = f === "b" ? last.c : last.b;
-    const above = last[f] > other || (last[f] === other && si === 0);
-    svg.appendChild(el("text", { x: x(last.items) + 10, y: y(last[f]) + (above ? -8 : 18), class: "val" }, `${k} ${Math.round(last[f] * 100)}%`));
   });
+  const last = pts[pts.length - 1];
+  svg.appendChild(el("text", { x: x(last.items) + 12, y: y(Math.max(last.b, last.c)) - 2, class: "val" }, `${Math.round(last.b * 100)}% (B)`));
+  svg.appendChild(el("text", { x: x(last.items) + 12, y: y(Math.max(last.b, last.c)) + 14, class: "val" }, `${Math.round(last.c * 100)}% (C)`));
   const first = pts[0];
   svg.appendChild(el("text", { x: x(first.items) + 10, y: y(Math.max(first.b, first.c)) - 8, class: "val" }, `${Math.round(first.b * 100)}% (B), ${Math.round(first.c * 100)}% (C)`));
   host.appendChild(svg);

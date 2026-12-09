@@ -61,7 +61,7 @@ def lab_table(data, cols, rename=None, only=None):
 
 
 def met(data, col):
-    gs = [g for g in data[col] if g["kind"] != "report"]
+    gs = [g for g in data[col] if g["kind"] != "report" and g["value"] == g["value"]]
     return sum(1 for g in gs if ok(g)), len(gs)
 
 

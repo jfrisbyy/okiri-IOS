@@ -16534,6 +16534,1841 @@
           "ask": "Vandaag is het zwembad dicht. — Which message preserves what the notice says?"
         }
       ]
+    },
+    {
+      "id": "group-task-language",
+      "category": "phrasing",
+      "level": "A2",
+      "teaching": {
+        "rule": "Ask for opinions with wat vind jij, suggest a shared action with zullen we and share out jobs with wie doet ... or ik neem ... voor mijn rekening. A reply can accept a proposal or suggest something else.",
+        "examples": [
+          {
+            "fr": "Wat vind jij van het idee?",
+            "en": "What do you think of the idea?",
+            "note": "Ask for opinions with wat vind jij, suggest a shared action with zullen we and share out jobs with wie doet ... or ik neem ... voor mijn rekening. A reply can accept a proposal or suggest something else."
+          },
+          {
+            "fr": "Zullen we de lijst eerst lezen?",
+            "en": "Shall we read the list first?",
+            "note": "Ask for opinions with wat vind jij, suggest a shared action with zullen we and share out jobs with wie doet ... or ik neem ... voor mijn rekening. A reply can accept a proposal or suggest something else."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ik schrijf de antwoorden op.",
+            "en": "I will write down the answers.",
+            "note": "The speaker volunteers for one job."
+          }
+        ],
+        "commonMistake": "Wie begint? allocates the first turn. It does not ask for a vote on the content."
+      },
+      "items": [
+        {
+          "id": "group-task-language.1",
+          "fr": "Wat vind jij van het idee?",
+          "en": "What do you think of the idea?",
+          "note": "Ask for opinions with wat vind jij, suggest a shared action with zullen we and share out jobs with wie doet ... or ik neem ... voor mijn rekening. A reply can accept a proposal or suggest something else.",
+          "ex": "Wat vind jij van het idee?",
+          "exEn": "What do you think of the idea?",
+          "blank": "vind",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "group-task-language.2",
+          "fr": "Zullen we de lijst eerst lezen?",
+          "en": "Shall we read the list first?",
+          "note": "Ask for opinions with wat vind jij, suggest a shared action with zullen we and share out jobs with wie doet ... or ik neem ... voor mijn rekening. A reply can accept a proposal or suggest something else.",
+          "ex": "Zullen we de lijst eerst lezen?",
+          "exEn": "Shall we read the list first?",
+          "blank": "Zullen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "group-task-language.3",
+          "fr": "Ik schrijf de antwoorden op.",
+          "en": "I will write down the answers.",
+          "note": "The speaker volunteers for one job.",
+          "ex": "Ik schrijf de antwoorden op.",
+          "exEn": "I will write down the answers.",
+          "blank": "schrijf",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "group-task-language.4",
+          "fr": "Wie neemt de tijd op?",
+          "en": "Who will time us?",
+          "note": "Ask for opinions with wat vind jij, suggest a shared action with zullen we and share out jobs with wie doet ... or ik neem ... voor mijn rekening. A reply can accept a proposal or suggest something else.",
+          "ex": "Wie neemt de tijd op?",
+          "exEn": "Who will time us?",
+          "blank": "op",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "group-task-language.5",
+          "fr": "Ben je het daarmee eens?",
+          "en": "Do you agree with that?",
+          "note": "Ask for opinions with wat vind jij, suggest a shared action with zullen we and share out jobs with wie doet ... or ik neem ... voor mijn rekening. A reply can accept a proposal or suggest something else.",
+          "ex": "Ben je het daarmee eens?",
+          "exEn": "Do you agree with that?",
+          "blank": "eens",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "group-task-language.6",
+          "fr": "Dan zoek ik de foto's uit.",
+          "en": "Then I will select the photos.",
+          "note": "Ask for opinions with wat vind jij, suggest a shared action with zullen we and share out jobs with wie doet ... or ik neem ... voor mijn rekening. A reply can accept a proposal or suggest something else.",
+          "ex": "Dan zoek ik de foto's uit.",
+          "exEn": "Then I will select the photos.",
+          "blank": "uit",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "group-task-language.7",
+          "fr": "Kan iemand het resultaat presenteren?",
+          "en": "Can someone present the result?",
+          "note": "Ask for opinions with wat vind jij, suggest a shared action with zullen we and share out jobs with wie doet ... or ik neem ... voor mijn rekening. A reply can accept a proposal or suggest something else.",
+          "ex": "Kan iemand het resultaat presenteren?",
+          "exEn": "Can someone present the result?",
+          "blank": "presenteren",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "group-task-language.8",
+          "fr": "Laten we de taken verdelen.",
+          "en": "Let us divide up the tasks.",
+          "note": "Ask for opinions with wat vind jij, suggest a shared action with zullen we and share out jobs with wie doet ... or ik neem ... voor mijn rekening. A reply can accept a proposal or suggest something else.",
+          "ex": "Laten we de taken verdelen.",
+          "exEn": "Let us divide up the tasks.",
+          "blank": "verdelen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "group-task-language.9",
+          "fr": "Ik heb een ander voorstel.",
+          "en": "I have a different suggestion.",
+          "note": "Ask for opinions with wat vind jij, suggest a shared action with zullen we and share out jobs with wie doet ... or ik neem ... voor mijn rekening. A reply can accept a proposal or suggest something else.",
+          "ex": "Ik heb een ander voorstel.",
+          "exEn": "I have a different suggestion.",
+          "blank": "voorstel",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "group-task-language.10",
+          "fr": "Wil jij beginnen met de eerste vraag?",
+          "en": "Would you start with the first question?",
+          "note": "Ask for opinions with wat vind jij, suggest a shared action with zullen we and share out jobs with wie doet ... or ik neem ... voor mijn rekening. A reply can accept a proposal or suggest something else.",
+          "ex": "Wil jij beginnen met de eerste vraag?",
+          "exEn": "Would you start with the first question?",
+          "blank": "beginnen",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "group-task-language.p1",
+          "fr": "Zullen we de lijst eerst lezen?",
+          "en": "reading the list",
+          "ex": "Zullen we de lijst eerst lezen?",
+          "exEn": "Shall we read the list first?",
+          "options": [
+            "writing the answers",
+            "giving a presentation",
+            "taking a vote"
+          ],
+          "mode": "recognition",
+          "ask": "Zullen we de lijst eerst lezen? — What does the speaker suggest doing first?"
+        },
+        {
+          "id": "group-task-language.p2",
+          "fr": "Ben je het daarmee eens?",
+          "en": "Nee, ik zie het anders.",
+          "ex": "Ben je het daarmee eens?",
+          "exEn": "Do you agree with that?",
+          "options": [
+            "Ja, precies.",
+            "Dat vind ik ook.",
+            "Helemaal mee eens."
+          ],
+          "mode": "recognition",
+          "ask": "Ben je het daarmee eens? — Which reply clearly disagrees?"
+        },
+        {
+          "id": "group-task-language.p3",
+          "fr": "Wie wil de namen noteren?",
+          "en": "Ik schrijf ze wel op.",
+          "ex": "Wie wil de namen noteren?",
+          "exEn": "Who would like to write down the names?",
+          "options": [
+            "Ik zoek wel de foto's uit.",
+            "Ik draag het verslag voor.",
+            "Ik houd de tijd bij."
+          ],
+          "mode": "recognition",
+          "ask": "Wie wil de namen noteren? — Which reply volunteers for exactly this task?"
+        }
+      ]
+    },
+    {
+      "id": "telling-what-you-did",
+      "category": "phrasing",
+      "level": "A2",
+      "teaching": {
+        "rule": "Link a few completed events with eerst, daarna and tot slot. The conversational perfect often reports an event. Frequent simple past forms such as was, had and ging can set the scene or tell part of the story.",
+        "examples": [
+          {
+            "fr": "Zaterdag ben ik naar de markt gelopen.",
+            "en": "On Saturday I walked to the market.",
+            "note": "Link a few completed events with eerst, daarna and tot slot. The conversational perfect often reports an event. Frequent simple past forms such as was, had and ging can set the scene or tell part of the story."
+          },
+          {
+            "fr": "Daar heb ik aardbeien gekocht.",
+            "en": "I bought strawberries there.",
+            "note": "Link a few completed events with eerst, daarna and tot slot. The conversational perfect often reports an event. Frequent simple past forms such as was, had and ging can set the scene or tell part of the story."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Het was druk bij de ingang.",
+            "en": "It was busy at the entrance.",
+            "note": "Was describes the situation in the past."
+          }
+        ],
+        "commonMistake": "Choose the auxiliary that belongs to the verb and meaning. Compare ik ben naar huis gegaan with ik heb thuis gegeten."
+      },
+      "items": [
+        {
+          "id": "telling-what-you-did.1",
+          "fr": "Zaterdag ben ik naar de markt gelopen.",
+          "en": "On Saturday I walked to the market.",
+          "note": "Link a few completed events with eerst, daarna and tot slot. The conversational perfect often reports an event. Frequent simple past forms such as was, had and ging can set the scene or tell part of the story.",
+          "ex": "Zaterdag ben ik naar de markt gelopen.",
+          "exEn": "On Saturday I walked to the market.",
+          "blank": "ben",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "telling-what-you-did.2",
+          "fr": "Daar heb ik aardbeien gekocht.",
+          "en": "I bought strawberries there.",
+          "note": "Link a few completed events with eerst, daarna and tot slot. The conversational perfect often reports an event. Frequent simple past forms such as was, had and ging can set the scene or tell part of the story.",
+          "ex": "Daar heb ik aardbeien gekocht.",
+          "exEn": "I bought strawberries there.",
+          "blank": "heb",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "telling-what-you-did.3",
+          "fr": "Het was druk bij de ingang.",
+          "en": "It was busy at the entrance.",
+          "note": "Was describes the situation in the past.",
+          "ex": "Het was druk bij de ingang.",
+          "exEn": "It was busy at the entrance.",
+          "blank": "was",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "telling-what-you-did.4",
+          "fr": "Na de koffie gingen we naar de film.",
+          "en": "After coffee we went to the cinema.",
+          "note": "Link a few completed events with eerst, daarna and tot slot. The conversational perfect often reports an event. Frequent simple past forms such as was, had and ging can set the scene or tell part of the story.",
+          "ex": "Na de koffie gingen we naar de film.",
+          "exEn": "After coffee we went to the cinema.",
+          "blank": "gingen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "telling-what-you-did.5",
+          "fr": "Ik had geen geld voor een taxi.",
+          "en": "I had no money for a taxi.",
+          "note": "Link a few completed events with eerst, daarna and tot slot. The conversational perfect often reports an event. Frequent simple past forms such as was, had and ging can set the scene or tell part of the story.",
+          "ex": "Ik had geen geld voor een taxi.",
+          "exEn": "I had no money for a taxi.",
+          "blank": "had",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "telling-what-you-did.6",
+          "fr": "Eerst heb ik mijn zus gebeld.",
+          "en": "First I called my sister.",
+          "note": "Link a few completed events with eerst, daarna and tot slot. The conversational perfect often reports an event. Frequent simple past forms such as was, had and ging can set the scene or tell part of the story.",
+          "ex": "Eerst heb ik mijn zus gebeld.",
+          "exEn": "First I called my sister.",
+          "blank": "gebeld",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "telling-what-you-did.7",
+          "fr": "Daarna zijn we samen vertrokken.",
+          "en": "Then we left together.",
+          "note": "Link a few completed events with eerst, daarna and tot slot. The conversational perfect often reports an event. Frequent simple past forms such as was, had and ging can set the scene or tell part of the story.",
+          "ex": "Daarna zijn we samen vertrokken.",
+          "exEn": "Then we left together.",
+          "blank": "vertrokken",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "telling-what-you-did.8",
+          "fr": "We hebben bij mijn ouders geluncht.",
+          "en": "We had lunch at my parents' house.",
+          "note": "Link a few completed events with eerst, daarna and tot slot. The conversational perfect often reports an event. Frequent simple past forms such as was, had and ging can set the scene or tell part of the story.",
+          "ex": "We hebben bij mijn ouders geluncht.",
+          "exEn": "We had lunch at my parents' house.",
+          "blank": "geluncht",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "telling-what-you-did.9",
+          "fr": "Tot slot nam ik de bus terug.",
+          "en": "Finally I took the bus back.",
+          "note": "Link a few completed events with eerst, daarna and tot slot. The conversational perfect often reports an event. Frequent simple past forms such as was, had and ging can set the scene or tell part of the story.",
+          "ex": "Tot slot nam ik de bus terug.",
+          "exEn": "Finally I took the bus back.",
+          "blank": "nam",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "telling-what-you-did.10",
+          "fr": "Toen ik thuiskwam, sliep de kat al.",
+          "en": "When I got home, the cat was already asleep.",
+          "note": "Link a few completed events with eerst, daarna and tot slot. The conversational perfect often reports an event. Frequent simple past forms such as was, had and ging can set the scene or tell part of the story.",
+          "ex": "Toen ik thuiskwam, sliep de kat al.",
+          "exEn": "When I got home, the cat was already asleep.",
+          "blank": "sliep",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "telling-what-you-did.p1",
+          "fr": "Daar ___ ik aardbeien gekocht.",
+          "en": "heb",
+          "ex": "Daar heb ik aardbeien gekocht.",
+          "exEn": "I bought strawberries there.",
+          "options": [
+            "ben",
+            "word",
+            "sta"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “I bought strawberries there.”: Daar ___ ik aardbeien gekocht."
+        },
+        {
+          "id": "telling-what-you-did.p2",
+          "fr": "Daarna zijn we samen ___.",
+          "en": "vertrokken",
+          "ex": "Daarna zijn we samen vertrokken.",
+          "exEn": "Then we left together.",
+          "options": [
+            "vertrekt",
+            "vertrekken",
+            "vertrok"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “Then we left together.”: Daarna zijn we samen ___."
+        },
+        {
+          "id": "telling-what-you-did.p3",
+          "fr": "Gisteravond ___ ik de hele rit naast Noor gezeten.",
+          "en": "heb",
+          "ex": "Gisteravond heb ik de hele rit naast Noor gezeten.",
+          "exEn": "Yesterday evening I sat next to Noor for the whole journey.",
+          "options": [
+            "ben",
+            "word",
+            "zal"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “Yesterday evening I sat next to Noor for the whole journey.”: Gisteravond ___ ik de hele rit naast Noor gezeten."
+        }
+      ]
+    },
+    {
+      "id": "polite-requests",
+      "category": "register",
+      "level": "A2",
+      "teaching": {
+        "rule": "Zou u and kunt u address someone formally, while zou je suits familiar address. Even or alstublieft can soften a request. An indirect question is a useful way to ask for information.",
+        "examples": [
+          {
+            "fr": "Zou u deze brief willen lezen?",
+            "en": "Would you read this letter?",
+            "note": "Zou u and kunt u address someone formally, while zou je suits familiar address. Even or alstublieft can soften a request. An indirect question is a useful way to ask for information."
+          },
+          {
+            "fr": "Wil je even de deur dichtdoen?",
+            "en": "Would you close the door for a moment?",
+            "note": "Zou u and kunt u address someone formally, while zou je suits familiar address. Even or alstublieft can soften a request. An indirect question is a useful way to ask for information."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Kunt u mij alstublieft de weg wijzen?",
+            "en": "Could you please show me the way?",
+            "note": "The formal please agrees with u."
+          }
+        ],
+        "commonMistake": "Keep the chosen form of address consistent. A question about ability usually functions as a request for help."
+      },
+      "items": [
+        {
+          "id": "polite-requests.1",
+          "fr": "Zou u deze brief willen lezen?",
+          "en": "Would you read this letter?",
+          "note": "Zou u and kunt u address someone formally, while zou je suits familiar address. Even or alstublieft can soften a request. An indirect question is a useful way to ask for information.",
+          "ex": "Zou u deze brief willen lezen?",
+          "exEn": "Would you read this letter?",
+          "blank": "Zou",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "polite-requests.2",
+          "fr": "Wil je even de deur dichtdoen?",
+          "en": "Would you close the door for a moment?",
+          "note": "Zou u and kunt u address someone formally, while zou je suits familiar address. Even or alstublieft can soften a request. An indirect question is a useful way to ask for information.",
+          "ex": "Wil je even de deur dichtdoen?",
+          "exEn": "Would you close the door for a moment?",
+          "blank": "even",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "polite-requests.3",
+          "fr": "Kunt u mij alstublieft de weg wijzen?",
+          "en": "Could you please show me the way?",
+          "note": "The formal please agrees with u.",
+          "ex": "Kunt u mij alstublieft de weg wijzen?",
+          "exEn": "Could you please show me the way?",
+          "blank": "alstublieft",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "polite-requests.4",
+          "fr": "Mag ik u iets vragen?",
+          "en": "May I ask you something?",
+          "note": "Zou u and kunt u address someone formally, while zou je suits familiar address. Even or alstublieft can soften a request. An indirect question is a useful way to ask for information.",
+          "ex": "Mag ik u iets vragen?",
+          "exEn": "May I ask you something?",
+          "blank": "iets vragen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "polite-requests.5",
+          "fr": "Zou je die schaal kunnen doorgeven?",
+          "en": "Could you pass that dish along?",
+          "note": "Zou u and kunt u address someone formally, while zou je suits familiar address. Even or alstublieft can soften a request. An indirect question is a useful way to ask for information.",
+          "ex": "Zou je die schaal kunnen doorgeven?",
+          "exEn": "Could you pass that dish along?",
+          "blank": "doorgeven",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "polite-requests.6",
+          "fr": "Ik zou graag willen weten wanneer de trein gaat.",
+          "en": "I would like to know when the train leaves.",
+          "note": "Zou u and kunt u address someone formally, while zou je suits familiar address. Even or alstublieft can soften a request. An indirect question is a useful way to ask for information.",
+          "ex": "Ik zou graag willen weten wanneer de trein gaat.",
+          "exEn": "I would like to know when the train leaves.",
+          "blank": "wanneer",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "polite-requests.7",
+          "fr": "Wilt u hier een handtekening zetten?",
+          "en": "Would you sign here?",
+          "note": "Zou u and kunt u address someone formally, while zou je suits familiar address. Even or alstublieft can soften a request. An indirect question is a useful way to ask for information.",
+          "ex": "Wilt u hier een handtekening zetten?",
+          "exEn": "Would you sign here?",
+          "blank": "zetten",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "polite-requests.8",
+          "fr": "Kun je de lamp aandoen, alsjeblieft?",
+          "en": "Could you switch on the light, please?",
+          "note": "Zou u and kunt u address someone formally, while zou je suits familiar address. Even or alstublieft can soften a request. An indirect question is a useful way to ask for information.",
+          "ex": "Kun je de lamp aandoen, alsjeblieft?",
+          "exEn": "Could you switch on the light, please?",
+          "blank": "aandoen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "polite-requests.9",
+          "fr": "Is het mogelijk om later te komen?",
+          "en": "Is it possible to come later?",
+          "note": "Zou u and kunt u address someone formally, while zou je suits familiar address. Even or alstublieft can soften a request. An indirect question is a useful way to ask for information.",
+          "ex": "Is het mogelijk om later te komen?",
+          "exEn": "Is it possible to come later?",
+          "blank": "te komen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "polite-requests.10",
+          "fr": "Zou u de uitleg kort willen herhalen?",
+          "en": "Would you briefly repeat the explanation?",
+          "note": "Zou u and kunt u address someone formally, while zou je suits familiar address. Even or alstublieft can soften a request. An indirect question is a useful way to ask for information.",
+          "ex": "Zou u de uitleg kort willen herhalen?",
+          "exEn": "Would you briefly repeat the explanation?",
+          "blank": "herhalen",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "polite-requests.p1",
+          "fr": "Kunt u mij ___ de weg wijzen?",
+          "en": "alstublieft",
+          "ex": "Kunt u mij alstublieft de weg wijzen?",
+          "exEn": "Could you please show me the way?",
+          "options": [
+            "dankjewel",
+            "welterusten",
+            "gefeliciteerd"
+          ],
+          "mode": "recognition",
+          "ask": "Kunt u mij ___ de weg wijzen? — Choose the polite “please” that matches u."
+        },
+        {
+          "id": "polite-requests.p2",
+          "fr": "Zou je die schaal kunnen doorgeven?",
+          "en": "Could you pass that dish along?",
+          "ex": "Zou je die schaal kunnen doorgeven?",
+          "exEn": "Could you pass that dish along?",
+          "options": [
+            "Could you wash that dish?",
+            "Could you fill that dish?",
+            "Could you buy that dish?"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "polite-requests.p3",
+          "fr": "Mag ik uw pen even lenen?",
+          "en": "May I borrow your pen for a moment?",
+          "ex": "Mag ik uw pen even lenen?",
+          "exEn": "May I borrow your pen for a moment?",
+          "options": [
+            "May I keep your pen forever?",
+            "Would you like to borrow my pen?",
+            "Did you lose your pen?"
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "informal-messages",
+      "category": "register",
+      "level": "A2",
+      "teaching": {
+        "rule": "Between friends a short message can open with hoi or hé and close with groetjes, tot zo or tot straks. Some people write mss for misschien or ff for even in informal chats.",
+        "examples": [
+          {
+            "fr": "Hé Noor, ben je al onderweg?",
+            "en": "Hey Noor, are you already on your way?",
+            "note": "Between friends a short message can open with hoi or hé and close with groetjes, tot zo or tot straks. Some people write mss for misschien or ff for even in informal chats."
+          },
+          {
+            "fr": "Ik ben ff buiten.",
+            "en": "I am outside for a moment.",
+            "note": "Ff is a casual written form of even."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Mss kom ik iets later.",
+            "en": "Maybe I will arrive a bit later.",
+            "note": "Mss expresses uncertainty."
+          }
+        ],
+        "commonMistake": "Read abbreviations with the whole message. Tot zo signals a meeting quite soon and differs from a farewell for a long absence."
+      },
+      "items": [
+        {
+          "id": "informal-messages.1",
+          "fr": "Hé Noor, ben je al onderweg?",
+          "en": "Hey Noor, are you already on your way?",
+          "note": "Between friends a short message can open with hoi or hé and close with groetjes, tot zo or tot straks. Some people write mss for misschien or ff for even in informal chats.",
+          "ex": "Hé Noor, ben je al onderweg?",
+          "exEn": "Hey Noor, are you already on your way?",
+          "blank": "Hé",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "informal-messages.2",
+          "fr": "Ik ben ff buiten.",
+          "en": "I am outside for a moment.",
+          "note": "Ff is a casual written form of even.",
+          "ex": "Ik ben ff buiten.",
+          "exEn": "I am outside for a moment.",
+          "blank": "ff",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "informal-messages.3",
+          "fr": "Mss kom ik iets later.",
+          "en": "Maybe I will arrive a bit later.",
+          "note": "Mss expresses uncertainty.",
+          "ex": "Mss kom ik iets later.",
+          "exEn": "Maybe I will arrive a bit later.",
+          "blank": "Mss",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "informal-messages.4",
+          "fr": "Groetjes van ons allemaal!",
+          "en": "Best wishes from all of us!",
+          "note": "Between friends a short message can open with hoi or hé and close with groetjes, tot zo or tot straks. Some people write mss for misschien or ff for even in informal chats.",
+          "ex": "Groetjes van ons allemaal!",
+          "exEn": "Best wishes from all of us!",
+          "blank": "Groetjes",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "informal-messages.5",
+          "fr": "Ik app je straks het adres.",
+          "en": "I will message you the address later.",
+          "note": "Between friends a short message can open with hoi or hé and close with groetjes, tot zo or tot straks. Some people write mss for misschien or ff for even in informal chats.",
+          "ex": "Ik app je straks het adres.",
+          "exEn": "I will message you the address later.",
+          "blank": "straks",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "informal-messages.6",
+          "fr": "Ben er over vijf minuten. Tot zo!",
+          "en": "I will be there in five minutes. See you soon!",
+          "note": "Between friends a short message can open with hoi or hé and close with groetjes, tot zo or tot straks. Some people write mss for misschien or ff for even in informal chats.",
+          "ex": "Ben er over vijf minuten. Tot zo!",
+          "exEn": "I will be there in five minutes. See you soon!",
+          "blank": "Tot zo",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "informal-messages.7",
+          "fr": "Dankjewel voor je berichtje!",
+          "en": "Thanks for your message!",
+          "note": "Between friends a short message can open with hoi or hé and close with groetjes, tot zo or tot straks. Some people write mss for misschien or ff for even in informal chats.",
+          "ex": "Dankjewel voor je berichtje!",
+          "exEn": "Thanks for your message!",
+          "blank": "Dankjewel",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "informal-messages.8",
+          "fr": "Ik ben bij de ingang. Waar ben jij?",
+          "en": "I am at the entrance. Where are you?",
+          "note": "Between friends a short message can open with hoi or hé and close with groetjes, tot zo or tot straks. Some people write mss for misschien or ff for even in informal chats.",
+          "ex": "Ik ben bij de ingang. Waar ben jij?",
+          "exEn": "I am at the entrance. Where are you?",
+          "blank": "jij",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "informal-messages.9",
+          "fr": "Stuur je nog een foto?",
+          "en": "Will you send another photo?",
+          "note": "Between friends a short message can open with hoi or hé and close with groetjes, tot zo or tot straks. Some people write mss for misschien or ff for even in informal chats.",
+          "ex": "Stuur je nog een foto?",
+          "exEn": "Will you send another photo?",
+          "blank": "foto",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "informal-messages.10",
+          "fr": "Doei en succes morgen!",
+          "en": "Bye and good luck tomorrow!",
+          "note": "Between friends a short message can open with hoi or hé and close with groetjes, tot zo or tot straks. Some people write mss for misschien or ff for even in informal chats.",
+          "ex": "Doei en succes morgen!",
+          "exEn": "Bye and good luck tomorrow!",
+          "blank": "Doei",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "informal-messages.p1",
+          "fr": "Ik ben ff buiten.",
+          "en": "even",
+          "ex": "Ik ben ff buiten.",
+          "exEn": "I am outside for a moment.",
+          "options": [
+            "eerst",
+            "vaak",
+            "verder"
+          ],
+          "mode": "recognition",
+          "ask": "Ik ben ff buiten. — Which full word fits ff here?"
+        },
+        {
+          "id": "informal-messages.p2",
+          "fr": "Ben er over vijf minuten. Tot zo!",
+          "en": "very soon",
+          "ex": "Ben er over vijf minuten. Tot zo!",
+          "exEn": "I will be there in five minutes. See you soon!",
+          "options": [
+            "next year",
+            "much later this week",
+            "after a long trip"
+          ],
+          "mode": "recognition",
+          "ask": "Ben er over vijf minuten. Tot zo! — When does the writer expect to meet the reader?"
+        },
+        {
+          "id": "informal-messages.p3",
+          "fr": "Ik kom mss na het eten langs.",
+          "en": "It is a possibility.",
+          "ex": "Ik kom mss na het eten langs.",
+          "exEn": "I might come by after dinner.",
+          "options": [
+            "It is a confirmed booking.",
+            "It has been cancelled.",
+            "The writer is already there."
+          ],
+          "mode": "recognition",
+          "ask": "Ik kom mss na het eten langs. — What does the writer say about the visit?"
+        }
+      ]
+    },
+    {
+      "id": "softening-even-maar-eens",
+      "category": "register",
+      "level": "A2",
+      "teaching": {
+        "rule": "Even can make a request sound like a small favour, maar can give friendly permission and eens can invite someone to try or look. Tone and situation matter. These words have other uses elsewhere.",
+        "examples": [
+          {
+            "fr": "Kun je even meekijken?",
+            "en": "Could you take a quick look with me?",
+            "note": "Even can make a request sound like a small favour, maar can give friendly permission and eens can invite someone to try or look. Tone and situation matter. These words have other uses elsewhere."
+          },
+          {
+            "fr": "Kom maar binnen, de deur is open.",
+            "en": "Come on in, the door is open.",
+            "note": "Even can make a request sound like a small favour, maar can give friendly permission and eens can invite someone to try or look. Tone and situation matter. These words have other uses elsewhere."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Proef eens van de soep.",
+            "en": "Give the soup a try.",
+            "note": "Eens encourages an attempt here."
+          }
+        ],
+        "commonMistake": "Maar in Kom maar binnen encourages or reassures. Substituting the English word “but” gives a misleading reading."
+      },
+      "items": [
+        {
+          "id": "softening-even-maar-eens.1",
+          "fr": "Kun je even meekijken?",
+          "en": "Could you take a quick look with me?",
+          "note": "Even can make a request sound like a small favour, maar can give friendly permission and eens can invite someone to try or look. Tone and situation matter. These words have other uses elsewhere.",
+          "ex": "Kun je even meekijken?",
+          "exEn": "Could you take a quick look with me?",
+          "blank": "even",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "softening-even-maar-eens.2",
+          "fr": "Kom maar binnen, de deur is open.",
+          "en": "Come on in, the door is open.",
+          "note": "Even can make a request sound like a small favour, maar can give friendly permission and eens can invite someone to try or look. Tone and situation matter. These words have other uses elsewhere.",
+          "ex": "Kom maar binnen, de deur is open.",
+          "exEn": "Come on in, the door is open.",
+          "blank": "maar",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "softening-even-maar-eens.3",
+          "fr": "Proef eens van de soep.",
+          "en": "Give the soup a try.",
+          "note": "Eens encourages an attempt here.",
+          "ex": "Proef eens van de soep.",
+          "exEn": "Give the soup a try.",
+          "blank": "eens",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "softening-even-maar-eens.4",
+          "fr": "Geef me even de sleutel, alsjeblieft.",
+          "en": "Could you hand me the key for a moment, please?",
+          "note": "Even can make a request sound like a small favour, maar can give friendly permission and eens can invite someone to try or look. Tone and situation matter. These words have other uses elsewhere.",
+          "ex": "Geef me even de sleutel, alsjeblieft.",
+          "exEn": "Could you hand me the key for a moment, please?",
+          "blank": "even",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "softening-even-maar-eens.5",
+          "fr": "Pak maar een stoel.",
+          "en": "Go ahead and take a chair.",
+          "note": "Even can make a request sound like a small favour, maar can give friendly permission and eens can invite someone to try or look. Tone and situation matter. These words have other uses elsewhere.",
+          "ex": "Pak maar een stoel.",
+          "exEn": "Go ahead and take a chair.",
+          "blank": "maar",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "softening-even-maar-eens.6",
+          "fr": "Kijk eens naar die mooie lucht.",
+          "en": "Have a look at that beautiful sky.",
+          "note": "Even can make a request sound like a small favour, maar can give friendly permission and eens can invite someone to try or look. Tone and situation matter. These words have other uses elsewhere.",
+          "ex": "Kijk eens naar die mooie lucht.",
+          "exEn": "Have a look at that beautiful sky.",
+          "blank": "eens",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "softening-even-maar-eens.7",
+          "fr": "Wacht even, ik kom eraan.",
+          "en": "Wait a moment, I am coming.",
+          "note": "Even can make a request sound like a small favour, maar can give friendly permission and eens can invite someone to try or look. Tone and situation matter. These words have other uses elsewhere.",
+          "ex": "Wacht even, ik kom eraan.",
+          "exEn": "Wait a moment, I am coming.",
+          "blank": "even",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "softening-even-maar-eens.8",
+          "fr": "Zeg het maar als iets niet lukt.",
+          "en": "Just let me know if something does not work.",
+          "note": "Even can make a request sound like a small favour, maar can give friendly permission and eens can invite someone to try or look. Tone and situation matter. These words have other uses elsewhere.",
+          "ex": "Zeg het maar als iets niet lukt.",
+          "exEn": "Just let me know if something does not work.",
+          "blank": "maar",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "softening-even-maar-eens.9",
+          "fr": "Lees deze zin eens hardop.",
+          "en": "Try reading this sentence aloud.",
+          "note": "Even can make a request sound like a small favour, maar can give friendly permission and eens can invite someone to try or look. Tone and situation matter. These words have other uses elsewhere.",
+          "ex": "Lees deze zin eens hardop.",
+          "exEn": "Try reading this sentence aloud.",
+          "blank": "eens",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "softening-even-maar-eens.10",
+          "fr": "Bel me even als je thuis bent.",
+          "en": "Give me a quick call when you get home.",
+          "note": "Even can make a request sound like a small favour, maar can give friendly permission and eens can invite someone to try or look. Tone and situation matter. These words have other uses elsewhere.",
+          "ex": "Bel me even als je thuis bent.",
+          "exEn": "Give me a quick call when you get home.",
+          "blank": "even",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "softening-even-maar-eens.p1",
+          "fr": "Kom maar binnen, de deur is open.",
+          "en": "encourages the person to enter",
+          "ex": "Kom maar binnen, de deur is open.",
+          "exEn": "Come on in, the door is open.",
+          "options": [
+            "limits entry to once",
+            "forbids the person to enter",
+            "contrasts two doors"
+          ],
+          "mode": "recognition",
+          "ask": "Kom maar binnen, de deur is open. — What does maar do in this invitation?"
+        },
+        {
+          "id": "softening-even-maar-eens.p2",
+          "fr": "Proef eens van de soep.",
+          "en": "try the soup",
+          "ex": "Proef eens van de soep.",
+          "exEn": "Give the soup a try.",
+          "options": [
+            "finish every drop",
+            "leave the soup alone",
+            "cook a second soup"
+          ],
+          "mode": "recognition",
+          "ask": "Proef eens van de soep. — What is the listener being invited to do?"
+        },
+        {
+          "id": "softening-even-maar-eens.p3",
+          "fr": "Ga maar zitten; ik haal de koffie.",
+          "en": "Feel free to sit down.",
+          "ex": "Ga maar zitten; ik haal de koffie.",
+          "exEn": "Go ahead and sit down; I will get the coffee.",
+          "options": [
+            "You must remain standing.",
+            "Sit only if you bring the coffee.",
+            "Nobody is allowed to sit here."
+          ],
+          "mode": "recognition",
+          "ask": "Ga maar zitten; ik haal de koffie. — Which paraphrase preserves the speaker's attitude?"
+        }
+      ]
+    },
+    {
+      "id": "flemish-everyday-recognition",
+      "category": "register",
+      "level": "A2",
+      "teaching": {
+        "rule": "Belgian Dutch and Netherlands Dutch have much vocabulary in common. Belgian speakers may use goesting for a desire and frigo for a fridge. The scene and the rest of the sentence help you interpret the word.",
+        "examples": [
+          {
+            "fr": "Ik heb goesting in een kop koffie.",
+            "en": "I feel like a cup of coffee.",
+            "note": "Belgian Dutch and Netherlands Dutch have much vocabulary in common. Belgian speakers may use goesting for a desire and frigo for a fridge. The scene and the rest of the sentence help you interpret the word."
+          },
+          {
+            "fr": "Zet je tas op het voetpad naast de winkel.",
+            "en": "Put your bag on the pavement next to the shop.",
+            "note": "Belgian Dutch and Netherlands Dutch have much vocabulary in common. Belgian speakers may use goesting for a desire and frigo for a fridge. The scene and the rest of the sentence help you interpret the word."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Er staat nog melk in de frigo.",
+            "en": "There is still milk in the fridge.",
+            "note": "Frigo is an everyday Belgian word for fridge."
+          }
+        ],
+        "commonMistake": "Do not assume every Belgian speaker uses the same words or treat a regional choice as a mistake. Listen for the meaning in context."
+      },
+      "items": [
+        {
+          "id": "flemish-everyday-recognition.1",
+          "fr": "Ik heb goesting in een kop koffie.",
+          "en": "I feel like a cup of coffee.",
+          "note": "Belgian Dutch and Netherlands Dutch have much vocabulary in common. Belgian speakers may use goesting for a desire and frigo for a fridge. The scene and the rest of the sentence help you interpret the word.",
+          "ex": "Ik heb goesting in een kop koffie.",
+          "exEn": "I feel like a cup of coffee.",
+          "blank": "goesting",
+          "testable": false,
+          "alts": []
+        },
+        {
+          "id": "flemish-everyday-recognition.2",
+          "fr": "Zet je tas op het voetpad naast de winkel.",
+          "en": "Put your bag on the pavement next to the shop.",
+          "note": "Belgian Dutch and Netherlands Dutch have much vocabulary in common. Belgian speakers may use goesting for a desire and frigo for a fridge. The scene and the rest of the sentence help you interpret the word.",
+          "ex": "Zet je tas op het voetpad naast de winkel.",
+          "exEn": "Put your bag on the pavement next to the shop.",
+          "blank": "voetpad",
+          "testable": false,
+          "alts": []
+        },
+        {
+          "id": "flemish-everyday-recognition.3",
+          "fr": "Er staat nog melk in de frigo.",
+          "en": "There is still milk in the fridge.",
+          "note": "Frigo is an everyday Belgian word for fridge.",
+          "ex": "Er staat nog melk in de frigo.",
+          "exEn": "There is still milk in the fridge.",
+          "blank": "frigo",
+          "testable": false,
+          "alts": []
+        },
+        {
+          "id": "flemish-everyday-recognition.4",
+          "fr": "Ik neem mijn gsm mee.",
+          "en": "I am taking my mobile phone with me.",
+          "note": "Belgian Dutch and Netherlands Dutch have much vocabulary in common. Belgian speakers may use goesting for a desire and frigo for a fridge. The scene and the rest of the sentence help you interpret the word.",
+          "ex": "Ik neem mijn gsm mee.",
+          "exEn": "I am taking my mobile phone with me.",
+          "blank": "gsm",
+          "testable": false,
+          "alts": []
+        },
+        {
+          "id": "flemish-everyday-recognition.5",
+          "fr": "Zullen we een tas koffie drinken?",
+          "en": "Shall we have a cup of coffee?",
+          "note": "Tas can denote a cup in Belgian usage.",
+          "ex": "Zullen we een tas koffie drinken?",
+          "exEn": "Shall we have a cup of coffee?",
+          "blank": "tas",
+          "testable": false,
+          "alts": []
+        },
+        {
+          "id": "flemish-everyday-recognition.6",
+          "fr": "Mijn nonkel woont in Gent.",
+          "en": "My uncle lives in Ghent.",
+          "note": "Belgian Dutch and Netherlands Dutch have much vocabulary in common. Belgian speakers may use goesting for a desire and frigo for a fridge. The scene and the rest of the sentence help you interpret the word.",
+          "ex": "Mijn nonkel woont in Gent.",
+          "exEn": "My uncle lives in Ghent.",
+          "blank": "nonkel",
+          "testable": false,
+          "alts": []
+        },
+        {
+          "id": "flemish-everyday-recognition.7",
+          "fr": "Mijn oma zit in de zetel te lezen.",
+          "en": "My grandmother is sitting in the armchair reading.",
+          "note": "Belgian Dutch and Netherlands Dutch have much vocabulary in common. Belgian speakers may use goesting for a desire and frigo for a fridge. The scene and the rest of the sentence help you interpret the word.",
+          "ex": "Mijn oma zit in de zetel te lezen.",
+          "exEn": "My grandmother is sitting in the armchair reading.",
+          "blank": "zetel",
+          "testable": false,
+          "alts": []
+        },
+        {
+          "id": "flemish-everyday-recognition.8",
+          "fr": "Op de hoek is een frituur.",
+          "en": "There is a chip shop on the corner.",
+          "note": "Belgian Dutch and Netherlands Dutch have much vocabulary in common. Belgian speakers may use goesting for a desire and frigo for a fridge. The scene and the rest of the sentence help you interpret the word.",
+          "ex": "Op de hoek is een frituur.",
+          "exEn": "There is a chip shop on the corner.",
+          "blank": "frituur",
+          "testable": false,
+          "alts": []
+        },
+        {
+          "id": "flemish-everyday-recognition.9",
+          "fr": "Dag, tot morgen in de klas.",
+          "en": "Bye, see you in class tomorrow.",
+          "note": "The situation makes the farewell meaning clear.",
+          "ex": "Dag, tot morgen in de klas.",
+          "exEn": "Bye, see you in class tomorrow.",
+          "blank": "Dag",
+          "testable": false,
+          "alts": []
+        },
+        {
+          "id": "flemish-everyday-recognition.10",
+          "fr": "Ik koop een biljet voor de trein.",
+          "en": "I buy a ticket for the train.",
+          "note": "Belgian Dutch and Netherlands Dutch have much vocabulary in common. Belgian speakers may use goesting for a desire and frigo for a fridge. The scene and the rest of the sentence help you interpret the word.",
+          "ex": "Ik koop een biljet voor de trein.",
+          "exEn": "I buy a ticket for the train.",
+          "blank": "biljet",
+          "testable": false,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "flemish-everyday-recognition.p1",
+          "fr": "Ik heb goesting in een kop koffie.",
+          "en": "a cup of coffee",
+          "ex": "Ik heb goesting in een kop koffie.",
+          "exEn": "I feel like a cup of coffee.",
+          "options": [
+            "a new coffee machine",
+            "a coffee bill",
+            "the recipe for coffee cake"
+          ],
+          "mode": "recognition",
+          "ask": "Ik heb goesting in een kop koffie. — What does this person want?"
+        },
+        {
+          "id": "flemish-everyday-recognition.p2",
+          "fr": "Zullen we een tas koffie drinken?",
+          "en": "a cup",
+          "ex": "Zullen we een tas koffie drinken?",
+          "exEn": "Shall we have a cup of coffee?",
+          "options": [
+            "a shopping bag",
+            "a handbag",
+            "a suitcase"
+          ],
+          "mode": "recognition",
+          "ask": "Zullen we een tas koffie drinken? — What does tas refer to in this invitation?"
+        },
+        {
+          "id": "flemish-everyday-recognition.p3",
+          "fr": "Het sap staat koud in de frigo.",
+          "en": "in the fridge",
+          "ex": "Het sap staat koud in de frigo.",
+          "exEn": "The juice is chilling in the fridge.",
+          "options": [
+            "on the table",
+            "in the oven",
+            "in a shopping basket"
+          ],
+          "mode": "recognition",
+          "ask": "Het sap staat koud in de frigo. — Where is the juice?"
+        }
+      ]
+    },
+    {
+      "id": "posture-verbs-staan-liggen-zitten",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "Upright objects often staan, flat things can liggen, objects held inside something often zitten and suspended objects hangen. Even the same object can take different verbs depending on its position.",
+        "examples": [
+          {
+            "fr": "De fles staat rechtop naast het bord.",
+            "en": "The bottle stands upright beside the plate.",
+            "note": "Upright objects often staan, flat things can liggen, objects held inside something often zitten and suspended objects hangen. Even the same object can take different verbs depending on its position."
+          },
+          {
+            "fr": "De brief ligt plat op de mat.",
+            "en": "The letter lies flat on the doormat.",
+            "note": "Upright objects often staan, flat things can liggen, objects held inside something often zitten and suspended objects hangen. Even the same object can take different verbs depending on its position."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Mijn sleutel zit in het slot.",
+            "en": "My key is in the lock.",
+            "note": "Zit describes an object held in place."
+          }
+        ],
+        "commonMistake": "A book can lie flat on a table and stand upright on a shelf. The noun alone does not always determine the most natural verb."
+      },
+      "items": [
+        {
+          "id": "posture-verbs-staan-liggen-zitten.1",
+          "fr": "De fles staat rechtop naast het bord.",
+          "en": "The bottle stands upright beside the plate.",
+          "note": "Upright objects often staan, flat things can liggen, objects held inside something often zitten and suspended objects hangen. Even the same object can take different verbs depending on its position.",
+          "ex": "De fles staat rechtop naast het bord.",
+          "exEn": "The bottle stands upright beside the plate.",
+          "blank": "staat",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "posture-verbs-staan-liggen-zitten.2",
+          "fr": "De brief ligt plat op de mat.",
+          "en": "The letter lies flat on the doormat.",
+          "note": "Upright objects often staan, flat things can liggen, objects held inside something often zitten and suspended objects hangen. Even the same object can take different verbs depending on its position.",
+          "ex": "De brief ligt plat op de mat.",
+          "exEn": "The letter lies flat on the doormat.",
+          "blank": "ligt",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "posture-verbs-staan-liggen-zitten.3",
+          "fr": "Mijn sleutel zit in het slot.",
+          "en": "My key is in the lock.",
+          "note": "Zit describes an object held in place.",
+          "ex": "Mijn sleutel zit in het slot.",
+          "exEn": "My key is in the lock.",
+          "blank": "zit",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "posture-verbs-staan-liggen-zitten.4",
+          "fr": "Het schilderij hangt boven de bank.",
+          "en": "The painting hangs above the sofa.",
+          "note": "Upright objects often staan, flat things can liggen, objects held inside something often zitten and suspended objects hangen. Even the same object can take different verbs depending on its position.",
+          "ex": "Het schilderij hangt boven de bank.",
+          "exEn": "The painting hangs above the sofa.",
+          "blank": "hangt",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "posture-verbs-staan-liggen-zitten.5",
+          "fr": "De suikerpot staat op tafel.",
+          "en": "The sugar bowl is on the table.",
+          "note": "Upright objects often staan, flat things can liggen, objects held inside something often zitten and suspended objects hangen. Even the same object can take different verbs depending on its position.",
+          "ex": "De suikerpot staat op tafel.",
+          "exEn": "The sugar bowl is on the table.",
+          "blank": "staat",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "posture-verbs-staan-liggen-zitten.6",
+          "fr": "Het kleed ligt op de vloer.",
+          "en": "The rug lies on the floor.",
+          "note": "Upright objects often staan, flat things can liggen, objects held inside something often zitten and suspended objects hangen. Even the same object can take different verbs depending on its position.",
+          "ex": "Het kleed ligt op de vloer.",
+          "exEn": "The rug lies on the floor.",
+          "blank": "ligt",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "posture-verbs-staan-liggen-zitten.7",
+          "fr": "Er zit zand in mijn schoen.",
+          "en": "There is sand in my shoe.",
+          "note": "Upright objects often staan, flat things can liggen, objects held inside something often zitten and suspended objects hangen. Even the same object can take different verbs depending on its position.",
+          "ex": "Er zit zand in mijn schoen.",
+          "exEn": "There is sand in my shoe.",
+          "blank": "zit",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "posture-verbs-staan-liggen-zitten.8",
+          "fr": "De jassen hangen aan de kapstok.",
+          "en": "The coats hang on the coat rack.",
+          "note": "Upright objects often staan, flat things can liggen, objects held inside something often zitten and suspended objects hangen. Even the same object can take different verbs depending on its position.",
+          "ex": "De jassen hangen aan de kapstok.",
+          "exEn": "The coats hang on the coat rack.",
+          "blank": "hangen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "posture-verbs-staan-liggen-zitten.9",
+          "fr": "De boeken staan rechtop op de plank.",
+          "en": "The books stand upright on the shelf.",
+          "note": "Upright objects often staan, flat things can liggen, objects held inside something often zitten and suspended objects hangen. Even the same object can take different verbs depending on its position.",
+          "ex": "De boeken staan rechtop op de plank.",
+          "exEn": "The books stand upright on the shelf.",
+          "blank": "staan",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "posture-verbs-staan-liggen-zitten.10",
+          "fr": "De plank ligt plat op de grond.",
+          "en": "The plank lies flat on the ground.",
+          "note": "Upright objects often staan, flat things can liggen, objects held inside something often zitten and suspended objects hangen. Even the same object can take different verbs depending on its position.",
+          "ex": "De plank ligt plat op de grond.",
+          "exEn": "The plank lies flat on the ground.",
+          "blank": "ligt",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "posture-verbs-staan-liggen-zitten.p1",
+          "fr": "De fles ___ rechtop naast het bord.",
+          "en": "staat",
+          "ex": "De fles staat rechtop naast het bord.",
+          "exEn": "The bottle stands upright beside the plate.",
+          "options": [
+            "hangt",
+            "ligt",
+            "zitten"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “The bottle stands upright beside the plate.”: De fles ___ rechtop naast het bord."
+        },
+        {
+          "id": "posture-verbs-staan-liggen-zitten.p2",
+          "fr": "Mijn sleutel ___ in het slot.",
+          "en": "zit",
+          "ex": "Mijn sleutel zit in het slot.",
+          "exEn": "My key is in the lock.",
+          "options": [
+            "hangt",
+            "ligt",
+            "loopt"
+          ],
+          "mode": "recognition",
+          "ask": "Mijn sleutel ___ in het slot. — Which verb most naturally describes a key inserted and held in place?"
+        },
+        {
+          "id": "posture-verbs-staan-liggen-zitten.p3",
+          "fr": "De foto ___ aan een spijker in de muur.",
+          "en": "hangt",
+          "ex": "De foto hangt aan een spijker in de muur.",
+          "exEn": "The photo hangs from a nail in the wall.",
+          "options": [
+            "ligt",
+            "staat",
+            "zitten"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “The photo hangs from a nail in the wall.”: De foto ___ aan een spijker in de muur."
+        }
+      ]
+    },
+    {
+      "id": "adverbs-and-degree-words",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "Many Dutch adjectives act as adverbs without changing form. Degree words such as erg, vrij and te modify a quality. Frequency words such as vaak and nooit say how often something happens.",
+        "examples": [
+          {
+            "fr": "Ze praat zacht in de gang.",
+            "en": "She speaks softly in the corridor.",
+            "note": "Many Dutch adjectives act as adverbs without changing form. Degree words such as erg, vrij and te modify a quality. Frequency words such as vaak and nooit say how often something happens."
+          },
+          {
+            "fr": "Deze thee is te heet voor mij.",
+            "en": "This tea is too hot for me.",
+            "note": "Many Dutch adjectives act as adverbs without changing form. Degree words such as erg, vrij and te modify a quality. Frequency words such as vaak and nooit say how often something happens."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Vaak lees ik nog voor het slapen.",
+            "en": "I often read before sleeping.",
+            "note": "With vaak first, the finite verb precedes ik."
+          }
+        ],
+        "commonMistake": "Heel in heel snel intensifies speed. Snel in hij rijdt snel describes how he drives and normally has no -e ending."
+      },
+      "items": [
+        {
+          "id": "adverbs-and-degree-words.1",
+          "fr": "Ze praat zacht in de gang.",
+          "en": "She speaks softly in the corridor.",
+          "note": "Many Dutch adjectives act as adverbs without changing form. Degree words such as erg, vrij and te modify a quality. Frequency words such as vaak and nooit say how often something happens.",
+          "ex": "Ze praat zacht in de gang.",
+          "exEn": "She speaks softly in the corridor.",
+          "blank": "zacht",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "adverbs-and-degree-words.2",
+          "fr": "Deze thee is te heet voor mij.",
+          "en": "This tea is too hot for me.",
+          "note": "Many Dutch adjectives act as adverbs without changing form. Degree words such as erg, vrij and te modify a quality. Frequency words such as vaak and nooit say how often something happens.",
+          "ex": "Deze thee is te heet voor mij.",
+          "exEn": "This tea is too hot for me.",
+          "blank": "te",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "adverbs-and-degree-words.3",
+          "fr": "Vaak lees ik nog voor het slapen.",
+          "en": "I often read before sleeping.",
+          "note": "With vaak first, the finite verb precedes ik.",
+          "ex": "Vaak lees ik nog voor het slapen.",
+          "exEn": "I often read before sleeping.",
+          "blank": "Vaak",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "adverbs-and-degree-words.4",
+          "fr": "Het is vrij rustig in de trein.",
+          "en": "It is fairly quiet on the train.",
+          "note": "Many Dutch adjectives act as adverbs without changing form. Degree words such as erg, vrij and te modify a quality. Frequency words such as vaak and nooit say how often something happens.",
+          "ex": "Het is vrij rustig in de trein.",
+          "exEn": "It is fairly quiet on the train.",
+          "blank": "vrij",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "adverbs-and-degree-words.5",
+          "fr": "Mijn broer komt altijd op tijd.",
+          "en": "My brother always arrives on time.",
+          "note": "Many Dutch adjectives act as adverbs without changing form. Degree words such as erg, vrij and te modify a quality. Frequency words such as vaak and nooit say how often something happens.",
+          "ex": "Mijn broer komt altijd op tijd.",
+          "exEn": "My brother always arrives on time.",
+          "blank": "altijd",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "adverbs-and-degree-words.6",
+          "fr": "Ik eet nooit vis.",
+          "en": "I never eat fish.",
+          "note": "Many Dutch adjectives act as adverbs without changing form. Degree words such as erg, vrij and te modify a quality. Frequency words such as vaak and nooit say how often something happens.",
+          "ex": "Ik eet nooit vis.",
+          "exEn": "I never eat fish.",
+          "blank": "nooit",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "adverbs-and-degree-words.7",
+          "fr": "Die vraag is best moeilijk.",
+          "en": "That question is quite difficult.",
+          "note": "Many Dutch adjectives act as adverbs without changing form. Degree words such as erg, vrij and te modify a quality. Frequency words such as vaak and nooit say how often something happens.",
+          "ex": "Die vraag is best moeilijk.",
+          "exEn": "That question is quite difficult.",
+          "blank": "best",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "adverbs-and-degree-words.8",
+          "fr": "Ze zingt erg mooi.",
+          "en": "She sings very beautifully.",
+          "note": "Many Dutch adjectives act as adverbs without changing form. Degree words such as erg, vrij and te modify a quality. Frequency words such as vaak and nooit say how often something happens.",
+          "ex": "Ze zingt erg mooi.",
+          "exEn": "She sings very beautifully.",
+          "blank": "erg",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "adverbs-and-degree-words.9",
+          "fr": "Het waait nogal hard.",
+          "en": "The wind is blowing rather hard.",
+          "note": "Many Dutch adjectives act as adverbs without changing form. Degree words such as erg, vrij and te modify a quality. Frequency words such as vaak and nooit say how often something happens.",
+          "ex": "Het waait nogal hard.",
+          "exEn": "The wind is blowing rather hard.",
+          "blank": "nogal",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "adverbs-and-degree-words.10",
+          "fr": "Soms nemen we een andere weg.",
+          "en": "Sometimes we take a different route.",
+          "note": "Many Dutch adjectives act as adverbs without changing form. Degree words such as erg, vrij and te modify a quality. Frequency words such as vaak and nooit say how often something happens.",
+          "ex": "Soms nemen we een andere weg.",
+          "exEn": "Sometimes we take a different route.",
+          "blank": "Soms",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "adverbs-and-degree-words.p1",
+          "fr": "Deze thee is te heet om te drinken.",
+          "en": "The heat exceeds what is comfortable for drinking.",
+          "ex": "Deze thee is te heet voor mij.",
+          "exEn": "This tea is too hot for me.",
+          "options": [
+            "The tea is just warm enough.",
+            "The tea is cooling quickly.",
+            "It is always served at this temperature."
+          ],
+          "mode": "recognition",
+          "ask": "Deze thee is te heet om te drinken. — What does te tell us?"
+        },
+        {
+          "id": "adverbs-and-degree-words.p2",
+          "fr": "Ik eet nooit vis.",
+          "en": "I never eat fish.",
+          "ex": "Ik eet nooit vis.",
+          "exEn": "I never eat fish.",
+          "options": [
+            "I rarely eat fish.",
+            "I often eat fish.",
+            "I always eat fish."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "adverbs-and-degree-words.p3",
+          "fr": "Hij loopt heel ___ over het ijs.",
+          "en": "langzaam",
+          "ex": "Hij loopt heel langzaam over het ijs.",
+          "exEn": "He walks very slowly across the ice.",
+          "options": [
+            "langzame",
+            "langzamer",
+            "langzaamst"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “He walks very slowly across the ice.”: Hij loopt heel ___ over het ijs."
+        }
+      ]
+    },
+    {
+      "id": "quantifiers-and-measure-phrases",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "A measure often goes directly before its contents, as in een liter melk. Units such as kilo and liter commonly remain singular after a number. Genoeg and een paar describe amount, while elk selects individuals.",
+        "examples": [
+          {
+            "fr": "We kopen twee kilo appels.",
+            "en": "We buy two kilos of apples.",
+            "note": "A measure often goes directly before its contents, as in een liter melk. Units such as kilo and liter commonly remain singular after a number. Genoeg and een paar describe amount, while elk selects individuals."
+          },
+          {
+            "fr": "Er is een liter melk over.",
+            "en": "There is a litre of milk left.",
+            "note": "A measure often goes directly before its contents, as in een liter melk. Units such as kilo and liter commonly remain singular after a number. Genoeg and een paar describe amount, while elk selects individuals."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ik neem twee van de appels mee.",
+            "en": "I will take two of the apples along.",
+            "note": "This selects individuals from a known group."
+          }
+        ],
+        "commonMistake": "Twee kilo appels measures weight. Twee van de appels picks out two individual apples from a known group."
+      },
+      "items": [
+        {
+          "id": "quantifiers-and-measure-phrases.1",
+          "fr": "We kopen twee kilo appels.",
+          "en": "We buy two kilos of apples.",
+          "note": "A measure often goes directly before its contents, as in een liter melk. Units such as kilo and liter commonly remain singular after a number. Genoeg and een paar describe amount, while elk selects individuals.",
+          "ex": "We kopen twee kilo appels.",
+          "exEn": "We buy two kilos of apples.",
+          "blank": "kilo",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "quantifiers-and-measure-phrases.2",
+          "fr": "Er is een liter melk over.",
+          "en": "There is a litre of milk left.",
+          "note": "A measure often goes directly before its contents, as in een liter melk. Units such as kilo and liter commonly remain singular after a number. Genoeg and een paar describe amount, while elk selects individuals.",
+          "ex": "Er is een liter melk over.",
+          "exEn": "There is a litre of milk left.",
+          "blank": "melk",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "quantifiers-and-measure-phrases.3",
+          "fr": "Ik neem twee van de appels mee.",
+          "en": "I will take two of the apples along.",
+          "note": "This selects individuals from a known group.",
+          "ex": "Ik neem twee van de appels mee.",
+          "exEn": "I will take two of the apples along.",
+          "blank": "van",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "quantifiers-and-measure-phrases.4",
+          "fr": "Hebben we genoeg stoelen voor iedereen?",
+          "en": "Do we have enough chairs for everyone?",
+          "note": "A measure often goes directly before its contents, as in een liter melk. Units such as kilo and liter commonly remain singular after a number. Genoeg and een paar describe amount, while elk selects individuals.",
+          "ex": "Hebben we genoeg stoelen voor iedereen?",
+          "exEn": "Do we have enough chairs for everyone?",
+          "blank": "genoeg",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "quantifiers-and-measure-phrases.5",
+          "fr": "Ik leg een paar boeken apart.",
+          "en": "I set aside a couple of books.",
+          "note": "A measure often goes directly before its contents, as in een liter melk. Units such as kilo and liter commonly remain singular after a number. Genoeg and een paar describe amount, while elk selects individuals.",
+          "ex": "Ik leg een paar boeken apart.",
+          "exEn": "I set aside a couple of books.",
+          "blank": "paar",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "quantifiers-and-measure-phrases.6",
+          "fr": "Elk kind krijgt een kaart.",
+          "en": "Each child receives a card.",
+          "note": "A measure often goes directly before its contents, as in een liter melk. Units such as kilo and liter commonly remain singular after a number. Genoeg and een paar describe amount, while elk selects individuals.",
+          "ex": "Elk kind krijgt een kaart.",
+          "exEn": "Each child receives a card.",
+          "blank": "Elk",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "quantifiers-and-measure-phrases.7",
+          "fr": "Er zit maar weinig suiker in de thee.",
+          "en": "There is only a little sugar in the tea.",
+          "note": "A measure often goes directly before its contents, as in een liter melk. Units such as kilo and liter commonly remain singular after a number. Genoeg and een paar describe amount, while elk selects individuals.",
+          "ex": "Er zit maar weinig suiker in de thee.",
+          "exEn": "There is only a little sugar in the tea.",
+          "blank": "weinig",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "quantifiers-and-measure-phrases.8",
+          "fr": "Alle gasten zijn binnen.",
+          "en": "All the guests are inside.",
+          "note": "A measure often goes directly before its contents, as in een liter melk. Units such as kilo and liter commonly remain singular after a number. Genoeg and een paar describe amount, while elk selects individuals.",
+          "ex": "Alle gasten zijn binnen.",
+          "exEn": "All the guests are inside.",
+          "blank": "Alle",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "quantifiers-and-measure-phrases.9",
+          "fr": "Heeft iemand iets gezien?",
+          "en": "Has anyone seen anything?",
+          "note": "A measure often goes directly before its contents, as in een liter melk. Units such as kilo and liter commonly remain singular after a number. Genoeg and een paar describe amount, while elk selects individuals.",
+          "ex": "Heeft iemand iets gezien?",
+          "exEn": "Has anyone seen anything?",
+          "blank": "iemand",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "quantifiers-and-measure-phrases.10",
+          "fr": "Ze zijn allemaal op tijd gekomen.",
+          "en": "They all arrived on time.",
+          "note": "A measure often goes directly before its contents, as in een liter melk. Units such as kilo and liter commonly remain singular after a number. Genoeg and een paar describe amount, while elk selects individuals.",
+          "ex": "Ze zijn allemaal op tijd gekomen.",
+          "exEn": "They all arrived on time.",
+          "blank": "allemaal",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "quantifiers-and-measure-phrases.p1",
+          "fr": "We kopen twee kilo appels.",
+          "en": "the weight of the apples",
+          "ex": "We kopen twee kilo appels.",
+          "exEn": "We buy two kilos of apples.",
+          "options": [
+            "two individual apples",
+            "the number of bags",
+            "the price per apple"
+          ],
+          "mode": "recognition",
+          "ask": "We kopen twee kilo appels. — What is being measured?"
+        },
+        {
+          "id": "quantifiers-and-measure-phrases.p2",
+          "fr": "Ik neem twee ___ de appels mee.",
+          "en": "van",
+          "ex": "Ik neem twee van de appels mee.",
+          "exEn": "I will take two of the apples along.",
+          "options": [
+            "voor",
+            "sinds",
+            "door"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “I will take two of the apples along.”: Ik neem twee ___ de appels mee."
+        },
+        {
+          "id": "quantifiers-and-measure-phrases.p3",
+          "fr": "Voor de soep heb ik drie liter water nodig.",
+          "en": "three litres of water",
+          "ex": "Voor de soep heb ik drie liter water nodig.",
+          "exEn": "I need three litres of water for the soup.",
+          "options": [
+            "one third of a litre of water",
+            "three glasses of water",
+            "thirteen litres of water"
+          ],
+          "mode": "recognition",
+          "ask": "Voor de soep heb ik drie liter water nodig. — Which amount is needed?"
+        }
+      ]
+    },
+    {
+      "id": "nog-al-pas-and-negative-words",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "Al means already, nog still, nog niet not yet and niet meer no longer. Pas limits a time or quantity. Niemand, nergens and nooit carry their own negative force in standard Dutch.",
+        "examples": [
+          {
+            "fr": "De bus is al vertrokken.",
+            "en": "The bus has already left.",
+            "note": "Al means already, nog still, nog niet not yet and niet meer no longer. Pas limits a time or quantity. Niemand, nergens and nooit carry their own negative force in standard Dutch."
+          },
+          {
+            "fr": "We hebben nog geen antwoord.",
+            "en": "We do not have an answer yet.",
+            "note": "Al means already, nog still, nog niet not yet and niet meer no longer. Pas limits a time or quantity. Niemand, nergens and nooit carry their own negative force in standard Dutch."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ik drink geen koffie meer.",
+            "en": "I no longer drink coffee.",
+            "note": "Geen ... meer marks a change."
+          }
+        ],
+        "commonMistake": "Geen kaartjes meer means there are no tickets left. Nog geen kaartjes means there are no tickets yet, which leaves open the possibility of that changing."
+      },
+      "items": [
+        {
+          "id": "nog-al-pas-and-negative-words.1",
+          "fr": "De bus is al vertrokken.",
+          "en": "The bus has already left.",
+          "note": "Al means already, nog still, nog niet not yet and niet meer no longer. Pas limits a time or quantity. Niemand, nergens and nooit carry their own negative force in standard Dutch.",
+          "ex": "De bus is al vertrokken.",
+          "exEn": "The bus has already left.",
+          "blank": "al",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "nog-al-pas-and-negative-words.2",
+          "fr": "We hebben nog geen antwoord.",
+          "en": "We do not have an answer yet.",
+          "note": "Al means already, nog still, nog niet not yet and niet meer no longer. Pas limits a time or quantity. Niemand, nergens and nooit carry their own negative force in standard Dutch.",
+          "ex": "We hebben nog geen antwoord.",
+          "exEn": "We do not have an answer yet.",
+          "blank": "nog geen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "nog-al-pas-and-negative-words.3",
+          "fr": "Ik drink geen koffie meer.",
+          "en": "I no longer drink coffee.",
+          "note": "Geen ... meer marks a change.",
+          "ex": "Ik drink geen koffie meer.",
+          "exEn": "I no longer drink coffee.",
+          "blank": "geen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "nog-al-pas-and-negative-words.4",
+          "fr": "De winkel gaat pas om elf uur open.",
+          "en": "The shop does not open until eleven.",
+          "note": "Al means already, nog still, nog niet not yet and niet meer no longer. Pas limits a time or quantity. Niemand, nergens and nooit carry their own negative force in standard Dutch.",
+          "ex": "De winkel gaat pas om elf uur open.",
+          "exEn": "The shop does not open until eleven.",
+          "blank": "pas",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "nog-al-pas-and-negative-words.5",
+          "fr": "Mijn oma rijdt nog zelf.",
+          "en": "My grandmother still drives herself.",
+          "note": "Al means already, nog still, nog niet not yet and niet meer no longer. Pas limits a time or quantity. Niemand, nergens and nooit carry their own negative force in standard Dutch.",
+          "ex": "Mijn oma rijdt nog zelf.",
+          "exEn": "My grandmother still drives herself.",
+          "blank": "nog",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "nog-al-pas-and-negative-words.6",
+          "fr": "Niemand heeft de bal gevonden.",
+          "en": "Nobody has found the ball.",
+          "note": "Al means already, nog still, nog niet not yet and niet meer no longer. Pas limits a time or quantity. Niemand, nergens and nooit carry their own negative force in standard Dutch.",
+          "ex": "Niemand heeft de bal gevonden.",
+          "exEn": "Nobody has found the ball.",
+          "blank": "Niemand",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "nog-al-pas-and-negative-words.7",
+          "fr": "Ik kan mijn bril nergens vinden.",
+          "en": "I cannot find my glasses anywhere.",
+          "note": "Al means already, nog still, nog niet not yet and niet meer no longer. Pas limits a time or quantity. Niemand, nergens and nooit carry their own negative force in standard Dutch.",
+          "ex": "Ik kan mijn bril nergens vinden.",
+          "exEn": "I cannot find my glasses anywhere.",
+          "blank": "nergens",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "nog-al-pas-and-negative-words.8",
+          "fr": "Hij gaat nooit met de auto.",
+          "en": "He never goes by car.",
+          "note": "Al means already, nog still, nog niet not yet and niet meer no longer. Pas limits a time or quantity. Niemand, nergens and nooit carry their own negative force in standard Dutch.",
+          "ex": "Hij gaat nooit met de auto.",
+          "exEn": "He never goes by car.",
+          "blank": "nooit",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "nog-al-pas-and-negative-words.9",
+          "fr": "Er is niets in de doos gebleven.",
+          "en": "Nothing was left in the box.",
+          "note": "Al means already, nog still, nog niet not yet and niet meer no longer. Pas limits a time or quantity. Niemand, nergens and nooit carry their own negative force in standard Dutch.",
+          "ex": "Er is niets in de doos gebleven.",
+          "exEn": "Nothing was left in the box.",
+          "blank": "niets",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "nog-al-pas-and-negative-words.10",
+          "fr": "Ik heb ook geen pen bij me.",
+          "en": "I do not have a pen with me either.",
+          "note": "Al means already, nog still, nog niet not yet and niet meer no longer. Pas limits a time or quantity. Niemand, nergens and nooit carry their own negative force in standard Dutch.",
+          "ex": "Ik heb ook geen pen bij me.",
+          "exEn": "I do not have a pen with me either.",
+          "blank": "geen",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "nog-al-pas-and-negative-words.p1",
+          "fr": "We hebben nog geen antwoord.",
+          "en": "We do not have an answer yet.",
+          "ex": "We hebben nog geen antwoord.",
+          "exEn": "We do not have an answer yet.",
+          "options": [
+            "We already have an answer.",
+            "We are no longer allowed to answer.",
+            "We have never needed an answer."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "nog-al-pas-and-negative-words.p2",
+          "fr": "De winkel gaat pas om elf uur open.",
+          "en": "It does not open until eleven.",
+          "ex": "De winkel gaat pas om elf uur open.",
+          "exEn": "The shop does not open until eleven.",
+          "options": [
+            "It closes at eleven.",
+            "It already opens before eleven.",
+            "It opens for only eleven minutes."
+          ],
+          "mode": "recognition",
+          "ask": "De winkel gaat pas om elf uur open. — What does pas indicate here?"
+        },
+        {
+          "id": "nog-al-pas-and-negative-words.p3",
+          "fr": "Wij wonen hier niet meer.",
+          "en": "We no longer live here.",
+          "ex": "Wij wonen hier niet meer.",
+          "exEn": "We no longer live here.",
+          "options": [
+            "We do not live here yet.",
+            "We still live here.",
+            "We have never lived here."
+          ],
+          "mode": "recognition"
+        }
+      ]
     }
   ]
 }

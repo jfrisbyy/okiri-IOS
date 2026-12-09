@@ -16321,6 +16321,1825 @@
           "exEn": "We are going to a match."
         }
       ]
+    },
+    {
+      "id": "describing-people",
+      "level": "A2",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "Describe visible features with ma and a noun, such as ma długie włosy, or with nosi for something worn. Use jest plus an adjective for a personal quality. Choose a specific observation so the listener knows which person you mean.",
+        "examples": [
+          {
+            "fr": "Ta pani ma krótkie włosy.",
+            "en": "This woman has short hair.",
+            "note": "Włosy refers to hair on the head."
+          },
+          {
+            "fr": "Marek nosi okulary.",
+            "en": "Marek wears glasses.",
+            "note": "Okulary is plural in Polish."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ten pan ma brodę.",
+            "en": "This man has a beard.",
+            "note": "Broda names a beard here."
+          }
+        ],
+        "commonMistake": "Nieśmiały describes a person who is shy. Cichy can merely describe someone speaking softly; do not assume a personality from one observation."
+      },
+      "items": [
+        {
+          "id": "describing-people.1",
+          "fr": "Ta pani ma krótkie włosy.",
+          "en": "This woman has short hair.",
+          "ex": "Ta pani ma krótkie włosy.",
+          "exEn": "This woman has short hair.",
+          "note": "Włosy refers to hair on the head.",
+          "blank": "włosy",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "describing-people.2",
+          "fr": "Marek nosi okulary.",
+          "en": "Marek wears glasses.",
+          "ex": "Marek nosi okulary.",
+          "exEn": "Marek wears glasses.",
+          "note": "Okulary is plural in Polish.",
+          "blank": "okulary",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "describing-people.3",
+          "fr": "Ten pan ma brodę.",
+          "en": "This man has a beard.",
+          "ex": "Ten pan ma brodę.",
+          "exEn": "This man has a beard.",
+          "note": "Broda names a beard here.",
+          "blank": "brodę",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "describing-people.4",
+          "fr": "Mój brat jest wysoki.",
+          "en": "My brother is tall.",
+          "ex": "Mój brat jest wysoki.",
+          "exEn": "My brother is tall.",
+          "note": "Wysoki describes height.",
+          "blank": "wysoki",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "describing-people.5",
+          "fr": "Nina ma ciemne oczy.",
+          "en": "Nina has dark eyes.",
+          "ex": "Nina ma ciemne oczy.",
+          "exEn": "Nina has dark eyes.",
+          "note": "Oczy is the plural of oko.",
+          "blank": "oczy",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "describing-people.6",
+          "fr": "Mój szef jest cierpliwy.",
+          "en": "My boss is patient.",
+          "ex": "Mój szef jest cierpliwy.",
+          "exEn": "My boss is patient.",
+          "note": "Cierpliwy describes patience.",
+          "blank": "cierpliwy",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "describing-people.7",
+          "fr": "Ola jest bardzo miła.",
+          "en": "Ola is very pleasant.",
+          "ex": "Ola jest bardzo miła.",
+          "exEn": "Ola is very pleasant.",
+          "note": "Miła describes how she treats others.",
+          "blank": "miła",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "describing-people.8",
+          "fr": "Nasz sąsiad jest pomocny.",
+          "en": "Our neighbour is helpful.",
+          "ex": "Nasz sąsiad jest pomocny.",
+          "exEn": "Our neighbour is helpful.",
+          "note": "Pomocny describes willingness to help.",
+          "blank": "pomocny",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "describing-people.9",
+          "fr": "To spokojny człowiek.",
+          "en": "He is a calm person.",
+          "ex": "To spokojny człowiek.",
+          "exEn": "He is a calm person.",
+          "note": "Spokojny describes temperament in this phrase.",
+          "blank": "spokojny",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "describing-people.10",
+          "fr": "Jej syn jest trochę nieśmiały.",
+          "en": "Her son is a little shy.",
+          "ex": "Jej syn jest trochę nieśmiały.",
+          "exEn": "Her son is a little shy.",
+          "note": "Nieśmiały describes shyness.",
+          "blank": "nieśmiały",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "describing-people.p1",
+          "ask": "Which statement describes character rather than an outward feature?",
+          "fr": "person description",
+          "en": "Jest cierpliwa.",
+          "options": [
+            "Ma jasne włosy.",
+            "Nosi okulary.",
+            "Ma zielone oczy."
+          ],
+          "ex": "Jest cierpliwa.",
+          "exEn": "She is patient."
+        },
+        {
+          "id": "describing-people.p2",
+          "ask": "Which phrase says he wears glasses?",
+          "fr": "description",
+          "en": "Nosi okulary.",
+          "options": [
+            "Ma brodę.",
+            "Ma długie włosy.",
+            "Jest wysoki."
+          ],
+          "ex": "Nosi okulary.",
+          "exEn": "He wears glasses."
+        },
+        {
+          "id": "describing-people.p3",
+          "ask": "What does pomocny usually tell you about someone?",
+          "fr": "pomocny",
+          "en": "they are willing to help",
+          "options": [
+            "they are tall",
+            "they wear a hat",
+            "they have dark hair"
+          ],
+          "ex": "To pomocny sąsiad.",
+          "exEn": "He is a helpful neighbour."
+        }
+      ]
+    },
+    {
+      "id": "feelings-vocab",
+      "level": "A2",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "Name feelings with an adjective, as in jestem zdenerwowana, or a phrase such as cieszę się or jest mi przykro. Distinguish excitement, fear, disappointment and relief. Use the situation to show whether you are describing a mood or offering sympathy.",
+        "examples": [
+          {
+            "fr": "Cieszę się, że już jesteś.",
+            "en": "I am glad you are here already.",
+            "note": "Cieszyć się expresses happiness."
+          },
+          {
+            "fr": "Strasznie się boję.",
+            "en": "I am really scared.",
+            "note": "Bać się expresses fear."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Jestem zdenerwowana przed rozmową.",
+            "en": "I am nervous before the conversation.",
+            "note": "Zdenerwowana is feminine."
+          }
+        ],
+        "commonMistake": "Przykro mi may express sympathy for someone else. Jestem zła can instead mean I am angry."
+      },
+      "items": [
+        {
+          "id": "feelings-vocab.1",
+          "fr": "Cieszę się, że już jesteś.",
+          "en": "I am glad you are here already.",
+          "ex": "Cieszę się, że już jesteś.",
+          "exEn": "I am glad you are here already.",
+          "note": "Cieszyć się expresses happiness.",
+          "blank": "Cieszę",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "feelings-vocab.2",
+          "fr": "Strasznie się boję.",
+          "en": "I am really scared.",
+          "ex": "Strasznie się boję.",
+          "exEn": "I am really scared.",
+          "note": "Bać się expresses fear.",
+          "blank": "boję",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "feelings-vocab.3",
+          "fr": "Jestem zdenerwowana przed rozmową.",
+          "en": "I am nervous before the conversation.",
+          "ex": "Jestem zdenerwowana przed rozmową.",
+          "exEn": "I am nervous before the conversation.",
+          "note": "Zdenerwowana is feminine.",
+          "blank": "zdenerwowana",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "feelings-vocab.4",
+          "fr": "Bratu jest dziś smutno.",
+          "en": "My brother feels sad today.",
+          "ex": "Bratu jest dziś smutno.",
+          "exEn": "My brother feels sad today.",
+          "note": "Smutno describes his mood.",
+          "blank": "smutno",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "feelings-vocab.5",
+          "fr": "Jestem zły na siebie.",
+          "en": "I am angry with myself.",
+          "ex": "Jestem zły na siebie.",
+          "exEn": "I am angry with myself.",
+          "note": "Zły na identifies the target of anger.",
+          "blank": "siebie",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "feelings-vocab.6",
+          "fr": "Przykro mi, że tak się stało.",
+          "en": "I am sorry that happened.",
+          "ex": "Przykro mi, że tak się stało.",
+          "exEn": "I am sorry that happened.",
+          "note": "This can offer sympathy.",
+          "blank": "Przykro",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "feelings-vocab.7",
+          "fr": "Wreszcie czuję ulgę.",
+          "en": "At last I feel relief.",
+          "ex": "Wreszcie czuję ulgę.",
+          "exEn": "At last I feel relief.",
+          "note": "Ulga is relief.",
+          "blank": "ulgę",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "feelings-vocab.8",
+          "fr": "Anna jest zadowolona z wyniku.",
+          "en": "Anna is pleased with the result.",
+          "ex": "Anna jest zadowolona z wyniku.",
+          "exEn": "Anna is pleased with the result.",
+          "note": "Zadowolona z introduces satisfaction.",
+          "blank": "zadowolona",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "feelings-vocab.9",
+          "fr": "Trochę się martwię o tatę.",
+          "en": "I am a little worried about Dad.",
+          "ex": "Trochę się martwię o tatę.",
+          "exEn": "I am a little worried about Dad.",
+          "note": "Martwić się o names the cause of worry.",
+          "blank": "martwię",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "feelings-vocab.10",
+          "fr": "Po pracy czuję spokój.",
+          "en": "After work I feel calm.",
+          "ex": "Po pracy czuję spokój.",
+          "exEn": "After work I feel calm.",
+          "note": "Spokój is calm or peace.",
+          "blank": "spokój",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "feelings-vocab.p1",
+          "ask": "If someone says Martwię się o mamę, what feeling do they describe?",
+          "fr": "Martwię się o mamę.",
+          "en": "worry about their mother",
+          "options": [
+            "pride in their mother",
+            "anger at their mother",
+            "relief at good news"
+          ],
+          "ex": "Martwię się o mamę.",
+          "exEn": "I am worried about Mum."
+        },
+        {
+          "id": "feelings-vocab.p2",
+          "ask": "Which reply offers sympathy after bad news?",
+          "fr": "bad news",
+          "en": "Przykro mi.",
+          "options": [
+            "Gratuluję!",
+            "Świetnie!",
+            "Cieszę się!"
+          ],
+          "ex": "Przykro mi.",
+          "exEn": "I am sorry to hear that."
+        },
+        {
+          "id": "feelings-vocab.p3",
+          "ask": "What does czuję ulgę describe after a difficult exam ends?",
+          "fr": "czuję ulgę",
+          "en": "relief",
+          "options": [
+            "fear",
+            "jealousy",
+            "boredom"
+          ],
+          "ex": "Po egzaminie czuję ulgę.",
+          "exEn": "After the exam I feel relief."
+        }
+      ]
+    },
+    {
+      "id": "nature-and-animals-vocab",
+      "level": "A2",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "Name landscapes, water and living things in a short description. Jezioro is a lake and rzeka a river. To describe a location, learn the whole phrase, such as w lesie, w górach or nad morzem.",
+        "examples": [
+          {
+            "fr": "Latem pływamy w jeziorze.",
+            "en": "In summer we swim in the lake.",
+            "note": "Jezioro becomes jeziorze."
+          },
+          {
+            "fr": "Ta rzeka płynie przez miasto.",
+            "en": "This river flows through the city.",
+            "note": "Rzeka names flowing water."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Widać wysokie góry.",
+            "en": "You can see high mountains.",
+            "note": "Góry means mountains."
+          }
+        ],
+        "commonMistake": "Use nad jeziorem for being by the lake. The words rzeka and jezioro refer to different kinds of water."
+      },
+      "items": [
+        {
+          "id": "nature-and-animals-vocab.1",
+          "fr": "Latem pływamy w jeziorze.",
+          "en": "In summer we swim in the lake.",
+          "ex": "Latem pływamy w jeziorze.",
+          "exEn": "In summer we swim in the lake.",
+          "note": "Jezioro becomes jeziorze.",
+          "blank": "jeziorze",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "nature-and-animals-vocab.2",
+          "fr": "Ta rzeka płynie przez miasto.",
+          "en": "This river flows through the city.",
+          "ex": "Ta rzeka płynie przez miasto.",
+          "exEn": "This river flows through the city.",
+          "note": "Rzeka names flowing water.",
+          "blank": "rzeka",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "nature-and-animals-vocab.3",
+          "fr": "Widać wysokie góry.",
+          "en": "You can see high mountains.",
+          "ex": "Widać wysokie góry.",
+          "exEn": "You can see high mountains.",
+          "note": "Góry means mountains.",
+          "blank": "góry",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "nature-and-animals-vocab.4",
+          "fr": "W lesie słyszę ptaki.",
+          "en": "I hear birds in the forest.",
+          "ex": "W lesie słyszę ptaki.",
+          "exEn": "I hear birds in the forest.",
+          "note": "Las becomes lesie.",
+          "blank": "lesie",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "nature-and-animals-vocab.5",
+          "fr": "Nad morzem wieje wiatr.",
+          "en": "It is windy by the sea.",
+          "ex": "Nad morzem wieje wiatr.",
+          "exEn": "It is windy by the sea.",
+          "note": "Morze appears as morzem after nad.",
+          "blank": "morzem",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "nature-and-animals-vocab.6",
+          "fr": "Duże drzewo stoi przed domem.",
+          "en": "A large tree stands outside the house.",
+          "ex": "Duże drzewo stoi przed domem.",
+          "exEn": "A large tree stands outside the house.",
+          "note": "Drzewo means tree.",
+          "blank": "drzewo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "nature-and-animals-vocab.7",
+          "fr": "W ogrodzie rosną kwiaty.",
+          "en": "Flowers grow in the garden.",
+          "ex": "W ogrodzie rosną kwiaty.",
+          "exEn": "Flowers grow in the garden.",
+          "note": "Kwiaty are flowers.",
+          "blank": "kwiaty",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "nature-and-animals-vocab.8",
+          "fr": "Na gałęzi siedzi ptak.",
+          "en": "A bird is sitting on the branch.",
+          "ex": "Na gałęzi siedzi ptak.",
+          "exEn": "A bird is sitting on the branch.",
+          "note": "Ptak means bird.",
+          "blank": "ptak",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "nature-and-animals-vocab.9",
+          "fr": "W wodzie pływają ryby.",
+          "en": "Fish are swimming in the water.",
+          "ex": "W wodzie pływają ryby.",
+          "exEn": "Fish are swimming in the water.",
+          "note": "Ryby means fish.",
+          "blank": "ryby",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "nature-and-animals-vocab.10",
+          "fr": "Na polu biegnie koń.",
+          "en": "A horse is running in the field.",
+          "ex": "Na polu biegnie koń.",
+          "exEn": "A horse is running in the field.",
+          "note": "Koń is a horse.",
+          "blank": "koń",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "nature-and-animals-vocab.p1",
+          "ask": "Which word names water flowing through a landscape?",
+          "fr": "water",
+          "en": "rzeka",
+          "options": [
+            "góra",
+            "las",
+            "drzewo"
+          ],
+          "ex": "Rzeka płynie powoli.",
+          "exEn": "The river flows slowly."
+        },
+        {
+          "id": "nature-and-animals-vocab.p2",
+          "ask": "Where is someone who says Jestem nad morzem?",
+          "fr": "Jestem nad morzem.",
+          "en": "by the sea",
+          "options": [
+            "in the forest",
+            "on a mountain",
+            "in a field"
+          ],
+          "ex": "Jestem nad morzem.",
+          "exEn": "I am by the sea."
+        },
+        {
+          "id": "nature-and-animals-vocab.p3",
+          "ask": "Which animal usually has feathers?",
+          "fr": "animals",
+          "en": "ptak",
+          "options": [
+            "ryba",
+            "koń",
+            "pies"
+          ],
+          "ex": "Ptak siedzi na drzewie.",
+          "exEn": "A bird is sitting in the tree."
+        }
+      ]
+    },
+    {
+      "id": "holidays-and-customs-vocab",
+      "level": "A2",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "Recognize Polish names for holidays and family occasions. Wigilia is Christmas Eve, Wielkanoc is Easter and imieniny are a name day. Customs differ between families, so a guest can ask what to bring or how the hosts celebrate.",
+        "examples": [
+          {
+            "fr": "W Wigilię jemy kolację razem.",
+            "en": "On Christmas Eve we eat dinner together.",
+            "note": "Wigilia names the occasion in this family."
+          },
+          {
+            "fr": "Babcia przygotowała opłatek.",
+            "en": "Grandma prepared the Christmas wafer.",
+            "note": "Opłatek is associated with some Christmas Eve celebrations."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Jak spędzasz Wielkanoc?",
+            "en": "How do you spend Easter?",
+            "note": "Wielkanoc is Easter."
+          }
+        ],
+        "commonMistake": "Do not assume that a name day is a birthday or that every household follows the same religious or family customs."
+      },
+      "items": [
+        {
+          "id": "holidays-and-customs-vocab.1",
+          "fr": "W Wigilię jemy kolację razem.",
+          "en": "On Christmas Eve we eat dinner together.",
+          "ex": "W Wigilię jemy kolację razem.",
+          "exEn": "On Christmas Eve we eat dinner together.",
+          "note": "Wigilia names the occasion in this family.",
+          "blank": "Wigilię",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "holidays-and-customs-vocab.2",
+          "fr": "Babcia przygotowała opłatek.",
+          "en": "Grandma prepared the Christmas wafer.",
+          "ex": "Babcia przygotowała opłatek.",
+          "exEn": "Grandma prepared the Christmas wafer.",
+          "note": "Opłatek is associated with some Christmas Eve celebrations.",
+          "blank": "opłatek",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "holidays-and-customs-vocab.3",
+          "fr": "Jak spędzasz Wielkanoc?",
+          "en": "How do you spend Easter?",
+          "ex": "Jak spędzasz Wielkanoc?",
+          "exEn": "How do you spend Easter?",
+          "note": "Wielkanoc is Easter.",
+          "blank": "Wielkanoc",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "holidays-and-customs-vocab.4",
+          "fr": "W koszyku są pisanki.",
+          "en": "There are decorated Easter eggs in the basket.",
+          "ex": "W koszyku są pisanki.",
+          "exEn": "There are decorated Easter eggs in the basket.",
+          "note": "Pisanki are decorated eggs.",
+          "blank": "pisanki",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "holidays-and-customs-vocab.5",
+          "fr": "W dzień Wszystkich Świętych jedziemy na cmentarz.",
+          "en": "We are going to the cemetery on All Saints' Day.",
+          "ex": "W dzień Wszystkich Świętych jedziemy na cmentarz.",
+          "exEn": "We are going to the cemetery on All Saints' Day.",
+          "note": "The holiday name here is Wszystkich Świętych.",
+          "blank": "Wszystkich Świętych",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "holidays-and-customs-vocab.6",
+          "fr": "Na grobie stoi znicz.",
+          "en": "There is a grave candle on the grave.",
+          "ex": "Na grobie stoi znicz.",
+          "exEn": "There is a grave candle on the grave.",
+          "note": "Znicz can name a grave candle.",
+          "blank": "znicz",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "holidays-and-customs-vocab.7",
+          "fr": "Dzisiaj są moje imieniny.",
+          "en": "Today is my name day.",
+          "ex": "Dzisiaj są moje imieniny.",
+          "exEn": "Today is my name day.",
+          "note": "Imieniny is a plural-form word.",
+          "blank": "imieniny",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "holidays-and-customs-vocab.8",
+          "fr": "Wszystkiego najlepszego z okazji imienin!",
+          "en": "Best wishes on your name day!",
+          "ex": "Wszystkiego najlepszego z okazji imienin!",
+          "exEn": "Best wishes on your name day!",
+          "note": "Imienin is the genitive after z okazji.",
+          "blank": "imienin",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "holidays-and-customs-vocab.9",
+          "fr": "Co mogę przynieść na kolację?",
+          "en": "What can I bring to dinner?",
+          "ex": "Co mogę przynieść na kolację?",
+          "exEn": "What can I bring to dinner?",
+          "note": "This lets the host explain what is welcome.",
+          "blank": "przynieść",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "holidays-and-customs-vocab.10",
+          "fr": "Dziękuję za zaproszenie na święta.",
+          "en": "Thank you for inviting me for the holidays.",
+          "ex": "Dziękuję za zaproszenie na święta.",
+          "exEn": "Thank you for inviting me for the holidays.",
+          "note": "Zaproszenie means invitation.",
+          "blank": "zaproszenie",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "holidays-and-customs-vocab.p1",
+          "ask": "Which event is imieniny?",
+          "fr": "imieniny",
+          "en": "a name day",
+          "options": [
+            "a birthday",
+            "Easter",
+            "Christmas Eve"
+          ],
+          "ex": "To imieniny mojej mamy.",
+          "exEn": "It is my mum's name day."
+        },
+        {
+          "id": "holidays-and-customs-vocab.p2",
+          "ask": "What do pisanki refer to around Easter?",
+          "fr": "pisanki",
+          "en": "decorated eggs",
+          "options": [
+            "candles on graves",
+            "Christmas wafers",
+            "name-day cards"
+          ],
+          "ex": "Dzieci oglądają pisanki.",
+          "exEn": "The children are looking at the decorated eggs."
+        },
+        {
+          "id": "holidays-and-customs-vocab.p3",
+          "ask": "How might a guest ask what to bring to a family dinner?",
+          "fr": "family dinner",
+          "en": "Co mogę przynieść?",
+          "options": [
+            "Ile masz lat?",
+            "Jak masz na imię?",
+            "Która godzina?"
+          ],
+          "ex": "Co mogę przynieść?",
+          "exEn": "What can I bring?"
+        }
+      ]
+    },
+    {
+      "id": "wiedziec-znac-umiec",
+      "level": "A2",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "English know corresponds to different words. Wiedzieć introduces a fact or a question such as gdzie, znać takes a person, place or thing you are familiar with, and umieć followed by an infinitive describes a learned ability.",
+        "examples": [
+          {
+            "fr": "Wiem, że tu pracujesz.",
+            "en": "I know that you work here.",
+            "note": "Wiedzieć introduces a fact."
+          },
+          {
+            "fr": "Nie wiem, kiedy wrócą.",
+            "en": "I do not know when they will return.",
+            "note": "An indirect question follows wiem."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Czy wiesz, gdzie jest bank?",
+            "en": "Do you know where the bank is?",
+            "note": "Wiesz introduces information."
+          }
+        ],
+        "commonMistake": "For knowing how to swim, use umiem pływać. Znam is used for a person, place or thing, as in znam tę osobę."
+      },
+      "items": [
+        {
+          "id": "wiedziec-znac-umiec.1",
+          "fr": "Wiem, że tu pracujesz.",
+          "en": "I know that you work here.",
+          "ex": "Wiem, że tu pracujesz.",
+          "exEn": "I know that you work here.",
+          "note": "Wiedzieć introduces a fact.",
+          "blank": "Wiem",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "wiedziec-znac-umiec.2",
+          "fr": "Nie wiem, kiedy wrócą.",
+          "en": "I do not know when they will return.",
+          "ex": "Nie wiem, kiedy wrócą.",
+          "exEn": "I do not know when they will return.",
+          "note": "An indirect question follows wiem.",
+          "blank": "wiem",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "wiedziec-znac-umiec.3",
+          "fr": "Czy wiesz, gdzie jest bank?",
+          "en": "Do you know where the bank is?",
+          "ex": "Czy wiesz, gdzie jest bank?",
+          "exEn": "Do you know where the bank is?",
+          "note": "Wiesz introduces information.",
+          "blank": "wiesz",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "wiedziec-znac-umiec.4",
+          "fr": "Znam tę nauczycielkę.",
+          "en": "I know this teacher.",
+          "ex": "Znam tę nauczycielkę.",
+          "exEn": "I know this teacher.",
+          "note": "Znać takes a person as object.",
+          "blank": "Znam",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "wiedziec-znac-umiec.5",
+          "fr": "Dobrze znamy to miasto.",
+          "en": "We know this city well.",
+          "ex": "Dobrze znamy to miasto.",
+          "exEn": "We know this city well.",
+          "note": "Znamy describes familiarity.",
+          "blank": "znamy",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "wiedziec-znac-umiec.6",
+          "fr": "Nie znam jego nazwiska.",
+          "en": "I do not know his surname.",
+          "ex": "Nie znam jego nazwiska.",
+          "exEn": "I do not know his surname.",
+          "note": "Negated znać takes a genitive object here.",
+          "blank": "nazwiska",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "wiedziec-znac-umiec.7",
+          "fr": "Umiem już pływać.",
+          "en": "I can swim now.",
+          "ex": "Umiem już pływać.",
+          "exEn": "I can swim now.",
+          "note": "Umieć adds learned ability to an infinitive.",
+          "blank": "Umiem",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "wiedziec-znac-umiec.8",
+          "fr": "Czy umiesz grać na gitarze?",
+          "en": "Do you know how to play the guitar?",
+          "ex": "Czy umiesz grać na gitarze?",
+          "exEn": "Do you know how to play the guitar?",
+          "note": "Umiesz asks about a learned skill.",
+          "blank": "umiesz",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "wiedziec-znac-umiec.9",
+          "fr": "Ona umie czytać po polsku.",
+          "en": "She knows how to read in Polish.",
+          "ex": "Ona umie czytać po polsku.",
+          "exEn": "She knows how to read in Polish.",
+          "note": "Umie takes an infinitive.",
+          "blank": "umie",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "wiedziec-znac-umiec.10",
+          "fr": "Oni wiedzą, co zrobić.",
+          "en": "They know what to do.",
+          "ex": "Oni wiedzą, co zrobić.",
+          "exEn": "They know what to do.",
+          "note": "Wiedzą introduces the answer to a question.",
+          "blank": "wiedzą",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "wiedziec-znac-umiec.p1",
+          "ask": "Express a learned ability to swim. Ja ___ pływać.",
+          "fr": "Ja ___ pływać.",
+          "en": "umiem",
+          "options": [
+            "znam",
+            "wiem",
+            "pamiętam o"
+          ],
+          "ex": "Ja umiem pływać.",
+          "exEn": "I know how to swim."
+        },
+        {
+          "id": "wiedziec-znac-umiec.p2",
+          "ask": "Choose familiarity with a person. Dobrze ___ twojego brata.",
+          "fr": "Dobrze ___ twojego brata.",
+          "en": "znam",
+          "options": [
+            "wiem",
+            "umiem",
+            "potrafię"
+          ],
+          "ex": "Dobrze znam twojego brata.",
+          "exEn": "I know your brother well."
+        },
+        {
+          "id": "wiedziec-znac-umiec.p3",
+          "ask": "Choose knowledge of a fact. ___, że jutro jest wolne.",
+          "fr": "___, że jutro jest wolne.",
+          "en": "Wiem",
+          "options": [
+            "Znam",
+            "Umiem",
+            "Potrafię"
+          ],
+          "ex": "Wiem, że jutro jest wolne.",
+          "exEn": "I know that tomorrow is a day off."
+        }
+      ]
+    },
+    {
+      "id": "nasal-vowel-variants",
+      "level": "A2",
+      "category": "pronunciation",
+      "teaching": {
+        "rule": "Listen to the surroundings of written ą and ę. Before many stops the nasal component matches the place of the following consonant. Nasality normally disappears before ł or l. In careful word-final pronunciation, ą generally retains nasality while final ę is often weakly nasal or oral.",
+        "examples": [
+          {
+            "fr": "Oni idą teraz do pracy.",
+            "en": "They are walking to work now.",
+            "note": "Final ą normally retains a nasal quality."
+          },
+          {
+            "fr": "Ja pracuję jutro rano.",
+            "en": "I work tomorrow morning.",
+            "note": "Final ę commonly has little or no nasality."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Wczoraj wziąłem wolne.",
+            "en": "I took yesterday off, says a man.",
+            "note": "Nasality is normally lost before ł."
+          }
+        ],
+        "commonMistake": "Do not apply the ordinary final-ę pattern to every final ą. That can obscure a grammatical ending, as in idą."
+      },
+      "items": [
+        {
+          "id": "nasal-vowel-variants.1",
+          "fr": "Oni idą teraz do pracy.",
+          "en": "They are walking to work now.",
+          "ex": "Oni idą teraz do pracy.",
+          "exEn": "They are walking to work now.",
+          "note": "Final ą normally retains a nasal quality.",
+          "blank": "idą",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "nasal-vowel-variants.2",
+          "fr": "Ja pracuję jutro rano.",
+          "en": "I work tomorrow morning.",
+          "ex": "Ja pracuję jutro rano.",
+          "exEn": "I work tomorrow morning.",
+          "note": "Final ę commonly has little or no nasality.",
+          "blank": "pracuję",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "nasal-vowel-variants.3",
+          "fr": "Wczoraj wziąłem wolne.",
+          "en": "I took yesterday off, says a man.",
+          "ex": "Wczoraj wziąłem wolne.",
+          "exEn": "I took yesterday off, says a man.",
+          "note": "Nasality is normally lost before ł.",
+          "blank": "wziąłem",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "nasal-vowel-variants.4",
+          "fr": "Oni wzięli torby.",
+          "en": "They took the bags.",
+          "ex": "Oni wzięli torby.",
+          "exEn": "They took the bags.",
+          "note": "Nasality is normally lost before l.",
+          "blank": "wzięli",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "nasal-vowel-variants.5",
+          "fr": "Mam zdrowe zęby.",
+          "en": "I have healthy teeth.",
+          "ex": "Mam zdrowe zęby.",
+          "exEn": "I have healthy teeth.",
+          "note": "Before b a lip nasal component is heard.",
+          "blank": "zęby",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "nasal-vowel-variants.6",
+          "fr": "Dostałem list z banku.",
+          "en": "I got a letter from the bank.",
+          "ex": "Dostałem list z banku.",
+          "exEn": "I got a letter from the bank.",
+          "note": "Compare a nasal made toward the back of the mouth before k.",
+          "blank": "banku",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "nasal-vowel-variants.7",
+          "fr": "Wąsy dziadka są siwe.",
+          "en": "Granddad’s moustache is grey.",
+          "ex": "Wąsy dziadka są siwe.",
+          "exEn": "Granddad’s moustache is grey.",
+          "note": "Here ą occurs before the fricative s.",
+          "blank": "Wąsy",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "nasal-vowel-variants.8",
+          "fr": "Zabolała mnie pięta.",
+          "en": "My heel started hurting.",
+          "ex": "Zabolała mnie pięta.",
+          "exEn": "My heel started hurting.",
+          "note": "Before t, ę has a nasal consonant component.",
+          "blank": "pięta",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "nasal-vowel-variants.9",
+          "fr": "Stoję pod gałęzią.",
+          "en": "I am standing under a branch.",
+          "ex": "Stoję pod gałęzią.",
+          "exEn": "I am standing under a branch.",
+          "note": "The final written ą differs from a plain a ending.",
+          "blank": "gałęzią",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "nasal-vowel-variants.10",
+          "fr": "Przyniosła piękną torbę.",
+          "en": "She brought a beautiful bag.",
+          "ex": "Przyniosła piękną torbę.",
+          "exEn": "She brought a beautiful bag.",
+          "note": "The adjective ends in ą and the noun ends in ę.",
+          "blank": "piękną",
+          "alts": [],
+          "testable": false
+        }
+      ],
+      "probes": [
+        {
+          "id": "nasal-vowel-variants.p1",
+          "ask": "Which written nasal vowel is normally denasalized immediately before ł in the displayed example?",
+          "fr": "wziął",
+          "en": "ą in wziął",
+          "options": [
+            "ą in są",
+            "ą in wąs",
+            "ę in zęby"
+          ],
+          "ex": "Wziął mój bilet.",
+          "exEn": "He took my ticket.",
+          "mode": "recognition"
+        },
+        {
+          "id": "nasal-vowel-variants.p2",
+          "ask": "Compare final vowels in idę and idą. Which statement describes common standard patterns?",
+          "fr": "idę / idą",
+          "en": "final ę may be oral while final ą generally retains nasality",
+          "options": [
+            "both obligatorily end in m",
+            "both are always identical to a",
+            "final ą adds an extra syllable"
+          ],
+          "ex": "Oni idą.",
+          "exEn": "They are going.",
+          "mode": "recognition"
+        },
+        {
+          "id": "nasal-vowel-variants.p3",
+          "ask": "Which nasal component is expected before t in pięta?",
+          "fr": "pięta",
+          "en": "one articulated near the following t",
+          "options": [
+            "a lip closure like m",
+            "a strong standalone vowel after t",
+            "an r sound"
+          ],
+          "ex": "Boli mnie pięta.",
+          "exEn": "My heel hurts.",
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "consonant-clusters",
+      "level": "A2",
+      "category": "pronunciation",
+      "teaching": {
+        "rule": "Polish allows several consonants together at the start of a syllable. Learn short progressions such as sto and strona, keeping the consonants next to one another. Two letters can represent one consonant, so written letter count alone does not count syllables.",
+        "examples": [
+          {
+            "fr": "Ten sklep dziś otwierają.",
+            "en": "They are opening this shop today.",
+            "note": "Sklep starts with a continuous sk cluster."
+          },
+          {
+            "fr": "To moja strona ulicy.",
+            "en": "It is my side of the street.",
+            "note": "Strona starts with str."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Stół jest za duży.",
+            "en": "The table is too large.",
+            "note": "There is no vowel before st."
+          }
+        ],
+        "commonMistake": "Do not insert an extra vowel such as e before initial st or between the opening consonants of sklep."
+      },
+      "items": [
+        {
+          "id": "consonant-clusters.1",
+          "fr": "Ten sklep dziś otwierają.",
+          "en": "They are opening this shop today.",
+          "ex": "Ten sklep dziś otwierają.",
+          "exEn": "They are opening this shop today.",
+          "note": "Sklep starts with a continuous sk cluster.",
+          "blank": "sklep",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "consonant-clusters.2",
+          "fr": "To moja strona ulicy.",
+          "en": "It is my side of the street.",
+          "ex": "To moja strona ulicy.",
+          "exEn": "It is my side of the street.",
+          "note": "Strona starts with str.",
+          "blank": "strona",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "consonant-clusters.3",
+          "fr": "Stół jest za duży.",
+          "en": "The table is too large.",
+          "ex": "Stół jest za duży.",
+          "exEn": "The table is too large.",
+          "note": "There is no vowel before st.",
+          "blank": "Stół",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "consonant-clusters.4",
+          "fr": "Czy znasz to słowo?",
+          "en": "Do you know this word?",
+          "ex": "Czy znasz to słowo?",
+          "exEn": "Do you know this word?",
+          "note": "Słowo starts with s followed by ł.",
+          "blank": "słowo",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "consonant-clusters.5",
+          "fr": "Na dole jest szkło.",
+          "en": "There is glass downstairs.",
+          "ex": "Na dole jest szkło.",
+          "exEn": "There is glass downstairs.",
+          "note": "Sz spells one consonant at the start of szkło.",
+          "blank": "szkło",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "consonant-clusters.6",
+          "fr": "To wstęp do książki.",
+          "en": "It is the introduction to the book.",
+          "ex": "To wstęp do książki.",
+          "exEn": "It is the introduction to the book.",
+          "note": "Wst is a consonant sequence before the vowel.",
+          "blank": "wstęp",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "consonant-clusters.7",
+          "fr": "W sklepie jest ciepło.",
+          "en": "It is warm inside the shop.",
+          "ex": "W sklepie jest ciepło.",
+          "exEn": "It is warm inside the shop.",
+          "note": "The short preposition joins the following word in speech.",
+          "blank": "W sklepie",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "consonant-clusters.8",
+          "fr": "Daj mi klucz do domu.",
+          "en": "Give me the house key.",
+          "ex": "Daj mi klucz do domu.",
+          "exEn": "Give me the house key.",
+          "note": "Klucz begins with kl.",
+          "blank": "klucz",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "consonant-clusters.9",
+          "fr": "Ta mgła jest gęsta.",
+          "en": "This fog is thick.",
+          "ex": "Ta mgła jest gęsta.",
+          "exEn": "This fog is thick.",
+          "note": "Mgła is one syllable despite the opening consonants.",
+          "blank": "mgła",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "consonant-clusters.10",
+          "fr": "Lubię sport zimą.",
+          "en": "I like sport in winter.",
+          "ex": "Lubię sport zimą.",
+          "exEn": "I like sport in winter.",
+          "note": "Sport begins with sp and has one vowel.",
+          "blank": "sport",
+          "alts": [],
+          "testable": false
+        }
+      ],
+      "probes": [
+        {
+          "id": "consonant-clusters.p1",
+          "ask": "How many syllables are normally heard in sklep?",
+          "fr": "sklep",
+          "en": "one",
+          "options": [
+            "two",
+            "three",
+            "four"
+          ],
+          "ex": "Sklep jest blisko.",
+          "exEn": "The shop is near.",
+          "mode": "recognition"
+        },
+        {
+          "id": "consonant-clusters.p2",
+          "ask": "Which description fits the standard beginning of strona?",
+          "fr": "strona",
+          "en": "s, t and r together before the vowel",
+          "options": [
+            "an extra vowel before s",
+            "a vowel between t and r",
+            "a silent initial s"
+          ],
+          "ex": "Zmień stronę.",
+          "exEn": "Change sides.",
+          "mode": "recognition"
+        },
+        {
+          "id": "consonant-clusters.p3",
+          "ask": "Which written group in szkło represents a single consonant?",
+          "fr": "szkło",
+          "en": "sz",
+          "options": [
+            "zk",
+            "kł",
+            "ł o"
+          ],
+          "ex": "To jest szkło.",
+          "exEn": "That is glass.",
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "stress-exceptions-and-variation",
+      "level": "A2",
+      "category": "pronunciation",
+      "teaching": {
+        "rule": "Some careful pronunciations depart from the usual next-to-last stress. In past forms such as czytaliśmy, the careful pattern keeps stress on the original verb stem. Conditional endings can have a similar effect. Everyday speech often regularizes stress; recognize both patterns.",
+        "examples": [
+          {
+            "fr": "Wczoraj czytaliśmy w domu.",
+            "en": "We read at home yesterday.",
+            "note": "Careful czy-TA-liś-my stresses the third syllable from the end."
+          },
+          {
+            "fr": "Gdzie byliście rano?",
+            "en": "Where were you all in the morning?",
+            "note": "Careful BY-liś-cie retains the earlier stress."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Zrobiliśmy obiad razem.",
+            "en": "We made lunch together.",
+            "note": "Careful zro-BI-liś-my keeps the stem stress."
+          }
+        ],
+        "commonMistake": "An everyday next-to-last stress can occur where careful speech has an earlier stress. Identify the variety requested before evaluating a recording."
+      },
+      "items": [
+        {
+          "id": "stress-exceptions-and-variation.1",
+          "fr": "Wczoraj czytaliśmy w domu.",
+          "en": "We read at home yesterday.",
+          "ex": "Wczoraj czytaliśmy w domu.",
+          "exEn": "We read at home yesterday.",
+          "note": "Careful czy-TA-liś-my stresses the third syllable from the end.",
+          "blank": "czytaliśmy",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "stress-exceptions-and-variation.2",
+          "fr": "Gdzie byliście rano?",
+          "en": "Where were you all in the morning?",
+          "ex": "Gdzie byliście rano?",
+          "exEn": "Where were you all in the morning?",
+          "note": "Careful BY-liś-cie retains the earlier stress.",
+          "blank": "byliście",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "stress-exceptions-and-variation.3",
+          "fr": "Zrobiliśmy obiad razem.",
+          "en": "We made lunch together.",
+          "ex": "Zrobiliśmy obiad razem.",
+          "exEn": "We made lunch together.",
+          "note": "Careful zro-BI-liś-my keeps the stem stress.",
+          "blank": "Zrobiliśmy",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "stress-exceptions-and-variation.4",
+          "fr": "Czy mieliście czas?",
+          "en": "Did you all have time?",
+          "ex": "Czy mieliście czas?",
+          "exEn": "Did you all have time?",
+          "note": "Careful MIE-liś-cie stresses the first syllable.",
+          "blank": "mieliście",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "stress-exceptions-and-variation.5",
+          "fr": "My poszliśmy już do domu.",
+          "en": "We had already gone home.",
+          "ex": "My poszliśmy już do domu.",
+          "exEn": "We had already gone home.",
+          "note": "Careful PO-szliś-my has an earlier stress.",
+          "blank": "poszliśmy",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "stress-exceptions-and-variation.6",
+          "fr": "Oni zrobiliby to jutro.",
+          "en": "They would do it tomorrow.",
+          "ex": "Oni zrobiliby to jutro.",
+          "exEn": "They would do it tomorrow.",
+          "note": "Conditional by can leave the stress earlier.",
+          "blank": "zrobiliby",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "stress-exceptions-and-variation.7",
+          "fr": "Czy moglibyśmy wejść?",
+          "en": "Could we come in?",
+          "ex": "Czy moglibyśmy wejść?",
+          "exEn": "Could we come in?",
+          "note": "A careful conditional can keep stress farther from the end.",
+          "blank": "moglibyśmy",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "stress-exceptions-and-variation.8",
+          "fr": "To matematyka dla dzieci.",
+          "en": "It is mathematics for children.",
+          "ex": "To matematyka dla dzieci.",
+          "exEn": "It is mathematics for children.",
+          "note": "Careful ma-te-MA-ty-ka has earlier stress.",
+          "blank": "matematyka",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "stress-exceptions-and-variation.9",
+          "fr": "Jutro jest fizyka.",
+          "en": "We have physics tomorrow.",
+          "ex": "Jutro jest fizyka.",
+          "exEn": "We have physics tomorrow.",
+          "note": "FI-zy-ka is the traditional careful pattern.",
+          "blank": "fizyka",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "stress-exceptions-and-variation.10",
+          "fr": "W domu rozmawialiśmy długo.",
+          "en": "We talked at home for a long time.",
+          "ex": "W domu rozmawialiśmy długo.",
+          "exEn": "We talked at home for a long time.",
+          "note": "Careful speech places stress earlier than the regular penultimate here.",
+          "blank": "rozmawialiśmy",
+          "alts": [],
+          "testable": false
+        }
+      ],
+      "probes": [
+        {
+          "id": "stress-exceptions-and-variation.p1",
+          "ask": "In careful czy-TA-liś-my, how far from the end is the stressed syllable?",
+          "fr": "czytaliśmy",
+          "en": "third from the end",
+          "options": [
+            "last",
+            "second from the end",
+            "fourth from the end"
+          ],
+          "ex": "Czytaliśmy razem.",
+          "exEn": "We read together.",
+          "mode": "recognition"
+        },
+        {
+          "id": "stress-exceptions-and-variation.p2",
+          "ask": "Which pattern is traditionally careful for fizyka?",
+          "fr": "fizyka",
+          "en": "stress on fi",
+          "options": [
+            "stress on ka",
+            "no stressed vowel",
+            "equal stress on all three"
+          ],
+          "ex": "Lubię fizykę.",
+          "exEn": "I like physics.",
+          "mode": "recognition"
+        },
+        {
+          "id": "stress-exceptions-and-variation.p3",
+          "ask": "What may happen in everyday speech to exceptional earlier stress?",
+          "fr": "czytaliśmy",
+          "en": "it may shift to the usual next-to-last syllable",
+          "options": [
+            "an extra syllable must appear",
+            "every vowel becomes stressed",
+            "the verb loses its ending"
+          ],
+          "ex": "Długo czytaliśmy.",
+          "exEn": "We read for a long time.",
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "everyday-connectors",
+      "level": "A2",
+      "category": "phrasing",
+      "teaching": {
+        "rule": "Choose a connector for the relation between ideas. I adds, ale contrasts, bo introduces a cause, a can shift the topic, and więc introduces a result. Potem and później put events in order.",
+        "examples": [
+          {
+            "fr": "Pada, więc wezmę parasol.",
+            "en": "It is raining, so I will take an umbrella.",
+            "note": "Więc introduces the result."
+          },
+          {
+            "fr": "Wezmę parasol, bo pada.",
+            "en": "I will take an umbrella because it is raining.",
+            "note": "Bo gives the reason."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Kupiłam chleb i masło.",
+            "en": "I bought bread and butter.",
+            "note": "I adds a second object."
+          }
+        ],
+        "commonMistake": "Bo introduces the reason and więc introduces its consequence. Swapping them changes which part explains the other."
+      },
+      "items": [
+        {
+          "id": "everyday-connectors.1",
+          "fr": "Pada, więc wezmę parasol.",
+          "en": "It is raining, so I will take an umbrella.",
+          "ex": "Pada, więc wezmę parasol.",
+          "exEn": "It is raining, so I will take an umbrella.",
+          "note": "Więc introduces the result.",
+          "blank": "więc",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-connectors.2",
+          "fr": "Wezmę parasol, bo pada.",
+          "en": "I will take an umbrella because it is raining.",
+          "ex": "Wezmę parasol, bo pada.",
+          "exEn": "I will take an umbrella because it is raining.",
+          "note": "Bo gives the reason.",
+          "blank": "bo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-connectors.3",
+          "fr": "Kupiłam chleb i masło.",
+          "en": "I bought bread and butter.",
+          "ex": "Kupiłam chleb i masło.",
+          "exEn": "I bought bread and butter.",
+          "note": "I adds a second object.",
+          "blank": "i",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-connectors.4",
+          "fr": "Lubię ten film, ale jest długi.",
+          "en": "I like this film, but it is long.",
+          "ex": "Lubię ten film, ale jest długi.",
+          "exEn": "I like this film, but it is long.",
+          "note": "Ale introduces a drawback.",
+          "blank": "ale",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-connectors.5",
+          "fr": "Ja idę pieszo, a ty jedziesz autem.",
+          "en": "I am walking and you are going by car.",
+          "ex": "Ja idę pieszo, a ty jedziesz autem.",
+          "exEn": "I am walking and you are going by car.",
+          "note": "A contrasts what two people do.",
+          "blank": "a",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-connectors.6",
+          "fr": "Najpierw jem, potem czytam.",
+          "en": "First I eat, then I read.",
+          "ex": "Najpierw jem, potem czytam.",
+          "exEn": "First I eat, then I read.",
+          "note": "Potem gives the next event.",
+          "blank": "potem",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-connectors.7",
+          "fr": "Później zadzwoniła mama.",
+          "en": "Mum called later.",
+          "ex": "Później zadzwoniła mama.",
+          "exEn": "Mum called later.",
+          "note": "Później marks later time.",
+          "blank": "Później",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-connectors.8",
+          "fr": "Mam pytanie, dlatego piszę.",
+          "en": "I have a question, which is why I am writing.",
+          "ex": "Mam pytanie, dlatego piszę.",
+          "exEn": "I have a question, which is why I am writing.",
+          "note": "Dlatego introduces the consequence.",
+          "blank": "dlatego",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-connectors.9",
+          "fr": "Było późno, więc wróciliśmy.",
+          "en": "It was late, so we went home.",
+          "ex": "Było późno, więc wróciliśmy.",
+          "exEn": "It was late, so we went home.",
+          "note": "The return follows from the time.",
+          "blank": "więc",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-connectors.10",
+          "fr": "Nie poszłam, bo nie miałam czasu.",
+          "en": "I did not go because I had no time.",
+          "ex": "Nie poszłam, bo nie miałam czasu.",
+          "exEn": "I did not go because I had no time.",
+          "note": "The second clause supplies the cause.",
+          "blank": "bo",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "everyday-connectors.p1",
+          "ask": "Choose “so” to introduce a consequence. Jest zimno, ___ zamknę okno.",
+          "fr": "Jest zimno, ___ zamknę okno.",
+          "en": "więc",
+          "options": [
+            "bo",
+            "choć",
+            "kiedy"
+          ],
+          "ex": "Jest zimno, więc zamknę okno.",
+          "exEn": "It is cold, so I will close the window."
+        },
+        {
+          "id": "everyday-connectors.p2",
+          "ask": "Choose “because” to introduce the reason. Wracam, ___ jest późno.",
+          "fr": "Wracam, ___ jest późno.",
+          "en": "bo",
+          "options": [
+            "więc",
+            "albo",
+            "potem"
+          ],
+          "ex": "Wracam, bo jest późno.",
+          "exEn": "I am going back because it is late."
+        },
+        {
+          "id": "everyday-connectors.p3",
+          "ask": "What does potem tell you in Najpierw jem, potem wychodzę?",
+          "fr": "Najpierw jem, potem wychodzę.",
+          "en": "leaving happens after eating",
+          "options": [
+            "leaving causes the meal",
+            "eating never happens",
+            "both actions are alternatives"
+          ],
+          "ex": "Najpierw jem, potem wychodzę.",
+          "exEn": "First I eat, then I go out."
+        }
+      ]
+    },
+    {
+      "id": "invitations-and-arrangements",
+      "level": "A2",
+      "category": "phrasing",
+      "teaching": {
+        "rule": "Invite a friend with Masz ochotę na …? or a suggestion such as Może pójdziemy …? Accept, give a specific reason to decline, or offer another time. Confirm the day, time and meeting place before finishing.",
+        "examples": [
+          {
+            "fr": "Masz ochotę na spacer?",
+            "en": "Do you feel like going for a walk?",
+            "note": "Mieć ochotę na introduces an invitation."
+          },
+          {
+            "fr": "Może pójdziemy razem do kina?",
+            "en": "Shall we go to the cinema together?",
+            "note": "Może softens a suggestion."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Chętnie, o której?",
+            "en": "Gladly, at what time?",
+            "note": "Chętnie accepts and asks for details."
+          }
+        ],
+        "commonMistake": "Nie mogę w piątek only declines Friday. Adding Może w sobotę? keeps the invitation open."
+      },
+      "items": [
+        {
+          "id": "invitations-and-arrangements.1",
+          "fr": "Masz ochotę na spacer?",
+          "en": "Do you feel like going for a walk?",
+          "ex": "Masz ochotę na spacer?",
+          "exEn": "Do you feel like going for a walk?",
+          "note": "Mieć ochotę na introduces an invitation.",
+          "blank": "ochotę",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "invitations-and-arrangements.2",
+          "fr": "Może pójdziemy razem do kina?",
+          "en": "Shall we go to the cinema together?",
+          "ex": "Może pójdziemy razem do kina?",
+          "exEn": "Shall we go to the cinema together?",
+          "note": "Może softens a suggestion.",
+          "blank": "Może",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "invitations-and-arrangements.3",
+          "fr": "Chętnie, o której?",
+          "en": "Gladly, at what time?",
+          "ex": "Chętnie, o której?",
+          "exEn": "Gladly, at what time?",
+          "note": "Chętnie accepts and asks for details.",
+          "blank": "Chętnie",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "invitations-and-arrangements.4",
+          "fr": "W piątek pracuję, niestety.",
+          "en": "Unfortunately I work on Friday.",
+          "ex": "W piątek pracuję, niestety.",
+          "exEn": "Unfortunately I work on Friday.",
+          "note": "This gives a reason to decline.",
+          "blank": "pracuję",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "invitations-and-arrangements.5",
+          "fr": "Czy sobota ci pasuje?",
+          "en": "Does Saturday suit you?",
+          "ex": "Czy sobota ci pasuje?",
+          "exEn": "Does Saturday suit you?",
+          "note": "Pasuje asks whether the time works.",
+          "blank": "sobota",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "invitations-and-arrangements.6",
+          "fr": "Umówmy się przy wejściu.",
+          "en": "Let us meet by the entrance.",
+          "ex": "Umówmy się przy wejściu.",
+          "exEn": "Let us meet by the entrance.",
+          "note": "The place is made explicit.",
+          "blank": "wejściu",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "invitations-and-arrangements.7",
+          "fr": "Czy możemy przełożyć spotkanie?",
+          "en": "Can we reschedule the meeting?",
+          "ex": "Czy możemy przełożyć spotkanie?",
+          "exEn": "Can we reschedule the meeting?",
+          "note": "Przełożyć asks to change the arrangement.",
+          "blank": "przełożyć",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "invitations-and-arrangements.8",
+          "fr": "Będę na miejscu o szóstej.",
+          "en": "I will be there at six.",
+          "ex": "Będę na miejscu o szóstej.",
+          "exEn": "I will be there at six.",
+          "note": "The time confirms the plan.",
+          "blank": "szóstej",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "invitations-and-arrangements.9",
+          "fr": "Daj znać, czy przyjdziesz.",
+          "en": "Let me know whether you will come.",
+          "ex": "Daj znać, czy przyjdziesz.",
+          "exEn": "Let me know whether you will come.",
+          "note": "Daj znać asks for a response.",
+          "blank": "znać",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "invitations-and-arrangements.10",
+          "fr": "Do zobaczenia w niedzielę!",
+          "en": "See you on Sunday!",
+          "ex": "Do zobaczenia w niedzielę!",
+          "exEn": "See you on Sunday!",
+          "note": "The sign-off confirms the agreed day.",
+          "blank": "niedzielę",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "invitations-and-arrangements.p1",
+          "ask": "You cannot come Friday but want to offer another day. Which reply fits?",
+          "fr": "meeting invitation",
+          "en": "W piątek nie mogę. Może w sobotę?",
+          "options": [
+            "W piątek o piątej, zgoda.",
+            "Dzięki, już jestem.",
+            "Tak, w piątek będę."
+          ],
+          "ex": "W piątek nie mogę. Może w sobotę?",
+          "exEn": "I cannot do Friday. How about Saturday?"
+        },
+        {
+          "id": "invitations-and-arrangements.p2",
+          "ask": "What detail is requested by O której się spotkamy?",
+          "fr": "O której się spotkamy?",
+          "en": "the meeting time",
+          "options": [
+            "the price",
+            "the address of your home",
+            "the number of participants"
+          ],
+          "ex": "O której się spotkamy?",
+          "exEn": "At what time shall we meet?"
+        },
+        {
+          "id": "invitations-and-arrangements.p3",
+          "ask": "Which response accepts an invitation?",
+          "fr": "Masz ochotę na kawę?",
+          "en": "Chętnie!",
+          "options": [
+            "Nie tym razem.",
+            "Nie mogę.",
+            "Może innym razem."
+          ],
+          "ex": "Chętnie!",
+          "exEn": "Gladly!"
+        }
+      ]
     }
   ]
 }

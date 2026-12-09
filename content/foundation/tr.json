@@ -7361,6 +7361,1846 @@
           "ask": "What is the problem? Gömlek dar."
         }
       ]
+    },
+    {
+      "id": "weather-vocab",
+      "level": "A1",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "Use hava and an adjective to describe the weather. Rain and snow use yağmak, while wind uses esmek. You can say Güneş açtı when the sun comes out.",
+        "examples": [
+          {
+            "fr": "Yağmur yağıyor.",
+            "en": "It is raining.",
+            "note": "Yağmur names rain."
+          },
+          {
+            "fr": "Kar yağıyor.",
+            "en": "It is snowing.",
+            "note": "Kar names snow."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Rüzgâr esiyor.",
+            "en": "The wind is blowing.",
+            "note": "Wind takes the verb esmek."
+          }
+        ],
+        "commonMistake": "Use Yağmur yağıyor for falling rain. English it in it is raining needs no Turkish pronoun here."
+      },
+      "items": [
+        {
+          "id": "weather-vocab.1",
+          "fr": "Yağmur yağıyor.",
+          "en": "It is raining.",
+          "ex": "Yağmur yağıyor.",
+          "exEn": "It is raining.",
+          "blank": "Yağmur",
+          "note": "Yağmur names rain.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "weather-vocab.2",
+          "fr": "Kar yağıyor.",
+          "en": "It is snowing.",
+          "ex": "Kar yağıyor.",
+          "exEn": "It is snowing.",
+          "blank": "Kar",
+          "note": "Kar names snow.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "weather-vocab.3",
+          "fr": "Rüzgâr esiyor.",
+          "en": "The wind is blowing.",
+          "ex": "Rüzgâr esiyor.",
+          "exEn": "The wind is blowing.",
+          "blank": "Rüzgâr",
+          "note": "Wind takes the verb esmek.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "weather-vocab.4",
+          "fr": "Bugün hava sıcak.",
+          "en": "The weather is hot today.",
+          "ex": "Bugün hava sıcak.",
+          "exEn": "The weather is hot today.",
+          "blank": "sıcak",
+          "note": "Sıcak describes temperature.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "weather-vocab.5",
+          "fr": "Dün hava soğuktu.",
+          "en": "It was cold yesterday.",
+          "ex": "Dün hava soğuktu.",
+          "exEn": "It was cold yesterday.",
+          "blank": "soğuktu",
+          "note": "Soğuk means cold.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "weather-vocab.6",
+          "fr": "Hava biraz serin.",
+          "en": "It is a little cool.",
+          "ex": "Hava biraz serin.",
+          "exEn": "It is a little cool.",
+          "blank": "serin",
+          "note": "Serin means cool.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "weather-vocab.7",
+          "fr": "Gökyüzü bulutlu.",
+          "en": "The sky is cloudy.",
+          "ex": "Gökyüzü bulutlu.",
+          "exEn": "The sky is cloudy.",
+          "blank": "bulutlu",
+          "note": "Bulutlu means cloudy.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "weather-vocab.8",
+          "fr": "Bugün hava güneşli.",
+          "en": "It is sunny today.",
+          "ex": "Bugün hava güneşli.",
+          "exEn": "It is sunny today.",
+          "blank": "güneşli",
+          "note": "Güneşli means sunny.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "weather-vocab.9",
+          "fr": "Dışarıda sis var.",
+          "en": "It is foggy outside.",
+          "ex": "Dışarıda sis var.",
+          "exEn": "It is foggy outside.",
+          "blank": "sis",
+          "note": "Sis is fog.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "weather-vocab.10",
+          "fr": "Güneş açtı.",
+          "en": "The sun came out.",
+          "ex": "Güneş açtı.",
+          "exEn": "The sun came out.",
+          "blank": "Güneş",
+          "note": "Güneş açtı is a weather expression.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "weather-vocab.p1",
+          "fr": "Hava karlı.",
+          "en": "It is snowy.",
+          "options": [
+            "It is hot.",
+            "It is windy.",
+            "It is sunny."
+          ],
+          "ex": "Hava karlı.",
+          "exEn": "It is snowy.",
+          "mode": "recognition",
+          "ask": "What is the weather? Hava karlı."
+        },
+        {
+          "id": "weather-vocab.p2",
+          "fr": "Yağmur ___.",
+          "en": "yağıyor",
+          "options": [
+            "yürüyor",
+            "içiyor",
+            "esiyor"
+          ],
+          "ex": "Yağmur yağıyor.",
+          "exEn": "It is raining.",
+          "mode": "recognition",
+          "ask": "Choose the ordinary verb for rain. Yağmur ___."
+        },
+        {
+          "id": "weather-vocab.p3",
+          "fr": "Rüzgâr çok güçlü.",
+          "en": "The wind is very strong.",
+          "options": [
+            "The rain stopped.",
+            "The sun is hot.",
+            "The sky is clear."
+          ],
+          "ex": "Rüzgâr çok güçlü.",
+          "exEn": "The wind is very strong.",
+          "mode": "recognition",
+          "ask": "What is strong? Rüzgâr çok güçlü."
+        }
+      ]
+    },
+    {
+      "id": "places-town-vocab",
+      "level": "A1",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "Learn the names on signs and use them to ask where to go. Eczane is a pharmacy, hastane is a hospital, and durak can name a bus stop. Add a location or direction ending for your sentence.",
+        "examples": [
+          {
+            "fr": "Eczane açık mı?",
+            "en": "Is the pharmacy open?",
+            "note": "Eczane is where you buy medicine."
+          },
+          {
+            "fr": "Durak şu köşede.",
+            "en": "The stop is on that corner.",
+            "note": "Durak can name a bus stop."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Hastaneye gidiyorum.",
+            "en": "I am going to the hospital.",
+            "note": "Hastane takes -ye for a destination."
+          }
+        ],
+        "commonMistake": "A bakkal is a neighborhood grocery shop, while a banka is a bank. Choose the place according to the service you need."
+      },
+      "items": [
+        {
+          "id": "places-town-vocab.1",
+          "fr": "Eczane açık mı?",
+          "en": "Is the pharmacy open?",
+          "ex": "Eczane açık mı?",
+          "exEn": "Is the pharmacy open?",
+          "blank": "Eczane",
+          "note": "Eczane is where you buy medicine.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "places-town-vocab.2",
+          "fr": "Durak şu köşede.",
+          "en": "The stop is on that corner.",
+          "ex": "Durak şu köşede.",
+          "exEn": "The stop is on that corner.",
+          "blank": "Durak",
+          "note": "Durak can name a bus stop.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "places-town-vocab.3",
+          "fr": "Hastaneye gidiyorum.",
+          "en": "I am going to the hospital.",
+          "ex": "Hastaneye gidiyorum.",
+          "exEn": "I am going to the hospital.",
+          "blank": "Hastaneye",
+          "note": "Hastane takes -ye for a destination.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "places-town-vocab.4",
+          "fr": "Bakkaldan süt aldım.",
+          "en": "I bought milk at the neighborhood grocery shop.",
+          "ex": "Bakkaldan süt aldım.",
+          "exEn": "I bought milk at the neighborhood grocery shop.",
+          "blank": "Bakkaldan",
+          "note": "Bakkal names a small grocery shop.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "places-town-vocab.5",
+          "fr": "Fırın nerede?",
+          "en": "Where is the bakery?",
+          "ex": "Fırın nerede?",
+          "exEn": "Where is the bakery?",
+          "blank": "Fırın",
+          "note": "Fırın can mean bakery.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "places-town-vocab.6",
+          "fr": "Bankada sıra var.",
+          "en": "There is a line at the bank.",
+          "ex": "Bankada sıra var.",
+          "exEn": "There is a line at the bank.",
+          "blank": "Bankada",
+          "note": "Banka takes -da.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "places-town-vocab.7",
+          "fr": "Kütüphane bugün kapalı.",
+          "en": "The library is closed today.",
+          "ex": "Kütüphane bugün kapalı.",
+          "exEn": "The library is closed today.",
+          "blank": "Kütüphane",
+          "note": "Kütüphane means library.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "places-town-vocab.8",
+          "fr": "Pazara yürüdük.",
+          "en": "We walked to the market.",
+          "ex": "Pazara yürüdük.",
+          "exEn": "We walked to the market.",
+          "blank": "Pazara",
+          "note": "Pazar takes -a.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "places-town-vocab.9",
+          "fr": "İstasyon yakın mı?",
+          "en": "Is the station nearby?",
+          "ex": "İstasyon yakın mı?",
+          "exEn": "Is the station nearby?",
+          "blank": "İstasyon",
+          "note": "İstasyon means station.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "places-town-vocab.10",
+          "fr": "Postanede bekliyorum.",
+          "en": "I am waiting at the post office.",
+          "ex": "Postanede bekliyorum.",
+          "exEn": "I am waiting at the post office.",
+          "blank": "Postanede",
+          "note": "Postane takes -de.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "places-town-vocab.p1",
+          "fr": "Eczaneden ilaç aldım.",
+          "en": "I got medicine from the pharmacy.",
+          "options": [
+            "I took a train.",
+            "I bought bread.",
+            "I went to the library."
+          ],
+          "ex": "Eczaneden ilaç aldım.",
+          "exEn": "I got medicine from the pharmacy.",
+          "mode": "recognition",
+          "ask": "Where did the speaker go? Eczaneden ilaç aldım."
+        },
+        {
+          "id": "places-town-vocab.p2",
+          "fr": "Fırında ekmek var.",
+          "en": "There is bread at the bakery.",
+          "options": [
+            "The pharmacy is closed.",
+            "There are books at the bank.",
+            "The station is near."
+          ],
+          "ex": "Fırında ekmek var.",
+          "exEn": "There is bread at the bakery.",
+          "mode": "recognition",
+          "ask": "What place is meant? Fırında ekmek var."
+        },
+        {
+          "id": "places-town-vocab.p3",
+          "fr": "Otobüs durağı.",
+          "en": "Bus stop.",
+          "options": [
+            "Train ticket.",
+            "Hospital.",
+            "Library."
+          ],
+          "ex": "Otobüs durağı nerede?",
+          "exEn": "Where is the bus stop?",
+          "mode": "recognition",
+          "ask": "What does the sign name? Otobüs durağı."
+        }
+      ]
+    },
+    {
+      "id": "directions-vocab",
+      "level": "A1",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "Use sağa for to the right and sola for to the left. Düz git means go straight. To describe where something is, use sağda or solda. These forms describe positions instead of movement.",
+        "examples": [
+          {
+            "fr": "Sağa dönün.",
+            "en": "Turn right.",
+            "note": "Sağa gives the direction."
+          },
+          {
+            "fr": "Sola dön.",
+            "en": "Turn left.",
+            "note": "Sola gives the direction."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Eczane sağda.",
+            "en": "The pharmacy is on the right.",
+            "note": "Sağda gives a position."
+          }
+        ],
+        "commonMistake": "Keep sağa dön, turn right, apart from sağda, on the right. The ending changes with the direction or position."
+      },
+      "items": [
+        {
+          "id": "directions-vocab.1",
+          "fr": "Sağa dönün.",
+          "en": "Turn right.",
+          "ex": "Sağa dönün.",
+          "exEn": "Turn right.",
+          "blank": "Sağa",
+          "note": "Sağa gives the direction.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "directions-vocab.2",
+          "fr": "Sola dön.",
+          "en": "Turn left.",
+          "ex": "Sola dön.",
+          "exEn": "Turn left.",
+          "blank": "Sola",
+          "note": "Sola gives the direction.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "directions-vocab.3",
+          "fr": "Eczane sağda.",
+          "en": "The pharmacy is on the right.",
+          "ex": "Eczane sağda.",
+          "exEn": "The pharmacy is on the right.",
+          "blank": "sağda",
+          "note": "Sağda gives a position.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "directions-vocab.4",
+          "fr": "Düz gidin.",
+          "en": "Go straight.",
+          "ex": "Düz gidin.",
+          "exEn": "Go straight.",
+          "blank": "Düz",
+          "note": "Düz is the direction to follow.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "directions-vocab.5",
+          "fr": "Banka solda.",
+          "en": "The bank is on the left.",
+          "ex": "Banka solda.",
+          "exEn": "The bank is on the left.",
+          "blank": "solda",
+          "note": "Solda locates the bank.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "directions-vocab.6",
+          "fr": "Yolun karşısına geç.",
+          "en": "Cross to the other side of the street.",
+          "ex": "Yolun karşısına geç.",
+          "exEn": "Cross to the other side of the street.",
+          "blank": "karşısına",
+          "note": "Karşısına gives the destination.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "directions-vocab.7",
+          "fr": "Biraz ileride durak var.",
+          "en": "There is a stop a little further ahead.",
+          "ex": "Biraz ileride durak var.",
+          "exEn": "There is a stop a little further ahead.",
+          "blank": "ileride",
+          "note": "İleride means further ahead.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "directions-vocab.8",
+          "fr": "Buradan geri dönelim.",
+          "en": "Let's turn back from here.",
+          "ex": "Buradan geri dönelim.",
+          "exEn": "Let's turn back from here.",
+          "blank": "geri",
+          "note": "Geri means back.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "directions-vocab.9",
+          "fr": "Köşeden sağa dön.",
+          "en": "Turn right at the corner.",
+          "ex": "Köşeden sağa dön.",
+          "exEn": "Turn right at the corner.",
+          "blank": "Köşeden",
+          "note": "Köşeden identifies where to turn.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "directions-vocab.10",
+          "fr": "Park karşıda.",
+          "en": "The park is across the way.",
+          "ex": "Park karşıda.",
+          "exEn": "The park is across the way.",
+          "blank": "karşıda",
+          "note": "Karşıda identifies the opposite side.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "directions-vocab.p1",
+          "fr": "Sola dönün.",
+          "en": "Turn left.",
+          "options": [
+            "Turn right.",
+            "Go straight.",
+            "Wait here."
+          ],
+          "ex": "Sola dönün.",
+          "exEn": "Turn left.",
+          "mode": "recognition",
+          "ask": "What should you do? Sola dönün."
+        },
+        {
+          "id": "directions-vocab.p2",
+          "fr": "Hastane sağda.",
+          "en": "The hospital is on the right.",
+          "options": [
+            "Turn left at the hospital.",
+            "The hospital is closed.",
+            "Go back to the hospital."
+          ],
+          "ex": "Hastane sağda.",
+          "exEn": "The hospital is on the right.",
+          "mode": "recognition",
+          "ask": "Where is the hospital? Hastane sağda."
+        },
+        {
+          "id": "directions-vocab.p3",
+          "fr": "Düz gidin.",
+          "en": "Go straight.",
+          "options": [
+            "Cross the street.",
+            "Turn back.",
+            "Turn left."
+          ],
+          "ex": "Düz gidin, sonra durun.",
+          "exEn": "Go straight, then stop.",
+          "mode": "recognition",
+          "ask": "Which movement comes first? Düz gidin."
+        }
+      ]
+    },
+    {
+      "id": "jobs-vocab",
+      "level": "A1",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "Turkish job titles stay the same for men and women. To say what you do, attach a person ending to the job title. Learn whole names such as aşçı and şoför along with their meanings.",
+        "examples": [
+          {
+            "fr": "Babam doktor.",
+            "en": "My father is a doctor.",
+            "note": "Doktor names the job."
+          },
+          {
+            "fr": "Annem şoför.",
+            "en": "My mother is a driver.",
+            "note": "Şoför means driver."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ben aşçıyım.",
+            "en": "I am a cook.",
+            "note": "Aşçı takes y before -ım."
+          }
+        ],
+        "commonMistake": "Aşçı means cook and şoför means driver. Job titles do not tell you the gender of the person."
+      },
+      "items": [
+        {
+          "id": "jobs-vocab.1",
+          "fr": "Babam doktor.",
+          "en": "My father is a doctor.",
+          "ex": "Babam doktor.",
+          "exEn": "My father is a doctor.",
+          "blank": "doktor",
+          "note": "Doktor names the job.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "jobs-vocab.2",
+          "fr": "Annem şoför.",
+          "en": "My mother is a driver.",
+          "ex": "Annem şoför.",
+          "exEn": "My mother is a driver.",
+          "blank": "şoför",
+          "note": "Şoför means driver.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "jobs-vocab.3",
+          "fr": "Ben aşçıyım.",
+          "en": "I am a cook.",
+          "ex": "Ben aşçıyım.",
+          "exEn": "I am a cook.",
+          "blank": "aşçıyım",
+          "note": "Aşçı takes y before -ım.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "jobs-vocab.4",
+          "fr": "Ablam öğretmen.",
+          "en": "My older sister is a teacher.",
+          "ex": "Ablam öğretmen.",
+          "exEn": "My older sister is a teacher.",
+          "blank": "öğretmen",
+          "note": "Öğretmen names someone who teaches.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "jobs-vocab.5",
+          "fr": "Hemşire geliyor.",
+          "en": "The nurse is coming.",
+          "ex": "Hemşire geliyor.",
+          "exEn": "The nurse is coming.",
+          "blank": "Hemşire",
+          "note": "Hemşire means nurse.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "jobs-vocab.6",
+          "fr": "O bir mühendis.",
+          "en": "That person is an engineer.",
+          "ex": "O bir mühendis.",
+          "exEn": "That person is an engineer.",
+          "blank": "mühendis",
+          "note": "Mühendis means engineer.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "jobs-vocab.7",
+          "fr": "Arkadaşım garson.",
+          "en": "My friend is a waiter.",
+          "ex": "Arkadaşım garson.",
+          "exEn": "My friend is a waiter.",
+          "blank": "garson",
+          "note": "Garson is a restaurant server.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "jobs-vocab.8",
+          "fr": "Amcam çiftçi.",
+          "en": "My uncle is a farmer.",
+          "ex": "Amcam çiftçi.",
+          "exEn": "My uncle is a farmer.",
+          "blank": "çiftçi",
+          "note": "Çiftçi means farmer.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "jobs-vocab.9",
+          "fr": "Satıcı bizi çağırdı.",
+          "en": "The seller called us over.",
+          "ex": "Satıcı bizi çağırdı.",
+          "exEn": "The seller called us over.",
+          "blank": "Satıcı",
+          "note": "Satıcı is someone who sells.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "jobs-vocab.10",
+          "fr": "Kardeşim avukat.",
+          "en": "My sibling is a lawyer.",
+          "ex": "Kardeşim avukat.",
+          "exEn": "My sibling is a lawyer.",
+          "blank": "avukat",
+          "note": "Avukat means lawyer.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "jobs-vocab.p1",
+          "fr": "Ben aşçıyım.",
+          "en": "I am a cook.",
+          "options": [
+            "I am a doctor.",
+            "I am a driver.",
+            "I am a teacher."
+          ],
+          "ex": "Ben aşçıyım.",
+          "exEn": "I am a cook.",
+          "mode": "recognition",
+          "ask": "What does the person do? Ben aşçıyım."
+        },
+        {
+          "id": "jobs-vocab.p2",
+          "fr": "Şoför bizi bekliyor.",
+          "en": "The driver is waiting for us.",
+          "options": [
+            "The cook is calling us.",
+            "The nurse is reading.",
+            "The farmer is at home."
+          ],
+          "ex": "Şoför bizi bekliyor.",
+          "exEn": "The driver is waiting for us.",
+          "mode": "recognition",
+          "ask": "Who is waiting? Şoför bizi bekliyor."
+        },
+        {
+          "id": "jobs-vocab.p3",
+          "fr": "Okulda öğretmenim.",
+          "en": "I am a teacher at a school.",
+          "options": [
+            "I sell vegetables.",
+            "I am a lawyer.",
+            "I drive a bus."
+          ],
+          "ex": "Okulda öğretmenim.",
+          "exEn": "I am a teacher at a school.",
+          "mode": "recognition",
+          "ask": "What is the speaker's job? Okulda öğretmenim."
+        }
+      ]
+    },
+    {
+      "id": "days-months-seasons",
+      "level": "A1",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "Use days, months and seasons to describe dates and plans. A general day or month written within a sentence takes lowercase. Capitalize the month in a specific date such as 12 Mayıs.",
+        "examples": [
+          {
+            "fr": "Ders pazartesi başlıyor.",
+            "en": "Class starts on Monday.",
+            "note": "Pazartesi means Monday."
+          },
+          {
+            "fr": "Bugün salı.",
+            "en": "Today is Tuesday.",
+            "note": "Salı ends in dotless ı."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Toplantı 12 Mayıs'ta.",
+            "en": "The meeting is on May 12.",
+            "note": "The specific date has a capital month."
+          }
+        ],
+        "commonMistake": "Distinguish pazar, Sunday, from pazartesi, Monday. Ordinary day names are lowercase in the middle of a sentence."
+      },
+      "items": [
+        {
+          "id": "days-months-seasons.1",
+          "fr": "Ders pazartesi başlıyor.",
+          "en": "Class starts on Monday.",
+          "ex": "Ders pazartesi başlıyor.",
+          "exEn": "Class starts on Monday.",
+          "blank": "pazartesi",
+          "note": "Pazartesi means Monday.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "days-months-seasons.2",
+          "fr": "Bugün salı.",
+          "en": "Today is Tuesday.",
+          "ex": "Bugün salı.",
+          "exEn": "Today is Tuesday.",
+          "blank": "salı",
+          "note": "Salı ends in dotless ı.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "days-months-seasons.3",
+          "fr": "Toplantı 12 Mayıs'ta.",
+          "en": "The meeting is on May 12.",
+          "ex": "Toplantı 12 Mayıs'ta.",
+          "exEn": "The meeting is on May 12.",
+          "blank": "12 Mayıs'ta",
+          "note": "The specific date has a capital month.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "days-months-seasons.4",
+          "fr": "Çarşamba görüşelim.",
+          "en": "Let's meet Wednesday.",
+          "ex": "Çarşamba görüşelim.",
+          "exEn": "Let's meet Wednesday.",
+          "blank": "Çarşamba",
+          "note": "It is capitalized at the start of the sentence.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "days-months-seasons.5",
+          "fr": "Bugün perşembe mi?",
+          "en": "Is today Thursday?",
+          "ex": "Bugün perşembe mi?",
+          "exEn": "Is today Thursday?",
+          "blank": "perşembe",
+          "note": "Perşembe means Thursday.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "days-months-seasons.6",
+          "fr": "Cuma akşamı gel.",
+          "en": "Come on Friday evening.",
+          "ex": "Cuma akşamı gel.",
+          "exEn": "Come on Friday evening.",
+          "blank": "Cuma",
+          "note": "Cuma names Friday.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "days-months-seasons.7",
+          "fr": "Yarın cumartesi.",
+          "en": "Tomorrow is Saturday.",
+          "ex": "Yarın cumartesi.",
+          "exEn": "Tomorrow is Saturday.",
+          "blank": "cumartesi",
+          "note": "Cumartesi means Saturday.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "days-months-seasons.8",
+          "fr": "Pazar günü dinleniyorum.",
+          "en": "I rest on Sundays.",
+          "ex": "Pazar günü dinleniyorum.",
+          "exEn": "I rest on Sundays.",
+          "blank": "Pazar",
+          "note": "Pazar günü identifies the day.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "days-months-seasons.9",
+          "fr": "Kışın günler kısa.",
+          "en": "In winter the days are short.",
+          "ex": "Kışın günler kısa.",
+          "exEn": "In winter the days are short.",
+          "blank": "Kışın",
+          "note": "Kışın means in winter.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "days-months-seasons.10",
+          "fr": "Yazın yüzüyoruz.",
+          "en": "We swim in summer.",
+          "ex": "Yazın yüzüyoruz.",
+          "exEn": "We swim in summer.",
+          "blank": "Yazın",
+          "note": "Yazın means in summer.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "days-months-seasons.p1",
+          "fr": "Gelecek salı.",
+          "en": "Next Tuesday.",
+          "options": [
+            "Last Sunday.",
+            "Next Friday.",
+            "This winter."
+          ],
+          "ex": "Gelecek salı geliyorum.",
+          "exEn": "I am coming next Tuesday.",
+          "mode": "recognition",
+          "ask": "Which day is named? Gelecek salı."
+        },
+        {
+          "id": "days-months-seasons.p2",
+          "fr": "İlkbaharda çiçekler açar.",
+          "en": "Flowers bloom in spring.",
+          "options": [
+            "Flowers bloom in winter.",
+            "It snows in summer.",
+            "The days grow short in winter."
+          ],
+          "ex": "İlkbaharda çiçekler açar.",
+          "exEn": "Flowers bloom in spring.",
+          "mode": "recognition",
+          "ask": "Which season is named? İlkbaharda çiçekler açar."
+        },
+        {
+          "id": "days-months-seasons.p3",
+          "fr": "Bugün pazar, yarın ___.",
+          "en": "pazartesi",
+          "options": [
+            "salı",
+            "cuma",
+            "cumartesi"
+          ],
+          "ex": "Bugün pazar, yarın pazartesi.",
+          "exEn": "Today is Sunday and tomorrow is Monday.",
+          "mode": "recognition",
+          "ask": "What day follows? Bugün pazar, yarın ___."
+        }
+      ]
+    },
+    {
+      "id": "common-adjectives",
+      "level": "A1",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "Put a descriptive adjective before the noun, or use it as a statement about the noun. The adjective keeps the same form when it describes something plural.",
+        "examples": [
+          {
+            "fr": "Büyük bir ev bulduk.",
+            "en": "We found a large house.",
+            "note": "Büyük describes size."
+          },
+          {
+            "fr": "Küçük odalar boş.",
+            "en": "The small rooms are empty.",
+            "note": "Küçük is unchanged before plural odalar."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Bu oda yeni.",
+            "en": "This room is new.",
+            "note": "The adjective can be a predicate."
+          }
+        ],
+        "commonMistake": "Keep yeni unchanged in yeni kitaplar, new books. The ordinary descriptive adjective takes no plural ending here."
+      },
+      "items": [
+        {
+          "id": "common-adjectives.1",
+          "fr": "Büyük bir ev bulduk.",
+          "en": "We found a large house.",
+          "ex": "Büyük bir ev bulduk.",
+          "exEn": "We found a large house.",
+          "blank": "Büyük",
+          "note": "Büyük describes size.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "common-adjectives.2",
+          "fr": "Küçük odalar boş.",
+          "en": "The small rooms are empty.",
+          "ex": "Küçük odalar boş.",
+          "exEn": "The small rooms are empty.",
+          "blank": "Küçük",
+          "note": "Küçük is unchanged before plural odalar.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "common-adjectives.3",
+          "fr": "Bu oda yeni.",
+          "en": "This room is new.",
+          "ex": "Bu oda yeni.",
+          "exEn": "This room is new.",
+          "blank": "yeni",
+          "note": "The adjective can be a predicate.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "common-adjectives.4",
+          "fr": "Yol çok uzun.",
+          "en": "The road is very long.",
+          "ex": "Yol çok uzun.",
+          "exEn": "The road is very long.",
+          "blank": "uzun",
+          "note": "Uzun describes length.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "common-adjectives.5",
+          "fr": "Kısa bir not yazdım.",
+          "en": "I wrote a short note.",
+          "ex": "Kısa bir not yazdım.",
+          "exEn": "I wrote a short note.",
+          "blank": "Kısa",
+          "note": "Kısa means short.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "common-adjectives.6",
+          "fr": "Bu soru kolay.",
+          "en": "This question is easy.",
+          "ex": "Bu soru kolay.",
+          "exEn": "This question is easy.",
+          "blank": "kolay",
+          "note": "Kolay describes difficulty.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "common-adjectives.7",
+          "fr": "Son ders zor.",
+          "en": "The last lesson is difficult.",
+          "ex": "Son ders zor.",
+          "exEn": "The last lesson is difficult.",
+          "blank": "zor",
+          "note": "Zor is the opposite of kolay.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "common-adjectives.8",
+          "fr": "Eski ayakkabılarım burada.",
+          "en": "My old shoes are here.",
+          "ex": "Eski ayakkabılarım burada.",
+          "exEn": "My old shoes are here.",
+          "blank": "Eski",
+          "note": "Eski stays unchanged.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "common-adjectives.9",
+          "fr": "Kutu çok ağır.",
+          "en": "The box is very heavy.",
+          "ex": "Kutu çok ağır.",
+          "exEn": "The box is very heavy.",
+          "blank": "ağır",
+          "note": "Ağır describes weight.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "common-adjectives.10",
+          "fr": "Temiz tabak var mı?",
+          "en": "Is there a clean plate?",
+          "ex": "Temiz tabak var mı?",
+          "exEn": "Is there a clean plate?",
+          "blank": "Temiz",
+          "note": "Temiz goes before tabak.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "common-adjectives.p1",
+          "fr": "Yeni masalar.",
+          "en": "New tables.",
+          "options": [
+            "A new window.",
+            "Old tables.",
+            "Small doors."
+          ],
+          "ex": "Yeni masalar geldi.",
+          "exEn": "The new tables arrived.",
+          "mode": "recognition",
+          "ask": "Which objects are described? Yeni masalar."
+        },
+        {
+          "id": "common-adjectives.p2",
+          "fr": "Kısa bir yol.",
+          "en": "A short route.",
+          "options": [
+            "A long route.",
+            "A wide room.",
+            "An easy question."
+          ],
+          "ex": "Kısa bir yol biliyorum.",
+          "exEn": "I know a short route.",
+          "mode": "recognition",
+          "ask": "How is the route described? Kısa bir yol."
+        },
+        {
+          "id": "common-adjectives.p3",
+          "fr": "Çanta ağır.",
+          "en": "The bag is heavy.",
+          "options": [
+            "The bag is clean.",
+            "The bag is empty.",
+            "The bag is small."
+          ],
+          "ex": "Çanta ağır.",
+          "exEn": "The bag is heavy.",
+          "mode": "recognition",
+          "ask": "Which quality is expressed? Çanta ağır."
+        }
+      ]
+    },
+    {
+      "id": "common-verbs",
+      "level": "A1",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "Dictionary verbs end in -mak or -mek. Learn an action with a useful pattern, such as bir yere gitmek, to go somewhere, or bir şeyi görmek, to see something. Then attach the person ending when you use the verb.",
+        "examples": [
+          {
+            "fr": "Eve gitmek istiyorum.",
+            "en": "I want to go home.",
+            "note": "Eve is the destination of gitmek."
+          },
+          {
+            "fr": "Buraya gelmek kolay.",
+            "en": "It is easy to come here.",
+            "note": "Gelmek means to come."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Seni görmek güzel.",
+            "en": "It is nice to see you.",
+            "note": "Seni is the object of görmek."
+          }
+        ],
+        "commonMistake": "Check which case belongs with each verb. Bakmak takes a direction form such as bana. Beklemek takes a direct object such as beni."
+      },
+      "items": [
+        {
+          "id": "common-verbs.1",
+          "fr": "Eve gitmek istiyorum.",
+          "en": "I want to go home.",
+          "ex": "Eve gitmek istiyorum.",
+          "exEn": "I want to go home.",
+          "blank": "gitmek",
+          "note": "Eve is the destination of gitmek.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "common-verbs.2",
+          "fr": "Buraya gelmek kolay.",
+          "en": "It is easy to come here.",
+          "ex": "Buraya gelmek kolay.",
+          "exEn": "It is easy to come here.",
+          "blank": "gelmek",
+          "note": "Gelmek means to come.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "common-verbs.3",
+          "fr": "Seni görmek güzel.",
+          "en": "It is nice to see you.",
+          "ex": "Seni görmek güzel.",
+          "exEn": "It is nice to see you.",
+          "blank": "görmek",
+          "note": "Seni is the object of görmek.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "common-verbs.4",
+          "fr": "Deniz kitap okumak istiyor.",
+          "en": "Deniz wants to read a book.",
+          "ex": "Deniz kitap okumak istiyor.",
+          "exEn": "Deniz wants to read a book.",
+          "blank": "okumak",
+          "note": "Okumak means to read.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "common-verbs.5",
+          "fr": "Ali bana bakıyor.",
+          "en": "Ali is looking at me.",
+          "ex": "Ali bana bakıyor.",
+          "exEn": "Ali is looking at me.",
+          "blank": "bakıyor",
+          "note": "Bakmak takes bana.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "common-verbs.6",
+          "fr": "Bir şey sormak istiyorum.",
+          "en": "I want to ask something.",
+          "ex": "Bir şey sormak istiyorum.",
+          "exEn": "I want to ask something.",
+          "blank": "sormak",
+          "note": "Sormak means to ask.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "common-verbs.7",
+          "fr": "Yemek yapmak zor mu?",
+          "en": "Is cooking difficult?",
+          "ex": "Yemek yapmak zor mu?",
+          "exEn": "Is cooking difficult?",
+          "blank": "yapmak",
+          "note": "Yapmak means to make or do.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "common-verbs.8",
+          "fr": "Beni dinle.",
+          "en": "Listen to me.",
+          "ex": "Beni dinle.",
+          "exEn": "Listen to me.",
+          "blank": "dinle",
+          "note": "Dinlemek takes a direct object.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "common-verbs.9",
+          "fr": "Bu kelimeyi biliyorum.",
+          "en": "I know this word.",
+          "ex": "Bu kelimeyi biliyorum.",
+          "exEn": "I know this word.",
+          "blank": "biliyorum",
+          "note": "Bilmek means to know.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "common-verbs.10",
+          "fr": "Seni bekledik.",
+          "en": "We waited for you.",
+          "ex": "Seni bekledik.",
+          "exEn": "We waited for you.",
+          "blank": "bekledik",
+          "note": "Beklemek takes the object seni.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "common-verbs.p1",
+          "fr": "Görmek.",
+          "en": "To see.",
+          "options": [
+            "To go.",
+            "To know.",
+            "To read."
+          ],
+          "ex": "Seni görmek istedim.",
+          "exEn": "I wanted to see you.",
+          "mode": "recognition",
+          "ask": "Which action does this verb name? Görmek."
+        },
+        {
+          "id": "common-verbs.p2",
+          "fr": "Eve gelmek.",
+          "en": "To come home.",
+          "options": [
+            "To leave home.",
+            "To buy a house.",
+            "To open a window."
+          ],
+          "ex": "Eve gelmek istiyorum.",
+          "exEn": "I want to come home.",
+          "mode": "recognition",
+          "ask": "What does the phrase mean? Eve gelmek."
+        },
+        {
+          "id": "common-verbs.p3",
+          "fr": "Kitap okumak.",
+          "en": "To read a book.",
+          "options": [
+            "To write a book.",
+            "To buy a book.",
+            "To send a book."
+          ],
+          "ex": "Kitap okumak güzel.",
+          "exEn": "It is nice to read a book.",
+          "mode": "recognition",
+          "ask": "Which action is this? Kitap okumak."
+        }
+      ]
+    },
+    {
+      "id": "eight-vowels",
+      "level": "A1",
+      "category": "pronunciation",
+      "teaching": {
+        "rule": "Turkish writes eight vowels: a, e, ı, i, o, ö, u and ü. Pair o with ö and u with ü to notice the front–back contrast with rounded lips. Written examples tell you which vowel is present.",
+        "examples": [
+          {
+            "fr": "At koşuyor.",
+            "en": "The horse is running.",
+            "note": "At contains back unrounded a."
+          },
+          {
+            "fr": "Ev sıcak.",
+            "en": "The house is warm.",
+            "note": "Ev contains front unrounded e."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Kız gülüyor.",
+            "en": "The girl is smiling.",
+            "note": "Kız contains back unrounded ı."
+          }
+        ],
+        "commonMistake": "The dots on ö and ü change the vowel. Dotless ı and dotted i are also different letters."
+      },
+      "items": [
+        {
+          "id": "eight-vowels.1",
+          "fr": "At koşuyor.",
+          "en": "The horse is running.",
+          "ex": "At koşuyor.",
+          "exEn": "The horse is running.",
+          "blank": "At",
+          "note": "At contains back unrounded a.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "eight-vowels.2",
+          "fr": "Ev sıcak.",
+          "en": "The house is warm.",
+          "ex": "Ev sıcak.",
+          "exEn": "The house is warm.",
+          "blank": "Ev",
+          "note": "Ev contains front unrounded e.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "eight-vowels.3",
+          "fr": "Kız gülüyor.",
+          "en": "The girl is smiling.",
+          "ex": "Kız gülüyor.",
+          "exEn": "The girl is smiling.",
+          "blank": "Kız",
+          "note": "Kız contains back unrounded ı.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "eight-vowels.4",
+          "fr": "İki elma var.",
+          "en": "There are two apples.",
+          "ex": "İki elma var.",
+          "exEn": "There are two apples.",
+          "blank": "İki",
+          "note": "İki uses dotted i, including its capital.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "eight-vowels.5",
+          "fr": "On kişi geldi.",
+          "en": "Ten people came.",
+          "ex": "On kişi geldi.",
+          "exEn": "Ten people came.",
+          "blank": "On",
+          "note": "On has back rounded o.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "eight-vowels.6",
+          "fr": "Göl derin.",
+          "en": "The lake is deep.",
+          "ex": "Göl derin.",
+          "exEn": "The lake is deep.",
+          "blank": "Göl",
+          "note": "Göl has front rounded ö.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "eight-vowels.7",
+          "fr": "Un kaldı mı?",
+          "en": "Is there any flour left?",
+          "ex": "Un kaldı mı?",
+          "exEn": "Is there any flour left?",
+          "blank": "Un",
+          "note": "Un has back rounded u.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "eight-vowels.8",
+          "fr": "Üç bilet istiyorum.",
+          "en": "I want three tickets.",
+          "ex": "Üç bilet istiyorum.",
+          "exEn": "I want three tickets.",
+          "blank": "Üç",
+          "note": "Üç has front rounded ü.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "eight-vowels.9",
+          "fr": "Üzüm tatlı.",
+          "en": "The grapes are sweet.",
+          "ex": "Üzüm tatlı.",
+          "exEn": "The grapes are sweet.",
+          "blank": "Üzüm",
+          "note": "Üzüm uses ü twice.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "eight-vowels.10",
+          "fr": "Kutu burada.",
+          "en": "The box is here.",
+          "ex": "Kutu burada.",
+          "exEn": "The box is here.",
+          "blank": "Kutu",
+          "note": "Both vowels in kutu are u.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "eight-vowels.p1",
+          "fr": "göl",
+          "en": "ö",
+          "options": [
+            "o",
+            "ü",
+            "u"
+          ],
+          "ex": "Göl burada.",
+          "exEn": "The lake is here.",
+          "mode": "recognition",
+          "ask": "Which vowel appears in the word? göl"
+        },
+        {
+          "id": "eight-vowels.p2",
+          "fr": "kız",
+          "en": "ı",
+          "options": [
+            "i",
+            "a",
+            "u"
+          ],
+          "ex": "Kız geldi.",
+          "exEn": "The girl arrived.",
+          "mode": "recognition",
+          "ask": "Which lowercase vowel appears in the word? kız"
+        },
+        {
+          "id": "eight-vowels.p3",
+          "fr": "üzüm",
+          "en": "ü",
+          "options": [
+            "u",
+            "ö",
+            "e"
+          ],
+          "ex": "Üzüm aldım.",
+          "exEn": "I bought grapes.",
+          "mode": "recognition",
+          "ask": "Which vowel occurs twice? üzüm"
+        }
+      ]
+    },
+    {
+      "id": "dotless-i",
+      "level": "A1",
+      "category": "pronunciation",
+      "teaching": {
+        "rule": "The letters ı and i represent different sounds. For ı, keep your lips unrounded and your tongue farther back than for i. The capital of ı is I and the capital of i is İ.",
+        "examples": [
+          {
+            "fr": "Işık açık.",
+            "en": "The light is on.",
+            "note": "The initial I is the capital of dotless ı."
+          },
+          {
+            "fr": "İp koptu.",
+            "en": "The rope broke.",
+            "note": "İ is the capital of dotted i."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Masada kir var.",
+            "en": "There is dirt on the table.",
+            "note": "Kir uses dotted i."
+          }
+        ],
+        "commonMistake": "Preserve the dot when typing capitals. Kir means dirt. The dotless vowel in kır gives a different word."
+      },
+      "items": [
+        {
+          "id": "dotless-i.1",
+          "fr": "Işık açık.",
+          "en": "The light is on.",
+          "ex": "Işık açık.",
+          "exEn": "The light is on.",
+          "blank": "Işık",
+          "note": "The initial I is the capital of dotless ı.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "dotless-i.2",
+          "fr": "İp koptu.",
+          "en": "The rope broke.",
+          "ex": "İp koptu.",
+          "exEn": "The rope broke.",
+          "blank": "İp",
+          "note": "İ is the capital of dotted i.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "dotless-i.3",
+          "fr": "Masada kir var.",
+          "en": "There is dirt on the table.",
+          "ex": "Masada kir var.",
+          "exEn": "There is dirt on the table.",
+          "blank": "kir",
+          "note": "Kir uses dotted i.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "dotless-i.4",
+          "fr": "Kır çiçekleri güzel.",
+          "en": "The wildflowers are beautiful.",
+          "ex": "Kır çiçekleri güzel.",
+          "exEn": "The wildflowers are beautiful.",
+          "blank": "Kır",
+          "note": "Kır here means countryside and uses ı.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "dotless-i.5",
+          "fr": "Kapı kapandı.",
+          "en": "The door closed.",
+          "ex": "Kapı kapandı.",
+          "exEn": "The door closed.",
+          "blank": "Kapı",
+          "note": "The final vowel is dotless ı.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "dotless-i.6",
+          "fr": "İsim yazıyor.",
+          "en": "A name is written there.",
+          "ex": "İsim yazıyor.",
+          "exEn": "A name is written there.",
+          "blank": "İsim",
+          "note": "İsim uses dotted i in both syllables.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "dotless-i.7",
+          "fr": "Kış geldi.",
+          "en": "Winter has arrived.",
+          "ex": "Kış geldi.",
+          "exEn": "Winter has arrived.",
+          "blank": "Kış",
+          "note": "Kış has dotless ı.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "dotless-i.8",
+          "fr": "Dil kursu başladı.",
+          "en": "The language course has started.",
+          "ex": "Dil kursu başladı.",
+          "exEn": "The language course has started.",
+          "blank": "Dil",
+          "note": "Dil has dotted i.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "dotless-i.9",
+          "fr": "Sınıf sessiz.",
+          "en": "The classroom is quiet.",
+          "ex": "Sınıf sessiz.",
+          "exEn": "The classroom is quiet.",
+          "blank": "Sınıf",
+          "note": "Both vowels in sınıf are dotless.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "dotless-i.10",
+          "fr": "Biz buradayız.",
+          "en": "We are here.",
+          "ex": "Biz buradayız.",
+          "exEn": "We are here.",
+          "blank": "Biz",
+          "note": "Biz uses dotted i and buradayız ends with dotless ı.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "dotless-i.p1",
+          "fr": "ışık",
+          "en": "IŞIK",
+          "options": [
+            "İŞİK",
+            "IŞİK",
+            "İŞIK"
+          ],
+          "ex": "Işık yandı.",
+          "exEn": "The light came on.",
+          "mode": "recognition",
+          "ask": "Choose the all-capital spelling. ışık"
+        },
+        {
+          "id": "dotless-i.p2",
+          "fr": "ip",
+          "en": "İP",
+          "options": [
+            "IP",
+            "İB",
+            "IB"
+          ],
+          "ex": "İp kısa.",
+          "exEn": "The rope is short.",
+          "mode": "recognition",
+          "ask": "Choose the all-capital spelling. ip"
+        },
+        {
+          "id": "dotless-i.p3",
+          "fr": "kir",
+          "en": "dirt",
+          "options": [
+            "countryside",
+            "door",
+            "winter"
+          ],
+          "ex": "Kir çıktı.",
+          "exEn": "The dirt came off.",
+          "mode": "recognition",
+          "ask": "What does the dotted-i word mean? kir"
+        }
+      ]
+    },
+    {
+      "id": "front-rounded-vowels",
+      "level": "A1",
+      "category": "pronunciation",
+      "teaching": {
+        "rule": "For ö and ü, keep your lips rounded while moving your tongue toward the front. Ö is lower than ü. Compare göl, a lake, and gül, a rose, and preserve the dots in writing.",
+        "examples": [
+          {
+            "fr": "Gölü gördük.",
+            "en": "We saw the lake.",
+            "note": "The dictionary word göl contains ö."
+          },
+          {
+            "fr": "Gülü kokladım.",
+            "en": "I smelled the rose.",
+            "note": "Gül uses ü instead."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Gol oldu.",
+            "en": "A goal was scored.",
+            "note": "Gol uses the back vowel o."
+          }
+        ],
+        "commonMistake": "Keep front vowels distinct from their back partners. Göl, gol and gül are three different words."
+      },
+      "items": [
+        {
+          "id": "front-rounded-vowels.1",
+          "fr": "Gölü gördük.",
+          "en": "We saw the lake.",
+          "ex": "Gölü gördük.",
+          "exEn": "We saw the lake.",
+          "blank": "Gölü",
+          "note": "The dictionary word göl contains ö.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "front-rounded-vowels.2",
+          "fr": "Gülü kokladım.",
+          "en": "I smelled the rose.",
+          "ex": "Gülü kokladım.",
+          "exEn": "I smelled the rose.",
+          "blank": "Gülü",
+          "note": "Gül uses ü instead.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "front-rounded-vowels.3",
+          "fr": "Gol oldu.",
+          "en": "A goal was scored.",
+          "ex": "Gol oldu.",
+          "exEn": "A goal was scored.",
+          "blank": "Gol",
+          "note": "Gol uses the back vowel o.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "front-rounded-vowels.4",
+          "fr": "Gün erken başladı.",
+          "en": "The day started early.",
+          "ex": "Gün erken başladı.",
+          "exEn": "The day started early.",
+          "blank": "Gün",
+          "note": "Gün contains front rounded ü.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "front-rounded-vowels.5",
+          "fr": "Ön kapı açık.",
+          "en": "The front door is open.",
+          "ex": "Ön kapı açık.",
+          "exEn": "The front door is open.",
+          "blank": "Ön",
+          "note": "Ön starts with ö.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "front-rounded-vowels.6",
+          "fr": "Üst kat boş.",
+          "en": "The upper floor is empty.",
+          "ex": "Üst kat boş.",
+          "exEn": "The upper floor is empty.",
+          "blank": "Üst",
+          "note": "Üst starts with ü.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "front-rounded-vowels.7",
+          "fr": "Süt taze.",
+          "en": "The milk is fresh.",
+          "ex": "Süt taze.",
+          "exEn": "The milk is fresh.",
+          "blank": "Süt",
+          "note": "Süt contains ü.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "front-rounded-vowels.8",
+          "fr": "Dört kişi bekliyor.",
+          "en": "Four people are waiting.",
+          "ex": "Dört kişi bekliyor.",
+          "exEn": "Four people are waiting.",
+          "blank": "Dört",
+          "note": "Dört contains ö.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "front-rounded-vowels.9",
+          "fr": "Köy çok küçük.",
+          "en": "The village is very small.",
+          "ex": "Köy çok küçük.",
+          "exEn": "The village is very small.",
+          "blank": "Köy",
+          "note": "Köy uses ö and küçük uses ü.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "front-rounded-vowels.10",
+          "fr": "Gözlük aldım.",
+          "en": "I bought glasses.",
+          "ex": "Gözlük aldım.",
+          "exEn": "I bought glasses.",
+          "blank": "Gözlük",
+          "note": "Gözlük includes both front rounded vowels.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "front-rounded-vowels.p1",
+          "fr": "göl",
+          "en": "lake",
+          "options": [
+            "rose",
+            "goal",
+            "day"
+          ],
+          "ex": "Göl büyük.",
+          "exEn": "The lake is large.",
+          "mode": "recognition",
+          "ask": "What does this word mean? göl"
+        },
+        {
+          "id": "front-rounded-vowels.p2",
+          "fr": "gül",
+          "en": "rose",
+          "options": [
+            "lake",
+            "goal",
+            "milk"
+          ],
+          "ex": "Bu gül kırmızı.",
+          "exEn": "This rose is red.",
+          "mode": "recognition",
+          "ask": "Which noun is written here? gül"
+        },
+        {
+          "id": "front-rounded-vowels.p3",
+          "fr": "süt",
+          "en": "ü",
+          "options": [
+            "ö",
+            "u",
+            "o"
+          ],
+          "ex": "Süt içtim.",
+          "exEn": "I drank milk.",
+          "mode": "recognition",
+          "ask": "Which rounded vowel is in this word? süt"
+        }
+      ]
     }
   ]
 }

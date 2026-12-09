@@ -157,10 +157,10 @@
         },
         {
           "id": "noun-gender-o-a-e.p2",
-          "fr": "___ notte è fredda.",
+          "fr": "___ notte è bella.",
           "en": "La",
-          "ex": "La notte è fredda.",
-          "exEn": "The night is cold.",
+          "ex": "La notte è bella.",
+          "exEn": "The night is beautiful.",
           "options": [
             "Il",
             "Lo",
@@ -268,11 +268,11 @@
         },
         {
           "id": "noun-plural-patterns.6",
-          "fr": "Le porte sono aperte.",
-          "en": "The doors are open.",
+          "fr": "Le porte sono grandi.",
+          "en": "The doors are large.",
           "note": "Porte is the plural of porta.",
-          "ex": "Le porte sono aperte.",
-          "exEn": "The doors are open.",
+          "ex": "Le porte sono grandi.",
+          "exEn": "The doors are large.",
           "blank": "porte",
           "alts": [],
           "testable": true
@@ -325,14 +325,14 @@
       "probes": [
         {
           "id": "noun-plural-patterns.p1",
-          "fr": "Una finestra, due ___.",
-          "en": "finestre",
-          "ex": "Apro due finestre.",
-          "exEn": "I open two windows.",
+          "fr": "Una strada, due ___.",
+          "en": "strade",
+          "ex": "Qui ci sono due strade.",
+          "exEn": "There are two roads here.",
           "options": [
-            "finestra",
-            "finestri",
-            "finestras"
+            "strada",
+            "stradi",
+            "stradas"
           ],
           "mode": "recognition"
         },
@@ -619,11 +619,11 @@
         },
         {
           "id": "indefinite-article-forms.5",
-          "fr": "Ho un ombrello.",
-          "en": "I have an umbrella.",
+          "fr": "Ho un amico qui.",
+          "en": "I have a friend here.",
           "note": "Masculine un stays un before the vowel.",
-          "ex": "Ho un ombrello.",
-          "exEn": "I have an umbrella.",
+          "ex": "Ho un amico qui.",
+          "exEn": "I have a friend here.",
           "blank": "un",
           "alts": [],
           "testable": true
@@ -1221,11 +1221,11 @@
         },
         {
           "id": "present-are-ere-ire.10",
-          "fr": "Noi apriamo la finestra.",
-          "en": "We open the window.",
+          "fr": "Noi apriamo la porta.",
+          "en": "We open the door.",
           "note": "Aprire uses -iamo with noi.",
-          "ex": "Noi apriamo la finestra.",
-          "exEn": "We open the window.",
+          "ex": "Noi apriamo la porta.",
+          "exEn": "We open the door.",
           "blank": "apriamo",
           "alts": [],
           "testable": true
@@ -1361,11 +1361,11 @@
         },
         {
           "id": "present-isc-verbs.6",
-          "fr": "I bambini finiscono la pasta.",
-          "en": "The children finish their pasta.",
+          "fr": "I bambini finiscono di leggere.",
+          "en": "The children finish reading.",
           "note": "The loro form includes -isc-.",
-          "ex": "I bambini finiscono la pasta.",
-          "exEn": "The children finish their pasta.",
+          "ex": "I bambini finiscono di leggere.",
+          "exEn": "The children finish reading.",
           "blank": "finiscono",
           "alts": [],
           "testable": true
@@ -2137,11 +2137,11 @@
         },
         {
           "id": "c-e-ci-sono.10",
-          "fr": "In frigo ci sono le uova.",
-          "en": "There are eggs in the fridge.",
-          "note": "Use ci sono with le uova.",
-          "ex": "In frigo ci sono le uova.",
-          "exEn": "There are eggs in the fridge.",
+          "fr": "Sul tavolo ci sono le chiavi.",
+          "en": "There are keys on the table.",
+          "note": "Use ci sono with le chiavi.",
+          "ex": "Sul tavolo ci sono le chiavi.",
+          "exEn": "There are keys on the table.",
           "blank": "ci sono",
           "alts": [],
           "testable": true
@@ -2150,31 +2150,31 @@
       "probes": [
         {
           "id": "c-e-ci-sono.p1",
-          "fr": "In classe ___ una sedia libera.",
+          "fr": "In classe ___ un posto libero.",
           "en": "c’è",
-          "ex": "In classe c’è una sedia libera.",
-          "exEn": "There is a free chair in the classroom.",
+          "ex": "In classe c’è un posto libero.",
+          "exEn": "There is a free seat in the classroom.",
           "options": [
             "ci sono",
             "sei",
             "hai"
           ],
           "mode": "recognition",
-          "ask": "Complete the Italian sentence. In classe ___ una sedia libera. (there is)"
+          "ask": "Complete the Italian sentence. In classe ___ un posto libero. (there is)"
         },
         {
           "id": "c-e-ci-sono.p2",
-          "fr": "Qui ___ tre finestre.",
+          "fr": "Qui ___ tre porte.",
           "en": "ci sono",
-          "ex": "Qui ci sono tre finestre.",
-          "exEn": "There are three windows here.",
+          "ex": "Qui ci sono tre porte.",
+          "exEn": "There are three doors here.",
           "options": [
             "c’è",
             "sta",
             "abbiamo"
           ],
           "mode": "recognition",
-          "ask": "Complete the Italian sentence. Qui ___ tre finestre. (there are)"
+          "ask": "Complete the Italian sentence. Qui ___ tre porte. (there are)"
         },
         {
           "id": "c-e-ci-sono.p3",
@@ -2684,11 +2684,11 @@
         },
         {
           "id": "adjective-agreement-position.10",
-          "fr": "La finestra è aperta.",
-          "en": "The window is open.",
+          "fr": "Una porta è aperta.",
+          "en": "One door is open.",
           "note": "Aperta describes one feminine noun.",
-          "ex": "La finestra è aperta.",
-          "exEn": "The window is open.",
+          "ex": "Una porta è aperta.",
+          "exEn": "One door is open.",
           "blank": "aperta",
           "alts": [],
           "testable": true
@@ -3052,11 +3052,11 @@
         },
         {
           "id": "simple-prepositions.10",
-          "fr": "Il gatto salta su una sedia.",
-          "en": "The cat jumps onto a chair.",
+          "fr": "Il gatto salta su un libro.",
+          "en": "The cat jumps onto a book.",
           "note": "Su shows where the cat lands.",
-          "ex": "Il gatto salta su una sedia.",
-          "exEn": "The cat jumps onto a chair.",
+          "ex": "Il gatto salta su un libro.",
+          "exEn": "The cat jumps onto a book.",
           "blank": "su",
           "alts": [],
           "testable": true
@@ -3181,11 +3181,11 @@
         },
         {
           "id": "articulated-prepositions.5",
-          "fr": "Il colore delle porte è bello.",
-          "en": "The color of the doors is beautiful.",
+          "fr": "I nomi delle ragazze sono qui.",
+          "en": "The girls’ names are here.",
           "note": "Di plus le becomes delle.",
-          "ex": "Il colore delle porte è bello.",
-          "exEn": "The color of the doors is beautiful.",
+          "ex": "I nomi delle ragazze sono qui.",
+          "exEn": "The girls’ names are here.",
           "blank": "delle",
           "alts": [],
           "testable": true
@@ -3556,11 +3556,11 @@
         },
         {
           "id": "piacere-construction.6",
-          "fr": "A te piace questo colore?",
-          "en": "Do you like this color (emphasizing you)?",
+          "fr": "A te piace questo libro?",
+          "en": "Do you like this book (emphasizing you)?",
           "note": "A te identifies the person whose opinion matters.",
-          "ex": "A te piace questo colore?",
-          "exEn": "Do you like this color (emphasizing you)?",
+          "ex": "A te piace questo libro?",
+          "exEn": "Do you like this book (emphasizing you)?",
           "blank": "piace",
           "alts": [],
           "testable": true
@@ -3738,11 +3738,11 @@
         },
         {
           "id": "modal-verbs.6",
-          "fr": "Devi pagare alla cassa.",
-          "en": "You have to pay at the checkout.",
+          "fr": "Devi pagare prima.",
+          "en": "You have to pay first.",
           "note": "Devi gives an obligation for tu.",
-          "ex": "Devi pagare alla cassa.",
-          "exEn": "You have to pay at the checkout.",
+          "ex": "Devi pagare prima.",
+          "exEn": "You have to pay first.",
           "blank": "Devi",
           "alts": [],
           "testable": true
@@ -4586,8 +4586,8 @@
         ],
         "contrast": [
           {
-            "fr": "Taglio la mela a metà.",
-            "en": "I cut the apple in half.",
+            "fr": "Mangio la mela con il pane.",
+            "en": "I eat the apple with the bread.",
             "note": "Mela is feminine; mele is its plural."
           }
         ],
@@ -4621,8 +4621,8 @@
           "fr": "la mela",
           "en": "the apple",
           "note": "Mela is feminine; mele is its plural.",
-          "ex": "Taglio la mela a metà.",
-          "exEn": "I cut the apple in half.",
+          "ex": "Mangio la mela con il pane.",
+          "exEn": "I eat the apple with the bread.",
           "blank": "la mela",
           "alts": [],
           "testable": true
@@ -4632,8 +4632,8 @@
           "fr": "le uova",
           "en": "the eggs",
           "note": "Uovo has the irregular plural uova.",
-          "ex": "Metto le uova in frigo.",
-          "exEn": "I put the eggs in the fridge.",
+          "ex": "Porto le uova a casa.",
+          "exEn": "I take the eggs home.",
           "blank": "le uova",
           "alts": [],
           "testable": true
@@ -4859,8 +4859,8 @@
           "fr": "il divano",
           "en": "the sofa",
           "note": "Divano is masculine.",
-          "ex": "Il divano è comodo.",
-          "exEn": "The sofa is comfortable.",
+          "ex": "Il divano è grande.",
+          "exEn": "The sofa is large.",
           "blank": "Il divano",
           "alts": [],
           "testable": true
@@ -5054,8 +5054,8 @@
           "fr": "azzurra",
           "en": "light blue (feminine singular)",
           "note": "Azzurro is commonly used for a lighter blue.",
-          "ex": "Mi piace la maglia azzurra.",
-          "exEn": "I like the light-blue top.",
+          "ex": "Mi piace la casa azzurra.",
+          "exEn": "I like the light-blue house.",
           "blank": "azzurra",
           "alts": [],
           "testable": true
@@ -6574,8 +6574,8 @@
           "id": "common-adjectives.p3",
           "fr": "Scegli la risposta.",
           "en": "Le scarpe sono sporche.",
-          "ex": "Le scarpe sono sporche di fango.",
-          "exEn": "The shoes are dirty with mud.",
+          "ex": "Oggi le scarpe sono sporche.",
+          "exEn": "The shoes are dirty today.",
           "options": [
             "Le scarpe sono pulite.",
             "Le scarpe sono nuove.",
@@ -6663,8 +6663,8 @@
           "fr": "aprire",
           "en": "to open",
           "note": "Aprire contrasts with chiudere.",
-          "ex": "Puoi aprire la finestra?",
-          "exEn": "Can you open the window?",
+          "ex": "Puoi aprire questo libro?",
+          "exEn": "Can you open this book?",
           "blank": "aprire",
           "alts": [],
           "testable": true
@@ -6696,8 +6696,8 @@
           "fr": "comprare",
           "en": "to buy",
           "note": "Comprare is used for a purchase.",
-          "ex": "Andiamo a comprare la frutta.",
-          "exEn": "Let's go buy fruit.",
+          "ex": "Andiamo a comprare il pane.",
+          "exEn": "Let's go buy bread.",
           "blank": "comprare",
           "alts": [],
           "testable": true
@@ -7443,8 +7443,8 @@
           "fr": "ragno",
           "en": "spider",
           "note": "Read gn together.",
-          "ex": "C’è un ragno sul muro.",
-          "exEn": "There's a spider on the wall.",
+          "ex": "C’è un ragno in casa.",
+          "exEn": "There's a spider in the house.",
           "blank": "ragno",
           "alts": [],
           "testable": true
@@ -7454,8 +7454,8 @@
           "fr": "aglio",
           "en": "garlic",
           "note": "The middle of aglio contains the same gli sound as figlio.",
-          "ex": "Aggiungo un po’ di aglio.",
-          "exEn": "I add a little garlic.",
+          "ex": "Uso un po’ di aglio.",
+          "exEn": "I use a little garlic.",
           "blank": "aglio",
           "alts": [],
           "testable": true
@@ -8078,8 +8078,8 @@
         ],
         "contrast": [
           {
-            "fr": "Dalla piazza vedo la torre.",
-            "en": "I can see the tower from the square.",
+            "fr": "Da casa vedo la torre.",
+            "en": "I can see the tower from home.",
             "note": "Hold rr longer than single r."
           }
         ],
@@ -8113,8 +8113,8 @@
           "fr": "la torre",
           "en": "the tower",
           "note": "Hold rr longer than single r.",
-          "ex": "Dalla piazza vedo la torre.",
-          "exEn": "I can see the tower from the square.",
+          "ex": "Da casa vedo la torre.",
+          "exEn": "I can see the tower from home.",
           "blank": "la torre",
           "alts": [],
           "testable": true
@@ -8157,8 +8157,8 @@
           "fr": "birra",
           "en": "beer",
           "note": "Double rr is written in birra.",
-          "ex": "Sul banco c’è una birra.",
-          "exEn": "There's a beer on the counter.",
+          "ex": "Sul tavolo c’è una birra.",
+          "exEn": "There's a beer on the table.",
           "blank": "birra",
           "alts": [],
           "testable": true
@@ -9306,8 +9306,8 @@
           "id": "greetings-politeness.p1",
           "fr": "Scegli la risposta.",
           "en": "Buonasera.",
-          "ex": "Buonasera, abbiamo prenotato.",
-          "exEn": "Good evening, we have a reservation.",
+          "ex": "Buonasera, siamo in due.",
+          "exEn": "Good evening, there are two of us.",
           "options": [
             "Buonanotte.",
             "Arrivederci.",
@@ -11194,9 +11194,9 @@
         "rule": "Use an indirect pronoun for the recipient of giving, writing or saying something. Gli means to him, le means to her, and formal Le means to you. After a preposition use a stressed form such as me or lei.",
         "examples": [
           {
-            "fr": "A Paolo gli piace cucinare.",
-            "en": "Paolo likes cooking.",
-            "note": "The repeated recipient is common in conversation."
+            "fr": "Paolo è qui. Gli offro un caffè.",
+            "en": "Paolo is here. I offer him a coffee.",
+            "note": "Gli names Paolo as the recipient."
           },
           {
             "fr": "A Lia piace il libro. Le mando una copia.",
@@ -11216,12 +11216,12 @@
       "items": [
         {
           "id": "indirect-object-pronouns.1",
-          "fr": "A Paolo gli piace cucinare.",
-          "en": "Paolo likes cooking.",
-          "note": "The repeated recipient is common in conversation.",
-          "ex": "A Paolo gli piace cucinare.",
-          "exEn": "Paolo likes cooking.",
-          "blank": "gli",
+          "fr": "Paolo è qui. Gli offro un caffè.",
+          "en": "Paolo is here. I offer him a coffee.",
+          "note": "Gli names Paolo as the recipient.",
+          "ex": "Paolo è qui. Gli offro un caffè.",
+          "exEn": "Paolo is here. I offer him a coffee.",
+          "blank": "Gli",
           "alts": [],
           "testable": true
         },
@@ -12765,11 +12765,11 @@
         },
         {
           "id": "ci-locative.8",
-          "fr": "A teatro ci vanno anche i miei amici.",
-          "en": "My friends go to the theatre too.",
+          "fr": "Al mare ci vanno anche i miei amici.",
+          "en": "My friends go to the seaside too.",
           "note": "Ci picks up the place at the start.",
-          "ex": "A teatro ci vanno anche i miei amici.",
-          "exEn": "My friends go to the theatre too.",
+          "ex": "Al mare ci vanno anche i miei amici.",
+          "exEn": "My friends go to the seaside too.",
           "blank": "ci vanno",
           "alts": [],
           "testable": true
@@ -16283,12 +16283,12 @@
         },
         {
           "id": "elision-and-truncation.10",
-          "fr": "Ho un bell’ombrello blu.",
-          "en": "I have a lovely blue umbrella.",
-          "note": "Bello elides before ombrello.",
-          "ex": "Ho un bell’ombrello blu.",
-          "exEn": "I have a lovely blue umbrella.",
-          "blank": "un bell’ombrello",
+          "fr": "È un bell’esempio di questo uso.",
+          "en": "It is a good example of this use.",
+          "note": "Bello elides before esempio.",
+          "ex": "È un bell’esempio di questo uso.",
+          "exEn": "It is a good example of this use.",
+          "blank": "un bell’esempio",
           "alts": [],
           "testable": true
         }
@@ -16535,8 +16535,8 @@
             "note": "The next clause explains the reason."
           },
           {
-            "fr": "Fuori nevica, quindi resto in casa.",
-            "en": "It's snowing outside, so I'm staying in.",
+            "fr": "Piove, quindi resto in casa.",
+            "en": "It's raining, so I'm staying in.",
             "note": "Quindi introduces the result."
           }
         ],
@@ -16563,11 +16563,11 @@
         },
         {
           "id": "everyday-connectors.2",
-          "fr": "Fuori nevica, quindi resto in casa.",
-          "en": "It's snowing outside, so I'm staying in.",
+          "fr": "Piove, quindi resto in casa.",
+          "en": "It's raining, so I'm staying in.",
           "note": "Quindi introduces the result.",
-          "ex": "Fuori nevica, quindi resto in casa.",
-          "exEn": "It's snowing outside, so I'm staying in.",
+          "ex": "Piove, quindi resto in casa.",
+          "exEn": "It's raining, so I'm staying in.",
           "blank": "quindi",
           "alts": [],
           "testable": true
@@ -16678,17 +16678,17 @@
         },
         {
           "id": "everyday-connectors.p2",
-          "fr": "Fuori nevica, ___ resto in casa.",
+          "fr": "Piove, ___ resto in casa.",
           "en": "quindi",
-          "ex": "Fuori nevica, quindi resto in casa.",
-          "exEn": "It's snowing outside, so I'm staying in.",
+          "ex": "Piove, quindi resto in casa.",
+          "exEn": "It's raining, so I'm staying in.",
           "options": [
             "perché",
             "prima di",
             "oppure"
           ],
           "mode": "recognition",
-          "ask": "For “It's snowing outside, so I'm staying in.” choose the missing Italian: Fuori nevica, ___ resto in casa."
+          "ask": "For “It's raining, so I'm staying in.” choose the missing Italian: Piove, ___ resto in casa."
         },
         {
           "id": "everyday-connectors.p3",

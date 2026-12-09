@@ -28,58 +28,66 @@ Use two French classes with independent IDs and policies. Class A is `10000000-0
 
 The runner verifies HTTP responses from the supplied service. Verify device playback, Back, and relaunch in the iOS app and verify CSV serialization in the export service.
 
-## Pinned lifecycle and roster check
+## Independent verification
 
-From an S10 candidate containing migration 0049 and its classroom fixture:
-
-```sh
-git fetch origin refs/heads/codex/okiri-20261208/s08
-bash backend/tools/classroom-check/run_roster_journey.sh 9da8c1013c56924472624c730baf1d53ef3f6421
-```
-
-The disposable database applies the base language schema, S08 organization identity (0048), S10 lifecycle (0049), and S08 grants (0050). It verifies a two-class adult student, a B-only student, the A teacher and co-teacher with MFA, an expired substitute, a parent without a school grant, and a teen in A. The authenticated scope RPC checks adult Personal, A and B independently, observes a new A revision after a policy update, and refuses adult Personal for the teen. It also refuses a B-only direct A link and a restored A route or queued A grant after enrollment revocation. During and after A archive, the roster resolver refuses A while B remains available.
-
-## Loopback service journey
-
-Run the composed classroom HTTP service with synthetic session, roster, eligibility, ledger, and audit bindings:
+These checks use this checkout and disposable services. The fixture in
+`backend/tools/pg-check/classroom_authority_fixture.sql` models the enrollment
+and audit boundary. The real product decisions remain in the classroom service
+and migrations. Docker, Deno and Python 3 are used for the local runners. Set
+`DENO_BIN` if Deno is outside PATH.
 
 ```sh
 deno run --check --allow-net=127.0.0.1 --allow-run=python3 backend/tools/classroom-check/run_http_journey.ts
-```
-
-The cases exercise class creation, a prerequisite-aware group assignment, French class policies, concurrent activity and a later retry, dashboard and dataset row parity, role denials, and archive. This harness uses a fixture clock and in-memory adapters. The pinned lifecycle and roster check above exercises the real database grant resolver separately.
-
-## PostgreSQL activity and progress checks
-
-Fetch the S08 branch as above. Each check reads the pinned 0048 and 0050 migrations from Git and applies S10 0049 and 0051 in a disposable database.
-
-```sh
 CLASSROOM_ACTIVITY_HTTP=1 bash backend/tools/pg-check/run_classroom_activity_check.sh
 bash backend/tools/pg-check/run_classroom_progress_check.sh
+bash backend/tools/pg-check/run_classroom_progress_check.sh --csv
+bash backend/tools/classroom-check/run_signed_in_journey.sh
 ```
 
-The activity check covers roster-authorized group assignment writes, concurrent credit, a PostgreSQL restart and replay with the original first grade, stale policy and group denial, and an overlapping grant revocation. Set `CLASSROOM_ACTIVITY_HTTP=1` to exercise the composed HTTP handler using a fixture login and synthetic item evidence with the real S08 grant and S10 ledger RPCs. The HTTP subcheck restarts the handler between submissions. The progress check covers the shared persisted rollups and S08's authenticated staff read/export audit. The date-filtered service and S11's CSV job can use the ordered typed dataset in `_shared/classroom_progress.ts` with a verified session and committed audit.
+The loopback runner uses deterministic identity and policy. The activity and
+progress runners exercise S10's PostgreSQL operations against a test-only
+roster and audit collaborator. The signed-in runner uses disposable GoTrue,
+PostgREST and PostgreSQL, with synthetic school records and scored evidence.
+The CSV fixture compares the authorized S10 dataset with the dashboard.
 
-## Combined school eligibility and assignment check
+## Session 10 verification receipt
 
-Run this check from a disposable S10 worktree. Pin S09's evaluator and copy only its boundary module into that worktree.
+Started at `54428cfdbf74b5d279b9a0f14a635efa1cc95d00`. The receipt
+uses two synthetic French classes. Run the commands above against this revision
+with the disposable stores. No production learner, school, or speech data is
+needed.
 
-```sh
-git fetch origin refs/heads/codex/okiri-20261208/s09
-git restore --source=fa490c5944e6ff08c8557364df0c9eb9d2aeb485 -- backend/supabase/functions/_shared/kids_eligibility.ts
-deno test backend/tools/classroom-check/school_assignment_policy_test.ts
-```
+The [signed-in classroom journey](signed-in-journey.md) records the assignment,
+partial removal, restart, old-grant rejection, and dashboard and dataset
+responses. The classroom lifecycle check can be repeated with
+`PG_IMAGE=postgres:17 bash backend/tools/pg-check/run_classroom_check.sh`.
 
-The fixture runs S09's decision for the same reviewed synthetic item through the S10 assignment selector and verifies both French class policies, a lower grade ceiling, the teen college tier, a district restriction, and a withdrawn item. The separate loopback and PostgreSQL checks cover the request adapter and signed-in roster grant. Production feed and discovery transport consume their own class-policy bindings.
+Run `bash backend/tools/pg-check/run_classroom_join_check.sh` for concurrent
+claims, archive serialization, and replay. Run
+`CLASSROOM_SIGNED_IN_CASE=joins bash backend/tools/classroom-check/run_signed_in_journey.sh`
+to exercise the classroom-join handler over real local sign-in and PostgREST.
+The [join request and response contract](join-code.md) shows
+the client payloads and the provisionally modeled enrollment adapter.
 
-## Dashboard and export CSV parity
+Run `bash backend/tools/pg-check/run_classroom_gradebook_check.sh` for the
+delegated-job SQL checks. The `--csv` progress check compares the normal
+dashboard with the dataset from the delegated job. The worker changes the
+original job, class, grant, subjects and time window one at a time and sees
+each request denied. Concurrent retries reuse the audited snapshot. Revoking
+the original staff grant blocks further generation and delivery.
 
-Fetch the S08 and S11 producer objects, then run:
+The signed-in teacher authorizes a job using
+`authorize_classroom_gradebook(p_job_id, p_staff_grant_id, p_class_id, p_student_id, p_from, p_until)`.
+The database derives the subject set and returns the canonical binding. The
+worker sends that unchanged to `generate_classroom_gradebook(p_binding)`.
+The TypeScript consumer maps its snapshot to the same ordered row schema as
+the dashboard. The caller checks `check_classroom_gradebook_delivery(p_binding)`
+immediately before releasing an artifact. The worker uses a service credential
+and the binding, with no retained staff bearer. The local CSV consumer
+receives three rows, with the first two assignment grades `0` and `null`.
+The injected second-subject audit failure yields no snapshot and leaves zero
+committed audit rows for that attempt.
 
-```sh
-git fetch origin refs/heads/codex/okiri-20261208/s08 refs/heads/codex/okiri-20261208/s11
-bash backend/tools/pg-check/run_classroom_progress_check.sh \
-  9da8c1013c56924472624c730baf1d53ef3f6421 2836a42f2dc26db15277492831e4ff3330433e2a
-```
-
-The runner uses the normal dashboard request handler and S11's export request, worker, and download services against real PostgreSQL roster and progress functions. It compares ordered CSV cells with the dashboard for equivalent UTC and explicit-offset windows, verifies the committed S08 audits, and blocks re-download after A enrollment is revoked. The same student's B dashboard remains available. Actor verification and export persistence use synthetic adapters in this check.
+The enrollment database function named in the join contract and the background
+CSV artifact store are explicit external boundaries. Independent checks use
+local fixtures at those boundaries.

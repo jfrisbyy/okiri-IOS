@@ -1,42 +1,32 @@
-// Assembled with the pinned S11 modules by run_classroom_progress_check.sh.
-// PostgreSQL and school authorization are real. Actor claims are synthetic,
-// and the export worker's job, audit, snapshot and artifact stores are local.
+// Local CSV consumer fixture. Only S10 product code is loaded.
 import assert from "node:assert/strict";
-import {
-  ClassExportError,
-  type ClassExportJob,
-  type ClassExportPorts,
-  type ClassExportProgressRow,
-  ClassExportService,
-  type ClassExportSession,
-  type ClassExportSnapshot,
-} from "../../supabase/functions/_shared/class_export.ts";
 import {
   type ClassDashboard,
   type ClassProgressFilter,
   readClassProgressDataset,
-  resolveRosterProgressGrant,
   rosterClassProgressDependencies,
 } from "../../supabase/functions/_shared/classroom_progress.ts";
+import {
+  authorizeClassroomGradebook,
+  checkClassroomGradebookDelivery,
+  type ClassroomGradebookBinding,
+  generateClassroomGradebook,
+} from "../../supabase/functions/_shared/classroom_gradebook.ts";
 import { createClassroomProgressHandler } from "../../supabase/functions/_shared/classroom_progress_http.ts";
 
 const [container] = Deno.args;
 assert.match(container, /^okiri-classroom-progress-\d+$/);
 const classId = "10000000-0000-4000-8000-0000000000a1";
-const classB = "10000000-0000-4000-8000-0000000000b1";
-const schoolId = "25000000-0000-4000-8000-000000000001";
 const teacher = "25000000-0000-4000-8000-000000000002";
-const coTeacher = "25000000-0000-4000-8000-000000000003";
 const student = "25000000-0000-4000-8000-000000000004";
-const bStudent = "25000000-0000-4000-8000-000000000005";
-const substitute = "25000000-0000-4000-8000-000000000006";
-const parent = "25000000-0000-4000-8000-000000000007";
-const learnerGrant = "25000000-0000-4000-8000-000000000009";
 
 const procedures = [
   "resolve_classroom_progress_grant",
   "read_classroom_progress_snapshot",
   "confirm_classroom_progress_read",
+  "authorize_classroom_gradebook",
+  "generate_classroom_gradebook",
+  "check_classroom_gradebook_delivery",
 ];
 const instant = () => new Date();
 const assurance = { staffMfa: true, exportReauthenticated: true };
@@ -128,341 +118,126 @@ const progress = rosterClassProgressDependencies(
   assurance,
   instant,
 );
-const tokens = new Map<string, { actorId: string; aal: string }>();
-function fixtureSession(actorId: string, aal: string) {
-  const bearer = `Bearer fixture.${
-    btoa(JSON.stringify({ sub: actorId, aal }))
-  }.${crypto.randomUUID()}`;
-  tokens.set(bearer, { actorId, aal });
-  return bearer;
-}
-const dashboardEntry = createClassroomProgressHandler(
-  (_request, authorization) => {
-    const verified = tokens.get(authorization);
-    return Promise.resolve(
-      verified
-        ? {
-          actorId: verified.actorId,
-          serviceDb,
-          actorDb: db("authenticated", verified.actorId, verified.aal),
-        }
+const dashboard = createClassroomProgressHandler(
+  (_request, authorization) =>
+    Promise.resolve(
+      authorization === teacherAuthorization
+        ? { actorId: teacher, serviceDb, actorDb: db("authenticated") }
         : null,
-    );
-  },
+    ),
   instant,
 );
-function dashboardRequest(
-  authorization: string,
-  input = filter,
-): Promise<Response> {
-  return dashboardEntry(
-    new Request("http://localhost/classroom-progress", {
-      method: "POST",
-      headers: { authorization },
-      body: JSON.stringify({ action: "readDashboard", input }),
-    }),
-  );
-}
-async function assignedDashboard(authorization: string, input = filter) {
-  const response = await dashboardRequest(authorization, input);
-  assert.equal(response.status, 200);
-  assert.equal(response.headers.get("cache-control"), "private, no-store");
-  const { result } = await response.json() as { result: ClassDashboard };
-  assert.equal(result.visibility, "detail");
-  return result;
-}
-const teacherToken = fixtureSession(teacher, "aal2");
-const studentToken = fixtureSession(student, "aal1");
-const dashboard = await assignedDashboard(teacherToken);
-const expectedRows = [...dashboard.rows, ...dashboard.activity];
-assert.deepEqual(expectedRows.map((row) => row.first_attempt_accuracy), [
-  0,
-  null,
-  null,
-]);
-assert.deepEqual(expectedRows.map((row) => row.active_seconds), [60, 15, 80]);
+const teacherAuthorization = `Bearer fixture.${
+  btoa(JSON.stringify({ sub: teacher, aal: "aal2" }))
+}.local`;
+const response = await dashboard(
+  new Request("http://localhost/classroom-progress", {
+    method: "POST",
+    headers: { Authorization: teacherAuthorization },
+    body: JSON.stringify({ action: "readDashboard", input: filter }),
+  }),
+);
+assert.equal(response.status, 200);
+assert.equal(response.headers.get("Cache-Control"), "private, no-store");
+const { result }: { result: ClassDashboard } = await response.json();
+assert.equal(result.visibility, "detail");
+const expectedRows = [...result.rows, ...result.activity];
+assert.equal(expectedRows.length, 3);
+assert.equal(expectedRows[0].first_attempt_accuracy, 0);
+assert.equal(expectedRows[1].first_attempt_accuracy, null);
+assert.equal(expectedRows[2].active_seconds, 80);
+
+const exported = await readClassProgressDataset(teacher, filter, progress);
+assert(exported.ok);
+assert.deepEqual(exported.value.rows, expectedRows);
 assert(
-  expectedRows.every((row) =>
-    row.class_id === classId && row.student_id === student
+  !await readClassProgressDataset(student, filter, progress).then((result) =>
+    result.ok
   ),
 );
-assert.deepEqual(
-  await assignedDashboard(fixtureSession(coTeacher, "aal2")),
-  dashboard,
-);
-assert.deepEqual(await assignedDashboard(studentToken), dashboard);
-const studentB = await assignedDashboard(studentToken, {
-  ...filter,
-  classId: classB,
-});
-assert.equal(studentB.activity[0].active_seconds, 400);
-assert.equal(
-  (await dashboardRequest(fixtureSession(bStudent, "aal1"))).status,
-  403,
-);
-assert.equal(
-  (await dashboardRequest(fixtureSession(substitute, "aal2"))).status,
-  403,
-);
-assert.equal(
-  (await dashboardRequest(fixtureSession(parent, "aal2"), {
-    ...filter,
-    studentId: student,
-  })).status,
-  403,
-);
-assert.equal(
-  (await dashboardRequest(fixtureSession(teacher, "aal1"))).status,
-  403,
-);
-assert.equal(
-  (await dashboardRequest(teacherToken, { ...filter, classId: classB })).status,
-  403,
-);
-assert.equal((await dashboardRequest("Bearer invalid")).status, 401);
 
-const session: ClassExportSession = {
-  accountId: teacher,
-  classId,
-  reauthentication: "synthetic-fresh-totp",
-};
-const jobs = new Map<string, ClassExportJob>();
-const snapshots = new Map<string, {
-  snapshot: ClassExportSnapshot;
-  rows: ClassExportProgressRow[];
-  grantRevision: string;
-}>();
-const artifacts = new Map<string, Uint8Array[]>();
-const audits: string[] = [];
-async function currentGrant(
-  accountId: string,
-  scopedFilter: ClassProgressFilter,
-) {
-  return await resolveRosterProgressGrant(
-    serviceDb,
-    { actorId: accountId, purpose: "progress_dataset", filter: scopedFilter },
-    assurance,
-    instant(),
-  );
-}
-function exportFilter(
-  binding: ClassExportSnapshot["binding"],
-): ClassProgressFilter {
-  return {
-    classId: binding.classId,
-    from: binding.window.start,
-    until: binding.window.end,
-    ...(binding.scope.kind === "student"
-      ? { studentId: binding.scope.studentId }
-      : {}),
-  };
-}
-const ports: ClassExportPorts = {
-  now: instant,
-  newJobId: () => "synthetic-progress-job",
-  limits: { maxAttempts: 2, artifactLifetimeMs: 120_000 },
-  reauthenticate: (candidate) =>
-    Promise.resolve(candidate.reauthentication === session.reauthentication),
-  async authorize(input) {
-    if (
-      input.mode !== "teacher" || input.includeMedia ||
-      input.scope.kind === "incident"
-    ) return null;
-    const scopedFilter = {
-      classId: input.classId,
-      from: input.window.start,
-      until: input.window.end,
-      ...(input.scope.kind === "student"
-        ? { studentId: input.scope.studentId }
-        : {}),
-    };
-    const grant = await currentGrant(input.accountId, scopedFilter);
-    if (!grant || (grant.role !== "teacher" && grant.role !== "co_teacher")) {
-      return null;
-    }
-    if (
-      scopedFilter.studentId &&
-      !grant.studentIds.includes(scopedFilter.studentId)
-    ) return null;
-    const grantId = await query<string | null>(`set role service_role;
-      select coalesce(to_jsonb(school.roster_record_grant(
-        ${quote(input.accountId)}, true, statement_timestamp(), ${
-      quote(grant.role)
-    }, ${quote(input.classId)}, ${quote(schoolId)}
-      )), 'null');`);
-    if (!grantId) return null;
-    return {
-      accountId: input.accountId,
-      schoolId,
-      classId: input.classId,
-      targetLanguage: grant.targetLanguage,
-      mode: input.mode,
-      scope: input.scope,
-      grantId,
-      mediaGrantId: null,
-    };
-  },
-  audit(event) {
-    audits.push(event.action + ":" + event.outcome);
-    return Promise.resolve();
-  },
-  jobs: {
-    create(job) {
-      if (!jobs.has(job.id)) jobs.set(job.id, structuredClone(job));
-      return Promise.resolve(structuredClone(jobs.get(job.id)!));
-    },
-    get: (id) => Promise.resolve(structuredClone(jobs.get(id) ?? null)),
-    update(job, expectedRevision) {
-      if (jobs.get(job.id)?.revision !== expectedRevision) {
-        return Promise.resolve(false);
-      }
-      jobs.set(job.id, structuredClone(job));
-      return Promise.resolve(true);
-    },
-  },
-  dataset: {
-    async snapshot(job) {
-      const saved = snapshots.get(job.id);
-      if (saved) return saved.snapshot;
-      const scopedFilter = exportFilter(job.binding);
-      const grant = await currentGrant(job.binding.accountId, scopedFilter);
-      const dataset = await readClassProgressDataset(
-        job.binding.accountId,
-        scopedFilter,
-        progress,
-      );
-      if (!grant || !dataset.ok) throw new ClassExportError("forbidden");
-      assert.deepEqual(dataset.value.rows, expectedRows);
-      const snapshot = {
-        id: "synthetic-progress-snapshot",
-        jobId: job.id,
-        binding: job.binding,
-      };
-      snapshots.set(job.id, {
-        snapshot,
-        rows: dataset.value.rows.map((row) => ({
-          row,
-          schoolId,
-          window: job.binding.window,
-        })),
-        grantRevision: grant.revision,
-      });
-      return snapshot;
-    },
-    async *progress(snapshot) {
-      yield* snapshots.get(snapshot.jobId)!.rows;
-    },
-    async *discussion() {},
-    media: () => Promise.resolve(null),
-    async current(snapshot) {
-      const grant = await currentGrant(
-        snapshot.binding.accountId,
-        exportFilter(snapshot.binding),
-      );
-      return grant?.revision === snapshots.get(snapshot.jobId)?.grantRevision;
-    },
-    remove(job) {
-      snapshots.delete(job.id);
-      return Promise.resolve();
-    },
-  },
-  artifacts: {
-    async put(job, bytes) {
-      const chunks: Uint8Array[] = [];
-      for await (const chunk of bytes) chunks.push(chunk);
-      artifacts.set(job.id, chunks);
-    },
-    open(job) {
-      const chunks = artifacts.get(job.id);
-      return Promise.resolve(
-        chunks
-          ? new ReadableStream<Uint8Array>({
-            start(controller) {
-              for (const chunk of chunks) controller.enqueue(chunk);
-              controller.close();
-            },
-          })
-          : null,
-      );
-    },
-    remove(job) {
-      artifacts.delete(job.id);
-      return Promise.resolve();
-    },
-  },
-};
-const exporter = new ClassExportService(ports);
-const explicitOffset = (value: string) =>
-  new Date(Date.parse(value) - 4 * 60 * 60 * 1_000).toISOString().replace(
-    /Z$/,
-    "-04:00",
-  );
-const request = {
-  requestId: "synthetic-progress-request",
-  classId,
-  format: "progress_csv",
-  mode: "teacher",
-  scope: { kind: "class" },
-  window: {
-    start: explicitOffset(filter.from),
-    end: explicitOffset(filter.until),
-  },
-  includeMedia: false,
-} as const;
-await assert.rejects(
-  exporter.request({ ...session, classId: classB }, request),
-  (error) => error instanceof ClassExportError && error.code === "forbidden",
+const staffGrant = await query<string>(
+  `select to_jsonb(id) from school.class_memberships where actor_id = ${
+    quote(teacher)
+  } and class_id = ${quote(classId)};`,
 );
-const job = await exporter.request(session, request);
-assert.equal(job.state, "queued");
-assert.equal(await exporter.run(job.id), "ready");
-const response = await exporter.download(session, job.id);
-assert.equal(response.headers.get("content-type"), "text/csv; charset=utf-8");
-assert.equal(response.headers.get("cache-control"), "private, no-store");
-const csv = (await response.text()).trimEnd().split("\r\n").map((line) =>
-  line.split(",")
-);
-const [columns, ...rows] = csv;
-assert.equal(rows.length, expectedRows.length);
-for (const [index, expected] of expectedRows.entries()) {
-  const rendered = Object.fromEntries(
-    columns.map((column, position) => [column, rows[index][position]]),
-  );
-  for (const [column, value] of Object.entries(expected)) {
-    assert.equal(
-      rendered[column],
-      value === null ? "" : String(value),
-      `row ${index + 1}, ${column}`,
-    );
-  }
-}
+const job = { ...filter, jobId: crypto.randomUUID(), grantId: staffGrant };
+const actorDb = db("authenticated");
 assert.equal(
-  await query<number>(`select to_jsonb(count(*)) from school.data_access_log
-  where actor_id = ${quote(teacher)} and subject_id = ${
-    quote(student)
-  } and class_id = ${quote(classId)}
-  and action in ('read', 'export');`),
-  2,
+  await authorizeClassroomGradebook(db("authenticated", teacher, "aal1"), job),
+  null,
 );
-assert(
-  audits.includes("publish:allowed") && audits.includes("download:allowed"),
+const binding = await authorizeClassroomGradebook(actorDb, job);
+assert(binding);
+assert.deepEqual(binding.subjectIds, [student]);
+assert.deepEqual(await authorizeClassroomGradebook(actorDb, job), binding);
+assert.equal(
+  await authorizeClassroomGradebook(actorDb, {
+    ...job,
+    until: new Date(Date.parse(job.until) - 60_000).toISOString(),
+  }),
+  null,
 );
+
+const auditCount = () =>
+  query<number>(
+    `select to_jsonb(count(*)) from school.data_access_log where action = 'export' and class_id = ${
+      quote(classId)
+    };`,
+  );
+const before = await auditCount();
+const generate = (probe: ClassroomGradebookBinding) =>
+  generateClassroomGradebook(serviceDb, probe);
+const canDeliver = (probe: ClassroomGradebookBinding) =>
+  checkClassroomGradebookDelivery(serviceDb, probe);
+for (
+  const substituted of [
+    { ...binding, jobId: crypto.randomUUID() },
+    { ...binding, classId: "10000000-0000-4000-8000-0000000000b1" },
+    { ...binding, grantId: crypto.randomUUID() },
+    { ...binding, subjectIds: [] },
+    {
+      ...binding,
+      until: new Date(Date.parse(binding.until) - 60_000).toISOString(),
+    },
+  ]
+) {
+  assert.equal(await generate(substituted), null);
+  assert.equal(await canDeliver(substituted), false);
+}
+assert.equal(await auditCount(), before);
+
+const [generated, concurrentRetry] = await Promise.all([
+  generate(binding),
+  generate(binding),
+]);
+assert(generated);
+assert.deepEqual(generated.binding, binding);
+assert.deepEqual(concurrentRetry, generated);
+assert.deepEqual(await generate(binding), generated);
+assert.equal(await auditCount(), before + 1);
+assert.equal(await canDeliver(binding), true);
+
+// Local file-consumer model. Production artifact delivery belongs to the downstream worker.
+assert.deepEqual(generated.dataset, exported.value);
+const csvCell = (value: unknown) =>
+  '"' + String(value ?? "").replaceAll('"', '""') + '"';
+const csv = [
+  generated.dataset.columns,
+  ...generated.dataset.rows.map((row) =>
+    generated.dataset.columns.map((column) => row[column])
+  ),
+].map((row) => row.map(csvCell).join(",")).join("\r\n");
+assert(csv.includes('"0"') && csv.includes('""'));
 
 await query(
-  `update school.class_memberships set revoked_at = statement_timestamp() where id = ${
-    quote(learnerGrant)
-  };
-  select 'true';`,
+  `update school.class_memberships set revoked_at = clock_timestamp() where id = ${
+    quote(staffGrant)
+  }; select 'true';`,
 );
-await assert.rejects(
-  exporter.download(session, job.id),
-  (error) => error instanceof ClassExportError && error.code === "forbidden",
-);
-assert.equal((await dashboardRequest(studentToken)).status, 403);
-assert.deepEqual(
-  await assignedDashboard(studentToken, { ...filter, classId: classB }),
-  studentB,
-);
+assert.equal(await canDeliver(binding), false);
+assert.equal(await generate(binding), null);
+assert.equal(await auditCount(), before + 1);
 console.log(
-  "S10/S11 parity: real PostgreSQL roster, committed read/export audits, three CSV rows, and download denied after A enrollment revocation",
+  "Classroom parity passed: three ordered rows, zero versus missing, rejected scope substitutions, one atomic audit set, and delivery denied after revocation.",
 );

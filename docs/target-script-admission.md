@@ -74,3 +74,26 @@ HARNESS_IMAGE=docker.io/library/swift:6.2-noble ios/tools/linuxbuild/run.sh \
   --scratch-path /tmp/okiri-swift-build --jobs 4 \
   --filter 'AnswerGraderTests|LanguagePlumbing|ReadCaptureTests|StrokeTracingTests|TargetAdmissionTests|MultiLanguageTests|Pass2RulesTests|PlacementFlowTests|NightDecisionsTests|LessonSessionTests|EntitlementResolverTests|FirstOpenTests|NotificationPlannerTests|ProfileAndProfilingTests'
 ```
+
+## Producer checkpoint and policy replay
+
+S06 `0ea5ea19ed77db5542b112ed0cb3a28c9e8b22a4` still exports zero active targets in
+`active_target_packs.json` (schema version 1). S01 `77cf9c17296bea3dafedea6eeb8d80bfc79bbafc`
+supplies target-scoped placement. S00 `c497ae7dea3fb4131562d04322ec1409d4257cf1`
+adds the S12 simulator selection, with target release selection still pending.
+
+A local Postgres 17 replay used S08 `9da8c1013c56924472624c730baf1d53ef3f6421`
+with migration 0049 from S10 `8c64adaea65705ba666c6a84a1957a3c43df7608`. The command was
+`PG_IMAGE=docker.io/library/postgres@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9 bash backend/tools/pg-check/run_school_classroom_bridge_check.sh`
+in a disposable export. The replay applied 0049 again after 0050, then appended three
+`school_resolve_scope` checks to the producer's existing fixture with the authenticated
+adult-student test actor. French was granted in active Class B, Korean in Class B returned
+`OK403`, and French in archiving Class A returned `OK403`. This verifies the authority
+input, separately from app enrollment and release selection.
+
+On Deno, `handleRemoteConfig` returned HTTP 200 and contract v1 for synthetic snapshot
+versions 3 and 4 with `speech` respectively true and false. The portable iOS test reads
+the same responses through `RemoteConfigStore.refresh`. The signed-in portable route
+test exercises the add-picker row, target switch, root placement choice, declared-beginner
+action and return to the prior French level. Device display and a reviewed placement bank
+remain separate gates.

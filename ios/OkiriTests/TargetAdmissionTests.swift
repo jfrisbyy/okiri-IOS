@@ -75,12 +75,31 @@ struct TargetAdmissionTests {
         #expect(restored.currentTargetLanguage.code == "ko")
 
         let add = AppStore(persistence: nil, languageRegistry: registry, allowsSyntheticLanguages: true)
+        let account = "synthetic-language-admission-account"
+        add.beginSession(userId: account)
         add.hasCompletedAssessment = true
-        #expect(add.switchTargetLanguage(to: "ko"))
+        add.assessedLevel = .B1
+        #expect(route(for: add, account: account) == .app)
+
+        let addRow = try #require(add.addLanguageOptions.first { $0.code == "ko" && $0.isSelectable })
+        #expect(add.switchTargetLanguage(to: addRow.code))
         #expect(add.currentLanguagePair.targetCode == "ko")
         #expect(!add.hasCompletedAssessment)
+        #expect(route(for: add, account: account) == .placementChoice)
+        add.placeAsDeclaredBeginner(now: EngineFixtures.now)
+        #expect(add.hasCompletedAssessment && add.assessedLevel == .A1)
+        #expect(route(for: add, account: account) == .app)
+
         #expect(add.switchTargetLanguage(to: "fr"))
-        #expect(add.hasCompletedAssessment)
+        #expect(add.hasCompletedAssessment && add.assessedLevel == .B1)
+        #expect(route(for: add, account: account) == .app)
+    }
+
+    private func route(for store: AppStore, account: String) -> AppEntryRoute {
+        AppEntry.route(for: AppEntryState(
+            signedInUserId: account, isGuest: store.isGuest,
+            hasChosenLanguages: store.hasChosenLanguages, needsPlacementChoice: store.needsPlacementChoice
+        ))
     }
 
     @Test func optionalEvidenceAndFeedRequirementsStaySeparateFromActivation() throws {

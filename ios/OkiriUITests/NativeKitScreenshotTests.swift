@@ -98,7 +98,7 @@ final class NativeKitScreenshotTests: XCTestCase {
         // Following with nobody followed: the practical empty state and its way back.
         picker.tap()
         if app.staticTexts["home-feed-picker-title"].waitForExistence(timeout: Wait.element) {
-            let all = app.buttons["All formats"]
+            let all = app.buttons["home.feedPicker.allFormats"]
             if all.exists { all.tap() }
             app.buttons["Following"].tap()
             applyPicker(app)
@@ -311,7 +311,7 @@ final class NativeKitScreenshotTests: XCTestCase {
         guard app.staticTexts["home-feed-picker-title"].waitForExistence(timeout: Wait.element) else { return }
         let forYou = app.buttons["For you"]
         if forYou.exists { forYou.tap() }
-        let all = app.buttons["All formats"]
+        let all = app.buttons["home.feedPicker.allFormats"]
         if all.exists { all.tap() }
         applyPicker(app)
     }

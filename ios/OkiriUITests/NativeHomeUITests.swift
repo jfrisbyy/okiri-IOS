@@ -62,12 +62,18 @@ final class NativeHomeUITests: XCTestCase {
         }
         let today = firstPost(in: app)
         XCTAssertTrue(today.waitForExistence(timeout: 30))
+        let start = today.frame
         let dragOrigin = app.coordinate(withNormalizedOffset: CGVector(dx: 0.50, dy: 0.64))
         let dragEnd = app.coordinate(withNormalizedOffset: CGVector(dx: 0.50, dy: 0.60))
         dragOrigin.press(forDuration: 0.05, thenDragTo: dragEnd, withVelocity: .slow, thenHoldForDuration: 0.2)
-        let settled = XCTNSPredicateExpectation(predicate: NSPredicate(format: "hittable == true"), object: today)
-        XCTAssertEqual(XCTWaiter.wait(for: [settled], timeout: 5), .completed,
-                       "A short drag should settle back on the starting post")
+        let deadline = Date().addingTimeInterval(5)
+        var settled = today.frame
+        while abs(settled.minY - start.minY) >= 2, Date() < deadline {
+            RunLoop.current.run(until: Date().addingTimeInterval(0.2))
+            settled = today.frame
+        }
+        XCTAssertLessThan(abs(settled.minY - start.minY), 2,
+                          "A short drag should settle back on the starting post (was \(start), now \(settled))")
         app.swipeUp()
         XCTAssertTrue(app.buttons["home-account"].isHittable)
         XCTAssertTrue(picker.isHittable)

@@ -3,7 +3,7 @@
 ## Checklist
 
 [x] 1. Create this tracker.
-[ ] 2. Document the edition and gloss schema.
+[x] 2. Document the edition and gloss schema.
 [ ] 3. fr — verify 15–30 eligible pieces.
 [ ] 4. es — verify 15–30 eligible pieces.
 [ ] 5. de — verify 15–30 eligible pieces.

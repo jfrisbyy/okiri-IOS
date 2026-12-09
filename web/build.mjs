@@ -250,7 +250,7 @@ function layout({ route, title, description, body, draft, noindex = false, landi
 <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/static/site.css">
 </head>
-<body>
+<body${route === "/" ? ' class="home-page"' : ""}>
 ${draft ? '<div class="draft-banner">Draft preview: highlighted values still need filling in (web/company.json). Not for publishing.</div>\n' : ""}<header class="site-header"><div class="wrap">
 <a class="brand" href="/"><img src="/static/favicon.svg" alt="" width="28" height="28">{{APP_NAME}}</a>
 <nav aria-label="Main">${nav}</nav>
@@ -274,17 +274,28 @@ function homeBody(values, landing) {
     : `<span class="button disabled" aria-disabled="true">Coming soon to the App Store</span>`;
   const beta = values.testflight_url ? `<a class="button secondary" href="{{TESTFLIGHT_URL}}">Join the beta on TestFlight</a>` : "";
   return `<section class="hero">
-<img class="logo" src="/static/favicon.svg" alt="" width="72" height="72">
-<h1>{{APP_NAME}}</h1>
-<p class="tagline">{{TAGLINE}}</p>
-<p class="pitch">{{PITCH}}</p>
-<div class="cta">${store}${beta}</div>
+<div class="hero-copy">
+<h1>Learn from the way people <em>really speak.</em></h1>
+<p class="pitch">Watch short videos in the language you’re learning. Tap a word you don’t know, then practice using it with Kiri.</p>
+<div class="cta">${store}${beta}<a class="button secondary" href="#how-it-works">See how it works <span aria-hidden="true">↓</span></a></div>
+</div>
+<figure class="lesson-preview">
+<div class="lesson-scene">
+<img src="/static/market-lesson.webp" width="720" height="900" alt="A speaker at an outdoor produce market">
+<span class="lesson-language">Spanish <span aria-hidden="true">·</span> A market conversation</span>
+<div class="lesson-caption" lang="es">¿Cuánto cuestan las <details class="lesson-word"><summary>naranjas</summary><span lang="en"><strong>oranges</strong> <small>noun · plural</small></span></details>?</div>
+</div>
+<figcaption>Try it. Tap the highlighted word to see its meaning.</figcaption>
+</figure>
 </section>
-<ul class="cards">
-<li><strong>Real videos</strong><span>Short clips from native speakers, played in YouTube's own player.</span></li>
-<li><strong>Tap any word</strong><span>See what it means, save it, and meet it again later.</span></li>
-<li><strong>Speak with Kiri</strong><span>Practise out loud with an AI tutor. AI can make mistakes.</span></li>
-</ul>
+<section class="learning-loop" id="how-it-works" aria-labelledby="how-title">
+<h2 id="how-title">From hearing a word to using it.</h2>
+<ol class="cards">
+<li><h3>Watch a real conversation</h3><p>Hear how native speakers talk in short clips, with the situation there to help you follow along.</p></li>
+<li><h3>Tap what you missed</h3><p>See what a word means in that sentence. Save it so you can meet it again later.</p></li>
+<li><h3>Say it with Kiri</h3><p>Practice out loud with your AI tutor and turn something you recognized into something you can say.</p></li>
+</ol>
+</section>
 <p class="doc-meta home-contact">Questions? <a href="mailto:{{SUPPORT_EMAIL}}">{{SUPPORT_EMAIL}}</a>${landing ? "" : ` · <a href="/privacy/">Privacy Policy</a>`}</p>`;
 }
 

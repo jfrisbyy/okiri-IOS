@@ -120,12 +120,22 @@ nonisolated enum KiriMemory {
         return .success(fact)
     }
 
+    /// Facts the learner can inspect and forget, including when memory use is paused.
+    static func inspectableFacts(_ profile: LearnerProfile, now: Date) -> [KiriFact] {
+        profile.activeFacts(at: now).filter { fact in
+            profile.forgottenFacts[fact.id].map { $0 < fact.updatedAt } ?? true
+        }
+    }
+
     /// What Kiri may say it remembers: nothing unless the learner lets Kiri use its memory and
     /// has given the AI consent.
     static func promptContext(_ profile: LearnerProfile, settings: KiriMemorySettings, consent: KiriMemoryConsent,
                               now: Date) -> KiriPromptContext? {
         guard settings.usesMemory, consent.allowsAI else { return nil }
-        let facts = profile.activeFacts(at: now).map(\.label).filter { !$0.isEmpty }
+        let facts = inspectableFacts(profile, now: now)
+            .filter { $0.source != .journal || settings.remembersJournals }
+            .map(\.label)
+            .filter { !$0.isEmpty }
         let goals = LearnerGoal.allCases.filter { profile.goals.contains($0) }.map(\.label)
         let context = KiriPromptContext(facts: facts, goals: goals)
         return context.isEmpty ? nil : context

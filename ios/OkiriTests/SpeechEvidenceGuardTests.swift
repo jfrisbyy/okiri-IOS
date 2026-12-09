@@ -196,7 +196,8 @@ struct SpeechEvidenceGuardTests {
             #expect(parsed.issues.first?.conceptId == nil, "an unknown concept id goes; the correction stays")
             #expect(!parsed.issues.contains { $0.said == "invented words" })
             #expect(parsed.switches.map(\.kind) == [.word], "a grammar switch needs a known concept")
-            #expect(parsed.uses == [SpeakUse(m: "m1", verdict: .correct)])
+            #expect(parsed.uses == [SpeakUse(m: "m1", verdict: .correct), SpeakUse(m: "m1", verdict: .incorrect)],
+                    "the planner needs both verdicts to withhold credit for a conflict")
             #expect(SpeakAnalysisParser.parse(Data("{not json".utf8), session: session, knownConceptIds: [], sentMatchIds: []) == nil)
             let other = SpeakAnalysis(sessionId: "another", issues: raw.issues)
             #expect(SpeakAnalysisParser.parse(try JSONEncoder().encode(other), session: session, knownConceptIds: [], sentMatchIds: []) == nil)

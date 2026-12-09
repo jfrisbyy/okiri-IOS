@@ -53,6 +53,7 @@ create table if not exists school.live_class_sessions (
   minimum_age smallint not null,
   scoring text not null check (scoring in ('accuracy','speed')),
   board text not null check (board in ('off','teams','individual')),
+  board_alias_salt uuid not null default gen_random_uuid(),
   board_hash bytea,
   steps jsonb not null check (jsonb_typeof(steps) = 'array'),
   step_index integer not null default 0 check (step_index >= 0),
@@ -441,7 +442,7 @@ create or replace function school.live_class_board(
 ) returns table (board jsonb, student_rank bigint) language sql stable set search_path = '' as $$
   with eligible as (
     select s.student_id, s.points,
-      encode(sha256(convert_to(p_room.id::text || ':' || s.student_id::text, 'UTF8')), 'hex') as alias
+      encode(sha256(convert_to(p_room.board_alias_salt::text || ':' || s.student_id::text, 'UTF8')), 'hex') as alias
     from school.live_class_scores s
     join school.class_memberships m on m.id = s.grant_id and m.class_id = p_room.class_id
     where s.session_id = p_room.id and m.role = 'student' and m.revoked_at is null
@@ -452,7 +453,7 @@ create or replace function school.live_class_board(
     from eligible where p_room.board = 'individual'
   ), teams as (
     select 'Team ' || case when substr(alias,1,1) < '8' then 'Blue' else 'Green' end as name, sum(points) as points
-    from eligible where p_room.board = 'teams' group by 1
+    from eligible where p_room.board = 'teams' group by 1 having count(*) >= 2
   ), rows as (
     select name, points::bigint, rank from individual
     union all

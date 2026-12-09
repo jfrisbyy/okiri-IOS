@@ -341,16 +341,23 @@ begin
   state := school.live_class_dispatch('snapshot',scoped,t+interval '21 seconds');
   perform pg_temp.live_assert(state->>'role' = 'student' and (select board from school.live_class_sessions where id = kid_session) = 'teams',
      'trusted Kids client admitted and individual board downgraded');
+  perform school.live_class_dispatch('submit',scoped || '{"stepID":"kids-step","optionID":"a"}',t+interval '22 seconds');
   perform pg_temp.live_actor(teacher,'aal2');
-  project := school.live_class_dispatch('pair',scoped,t+interval '21 seconds')->>'displayToken';
-  update school.class_memberships set revoked_at = t+interval '22 seconds' where id = kids_grant;
+  perform school.live_class_dispatch('command',scoped || jsonb_build_object('action','close',
+    'expectedSequence',2,'commandID',gen_random_uuid()),t+interval '23 seconds');
+  state := school.live_class_dispatch('command',scoped || jsonb_build_object('action','reveal',
+    'expectedSequence',3,'commandID',gen_random_uuid()),t+interval '25 seconds');
+  perform pg_temp.live_assert(state#>'{board,leaders}' = '[]'::jsonb and state#>'{result,counts}' = '{}'::jsonb,
+    'singleton Kids activity exposes neither an identifiable team score nor a vote count');
+  project := school.live_class_dispatch('pair',scoped,t+interval '26 seconds')->>'displayToken';
+  update school.class_memberships set revoked_at = t+interval '27 seconds' where id = kids_grant;
   perform pg_temp.live_actor(null);
   begin
-    perform school.live_class_dispatch('display',jsonb_build_object('sessionID',kid_session,'displayToken',project),t+interval '22 seconds');
+    perform school.live_class_dispatch('display',jsonb_build_object('sessionID',kid_session,'displayToken',project),t+interval '27 seconds');
     raise exception 'revoked staff pairing exposed a projection';
   exception when sqlstate 'OK403' then null;
   end;
-  perform school.live_class_prune(t+interval '22 seconds');
+  perform school.live_class_prune(t+interval '27 seconds');
   perform pg_temp.live_assert((select phase from school.live_class_sessions where id = kid_session) = 'ended','expired authority retires session');
   perform school.live_class_prune(t+interval '31 days');
   perform pg_temp.live_assert(not exists(select from school.live_class_scores) and not exists(select from school.live_class_results),

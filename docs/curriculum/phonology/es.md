@@ -57,8 +57,9 @@ seseo and yeísmo is [I] (Hualde 2005), consistent with both 2018 illustrations 
 
 ### Vowels
 
-Five vowel phonemes, occurring in stressed and unstressed syllables with the same quality; no
-phonemic length, no reduction of unstressed vowels [V JIPA 2003, pp. 256–257]. Vowels are
+Five vowel phonemes, occurring in stressed and unstressed syllables with the same quality [V
+JIPA 2003, p. 256], without outstanding vowel reduction in unstressed syllables [V JIPA 2003,
+p. 257]; no phonemic length [I] (the illustration does not state it). Vowels are
 nasalised between nasals or before a coda nasal (allophonic, never contrastive) [V JIPA 2003,
 p. 256].
 

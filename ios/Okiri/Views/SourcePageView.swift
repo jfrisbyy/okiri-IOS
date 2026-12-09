@@ -672,16 +672,9 @@ struct SourcePageView: View {
         appendPhase = .loading
         let fetch = await sources.page(query, installId: model.sourcePageInstallId)
         guard isCurrent(requested, generation: generation) else { return }
-        switch fetch {
-        case .noPage:
-            phase = .message("This source page isn't available here.", retry: false)
-            appendPhase = .idle
-            return
-        case .invalidCursor:
+        if fetch == .noPage || fetch == .invalidCursor {
             appendPhase = .refresh
             return
-        default:
-            break
         }
         guard case .page(let wire) = fetch, let next = buildPage(wire, in: requested) else {
             appendPhase = .failed(query)

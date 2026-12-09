@@ -3,7 +3,7 @@
 ```gate
 language: tr
 variety: Standard Turkish (Türkiye Türkçesi), the educated speech of Istanbul as heard on national media; TDK spelling (as in the map header)
-inventory_source: Zimmer, K. & Orgun, O. (1992), "Turkish", Journal of the International Phonetic Association 22, Illustrations of the IPA, reprinted in the Handbook of the IPA (1999), pp. 154–156 [I, not opened]; Göksel & Kerslake (2005) pp. 5–11 [I]; tables via Wikipedia "Turkish phonology", which cites both [V, secondary, read 2026-12-09]
+inventory_source: Zimmer, K. & Orgun, O. (1992), "Turkish", Journal of the International Phonetic Association 22, Illustrations of the IPA, reprinted in the Handbook of the IPA (1999), pp. 154–158 [V Wikipedia Turkish phonology, en.wikipedia.org/wiki/Turkish_phonology, read 2026-12-09] (page range from the Wikipedia reference list; the primary text itself [I, not opened: no readable copy reachable on 2026-12-09]); Göksel & Kerslake (2005) pp. 5–11 [I]; tables via Wikipedia "Turkish phonology", which cites both [V, secondary, read 2026-12-09]
 pronunciation_concepts: 23
 written_by: session 8 migration agent, 2026-12-09, from the interim notes/tr.md §3 (author and resolver, 9 Dec 2026), the map's pronunciation inventory notes and the 23 pronunciation blocks
 ```
@@ -25,7 +25,7 @@ not opened).
 
 **Vowels.** Eight vowels, a symmetric grid of front/back, rounded/unrounded and high/low
 (`eight-vowels`); the same grid drives vowel harmony, so the pronunciation card and the harmony
-card share one picture [I]. No phonemic diphthongs.
+card share one picture [I]. No phonemic diphthongs [V Wikipedia Turkish phonology, en.wikipedia.org/wiki/Turkish_phonology, read 2026-12-09].
 
 | | Front unrounded | Front rounded | Back unrounded | Back rounded |
 |---|---|---|---|---|
@@ -60,17 +60,20 @@ Source: Wikipedia, "Turkish phonology", table "Consonant phonemes of Standard Tu
 Zimmer and Orgun (1999) pp. 154–155 [V, secondary, read 2026-12-09]. Bracketed sounds are
 allophones or marginal. Main allophones, from the same page [V, secondary] and the interim notes
 [I]:
-- *k, g* are fronted to [c, ɟ] next to front vowels in native words; in loans the fronted
-  values also occur next to *a* and *u* and may be marked by a circumflex on the vowel (*kâr*
-  against *kar*).
-- *l* is clear next to front vowels and velarised [ɫ] next to back vowels; in loans the clear *l*
-  can occur with back vowels.
-- *v* is labiodental, weakened to bilabial [β] or [w] next to rounded vowels (*tavuk*, *dövmek*):
-  an allophone ASR and TTS must accept (review A12).
-- *r* is a tap, often devoiced or fricated at the end of a word [I].
+- *k, g* are fronted to [c, ɟ] next to front vowels in native words; in loans and proper nouns the
+  palatal and velar values contrast and may be marked by a circumflex on the vowel (*kâr*
+  against *kar*), a use the page calls increasingly archaic [V Wikipedia Turkish phonology, en.wikipedia.org/wiki/Turkish_phonology, read 2026-12-09].
+- *l* is clear next to front vowels and velarised [ɫ] next to back vowels [V Wikipedia Turkish phonology, en.wikipedia.org/wiki/Turkish_phonology, read 2026-12-09]; in loans the
+  clear *l* can occur with back vowels [I].
+- *v* is labiodental [v], weakened to bilabial [β̞] between vowels when at least one is rounded and to
+  [β] before or after a rounded vowel; some speakers use only a bilabial allophone [V Wikipedia Turkish phonology, en.wikipedia.org/wiki/Turkish_phonology, read 2026-12-09]. The
+  page lists no [w] and not the words *tavuk*, *dövmek*; [w] and those examples stay [I] (review A12).
+  An allophone ASR and TTS must accept.
+- *r* is a tap, frequently devoiced word-finally and before voiceless consonants (word-final
+  [ɾ̞̊], which non-Turkish ears may take for [ʃ]) [V Wikipedia Turkish phonology, en.wikipedia.org/wiki/Turkish_phonology, read 2026-12-09].
 - *ğ* has no consonant of its own in the standard: it lengthens a preceding back vowel and is a
-  glide or silent between front vowels; Zimmer and Orgun transcribe it /ɣ/ [V, secondary]; it
-  never starts a word [I].
+  glide or silent between front vowels; Zimmer and Orgun transcribe it /ɣ/, the page calls it "a debatable phoneme" (/ɰ/ or /ɣ/) and says it lengthens a preceding vowel word-finally and before a consonant, and is zero between vowels [V Wikipedia Turkish phonology, en.wikipedia.org/wiki/Turkish_phonology, read 2026-12-09]; it
+  never starts a word (the page: it "appears only after a vowel") [V Wikipedia Turkish phonology, en.wikipedia.org/wiki/Turkish_phonology, read 2026-12-09].
 - /t, d, n, s, z/ are dental [V, secondary]; aspiration is not contrastive [I].
 
 **Tone and pitch accent.** No lexical tone. Whether Turkish word prominence is stress or pitch
@@ -86,7 +89,7 @@ teaching it is treated as stress.
   loans).
 - **ı and i are separate letters with separate capitals**: *I/ı* and *İ/i* (`dotless-i`). Casing
   must use Turkish rules, not the default Unicode mapping [V: Unicode SpecialCasing.txt has `tr`
-  conditional mappings for U+0049, U+0069 and U+0130, read 8 December 2026, map Sources].
+  conditional mappings for U+0049, U+0069 and U+0130, re-read 2026-12-09, map Sources].
 - **ğ** (`soft-g`): lengthening or a glide, never a hard *g*.
 - **The circumflex** (*â, î, û*) marks a long vowel or a fronted *k, g, l* in some loans
   (*kâr/kar*, *hâlâ/hala*); usage is inconsistent in print and online, so it is taught at A2 and a
@@ -106,12 +109,12 @@ teaching it is treated as stress.
 ## Prosody
 
 - **Word stress:** mostly word-final, moving rightward as endings are added
-  (`word-stress-and-exceptions`). Exceptions: place names with their own pattern (Sezer stress:
+  (`word-stress-and-exceptions`). Most words are accented on the last syllable [V Wikipedia Turkish phonology, en.wikipedia.org/wiki/Turkish_phonology, read 2026-12-09]. Exceptions: place names with their own pattern (Sezer stress:
   antepenultimate when the antepenult is heavy and the penult light, Wikipedia "Turkish
   phonology", citing Sezer 1981 [V, secondary]), many loans, some adverbs, noun compounds (stress
-  on the first member, `noun-compounds-si`), and unstressable endings that put stress on the
-  syllable before them (*-ma* negative, *mi*, the copula endings, *-ken*, *-ca*, *-la*, *-dır*;
-  `stress-shifting-suffixes`) [I].
+  on the first member, `noun-compounds-si`; the page: compound nouns usually keep the accent on the first element [V Wikipedia Turkish phonology, en.wikipedia.org/wiki/Turkish_phonology, read 2026-12-09]), and unstressable endings that put stress on the
+  syllable before them (*-ma* negative, *mi*, the copula endings, *-ca*, *-la*, *-dır*: listed as pre-accenting by the page
+  [V Wikipedia Turkish phonology, en.wikipedia.org/wiki/Turkish_phonology, read 2026-12-09]; *-ken*: the page says nothing on its stress, [I]; `stress-shifting-suffixes`) [I].
 - **Rhythm:** full vowels in unstressed syllables (no English-style reduction) [I].
 - **Sentence stress:** the focused word right before the verb carries the nuclear accent and the
   verb after it is deaccented (`focus-stress`) [I].
@@ -341,7 +344,7 @@ unless tagged.
   comparison (`frequency/tr.md`, Build). Accuracy on reduced forms and regional speech: not
   measured.
 - **Pronunciation assessment:** Azure's pronunciation-assessment locales do not include tr-TR
-  [V-doc: map, "Pronunciation inventory notes", read 8 December 2026], so there is no commercial
+  [V Azure Speech language support, learn.microsoft.com/en-us/azure/ai-services/speech-service/language-support, read 2026-12-09: 33 pronunciation-assessment locales listed, tr-TR not among them], so there is no commercial
   phoneme-scoring benchmark. Scoring today is transcript-only (did the ASR hear the intended
   word); the vowel contrasts *ı/i*, *ö/o*, *ü/u* and the letters *c/ç/ş* are the first candidates
   for phoneme scoring later *(judgement)*. Reliable today: *ı* against *i*, *ö/ü* against *o/u*,
@@ -373,7 +376,8 @@ unless tagged.
   22, Illustrations of the IPA; reprinted in the *Handbook of the International Phonetic
   Association* (1999) [I, not opened].
 - Göksel, A., & Kerslake, C. (2005). *Turkish: A Comprehensive Grammar*. Routledge [I].
-- Unicode SpecialCasing.txt, read 8 December 2026 (map Sources) [V].
+- Unicode SpecialCasing.txt, https://www.unicode.org/Public/UCD/latest/ucd/SpecialCasing.txt, re-read 2026-12-09 (map Sources) [V]: `tr` rows for U+0049 (to U+0131), U+0069 (to U+0130) and U+0130 (to U+0069).
+- Azure Speech language support, https://learn.microsoft.com/en-us/azure/ai-services/speech-service/language-support, read 2026-12-09 [V].
 - FrequencyWords 2018 `tr_full.txt`, counted 9 December 2026 (`frequency/tr.md`) [V computed].
 - Okiri: `docs/curriculum/tr.md` (pronunciation inventory notes, contrast notes);
   `docs/languages/tr.md` (S6, S7, §2.3) [V-doc].

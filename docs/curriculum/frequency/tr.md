@@ -48,7 +48,7 @@ checksum in `version_pin` [V computed].
 | **UD Turkish-IMST** | Treebank | Mixed | not given | CC BY-NC-SA 3.0 | [V] read 9 Dec 2026 | **rejected**: NonCommercial; never used for anything Okiri ships or trains |
 | **wordfreq** (Robyn Speer) | Multi-genre frequencies through a library | Subtitles, web, Wikipedia | Turkish supported | Data CC BY-SA 4.0 | [V-doc: `vocabulary-frequency-plan.md` §1.1] | cross-check internal (frozen, forms only) |
 | **Leipzig Corpora Collection** | Written news and web frequencies | News, web | not read | not cleared: anti-bot page and download directory 403 on 9 Dec 2026; CC BY per Wiktionary only [V-doc: `vocabulary-frequency-plan.md` §1.1] | not read | rejected until a person reads the terms (owner row O8) |
-| **Spoken Turkish Corpus** (METU) | Spontaneous conversation | Speech | not checked | non-commercial research under a signed agreement, as reported in search results [I, not opened] | [I] | rejected unless METU gives written commercial terms (owner row O8) |
+| **Spoken Turkish Corpus** (METU) | Spontaneous conversation | Speech | not checked | non-commercial research under a signed agreement; "None of the materials may be used for commercial purposes" [V STC site, std.metu.edu.tr/en, read 2026-12-09] | [V] read 2026-12-09 | rejected unless METU gives written commercial terms (owner row O8) |
 | **Turkish National Corpus** (Mersin) | ~50M words written, some spoken | Mixed 1990–2009 | ~50M words [I] | research access after registration [I]; site responds [V-doc: map] | [I] | cross-check internal, if licensable |
 
 **Why FrequencyWords is primary** *(judgement)*: it is the only large Turkish list whose licence

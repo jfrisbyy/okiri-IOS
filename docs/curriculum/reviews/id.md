@@ -11,6 +11,11 @@ applied: 28
 rejected: 1
 owner_rows: 13
 open: 0
+evidence_pass: 2026-12-09
+evidence_sources_fetched: 16
+evidence_sources_unreachable: 2
+evidence_tags_upgraded: 18
+evidence_claims_corrected: 3
 ```
 
 **Date:** 9 December 2026 (session 8, languages B). **Files reviewed:** `docs/curriculum/id.md`
@@ -105,6 +110,9 @@ needs the owner. Status is `resolved` or `owner`; owner items are also in the ma
 | D4 | Frequency evidence (A1 against B12) | The planned splitter would corrupt ranks | Raw ranks and coverage reproduce exactly | No conflict: raw figures confirmed, splitter guarded; the before/after run is O3 | Different objects (raw list against processing) | resolved |
 | D5 | Mastery criteria (B1): bespoke or default | (not raised) | One concrete criterion per block | Category defaults for the 120 blocks that lacked one; hand-written where edited | Defaults are countable; per-block refinement is authoring work (O10) | resolved |
 | D6 | *setengah* rule (A14) | Correct [I] | (not raised) | Recorded as "confirmed [I] by two AI readers, not at a source" | A grammar or BIPA text read at the source would settle it fully (O4) | resolved |
+| D7 | *telanjur*/*terlanjur* spelling (owner row O5, part) | (not raised) | (not raised) | KBBI VI Daring marks *telanjur* non-standard and refers to *terlanjur*; the map and notes now give *terlanjur* as the form (concept id `aspect-telah-sempat-baru` unchanged) | Read at the source 2026-12-09, replacing the earlier "often spelt" wording | resolved |
+| D8 | JIPA against the recalled phoneme table | (not raised) | (not raised) | `phonology/id.md`: /tʃ dʒ/ moved to a post-alveolar column, /ʔ/ bracketed, the glottal-stop environments restated as JIPA gives them | The Soderberg and Olson 2008 PDF was read 2026-12-09; the earlier table was from memory | resolved |
+| D9 | BIPA levels (owner row O4, part) | BIPA contents never read (A14) | (not raised) | Permendikbud 27/2017 read: seven levels BIPA 1-7, adapted from CEFR with UKBI levelling, one-line descriptors only, no A1-C2 table; the placement against level contents stays an owner item | The regulation does not publish topic or grammar lists | resolved |
 | O1 | Upstream subtitle rights | (not raised) | OPUS gives no formal licence for OpenSubtitles text (B12) | Okiri uses counts (facts), as for French Lexique | Lawyer question shared with French | owner |
 | O2 | Leipzig licence and Stanza model share-alike | (not raised) | Leipzig licence not verified; Stanza models trained on CC BY-SA treebanks | Leipzig rejected until cleared; nlp-id (MIT) is lemmatiser of record | Needs a licence read at the source or written confirmation, and a legal view on model output | owner |
 | O3 | Clitic guard check, lemma yield, C2 band | Splitter guard (A1) | wordfreq not a C2 fallback (B14) | Guard specified; the top-2,000 before/after comparison and the lemma yield are still to run; C2 band may stay under 12k | A computation not yet run | owner |
@@ -182,3 +190,43 @@ minimal pair are real EYD pairs or honest labels; no invented Indonesian sentenc
 **Verdict.** Pass: 8 minor findings, all applied, none open; no blocker or major. The Use and
 Pitfalls text written in the migration stays [I] (AI only, no native speaker). Owner row O13 is
 resolved; no new owner row.
+
+## Evidence pass (sources fetched)
+
+Run 2026-12-09 by the evidence reviewer. Every tag below was changed only after the passage was
+read; AI only, no native speaker.
+
+| # | source | URL | result | claims checked | upgraded | corrected |
+|---|---|---|---|---|---|---|
+| E1 | JIPA Illustration of the IPA: Indonesian (Soderberg and Olson 2008, 38(2), 209-213) | https://www.cambridge.org/core/services/aop-cambridge-core/content/view/AE405481B94A4E0B7234A8BBE9C6F5FD/S0025100308003320a.pdf/indonesian.pdf (DOI https://doi.org/10.1017/S0025100308003320) | fetched 2026-12-09 (PDF text extracted locally) | vowel list, e/schwa spelling, allophone lowering, consonant chart, loan phonemes, final stops, glottal stop, /r/, /h/, diphthongs, stress | 15 | 2 |
+| E2 | JIPA article landing page | https://www.cambridge.org/core/journals/journal-of-the-international-phonetic-association/article/indonesian/0E8FA5E5CC8A1ED5C1B4E2D30FA7F8B7 | unreachable: HTTP 500 (the PDF in E1 was used) | 0 | 0 | 0 |
+| E3 | FrequencyWords README (licence) | https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/README.md | fetched 2026-12-09 | "MIT License for code. / CC-by-sa-4.0 for content." (existing [V]) | 0 | 0 |
+| E4 | CC BY-SA 4.0 legal code | https://creativecommons.org/licenses/by-sa/4.0/legalcode.txt | fetched 2026-12-09 | Section 3(b)(1) ShareAlike wording (existing [V]) | 0 | 0 |
+| E5 | OPUS OpenSubtitles v2018 page | https://opus.nlpl.eu/legacy/OpenSubtitles-v2018.php | fetched 2026-12-09 (first 100,000 of 761,059 characters read) | link-to-opensubtitles.org and Lison and Tiedemann citation request (existing [V]); no licence statement in the part read | 0 | 0 |
+| E6 | wordfreq README | https://github.com/rspeer/wordfreq/blob/master/README.md | fetched 2026-12-09 | Indonesian sources (Wikipedia, Subtitles, Twitter), no Large list, data CC BY-SA 4.0, code Apache, no-CSV advice (existing [V]) | 0 | 0 |
+| E7 | UD Indonesian-GSD licence | https://raw.githubusercontent.com/UniversalDependencies/UD_Indonesian-GSD/master/LICENSE.txt | fetched 2026-12-09 | CC BY-SA 4.0 (existing [V]) | 0 | 0 |
+| E8 | IndoCollex LICENSE | https://raw.githubusercontent.com/haryoa/indo-collex/master/LICENSE | fetched 2026-12-09 | MIT, "Copyright (c) 2021 Haryo Akbarianto Wibowo" (existing [V]) | 0 | 0 |
+| E9 | MALINDO Morph dataset card | https://huggingface.co/datasets/SEACrowd/malindo_morph | fetched 2026-12-09 | licence tag cc-by-4.0 (existing [V, secondary]) | 0 | 0 |
+| E10 | nlp-id on PyPI (JSON API) | https://pypi.org/pypi/nlp-id/json | fetched 2026-12-09 (the HTML page https://pypi.org/project/nlp-id/ did not render) | version 0.1.24.0, MIT, OSI MIT classifier (existing [V]) | 0 | 0 |
+| E11 | PySastrawi on PyPI (JSON API) | https://pypi.org/pypi/PySastrawi/json | fetched 2026-12-09 | version 1.2.1, MIT (existing [V]) | 0 | 0 |
+| E12 | EYD V: Huruf Vokal | https://ejaan.kemendikdasmen.go.id/eyd/penggunaan-huruf/huruf-vokal/ | fetched 2026-12-09 | five vowel letters; *ê* [ə]; teras/têras, seri/sêri, seret/sêrêt (existing [V]); the page gives no pronunciation for plain *e* | 0 | 0 |
+| E13 | EYD V: Gabungan Huruf Vokal | https://ejaan.kemendikdasmen.go.id/eyd/penggunaan-huruf/gabungan-huruf-vokal/ | fetched 2026-12-09 | ai, au, ei, oi listed; *eu* [ɘ] with eurih, seudati, sadeu (existing [V]); the page gives no pronunciation for the diphthongs | 0 | 0 |
+| E14 | KBBI VI Daring entries | https://kbbi.kemendikdasmen.go.id/entri/enggak, /telanjur, /gue, /udah, /ngapain | fetched 2026-12-09 | *enggak* (cak, variant *nggak*), *gue* (cak), *udah* (cak), *ngapain* not an entry (existing [V]); *telanjur* non-standard, refers to *terlanjur* | 0 | 1 |
+| E15 | Permendikbud 27/2017 (BIPA standard), PDF copy | https://journal.uinjkt.ac.id/index.php/dialektika/article/download/24771/16779 | fetched 2026-12-09 (PDF text extracted locally) | seven levels BIPA 1-7; adapted from CEFR; levelling follows UKBI; no A1-C2 table | 3 | 0 |
+| E16 | BIPA Daring portal and its info page | https://bipa.kemendikdasmen.go.id and https://bipa.kemendikdasmen.go.id/belajar_info.php?id=OTY%3D | fetched 2026-12-09 | portal description; BIPA named under Permendikbud 27/2017; no level contents | 0 | 0 |
+| E17 | Permendikbud 27/2017, appbipa.or.id copy | https://appbipa.or.id/unduh/Permendikbud%20Nomor%2027%20Tahun%202017.pdf | unreachable: DNS failure (EAI_AGAIN); E15 used instead | 0 | 0 | 0 |
+
+Not fetched (no URL in the files or no access): Alwi et al. TBBBI, Sneddon et al. grammar,
+Sneddon CJI (books, tags stay [I]); EYD V consonant pages and the other KBBI entries (the existing
+[V] tags on them stay as the author left them, not re-read here); Leipzig (still rejected); UKBI.
+
+### Corrections and downgrades
+
+| # | file | concept or section | before | after | source |
+|---|---|---|---|---|---|
+| X1 | phonology/id.md | Inventory, consonant table | /tʃ dʒ/ in a Palatal column; /ʔ/ listed as a plain phoneme | /tʃ dʒ/ post-alveolar, /ɲ/ palatal, (/ʔ/) bracketed as an allophone | E1 |
+| X2 | phonology/id.md | Connected speech, glottal stop | "between identical vowels" | between a vowel-final prefix and a vowel-initial stem, between /a/ and /a/, in some Arabic loans, and as final /k/ | E1 |
+| X3 | id.md, notes/id.md | `aspect-telah-sempat-baru` (id unchanged) | *telanjur* (often spelt *terlanjur*) | *terlanjur* as the form; *telanjur* is KBBI's non-standard form | E14 |
+
+No existing [V] tag was downgraded: every [V] whose source was fetched above was supported
+(*sy* by [s] and *kh* by [h] were never [V]; they stay [I], and JIPA's *kh* to /k/ is added).

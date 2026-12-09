@@ -12,6 +12,11 @@ rejected: 0
 owner_rows: 19
 open: 0
 resolved_by: session 8 resolver, 2026-12-09; migrated to docs/languages/STANDARD.md §2.6 by the session 8 migration agent, 2026-12-09
+evidence_pass: 2026-12-09
+evidence_sources_fetched: 14
+evidence_sources_unreachable: 5
+evidence_tags_upgraded: 15
+evidence_claims_corrected: 3
 ```
 
 **Both reviewers were AI.** No native speaker of Turkish checked the author's work, the reviews or
@@ -115,6 +120,7 @@ changes the reviewers did not see. Owner rows are also in the map's "Judgement c
 | M1 | Added concepts (migration) | not seen | not seen | `pluperfect-misti` (B1 grammar, domain `g-anteriority-past`) and `confusable-verbs` (B1 vocabulary, domain `v-confusable-verbs`) added to the map with notes entries | STANDARD §3.3: a domain with no concept that is not n/a needs one; forms [I] (map judgement call 24) | resolved (checked by reviewer C, see Post-migration check) |
 | M2 | Re-description (migration) | not seen | not seen | `epistemic-modality` widened with *-mış olacak* (will have done; must have done in speech) for domain `g-future-anteriority` | No concept named the future perfect; [I] (map judgement call 24) | resolved (checked by reviewer C, see Post-migration check) |
 | M3 | New wording in notes and phonology (migration) | not seen | not seen | Generic or written **Pitfalls** lines for 108 phrasing, register and vocabulary entries, 16 pronunciation entries and 2 grammar entries; the minimal-pair lines and 16 common-error lines in `phonology/tr.md` | STANDARD §2.2 and §2.3 require every field; each such line is marked "written in the migration" and is [I] (map judgement call 24) | resolved (checked by reviewer C, see Post-migration check) |
+| E1 | [β]/[w] allophone of *v* (A12) | Add [β]/[w] | not seen | Evidence pass: the fetched Wikipedia page lists [v], [β̞] and [β] for /v/ and no [w]; the file now gives [β̞]/[β] as [V] and keeps [w] as [I] | A12 stays applied (the allophone exists); only the unsupported [w] is left untagged-verified, see evidence correction 2 | resolved |
 
 ## Resolution record (interim, kept)
 
@@ -234,3 +240,54 @@ compound rule and the feed paragraph.
 read the counts). Reviewer C: 9 findings, 8 applied, 1 owner (C9, map judgement call 25). Log
 rows M1–M3 are now resolved; the reference-grammar check they also asked for stays with map
 judgement call 21 (no AI pass opened Göksel and Kerslake).
+
+---
+
+## Evidence pass (sources fetched)
+
+Date 2026-12-09. Method: WebFetch of each cited URL, claims compared with the text returned. The
+primary JIPA illustration (Zimmer and Orgun 1992), the reference grammars and the TÖMER / Yunus Emre
+inventories could not be read, so their [I] tags stay.
+
+| # | source | URL | result | claims checked | upgraded | corrected |
+|---|---|---|---|---|---|---|
+| 1 | Wikipedia, "Turkish phonology" (secondary, cites Zimmer and Orgun 1999, Göksel and Kerslake 2005, Sezer 1981) | https://en.wikipedia.org/wiki/Turkish_phonology | fetched 2026-12-09 (first 100,000 of 106,493 characters read) | vowel and consonant tables, k/g, l, v, r, ğ allophones, final stress, compound and pre-accenting suffixes, ZO page range, aspiration, circumflex | 9 | 3 |
+| 2 | FrequencyWords README | https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/README.md | fetched 2026-12-09: "MIT License for code. CC-by-sa-4.0 for content." | licence of the primary source (already [V]) | 0 | 0 |
+| 3 | FrequencyWords LICENSE | https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/LICENSE | fetched: MIT, "Copyright (c) 2016 Hermit Dave" | code licence (already [V]) | 0 | 0 |
+| 4 | CC BY-SA 4.0 legal code | https://creativecommons.org/licenses/by-sa/4.0/legalcode.en | fetched: no NC or ND element; §3(a) attribution, §3(b) ShareAlike | share-alike and commercial-use statements (already [V]) | 0 | 0 |
+| 5 | Unicode SpecialCasing.txt | https://www.unicode.org/Public/UCD/latest/ucd/SpecialCasing.txt | fetched: `tr` rows for U+0130, U+0049, U+0069 | casing claim (already [V], date refreshed) | 0 | 0 |
+| 6 | UD Turkish-BOUN LICENSE.txt | https://raw.githubusercontent.com/UniversalDependencies/UD_Turkish-BOUN/master/LICENSE.txt | fetched: CC BY-SA 4.0 | licence (already [V]) | 0 | 0 |
+| 7 | UD Turkish-Penn LICENSE.txt | https://raw.githubusercontent.com/UniversalDependencies/UD_Turkish-Penn/master/LICENSE.txt | fetched: CC BY-SA 4.0 | licence (already [V]) | 0 | 0 |
+| 8 | UD Turkish-Kenet LICENSE.txt | https://raw.githubusercontent.com/UniversalDependencies/UD_Turkish-Kenet/master/LICENSE.txt | fetched: CC BY-SA 4.0 | licence (already [V]) | 0 | 0 |
+| 9 | UD Turkish-IMST LICENSE.txt | https://raw.githubusercontent.com/UniversalDependencies/UD_Turkish-IMST/master/LICENSE.txt | fetched: CC BY-NC-SA 3.0 | licence and rejection (already [V]) | 0 | 0 |
+| 10 | Zemberek-NLP LICENSE | https://raw.githubusercontent.com/ahmetaa/zemberek-nlp/master/LICENSE | fetched: Apache License 2.0 | licence (already [V]) | 0 | 0 |
+| 11 | TRmorph LICENSE | https://raw.githubusercontent.com/coltekin/TRmorph/master/LICENSE | fetched: copyright line "Çöltekin 2011-2015", permission and warranty text, licence not named | "MIT-style notice" (already [V]; consistent) | 0 | 0 |
+| 12 | Azure Speech language support | https://learn.microsoft.com/en-us/azure/ai-services/speech-service/language-support | fetched: pronunciation-assessment tab lists 33 locales, tr-TR absent (tr-TR is in speech-to-text and text-to-speech tables) | "Azure pronunciation assessment does not list tr-TR" (tr.md, phonology) | 2 | 0 |
+| 13 | Spoken Turkish Corpus (METU) | https://std.metu.edu.tr/en | fetched: demo "for inspection and non-commercial use by researchers" under a signed User Agreement; "None of the materials may be used for commercial purposes"; demo has 18 recordings, aim one million words | STC terms (tr.md reference list, sources, vocabulary table; frequency table) | 4 | 0 |
+| 14 | Easy Turkish | https://www.easy-languages.org/easy-turkish | fetched: names the "Easy Turkish Podcast"; no "Slow News in Turkish: Gündem" | podcast title | 0 | 0 (stays [I]) |
+| 15 | Zimmer and Orgun (1992), JIPA 22 (Cambridge Core) | https://doi.org/10.1017/S0025100300004746 and the Cambridge page it redirects to | unreachable: the identifier resolves to a different article (Thai, JIPA 23); no readable copy of the Turkish illustration | inventory tables (taken from source 1 instead) | 0 | 0 |
+| 16 | Türkiye Maarif Vakfı programme PDF | https://turkoloji.turkiyemaarif.org/uploads/2024/11/16436c12901a55.pdf | unreachable: HTTP 404 | A1–C1 level placement | 0 | 0 |
+| 17 | TDK Yazım Kılavuzu PDF | https://tdk.gov.tr/wp-content/uploads/2025/08/z_-kitaplik-_-Sukru-Haluk-Akalin.pdf | unreachable: PDF body compressed, text not readable; metadata gives no title or edition | edition and circumflex rules | 0 | 0 |
+| 18 | Turkish National Corpus | https://www.tnc.org.tr | unreachable: HTTP 403 | size and access terms | 0 | 0 |
+| 19 | Leipzig Corpora Collection, Turkish | https://wortschatz.uni-leipzig.de/en/download/Turkish | unreachable: anti-bot proof-of-work page, no licence text | licence | 0 | 0 |
+
+The sources are counted as 14 fetched (rows 1–14, one each) and 5
+unreachable (rows 15–19). Not fetched at all: the TÖMER / Yunus Emre *Ortak Metin* and the *Yedi
+İklim* books (no URL is cited; no obvious one exists), Göksel and Kerslake, Lewis, Kornfilt (books,
+no URL). Their [I] tags stay.
+
+| # | file | concept or section | before | after | source |
+|---|---|---|---|---|---|
+| 1 | phonology/tr.md | gate `inventory_source` | Zimmer and Orgun (1999) "pp. 154–156" | pp. 154–158 (also added to the map's reference list) | source 1, reference list |
+| 2 | phonology/tr.md | Inventory, allophone of *v* | "bilabial [β] or [w] next to rounded vowels (*tavuk*, *dövmek*)" | [v] weakened to [β̞] between vowels with at least one rounded and to [β] before or after a rounded vowel; [w] and the two examples kept as [I] (the page lists neither) | source 1 |
+| 3 | phonology/tr.md | Inventory, allophones of *k, g* | "in loans the fronted values also occur next to *a* and *u*" | in loans and proper nouns the palatal and velar values contrast; the circumflex marking is "increasingly archaic" | source 1 |
+
+Downgrades: none. Existing [V] tags whose source was fetched (rows 2–14) all held. Upgrades
+(15): phonology: no phonemic diphthongs; *k, g* fronting; *l* clear and velarised; *v*
+allophones; *r* devoicing; *ğ* appears only after a vowel; final stress as the default; compound
+stress on the first element; pre-accenting *-ma, mi, -ca, -la*, copula; Azure locale claim
+(V-doc to V); map: Azure locale claim; STC terms in four places (map reference line, map sources,
+map vocabulary table, frequency table). Left [I] on purpose: aspiration being non-contrastive,
+yes/no question pitch peak before *mi* (the page itself marks it citation needed), *-ken* stress,
+vowel length in loans and the
+circumflex as a long-vowel mark (the page does not say so), the eight-vowel harmony grid.

@@ -3,7 +3,7 @@
 ```gate
 language: id
 variety: Standard Indonesian (baku, EYD V) in a neutral Jakarta-standard accent for models; neutral colloquial forms accepted; regional accents recognised and accepted, never targets
-inventory_source: phoneme set from Sneddon, Adelaar, Djenar and Ewing 2010 (SAD) and Soderberg and Olson 2008, "Indonesian", JIPA 38(2), Illustrations of the IPA, as recalled, not re-read [I]; letters, digraphs, diphthongs and the ê mark from EYD V pages Huruf Vokal, Huruf Konsonan, Gabungan Huruf Vokal and Gabungan Huruf Konsonan, read 2026-12-09 [V]
+inventory_source: phoneme set from Sneddon, Adelaar, Djenar and Ewing 2010 (SAD) and Soderberg and Olson 2008, "Indonesian", JIPA 38(2), Illustrations of the IPA, https://doi.org/10.1017/S0025100308003320 (PDF from cambridge.org read 2026-12-09) [V]; SAD as recalled, not re-read [I]; letters, digraphs, diphthongs and the ê mark from EYD V pages Huruf Vokal, Huruf Konsonan, Gabungan Huruf Vokal and Gabungan Huruf Konsonan, read 2026-12-09 [V]
 pronunciation_concepts: 20
 written_by: workflow author:id (session 8) 2026-12-09; migrated from notes/id.md §3 and the pronunciation blocks on 2026-12-09
 ```
@@ -21,15 +21,18 @@ tagged. The vendor facts are [V-doc: `docs/languages/id.md` §0, §4], which rea
 - **SAD:** Sneddon, Adelaar, Djenar and Ewing, *Indonesian: A Comprehensive Grammar*, 2nd ed.,
   Routledge, 2010 [I, not re-read].
 - **JIPA:** Soderberg, C. D. and Olson, K. S. (2008), "Indonesian", *Journal of the International
-  Phonetic Association* 38(2), Illustrations of the IPA [I: reference recalled, not read; verify
-  the citation and the tables against it].
+  Phonetic Association* 38(2), 209-213, Illustrations of the IPA,
+  https://doi.org/10.1017/S0025100308003320 (PDF at
+  https://www.cambridge.org/core/services/aop-cambridge-core/content/view/AE405481B94A4E0B7234A8BBE9C6F5FD/S0025100308003320a.pdf/indonesian.pdf),
+  read 2026-12-09 [V]. Citation, consonant chart, vowel list, allophone and stress statements
+  checked against the text. Speaker: a 66-year-old man from Central Java.
 - **CJI:** Sneddon, *Colloquial Jakartan Indonesian*, Pacific Linguistics, 2006 [I].
 
 ---
 
 ## Inventory
 
-**Vowels** (source: SAD and JIPA as recalled [I]; the letters and the *ê* mark from EYD V
+**Vowels** (source: JIPA vowel list /i e ə a u o/ and the statement that both /e/ and /ə/ are written *e*, with é to disambiguate /e/ [V JIPA, 2026-12-09]; SAD [I]; the letters and the *ê* mark from EYD V
 *Huruf Vokal* [V, 2026-12-09]). Six vowel phonemes, written with five letters; *e* writes both
 mid front /e/ and schwa /ə/. No phonemic length.
 
@@ -39,30 +42,27 @@ mid front /e/ and schwa /ə/. No phonemic length.
 | Mid | /e/ (*e*, *taling*; Okiri's *é* badge, not EYD) | /ə/ (*e*, optional *ê*, *pepet*) | /o/ (*o*) |
 | Open | | /a/ (*a*) | |
 
-Main allophones [I]: /i/ and /u/ are often lowered towards [ɪ] and [ʊ] in closed final
-syllables; /e/ and /o/ towards [ɛ] and [ɔ]. EYD V states that *ê* is pronounced [ə] [V].
+Main allophones [V JIPA, doi.org/10.1017/S0025100308003320, read 2026-12-09]: /i e o u/ lower to [ɪ ɛ ɔ ʊ] in a final closed syllable, and also in a penultimate syllable before a final closed syllable when the two vowels agree in height; subject to regional variation. EYD V states that *ê* is pronounced [ə] [V].
 
-**Diphthongs** (EYD V *Gabungan Huruf Vokal* [V, 2026-12-09]): *ai*, *au*, *ei*, *oi*. In
+**Diphthongs** (EYD V *Gabungan Huruf Vokal* [V, 2026-12-09]): *ai*, *au*, *ei*, *oi*. JIPA transcribes three, /aj aw oj/ (*pantai*, *pisau*, *sepoi-sepoi*), and says they occur only root-finally [V JIPA, 2026-12-09]. In
 speech final *-ai* and *-au* are often monophthongs [e] and [o] (`diphthongs-ai-au-ei-oi`; CJI
 [I]). EYD V also lists a monophthong *eu* pronounced [ɘ], with the examples *eurih*, *seudati*, *sadeu*
 [V]; these come from regional languages [I].
 
-**Consonants** (phonemes from SAD and JIPA as recalled [I]; letters from EYD V *Huruf Konsonan*
+**Consonants** (phonemes from the JIPA chart [V JIPA, 2026-12-09; corrections below]; SAD [I]; letters from EYD V *Huruf Konsonan*
 and *Gabungan Huruf Konsonan* [V, 2026-12-09]).
 
-| | Labial | Alveolar | Palatal | Velar | Glottal |
-|---|---|---|---|---|---|
-| Plosive | /p/ *p*, /b/ *b* | /t/ *t*, /d/ *d* | | /k/ *k*, /g/ *g* | /ʔ/ (final *k* in native words; between some vowels) |
-| Affricate | | | /tʃ/ *c*, /dʒ/ *j* | | |
-| Nasal | /m/ *m* | /n/ *n* | /ɲ/ *ny* | /ŋ/ *ng* | |
-| Fricative | (/f/ *f*, *v*) | /s/ *s*, (/z/ *z*) | (/ʃ/ *sy*) | (/x/ *kh*) | /h/ *h* |
-| Trill or tap | | /r/ *r* ([r] or [ɾ]) | | | |
-| Lateral | | /l/ *l* | | | |
-| Approximant | /w/ *w* | | /j/ *y* | | |
+| | Labial | Alveolar | Post-alveolar | Palatal | Velar | Glottal |
+|---|---|---|---|---|---|---|
+| Plosive | /p/ *p*, /b/ *b* | /t/ *t*, /d/ *d* | | | /k/ *k*, /g/ *g* | (/ʔ/) (final *k* in native words; between some vowels) |
+| Affricate | | | /tʃ/ *c*, /dʒ/ *j* | | | |
+| Nasal | /m/ *m* | /n/ *n* | | /ɲ/ *ny* | /ŋ/ *ng* | |
+| Fricative | (/f/ *f*, *v*) | /s/ *s*, (/z/ *z*) | (/ʃ/ *sy*) | | (/x/ *kh*) | /h/ *h* |
+| Trill or tap | | /r/ *r* ([r] or [ɾ]) | | | | |
+| Lateral | | /l/ *l* | | | | |
+| Approximant | /w/ *w* | | | /j/ *y* | | |
 
-Brackets mark loan phonemes, often replaced in everyday speech: *f*/*v* by [p] in older loans
-and *v* usually said [f]; *sy* by [s]; *kh* by [k] or [h] [I]. Stops are unaspirated; final
-*p*, *t*, *k* are unreleased, and final *k* in native words is [ʔ] [I; SAD].
+Brackets mark loan phonemes, which may vary [V JIPA]. **Corrected against JIPA (2026-12-09):** /tʃ dʒ/ are post-alveolar and /ɲ/ palatal in the JIPA chart (this table had put the affricates under Palatal); /ʔ/ is bracketed in the JIPA chart (an allophone of /k/ syllable-finally, also found between vowels in some Arabic loans, between a vowel-final prefix and a vowel-initial stem, and between /a/ and a following /a/) [V JIPA]. /f/ is optionally [p] (*fikir*~*pikir*), *v* in loans is voiceless in the JIPA speaker's speech, and marginal /x/ (*kh*) is now generally replaced by /k/ [V JIPA]; *sy* by [s] and *kh* by [h] are not stated by JIPA [I]. Stops are unaspirated; voiceless plosives are unreleased syllable-finally; syllable-final /k/ becomes [ʔ] (*becak*), except in some loans (*fakta*) and some regional variants; voiced plosives do not occur word-finally in native words and are devoiced in loans (*murid*) [V JIPA]. /r/ is a trill [r] with a flap [ɾ] especially between vowels [V JIPA]. In some regional variants /h/ optionally deletes between non-identical vowels and word-finally [V JIPA].
 
 **Tone and accent.** None: Indonesian has no lexical tone and no lexical pitch accent [I; SAD].
 
@@ -89,8 +89,7 @@ and *v* usually said [f]; *sy* by [s]; *kh* by [k] or [h] [I]. Stops are unaspir
 
 ## Prosody
 
-- **Word stress:** light; usually described as on the next-to-last syllable unless it holds a
-  schwa, but its placement is disputed in the literature [I; SAD], so it is never scored
+- **Word stress:** JIPA: stress is predictable; unaffixed words have primary stress on the penultimate syllable, but if that vowel is schwa the stress usually falls on the final syllable, depending on the dialect [V JIPA, 2026-12-09]. Its placement is disputed in the wider literature [I; SAD], so it is never scored
   (`even-stress`).
 - **Rhythm:** syllables of fairly even length; no vowel reduction in unstressed syllables
   except in fast speech [I].
@@ -110,7 +109,7 @@ and *v* usually said [f]; *sy* by [s]; *kh* by [k] or [h] [I]. Stops are unaspir
 - **The spoken nasal prefix** (`nasal-prefix-colloquial`): *meN-* shrinks to a bare nasal on the
   root in everyday speech [I; CJI].
 - **Monophthongised diphthongs:** final *-ai*, *-au* as [e], [o] (`diphthongs-ai-au-ei-oi`) [I].
-- **Glottal stop** between identical vowels and at the end of native words with final *k* [I].
+- **Glottal stop** (corrected against JIPA, 2026-12-09; the earlier text said "between identical vowels"): [ʔ] is the syllable-final allophone of /k/, appears between vowels in some Arabic loans (*maaf*), between a vowel-final prefix and a vowel-initial stem (*seorang*, *keenam*), and between a stem ending in /a/ and an /a/-initial stem or suffix (*keadaan*) [V JIPA].
 
 All are recognised, none required. A full form is never marked wrong.
 
@@ -134,7 +133,7 @@ Phoneme-level scoring is planned on Omnilingual later. Pronunciation concepts do
 level-up (D8).
 
 ### `six-vowels`
-- **Target:** six vowels /a i u o e ə/ with five letters; the letter *e* writes both /e/ and /ə/; the card marks *ê* for schwa and an Okiri *é* badge for the mid vowel (introduced at A1, faded at B1).
+- **Target:** six vowels /a i u o e ə/ with five letters [V JIPA, 2026-12-09]; the letter *e* writes both /e/ and /ə/ [V JIPA]; the card marks *ê* for schwa and an Okiri *é* badge for the mid vowel (introduced at A1, faded at B1).
 - **Common errors:** en, es, pt, fr, zh learners read every *e* as one vowel; es learners have no schwa; en learners reduce unstressed vowels [I].
 - **Minimal pairs:** schwa against *é* in spellings that are otherwise identical: *teras*/*têras*, *seri*/*sêri*, *seret*/*sêrêt* [V EYD *Huruf Vokal*, 2026-12-09].
 - **Scoring:** transcript-only today: a wrong *e* is caught only where it yields a different recognised word; otherwise feedback only.
@@ -148,11 +147,11 @@ level-up (D8).
 - **Sources:** SAD [I]; `docs/curriculum/ms.md` [V-doc].
 
 ### `final-k-glottal-stop`
-- **Target:** word-final *k* in native words is a glottal stop [ʔ]; final *p* and *t* are unreleased.
+- **Target:** word-final *k* in native words is a glottal stop [ʔ]; final *p* and *t* are unreleased [V JIPA, 2026-12-09].
 - **Common errors:** en, es, fr, pt learners release final *k*; zh learners drop final consonants altogether [I].
 - **Minimal pairs:** final glottal stop against an open vowel (a word with and without final *k*), as labels [I].
 - **Scoring:** transcript-only; a released *k* rarely blocks recognition, so feedback only.
-- **Sources:** SAD [I]; old notes block [V-doc].
+- **Sources:** JIPA, read 2026-12-09 [V]; SAD [I]; old notes block [V-doc].
 
 ### `digraphs-ng-ny-kh-sy`
 - **Target:** *ng* [ŋ] and *ny* [ɲ] as single nasals, also at the start of a word; *kh* and *sy* in Arabic loans, often said [k]/[h] and [s] in everyday speech (both accepted).
@@ -162,18 +161,18 @@ level-up (D8).
 - **Sources:** EYD V *Gabungan Huruf Konsonan*, read 2026-12-09 [V]; usage [I].
 
 ### `r-sound`
-- **Target:** a tapped or trilled *r*, pronounced in every position including word-final.
+- **Target:** a tapped or trilled *r* [V JIPA, 2026-12-09], pronounced in every position including word-final [I].
 - **Common errors:** en learners drop final *r* or use an approximant; fr learners use a uvular *r*; pt-BR learners use their *h*-like *r* at the start and end of a word; zh learners confuse *r* and *l* [I].
 - **Minimal pairs:** *r* against *l* (labels) [I].
 - **Scoring:** feedback only; audio models for en, fr, pt and zh learners.
 - **Sources:** SAD [I].
 
 ### `even-stress`
-- **Target:** light stress, often penultimate unless the vowel is schwa; phrase-final prominence.
+- **Target:** light stress, often penultimate unless the vowel is schwa [V JIPA, 2026-12-09]; phrase-final prominence [I].
 - **Common errors:** en learners transfer strong word stress and vowel reduction; zh learners carry lexical tone onto syllables [I].
 - **Minimal pairs:** none (stress does not distinguish words) [I].
 - **Scoring:** never scored (placement disputed in the literature [I]).
-- **Sources:** SAD [I] (stress is disputed; verify).
+- **Sources:** JIPA stress paragraph, read 2026-12-09 [V]; SAD [I] (stress is disputed; verify).
 
 ### `alphabet-and-spelling-aloud`
 - **Target:** the Indonesian letter names (for example *ce*, *je*, *ka*, *ki* for q, *fe* for v, *ye* for y) for names, emails and plates.
@@ -190,7 +189,7 @@ level-up (D8).
 - **Sources:** SAD [I].
 
 ### `unaspirated-stops-and-final-h`
-- **Target:** unaspirated *p*, *t*, *k*; *h* audible between like vowels and lightly at word end.
+- **Target:** unaspirated *p*, *t*, *k* [V JIPA, 2026-12-09]; *h* audible between like vowels and lightly at word end [I; JIPA says /h/ optionally deletes between non-identical vowels and word-finally in some regional variants, and its speaker kept it in *lihat* and *sudah*].
 - **Common errors:** en learners aspirate initial stops; zh learners map *p*, *t*, *k* onto pinyin's aspirated *p*, *t*, *k*; hi learners already have unaspirated stops (positive transfer); fr learners drop *h* [I].
 - **Minimal pairs:** none in Indonesian; aspiration is accent, not meaning [I].
 - **Scoring:** feedback only; aspiration does not change meaning.

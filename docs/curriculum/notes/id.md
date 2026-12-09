@@ -1064,10 +1064,10 @@ concept's flag.
 - **Sources:** map row: Usage [I]; EYD acronyms [V]; notes text by the AI author from the reference grammars as recalled, not re-read [I].
 
 ### `aspect-telah-sempat-baru`
-- **Form:** *telah*, *sempat*, *baru*, *telanjur* (often spelt *terlanjur*), spoken *keburu*; added today.
+- **Form:** *telah*, *sempat*, *baru*, *terlanjur*, spoken *keburu*; KBBI marks *telanjur* as non-standard (*bentuk tidak baku*) and refers to *terlanjur* [V KBBI VI Daring, kbbi.kemendikdasmen.go.id/entri/telanjur, read 2026-12-09]; added today.
 - **Use:** written perfect, "managed to / had the chance", "just / only then", "already past undoing", "before one could".
 - **Pitfalls:** using *telah* in casual speech; missing *sempat*'s opportunity sense.
-- **Teach and prove:** recognition in news (*telah*) and vlogs (*sempat*, *keburu*). The spelling *telanjur* vs *terlanjur* to be checked in KBBI [I]. Mastery: 8 of 10 recognition items and 4 of 5 productive items correct.
+- **Teach and prove:** recognition in news (*telah*) and vlogs (*sempat*, *keburu*). Spelling checked: *terlanjur* is the standard form, *telanjur* the non-standard one [V KBBI VI Daring, kbbi.kemendikdasmen.go.id/entri/telanjur, read 2026-12-09] (corrected from the earlier 'often spelt'). Mastery: 8 of 10 recognition items and 4 of 5 productive items correct.
 - **Sources:** map row: TBBBI [I]; CJI [I]; added 9 Dec 2026 (G8); notes text by the AI author from the reference grammars as recalled, not re-read [I].
 
 ### `si-and-sang`

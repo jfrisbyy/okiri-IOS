@@ -140,7 +140,7 @@ Turkish Language Association's *Yazım Kılavuzu* [I]. The edition in force appe
 academic source and a TDK PDF; the source was not opened]. Points that matter for Okiri:
 - **ı and i are separate letters** with separate capitals: *I* and *ı*, *İ* and *i* [I]. Casing
   must use Turkish rules, not the default Unicode mapping [V: Unicode SpecialCasing.txt has
-  `tr` conditional mappings for U+0049, U+0069 and U+0130] (`docs/languages/tr.md` §2.3).
+  `tr` conditional mappings for U+0049, U+0069 and U+0130, re-read 2026-12-09] (`docs/languages/tr.md` §2.3).
 - *ç, ğ, ö, ş, ü* are separate letters and are never folded in grading; *ğ* never starts a
   word [I].
 - The **circumflex** (*â, î, û*) marks a long vowel or a palatal consonant in some loans
@@ -166,8 +166,8 @@ academic source and a TDK PDF; the source was not opened]. Points that matter fo
 - **LR:** Lewis, *The Turkish Language Reform: A Catastrophic Success* (Oxford University Press,
   1999), for loan doublets and the reform's vocabulary [I].
 - **STC:** the Spoken Turkish Corpus (Middle East Technical University), for spoken forms;
-  demo version for non-commercial research under a signed user agreement [I, from search
-  results; terms not opened].
+  demo version for non-commercial research under a signed user agreement [V STC site,
+  std.metu.edu.tr/en, read 2026-12-09].
 - **TDK:** *Yazım Kılavuzu* (Türk Dil Kurumu), 27th edition, 2012 [I, edition and date from a
   search result; not opened].
 - **YTP:** CEFR-based curricula for Turkish as a foreign language: the Türkiye Maarif Vakfı
@@ -630,7 +630,7 @@ natives also look up *(judgement)*.
 |---|---|---|---|
 | A1–C1 | Türkiye Maarif Vakfı *Yabancı Dil Olarak Türkçe Öğretimi Programı*; Yunus Emre Enstitüsü *Yedi İklim Türkçe* | course outcomes and topic lists; no ranked word list that I know of | [I, existence from search results; not opened] |
 | all | Turkish National Corpus (TNC), Mersin University | about 50 million words of written and a little transcribed spoken Turkish, 1990–2009 | [I]; site responds [V]; research access after registration [I] |
-| spoken | Spoken Turkish Corpus (STC), METU | spontaneous conversation, demo version | [I, terms from search results, not opened: non-commercial research, signed agreement]; size not checked |
+| spoken | Spoken Turkish Corpus (STC), METU | spontaneous conversation, demo version (18 selected recordings; aim one million words) | [V STC site, std.metu.edu.tr/en, read 2026-12-09: demo for "inspection and non-commercial use by researchers" after a signed User Agreement; "None of the materials may be used for commercial purposes"]; total size not stated on that page |
 | all | OpenSubtitles Turkish (OPUS) and the HermitDave FrequencyWords `tr` list built from it | subtitle dialogue | [V 9 Dec 2026, README License section: code MIT, content (the word lists) CC BY-SA 4.0; share-alike consequence in `frequency/tr.md`]; subtitle rights unclear [I] |
 
 There is no CEFR-graded Turkish lexicon comparable to the *Profile deutsch* lists that I know of
@@ -685,7 +685,7 @@ pronunciation concept, are in `docs/curriculum/phonology/tr.md` (STANDARD §2.3)
   *mi* (`question-intonation`).
 
 **What can be scored automatically** *(judgement; verify with the Omnilingual-based scorer the
-owner chose; Azure pronunciation assessment does not list tr-TR among its locales [V], so there
+owner chose; Azure pronunciation assessment does not list tr-TR among its locales [V Azure Speech language support, learn.microsoft.com/en-us/azure/ai-services/speech-service/language-support, read 2026-12-09: 33 pronunciation-assessment locales listed, tr-TR not among them], so there
 is no commercial benchmark)*:
 - reliably: *ı* versus *i*, *ö/ü* versus *o/u*, *c/ç/ş* against their English readings, *ğ*
   not said as *g*;
@@ -895,15 +895,14 @@ In rough order of impact:
   Press. [I]
 - Kornfilt, J. (1997). *Turkish*. Routledge Descriptive Grammars. [I]
 - Zimmer, K., & Orgun, O. (1992). Turkish. *Journal of the International Phonetic
-  Association*, Illustrations of the IPA. [I]
+  Association*, Illustrations of the IPA. [I; not opened. Its 1999 Handbook reprint is pp. 154–158 per [V Wikipedia Turkish phonology, en.wikipedia.org/wiki/Turkish_phonology, read 2026-12-09]; no readable copy was reachable on 2026-12-09]
 - Türk Dil Kurumu. *Yazım Kılavuzu*, 27th edition (2012); 2023 reprint with updated index. TDK
   PDF: https://tdk.gov.tr/wp-content/uploads/2025/08/z_-kitaplik-_-Sukru-Haluk-Akalin.pdf [I,
   from a search result; not opened]; https://tdk.gov.tr [V responds]
 - Unicode Character Database, SpecialCasing.txt (Turkish and Azeri conditional mappings for I,
   i and İ): https://www.unicode.org/Public/UCD/latest/ucd/SpecialCasing.txt [V, read 8 December
-  2026]
-- Spoken Turkish Corpus (METU): https://std.metu.edu.tr/en [I, terms from search results; not
-  opened]
+  2026; re-read 2026-12-09]
+- Spoken Turkish Corpus (METU): https://std.metu.edu.tr/en [V STC site, std.metu.edu.tr/en, read 2026-12-09: non-commercial research use, signed User Agreement, no commercial use]
 - Turkish National Corpus: https://www.tnc.org.tr [V responds; content I]
 - Türkiye Maarif Vakfı programme, described in
   https://turkoloji.turkiyemaarif.org/uploads/2024/11/16436c12901a55.pdf [I, from a search
@@ -914,7 +913,7 @@ In rough order of impact:
   https://www.easy-languages.org/easy-turkish [I, from search results; not opened]
 - Azure Speech language support (tr-TR not among the pronunciation-assessment locales):
   https://learn.microsoft.com/en-us/azure/ai-services/speech-service/language-support [V, read
-  8 December 2026]
+  8 December 2026; re-read 2026-12-09: 33 pronunciation-assessment locales, no tr-TR]
 - FrequencyWords (code MIT; content, the word lists, CC BY-SA 4.0):
   https://github.com/hermitdave/FrequencyWords [V 9 Dec 2026, README License section: "MIT
   License for code. CC-by-sa-4.0 for content."]; share-alike consequence in

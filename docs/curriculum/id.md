@@ -143,8 +143,7 @@ Brazilian Portuguese (pt-BR), French (fr). Contrast notes are in §5.
 **Reference descriptions** (full entries in §7). Indonesia has its own course framework for
 learners, BIPA (*Bahasa Indonesia bagi Penutur Asing*), run by Badan Bahasa, whose online portal
 https://bipa.kemendikdasmen.go.id is reachable [V]. As far as I know, the BIPA graduate competency
-standard (Permendikbud 27/2017) sets seven levels, BIPA 1 to 7 [I] (verify the regulation and its
-CEFR alignment). The level contents were not read for this map. Placement rests on:
+standard (Permendikbud 27/2017) sets seven levels, BIPA 1 to 7 [V Permendikbud 27/2017 PDF copy, journal.uinjkt.ac.id, read 2026-12-09]. The regulation says the BIPA competencies were adapted from CEFR and that the levelling follows that of UKBI; it gives no A1-C2 table, so the mapping of BIPA 1-7 to CEFR stays unverified [V, silent on a mapping]. Its one-sentence descriptors per level (BIPA 1: self-introduction and concrete daily needs with a very cooperative partner; BIPA 7: understands almost every field and distinguishes nuances) were read; the level contents (topics, grammar) are not in it. Placement rests on:
 - **TBBBI:** Alwi et al., *Tata Bahasa Baku Bahasa Indonesia*, the reference grammar of the
   standard (4th ed., Badan Bahasa, 2017) [I];
 - **SAD:** Sneddon, Adelaar, Djenar and Ewing, *Indonesian: A Comprehensive Grammar*, 2nd ed.,
@@ -157,7 +156,7 @@ CEFR alignment). The level contents were not read for this map. Placement rests 
 - **MAL:** MALINDO Morph, a morphological dictionary for Malay and Indonesian [V, secondary];
 - **IC:** IndoCollex, a dataset of Indonesian informal word formation, MIT licence [V licence];
 - **LL §3.4:** the Indonesian planning ids in `launch-languages.md` [V-doc];
-- **BIPA:** the BIPA programme as above [V portal; I levels];
+- **BIPA:** the BIPA programme as above [V portal; V seven levels, Permendikbud 27/2017, read 2026-12-09];
 - **CEFR:** a communicative target from the can-do layer, as in the French map;
 - **UKBI:** *Uji Kemahiran Berbahasa Indonesia*, the national proficiency test with bands from
   *Terbatas* to *Istimewa* [I]; to be read and used as a cross-check on level placement
@@ -438,7 +437,7 @@ Can-dos: `cando.b1.*` (`can-do.md` §1, B1).
 | `guessing-and-advice-words` | grammar | Guessing and advising with mungkin, kayaknya or sepertinya, pasti, harusnya, sebaiknya and spoken mending | `modal-words-mau-bisa-harus` | TBBBI [I]; usage [I] |
 | `sendiri-and-diri` | grammar | sendiri for own and by oneself, and diri sendiri for the self | `personal-pronouns` | TBBBI [I] |
 | `pronoun-clitics-ku-mu` | grammar | The short forms of aku and kamu joined to words, common in casual speech, chat, songs and literature; produced with aku and kamu, never with saya; ku- and kau- joined before a bare verb (songs, captions, object focus in writing) and the free kau and engkau recognised from B1 | `personal-pronouns`, `possession-and-nya` | EYD kata ganti [V]; SAD [I]; ku-/kau- moved here from C1, resolver 9 Dec 2026 |
-| `aspect-telah-sempat-baru` | grammar | telah as the written sudah, sempat for managed to or had the chance to, baru for just or only then, telanjur (often spelt terlanjur) for already past undoing, and spoken keburu for before one could | `belum-pernah-masih` | TBBBI [I]; CJI [I]; added 9 Dec 2026 (G8) |
+| `aspect-telah-sempat-baru` | grammar | telah as the written sudah, sempat for managed to or had the chance to, baru for just or only then, terlanjur (KBBI: standard; telanjur is the non-standard form) for already past undoing, and spoken keburu for before one could | `belum-pernah-masih` | TBBBI [I]; CJI [I]; added 9 Dec 2026 (G8) |
 | `si-and-sang` | grammar | si before a name, nickname or adjective in familiar speech and stories, sang for honour, irony or literary weight, and kaum for a class of people | `head-first-noun-phrase`, `address-terms` | TBBBI [I]; added 9 Dec 2026 (G2) |
 | `relatives-whose-and-where` | grammar | yang plus a noun with -nya for whose, tempat or yang for where, headless yang, and the di mana and yang mana relatives of news speech that style guides discourage: understood, not modelled | `yang-relative-clauses`, `nya-functions` | TBBBI [I]; usage [I]; added 9 Dec 2026 (G19) |
 | `embedded-questions` | grammar | Questions inside sentences: apakah or spoken apa for whether, question words kept in place after tahu, tanya and lupa, and the spoken tag nggak at the end | `question-words`, `reporting-bilang-and-bahwa` | TBBBI [I]; added 9 Dec 2026 (G20) |
@@ -848,7 +847,7 @@ ranks). No native-speaker review is done or promised; what they cannot settle st
 14. **Clitic guard, lemma yield and the C2 band** (O3): run the top-2,000 before/after
     comparison and compute the lemma yield (`frequency/id.md`).
 15. **UKBI and BIPA level contents** (O4): read them at the source and check level placement.
-16. **KBBI/EYD look-ups still [I]** (O5): *telanjur*/*terlanjur*, the *ke-* hyphen with figures,
+16. **KBBI/EYD look-ups still [I]** (O5; *telanjur*/*terlanjur* done 2026-12-09, see §7 and notes): the *ke-* hyphen with figures,
     *gabungan kata*, capitals and italics.
 17. **[I] claims from the resolution** (O6): *Om*, *Tante*, *Bang*, *Kak*; the *di-* request;
     Jakarta *-an*; affix origins; check against pool captions.
@@ -881,10 +880,16 @@ ranks). No native-speaker review is done or promised; what they cannot settle st
   ("Pemutakhiran terakhir: Oktober 2026"). Entries read 8 December 2026 for *enggak* (variant
   *nggak*), *gue*, *lu*, *udah*, *banget*, *dong*, *sih*, *deh*, *nih*, *tuh*, *bikin*, *gimana*,
   *aja*, *kayak*, *cewek*, *bokap*, *kepo*, *mager*, *baper*, *gabut*, *santuy*, *ngomong*,
-  *gede*. *ngapain* is not an entry. The site states that its content is copyrighted: look-ups
+  *gede*. *ngapain* is not an entry. Re-read 2026-12-09: *enggak* (cak, variant *nggak*), *udah* (cak), *gue* (cak), *ngapain* ("Entri tidak ditemukan"), and *telanjur* (non-standard form, refers to *terlanjur*) [V]. The site states that its content is copyrighted: look-ups
   only, no bulk copying. [V]
-- BIPA Daring, https://bipa.kemendikdasmen.go.id (reachable 8 December 2026) [V];
-  Permendikbud No. 27 Tahun 2017 on the BIPA graduate competency standard [I].
+- BIPA Daring, https://bipa.kemendikdasmen.go.id (reachable 8 December 2026; re-fetched 2026-12-09:
+  the page carries only a one-line portal description and a link to "Standar Pelayanan", no level
+  contents) [V]; its page https://bipa.kemendikdasmen.go.id/belajar_info.php?id=OTY%3D lists
+  Permendikbud 27/2017 with the field "Bahasa Indonesia bagi Penutur Asing" [V].
+- Permendikbud No. 27 Tahun 2017 (Standar Kompetensi Lulusan Kursus dan Pelatihan, including
+  BIPA), copy at https://journal.uinjkt.ac.id/index.php/dialektika/article/download/24771/16779 (a "Salinan" PDF copy), read
+  2026-12-09: seven levels BIPA 1 to BIPA 7, adapted from CEFR with levelling following UKBI;
+  no A1-C2 table [V].
 - Sneddon, J. N. *Colloquial Jakartan Indonesian*. Pacific Linguistics, 2006. [I]
 - Sneddon, J. N., Adelaar, A., Djenar, D. N. and Ewing, M. C. *Indonesian: A Comprehensive
   Grammar*, 2nd ed., Routledge, 2010. [I]
@@ -962,7 +967,7 @@ g-indefinites | negative-pronouns-and-scope, juga-and-pun, quantifiers | Doubled
 g-literary-forms | literary-forms-recognition, old-spellings-and-classical-texts | Recognition only
 g-sequence-of-tenses | reporting-bilang-and-bahwa | No tense or mood to agree; only time words shift in reported speech, taught there
 g-formal-syntax | formal-clause-linking, written-focus-particles, legal-and-official-formulas | Formal linking, -lah/-kah, official formulas
-g-aspectual-periphrases | aspect-telah-sempat-baru, belum-pernah-masih | telah, sempat, baru, telanjur; masih, pernah
+g-aspectual-periphrases | aspect-telah-sempat-baru, belum-pernah-masih | telah, sempat, baru, terlanjur; masih, pernah
 g-nominal-style | nominal-style, pe-an-and-per-an-nouns | Taught at B2 for news and reports; pe-an and per-an nouns from B1
 p-segmental-inventory | six-vowels, final-k-glottal-stop, digraphs-ng-ny-kh-sy, r-sound, unaspirated-stops-and-final-h, full-final-a, two-e-sounds, loanword-sounds | Schwa against é, final glottal stop, initial ng, tapped r, unaspirated stops
 p-sound-spelling | six-vowels, digraphs-ng-ny-kh-sy, two-e-sounds, diphthongs-ai-au-ei-oi | Near one-to-one; the letter e is the one ambiguity [V EYD]
@@ -1003,7 +1008,7 @@ author's pass (or the resolver, where stated). The coverage block above is the g
 | G5 | Present / non-past | `no-verb-inflection`, `time-words-not-tense` | |
 | G6 | Past / perfective | `time-words-not-tense`, `belum-pernah-masih`, `telling-what-you-did` | |
 | G7 | Future / intention | `time-words-not-tense` (*akan*, *mau*), `modal-words-mau-bisa-harus` | |
-| G8 | Aspect | `time-words-not-tense`, `belum-pernah-masih`; **added: `frequency-and-habit-words`, `aspect-telah-sempat-baru`** | Habitual and the finer aspect words (*telah*, *sempat*, *baru*, *telanjur*) were missing |
+| G8 | Aspect | `time-words-not-tense`, `belum-pernah-masih`; **added: `frequency-and-habit-words`, `aspect-telah-sempat-baru`** | Habitual and the finer aspect words (*telah*, *sempat*, *baru*, *terlanjur*) were missing |
 | G9 | Negation | `negation-tidak-nggak-bukan`, `juga-and-pun`; **added: `negative-pronouns-and-scope`** | Negative pronouns (*apa-apa*, *tidak ada yang*) and scope were missing |
 | G10 | Questions | `yes-no-questions`, `question-words`, `particle-ya-and-tags` | Indirect questions under G20 |
 | G11 | Imperatives | `imperatives-and-ayo`, `polite-requests`, `written-focus-particles` | *-lah* as softener in writing |
@@ -1244,7 +1249,7 @@ informal-go-between | Informal go-between | phrasing | B1 | relaying-the-main-po
 formal-register | Formal register | register | B1 | address-terms, polite-requests | cando.b1.writing, cando.b1.interaction | Formal emails and letters: Bapak, Ibu and Anda, standard forms only, the layout of an official letter
 code-switching-with-english | Mixing with English | register | B1 | informal-messages | cando.b1.listening, cando.b1.online | When Indonesians mix English into speech (urban youth, work, social media) and when they do not; following mixed speech without treating it as wrong
 titles-and-acronyms-in-the-news | Titles and acronyms in the news | register | B1 | address-terms | cando.b1.listening, cando.b1.reading | The titles and short forms that fill news reports (Presiden, Menteri, Gubernur, Bapak and Ibu before names, institution acronyms); recognition
-aspect-telah-sempat-baru | telah, sempat, baru and telanjur | grammar | B1 | belum-pernah-masih | cando.b1.grammar, cando.b1.speaking | telah as the written sudah, sempat for managed to or had the chance to, baru for just or only then, telanjur (often spelt terlanjur) for already past undoing, and spoken keburu for before one could
+aspect-telah-sempat-baru | telah, sempat, baru and terlanjur | grammar | B1 | belum-pernah-masih | cando.b1.grammar, cando.b1.speaking | telah as the written sudah, sempat for managed to or had the chance to, baru for just or only then, terlanjur (KBBI: standard; telanjur is the non-standard form) for already past undoing, and spoken keburu for before one could
 si-and-sang | si and sang before names | grammar | B1 | head-first-noun-phrase, address-terms | cando.b1.grammar, cando.b1.reading | si before a name, nickname or adjective in familiar speech and stories, sang for honour, irony or literary weight, and kaum for a class of people
 relatives-whose-and-where | Relatives with -nya, tempat and di mana | grammar | B1 | yang-relative-clauses, nya-functions | cando.b1.grammar, cando.b1.writing | yang plus a noun with -nya for whose, tempat or yang for where, headless yang, and the di mana and yang mana relatives of news speech that style guides discourage: understood, not modelled
 embedded-questions | Indirect questions | grammar | B1 | question-words, reporting-bilang-and-bahwa | cando.b1.grammar, cando.b1.mediation | Questions inside sentences: apakah or spoken apa for whether, question words kept in place after tahu, tanya and lupa, and the spoken tag nggak at the end

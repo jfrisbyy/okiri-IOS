@@ -5109,14 +5109,13 @@ extension AppStore {
 
     /// The level the vocabulary prior reads: the ranking level once placed, nil (day
     /// one, the beginner prior) before any placement.
-    /// Engine audit C7: a beginner still inside Foundation keeps the day-one prior too.
-    /// Placing "I'm a beginner" at A1 used to switch on the A1 prior (96 % of the top
-    /// 500 words assumed known), a STRONGER claim than an unplaced guest's.
-    var vocabularyPriorLevel: CEFRLevel? {
-        guard hasCompletedAssessment else { return nil }
-        let level = learnerLevel
-        return level == .A1 && isInFoundation ? nil : level
-    }
+    /// Engine audit C7 stays open: a declared beginner gets the A1 prior, which is
+    /// stronger than an unplaced guest's. Giving A1 learners in Foundation the day-one
+    /// prior was tried and reverted: it under-reads them (estimated coverage 0.69
+    /// against a simulated truth of 0.81), no card reads as comfortable for two days,
+    /// and the flow gates G14 and G17 fail. The fix is a calibrated beginner prior
+    /// between the two, not a switch.
+    var vocabularyPriorLevel: CEFRLevel? { hasCompletedAssessment ? learnerLevel : nil }
 
     /// The `VocabularyDay` of `date` in this store's calendar.
     func vocabularyDay(_ date: Date) -> Int { VocabularyDay.number(of: date, calendar: calendar) }

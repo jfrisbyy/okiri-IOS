@@ -615,7 +615,7 @@ stressed vowels that carry an accent anyway (`stress-and-written-accent`) [I].
   (`tap-and-trill-r`, `silent-final-consonants`) [V JIPA Catalan (Carbonell & Llisterri 1992), doi.org/10.1017/S0025100300004618, read 2026-12-09];
 - the dark l of Central speech [V JIPA Catalan (Carbonell & Llisterri 1992), doi.org/10.1017/S0025100300004618, read 2026-12-09];
 - voicing across word boundaries: final s before a vowel becomes [z]; final sibilants and
-  affricates voice before a vowel, final stops only before a voiced consonant [V JIPA Catalan (Carbonell & Llisterri 1992), doi.org/10.1017/S0025100300004618, read 2026-12-09]
+  fricatives assimilate voicing before a vowel, final stops only before a voiced consonant [V JIPA Catalan (Carbonell & Llisterri 1992), doi.org/10.1017/S0025100300004618, read 2026-12-09]; final affricates before a vowel [I] (the JIPA does not state it: Q2 2026-12-09)
   (`voicing-across-words`).
 
 **Stress and rhythm.** Lexical stress, mostly predictable from spelling. Rhythm is more

@@ -45,8 +45,8 @@ morphemes, function words and single forms; there are no invented example senten
 
 ### `indefinite-articles`
 - **Form:** *un*, *una*, *unos*, *unas*; *un* before feminine nouns with stressed *a-* (*un águila*) [I]. *Unos*/*unas* mean "some" or "about" before a number.
-- **Use:** Introduces a new referent. No article after *ser* with an unmodified job, nationality, religion or political affiliation (*es médica*); the article appears when the noun is modified (*un médico excelente* pattern). No article before *otro*, *cierto*, *medio*, *cien*, *mil* (*otro*, never *un otro*; see `quantifiers`). Often no article after *tener* or *buscar* with countable singulars in generic sense (*tengo coche*) [I].
-- **Pitfalls:** en and fr speakers say *es un profesor* for "is a teacher" (fr omits it too, so fr is positive transfer for the bare job; en is not). en, fr and pt-BR speakers produce *un otro* (pt-BR *um outro* is grammatical). zh-Hans and hi speakers omit articles or overuse *uno* as the numeral.
+- **Use:** Introduces a new referent. No article after *ser* with an unmodified job, nationality, religion or political affiliation (frame: *ser* + bare job noun); the article appears when the noun is modified (frame: *un* + job noun + adjective). No article before *otro*, *cierto*, *medio*, *cien*, *mil* (*otro*, never *un otro*; see `quantifiers`). Often no article after *tener* or *buscar* with countable singulars in generic sense (frame: *tener* + bare singular count noun) [I].
+- **Pitfalls:** en speakers add *un*/*una* after *ser* + job ("is a teacher"); fr speakers transfer the bare job noun correctly (positive transfer) [I]. en, fr and pt-BR speakers produce *un otro* (pt-BR *um outro* is grammatical). zh-Hans and hi speakers omit articles or overuse *uno* as the numeral.
 - **Teach and prove:** Items: choose-the-form (*un*/*una*/none) after *ser* with job and nationality; transform plain to modified noun. One productive use = correct article or zero article in a *ser* + profession slot, typed or said.
 - **Sources:** Map row, `docs/curriculum/es.md` [V-doc]; PCIC Gramática A1 [I]; NGLE, chapter on the article [I].
 
@@ -72,7 +72,7 @@ morphemes, function words and single forms; there are no invented example senten
 - **Sources:** Map row and contrast notes (en, zh-Hans, fr), `docs/curriculum/es.md` [V-doc]; NGLE ch. 33 (as cited in the map) [I].
 
 ### `ser-vs-estar`
-- **Form:** *ser*: *soy*, *eres*, *es*, *somos*, *son*. *estar*: *estoy*, *estás*, *está*, *estamos*, *están* The written accent separates *está* from the demonstrative *esta*.
+- **Form:** *ser*: *soy*, *eres*, *es*, *somos*, *son*. *estar*: *estoy*, *estás*, *está*, *estamos*, *están*. The written accent separates *está* from the demonstrative *esta*.
 - **Use:** A1 rule of thumb: *ser* for identity, name, origin, nationality, job, physical and character traits, time and date, material and possession; *estar* for location of people and things, and current states and conditions (tired, ill, happy now). Events' location takes *ser* (taught at B1, `ser-estar-meaning-shift`). *Estar* with *bien*/*mal*; *ser* with nouns.
 - **Pitfalls:** en, fr and hi speakers have one "be" and over-use one verb, often *estar* for identity or *ser* for location. zh-Hans speakers may drop the verb before adjectives. pt-BR speakers share the split but differ for permanent location (pt *ficar*/*ser*) and some adjectives [I]. All learners reach for "permanent/temporary" and fail on *estar muerto* and *ser joven*; teach function, not permanence.
 - **Teach and prove:** Function-based sorting: identity/origin/job versus location/state; items: choose-the-form (*ser*/*estar*), typed fill-blank of the conjugated form, Say-it describing a picture (where something is, what someone is like). One productive use = correct verb and correct form in a slot whose function is unambiguous, for each of the two verbs; the concept needs both verbs proven.
@@ -81,14 +81,14 @@ morphemes, function words and single forms; there are no invented example senten
 ### `hay-existential`
 - **Form:** *hay*, the invariable existential form of *haber*; same form for singular and plural. Followed by *un*/*una*, a number, a quantifier (*mucho*, *algunos*) or a bare noun; not by the definite article or a name. Contrast: *está*/*están* + definite noun for where a known thing is.
 - **Use:** Saying what exists or is available somewhere; *hay* + *que* + infinitive is impersonal obligation (A2, `tener-que-hay-que`). Past and other tenses (*había*, *hubo*) come later and stay singular in the norm.
-- **Pitfalls:** en speakers pluralise (*hayn* is not produced, but *están* is used for "there are") and use *hay* with a definite noun. pt-BR speakers use "have" (*tem*) for existence and transfer *tiene* [I]. fr speakers handle it well (*il y a* is close) but transfer *il y a* "ago" to *hay* instead of *hace* (`duration-hace-desde`). zh-Hans speakers find it close to the Mandarin existential verb (positive transfer).
+- **Pitfalls:** en speakers use *estar*/*están* for "there is/are" with an indefinite noun, and *hay* with a definite noun [I]. pt-BR speakers use "have" (*tem*) for existence and transfer *tiene* [I]. fr speakers handle it well (*il y a* is close) but transfer *il y a* "ago" to *hay* instead of *hace* (`duration-hace-desde`). zh-Hans speakers find it close to the Mandarin existential verb (positive transfer).
 - **Teach and prove:** Picture scenes: what is in the room (*hay*) versus where the known object is (*está*); items: choose *hay*/*está*/*están*, typed fill-blank, scene target. One productive use = *hay* used with an indefinite or quantified noun, or *estar* chosen with a definite noun, in a typed or spoken answer.
 - **Sources:** Map row and contrast notes (zh-Hans, pt-BR), `docs/curriculum/es.md` [V-doc]; PCIC Gramática A1 [I]; DPD *haber* (invariable existential) [I].
 
 ### `tener-expressions`
 - **Form:** *tener*: *tengo*, *tienes*, *tiene*, *tenemos*, *tienen*. Fixed combinations with a noun: *tener* … *años*, *hambre*, *sed*, *calor*, *frío*, *miedo*, *prisa*, *sueño*, *razón*, *suerte*, *ganas de*. Intensified with *mucho*/*mucha* agreeing with the noun (*mucha hambre*, *mucho frío*), not *muy*.
 - **Use:** Possession, age and bodily or emotional states. Person feeling hot or cold takes *tener*; weather takes *hacer*; a thing being hot or cold takes *estar* (`weather-vocab`).
-- **Pitfalls:** en speakers say *soy/estoy hambre* and *soy veinte años* ("I am"). pt-BR speakers use *estar com fome*/*estar com frio* and transfer *estar con hambre* [I]; age is *ter* in pt (positive). fr speakers transfer *avoir faim*, *avoir … ans* well (positive) but say *tener raison*-type cognates correctly; their error is *muy hambre* by analogy with *très faim*. hi and zh-Hans speakers use non-possessive constructions for hunger and age [I].
+- **Pitfalls:** en speakers say *soy/estoy hambre* and *soy veinte años* ("I am"). pt-BR speakers use *estar com fome*/*estar com frio* and transfer *estar con hambre* [I]; age is *ter* in pt (positive). fr: *avoir faim* maps to *tener hambre* and *avoir … ans* to *tener … años* (positive transfer); the fr error is *muy hambre*, by analogy with *très faim* [I]. hi and zh-Hans speakers use non-possessive constructions for hunger and age [I].
 - **Teach and prove:** Present as chunks with pictures; items: choose-the-form (*tener*/*ser*/*estar*), typed fill-blank, Say-it stating age or a bodily state. One productive use = a correctly conjugated *tener* + state noun (or age) in a new slot, typed or said.
 - **Sources:** Map row, `docs/curriculum/es.md` [V-doc]; PCIC Gramática A1 [I].
 
@@ -97,14 +97,14 @@ morphemes, function words and single forms; there are no invented example senten
 - **Use:** Many of the commonest verbs are stem-changing, so the pattern is needed from the first lessons. The change is not shown in the infinitive; dictionaries mark it in brackets (ie), (ue), (i) [I].
 - **Pitfalls:** zh-Hans speakers struggle with any inflection; pt-BR speakers have no ie/ue diphthongisation and produce *quero*, *podo* forms. en and fr speakers apply the change to *nosotros* (*queremos* is right; *quieremos* is the error) or forget it in the singular. hi speakers have no stem alternation [I].
 - **Teach and prove:** "Boot" layout of the table; group verbs by change; items: choose-the-form, typed fill-blank, transform *nosotros* to *yo*. One productive use = a correctly changed (or correctly unchanged *nosotros*) form of a stem-changing verb, typed or said.
-- **Sources:** Map row and contrast notes (pt-BR, zh-Hans), `docs/curriculum/es.md` [V-doc]; PCIC Gramática A1 [I]; NGLE, verbal morphology [I].
+- **Sources:** Map row and contrast notes (pt-BR, zh-Hans), `docs/curriculum/es.md` [V-doc]; PCIC Gramática A2 (9.1.1, frequent vowel irregularities) [V, PCIC Gramática A1–A2 inventory, cvc.cervantes.es, read 2026-12-09]; A1 placement *(judgement)* in the map [V-doc]; NGLE, verbal morphology [I].
 
 ### `irregular-yo-forms`
 - **Form:** -go verbs: *hacer*/*hago*, *poner*/*pongo*, *salir*/*salgo*, *traer*/*traigo*, *caer*/*caigo*, *tener*/*tengo*, *venir*/*vengo*, *decir*/*digo*, *oír*/*oigo*. -zco verbs: *conocer*/*conozco*, *conducir*/*conduzco*, *traducir*/*traduzco*, *parecer*/*parezco*. Others: *saber*/*sé*, *dar*/*doy*, *ver*/*veo*, *estar*/*estoy*. Fully irregular *ir*: *voy*, *vas*, *va*, *vamos*, *van*. Spelling-only yo forms: *escoger*/*escojo*, *seguir*/*sigo* [I].
 - **Use:** The yo form is the base for the present subjunctive (B1, `presente-subjuntivo-forms`), so it is worth fixing early.
 - **Pitfalls:** All learners regularise (*hazo*, *poneo*, *conoco*, *sabo*). fr speakers confuse *sé* (I know) with *se*; en speakers confuse *voy* with *vamos* as "let's go". pt-BR speakers transfer *faço*, *digo* (the latter positive) and *sei* [I].
 - **Teach and prove:** Group by pattern; items: typed fill-blank of the yo form, choose-the-form, Say-it answering a question about oneself. One productive use = a correct irregular yo form typed or said in a new slot.
-- **Sources:** Map row, `docs/curriculum/es.md` [V-doc]; PCIC Gramática A1 [I]; NGLE, verbal morphology [I].
+- **Sources:** Map row, `docs/curriculum/es.md` [V-doc]; PCIC Gramática A1 for *ir*, A2 for *saber*, *dar* and the frequent consonant irregularities (9.1.1) [V, PCIC Gramática A1–A2 inventory, cvc.cervantes.es, read 2026-12-09]; A1 placement *(judgement)* in the map [V-doc]; NGLE, verbal morphology [I].
 
 ### `querer-poder-infinitive`
 - **Form:** Conjugated *querer* (ie), *poder* (ue), *necesitar*, also *preferir* (ie) and *saber* (ability learnt), followed directly by an infinitive with no linking preposition.
@@ -122,10 +122,10 @@ morphemes, function words and single forms; there are no invented example senten
 
 ### `estar-gerund-progressive`
 - **Form:** *estar* + gerund. Gerund: -ar to *-ando*, -er/-ir to *-iendo*; *-yendo* after a vowel-final stem (*leyendo*, *oyendo*, *trayendo*, *cayendo*, *yendo*); -ir stem change e to i and o to u (*pidiendo*, *diciendo*, *sintiendo*, *durmiendo*, *muriendo*); also *pudiendo*, *viniendo*. Pronouns before *estar* or attached to the gerund with an added accent (*haciéndolo*).
-- **Use:** An action in progress at this moment or around now. The simple present often covers the same ground; the progressive stresses ongoing action. Not used for future plans, nor usually with *ir*, *venir*, *tener* or with states such as wearing (*llevo*) [I].
+- **Use:** An action in progress at this moment or around now. The simple present often covers the same ground; the progressive stresses ongoing action. Not used for future plans, nor usually with *tener* or with states such as wearing (*llevo*) [I]. With *ir* and *venir* it is frequent in Latin American speech and accepted: the PCIC records for Hispanoamérica a tendency to use estar + gerund with a punctual value, including *venir* [V, PCIC Gramática A1–A2 inventory, cvc.cervantes.es, read 2026-12-09]; it is accepted in answers but not taught for production at A1.
 - **Pitfalls:** en speakers use it for future arrangements and for states ("I am wearing", "I am having"). fr speakers under-use it (no progressive in French). pt-BR speakers' *estar* + gerúndio is positive transfer [I]. Spelling errors *leiendo*, *diciendo* vs *deciendo* for all.
 - **Teach and prove:** Picture of an action now; items: transform infinitive to gerund (typed), choose present vs progressive vs *ir a*, Say-it describing what people are doing. One productive use = correct *estar* form + correctly spelled gerund describing an ongoing action.
-- **Sources:** Map row and contrast notes (en), `docs/curriculum/es.md` [V-doc]; PCIC Gramática [I]; A1 placement is a judgement in the map [V-doc].
+- **Sources:** Map row and contrast notes (en), `docs/curriculum/es.md` [V-doc]; PCIC Gramática A2 (9.4.2, gerund and estar + gerund) [V, PCIC Gramática A1–A2 inventory, cvc.cervantes.es, read 2026-12-09]; A1 placement is a judgement in the map [V-doc].
 
 ### `gustar-type-verbs`
 - **Form:** Indirect object pronoun (*me*, *te*, *le*, *nos*, *les*; *os* for recognition) + *gusta* (singular noun or infinitive) or *gustan* (plural noun). Optional doubling *a mí*, *a ti*, *a él*, *a usted*, *a* + name. Same pattern: *encantar*, *interesar*, *molestar*, *importar*, later *doler*, *parecer*, *faltar*, *quedar*.
@@ -135,7 +135,7 @@ morphemes, function words and single forms; there are no invented example senten
 - **Sources:** Map row and contrast notes (en, hi, pt-BR), `docs/curriculum/es.md` [V-doc]; PCIC Gramática A1 [I]; NGLE ch. 35 (as cited in the map) [I].
 
 ### `negation-no`
-- **Form:** *no* immediately before the conjugated verb, and before any object pronouns attached to it (*no lo sé* order: no, pronoun, verb). Short answers: *no*, and *no* + repeated verb. With other negative words see `indefinite-and-negative-words` (A2).
+- **Form:** *no* immediately before the conjugated verb, and before any object pronouns attached to it (order: *no* + object pronoun + verb). Short answers: *no*, and *no* + repeated verb. With other negative words see `indefinite-and-negative-words` (A2).
 - **Use:** Sentence negation, with no auxiliary; negative questions with rising intonation.
 - **Pitfalls:** fr speakers look for a second element (*pas*) and later add *nada* wrongly or omit *no* before *nada* [I]. en speakers search for "do" (*no hago*) and put *no* between pronoun and verb. pt-BR transfers *não* well but may place a second *não* at the end, as in colloquial Brazilian Portuguese [I]. hi speakers' verb-final order puts *nahīn* before the verb (positive placement) [I].
 - **Teach and prove:** Items: transform affirmative to negative (typed), choose placement with a pronoun, Say-it short negative answers. One productive use = correctly placed *no* in a typed or spoken answer, including at least once before an object pronoun across the proving set.
@@ -163,7 +163,7 @@ morphemes, function words and single forms; there are no invented example senten
 - **Sources:** Map row, `docs/curriculum/es.md` [V-doc]; PCIC Gramática A1 [I].
 
 ### `demonstratives`
-- **Form:** *este*, *esta*, *estos*, *estas* (near the speaker); *ese*, *esa*, *esos*, *esas* (near the listener or a little away); *aquel*, *aquella*, *aquellos*, *aquellas* (far from both). Neuter *esto*, *eso*, *aquello* for unidentified things or ideas, with no plural and never before a noun. The OLE 2010 no longer requires an accent on pronoun uses (*este*, not *éste*) [I]. Related adverbs *aquí*/*acá*, *ahí*, *allí*/*allá*.
+- **Form:** *este*, *esta*, *estos*, *estas* (near the speaker); *ese*, *esa*, *esos*, *esas* (near the listener or a little away); *aquel*, *aquella*, *aquellos*, *aquellas* (far from both). Neuter *esto*, *eso*, *aquello* for unidentified things or ideas, with no plural and never before a noun. The OLE 2010 no longer requires an accent on pronoun uses (*este*, not *éste*) [I]; the accented form remains acceptable (RAE allows it in cases of ambiguity [I]), so the grader accepts both spellings. Related adverbs *aquí*/*acá*, *ahí*, *allí*/*allá*.
 - **Use:** Three-way distance, also in time (*aquel* for a remote past). In everyday speech *ese* covers much of the middle and far range [I].
 - **Pitfalls:** en, zh-Hans and hi speakers have a two-way system and skip *aquel* [I]. fr speakers rely on *ce* + *-ci*/*-là* and over-use *ese*. pt-BR speakers have the three-way system (positive) but colloquially merge *este*/*esse* and transfer the merger [I]. Everyone puts *esto* before a noun.
 - **Teach and prove:** Distance pictures; items: choose-the-form by distance and gender, typed fill-blank, choose neuter vs masculine. One productive use = a correctly agreeing demonstrative chosen for the distance shown, typed or said.
@@ -186,16 +186,16 @@ morphemes, function words and single forms; there are no invented example senten
 ### `everyday-vocab`
 - **Form:** Core nouns and words of daily life (*persona*, *hombre*, *mujer*, *niño*, *cosa*, *día*, *vez*, *tiempo*, *trabajo*, *casa*), from roughly the first 500 to 1,000 lemmas of a general frequency list [I]. Band and list per `docs/curriculum/frequency/es.md` when it exists.
 - **Use:** All A1 situations: identifying people, things and times. *Tiempo* covers time and weather; *vez* counts occasions.
-- **Pitfalls:** *la gente* is singular (*la gente es*), against en and fr plural "people" agreement [I]. en speakers confuse *tiempo*/*vez*/*hora*. Gender of high-frequency nouns (*el día*, *la mano*) for all; fr and pt-BR cognate gender clashes.
+- **Pitfalls:** *la gente* is singular (it takes a singular verb), against en and fr plural "people" agreement [I]. en speakers confuse *tiempo*/*vez*/*hora*. Gender of high-frequency nouns (*el día*, *la mano*) for all; fr and pt-BR cognate gender clashes.
 - **Teach and prove:** Picture-word items, choose-the-word, typed recall with article, translate. One productive use = the word typed or said with the correct article in a new context.
 - **Sources:** Map row, `docs/curriculum/es.md` [V-doc]; Davies & Davies, *A Frequency Dictionary of Spanish* (2018), existence verified in the map's Sources [V-doc]; band estimate [I].
 
 ### `numbers-time`
-- **Form:** 0–1,000: *uno* becomes *un* before masculine nouns and *una* before feminine (*veintiún*, *veintiuna*); 16–29 are one word (*dieciséis*, *veintidós*, *veintitrés*, *veintiséis* with accents); from 31, three words (*treinta y uno*); *cien* for exactly 100, *ciento* in 101–199; hundreds agree (*doscientos*/*doscientas*) with irregular *quinientos*, *setecientos*, *novecientos*; *mil* invariable. Time with *ser*: *es la una*, *son las* + number; *y cuarto*, *y media*, *menos* + minutes; *de la mañana*, *de la tarde*, *de la noche*. 24-hour clock in timetables.
+- **Form:** 0–1,000: *uno* becomes *un* before masculine nouns and *una* before feminine (*veintiún*, *veintiuna*); 16–29 are one word (*dieciséis*, *veintidós*, *veintitrés*, *veintiséis* with accents); from 31, three words (*treinta y uno*); *cien* for exactly 100, *ciento* in 101–199; hundreds agree (*doscientos*/*doscientas*) with irregular *quinientos*, *setecientos*, *novecientos*; *mil* invariable (*dos mil*), *millón*/*millones* + *de* before a noun; years read as cardinals (*mil novecientos*, *dos mil* + units). Ordinals to the tenth (*primero* … *décimo*), agreeing in gender and number, with *primer* and *tercer* before a masculine singular noun; abbreviated *1.º*, *1.ª* [I]; used for floors, positions and order. Time with *ser*: *es la una*, *son las* + number; *y cuarto*, *y media*, *menos* + minutes; *de la mañana*, *de la tarde*, *de la noche*. 24-hour clock in timetables.
 - **Use:** Prices, phone numbers, ages, dates (*el* + cardinal + *de* + month; *el primero* for the first is common in Latin America, *el uno* in Spain [I]), clock time. Some regions say *cuarto para las* + hour [I]. Decimal comma in Spain and much of South America, point in Mexico and Central America [I].
 - **Pitfalls:** en speakers say *cien y uno*, *uno* before a noun, and use *está* for time. fr speakers insert *y* in every compound (as in *vingt et un*) or after hundreds (*ciento y uno*) [I]. zh-Hans speakers think in units of 10,000 for large numbers [I]. pt-BR speakers transfer *cem*/*cento* (close) and *e* between all compound parts.
-- **Teach and prove:** Listening (choose the number heard), typed numerals to words, choose *un*/*uno*/*una*, Say-it the time. One productive use = a correctly formed number or clock time typed or said in context, including agreement where it applies.
-- **Sources:** Map row, `docs/curriculum/es.md` [V-doc]; PCIC Nociones generales A1 [I]; OLE (numerals written as one word) [I].
+- **Teach and prove:** Listening (choose the number heard), typed numerals to words, choose *un*/*uno*/*una*, Say-it the time. One productive use = a correctly formed number, year, ordinal or clock time typed or said in context, including agreement where it applies; the proving set includes at least one year or one ordinal (a typed floor or position in a scene).
+- **Sources:** Map row, `docs/curriculum/es.md` [V-doc]; PCIC Gramática A1 (cardinals up to the thousands, ordinals to 10.º) [V, PCIC Gramática A1–A2 inventory, cvc.cervantes.es, read 2026-12-09]; PCIC Nociones generales A1 [I]; OLE (numerals written as one word) [I].
 
 ### `family-vocab`
 - **Form:** *padre*, *madre*, *hijo*/*hija*, *hermano*/*hermana*, *abuelo*/*abuela*, *tío*/*tía*, *primo*/*prima*, *esposo*/*esposa*, *marido*/*mujer*, *novio*/*novia*, *suegro*, *cuñado*, *sobrino*, *nieto*; *mamá*, *papá*. First 1,000–2,000 lemmas [I].
@@ -331,7 +331,7 @@ morphemes, function words and single forms; there are no invented example senten
 - **Sources:** Map pronunciation notes, `docs/curriculum/es.md` [V-doc]; DPD *yeísmo* [I].
 
 ### `stress-and-written-accent`
-- **Form:** Default: words ending in a vowel, *n* or *s* stress the penultimate syllable (*casa*, *hablan*, *lunes*); other words stress the last (*hablar*, *ciudad*, *reloj*). The acute accent marks exceptions (*café*, *canción*, *árbol*, *lápiz*) and every antepenultimate stress (*música*, *teléfono*, *sábado*). Diacritic accents on monosyllables: *tú*/*tu*, *él*/*el*, *mí*/*mi*, *sí*/*si*, *sé*/*se*, *té*/*te*, *dé*/*de*, *más*/*mas*; on question words. Accents are kept on capitals. OLE 2010 no longer recommends accenting *solo* or demonstrative pronouns [I].
+- **Form:** Default: words ending in a vowel, *n* or *s* stress the penultimate syllable (*casa*, *hablan*, *lunes*); other words stress the last (*hablar*, *ciudad*, *reloj*). The acute accent marks exceptions (*café*, *canción*, *árbol*, *lápiz*) and every antepenultimate stress (*música*, *teléfono*, *sábado*). Diacritic accents on monosyllables: *tú*/*tu*, *él*/*el*, *mí*/*mi*, *sí*/*si*, *sé*/*se*, *té*/*te*, *dé*/*de*, *más*/*mas*; on question words. Accents are kept on capitals. OLE 2010 no longer recommends accenting *solo* or demonstrative pronouns [I]; the accented forms remain acceptable (a later RAE statement, 2023, allows the accent where the writer sees ambiguity [I]), so the grader accepts both spellings.
 - **Use:** Stress is lexical and changes meaning: *papa*/*papá*, *hablo*/*habló*, *término*/*termino*/*terminó*.
 - **Pitfalls:** fr speakers stress the last syllable of every word and use French accent marks (grave, circumflex). zh-Hans speakers may give each syllable a tone-like pitch. en speakers misplace stress on cognates (*teléfono*, *América* stress). pt-BR speakers transfer pt circumflex and stress patterns of cognates [I]. Everyone omits written accents in typing.
 - **Teach and prove:** Listen-and-mark-stress items, typed words with accents scored, choose the accented form. Written accent use is scoreable from typed answers; spoken stress only weakly where it yields another verb form. Outside level-up (D8, filed as pronunciation; Judgement call 7).
@@ -438,7 +438,7 @@ morphemes, function words and single forms; there are no invented example senten
 - **Sources:** Map variety policy and Judgement call 3, `docs/curriculum/es.md` [V-doc]; DPD [I]; NGLE ch. 23 (as cited in the map) [I].
 
 ### `imperfecto`
-- **Form:** -ar: *-aba*, *-abas*, *-aba*, *-ábamos*, *-aban*; -er and -ir: *-ía*, *-ías*, *-ía*, *-íamos*, *-ían*; vosotros *-abais*, *-íais* (recognition). Only three irregulars: *ser* (*era*), *ir* (*iba*), *ver* (*veía*). Yo and third-person singular coincide, so a pronoun is used more often to disambiguate.
+- **Form:** -ar: *-aba*, *-abas*, *-aba*, *-ábamos*, *-aban*; -er and -ir: *-ía*, *-ías*, *-ía*, *-íamos*, *-ían*; vosotros *-abais*, *-íais* (recognition). Only three irregulars: *ser* (*era*), *ir* (*iba*), *ver* (*veía*). Yo and third-person singular coincide, so a pronoun is used more often to disambiguate. Chunk taught alongside: *solía* + infinitive for past habit (`verbal-periphrases`) [I].
 - **Use:** Descriptions and background in the past, habitual past ("used to", "would"), ongoing states, time and age in the past (*eran las*, *tenía* + years), and polite softening (*quería* in requests, `polite-requests`).
 - **Pitfalls:** en speakers translate "would" for past habits as the conditional and "was -ing" only as *estaba* + gerund. zh-Hans speakers have no tense marking and under-mark the past [I]. fr and pt-BR speakers transfer the imparfait/pretérito imperfeito well (positive) [I]. Accent on *-ábamos* and on *-ía* forms is often missed in typing.
 - **Teach and prove:** Childhood and description scenes; items: typed fill-blank, transform present habit to past habit, Say-it about one's childhood. One productive use = a correctly formed imperfect for a habit or description, typed or said.
@@ -473,7 +473,7 @@ morphemes, function words and single forms; there are no invented example senten
 - **Sources:** Map row, `docs/curriculum/es.md` [V-doc]; PCIC Gramática A2 [I]; NGLE, pronoun doubling [I].
 
 ### `reflexive-verbs`
-- **Form:** *me*, *te*, *se*, *nos*, *se* (*os* recognition) with the verb; placed like object pronouns; the infinitive pronoun matches the subject (*voy a ducharme*). Frequent verbs: *levantarse*, *ducharse*, *acostarse* (ue), *despertarse* (ie), *vestirse* (i), *llamarse*, *sentarse* (ie). Meaning shifts with *se*: *ir*/*irse*, *dormir*/*dormirse*, *llamar*/*llamarse*, *quedar*/*quedarse*, *poner*/*ponerse*.
+- **Form:** *me*, *te*, *se*, *nos*, *se* (*os* recognition) with the verb; placed like object pronouns; the pronoun attached to an infinitive matches the subject (frame: *ir a* + infinitive + reflexive pronoun of the subject's person). Frequent verbs: *levantarse*, *ducharse*, *acostarse* (ue), *despertarse* (ie), *vestirse* (i), *llamarse*, *sentarse* (ie). Meaning shifts with *se*: *ir*/*irse*, *dormir*/*dormirse*, *llamar*/*llamarse*, *quedar*/*quedarse*, *poner*/*ponerse*.
 - **Use:** Daily routine and actions done to oneself; body parts take the article (`body-vocab`).
 - **Pitfalls:** en and zh-Hans speakers omit the pronoun. pt-BR speakers increasingly drop reflexives in speech and transfer the omission [I]. fr speakers transfer reflexives well (positive) but keep *se* with the infinitive for every person [I]. Possessive with body parts (en, zh-Hans, hi).
 - **Teach and prove:** Daily-routine scenes; items: typed fill-blank of pronoun and verb, choose with/without *se*, Say-it describing one's morning. One productive use = a reflexive verb with the correct matching pronoun and placement.
@@ -496,7 +496,7 @@ morphemes, function words and single forms; there are no invented example senten
 ### `comparatives-superlatives`
 - **Form:** *más* / *menos* + adjective, adverb or noun + *que*; *más de* / *menos de* before a number; *tan* + adjective or adverb + *como*; *tanto*/*tanta*/*tantos*/*tantas* + noun + *como*; verb + *tanto como*. Irregular *mejor*, *peor*, *mayor* (older), *menor* (younger). Relative superlative: article + (noun) + *más*/*menos* + adjective + *de*. Absolute *-ísimo* (*altísimo*; spelling *rico*/*riquísimo*, *largo*/*larguísimo*).
 - **Use:** Comparing people, prices and places.
-- **Pitfalls:** en speakers say *más que* before numbers, *en* for "in" after superlatives, and *tan* before nouns. fr speakers transfer *plus … que* well but use *plus de* frames for *más de*; pt-BR speakers transfer *do que*, *mais* (positive) [I]. *más bueno*/*más malo* for quality are colloquial; *mejor*/*peor* are taught [I]. zh-Hans and hi speakers use a different comparative structure (standard-marker before the adjective) [I].
+- **Pitfalls:** en speakers say *más que* before numbers, *en* for "in" after superlatives, and *tan* before nouns. fr: *plus … que* = *más … que* and *plus de* + number = *más de* (positive transfer); the *más que* + number error is en [I]; pt-BR speakers transfer *do que*, *mais* (positive) [I]. *más bueno*/*más malo* for quality are colloquial; *mejor*/*peor* are taught [I]. zh-Hans and hi speakers use a different comparative structure (standard-marker before the adjective) [I].
 - **Teach and prove:** Items: choose *que*/*de*/*como*, typed fill-blank with agreement of *tanto*, Say-it comparing pictures. One productive use = a well-formed comparison of inequality or equality, or a superlative with *de*, typed or said.
 - **Sources:** Map row, `docs/curriculum/es.md` [V-doc]; PCIC Gramática A2 [I].
 
@@ -522,10 +522,10 @@ morphemes, function words and single forms; there are no invented example senten
 - **Sources:** Map row, `docs/curriculum/es.md` [V-doc]; PCIC Gramática A2 [I].
 
 ### `indefinite-and-negative-words`
-- **Form:** Pairs *algo*/*nada*, *alguien*/*nadie*, *alguno* (*algún*)/*ninguno* (*ningún*), *siempre*/*nunca* (*jamás*), *también*/*tampoco*, *o*/*ni*. After the verb a negative word needs *no* before the verb (double negation); before the verb it stands alone. *Ninguno* is rarely plural.
+- **Form:** Pairs *algo*/*nada*, *alguien*/*nadie*, *alguno* (*algún*)/*ninguno* (*ningún*), *siempre*/*nunca* (*jamás*), *también*/*tampoco*, *o*/*ni*. After the verb a negative word needs *no* before the verb (double negation); before the verb it stands alone. *Ninguno* is rarely plural. Aspectual negation: *ya no* (no longer), *todavía no* / *aún no* (not yet), *todavía* / *aún* (still) [I].
 - **Use:** Negating existence or frequency; *alguien*/*nadie* as objects take personal *a*.
 - **Pitfalls:** en speakers use *algo*/*alguien* after *no* ("not anything") and feel double negation is wrong. fr speakers transfer *ne … rien* well but add *no* in the preverbal position too [I]. pt-BR double negation transfers well (positive). zh-Hans speakers use question words as indefinites and need the paired system [I].
-- **Teach and prove:** Items: transform affirmative to negative, choose *algo*/*nada*, typed fill-blank. One productive use = a correct negative word with or without *no* depending on position.
+- **Teach and prove:** Items: transform affirmative to negative, choose *algo*/*nada*, typed fill-blank. One productive use = a correct negative word with or without *no* depending on position, or *ya no* / *todavía no* used for a changed or pending state.
 - **Sources:** Map row and contrast notes (fr), `docs/curriculum/es.md` [V-doc]; PCIC Gramática A2 [I].
 
 ### `por-para-basic`
@@ -543,7 +543,7 @@ morphemes, function words and single forms; there are no invented example senten
 - **Sources:** Map row and contrast notes (zh-Hans), `docs/curriculum/es.md` [V-doc]; PCIC Gramática A2 [I].
 
 ### `adverbs-mente`
-- **Form:** Feminine singular adjective + *-mente* (*rápida*/*rápidamente*, *lenta*/*lentamente*); one-form adjectives add it directly (*fácilmente*, *felizmente*). The adjective keeps its written accent. In coordination only the last takes *-mente* (*clara y lentamente* pattern). Irregular *bien*, *mal*.
+- **Form:** Feminine singular adjective + *-mente* (*rápida*/*rápidamente*, *lenta*/*lentamente*); one-form adjectives add it directly (*fácilmente*, *felizmente*). The adjective keeps its written accent. In coordination only the last takes *-mente* (frame: two coordinated adverbs, the first as the bare feminine adjective, the last with *-mente*). Irregular *bien*, *mal*.
 - **Use:** Manner and attitude; in speech, adjectives used adverbially (*rápido*) are frequent [I].
 - **Pitfalls:** All learners build on the masculine (*rápidomente*) or drop the accent. en speakers form *-mente* from every -ly word, including ones Spanish expresses otherwise [I]. fr speakers transfer *-ment* (positive) [I].
 - **Teach and prove:** Items: transform adjective to adverb (typed, accent scored). One productive use = a correctly formed *-mente* adverb in context.
@@ -561,7 +561,7 @@ morphemes, function words and single forms; there are no invented example senten
 - **Use:** Predictions, promises, formal announcements and weather forecasts; in everyday Latin American speech *ir a* is more frequent for plans [I]. Probability use is B1.
 - **Pitfalls:** All learners regularise stems (*tenerá*, *poderé*) or miss accents. en speakers translate "will" as *querer*. fr speakers transfer the futur simple (positive), including after *quand*, which Spanish forbids (B1, `subjunctive-time-clauses`). pt-BR spoken future is periphrastic; transfer to *ir a* is positive [I].
 - **Teach and prove:** Items: typed fill-blank, transform *ir a* to future, choose the stem. One productive use = a correct future form with an irregular stem where needed.
-- **Sources:** Map row and contrast notes (fr), `docs/curriculum/es.md` [V-doc]; PCIC Gramática A2 [I] (placement is Judgement call 1).
+- **Sources:** Map row and contrast notes (fr), `docs/curriculum/es.md` [V-doc]; PCIC Gramática B1 (9.1.4) [V, PCIC Gramática B1–B2 inventory, cvc.cervantes.es, read 2026-12-09]; A2 placement *(judgement)* in the map (Judgement calls 1 and 12) [V-doc].
 
 ### `prepositional-pronouns`
 - **Form:** After prepositions: *mí* (accented), *ti* (no accent), *él*, *ella*, *usted*, *nosotros*, *ustedes*, *ellos*, *ellas*; reflexive *sí*. With *con*: *conmigo*, *contigo*, *consigo*. After *entre* and *según*: *yo*, *tú*. Emphatic or contrastive doubling with gustar-type verbs: *a mí*, *a ti*.
@@ -669,9 +669,9 @@ morphemes, function words and single forms; there are no invented example senten
 - **Sources:** Map pronunciation notes, `docs/curriculum/es.md` [V-doc]; PCIC Pronunciación A2 [I]; Hualde (2005) [I].
 
 ### `linking-and-synalepha`
-- **Form:** A final consonant joins the next word's initial vowel in one syllable (resyllabification); vowels across word boundaries merge or form a diphthong (synalepha); identical vowels fuse.
+- **Form:** A final consonant joins the next word's initial vowel in one syllable (resyllabification); vowels across word boundaries merge or form a diphthong (synalepha); identical vowels fuse. Onset clusters (*pr*, *tr*, *bl*, *cl*, *gr*) and the permitted final consonants (*-n*, *-s*, *-l*, *-r*, *-d*, *-z*) are practised here, since linking moves a final consonant into the next onset [I].
 - **Use:** Explains why phrases sound like one long word; essential for listening at natural speed.
-- **Pitfalls:** zh-Hans speakers insert breaks or glottal stops, since Mandarin syllables end only in a vowel or nasal [I]. en and hi speakers insert glottal stops before vowel-initial words [I]. fr speakers link well (liaison and enchaînement, positive) [I].
+- **Pitfalls:** zh-Hans speakers insert breaks or glottal stops, since Mandarin syllables end only in a vowel or nasal [I]. en and hi speakers insert glottal stops before vowel-initial words [I]. zh-Hans and hi speakers break onset clusters with an inserted vowel [I]. fr speakers link well (liaison and enchaînement, positive) [I].
 - **Teach and prove:** Listening for word boundaries, dictation of short phrases, shadowing. Outside level-up (D8).
 - **Sources:** Map pronunciation and contrast notes, `docs/curriculum/es.md` [V-doc]; PCIC Pronunciación A2 [I].
 
@@ -755,7 +755,7 @@ morphemes, function words and single forms; there are no invented example senten
 - **Sources:** Map row and contrast notes (fr), `docs/curriculum/es.md` [V-doc]; PCIC Gramática B1 [I]; NGLE, mood [I].
 
 ### `subjunctive-emotion`
-- **Form:** Emotion trigger + *que* + subjunctive: *alegrarse de que*, *me gusta*/*encanta*/*molesta*/*sorprende*/*preocupa que*, *tener miedo de que*, *temer que*, *sentir que* (= regret; with the indicative *sentir que* means sense or feel [I]); infinitive with the same subject (*me alegra verte* pattern).
+- **Form:** Emotion trigger + *que* + subjunctive: *alegrarse de que*, *me gusta*/*encanta*/*molesta*/*sorprende*/*preocupa que*, *tener miedo de que*, *temer que*, *sentir que* (= regret; with the indicative *sentir que* means sense or feel [I]); infinitive with the same subject (frame: emotion verb + infinitive, same subject).
 - **Use:** Reacting to someone else's actions or a situation.
 - **Pitfalls:** en and zh-Hans speakers use the indicative. fr speakers transfer *content que* + subjunctive (positive). pt-BR speakers transfer well (positive) [I]. Gustar-type triggers: learners make the person the subject of the main verb (all, from A1).
 - **Teach and prove:** Items: choose mood, typed fill-blank, Say-it reacting to news. One productive use = an emotion trigger followed by a correct subjunctive with a different subject.
@@ -867,15 +867,15 @@ morphemes, function words and single forms; there are no invented example senten
 - **Sources:** Map row, `docs/curriculum/es.md` [V-doc]; PCIC Gramática B1 [I].
 
 ### `accidental-se`
-- **Form:** *se* + indirect object pronoun (*me*, *te*, *le*, *nos*, *les*) + verb agreeing with the thing: *olvidar*, *caer*, *romper*, *perder*, *acabar*, *quedar*, *ocurrir* (*se me olvidó*, *se me cayeron*).
+- **Form:** *se* + indirect object pronoun (*me*, *te*, *le*, *nos*, *les*) + verb agreeing with the thing: *olvidar*, *caer*, *romper*, *perder*, *acabar*, *quedar*, *ocurrir* (frame: *se* + IO pronoun + third-person verb agreeing in number with the thing).
 - **Use:** Unplanned events; presents the thing as the subject and the person as affected, softening blame.
 - **Pitfalls:** en and zh-Hans speakers make the person the subject and the verb transitive. All mis-agree the verb (with the person rather than the thing). hi speakers have dative and ablative "it happened to me" constructions, a partial positive transfer [I]. fr and pt-BR speakers know partial parallels (pt *me esqueci*) and drop *se* [I].
 - **Teach and prove:** Items: transform an active admission to accidental *se*, choose agreement, Say-it explaining a mishap. One productive use = a correct *se* + IO + agreeing verb.
 - **Sources:** Map row, `docs/curriculum/es.md` [V-doc]; PCIC Gramática B1 [I].
 
 ### `verbal-periphrases`
-- **Form:** *empezar*/*comenzar a* + infinitive; *volver a* + infinitive (again); *dejar de* + infinitive (stop); *seguir* (*i*) / *continuar* + gerund (keep on); *llevar* + period + gerund (have been doing for).
-- **Use:** Aspect: start, repetition, cessation, continuation, duration up to now.
+- **Form:** *empezar*/*comenzar a* + infinitive; *volver a* + infinitive (again); *dejar de* + infinitive (stop); *seguir* (*i*) / *continuar* + gerund (keep on); *llevar* + period + gerund (have been doing for); *soler* + infinitive (habitually; present *suele* and imperfect *solía* only) [I].
+- **Use:** Aspect: start, repetition, cessation, continuation, duration up to now, habit (*soler*, an alternative to the imperfect for "used to") [I].
 - **Pitfalls:** en speakers say *seguir a* + infinitive, *parar* + gerund for "stop", and "again" as *otra vez* only (fine, but *volver a* is expected). fr speakers transfer *continuer à* as *seguir a* [I]. pt-BR speakers transfer *voltar a*, *deixar de*, *continuar* + gerund well (positive) [I].
 - **Teach and prove:** Items: choose the periphrasis for a time line, typed fill-blank with the right preposition or gerund, Say-it. One productive use = a correct periphrasis with its linking element.
 - **Sources:** Map row, `docs/curriculum/es.md` [V-doc]; PCIC Gramática B1 [I].
@@ -888,7 +888,7 @@ morphemes, function words and single forms; there are no invented example senten
 - **Sources:** Map row, `docs/curriculum/es.md` [V-doc]; PCIC Gramática B1 [I].
 
 ### `stressed-possessives`
-- **Form:** *mío*, *tuyo*, *suyo*, *nuestro*, *vuestro* (recognition), each with four forms agreeing with the possessed noun. After the noun (*un amigo mío* pattern), after *ser* (*es mío*), with an article as pronouns (*el mío*, *la tuya*); *lo mío* for "my things/my affair".
+- **Form:** *mío*, *tuyo*, *suyo*, *nuestro*, *vuestro* (recognition), each with four forms agreeing with the possessed noun. After the noun (frame: *un* + noun + stressed possessive), after *ser* (frame: *ser* + stressed possessive), with an article as pronouns (*el mío*, *la tuya*); *lo mío* for "my things/my affair".
 - **Use:** Emphasis, contrast, and "of mine".
 - **Pitfalls:** en speakers produce *de mí* for "of mine". pt-BR speakers use the same form before and after the noun and transfer *el mi*/*es mi* [I]. Colloquial *delante mío* type is censured by the DPD and recognised only [I].
 - **Teach and prove:** Items: choose-the-form, transform possessive adjective to pronoun, typed fill-blank. One productive use = a correctly agreeing stressed possessive in context.
@@ -896,23 +896,23 @@ morphemes, function words and single forms; there are no invented example senten
 
 ### `leismo-recognition`
 - **Form:** *le* (and *les*) used as the direct object for a male person, where the taught variety has *lo*; *le* for *usted* of either sex in courtesy use [I]. Laísmo and loísmo (la/lo as indirect objects) are censured by the norm [I].
-- **Use:** Frequent in central and northern Spain and present in some Latin American areas [I]. The DPD accepts masculine singular personal leísmo [I]. Learners recognise it; they produce *lo*.
+- **Use:** Frequent in central and northern Spain and present in some Latin American areas [I; the PCIC B1–B2 inventory also notes it, V as below]. The DPD accepts masculine singular personal leísmo [I]. Learners recognise it; they produce *lo*.
 - **Pitfalls:** Reading *le* as an indirect object and misunderstanding who did what (all). Producing leísmo with things (all).
 - **Teach and prove:** Listening and reading items with Peninsular sources; identify who is the object. Recognition only.
-- **Sources:** Map variety policy, `docs/curriculum/es.md` [V-doc]; DPD *leísmo* [I].
+- **Sources:** Map variety policy, `docs/curriculum/es.md` [V-doc]; DPD *leísmo* [I]; PCIC Gramática B2 ("Leísmo de persona"), which also notes leísmo in parts of Hispanoamérica [V, PCIC Gramática B1–B2 inventory, cvc.cervantes.es, read 2026-12-09]; B1 placement *(judgement)* in the map [V-doc].
 
 ### `si-clauses-real`
 - **Form:** *si* + present indicative in the condition; main clause in the present, future, *ir a* or an imperative. Never the future or the present subjunctive after conditional *si*. *si* (if) has no accent; *sí* (yes) does. *si* = whether (indirect questions) may take the future [I].
 - **Use:** Real or likely conditions.
 - **Pitfalls:** pt-BR speakers transfer the future subjunctive (*se eu for*) and produce subjunctive forms after *si* [I]. fr and en speakers use the present (positive) but en speakers sometimes use *will* in the *if* clause [I]. *si* vs *sí* in writing (all).
 - **Teach and prove:** Items: choose the mood and tense after *si*, typed fill-blank, Say-it about conditions. One productive use = a correct present indicative after *si* with an appropriate main clause.
-- **Sources:** Map row, `docs/curriculum/es.md` [V-doc]; PCIC Gramática B1 [I] (added 2026-12-09, level [I]).
+- **Sources:** Map row, `docs/curriculum/es.md` [V-doc]; PCIC Gramática A2 (15.3.6: si + present indicative in both clauses) [V, PCIC Gramática A1–A2 inventory, cvc.cervantes.es, read 2026-12-09]; re-levelled B1 to A2 in the review resolution of 2026-12-09; the future and command main clauses are *(judgement)* [V-doc].
 
 ### `word-order-and-subject-position`
 - **Form:** SVO is the default for topical subjects; verb before subject in question-word questions, with gustar-type verbs (liked thing after the verb), with verbs of appearing, happening and existing (*llegar*, *pasar*, *faltar*, *quedar*, *salir*), and when the subject is new information (placed last). Yes/no questions may invert or not.
 - **Use:** Information structure: known before new, focus at the end.
 - **Pitfalls:** en, fr and zh-Hans speakers keep rigid SVO and front new subjects. hi speakers transfer verb-final order [I]. pt-BR speakers are close but prefer SV in questions in colloquial speech [I].
-- **Teach and prove:** Items: choose the natural order for a context (question vs answer), reorder words, Say-it answering who/what questions. One productive use = a verb-subject order produced where context requires it (question word or unaccusative verb).
+- **Teach and prove:** Items: choose the natural order for a context (question vs answer), reorder words, Say-it answering who/what questions. One productive use = an obligatory verb-subject order produced: inversion after a question word with an overt subject, or the postverbal subject of a gustar-type verb. With unaccusative verbs and new-information subjects VS is preferred, not required, so those are "choose the more natural order" recognition items, never scored wrong for SV [I].
 - **Sources:** Map row, `docs/curriculum/es.md` [V-doc]; NGLE (word order) [I]; B1 placement is a judgement in the map [V-doc].
 
 ### `adjective-position-meaning`
@@ -951,8 +951,8 @@ morphemes, function words and single forms; there are no invented example senten
 - **Sources:** Map row, `docs/curriculum/es.md` [V-doc]; PCIC Nociones específicas B1 [I]; country document names [I].
 
 ### `false-friends`
-- **Form:** Keyed by native language. en: *embarazada* (pregnant), *éxito* (success), *actual* (current), *realizar* (carry out), *asistir* (attend), *carpeta* (folder), *librería* (bookshop), *constipado* (a cold, in Spain), *sensible* (sensitive), *molestar* (bother). pt-BR: *exquisito* (delicious; pt odd), *oficina* (office; pt workshop), *polvo* (dust; pt octopus), *rato* (a while; pt mouse), *borracha* (drunk woman; pt eraser), *apellido* (surname; pt nickname), *largo* (long; pt wide), *cena* (dinner; pt scene). fr: *largo* (long; fr wide), *salir* (go out; fr to dirty), *embarazada* (fr embarrassed), *constipado* (cold; fr constipated) [I for all]. hi and zh-Hans: mostly via English as a second language [I].
-- **Use:** Recognition and correct production of frequent traps.
+- **Form:** Keyed by native language. en: *embarazada* (pregnant), *éxito* (success), *actual* (current), *realizar* (carry out), *asistir* (attend), *carpeta* (folder), *librería* (bookshop), *constipado* (a cold, in Spain), *sensible* (sensitive), *molestar* (bother). pt-BR: *exquisito* (delicious; pt odd), *oficina* (office; pt workshop), *polvo* (dust; pt octopus), *rato* (a while; pt-BR rat), *borracha* (drunk woman; pt eraser), *apellido* (surname; pt nickname), *largo* (long; pt wide), *cena* (dinner; pt scene). fr: *largo* (long; fr wide), *salir* (go out; fr to dirty), *embarazada* (fr embarrassed), *constipado* (cold; fr constipated) [I for all]. hi and zh-Hans: mostly via English as a second language [I].
+- **Use:** Recognition and correct production of frequent traps. The pairs are surfaced first as Pitfalls items inside the A1–A2 thematic concept that owns each word, keyed by native language (for example *largo*, *embarazada*, *exquisito*, *oficina*, *apellido*, *cena*, *salir*); this B1 concept consolidates them [I].
 - **Pitfalls:** pt-BR speakers have the largest set (near-identical spellings) and risk fossilised mixing; regular review needed.
 - **Teach and prove:** Items: choose the meaning, translate, typed fill-blank; keyed by the learner's native language. One productive use = the Spanish word used with its Spanish meaning in a context where the false friend would mislead.
 - **Sources:** Map row and contrast notes (en, pt-BR, fr), `docs/curriculum/es.md` [V-doc]; meanings [I].
@@ -996,7 +996,7 @@ morphemes, function words and single forms; there are no invented example senten
 - **Form:** General: *eh*, *bueno*, *pues*, *o sea*, *a ver*, *es que*, *¿no?*, *¿sabes?*; regional: *este* (Mexico, Río de la Plata), *vale* (Spain), *tipo* (Argentina, Chile), *¿viste?* (Argentina), *¿cachai?* (Chile), *pues* sentence-final (Colombia, Mexico) [I for regional labels].
 - **Use:** Holding the turn, hesitating, softening.
 - **Pitfalls:** en speakers transfer *um*, *like*; zh-Hans speakers *那个* [I]. Over-using one regional filler out of region (all).
-- **Teach and prove:** Listening (identify function), Say-it with a filler while planning. One productive use = an appropriate general filler used to hold the turn in a speaking scene.
+- **Teach and prove:** Listening (identify function), Say-it with a filler while planning. One productive use = an appropriate word filler (*bueno*, *pues*, *este*, *o sea*) used to hold the turn in a speaking scene, or chosen in a typed choose-the-filler item. Hesitation sounds (*eh*, *em*) are not scoreable, because recognisers often drop them from the transcript [I, not measured for the speaking engine's recogniser].
 - **Sources:** Map row, `docs/curriculum/es.md` [V-doc]; PCIC Tácticas B1 [I].
 
 ### `idioms`
@@ -1094,10 +1094,10 @@ morphemes, function words and single forms; there are no invented example senten
 
 ### `imperfecto-subjuntivo`
 - **Form:** Stem = third-person plural preterite minus *-ron*, plus the -ra endings (*-ra, -ras, -ra, -ramos, -rais, -ran*) or the -se endings (*-se, -ses, -se, -semos, -seis, -sen*); the *nosotros* form takes a written accent on the vowel before the ending (*habláramos*, *tuviésemos*). Irregular preterite stems carry over whole: *tuvie-*, *fue-* (ser and ir share it), *hicie-*, *dije-*, *pusie-*, *pudie-*, and the -j- stems take -eron, so *dijera*, *trajera*, not *-iera*. Stem changes of -ir verbs carry over: *durmiera*, *pidiera*, *sintiera*.
-- **Use:** The subjunctive of the past: after a trigger in the preterite, imperfect, pluperfect or conditional (influence, emotion, doubt, purpose), in hypothetical *si* clauses and after *como si*. The -ra and -se forms are interchangeable in these uses; -ra is the usual form in Latin American speech and writing, -se is more frequent in Spain and in formal writing. *Quisiera* (and *debiera*, *pudiera*) also serve as polite softeners in the main clause.
+- **Use:** The subjunctive of the past: after a trigger in the preterite, imperfect, pluperfect or conditional (influence, emotion, doubt, purpose), in hypothetical *si* clauses and after *como si*. The -ra and -se forms are interchangeable in these uses; -ra predominates everywhere; -se is relatively more used in Spain and in formal registers [I]; the PCIC notes for Hispanoamérica a tendency to prefer the -ra forms, with -se in formal registers (9.2.2) [V, PCIC Gramática B1–B2 inventory, cvc.cervantes.es, read 2026-12-09]. *Quisiera* (and *debiera*, *pudiera*) also serve as polite softeners in the main clause.
 - **Pitfalls:** Building the stem on the infinitive (*teniera* for *tuviera*) or on the first-person preterite; forgetting the accent on the *nosotros* form. Mixing -ra and -se within one form. English speakers (no productive past subjunctive) default to the indicative imperfect; French speakers transfer the imparfait (the French imparfait du subjonctif is literary only); pt-BR speakers may reach for the Portuguese future subjunctive after *si* or *cuando*. zh-Hans speakers face the full inflection as new load.
 - **Teach and prove:** Present the stem rule from the preterite table the learner already has, then choose-the-form between present and imperfect subjunctive after a past trigger, typed fill-blank of the form, and transform (present trigger to past trigger). Productive use: one correctly formed imperfect subjunctive (either -ra or -se accepted) in a typed or spoken answer after a past trigger.
-- **Sources:** PCIC Gramática B1-B2, verbal morphology and subjunctive uses [I]; NGLE ch. 4 (verbal inflection) and ch. 24 (subjunctive tenses) [I]; es.md B2 row and variety policy (-ra usual in Latin America) [V-doc].
+- **Sources:** PCIC Gramática B2 (9.2.2) [V, PCIC Gramática B1–B2 inventory, cvc.cervantes.es, read 2026-12-09]; NGLE ch. 4 (verbal inflection) and ch. 24 (subjunctive tenses) [I]; es.md B2 row and variety policy (-ra usual in Latin America) [V-doc].
 
 ### `sequence-of-tenses`
 - **Form:** Main clause present, present perfect, future or imperative: subordinate present or perfect subjunctive. Main clause preterite, imperfect, pluperfect or conditional: subordinate imperfect or pluperfect subjunctive. The relation is labelled *consecutio temporum*.
@@ -1389,7 +1389,7 @@ morphemes, function words and single forms; there are no invented example senten
 ## C1
 
 ### `subjunctive-fine-contrasts`
-- **Form:** Subjunctive for a known fact placed as topic (*el que* plus subjunctive, *el hecho de que* plus subjunctive) before the comment; *de ahí que* plus subjunctive (consequence, despite the fact being true); *quizás* and *tal vez* before or after the verb (subjunctive only possible when they precede); *no es que* plus subjunctive; *lo de que*.
+- **Form:** Subjunctive for a known fact placed as topic (*el que* plus subjunctive, *el hecho de que* plus subjunctive) before the comment; *de ahí que* plus subjunctive (consequence, despite the fact being true); the finer points of mood after *quizás* and *tal vez* (subjunctive only possible when they precede the verb; *a lo mejor* indicative only) [I], building on the basic mood choice taught in `hedging-and-nuance` (B2); *no es que* plus subjunctive; *lo de que*.
 - **Use:** Mood marking that a fact is presupposed rather than asserted: the speaker comments on something already known. Mostly written and formal, frequent in argumentation.
 - **Pitfalls:** Indicative after *de ahí que* (because a consequence seems factual); subjunctive with *quizás* placed after the verb. English speakers have no clue; French *le fait que* plus subjunctive is parallel (positive transfer); pt-BR speakers transfer mood well in general.
 - **Teach and prove:** Recognition of the presupposition reading; choose-the-form; transform with *de ahí que*. Productive use: one *de ahí que*, *el hecho de que* or *no es que* with the subjunctive in a written answer.
@@ -1657,7 +1657,7 @@ morphemes, function words and single forms; there are no invented example senten
 - **Sources:** CEFR shared id [V-doc can-do.md §2]; NGLE *Fonética y fonología* (intonation) [I].
 
 ### `regional-accents`
-- **Form:** Main accent areas and labels: Mexican (central highland: weakened unstressed vowels, kept *s*); Caribbean (aspiration or loss of syllable-final *s*, *l/r* exchange, velar *rr*); Andean (strong consonants, weakened vowels, *ll/y* distinction kept in places); Rioplatense (sh-like *ll* and *y*, voseo, Italian-influenced intonation); Chilean (*s* aspiration, fast tempo, *ch* fronting); Peninsular (distinción, apical *s*, strong *j*).
+- **Form:** Main accent areas and labels: Mexican (central highland: weakened unstressed vowels, kept *s*); Caribbean (aspiration or loss of syllable-final *s*, *l/r* exchange; velarised *rr* in Puerto Rico) [I]; Andean (strong consonants, weakened vowels, *ll/y* distinction kept in places) [I]; Rioplatense (*ll* and *y* as [ʃ] or [ʒ] [V, Coloma 2018, JIPA 48(2), read 2026-12-09], voseo, intonation often compared to Italian [I]); Chilean (*s* aspiration, fast tempo, *ch* pronounced as a fricative [ʃ] by some speakers [I]); Peninsular (distinción, apical *s*, strong *j*) [I]. Mexico City: unstressed vowels reduced or deleted at the end of an intonational phrase [V, Avelino 2018, JIPA 48(2), read 2026-12-09]. Feature lists follow Lipski 1994 [I].
 - **Use:** Following each at natural speed in feed clips and media.
 - **Pitfalls:** Unfamiliar reductions read as different words; mistaking an accent for a different language feature. All native groups; English speakers often learned one accent only.
 - **Teach and prove:** Listening items from feed clips of each area: identify the area and transcribe the full form. Recognition only.

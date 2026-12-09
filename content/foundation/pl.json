@@ -3621,6 +3621,1816 @@
           "exEn": "It is tea with milk."
         }
       ]
+    },
+    {
+      "id": "vocative-in-address",
+      "level": "A1",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Use an address form when calling to someone. Compare mama with mamo and Kasia with Kasiu. A comma separates the person addressed from the message. The ordinary first name is also common in casual conversation.",
+        "examples": [
+          {
+            "fr": "Mamo, chodź tutaj.",
+            "en": "Mum, come here.",
+            "note": "Mamo addresses her directly."
+          },
+          {
+            "fr": "Kasiu, masz czas?",
+            "en": "Kasia, do you have time?",
+            "note": "Kasiu calls for her attention."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Kasia ma czas.",
+            "en": "Kasia has time.",
+            "note": "This time we are talking about her."
+          }
+        ],
+        "commonMistake": "Do not change the person being talked about into an address form. Mama śpi reports something; Mamo! calls to Mum."
+      },
+      "items": [
+        {
+          "id": "vocative-in-address.1",
+          "fr": "Tato, gdzie jesteś?",
+          "en": "Dad, where are you?",
+          "ex": "Tato, gdzie jesteś?",
+          "exEn": "Dad, where are you?",
+          "note": "Tata changes to tato in direct address.",
+          "blank": "Tato",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "vocative-in-address.2",
+          "fr": "Mamo, dziękuję.",
+          "en": "Thank you, Mum.",
+          "ex": "Mamo, dziękuję.",
+          "exEn": "Thank you, Mum.",
+          "note": "Mamo calls to your mother.",
+          "blank": "Mamo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "vocative-in-address.3",
+          "fr": "Anno, to dla ciebie.",
+          "en": "Anna, this is for you.",
+          "ex": "Anno, to dla ciebie.",
+          "exEn": "Anna, this is for you.",
+          "note": "Anno is the vocative of Anna.",
+          "blank": "Anno",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "vocative-in-address.4",
+          "fr": "Olu, jesteś tutaj?",
+          "en": "Ola, are you here?",
+          "ex": "Olu, jesteś tutaj?",
+          "exEn": "Ola, are you here?",
+          "note": "Ola becomes Olu.",
+          "blank": "Olu",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "vocative-in-address.5",
+          "fr": "Piotrze, proszę usiąść.",
+          "en": "Piotr, please sit down.",
+          "ex": "Piotrze, proszę usiąść.",
+          "exEn": "Piotr, please sit down.",
+          "note": "Piotr becomes Piotrze in this form of address.",
+          "blank": "Piotrze",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "vocative-in-address.6",
+          "fr": "Panie Tomaszu, zapraszam.",
+          "en": "Mr Tomasz, please come in.",
+          "ex": "Panie Tomaszu, zapraszam.",
+          "exEn": "Mr Tomasz, please come in.",
+          "note": "Pan takes the address form panie.",
+          "blank": "Panie",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "vocative-in-address.7",
+          "fr": "Pani Aniu, proszę chwilę poczekać.",
+          "en": "Ms Ania, please wait a moment.",
+          "ex": "Pani Aniu, proszę chwilę poczekać.",
+          "exEn": "Ms Ania, please wait a moment.",
+          "note": "Pani stays the same while Ania becomes Aniu.",
+          "blank": "Aniu",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "vocative-in-address.8",
+          "fr": "Kasiu, pomóż mi.",
+          "en": "Kasia, help me.",
+          "ex": "Kasiu, pomóż mi.",
+          "exEn": "Kasia, help me.",
+          "note": "Use Kasiu when calling to her.",
+          "blank": "Kasiu",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "vocative-in-address.9",
+          "fr": "Babciu, już wracam.",
+          "en": "Grandma, I am coming back now.",
+          "ex": "Babciu, już wracam.",
+          "exEn": "Grandma, I am coming back now.",
+          "note": "Babcia becomes babciu.",
+          "blank": "Babciu",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "vocative-in-address.10",
+          "fr": "Dziadku, mam pytanie.",
+          "en": "Granddad, I have a question.",
+          "ex": "Dziadku, mam pytanie.",
+          "exEn": "Granddad, I have a question.",
+          "note": "Dziadek becomes dziadku.",
+          "blank": "Dziadku",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "vocative-in-address.p1",
+          "ask": "Which traditional address form calls to your mother? ___, chodź!",
+          "fr": "___, chodź!",
+          "en": "Mamo",
+          "options": [
+            "Mamą",
+            "Mamę",
+            "Mamie"
+          ],
+          "ex": "Mamo, chodź!",
+          "exEn": "Mum, come here!"
+        },
+        {
+          "id": "vocative-in-address.p2",
+          "ask": "Complete a polite address to Tomasz. ___ Tomaszu, dzień dobry.",
+          "fr": "___ Tomaszu, dzień dobry.",
+          "en": "Panie",
+          "options": [
+            "Pan",
+            "Pana",
+            "Panem"
+          ],
+          "ex": "Panie Tomaszu, dzień dobry.",
+          "exEn": "Hello, Mr Tomasz."
+        },
+        {
+          "id": "vocative-in-address.p3",
+          "ask": "Which sentence talks ABOUT Kasia instead of calling TO her?",
+          "fr": "Kasia",
+          "en": "Kasia już je.",
+          "options": [
+            "Kasiu, już jedz!",
+            "Kasiu, chodź!",
+            "Kasiu, gdzie jesteś?"
+          ],
+          "ex": "Kasia już je.",
+          "exEn": "Kasia is eating already."
+        }
+      ]
+    },
+    {
+      "id": "modal-verbs",
+      "level": "A1",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Use an infinitive after chcę (I want), mogę (I can), muszę (I must) or mam (I am supposed to). Trzeba expresses a general need and można a possibility or permission. Change the modal for the person, leaving the following verb in its infinitive.",
+        "examples": [
+          {
+            "fr": "Chcę odpocząć.",
+            "en": "I want to rest.",
+            "note": "Chcę expresses a wish."
+          },
+          {
+            "fr": "Muszę odpocząć.",
+            "en": "I must rest.",
+            "note": "Muszę expresses necessity."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Można tu odpocząć.",
+            "en": "One can rest here.",
+            "note": "Można does not identify a particular person."
+          }
+        ],
+        "commonMistake": "Do not conjugate both verbs. Use chcę iść, with the infinitive iść after chcę."
+      },
+      "items": [
+        {
+          "id": "modal-verbs.1",
+          "fr": "Chcę pić.",
+          "en": "I want a drink.",
+          "ex": "Chcę pić.",
+          "exEn": "I want a drink.",
+          "note": "Chcę names the speaker's wish.",
+          "blank": "Chcę",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "modal-verbs.2",
+          "fr": "Czy możesz poczekać?",
+          "en": "Can you wait?",
+          "ex": "Czy możesz poczekać?",
+          "exEn": "Can you wait?",
+          "note": "Możesz addresses one person.",
+          "blank": "możesz",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "modal-verbs.3",
+          "fr": "Musimy już iść.",
+          "en": "We have to go now.",
+          "ex": "Musimy już iść.",
+          "exEn": "We have to go now.",
+          "note": "Musimy agrees with we.",
+          "blank": "Musimy",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "modal-verbs.4",
+          "fr": "Mam jutro zadzwonić.",
+          "en": "I am supposed to call tomorrow.",
+          "ex": "Mam jutro zadzwonić.",
+          "exEn": "I am supposed to call tomorrow.",
+          "note": "Mam plus the infinitive expresses an arrangement or instruction.",
+          "blank": "Mam",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "modal-verbs.5",
+          "fr": "Trzeba zamknąć drzwi.",
+          "en": "The door needs to be closed.",
+          "ex": "Trzeba zamknąć drzwi.",
+          "exEn": "The door needs to be closed.",
+          "note": "Trzeba gives a general need.",
+          "blank": "Trzeba",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "modal-verbs.6",
+          "fr": "Tu można płacić kartą.",
+          "en": "You can pay by card here.",
+          "ex": "Tu można płacić kartą.",
+          "exEn": "You can pay by card here.",
+          "note": "Można describes a general possibility.",
+          "blank": "można",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "modal-verbs.7",
+          "fr": "Chcemy wrócić rano.",
+          "en": "We want to return in the morning.",
+          "ex": "Chcemy wrócić rano.",
+          "exEn": "We want to return in the morning.",
+          "note": "Wrócić stays in the infinitive.",
+          "blank": "wrócić",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "modal-verbs.8",
+          "fr": "Musisz pracować dzisiaj?",
+          "en": "Do you have to work today?",
+          "ex": "Musisz pracować dzisiaj?",
+          "exEn": "Do you have to work today?",
+          "note": "Pracować follows musisz in the infinitive.",
+          "blank": "pracować",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "modal-verbs.9",
+          "fr": "Nie mogę teraz mówić.",
+          "en": "I cannot talk now.",
+          "ex": "Nie mogę teraz mówić.",
+          "exEn": "I cannot talk now.",
+          "note": "Nie mogę expresses inability.",
+          "blank": "mogę",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "modal-verbs.10",
+          "fr": "Czy chcecie usiąść?",
+          "en": "Do you all want to sit down?",
+          "ex": "Czy chcecie usiąść?",
+          "exEn": "Do you all want to sit down?",
+          "note": "Chcecie addresses several listeners.",
+          "blank": "chcecie",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "modal-verbs.p1",
+          "ask": "Which option says that speaking is required rather than merely wanted? Ja ___ mówić.",
+          "fr": "Ja ___ mówić.",
+          "en": "muszę",
+          "options": [
+            "chcę",
+            "lubię",
+            "wolę"
+          ],
+          "ex": "Ja muszę mówić.",
+          "exEn": "I must speak."
+        },
+        {
+          "id": "modal-verbs.p2",
+          "ask": "Complete “We want to go.” Chcemy ___.",
+          "fr": "Chcemy ___.",
+          "en": "iść",
+          "options": [
+            "idziemy",
+            "idę",
+            "idzie"
+          ],
+          "ex": "Chcemy iść.",
+          "exEn": "We want to go."
+        },
+        {
+          "id": "modal-verbs.p3",
+          "ask": "A sign gives permission to sit. Which wording fits? Tu ___ usiąść.",
+          "fr": "Tu ___ usiąść.",
+          "en": "można",
+          "options": [
+            "trzeba",
+            "muszę",
+            "chcesz"
+          ],
+          "ex": "Tu można usiąść.",
+          "exEn": "You may sit here."
+        }
+      ]
+    },
+    {
+      "id": "lubic-and-podobac-sie",
+      "level": "A1",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Use lubię with a direct object for a general liking. With podoba mi się, the thing you like is the subject: podoba mi się ten film, podobają mi się te filmy. Smakuje mi describes enjoying the taste of food or drink.",
+        "examples": [
+          {
+            "fr": "Lubię książki.",
+            "en": "I like books.",
+            "note": "This is a general preference."
+          },
+          {
+            "fr": "Podoba mi się ta książka.",
+            "en": "I like this book.",
+            "note": "Ta książka is the subject."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Smakuje mi ta zupa.",
+            "en": "I like the taste of this soup.",
+            "note": "Smakuje refers specifically to taste."
+          }
+        ],
+        "commonMistake": "Plural things take podobają even though there is just one person doing the liking."
+      },
+      "items": [
+        {
+          "id": "lubic-and-podobac-sie.1",
+          "fr": "Lubię muzykę.",
+          "en": "I like music.",
+          "ex": "Lubię muzykę.",
+          "exEn": "I like music.",
+          "note": "A general interest uses lubię.",
+          "blank": "Lubię",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "lubic-and-podobac-sie.2",
+          "fr": "Czy lubisz psy?",
+          "en": "Do you like dogs?",
+          "ex": "Czy lubisz psy?",
+          "exEn": "Do you like dogs?",
+          "note": "Lubisz agrees with the listener.",
+          "blank": "lubisz",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "lubic-and-podobac-sie.3",
+          "fr": "Nie lubimy kawy.",
+          "en": "We do not like coffee.",
+          "ex": "Nie lubimy kawy.",
+          "exEn": "We do not like coffee.",
+          "note": "Lubimy agrees with we.",
+          "blank": "lubimy",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "lubic-and-podobac-sie.4",
+          "fr": "Podoba mi się to zdjęcie.",
+          "en": "I like this photo.",
+          "ex": "Podoba mi się to zdjęcie.",
+          "exEn": "I like this photo.",
+          "note": "Zdjęcie is singular.",
+          "blank": "Podoba",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "lubic-and-podobac-sie.5",
+          "fr": "Podobają mi się te buty.",
+          "en": "I like these shoes.",
+          "ex": "Podobają mi się te buty.",
+          "exEn": "I like these shoes.",
+          "note": "Buty is plural.",
+          "blank": "Podobają",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "lubic-and-podobac-sie.6",
+          "fr": "Czy podoba ci się ten dom?",
+          "en": "Do you like this house?",
+          "ex": "Czy podoba ci się ten dom?",
+          "exEn": "Do you like this house?",
+          "note": "The expression includes się.",
+          "blank": "się",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "lubic-and-podobac-sie.7",
+          "fr": "Ten film podoba mi się bardzo.",
+          "en": "I like this film very much.",
+          "ex": "Ten film podoba mi się bardzo.",
+          "exEn": "I like this film very much.",
+          "note": "Mi identifies the person who likes it.",
+          "blank": "mi",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "lubic-and-podobac-sie.8",
+          "fr": "Ta herbata mi smakuje.",
+          "en": "This tea tastes good to me.",
+          "ex": "Ta herbata mi smakuje.",
+          "exEn": "This tea tastes good to me.",
+          "note": "Use smakuje for taste.",
+          "blank": "smakuje",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "lubic-and-podobac-sie.9",
+          "fr": "Te jabłka mi smakują.",
+          "en": "These apples taste good to me.",
+          "ex": "Te jabłka mi smakują.",
+          "exEn": "These apples taste good to me.",
+          "note": "The plural apples take smakują.",
+          "blank": "smakują",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "lubic-and-podobac-sie.10",
+          "fr": "To jedzenie smakuje mojej mamie.",
+          "en": "My mum likes the taste of this food.",
+          "ex": "To jedzenie smakuje mojej mamie.",
+          "exEn": "My mum likes the taste of this food.",
+          "note": "Jedzenie is singular.",
+          "blank": "smakuje",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "lubic-and-podobac-sie.p1",
+          "ask": "Two pictures appeal to you. Complete the agreement. ___ mi się te zdjęcia.",
+          "fr": "___ mi się te zdjęcia.",
+          "en": "Podobają",
+          "options": [
+            "Podoba",
+            "Podobasz",
+            "Podobamy"
+          ],
+          "ex": "Podobają mi się te zdjęcia.",
+          "exEn": "I like these pictures."
+        },
+        {
+          "id": "lubic-and-podobac-sie.p2",
+          "ask": "Which option specifically says you like the taste of the bread? Ten chleb mi ___.",
+          "fr": "Ten chleb mi ___.",
+          "en": "smakuje",
+          "options": [
+            "pomaga",
+            "znika",
+            "płaci"
+          ],
+          "ex": "Ten chleb mi smakuje.",
+          "exEn": "This bread tastes good to me."
+        },
+        {
+          "id": "lubic-and-podobac-sie.p3",
+          "ask": "Choose the direct-object form in “I like this singer.” Lubię tę ___.",
+          "fr": "Lubię tę ___.",
+          "en": "piosenkarkę",
+          "options": [
+            "piosenkarka",
+            "piosenkarce",
+            "piosenkarką"
+          ],
+          "ex": "Lubię tę piosenkarkę.",
+          "exEn": "I like this singer."
+        }
+      ]
+    },
+    {
+      "id": "reflexive-sie",
+      "level": "A1",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Some verbs are learned with the unstressed word się, such as nazywać się and uczyć się. It may stand before or after the verb, but does not normally start a sentence. It is still się with different speakers and listeners.",
+        "examples": [
+          {
+            "fr": "Uczę się polskiego.",
+            "en": "I am learning Polish.",
+            "note": "Uczyć się is learned as one expression."
+          },
+          {
+            "fr": "Jak się nazywasz?",
+            "en": "What is your name?",
+            "note": "Się follows the opening question word here."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Spotykamy się jutro.",
+            "en": "We are meeting tomorrow.",
+            "note": "Się follows the verb when the verb opens this clause."
+          }
+        ],
+        "commonMistake": "Do not translate się separately as “myself” in every expression. Nazywam się gives your name."
+      },
+      "items": [
+        {
+          "id": "reflexive-sie.1",
+          "fr": "Nazywam się Adam.",
+          "en": "My name is Adam.",
+          "ex": "Nazywam się Adam.",
+          "exEn": "My name is Adam.",
+          "note": "This expression gives a person's name.",
+          "blank": "się",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "reflexive-sie.2",
+          "fr": "Jak się czujesz?",
+          "en": "How do you feel?",
+          "ex": "Jak się czujesz?",
+          "exEn": "How do you feel?",
+          "note": "The question can put się before the verb.",
+          "blank": "się",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "reflexive-sie.3",
+          "fr": "Cieszę się z tego.",
+          "en": "I am glad about that.",
+          "ex": "Cieszę się z tego.",
+          "exEn": "I am glad about that.",
+          "note": "Cieszyć się includes się.",
+          "blank": "się",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "reflexive-sie.4",
+          "fr": "Uczymy się razem.",
+          "en": "We are learning together.",
+          "ex": "Uczymy się razem.",
+          "exEn": "We are learning together.",
+          "note": "Się stays unchanged with we.",
+          "blank": "się",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "reflexive-sie.5",
+          "fr": "Spotykam się z Anią.",
+          "en": "I am meeting Ania.",
+          "ex": "Spotykam się z Anią.",
+          "exEn": "I am meeting Ania.",
+          "note": "Spotykać się z identifies whom you meet.",
+          "blank": "się",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "reflexive-sie.6",
+          "fr": "On się śmieje.",
+          "en": "He is laughing.",
+          "ex": "On się śmieje.",
+          "exEn": "He is laughing.",
+          "note": "The pronoun can precede the verb after on.",
+          "blank": "się",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "reflexive-sie.7",
+          "fr": "Nie boję się psa.",
+          "en": "I am not afraid of the dog.",
+          "ex": "Nie boję się psa.",
+          "exEn": "I am not afraid of the dog.",
+          "note": "Bać się includes się.",
+          "blank": "się",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "reflexive-sie.8",
+          "fr": "Dzieci bawią się w domu.",
+          "en": "The children are playing at home.",
+          "ex": "Dzieci bawią się w domu.",
+          "exEn": "The children are playing at home.",
+          "note": "Bawić się describes playing.",
+          "blank": "się",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "reflexive-sie.9",
+          "fr": "Czy uczysz się rano?",
+          "en": "Do you study in the morning?",
+          "ex": "Czy uczysz się rano?",
+          "exEn": "Do you study in the morning?",
+          "note": "Uczysz changes for the listener; się stays.",
+          "blank": "się",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "reflexive-sie.10",
+          "fr": "Budzę się o szóstej.",
+          "en": "I wake up at six.",
+          "ex": "Budzę się o szóstej.",
+          "exEn": "I wake up at six.",
+          "note": "Budzić się describes waking up.",
+          "blank": "się",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "reflexive-sie.p1",
+          "ask": "Which option introduces yourself with the verb nazywać się? Nazywam ___ Ewa.",
+          "fr": "Nazywam ___ Ewa.",
+          "en": "się",
+          "options": [
+            "mnie",
+            "mną",
+            "ja"
+          ],
+          "ex": "Nazywam się Ewa.",
+          "exEn": "My name is Ewa."
+        },
+        {
+          "id": "reflexive-sie.p2",
+          "ask": "Which complete sentence naturally starts with the learning verb?",
+          "fr": "uczyć się",
+          "en": "Uczę się.",
+          "options": [
+            "Się uczę.",
+            "Uczę mnie.",
+            "Się ja uczę."
+          ],
+          "ex": "Uczę się.",
+          "exEn": "I am learning."
+        },
+        {
+          "id": "reflexive-sie.p3",
+          "ask": "Complete the expression “we are meeting.” Spotykamy ___ w parku.",
+          "fr": "Spotykamy ___ w parku.",
+          "en": "się",
+          "options": [
+            "naszą",
+            "nam",
+            "nami"
+          ],
+          "ex": "Spotykamy się w parku.",
+          "exEn": "We are meeting in the park."
+        }
+      ]
+    },
+    {
+      "id": "past-tense-gender",
+      "level": "A1",
+      "category": "grammar",
+      "teaching": {
+        "rule": "In the singular past, endings can show who did something and their grammatical gender. Compare byłem and byłam (I was), byłeś and byłaś (you were), and był, była and było (he, she and it was). Use speaker and addressee context to choose.",
+        "examples": [
+          {
+            "fr": "Anna mówi: Byłam w domu.",
+            "en": "Anna says: I was at home.",
+            "note": "Anna uses the feminine first-person form."
+          },
+          {
+            "fr": "Piotr mówi: Byłem w domu.",
+            "en": "Piotr says: I was at home.",
+            "note": "Piotr uses the masculine first-person form."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Dziecko było w domu.",
+            "en": "The child was at home.",
+            "note": "Dziecko takes the neuter third-person form."
+          }
+        ],
+        "commonMistake": "Both byłem and byłam mean I was. The choice does not depend on the gender of the place mentioned."
+      },
+      "items": [
+        {
+          "id": "past-tense-gender.1",
+          "fr": "Ewa: Czytałam rano.",
+          "en": "Ewa: I read in the morning.",
+          "ex": "Ewa: Czytałam rano.",
+          "exEn": "Ewa: I read in the morning.",
+          "note": "The female speaker uses -łam.",
+          "blank": "Czytałam",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "past-tense-gender.2",
+          "fr": "Adam: Czytałem wieczorem.",
+          "en": "Adam: I read in the evening.",
+          "ex": "Adam: Czytałem wieczorem.",
+          "exEn": "Adam: I read in the evening.",
+          "note": "The male speaker uses -łem.",
+          "blank": "Czytałem",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "past-tense-gender.3",
+          "fr": "Olu, byłaś w szkole?",
+          "en": "Ola, were you at school?",
+          "ex": "Olu, byłaś w szkole?",
+          "exEn": "Ola, were you at school?",
+          "note": "The address is to one female person.",
+          "blank": "byłaś",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "past-tense-gender.4",
+          "fr": "Marku, byłeś na poczcie?",
+          "en": "Marek, were you at the post office?",
+          "ex": "Marku, byłeś na poczcie?",
+          "exEn": "Marek, were you at the post office?",
+          "note": "The address is to one male person.",
+          "blank": "byłeś",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "past-tense-gender.5",
+          "fr": "Tata wrócił wczoraj.",
+          "en": "Dad returned yesterday.",
+          "ex": "Tata wrócił wczoraj.",
+          "exEn": "Dad returned yesterday.",
+          "note": "Tata takes masculine wrócił.",
+          "blank": "wrócił",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "past-tense-gender.6",
+          "fr": "Mama wróciła rano.",
+          "en": "Mum returned in the morning.",
+          "ex": "Mama wróciła rano.",
+          "exEn": "Mum returned in the morning.",
+          "note": "Mama takes feminine wróciła.",
+          "blank": "wróciła",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "past-tense-gender.7",
+          "fr": "Dziecko spało długo.",
+          "en": "The child slept for a long time.",
+          "ex": "Dziecko spało długo.",
+          "exEn": "The child slept for a long time.",
+          "note": "Dziecko takes neuter spało.",
+          "blank": "spało",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "past-tense-gender.8",
+          "fr": "Kasia: Miałam dużo pracy.",
+          "en": "Kasia: I had a lot of work.",
+          "ex": "Kasia: Miałam dużo pracy.",
+          "exEn": "Kasia: I had a lot of work.",
+          "note": "A female speaker says miałam.",
+          "blank": "Miałam",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "past-tense-gender.9",
+          "fr": "Jan: Miałem bilet.",
+          "en": "Jan: I had a ticket.",
+          "ex": "Jan: Miałem bilet.",
+          "exEn": "Jan: I had a ticket.",
+          "note": "A male speaker says miałem.",
+          "blank": "Miałem",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "past-tense-gender.10",
+          "fr": "Ona czytała list.",
+          "en": "She was reading a letter.",
+          "ex": "Ona czytała list.",
+          "exEn": "She was reading a letter.",
+          "note": "The feminine third person ends in -ła.",
+          "blank": "czytała",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "past-tense-gender.p1",
+          "ask": "Anna says “I was here.” Choose her form. Anna: ___ tutaj.",
+          "fr": "Anna: ___ tutaj.",
+          "en": "Byłam",
+          "options": [
+            "Byłem",
+            "Byłaś",
+            "Był"
+          ],
+          "ex": "Anna: Byłam tutaj.",
+          "exEn": "Anna: I was here."
+        },
+        {
+          "id": "past-tense-gender.p2",
+          "ask": "Ask Piotr whether he slept well. Piotrze, dobrze ___?",
+          "fr": "Piotrze, dobrze ___?",
+          "en": "spałeś",
+          "options": [
+            "spałaś",
+            "spałam",
+            "spałem"
+          ],
+          "ex": "Piotrze, dobrze spałeś?",
+          "exEn": "Piotr, did you sleep well?"
+        },
+        {
+          "id": "past-tense-gender.p3",
+          "ask": "Which past form agrees with dziecko? Dziecko ___ małe.",
+          "fr": "Dziecko ___ małe.",
+          "en": "było",
+          "options": [
+            "była",
+            "był",
+            "byłam"
+          ],
+          "ex": "Dziecko było małe.",
+          "exEn": "The child was small."
+        }
+      ]
+    },
+    {
+      "id": "imperative-basic",
+      "level": "A1",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Use a familiar command for one person, such as chodź or poczekaj. Proszę plus an infinitive is common in instructions and service encounters. Niech pan or niech pani followed by a third-person verb makes a formal request.",
+        "examples": [
+          {
+            "fr": "Poczekaj tutaj.",
+            "en": "Wait here.",
+            "note": "Address one familiar person."
+          },
+          {
+            "fr": "Proszę poczekać tutaj.",
+            "en": "Please wait here.",
+            "note": "Use an infinitive with proszę."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Niech pan poczeka.",
+            "en": "Please wait, sir.",
+            "note": "Niech pan takes the third-person form."
+          }
+        ],
+        "commonMistake": "Do not put the familiar command after niech pani. Use a third-person form: niech pani wejdzie."
+      },
+      "items": [
+        {
+          "id": "imperative-basic.1",
+          "fr": "Chodź do mnie!",
+          "en": "Come to me!",
+          "ex": "Chodź do mnie!",
+          "exEn": "Come to me!",
+          "note": "Chodź is a familiar invitation.",
+          "blank": "Chodź",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "imperative-basic.2",
+          "fr": "Zobacz to zdjęcie.",
+          "en": "Look at this photo.",
+          "ex": "Zobacz to zdjęcie.",
+          "exEn": "Look at this photo.",
+          "note": "Zobacz asks one familiar person to look.",
+          "blank": "Zobacz",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "imperative-basic.3",
+          "fr": "Poczekaj na mnie.",
+          "en": "Wait for me.",
+          "ex": "Poczekaj na mnie.",
+          "exEn": "Wait for me.",
+          "note": "Poczekaj addresses one listener.",
+          "blank": "Poczekaj",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "imperative-basic.4",
+          "fr": "Zamknij okno.",
+          "en": "Close the window.",
+          "ex": "Zamknij okno.",
+          "exEn": "Close the window.",
+          "note": "Zamknij is the familiar singular command.",
+          "blank": "Zamknij",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "imperative-basic.5",
+          "fr": "Proszę usiąść.",
+          "en": "Please sit down.",
+          "ex": "Proszę usiąść.",
+          "exEn": "Please sit down.",
+          "note": "Use the infinitive after proszę.",
+          "blank": "usiąść",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "imperative-basic.6",
+          "fr": "Proszę wejść.",
+          "en": "Please come in.",
+          "ex": "Proszę wejść.",
+          "exEn": "Please come in.",
+          "note": "Wejść is an infinitive.",
+          "blank": "wejść",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "imperative-basic.7",
+          "fr": "Proszę podpisać tutaj.",
+          "en": "Please sign here.",
+          "ex": "Proszę podpisać tutaj.",
+          "exEn": "Please sign here.",
+          "note": "The service instruction uses an infinitive.",
+          "blank": "podpisać",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "imperative-basic.8",
+          "fr": "Niech pani wejdzie.",
+          "en": "Please come in, ma'am.",
+          "ex": "Niech pani wejdzie.",
+          "exEn": "Please come in, ma'am.",
+          "note": "Wejdzie is the third-person form.",
+          "blank": "wejdzie",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "imperative-basic.9",
+          "fr": "Niech pan usiądzie.",
+          "en": "Please take a seat, sir.",
+          "ex": "Niech pan usiądzie.",
+          "exEn": "Please take a seat, sir.",
+          "note": "Usiądzie follows niech pan.",
+          "blank": "usiądzie",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "imperative-basic.10",
+          "fr": "Nie biegnij!",
+          "en": "Do not run!",
+          "ex": "Nie biegnij!",
+          "exEn": "Do not run!",
+          "note": "A negative familiar command keeps nie.",
+          "blank": "biegnij",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "imperative-basic.p1",
+          "ask": "Complete this formal instruction. Proszę ___. (wait)",
+          "fr": "Proszę ___. (wait)",
+          "en": "poczekać",
+          "options": [
+            "poczekaj",
+            "poczekam",
+            "poczekasz"
+          ],
+          "ex": "Proszę poczekać.",
+          "exEn": "Please wait."
+        },
+        {
+          "id": "imperative-basic.p2",
+          "ask": "Which is a familiar command to ONE friend?",
+          "fr": "Come here!",
+          "en": "Chodź tutaj!",
+          "options": [
+            "Idę tutaj.",
+            "Chodzimy tutaj.",
+            "Przyszedł tutaj."
+          ],
+          "ex": "Chodź tutaj!",
+          "exEn": "Come here!"
+        },
+        {
+          "id": "imperative-basic.p3",
+          "ask": "Complete the formal request to a woman. Niech pani ___ tutaj.",
+          "fr": "Niech pani ___ tutaj.",
+          "en": "usiądzie",
+          "options": [
+            "usiądź",
+            "usiądę",
+            "usiąść"
+          ],
+          "ex": "Niech pani usiądzie tutaj.",
+          "exEn": "Please sit here, ma'am."
+        }
+      ]
+    },
+    {
+      "id": "motion-verbs-isc-jechac",
+      "level": "A1",
+      "category": "grammar",
+      "teaching": {
+        "rule": "For one journey now, iść describes going on foot and jechać going by a vehicle. Learn their present forms with real trips. For one future trip, pójdę commonly means I will go on foot and pojadę I will travel by transport.",
+        "examples": [
+          {
+            "fr": "Idę do domu pieszo.",
+            "en": "I am walking home.",
+            "note": "Idę describes going on foot."
+          },
+          {
+            "fr": "Jadę do domu autobusem.",
+            "en": "I am taking the bus home.",
+            "note": "Jadę describes travel using transport."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Pojadę jutro pociągiem.",
+            "en": "I will take the train tomorrow.",
+            "note": "Pojadę refers to one future trip."
+          }
+        ],
+        "commonMistake": "Do not pick the verb from the English word go alone. Determine whether the journey is on foot or by a vehicle."
+      },
+      "items": [
+        {
+          "id": "motion-verbs-isc-jechac.1",
+          "fr": "Idę pieszo do pracy.",
+          "en": "I am walking to work.",
+          "ex": "Idę pieszo do pracy.",
+          "exEn": "I am walking to work.",
+          "note": "Pieszo identifies the journey as on foot.",
+          "blank": "Idę",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "motion-verbs-isc-jechac.2",
+          "fr": "Jadę rowerem do szkoły.",
+          "en": "I am riding a bike to school.",
+          "ex": "Jadę rowerem do szkoły.",
+          "exEn": "I am riding a bike to school.",
+          "note": "A bike takes jechać.",
+          "blank": "Jadę",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "motion-verbs-isc-jechac.3",
+          "fr": "Idziemy pieszo do parku.",
+          "en": "We are walking to the park.",
+          "ex": "Idziemy pieszo do parku.",
+          "exEn": "We are walking to the park.",
+          "note": "Idziemy is the we form.",
+          "blank": "Idziemy",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "motion-verbs-isc-jechac.4",
+          "fr": "Jedziemy autem do domu.",
+          "en": "We are driving home.",
+          "ex": "Jedziemy autem do domu.",
+          "exEn": "We are driving home.",
+          "note": "Jedziemy is the we form for transport.",
+          "blank": "Jedziemy",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "motion-verbs-isc-jechac.5",
+          "fr": "Dokąd idziesz pieszo?",
+          "en": "Where are you walking to?",
+          "ex": "Dokąd idziesz pieszo?",
+          "exEn": "Where are you walking to?",
+          "note": "Idziesz addresses one person on foot.",
+          "blank": "idziesz",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "motion-verbs-isc-jechac.6",
+          "fr": "Dokąd jedziesz autobusem?",
+          "en": "Where are you going by bus?",
+          "ex": "Dokąd jedziesz autobusem?",
+          "exEn": "Where are you going by bus?",
+          "note": "Jedziesz addresses one person using a vehicle.",
+          "blank": "jedziesz",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "motion-verbs-isc-jechac.7",
+          "fr": "Ona idzie ulicą.",
+          "en": "She is walking along the street.",
+          "ex": "Ona idzie ulicą.",
+          "exEn": "She is walking along the street.",
+          "note": "Idzie describes one person on foot.",
+          "blank": "idzie",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "motion-verbs-isc-jechac.8",
+          "fr": "Oni jadą pociągiem.",
+          "en": "They are going by train.",
+          "ex": "Oni jadą pociągiem.",
+          "exEn": "They are going by train.",
+          "note": "The plural form is jadą.",
+          "blank": "jadą",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "motion-verbs-isc-jechac.9",
+          "fr": "Jutro pójdę tam pieszo.",
+          "en": "I will walk there tomorrow.",
+          "ex": "Jutro pójdę tam pieszo.",
+          "exEn": "I will walk there tomorrow.",
+          "note": "Pójdę gives the one future trip.",
+          "blank": "pójdę",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "motion-verbs-isc-jechac.10",
+          "fr": "Jutro pojadę do mamy autem.",
+          "en": "I will drive to Mum's tomorrow.",
+          "ex": "Jutro pojadę do mamy autem.",
+          "exEn": "I will drive to Mum's tomorrow.",
+          "note": "Pojadę fits the future trip by car.",
+          "blank": "pojadę",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "motion-verbs-isc-jechac.p1",
+          "ask": "Choose “we are going” for a journey by train. ___ pociągiem.",
+          "fr": "___ pociągiem.",
+          "en": "Jedziemy",
+          "options": [
+            "Idziemy",
+            "Idę",
+            "Jadę"
+          ],
+          "ex": "Jedziemy pociągiem.",
+          "exEn": "We are taking the train."
+        },
+        {
+          "id": "motion-verbs-isc-jechac.p2",
+          "ask": "Choose “I am going” for a journey explicitly on foot. ___ pieszo do kina.",
+          "fr": "___ pieszo do kina.",
+          "en": "Idę",
+          "options": [
+            "Jadę",
+            "Jedziemy",
+            "Jedzie"
+          ],
+          "ex": "Idę pieszo do kina.",
+          "exEn": "I am walking to the cinema."
+        },
+        {
+          "id": "motion-verbs-isc-jechac.p3",
+          "ask": "Choose the one-trip future verb for a bus trip. Jutro ___ tam autobusem.",
+          "fr": "Jutro ___ tam autobusem.",
+          "en": "pojadę",
+          "options": [
+            "pójdę",
+            "poszedłem",
+            "szłam"
+          ],
+          "ex": "Jutro pojadę tam autobusem.",
+          "exEn": "I will take the bus there tomorrow."
+        }
+      ]
+    },
+    {
+      "id": "conjunctions-i-a-ale",
+      "level": "A1",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Use i to add, a to place two people or situations side by side, and ale for an explicit but. Use albo or lub when offering alternatives. Też and także mean also and can add another person or action.",
+        "examples": [
+          {
+            "fr": "Kawa i herbata.",
+            "en": "Coffee and tea.",
+            "note": "I adds two things."
+          },
+          {
+            "fr": "Ja piję kawę, a ty herbatę.",
+            "en": "I drink coffee and you drink tea.",
+            "note": "A compares the two people."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Chcę iść, ale nie mogę.",
+            "en": "I want to go, but I cannot.",
+            "note": "Ale states the obstacle."
+          }
+        ],
+        "commonMistake": "In the everyday follow-up “And you?”, use A ty? It shifts the topic to the other person."
+      },
+      "items": [
+        {
+          "id": "conjunctions-i-a-ale.1",
+          "fr": "Mama i tata są tutaj.",
+          "en": "Mum and Dad are here.",
+          "ex": "Mama i tata są tutaj.",
+          "exEn": "Mum and Dad are here.",
+          "note": "I adds the two people.",
+          "blank": "i",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "conjunctions-i-a-ale.2",
+          "fr": "Chleb i mleko są w domu.",
+          "en": "Bread and milk are at home.",
+          "ex": "Chleb i mleko są w domu.",
+          "exEn": "Bread and milk are at home.",
+          "note": "I joins two things.",
+          "blank": "i",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "conjunctions-i-a-ale.3",
+          "fr": "Ja piszę, a ty czytasz.",
+          "en": "I am writing while you are reading.",
+          "ex": "Ja piszę, a ty czytasz.",
+          "exEn": "I am writing while you are reading.",
+          "note": "A contrasts two people.",
+          "blank": "a",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "conjunctions-i-a-ale.4",
+          "fr": "Jestem z Polski. A ty?",
+          "en": "I am from Poland. And you?",
+          "ex": "Jestem z Polski. A ty?",
+          "exEn": "I am from Poland. And you?",
+          "note": "A shifts the question to the listener.",
+          "blank": "A",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "conjunctions-i-a-ale.5",
+          "fr": "Jest zimno, ale idę.",
+          "en": "It is cold, but I am going.",
+          "ex": "Jest zimno, ale idę.",
+          "exEn": "It is cold, but I am going.",
+          "note": "Ale contrasts conditions with the decision.",
+          "blank": "ale",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "conjunctions-i-a-ale.6",
+          "fr": "Mam czas, ale nie mam auta.",
+          "en": "I have time, but I have no car.",
+          "ex": "Mam czas, ale nie mam auta.",
+          "exEn": "I have time, but I have no car.",
+          "note": "Ale introduces a drawback.",
+          "blank": "ale",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "conjunctions-i-a-ale.7",
+          "fr": "Weź wodę albo sok.",
+          "en": "Take water or juice.",
+          "ex": "Weź wodę albo sok.",
+          "exEn": "Take water or juice.",
+          "note": "Albo offers alternatives.",
+          "blank": "albo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "conjunctions-i-a-ale.8",
+          "fr": "Można płacić kartą lub gotówką.",
+          "en": "You may pay by card or in cash.",
+          "ex": "Można płacić kartą lub gotówką.",
+          "exEn": "You may pay by card or in cash.",
+          "note": "Lub gives a choice between methods.",
+          "blank": "lub",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "conjunctions-i-a-ale.9",
+          "fr": "Ja też chcę herbatę.",
+          "en": "I want tea too.",
+          "ex": "Ja też chcę herbatę.",
+          "exEn": "I want tea too.",
+          "note": "Też adds the speaker.",
+          "blank": "też",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "conjunctions-i-a-ale.10",
+          "fr": "Moja mama także tu pracuje.",
+          "en": "My mum also works here.",
+          "ex": "Moja mama także tu pracuje.",
+          "exEn": "My mum also works here.",
+          "note": "Także is another way to say also.",
+          "blank": "także",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "conjunctions-i-a-ale.p1",
+          "ask": "Which word means “also” in “I also work”? Ja ___ pracuję.",
+          "fr": "Ja ___ pracuję.",
+          "en": "też",
+          "options": [
+            "ale",
+            "albo",
+            "czy"
+          ],
+          "ex": "Ja też pracuję.",
+          "exEn": "I also work."
+        },
+        {
+          "id": "conjunctions-i-a-ale.p2",
+          "ask": "Choose the conjunction for a choice of exactly one drink. Kawa ___ herbata?",
+          "fr": "Kawa ___ herbata?",
+          "en": "albo",
+          "options": [
+            "i",
+            "ale",
+            "też"
+          ],
+          "ex": "Kawa albo herbata?",
+          "exEn": "Coffee or tea?"
+        },
+        {
+          "id": "conjunctions-i-a-ale.p3",
+          "ask": "Complete the normal turn back to your conversation partner: “And you?” ___ ty?",
+          "fr": "___ ty?",
+          "en": "A",
+          "options": [
+            "Ależ",
+            "Lub",
+            "Także"
+          ],
+          "ex": "A ty?",
+          "exEn": "And you?"
+        }
+      ]
+    },
+    {
+      "id": "everyday-vocab",
+      "level": "A1",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "Learn a common noun with its meaning and gender. Use it inside a sentence you might say when looking for a key, a bag, a place or help. Gender is easier to remember with short cues such as mój telefon and moja torba.",
+        "examples": [
+          {
+            "fr": "To mój dom.",
+            "en": "This is my home.",
+            "note": "Dom is masculine."
+          },
+          {
+            "fr": "To moja torba.",
+            "en": "This is my bag.",
+            "note": "Torba is feminine."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "To moje miejsce.",
+            "en": "This is my place.",
+            "note": "Miejsce is neuter."
+          }
+        ],
+        "commonMistake": "Polish pokój can mean a room. Use the rest of the sentence to decide what someone is talking about."
+      },
+      "items": [
+        {
+          "id": "everyday-vocab.1",
+          "fr": "Gdzie jest mój klucz?",
+          "en": "Where is my key?",
+          "ex": "Gdzie jest mój klucz?",
+          "exEn": "Where is my key?",
+          "note": "Klucz is masculine.",
+          "blank": "klucz",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-vocab.2",
+          "fr": "Mam nowy telefon.",
+          "en": "I have a new phone.",
+          "ex": "Mam nowy telefon.",
+          "exEn": "I have a new phone.",
+          "note": "Telefon is masculine.",
+          "blank": "telefon",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-vocab.3",
+          "fr": "Czy to twoja torba?",
+          "en": "Is this your bag?",
+          "ex": "Czy to twoja torba?",
+          "exEn": "Is this your bag?",
+          "note": "Torba is feminine.",
+          "blank": "torba",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-vocab.4",
+          "fr": "To ważna rzecz.",
+          "en": "It is an important thing.",
+          "ex": "To ważna rzecz.",
+          "exEn": "It is an important thing.",
+          "note": "Rzecz is feminine.",
+          "blank": "rzecz",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-vocab.5",
+          "fr": "Mój pokój jest mały.",
+          "en": "My room is small.",
+          "ex": "Mój pokój jest mały.",
+          "exEn": "My room is small.",
+          "note": "Pokój is masculine.",
+          "blank": "pokój",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-vocab.6",
+          "fr": "Czy to moje miejsce?",
+          "en": "Is this my place?",
+          "ex": "Czy to moje miejsce?",
+          "exEn": "Is this my place?",
+          "note": "Miejsce is neuter.",
+          "blank": "miejsce",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-vocab.7",
+          "fr": "Moja praca jest blisko.",
+          "en": "My workplace is nearby.",
+          "ex": "Moja praca jest blisko.",
+          "exEn": "My workplace is nearby.",
+          "note": "Praca is feminine.",
+          "blank": "praca",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-vocab.8",
+          "fr": "To moje imię.",
+          "en": "This is my first name.",
+          "ex": "To moje imię.",
+          "exEn": "This is my first name.",
+          "note": "Imię is neuter.",
+          "blank": "imię",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-vocab.9",
+          "fr": "Mam jedno pytanie.",
+          "en": "I have one question.",
+          "ex": "Mam jedno pytanie.",
+          "exEn": "I have one question.",
+          "note": "Pytanie is neuter.",
+          "blank": "pytanie",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-vocab.10",
+          "fr": "Dziękuję za pomoc.",
+          "en": "Thank you for the help.",
+          "ex": "Dziękuję za pomoc.",
+          "exEn": "Thank you for the help.",
+          "note": "Pomoc is feminine.",
+          "blank": "pomoc",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "everyday-vocab.p1",
+          "ask": "Which everyday thing opens a locked door?",
+          "fr": "drzwi",
+          "en": "klucz",
+          "options": [
+            "torba",
+            "krzesło",
+            "telefon"
+          ],
+          "ex": "Mam klucz do drzwi.",
+          "exEn": "I have a key to the door."
+        },
+        {
+          "id": "everyday-vocab.p2",
+          "ask": "Which word means a room in a house?",
+          "fr": "dom",
+          "en": "pokój",
+          "options": [
+            "pomoc",
+            "rzecz",
+            "pytanie"
+          ],
+          "ex": "To jest pokój Ani.",
+          "exEn": "This is Ania's room."
+        },
+        {
+          "id": "everyday-vocab.p3",
+          "ask": "Which noun means your first name?",
+          "fr": "person's name",
+          "en": "imię",
+          "options": [
+            "miejsce",
+            "telefon",
+            "klucz"
+          ],
+          "ex": "Jakie jest twoje imię?",
+          "exEn": "What is your first name?"
+        }
+      ]
+    },
+    {
+      "id": "numbers-time",
+      "level": "A1",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "Learn practical chunks for price, age and clock time. Use dwa or dwie according to the noun: dwa bilety but dwie torby. Give your age with mam and the year expression. For a time after o, use the appropriate hour form.",
+        "examples": [
+          {
+            "fr": "Mam dwa bilety.",
+            "en": "I have two tickets.",
+            "note": "Bilet is masculine, so use dwa."
+          },
+          {
+            "fr": "Mam dwie torby.",
+            "en": "I have two bags.",
+            "note": "Torba is feminine, so use dwie."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Zaczynam o ósmej.",
+            "en": "I start at eight.",
+            "note": "O ósmej gives a clock time."
+          }
+        ],
+        "commonMistake": "Do not use jestem to give your age. Say mam … lat, with rok or lata where the number calls for them."
+      },
+      "items": [
+        {
+          "id": "numbers-time.1",
+          "fr": "Mam dwie siostry.",
+          "en": "I have two sisters.",
+          "ex": "Mam dwie siostry.",
+          "exEn": "I have two sisters.",
+          "note": "Use dwie with siostry.",
+          "blank": "dwie",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "numbers-time.2",
+          "fr": "Mam dwa okna.",
+          "en": "I have two windows.",
+          "ex": "Mam dwa okna.",
+          "exEn": "I have two windows.",
+          "note": "Use dwa with neuter okna.",
+          "blank": "dwa",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "numbers-time.3",
+          "fr": "To kosztuje jeden złoty.",
+          "en": "That costs one złoty.",
+          "ex": "To kosztuje jeden złoty.",
+          "exEn": "That costs one złoty.",
+          "note": "One takes złoty.",
+          "blank": "złoty",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "numbers-time.4",
+          "fr": "To kosztuje trzy złote.",
+          "en": "That costs three złoty.",
+          "ex": "To kosztuje trzy złote.",
+          "exEn": "That costs three złoty.",
+          "note": "Three takes złote.",
+          "blank": "złote",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "numbers-time.5",
+          "fr": "Za chleb płacę pięć złotych.",
+          "en": "I pay five złoty for bread.",
+          "ex": "Za chleb płacę pięć złotych.",
+          "exEn": "I pay five złoty for bread.",
+          "note": "Five takes złotych.",
+          "blank": "złotych",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "numbers-time.6",
+          "fr": "Mam osiemnaście lat.",
+          "en": "I am eighteen years old.",
+          "ex": "Mam osiemnaście lat.",
+          "exEn": "I am eighteen years old.",
+          "note": "Use mam and lat to give this age.",
+          "blank": "lat",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "numbers-time.7",
+          "fr": "Mój syn ma trzy lata.",
+          "en": "My son is three years old.",
+          "ex": "Mój syn ma trzy lata.",
+          "exEn": "My son is three years old.",
+          "note": "Three takes lata.",
+          "blank": "lata",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "numbers-time.8",
+          "fr": "Lekcja jest o dziewiątej.",
+          "en": "The lesson is at nine.",
+          "ex": "Lekcja jest o dziewiątej.",
+          "exEn": "The lesson is at nine.",
+          "note": "Use o dziewiątej for this time.",
+          "blank": "dziewiątej",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "numbers-time.9",
+          "fr": "Jest pierwsza.",
+          "en": "It is one o'clock.",
+          "ex": "Jest pierwsza.",
+          "exEn": "It is one o'clock.",
+          "note": "Godzina is understood with the feminine ordinal.",
+          "blank": "pierwsza",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "numbers-time.10",
+          "fr": "Czekam dziesięć minut.",
+          "en": "I am waiting ten minutes.",
+          "ex": "Czekam dziesięć minut.",
+          "exEn": "I am waiting ten minutes.",
+          "note": "Minutes after ten take minut.",
+          "blank": "minut",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "numbers-time.p1",
+          "ask": "Choose two for two women. ___ kobiety",
+          "fr": "___ kobiety",
+          "en": "dwie",
+          "options": [
+            "dwa",
+            "dwóch",
+            "dwoje"
+          ],
+          "ex": "Czekają dwie kobiety.",
+          "exEn": "Two women are waiting."
+        },
+        {
+          "id": "numbers-time.p2",
+          "ask": "Complete the age of a twenty-year-old. Mam dwadzieścia ___.",
+          "fr": "Mam dwadzieścia ___.",
+          "en": "lat",
+          "options": [
+            "rok",
+            "lata",
+            "rokiem"
+          ],
+          "ex": "Mam dwadzieścia lat.",
+          "exEn": "I am twenty years old."
+        },
+        {
+          "id": "numbers-time.p3",
+          "ask": "What time is Ósma rano?",
+          "fr": "Ósma rano.",
+          "en": "eight in the morning",
+          "options": [
+            "eight in the evening",
+            "seven in the morning",
+            "nine in the evening"
+          ],
+          "ex": "Jest ósma rano.",
+          "exEn": "It is eight in the morning."
+        }
+      ]
     }
   ]
 }

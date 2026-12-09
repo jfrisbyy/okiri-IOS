@@ -3675,6 +3675,1846 @@
           "ask": "Complete the Dutch sentence for “There are four rolls left.”: Er ___ nog vier broodjes."
         }
       ]
+    },
+    {
+      "id": "coordinating-conjunctions",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "En adds, maar contrasts, of offers alternatives and want gives a reason. When one of these words joins two statements, the next statement normally keeps main-clause order.",
+        "examples": [
+          {
+            "fr": "Noor kookt en Ben leest.",
+            "en": "Noor cooks and Ben reads.",
+            "note": "En adds, maar contrasts, of offers alternatives and want gives a reason. When one of these words joins two statements, the next statement normally keeps main-clause order."
+          },
+          {
+            "fr": "Het is koud, maar we gaan buiten zitten.",
+            "en": "It is cold, but we are going to sit outside.",
+            "note": "En adds, maar contrasts, of offers alternatives and want gives a reason. When one of these words joins two statements, the next statement normally keeps main-clause order."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Wil je water of melk?",
+            "en": "Do you want water or milk?",
+            "note": "En adds, maar contrasts, of offers alternatives and want gives a reason. When one of these words joins two statements, the next statement normally keeps main-clause order."
+          }
+        ],
+        "commonMistake": "Want and omdat can both mean because. With want, use ordinary main-clause order, as in want ik ben moe."
+      },
+      "items": [
+        {
+          "id": "coordinating-conjunctions.1",
+          "fr": "Noor kookt en Ben leest.",
+          "en": "Noor cooks and Ben reads.",
+          "note": "En adds, maar contrasts, of offers alternatives and want gives a reason. When one of these words joins two statements, the next statement normally keeps main-clause order.",
+          "ex": "Noor kookt en Ben leest.",
+          "exEn": "Noor cooks and Ben reads.",
+          "blank": "en",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "coordinating-conjunctions.2",
+          "fr": "Het is koud, maar we gaan buiten zitten.",
+          "en": "It is cold, but we are going to sit outside.",
+          "note": "En adds, maar contrasts, of offers alternatives and want gives a reason. When one of these words joins two statements, the next statement normally keeps main-clause order.",
+          "ex": "Het is koud, maar we gaan buiten zitten.",
+          "exEn": "It is cold, but we are going to sit outside.",
+          "blank": "maar",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "coordinating-conjunctions.3",
+          "fr": "Wil je water of melk?",
+          "en": "Do you want water or milk?",
+          "note": "En adds, maar contrasts, of offers alternatives and want gives a reason. When one of these words joins two statements, the next statement normally keeps main-clause order.",
+          "ex": "Wil je water of melk?",
+          "exEn": "Do you want water or milk?",
+          "blank": "of",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "coordinating-conjunctions.4",
+          "fr": "Ik blijf thuis, want ik ben ziek.",
+          "en": "I am staying home because I am sick.",
+          "note": "En adds, maar contrasts, of offers alternatives and want gives a reason. When one of these words joins two statements, the next statement normally keeps main-clause order.",
+          "ex": "Ik blijf thuis, want ik ben ziek.",
+          "exEn": "I am staying home because I am sick.",
+          "blank": "want",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "coordinating-conjunctions.5",
+          "fr": "Ze zingt en hij danst.",
+          "en": "She sings and he dances.",
+          "note": "En adds, maar contrasts, of offers alternatives and want gives a reason. When one of these words joins two statements, the next statement normally keeps main-clause order.",
+          "ex": "Ze zingt en hij danst.",
+          "exEn": "She sings and he dances.",
+          "blank": "en",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "coordinating-conjunctions.6",
+          "fr": "Het huis is klein maar prettig.",
+          "en": "The house is small but pleasant.",
+          "note": "En adds, maar contrasts, of offers alternatives and want gives a reason. When one of these words joins two statements, the next statement normally keeps main-clause order.",
+          "ex": "Het huis is klein maar prettig.",
+          "exEn": "The house is small but pleasant.",
+          "blank": "maar",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "coordinating-conjunctions.7",
+          "fr": "Bel je vandaag of morgen?",
+          "en": "Are you calling today or tomorrow?",
+          "note": "En adds, maar contrasts, of offers alternatives and want gives a reason. When one of these words joins two statements, the next statement normally keeps main-clause order.",
+          "ex": "Bel je vandaag of morgen?",
+          "exEn": "Are you calling today or tomorrow?",
+          "blank": "of",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "coordinating-conjunctions.8",
+          "fr": "Ik wacht, want mijn bus is laat.",
+          "en": "I am waiting because my bus is late.",
+          "note": "En adds, maar contrasts, of offers alternatives and want gives a reason. When one of these words joins two statements, the next statement normally keeps main-clause order.",
+          "ex": "Ik wacht, want mijn bus is laat.",
+          "exEn": "I am waiting because my bus is late.",
+          "blank": "want",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "coordinating-conjunctions.9",
+          "fr": "De thee is warm en zoet.",
+          "en": "The tea is warm and sweet.",
+          "note": "En adds, maar contrasts, of offers alternatives and want gives a reason. When one of these words joins two statements, the next statement normally keeps main-clause order.",
+          "ex": "De thee is warm en zoet.",
+          "exEn": "The tea is warm and sweet.",
+          "blank": "en",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "coordinating-conjunctions.10",
+          "fr": "Het regent, maar de zon schijnt.",
+          "en": "It is raining, but the sun is shining.",
+          "note": "En adds, maar contrasts, of offers alternatives and want gives a reason. When one of these words joins two statements, the next statement normally keeps main-clause order.",
+          "ex": "Het regent, maar de zon schijnt.",
+          "exEn": "It is raining, but the sun is shining.",
+          "blank": "maar",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "coordinating-conjunctions.p1",
+          "fr": "Noor kookt ___ Ben leest.",
+          "en": "en",
+          "ex": "Noor kookt en Ben leest.",
+          "exEn": "Noor cooks and Ben reads.",
+          "options": [
+            "of",
+            "maar",
+            "want"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “Noor cooks and Ben reads.”: Noor kookt ___ Ben leest."
+        },
+        {
+          "id": "coordinating-conjunctions.p2",
+          "fr": "Wil je water ___ melk?",
+          "en": "of",
+          "ex": "Wil je water of melk?",
+          "exEn": "Do you want water or milk?",
+          "options": [
+            "en",
+            "maar",
+            "want"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “Do you want water or milk?”: Wil je water ___ melk?"
+        },
+        {
+          "id": "coordinating-conjunctions.p3",
+          "fr": "We gaan nu, ___ het is laat.",
+          "en": "want",
+          "ex": "We gaan nu, want het is laat.",
+          "exEn": "We are leaving now because it is late.",
+          "options": [
+            "en",
+            "of",
+            "maar"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “We are leaving now because it is late.”: We gaan nu, ___ het is laat."
+        }
+      ]
+    },
+    {
+      "id": "perfect-tense-hebben-zijn",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "Use a form of hebben or zijn and put a past participle toward the end of the clause. Many verbs take hebben. Verbs describing arrival, departure or movement to a destination often take zijn.",
+        "examples": [
+          {
+            "fr": "Ik heb soep gekookt.",
+            "en": "I cooked soup.",
+            "note": "Use a form of hebben or zijn and put a past participle toward the end of the clause. Many verbs take hebben. Verbs describing arrival, departure or movement to a destination often take zijn."
+          },
+          {
+            "fr": "Wij zijn naar Brussel gegaan.",
+            "en": "We went to Brussels.",
+            "note": "Use a form of hebben or zijn and put a past participle toward the end of the clause. Many verbs take hebben. Verbs describing arrival, departure or movement to a destination often take zijn."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Zij heeft een brief geschreven.",
+            "en": "She wrote a letter.",
+            "note": "Use a form of hebben or zijn and put a past participle toward the end of the clause. Many verbs take hebben. Verbs describing arrival, departure or movement to a destination often take zijn."
+          }
+        ],
+        "commonMistake": "Do not leave out the auxiliary. Ik ben naar huis gegaan names a completed journey; gegaan alone cannot be the finite verb."
+      },
+      "items": [
+        {
+          "id": "perfect-tense-hebben-zijn.1",
+          "fr": "Ik heb soep gekookt.",
+          "en": "I cooked soup.",
+          "note": "Use a form of hebben or zijn and put a past participle toward the end of the clause. Many verbs take hebben. Verbs describing arrival, departure or movement to a destination often take zijn.",
+          "ex": "Ik heb soep gekookt.",
+          "exEn": "I cooked soup.",
+          "blank": "heb",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "perfect-tense-hebben-zijn.2",
+          "fr": "Wij zijn naar Brussel gegaan.",
+          "en": "We went to Brussels.",
+          "note": "Use a form of hebben or zijn and put a past participle toward the end of the clause. Many verbs take hebben. Verbs describing arrival, departure or movement to a destination often take zijn.",
+          "ex": "Wij zijn naar Brussel gegaan.",
+          "exEn": "We went to Brussels.",
+          "blank": "zijn",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "perfect-tense-hebben-zijn.3",
+          "fr": "Zij heeft een brief geschreven.",
+          "en": "She wrote a letter.",
+          "note": "Use a form of hebben or zijn and put a past participle toward the end of the clause. Many verbs take hebben. Verbs describing arrival, departure or movement to a destination often take zijn.",
+          "ex": "Zij heeft een brief geschreven.",
+          "exEn": "She wrote a letter.",
+          "blank": "geschreven",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "perfect-tense-hebben-zijn.4",
+          "fr": "Jij bent vroeg gekomen.",
+          "en": "You came early.",
+          "note": "Use a form of hebben or zijn and put a past participle toward the end of the clause. Many verbs take hebben. Verbs describing arrival, departure or movement to a destination often take zijn.",
+          "ex": "Jij bent vroeg gekomen.",
+          "exEn": "You came early.",
+          "blank": "bent",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "perfect-tense-hebben-zijn.5",
+          "fr": "We hebben lang gewacht.",
+          "en": "We waited a long time.",
+          "note": "Use a form of hebben or zijn and put a past participle toward the end of the clause. Many verbs take hebben. Verbs describing arrival, departure or movement to a destination often take zijn.",
+          "ex": "We hebben lang gewacht.",
+          "exEn": "We waited a long time.",
+          "blank": "gewacht",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "perfect-tense-hebben-zijn.6",
+          "fr": "Hij is op tijd vertrokken.",
+          "en": "He departed on time.",
+          "note": "Use a form of hebben or zijn and put a past participle toward the end of the clause. Many verbs take hebben. Verbs describing arrival, departure or movement to a destination often take zijn.",
+          "ex": "Hij is op tijd vertrokken.",
+          "exEn": "He departed on time.",
+          "blank": "vertrokken",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "perfect-tense-hebben-zijn.7",
+          "fr": "Ik heb haar gezien.",
+          "en": "I saw her.",
+          "note": "Use a form of hebben or zijn and put a past participle toward the end of the clause. Many verbs take hebben. Verbs describing arrival, departure or movement to a destination often take zijn.",
+          "ex": "Ik heb haar gezien.",
+          "exEn": "I saw her.",
+          "blank": "gezien",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "perfect-tense-hebben-zijn.8",
+          "fr": "Ze hebben het huis gekocht.",
+          "en": "They bought the house.",
+          "note": "Use a form of hebben or zijn and put a past participle toward the end of the clause. Many verbs take hebben. Verbs describing arrival, departure or movement to a destination often take zijn.",
+          "ex": "Ze hebben het huis gekocht.",
+          "exEn": "They bought the house.",
+          "blank": "gekocht",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "perfect-tense-hebben-zijn.9",
+          "fr": "We zijn veilig aangekomen.",
+          "en": "We arrived safely.",
+          "note": "Use a form of hebben or zijn and put a past participle toward the end of the clause. Many verbs take hebben. Verbs describing arrival, departure or movement to a destination often take zijn.",
+          "ex": "We zijn veilig aangekomen.",
+          "exEn": "We arrived safely.",
+          "blank": "aangekomen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "perfect-tense-hebben-zijn.10",
+          "fr": "Jullie hebben buiten gespeeld.",
+          "en": "You all played outside.",
+          "note": "Use a form of hebben or zijn and put a past participle toward the end of the clause. Many verbs take hebben. Verbs describing arrival, departure or movement to a destination often take zijn.",
+          "ex": "Jullie hebben buiten gespeeld.",
+          "exEn": "You all played outside.",
+          "blank": "gespeeld",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "perfect-tense-hebben-zijn.p1",
+          "fr": "Jij ___ vroeg gekomen.",
+          "en": "bent",
+          "ex": "Jij bent vroeg gekomen.",
+          "exEn": "You came early.",
+          "options": [
+            "hebt",
+            "heb",
+            "is"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “You came early.”: Jij ___ vroeg gekomen."
+        },
+        {
+          "id": "perfect-tense-hebben-zijn.p2",
+          "fr": "Hij is op tijd ___.",
+          "en": "vertrokken",
+          "ex": "Hij is op tijd vertrokken.",
+          "exEn": "He departed on time.",
+          "options": [
+            "vertrekt",
+            "vertrek",
+            "vertrok"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “He departed on time.”: Hij is op tijd ___."
+        },
+        {
+          "id": "perfect-tense-hebben-zijn.p3",
+          "fr": "Bas ___ het boek gelezen.",
+          "en": "heeft",
+          "ex": "Bas heeft het boek gelezen.",
+          "exEn": "Bas read the book.",
+          "options": [
+            "is",
+            "zijn",
+            "heen"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “Bas read the book.”: Bas ___ het boek gelezen."
+        }
+      ]
+    },
+    {
+      "id": "was-and-had",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "Use was or waren to describe past states and locations. Had and hadden describe past possessions and other expressions with hebben. These short past forms are common even in conversation.",
+        "examples": [
+          {
+            "fr": "Ik was gisteren moe.",
+            "en": "I was tired yesterday.",
+            "note": "Use was or waren to describe past states and locations. Had and hadden describe past possessions and other expressions with hebben. These short past forms are common even in conversation."
+          },
+          {
+            "fr": "Wij hadden een kleine boot.",
+            "en": "We had a small boat.",
+            "note": "Use was or waren to describe past states and locations. Had and hadden describe past possessions and other expressions with hebben. These short past forms are common even in conversation."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Zij waren toen thuis.",
+            "en": "They were at home then.",
+            "note": "Use was or waren to describe past states and locations. Had and hadden describe past possessions and other expressions with hebben. These short past forms are common even in conversation."
+          }
+        ],
+        "commonMistake": "Use had with honger, just as you use heb in the present. With an age in years use was."
+      },
+      "items": [
+        {
+          "id": "was-and-had.1",
+          "fr": "Ik was gisteren moe.",
+          "en": "I was tired yesterday.",
+          "note": "Use was or waren to describe past states and locations. Had and hadden describe past possessions and other expressions with hebben. These short past forms are common even in conversation.",
+          "ex": "Ik was gisteren moe.",
+          "exEn": "I was tired yesterday.",
+          "blank": "was",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "was-and-had.2",
+          "fr": "Wij hadden een kleine boot.",
+          "en": "We had a small boat.",
+          "note": "Use was or waren to describe past states and locations. Had and hadden describe past possessions and other expressions with hebben. These short past forms are common even in conversation.",
+          "ex": "Wij hadden een kleine boot.",
+          "exEn": "We had a small boat.",
+          "blank": "hadden",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "was-and-had.3",
+          "fr": "Zij waren toen thuis.",
+          "en": "They were at home then.",
+          "note": "Use was or waren to describe past states and locations. Had and hadden describe past possessions and other expressions with hebben. These short past forms are common even in conversation.",
+          "ex": "Zij waren toen thuis.",
+          "exEn": "They were at home then.",
+          "blank": "waren",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "was-and-had.4",
+          "fr": "Hij had veel tijd.",
+          "en": "He had plenty of time.",
+          "note": "Use was or waren to describe past states and locations. Had and hadden describe past possessions and other expressions with hebben. These short past forms are common even in conversation.",
+          "ex": "Hij had veel tijd.",
+          "exEn": "He had plenty of time.",
+          "blank": "had",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "was-and-had.5",
+          "fr": "Jullie waren nog jong.",
+          "en": "You all were still young.",
+          "note": "Use was or waren to describe past states and locations. Had and hadden describe past possessions and other expressions with hebben. These short past forms are common even in conversation.",
+          "ex": "Jullie waren nog jong.",
+          "exEn": "You all were still young.",
+          "blank": "waren",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "was-and-had.6",
+          "fr": "We hadden trek.",
+          "en": "We felt hungry.",
+          "note": "Use was or waren to describe past states and locations. Had and hadden describe past possessions and other expressions with hebben. These short past forms are common even in conversation.",
+          "ex": "We hadden trek.",
+          "exEn": "We felt hungry.",
+          "blank": "hadden",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "was-and-had.7",
+          "fr": "De winkel was open.",
+          "en": "The shop was open.",
+          "note": "Use was or waren to describe past states and locations. Had and hadden describe past possessions and other expressions with hebben. These short past forms are common even in conversation.",
+          "ex": "De winkel was open.",
+          "exEn": "The shop was open.",
+          "blank": "was",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "was-and-had.8",
+          "fr": "Mijn buren hadden geen auto.",
+          "en": "My neighbors didn't have a car.",
+          "note": "Use was or waren to describe past states and locations. Had and hadden describe past possessions and other expressions with hebben. These short past forms are common even in conversation.",
+          "ex": "Mijn buren hadden geen auto.",
+          "exEn": "My neighbors didn't have a car.",
+          "blank": "hadden",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "was-and-had.9",
+          "fr": "De straat was leeg.",
+          "en": "The street was empty.",
+          "note": "Use was or waren to describe past states and locations. Had and hadden describe past possessions and other expressions with hebben. These short past forms are common even in conversation.",
+          "ex": "De straat was leeg.",
+          "exEn": "The street was empty.",
+          "blank": "was",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "was-and-had.10",
+          "fr": "De kinderen waren blij.",
+          "en": "The children were happy.",
+          "note": "Use was or waren to describe past states and locations. Had and hadden describe past possessions and other expressions with hebben. These short past forms are common even in conversation.",
+          "ex": "De kinderen waren blij.",
+          "exEn": "The children were happy.",
+          "blank": "waren",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "was-and-had.p1",
+          "fr": "Hij ___ veel tijd.",
+          "en": "had",
+          "ex": "Hij had veel tijd.",
+          "exEn": "He had plenty of time.",
+          "options": [
+            "waren",
+            "was",
+            "hebt"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “He had plenty of time.”: Hij ___ veel tijd."
+        },
+        {
+          "id": "was-and-had.p2",
+          "fr": "De kinderen ___ blij.",
+          "en": "waren",
+          "ex": "De kinderen waren blij.",
+          "exEn": "The children were happy.",
+          "options": [
+            "was",
+            "had",
+            "heeft"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “The children were happy.”: De kinderen ___ blij."
+        },
+        {
+          "id": "was-and-had.p3",
+          "fr": "Mila ___ toen twaalf jaar.",
+          "en": "was",
+          "ex": "Mila was toen twaalf jaar.",
+          "exEn": "Mila was twelve years old then.",
+          "options": [
+            "had",
+            "waren",
+            "hadden"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “Mila was twelve years old then.”: Mila ___ toen twaalf jaar."
+        }
+      ]
+    },
+    {
+      "id": "compound-nouns",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "Dutch usually writes a compound noun as one word. Start at the right to discover what kind of thing it names and which article it takes. Earlier parts narrow the meaning. Sometimes a linking s or e(n) appears between the parts.",
+        "examples": [
+          {
+            "fr": "De voordeur is groen.",
+            "en": "The front door is green.",
+            "note": "Dutch usually writes a compound noun as one word. Start at the right to discover what kind of thing it names and which article it takes. Earlier parts narrow the meaning. Sometimes a linking s or e(n) appears between the parts."
+          },
+          {
+            "fr": "Het kinderboek ligt hier.",
+            "en": "The children's book is lying here.",
+            "note": "Dutch usually writes a compound noun as one word. Start at the right to discover what kind of thing it names and which article it takes. Earlier parts narrow the meaning. Sometimes a linking s or e(n) appears between the parts."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "De fietssleutel is klein.",
+            "en": "The bike key is small.",
+            "note": "Dutch usually writes a compound noun as one word. Start at the right to discover what kind of thing it names and which article it takes. Earlier parts narrow the meaning. Sometimes a linking s or e(n) appears between the parts."
+          }
+        ],
+        "commonMistake": "Een fietssleutel is a key for a bicycle. The final word sleutel names the kind of object, even though fiets comes first."
+      },
+      "items": [
+        {
+          "id": "compound-nouns.1",
+          "fr": "De voordeur is groen.",
+          "en": "The front door is green.",
+          "note": "Dutch usually writes a compound noun as one word. Start at the right to discover what kind of thing it names and which article it takes. Earlier parts narrow the meaning. Sometimes a linking s or e(n) appears between the parts.",
+          "ex": "De voordeur is groen.",
+          "exEn": "The front door is green.",
+          "blank": "voordeur",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "compound-nouns.2",
+          "fr": "Het kinderboek ligt hier.",
+          "en": "The children's book is lying here.",
+          "note": "Dutch usually writes a compound noun as one word. Start at the right to discover what kind of thing it names and which article it takes. Earlier parts narrow the meaning. Sometimes a linking s or e(n) appears between the parts.",
+          "ex": "Het kinderboek ligt hier.",
+          "exEn": "The children's book is lying here.",
+          "blank": "kinderboek",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "compound-nouns.3",
+          "fr": "De fietssleutel is klein.",
+          "en": "The bike key is small.",
+          "note": "Dutch usually writes a compound noun as one word. Start at the right to discover what kind of thing it names and which article it takes. Earlier parts narrow the meaning. Sometimes a linking s or e(n) appears between the parts.",
+          "ex": "De fietssleutel is klein.",
+          "exEn": "The bike key is small.",
+          "blank": "fietssleutel",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "compound-nouns.4",
+          "fr": "De schooltas is vol.",
+          "en": "The schoolbag is full.",
+          "note": "Dutch usually writes a compound noun as one word. Start at the right to discover what kind of thing it names and which article it takes. Earlier parts narrow the meaning. Sometimes a linking s or e(n) appears between the parts.",
+          "ex": "De schooltas is vol.",
+          "exEn": "The schoolbag is full.",
+          "blank": "schooltas",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "compound-nouns.5",
+          "fr": "Het treinkaartje is duur.",
+          "en": "The train ticket is expensive.",
+          "note": "Dutch usually writes a compound noun as one word. Start at the right to discover what kind of thing it names and which article it takes. Earlier parts narrow the meaning. Sometimes a linking s or e(n) appears between the parts.",
+          "ex": "Het treinkaartje is duur.",
+          "exEn": "The train ticket is expensive.",
+          "blank": "treinkaartje",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "compound-nouns.6",
+          "fr": "De keukentafel is oud.",
+          "en": "The kitchen table is old.",
+          "note": "Dutch usually writes a compound noun as one word. Start at the right to discover what kind of thing it names and which article it takes. Earlier parts narrow the meaning. Sometimes a linking s or e(n) appears between the parts.",
+          "ex": "De keukentafel is oud.",
+          "exEn": "The kitchen table is old.",
+          "blank": "keukentafel",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "compound-nouns.7",
+          "fr": "Het woordenboek is zwaar.",
+          "en": "The dictionary is heavy.",
+          "note": "Dutch usually writes a compound noun as one word. Start at the right to discover what kind of thing it names and which article it takes. Earlier parts narrow the meaning. Sometimes a linking s or e(n) appears between the parts.",
+          "ex": "Het woordenboek is zwaar.",
+          "exEn": "The dictionary is heavy.",
+          "blank": "woordenboek",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "compound-nouns.8",
+          "fr": "De tandarts is er al.",
+          "en": "The dentist is here already.",
+          "note": "Dutch usually writes a compound noun as one word. Start at the right to discover what kind of thing it names and which article it takes. Earlier parts narrow the meaning. Sometimes a linking s or e(n) appears between the parts.",
+          "ex": "De tandarts is er al.",
+          "exEn": "The dentist is here already.",
+          "blank": "tandarts",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "compound-nouns.9",
+          "fr": "We drinken appelsap.",
+          "en": "We drink apple juice.",
+          "note": "Dutch usually writes a compound noun as one word. Start at the right to discover what kind of thing it names and which article it takes. Earlier parts narrow the meaning. Sometimes a linking s or e(n) appears between the parts.",
+          "ex": "We drinken appelsap.",
+          "exEn": "We drink apple juice.",
+          "blank": "appelsap",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "compound-nouns.10",
+          "fr": "De slaapkamer is boven.",
+          "en": "The bedroom is upstairs.",
+          "note": "Dutch usually writes a compound noun as one word. Start at the right to discover what kind of thing it names and which article it takes. Earlier parts narrow the meaning. Sometimes a linking s or e(n) appears between the parts.",
+          "ex": "De slaapkamer is boven.",
+          "exEn": "The bedroom is upstairs.",
+          "blank": "slaapkamer",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "compound-nouns.p1",
+          "fr": "kinderboek",
+          "en": "a book",
+          "ex": "Het kinderboek ligt hier.",
+          "exEn": "The children's book is lying here.",
+          "options": [
+            "a child",
+            "a toy",
+            "a school"
+          ],
+          "mode": "recognition",
+          "ask": "What kind of thing is a kinderboek?"
+        },
+        {
+          "id": "compound-nouns.p2",
+          "fr": "keukentafel",
+          "en": "tafel",
+          "ex": "De keukentafel is oud.",
+          "exEn": "The kitchen table is old.",
+          "options": [
+            "keuken",
+            "the linking letter n",
+            "the first syllable"
+          ],
+          "mode": "recognition",
+          "ask": "Which part supplies the article of keukentafel?"
+        },
+        {
+          "id": "compound-nouns.p3",
+          "fr": "huissleutel",
+          "en": "sleutel",
+          "ex": "Waar is de huissleutel?",
+          "exEn": "Where is the house key?",
+          "options": [
+            "huis",
+            "deur",
+            "kamer"
+          ],
+          "mode": "recognition",
+          "ask": "Which word names the type of object?"
+        }
+      ]
+    },
+    {
+      "id": "everyday-vocab",
+      "category": "vocabulary",
+      "level": "A1",
+      "teaching": {
+        "rule": "In a short everyday exchange, listen for the object someone needs and learn its article. De sleutel opens something, while de pen is used to write. A kaartje can be a ticket in a travel context.",
+        "examples": [
+          {
+            "fr": "Ik ben mijn sleutel kwijt.",
+            "en": "I've lost my key.",
+            "note": "In a short everyday exchange, listen for the object someone needs and learn its article. De sleutel opens something, while de pen is used to write. A kaartje can be a ticket in a travel context."
+          },
+          {
+            "fr": "Heb je een pen voor me?",
+            "en": "Do you have a pen for me?",
+            "note": "In a short everyday exchange, listen for the object someone needs and learn its article. De sleutel opens something, while de pen is used to write. A kaartje can be a ticket in a travel context."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ik wil een kaartje naar Delft.",
+            "en": "I want a ticket to Delft.",
+            "note": "In a short everyday exchange, listen for the object someone needs and learn its article. De sleutel opens something, while de pen is used to write. A kaartje can be a ticket in a travel context."
+          }
+        ],
+        "commonMistake": "A bon is a receipt in a shop. The bill you ask to pay at a restaurant is normally de rekening."
+      },
+      "items": [
+        {
+          "id": "everyday-vocab.1",
+          "fr": "Ik ben mijn sleutel kwijt.",
+          "en": "I've lost my key.",
+          "note": "In a short everyday exchange, listen for the object someone needs and learn its article. De sleutel opens something, while de pen is used to write. A kaartje can be a ticket in a travel context.",
+          "ex": "Ik ben mijn sleutel kwijt.",
+          "exEn": "I've lost my key.",
+          "blank": "sleutel",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "everyday-vocab.2",
+          "fr": "Heb je een pen voor me?",
+          "en": "Do you have a pen for me?",
+          "note": "In a short everyday exchange, listen for the object someone needs and learn its article. De sleutel opens something, while de pen is used to write. A kaartje can be a ticket in a travel context.",
+          "ex": "Heb je een pen voor me?",
+          "exEn": "Do you have a pen for me?",
+          "blank": "pen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "everyday-vocab.3",
+          "fr": "Ik wil een kaartje naar Delft.",
+          "en": "I want a ticket to Delft.",
+          "note": "In a short everyday exchange, listen for the object someone needs and learn its article. De sleutel opens something, while de pen is used to write. A kaartje can be a ticket in a travel context.",
+          "ex": "Ik wil een kaartje naar Delft.",
+          "exEn": "I want a ticket to Delft.",
+          "blank": "kaartje",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "everyday-vocab.4",
+          "fr": "Mijn telefoon staat uit.",
+          "en": "My phone is switched off.",
+          "note": "In a short everyday exchange, listen for the object someone needs and learn its article. De sleutel opens something, while de pen is used to write. A kaartje can be a ticket in a travel context.",
+          "ex": "Mijn telefoon staat uit.",
+          "exEn": "My phone is switched off.",
+          "blank": "telefoon",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "everyday-vocab.5",
+          "fr": "Mag ik de rekening?",
+          "en": "May I have the bill?",
+          "note": "In a short everyday exchange, listen for the object someone needs and learn its article. De sleutel opens something, while de pen is used to write. A kaartje can be a ticket in a travel context.",
+          "ex": "Mag ik de rekening?",
+          "exEn": "May I have the bill?",
+          "blank": "rekening",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "everyday-vocab.6",
+          "fr": "Het geld ligt hier.",
+          "en": "The money is here.",
+          "note": "In a short everyday exchange, listen for the object someone needs and learn its article. De sleutel opens something, while de pen is used to write. A kaartje can be a ticket in a travel context.",
+          "ex": "Het geld ligt hier.",
+          "exEn": "The money is here.",
+          "blank": "geld",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "everyday-vocab.7",
+          "fr": "Dit is mijn paspoort.",
+          "en": "This is my passport.",
+          "note": "In a short everyday exchange, listen for the object someone needs and learn its article. De sleutel opens something, while de pen is used to write. A kaartje can be a ticket in a travel context.",
+          "ex": "Dit is mijn paspoort.",
+          "exEn": "This is my passport.",
+          "blank": "paspoort",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "everyday-vocab.8",
+          "fr": "De tas staat buiten.",
+          "en": "The bag is outside.",
+          "note": "In a short everyday exchange, listen for the object someone needs and learn its article. De sleutel opens something, while de pen is used to write. A kaartje can be a ticket in a travel context.",
+          "ex": "De tas staat buiten.",
+          "exEn": "The bag is outside.",
+          "blank": "tas",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "everyday-vocab.9",
+          "fr": "Hij leest de brief.",
+          "en": "He reads the letter.",
+          "note": "In a short everyday exchange, listen for the object someone needs and learn its article. De sleutel opens something, while de pen is used to write. A kaartje can be a ticket in a travel context.",
+          "ex": "Hij leest de brief.",
+          "exEn": "He reads the letter.",
+          "blank": "brief",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "everyday-vocab.10",
+          "fr": "Bewaar de bon.",
+          "en": "Keep the receipt.",
+          "note": "In a short everyday exchange, listen for the object someone needs and learn its article. De sleutel opens something, while de pen is used to write. A kaartje can be a ticket in a travel context.",
+          "ex": "Bewaar de bon.",
+          "exEn": "Keep the receipt.",
+          "blank": "bon",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "everyday-vocab.p1",
+          "fr": "Mag ik de rekening?",
+          "en": "bill",
+          "ex": "Mag ik de rekening?",
+          "exEn": "May I have the bill?",
+          "options": [
+            "phone",
+            "key",
+            "letter"
+          ],
+          "mode": "recognition",
+          "ask": "In this sentence, what does “rekening” mean?"
+        },
+        {
+          "id": "everyday-vocab.p2",
+          "fr": "Bewaar de bon.",
+          "en": "receipt",
+          "ex": "Bewaar de bon.",
+          "exEn": "Keep the receipt.",
+          "options": [
+            "coin",
+            "bag",
+            "ticket"
+          ],
+          "mode": "recognition",
+          "ask": "In this sentence, what does “bon” mean?"
+        },
+        {
+          "id": "everyday-vocab.p3",
+          "fr": "Die sleutel is van Noor.",
+          "en": "key",
+          "ex": "Die sleutel is van Noor.",
+          "exEn": "That key is Noor's.",
+          "options": [
+            "pen",
+            "bag",
+            "phone"
+          ],
+          "mode": "recognition",
+          "ask": "In this sentence, what does “sleutel” mean?"
+        }
+      ]
+    },
+    {
+      "id": "numbers-time",
+      "category": "vocabulary",
+      "level": "A1",
+      "teaching": {
+        "rule": "In words such as eenentwintig the units come before the tens. Half acht means halfway toward eight, or 7:30. A price, a clock time and a phone number use numbers for different purposes.",
+        "examples": [
+          {
+            "fr": "De trein gaat om half acht.",
+            "en": "The train leaves at 7:30.",
+            "note": "In words such as eenentwintig the units come before the tens. Half acht means halfway toward eight, or 7:30. A price, a clock time and a phone number use numbers for different purposes."
+          },
+          {
+            "fr": "Het kost eenentwintig euro.",
+            "en": "It costs twenty-one euros.",
+            "note": "In words such as eenentwintig the units come before the tens. Half acht means halfway toward eight, or 7:30. A price, a clock time and a phone number use numbers for different purposes."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Het is kwart over drie.",
+            "en": "It is a quarter past three.",
+            "note": "In words such as eenentwintig the units come before the tens. Half acht means halfway toward eight, or 7:30. A price, a clock time and a phone number use numbers for different purposes."
+          }
+        ],
+        "commonMistake": "Do not turn half acht into 8:30. Listen for the next named hour when you convert a Dutch half hour."
+      },
+      "items": [
+        {
+          "id": "numbers-time.1",
+          "fr": "De trein gaat om half acht.",
+          "en": "The train leaves at 7:30.",
+          "note": "In words such as eenentwintig the units come before the tens. Half acht means halfway toward eight, or 7:30. A price, a clock time and a phone number use numbers for different purposes.",
+          "ex": "De trein gaat om half acht.",
+          "exEn": "The train leaves at 7:30.",
+          "blank": "half acht",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "numbers-time.2",
+          "fr": "Het kost eenentwintig euro.",
+          "en": "It costs twenty-one euros.",
+          "note": "In words such as eenentwintig the units come before the tens. Half acht means halfway toward eight, or 7:30. A price, a clock time and a phone number use numbers for different purposes.",
+          "ex": "Het kost eenentwintig euro.",
+          "exEn": "It costs twenty-one euros.",
+          "blank": "eenentwintig",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "numbers-time.3",
+          "fr": "Het is kwart over drie.",
+          "en": "It is a quarter past three.",
+          "note": "In words such as eenentwintig the units come before the tens. Half acht means halfway toward eight, or 7:30. A price, a clock time and a phone number use numbers for different purposes.",
+          "ex": "Het is kwart over drie.",
+          "exEn": "It is a quarter past three.",
+          "blank": "kwart over drie",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "numbers-time.4",
+          "fr": "Kom om kwart voor vijf.",
+          "en": "Come at a quarter to five.",
+          "note": "In words such as eenentwintig the units come before the tens. Half acht means halfway toward eight, or 7:30. A price, a clock time and a phone number use numbers for different purposes.",
+          "ex": "Kom om kwart voor vijf.",
+          "exEn": "Come at a quarter to five.",
+          "blank": "kwart voor vijf",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "numbers-time.5",
+          "fr": "We hebben twaalf stoelen.",
+          "en": "We have twelve chairs.",
+          "note": "In words such as eenentwintig the units come before the tens. Half acht means halfway toward eight, or 7:30. A price, a clock time and a phone number use numbers for different purposes.",
+          "ex": "We hebben twaalf stoelen.",
+          "exEn": "We have twelve chairs.",
+          "blank": "twaalf",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "numbers-time.6",
+          "fr": "Het brood kost twee euro vijftig.",
+          "en": "The bread costs two euros fifty.",
+          "note": "In words such as eenentwintig the units come before the tens. Half acht means halfway toward eight, or 7:30. A price, a clock time and a phone number use numbers for different purposes.",
+          "ex": "Het brood kost twee euro vijftig.",
+          "exEn": "The bread costs two euros fifty.",
+          "blank": "twee euro vijftig",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "numbers-time.7",
+          "fr": "De les begint om negen uur.",
+          "en": "The lesson begins at nine o'clock.",
+          "note": "In words such as eenentwintig the units come before the tens. Half acht means halfway toward eight, or 7:30. A price, a clock time and a phone number use numbers for different purposes.",
+          "ex": "De les begint om negen uur.",
+          "exEn": "The lesson begins at nine o'clock.",
+          "blank": "negen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "numbers-time.8",
+          "fr": "Het nummer eindigt op nul zes.",
+          "en": "The number ends in zero six.",
+          "note": "In words such as eenentwintig the units come before the tens. Half acht means halfway toward eight, or 7:30. A price, a clock time and a phone number use numbers for different purposes.",
+          "ex": "Het nummer eindigt op nul zes.",
+          "exEn": "The number ends in zero six.",
+          "blank": "nul zes",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "numbers-time.9",
+          "fr": "Er staan veertig fietsen.",
+          "en": "There are forty bikes.",
+          "note": "In words such as eenentwintig the units come before the tens. Half acht means halfway toward eight, or 7:30. A price, a clock time and a phone number use numbers for different purposes.",
+          "ex": "Er staan veertig fietsen.",
+          "exEn": "There are forty bikes.",
+          "blank": "veertig",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "numbers-time.10",
+          "fr": "Ze telt tot honderd.",
+          "en": "She counts to one hundred.",
+          "note": "In words such as eenentwintig the units come before the tens. Half acht means halfway toward eight, or 7:30. A price, a clock time and a phone number use numbers for different purposes.",
+          "ex": "Ze telt tot honderd.",
+          "exEn": "She counts to one hundred.",
+          "blank": "honderd",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "numbers-time.p1",
+          "fr": "Het kost eenentwintig euro.",
+          "en": "twenty-one",
+          "ex": "Het kost eenentwintig euro.",
+          "exEn": "It costs twenty-one euros.",
+          "options": [
+            "twelve",
+            "twenty-two",
+            "thirty-one"
+          ],
+          "mode": "recognition",
+          "ask": "In this sentence, what does “eenentwintig” mean?"
+        },
+        {
+          "id": "numbers-time.p2",
+          "fr": "Kom om kwart voor vijf.",
+          "en": "a quarter to five",
+          "ex": "Kom om kwart voor vijf.",
+          "exEn": "Come at a quarter to five.",
+          "options": [
+            "a quarter past five",
+            "half past five",
+            "a quarter past four"
+          ],
+          "mode": "recognition",
+          "ask": "In this sentence, what does “kwart voor vijf” mean?"
+        },
+        {
+          "id": "numbers-time.p3",
+          "fr": "De film begint om half tien.",
+          "en": "9:30",
+          "ex": "De film begint om half tien.",
+          "exEn": "The film starts at 9:30.",
+          "options": [
+            "10:30",
+            "9:15",
+            "10:15"
+          ],
+          "mode": "recognition",
+          "ask": "In this sentence, what does “half tien” mean?"
+        }
+      ]
+    },
+    {
+      "id": "family-vocab",
+      "category": "vocabulary",
+      "level": "A1",
+      "teaching": {
+        "rule": "Use family names when introducing relatives. The singular de ouder names a parent; de ouders means parents. Broer and zus refer to a brother and sister. Neef and nicht can have more than one family meaning depending on context.",
+        "examples": [
+          {
+            "fr": "Mijn moeder werkt hier.",
+            "en": "My mother works here.",
+            "note": "Use family names when introducing relatives. The singular de ouder names a parent; de ouders means parents. Broer and zus refer to a brother and sister. Neef and nicht can have more than one family meaning depending on context."
+          },
+          {
+            "fr": "Zijn vader kookt vaak.",
+            "en": "His father cooks often.",
+            "note": "Use family names when introducing relatives. The singular de ouder names a parent; de ouders means parents. Broer and zus refer to a brother and sister. Neef and nicht can have more than one family meaning depending on context."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Mijn ouders komen vandaag.",
+            "en": "My parents are coming today.",
+            "note": "Use family names when introducing relatives. The singular de ouder names a parent; de ouders means parents. Broer and zus refer to a brother and sister. Neef and nicht can have more than one family meaning depending on context."
+          }
+        ],
+        "commonMistake": "Avoid translating ouders as elderly people whenever you see it. In mijn ouders it normally means my parents."
+      },
+      "items": [
+        {
+          "id": "family-vocab.1",
+          "fr": "Mijn moeder werkt hier.",
+          "en": "My mother works here.",
+          "note": "Use family names when introducing relatives. The singular de ouder names a parent; de ouders means parents. Broer and zus refer to a brother and sister. Neef and nicht can have more than one family meaning depending on context.",
+          "ex": "Mijn moeder werkt hier.",
+          "exEn": "My mother works here.",
+          "blank": "moeder",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "family-vocab.2",
+          "fr": "Zijn vader kookt vaak.",
+          "en": "His father cooks often.",
+          "note": "Use family names when introducing relatives. The singular de ouder names a parent; de ouders means parents. Broer and zus refer to a brother and sister. Neef and nicht can have more than one family meaning depending on context.",
+          "ex": "Zijn vader kookt vaak.",
+          "exEn": "His father cooks often.",
+          "blank": "vader",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "family-vocab.3",
+          "fr": "Mijn ouders komen vandaag.",
+          "en": "My parents are coming today.",
+          "note": "Use family names when introducing relatives. The singular de ouder names a parent; de ouders means parents. Broer and zus refer to a brother and sister. Neef and nicht can have more than one family meaning depending on context.",
+          "ex": "Mijn ouders komen vandaag.",
+          "exEn": "My parents are coming today.",
+          "blank": "ouders",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "family-vocab.4",
+          "fr": "Haar broer is jong.",
+          "en": "Her brother is young.",
+          "note": "Use family names when introducing relatives. The singular de ouder names a parent; de ouders means parents. Broer and zus refer to a brother and sister. Neef and nicht can have more than one family meaning depending on context.",
+          "ex": "Haar broer is jong.",
+          "exEn": "Her brother is young.",
+          "blank": "broer",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "family-vocab.5",
+          "fr": "Mijn zus heet Evi.",
+          "en": "My sister is named Evi.",
+          "note": "Use family names when introducing relatives. The singular de ouder names a parent; de ouders means parents. Broer and zus refer to a brother and sister. Neef and nicht can have more than one family meaning depending on context.",
+          "ex": "Mijn zus heet Evi.",
+          "exEn": "My sister is named Evi.",
+          "blank": "zus",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "family-vocab.6",
+          "fr": "Onze zoon is vier.",
+          "en": "Our son is four.",
+          "note": "Use family names when introducing relatives. The singular de ouder names a parent; de ouders means parents. Broer and zus refer to a brother and sister. Neef and nicht can have more than one family meaning depending on context.",
+          "ex": "Onze zoon is vier.",
+          "exEn": "Our son is four.",
+          "blank": "zoon",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "family-vocab.7",
+          "fr": "Hun dochter studeert.",
+          "en": "Their daughter is at university.",
+          "note": "Use family names when introducing relatives. The singular de ouder names a parent; de ouders means parents. Broer and zus refer to a brother and sister. Neef and nicht can have more than one family meaning depending on context.",
+          "ex": "Hun dochter studeert.",
+          "exEn": "Their daughter is at university.",
+          "blank": "dochter",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "family-vocab.8",
+          "fr": "Mijn oma lacht.",
+          "en": "My grandma is laughing.",
+          "note": "Use family names when introducing relatives. The singular de ouder names a parent; de ouders means parents. Broer and zus refer to a brother and sister. Neef and nicht can have more than one family meaning depending on context.",
+          "ex": "Mijn oma lacht.",
+          "exEn": "My grandma is laughing.",
+          "blank": "oma",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "family-vocab.9",
+          "fr": "Opa leest de krant.",
+          "en": "Grandpa reads the paper.",
+          "note": "Use family names when introducing relatives. The singular de ouder names a parent; de ouders means parents. Broer and zus refer to a brother and sister. Neef and nicht can have more than one family meaning depending on context.",
+          "ex": "Opa leest de krant.",
+          "exEn": "Grandpa reads the paper.",
+          "blank": "Opa",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "family-vocab.10",
+          "fr": "Mijn oom woont dichtbij.",
+          "en": "My uncle lives nearby.",
+          "note": "Use family names when introducing relatives. The singular de ouder names a parent; de ouders means parents. Broer and zus refer to a brother and sister. Neef and nicht can have more than one family meaning depending on context.",
+          "ex": "Mijn oom woont dichtbij.",
+          "exEn": "My uncle lives nearby.",
+          "blank": "oom",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "family-vocab.p1",
+          "fr": "Mijn ouders komen vandaag.",
+          "en": "parents",
+          "ex": "Mijn ouders komen vandaag.",
+          "exEn": "My parents are coming today.",
+          "options": [
+            "children",
+            "grandparents",
+            "sisters"
+          ],
+          "mode": "recognition",
+          "ask": "In this sentence, what does “ouders” mean?"
+        },
+        {
+          "id": "family-vocab.p2",
+          "fr": "Hun dochter studeert.",
+          "en": "daughter",
+          "ex": "Hun dochter studeert.",
+          "exEn": "Their daughter is at university.",
+          "options": [
+            "aunt",
+            "mother",
+            "sister"
+          ],
+          "mode": "recognition",
+          "ask": "In this sentence, what does “dochter” mean?"
+        },
+        {
+          "id": "family-vocab.p3",
+          "fr": "Ik ga met mijn tante.",
+          "en": "aunt",
+          "ex": "Ik ga met mijn tante.",
+          "exEn": "I'm going with my aunt.",
+          "options": [
+            "uncle",
+            "sister",
+            "daughter"
+          ],
+          "mode": "recognition",
+          "ask": "In this sentence, what does “tante” mean?"
+        }
+      ]
+    },
+    {
+      "id": "food-drink-vocab",
+      "category": "vocabulary",
+      "level": "A1",
+      "teaching": {
+        "rule": "Learn the words for food together with typical servings, as in een glas water or een kop koffie. A bare food name can refer to an amount of it, while an item such as een ei is countable.",
+        "examples": [
+          {
+            "fr": "Ik drink een glas water.",
+            "en": "I drink a glass of water.",
+            "note": "Learn the words for food together with typical servings, as in een glas water or een kop koffie. A bare food name can refer to an amount of it, while an item such as een ei is countable."
+          },
+          {
+            "fr": "Een kop koffie, graag.",
+            "en": "A cup of coffee, please.",
+            "note": "Learn the words for food together with typical servings, as in een glas water or een kop koffie. A bare food name can refer to an amount of it, while an item such as een ei is countable."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ik eet een ei.",
+            "en": "I'm eating an egg.",
+            "note": "Learn the words for food together with typical servings, as in een glas water or een kop koffie. A bare food name can refer to an amount of it, while an item such as een ei is countable."
+          }
+        ],
+        "commonMistake": "De boter is butter; een boterham is a slice of bread, possibly with something on it. Use the whole word to decide which food someone wants."
+      },
+      "items": [
+        {
+          "id": "food-drink-vocab.1",
+          "fr": "Ik drink een glas water.",
+          "en": "I drink a glass of water.",
+          "note": "Learn the words for food together with typical servings, as in een glas water or een kop koffie. A bare food name can refer to an amount of it, while an item such as een ei is countable.",
+          "ex": "Ik drink een glas water.",
+          "exEn": "I drink a glass of water.",
+          "blank": "water",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "food-drink-vocab.2",
+          "fr": "Een kop koffie, graag.",
+          "en": "A cup of coffee, please.",
+          "note": "Learn the words for food together with typical servings, as in een glas water or een kop koffie. A bare food name can refer to an amount of it, while an item such as een ei is countable.",
+          "ex": "Een kop koffie, graag.",
+          "exEn": "A cup of coffee, please.",
+          "blank": "koffie",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "food-drink-vocab.3",
+          "fr": "Ik eet een ei.",
+          "en": "I'm eating an egg.",
+          "note": "Learn the words for food together with typical servings, as in een glas water or een kop koffie. A bare food name can refer to an amount of it, while an item such as een ei is countable.",
+          "ex": "Ik eet een ei.",
+          "exEn": "I'm eating an egg.",
+          "blank": "ei",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "food-drink-vocab.4",
+          "fr": "Wij kopen vers brood.",
+          "en": "We buy fresh bread.",
+          "note": "Learn the words for food together with typical servings, as in een glas water or een kop koffie. A bare food name can refer to an amount of it, while an item such as een ei is countable.",
+          "ex": "Wij kopen vers brood.",
+          "exEn": "We buy fresh bread.",
+          "blank": "brood",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "food-drink-vocab.5",
+          "fr": "Er staat melk in de koelkast.",
+          "en": "There is milk in the fridge.",
+          "note": "Learn the words for food together with typical servings, as in een glas water or een kop koffie. A bare food name can refer to an amount of it, while an item such as een ei is countable.",
+          "ex": "Er staat melk in de koelkast.",
+          "exEn": "There is milk in the fridge.",
+          "blank": "melk",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "food-drink-vocab.6",
+          "fr": "Hij kookt rijst.",
+          "en": "He cooks rice.",
+          "note": "Learn the words for food together with typical servings, as in een glas water or een kop koffie. A bare food name can refer to an amount of it, while an item such as een ei is countable.",
+          "ex": "Hij kookt rijst.",
+          "exEn": "He cooks rice.",
+          "blank": "rijst",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "food-drink-vocab.7",
+          "fr": "Wil je wat kaas?",
+          "en": "Would you like some cheese?",
+          "note": "Learn the words for food together with typical servings, as in een glas water or een kop koffie. A bare food name can refer to an amount of it, while an item such as een ei is countable.",
+          "ex": "Wil je wat kaas?",
+          "exEn": "Would you like some cheese?",
+          "blank": "kaas",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "food-drink-vocab.8",
+          "fr": "De soep is warm.",
+          "en": "The soup is warm.",
+          "note": "Learn the words for food together with typical servings, as in een glas water or een kop koffie. A bare food name can refer to an amount of it, while an item such as een ei is countable.",
+          "ex": "De soep is warm.",
+          "exEn": "The soup is warm.",
+          "blank": "soep",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "food-drink-vocab.9",
+          "fr": "Ze snijdt een appel.",
+          "en": "She cuts an apple.",
+          "note": "Learn the words for food together with typical servings, as in een glas water or een kop koffie. A bare food name can refer to an amount of it, while an item such as een ei is countable.",
+          "ex": "Ze snijdt een appel.",
+          "exEn": "She cuts an apple.",
+          "blank": "appel",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "food-drink-vocab.10",
+          "fr": "Ik neem een boterham.",
+          "en": "I'll take a slice of bread.",
+          "note": "Learn the words for food together with typical servings, as in een glas water or een kop koffie. A bare food name can refer to an amount of it, while an item such as een ei is countable.",
+          "ex": "Ik neem een boterham.",
+          "exEn": "I'll take a slice of bread.",
+          "blank": "boterham",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "food-drink-vocab.p1",
+          "fr": "Ik eet een ei.",
+          "en": "egg",
+          "ex": "Ik eet een ei.",
+          "exEn": "I'm eating an egg.",
+          "options": [
+            "apple",
+            "onion",
+            "orange"
+          ],
+          "mode": "recognition",
+          "ask": "In this sentence, what does “ei” mean?"
+        },
+        {
+          "id": "food-drink-vocab.p2",
+          "fr": "Wil je wat kaas?",
+          "en": "cheese",
+          "ex": "Wil je wat kaas?",
+          "exEn": "Would you like some cheese?",
+          "options": [
+            "milk",
+            "rice",
+            "bread"
+          ],
+          "mode": "recognition",
+          "ask": "In this sentence, what does “kaas” mean?"
+        },
+        {
+          "id": "food-drink-vocab.p3",
+          "fr": "Doe wat boter op het brood.",
+          "en": "butter",
+          "ex": "Doe wat boter op het brood.",
+          "exEn": "Put some butter on the bread.",
+          "options": [
+            "cheese",
+            "jam",
+            "salt"
+          ],
+          "mode": "recognition",
+          "ask": "In this sentence, what does “boter” mean?"
+        }
+      ]
+    },
+    {
+      "id": "home-vocab",
+      "category": "vocabulary",
+      "level": "A1",
+      "teaching": {
+        "rule": "Learn names for rooms and furniture. De kamer usually means a room, while de woning is a whole home. Dutch compounds often identify a room by the activity that takes place there.",
+        "examples": [
+          {
+            "fr": "Onze keuken is klein.",
+            "en": "Our kitchen is small.",
+            "note": "Learn names for rooms and furniture. De kamer usually means a room, while de woning is a whole home. Dutch compounds often identify a room by the activity that takes place there."
+          },
+          {
+            "fr": "Hij zit in de woonkamer.",
+            "en": "He is sitting in the living room.",
+            "note": "Learn names for rooms and furniture. De kamer usually means a room, while de woning is a whole home. Dutch compounds often identify a room by the activity that takes place there."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Mijn slaapkamer is boven.",
+            "en": "My bedroom is upstairs.",
+            "note": "Learn names for rooms and furniture. De kamer usually means a room, while de woning is a whole home. Dutch compounds often identify a room by the activity that takes place there."
+          }
+        ],
+        "commonMistake": "A kast often means a cupboard or wardrobe, depending on what it holds. A kist is a chest or box rather than a usual wardrobe."
+      },
+      "items": [
+        {
+          "id": "home-vocab.1",
+          "fr": "Onze keuken is klein.",
+          "en": "Our kitchen is small.",
+          "note": "Learn names for rooms and furniture. De kamer usually means a room, while de woning is a whole home. Dutch compounds often identify a room by the activity that takes place there.",
+          "ex": "Onze keuken is klein.",
+          "exEn": "Our kitchen is small.",
+          "blank": "keuken",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "home-vocab.2",
+          "fr": "Hij zit in de woonkamer.",
+          "en": "He is sitting in the living room.",
+          "note": "Learn names for rooms and furniture. De kamer usually means a room, while de woning is a whole home. Dutch compounds often identify a room by the activity that takes place there.",
+          "ex": "Hij zit in de woonkamer.",
+          "exEn": "He is sitting in the living room.",
+          "blank": "woonkamer",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "home-vocab.3",
+          "fr": "Mijn slaapkamer is boven.",
+          "en": "My bedroom is upstairs.",
+          "note": "Learn names for rooms and furniture. De kamer usually means a room, while de woning is a whole home. Dutch compounds often identify a room by the activity that takes place there.",
+          "ex": "Mijn slaapkamer is boven.",
+          "exEn": "My bedroom is upstairs.",
+          "blank": "slaapkamer",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "home-vocab.4",
+          "fr": "De badkamer is vrij.",
+          "en": "The bathroom is free.",
+          "note": "Learn names for rooms and furniture. De kamer usually means a room, while de woning is a whole home. Dutch compounds often identify a room by the activity that takes place there.",
+          "ex": "De badkamer is vrij.",
+          "exEn": "The bathroom is free.",
+          "blank": "badkamer",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "home-vocab.5",
+          "fr": "De jas hangt in de gang.",
+          "en": "The coat is hanging in the hallway.",
+          "note": "Learn names for rooms and furniture. De kamer usually means a room, while de woning is a whole home. Dutch compounds often identify a room by the activity that takes place there.",
+          "ex": "De jas hangt in de gang.",
+          "exEn": "The coat is hanging in the hallway.",
+          "blank": "gang",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "home-vocab.6",
+          "fr": "Het boek ligt op het bed.",
+          "en": "The book is on the bed.",
+          "note": "Learn names for rooms and furniture. De kamer usually means a room, while de woning is a whole home. Dutch compounds often identify a room by the activity that takes place there.",
+          "ex": "Het boek ligt op het bed.",
+          "exEn": "The book is on the bed.",
+          "blank": "bed",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "home-vocab.7",
+          "fr": "Ze zit op de bank.",
+          "en": "She sits on the sofa.",
+          "note": "Learn names for rooms and furniture. De kamer usually means a room, while de woning is a whole home. Dutch compounds often identify a room by the activity that takes place there.",
+          "ex": "Ze zit op de bank.",
+          "exEn": "She sits on the sofa.",
+          "blank": "bank",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "home-vocab.8",
+          "fr": "De kopjes staan in de kast.",
+          "en": "The cups are in the cupboard.",
+          "note": "Learn names for rooms and furniture. De kamer usually means a room, while de woning is a whole home. Dutch compounds often identify a room by the activity that takes place there.",
+          "ex": "De kopjes staan in de kast.",
+          "exEn": "The cups are in the cupboard.",
+          "blank": "kast",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "home-vocab.9",
+          "fr": "De stoel is kapot.",
+          "en": "The chair is broken.",
+          "note": "Learn names for rooms and furniture. De kamer usually means a room, while de woning is a whole home. Dutch compounds often identify a room by the activity that takes place there.",
+          "ex": "De stoel is kapot.",
+          "exEn": "The chair is broken.",
+          "blank": "stoel",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "home-vocab.10",
+          "fr": "We zitten op het balkon.",
+          "en": "We are sitting on the balcony.",
+          "note": "Learn names for rooms and furniture. De kamer usually means a room, while de woning is a whole home. Dutch compounds often identify a room by the activity that takes place there.",
+          "ex": "We zitten op het balkon.",
+          "exEn": "We are sitting on the balcony.",
+          "blank": "balkon",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "home-vocab.p1",
+          "fr": "De badkamer is vrij.",
+          "en": "bathroom",
+          "ex": "De badkamer is vrij.",
+          "exEn": "The bathroom is free.",
+          "options": [
+            "kitchen",
+            "bedroom",
+            "hallway"
+          ],
+          "mode": "recognition",
+          "ask": "In this sentence, what does “badkamer” mean?"
+        },
+        {
+          "id": "home-vocab.p2",
+          "fr": "Ze zit op de bank.",
+          "en": "sofa",
+          "ex": "Ze zit op de bank.",
+          "exEn": "She sits on the sofa.",
+          "options": [
+            "table",
+            "floor",
+            "bed"
+          ],
+          "mode": "recognition",
+          "ask": "In this sentence, what does “bank” mean?"
+        },
+        {
+          "id": "home-vocab.p3",
+          "fr": "Ik zoek de voordeur.",
+          "en": "front door",
+          "ex": "Ik zoek de voordeur.",
+          "exEn": "I'm looking for the front door.",
+          "options": [
+            "balcony",
+            "backyard",
+            "bathroom"
+          ],
+          "mode": "recognition",
+          "ask": "In this sentence, what does “voordeur” mean?"
+        }
+      ]
+    },
+    {
+      "id": "colors-vocab",
+      "category": "vocabulary",
+      "level": "A1",
+      "teaching": {
+        "rule": "Name a color after zijn without adding an adjective ending. De tas is blauw and de tassen zijn blauw have the same color form. This lets you identify objects or clothes by color.",
+        "examples": [
+          {
+            "fr": "De koffer is rood.",
+            "en": "The suitcase is red.",
+            "note": "Name a color after zijn without adding an adjective ending. De tas is blauw and de tassen zijn blauw have the same color form. This lets you identify objects or clothes by color."
+          },
+          {
+            "fr": "De tassen zijn blauw.",
+            "en": "The bags are blue.",
+            "note": "Name a color after zijn without adding an adjective ending. De tas is blauw and de tassen zijn blauw have the same color form. This lets you identify objects or clothes by color."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "De jas is groen.",
+            "en": "The jacket is green.",
+            "note": "Name a color after zijn without adding an adjective ending. De tas is blauw and de tassen zijn blauw have the same color form. This lets you identify objects or clothes by color."
+          }
+        ],
+        "commonMistake": "Do not add -e to the color after is or zijn. The adjective in de groene fiets comes before the noun and follows a different pattern."
+      },
+      "items": [
+        {
+          "id": "colors-vocab.1",
+          "fr": "De koffer is rood.",
+          "en": "The suitcase is red.",
+          "note": "Name a color after zijn without adding an adjective ending. De tas is blauw and de tassen zijn blauw have the same color form. This lets you identify objects or clothes by color.",
+          "ex": "De koffer is rood.",
+          "exEn": "The suitcase is red.",
+          "blank": "rood",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "colors-vocab.2",
+          "fr": "De tassen zijn blauw.",
+          "en": "The bags are blue.",
+          "note": "Name a color after zijn without adding an adjective ending. De tas is blauw and de tassen zijn blauw have the same color form. This lets you identify objects or clothes by color.",
+          "ex": "De tassen zijn blauw.",
+          "exEn": "The bags are blue.",
+          "blank": "blauw",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "colors-vocab.3",
+          "fr": "De jas is groen.",
+          "en": "The jacket is green.",
+          "note": "Name a color after zijn without adding an adjective ending. De tas is blauw and de tassen zijn blauw have the same color form. This lets you identify objects or clothes by color.",
+          "ex": "De jas is groen.",
+          "exEn": "The jacket is green.",
+          "blank": "groen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "colors-vocab.4",
+          "fr": "De banaan is geel.",
+          "en": "The banana is yellow.",
+          "note": "Name a color after zijn without adding an adjective ending. De tas is blauw and de tassen zijn blauw have the same color form. This lets you identify objects or clothes by color.",
+          "ex": "De banaan is geel.",
+          "exEn": "The banana is yellow.",
+          "blank": "geel",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "colors-vocab.5",
+          "fr": "De deur is zwart.",
+          "en": "The door is black.",
+          "note": "Name a color after zijn without adding an adjective ending. De tas is blauw and de tassen zijn blauw have the same color form. This lets you identify objects or clothes by color.",
+          "ex": "De deur is zwart.",
+          "exEn": "The door is black.",
+          "blank": "zwart",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "colors-vocab.6",
+          "fr": "Een wolk is wit.",
+          "en": "A cloud is white.",
+          "note": "Name a color after zijn without adding an adjective ending. De tas is blauw and de tassen zijn blauw have the same color form. This lets you identify objects or clothes by color.",
+          "ex": "Een wolk is wit.",
+          "exEn": "A cloud is white.",
+          "blank": "wit",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "colors-vocab.7",
+          "fr": "Mijn schoenen zijn bruin.",
+          "en": "My shoes are brown.",
+          "note": "Name a color after zijn without adding an adjective ending. De tas is blauw and de tassen zijn blauw have the same color form. This lets you identify objects or clothes by color.",
+          "ex": "Mijn schoenen zijn bruin.",
+          "exEn": "My shoes are brown.",
+          "blank": "bruin",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "colors-vocab.8",
+          "fr": "De muren zijn grijs.",
+          "en": "The walls are gray.",
+          "note": "Name a color after zijn without adding an adjective ending. De tas is blauw and de tassen zijn blauw have the same color form. This lets you identify objects or clothes by color.",
+          "ex": "De muren zijn grijs.",
+          "exEn": "The walls are gray.",
+          "blank": "grijs",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "colors-vocab.9",
+          "fr": "De bal is oranje.",
+          "en": "The ball is orange.",
+          "note": "Name a color after zijn without adding an adjective ending. De tas is blauw and de tassen zijn blauw have the same color form. This lets you identify objects or clothes by color.",
+          "ex": "De bal is oranje.",
+          "exEn": "The ball is orange.",
+          "blank": "oranje",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "colors-vocab.10",
+          "fr": "De bloemen zijn roze.",
+          "en": "The flowers are pink.",
+          "note": "Name a color after zijn without adding an adjective ending. De tas is blauw and de tassen zijn blauw have the same color form. This lets you identify objects or clothes by color.",
+          "ex": "De bloemen zijn roze.",
+          "exEn": "The flowers are pink.",
+          "blank": "roze",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "colors-vocab.p1",
+          "fr": "De banaan is geel.",
+          "en": "yellow",
+          "ex": "De banaan is geel.",
+          "exEn": "The banana is yellow.",
+          "options": [
+            "green",
+            "pink",
+            "gray"
+          ],
+          "mode": "recognition",
+          "ask": "In this sentence, what does “geel” mean?"
+        },
+        {
+          "id": "colors-vocab.p2",
+          "fr": "De muren zijn grijs.",
+          "en": "gray",
+          "ex": "De muren zijn grijs.",
+          "exEn": "The walls are gray.",
+          "options": [
+            "yellow",
+            "black",
+            "white"
+          ],
+          "mode": "recognition",
+          "ask": "In this sentence, what does “grijs” mean?"
+        },
+        {
+          "id": "colors-vocab.p3",
+          "fr": "Haar muts is blauw.",
+          "en": "blue",
+          "ex": "Haar muts is blauw.",
+          "exEn": "Her cap is blue.",
+          "options": [
+            "brown",
+            "green",
+            "red"
+          ],
+          "mode": "recognition",
+          "ask": "In this sentence, what does “blauw” mean?"
+        }
+      ]
     }
   ]
 }

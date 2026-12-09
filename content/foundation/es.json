@@ -16978,6 +16978,1449 @@
           "testable": true
         }
       ]
+    },
+    {
+      "id": "everyday-connectors",
+      "category": "phrasing",
+      "level": "A2",
+      "teaching": {
+        "rule": "Use y to add, pero to contrast and porque to give a reason. Después, luego and entonces help order events or show a result. Before a word beginning with an i sound, y usually becomes e, as in español e italiano.",
+        "examples": [
+          {
+            "fr": "Hablo español e italiano.",
+            "en": "I speak Spanish and Italian.",
+            "note": "Use y to add, pero to contrast and porque to give a reason. Después, luego and entonces help order events or show a result. Before a word beginning with an i sound, y usually becomes e, as in español e italiano."
+          },
+          {
+            "fr": "Compré pan y huevos.",
+            "en": "I bought bread and eggs.",
+            "note": "Use y to add, pero to contrast and porque to give a reason. Después, luego and entonces help order events or show a result. Before a word beginning with an i sound, y usually becomes e, as in español e italiano."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Quiero ir, pero estoy cansada.",
+            "en": "I want to go, but I'm tired.",
+            "note": "Use y to add, pero to contrast and porque to give a reason. Después, luego and entonces help order events or show a result. Before a word beginning with an i sound, y usually becomes e, as in español e italiano."
+          }
+        ],
+        "commonMistake": "The change depends on the sound. Use e before italiano but y before hielo, whose first sound is like y."
+      },
+      "probes": [
+        {
+          "id": "everyday-connectors.p1",
+          "fr": "Habla inglés ___ italiano. (and)",
+          "en": "e",
+          "ex": "Ella habla inglés e italiano.",
+          "exEn": "She speaks English and Italian.",
+          "options": [
+            "y",
+            "o",
+            "pero"
+          ]
+        },
+        {
+          "id": "everyday-connectors.p2",
+          "fr": "Estoy en casa ___ tengo fiebre. (because)",
+          "en": "porque",
+          "ex": "Hoy estoy en casa porque tengo fiebre.",
+          "exEn": "I'm home today because I have a fever.",
+          "options": [
+            "pero",
+            "después",
+            "o"
+          ]
+        },
+        {
+          "id": "everyday-connectors.p3",
+          "fr": "Quiero salir, ___ estoy enfermo. (but)",
+          "en": "pero",
+          "ex": "Quiero salir, pero estoy enfermo.",
+          "exEn": "I want to go out, but I'm sick.",
+          "options": [
+            "porque",
+            "entonces",
+            "e"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "everyday-connectors.1",
+          "fr": "Hablo español e italiano.",
+          "en": "I speak Spanish and Italian.",
+          "note": "Use y to add, pero to contrast and porque to give a reason. Después, luego and entonces help order events or show a result. Before a word beginning with an i sound, y usually becomes e, as in español e italiano.",
+          "ex": "Hablo español e italiano.",
+          "exEn": "I speak Spanish and Italian.",
+          "blank": "e",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-connectors.2",
+          "fr": "Compré pan y huevos.",
+          "en": "I bought bread and eggs.",
+          "note": "Use y to add, pero to contrast and porque to give a reason. Después, luego and entonces help order events or show a result. Before a word beginning with an i sound, y usually becomes e, as in español e italiano.",
+          "ex": "Compré pan y huevos.",
+          "exEn": "I bought bread and eggs.",
+          "blank": "y",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-connectors.3",
+          "fr": "Quiero ir, pero estoy cansada.",
+          "en": "I want to go, but I'm tired.",
+          "note": "Use y to add, pero to contrast and porque to give a reason. Después, luego and entonces help order events or show a result. Before a word beginning with an i sound, y usually becomes e, as in español e italiano.",
+          "ex": "Quiero ir, pero estoy cansada.",
+          "exEn": "I want to go, but I'm tired.",
+          "blank": "pero",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-connectors.4",
+          "fr": "Me quedo en casa porque llueve.",
+          "en": "I'm staying home because it's raining.",
+          "note": "Use y to add, pero to contrast and porque to give a reason. Después, luego and entonces help order events or show a result. Before a word beginning with an i sound, y usually becomes e, as in español e italiano.",
+          "ex": "Me quedo en casa porque llueve.",
+          "exEn": "I'm staying home because it's raining.",
+          "blank": "porque",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-connectors.5",
+          "fr": "Primero leo y después escribo.",
+          "en": "First I read and then I write.",
+          "note": "Use y to add, pero to contrast and porque to give a reason. Después, luego and entonces help order events or show a result. Before a word beginning with an i sound, y usually becomes e, as in español e italiano.",
+          "ex": "Primero leo y después escribo.",
+          "exEn": "First I read and then I write.",
+          "blank": "después",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-connectors.6",
+          "fr": "No había tren, entonces fuimos a pie.",
+          "en": "There was no train, so we walked.",
+          "note": "Use y to add, pero to contrast and porque to give a reason. Después, luego and entonces help order events or show a result. Before a word beginning with an i sound, y usually becomes e, as in español e italiano.",
+          "ex": "No había tren, entonces fuimos a pie.",
+          "exEn": "There was no train, so we walked.",
+          "blank": "entonces",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-connectors.7",
+          "fr": "Comimos y luego salimos.",
+          "en": "We ate and then left.",
+          "note": "Use y to add, pero to contrast and porque to give a reason. Después, luego and entonces help order events or show a result. Before a word beginning with an i sound, y usually becomes e, as in español e italiano.",
+          "ex": "Comimos y luego salimos.",
+          "exEn": "We ate and then left.",
+          "blank": "luego",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-connectors.8",
+          "fr": "Vienen madre e hija.",
+          "en": "Mother and daughter are coming.",
+          "note": "Use y to add, pero to contrast and porque to give a reason. Después, luego and entonces help order events or show a result. Before a word beginning with an i sound, y usually becomes e, as in español e italiano.",
+          "ex": "Vienen madre e hija.",
+          "exEn": "Mother and daughter are coming.",
+          "blank": "e",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-connectors.9",
+          "fr": "La mesa es pequeña, pero sirve.",
+          "en": "The table is small, but it works.",
+          "note": "Use y to add, pero to contrast and porque to give a reason. Después, luego and entonces help order events or show a result. Before a word beginning with an i sound, y usually becomes e, as in español e italiano.",
+          "ex": "La mesa es pequeña, pero sirve.",
+          "exEn": "The table is small, but it works.",
+          "blank": "pero",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-connectors.10",
+          "fr": "El vaso tiene agua y hielo.",
+          "en": "The glass contains water and ice.",
+          "note": "Use y to add, pero to contrast and porque to give a reason. Después, luego and entonces help order events or show a result. Before a word beginning with an i sound, y usually becomes e, as in español e italiano.",
+          "ex": "El vaso tiene agua y hielo.",
+          "exEn": "The glass contains water and ice.",
+          "blank": "y",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "invitations-and-arrangements",
+      "category": "phrasing",
+      "level": "A2",
+      "teaching": {
+        "rule": "Invite someone with ¿Quieres…? or ¿Te gustaría…? Agree on the day, time and place. You can accept with Sí, con gusto, or politely decline and offer another time. Use a clear alternative if you need to change a plan.",
+        "examples": [
+          {
+            "fr": "¿Quieres venir a cenar?",
+            "en": "Would you like to come for dinner?",
+            "note": "Invite someone with ¿Quieres…? or ¿Te gustaría…? Agree on the day, time and place. You can accept with Sí, con gusto, or politely decline and offer another time. Use a clear alternative if you need to change a plan."
+          },
+          {
+            "fr": "Sí, con mucho gusto.",
+            "en": "Yes, I'd be happy to.",
+            "note": "Invite someone with ¿Quieres…? or ¿Te gustaría…? Agree on the day, time and place. You can accept with Sí, con gusto, or politely decline and offer another time. Use a clear alternative if you need to change a plan."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Lo siento, hoy no puedo.",
+            "en": "I'm sorry, I can't today.",
+            "note": "Invite someone with ¿Quieres…? or ¿Te gustaría…? Agree on the day, time and place. You can accept with Sí, con gusto, or politely decline and offer another time. Use a clear alternative if you need to change a plan."
+          }
+        ],
+        "commonMistake": "Quedamos a las seis fixes a time. Quedamos en la plaza fixes a place. Make both details explicit if a friend needs to find you."
+      },
+      "probes": [
+        {
+          "id": "invitations-and-arrangements.p1",
+          "fr": "¿Vienes a cenar el viernes?",
+          "en": "Sí, con gusto.",
+          "ex": "Me encantaría ir a cenar.",
+          "exEn": "I'd love to come for dinner.",
+          "options": [
+            "No puedo ese día.",
+            "Lo siento, estoy fuera.",
+            "Ese día tengo que trabajar."
+          ],
+          "ask": "Which response accepts the invitation?"
+        },
+        {
+          "id": "invitations-and-arrangements.p2",
+          "fr": "Nos vemos ___ las siete. (time)",
+          "en": "a",
+          "ex": "Nos vemos a las siete.",
+          "exEn": "See you at seven.",
+          "options": [
+            "de",
+            "por",
+            "hasta"
+          ]
+        },
+        {
+          "id": "invitations-and-arrangements.p3",
+          "fr": "¿Vamos el lunes?",
+          "en": "¿Qué tal el martes?",
+          "ex": "Mejor el martes.",
+          "exEn": "Tuesday is better.",
+          "options": [
+            "Sí, el lunes.",
+            "Sí, ese mismo día.",
+            "Nos vemos el lunes."
+          ],
+          "ask": "Which response proposes a different day?"
+        }
+      ],
+      "items": [
+        {
+          "id": "invitations-and-arrangements.1",
+          "fr": "¿Quieres venir a cenar?",
+          "en": "Would you like to come for dinner?",
+          "note": "Invite someone with ¿Quieres…? or ¿Te gustaría…? Agree on the day, time and place. You can accept with Sí, con gusto, or politely decline and offer another time. Use a clear alternative if you need to change a plan.",
+          "ex": "¿Quieres venir a cenar?",
+          "exEn": "Would you like to come for dinner?",
+          "blank": "venir",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "invitations-and-arrangements.2",
+          "fr": "Sí, con mucho gusto.",
+          "en": "Yes, I'd be happy to.",
+          "note": "Invite someone with ¿Quieres…? or ¿Te gustaría…? Agree on the day, time and place. You can accept with Sí, con gusto, or politely decline and offer another time. Use a clear alternative if you need to change a plan.",
+          "ex": "Sí, con mucho gusto.",
+          "exEn": "Yes, I'd be happy to.",
+          "blank": "gusto",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "invitations-and-arrangements.3",
+          "fr": "Lo siento, hoy no puedo.",
+          "en": "I'm sorry, I can't today.",
+          "note": "Invite someone with ¿Quieres…? or ¿Te gustaría…? Agree on the day, time and place. You can accept with Sí, con gusto, or politely decline and offer another time. Use a clear alternative if you need to change a plan.",
+          "ex": "Lo siento, hoy no puedo.",
+          "exEn": "I'm sorry, I can't today.",
+          "blank": "hoy",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "invitations-and-arrangements.4",
+          "fr": "¿Qué tal el sábado?",
+          "en": "How about Saturday?",
+          "note": "Invite someone with ¿Quieres…? or ¿Te gustaría…? Agree on the day, time and place. You can accept with Sí, con gusto, or politely decline and offer another time. Use a clear alternative if you need to change a plan.",
+          "ex": "¿Qué tal el sábado?",
+          "exEn": "How about Saturday?",
+          "blank": "sábado",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "invitations-and-arrangements.5",
+          "fr": "Quedamos a las seis.",
+          "en": "Let's meet at six.",
+          "note": "Invite someone with ¿Quieres…? or ¿Te gustaría…? Agree on the day, time and place. You can accept with Sí, con gusto, or politely decline and offer another time. Use a clear alternative if you need to change a plan.",
+          "ex": "Quedamos a las seis.",
+          "exEn": "Let's meet at six.",
+          "blank": "seis",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "invitations-and-arrangements.6",
+          "fr": "Nos vemos en la plaza.",
+          "en": "Let's meet in the square.",
+          "note": "Invite someone with ¿Quieres…? or ¿Te gustaría…? Agree on the day, time and place. You can accept with Sí, con gusto, or politely decline and offer another time. Use a clear alternative if you need to change a plan.",
+          "ex": "Nos vemos en la plaza.",
+          "exEn": "Let's meet in the square.",
+          "blank": "plaza",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "invitations-and-arrangements.7",
+          "fr": "¿Te va bien mañana?",
+          "en": "Does tomorrow work for you?",
+          "note": "Invite someone with ¿Quieres…? or ¿Te gustaría…? Agree on the day, time and place. You can accept with Sí, con gusto, or politely decline and offer another time. Use a clear alternative if you need to change a plan.",
+          "ex": "¿Te va bien mañana?",
+          "exEn": "Does tomorrow work for you?",
+          "blank": "mañana",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "invitations-and-arrangements.8",
+          "fr": "¿Podemos cambiar la hora?",
+          "en": "Can we change the time?",
+          "note": "Invite someone with ¿Quieres…? or ¿Te gustaría…? Agree on the day, time and place. You can accept with Sí, con gusto, or politely decline and offer another time. Use a clear alternative if you need to change a plan.",
+          "ex": "¿Podemos cambiar la hora?",
+          "exEn": "Can we change the time?",
+          "blank": "hora",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "invitations-and-arrangements.9",
+          "fr": "Llego diez minutos tarde.",
+          "en": "I'm arriving ten minutes late.",
+          "note": "Invite someone with ¿Quieres…? or ¿Te gustaría…? Agree on the day, time and place. You can accept with Sí, con gusto, or politely decline and offer another time. Use a clear alternative if you need to change a plan.",
+          "ex": "Llego diez minutos tarde.",
+          "exEn": "I'm arriving ten minutes late.",
+          "blank": "tarde",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "invitations-and-arrangements.10",
+          "fr": "Gracias por invitarme.",
+          "en": "Thanks for inviting me.",
+          "note": "Invite someone with ¿Quieres…? or ¿Te gustaría…? Agree on the day, time and place. You can accept with Sí, con gusto, or politely decline and offer another time. Use a clear alternative if you need to change a plan.",
+          "ex": "Gracias por invitarme.",
+          "exEn": "Thanks for inviting me.",
+          "blank": "invitarme",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "online-transactions",
+      "category": "phrasing",
+      "level": "A2",
+      "teaching": {
+        "rule": "When ordering or booking online, look for the action named on each button. Añadir puts something in your cart, pagar pays, and confirmar records a choice. A form may give instructions as an infinitive or as a polite command.",
+        "examples": [
+          {
+            "fr": "Añadir al carrito.",
+            "en": "Add to cart.",
+            "note": "When ordering or booking online, look for the action named on each button. Añadir puts something in your cart, pagar pays, and confirmar records a choice. A form may give instructions as an infinitive or as a polite command."
+          },
+          {
+            "fr": "Confirme su dirección.",
+            "en": "Confirm your address.",
+            "note": "When ordering or booking online, look for the action named on each button. Añadir puts something in your cart, pagar pays, and confirmar records a choice. A form may give instructions as an infinitive or as a polite command."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Elija una fecha.",
+            "en": "Choose a date.",
+            "note": "When ordering or booking online, look for the action named on each button. Añadir puts something in your cart, pagar pays, and confirmar records a choice. A form may give instructions as an infinitive or as a polite command."
+          }
+        ],
+        "commonMistake": "Cancelar usually backs out of the current operation. Confirmar continues with the choice shown. Read the item and total before confirming."
+      },
+      "probes": [
+        {
+          "id": "online-transactions.p1",
+          "fr": "Finalizar la compra",
+          "en": "Pagar",
+          "ex": "Pulse Pagar cuando esté listo.",
+          "exEn": "Press Pay when you are ready.",
+          "options": [
+            "Editar nombre",
+            "Buscar",
+            "Volver"
+          ],
+          "ask": "Which button pays for the items?"
+        },
+        {
+          "id": "online-transactions.p2",
+          "fr": "Introduzca su dirección de envío.",
+          "en": "shipping address",
+          "ex": "Escriba su dirección de envío.",
+          "exEn": "Enter your shipping address.",
+          "options": [
+            "date of birth",
+            "first name only",
+            "total price"
+          ],
+          "ask": "Which detail does the form request?"
+        },
+        {
+          "id": "online-transactions.p3",
+          "fr": "Para no seguir con el pedido, pulsa ___.",
+          "en": "Cancelar",
+          "ex": "Puedes cancelar el pedido.",
+          "exEn": "You can cancel the order.",
+          "options": [
+            "Pagar",
+            "Confirmar",
+            "Aceptar"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "online-transactions.1",
+          "fr": "Añadir al carrito.",
+          "en": "Add to cart.",
+          "note": "When ordering or booking online, look for the action named on each button. Añadir puts something in your cart, pagar pays, and confirmar records a choice. A form may give instructions as an infinitive or as a polite command.",
+          "ex": "Añadir al carrito.",
+          "exEn": "Add to cart.",
+          "blank": "Añadir",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "online-transactions.2",
+          "fr": "Confirme su dirección.",
+          "en": "Confirm your address.",
+          "note": "When ordering or booking online, look for the action named on each button. Añadir puts something in your cart, pagar pays, and confirmar records a choice. A form may give instructions as an infinitive or as a polite command.",
+          "ex": "Confirme su dirección.",
+          "exEn": "Confirm your address.",
+          "blank": "Confirme",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "online-transactions.3",
+          "fr": "Elija una fecha.",
+          "en": "Choose a date.",
+          "note": "When ordering or booking online, look for the action named on each button. Añadir puts something in your cart, pagar pays, and confirmar records a choice. A form may give instructions as an infinitive or as a polite command.",
+          "ex": "Elija una fecha.",
+          "exEn": "Choose a date.",
+          "blank": "Elija",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "online-transactions.4",
+          "fr": "Pulse el botón para pagar.",
+          "en": "Press the button to pay.",
+          "note": "When ordering or booking online, look for the action named on each button. Añadir puts something in your cart, pagar pays, and confirmar records a choice. A form may give instructions as an infinitive or as a polite command.",
+          "ex": "Pulse el botón para pagar.",
+          "exEn": "Press the button to pay.",
+          "blank": "pagar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "online-transactions.5",
+          "fr": "Quiero cancelar el pedido.",
+          "en": "I want to cancel the order.",
+          "note": "When ordering or booking online, look for the action named on each button. Añadir puts something in your cart, pagar pays, and confirmar records a choice. A form may give instructions as an infinitive or as a polite command.",
+          "ex": "Quiero cancelar el pedido.",
+          "exEn": "I want to cancel the order.",
+          "blank": "cancelar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "online-transactions.6",
+          "fr": "Recibí la confirmación por correo.",
+          "en": "I received confirmation by email.",
+          "note": "When ordering or booking online, look for the action named on each button. Añadir puts something in your cart, pagar pays, and confirmar records a choice. A form may give instructions as an infinitive or as a polite command.",
+          "ex": "Recibí la confirmación por correo.",
+          "exEn": "I received confirmation by email.",
+          "blank": "confirmación",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "online-transactions.7",
+          "fr": "Escriba su nombre completo.",
+          "en": "Enter your full name.",
+          "note": "When ordering or booking online, look for the action named on each button. Añadir puts something in your cart, pagar pays, and confirmar records a choice. A form may give instructions as an infinitive or as a polite command.",
+          "ex": "Escriba su nombre completo.",
+          "exEn": "Enter your full name.",
+          "blank": "nombre",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "online-transactions.8",
+          "fr": "Revise el total antes de pagar.",
+          "en": "Check the total before paying.",
+          "note": "When ordering or booking online, look for the action named on each button. Añadir puts something in your cart, pagar pays, and confirmar records a choice. A form may give instructions as an infinitive or as a polite command.",
+          "ex": "Revise el total antes de pagar.",
+          "exEn": "Check the total before paying.",
+          "blank": "total",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "online-transactions.9",
+          "fr": "El envío tarda dos días.",
+          "en": "Shipping takes two days.",
+          "note": "When ordering or booking online, look for the action named on each button. Añadir puts something in your cart, pagar pays, and confirmar records a choice. A form may give instructions as an infinitive or as a polite command.",
+          "ex": "El envío tarda dos días.",
+          "exEn": "Shipping takes two days.",
+          "blank": "envío",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "online-transactions.10",
+          "fr": "Mi reserva está confirmada.",
+          "en": "My reservation is confirmed.",
+          "note": "When ordering or booking online, look for the action named on each button. Añadir puts something in your cart, pagar pays, and confirmar records a choice. A form may give instructions as an infinitive or as a polite command.",
+          "ex": "Mi reserva está confirmada.",
+          "exEn": "My reservation is confirmed.",
+          "blank": "reserva",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "relaying-the-main-point",
+      "category": "phrasing",
+      "level": "A2",
+      "teaching": {
+        "rule": "To pass on the main point of a short message, identify what changed and what the listener needs to do. Retain the time, place or instruction that matters. Leave out side details that do not change the action.",
+        "examples": [
+          {
+            "fr": "El mensaje dice que hoy abren a las doce.",
+            "en": "The message says they open at noon today.",
+            "note": "To pass on the main point of a short message, identify what changed and what the listener needs to do. Retain the time, place or instruction that matters. Leave out side details that do not change the action."
+          },
+          {
+            "fr": "La clase cambia de sala.",
+            "en": "The class is moving to a different room.",
+            "note": "To pass on the main point of a short message, identify what changed and what the listener needs to do. Retain the time, place or instruction that matters. Leave out side details that do not change the action."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "El tren ahora sale del andén dos.",
+            "en": "The train now leaves from platform two.",
+            "note": "To pass on the main point of a short message, identify what changed and what the listener needs to do. Retain the time, place or instruction that matters. Leave out side details that do not change the action."
+          }
+        ],
+        "commonMistake": "A message saying the shop opens later changes the opening time. It does not mean the shop is closed for the whole day."
+      },
+      "probes": [
+        {
+          "id": "relaying-the-main-point.p1",
+          "fr": "Por obras, la entrada principal está cerrada. Entre por la puerta de atrás.",
+          "en": "use the back entrance",
+          "ex": "Hay que entrar por detrás.",
+          "exEn": "We need to go in from the back.",
+          "options": [
+            "use the main entrance",
+            "come next week",
+            "leave the building"
+          ],
+          "ask": "What should your friend do?"
+        },
+        {
+          "id": "relaying-the-main-point.p2",
+          "fr": "La clase sigue mañana, pero en la sala cuatro en lugar de la dos.",
+          "en": "the room",
+          "ex": "La clase será en la sala cuatro.",
+          "exEn": "Class will be in room four.",
+          "options": [
+            "the day",
+            "the teacher",
+            "the price"
+          ],
+          "ask": "What changed?"
+        },
+        {
+          "id": "relaying-the-main-point.p3",
+          "fr": "Hay agua en el suelo. Por favor, caminen despacio.",
+          "en": "walk slowly",
+          "ex": "El aviso pide que caminemos despacio.",
+          "exEn": "The notice asks us to walk slowly.",
+          "options": [
+            "bring water",
+            "close the door",
+            "turn off the light"
+          ],
+          "ask": "What is the main instruction?"
+        }
+      ],
+      "items": [
+        {
+          "id": "relaying-the-main-point.1",
+          "fr": "El mensaje dice que hoy abren a las doce.",
+          "en": "The message says they open at noon today.",
+          "note": "To pass on the main point of a short message, identify what changed and what the listener needs to do. Retain the time, place or instruction that matters. Leave out side details that do not change the action.",
+          "ex": "El mensaje dice que hoy abren a las doce.",
+          "exEn": "The message says they open at noon today.",
+          "blank": "doce",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relaying-the-main-point.2",
+          "fr": "La clase cambia de sala.",
+          "en": "The class is moving to a different room.",
+          "note": "To pass on the main point of a short message, identify what changed and what the listener needs to do. Retain the time, place or instruction that matters. Leave out side details that do not change the action.",
+          "ex": "La clase cambia de sala.",
+          "exEn": "The class is moving to a different room.",
+          "blank": "sala",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relaying-the-main-point.3",
+          "fr": "El tren ahora sale del andén dos.",
+          "en": "The train now leaves from platform two.",
+          "note": "To pass on the main point of a short message, identify what changed and what the listener needs to do. Retain the time, place or instruction that matters. Leave out side details that do not change the action.",
+          "ex": "El tren ahora sale del andén dos.",
+          "exEn": "The train now leaves from platform two.",
+          "blank": "dos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relaying-the-main-point.4",
+          "fr": "Tenemos que llevar el libro.",
+          "en": "We need to bring the book.",
+          "note": "To pass on the main point of a short message, identify what changed and what the listener needs to do. Retain the time, place or instruction that matters. Leave out side details that do not change the action.",
+          "ex": "Tenemos que llevar el libro.",
+          "exEn": "We need to bring the book.",
+          "blank": "llevar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relaying-the-main-point.5",
+          "fr": "La reunión pasa al martes.",
+          "en": "The meeting is moving to Tuesday.",
+          "note": "To pass on the main point of a short message, identify what changed and what the listener needs to do. Retain the time, place or instruction that matters. Leave out side details that do not change the action.",
+          "ex": "La reunión pasa al martes.",
+          "exEn": "The meeting is moving to Tuesday.",
+          "blank": "martes",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relaying-the-main-point.6",
+          "fr": "El aviso pide silencio.",
+          "en": "The notice asks for quiet.",
+          "note": "To pass on the main point of a short message, identify what changed and what the listener needs to do. Retain the time, place or instruction that matters. Leave out side details that do not change the action.",
+          "ex": "El aviso pide silencio.",
+          "exEn": "The notice asks for quiet.",
+          "blank": "silencio",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relaying-the-main-point.7",
+          "fr": "El médico no viene hoy.",
+          "en": "The doctor isn't coming today.",
+          "note": "To pass on the main point of a short message, identify what changed and what the listener needs to do. Retain the time, place or instruction that matters. Leave out side details that do not change the action.",
+          "ex": "El médico no viene hoy.",
+          "exEn": "The doctor isn't coming today.",
+          "blank": "hoy",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relaying-the-main-point.8",
+          "fr": "Primero hay que llamar.",
+          "en": "We have to call first.",
+          "note": "To pass on the main point of a short message, identify what changed and what the listener needs to do. Retain the time, place or instruction that matters. Leave out side details that do not change the action.",
+          "ex": "Primero hay que llamar.",
+          "exEn": "We have to call first.",
+          "blank": "llamar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relaying-the-main-point.9",
+          "fr": "El autobús va por otra calle.",
+          "en": "The bus is taking a different street.",
+          "note": "To pass on the main point of a short message, identify what changed and what the listener needs to do. Retain the time, place or instruction that matters. Leave out side details that do not change the action.",
+          "ex": "El autobús va por otra calle.",
+          "exEn": "The bus is taking a different street.",
+          "blank": "otra",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relaying-the-main-point.10",
+          "fr": "El concierto empieza una hora más tarde.",
+          "en": "The concert starts an hour later.",
+          "note": "To pass on the main point of a short message, identify what changed and what the listener needs to do. Retain the time, place or instruction that matters. Leave out side details that do not change the action.",
+          "ex": "El concierto empieza una hora más tarde.",
+          "exEn": "The concert starts an hour later.",
+          "blank": "más tarde",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "group-task-language",
+      "category": "phrasing",
+      "level": "A2",
+      "teaching": {
+        "rule": "In a shared activity, invite an opinion, offer a concrete suggestion and check agreement before moving on. ¿Qué opinan? addresses a group in the Latin American variety. Podemos… introduces a possible plan.",
+        "examples": [
+          {
+            "fr": "¿Qué opinan de esta idea?",
+            "en": "What do you all think of this idea?",
+            "note": "In a shared activity, invite an opinion, offer a concrete suggestion and check agreement before moving on. ¿Qué opinan? addresses a group in the Latin American variety. Podemos… introduces a possible plan."
+          },
+          {
+            "fr": "Podemos empezar por aquí.",
+            "en": "We could start here.",
+            "note": "In a shared activity, invite an opinion, offer a concrete suggestion and check agreement before moving on. ¿Qué opinan? addresses a group in the Latin American variety. Podemos… introduces a possible plan."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Estoy de acuerdo con Ana.",
+            "en": "I agree with Ana.",
+            "note": "In a shared activity, invite an opinion, offer a concrete suggestion and check agreement before moving on. ¿Qué opinan? addresses a group in the Latin American variety. Podemos… introduces a possible plan."
+          }
+        ],
+        "commonMistake": "Estoy de acuerdo expresses agreement. Asking ¿Están de acuerdo? leaves room for the group to give a different answer."
+      },
+      "probes": [
+        {
+          "id": "group-task-language.p1",
+          "fr": "Queremos escuchar a todos.",
+          "en": "¿Qué opinan?",
+          "ex": "¿Qué opinan de esta propuesta?",
+          "exEn": "What do you all think of this proposal?",
+          "options": [
+            "Ya terminamos.",
+            "No hay tiempo.",
+            "Lo hago yo."
+          ],
+          "ask": "Which line invites the group to give an opinion?"
+        },
+        {
+          "id": "group-task-language.p2",
+          "fr": "Estoy de ___ contigo. (agree)",
+          "en": "acuerdo",
+          "ex": "Estoy de acuerdo contigo.",
+          "exEn": "I agree with you.",
+          "options": [
+            "casa",
+            "tiempo",
+            "grupo"
+          ]
+        },
+        {
+          "id": "group-task-language.p3",
+          "fr": "Falta una persona para escribir.",
+          "en": "Yo puedo escribir.",
+          "ex": "Yo puedo escribir la lista.",
+          "exEn": "I can write the list.",
+          "options": [
+            "Ya es tarde.",
+            "No tengo la hoja.",
+            "¿Qué hora es?"
+          ],
+          "ask": "Which line offers to take a role?"
+        }
+      ],
+      "items": [
+        {
+          "id": "group-task-language.1",
+          "fr": "¿Qué opinan de esta idea?",
+          "en": "What do you all think of this idea?",
+          "note": "In a shared activity, invite an opinion, offer a concrete suggestion and check agreement before moving on. ¿Qué opinan? addresses a group in the Latin American variety. Podemos… introduces a possible plan.",
+          "ex": "¿Qué opinan de esta idea?",
+          "exEn": "What do you all think of this idea?",
+          "blank": "opinan",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "group-task-language.2",
+          "fr": "Podemos empezar por aquí.",
+          "en": "We could start here.",
+          "note": "In a shared activity, invite an opinion, offer a concrete suggestion and check agreement before moving on. ¿Qué opinan? addresses a group in the Latin American variety. Podemos… introduces a possible plan.",
+          "ex": "Podemos empezar por aquí.",
+          "exEn": "We could start here.",
+          "blank": "Podemos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "group-task-language.3",
+          "fr": "Estoy de acuerdo con Ana.",
+          "en": "I agree with Ana.",
+          "note": "In a shared activity, invite an opinion, offer a concrete suggestion and check agreement before moving on. ¿Qué opinan? addresses a group in the Latin American variety. Podemos… introduces a possible plan.",
+          "ex": "Estoy de acuerdo con Ana.",
+          "exEn": "I agree with Ana.",
+          "blank": "de acuerdo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "group-task-language.4",
+          "fr": "¿Quién quiere leer primero?",
+          "en": "Who wants to read first?",
+          "note": "In a shared activity, invite an opinion, offer a concrete suggestion and check agreement before moving on. ¿Qué opinan? addresses a group in the Latin American variety. Podemos… introduces a possible plan.",
+          "ex": "¿Quién quiere leer primero?",
+          "exEn": "Who wants to read first?",
+          "blank": "primero",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "group-task-language.5",
+          "fr": "Yo puedo escribir.",
+          "en": "I can do the writing.",
+          "note": "In a shared activity, invite an opinion, offer a concrete suggestion and check agreement before moving on. ¿Qué opinan? addresses a group in the Latin American variety. Podemos… introduces a possible plan.",
+          "ex": "Yo puedo escribir.",
+          "exEn": "I can do the writing.",
+          "blank": "escribir",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "group-task-language.6",
+          "fr": "¿Les parece bien?",
+          "en": "Does that sound good to you all?",
+          "note": "In a shared activity, invite an opinion, offer a concrete suggestion and check agreement before moving on. ¿Qué opinan? addresses a group in the Latin American variety. Podemos… introduces a possible plan.",
+          "ex": "¿Les parece bien?",
+          "exEn": "Does that sound good to you all?",
+          "blank": "Les",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "group-task-language.7",
+          "fr": "Tengo otra propuesta.",
+          "en": "I have another suggestion.",
+          "note": "In a shared activity, invite an opinion, offer a concrete suggestion and check agreement before moving on. ¿Qué opinan? addresses a group in the Latin American variety. Podemos… introduces a possible plan.",
+          "ex": "Tengo otra propuesta.",
+          "exEn": "I have another suggestion.",
+          "blank": "propuesta",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "group-task-language.8",
+          "fr": "Hablemos uno por uno.",
+          "en": "Let's speak one at a time.",
+          "note": "In a shared activity, invite an opinion, offer a concrete suggestion and check agreement before moving on. ¿Qué opinan? addresses a group in the Latin American variety. Podemos… introduces a possible plan.",
+          "ex": "Hablemos uno por uno.",
+          "exEn": "Let's speak one at a time.",
+          "blank": "uno por uno",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "group-task-language.9",
+          "fr": "Entonces elegimos esta opción.",
+          "en": "So we'll choose this option.",
+          "note": "In a shared activity, invite an opinion, offer a concrete suggestion and check agreement before moving on. ¿Qué opinan? addresses a group in the Latin American variety. Podemos… introduces a possible plan.",
+          "ex": "Entonces elegimos esta opción.",
+          "exEn": "So we'll choose this option.",
+          "blank": "opción",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "group-task-language.10",
+          "fr": "¿Todos están de acuerdo?",
+          "en": "Does everyone agree?",
+          "note": "Todos refers to the whole group.",
+          "ex": "¿Todos están de acuerdo?",
+          "exEn": "Does everyone agree?",
+          "blank": "Todos",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "polite-requests",
+      "category": "register",
+      "level": "A2",
+      "teaching": {
+        "rule": "Quisiera and ¿Podría…? are useful polite request forms. With usted, a verb such as mostrar or decir uses the third-person form. Add por favor and thank the person after they help.",
+        "examples": [
+          {
+            "fr": "Quisiera hablar con la doctora.",
+            "en": "I'd like to speak with the doctor.",
+            "note": "Quisiera and ¿Podría…? are useful polite request forms. With usted, a verb such as mostrar or decir uses the third-person form. Add por favor and thank the person after they help."
+          },
+          {
+            "fr": "¿Podría abrir la ventana?",
+            "en": "Could you open the window?",
+            "note": "Quisiera and ¿Podría…? are useful polite request forms. With usted, a verb such as mostrar or decir uses the third-person form. Add por favor and thank the person after they help."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "¿Me puede decir la hora?",
+            "en": "Can you tell me the time?",
+            "note": "Quisiera and ¿Podría…? are useful polite request forms. With usted, a verb such as mostrar or decir uses the third-person form. Add por favor and thank the person after they help."
+          }
+        ],
+        "commonMistake": "A polite question such as ¿Podría abrir la puerta? asks someone to act. Quisiera abrir la puerta says what the speaker would like to do."
+      },
+      "probes": [
+        {
+          "id": "polite-requests.p1",
+          "fr": "___ un café, por favor. (I would like)",
+          "en": "Quisiera",
+          "ex": "Quisiera un café con leche.",
+          "exEn": "I'd like a coffee with milk.",
+          "options": [
+            "Tuvieron",
+            "Podrían",
+            "Están"
+          ]
+        },
+        {
+          "id": "polite-requests.p2",
+          "fr": "Usted",
+          "en": "¿Podría ayudarme?",
+          "ex": "¿Podría ayudarme con esto?",
+          "exEn": "Could you help me with this?",
+          "options": [
+            "Ayúdame ya.",
+            "Tienen que irse.",
+            "Te ayudo mañana."
+          ],
+          "ask": "Which asks one stranger for help politely?"
+        },
+        {
+          "id": "polite-requests.p3",
+          "fr": "Por ___, repítalo. (please)",
+          "en": "favor",
+          "ex": "Por favor, repítalo.",
+          "exEn": "Please repeat it.",
+          "options": [
+            "tiempo",
+            "dinero",
+            "nombre"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "polite-requests.1",
+          "fr": "Quisiera hablar con la doctora.",
+          "en": "I'd like to speak with the doctor.",
+          "note": "Quisiera and ¿Podría…? are useful polite request forms. With usted, a verb such as mostrar or decir uses the third-person form. Add por favor and thank the person after they help.",
+          "ex": "Quisiera hablar con la doctora.",
+          "exEn": "I'd like to speak with the doctor.",
+          "blank": "Quisiera",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "polite-requests.2",
+          "fr": "¿Podría abrir la ventana?",
+          "en": "Could you open the window?",
+          "note": "Quisiera and ¿Podría…? are useful polite request forms. With usted, a verb such as mostrar or decir uses the third-person form. Add por favor and thank the person after they help.",
+          "ex": "¿Podría abrir la ventana?",
+          "exEn": "Could you open the window?",
+          "blank": "Podría",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "polite-requests.3",
+          "fr": "¿Me puede decir la hora?",
+          "en": "Can you tell me the time?",
+          "note": "Quisiera and ¿Podría…? are useful polite request forms. With usted, a verb such as mostrar or decir uses the third-person form. Add por favor and thank the person after they help.",
+          "ex": "¿Me puede decir la hora?",
+          "exEn": "Can you tell me the time?",
+          "blank": "puede",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "polite-requests.4",
+          "fr": "¿Sería tan amable de esperar?",
+          "en": "Would you be kind enough to wait?",
+          "note": "Quisiera and ¿Podría…? are useful polite request forms. With usted, a verb such as mostrar or decir uses the third-person form. Add por favor and thank the person after they help.",
+          "ex": "¿Sería tan amable de esperar?",
+          "exEn": "Would you be kind enough to wait?",
+          "blank": "Sería",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "polite-requests.5",
+          "fr": "Un momento, por favor.",
+          "en": "One moment, please.",
+          "note": "Quisiera and ¿Podría…? are useful polite request forms. With usted, a verb such as mostrar or decir uses the third-person form. Add por favor and thank the person after they help.",
+          "ex": "Un momento, por favor.",
+          "exEn": "One moment, please.",
+          "blank": "por favor",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "polite-requests.6",
+          "fr": "¿Me pasa el agua, por favor?",
+          "en": "Would you pass me the water, please?",
+          "note": "Quisiera and ¿Podría…? are useful polite request forms. With usted, a verb such as mostrar or decir uses the third-person form. Add por favor and thank the person after they help.",
+          "ex": "¿Me pasa el agua, por favor?",
+          "exEn": "Would you pass me the water, please?",
+          "blank": "pasa",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "polite-requests.7",
+          "fr": "Quisiera cambiar la fecha.",
+          "en": "I'd like to change the date.",
+          "note": "Quisiera and ¿Podría…? are useful polite request forms. With usted, a verb such as mostrar or decir uses the third-person form. Add por favor and thank the person after they help.",
+          "ex": "Quisiera cambiar la fecha.",
+          "exEn": "I'd like to change the date.",
+          "blank": "Quisiera",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "polite-requests.8",
+          "fr": "Disculpe, ¿dónde está la salida?",
+          "en": "Excuse me, where's the exit?",
+          "note": "Quisiera and ¿Podría…? are useful polite request forms. With usted, a verb such as mostrar or decir uses the third-person form. Add por favor and thank the person after they help.",
+          "ex": "Disculpe, ¿dónde está la salida?",
+          "exEn": "Excuse me, where's the exit?",
+          "blank": "Disculpe",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "polite-requests.9",
+          "fr": "¿Podría repetirlo más despacio?",
+          "en": "Could you repeat it more slowly?",
+          "note": "Quisiera and ¿Podría…? are useful polite request forms. With usted, a verb such as mostrar or decir uses the third-person form. Add por favor and thank the person after they help.",
+          "ex": "¿Podría repetirlo más despacio?",
+          "exEn": "Could you repeat it more slowly?",
+          "blank": "repetirlo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "polite-requests.10",
+          "fr": "Se lo agradezco mucho.",
+          "en": "I really appreciate it.",
+          "note": "Quisiera and ¿Podría…? are useful polite request forms. With usted, a verb such as mostrar or decir uses the third-person form. Add por favor and thank the person after they help.",
+          "ex": "Se lo agradezco mucho.",
+          "exEn": "I really appreciate it.",
+          "blank": "agradezco",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "informal-messages",
+      "category": "register",
+      "level": "A2",
+      "teaching": {
+        "rule": "In a casual message, greet the person, give the main detail and sign off in a way that fits your relationship. Some writers shorten words in chats, for example porfa for por favor. Use the standard full forms in a formal message.",
+        "examples": [
+          {
+            "fr": "Hola, ¿cómo va todo?",
+            "en": "Hi, how's everything going?",
+            "note": "In a casual message, greet the person, give the main detail and sign off in a way that fits your relationship. Some writers shorten words in chats, for example porfa for por favor. Use the standard full forms in a formal message."
+          },
+          {
+            "fr": "¿Vienes hoy, porfa?",
+            "en": "Will you come today, please?",
+            "note": "In a casual message, greet the person, give the main detail and sign off in a way that fits your relationship. Some writers shorten words in chats, for example porfa for por favor. Use the standard full forms in a formal message."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Nos vemos luego.",
+            "en": "See you later.",
+            "note": "In a casual message, greet the person, give the main detail and sign off in a way that fits your relationship. Some writers shorten words in chats, for example porfa for por favor. Use the standard full forms in a formal message."
+          }
+        ],
+        "commonMistake": "A chat abbreviation can be useful to recognize without using it yourself. Keep accents and question marks when clarity matters."
+      },
+      "probes": [
+        {
+          "id": "informal-messages.p1",
+          "fr": "porfa",
+          "en": "por favor",
+          "ex": "Mándame la foto, porfa.",
+          "exEn": "Send me the photo, please.",
+          "options": [
+            "por fin",
+            "por fuera",
+            "por eso"
+          ],
+          "ask": "What does this shortening mean in a chat?"
+        },
+        {
+          "id": "informal-messages.p2",
+          "fr": "Mensaje para una amiga",
+          "en": "Un abrazo.",
+          "ex": "Te mando un abrazo.",
+          "exEn": "I'm sending you a hug.",
+          "options": [
+            "Atentamente, la dirección.",
+            "Estimado señor:",
+            "A quien corresponda:"
+          ],
+          "ask": "Which is a friendly sign-off?"
+        },
+        {
+          "id": "informal-messages.p3",
+          "fr": "Voy tarde. Llego en diez minutos.",
+          "en": "I'll arrive in ten minutes.",
+          "ex": "Llego en diez minutos.",
+          "exEn": "I'll arrive in ten minutes.",
+          "options": [
+            "I arrived ten minutes ago.",
+            "I'm leaving tomorrow.",
+            "I'll wait for ten hours."
+          ],
+          "ask": "What is the practical message?"
+        }
+      ],
+      "items": [
+        {
+          "id": "informal-messages.1",
+          "fr": "Hola, ¿cómo va todo?",
+          "en": "Hi, how's everything going?",
+          "note": "In a casual message, greet the person, give the main detail and sign off in a way that fits your relationship. Some writers shorten words in chats, for example porfa for por favor. Use the standard full forms in a formal message.",
+          "ex": "Hola, ¿cómo va todo?",
+          "exEn": "Hi, how's everything going?",
+          "blank": "Hola",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "informal-messages.2",
+          "fr": "¿Vienes hoy, porfa?",
+          "en": "Will you come today, please?",
+          "note": "In a casual message, greet the person, give the main detail and sign off in a way that fits your relationship. Some writers shorten words in chats, for example porfa for por favor. Use the standard full forms in a formal message.",
+          "ex": "¿Vienes hoy, porfa?",
+          "exEn": "Will you come today, please?",
+          "blank": "porfa",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "informal-messages.3",
+          "fr": "Nos vemos luego.",
+          "en": "See you later.",
+          "note": "In a casual message, greet the person, give the main detail and sign off in a way that fits your relationship. Some writers shorten words in chats, for example porfa for por favor. Use the standard full forms in a formal message.",
+          "ex": "Nos vemos luego.",
+          "exEn": "See you later.",
+          "blank": "luego",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "informal-messages.4",
+          "fr": "Te aviso cuando llegue.",
+          "en": "I'll let you know when I arrive.",
+          "note": "In a casual message, greet the person, give the main detail and sign off in a way that fits your relationship. Some writers shorten words in chats, for example porfa for por favor. Use the standard full forms in a formal message.",
+          "ex": "Te aviso cuando llegue.",
+          "exEn": "I'll let you know when I arrive.",
+          "blank": "aviso",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "informal-messages.5",
+          "fr": "Un abrazo, Ana.",
+          "en": "A hug, Ana.",
+          "note": "In a casual message, greet the person, give the main detail and sign off in a way that fits your relationship. Some writers shorten words in chats, for example porfa for por favor. Use the standard full forms in a formal message.",
+          "ex": "Un abrazo, Ana.",
+          "exEn": "A hug, Ana.",
+          "blank": "abrazo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "informal-messages.6",
+          "fr": "Gracias por escribirme.",
+          "en": "Thanks for writing to me.",
+          "note": "In a casual message, greet the person, give the main detail and sign off in a way that fits your relationship. Some writers shorten words in chats, for example porfa for por favor. Use the standard full forms in a formal message.",
+          "ex": "Gracias por escribirme.",
+          "exEn": "Thanks for writing to me.",
+          "blank": "escribirme",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "informal-messages.7",
+          "fr": "¡Qué buena foto!",
+          "en": "What a great photo!",
+          "note": "In a casual message, greet the person, give the main detail and sign off in a way that fits your relationship. Some writers shorten words in chats, for example porfa for por favor. Use the standard full forms in a formal message.",
+          "ex": "¡Qué buena foto!",
+          "exEn": "What a great photo!",
+          "blank": "foto",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "informal-messages.8",
+          "fr": "Llego en cinco minutos.",
+          "en": "I'll be there in five minutes.",
+          "note": "In a casual message, greet the person, give the main detail and sign off in a way that fits your relationship. Some writers shorten words in chats, for example porfa for por favor. Use the standard full forms in a formal message.",
+          "ex": "Llego en cinco minutos.",
+          "exEn": "I'll be there in five minutes.",
+          "blank": "cinco",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "informal-messages.9",
+          "fr": "Hablamos más tarde.",
+          "en": "Let's talk later.",
+          "note": "In a casual message, greet the person, give the main detail and sign off in a way that fits your relationship. Some writers shorten words in chats, for example porfa for por favor. Use the standard full forms in a formal message.",
+          "ex": "Hablamos más tarde.",
+          "exEn": "Let's talk later.",
+          "blank": "más tarde",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "informal-messages.10",
+          "fr": "Hasta pronto, amigo.",
+          "en": "See you soon, friend.",
+          "note": "In a casual message, greet the person, give the main detail and sign off in a way that fits your relationship. Some writers shorten words in chats, for example porfa for por favor. Use the standard full forms in a formal message.",
+          "ex": "Hasta pronto, amigo.",
+          "exEn": "See you soon, friend.",
+          "blank": "pronto",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "vosotros-recognition",
+      "category": "register",
+      "level": "A2",
+      "teaching": {
+        "rule": "In many parts of Spain, vosotros addresses more than one familiar person. You may see habláis, tenéis or vivís and the pronoun os. Recognize these forms when listening or reading. In this course's Latin American speaking model, address the same group with ustedes.",
+        "examples": [
+          {
+            "fr": "¿Vosotros vivís aquí?",
+            "en": "Do you all live here? (Spain, informal)",
+            "note": "In many parts of Spain, vosotros addresses more than one familiar person. You may see habláis, tenéis or vivís and the pronoun os. Recognize these forms when listening or reading. In this course's Latin American speaking model, address the same group with ustedes."
+          },
+          {
+            "fr": "¿Qué queréis hacer?",
+            "en": "What do you all want to do? (Spain, informal)",
+            "note": "In many parts of Spain, vosotros addresses more than one familiar person. You may see habláis, tenéis or vivís and the pronoun os. Recognize these forms when listening or reading. In this course's Latin American speaking model, address the same group with ustedes."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "¿Os gusta la música?",
+            "en": "Do you all like music? (Spain, informal)",
+            "note": "In many parts of Spain, vosotros addresses more than one familiar person. You may see habláis, tenéis or vivís and the pronoun os. Recognize these forms when listening or reading. In this course's Latin American speaking model, address the same group with ustedes."
+          }
+        ],
+        "commonMistake": "Do not interpret os as a singular person in a message to friends in Spain. The plural audience is the same one you might address with ustedes."
+      },
+      "probes": [
+        {
+          "id": "vosotros-recognition.p1",
+          "fr": "¿Tenéis tiempo?",
+          "en": "a group addressed informally",
+          "ex": "¿Tenéis tiempo para hablar?",
+          "exEn": "Do you all have time to talk?",
+          "options": [
+            "one person addressed formally",
+            "the writer alone",
+            "people being mentioned in the third person"
+          ],
+          "ask": "Who is being addressed in this message from Spain?",
+          "mode": "recognition"
+        },
+        {
+          "id": "vosotros-recognition.p2",
+          "fr": "¿Vivís cerca?",
+          "en": "¿Ustedes viven cerca?",
+          "ex": "¿Vivís cerca del parque?",
+          "exEn": "Do you all live near the park?",
+          "options": [
+            "¿Tú vivías cerca?",
+            "¿Yo vivo cerca?",
+            "¿Él vivirá cerca?"
+          ],
+          "ask": "Which Latin American question has the same audience and meaning?",
+          "mode": "recognition"
+        },
+        {
+          "id": "vosotros-recognition.p3",
+          "fr": "Os llamo mañana.",
+          "en": "the people being addressed",
+          "ex": "Os llamo mañana por la tarde.",
+          "exEn": "I'll call you all tomorrow afternoon.",
+          "options": [
+            "the speaker",
+            "an unnamed object",
+            "one place"
+          ],
+          "ask": "What does os refer to here?",
+          "mode": "recognition"
+        }
+      ],
+      "items": [
+        {
+          "id": "vosotros-recognition.1",
+          "fr": "¿Vosotros vivís aquí?",
+          "en": "Do you all live here? (Spain, informal)",
+          "note": "In many parts of Spain, vosotros addresses more than one familiar person. You may see habláis, tenéis or vivís and the pronoun os. Recognize these forms when listening or reading. In this course's Latin American speaking model, address the same group with ustedes.",
+          "ex": "¿Vosotros vivís aquí?",
+          "exEn": "Do you all live here? (Spain, informal)",
+          "blank": "vivís",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "vosotros-recognition.2",
+          "fr": "¿Qué queréis hacer?",
+          "en": "What do you all want to do? (Spain, informal)",
+          "note": "In many parts of Spain, vosotros addresses more than one familiar person. You may see habláis, tenéis or vivís and the pronoun os. Recognize these forms when listening or reading. In this course's Latin American speaking model, address the same group with ustedes.",
+          "ex": "¿Qué queréis hacer?",
+          "exEn": "What do you all want to do? (Spain, informal)",
+          "blank": "queréis",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "vosotros-recognition.3",
+          "fr": "¿Os gusta la música?",
+          "en": "Do you all like music? (Spain, informal)",
+          "note": "In many parts of Spain, vosotros addresses more than one familiar person. You may see habláis, tenéis or vivís and the pronoun os. Recognize these forms when listening or reading. In this course's Latin American speaking model, address the same group with ustedes.",
+          "ex": "¿Os gusta la música?",
+          "exEn": "Do you all like music? (Spain, informal)",
+          "blank": "Os",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "vosotros-recognition.4",
+          "fr": "Tenéis dos minutos.",
+          "en": "You all have two minutes. (Spain, informal)",
+          "note": "In many parts of Spain, vosotros addresses more than one familiar person. You may see habláis, tenéis or vivís and the pronoun os. Recognize these forms when listening or reading. In this course's Latin American speaking model, address the same group with ustedes.",
+          "ex": "Tenéis dos minutos.",
+          "exEn": "You all have two minutes. (Spain, informal)",
+          "blank": "Tenéis",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "vosotros-recognition.5",
+          "fr": "Habláis muy bien.",
+          "en": "You all speak very well. (Spain, informal)",
+          "note": "In many parts of Spain, vosotros addresses more than one familiar person. You may see habláis, tenéis or vivís and the pronoun os. Recognize these forms when listening or reading. In this course's Latin American speaking model, address the same group with ustedes.",
+          "ex": "Habláis muy bien.",
+          "exEn": "You all speak very well. (Spain, informal)",
+          "blank": "Habláis",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "vosotros-recognition.6",
+          "fr": "¿Venís mañana?",
+          "en": "Are you all coming tomorrow? (Spain, informal)",
+          "note": "In many parts of Spain, vosotros addresses more than one familiar person. You may see habláis, tenéis or vivís and the pronoun os. Recognize these forms when listening or reading. In this course's Latin American speaking model, address the same group with ustedes.",
+          "ex": "¿Venís mañana?",
+          "exEn": "Are you all coming tomorrow? (Spain, informal)",
+          "blank": "Venís",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "vosotros-recognition.7",
+          "fr": "Podéis entrar ahora.",
+          "en": "You all can come in now. (Spain, informal)",
+          "note": "In many parts of Spain, vosotros addresses more than one familiar person. You may see habláis, tenéis or vivís and the pronoun os. Recognize these forms when listening or reading. In this course's Latin American speaking model, address the same group with ustedes.",
+          "ex": "Podéis entrar ahora.",
+          "exEn": "You all can come in now. (Spain, informal)",
+          "blank": "Podéis",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "vosotros-recognition.8",
+          "fr": "¿Os llamáis Ana y Luis?",
+          "en": "Are your names Ana and Luis? (Spain, informal)",
+          "note": "In many parts of Spain, vosotros addresses more than one familiar person. You may see habláis, tenéis or vivís and the pronoun os. Recognize these forms when listening or reading. In this course's Latin American speaking model, address the same group with ustedes.",
+          "ex": "¿Os llamáis Ana y Luis?",
+          "exEn": "Are your names Ana and Luis? (Spain, informal)",
+          "blank": "Os",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "vosotros-recognition.9",
+          "fr": "Sois mis amigos.",
+          "en": "You all are my friends. (Spain, informal)",
+          "note": "In many parts of Spain, vosotros addresses more than one familiar person. You may see habláis, tenéis or vivís and the pronoun os. Recognize these forms when listening or reading. In this course's Latin American speaking model, address the same group with ustedes.",
+          "ex": "Sois mis amigos.",
+          "exEn": "You all are my friends. (Spain, informal)",
+          "blank": "Sois",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "vosotros-recognition.10",
+          "fr": "Os veo después.",
+          "en": "I'll see you all later. (Spain, informal)",
+          "note": "In many parts of Spain, vosotros addresses more than one familiar person. You may see habláis, tenéis or vivís and the pronoun os. Recognize these forms when listening or reading. In this course's Latin American speaking model, address the same group with ustedes.",
+          "ex": "Os veo después.",
+          "exEn": "I'll see you all later. (Spain, informal)",
+          "blank": "Os",
+          "alts": [],
+          "testable": false
+        }
+      ]
     }
   ]
 }

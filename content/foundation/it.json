@@ -6515,7 +6515,7 @@
       "probes": [
         {
           "id": "common-adjectives.p1",
-          "fr": "Il bicchiere non contiene niente. È ___.",
+          "fr": "Choose the adjective meaning “containing nothing”: Il bicchiere è ___.",
           "en": "vuoto",
           "ex": "Il bicchiere è vuoto.",
           "exEn": "The glass is empty.",
@@ -6895,17 +6895,17 @@
         },
         {
           "id": "pure-vowels.p2",
-          "fr": "Il fornaio prepara diversi pani.",
-          "en": "final e becomes i",
-          "ex": "Il fornaio prepara diversi pani.",
-          "exEn": "The baker makes different kinds of bread.",
+          "fr": "La parola è pane.",
+          "en": "It remains an audible e vowel.",
+          "ex": "La parola è pane.",
+          "exEn": "The word is bread.",
           "options": [
-            "final e becomes a",
-            "initial p becomes b",
-            "the last vowel is silent"
+            "It becomes a weak English uh sound.",
+            "It is silent.",
+            "It becomes the vowel i."
           ],
           "mode": "recognition",
-          "ask": "Compare pane and pani. Which change signals the plural here?"
+          "ask": "When you say pane in the reference variety, what normally happens to the unstressed final e?"
         },
         {
           "id": "pure-vowels.p3",
@@ -9494,6 +9494,1093 @@
           ],
           "mode": "recognition",
           "ask": "Which phrase uses formal singular address for a man?"
+        }
+      ]
+    },
+    {
+      "id": "passato-prossimo-participles",
+      "level": "A2",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Some past participles need to be learned with their verbs. For example, fare becomes fatto, while dire becomes detto. With avere and a following object, keep the participle in its usual -o form.",
+        "examples": [
+          {
+            "fr": "Ho fatto la torta.",
+            "en": "I made the cake.",
+            "note": "Fare has the participle fatto."
+          },
+          {
+            "fr": "Hai detto la verità?",
+            "en": "Did you tell the truth?",
+            "note": "Use detto with dire."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Abbiamo preso due biglietti.",
+            "en": "We bought two tickets.",
+            "note": "Here prendere means to get or buy."
+          }
+        ],
+        "commonMistake": "The ending of the infinitive does not predict every participle. Scrivere gives scritto, not scrivuto."
+      },
+      "items": [
+        {
+          "id": "passato-prossimo-participles.1",
+          "fr": "Ho fatto la torta.",
+          "en": "I made the cake.",
+          "note": "Fare has the participle fatto.",
+          "ex": "Ho fatto la torta.",
+          "exEn": "I made the cake.",
+          "blank": "fatto",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "passato-prossimo-participles.2",
+          "fr": "Hai detto la verità?",
+          "en": "Did you tell the truth?",
+          "note": "Use detto with dire.",
+          "ex": "Hai detto la verità?",
+          "exEn": "Did you tell the truth?",
+          "blank": "detto",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "passato-prossimo-participles.3",
+          "fr": "Abbiamo preso due biglietti.",
+          "en": "We bought two tickets.",
+          "note": "Here prendere means to get or buy.",
+          "ex": "Abbiamo preso due biglietti.",
+          "exEn": "We bought two tickets.",
+          "blank": "preso",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "passato-prossimo-participles.4",
+          "fr": "Ho messo il latte in frigo.",
+          "en": "I put the milk in the fridge.",
+          "note": "Mettere becomes messo.",
+          "ex": "Ho messo il latte in frigo.",
+          "exEn": "I put the milk in the fridge.",
+          "blank": "messo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "passato-prossimo-participles.5",
+          "fr": "Avete visto la nuova casa?",
+          "en": "Have you seen the new house?",
+          "note": "Visto is a common participle of vedere.",
+          "ex": "Avete visto la nuova casa?",
+          "exEn": "Have you seen the new house?",
+          "blank": "visto",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "passato-prossimo-participles.6",
+          "fr": "Hanno scritto una lettera.",
+          "en": "They wrote a letter.",
+          "note": "Scrivere loses its infinitive ending.",
+          "ex": "Hanno scritto una lettera.",
+          "exEn": "They wrote a letter.",
+          "blank": "scritto",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "passato-prossimo-participles.7",
+          "fr": "Ho letto il tuo messaggio.",
+          "en": "I read your message.",
+          "note": "Leggere gives letto.",
+          "ex": "Ho letto il tuo messaggio.",
+          "exEn": "I read your message.",
+          "blank": "letto",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "passato-prossimo-participles.8",
+          "fr": "Chi ha aperto la porta?",
+          "en": "Who opened the door?",
+          "note": "Use aperto with aprire.",
+          "ex": "Chi ha aperto la porta?",
+          "exEn": "Who opened the door?",
+          "blank": "aperto",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "passato-prossimo-participles.9",
+          "fr": "Luca ha chiuso la finestra.",
+          "en": "Luca closed the window.",
+          "note": "Chiudere gives chiuso.",
+          "ex": "Luca ha chiuso la finestra.",
+          "exEn": "Luca closed the window.",
+          "blank": "chiuso",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "passato-prossimo-participles.10",
+          "fr": "Hai scelto il posto?",
+          "en": "Did you choose the seat?",
+          "note": "Scegliere becomes scelto.",
+          "ex": "Hai scelto il posto?",
+          "exEn": "Did you choose the seat?",
+          "blank": "scelto",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "passato-prossimo-participles.p1",
+          "fr": "For “Did you tell the truth?” choose the missing Italian: Hai ___ la verità?",
+          "en": "detto",
+          "ex": "Hai detto la verità?",
+          "exEn": "Did you tell the truth?",
+          "options": [
+            "dato",
+            "fatto",
+            "letto"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "passato-prossimo-participles.p2",
+          "fr": "For “They wrote a letter.” choose the missing Italian: Hanno ___ una lettera.",
+          "en": "scritto",
+          "ex": "Hanno scritto una lettera.",
+          "exEn": "They wrote a letter.",
+          "options": [
+            "scrivere",
+            "scrivono",
+            "scrivendo"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "passato-prossimo-participles.p3",
+          "fr": "For “Did you choose the seat?” choose the missing Italian: Hai ___ il posto?",
+          "en": "scelto",
+          "ex": "Hai scelto il posto?",
+          "exEn": "Did you choose the seat?",
+          "options": [
+            "scelta",
+            "scegliere",
+            "scegli"
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "auxiliary-choice",
+      "level": "A2",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Build the passato prossimo with an auxiliary and a participle. With essere, the participle agrees with the subject. Learn the auxiliary with the verb and its meaning. Some verbs change auxiliary when they take a direct object.",
+        "examples": [
+          {
+            "fr": "Marta è arrivata prima di me.",
+            "en": "Marta arrived before me.",
+            "note": "Arrivare takes essere and Marta takes -a."
+          },
+          {
+            "fr": "I clienti sono partiti alle nove.",
+            "en": "The customers left at nine.",
+            "note": "A plural masculine subject takes -i."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Marta ha camminato per due ore.",
+            "en": "Marta walked for two hours.",
+            "note": "Camminare takes avere despite describing movement."
+          }
+        ],
+        "commonMistake": "Motion alone cannot tell you which auxiliary to choose. Camminare generally uses avere, while arrivare uses essere."
+      },
+      "items": [
+        {
+          "id": "auxiliary-choice.1",
+          "fr": "Marta è arrivata prima di me.",
+          "en": "Marta arrived before me.",
+          "note": "Arrivare takes essere and Marta takes -a.",
+          "ex": "Marta è arrivata prima di me.",
+          "exEn": "Marta arrived before me.",
+          "blank": "è arrivata",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "auxiliary-choice.2",
+          "fr": "I clienti sono partiti alle nove.",
+          "en": "The customers left at nine.",
+          "note": "A plural masculine subject takes -i.",
+          "ex": "I clienti sono partiti alle nove.",
+          "exEn": "The customers left at nine.",
+          "blank": "sono partiti",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "auxiliary-choice.3",
+          "fr": "Marta ha camminato per due ore.",
+          "en": "Marta walked for two hours.",
+          "note": "Camminare takes avere despite describing movement.",
+          "ex": "Marta ha camminato per due ore.",
+          "exEn": "Marta walked for two hours.",
+          "blank": "ha camminato",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "auxiliary-choice.4",
+          "fr": "Le bambine sono cadute in giardino.",
+          "en": "The girls fell in the garden.",
+          "note": "With cadere the participle agrees with the girls.",
+          "ex": "Le bambine sono cadute in giardino.",
+          "exEn": "The girls fell in the garden.",
+          "blank": "sono cadute",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "auxiliary-choice.5",
+          "fr": "Il treno è passato alle sei.",
+          "en": "The train went by at six.",
+          "note": "Passare meaning go by takes essere here.",
+          "ex": "Il treno è passato alle sei.",
+          "exEn": "The train went by at six.",
+          "blank": "è passato",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "auxiliary-choice.6",
+          "fr": "Abbiamo passato il pomeriggio insieme.",
+          "en": "We spent the afternoon together.",
+          "note": "Spending a stretch of time uses avere.",
+          "ex": "Abbiamo passato il pomeriggio insieme.",
+          "exEn": "We spent the afternoon together.",
+          "blank": "passato",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "auxiliary-choice.7",
+          "fr": "La lezione è finita presto.",
+          "en": "The lesson ended early.",
+          "note": "The lesson itself came to an end.",
+          "ex": "La lezione è finita presto.",
+          "exEn": "The lesson ended early.",
+          "blank": "è finita",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "auxiliary-choice.8",
+          "fr": "Il cuoco ha finito il lavoro.",
+          "en": "The cook finished the work.",
+          "note": "The cook acts on the work.",
+          "ex": "Il cuoco ha finito il lavoro.",
+          "exEn": "The cook finished the work.",
+          "blank": "ha finito",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "auxiliary-choice.9",
+          "fr": "A Sofia è piaciuta la stanza.",
+          "en": "Sofia liked the room.",
+          "note": "La stanza is the grammatical subject.",
+          "ex": "A Sofia è piaciuta la stanza.",
+          "exEn": "Sofia liked the room.",
+          "blank": "è piaciuta",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "auxiliary-choice.10",
+          "fr": "Anna e Lia sono state a Roma.",
+          "en": "Anna and Lia have been to Rome.",
+          "note": "Essere itself takes essere in this tense.",
+          "ex": "Anna e Lia sono state a Roma.",
+          "exEn": "Anna and Lia have been to Rome.",
+          "blank": "sono state",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "auxiliary-choice.p1",
+          "fr": "For “Marta arrived before me.” choose the missing Italian: Marta ___ prima di me.",
+          "en": "è arrivata",
+          "ex": "Marta è arrivata prima di me.",
+          "exEn": "Marta arrived before me.",
+          "options": [
+            "ha arrivato",
+            "è arrivati",
+            "sono arrivate"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "auxiliary-choice.p2",
+          "fr": "For “Marta walked for two hours.” choose the missing Italian: Marta ___ per due ore.",
+          "en": "ha camminato",
+          "ex": "Marta ha camminato per due ore.",
+          "exEn": "Marta walked for two hours.",
+          "options": [
+            "è camminata",
+            "sono camminati",
+            "ha camminare"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "auxiliary-choice.p3",
+          "fr": "For “The cook finished the work.” choose the missing Italian: Il cuoco ___ il lavoro.",
+          "en": "ha finito",
+          "ex": "Il cuoco ha finito il lavoro.",
+          "exEn": "The cook finished the work.",
+          "options": [
+            "è finita",
+            "sono finiti",
+            "ha finire"
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "reflexive-verbs",
+      "level": "A2",
+      "category": "grammar",
+      "teaching": {
+        "rule": "A reflexive verb takes a pronoun that matches the subject. Put it before the conjugated verb. In the passato prossimo, keep the pronoun, use essere and match the participle to the subject.",
+        "examples": [
+          {
+            "fr": "Io mi sveglio presto la domenica.",
+            "en": "I wake up early on Sundays.",
+            "note": "Mi matches the speaker."
+          },
+          {
+            "fr": "A che ora ti alzi, Leo?",
+            "en": "What time do you get up, Leo?",
+            "note": "Ti matches tu."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Oggi Sara si è alzata tardi.",
+            "en": "Sara got up late today.",
+            "note": "Use si, essere and a feminine participle."
+          }
+        ],
+        "commonMistake": "Changing who does the action also changes the reflexive pronoun. Io mi lavo becomes tu ti lavi."
+      },
+      "items": [
+        {
+          "id": "reflexive-verbs.1",
+          "fr": "Io mi sveglio presto la domenica.",
+          "en": "I wake up early on Sundays.",
+          "note": "Mi matches the speaker.",
+          "ex": "Io mi sveglio presto la domenica.",
+          "exEn": "I wake up early on Sundays.",
+          "blank": "mi sveglio",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "reflexive-verbs.2",
+          "fr": "A che ora ti alzi, Leo?",
+          "en": "What time do you get up, Leo?",
+          "note": "Ti matches tu.",
+          "ex": "A che ora ti alzi, Leo?",
+          "exEn": "What time do you get up, Leo?",
+          "blank": "ti alzi",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "reflexive-verbs.3",
+          "fr": "Oggi Sara si è alzata tardi.",
+          "en": "Sara got up late today.",
+          "note": "Use si, essere and a feminine participle.",
+          "ex": "Oggi Sara si è alzata tardi.",
+          "exEn": "Sara got up late today.",
+          "blank": "si è alzata",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "reflexive-verbs.4",
+          "fr": "Noi ci vestiamo in fretta.",
+          "en": "We get dressed quickly.",
+          "note": "Ci belongs to noi.",
+          "ex": "Noi ci vestiamo in fretta.",
+          "exEn": "We get dressed quickly.",
+          "blank": "ci vestiamo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "reflexive-verbs.5",
+          "fr": "Voi vi preparate per la cena.",
+          "en": "You all get ready for dinner.",
+          "note": "Vi belongs to voi.",
+          "ex": "Voi vi preparate per la cena.",
+          "exEn": "You all get ready for dinner.",
+          "blank": "vi preparate",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "reflexive-verbs.6",
+          "fr": "Le ragazze si pettinano davanti allo specchio.",
+          "en": "The girls comb their hair in front of the mirror.",
+          "note": "Si also serves the third person plural.",
+          "ex": "Le ragazze si pettinano davanti allo specchio.",
+          "exEn": "The girls comb their hair in front of the mirror.",
+          "blank": "si pettinano",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "reflexive-verbs.7",
+          "fr": "Io mi lavo le mani prima di cena.",
+          "en": "I wash my hands before dinner.",
+          "note": "Use le with the body part here.",
+          "ex": "Io mi lavo le mani prima di cena.",
+          "exEn": "I wash my hands before dinner.",
+          "blank": "mi lavo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "reflexive-verbs.8",
+          "fr": "Tu ti siedi vicino a me.",
+          "en": "You sit down near me.",
+          "note": "Sedersi takes ti with tu.",
+          "ex": "Tu ti siedi vicino a me.",
+          "exEn": "You sit down near me.",
+          "blank": "ti siedi",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "reflexive-verbs.9",
+          "fr": "I bambini si sono addormentati sul divano.",
+          "en": "The children fell asleep on the sofa.",
+          "note": "Essere agrees in number and the participle ends in -i.",
+          "ex": "I bambini si sono addormentati sul divano.",
+          "exEn": "The children fell asleep on the sofa.",
+          "blank": "si sono addormentati",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "reflexive-verbs.10",
+          "fr": "Anna e io ci salutiamo alla fermata.",
+          "en": "Anna and I greet each other at the stop.",
+          "note": "Ci can express a reciprocal action.",
+          "ex": "Anna e io ci salutiamo alla fermata.",
+          "exEn": "Anna and I greet each other at the stop.",
+          "blank": "ci salutiamo",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "reflexive-verbs.p1",
+          "fr": "For “I wake up early on Sundays.” choose the missing Italian: Io ___ presto la domenica.",
+          "en": "mi sveglio",
+          "ex": "Io mi sveglio presto la domenica.",
+          "exEn": "I wake up early on Sundays.",
+          "options": [
+            "ti svegli",
+            "si sveglia",
+            "vi svegliate"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "reflexive-verbs.p2",
+          "fr": "For “Sara got up late today.” choose the missing Italian: Oggi Sara ___ tardi.",
+          "en": "si è alzata",
+          "ex": "Oggi Sara si è alzata tardi.",
+          "exEn": "Sara got up late today.",
+          "options": [
+            "ha alzato",
+            "si è alzato",
+            "ti sei alzata"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "reflexive-verbs.p3",
+          "fr": "For “The children fell asleep on the sofa.” choose the missing Italian: I bambini ___ sul divano.",
+          "en": "si sono addormentati",
+          "ex": "I bambini si sono addormentati sul divano.",
+          "exEn": "The children fell asleep on the sofa.",
+          "options": [
+            "si hanno addormentato",
+            "ci siamo addormentati",
+            "si è addormentato"
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "imperfetto",
+      "level": "A2",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Use the imperfetto for a repeated past habit, a description or an action already under way when another event occurred. The endings include -vo, -vi and -va. Essere uses the stem er-.",
+        "examples": [
+          {
+            "fr": "Da piccolo giocavo in questo cortile.",
+            "en": "As a child I used to play in this courtyard.",
+            "note": "Giocavo describes a habit."
+          },
+          {
+            "fr": "Il cielo era grigio quella mattina.",
+            "en": "The sky was grey that morning.",
+            "note": "Era sets the scene."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Mentre leggevo, è suonato il telefono.",
+            "en": "While I was reading, the phone rang.",
+            "note": "Reading was already in progress."
+          }
+        ],
+        "commonMistake": "A background action and a single completed event can appear in the same sentence. They need not use the same tense."
+      },
+      "items": [
+        {
+          "id": "imperfetto.1",
+          "fr": "Da piccolo giocavo in questo cortile.",
+          "en": "As a child I used to play in this courtyard.",
+          "note": "Giocavo describes a habit.",
+          "ex": "Da piccolo giocavo in questo cortile.",
+          "exEn": "As a child I used to play in this courtyard.",
+          "blank": "giocavo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "imperfetto.2",
+          "fr": "Il cielo era grigio quella mattina.",
+          "en": "The sky was grey that morning.",
+          "note": "Era sets the scene.",
+          "ex": "Il cielo era grigio quella mattina.",
+          "exEn": "The sky was grey that morning.",
+          "blank": "era",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "imperfetto.3",
+          "fr": "Mentre leggevo, è suonato il telefono.",
+          "en": "While I was reading, the phone rang.",
+          "note": "Reading was already in progress.",
+          "ex": "Mentre leggevo, è suonato il telefono.",
+          "exEn": "While I was reading, the phone rang.",
+          "blank": "leggevo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "imperfetto.4",
+          "fr": "Ogni estate noi andavamo al mare.",
+          "en": "Every summer we used to go to the seaside.",
+          "note": "Ogni estate signals repetition.",
+          "ex": "Ogni estate noi andavamo al mare.",
+          "exEn": "Every summer we used to go to the seaside.",
+          "blank": "andavamo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "imperfetto.5",
+          "fr": "In quel periodo tu lavoravi di notte.",
+          "en": "At that time you used to work at night.",
+          "note": "The ending -vi goes with tu.",
+          "ex": "In quel periodo tu lavoravi di notte.",
+          "exEn": "At that time you used to work at night.",
+          "blank": "lavoravi",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "imperfetto.6",
+          "fr": "Da bambini avevamo un cane.",
+          "en": "As children we had a dog.",
+          "note": "Avere describes the situation.",
+          "ex": "Da bambini avevamo un cane.",
+          "exEn": "As children we had a dog.",
+          "blank": "avevamo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "imperfetto.7",
+          "fr": "Le finestre erano aperte.",
+          "en": "The windows were open.",
+          "note": "Erano describes their past state.",
+          "ex": "Le finestre erano aperte.",
+          "exEn": "The windows were open.",
+          "blank": "erano",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "imperfetto.8",
+          "fr": "Voi dormivate nella stanza grande.",
+          "en": "You all used to sleep in the big room.",
+          "note": "The voi form of dormire ends in -ivate.",
+          "ex": "Voi dormivate nella stanza grande.",
+          "exEn": "You all used to sleep in the big room.",
+          "blank": "dormivate",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "imperfetto.9",
+          "fr": "Prima Luca prendeva sempre l’autobus.",
+          "en": "Luca always used to take the bus before.",
+          "note": "Prendeva describes a repeated journey.",
+          "ex": "Prima Luca prendeva sempre l’autobus.",
+          "exEn": "Luca always used to take the bus before.",
+          "blank": "prendeva",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "imperfetto.10",
+          "fr": "Quando sono uscita, pioveva.",
+          "en": "When I went out, it was raining.",
+          "note": "The rain is the background event.",
+          "ex": "Quando sono uscita, pioveva.",
+          "exEn": "When I went out, it was raining.",
+          "blank": "pioveva",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "imperfetto.p1",
+          "fr": "For “As a child I used to play in this courtyard.” choose the missing Italian: Da piccolo ___ in questo cortile.",
+          "en": "giocavo",
+          "ex": "Da piccolo giocavo in questo cortile.",
+          "exEn": "As a child I used to play in this courtyard.",
+          "options": [
+            "giocavi",
+            "giocavano",
+            "giocate"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "imperfetto.p2",
+          "fr": "For “Every summer we used to go to the seaside.” choose the missing Italian: Ogni estate noi ___ al mare.",
+          "en": "andavamo",
+          "ex": "Ogni estate noi andavamo al mare.",
+          "exEn": "Every summer we used to go to the seaside.",
+          "options": [
+            "andavano",
+            "andavate",
+            "andavamo ieri una volta soltanto"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "imperfetto.p3",
+          "fr": "For “When I went out, it was raining.” choose the missing Italian: Quando sono uscita, ___.",
+          "en": "pioveva",
+          "ex": "Quando sono uscita, pioveva.",
+          "exEn": "When I went out, it was raining.",
+          "options": [
+            "piovere",
+            "piovendo",
+            "piovevano"
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "present-for-future",
+      "level": "A2",
+      "category": "grammar",
+      "teaching": {
+        "rule": "A present-tense verb can describe a future plan when a time expression or the conversation makes the timing clear. This is common for appointments, departures and arrangements.",
+        "examples": [
+          {
+            "fr": "Domani parto per Torino.",
+            "en": "I'm leaving for Turin tomorrow.",
+            "note": "Domani gives parto a future reading."
+          },
+          {
+            "fr": "Venerdì Anna cena da noi.",
+            "en": "Anna is having dinner at our place on Friday.",
+            "note": "Venerdì fixes the arrangement."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Di solito ceno alle sette.",
+            "en": "I usually have dinner at seven.",
+            "note": "Di solito makes the same tense habitual."
+          }
+        ],
+        "commonMistake": "Avoid translating every English “going to” with andare a. A simple present plus domani often says exactly what you need."
+      },
+      "items": [
+        {
+          "id": "present-for-future.1",
+          "fr": "Domani parto per Torino.",
+          "en": "I'm leaving for Turin tomorrow.",
+          "note": "Domani gives parto a future reading.",
+          "ex": "Domani parto per Torino.",
+          "exEn": "I'm leaving for Turin tomorrow.",
+          "blank": "parto",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "present-for-future.2",
+          "fr": "Venerdì Anna cena da noi.",
+          "en": "Anna is having dinner at our place on Friday.",
+          "note": "Venerdì fixes the arrangement.",
+          "ex": "Venerdì Anna cena da noi.",
+          "exEn": "Anna is having dinner at our place on Friday.",
+          "blank": "cena",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "present-for-future.3",
+          "fr": "Di solito ceno alle sette.",
+          "en": "I usually have dinner at seven.",
+          "note": "Di solito makes the same tense habitual.",
+          "ex": "Di solito ceno alle sette.",
+          "exEn": "I usually have dinner at seven.",
+          "blank": "ceno",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "present-for-future.4",
+          "fr": "Fra due giorni cominciamo il corso.",
+          "en": "We're starting the course in two days.",
+          "note": "Fra marks the time ahead.",
+          "ex": "Fra due giorni cominciamo il corso.",
+          "exEn": "We're starting the course in two days.",
+          "blank": "cominciamo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "present-for-future.5",
+          "fr": "A che ora arrivate sabato?",
+          "en": "What time are you all arriving on Saturday?",
+          "note": "Sabato provides the future reference.",
+          "ex": "A che ora arrivate sabato?",
+          "exEn": "What time are you all arriving on Saturday?",
+          "blank": "arrivate",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "present-for-future.6",
+          "fr": "Stasera io e Marco usciamo insieme.",
+          "en": "Marco and I are going out together tonight.",
+          "note": "Tonight is a planned outing.",
+          "ex": "Stasera io e Marco usciamo insieme.",
+          "exEn": "Marco and I are going out together tonight.",
+          "blank": "usciamo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "present-for-future.7",
+          "fr": "Il mio treno parte tra un’ora.",
+          "en": "My train leaves in an hour.",
+          "note": "The present fits a timetable.",
+          "ex": "Il mio treno parte tra un’ora.",
+          "exEn": "My train leaves in an hour.",
+          "blank": "parte",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "present-for-future.8",
+          "fr": "Lunedì vedi la dottoressa?",
+          "en": "Are you seeing the doctor on Monday?",
+          "note": "The listener already has a plan.",
+          "ex": "Lunedì vedi la dottoressa?",
+          "exEn": "Are you seeing the doctor on Monday?",
+          "blank": "vedi",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "present-for-future.9",
+          "fr": "La settimana prossima lavoro da casa.",
+          "en": "I'm working from home next week.",
+          "note": "The specified week is in the future.",
+          "ex": "La settimana prossima lavoro da casa.",
+          "exEn": "I'm working from home next week.",
+          "blank": "lavoro",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "present-for-future.10",
+          "fr": "Ti chiamo dopo pranzo.",
+          "en": "I'll call you after lunch.",
+          "note": "The future time follows the verb.",
+          "ex": "Ti chiamo dopo pranzo.",
+          "exEn": "I'll call you after lunch.",
+          "blank": "chiamo",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "present-for-future.p1",
+          "fr": "For “I'm leaving for Turin tomorrow.” choose the missing Italian: Domani ___ per Torino.",
+          "en": "parto",
+          "ex": "Domani parto per Torino.",
+          "exEn": "I'm leaving for Turin tomorrow.",
+          "options": [
+            "partiamo",
+            "partite",
+            "partono"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "present-for-future.p2",
+          "fr": "For “We're starting the course in two days.” choose the missing Italian: Fra due giorni ___ il corso.",
+          "en": "cominciamo",
+          "ex": "Fra due giorni cominciamo il corso.",
+          "exEn": "We're starting the course in two days.",
+          "options": [
+            "cominciate",
+            "cominciano",
+            "comincio"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "present-for-future.p3",
+          "fr": "Scegli la risposta.",
+          "en": "domani",
+          "ex": "Domani porto il cane dal medico.",
+          "exEn": "Tomorrow I'm taking the dog to the doctor.",
+          "options": [
+            "porto",
+            "cane",
+            "medico"
+          ],
+          "mode": "recognition",
+          "ask": "In Domani porto il cane dal medico, which word makes the plan future?"
+        }
+      ]
+    },
+    {
+      "id": "futuro-semplice",
+      "level": "A2",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Use the simple future for a prediction or a future event. Add endings such as -ò and -ai to the future stem. Some verbs shorten or change their stem, as in avrò, verrò and vorrò.",
+        "examples": [
+          {
+            "fr": "Un giorno abiterò vicino al mare.",
+            "en": "One day I'll live near the sea.",
+            "note": "Abitare changes -ar- to -er- in the future."
+          },
+          {
+            "fr": "Tu partirai dopo di noi.",
+            "en": "You will leave after us.",
+            "note": "-ai marks the second person singular."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Mia sorella verrà in treno.",
+            "en": "My sister will come by train.",
+            "note": "Venire has the stem verr-."
+          }
+        ],
+        "commonMistake": "Keep the final accent on written forms such as partirò and partirà. The accent distinguishes these forms from other words."
+      },
+      "items": [
+        {
+          "id": "futuro-semplice.1",
+          "fr": "Un giorno abiterò vicino al mare.",
+          "en": "One day I'll live near the sea.",
+          "note": "Abitare changes -ar- to -er- in the future.",
+          "ex": "Un giorno abiterò vicino al mare.",
+          "exEn": "One day I'll live near the sea.",
+          "blank": "abiterò",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "futuro-semplice.2",
+          "fr": "Tu partirai dopo di noi.",
+          "en": "You will leave after us.",
+          "note": "-ai marks the second person singular.",
+          "ex": "Tu partirai dopo di noi.",
+          "exEn": "You will leave after us.",
+          "blank": "partirai",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "futuro-semplice.3",
+          "fr": "Mia sorella verrà in treno.",
+          "en": "My sister will come by train.",
+          "note": "Venire has the stem verr-.",
+          "ex": "Mia sorella verrà in treno.",
+          "exEn": "My sister will come by train.",
+          "blank": "verrà",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "futuro-semplice.4",
+          "fr": "Domani noi avremo più tempo.",
+          "en": "Tomorrow we will have more time.",
+          "note": "Avere uses avr-.",
+          "ex": "Domani noi avremo più tempo.",
+          "exEn": "Tomorrow we will have more time.",
+          "blank": "avremo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "futuro-semplice.5",
+          "fr": "Voi andrete a casa per primi.",
+          "en": "You all will go home first.",
+          "note": "Andare uses andr-.",
+          "ex": "Voi andrete a casa per primi.",
+          "exEn": "You all will go home first.",
+          "blank": "andrete",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "futuro-semplice.6",
+          "fr": "I bambini potranno giocare fuori.",
+          "en": "The children will be able to play outside.",
+          "note": "Potere uses potr-.",
+          "ex": "I bambini potranno giocare fuori.",
+          "exEn": "The children will be able to play outside.",
+          "blank": "potranno",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "futuro-semplice.7",
+          "fr": "Io dovrò alzarmi presto.",
+          "en": "I'll have to get up early.",
+          "note": "Dovere uses dovr-.",
+          "ex": "Io dovrò alzarmi presto.",
+          "exEn": "I'll have to get up early.",
+          "blank": "dovrò",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "futuro-semplice.8",
+          "fr": "Lei vedrà il lago dalla camera.",
+          "en": "She will see the lake from the room.",
+          "note": "Vedere has the stem vedr- here.",
+          "ex": "Lei vedrà il lago dalla camera.",
+          "exEn": "She will see the lake from the room.",
+          "blank": "vedrà",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "futuro-semplice.9",
+          "fr": "Loro vorranno sapere il prezzo.",
+          "en": "They will want to know the price.",
+          "note": "Volere doubles the r in vorr-.",
+          "ex": "Loro vorranno sapere il prezzo.",
+          "exEn": "They will want to know the price.",
+          "blank": "vorranno",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "futuro-semplice.10",
+          "fr": "Luca rimarrà qui fino a giugno.",
+          "en": "Luca will stay here until June.",
+          "note": "Rimanere gives rimarrà.",
+          "ex": "Luca rimarrà qui fino a giugno.",
+          "exEn": "Luca will stay here until June.",
+          "blank": "rimarrà",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "futuro-semplice.p1",
+          "fr": "For “One day I'll live near the sea.” choose the missing Italian: Un giorno ___ vicino al mare.",
+          "en": "abiterò",
+          "ex": "Un giorno abiterò vicino al mare.",
+          "exEn": "One day I'll live near the sea.",
+          "options": [
+            "abiterai",
+            "abiteranno",
+            "abiteremo"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "futuro-semplice.p2",
+          "fr": "For “My sister will come by train.” choose the missing Italian: Mia sorella ___ in treno.",
+          "en": "verrà",
+          "ex": "Mia sorella verrà in treno.",
+          "exEn": "My sister will come by train.",
+          "options": [
+            "verranno",
+            "verrete",
+            "verrai"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "futuro-semplice.p3",
+          "fr": "For “They will want to know the price.” choose the missing Italian: Loro ___ sapere il prezzo.",
+          "en": "vorranno",
+          "ex": "Loro vorranno sapere il prezzo.",
+          "exEn": "They will want to know the price.",
+          "options": [
+            "vorrà",
+            "vorrete",
+            "vorrò"
+          ],
+          "mode": "recognition"
         }
       ]
     }

@@ -15,3 +15,10 @@ Pedagogy reviewer B inspected the first ten skills at 810a41ca189c49c42ac8cf741d
 | modal-verbs.p2 | Updated the English instruction to the indicative “we want to eat here.” |
 | articulated-prepositions.p3 | Replaced bare concatenation with a new, contextualized di + lo item about the number of a counter. |
 | piacere-construction.p3 | Kept the experiencer question and Italian stimulus. |
+
+| Pedagogy B at da9bb7b and 231bf1e | Resolution |
+|---|---|
+| everyday-vocab.p1 and home-vocab.p1 | Added familiar Scusa as a competitor to formal Scusi. Simplified the kitchen question. |
+| food-drink-vocab.p3 | The uovo/uova choice has recognition mode. Runtime attribution of mastery requires separate checking by the app owner. |
+| pure-vowels.p2 | Now asks what happens to an unstressed final e when spoken. An audio recording is still necessary for a listening or pronunciation assessment. |
+| common-adjectives.p1 | Cued the precise “containing nothing” sense to exclude unrelated compatible properties of the same glass. |

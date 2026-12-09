@@ -136,8 +136,11 @@ struct LiveClassRoom: View {
                 .controlSize(.large)
                 .disabled(!model.canAnswer)
             } else if state.phase == .revealed, let result = state.result {
-                let suffix = result.correctOptionID == option.id ? " · Correct" : ""
-                LabeledContent(option.text, value: "\(result.counts[option.id, default: 0]) responses\(suffix)")
+                let count = result.counts[option.id].map { "\($0) \($0 == 1 ? "response" : "responses")" }
+                let correctness = result.correctOptionID == option.id ? "Correct answer" : nil
+                let details = [count, correctness].compactMap { $0 }.joined(separator: " · ")
+                if details.isEmpty { Text(option.text) }
+                else { LabeledContent(option.text, value: details) }
             } else {
                 Text(option.text)
             }

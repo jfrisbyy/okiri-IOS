@@ -57,8 +57,7 @@ struct LiveClassInvitation: View {
         }
         .task(id: InvitationActivity(active: scenePhase == .active, joined: joinedSession != nil, grant: grant)) {
             availableSession = nil
-            if scenePhase != .active { joinedSession = nil }
-            else if joinedSession == nil { await watchForInvitation() }
+            if scenePhase == .active, joinedSession == nil { await watchForInvitation() }
         }
         .fullScreenCover(item: $joinedSession) { route in
             LiveClassRoom(scope: route.scope, sessionID: route.id, title: route.title,

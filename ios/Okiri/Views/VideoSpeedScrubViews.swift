@@ -35,7 +35,7 @@ private struct VideoSpeedScrubModifier: ViewModifier {
         if let controller {
             content
                 .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
-                .simultaneousGesture(drag(controller))
+                .gesture(drag(controller))
                 .overlay { badge }
                 .onAppear { applyRemembered(controller) }
                 .onChange(of: controller.isReady) { _, ready in if ready { applyRemembered(controller) } }
@@ -49,7 +49,7 @@ private struct VideoSpeedScrubModifier: ViewModifier {
 
     // MARK: Gesture
 
-    private func drag(_ controller: YouTubePlayerController) -> some Gesture {
+    private func drag(_ controller: YouTubePlayerController) -> HorizontalSpeedPan {
         HorizontalSpeedPan { state, dx in
             switch state {
             case .began:

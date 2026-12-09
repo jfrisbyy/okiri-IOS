@@ -123,6 +123,64 @@ final class OkiriUITests: XCTestCase {
         XCTAssertEqual(field.value as? String, "Le Phare catalogue")
     }
 
+    /// Opens the real Watch view with a synthetic source and a suppressed provider transport.
+    @MainActor
+    func testSmartSearchOpensCreatorProfilePlaysItemAndReturns() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-test-smart-search-source-profile"]
+        app.launch()
+
+        let search = app.buttons["Search"].firstMatch
+        XCTAssertTrue(search.waitForExistence(timeout: 15), app.debugDescription)
+        search.tap()
+        let field = app.textFields["Search"].firstMatch
+        XCTAssertTrue(field.waitForExistence(timeout: 10), app.debugDescription)
+        field.tap()
+        field.typeText("Fixture Creator catalogue\n")
+
+        let results = app.scrollViews["smart-search-results"].firstMatch
+        let target = app.buttons["smart-search-source-video:UCabcdefghijklmnopqrstuv"].firstMatch
+        XCTAssertTrue(results.waitForExistence(timeout: 15), app.debugDescription)
+        XCTAssertTrue(app.buttons["smart-search-source-news:publisher-1.example"].waitForExistence(timeout: 15), app.debugDescription)
+        XCTAssertFalse(target.isHittable, "Expected the fixture creator below the fold.")
+        for _ in 0..<12 {
+            if target.isHittable { break }
+            results.swipeUp()
+        }
+        XCTAssertTrue(target.isHittable, app.debugDescription)
+        target.tap()
+
+        let profile = app.scrollViews["discovery-source-page"].firstMatch
+        XCTAssertTrue(profile.waitForExistence(timeout: 15), app.debugDescription)
+        let more = app.buttons["Show more"].firstMatch
+        for _ in 0..<8 {
+            if more.isHittable { break }
+            profile.swipeUp()
+        }
+        XCTAssertTrue(more.isHittable, app.debugDescription)
+        more.tap()
+        let moment = app.buttons["discovery-source-moment-SRCFIX00001-49.0"].firstMatch
+        for _ in 0..<8 {
+            if moment.isHittable { break }
+            profile.swipeDown()
+        }
+        XCTAssertTrue(moment.isHittable, app.debugDescription)
+        moment.tap()
+
+        let offset = app.staticTexts["discovery-source-watch-offset"].firstMatch
+        XCTAssertTrue(offset.waitForExistence(timeout: 15), app.debugDescription)
+        XCTAssertEqual(offset.label, "Start at 0:49")
+        let back = app.buttons["Back"].firstMatch
+        XCTAssertTrue(back.waitForExistence(timeout: 10), app.debugDescription)
+        back.tap()
+        XCTAssertTrue(profile.waitForExistence(timeout: 10), app.debugDescription)
+        XCTAssertTrue(moment.isHittable, "Profile did not restore the opened moment. \(app.debugDescription)")
+        app.buttons["Close"].firstMatch.tap()
+        XCTAssertTrue(target.waitForExistence(timeout: 10), app.debugDescription)
+        XCTAssertTrue(target.isHittable, "Search did not retain the creator's position. \(app.debugDescription)")
+        XCTAssertEqual(field.value as? String, "Fixture Creator catalogue")
+    }
+
     @MainActor
     func testLaunchPerformance() throws {
         // This measures how long it takes to launch your application.

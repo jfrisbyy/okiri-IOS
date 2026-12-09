@@ -71,14 +71,24 @@ function fixture() {
     },
   };
   let now = Date.parse(editedAt);
+  let pausedGrantLookup: { captured: () => void; released: Promise<void> } | undefined;
   const openService = () =>
     new KidsParentControlsService(
       {
-        resolve(credentials, scope) {
+        async resolve(credentials, scope) {
           const grant = grants.get(key(scope));
-          if (!grant) return Promise.resolve(null);
-          if (credentials === "synthetic-teacher-session") return Promise.resolve({ ...grant, role: "teacher" });
-          return Promise.resolve(credentials === parentSession ? grant : null);
+          if (!grant) return null;
+          if (credentials === "synthetic-teacher-session") return { ...grant, role: "teacher" };
+          if (credentials !== parentSession) return null;
+          if (pausedGrantLookup) {
+            const { captured, released } = pausedGrantLookup;
+            pausedGrantLookup = undefined;
+            const stale = { ...grant };
+            captured();
+            await released;
+            return stale;
+          }
+          return grant;
         },
       },
       store,
@@ -97,6 +107,12 @@ function fixture() {
     olderSummary,
     openService,
     youngEdit,
+    pauseNextGrantLookup() {
+      const captured = Promise.withResolvers<void>();
+      const released = Promise.withResolvers<void>();
+      pausedGrantLookup = { captured: captured.resolve, released: released.promise };
+      return { captured: captured.promise, release: released.resolve };
+    },
     setNow: (timestamp: string) => now = Date.parse(timestamp),
   };
 }
@@ -182,6 +198,10 @@ Deno.test("settings validate limits, overnight quiet hours, and typed patch fiel
       { quietHours: { startMinute: 0, endMinute: 1440 } },
       { quietHours: { startMinute: 420, endMinute: 420 } },
       { quietHours: { startMinute: 0, endMinute: 420, pupilName: "synthetic" } },
+      { blockedItems: "older-story" },
+      { blockedItems: [null] },
+      { blockedItems: ["older-story", "older-story"] },
+      { blockedItems: [" ../older-story"] },
       { includeClass: true },
     ]
   ) {
@@ -206,6 +226,60 @@ Deno.test("settings validate limits, overnight quiet hours, and typed patch fiel
     guidedTalk: true,
     microphone: false,
   });
+});
+
+Deno.test("a versioned item block stays with one child, survives restart, and can be cleared", async () => {
+  const { openService, youngEdit } = fixture();
+  const service = openService();
+  const block = ["older-story"];
+  const updated = await service.update(parentSession, younger, { ...youngEdit, changes: { blockedItems: block } });
+  assert(updated.ok);
+  assertEquals(updated.snapshot.settings.blockedItems, ["older-story"]);
+  block.push("all-rhyme");
+
+  const restarted = openService();
+  assertEquals(await restarted.read(parentSession, younger), updated);
+  const sibling = await restarted.read(parentSession, older);
+  assert(sibling.ok);
+  assertEquals(sibling.snapshot.settings.blockedItems, undefined);
+
+  const cleared = await restarted.update(parentSession, younger, {
+    ...youngEdit,
+    expectedVersion: updated.snapshot.version,
+    changes: { blockedItems: [] },
+  });
+  assert(cleared.ok);
+  assertEquals(cleared.snapshot.settings.blockedItems, []);
+  assertEquals(cleared.snapshot.version, 2);
+});
+
+Deno.test("consent changes during a lookup prevent a stale settings write or summary", async () => {
+  const { openService, youngEdit, youngGrant, youngerSummary, pauseNextGrantLookup } = fixture();
+  const service = openService();
+  const before = await service.read(parentSession, younger);
+  assert(before.ok);
+
+  const writeLookup = pauseNextGrantLookup();
+  const write = service.update(parentSession, younger, youngEdit);
+  await writeLookup.captured;
+  youngGrant.consent = "withdrawn";
+  writeLookup.release();
+  assertEquals(await write, { ok: false, code: "forbidden" });
+
+  youngGrant.consent = "granted";
+  youngGrant.version = "synthetic-regranted-2";
+  const summaryLookup = pauseNextGrantLookup();
+  const summary = service.summary(parentSession, younger);
+  await summaryLookup.captured;
+  youngGrant.version = "synthetic-regranted-3";
+  summaryLookup.release();
+  assertEquals(await summary, { ok: false, code: "forbidden" });
+
+  const after = await service.read(parentSession, younger);
+  assert(after.ok);
+  assertEquals(after.snapshot, before.snapshot);
+  assertEquals(after.authorityVersion, "synthetic-regranted-3");
+  assertEquals(await service.summary(parentSession, younger), { ok: true, summary: youngerSummary });
 });
 
 Deno.test("grant checks deny absent, wrong workspace, expired, revoked, and not-yet-effective authority", async () => {

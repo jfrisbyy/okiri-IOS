@@ -31,6 +31,7 @@ export interface KidsDeviceItem {
   kind: string;
   expiresAt: number | null;
   assetRef?: string;
+  title?: string;
 }
 
 /** Deliver over the authenticated policy route. The pack contains only cached-replay admits for this scope. */
@@ -180,7 +181,8 @@ function isSnapshot(snapshot: KidsDeviceSnapshot | null | undefined): snapshot i
   return Array.isArray(pack.items) && pack.items.every((item) =>
     item &&
     [item.id, item.revision, item.kind].every((value) => typeof value === "string" && value !== "") &&
-    (item.expiresAt === null || isTimestamp(item.expiresAt)) && (item.assetRef === undefined || typeof item.assetRef === "string")
+    (item.expiresAt === null || isTimestamp(item.expiresAt)) && (item.assetRef === undefined || typeof item.assetRef === "string") &&
+    (item.title === undefined || typeof item.title === "string")
   );
 }
 

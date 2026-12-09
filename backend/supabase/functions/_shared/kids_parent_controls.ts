@@ -42,6 +42,7 @@ export interface KidsParentControlsSettings {
   news: boolean;
   guidedTalk: boolean;
   microphone: boolean;
+  blockedItems?: readonly string[];
 }
 
 export interface KidsParentControlsSnapshot extends KidsParentScope {
@@ -150,6 +151,16 @@ function isQuietHours(value: unknown): value is KidsParentQuietHours | null {
       value.startMinute !== value.endMinute);
 }
 
+const catalogueItemId = /^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}$/;
+
+function isBlockedItems(value: unknown): value is readonly string[] {
+  if (!Array.isArray(value) || new Set(value).size !== value.length) return false;
+  for (const item of value) {
+    if (typeof item !== "string" || !catalogueItemId.test(item)) return false;
+  }
+  return true;
+}
+
 function isSettingsChange(
   value: unknown,
   allowNoLimit: boolean,
@@ -162,6 +173,8 @@ function isSettingsChange(
         return (allowNoLimit && setting === null) || isIntInRange(setting, 0, 1440);
       case "quietHours":
         return isQuietHours(setting);
+      case "blockedItems":
+        return isBlockedItems(setting);
       case "extraPlay":
       case "bedtime":
       case "news":
@@ -220,7 +233,15 @@ function copySettings(settings: KidsParentControlsSettings): KidsParentControlsS
     news: settings.news,
     guidedTalk: settings.guidedTalk,
     microphone: settings.microphone,
+    ...(settings.blockedItems === undefined ? {} : { blockedItems: [...settings.blockedItems] }),
   };
+}
+
+function isCurrentGrant(grant: KidsParentGrant | null, scope: KidsParentScope, now: number): grant is KidsParentGrant {
+  return grant !== null && grant.role === "parent" && grant.channel === "kids-home" &&
+    grant.status === "active" && grant.consent === "granted" && isIdentifier(grant.actorId) &&
+    isIdentifier(grant.version) && sameScope(grant, scope) && Object.hasOwn(defaultDailyMinutes, grant.ageBand) &&
+    Number.isFinite(now) && utcTimestamp(grant.effectiveAt) <= now && now < utcTimestamp(grant.expiresAt);
 }
 
 function normalizeSummary(value: KidsParentProgressSummary): KidsParentProgressSummary | null {
@@ -307,7 +328,7 @@ export class KidsParentControlsService {
       !sameScope(value, grant) || !isIntInRange(value.version, 1, Number.MAX_SAFE_INTEGER) ||
       !Number.isFinite(utcTimestamp(value.effectiveAt)) ||
       !isSettingsChange(value.settings, grant.ageBand === "13-17") ||
-      Object.keys(value.settings).length !== 7
+      Object.keys(value.settings).length !== (Object.hasOwn(value.settings, "blockedItems") ? 8 : 7)
     ) throw new Error("Invalid stored Kids parent controls");
 
     return {
@@ -327,15 +348,15 @@ export class KidsParentControlsService {
     if (!isIdentifier(credentials) || !isScope(scope)) return { ok: false, code: "forbidden" };
     const requestedScope = { workspaceId: scope.workspaceId, profileId: scope.profileId };
     try {
+      const initial = await this.#authority.resolve(credentials, requestedScope);
+      if (!isCurrentGrant(initial, requestedScope, this.#now())) return { ok: false, code: "forbidden" };
+      const { actorId, version } = initial;
+      // Reconfirm after the first lookup yields. A later grant cannot authorize
+      // an operation that began under a revoked or replaced one.
       const grant = await this.#authority.resolve(credentials, requestedScope);
       const now = this.#now();
       if (
-        !grant || grant.role !== "parent" || grant.channel !== "kids-home" ||
-        grant.status !== "active" || grant.consent !== "granted" ||
-        !isIdentifier(grant.actorId) || !isIdentifier(grant.version) ||
-        !sameScope(grant, requestedScope) || !Object.hasOwn(defaultDailyMinutes, grant.ageBand) ||
-        !Number.isFinite(now) || !(utcTimestamp(grant.effectiveAt) <= now) ||
-        !(now < utcTimestamp(grant.expiresAt))
+        !isCurrentGrant(grant, requestedScope, now) || grant.actorId !== actorId || grant.version !== version
       ) return { ok: false, code: "forbidden" };
 
       return action(grant, now, requestedScope);

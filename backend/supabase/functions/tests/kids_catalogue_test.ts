@@ -18,6 +18,7 @@ const NOW = Date.parse("2026-01-01T00:00:00Z");
 function entry(id: string, overrides: Partial<KidsCatalogueRow> = {}): KidsCatalogueEntry {
   return {
     assetRef: `audio/${id}-r1.opus`,
+    title: id,
     attribution: "Synthetic Okiri recording",
     item: {
       id,
@@ -121,6 +122,7 @@ Deno.test("a refreshed full snapshot applies omissions and current review on old
   const swapWithoutReview = { ...oldAsset, assetRef: "audio/asset-swap-new.opus" };
   const assetSwap = {
     ...swapWithoutReview,
+    title: "Revised asset title",
     item: {
       ...oldAsset.item,
       revision: "r2",
@@ -134,7 +136,10 @@ Deno.test("a refreshed full snapshot applies omissions and current review on old
   origin.replace(snapshot(2, [edited, swapWithoutReview]));
   await assert.rejects(refreshKidsCatalogue(origin, kids, NOW + 1), /conflicting Kids catalogue revision asset/);
   assert.equal((await readKidsCatalogue(kids, NOW + 1))?.safetyVersion, 1);
-  origin.replace(snapshot(3, [edited, assetSwap]));
+  origin.replace(snapshot(3, [edited, { ...oldAsset, title: "Unreviewed title change" }]));
+  await assert.rejects(refreshKidsCatalogue(origin, kids, NOW + 1), /conflicting Kids catalogue revision title/);
+  assert.deepEqual((await readKidsCatalogue(kids, NOW + 1))?.rows.find((row) => row.item.id === oldAsset.item.id), oldAsset);
+  origin.replace(snapshot(4, [edited, assetSwap]));
   await refreshKidsCatalogue(origin, kids, NOW + 1, async () => {
     assert.deepEqual((await readKidsCatalogue(kids, NOW + 1))?.rows, [edited]);
   });

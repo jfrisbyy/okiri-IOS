@@ -6,6 +6,7 @@ export interface KidsCatalogueEntry {
   /** Relative key in the Kids asset store. It identifies an immutable reviewed asset. */
   readonly assetRef: string;
   readonly attribution: string;
+  readonly title: string;
 }
 
 export interface KidsCatalogueSourceSnapshot {
@@ -69,14 +70,16 @@ function revisionKey(item: KidsCatalogueRow): string {
 
 function reviewableReference(entry: KidsCatalogueEntry): boolean {
   return CONTENT_ID.test(entry.item.id) && CONTENT_ID.test(entry.item.revision) && assetRefIsLocal(entry.assetRef) &&
+    typeof entry.title === "string" && entry.title.trim() === entry.title && entry.title.length > 0 && entry.title.length <= 200 &&
     typeof entry.attribution === "string" && entry.attribution.trim().length > 0 && entry.attribution.length <= 2_000;
 }
 
-function projectEntry({ item, assetRef, attribution }: KidsCatalogueEntry): KidsCatalogueEntry {
+function projectEntry({ item, assetRef, attribution, title }: KidsCatalogueEntry): KidsCatalogueEntry {
   const { id, revision, language, kind, level, maturity, flags, appeal, source, rights, review, withdrawn } = item;
   return {
     assetRef,
     attribution,
+    title,
     item: {
       id,
       revision,
@@ -201,7 +204,7 @@ export class MemoryKidsCatalogueStore implements KidsCatalogueStore {
   #active: KidsCatalogueManifest | null = null;
   #latest: KidsCatalogueManifest | null = null;
   #approvedItems = new Map<string, KidsCatalogueEntry>();
-  #revisionAssets = new Map<string, string>();
+  #revisionMetadata = new Map<string, { assetRef: string; title: string }>();
   #withdrawnAssets = new Set<string>();
   #withdrawnItems = new Set<string>();
   #assetExpiry = new Map<string, number>();
@@ -216,15 +219,16 @@ export class MemoryKidsCatalogueStore implements KidsCatalogueStore {
       throw new Error("stale Kids catalogue version");
     }
     const staged = structuredClone(manifest);
-    for (const { item, assetRef } of staged.rows) {
-      const previous = this.#revisionAssets.get(revisionKey(item));
-      if (previous !== undefined && previous !== assetRef) throw new Error("conflicting Kids catalogue revision asset");
+    for (const { item, assetRef, title } of staged.rows) {
+      const previous = this.#revisionMetadata.get(revisionKey(item));
+      if (previous && previous.assetRef !== assetRef) throw new Error("conflicting Kids catalogue revision asset");
+      if (previous && previous.title !== title) throw new Error("conflicting Kids catalogue revision title");
     }
     this.#versions.set(staged.version, staged);
     this.#latest = staged;
     this.#approvedItems = new Map(staged.rows.map((entry) => [entry.item.id, entry]));
-    for (const { item, assetRef } of staged.rows) {
-      this.#revisionAssets.set(revisionKey(item), assetRef);
+    for (const { item, assetRef, title } of staged.rows) {
+      this.#revisionMetadata.set(revisionKey(item), { assetRef, title });
       const expiry = item.rights.expiresAt;
       if (expiry !== null) this.#assetExpiry.set(assetRef, Math.min(expiry, this.#assetExpiry.get(assetRef) ?? expiry));
     }

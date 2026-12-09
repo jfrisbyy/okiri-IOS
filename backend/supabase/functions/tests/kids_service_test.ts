@@ -7,7 +7,7 @@ import {
   rollbackKidsCatalogue,
 } from "../_shared/kids_catalogue.ts";
 import { KIDS_OFFLINE_LEASE_MS, KidsDevice, type KidsDeviceProgress } from "../_shared/kids_device.ts";
-import type { KidsChildAuthority } from "../_shared/kids_service.ts";
+import type { KidsChildAuthority, KidsServiceDeps } from "../_shared/kids_service.ts";
 import { handleKidsRequest } from "../_shared/kids_service.ts";
 import {
   KidsParentControlsService,
@@ -24,6 +24,7 @@ const older = { ...household, profileId: "synthetic-eleven" };
 const classroomA = { ...older, workspaceId: "synthetic-class-a", channel: "kids_class" } as const;
 const classroomB = { ...classroomA, workspaceId: "synthetic-class-b" };
 const knownProfiles = [younger.profileId, older.profileId];
+type FixtureScope = typeof younger | typeof older | typeof classroomA | typeof classroomB;
 
 function entry(
   id: string,
@@ -53,11 +54,14 @@ function entry(
       withdrawn: false,
     },
     assetRef: `audio/${id}.opus`,
+    title: id,
     attribution: "Synthetic studio",
   };
 }
 
-async function fixture() {
+async function fixture(readAsset?: KidsServiceDeps["readAsset"]) {
+  let onCatalogueRead: (() => Promise<void>) | undefined;
+  let catalogueUnavailable = false;
   let now = started;
   let revoked = false;
   const state = new Map<string, KidsParentControlsSnapshot>();
@@ -112,6 +116,8 @@ async function fixture() {
   const rhyme = entry("all-rhyme", "rhyme", "all");
   const story = entry("older-story", "story", "10+");
   const news = entry("same-news", "news", "all");
+  const college = entry("college-only", "story", "16+");
+  const untitled = { ...entry("untitled", "story", "all"), title: "" };
   const pending = entry("unreviewed", "story", "all");
   const unclear = entry("unclear-rights", "story", "all");
   const expired = entry("expired-rights", "story", "all");
@@ -119,6 +125,8 @@ async function fixture() {
     rhyme,
     story,
     news,
+    college,
+    untitled,
     { ...pending, item: { ...pending.item, review: { ...pending.item.review, status: "pending" } } },
     { ...unclear, item: { ...unclear.item, rights: { ...unclear.item.rights, status: "unclear" } } },
     { ...expired, item: { ...expired.item, rights: { ...expired.item.rights, expiresAt: started } } },
@@ -190,22 +198,44 @@ async function fixture() {
     return authority;
   };
 
+  async function rawRequest(scope: FixtureScope, action: string, token: string | null, params: Record<string, unknown> = {}) {
+    const response = await handleKidsRequest(
+      new Request("http://kids.test/", {
+        method: "POST",
+        ...(token ? { headers: { Authorization: `Bearer ${token}` } } : {}),
+        body: JSON.stringify({ action, scope, ...params }),
+      }),
+      {
+        parents,
+        authorizeChild,
+        catalogue: {
+          stage: (manifest) => catalogue.stage(manifest),
+          activate: (version, at, rollback) => catalogue.activate(version, at, rollback),
+          readActive: async (at) => {
+            const active = catalogueUnavailable ? null : catalogue.readActive(at);
+            await onCatalogueRead?.();
+            return active;
+          },
+        },
+        recordProgress,
+        readAsset,
+        now: () => now,
+      },
+    );
+    equal(response.headers.get("cache-control"), "no-store");
+    return response;
+  }
+
   return {
-    async request(
-      scope: typeof younger | typeof older | typeof classroomA | typeof classroomB,
-      action: string,
-      token: string | null,
-      params: Record<string, unknown> = {},
-    ) {
-      const response = await handleKidsRequest(
-        new Request("http://kids.test/", {
-          method: "POST",
-          ...(token ? { headers: { Authorization: `Bearer ${token}` } } : {}),
-          body: JSON.stringify({ action, scope, ...params }),
-        }),
-        { parents, authorizeChild, catalogue, recordProgress, now: () => now },
-      );
-      equal(response.headers.get("cache-control"), "no-store");
+    rawRequest,
+    onCatalogueRead: (hook?: () => Promise<void>) => {
+      onCatalogueRead = hook;
+    },
+    takeCatalogueOffline: () => {
+      catalogueUnavailable = true;
+    },
+    async request(scope: FixtureScope, action: string, token: string | null, params: Record<string, unknown> = {}) {
+      const response = await rawRequest(scope, action, token, params);
       return { status: response.status, body: await response.json() };
     },
     recordedProgress: () => [...progress.values()],
@@ -234,8 +264,11 @@ Deno.test("authenticated siblings receive only reviewed, licensed, age-eligible 
   const old = await request(older, "feed", `child-${older.profileId}`);
   equal(old.status, 200);
   deepEqual(old.body.rows.map((row: KidsCatalogueEntry) => row.item.id), ["all-rhyme", "older-story"]);
-  equal((await request(younger, "open", `child-${younger.profileId}`, { itemId: "older-story" })).status, 404);
-  equal((await request(older, "open", `child-${older.profileId}`, { itemId: "older-story" })).body.row.assetRef, "audio/older-story.opus");
+  equal((await request(younger, "open", `child-${younger.profileId}`, { itemId: "older-story", revision: "cut-1" })).status, 404);
+  equal(
+    (await request(older, "open", `child-${older.profileId}`, { itemId: "older-story", revision: "cut-1" })).body.row.assetRef,
+    "audio/older-story.opus",
+  );
 });
 
 Deno.test("authenticated parent edits and summaries retain their original scope after conflict and revocation", async () => {
@@ -268,10 +301,10 @@ Deno.test("the news decision is scoped consistently across Home and two same-lan
   const { request } = await fixture();
   const token = `child-${older.profileId}`;
   for (const action of ["open", "assignment"]) {
-    equal((await request(classroomA, action, token, { itemId: "same-news" })).status, 404);
-    equal((await request(classroomB, action, token, { itemId: "same-news" })).status, 200);
+    equal((await request(classroomA, action, token, { itemId: "same-news", revision: "cut-1" })).status, 404);
+    equal((await request(classroomB, action, token, { itemId: "same-news", revision: "cut-1" })).status, 200);
   }
-  equal((await request(older, "open", token, { itemId: "same-news" })).status, 404);
+  equal((await request(older, "open", token, { itemId: "same-news", revision: "cut-1" })).status, 404);
   const { body: home } = await request(older, "parent_read", "synthetic-parent");
   equal(
     (await request(older, "parent_update", "synthetic-parent", {
@@ -284,7 +317,7 @@ Deno.test("the news decision is scoped consistently across Home and two same-lan
     })).status,
     200,
   );
-  equal((await request(older, "open", token, { itemId: "same-news" })).status, 200);
+  equal((await request(older, "open", token, { itemId: "same-news", revision: "cut-1" })).status, 200);
   for (const [scope, expected] of [[older, true], [classroomA, false], [classroomB, true], [classroomA, false]] as const) {
     const discovered = await request(scope, "discovery", token);
     equal(discovered.status, 200);
@@ -313,9 +346,73 @@ Deno.test("source withdrawal survives interrupted activation and rollback of the
   deepEqual(remaining.body.rows.map((row: KidsCatalogueEntry) => row.item.id), ["all-rhyme"]);
   await refresh();
   await rollback();
-  equal((await request(older, "open", token, { itemId: "older-story" })).status, 404);
+  equal((await request(older, "open", token, { itemId: "older-story", revision: "cut-1" })).status, 404);
   expire();
   equal((await request(older, "device_snapshot", token)).status, 403);
+});
+
+Deno.test("protected asset delivery uses the approved item revision and the open policy", async () => {
+  const reads: string[] = [];
+  const bytes = new Uint8Array([1, 2, 3]);
+  const { rawRequest } = await fixture((assetRef) => {
+    reads.push(assetRef);
+    return Promise.resolve({ bytes: bytes.buffer, mediaType: "audio/ogg" });
+  });
+  const token = `child-${older.profileId}`;
+  const story = { itemId: "older-story", revision: "cut-1" };
+  equal((await rawRequest(older, "asset", null, story)).status, 401);
+  equal((await rawRequest(younger, "asset", `child-${younger.profileId}`, story)).status, 404);
+  equal((await rawRequest(older, "asset", token, { ...story, revision: "old-cut" })).status, 404);
+  equal((await rawRequest(classroomA, "asset", token, { ...story, itemId: "same-news" })).status, 404);
+  deepEqual(reads, []);
+
+  const opened = await rawRequest(older, "asset", token, { ...story, assetRef: "private/unrelated.opus" });
+  equal(opened.status, 200);
+  equal(opened.headers.get("content-type"), "audio/ogg");
+  equal(opened.headers.get("x-content-type-options"), "nosniff");
+  deepEqual(new Uint8Array(await opened.arrayBuffer()), bytes);
+  equal((await rawRequest(classroomB, "asset", token, { ...story, itemId: "same-news" })).status, 200);
+  deepEqual(reads, ["audio/older-story.opus", "audio/same-news.opus"]);
+
+  const html = await fixture(() => Promise.resolve({ bytes: bytes.buffer, mediaType: "text/html" }));
+  equal((await html.rawRequest(older, "asset", token, story)).status, 503);
+  const absent = await fixture();
+  equal((await absent.rawRequest(older, "asset", token, story)).status, 503);
+});
+
+Deno.test("protected asset delivery revalidates bytes after source withdrawal and consent revocation", async () => {
+  let duringRead = () => Promise.resolve();
+  let reads = 0;
+  const { rawRequest, recordWithdrawal, refresh, rollback, revoke } = await fixture(async () => {
+    reads += 1;
+    await duringRead();
+    return { bytes: new Uint8Array([1, 2, 3]).buffer, mediaType: "audio/ogg" };
+  });
+  duringRead = async () => {
+    recordWithdrawal();
+    await rejects(
+      refresh(() => {
+        throw new Error("activation interrupted");
+      }),
+      /activation interrupted/,
+    );
+  };
+  const story = { itemId: "older-story", revision: "cut-1" };
+  const token = `child-${older.profileId}`;
+  equal((await rawRequest(older, "asset", token, story)).status, 404);
+  equal(reads, 1);
+  await refresh();
+  await rollback();
+  equal((await rawRequest(older, "asset", token, story)).status, 404);
+  equal(reads, 1);
+
+  duringRead = () => {
+    revoke();
+    return Promise.resolve();
+  };
+  const rhyme = { itemId: "all-rhyme", revision: "cut-1" };
+  equal((await rawRequest(younger, "asset", `child-${younger.profileId}`, rhyme)).status, 403);
+  equal(reads, 2);
 });
 
 Deno.test("device consumption uses authenticated scoped snapshots and expires an offline withdrawal window", async () => {
@@ -337,7 +434,7 @@ Deno.test("device consumption uses authenticated scoped snapshots and expires an
   device.goOffline(started);
   recordWithdrawal();
   await refresh();
-  equal((await request(older, "open", oldToken, { itemId: story.itemId })).status, 404);
+  equal((await request(older, "open", oldToken, { itemId: story.itemId, revision: "cut-1" })).status, 404);
   const cachedPlayback = device.open(offlineView, story, started);
   if (!cachedPlayback.allowed) throw new Error(`expected an unexpired offline admit, got ${cachedPlayback.reason}`);
   equal(cachedPlayback.endsAt - started, 900_000);
@@ -372,4 +469,79 @@ Deno.test("device consumption uses authenticated scoped snapshots and expires an
   equal(restarted.applySnapshot(refreshedView, updated.body, expiry), true);
   deepEqual(restarted.open(refreshedView, story, expiry), { allowed: false, reason: "item_unavailable" });
   equal(restarted.open(refreshedView, { ...story, itemId: "all-rhyme" }, expiry).allowed, true);
+});
+
+Deno.test("Kids delivery binds reviewed titles, exact revisions and a verified Kids channel", async () => {
+  const { request, takeCatalogueOffline } = await fixture();
+  const token = `child-${older.profileId}`;
+  for (const itemId of ["untitled", "college-only"]) {
+    deepEqual(await request(older, "open", token, { itemId, revision: "cut-1" }), {
+      status: 404,
+      body: { code: "item_unavailable" },
+    });
+  }
+  const itemId = "older-story";
+  const opened = await request(older, "open", token, { itemId, revision: "cut-1" });
+  equal(opened.status, 200);
+  equal(opened.body.row.title, itemId);
+  equal(opened.body.row.item.revision, "cut-1");
+  equal((await request(older, "open", token, { itemId })).status, 400);
+  equal((await request(older, "open", token, { itemId, revision: "cut-0" })).status, 404);
+  equal((await request(older, "feed", token, { scope: { ...older, channel: "college_class" } })).status, 400);
+  equal((await request(older, "feed", token, { scope: { ...older, workspaceId: classroomA.workspaceId } })).status, 403);
+  const snapshot = await request(older, "device_snapshot", token);
+  equal(snapshot.body.pack.items.find((item: { id: string }) => item.id === itemId).title, itemId);
+  takeCatalogueOffline();
+  deepEqual(await request(older, "feed", token), {
+    status: 503,
+    body: { code: "catalogue_unavailable" },
+  });
+});
+
+Deno.test("an in-flight open rechecks a parent block and the sibling keeps access", async () => {
+  const { request, onCatalogueRead } = await fixture();
+  const parent = "synthetic-parent";
+  const token = `child-${younger.profileId}`;
+  const siblingToken = `child-${older.profileId}`;
+  const itemId = "all-rhyme";
+  const revision = "cut-1";
+  const siblingBefore = await request(older, "feed", siblingToken);
+  const { body } = await request(younger, "parent_read", parent);
+  const reached = Promise.withResolvers<void>();
+  const release = Promise.withResolvers<void>();
+  onCatalogueRead(async () => {
+    reached.resolve();
+    await release.promise;
+  });
+  const opening = request(younger, "open", token, { itemId, revision });
+  await reached.promise;
+  try {
+    const edit = await request(younger, "parent_update", parent, {
+      edit: {
+        scope: { profileId: younger.profileId, workspaceId: younger.workspaceId },
+        expectedVersion: body.snapshot.version,
+        authorityVersion: body.authorityVersion,
+        changes: { blockedItems: [itemId] },
+      },
+    });
+    equal(edit.status, 200);
+  } finally {
+    onCatalogueRead();
+    release.resolve();
+  }
+  equal((await opening).status, 403);
+  const empty = await request(younger, "feed", token);
+  equal(empty.status, 200);
+  deepEqual(empty.body.rows, []);
+  equal((await request(younger, "open", token, { itemId, revision })).status, 404);
+
+  const persisted = JSON.parse(JSON.stringify((await request(younger, "device_snapshot", token)).body));
+  const device = new KidsDevice({ now: started });
+  const view = device.selectScope(persisted.scope, started);
+  equal(device.applySnapshot(view, persisted, started), true);
+  device.goOffline(started);
+  const restarted = new KidsDevice({ now: started, persisted: device.exportState(), online: false });
+  deepEqual(restarted.open(restarted.view!, { itemId, revision }, started), { allowed: false, reason: "item_unavailable" });
+  deepEqual(await request(older, "feed", siblingToken), siblingBefore);
+  equal((await request(older, "open", siblingToken, { itemId, revision })).status, 200);
 });

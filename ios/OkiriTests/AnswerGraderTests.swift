@@ -214,7 +214,8 @@ struct AnswerGraderTests {
         #expect(session.submitTyped("한글", hasMarkedText: false, target: ko) == nil)
         #expect(session.summary.answered == 1)
 
-        #expect(session.advance())
+        let advanced = session.advance()
+        #expect(advanced)
         #expect(session.current?.id == next.id)
         let alternate = "냥이".decomposedStringWithCanonicalMapping
         #expect(session.submitTyped(alternate, hasMarkedText: true, target: ko) == nil)

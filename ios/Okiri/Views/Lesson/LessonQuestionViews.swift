@@ -12,6 +12,7 @@
 //  wrong, teal for the answer a stepped-down retry shows first.
 //
 
+import Foundation
 import SwiftUI
 import UIKit
 

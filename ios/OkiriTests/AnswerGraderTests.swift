@@ -136,7 +136,7 @@ struct AnswerGraderTests {
     @Test func typedReplayCreditsOnlyTheActiveTargetsReview() throws {
         let ko = TargetLanguageConfig.synthetic("ko", capabilities: Set(LanguageReadiness.feedReadyRequirements))
         let scratch = ScratchDefaults()
-        let store = AppStore(persistence: scratch.defaults, languageRegistry: [.french, ko])
+        let store = AppStore(persistence: scratch.defaults, languageRegistry: [.french, ko], allowsSyntheticLanguages: true)
         var frenchCard = gap("gant")
         frenchCard.id = "shared-card-id"
         store.gaps = [frenchCard]

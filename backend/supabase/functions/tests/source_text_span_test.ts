@@ -16,7 +16,7 @@ const fixture: {
   span: SourceTextSpan;
   expectedText: string;
   nonBoundaryOffsets: number[];
-} = JSON.parse(await Deno.readTextFile(new URL("../../../../ios/OkiriTests/Fixtures/source-text-span-v1.json", import.meta.url)));
+} = JSON.parse(Deno.readTextFileSync(new URL("../../../../ios/OkiriTests/Fixtures/source-text-span-v1.json", import.meta.url)));
 const { cue, span, expectedText } = fixture;
 
 Deno.test("source span preserves the exact original UTF-16 text and revision", () => {

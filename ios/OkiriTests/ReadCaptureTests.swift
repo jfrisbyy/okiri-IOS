@@ -272,7 +272,7 @@ struct ReadCaptureTests {
         let scratch = ScratchDefaults()
         scratch.defaults.set(try JSONEncoder().encode(LearnerLanguages(active: target.code)),
                              forKey: AppStore.learnerLanguagesKey)
-        let store = AppStore(persistence: scratch.defaults, languageRegistry: [.french, target])
+        let store = AppStore(persistence: scratch.defaults, languageRegistry: [.french, target], allowsSyntheticLanguages: true)
         store.conceptTagger = { _, _, _ in nil }
 
         let gloss = WordGloss(term: "한글", translation: "Korean alphabet", explanation: "",
@@ -301,8 +301,17 @@ struct ReadCaptureTests {
         #expect(Array(gap.frenchWord.utf16) == Array(fixture.expectedText.utf16))
         let question = LessonQuestion(gap: gap, kind: .translation, prompt: gap.englishTranslation,
                                       correctAnswer: gap.frenchWord)
-        #expect(LessonSession.grade(.typed("한글"), for: question).correct)
-        #expect(!LessonSession.grade(.typed("헌글"), for: question).correct)
+        let lessonSelection = SelectionOutput(request: SelectionRequest(mode: .smart, now: now),
+                                              targetConceptId: nil, items: [], headline: "test",
+                                              rankedConcepts: [], learnerLevel: .A1)
+        let lesson = AssembledLesson(selection: lessonSelection, targetConcept: nil, gaps: [gap],
+                                     reasons: [:], headline: "test", probeGapId: nil)
+        var accepted = LessonSession(lesson: lesson, isCapstone: false)
+        accepted.start(with: [question])
+        #expect(accepted.submitTyped("한글", hasMarkedText: false, target: target)?.correct == true)
+        var rejected = LessonSession(lesson: lesson, isCapstone: false)
+        rejected.start(with: [question])
+        #expect(rejected.submitTyped("헌글", hasMarkedText: false, target: target)?.correct == false)
     }
 
     @Test func captureDerivesCategoryFromPartOfSpeechAndRegister() {

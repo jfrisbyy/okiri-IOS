@@ -3481,7 +3481,7 @@ extension AppStore {
         )
         gap.needsTranslation = translation.isEmpty
         gap.isTestable = draft.isTestable
-        gap.language = draft.sourceSpan?.reference.targetLanguage
+        if let span = draft.sourceSpan { gap.language = span.reference.targetLanguage }
         let alternatives = (draft.acceptedAnswers ?? [])
             .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
             .filter { !$0.isEmpty && $0 != word }

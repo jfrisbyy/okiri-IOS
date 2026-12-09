@@ -1144,7 +1144,7 @@ final class FeedModel {
     }
 
     private func adaptiveNeeds(now: Date) -> Set<String> {
-        Set(store.feedConceptTargets(now: now).values.filter { !$0.isLevelImplied && $0.gapWeight >= 0.5 }.map(\.conceptId))
+        Set(store.feedConceptTargets(now: now).values.filter { !$0.isLevelImplied && $0.gapWeight >= Tuning.adaptiveMaterialNeedMinGapWeight }.map(\.conceptId))
     }
 
     /// Opens a prepared rendition of this admitted article, preserving its credit and outer identity.

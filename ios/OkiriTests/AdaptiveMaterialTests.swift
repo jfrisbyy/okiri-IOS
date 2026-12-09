@@ -13,16 +13,16 @@ enum AdaptiveMaterialFixtures {
     static let videoSource = AdaptiveMaterialSource.video("fixture-video")
     static let articleSource = AdaptiveMaterialSource.article("fixture-article")
     static let segments = [
-        TranscriptSegment(id: "one", text: "Le jardin ouvre demain. Les portes ouvrent à neuf heures.", start: 12, duration: 8),
-        TranscriptSegment(id: "two", text: "Les visiteurs peuvent entrer sans billet.", start: 23, duration: 6),
-        TranscriptSegment(id: "three", text: "Le jardin ferme à la tombée de la nuit.", start: 32, duration: 6),
-        TranscriptSegment(id: "four", text: "Les voisins plantent des arbres. Ils creusent près du mur.", start: 82, duration: 8),
+        TranscriptSegment(id: "one", text: "xx-fact-one xx-alpha. xx-fact-two xx-beta.", start: 12, duration: 8),
+        TranscriptSegment(id: "two", text: "xx-gamma xx-delta xx-epsilon.", start: 23, duration: 6),
+        TranscriptSegment(id: "three", text: "xx-zeta xx-eta xx-theta.", start: 32, duration: 6),
+        TranscriptSegment(id: "four", text: "xx-fact-three xx-iota. xx-kappa xx-lambda.", start: 82, duration: 8),
         TranscriptSegment(id: "five", text: "Ils posent les arbres dans les trous et ajoutent de la terre.", start: 93, duration: 8),
         TranscriptSegment(id: "six", text: "Ensuite, ils arrosent les jeunes arbres.", start: 103, duration: 6),
     ]
-    static let article = NewsArticle(id: "fixture-article", title: "Le jardin", summary: "", source: "Fixture",
+    static let article = NewsArticle(id: "fixture-article", title: "xx-title", summary: "", source: "Fixture",
                                      category: nil, region: nil, imageUrl: nil, publishedAt: nil,
-                                     body: "Le jardin ouvre demain. Les voisins plantent des arbres.")
+                                     body: "xx-fact-one xx-alpha. xx-fact-three xx-iota.")
 
     static func scope(level: CEFRLevel = .A2, region: String? = "FR") -> AdaptiveMaterialScope {
         AdaptiveMaterialScope(target: "fr", native: "en", level: level, region: region)
@@ -36,11 +36,11 @@ enum AdaptiveMaterialFixtures {
     }
 
     static var articleRenditions: [AdaptiveMaterialRendition] {
-        let anchors = ["Le jardin ouvre demain", "Les voisins plantent des arbres"]
+        let anchors = ["xx-fact-one xx-alpha", "xx-fact-three xx-iota"]
         return [AdaptiveMaterialRendition(id: "article-a", levels: [.A2, .B1], concepts: [conceptA], quality: 96,
-                                          content: .article(body: "Le jardin ouvre demain. Les voisins plantent des arbres.", factAnchors: anchors)),
+                                          content: .article(body: "xx-fact-one xx-alpha. xx-fact-three xx-iota.", factAnchors: anchors)),
                 AdaptiveMaterialRendition(id: "article-b", levels: [.A2, .B1], concepts: [conceptB], quality: 94,
-                                          content: .article(body: "Les voisins plantent des arbres. Le jardin ouvre demain.", factAnchors: anchors))]
+                                          content: .article(body: "xx-fact-three xx-iota. xx-fact-one xx-alpha.", factAnchors: anchors))]
     }
 
     static func videoEdition(revision: String = "v1", approval: String = "approved-v1",
@@ -108,7 +108,7 @@ struct AdaptiveMaterialTests {
 
         // Claimed anchors must occur in both the source and the prepared rendition.
         let ungrounded = AdaptiveMaterialRendition(id: "bad-fact", levels: [.A2], concepts: [f.conceptB], quality: 100,
-                                                    content: .article(body: "Le jardin ouvre demain. A fabricated claim.",
+                                                    content: .article(body: "xx-fact-one xx-alpha. A fabricated claim.",
                                                                       factAnchors: ["A fabricated claim"]))
         let invalid = AdaptiveMaterialEdition(source: f.articleSource, revision: "a1", sourceDigest: edition.sourceDigest,
                                                approvalRevision: "approved-a1", target: "fr", expiresAt: edition.expiresAt,

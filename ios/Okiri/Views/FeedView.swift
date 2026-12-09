@@ -953,8 +953,10 @@ private struct FeedScreen: View {
             return
         }
         Task {
+            // Only a newer tap supersedes this one (as before adaptive material, the
+            // shared or personal level version still opens after an activation change).
             guard let article = await rewrites.readableArticle(for: item, store: store, language: model.language),
-                  model.isCurrentActivation, latestReadingRequest == request else { return }
+                  latestReadingRequest == request else { return }
             articleToRead = FeedReadingRequest(id: request, article: article, prepared: false)
         }
     }

@@ -88,7 +88,7 @@ nonisolated struct AdaptiveMaterialProvider: Sendable {
         let candidates = edition.renditions.filter { rendition in
             guard case let .article(body, facts) = rendition.content,
                   !body.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
-                  body.utf8.count <= 32_000, !facts.isEmpty else { return false }
+                  body.utf8.count <= Tuning.adaptiveMaterialMaxArticleBytes, !facts.isEmpty else { return false }
             return facts.allSatisfy { !$0.isEmpty && article.body.contains($0) && body.contains($0) }
         }
         return choose(candidates, edition: edition, scope: scope, needs: needs())
@@ -116,7 +116,7 @@ nonisolated struct AdaptiveMaterialProvider: Sendable {
               check.v == LessonLibraryContract.version,
               !check.personal, check.status != .retired, check.language == scope.target, check.level == scope.level,
               check.nativeLanguage == scope.native || (check.nativeLanguage == nil && check.questions.allSatisfy { $0.promptLanguage == .target }),
-              (2...3).contains(check.questions.count), check.questions.first?.role == .gist,
+              Tuning.adaptiveMaterialCheckQuestions.contains(check.questions.count), check.questions.first?.role == .gist,
               check.questions.contains(where: { $0.role == .detail }), check.questions.allSatisfy({ $0.role != nil }),
               let source = check.source else { return nil }
         switch (choice.edition.source, choice.rendition.content) {
@@ -141,11 +141,11 @@ nonisolated struct AdaptiveMaterialProvider: Sendable {
 
     private func choose(_ candidates: [AdaptiveMaterialRendition], edition: AdaptiveMaterialEdition,
                         scope: AdaptiveMaterialScope, needs: Set<String>) -> AdaptiveMaterialChoice? {
-        let ready = candidates.filter { $0.levels.contains(scope.level) && !$0.id.isEmpty && (0...100).contains($0.quality) }
+        let ready = candidates.filter { $0.levels.contains(scope.level) && !$0.id.isEmpty && Tuning.adaptiveMaterialQualityRange.contains($0.quality) }
         guard Set(ready.map(\.id)).count == ready.count,
               let strongest = ready.sorted(by: Self.stronger).first else { return nil }
         // Keep the editorially strong baseline when none of the comparable renditions address an evidenced gap.
-        let ranked = ready.filter { $0.quality >= strongest.quality - 10 }.map { candidate in
+        let ranked = ready.filter { $0.quality >= strongest.quality - Tuning.adaptiveMaterialComparableQualityMargin }.map { candidate in
             (candidate, candidate.concepts.intersection(needs).sorted())
         }
         guard let best = ranked.sorted(by: { a, b in

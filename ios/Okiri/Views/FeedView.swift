@@ -81,8 +81,14 @@ private struct ImpressionActivation: Equatable {
 }
 
 private enum FeedPendingAction {
-    case watchFull(FeedItem)
-    case readArticle(FeedItem)
+    case watchFull(String)
+    case readArticle(String)
+
+    var itemID: String {
+        switch self {
+        case .watchFull(let id), .readArticle(let id): return id
+        }
+    }
 }
 
 // MARK: - Player cache
@@ -501,11 +507,11 @@ private struct FeedScreen: View {
             shadowingRequest: $shadowingRequest,
             onDetailsDismissed: runPendingAction,
             onWatchFull: { item in
-                pendingAction = .watchFull(item)
+                pendingAction = .watchFull(item.id)
                 detailsItem = nil
             },
             onReadArticle: { item in
-                pendingAction = .readArticle(item)
+                pendingAction = .readArticle(item.id)
                 detailsItem = nil
             },
             onOpenOriginal: { item, url in
@@ -686,8 +692,8 @@ private struct FeedScreen: View {
         if scrollIsIdle { currentId = id }
     }
 
-    private func savePosition() {
-        guard model.acceptsResults, let home, let scope = home.scope, let item = shownItem else { return }
+    private func currentPosition() -> FeedSelectionPosition? {
+        guard model.acceptsResults, let item = shownItem, currentId == item.id else { return nil }
         let playback: FeedResumePlayback?
         if let pendingSeek, pendingSeek.matches(item) {
             playback = pendingSeek
@@ -698,8 +704,12 @@ private struct FeedScreen: View {
         } else {
             playback = nil
         }
-        scope.savePosition(FeedSelectionPosition(itemID: item.id, userPaused: userPaused, playback: playback),
-                           for: home.selection)
+        return FeedSelectionPosition(itemID: item.id, userPaused: userPaused, playback: playback)
+    }
+
+    private func savePosition() {
+        guard let home, let scope = home.scope, let position = currentPosition() else { return }
+        scope.savePosition(position, for: home.selection)
     }
 
     private func isActionable(_ item: FeedItem) -> Bool {
@@ -812,14 +822,21 @@ private struct FeedScreen: View {
         refreshTask = Task {
             while model.isLoading && !Task.isCancelled { try? await Task.sleep(for: .milliseconds(100)) }
             guard !Task.isCancelled, model.acceptsResults else { return }
+            let position = currentPosition()
             stopWatching()
             setPage(nil)
             liveToday = nil
             players.removeAll()
             await model.refresh()
+            if let position { await model.restorePosition(itemID: position.itemID) }
             guard !Task.isCancelled, model.acceptsResults else { return }
-            setPage(model.items.first?.id)
-            await model.prepareAhead(currentIndex: 0)
+            if let position, model.item(id: position.itemID) != nil {
+                restoredPosition = position
+                setPage(position.itemID)
+            } else {
+                setPage(model.items.first?.id)
+            }
+            await model.prepareAhead(currentIndex: currentIndex)
             guard !Task.isCancelled, model.acceptsResults else { return }
             preloadRetained()
         }
@@ -849,8 +866,8 @@ private struct FeedScreen: View {
     }
 
     private func openFullVideo(_ item: FeedItem) {
-        let current = model.item(id: item.id) ?? item
-        guard let video = current.fullVideo else { return }
+        guard model.acceptsResults, currentId == item.id,
+              let current = model.item(id: item.id), let video = current.fullVideo else { return }
         Haptics.tap()
         model.openedFull(current)
         watchRequest = FeedWatchRequest(video: video, startAt: FeedPlayerPolicy.fullVideoStart(for: current),
@@ -874,9 +891,11 @@ private struct FeedScreen: View {
     private func runPendingAction() {
         guard let action = pendingAction else { return }
         pendingAction = nil
+        guard model.acceptsResults, currentId == action.itemID,
+              let item = model.item(id: action.itemID) else { return }
         switch action {
-        case .watchFull(let item): openFullVideo(item)
-        case .readArticle(let item): readArticle(item)
+        case .watchFull: openFullVideo(item)
+        case .readArticle: readArticle(item)
         }
     }
 

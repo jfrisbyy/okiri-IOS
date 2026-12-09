@@ -49,7 +49,14 @@ struct NativeClassProgressView: View {
     @State private var retry = 0
 
     private enum Status {
-        case loading, ready(FeedClassProgress), unavailable
+        case loading, ready(FeedClassProgress, WorkspaceGrant), unavailable
+    }
+
+    private var currentStatus: Status {
+        guard membership.permits(grant) else { return .unavailable }
+        if scenePhase != .active { return .loading }
+        if case .ready(_, let authorized) = status, authorized != grant { return .loading }
+        return status
     }
 
     var body: some View {
@@ -61,10 +68,10 @@ struct NativeClassProgressView: View {
                         .accessibilityAddTraits(.isHeader)
                     Text(membership.targetName)
                         .font(.headline)
-                    switch status {
+                    switch currentStatus {
                     case .loading:
                         ProgressView("Checking class progress")
-                    case .ready(let progress):
+                    case .ready(let progress, _):
                         LabeledContent("Assignments", value: progress.assignments.formatted())
                         LabeledContent("Completed", value: progress.completedAssignments.formatted())
                         LabeledContent("Attempts in the last 7 days", value: progress.attempts.formatted())
@@ -90,11 +97,11 @@ struct NativeClassProgressView: View {
             .background(Theme.feedPaper.ignoresSafeArea())
             .preferredColorScheme(.light)
         }
-        .task(id: LoadTrigger(phase: scenePhase, retry: retry)) {
+        .task(id: LoadTrigger(phase: scenePhase, retry: retry, grant: grant)) {
             if scenePhase == .active { await load() }
             else { status = .loading }
         }
-        .task(id: grant.policyRevision) {
+        .task(id: grant) {
             do {
                 try await Task.sleep(for: .seconds(max(0, grant.expiresAt.timeIntervalSinceNow)))
             } catch {
@@ -107,6 +114,7 @@ struct NativeClassProgressView: View {
     private struct LoadTrigger: Equatable {
         let phase: ScenePhase
         let retry: Int
+        let grant: WorkspaceGrant
     }
 
     private func load() async {
@@ -116,7 +124,7 @@ struct NativeClassProgressView: View {
         }
         status = .loading
         let progress = await FeedClassroomClient().progress(for: membership, grant: grant)
-        guard !Task.isCancelled, scenePhase == .active else { return }
-        status = progress.map(Status.ready) ?? .unavailable
+        guard !Task.isCancelled, scenePhase == .active, membership.permits(grant) else { return }
+        status = progress.map { .ready($0, grant) } ?? .unavailable
     }
 }

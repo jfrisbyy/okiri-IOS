@@ -57,7 +57,7 @@ Use the public-domain-only text rule for material committed to the repository. S
 
 ## Next step
 
-Independently read the Somali proverbs on pages 74–78 of Reinisch’s 1900 Texte and review active Indonesian, Lingala and Nigerian Pidgin primary-source leads.
+Check further Indonesian course quotations, the Nigerian Pidgin primary-edition leads and any independently evidenced additional Lingala texts; rerun the coverage and path checks.
 
 ## Commit log
 

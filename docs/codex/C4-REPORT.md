@@ -1,6 +1,6 @@
 # C4 · Public-domain cultural catalogue
 
-[V] December 9, 2026. 662 individually checked dossiers across 41 targets. 40 of 44 meet the 15-piece minimum. The four inherited catalogues retain their previous entries; only newly verified dossiers appear in these counts.
+[V] December 9, 2026. 682 individually checked dossiers across 43 targets. 41 of 44 meet the 15-piece minimum. The four inherited catalogues retain their previous entries; only newly verified dossiers appear in these counts.
 
 | Target | Kept | Rights fail | Unsure | Other editorial omissions | Sources and gaps |
 |---|---:|---:|---:|---:|---|
@@ -13,7 +13,7 @@
 | sv | 15 | 0 | 0 | 0 | [Edition 1](https://runeberg.org/dsordspr/0017.html) · [Dossiers](../../content/rhymes/sv/) |
 | pl | 15 | 0 | 0 | 0 | [Edition 1](https://pl.wikisource.org/w/index.php?oldid=3247716) · [Dossiers](../../content/rhymes/pl/) |
 | tr | 18 | 0 | 0 | 0 | [Edition 1](https://archive.org/download/apracticalgramm00wellgoog/page/n291.jpg) · [Dossiers](../../content/rhymes/tr/) |
-| id | 0 | 0 | 0 | 0 | [Review and source limitations](C4-rejected.md#id) |
+| id | 4 | 0 | 0 | 1 | [Edition 1](https://files.eric.ed.gov/fulltext/ED189839.pdf#page=81) · [Dossiers](../../content/rhymes/id/) · [Review and source limitations](C4-rejected.md#id) |
 | ca | 17 | 0 | 0 | 0 | [Edition 1](https://archive.org/download/ramelletsdeprov00ppgoog/page/n97.jpg) · [Dossiers](../../content/rhymes/ca/) |
 | gl | 17 | 0 | 0 | 0 | [Edition 1](https://archive.org/download/cancioneropopula02prez/page/154.jpg) · [Dossiers](../../content/rhymes/gl/) |
 | ro | 16 | 0 | 0 | 0 | [Edition 1](https://archive.org/download/artur-gorovei-cimiliturile-romanilor-1898/page/n18.jpg) · [Dossiers](../../content/rhymes/ro/) |
@@ -42,7 +42,7 @@
 | ht | 15 | 0 | 0 | 0 | [Edition 1](https://www.gutenberg.org/cache/epub/44866/pg44866.txt) · [Dossiers](../../content/rhymes/ht/) |
 | jam | 15 | 0 | 0 | 0 | [Edition 1](https://www.gutenberg.org/cache/epub/35410/pg35410.txt) · [Dossiers](../../content/rhymes/jam/) |
 | pcm | 0 | 0 | 0 | 0 | [Review and source limitations](C4-rejected.md#pcm) |
-| so | 0 | 0 | 1 | 0 | [Review and source limitations](C4-rejected.md#so) |
+| so | 16 | 0 | 1 | 1 | [Edition 1](https://archive.org/download/diesomalisprache01rein/page/n89.jpg) · [Dossiers](../../content/rhymes/so/) · [Review and source limitations](C4-rejected.md#so) |
 | tw | 18 | 0 | 0 | 0 | [Edition 1](https://archive.org/download/ashantiproverbst00rattuoft/page/87.jpg) · [Dossiers](../../content/rhymes/tw/) |
 | kea | 18 | 0 | 0 | 0 | [Edition 1](https://archive.org/download/folklorefromcape02pars/page/221.jpg) · [Dossiers](../../content/rhymes/kea/) |
 | ha | 15 | 0 | 0 | 0 | [Edition 1](https://archive.org/download/hausafolklorecus02rattuoft/page/256.jpg) · [Dossiers](../../content/rhymes/ha/) |

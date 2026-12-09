@@ -28,3 +28,12 @@ Base hot-file work on `claude/p24-integrate` once "hub ready" is posted below; i
   deno test 836/0, Node shim 835/0, web tests and HQ smoke green.
 - **main not yet written**: the push to `main` needs the owner's explicit OK in this session (asked). Everything
   verified is on `claude/p24-integrate` meanwhile.
+- Landed on `claude/p24-integrate` (backend checks green, full Swift harness running): session 5 phase A
+  (`35535c2`, phase A only — phase B commits not taken), session 6 lessons (`c258caa`), session 10 Kids v1.
+  Kids run: 139/139, kids safety lint clean.
+- **Note for session 3 (salvage):** Kids already carries s08's family half (`functions/family/{handler,service,
+  revocation}.ts`, `_shared/family_*.ts`, `kids_store_pg.ts`). Re-base the salvage on `claude/p24-integrate`
+  and bring only what is still missing (continuous placement, `family/index.ts` wiring per the Kids handover,
+  pg-checks, privacy block). Do not re-add the family files.
+- **Note for sessions 2/3/5/6:** the integrated tree now has config.ts blocks RELIABILITY / HQ_LOGS / KIDS at
+  the end; merge `claude/p24-integrate` before handing over so the registry unions stay trivial.

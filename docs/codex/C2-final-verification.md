@@ -16,19 +16,19 @@ The complete A1 and A2 commands passed on these exact FoundationContent JSON fil
 
 ## Frequency eligibility
 
-The following [V-computed] counts join authored target examples to the private C1 inputs whose digests appear below. Each surface counts once per skill. A1 admits rank 1–1,000 and A2 rank 1–2,000, plus words a particular concept explicitly teaches. A possible in-band reading does not disambiguate the occurrence. Above-limit and unmatched values include taught targets, proper names, inflections, ambiguous readings and incidental vocabulary. Read the per-language resolution logs for which contexts were simplified or manually checked. Neither column is an error rate.
+The following [V-computed] counts join authored target examples to the private C1 inputs whose digests appear below. Each surface counts once per skill. A1 admits rank 1–1,000 and A2 rank 1–2,000, plus words a particular concept explicitly teaches. “Possible in band” sums all-known-readings-within and mixed cases. The mixed column isolates words with readings on both sides of the cutoff, requiring contextual disambiguation. Above-limit and unmatched values include taught targets, proper names, inflections, ambiguous readings and incidental vocabulary. Read the per-language resolution logs for which contexts were simplified or manually checked. Neither column is an error rate.
 
-| Language | Unique skill × surface | Possible in band | All known readings above limit | Unmatched |
-|---|---:|---:|---:|---:|
-| es | 3853 | 3307 | 368 | 178 |
-| de | 4045 | 3202 | 465 | 378 |
-| it | 4265 | 3594 | 564 | 107 |
-| pt-BR | 4162 | 3445 | 373 | 344 |
-| nl | 4395 | 3746 | 388 | 261 |
-| sv | 4448 | 3769 | 618 | 61 |
-| pl | 3818 | 3049 | 632 | 137 |
-| tr | 3503 | 2604 | 301 | 598 |
-| id | 4110 | 3367 | 302 | 441 |
+| Language | Unique skill × surface | Possible in band | All known readings within | Mixed readings | All known readings above limit | Unmatched |
+|---|---:|---:|---:|---:|---:|---:|
+| es | 3853 | 3307 | 2881 | 426 | 368 | 178 |
+| de | 4045 | 3202 | 2951 | 251 | 465 | 378 |
+| it | 4265 | 3594 | 3526 | 68 | 564 | 107 |
+| pt-BR | 4162 | 3445 | 3255 | 190 | 373 | 344 |
+| nl | 4395 | 3746 | 3532 | 214 | 388 | 261 |
+| sv | 4448 | 3769 | 3443 | 326 | 618 | 61 |
+| pl | 3818 | 3049 | 2495 | 554 | 632 | 137 |
+| tr | 3503 | 2604 | 2465 | 139 | 301 | 598 |
+| id | 4110 | 3367 | 3276 | 91 | 302 | 441 |
 
 The exact reproducible command is `python3 -B content/foundation/tools/audit_frequency.py content/foundation/<language>.json <private-tables>`. Add `--cases <private-file>.tsv` to locate outstanding authored forms for contextual review. The screen examines the Swedish corrected POS mapping and the listed per-language table digests. The verified C1 branch containing the improved PL and IT source builds was c3899f8e5461f4815db8bd620e2f5190768e7d2d. Refer to package C1 for per-language source admission decisions. Some tables are engineering or provisional inputs. Automated screening does not examine mixed-language distractors or questions for corpus rank.
 

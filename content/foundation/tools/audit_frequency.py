@@ -63,10 +63,12 @@ def screen_skill(skill, language, level, ranks):
         readings = ranks.get(word)
         if not readings:
             outcome = "unmatched"
-        elif min(readings) <= CUTOFF[level]:
-            outcome = "possible_in_band"
-        else:
+        elif max(readings) <= CUTOFF[level]:
+            outcome = "all_available_in_band"
+        elif min(readings) > CUTOFF[level]:
             outcome = "all_available_above"
+        else:
+            outcome = "mixed_readings"
         yield word, location, outcome
 
 
@@ -80,6 +82,7 @@ def main():
     parser.add_argument("pack", type=Path)
     parser.add_argument("tables", type=Path, help="Private C1 directory with lemmas.tsv and forms.tsv")
     parser.add_argument("--cases", type=Path, help="Optional private TSV of authored surfaces to adjudicate")
+    parser.add_argument("--include-mixed", action="store_true", help="Include forms with both high and low readings in the private cases file")
     args = parser.parse_args()
     data = json.loads(args.pack.read_text(encoding="utf-8"))
     language = data["language"]
@@ -93,15 +96,19 @@ def main():
         level = concepts[skill["id"]].level
         for word, location, outcome in screen_skill(skill, language, level, ranks):
             counts[outcome] += 1
-            if args.cases is not None and outcome != "possible_in_band":
-                cases.append((skill["id"], level, location, word, outcome))
+            if args.cases is not None:
+                unresolved = outcome in ("unmatched", "all_available_above")
+                if unresolved or (args.include_mixed and outcome == "mixed_readings"):
+                    cases.append((skill["id"], level, location, word, outcome))
     if args.cases is not None:
         with args.cases.open("w", encoding="utf-8", newline="") as handle:
             writer = csv.writer(handle, delimiter="\t")
             writer.writerow(("skill", "level", "first_location", "authored_word", "outcome"))
             writer.writerows(cases)
     result = dict(language=language, skills=len(data["skills"]), unique_skill_surface_pairs=sum(counts.values()),
-                  possible_in_band=counts["possible_in_band"], all_available_above=counts["all_available_above"],
+                  possible_in_band=counts["all_available_in_band"] + counts["mixed_readings"],
+                  all_available_in_band=counts["all_available_in_band"], mixed_readings=counts["mixed_readings"],
+                  all_available_above=counts["all_available_above"],
                   unmatched=counts["unmatched"], pack_sha256=digest(args.pack),
                   lemmas_sha256=digest(lemmas), forms_sha256=digest(forms))
     print(json.dumps(result, ensure_ascii=False))

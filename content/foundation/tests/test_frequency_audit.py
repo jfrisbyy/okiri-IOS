@@ -17,7 +17,7 @@ class FrequencyAuditTest(unittest.TestCase):
             "probes": [{"id": "example.p1", "ex": "İzler.", "ask": "Do you remember?"}]
         }
         result = {word: status for word, _, status in audit["screen_skill"](skill, "tr", "A1", ranks)}
-        self.assertEqual(result, {"ışık": "all_available_above", "ız": "unmatched", "iz": "possible_in_band",
-                                  "ve": "unmatched", "izli": "all_available_above", "izler": "possible_in_band"})
+        self.assertEqual(result, {"ışık": "all_available_above", "ız": "unmatched", "iz": "mixed_readings",
+                                  "ve": "unmatched", "izli": "all_available_above", "izler": "mixed_readings"})
         a2 = dict((word, status) for word, _, status in audit["screen_skill"](skill, "tr", "A2", ranks))
-        self.assertEqual(a2["ışık"], "possible_in_band")
+        self.assertEqual(a2["ışık"], "all_available_in_band")

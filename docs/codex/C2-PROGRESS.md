@@ -3,17 +3,17 @@
 - [x] 1. Establish scoped progress record.
 - [x] 2. Implement and exercise multilingual Foundation validator.
 - [x] 3. Document content, language scoping, validation and independent reviews.
-- [ ] 4. Spanish (es)
-- [ ] 5. German (de)
-- [ ] 6. Italian (it)
-- [ ] 7. Brazilian Portuguese (pt-BR)
-- [ ] 8. Dutch (nl)
-- [ ] 9. Swedish (sv)
-- [ ] 10. Polish (pl)
-- [ ] 11. Turkish (tr)
-- [ ] 12. Indonesian (id)
-- [ ] 13. Produce per-language counts and findings.
-- [ ] 14. Reconcile and publish.
+- [BLOCKED] 4. Spanish (es). All concepts authored and reviewed; strict incidental-word band eligibility remains open. See the corresponding language row in C2-final-verification.md.
+- [BLOCKED] 5. German (de). All concepts authored and reviewed; strict incidental-word band eligibility remains open. See the corresponding language row in C2-final-verification.md.
+- [BLOCKED] 6. Italian (it). All concepts authored and reviewed; strict incidental-word band eligibility remains open. See the corresponding language row in C2-final-verification.md.
+- [BLOCKED] 7. Brazilian Portuguese (pt-BR). All concepts authored and reviewed; strict incidental-word band eligibility remains open. See the corresponding language row in C2-final-verification.md.
+- [BLOCKED] 8. Dutch (nl). All concepts authored and reviewed; strict incidental-word band eligibility remains open. See the corresponding language row in C2-final-verification.md.
+- [BLOCKED] 9. Swedish (sv). All concepts authored and reviewed; strict incidental-word band eligibility remains open. See the corresponding language row in C2-final-verification.md.
+- [BLOCKED] 10. Polish (pl). All concepts authored and reviewed; strict incidental-word band eligibility remains open. See the corresponding language row in C2-final-verification.md.
+- [BLOCKED] 11. Turkish (tr). All concepts authored and reviewed; strict incidental-word band eligibility remains open. See the corresponding language row in C2-final-verification.md.
+- [BLOCKED] 12. Indonesian (id). All concepts authored and reviewed; strict incidental-word band eligibility remains open. See the corresponding language row in C2-final-verification.md.
+- [x] 13. Produce per-language counts and findings.
+- [x] 14. Reconcile and publish.
 
 ## Decisions made
 
@@ -24,9 +24,13 @@
 
 ## Next step
 
-Resolve final Swedish questions and written-sound scoring in the language packs, record C1 rank evidence, then run and publish all 18 full-level gates.
+Use the per-language private frequency replay in C2-final-verification.md to qualify residual word senses, or replace incidental vocabulary before import.
 
 
+
+## Checklist reconciliation
+
+Items 1–3, 13 and 14 are done. Items 4–12 have complete authored material, resolved independent review findings and passing full A1/A2 validators. The residual vocabulary-band acceptance substep is explicitly blocked on missing contextual rank evidence or unresolved incidental word readings for each language. The exact audit invocation for each row is `python3 -B content/foundation/tools/audit_frequency.py content/foundation/<code>.json <private-table-directory> --cases <private-code-cases.tsv>`. The final verification receipt gives each directory version, input hashes, unresolved above-threshold and unmatched counts, and data limitations. These are semantic admission blockers; the audit itself ran successfully. Nothing is unchecked. This is a candidate branch; runtime registration was outside this package. The terminal commit itself can be included by running `git log --oneline origin/main..HEAD`.
 
 ## Commit log
 
@@ -70,6 +74,7 @@ Resolve final Swedish questions and written-sound scoring in the language packs,
 - b39fe3d Simplify Indonesian contexts and incorporate final comparative vocabulary feedback
 - 3691b01 Complete the full Swedish A2 inventory and record nine-language candidate coverage
 - 0f3d162 Honor curriculum scoring exclusions in Spanish and Turkish and refine Polish contexts
+- fd98b86 Enforce modality-specific written credit and freeze all independently reviewed Foundation packs
 
 ## Current structural inventory
 

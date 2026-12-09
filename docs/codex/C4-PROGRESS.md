@@ -34,7 +34,7 @@
 [ ] 30. hi — verify 15–30 eligible pieces.
 [ ] 31. ar — verify 15–30 eligible pieces.
 [x] 32. ms — 18 independently checked pieces.
-[ ] 33. vi — verify 15–30 eligible pieces.
+[x] 33. vi — 21 independently checked pieces.
 [x] 34. tl — 15 independently checked pieces.
 [ ] 35. ceb — verify 15–30 eligible pieces.
 [x] 36. sw — 16 independently checked pieces.

@@ -19,8 +19,10 @@ The package-specific progress path and base take precedence over the repeated ge
 
 ## Next step
 
-Pin the nine curriculum maps and upstream Q3 review, start the C1 frequency builds, and author the first Catalan concepts.
+Adjudicate the first ten Catalan lessons and write Catalan concepts 11–20 while independent review proceeds.
 
 ## Commit log
 
-The first commit creates this ledger. Use `git log --oneline 9a6aa9d..HEAD` to include the current entry.
+- 5424c201 Open Wave 2 Foundation content acceptance ledger
+
+For this checkpoint, include the current entry with `git log --oneline 9a6aa9d0..HEAD`.

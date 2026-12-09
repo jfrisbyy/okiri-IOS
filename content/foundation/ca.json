@@ -1,0 +1,1819 @@
+{
+  "version": 2,
+  "language": "ca",
+  "skills": [
+    {
+      "id": "noun-gender",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "Learn the article together with the noun. Many nouns ending in -a take la, but el dia and el problema are masculine. La mà and la nit are feminine.",
+        "commonMistake": "The final letter alone does not predict whether a noun takes el or la.",
+        "examples": [
+          {
+            "fr": "La casa és gran.",
+            "en": "The house is big.",
+            "note": "Casa is feminine and takes la."
+          },
+          {
+            "fr": "Veig el llibre.",
+            "en": "I see the book.",
+            "note": "Llibre is masculine and takes el."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "El mapa és aquí.",
+            "en": "The map is here.",
+            "note": "Mapa ends in -a but is masculine."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "noun-gender.1",
+          "fr": "La casa és gran.",
+          "en": "The house is big.",
+          "ex": "La casa és gran.",
+          "exEn": "The house is big.",
+          "blank": "La casa",
+          "alts": [],
+          "testable": true,
+          "note": "Casa is feminine and takes la."
+        },
+        {
+          "id": "noun-gender.2",
+          "fr": "Veig el llibre.",
+          "en": "I see the book.",
+          "ex": "Veig el llibre.",
+          "exEn": "I see the book.",
+          "blank": "el llibre",
+          "alts": [],
+          "testable": true,
+          "note": "Llibre is masculine and takes el."
+        },
+        {
+          "id": "noun-gender.3",
+          "fr": "El mapa és aquí.",
+          "en": "The map is here.",
+          "ex": "El mapa és aquí.",
+          "exEn": "The map is here.",
+          "blank": "El mapa",
+          "alts": [],
+          "testable": true,
+          "note": "Mapa ends in -a but is masculine."
+        },
+        {
+          "id": "noun-gender.4",
+          "fr": "La nit és llarga.",
+          "en": "The night is long.",
+          "ex": "La nit és llarga.",
+          "exEn": "The night is long.",
+          "blank": "La nit",
+          "alts": [],
+          "testable": true,
+          "note": "Learn the article together with the noun. Many nouns ending in -a take la, but el dia and el problema are masculine. La mà and la nit are feminine."
+        },
+        {
+          "id": "noun-gender.5",
+          "fr": "Tinc la mà freda.",
+          "en": "My hand is cold.",
+          "ex": "Tinc la mà freda.",
+          "exEn": "My hand is cold.",
+          "blank": "la mà",
+          "alts": [],
+          "testable": true,
+          "note": "Learn the article together with the noun. Many nouns ending in -a take la, but el dia and el problema are masculine. La mà and la nit are feminine."
+        },
+        {
+          "id": "noun-gender.6",
+          "fr": "El problema és petit.",
+          "en": "The problem is small.",
+          "ex": "El problema és petit.",
+          "exEn": "The problem is small.",
+          "blank": "El problema",
+          "alts": [],
+          "testable": true,
+          "note": "Learn the article together with the noun. Many nouns ending in -a take la, but el dia and el problema are masculine. La mà and la nit are feminine."
+        },
+        {
+          "id": "noun-gender.7",
+          "fr": "On és la llet?",
+          "en": "Where is the milk?",
+          "ex": "On és la llet?",
+          "exEn": "Where is the milk?",
+          "blank": "la llet",
+          "alts": [],
+          "testable": true,
+          "note": "Learn the article together with the noun. Many nouns ending in -a take la, but el dia and el problema are masculine. La mà and la nit are feminine."
+        },
+        {
+          "id": "noun-gender.8",
+          "fr": "El dia és curt.",
+          "en": "The day is short.",
+          "ex": "El dia és curt.",
+          "exEn": "The day is short.",
+          "blank": "El dia",
+          "alts": [],
+          "testable": true,
+          "note": "Learn the article together with the noun. Many nouns ending in -a take la, but el dia and el problema are masculine. La mà and la nit are feminine."
+        },
+        {
+          "id": "noun-gender.9",
+          "fr": "Necessito la clau.",
+          "en": "I need the key.",
+          "ex": "Necessito la clau.",
+          "exEn": "I need the key.",
+          "blank": "la clau",
+          "alts": [],
+          "testable": true,
+          "note": "Learn the article together with the noun. Many nouns ending in -a take la, but el dia and el problema are masculine. La mà and la nit are feminine."
+        },
+        {
+          "id": "noun-gender.10",
+          "fr": "Mira el paper.",
+          "en": "Look at the paper.",
+          "ex": "Mira el paper.",
+          "exEn": "Look at the paper.",
+          "blank": "el paper",
+          "alts": [],
+          "testable": true,
+          "note": "Learn the article together with the noun. Many nouns ending in -a take la, but el dia and el problema are masculine. La mà and la nit are feminine."
+        }
+      ],
+      "probes": [
+        {
+          "id": "noun-gender.p1",
+          "fr": "___ dent (the tooth)",
+          "en": "la",
+          "options": [
+            "el",
+            "els",
+            "les"
+          ],
+          "ex": "Em fa mal la dent.",
+          "exEn": "My tooth hurts."
+        },
+        {
+          "id": "noun-gender.p2",
+          "fr": "___ senyal (the signal)",
+          "en": "el",
+          "options": [
+            "la",
+            "els",
+            "les"
+          ],
+          "ex": "Veig el senyal.",
+          "exEn": "I see the signal."
+        },
+        {
+          "id": "noun-gender.p3",
+          "fr": "___ llum (the light)",
+          "en": "la",
+          "options": [
+            "el",
+            "els",
+            "les"
+          ],
+          "ex": "Apaga la llum.",
+          "exEn": "Turn off the light."
+        }
+      ]
+    },
+    {
+      "id": "plural-formation",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "Add -s in llibres. A final unstressed -a changes to -es, with spelling adjustments such as vaca becoming vaques. Compare braç with braços, mà with mans, and one llapis with dos llapis.",
+        "commonMistake": "The plural of plaça is places. Before e, write c for the same sound as ç before a.",
+        "examples": [
+          {
+            "fr": "Tinc dos llibres.",
+            "en": "I have two books.",
+            "note": "The plural of llibre adds -s."
+          },
+          {
+            "fr": "Veig tres cases.",
+            "en": "I see three houses.",
+            "note": "Replace the final -a of casa with -es."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Hi ha dues vaques.",
+            "en": "There are two cows.",
+            "note": "Vaca uses qu to keep the hard sound before e."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "plural-formation.1",
+          "fr": "Tinc dos llibres.",
+          "en": "I have two books.",
+          "ex": "Tinc dos llibres.",
+          "exEn": "I have two books.",
+          "blank": "llibres",
+          "alts": [],
+          "testable": true,
+          "note": "The plural of llibre adds -s."
+        },
+        {
+          "id": "plural-formation.2",
+          "fr": "Veig tres cases.",
+          "en": "I see three houses.",
+          "ex": "Veig tres cases.",
+          "exEn": "I see three houses.",
+          "blank": "cases",
+          "alts": [],
+          "testable": true,
+          "note": "Replace the final -a of casa with -es."
+        },
+        {
+          "id": "plural-formation.3",
+          "fr": "Hi ha dues vaques.",
+          "en": "There are two cows.",
+          "ex": "Hi ha dues vaques.",
+          "exEn": "There are two cows.",
+          "blank": "vaques",
+          "alts": [],
+          "testable": true,
+          "note": "Vaca uses qu to keep the hard sound before e."
+        },
+        {
+          "id": "plural-formation.4",
+          "fr": "Les places són grans.",
+          "en": "The squares are large.",
+          "ex": "Les places són grans.",
+          "exEn": "The squares are large.",
+          "blank": "places",
+          "alts": [],
+          "testable": true,
+          "note": "Add -s in llibres. A final unstressed -a changes to -es, with spelling adjustments such as vaca becoming vaques. Compare braç with braços, mà with mans, and one llapis with dos llapis."
+        },
+        {
+          "id": "plural-formation.5",
+          "fr": "Les mans són netes.",
+          "en": "The hands are clean.",
+          "ex": "Les mans són netes.",
+          "exEn": "The hands are clean.",
+          "blank": "mans",
+          "alts": [],
+          "testable": true,
+          "note": "Add -s in llibres. A final unstressed -a changes to -es, with spelling adjustments such as vaca becoming vaques. Compare braç with braços, mà with mans, and one llapis with dos llapis."
+        },
+        {
+          "id": "plural-formation.6",
+          "fr": "Venen peixos.",
+          "en": "They sell fish.",
+          "ex": "Venen peixos.",
+          "exEn": "They sell fish.",
+          "blank": "peixos",
+          "alts": [],
+          "testable": true,
+          "note": "Add -s in llibres. A final unstressed -a changes to -es, with spelling adjustments such as vaca becoming vaques. Compare braç with braços, mà with mans, and one llapis with dos llapis."
+        },
+        {
+          "id": "plural-formation.7",
+          "fr": "Alço els braços.",
+          "en": "I raise my arms.",
+          "ex": "Alço els braços.",
+          "exEn": "I raise my arms.",
+          "blank": "braços",
+          "alts": [],
+          "testable": true,
+          "note": "Add -s in llibres. A final unstressed -a changes to -es, with spelling adjustments such as vaca becoming vaques. Compare braç with braços, mà with mans, and one llapis with dos llapis."
+        },
+        {
+          "id": "plural-formation.8",
+          "fr": "Parlem dues llengües.",
+          "en": "We speak two languages.",
+          "ex": "Parlem dues llengües.",
+          "exEn": "We speak two languages.",
+          "blank": "llengües",
+          "alts": [],
+          "testable": true,
+          "note": "Add -s in llibres. A final unstressed -a changes to -es, with spelling adjustments such as vaca becoming vaques. Compare braç with braços, mà with mans, and one llapis with dos llapis."
+        },
+        {
+          "id": "plural-formation.9",
+          "fr": "Porto tres llapis.",
+          "en": "I'm carrying three pencils.",
+          "ex": "Porto tres llapis.",
+          "exEn": "I'm carrying three pencils.",
+          "blank": "llapis",
+          "alts": [],
+          "testable": true,
+          "note": "Add -s in llibres. A final unstressed -a changes to -es, with spelling adjustments such as vaca becoming vaques. Compare braç with braços, mà with mans, and one llapis with dos llapis."
+        },
+        {
+          "id": "plural-formation.10",
+          "fr": "Visitem dues platges.",
+          "en": "We visit two beaches.",
+          "ex": "Visitem dues platges.",
+          "exEn": "We visit two beaches.",
+          "blank": "platges",
+          "alts": [],
+          "testable": true,
+          "note": "Add -s in llibres. A final unstressed -a changes to -es, with spelling adjustments such as vaca becoming vaques. Compare braç with braços, mà with mans, and one llapis with dos llapis."
+        }
+      ],
+      "probes": [
+        {
+          "id": "plural-formation.p1",
+          "fr": "Una amiga, dues ___.",
+          "en": "amigues",
+          "options": [
+            "amigas",
+            "amigàs",
+            "amiga"
+          ],
+          "ex": "Tinc dues amigues noves.",
+          "exEn": "I have two new friends."
+        },
+        {
+          "id": "plural-formation.p2",
+          "fr": "Un nas, dos ___.",
+          "en": "nassos",
+          "options": [
+            "nasos",
+            "nases",
+            "nass"
+          ],
+          "ex": "Dibuixo dos nassos.",
+          "exEn": "I draw two noses."
+        },
+        {
+          "id": "plural-formation.p3",
+          "fr": "Un pa, tres ___.",
+          "en": "pans",
+          "options": [
+            "pas",
+            "paes",
+            "panos"
+          ],
+          "ex": "Hem comprat tres pans.",
+          "exEn": "We bought three loaves."
+        }
+      ]
+    },
+    {
+      "id": "definite-articles",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "El and la point to a particular singular noun. Both normally become l’ before a vowel or silent h. Keep la before an unstressed initial i or u, as in la idea. Els and les mark the plural.",
+        "commonMistake": "An initial vowel alone does not guarantee elision. Use la universitat when its initial u is unstressed.",
+        "examples": [
+          {
+            "fr": "On és el gat?",
+            "en": "Where is the cat?",
+            "note": "Gat is masculine singular."
+          },
+          {
+            "fr": "Tanco la porta.",
+            "en": "I close the door.",
+            "note": "Porta is feminine singular."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Tinc la idea.",
+            "en": "I have the idea.",
+            "note": "The initial i of idea is unstressed."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "definite-articles.1",
+          "fr": "On és el gat?",
+          "en": "Where is the cat?",
+          "ex": "On és el gat?",
+          "exEn": "Where is the cat?",
+          "blank": "el gat",
+          "alts": [],
+          "testable": true,
+          "note": "Gat is masculine singular."
+        },
+        {
+          "id": "definite-articles.2",
+          "fr": "Tanco la porta.",
+          "en": "I close the door.",
+          "ex": "Tanco la porta.",
+          "exEn": "I close the door.",
+          "blank": "la porta",
+          "alts": [],
+          "testable": true,
+          "note": "Porta is feminine singular."
+        },
+        {
+          "id": "definite-articles.3",
+          "fr": "Tinc la idea.",
+          "en": "I have the idea.",
+          "ex": "Tinc la idea.",
+          "exEn": "I have the idea.",
+          "blank": "la idea",
+          "alts": [],
+          "testable": true,
+          "note": "The initial i of idea is unstressed."
+        },
+        {
+          "id": "definite-articles.4",
+          "fr": "Obro l’armari.",
+          "en": "I open the wardrobe.",
+          "ex": "Obro l’armari.",
+          "exEn": "I open the wardrobe.",
+          "blank": "l’armari",
+          "alts": [],
+          "testable": true,
+          "note": "El and la point to a particular singular noun. Both normally become l’ before a vowel or silent h. Keep la before an unstressed initial i or u, as in la idea. Els and les mark the plural."
+        },
+        {
+          "id": "definite-articles.5",
+          "fr": "Veig l’home.",
+          "en": "I see the man.",
+          "ex": "Veig l’home.",
+          "exEn": "I see the man.",
+          "blank": "l’home",
+          "alts": [],
+          "testable": true,
+          "note": "El and la point to a particular singular noun. Both normally become l’ before a vowel or silent h. Keep la before an unstressed initial i or u, as in la idea. Els and les mark the plural."
+        },
+        {
+          "id": "definite-articles.6",
+          "fr": "L’aigua és freda.",
+          "en": "The water is cold.",
+          "ex": "L’aigua és freda.",
+          "exEn": "The water is cold.",
+          "blank": "L’aigua",
+          "alts": [],
+          "testable": true,
+          "note": "El and la point to a particular singular noun. Both normally become l’ before a vowel or silent h. Keep la before an unstressed initial i or u, as in la idea. Els and les mark the plural."
+        },
+        {
+          "id": "definite-articles.7",
+          "fr": "Els dies passen.",
+          "en": "The days go by.",
+          "ex": "Els dies passen.",
+          "exEn": "The days go by.",
+          "blank": "Els dies",
+          "alts": [],
+          "testable": true,
+          "note": "El and la point to a particular singular noun. Both normally become l’ before a vowel or silent h. Keep la before an unstressed initial i or u, as in la idea. Els and les mark the plural."
+        },
+        {
+          "id": "definite-articles.8",
+          "fr": "M’agraden les pomes.",
+          "en": "I like apples.",
+          "ex": "M’agraden les pomes.",
+          "exEn": "I like apples.",
+          "blank": "les pomes",
+          "alts": [],
+          "testable": true,
+          "note": "El and la point to a particular singular noun. Both normally become l’ before a vowel or silent h. Keep la before an unstressed initial i or u, as in la idea. Els and les mark the plural."
+        },
+        {
+          "id": "definite-articles.9",
+          "fr": "L’illa és petita.",
+          "en": "The island is small.",
+          "ex": "L’illa és petita.",
+          "exEn": "The island is small.",
+          "blank": "L’illa",
+          "alts": [],
+          "testable": true,
+          "note": "El and la point to a particular singular noun. Both normally become l’ before a vowel or silent h. Keep la before an unstressed initial i or u, as in la idea. Els and les mark the plural."
+        },
+        {
+          "id": "definite-articles.10",
+          "fr": "La universitat és a prop.",
+          "en": "The university is nearby.",
+          "ex": "La universitat és a prop.",
+          "exEn": "The university is nearby.",
+          "blank": "La universitat",
+          "alts": [],
+          "testable": true,
+          "note": "El and la point to a particular singular noun. Both normally become l’ before a vowel or silent h. Keep la before an unstressed initial i or u, as in la idea. Els and les mark the plural."
+        }
+      ],
+      "probes": [
+        {
+          "id": "definite-articles.p1",
+          "fr": "___ història (the story)",
+          "en": "la",
+          "options": [
+            "el",
+            "els",
+            "les"
+          ],
+          "ex": "Conec la història.",
+          "exEn": "I know the story."
+        },
+        {
+          "id": "definite-articles.p2",
+          "fr": "___ amics (the friends, masculine plural)",
+          "en": "els",
+          "options": [
+            "el",
+            "la",
+            "les"
+          ],
+          "ex": "Els amics arriben aviat.",
+          "exEn": "The friends arrive soon."
+        },
+        {
+          "id": "definite-articles.p3",
+          "fr": "___ avis (the grandparents)",
+          "en": "els",
+          "options": [
+            "les",
+            "el",
+            "la"
+          ],
+          "ex": "Els avis són a casa.",
+          "exEn": "The grandparents are at home."
+        }
+      ]
+    },
+    {
+      "id": "personal-article",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "In familiar Central Catalan, a speaker can put en before a man's consonant-initial name and la before a woman's. Before a vowel, use l’ with names such as Anna and Oriol. When calling to someone, use the name on its own.",
+        "commonMistake": "A name mentioned to another person and a name used to call someone have different surroundings.",
+        "examples": [
+          {
+            "fr": "En Pere arriba avui.",
+            "en": "Pere arrives today.",
+            "note": "En introduces a familiar man's name."
+          },
+          {
+            "fr": "La Marta viu aquí.",
+            "en": "Marta lives here.",
+            "note": "La introduces a familiar woman's name."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Anna, vine aquí!",
+            "en": "Anna, come here!",
+            "note": "There is no personal article in this direct address."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "personal-article.1",
+          "fr": "En Pere arriba avui.",
+          "en": "Pere arrives today.",
+          "ex": "En Pere arriba avui.",
+          "exEn": "Pere arrives today.",
+          "blank": "En Pere",
+          "alts": [],
+          "testable": true,
+          "note": "En introduces a familiar man's name."
+        },
+        {
+          "id": "personal-article.2",
+          "fr": "La Marta viu aquí.",
+          "en": "Marta lives here.",
+          "ex": "La Marta viu aquí.",
+          "exEn": "Marta lives here.",
+          "blank": "La Marta",
+          "alts": [],
+          "testable": true,
+          "note": "La introduces a familiar woman's name."
+        },
+        {
+          "id": "personal-article.3",
+          "fr": "Anna, vine aquí!",
+          "en": "Anna, come here!",
+          "ex": "Anna, vine aquí!",
+          "exEn": "Anna, come here!",
+          "blank": "Anna",
+          "alts": [],
+          "testable": false,
+          "note": "There is no personal article in this direct address."
+        },
+        {
+          "id": "personal-article.4",
+          "fr": "L’Oriol obre la porta.",
+          "en": "Oriol opens the door.",
+          "ex": "L’Oriol obre la porta.",
+          "exEn": "Oriol opens the door.",
+          "blank": "L’Oriol",
+          "alts": [],
+          "testable": true,
+          "note": "In familiar Central Catalan, a speaker can put en before a man's consonant-initial name and la before a woman's. Before a vowel, use l’ with names such as Anna and Oriol. When calling to someone, use the name on its own."
+        },
+        {
+          "id": "personal-article.5",
+          "fr": "L’Anna beu aigua.",
+          "en": "Anna drinks water.",
+          "ex": "L’Anna beu aigua.",
+          "exEn": "Anna drinks water.",
+          "blank": "L’Anna",
+          "alts": [],
+          "testable": true,
+          "note": "In familiar Central Catalan, a speaker can put en before a man's consonant-initial name and la before a woman's. Before a vowel, use l’ with names such as Anna and Oriol. When calling to someone, use the name on its own."
+        },
+        {
+          "id": "personal-article.6",
+          "fr": "En Joan parla poc.",
+          "en": "Joan doesn't talk much.",
+          "ex": "En Joan parla poc.",
+          "exEn": "Joan doesn't talk much.",
+          "blank": "En Joan",
+          "alts": [],
+          "testable": true,
+          "note": "In familiar Central Catalan, a speaker can put en before a man's consonant-initial name and la before a woman's. Before a vowel, use l’ with names such as Anna and Oriol. When calling to someone, use the name on its own."
+        },
+        {
+          "id": "personal-article.7",
+          "fr": "La Clara prepara el dinar.",
+          "en": "Clara makes lunch.",
+          "ex": "La Clara prepara el dinar.",
+          "exEn": "Clara makes lunch.",
+          "blank": "La Clara",
+          "alts": [],
+          "testable": true,
+          "note": "In familiar Central Catalan, a speaker can put en before a man's consonant-initial name and la before a woman's. Before a vowel, use l’ with names such as Anna and Oriol. When calling to someone, use the name on its own."
+        },
+        {
+          "id": "personal-article.8",
+          "fr": "On és en Jordi?",
+          "en": "Where is Jordi?",
+          "ex": "On és en Jordi?",
+          "exEn": "Where is Jordi?",
+          "blank": "en Jordi",
+          "alts": [],
+          "testable": true,
+          "note": "In familiar Central Catalan, a speaker can put en before a man's consonant-initial name and la before a woman's. Before a vowel, use l’ with names such as Anna and Oriol. When calling to someone, use the name on its own."
+        },
+        {
+          "id": "personal-article.9",
+          "fr": "Avui ve la Maria.",
+          "en": "Maria is coming today.",
+          "ex": "Avui ve la Maria.",
+          "exEn": "Maria is coming today.",
+          "blank": "la Maria",
+          "alts": [],
+          "testable": true,
+          "note": "In familiar Central Catalan, a speaker can put en before a man's consonant-initial name and la before a woman's. Before a vowel, use l’ with names such as Anna and Oriol. When calling to someone, use the name on its own."
+        },
+        {
+          "id": "personal-article.10",
+          "fr": "Marta, on vas?",
+          "en": "Marta, where are you going?",
+          "ex": "Marta, on vas?",
+          "exEn": "Marta, where are you going?",
+          "blank": "Marta",
+          "alts": [],
+          "testable": false,
+          "note": "In familiar Central Catalan, a speaker can put en before a man's consonant-initial name and la before a woman's. Before a vowel, use l’ with names such as Anna and Oriol. When calling to someone, use the name on its own."
+        }
+      ],
+      "probes": [
+        {
+          "id": "personal-article.p1",
+          "fr": "___ Pau treballa aquí.",
+          "en": "En",
+          "options": [
+            "La",
+            "Les",
+            "Els"
+          ],
+          "ex": "En Pau treballa a la nit.",
+          "exEn": "Pau works at night."
+        },
+        {
+          "id": "personal-article.p2",
+          "fr": "___ Núria viu a prop.",
+          "en": "La",
+          "options": [
+            "En",
+            "Els",
+            "L’"
+          ],
+          "ex": "La Núria viu en aquest carrer.",
+          "exEn": "Núria lives on this street."
+        },
+        {
+          "id": "personal-article.p3",
+          "fr": "Biel, escolta!",
+          "en": "Biel is being addressed directly.",
+          "options": [
+            "Someone is introducing Biel.",
+            "Someone is asking where Biel is.",
+            "Someone is describing Biel."
+          ],
+          "ex": "Biel, escolta un moment!",
+          "exEn": "Biel, listen for a moment!",
+          "ask": "In «Biel, escolta!», how is Biel's name being used?"
+        }
+      ]
+    },
+    {
+      "id": "indefinite-articles",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "Introduce one countable thing with un or una, and an indefinite group with uns or unes. When ser simply identifies an unqualified profession, its job noun normally stands alone.",
+        "commonMistake": "For “she is a doctor” the ordinary identification is És metgessa. An added description can license an article.",
+        "examples": [
+          {
+            "fr": "Busco un llibre.",
+            "en": "I am looking for a book.",
+            "note": "Use un with a singular masculine count noun."
+          },
+          {
+            "fr": "Vull una taula.",
+            "en": "I want a table.",
+            "note": "Use una with a singular feminine count noun."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "És metgessa.",
+            "en": "She is a doctor.",
+            "note": "This unqualified job follows és directly."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "indefinite-articles.1",
+          "fr": "Busco un llibre.",
+          "en": "I am looking for a book.",
+          "ex": "Busco un llibre.",
+          "exEn": "I am looking for a book.",
+          "blank": "un llibre",
+          "alts": [],
+          "testable": true,
+          "note": "Use un with a singular masculine count noun."
+        },
+        {
+          "id": "indefinite-articles.2",
+          "fr": "Vull una taula.",
+          "en": "I want a table.",
+          "ex": "Vull una taula.",
+          "exEn": "I want a table.",
+          "blank": "una taula",
+          "alts": [],
+          "testable": true,
+          "note": "Use una with a singular feminine count noun."
+        },
+        {
+          "id": "indefinite-articles.3",
+          "fr": "És metgessa.",
+          "en": "She is a doctor.",
+          "ex": "És metgessa.",
+          "exEn": "She is a doctor.",
+          "blank": "metgessa",
+          "alts": [],
+          "testable": true,
+          "note": "This unqualified job follows és directly."
+        },
+        {
+          "id": "indefinite-articles.4",
+          "fr": "Hi ha uns nens.",
+          "en": "There are some boys.",
+          "ex": "Hi ha uns nens.",
+          "exEn": "There are some boys.",
+          "blank": "uns nens",
+          "alts": [],
+          "testable": true,
+          "note": "Introduce one countable thing with un or una, and an indefinite group with uns or unes. When ser simply identifies an unqualified profession, its job noun normally stands alone."
+        },
+        {
+          "id": "indefinite-articles.5",
+          "fr": "Veig unes cases.",
+          "en": "I see some houses.",
+          "ex": "Veig unes cases.",
+          "exEn": "I see some houses.",
+          "blank": "unes cases",
+          "alts": [],
+          "testable": true,
+          "note": "Introduce one countable thing with un or una, and an indefinite group with uns or unes. When ser simply identifies an unqualified profession, its job noun normally stands alone."
+        },
+        {
+          "id": "indefinite-articles.6",
+          "fr": "Tinc un problema.",
+          "en": "I have a problem.",
+          "ex": "Tinc un problema.",
+          "exEn": "I have a problem.",
+          "blank": "un problema",
+          "alts": [],
+          "testable": true,
+          "note": "Introduce one countable thing with un or una, and an indefinite group with uns or unes. When ser simply identifies an unqualified profession, its job noun normally stands alone."
+        },
+        {
+          "id": "indefinite-articles.7",
+          "fr": "Necessito una cadira.",
+          "en": "I need a chair.",
+          "ex": "Necessito una cadira.",
+          "exEn": "I need a chair.",
+          "blank": "una cadira",
+          "alts": [],
+          "testable": true,
+          "note": "Introduce one countable thing with un or una, and an indefinite group with uns or unes. When ser simply identifies an unqualified profession, its job noun normally stands alone."
+        },
+        {
+          "id": "indefinite-articles.8",
+          "fr": "Porto unes claus.",
+          "en": "I am carrying some keys.",
+          "ex": "Porto unes claus.",
+          "exEn": "I am carrying some keys.",
+          "blank": "unes claus",
+          "alts": [],
+          "testable": true,
+          "note": "Introduce one countable thing with un or una, and an indefinite group with uns or unes. When ser simply identifies an unqualified profession, its job noun normally stands alone."
+        },
+        {
+          "id": "indefinite-articles.9",
+          "fr": "Arriben uns amics.",
+          "en": "Some friends arrive.",
+          "ex": "Arriben uns amics.",
+          "exEn": "Some friends arrive.",
+          "blank": "uns amics",
+          "alts": [],
+          "testable": true,
+          "note": "Introduce one countable thing with un or una, and an indefinite group with uns or unes. When ser simply identifies an unqualified profession, its job noun normally stands alone."
+        },
+        {
+          "id": "indefinite-articles.10",
+          "fr": "Soc mestre.",
+          "en": "I am a teacher.",
+          "ex": "Soc mestre.",
+          "exEn": "I am a teacher.",
+          "blank": "mestre",
+          "alts": [],
+          "testable": true,
+          "note": "Introduce one countable thing with un or una, and an indefinite group with uns or unes. When ser simply identifies an unqualified profession, its job noun normally stands alone."
+        }
+      ],
+      "probes": [
+        {
+          "id": "indefinite-articles.p1",
+          "fr": "Vull ___ poma. (one apple)",
+          "en": "una",
+          "options": [
+            "un",
+            "unes",
+            "uns"
+          ],
+          "ex": "Compra una poma.",
+          "exEn": "Buy an apple."
+        },
+        {
+          "id": "indefinite-articles.p2",
+          "fr": "Ensenya’m ___ fotos. (some photos)",
+          "en": "unes",
+          "options": [
+            "uns",
+            "un",
+            "una"
+          ],
+          "ex": "M’ensenya unes fotos.",
+          "exEn": "She shows me some photos."
+        },
+        {
+          "id": "indefinite-articles.p3",
+          "fr": "És infermer.",
+          "en": "He is a nurse.",
+          "options": [
+            "He needs a nurse.",
+            "He is talking to a nurse.",
+            "A nurse is coming."
+          ],
+          "ex": "El meu germà és infermer.",
+          "exEn": "My brother is a nurse."
+        }
+      ]
+    },
+    {
+      "id": "subject-pronouns",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "Use jo for the speaker, tu for one familiar person and vostè for respectful singular address. Nosaltres includes the speaker. Vosaltres addresses a group. Vostè and vostès take third-person verb forms.",
+        "commonMistake": "A third-person verb with vostè still addresses the person listening. Recognize vós as a distinct address form.",
+        "examples": [
+          {
+            "fr": "Jo treballo aquí.",
+            "en": "I work here.",
+            "note": "Jo refers to the speaker."
+          },
+          {
+            "fr": "Tu tens temps.",
+            "en": "You have time.",
+            "note": "Tu is familiar and singular."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Vostè té la clau.",
+            "en": "You have the key, sir.",
+            "note": "Respectful singular vostè takes té."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "subject-pronouns.1",
+          "fr": "Jo treballo aquí.",
+          "en": "I work here.",
+          "ex": "Jo treballo aquí.",
+          "exEn": "I work here.",
+          "blank": "Jo",
+          "alts": [],
+          "testable": true,
+          "note": "Jo refers to the speaker."
+        },
+        {
+          "id": "subject-pronouns.2",
+          "fr": "Tu tens temps.",
+          "en": "You have time.",
+          "ex": "Tu tens temps.",
+          "exEn": "You have time.",
+          "blank": "Tu",
+          "alts": [],
+          "testable": true,
+          "note": "Tu is familiar and singular."
+        },
+        {
+          "id": "subject-pronouns.3",
+          "fr": "Vostè té la clau.",
+          "en": "You have the key, sir.",
+          "ex": "Vostè té la clau.",
+          "exEn": "You have the key, sir.",
+          "blank": "Vostè",
+          "alts": [],
+          "testable": true,
+          "note": "Respectful singular vostè takes té."
+        },
+        {
+          "id": "subject-pronouns.4",
+          "fr": "Ella viu a Girona.",
+          "en": "She lives in Girona.",
+          "ex": "Ella viu a Girona.",
+          "exEn": "She lives in Girona.",
+          "blank": "Ella",
+          "alts": [],
+          "testable": true,
+          "note": "Use jo for the speaker, tu for one familiar person and vostè for respectful singular address. Nosaltres includes the speaker. Vosaltres addresses a group. Vostè and vostès take third-person verb forms."
+        },
+        {
+          "id": "subject-pronouns.5",
+          "fr": "Ell parla català.",
+          "en": "He speaks Catalan.",
+          "ex": "Ell parla català.",
+          "exEn": "He speaks Catalan.",
+          "blank": "Ell",
+          "alts": [],
+          "testable": true,
+          "note": "Use jo for the speaker, tu for one familiar person and vostè for respectful singular address. Nosaltres includes the speaker. Vosaltres addresses a group. Vostè and vostès take third-person verb forms."
+        },
+        {
+          "id": "subject-pronouns.6",
+          "fr": "Nosaltres sabem la resposta.",
+          "en": "We know the answer.",
+          "ex": "Nosaltres sabem la resposta.",
+          "exEn": "We know the answer.",
+          "blank": "Nosaltres",
+          "alts": [],
+          "testable": true,
+          "note": "Use jo for the speaker, tu for one familiar person and vostè for respectful singular address. Nosaltres includes the speaker. Vosaltres addresses a group. Vostè and vostès take third-person verb forms."
+        },
+        {
+          "id": "subject-pronouns.7",
+          "fr": "Vosaltres veniu demà.",
+          "en": "You all are coming tomorrow.",
+          "ex": "Vosaltres veniu demà.",
+          "exEn": "You all are coming tomorrow.",
+          "blank": "Vosaltres",
+          "alts": [],
+          "testable": true,
+          "note": "Use jo for the speaker, tu for one familiar person and vostè for respectful singular address. Nosaltres includes the speaker. Vosaltres addresses a group. Vostè and vostès take third-person verb forms."
+        },
+        {
+          "id": "subject-pronouns.8",
+          "fr": "Elles fan el dinar.",
+          "en": "They make lunch, the women.",
+          "ex": "Elles fan el dinar.",
+          "exEn": "They make lunch, the women.",
+          "blank": "Elles",
+          "alts": [],
+          "testable": true,
+          "note": "Use jo for the speaker, tu for one familiar person and vostè for respectful singular address. Nosaltres includes the speaker. Vosaltres addresses a group. Vostè and vostès take third-person verb forms."
+        },
+        {
+          "id": "subject-pronouns.9",
+          "fr": "Ells porten aigua.",
+          "en": "They bring water, the men.",
+          "ex": "Ells porten aigua.",
+          "exEn": "They bring water, the men.",
+          "blank": "Ells",
+          "alts": [],
+          "testable": true,
+          "note": "Use jo for the speaker, tu for one familiar person and vostè for respectful singular address. Nosaltres includes the speaker. Vosaltres addresses a group. Vostè and vostès take third-person verb forms."
+        },
+        {
+          "id": "subject-pronouns.10",
+          "fr": "Vostès tenen raó.",
+          "en": "You are right, ladies and gentlemen.",
+          "ex": "Vostès tenen raó.",
+          "exEn": "You are right, ladies and gentlemen.",
+          "blank": "Vostès",
+          "alts": [],
+          "testable": true,
+          "note": "Use jo for the speaker, tu for one familiar person and vostè for respectful singular address. Nosaltres includes the speaker. Vosaltres addresses a group. Vostè and vostès take third-person verb forms."
+        }
+      ],
+      "probes": [
+        {
+          "id": "subject-pronouns.p1",
+          "fr": "___ fem el sopar. (we)",
+          "en": "Nosaltres",
+          "options": [
+            "Vosaltres",
+            "Ells",
+            "Jo"
+          ],
+          "ex": "Nosaltres fem el sopar a casa.",
+          "exEn": "We make dinner at home."
+        },
+        {
+          "id": "subject-pronouns.p2",
+          "fr": "___ té hora? (formal singular you)",
+          "en": "Vostè",
+          "options": [
+            "Vosaltres",
+            "Tu",
+            "Vostès"
+          ],
+          "ex": "Vostè té hora avui?",
+          "exEn": "Do you have an appointment today?"
+        },
+        {
+          "id": "subject-pronouns.p3",
+          "fr": "Vós sou aquí.",
+          "en": "You are here.",
+          "options": [
+            "We are here.",
+            "They are here.",
+            "I am here."
+          ],
+          "ex": "Vós sou aquí amb nosaltres.",
+          "exEn": "You are here with us.",
+          "ask": "Recognize the address form in «Vós sou aquí». What does it mean?"
+        }
+      ]
+    },
+    {
+      "id": "present-regular",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "Start with a familiar present-tense pattern. Parlar gives parlo, parles, parla, parlem, parleu, parlen in Central Catalan. Compare perdre with perdo and dormir with dormo. Other standard varieties have different first-person forms.",
+        "commonMistake": "An infinitive names the action. A present-tense form carries information about its subject.",
+        "examples": [
+          {
+            "fr": "Parlo amb la mare.",
+            "en": "I talk to my mother.",
+            "note": "Central parlo uses -o."
+          },
+          {
+            "fr": "Tu parles a poc a poc.",
+            "en": "You speak slowly.",
+            "note": "The final -es matches familiar singular tu."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "La Júlia dorm bé.",
+            "en": "Júlia sleeps well.",
+            "note": "Dormir has dorm in the third-person singular."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "present-regular.1",
+          "fr": "Parlo amb la mare.",
+          "en": "I talk to my mother.",
+          "ex": "Parlo amb la mare.",
+          "exEn": "I talk to my mother.",
+          "blank": "Parlo",
+          "alts": [
+            "Parle",
+            "Parl"
+          ],
+          "testable": true,
+          "note": "Central parlo uses -o."
+        },
+        {
+          "id": "present-regular.2",
+          "fr": "Tu parles a poc a poc.",
+          "en": "You speak slowly.",
+          "ex": "Tu parles a poc a poc.",
+          "exEn": "You speak slowly.",
+          "blank": "parles",
+          "alts": [],
+          "testable": true,
+          "note": "The final -es matches familiar singular tu."
+        },
+        {
+          "id": "present-regular.3",
+          "fr": "La Júlia dorm bé.",
+          "en": "Júlia sleeps well.",
+          "ex": "La Júlia dorm bé.",
+          "exEn": "Júlia sleeps well.",
+          "blank": "dorm",
+          "alts": [],
+          "testable": true,
+          "note": "Dormir has dorm in the third-person singular."
+        },
+        {
+          "id": "present-regular.4",
+          "fr": "Perdem el partit.",
+          "en": "We lose the game.",
+          "ex": "Perdem el partit.",
+          "exEn": "We lose the game.",
+          "blank": "Perdem",
+          "alts": [],
+          "testable": true,
+          "note": "Start with a familiar present-tense pattern. Parlar gives parlo, parles, parla, parlem, parleu, parlen in Central Catalan. Compare perdre with perdo and dormir with dormo. Other standard varieties have different first-person forms."
+        },
+        {
+          "id": "present-regular.5",
+          "fr": "Vosaltres parleu molt.",
+          "en": "You all speak a lot.",
+          "ex": "Vosaltres parleu molt.",
+          "exEn": "You all speak a lot.",
+          "blank": "parleu",
+          "alts": [],
+          "testable": true,
+          "note": "Start with a familiar present-tense pattern. Parlar gives parlo, parles, parla, parlem, parleu, parlen in Central Catalan. Compare perdre with perdo and dormir with dormo. Other standard varieties have different first-person forms."
+        },
+        {
+          "id": "present-regular.6",
+          "fr": "Els nens dormen.",
+          "en": "The children sleep.",
+          "ex": "Els nens dormen.",
+          "exEn": "The children sleep.",
+          "blank": "dormen",
+          "alts": [],
+          "testable": true,
+          "note": "Start with a familiar present-tense pattern. Parlar gives parlo, parles, parla, parlem, parleu, parlen in Central Catalan. Compare perdre with perdo and dormir with dormo. Other standard varieties have different first-person forms."
+        },
+        {
+          "id": "present-regular.7",
+          "fr": "Jo perdo el tren.",
+          "en": "I miss the train.",
+          "ex": "Jo perdo el tren.",
+          "exEn": "I miss the train.",
+          "blank": "perdo",
+          "alts": [
+            "perd"
+          ],
+          "testable": true,
+          "note": "Central perdo has a final -o."
+        },
+        {
+          "id": "present-regular.8",
+          "fr": "La Marta compra pa.",
+          "en": "Marta buys bread.",
+          "ex": "La Marta compra pa.",
+          "exEn": "Marta buys bread.",
+          "blank": "compra",
+          "alts": [],
+          "testable": true,
+          "note": "Start with a familiar present-tense pattern. Parlar gives parlo, parles, parla, parlem, parleu, parlen in Central Catalan. Compare perdre with perdo and dormir with dormo. Other standard varieties have different first-person forms."
+        },
+        {
+          "id": "present-regular.9",
+          "fr": "Dormim a casa.",
+          "en": "We sleep at home.",
+          "ex": "Dormim a casa.",
+          "exEn": "We sleep at home.",
+          "blank": "Dormim",
+          "alts": [],
+          "testable": true,
+          "note": "Start with a familiar present-tense pattern. Parlar gives parlo, parles, parla, parlem, parleu, parlen in Central Catalan. Compare perdre with perdo and dormir with dormo. Other standard varieties have different first-person forms."
+        },
+        {
+          "id": "present-regular.10",
+          "fr": "Treballen de nit.",
+          "en": "They work at night.",
+          "ex": "Treballen de nit.",
+          "exEn": "They work at night.",
+          "blank": "Treballen",
+          "alts": [],
+          "testable": true,
+          "note": "Start with a familiar present-tense pattern. Parlar gives parlo, parles, parla, parlem, parleu, parlen in Central Catalan. Compare perdre with perdo and dormir with dormo. Other standard varieties have different first-person forms."
+        }
+      ],
+      "probes": [
+        {
+          "id": "present-regular.p1",
+          "fr": "Tu ___ la porta. (tancar)",
+          "en": "tanques",
+          "options": [
+            "tanco",
+            "tanquem",
+            "tanquen"
+          ],
+          "ex": "Tu tanques la porta de casa.",
+          "exEn": "You close the door of the house."
+        },
+        {
+          "id": "present-regular.p2",
+          "fr": "Nosaltres ___ a prop. (dormir)",
+          "en": "dormim",
+          "options": [
+            "dormiu",
+            "dormen",
+            "dorms"
+          ],
+          "ex": "Dormim a prop de l’escola.",
+          "exEn": "We sleep near the school."
+        },
+        {
+          "id": "present-regular.p3",
+          "fr": "Elles ___ el temps. (perdre)",
+          "en": "perden",
+          "options": [
+            "perdeu",
+            "perdem",
+            "perds"
+          ],
+          "ex": "Elles perden el temps aquí.",
+          "exEn": "They waste time here."
+        }
+      ]
+    },
+    {
+      "id": "inchoative-ir-verbs",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "In many -ir verbs the present has an extra syllable in the singular and third-person plural. Compare Central serveix with servim and serviu, without that extra syllable. Valencian forms such as servix and servisc are also standard.",
+        "commonMistake": "Keep the short stem before -im and -iu. The -eix- of serveix does not appear in servim.",
+        "examples": [
+          {
+            "fr": "Aquest got serveix per a l’aigua.",
+            "en": "This glass is for water.",
+            "note": "Compare Central serveix and Valencian servix."
+          },
+          {
+            "fr": "Servim el dinar.",
+            "en": "We serve lunch.",
+            "note": "The first-person plural lacks -eix-."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Serviu el cafè.",
+            "en": "You all serve the coffee.",
+            "note": "The same short stem appears with -iu."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "inchoative-ir-verbs.1",
+          "fr": "Aquest got serveix per a l’aigua.",
+          "en": "This glass is for water.",
+          "ex": "Aquest got serveix per a l’aigua.",
+          "exEn": "This glass is for water.",
+          "blank": "serveix",
+          "alts": [
+            "servix"
+          ],
+          "testable": true,
+          "note": "Compare Central serveix and Valencian servix."
+        },
+        {
+          "id": "inchoative-ir-verbs.2",
+          "fr": "Servim el dinar.",
+          "en": "We serve lunch.",
+          "ex": "Servim el dinar.",
+          "exEn": "We serve lunch.",
+          "blank": "Servim",
+          "alts": [],
+          "testable": true,
+          "note": "The first-person plural lacks -eix-."
+        },
+        {
+          "id": "inchoative-ir-verbs.3",
+          "fr": "Serviu el cafè.",
+          "en": "You all serve the coffee.",
+          "ex": "Serviu el cafè.",
+          "exEn": "You all serve the coffee.",
+          "blank": "Serviu",
+          "alts": [],
+          "testable": true,
+          "note": "The same short stem appears with -iu."
+        },
+        {
+          "id": "inchoative-ir-verbs.4",
+          "fr": "Jo prefereixo el te.",
+          "en": "I prefer tea.",
+          "ex": "Jo prefereixo el te.",
+          "exEn": "I prefer tea.",
+          "blank": "prefereixo",
+          "alts": [
+            "preferisc",
+            "preferesc"
+          ],
+          "testable": true,
+          "note": "Valencian also has preferisc."
+        },
+        {
+          "id": "inchoative-ir-verbs.5",
+          "fr": "Tu decideixes avui.",
+          "en": "You decide today.",
+          "ex": "Tu decideixes avui.",
+          "exEn": "You decide today.",
+          "blank": "decideixes",
+          "alts": [
+            "decidixes"
+          ],
+          "testable": true,
+          "note": "This is familiar singular."
+        },
+        {
+          "id": "inchoative-ir-verbs.6",
+          "fr": "La mare llegeix molt.",
+          "en": "My mother reads a lot.",
+          "ex": "La mare llegeix molt.",
+          "exEn": "My mother reads a lot.",
+          "blank": "llegeix",
+          "alts": [
+            "llig"
+          ],
+          "testable": true,
+          "note": "The Central singular includes -eix-."
+        },
+        {
+          "id": "inchoative-ir-verbs.7",
+          "fr": "Llegim el diari.",
+          "en": "We read the newspaper.",
+          "ex": "Llegim el diari.",
+          "exEn": "We read the newspaper.",
+          "blank": "Llegim",
+          "alts": [
+            "Lligem"
+          ],
+          "testable": true,
+          "note": "Valencian llegim and lligem have regional distributions."
+        },
+        {
+          "id": "inchoative-ir-verbs.8",
+          "fr": "Els plats serveixen per al sopar.",
+          "en": "The plates are useful for dinner.",
+          "ex": "Els plats serveixen per al sopar.",
+          "exEn": "The plates are useful for dinner.",
+          "blank": "serveixen",
+          "alts": [
+            "servixen"
+          ],
+          "testable": true,
+          "note": "Third-person plural has the extended stem."
+        },
+        {
+          "id": "inchoative-ir-verbs.9",
+          "fr": "Decidim ara.",
+          "en": "We decide now.",
+          "ex": "Decidim ara.",
+          "exEn": "We decide now.",
+          "blank": "Decidim",
+          "alts": [],
+          "testable": true,
+          "note": "In many -ir verbs the present has an extra syllable in the singular and third-person plural. Compare Central serveix with servim and serviu, without that extra syllable. Valencian forms such as servix and servisc are also standard."
+        },
+        {
+          "id": "inchoative-ir-verbs.10",
+          "fr": "Prefereixen el pa.",
+          "en": "They prefer bread.",
+          "ex": "Prefereixen el pa.",
+          "exEn": "They prefer bread.",
+          "blank": "Prefereixen",
+          "alts": [
+            "Preferixen"
+          ],
+          "testable": true,
+          "note": "Compare Valencian preferixen."
+        }
+      ],
+      "probes": [
+        {
+          "id": "inchoative-ir-verbs.p1",
+          "fr": "Nosaltres ___ el vi. (servir)",
+          "en": "servim",
+          "options": [
+            "serveix",
+            "serviu",
+            "serveixo"
+          ],
+          "ex": "Nosaltres servim el vi a taula.",
+          "exEn": "We serve the wine at the table."
+        },
+        {
+          "id": "inchoative-ir-verbs.p2",
+          "fr": "Vosaltres ___ la música. (decidir)",
+          "en": "decidiu",
+          "options": [
+            "decidim",
+            "decideix",
+            "decideixo"
+          ],
+          "ex": "Avui decidiu la música.",
+          "exEn": "Today you all choose the music."
+        },
+        {
+          "id": "inchoative-ir-verbs.p3",
+          "fr": "Ella serveix el te.",
+          "en": "She serves the tea.",
+          "options": [
+            "We serve the tea.",
+            "I serve the tea.",
+            "You all serve the tea."
+          ],
+          "ex": "Ella serveix el te a casa.",
+          "exEn": "She serves the tea at home."
+        }
+      ]
+    },
+    {
+      "id": "subject-pronoun-dropping",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "The ending often shows who acts. A short answer to a question can start directly with the verb. Include a pronoun when contrasting two people, as in jo parlo i tu escoltes.",
+        "commonMistake": "Fill the gap with just the requested verb when practising an omitted subject. A pronoun can still be grammatical in another context.",
+        "examples": [
+          {
+            "fr": "Parlem català a casa.",
+            "en": "We speak Catalan at home.",
+            "note": "-em points to the group that includes the speaker."
+          },
+          {
+            "fr": "Vius aquí?",
+            "en": "Do you live here?",
+            "note": "-s identifies familiar singular you."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Jo vaig a casa i tu vas al parc.",
+            "en": "I go home and you go to the park.",
+            "note": "These two pronouns contrast the speakers' plans."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "subject-pronoun-dropping.1",
+          "fr": "Parlem català a casa.",
+          "en": "We speak Catalan at home.",
+          "ex": "Parlem català a casa.",
+          "exEn": "We speak Catalan at home.",
+          "blank": "Parlem",
+          "alts": [],
+          "testable": true,
+          "note": "-em points to the group that includes the speaker."
+        },
+        {
+          "id": "subject-pronoun-dropping.2",
+          "fr": "Vius aquí?",
+          "en": "Do you live here?",
+          "ex": "Vius aquí?",
+          "exEn": "Do you live here?",
+          "blank": "Vius",
+          "alts": [],
+          "testable": true,
+          "note": "-s identifies familiar singular you."
+        },
+        {
+          "id": "subject-pronoun-dropping.3",
+          "fr": "Jo vaig a casa i tu vas al parc.",
+          "en": "I go home and you go to the park.",
+          "ex": "Jo vaig a casa i tu vas al parc.",
+          "exEn": "I go home and you go to the park.",
+          "blank": "Jo",
+          "alts": [],
+          "testable": true,
+          "note": "These two pronouns contrast the speakers' plans."
+        },
+        {
+          "id": "subject-pronoun-dropping.4",
+          "fr": "Necessito ajuda.",
+          "en": "I need help.",
+          "ex": "Necessito ajuda.",
+          "exEn": "I need help.",
+          "blank": "Necessito",
+          "alts": [
+            "Necessite",
+            "Necessit"
+          ],
+          "testable": true,
+          "note": "Central first-person singular."
+        },
+        {
+          "id": "subject-pronoun-dropping.5",
+          "fr": "Veniu amb mi?",
+          "en": "Are you all coming with me?",
+          "ex": "Veniu amb mi?",
+          "exEn": "Are you all coming with me?",
+          "blank": "Veniu",
+          "alts": [],
+          "testable": true,
+          "note": "The ending often shows who acts. A short answer to a question can start directly with the verb. Include a pronoun when contrasting two people, as in jo parlo i tu escoltes."
+        },
+        {
+          "id": "subject-pronoun-dropping.6",
+          "fr": "Compro fruita.",
+          "en": "I buy fruit.",
+          "ex": "Compro fruita.",
+          "exEn": "I buy fruit.",
+          "blank": "Compro",
+          "alts": [
+            "Compre",
+            "Compr"
+          ],
+          "testable": true,
+          "note": "First person in Central Catalan."
+        },
+        {
+          "id": "subject-pronoun-dropping.7",
+          "fr": "Treballem junts.",
+          "en": "We work together.",
+          "ex": "Treballem junts.",
+          "exEn": "We work together.",
+          "blank": "Treballem",
+          "alts": [],
+          "testable": true,
+          "note": "The ending often shows who acts. A short answer to a question can start directly with the verb. Include a pronoun when contrasting two people, as in jo parlo i tu escoltes."
+        },
+        {
+          "id": "subject-pronoun-dropping.8",
+          "fr": "On dorms?",
+          "en": "Where do you sleep?",
+          "ex": "On dorms?",
+          "exEn": "Where do you sleep?",
+          "blank": "dorms",
+          "alts": [],
+          "testable": true,
+          "note": "The ending often shows who acts. A short answer to a question can start directly with the verb. Include a pronoun when contrasting two people, as in jo parlo i tu escoltes."
+        },
+        {
+          "id": "subject-pronoun-dropping.9",
+          "fr": "Parleu anglès?",
+          "en": "Do you all speak English?",
+          "ex": "Parleu anglès?",
+          "exEn": "Do you all speak English?",
+          "blank": "Parleu",
+          "alts": [],
+          "testable": true,
+          "note": "The ending often shows who acts. A short answer to a question can start directly with the verb. Include a pronoun when contrasting two people, as in jo parlo i tu escoltes."
+        },
+        {
+          "id": "subject-pronoun-dropping.10",
+          "fr": "Jo prenc aigua i ella pren llet.",
+          "en": "I have water and she has milk.",
+          "ex": "Jo prenc aigua i ella pren llet.",
+          "exEn": "I have water and she has milk.",
+          "blank": "ella",
+          "alts": [],
+          "testable": true,
+          "note": "The ending often shows who acts. A short answer to a question can start directly with the verb. Include a pronoun when contrasting two people, as in jo parlo i tu escoltes."
+        }
+      ],
+      "probes": [
+        {
+          "id": "subject-pronoun-dropping.p1",
+          "fr": "___ a casa. (we eat; one verb)",
+          "en": "Mengem",
+          "options": [
+            "Mengeu",
+            "Mengen",
+            "Menges"
+          ],
+          "ex": "Mengem a casa cada dia.",
+          "exEn": "We eat at home every day."
+        },
+        {
+          "id": "subject-pronoun-dropping.p2",
+          "fr": "Busques feina?",
+          "en": "Are you looking for work?",
+          "options": [
+            "Am I looking for work?",
+            "Are we looking for work?",
+            "Are they looking for work?"
+          ],
+          "ex": "Busques feina aquí?",
+          "exEn": "Are you looking for work here?"
+        },
+        {
+          "id": "subject-pronoun-dropping.p3",
+          "fr": "Jo llegeixo i tu escrius.",
+          "en": "The speaker contrasts two people's actions.",
+          "options": [
+            "Both actions have the same subject.",
+            "Only the listener reads.",
+            "Neither person is doing anything."
+          ],
+          "ex": "Jo llegeixo i tu escrius el nom.",
+          "exEn": "I read and you write the name.",
+          "ask": "Why keep both pronouns in «Jo llegeixo i tu escrius»?"
+        }
+      ]
+    },
+    {
+      "id": "ser-and-estar",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "Use ser for identity, profession, origin or the time. Use estar with many temporary conditions and with the gerund. For a location, ser is common; accept estar when the regional usage and meaning permit it.",
+        "commonMistake": "A person's identity and how they feel at the moment answer different questions.",
+        "examples": [
+          {
+            "fr": "Soc de Girona.",
+            "en": "I am from Girona.",
+            "note": "The current spelling of the first-person form is soc."
+          },
+          {
+            "fr": "La mare és mestra.",
+            "en": "My mother is a teacher.",
+            "note": "Ser identifies her profession."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Estic cansat avui.",
+            "en": "I am tired today.",
+            "note": "This is a present state."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "ser-and-estar.1",
+          "fr": "Soc de Girona.",
+          "en": "I am from Girona.",
+          "ex": "Soc de Girona.",
+          "exEn": "I am from Girona.",
+          "blank": "Soc",
+          "alts": [
+            "Sóc"
+          ],
+          "testable": true,
+          "note": "The current spelling of the first-person form is soc."
+        },
+        {
+          "id": "ser-and-estar.2",
+          "fr": "La mare és mestra.",
+          "en": "My mother is a teacher.",
+          "ex": "La mare és mestra.",
+          "exEn": "My mother is a teacher.",
+          "blank": "és",
+          "alts": [],
+          "testable": true,
+          "note": "Ser identifies her profession."
+        },
+        {
+          "id": "ser-and-estar.3",
+          "fr": "Estic cansat avui.",
+          "en": "I am tired today.",
+          "ex": "Estic cansat avui.",
+          "exEn": "I am tired today.",
+          "blank": "Estic",
+          "alts": [],
+          "testable": true,
+          "note": "This is a present state."
+        },
+        {
+          "id": "ser-and-estar.4",
+          "fr": "Són les quatre.",
+          "en": "It's four o'clock.",
+          "ex": "Són les quatre.",
+          "exEn": "It's four o'clock.",
+          "blank": "Són",
+          "alts": [],
+          "testable": true,
+          "note": "Use ser for identity, profession, origin or the time. Use estar with many temporary conditions and with the gerund. For a location, ser is common; accept estar when the regional usage and meaning permit it."
+        },
+        {
+          "id": "ser-and-estar.5",
+          "fr": "Estem llegint.",
+          "en": "We are reading.",
+          "ex": "Estem llegint.",
+          "exEn": "We are reading.",
+          "blank": "Estem",
+          "alts": [],
+          "testable": true,
+          "note": "Use ser for identity, profession, origin or the time. Use estar with many temporary conditions and with the gerund. For a location, ser is common; accept estar when the regional usage and meaning permit it."
+        },
+        {
+          "id": "ser-and-estar.6",
+          "fr": "Tu ets el meu amic.",
+          "en": "You are my friend.",
+          "ex": "Tu ets el meu amic.",
+          "exEn": "You are my friend.",
+          "blank": "ets",
+          "alts": [],
+          "testable": true,
+          "note": "Use ser for identity, profession, origin or the time. Use estar with many temporary conditions and with the gerund. For a location, ser is common; accept estar when the regional usage and meaning permit it."
+        },
+        {
+          "id": "ser-and-estar.7",
+          "fr": "La porta està oberta.",
+          "en": "The door is open.",
+          "ex": "La porta està oberta.",
+          "exEn": "The door is open.",
+          "blank": "està",
+          "alts": [],
+          "testable": true,
+          "note": "Use ser for identity, profession, origin or the time. Use estar with many temporary conditions and with the gerund. For a location, ser is common; accept estar when the regional usage and meaning permit it."
+        },
+        {
+          "id": "ser-and-estar.8",
+          "fr": "El llibre és a la taula.",
+          "en": "The book is on the table.",
+          "ex": "El llibre és a la taula.",
+          "exEn": "The book is on the table.",
+          "blank": "és",
+          "alts": [
+            "està"
+          ],
+          "testable": true,
+          "note": "Està is accepted here for location."
+        },
+        {
+          "id": "ser-and-estar.9",
+          "fr": "Som de Barcelona.",
+          "en": "We are from Barcelona.",
+          "ex": "Som de Barcelona.",
+          "exEn": "We are from Barcelona.",
+          "blank": "Som",
+          "alts": [],
+          "testable": true,
+          "note": "Use ser for identity, profession, origin or the time. Use estar with many temporary conditions and with the gerund. For a location, ser is common; accept estar when the regional usage and meaning permit it."
+        },
+        {
+          "id": "ser-and-estar.10",
+          "fr": "Els nens estan contents.",
+          "en": "The children are happy.",
+          "ex": "Els nens estan contents.",
+          "exEn": "The children are happy.",
+          "blank": "estan",
+          "alts": [],
+          "testable": true,
+          "note": "Use ser for identity, profession, origin or the time. Use estar with many temporary conditions and with the gerund. For a location, ser is common; accept estar when the regional usage and meaning permit it."
+        }
+      ],
+      "probes": [
+        {
+          "id": "ser-and-estar.p1",
+          "fr": "La Joana ___ metgessa. (is a doctor)",
+          "en": "és",
+          "options": [
+            "està",
+            "estem",
+            "són"
+          ],
+          "ex": "La Joana és metgessa al poble.",
+          "exEn": "Joana is a doctor in the village."
+        },
+        {
+          "id": "ser-and-estar.p2",
+          "fr": "Ara ___ escrivint. (we are writing)",
+          "en": "estem",
+          "options": [
+            "som",
+            "esteu",
+            "estan"
+          ],
+          "ex": "Ara estem escrivint una carta.",
+          "exEn": "We are writing a letter now."
+        },
+        {
+          "id": "ser-and-estar.p3",
+          "fr": "Ells ___ de Lleida. (they are from Lleida)",
+          "en": "són",
+          "options": [
+            "estan",
+            "som",
+            "és"
+          ],
+          "ex": "Els meus amics són de Lleida.",
+          "exEn": "My friends are from Lleida."
+        }
+      ]
+    }
+  ]
+}

@@ -12,8 +12,9 @@ on:
   push:
     branches: [claude/p24-store]
     paths:
-      - 'ios/OkiriUITests/AppStoreScreenshotTests.swift'
-      - 'ios/Okiri/OkiriApp.swift'
+      # Any app or UI-test change: this run is also the branch's only Xcode compile check.
+      - 'ios/Okiri/**'
+      - 'ios/OkiriUITests/**'
       - 'ios/tools/screenshots/**'
       - '.github/workflows/ios-screenshots.yml'
 permissions:

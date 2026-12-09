@@ -47,23 +47,7 @@ struct ContextualCaptureText: View {
                                        through: .init(cueID: cue.id, index: last))
                             }
                         } else {
-                            FlowLayout(spacing: 0, lineSpacing: 6) {
-                                ForEach(cue.tokenRanges.indices, id: \.self) { index in
-                                    let range = cue.tokenRanges[index]
-                                    let previousEnd = index == 0 ? 0 : cue.tokenRanges[index - 1].upperBound
-                                    if previousEnd < range.lowerBound,
-                                       let gap = cue.span(previousEnd..<range.lowerBound).selectedText {
-                                        Text(gap).font(font)
-                                    }
-                                    if let text = cue.span(range).selectedText {
-                                        tokenButton(text, cue: cue, index: index)
-                                    }
-                                }
-                                if let end = cue.tokenRanges.last?.upperBound, end < cue.text.count,
-                                   let trailing = cue.span(end..<cue.text.count).selectedText {
-                                    Text(trailing).font(font)
-                                }
-                            }
+                            tokenFlow(cue)
                         }
                     }
                     .foregroundStyle(foreground)
@@ -83,6 +67,44 @@ struct ContextualCaptureText: View {
                  including: source.reviewedRoute == nil ? .all : .subviews)
         .onChange(of: source) { _, _ in clearSelection() }
         .onChange(of: source.revisionIdentity) { _, _ in clearSelection() }
+    }
+
+    /// One cue's words as tappable tokens, with the text between them. Split out of `body` (and each piece typed
+    /// explicitly) because Xcode could not type-check the inline version in reasonable time.
+    private func tokenFlow(_ cue: ContextualCaptureSource.Cue) -> some View {
+        FlowLayout(spacing: 0, lineSpacing: 6) {
+            ForEach(cue.tokenRanges.indices, id: \.self) { index in
+                tokenWithGap(cue, index: index)
+            }
+            if let trailing = trailingText(cue) {
+                Text(trailing).font(font)
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func tokenWithGap(_ cue: ContextualCaptureSource.Cue, index: Int) -> some View {
+        if let gap = gapText(cue, before: index) {
+            Text(gap).font(font)
+        }
+        let range: Range<Int> = cue.tokenRanges[index]
+        if let text = cue.span(range).selectedText {
+            tokenButton(text, cue: cue, index: index)
+        }
+    }
+
+    /// The text between token `index - 1` and token `index`, if any.
+    private func gapText(_ cue: ContextualCaptureSource.Cue, before index: Int) -> String? {
+        let start: Int = index == 0 ? 0 : cue.tokenRanges[index - 1].upperBound
+        let end: Int = cue.tokenRanges[index].lowerBound
+        guard start < end else { return nil }
+        return cue.span(start..<end).selectedText
+    }
+
+    /// The text after the last token, if any.
+    private func trailingText(_ cue: ContextualCaptureSource.Cue) -> String? {
+        guard let end = cue.tokenRanges.last?.upperBound, end < cue.text.count else { return nil }
+        return cue.span(end..<cue.text.count).selectedText
     }
 
     private func tokenButton(_ text: String, cue: ContextualCaptureSource.Cue, index: Int) -> some View {

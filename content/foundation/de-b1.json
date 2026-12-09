@@ -1,0 +1,1753 @@
+{
+  "version": 2,
+  "language": "de",
+  "skills": [
+    {
+      "id": "adjective-declension-full",
+      "level": "B1",
+      "category": "grammar",
+      "prerequisites": [
+        "adjective-endings-nom-acc",
+        "dative-case"
+      ],
+      "teaching": {
+        "rule": "An adjective before a noun changes with the case and the words around it. After a definite article choose -e or -en. Without an article the adjective often carries the case signal itself. After ein, check which information its ending already gives you.",
+        "examples": [
+          {
+            "fr": "Ein kleiner Tisch stand im Flur. Wir schoben ihn ans Fenster.",
+            "en": "A small table stood in the hall. We pushed it over to the window.",
+            "note": "Ein has no masculine nominative ending. Kleiner supplies it."
+          },
+          {
+            "fr": "Ich fand den kleinen Tisch im Flur. Niemand hatte ihn vermisst.",
+            "en": "I found the small table in the hall. Nobody had missed it.",
+            "note": "Den marks the accusative; its adjective ends in -en."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Wir kochten mit frischem Gemüse. Es kam aus unserem Garten.",
+            "en": "We cooked with fresh vegetables. They came from our garden.",
+            "note": "Without an article, the adjective shows the neuter dative after mit."
+          }
+        ],
+        "commonMistake": "Do not copy the nominative ending into every phrase. Compare ein guter Plan with mit einem guten Plan, where dem/einem already marks the dative."
+      },
+      "items": [
+        {
+          "id": "adjective-declension-full.1",
+          "fr": "Ein kleiner Tisch stand im Flur. Wir schoben ihn ans Fenster.",
+          "en": "A small table stood in the hall. We pushed it over to the window.",
+          "ex": "Ein kleiner Tisch stand im Flur. Wir schoben ihn ans Fenster.",
+          "exEn": "A small table stood in the hall. We pushed it over to the window.",
+          "blank": "kleiner",
+          "note": "Ein has no masculine nominative ending. Kleiner supplies it.",
+          "testable": true
+        },
+        {
+          "id": "adjective-declension-full.2",
+          "fr": "Ich fand den kleinen Tisch im Flur. Niemand hatte ihn vermisst.",
+          "en": "I found the small table in the hall. Nobody had missed it.",
+          "ex": "Ich fand den kleinen Tisch im Flur. Niemand hatte ihn vermisst.",
+          "exEn": "I found the small table in the hall. Nobody had missed it.",
+          "blank": "kleinen",
+          "note": "Den marks the accusative; its adjective ends in -en.",
+          "testable": true
+        },
+        {
+          "id": "adjective-declension-full.3",
+          "fr": "Wir kochten mit frischem Gemüse. Es kam aus unserem Garten.",
+          "en": "We cooked with fresh vegetables. They came from our garden.",
+          "ex": "Wir kochten mit frischem Gemüse. Es kam aus unserem Garten.",
+          "exEn": "We cooked with fresh vegetables. They came from our garden.",
+          "blank": "frischem",
+          "note": "Without an article, the adjective shows the neuter dative after mit.",
+          "testable": true
+        },
+        {
+          "id": "adjective-declension-full.4",
+          "fr": "Das offene Fenster fiel sofort auf. Im Zimmer war es schon kalt.",
+          "en": "The open window immediately caught our attention. It was already cold in the room.",
+          "ex": "Das offene Fenster fiel sofort auf. Im Zimmer war es schon kalt.",
+          "exEn": "The open window immediately caught our attention. It was already cold in the room.",
+          "blank": "offene",
+          "note": "Das carries the neuter nominative signal and the adjective takes -e.",
+          "testable": true
+        },
+        {
+          "id": "adjective-declension-full.5",
+          "fr": "Ich brauche ein neues Heft. Das alte ist voll.",
+          "en": "I need a new notebook. The old one is full.",
+          "ex": "Ich brauche ein neues Heft. Das alte ist voll.",
+          "exEn": "I need a new notebook. The old one is full.",
+          "blank": "neues",
+          "note": "Accusative neuter ein leaves the -es signal to neues.",
+          "testable": true
+        },
+        {
+          "id": "adjective-declension-full.6",
+          "fr": "Auf dem alten Foto steht sie links. Heute wohnt sie in Berlin.",
+          "en": "In the old photo she is standing on the left. Today she lives in Berlin.",
+          "ex": "Auf dem alten Foto steht sie links. Heute wohnt sie in Berlin.",
+          "exEn": "In the old photo she is standing on the left. Today she lives in Berlin.",
+          "blank": "alten",
+          "note": "Dem marks dative and the adjective takes the weak -en ending.",
+          "testable": true
+        },
+        {
+          "id": "adjective-declension-full.7",
+          "fr": "Mit kalter Milch schmeckt mir der Kaffee besser. Ich lasse die Tasse kurz stehen.",
+          "en": "I prefer my coffee with cold milk. I leave the cup for a moment.",
+          "ex": "Mit kalter Milch schmeckt mir der Kaffee besser. Ich lasse die Tasse kurz stehen.",
+          "exEn": "I prefer my coffee with cold milk. I leave the cup for a moment.",
+          "blank": "kalter",
+          "note": "Bare feminine dative shows -er on the adjective.",
+          "testable": true
+        },
+        {
+          "id": "adjective-declension-full.8",
+          "fr": "Frische Äpfel liegen auf dem Tisch. Nimm dir einen für später.",
+          "en": "Fresh apples are on the table. Take one for later.",
+          "ex": "Frische Äpfel liegen auf dem Tisch. Nimm dir einen für später.",
+          "exEn": "Fresh apples are on the table. Take one for later.",
+          "blank": "Frische",
+          "note": "Plural nominative without an article uses -e.",
+          "testable": true
+        },
+        {
+          "id": "adjective-declension-full.9",
+          "fr": "Der Duft des frischen Brotes zog durch die Wohnung. Wir setzten uns zum Frühstück.",
+          "en": "The smell of the fresh bread drifted through the apartment. We sat down to breakfast.",
+          "ex": "Der Duft des frischen Brotes zog durch die Wohnung. Wir setzten uns zum Frühstück.",
+          "exEn": "The smell of the fresh bread drifted through the apartment. We sat down to breakfast.",
+          "blank": "frischen",
+          "note": "Des marks the genitive and the adjective takes -en.",
+          "testable": true
+        },
+        {
+          "id": "adjective-declension-full.10",
+          "fr": "Wegen starken Regens blieb der Platz leer. Erst am Abend kamen die Leute zurück.",
+          "en": "Because of heavy rain the square remained empty. People only came back in the evening.",
+          "ex": "Wegen starken Regens blieb der Platz leer. Erst am Abend kamen die Leute zurück.",
+          "exEn": "Because of heavy rain the square remained empty. People only came back in the evening.",
+          "blank": "starken",
+          "note": "In the masculine genitive with no article the adjective takes -en.",
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "adjective-declension-full.p1",
+          "fr": "Sie kam mit einem ___ Koffer an. Darin waren nur Bücher.",
+          "ask": "Which form of rot follows einem? «Sie kam mit einem ___ Koffer an. Darin waren nur Bücher.»",
+          "en": "roten",
+          "ex": "Sie kam mit einem roten Koffer an. Darin waren nur Bücher.",
+          "exEn": "She arrived with a red suitcase. It contained only books.",
+          "options": [
+            "roter",
+            "rotes",
+            "rote"
+          ]
+        },
+        {
+          "id": "adjective-declension-full.p2",
+          "fr": "___ Wasser reicht für den Tee nicht. Bring es bitte zum Kochen.",
+          "ask": "Choose the ending on warm. «___ Wasser reicht für den Tee nicht. Bring es bitte zum Kochen.»",
+          "en": "Warmes",
+          "ex": "Warmes Wasser reicht für den Tee nicht. Bring es bitte zum Kochen.",
+          "exEn": "Warm water isn't enough for the tea. Please bring it to a boil.",
+          "options": [
+            "Warme",
+            "Warmer",
+            "Warmen"
+          ]
+        },
+        {
+          "id": "adjective-declension-full.p3",
+          "fr": "Wir standen vor der ___ Schule. Der Unterricht begann erst um zehn.",
+          "ask": "Which form of neu fits this location? «Wir standen vor der ___ Schule. Der Unterricht begann erst um zehn.»",
+          "en": "neuen",
+          "ex": "Wir standen vor der neuen Schule. Der Unterricht begann erst um zehn.",
+          "exEn": "We stood in front of the new school. Classes didn't start until ten.",
+          "options": [
+            "neue",
+            "neues",
+            "neuer"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "genitive-case",
+      "level": "B1",
+      "category": "grammar",
+      "prerequisites": [
+        "adjective-endings-nom-acc",
+        "dative-case",
+        "possession-s-and-von"
+      ],
+      "teaching": {
+        "rule": "A genitive phrase can identify whose or which thing is meant. Put it after the noun it describes. Masculine and neuter singular nouns often add -s or -es after des or eines. Feminine and plural nouns take der. A written notice often uses the genitive after wegen or während.",
+        "examples": [
+          {
+            "fr": "Die Tür des Hauses stand offen. Drinnen brannte Licht.",
+            "en": "The door of the house was open. A light was on inside.",
+            "note": "Haus is neuter and takes -es here after des."
+          },
+          {
+            "fr": "Die Adresse der Schule steht oben. Schreib sie bitte auf den Umschlag.",
+            "en": "The school's address is at the top. Please write it on the envelope.",
+            "note": "Schule stays unchanged after feminine genitive der."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ich las die Namen der Kinder. Zwei kannte ich schon.",
+            "en": "I read the children's names. I already knew two of them.",
+            "note": "The plural article is der and Kinder has no genitive -s."
+          }
+        ],
+        "commonMistake": "Do not add -s to a feminine genitive noun. Say der Schule. In informal speech von plus dative is another way to express a relationship; a written genitive is a different construction."
+      },
+      "items": [
+        {
+          "id": "genitive-case.1",
+          "fr": "Die Tür des Hauses stand offen. Drinnen brannte Licht.",
+          "en": "The door of the house was open. A light was on inside.",
+          "ex": "Die Tür des Hauses stand offen. Drinnen brannte Licht.",
+          "exEn": "The door of the house was open. A light was on inside.",
+          "blank": "des Hauses",
+          "note": "Haus is neuter and takes -es here after des.",
+          "testable": true
+        },
+        {
+          "id": "genitive-case.2",
+          "fr": "Die Adresse der Schule steht oben. Schreib sie bitte auf den Umschlag.",
+          "en": "The school's address is at the top. Please write it on the envelope.",
+          "ex": "Die Adresse der Schule steht oben. Schreib sie bitte auf den Umschlag.",
+          "exEn": "The school's address is at the top. Please write it on the envelope.",
+          "blank": "der Schule",
+          "note": "Schule stays unchanged after feminine genitive der.",
+          "testable": true
+        },
+        {
+          "id": "genitive-case.3",
+          "fr": "Ich las die Namen der Kinder. Zwei kannte ich schon.",
+          "en": "I read the children's names. I already knew two of them.",
+          "ex": "Ich las die Namen der Kinder. Zwei kannte ich schon.",
+          "exEn": "I read the children's names. I already knew two of them.",
+          "blank": "der Kinder",
+          "note": "The plural article is der and Kinder has no genitive -s.",
+          "testable": true
+        },
+        {
+          "id": "genitive-case.4",
+          "fr": "Während des Gesprächs machte ich mir Notizen. So vergaß ich die neue Nummer nicht.",
+          "en": "During the conversation I took notes. That way I didn't forget the new number.",
+          "ex": "Während des Gesprächs machte ich mir Notizen. So vergaß ich die neue Nummer nicht.",
+          "exEn": "During the conversation I took notes. That way I didn't forget the new number.",
+          "blank": "des Gesprächs",
+          "note": "The preposition während introduces a genitive phrase here.",
+          "testable": true
+        },
+        {
+          "id": "genitive-case.5",
+          "fr": "Wegen des Wetters fiel unser Ausflug aus. Wir verabredeten uns für Sonntag.",
+          "en": "Our trip was cancelled because of the weather. We arranged to meet on Sunday.",
+          "ex": "Wegen des Wetters fiel unser Ausflug aus. Wir verabredeten uns für Sonntag.",
+          "exEn": "Our trip was cancelled because of the weather. We arranged to meet on Sunday.",
+          "blank": "des Wetters",
+          "note": "Formal wegen is followed by the genitive.",
+          "testable": true
+        },
+        {
+          "id": "genitive-case.6",
+          "fr": "Der Hund meiner Schwester blieb bei mir. Sie fuhr übers Wochenende weg.",
+          "en": "My sister's dog stayed with me. She went away for the weekend.",
+          "ex": "Der Hund meiner Schwester blieb bei mir. Sie fuhr übers Wochenende weg.",
+          "exEn": "My sister's dog stayed with me. She went away for the weekend.",
+          "blank": "meiner Schwester",
+          "note": "The possessive has the feminine genitive ending -er.",
+          "testable": true
+        },
+        {
+          "id": "genitive-case.7",
+          "fr": "Der Anfang eines Briefes fiel mir schwer. Danach schrieb ich schnell weiter.",
+          "en": "I found the beginning of a letter difficult. After that I carried on writing quickly.",
+          "ex": "Der Anfang eines Briefes fiel mir schwer. Danach schrieb ich schnell weiter.",
+          "exEn": "I found the beginning of a letter difficult. After that I carried on writing quickly.",
+          "blank": "eines Briefes",
+          "note": "Eines marks a masculine singular genitive.",
+          "testable": true
+        },
+        {
+          "id": "genitive-case.8",
+          "fr": "Wir hörten die Stimme des Kindes. Es sang im Flur.",
+          "en": "We heard the child's voice. The child was singing in the hall.",
+          "ex": "Wir hörten die Stimme des Kindes. Es sang im Flur.",
+          "exEn": "We heard the child's voice. The child was singing in the hall.",
+          "blank": "des Kindes",
+          "note": "The neuter noun Kind takes -es.",
+          "testable": true
+        },
+        {
+          "id": "genitive-case.9",
+          "fr": "Trotz der Hitze gingen wir zu Fuß. Unter den Bäumen war es kühler.",
+          "en": "Despite the heat we walked. It was cooler under the trees.",
+          "ex": "Trotz der Hitze gingen wir zu Fuß. Unter den Bäumen war es kühler.",
+          "exEn": "Despite the heat we walked. It was cooler under the trees.",
+          "blank": "der Hitze",
+          "note": "Feminine Hitze stays unchanged after der.",
+          "testable": true
+        },
+        {
+          "id": "genitive-case.10",
+          "fr": "Die Länge des Films hatte mich überrascht. Wir kamen erst spät nach Hause.",
+          "en": "The length of the film had surprised me. We didn't get home until late.",
+          "ex": "Die Länge des Films hatte mich überrascht. Wir kamen erst spät nach Hause.",
+          "exEn": "The length of the film had surprised me. We didn't get home until late.",
+          "blank": "des Films",
+          "note": "Film adds -s in the genitive after des.",
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "genitive-case.p1",
+          "fr": "Die Farbe ___ war neu. Gestern war es noch grau.",
+          "ask": "Which genitive phrase means “of the roof”? «Die Farbe ___ war neu. Gestern war es noch grau.»",
+          "en": "des Daches",
+          "ex": "Die Farbe des Daches war neu. Gestern war es noch grau.",
+          "exEn": "The color of the roof was new. Yesterday it was still gray.",
+          "options": [
+            "dem Dach",
+            "das Dach",
+            "den Dächern"
+          ]
+        },
+        {
+          "id": "genitive-case.p2",
+          "fr": "Wir lasen den Bericht ___. Sie hatte alles genau beschrieben.",
+          "ask": "Which formal genitive phrase means “of the female doctor”? «Wir lasen den Bericht ___. Sie hatte alles genau beschrieben.»",
+          "en": "der Ärztin",
+          "ex": "Wir lasen den Bericht der Ärztin. Sie hatte alles genau beschrieben.",
+          "exEn": "We read the doctor's report. She had described everything precisely.",
+          "options": [
+            "die Ärztin",
+            "der Arzt",
+            "den Ärzten"
+          ]
+        },
+        {
+          "id": "genitive-case.p3",
+          "fr": "Während ___ blieb die Tür zu. In der Pause wurde sie geöffnet.",
+          "ask": "Select the formal genitive for one game. «Während ___ blieb die Tür zu. In der Pause wurde sie geöffnet.»",
+          "en": "des Spiels",
+          "ex": "Während des Spiels blieb die Tür zu. In der Pause wurde sie geöffnet.",
+          "exEn": "During the game the door stayed shut. It was opened at the break.",
+          "options": [
+            "das Spiel",
+            "dem Spiel",
+            "den Spielen"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n-declension",
+      "level": "B1",
+      "category": "grammar",
+      "prerequisites": [
+        "dative-case"
+      ],
+      "teaching": {
+        "rule": "A small group of masculine nouns adds -n or -en outside the nominative singular. Learn the noun with a short contrast: der Student kommt, aber ich helfe dem Studenten. This ending belongs to the noun as well as any endings required on its article.",
+        "examples": [
+          {
+            "fr": "Der Student suchte den Raum. Eine Frau zeigte ihm den Weg.",
+            "en": "The student was looking for the room. A woman showed him the way.",
+            "note": "The subject is nominative singular and has no -en."
+          },
+          {
+            "fr": "Wir fragten den Studenten nach der Uhrzeit. Er hatte sein Handy dabei.",
+            "en": "We asked the student what time it was. He had his phone with him.",
+            "note": "Den marks accusative; Student adds -en."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Der Mann half dem Jungen. Gemeinsam trugen sie die Kiste hinauf.",
+            "en": "The man helped the boy. They carried the box upstairs together.",
+            "note": "Helfen takes dative. Junge gains -n here, unlike Mann."
+          }
+        ],
+        "commonMistake": "Do not treat every masculine noun as weak: mit dem Mann but mit dem Jungen. Herr has Herrn in these singular cases and Herren in the plural."
+      },
+      "items": [
+        {
+          "id": "n-declension.1",
+          "fr": "Der Student suchte den Raum. Eine Frau zeigte ihm den Weg.",
+          "en": "The student was looking for the room. A woman showed him the way.",
+          "ex": "Der Student suchte den Raum. Eine Frau zeigte ihm den Weg.",
+          "exEn": "The student was looking for the room. A woman showed him the way.",
+          "blank": "Student",
+          "note": "The subject is nominative singular and has no -en.",
+          "testable": true
+        },
+        {
+          "id": "n-declension.2",
+          "fr": "Wir fragten den Studenten nach der Uhrzeit. Er hatte sein Handy dabei.",
+          "en": "We asked the student what time it was. He had his phone with him.",
+          "ex": "Wir fragten den Studenten nach der Uhrzeit. Er hatte sein Handy dabei.",
+          "exEn": "We asked the student what time it was. He had his phone with him.",
+          "blank": "Studenten",
+          "note": "Den marks accusative; Student adds -en.",
+          "testable": true
+        },
+        {
+          "id": "n-declension.3",
+          "fr": "Der Mann half dem Jungen. Gemeinsam trugen sie die Kiste hinauf.",
+          "en": "The man helped the boy. They carried the box upstairs together.",
+          "ex": "Der Mann half dem Jungen. Gemeinsam trugen sie die Kiste hinauf.",
+          "exEn": "The man helped the boy. They carried the box upstairs together.",
+          "blank": "Jungen",
+          "note": "Helfen takes dative. Junge gains -n here, unlike Mann.",
+          "testable": true
+        },
+        {
+          "id": "n-declension.4",
+          "fr": "Die Ärztin rief den Patienten herein. Er setzte sich ans Fenster.",
+          "en": "The doctor called the patient in. He sat by the window.",
+          "ex": "Die Ärztin rief den Patienten herein. Er setzte sich ans Fenster.",
+          "exEn": "The doctor called the patient in. He sat by the window.",
+          "blank": "Patienten",
+          "note": "Patient is a weak masculine noun in the accusative.",
+          "testable": true
+        },
+        {
+          "id": "n-declension.5",
+          "fr": "Ich schrieb meinem Kollegen. Er hatte nach dem Termin gefragt.",
+          "en": "I wrote to my colleague. He had asked about the appointment.",
+          "ex": "Ich schrieb meinem Kollegen. Er hatte nach dem Termin gefragt.",
+          "exEn": "I wrote to my colleague. He had asked about the appointment.",
+          "blank": "Kollegen",
+          "note": "The recipient is dative; nominative Kollege takes -n.",
+          "testable": true
+        },
+        {
+          "id": "n-declension.6",
+          "fr": "Wir hörten die Stimme des Zeugen. Alle im Raum wurden still.",
+          "en": "We heard the witness's voice. Everyone in the room fell silent.",
+          "ex": "Wir hörten die Stimme des Zeugen. Alle im Raum wurden still.",
+          "exEn": "We heard the witness's voice. Everyone in the room fell silent.",
+          "blank": "Zeugen",
+          "note": "The weak genitive is des Zeugen, without -s.",
+          "testable": true
+        },
+        {
+          "id": "n-declension.7",
+          "fr": "Heute besucht uns ein Nachbar. Er wohnt im Haus gegenüber.",
+          "en": "A neighbor is visiting us today. He lives in the house opposite.",
+          "ex": "Heute besucht uns ein Nachbar. Er wohnt im Haus gegenüber.",
+          "exEn": "A neighbor is visiting us today. He lives in the house opposite.",
+          "blank": "Nachbar",
+          "note": "Nominative singular Nachbar remains bare.",
+          "testable": true
+        },
+        {
+          "id": "n-declension.8",
+          "fr": "Der Brief ist für den Herrn am Fenster. Er wartet schon darauf.",
+          "en": "The letter is for the gentleman by the window. He is already waiting for it.",
+          "ex": "Der Brief ist für den Herrn am Fenster. Er wartet schon darauf.",
+          "exEn": "The letter is for the gentleman by the window. He is already waiting for it.",
+          "blank": "Herrn",
+          "note": "The singular accusative of Herr is Herrn.",
+          "testable": true
+        },
+        {
+          "id": "n-declension.9",
+          "fr": "Im Tierpark sahen wir einen Löwen. Er lag im Schatten.",
+          "en": "At the zoo we saw a lion. It was lying in the shade.",
+          "ex": "Im Tierpark sahen wir einen Löwen. Er lag im Schatten.",
+          "exEn": "At the zoo we saw a lion. It was lying in the shade.",
+          "blank": "Löwen",
+          "note": "Löwe changes to Löwen after einen.",
+          "testable": true
+        },
+        {
+          "id": "n-declension.10",
+          "fr": "Die Klasse dankte dem Präsidenten für die Antwort. Am Ende durfte sie noch eine Frage stellen.",
+          "en": "The class thanked the president for the answer. At the end it was allowed to ask another question.",
+          "ex": "Die Klasse dankte dem Präsidenten für die Antwort. Am Ende durfte sie noch eine Frage stellen.",
+          "exEn": "The class thanked the president for the answer. At the end it was allowed to ask another question.",
+          "blank": "Präsidenten",
+          "note": "Danken takes dative; Präsident gains -en.",
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "n-declension.p1",
+          "fr": "Der neue ___ beginnt am Montag. Sein Platz ist schon frei.",
+          "ask": "Choose the nominative singular of Kollege. «Der neue ___ beginnt am Montag. Sein Platz ist schon frei.»",
+          "en": "Kollege",
+          "ex": "Der neue Kollege beginnt am Montag. Sein Platz ist schon frei.",
+          "exEn": "The new colleague starts on Monday. His desk is already free.",
+          "options": [
+            "Kollegen",
+            "Kollegens",
+            "Kolleges"
+          ]
+        },
+        {
+          "id": "n-declension.p2",
+          "fr": "Sie sah den ___ vor der Tür. Er wartete auf ein Taxi.",
+          "ask": "Choose the form of Zeuge after den here. «Sie sah den ___ vor der Tür. Er wartete auf ein Taxi.»",
+          "en": "Zeugen",
+          "ex": "Sie sah den Zeugen vor der Tür. Er wartete auf ein Taxi.",
+          "exEn": "She saw the witness outside the door. He was waiting for a taxi.",
+          "options": [
+            "Zeuge",
+            "Zeuges",
+            "Zeugens"
+          ]
+        },
+        {
+          "id": "n-declension.p3",
+          "fr": "Ich gab dem ___ seinen Schlüssel. Danach ging er nach oben.",
+          "ask": "Choose the singular dative form of Herr. «Ich gab dem ___ seinen Schlüssel. Danach ging er nach oben.»",
+          "en": "Herrn",
+          "ex": "Ich gab dem Herrn seinen Schlüssel. Danach ging er nach oben.",
+          "exEn": "I gave the gentleman his key. Then he went upstairs.",
+          "options": [
+            "Herr",
+            "Herren",
+            "Herres"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "relative-clauses",
+      "level": "B1",
+      "category": "grammar",
+      "prerequisites": [
+        "dative-case",
+        "verb-final-subordinate-clauses"
+      ],
+      "teaching": {
+        "rule": "A relative pronoun gets its gender and number from the noun it describes. Its case comes from its job inside the relative clause: ask who does the action, what is seen, or to whom something is given. The finite verb ends that clause.",
+        "examples": [
+          {
+            "fr": "Das ist die Frau, die hier arbeitet. Gestern hat sie mir geholfen.",
+            "en": "That's the woman who works here. She helped me yesterday.",
+            "note": "The relative pronoun is the feminine subject of arbeitet."
+          },
+          {
+            "fr": "Ich kenne den Mann, den du suchst. Er wohnt nebenan.",
+            "en": "I know the man you're looking for. He lives next door.",
+            "note": "Du is the relative subject; den is the masculine object."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Das ist der Mann, dem ich den Weg gezeigt habe. Jetzt findet er die Schule allein.",
+            "en": "That's the man I showed the way to. Now he can find the school on his own.",
+            "note": "The recipient of the directions is dative inside the relative clause."
+          }
+        ],
+        "commonMistake": "Do not copy the case from the preceding main clause. In Ich kenne den Mann, der hier wohnt, den marks the main object but der is the relative clause's subject."
+      },
+      "items": [
+        {
+          "id": "relative-clauses.1",
+          "fr": "Das ist die Frau, die hier arbeitet. Gestern hat sie mir geholfen.",
+          "en": "That's the woman who works here. She helped me yesterday.",
+          "ex": "Das ist die Frau, die hier arbeitet. Gestern hat sie mir geholfen.",
+          "exEn": "That's the woman who works here. She helped me yesterday.",
+          "blank": "die hier arbeitet",
+          "note": "The relative pronoun is the feminine subject of arbeitet.",
+          "testable": true
+        },
+        {
+          "id": "relative-clauses.2",
+          "fr": "Ich kenne den Mann, den du suchst. Er wohnt nebenan.",
+          "en": "I know the man you're looking for. He lives next door.",
+          "ex": "Ich kenne den Mann, den du suchst. Er wohnt nebenan.",
+          "exEn": "I know the man you're looking for. He lives next door.",
+          "blank": "den du suchst",
+          "note": "Du is the relative subject; den is the masculine object.",
+          "testable": true
+        },
+        {
+          "id": "relative-clauses.3",
+          "fr": "Das ist der Mann, dem ich den Weg gezeigt habe. Jetzt findet er die Schule allein.",
+          "en": "That's the man I showed the way to. Now he can find the school on his own.",
+          "ex": "Das ist der Mann, dem ich den Weg gezeigt habe. Jetzt findet er die Schule allein.",
+          "exEn": "That's the man I showed the way to. Now he can find the school on his own.",
+          "blank": "dem",
+          "note": "The recipient of the directions is dative inside the relative clause.",
+          "testable": true
+        },
+        {
+          "id": "relative-clauses.4",
+          "fr": "Die Kinder, denen wir Bücher gegeben haben, lesen schon. Bald wollen sie neue.",
+          "en": "The children we gave books to are already reading. Soon they want new ones.",
+          "ex": "Die Kinder, denen wir Bücher gegeben haben, lesen schon. Bald wollen sie neue.",
+          "exEn": "The children we gave books to are already reading. Soon they want new ones.",
+          "blank": "denen",
+          "note": "A plural recipient takes denen.",
+          "testable": true
+        },
+        {
+          "id": "relative-clauses.5",
+          "fr": "Hier steht das Rad, das mein Vater gebaut hat. Es fährt noch gut.",
+          "en": "Here's the bicycle my father built. It still rides well.",
+          "ex": "Hier steht das Rad, das mein Vater gebaut hat. Es fährt noch gut.",
+          "exEn": "Here's the bicycle my father built. It still rides well.",
+          "blank": "das mein Vater gebaut hat",
+          "note": "Mein Vater is the relative subject and das is the object.",
+          "testable": true
+        },
+        {
+          "id": "relative-clauses.6",
+          "fr": "Der Bus, der vor unserem Haus hält, fährt zum Bahnhof. Heute nehme ich ihn.",
+          "en": "The bus that stops in front of our building goes to the station. I'm taking it today.",
+          "ex": "Der Bus, der vor unserem Haus hält, fährt zum Bahnhof. Heute nehme ich ihn.",
+          "exEn": "The bus that stops in front of our building goes to the station. I'm taking it today.",
+          "blank": "der",
+          "note": "Der is the masculine subject of hält.",
+          "testable": true
+        },
+        {
+          "id": "relative-clauses.7",
+          "fr": "Ich suche die Straße, in der deine Schwester wohnt. Ist sie weit von hier?",
+          "en": "I'm looking for the street your sister lives on. Is it far from here?",
+          "ex": "Ich suche die Straße, in der deine Schwester wohnt. Ist sie weit von hier?",
+          "exEn": "I'm looking for the street your sister lives on. Is it far from here?",
+          "blank": "der",
+          "note": "A fixed location after in takes dative; Straße is feminine.",
+          "testable": true
+        },
+        {
+          "id": "relative-clauses.8",
+          "fr": "Da kommen die Freunde, auf die wir warten. Jetzt können wir anfangen.",
+          "en": "Here come the friends we're waiting for. Now we can start.",
+          "ex": "Da kommen die Freunde, auf die wir warten. Jetzt können wir anfangen.",
+          "exEn": "Here come the friends we're waiting for. Now we can start.",
+          "blank": "auf die",
+          "note": "Warten auf takes accusative; the antecedent is plural.",
+          "testable": true
+        },
+        {
+          "id": "relative-clauses.9",
+          "fr": "Das ist der Kurs, für den ich mich angemeldet habe. Er beginnt im Mai.",
+          "en": "That's the course I signed up for. It starts in May.",
+          "ex": "Das ist der Kurs, für den ich mich angemeldet habe. Er beginnt im Mai.",
+          "exEn": "That's the course I signed up for. It starts in May.",
+          "blank": "den",
+          "note": "Für requires accusative, and Kurs is masculine.",
+          "testable": true
+        },
+        {
+          "id": "relative-clauses.10",
+          "fr": "Kennst du den Laden, der auch sonntags öffnet? Wir brauchen noch Brot.",
+          "en": "Do you know the shop that opens on Sundays too? We still need bread.",
+          "ex": "Kennst du den Laden, der auch sonntags öffnet? Wir brauchen noch Brot.",
+          "exEn": "Do you know the shop that opens on Sundays too? We still need bread.",
+          "blank": "der",
+          "note": "The antecedent is masculine, and it is the shop that opens.",
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "relative-clauses.p1",
+          "fr": "Die Frau, mit ___ du gesprochen hast, ruft noch einmal an. Sie hat deine Nummer.",
+          "ask": "Which feminine relative pronoun belongs after mit? «Die Frau, mit ___ du gesprochen hast, ruft noch einmal an. Sie hat deine Nummer.»",
+          "en": "der",
+          "ex": "Die Frau, mit der du gesprochen hast, ruft noch einmal an. Sie hat deine Nummer.",
+          "exEn": "The woman you spoke with is calling again. She has your number.",
+          "options": [
+            "die",
+            "den",
+            "dem"
+          ]
+        },
+        {
+          "id": "relative-clauses.p2",
+          "fr": "Wo sind die Leute, ___ der Schlüssel gehört? Hier liegt er noch.",
+          "ask": "Which dative plural relative form fits? «Wo sind die Leute, ___ der Schlüssel gehört? Hier liegt er noch.»",
+          "en": "denen",
+          "ex": "Wo sind die Leute, denen der Schlüssel gehört? Hier liegt er noch.",
+          "exEn": "Where are the people the key belongs to? It's still lying here.",
+          "options": [
+            "die",
+            "den",
+            "der"
+          ]
+        },
+        {
+          "id": "relative-clauses.p3",
+          "fr": "Der Brief, ___ wir gestern abgeschickt haben, ist schon da. Das ging schnell.",
+          "ask": "Which masculine relative form fits this object? «Der Brief, ___ wir gestern abgeschickt haben, ist schon da. Das ging schnell.»",
+          "en": "den",
+          "ex": "Der Brief, den wir gestern abgeschickt haben, ist schon da. Das ging schnell.",
+          "exEn": "The letter we sent yesterday has already arrived. That was quick.",
+          "options": [
+            "der",
+            "dem",
+            "das"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "praeteritum-narrative",
+      "level": "B1",
+      "category": "grammar",
+      "prerequisites": [
+        "praeteritum-modals-and-spoken-past"
+      ],
+      "teaching": {
+        "rule": "A written story or report often moves its action forward with the simple past. Regular verbs take -te plus a personal ending. Strong verbs change the stem and mixed verbs combine a changed stem with a dental ending. Read the subject before choosing the written form.",
+        "examples": [
+          {
+            "fr": "Es regnete die ganze Nacht. Am Morgen war die Straße noch nass.",
+            "en": "It rained all night. In the morning the street was still wet.",
+            "note": "Regnen is regular: insert the e that makes regnete pronounceable."
+          },
+          {
+            "fr": "Am nächsten Tag ging er zum See. Das Boot lag noch am Ufer.",
+            "en": "The next day he went to the lake. The boat was still by the shore.",
+            "note": "Ging is the simple past of gehen."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Mara brachte eine Lampe mit. So konnten wir die Karte lesen.",
+            "en": "Mara brought a lamp. That allowed us to read the map.",
+            "note": "Bringen has a changed stem and a dental ending."
+          }
+        ],
+        "commonMistake": "Do not put -te on every past verb: gehen becomes ging and bringen becomes brachte. Conversational Perfekt is common too; this lesson practises the written narrative choice."
+      },
+      "items": [
+        {
+          "id": "praeteritum-narrative.1",
+          "fr": "Es regnete die ganze Nacht. Am Morgen war die Straße noch nass.",
+          "en": "It rained all night. In the morning the street was still wet.",
+          "ex": "Es regnete die ganze Nacht. Am Morgen war die Straße noch nass.",
+          "exEn": "It rained all night. In the morning the street was still wet.",
+          "blank": "regnete",
+          "note": "Regnen is regular: insert the e that makes regnete pronounceable.",
+          "testable": true
+        },
+        {
+          "id": "praeteritum-narrative.2",
+          "fr": "Am nächsten Tag ging er zum See. Das Boot lag noch am Ufer.",
+          "en": "The next day he went to the lake. The boat was still by the shore.",
+          "ex": "Am nächsten Tag ging er zum See. Das Boot lag noch am Ufer.",
+          "exEn": "The next day he went to the lake. The boat was still by the shore.",
+          "blank": "ging",
+          "note": "Ging is the simple past of gehen.",
+          "testable": true
+        },
+        {
+          "id": "praeteritum-narrative.3",
+          "fr": "Mara brachte eine Lampe mit. So konnten wir die Karte lesen.",
+          "en": "Mara brought a lamp. That allowed us to read the map.",
+          "ex": "Mara brachte eine Lampe mit. So konnten wir die Karte lesen.",
+          "exEn": "Mara brought a lamp. That allowed us to read the map.",
+          "blank": "brachte",
+          "note": "Bringen has a changed stem and a dental ending.",
+          "testable": true
+        },
+        {
+          "id": "praeteritum-narrative.4",
+          "fr": "An der Ecke stand ein alter Bus. Niemand saß darin.",
+          "en": "An old bus stood on the corner. Nobody was sitting in it.",
+          "ex": "An der Ecke stand ein alter Bus. Niemand saß darin.",
+          "exEn": "An old bus stood on the corner. Nobody was sitting in it.",
+          "blank": "stand",
+          "note": "Stand is the narrative past of stehen.",
+          "testable": true
+        },
+        {
+          "id": "praeteritum-narrative.5",
+          "fr": "Die Kinder liefen zum Fenster. Draußen schneite es.",
+          "en": "The children ran to the window. It was snowing outside.",
+          "ex": "Die Kinder liefen zum Fenster. Draußen schneite es.",
+          "exEn": "The children ran to the window. It was snowing outside.",
+          "blank": "liefen",
+          "note": "The plural form of laufen in the past is liefen.",
+          "testable": true
+        },
+        {
+          "id": "praeteritum-narrative.6",
+          "fr": "Wir warteten vor dem Haus. Nach zehn Minuten ging das Licht an.",
+          "en": "We waited outside the house. After ten minutes the light came on.",
+          "ex": "Wir warteten vor dem Haus. Nach zehn Minuten ging das Licht an.",
+          "exEn": "We waited outside the house. After ten minutes the light came on.",
+          "blank": "warteten",
+          "note": "Warten is regular; wir takes the plural ending.",
+          "testable": true
+        },
+        {
+          "id": "praeteritum-narrative.7",
+          "fr": "Die Frau las den Brief zweimal. Dann steckte sie ihn weg.",
+          "en": "The woman read the letter twice. Then she put it away.",
+          "ex": "Die Frau las den Brief zweimal. Dann steckte sie ihn weg.",
+          "exEn": "The woman read the letter twice. Then she put it away.",
+          "blank": "las",
+          "note": "Las is the strong simple past of lesen.",
+          "testable": true
+        },
+        {
+          "id": "praeteritum-narrative.8",
+          "fr": "Der Fahrer wusste nichts von der Änderung. Er fuhr zuerst zur alten Haltestelle.",
+          "en": "The driver knew nothing about the change. At first he drove to the old stop.",
+          "ex": "Der Fahrer wusste nichts von der Änderung. Er fuhr zuerst zur alten Haltestelle.",
+          "exEn": "The driver knew nothing about the change. At first he drove to the old stop.",
+          "blank": "wusste",
+          "note": "Wissen forms wusste in the simple past.",
+          "testable": true
+        },
+        {
+          "id": "praeteritum-narrative.9",
+          "fr": "Der Laden öffnete um acht. Vor der Tür wartete schon eine Familie.",
+          "en": "The shop opened at eight. A family was already waiting outside.",
+          "ex": "Der Laden öffnete um acht. Vor der Tür wartete schon eine Familie.",
+          "exEn": "The shop opened at eight. A family was already waiting outside.",
+          "blank": "öffnete",
+          "note": "Öffnete narrates a single past event.",
+          "testable": true
+        },
+        {
+          "id": "praeteritum-narrative.10",
+          "fr": "Ich fand den Schlüssel unter der Bank. Endlich konnten wir nach Hause.",
+          "en": "I found the key under the bench. At last we could go home.",
+          "ex": "Ich fand den Schlüssel unter der Bank. Endlich konnten wir nach Hause.",
+          "exEn": "I found the key under the bench. At last we could go home.",
+          "blank": "fand",
+          "note": "Fand has no -te ending.",
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "praeteritum-narrative.p1",
+          "fr": "Um Mitternacht ___ das Schiff im Hafen an. Die Reisenden schliefen schon.",
+          "ask": "Which singular simple-past form completes ankommen? «Um Mitternacht ___ das Schiff im Hafen an. Die Reisenden schliefen schon.»",
+          "en": "kam",
+          "ex": "Um Mitternacht kam das Schiff im Hafen an. Die Reisenden schliefen schon.",
+          "exEn": "At midnight the ship arrived in the harbor. The passengers were already asleep.",
+          "options": [
+            "kommt",
+            "käme",
+            "kommen"
+          ]
+        },
+        {
+          "id": "praeteritum-narrative.p2",
+          "fr": "Die Gäste ___ im Garten Platz. Gleich darauf begann das Essen.",
+          "ask": "Choose the plural simple past of nehmen. «Die Gäste ___ im Garten Platz. Gleich darauf begann das Essen.»",
+          "en": "nahmen",
+          "ex": "Die Gäste nahmen im Garten Platz. Gleich darauf begann das Essen.",
+          "exEn": "The guests took their seats in the garden. The meal started immediately afterward.",
+          "options": [
+            "nimmt",
+            "nahm",
+            "nehmen"
+          ]
+        },
+        {
+          "id": "praeteritum-narrative.p3",
+          "fr": "Lena ___ noch einmal über den Vorschlag nach. Dann schrieb sie eine Antwort.",
+          "ask": "Choose the singular narrative past of denken. «Lena ___ noch einmal über den Vorschlag nach. Dann schrieb sie eine Antwort.»",
+          "en": "dachte",
+          "ex": "Lena dachte noch einmal über den Vorschlag nach. Dann schrieb sie eine Antwort.",
+          "exEn": "Lena thought the proposal over once more. Then she wrote an answer.",
+          "options": [
+            "denkt",
+            "denken",
+            "gedacht"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plusquamperfekt",
+      "level": "B1",
+      "category": "grammar",
+      "prerequisites": [
+        "praeteritum-modals-and-spoken-past"
+      ],
+      "teaching": {
+        "rule": "When a past story steps back to an even earlier event, use hatte or war and the past participle. Choose the auxiliary as you would in the Perfekt: gekauft with haben, angekommen with sein. A time expression or a second action establishes the later reference point.",
+        "examples": [
+          {
+            "fr": "Als ich anrief, hatte Paul schon gegessen. Wir trafen uns nur auf einen Kaffee.",
+            "en": "When I called, Paul had already eaten. We just met for coffee.",
+            "note": "Eating was complete before the past call."
+          },
+          {
+            "fr": "Der Bus war bereits abgefahren, als ich ankam. Ich musste laufen.",
+            "en": "The bus had already left when I arrived. I had to walk.",
+            "note": "Abfahren uses sein; the departure came first."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Wir hatten die Karten gekauft, bevor der Preis stieg. So blieb Geld für die Fahrt.",
+            "en": "We had bought the tickets before the price went up. That left money for the trip.",
+            "note": "Kaufen uses haben and the participle gekauft."
+          }
+        ],
+        "commonMistake": "An earlier point needs a later past reference. Gestern alone does not automatically call for the past perfect. Keep the participle at the end in a main clause."
+      },
+      "items": [
+        {
+          "id": "plusquamperfekt.1",
+          "fr": "Als ich anrief, hatte Paul schon gegessen. Wir trafen uns nur auf einen Kaffee.",
+          "en": "When I called, Paul had already eaten. We just met for coffee.",
+          "ex": "Als ich anrief, hatte Paul schon gegessen. Wir trafen uns nur auf einen Kaffee.",
+          "exEn": "When I called, Paul had already eaten. We just met for coffee.",
+          "blank": "hatte",
+          "note": "Eating was complete before the past call.",
+          "testable": true
+        },
+        {
+          "id": "plusquamperfekt.2",
+          "fr": "Der Bus war bereits abgefahren, als ich ankam. Ich musste laufen.",
+          "en": "The bus had already left when I arrived. I had to walk.",
+          "ex": "Der Bus war bereits abgefahren, als ich ankam. Ich musste laufen.",
+          "exEn": "The bus had already left when I arrived. I had to walk.",
+          "blank": "war",
+          "note": "Abfahren uses sein; the departure came first.",
+          "testable": true
+        },
+        {
+          "id": "plusquamperfekt.3",
+          "fr": "Wir hatten die Karten gekauft, bevor der Preis stieg. So blieb Geld für die Fahrt.",
+          "en": "We had bought the tickets before the price went up. That left money for the trip.",
+          "ex": "Wir hatten die Karten gekauft, bevor der Preis stieg. So blieb Geld für die Fahrt.",
+          "exEn": "We had bought the tickets before the price went up. That left money for the trip.",
+          "blank": "gekauft",
+          "note": "Kaufen uses haben and the participle gekauft.",
+          "testable": true
+        },
+        {
+          "id": "plusquamperfekt.4",
+          "fr": "Als der Kurs begann, hatten wir das Buch schon gelesen. Wir konnten gleich mitreden.",
+          "en": "When the course started, we had already read the book. We could join the discussion right away.",
+          "ex": "Als der Kurs begann, hatten wir das Buch schon gelesen. Wir konnten gleich mitreden.",
+          "exEn": "When the course started, we had already read the book. We could join the discussion right away.",
+          "blank": "hatten",
+          "note": "The plural auxiliary agrees with wir.",
+          "testable": true
+        },
+        {
+          "id": "plusquamperfekt.5",
+          "fr": "Lisa erkannte den Ort sofort. Sie war als Kind oft dort gewesen.",
+          "en": "Lisa recognized the place immediately. She had often been there as a child.",
+          "ex": "Lisa erkannte den Ort sofort. Sie war als Kind oft dort gewesen.",
+          "exEn": "Lisa recognized the place immediately. She had often been there as a child.",
+          "blank": "war",
+          "note": "The earlier state uses war gewesen.",
+          "testable": true
+        },
+        {
+          "id": "plusquamperfekt.6",
+          "fr": "Ich fand die Tür offen. Du hattest sie doch abgeschlossen!",
+          "en": "I found the door open. But you had locked it!",
+          "ex": "Ich fand die Tür offen. Du hattest sie doch abgeschlossen!",
+          "exEn": "I found the door open. But you had locked it!",
+          "blank": "hattest",
+          "note": "Du requires hattest; the locking happened before the discovery.",
+          "testable": true
+        },
+        {
+          "id": "plusquamperfekt.7",
+          "fr": "Die Gäste waren gerade angekommen, als das Telefon klingelte. Niemand ging ran.",
+          "en": "The guests had just arrived when the phone rang. Nobody answered.",
+          "ex": "Die Gäste waren gerade angekommen, als das Telefon klingelte. Niemand ging ran.",
+          "exEn": "The guests had just arrived when the phone rang. Nobody answered.",
+          "blank": "angekommen",
+          "note": "Arriving preceded the ring.",
+          "testable": true
+        },
+        {
+          "id": "plusquamperfekt.8",
+          "fr": "Nach der Pause suchte ich meine Notizen. Ich hatte sie zu Hause vergessen.",
+          "en": "After the break I looked for my notes. I had forgotten them at home.",
+          "ex": "Nach der Pause suchte ich meine Notizen. Ich hatte sie zu Hause vergessen.",
+          "exEn": "After the break I looked for my notes. I had forgotten them at home.",
+          "blank": "vergessen",
+          "note": "The earlier omission explains the later search.",
+          "testable": true
+        },
+        {
+          "id": "plusquamperfekt.9",
+          "fr": "Ihr erzähltet vom Konzert. Ihr wart schon vor allen anderen dort gewesen.",
+          "en": "You all told us about the concert. You had been there before everyone else.",
+          "ex": "Ihr erzähltet vom Konzert. Ihr wart schon vor allen anderen dort gewesen.",
+          "exEn": "You all told us about the concert. You had been there before everyone else.",
+          "blank": "wart",
+          "note": "Plural ihr uses wart with gewesen.",
+          "testable": true
+        },
+        {
+          "id": "plusquamperfekt.10",
+          "fr": "Das Essen war kalt, als wir ankamen. Der Koch hatte es früh vorbereitet.",
+          "en": "The food was cold when we arrived. The cook had prepared it early.",
+          "ex": "Das Essen war kalt, als wir ankamen. Der Koch hatte es früh vorbereitet.",
+          "exEn": "The food was cold when we arrived. The cook had prepared it early.",
+          "blank": "vorbereitet",
+          "note": "Vorbereitet puts the earlier preparation before arrival.",
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "plusquamperfekt.p1",
+          "fr": "Als wir das Kino erreichten, ___ der Film schon angefangen. Die erste Szene verpassten wir.",
+          "ask": "Which past auxiliary forms the past perfect of anfangen here? «Als wir das Kino erreichten, ___ der Film schon angefangen. Die erste Szene verpassten wir.»",
+          "en": "hatte",
+          "ex": "Als wir das Kino erreichten, hatte der Film schon angefangen. Die erste Szene verpassten wir.",
+          "exEn": "When we reached the movie theater, the film had already started. We missed the first scene.",
+          "options": [
+            "war",
+            "ist",
+            "wird"
+          ]
+        },
+        {
+          "id": "plusquamperfekt.p2",
+          "fr": "Als das Treffen anfing, ___ die Kinder schon eingeschlafen. Wir sprachen leise.",
+          "ask": "Choose the plural past auxiliary for einschlafen. «Als das Treffen anfing, ___ die Kinder schon eingeschlafen. Wir sprachen leise.»",
+          "en": "waren",
+          "ex": "Als das Treffen anfing, waren die Kinder schon eingeschlafen. Wir sprachen leise.",
+          "exEn": "When the meeting began, the children had already fallen asleep. We spoke quietly.",
+          "options": [
+            "war",
+            "hatte",
+            "hatten"
+          ]
+        },
+        {
+          "id": "plusquamperfekt.p3",
+          "fr": "Sie kam am Sonntag zurück. Vor der Reise hatte sie uns zweimal ___.",
+          "ask": "Which form completes the past perfect of schreiben? «Sie kam am Sonntag zurück. Vor der Reise hatte sie uns zweimal ___.»",
+          "en": "geschrieben",
+          "ex": "Sie kam am Sonntag zurück. Vor der Reise hatte sie uns zweimal geschrieben.",
+          "exEn": "She came back on Sunday. Before the trip she had written to us twice.",
+          "options": [
+            "schrieb",
+            "schreiben",
+            "schreibt"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "als-wenn-temporal",
+      "level": "B1",
+      "category": "grammar",
+      "prerequisites": [
+        "praeteritum-modals-and-spoken-past",
+        "verb-final-subordinate-clauses"
+      ],
+      "teaching": {
+        "rule": "Use als for one past event or one period in the past. Use wenn for repeated occasions and for present or future conditions and times. Immer or jedes Mal can make a repeated reading explicit. The finite verb goes to the end of the dependent clause.",
+        "examples": [
+          {
+            "fr": "Als ich gestern ankam, war das Büro leer. Ich wartete vor der Tür.",
+            "en": "When I arrived yesterday, the office was empty. I waited outside the door.",
+            "note": "This is one past arrival."
+          },
+          {
+            "fr": "Immer wenn der Bus früher kam, verpasste ich ihn. Deshalb ging ich bald früher los.",
+            "en": "Whenever the bus came early, I missed it. So I soon started leaving earlier.",
+            "note": "Immer marks repeated past occasions."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Wenn du morgen ankommst, koche ich Tee. Ruf vorher kurz an.",
+            "en": "When you arrive tomorrow, I'll make tea. Call shortly beforehand.",
+            "note": "A future arrival takes wenn."
+          }
+        ],
+        "commonMistake": "English when covers both words. Several years can count as one past period: als ich klein war. A single future arrival takes wenn, even when you know it will happen."
+      },
+      "items": [
+        {
+          "id": "als-wenn-temporal.1",
+          "fr": "Als ich gestern ankam, war das Büro leer. Ich wartete vor der Tür.",
+          "en": "When I arrived yesterday, the office was empty. I waited outside the door.",
+          "ex": "Als ich gestern ankam, war das Büro leer. Ich wartete vor der Tür.",
+          "exEn": "When I arrived yesterday, the office was empty. I waited outside the door.",
+          "blank": "Als",
+          "note": "This is one past arrival.",
+          "testable": true
+        },
+        {
+          "id": "als-wenn-temporal.2",
+          "fr": "Immer wenn der Bus früher kam, verpasste ich ihn. Deshalb ging ich bald früher los.",
+          "en": "Whenever the bus came early, I missed it. So I soon started leaving earlier.",
+          "ex": "Immer wenn der Bus früher kam, verpasste ich ihn. Deshalb ging ich bald früher los.",
+          "exEn": "Whenever the bus came early, I missed it. So I soon started leaving earlier.",
+          "blank": "wenn",
+          "note": "Immer marks repeated past occasions.",
+          "testable": true
+        },
+        {
+          "id": "als-wenn-temporal.3",
+          "fr": "Wenn du morgen ankommst, koche ich Tee. Ruf vorher kurz an.",
+          "en": "When you arrive tomorrow, I'll make tea. Call shortly beforehand.",
+          "ex": "Wenn du morgen ankommst, koche ich Tee. Ruf vorher kurz an.",
+          "exEn": "When you arrive tomorrow, I'll make tea. Call shortly beforehand.",
+          "blank": "Wenn",
+          "note": "A future arrival takes wenn.",
+          "testable": true
+        },
+        {
+          "id": "als-wenn-temporal.4",
+          "fr": "Als wir in Bonn lebten, fuhren wir täglich Rad. Heute nehmen wir den Bus.",
+          "en": "When we lived in Bonn, we rode our bikes every day. These days we take the bus.",
+          "ex": "Als wir in Bonn lebten, fuhren wir täglich Rad. Heute nehmen wir den Bus.",
+          "exEn": "When we lived in Bonn, we rode our bikes every day. These days we take the bus.",
+          "blank": "Als",
+          "note": "The period of living in Bonn is one past period.",
+          "testable": true
+        },
+        {
+          "id": "als-wenn-temporal.5",
+          "fr": "Ich höre Musik, wenn ich koche. Heute läuft mein Lieblingslied.",
+          "en": "I listen to music when I cook. Today my favorite song is playing.",
+          "ex": "Ich höre Musik, wenn ich koche. Heute läuft mein Lieblingslied.",
+          "exEn": "I listen to music when I cook. Today my favorite song is playing.",
+          "blank": "wenn",
+          "note": "A present habit fits wenn.",
+          "testable": true
+        },
+        {
+          "id": "als-wenn-temporal.6",
+          "fr": "Als das Licht einmal ausging, blieb der Aufzug stehen. Nach einer Minute ging es weiter.",
+          "en": "When the lights went out once, the elevator stopped. It started moving again a minute later.",
+          "ex": "Als das Licht einmal ausging, blieb der Aufzug stehen. Nach einer Minute ging es weiter.",
+          "exEn": "When the lights went out once, the elevator stopped. It started moving again a minute later.",
+          "blank": "Als",
+          "note": "Einmal identifies a single event.",
+          "testable": true
+        },
+        {
+          "id": "als-wenn-temporal.7",
+          "fr": "Meine Oma las uns vor, wenn wir früher bei ihr schliefen. Das passierte fast jedes Wochenende.",
+          "en": "Grandma read to us whenever we slept at her place. That happened almost every weekend.",
+          "ex": "Meine Oma las uns vor, wenn wir früher bei ihr schliefen. Das passierte fast jedes Wochenende.",
+          "exEn": "Grandma read to us whenever we slept at her place. That happened almost every weekend.",
+          "blank": "wenn",
+          "note": "A repeated childhood visit takes wenn.",
+          "testable": true
+        },
+        {
+          "id": "als-wenn-temporal.8",
+          "fr": "Als er zum ersten Mal allein fuhr, war er aufgeregt. Jetzt fährt er jeden Tag.",
+          "en": "When he drove alone for the first time, he was nervous. Now he drives every day.",
+          "ex": "Als er zum ersten Mal allein fuhr, war er aufgeregt. Jetzt fährt er jeden Tag.",
+          "exEn": "When he drove alone for the first time, he was nervous. Now he drives every day.",
+          "blank": "Als",
+          "note": "A first time is one past event.",
+          "testable": true
+        },
+        {
+          "id": "als-wenn-temporal.9",
+          "fr": "Sag mir Bescheid, wenn die Tür frei ist. Dann bringe ich den Tisch hinein.",
+          "en": "Let me know when the doorway is clear. Then I'll bring the table inside.",
+          "ex": "Sag mir Bescheid, wenn die Tür frei ist. Dann bringe ich den Tisch hinein.",
+          "exEn": "Let me know when the doorway is clear. Then I'll bring the table inside.",
+          "blank": "wenn",
+          "note": "The opening is still ahead.",
+          "testable": true
+        },
+        {
+          "id": "als-wenn-temporal.10",
+          "fr": "Als die Schule im Juni schloss, standen alle im Hof. Es war unser letzter Tag dort.",
+          "en": "When the school closed in June, everyone stood in the courtyard. It was our last day there.",
+          "ex": "Als die Schule im Juni schloss, standen alle im Hof. Es war unser letzter Tag dort.",
+          "exEn": "When the school closed in June, everyone stood in the courtyard. It was our last day there.",
+          "blank": "Als",
+          "note": "The date and last day identify one occasion.",
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "als-wenn-temporal.p1",
+          "fr": "___ ich 2019 umzog, half mir meine Schwester. Es war mein erster Umzug.",
+          "ask": "Which temporal conjunction introduces this single past event? «___ ich 2019 umzog, half mir meine Schwester. Es war mein erster Umzug.»",
+          "en": "Als",
+          "ex": "Als ich 2019 umzog, half mir meine Schwester. Es war mein erster Umzug.",
+          "exEn": "When I moved in 2019, my sister helped me. It was my first move.",
+          "options": [
+            "Wenn",
+            "Seit",
+            "Bis"
+          ]
+        },
+        {
+          "id": "als-wenn-temporal.p2",
+          "fr": "Jedes Mal, ___ er anrief, hörte ich den Zug im Hintergrund. Er war viel unterwegs.",
+          "ask": "Which word completes jedes Mal in this recurring situation? «Jedes Mal, ___ er anrief, hörte ich den Zug im Hintergrund. Er war viel unterwegs.»",
+          "en": "wenn",
+          "ex": "Jedes Mal, wenn er anrief, hörte ich den Zug im Hintergrund. Er war viel unterwegs.",
+          "exEn": "Every time he called, I heard the train in the background. He traveled a lot.",
+          "options": [
+            "als",
+            "bis",
+            "nachdem"
+          ]
+        },
+        {
+          "id": "als-wenn-temporal.p3",
+          "fr": "___ die Ferien nächste Woche beginnen, besuchen wir Lea. Die Karten sind schon gekauft.",
+          "ask": "Choose the word meaning “when” for the future start. «___ die Ferien nächste Woche beginnen, besuchen wir Lea. Die Karten sind schon gekauft.»",
+          "en": "Wenn",
+          "ex": "Wenn die Ferien nächste Woche beginnen, besuchen wir Lea. Die Karten sind schon gekauft.",
+          "exEn": "When the vacation starts next week, we'll visit Lea. The tickets are already bought.",
+          "options": [
+            "Als",
+            "Während",
+            "Obwohl"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "temporal-conjunctions",
+      "level": "B1",
+      "category": "grammar",
+      "prerequisites": [
+        "praeteritum-modals-and-spoken-past",
+        "verb-final-subordinate-clauses"
+      ],
+      "teaching": {
+        "rule": "A time conjunction shows how two events fit together. Bevor introduces the later event, nachdem refers to the earlier one, während connects overlapping events, and bis sets an endpoint. Seit marks a starting point that still matters and sobald means as soon as.",
+        "examples": [
+          {
+            "fr": "Bevor ich das Haus verlasse, prüfe ich meine Tasche. So vergesse ich den Schlüssel nicht.",
+            "en": "Before I leave the house, I check my bag. That way I don't forget the key.",
+            "note": "The check comes before leaving."
+          },
+          {
+            "fr": "Nachdem wir gegessen hatten, räumten wir den Tisch ab. Erst dann gingen wir hinaus.",
+            "en": "After we had eaten, we cleared the table. Only then did we go outside.",
+            "note": "The past perfect marks the earlier meal."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Während du liest, zeichne ich. Wir sitzen nebeneinander.",
+            "en": "While you read, I draw. We sit next to each other.",
+            "note": "The two activities overlap."
+          }
+        ],
+        "commonMistake": "Follow the order of the events as well as the order of the words. Nachdem ich bezahlt hatte, ging ich hinaus puts payment first even though the leaving is the main action."
+      },
+      "items": [
+        {
+          "id": "temporal-conjunctions.1",
+          "fr": "Bevor ich das Haus verlasse, prüfe ich meine Tasche. So vergesse ich den Schlüssel nicht.",
+          "en": "Before I leave the house, I check my bag. That way I don't forget the key.",
+          "ex": "Bevor ich das Haus verlasse, prüfe ich meine Tasche. So vergesse ich den Schlüssel nicht.",
+          "exEn": "Before I leave the house, I check my bag. That way I don't forget the key.",
+          "blank": "Bevor",
+          "note": "The check comes before leaving.",
+          "testable": true
+        },
+        {
+          "id": "temporal-conjunctions.2",
+          "fr": "Nachdem wir gegessen hatten, räumten wir den Tisch ab. Erst dann gingen wir hinaus.",
+          "en": "After we had eaten, we cleared the table. Only then did we go outside.",
+          "ex": "Nachdem wir gegessen hatten, räumten wir den Tisch ab. Erst dann gingen wir hinaus.",
+          "exEn": "After we had eaten, we cleared the table. Only then did we go outside.",
+          "blank": "Nachdem",
+          "note": "The past perfect marks the earlier meal.",
+          "testable": true
+        },
+        {
+          "id": "temporal-conjunctions.3",
+          "fr": "Während du liest, zeichne ich. Wir sitzen nebeneinander.",
+          "en": "While you read, I draw. We sit next to each other.",
+          "ex": "Während du liest, zeichne ich. Wir sitzen nebeneinander.",
+          "exEn": "While you read, I draw. We sit next to each other.",
+          "blank": "Während",
+          "note": "The two activities overlap.",
+          "testable": true
+        },
+        {
+          "id": "temporal-conjunctions.4",
+          "fr": "Wir warten hier, bis der Regen aufhört. Dann gehen wir heim.",
+          "en": "We'll wait here until the rain stops. Then we'll go home.",
+          "ex": "Wir warten hier, bis der Regen aufhört. Dann gehen wir heim.",
+          "exEn": "We'll wait here until the rain stops. Then we'll go home.",
+          "blank": "bis",
+          "note": "Bis names the endpoint of waiting.",
+          "testable": true
+        },
+        {
+          "id": "temporal-conjunctions.5",
+          "fr": "Seit ich neben dem Park wohne, gehe ich öfter laufen. Früher war er zu weit weg.",
+          "en": "Since I started living next to the park, I go running more often. It used to be too far away.",
+          "ex": "Seit ich neben dem Park wohne, gehe ich öfter laufen. Früher war er zu weit weg.",
+          "exEn": "Since I started living next to the park, I go running more often. It used to be too far away.",
+          "blank": "Seit",
+          "note": "The move starts a continuing situation.",
+          "testable": true
+        },
+        {
+          "id": "temporal-conjunctions.6",
+          "fr": "Sobald die Antwort kommt, gebe ich dir Bescheid. Ich schaue regelmäßig nach.",
+          "en": "As soon as the reply comes, I'll let you know. I check regularly.",
+          "ex": "Sobald die Antwort kommt, gebe ich dir Bescheid. Ich schaue regelmäßig nach.",
+          "exEn": "As soon as the reply comes, I'll let you know. I check regularly.",
+          "blank": "Sobald",
+          "note": "Notification follows the reply without delay.",
+          "testable": true
+        },
+        {
+          "id": "temporal-conjunctions.7",
+          "fr": "Schalt das Radio aus, bevor du ins Bett gehst. Sonst läuft es die ganze Nacht.",
+          "en": "Turn the radio off before you go to bed. Otherwise it will play all night.",
+          "ex": "Schalt das Radio aus, bevor du ins Bett gehst. Sonst läuft es die ganze Nacht.",
+          "exEn": "Turn the radio off before you go to bed. Otherwise it will play all night.",
+          "blank": "bevor",
+          "note": "Turning it off is the earlier action.",
+          "testable": true
+        },
+        {
+          "id": "temporal-conjunctions.8",
+          "fr": "Während die eine Gruppe kochte, deckte die andere den Tisch. Alles wurde gleichzeitig fertig.",
+          "en": "While one group cooked, the other set the table. Everything was ready at the same time.",
+          "ex": "Während die eine Gruppe kochte, deckte die andere den Tisch. Alles wurde gleichzeitig fertig.",
+          "exEn": "While one group cooked, the other set the table. Everything was ready at the same time.",
+          "blank": "Während",
+          "note": "Two past activities happen in parallel.",
+          "testable": true
+        },
+        {
+          "id": "temporal-conjunctions.9",
+          "fr": "Der Weg blieb gesperrt, bis jemand das Tor öffnete. Dann durften wir weiter.",
+          "en": "The path stayed closed until someone opened the gate. Then we were allowed to continue.",
+          "ex": "Der Weg blieb gesperrt, bis jemand das Tor öffnete. Dann durften wir weiter.",
+          "exEn": "The path stayed closed until someone opened the gate. Then we were allowed to continue.",
+          "blank": "bis",
+          "note": "Opening the gate ends the closure.",
+          "testable": true
+        },
+        {
+          "id": "temporal-conjunctions.10",
+          "fr": "Nachdem er geschlafen hatte, fühlte er sich besser. Am Abend traf er uns wieder.",
+          "en": "After he'd slept, he felt better. In the evening he met us again.",
+          "ex": "Nachdem er geschlafen hatte, fühlte er sich besser. Am Abend traf er uns wieder.",
+          "exEn": "After he'd slept, he felt better. In the evening he met us again.",
+          "blank": "Nachdem",
+          "note": "Sleeping comes before feeling better.",
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "temporal-conjunctions.p1",
+          "fr": "Bleib am Empfang, ___ ich dich abhole. Geh bitte nicht vorher weg.",
+          "ask": "Which word expressly means “until” here? «Bleib am Empfang, ___ ich dich abhole. Geh bitte nicht vorher weg.»",
+          "en": "bis",
+          "ex": "Bleib am Empfang, bis ich dich abhole. Geh bitte nicht vorher weg.",
+          "exEn": "Stay at reception until I pick you up. Please don't leave before then.",
+          "options": [
+            "während",
+            "seit",
+            "obwohl"
+          ]
+        },
+        {
+          "id": "temporal-conjunctions.p2",
+          "fr": "___ die neue Brücke offen ist, sparen wir jeden Tag Zeit. Früher dauerte die Fahrt länger.",
+          "ask": "Which conjunction means “ever since”? «___ die neue Brücke offen ist, sparen wir jeden Tag Zeit. Früher dauerte die Fahrt länger.»",
+          "en": "Seit",
+          "ex": "Seit die neue Brücke offen ist, sparen wir jeden Tag Zeit. Früher dauerte die Fahrt länger.",
+          "exEn": "Since the new bridge opened, we've saved time every day. The journey used to take longer.",
+          "options": [
+            "Bis",
+            "Bevor",
+            "Obwohl"
+          ]
+        },
+        {
+          "id": "temporal-conjunctions.p3",
+          "fr": "___ du die Nummer findest, ruf mich sofort an. Jede Minute zählt.",
+          "ask": "Which choice explicitly means “as soon as”? «___ du die Nummer findest, ruf mich sofort an. Jede Minute zählt.»",
+          "en": "Sobald",
+          "ex": "Sobald du die Nummer findest, ruf mich sofort an. Jede Minute zählt.",
+          "exEn": "As soon as you find the number, call me immediately. Every minute counts.",
+          "options": [
+            "Während",
+            "Damit",
+            "Bevor"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "causal-concessive-subordinators",
+      "level": "B1",
+      "category": "grammar",
+      "prerequisites": [
+        "verb-final-subordinate-clauses"
+      ],
+      "teaching": {
+        "rule": "Choose a conjunction by its relationship to the main event. Da gives a reason, obwohl signals an unexpected contrast, and sodass introduces a result. Falls introduces a possible condition. Each puts the finite verb at the end of its clause.",
+        "examples": [
+          {
+            "fr": "Obwohl es spät war, blieb der Laden offen. Ich konnte noch Milch holen.",
+            "en": "Although it was late, the shop stayed open. I could still get milk.",
+            "note": "The shop stayed open against expectations."
+          },
+          {
+            "fr": "Da wir den Weg schon kannten, gingen wir voraus. Die anderen folgten uns.",
+            "en": "Since we already knew the way, we walked ahead. The others followed us.",
+            "note": "Knowing the route explains the group's choice."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Das Fenster blieb offen, sodass es im Zimmer kühl wurde. Ich zog einen Pullover an.",
+            "en": "The window stayed open, so the room got chilly. I put on a sweater.",
+            "note": "The second clause is a consequence."
+          }
+        ],
+        "commonMistake": "Ob asks whether something is true. Falls means if something happens. An already-known fact introduced by da is different from a result introduced by sodass."
+      },
+      "items": [
+        {
+          "id": "causal-concessive-subordinators.1",
+          "fr": "Obwohl es spät war, blieb der Laden offen. Ich konnte noch Milch holen.",
+          "en": "Although it was late, the shop stayed open. I could still get milk.",
+          "ex": "Obwohl es spät war, blieb der Laden offen. Ich konnte noch Milch holen.",
+          "exEn": "Although it was late, the shop stayed open. I could still get milk.",
+          "blank": "Obwohl",
+          "note": "The shop stayed open against expectations.",
+          "testable": true
+        },
+        {
+          "id": "causal-concessive-subordinators.2",
+          "fr": "Da wir den Weg schon kannten, gingen wir voraus. Die anderen folgten uns.",
+          "en": "Since we already knew the way, we walked ahead. The others followed us.",
+          "ex": "Da wir den Weg schon kannten, gingen wir voraus. Die anderen folgten uns.",
+          "exEn": "Since we already knew the way, we walked ahead. The others followed us.",
+          "blank": "Da",
+          "note": "Knowing the route explains the group's choice.",
+          "testable": true
+        },
+        {
+          "id": "causal-concessive-subordinators.3",
+          "fr": "Das Fenster blieb offen, sodass es im Zimmer kühl wurde. Ich zog einen Pullover an.",
+          "en": "The window stayed open, so the room got chilly. I put on a sweater.",
+          "ex": "Das Fenster blieb offen, sodass es im Zimmer kühl wurde. Ich zog einen Pullover an.",
+          "exEn": "The window stayed open, so the room got chilly. I put on a sweater.",
+          "blank": "sodass",
+          "note": "The second clause is a consequence.",
+          "testable": true
+        },
+        {
+          "id": "causal-concessive-subordinators.4",
+          "fr": "Falls der Zug ausfällt, nehme ich den Bus. Noch fährt er nach Plan.",
+          "en": "If the train is cancelled, I'll take the bus. For now it is running on schedule.",
+          "ex": "Falls der Zug ausfällt, nehme ich den Bus. Noch fährt er nach Plan.",
+          "exEn": "If the train is cancelled, I'll take the bus. For now it is running on schedule.",
+          "blank": "Falls",
+          "note": "The cancellation is only a possibility.",
+          "testable": true
+        },
+        {
+          "id": "causal-concessive-subordinators.5",
+          "fr": "Ich weiß nicht, ob die Karte noch gilt. Wir fragen am Eingang.",
+          "en": "I don't know whether the ticket is still valid. We'll ask at the entrance.",
+          "ex": "Ich weiß nicht, ob die Karte noch gilt. Wir fragen am Eingang.",
+          "exEn": "I don't know whether the ticket is still valid. We'll ask at the entrance.",
+          "blank": "ob",
+          "note": "An indirect yes/no question requires ob.",
+          "testable": true
+        },
+        {
+          "id": "causal-concessive-subordinators.6",
+          "fr": "Die Musik war so laut, dass wir hinausgingen. Draußen konnten wir reden.",
+          "en": "The music was so loud that we went outside. Out there we could talk.",
+          "ex": "Die Musik war so laut, dass wir hinausgingen. Draußen konnten wir reden.",
+          "exEn": "The music was so loud that we went outside. Out there we could talk.",
+          "blank": "dass",
+          "note": "So … dass connects degree with its result.",
+          "testable": true
+        },
+        {
+          "id": "causal-concessive-subordinators.7",
+          "fr": "Sie brachte ihren Hund mit, obwohl er den Bus nicht mochte. Diesmal schlief er sofort ein.",
+          "en": "She brought her dog along although he didn't like the bus. This time he fell asleep immediately.",
+          "ex": "Sie brachte ihren Hund mit, obwohl er den Bus nicht mochte. Diesmal schlief er sofort ein.",
+          "exEn": "She brought her dog along although he didn't like the bus. This time he fell asleep immediately.",
+          "blank": "obwohl",
+          "note": "A fact makes the decision surprising.",
+          "testable": true
+        },
+        {
+          "id": "causal-concessive-subordinators.8",
+          "fr": "Da am Sonntag niemand im Büro ist, rufe ich erst am Montag an. Die Nummer habe ich schon.",
+          "en": "Since nobody is in the office on Sunday, I'll wait until Monday to call. I already have the number.",
+          "ex": "Da am Sonntag niemand im Büro ist, rufe ich erst am Montag an. Die Nummer habe ich schon.",
+          "exEn": "Since nobody is in the office on Sunday, I'll wait until Monday to call. I already have the number.",
+          "blank": "Da",
+          "note": "The known schedule provides the reason.",
+          "testable": true
+        },
+        {
+          "id": "causal-concessive-subordinators.9",
+          "fr": "Nimm einen Stift mit, falls du die Adresse aufschreiben musst. Papier gibt es dort.",
+          "en": "Take a pen in case you need to write down the address. There's paper there.",
+          "ex": "Nimm einen Stift mit, falls du die Adresse aufschreiben musst. Papier gibt es dort.",
+          "exEn": "Take a pen in case you need to write down the address. There's paper there.",
+          "blank": "falls",
+          "note": "The need to write may or may not arise.",
+          "testable": true
+        },
+        {
+          "id": "causal-concessive-subordinators.10",
+          "fr": "Die Gäste kamen früher, sodass wir das Essen schnell auf den Tisch stellten. Alle halfen mit.",
+          "en": "The guests arrived earlier, so we quickly put the food on the table. Everyone helped.",
+          "ex": "Die Gäste kamen früher, sodass wir das Essen schnell auf den Tisch stellten. Alle halfen mit.",
+          "exEn": "The guests arrived earlier, so we quickly put the food on the table. Everyone helped.",
+          "blank": "sodass",
+          "note": "The quick response followed the early arrival.",
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "causal-concessive-subordinators.p1",
+          "fr": "___ die Tür schwer war, konnte Mia sie allein öffnen. Hilfe brauchte sie keine.",
+          "ask": "Which conjunction means “although” here? «___ die Tür schwer war, konnte Mia sie allein öffnen. Hilfe brauchte sie keine.»",
+          "en": "Obwohl",
+          "ex": "Obwohl die Tür schwer war, konnte Mia sie allein öffnen. Hilfe brauchte sie keine.",
+          "exEn": "Although the door was heavy, Mia could open it by herself. She didn't need any help.",
+          "options": [
+            "Da",
+            "Falls",
+            "Damit"
+          ]
+        },
+        {
+          "id": "causal-concessive-subordinators.p2",
+          "fr": "Die erste Gruppe hatte noch Platz, ___ auch Ali mitfahren konnte. Er setzte sich ans Fenster.",
+          "ask": "Choose the conjunction that introduces the result. «Die erste Gruppe hatte noch Platz, ___ auch Ali mitfahren konnte. Er setzte sich ans Fenster.»",
+          "en": "sodass",
+          "ex": "Die erste Gruppe hatte noch Platz, sodass auch Ali mitfahren konnte. Er setzte sich ans Fenster.",
+          "exEn": "There was still room in the first group, so Ali was able to travel with them too. He sat by the window.",
+          "options": [
+            "obwohl",
+            "falls",
+            "ob"
+          ]
+        },
+        {
+          "id": "causal-concessive-subordinators.p3",
+          "fr": "___ der Termin sich ändert, schreib mir bitte. Bis jetzt bleibt es bei Freitag.",
+          "ask": "Choose the word for the possible condition. «___ der Termin sich ändert, schreib mir bitte. Bis jetzt bleibt es bei Freitag.»",
+          "en": "Falls",
+          "ex": "Falls der Termin sich ändert, schreib mir bitte. Bis jetzt bleibt es bei Freitag.",
+          "exEn": "If the appointment changes, please write to me. So far it's still Friday.",
+          "options": [
+            "Ob",
+            "Da",
+            "Sodass"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "connector-adverbs-and-inversion",
+      "level": "B1",
+      "category": "grammar",
+      "prerequisites": [
+        "sondern-vs-aber",
+        "verb-second-word-order"
+      ],
+      "teaching": {
+        "rule": "Deshalb, trotzdem, sonst and similar linking adverbs can fill the first position of a main clause. The finite verb then comes directly after the adverb, before a separately stated subject. The relationship may be a result, contrast, addition, sequence or consequence if something is left undone.",
+        "examples": [
+          {
+            "fr": "Der Bus fiel aus. Deshalb ging ich zu Fuß.",
+            "en": "The bus was cancelled. That's why I went on foot.",
+            "note": "Deshalb occupies first position, followed by ging."
+          },
+          {
+            "fr": "Es regnete stark. Trotzdem spielten die Kinder draußen.",
+            "en": "It was raining hard. Nevertheless the children played outside.",
+            "note": "Despite the rain, the action continued. The verb precedes the subject."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Nimm den Schlüssel mit. Sonst kommst du später nicht hinein.",
+            "en": "Take the key. Otherwise you won't be able to get in later.",
+            "note": "Sonst introduces the consequence of leaving the key behind."
+          }
+        ],
+        "commonMistake": "Do not copy the verb-final order of weil or obwohl into a new clause starting with deshalb or trotzdem. Compare Weil es regnet, bleibe ich hier with Es regnet. Deshalb bleibe ich hier."
+      },
+      "items": [
+        {
+          "id": "connector-adverbs-and-inversion.1",
+          "fr": "Der Bus fiel aus. Deshalb ging ich zu Fuß.",
+          "en": "The bus was cancelled. That's why I went on foot.",
+          "ex": "Der Bus fiel aus. Deshalb ging ich zu Fuß.",
+          "exEn": "The bus was cancelled. That's why I went on foot.",
+          "blank": "ging",
+          "note": "Deshalb occupies first position, followed by ging.",
+          "testable": true
+        },
+        {
+          "id": "connector-adverbs-and-inversion.2",
+          "fr": "Es regnete stark. Trotzdem spielten die Kinder draußen.",
+          "en": "It was raining hard. Nevertheless the children played outside.",
+          "ex": "Es regnete stark. Trotzdem spielten die Kinder draußen.",
+          "exEn": "It was raining hard. Nevertheless the children played outside.",
+          "blank": "spielten",
+          "note": "Despite the rain, the action continued. The verb precedes the subject.",
+          "testable": true
+        },
+        {
+          "id": "connector-adverbs-and-inversion.3",
+          "fr": "Nimm den Schlüssel mit. Sonst kommst du später nicht hinein.",
+          "en": "Take the key. Otherwise you won't be able to get in later.",
+          "ex": "Nimm den Schlüssel mit. Sonst kommst du später nicht hinein.",
+          "exEn": "Take the key. Otherwise you won't be able to get in later.",
+          "blank": "kommst",
+          "note": "Sonst introduces the consequence of leaving the key behind.",
+          "testable": true
+        },
+        {
+          "id": "connector-adverbs-and-inversion.4",
+          "fr": "Der Kurs ist günstig. Außerdem liegt die Schule gleich nebenan.",
+          "en": "The course is inexpensive. What's more, the school is right next door.",
+          "ex": "Der Kurs ist günstig. Außerdem liegt die Schule gleich nebenan.",
+          "exEn": "The course is inexpensive. What's more, the school is right next door.",
+          "blank": "liegt",
+          "note": "Außerdem adds another point with verb-second order.",
+          "testable": true
+        },
+        {
+          "id": "connector-adverbs-and-inversion.5",
+          "fr": "Wir packten zuerst die Bücher ein. Dann holte ich die leeren Kisten aus dem Keller.",
+          "en": "First we packed up the books. Then I fetched the empty boxes from the basement.",
+          "ex": "Wir packten zuerst die Bücher ein. Dann holte ich die leeren Kisten aus dem Keller.",
+          "exEn": "First we packed up the books. Then I fetched the empty boxes from the basement.",
+          "blank": "holte",
+          "note": "Dann introduces the next step.",
+          "testable": true
+        },
+        {
+          "id": "connector-adverbs-and-inversion.6",
+          "fr": "Anna musste früh los. Deswegen beendeten wir das Treffen um sechs.",
+          "en": "Anna had to leave early. That's why we ended the meeting at six.",
+          "ex": "Anna musste früh los. Deswegen beendeten wir das Treffen um sechs.",
+          "exEn": "Anna had to leave early. That's why we ended the meeting at six.",
+          "blank": "beendeten",
+          "note": "Deswegen links the reason to the decision.",
+          "testable": true
+        },
+        {
+          "id": "connector-adverbs-and-inversion.7",
+          "fr": "Die Wohnung hat keinen Aufzug. Trotzdem möchten wir sie ansehen.",
+          "en": "The apartment has no elevator. Nevertheless we would like to see it.",
+          "ex": "Die Wohnung hat keinen Aufzug. Trotzdem möchten wir sie ansehen.",
+          "exEn": "The apartment has no elevator. Nevertheless we would like to see it.",
+          "blank": "möchten",
+          "note": "The finite modal must precede wir.",
+          "testable": true
+        },
+        {
+          "id": "connector-adverbs-and-inversion.8",
+          "fr": "Die beiden sind gerade erst angekommen. Darum lassen wir ihnen etwas Zeit.",
+          "en": "The two of them have only just arrived. That's why we're giving them some time.",
+          "ex": "Die beiden sind gerade erst angekommen. Darum lassen wir ihnen etwas Zeit.",
+          "exEn": "The two of them have only just arrived. That's why we're giving them some time.",
+          "blank": "lassen",
+          "note": "Darum introduces the result as its own main clause.",
+          "testable": true
+        },
+        {
+          "id": "connector-adverbs-and-inversion.9",
+          "fr": "Schreib dir die Nummer auf. Sonst musst du sie noch einmal suchen.",
+          "en": "Write the number down. Otherwise you'll have to look for it again.",
+          "ex": "Schreib dir die Nummer auf. Sonst musst du sie noch einmal suchen.",
+          "exEn": "Write the number down. Otherwise you'll have to look for it again.",
+          "blank": "musst",
+          "note": "The finite modal comes directly after sonst.",
+          "testable": true
+        },
+        {
+          "id": "connector-adverbs-and-inversion.10",
+          "fr": "Das Museum hat heute länger offen. Außerdem zahlen Kinder keinen Eintritt.",
+          "en": "The museum is open later today. Children also get in free.",
+          "ex": "Das Museum hat heute länger offen. Außerdem zahlen Kinder keinen Eintritt.",
+          "exEn": "The museum is open later today. Children also get in free.",
+          "blank": "zahlen",
+          "note": "An additional point is expressed in another main clause.",
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "connector-adverbs-and-inversion.p1",
+          "fr": "Der Raum war besetzt. Deshalb ___ vor dem Haus.",
+          "ask": "Which word order fits after deshalb? «Der Raum war besetzt. Deshalb ___ vor dem Haus.»",
+          "en": "warteten wir",
+          "ex": "Der Raum war besetzt. Deshalb warteten wir vor dem Haus.",
+          "exEn": "The room was in use. That's why we waited in front of the building.",
+          "options": [
+            "wir warteten",
+            "wir gewartet",
+            "warten wir haben"
+          ]
+        },
+        {
+          "id": "connector-adverbs-and-inversion.p2",
+          "fr": "Die Karte war teuer. Trotzdem ___ sie.",
+          "ask": "Choose the verb-second continuation after trotzdem. «Die Karte war teuer. Trotzdem ___ sie.»",
+          "en": "kaufte Lena",
+          "ex": "Die Karte war teuer. Trotzdem kaufte Lena sie.",
+          "exEn": "The ticket was expensive. Nevertheless Lena bought it.",
+          "options": [
+            "Lena kaufte",
+            "Lena gekauft",
+            "gekauft Lena"
+          ]
+        },
+        {
+          "id": "connector-adverbs-and-inversion.p3",
+          "fr": "Wir brauchen das Werkzeug morgen. ___ können wir den Tisch nicht bauen.",
+          "ask": "Which connector means “otherwise”? «Wir brauchen das Werkzeug morgen. ___ können wir den Tisch nicht bauen.»",
+          "en": "Sonst",
+          "ex": "Wir brauchen das Werkzeug morgen. Sonst können wir den Tisch nicht bauen.",
+          "exEn": "We need the tools tomorrow. Otherwise we can't build the table.",
+          "options": [
+            "Außerdem",
+            "Trotzdem",
+            "Dann"
+          ]
+        }
+      ]
+    }
+  ]
+}

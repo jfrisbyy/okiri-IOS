@@ -29,3 +29,4 @@ Review the first ten Spanish B1 skills independently while the second Spanish ba
 - `8f08f6c` added B1 validation. Spanish batch 1 contains 10 skills, 100 practice items and 30 probes. The private B1 screen found 861 wholly in-band, 77 mixed, 72 unobserved and 5 above-limit skill/surface pairs. These flags require sentence-level interpretation.
 
 - Spanish 20/49 at pack `5a077c19`. Structural validation passed. The 3,000-rank screen had 1,746 in-band, 146 mixed, 115 unobserved and 13 above-limit pairs. Independent A and B have returned on skills 1–10. Three initial B refinements are incorporated; the remaining A refinements are due in the next freeze.
+- German 10/52 at pack `468ed705`. All 100 practice items, 30 visible probes and sibling prerequisite closure passed the validator. The private 3,000-rank screen found 943 in-band, 56 mixed, 99 unmatched and 33 above-limit target surface/skill pairs. The two independent readers have the frozen file.

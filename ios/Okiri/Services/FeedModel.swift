@@ -1168,6 +1168,12 @@ final class FeedModel {
         cardVisibilityChanged(item, visibleShare: 1, now: now)
     }
 
+    func cardPlaybackNeedsAnotherFrame(_ item: FeedItem, now: Date = Date()) {
+        guard isCurrentActivation, appearedAt[item.id] != nil else { return }
+        cardVisibilityChanged(item, visibleShare: 0, now: now)
+        awaitingFirstFrame.insert(item.id)
+    }
+
     private func markUsefulExposure(_ item: FeedItem, now: Date) {
         var taste = store.feedTaste
         taste.markSeen(item.id)

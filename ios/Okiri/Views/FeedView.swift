@@ -136,7 +136,9 @@ private final class FeedPlayerCache {
     /// Hand the pool's players to the cards around `currentIndex`.
     func sync(_ model: FeedModel, currentIndex: Int) {
         guard ownsPool, Self.poolGeneration == model.playbackGeneration, model.isCurrentActivation else { return }
-        let wants = FeedPlayerPoolPlan.wanted(in: model.items, currentIndex: currentIndex, canMount: model.canMountPlayer)
+        let wants = FeedPlayerPoolPlan.wanted(in: model.items, currentIndex: currentIndex) {
+            model.canMountPlayer(for: $0)
+        }
         let nativeCaptions = Set(wants.compactMap { want -> String? in
             guard let item = model.item(id: want.id), model.needsPlayerCaptions(item) else { return nil }
             return item.id
@@ -803,6 +805,11 @@ private struct FeedScreen: View {
            !model.items.contains(where: { $0.kind.isContent }) {
             refresh()
             return
+        }
+        if let currentId, let item = model.item(id: currentId), item.kind.isVideo {
+            model.cardPlaybackNeedsAnotherFrame(item)
+            usefulPlaybackID = nil
+            if canPlayCurrent { firstFrame.cardShown(item.id, at: Date(), preloaded: false) }
         }
         players.resetAfterReconnect()
         preloadRetained()

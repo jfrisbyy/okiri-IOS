@@ -257,12 +257,13 @@ struct PlaybackAvailabilityTests {
         model.cardDidAppear(item, awaitingFrame: true, now: t0)
         model.cardPlaybackBecameUseful(item, now: t0)
         model.playbackDidStart(now: t0)
-        model.cardVisibilityChanged(item, visibleShare: 0, now: t0.addingTimeInterval(0.1))
+        model.cardPlaybackNeedsAnotherFrame(item, now: t0.addingTimeInterval(0.1))
         model.playbackDidStop(now: t0.addingTimeInterval(0.1))
         let reconnect = t0.addingTimeInterval(180)
         model.cardVisibilityChanged(item, visibleShare: 1, now: reconnect)
-        model.playbackDidStart(now: reconnect)
         #expect(qualified.isEmpty)
+        model.cardPlaybackBecameUseful(item, now: reconnect)
+        model.playbackDidStart(now: reconnect)
         model.cardVisibilityChanged(item, visibleShare: 1, now: reconnect.addingTimeInterval(0.3))
         model.playbackDidStop(now: reconnect.addingTimeInterval(60))
         #expect(qualified.map(\.itemID) == [item.id])
@@ -289,8 +290,13 @@ struct PlaybackAvailabilityTests {
         old.cardDidAppear(oldItem, awaitingFrame: true, now: t0)
         let oldCaptionTask = Task { await old.prepareClip(for: oldItem) }
         let oldFetchTask = Task { await old.loadMoreIfNeeded(currentIndex: old.items.count - 1, now: t0) }
-        await captions.waitUntilHeld()
-        await fetch.waitUntilHeld()
+        let captionsHeld = await captions.waitUntilHeld()
+        let fetchHeld = await fetch.waitUntilHeld()
+        if !captionsHeld || !fetchHeld {
+            await captions.release(.noCaptions)
+            await fetch.release(FeedSourceBatch())
+        }
+        try #require(captionsHeld && fetchHeld)
 
         #expect(store.switchTargetLanguage(to: "es", now: t0))
         let es = FeedModel(store: store, sources: sources([sharedSpanish]), seed: 4)
@@ -352,22 +358,21 @@ struct PlaybackAvailabilityTests {
 /// Suspends the fixture at the old delivery until both replacement activations exist.
 private actor PlaybackFixtureReply<Value: Sendable> {
     private var waiting: CheckedContinuation<Value, Never>?
-    private var didHold: CheckedContinuation<Void, Never>?
+    private var released: Value?
 
     func hold() async -> Value {
-        await withCheckedContinuation {
-            waiting = $0
-            didHold?.resume()
-            didHold = nil
-        }
+        if let released { return released }
+        return await withCheckedContinuation { waiting = $0 }
     }
 
-    func waitUntilHeld() async {
-        guard waiting == nil else { return }
-        await withCheckedContinuation { didHold = $0 }
+    func waitUntilHeld() async -> Bool {
+        let deadline = ContinuousClock.now.advanced(by: .seconds(5))
+        while waiting == nil && ContinuousClock.now < deadline { await Task.yield() }
+        return waiting != nil
     }
 
     func release(_ value: Value) {
+        released = value
         waiting?.resume(returning: value)
         waiting = nil
     }

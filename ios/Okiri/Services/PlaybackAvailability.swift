@@ -119,7 +119,9 @@ nonisolated enum FeedPlayerPoolPlan {
                        canMount: (FeedItem) -> Bool = { _ in true }) -> [Want] {
         guard !items.isEmpty, capacity > 0 else { return [] }
         let center = min(max(0, currentIndex), items.count - 1)
-        let playable = { (item: FeedItem) in FeedPlayerPolicy.canCreatePlayer(for: item) && canMount(item) }
+        func playable(_ item: FeedItem) -> Bool {
+            FeedPlayerPolicy.canCreatePlayer(for: item) && canMount(item)
+        }
         var out: [Want] = []
         if playable(items[center]) { out.append(Want(id: items[center].id, role: .current)) }
         let forward = items[(center + 1)...].filter(playable).prefix(max(0, ahead)).map(\.id)

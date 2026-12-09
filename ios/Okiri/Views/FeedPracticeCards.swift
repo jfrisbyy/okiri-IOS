@@ -254,6 +254,7 @@ private struct FeedReadingReveal: Equatable {
     let accountID: String?
     let guestID: String?
     let activation: LearnerActivation
+    let targetLanguage: String
 }
 
 /// The concept's rule and its one worked example, in a glass card.
@@ -266,7 +267,8 @@ private struct FeedMicroRuleCard: View {
         guard let aid = lesson.exampleReadingAid else { return nil }
         let accountID = store.lastSignedInUserId
         return FeedReadingReveal(aid: aid, accountID: accountID, guestID: accountID == nil ? store.guestRecordId : nil,
-                                 activation: store.learnerActivation)
+                                 activation: store.learnerActivation,
+                                 targetLanguage: store.activeLanguageCode)
     }
 
     var body: some View {

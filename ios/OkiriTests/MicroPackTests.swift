@@ -314,7 +314,7 @@ struct MicroPackTests {
     }
 
     @Test func aPackReplyAfterATargetSwitchLeavesTheIncomingRecordEmpty() async throws {
-        let store = AppStore(persistence: nil, languageRegistry: TargetLanguageConfig.testRuns)
+        let store = AppStore(persistence: nil, languageRegistry: TargetLanguageConfig.testRuns, allowsSyntheticLanguages: true)
         let first = store.currentTargetLanguage
         let other = try #require(TargetLanguageConfig.testRuns.first { $0.code != first.code })
         let pack = ref(first.code, ordinal: 0, ids: [101, 102, 103, 104])

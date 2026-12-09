@@ -44,7 +44,7 @@ struct DurableSpeakEvidenceTests {
         let name = "speak-durable-\(UUID().uuidString)"
         let defaults = try #require(InterruptSpeakLedgerDefaults(suiteName: name))
         defer { defaults.removePersistentDomain(forName: name) }
-        let before = AppStore(persistence: defaults, languageRegistry: registry)
+        let before = AppStore(persistence: defaults, languageRegistry: registry, allowsSyntheticLanguages: true)
         #expect(!before.beginSession(userId: "fixture-learner"))
         before.recordLearningActivity(now: now - EngineFixtures.day)
 
@@ -66,7 +66,7 @@ struct DurableSpeakEvidenceTests {
             .matches.first?.failed == [.g2Language])
         #expect(before.concept(conceptId)?.proof.isEmpty == true)
         try #require(before.switchTargetLanguage(to: "es", now: now))
-        let reloaded = AppStore(persistence: defaults, languageRegistry: registry)
+        let reloaded = AppStore(persistence: defaults, languageRegistry: registry, allowsSyntheticLanguages: true)
         try #require(reloaded.activeLanguageCode == "es")
         let spanishEcho = session("echo-id", language: "es", at: now, assisted: true)
         let spanishOrigin = try origin(spanishEcho, in: reloaded)
@@ -88,7 +88,7 @@ struct DurableSpeakEvidenceTests {
         #expect(reloaded.speakEvidenceLedger(language: "fr").booked[queuedOrigin.plannerSessionId] == nil)
         #expect(reloaded.speakEvidenceReceipt(for: queuedOrigin)?.decisions.map(\.correct) == [true])
 
-        let retry = AppStore(persistence: defaults, languageRegistry: registry)
+        let retry = AppStore(persistence: defaults, languageRegistry: registry, allowsSyntheticLanguages: true)
         for _ in 0..<2 {
             let replay = retry.recordSpeakSession(independent, origin: queuedOrigin, analysis: nil, matches: [match])
             #expect(replay.bookingStatus == .duplicate)
@@ -99,7 +99,7 @@ struct DurableSpeakEvidenceTests {
         #expect(retry.concept(conceptId)?.proof.isEmpty == true)
         #expect(retry.concept(conceptId)?.observationCount == 0)
         try #require(retry.switchTargetLanguage(to: "fr", now: now + 4 * EngineFixtures.day))
-        let reopened = AppStore(persistence: defaults, languageRegistry: registry)
+        let reopened = AppStore(persistence: defaults, languageRegistry: registry, allowsSyntheticLanguages: true)
         let proved = try #require(reopened.concept(conceptId))
         #expect(proved.observationCount == Tuning.speakEvidenceWeight)
         #expect(proved.proof.productiveDays == [queuedOrigin.dayKey])
@@ -125,7 +125,7 @@ struct DurableSpeakEvidenceTests {
     }
 
     @Test func targetAndLearnerIdentityArePartOfBooking() throws {
-        let store = AppStore(persistence: nil, languageRegistry: registry)
+        let store = AppStore(persistence: nil, languageRegistry: registry, allowsSyntheticLanguages: true)
         _ = store.beginSession(userId: "fixture-one")
         let french = session("same-event", at: now)
         let frenchOrigin = try origin(french, in: store)

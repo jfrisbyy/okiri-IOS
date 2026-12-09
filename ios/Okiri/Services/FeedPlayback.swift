@@ -244,7 +244,7 @@ extension FeedItem {
             channel: source.creator,
             thumbnailUrl: video.thumbnailUrl,
             durationSeconds: video.durationSeconds,
-            views: 0
+            views: 0, reviewedScriptLocator: video.reviewedScriptLocator
         )
     }
 }

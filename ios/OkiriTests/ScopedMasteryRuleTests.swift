@@ -7,7 +7,7 @@ struct ScopedMasteryRuleTests {
     private let now = EngineFixtures.now
 
     @Test func anAuthorizedAnswerUsesItsTargetAndOriginalDay() throws {
-        let store = AppStore(persistence: nil, languageRegistry: [.french, .synthetic("es")])
+        let store = AppStore(persistence: nil, languageRegistry: [.french, .synthetic("es")], allowsSyntheticLanguages: true)
         let id = "present-er-verbs"
         store.foundationContent = EngineFixtures.syntheticContent(for: [id])
         store.concepts = [EngineFixtures.mastered(id)]

@@ -12,9 +12,9 @@
 //      leniently with a note (`AnswerVerdict.spokenForm`): « Qui tu as invité ? » for
 //      « Qui est-ce que tu as invité ? », « je sais pas » for « je ne sais pas ».
 //
-//  The rules are grammar data keyed by target language, not content: they hold the
-//  language's own function words, never a sentence. A language without an entry (the
-//  synthetic "xx" included) gets `.none`: plain accent folding, no spoken forms.
+//  The rules are keyed by target language. They describe comparison and the
+//  supplemental keyboard. Item-specific script assets live on the question.
+//  A language without an entry gets the legacy default.
 //  View-free.
 //
 
@@ -36,23 +36,43 @@ nonisolated struct SpokenFormRules: Hashable, Sendable {
 }
 
 nonisolated struct GraderLanguageRules: Hashable, Sendable {
+    enum ScriptComparison: Hashable, Sendable {
+        case legacy, hangul, cyrillic
+    }
+
     /// Groups of spellings that differ only in accents and are different words.
     let strictHomophones: [Set<String>]
     let spoken: SpokenFormRules?
+    var scriptComparison: ScriptComparison = .legacy
+    var supplementalKeys: [String] = []
+
+    /// Resolve from the current target. The gap-based lookup remains for callers
+    /// that grade a saved card outside the lesson UI.
+    static func rules(for config: TargetLanguageConfig) -> GraderLanguageRules {
+        rules(for: config.code)
+    }
 
     /// No language-specific rule: accents fold, nothing is a spoken form.
     static let none = GraderLanguageRules(strictHomophones: [], spoken: nil)
 
     /// The rules for a target language's ISO code; `.none` when it has none.
     static func rules(for language: String) -> GraderLanguageRules {
-        registry[language.trimmingCharacters(in: .whitespaces).lowercased()] ?? .none
+        registry[languageKey(language)] ?? .none
     }
 
     /// The rules for a card: its own language's (task #36: every card on the active
     /// language's record carries that language), or the authored content's for a card from
     /// before languages were recorded.
     static func rules(forGap gap: GapItem) -> GraderLanguageRules {
-        gap.language.map { rules(for: $0) } ?? authoredContent
+        rules(for: targetCode(forGap: gap))
+    }
+
+    static func targetCode(forGap gap: GapItem) -> String {
+        languageKey(gap.language ?? TargetLanguageConfig.legacySaveLanguageCode)
+    }
+
+    private static func languageKey(_ code: String) -> String {
+        code.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
     }
 
     /// The rules of the shipped authored lessons (FoundationContent.json is the French
@@ -70,8 +90,72 @@ nonisolated struct GraderLanguageRules: Hashable, Sendable {
                 negationParticles: ["ne", "n'"],
                 negationPartners: ["pas", "jamais", "rien", "plus", "personne", "guère", "point", "aucun", "aucune"],
                 elidingClitics: ["je", "me", "te", "se", "le", "que", "ce", "de"],
-                elisionStarters: ["a", "e", "i", "o", "u", "y", "h", "à", "â", "é", "è", "ê", "î", "ô", "û"])),
+                elisionStarters: ["a", "e", "i", "o", "u", "y", "h", "à", "â", "é", "è", "ê", "î", "ô", "û"]),
+            supplementalKeys: FrenchAccentKeys.characters),
+        "ko": GraderLanguageRules(
+            strictHomophones: [], spoken: nil, scriptComparison: .hangul,
+            supplementalKeys: Array("ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ").map(String.init)),
+        "ru": GraderLanguageRules(
+            strictHomophones: [], spoken: nil, scriptComparison: .cyrillic,
+            supplementalKeys: Array("абвгдеёжзийклмнопрстуфхцчшщъыьэюя").map(String.init)),
     ]
+
+    /// Builds comparison keys from copies. Standard Hangul syllables and
+    /// conjoining jamo are canonically equivalent. For standalone jamo, also
+    /// recognize Unicode's compatibility spelling.
+    func scriptKey(_ text: String) -> String {
+        let normalized = AnswerGrader.normalize(text)
+        switch scriptComparison {
+        case .legacy:
+            return normalized
+        case .hangul:
+            if normalized.unicodeScalars.count == 1,
+               let scalar = normalized.unicodeScalars.first, (0x3131...0x318E).contains(scalar.value) {
+                return normalized.precomposedStringWithCompatibilityMapping
+            }
+            return normalized
+        case .cyrillic:
+            let unstressed = normalized.decomposedStringWithCanonicalMapping.unicodeScalars.filter {
+                $0 != "\u{0301}" && $0 != "\u{0300}"
+            }
+            return String(String.UnicodeScalarView(unstressed)).precomposedStringWithCanonicalMapping
+                .replacingOccurrences(of: "ё", with: "е")
+        }
+    }
+
+    func containsTargetScript(_ text: String) -> Bool {
+        switch scriptComparison {
+        case .legacy:
+            return false
+        case .hangul:
+            return text.unicodeScalars.contains {
+                (0x1100...0x11FF).contains($0.value) || (0x3131...0x318E).contains($0.value)
+                    || (0xAC00...0xD7A3).contains($0.value)
+            }
+        case .cyrillic:
+            return text.unicodeScalars.contains { (0x0400...0x052F).contains($0.value) && CharacterSet.letters.contains($0) }
+        }
+    }
+
+    /// Authored input assets stay bound to the active target, even when two
+    /// targets happen to use the same local question or gap identifier.
+    static func scriptExercise(for question: LessonQuestion, target: TargetLanguageConfig) -> LessonScriptExercise? {
+        guard targetCode(forGap: question.gap) == target.code,
+              let exercise = question.scriptExercise, exercise.targetCode == target.code,
+              rules(for: target).scriptComparison != .legacy else { return nil }
+        return exercise
+    }
+
+    static func transliteratedAnswer(_ text: String, for question: LessonQuestion,
+                                     target: TargetLanguageConfig) -> String? {
+        let rules = rules(for: target)
+        guard let exercise = scriptExercise(for: question, target: target),
+              rules.containsTargetScript(question.correctAnswer) else { return nil }
+        let input = AnswerGrader.normalize(text)
+        guard !rules.containsTargetScript(input), input.range(of: #"\p{Latin}"#, options: .regularExpression) != nil,
+              exercise.transliterations.contains(where: { AnswerGrader.normalize($0) == input }) else { return nil }
+        return question.correctAnswer
+    }
 
     // MARK: Strict homophones
 

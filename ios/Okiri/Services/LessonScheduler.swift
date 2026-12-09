@@ -436,7 +436,7 @@ nonisolated struct LessonScheduler {
             var explanation = "\(gap.frenchWord) — \(gap.englishTranslation)"
             if !gap.exampleSentence.isEmpty { explanation += "\n\(gap.exampleSentence)" }
             if !note.isEmpty { explanation += "\n\(note)" }
-            return LessonQuestion(gap: gap, kind: .translation, prompt: "Translate to French:",
+            return LessonQuestion(gap: gap, kind: .translation, prompt: LessonQuestion.translationPrompt,
                                   correctAnswer: gap.frenchWord, statement: gap.englishTranslation,
                                   hint: nil, role: role, explanation: explanation)
 

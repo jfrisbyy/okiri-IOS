@@ -5,7 +5,7 @@ import type { CefrBand, LanguageConfig } from "./config.ts";
 import type { ActiveStarterMediaPack } from "./starter_transforms.ts";
 import active from "./active_target_packs.json" with { type: "json" };
 
-interface ActiveTargetPack extends ActiveStarterMediaPack {
+export interface ActiveTargetPack extends ActiveStarterMediaPack {
   schemaVersion: number;
   contentVersion: number;
   target: {
@@ -14,7 +14,7 @@ interface ActiveTargetPack extends ActiveStarterMediaPack {
     registration: Omit<LanguageConfig, "code" | "allowedVarieties">;
     capabilities: { feed: boolean; lessonStarter: boolean; placement?: boolean };
     refs: ActiveStarterMediaPack["target"]["refs"] & { conceptIds: string[] };
-    admission?: { surfaces?: { placement?: { status: string; evidence: string } } };
+    admission?: { analyzerID?: string; surfaces?: { placement?: { status: string; evidence: string } } };
   };
   concepts: { id: string; level: CefrBand }[];
 }
@@ -63,7 +63,7 @@ export function packedStarterName(language: string): string | undefined {
 }
 
 /** Only the current reviewed export can supply starter media at read time. */
-export function packedStarterMediaTarget(language: string): ActiveStarterMediaPack | undefined {
+export function packedStarterMediaTarget(language: string): ActiveTargetPack | undefined {
   const pack = byCode.get(language);
   return active.schemaVersion === 1 && pack?.schemaVersion === 1 && pack.synthetic === false ? pack : undefined;
 }

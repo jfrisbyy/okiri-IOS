@@ -27,10 +27,12 @@ final class LessonViewModel {
     // MARK: Per-question UI state (reset when a question loads)
 
     var selectedOption: String? = nil
-    var textAnswer = ""
-    /// The typed field's cursor / selection, so an accent key inserts where the
-    /// learner is typing rather than at the end (UX-21).
-    var textSelection: TextSelection? = nil
+    private(set) var textAnswer = ""
+    private(set) var hasMarkedAnswerText = false
+    @ObservationIgnored weak var answerTextField: UITextField?
+    private var reviewedCheck: Task<Void, Never>?
+    private(set) var reviewedAnswerUnavailable = false
+    @ObservationIgnored private var answerRevision = UUID()
     private(set) var arranged: [String] = []
     /// The match round's right column, shuffled ONCE when the round loads (C4).
     private(set) var matchRights: [GapItem] = []
@@ -75,6 +77,9 @@ final class LessonViewModel {
     @ObservationIgnored private var masteryTask: Task<Void, Never>? = nil
     @ObservationIgnored private var popTask: Task<Void, Never>? = nil
     @ObservationIgnored private var timer = LessonTimer()
+    @ObservationIgnored private var placementAttempt: (questionId: UUID, attempt: ContinuousPlacementAttempt, assisted: Bool)?
+    @ObservationIgnored private var presentedGapIds: Set<String> = []
+    @ObservationIgnored private var taughtConceptIds: Set<String> = []
     /// Whether today already counted toward the streak when practice started, so
     /// the completion screen celebrates only the lesson that added today (UX-05).
     @ObservationIgnored private var practisedBeforeLesson = false
@@ -118,10 +123,11 @@ final class LessonViewModel {
     var canReveal: Bool { session.canReveal && !revealed }
 
     var canSubmit: Bool {
-        guard let q = current, !revealed, !session.isOver else { return false }
+        guard let q = current, !revealed, !session.isOver, reviewedCheck == nil else { return false }
         switch q.kind {
         case .multipleChoice, .trueFalse: return selectedOption != nil
-        case .fillBlank, .translation: return !textAnswer.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        case .fillBlank, .translation:
+            return !hasMarkedAnswerText && !textAnswer.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
         case .arrange: return arranged.count == q.correctOrder.count
         case .match: return false
         }
@@ -133,6 +139,7 @@ final class LessonViewModel {
         if revealed {
             return session.isLast || session.isOver ? "Finish" : "Continue"
         }
+        if reviewedCheck != nil { return "Checking…" }
         return q.kind == .match ? "Match all to continue" : "Check"
     }
 
@@ -153,9 +160,16 @@ final class LessonViewModel {
     /// which would leave an empty carousel between the intro and the questions.
     func begin(store: AppStore) {
         guard !gaps.isEmpty else { return }
+        // The intro preview prints meanings for teachable items in its first five rows.
+        presentedGapIds.formUnion(gaps.filter { !$0.isProbe }.prefix(5).filter(session.mayTeach).map(\.id))
         if isCapstone || (conceptBlocks.isEmpty && teachingGaps.isEmpty) {
             startPractice(store: store)
         } else {
+            // Cards are available before practice. Treat their words, worked examples
+            // and concepts as exposed even when the learner skips ahead in the carousel.
+            presentedGapIds.formUnion(teachingGaps.map(\.id))
+            presentedGapIds.formUnion(conceptBlocks.compactMap { $0.example?.id })
+            taughtConceptIds.formUnion(conceptBlocks.map(\.id))
             withAnimation(motion(.spring(response: 0.4, dampingFraction: 0.85))) { stage = .teaching }
             startPrefetch(store: store)
         }
@@ -219,13 +233,17 @@ final class LessonViewModel {
         practisedBeforeLesson = store.practisedOn(now)
         timer.start(at: now)
         loadQuestion()
+        beginPlacementAttempt(store: store, now: now)
         withAnimation(motion(.spring(response: 0.4, dampingFraction: 0.85))) { stage = .practice }
     }
 
     private func loadQuestion() {
+        placementAttempt = nil
+        cancelReviewedCheck()
         selectedOption = nil
         textAnswer = ""
-        textSelection = nil
+        hasMarkedAnswerText = false
+        answerTextField = nil
         arranged = []
         matchSelectedLeft = nil
         matchWrongRight = nil
@@ -241,6 +259,46 @@ final class LessonViewModel {
         }
     }
 
+    /// Capture exposure at the transition that presents a question, before any answer
+    /// or mastery write can change the eligibility of that encounter.
+    private func beginPlacementAttempt(store: AppStore, now: Date = Date()) {
+        guard let question = current else { return }
+        if question.isInterstitial {
+            presentedGapIds.formUnion(question.matchGaps.map(\.id))
+            return
+        }
+        let previouslyPresented = !presentedGapIds.insert(question.gap.id).inserted
+        guard question.source == .local, !question.isRemedial else { return }
+        let previouslyExposed = previouslyPresented || !question.gap.isNew ||
+            question.conceptId.map(taughtConceptIds.contains) == true
+        guard let attempt = store.beginContinuousLessonAttempt(question, previouslyExposed: previouslyExposed, now: now) else { return }
+        placementAttempt = (question.id, attempt, showsPlacementAssistance(for: question))
+    }
+
+    /// Match the pre-answer UI: option rows can mark the answer, typed and
+    /// arrange bodies print their hint, and the card may display a concept rule.
+    private func showsPlacementAssistance(for question: LessonQuestion) -> Bool {
+        switch question.kind {
+        case .multipleChoice, .trueFalse:
+            if question.showsAnswer { return true }
+        case .fillBlank, .translation, .arrange:
+            if let hint = question.hint, !hint.isEmpty { return true }
+        case .match: return false
+        }
+        return LessonCopy.cardFooter(for: question, revealed: false,
+                                     blocks: conceptBlocks, explanations: conceptExplanations) != nil
+    }
+
+    private func recordPlacementOutcome(for question: LessonQuestion, outcome: LessonAnswerOutcome,
+                                        revealed: Bool, store: AppStore) {
+        guard let captured = placementAttempt, captured.questionId == question.id else { return }
+        placementAttempt = nil
+        // A teaching explanation can arrive after the question opens. Recheck what
+        // was available before submission and retain assistance shown at presentation.
+        let assisted = revealed || captured.assisted || !outcome.firstTry || showsPlacementAssistance(for: question)
+        store.recordContinuousLessonOutcome(captured.attempt, correct: outcome.correct, assisted: assisted)
+    }
+
     // MARK: Answer intents
 
     func select(_ option: String) {
@@ -249,16 +307,25 @@ final class LessonViewModel {
         selectedOption = option
     }
 
-    /// An accent key (UX-21): type the letter at the cursor, over any selected
-    /// text, and leave the cursor just after it.
-    func insertAccent(_ key: String) {
-        guard !revealed, let q = current, q.kind.isTyped else { return }
-        var range: Range<String.Index>? = nil
-        if let selection = textSelection, case .selection(let r) = selection.indices { range = r }
-        let result = FrenchAccentKeys.insert(key, into: textAnswer, replacing: range)
-        textAnswer = result.text
-        let offset = min(result.cursorOffset, textAnswer.count)
-        textSelection = TextSelection(insertionPoint: textAnswer.index(textAnswer.startIndex, offsetBy: offset))
+    func readAnswerField(_ field: UITextField, for questionID: UUID) {
+        guard !revealed, answerTextField === field, current?.id == questionID else { return }
+        let marked = field.markedTextRange != nil
+        let committed = marked ? textAnswer : (field.text ?? "")
+        if marked != hasMarkedAnswerText || !committed.utf8.elementsEqual(textAnswer.utf8) {
+            cancelReviewedCheck()
+        }
+        hasMarkedAnswerText = marked
+        textAnswer = committed
+    }
+
+    /// Both letter keys and authored tiles insert at the native cursor. A tap
+    /// during IME composition leaves the candidate and its selection alone.
+    func insertAnswerText(_ text: String, for questionID: UUID) {
+        guard !revealed, current?.id == questionID, let field = answerTextField,
+              field.markedTextRange == nil else { return }
+        field.becomeFirstResponder()
+        field.insertText(text)
+        readAnswerField(field, for: questionID)
         Haptics.tap()
     }
 
@@ -283,21 +350,76 @@ final class LessonViewModel {
     }
 
     func check(store: AppStore) {
-        guard let q = current, canSubmit else { return }
+        guard let q = current else { return }
+        if q.kind.isTyped {
+            guard let field = answerTextField else { return }
+            readAnswerField(field, for: q.id)
+            guard canSubmit else { return }
+            if q.requiresReviewedSource {
+                checkReviewedAnswer(q, field: field, store: store)
+                return
+            }
+            guard let outcome = session.submitTyped(textAnswer, hasMarkedText: field.markedTextRange != nil,
+                                                    target: store.currentTargetLanguage) else { return }
+            recordPlacementOutcome(for: q, outcome: outcome, revealed: false, store: store)
+            apply(outcome, store: store)
+            return
+        }
+        guard canSubmit else { return }
         let answer: LessonAnswer
         switch q.kind {
         case .multipleChoice, .trueFalse: answer = .option(selectedOption ?? "")
-        case .fillBlank, .translation: answer = .typed(textAnswer)
         case .arrange: answer = .arranged(arranged)
-        case .match: return
+        case .match, .fillBlank, .translation: return
         }
         guard let outcome = session.submit(answer) else { return }
+        recordPlacementOutcome(for: q, outcome: outcome, revealed: false, store: store)
         apply(outcome, store: store)
+    }
+
+    private func checkReviewedAnswer(_ question: LessonQuestion, field: UITextField, store: AppStore) {
+        guard let source = question.reviewedSource else {
+            reviewedAnswerUnavailable = true
+            return
+        }
+        reviewedAnswerUnavailable = false
+        let commit = ReviewedAnswerCommit(revision: answerRevision, text: textAnswer)
+        let account = store.lastSignedInUserId
+        let target = store.currentTargetLanguage
+        reviewedCheck = Task { [weak self, weak field] in
+            let fresh = await ReviewedSourceAnalysis.load(source.reference)
+            guard let self, self.answerRevision == commit.revision else { return }
+            self.reviewedCheck = nil
+            guard !Task.isCancelled, let field, self.answerTextField === field,
+                  self.current?.id == question.id, store.lastSignedInUserId == account,
+                  store.currentTargetLanguage == target,
+                  commit.matches(revision: self.answerRevision, text: field.text ?? "",
+                                 hasMarkedText: field.markedTextRange != nil) else { return }
+            guard let fresh, let outcome = self.session.submitTyped(commit.text, hasMarkedText: false, target: target,
+                                                                    reviewedAnalysis: fresh) else {
+                self.reviewedAnswerUnavailable = true
+                return
+            }
+            self.recordPlacementOutcome(for: question, outcome: outcome, revealed: false, store: store)
+            self.apply(outcome, store: store)
+        }
+    }
+
+    private func cancelReviewedCheck() {
+        reviewedAnswerUnavailable = false
+        answerRevision = UUID()
+        reviewedCheck?.cancel()
+        reviewedCheck = nil
     }
 
     /// "Show me" (C12): the answer is shown and a miss is recorded — never an error-log entry.
     func reveal(store: AppStore) {
-        guard let outcome = session.reveal() else { return }
+        if let q = current, q.kind.isTyped {
+            guard answerTextField?.markedTextRange == nil,
+                  GraderLanguageRules.targetCode(forGap: q.gap) == store.currentTargetLanguage.code else { return }
+        }
+        guard let q = current, let outcome = session.reveal() else { return }
+        recordPlacementOutcome(for: q, outcome: outcome, revealed: true, store: store)
         apply(outcome, store: store)
     }
 
@@ -349,6 +471,7 @@ final class LessonViewModel {
         guard revealed else { return }
         if session.advance() {
             withAnimation(motion(.spring(response: 0.4, dampingFraction: 0.85))) { loadQuestion() }
+            beginPlacementAttempt(store: store)
         } else {
             finish(store: store)
         }
@@ -485,6 +608,8 @@ final class LessonViewModel {
 
     /// Drop every in-flight task (the cover is going away or the lesson is over).
     func cancelPending() {
+        placementAttempt = nil
+        cancelReviewedCheck()
         generation?.cancel()
         generation = nil
         explaining?.cancel()

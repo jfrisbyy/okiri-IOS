@@ -346,7 +346,7 @@ struct NotificationPlannerTests {
         let c = calendar()
         let scratch = ScratchDefaults()
         scratch.defaults.set(try JSONEncoder().encode(LearnerLanguages(active: language.code)), forKey: AppStore.learnerLanguagesKey)
-        let store = AppStore(persistence: scratch.defaults, languageRegistry: TargetLanguageConfig.testRuns)
+        let store = AppStore(persistence: scratch.defaults, languageRegistry: TargetLanguageConfig.testRuns, allowsSyntheticLanguages: true)
         store.calendar = c
         let now = at(c, 2026, 12, 10, 12)
         store.masteryDays = [DayKey.key(for: at(c, 2026, 12, 9, 12), calendar: c), DayKey.key(for: at(c, 2026, 12, 8, 12), calendar: c)]

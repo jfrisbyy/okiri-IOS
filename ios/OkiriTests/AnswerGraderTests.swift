@@ -9,6 +9,10 @@
 
 import Foundation
 import Testing
+#if canImport(UIKit)
+import SwiftUI
+import UIKit
+#endif
 @testable import Okiri
 
 @MainActor
@@ -34,6 +38,383 @@ struct AnswerGraderTests {
         let kind: QuestionKind
         let verdict: AnswerVerdict
         let note: String
+    }
+
+    // MARK: Synthetic script input
+
+    @Test func translationPromptsNameTheActiveTarget() {
+        let card = gap("한글")
+        let question = LessonQuestion(gap: card, kind: .translation, prompt: LessonQuestion.translationPrompt,
+                                      correctAnswer: "한글")
+        let ko = TargetLanguageConfig.synthetic("ko")
+        #expect(question.prompt(for: .french) == "Translate to French:")
+        #expect(question.prompt(for: ko) == "Translate to \(ko.displayName):")
+        var custom = question
+        custom.prompt = "Name the writing system."
+        #expect(custom.prompt(for: ko) == custom.prompt)
+    }
+
+    private func typedSession(_ question: LessonQuestion, followedBy next: LessonQuestion? = nil) -> LessonSession {
+        let questions = [question] + (next.map { [$0] } ?? [])
+        let selection = SelectionOutput(request: SelectionRequest(mode: .smart, now: EngineFixtures.now),
+                                        targetConceptId: nil, items: [], headline: "test",
+                                        rankedConcepts: [], learnerLevel: .A1)
+        let lesson = AssembledLesson(selection: selection, targetConcept: nil, gaps: questions.map(\.gap),
+                                     reasons: [:], headline: "test", probeGapId: nil)
+        var session = LessonSession(lesson: lesson, isCapstone: false)
+        session.start(with: questions)
+        return session
+    }
+
+    #if canImport(UIKit)
+    @Test func lessonStageChecksUIKitMarkedTextBeforeRecordingAReview() async throws {
+        let ko = TargetLanguageConfig.synthetic("ko", capabilities: Set(LanguageReadiness.feedReadyRequirements))
+        let scratch = ScratchDefaults()
+        let store = AppStore(persistence: scratch.defaults, languageRegistry: [.french, ko],
+                             allowsSyntheticLanguages: true)
+        #expect(store.switchTargetLanguage(to: ko.code, now: EngineFixtures.now))
+        var card = gap("한글", en: "Korean writing", ex: "한글 책.", blank: "한글")
+        card.language = ko.code
+        card.exampleTranslation = "A book in the Korean writing system."
+        var nextCard = gap("간", en: "Liver", ex: "간 요리.", blank: "간")
+        nextCard.language = ko.code
+        nextCard.exampleTranslation = "A liver dish."
+        store.gaps = [card, nextCard]
+
+        let model = LessonViewModel(gaps: [card, nextCard], assembled: nil, isCapstone: true)
+        model.begin(store: store)
+        #expect(model.stage == .practice)
+        let first = try #require(model.current)
+        #expect(first.kind == .fillBlank)
+        let host = UIHostingController(rootView: LessonPracticeStage(model: model, onClose: {})
+            .environment(store))
+        let scene = try #require(UIApplication.shared.connectedScenes
+            .compactMap { $0 as? UIWindowScene }
+            .first { $0.activationState == .foregroundActive })
+        let previous = scene.windows.first(where: \.isKeyWindow)
+        let window = UIWindow(windowScene: scene)
+        window.rootViewController = host
+        window.makeKeyAndVisible()
+        defer {
+            window.isHidden = true
+            previous?.makeKey()
+        }
+        window.layoutIfNeeded()
+        for _ in 0..<40 where model.answerTextField?.isFirstResponder != true {
+            try await Task.sleep(for: .milliseconds(50))
+        }
+        let field = try #require(model.answerTextField)
+        #expect(field.isFirstResponder)
+
+        let wrongVowel = first.correctAnswer == "한글" ? "헌글" : "건"
+        field.setMarkedText(wrongVowel, selectedRange: NSRange(location: wrongVowel.utf16.count, length: 0))
+        let markedRange = try #require(field.markedTextRange)
+        model.check(store: store)
+        _ = field.delegate?.textFieldShouldReturn?(field)
+        #expect(model.answeredCount == 0)
+        #expect(store.gaps.allSatisfy { $0.reviewCount == 0 })
+
+        // Model IME cancellation by discarding the marked range.
+        field.replace(markedRange, withText: "")
+        field.unmarkText()
+        #expect(field.markedTextRange == nil)
+        model.check(store: store)
+        _ = field.delegate?.textFieldShouldReturn?(field)
+        #expect(model.textAnswer.isEmpty && !model.canSubmit)
+        #expect(model.answeredCount == 0)
+        #expect(store.gaps.allSatisfy { $0.reviewCount == 0 })
+        #expect(store.errors.isEmpty)
+
+        field.insertText(wrongVowel)
+        model.check(store: store)
+        #expect(model.answeredCount == 1)
+        #expect(model.feedback?.isCorrect == false)
+        #expect(store.gaps.first { $0.id == first.gap.id }?.reviewCount == 1)
+        #expect(store.errors.first?.userAnswer == wrongVowel)
+        #expect(store.errors.first?.correctAnswer == first.correctAnswer)
+        model.check(store: store)
+        _ = field.delegate?.textFieldShouldReturn?(field)
+        #expect(model.answeredCount == 1)
+        #expect(store.gaps.first { $0.id == first.gap.id }?.reviewCount == 1)
+
+        model.advance(store: store)
+        let next = try #require(model.current)
+        #expect(next.id != first.id)
+        #expect(next.kind == .fillBlank)
+        for _ in 0..<40 where model.answerTextField?.isFirstResponder != true {
+            try await Task.sleep(for: .milliseconds(50))
+        }
+        let nextField = try #require(model.answerTextField)
+        #expect(nextField !== field)
+        #expect(nextField.isFirstResponder)
+        #expect(model.textAnswer.isEmpty)
+
+        let decomposed = next.correctAnswer.decomposedStringWithCanonicalMapping
+        nextField.setMarkedText(decomposed, selectedRange: NSRange(location: decomposed.utf16.count, length: 0))
+        _ = try #require(nextField.markedTextRange)
+        model.check(store: store)
+        _ = nextField.delegate?.textFieldShouldReturn?(nextField)
+        #expect(model.answeredCount == 1)
+        #expect(store.gaps.first { $0.id == next.gap.id }?.reviewCount == 0)
+        nextField.unmarkText()
+        #expect(nextField.markedTextRange == nil)
+        _ = nextField.delegate?.textFieldShouldReturn?(field)
+        #expect(model.answeredCount == 1)
+        _ = nextField.delegate?.textFieldShouldReturn?(nextField)
+        #expect(model.answeredCount == 2)
+        #expect(model.feedback?.isCorrect == true)
+        #expect(store.gaps.allSatisfy { $0.reviewCount == 1 })
+        #expect(store.errors.count == 1)
+    }
+    #endif
+
+    @Test func koreanIMEReplayGradesOnlyCommittedText() throws {
+        let ko = TargetLanguageConfig.synthetic("ko")
+        var card = gap("간")
+        card.language = ko.code
+        let question = LessonQuestion(gap: card, kind: .translation, prompt: "Type the word", correctAnswer: "간")
+        var session = typedSession(question)
+        let conjoiningJamo = "\u{1100}\u{1161}\u{11AB}"
+
+        #expect(session.submitTyped(conjoiningJamo, hasMarkedText: true, target: ko) == nil)
+        #expect(session.summary.answered == 0)
+        let submission = session.submitTyped(conjoiningJamo, hasMarkedText: false, target: ko)
+        let committed = try #require(submission)
+        #expect(committed.correct && committed.evidence.count == 1)
+        #expect(session.submitTyped("간", hasMarkedText: false, target: ko) == nil)
+        for wrong in ["건", "갈"] {
+            var retry = typedSession(question)
+            let submission = retry.submitTyped(wrong, hasMarkedText: false, target: ko)
+            let outcome = try #require(submission)
+            #expect(!outcome.correct)
+            #expect(outcome.evidence.first?.loggedAnswer == wrong)
+        }
+    }
+
+    @Test func koreanCancellationAndWrongVowelRecoverOnTheNextAnswer() throws {
+        let ko = TargetLanguageConfig.synthetic("ko")
+        var firstCard = gap("한글")
+        firstCard.language = ko.code
+        let first = LessonQuestion(gap: firstCard, kind: .translation, prompt: "Type the word", correctAnswer: "한글")
+        var nextCard = gap("고양이", alts: ["냥이"])
+        nextCard.language = ko.code
+        let next = LessonQuestion(gap: nextCard, kind: .translation, prompt: "Type the word", correctAnswer: "고양이")
+        var session = typedSession(first, followedBy: next)
+
+        #expect(session.submitTyped("헌글", hasMarkedText: true, target: ko) == nil)
+        #expect(session.submitTyped("", hasMarkedText: false, target: ko) == nil)
+        #expect(session.summary.answered == 0)
+        #expect(session.current?.id == first.id)
+
+        let submitted = session.submitTyped("헌글", hasMarkedText: false, target: ko)
+        let miss = try #require(submitted)
+        let missEvidence = try #require(miss.evidence.first)
+        #expect(!miss.correct && missEvidence.loggedAnswer == "헌글")
+        #expect(missEvidence.correctAnswer == first.correctAnswer)
+        #expect(session.submitTyped("한글", hasMarkedText: false, target: ko) == nil)
+        #expect(session.summary.answered == 1)
+
+        let advanced = session.advance()
+        #expect(advanced)
+        #expect(session.current?.id == next.id)
+        let alternate = "냥이".decomposedStringWithCanonicalMapping
+        #expect(session.submitTyped(alternate, hasMarkedText: true, target: ko) == nil)
+        let resubmitted = session.submitTyped(alternate, hasMarkedText: false, target: ko)
+        let correct = try #require(resubmitted)
+        #expect(correct.correct)
+        #expect(correct.evidence.first?.gapId == nextCard.id)
+        #expect(session.current?.correctAnswer == "고양이")
+        #expect(session.summary.answered == 2)
+    }
+
+    @Test func reviewedCommitRejectsMarkedCancelledAndStaleCallbacks() {
+        let revision = UUID()
+        let pending = ReviewedAnswerCommit(revision: revision, text: "고양이")
+        #expect(!pending.matches(revision: revision, text: "고양이", hasMarkedText: true))
+        #expect(!pending.matches(revision: UUID(), text: "", hasMarkedText: false))
+        #expect(!pending.matches(revision: UUID(), text: "고양이", hasMarkedText: false))
+        #expect(!pending.matches(revision: revision, text: "고양이".decomposedStringWithCanonicalMapping,
+                                 hasMarkedText: false))
+        #expect(pending.matches(revision: revision, text: "고양이", hasMarkedText: false))
+    }
+
+    @Test func reviewedGradingRequiresExactActiveCueAtCommittedInput() throws {
+        let ko = TargetLanguageConfig.synthetic("ko")
+        let reference = ReviewedSourceAnalysis.Reference(
+            targetLanguage: "ko", sourceLanguage: "ko", itemId: "synthetic-item",
+            cueId: "cue-ko", textRevision: "cue-v1", variety: "synthetic-ko",
+            packVersion: "fixture-pack-v1", sourceEdition: "edition-v1"
+        )
+        let original = "고양이".decomposedStringWithCanonicalMapping
+        let analysis = ReviewedSourceAnalysis(
+            reference: reference, analyzerId: "fixture-reviewed-v1", offsetUnit: "utf16",
+            sourceText: original, words: [.init(start: 0, end: original.utf16.count, surface: original)],
+            reading: "goyangi", answers: .init(canonical: "고양이", accepted: ["냥이"])
+        )
+        let cue = SourceTextCue(reference: reference.cueReference, text: original)
+        #expect(analysis.word(atUTF16: 0, in: cue, active: analysis.authority)?.surface.utf8.elementsEqual(original.utf8) == true)
+        #expect(analysis.currentReading(in: cue, active: analysis.authority) == "goyangi")
+        let normalized = SourceTextCue(reference: reference.cueReference, text: "고양이")
+        #expect(analysis.currentReading(in: normalized, active: analysis.authority) == nil)
+
+        var card = gap(original, en: "cat", alts: ["거양이"])
+        card.language = ko.code
+        card.contextualSelection = .init(
+            scope: .personal, targetLanguageCode: "ko", itemID: reference.itemId, attributionID: nil,
+            spans: [.init(cueID: reference.cueId, revision: reference.textRevision, sourceText: original,
+                          range: 0..<original.count, timestamp: nil, reviewedReference: reference)]
+        )
+        var random = LessonRandom(seed: 1)
+        let question = try #require(LessonScheduler().question(for: card, kind: .translation,
+                                                               pool: [card], optionCount: 4, rng: &random))
+        #expect(question.kind == .translation)
+        #expect(question.correctAnswer.utf8.elementsEqual(original.utf8))
+        var session = typedSession(question)
+        #expect(session.submitTyped("냥이", hasMarkedText: true, target: ko, reviewedAnalysis: analysis) == nil)
+        #expect(session.submitTyped("", hasMarkedText: false, target: ko, reviewedAnalysis: analysis) == nil)
+        #expect(session.submitTyped("냥이", hasMarkedText: false, target: ko) == nil)
+
+        for identity in [
+            ReviewedSourceAnalysis.Reference(targetLanguage: "ko", sourceLanguage: "ko", itemId: "synthetic-item",
+                cueId: "cue-ko", textRevision: "cue-v1", variety: "other", packVersion: "fixture-pack-v1", sourceEdition: "edition-v1"),
+            .init(targetLanguage: "ko", sourceLanguage: "ko", itemId: "synthetic-item", cueId: "cue-ko",
+                textRevision: "cue-v2", variety: "synthetic-ko", packVersion: "fixture-pack-v1", sourceEdition: "edition-v1"),
+            .init(targetLanguage: "ko", sourceLanguage: "ko", itemId: "synthetic-item", cueId: "cue-ko",
+                textRevision: "cue-v1", variety: "synthetic-ko", packVersion: "new-pack", sourceEdition: "edition-v1"),
+            .init(targetLanguage: "ko", sourceLanguage: "ko", itemId: "synthetic-item", cueId: "cue-ko",
+                textRevision: "cue-v1", variety: "synthetic-ko", packVersion: "fixture-pack-v1", sourceEdition: "edition-v2"),
+        ] {
+            let changed = ReviewedSourceAnalysis(reference: identity, analyzerId: analysis.analyzerId, offsetUnit: "utf16",
+                                                 sourceText: original, words: analysis.words, answers: analysis.answers)
+            #expect(session.submitTyped("냥이", hasMarkedText: false, target: ko, reviewedAnalysis: changed) == nil)
+        }
+        #expect(session.summary.answered == 0)
+        #expect(session.submitTyped("냥이", hasMarkedText: false, target: ko, reviewedAnalysis: analysis)?.correct == true)
+        #expect(session.submitTyped("냥이", hasMarkedText: false, target: ko, reviewedAnalysis: analysis) == nil)
+
+        var wrong = typedSession(question)
+        #expect(wrong.submitTyped("거양이", hasMarkedText: false, target: ko, reviewedAnalysis: analysis)?.correct == false)
+    }
+
+    @Test func reviewedRussianKeepsHardAndSoftSignsDistinct() {
+        let reference = ReviewedSourceAnalysis.Reference(
+            targetLanguage: "ru", sourceLanguage: "ru", itemId: "synthetic-item",
+            cueId: "cue-ru", textRevision: "cue-v1", variety: "synthetic-ru",
+            packVersion: "fixture-pack-v1", sourceEdition: "edition-v1"
+        )
+        let expected = "подъезд"
+        let source = SourceTextCue(reference: reference.cueReference, text: expected)
+        let analysis = ReviewedSourceAnalysis(
+            reference: reference, analyzerId: "fixture-reviewed-v1", offsetUnit: "utf16",
+            sourceText: expected, words: [.init(start: 0, end: expected.utf16.count, surface: expected, lemma: expected)],
+            answers: .init(canonical: expected, accepted: ["подъе\u{0301}зд"])
+        )
+        #expect(analysis.grade("подъе\u{0301}зд", expected: expected, target: .synthetic("ru"),
+                               cue: source, active: analysis.authority) == .correct)
+        #expect(analysis.grade("подьезд", expected: expected, target: .synthetic("ru"),
+                               cue: source, active: analysis.authority) == .incorrect)
+        #expect(analysis.grade(expected, expected: expected, target: .synthetic("xx"),
+                               cue: source, active: analysis.authority) == nil)
+    }
+
+    @Test func russianStressAndYoFoldWithoutFoldingDistinctLetters() {
+        var card = gap("ёлка")
+        card.language = "ru"
+        let examples = [
+            ("ёлка", "е\u{0301}лка", AnswerVerdict.correct),
+            ("ё\u{0301}лка", "е\u{0300}лка", .correct),
+            ("подъезд", "подьезд", .incorrect),
+            ("край", "краи", .incorrect),
+            ("этот", "етот", .incorrect),
+            ("щи", "ши", .incorrect),
+        ]
+        for (expected, typed, verdict) in examples {
+            #expect(AnswerGrader.grade(typed: typed, against: card, expected: expected, kind: .translation) == verdict)
+        }
+    }
+
+    @Test func scriptTilesAndAliasesStayOnTheirOwnQuestionAndTarget() throws {
+        let ko = TargetLanguageConfig.synthetic("ko")
+        var card = gap("간", alts: ["gan"])
+        card.language = ko.code
+        let raw = "gan"
+        var question = LessonQuestion(gap: card, kind: .translation, prompt: "Type the word", correctAnswer: "간")
+        var ordinaryLesson = typedSession(question)
+        #expect(ordinaryLesson.submitTyped(raw, hasMarkedText: false, target: ko)?.correct == false)
+
+        question.scriptExercise = LessonScriptExercise(targetCode: ko.code,
+                                                       tiles: .letters(["ᄀ", "ᅡ", "ᆫ"]),
+                                                       transliterations: [raw])
+        #expect(GraderLanguageRules.scriptExercise(for: question, target: .french) == nil)
+        #expect(GraderLanguageRules.rules(for: .french).supplementalKeys == FrenchAccentKeys.characters)
+        #expect(GraderLanguageRules.rules(for: ko).supplementalKeys.contains("ㄱ"))
+        let exercise = try #require(GraderLanguageRules.scriptExercise(for: question, target: ko))
+        guard case .some(.letters(let keys)) = exercise.tiles else {
+            Issue.record("Korean lesson fixture lost its letter tiles")
+            return
+        }
+        var letterLesson = typedSession(question)
+        #expect(letterLesson.submitTyped(keys.joined(), hasMarkedText: false, target: ko)?.correct == true)
+
+        var transliterationLesson = typedSession(question)
+        #expect(transliterationLesson.submitTyped(raw, hasMarkedText: false, target: .french) == nil)
+        #expect(transliterationLesson.summary.answered == 0)
+        #expect(transliterationLesson.submitTyped(raw, hasMarkedText: false, target: ko)?.evidence.first?.grade == .hard)
+
+        card.conceptId = "script-reading-fluency"
+        var spelling = LessonQuestion(gap: card, kind: .translation, prompt: "Type the word", correctAnswer: "간")
+        spelling.scriptExercise = exercise
+        var spellingLesson = typedSession(spelling)
+        #expect(spellingLesson.submitTyped(raw, hasMarkedText: false, target: ko) == nil)
+        #expect(spellingLesson.summary.answered == 0)
+        #expect(spellingLesson.submitTyped("간", hasMarkedText: false, target: ko)?.correct == true)
+
+        var morphemes = LessonQuestion(gap: card, kind: .translation, prompt: "Type the word", correctAnswer: "학교에")
+        morphemes.scriptExercise = LessonScriptExercise(targetCode: ko.code, tiles: .morphemes(["학교", "에"]))
+        let morphemeExercise = try #require(GraderLanguageRules.scriptExercise(for: morphemes, target: ko))
+        guard case .some(.morphemes(let chunks)) = morphemeExercise.tiles else {
+            Issue.record("Korean lesson fixture lost its morpheme tiles")
+            return
+        }
+        var morphemeLesson = typedSession(morphemes)
+        #expect(morphemeLesson.submitTyped(chunks.joined(), hasMarkedText: false, target: ko)?.correct == true)
+    }
+
+    @Test func typedReplayCreditsOnlyTheActiveTargetsReview() throws {
+        let ko = TargetLanguageConfig.synthetic("ko", capabilities: Set(LanguageReadiness.feedReadyRequirements))
+        let scratch = ScratchDefaults()
+        let store = AppStore(persistence: scratch.defaults, languageRegistry: [.french, ko], allowsSyntheticLanguages: true)
+        var frenchCard = gap("gant")
+        frenchCard.id = "shared-card-id"
+        store.gaps = [frenchCard]
+        store.save(pushToCloud: false)
+        #expect(store.switchTargetLanguage(to: ko.code, now: EngineFixtures.now))
+
+        var koreanCard = gap("간")
+        koreanCard.id = frenchCard.id
+        koreanCard.language = ko.code
+        store.gaps = [koreanCard]
+        let raw = "gan"
+        var question = LessonQuestion(gap: koreanCard, kind: .translation, prompt: "Type it", correctAnswer: "간")
+        question.scriptExercise = LessonScriptExercise(targetCode: ko.code, transliterations: [raw])
+        var koreanLesson = typedSession(question)
+        let submission = koreanLesson.submitTyped(raw, hasMarkedText: false, target: store.currentTargetLanguage)
+        let outcome = try #require(submission)
+        let review = try #require(outcome.evidence.first)
+        let grade = try #require(review.grade)
+        store.recordGradedAnswer(gapId: review.gapId, grade: grade, format: review.format, now: EngineFixtures.now)
+        #expect(store.gaps.first?.reviewCount == 1)
+
+        #expect(store.switchTargetLanguage(to: "fr", now: EngineFixtures.now))
+        let restoredFrench = try #require(store.gaps.first)
+        #expect(restoredFrench.id == koreanCard.id && restoredFrench.reviewCount == 0)
+        var staleKoreanLesson = typedSession(question)
+        #expect(staleKoreanLesson.submitTyped(raw, hasMarkedText: false, target: store.currentTargetLanguage) == nil)
+        var frenchLesson = typedSession(LessonQuestion(gap: restoredFrench, kind: .translation,
+                                                      prompt: "Type it", correctAnswer: "gant"))
+        #expect(frenchLesson.submitTyped(raw, hasMarkedText: false, target: store.currentTargetLanguage)?.correct == false)
+        #expect(store.switchTargetLanguage(to: ko.code, now: EngineFixtures.now))
+        #expect(store.gaps.first?.reviewCount == 1)
     }
 
     // MARK: C3 — grading table

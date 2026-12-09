@@ -21,7 +21,7 @@ struct SpeakEvidenceTests {
     private let day: TimeInterval = 86_400
 
     private func store(_ config: TargetLanguageConfig = .default) -> AppStore {
-        let store = AppStore(persistence: nil, languageRegistry: TargetLanguageConfig.testRuns)
+        let store = AppStore(persistence: nil, languageRegistry: TargetLanguageConfig.testRuns, allowsSyntheticLanguages: true)
         store.learnerLanguages = LearnerLanguages(active: config.code)
         store.probeContent = EngineFixtures.syntheticProbes
         store.concepts = [EngineFixtures.concept("c-a"), EngineFixtures.concept("c-b")]

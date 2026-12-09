@@ -1,0 +1,531 @@
+diff --git a/ios/Okiri/Models/LessonQuestion.swift b/ios/Okiri/Models/LessonQuestion.swift
+index 5c744e5890d1c4261757ebe049a8f0e4e065a2d6..f616054b7c6fe209a2f3f300623985247595265c 100644
+--- a/ios/Okiri/Models/LessonQuestion.swift
++++ b/ios/Okiri/Models/LessonQuestion.swift
+@@ -79,10 +79,25 @@ nonisolated enum FrenchAccentKeys {
+
+ // MARK: - Question
+
++/// Approved per-item data supplied by the script exercise. Aliases belong only
++/// to this item and are used only when its target is active.
++nonisolated struct LessonScriptExercise: Sendable {
++    enum Tiles: Sendable {
++        case letters([String])
++        case morphemes([String])
++    }
++
++    let targetCode: String
++    var tiles: Tiles?
++    var transliterations: [String] = []
++}
++
+ nonisolated struct LessonQuestion: Identifiable {
+     /// Kept for source compatibility with the existing view (`LessonQuestion.Kind`).
+     typealias Kind = QuestionKind
+
++    static let translationPrompt = "Translate to French:"
++
+     let id = UUID()
+     let gap: GapItem
+     let kind: QuestionKind
+@@ -118,8 +133,15 @@ nonisolated struct LessonQuestion: Identifiable {
+     /// fill-blank, the content note otherwise.
+     var explanation: String? = nil
+     var source: QuestionSource = .local
++    var scriptExercise: LessonScriptExercise? = nil
+
+     var conceptId: String? { gap.conceptId }
++
++    func prompt(for target: TargetLanguageConfig) -> String {
++        guard kind == .translation, prompt == Self.translationPrompt else { return prompt }
++        return "Translate to \(target.displayName):"
++    }
++
+     var level: QuestionLevel { kind.level }
+     /// The evidence format to record: a probe records as `.probe` whatever it looks like.
+     var answerFormat: AnswerFormat { isProbe ? .probe : kind.answerFormat }
+diff --git a/ios/Okiri/Services/AnswerGrader.swift b/ios/Okiri/Services/AnswerGrader.swift
+index d9deb52e71c955ab1eb2954677151bc7c9af9e31..4751ef2a0d0ad4b98d8087ca572dd38fe1a89acd 100644
+--- a/ios/Okiri/Services/AnswerGrader.swift
++++ b/ios/Okiri/Services/AnswerGrader.swift
+@@ -46,6 +46,12 @@ nonisolated enum AnswerGrader {
+         // Task #36: the card's own language's rules (the active language's, for every card
+         // on the active record), unless a caller names the rules.
+         let rules = explicitRules ?? GraderLanguageRules.rules(forGap: gap)
++        if rules.scriptComparison != .legacy {
++            let comparison = rules.scriptKey(typed)
++            guard !comparison.isEmpty else { return .incorrect }
++            return acceptedForms(for: gap, expected: expected, kind: kind, rules: rules)
++                .contains { commaless($0.normalized) == commaless(comparison) } ? .correct : .incorrect
++        }
+         let typedNorm = normalize(typed)
+         guard !typedNorm.isEmpty else { return .incorrect }
+
+@@ -130,6 +136,19 @@ nonisolated enum AnswerGrader {
+     static func acceptedForms(for gap: GapItem, expected: String, kind: QuestionKind,
+                               rules explicitRules: GraderLanguageRules? = nil) -> [(display: String, normalized: String)] {
+         let rules = explicitRules ?? GraderLanguageRules.rules(forGap: gap)   // task #36: the card's language
++        if rules.scriptComparison != .legacy {
++            // Use explicit item alternatives and the script's own comparisons.
++            // The French article, elision and accent rules below remain local to
++            // the legacy path. Transliteration is a separate lesson input mode.
++            let needsNativeScript = rules.containsTargetScript(expected)
++            var seen = Set<String>()
++            return ([expected] + (gap.acceptedAnswers ?? [])).compactMap { form in
++                let key = rules.scriptKey(form)
++                guard !key.isEmpty, !needsNativeScript || rules.containsTargetScript(form),
++                      seen.insert(key).inserted else { return nil }
++                return (display: form, normalized: key)
++            }
++        }
+         var raw: [String] = [expected]
+         raw.append(contentsOf: (gap.acceptedAnswers ?? []).filter {
+             kind == .fillBlank ? fitsBlank($0, gap: gap, expected: expected)
+@@ -219,6 +238,10 @@ nonisolated enum AnswerGrader {
+     /// the same treatment an accent-stripped alternative gets in `acceptedForms`.
+     static func displayAlternatives(for gap: GapItem, expected: String, kind: QuestionKind) -> [String] {
+         guard kind.isTyped else { return [] }
++        let rules = GraderLanguageRules.rules(forGap: gap)
++        if rules.scriptComparison != .legacy {
++            return acceptedForms(for: gap, expected: expected, kind: kind, rules: rules).dropFirst().map { $0.display }
++        }
+         let expectedNorm = normalize(expected)
+         let expectedKey = spellingKey(expectedNorm)
+         return acceptedForms(for: gap, expected: expected, kind: kind)
+diff --git a/ios/Okiri/Services/GraderLanguageRules.swift b/ios/Okiri/Services/GraderLanguageRules.swift
+index f6fad45818964480a1d081a8c286eb3135e51295..1e14d85c48a0137a0371be5eb49c4c7f1dde2194 100644
+--- a/ios/Okiri/Services/GraderLanguageRules.swift
++++ b/ios/Okiri/Services/GraderLanguageRules.swift
+@@ -12,9 +12,9 @@
+ //      leniently with a note (`AnswerVerdict.spokenForm`): « Qui tu as invité ? » for
+ //      « Qui est-ce que tu as invité ? », « je sais pas » for « je ne sais pas ».
+ //
+-//  The rules are grammar data keyed by target language, not content: they hold the
+-//  language's own function words, never a sentence. A language without an entry (the
+-//  synthetic "xx" included) gets `.none`: plain accent folding, no spoken forms.
++//  The rules are keyed by target language. They describe comparison and the
++//  supplemental keyboard. Item-specific script assets live on the question.
++//  A language without an entry gets the legacy default.
+ //  View-free.
+ //
+
+@@ -36,23 +36,43 @@ nonisolated struct SpokenFormRules: Hashable, Sendable {
+ }
+
+ nonisolated struct GraderLanguageRules: Hashable, Sendable {
++    enum ScriptComparison: Hashable, Sendable {
++        case legacy, hangul, cyrillic
++    }
++
+     /// Groups of spellings that differ only in accents and are different words.
+     let strictHomophones: [Set<String>]
+     let spoken: SpokenFormRules?
++    var scriptComparison: ScriptComparison = .legacy
++    var supplementalKeys: [String] = []
++
++    /// Resolve from the current target. The gap-based lookup remains for callers
++    /// that grade a saved card outside the lesson UI.
++    static func rules(for config: TargetLanguageConfig) -> GraderLanguageRules {
++        rules(for: config.code)
++    }
+
+     /// No language-specific rule: accents fold, nothing is a spoken form.
+     static let none = GraderLanguageRules(strictHomophones: [], spoken: nil)
+
+     /// The rules for a target language's ISO code; `.none` when it has none.
+     static func rules(for language: String) -> GraderLanguageRules {
+-        registry[language.trimmingCharacters(in: .whitespaces).lowercased()] ?? .none
++        registry[languageKey(language)] ?? .none
+     }
+
+     /// The rules for a card: its own language's (task #36: every card on the active
+     /// language's record carries that language), or the authored content's for a card from
+     /// before languages were recorded.
+     static func rules(forGap gap: GapItem) -> GraderLanguageRules {
+-        gap.language.map { rules(for: $0) } ?? authoredContent
++        rules(for: targetCode(forGap: gap))
++    }
++
++    static func targetCode(forGap gap: GapItem) -> String {
++        languageKey(gap.language ?? TargetLanguageConfig.legacySaveLanguageCode)
++    }
++
++    private static func languageKey(_ code: String) -> String {
++        code.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+     }
+
+     /// The rules of the shipped authored lessons (FoundationContent.json is the French
+@@ -70,9 +90,73 @@ nonisolated struct GraderLanguageRules: Hashable, Sendable {
+                 negationParticles: ["ne", "n'"],
+                 negationPartners: ["pas", "jamais", "rien", "plus", "personne", "guère", "point", "aucun", "aucune"],
+                 elidingClitics: ["je", "me", "te", "se", "le", "que", "ce", "de"],
+-                elisionStarters: ["a", "e", "i", "o", "u", "y", "h", "à", "â", "é", "è", "ê", "î", "ô", "û"])),
++                elisionStarters: ["a", "e", "i", "o", "u", "y", "h", "à", "â", "é", "è", "ê", "î", "ô", "û"]),
++            supplementalKeys: FrenchAccentKeys.characters),
++        "ko": GraderLanguageRules(
++            strictHomophones: [], spoken: nil, scriptComparison: .hangul,
++            supplementalKeys: Array("ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ").map(String.init)),
++        "ru": GraderLanguageRules(
++            strictHomophones: [], spoken: nil, scriptComparison: .cyrillic,
++            supplementalKeys: Array("абвгдеёжзийклмнопрстуфхцчшщъыьэюя").map(String.init)),
+     ]
+
++    /// Builds comparison keys from copies. Standard Hangul syllables and
++    /// conjoining jamo are canonically equivalent. For standalone jamo, also
++    /// recognize Unicode's compatibility spelling.
++    func scriptKey(_ text: String) -> String {
++        let normalized = AnswerGrader.normalize(text)
++        switch scriptComparison {
++        case .legacy:
++            return normalized
++        case .hangul:
++            if normalized.unicodeScalars.count == 1,
++               let scalar = normalized.unicodeScalars.first, (0x3131...0x318E).contains(scalar.value) {
++                return normalized.precomposedStringWithCompatibilityMapping
++            }
++            return normalized
++        case .cyrillic:
++            let unstressed = normalized.decomposedStringWithCanonicalMapping.unicodeScalars.filter {
++                $0 != "\u{0301}" && $0 != "\u{0300}"
++            }
++            return String(String.UnicodeScalarView(unstressed)).precomposedStringWithCanonicalMapping
++                .replacingOccurrences(of: "ё", with: "е")
++        }
++    }
++
++    func containsTargetScript(_ text: String) -> Bool {
++        switch scriptComparison {
++        case .legacy:
++            return false
++        case .hangul:
++            return text.unicodeScalars.contains {
++                (0x1100...0x11FF).contains($0.value) || (0x3131...0x318E).contains($0.value)
++                    || (0xAC00...0xD7A3).contains($0.value)
++            }
++        case .cyrillic:
++            return text.unicodeScalars.contains { (0x0400...0x052F).contains($0.value) && CharacterSet.letters.contains($0) }
++        }
++    }
++
++    /// Authored input assets stay bound to the active target, even when two
++    /// targets happen to use the same local question or gap identifier.
++    static func scriptExercise(for question: LessonQuestion, target: TargetLanguageConfig) -> LessonScriptExercise? {
++        guard targetCode(forGap: question.gap) == target.code,
++              let exercise = question.scriptExercise, exercise.targetCode == target.code,
++              rules(for: target).scriptComparison != .legacy else { return nil }
++        return exercise
++    }
++
++    static func transliteratedAnswer(_ text: String, for question: LessonQuestion,
++                                     target: TargetLanguageConfig) -> String? {
++        let rules = rules(for: target)
++        guard let exercise = scriptExercise(for: question, target: target),
++              rules.containsTargetScript(question.correctAnswer) else { return nil }
++        let input = AnswerGrader.normalize(text)
++        guard !rules.containsTargetScript(input), input.range(of: #"\p{Latin}"#, options: .regularExpression) != nil,
++              exercise.transliterations.contains(where: { AnswerGrader.normalize($0) == input }) else { return nil }
++        return question.correctAnswer
++    }
++
+     // MARK: Strict homophones
+
+     /// True when `a` and `b` are the same words except that one swaps a strict homophone
+diff --git a/ios/Okiri/Services/LevelProgress.swift b/ios/Okiri/Services/LevelProgress.swift
+index ade33bf5607ec5a8e23566eee961e5c1bab4e9b5..e2959cdb937acd87ad942b897ba89e63270a752e 100644
+--- a/ios/Okiri/Services/LevelProgress.swift
++++ b/ios/Okiri/Services/LevelProgress.swift
+@@ -103,10 +103,12 @@ nonisolated enum LevelProgress {
+     /// climb there.
+     static func certifiedLevel(floor: CEFRLevel, authoredByBand: [CEFRLevel: Set<String>],
+                                mastered: Set<String>,
++                               scriptMilestoneMet: () -> Bool = { true },
+                                vocabularyHeld: (CEFRLevel) -> Bool = { _ in true }) -> CEFRLevel {
+         var level = floor
+         while progress(in: level, authoredByBand: authoredByBand, mastered: mastered).isPassed,
+               vocabularyHeld(level),
++              level != .A1 || scriptMilestoneMet(),
+               let up = next(after: level) {
+             level = up
+         }
+diff --git a/ios/Okiri/Services/StrokeTracing.swift b/ios/Okiri/Services/StrokeTracing.swift
+new file mode 100644
+index 0000000000000000000000000000000000000000..dbc424b8ceb6b2e4e808f722b1c7a36388d956a4
+--- /dev/null
++++ b/ios/Okiri/Services/StrokeTracing.swift
+@@ -0,0 +1,244 @@
++import Foundation
++
++/// An exact lookup key. A script shared by two targets cannot imply fallback between them.
++nonisolated struct StrokeAssetReference: Hashable, Sendable {
++    let targetCode: String
++    let assetID: String
++    let reviewedRevision: String
++}
++
++/// Supplied by the trusted review and licence inventory, separately from the downloaded JSON.
++nonisolated struct StrokeAssetApproval: Sendable {
++    let script: String
++    let source: String
++    let sourceVersion: String
++    let licence: String
++    let attribution: String
++    /// Expected lowercase SHA-256 of each reviewed glyph document.
++    let reviewedGlyphSHA256: [String: String]
++
++    fileprivate var hasProvenance: Bool {
++        [script, source, sourceVersion, licence, attribution].allSatisfy {
++            !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
++        }
++    }
++}
++
++nonisolated struct TracePoint: Equatable, Sendable {
++    let x: Double
++    let y: Double
++
++    fileprivate var isOnCanvas: Bool {
++        // Raw Hanzi Writer coordinates can descend below y = 0.
++        (0...StrokeTracing.canvasSize).contains(x) && (-124...StrokeTracing.canvasSize).contains(y)
++    }
++
++    fileprivate func distance(to other: Self) -> Double {
++        hypot(other.x - x, other.y - y)
++    }
++}
++
++nonisolated struct TraceGlyph: Sendable {
++    let glyph: String
++    let script: String
++    let approval: StrokeAssetApproval
++    fileprivate let medians: [[TracePoint]]
++    fileprivate let orders: [[Int]]
++    fileprivate let lastRule: StrokeTracing.Result?
++    fileprivate let finalStrokes: Set<Int>
++
++    var guideStrokes: [[TracePoint]] { medians }
++}
++
++/// The caller supplies locally installed files and trusted approvals from the same asset inventory.
++/// Each reference indexes glyph JSON documents using the Hanzi Writer median format.
++nonisolated struct StrokeAssetAdapter {
++    let files: [StrokeAssetReference: [String: URL]]
++    let approvals: [StrokeAssetReference: StrokeAssetApproval]
++
++    enum Resolution: Sendable {
++        case ready(TraceGlyph)
++        case unavailable(UnavailableReason)
++
++        var glyph: TraceGlyph? {
++            if case let .ready(glyph) = self { return glyph }
++            return nil
++        }
++    }
++
++    enum UnavailableReason: String, Sendable {
++        case unconfigured, differentTarget, missingApproval, missingLocalAsset
++        case checksumMismatch, invalidDocument
++    }
++
++    /// Pass the learner's current target independently of the reference carried by the exercise.
++    /// The caller must discard any previously resolved glyph when that context changes.
++    func resolve(activeTargetCode: String, reference: StrokeAssetReference?, glyph: String) -> Resolution {
++        guard let reference else { return .unavailable(.unconfigured) }
++        guard reference.targetCode == activeTargetCode else { return .unavailable(.differentTarget) }
++        guard let approval = approvals[reference], approval.hasProvenance,
++              let expectedSHA256 = approval.reviewedGlyphSHA256[glyph]
++        else { return .unavailable(.missingApproval) }
++        guard let file = files[reference]?[glyph], file.isFileURL,
++              let data = try? Data(contentsOf: file)
++        else { return .unavailable(.missingLocalAsset) }
++        guard SHA256Hex.hex(Array(data)) == expectedSHA256 else { return .unavailable(.checksumMismatch) }
++        guard let payload = try? JSONDecoder().decode(MedianDocument.self, from: data),
++              payload.glyph == nil || payload.glyph == glyph,
++              payload.script == nil || payload.script == approval.script,
++              payload.source == nil || payload.source == approval.source,
++              payload.licence == nil || payload.licence == approval.licence,
++              let prepared = payload.prepare(glyph: glyph, approval: approval)
++        else { return .unavailable(.invalidDocument) }
++        return .ready(prepared)
++    }
++
++    private struct MedianDocument: Decodable {
++        let glyph: String?
++        let script: String?
++        let source: String?
++        let licence: String?
++        let medians: [[[Double]]]
++        /// Each alternative is a full zero-based permutation of the canonical stroke indices.
++        let altOrders: [[Int]]?
++        let rules: [Rule]?
++        let dots: [Dot]?
++
++        enum Rule: String, Decodable {
++            case dotsLast, headlineLast, rightToLeft
++        }
++
++        struct Dot: Decodable {
++            let at: [Double]
++            let count: Int
++        }
++
++        func prepare(glyph: String, approval: StrokeAssetApproval) -> TraceGlyph? {
++            let strokes = medians.compactMap { median -> [TracePoint]? in
++                let points = median.compactMap(Self.point)
++                guard points.count == median.count, let first = points.first,
++                      points.contains(where: { $0 != first }) else { return nil }
++                return points
++            }
++            let dots = dots ?? []
++            let dotStrokes = dots.compactMap { dot -> [TracePoint]? in
++                guard dot.count == 1, let point = Self.point(dot.at) else { return nil }
++                return [point]
++            }
++            guard !strokes.isEmpty, strokes.count == medians.count,
++                  dotStrokes.count == dots.count else { return nil }
++
++            // Dot indices follow the line medians in the canonical order.
++            let medians = strokes + dotStrokes
++            let canonical = Array(medians.indices)
++            let orders = [canonical] + (altOrders ?? [])
++            let rules = rules ?? []
++            let lastRule: StrokeTracing.Result?
++            let finalStrokes: Set<Int>
++            if rules.contains(.dotsLast) {
++                guard !dots.isEmpty, !rules.contains(.headlineLast) else { return nil }
++                lastRule = .dotsLast
++                finalStrokes = Set(strokes.count..<medians.count)
++            } else if rules.contains(.headlineLast) {
++                guard let headline = strokes.indices.last, dots.isEmpty else { return nil }
++                lastRule = .headlineLast
++                finalStrokes = [headline]
++            } else {
++                lastRule = nil
++                finalStrokes = []
++            }
++            guard orders.allSatisfy({ order in
++                order.sorted() == canonical && Set(order.suffix(finalStrokes.count)) == finalStrokes
++            }) else { return nil }
++
++            return TraceGlyph(glyph: glyph, script: approval.script, approval: approval,
++                              medians: medians, orders: orders, lastRule: lastRule, finalStrokes: finalStrokes)
++        }
++
++        private static func point(_ pair: [Double]) -> TracePoint? {
++            guard pair.count == 2 else { return nil }
++            let point = TracePoint(x: pair[0], y: pair[1])
++            return point.isOnCanvas ? point : nil
++        }
++    }
++}
++
++nonisolated enum StrokeTracing {
++    /// Touch paths must use the same 1024-unit coordinate space and axis orientation as the asset.
++    static let canvasSize = 1024.0
++
++    enum Result: Equatable, Sendable {
++        case accepted, strokeCount, order, direction, shape, dotsLast, headlineLast
++    }
++
++    static func score(_ paths: [[TracePoint]], against glyph: TraceGlyph) -> Result {
++        guard paths.count == glyph.medians.count else { return .strokeCount }
++        guard paths.allSatisfy({ !$0.isEmpty && $0.allSatisfy(\.isOnCanvas) }) else { return .shape }
++
++        let samples = paths.map { path in
++            (points: resample(path), moved: path.dropFirst().contains { $0 != path[0] })
++        }
++        let medians = glyph.medians.map { (points: resample($0), directed: $0.count > 1) }
++        let matches = samples.map { stroke in
++            medians.map { median -> Result in
++                // A tap carries no direction. Dot medians are explicitly represented by one point.
++                guard stroke.moved || !median.directed else { return .shape }
++                let forward = shapeError(stroke.points, median.points)
++                let reverse = shapeError(stroke.points, Array(median.points.reversed()))
++                if let reverse, reverse < (forward ?? .infinity) { return .direction }
++                return forward == nil ? .shape : .accepted
++            }
++        }
++
++        for order in glyph.orders {
++            if order.enumerated().allSatisfy({ matches[$0.offset][$0.element] == .accepted }) {
++                return .accepted
++            }
++        }
++        for order in glyph.orders {
++            let results = order.enumerated().map { matches[$0.offset][$0.element] }
++            if results.contains(.direction) && !results.contains(.shape) { return .direction }
++        }
++        guard matches.allSatisfy({ $0.contains(.accepted) }) else { return .shape }
++        if let rule = glyph.lastRule,
++           !glyph.finalStrokes.allSatisfy({ final in
++               matches.suffix(glyph.finalStrokes.count).contains { $0[final] == .accepted }
++           }) {
++            return rule
++        }
++        return .order
++    }
++
++    private static func shapeError(_ stroke: [TracePoint], _ median: [TracePoint]) -> Double? {
++        guard stroke[0].distance(to: median[0]) <= canvasSize * 0.14,
++              stroke[stroke.count - 1].distance(to: median[median.count - 1]) <= canvasSize * 0.14
++        else { return nil }
++        let mean = zip(stroke, median).reduce(0.0) { $0 + $1.0.distance(to: $1.1) } / Double(stroke.count)
++        return mean <= canvasSize * 0.09 ? mean : nil
++    }
++
++    /// Compare comparable arc-length positions regardless of the touch sampling rate.
++    private static func resample(_ stroke: [TracePoint]) -> [TracePoint] {
++        let sampleCount = 16
++        let first = stroke[0]
++        var lengths = [0.0]
++        for (start, end) in zip(stroke, stroke.dropFirst()) {
++            lengths.append(lengths[lengths.count - 1] + start.distance(to: end))
++        }
++        let total = lengths[lengths.count - 1]
++        guard total > 0 else { return Array(repeating: first, count: sampleCount) }
++
++        var segment = 1
++        return (0..<sampleCount).map { index in
++            let distance = total * Double(index) / Double(sampleCount - 1)
++            while segment < lengths.count - 1 && lengths[segment] < distance { segment += 1 }
++            let start = stroke[segment - 1]
++            let end = stroke[segment]
++            let length = lengths[segment] - lengths[segment - 1]
++            guard length > 0 else { return start }
++            let fraction = (distance - lengths[segment - 1]) / length
++            return TracePoint(x: start.x + (end.x - start.x) * fraction,
++                              y: start.y + (end.y - start.y) * fraction)
++        }
++    }
++}
+diff --git a/ios/Okiri/State/AppStore.swift b/ios/Okiri/State/AppStore.swift
+index f14ebc59230a2a42fd52e675b736b2133ab8ad23..e4fe11d5533806568d7a4be962705aca47727038 100644
+--- a/ios/Okiri/State/AppStore.swift
++++ b/ios/Okiri/State/AppStore.swift
+@@ -71,6 +71,9 @@ nonisolated enum DayKey {
+ @MainActor
+ @Observable
+ final class AppStore {
++    /// Installed by the active, reviewed script pack host. A missing pack leaves its
++    /// reading milestone pending while ordinary practice and watching stay available.
++    var scriptTeachingMilestone: ((String) -> Bool)?
+     /// Installed by a host with current source revisions, rights and workspace
+     /// authority. The pinned app has no approved contextual producer yet.
+     var maySaveContextualSelection: ((ContextualCaptureSelection, LibraryAccess) -> Bool)?
+@@ -4540,7 +4543,16 @@ extension AppStore {
+     var certifiedLevel: CEFRLevel {
+         LevelProgress.certifiedLevel(floor: levelFloor, authoredByBand: authoredConceptsByBand,
+                                      mastered: provenConceptIds,
+-                                     vocabularyHeld: { self.vocabularyHoldsLevel($0) })   // FE-18
++                                     scriptMilestoneMet: { self.scriptTeachingMilestoneMet },
++                                     vocabularyHeld: { self.vocabularyHoldsLevel($0) })
++    }
++
++    private var scriptTeachingMilestoneMet: Bool {
++        let target = activeLanguageCode
++        switch GraderLanguageRules.rules(for: target).scriptComparison {
++        case .legacy: return true
++        case .hangul, .cyrillic: return scriptTeachingMilestone?(target) == true
++        }
+     }
+
+     /// Progress through the displayed level's skills (the level ring), with the vocabulary

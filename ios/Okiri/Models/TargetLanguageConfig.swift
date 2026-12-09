@@ -157,6 +157,8 @@ nonisolated struct TargetLanguageConfig: Hashable, Sendable {
     // Data
     /// Which per-language data exists yet.
     let capabilities: Set<LanguageCapability>
+    /// Versioned script and pack evidence for data-driven targets.
+    var profile: TargetLanguageProfile? = nil
 
     /// True when the language has `capability`.
     func has(_ capability: LanguageCapability) -> Bool { capabilities.contains(capability) }
@@ -254,8 +256,8 @@ nonisolated extension TargetLanguageConfig {
         capabilities: [.conceptMap, .speakingPrompts, .speechRecognition, .speechSynthesis]
     )
 
-    /// Every language the app ships a configuration for. A language becomes
-    /// learnable (`LanguagePair.availableTarget`) by being listed here.
+    /// Every language the app ships a configuration for. TargetAdmission decides
+    /// which configured languages the pickers can activate.
     static let shipped: [TargetLanguageConfig] = [.french]
 
 
@@ -373,7 +375,7 @@ nonisolated extension TargetLanguageConfig {
     }
 
     /// The config of the pair a learner gets before choosing (`LanguagePair.default`).
-    static let `default`: TargetLanguageConfig = config(for: LanguagePair.default.target) ?? .french
+    static let `default`: TargetLanguageConfig = config(code: LanguagePair.default.targetCode) ?? .french
 
     /// The language every pre-FE-21 save was made in: single-language stores migrate
     /// under this code (the app only ever taught French before languages were keyed).

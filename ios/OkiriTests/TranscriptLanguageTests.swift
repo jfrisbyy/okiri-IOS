@@ -160,7 +160,7 @@ struct TranscriptLanguageTests {
         let english = (0..<4).map { TranscriptSegment(id: "e\($0)", text: "english \($0)", start: Double($0), duration: 1, language: .english) }
         let target = TranscriptLanguage.target(code: language.code)
         let final = await TranscriptTranslation.run(
-            english, target: target, batchSize: 2, maxBatches: 5, budget: 600, maxConsecutiveFailures: 2,
+            english, target: target, batchSize: 2, maxBatches: 5, budget: .infinity, maxConsecutiveFailures: 2,
             translator: { numbered in
                 .success(numbered.split(separator: "\n").compactMap { line -> String? in
                     guard let match = TranscriptText.parseNumberedLine(String(line)) else { return nil }

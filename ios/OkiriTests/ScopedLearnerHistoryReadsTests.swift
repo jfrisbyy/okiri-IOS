@@ -7,7 +7,7 @@ struct ScopedLearnerHistoryReadsTests {
     @Test func scopedHistoryKeepsSameConceptSeparateAcrossSwitchesAndRelaunch() throws {
         let scratch = ScratchDefaults()
         let registry: [TargetLanguageConfig] = [.french, .synthetic("es")]
-        let store = AppStore(persistence: scratch.defaults, languageRegistry: registry)
+        let store = AppStore(persistence: scratch.defaults, languageRegistry: registry, allowsSyntheticLanguages: true)
         let concept = Concept(id: "history-fixture", name: "Fixture", category: .grammar,
                               cefrLevel: .A1, prerequisites: [], description: "Synthetic concept")
         let start = EngineFixtures.now
@@ -49,7 +49,7 @@ struct ScopedLearnerHistoryReadsTests {
         #expect(spanish.lastQualifyingSignalAt == inspectionAt && spanish.dueOpportunityAt == spanishDue)
 
         #expect(store.switchTargetLanguage(to: "fr", now: inspectionAt))
-        let relaunched = AppStore(persistence: scratch.defaults, languageRegistry: registry)
+        let relaunched = AppStore(persistence: scratch.defaults, languageRegistry: registry, allowsSyntheticLanguages: true)
         #expect(relaunched.activeLanguageCode == "fr")
         #expect(relaunched.personalConceptHistory(conceptId: concept.id, language: "fr", now: inspectionAt) == french)
         #expect(relaunched.personalConceptHistory(conceptId: concept.id, language: " ES ", now: inspectionAt) == spanish)
@@ -59,7 +59,7 @@ struct ScopedLearnerHistoryReadsTests {
     @Test func scopedHistoryUsesAuthoredProofRulesWhileTheTargetIsParked() throws {
         let scratch = ScratchDefaults()
         let registry: [TargetLanguageConfig] = [.french, .synthetic("es")]
-        let store = AppStore(persistence: scratch.defaults, languageRegistry: registry)
+        let store = AppStore(persistence: scratch.defaults, languageRegistry: registry, allowsSyntheticLanguages: true)
         let conceptId = "passe-simple"
         let start = EngineFixtures.now
         let secondDay = start.addingTimeInterval(EngineFixtures.day)
@@ -69,7 +69,7 @@ struct ScopedLearnerHistoryReadsTests {
         #expect(original.readiness == .mastered && original.owedProof.isEmpty)
         #expect(store.switchTargetLanguage(to: "es", now: secondDay))
 
-        let relaunched = AppStore(persistence: scratch.defaults, languageRegistry: registry)
+        let relaunched = AppStore(persistence: scratch.defaults, languageRegistry: registry, allowsSyntheticLanguages: true)
         #expect(relaunched.activeLanguageCode == "es")
         #expect(relaunched.personalConceptHistory(conceptId: conceptId, language: "fr", now: secondDay) == original)
         #expect(relaunched.personalConceptHistory(conceptId: conceptId, language: "es", now: secondDay) == nil)
@@ -94,7 +94,7 @@ struct ScopedLearnerHistoryReadsTests {
     @Test func scopedKiriReadsRespectConsentRevocationForgettingAndActivation() throws {
         let scratch = ScratchDefaults()
         let registry: [TargetLanguageConfig] = [.french, .synthetic("es")]
-        let store = AppStore(persistence: scratch.defaults, languageRegistry: registry)
+        let store = AppStore(persistence: scratch.defaults, languageRegistry: registry, allowsSyntheticLanguages: true)
         let now = EngineFixtures.now
         let allowsAI = FixedKiriConsent(allowsAI: true)
         let deniesAI = FixedKiriConsent(allowsAI: false)
@@ -122,7 +122,7 @@ struct ScopedLearnerHistoryReadsTests {
         store.forgetKiriFact(personal.id, now: now)
         store.flush()
 
-        let relaunched = AppStore(persistence: scratch.defaults, languageRegistry: registry)
+        let relaunched = AppStore(persistence: scratch.defaults, languageRegistry: registry, allowsSyntheticLanguages: true)
         #expect(relaunched.kiriPromptContext(language: "fr", consent: allowsAI, now: now) == nil)
         #expect(relaunched.learnerProfiles.kiriMemoryFacts(language: "fr", now: now).map(\.label) == [journal.label])
     }

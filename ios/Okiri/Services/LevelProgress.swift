@@ -103,10 +103,12 @@ nonisolated enum LevelProgress {
     /// climb there.
     static func certifiedLevel(floor: CEFRLevel, authoredByBand: [CEFRLevel: Set<String>],
                                mastered: Set<String>,
+                               scriptMilestoneMet: () -> Bool = { true },
                                vocabularyHeld: (CEFRLevel) -> Bool = { _ in true }) -> CEFRLevel {
         var level = floor
         while progress(in: level, authoredByBand: authoredByBand, mastered: mastered).isPassed,
               vocabularyHeld(level),
+              level != .A1 || scriptMilestoneMet(),
               let up = next(after: level) {
             level = up
         }

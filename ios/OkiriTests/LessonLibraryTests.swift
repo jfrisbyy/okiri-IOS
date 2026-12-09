@@ -297,7 +297,7 @@ struct LessonLibraryTests {
     func theClientAdoptsGapsCachesByNeedAndRejectsAnItemForAnotherNeed(language: TargetLanguageConfig) async throws {
         let reply = try response(.microLesson, as: language.code)
         let transport = StubLibraryTransport { _ in .response(reply) }
-        let s = AppStore(persistence: nil, languageRegistry: TargetLanguageConfig.testRuns)
+        let s = AppStore(persistence: nil, languageRegistry: TargetLanguageConfig.testRuns, allowsSyntheticLanguages: true)
         #expect(s.switchTargetLanguage(to: language.code))
         let client = LessonLibraryClient(store: s, nativeLanguageCode: "en", transport: transport)
         let learner = LessonLibraryRequests.learner(coverageByBand: [0.9], recurringErrors: [], interests: [], seenItemIds: [])
@@ -319,7 +319,7 @@ struct LessonLibraryTests {
     func aPreparedComprehensionCheckIsWhatTheFeedsCheckSourceReturns(language: TargetLanguageConfig) async throws {
         let reply = try response(.comprehensionCheck, as: language.code)
         let transport = StubLibraryTransport { _ in .response(reply) }
-        let store = AppStore(persistence: nil, languageRegistry: TargetLanguageConfig.testRuns)
+        let store = AppStore(persistence: nil, languageRegistry: TargetLanguageConfig.testRuns, allowsSyntheticLanguages: true)
         #expect(store.switchTargetLanguage(to: language.code))
         let client = LessonLibraryClient(store: store, nativeLanguageCode: "en", transport: transport)
         var clip = FeedItem(id: "yt:vid00000001", kind: .clip, topic: .music, level: nil, title: "t",

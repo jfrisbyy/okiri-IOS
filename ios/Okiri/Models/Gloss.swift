@@ -12,7 +12,7 @@ import Foundation
 
 // MARK: - Word gloss
 
-nonisolated struct WordGloss: Hashable {
+nonisolated struct WordGloss: Hashable, Sendable {
     var term: String
     var translation: String
     var explanation: String
@@ -135,7 +135,7 @@ nonisolated struct ReviewedSense: Codable, Hashable, Sendable {
 
 /// The reviewed producer binds a gloss to the exact original selection that
 /// supports it. Translation service output never constructs this type.
-nonisolated struct ReviewedCaptureGloss: Hashable {
+nonisolated struct ReviewedCaptureGloss: Hashable, Sendable {
     let selection: ContextualCaptureSelection
     let gloss: WordGloss
     let sense: ReviewedSense
@@ -190,6 +190,7 @@ nonisolated struct CaptureDraft: Hashable, Identifiable {
     /// The sentence the word was met in (context for re-exposure; also the example
     /// when the gloss had none). Empty when there was no surrounding sentence.
     var contextSentence: String = ""
+    private(set) var sourceSpan: SourceTextSpan? = nil
     /// The level of the source material (article, piece, resource page). Nil →
     /// the learner's own level.
     var sourceLevel: CEFRLevel? = nil
@@ -279,6 +280,27 @@ nonisolated struct CaptureDraft: Hashable, Identifiable {
         self.contextSentence = contextSentence
         self.sourceLevel = sourceLevel
         self.note = note
+    }
+
+    /// Build a reading capture from the exact revision and its logical selection.
+    /// A selection from another language needs a separately approved target form.
+    init?(selection: SourceTextSpan, in cue: SourceTextCue, gloss: WordGloss?,
+          sourceTab: String, sourceLevel: CEFRLevel? = nil, note: String = "") {
+        guard cue.reference.sourceLanguage == cue.reference.targetLanguage,
+              let selected = selection.text(in: cue) else { return nil }
+        let term = String(selected)
+        if let gloss {
+            // Keep the original selected spelling even if lookup uses a different
+            // Unicode normalization. Never attach an unrelated headword's gloss.
+            guard gloss.term == term else { return nil }
+            self.init(gloss: gloss, sourceType: .reading, sourceTab: sourceTab,
+                      contextSentence: cue.text, sourceLevel: sourceLevel, note: note)
+            frenchWord = term
+        } else {
+            self.init(untranslated: term, sourceType: .reading, sourceTab: sourceTab,
+                      contextSentence: cue.text, sourceLevel: sourceLevel, note: note)
+        }
+        sourceSpan = selection
     }
 
     /// A draft for bundled reference content (idioms, tenses, accent pages) whose

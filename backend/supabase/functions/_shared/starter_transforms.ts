@@ -5,6 +5,7 @@ import { sha256Hex } from "./lesson_library.ts";
 import { projectPackMedia } from "./captions.ts";
 import type { PackCueEvidence, PackMediaEvidence, PackMediaLocator, PackMediaRequest } from "./captions.ts";
 import { packedStarterMediaTarget } from "./target_pack.ts";
+import { type ActiveReviewedScriptLookup, materializeReviewedScript } from "./lesson_reviewed_script.ts";
 
 interface LocalizedReference {
   id: string;
@@ -128,10 +129,11 @@ export interface ActiveStarterMediaPack {
 /** Recheck a saved excerpt against current, validated pack evidence before any use. */
 export function readActiveStarterMediaExcerpt(
   saved: StarterMediaReference,
-  scope: StarterMediaScope,
+  scope: StarterMediaScope & { nowMs?: number },
+  lookup: ActiveReviewedScriptLookup = packedStarterMediaTarget,
 ) {
   if (saved.targetLanguage !== scope.targetLanguage || saved.audience !== scope.audience) return null;
-  const active = packedStarterMediaTarget(scope.targetLanguage);
+  const active = lookup(scope.targetLanguage);
   if (active?.synthetic !== false || active.target.code !== scope.targetLanguage || active.target.capabilities.lessonStarter !== true) {
     return null;
   }
@@ -142,12 +144,26 @@ export function readActiveStarterMediaExcerpt(
     item?.readiness !== "playable" || !item.media || item.revision !== saved.itemRevision || item.sourceId !== saved.sourceId ||
     !active.sources.some(({ id, rights }) => id === item.sourceId && rights.status === "cleared")
   ) return null;
-  const projected = projectStarterMediaExcerpt(item.media, saved.cueId, { ...scope, nowMs: Date.now() });
+  const nowMs = scope.nowMs ?? Date.now();
+  const projected = projectStarterMediaExcerpt(item.media, saved.cueId, { ...scope, nowMs });
   if (!projected || canonicalJson(projected.reference) !== canonicalJson(saved)) return null;
   const annotations = projected.annotations.filter(({ senseId, exampleProbeIds }) =>
     senseIds.includes(senseId) && exampleProbeIds.every((id) => probeIds.includes(id))
   );
-  return { ...projected, annotations, permissions: { ...projected.permissions, annotation: annotations.length > 0 } };
+  const reviewed = projected.displayCue && materializeReviewedScript({
+    targetLanguage: saved.targetLanguage,
+    sourceLanguage: projected.sourceLanguage,
+    itemId: saved.itemId,
+    cueId: saved.cueId,
+    textRevision: String(saved.cueRevision),
+    variety: active.target.variety,
+    packVersion: String(active.contentVersion),
+    sourceEdition: saved.editionId,
+  }, { ...scope, nowMs }, (language) => language === active.target.code ? active : undefined);
+  const reviewedScriptLocator = reviewed?.status === "available"
+    ? { assetId: saved.assetId, cues: [{ reference: reviewed.analysis.reference, analyzerId: reviewed.analysis.analyzerId }] }
+    : undefined;
+  return { ...projected, annotations, reviewedScriptLocator, permissions: { ...projected.permissions, annotation: annotations.length > 0 } };
 }
 
 const revisionKey = ({ sourceId, revisionId, target }: { sourceId: string; revisionId: string; target: string }) =>

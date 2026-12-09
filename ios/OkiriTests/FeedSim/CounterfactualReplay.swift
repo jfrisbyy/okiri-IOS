@@ -118,7 +118,7 @@ struct CounterfactualReplay {
                $0.topics.contains(where: { tree.ancestors(of: $0.id).contains(prior) })
                    && FeedRanker.baseScore($0, context: context).total == top
            }), candidates.contains(where: { $0.id != match.id && FeedRanker.baseScore($0, context: context).total == top }) {
-            context.scriptRank = [match.id: 0]
+            context.declaredInterests = [match.topic]
             usedPrior = true
         }
         var ranker = FeedRanker(seed: seed)

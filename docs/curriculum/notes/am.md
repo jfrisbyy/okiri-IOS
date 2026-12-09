@@ -10,7 +10,7 @@ EBC, Fana, BBC, VOA and DW Amharic and of Addis-made films and YouTube, written 
 Ge'ez abugida). Homophone letters are accepted silently in both spellings; spoken forms (ይሄ
 beside ይህ) are taught as real usage; the Ethiopian clock and calendar are taught at A1 beside
 the international ones; English mixing is a recognised register, never required. Gojjam, Gondar,
-Wollo and Shewa speech and Ge'ez liturgical forms are recognition only
+Wollo and rural northern Shewa speech and Ge'ez liturgical forms are recognition only
 [V-doc: `docs/curriculum/am.md`, "Dialect, orthography and the variety decision"].
 
 **What was verified today (9 December 2026):**
@@ -36,6 +36,17 @@ from memory) or [V-doc] from the map and `docs/languages/am.md`. The map's own t
 [V-att]) are quoted as [V-doc: map]. Amharic forms below are morphemes, affixes, function words
 and single citation forms used as labels; there are no example sentences (`can-do.md` §3).
 
+**Resolver pass (9 December 2026, session 8).** Two independent AI reviewers checked the map and
+these notes; the resolver applied the accepted fixes (`docs/curriculum/reviews/am.md`). Changes
+here: the §2 default mastery paragraph now follows `MasteryRule` (two days, recall, typed or
+SceneJudge productive use, the feed path); corrected blocks for `without-sa-m`,
+`aspectual-auxiliaries-am`, the conditionals, `negation-al-m`, `polite-you-ersso`,
+`possessive-suffixes`, `past-copula-neber`, `ethiopian-time-and-calendar`,
+`script-reading-fluency` and others; `hypothetical-conditional-bi` moved to A2 with the map;
+observable criteria for the B2–C2 phrasing blocks; §4 rewritten for the licence split and the CC BY
+spoken and learner-text check columns (Leyu and BDU licences checked at the source today [V]).
+Corrections are [I] (Leslau 1995/2000, Appleyard 1995, from memory) unless tagged. Still AI only.
+
 **Map revision made in this pass:** 9 concepts added, 4 re-described, none re-levelled or
 renamed; the map now has **218 concepts** (was 209) and passes `validate.py`
 [V computed: `python3 docs/curriculum/validate.py docs/curriculum/am.md`, 9 Dec 2026].
@@ -59,8 +70,8 @@ Checklist from `notes/README.md` §5. "Added" marks a concept added to the map i
 | G4 | Verb agreement | `gender-in-verbs-and-address`, `present-future-imperfective`, `simple-past-perfective`, added: `verb-types-and-irregular-verbs-am` | Person, number and gender of the subject on every finite verb; gender of "you" from A1. |
 | G5 | Present / non-past | `present-future-imperfective`, `present-progressive-eye` | One imperfective form covers present and future. |
 | G6 | Past / perfective | `simple-past-perfective`, `present-perfect-al`, `past-copula-neber` (re-described: past perfect) | The present perfect is the default past of news. |
-| G7 | Future, intention | `present-future-imperfective`, `intention-li-new`, `possibility-yichalal` (ይሆናል) | No separate future tense. |
-| G8 | Aspect | `present-progressive-eye`, `present-perfect-al`, `past-copula-neber`, `frequentative-stems`, added: `aspectual-auxiliaries-am` | Durative, experiential, inceptive and "not yet" meanings come from auxiliary verbs; they had no home. |
+| G7 | Future, intention | `present-future-imperfective`, `intention-li-new`, `past-copula-neber` (ሆነ: ይሆናል as the future of the copula, re-described by the resolver) | No separate future tense; ነው has no future, so "will be" is ይሆናል (also "probably" in `possibility-yichalal`) [I]. |
+| G8 | Aspect | `present-progressive-eye`, `present-perfect-al`, `past-copula-neber`, `frequentative-stems`, added: `aspectual-auxiliaries-am` | Durative (እየ- … ቆየ), experiential (converb + ዐወቀ), inceptive, completive and "not yet" meanings come from auxiliary verbs; they had no home [I]. |
 | G9 | Negation | `negation-al-m`, `copula-new` (አይደለም), `existential-alle` (የለም), `imperatives-am` (አት-), `without-sa-m`, added: `indefinite-and-negative-pronouns-am` | Negative pronouns (nobody, nothing) were missing. |
 | G10 | Questions | `question-words-am`, `question-intonation`, added: `yes-no-questions-and-tags-am` | The particle ወይ (209 in FW2) and the tag አይደል (44) [V computed: FW2] had no concept. |
 | G11 | Imperatives, hortatives | `imperatives-am`, `jussive-lets`, `polite-requests` | Gender, number and politeness in the imperative; the jussive for let me, let's, may he. |
@@ -73,15 +84,15 @@ Checklist from `notes/README.md` §5. "Added" marks a concept added to the map i
 | G18 | Adverbial subordination | `when-clauses-si-s`, `because-sile`, `purpose-endi`, `conditional-ke`, `concessive-bihonim`, `temporal-clauses-after-before`, `without-sa-m`, `by-doing-be-me`, `cause-and-consequence` | |
 | G19 | Relative clauses | `relative-clauses-ye-yemi`, `relative-as-noun-and-cleft`, `relatives-with-prepositions-am` | Prenominal relatives from A2. |
 | G20 | Complements, reported speech, indirect questions | `complement-clauses-ende` (re-described: indirect questions), `reported-speech-ale`, `nominalised-clauses-mehon` | |
-| G21 | Conditionals | `conditional-ke`, `hypothetical-conditional-bi`, `counterfactual-past-am` | |
+| G21 | Conditionals | `hypothetical-conditional-bi` (A2 since the resolver pass: the general ቢ- if), `conditional-ke` (ከ- if/once), `counterfactual-past-am` (ቢ- … ኖሮ, main clause ነበር) | [I] (Leslau 1995/2000), verify. |
 | G22 | Voice and valency | `passive-te`, `causative-a-as`, `reciprocal-stems`, `prepositional-suffixes-l-b` (applicative-like -ል-/-ብ-) | Middle and reflexive meanings of ተ- are in `passive-te`. |
-| G23 | Mood, evidentials | `jussive-lets`, `purpose-endi` (subjunctive-like እንዲ-), added: `topic-and-discourse-clitics-am` (reportative አሉ) | No grammatical evidential system [I]; the reportative አሉ is a particle. Optative blessings use the jussive (in `occasion-formulas-am`, `religious-everyday-formulas`). |
+| G23 | Mood, evidentials | `jussive-lets`, `purpose-endi` (subjunctive-like እንዲ-), added: `topic-and-discourse-clitics-am` (reportative አሉ), `aspectual-auxiliaries-am` (inferential converb + ኖረ) | No evidential morphology, but two evidential strategies: the inferential/mirative converb + ኖረ ("it turns out", in `aspectual-auxiliaries-am`) and the reportative particle አሉ (in `topic-and-discourse-clitics-am`) [I]. Optative blessings use the jussive (in `occasion-formulas-am`, `religious-everyday-formulas`). |
 | G24 | Non-finite forms | `infinitive-me`, `converb-chains`, `verbal-nouns-am`, `by-doing-be-me`, `relative-clauses-ye-yemi` (participle role), added: `aspectual-auxiliaries-am` | Serial-verb-like chains are converb chains; covered. |
 | G25 | Information structure | `sov-word-order-am`, `relative-as-noun-and-cleft`, `focus-and-sentence-stress-am`, added: `topic-and-discourse-clitics-am` | Topic and contrast clitics -ስ, -ማ, -ም had no concept. |
 | G26 | Word formation | `word-building`, `verbal-nouns-am`, `frequentative-stems` (reduplication), `compound-verbs-ale`, `ideophones-and-expressive-verbs`, added: `derivational-suffixes-am` | -ነት, -ኛ/-ተኛ, -ዊ are frequent (ባህላዊ 201 in FW2) [V computed]. |
 | G27 | Discourse particles | `spoken-fillers`, added: `topic-and-discourse-clitics-am` | |
 | G28 | Ellipsis, cohesion | `personal-pronouns-am` (dropping), `headline-news-style-am` (ሲሆን chains), `written-cohesion`, `literary-converb-style` | |
-| G29 | Honorific morphology | `polite-you-ersso`, `honorific-third-person`, `polite-requests`, `titles-and-address-terms` | Grammaticalised: the polite pronouns take plural-like agreement. |
+| G29 | Honorific morphology | `polite-you-ersso`, `honorific-third-person`, `polite-requests`, `titles-and-address-terms` | Grammaticalised: polite እርስዎ takes 3rd-person-plural verb agreement, the copula ነዎት and the possessive -ዎ; polite እሳቸው takes 3rd-person-plural agreement [I]. |
 | G30 | Literary, archaic grammar | `geez-and-archaic-forms-recognition`, `literary-converb-style`, `literary-and-journalistic-register` | Recognition only for Ge'ez. |
 
 ### Pronunciation, vocabulary, register, script
@@ -125,7 +136,7 @@ Checklist from `notes/README.md` §5. "Added" marks a concept added to the map i
   `religious-everyday-formulas`, `holidays-and-religious-life-vocab`, `wax-and-gold`,
   `geez-loan-layer`, `ethnic-and-language-sensitivity`.
 - **Not in the map, judged not needed:** tone, noun classes, classifiers, a case system beyond
-  the object suffix, evidential morphology, serial verbs as a separate system (converb chains do
+  the object suffix, evidential morphology (the inferential and reportative strategies are covered, see G23), serial verbs as a separate system (converb chains do
   this work) [I]. The negative relative (የማይ-, ያል-) is taught inside
   `relative-clauses-ye-yemi` rather than as its own concept *(judgement)*.
 
@@ -134,9 +145,26 @@ Checklist from `notes/README.md` §5. "Added" marks a concept added to the map i
 ## §2 Grammar and usage notes, per concept
 
 Order: level, then category (grammar, vocabulary, pronunciation, phrasing, register), then map
-order. 218 blocks, one per concept id. **Default mastery evidence**, unless a block says
-otherwise: correct recognition in listening and reading items, plus at least one correct
-productive use (typed in fidel or spoken) in a fresh context. Recognition-only concepts say so.
+order. 218 blocks, one per concept id. **Default mastery evidence** (resolver pass, following
+`ios/Okiri/Services/MasteryRule.swift` [V-doc]), unless a block says otherwise:
+- **Every concept:** the engine's estimate at the earn line, correct answers on **at least two
+  different days**, and both a **recognition** answer (choose, match, listen-and-choose) and a
+  **recall** answer (typed or arranged; dictation counts as recall for sound concepts).
+- **Grammar:** also one **productive use**: a typed answer in a fresh context, or a correct use in
+  a Talk/Text scene judged by `SceneJudge`. Spoken repeats and "say it" items are practice only;
+  they prove nothing.
+- **Recognition-only concepts** (the map's list of 11, "Proving content and grading notes" item 1)
+  are mastered on recognition alone, on two days.
+- **Feed path:** the For You feed books evidence through the same recorder. Recognition comes from
+  choose-the-form, listen-and-choose and match cards; recall from typed fill-blank and dictation
+  cards; productive use for grammar from a single-turn typed item. Blocks whose productive
+  evidence needs several turns (marked **Talk scene**) are routed by the planner to a short Talk
+  scene for feed-only learners.
+- **"Rated" criteria** at B2–C2 are graded by the frontier model with a second-model cross-check
+  against the observable criteria named in the block. Amharic grader quality is unvalidated
+  (`docs/languages/am.md` §5; §5 item 13 below), so these criteria are checklists, not impressions.
+- **"Mastery is …"** lines in the blocks below name the content of the evidence; the two-day,
+  recognition-plus-recall frame above always applies.
 Native-language contrast notes are in the map's "Contrast notes per native language"; only the
 errors that change the teaching are repeated here. Fidel forms are labels; all glosses are [I].
 
@@ -230,10 +258,12 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
   -ን; mastery is correct marking in a request for a specific item.
 
 #### `possessive-suffixes` · A1 · grammar
-- **Form:** -ኤ (my), -ህ (your m), -ሽ (your f), -ኡ (his), -ዋ (her), -አችን (our), -አችሁ (your pl),
-  -አቸው (their, and polite); the emphatic የእኔ [V-doc: map, partly I].
+- **Form:** -ኤ (my), -ህ (your m), -ሽ (your f), -ዎ (your, polite), -ኡ (his), -ዋ (her), -አችን
+  (our), -አችሁ (your pl), -አቸው (their, and polite his/her); the emphatic የእኔ [V-doc: map, partly
+  I].
 - **Meaning and use:** my name, my house, his mother; gendered "your" from the first lesson.
-- **Typical errors:** en, fr, es: a separate possessive word; wrong gender on "your".
+- **Typical errors:** en, fr, es: a separate possessive word; wrong gender on "your"; -አችሁ for
+  polite "your" instead of -ዎ.
 - **Teach and test:** name and family cards; test by suffixing known nouns for pictured owners;
   mastery is a correct "my name is" frame and one gendered "your".
 
@@ -247,12 +277,13 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 
 #### `prepositions-and-postpositions-am` · A1 · grammar
 - **Form:** prefixed በ-, ለ-, ከ-; separate ወደ, ስለ; frames with ላይ, ውስጥ, አጠገብ, ስር around
-  the noun (በ … ላይ, በ … ውስጥ) [V-doc: map; frames I].
-- **Meaning and use:** location, direction, source, beneficiary.
+  the noun (በ … ላይ, በ … ውስጥ); the comitative ከ- … ጋር (with); also እንደ- (like) as a label
+  [V-doc: map; frames and ጋር I].
+- **Meaning and use:** location, direction, source, beneficiary, company (with my friend).
 - **Typical errors:** all: leaving out the prefix of a frame; en, fr: preposition only before the
   noun; hi: positive transfer for postpositions.
-- **Teach and test:** picture-location tasks; test by choosing frame halves; mastery is giving a
-  location with a frame in a "where is" exchange.
+- **Teach and test:** picture-location tasks; test by choosing frame halves; mastery is a typed
+  location with a frame and one ከ- … ጋር.
 
 #### `demonstratives-am` · A1 · grammar
 - **Form:** ይህ/ይሄ (this m), ይቺ/ይህች (this f), እነዚህ (these), ያ (that m), ያቺ (that f), እነዚያ
@@ -273,13 +304,15 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
   mastery is a definite adjective phrase.
 
 #### `present-future-imperfective` · A1 · grammar
-- **Form:** person prefixes (እ-, ት-, ይ-, እን-) and suffixes, with the auxiliary ending -ኣል /
-  -ኣለሁ in affirmative main clauses [V-doc: map].
+- **Form:** person prefixes (እ-, ት-, ይ-, እን-) and suffixes, with the auxiliary ending in
+  affirmative main clauses: -ኣል with he (ይሄዳል), -ኣለሁ with I (እሄዳለሁ), -ኣለ- before the other
+  person endings [V-doc: map; analysis I].
 - **Meaning and use:** habits, now, and the future; context or time words separate them.
 - **Typical errors:** en, es, fr: looking for a separate future; dropping the -ኣል ending; gender
   errors in "you".
 - **Teach and test:** chunk the frequent verbs first (go, come, want), then the paradigm by
-  person; test by conjugation tiles and by time-word contexts; mastery is a daily-routine reply.
+  person; test by conjugation tiles and by time-word contexts; mastery is a typed daily-routine
+  reply.
 
 #### `simple-past-perfective` · A1 · grammar
 - **Form:** stem with person suffixes (-ሁ, -ህ, -ሽ, zero, -ች, -ን, -ችሁ, -ኡ) [I].
@@ -300,13 +333,16 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
   addressee; mastery is correct gender across three different constructions.
 
 #### `negation-al-m` · A1 · grammar
-- **Form:** circumfix አል- … -ም (past), አይ- … -ም (present-future, with the -ኣል ending dropped);
-  አት- … in the negative imperative [V-doc: map].
+- **Form:** circumfix አል- … -ም (past), አይ- … -ም (present-future, with the -ኣል ending dropped),
+  but **አል- … -ም in the present-future 1st singular** (አይ- + እ- → አል-: አልሄድም "I don't go",
+  አላውቅም "I don't know"); አት- … in the negative imperative [V-doc: map; 1sg I].
 - **Meaning and use:** negating verbs; the copula and existential have their own negatives.
-- **Typical errors:** all: forgetting the final -ም; keeping -ኣል in the negative; confusing the
-  negative -ም with "also" -ም (B1).
-- **Teach and test:** affirmative/negative pairs; test by building the circumfix with tiles;
-  mastery is a correct negative in each tense.
+- **Typical errors:** all: forgetting the final -ም; keeping -ኣል in the negative; using አይ- with I
+  (አይ- + እ-); confusing አልሄድም (I don't go, sixth order) with አልሄደም (he didn't go, first order);
+  confusing the negative -ም with "also" -ም (B1).
+- **Teach and test:** affirmative/negative pairs; the 1sg present against 3sg past as a
+  minimal-pair item (sixth against first order of the last letter); mastery is a correct typed
+  negative in each tense, including the 1sg present.
 
 #### `imperatives-am` · A1 · grammar
 - **Form:** to a man, a woman, a group and the polite form (ሂድ, ሂጂ, ሂዱ, ይሂዱ); negative with
@@ -335,11 +371,13 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
   mastery is using one after ፈለገ.
 
 #### `want-and-can` · A1 · grammar
-- **Form:** infinitive + ፈለገ (want), infinitive + ቻለ (can) in their person forms [V-doc: map].
-- **Meaning and use:** basic desire and ability; wanting someone else to act uses እንዲ- (A2).
+- **Form:** infinitive + ፈለገ (want), infinitive + ቻለ (can) in their person forms (labels)
+  [V-doc: map].
+- **Meaning and use:** basic desire and ability; wanting someone else to act uses እንዲ- (A2);
+  wanting to become uses መሆን (`past-copula-neber`).
 - **Typical errors:** es, fr, pt-BR, en: verb order (modal first); finite verb instead of infinitive.
-- **Teach and test:** preference and ability questions; test by order and form; mastery is a free
-  answer with each.
+- **Teach and test:** preference and ability questions; test by order and form; mastery is a typed
+  free answer with each.
 
 #### `and-ena-na` · A1 · grammar
 - **Form:** እና between words; suffix -ና on the first item; -ም for "also" and in lists [V-doc: map].
@@ -377,16 +415,21 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 - **Errors:** en, es, fr: forgetting the six-hour offset of the Ethiopian clock; mixing ሰዓት (hour)
   with time of day [I].
 - **Teach and test:** listening to prices and times, then typing digits; mastery is a correct
-  price and time from audio and one spoken price.
+  price and time chosen from audio (recognition) and a price typed from audio (recall), on two
+  days.
 
 #### `ethiopian-time-and-calendar` · A1 · vocabulary
-- **Scope:** the day starting at about 6 a.m. (hour 1 of the day); 13 months; the Ethiopian year
-  about seven to eight years behind the Gregorian; ዓ.ም in dates [V-doc: map, V-att EBC titles].
+- **Scope:** hours counted from about 6 a.m.: 7 a.m. is 1 o'clock (ከጠዋቱ 1 ሰዓት as a label), 12
+  noon is 6 o'clock, 6 p.m. is 12 o'clock (add or subtract six hours); 13 months; the Ethiopian
+  year about seven to eight years behind the Gregorian; ዓ.ም in dates [V-doc: map, V-att EBC
+  titles; hour mapping I].
 - **Each entry carries:** both systems side by side; Okiri never marks either as wrong.
 - **Errors:** all native languages: converting the wrong way; reading a 7 o'clock bulletin as 7
   a.m.
-- **Teach and test:** conversion drills with real broadcast titles (recognition), then fixing an
-  appointment saying which system; mastery is converting a time and a date both ways.
+- **Teach and test:** at A1, reading an Ethiopian clock time (typed as an international time) and
+  recognising a ዓ.ም date; mastery is those two on two days. Full date conversion (months,
+  Pagume, the September new year) is practised and proved at A2 in
+  `invitations-and-arrangements` (resolver pass, review B9).
 
 #### `family-vocab` · A1 · vocabulary
 - **Scope:** parents, siblings, children, grandparents, uncles and aunts, in-laws; kin terms used
@@ -460,7 +503,9 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 - **Scope:** days (ሰኞ … እሁድ/እሑድ), the 13 Ethiopian months (መስከረም … ጳጉሜ), seasons, with
   Gregorian equivalents [V-doc: map].
 - **Each entry carries:** both spellings of homophone forms; the Gregorian span.
-- **Teach and test:** calendar matching; mastery is giving a date in the Ethiopian calendar.
+- **Teach and test:** weekday names need no conversion and come first; calendar matching for the
+  months; mastery is typed recall of the weekdays and recognition of the months (date arithmetic
+  is not asked here; see `ethiopian-time-and-calendar`).
 
 #### `common-adjectives` · A1 · vocabulary
 - **Scope:** big, small, good, beautiful, many, new, old, hot, cold and their opposites
@@ -500,7 +545,7 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 #### `script-sixth-order` · A1 · pronunciation
 - **Contrast:** the sixth order writes a bare consonant or consonant + ɨ, and the script does not
   say which; 37.8% of letters [V-doc: map, M].
-- **Scoring:** read-aloud on words with and without the vowel; the romanisation aid shows ə only
+- **Scoring:** read-aloud on words with and without the vowel; the romanisation aid shows ɨ only
   where it is said.
 - **Teach and test:** listen-then-read pairs; mastery is reading frequent suffix letters (ን, ት, ም)
   without adding vowels.
@@ -512,8 +557,8 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 
 #### `script-derived-rows` · A1 · pronunciation
 - **Contrast:** rows formed from another by an added stroke (ሰ/ሸ, ተ/ቸ, ነ/ኘ, ዘ/ዠ, ደ/ጀ, በ/ቨ,
-  ከ/ኸ) [V-doc: map, I, verify against a primer].
-- **Scoring:** recognition of pairs; read-aloud.
+  ከ/ኸ, ጠ/ጨ) [V-doc: map, I, verify against a primer].
+- **Scoring:** recognition of pairs; dictation as recall.
 - **Teach and test:** pair cards; mastery is telling each pair apart in words.
 
 #### `script-remaining-rows` · A1 · pronunciation
@@ -523,11 +568,12 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 - **Teach and test:** mastery is reading one word per row.
 
 #### `script-irregular-forms` · A1 · pronunciation
-- **Contrast:** orders whose shape breaks the regular mark (for example the third and fourth
-  orders of some rows) [V-doc: map, I, verify from a school chart].
-- **Scoring:** recognition.
+- **Contrast:** orders whose shape breaks the regular mark: the second-order ሩ and ፉ (as in the
+  map), plus irregular fourth- and sixth-order shapes to be listed from a school fidel chart
+  [V-doc: map, I, verify].
+- **Scoring:** recognition; dictation as recall.
 - **Teach and test:** learnt one by one from the most frequent; mastery is reading the listed
-  forms in words.
+  forms in words. Now a prerequisite of the gate (resolver pass).
 
 #### `script-homophone-letters` · A1 · pronunciation
 - **Contrast:** ሀ ሐ ኀ ኸ (h), ሰ ሠ (s), አ ዐ (glottal stop), ጸ ፀ (s'): same sound, both spellings
@@ -583,8 +629,14 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 #### `script-reading-fluency` · A1 · pronunciation
 - **Contrast:** decoding words, signs, menus and captions at speed without romanisation; the gate
   [V-doc: map].
-- **Scoring:** timed reading of unseen real words and a short caption; romanisation off.
-- **Teach and test:** gate test; mastery threshold to be tuned on learners *(judgement)*.
+- **Scoring:** the `gate` card of `non-latin-foundation.md` §2.4 [V-doc]: 10 **known** words read
+  with the aids off, 9 of 10 right, within a time budget per script; two passes on different
+  days. Only the Ethiopic time budget is a judgement here: proposed 3 seconds per word, tuned on
+  learners *(judgement)*.
+- **Teach and test:** prerequisites now cover every A1 reading concept, including
+  `script-ejective-letters`, `script-remaining-rows`, `script-irregular-forms` and
+  `script-punctuation` (resolver pass), so ejective against plain (ጠ/ተ) is proved before the
+  gate; the gate's word sample includes ejective and labialised letters.
 
 #### `alphabet-and-spelling-aloud` · A1 · pronunciation
 - **Contrast:** the traditional order (ሀ ሁ ሂ …), chanting a row, spelling a name, naming the
@@ -596,20 +648,23 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 - **Contrast:** i, ɨ, u, e, ä, o, a; ä and ɨ are the hard ones (central vowels) [V-doc: map].
 - **Scoring:** transcript-only today (weak); vowel scoring needs Okiri's phoneme model.
 - **Teach and test:** minimal pairs by order (first against fourth, sixth against third);
-  mastery is recognition at 90% and an intelligible repeat.
+  mastery is recognition-based until phoneme scoring exists: heard-pair discrimination (choose)
+  and dictation of the vowel order (recall), on two days. Spoken repeats are practice only.
 
 #### `ejective-consonants` · A1 · pronunciation
 - **Contrast:** t', ch', k', p', s' against t, ch, k, p, s [V-doc: map].
 - **Scoring:** transcript catches only pairs that yield another word (ጠ/ተ pairs); full scoring
   later.
-- **Teach and test:** minimal-pair families by row label (ተ/ጠ, ከ/ቀ, ቸ/ጨ); mastery is
-  recognition plus one transcribed pair right.
+- **Teach and test:** minimal-pair families by row label (ተ/ጠ, ከ/ቀ, ቸ/ጨ); mastery is heard-pair
+  discrimination and dictation of the right row, on two days; a transcribed spoken pair is
+  practice until phoneme scoring exists.
 
 #### `gemination-contrast` · A1 · pronunciation
 - **Contrast:** single against double consonant changes the word (አለ alä/allä) [V-doc: map].
-- **Scoring:** transcript cannot see length when the word survives; scored later on the card.
-- **Teach and test:** pairs from the gemination lexicons; mastery is recognition and an
-  intelligible repeat of three pairs.
+- **Scoring:** no recogniser outputs gemination (§3), so a spoken repeat cannot be scored today.
+- **Teach and test:** pairs from the gemination lexicons; mastery is recognition-based until
+  phoneme scoring exists: heard-pair discrimination on three pairs and choosing the meaning from
+  audio, on two days. Repeats are practice only.
 
 #### `question-intonation` · A1 · pronunciation
 - **Contrast:** statement against yes/no question by final melody [V-doc: map, contour (verify)].
@@ -621,8 +676,11 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 - **Situation:** first meetings: name (ስሜ frame), origin, job, family, and the questions asked
   back.
 - **Frame by label:** possessive suffix + name + copula; origin with ከ- … ነኝ; job with the copula.
+  Prerequisites now include `possessive-suffixes` and `prepositions-and-postpositions-am`
+  (resolver pass), so the ስሜ and ከ- frames are taught, not only chunked.
 - **Register boundary:** polite you to elders and officials; familiar to peers.
-- **Teach and test:** role play with gendered addressees; mastery is a four-part introduction.
+- **Teach and test:** role play with gendered addressees; mastery is a four-part typed
+  introduction (feed) or the same in a Talk scene.
 
 #### `likes-and-dislikes` · A1 · phrasing
 - **Situation:** food, music, sport preferences.
@@ -643,25 +701,32 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 
 #### `relaying-simple-information` · A1 · phrasing
 - **Situation:** passing on a time, price, place or name from a sign or a person (mediation).
-- **Frame by label:** the fact + the converted time where needed.
-- **Teach and test:** read a sign, tell a friend in English or Amharic; mastery is a correct relay
-  with Ethiopian time converted.
+- **Frame by label:** the fact + the clock time read where needed.
+- **Teach and test:** read a sign, tell a friend in English or Amharic; mastery is a correct typed
+  relay with an Ethiopian clock time read correctly (no date conversion at A1).
 
 #### `greetings-politeness` · A1 · register
 - **Situation:** hello, time-of-day greetings by gender and number of the person greeted, how are
-  you and its answers, thanks, goodbye (ሰላም, ጤና ይስጥልኝ, እንደምን, ደህና ነኝ, አመሰግናለሁ
-  [V-doc: map]).
+  you and its answers, thanks, goodbye (ሰላም, ጤና ይስጥልኝ, እንደምን, ደህና + copula 1sg,
+  አመሰግናለሁ [V-doc: map]). The "and you?" reply uses the -ስ clitic, taught here as a chunk
+  before `topic-and-discourse-clitics-am` (B1).
 - **Register boundary:** ሰላም everywhere; ጤና ይስጥልኝ more formal [I]; greetings are long and
   repeated with elders.
 - **Typical errors:** gendered greeting forms misapplied; cutting the exchange short.
-- **Teach and test:** greeting sequences by addressee; mastery is a full exchange with an elder.
+- **Teach and test:** greeting sequences by addressee; recall by typed reply to a recorded
+  greeting; mastery is a full exchange with an elder (**Talk scene**), after typed recall on two
+  days.
 
 #### `polite-you-ersso` · A1 · register
-- **Situation:** strangers, elders, officials: እርስዎ with plural-like verb forms (ነዎት, እባክዎ)
-  [V-doc: map].
+- **Situation:** strangers, elders, officials: እርስዎ with **3rd-person-plural verb agreement**
+  (the ይሄዳሉ and ሄዱ types; polite command ይሂዱ), the polite copula ነዎት and the possessive -ዎ
+  (እባክዎ) [V-doc: map; agreement I, Leslau 2000].
 - **Register boundary:** default with strangers; familiar forms with peers and children.
-- **Typical errors:** es, fr, pt-BR, hi transfer the T/V idea well; en learners forget it.
-- **Teach and test:** addressee-switch drills; mastery is polite forms throughout a role play.
+- **Typical errors:** fr, hi (and en learners taught "you plural = polite"): 2nd-person-plural
+  forms (-ኣችሁ, ናችሁ) with እርስዎ, because vous and आप are 2pl in form; en learners forget it.
+- **Teach and test:** addressee-switch drills; recognition and typed recall of the polite verb
+  and copula; mastery evidence is typed polite forms in two items on two days, then polite forms
+  throughout a short role play (**Talk scene**).
 
 #### `titles-and-address-terms` · A1 · register
 - **Situation:** አቶ, ወይዘሮ, ወይዘሪት before the first name; kin-style terms for older strangers
@@ -670,11 +735,13 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 - **Teach and test:** name-card tasks; mastery is addressing three people correctly.
 
 #### `religious-everyday-formulas` · A1 · register
-- **Situation:** thanks-to-God answers in greetings (እግዚአብሔር ይመስገን), used by Christians;
-  Muslim equivalents recognised [V-doc: map, I].
+- **Situation:** thanks-to-God answers in greetings: the Christian እግዚአብሔር ይመስገን, the short
+  faith-neutral ተመስገን, and the Muslim Arabic-origin formula (al-hamdu lillah type, written in
+  fidel; spelling to verify) [V-doc: map; I].
 - **Register boundary:** recognised and used naturally, never required; Okiri never asks the
   learner's faith.
-- **Teach and test:** recognition in greeting audio; mastery is understanding the answer.
+- **Teach and test:** **recognition only** (on the map's list since the resolver pass): recognition
+  in greeting audio on two days; no recall or production is asked.
 
 ### A2
 
@@ -698,27 +765,34 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
   a three-step chain.
 
 #### `present-progressive-eye` · A2 · grammar
-- **Form:** እየ- + imperfective + ነው (and person forms of the copula) [V-doc: map].
+- **Form:** እየ- + imperfective + ነው (and person forms of the copula), as a label [V-doc: map].
 - **Meaning and use:** happening now; with ነበር for past progressive.
 - **Typical errors:** using it for habits; dropping the copula.
-- **Teach and test:** "what is X doing" picture tasks; mastery is contrasting habit and now.
+- **Teach and test:** "what is X doing" picture tasks; mastery is contrasting habit and now in
+  typed answers.
 
-#### `past-copula-neber` · A2 · grammar *(re-described 9 Dec 2026)*
+#### `past-copula-neber` · A2 · grammar *(re-described 9 Dec 2026, twice)*
 - **Form:** ነበር / ነበረ as past of ነው and አለ; after the imperfective for past habit and past
-  progressive; after the converb for the past perfect (ሄዶ ነበር type) [V-doc: map; perfect I].
-- **Meaning and use:** "was", "used to", "was doing", "had done"; frequent (FW2 4,123) [V computed].
-- **Typical errors:** learners inflect ነበር for person where speakers often leave it invariant
-  [I] (verify how much variation is accepted).
-- **Teach and test:** then-and-now tasks; mastery is one past habit and one past perfect produced.
+  progressive; after the converb for the past perfect (converb + ነበር); **ሆነ** for the copula's
+  missing forms: the future ይሆናል (will be), the infinitive መሆን, become (ሆነ, ሆኗል) [V-doc:
+  map; perfect and ሆነ I].
+- **Meaning and use:** "was", "used to", "was doing", "had done", "will be", "to be", "became";
+  ነበር is frequent (FW2 4,123) [V computed].
+- **Typical errors:** as copula or existential ነበር inflects for person (ነበርኩ, ነበረች…); as an
+  auxiliary after the imperfective or converb it is normally invariant 3sg ነበር [I]: learners
+  mix the two uses. Learners also try to put ነው in the future or the infinitive.
+- **Teach and test:** then-and-now tasks; "will be" and "want to be" cards with ይሆናል and መሆን;
+  mastery is one typed past habit, one past perfect and one ይሆናል "will be".
 
 #### `object-suffixes-on-verbs` · A2 · grammar
-- **Form:** object pronouns as verb suffixes (-ኝ, -ህ, -ሽ, -ው/-ት, -ን…), gender-marked for you,
-  him, her [I].
+- **Form:** object pronouns as verb suffixes (-ኝ, -ህ, -ሽ, -ው, -(ኣ)ት (her, -at), -ን…),
+  gender-marked for you, him, her [I].
 - **Meaning and use:** "he saw me", "I told her"; definite objects are often doubled by the
   suffix [I].
 - **Typical errors:** separate object pronouns (en, fr partly); gender of "you"; suffix order with
   subject endings.
-- **Teach and test:** who-did-what-to-whom pictures; mastery is two correct object suffixes.
+- **Teach and test:** who-did-what-to-whom pictures; mastery is two correct typed object
+  suffixes.
 
 #### `prepositional-suffixes-l-b` · A2 · grammar
 - **Form:** -ል- (for, to the benefit of) and -ብ- (against, to the loss of) + person on the verb
@@ -742,11 +816,25 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 - **Typical errors:** using a separate "when" word; wrong person prefix.
 - **Teach and test:** routine descriptions; mastery is one when-clause per person tested.
 
-#### `conditional-ke` · A2 · grammar
+#### `conditional-ke` · A2 · grammar *(re-described 9 Dec 2026)*
 - **Form:** ከ- on the perfective (ከሄደ) [V-doc: map].
-- **Meaning and use:** real conditions, also future "if/when he goes".
-- **Typical errors:** using the imperfective after "if" (en, es, fr).
-- **Teach and test:** if-then plan cards; mastery is a produced condition.
+- **Meaning and use:** "if/once", for a condition seen as realised or about to be; the narrower
+  pattern. The ordinary "if" for real and unreal conditions is ቢ- + imperfective
+  (`hypothetical-conditional-bi`, now also A2) [I, Leslau 1995/2000; verify].
+- **Typical errors:** using the imperfective after ከ- (en, es, fr); treating ከ- as the only "if"
+  and then mis-parsing ቢ- conditionals.
+- **Teach and test:** if-then plan cards, contrasted with ቢ-; mastery is a typed ከ- condition.
+
+#### `hypothetical-conditional-bi` · A2 · grammar *(re-levelled B1 → A2 and re-described, 9 Dec 2026)*
+- **Form:** ቢ- (with he), ብ- (with I), ብት-, ብን- … on the imperfective (ቢሄድ, ብሄድ types)
+  [V-doc: map; ብሄድ zero in both samples; analysis I, verify]; with -ም for "even if".
+- **Meaning and use:** the general conditional, for real and hypothetical "if"; the most frequent
+  "if" in speech [I]. The past counterfactual (ቢ- … ኖሮ, main clause ነበር) is B2
+  (`counterfactual-past-am`).
+- **Typical errors:** avoiding ቢ- in everyday real conditions because it was taught as "unreal";
+  using ከ- everywhere; es, fr, pt-BR look for a separate mood.
+- **Teach and test:** recognise ቢ- in plans and offers, then produce it; mastery is one typed real
+  and one typed hypothetical ቢ- condition.
 
 #### `purpose-endi` · A2 · grammar
 - **Form:** እንዲ- + imperfective (እንዲሄድ) [V-doc: map].
@@ -757,10 +845,11 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 
 #### `obligation-allebet` · A2 · grammar *(re-described 9 Dec 2026)*
 - **Form:** infinitive + አለ + -ብ- + person (አለብኝ); need: ያስፈልጋል with an object suffix
-  (ያስፈልገኛል type) [V-doc: map; V computed: FW2 ያስፈልጋል 342].
+  (ያስፈልገኛል type) [V-doc: map; V computed: FW2 ያስፈልጋል 342]. `prepositional-suffixes-l-b` is
+  now a prerequisite (resolver pass), so the -ብ- suffix is taught first.
 - **Meaning and use:** must, have to; need (a thing or an action).
 - **Typical errors:** a separate "must" verb; agreement with the subject instead of the suffix.
-- **Teach and test:** duty lists and shopping needs; mastery is one must and one need.
+- **Teach and test:** duty lists and shopping needs; mastery is one typed must and one need.
 
 #### `intention-li-new` · A2 · grammar
 - **Form:** ሊ- + imperfective + ነው (and person forms) [V-doc: map].
@@ -790,11 +879,11 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 - **Teach and test:** chunk the three most frequent states first; mastery is stating two states.
 
 #### `compound-verbs-ale` · A2 · grammar
-- **Form:** a fixed word + አለ (say) or አደረገ (do) as one verb (ዝም አለ, be quiet) [V-doc: map;
+- **Form:** a fixed word + አለ (say) or አደረገ (do) as one verb (ዝም + አለ, be quiet) [V-doc: map;
   ዝም 122 in FW2, V computed].
 - **Meaning and use:** very frequent in speech; ideophones (C1) use the same frame.
 - **Typical errors:** reading አለ as "said" or "there is".
-- **Teach and test:** learn as lexical chunks; mastery is using three compounds.
+- **Teach and test:** learn as lexical chunks; mastery is three compounds used in typed answers.
 
 #### `reflexive-ras` · A2 · grammar
 - **Form:** ራስ + possessive suffix (ራሴ, ራሱ, ራሷ…) [V-doc: map].
@@ -886,9 +975,12 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 - **Teach and test:** read-the-loan tasks; mastery is reading and typing five loans.
 
 #### `script-ethiopic-numerals` · A2 · pronunciation
-- **Contrast:** Ethiopic number signs (፩ ፪ ፲ ፻ ፼), additive, no zero [V-doc: map].
+- **Contrast:** Ethiopic number signs (፩ ፪ ፲ ፻ ፼), multiplicative-additive: ፻ (100) and ፼
+  (10,000) are multiplied by the sign before them, so a year reads as 20 × 100 + 19; no zero
+  [V-doc: map; system I].
 - **Scoring:** recognition only.
-- **Teach and test:** dates and chapter numbers; mastery is reading a year in Ethiopic numerals.
+- **Teach and test:** dates and chapter numbers; mastery is reading a year in Ethiopic numerals
+  (choose the Western year) on two days.
 
 #### `script-rare-letters` · A2 · pronunciation
 - **Contrast:** rows below 0.1% and letters for other Ethiopian languages [V-doc: map].
@@ -916,8 +1008,9 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 - **Contrast:** kʷ, gʷ, k'ʷ, hʷ and consonant + wa against consonant + o/u (ቋንቋ, ጓደኛ, ኳስ,
   ኋላ) [V computed: FW2 276, 93, 729, 174].
 - **Scoring:** transcript only where a different word results; otherwise later.
-- **Teach and test:** listen-and-choose between rounded and plain; mastery is recognition and an
-  intelligible repeat.
+- **Teach and test:** listen-and-choose between rounded and plain; mastery is heard-pair
+  discrimination and dictation on two days; spoken repeats are practice until phoneme scoring
+  exists.
 
 #### `everyday-connectors` · A2 · phrasing
 - **Situation:** linking ideas: ግን, ወይም, ደግሞ [V-doc: map], then, also.
@@ -929,7 +1022,9 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 - **Situation:** inviting, accepting, declining politely, fixing a time saying which clock.
 - **Frame by label:** jussive let's; polite decline with a reason.
 - **Register boundary:** insisting and refusing several times is polite in hospitality [I].
-- **Teach and test:** message exchange; mastery is fixing a time with the clock named.
+- **Teach and test:** message exchange; mastery is fixing a time with the clock named and one full
+  date converted between the Ethiopian and Gregorian calendars (moved here from
+  `ethiopian-time-and-calendar`, resolver pass).
 
 #### `online-transactions` · A2 · phrasing
 - **Situation:** ordering, paying by phone, messaging a seller.
@@ -967,7 +1062,9 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 - **Situation:** urban and diaspora mixing (ኦኬ [V-doc: map]).
 - **Register boundary:** accepted in speaking and chat, never required; flagged in formal items
   from B1.
-- **Teach and test:** recognition in vlogs; no production requirement.
+- **Teach and test:** recognition in vlogs (which English insertions natives use); recall is
+  typing the Amharic frame around a given English word (the English is never required); mastery
+  is both on two days.
 
 #### `occasion-formulas-am` · A2 · register *(added 9 Dec 2026)*
 - **Situation:** holiday and new-year wishes (እንኳን አደረሳችሁ / አደረሰን), congratulations
@@ -980,14 +1077,6 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
   ending.
 
 ### B1
-
-#### `hypothetical-conditional-bi` · B1 · grammar
-- **Form:** ብ- (ቢ- with 3rd person) on the imperfective; with ነበር in the main clause for "if it
-  had been" [V-doc: map; ብሄድ zero in both samples, verify].
-- **Meaning and use:** hypothetical and polite conditions; also "even if" with -ም.
-- **Typical errors:** using ከ- (real) for unreal conditions; es, fr, pt-BR transfer the idea of a
-  separate mood well.
-- **Teach and test:** wish and what-if tasks; mastery is one hypothetical produced.
 
 #### `concessive-bihonim` · B1 · grammar
 - **Form:** ቢሆንም (however, although), ምንም እንኳን + ቢ- verb (even though) [V-doc: map,
@@ -1035,11 +1124,15 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 - **Typical errors:** missing the prefix half of the frame.
 - **Teach and test:** sequencing tasks; mastery is all three frames.
 
-#### `without-sa-m` · B1 · grammar
-- **Form:** ሳ- + negative -ም (ሳይሄድ type) [V-doc: map, verify; ሳይሄድ 1 in FW2].
-- **Meaning and use:** without doing, before doing.
-- **Typical errors:** a separate "without" word plus infinitive.
-- **Teach and test:** mastery is one produced use.
+#### `without-sa-m` · B1 · grammar *(re-described 9 Dec 2026)*
+- **Form:** ሳ- + the negative imperfective stem (sa- + ይ-/ት-/ል-…: ሳይሄድ, ሳይበላ, ሳይመጣ types),
+  **with no final -ም** [V-doc: map, verify; ሳይሄድ 1 in FW2; analysis I, Leslau 1995]. The id
+  keeps "-m" for permanence only.
+- **Meaning and use:** without doing; before doing (before it gets dark).
+- **Typical errors:** adding -ም by analogy with `negation-al-m`; a separate "without" word plus
+  infinitive.
+- **Teach and test:** contrast with the plain negative; mastery is one typed ሳ- form in each
+  meaning.
 
 #### `complement-clauses-ende` · B1 · grammar *(re-described 9 Dec 2026)*
 - **Form:** እንደ- + verb after know, hear, say, think; question word + እንደ- verb for indirect
@@ -1057,30 +1150,36 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 - **Teach and test:** recognition first; mastery is two reciprocals.
 
 #### `possibility-yichalal` · B1 · grammar
-- **Form:** ሊሆን ይችላል, ይሆናል, ይመስለኛል [V-doc: map; ይመስለኛል FW2 126].
-- **Meaning and use:** may, might, probably, I think.
-- **Typical errors:** using ይችላል only as "can".
-- **Teach and test:** guessing tasks; mastery is two degrees of certainty.
+- **Form:** ሊ- + ሆነ + ቻለ (may, might), ይሆናል (probably), ይመስለኛል (I think), as labels and single
+  words [V-doc: map; ይመስለኛል FW2 126].
+- **Meaning and use:** may, might, probably, I think. ይሆናል also has the plain future reading
+  "will be" (`past-copula-neber`); context separates them.
+- **Typical errors:** using ይችላል only as "can"; reading every ይሆናል as "probably".
+- **Teach and test:** guessing tasks; mastery is two degrees of certainty in typed answers.
 
-#### `aspectual-auxiliaries-am` · B1 · grammar *(added 9 Dec 2026)*
-- **Form:** converb + ቆየ (has been doing a while), converb + ኖረ (has ever, experiential), infinitive
-  + ጀመረ / ጨረሰ (start, finish), ገና + negative (not yet) [V computed: FW2 ቆይቷል 151, ኖሯል 30,
-  ጀመረ 124, ገና 336; analysis I, verify].
-- **Meaning and use:** fills the gap between the simple past and the present perfect for
-  duration, experience and phase.
-- **Typical errors:** en: "have been doing" built with the progressive; ገና read as "Christmas"
-  (gemination homograph).
-- **Teach and test:** experience and progress questions; mastery is one experiential and one "not
-  yet".
+#### `aspectual-auxiliaries-am` · B1 · grammar *(added and corrected 9 Dec 2026)*
+- **Form:** experiential converb + ዐወቀ (the ያውቃል type: has ever done); inferential/mirative
+  converb + ኖረ (ኖሯል: it turns out, apparently), recognition first; inceptive infinitive + ጀመረ;
+  completive converb + ጨረሰ; durative እየ- + imperfective + ቆየ (also converb + ቆየ, did X for a
+  while); ገና + negative (not yet) [V computed: FW2 ቆይቷል 151, ኖሯል 30, ጀመረ 124, ገና 336;
+  analysis I, verify].
+- **Meaning and use:** duration, experience, inference, phase. The converb + ኖረ inferential is an
+  evidential strategy (§1 G23).
+- **Typical errors:** reading converb + ኖረ as "have ever"; en: "have been doing" built with the
+  progressive; ገና read as "Christmas" (gemination homograph).
+- **Teach and test:** experience and progress questions; inferential ኖሯል in listening first;
+  mastery is one typed experiential (ያውቃል type), one "not yet" and recognition of the
+  inferential.
 
 #### `topic-and-discourse-clitics-am` · B1 · grammar *(added 9 Dec 2026)*
 - **Form:** -ም (also, even), -ስ (as for, what about), -ማ (contrastive emphasis), እኮ (but really),
   እንጂ (not X but Y), reportative አሉ [V computed: FW2 እንጂ 987, እኮ 137, አሉ 840 (also the plural
   existential); -ስ, -ማ I].
 - **Meaning and use:** topic shift and emphasis without changing word order; አሉ marks hearsay.
+  The -ስ "and you?" of the A1 greetings was learnt there as a chunk.
 - **Typical errors:** confusing "also" -ም with the negative -ም; reading አሉ only as "there are".
-- **Teach and test:** listen for the clitic and choose the nuance; mastery is recognition at 80%
-  and one produced -ስ question *(judgement)*.
+- **Teach and test:** listen for the clitic and choose the nuance (recognition); typed recall of
+  the clitic in a gap; mastery adds one typed -ስ question *(judgement)*.
 
 #### `derivational-suffixes-am` · B1 · grammar *(added 9 Dec 2026)*
 - **Form:** -ነት (abstract noun), -ኛ / -ተኛ (person, job, language), -ዊ / -ዊት (adjective of kind
@@ -1124,8 +1223,9 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 
 #### `ejectives-in-connected-speech` · B1 · pronunciation
 - **Contrast:** keeping ejectives and geminates distinct at speed [V-doc: map].
-- **Scoring:** transcript on minimal pairs in phrases.
-- **Teach and test:** song and talk-show clips; mastery is recognition in four of five clips.
+- **Scoring:** recognition and dictation; spoken output is practice until phoneme scoring exists.
+- **Teach and test:** song and talk-show clips; mastery is picking the right word in four of five
+  clips and dictating two, on two days.
 
 #### `spoken-fillers` · B1 · phrasing
 - **Situation:** small words of talk (እኮ, ታዲያ, ማለት, እንዴ, ኧረ [V-doc: map]).
@@ -1134,7 +1234,8 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 
 #### `idioms` · B1 · phrasing
 - **Situation:** frequent idioms attested in Okiri's captions only (map attestation rule).
-- **Teach and test:** meaning-choice items; mastery is recognising ten.
+- **Teach and test:** meaning-choice items (recognition); recall is typing the missing word of an
+  attested idiom; mastery is ten idioms recognised and five recalled, on two days.
 
 #### `sequencing-a-story` · B1 · phrasing
 - **Situation:** first, then, after that, in the end with converb chains.
@@ -1155,8 +1256,9 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 
 #### `hopes-plans-ambitions` · B1 · phrasing
 - **Situation:** hoping, planning, wanting to become.
-- **Frame by label:** ሊ- intention, እንዲ- purpose.
-- **Teach and test:** future-self tasks; mastery is three plans.
+- **Frame by label:** ሊ- intention, እንዲ- purpose, infinitive መሆን + ፈለገ for wanting to become
+  (`past-copula-neber`).
+- **Teach and test:** future-self tasks; mastery is three typed plans, one with "become".
 
 #### `online-comments-and-replies` · B1 · phrasing
 - **Situation:** YouTube, Telegram, TikTok comments in fidel and romanised Amharic.
@@ -1165,7 +1267,11 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 #### `summarising-a-short-text` · B1 · phrasing
 - **Situation:** main points of a short article or clip.
 - **Frame by label:** reporting verbs and converb chains.
-- **Teach and test:** summary tasks; mastery is a summary rated adequate by the grader.
+- **Teach and test:** typed summary of a 100–150-word text in at most 40 words. Observable
+  criteria: names the two or three key points listed by the item author, uses one reporting
+  verb with አለ or a converb chain, copies no clause of more than four words from the source.
+  Graded by the frontier model with a second-model cross-check; feed path: choose the best
+  summary (recognition) plus the typed version.
 
 #### `checking-understanding` · B1 · phrasing
 - **Situation:** do you mean, did I understand right, say it again.
@@ -1202,9 +1308,10 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 #### `frequentative-stems` · B2 · grammar
 - **Form:** reduplicated stems for repeated, scattered or slight action (ሰባበረ type) [V-doc: map,
   verify; zero in FW2 today].
-- **Meaning and use:** lively narration; recognition first.
+- **Meaning and use:** lively narration.
 - **Typical errors:** reading as typos.
-- **Teach and test:** pairs of base and frequentative; mastery is recognising five.
+- **Teach and test:** **recognition only** (added to the map's list in the resolver pass, FE-21
+  exemption needed): pairs of base and frequentative; mastery is recognising five, on two days.
 
 #### `relatives-with-prepositions-am` · B2 · grammar
 - **Form:** relative with a resumptive suffix on the verb for place, instrument, beneficiary
@@ -1213,11 +1320,12 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 - **Typical errors:** omitting the resumptive; preposition left stranded (en).
 - **Teach and test:** sentence-combining with labels; mastery is two produced.
 
-#### `counterfactual-past-am` · B2 · grammar
-- **Form:** ብ-/ቢ- clause with ነበር, main clause with ነበር [V-doc: map, I].
+#### `counterfactual-past-am` · B2 · grammar *(re-described 9 Dec 2026)*
+- **Form:** if-clause ቢ- + imperfective + ኖሮ; main clause verb + ነበር [V-doc: map; I, Leslau
+  1995/2000, verify].
 - **Meaning and use:** regrets, unrealised past.
-- **Typical errors:** using ከ- conditions.
-- **Teach and test:** regret prompts; mastery is one produced counterfactual.
+- **Typical errors:** using ከ- conditions; putting ነበር instead of ኖሮ in the if-clause.
+- **Teach and test:** regret prompts; mastery is one typed counterfactual.
 
 #### `nominalised-clauses-mehon` · B2 · grammar
 - **Form:** መሆን with possessive and object suffixes (መሆኑን, መሆኑ) [V-doc: map; FW2 መሆኑ 722].
@@ -1293,7 +1401,10 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 #### `polite-disagreement` · B2 · phrasing
 - **Situation:** disagreeing while keeping face, especially with elders.
 - **Register boundary:** polite you, softeners, indirectness with elders.
-- **Teach and test:** role play with an elder; mastery is a disagreement rated polite.
+- **Teach and test:** typed reply or **Talk scene** with an elder. Observable criteria: polite
+  pronoun and 3rd-plural agreement throughout, one hedge from the taught list (ይመስለኛል, ምናልባት
+  type), an acknowledgement before the contrast, no bare imperative. Frontier model with a
+  second-model cross-check.
 
 #### `reformulating` · B2 · phrasing
 - **Situation:** in other words (ማለት [V-doc: map]).
@@ -1343,7 +1454,8 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 #### `proverbs-and-references` · C1 · vocabulary
 - **Scope:** frequent proverbs (ተረት, ምሳሌ [V-doc: map]) attested in captions or a cited
   collection.
-- **Teach and test:** meaning and use-context items; mastery is recognising ten.
+- **Teach and test:** meaning and use-context items (recognition); recall is typing the missing
+  word of an attested proverb; mastery is ten recognised and five recalled, on two days.
 
 #### `synonym-precision` · C1 · vocabulary
 - **Scope:** near-synonyms by register and connotation (Ge'ez against everyday words).
@@ -1351,7 +1463,9 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 
 #### `ideophones-and-expressive-verbs` · C1 · vocabulary
 - **Scope:** sound-symbolic words with አለ for manner, speed and sound [V-doc: map].
-- **Teach and test:** recognition in lively speech; mastery is understanding ten.
+- **Teach and test:** recognition in lively speech (choose the meaning); recall is typing the
+  attested ideophone for a described sound or manner; mastery is ten recognised and four
+  recalled, on two days.
 
 #### `expressive-intonation` · C1 · pronunciation
 - **Contrast:** melody for irony, surprise, anger, warmth.
@@ -1360,7 +1474,10 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 
 #### `debate-and-persuasion` · C1 · phrasing
 - **Situation:** persuading and rebutting.
-- **Teach and test:** debate turns; mastery is a rebuttal rated effective.
+- **Teach and test:** typed rebuttal to a 3–4-sentence position, or a **Talk scene**. Observable
+  criteria: restates the opposing point, gives one reason with ምክንያቱም or ስለ-, one
+  concession (ቢሆንም type), one conclusion marker; frontier model with a second-model
+  cross-check.
 
 #### `explaining-cultural-references` · C1 · phrasing
 - **Situation:** history, religion, songs, films.
@@ -1372,7 +1489,9 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 
 #### `irony-and-understatement` · C1 · phrasing
 - **Situation:** teasing, irony, understatement.
-- **Teach and test:** recognition then production; mastery is recognising four of five.
+- **Teach and test:** recognition (choose the intended meaning of an attested clip line);
+  recall is typing a short plain paraphrase of the intended meaning; mastery is four of five
+  recognised and two recalled, on two days.
 
 #### `steering-a-discussion` · C1 · phrasing
 - **Situation:** guiding a group with questions and summaries.
@@ -1380,7 +1499,9 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 
 #### `storytelling-and-anecdote` · C1 · phrasing
 - **Situation:** timing, voices, teret-style openings as labels.
-- **Teach and test:** anecdote telling; mastery is a story rated engaging.
+- **Teach and test:** typed anecdote (or **Talk scene**) of 6–10 clauses. Observable criteria: an
+  opening frame, at least three events in order with converb chains or ከዚያ/በኋላ, one reported
+  line with አለ, a closing line; frontier model with a second-model cross-check.
 
 #### `synthesis-of-sources` · C1 · phrasing
 - **Situation:** combining several sources.
@@ -1432,7 +1553,9 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 
 #### `connotation-and-nuance` · C2 · vocabulary
 - **Scope:** fine shades of meaning.
-- **Teach and test:** connotation judgements; mastery is 80%.
+- **Teach and test:** connotation judgements: choose the word with the stated register or shade
+  from 3–4 near-synonyms (recognition, 80% on a set of 10); recall is typing the near-synonym
+  that fits a given register; on two days.
 
 #### `rare-and-literary-lexicon` · C2 · vocabulary
 - **Scope:** literature, qene poetry, older texts (ቅኔ [V-doc: map]).
@@ -1444,9 +1567,11 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 - **Teach and test:** shadowing; no gate.
 
 #### `regional-accents` · C2 · pronunciation
-- **Contrast:** Gojjam, Gondar, Wollo, Shewa, and L2 Amharic [V-doc: map].
+- **Contrast:** Gojjam, Gondar, Wollo, rural northern Shewa (e.g. Menz; not the urban Shewa
+  model), and L2 Amharic [V-doc: map].
 - **Scoring:** recognition only.
-- **Teach and test:** accent identification; mastery is gist in regional clips.
+- **Teach and test:** accent identification; mastery is answering four of five content questions
+  on regional clips, on two days.
 
 #### `allusion-and-wordplay` · C2 · phrasing
 - **Situation:** allusions to scripture, history, songs, films.
@@ -1454,7 +1579,9 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 
 #### `building-consensus` · C2 · phrasing
 - **Situation:** guiding a group to agreement.
-- **Teach and test:** consensus simulation; mastery is one rated success.
+- **Teach and test:** **Talk scene** with two simulated speakers. Observable criteria: summarises
+  each position, names the shared point, proposes one compromise with a jussive (let's), checks
+  agreement with a question; frontier model with a second-model cross-check.
 
 #### `explaining-how-a-text-works` · C2 · phrasing
 - **Situation:** a text's slant, register, irony.
@@ -1462,7 +1589,9 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 
 #### `fine-modification` · C2 · phrasing
 - **Situation:** precise qualification and degree.
-- **Teach and test:** rewrite-with-precision tasks; mastery is three.
+- **Teach and test:** rewrite-with-precision tasks: given a plain statement and a target degree,
+  add the matching qualifier from the taught set (degree words, hedges, ብቻ/እንኳ type); mastery
+  is three correct typed rewrites, checked against the item's answer set.
 
 #### `genre-conventions` · C2 · phrasing
 - **Situation:** letters, reports, speeches, eulogies, wedding speeches.
@@ -1470,11 +1599,17 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 
 #### `managing-online-friction` · C2 · phrasing
 - **Situation:** calming conflict, hostile comments.
-- **Teach and test:** de-escalation replies; mastery is a reply rated calming.
+- **Teach and test:** typed de-escalation reply to a hostile comment. Observable criteria: no
+  insult or sarcasm, acknowledges the poster's point, polite or neutral address, one
+  de-escalating move (offer to continue privately, correct a fact neutrally); frontier model with
+  a second-model cross-check.
 
 #### `self-repair-and-restructuring` · C2 · phrasing
 - **Situation:** restructuring mid-sentence smoothly.
-- **Teach and test:** spoken tasks with interruptions; mastery is fluent repair.
+- **Teach and test:** typed items that interrupt a sentence and ask the learner to restart it
+  with ማለቴ or a reformulation marker and a grammatical new frame; **Talk scene** for the spoken
+  version. Observable criteria: the repair marker, a complete clause after it, agreement intact.
+  Fluency itself is not scored.
 
 #### `social-meaning-of-variation` · C2 · register
 - **Situation:** what accent, mixing and slang say about a speaker.
@@ -1489,16 +1624,18 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 - **Teach and test:** mediation scenarios; mastery is a balanced mediation.
 
 #### `regional-varieties-recognition-am` · C2 · register
-- **Situation:** regional words and forms in songs and regional media [V-doc: map].
+- **Situation:** regional words and forms in songs and regional media (Gojjam, Gondar, Wollo,
+  rural northern Shewa) [V-doc: map].
 - **Register boundary:** recognition only.
-- **Teach and test:** recognition items; mastery is gist.
+- **Teach and test:** recognition items (choose the standard equivalent of a regional form);
+  mastery is four of five, on two days.
 
 ---
 
 ## §3 Pronunciation, tone and phoneme notes
 
 **Inventory** [V-doc: map "Pronunciation inventory notes", from Wikipedia (secondary) and I]:
-- **Vowels:** seven, one per fidel order: i, ɨ, u, e, ä (ə), o, a. The central ä and ɨ are the hard
+- **Vowels:** seven, one per fidel order: i, ɨ, u, e, ä, o, a (the learner romanisation writes the sixth order ɨ, not ə; map judgement call 3). The central ä and ɨ are the hard
   ones; ɨ is also the epenthetic vowel that breaks clusters and is not shown by the script
   (`seven-vowels-am`, `script-sixth-order`).
 - **Consonants:** plain stops and affricates against ejectives (p/p', t/t', ch/ch', k/k', s/s');
@@ -1555,9 +1692,12 @@ the **primary ranking source is FineWeb-2 `amh_Ethi`, spam-filtered and lemmatis
 **WAXAL `amh` transcripts as a spoken check column held server-side only**. When the pool target
 is met, pool counts become primary and FineWeb-2 drops to the written column.
 
-**Why not the spoken set as primary** [V computed today]:
+**Why not the spoken set as primary** (counts [V computed today]; the reading of them is [I,
+inferred from counts]):
 - WAXAL `amh` (44,354 utterances, 618 speakers, 1,186,929 Ethiopic tokens, 89,581 folded form
-  types) is **picture-description speech**: its top content words are colour words (ነጭ 7,111,
+  types) **looks like prompted picture-description speech** from its counts, although the card
+  calls the set "transcribed natural speech" [V, reviewer B]; the collection protocol in the
+  WAXAL paper is still to be checked (§5 item 15). Its top content words are colour words (ነጭ 7,111,
   ቀለም 6,264, አረንጓዴ 5,228) and prompt words (ይታያል "is seen" 3,853, በምስሉ "in the picture"
   2,848). First and second person are nearly absent: እኔ 65 tokens (55 per million) against 766 in
   filtered FineWeb-2 (504 per million); አንቺ 0 against 30.
@@ -1587,15 +1727,37 @@ is met, pool counts become primary and FineWeb-2 drops to the written column.
   filter, ቪዲዮ ("video") falls from 4th to 729th. The full `amh_Ethi` set has 239.9M words
   [V-doc: brief S14]; the build uses all of it, not the test split.
 
-**Spoken check column: WAXAL `amh_asr`**, https://huggingface.co/datasets/google/WaxalNLP.
+**Spoken check columns.** Preferred: the CC BY sets, which carry no share-alike.
+- **Leyu Amharic dialect corpora** (https://huggingface.co/datasets/leyu-amharic/leyu-amharic-addis-ababa-dialect
+  and the Gojjam, Gondar, Wello and Shewa sets): licence `cc-by-4.0` in the Hugging Face API
+  metadata, checked today (https://huggingface.co/api/datasets/leyu-amharic/leyu-amharic-addis-ababa-dialect,
+  9 December 2026) [V]. Mobile-recorded read speech, 8 kHz, Addis Ababa 123.71 h [V-doc: brief
+  S12]; provenance to check [V-doc: brief]. Transcripts not yet counted.
+- **BDU speech** (https://huggingface.co/datasets/chappM/amharic-bdu-asr): licence `cc-by-4.0`,
+  checked today in the API metadata (https://huggingface.co/api/datasets/chappM/amharic-bdu-asr)
+  [V]. Read speech, 36,040 utterances [V-doc: brief S12]. Transcripts not yet counted.
+- Because both are **read** speech, neither fixes the register problem on its own; they replace
+  WAXAL as the default spoken check column because they add no share-alike. Counting them is the
+  next step (§5 item 14).
+
+**Learner-text check column for A1–A2 (CC BY, no share-alike)** [V-doc:
+`docs/content-sources/by-language/african-creole.md` §1 and §10, measured 8–9 Dec]: African
+Storybook Amharic (297 books, the CC BY 4.0 ones only), Global Storybooks Amharic (40 stories, 39
+with audio; filter out the 11 BY-NC stories), StoryWeaver Amharic (110). Use: check that the A1–A2
+bands contain the words children's and learner text needs. Not yet counted (§5 item 14).
+
+**Not used for ranking:** the VOA Amharic archive (public domain [V-doc: `open-archives.md`],
+frozen) is news register, kept for B1+ clips, not for the A1 band.
+
+**WAXAL `amh_asr`** (optional third check column), https://huggingface.co/datasets/google/WaxalNLP.
 - **Licence checked at the source today:** the card's front matter lists `cc-by-sa-4.0` and
   `cc-by-4.0`; its ASR provider table reads "Digital Umuganda | Fula, Lingala, Shona, Malagasy,
   Amharic, Oromo, Sidama, Tigrinya, Wolaytta | `CC-BY-SA-4.0`", and the card says "Please check
   the license for the specific languages you are using" [V]. Amharic is therefore **CC BY-SA 4.0**.
-- **Use:** server-side only, to raise spoken items the web under-ranks (greetings, first and second
-  person) and to flag web-only items; never bundled.
+- **Use:** server-side only, and only to influence the server-side ordering of what to teach
+  (`vocabulary-frequency-plan.md` §1.2 case A); it never feeds a rank column that ships.
 
-**Not chosen, checked today:** wordfreq has no Amharic in its language table [V]; FrequencyWords
+**Not chosen as rank sources, checked today:** wordfreq has no Amharic in its language table [V]; FrequencyWords
 (content CC BY-SA 4.0 [V]) has no `content/2018/am` list (HTTP 404) [V], and OpenSubtitles has only
 3,011 Amharic–English pairs anyway [V-doc: brief S15]; Leipzig Corpora Collection could not be
 checked (anti-bot page) and stays unverified; Amharic Wikipedia (CC BY-SA) is encyclopaedic, not
@@ -1615,7 +1777,9 @@ word characters; Ethiopic punctuation U+1360–U+1368 as separators).
 1. NFC; remove ZWJ/ZWNJ and the combining marks U+135D–U+135F.
 2. Fold homophone rows by row and order: ሐ ኀ ኸ → ሀ, ሠ → ሰ, ዐ → አ, ፀ → ጸ; first and fourth
    orders of the h and glottal rows folded (ሀ/ሃ, አ/ኣ). Today's count script applies this fold;
-   it merged ሥራ/ስራ, ነፃነት/ነጻነት and similar pairs [V computed].
+   it merged ሥራ/ስራ, ነፃነት/ነጻነት and similar pairs [V computed]. **The fold is for counting
+   only:** ኧ in interjections (ኧረ, `spoken-fillers`) is read as a glottal ä, not ha, and the
+   ኸ→ሀ fold must not be used to grade reading aloud.
 3. Ethiopic punctuation and the word divider ፡ are separators; :: and . are full stops.
 4. Spoken/written variants (ይሄ/ይህ) kept as separate forms but linked to one lemma.
 5. Latin-script spans tagged English and not counted as Amharic lemmas; English words written in
@@ -1629,7 +1793,7 @@ word characters; Ethiopic punctuation U+1360–U+1368 as separators).
 
 | Level | Cumulative target | Rank band (lemmas) | Source of the band |
 |---|---|---|---|
-| A1 | ~1,000 | 1–1,000 | FineWeb-2 filtered, re-weighted by WAXAL for spoken items; hand lists pinned |
+| A1 | ~1,000 | 1–1,000 | FineWeb-2 filtered (the rank); server-side ordering checked against the CC BY spoken (Leyu, BDU) and learner-text columns; hand lists pinned |
 | A2 | ~2,000 | 1,001–2,000 | same, checked against the first pool captions |
 | B1 | ~3,000 | 2,001–3,000 | FineWeb-2 + pool captions |
 | B2 | ~5,000 | 3,001–5,000 | FineWeb-2 (news register is fine here) + pool |
@@ -1637,33 +1801,49 @@ word characters; Ethiopic punctuation U+1360–U+1368 as separators).
 | C2 | ~10,000+ | 7,501–10,000+ | same, low confidence |
 
 **Share-alike consequence** (`vocabulary-frequency-plan.md` §1.2 [V-doc]):
-- **FineWeb-2 (ODC-By, no share-alike):** a rank used only on the server needs nothing. A rank
-  table bundled in the app is a publicly conveyed Derivative Database: ship it with the ODC-By
-  notice and licence URI and the FineWeb-2 attribution (§4.2); any public use of a Produced Work
-  carries a "content obtained from FineWeb-2" notice (§4.3). No obligation to release Okiri's
-  glosses, lessons or code.
-- **WAXAL (CC BY-SA 4.0):** kept server-side, nothing is triggered. If a WAXAL-derived column were
-  ever bundled, that file alone must be released under CC BY-SA 4.0 with credit to Digital
-  Umuganda and Google, a "modified" notice and a DRM-free copy. Keep glosses in a separate file.
+- **FineWeb-2 (ODC-By 1.0):** no share-alike on Produced Works (lessons, glosses, apps). A
+  publicly conveyed Derivative Database, such as a bundled rank table, stays under ODC-By: it may
+  be conveyed "only under the terms of this License" with the licence or its URI (§4.2(a)), and
+  recipients get it on the same terms (§4.4) [V, ODC-By 1.0 as quoted by reviewer B today]. Public
+  use of a Produced Work carries the §4.3 notice, worded on the §4.3(a) model: "Contains
+  information from FineWeb-2 (https://huggingface.co/datasets/HuggingFaceFW/fineweb-2), which is
+  made available under the ODC Attribution License (https://opendatacommons.org/licenses/by/1-0/)."
+  The map's rule that ranks stay server-side is preferred; then only the §4.3 notice applies.
+- **Common Crawl terms of use** (https://commoncrawl.org/terms-of-use, last updated 7 March 2024):
+  reviewer B read §1–3 today and found no non-commercial term, and that crawled content stays its
+  originator's responsibility [V, reviewer B]; this supports keeping counts only.
+- **Any bundled table is built from FineWeb-2 counts only.** WAXAL (CC BY-SA 4.0) or any other
+  BY-SA set may influence only the server-side ordering of what is taught; it never enters a
+  shipped rank column, because one file cannot meet both ODC-By §4.2(a)/§4.4 and CC BY-SA
+  §3(b). Combining ODC-By and BY-SA data in one derived database is a question for counsel (§5
+  item 16).
+- **Leyu, BDU, ASb, Global Storybooks, StoryWeaver (CC BY 4.0):** attribution only; credit in
+  About → Credits if a derived column is ever used publicly.
 - **Pool captions:** Okiri's own counts; no third-party licence on counts [V-doc: brief §2.1].
 
-**If FineWeb-2 were questioned:** Okiri's own pool captions (≥ 2M words) plus WAXAL server-side
-would clear on their own; a commissioned transcription of licensed Amharic audio would remove all
+**If FineWeb-2 were questioned:** Okiri's own pool captions (≥ 2M words) plus the CC BY spoken
+sets (Leyu, BDU) would clear on their own; a commissioned transcription of licensed Amharic audio would remove all
 third-party terms.
 
 ---
 
 ## §5 Open questions and owner decisions
 
-1. **Primary source order.** This file makes spam-filtered FineWeb-2 the interim primary ranking
-   source; `docs/languages/am.md` §2.1 says web text is "never the ranking source" and puts WAXAL
-   first among third-party seeds. Today's measurement (WAXAL is picture description) is the
-   reason; the owner or resolver should confirm and update the brief (not edited by session 8).
+1. **Primary source order.** This file and, since the resolver pass, the map's "Vocabulary targets
+   per level" make spam-filtered FineWeb-2 the interim primary ranking source;
+   `docs/languages/am.md` §2.1 still says web text is "never the ranking source" and puts WAXAL
+   first among third-party seeds. The reason is today's measurement (WAXAL's counts look like
+   prompted description speech). The owner should confirm, and the brief be updated (not edited by
+   session 8).
 2. **README index row.** `docs/curriculum/README.md` lists am as 70 | 42 | 33 | 27 | 21 | 16 | 209;
-   after today it is 71 | 47 | 36 | 27 | 21 | 16 | 218. Session 8 may not edit that file.
+   after today (resolver re-level included) it is 71 | 48 | 35 | 27 | 21 | 16 | 218. Session 8 may not edit that file.
 3. **New concepts' forms and readings:** counts are [V computed]; glosses and analyses are [I],
-   especially the aspectual auxiliaries (ኖረ experiential, whether ዋለ/አደረ belong), the clitics -ስ
-   and -ማ, verb type labels A/B/C, and condolence formulas.
+   especially the aspectual auxiliaries (corrected by the resolver: experiential converb + ዐወቀ,
+   inferential converb + ኖረ; whether ዋለ/አደረ belong), the clitics -ስ and -ማ, verb type labels
+   A/B/C, and condolence formulas. The resolver's corrections (ሳ- without -ም, ቢ- as the general
+   if, ቢ- … ኖሮ … ነበር, 1sg አል-, polite 3pl agreement with ነዎት and -ዎ, ሆነ as the suppletive
+   copula, the multiplicative numerals) are also [I] and need a page reading of Leslau 1995 or
+   2000.
 4. **Answering negative yes/no questions:** which answer word confirms a negative statement.
 5. **Contours** for questions, focus and lists (`question-intonation`, `focus-and-sentence-stress-am`):
    need a published phonetic source or measured audio.
@@ -1675,8 +1855,30 @@ third-party terms.
 9. **Map judgement calls 1–12** remain open; no native speaker is available, so each needs a
    published source or stays [I]. The brief's proposal of a paid one-off linguist review is an
    owner decision, not assumed here.
-10. **FE-21 exemption** for the recognition-only grammar concept
-    `geez-and-archaic-forms-recognition`.
+10. **FE-21 exemption** for the recognition-only grammar concepts
+    `geez-and-archaic-forms-recognition` and `frequentative-stems`; `recognitionOnlyIds` must list
+    all 11 recognition-only ids when Amharic is wired.
+11. **Level placements against a published learner sequence** (review A15): Leslau 2000's lesson
+    order, an FSI or DLI Amharic course, or the Ethiopian MoE Amharic-as-second-language syllabus,
+    each opened and tagged [V]. Until then the order is *(judgement)*.
+12. **Sound concepts gated by script concepts** (review B11): `seven-vowels-am`,
+    `ejective-consonants`, `gemination-contrast` and `labialised-consonants-am` depend on their
+    script concepts, which delays listening work for heritage learners who cannot read fidel.
+    Removing a prerequisite is outside this pass; the owner decides. Meanwhile the planner may
+    schedule their listening items as practice before the script concept is proved.
+13. **Amharic grader quality** for the B2–C2 "rated" criteria: the brief puts Amharic LLM quality
+    at the tier-3 process; validate the frontier-model grader against a small hand-checked set
+    (AI-only, two models agreeing) before these criteria count for mastery.
+14. **Count the CC BY check columns:** Leyu and BDU transcripts (spoken) and the CC BY ASb, Global
+    Storybooks and StoryWeaver Amharic texts (learner); compare their top-1,000 with filtered
+    FineWeb-2 as was done for WAXAL.
+15. **WAXAL collection protocol:** read the WAXAL paper to confirm or reject the
+    prompted-description reading of its `amh` counts.
+16. **Counsel:** combining ODC-By and CC BY-SA data in one derived database; whether a bundled rank
+    table should exist at all (the map keeps ranks server-side).
+17. **Calendar at A1** (review B9): `ethiopian-time-and-calendar` stays a prerequisite of
+    `days-months-seasons` (no prerequisite removed in this pass) but its A1 mastery is now light;
+    the owner may still drop the prerequisite.
 
 ---
 
@@ -1696,6 +1898,15 @@ third-party terms.
   (fetched 9 December 2026) [V]; `content/2018/am/am_50k.txt` returned HTTP 404 [V].
 - Leipzig Corpora Collection, Amharic download page: https://wortschatz.uni-leipzig.de/en/download/Amharic
   (anti-bot page only, 9 December 2026).
+- Leyu Amharic Addis Ababa dialect, Hugging Face API metadata:
+  https://huggingface.co/api/datasets/leyu-amharic/leyu-amharic-addis-ababa-dialect (`cc-by-4.0`,
+  read by the resolver 9 December 2026) [V].
+- BDU Amharic ASR, Hugging Face API metadata: https://huggingface.co/api/datasets/chappM/amharic-bdu-asr
+  (`cc-by-4.0`, read by the resolver 9 December 2026) [V].
+- Re-checked by reviewer B on 9 December 2026 (reported, not re-opened by the resolver): the
+  FineWeb-2 README (https://huggingface.co/datasets/HuggingFaceFW/fineweb-2/raw/main/README.md),
+  ODC-By 1.0 §4.2–4.4, the Common Crawl terms of use §1–3, and the WAXAL README
+  (https://huggingface.co/datasets/google/WaxalNLP/raw/main/README.md).
 - HornMorpho: https://github.com/hltdi/HornMorpho (not reachable from this session today; licence
   and version from `docs/languages/am.md` S17) [V-doc].
 - Okiri documents [V-doc]: `docs/curriculum/am.md` (map, incl. its FineWeb-2 counts, Wikipedia

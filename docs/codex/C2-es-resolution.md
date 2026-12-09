@@ -1,0 +1,20 @@
+# Spanish independent review decisions
+
+Source for the pedagogy findings: reviewed 810a41c (20 of 103 mapped A1/A2 skills). Linguistic review covers the first ten, with its initial four-skill and extension baselines recorded separately. No linguistic clearance is implied for later batches.
+
+| Finding | Decision |
+|---|---|
+| A: plural-formation.6 | Added ayer and its English gloss to disambiguate the past. |
+| A: noun-gender.10 | Restricted the el rule to directly before singular agua and retained feminine agreement. |
+| A: subject-pronoun-dropping.p3 | Replaced the awkward response and distractors with parallel English metalinguistic choices. |
+| A: subject-pronouns.6 | Updated the gloss to express contrastive emphasis. |
+| B: subject-pronouns.p1, subject-pronoun-dropping.p1–p3, negation-no.p2 | Each now has a separate authored question and a displayed cue. Continued this practice in later non-cloze questions. |
+| B: negation-no.p3 | Replaced a conjugation question with a negation test. |
+| B: irregular-yo-forms.p1–p3 | The first two now contrast the correct yo form with a learner regularization. Invalid forms appear only among the distractors. The third checks retrieval of sé in a new context. |
+| B: stem-changing-verbs.p3 | Replaced the unrelated distractor with pides. |
+| B2: early vocabulary meta-questions | Wrote explicit native stems, with lexical forms or a short context as the displayed cue. |
+| B2: numbers-time.p2 | Contrasted dos with doce, doscientos and diez; each alternative is an ordinary cardinal. |
+| B2: everyday-vocab.p1 | Used the short cue La puerta está cerrada; the English question asks what opens a locked door. Removed the incidental cerradura vocabulary requirement. |
+| B: possessive-adjectives.p1 | Preserved the two-key and owner context; the distractors include alternatives in both number and possessor. |
+
+Source map and usage notes have the immutable pin in content/foundation/_maps/es.md. English teaching explanations and original target-language examples are AI-authored and their scoped review status is recorded here. Per-token empirical frequency ranks remain a separate input.

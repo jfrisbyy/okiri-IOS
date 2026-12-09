@@ -1,0 +1,16 @@
+# Independent linguistic review A for the first German and Spanish Foundation batches
+
+Reviewed the ten German concepts and four Spanish concepts, their teaching examples, inflection choices, glosses and keyed probe options. This is a scoped AI review of the supplied material. It does not establish acceptance of later concepts. Canonical JSON slices hashed with sorted keys, UTF-8, no ASCII escaping: de c767cb546f43f572fa984b927a2e58cdb5f018cd63f3e2dba2ce05d3165d190d and es 233c006acfd2eecc9a310cf19e30da1a70d54288996e0b2615ad582fb29ace00.
+
+| ID | Finding | Requested resolution |
+|---|---|---|
+| de present-stem-vowel-change.9 | The form *ich weiß* is idiomatic but illustrates a different conjugation pattern from the stated *du/er* vowel change. | Replace with a clean taught alternation, e.g. *Mia trägt die Tasche*, translated “Mia carries the bag.” Explain *tragen → trägt*. |
+| de present-stem-vowel-change.7 | *Ihr schlaft lange* conveys a long duration; “sleep late” can suggest getting up late when the duration is unknown. | Use “You all sleep for a long time” in the card and probe .p3 example. |
+| de present-stem-vowel-change.2 | “He is going home by vehicle” is grammatical but reads as a vocabulary definition. German does not specify car, train or whether he is driving. | Use a natural English gloss “He’s heading home” and keep the travel-by-vehicle distinction in the explanatory note. |
+| de noun-gender-der-die-das.8 | The note mentions that *Brot* is not a diminutive, which does not explain the chosen contrast because *Brot* itself is neuter. | State the rule directly: “The diminutive suffix -chen makes Brötchen neuter.” |
+| es plural-formation.6 | *Visitamos dos ciudades* can mean “we visit” or “we visited.” The supplied past gloss is possible, though the sentence alone does not select it. | Add *ayer* as a past-time anchor or use an unambiguous present example with a matching gloss. |
+| es noun-gender.10 | The card correctly gives feminine *fría* and stressed initial *a*. The wording “Agua takes el when singular” is broader than the construction shown. | Specify “Use el directly before singular agua. The noun remains feminine, so the adjective is fría.” |
+
+Other sampled targets and keyed answers are compatible with standard German or Latin-American Spanish as specified. Preserve formal Sie capitalization and the Spanish articles in generic preferences. Pedagogy and level fit are independently assigned.
+
+Spanish extension through the ten-skill snapshot dc83095. Reviewed subjects, regular conjugation, omitted subjects, ser/estar, existential hay, and tener expressions. The questions and conjugations match Latin American default ustedes and the examples consistently differentiate origin from location. Additional finding: subject-pronoun-dropping.p3 asks “Comes aquí” with the response “a una persona de tú,” which is understandable but unnatural as learner-facing Spanish. Use “a alguien a quien tuteas” or put the metalinguistic options in English (e.g. “one person addressed as tú”) throughout that question. For subject-pronouns.6, “Vamos nosotros” can mean “we'll go” with a contrastive emphasis. Preserve that reading; “we'll be the ones to go” makes the contrast audible in the gloss.

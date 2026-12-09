@@ -170,7 +170,7 @@
           "id": "noun-gender.10",
           "fr": "el agua fría",
           "en": "the cold water",
-          "note": "Agua takes el when singular because the first a is stressed. Fría still shows feminine agreement.",
+          "note": "Use el directly before singular agua because its first a is stressed. The noun remains feminine, as fría shows.",
           "ex": "Me gusta el agua fría.",
           "exEn": "I like cold water.",
           "blank": "el agua fría",
@@ -304,8 +304,8 @@
           "fr": "ciudades",
           "en": "cities",
           "note": "Ciudad ends in a consonant. Its plural adds -es.",
-          "ex": "Visitamos dos ciudades.",
-          "exEn": "We visited two cities.",
+          "ex": "Ayer visitamos dos ciudades.",
+          "exEn": "Yesterday we visited two cities.",
           "blank": "ciudades",
           "alts": [],
           "testable": true
@@ -739,7 +739,7 @@
       "probes": [
         {
           "id": "subject-pronouns.p1",
-          "fr": "¿Cuál significa «I»?",
+          "fr": "Hablo de mí.",
           "en": "yo",
           "ex": "Yo vivo aquí.",
           "exEn": "I live here.",
@@ -747,7 +747,8 @@
             "ella",
             "tú",
             "ustedes"
-          ]
+          ],
+          "ask": "Which pronoun names the speaker?"
         },
         {
           "id": "subject-pronouns.p2",
@@ -836,7 +837,7 @@
           "en": "we (male or mixed group)",
           "note": "The speaker includes themself in the group.",
           "ex": "Vamos nosotros.",
-          "exEn": "We'll go.",
+          "exEn": "We'll be the ones to go.",
           "blank": "nosotros",
           "alts": [],
           "testable": true
@@ -1093,7 +1094,7 @@
       "probes": [
         {
           "id": "subject-pronoun-dropping.p1",
-          "fr": "En «Vivo cerca», ¿quién vive cerca?",
+          "fr": "Vivo cerca.",
           "en": "yo",
           "ex": "Vivo cerca.",
           "exEn": "I live nearby.",
@@ -1101,11 +1102,12 @@
             "tú",
             "nosotros",
             "ustedes"
-          ]
+          ],
+          "ask": "Who lives nearby?"
         },
         {
           "id": "subject-pronoun-dropping.p2",
-          "fr": "En «Llegamos a las ocho», ¿quién llega?",
+          "fr": "Llegamos a las ocho.",
           "en": "nosotros o nosotras",
           "ex": "Llegamos a las ocho.",
           "exEn": "We arrive at eight.",
@@ -1113,19 +1115,21 @@
             "yo",
             "tú",
             "él"
-          ]
+          ],
+          "ask": "Who arrives at eight?"
         },
         {
           "id": "subject-pronoun-dropping.p3",
-          "fr": "En «Comes aquí», ¿a quién se habla?",
-          "en": "a una persona de tú",
+          "fr": "Comes aquí.",
+          "en": "one person addressed as tú",
           "ex": "Comes aquí.",
           "exEn": "You eat here.",
           "options": [
-            "a varias personas",
-            "a una persona de usted",
-            "a nadie"
-          ]
+            "a group addressed as ustedes",
+            "one person addressed as usted",
+            "the speaker addressing nobody"
+          ],
+          "ask": "Who is being addressed?"
         }
       ],
       "items": [
@@ -1831,7 +1835,7 @@
           "ex": "Ella pide la cuenta.",
           "exEn": "She asks for the bill.",
           "options": [
-            "pedo",
+            "pides",
             "pido",
             "pedimos"
           ]
@@ -1985,7 +1989,7 @@
           "ex": "Yo pongo el libro aquí.",
           "exEn": "I put the book here.",
           "options": [
-            "pone",
+            "pono",
             "ponen",
             "ponemos"
           ]
@@ -1997,7 +2001,7 @@
           "ex": "Yo salgo temprano.",
           "exEn": "I leave early.",
           "options": [
-            "sale",
+            "salo",
             "salimos",
             "salen"
           ]
@@ -2882,7 +2886,7 @@
         },
         {
           "id": "negation-no.p2",
-          "fr": "Which sentence means I don't like it?",
+          "fr": "Este café no es para mí.",
           "en": "No me gusta.",
           "ex": "No me gusta.",
           "exEn": "I don't like it.",
@@ -2890,18 +2894,19 @@
             "Me gusta.",
             "Le gusta.",
             "Nos gusta."
-          ]
+          ],
+          "ask": "Which sentence means “I don’t like it”?"
         },
         {
           "id": "negation-no.p3",
-          "fr": "No ___ el nombre. (I don't know the name)",
-          "en": "sé",
-          "ex": "No sé el nombre.",
-          "exEn": "I don't know the name.",
+          "fr": "___ quiero el postre. (I do not want dessert.)",
+          "en": "No",
+          "ex": "No quiero el postre.",
+          "exEn": "I do not want dessert.",
           "options": [
-            "sabe",
-            "saben",
-            "sabemos"
+            "Sí",
+            "También",
+            "Ya"
           ]
         }
       ],
@@ -3410,8 +3415,8 @@
           "exEn": "They're my keys.",
           "options": [
             "mi",
-            "tu",
-            "su"
+            "tus",
+            "sus"
           ]
         },
         {
@@ -4116,7 +4121,7 @@
       "probes": [
         {
           "id": "everyday-vocab.p1",
-          "fr": "¿Qué abre una puerta con cerradura?",
+          "fr": "La puerta está cerrada.",
           "en": "una llave",
           "ex": "Tengo una llave.",
           "exEn": "I have a key.",
@@ -4124,11 +4129,12 @@
             "un lápiz",
             "un vaso",
             "un bolso"
-          ]
+          ],
+          "ask": "What can open a locked door?"
         },
         {
           "id": "everyday-vocab.p2",
-          "fr": "En un restaurante, «la cuenta» significa…",
+          "fr": "la cuenta",
           "en": "the bill",
           "ex": "¿Me trae la cuenta?",
           "exEn": "Could you bring me the bill?",
@@ -4136,11 +4142,12 @@
             "the entrance",
             "the glass",
             "the table"
-          ]
+          ],
+          "ask": "What does “la cuenta” mean here?"
         },
         {
           "id": "everyday-vocab.p3",
-          "fr": "«Dinero» significa…",
+          "fr": "Dinero",
           "en": "money",
           "ex": "No llevo dinero.",
           "exEn": "I don't have any money on me.",
@@ -4148,7 +4155,8 @@
             "paper",
             "bag",
             "key"
-          ]
+          ],
+          "ask": "What does “Dinero” mean here?"
         }
       ],
       "items": [
@@ -4311,9 +4319,9 @@
           "ex": "Dos mil pesos es mucho dinero.",
           "exEn": "Two thousand pesos is a lot of money.",
           "options": [
-            "Dos cientos",
-            "Un millón de",
-            "Primero"
+            "Doce",
+            "Doscientos",
+            "Diez"
           ]
         },
         {
@@ -4650,7 +4658,7 @@
       "probes": [
         {
           "id": "food-drink-vocab.p1",
-          "fr": "«Queso» significa…",
+          "fr": "Queso",
           "en": "cheese",
           "ex": "Quisiera pan con queso.",
           "exEn": "I'd like bread with cheese.",
@@ -4658,7 +4666,8 @@
             "soup",
             "juice",
             "fish"
-          ]
+          ],
+          "ask": "What does “Queso” mean here?"
         },
         {
           "id": "food-drink-vocab.p2",
@@ -4674,7 +4683,7 @@
         },
         {
           "id": "food-drink-vocab.p3",
-          "fr": "En «jugo de naranja», ¿qué se bebe?",
+          "fr": "Un jugo de naranja, por favor.",
           "en": "orange juice",
           "ex": "Hay jugo de naranja.",
           "exEn": "There is orange juice.",
@@ -4682,7 +4691,8 @@
             "orange soup",
             "cold milk",
             "hot coffee"
-          ]
+          ],
+          "ask": "Which drink did the customer order?"
         }
       ],
       "items": [
@@ -4828,7 +4838,7 @@
       "probes": [
         {
           "id": "home-vocab.p1",
-          "fr": "¿En qué habitación preparas la comida?",
+          "fr": "Quiero preparar la cena.",
           "en": "la cocina",
           "ex": "Preparo la cena en la cocina.",
           "exEn": "I make dinner in the kitchen.",
@@ -4836,11 +4846,12 @@
             "el baño",
             "el dormitorio",
             "el armario"
-          ]
+          ],
+          "ask": "Which room do you need?"
         },
         {
           "id": "home-vocab.p2",
-          "fr": "¿En qué mueble duermes?",
+          "fr": "Tengo sueño.",
           "en": "la cama",
           "ex": "Duermo en una cama.",
           "exEn": "I sleep in a bed.",
@@ -4848,11 +4859,12 @@
             "la lámpara",
             "la mesa",
             "la ventana"
-          ]
+          ],
+          "ask": "Which piece of furniture is for sleeping?"
         },
         {
           "id": "home-vocab.p3",
-          "fr": "«Ventana» significa…",
+          "fr": "Ventana",
           "en": "window",
           "ex": "La ventana está abierta.",
           "exEn": "The window is open.",
@@ -4860,7 +4872,8 @@
             "wardrobe",
             "sofa",
             "lamp"
-          ]
+          ],
+          "ask": "What does “Ventana” mean here?"
         }
       ],
       "items": [
@@ -5030,7 +5043,7 @@
         },
         {
           "id": "colors-vocab.p3",
-          "fr": "«Amarillo» significa…",
+          "fr": "Amarillo",
           "en": "yellow",
           "ex": "El papel es amarillo.",
           "exEn": "The paper is yellow.",
@@ -5038,7 +5051,8 @@
             "gray",
             "green",
             "white"
-          ]
+          ],
+          "ask": "What does “Amarillo” mean here?"
         }
       ],
       "items": [
@@ -5208,7 +5222,7 @@
         },
         {
           "id": "body-vocab.p3",
-          "fr": "«La espalda» significa…",
+          "fr": "La espalda",
           "en": "the back",
           "ex": "Me duele la espalda hoy.",
           "exEn": "My back hurts today.",
@@ -5216,7 +5230,8 @@
             "the knee",
             "the mouth",
             "the foot"
-          ]
+          ],
+          "ask": "What does “La espalda” mean here?"
         }
       ],
       "items": [
@@ -5327,6 +5342,1806 @@
           "ex": "Dobla la rodilla.",
           "exEn": "Bend your knee.",
           "blank": "la rodilla",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "clothing-vocab",
+      "category": "vocabulary",
+      "level": "A1",
+      "teaching": {
+        "rule": "Use llevo to describe what you are wearing. Clothing words vary by region. For example, pantalones is widely understood, while jeans can also be called vaqueros in Spain. Learn the term together with its article.",
+        "examples": [
+          {
+            "fr": "Llevo una camisa azul.",
+            "en": "I'm wearing a blue shirt.",
+            "note": "Use llevo to describe what you are wearing. Clothing words vary by region. For example, pantalones is widely understood, while jeans can also be called vaqueros in Spain. Learn the term together with its article."
+          },
+          {
+            "fr": "Necesito unos pantalones negros.",
+            "en": "I need some black pants.",
+            "note": "Use llevo to describe what you are wearing. Clothing words vary by region. For example, pantalones is widely understood, while jeans can also be called vaqueros in Spain. Learn the term together with its article."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Mis zapatos están mojados.",
+            "en": "My shoes are wet.",
+            "note": "Use llevo to describe what you are wearing. Clothing words vary by region. For example, pantalones is widely understood, while jeans can also be called vaqueros in Spain. Learn the term together with its article."
+          }
+        ],
+        "commonMistake": "A single pair of pants can be los pantalones. The plural noun normally takes a plural adjective."
+      },
+      "probes": [
+        {
+          "id": "clothing-vocab.p1",
+          "fr": "Primero los pies, después los zapatos.",
+          "en": "calcetines",
+          "ex": "Me pongo los calcetines.",
+          "exEn": "I put on my socks.",
+          "options": [
+            "sombreros",
+            "faldas",
+            "chaquetas"
+          ],
+          "ask": "Which item goes on your feet before your shoes?"
+        },
+        {
+          "id": "clothing-vocab.p2",
+          "fr": "Vestido",
+          "en": "dress",
+          "ex": "Compré un vestido.",
+          "exEn": "I bought a dress.",
+          "options": [
+            "hat",
+            "jacket",
+            "skirt"
+          ],
+          "ask": "What does “Vestido” mean here?"
+        },
+        {
+          "id": "clothing-vocab.p3",
+          "fr": "Llevo un abrigo.",
+          "en": "protegerse del frío",
+          "ex": "Llevo un abrigo porque hace frío.",
+          "exEn": "I'm wearing a coat because it's cold.",
+          "options": [
+            "mirar la hora",
+            "escribir una carta",
+            "abrir una puerta"
+          ],
+          "ask": "What is the usual purpose of this item?"
+        }
+      ],
+      "items": [
+        {
+          "id": "clothing-vocab.1",
+          "fr": "Llevo una camisa azul.",
+          "en": "I'm wearing a blue shirt.",
+          "note": "Use llevo to describe what you are wearing. Clothing words vary by region. For example, pantalones is widely understood, while jeans can also be called vaqueros in Spain. Learn the term together with its article.",
+          "ex": "Llevo una camisa azul.",
+          "exEn": "I'm wearing a blue shirt.",
+          "blank": "camisa",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "clothing-vocab.2",
+          "fr": "Necesito unos pantalones negros.",
+          "en": "I need some black pants.",
+          "note": "Use llevo to describe what you are wearing. Clothing words vary by region. For example, pantalones is widely understood, while jeans can also be called vaqueros in Spain. Learn the term together with its article.",
+          "ex": "Necesito unos pantalones negros.",
+          "exEn": "I need some black pants.",
+          "blank": "pantalones",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "clothing-vocab.3",
+          "fr": "Mis zapatos están mojados.",
+          "en": "My shoes are wet.",
+          "note": "Use llevo to describe what you are wearing. Clothing words vary by region. For example, pantalones is widely understood, while jeans can also be called vaqueros in Spain. Learn the term together with its article.",
+          "ex": "Mis zapatos están mojados.",
+          "exEn": "My shoes are wet.",
+          "blank": "zapatos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "clothing-vocab.4",
+          "fr": "La falda es corta.",
+          "en": "The skirt is short.",
+          "note": "Use llevo to describe what you are wearing. Clothing words vary by region. For example, pantalones is widely understood, while jeans can also be called vaqueros in Spain. Learn the term together with its article.",
+          "ex": "La falda es corta.",
+          "exEn": "The skirt is short.",
+          "blank": "falda",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "clothing-vocab.5",
+          "fr": "Quiero un vestido largo.",
+          "en": "I want a long dress.",
+          "note": "Use llevo to describe what you are wearing. Clothing words vary by region. For example, pantalones is widely understood, while jeans can also be called vaqueros in Spain. Learn the term together with its article.",
+          "ex": "Quiero un vestido largo.",
+          "exEn": "I want a long dress.",
+          "blank": "vestido",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "clothing-vocab.6",
+          "fr": "Tengo una chaqueta ligera.",
+          "en": "I have a light jacket.",
+          "note": "Use llevo to describe what you are wearing. Clothing words vary by region. For example, pantalones is widely understood, while jeans can also be called vaqueros in Spain. Learn the term together with its article.",
+          "ex": "Tengo una chaqueta ligera.",
+          "exEn": "I have a light jacket.",
+          "blank": "chaqueta",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "clothing-vocab.7",
+          "fr": "¿Dónde están mis calcetines?",
+          "en": "Where are my socks?",
+          "note": "Use llevo to describe what you are wearing. Clothing words vary by region. For example, pantalones is widely understood, while jeans can also be called vaqueros in Spain. Learn the term together with its article.",
+          "ex": "¿Dónde están mis calcetines?",
+          "exEn": "Where are my socks?",
+          "blank": "calcetines",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "clothing-vocab.8",
+          "fr": "El abrigo es para el frío.",
+          "en": "The coat is for cold weather.",
+          "note": "Use llevo to describe what you are wearing. Clothing words vary by region. For example, pantalones is widely understood, while jeans can also be called vaqueros in Spain. Learn the term together with its article.",
+          "ex": "El abrigo es para el frío.",
+          "exEn": "The coat is for cold weather.",
+          "blank": "abrigo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "clothing-vocab.9",
+          "fr": "Se pone un sombrero.",
+          "en": "He puts on a hat.",
+          "note": "Use llevo to describe what you are wearing. Clothing words vary by region. For example, pantalones is widely understood, while jeans can also be called vaqueros in Spain. Learn the term together with its article.",
+          "ex": "Se pone un sombrero.",
+          "exEn": "He puts on a hat.",
+          "blank": "sombrero",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "clothing-vocab.10",
+          "fr": "Me gusta esa camiseta.",
+          "en": "I like that T-shirt.",
+          "note": "Use llevo to describe what you are wearing. Clothing words vary by region. For example, pantalones is widely understood, while jeans can also be called vaqueros in Spain. Learn the term together with its article.",
+          "ex": "Me gusta esa camiseta.",
+          "exEn": "I like that T-shirt.",
+          "blank": "camiseta",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "weather-vocab",
+      "category": "vocabulary",
+      "level": "A1",
+      "teaching": {
+        "rule": "Some weather expressions use hacer with a noun, such as hace frío. Hay introduces conditions such as fog. With an adjective describing the sky or the day, use estar: está nublado. Seasons occur at different times in the two hemispheres.",
+        "examples": [
+          {
+            "fr": "Hace frío afuera.",
+            "en": "It's cold outside.",
+            "note": "Some weather expressions use hacer with a noun, such as hace frío. Hay introduces conditions such as fog. With an adjective describing the sky or the day, use estar: está nublado. Seasons occur at different times in the two hemispheres."
+          },
+          {
+            "fr": "Hay niebla en la calle.",
+            "en": "There's fog in the street.",
+            "note": "Some weather expressions use hacer with a noun, such as hace frío. Hay introduces conditions such as fog. With an adjective describing the sky or the day, use estar: está nublado. Seasons occur at different times in the two hemispheres."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Está nublado hoy.",
+            "en": "It's cloudy today.",
+            "note": "Some weather expressions use hacer with a noun, such as hace frío. Hay introduces conditions such as fog. With an adjective describing the sky or the day, use estar: está nublado. Seasons occur at different times in the two hemispheres."
+          }
+        ],
+        "commonMistake": "Use tengo frío for feeling cold yourself and hace frío for the weather."
+      },
+      "probes": [
+        {
+          "id": "weather-vocab.p1",
+          "fr": "___ frío hoy. (weather)",
+          "en": "Hace",
+          "ex": "Hace frío hoy.",
+          "exEn": "It's cold today.",
+          "options": [
+            "Tengo",
+            "Soy",
+            "Estoy"
+          ]
+        },
+        {
+          "id": "weather-vocab.p2",
+          "fr": "El cielo está ___. (cloudy)",
+          "en": "nublado",
+          "ex": "El cielo está nublado.",
+          "exEn": "The sky is cloudy.",
+          "options": [
+            "viento",
+            "lluvia",
+            "niebla"
+          ]
+        },
+        {
+          "id": "weather-vocab.p3",
+          "fr": "La lluvia cae cuando ___.",
+          "en": "llueve",
+          "ex": "Hoy llueve en mi ciudad.",
+          "exEn": "It's raining in my city today.",
+          "options": [
+            "nieva",
+            "hace sol",
+            "hace calor"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "weather-vocab.1",
+          "fr": "Hace frío afuera.",
+          "en": "It's cold outside.",
+          "note": "Some weather expressions use hacer with a noun, such as hace frío. Hay introduces conditions such as fog. With an adjective describing the sky or the day, use estar: está nublado. Seasons occur at different times in the two hemispheres.",
+          "ex": "Hace frío afuera.",
+          "exEn": "It's cold outside.",
+          "blank": "Hace",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "weather-vocab.2",
+          "fr": "Hay niebla en la calle.",
+          "en": "There's fog in the street.",
+          "note": "Some weather expressions use hacer with a noun, such as hace frío. Hay introduces conditions such as fog. With an adjective describing the sky or the day, use estar: está nublado. Seasons occur at different times in the two hemispheres.",
+          "ex": "Hay niebla en la calle.",
+          "exEn": "There's fog in the street.",
+          "blank": "niebla",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "weather-vocab.3",
+          "fr": "Está nublado hoy.",
+          "en": "It's cloudy today.",
+          "note": "Some weather expressions use hacer with a noun, such as hace frío. Hay introduces conditions such as fog. With an adjective describing the sky or the day, use estar: está nublado. Seasons occur at different times in the two hemispheres.",
+          "ex": "Está nublado hoy.",
+          "exEn": "It's cloudy today.",
+          "blank": "nublado",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "weather-vocab.4",
+          "fr": "En verano hace calor.",
+          "en": "It's hot in summer.",
+          "note": "Some weather expressions use hacer with a noun, such as hace frío. Hay introduces conditions such as fog. With an adjective describing the sky or the day, use estar: está nublado. Seasons occur at different times in the two hemispheres.",
+          "ex": "En verano hace calor.",
+          "exEn": "It's hot in summer.",
+          "blank": "calor",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "weather-vocab.5",
+          "fr": "Llueve mucho aquí.",
+          "en": "It rains a lot here.",
+          "note": "Some weather expressions use hacer with a noun, such as hace frío. Hay introduces conditions such as fog. With an adjective describing the sky or the day, use estar: está nublado. Seasons occur at different times in the two hemispheres.",
+          "ex": "Llueve mucho aquí.",
+          "exEn": "It rains a lot here.",
+          "blank": "Llueve",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "weather-vocab.6",
+          "fr": "Hace viento en la playa.",
+          "en": "It's windy at the beach.",
+          "note": "Some weather expressions use hacer with a noun, such as hace frío. Hay introduces conditions such as fog. With an adjective describing the sky or the day, use estar: está nublado. Seasons occur at different times in the two hemispheres.",
+          "ex": "Hace viento en la playa.",
+          "exEn": "It's windy at the beach.",
+          "blank": "viento",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "weather-vocab.7",
+          "fr": "El cielo está despejado.",
+          "en": "The sky is clear.",
+          "note": "Some weather expressions use hacer with a noun, such as hace frío. Hay introduces conditions such as fog. With an adjective describing the sky or the day, use estar: está nublado. Seasons occur at different times in the two hemispheres.",
+          "ex": "El cielo está despejado.",
+          "exEn": "The sky is clear.",
+          "blank": "despejado",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "weather-vocab.8",
+          "fr": "Hay una tormenta.",
+          "en": "There's a storm.",
+          "note": "Some weather expressions use hacer with a noun, such as hace frío. Hay introduces conditions such as fog. With an adjective describing the sky or the day, use estar: está nublado. Seasons occur at different times in the two hemispheres.",
+          "ex": "Hay una tormenta.",
+          "exEn": "There's a storm.",
+          "blank": "tormenta",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "weather-vocab.9",
+          "fr": "En invierno nieva aquí.",
+          "en": "It snows here in winter.",
+          "note": "Some weather expressions use hacer with a noun, such as hace frío. Hay introduces conditions such as fog. With an adjective describing the sky or the day, use estar: está nublado. Seasons occur at different times in the two hemispheres.",
+          "ex": "En invierno nieva aquí.",
+          "exEn": "It snows here in winter.",
+          "blank": "nieva",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "weather-vocab.10",
+          "fr": "Hoy hace sol.",
+          "en": "It's sunny today.",
+          "note": "Some weather expressions use hacer with a noun, such as hace frío. Hay introduces conditions such as fog. With an adjective describing the sky or the day, use estar: está nublado. Seasons occur at different times in the two hemispheres.",
+          "ex": "Hoy hace sol.",
+          "exEn": "It's sunny today.",
+          "blank": "sol",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "places-town-vocab",
+      "category": "vocabulary",
+      "level": "A1",
+      "teaching": {
+        "rule": "Learn public places through what you can do there. You buy medicine at a farmacia and bread at a panadería. A sign may give only the name of a service, so connect the word with the place it identifies.",
+        "examples": [
+          {
+            "fr": "Compro pan en la panadería.",
+            "en": "I buy bread at the bakery.",
+            "note": "Learn public places through what you can do there. You buy medicine at a farmacia and bread at a panadería. A sign may give only the name of a service, so connect the word with the place it identifies."
+          },
+          {
+            "fr": "Voy a la farmacia por mi medicina.",
+            "en": "I'm going to the pharmacy for my medicine.",
+            "note": "Learn public places through what you can do there. You buy medicine at a farmacia and bread at a panadería. A sign may give only the name of a service, so connect the word with the place it identifies."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Leo en la biblioteca.",
+            "en": "I read at the library.",
+            "note": "Learn public places through what you can do there. You buy medicine at a farmacia and bread at a panadería. A sign may give only the name of a service, so connect the word with the place it identifies."
+          }
+        ],
+        "commonMistake": "Biblioteca lends books. Librería sells them. English library looks like the Spanish word for the store."
+      },
+      "probes": [
+        {
+          "id": "places-town-vocab.p1",
+          "fr": "Necesito comprar medicina.",
+          "en": "en la farmacia",
+          "ex": "Busco una farmacia.",
+          "exEn": "I'm looking for a pharmacy.",
+          "options": [
+            "en la biblioteca",
+            "en la panadería",
+            "en el parque"
+          ],
+          "ask": "Where should the speaker go?"
+        },
+        {
+          "id": "places-town-vocab.p2",
+          "fr": "Quiero comprar un libro.",
+          "en": "la librería",
+          "ex": "Entramos en una librería.",
+          "exEn": "We go into a bookstore.",
+          "options": [
+            "la biblioteca",
+            "la estación",
+            "la farmacia"
+          ],
+          "ask": "Which place sells books?"
+        },
+        {
+          "id": "places-town-vocab.p3",
+          "fr": "Voy a tomar el autobús.",
+          "en": "en la parada",
+          "ex": "Voy a la parada de autobús.",
+          "exEn": "I'm going to the bus stop.",
+          "options": [
+            "en la panadería",
+            "en la biblioteca",
+            "en el hospital"
+          ],
+          "ask": "Where do you normally wait for a city bus?"
+        }
+      ],
+      "items": [
+        {
+          "id": "places-town-vocab.1",
+          "fr": "Compro pan en la panadería.",
+          "en": "I buy bread at the bakery.",
+          "note": "Learn public places through what you can do there. You buy medicine at a farmacia and bread at a panadería. A sign may give only the name of a service, so connect the word with the place it identifies.",
+          "ex": "Compro pan en la panadería.",
+          "exEn": "I buy bread at the bakery.",
+          "blank": "panadería",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "places-town-vocab.2",
+          "fr": "Voy a la farmacia por mi medicina.",
+          "en": "I'm going to the pharmacy for my medicine.",
+          "note": "Learn public places through what you can do there. You buy medicine at a farmacia and bread at a panadería. A sign may give only the name of a service, so connect the word with the place it identifies.",
+          "ex": "Voy a la farmacia por mi medicina.",
+          "exEn": "I'm going to the pharmacy for my medicine.",
+          "blank": "farmacia",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "places-town-vocab.3",
+          "fr": "Leo en la biblioteca.",
+          "en": "I read at the library.",
+          "note": "Learn public places through what you can do there. You buy medicine at a farmacia and bread at a panadería. A sign may give only the name of a service, so connect the word with the place it identifies.",
+          "ex": "Leo en la biblioteca.",
+          "exEn": "I read at the library.",
+          "blank": "biblioteca",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "places-town-vocab.4",
+          "fr": "La librería vende libros.",
+          "en": "The bookstore sells books.",
+          "note": "Learn public places through what you can do there. You buy medicine at a farmacia and bread at a panadería. A sign may give only the name of a service, so connect the word with the place it identifies.",
+          "ex": "La librería vende libros.",
+          "exEn": "The bookstore sells books.",
+          "blank": "librería",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "places-town-vocab.5",
+          "fr": "Espero en la parada.",
+          "en": "I wait at the stop.",
+          "note": "Learn public places through what you can do there. You buy medicine at a farmacia and bread at a panadería. A sign may give only the name of a service, so connect the word with the place it identifies.",
+          "ex": "Espero en la parada.",
+          "exEn": "I wait at the stop.",
+          "blank": "parada",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "places-town-vocab.6",
+          "fr": "Saco dinero del banco.",
+          "en": "I withdraw money from the bank.",
+          "note": "Learn public places through what you can do there. You buy medicine at a farmacia and bread at a panadería. A sign may give only the name of a service, so connect the word with the place it identifies.",
+          "ex": "Saco dinero del banco.",
+          "exEn": "I withdraw money from the bank.",
+          "blank": "banco",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "places-town-vocab.7",
+          "fr": "Llegamos a la estación.",
+          "en": "We arrive at the station.",
+          "note": "Learn public places through what you can do there. You buy medicine at a farmacia and bread at a panadería. A sign may give only the name of a service, so connect the word with the place it identifies.",
+          "ex": "Llegamos a la estación.",
+          "exEn": "We arrive at the station.",
+          "blank": "estación",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "places-town-vocab.8",
+          "fr": "Hay un parque cerca.",
+          "en": "There is a park nearby.",
+          "note": "Learn public places through what you can do there. You buy medicine at a farmacia and bread at a panadería. A sign may give only the name of a service, so connect the word with the place it identifies.",
+          "ex": "Hay un parque cerca.",
+          "exEn": "There is a park nearby.",
+          "blank": "parque",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "places-town-vocab.9",
+          "fr": "El mercado abre temprano.",
+          "en": "The market opens early.",
+          "note": "Learn public places through what you can do there. You buy medicine at a farmacia and bread at a panadería. A sign may give only the name of a service, so connect the word with the place it identifies.",
+          "ex": "El mercado abre temprano.",
+          "exEn": "The market opens early.",
+          "blank": "mercado",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "places-town-vocab.10",
+          "fr": "El hospital está lejos.",
+          "en": "The hospital is far away.",
+          "note": "Learn public places through what you can do there. You buy medicine at a farmacia and bread at a panadería. A sign may give only the name of a service, so connect the word with the place it identifies.",
+          "ex": "El hospital está lejos.",
+          "exEn": "The hospital is far away.",
+          "blank": "hospital",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "directions-vocab",
+      "category": "vocabulary",
+      "level": "A1",
+      "teaching": {
+        "rule": "Give a route in short steps: siga derecho, gire a la izquierda, cruce la calle. To locate a place, use phrases such as cerca de, delante de or al lado de, followed by a landmark.",
+        "examples": [
+          {
+            "fr": "Siga derecho.",
+            "en": "Go straight ahead.",
+            "note": "Give a route in short steps: siga derecho, gire a la izquierda, cruce la calle. To locate a place, use phrases such as cerca de, delante de or al lado de, followed by a landmark."
+          },
+          {
+            "fr": "Gire a la derecha.",
+            "en": "Turn right.",
+            "note": "Give a route in short steps: siga derecho, gire a la izquierda, cruce la calle. To locate a place, use phrases such as cerca de, delante de or al lado de, followed by a landmark."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Gire a la izquierda.",
+            "en": "Turn left.",
+            "note": "Give a route in short steps: siga derecho, gire a la izquierda, cruce la calle. To locate a place, use phrases such as cerca de, delante de or al lado de, followed by a landmark."
+          }
+        ],
+        "commonMistake": "Derecho can mean straight ahead in directions, while a la derecha means to the right."
+      },
+      "probes": [
+        {
+          "id": "directions-vocab.p1",
+          "fr": "Gire a la izquierda",
+          "en": "turn left",
+          "ex": "Gire a la izquierda aquí.",
+          "exEn": "Turn left here.",
+          "options": [
+            "turn right",
+            "go straight",
+            "go back"
+          ],
+          "ask": "What does “Gire a la izquierda” mean here?"
+        },
+        {
+          "id": "directions-vocab.p2",
+          "fr": "Lo contrario de cerca es ___.",
+          "en": "lejos",
+          "ex": "Mi casa está lejos.",
+          "exEn": "My home is far away.",
+          "options": [
+            "aquí",
+            "encima",
+            "antes"
+          ]
+        },
+        {
+          "id": "directions-vocab.p3",
+          "fr": "Al lado del banco",
+          "en": "next to the bank",
+          "ex": "Está al lado del banco.",
+          "exEn": "It's next to the bank.",
+          "options": [
+            "inside the bank",
+            "far from the bank",
+            "behind the park"
+          ],
+          "ask": "What does “Al lado del banco” mean here?"
+        }
+      ],
+      "items": [
+        {
+          "id": "directions-vocab.1",
+          "fr": "Siga derecho.",
+          "en": "Go straight ahead.",
+          "note": "Give a route in short steps: siga derecho, gire a la izquierda, cruce la calle. To locate a place, use phrases such as cerca de, delante de or al lado de, followed by a landmark.",
+          "ex": "Siga derecho.",
+          "exEn": "Go straight ahead.",
+          "blank": "derecho",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "directions-vocab.2",
+          "fr": "Gire a la derecha.",
+          "en": "Turn right.",
+          "note": "Give a route in short steps: siga derecho, gire a la izquierda, cruce la calle. To locate a place, use phrases such as cerca de, delante de or al lado de, followed by a landmark.",
+          "ex": "Gire a la derecha.",
+          "exEn": "Turn right.",
+          "blank": "derecha",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "directions-vocab.3",
+          "fr": "Gire a la izquierda.",
+          "en": "Turn left.",
+          "note": "Give a route in short steps: siga derecho, gire a la izquierda, cruce la calle. To locate a place, use phrases such as cerca de, delante de or al lado de, followed by a landmark.",
+          "ex": "Gire a la izquierda.",
+          "exEn": "Turn left.",
+          "blank": "izquierda",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "directions-vocab.4",
+          "fr": "La tienda está cerca de aquí.",
+          "en": "The shop is near here.",
+          "note": "Give a route in short steps: siga derecho, gire a la izquierda, cruce la calle. To locate a place, use phrases such as cerca de, delante de or al lado de, followed by a landmark.",
+          "ex": "La tienda está cerca de aquí.",
+          "exEn": "The shop is near here.",
+          "blank": "cerca",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "directions-vocab.5",
+          "fr": "La escuela está lejos de casa.",
+          "en": "The school is far from home.",
+          "note": "Give a route in short steps: siga derecho, gire a la izquierda, cruce la calle. To locate a place, use phrases such as cerca de, delante de or al lado de, followed by a landmark.",
+          "ex": "La escuela está lejos de casa.",
+          "exEn": "The school is far from home.",
+          "blank": "lejos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "directions-vocab.6",
+          "fr": "Cruce la calle aquí.",
+          "en": "Cross the street here.",
+          "note": "Give a route in short steps: siga derecho, gire a la izquierda, cruce la calle. To locate a place, use phrases such as cerca de, delante de or al lado de, followed by a landmark.",
+          "ex": "Cruce la calle aquí.",
+          "exEn": "Cross the street here.",
+          "blank": "Cruce",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "directions-vocab.7",
+          "fr": "El banco está al lado del parque.",
+          "en": "The bank is next to the park.",
+          "note": "Give a route in short steps: siga derecho, gire a la izquierda, cruce la calle. To locate a place, use phrases such as cerca de, delante de or al lado de, followed by a landmark.",
+          "ex": "El banco está al lado del parque.",
+          "exEn": "The bank is next to the park.",
+          "blank": "al lado",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "directions-vocab.8",
+          "fr": "La bici está detrás de la casa.",
+          "en": "The bike is behind the house.",
+          "note": "Give a route in short steps: siga derecho, gire a la izquierda, cruce la calle. To locate a place, use phrases such as cerca de, delante de or al lado de, followed by a landmark.",
+          "ex": "La bici está detrás de la casa.",
+          "exEn": "The bike is behind the house.",
+          "blank": "detrás",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "directions-vocab.9",
+          "fr": "La parada está enfrente de la escuela.",
+          "en": "The stop is across from the school.",
+          "note": "Give a route in short steps: siga derecho, gire a la izquierda, cruce la calle. To locate a place, use phrases such as cerca de, delante de or al lado de, followed by a landmark.",
+          "ex": "La parada está enfrente de la escuela.",
+          "exEn": "The stop is across from the school.",
+          "blank": "enfrente",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "directions-vocab.10",
+          "fr": "Camine hasta la esquina.",
+          "en": "Walk to the corner.",
+          "note": "Give a route in short steps: siga derecho, gire a la izquierda, cruce la calle. To locate a place, use phrases such as cerca de, delante de or al lado de, followed by a landmark.",
+          "ex": "Camine hasta la esquina.",
+          "exEn": "Walk to the corner.",
+          "blank": "esquina",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "jobs-vocab",
+      "category": "vocabulary",
+      "level": "A1",
+      "teaching": {
+        "rule": "Many job titles have a masculine and a feminine form. Others keep one form and change the article, as in el dentista and la dentista. For an unmodified job after ser, Spanish usually leaves out the article.",
+        "examples": [
+          {
+            "fr": "Mi hermana es profesora.",
+            "en": "My sister is a teacher.",
+            "note": "Many job titles have a masculine and a feminine form. Others keep one form and change the article, as in el dentista and la dentista. For an unmodified job after ser, Spanish usually leaves out the article."
+          },
+          {
+            "fr": "Mi hermano es profesor.",
+            "en": "My brother is a teacher.",
+            "note": "Many job titles have a masculine and a feminine form. Others keep one form and change the article, as in el dentista and la dentista. For an unmodified job after ser, Spanish usually leaves out the article."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "La dentista trabaja aquí.",
+            "en": "The dentist works here.",
+            "note": "Many job titles have a masculine and a feminine form. Others keep one form and change the article, as in el dentista and la dentista. For an unmodified job after ser, Spanish usually leaves out the article."
+          }
+        ],
+        "commonMistake": "Do not infer a person's job from a name or appearance. Use the title a speaker gives, and pay attention to the article with titles ending in -ista."
+      },
+      "probes": [
+        {
+          "id": "jobs-vocab.p1",
+          "fr": "Periodista",
+          "en": "journalist",
+          "ex": "Mi amiga es periodista.",
+          "exEn": "My friend is a journalist.",
+          "options": [
+            "nurse",
+            "driver",
+            "teacher"
+          ],
+          "ask": "What does “Periodista” mean here?"
+        },
+        {
+          "id": "jobs-vocab.p2",
+          "fr": "Marta enseña en una escuela. Es ___.",
+          "en": "profesora",
+          "ex": "Marta es profesora.",
+          "exEn": "Marta is a teacher.",
+          "options": [
+            "conductora",
+            "dentista",
+            "cocinera"
+          ]
+        },
+        {
+          "id": "jobs-vocab.p3",
+          "fr": "Una persona que trata los dientes es ___.",
+          "en": "dentista",
+          "ex": "Voy al dentista mañana.",
+          "exEn": "I'm going to the dentist tomorrow.",
+          "options": [
+            "periodista",
+            "ingeniera",
+            "profesor"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "jobs-vocab.1",
+          "fr": "Mi hermana es profesora.",
+          "en": "My sister is a teacher.",
+          "note": "Many job titles have a masculine and a feminine form. Others keep one form and change the article, as in el dentista and la dentista. For an unmodified job after ser, Spanish usually leaves out the article.",
+          "ex": "Mi hermana es profesora.",
+          "exEn": "My sister is a teacher.",
+          "blank": "profesora",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "jobs-vocab.2",
+          "fr": "Mi hermano es profesor.",
+          "en": "My brother is a teacher.",
+          "note": "Many job titles have a masculine and a feminine form. Others keep one form and change the article, as in el dentista and la dentista. For an unmodified job after ser, Spanish usually leaves out the article.",
+          "ex": "Mi hermano es profesor.",
+          "exEn": "My brother is a teacher.",
+          "blank": "profesor",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "jobs-vocab.3",
+          "fr": "La dentista trabaja aquí.",
+          "en": "The dentist works here.",
+          "note": "Many job titles have a masculine and a feminine form. Others keep one form and change the article, as in el dentista and la dentista. For an unmodified job after ser, Spanish usually leaves out the article.",
+          "ex": "La dentista trabaja aquí.",
+          "exEn": "The dentist works here.",
+          "blank": "dentista",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "jobs-vocab.4",
+          "fr": "El médico llega hoy.",
+          "en": "The doctor arrives today.",
+          "note": "Many job titles have a masculine and a feminine form. Others keep one form and change the article, as in el dentista and la dentista. For an unmodified job after ser, Spanish usually leaves out the article.",
+          "ex": "El médico llega hoy.",
+          "exEn": "The doctor arrives today.",
+          "blank": "médico",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "jobs-vocab.5",
+          "fr": "La médica está con un paciente.",
+          "en": "The woman doctor is with a patient.",
+          "note": "Many job titles have a masculine and a feminine form. Others keep one form and change the article, as in el dentista and la dentista. For an unmodified job after ser, Spanish usually leaves out the article.",
+          "ex": "La médica está con un paciente.",
+          "exEn": "The woman doctor is with a patient.",
+          "blank": "médica",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "jobs-vocab.6",
+          "fr": "Mi padre es enfermero.",
+          "en": "My father is a nurse.",
+          "note": "Many job titles have a masculine and a feminine form. Others keep one form and change the article, as in el dentista and la dentista. For an unmodified job after ser, Spanish usually leaves out the article.",
+          "ex": "Mi padre es enfermero.",
+          "exEn": "My father is a nurse.",
+          "blank": "enfermero",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "jobs-vocab.7",
+          "fr": "Mi madre es ingeniera.",
+          "en": "My mother is an engineer.",
+          "note": "Many job titles have a masculine and a feminine form. Others keep one form and change the article, as in el dentista and la dentista. For an unmodified job after ser, Spanish usually leaves out the article.",
+          "ex": "Mi madre es ingeniera.",
+          "exEn": "My mother is an engineer.",
+          "blank": "ingeniera",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "jobs-vocab.8",
+          "fr": "La cocinera prepara la sopa.",
+          "en": "The cook makes the soup.",
+          "note": "Many job titles have a masculine and a feminine form. Others keep one form and change the article, as in el dentista and la dentista. For an unmodified job after ser, Spanish usually leaves out the article.",
+          "ex": "La cocinera prepara la sopa.",
+          "exEn": "The cook makes the soup.",
+          "blank": "cocinera",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "jobs-vocab.9",
+          "fr": "Mi tía es periodista.",
+          "en": "My aunt is a journalist.",
+          "note": "Many job titles have a masculine and a feminine form. Others keep one form and change the article, as in el dentista and la dentista. For an unmodified job after ser, Spanish usually leaves out the article.",
+          "ex": "Mi tía es periodista.",
+          "exEn": "My aunt is a journalist.",
+          "blank": "periodista",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "jobs-vocab.10",
+          "fr": "El conductor abre la puerta.",
+          "en": "The driver opens the door.",
+          "note": "Many job titles have a masculine and a feminine form. Others keep one form and change the article, as in el dentista and la dentista. For an unmodified job after ser, Spanish usually leaves out the article.",
+          "ex": "El conductor abre la puerta.",
+          "exEn": "The driver opens the door.",
+          "blank": "conductor",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "days-months-seasons",
+      "category": "vocabulary",
+      "level": "A1",
+      "teaching": {
+        "rule": "Write day and month names with a lowercase letter unless they begin a sentence. For a date, put the day before the month: el dos de mayo. El lunes can refer to one Monday and los lunes to Mondays in general.",
+        "examples": [
+          {
+            "fr": "Nos vemos el viernes.",
+            "en": "See you on Friday.",
+            "note": "Write day and month names with a lowercase letter unless they begin a sentence. For a date, put the day before the month: el dos de mayo. El lunes can refer to one Monday and los lunes to Mondays in general."
+          },
+          {
+            "fr": "Trabajo los sábados.",
+            "en": "I work on Saturdays.",
+            "note": "Write day and month names with a lowercase letter unless they begin a sentence. For a date, put the day before the month: el dos de mayo. El lunes can refer to one Monday and los lunes to Mondays in general."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Mi cumpleaños es el dos de mayo.",
+            "en": "My birthday is on May second.",
+            "note": "Write day and month names with a lowercase letter unless they begin a sentence. For a date, put the day before the month: el dos de mayo. El lunes can refer to one Monday and los lunes to Mondays in general."
+          }
+        ],
+        "commonMistake": "English capitalizes months routinely. In Spanish, marzo within a sentence starts with a lowercase m."
+      },
+      "probes": [
+        {
+          "id": "days-months-seasons.p1",
+          "fr": "El día después del martes es el ___.",
+          "en": "miércoles",
+          "ex": "Hoy es miércoles.",
+          "exEn": "Today is Wednesday.",
+          "options": [
+            "lunes",
+            "viernes",
+            "domingo"
+          ]
+        },
+        {
+          "id": "days-months-seasons.p2",
+          "fr": "02/05 (día/mes)",
+          "en": "el dos de mayo",
+          "ex": "Nos vemos el dos de mayo.",
+          "exEn": "See you on May second.",
+          "options": [
+            "el doce de mayo",
+            "el dos de marzo",
+            "el veinte de mayo"
+          ],
+          "ask": "How do you say this date in Spanish?"
+        },
+        {
+          "id": "days-months-seasons.p3",
+          "fr": "Los jueves",
+          "en": "every Thursday",
+          "ex": "Leo con mi hija los jueves.",
+          "exEn": "I read with my daughter on Thursdays.",
+          "options": [
+            "this Friday only",
+            "every Sunday",
+            "last Tuesday"
+          ],
+          "ask": "What does “Los jueves” mean here?"
+        }
+      ],
+      "items": [
+        {
+          "id": "days-months-seasons.1",
+          "fr": "Nos vemos el viernes.",
+          "en": "See you on Friday.",
+          "note": "Write day and month names with a lowercase letter unless they begin a sentence. For a date, put the day before the month: el dos de mayo. El lunes can refer to one Monday and los lunes to Mondays in general.",
+          "ex": "Nos vemos el viernes.",
+          "exEn": "See you on Friday.",
+          "blank": "viernes",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "days-months-seasons.2",
+          "fr": "Trabajo los sábados.",
+          "en": "I work on Saturdays.",
+          "note": "Write day and month names with a lowercase letter unless they begin a sentence. For a date, put the day before the month: el dos de mayo. El lunes can refer to one Monday and los lunes to Mondays in general.",
+          "ex": "Trabajo los sábados.",
+          "exEn": "I work on Saturdays.",
+          "blank": "sábados",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "days-months-seasons.3",
+          "fr": "Mi cumpleaños es el dos de mayo.",
+          "en": "My birthday is on May second.",
+          "note": "Write day and month names with a lowercase letter unless they begin a sentence. For a date, put the day before the month: el dos de mayo. El lunes can refer to one Monday and los lunes to Mondays in general.",
+          "ex": "Mi cumpleaños es el dos de mayo.",
+          "exEn": "My birthday is on May second.",
+          "blank": "mayo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "days-months-seasons.4",
+          "fr": "Mañana es miércoles.",
+          "en": "Tomorrow is Wednesday.",
+          "note": "Write day and month names with a lowercase letter unless they begin a sentence. For a date, put the day before the month: el dos de mayo. El lunes can refer to one Monday and los lunes to Mondays in general.",
+          "ex": "Mañana es miércoles.",
+          "exEn": "Tomorrow is Wednesday.",
+          "blank": "miércoles",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "days-months-seasons.5",
+          "fr": "El curso empieza en marzo.",
+          "en": "The course starts in March.",
+          "note": "Write day and month names with a lowercase letter unless they begin a sentence. For a date, put the day before the month: el dos de mayo. El lunes can refer to one Monday and los lunes to Mondays in general.",
+          "ex": "El curso empieza en marzo.",
+          "exEn": "The course starts in March.",
+          "blank": "marzo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "days-months-seasons.6",
+          "fr": "Hoy es jueves.",
+          "en": "Today is Thursday.",
+          "note": "Write day and month names with a lowercase letter unless they begin a sentence. For a date, put the day before the month: el dos de mayo. El lunes can refer to one Monday and los lunes to Mondays in general.",
+          "ex": "Hoy es jueves.",
+          "exEn": "Today is Thursday.",
+          "blank": "jueves",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "days-months-seasons.7",
+          "fr": "Descanso el domingo.",
+          "en": "I rest on Sunday.",
+          "note": "Write day and month names with a lowercase letter unless they begin a sentence. For a date, put the day before the month: el dos de mayo. El lunes can refer to one Monday and los lunes to Mondays in general.",
+          "ex": "Descanso el domingo.",
+          "exEn": "I rest on Sunday.",
+          "blank": "domingo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "days-months-seasons.8",
+          "fr": "La primavera llega pronto.",
+          "en": "Spring is coming soon.",
+          "note": "Write day and month names with a lowercase letter unless they begin a sentence. For a date, put the day before the month: el dos de mayo. El lunes can refer to one Monday and los lunes to Mondays in general.",
+          "ex": "La primavera llega pronto.",
+          "exEn": "Spring is coming soon.",
+          "blank": "primavera",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "days-months-seasons.9",
+          "fr": "En otoño caen las hojas.",
+          "en": "Leaves fall in autumn.",
+          "note": "Write day and month names with a lowercase letter unless they begin a sentence. For a date, put the day before the month: el dos de mayo. El lunes can refer to one Monday and los lunes to Mondays in general.",
+          "ex": "En otoño caen las hojas.",
+          "exEn": "Leaves fall in autumn.",
+          "blank": "otoño",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "days-months-seasons.10",
+          "fr": "Diciembre tiene treinta y un días.",
+          "en": "December has thirty-one days.",
+          "note": "Write day and month names with a lowercase letter unless they begin a sentence. For a date, put the day before the month: el dos de mayo. El lunes can refer to one Monday and los lunes to Mondays in general.",
+          "ex": "Diciembre tiene treinta y un días.",
+          "exEn": "December has thirty-one days.",
+          "blank": "Diciembre",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "common-adjectives",
+      "category": "vocabulary",
+      "level": "A1",
+      "teaching": {
+        "rule": "Adjectives describe a person, thing or state. Opposite pairs help you remember them: grande and pequeño describe size, and caro and barato describe price. Choose the adjective for the meaning and match it to the noun.",
+        "examples": [
+          {
+            "fr": "El árbol es alto.",
+            "en": "The tree is tall.",
+            "note": "Adjectives describe a person, thing or state. Opposite pairs help you remember them: grande and pequeño describe size, and caro and barato describe price. Choose the adjective for the meaning and match it to the noun."
+          },
+          {
+            "fr": "La puerta es baja.",
+            "en": "The doorway is low.",
+            "note": "Adjectives describe a person, thing or state. Opposite pairs help you remember them: grande and pequeño describe size, and caro and barato describe price. Choose the adjective for the meaning and match it to the noun."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Este bolso es caro.",
+            "en": "This bag is expensive.",
+            "note": "Adjectives describe a person, thing or state. Opposite pairs help you remember them: grande and pequeño describe size, and caro and barato describe price. Choose the adjective for the meaning and match it to the noun."
+          }
+        ],
+        "commonMistake": "Alto can describe height. Grande describes size more generally and does not always mean tall."
+      },
+      "probes": [
+        {
+          "id": "common-adjectives.p1",
+          "fr": "Lo contrario de caro es ___.",
+          "en": "barato",
+          "ex": "El café aquí es barato.",
+          "exEn": "The coffee here is cheap.",
+          "options": [
+            "alto",
+            "lento",
+            "limpio"
+          ]
+        },
+        {
+          "id": "common-adjectives.p2",
+          "fr": "Una taza sin suciedad está ___.",
+          "en": "limpia",
+          "ex": "La taza está limpia ahora.",
+          "exEn": "The cup is clean now.",
+          "options": [
+            "sucia",
+            "rápida",
+            "alta"
+          ]
+        },
+        {
+          "id": "common-adjectives.p3",
+          "fr": "Lento",
+          "en": "slow",
+          "ex": "El viaje es lento.",
+          "exEn": "The trip is slow.",
+          "options": [
+            "cheap",
+            "tall",
+            "small"
+          ],
+          "ask": "What does “Lento” mean here?"
+        }
+      ],
+      "items": [
+        {
+          "id": "common-adjectives.1",
+          "fr": "El árbol es alto.",
+          "en": "The tree is tall.",
+          "note": "Adjectives describe a person, thing or state. Opposite pairs help you remember them: grande and pequeño describe size, and caro and barato describe price. Choose the adjective for the meaning and match it to the noun.",
+          "ex": "El árbol es alto.",
+          "exEn": "The tree is tall.",
+          "blank": "alto",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-adjectives.2",
+          "fr": "La puerta es baja.",
+          "en": "The doorway is low.",
+          "note": "Adjectives describe a person, thing or state. Opposite pairs help you remember them: grande and pequeño describe size, and caro and barato describe price. Choose the adjective for the meaning and match it to the noun.",
+          "ex": "La puerta es baja.",
+          "exEn": "The doorway is low.",
+          "blank": "baja",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-adjectives.3",
+          "fr": "Este bolso es caro.",
+          "en": "This bag is expensive.",
+          "note": "Adjectives describe a person, thing or state. Opposite pairs help you remember them: grande and pequeño describe size, and caro and barato describe price. Choose the adjective for the meaning and match it to the noun.",
+          "ex": "Este bolso es caro.",
+          "exEn": "This bag is expensive.",
+          "blank": "caro",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-adjectives.4",
+          "fr": "Las entradas son baratas.",
+          "en": "The tickets are cheap.",
+          "note": "Adjectives describe a person, thing or state. Opposite pairs help you remember them: grande and pequeño describe size, and caro and barato describe price. Choose the adjective for the meaning and match it to the noun.",
+          "ex": "Las entradas son baratas.",
+          "exEn": "The tickets are cheap.",
+          "blank": "baratas",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-adjectives.5",
+          "fr": "Mi cuarto es pequeño.",
+          "en": "My room is small.",
+          "note": "Adjectives describe a person, thing or state. Opposite pairs help you remember them: grande and pequeño describe size, and caro and barato describe price. Choose the adjective for the meaning and match it to the noun.",
+          "ex": "Mi cuarto es pequeño.",
+          "exEn": "My room is small.",
+          "blank": "pequeño",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-adjectives.6",
+          "fr": "Esta caja es grande.",
+          "en": "This box is big.",
+          "note": "Adjectives describe a person, thing or state. Opposite pairs help you remember them: grande and pequeño describe size, and caro and barato describe price. Choose the adjective for the meaning and match it to the noun.",
+          "ex": "Esta caja es grande.",
+          "exEn": "This box is big.",
+          "blank": "grande",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-adjectives.7",
+          "fr": "La taza está limpia.",
+          "en": "The cup is clean.",
+          "note": "Adjectives describe a person, thing or state. Opposite pairs help you remember them: grande and pequeño describe size, and caro and barato describe price. Choose the adjective for the meaning and match it to the noun.",
+          "ex": "La taza está limpia.",
+          "exEn": "The cup is clean.",
+          "blank": "limpia",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-adjectives.8",
+          "fr": "La camisa está sucia.",
+          "en": "The shirt is dirty.",
+          "note": "Adjectives describe a person, thing or state. Opposite pairs help you remember them: grande and pequeño describe size, and caro and barato describe price. Choose the adjective for the meaning and match it to the noun.",
+          "ex": "La camisa está sucia.",
+          "exEn": "The shirt is dirty.",
+          "blank": "sucia",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-adjectives.9",
+          "fr": "El tren es rápido.",
+          "en": "The train is fast.",
+          "note": "Adjectives describe a person, thing or state. Opposite pairs help you remember them: grande and pequeño describe size, and caro and barato describe price. Choose the adjective for the meaning and match it to the noun.",
+          "ex": "El tren es rápido.",
+          "exEn": "The train is fast.",
+          "blank": "rápido",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-adjectives.10",
+          "fr": "El autobús es lento.",
+          "en": "The bus is slow.",
+          "note": "Adjectives describe a person, thing or state. Opposite pairs help you remember them: grande and pequeño describe size, and caro and barato describe price. Choose the adjective for the meaning and match it to the noun.",
+          "ex": "El autobús es lento.",
+          "exEn": "The bus is slow.",
+          "blank": "lento",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "common-verbs",
+      "category": "vocabulary",
+      "level": "A1",
+      "teaching": {
+        "rule": "A dictionary gives a verb in its infinitive, such as hablar, comer or vivir. In a sentence the ending usually changes to match the subject. Learn the action and a common everyday use together.",
+        "examples": [
+          {
+            "fr": "Leo una carta.",
+            "en": "I read a letter.",
+            "note": "A dictionary gives a verb in its infinitive, such as hablar, comer or vivir. In a sentence the ending usually changes to match the subject. Learn the action and a common everyday use together."
+          },
+          {
+            "fr": "Abro la ventana.",
+            "en": "I open the window.",
+            "note": "A dictionary gives a verb in its infinitive, such as hablar, comer or vivir. In a sentence the ending usually changes to match the subject. Learn the action and a common everyday use together."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Cierro la bolsa.",
+            "en": "I close the bag.",
+            "note": "A dictionary gives a verb in its infinitive, such as hablar, comer or vivir. In a sentence the ending usually changes to match the subject. Learn the action and a common everyday use together."
+          }
+        ],
+        "commonMistake": "Do not use the infinitive by itself as an English-style command or as an ordinary first-person statement. Yo leo is I read."
+      },
+      "probes": [
+        {
+          "id": "common-verbs.p1",
+          "fr": "La forma de diccionario de «escribo» es ___.",
+          "en": "escribir",
+          "ex": "Me gusta escribir.",
+          "exEn": "I like writing.",
+          "options": [
+            "escuchar",
+            "abrir",
+            "lavar"
+          ]
+        },
+        {
+          "id": "common-verbs.p2",
+          "fr": "Bebo agua",
+          "en": "I drink water",
+          "ex": "Yo bebo agua.",
+          "exEn": "I drink water.",
+          "options": [
+            "I carry water",
+            "I wash with water",
+            "I buy water"
+          ],
+          "ask": "What does “Bebo agua” mean here?"
+        },
+        {
+          "id": "common-verbs.p3",
+          "fr": "La puerta está abierta.",
+          "en": "cerrar",
+          "ex": "Voy a cerrar la puerta.",
+          "exEn": "I'm going to close the door.",
+          "options": [
+            "comer",
+            "leer",
+            "abrir"
+          ],
+          "ask": "Which infinitive means to close it?"
+        }
+      ],
+      "items": [
+        {
+          "id": "common-verbs.1",
+          "fr": "Leo una carta.",
+          "en": "I read a letter.",
+          "note": "A dictionary gives a verb in its infinitive, such as hablar, comer or vivir. In a sentence the ending usually changes to match the subject. Learn the action and a common everyday use together.",
+          "ex": "Leo una carta.",
+          "exEn": "I read a letter.",
+          "blank": "Leo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-verbs.2",
+          "fr": "Abro la ventana.",
+          "en": "I open the window.",
+          "note": "A dictionary gives a verb in its infinitive, such as hablar, comer or vivir. In a sentence the ending usually changes to match the subject. Learn the action and a common everyday use together.",
+          "ex": "Abro la ventana.",
+          "exEn": "I open the window.",
+          "blank": "Abro",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-verbs.3",
+          "fr": "Cierro la bolsa.",
+          "en": "I close the bag.",
+          "note": "A dictionary gives a verb in its infinitive, such as hablar, comer or vivir. In a sentence the ending usually changes to match the subject. Learn the action and a common everyday use together.",
+          "ex": "Cierro la bolsa.",
+          "exEn": "I close the bag.",
+          "blank": "Cierro",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-verbs.4",
+          "fr": "Vivo cerca del trabajo.",
+          "en": "I live close to work.",
+          "note": "A dictionary gives a verb in its infinitive, such as hablar, comer or vivir. In a sentence the ending usually changes to match the subject. Learn the action and a common everyday use together.",
+          "ex": "Vivo cerca del trabajo.",
+          "exEn": "I live close to work.",
+          "blank": "Vivo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-verbs.5",
+          "fr": "Como con mi familia.",
+          "en": "I eat with my family.",
+          "note": "A dictionary gives a verb in its infinitive, such as hablar, comer or vivir. In a sentence the ending usually changes to match the subject. Learn the action and a common everyday use together.",
+          "ex": "Como con mi familia.",
+          "exEn": "I eat with my family.",
+          "blank": "Como",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-verbs.6",
+          "fr": "Hablo con mi abuela.",
+          "en": "I talk to my grandmother.",
+          "note": "A dictionary gives a verb in its infinitive, such as hablar, comer or vivir. In a sentence the ending usually changes to match the subject. Learn the action and a common everyday use together.",
+          "ex": "Hablo con mi abuela.",
+          "exEn": "I talk to my grandmother.",
+          "blank": "Hablo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-verbs.7",
+          "fr": "Bebo un poco de agua.",
+          "en": "I drink a little water.",
+          "note": "A dictionary gives a verb in its infinitive, such as hablar, comer or vivir. In a sentence the ending usually changes to match the subject. Learn the action and a common everyday use together.",
+          "ex": "Bebo un poco de agua.",
+          "exEn": "I drink a little water.",
+          "blank": "Bebo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-verbs.8",
+          "fr": "Escribo mi dirección.",
+          "en": "I write my address.",
+          "note": "A dictionary gives a verb in its infinitive, such as hablar, comer or vivir. In a sentence the ending usually changes to match the subject. Learn the action and a common everyday use together.",
+          "ex": "Escribo mi dirección.",
+          "exEn": "I write my address.",
+          "blank": "Escribo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-verbs.9",
+          "fr": "Escucho la radio.",
+          "en": "I listen to the radio.",
+          "note": "A dictionary gives a verb in its infinitive, such as hablar, comer or vivir. In a sentence the ending usually changes to match the subject. Learn the action and a common everyday use together.",
+          "ex": "Escucho la radio.",
+          "exEn": "I listen to the radio.",
+          "blank": "Escucho",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-verbs.10",
+          "fr": "Lavo los platos.",
+          "en": "I wash the dishes.",
+          "note": "A dictionary gives a verb in its infinitive, such as hablar, comer or vivir. In a sentence the ending usually changes to match the subject. Learn the action and a common everyday use together.",
+          "ex": "Lavo los platos.",
+          "exEn": "I wash the dishes.",
+          "blank": "Lavo",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "five-vowels",
+      "category": "pronunciation",
+      "level": "A1",
+      "teaching": {
+        "rule": "Spanish has five basic vowel sounds, written a, e, i, o and u. Read a word in syllables and keep each vowel clear, even away from the stressed syllable. Printed practice gives you the spelling cue; listening and speaking are separate skills.",
+        "examples": [
+          {
+            "fr": "La palabra casa termina en a.",
+            "en": "The word casa ends in a.",
+            "note": "Both vowels in casa are a."
+          },
+          {
+            "fr": "Mesa empieza con me.",
+            "en": "Mesa begins with me.",
+            "note": "The first vowel in mesa is e."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Misa no es mesa.",
+            "en": "Misa and mesa are different words.",
+            "note": "Changing i to e can change the word."
+          }
+        ],
+        "commonMistake": "Do not turn the unstressed final a in casa into a neutral English vowel when reading it aloud."
+      },
+      "probes": [
+        {
+          "id": "five-vowels.p1",
+          "fr": "casa",
+          "en": "a",
+          "ex": "Casa tiene dos aes.",
+          "exEn": "Casa has two a's.",
+          "options": [
+            "e",
+            "i",
+            "o"
+          ],
+          "ask": "Which vowel occurs twice in this word?"
+        },
+        {
+          "id": "five-vowels.p2",
+          "fr": "pan",
+          "en": "a",
+          "ex": "Pan lleva a.",
+          "exEn": "Pan contains a.",
+          "options": [
+            "i",
+            "u",
+            "e"
+          ],
+          "ask": "Which vowel is in the middle of this word?"
+        },
+        {
+          "id": "five-vowels.p3",
+          "fr": "piso / peso",
+          "en": "i por e",
+          "ex": "La primera vocal cambia de i a e.",
+          "exEn": "The first vowel changes from i to e.",
+          "options": [
+            "s por z",
+            "o por u",
+            "p por b"
+          ],
+          "ask": "How does the first vowel change from the first word to the second?"
+        }
+      ],
+      "items": [
+        {
+          "id": "five-vowels.1",
+          "fr": "La palabra casa termina en a.",
+          "en": "The word casa ends in a.",
+          "note": "Both vowels in casa are a.",
+          "ex": "La palabra casa termina en a.",
+          "exEn": "The word casa ends in a.",
+          "blank": "casa",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "five-vowels.2",
+          "fr": "Mesa empieza con me.",
+          "en": "Mesa begins with me.",
+          "note": "The first vowel in mesa is e.",
+          "ex": "Mesa empieza con me.",
+          "exEn": "Mesa begins with me.",
+          "blank": "Mesa",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "five-vowels.3",
+          "fr": "Misa no es mesa.",
+          "en": "Misa and mesa are different words.",
+          "note": "Changing i to e can change the word.",
+          "ex": "Misa no es mesa.",
+          "exEn": "Misa and mesa are different words.",
+          "blank": "Misa",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "five-vowels.4",
+          "fr": "Poco tiene dos oes.",
+          "en": "Poco has two o's.",
+          "note": "Spanish has five basic vowel sounds, written a, e, i, o and u. Read a word in syllables and keep each vowel clear, even away from the stressed syllable. Printed practice gives you the spelling cue; listening and speaking are separate skills.",
+          "ex": "Poco tiene dos oes.",
+          "exEn": "Poco has two o's.",
+          "blank": "Poco",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "five-vowels.5",
+          "fr": "La u de luna se oye.",
+          "en": "The u in luna is pronounced.",
+          "note": "Spanish has five basic vowel sounds, written a, e, i, o and u. Read a word in syllables and keep each vowel clear, even away from the stressed syllable. Printed practice gives you the spelling cue; listening and speaking are separate skills.",
+          "ex": "La u de luna se oye.",
+          "exEn": "The u in luna is pronounced.",
+          "blank": "luna",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "five-vowels.6",
+          "fr": "Mi nombre es Ana.",
+          "en": "My name is Ana.",
+          "note": "Spanish has five basic vowel sounds, written a, e, i, o and u. Read a word in syllables and keep each vowel clear, even away from the stressed syllable. Printed practice gives you the spelling cue; listening and speaking are separate skills.",
+          "ex": "Mi nombre es Ana.",
+          "exEn": "My name is Ana.",
+          "blank": "Ana",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "five-vowels.7",
+          "fr": "La i de vino es clara.",
+          "en": "The i in vino is clear.",
+          "note": "Spanish has five basic vowel sounds, written a, e, i, o and u. Read a word in syllables and keep each vowel clear, even away from the stressed syllable. Printed practice gives you the spelling cue; listening and speaking are separate skills.",
+          "ex": "La i de vino es clara.",
+          "exEn": "The i in vino is clear.",
+          "blank": "vino",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "five-vowels.8",
+          "fr": "Oso empieza por o.",
+          "en": "Oso begins with o.",
+          "note": "Spanish has five basic vowel sounds, written a, e, i, o and u. Read a word in syllables and keep each vowel clear, even away from the stressed syllable. Printed practice gives you the spelling cue; listening and speaking are separate skills.",
+          "ex": "Oso empieza por o.",
+          "exEn": "Oso begins with o.",
+          "blank": "Oso",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "five-vowels.9",
+          "fr": "Una sola vocal cambia piso por peso.",
+          "en": "Just one vowel changes piso into peso.",
+          "note": "Spanish has five basic vowel sounds, written a, e, i, o and u. Read a word in syllables and keep each vowel clear, even away from the stressed syllable. Printed practice gives you the spelling cue; listening and speaking are separate skills.",
+          "ex": "Una sola vocal cambia piso por peso.",
+          "exEn": "Just one vowel changes piso into peso.",
+          "blank": "piso",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "five-vowels.10",
+          "fr": "La e de leche se repite.",
+          "en": "The e in leche occurs twice.",
+          "note": "Spanish has five basic vowel sounds, written a, e, i, o and u. Read a word in syllables and keep each vowel clear, even away from the stressed syllable. Printed practice gives you the spelling cue; listening and speaking are separate skills.",
+          "ex": "La e de leche se repite.",
+          "exEn": "The e in leche occurs twice.",
+          "blank": "leche",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "letter-sound-correspondences",
+      "category": "pronunciation",
+      "level": "A1",
+      "teaching": {
+        "rule": "Read common Spanish spelling patterns as units. In queso, qu gives a k sound and the u is silent. In gente, g before e has a different sound from g in gato. The letter ñ is distinct from n.",
+        "examples": [
+          {
+            "fr": "Hay queso en la mesa.",
+            "en": "There is cheese on the table.",
+            "note": "Qu before e spells a k sound here."
+          },
+          {
+            "fr": "Viene mucha gente.",
+            "en": "Lots of people are coming.",
+            "note": "G before e has the sound associated with j in this variety."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "El gato está aquí.",
+            "en": "The cat is here.",
+            "note": "G before a has a different sound from the g in gente."
+          }
+        ],
+        "commonMistake": "A written h alone is usually silent. Read the two letters in ch together rather than treating them as a silent h after c."
+      },
+      "probes": [
+        {
+          "id": "letter-sound-correspondences.p1",
+          "fr": "hola",
+          "en": "h",
+          "ex": "Hola, Ana.",
+          "exEn": "Hi, Ana.",
+          "options": [
+            "o",
+            "l",
+            "a"
+          ],
+          "ask": "Which letter is normally silent?"
+        },
+        {
+          "id": "letter-sound-correspondences.p2",
+          "fr": "queso",
+          "en": "u",
+          "ex": "Quiero queso.",
+          "exEn": "I want cheese.",
+          "options": [
+            "s",
+            "e",
+            "o"
+          ],
+          "ask": "Which letter is not pronounced here?"
+        },
+        {
+          "id": "letter-sound-correspondences.p3",
+          "fr": "La letra ñ",
+          "en": "niño",
+          "ex": "El niño juega.",
+          "exEn": "The boy plays.",
+          "options": [
+            "vino",
+            "mano",
+            "pan"
+          ],
+          "ask": "Which word contains this letter?"
+        }
+      ],
+      "items": [
+        {
+          "id": "letter-sound-correspondences.1",
+          "fr": "Hay queso en la mesa.",
+          "en": "There is cheese on the table.",
+          "note": "Qu before e spells a k sound here.",
+          "ex": "Hay queso en la mesa.",
+          "exEn": "There is cheese on the table.",
+          "blank": "queso",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "letter-sound-correspondences.2",
+          "fr": "Viene mucha gente.",
+          "en": "Lots of people are coming.",
+          "note": "G before e has the sound associated with j in this variety.",
+          "ex": "Viene mucha gente.",
+          "exEn": "Lots of people are coming.",
+          "blank": "gente",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "letter-sound-correspondences.3",
+          "fr": "El gato está aquí.",
+          "en": "The cat is here.",
+          "note": "G before a has a different sound from the g in gente.",
+          "ex": "El gato está aquí.",
+          "exEn": "The cat is here.",
+          "blank": "gato",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "letter-sound-correspondences.4",
+          "fr": "Hoy es un buen día.",
+          "en": "Today is a good day.",
+          "note": "Read common Spanish spelling patterns as units. In queso, qu gives a k sound and the u is silent. In gente, g before e has a different sound from g in gato. The letter ñ is distinct from n.",
+          "ex": "Hoy es un buen día.",
+          "exEn": "Today is a good day.",
+          "blank": "Hoy",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "letter-sound-correspondences.5",
+          "fr": "El niño lee.",
+          "en": "The boy reads.",
+          "note": "Read common Spanish spelling patterns as units. In queso, qu gives a k sound and the u is silent. In gente, g before e has a different sound from g in gato. The letter ñ is distinct from n.",
+          "ex": "El niño lee.",
+          "exEn": "The boy reads.",
+          "blank": "niño",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "letter-sound-correspondences.6",
+          "fr": "Quiero un kilo de arroz.",
+          "en": "I want a kilo of rice.",
+          "note": "Read common Spanish spelling patterns as units. In queso, qu gives a k sound and the u is silent. In gente, g before e has a different sound from g in gato. The letter ñ is distinct from n.",
+          "ex": "Quiero un kilo de arroz.",
+          "exEn": "I want a kilo of rice.",
+          "blank": "kilo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "letter-sound-correspondences.7",
+          "fr": "La guitarra es nueva.",
+          "en": "The guitar is new.",
+          "note": "Read common Spanish spelling patterns as units. In queso, qu gives a k sound and the u is silent. In gente, g before e has a different sound from g in gato. The letter ñ is distinct from n.",
+          "ex": "La guitarra es nueva.",
+          "exEn": "The guitar is new.",
+          "blank": "guitarra",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "letter-sound-correspondences.8",
+          "fr": "Mi hermano va a Chile.",
+          "en": "My brother is going to Chile.",
+          "note": "Read common Spanish spelling patterns as units. In queso, qu gives a k sound and the u is silent. In gente, g before e has a different sound from g in gato. The letter ñ is distinct from n.",
+          "ex": "Mi hermano va a Chile.",
+          "exEn": "My brother is going to Chile.",
+          "blank": "Chile",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "letter-sound-correspondences.9",
+          "fr": "Tomo jugo frío.",
+          "en": "I drink cold juice.",
+          "note": "Read common Spanish spelling patterns as units. In queso, qu gives a k sound and the u is silent. In gente, g before e has a different sound from g in gato. The letter ñ is distinct from n.",
+          "ex": "Tomo jugo frío.",
+          "exEn": "I drink cold juice.",
+          "blank": "jugo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "letter-sound-correspondences.10",
+          "fr": "Un año tiene doce meses.",
+          "en": "A year has twelve months.",
+          "note": "Read common Spanish spelling patterns as units. In queso, qu gives a k sound and the u is silent. In gente, g before e has a different sound from g in gato. The letter ñ is distinct from n.",
+          "ex": "Un año tiene doce meses.",
+          "exEn": "A year has twelve months.",
+          "blank": "año",
           "alts": [],
           "testable": true
         }

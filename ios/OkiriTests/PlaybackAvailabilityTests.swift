@@ -282,13 +282,17 @@ struct PlaybackAvailabilityTests {
         let old = FeedModel(store: store, sources: FeedSources(fetch: { request in
             if request.page == 0 { return FeedSourceBatch(items: [sharedFrench]) }
             return await fetch.hold()
-        }, transcript: { _ in await captions.hold() }), seed: 4)
+        }, transcript: { _ in .noCaptions }, captions: { _, _ in await captions.hold() }), seed: 4)
         old.firstCardBudgetMs = 0
-        old.remoteConfig = { .defaults }
+        var playbackConfig = RemoteConfig.defaults
+        playbackConfig.storeMode = false
+        old.remoteConfig = { [playbackConfig] in playbackConfig }
         await old.load(now: t0)
         let oldItem = try #require(old.item(id: sharedFrench.id))
+        try #require(StoreModeClipPlan.plan(for: oldItem, config: playbackConfig) == .fetchCaptions)
+        try #require(old.preparationState(for: oldItem) == nil)
         old.cardDidAppear(oldItem, awaitingFrame: true, now: t0)
-        let oldCaptionTask = Task { await old.prepareClip(for: oldItem) }
+        let oldCaptionTask = Task { await old.prepareClip(for: oldItem, generation: old.playbackGeneration) }
         let oldFetchTask = Task { await old.loadMoreIfNeeded(currentIndex: old.items.count - 1, now: t0) }
         let captionsHeld = await captions.waitUntilHeld()
         let fetchHeld = await fetch.waitUntilHeld()
@@ -296,7 +300,8 @@ struct PlaybackAvailabilityTests {
             await captions.release(.noCaptions)
             await fetch.release(FeedSourceBatch())
         }
-        try #require(captionsHeld && fetchHeld)
+        try #require(captionsHeld, "The first French activation requested captions")
+        try #require(fetchHeld, "The first French activation requested its next page")
 
         #expect(store.switchTargetLanguage(to: "es", now: t0))
         let es = FeedModel(store: store, sources: sources([sharedSpanish]), seed: 4)
@@ -366,8 +371,12 @@ private actor PlaybackFixtureReply<Value: Sendable> {
     }
 
     func waitUntilHeld() async -> Bool {
-        let deadline = ContinuousClock.now.advanced(by: .seconds(5))
-        while waiting == nil && ContinuousClock.now < deadline { await Task.yield() }
+        // Full feed simulations share the main actor and can hold it for tens
+        // of seconds. This ceiling catches missing requests, not scheduling speed.
+        let deadline = ContinuousClock.now.advanced(by: .seconds(120))
+        while waiting == nil && ContinuousClock.now < deadline {
+            do { try await Task.sleep(for: .milliseconds(5)) } catch { return false }
+        }
         return waiting != nil
     }
 

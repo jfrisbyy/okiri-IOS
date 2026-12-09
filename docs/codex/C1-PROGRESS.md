@@ -6,7 +6,7 @@
 - [x] Prove loader headers, normalization, duplicate handling, bands and digest refusal.
 - [x] es — measured 21,289 lemmas and 35,750 form–lemma rows. [Report](../../backend/tools/lexicon/languages/es/BUILD-REPORT.md)
 - [x] de — measured 27,490 lemmas and 36,269 form–lemma rows. [Report](../../backend/tools/lexicon/languages/de/BUILD-REPORT.md)
-- [ ] it source, grant, mapping, measurement.
+- [x] it — measured 3,823 lemmas and 5,257 form–lemma rows. [Report](../../backend/tools/lexicon/languages/it/BUILD-REPORT.md)
 - [ ] pt-BR source, grant, mapping, measurement.
 - [ ] nl source, grant, mapping, measurement.
 - [ ] sv source, grant, mapping, measurement.
@@ -57,7 +57,7 @@ Track the supplied roster by unique code (43 non-French plus French). Rank input
 
 ## Next step
 
-Publish checked report for it.
+Publish checked report for pt-BR.
 
 ## Commits
 

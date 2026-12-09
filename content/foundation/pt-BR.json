@@ -16461,7 +16461,7 @@
         {
           "id": "oral-diphthongs-pt.p3",
           "fr": "chapéu",
-          "ask": "How many syllables contain the two final vowel sounds of chapéu?",
+          "ask": "Are the letters éu in chapéu pronounced in one syllable or two?",
           "en": "one syllable, péu",
           "options": [
             "two separate syllables, pé and u",
@@ -16822,13 +16822,13 @@
         },
         {
           "id": "everyday-connectors.p3",
-          "fr": "Quero ajudar, mas não tenho tempo.",
-          "ask": "Which word signals contrast? «Quero ajudar, mas não tenho tempo.»",
+          "fr": "Quero ajudar, ___ não tenho tempo.",
+          "ask": "Choose the connector expressing contrast. «Quero ajudar, ___ não tenho tempo.»",
           "en": "mas",
           "options": [
-            "quero",
-            "ajudar",
-            "tempo"
+            "porque",
+            "então",
+            "quando"
           ],
           "ex": "Eu iria, mas preciso trabalhar.",
           "exEn": "I'd go, but I need to work."
@@ -17315,11 +17315,11 @@
         },
         {
           "id": "relaying-the-main-point.9",
-          "fr": "Guarde a senha até ser chamado.",
-          "en": "Keep the ticket number until you're called.",
+          "fr": "No posto, guarde a senha até seu número aparecer no painel.",
+          "en": "At the health center, keep your ticket until your number appears on the screen.",
           "note": "To relay a short notice, identify the action someone must take and any condition that changes it. Keep the right day, location or exception. Summarize the practical point in a short message that your friend can act on.",
-          "ex": "Guarde a senha até ser chamado.",
-          "exEn": "Keep the ticket number until you're called.",
+          "ex": "No posto, guarde a senha até seu número aparecer no painel.",
+          "exEn": "At the health center, keep your ticket until your number appears on the screen.",
           "blank": "senha",
           "alts": [],
           "testable": true

@@ -9775,8 +9775,8 @@
         "contrast": [
           {
             "fr": "Ne yapıyorsunuz?",
-            "en": "What are you doing, politely or to several people?",
-            "note": "Keep the full ending in standard writing."
+            "en": "What are you doing? (polite singular or plural)",
+            "note": "Keep the full polite or plural ending in standard writing."
           }
         ],
         "commonMistake": "Use standard spelling in formal writing. A listening aid such as geliyo describes a possible sound rather than a spelling you must produce."
@@ -9807,11 +9807,11 @@
         {
           "id": "spoken-turkish-reductions.3",
           "fr": "Ne yapıyorsunuz?",
-          "en": "What are you doing, politely or to several people?",
+          "en": "What are you doing? (polite singular or plural)",
           "ex": "Ne yapıyorsunuz?",
-          "exEn": "What are you doing, politely or to several people?",
+          "exEn": "What are you doing? (polite singular or plural)",
           "blank": "yapıyorsunuz",
-          "note": "Keep the full ending in standard writing.",
+          "note": "Keep the full polite or plural ending in standard writing.",
           "testable": false,
           "alts": []
         },
@@ -9951,9 +9951,9 @@
             "note": "Harf harf introduces spelling."
           },
           {
-            "fr": "Be, ikinci harf.",
-            "en": "Be is the second letter.",
-            "note": "Be is the name of b."
+            "fr": "B harfinin adı be.",
+            "en": "The letter B is called be.",
+            "note": "Be is the Turkish spoken name of the letter b."
           }
         ],
         "contrast": [
@@ -9979,12 +9979,12 @@
         },
         {
           "id": "alphabet-and-spelling-aloud.2",
-          "fr": "Be, ikinci harf.",
-          "en": "Be is the second letter.",
-          "ex": "Be, ikinci harf.",
-          "exEn": "Be is the second letter.",
-          "blank": "Be",
-          "note": "Be is the name of b.",
+          "fr": "B harfinin adı be.",
+          "en": "The letter B is called be.",
+          "ex": "B harfinin adı be.",
+          "exEn": "The letter B is called be.",
+          "blank": "be",
+          "note": "Be is the Turkish spoken name of the letter b.",
           "testable": true,
           "alts": []
         },
@@ -10293,7 +10293,7 @@
         {
           "id": "question-intonation.p3",
           "fr": "Dün mü aldın?",
-          "en": "Whether the purchase was yesterday.",
+          "en": "Whether you got it yesterday.",
           "options": [
             "Where it was bought.",
             "Its color.",
@@ -11474,9 +11474,9 @@
         {
           "id": "sen-vs-siz.4",
           "fr": "Sen ne düşünüyorsun?",
-          "en": "What do you think, speaking to a friend?",
+          "en": "What do you think? (to a friend)",
           "ex": "Sen ne düşünüyorsun?",
-          "exEn": "What do you think, speaking to a friend?",
+          "exEn": "What do you think? (to a friend)",
           "blank": "Sen",
           "note": "Sen matches -sun.",
           "testable": true,
@@ -11485,9 +11485,9 @@
         {
           "id": "sen-vs-siz.5",
           "fr": "Siz ne düşünüyorsunuz?",
-          "en": "What do you think, speaking politely?",
+          "en": "What do you think? (polite address)",
           "ex": "Siz ne düşünüyorsunuz?",
-          "exEn": "What do you think, speaking politely?",
+          "exEn": "What do you think? (polite address)",
           "blank": "Siz",
           "note": "Siz matches -sunuz.",
           "testable": true,
@@ -11529,9 +11529,9 @@
         {
           "id": "sen-vs-siz.9",
           "fr": "Adınız ne, efendim?",
-          "en": "What is your name, politely?",
+          "en": "What is your name? (polite address)",
           "ex": "Adınız ne, efendim?",
-          "exEn": "What is your name, politely?",
+          "exEn": "What is your name? (polite address)",
           "blank": "Adınız",
           "note": "Adınız is appropriate for a new adult contact.",
           "testable": true,
@@ -13395,14 +13395,14 @@
           "fr": "Çim ıslak. Gece yağmur ___.",
           "en": "yağmış",
           "options": [
+            "yağdı",
             "yağacak",
-            "yağıyorum",
             "yağalım"
           ],
           "ex": "Gece yağmur yağmış.",
           "exEn": "It seems it rained during the night.",
           "mode": "recognition",
-          "ask": "Infer a past event from the wet grass. Çim ıslak. Gece yağmur ___."
+          "ask": "Nobody saw the rain. Choose the form that explicitly presents the past event as inferred from the wet grass. Çim ıslak. Gece yağmur ___."
         },
         {
           "id": "reported-past-mis.p2",
@@ -14623,10 +14623,10 @@
         },
         {
           "id": "purpose-mak-icin.6",
-          "fr": "Çocuklar uyusun diye sessiz olduk.",
-          "en": "We were quiet so the children could sleep.",
-          "ex": "Çocuklar uyusun diye sessiz olduk.",
-          "exEn": "We were quiet so the children could sleep.",
+          "fr": "Çocuklar uyusun diye sessiz kaldık.",
+          "en": "We stayed quiet so the children could sleep.",
+          "ex": "Çocuklar uyusun diye sessiz kaldık.",
+          "exEn": "We stayed quiet so the children could sleep.",
           "blank": "uyusun",
           "note": "Diye provides another way to name a different actor's purpose.",
           "testable": true,
@@ -14718,7 +14718,7 @@
           "ex": "Onun gelmesi için aradım.",
           "exEn": "I called so that person would come.",
           "mode": "recognition",
-          "ask": "Which person is intended to come? Onun gelmesi için aradım."
+          "ask": "Which translation correctly preserves the purpose and participants? Onun gelmesi için aradım."
         }
       ]
     },
@@ -15617,9 +15617,9 @@
           "fr": "Sonunda karar ___. (we decided)",
           "en": "verdik",
           "options": [
-            "aldınız",
-            "ettim",
-            "oldu"
+            "ettik",
+            "olduk",
+            "yazdık"
           ],
           "ex": "Sonunda karar verdik.",
           "exEn": "We finally decided.",
@@ -15822,7 +15822,7 @@
           "ex": "Fişinizi alın, lütfen.",
           "exEn": "Please take your receipt.",
           "mode": "recognition",
-          "ask": "What is the cashier giving you? Fişinizi alın."
+          "ask": "What is the cashier asking you to do? Fişinizi alın."
         }
       ]
     },
@@ -20239,6 +20239,374 @@
           "exEn": "The price increased by twenty percent.",
           "mode": "recognition",
           "ask": "What amount does the phrase mean? Yüzde yirmi."
+        }
+      ]
+    },
+    {
+      "id": "holidays-and-religious-expressions",
+      "level": "A2",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "Recognize greetings as social expressions chosen for an occasion. İyi bayramlar wishes someone a happy holiday. İnşallah can express hope, and maşallah can express admiration. A greeting does not establish the speaker's personal beliefs.",
+        "examples": [
+          {
+            "fr": "İyi bayramlar, anne.",
+            "en": "Happy holidays, Mom.",
+            "note": "A general holiday greeting."
+          },
+          {
+            "fr": "Bayramınız kutlu olsun.",
+            "en": "Wishing you a happy holiday.",
+            "note": "Polite or plural address."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "İnşallah yarın görüşürüz.",
+            "en": "Hopefully we will see each other tomorrow.",
+            "note": "İnşallah expresses a hope here."
+          }
+        ],
+        "commonMistake": "Match the expression to the occasion and the people involved. A condolence such as başınız sağ olsun is very different from a celebration greeting."
+      },
+      "items": [
+        {
+          "id": "holidays-and-religious-expressions.1",
+          "fr": "İyi bayramlar, anne.",
+          "en": "Happy holidays, Mom.",
+          "ex": "İyi bayramlar, anne.",
+          "exEn": "Happy holidays, Mom.",
+          "blank": "İyi bayramlar",
+          "note": "A general holiday greeting.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "holidays-and-religious-expressions.2",
+          "fr": "Bayramınız kutlu olsun.",
+          "en": "Wishing you a happy holiday.",
+          "ex": "Bayramınız kutlu olsun.",
+          "exEn": "Wishing you a happy holiday.",
+          "blank": "Bayramınız kutlu olsun",
+          "note": "Polite or plural address.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "holidays-and-religious-expressions.3",
+          "fr": "İnşallah yarın görüşürüz.",
+          "en": "Hopefully we will see each other tomorrow.",
+          "ex": "İnşallah yarın görüşürüz.",
+          "exEn": "Hopefully we will see each other tomorrow.",
+          "blank": "İnşallah",
+          "note": "İnşallah expresses a hope here.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "holidays-and-religious-expressions.4",
+          "fr": "Maşallah, çocuk ne kadar büyümüş!",
+          "en": "My, how the child has grown!",
+          "ex": "Maşallah, çocuk ne kadar büyümüş!",
+          "exEn": "My, how the child has grown!",
+          "blank": "Maşallah",
+          "note": "Maşallah conveys admiration here.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "holidays-and-religious-expressions.5",
+          "fr": "Ramazan Bayramı yaklaşıyor.",
+          "en": "Ramazan Bayramı is approaching.",
+          "ex": "Ramazan Bayramı yaklaşıyor.",
+          "exEn": "Ramazan Bayramı is approaching.",
+          "blank": "Ramazan Bayramı",
+          "note": "The name identifies a specific holiday.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "holidays-and-religious-expressions.6",
+          "fr": "Cumhuriyet Bayramı 29 Ekim'de.",
+          "en": "Republic Day is on October 29.",
+          "ex": "Cumhuriyet Bayramı 29 Ekim'de.",
+          "exEn": "Republic Day is on October 29.",
+          "blank": "Cumhuriyet Bayramı",
+          "note": "The proper holiday name is capitalized.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "holidays-and-religious-expressions.7",
+          "fr": "Bayramda ailemi ziyaret ettim.",
+          "en": "I visited my family during the holiday.",
+          "ex": "Bayramda ailemi ziyaret ettim.",
+          "exEn": "I visited my family during the holiday.",
+          "blank": "Bayramda",
+          "note": "Bayramda gives the occasion.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "holidays-and-religious-expressions.8",
+          "fr": "Kandiliniz mübarek olsun.",
+          "en": "Wishing you a blessed kandil night.",
+          "ex": "Kandiliniz mübarek olsun.",
+          "exEn": "Wishing you a blessed kandil night.",
+          "blank": "Kandiliniz mübarek olsun",
+          "note": "Choose the greeting when it suits the occasion and recipient.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "holidays-and-religious-expressions.9",
+          "fr": "Başınız sağ olsun, yanınızdayız.",
+          "en": "Our condolences. We are here for you.",
+          "ex": "Başınız sağ olsun, yanınızdayız.",
+          "exEn": "Our condolences. We are here for you.",
+          "blank": "Başınız sağ olsun",
+          "note": "A respectful condolence.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "holidays-and-religious-expressions.10",
+          "fr": "Size de iyi bayramlar.",
+          "en": "Happy holidays to you too.",
+          "ex": "Size de iyi bayramlar.",
+          "exEn": "Happy holidays to you too.",
+          "blank": "Size de",
+          "note": "Size de returns the wish.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "holidays-and-religious-expressions.p1",
+          "fr": "Bayram mesajı geldi: İyi bayramlar!",
+          "en": "Size de iyi bayramlar!",
+          "options": [
+            "Başınız sağ olsun.",
+            "İyi yolculuklar.",
+            "Hoş bulduk."
+          ],
+          "ex": "Size de iyi bayramlar!",
+          "exEn": "Happy holidays to you too!",
+          "mode": "recognition",
+          "ask": "Choose a conventional reply. Bayram mesajı geldi: İyi bayramlar!"
+        },
+        {
+          "id": "holidays-and-religious-expressions.p2",
+          "fr": "İnşallah yetişiriz.",
+          "en": "I hope we make it in time.",
+          "options": [
+            "We definitely missed it.",
+            "We arrived yesterday.",
+            "Nobody is coming."
+          ],
+          "ex": "İnşallah yetişiriz.",
+          "exEn": "I hope we make it in time.",
+          "mode": "recognition",
+          "ask": "What attitude does the speaker express? İnşallah yetişiriz."
+        },
+        {
+          "id": "holidays-and-religious-expressions.p3",
+          "fr": "Cumhuriyet Bayramı.",
+          "en": "Republic Day.",
+          "options": [
+            "A birthday.",
+            "A graduation ceremony.",
+            "The first day of school."
+          ],
+          "ex": "Cumhuriyet Bayramı kutlu olsun.",
+          "exEn": "Happy Republic Day.",
+          "mode": "recognition",
+          "ask": "Which occasion is named? Cumhuriyet Bayramı."
+        }
+      ]
+    },
+    {
+      "id": "double-consonants",
+      "level": "A2",
+      "category": "pronunciation",
+      "teaching": {
+        "rule": "In some Turkish words, two written consonants reflect a held or repeated consonant sound. Compare the ordinary noun hak and its suffixed form hakkı. Learn such changes with the word instead of doubling every consonant before an ending.",
+        "examples": [
+          {
+            "fr": "Bu onun hakkı.",
+            "en": "This is that person's right.",
+            "note": "Hak doubles k before the vowel of the possessive."
+          },
+          {
+            "fr": "Elli lira ödedim.",
+            "en": "I paid fifty lira.",
+            "note": "Elli has two l letters."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Eli çok soğuk.",
+            "en": "That person's hand is very cold.",
+            "note": "El plus -i has one l."
+          }
+        ],
+        "commonMistake": "A similar written form may be a different word. Eli can mean his or her hand; elli is fifty. Written identification does not verify the sound in your own speech."
+      },
+      "items": [
+        {
+          "id": "double-consonants.1",
+          "fr": "Bu onun hakkı.",
+          "en": "This is that person's right.",
+          "ex": "Bu onun hakkı.",
+          "exEn": "This is that person's right.",
+          "blank": "hakkı",
+          "note": "Hak doubles k before the vowel of the possessive.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "double-consonants.2",
+          "fr": "Elli lira ödedim.",
+          "en": "I paid fifty lira.",
+          "ex": "Elli lira ödedim.",
+          "exEn": "I paid fifty lira.",
+          "blank": "Elli",
+          "note": "Elli has two l letters.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "double-consonants.3",
+          "fr": "Eli çok soğuk.",
+          "en": "That person's hand is very cold.",
+          "ex": "Eli çok soğuk.",
+          "exEn": "That person's hand is very cold.",
+          "blank": "Eli",
+          "note": "El plus -i has one l.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "double-consonants.4",
+          "fr": "Bu hissi biliyorum.",
+          "en": "I know this feeling.",
+          "ex": "Bu hissi biliyorum.",
+          "exEn": "I know this feeling.",
+          "blank": "hissi",
+          "note": "His doubles s before the object ending.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "double-consonants.5",
+          "fr": "Affet, çok geç kaldım.",
+          "en": "Forgive me, I am very late.",
+          "ex": "Affet, çok geç kaldım.",
+          "exEn": "Forgive me, I am very late.",
+          "blank": "Affet",
+          "note": "Af combines with etmek in the written form affetmek.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "double-consonants.6",
+          "fr": "Bugün ciddi konuşuyoruz.",
+          "en": "We are speaking seriously today.",
+          "ex": "Bugün ciddi konuşuyoruz.",
+          "exEn": "We are speaking seriously today.",
+          "blank": "ciddi",
+          "note": "Ciddi contains double d.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "double-consonants.7",
+          "fr": "Bu duruma dikkat et.",
+          "en": "Pay attention to this situation.",
+          "ex": "Bu duruma dikkat et.",
+          "exEn": "Pay attention to this situation.",
+          "blank": "dikkat",
+          "note": "Dikkat contains double k.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "double-consonants.8",
+          "fr": "Onun annesi geldi.",
+          "en": "That person's mother arrived.",
+          "ex": "Onun annesi geldi.",
+          "exEn": "That person's mother arrived.",
+          "blank": "annesi",
+          "note": "Anne already has two n letters.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "double-consonants.9",
+          "fr": "Maddeyi tekrar oku.",
+          "en": "Read the item again.",
+          "ex": "Maddeyi tekrar oku.",
+          "exEn": "Read the item again.",
+          "blank": "Maddeyi",
+          "note": "Madde already has two d letters.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "double-consonants.10",
+          "fr": "Bunun zıddı nedir?",
+          "en": "What is the opposite of this?",
+          "ex": "Bunun zıddı nedir?",
+          "exEn": "What is the opposite of this?",
+          "blank": "zıddı",
+          "note": "Zıt has the suffixed form zıddı.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "double-consonants.p1",
+          "fr": "elli — eli",
+          "en": "fifty — his or her hand",
+          "options": [
+            "his or her hand — fifty",
+            "road — year",
+            "year — road"
+          ],
+          "ex": "Elli kişi geldi.",
+          "exEn": "Fifty people arrived.",
+          "mode": "recognition",
+          "ask": "How do the two words differ in meaning? elli — eli"
+        },
+        {
+          "id": "double-consonants.p2",
+          "fr": "hak + ı",
+          "en": "hakkı",
+          "options": [
+            "hakı",
+            "haka",
+            "hakıı"
+          ],
+          "ex": "Hakkı var.",
+          "exEn": "That person has the right.",
+          "mode": "recognition",
+          "ask": "Choose the standard suffixed form. hak + ı"
+        },
+        {
+          "id": "double-consonants.p3",
+          "fr": "his + i",
+          "en": "hissi",
+          "options": [
+            "hisi",
+            "hisu",
+            "hisiği"
+          ],
+          "ex": "Bu hissi tanıyorum.",
+          "exEn": "I recognize this feeling.",
+          "mode": "recognition",
+          "ask": "Which spelling preserves the consonant in the suffixed form? his + i"
         }
       ]
     }

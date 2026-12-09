@@ -56,6 +56,7 @@ Continue active Indonesian, Turkish and Swedish authoring; complete fresh accura
 - d164b58 Expand active Foundation packs and attribute independent review of the new concept groups
 - 62d9429 Extend Portuguese, Turkish and Indonesian and reconcile reviewed fixes
 - 753cd0d Complete both Portuguese levels, expand Indonesian and Turkish, and publish independent review results
+- 9ec502e Start Swedish Foundation, simplify Spanish grammar vocabulary and update Portuguese and Turkish checks
 
 ## Current structural inventory
 
@@ -68,7 +69,7 @@ Continue active Indonesian, Turkish and Swedish authoring; complete fresh accura
 | nl | 56/56 | 47/47 | 1030 | 309 |
 | sv | 10/58 | 0/47 | 100 | 30 |
 | pl | 61/61 | 46/46 | 1070 | 321 |
-| tr | 65/65 | 45/47 | 1100 | 330 |
-| id | 55/55 | 0/46 | 550 | 165 |
+| tr | 65/65 | 47/47 | 1120 | 336 |
+| id | 55/55 | 10/46 | 650 | 195 |
 
 The report and individual review files identify the exact stage reached.

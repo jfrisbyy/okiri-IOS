@@ -10121,6 +10121,1846 @@
           "mode": "recognition"
         }
       ]
+    },
+    {
+      "id": "men-prefix",
+      "level": "A2",
+      "category": "grammar",
+      "teaching": {
+        "rule": "In many active verbs the prefix changes shape according to the start of the root. Compare baca and membaca, tulis and menulis, kirim and mengirim, or sapu and menyapu. The first root consonant can disappear. Look up the root when using a dictionary.",
+        "commonMistake": "Do not simply delete me from every word. Recognise whole pairs and check the starting consonant returned by the dictionary.",
+        "examples": [
+          {
+            "fr": "Dita membaca surat saya.",
+            "en": "Dita reads my letter.",
+            "note": "Mem- occurs before b in baca."
+          },
+          {
+            "fr": "Saya menulis nama pasien.",
+            "en": "I write the patient's name.",
+            "note": "The root is tulis; the t drops."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Rani menyapu lantai dapur.",
+            "en": "Rani sweeps the kitchen floor.",
+            "note": "The root is sapu; the s drops."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "men-prefix.1",
+          "fr": "Dita membaca surat saya.",
+          "en": "Dita reads my letter.",
+          "note": "Mem- occurs before b in baca.",
+          "ex": "Dita membaca surat saya.",
+          "exEn": "Dita reads my letter.",
+          "blank": "membaca",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "men-prefix.2",
+          "fr": "Saya menulis nama pasien.",
+          "en": "I write the patient's name.",
+          "note": "The root is tulis; the t drops.",
+          "ex": "Saya menulis nama pasien.",
+          "exEn": "I write the patient's name.",
+          "blank": "menulis",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "men-prefix.3",
+          "fr": "Rani menyapu lantai dapur.",
+          "en": "Rani sweeps the kitchen floor.",
+          "note": "The root is sapu; the s drops.",
+          "ex": "Rani menyapu lantai dapur.",
+          "exEn": "Rani sweeps the kitchen floor.",
+          "blank": "menyapu",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "men-prefix.4",
+          "fr": "Ali mengirim uang ke rumah.",
+          "en": "Ali sends money home.",
+          "note": "The root is kirim.",
+          "ex": "Ali mengirim uang ke rumah.",
+          "exEn": "Ali sends money home.",
+          "blank": "mengirim",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "men-prefix.5",
+          "fr": "Kami memilih meja dekat jendela.",
+          "en": "We choose a table by the window.",
+          "note": "The root is pilih.",
+          "ex": "Kami memilih meja dekat jendela.",
+          "exEn": "We choose a table by the window.",
+          "blank": "memilih",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "men-prefix.6",
+          "fr": "Dia melihat awan gelap.",
+          "en": "She sees dark clouds.",
+          "note": "Me- goes before the l of lihat.",
+          "ex": "Dia melihat awan gelap.",
+          "exEn": "She sees dark clouds.",
+          "blank": "melihat",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "men-prefix.7",
+          "fr": "Ayah mengecat pintu pagar.",
+          "en": "Dad paints the gate.",
+          "note": "Cat takes menge- in this verb.",
+          "ex": "Ayah mengecat pintu pagar.",
+          "exEn": "Dad paints the gate.",
+          "blank": "mengecat",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "men-prefix.8",
+          "fr": "Mereka mendengar musik dari luar.",
+          "en": "They hear music from outside.",
+          "note": "The d in dengar remains.",
+          "ex": "Mereka mendengar musik dari luar.",
+          "exEn": "They hear music from outside.",
+          "blank": "mendengar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "men-prefix.9",
+          "fr": "Saya mengambil tas Rina.",
+          "en": "I take Rina's bag.",
+          "note": "The root ambil starts with a vowel.",
+          "ex": "Saya mengambil tas Rina.",
+          "exEn": "I take Rina's bag.",
+          "blank": "mengambil",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "men-prefix.10",
+          "fr": "Ibu memasak ikan malam ini.",
+          "en": "Mum cooks fish tonight.",
+          "note": "Masak is the root.",
+          "ex": "Ibu memasak ikan malam ini.",
+          "exEn": "Mum cooks fish tonight.",
+          "blank": "memasak",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "men-prefix.p1",
+          "fr": "Pilih jawaban.",
+          "en": "sapu",
+          "ask": "To look up menyapu in a root-based dictionary, which entry do you try?",
+          "ex": "Dia menyapu kamar.",
+          "exEn": "She sweeps the room.",
+          "options": [
+            "nyapu as the formal root",
+            "apu",
+            "menya"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "men-prefix.p2",
+          "fr": "Pilih jawaban.",
+          "en": "kirim",
+          "ask": "Which root gives mengirim when the initial consonant drops?",
+          "ex": "Saya mengirim surat.",
+          "exEn": "I send a letter.",
+          "options": [
+            "girim",
+            "irim",
+            "terima"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "men-prefix.p3",
+          "fr": "Pilih jawaban.",
+          "en": "mengecat",
+          "ask": "Which active verb uses menge- with cat?",
+          "ex": "Kami mengecat pagar.",
+          "exEn": "We paint the fence.",
+          "options": [
+            "mencatat",
+            "memecat",
+            "menutup"
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "ber-prefix",
+      "level": "A2",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Ber- forms many verbs for activities, wearing or having something, and doing something together. Learn established words as units. Bekerja and belajar illustrate shapes that differ from a mechanical ber plus root.",
+        "commonMistake": "Berjalan describes walking. The existence of this form does not mean every activity needs ber-.",
+        "examples": [
+          {
+            "fr": "Mereka berjalan ke halte.",
+            "en": "They walk to the bus stop.",
+            "note": "Jalan forms berjalan for the activity."
+          },
+          {
+            "fr": "Kami bersepeda di taman.",
+            "en": "We cycle in the park.",
+            "note": "Sepeda gives the activity its name."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Saya bekerja dari rumah.",
+            "en": "I work from home.",
+            "note": "Learn bekerja with kerja."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "ber-prefix.1",
+          "fr": "Mereka berjalan ke halte.",
+          "en": "They walk to the bus stop.",
+          "note": "Jalan forms berjalan for the activity.",
+          "ex": "Mereka berjalan ke halte.",
+          "exEn": "They walk to the bus stop.",
+          "blank": "berjalan",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ber-prefix.2",
+          "fr": "Kami bersepeda di taman.",
+          "en": "We cycle in the park.",
+          "note": "Sepeda gives the activity its name.",
+          "ex": "Kami bersepeda di taman.",
+          "exEn": "We cycle in the park.",
+          "blank": "bersepeda",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ber-prefix.3",
+          "fr": "Saya bekerja dari rumah.",
+          "en": "I work from home.",
+          "note": "Learn bekerja with kerja.",
+          "ex": "Saya bekerja dari rumah.",
+          "exEn": "I work from home.",
+          "blank": "bekerja",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ber-prefix.4",
+          "fr": "Adik belajar membaca jam.",
+          "en": "My younger sibling is learning to tell time.",
+          "note": "Belajar goes with ajar.",
+          "ex": "Adik belajar membaca jam.",
+          "exEn": "My younger sibling is learning to tell time.",
+          "blank": "belajar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ber-prefix.5",
+          "fr": "Kedua teman itu bertemu lagi.",
+          "en": "Those two friends meet again.",
+          "note": "The encounter involves both people.",
+          "ex": "Kedua teman itu bertemu lagi.",
+          "exEn": "Those two friends meet again.",
+          "blank": "bertemu",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ber-prefix.6",
+          "fr": "Kita bisa beristirahat di sini.",
+          "en": "We can rest here.",
+          "note": "Ber- combines with istirahat.",
+          "ex": "Kita bisa beristirahat di sini.",
+          "exEn": "We can rest here.",
+          "blank": "beristirahat",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ber-prefix.7",
+          "fr": "Rina berkacamata.",
+          "en": "Rina wears glasses.",
+          "note": "Berkacamata describes an attribute.",
+          "ex": "Rina berkacamata.",
+          "exEn": "Rina wears glasses.",
+          "blank": "berkacamata",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ber-prefix.8",
+          "fr": "Mereka bermain kartu setelah makan.",
+          "en": "They play cards after eating.",
+          "note": "Bermain names the activity.",
+          "ex": "Mereka bermain kartu setelah makan.",
+          "exEn": "They play cards after eating.",
+          "blank": "bermain",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ber-prefix.9",
+          "fr": "Pohon itu sedang berbuah.",
+          "en": "That tree is bearing fruit.",
+          "note": "Berbuah means producing fruit.",
+          "ex": "Pohon itu sedang berbuah.",
+          "exEn": "That tree is bearing fruit.",
+          "blank": "berbuah",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ber-prefix.10",
+          "fr": "Doni berlari mengejar bus.",
+          "en": "Doni runs after the bus.",
+          "note": "Berlari describes running.",
+          "ex": "Doni berlari mengejar bus.",
+          "exEn": "Doni runs after the bus.",
+          "blank": "berlari",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "ber-prefix.p1",
+          "fr": "Pilih jawaban.",
+          "en": "bersepeda",
+          "ask": "Which verb describes using a bicycle for the activity?",
+          "ex": "Kami bersepeda ke pasar.",
+          "exEn": "We cycle to the market.",
+          "options": [
+            "berbuah",
+            "bermain",
+            "bertemu"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "ber-prefix.p2",
+          "fr": "Pilih jawaban.",
+          "en": "she wears glasses",
+          "ask": "In Rina berkacamata, what is true of Rina?",
+          "ex": "Rina berkacamata.",
+          "exEn": "Rina wears glasses.",
+          "options": [
+            "she sells glasses",
+            "she broke a glass",
+            "she lost her glasses"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "ber-prefix.p3",
+          "fr": "Saya ___ dari rumah.",
+          "en": "bekerja",
+          "ask": "Complete the Indonesian for “I work from home.”: Saya ___ dari rumah.",
+          "ex": "Saya bekerja dari rumah.",
+          "exEn": "I work from home.",
+          "options": [
+            "belajar",
+            "bersepeda",
+            "bertemu"
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "di-passive",
+      "level": "A2",
+      "category": "grammar",
+      "teaching": {
+        "rule": "When the affected thing is the topic, di- attaches to the verb and introduces an action done to it. An agent can follow oleh, sometimes sama in conversation, or be omitted when unimportant. The prefix is written with the verb.",
+        "commonMistake": "Compare Rani membuka pintu with Pintu dibuka Rani. The gate or door does not become the agent when placed first.",
+        "examples": [
+          {
+            "fr": "Surat itu ditulis oleh Dita.",
+            "en": "The letter was written by Dita.",
+            "note": "Surat is what she wrote."
+          },
+          {
+            "fr": "Pintu depan dibuka oleh petugas.",
+            "en": "The front door is opened by the attendant.",
+            "note": "The door receives the action."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Kue itu dibeli Ayah pagi tadi.",
+            "en": "Dad bought that cake this morning.",
+            "note": "Ayah follows the passive verb."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "di-passive.1",
+          "fr": "Surat itu ditulis oleh Dita.",
+          "en": "The letter was written by Dita.",
+          "note": "Surat is what she wrote.",
+          "ex": "Surat itu ditulis oleh Dita.",
+          "exEn": "The letter was written by Dita.",
+          "blank": "ditulis",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "di-passive.2",
+          "fr": "Pintu depan dibuka oleh petugas.",
+          "en": "The front door is opened by the attendant.",
+          "note": "The door receives the action.",
+          "ex": "Pintu depan dibuka oleh petugas.",
+          "exEn": "The front door is opened by the attendant.",
+          "blank": "dibuka",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "di-passive.3",
+          "fr": "Kue itu dibeli Ayah pagi tadi.",
+          "en": "Dad bought that cake this morning.",
+          "note": "Ayah follows the passive verb.",
+          "ex": "Kue itu dibeli Ayah pagi tadi.",
+          "exEn": "Dad bought that cake this morning.",
+          "blank": "dibeli",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "di-passive.4",
+          "fr": "Pesanan kami sudah dikirim.",
+          "en": "Our order has already been sent.",
+          "note": "The sender need not be named.",
+          "ex": "Pesanan kami sudah dikirim.",
+          "exEn": "Our order has already been sent.",
+          "blank": "dikirim",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "di-passive.5",
+          "fr": "Foto itu diambil sama teman saya.",
+          "en": "That photo was taken by my friend.",
+          "note": "Sama is conversational for the agent.",
+          "ex": "Foto itu diambil sama teman saya.",
+          "exEn": "That photo was taken by my friend.",
+          "blank": "diambil",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "di-passive.6",
+          "fr": "Makanan ini dimasak ibu saya.",
+          "en": "My mother cooked this food.",
+          "note": "The food is the topic.",
+          "ex": "Makanan ini dimasak ibu saya.",
+          "exEn": "My mother cooked this food.",
+          "blank": "dimasak",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "di-passive.7",
+          "fr": "Gelas yang pecah sudah dibuang.",
+          "en": "The broken glass has been thrown away.",
+          "note": "The agent is left unstated.",
+          "ex": "Gelas yang pecah sudah dibuang.",
+          "exEn": "The broken glass has been thrown away.",
+          "blank": "dibuang",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "di-passive.8",
+          "fr": "Tiket akan diperiksa di pintu.",
+          "en": "Tickets will be checked at the door.",
+          "note": "Akan makes the future timing clear.",
+          "ex": "Tiket akan diperiksa di pintu.",
+          "exEn": "Tickets will be checked at the door.",
+          "blank": "diperiksa",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "di-passive.9",
+          "fr": "Meja ini baru dibersihkan.",
+          "en": "This table has just been cleaned.",
+          "note": "Baru sets the recent timing.",
+          "ex": "Meja ini baru dibersihkan.",
+          "exEn": "This table has just been cleaned.",
+          "blank": "dibersihkan",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "di-passive.10",
+          "fr": "Buku baru itu dibaca di kelas.",
+          "en": "That new book is read in class.",
+          "note": "The book is what gets read.",
+          "ex": "Buku baru itu dibaca di kelas.",
+          "exEn": "That new book is read in class.",
+          "blank": "dibaca",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "di-passive.p1",
+          "fr": "Pilih jawaban.",
+          "en": "Ani",
+          "ask": "In Pintu dibuka oleh Ani, who opens the door?",
+          "ex": "Pintu dibuka oleh Ani.",
+          "exEn": "The door is opened by Ani.",
+          "options": [
+            "the door",
+            "the listener",
+            "nobody"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "di-passive.p2",
+          "fr": "Pilih jawaban.",
+          "en": "Nasi dimasak Rina.",
+          "ask": "Which wording makes nasi the affected topic?",
+          "ex": "Nasi dimasak Rina.",
+          "exEn": "Rina cooks the rice.",
+          "options": [
+            "Rina memasak nasi.",
+            "Rina makan nasi.",
+            "Nasi membeli Rina."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "di-passive.p3",
+          "fr": "Pesanan kami sudah dikirim.",
+          "en": "Our order has already been sent.",
+          "ask": "What does this Indonesian sentence mean? “Pesanan kami sudah dikirim.”",
+          "ex": "Pesanan kami sudah dikirim.",
+          "exEn": "Our order has already been sent.",
+          "options": [
+            "We must place the order again.",
+            "We've already received our money.",
+            "Our order is still in the basket."
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "di-joined-or-apart",
+      "level": "A2",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Write di as one part of a passive verb, such as dibeli. Write the preposition di as a separate word before a place, such as di pasar. Determine what the following part means before deciding where to put a space.",
+        "commonMistake": "A single clause can contain both spellings. In dibeli di pasar the first di marks the verb and the second marks the location.",
+        "examples": [
+          {
+            "fr": "Kue ini dibeli di toko depan.",
+            "en": "This cake was bought at the shop out front.",
+            "note": "The passive verb is one written word."
+          },
+          {
+            "fr": "Kami berkumpul di taman.",
+            "en": "We gather in the park.",
+            "note": "The location is separate."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Nama peserta ditulis di sini.",
+            "en": "Participants' names are written here.",
+            "note": "Tulis is a root for an action."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "di-joined-or-apart.1",
+          "fr": "Kue ini dibeli di toko depan.",
+          "en": "This cake was bought at the shop out front.",
+          "note": "The passive verb is one written word.",
+          "ex": "Kue ini dibeli di toko depan.",
+          "exEn": "This cake was bought at the shop out front.",
+          "blank": "dibeli",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "di-joined-or-apart.2",
+          "fr": "Kami berkumpul di taman.",
+          "en": "We gather in the park.",
+          "note": "The location is separate.",
+          "ex": "Kami berkumpul di taman.",
+          "exEn": "We gather in the park.",
+          "blank": "di taman",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "di-joined-or-apart.3",
+          "fr": "Nama peserta ditulis di sini.",
+          "en": "Participants' names are written here.",
+          "note": "Tulis is a root for an action.",
+          "ex": "Nama peserta ditulis di sini.",
+          "exEn": "Participants' names are written here.",
+          "blank": "ditulis",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "di-joined-or-apart.4",
+          "fr": "Jaketnya tinggal di rumah.",
+          "en": "The jacket was left at home.",
+          "note": "Rumah names a place.",
+          "ex": "Jaketnya tinggal di rumah.",
+          "exEn": "The jacket was left at home.",
+          "blank": "di rumah",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "di-joined-or-apart.5",
+          "fr": "Kopi ini dibuat di dapur.",
+          "en": "This coffee was made in the kitchen.",
+          "note": "Buat names the action.",
+          "ex": "Kopi ini dibuat di dapur.",
+          "exEn": "This coffee was made in the kitchen.",
+          "blank": "dibuat",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "di-joined-or-apart.6",
+          "fr": "Dia belajar di sekolah.",
+          "en": "She studies at school.",
+          "note": "Di stands before a place.",
+          "ex": "Dia belajar di sekolah.",
+          "exEn": "She studies at school.",
+          "blank": "di sekolah",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "di-joined-or-apart.7",
+          "fr": "Surat itu dibawa ke kantor.",
+          "en": "The letter was taken to the office.",
+          "note": "Dibawa is one word.",
+          "ex": "Surat itu dibawa ke kantor.",
+          "exEn": "The letter was taken to the office.",
+          "blank": "dibawa",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "di-joined-or-apart.8",
+          "fr": "Anak itu bermain di halaman.",
+          "en": "That child plays in the yard.",
+          "note": "Halaman is the location.",
+          "ex": "Anak itu bermain di halaman.",
+          "exEn": "That child plays in the yard.",
+          "blank": "di halaman",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "di-joined-or-apart.9",
+          "fr": "Kamar kami dibersihkan setelah tamu keluar.",
+          "en": "Our room is cleaned after the guest leaves.",
+          "note": "Write the passive verb together.",
+          "ex": "Kamar kami dibersihkan setelah tamu keluar.",
+          "exEn": "Our room is cleaned after the guest leaves.",
+          "blank": "dibersihkan",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "di-joined-or-apart.10",
+          "fr": "Kami makan di luar.",
+          "en": "We eat outside.",
+          "note": "Luar is a location here.",
+          "ex": "Kami makan di luar.",
+          "exEn": "We eat outside.",
+          "blank": "di luar",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "di-joined-or-apart.p1",
+          "fr": "Pilih jawaban.",
+          "en": "dibeli di pasar",
+          "ask": "Choose the standard spacing for bought at the market.",
+          "ex": "Sayurnya dibeli di pasar.",
+          "exEn": "The vegetables are bought at the market.",
+          "options": [
+            "di beli di pasar",
+            "dibeli dipasar",
+            "di beli dipasar"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "di-joined-or-apart.p2",
+          "fr": "Pilih jawaban.",
+          "en": "di kamar",
+          "ask": "Which phrase has di as a place preposition?",
+          "ex": "Mereka tidur di kamar.",
+          "exEn": "They sleep in the bedroom.",
+          "options": [
+            "dicuci",
+            "diambil",
+            "dikirim"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "di-joined-or-apart.p3",
+          "fr": "Kue ini ___ di toko depan.",
+          "en": "dibeli",
+          "ask": "Complete the Indonesian for “This cake was bought at the shop out front.”: Kue ini ___ di toko depan.",
+          "ex": "Kue ini dibeli di toko depan.",
+          "exEn": "This cake was bought at the shop out front.",
+          "options": [
+            "di beli",
+            "membeli",
+            "beli di"
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "suffix-kan",
+      "level": "A2",
+      "category": "grammar",
+      "teaching": {
+        "rule": "A verb with -kan can cause something to change or describe doing something for another person. Many requests pair tolong with a -kan form. Identify the action, the thing affected and the person who benefits.",
+        "commonMistake": "In ambilkan saya air, saya is the beneficiary and air is what is fetched. Paying attention to both helps you interpret the request.",
+        "examples": [
+          {
+            "fr": "Tolong ambilkan Ibu kacamata.",
+            "en": "Please fetch Mum her glasses.",
+            "note": "Ibu benefits from the action."
+          },
+          {
+            "fr": "Dia membukakan pintu untuk tamu.",
+            "en": "She opens the door for the guest.",
+            "note": "The guest benefits."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Kakak mematikan lampu dapur.",
+            "en": "My older sibling turns off the kitchen light.",
+            "note": "The light is caused to go off."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "suffix-kan.1",
+          "fr": "Tolong ambilkan Ibu kacamata.",
+          "en": "Please fetch Mum her glasses.",
+          "note": "Ibu benefits from the action.",
+          "ex": "Tolong ambilkan Ibu kacamata.",
+          "exEn": "Please fetch Mum her glasses.",
+          "blank": "ambilkan",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "suffix-kan.2",
+          "fr": "Dia membukakan pintu untuk tamu.",
+          "en": "She opens the door for the guest.",
+          "note": "The guest benefits.",
+          "ex": "Dia membukakan pintu untuk tamu.",
+          "exEn": "She opens the door for the guest.",
+          "blank": "membukakan",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "suffix-kan.3",
+          "fr": "Kakak mematikan lampu dapur.",
+          "en": "My older sibling turns off the kitchen light.",
+          "note": "The light is caused to go off.",
+          "ex": "Kakak mematikan lampu dapur.",
+          "exEn": "My older sibling turns off the kitchen light.",
+          "blank": "mematikan",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "suffix-kan.4",
+          "fr": "Tolong nyalakan kipasnya.",
+          "en": "Please turn on the fan.",
+          "note": "The fan changes state.",
+          "ex": "Tolong nyalakan kipasnya.",
+          "exEn": "Please turn on the fan.",
+          "blank": "nyalakan",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "suffix-kan.5",
+          "fr": "Saya menyiapkan dua kursi.",
+          "en": "I prepare two chairs.",
+          "note": "The chairs are made ready.",
+          "ex": "Saya menyiapkan dua kursi.",
+          "exEn": "I prepare two chairs.",
+          "blank": "menyiapkan",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "suffix-kan.6",
+          "fr": "Tolong belikan saya satu tiket.",
+          "en": "Please buy me one ticket.",
+          "note": "The speaker is the beneficiary.",
+          "ex": "Tolong belikan saya satu tiket.",
+          "exEn": "Please buy me one ticket.",
+          "blank": "belikan",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "suffix-kan.7",
+          "fr": "Kami membersihkan meja makan.",
+          "en": "We clean the dining table.",
+          "note": "The table is made clean.",
+          "ex": "Kami membersihkan meja makan.",
+          "exEn": "We clean the dining table.",
+          "blank": "membersihkan",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "suffix-kan.8",
+          "fr": "Ayah menurunkan koper dari mobil.",
+          "en": "Dad takes the suitcase down from the car.",
+          "note": "Turun becomes an action on the suitcase.",
+          "ex": "Ayah menurunkan koper dari mobil.",
+          "exEn": "Dad takes the suitcase down from the car.",
+          "blank": "menurunkan",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "suffix-kan.9",
+          "fr": "Dita mengeringkan rambut dengan handuk.",
+          "en": "Dita dries her hair with a towel.",
+          "note": "Kering becomes make dry.",
+          "ex": "Dita mengeringkan rambut dengan handuk.",
+          "exEn": "Dita dries her hair with a towel.",
+          "blank": "mengeringkan",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "suffix-kan.10",
+          "fr": "Tolong panaskan sup ini.",
+          "en": "Please heat this soup.",
+          "note": "Panas becomes make hot.",
+          "ex": "Tolong panaskan sup ini.",
+          "exEn": "Please heat this soup.",
+          "blank": "panaskan",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "suffix-kan.p1",
+          "fr": "Pilih jawaban.",
+          "en": "Rani",
+          "ask": "In Tolong belikan Rani roti, who receives the benefit?",
+          "ex": "Tolong belikan Rani roti.",
+          "exEn": "Please buy Rani some bread.",
+          "options": [
+            "the bread",
+            "the shop door",
+            "the shopping bag"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "suffix-kan.p2",
+          "fr": "Pilih jawaban.",
+          "en": "Panaskan supnya.",
+          "ask": "Which instruction asks someone to cause cold soup to become hot?",
+          "ex": "Panaskan supnya dulu.",
+          "exEn": "Heat the soup first.",
+          "options": [
+            "Dinginkan supnya.",
+            "Makan supnya.",
+            "Bawa mangkuknya."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "suffix-kan.p3",
+          "fr": "Tolong nyalakan kipasnya.",
+          "en": "Please turn on the fan.",
+          "ask": "What does this Indonesian sentence mean? “Tolong nyalakan kipasnya.”",
+          "ex": "Tolong nyalakan kipasnya.",
+          "exEn": "Please turn on the fan.",
+          "options": [
+            "Please turn the fan off.",
+            "Please clean the fan.",
+            "Please sell the fan."
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "ter-prefix",
+      "level": "A2",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Ter- can indicate an unintended event, a resulting state or the highest degree of a quality. Use the entire situation to decide whether a word such as terbuka describes an open state or whether a form like tertinggi expresses a comparison.",
+        "commonMistake": "Do not interpret every ter- form as an accident. Pintu terbuka can describe the door as it stands.",
+        "examples": [
+          {
+            "fr": "Pintu kamarnya terbuka.",
+            "en": "The door of the room is open.",
+            "note": "Terbuka describes the current state."
+          },
+          {
+            "fr": "Kunci saya tertinggal di rumah.",
+            "en": "I accidentally left my key at home.",
+            "note": "The key was left behind."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Dia terjatuh waktu berlari.",
+            "en": "She fell while running.",
+            "note": "The event was unplanned."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "ter-prefix.1",
+          "fr": "Pintu kamarnya terbuka.",
+          "en": "The door of the room is open.",
+          "note": "Terbuka describes the current state.",
+          "ex": "Pintu kamarnya terbuka.",
+          "exEn": "The door of the room is open.",
+          "blank": "Pintu",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ter-prefix.2",
+          "fr": "Kunci saya tertinggal di rumah.",
+          "en": "I accidentally left my key at home.",
+          "note": "The key was left behind.",
+          "ex": "Kunci saya tertinggal di rumah.",
+          "exEn": "I accidentally left my key at home.",
+          "blank": "tertinggal",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ter-prefix.3",
+          "fr": "Dia terjatuh waktu berlari.",
+          "en": "She fell while running.",
+          "note": "The event was unplanned.",
+          "ex": "Dia terjatuh waktu berlari.",
+          "exEn": "She fell while running.",
+          "blank": "terjatuh",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ter-prefix.4",
+          "fr": "Ini gedung tertinggi di kota kami.",
+          "en": "This is the tallest building in our town.",
+          "note": "Ter- gives the highest degree.",
+          "ex": "Ini gedung tertinggi di kota kami.",
+          "exEn": "This is the tallest building in our town.",
+          "blank": "tertinggi",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ter-prefix.5",
+          "fr": "Toko itu masih tertutup.",
+          "en": "That shop is still closed.",
+          "note": "Tertutup describes a state.",
+          "ex": "Toko itu masih tertutup.",
+          "exEn": "That shop is still closed.",
+          "blank": "tertutup",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ter-prefix.6",
+          "fr": "Nomor saya tertulis di kotak.",
+          "en": "My number is written on the box.",
+          "note": "The writing remains visible.",
+          "ex": "Nomor saya tertulis di kotak.",
+          "exEn": "My number is written on the box.",
+          "blank": "tertulis",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ter-prefix.7",
+          "fr": "Minyak panas terciprat ke tangan saya.",
+          "en": "Hot oil splashed onto my hand.",
+          "note": "An unintended event occurred.",
+          "ex": "Minyak panas terciprat ke tangan saya.",
+          "exEn": "Hot oil splashed onto my hand.",
+          "blank": "terciprat",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ter-prefix.8",
+          "fr": "Dia peserta termuda di kelas.",
+          "en": "She is the youngest participant in class.",
+          "note": "The comparison is across the class.",
+          "ex": "Dia peserta termuda di kelas.",
+          "exEn": "She is the youngest participant in class.",
+          "blank": "termuda",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ter-prefix.9",
+          "fr": "Kertasnya terlipat di dalam tas.",
+          "en": "The paper is folded inside the bag.",
+          "note": "Ter- describes its resulting condition.",
+          "ex": "Kertasnya terlipat di dalam tas.",
+          "exEn": "The paper is folded inside the bag.",
+          "blank": "terlipat",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ter-prefix.10",
+          "fr": "Kami memilih jalan terpendek.",
+          "en": "We choose the shortest route.",
+          "note": "Pendek becomes a superlative.",
+          "ex": "Kami memilih jalan terpendek.",
+          "exEn": "We choose the shortest route.",
+          "blank": "terpendek",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "ter-prefix.p1",
+          "fr": "Pilih jawaban.",
+          "en": "the door's open state",
+          "ask": "In Pintu itu terbuka when you arrive, what does terbuka describe?",
+          "ex": "Pintu itu terbuka.",
+          "exEn": "That door is open.",
+          "options": [
+            "the cheapest door",
+            "the person who opens it",
+            "an invitation to buy it"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "ter-prefix.p2",
+          "fr": "Ini gedung ___ di kota kami.",
+          "en": "tertinggi",
+          "ask": "Complete the Indonesian for “This is the tallest building in our town.”: Ini gedung ___ di kota kami.",
+          "ex": "Ini gedung tertinggi di kota kami.",
+          "exEn": "This is the tallest building in our town.",
+          "options": [
+            "terendah",
+            "terpendek",
+            "termurah"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "ter-prefix.p3",
+          "fr": "Kunci saya tertinggal di rumah.",
+          "en": "I accidentally left my key at home.",
+          "ask": "What does this Indonesian sentence mean? “Kunci saya tertinggal di rumah.”",
+          "ex": "Kunci saya tertinggal di rumah.",
+          "exEn": "I accidentally left my key at home.",
+          "options": [
+            "I gave my key to the neighbour.",
+            "My house has no key.",
+            "I found the key in the street."
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "belum-pernah-masih",
+      "level": "A2",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Belum means not yet, pernah refers to experience, masih means still and baru can mean just recently. Belum pernah says something has not happened in your experience up to now, leaving open the possibility that it may happen later.",
+        "commonMistake": "Do not confuse masih with sudah. Still waiting and already arrived refer to different stages.",
+        "examples": [
+          {
+            "fr": "Kami belum makan siang.",
+            "en": "We haven't had lunch yet.",
+            "note": "The meal is still to come."
+          },
+          {
+            "fr": "Saya pernah tinggal di Bogor.",
+            "en": "I've lived in Bogor before.",
+            "note": "Pernah introduces experience."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Dia masih di kantor.",
+            "en": "She is still at the office.",
+            "note": "The situation continues."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "belum-pernah-masih.1",
+          "fr": "Kami belum makan siang.",
+          "en": "We haven't had lunch yet.",
+          "note": "The meal is still to come.",
+          "ex": "Kami belum makan siang.",
+          "exEn": "We haven't had lunch yet.",
+          "blank": "belum",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "belum-pernah-masih.2",
+          "fr": "Saya pernah tinggal di Bogor.",
+          "en": "I've lived in Bogor before.",
+          "note": "Pernah introduces experience.",
+          "ex": "Saya pernah tinggal di Bogor.",
+          "exEn": "I've lived in Bogor before.",
+          "blank": "pernah",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "belum-pernah-masih.3",
+          "fr": "Dia masih di kantor.",
+          "en": "She is still at the office.",
+          "note": "The situation continues.",
+          "ex": "Dia masih di kantor.",
+          "exEn": "She is still at the office.",
+          "blank": "masih",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "belum-pernah-masih.4",
+          "fr": "Ayah baru sampai rumah.",
+          "en": "Dad has just got home.",
+          "note": "Baru describes recent arrival.",
+          "ex": "Ayah baru sampai rumah.",
+          "exEn": "Dad has just got home.",
+          "blank": "baru",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "belum-pernah-masih.5",
+          "fr": "Aku belum pernah naik kapal.",
+          "en": "I've never been on a ship so far.",
+          "note": "Belum pernah covers experience to date.",
+          "ex": "Aku belum pernah naik kapal.",
+          "exEn": "I've never been on a ship so far.",
+          "blank": "belum pernah",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "belum-pernah-masih.6",
+          "fr": "Sepatunya masih basah.",
+          "en": "The shoes are still wet.",
+          "note": "The wet state continues.",
+          "ex": "Sepatunya masih basah.",
+          "exEn": "The shoes are still wet.",
+          "blank": "masih",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "belum-pernah-masih.7",
+          "fr": "Kamu pernah lihat film ini?",
+          "en": "Have you ever seen this film?",
+          "note": "The speaker asks about past experience.",
+          "ex": "Kamu pernah lihat film ini?",
+          "exEn": "Have you ever seen this film?",
+          "blank": "pernah",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "belum-pernah-masih.8",
+          "fr": "Bus yang kami tunggu belum datang.",
+          "en": "The bus we're waiting for hasn't come yet.",
+          "note": "Arrival is still expected.",
+          "ex": "Bus yang kami tunggu belum datang.",
+          "exEn": "The bus we're waiting for hasn't come yet.",
+          "blank": "belum",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "belum-pernah-masih.9",
+          "fr": "Dia baru selesai mandi.",
+          "en": "She's just finished bathing.",
+          "note": "The completion is recent.",
+          "ex": "Dia baru selesai mandi.",
+          "exEn": "She's just finished bathing.",
+          "blank": "baru",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "belum-pernah-masih.10",
+          "fr": "Saya masih ingin belajar.",
+          "en": "I still want to study.",
+          "note": "The wish continues.",
+          "ex": "Saya masih ingin belajar.",
+          "exEn": "I still want to study.",
+          "blank": "masih",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "belum-pernah-masih.p1",
+          "fr": "Kami ___ makan siang.",
+          "en": "belum",
+          "ask": "Complete the Indonesian for “We haven't had lunch yet.”: Kami ___ makan siang.",
+          "ex": "Kami belum makan siang.",
+          "exEn": "We haven't had lunch yet.",
+          "options": [
+            "baru saja",
+            "selalu",
+            "sering"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "belum-pernah-masih.p2",
+          "fr": "Pilih jawaban.",
+          "en": "Pernah naik kereta?",
+          "ask": "Which question asks about someone’s lifetime experience of riding a train?",
+          "ex": "Pernah naik kereta?",
+          "exEn": "Have you ever ridden a train?",
+          "options": [
+            "Masih di kereta?",
+            "Kereta baru datang?",
+            "Besok naik kereta?"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "belum-pernah-masih.p3",
+          "fr": "Ayah baru sampai rumah.",
+          "en": "Dad has just got home.",
+          "ask": "What does this Indonesian sentence mean? “Ayah baru sampai rumah.”",
+          "ex": "Ayah baru sampai rumah.",
+          "exEn": "Dad has just got home.",
+          "options": [
+            "Dad is still at work.",
+            "Dad has never been home.",
+            "Dad will arrive at home next month."
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "yang-relative-clauses",
+      "level": "A2",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Yang follows the noun being described and introduces a clause. If that noun is the doer, an active verb can follow. If someone else acts on that noun, use an appropriate object-relative construction such as yang saya baca or yang dibaca Rina.",
+        "commonMistake": "In buku yang saya baca, the book is the thing read. The person named after yang can be the reader.",
+        "examples": [
+          {
+            "fr": "Anak yang memakai topi itu adik saya.",
+            "en": "The child who is wearing a hat is my younger sibling.",
+            "note": "Anak is the person wearing the hat."
+          },
+          {
+            "fr": "Film yang kami tonton tadi lucu.",
+            "en": "The film we watched earlier was funny.",
+            "note": "Kami is the group that watched it."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Buku yang dibaca Rani masih baru.",
+            "en": "The book Rani is reading is still new.",
+            "note": "The book is what gets read."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "yang-relative-clauses.1",
+          "fr": "Anak yang memakai topi itu adik saya.",
+          "en": "The child who is wearing a hat is my younger sibling.",
+          "note": "Anak is the person wearing the hat.",
+          "ex": "Anak yang memakai topi itu adik saya.",
+          "exEn": "The child who is wearing a hat is my younger sibling.",
+          "blank": "yang memakai topi",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "yang-relative-clauses.2",
+          "fr": "Film yang kami tonton tadi lucu.",
+          "en": "The film we watched earlier was funny.",
+          "note": "Kami is the group that watched it.",
+          "ex": "Film yang kami tonton tadi lucu.",
+          "exEn": "The film we watched earlier was funny.",
+          "blank": "yang kami tonton",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "yang-relative-clauses.3",
+          "fr": "Buku yang dibaca Rani masih baru.",
+          "en": "The book Rani is reading is still new.",
+          "note": "The book is what gets read.",
+          "ex": "Buku yang dibaca Rani masih baru.",
+          "exEn": "The book Rani is reading is still new.",
+          "blank": "yang dibaca Rani",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "yang-relative-clauses.4",
+          "fr": "Ada orang yang menunggu di luar.",
+          "en": "There's someone waiting outside.",
+          "note": "The person is the one waiting.",
+          "ex": "Ada orang yang menunggu di luar.",
+          "exEn": "There's someone waiting outside.",
+          "blank": "yang menunggu di luar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "yang-relative-clauses.5",
+          "fr": "Ini kursi yang saya pilih.",
+          "en": "This is the chair I chose.",
+          "note": "The chair is the object of pilih.",
+          "ex": "Ini kursi yang saya pilih.",
+          "exEn": "This is the chair I chose.",
+          "blank": "yang saya pilih",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "yang-relative-clauses.6",
+          "fr": "Guru yang tinggal di sini sudah datang.",
+          "en": "The teacher who lives here has arrived.",
+          "note": "The teacher lives here.",
+          "ex": "Guru yang tinggal di sini sudah datang.",
+          "exEn": "The teacher who lives here has arrived.",
+          "blank": "yang tinggal di sini",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "yang-relative-clauses.7",
+          "fr": "Pesan yang dikirim Dita sudah sampai.",
+          "en": "The message Dita sent has arrived.",
+          "note": "Dita sent the message.",
+          "ex": "Pesan yang dikirim Dita sudah sampai.",
+          "exEn": "The message Dita sent has arrived.",
+          "blank": "yang dikirim Dita",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "yang-relative-clauses.8",
+          "fr": "Saya cari kunci yang jatuh tadi.",
+          "en": "I'm looking for the key that fell earlier.",
+          "note": "The key fell.",
+          "ex": "Saya cari kunci yang jatuh tadi.",
+          "exEn": "I'm looking for the key that fell earlier.",
+          "blank": "yang jatuh tadi",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "yang-relative-clauses.9",
+          "fr": "Rumah yang Ayah beli kecil.",
+          "en": "The house Dad bought is small.",
+          "note": "The house is what Dad bought.",
+          "ex": "Rumah yang Ayah beli kecil.",
+          "exEn": "The house Dad bought is small.",
+          "blank": "yang Ayah beli",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "yang-relative-clauses.10",
+          "fr": "Pelanggan yang menelepon tadi mau datang.",
+          "en": "The customer who called earlier wants to come.",
+          "note": "The customer made the call.",
+          "ex": "Pelanggan yang menelepon tadi mau datang.",
+          "exEn": "The customer who called earlier wants to come.",
+          "blank": "yang menelepon tadi",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "yang-relative-clauses.p1",
+          "fr": "Pilih jawaban.",
+          "en": "the bag",
+          "ask": "In tas yang dibawa Dina, what did Dina carry?",
+          "ex": "Tas yang dibawa Dina berwarna merah.",
+          "exEn": "The bag Dina carried is red.",
+          "options": [
+            "another Dina",
+            "the bus",
+            "the person who bought the bag"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "yang-relative-clauses.p2",
+          "fr": "Pilih jawaban.",
+          "en": "surat yang saya tulis",
+          "ask": "Which phrase means the letter I wrote?",
+          "ex": "Ini surat yang saya tulis.",
+          "exEn": "This is the letter I wrote.",
+          "options": [
+            "surat yang saya baca",
+            "orang yang menulis surat",
+            "surat yang belum saya tulis"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "yang-relative-clauses.p3",
+          "fr": "Ada orang yang menunggu di luar.",
+          "en": "There's someone waiting outside.",
+          "ask": "What does this Indonesian sentence mean? “Ada orang yang menunggu di luar.”",
+          "ex": "Ada orang yang menunggu di luar.",
+          "exEn": "There's someone waiting outside.",
+          "options": [
+            "Someone is calling from the shop.",
+            "Nobody is waiting outside.",
+            "We are waiting inside."
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "comparatives",
+      "level": "A2",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Lebih with an adjective compares two things. Daripada introduces the comparison in formal wording, and dari also occurs in speech. Paling or a familiar ter- form can mark the highest degree. Sama ... dengan and se- can express equality.",
+        "commonMistake": "Sepanjang can describe equal length in a comparison. Paling panjang picks out a longest one within a set.",
+        "examples": [
+          {
+            "fr": "Tas ini lebih ringan daripada koper itu.",
+            "en": "This bag is lighter than that suitcase.",
+            "note": "Lebih introduces a comparative."
+          },
+          {
+            "fr": "Sari sama tinggi dengan Dita.",
+            "en": "Sari is as tall as Dita.",
+            "note": "The two heights are equal."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ini kursi paling nyaman di kamar.",
+            "en": "This is the most comfortable chair in the room.",
+            "note": "Paling compares with the whole set."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "comparatives.1",
+          "fr": "Tas ini lebih ringan daripada koper itu.",
+          "en": "This bag is lighter than that suitcase.",
+          "note": "Lebih introduces a comparative.",
+          "ex": "Tas ini lebih ringan daripada koper itu.",
+          "exEn": "This bag is lighter than that suitcase.",
+          "blank": "lebih ringan",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "comparatives.2",
+          "fr": "Sari sama tinggi dengan Dita.",
+          "en": "Sari is as tall as Dita.",
+          "note": "The two heights are equal.",
+          "ex": "Sari sama tinggi dengan Dita.",
+          "exEn": "Sari is as tall as Dita.",
+          "blank": "sama tinggi",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "comparatives.3",
+          "fr": "Ini kursi paling nyaman di kamar.",
+          "en": "This is the most comfortable chair in the room.",
+          "note": "Paling compares with the whole set.",
+          "ex": "Ini kursi paling nyaman di kamar.",
+          "exEn": "This is the most comfortable chair in the room.",
+          "blank": "paling nyaman",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "comparatives.4",
+          "fr": "Tali biru sepanjang tali merah.",
+          "en": "The blue string is as long as the red one.",
+          "note": "Se- expresses an equal measure here.",
+          "ex": "Tali biru sepanjang tali merah.",
+          "exEn": "The blue string is as long as the red one.",
+          "blank": "sepanjang",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "comparatives.5",
+          "fr": "Jalan ini lebih dekat daripada jalan lama.",
+          "en": "This road is nearer than the old one.",
+          "note": "Daripada introduces the second road.",
+          "ex": "Jalan ini lebih dekat daripada jalan lama.",
+          "exEn": "This road is nearer than the old one.",
+          "blank": "daripada",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "comparatives.6",
+          "fr": "Kamar atas lebih panas dari kamar bawah.",
+          "en": "The room upstairs is hotter than the one downstairs.",
+          "note": "Dari is common in conversation.",
+          "ex": "Kamar atas lebih panas dari kamar bawah.",
+          "exEn": "The room upstairs is hotter than the one downstairs.",
+          "blank": "lebih panas",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "comparatives.7",
+          "fr": "Dia siswa tertinggi di kelas ini.",
+          "en": "He's the tallest student in this class.",
+          "note": "Ter- marks the extreme.",
+          "ex": "Dia siswa tertinggi di kelas ini.",
+          "exEn": "He's the tallest student in this class.",
+          "blank": "tertinggi",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "comparatives.8",
+          "fr": "Bunga ini sama mahal dengan yang itu.",
+          "en": "This flower is as expensive as that one.",
+          "note": "Prices are equal.",
+          "ex": "Bunga ini sama mahal dengan yang itu.",
+          "exEn": "This flower is as expensive as that one.",
+          "blank": "sama mahal",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "comparatives.9",
+          "fr": "Kue ini kurang manis daripada kue tadi.",
+          "en": "This cake is less sweet than the last cake.",
+          "note": "Kurang gives a lower degree.",
+          "ex": "Kue ini kurang manis daripada kue tadi.",
+          "exEn": "This cake is less sweet than the last cake.",
+          "blank": "kurang manis",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "comparatives.10",
+          "fr": "Kakak saya setinggi Ayah.",
+          "en": "My older sibling is as tall as Dad.",
+          "note": "Setinggi expresses equal height.",
+          "ex": "Kakak saya setinggi Ayah.",
+          "exEn": "My older sibling is as tall as Dad.",
+          "blank": "setinggi",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "comparatives.p1",
+          "fr": "Pilih jawaban.",
+          "en": "Kursi ini sama mahal dengan kursi itu.",
+          "ask": "Which says two chairs are equally expensive?",
+          "ex": "Kursi ini sama mahal dengan kursi itu.",
+          "exEn": "This chair is as expensive as that chair.",
+          "options": [
+            "Kursi ini paling mahal.",
+            "Kursi ini lebih mahal.",
+            "Kursi itu lebih murah."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "comparatives.p2",
+          "fr": "Tali biru sepanjang tali merah.",
+          "en": "The blue string is as long as the red one.",
+          "ask": "What does this Indonesian sentence mean? “Tali biru sepanjang tali merah.”",
+          "ex": "Tali biru sepanjang tali merah.",
+          "exEn": "The blue string is as long as the red one.",
+          "options": [
+            "The blue string is longer than the red one.",
+            "The blue string is the shortest one.",
+            "The blue string is less expensive."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "comparatives.p3",
+          "fr": "Ini kursi ___ di kamar.",
+          "en": "paling nyaman",
+          "ask": "Complete the Indonesian for “This is the most comfortable chair in the room.”: Ini kursi ___ di kamar.",
+          "ex": "Ini kursi paling nyaman di kamar.",
+          "exEn": "This is the most comfortable chair in the room.",
+          "options": [
+            "kurang nyaman",
+            "lebih sempit",
+            "terlalu keras"
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "conjunctions-and-sequence",
+      "level": "A2",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Use dan to add, atau to offer alternatives, tapi or tetapi for contrast, karena or conversational soalnya for a reason, and jadi for a result. Terus and habis itu often advance a spoken story.",
+        "commonMistake": "When you connect rain and staying home, the order matters. Karena introduces the cause and jadi introduces what follows from it.",
+        "examples": [
+          {
+            "fr": "Saya beli roti dan susu.",
+            "en": "I buy bread and milk.",
+            "note": "Both items are included."
+          },
+          {
+            "fr": "Kamu mau teh atau air?",
+            "en": "Would you like tea or water?",
+            "note": "The speaker offers alternatives."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Dia capek, tapi tetap datang.",
+            "en": "She's tired but still comes.",
+            "note": "The second clause goes against expectation."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "conjunctions-and-sequence.1",
+          "fr": "Saya beli roti dan susu.",
+          "en": "I buy bread and milk.",
+          "note": "Both items are included.",
+          "ex": "Saya beli roti dan susu.",
+          "exEn": "I buy bread and milk.",
+          "blank": "dan",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "conjunctions-and-sequence.2",
+          "fr": "Kamu mau teh atau air?",
+          "en": "Would you like tea or water?",
+          "note": "The speaker offers alternatives.",
+          "ex": "Kamu mau teh atau air?",
+          "exEn": "Would you like tea or water?",
+          "blank": "atau",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "conjunctions-and-sequence.3",
+          "fr": "Dia capek, tapi tetap datang.",
+          "en": "She's tired but still comes.",
+          "note": "The second clause goes against expectation.",
+          "ex": "Dia capek, tapi tetap datang.",
+          "exEn": "She's tired but still comes.",
+          "blank": "tapi",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "conjunctions-and-sequence.4",
+          "fr": "Kami pulang lebih awal karena hujan.",
+          "en": "We went home earlier because it was raining.",
+          "note": "The rain explains the decision.",
+          "ex": "Kami pulang lebih awal karena hujan.",
+          "exEn": "We went home earlier because it was raining.",
+          "blank": "karena",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "conjunctions-and-sequence.5",
+          "fr": "Hujan mulai turun, jadi kami pulang.",
+          "en": "It started raining, so we went home.",
+          "note": "Going home is the result.",
+          "ex": "Hujan mulai turun, jadi kami pulang.",
+          "exEn": "It started raining, so we went home.",
+          "blank": "jadi",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "conjunctions-and-sequence.6",
+          "fr": "Aku nggak ikut, soalnya lagi sakit.",
+          "en": "I'm not coming along because I'm sick.",
+          "note": "Soalnya introduces a conversational explanation.",
+          "ex": "Aku nggak ikut, soalnya lagi sakit.",
+          "exEn": "I'm not coming along because I'm sick.",
+          "blank": "soalnya",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "conjunctions-and-sequence.7",
+          "fr": "Kami makan dulu, terus naik bus.",
+          "en": "First we ate, then took the bus.",
+          "note": "Terus advances the sequence.",
+          "ex": "Kami makan dulu, terus naik bus.",
+          "exEn": "First we ate, then took the bus.",
+          "blank": "terus",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "conjunctions-and-sequence.8",
+          "fr": "Habis itu kami langsung pulang.",
+          "en": "After that we went straight home.",
+          "note": "This moves to the following event.",
+          "ex": "Habis itu kami langsung pulang.",
+          "exEn": "After that we went straight home.",
+          "blank": "Habis itu",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "conjunctions-and-sequence.9",
+          "fr": "Ia ingin datang, tetapi belum bisa.",
+          "en": "She wants to come but isn't able to yet.",
+          "note": "Tetapi introduces contrast.",
+          "ex": "Ia ingin datang, tetapi belum bisa.",
+          "exEn": "She wants to come but isn't able to yet.",
+          "blank": "tetapi",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "conjunctions-and-sequence.10",
+          "fr": "Kami bisa masak atau beli makanan.",
+          "en": "We can cook or buy food.",
+          "note": "Two alternatives are available.",
+          "ex": "Kami bisa masak atau beli makanan.",
+          "exEn": "We can cook or buy food.",
+          "blank": "atau",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "conjunctions-and-sequence.p1",
+          "fr": "Kami pulang lebih awal ___ hujan.",
+          "en": "karena",
+          "ask": "Complete the Indonesian for “We went home earlier because it was raining.”: Kami pulang lebih awal ___ hujan.",
+          "ex": "Kami pulang lebih awal karena hujan.",
+          "exEn": "We went home earlier because it was raining.",
+          "options": [
+            "jadi",
+            "atau",
+            "habis itu"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "conjunctions-and-sequence.p2",
+          "fr": "Hujan mulai turun, ___ kami pulang.",
+          "en": "jadi",
+          "ask": "Complete the Indonesian for “It started raining, so we went home.”: Hujan mulai turun, ___ kami pulang.",
+          "ex": "Hujan mulai turun, jadi kami pulang.",
+          "exEn": "It started raining, so we went home.",
+          "options": [
+            "karena",
+            "atau",
+            "walaupun"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "conjunctions-and-sequence.p3",
+          "fr": "Kami makan dulu, terus naik bus.",
+          "en": "First we ate, then took the bus.",
+          "ask": "What does this Indonesian sentence mean? “Kami makan dulu, terus naik bus.”",
+          "ex": "Kami makan dulu, terus naik bus.",
+          "exEn": "First we ate, then took the bus.",
+          "options": [
+            "We ate while riding the bus.",
+            "We ate because there was no bus.",
+            "We took the bus before we ate."
+          ],
+          "mode": "recognition"
+        }
+      ]
     }
   ]
 }

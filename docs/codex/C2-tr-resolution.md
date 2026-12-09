@@ -54,3 +54,26 @@ The B review used a written tag and frequency bridge, not recorded playback. Hea
 | question-intonation.p1–3 | Replaced the kim lexical identification with a question about the predicted pitch peak immediately before mi. Retained the contrastive particle-scope questions and the separation between written reasoning and audible discrimination. |
 | word-stress-and-exceptions.p1–2 | Retained the written comparisons of negative-command and regular plural stress, as confirmed. |
 | soft-g.p1 | Replaced visual letter identification with a prediction of ğ after the back vowel in dağ. |
+
+## Accuracy A, concepts 51–80
+
+[Accuracy review](C2-tr-review-A-753cd0d.md)
+
+| Finding | Resolution |
+|---|---|
+| spoken-turkish-reductions.3 and sen-vs-siz.4/.5/.9 | Separated English register notes from the translation using parenthetical labels and kept Turkish agreement intact. |
+| alphabet-and-spelling-aloud.2 | Replaced the fragment with B harfinin adı be and matched the English to the spoken letter name. |
+| question-intonation.p3 | Widened the English focus answer to whether the listener got it yesterday. |
+| purpose-mak-icin.6 | Used sessiz kaldık and translated it as “We stayed quiet.” |
+| reported-past-mis | Retained the distinction between indirect evidence and dishonesty, as confirmed. |
+
+## Pedagogy B, concepts 71–90
+
+[Skills 71–80](C2-tr-review-B-d164b58.md) · [Skills 81–90](C2-tr-review-B-62d9429.md)
+
+| Finding | Resolution |
+|---|---|
+| reported-past-mis.p1 | Explicitly requests an inference without an eyewitness and includes ordinary direct past yağdı as a competing option. |
+| purpose-mak-icin.p3 | The question now asks for a translation preserving participants and purpose. |
+| light-verbs-etmek-olmak.p2 | The distractors are now first-person plural as well. Karar aldık is excluded because it could be correct. |
+| shopping-money-vocab.p3 | The question now asks which action the cashier requests. |

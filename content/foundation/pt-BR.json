@@ -6669,7 +6669,8 @@
             "lua"
           ],
           "ex": "A lã está lá.",
-          "exEn": "The wool is over there."
+          "exEn": "The wool is over there.",
+          "mode": "recognition"
         },
         {
           "id": "nasal-vowels-and-diphthongs.p2",
@@ -6682,7 +6683,8 @@
             "mola"
           ],
           "ex": "Minha mãe leu o bilhete.",
-          "exEn": "My mother read the note."
+          "exEn": "My mother read the note.",
+          "mode": "recognition"
         },
         {
           "id": "nasal-vowels-and-diphthongs.p3",
@@ -6695,7 +6697,8 @@
             "stress on the last syllable"
           ],
           "ex": "O campo fica vazio à noite.",
-          "exEn": "The field is empty at night."
+          "exEn": "The field is empty at night.",
+          "mode": "recognition"
         }
       ]
     },
@@ -6850,7 +6853,8 @@
             "an initial r"
           ],
           "ex": "Perdi a chave do quarto.",
-          "exEn": "I lost the room key."
+          "exEn": "I lost the room key.",
+          "mode": "recognition"
         },
         {
           "id": "unstressed-vowel-reduction.p2",
@@ -6863,7 +6867,8 @@
             "e"
           ],
           "ex": "O gato correu para fora.",
-          "exEn": "The cat ran outside."
+          "exEn": "The cat ran outside.",
+          "mode": "recognition"
         },
         {
           "id": "unstressed-vowel-reduction.p3",
@@ -6876,7 +6881,8 @@
             "neither syllable"
           ],
           "ex": "A mesa ficou perto da janela.",
-          "exEn": "The table ended up near the window."
+          "exEn": "The table ended up near the window.",
+          "mode": "recognition"
         }
       ]
     },
@@ -7031,7 +7037,8 @@
             "only after a nasal vowel"
           ],
           "ex": "O dia passou depressa.",
-          "exEn": "The day went by quickly."
+          "exEn": "The day went by quickly.",
+          "mode": "recognition"
         },
         {
           "id": "t-d-palatalisation.p2",
@@ -7044,7 +7051,8 @@
             "the t is doubled"
           ],
           "ex": "A noite estava calma.",
-          "exEn": "The night was calm."
+          "exEn": "The night was calm.",
+          "mode": "recognition"
         },
         {
           "id": "t-d-palatalisation.p3",
@@ -7057,7 +7065,8 @@
             "the vowel must be nasal"
           ],
           "ex": "Minha tia mora no Sul.",
-          "exEn": "My aunt lives in the South."
+          "exEn": "My aunt lives in the South.",
+          "mode": "recognition"
         }
       ]
     },
@@ -7212,7 +7221,8 @@
             "rato"
           ],
           "ex": "Esse caderno está caro.",
-          "exEn": "This notebook is expensive."
+          "exEn": "This notebook is expensive.",
+          "mode": "recognition"
         },
         {
           "id": "r-sounds-br.p2",
@@ -7225,7 +7235,8 @@
             "it moves the stress to o"
           ],
           "ex": "O carro novo foi caro.",
-          "exEn": "The new car was expensive."
+          "exEn": "The new car was expensive.",
+          "mode": "recognition"
         },
         {
           "id": "r-sounds-br.p3",
@@ -7238,7 +7249,8 @@
             "whether p is written"
           ],
           "ex": "A porta da sala fechou.",
-          "exEn": "The living-room door closed."
+          "exEn": "The living-room door closed.",
+          "mode": "recognition"
         }
       ]
     },
@@ -7393,7 +7405,8 @@
             "neither syllable"
           ],
           "ex": "O café do bar é bom.",
-          "exEn": "The coffee at the bar is good."
+          "exEn": "The coffee at the bar is good.",
+          "mode": "recognition"
         },
         {
           "id": "stress-and-written-accents.p2",
@@ -7406,7 +7419,8 @@
             "a circumflex on às"
           ],
           "ex": "A volta às aulas é hoje.",
-          "exEn": "The return to classes is today."
+          "exEn": "The return to classes is today.",
+          "mode": "recognition"
         },
         {
           "id": "stress-and-written-accents.p3",
@@ -7419,7 +7433,8 @@
             "neither final vowel is stressed"
           ],
           "ex": "Minha avó falou com meu avô.",
-          "exEn": "My grandmother spoke to my grandfather."
+          "exEn": "My grandmother spoke to my grandfather.",
+          "mode": "recognition"
         }
       ]
     },
@@ -7574,7 +7589,8 @@
             "ba"
           ],
           "ex": "Quero tomar banho.",
-          "exEn": "I want to take a shower."
+          "exEn": "I want to take a shower.",
+          "mode": "recognition"
         },
         {
           "id": "sound-spelling-patterns-pt.p2",
@@ -7587,7 +7603,8 @@
             "neither word"
           ],
           "ex": "A sala da casa é clara.",
-          "exEn": "The living room of the house is bright."
+          "exEn": "The living room of the house is bright.",
+          "mode": "recognition"
         },
         {
           "id": "sound-spelling-patterns-pt.p3",
@@ -7600,7 +7617,8 @@
             "it adds a syllable"
           ],
           "ex": "Que hora é agora?",
-          "exEn": "What time is it now?"
+          "exEn": "What time is it now?",
+          "mode": "recognition"
         }
       ]
     },
@@ -7755,7 +7773,8 @@
             "an underscore after ana"
           ],
           "ex": "O arroba vem antes de exemplo.",
-          "exEn": "The at sign comes before exemplo."
+          "exEn": "The at sign comes before exemplo.",
+          "mode": "recognition"
         },
         {
           "id": "alphabet-and-spelling-aloud.p2",
@@ -7768,7 +7787,8 @@
             "q"
           ],
           "ex": "Meu nome começa com jota.",
-          "exEn": "My name starts with J."
+          "exEn": "My name starts with J.",
+          "mode": "recognition"
         },
         {
           "id": "alphabet-and-spelling-aloud.p3",
@@ -7781,7 +7801,8 @@
             "a grave accent: à"
           ],
           "ex": "Irmã termina com a com til.",
-          "exEn": "Irmã ends with an a with a tilde."
+          "exEn": "Irmã ends with an a with a tilde.",
+          "mode": "recognition"
         }
       ]
     },
@@ -7936,7 +7957,8 @@
             "the word order"
           ],
           "ex": "Ele vem hoje?",
-          "exEn": "Is he coming today?"
+          "exEn": "Is he coming today?",
+          "mode": "recognition"
         },
         {
           "id": "question-intonation.p2",
@@ -7949,7 +7971,8 @@
             "always a rise on every syllable"
           ],
           "ex": "Você já conhece a Ana?",
-          "exEn": "Do you already know Ana?"
+          "exEn": "Do you already know Ana?",
+          "mode": "recognition"
         },
         {
           "id": "question-intonation.p3",
@@ -7962,7 +7985,8 @@
             "O ônibus vai sair."
           ],
           "ex": "O ônibus já chegou?",
-          "exEn": "Has the bus arrived yet?"
+          "exEn": "Has the bus arrived yet?",
+          "mode": "recognition"
         }
       ]
     },
@@ -15538,7 +15562,8 @@
             "neither word"
           ],
           "ex": "Meu avô morava longe.",
-          "exEn": "My grandfather lived far away."
+          "exEn": "My grandfather lived far away.",
+          "mode": "recognition"
         },
         {
           "id": "open-closed-e-o.p2",
@@ -15551,7 +15576,8 @@
             "both have open é"
           ],
           "ex": "Você tomou café?",
-          "exEn": "Did you have coffee?"
+          "exEn": "Did you have coffee?",
+          "mode": "recognition"
         },
         {
           "id": "open-closed-e-o.p3",
@@ -15564,7 +15590,8 @@
             "it always disappears"
           ],
           "ex": "Um ovo caiu; os outros ovos ficaram na caixa.",
-          "exEn": "One egg fell; the other eggs stayed in the box."
+          "exEn": "One egg fell; the other eggs stayed in the box.",
+          "mode": "recognition"
         }
       ]
     },
@@ -15719,7 +15746,8 @@
             "neither l sound"
           ],
           "ex": "O sol e a lua aparecem no desenho.",
-          "exEn": "The sun and moon appear in the drawing."
+          "exEn": "The sun and moon appear in the drawing.",
+          "mode": "recognition"
         },
         {
           "id": "coda-l-vocalisation.p2",
@@ -15732,7 +15760,8 @@
             "a strong r"
           ],
           "ex": "Dobrei o papel ao meio.",
-          "exEn": "I folded the paper in half."
+          "exEn": "I folded the paper in half.",
+          "mode": "recognition"
         },
         {
           "id": "coda-l-vocalisation.p3",
@@ -15745,7 +15774,8 @@
             "má"
           ],
           "ex": "Ela dormiu mal por causa do barulho.",
-          "exEn": "She slept badly because of the noise."
+          "exEn": "She slept badly because of the noise.",
+          "mode": "recognition"
         }
       ]
     },
@@ -15900,7 +15930,8 @@
             "the word becomes singular"
           ],
           "ex": "Dois alunos chegaram juntos.",
-          "exEn": "Two students arrived together."
+          "exEn": "Two students arrived together.",
+          "mode": "recognition"
         },
         {
           "id": "coda-s-variation.p2",
@@ -15913,7 +15944,8 @@
             "neither word begins with a consonant"
           ],
           "ex": "Os gatos dormem na sala.",
-          "exEn": "The cats sleep in the living room."
+          "exEn": "The cats sleep in the living room.",
+          "mode": "recognition"
         },
         {
           "id": "coda-s-variation.p3",
@@ -15926,7 +15958,8 @@
             "neither s sound"
           ],
           "ex": "A festa aconteceu na sala.",
-          "exEn": "The party took place in the living room."
+          "exEn": "The party took place in the living room.",
+          "mode": "recognition"
         }
       ]
     },
@@ -16081,7 +16114,8 @@
             "neither word"
           ],
           "ex": "Eles chegarão na sexta.",
-          "exEn": "They will arrive on Friday."
+          "exEn": "They will arrive on Friday.",
+          "mode": "recognition"
         },
         {
           "id": "am-ao-endings.p2",
@@ -16094,7 +16128,8 @@
             "voltaria"
           ],
           "ex": "Ontem voltaram depois do jogo.",
-          "exEn": "Yesterday they returned after the game."
+          "exEn": "Yesterday they returned after the game.",
+          "mode": "recognition"
         },
         {
           "id": "am-ao-endings.p3",
@@ -16107,7 +16142,8 @@
             "the gates opened at eight"
           ],
           "ex": "Os portões fecharão cedo hoje.",
-          "exEn": "The gates will close early today."
+          "exEn": "The gates will close early today.",
+          "mode": "recognition"
         }
       ]
     },
@@ -16262,7 +16298,8 @@
             "pnéu"
           ],
           "ex": "O pneu da bicicleta está cheio.",
-          "exEn": "The bicycle tire is inflated."
+          "exEn": "The bicycle tire is inflated.",
+          "mode": "recognition"
         },
         {
           "id": "epenthetic-vowel-br.p2",
@@ -16275,7 +16312,8 @@
             "between the two final vowels"
           ],
           "ex": "O advogado falou comigo.",
-          "exEn": "The lawyer spoke to me."
+          "exEn": "The lawyer spoke to me.",
+          "mode": "recognition"
         },
         {
           "id": "epenthetic-vowel-br.p3",
@@ -16288,7 +16326,8 @@
             "it must be rítmo"
           ],
           "ex": "Aprendi o ritmo da música.",
-          "exEn": "I learned the rhythm of the music."
+          "exEn": "I learned the rhythm of the music.",
+          "mode": "recognition"
         }
       ]
     },
@@ -16443,7 +16482,8 @@
             "ideiá"
           ],
           "ex": "Essa ideia funciona.",
-          "exEn": "That idea works."
+          "exEn": "That idea works.",
+          "mode": "recognition"
         },
         {
           "id": "oral-diphthongs-pt.p2",
@@ -16456,7 +16496,8 @@
             "neither word"
           ],
           "ex": "O herói da história voltou.",
-          "exEn": "The hero of the story returned."
+          "exEn": "The hero of the story returned.",
+          "mode": "recognition"
         },
         {
           "id": "oral-diphthongs-pt.p3",
@@ -16469,7 +16510,8 @@
             "no vowel sounds"
           ],
           "ex": "Seu chapéu ficou na sala.",
-          "exEn": "Your hat stayed in the living room."
+          "exEn": "Your hat stayed in the living room.",
+          "mode": "recognition"
         }
       ]
     },
@@ -16624,7 +16666,8 @@
             "Estive esperando."
           ],
           "ex": "Tô esperando o ônibus.",
-          "exEn": "I'm waiting for the bus."
+          "exEn": "I'm waiting for the bus.",
+          "mode": "recognition"
         },
         {
           "id": "spoken-reductions-br.p2",
@@ -16637,7 +16680,8 @@
             "com o"
           ],
           "ex": "Vou pro centro amanhã.",
-          "exEn": "I'm going downtown tomorrow."
+          "exEn": "I'm going downtown tomorrow.",
+          "mode": "recognition"
         },
         {
           "id": "spoken-reductions-br.p3",
@@ -16650,7 +16694,8 @@
             "an instruction to leave"
           ],
           "ex": "A festa foi boa, né?",
-          "exEn": "The party was good, wasn't it?"
+          "exEn": "The party was good, wasn't it?",
+          "mode": "recognition"
         }
       ]
     },

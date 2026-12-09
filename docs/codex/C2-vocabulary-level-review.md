@@ -54,8 +54,8 @@ reverted all of it, for three reasons:
 1. **Many rewrites remove what the lesson teaches.** Examples from the reports: a German colours lesson where
    "Tomate" became "Auto" and "Banane" became "Haus"; a Dutch sound lesson on g and ch where "regen" became
    "auto"; Dutch vowel minimal pairs replaced by other words; an Italian lesson where "caffè" became "città" by
-   substring replacement across the whole lesson; a Swedish placement-verbs lesson where the objects that decide
-   the verb were swapped; an Indonesian probe whose answer still says "Excuse me" after "Permisi" became "Maaf".
+   substring replacement across the whole lesson; a Swedish placement-verbs lesson (stå, ligga, sitta) where
+   the objects were swapped for other nouns; an Indonesian probe whose answer still says "Excuse me" after "Permisi" became "Maaf".
 2. **The lexicons misjudge everyday words.** The tables are subtitle or social-media counts joined to a treebank.
    German "müde", "regnen", "Kleid" and "Oma" are missing; Italian "treno", "caffè", "pane" and "gatto", Dutch
    "fiets" and "brood", Swedish "nyckel", "jacka" and "äpple" rank outside the first 1,000. Replacing them makes

@@ -153,7 +153,6 @@
             "Een paar",
             "Twee"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “The child laughs.”: ___ kind lacht."
         },
         {
@@ -167,7 +166,6 @@
             "Een",
             "Dat"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “The children are playing.”: ___ kinderen spelen."
         },
         {
@@ -181,7 +179,6 @@
             "Die",
             "Twee"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “The little cup is empty.”: ___ kopje is leeg."
         }
       ]
@@ -337,7 +334,6 @@
             "artsen",
             "de artsen"
           ],
-          "mode": "recognition",
           "ask": "Zij is ___. — Complete the simple profession label meaning “She is a doctor.”"
         },
         {
@@ -351,7 +347,6 @@
             "de",
             "een paar"
           ],
-          "mode": "recognition",
           "ask": "___ kaart, niet twee — Which spelling makes the contrast in number explicit?"
         },
         {
@@ -365,7 +360,6 @@
             "de",
             "en"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “We're looking for a hotel.”: We zoeken ___ hotel."
         }
       ]
@@ -520,8 +514,7 @@
             "She is coming tomorrow alone.",
             "We are both coming tomorrow.",
             "You are both coming tomorrow."
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "personal-pronouns-full-and-reduced.p2",
@@ -534,7 +527,6 @@
             "They express formal address to a customer.",
             "They turn the statement into a yes-or-no question."
           ],
-          "mode": "recognition",
           "ask": "Wij koken, maar zij halen het eten op. — Why do the stressed forms wij and zij fit this sentence?"
         },
         {
@@ -547,8 +539,7 @@
             "She drinks water alone.",
             "We both drink water.",
             "You both drink water."
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -703,7 +694,6 @@
             "speel",
             "gespeeld"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “The children play outside.”: De kinderen ___ buiten."
         },
         {
@@ -717,7 +707,6 @@
             "leerde",
             "leerden"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “You learn quickly (formal).”: U ___ snel."
         },
         {
@@ -731,7 +720,6 @@
             "kijk",
             "gekeken"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “Bas looks at the clock.”: Bas ___ naar de klok."
         }
       ]
@@ -887,7 +875,6 @@
             "leev",
             "leve"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “I like living here.”: Ik ___ hier graag."
         },
         {
@@ -901,7 +888,6 @@
             "reize",
             "reisen"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “I travel by bus.”: Ik ___ met de bus."
         },
         {
@@ -915,7 +901,6 @@
             "kiese",
             "kieze"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “I choose the blue book.”: Ik ___ het blauwe boek."
         }
       ]
@@ -1071,7 +1056,6 @@
             "werken",
             "gewerkt"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “Tomorrow you work from home.”: Morgen ___ je thuis."
         },
         {
@@ -1085,7 +1069,6 @@
             "Lopen",
             "Gelopen"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “Is your father walking with us?”: ___ je vader mee?"
         },
         {
@@ -1099,7 +1082,6 @@
             "Maken",
             "Gemaakt"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “Will you open the door?”: ___ jij de deur open?"
         }
       ]
@@ -1255,7 +1237,6 @@
             "ben",
             "heeft"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “The books are heavy.”: De boeken ___ zwaar."
         },
         {
@@ -1269,7 +1250,6 @@
             "zijn",
             "hebben"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “Mia is thirsty.”: Mia ___ dorst."
         },
         {
@@ -1283,7 +1263,6 @@
             "ben",
             "is"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “My friends have time.”: Mijn vrienden ___ tijd."
         }
       ]
@@ -1439,7 +1418,6 @@
             "Woont hier mijn broer?",
             "Mijn broer woont hier."
           ],
-          "mode": "recognition",
           "ask": "hier • wonen • mijn broer — Which statement starts with Hier and says where my brother lives?"
         },
         {
@@ -1453,7 +1431,6 @@
             "Sluit de winkel om vier uur?",
             "De winkel sluit om vier uur."
           ],
-          "mode": "recognition",
           "ask": "om vier uur • de winkel • sluiten — Start with Om vier uur. Which word order works?"
         },
         {
@@ -1467,7 +1444,6 @@
             "zijn belt Sam moeder",
             "Sam belt zijn moeder"
           ],
-          "mode": "recognition",
           "ask": "Na het eten • Sam • zijn moeder • bellen — Start a statement with Na het eten. Which words come next?"
         }
       ]
@@ -1623,7 +1599,6 @@
             "Wie",
             "Waarom"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “Where is the station?”: ___ is het station?"
         },
         {
@@ -1637,7 +1612,6 @@
             "Hoeveel",
             "Wie"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “Why are you leaving?”: ___ ga je weg?"
         },
         {
@@ -1651,7 +1625,6 @@
             "Waar",
             "Waarom"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “How many children are coming?”: ___ kinderen komen er?"
         }
       ]
@@ -1807,7 +1780,6 @@
             "niets",
             "niemand"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “There are no chairs available.”: Er zijn ___ stoelen vrij."
         },
         {
@@ -1821,7 +1793,6 @@
             "niets",
             "niemand"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “The door isn't open.”: De deur is ___ open."
         },
         {
@@ -1835,7 +1806,6 @@
             "niemand",
             "niets"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “We don't have children.”: Wij hebben ___ kinderen."
         }
       ]
@@ -1991,7 +1961,6 @@
             "autonnes",
             "auters"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “The cars are outside.”: De ___ staan buiten."
         },
         {
@@ -2005,7 +1974,6 @@
             "zuss",
             "zust"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “My sisters are laughing.”: Mijn ___ lachen."
         },
         {
@@ -2019,7 +1987,6 @@
             "buursen",
             "buurens"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “Our neighbors are home.”: Onze ___ zijn thuis."
         }
       ]
@@ -2175,7 +2142,6 @@
             "die",
             "deze"
           ],
-          "mode": "recognition",
           "ask": "de tafel → ___ tafeltje — Which definite article goes with the singular diminutive?"
         },
         {
@@ -2188,8 +2154,7 @@
             "Do you have an hour?",
             "Do you have the time of day?",
             "Do you have a whole day?"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "diminutive-je.p3",
@@ -2202,7 +2167,6 @@
             "die",
             "onze"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “Where is the little bell?”: Waar is ___ belletje?"
         }
       ]
@@ -2358,7 +2322,6 @@
             "Wij",
             "We"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “Our door is open.”: ___ deur is open."
         },
         {
@@ -2372,7 +2335,6 @@
             "another woman’s bag",
             "a group’s bag"
           ],
-          "mode": "recognition",
           "ask": "Kijk, je tas staat hier. — Whose bag does the speaker point out?"
         },
         {
@@ -2386,7 +2348,6 @@
             "Wij",
             "We"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “Our child plays here.”: ___ kind speelt hier."
         }
       ]
@@ -2542,7 +2503,6 @@
             "op",
             "aan"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “Anna calls me back.”: Anna belt me ___."
         },
         {
@@ -2556,7 +2516,6 @@
             "uit",
             "af"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “Are you bringing a bag along?”: Neem je een tas ___?"
         },
         {
@@ -2570,7 +2529,6 @@
             "op",
             "neer"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “He switches off the radio.”: Hij zet de radio ___."
         }
       ]
@@ -2726,7 +2684,6 @@
             "gedronken",
             "dronken"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “We want to drink coffee.”: Wij willen koffie ___."
         },
         {
@@ -2740,7 +2697,6 @@
             "leest",
             "gelezen"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “I want to read this book.”: Ik wil dit boek ___."
         },
         {
@@ -2754,7 +2710,6 @@
             "bleef",
             "gebleven"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “Bas wants to stay home.”: Bas wil thuis ___."
         }
       ]
@@ -2910,7 +2865,6 @@
             "kookt",
             "gekookt"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “I'm going to cook in a little while.”: Ik ga straks ___."
         },
         {
@@ -2924,7 +2878,6 @@
             "stuur",
             "gestuurd"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “Are you going to send a card?”: Ga je een kaart ___?"
         },
         {
@@ -2938,7 +2891,6 @@
             "sloot",
             "gesloten"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “Mila is going to close the window.”: Mila gaat het raam ___."
         }
       ]
@@ -3094,7 +3046,6 @@
             "naar",
             "bij"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “We love music.”: Wij houden ___ muziek."
         },
         {
@@ -3107,8 +3058,7 @@
             "We never eat outside.",
             "We have to eat outside.",
             "We are eating outside today."
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "graag-and-houden-van.p3",
@@ -3120,8 +3070,7 @@
             "Sam is ordering milk now.",
             "Sam needs to buy milk.",
             "Sam never drinks milk."
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -3276,7 +3225,6 @@
             "Gepakt",
             "Pakte"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “Take a chair.”: ___ een stoel."
         },
         {
@@ -3290,7 +3238,6 @@
             "Zijn",
             "Geweest"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “Be careful!”: ___ voorzichtig!"
         },
         {
@@ -3304,7 +3251,6 @@
             "Gaf",
             "Gaven"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “Give me the key, please.”: ___ mij de sleutel, alsjeblieft."
         }
       ]
@@ -3460,7 +3406,6 @@
             "naar",
             "met"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “Class is on Monday.”: De les is ___ maandag."
         },
         {
@@ -3474,7 +3419,6 @@
             "bij",
             "om"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “She comes from Spain.”: Zij komt ___ Spanje."
         },
         {
@@ -3488,7 +3432,6 @@
             "naar",
             "bij"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “The movie starts at half past seven.”: De film begint ___ half acht."
         }
       ]
@@ -3498,7 +3441,7 @@
       "category": "grammar",
       "level": "A1",
       "teaching": {
-        "rule": "Introduce something that exists with er is plus a singular noun or er zijn plus a plural. A place or time can come at the front: Hier is er ... is possible, and Hier staat een fiets names what is there more specifically.",
+        "rule": "Introduce something that exists with er is plus a singular noun or er zijn plus a plural. A place or time can come at the front, and then er is usually dropped: Hier is een winkel, Vandaag is er geen les. Hier staat een fiets names what is there more specifically.",
         "examples": [
           {
             "fr": "Er is een probleem.",
@@ -3644,7 +3587,6 @@
             "heb",
             "heeft"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “There is no shop here.”: Er ___ hier geen winkel."
         },
         {
@@ -3658,7 +3600,6 @@
             "Heeft",
             "Heb"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “Are there any questions?”: ___ er vragen?"
         },
         {
@@ -3672,7 +3613,6 @@
             "heeft",
             "ben"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “There are four rolls left.”: Er ___ nog vier broodjes."
         }
       ]
@@ -3828,7 +3768,6 @@
             "maar",
             "want"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “Noor cooks and Ben reads.”: Noor kookt ___ Ben leest."
         },
         {
@@ -3842,7 +3781,6 @@
             "maar",
             "want"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “Do you want water or milk?”: Wil je water ___ melk?"
         },
         {
@@ -3856,7 +3794,6 @@
             "of",
             "maar"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “We are leaving now because it is late.”: We gaan nu, ___ het is laat."
         }
       ]
@@ -4012,7 +3949,6 @@
             "heb",
             "is"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “You came early.”: Jij ___ vroeg gekomen."
         },
         {
@@ -4026,7 +3962,6 @@
             "vertrek",
             "vertrok"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “He departed on time.”: Hij is op tijd ___."
         },
         {
@@ -4040,7 +3975,6 @@
             "zijn",
             "heen"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “Bas read the book.”: Bas ___ het boek gelezen."
         }
       ]
@@ -4196,7 +4130,6 @@
             "was",
             "hebt"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “He had plenty of time.”: Hij ___ veel tijd."
         },
         {
@@ -4210,7 +4143,6 @@
             "had",
             "heeft"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “The children were happy.”: De kinderen ___ blij."
         },
         {
@@ -4224,7 +4156,6 @@
             "waren",
             "hadden"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “Mila was twelve years old then.”: Mila ___ toen twaalf jaar."
         }
       ]
@@ -4380,7 +4311,6 @@
             "a toy",
             "a school"
           ],
-          "mode": "recognition",
           "ask": "What kind of thing is a kinderboek?"
         },
         {
@@ -4394,7 +4324,6 @@
             "the linking letter n",
             "the first syllable"
           ],
-          "mode": "recognition",
           "ask": "Which part supplies the article of keukentafel?"
         },
         {
@@ -4408,7 +4337,6 @@
             "deur",
             "kamer"
           ],
-          "mode": "recognition",
           "ask": "huissleutel — Which word names the type of object?"
         }
       ]
@@ -4564,7 +4492,6 @@
             "key",
             "letter"
           ],
-          "mode": "recognition",
           "ask": "Mag ik de rekening? — In this sentence, what does “rekening” mean?"
         },
         {
@@ -4578,7 +4505,6 @@
             "bag",
             "ticket"
           ],
-          "mode": "recognition",
           "ask": "Bewaar de bon. — In this sentence, what does “bon” mean?"
         },
         {
@@ -4592,7 +4518,6 @@
             "bag",
             "phone"
           ],
-          "mode": "recognition",
           "ask": "Die sleutel is van Noor. — In this sentence, what does “sleutel” mean?"
         }
       ]
@@ -4748,7 +4673,6 @@
             "twenty-two",
             "thirty-one"
           ],
-          "mode": "recognition",
           "ask": "Het kost eenentwintig euro. — In this sentence, what does “eenentwintig” mean?"
         },
         {
@@ -4762,7 +4686,6 @@
             "half past five",
             "a quarter past four"
           ],
-          "mode": "recognition",
           "ask": "Kom om kwart voor vijf. — In this sentence, what does “kwart voor vijf” mean?"
         },
         {
@@ -4776,7 +4699,6 @@
             "9:15",
             "10:15"
           ],
-          "mode": "recognition",
           "ask": "De film begint om half tien. — In this sentence, what does “half tien” mean?"
         }
       ]
@@ -4932,7 +4854,6 @@
             "grandparents",
             "sisters"
           ],
-          "mode": "recognition",
           "ask": "Mijn ouders komen vandaag. — In this sentence, what does “ouders” mean?"
         },
         {
@@ -4946,7 +4867,6 @@
             "mother",
             "sister"
           ],
-          "mode": "recognition",
           "ask": "Hun dochter studeert. — In this sentence, what does “dochter” mean?"
         },
         {
@@ -4960,7 +4880,6 @@
             "sister",
             "daughter"
           ],
-          "mode": "recognition",
           "ask": "Ik ga met mijn tante. — In this sentence, what does “tante” mean?"
         }
       ]
@@ -5116,7 +5035,6 @@
             "onion",
             "orange"
           ],
-          "mode": "recognition",
           "ask": "Ik eet een ei. — In this sentence, what does “ei” mean?"
         },
         {
@@ -5130,7 +5048,6 @@
             "rice",
             "bread"
           ],
-          "mode": "recognition",
           "ask": "Wil je wat kaas? — In this sentence, what does “kaas” mean?"
         },
         {
@@ -5144,7 +5061,6 @@
             "jam",
             "salt"
           ],
-          "mode": "recognition",
           "ask": "Doe wat boter op het brood. — In this sentence, what does “boter” mean?"
         }
       ]
@@ -5300,7 +5216,6 @@
             "bedroom",
             "hallway"
           ],
-          "mode": "recognition",
           "ask": "De badkamer is vrij. — In this sentence, what does “badkamer” mean?"
         },
         {
@@ -5314,7 +5229,6 @@
             "floor",
             "bed"
           ],
-          "mode": "recognition",
           "ask": "Ze zit op de bank. — In this sentence, what does “bank” mean?"
         },
         {
@@ -5328,7 +5242,6 @@
             "backyard",
             "bathroom"
           ],
-          "mode": "recognition",
           "ask": "Ik zoek de voordeur. — In this sentence, what does “voordeur” mean?"
         }
       ]
@@ -5484,7 +5397,6 @@
             "pink",
             "gray"
           ],
-          "mode": "recognition",
           "ask": "De zon is geel. — In this sentence, what does “geel” mean?"
         },
         {
@@ -5498,7 +5410,6 @@
             "black",
             "white"
           ],
-          "mode": "recognition",
           "ask": "De muren zijn grijs. — In this sentence, what does “grijs” mean?"
         },
         {
@@ -5512,7 +5423,6 @@
             "green",
             "red"
           ],
-          "mode": "recognition",
           "ask": "Haar muts is blauw. — In this sentence, what does “blauw” mean?"
         }
       ]
@@ -5668,7 +5578,6 @@
             "hands",
             "lips"
           ],
-          "mode": "recognition",
           "ask": "Ze sluit haar ogen. — In this sentence, what does “ogen” mean?"
         },
         {
@@ -5682,7 +5591,6 @@
             "wrist",
             "shoulder"
           ],
-          "mode": "recognition",
           "ask": "Mijn knie is dik. — In this sentence, what does “knie” mean?"
         },
         {
@@ -5696,7 +5604,6 @@
             "back",
             "arm"
           ],
-          "mode": "recognition",
           "ask": "Ik heb pijn in mijn buik. — In this sentence, what does “buik” mean?"
         }
       ]
@@ -5852,7 +5759,6 @@
             "skirt",
             "shirt"
           ],
-          "mode": "recognition",
           "ask": "Haar jurk is blauw. — In this sentence, what does “jurk” mean?"
         },
         {
@@ -5866,7 +5772,6 @@
             "trousers",
             "scarves"
           ],
-          "mode": "recognition",
           "ask": "Ik zoek schone sokken. — In this sentence, what does “sokken” mean?"
         },
         {
@@ -5880,7 +5785,6 @@
             "scarves",
             "socks"
           ],
-          "mode": "recognition",
           "ask": "Deze handschoenen zijn klein. — In this sentence, what does “handschoenen” mean?"
         }
       ]
@@ -6036,7 +5940,6 @@
             "is freezing",
             "is clearing up"
           ],
-          "mode": "recognition",
           "ask": "Het regent de hele dag. — In this sentence, what does “regent” mean?"
         },
         {
@@ -6050,7 +5953,6 @@
             "snow",
             "sun"
           ],
-          "mode": "recognition",
           "ask": "Door de mist zie ik weinig. — In this sentence, what does “mist” mean?"
         },
         {
@@ -6064,7 +5966,6 @@
             "foggy",
             "cold"
           ],
-          "mode": "recognition",
           "ask": "Het wordt erg zonnig. — In this sentence, what does “zonnig” mean?"
         }
       ]
@@ -6220,7 +6121,6 @@
             "pharmacy",
             "museum"
           ],
-          "mode": "recognition",
           "ask": "Ik leen een boek bij de bibliotheek. — In this sentence, what does “bibliotheek” mean?"
         },
         {
@@ -6234,7 +6134,6 @@
             "station",
             "hospital"
           ],
-          "mode": "recognition",
           "ask": "Het stadhuis staat aan het plein. — In this sentence, what does “stadhuis” mean?"
         },
         {
@@ -6248,7 +6147,6 @@
             "at the town hall",
             "at the school"
           ],
-          "mode": "recognition",
           "ask": "Bij de bakker kopen we brood. — In this sentence, what does “Bij de bakker” mean?"
         }
       ]
@@ -6404,7 +6302,6 @@
             "right",
             "backward"
           ],
-          "mode": "recognition",
           "ask": "Loop rechtdoor. — In this sentence, what does “rechtdoor” mean?"
         },
         {
@@ -6418,7 +6315,6 @@
             "inside",
             "beside"
           ],
-          "mode": "recognition",
           "ask": "De winkel is tegenover het hotel. — In this sentence, what does “tegenover” mean?"
         },
         {
@@ -6432,7 +6328,6 @@
             "back",
             "straight ahead"
           ],
-          "mode": "recognition",
           "ask": "Ga linksaf na de school. — In this sentence, what does “linksaf” mean?"
         }
       ]
@@ -6588,7 +6483,6 @@
             "doctor",
             "driver"
           ],
-          "mode": "recognition",
           "ask": "De bakker maakt het brood. — In this sentence, what does “bakker” mean?"
         },
         {
@@ -6602,7 +6496,6 @@
             "salesperson",
             "driver"
           ],
-          "mode": "recognition",
           "ask": "De verpleegkundige werkt vannacht. — In this sentence, what does “verpleegkundige” mean?"
         },
         {
@@ -6616,7 +6509,6 @@
             "cook",
             "nurse"
           ],
-          "mode": "recognition",
           "ask": "Zij is docent Nederlands. — In this sentence, what does “docent” mean?"
         }
       ]
@@ -6772,7 +6664,6 @@
             "in the afternoons",
             "at noon"
           ],
-          "mode": "recognition",
           "ask": "Wij lezen 's avonds. — In this sentence, what does “'s avonds” mean?"
         },
         {
@@ -6786,7 +6677,6 @@
             "summer",
             "winter"
           ],
-          "mode": "recognition",
           "ask": "In de herfst valt veel regen. — In this sentence, what does “herfst” mean?"
         },
         {
@@ -6800,7 +6690,6 @@
             "Friday",
             "Sunday"
           ],
-          "mode": "recognition",
           "ask": "De winkel is op donderdag dicht. — In this sentence, what does “donderdag” mean?"
         }
       ]
@@ -6956,7 +6845,6 @@
             "wet",
             "small"
           ],
-          "mode": "recognition",
           "ask": "De tas is zwaar. — In this sentence, what does “zwaar” mean?"
         },
         {
@@ -6970,7 +6858,6 @@
             "wide",
             "heavy"
           ],
-          "mode": "recognition",
           "ask": "De doos is leeg. — In this sentence, what does “leeg” mean?"
         },
         {
@@ -6984,7 +6871,6 @@
             "dry",
             "warm"
           ],
-          "mode": "recognition",
           "ask": "Het brood is nog vers. — In this sentence, what does “vers” mean?"
         }
       ]
@@ -7140,7 +7026,6 @@
             "lose",
             "wash"
           ],
-          "mode": "recognition",
           "ask": "Wij brengen de fles. — In this sentence, what does “brengen” mean?"
         },
         {
@@ -7154,7 +7039,6 @@
             "wears",
             "loses"
           ],
-          "mode": "recognition",
           "ask": "Hij vindt zijn bril. — In this sentence, what does “vindt” mean?"
         },
         {
@@ -7168,7 +7052,6 @@
             "sells",
             "rents"
           ],
-          "mode": "recognition",
           "ask": "Ella tekent een huis. — In this sentence, what does “tekent” mean?"
         }
       ]
@@ -7324,7 +7207,6 @@
             "both words",
             "neither word"
           ],
-          "mode": "recognition",
           "ask": "bot • boot — Which word means boat and has the long vowel?"
         },
         {
@@ -7338,7 +7220,6 @@
             "It disappears.",
             "It becomes a schwa."
           ],
-          "mode": "recognition",
           "ask": "raam • ramen — What happens to the first vowel when raam becomes ramen?"
         },
         {
@@ -7352,7 +7233,6 @@
             "It is an unstressed schwa.",
             "It is a diphthong written ou."
           ],
-          "mode": "recognition",
           "ask": "boom • bomen — Which statement describes the first vowel of bomen?"
         }
       ]
@@ -8081,8 +7961,8 @@
           "id": "r-variants.p3",
           "fr": "twee stemmen zeggen: deur",
           "en": "Both can be acceptable pronunciations of deur.",
-          "ex": "De ring past goed.",
-          "exEn": "The ring fits well.",
+          "ex": "De deur is zwaar.",
+          "exEn": "The door is heavy.",
           "options": [
             "Only the strongly rolled form can mean door.",
             "The softer form must be the plural.",
@@ -8763,10 +8643,10 @@
         },
         {
           "id": "alphabet-and-spelling-aloud.9",
-          "fr": "Zegt u de letters langzaam?",
+          "fr": "Kunt u de letters langzaam zeggen?",
           "en": "Could you say the letters slowly?",
           "note": "When spelling a name, use Dutch letter names and distinguish the lange ij from the letter y. In an address, punt means a dot and streepje can mean a hyphen. A trema signals that adjacent vowel letters begin separate syllables.",
-          "ex": "Zegt u de letters langzaam?",
+          "ex": "Kunt u de letters langzaam zeggen?",
           "exEn": "Could you say the letters slowly?",
           "blank": "langzaam",
           "testable": false,
@@ -9164,7 +9044,6 @@
             "aan",
             "naar"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “I am from Ghent.”: Ik kom ___ Gent."
         },
         {
@@ -9177,8 +9056,7 @@
             "I am twelve.",
             "I am two.",
             "I am thirty."
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "introducing-yourself.p3",
@@ -9190,8 +9068,7 @@
             "Where do you live now?",
             "What is your name?",
             "What do you do for work?"
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -9346,7 +9223,6 @@
             "voor",
             "naar"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “I like this game.”: Ik vind dit spel ___."
         },
         {
@@ -9359,8 +9235,7 @@
             "We dislike soup.",
             "We never eat soup.",
             "We have just ordered soup."
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "likes-and-dislikes.p3",
@@ -9372,8 +9247,7 @@
             "We have to dance together.",
             "We never dance together.",
             "We are dancing alone."
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -9527,8 +9401,7 @@
             "Can I pay in cash here?",
             "Can I exchange this here?",
             "Can I borrow this here?"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "everyday-transactions.p2",
@@ -9540,8 +9413,7 @@
             "I'll pay by card.",
             "I'll pay by bank transfer.",
             "I already paid online."
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "everyday-transactions.p3",
@@ -9553,8 +9425,7 @@
             "May we have the menu, please?",
             "May we have the change, please?",
             "May we have a bag, please?"
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -9708,8 +9579,7 @@
             "What is your date of birth?",
             "What is your first name?",
             "What is your house number?"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "simple-online-posts.p2",
@@ -9721,8 +9591,7 @@
             "My address is shown here.",
             "My family name is shown here.",
             "My phone number is shown here."
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "simple-online-posts.p3",
@@ -9734,8 +9603,7 @@
             "Enter your date of birth.",
             "Enter your street number.",
             "Enter your name."
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -9889,8 +9757,7 @@
             "The ticket costs seven euros.",
             "The ticket costs sixteen euros.",
             "The ticket costs sixty euros."
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "relaying-simple-information.p2",
@@ -9902,8 +9769,7 @@
             "The train leaves at half past nine.",
             "The train leaves at a quarter past eight.",
             "The train leaves at nine precisely."
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "relaying-simple-information.p3",
@@ -9915,8 +9781,7 @@
             "The note says hall three.",
             "The note says hall twelve.",
             "The note says hall ten."
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -10071,7 +9936,6 @@
             "Goedemiddag!",
             "Smakelijk eten!"
           ],
-          "mode": "recognition",
           "ask": "Het is laat en je vriend gaat slapen. — What do you say to a friend going to bed?"
         },
         {
@@ -10084,8 +9948,7 @@
             "Hello, welcome!",
             "Thank you very much!",
             "Sorry, can you help?"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "greetings-politeness.p3",
@@ -10097,8 +9960,7 @@
             "Here you are, my ticket.",
             "Please give me change.",
             "Please show your passport."
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -10253,7 +10115,6 @@
             "zijn",
             "mijn"
           ],
-          "mode": "recognition",
           "ask": "Meneer, is dit ___ tas? — You address this man using u. Which form asks if the bag belongs to him?"
         },
         {
@@ -10267,7 +10128,6 @@
             "ons",
             "haar"
           ],
-          "mode": "recognition",
           "ask": "Ben, is dit ___ fiets? — You and your close friend Ben use je with each other. Which word asks whether it is his bike?"
         },
         {
@@ -10281,7 +10141,6 @@
             "haar",
             "mijn"
           ],
-          "mode": "recognition",
           "ask": "Meneer, is dit ___ kaart? — Use formal address to ask the customer whether the card belongs to him."
         }
       ]
@@ -10437,7 +10296,6 @@
             "we blijven binnen",
             "binnen we blijven"
           ],
-          "mode": "recognition",
           "ask": "Als het regent, ___ . — Which order starts the following main clause?"
         },
         {
@@ -10451,7 +10309,6 @@
             "ophaal",
             "haal op"
           ],
-          "mode": "recognition",
           "ask": "Ik wacht omdat Bas mij ___ . — Choose the verb form that closes this clause."
         },
         {
@@ -10465,7 +10322,6 @@
             "de les begint vroeg",
             "vroeg begint de les"
           ],
-          "mode": "recognition",
           "ask": "Ze denkt dat ___ . — Which clause tells you that class starts early?"
         }
       ]
@@ -10621,7 +10477,6 @@
             "fietste",
             "fietst"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “The neighbors cycled to the sea.”: De buren ___ naar zee."
         },
         {
@@ -10635,7 +10490,6 @@
             "reisden",
             "reist"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “He traveled by train.”: Hij ___ met de trein."
         },
         {
@@ -10649,7 +10503,6 @@
             "woonde",
             "woon"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “We lived in Assen then.”: Wij ___ toen in Assen."
         }
       ]
@@ -10805,7 +10658,6 @@
             "ziet",
             "gezien"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “Noor saw a dog.”: Noor ___ een hond."
         },
         {
@@ -10819,7 +10671,6 @@
             "neemt",
             "genomen"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “He took the last train.”: Hij ___ de laatste trein."
         },
         {
@@ -10833,7 +10684,6 @@
             "gaan",
             "gaat"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “My parents went to the market.”: Mijn ouders ___ naar de markt."
         }
       ]
@@ -10989,7 +10839,6 @@
             "vertrekt",
             "vertrek"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “He left yesterday.”: Hij is gisteren ___."
         },
         {
@@ -11003,7 +10852,6 @@
             "aankomt",
             "kwamen"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “We arrived late.”: We zijn laat ___."
         },
         {
@@ -11017,7 +10865,6 @@
             "vertellen",
             "vertelt"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “He told me that.”: Hij heeft mij dat ___."
         }
       ]
@@ -11173,7 +11020,6 @@
             "warmer",
             "warmste"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “I do not need a warm bed.”: Ik heb geen ___ bed nodig."
         },
         {
@@ -11187,7 +11033,6 @@
             "witter",
             "witst"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “Where are the white towels?”: Waar liggen de ___ handdoeken?"
         },
         {
@@ -11201,7 +11046,6 @@
             "zachter",
             "zachtste"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “She chooses a soft cushion.”: Ze kiest een ___ kussen."
         }
       ]
@@ -11357,7 +11201,6 @@
             "graag",
             "liefst"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “I prefer eating fruit to eating biscuits.”: Ik eet ___ fruit dan koek."
         },
         {
@@ -11371,7 +11214,6 @@
             "beste",
             "goeder"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “You sing better than I do.”: Je zingt ___ dan ik."
         },
         {
@@ -11385,7 +11227,6 @@
             "zoals",
             "even"
           ],
-          "mode": "recognition",
           "ask": "De gele jas is warmer ___ de blauwe. — Which word completes this unequal comparison in standard written Dutch?"
         }
       ]
@@ -11541,7 +11382,6 @@
             "we",
             "ons"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “I will call her back tomorrow.”: Ik bel ___ morgen terug."
         },
         {
@@ -11555,7 +11395,6 @@
             "ze",
             "hem"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “Can you pick us up at the entrance?”: Kun je ___ bij de ingang ophalen?"
         },
         {
@@ -11569,7 +11408,6 @@
             "the speaker alone",
             "the speaker and the listener"
           ],
-          "mode": "recognition",
           "ask": "Je ouders zijn al binnen. Ik heb ze gezien. — Who was seen in the second sentence?"
         }
       ]
@@ -11725,7 +11563,6 @@
             "zich",
             "je"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “We hurry to the platform.”: Wij haasten ___ naar het perron."
         },
         {
@@ -11739,7 +11576,6 @@
             "je",
             "mij"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “He is mistaken about the time.”: Hij vergist ___ in de tijd."
         },
         {
@@ -11753,7 +11589,6 @@
             "ons",
             "je"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “Time is flying. I must hurry.”: De tijd vliegt. Ik moet ___ haasten."
         }
       ]
@@ -11909,7 +11744,6 @@
             "dat",
             "zulke"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “I will take this coat here.”: Ik neem ___ jas hier."
         },
         {
@@ -11923,7 +11757,6 @@
             "dit",
             "zulk"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “Do you also sell glasses like those?”: Verkopen jullie ook ___ glazen?"
         },
         {
@@ -11937,7 +11770,6 @@
             "deze",
             "die"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “May I have that small plate there by the window?”: Mag ik ___ kleine bord daar bij het raam?"
         }
       ]
@@ -12093,7 +11925,6 @@
             "Deze",
             "Zulke"
           ],
-          "mode": "recognition",
           "ask": "Het boek? ___ ligt nog in de auto. — Which pointing pronoun refers back to this singular het-word?"
         },
         {
@@ -12107,7 +11938,6 @@
             "Het",
             "Dit"
           ],
-          "mode": "recognition",
           "ask": "De foto? ___ wil mijn zus graag hebben. — Which pointing pronoun refers back to the de-word when you mean “that one”?"
         },
         {
@@ -12121,7 +11951,6 @@
             "de kast",
             "het raam"
           ],
-          "mode": "recognition",
           "ask": "Mijn horloge? Dat ligt op de plank. — Which noun does Dat refer back to?"
         }
       ]
@@ -12277,7 +12106,6 @@
             "op haalt",
             "haalt op"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “We are going to school to pick up Noor.”: We gaan naar school om Noor ___."
         },
         {
@@ -12291,7 +12119,6 @@
             "af spreekt",
             "spreekt af"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “I am calling to arrange something with you.”: Ik bel je om iets ___."
         },
         {
@@ -12305,7 +12132,6 @@
             "gebleven",
             "om blijft"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “We stay indoors to keep warm.”: We blijven binnen om warm ___."
         }
       ]
@@ -12461,7 +12287,6 @@
             "getekend",
             "teken"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “The children are drawing.”: De kinderen zijn aan het ___."
         },
         {
@@ -12475,7 +12300,6 @@
             "om",
             "naar"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “He is sitting and reading on the balcony.”: Hij zit ___ lezen op het balkon."
         },
         {
@@ -12489,7 +12313,6 @@
             "genaaid",
             "naai"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “Grandma is sewing.”: Oma is aan het ___."
         }
       ]
@@ -12645,7 +12468,6 @@
             "the price",
             "the person being addressed"
           ],
-          "mode": "recognition",
           "ask": "Wil je appels? Ik heb er vier. — What does er stand for in the reply?"
         },
         {
@@ -12659,7 +12481,6 @@
             "to work",
             "to an unspecified town"
           ],
-          "mode": "recognition",
           "ask": "Ik ken die winkel. Ik kom er vaak. — Where does the speaker often go?"
         },
         {
@@ -12673,7 +12494,6 @@
             "coins",
             "shopping bags"
           ],
-          "mode": "recognition",
           "ask": "Ze koopt geen broodjes meer; ze heeft er genoeg. — What is she saying she already has enough of?"
         }
       ]
@@ -12829,7 +12649,6 @@
             "asking who locked the door",
             "describing a habit"
           ],
-          "mode": "recognition",
           "ask": "Zal ik de deur voor je openen? — What is the speaker doing?"
         },
         {
@@ -12843,7 +12662,6 @@
             "a promise to make ice",
             "a report about yesterday"
           ],
-          "mode": "recognition",
           "ask": "Het zal vannacht wel vriezen. — What is being expressed?"
         },
         {
@@ -12857,7 +12675,6 @@
             "Nee, ik wil buiten zitten.",
             "Zullen we eerst buiten kijken?"
           ],
-          "mode": "recognition",
           "ask": "Zullen we de tafel bij het raam kiezen? — Which response accepts this suggestion?"
         }
       ]
@@ -13013,7 +12830,6 @@
             "sinds",
             "voor"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “I saw her three days ago.”: Ik zag haar drie dagen ___."
         },
         {
@@ -13027,7 +12843,6 @@
             "naartoe",
             "binnenin"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “He has worked here since Monday.”: Hij werkt hier ___ maandag."
         },
         {
@@ -13041,7 +12856,6 @@
             "sinds",
             "tijdens"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “My daughter moved house two weeks ago.”: Mijn dochter is twee weken ___ verhuisd."
         }
       ]
@@ -13197,7 +13011,6 @@
             "a finished phone call",
             "a request for a recipe"
           ],
-          "mode": "recognition",
           "ask": "Als ik laat werk, kookt mijn partner. — What kind of situation does als introduce here?"
         },
         {
@@ -13211,7 +13024,6 @@
             "what might happen tomorrow",
             "what had happened before the meal"
           ],
-          "mode": "recognition",
           "ask": "Eerst aten we iets. Toen vertrok de trein. — What does Toen tell us here?"
         },
         {
@@ -13225,7 +13037,6 @@
             "Telkens als",
             "Zodra straks"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “When I lost my key on Tuesday, I called my brother.”: ___ ik dinsdag mijn sleutel verloor, belde ik mijn broer."
         }
       ]
@@ -13380,8 +13191,7 @@
             "You need not smoke here.",
             "You must smoke here.",
             "You are allowed to smoke here."
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "hoeven-niet.p2",
@@ -13394,7 +13204,6 @@
             "staat op",
             "op stond"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “I do not need to get up early tomorrow.”: Morgen hoef ik niet vroeg ___."
         },
         {
@@ -13407,8 +13216,7 @@
             "You must not keep the box.",
             "You have to keep the box.",
             "You have already kept the box."
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -13563,7 +13371,6 @@
             "Daar kan ik helaas niet bij helpen.",
             "Vraag het liever straks aan iemand anders."
           ],
-          "mode": "recognition",
           "ask": "Zou u mij even kunnen helpen? — Which reply agrees to help?"
         },
         {
@@ -13576,8 +13383,7 @@
             "Would you print the receipt?",
             "Would you pay by email?",
             "Did you lose the receipt?"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "zou-politeness-forms.p3",
@@ -13589,8 +13395,7 @@
             "Would you write that down?",
             "Would you speak a little louder?",
             "Would you repeat the address?"
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -13745,7 +13550,6 @@
             "made to order",
             "reserved for collection"
           ],
-          "mode": "recognition",
           "ask": "Deze jas is deze week in de aanbieding. — In this sentence, what does “aanbieding” mean?"
         },
         {
@@ -13759,7 +13563,6 @@
             "discount",
             "deposit"
           ],
-          "mode": "recognition",
           "ask": "Hoeveel wisselgeld krijg ik terug? — In this sentence, what does “wisselgeld” mean?"
         },
         {
@@ -13773,7 +13576,6 @@
             "weigh",
             "wrap"
           ],
-          "mode": "recognition",
           "ask": "Deze broek past niet. Mag ik hem ruilen? — In this sentence, what does “ruilen” mean?"
         }
       ]
@@ -13929,7 +13731,6 @@
             "reserve seats",
             "end the journey"
           ],
-          "mode": "recognition",
           "ask": "In Utrecht moet je overstappen. — In this sentence, what does “overstappen” mean?"
         },
         {
@@ -13943,7 +13744,6 @@
             "bus shelter",
             "ticket office"
           ],
-          "mode": "recognition",
           "ask": "De fietsenstalling is onder het station. — In this sentence, what does “fietsenstalling” mean?"
         },
         {
@@ -13957,7 +13757,6 @@
             "station exit",
             "fare supplement"
           ],
-          "mode": "recognition",
           "ask": "De dienstregeling hangt naast de kaart. — In this sentence, what does “dienstregeling” mean?"
         }
       ]
@@ -14113,7 +13912,6 @@
             "waiting list",
             "bill"
           ],
-          "mode": "recognition",
           "ask": "Met dit recept haal ik de medicijnen op. — In this sentence, what does “recept” mean?"
         },
         {
@@ -14127,7 +13925,6 @@
             "an earache",
             "a stomach ache"
           ],
-          "mode": "recognition",
           "ask": "Ik heb keelpijn sinds gisteren. — In this sentence, what does “keelpijn” mean?"
         },
         {
@@ -14141,7 +13938,6 @@
             "walking stick",
             "hot-water bottle"
           ],
-          "mode": "recognition",
           "ask": "Ik heb een pleister voor mijn vinger nodig. — In this sentence, what does “pleister” mean?"
         }
       ]
@@ -14297,7 +14093,6 @@
             "stops working",
             "gets set"
           ],
-          "mode": "recognition",
           "ask": "Mijn wekker gaat af om kwart over zes. — In this sentence, what does “gaat af” mean?"
         },
         {
@@ -14311,7 +14106,6 @@
             "checks",
             "loses"
           ],
-          "mode": "recognition",
           "ask": "Mijn zoon poetst zijn tanden. — In this sentence, what does “poetst” mean?"
         },
         {
@@ -14324,8 +14118,7 @@
             "After breakfast I leave the kitchen.",
             "Before breakfast I tidy the kitchen.",
             "After lunch I clean the bathroom."
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -14480,7 +14273,6 @@
             "an awards ceremony",
             "a day off"
           ],
-          "mode": "recognition",
           "ask": "Op woensdag heeft mijn team training. — In this sentence, what does “training” mean?"
         },
         {
@@ -14494,7 +14286,6 @@
             "coach",
             "spectator"
           ],
-          "mode": "recognition",
           "ask": "Ik leen een bal van mijn teamgenoot. — In this sentence, what does “teamgenoot” mean?"
         },
         {
@@ -14508,7 +14299,6 @@
             "captain",
             "commentator"
           ],
-          "mode": "recognition",
           "ask": "De scheidsrechter fluit aan het einde van de wedstrijd. — In this sentence, what does “scheidsrechter” mean?"
         }
       ]
@@ -14664,7 +14454,6 @@
             "blond",
             "short"
           ],
-          "mode": "recognition",
           "ask": "Ze heeft krullend haar. — In this sentence, what does “krullend” mean?"
         },
         {
@@ -14678,7 +14467,6 @@
             "impatient",
             "careless"
           ],
-          "mode": "recognition",
           "ask": "Mijn zus is vrij verlegen bij nieuwe mensen. — In this sentence, what does “verlegen” mean?"
         },
         {
@@ -14692,7 +14480,6 @@
             "jealous",
             "stubborn"
           ],
-          "mode": "recognition",
           "ask": "Onze buurvrouw is behulpzaam; ze draagt vaak mijn tas. — In this sentence, what does “behulpzaam” mean?"
         }
       ]
@@ -14848,7 +14635,6 @@
             "jealous",
             "angry"
           ],
-          "mode": "recognition",
           "ask": "Hij is trots op zijn dochter. — In this sentence, what does “trots” mean?"
         },
         {
@@ -14862,7 +14648,6 @@
             "confused",
             "bored"
           ],
-          "mode": "recognition",
           "ask": "We waren opgelucht toen de sleutel terug was. — In this sentence, what does “opgelucht” mean?"
         },
         {
@@ -14876,7 +14661,6 @@
             "sad",
             "annoyed"
           ],
-          "mode": "recognition",
           "ask": "Na dat goede nieuws was ik blij. — In this sentence, what does “blij” mean?"
         }
       ]
@@ -15032,7 +14816,6 @@
             "bridge",
             "drain"
           ],
-          "mode": "recognition",
           "ask": "Er loopt een pad over de dijk. — In this sentence, what does “dijk” mean?"
         },
         {
@@ -15046,7 +14829,6 @@
             "orchard",
             "barn"
           ],
-          "mode": "recognition",
           "ask": "De koe staat in de wei. — In this sentence, what does “wei” mean?"
         },
         {
@@ -15060,7 +14842,6 @@
             "canal",
             "pond"
           ],
-          "mode": "recognition",
           "ask": "We volgen het fietspad langs de rivier. — In this sentence, what does “rivier” mean?"
         }
       ]
@@ -15952,7 +15733,6 @@
             "ben moe ik",
             "moe ik ben"
           ],
-          "mode": "recognition",
           "ask": "Ik ga liggen, want ___. — Which word order completes the reason?"
         },
         {
@@ -15966,7 +15746,6 @@
             "mijn zoon is ziek",
             "ziek is mijn zoon"
           ],
-          "mode": "recognition",
           "ask": "Ik blijf thuis omdat ___. — Which order completes the subordinate clause?"
         },
         {
@@ -15980,7 +15759,6 @@
             "hoewel",
             "terwijl"
           ],
-          "mode": "recognition",
           "ask": "We horen niets, ___ het raam is dicht. — Which connector introduces this reason with the printed main-clause order?"
         }
       ]
@@ -16136,7 +15914,6 @@
             "Ik kan zaterdag niet.",
             "Liever een andere keer."
           ],
-          "mode": "recognition",
           "ask": "Heb je zin om zaterdag te wandelen? — Which reply accepts the invitation?"
         },
         {
@@ -16149,8 +15926,7 @@
             "Shall we stay behind the entrance?",
             "Shall we meet at the exit?",
             "Must we close the entrance?"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "invitations-and-arrangements.p3",
@@ -16163,7 +15939,6 @@
             "Friday evening instead",
             "leaving the time undecided"
           ],
-          "mode": "recognition",
           "ask": "Vrijdag lukt niet. Zondag kan ik wel. — What does the second sentence propose?"
         }
       ]
@@ -16319,7 +16094,6 @@
             "delivery van",
             "password"
           ],
-          "mode": "recognition",
           "ask": "Ik heb een bevestiging per mail gekregen. — In this sentence, what does “bevestiging” mean?"
         },
         {
@@ -16333,7 +16107,6 @@
             "confirm",
             "attend"
           ],
-          "mode": "recognition",
           "ask": "Ik wil de afspraak online annuleren. — In this sentence, what does “annuleren” mean?"
         },
         {
@@ -16347,7 +16120,6 @@
             "expired",
             "cancelled"
           ],
-          "mode": "recognition",
           "ask": "Je inschrijving is voltooid. — In this sentence, what does “voltooid” mean?"
         }
       ]
@@ -16503,7 +16275,6 @@
             "Alle deuren zijn dicht.",
             "We moeten morgen terugkomen."
           ],
-          "mode": "recognition",
           "ask": "Gebruik de zijdeur. De hoofdingang is dicht. — Which message accurately passes on the instruction?"
         },
         {
@@ -16517,7 +16288,6 @@
             "It starts at nine today.",
             "It starts at half past ten today."
           ],
-          "mode": "recognition",
           "ask": "De les begint vandaag om tien uur. — Which message gives today's correct start time?"
         },
         {
@@ -16531,7 +16301,6 @@
             "Het zwembad sluit voorgoed.",
             "Het zwembad gaat vandaag later open."
           ],
-          "mode": "recognition",
           "ask": "Vandaag is het zwembad dicht. — Which message preserves what the notice says?"
         }
       ]
@@ -16687,7 +16456,6 @@
             "giving a presentation",
             "taking a vote"
           ],
-          "mode": "recognition",
           "ask": "Zullen we de lijst eerst lezen? — What does the speaker suggest doing first?"
         },
         {
@@ -16701,7 +16469,6 @@
             "Dat vind ik ook.",
             "Helemaal mee eens."
           ],
-          "mode": "recognition",
           "ask": "Ben je het daarmee eens? — Which reply clearly disagrees?"
         },
         {
@@ -16715,7 +16482,6 @@
             "Ik draag het verslag voor.",
             "Ik houd de tijd bij."
           ],
-          "mode": "recognition",
           "ask": "Wie wil de namen noteren? — Which reply volunteers for exactly this task?"
         }
       ]
@@ -16871,7 +16637,6 @@
             "word",
             "sta"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “I bought strawberries there.”: Daar ___ ik aardbeien gekocht."
         },
         {
@@ -16885,7 +16650,6 @@
             "read, called, drew",
             "drew, read, called"
           ],
-          "mode": "recognition",
           "ask": "Eerst heb ik getekend. Daarna heb ik gebeld. Tot slot heb ik gelezen. — In which order did these things happen?"
         },
         {
@@ -16899,7 +16663,6 @@
             "word",
             "zal"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “Yesterday evening I sat next to Noor for the whole journey.”: Gisteravond ___ ik de hele rit naast Noor gezeten."
         }
       ]
@@ -17055,7 +16818,6 @@
             "welterusten",
             "gefeliciteerd"
           ],
-          "mode": "recognition",
           "ask": "Kunt u mij ___ de weg wijzen? — Choose the polite “please” that matches u."
         },
         {
@@ -17068,8 +16830,7 @@
             "Could you wash that dish?",
             "Could you fill that dish?",
             "Could you buy that dish?"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "polite-requests.p3",
@@ -17081,8 +16842,7 @@
             "May I keep your pen forever?",
             "Would you like to borrow my pen?",
             "Did you lose your pen?"
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -17237,7 +16997,6 @@
             "vaak",
             "verder"
           ],
-          "mode": "recognition",
           "ask": "Ik ben ff buiten. — Which full word fits ff here?"
         },
         {
@@ -17251,7 +17010,6 @@
             "much later this week",
             "after a long trip"
           ],
-          "mode": "recognition",
           "ask": "Ben er over vijf minuten. Tot zo! — When does the writer expect to meet the reader?"
         },
         {
@@ -17265,7 +17023,6 @@
             "It has been cancelled.",
             "The writer is already there."
           ],
-          "mode": "recognition",
           "ask": "Ik kom mss na het eten langs. — What does the writer say about the visit?"
         }
       ]
@@ -17421,7 +17178,6 @@
             "forbids the person to enter",
             "contrasts two doors"
           ],
-          "mode": "recognition",
           "ask": "Kom maar binnen, de deur is open. — What does maar do in this invitation?"
         },
         {
@@ -17435,7 +17191,6 @@
             "leave the soup alone",
             "cook a second soup"
           ],
-          "mode": "recognition",
           "ask": "Proef eens van de soep. — What is the listener being invited to do?"
         },
         {
@@ -17449,7 +17204,6 @@
             "Sit only if you bring the coffee.",
             "Nobody is allowed to sit here."
           ],
-          "mode": "recognition",
           "ask": "Ga maar zitten; ik haal de koffie. — Which paraphrase preserves the speaker's attitude?"
         }
       ]
@@ -17789,7 +17543,6 @@
             "ligt",
             "zitten"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “The bottle stands upright beside the plate.”: De fles ___ rechtop naast het bord."
         },
         {
@@ -17803,7 +17556,6 @@
             "ligt",
             "loopt"
           ],
-          "mode": "recognition",
           "ask": "Mijn sleutel ___ in het slot. — Which verb most naturally describes a key inserted and held in place?"
         },
         {
@@ -17817,7 +17569,6 @@
             "staat",
             "zitten"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “The photo hangs from a nail in the wall.”: De foto ___ aan een spijker in de muur."
         }
       ]
@@ -17973,7 +17724,6 @@
             "The tea is cooling quickly.",
             "It is always served at this temperature."
           ],
-          "mode": "recognition",
           "ask": "Deze thee is te heet om te drinken. — What does te tell us?"
         },
         {
@@ -17986,8 +17736,7 @@
             "I rarely eat fish.",
             "I often eat fish.",
             "I always eat fish."
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "adverbs-and-degree-words.p3",
@@ -18000,7 +17749,6 @@
             "langzamer",
             "langzaamst"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “He walks very slowly across the ice.”: Hij loopt heel ___ over het ijs."
         }
       ]
@@ -18156,7 +17904,6 @@
             "the number of bags",
             "the price per apple"
           ],
-          "mode": "recognition",
           "ask": "We kopen twee kilo appels. — What is being measured?"
         },
         {
@@ -18170,7 +17917,6 @@
             "sinds",
             "door"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “I will take two of the apples along.”: Ik neem twee ___ de appels mee."
         },
         {
@@ -18184,7 +17930,6 @@
             "three glasses of water",
             "thirteen litres of water"
           ],
-          "mode": "recognition",
           "ask": "Voor de soep heb ik drie liter water nodig. — Which amount is needed?"
         }
       ]
@@ -18339,8 +18084,7 @@
             "We already have an answer.",
             "We are no longer allowed to answer.",
             "We have never needed an answer."
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "nog-al-pas-and-negative-words.p2",
@@ -18353,7 +18097,6 @@
             "It already opens before eleven.",
             "It opens for only eleven minutes."
           ],
-          "mode": "recognition",
           "ask": "De winkel gaat pas om elf uur open. — What does pas indicate here?"
         },
         {
@@ -18366,8 +18109,7 @@
             "We do not live here yet.",
             "We still live here.",
             "We have never lived here."
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -18522,7 +18264,6 @@
             "geworden",
             "worden"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “My brother turns eighteen tomorrow.”: Mijn broer ___ morgen achttien."
         },
         {
@@ -18536,7 +18277,6 @@
             "gebeuren",
             "gebeurde"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “It happened yesterday.”: Het is gisteren ___."
         },
         {
@@ -18550,7 +18290,6 @@
             "Vinden",
             "Gevonden"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “Do you think this spot is suitable?”: ___ jij deze plek geschikt?"
         }
       ]
@@ -18706,7 +18445,6 @@
             "word",
             "ben"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “I have known the neighbours for years.”: Ik ___ de buren al jaren."
         },
         {
@@ -18720,7 +18458,6 @@
             "sta",
             "zit"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “I put the newspaper down on the sofa.”: Ik ___ de krant op de bank."
         },
         {
@@ -18734,7 +18471,6 @@
             "Someone brings it to the speaker from outside.",
             "The speaker asks someone outside to pick it up."
           ],
-          "mode": "recognition",
           "ask": "Ik neem een paraplu mee naar buiten. — What happens to the umbrella?"
         }
       ]
@@ -18890,7 +18626,6 @@
             "wie",
             "waar"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “The song that you hear is new.”: Het lied ___ je hoort, is nieuw."
         },
         {
@@ -18904,7 +18639,6 @@
             "die mijn zus kocht zij gisteren",
             "die gisteren kocht zij mijn zus"
           ],
-          "mode": "recognition",
           "ask": "Hier staat de tafel ___. — Which clause completes “Here is the table my sister bought yesterday”?"
         },
         {
@@ -18918,7 +18652,6 @@
             "wat",
             "waar"
           ],
-          "mode": "recognition",
           "ask": "Complete the Dutch sentence for “The coat you are wearing is lovely.”: De jas ___ je aanhebt, is mooi."
         }
       ]

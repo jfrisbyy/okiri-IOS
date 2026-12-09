@@ -152,8 +152,7 @@
             "Der",
             "Das",
             "Dem"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "noun-gender-der-die-das.p2",
@@ -165,8 +164,7 @@
             "Der",
             "Die",
             "Den"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "noun-gender-der-die-das.p3",
@@ -174,7 +172,6 @@
           "en": "Das",
           "ex": "Das Häuschen ist leer.",
           "exEn": "The little house is empty.",
-          "mode": "recognition",
           "options": [
             "Der",
             "Die",
@@ -334,7 +331,6 @@
             "an adjective describing the speaker",
             "a verb naming a repeated action"
           ],
-          "mode": "recognition",
           "ask": "What kind of word is Montag in Am Montag komme ich?"
         },
         {
@@ -348,7 +344,6 @@
             "a person from Germany",
             "an adjective describing a book"
           ],
-          "mode": "recognition",
           "ask": "In Ich lerne Deutsch, what does Deutsch name?"
         },
         {
@@ -357,7 +352,6 @@
           "en": "It names the activity of swimming.",
           "ex": "Das Schwimmen macht mir Spaß.",
           "exEn": "I enjoy swimming.",
-          "mode": "recognition",
           "options": [
             "It is at the beginning of the sentence.",
             "It is a polite form of address.",
@@ -517,8 +511,7 @@
             "Eine",
             "Einen",
             "Einem"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "articles-nominative.p2",
@@ -530,8 +523,7 @@
             "Ein",
             "Einen",
             "Einer"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "articles-nominative.p3",
@@ -539,7 +531,6 @@
           "en": "Eine",
           "ex": "Eine Lampe steht dort.",
           "exEn": "A lamp stands there.",
-          "mode": "recognition",
           "options": [
             "Ein",
             "Einen",
@@ -698,8 +689,7 @@
             "Sie",
             "Es",
             "Wir"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "personal-pronouns-nominative.p2",
@@ -711,8 +701,7 @@
             "Er",
             "Ihr",
             "Ich"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "personal-pronouns-nominative.p3",
@@ -720,7 +709,6 @@
           "en": "Es",
           "ex": "Das Boot ist alt. Es fährt noch.",
           "exEn": "The boat is old. It still runs.",
-          "mode": "recognition",
           "options": [
             "Er",
             "Wir",
@@ -881,8 +869,7 @@
             "arbeite",
             "arbeitet",
             "arbeiten"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "present-regular-verbs.p2",
@@ -894,8 +881,7 @@
             "warte",
             "warten",
             "wartest"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "present-regular-verbs.p3",
@@ -903,7 +889,6 @@
           "en": "arbeitet",
           "ex": "Mein Vater arbeitet hier.",
           "exEn": "My father works here.",
-          "mode": "recognition",
           "options": [
             "arbeiten",
             "arbeitest",
@@ -1062,8 +1047,7 @@
             "sind",
             "habt",
             "hast"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "sein-and-haben.p2",
@@ -1075,8 +1059,7 @@
             "sind",
             "bist",
             "ist"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "sein-and-haben.p3",
@@ -1084,7 +1067,6 @@
           "en": "hast",
           "ex": "Du hast heute Glück.",
           "exEn": "You're lucky today.",
-          "mode": "recognition",
           "options": [
             "hat",
             "bin",
@@ -1243,8 +1225,7 @@
             "nehmen",
             "nimmst",
             "nehme"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "present-stem-vowel-change.p2",
@@ -1256,8 +1237,7 @@
             "spreche",
             "sprecht",
             "sprechen"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "present-stem-vowel-change.p3",
@@ -1265,7 +1245,6 @@
           "en": "tragt",
           "ex": "Ihr tragt die Bücher.",
           "exEn": "You all carry the books.",
-          "mode": "recognition",
           "options": [
             "trägst",
             "trägt",
@@ -1425,7 +1404,6 @@
             "Am nächsten beginnt Montag der Kurs.",
             "Am der Kurs nächsten Montag beginnt."
           ],
-          "mode": "recognition",
           "ask": "Der Kurs • beginnen • am nächsten Montag — Which statement says that the course starts next Monday?"
         },
         {
@@ -1439,7 +1417,6 @@
             "Kommt jetzt der Zug?",
             "Der Zug kommt jetzt."
           ],
-          "mode": "recognition",
           "ask": "jetzt • der Zug • kommen — Start the statement with Jetzt. Which order works?"
         },
         {
@@ -1448,7 +1425,6 @@
           "en": "Nach dem Essen ruft Nina an.",
           "ex": "Nach dem Essen ruft Nina an.",
           "exEn": "Nina calls after the meal.",
-          "mode": "recognition",
           "options": [
             "Nach dem Essen Nina ruft an.",
             "Nach ruft dem Essen Nina an.",
@@ -1604,7 +1580,6 @@
           "en": "Woher kommst du?",
           "ex": "Woher kommst du?",
           "exEn": "Where are you from?",
-          "mode": "recognition",
           "options": [
             "Wann kommst du?",
             "Wie heißt du?",
@@ -1623,7 +1598,6 @@
             "Wer kauft das Brot?",
             "Wie schmeckt das Brot?"
           ],
-          "mode": "recognition",
           "ask": "der Preis — Which question asks for the price?"
         },
         {
@@ -1632,7 +1606,6 @@
           "en": "Wann schließt die Post?",
           "ex": "Wann schließt die Post?",
           "exEn": "When does the post office close?",
-          "mode": "recognition",
           "options": [
             "Wo ist die Post?",
             "Wer arbeitet bei der Post?",
@@ -1792,8 +1765,7 @@
             "kein",
             "keine",
             "nicht"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "kein-vs-nicht.p2",
@@ -1805,8 +1777,7 @@
             "kein",
             "keinen",
             "keine"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "kein-vs-nicht.p3",
@@ -1814,7 +1785,6 @@
           "en": "keine",
           "ex": "Tim trinkt keine Milch.",
           "exEn": "Tim doesn't drink milk.",
-          "mode": "recognition",
           "options": [
             "keinen",
             "keinem",
@@ -1973,8 +1943,7 @@
             "There are no buses left.",
             "There never was a bus.",
             "The shop is open until eight."
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "ja-nein-doch.p2",
@@ -1986,8 +1955,7 @@
             "Yes, the bike is mine.",
             "Mia is borrowing my bike.",
             "No, nobody owns the bike."
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "ja-nein-doch.p3",
@@ -1995,7 +1963,6 @@
           "en": "Doch",
           "ex": "Hast du keine Karte? – Doch, hier ist sie.",
           "exEn": "Don't you have a ticket? – Yes I do, here it is.",
-          "mode": "recognition",
           "options": [
             "Nein",
             "Vielleicht",
@@ -2154,8 +2121,7 @@
             "der",
             "dem",
             "des"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "nominative-accusative-case.p2",
@@ -2167,8 +2133,7 @@
             "ein",
             "eine",
             "einem"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "nominative-accusative-case.p3",
@@ -2176,7 +2141,6 @@
           "en": "einen",
           "ex": "Sie besucht einen Freund.",
           "exEn": "She is visiting a friend.",
-          "mode": "recognition",
           "options": [
             "ein",
             "eine",
@@ -2335,8 +2299,7 @@
             "Apfels",
             "Apfeln",
             "Apfele"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "plural-patterns.p2",
@@ -2348,8 +2311,7 @@
             "Autoen",
             "Auter",
             "Auten"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "plural-patterns.p3",
@@ -2357,7 +2319,6 @@
           "en": "Stühle",
           "ex": "Hier stehen zwei Stühle.",
           "exEn": "Two chairs stand here.",
-          "mode": "recognition",
           "options": [
             "Stuhl",
             "Stuhls",
@@ -2516,8 +2477,7 @@
             "ihr",
             "ihre",
             "ihrem"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "possessive-determiners-by-case.p2",
@@ -2529,8 +2489,7 @@
             "sein",
             "seinen",
             "seinem"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "possessive-determiners-by-case.p3",
@@ -2538,7 +2497,6 @@
           "en": "ihren",
           "ex": "Klara nimmt ihren Mantel mit.",
           "exEn": "Klara takes her coat along.",
-          "mode": "recognition",
           "options": [
             "ihr",
             "ihre",
@@ -2697,8 +2655,7 @@
             "The film is about to end.",
             "The film has already ended.",
             "The film begins tomorrow."
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "separable-verbs.p2",
@@ -2710,8 +2667,7 @@
             "I switch the light off.",
             "I leave the light on.",
             "I look for the light."
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "separable-verbs.p3",
@@ -2719,7 +2675,6 @@
           "en": "They get up.",
           "ex": "Die Kinder stehen auf.",
           "exEn": "The children get up.",
-          "mode": "recognition",
           "options": [
             "They stay standing.",
             "They sit down.",
@@ -2879,8 +2834,7 @@
             "geht",
             "ging",
             "gehst"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "modal-verb-final-infinitive.p2",
@@ -2892,8 +2846,7 @@
             "öffnet",
             "öffnest",
             "geöffnet"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "modal-verb-final-infinitive.p3",
@@ -2901,7 +2854,6 @@
           "en": "backen",
           "ex": "Wir wollen heute backen.",
           "exEn": "We want to bake today.",
-          "mode": "recognition",
           "options": [
             "backt",
             "backst",
@@ -3060,8 +3012,7 @@
             "Anna wants a different teacher.",
             "Anna is her teacher.",
             "Anna does not know her teacher."
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "gern-and-moegen.p2",
@@ -3073,8 +3024,7 @@
             "I prefer bread to rice.",
             "I never eat bread or rice.",
             "I like bread and rice equally."
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "gern-and-moegen.p3",
@@ -3082,7 +3032,6 @@
           "en": "I'd like a juice now.",
           "ex": "Ich möchte jetzt einen Saft.",
           "exEn": "I'd like a juice now.",
-          "mode": "recognition",
           "options": [
             "I always enjoy juice.",
             "I'd rather make juice myself.",
@@ -3241,8 +3190,7 @@
             "Write the sentence down.",
             "Listen to the sentence once.",
             "Say the sentence faster."
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "imperative-forms.p2",
@@ -3254,8 +3202,7 @@
             "Come and get me.",
             "Wait there for her.",
             "Walk home with us."
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "imperative-forms.p3",
@@ -3263,7 +3210,6 @@
           "en": "Bleibt bitte im Haus!",
           "ex": "Bleibt bitte im Haus!",
           "exEn": "Please stay in the house! (a familiar group)",
-          "mode": "recognition",
           "options": [
             "Bleib bitte im Haus!",
             "Bleiben Sie bitte im Haus!",
@@ -3423,8 +3369,7 @@
             "am",
             "im",
             "zum"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "basic-prepositions-time-place.p2",
@@ -3436,8 +3381,7 @@
             "Um",
             "Zur",
             "Zum"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "basic-prepositions-time-place.p3",
@@ -3445,7 +3389,6 @@
           "en": "bis",
           "ex": "Das Café ist bis fünf geöffnet.",
           "exEn": "The café is open until five.",
-          "mode": "recognition",
           "options": [
             "nach",
             "um",
@@ -3601,7 +3544,6 @@
           "en": "gibt es",
           "ex": "Am Bahnhof gibt es einen Kiosk.",
           "exEn": "There is a kiosk at the station.",
-          "mode": "recognition",
           "options": [
             "geben es",
             "gehört es",
@@ -3614,7 +3556,6 @@
           "en": "gibt",
           "ex": "In der Stadt gibt es viele Parks.",
           "exEn": "There are many parks in the city.",
-          "mode": "recognition",
           "options": [
             "geben",
             "gebt",
@@ -3631,8 +3572,7 @@
             "einen",
             "eine",
             "einem"
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -3787,7 +3727,6 @@
             "the linking s",
             "Tag in the middle"
           ],
-          "mode": "recognition",
           "ask": "Which part makes Geburtstagskuchen masculine?"
         },
         {
@@ -3801,7 +3740,6 @@
             "a schoolbook",
             "a classroom"
           ],
-          "mode": "recognition",
           "ask": "What sort of thing is a Schultasche?"
         },
         {
@@ -3810,7 +3748,6 @@
           "en": "a door",
           "ex": "Die Haustür ist grün.",
           "exEn": "The front door is green.",
-          "mode": "recognition",
           "options": [
             "a house",
             "a garden",
@@ -3966,7 +3903,6 @@
           "en": "und",
           "ex": "Wir brauchen Brot und Butter.",
           "exEn": "We need bread and butter.",
-          "mode": "recognition",
           "options": [
             "oder",
             "aber",
@@ -3980,7 +3916,6 @@
           "en": "oder",
           "ex": "Möchtest du Tee oder Saft?",
           "exEn": "Would you like tea or juice?",
-          "mode": "recognition",
           "options": [
             "und",
             "denn",
@@ -3994,7 +3929,6 @@
           "en": "aber",
           "ex": "Es ist kalt, aber die Sonne scheint.",
           "exEn": "It is cold, but the sun is shining.",
-          "mode": "recognition",
           "options": [
             "oder",
             "und",
@@ -4154,8 +4088,7 @@
             "hast",
             "hat",
             "sind"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "perfekt-haben-sein.p2",
@@ -4167,8 +4100,7 @@
             "aufstehen",
             "steht",
             "aufstand"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "perfekt-haben-sein.p3",
@@ -4176,7 +4108,6 @@
           "en": "hat",
           "ex": "Der Film hat schon begonnen.",
           "exEn": "The film has already begun.",
-          "mode": "recognition",
           "options": [
             "ist",
             "sind",
@@ -4335,8 +4266,7 @@
             "war",
             "hatte",
             "waren"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "war-and-hatte.p2",
@@ -4348,8 +4278,7 @@
             "hatten",
             "warst",
             "wart"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "war-and-hatte.p3",
@@ -4357,7 +4286,6 @@
           "en": "wart",
           "ex": "Ihr wart gestern im Park.",
           "exEn": "You all were in the park yesterday.",
-          "mode": "recognition",
           "options": [
             "warst",
             "waren",
@@ -4512,7 +4440,6 @@
           "en": "Please show me your passport.",
           "ex": "Bitte zeig mir deinen Pass.",
           "exEn": "Please show me your passport.",
-          "mode": "recognition",
           "options": [
             "Please show me your ticket.",
             "Please show me your notebook.",
@@ -4525,7 +4452,6 @@
           "en": "She's looking for the travel ticket.",
           "ex": "Sie sucht die Fahrkarte.",
           "exEn": "She's looking for the travel ticket.",
-          "mode": "recognition",
           "options": [
             "She's looking for the key.",
             "She's looking for the bill.",
@@ -4538,7 +4464,6 @@
           "en": "Is that your bill?",
           "ex": "Ist das deine Rechnung?",
           "exEn": "Is that your bill?",
-          "mode": "recognition",
           "options": [
             "Is that your pen?",
             "Is that your bag?",
@@ -4695,7 +4620,6 @@
           "en": "We start at 8:30.",
           "ex": "Wir beginnen um halb neun.",
           "exEn": "We start at 8:30.",
-          "mode": "recognition",
           "options": [
             "We start at 9:30.",
             "We start at 8:15.",
@@ -4708,7 +4632,6 @@
           "en": "The ticket costs 24 euros.",
           "ex": "Die Karte kostet vierundzwanzig Euro.",
           "exEn": "The ticket costs 24 euros.",
-          "mode": "recognition",
           "options": [
             "The ticket costs 42 euros.",
             "The ticket costs 14 euros.",
@@ -4721,7 +4644,6 @@
           "en": "The bus leaves at 10:45.",
           "ex": "Der Bus fährt um Viertel vor elf.",
           "exEn": "The bus leaves at 10:45.",
-          "mode": "recognition",
           "options": [
             "The bus leaves at 11:15.",
             "The bus leaves at 11:45.",
@@ -4876,7 +4798,6 @@
           "en": "My uncle is here.",
           "ex": "Mein Onkel ist hier.",
           "exEn": "My uncle is here.",
-          "mode": "recognition",
           "options": [
             "My father is here.",
             "My cousin is here.",
@@ -4889,7 +4810,6 @@
           "en": "She's visiting her sister.",
           "ex": "Sie besucht ihre Schwester.",
           "exEn": "She's visiting her sister.",
-          "mode": "recognition",
           "options": [
             "She's visiting her aunt.",
             "She's visiting her mother.",
@@ -4902,7 +4822,6 @@
           "en": "Our parents are coming along.",
           "ex": "Unsere Eltern kommen mit.",
           "exEn": "Our parents are coming along.",
-          "mode": "recognition",
           "options": [
             "Our grandparents are coming along.",
             "Our siblings are coming along.",
@@ -5057,7 +4976,6 @@
           "en": "Please bring some rice.",
           "ex": "Bitte bringen Sie etwas Reis.",
           "exEn": "Please bring some rice.",
-          "mode": "recognition",
           "options": [
             "Please bring some milk.",
             "Please bring some bread.",
@@ -5070,7 +4988,6 @@
           "en": "There are three eggs in the refrigerator.",
           "ex": "Im Kühlschrank sind drei Eier.",
           "exEn": "There are three eggs in the refrigerator.",
-          "mode": "recognition",
           "options": [
             "There are three bananas in the refrigerator.",
             "There are three cheeses in the refrigerator.",
@@ -5083,7 +5000,6 @@
           "en": "I'm ordering a glass of milk.",
           "ex": "Ich bestelle ein Glas Milch.",
           "exEn": "I'm ordering a glass of milk.",
-          "mode": "recognition",
           "options": [
             "I'm ordering a glass of juice.",
             "I'm ordering a glass of water.",
@@ -5238,7 +5154,6 @@
           "en": "The cat is sitting in the hallway.",
           "ex": "Die Katze sitzt im Flur.",
           "exEn": "The cat is sitting in the hallway.",
-          "mode": "recognition",
           "options": [
             "The cat is sitting in the bathroom.",
             "The cat is sitting in the kitchen.",
@@ -5251,7 +5166,6 @@
           "en": "The book is on the sofa.",
           "ex": "Das Buch liegt auf dem Sofa.",
           "exEn": "The book is on the sofa.",
-          "mode": "recognition",
           "options": [
             "The book is on the bed.",
             "The book is on the floor.",
@@ -5264,7 +5178,6 @@
           "en": "We are sitting on the balcony.",
           "ex": "Wir sitzen auf dem Balkon.",
           "exEn": "We are sitting on the balcony.",
-          "mode": "recognition",
           "options": [
             "We are sitting in the garden.",
             "We are sitting in the kitchen.",
@@ -5421,7 +5334,6 @@
           "en": "The cap is blue.",
           "ex": "Die Mütze ist blau.",
           "exEn": "The cap is blue.",
-          "mode": "recognition",
           "options": [
             "The cap is brown.",
             "The cap is green.",
@@ -5434,7 +5346,6 @@
           "en": "The apples are yellow.",
           "ex": "Die Äpfel sind gelb.",
           "exEn": "The apples are yellow.",
-          "mode": "recognition",
           "options": [
             "The apples are red.",
             "The apples are green.",
@@ -5447,7 +5358,6 @@
           "en": "His car is white.",
           "ex": "Sein Auto ist weiß.",
           "exEn": "His car is white.",
-          "mode": "recognition",
           "options": [
             "His car is black.",
             "His car is gray.",
@@ -5604,7 +5514,6 @@
           "en": "My arm hurts.",
           "ex": "Mein Arm tut weh.",
           "exEn": "My arm hurts.",
-          "mode": "recognition",
           "options": [
             "My knee hurts.",
             "My head hurts.",
@@ -5617,7 +5526,6 @@
           "en": "He points to his nose.",
           "ex": "Er zeigt auf seine Nase.",
           "exEn": "He points to his nose.",
-          "mode": "recognition",
           "options": [
             "He points to his mouth.",
             "He points to his eye.",
@@ -5630,7 +5538,6 @@
           "en": "She moves her shoulder.",
           "ex": "Sie bewegt die Schulter.",
           "exEn": "She moves her shoulder.",
-          "mode": "recognition",
           "options": [
             "She moves her foot.",
             "She moves her knee.",
@@ -5785,7 +5692,6 @@
           "en": "I need a coat.",
           "ex": "Ich brauche einen Mantel.",
           "exEn": "I need a coat.",
-          "mode": "recognition",
           "options": [
             "I need a scarf.",
             "I need a sweater.",
@@ -5798,7 +5704,6 @@
           "en": "The skirt is black.",
           "ex": "Der Rock ist schwarz.",
           "exEn": "The skirt is black.",
-          "mode": "recognition",
           "options": [
             "The shirt is black.",
             "The dress is black.",
@@ -5811,7 +5716,6 @@
           "en": "His shoes are clean.",
           "ex": "Seine Schuhe sind sauber.",
           "exEn": "His shoes are clean.",
-          "mode": "recognition",
           "options": [
             "His socks are clean.",
             "His trousers are clean.",
@@ -5966,7 +5870,6 @@
           "en": "It will snow tomorrow.",
           "ex": "Morgen schneit es.",
           "exEn": "It will snow tomorrow.",
-          "mode": "recognition",
           "options": [
             "It will rain tomorrow.",
             "It will be sunny tomorrow.",
@@ -5979,7 +5882,6 @@
           "en": "It's foggy at the lake.",
           "ex": "Am See ist es neblig.",
           "exEn": "It's foggy at the lake.",
-          "mode": "recognition",
           "options": [
             "It's sunny at the lake.",
             "It's hot at the lake.",
@@ -5992,7 +5894,6 @@
           "en": "The sky is gray today.",
           "ex": "Heute ist der Himmel grau.",
           "exEn": "The sky is gray today.",
-          "mode": "recognition",
           "options": [
             "The sky is blue today.",
             "The sky is clear today.",
@@ -6147,7 +6048,6 @@
           "en": "We are meeting outside the pharmacy.",
           "ex": "Wir treffen uns vor der Apotheke.",
           "exEn": "We are meeting outside the pharmacy.",
-          "mode": "recognition",
           "options": [
             "We are meeting outside the post office.",
             "We are meeting outside the station.",
@@ -6160,7 +6060,6 @@
           "en": "He is going to the town hall.",
           "ex": "Er geht zum Rathaus.",
           "exEn": "He is going to the town hall.",
-          "mode": "recognition",
           "options": [
             "He is going to the hotel.",
             "He is going to the bookstore.",
@@ -6173,7 +6072,6 @@
           "en": "The post office is on the left here.",
           "ex": "Die Post ist hier links.",
           "exEn": "The post office is on the left here.",
-          "mode": "recognition",
           "options": [
             "The bookstore is on the left here.",
             "The pharmacy is on the left here.",
@@ -6328,7 +6226,6 @@
           "en": "At the market we turn right.",
           "ex": "Am Markt biegen wir rechts ab.",
           "exEn": "At the market we turn right.",
-          "mode": "recognition",
           "options": [
             "At the market we turn left.",
             "At the market we go straight ahead.",
@@ -6341,7 +6238,6 @@
           "en": "Go across the bridge.",
           "ex": "Geh über die Brücke.",
           "exEn": "Go across the bridge.",
-          "mode": "recognition",
           "options": [
             "Go under the bridge.",
             "Go as far as the bridge.",
@@ -6354,7 +6250,6 @@
           "en": "The shop is next to the bank.",
           "ex": "Der Laden ist neben der Bank.",
           "exEn": "The shop is next to the bank.",
-          "mode": "recognition",
           "options": [
             "The shop is opposite the bank.",
             "The shop is behind the bank.",
@@ -6509,7 +6404,6 @@
           "en": "My uncle is a hairdresser.",
           "ex": "Mein Onkel ist Friseur.",
           "exEn": "My uncle is a hairdresser.",
-          "mode": "recognition",
           "options": [
             "My uncle is a mechanic.",
             "My uncle is a driver.",
@@ -6522,7 +6416,6 @@
           "en": "She works as a doctor.",
           "ex": "Sie arbeitet als Ärztin.",
           "exEn": "She works as a doctor.",
-          "mode": "recognition",
           "options": [
             "She works as a teacher.",
             "She works as a cook.",
@@ -6535,7 +6428,6 @@
           "en": "The baker lives there.",
           "ex": "Der Bäcker wohnt dort.",
           "exEn": "The baker lives there.",
-          "mode": "recognition",
           "options": [
             "The mechanic lives there.",
             "The doctor lives there.",
@@ -6690,7 +6582,6 @@
           "en": "She is coming on Wednesday.",
           "ex": "Sie kommt am Mittwoch.",
           "exEn": "She is coming on Wednesday.",
-          "mode": "recognition",
           "options": [
             "She is coming on Monday.",
             "She is coming on Thursday.",
@@ -6703,7 +6594,6 @@
           "en": "The course starts in autumn.",
           "ex": "Der Kurs beginnt im Herbst.",
           "exEn": "The course starts in autumn.",
-          "mode": "recognition",
           "options": [
             "The course starts in spring.",
             "The course starts in winter.",
@@ -6716,7 +6606,6 @@
           "en": "I have Fridays off.",
           "ex": "Freitags habe ich frei.",
           "exEn": "I have Fridays off.",
-          "mode": "recognition",
           "options": [
             "I have Sundays off.",
             "I have Saturdays off.",
@@ -6873,7 +6762,6 @@
           "en": "The luggage is light.",
           "ex": "Das Gepäck ist leicht.",
           "exEn": "The luggage is light.",
-          "mode": "recognition",
           "options": [
             "The luggage is heavy.",
             "The luggage is wet.",
@@ -6886,7 +6774,6 @@
           "en": "The jacket is dry.",
           "ex": "Die Jacke ist trocken.",
           "exEn": "The jacket is dry.",
-          "mode": "recognition",
           "options": [
             "The jacket is wet.",
             "The jacket is warm.",
@@ -6899,7 +6786,6 @@
           "en": "The milk is fresh.",
           "ex": "Die Milch ist frisch.",
           "exEn": "The milk is fresh.",
-          "mode": "recognition",
           "options": [
             "The milk is hot.",
             "The milk is cold.",
@@ -7054,7 +6940,6 @@
           "en": "The guest opens the door.",
           "ex": "Der Gast öffnet die Tür.",
           "exEn": "The guest opens the door.",
-          "mode": "recognition",
           "options": [
             "The guest closes the door.",
             "The guest paints the door.",
@@ -7067,7 +6952,6 @@
           "en": "I am looking for the picture.",
           "ex": "Ich suche das Bild.",
           "exEn": "I am looking for the picture.",
-          "mode": "recognition",
           "options": [
             "I am painting the picture.",
             "I am hanging up the picture.",
@@ -7080,7 +6964,6 @@
           "en": "We go and get the book.",
           "ex": "Wir holen das Buch.",
           "exEn": "We go and get the book.",
-          "mode": "recognition",
           "options": [
             "We buy the book.",
             "We read the book.",
@@ -8901,8 +8784,7 @@
             "I'm nineteen years old.",
             "I speak German and English.",
             "And what's your name? (informal)"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "introducing-yourself.p2",
@@ -8914,8 +8796,7 @@
             "I now live in Bern.",
             "My name is Nora.",
             "I'm a cook by profession."
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "introducing-yourself.p3",
@@ -8927,8 +8808,7 @@
             "What is your name, please? (formal)",
             "This is my friend Leni.",
             "I come from Berlin."
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -9082,8 +8962,7 @@
             "My favorite thing is to sleep in.",
             "We don't like winter.",
             "Do you like going to the movies?"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "likes-and-dislikes.p2",
@@ -9095,8 +8974,7 @@
             "I would rather drink water.",
             "I like playing cards.",
             "I prefer cooking to baking."
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "likes-and-dislikes.p3",
@@ -9108,8 +8986,7 @@
             "Mia likes music.",
             "I really like the salad.",
             "I don't like eating fish."
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -9263,8 +9140,7 @@
             "I'll pay cash.",
             "That comes to five euros.",
             "Anything else?"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "everyday-transactions.p2",
@@ -9276,8 +9152,7 @@
             "One coffee to go, please.",
             "I'd like a bread roll, please.",
             "May I pay here?"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "everyday-transactions.p3",
@@ -9289,8 +9164,7 @@
             "Can I pay by card?",
             "No, that's everything, thank you.",
             "How much does the soup cost?"
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -9444,8 +9318,7 @@
             "I took a photo today.",
             "I like the picture.",
             "Thanks for your comment."
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "simple-online-posts.p2",
@@ -9457,8 +9330,7 @@
             "Please enter your postal code.",
             "My first name is Sara.",
             "Where does it show the date of birth?"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "simple-online-posts.p3",
@@ -9470,8 +9342,7 @@
             "That was a lovely day!",
             "Here is my new photo.",
             "My last name is Klein."
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -9621,7 +9492,6 @@
           "en": "Tom's course starts at 8:15.",
           "ex": "Toms Kurs beginnt um Viertel nach acht.",
           "exEn": "Tom's course starts at 8:15.",
-          "mode": "recognition",
           "options": [
             "Tom's course starts at 8:45.",
             "Tom's course starts at 7:45.",
@@ -9634,7 +9504,6 @@
           "en": "The sign says room twelve.",
           "ex": "Auf dem Schild steht: Raum zwölf.",
           "exEn": "The sign says room twelve.",
-          "mode": "recognition",
           "options": [
             "The sign says room twenty.",
             "The sign says room two.",
@@ -9647,7 +9516,6 @@
           "en": "The train leaves from track nine.",
           "ex": "Der Zug fährt von Gleis neun ab.",
           "exEn": "The train leaves from track nine.",
-          "mode": "recognition",
           "options": [
             "The train leaves from track eight.",
             "The train leaves from track ten.",
@@ -9808,8 +9676,7 @@
             "Goodbye, Mr. Koch.",
             "Bye, see you later!",
             "Excuse me, is this seat free?"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "greetings-politeness.p2",
@@ -9821,8 +9688,7 @@
             "Good night, sleep well!",
             "Good morning, Ms. Lang!",
             "Hello, Ms. Meier! (Swiss greeting)"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "greetings-politeness.p3",
@@ -9834,8 +9700,7 @@
             "Good evening, Mr. Roth!",
             "Thank you very much for your help.",
             "Hi, Ben!"
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -9989,8 +9854,7 @@
             "du",
             "ihr",
             "er"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "du-vs-sie.p2",
@@ -10002,8 +9866,7 @@
             "du",
             "Sie",
             "er"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "du-vs-sie.p3",
@@ -10015,8 +9878,7 @@
             "Sie",
             "ihr",
             "wir"
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -10170,8 +10032,7 @@
             "ihren",
             "ihrer",
             "ihr"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "dative-case.p2",
@@ -10183,8 +10044,7 @@
             "eine",
             "einen",
             "einem"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "dative-case.p3",
@@ -10196,8 +10056,7 @@
             "seinen",
             "seine",
             "sein"
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -10351,8 +10210,7 @@
             "mich",
             "ich",
             "mein"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "personal-pronouns-acc-dat.p2",
@@ -10364,8 +10222,7 @@
             "dich",
             "du",
             "dein"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "personal-pronouns-acc-dat.p3",
@@ -10377,8 +10234,7 @@
             "sie",
             "ihrer",
             "ihre"
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -10532,8 +10388,7 @@
             "den",
             "der",
             "des"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "dative-verbs.p2",
@@ -10545,8 +10400,7 @@
             "meine",
             "meinen",
             "mein"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "dative-verbs.p3",
@@ -10558,8 +10412,7 @@
             "dich",
             "dein",
             "du"
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -10713,8 +10566,7 @@
             "den",
             "der",
             "des"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "dative-prepositions.p2",
@@ -10726,8 +10578,7 @@
             "einen",
             "ein",
             "eine"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "dative-prepositions.p3",
@@ -10739,8 +10590,7 @@
             "unsere",
             "unser",
             "unserer"
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -10894,8 +10744,7 @@
             "meinem",
             "mein",
             "meiner"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "accusative-prepositions.p2",
@@ -10907,8 +10756,7 @@
             "ein",
             "einem",
             "eines"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "accusative-prepositions.p3",
@@ -10920,8 +10768,7 @@
             "dir",
             "du",
             "dein"
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -11075,8 +10922,7 @@
             "im",
             "in dem",
             "ins"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "two-way-prepositions.p2",
@@ -11088,8 +10934,7 @@
             "neben den",
             "neben der",
             "neben die"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "two-way-prepositions.p3",
@@ -11097,7 +10942,6 @@
           "en": "ans",
           "ex": "Wir gehen ans Fenster.",
           "exEn": "We walk up to the window.",
-          "mode": "recognition",
           "options": [
             "am",
             "an der",
@@ -11257,8 +11101,7 @@
             "zumachen",
             "macht zu",
             "gezugemacht"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "perfekt-participle-types.p2",
@@ -11270,8 +11113,7 @@
             "gestudiert",
             "studieren",
             "studiertet"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "perfekt-participle-types.p3",
@@ -11283,8 +11125,7 @@
             "singen",
             "gesingt",
             "singt"
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -11438,8 +11279,7 @@
             "You were supposed to hand in the key.",
             "You all were unable to come.",
             "I was alone and read."
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "praeteritum-modals-and-spoken-past.p2",
@@ -11451,8 +11291,7 @@
             "Lena wanted to see the film.",
             "As a child I could climb well.",
             "The children wanted to stay outside."
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "praeteritum-modals-and-spoken-past.p3",
@@ -11464,8 +11303,7 @@
             "We were allowed to leave earlier.",
             "We didn't have a car back then.",
             "Yesterday I had to work longer."
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -11620,7 +11458,6 @@
             "hier wir bleiben",
             "wir bleiben hier"
           ],
-          "mode": "recognition",
           "ask": "Wenn es regnet, ___ . — Which order completes Wenn es regnet, ___?"
         },
         {
@@ -11634,7 +11471,6 @@
             "ab ich hole",
             "geholt ab"
           ],
-          "mode": "recognition",
           "ask": "Ich warte, weil Anna mich ___ . — Which ending follows weil Anna mich ...?"
         },
         {
@@ -11648,7 +11484,6 @@
             "spreche möchten",
             "möchte spreche"
           ],
-          "mode": "recognition",
           "ask": "Ich lerne, weil ich Deutsch ___ . — Which words finish weil ich Deutsch ...?"
         }
       ]
@@ -11803,8 +11638,7 @@
             "rote",
             "roter",
             "roten"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "adjective-endings-nom-acc.p2",
@@ -11816,8 +11650,7 @@
             "frischer",
             "frischen",
             "frischem"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "adjective-endings-nom-acc.p3",
@@ -11829,8 +11662,7 @@
             "kalter",
             "kaltes",
             "kaltem"
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -11984,8 +11816,7 @@
             "warm",
             "warmes",
             "wärmsten"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "comparative-superlative.p2",
@@ -11997,8 +11828,7 @@
             "meisten",
             "vieles",
             "meistem"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "comparative-superlative.p3",
@@ -12010,8 +11840,7 @@
             "wie",
             "weil",
             "mit"
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -12165,8 +11994,7 @@
             "mir",
             "sich",
             "uns"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "reflexive-verbs.p2",
@@ -12178,8 +12006,7 @@
             "dir",
             "euch",
             "mich"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "reflexive-verbs.p3",
@@ -12187,7 +12014,6 @@
           "en": "sich",
           "ex": "Er zieht sich für die Arbeit an.",
           "exEn": "He gets himself dressed for work.",
-          "mode": "recognition",
           "options": [
             "euch",
             "dich",
@@ -12347,8 +12173,7 @@
             "You are forbidden to work today.",
             "You must work today.",
             "You had to work yesterday."
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "duerfen-sollen-and-nicht-muessen.p2",
@@ -12360,8 +12185,7 @@
             "I have already called the doctor.",
             "The doctor should call me.",
             "I am forbidden to call the doctor."
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "duerfen-sollen-and-nicht-muessen.p3",
@@ -12373,8 +12197,7 @@
             "Children must pay to travel.",
             "Children cannot travel.",
             "Children have to travel alone."
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -12528,8 +12351,7 @@
             "wird",
             "wirst",
             "werdet"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "present-for-future-and-werden.p2",
@@ -12541,8 +12363,7 @@
             "wird",
             "wirst",
             "werde"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "present-for-future-and-werden.p3",
@@ -12554,8 +12375,7 @@
             "werdet",
             "werden",
             "wird"
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -12709,8 +12529,7 @@
             "I'm staying for three days.",
             "She has been learning German for a year.",
             "The letter arrived two days ago."
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "time-prepositions-seit-vor-ab.p2",
@@ -12722,8 +12541,7 @@
             "The lesson begins in ten minutes.",
             "I have been living here since April.",
             "School starts in a month."
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "time-prepositions-seit-vor-ab.p3",
@@ -12735,8 +12553,7 @@
             "The shop will open earlier starting Monday.",
             "The ticket is valid starting tomorrow.",
             "We arrived a week ago."
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -12890,8 +12707,7 @@
             "Könnte",
             "Könnten",
             "Könntet"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "konjunktiv-ii-politeness.p2",
@@ -12903,8 +12719,7 @@
             "hätte",
             "hättet",
             "hättest"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "konjunktiv-ii-politeness.p3",
@@ -12916,8 +12731,7 @@
             "Würdest",
             "Würdet",
             "Würde"
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -13067,7 +12881,6 @@
           "en": "der Rucksack von Mia",
           "ex": "Mias Rucksack ist grün.",
           "exEn": "Mia's backpack is green.",
-          "mode": "recognition",
           "options": [
             "der Rucksack für Mia",
             "der Rucksack ohne Mia",
@@ -13081,7 +12894,6 @@
           "en": "Tim",
           "ex": "Frau Berg sucht Tims Schlüssel.",
           "exEn": "Ms. Berg is looking for Tim's key.",
-          "mode": "recognition",
           "options": [
             "Frau Berg",
             "both people together",
@@ -13099,8 +12911,7 @@
             "unseren",
             "unser",
             "unsere"
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -13254,8 +13065,7 @@
             "Someone knows the answer.",
             "Everyone knows the answer.",
             "Several people know the answer."
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "man-and-indefinite-pronouns.p2",
@@ -13267,8 +13077,7 @@
             "There is a little left in the glass.",
             "The glass is full again.",
             "Something is under the glass."
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "man-and-indefinite-pronouns.p3",
@@ -13280,8 +13089,7 @@
             "machen",
             "machst",
             "mache"
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -13435,8 +13243,7 @@
             "dieser",
             "diesem",
             "dieses"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "der-words-dieser-welcher-jeder.p2",
@@ -13448,8 +13255,7 @@
             "diesen",
             "dieser",
             "dieses"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "der-words-dieser-welcher-jeder.p3",
@@ -13461,8 +13267,7 @@
             "Welcher",
             "Welchen",
             "Welchem"
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -13612,7 +13417,6 @@
           "en": "sondern",
           "ex": "Wir brauchen nicht Zucker, sondern Salz.",
           "exEn": "We need salt instead of sugar.",
-          "mode": "recognition",
           "options": [
             "aber",
             "denn",
@@ -13626,7 +13430,6 @@
           "en": "aber",
           "ex": "Das Zimmer ist hell, aber ziemlich laut.",
           "exEn": "The room is bright but quite noisy.",
-          "mode": "recognition",
           "options": [
             "sondern",
             "denn",
@@ -13644,8 +13447,7 @@
             "oder",
             "denn",
             "weil"
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -13799,8 +13601,7 @@
             "The train isn't here anymore.",
             "The train is already here.",
             "The train is still here."
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "noch-schon-erst-mehr.p2",
@@ -13812,8 +13613,7 @@
             "She doesn't work here yet.",
             "She still works here.",
             "She already works here."
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "noch-schon-erst-mehr.p3",
@@ -13825,8 +13625,7 @@
             "We are leaving today.",
             "We left yesterday.",
             "We are already back."
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -13980,8 +13779,7 @@
             "A few pairs of shoes are here.",
             "Many shoes are missing.",
             "There is only one shoe here."
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "quantity-and-measure-expressions.p2",
@@ -13993,8 +13791,7 @@
             "I'm buying exactly one pair of apples.",
             "I'm selling all the apples.",
             "I'm buying no apples."
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "quantity-and-measure-expressions.p3",
@@ -14006,8 +13803,7 @@
             "I'll take three bottles of milk.",
             "I'll take three glasses of milk.",
             "I'll take three cartons of milk."
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -14161,8 +13957,7 @@
             "schnelle",
             "schnellen",
             "schnellerem"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "adjectives-as-adverbs.p2",
@@ -14174,8 +13969,7 @@
             "guter",
             "gutes",
             "guten"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "adjectives-as-adverbs.p3",
@@ -14187,8 +13981,7 @@
             "vorsichtige",
             "vorsichtigen",
             "vorsichtigem"
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -14338,7 +14131,6 @@
           "en": "I need change.",
           "ex": "Ich brauche Wechselgeld.",
           "exEn": "I need change.",
-          "mode": "recognition",
           "options": [
             "I need a receipt.",
             "I need a bank statement.",
@@ -14351,7 +14143,6 @@
           "en": "She pays in cash.",
           "ex": "Sie bezahlt bar.",
           "exEn": "She pays in cash.",
-          "mode": "recognition",
           "options": [
             "She pays by card.",
             "She pays by bank transfer.",
@@ -14364,7 +14155,6 @@
           "en": "Please bring a packet of rice.",
           "ex": "Bitte bringen Sie eine Packung Reis.",
           "exEn": "Please bring a packet of rice.",
-          "mode": "recognition",
           "options": [
             "Please bring a bowl of rice.",
             "Please bring a sack of rice.",
@@ -14521,7 +14311,6 @@
           "en": "Our train is cancelled today.",
           "ex": "Unser Zug fällt heute aus.",
           "exEn": "Our train is cancelled today.",
-          "mode": "recognition",
           "options": [
             "Our train is ten minutes late today.",
             "Our train is on time today.",
@@ -14534,7 +14323,6 @@
           "en": "I buy a return ticket to Cologne.",
           "ex": "Ich kaufe eine Rückfahrkarte nach Köln.",
           "exEn": "I buy a return ticket to Cologne.",
-          "mode": "recognition",
           "options": [
             "I buy a one-way ticket to Cologne.",
             "I buy a weekly ticket to Cologne.",
@@ -14547,7 +14335,6 @@
           "en": "We have to change trains in Essen.",
           "ex": "Wir müssen in Essen umsteigen.",
           "exEn": "We have to change trains in Essen.",
-          "mode": "recognition",
           "options": [
             "We have to meet the driver in Essen.",
             "We have to buy tickets in Essen.",
@@ -14702,7 +14489,6 @@
           "en": "Mira has a fever.",
           "ex": "Mira hat Fieber.",
           "exEn": "Mira has a fever.",
-          "mode": "recognition",
           "options": [
             "Mira has a cough.",
             "Mira has a sore throat.",
@@ -14715,7 +14501,6 @@
           "en": "Ben needs a prescription.",
           "ex": "Ben braucht ein Rezept.",
           "exEn": "Ben needs a prescription.",
-          "mode": "recognition",
           "options": [
             "Ben needs a bandage.",
             "Ben needs an appointment.",
@@ -14728,7 +14513,6 @@
           "en": "My teeth hurt.",
           "ex": "Mir tun die Zähne weh.",
           "exEn": "My teeth hurt.",
-          "mode": "recognition",
           "options": [
             "My feet hurt.",
             "My shoulders hurt.",
@@ -14883,7 +14667,6 @@
           "en": "Eva tidies up in the afternoon.",
           "ex": "Eva räumt nachmittags auf.",
           "exEn": "Eva tidies up in the afternoon.",
-          "mode": "recognition",
           "options": [
             "Eva takes a shower in the afternoon.",
             "Eva takes a break in the afternoon.",
@@ -14896,7 +14679,6 @@
           "en": "Lena gets dressed.",
           "ex": "Lena zieht sich an.",
           "exEn": "Lena gets dressed.",
-          "mode": "recognition",
           "options": [
             "Lena gets undressed.",
             "Lena washes her hair.",
@@ -14909,7 +14691,6 @@
           "en": "Tom falls asleep at ten.",
           "ex": "Tom schläft um zehn ein.",
           "exEn": "Tom falls asleep at ten.",
-          "mode": "recognition",
           "options": [
             "Tom wakes up at ten.",
             "Tom eats breakfast at ten.",
@@ -15068,8 +14849,7 @@
             "She often goes swimming.",
             "The game starts at four.",
             "He practices guitar every day."
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "leisure-sports-vocab.p2",
@@ -15081,8 +14861,7 @@
             "I'm new to the club.",
             "On Sunday I go hiking.",
             "The coach shows the exercise."
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "leisure-sports-vocab.p3",
@@ -15094,8 +14873,7 @@
             "We play chess after school.",
             "Mia goes to a concert on Friday.",
             "Our team is practicing today."
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -15251,8 +15029,7 @@
             "Our neighbor wears a beard.",
             "Her brother is tall.",
             "She wears glasses."
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "describing-people.p2",
@@ -15264,8 +15041,7 @@
             "The friendly man waves.",
             "My friend has short hair.",
             "The woman has curly hair."
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "describing-people.p3",
@@ -15277,8 +15053,7 @@
             "She has brown eyes.",
             "He is very patient.",
             "He is very friendly."
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -15432,8 +15207,7 @@
             "Nora is sad today.",
             "Everyone is nervous before the game.",
             "We are satisfied with the room."
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "feelings-vocab.p2",
@@ -15445,8 +15219,7 @@
             "I'm looking forward to the party.",
             "I am bored.",
             "I feel comfortable here."
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "feelings-vocab.p3",
@@ -15458,8 +15231,7 @@
             "He is afraid of the dog.",
             "She is surprised to see me.",
             "I am glad you are here."
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -15613,8 +15385,7 @@
             "The river flows through the city.",
             "Two horses are standing in the meadow.",
             "The cows are eating grass."
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "nature-and-animals-vocab.p2",
@@ -15626,8 +15397,7 @@
             "The sea is calm today.",
             "The forest begins behind the house.",
             "Flowers grow by the path."
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "nature-and-animals-vocab.p3",
@@ -15639,8 +15409,7 @@
             "There is snow on the mountain.",
             "A fox runs across the field.",
             "We swim in the lake."
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -15796,8 +15565,7 @@
             "kenne",
             "kennst",
             "weißes"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "confusable-verbs.p2",
@@ -15809,8 +15577,7 @@
             "We already know the new words.",
             "We are teaching the new words.",
             "We are forgetting the new words."
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "confusable-verbs.p3",
@@ -15822,8 +15589,7 @@
             "We have an answer already.",
             "We are asking what an answer means.",
             "We refuse to answer."
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -16540,7 +16306,6 @@
             "sch",
             "ts"
           ],
-          "mode": "recognition",
           "ask": "In der Schweiz schreibt man ___. — In Swiss standard spelling, which letter sequence replaces ß in Straße?"
         },
         {
@@ -16554,7 +16319,6 @@
             "a diphthong like au",
             "an unstressed schwa"
           ],
-          "mode": "recognition",
           "ask": "Die ___ steht im Schrank. — What is the stressed vowel in Tasse like?"
         },
         {
@@ -16568,7 +16332,6 @@
             "grosch",
             "grots"
           ],
-          "mode": "recognition",
           "ask": "Der Koffer ist ___. — When writing in Switzerland, which spelling corresponds to groß?"
         }
       ]
@@ -16907,8 +16670,7 @@
             "dass",
             "oder",
             "dann"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "everyday-connectors.p2",
@@ -16920,8 +16682,7 @@
             "dass",
             "wenn",
             "sondern"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "everyday-connectors.p3",
@@ -16934,7 +16695,6 @@
             "oder",
             "denn"
           ],
-          "mode": "recognition",
           "ask": "Wir essen, ___ gehen wir heim. — Which opening signals the next step in time?"
         }
       ]
@@ -17089,8 +16849,7 @@
             "Shall we meet at the station?",
             "Can we reschedule the appointment?",
             "How about Friday evening?"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "invitations-and-arrangements.p2",
@@ -17102,8 +16861,7 @@
             "Unfortunately I can't on Thursday.",
             "Do you feel like going for a walk?",
             "Six outside the cinema works well for me."
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "invitations-and-arrangements.p3",
@@ -17115,8 +16873,7 @@
             "Would Saturday suit you better?",
             "I have to cancel for today.",
             "Yes, I'd love to come along."
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -17270,8 +17027,7 @@
             "I have received an email.",
             "The item is sold out.",
             "You can cancel the booking."
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "online-transactions.p2",
@@ -17283,8 +17039,7 @@
             "Your order has been confirmed.",
             "Please select a date.",
             "The order number is shown here."
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "online-transactions.p3",
@@ -17296,8 +17051,7 @@
             "Please enter your address.",
             "I pay by bank transfer.",
             "I would like to book two tickets."
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -17451,8 +17205,7 @@
             "Anna says that she is ill.",
             "The notice says to meet at the gate.",
             "According to the announcement, the train leaves from track three."
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "relaying-the-main-point.p2",
@@ -17464,8 +17217,7 @@
             "The teacher writes that the class is cancelled.",
             "It says here that the entrance is closed.",
             "In short, we need cash."
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "relaying-the-main-point.p3",
@@ -17477,8 +17229,7 @@
             "The schedule says that we need to change trains.",
             "The sign on the door says the shop will open later.",
             "The message says that Mia is coming later."
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -17632,8 +17383,7 @@
             "Let's divide up the tasks.",
             "That sounds good to me.",
             "I have a suggestion."
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "group-task-language.p2",
@@ -17645,8 +17395,7 @@
             "Do you agree with that?",
             "What do you think about that?",
             "We'll help you all tidy up."
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "group-task-language.p3",
@@ -17658,8 +17407,7 @@
             "Who can get the supplies?",
             "Could you read the text?",
             "I'll take care of the list."
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -17813,8 +17561,7 @@
             "We walked through the park.",
             "She showed us a photo.",
             "Then we had to leave."
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "telling-what-you-did.p2",
@@ -17826,8 +17573,7 @@
             "In the evening we were back home.",
             "First we had breakfast.",
             "My brother joined us later."
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "telling-what-you-did.p3",
@@ -17839,8 +17585,7 @@
             "Yesterday I met Lena.",
             "At the end we drank tea.",
             "After that we went to the lake."
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -17994,8 +17739,7 @@
             "Könntest",
             "Könntet",
             "Könnte"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "polite-requests.p2",
@@ -18007,8 +17751,7 @@
             "Könnten",
             "Könntet",
             "Könnte"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "polite-requests.p3",
@@ -18020,8 +17763,7 @@
             "Würden",
             "Würdet",
             "Würde"
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -18177,8 +17919,7 @@
             "I'll be there in a moment!",
             "Write to me when you can.",
             "Best wishes, your Anna."
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "informal-messages.p2",
@@ -18190,8 +17931,7 @@
             "Best wishes from Cologne!",
             "Hi Ben, are you there?",
             "Get in touch again sometime!"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "informal-messages.p3",
@@ -18203,8 +17943,7 @@
             "See you later, Mia!",
             "All the best for your birthday!",
             "Thanks for yesterday!"
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -18358,8 +18097,7 @@
             "You have already tried the soup.",
             "Please leave the soup untouched.",
             "Nobody should eat this soup."
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "softening-with-mal-and-doch.p2",
@@ -18371,8 +18109,7 @@
             "Don't listen anymore.",
             "Tell me the exact time.",
             "Read silently for an hour."
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "softening-with-mal-and-doch.p3",
@@ -18384,8 +18121,7 @@
             "Anna has already asked.",
             "Nobody should ask Anna.",
             "Anna has refused to answer."
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },

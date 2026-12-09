@@ -152,8 +152,7 @@
             "La",
             "Lo",
             "Le"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "noun-gender-o-a-e.p2",
@@ -165,8 +164,7 @@
             "Il",
             "Lo",
             "Gli"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "noun-gender-o-a-e.p3",
@@ -178,8 +176,7 @@
             "Il",
             "Lo",
             "I"
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -333,8 +330,7 @@
             "strada",
             "stradi",
             "stradas"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "noun-plural-patterns.p2",
@@ -346,8 +342,7 @@
             "cane",
             "canes",
             "cana"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "noun-plural-patterns.p3",
@@ -359,8 +354,7 @@
             "citte",
             "citti",
             "cittàs"
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -514,8 +508,7 @@
             "I",
             "Le",
             "Lo"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "definite-article-forms.p2",
@@ -527,8 +520,7 @@
             "Lo",
             "La",
             "Gli"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "definite-article-forms.p3",
@@ -540,8 +532,7 @@
             "Gli",
             "La",
             "I"
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -695,8 +686,7 @@
             "Un",
             "Una",
             "Un’"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "indefinite-article-forms.p2",
@@ -709,7 +699,6 @@
             "un’ idea",
             "uno idea"
           ],
-          "mode": "recognition",
           "ask": "Which is the standard elided spelling for “an idea”?"
         },
         {
@@ -722,8 +711,7 @@
             "un’",
             "uno",
             "una"
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -878,7 +866,6 @@
             "You alone are.",
             "They are."
           ],
-          "mode": "recognition",
           "ask": "Leggiamo a casa. Who is reading?"
         },
         {
@@ -892,7 +879,6 @@
             "Tu abiti a Roma.",
             "Loro abitano a Roma."
           ],
-          "mode": "recognition",
           "ask": "In a neutral reply to “Dove abiti?”, which answer gives only the place, without an explicit subject pronoun?"
         },
         {
@@ -906,7 +892,6 @@
             "To make a question.",
             "To address a group."
           ],
-          "mode": "recognition",
           "ask": "In «Io parto, lei resta», why include io?"
         }
       ]
@@ -1061,8 +1046,7 @@
             "sono",
             "hai",
             "ha"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "essere-avere-present.p2",
@@ -1074,8 +1058,7 @@
             "sono",
             "avete",
             "ha"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "essere-avere-present.p3",
@@ -1087,8 +1070,7 @@
             "è",
             "hai",
             "hanno"
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -1243,7 +1225,6 @@
             "apriamo",
             "aprono"
           ],
-          "mode": "recognition",
           "ask": "Complete the Italian sentence. Voi ___ la porta. (aprire)"
         },
         {
@@ -1257,7 +1238,6 @@
             "guardate",
             "guardano"
           ],
-          "mode": "recognition",
           "ask": "Complete the Italian sentence. Lia ___ una foto. (guardare)"
         },
         {
@@ -1271,7 +1251,6 @@
             "mangia",
             "mangiate"
           ],
-          "mode": "recognition",
           "ask": "Complete the Italian sentence. Noi ___ a casa. (mangiare)"
         }
       ]
@@ -1427,7 +1406,6 @@
             "capiamo",
             "capiscono"
           ],
-          "mode": "recognition",
           "ask": "Complete the Italian sentence. Io ___ la lezione. (capire)"
         },
         {
@@ -1441,7 +1419,6 @@
             "finiscono",
             "finisci"
           ],
-          "mode": "recognition",
           "ask": "Complete the Italian sentence. Voi ___ presto. (finire)"
         },
         {
@@ -1455,7 +1432,6 @@
             "preferite",
             "preferisce"
           ],
-          "mode": "recognition",
           "ask": "Complete the Italian sentence. Loro ___ il caffè. (preferire)"
         }
       ]
@@ -1611,7 +1587,6 @@
             "va",
             "andate"
           ],
-          "mode": "recognition",
           "ask": "Complete the Italian sentence. Io ___ da te. (venire)"
         },
         {
@@ -1625,7 +1600,6 @@
             "vai",
             "andiamo"
           ],
-          "mode": "recognition",
           "ask": "Complete the Italian sentence. Loro ___ a Roma. (andare)"
         },
         {
@@ -1639,7 +1613,6 @@
             "faccio",
             "fanno"
           ],
-          "mode": "recognition",
           "ask": "Complete the Italian sentence. Tu ___ il caffè. (fare)"
         }
       ]
@@ -1794,8 +1767,7 @@
             "è",
             "fa",
             "vuole"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "avere-expressions.p2",
@@ -1808,7 +1780,6 @@
             "sonno",
             "freddo"
           ],
-          "mode": "recognition",
           "ask": "Complete the Italian sentence. Tu hai ___. (You are thirsty.)"
         },
         {
@@ -1822,7 +1793,6 @@
             "Ho sete.",
             "Ho fame."
           ],
-          "mode": "recognition",
           "ask": "Which describes the speaker feeling cold?"
         }
       ]
@@ -1977,8 +1947,7 @@
             "è",
             "sei",
             "stanno"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "essere-vs-stare.p2",
@@ -1990,8 +1959,7 @@
             "sta",
             "stanno",
             "siamo"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "essere-vs-stare.p3",
@@ -2003,8 +1971,7 @@
             "sto",
             "stanno",
             "stiamo"
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -2159,7 +2126,6 @@
             "sei",
             "hai"
           ],
-          "mode": "recognition",
           "ask": "Complete the Italian sentence. In classe ___ un posto libero. (there is)"
         },
         {
@@ -2173,7 +2139,6 @@
             "sta",
             "abbiamo"
           ],
-          "mode": "recognition",
           "ask": "Complete the Italian sentence. Qui ___ tre porte. (there are)"
         },
         {
@@ -2186,8 +2151,7 @@
             "sono",
             "hanno",
             "siamo"
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -2341,8 +2305,7 @@
             "No",
             "Sono",
             "C’è"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "negation-non.p2",
@@ -2355,7 +2318,6 @@
             "Non.",
             "Anche."
           ],
-          "mode": "recognition",
           "ask": "Which is the independent negative answer to Vuoi un tè?"
         },
         {
@@ -2369,7 +2331,6 @@
             "Lo cerco.",
             "Non lo compro."
           ],
-          "mode": "recognition",
           "ask": "Which means “I don't see it”?"
         }
       ]
@@ -2524,8 +2485,7 @@
             "Dove",
             "Quando",
             "Quanto"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "questions-and-question-words.p2",
@@ -2537,8 +2497,7 @@
             "Chi",
             "Quante",
             "Perché"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "questions-and-question-words.p3",
@@ -2550,8 +2509,7 @@
             "Quando",
             "Chi",
             "Quanto"
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -2706,7 +2664,6 @@
             "rossi",
             "rossa"
           ],
-          "mode": "recognition",
           "ask": "Complete the Italian sentence. Le scarpe sono ___. (rosso)"
         },
         {
@@ -2720,7 +2677,6 @@
             "verda",
             "verdo"
           ],
-          "mode": "recognition",
           "ask": "Complete the Italian sentence. Un albero ___. (verde)"
         },
         {
@@ -2734,7 +2690,6 @@
             "alta",
             "alte"
           ],
-          "mode": "recognition",
           "ask": "Complete the Italian sentence. Due ragazzi ___. (alto)"
         }
       ]
@@ -2890,7 +2845,6 @@
             "I miei",
             "Mie"
           ],
-          "mode": "recognition",
           "ask": "Complete the Italian sentence. ___ fratello si chiama Paolo. (my brother)"
         },
         {
@@ -2904,7 +2858,6 @@
             "mia sorella",
             "nostra sorella"
           ],
-          "mode": "recognition",
           "ask": "Quale frase significa “their sister”?"
         },
         {
@@ -2918,7 +2871,6 @@
             "I tuoi",
             "La tua"
           ],
-          "mode": "recognition",
           "ask": "Complete the Italian sentence. ___ chiavi sono qui. (your keys, one familiar listener)"
         }
       ]
@@ -3074,7 +3026,6 @@
             "in",
             "con"
           ],
-          "mode": "recognition",
           "ask": "Complete the Italian sentence. Questo libro è ___ Lea. (belongs to her)"
         },
         {
@@ -3088,7 +3039,6 @@
             "per",
             "su"
           ],
-          "mode": "recognition",
           "ask": "Complete the Italian sentence. Pranzo ___ mia sorella. (together)"
         },
         {
@@ -3102,7 +3052,6 @@
             "con",
             "su"
           ],
-          "mode": "recognition",
           "ask": "Complete the Italian sentence. Partiamo ___ Pisa. (destination)"
         }
       ]
@@ -3257,8 +3206,7 @@
             "nello",
             "nei",
             "nelle"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "articulated-prepositions.p2",
@@ -3270,8 +3218,7 @@
             "agli",
             "alle",
             "al"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "articulated-prepositions.p3",
@@ -3284,7 +3231,6 @@
             "della",
             "degli"
           ],
-          "mode": "recognition",
           "ask": "Complete the Italian sentence. Cerco il numero ___ sportello. (of the counter)"
         }
       ]
@@ -3439,8 +3385,7 @@
             "in",
             "su",
             "di"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "city-country-prepositions.p2",
@@ -3452,8 +3397,7 @@
             "a",
             "di",
             "su"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "city-country-prepositions.p3",
@@ -3466,7 +3410,6 @@
             "in",
             "su"
           ],
-          "mode": "recognition",
           "ask": "Complete the Italian sentence. Questo autobus viene ___ Pisa. (from)"
         }
       ]
@@ -3621,8 +3564,7 @@
             "piace",
             "piaci",
             "piaccio"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "piacere-construction.p2",
@@ -3634,8 +3576,7 @@
             "piacciono",
             "piaci",
             "piacciamo"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "piacere-construction.p3",
@@ -3648,7 +3589,6 @@
             "Only she does.",
             "You all do."
           ],
-          "mode": "recognition",
           "ask": "Who likes the songs in “A noi piacciono le canzoni”?"
         }
       ]
@@ -3804,7 +3744,6 @@
             "voglio",
             "devi"
           ],
-          "mode": "recognition",
           "ask": "Complete the Italian sentence. Io ___ andare via. (I must leave.)"
         },
         {
@@ -3818,7 +3757,6 @@
             "volete",
             "vuole"
           ],
-          "mode": "recognition",
           "ask": "Complete the Italian sentence. Noi ___ mangiare qui. (We want to eat here.)"
         },
         {
@@ -3831,8 +3769,7 @@
             "Puoi",
             "Devi",
             "Vuoi"
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -3986,8 +3923,7 @@
             "ha",
             "sono",
             "hanno"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "passato-prossimo-intro.p2",
@@ -3999,8 +3935,7 @@
             "siamo",
             "avete",
             "hanno"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "passato-prossimo-intro.p3",
@@ -4013,7 +3948,6 @@
             "entrata",
             "entrato"
           ],
-          "mode": "recognition",
           "ask": "Complete the Italian sentence. Le ragazze sono ___. (entrare)"
         }
       ]
@@ -4169,7 +4103,6 @@
             "Ciao!",
             "A domani."
           ],
-          "mode": "recognition",
           "ask": "A stranger on a train is blocking the door. Which opening uses formal address?"
         },
         {
@@ -4183,7 +4116,6 @@
             "Mi chiamo Anna.",
             "Buona notte a tutti."
           ],
-          "mode": "recognition",
           "ask": "Someone says “Grazie per l’aiuto.” What is a customary reply?"
         },
         {
@@ -4197,7 +4129,6 @@
             "sempre",
             "subito"
           ],
-          "mode": "recognition",
           "ask": "Which word signals uncertainty?"
         }
       ]
@@ -4353,7 +4284,6 @@
             "8:45",
             "7:15"
           ],
-          "mode": "recognition",
           "ask": "Sono le otto meno un quarto. What time is it?"
         },
         {
@@ -4366,8 +4296,7 @@
             "Sono",
             "Hanno",
             "Sei"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "numbers-time.p3",
@@ -4380,7 +4309,6 @@
             "quindici euro",
             "un centesimo"
           ],
-          "mode": "recognition",
           "ask": "Which price is €0.50?"
         }
       ]
@@ -4535,8 +4463,7 @@
             "zia",
             "cugina",
             "sorella"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "family-vocab.p2",
@@ -4548,8 +4475,7 @@
             "figlio",
             "nonno",
             "cugino"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "family-vocab.p3",
@@ -4561,8 +4487,7 @@
             "zio",
             "fratello",
             "padre"
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -4717,7 +4642,6 @@
             "una mela",
             "una bottiglia d'acqua"
           ],
-          "mode": "recognition",
           "ask": "Which would you ask for to get a slice of bread?"
         },
         {
@@ -4731,7 +4655,6 @@
             "black coffee",
             "sparkling water"
           ],
-          "mode": "recognition",
           "ask": "Vorrei un succo di arancia. What drink did the guest order?"
         },
         {
@@ -4744,8 +4667,7 @@
             "uovi",
             "uove",
             "uovo"
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -4900,7 +4822,6 @@
             "in bagno",
             "in garage"
           ],
-          "mode": "recognition",
           "ask": "In which room do you usually cook dinner?"
         },
         {
@@ -4914,7 +4835,6 @@
             "la sedia",
             "il letto"
           ],
-          "mode": "recognition",
           "ask": "Which do you open to let fresh air into the room?"
         },
         {
@@ -4928,7 +4848,6 @@
             "finestra",
             "camera"
           ],
-          "mode": "recognition",
           "ask": "Which belongs in the phrase “fare la ___” for washing yourself under running water?"
         }
       ]
@@ -5084,7 +5003,6 @@
             "rosse",
             "bianche"
           ],
-          "mode": "recognition",
           "ask": "Complete the Italian sentence. Due sedie ___. (blue)"
         },
         {
@@ -5098,7 +5016,6 @@
             "nero",
             "giallo"
           ],
-          "mode": "recognition",
           "ask": "Which word means pink?"
         },
         {
@@ -5111,8 +5028,7 @@
             "bianco",
             "bianca",
             "bianchi"
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -5267,7 +5183,6 @@
             "il ginocchio",
             "il braccio"
           ],
-          "mode": "recognition",
           "ask": "Which body part do you use to smell a flower?"
         },
         {
@@ -5280,8 +5195,7 @@
             "mane",
             "mano",
             "manos"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "body-vocab.p3",
@@ -5294,7 +5208,6 @@
             "Mi fa male un piede.",
             "Mi fa male il braccio."
           ],
-          "mode": "recognition",
           "ask": "Which expression means “my head hurts”?"
         }
       ]
@@ -5450,7 +5363,6 @@
             "un calzino",
             "una cintura"
           ],
-          "mode": "recognition",
           "ask": "Fa freddo. Che cosa puoi mettere intorno al collo?"
         },
         {
@@ -5464,7 +5376,6 @@
             "a skirt",
             "a hat"
           ],
-          "mode": "recognition",
           "ask": "Which garment is named in the plural in “un paio di pantaloni”?"
         },
         {
@@ -5478,7 +5389,6 @@
             "un maglione",
             "un cappello"
           ],
-          "mode": "recognition",
           "ask": "Which item goes over a sock on your foot?"
         }
       ]
@@ -5634,7 +5544,6 @@
             "Fa caldo.",
             "Il cielo è sereno."
           ],
-          "mode": "recognition",
           "ask": "Which weather report suggests taking an umbrella?"
         },
         {
@@ -5648,7 +5557,6 @@
             "Fa caldo.",
             "C’è vento."
           ],
-          "mode": "recognition",
           "ask": "How do you say that you personally feel cold?"
         },
         {
@@ -5662,7 +5570,6 @@
             "la luna",
             "il caldo"
           ],
-          "mode": "recognition",
           "ask": "Complete the Italian sentence. Non riesco a vedere la strada: c’è ___. (fog)"
         }
       ]
@@ -5818,7 +5725,6 @@
             "alla fermata",
             "al mercato del pesce"
           ],
-          "mode": "recognition",
           "ask": "Dove vai per prendere un libro in prestito?"
         },
         {
@@ -5832,7 +5738,6 @@
             "allo stadio",
             "in biblioteca"
           ],
-          "mode": "recognition",
           "ask": "Where would you send a parcel?"
         },
         {
@@ -5846,7 +5751,6 @@
             "la biglietteria",
             "la macelleria"
           ],
-          "mode": "recognition",
           "ask": "Which is specifically a bookshop?"
         }
       ]
@@ -6002,7 +5906,6 @@
             "Gira a sinistra.",
             "Torna indietro."
           ],
-          "mode": "recognition",
           "ask": "Which instruction tells you to keep walking without turning?"
         },
         {
@@ -6016,7 +5919,6 @@
             "above the café",
             "far from the café"
           ],
-          "mode": "recognition",
           "ask": "La banca è accanto al bar. Where is the bank?"
         },
         {
@@ -6030,7 +5932,6 @@
             "la fontana",
             "il museo"
           ],
-          "mode": "recognition",
           "ask": "Which landmark changes from red to green?"
         }
       ]
@@ -6186,7 +6087,6 @@
             "un autista",
             "un cameriere"
           ],
-          "mode": "recognition",
           "ask": "Chi insegna in una scuola?"
         },
         {
@@ -6200,7 +6100,6 @@
             "a doctor",
             "a mechanic"
           ],
-          "mode": "recognition",
           "ask": "Which person would usually bring a restaurant bill?"
         },
         {
@@ -6213,8 +6112,7 @@
             "cuochi",
             "cuoco",
             "cuoche"
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -6369,7 +6267,6 @@
             "undici maggio",
             "ultimo maggio"
           ],
-          "mode": "recognition",
           "ask": "Come si legge “1 maggio”?"
         },
         {
@@ -6383,7 +6280,6 @@
             "once every summer",
             "every evening"
           ],
-          "mode": "recognition",
           "ask": "Il giovedì vado al corso. How often is this normally understood to happen?"
         },
         {
@@ -6397,7 +6293,6 @@
             "venerdì",
             "giovedì"
           ],
-          "mode": "recognition",
           "ask": "Which day follows sabato?"
         }
       ]
@@ -6553,7 +6448,6 @@
             "pesante",
             "dolce"
           ],
-          "mode": "recognition",
           "ask": "Choose the adjective meaning “containing nothing”: Il bicchiere è ___."
         },
         {
@@ -6567,7 +6461,6 @@
             "vicino",
             "chiaro"
           ],
-          "mode": "recognition",
           "ask": "Qual è il contrario di facile?"
         },
         {
@@ -6581,7 +6474,6 @@
             "Le scarpe sono nuove.",
             "Le scarpe sono calde."
           ],
-          "mode": "recognition",
           "ask": "Which sentence describes dirty shoes?"
         }
       ]
@@ -6737,7 +6629,6 @@
             "bere",
             "camminare"
           ],
-          "mode": "recognition",
           "ask": "Which verb means the opposite of aprire?"
         },
         {
@@ -6751,7 +6642,6 @@
             "bere",
             "mangiare"
           ],
-          "mode": "recognition",
           "ask": "Cosa fai con una penna? (ordinary use)"
         },
         {
@@ -6765,7 +6655,6 @@
             "aprire",
             "comprare"
           ],
-          "mode": "recognition",
           "ask": "Which verb completes “Voglio ___ il giornale” meaning “I want to read the newspaper”?"
         }
       ]
@@ -7657,7 +7546,6 @@
             "caffé",
             "càffe"
           ],
-          "mode": "recognition",
           "ask": "Which is the standard spelling for “coffee”?"
         },
         {
@@ -7671,7 +7559,6 @@
             "tavolo",
             "libro"
           ],
-          "mode": "recognition",
           "ask": "Which word has stress on its last vowel?"
         },
         {
@@ -7685,7 +7572,6 @@
             "perche",
             "pèrche"
           ],
-          "mode": "recognition",
           "ask": "Which spelling means “because”?"
         }
       ]
@@ -8393,7 +8279,6 @@
             "Sono di Bari.",
             "Vivo a Roma."
           ],
-          "mode": "recognition",
           "ask": "Come ti chiami? Which reply gives your name?"
         },
         {
@@ -8407,7 +8292,6 @@
             "Ho nove anni.",
             "Studio inglese."
           ],
-          "mode": "recognition",
           "ask": "Quale frase dice dove abiti adesso?"
         },
         {
@@ -8421,7 +8305,6 @@
             "Il conto, grazie.",
             "Costa due euro."
           ],
-          "mode": "recognition",
           "ask": "A new acquaintance says “Piacere, sono Anna.” Which response fits?"
         }
       ]
@@ -8577,7 +8460,6 @@
             "A me no.",
             "Mi dispiace per te."
           ],
-          "mode": "recognition",
           "ask": "A friend says “Mi piace ballare.” You agree. What fits?"
         },
         {
@@ -8591,7 +8473,6 @@
             "The speaker dislikes both places.",
             "The speaker has visited neither."
           ],
-          "mode": "recognition",
           "ask": "What does “Preferisco il mare alla montagna” tell you?"
         },
         {
@@ -8605,8 +8486,7 @@
             "Per me è bellissimo.",
             "Lo adoro."
           ],
-          "mode": "recognition",
-          "ask": "Tu dici “Non mi piace questo film.” I feel the same. Which short reply fits?"
+          "ask": "You say “Non mi piace questo film.” I feel the same. Which short reply fits?"
         }
       ]
     },
@@ -8761,7 +8641,6 @@
             "Ancora un bicchiere.",
             "Vorrei prenotare."
           ],
-          "mode": "recognition",
           "ask": "At the end of lunch, what do you say to ask how much you owe?"
         },
         {
@@ -8775,7 +8654,6 @@
             "in contanti",
             "il conto delle mele"
           ],
-          "mode": "recognition",
           "ask": "Which phrase specifies a quantity for buying apples?"
         },
         {
@@ -8789,7 +8667,6 @@
             "Mangio qui.",
             "Un tavolo dentro."
           ],
-          "mode": "recognition",
           "ask": "You want to eat your sandwich elsewhere. What fits?"
         }
       ]
@@ -8945,7 +8822,6 @@
             "Data di nascita",
             "CAP"
           ],
-          "mode": "recognition",
           "ask": "In which field should someone enter the surname Bianchi?"
         },
         {
@@ -8959,7 +8835,6 @@
             "Giovanni",
             "sette euro"
           ],
-          "mode": "recognition",
           "ask": "A form asks for “luogo di nascita.” Which answer has the requested kind of information?"
         },
         {
@@ -8973,7 +8848,6 @@
             "Ho perso il biglietto.",
             "La foto non si apre."
           ],
-          "mode": "recognition",
           "ask": "Which is a positive reaction to a friend's photo?"
         }
       ]
@@ -9129,7 +9003,6 @@
             "Apre alle quattro.",
             "Resta chiuso oggi."
           ],
-          "mode": "recognition",
           "ask": "A sign says “Apre alle 14.” What do you tell a friend?"
         },
         {
@@ -9143,7 +9016,6 @@
             "Lia è al cinema.",
             "Lia ha perso il treno."
           ],
-          "mode": "recognition",
           "ask": "Lia texts “Sono alla stazione.” What can you report?"
         },
         {
@@ -9157,7 +9029,6 @@
             "sedici euro",
             "due euro"
           ],
-          "mode": "recognition",
           "ask": "A sign says “Due biglietti: 8 euro in tutto.” How much is the total?"
         }
       ]
@@ -9313,7 +9184,6 @@
             "Arrivederci.",
             "A domani."
           ],
-          "mode": "recognition",
           "ask": "You arrive at a restaurant in the evening and greet the staff. What fits?"
         },
         {
@@ -9327,7 +9197,6 @@
             "Buon appetito.",
             "Buongiorno."
           ],
-          "mode": "recognition",
           "ask": "Your little brother is going to sleep. Which wish fits?"
         },
         {
@@ -9341,7 +9210,6 @@
             "Buon appetito.",
             "Benvenuto."
           ],
-          "mode": "recognition",
           "ask": "Which farewell suits a shopkeeper you don't know?"
         }
       ]
@@ -9497,7 +9365,6 @@
             "Avete",
             "Ho"
           ],
-          "mode": "recognition",
           "ask": "At reception you address one guest as Lei. Complete “___ una prenotazione, signora?”"
         },
         {
@@ -9511,7 +9378,6 @@
             "stanno",
             "state"
           ],
-          "mode": "recognition",
           "ask": "With a close friend you say “Come ___?”"
         },
         {
@@ -9525,7 +9391,6 @@
             "Come vi chiamate, ragazzi?",
             "Come si chiamano i due bambini?"
           ],
-          "mode": "recognition",
           "ask": "Which phrase uses formal singular address for a man?"
         }
       ]
@@ -9681,7 +9546,6 @@
             "fatto",
             "letto"
           ],
-          "mode": "recognition",
           "ask": "For “Did you tell the truth?” choose the missing Italian: Hai ___ la verità?"
         },
         {
@@ -9695,7 +9559,6 @@
             "scrivono",
             "scrivendo"
           ],
-          "mode": "recognition",
           "ask": "For “They wrote a letter.” choose the missing Italian: Hanno ___ una lettera."
         },
         {
@@ -9709,7 +9572,6 @@
             "scegliere",
             "scegli"
           ],
-          "mode": "recognition",
           "ask": "For “Did you choose the seat?” choose the missing Italian: Hai ___ il posto?"
         }
       ]
@@ -9865,7 +9727,6 @@
             "è arrivati",
             "sono arrivate"
           ],
-          "mode": "recognition",
           "ask": "For “Marta arrived before me.” choose the missing Italian: Marta ___ prima di me."
         },
         {
@@ -9879,7 +9740,6 @@
             "sono camminati",
             "ha camminare"
           ],
-          "mode": "recognition",
           "ask": "For “Marta walked for two hours.” choose the missing Italian: Marta ___ per due ore."
         },
         {
@@ -9893,7 +9753,6 @@
             "sono finiti",
             "ha finire"
           ],
-          "mode": "recognition",
           "ask": "For “The cook finished the work.” choose the missing Italian: Il cuoco ___ il lavoro."
         }
       ]
@@ -10049,7 +9908,6 @@
             "si sveglia",
             "vi svegliate"
           ],
-          "mode": "recognition",
           "ask": "For “I wake up early on Sundays.” choose the missing Italian: Io ___ presto la domenica."
         },
         {
@@ -10063,7 +9921,6 @@
             "si è alzato",
             "ti sei alzata"
           ],
-          "mode": "recognition",
           "ask": "For “Sara got up late today.” choose the missing Italian: Oggi Sara ___ tardi."
         },
         {
@@ -10077,7 +9934,6 @@
             "ci siamo addormentati",
             "si è addormentato"
           ],
-          "mode": "recognition",
           "ask": "For “The children fell asleep on the sofa.” choose the missing Italian: I bambini ___ sul divano."
         }
       ]
@@ -10233,7 +10089,6 @@
             "giocavano",
             "giocate"
           ],
-          "mode": "recognition",
           "ask": "For “As a child I used to play in this courtyard.” choose the missing Italian: Da piccolo ___ in questo cortile."
         },
         {
@@ -10247,7 +10102,6 @@
             "andavate",
             "andavo"
           ],
-          "mode": "recognition",
           "ask": "For “Every summer we used to go to the seaside.” choose the missing Italian: Ogni estate noi ___ al mare."
         },
         {
@@ -10260,8 +10114,7 @@
             "ha piovuto",
             "pioverà",
             "piovevano"
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -10416,7 +10269,6 @@
             "partite",
             "partono"
           ],
-          "mode": "recognition",
           "ask": "For “I'm leaving for Turin tomorrow.” choose the missing Italian: Domani ___ per Torino."
         },
         {
@@ -10430,7 +10282,6 @@
             "cominciano",
             "comincio"
           ],
-          "mode": "recognition",
           "ask": "For “We're starting the course in two days.” choose the missing Italian: Fra due giorni ___ il corso."
         },
         {
@@ -10444,7 +10295,6 @@
             "cane",
             "veterinario"
           ],
-          "mode": "recognition",
           "ask": "In Domani porto il cane dal veterinario, which word makes the plan future?"
         }
       ]
@@ -10600,7 +10450,6 @@
             "abiteranno",
             "abiteremo"
           ],
-          "mode": "recognition",
           "ask": "For “One day I'll live near the sea.” choose the missing Italian: Un giorno ___ vicino al mare."
         },
         {
@@ -10614,7 +10463,6 @@
             "verrete",
             "verrai"
           ],
-          "mode": "recognition",
           "ask": "For “My sister will come by train.” choose the missing Italian: Mia sorella ___ in treno."
         },
         {
@@ -10628,7 +10476,6 @@
             "vorrete",
             "vorrò"
           ],
-          "mode": "recognition",
           "ask": "For “They will want to know the price.” choose the missing Italian: Loro ___ sapere il prezzo."
         }
       ]
@@ -10784,7 +10631,6 @@
             "tagliato",
             "taglia"
           ],
-          "mode": "recognition",
           "ask": "For “I'm cutting the bread.” choose the missing Italian: Sto ___ il pane."
         },
         {
@@ -10798,7 +10644,6 @@
             "fare",
             "fai"
           ],
-          "mode": "recognition",
           "ask": "For “What are you doing in the kitchen?” choose the missing Italian: Cosa stai ___ in cucina?"
         },
         {
@@ -10812,7 +10657,6 @@
             "dicono",
             "dire"
           ],
-          "mode": "recognition",
           "ask": "For “What are they saying?” choose the missing Italian: Che cosa stanno ___?"
         }
       ]
@@ -10968,7 +10812,6 @@
             "partiva ogni giorno",
             "parte sempre"
           ],
-          "mode": "recognition",
           "ask": "For “The train is about to leave.” choose the missing Italian: Il treno ___."
         },
         {
@@ -10982,7 +10825,6 @@
             "partirà domani",
             "deve ancora partire"
           ],
-          "mode": "recognition",
           "ask": "For “The train has just left.” choose the missing Italian: Il treno ___."
         },
         {
@@ -10996,7 +10838,6 @@
             "arriveranno domani",
             "arrivano sempre tardi"
           ],
-          "mode": "recognition",
           "ask": "For “The guests have just arrived.” choose the missing Italian: Gli ospiti ___."
         }
       ]
@@ -11152,7 +10993,6 @@
             "Li",
             "Le"
           ],
-          "mode": "recognition",
           "ask": "For “The bread? I'll get it.” choose the missing Italian: Il pane? ___ prendo io."
         },
         {
@@ -11166,7 +11006,6 @@
             "trovarle",
             "trovarli"
           ],
-          "mode": "recognition",
           "ask": "For “Where's the bag? I can't find it.” choose the missing Italian: Dov’è la borsa? Non riesco a ___."
         },
         {
@@ -11180,7 +11019,6 @@
             "leggerlo",
             "leggerle"
           ],
-          "mode": "recognition",
           "ask": "For “I found the books. Do you want to read them?” choose the missing Italian: Ho trovato i libri. Vuoi ___?"
         }
       ]
@@ -11336,7 +11174,6 @@
             "Ci",
             "Vi"
           ],
-          "mode": "recognition",
           "ask": "For “Lia likes the book. I'll send her a copy.” choose the missing Italian: A Lia piace il libro. ___ mando una copia."
         },
         {
@@ -11350,7 +11187,6 @@
             "Mi",
             "Ci"
           ],
-          "mode": "recognition",
           "ask": "For “Luca is waiting for news. Will you write to him?” choose the missing Italian: Luca aspetta notizie. ___ scrivi tu?"
         },
         {
@@ -11364,7 +11200,6 @@
             "gli",
             "si"
           ],
-          "mode": "recognition",
           "ask": "For “I have a present for her.” choose the missing Italian: Per ___ ho un regalo."
         }
       ]
@@ -11520,7 +11355,6 @@
             "lavati",
             "lavate"
           ],
-          "mode": "recognition",
           "ask": "For “The shirt? I washed it yesterday.” choose the missing Italian: La camicia? L’ho ___ ieri."
         },
         {
@@ -11534,7 +11368,6 @@
             "lavata",
             "lavate"
           ],
-          "mode": "recognition",
           "ask": "For “The dishes? I washed them all.” choose the missing Italian: I piatti? Li ho ___ tutti."
         },
         {
@@ -11548,7 +11381,6 @@
             "letta",
             "letti"
           ],
-          "mode": "recognition",
           "ask": "For “The pages? I read them last night.” choose the missing Italian: Le pagine? Le ho ___ ieri sera."
         }
       ]
@@ -11704,7 +11536,6 @@
             "Ognuno",
             "Chiunque"
           ],
-          "mode": "recognition",
           "ask": "For “Nobody answered the phone.” choose the missing Italian: ___ ha risposto al telefono."
         },
         {
@@ -11718,7 +11549,6 @@
             "sempre",
             "subito"
           ],
-          "mode": "recognition",
           "ask": "For “I never drink coffee in the evening.” choose the missing Italian: Non bevo ___ caffè la sera."
         },
         {
@@ -11732,7 +11562,6 @@
             "oggi",
             "spesso"
           ],
-          "mode": "recognition",
           "ask": "For “We no longer live in the centre.” choose the missing Italian: Non abitiamo ___ in centro."
         }
       ]
@@ -11888,7 +11717,6 @@
             "apra",
             "apriamo"
           ],
-          "mode": "recognition",
           "ask": "For “Everyone, open your notebooks.” choose the missing Italian: Ragazzi, ___ i quaderni."
         },
         {
@@ -11902,7 +11730,6 @@
             "aprite",
             "apriamo"
           ],
-          "mode": "recognition",
           "ask": "For “Anna, don't open that box.” choose the missing Italian: Anna, non ___ quella scatola."
         },
         {
@@ -11916,7 +11743,6 @@
             "Digli",
             "Diteci"
           ],
-          "mode": "recognition",
           "ask": "For “Tell me your name, please.” choose the missing Italian: ___ il tuo nome, per favore."
         }
       ]
@@ -12072,7 +11898,6 @@
             "Entrate",
             "Entriamo"
           ],
-          "mode": "recognition",
           "ask": "For “Please come in, madam.” choose the missing Italian: ___ pure, signora."
         },
         {
@@ -12086,7 +11911,6 @@
             "Prendete",
             "Prendiamo"
           ],
-          "mode": "recognition",
           "ask": "For “Take the first road on the right, sir.” choose the missing Italian: ___ la prima strada a destra, signore."
         },
         {
@@ -12100,7 +11924,6 @@
             "Ditemi",
             "Diciamoci"
           ],
-          "mode": "recognition",
           "ask": "For “Please tell me your surname.” choose the missing Italian: ___ il suo cognome, per favore."
         }
       ]
@@ -12256,7 +12079,6 @@
             "delle",
             "degli"
           ],
-          "mode": "recognition",
           "ask": "For “I'd like some fresh cheese.” choose the missing Italian: Vorrei ___ formaggio fresco."
         },
         {
@@ -12270,7 +12092,6 @@
             "alla",
             "dai"
           ],
-          "mode": "recognition",
           "ask": "For “I'll take a kilo of pears.” choose the missing Italian: Prendo un chilo ___ pere."
         },
         {
@@ -12284,7 +12105,6 @@
             "alcuni",
             "dei"
           ],
-          "mode": "recognition",
           "ask": "For “May I ask a few questions?” choose the missing Italian: Posso fare ___ domanda?"
         }
       ]
@@ -12440,7 +12260,6 @@
             "quella",
             "quegli"
           ],
-          "mode": "recognition",
           "ask": "For “Can you see that bridge over there?” choose the missing Italian: Vedi ___ ponte laggiù?"
         },
         {
@@ -12454,7 +12273,6 @@
             "quello",
             "quelle"
           ],
-          "mode": "recognition",
           "ask": "For “Whose are those backpacks over there?” choose the missing Italian: Di chi sono ___ zaini laggiù?"
         },
         {
@@ -12468,7 +12286,6 @@
             "quella",
             "quel"
           ],
-          "mode": "recognition",
           "ask": "For “Are those seats at the back free?” choose the missing Italian: Sono liberi ___ posti in fondo?"
         }
       ]
@@ -12624,7 +12441,6 @@
             "del",
             "da"
           ],
-          "mode": "recognition",
           "ask": "For “It's easier to listen than to speak.” choose the missing Italian: È più facile ascoltare ___ parlare."
         },
         {
@@ -12638,7 +12454,6 @@
             "migliori",
             "miglior"
           ],
-          "mode": "recognition",
           "ask": "For “I read better today than yesterday.” choose the missing Italian: Oggi leggo ___ di ieri."
         },
         {
@@ -12652,7 +12467,6 @@
             "buoni",
             "migliorano"
           ],
-          "mode": "recognition",
           "ask": "For “Your bread is better than mine.” choose the missing Italian: Il tuo pane è ___ del mio."
         }
       ]
@@ -12808,7 +12622,6 @@
             "us",
             "today"
           ],
-          "mode": "recognition",
           "ask": "In Conosci Bari? Ci lavoro, what does ci refer to?"
         },
         {
@@ -12822,7 +12635,6 @@
             "there",
             "to the clinic"
           ],
-          "mode": "recognition",
           "ask": "In Il medico ci ascolta, what does ci mean?"
         },
         {
@@ -12836,7 +12648,6 @@
             "andarla",
             "andarne"
           ],
-          "mode": "recognition",
           "ask": "For “The park is nearby. We can go there now.” choose the missing Italian: Il parco è vicino. Possiamo ___ ora."
         }
       ]
@@ -12992,7 +12803,6 @@
             "Li",
             "Le"
           ],
-          "mode": "recognition",
           "ask": "For “Would you like some tea? I'll have a little.” choose the missing Italian: Vuoi del tè? ___ prendo poco."
         },
         {
@@ -13006,7 +12816,6 @@
             "the buyer",
             "the price"
           ],
-          "mode": "recognition",
           "ask": "In «Le pesche? Ne ho comprate quattro», what does ne refer back to?"
         },
         {
@@ -13020,7 +12829,6 @@
             "none",
             "twelve"
           ],
-          "mode": "recognition",
           "ask": "«Di biscotti ne ho mangiati due». How many biscuits did the speaker eat?"
         }
       ]
@@ -13176,7 +12984,6 @@
             "fra",
             "su"
           ],
-          "mode": "recognition",
           "ask": "For “I've been studying here for two months.” choose the missing Italian: Studio qui ___ due mesi."
         },
         {
@@ -13190,7 +12997,6 @@
             "per",
             "fra"
           ],
-          "mode": "recognition",
           "ask": "For “I saw Luca five minutes ago.” choose the missing Italian: Ho visto Luca cinque minuti ___."
         },
         {
@@ -13204,7 +13010,6 @@
             "a",
             "di"
           ],
-          "mode": "recognition",
           "ask": "For “It hasn't rained for three weeks.” choose the missing Italian: Non piove ___ tre settimane."
         }
       ]
@@ -13360,7 +13165,6 @@
             "uovo",
             "uove"
           ],
-          "mode": "recognition",
           "ask": "For “I’d like two eggs, please.” choose the missing Italian: Vorrei due ___, per favore."
         },
         {
@@ -13374,7 +13178,6 @@
             "uomo",
             "uomine"
           ],
-          "mode": "recognition",
           "ask": "For “There are three men in this photo.” choose the missing Italian: In questa foto ci sono tre ___."
         },
         {
@@ -13388,7 +13191,6 @@
             "ditas",
             "ditì"
           ],
-          "mode": "recognition",
           "ask": "For “She keeps her fingers on the book.” choose the missing Italian: Tiene le ___ sul libro."
         }
       ]
@@ -13544,7 +13346,6 @@
             "bisognano",
             "ci volere"
           ],
-          "mode": "recognition",
           "ask": "For “The cake needs one egg.” choose the missing Italian: Per la torta ___ un uovo."
         },
         {
@@ -13558,7 +13359,6 @@
             "bisogna che",
             "è necessario che"
           ],
-          "mode": "recognition",
           "ask": "For “The cream needs three eggs.” choose the missing Italian: Per la crema ___ tre uova."
         },
         {
@@ -13572,7 +13372,6 @@
             "bisogniamo",
             "bisogno per"
           ],
-          "mode": "recognition",
           "ask": "For “I need a chair.” choose the missing Italian: Ho ___ una sedia."
         }
       ]
@@ -13728,7 +13527,6 @@
             "no one",
             "an unnamed object"
           ],
-          "mode": "recognition",
           "ask": "In È arrivata la guida, who or what arrived?"
         },
         {
@@ -13742,7 +13540,6 @@
             "They greet me.",
             "I greet Paolo."
           ],
-          "mode": "recognition",
           "ask": "In Dico che Paolo saluta Anna, who greets whom?"
         },
         {
@@ -13756,7 +13553,6 @@
             "Pagano loro.",
             "Paghi tu."
           ],
-          "mode": "recognition",
           "ask": "Which answer puts focus on the speaker as the person who will pay?"
         }
       ]
@@ -13912,7 +13708,6 @@
             "being fed",
             "feeding someone"
           ],
-          "mode": "recognition",
           "ask": "In il cane che corre, what is the dog doing?"
         },
         {
@@ -13926,7 +13721,6 @@
             "we",
             "I"
           ],
-          "mode": "recognition",
           "ask": "In il cane che chiami, who is calling?"
         },
         {
@@ -13940,7 +13734,6 @@
             "come",
             "dove"
           ],
-          "mode": "recognition",
           "ask": "For “The pen you're looking for is here.” choose the missing Italian: La penna ___ cerchi è qui."
         }
       ]
@@ -14096,7 +13889,6 @@
             "lenti",
             "lente"
           ],
-          "mode": "recognition",
           "ask": "For “The guide speaks slowly.” choose the missing Italian: La guida parla ___."
         },
         {
@@ -14110,7 +13902,6 @@
             "buona",
             "buone"
           ],
-          "mode": "recognition",
           "ask": "For “Luca sings well today.” choose the missing Italian: Luca canta ___ oggi."
         },
         {
@@ -14124,7 +13915,6 @@
             "bene",
             "volentieri"
           ],
-          "mode": "recognition",
           "ask": "For “I haven't read the email yet.” choose the missing Italian: Non ho ___ letto la mail."
         }
       ]
@@ -14280,7 +14070,6 @@
             "lo sconto",
             "il sacchetto"
           ],
-          "mode": "recognition",
           "ask": "For “Could you give me the receipt, please?” choose the missing Italian: Può darmi ___, per favore?"
         },
         {
@@ -14294,7 +14083,6 @@
             "lo scaffale",
             "il carrello"
           ],
-          "mode": "recognition",
           "ask": "For “I paid ten euros and I'm waiting for my change.” choose the missing Italian: Ho pagato dieci euro e aspetto ___."
         },
         {
@@ -14308,7 +14096,6 @@
             "con la carta",
             "con un buono"
           ],
-          "mode": "recognition",
           "ask": "For “I'll pay in cash, if that's okay.” choose the missing Italian: Pago ___, se va bene."
         }
       ]
@@ -14464,7 +14251,6 @@
             "biglietto",
             "viaggio"
           ],
-          "mode": "recognition",
           "ask": "For “The train leaves from platform six.” choose the missing Italian: Il treno parte dal ___ sei."
         },
         {
@@ -14478,7 +14264,6 @@
             "valigia",
             "camera"
           ],
-          "mode": "recognition",
           "ask": "For “The next stop is the station.” choose the missing Italian: La prossima ___ è la stazione."
         },
         {
@@ -14492,7 +14277,6 @@
             "valigia",
             "coincidenza"
           ],
-          "mode": "recognition",
           "ask": "For “I have a booking for two nights.” choose the missing Italian: Ho una ___ per due notti."
         }
       ]
@@ -14648,7 +14432,6 @@
             "fanno male a noi",
             "gli fanno male"
           ],
-          "mode": "recognition",
           "ask": "For “My throat has hurt since yesterday.” choose the missing Italian: Da ieri ___ la gola."
         },
         {
@@ -14662,7 +14445,6 @@
             "ti fa male",
             "ci fa male"
           ],
-          "mode": "recognition",
           "ask": "For “After the journey my shoulders hurt.” choose the missing Italian: Dopo il viaggio ___ le spalle."
         },
         {
@@ -14676,7 +14458,6 @@
             "la carta geografica",
             "la camera"
           ],
-          "mode": "recognition",
           "ask": "For “Is a prescription needed for this medicine?” choose the missing Italian: È necessaria ___ per questo farmaco?"
         }
       ]
@@ -14832,7 +14613,6 @@
             "porta",
             "borsa"
           ],
-          "mode": "recognition",
           "ask": "For “The alarm goes off at ten past seven.” choose the missing Italian: La ___ suona alle sette e dieci."
         },
         {
@@ -14846,7 +14626,6 @@
             "faccio una passeggiata",
             "prendo sonno"
           ],
-          "mode": "recognition",
           "ask": "For “Before going out I have breakfast with Sara.” choose the missing Italian: Prima di uscire ___ con Sara."
         },
         {
@@ -14860,7 +14639,6 @@
             "sera",
             "giorno dopo"
           ],
-          "mode": "recognition",
           "ask": "For “At noon we take a break.” choose the missing Italian: A ___ facciamo una pausa."
         }
       ]
@@ -15016,7 +14794,6 @@
             "giochiamo a calcio",
             "andiamo in bici"
           ],
-          "mode": "recognition",
           "ask": "For “On Fridays we play cards with our friends.” choose the missing Italian: Il venerdì ___ con gli amici."
         },
         {
@@ -15030,7 +14807,6 @@
             "guarda il piano",
             "ascolta il coro"
           ],
-          "mode": "recognition",
           "ask": "For “My daughter plays the piano after dinner.” choose the missing Italian: Mia figlia ___ dopo cena."
         },
         {
@@ -15044,7 +14820,6 @@
             "una passeggiata",
             "una mostra"
           ],
-          "mode": "recognition",
           "ask": "For “On Saturday we're going to watch a match at the stadium.” choose the missing Italian: Sabato andiamo a vedere ___ allo stadio."
         }
       ]
@@ -15200,7 +14975,6 @@
             "gli occhi neri",
             "gli occhi azzurri"
           ],
-          "mode": "recognition",
           "ask": "For “Leo has green eyes like his mother.” choose the missing Italian: Leo ha ___ come sua madre."
         },
         {
@@ -15214,7 +14988,6 @@
             "bionda",
             "riccia"
           ],
-          "mode": "recognition",
           "ask": "For “Our guide is very patient with children.” choose the missing Italian: La nostra guida è molto ___ con i bambini."
         },
         {
@@ -15228,7 +15001,6 @@
             "gli occhi chiari",
             "la barba corta"
           ],
-          "mode": "recognition",
           "ask": "For “The boy with curly hair is my son.” choose the missing Italian: Il ragazzo con ___ è mio figlio."
         }
       ]
@@ -15384,7 +15156,6 @@
             "mi arrabbio",
             "ho paura"
           ],
-          "mode": "recognition",
           "ask": "For “I feel better after the break.” choose the missing Italian: Dopo la pausa ___."
         },
         {
@@ -15398,7 +15169,6 @@
             "stanca",
             "preoccupata"
           ],
-          "mode": "recognition",
           "ask": "For “Anna is happy with the result.” choose the missing Italian: Anna è ___ del risultato."
         },
         {
@@ -15412,7 +15182,6 @@
             "fretta",
             "sonno"
           ],
-          "mode": "recognition",
           "ask": "For “I'm afraid of the dark.” choose the missing Italian: Ho ___ del buio."
         }
       ]
@@ -15568,7 +15337,6 @@
             "fiume",
             "campo sportivo"
           ],
-          "mode": "recognition",
           "ask": "For “We saw a fox in the woods.” choose the missing Italian: Nel ___ abbiamo visto una volpe."
         },
         {
@@ -15582,7 +15350,6 @@
             "casa",
             "pecora"
           ],
-          "mode": "recognition",
           "ask": "For “This leaf fell yesterday.” choose the missing Italian: Questa ___ è caduta ieri."
         },
         {
@@ -15596,7 +15363,6 @@
             "cane",
             "coniglio"
           ],
-          "mode": "recognition",
           "ask": "For “The horse is running in the field.” choose the missing Italian: Il ___ corre nel campo."
         }
       ]
@@ -15752,7 +15518,6 @@
             "puoi",
             "vuoi"
           ],
-          "mode": "recognition",
           "ask": "For “Do you know the new neighbour?” choose the missing Italian: Tu ___ il nuovo vicino?"
         },
         {
@@ -15766,7 +15531,6 @@
             "è",
             "ha"
           ],
-          "mode": "recognition",
           "ask": "For “Sara knows how to drive the tractor.” choose the missing Italian: Sara ___ guidare il trattore."
         },
         {
@@ -15780,7 +15544,6 @@
             "possiamo",
             "dobbiamo"
           ],
-          "mode": "recognition",
           "ask": "For “We know this neighbourhood well.” choose the missing Italian: Noi ___ bene questo quartiere."
         }
       ]
@@ -16304,7 +16067,6 @@
             "uno amico",
             "un’amica"
           ],
-          "mode": "recognition",
           "ask": "For “He's a friend of my uncle.” choose the missing Italian: È ___ di mio zio."
         },
         {
@@ -16318,7 +16080,6 @@
             "Quale’ è",
             "Qualé"
           ],
-          "mode": "recognition",
           "ask": "For “Which is your stop?” choose the missing Italian: ___ la tua fermata?"
         },
         {
@@ -16332,7 +16093,6 @@
             "um po’",
             "un poò"
           ],
-          "mode": "recognition",
           "ask": "For “I'd like a bit of sugar in my tea.” choose the missing Italian: Vorrei ___ di zucchero nel tè."
         }
       ]
@@ -16672,7 +16432,6 @@
             "invece",
             "oppure"
           ],
-          "mode": "recognition",
           "ask": "For “I'm taking the jacket because it's cold outside.” choose the missing Italian: Prendo la giacca ___ fuori fa freddo."
         },
         {
@@ -16686,7 +16445,6 @@
             "prima di",
             "oppure"
           ],
-          "mode": "recognition",
           "ask": "For “It's raining, so I'm staying in.” choose the missing Italian: Piove, ___ resto in casa."
         },
         {
@@ -16700,7 +16458,6 @@
             "quindi",
             "infatti"
           ],
-          "mode": "recognition",
           "ask": "For “I'll write to you when I arrive at the hotel.” choose the missing Italian: Ti scrivo ___ arrivo in albergo."
         }
       ]
@@ -16856,7 +16613,6 @@
             "Sei stata",
             "Devi già"
           ],
-          "mode": "recognition",
           "ask": "For “Do you feel like eating together tomorrow?” choose the missing Italian: ___ mangiare insieme domani?"
         },
         {
@@ -16870,7 +16626,6 @@
             "Non posso",
             "Magari un’altra volta"
           ],
-          "mode": "recognition",
           "ask": "For “Gladly, what time shall we meet?” choose the missing Italian: ___, a che ora ci vediamo?"
         },
         {
@@ -16884,7 +16639,6 @@
             "prima delle sette",
             "dopo le nove"
           ],
-          "mode": "recognition",
           "ask": "For “I'll arrive around eight if there isn't any traffic.” choose the missing Italian: Arrivo ___, se non c’è traffico."
         }
       ]
@@ -17040,7 +16794,6 @@
             "al medico",
             "al binario"
           ],
-          "mode": "recognition",
           "ask": "For “I added the book to the cart.” choose the missing Italian: Ho aggiunto il libro ___."
         },
         {
@@ -17054,7 +16807,6 @@
             "the card was declined",
             "the item has shipped"
           ],
-          "mode": "recognition",
           "ask": "What does the status «Pagamento riuscito» on a website tell you?"
         },
         {
@@ -17068,7 +16820,6 @@
             "ricevuta",
             "scelta"
           ],
-          "mode": "recognition",
           "ask": "For “Shipping costs three euros.” choose the missing Italian: La ___ costa tre euro."
         }
       ]
@@ -17224,7 +16975,6 @@
             "La lezione è domani.",
             "La lezione costa tre euro."
           ],
-          "mode": "recognition",
           "ask": "A notice says Lezione spostata in aula 3. What should you tell your classmate?"
         },
         {
@@ -17238,7 +16988,6 @@
             "alle sette",
             "a mezzogiorno"
           ],
-          "mode": "recognition",
           "ask": "A text says Arrivo alle sei, non alle cinque. Which time should you pass on?"
         },
         {
@@ -17252,7 +17001,6 @@
             "Oggi si entra solo alle otto.",
             "Oggi si paga il doppio."
           ],
-          "mode": "recognition",
           "ask": "A sign says Oggi ingresso gratuito. What is the main point?"
         }
       ]
@@ -17408,7 +17156,6 @@
             "Scrivete voi",
             "Scrive lei"
           ],
-          "mode": "recognition",
           "ask": "For “I'll write the first part, if you like.” choose the missing Italian: ___ la prima parte, se volete."
         },
         {
@@ -17422,7 +17169,6 @@
             "Sono in fila",
             "Sono di turno"
           ],
-          "mode": "recognition",
           "ask": "For “I agree with your proposal.” choose the missing Italian: ___ con la tua proposta."
         },
         {
@@ -17436,7 +17182,6 @@
             "Ti chiamo dopo",
             "Ti chiedo una mano"
           ],
-          "mode": "recognition",
           "ask": "For “I'll give you a hand with the list.” choose the missing Italian: ___ con la lista."
         }
       ]
@@ -17592,7 +17337,6 @@
             "potreste",
             "potremmo"
           ],
-          "mode": "recognition",
           "ask": "For “Madam, could you show me the exit?” choose the missing Italian: Signora, ___ indicarmi l’uscita?"
         },
         {
@@ -17606,7 +17350,6 @@
             "potrebbe",
             "potremmo"
           ],
-          "mode": "recognition",
           "ask": "For “Leo, could you hold my place?” choose the missing Italian: Leo, ___ tenere il mio posto?"
         },
         {
@@ -17620,7 +17363,6 @@
             "avevo",
             "avrò"
           ],
-          "mode": "recognition",
           "ask": "For “Could I have another form?” choose the missing Italian: Potrei ___ un altro modulo?"
         }
       ]
@@ -17776,7 +17518,6 @@
             "quanto",
             "qualcuno"
           ],
-          "mode": "recognition",
           "ask": "What does cmq stand for in a friend's chat message?"
         },
         {
@@ -17790,7 +17531,6 @@
             "Spettabile ufficio,",
             "Egregio professore,"
           ],
-          "mode": "recognition",
           "ask": "Which greeting fits a casual message to a close friend?"
         },
         {
@@ -17804,7 +17544,6 @@
             "Condoglianze.",
             "Buona guarigione!"
           ],
-          "mode": "recognition",
           "ask": "Your friend expects to see you later today. Which closing communicates that?"
         }
       ]

@@ -1,9 +1,9 @@
-# मन के बहुतक रंग हैं, छिन छिन बदलै सोय
+# मन के बहुतक रँग हैं, छिन छिन बदलै सोय
 
 ## Original text
 
-    मन के बहुतक रंग हैं, छिन छिन बदलै सोय ।
-    एकै रंग में जो रहै, ऐसा बिरला कोय ॥
+    मन के बहुतक रँग हैं, छिन छिन बदलै सोय ।
+    एकै रँग में जो रहै, ऐसा बिरला कोय ॥
 
 ## Source
 
@@ -26,4 +26,4 @@ Independent review: RIGHTS-OK for the historical words and their exact match to 
 
 ## Flags
 
-[I] historical devotional Hindi / Sant poetry, period spelling, not modern Hindi prose, original sacred-poetry context. Editorial form: verse.
+[I] historical devotional Hindi / Sant poetry, period spelling, not modern Hindi prose, original sacred-poetry context. Editorial form: verse, chandrabindu as printed.

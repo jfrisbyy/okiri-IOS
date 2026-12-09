@@ -2,8 +2,8 @@
 
 ## Original text
 
-    दाया दिल में राखिये, तू क्यों निरदइ होय ।
-    साँई के सब जीव हैं, कीड़ी कुंजर दोय ॥
+    दाया दिल मेँ राखिये, तू क्योँ निरदइ होय ।
+    साँई के सब जीव हैं, कीड़ी कुंजर सोय ॥
 
 ## Source
 
@@ -26,4 +26,4 @@ Independent review: RIGHTS-OK for the historical words and their exact match to 
 
 ## Flags
 
-[I] historical devotional Hindi / Sant poetry, period spelling, not modern Hindi prose, original sacred-poetry context, reference to the Lord. Editorial form: verse.
+[I] historical devotional Hindi / Sant poetry, period spelling, not modern Hindi prose, original sacred-poetry context, reference to the Lord. Editorial form: verse, chandrabindu as printed.

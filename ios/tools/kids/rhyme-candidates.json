@@ -8183,7 +8183,7 @@
    "kind": "poem",
    "language": "hi",
    "lines": [
-    "बोलै बोल बिचारि के, बैठै ठौर सँभारि ।",
+    "बोलै बोल बिचारि कै, बैठै ठौर सँभारि ।",
     "कहै कबीर वा दास की, कबहुँ न आवै हारि ॥"
    ],
    "minBand": "7-9",
@@ -8194,7 +8194,7 @@
     "url": "https://archive.org/download/dli.ministry.29057/page/n171.jpg"
    },
    "status": "held",
-   "title": "बोलै बोल बिचारि के, बैठै ठौर सँभारि"
+   "title": "बोलै बोल बिचारि कै, बैठै ठौर सँभारि"
   },
   {
    "ageSuitability": "9–12 with guidance about the devotional setting, historical Hindi and metaphor.",
@@ -8240,21 +8240,22 @@
    "flags": [
     "historical devotional Hindi / Sant poetry",
     "period spelling, not modern Hindi prose",
-    "original sacred-poetry context"
+    "original sacred-poetry context",
+    "chandrabindu as printed"
    ],
    "gloss": [
     "Kabir says fear of other people’s judgement keeps one from speaking truth.",
     "Why knowingly let go of gold and grasp glass instead?"
    ],
    "heldFor": [
-    "sensitivity: historical devotional Hindi / Sant poetry; period spelling, not modern Hindi prose; original sacred-poetry context"
+    "sensitivity: historical devotional Hindi / Sant poetry; period spelling, not modern Hindi prose; original sacred-poetry context; chandrabindu as printed"
    ],
    "id": "hi.rhyme.gold-and-glass",
    "kind": "poem",
    "language": "hi",
    "lines": [
-    "कबीर लज्जा लोक की, बोलै नाहीं साँच ।",
-    "जानि बूझि कंचन तजै, क्यों तू पकरै काँच ॥"
+    "कबीर लज्जा लोक की, बोलै नाहीँ साँच ।",
+    "जानि बूझि कंचन तजै, क्योँ तू पकरै काँच ॥"
    ],
    "minBand": "7-9",
    "source": {
@@ -8264,7 +8265,7 @@
     "url": "https://archive.org/download/dli.ministry.29057/page/n169.jpg"
    },
    "status": "held",
-   "title": "कबीर लज्जा लोक की, बोलै नाहीं साँच"
+   "title": "कबीर लज्जा लोक की, बोलै नाहीँ साँच"
   },
   {
    "ageSuitability": "9–12 with guidance about the devotional setting, historical Hindi and metaphor.",
@@ -8275,21 +8276,22 @@
     "historical devotional Hindi / Sant poetry",
     "period spelling, not modern Hindi prose",
     "original sacred-poetry context",
-    "the Beloved is spiritual; outcomes are not a measure of a learner’s willpower"
+    "the Beloved is spiritual; outcomes are not a measure of a learner’s willpower",
+    "chandrabindu as printed"
    ],
    "gloss": [
     "Defeat comes when the mind gives in, victory when the mind wins.",
     "Kabir says the Beloved is found through the mind’s own trust."
    ],
    "heldFor": [
-    "sensitivity: historical devotional Hindi / Sant poetry; period spelling, not modern Hindi prose; original sacred-poetry context; the Beloved is spiritual; outcomes are not a measure of a learner’s willpower"
+    "sensitivity: historical devotional Hindi / Sant poetry; period spelling, not modern Hindi prose; original sacred-poetry context; the Beloved is spiritual; outcomes are not a measure of a learner’s willpower; chandrabindu as printed"
    ],
    "id": "hi.rhyme.losing-and-winning",
    "kind": "poem",
    "language": "hi",
    "lines": [
     "मन के हारे हार है, मन के जीते जीत ।",
-    "कहै कबीर पिउ पाइये, मनहीं की परतीत ॥"
+    "कहै कबीर पिउ पाइये, मनहीँ की परतीत ॥"
    ],
    "minBand": "7-9",
    "source": {
@@ -8344,20 +8346,21 @@
    "flags": [
     "historical devotional Hindi / Sant poetry",
     "period spelling, not modern Hindi prose",
-    "original sacred-poetry context"
+    "original sacred-poetry context",
+    "chandrabindu as printed"
    ],
    "gloss": [
     "One shares what truth one has and a piece of one’s flatbread.",
     "Kabir says that servant will never go wrong."
    ],
    "heldFor": [
-    "sensitivity: historical devotional Hindi / Sant poetry; period spelling, not modern Hindi prose; original sacred-poetry context"
+    "sensitivity: historical devotional Hindi / Sant poetry; period spelling, not modern Hindi prose; original sacred-poetry context; chandrabindu as printed"
    ],
    "id": "hi.rhyme.sharing-a-piece-of-bread",
    "kind": "poem",
    "language": "hi",
    "lines": [
-    "सतही में सत बाँटई, रोटी में तैं टूक ।",
+    "सतही मैँ सत बाँटई, रोटी मैँ तैं टूक ।",
     "कहैं कबीर ता दास को, कबहुँ न आवै चूक ॥"
    ],
    "minBand": "7-9",
@@ -8379,21 +8382,22 @@
     "historical devotional Hindi / Sant poetry",
     "period spelling, not modern Hindi prose",
     "original sacred-poetry context",
-    "reference to the Lord"
+    "reference to the Lord",
+    "chandrabindu as printed"
    ],
    "gloss": [
     "Keep compassion in your heart; why be unkind?",
     "All creatures belong to the Lord, ant and elephant alike."
    ],
    "heldFor": [
-    "sensitivity: historical devotional Hindi / Sant poetry; period spelling, not modern Hindi prose; original sacred-poetry context; reference to the Lord"
+    "sensitivity: historical devotional Hindi / Sant poetry; period spelling, not modern Hindi prose; original sacred-poetry context; reference to the Lord; chandrabindu as printed"
    ],
    "id": "hi.rhyme.the-ant-and-the-elephant",
    "kind": "poem",
    "language": "hi",
    "lines": [
-    "दाया दिल में राखिये, तू क्यों निरदइ होय ।",
-    "साँई के सब जीव हैं, कीड़ी कुंजर दोय ॥"
+    "दाया दिल मेँ राखिये, तू क्योँ निरदइ होय ।",
+    "साँई के सब जीव हैं, कीड़ी कुंजर सोय ॥"
    ],
    "minBand": "7-9",
    "source": {
@@ -8413,21 +8417,22 @@
    "flags": [
     "historical devotional Hindi / Sant poetry",
     "period spelling, not modern Hindi prose",
-    "original sacred-poetry context"
+    "original sacred-poetry context",
+    "chandrabindu as printed"
    ],
    "gloss": [
     "The mind has many colors and they change from moment to moment.",
     "Rare is the one who stays in a single color."
    ],
    "heldFor": [
-    "sensitivity: historical devotional Hindi / Sant poetry; period spelling, not modern Hindi prose; original sacred-poetry context"
+    "sensitivity: historical devotional Hindi / Sant poetry; period spelling, not modern Hindi prose; original sacred-poetry context; chandrabindu as printed"
    ],
    "id": "hi.rhyme.the-colours-of-the-mind",
    "kind": "poem",
    "language": "hi",
    "lines": [
-    "मन के बहुतक रंग हैं, छिन छिन बदलै सोय ।",
-    "एकै रंग में जो रहै, ऐसा बिरला कोय ॥"
+    "मन के बहुतक रँग हैं, छिन छिन बदलै सोय ।",
+    "एकै रँग में जो रहै, ऐसा बिरला कोय ॥"
    ],
    "minBand": "7-9",
    "source": {
@@ -8437,7 +8442,7 @@
     "url": "https://archive.org/download/dli.ministry.29057/page/n176.jpg"
    },
    "status": "held",
-   "title": "मन के बहुतक रंग हैं, छिन छिन बदलै सोय"
+   "title": "मन के बहुतक रँग हैं, छिन छिन बदलै सोय"
   },
   {
    "ageSuitability": "9–12 with guidance about the devotional setting, historical Hindi and metaphor.",
@@ -8448,14 +8453,15 @@
     "historical devotional Hindi / Sant poetry",
     "period spelling, not modern Hindi prose",
     "original sacred-poetry context",
-    "discuss the imagery without ranking or shaming children"
+    "discuss the imagery without ranking or shaming children",
+    "chandrabindu as printed"
    ],
    "gloss": [
     "What does it matter to grow tall like a date palm?",
     "It offers the traveler no shade, and its fruit grows very far away."
    ],
    "heldFor": [
-    "sensitivity: historical devotional Hindi / Sant poetry; period spelling, not modern Hindi prose; original sacred-poetry context; discuss the imagery without ranking or shaming children",
+    "sensitivity: historical devotional Hindi / Sant poetry; period spelling, not modern Hindi prose; original sacred-poetry context; discuss the imagery without ranking or shaming children; chandrabindu as printed",
     "denylist: date"
    ],
    "id": "hi.rhyme.the-date-palm",
@@ -8463,7 +8469,7 @@
    "language": "hi",
    "lines": [
     "बड़ा हुआ तो क्या हुआ, जैसे पेड़ खजूर ।",
-    "पंथी को छाया नहीं, फल लागै अति दूर ॥"
+    "पंथी को छाया नहीँ, फल लागै अति दूर ॥"
    ],
    "minBand": "7-9",
    "source": {
@@ -8553,21 +8559,22 @@
    "flags": [
     "historical devotional Hindi / Sant poetry",
     "period spelling, not modern Hindi prose",
-    "original sacred-poetry context"
+    "original sacred-poetry context",
+    "chandrabindu as printed"
    ],
    "gloss": [
     "Wealth does not diminish by giving; the river’s water does not dwindle.",
     "Look with your own eyes: this is what Kabir says."
    ],
    "heldFor": [
-    "sensitivity: historical devotional Hindi / Sant poetry; period spelling, not modern Hindi prose; original sacred-poetry context"
+    "sensitivity: historical devotional Hindi / Sant poetry; period spelling, not modern Hindi prose; original sacred-poetry context; chandrabindu as printed"
    ],
    "id": "hi.rhyme.the-river-and-the-gift",
    "kind": "poem",
    "language": "hi",
    "lines": [
     "दान दिये धन ना घटै, नदी न घटै नीर ।",
-    "अपनी आँखों देखिये, यों कथि कहै कबीर ॥"
+    "अपनी आँखोँ देखिये, योँ कथि कहै कबीर ॥"
    ],
    "minBand": "7-9",
    "source": {
@@ -8621,22 +8628,23 @@
    "flags": [
     "historical devotional Hindi / Sant poetry",
     "period spelling, not modern Hindi prose",
-    "original sacred-poetry context"
+    "original sacred-poetry context",
+    "chandrabindu as printed"
    ],
    "gloss": [
     "If water rises in a boat, or wealth piles up in the house,",
     "bail it out with both hands: that is a good person’s work."
    ],
    "heldFor": [
-    "sensitivity: historical devotional Hindi / Sant poetry; period spelling, not modern Hindi prose; original sacred-poetry context",
+    "sensitivity: historical devotional Hindi / Sant poetry; period spelling, not modern Hindi prose; original sacred-poetry context; chandrabindu as printed",
     "denylist: work"
    ],
    "id": "hi.rhyme.water-in-a-boat",
    "kind": "poem",
    "language": "hi",
    "lines": [
-    "जो जल बाढ़ै नाव में, घर में बाढ़ै दाम ।",
-    "दोउ हाथ उलीचिये, यहि सज्जन को काम ॥"
+    "जो जल बाढ़ै नाव मैँ, घर मैँ बाढ़ै दाम ।",
+    "दोउ हाथ उलीचिये, यहि सज्जन कौ काम ॥"
    ],
    "minBand": "7-9",
    "source": {
@@ -13061,7 +13069,7 @@
    "kind": "proverb",
    "language": "ko",
    "lines": [
-    "못먹을나물정월부터난다"
+    "못먹을나물졍월부터난다"
    ],
    "minBand": "7-9",
    "source": {
@@ -13071,7 +13079,7 @@
     "url": "https://archive.org/download/thetrilingualpress_thekoreanrepository_v3_1896/page/n461.jpg"
    },
    "status": "held",
-   "title": "못먹을나물정월부터난다"
+   "title": "못먹을나물졍월부터난다"
   },
   {
    "ageSuitability": "8–12 with guidance on historical spelling and metaphor.",

@@ -153,7 +153,6 @@
             "de",
             "den"
           ],
-          "mode": "recognition",
           "ask": "Complete the Swedish sentence for “I have a child.”: Jag har ___ barn."
         },
         {
@@ -167,7 +166,6 @@
             "det",
             "de"
           ],
-          "mode": "recognition",
           "ask": "Complete the Swedish sentence for “I am looking for a friend.”: Jag söker ___ vän."
         },
         {
@@ -181,7 +179,6 @@
             "de",
             "den"
           ],
-          "mode": "recognition",
           "ask": "Complete the Swedish sentence for “There is a table at the office.”: På kontoret finns ___ bord."
         }
       ]
@@ -337,7 +334,6 @@
             "dörrar",
             "dörrarna"
           ],
-          "mode": "recognition",
           "ask": "Complete the Swedish sentence for “Close the door, please.”: Stäng ___, tack."
         },
         {
@@ -351,7 +347,6 @@
             "a parent",
             "some friends"
           ],
-          "mode": "recognition",
           "ask": "Jag hör barnen ute. — Which people does this point to?"
         },
         {
@@ -365,7 +360,6 @@
             "broar",
             "broarna"
           ],
-          "mode": "recognition",
           "ask": "en bro → ___ — Which means “the bridge”, singular?"
         }
       ]
@@ -521,7 +515,6 @@
             "äpplet",
             "äpplena"
           ],
-          "mode": "recognition",
           "ask": "Complete the Swedish sentence for “The box contains four apples.”: I lådan finns fyra ___."
         },
         {
@@ -535,7 +528,6 @@
             "boken",
             "böckerna"
           ],
-          "mode": "recognition",
           "ask": "Complete the Swedish sentence for “I read many books.”: Jag läser många ___."
         },
         {
@@ -549,7 +541,6 @@
             "bilden",
             "bilderna"
           ],
-          "mode": "recognition",
           "ask": "Complete the Swedish sentence for “Put two pictures on the table.”: Lägg två ___ på bordet."
         }
       ]
@@ -708,7 +699,6 @@
             "the speaker",
             "the chairs"
           ],
-          "mode": "recognition",
           "ask": "Min stol är här. Den är ledig. — What does den refer to?"
         },
         {
@@ -722,7 +712,6 @@
             "It means the speaker.",
             "It identifies a chair."
           ],
-          "mode": "recognition",
           "ask": "En elev väntar. Hen har en fråga. — What can you tell from the pronoun hen here?"
         },
         {
@@ -736,7 +725,6 @@
             "one child only",
             "the person being addressed alone"
           ],
-          "mode": "recognition",
           "ask": "Barnen vinkar. ”Dom vill följa med.” — In the quoted sentence, who wants to come along?"
         }
       ]
@@ -892,7 +880,6 @@
             "läste",
             "läst"
           ],
-          "mode": "recognition",
           "ask": "Complete the Swedish sentence for “We are reading the letter together right now.”: Vi ___ brevet tillsammans just nu."
         },
         {
@@ -906,7 +893,6 @@
             "skrev",
             "skrivit"
           ],
-          "mode": "recognition",
           "ask": "Complete the Swedish sentence for “You write clearly.”: Du ___ tydligt."
         },
         {
@@ -920,7 +906,6 @@
             "ringde",
             "ringt"
           ],
-          "mode": "recognition",
           "ask": "Complete the Swedish sentence for “Olle and I will call on Sunday.”: Olle och jag ___ på söndag."
         }
       ]
@@ -1076,7 +1061,6 @@
             "haft",
             "ha"
           ],
-          "mode": "recognition",
           "ask": "Complete the Swedish sentence for “My brother is eighteen years old.”: Min bror ___ arton år."
         },
         {
@@ -1090,7 +1074,6 @@
             "vara",
             "varit"
           ],
-          "mode": "recognition",
           "ask": "Complete the Swedish sentence for “They have a question for you.”: De ___ en fråga till dig."
         },
         {
@@ -1104,7 +1087,6 @@
             "vara",
             "varit"
           ],
-          "mode": "recognition",
           "ask": "Complete the Swedish sentence for “Elsa has the key to the door.”: Elsa ___ nyckeln till dörren."
         }
       ]
@@ -1260,7 +1242,6 @@
             "jag hemma jobbar",
             "hemma jag jobbar"
           ],
-          "mode": "recognition",
           "ask": "i dag • jag • jobba hemma — Start with I dag. Which words complete the statement?"
         },
         {
@@ -1274,7 +1255,6 @@
             "I barnen parken leker.",
             "Barnen i leker parken."
           ],
-          "mode": "recognition",
           "ask": "I parken • barnen • leka — Which complete statement starts with the place?"
         },
         {
@@ -1288,7 +1268,6 @@
             "Efter jobbet Bo bussen tar.",
             "Efter jobbet bussen Bo tar."
           ],
-          "mode": "recognition",
           "ask": "Efter jobbet • Bo • ta bussen — Which statement starts with the time phrase?"
         }
       ]
@@ -1444,7 +1423,6 @@
             "Vad heter stationen?",
             "Vem äger stationen?"
           ],
-          "mode": "recognition",
           "ask": "Du vill veta var stationen ligger. — Which question asks where it is?"
         },
         {
@@ -1458,7 +1436,6 @@
             "Hur många går?",
             "Vem går först?"
           ],
-          "mode": "recognition",
           "ask": "Gruppen är på väg någonstans. — Which question asks for their destination?"
         },
         {
@@ -1472,7 +1449,6 @@
             "the price of the visit",
             "the address"
           ],
-          "mode": "recognition",
           "ask": "Vem kommer i kväll? — What information is missing?"
         }
       ]
@@ -1628,7 +1604,6 @@
             "Jag arbetar i inte dag.",
             "Arbetar jag inte i dag?"
           ],
-          "mode": "recognition",
           "ask": "Jag arbetar i dag. — Which is the neutral negative statement?"
         },
         {
@@ -1642,7 +1617,6 @@
             "Jag inte ser dig.",
             "Ser du inte mig?"
           ],
-          "mode": "recognition",
           "ask": "dig • jag • ser • inte — Which is a neutral statement meaning “I don't see you”?"
         },
         {
@@ -1656,7 +1630,6 @@
             "I morgon är vi inte där.",
             "I morgon kan de inte komma."
           ],
-          "mode": "recognition",
           "ask": "I morgon kan vi komma. — Which keeps tomorrow, vi and kan but says we cannot come?"
         }
       ]
@@ -1812,7 +1785,6 @@
             "They ask what time it is.",
             "They are unsure."
           ],
-          "mode": "recognition",
           "ask": "Har du inte tid? Jo, jag har tid. — What does the speaker confirm?"
         },
         {
@@ -1826,7 +1798,6 @@
             "Only on Fridays.",
             "They do not say."
           ],
-          "mode": "recognition",
           "ask": "Äter du inte fisk? Nej, aldrig. — Does the person eat fish?"
         },
         {
@@ -1840,7 +1811,6 @@
             "Kanske senare",
             "Inte alls"
           ],
-          "mode": "recognition",
           "ask": "Har du inte en nyckel? ___, här är den. — Which response explicitly overturns the negative assumption?"
         }
       ]
@@ -1996,7 +1966,6 @@
             "satt",
             "att sitta"
           ],
-          "mode": "recognition",
           "ask": "Complete the Swedish sentence for “You may sit there.”: Du får ___ där."
         },
         {
@@ -2010,7 +1979,6 @@
             "drack",
             "druckit"
           ],
-          "mode": "recognition",
           "ask": "Complete the Swedish sentence for “Would you like something to drink?”: Vill du ___ något?"
         },
         {
@@ -2024,7 +1992,6 @@
             "öppnade",
             "öppnat"
           ],
-          "mode": "recognition",
           "ask": "Complete the Swedish sentence for “Maja wants to open the window.”: Maja vill ___ fönstret."
         }
       ]
@@ -2180,7 +2147,6 @@
             "spelade",
             "spelat"
           ],
-          "mode": "recognition",
           "ask": "Complete the Swedish sentence for “It is fun to play together.”: Det är roligt att ___ tillsammans."
         },
         {
@@ -2194,7 +2160,6 @@
             "cyklar",
             "cyklade"
           ],
-          "mode": "recognition",
           "ask": "Nu kan hon ___ själv. — Which form follows kan here and completes “Now she can cycle on her own”?"
         },
         {
@@ -2208,7 +2173,6 @@
             "på",
             "och"
           ],
-          "mode": "recognition",
           "ask": "Complete the Swedish sentence for “It is time to go home.”: Det är dags ___ gå hem."
         }
       ]
@@ -2364,7 +2328,6 @@
             "Läste",
             "Läst"
           ],
-          "mode": "recognition",
           "ask": "Complete the Swedish sentence for “Read the text once more.”: ___ texten en gång till."
         },
         {
@@ -2378,7 +2341,6 @@
             "Skrev",
             "Skrivit"
           ],
-          "mode": "recognition",
           "ask": "Complete the Swedish sentence for “Write your name here.”: ___ ditt namn här."
         },
         {
@@ -2392,7 +2354,6 @@
             "Stängde",
             "Stängt"
           ],
-          "mode": "recognition",
           "ask": "Complete the Swedish sentence for “Close the door gently.”: ___ dörren försiktigt."
         }
       ]
@@ -2559,7 +2520,6 @@
             "hon",
             "de"
           ],
-          "mode": "recognition",
           "ask": "Complete the Swedish sentence for “I hear you clearly.”: Jag hör ___ bra."
         },
         {
@@ -2573,7 +2533,6 @@
             "one absent woman",
             "the listener's guests only"
           ],
-          "mode": "recognition",
           "ask": "Vänta på oss här. — Whom should the listener wait for?"
         },
         {
@@ -2586,8 +2545,7 @@
             "We will call you tomorrow.",
             "You will call them tomorrow.",
             "They will call us tomorrow."
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -2742,7 +2700,6 @@
             "Mina",
             "Mig"
           ],
-          "mode": "recognition",
           "ask": "Complete the Swedish sentence for “My glass is empty.”: ___ glas är tomt."
         },
         {
@@ -2756,7 +2713,6 @@
             "Mitt",
             "Mig"
           ],
-          "mode": "recognition",
           "ask": "Complete the Swedish sentence for “My shoes are wet.”: ___ skor är våta."
         },
         {
@@ -2770,7 +2726,6 @@
             "dina",
             "dig"
           ],
-          "mode": "recognition",
           "ask": "Complete the Swedish sentence for “Bring your passport.”: Ta med ___ pass."
         }
       ]
@@ -2926,7 +2881,6 @@
             "Annas bilen",
             "bilens Anna"
           ],
-          "mode": "recognition",
           "ask": "Anna äger en bil. — Which noun phrase means Anna's car?"
         },
         {
@@ -2940,7 +2894,6 @@
             "one unknown visitor",
             "the family dog"
           ],
-          "mode": "recognition",
           "ask": "Barnens cyklar står ute. — Who owns the bikes?"
         },
         {
@@ -2954,7 +2907,6 @@
             "Majas flaskan",
             "Majas ett flaska"
           ],
-          "mode": "recognition",
           "ask": "Maja äger flaskan. — Which is the normal possessive phrase?"
         }
       ]
@@ -3110,7 +3062,6 @@
             "röda",
             "rödare"
           ],
-          "mode": "recognition",
           "ask": "Complete the Swedish sentence for “The house is red.”: Huset är ___."
         },
         {
@@ -3124,7 +3075,6 @@
             "litet",
             "lilla"
           ],
-          "mode": "recognition",
           "ask": "Complete the Swedish sentence for “The children are little.”: Barnen är ___."
         },
         {
@@ -3138,7 +3088,6 @@
             "kalla",
             "kallast"
           ],
-          "mode": "recognition",
           "ask": "Complete the Swedish sentence for “The water is cold.”: Vattnet är ___."
         }
       ]
@@ -3294,7 +3243,6 @@
             "Everyone has left the room.",
             "The room is too small."
           ],
-          "mode": "recognition",
           "ask": "Det finns ett rum till. — What does the speaker say?"
         },
         {
@@ -3308,7 +3256,6 @@
             "asks who is missing",
             "says where someone lives"
           ],
-          "mode": "recognition",
           "ask": "Det är min bror. — What does the speaker do?"
         },
         {
@@ -3321,8 +3268,7 @@
             "The roads there are closed.",
             "There is only one way there.",
             "There is no way to get there."
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -3477,7 +3423,6 @@
             "från",
             "hos"
           ],
-          "mode": "recognition",
           "ask": "Complete the Swedish sentence for “We will see each other on Friday.”: Vi ses ___ fredag."
         },
         {
@@ -3491,7 +3436,6 @@
             "mot",
             "med"
           ],
-          "mode": "recognition",
           "ask": "Complete the Swedish sentence for “She comes from Norway.”: Hon kommer ___ Norge."
         },
         {
@@ -3505,7 +3449,6 @@
             "at home",
             "at a school"
           ],
-          "mode": "recognition",
           "ask": "Pappa arbetar på sjukhuset. — Where does the father work?"
         }
       ]
@@ -3661,7 +3604,6 @@
             "för",
             "men"
           ],
-          "mode": "recognition",
           "ask": "Complete the Swedish sentence for “Would you like coffee or tea?”: Vill du ha kaffe ___ te?"
         },
         {
@@ -3675,7 +3617,6 @@
             "med",
             "från"
           ],
-          "mode": "recognition",
           "ask": "Complete the Swedish sentence for “It is small but nice.”: Det är litet ___ fint."
         },
         {
@@ -3689,7 +3630,6 @@
             "men",
             "trots att"
           ],
-          "mode": "recognition",
           "ask": "Jag ringer nu, ___ jag behöver hjälp. — Which conjunction introduces the reason here?"
         }
       ]
@@ -3845,7 +3785,6 @@
             "the number of syllables",
             "the first letter"
           ],
-          "mode": "recognition",
           "ask": "ett sommarhus — Which part determines the gender of this compound?"
         },
         {
@@ -3859,7 +3798,6 @@
             "busshållplatsor",
             "busshållplatset"
           ],
-          "mode": "recognition",
           "ask": "en busshållplats → två ___ — Which plural follows the last part, hållplats?"
         },
         {
@@ -3873,7 +3811,6 @@
             "dörrskol",
             "skoladörr"
           ],
-          "mode": "recognition",
           "ask": "en skola + en dörr — Which is the usual written compound for a school door?"
         }
       ]
@@ -4031,7 +3968,6 @@
             "vara",
             "varit"
           ],
-          "mode": "recognition",
           "ask": "Complete the Swedish sentence for “I was at home yesterday.”: Jag ___ hemma igår."
         },
         {
@@ -4045,7 +3981,6 @@
             "göra",
             "gjort"
           ],
-          "mode": "recognition",
           "ask": "Complete the Swedish sentence for “They made a map.”: De ___ en karta."
         },
         {
@@ -4059,7 +3994,6 @@
             "går",
             "gått"
           ],
-          "mode": "recognition",
           "ask": "Complete the Swedish sentence for “Last Sunday we walked around the lake.”: I söndags ___ vi runt sjön."
         }
       ]
@@ -4215,7 +4149,6 @@
             "till",
             "med"
           ],
-          "mode": "recognition",
           "ask": "Complete the Swedish sentence for “She likes to sing.”: Hon tycker ___ att sjunga."
         },
         {
@@ -4229,7 +4162,6 @@
             "av",
             "till"
           ],
-          "mode": "recognition",
           "ask": "Complete the Swedish sentence for “He thinks the film is funny.”: Han tycker ___ filmen är rolig."
         },
         {
@@ -4243,7 +4175,6 @@
             "both drinks",
             "coffee"
           ],
-          "mode": "recognition",
           "ask": "Jag gillar te, men nu vill jag ha vatten. — What should you give this person now?"
         }
       ]
@@ -4399,7 +4330,6 @@
             "de här",
             "det där"
           ],
-          "mode": "recognition",
           "ask": "Complete the Swedish sentence for “Open this letter.”: Öppna ___ brevet."
         },
         {
@@ -4413,7 +4343,6 @@
             "Det här",
             "Den där"
           ],
-          "mode": "recognition",
           "ask": "Complete the Swedish sentence for “These letters are for you.”: ___ breven är till dig."
         },
         {
@@ -4427,7 +4356,6 @@
             "de här",
             "den där"
           ],
-          "mode": "recognition",
           "ask": "Complete the Swedish sentence for “Shall we take this train?”: Ska vi ta ___ tåget?"
         }
       ]
@@ -4583,7 +4511,6 @@
             "bag",
             "letter"
           ],
-          "mode": "recognition",
           "ask": "Jag har en nyckel till dörren. — In this sentence, what does “nyckel” mean?"
         },
         {
@@ -4597,7 +4524,6 @@
             "name",
             "phone"
           ],
-          "mode": "recognition",
           "ask": "Nu är det min tur. — In this sentence, what does “tur” mean?"
         },
         {
@@ -4611,7 +4537,6 @@
             "bottle",
             "cup"
           ],
-          "mode": "recognition",
           "ask": "Fyll ett glas med vatten. — In this sentence, what does “glas” mean?"
         }
       ]
@@ -4767,7 +4692,6 @@
             "2:15",
             "3:15"
           ],
-          "mode": "recognition",
           "ask": "Bussen går halv tre. — At what time does the bus leave?"
         },
         {
@@ -4781,7 +4705,6 @@
             "4:45",
             "3:15"
           ],
-          "mode": "recognition",
           "ask": "Vi åker kvart i fyra. — When are we leaving?"
         },
         {
@@ -4795,7 +4718,6 @@
             "24,05 kr",
             "25,40 kr"
           ],
-          "mode": "recognition",
           "ask": "Tjugofyra kronor och femtio öre. — Which amount should you pay?"
         }
       ]
@@ -4951,7 +4873,6 @@
             "maternal grandfather",
             "paternal grandfather"
           ],
-          "mode": "recognition",
           "ask": "Min mormor hälsar på. — In this sentence, what does “mormor” mean?"
         },
         {
@@ -4965,7 +4886,6 @@
             "maternal grandmother",
             "paternal grandmother"
           ],
-          "mode": "recognition",
           "ask": "Pappa ringer min morfar. — In this sentence, what does “morfar” mean?"
         },
         {
@@ -4979,7 +4899,6 @@
             "brother-in-law",
             "male cousin"
           ],
-          "mode": "recognition",
           "ask": "Mammas bror är min morbror. — In this sentence, what does “morbror” mean?"
         }
       ]
@@ -5135,7 +5054,6 @@
             "breakfast",
             "packed lunch"
           ],
-          "mode": "recognition",
           "ask": "Vi tar en fika efter jobbet. — In this sentence, what does “fika” mean?"
         },
         {
@@ -5149,7 +5067,6 @@
             "milk",
             "cream"
           ],
-          "mode": "recognition",
           "ask": "Vill du ha smör på brödet? — In this sentence, what does “smör” mean?"
         },
         {
@@ -5163,7 +5080,6 @@
             "juice",
             "water"
           ],
-          "mode": "recognition",
           "ask": "En kopp te, tack. — In this sentence, what does “te” mean?"
         }
       ]
@@ -5319,7 +5235,6 @@
             "sink",
             "dishwasher"
           ],
-          "mode": "recognition",
           "ask": "Ställ mjölken i kylen. — In this sentence, what does “kylen” mean?"
         },
         {
@@ -5333,7 +5248,6 @@
             "chair",
             "bed"
           ],
-          "mode": "recognition",
           "ask": "Lägg tröjan i skåpet. — In this sentence, what does “skåpet” mean?"
         },
         {
@@ -5347,7 +5261,6 @@
             "lock",
             "heater"
           ],
-          "mode": "recognition",
           "ask": "Vi tänder lampan vid dörren. — In this sentence, what does “lampan” mean?"
         }
       ]
@@ -5503,7 +5416,6 @@
             "brown",
             "blue"
           ],
-          "mode": "recognition",
           "ask": "Taket är svart. — In this sentence, what does “svart” mean?"
         },
         {
@@ -5517,7 +5429,6 @@
             "pink",
             "brown"
           ],
-          "mode": "recognition",
           "ask": "Vi tar de röda kopparna. — In this sentence, what does “röda” mean?"
         },
         {
@@ -5531,7 +5442,6 @@
             "gröna",
             "grönast"
           ],
-          "mode": "recognition",
           "ask": "Complete the Swedish sentence for “There is a green glass on the table.”: På bordet står ett ___ glas."
         }
       ]
@@ -5687,7 +5597,6 @@
             "knees",
             "eyes"
           ],
-          "mode": "recognition",
           "ask": "Tvätta händerna före maten. — In this sentence, what does “händerna” mean?"
         },
         {
@@ -5701,7 +5610,6 @@
             "arms",
             "ears"
           ],
-          "mode": "recognition",
           "ask": "Mina fötter är våta. — In this sentence, what does “fötter” mean?"
         },
         {
@@ -5715,7 +5623,6 @@
             "tanden",
             "tänderna"
           ],
-          "mode": "recognition",
           "ask": "Complete the Swedish sentence for “She brushes her teeth.”: Hon borstar sina ___."
         }
       ]
@@ -5871,7 +5778,6 @@
             "colour",
             "pocket"
           ],
-          "mode": "recognition",
           "ask": "Har ni en mindre storlek? — In this sentence, what does “storlek” mean?"
         },
         {
@@ -5885,7 +5791,6 @@
             "return",
             "wash"
           ],
-          "mode": "recognition",
           "ask": "Jag vill prova de här byxorna. — In this sentence, what does “prova” mean?"
         },
         {
@@ -5899,7 +5804,6 @@
             "buttons",
             "shoes"
           ],
-          "mode": "recognition",
           "ask": "Mina handskar ligger i jackan. — In this sentence, what does “handskar” mean?"
         }
       ]
@@ -6055,7 +5959,6 @@
             "freezing",
             "clearing"
           ],
-          "mode": "recognition",
           "ask": "Det regnar i stan. — In this sentence, what does “regnar” mean?"
         },
         {
@@ -6069,7 +5972,6 @@
             "foggy",
             "windless"
           ],
-          "mode": "recognition",
           "ask": "Det är mulet över sjön. — In this sentence, what does “mulet” mean?"
         },
         {
@@ -6083,7 +5985,6 @@
             "hail",
             "sunshine"
           ],
-          "mode": "recognition",
           "ask": "På morgonen är det dimma i dalen. — In this sentence, what does “dimma” mean?"
         }
       ]
@@ -6239,7 +6140,6 @@
             "bakery",
             "chemist's"
           ],
-          "mode": "recognition",
           "ask": "Jag köper boken i en bokhandel. — In this sentence, what does “bokhandel” mean?"
         },
         {
@@ -6253,7 +6153,6 @@
             "library",
             "town hall"
           ],
-          "mode": "recognition",
           "ask": "Han hämtar sin medicin på apoteket. — In this sentence, what does “apoteket” mean?"
         },
         {
@@ -6267,7 +6166,6 @@
             "market",
             "stadium"
           ],
-          "mode": "recognition",
           "ask": "Jag vill se filmen på bio. — In this sentence, what does “bio” mean?"
         }
       ]
@@ -6423,7 +6321,6 @@
             "back",
             "straight ahead"
           ],
-          "mode": "recognition",
           "ask": "Sväng höger vid banken. — In this sentence, what does “höger” mean?"
         },
         {
@@ -6437,7 +6334,6 @@
             "inside",
             "past"
           ],
-          "mode": "recognition",
           "ask": "Skolan ligger mitt emot torget. — In this sentence, what does “mitt emot” mean?"
         },
         {
@@ -6451,7 +6347,6 @@
             "cross the bridge",
             "go back to the start"
           ],
-          "mode": "recognition",
           "ask": "Gå först till torget och sväng sedan vänster. — What do you do when you reach the square?"
         }
       ]
@@ -6607,7 +6502,6 @@
             "nurse",
             "driver"
           ],
-          "mode": "recognition",
           "ask": "Mira är lärare på min skola. — In this sentence, what does “lärare” mean?"
         },
         {
@@ -6621,7 +6515,6 @@
             "kocken en",
             "kockar"
           ],
-          "mode": "recognition",
           "ask": "Sofia är ___ på en restaurang. — Give the plain occupational label without evaluating Sofia. Which is the normal unmodified profession after är?"
         },
         {
@@ -6635,7 +6528,6 @@
             "pharmacist",
             "hairdresser"
           ],
-          "mode": "recognition",
           "ask": "En tandläkare undersöker min tand. — In this sentence, what does “tandläkare” mean?"
         }
       ]
@@ -6791,7 +6683,6 @@
             "Tuesday",
             "Thursday"
           ],
-          "mode": "recognition",
           "ask": "Vi ses på måndag. — In this sentence, what does “måndag” mean?"
         },
         {
@@ -6805,7 +6696,6 @@
             "every Monday",
             "next month"
           ],
-          "mode": "recognition",
           "ask": "Jag kom hit i måndags. — When did the speaker come?"
         },
         {
@@ -6819,7 +6709,6 @@
             "November",
             "December"
           ],
-          "mode": "recognition",
           "ask": "Han kommer tillbaka i oktober. — In this sentence, what does “oktober” mean?"
         }
       ]
@@ -6975,7 +6864,6 @@
             "stora",
             "störst"
           ],
-          "mode": "recognition",
           "ask": "Complete the Swedish sentence for “The new room is large.”: Det nya rummet är ___."
         },
         {
@@ -6989,7 +6877,6 @@
             "short",
             "heavy"
           ],
-          "mode": "recognition",
           "ask": "Biljetterna är dyra. — In this sentence, what does “dyra” mean?"
         },
         {
@@ -7003,7 +6890,6 @@
             "sura",
             "surast"
           ],
-          "mode": "recognition",
           "ask": "Complete the Swedish sentence for “The apple is sour.”: Äpplet är ___."
         }
       ]
@@ -7159,7 +7045,6 @@
             "took",
             "gave"
           ],
-          "mode": "recognition",
           "ask": "Igår såg jag en räv. — In this sentence, what does “såg” mean?"
         },
         {
@@ -7173,7 +7058,6 @@
             "go back inside",
             "go to bed"
           ],
-          "mode": "recognition",
           "ask": "Vi går ut efter maten. — Which action do we take after eating?"
         },
         {
@@ -7187,7 +7071,6 @@
             "går",
             "gått"
           ],
-          "mode": "recognition",
           "ask": "Complete the Swedish sentence for “Yesterday I walked all the way home.”: Igår ___ jag hela vägen hem."
         }
       ]
@@ -7343,7 +7226,6 @@
             "tack",
             "hall"
           ],
-          "mode": "recognition",
           "ask": "snö på vårt tak — Which word has the same long vowel quantity as tak?"
         },
         {
@@ -7357,7 +7239,6 @@
             "Hon diskar glaset.",
             "Hon köper ett vinglas."
           ],
-          "mode": "recognition",
           "ask": "Hon dricker ur ett glas. — Which context uses the short-vowel word instead?"
         },
         {
@@ -7371,7 +7252,6 @@
             "glans",
             "gräs"
           ],
-          "mode": "recognition",
           "ask": "Hon tar en ___ med choklad. — Choose the short-vowel word for ice cream."
         }
       ]
@@ -9567,7 +9447,6 @@
             "Jag är arton år.",
             "Jag pluggar här."
           ],
-          "mode": "recognition",
           "ask": "Vad heter du? — Which reply gives a name?"
         },
         {
@@ -9580,8 +9459,7 @@
             "I live with a teacher.",
             "I study with a teacher.",
             "I call a teacher."
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "introducing-yourself.p3",
@@ -9594,7 +9472,6 @@
             "in both cities",
             "the speaker gives only their age"
           ],
-          "mode": "recognition",
           "ask": "Jag bor i Lund men kommer från Oslo. — Where does the speaker live now?"
         }
       ]
@@ -9750,7 +9627,6 @@
             "He likes coffee best.",
             "He only drinks coffee."
           ],
-          "mode": "recognition",
           "ask": "Han tycker inte om kaffe. — What is his preference?"
         },
         {
@@ -9764,7 +9640,6 @@
             "where you buy food",
             "what you ate yesterday"
           ],
-          "mode": "recognition",
           "ask": "Vilken mat gillar du mest? — What does the speaker want to learn?"
         },
         {
@@ -9778,7 +9653,6 @@
             "cook",
             "go for a walk"
           ],
-          "mode": "recognition",
           "ask": "Jag gillar att dansa, men i kväll vill jag vila. — What does the speaker want to do tonight?"
         }
       ]
@@ -9934,7 +9808,6 @@
             "the bill before paying",
             "change for a bus"
           ],
-          "mode": "recognition",
           "ask": "Jag har betalat. Kan jag få kvittot? — What is the customer asking for?"
         },
         {
@@ -9948,7 +9821,6 @@
             "banknotes",
             "a Swish transfer"
           ],
-          "mode": "recognition",
           "ask": "Kan jag betala med kort? — Which payment method is mentioned?"
         },
         {
@@ -9962,7 +9834,6 @@
             "two coffees and one sandwich",
             "three teas"
           ],
-          "mode": "recognition",
           "ask": "Två te och en smörgås, tack. — Which order should the server prepare?"
         }
       ]
@@ -10118,7 +9989,6 @@
             "They did not go.",
             "They disliked it."
           ],
-          "mode": "recognition",
           "ask": "Jag gillade konserten igår. — How did the writer feel about the concert?"
         },
         {
@@ -10132,7 +10002,6 @@
             "a postcode",
             "a room number"
           ],
-          "mode": "recognition",
           "ask": "personnummer — What would a Swedish form mean by this field?"
         },
         {
@@ -10146,7 +10015,6 @@
             "the job title",
             "the street name"
           ],
-          "mode": "recognition",
           "ask": "Efternamn — Which part of a name belongs in this field?"
         }
       ]
@@ -10302,7 +10170,6 @@
             "It leaves at seven in the evening.",
             "It costs seventeen kronor."
           ],
-          "mode": "recognition",
           "ask": "Buss till Lund: avgång 17.00. — What should you tell your friend?"
         },
         {
@@ -10316,7 +10183,6 @@
             "to room thirteen",
             "to room thirty"
           ],
-          "mode": "recognition",
           "ask": "Dagens möte: sal 3. — Where should someone go?"
         },
         {
@@ -10330,7 +10196,6 @@
             "8:45",
             "10:15"
           ],
-          "mode": "recognition",
           "ask": "Provet börjar kvart över nio. — Which start time should you pass on?"
         }
       ]
@@ -10486,7 +10351,6 @@
             "Grattis!",
             "Hej då!"
           ],
-          "mode": "recognition",
           "ask": "Du vill få en främmande persons uppmärksamhet. — Which opening politely gets their attention?"
         },
         {
@@ -10500,7 +10364,6 @@
             "saying good night",
             "congratulating a friend"
           ],
-          "mode": "recognition",
           "ask": "Förlåt att jag kom sent. — What is the speaker doing?"
         },
         {
@@ -10514,7 +10377,6 @@
             "Välkommen!",
             "Grattis!"
           ],
-          "mode": "recognition",
           "ask": "Nu går jag och lägger mig. — Which reply wishes this person a good night's sleep?"
         }
       ]
@@ -10670,7 +10532,6 @@
             "han",
             "hon"
           ],
-          "mode": "recognition",
           "ask": "Hej allihop, vill ___ sitta här? — Which pronoun addresses this whole group?"
         },
         {
@@ -10684,7 +10545,6 @@
             "The listener is definitely a child.",
             "The speaker is insulting a stranger."
           ],
-          "mode": "recognition",
           "ask": "Ursäkta, vet du vilket spår tåget går från? — What does singular du imply on its own here?"
         },
         {
@@ -10698,7 +10558,6 @@
             "the speaker alone",
             "the board"
           ],
-          "mode": "recognition",
           "ask": "Hej elever, ser ni tavlan? — Who is ni addressing?"
         }
       ]
@@ -10858,7 +10717,6 @@
             "ringa",
             "ringt"
           ],
-          "mode": "recognition",
           "ask": "Complete the Swedish sentence for “She called me last Friday.”: I fredags ___ hon mig."
         },
         {
@@ -10872,7 +10730,6 @@
             "skriver",
             "skriva"
           ],
-          "mode": "recognition",
           "ask": "Complete the Swedish sentence for “He wrote his name.”: Han ___ sitt namn."
         },
         {
@@ -10886,7 +10743,6 @@
             "rest",
             "resa"
           ],
-          "mode": "recognition",
           "ask": "Complete the Swedish sentence for “Last year they travelled by train.”: Förra året ___ de med tåg."
         }
       ]
@@ -11042,7 +10898,6 @@
             "målad",
             "målar"
           ],
-          "mode": "recognition",
           "ask": "Dörrarna är målade. Vi har ___ dörrarna. — Which form follows har in the second sentence?"
         },
         {
@@ -11056,7 +10911,6 @@
             "äter",
             "äta"
           ],
-          "mode": "recognition",
           "ask": "Complete the Swedish sentence for “Have you eaten breakfast?”: Har ni ___ frukost?"
         },
         {
@@ -11070,7 +10924,6 @@
             "ritar",
             "ritad"
           ],
-          "mode": "recognition",
           "ask": "Complete the Swedish sentence for “The children have drawn a map.”: Barnen har ___ en karta."
         }
       ]
@@ -11226,7 +11079,6 @@
             "se",
             "sett"
           ],
-          "mode": "recognition",
           "ask": "Complete the Swedish sentence for “I saw the film yesterday.”: Jag ___ filmen igår."
         },
         {
@@ -11240,7 +11092,6 @@
             "är",
             "vara"
           ],
-          "mode": "recognition",
           "ask": "Complete the Swedish sentence for “Have you ever been to Kiruna?”: Har du någon gång ___ i Kiruna?"
         },
         {
@@ -11254,7 +11105,6 @@
             "köper",
             "köpt"
           ],
-          "mode": "recognition",
           "ask": "Complete the Swedish sentence for “Last year we bought the house.”: I fjol ___ vi huset."
         }
       ]
@@ -11410,7 +11260,6 @@
             "regnade",
             "regnat"
           ],
-          "mode": "recognition",
           "ask": "Complete the Swedish sentence for “It is going to rain tonight.”: Det kommer att ___ inatt."
         },
         {
@@ -11424,7 +11273,6 @@
             "last night",
             "every afternoon"
           ],
-          "mode": "recognition",
           "ask": "Tåget går imorgon bitti. — When does this scheduled departure happen?"
         },
         {
@@ -11438,7 +11286,6 @@
             "asking when the bus leaves",
             "reporting an earlier pickup"
           ],
-          "mode": "recognition",
           "ask": "Jag lovar: jag ska hämta dig vid fem. — What does the speaker commit to?"
         }
       ]
@@ -11594,7 +11441,6 @@
             "stora",
             "store"
           ],
-          "mode": "recognition",
           "ask": "Complete the Swedish sentence for “We choose a large room.”: Vi väljer ett ___ rum."
         },
         {
@@ -11608,7 +11454,6 @@
             "liten",
             "lilla"
           ],
-          "mode": "recognition",
           "ask": "Complete the Swedish sentence for “We have three little children.”: Vi har tre ___ barn."
         },
         {
@@ -11622,7 +11467,6 @@
             "långa",
             "långe"
           ],
-          "mode": "recognition",
           "ask": "Complete the Swedish sentence for “Lisa sends a long letter.”: Lisa skickar ett ___ brev."
         }
       ]
@@ -11778,7 +11622,6 @@
             "bilar",
             "bilarna"
           ],
-          "mode": "recognition",
           "ask": "Complete the Swedish sentence for “We are selling the old car.”: Vi säljer den gamla ___."
         },
         {
@@ -11792,7 +11635,6 @@
             "den nya tåget",
             "det nya tåg"
           ],
-          "mode": "recognition",
           "ask": "Jag ser ___. — Which complete phrase means “the new train”?"
         },
         {
@@ -11806,7 +11648,6 @@
             "dörrar",
             "dörrarna"
           ],
-          "mode": "recognition",
           "ask": "Complete the Swedish sentence for “The white door is open.”: Den vita ___ står öppen."
         }
       ]
@@ -11962,7 +11803,6 @@
             "snabbast",
             "snabba"
           ],
-          "mode": "recognition",
           "ask": "Complete the Swedish sentence for “My bike is faster than yours.”: Min cykel är ___ än din."
         },
         {
@@ -11976,7 +11816,6 @@
             "helst",
             "godare"
           ],
-          "mode": "recognition",
           "ask": "Complete the Swedish sentence for “I would rather drink tea than coffee.”: Jag dricker ___ te än kaffe."
         },
         {
@@ -11990,7 +11829,6 @@
             "yngst",
             "unga"
           ],
-          "mode": "recognition",
           "ask": "Complete the Swedish sentence for “My brother is younger than I am.”: Min bror är ___ än jag."
         }
       ]
@@ -12146,7 +11984,6 @@
             "oss",
             "dig"
           ],
-          "mode": "recognition",
           "ask": "Complete the Swedish sentence for “She hurries to the train.”: Hon skyndar ___ till tåget."
         },
         {
@@ -12160,7 +11997,6 @@
             "mig",
             "er"
           ],
-          "mode": "recognition",
           "ask": "Complete the Swedish sentence for “We learn Swedish together.”: Vi lär ___ svenska tillsammans."
         },
         {
@@ -12174,7 +12010,6 @@
             "oss",
             "er"
           ],
-          "mode": "recognition",
           "ask": "Complete the Swedish sentence for “Sara and Lea hurry home.”: Sara och Lea skyndar ___ hem."
         }
       ]
@@ -12330,7 +12165,6 @@
             "the listener's",
             "the speaker's"
           ],
-          "mode": "recognition",
           "ask": "Maja läser sin bok. — Whose book is it?"
         },
         {
@@ -12344,7 +12178,6 @@
             "sitt",
             "deras"
           ],
-          "mode": "recognition",
           "ask": "Complete the Swedish sentence for “The children fetch their own bags.”: Barnen hämtar ___ väskor."
         },
         {
@@ -12358,7 +12191,6 @@
             "the listener's",
             "the speaker's"
           ],
-          "mode": "recognition",
           "ask": "Nora ger sin son sitt fotoalbum. — Whose album is the sentence describing?"
         }
       ]
@@ -12514,7 +12346,6 @@
             "inte kommer hon",
             "kommer hon inte"
           ],
-          "mode": "recognition",
           "ask": "hon kommer inte → Jag vet att … — Choose the usual neutral subordinate order taught here."
         },
         {
@@ -12528,7 +12359,6 @@
             "inte regnar det",
             "regnar inte det"
           ],
-          "mode": "recognition",
           "ask": "Vi stannar om ___. — Which order gives an ordinary conditional clause?"
         },
         {
@@ -12542,7 +12372,6 @@
             "svarar jag inte",
             "inte svarar jag"
           ],
-          "mode": "recognition",
           "ask": "Han frågar varför ___. — Choose the neutral embedded statement meaning “I am not answering”."
         }
       ]
@@ -12698,7 +12527,6 @@
             "the price of the ticket",
             "a condition for cancelling the trip"
           ],
-          "mode": "recognition",
           "ask": "Eftersom tåget är sent, tar vi bussen. — What does eftersom introduce?"
         },
         {
@@ -12712,7 +12540,6 @@
             "under",
             "sedan dess"
           ],
-          "mode": "recognition",
           "ask": "Complete the Swedish sentence for “Go home before it gets dark.”: Gå hem ___ det blir mörkt."
         },
         {
@@ -12726,7 +12553,6 @@
             "börja lektionen",
             "lektionen börja"
           ],
-          "mode": "recognition",
           "ask": "När klockan ringer, ___. — Which order gives the ordinary main clause?"
         }
       ]
@@ -12882,7 +12708,6 @@
             "an unnamed teacher",
             "the listener"
           ],
-          "mode": "recognition",
           "ask": "pojken som vann — Who won?"
         },
         {
@@ -12896,7 +12721,6 @@
             "Jag means a place.",
             "Läser is an imperative."
           ],
-          "mode": "recognition",
           "ask": "Boken jag läser är ny. — Why can som be left out before jag?"
         },
         {
@@ -12910,7 +12734,6 @@
             "vart",
             "vad"
           ],
-          "mode": "recognition",
           "ask": "Flickan ___ sjunger är min syster. — Which relative word supplies the subject of sjunger?"
         }
       ]
@@ -13066,7 +12889,6 @@
             "kvar",
             "om"
           ],
-          "mode": "recognition",
           "ask": "Complete the Swedish sentence for “She came an hour ago.”: Hon kom för en timme ___."
         },
         {
@@ -13080,7 +12902,6 @@
             "sedan",
             "från"
           ],
-          "mode": "recognition",
           "ask": "Complete the Swedish sentence for “We will meet in a week.”: Vi ses ___ en vecka."
         },
         {
@@ -13094,7 +12915,6 @@
             "how long until she begins",
             "the time between two lists"
           ],
-          "mode": "recognition",
           "ask": "Hon skrev hela listan på två minuter. — What do the two minutes measure?"
         }
       ]
@@ -13249,8 +13069,7 @@
             "I forget your address.",
             "I write down your address.",
             "I ask for your address."
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "particle-verbs.p2",
@@ -13263,7 +13082,6 @@
             "lock it in",
             "hand it around"
           ],
-          "mode": "recognition",
           "ask": "Vi lämnar in nyckeln. — What do we do with the key?"
         },
         {
@@ -13277,7 +13095,6 @@
             "They are putting the food away.",
             "They have forgotten the food."
           ],
-          "mode": "recognition",
           "ask": "Jag håller på med maten. — What is the speaker saying here?"
         }
       ]
@@ -13433,7 +13250,6 @@
             "velat",
             "vilja"
           ],
-          "mode": "recognition",
           "ask": "Complete the Swedish sentence for “She wanted to stay one more day.”: Hon ___ stanna en dag till."
         },
         {
@@ -13447,7 +13263,6 @@
             "We asked for permission to enter.",
             "The neighbour lost our key."
           ],
-          "mode": "recognition",
           "ask": "Vi fick en nyckel av grannen. — What happened?"
         },
         {
@@ -13461,7 +13276,6 @@
             "She received a place name.",
             "She refused to stay."
           ],
-          "mode": "recognition",
           "ask": "Maja bad om lov och fick stanna. — What was the answer to her request?"
         }
       ]
@@ -13617,7 +13431,6 @@
             "the speaker's possessions",
             "the listener alone"
           ],
-          "mode": "recognition",
           "ask": "En man väntar utanför. — Which meaning does man have here?"
         },
         {
@@ -13631,7 +13444,6 @@
             "the verb “to change”",
             "a personal name"
           ],
-          "mode": "recognition",
           "ask": "Ibland ändras ens planer snabbt. — What role does ens have?"
         },
         {
@@ -13645,7 +13457,6 @@
             "only the speaker",
             "just one named person"
           ],
-          "mode": "recognition",
           "ask": "Vid entrén visar man sin biljett. — Who is this instruction for?"
         }
       ]
@@ -13801,7 +13612,6 @@
             "några",
             "inga"
           ],
-          "mode": "recognition",
           "ask": "Complete the Swedish sentence for “Do you have any water left?”: Har du ___ vatten kvar?"
         },
         {
@@ -13815,7 +13625,6 @@
             "inget",
             "något"
           ],
-          "mode": "recognition",
           "ask": "Complete the Swedish sentence for “We have no apples left.”: Vi har ___ äpplen kvar."
         },
         {
@@ -13829,7 +13638,6 @@
             "någon",
             "inget"
           ],
-          "mode": "recognition",
           "ask": "Complete the Swedish sentence for “Do you have any questions for us?”: Har du ___ frågor till oss?"
         }
       ]
@@ -13985,7 +13793,6 @@
             "kan",
             "kunnat"
           ],
-          "mode": "recognition",
           "ask": "Complete the Swedish sentence for “Could you open the door?”: Skulle du ___ öppna dörren?"
         },
         {
@@ -13998,8 +13805,7 @@
             "Could you change the address?",
             "Could you write an address?",
             "Did you forget the address?"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "skulle-vilja-politeness.p3",
@@ -14012,7 +13818,6 @@
             "telling them tomorrow's opening time",
             "moving them to a new table"
           ],
-          "mode": "recognition",
           "ask": "Jag skulle vilja betala nu. — What would help this customer?"
         }
       ]
@@ -14168,7 +13973,6 @@
             "whether the listener can count",
             "who owns the clock"
           ],
-          "mode": "recognition",
           "ask": "Vi ses klockan fyra, va? — What does the speaker check?"
         },
         {
@@ -14182,7 +13986,6 @@
             "the price",
             "a goodbye"
           ],
-          "mode": "recognition",
           "ask": "Va? Jag hörde inte. — What is the speaker asking for here?"
         },
         {
@@ -14196,7 +13999,6 @@
             "Nej, jag har ingen nyckel.",
             "Nej, jag glömde den."
           ],
-          "mode": "recognition",
           "ask": "Du tar med nyckeln, eller hur? — Which reply confirms the assumption?"
         }
       ]
@@ -14352,7 +14154,6 @@
             "läraret",
             "lärarna"
           ],
-          "mode": "recognition",
           "ask": "Vad arbetar hon som? Hon är ___. — Choose the ordinary unmodified profession."
         },
         {
@@ -14365,8 +14166,7 @@
             "His head hurts.",
             "He has hurt his arm.",
             "His back hurts."
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "article-use-bare-nouns.p3",
@@ -14379,7 +14179,6 @@
             "studies guitar prices",
             "buys a guitar"
           ],
-          "mode": "recognition",
           "ask": "Mira spelar gitarr efter skolan. — What does Mira do after school?"
         }
       ]
@@ -14535,7 +14334,6 @@
             "dit",
             "ut"
           ],
-          "mode": "recognition",
           "ask": "Complete the Swedish sentence for “We will wait at home after lunch.”: Vi väntar ___ efter lunch."
         },
         {
@@ -14549,7 +14347,6 @@
             "där",
             "hemma"
           ],
-          "mode": "recognition",
           "ask": "Complete the Swedish sentence for “She goes into the shop.”: Hon går ___ i affären."
         },
         {
@@ -14563,7 +14360,6 @@
             "movement downstairs",
             "leaving the attic"
           ],
-          "mode": "recognition",
           "ask": "Är hon uppe på vinden redan? — Does uppe describe movement or location here?"
         }
       ]
@@ -14721,7 +14517,6 @@
             "ligger",
             "sitter"
           ],
-          "mode": "recognition",
           "ask": "Complete the Swedish sentence for “I am setting the bottle on the table now.”: Jag ___ flaskan på bordet nu."
         },
         {
@@ -14735,7 +14530,6 @@
             "ställde",
             "hängde"
           ],
-          "mode": "recognition",
           "ask": "Complete the Swedish sentence for “The newspaper was lying there yesterday.”: Tidningen ___ där igår."
         },
         {
@@ -14749,7 +14543,6 @@
             "where the chair will be taken",
             "who sat in it"
           ],
-          "mode": "recognition",
           "ask": "Stolen stod nära fönstret. — Which situation is reported?"
         }
       ]
@@ -14905,7 +14698,6 @@
             "It is happening only once.",
             "It is a future promise."
           ],
-          "mode": "recognition",
           "ask": "Jag brukar läsa på kvällen. — What does brukar tell us?"
         },
         {
@@ -14919,7 +14711,6 @@
             "läst",
             "att läsa"
           ],
-          "mode": "recognition",
           "ask": "Complete the Swedish sentence for “He is sitting reading his book.”: Han sitter och ___ sin bok."
         },
         {
@@ -14933,7 +14724,6 @@
             "they are asking permission",
             "they used to build houses"
           ],
-          "mode": "recognition",
           "ask": "Just nu håller de på att bygga ett hus. — What is happening?"
         }
       ]
@@ -15089,7 +14879,6 @@
             "lugna",
             "lugnaste"
           ],
-          "mode": "recognition",
           "ask": "Complete the Swedish sentence for “She speaks calmly to the child.”: Hon talar ___ till barnet."
         },
         {
@@ -15103,7 +14892,6 @@
             "tydliga",
             "tydligare"
           ],
-          "mode": "recognition",
           "ask": "Complete the Swedish sentence for “Write the address clearly.”: Skriv adressen ___."
         },
         {
@@ -15117,7 +14905,6 @@
             "when to open it",
             "how heavy it is"
           ],
-          "mode": "recognition",
           "ask": "Stäng locket försiktigt. — What does försiktigt specify?"
         }
       ]
@@ -15273,7 +15060,6 @@
             "lite",
             "allt"
           ],
-          "mode": "recognition",
           "ask": "Complete the Swedish sentence for “There are many free rooms.”: Det finns ___ lediga rum."
         },
         {
@@ -15287,7 +15073,6 @@
             "mycket",
             "allt"
           ],
-          "mode": "recognition",
           "ask": "Complete the Swedish sentence for “We need more glasses.”: Vi behöver ___ glas."
         },
         {
@@ -15301,7 +15086,6 @@
             "one bag each",
             "a few things"
           ],
-          "mode": "recognition",
           "ask": "Jag lägger allt i min väska. — What does allt mean?"
         }
       ]
@@ -15457,7 +15241,6 @@
             "nytt",
             "nyast"
           ],
-          "mode": "recognition",
           "ask": "Complete the Swedish sentence for “My new jacket is warm.”: Min ___ jacka är varm."
         },
         {
@@ -15471,7 +15254,6 @@
             "stor",
             "störst"
           ],
-          "mode": "recognition",
           "ask": "Complete the Swedish sentence for “My large room is bright.”: Mitt ___ rum är ljust."
         },
         {
@@ -15485,7 +15267,6 @@
             "mitt nya rummet",
             "mitt ny rum"
           ],
-          "mode": "recognition",
           "ask": "ett nytt rum → ___ — Which full phrase means “my new room”?"
         }
       ]
@@ -15641,7 +15422,6 @@
             "discount",
             "deposit"
           ],
-          "mode": "recognition",
           "ask": "Du får tio kronor i växel. — In this sentence, what does “växel” mean?"
         },
         {
@@ -15655,7 +15435,6 @@
             "refund",
             "fee"
           ],
-          "mode": "recognition",
           "ask": "Vi får rabatt på jackan. — In this sentence, what does “rabatt” mean?"
         },
         {
@@ -15669,7 +15448,6 @@
             "2,50 kr",
             "15 kr"
           ],
-          "mode": "recognition",
           "ask": "Styckpris: 5 kr. Du tar två. — How much do two cost altogether?"
         }
       ]
@@ -15825,7 +15603,6 @@
             "return fare",
             "ticket inspection"
           ],
-          "mode": "recognition",
           "ask": "Vi åker tåg med ett byte i Uppsala. — In this sentence, what does “byte” mean?"
         },
         {
@@ -15839,7 +15616,6 @@
             "delay",
             "stopover"
           ],
-          "mode": "recognition",
           "ask": "Nästa avgång är klockan fem. — In this sentence, what does “avgång” mean?"
         },
         {
@@ -15853,7 +15629,6 @@
             "full",
             "boarding"
           ],
-          "mode": "recognition",
           "ask": "Tåget är inställt idag. — In this sentence, what does “inställt” mean?"
         }
       ]
@@ -16009,7 +15784,6 @@
             "cold",
             "rash"
           ],
-          "mode": "recognition",
           "ask": "Jag har feber i dag. — In this sentence, what does “feber” mean?"
         },
         {
@@ -16023,7 +15797,6 @@
             "bill",
             "advice line"
           ],
-          "mode": "recognition",
           "ask": "Jag behöver förnya mitt recept. — In this sentence, what does “recept” mean?"
         },
         {
@@ -16037,7 +15810,6 @@
             "the doctor's name",
             "the cost of the visit"
           ],
-          "mode": "recognition",
           "ask": "Jag måste boka om mitt besök. — What does the speaker need to change?"
         }
       ]
@@ -16193,7 +15965,6 @@
             "going to sleep",
             "having breakfast"
           ],
-          "mode": "recognition",
           "ask": "Jag vaknar och stiger sedan upp. — What happens second?"
         },
         {
@@ -16207,7 +15978,6 @@
             "count",
             "hurt"
           ],
-          "mode": "recognition",
           "ask": "Jag borstar tänderna vid handfatet. — In this sentence, what does “borstar” mean?"
         },
         {
@@ -16221,7 +15991,6 @@
             "in the shower",
             "at breakfast"
           ],
-          "mode": "recognition",
           "ask": "Jag vaknar tidigt men ligger kvar i sängen. — Where is the speaker after waking?"
         }
       ]
@@ -16377,7 +16146,6 @@
             "a final match",
             "a break"
           ],
-          "mode": "recognition",
           "ask": "Vi har träning på tisdagar. — In this sentence, what does “träning” mean?"
         },
         {
@@ -16391,7 +16159,6 @@
             "cards",
             "tennis"
           ],
-          "mode": "recognition",
           "ask": "Ska vi spela schack efter maten? — In this sentence, what does “schack” mean?"
         },
         {
@@ -16405,7 +16172,6 @@
             "coach",
             "spectator"
           ],
-          "mode": "recognition",
           "ask": "Publiken jublar när vårt lag gör mål. — In this sentence, what does “lag” mean?"
         }
       ]
@@ -16561,7 +16327,6 @@
             "forgetful",
             "strict"
           ],
-          "mode": "recognition",
           "ask": "Hon är tålmodig med barnen. — In this sentence, what does “tålmodig” mean?"
         },
         {
@@ -16575,7 +16340,6 @@
             "långa",
             "långe"
           ],
-          "mode": "recognition",
           "ask": "Complete the Swedish sentence for “My neighbour has long hair.”: Min granne har ___ hår."
         },
         {
@@ -16589,7 +16353,6 @@
             "careless",
             "jealous"
           ],
-          "mode": "recognition",
           "ask": "Vår nya granne är hjälpsam och bär ofta våra kassar. — In this sentence, what does “hjälpsam” mean?"
         }
       ]
@@ -16745,7 +16508,6 @@
             "afraid",
             "ashamed"
           ],
-          "mode": "recognition",
           "ask": "Vi är stolta över resultatet. — In this sentence, what does “stolta” mean?"
         },
         {
@@ -16759,7 +16521,6 @@
             "angry",
             "lonely"
           ],
-          "mode": "recognition",
           "ask": "Hon blev lättad när bussen kom. — In this sentence, what does “lättad” mean?"
         },
         {
@@ -16773,7 +16534,6 @@
             "amused",
             "surprised"
           ],
-          "mode": "recognition",
           "ask": "Efter ditt samtal kände jag mig lugn. — In this sentence, what does “lugn” mean?"
         }
       ]
@@ -16929,7 +16689,6 @@
             "stream",
             "bridge"
           ],
-          "mode": "recognition",
           "ask": "Vi följer en stig genom skogen. — In this sentence, what does “stig” mean?"
         },
         {
@@ -16943,7 +16702,6 @@
             "cliff",
             "clearing"
           ],
-          "mode": "recognition",
           "ask": "Vattnet rinner i en bäck. — In this sentence, what does “bäck” mean?"
         },
         {
@@ -16957,7 +16715,6 @@
             "river",
             "pond"
           ],
-          "mode": "recognition",
           "ask": "Vi står vid havet och ser båtarna. — In this sentence, what does “havet” mean?"
         }
       ]
@@ -17113,7 +16870,6 @@
             "kan",
             "lär"
           ],
-          "mode": "recognition",
           "ask": "Complete the Swedish sentence for “I know what it costs.”: Jag ___ vad det kostar."
         },
         {
@@ -17127,7 +16883,6 @@
             "Both teach a third person.",
             "Both are learning from a third person."
           ],
-          "mode": "recognition",
           "ask": "Ellen lär Bo att simma. Bo lär sig av Ellen. — Who teaches, and who learns?"
         },
         {
@@ -17141,7 +16896,6 @@
             "a neighbour named in the sentence",
             "nobody"
           ],
-          "mode": "recognition",
           "ask": "Hon lånar ut sin cykel till mig. — Who receives the bicycle temporarily?"
         }
       ]
@@ -17665,7 +17419,6 @@
             "rummett",
             "rumett"
           ],
-          "mode": "recognition",
           "ask": "ett rum → det här ___ — Which spelling gives the definite singular?"
         },
         {
@@ -17679,7 +17432,6 @@
             "vännet",
             "vennen"
           ],
-          "mode": "recognition",
           "ask": "en vän → den här ___ — Which spelling gives the definite singular?"
         },
         {
@@ -17693,7 +17445,6 @@
             "ruum",
             "röm"
           ],
-          "mode": "recognition",
           "ask": "ett ___ för två personer — Which spelling gives the ordinary indefinite word for a room?"
         }
       ]
@@ -17849,7 +17600,6 @@
             "eller",
             "men"
           ],
-          "mode": "recognition",
           "ask": "Complete the Swedish sentence for “We will go when the rain stops.”: Vi går ___ regnet slutar."
         },
         {
@@ -17863,7 +17613,6 @@
             "eftersom hon",
             "innan hon"
           ],
-          "mode": "recognition",
           "ask": "Complete the Swedish sentence for “She wants to help but has no time.”: Hon vill hjälpa ___ har inte tid."
         },
         {
@@ -17877,7 +17626,6 @@
             "the time of departure",
             "an alternative to waiting"
           ],
-          "mode": "recognition",
           "ask": "Vi missade tåget, så vi fick vänta. — What does the second part give?"
         }
       ]
@@ -18033,7 +17781,6 @@
             "asked for directions",
             "cancelled the booking"
           ],
-          "mode": "recognition",
           "ask": "Ska vi ta en fika? Ja, gärna! — What response did the speaker give?"
         },
         {
@@ -18047,7 +17794,6 @@
             "remove one guest",
             "cancel permanently"
           ],
-          "mode": "recognition",
           "ask": "Kan vi flytta mötet till fredag? — Which change is being suggested?"
         },
         {
@@ -18061,7 +17807,6 @@
             "Sunday",
             "Friday"
           ],
-          "mode": "recognition",
           "ask": "Onsdag går inte. Ska vi ses på lördag istället? — Which day is the alternative?"
         }
       ]
@@ -18217,7 +17962,6 @@
             "The bank has refused payment.",
             "The customer cancelled the order."
           ],
-          "mode": "recognition",
           "ask": "Din beställning är mottagen. — Which stage is confirmed?"
         },
         {
@@ -18231,7 +17975,6 @@
             "shipping charge",
             "payment by post"
           ],
-          "mode": "recognition",
           "ask": "Jag väljer hämtning i butik. — In this sentence, what does “hämtning” mean?"
         },
         {
@@ -18245,7 +17988,6 @@
             "it was doubled",
             "it will be collected on delivery"
           ],
-          "mode": "recognition",
           "ask": "Din betalning har nekats. — What happened to the payment?"
         }
       ]
@@ -18401,7 +18143,6 @@
             "9:30",
             "11:00"
           ],
-          "mode": "recognition",
           "ask": "Mötet börjar 10.30 i stället för 10.00. — What time should you give your colleague?"
         },
         {
@@ -18415,7 +18156,6 @@
             "Gå till sal fyra imorgon.",
             "Vänta utanför sal två idag."
           ],
-          "mode": "recognition",
           "ask": "Använd sal 4 i stället för sal 2 idag. — Which message sends the learner to the right place?"
         },
         {
@@ -18429,7 +18169,6 @@
             "Wednesday",
             "Thursday"
           ],
-          "mode": "recognition",
           "ask": "Din tid har flyttats från tisdag till fredag. — Which day should the listener plan for?"
         }
       ]
@@ -18585,7 +18324,6 @@
             "a written copy of the heading",
             "someone to read the heading aloud"
           ],
-          "mode": "recognition",
           "ask": "Vad tycker ni om rubriken? — What is the group being asked for?"
         },
         {
@@ -18599,7 +18337,6 @@
             "only the teacher",
             "nobody"
           ],
-          "mode": "recognition",
           "ask": "Vem kan anteckna? Jag kan skriva svaren. — Who has volunteered?"
         },
         {
@@ -18613,7 +18350,6 @@
             "both people together",
             "nobody"
           ],
-          "mode": "recognition",
           "ask": "Lia ritar och jag skriver namnen. — Who writes the names?"
         }
       ]
@@ -18769,7 +18505,6 @@
             "köpt",
             "köpa"
           ],
-          "mode": "recognition",
           "ask": "Complete the Swedish sentence for “First we bought two tickets.”: Först ___ vi två biljetter."
         },
         {
@@ -18783,7 +18518,6 @@
             "the rain had stopped",
             "our friends were leaving"
           ],
-          "mode": "recognition",
           "ask": "Det regnade när vi kom fram. — What was already happening at the time of arrival?"
         },
         {
@@ -18797,7 +18531,6 @@
             "read, painted, called",
             "painted, read, called"
           ],
-          "mode": "recognition",
           "ask": "Först målade jag. Sedan ringde jag. Sist läste jag. — Which sequence matches?"
         }
       ]
@@ -18953,7 +18686,6 @@
             "the language of the message",
             "the meeting time"
           ],
-          "mode": "recognition",
           "ask": "Kan du tala lite långsammare, tack? — What should the listener change?"
         },
         {
@@ -18966,8 +18698,7 @@
             "Would you like to borrow my menu?",
             "Can we buy a new menu, please?",
             "Could you change the menu, please?"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "polite-requests.p3",
@@ -18980,7 +18711,6 @@
             "turning the volume up",
             "speaking faster"
           ],
-          "mode": "recognition",
           "ask": "Skulle du kunna sänka ljudet lite? — Which action meets the request?"
         }
       ]
@@ -19147,7 +18877,6 @@
             "they arrived early",
             "they will come tomorrow"
           ],
-          "mode": "recognition",
           "ask": "Jag blir lite sen. — What is the sender reporting?"
         },
         {
@@ -19161,7 +18890,6 @@
             "Min vän heter",
             "Måste vila hemma"
           ],
-          "mode": "recognition",
           "ask": "Mvh Ali — Which common closing does Mvh abbreviate?"
         },
         {
@@ -19175,7 +18903,6 @@
             "några",
             "någonstans"
           ],
-          "mode": "recognition",
           "ask": "Vill du ha nåt från affären? — Which full form preserves the intended meaning of nåt?"
         }
       ]
@@ -19331,7 +19058,6 @@
             "Tack för lånet!",
             "Tack för skjutsen!"
           ],
-          "mode": "recognition",
           "ask": "Du har just ätit middag hos en vän. — Which phrase thanks the host for that meal?"
         },
         {
@@ -19345,7 +19071,6 @@
             "Tack för maten!",
             "Tack för presenten!"
           ],
-          "mode": "recognition",
           "ask": "Gruppen avslutar dagens arbete tillsammans. — Which thanks best closes this joint working day?"
         },
         {
@@ -19359,7 +19084,6 @@
             "Tack för skjutsen!",
             "Tack för hjälpen med läxan!"
           ],
-          "mode": "recognition",
           "ask": "Det är måndag. I fredags åt du middag hos de vänner du nu möter igen. — Which phrase thanks them for that previous occasion?"
         }
       ]

@@ -153,7 +153,6 @@
           ],
           "ex": "Teyzem geldi. O evde.",
           "exEn": "My aunt has arrived. She is at home.",
-          "mode": "recognition",
           "ask": "Choose the pronoun for my aunt. Teyzem geldi. ___ evde."
         },
         {
@@ -167,7 +166,6 @@
           ],
           "ex": "Amcam hasta. O yatıyor.",
           "exEn": "My uncle is ill. He is lying down.",
-          "mode": "recognition",
           "ask": "Which pronoun refers to my uncle? Amcam hasta. ___ yatıyor."
         },
         {
@@ -181,7 +179,6 @@
           ],
           "ex": "Kardeşlerim mutlu. Onlar burada.",
           "exEn": "My siblings are happy. They are here.",
-          "mode": "recognition",
           "ask": "Which pronoun refers to all my siblings? Kardeşlerim mutlu. ___ burada."
         }
       ]
@@ -337,7 +334,6 @@
           ],
           "ex": "Mavi bir kalem aldım.",
           "exEn": "I bought a blue pen.",
-          "mode": "recognition",
           "ask": "Choose the usual noun phrase for a blue pen. ___ aldım."
         },
         {
@@ -351,7 +347,6 @@
           ],
           "ex": "Boş bir oda var.",
           "exEn": "There is an empty room.",
-          "mode": "recognition",
           "ask": "Which phrase introduces an empty room? ___ var."
         },
         {
@@ -365,7 +360,6 @@
           ],
           "ex": "Otobüs burada.",
           "exEn": "The bus is here.",
-          "mode": "recognition",
           "ask": "You are waiting for a known bus. What does this sentence mean? Otobüs burada."
         }
       ]
@@ -521,7 +515,6 @@
           ],
           "ex": "Yürüyoruz.",
           "exEn": "We are walking.",
-          "mode": "recognition",
           "ask": "Who is walking? Yürüyoruz."
         },
         {
@@ -535,7 +528,6 @@
           ],
           "ex": "Eve geliyorum.",
           "exEn": "I am coming home.",
-          "mode": "recognition",
           "ask": "Who is coming home? Eve geliyorum."
         },
         {
@@ -549,7 +541,6 @@
           ],
           "ex": "Çalışıyorsun.",
           "exEn": "You are working.",
-          "mode": "recognition",
           "ask": "Who is working? Çalışıyorsun."
         }
       ]
@@ -705,7 +696,6 @@
           ],
           "ex": "Bu köprüler yeni.",
           "exEn": "These bridges are new.",
-          "mode": "recognition",
           "ask": "Choose the plural of köprü. Köprü + çoğul: ___."
         },
         {
@@ -719,7 +709,6 @@
           ],
           "ex": "Okullar bugün açık.",
           "exEn": "The schools are open today.",
-          "mode": "recognition",
           "ask": "Choose the plural of okul. Okul + çoğul: ___."
         },
         {
@@ -733,7 +722,6 @@
           ],
           "ex": "Şehirler çok farklı.",
           "exEn": "The cities are very different.",
-          "mode": "recognition",
           "ask": "Choose the plural of şehir. Şehir + çoğul: ___."
         }
       ]
@@ -889,7 +877,6 @@
           ],
           "ex": "Sesim güzel.",
           "exEn": "My voice is beautiful.",
-          "mode": "recognition",
           "ask": "Which word means my voice? Ses + ben: benim ___."
         },
         {
@@ -903,7 +890,6 @@
           ],
           "ex": "Yolum uzun.",
           "exEn": "I have a long way to go.",
-          "mode": "recognition",
           "ask": "Which word means my road? Yol + ben: benim ___."
         },
         {
@@ -917,7 +903,6 @@
           ],
           "ex": "Gülüm açtı.",
           "exEn": "My rose bloomed.",
-          "mode": "recognition",
           "ask": "Choose the form for my rose as the subject. Gül + ben: benim ___."
         }
       ]
@@ -1073,7 +1058,6 @@
           ],
           "ex": "Yurtta kalıyorum.",
           "exEn": "I am staying in a dormitory.",
-          "mode": "recognition",
           "ask": "Choose the form meaning in the dormitory. Yurt + yer: ___."
         },
         {
@@ -1087,7 +1071,6 @@
           ],
           "ex": "Markette sıra var.",
           "exEn": "There is a line at the market.",
-          "mode": "recognition",
           "ask": "Choose the form meaning at the market. Market + yer: ___."
         },
         {
@@ -1101,7 +1084,6 @@
           ],
           "ex": "Okulda ders var.",
           "exEn": "There is class at school.",
-          "mode": "recognition",
           "ask": "Choose the form meaning at school. Okul + yer: ___."
         }
       ]
@@ -1257,7 +1239,6 @@
           ],
           "ex": "Masayı aldım.",
           "exEn": "I took the table.",
-          "mode": "recognition",
           "ask": "Choose the direct object meaning the table. Sandalyeyi değil, ___ aldım. (masa)"
         },
         {
@@ -1271,7 +1252,6 @@
           ],
           "ex": "Ece'nin annesi burada.",
           "exEn": "Ece's mother is here.",
-          "mode": "recognition",
           "ask": "Choose the form for Ece's mother. Ece'nin ___ burada. (anne)"
         },
         {
@@ -1285,7 +1265,6 @@
           ],
           "ex": "Can kendi arabasına bindi.",
           "exEn": "Can got into his own car.",
-          "mode": "recognition",
           "ask": "Which form gives the destination after bindi? Can kendi ___ bindi. (araba)"
         }
       ]
@@ -1441,7 +1420,6 @@
           ],
           "ex": "Kuşun kanadı küçük.",
           "exEn": "The bird's wing is small.",
-          "mode": "recognition",
           "ask": "Choose the form for its wing. Kanat + ı: ___."
         },
         {
@@ -1455,7 +1433,6 @@
           ],
           "ex": "Ağzım kuru.",
           "exEn": "My mouth is dry.",
-          "mode": "recognition",
           "ask": "Choose the form for my mouth. Ağız + ım: ___."
         },
         {
@@ -1469,7 +1446,6 @@
           ],
           "ex": "Rengi çok güzel.",
           "exEn": "Its color is very beautiful.",
-          "mode": "recognition",
           "ask": "Choose the form for its color. Renk + i: ___."
         }
       ]
@@ -1625,7 +1601,6 @@
           ],
           "ex": "Ben mutluyum.",
           "exEn": "I am happy.",
-          "mode": "recognition",
           "ask": "Choose the ending for I. Ben ___. (mutlu)"
         },
         {
@@ -1639,7 +1614,6 @@
           ],
           "ex": "Biz yorgunuz.",
           "exEn": "We are tired.",
-          "mode": "recognition",
           "ask": "Choose the ending for we. Biz ___. (yorgun)"
         },
         {
@@ -1653,7 +1627,6 @@
           ],
           "ex": "Siz hazırsınız.",
           "exEn": "You are ready.",
-          "mode": "recognition",
           "ask": "Choose the form for polite or plural you. Siz ___. (hazır)"
         }
       ]
@@ -1809,7 +1782,6 @@
           ],
           "ex": "Altı çocuk var.",
           "exEn": "There are six children.",
-          "mode": "recognition",
           "ask": "Choose the noun after six. Altı ___ var. (çocuk)"
         },
         {
@@ -1823,7 +1795,6 @@
           ],
           "ex": "Çok sayıda sandalye var.",
           "exEn": "There are many chairs.",
-          "mode": "recognition",
           "ask": "Which form follows çok sayıda? Bir sandalye, çok sayıda ___."
         },
         {
@@ -1837,7 +1808,6 @@
           ],
           "ex": "Köpekler burada.",
           "exEn": "The dogs are here.",
-          "mode": "recognition",
           "ask": "Choose the ordinary plural noun. Bir köpek. Şimdi ___ burada."
         }
       ]
@@ -1993,7 +1963,6 @@
           ],
           "ex": "Çay yok.",
           "exEn": "There is no tea.",
-          "mode": "recognition",
           "ask": "Choose the word for absence. Üzgünüm, çay kalmadı. Çay ___."
         },
         {
@@ -2007,7 +1976,6 @@
           ],
           "ex": "Masada tabak var.",
           "exEn": "There is a plate on the table.",
-          "mode": "recognition",
           "ask": "Choose the word for presence. Masada bir tabak görüyorum. Masada tabak ___."
         },
         {
@@ -2021,7 +1989,6 @@
           ],
           "ex": "Burada tuvalet var mı?",
           "exEn": "Is there a toilet here?",
-          "mode": "recognition",
           "ask": "What is the speaker asking? Burada tuvalet var mı?"
         }
       ]
@@ -2177,7 +2144,6 @@
           ],
           "ex": "Benim biletim kayboldu.",
           "exEn": "My ticket got lost.",
-          "mode": "recognition",
           "ask": "Choose my ticket. Benim ___ kayboldu. (bilet)"
         },
         {
@@ -2191,7 +2157,6 @@
           ],
           "ex": "Bizim yemeğimiz hazır.",
           "exEn": "Our meal is ready.",
-          "mode": "recognition",
           "ask": "Choose our meal. Bizim ___ hazır. (yemek)"
         },
         {
@@ -2205,7 +2170,6 @@
           ],
           "ex": "Senin sesin güzel.",
           "exEn": "Your voice is beautiful.",
-          "mode": "recognition",
           "ask": "Choose the form for one familiar listener. Senin ___ güzel. (ses)"
         }
       ]
@@ -2361,7 +2325,6 @@
           ],
           "ex": "Deniz'in arabası yeni.",
           "exEn": "Deniz's car is new.",
-          "mode": "recognition",
           "ask": "Which form completes the possessive phrase? Deniz'in ___ yeni. (araba)"
         },
         {
@@ -2375,7 +2338,6 @@
           ],
           "ex": "Çocuğun adı Can.",
           "exEn": "The child's name is Can.",
-          "mode": "recognition",
           "ask": "Choose the owner form meaning the child's. ___ adı Can. (çocuk)"
         },
         {
@@ -2389,7 +2351,6 @@
           ],
           "ex": "Senin biletin burada.",
           "exEn": "Your ticket is here.",
-          "mode": "recognition",
           "ask": "Choose your ticket. Senin ___ burada. (bilet)"
         }
       ]
@@ -2545,7 +2506,6 @@
           ],
           "ex": "Otobüs bileti aldık.",
           "exEn": "We bought a bus ticket.",
-          "mode": "recognition",
           "ask": "Complete the name of a kind of ticket. Otobüs ___ aldık. (bilet)"
         },
         {
@@ -2559,7 +2519,6 @@
           ],
           "ex": "Portakal suyu var.",
           "exEn": "There is orange juice.",
-          "mode": "recognition",
           "ask": "Complete the drink name. Portakal ___ var. (su)"
         },
         {
@@ -2573,7 +2532,6 @@
           ],
           "ex": "Yatak odası üst katta.",
           "exEn": "The bedroom is upstairs.",
-          "mode": "recognition",
           "ask": "Choose the second noun in the compound. Yatak ___ üst katta. (oda)"
         }
       ]
@@ -2729,7 +2687,6 @@
           ],
           "ex": "Benim anahtarım var.",
           "exEn": "I have a key.",
-          "mode": "recognition",
           "ask": "Pick the form for my key. Benim ___ var. (anahtar)"
         },
         {
@@ -2743,7 +2700,6 @@
           ],
           "ex": "Bizim paramız yok.",
           "exEn": "We have no money.",
-          "mode": "recognition",
           "ask": "Complete the sentence to say we have no money. Bizim paramız ___."
         },
         {
@@ -2757,7 +2713,6 @@
           ],
           "ex": "Araban var mı?",
           "exEn": "Do you have a car?",
-          "mode": "recognition",
           "ask": "What is the speaker asking? Araban var mı?"
         }
       ]
@@ -2913,7 +2868,6 @@
           ],
           "ex": "Ben şimdi bir mektup yazıyorum.",
           "exEn": "I am writing a letter now.",
-          "mode": "recognition",
           "ask": "Choose the form for I. Ben şimdi bir mektup ___. (yazmak)"
         },
         {
@@ -2927,7 +2881,6 @@
           ],
           "ex": "Biz seni bekliyoruz.",
           "exEn": "We are waiting for you.",
-          "mode": "recognition",
           "ask": "Choose the form for we. Biz seni ___. (beklemek)"
         },
         {
@@ -2941,7 +2894,6 @@
           ],
           "ex": "Sen şu anda nereye gidiyorsun?",
           "exEn": "Where are you going right now?",
-          "mode": "recognition",
           "ask": "Choose the form for one familiar listener. Sen şu anda nereye ___? (gitmek)"
         }
       ]
@@ -3097,7 +3049,6 @@
           ],
           "ex": "Ben öğrenci değilim.",
           "exEn": "I am not a student.",
-          "mode": "recognition",
           "ask": "Choose the negative for I. Ben öğrenci ___."
         },
         {
@@ -3111,7 +3062,6 @@
           ],
           "ex": "Biz bugün gelmiyoruz.",
           "exEn": "We are not coming today.",
-          "mode": "recognition",
           "ask": "Choose the negative continuous form for we. Biz bugün ___. (gelmek, olumsuz)"
         },
         {
@@ -3125,7 +3075,6 @@
           ],
           "ex": "Hava soğuk değil.",
           "exEn": "The weather is not cold.",
-          "mode": "recognition",
           "ask": "Negate the description of the weather. Hava soğuk ___."
         }
       ]
@@ -3281,7 +3230,6 @@
           ],
           "ex": "İyi misin?",
           "exEn": "Are you well?",
-          "mode": "recognition",
           "ask": "Choose the question form for one familiar listener. İyi ___?"
         },
         {
@@ -3295,7 +3243,6 @@
           ],
           "ex": "Çorba tuzlu mu?",
           "exEn": "Is the soup salty?",
-          "mode": "recognition",
           "ask": "Choose the particle after tuzlu. Çorba tuzlu ___?"
         },
         {
@@ -3309,7 +3256,6 @@
           ],
           "ex": "Dün mü geldin?",
           "exEn": "Was it yesterday that you arrived?",
-          "mode": "recognition",
           "ask": "Choose the question particle immediately after dün. Dün ___ geldin?"
         }
       ]
@@ -3465,7 +3411,6 @@
           ],
           "ex": "Nereye gidiyorsun?",
           "exEn": "Where are you going?",
-          "mode": "recognition",
           "ask": "Choose the question word for a destination. ___ gidiyorsun? Eve gidiyorum."
         },
         {
@@ -3479,7 +3424,6 @@
           ],
           "ex": "Kim geldi? Ayşe geldi.",
           "exEn": "Who came? Ayşe did.",
-          "mode": "recognition",
           "ask": "Choose the question word for a person. ___ geldi? Ayşe geldi."
         },
         {
@@ -3493,7 +3437,6 @@
           ],
           "ex": "Nerede yaşıyorsun?",
           "exEn": "Where do you live?",
-          "mode": "recognition",
           "ask": "Choose the question word for a location. ___ yaşıyorsun? Ankara'da yaşıyorum."
         }
       ]
@@ -3649,7 +3592,6 @@
           ],
           "ex": "Ayşe ekmek aldı.",
           "exEn": "Ayşe bought bread.",
-          "mode": "recognition",
           "ask": "What does this ordinary subject–object–verb sentence say? Ayşe ekmek aldı."
         },
         {
@@ -3663,7 +3605,6 @@
           ],
           "ex": "Bugün buraya Ali geldi.",
           "exEn": "It was Ali who came here today.",
-          "mode": "recognition",
           "ask": "Choose the sentence that answers who by placing the visitor immediately before the verb. Kim geldi?"
         },
         {
@@ -3677,7 +3618,6 @@
           ],
           "ex": "Can elma yedi.",
           "exEn": "Can ate an apple.",
-          "mode": "recognition",
           "ask": "Choose the missing object that answers what. Can ne yedi? Can ___ yedi."
         }
       ]
@@ -3833,7 +3773,6 @@
           ],
           "ex": "Ankara'da kalıyorum.",
           "exEn": "I am staying in Ankara.",
-          "mode": "recognition",
           "ask": "Choose the complete word meaning in Ankara. Nerede? ___. (Ankara)"
         },
         {
@@ -3847,7 +3786,6 @@
           ],
           "ex": "Saat üçte başlıyor.",
           "exEn": "It starts at three.",
-          "mode": "recognition",
           "ask": "Which form gives the starting time? Saat kaçta? Saat ___. (üç)"
         },
         {
@@ -3861,7 +3799,6 @@
           ],
           "ex": "Çorba mutfakta.",
           "exEn": "The soup is in the kitchen.",
-          "mode": "recognition",
           "ask": "Choose the location. Çorba nerede? ___. (mutfak)"
         }
       ]
@@ -4017,7 +3954,6 @@
           ],
           "ex": "Parka gidiyorum.",
           "exEn": "I am going to the park.",
-          "mode": "recognition",
           "ask": "Choose the destination. Nereye? ___ gidiyorum. (park)"
         },
         {
@@ -4031,7 +3967,6 @@
           ],
           "ex": "Çiçeği anneye verdik.",
           "exEn": "We gave the flower to the mother.",
-          "mode": "recognition",
           "ask": "Choose the recipient. Çiçeği ___ verdik. (anne)"
         },
         {
@@ -4045,7 +3980,6 @@
           ],
           "ex": "Köye dönüyorum.",
           "exEn": "I am going back to the village.",
-          "mode": "recognition",
           "ask": "Choose the place someone is heading to. Nereye? ___. (köy)"
         }
       ]
@@ -4201,7 +4135,6 @@
           ],
           "ex": "İşten çıktım.",
           "exEn": "I got off work.",
-          "mode": "recognition",
           "ask": "Choose the source. Nereden? ___ çıktım. (iş)"
         },
         {
@@ -4215,7 +4148,6 @@
           ],
           "ex": "Mektup İzmir'den geldi.",
           "exEn": "The letter came from İzmir.",
-          "mode": "recognition",
           "ask": "Complete the origin of the letter. Mektup ___ geldi. (İzmir)"
         },
         {
@@ -4229,7 +4161,6 @@
           ],
           "ex": "Bunu senden aldım.",
           "exEn": "I got this from you.",
-          "mode": "recognition",
           "ask": "Choose from you. Bunu ___ aldım. (sen)"
         }
       ]
@@ -4385,7 +4316,6 @@
           ],
           "ex": "Bu öyküyü bitirdim.",
           "exEn": "I finished this story.",
-          "mode": "recognition",
           "ask": "Choose the specific direct object. Bu ___ bitirdim. (öykü)"
         },
         {
@@ -4399,7 +4329,6 @@
           ],
           "ex": "O çocuğu tanıyorum.",
           "exEn": "I know that child.",
-          "mode": "recognition",
           "ask": "Which form identifies the person known? O ___ tanıyorum. (çocuk)"
         },
         {
@@ -4413,7 +4342,6 @@
           ],
           "ex": "Kahve içiyorum.",
           "exEn": "I am drinking coffee.",
-          "mode": "recognition",
           "ask": "What does the bare object say here? Kahve içiyorum."
         }
       ]
@@ -4569,7 +4497,6 @@
           ],
           "ex": "Ben işe metroyla gidiyorum.",
           "exEn": "I go to work by metro.",
-          "mode": "recognition",
           "ask": "Choose by metro. Ben işe ___ gidiyorum. (metro)"
         },
         {
@@ -4583,7 +4510,6 @@
           ],
           "ex": "Kardeşimle konuşuyorum.",
           "exEn": "I am talking with my sibling.",
-          "mode": "recognition",
           "ask": "Choose the person I am speaking with. ___ konuşuyorum. (kardeşim)"
         },
         {
@@ -4597,7 +4523,6 @@
           ],
           "ex": "Uçakla geldiler.",
           "exEn": "They came by plane.",
-          "mode": "recognition",
           "ask": "What does uçakla express here? Uçakla geldiler."
         }
       ]
@@ -4753,7 +4678,6 @@
           ],
           "ex": "Elimdeki bu kitap benim.",
           "exEn": "This book in my hand is mine.",
-          "mode": "recognition",
           "ask": "Choose the demonstrative before the noun. Elimdeki ___ kitap benim."
         },
         {
@@ -4767,7 +4691,6 @@
           ],
           "ex": "Bu değil, şunu istiyorum.",
           "exEn": "I want that one there, not this one.",
-          "mode": "recognition",
           "ask": "Which choice is the speaker making? Bu değil, şunu istiyorum."
         },
         {
@@ -4781,7 +4704,6 @@
           ],
           "ex": "Burada kalalım.",
           "exEn": "Let's stay here.",
-          "mode": "recognition",
           "ask": "Choose the location meaning here. ___ kalalım. (here)"
         }
       ]
@@ -4937,7 +4859,6 @@
           ],
           "ex": "Ayşe'ye söyledim.",
           "exEn": "I told Ayşe.",
-          "mode": "recognition",
           "ask": "Choose the standard spelling for to Ayşe. Ayşe / yön: ___."
         },
         {
@@ -4951,7 +4872,6 @@
           ],
           "ex": "Saat 3'te buluşalım.",
           "exEn": "Let's meet at three.",
-          "mode": "recognition",
           "ask": "Choose the standard spelling with a digit. Saat ___ buluşalım. (3)"
         },
         {
@@ -4965,7 +4885,6 @@
           ],
           "ex": "O Ankaralı.",
           "exEn": "He is from Ankara.",
-          "mode": "recognition",
           "ask": "Choose the derived word for someone from Ankara. O ___. (Ankara, memleket)"
         }
       ]
@@ -5121,7 +5040,6 @@
           ],
           "ex": "Ben uyumak istiyorum.",
           "exEn": "I want to sleep.",
-          "mode": "recognition",
           "ask": "Choose the form for I. Ben uyumak ___."
         },
         {
@@ -5135,7 +5053,6 @@
           ],
           "ex": "Kahve içmek istiyor.",
           "exEn": "She wants to drink coffee.",
-          "mode": "recognition",
           "ask": "Choose the infinitive. Kahve ___ istiyor. (içmek)"
         },
         {
@@ -5149,7 +5066,6 @@
           ],
           "ex": "Yürümek istiyor musun?",
           "exEn": "Do you want to walk?",
-          "mode": "recognition",
           "ask": "What is being asked? Yürümek istiyor musun?"
         }
       ]
@@ -5305,7 +5221,6 @@
           ],
           "ex": "Biz dün eve döndük.",
           "exEn": "We came back home yesterday.",
-          "mode": "recognition",
           "ask": "Choose the past for we. Biz dün eve ___. (dönmek)"
         },
         {
@@ -5319,7 +5234,6 @@
           ],
           "ex": "Sen su içtin.",
           "exEn": "You drank water.",
-          "mode": "recognition",
           "ask": "Choose the past for one listener. Sen su ___. (içmek)"
         },
         {
@@ -5333,7 +5247,6 @@
           ],
           "ex": "Ben seni gördüm.",
           "exEn": "I saw you.",
-          "mode": "recognition",
           "ask": "Choose the past for I. Ben seni ___. (görmek)"
         }
       ]
@@ -5489,7 +5402,6 @@
           ],
           "ex": "Çocuklar, lütfen içeri gelin.",
           "exEn": "Children, please come inside.",
-          "mode": "recognition",
           "ask": "Choose the instruction to the whole group. Çocuklar, lütfen içeri ___. (gelmek)"
         },
         {
@@ -5503,7 +5415,6 @@
           ],
           "ex": "Sen kapıyı açma.",
           "exEn": "You, don't open the door.",
-          "mode": "recognition",
           "ask": "Choose the familiar negative instruction. Sen kapıyı ___. (açmak, olumsuz)"
         },
         {
@@ -5517,7 +5428,6 @@
           ],
           "ex": "Lütfen burada bekleyin.",
           "exEn": "Please wait here.",
-          "mode": "recognition",
           "ask": "Choose the polite instruction. Lütfen burada ___. (beklemek)"
         }
       ]
@@ -5673,7 +5583,6 @@
           ],
           "ex": "Ali geldi. Ece de geldi.",
           "exEn": "Ali arrived. Ece arrived too.",
-          "mode": "recognition",
           "ask": "Which word adds Ece? Ali geldi. Ece ___ geldi."
         },
         {
@@ -5687,7 +5596,6 @@
           ],
           "ex": "Ekmek ve süt aldım.",
           "exEn": "I bought bread and milk.",
-          "mode": "recognition",
           "ask": "Choose the connector meaning and. Ekmek ___ süt aldım."
         },
         {
@@ -5701,7 +5609,6 @@
           ],
           "ex": "Soğuk ama güneşli.",
           "exEn": "It is cold but sunny.",
-          "mode": "recognition",
           "ask": "Choose the connector for a contrast. Soğuk ___ güneşli."
         }
       ]
@@ -5857,7 +5764,6 @@
           ],
           "ex": "Bana bir anahtar lazım.",
           "exEn": "I need a key.",
-          "mode": "recognition",
           "ask": "What does the speaker need? Bana bir anahtar lazım."
         },
         {
@@ -5871,7 +5777,6 @@
           ],
           "ex": "Bize bir sandalye lazım.",
           "exEn": "We need a chair.",
-          "mode": "recognition",
           "ask": "Choose the form that names us as the people who need it. ___ bir sandalye lazım. (we)"
         },
         {
@@ -5885,7 +5790,6 @@
           ],
           "ex": "Bir bilet gerek.",
           "exEn": "A ticket is needed.",
-          "mode": "recognition",
           "ask": "What does gerek express? Bir bilet gerek."
         }
       ]
@@ -6041,7 +5945,6 @@
           ],
           "ex": "Çocuk dışarıda.",
           "exEn": "The child is outside.",
-          "mode": "recognition",
           "ask": "What is çocuk? Çocuk dışarıda."
         },
         {
@@ -6055,7 +5958,6 @@
           ],
           "ex": "Bu anahtar benim.",
           "exEn": "This key is mine.",
-          "mode": "recognition",
           "ask": "Which object belongs to the speaker? Bu anahtar benim."
         },
         {
@@ -6069,7 +5971,6 @@
           ],
           "ex": "Lütfen kitabı getir.",
           "exEn": "Please bring the book.",
-          "mode": "recognition",
           "ask": "Choose the object form of book. Lütfen ___ getir. (kitap)"
         }
       ]
@@ -6225,7 +6126,6 @@
           ],
           "ex": "Saat bire çeyrek var.",
           "exEn": "It is quarter to one.",
-          "mode": "recognition",
           "ask": "Which time is this? Saat bire çeyrek var."
         },
         {
@@ -6239,7 +6139,6 @@
           ],
           "ex": "Saat yedi buçuk.",
           "exEn": "It is half past seven.",
-          "mode": "recognition",
           "ask": "Which time is this? Saat yedi buçuk."
         },
         {
@@ -6253,7 +6152,6 @@
           ],
           "ex": "Kırk iki lira verdim.",
           "exEn": "I gave forty-two lira.",
-          "mode": "recognition",
           "ask": "How much is this? Kırk iki lira."
         }
       ]
@@ -6409,7 +6307,6 @@
           ],
           "ex": "Annemin kız kardeşi benim teyzem.",
           "exEn": "My mother's sister is my maternal aunt.",
-          "mode": "recognition",
           "ask": "Choose the family term. Annemin kız kardeşi benim ___."
         },
         {
@@ -6423,7 +6320,6 @@
           ],
           "ex": "Babamın erkek kardeşi benim amcam.",
           "exEn": "My father's brother is my paternal uncle.",
-          "mode": "recognition",
           "ask": "Choose the family term. Babamın erkek kardeşi benim ___."
         },
         {
@@ -6437,7 +6333,6 @@
           ],
           "ex": "Ablam burada.",
           "exEn": "My older sister is here.",
-          "mode": "recognition",
           "ask": "Who is here? Ablam burada."
         }
       ]
@@ -6593,7 +6488,6 @@
           ],
           "ex": "Bir bardak süt istiyorum.",
           "exEn": "I would like a glass of milk.",
-          "mode": "recognition",
           "ask": "What is being ordered? Bir bardak süt istiyorum."
         },
         {
@@ -6607,7 +6501,6 @@
           ],
           "ex": "Menüde peynir var.",
           "exEn": "Cheese is on the menu.",
-          "mode": "recognition",
           "ask": "Which food is listed? Menüde peynir var."
         },
         {
@@ -6621,7 +6514,6 @@
           ],
           "ex": "Bir dilim ekmek aldım.",
           "exEn": "I took a slice of bread.",
-          "mode": "recognition",
           "ask": "What does the phrase describe? Bir dilim ekmek."
         }
       ]
@@ -6777,7 +6669,6 @@
           ],
           "ex": "Banyoda ayna var.",
           "exEn": "There is a mirror in the bathroom.",
-          "mode": "recognition",
           "ask": "Where is the mirror? Banyoda ayna var."
         },
         {
@@ -6791,7 +6682,6 @@
           ],
           "ex": "Oturma odası büyük.",
           "exEn": "The living room is large.",
-          "mode": "recognition",
           "ask": "Which room is described? Oturma odası büyük."
         },
         {
@@ -6805,7 +6695,6 @@
           ],
           "ex": "Kitabı rafa koydum.",
           "exEn": "I put the book on the shelf.",
-          "mode": "recognition",
           "ask": "Where did the speaker put the book? Kitabı rafa koydum."
         }
       ]
@@ -6961,7 +6850,6 @@
           ],
           "ex": "Lacivert bir etek aldım.",
           "exEn": "I bought a navy-blue skirt.",
-          "mode": "recognition",
           "ask": "Which color is specified? Lacivert bir etek."
         },
         {
@@ -6975,7 +6863,6 @@
           ],
           "ex": "Sarı bir araba gördüm.",
           "exEn": "I saw a yellow car.",
-          "mode": "recognition",
           "ask": "Which color is sarı? Sarı bir araba gördüm."
         },
         {
@@ -6989,7 +6876,6 @@
           ],
           "ex": "Yeşil ve mavi çok güzel.",
           "exEn": "Green and blue are very pretty.",
-          "mode": "recognition",
           "ask": "Which pair of colors is named? Yeşil ve mavi."
         }
       ]
@@ -7145,7 +7031,6 @@
           ],
           "ex": "Karnım ağrıyor.",
           "exEn": "My stomach hurts.",
-          "mode": "recognition",
           "ask": "Which part of the body is mentioned? Karnım ağrıyor."
         },
         {
@@ -7159,7 +7044,6 @@
           ],
           "ex": "Elimi yıkıyorum.",
           "exEn": "I am washing my hand.",
-          "mode": "recognition",
           "ask": "What is being washed? Elimi yıkıyorum."
         },
         {
@@ -7173,7 +7057,6 @@
           ],
           "ex": "Burnum iyi.",
           "exEn": "My nose is fine.",
-          "mode": "recognition",
           "ask": "Which body part is mentioned? Burnum iyi."
         }
       ]
@@ -7329,7 +7212,6 @@
           ],
           "ex": "Bu kazağı deneyebilir miyim?",
           "exEn": "May I try on this sweater?",
-          "mode": "recognition",
           "ask": "Which garment does the customer want to try? Bu kazağı deneyebilir miyim?"
         },
         {
@@ -7343,7 +7225,6 @@
           ],
           "ex": "Etek arıyorum.",
           "exEn": "I am looking for a skirt.",
-          "mode": "recognition",
           "ask": "What does the customer want? Etek arıyorum."
         },
         {
@@ -7357,7 +7238,6 @@
           ],
           "ex": "Gömlek dar.",
           "exEn": "The shirt is tight.",
-          "mode": "recognition",
           "ask": "What is the problem? Gömlek dar."
         }
       ]
@@ -7513,7 +7393,6 @@
           ],
           "ex": "Hava karlı.",
           "exEn": "It is snowy.",
-          "mode": "recognition",
           "ask": "What is the weather? Hava karlı."
         },
         {
@@ -7527,7 +7406,6 @@
           ],
           "ex": "Yağmur yağıyor.",
           "exEn": "It is raining.",
-          "mode": "recognition",
           "ask": "Choose the ordinary verb for rain. Yağmur ___."
         },
         {
@@ -7541,7 +7419,6 @@
           ],
           "ex": "Rüzgâr çok güçlü.",
           "exEn": "The wind is very strong.",
-          "mode": "recognition",
           "ask": "What is strong? Rüzgâr çok güçlü."
         }
       ]
@@ -7697,7 +7574,6 @@
           ],
           "ex": "Eczaneden ilaç aldım.",
           "exEn": "I got medicine from the pharmacy.",
-          "mode": "recognition",
           "ask": "Where did the speaker go? Eczaneden ilaç aldım."
         },
         {
@@ -7711,7 +7587,6 @@
           ],
           "ex": "Fırında ekmek var.",
           "exEn": "There is bread at the bakery.",
-          "mode": "recognition",
           "ask": "What place is meant? Fırında ekmek var."
         },
         {
@@ -7725,7 +7600,6 @@
           ],
           "ex": "Otobüs durağı nerede?",
           "exEn": "Where is the bus stop?",
-          "mode": "recognition",
           "ask": "What does the sign name? Otobüs durağı."
         }
       ]
@@ -7881,7 +7755,6 @@
           ],
           "ex": "Sola dönün.",
           "exEn": "Turn left.",
-          "mode": "recognition",
           "ask": "What should you do? Sola dönün."
         },
         {
@@ -7895,7 +7768,6 @@
           ],
           "ex": "Hastane sağda.",
           "exEn": "The hospital is on the right.",
-          "mode": "recognition",
           "ask": "Where is the hospital? Hastane sağda."
         },
         {
@@ -7909,7 +7781,6 @@
           ],
           "ex": "Düz gidin, sonra durun.",
           "exEn": "Go straight, then stop.",
-          "mode": "recognition",
           "ask": "Which movement comes first? Düz gidin."
         }
       ]
@@ -8065,7 +7936,6 @@
           ],
           "ex": "Ben aşçıyım.",
           "exEn": "I am a cook.",
-          "mode": "recognition",
           "ask": "What does the person do? Ben aşçıyım."
         },
         {
@@ -8079,7 +7949,6 @@
           ],
           "ex": "Şoför bizi bekliyor.",
           "exEn": "The driver is waiting for us.",
-          "mode": "recognition",
           "ask": "Who is waiting? Şoför bizi bekliyor."
         },
         {
@@ -8093,7 +7962,6 @@
           ],
           "ex": "Okulda öğretmenim.",
           "exEn": "I am a teacher at a school.",
-          "mode": "recognition",
           "ask": "What is the speaker's job? Okulda öğretmenim."
         }
       ]
@@ -8249,7 +8117,6 @@
           ],
           "ex": "Gelecek salı geliyorum.",
           "exEn": "I am coming next Tuesday.",
-          "mode": "recognition",
           "ask": "Which day is named? Gelecek salı."
         },
         {
@@ -8263,7 +8130,6 @@
           ],
           "ex": "İlkbaharda çiçekler açar.",
           "exEn": "Flowers bloom in spring.",
-          "mode": "recognition",
           "ask": "Which season is named? İlkbaharda çiçekler açar."
         },
         {
@@ -8277,7 +8143,6 @@
           ],
           "ex": "Bugün pazar, yarın pazartesi.",
           "exEn": "Today is Sunday and tomorrow is Monday.",
-          "mode": "recognition",
           "ask": "What day follows? Bugün pazar, yarın ___."
         }
       ]
@@ -8433,7 +8298,6 @@
           ],
           "ex": "Yeni masalar geldi.",
           "exEn": "The new tables arrived.",
-          "mode": "recognition",
           "ask": "Which objects are described? Yeni masalar."
         },
         {
@@ -8447,7 +8311,6 @@
           ],
           "ex": "Kısa bir yol biliyorum.",
           "exEn": "I know a short route.",
-          "mode": "recognition",
           "ask": "How is the route described? Kısa bir yol."
         },
         {
@@ -8461,7 +8324,6 @@
           ],
           "ex": "Çanta ağır.",
           "exEn": "The bag is heavy.",
-          "mode": "recognition",
           "ask": "Which quality is expressed? Çanta ağır."
         }
       ]
@@ -8617,7 +8479,6 @@
           ],
           "ex": "Seni görmek istedim.",
           "exEn": "I wanted to see you.",
-          "mode": "recognition",
           "ask": "Which action does this verb name? Görmek."
         },
         {
@@ -8631,7 +8492,6 @@
           ],
           "ex": "Eve gelmek istiyorum.",
           "exEn": "I want to come home.",
-          "mode": "recognition",
           "ask": "What does the phrase mean? Eve gelmek."
         },
         {
@@ -8645,7 +8505,6 @@
           ],
           "ex": "Kitap okumak güzel.",
           "exEn": "It is nice to read a book.",
-          "mode": "recognition",
           "ask": "Which action is this? Kitap okumak."
         }
       ]
@@ -8985,7 +8844,6 @@
           ],
           "ex": "Işık yandı.",
           "exEn": "The light came on.",
-          "mode": "recognition",
           "ask": "Choose the all-capital spelling. ışık"
         },
         {
@@ -8999,7 +8857,6 @@
           ],
           "ex": "Masada kir var.",
           "exEn": "There is dirt on the table.",
-          "mode": "recognition",
           "ask": "Compare the vowels from left to right. How does articulation change? kır — kir"
         },
         {
@@ -9013,7 +8870,6 @@
           ],
           "ex": "Kir çıktı.",
           "exEn": "The dirt came off.",
-          "mode": "recognition",
           "ask": "What does the dotted-i word mean? kir"
         }
       ]
@@ -10457,7 +10313,6 @@
           ],
           "ex": "Adım Eren.",
           "exEn": "My name is Eren.",
-          "mode": "recognition",
           "ask": "What information is given? Adım Eren."
         },
         {
@@ -10471,7 +10326,6 @@
           ],
           "ex": "Bursalıyım.",
           "exEn": "I come from Bursa.",
-          "mode": "recognition",
           "ask": "What does the speaker tell you? Bursalıyım."
         },
         {
@@ -10485,7 +10339,6 @@
           ],
           "ex": "Ankara'da yaşıyorum.",
           "exEn": "I live in Ankara.",
-          "mode": "recognition",
           "ask": "Which detail is given? Ankara'da yaşıyorum."
         }
       ]
@@ -10641,7 +10494,6 @@
           ],
           "ex": "Çikolatayı sevmem.",
           "exEn": "I do not like chocolate.",
-          "mode": "recognition",
           "ask": "What is the preference? Çikolatayı sevmem."
         },
         {
@@ -10655,7 +10507,6 @@
           ],
           "ex": "Yüzmeyi severim.",
           "exEn": "I like swimming.",
-          "mode": "recognition",
           "ask": "What does the speaker enjoy? Yüzmeyi severim."
         },
         {
@@ -10669,7 +10520,6 @@
           ],
           "ex": "Bu müzik hoşuma gidiyor.",
           "exEn": "I like this music.",
-          "mode": "recognition",
           "ask": "What does this reaction mean? Hoşuma gidiyor."
         }
       ]
@@ -10825,7 +10675,6 @@
           ],
           "ex": "Hesap lütfen.",
           "exEn": "The bill, please.",
-          "mode": "recognition",
           "ask": "What is the customer requesting? Hesap lütfen."
         },
         {
@@ -10839,7 +10688,6 @@
           ],
           "ex": "Çay var mı?",
           "exEn": "Is tea available?",
-          "mode": "recognition",
           "ask": "What does the customer want to know? Çay var mı?"
         },
         {
@@ -10853,7 +10701,6 @@
           ],
           "ex": "Kartla ödedim.",
           "exEn": "I paid by card.",
-          "mode": "recognition",
           "ask": "How did the customer pay? Kartla ödedim."
         }
       ]
@@ -11009,7 +10856,6 @@
           ],
           "ex": "Soyadınızı yazın.",
           "exEn": "Write your family name.",
-          "mode": "recognition",
           "ask": "What does this field request? Soyad"
         },
         {
@@ -11023,7 +10869,6 @@
           ],
           "ex": "Gezi çok güzeldi!",
           "exEn": "The trip was very good!",
-          "mode": "recognition",
           "ask": "What is this reaction? Çok güzeldi!"
         },
         {
@@ -11037,7 +10882,6 @@
           ],
           "ex": "Doğum tarihi nedir?",
           "exEn": "What is the date of birth?",
-          "mode": "recognition",
           "ask": "Which information does the label request? Doğum tarihi"
         }
       ]
@@ -11193,7 +11037,6 @@
           ],
           "ex": "Toplantı saat ikide.",
           "exEn": "The meeting is at two.",
-          "mode": "recognition",
           "ask": "What information should you pass on? Toplantı: saat 14.00."
         },
         {
@@ -11207,7 +11050,6 @@
           ],
           "ex": "Bilet yirmi lira.",
           "exEn": "The ticket costs twenty lira.",
-          "mode": "recognition",
           "ask": "Which message matches the sign? Bilet: 20 TL."
         },
         {
@@ -11221,7 +11063,6 @@
           ],
           "ex": "Toplantı kütüphanede.",
           "exEn": "The meeting is at the library.",
-          "mode": "recognition",
           "ask": "Which place does the notice give? Yer: kütüphane."
         }
       ]
@@ -11377,7 +11218,6 @@
           ],
           "ex": "Hoş bulduk, çok teşekkürler.",
           "exEn": "Thank you very much for the welcome.",
-          "mode": "recognition",
           "ask": "Choose the conventional guest response. Ev sahibi: Hoş geldiniz! Misafir: ___!"
         },
         {
@@ -11391,7 +11231,6 @@
           ],
           "ex": "Afiyet olsun!",
           "exEn": "Enjoy your meal!",
-          "mode": "recognition",
           "ask": "What do you wish someone who is eating? Biri yemek yiyor."
         },
         {
@@ -11405,7 +11244,6 @@
           ],
           "ex": "Rica ederim.",
           "exEn": "You're welcome.",
-          "mode": "recognition",
           "ask": "Choose the conventional reply. Teşekkür ederim."
         }
       ]
@@ -11561,7 +11399,6 @@
           ],
           "ex": "Nasılsınız, hocam?",
           "exEn": "How are you, teacher?",
-          "mode": "recognition",
           "ask": "Choose the polite greeting for a new teacher. Yeni bir öğretmene: ___?"
         },
         {
@@ -11575,7 +11412,6 @@
           ],
           "ex": "Sen hazır mısın?",
           "exEn": "Are you ready?",
-          "mode": "recognition",
           "ask": "Choose the form matching familiar sen. Bir yakın arkadaşa: Sen ___?"
         },
         {
@@ -11589,7 +11425,6 @@
           ],
           "ex": "Siz nerede oturuyorsunuz?",
           "exEn": "Where do you live?",
-          "mode": "recognition",
           "ask": "Choose the form matching siz. İki misafire: Siz nerede ___?"
         }
       ]
@@ -11745,7 +11580,6 @@
           ],
           "ex": "Ayşe Hanım, hoş geldiniz.",
           "exEn": "Welcome, Ms. Ayşe.",
-          "mode": "recognition",
           "ask": "Choose the usual respectful address with Hanım. ___, hoş geldiniz. (Ayşe)"
         },
         {
@@ -11759,7 +11593,6 @@
           ],
           "ex": "Ali Bey sizi bekliyor.",
           "exEn": "Mr. Ali is waiting for you.",
-          "mode": "recognition",
           "ask": "Choose the usual address with Bey. ___ sizi bekliyor. (Ali)"
         },
         {
@@ -11773,7 +11606,6 @@
           ],
           "ex": "Ece Hanım ile konuştum.",
           "exEn": "I spoke with Ms. Ece.",
-          "mode": "recognition",
           "ask": "How is the person referred to? Ece Hanım ile konuştum."
         }
       ]
@@ -11929,7 +11761,6 @@
           ],
           "ex": "İzmir'e gidiyorum.",
           "exEn": "I am going to İzmir.",
-          "mode": "recognition",
           "ask": "Choose the standard capitalized name. izmir →"
         },
         {
@@ -11943,7 +11774,6 @@
           ],
           "ex": "Işık kapalı.",
           "exEn": "The light is off.",
-          "mode": "recognition",
           "ask": "Capitalize the word without changing its vowels. ışık →"
         },
         {
@@ -11957,7 +11787,6 @@
           ],
           "ex": "Yarın görüşürüz.",
           "exEn": "See you tomorrow.",
-          "mode": "recognition",
           "ask": "Choose the standard Turkish spelling of the farewell meaning see you. Yarın ___!"
         }
       ]
@@ -12113,7 +11942,6 @@
           ],
           "ex": "Ben yarın gideceğim.",
           "exEn": "I will go tomorrow.",
-          "mode": "recognition",
           "ask": "Choose first-person singular future. Ben yarın ___. (gitmek)"
         },
         {
@@ -12127,7 +11955,6 @@
           ],
           "ex": "Biz sonra konuşacağız.",
           "exEn": "We will talk later.",
-          "mode": "recognition",
           "ask": "Choose the future for we. Biz sonra ___. (konuşmak)"
         },
         {
@@ -12141,7 +11968,6 @@
           ],
           "ex": "Ece ne yiyecek?",
           "exEn": "What will Ece eat?",
-          "mode": "recognition",
           "ask": "Choose the future form. Ece ne ___? (yemek, gelecek)"
         }
       ]
@@ -12297,7 +12123,6 @@
           ],
           "ex": "Ben hiç et yemem.",
           "exEn": "I never eat meat.",
-          "mode": "recognition",
           "ask": "Choose first-person singular negative habit. Ben hiç et ___. (yemek)"
         },
         {
@@ -12311,7 +12136,6 @@
           ],
           "ex": "Deniz her gün gelir.",
           "exEn": "Deniz comes every day.",
-          "mode": "recognition",
           "ask": "Choose the familiar aorist form. Deniz her gün ___. (gelmek)"
         },
         {
@@ -12325,7 +12149,6 @@
           ],
           "ex": "Her sabah yürürüz.",
           "exEn": "We walk every morning.",
-          "mode": "recognition",
           "ask": "Which meaning fits this habit? Her sabah yürürüz."
         }
       ]
@@ -12481,7 +12304,6 @@
           ],
           "ex": "Ben şu anda konuşamam.",
           "exEn": "I cannot speak right now.",
-          "mode": "recognition",
           "ask": "Choose the negative ability for I. Ben şu anda ___. (unable to speak)"
         },
         {
@@ -12495,7 +12317,6 @@
           ],
           "ex": "İçeri girebilir miyim?",
           "exEn": "May I come in?",
-          "mode": "recognition",
           "ask": "What permission is requested? İçeri girebilir miyim?"
         },
         {
@@ -12509,7 +12330,6 @@
           ],
           "ex": "Biz bunu yapabiliriz.",
           "exEn": "We can do this.",
-          "mode": "recognition",
           "ask": "Choose affirmative ability for we. Biz bunu ___. (able to do)"
         }
       ]
@@ -12665,7 +12485,6 @@
           ],
           "ex": "Ben erken çıkmalıyım.",
           "exEn": "I should leave early.",
-          "mode": "recognition",
           "ask": "Choose the form for I. Ben erken ___. (should leave)"
         },
         {
@@ -12679,7 +12498,6 @@
           ],
           "ex": "Gitmek zorundayız.",
           "exEn": "We have to go.",
-          "mode": "recognition",
           "ask": "What does zorundayız express? Gitmek zorundayız."
         },
         {
@@ -12693,7 +12511,6 @@
           ],
           "ex": "Bizim bilet almamız lazım.",
           "exEn": "We need to buy tickets.",
-          "mode": "recognition",
           "ask": "Choose the form agreeing with bizim. Bizim bilet ___ lazım."
         }
       ]
@@ -12849,7 +12666,6 @@
           ],
           "ex": "Biz de katılalım mı?",
           "exEn": "Shall we join too?",
-          "mode": "recognition",
           "ask": "Choose the shared suggestion. Biz de ___ mı? (katılmak)"
         },
         {
@@ -12863,7 +12679,6 @@
           ],
           "ex": "Ben size su getireyim mi?",
           "exEn": "Shall I bring you water?",
-          "mode": "recognition",
           "ask": "Choose the offer by one person. Ben size su ___ mi? (getirmek)"
         },
         {
@@ -12877,7 +12692,6 @@
           ],
           "ex": "Gidelim mi?",
           "exEn": "Shall we go?",
-          "mode": "recognition",
           "ask": "What does this question propose? Gidelim mi?"
         }
       ]
@@ -13033,7 +12847,6 @@
           ],
           "ex": "Ben o sırada yazıyordum.",
           "exEn": "I was writing at that moment.",
-          "mode": "recognition",
           "ask": "Choose the ongoing past for I. Ben o sırada ___. (yazmak)"
         },
         {
@@ -13047,7 +12860,6 @@
           ],
           "ex": "Biz yemek bekliyorduk.",
           "exEn": "We were waiting for food.",
-          "mode": "recognition",
           "ask": "Choose the ongoing past for we. Biz yemek ___. (beklemek, ongoing past)"
         },
         {
@@ -13061,7 +12873,6 @@
           ],
           "ex": "Sen eve yürüyordun.",
           "exEn": "You were walking home.",
-          "mode": "recognition",
           "ask": "Which time and person are expressed? Yürüyordun."
         }
       ]
@@ -13217,7 +13028,6 @@
           ],
           "ex": "Dün okuldaydım.",
           "exEn": "I was at school yesterday.",
-          "mode": "recognition",
           "ask": "Choose the whole past location form for I. Dün ___. (ben, okulda)"
         },
         {
@@ -13231,7 +13041,6 @@
           ],
           "ex": "Eskiden burada bir park vardı.",
           "exEn": "There used to be a park here.",
-          "mode": "recognition",
           "ask": "Choose the past existence form. Eskiden burada bir park ___."
         },
         {
@@ -13245,7 +13054,6 @@
           ],
           "ex": "O gün mutluyduk.",
           "exEn": "We were happy that day.",
-          "mode": "recognition",
           "ask": "Which time and person are expressed? Mutluyduk."
         }
       ]
@@ -13401,7 +13209,6 @@
           ],
           "ex": "Gece yağmur yağmış.",
           "exEn": "It seems it rained during the night.",
-          "mode": "recognition",
           "ask": "Nobody saw the rain. Choose the form that explicitly presents the past event as inferred from the wet grass. Çim ıslak. Gece yağmur ___."
         },
         {
@@ -13415,7 +13222,6 @@
           ],
           "ex": "Ali gelmiş, bana Ece söyledi.",
           "exEn": "I hear Ali came. Ece told me.",
-          "mode": "recognition",
           "ask": "Which reading fits the reported past? Ali gelmiş."
         },
         {
@@ -13429,7 +13235,6 @@
           ],
           "ex": "Ben çantamı trende unutmuşum.",
           "exEn": "I have just realized I left my bag on the train.",
-          "mode": "recognition",
           "ask": "Choose the first-person realization. Ben çantamı trende ___."
         }
       ]
@@ -13585,7 +13390,6 @@
           ],
           "ex": "Kedi masanın altında.",
           "exEn": "The cat is under the table.",
-          "mode": "recognition",
           "ask": "Choose the location. Kedi nerede? Masanın ___. (under)"
         },
         {
@@ -13599,7 +13403,6 @@
           ],
           "ex": "Anahtarı kutunun içine koyduk.",
           "exEn": "We put the key into the box.",
-          "mode": "recognition",
           "ask": "Choose the destination. Anahtarı kutunun ___ koyduk. (into)"
         },
         {
@@ -13613,7 +13416,6 @@
           ],
           "ex": "Kafe okulun karşısında.",
           "exEn": "The café is across from the school.",
-          "mode": "recognition",
           "ask": "Where is the café? Okulun karşısında."
         }
       ]
@@ -13769,7 +13571,6 @@
           ],
           "ex": "Dersten sonra eve gidiyoruz.",
           "exEn": "We go home after class.",
-          "mode": "recognition",
           "ask": "Choose the complete form required by sonra. ___ sonra eve gidiyoruz. (ders)"
         },
         {
@@ -13783,7 +13584,6 @@
           ],
           "ex": "Bana göre bu doğru.",
           "exEn": "In my opinion this is correct.",
-          "mode": "recognition",
           "ask": "Choose the pronoun form before göre. ___ göre bu doğru. (ben)"
         },
         {
@@ -13797,7 +13597,6 @@
           ],
           "ex": "Senin için aldım.",
           "exEn": "I bought it for you.",
-          "mode": "recognition",
           "ask": "Choose the pronoun form before için. ___ için aldım. (sen)"
         }
       ]
@@ -13953,7 +13752,6 @@
           ],
           "ex": "Bu ev ötekinden daha büyük.",
           "exEn": "This house is bigger than the other one.",
-          "mode": "recognition",
           "ask": "Choose the comparative. Bu ev ötekinden ___ büyük."
         },
         {
@@ -13967,7 +13765,6 @@
           ],
           "ex": "Üçü arasında en ucuzu bu.",
           "exEn": "Of the three, this is the cheapest.",
-          "mode": "recognition",
           "ask": "Choose the superlative. Üçü arasında ___ ucuzu bu."
         },
         {
@@ -13981,7 +13778,6 @@
           ],
           "ex": "Can benim kadar uzun.",
           "exEn": "Can is as tall as I am.",
-          "mode": "recognition",
           "ask": "How do the heights compare? Benim kadar uzun."
         }
       ]
@@ -14137,7 +13933,6 @@
           ],
           "ex": "Bu mektup sana.",
           "exEn": "This letter is for you.",
-          "mode": "recognition",
           "ask": "Choose the recipient. Bu mektup ___. (to you, familiar)"
         },
         {
@@ -14151,7 +13946,6 @@
           ],
           "ex": "Ece beni bekliyor.",
           "exEn": "Ece is waiting for me.",
-          "mode": "recognition",
           "ask": "Choose the direct object. Ece ___ bekliyor. (me)"
         },
         {
@@ -14165,7 +13959,6 @@
           ],
           "ex": "Para bende.",
           "exEn": "I have the money with me.",
-          "mode": "recognition",
           "ask": "Choose the location form. Para ___. (with me)"
         }
       ]
@@ -14321,7 +14114,6 @@
           ],
           "ex": "Ali otobüse bindi.",
           "exEn": "Ali got on the bus.",
-          "mode": "recognition",
           "ask": "Choose the case for boarding. Ali ___ bindi. (otobüs)"
         },
         {
@@ -14335,7 +14127,6 @@
           ],
           "ex": "Ece danstan hoşlanıyor.",
           "exEn": "Ece enjoys dancing.",
-          "mode": "recognition",
           "ask": "Choose the complement of hoşlanmak. Ece ___ hoşlanıyor. (dans)"
         },
         {
@@ -14349,7 +14140,6 @@
           ],
           "ex": "Ben ona inanıyorum.",
           "exEn": "I believe that person.",
-          "mode": "recognition",
           "ask": "Choose the form used with inanmak. Ben ___ inanıyorum. (o)"
         }
       ]
@@ -14505,7 +14295,6 @@
           ],
           "ex": "Benim erken gelmem gerek.",
           "exEn": "I need to come early.",
-          "mode": "recognition",
           "ask": "Choose the action marked for me. Benim erken ___ gerek. (gelmek)"
         },
         {
@@ -14519,7 +14308,6 @@
           ],
           "ex": "Senin okuman önemli.",
           "exEn": "Your reading is important.",
-          "mode": "recognition",
           "ask": "Choose the form agreeing with senin. Senin ___ önemli. (okumak)"
         },
         {
@@ -14533,7 +14321,6 @@
           ],
           "ex": "Bizim çıkmamız lazım.",
           "exEn": "We need to leave.",
-          "mode": "recognition",
           "ask": "Choose the form for our leaving. Bizim ___ lazım. (çıkmak)"
         }
       ]
@@ -14689,7 +14476,6 @@
           ],
           "ex": "Ben su almak için çıktım.",
           "exEn": "I went out to get water.",
-          "mode": "recognition",
           "ask": "The speaker performs both actions. Choose the verb. Ben su ___ için çıktım."
         },
         {
@@ -14703,7 +14489,6 @@
           ],
           "ex": "Senin girmen için kapıyı açtım.",
           "exEn": "I opened the door so you could come in.",
-          "mode": "recognition",
           "ask": "Who will enter? Choose the form for you. Senin ___ için kapıyı açtım. (girmek)"
         },
         {
@@ -14717,7 +14502,6 @@
           ],
           "ex": "Onun gelmesi için aradım.",
           "exEn": "I called so that person would come.",
-          "mode": "recognition",
           "ask": "Which translation correctly preserves the purpose and participants? Onun gelmesi için aradım."
         }
       ]
@@ -14873,7 +14657,6 @@
           ],
           "ex": "Dün kimse gelmedi.",
           "exEn": "Nobody came yesterday.",
-          "mode": "recognition",
           "ask": "Choose the verb for the intended negative statement. Dün kimse ___. (nobody came)"
         },
         {
@@ -14887,7 +14670,6 @@
           ],
           "ex": "Hiç denedin mi?",
           "exEn": "Have you ever tried it?",
-          "mode": "recognition",
           "ask": "What does hiç mean in this question? Hiç denedin mi?"
         },
         {
@@ -14901,7 +14683,6 @@
           ],
           "ex": "Hiçbir şey söylemedim.",
           "exEn": "I did not say anything.",
-          "mode": "recognition",
           "ask": "What is being denied? Hiçbir şey söylemedim."
         }
       ]
@@ -15057,7 +14838,6 @@
           ],
           "ex": "Sessizce çıktı.",
           "exEn": "This person went out quietly.",
-          "mode": "recognition",
           "ask": "How did the person leave? Sessizce çıktı."
         },
         {
@@ -15071,7 +14851,6 @@
           ],
           "ex": "Doktor olarak çalışıyor.",
           "exEn": "This person works as a doctor.",
-          "mode": "recognition",
           "ask": "Choose the word that identifies a professional role. Doktor ___ çalışıyor."
         },
         {
@@ -15085,7 +14864,6 @@
           ],
           "ex": "Kısaca anlat.",
           "exEn": "Explain briefly.",
-          "mode": "recognition",
           "ask": "What kind of explanation is wanted? Kısaca anlat."
         }
       ]
@@ -15241,7 +15019,6 @@
           ],
           "ex": "Şekersiz olsun.",
           "exEn": "I'd like it without sugar.",
-          "mode": "recognition",
           "ask": "Which word expresses without sugar? Kahveye şeker koymayın. ___ olsun."
         },
         {
@@ -15255,7 +15032,6 @@
           ],
           "ex": "Kitapçı erken açıyor.",
           "exEn": "The bookseller opens early.",
-          "mode": "recognition",
           "ask": "Choose the person word. Kitap satan kişi: ___."
         },
         {
@@ -15269,7 +15045,6 @@
           ],
           "ex": "Bu yemek tuzlu.",
           "exEn": "This food is salty.",
-          "mode": "recognition",
           "ask": "Which meaning does the ending contribute? Tuzlu."
         }
       ]
@@ -15425,7 +15200,6 @@
           ],
           "ex": "Sen dün geldin mi?",
           "exEn": "Did you come yesterday?",
-          "mode": "recognition",
           "ask": "Choose the particle after the marked past. Sen dün geldin ___?"
         },
         {
@@ -15439,7 +15213,6 @@
           ],
           "ex": "Sen yarın gelecek misin?",
           "exEn": "Will you come tomorrow?",
-          "mode": "recognition",
           "ask": "Choose the question for one listener. Sen yarın gelecek ___?"
         },
         {
@@ -15453,7 +15226,6 @@
           ],
           "ex": "Toplantı bugün, değil mi?",
           "exEn": "The meeting is today, isn't it?",
-          "mode": "recognition",
           "ask": "What does the speaker seek? Toplantı bugün, değil mi?"
         }
       ]
@@ -15609,7 +15381,6 @@
           ],
           "ex": "Bize yardım ettiler.",
           "exEn": "They helped us.",
-          "mode": "recognition",
           "ask": "Choose the verb paired with yardım. Bize yardım ___. (they helped)"
         },
         {
@@ -15623,7 +15394,6 @@
           ],
           "ex": "Sonunda karar verdik.",
           "exEn": "We finally decided.",
-          "mode": "recognition",
           "ask": "Complete the expression for we made a decision. Sonunda karar ___. (we decided)"
         },
         {
@@ -15637,7 +15407,6 @@
           ],
           "ex": "Dün hasta oldu.",
           "exEn": "This person became ill yesterday.",
-          "mode": "recognition",
           "ask": "What does olmak express here? Hasta oldu."
         }
       ]
@@ -15793,7 +15562,6 @@
           ],
           "ex": "Kilosu elli lira.",
           "exEn": "It costs fifty lira per kilo.",
-          "mode": "recognition",
           "ask": "What price is quoted? Kilosu elli lira."
         },
         {
@@ -15807,7 +15575,6 @@
           ],
           "ex": "Bugün indirim var.",
           "exEn": "There is a discount today.",
-          "mode": "recognition",
           "ask": "What does the sign mean? İndirim var."
         },
         {
@@ -15821,7 +15588,6 @@
           ],
           "ex": "Fişinizi alın, lütfen.",
           "exEn": "Please take your receipt.",
-          "mode": "recognition",
           "ask": "What is the cashier asking you to do? Fişinizi alın."
         }
       ]
@@ -15977,7 +15743,6 @@
           ],
           "ex": "Otobüsten indim.",
           "exEn": "I got off the bus.",
-          "mode": "recognition",
           "ask": "Which movement took place? Otobüsten indim."
         },
         {
@@ -15991,7 +15756,6 @@
           ],
           "ex": "Vapura binin.",
           "exEn": "Board the ferry.",
-          "mode": "recognition",
           "ask": "What does the instruction say? Vapura binin."
         },
         {
@@ -16005,7 +15769,6 @@
           ],
           "ex": "Metroya aktarma yapacağız.",
           "exEn": "We will transfer to the metro.",
-          "mode": "recognition",
           "ask": "What will the travelers do? Aktarma yapacağız."
         }
       ]
@@ -16161,7 +15924,6 @@
           ],
           "ex": "Ateşim var.",
           "exEn": "I have a fever.",
-          "mode": "recognition",
           "ask": "Which symptom is described? Ateşim var."
         },
         {
@@ -16175,7 +15937,6 @@
           ],
           "ex": "Çok öksürüyorum.",
           "exEn": "I am coughing a lot.",
-          "mode": "recognition",
           "ask": "Which symptom does the person report? Çok öksürüyorum."
         },
         {
@@ -16189,7 +15950,6 @@
           ],
           "ex": "Geçmiş olsun, yakında görüşürüz.",
           "exEn": "I hope you feel better. See you soon.",
-          "mode": "recognition",
           "ask": "Choose the customary recovery wish. Arkadaşın hasta."
         }
       ]
@@ -16345,7 +16105,6 @@
           ],
           "ex": "Sabahları kahvaltı ederim.",
           "exEn": "I have breakfast in the mornings.",
-          "mode": "recognition",
           "ask": "Which routine is described? Sabahları kahvaltı ederim."
         },
         {
@@ -16359,7 +16118,6 @@
           ],
           "ex": "Her akşam dişlerimi fırçalarım.",
           "exEn": "I brush my teeth every evening.",
-          "mode": "recognition",
           "ask": "What is the activity? Dişlerimi fırçalarım."
         },
         {
@@ -16373,7 +16131,6 @@
           ],
           "ex": "Hafta içi çalışırım.",
           "exEn": "I work on weekdays.",
-          "mode": "recognition",
           "ask": "When does the routine happen? Hafta içi."
         }
       ]
@@ -16529,7 +16286,6 @@
           ],
           "ex": "Maç izliyorum.",
           "exEn": "I am watching a match.",
-          "mode": "recognition",
           "ask": "What is the speaker doing? Maç izliyorum."
         },
         {
@@ -16543,7 +16299,6 @@
           ],
           "ex": "Takımım kazandı.",
           "exEn": "My team won.",
-          "mode": "recognition",
           "ask": "What result is reported? Takımım kazandı."
         },
         {
@@ -16557,7 +16312,6 @@
           ],
           "ex": "Satranç oynayalım mı?",
           "exEn": "Shall we play chess?",
-          "mode": "recognition",
           "ask": "Which activity is suggested? Satranç oynayalım mı?"
         }
       ]
@@ -16713,7 +16467,6 @@
           ],
           "ex": "Gözlüklü bir kadın geldi.",
           "exEn": "A woman wearing glasses arrived.",
-          "mode": "recognition",
           "ask": "Which identifying feature is given? Gözlüklü bir kadın."
         },
         {
@@ -16727,7 +16480,6 @@
           ],
           "ex": "O uzun boylu.",
           "exEn": "That person is tall.",
-          "mode": "recognition",
           "ask": "Which quality does the phrase express? Uzun boylu."
         },
         {
@@ -16741,7 +16493,6 @@
           ],
           "ex": "Ablam çok sabırlı.",
           "exEn": "My older sister is very patient.",
-          "mode": "recognition",
           "ask": "Which character trait is described? Çok sabırlı."
         }
       ]
@@ -16897,7 +16648,6 @@
           ],
           "ex": "Evde canım sıkılıyor.",
           "exEn": "I am bored at home.",
-          "mode": "recognition",
           "ask": "Which feeling is expressed? Canım sıkılıyor."
         },
         {
@@ -16911,7 +16661,6 @@
           ],
           "ex": "Ali bana kızdı.",
           "exEn": "Ali got angry with me.",
-          "mode": "recognition",
           "ask": "Choose the target of anger. Ali ___ kızdı. (ben)"
         },
         {
@@ -16925,7 +16674,6 @@
           ],
           "ex": "Köpeklerden korkuyorum.",
           "exEn": "I am afraid of dogs.",
-          "mode": "recognition",
           "ask": "Choose the source of fear. ___ korkuyorum. (köpekler)"
         }
       ]
@@ -17081,7 +16829,6 @@
           ],
           "ex": "Ormanda yürüdük.",
           "exEn": "We walked in the forest.",
-          "mode": "recognition",
           "ask": "Which landscape is named? Orman."
         },
         {
@@ -17095,7 +16842,6 @@
           ],
           "ex": "Bir kelebek gördük.",
           "exEn": "We saw a butterfly.",
-          "mode": "recognition",
           "ask": "Which animal did they see? Kelebek gördük."
         },
         {
@@ -17109,7 +16855,6 @@
           ],
           "ex": "Gölün kıyısında oturduk.",
           "exEn": "We sat on the shore of the lake.",
-          "mode": "recognition",
           "ask": "Where did they sit? Gölün kıyısında."
         }
       ]
@@ -17817,7 +17562,6 @@
           ],
           "ex": "Gelmedim çünkü işim vardı.",
           "exEn": "I didn't come because I had work.",
-          "mode": "recognition",
           "ask": "Choose the reason connector. Gelmedim ___ işim vardı."
         },
         {
@@ -17831,7 +17575,6 @@
           ],
           "ex": "Yol kapalıydı. O yüzden geç kaldık.",
           "exEn": "The road was closed. That is why we were late.",
-          "mode": "recognition",
           "ask": "Choose the result connector. Yol kapalıydı. ___ geç kaldık."
         },
         {
@@ -17845,7 +17588,6 @@
           ],
           "ex": "Önce yazdık, sonra okuduk.",
           "exEn": "First we wrote, then we read.",
-          "mode": "recognition",
           "ask": "Choose the time connector. Önce yazdık, ___ okuduk."
         }
       ]
@@ -18001,7 +17743,6 @@
           ],
           "ex": "Kahve içelim mi?",
           "exEn": "Shall we have coffee?",
-          "mode": "recognition",
           "ask": "What is being proposed? Kahve içelim mi?"
         },
         {
@@ -18015,7 +17756,6 @@
           ],
           "ex": "Saat beş bana uyar.",
           "exEn": "Five works for me.",
-          "mode": "recognition",
           "ask": "Is the proposed time convenient? Saat beş bana uyar."
         },
         {
@@ -18029,7 +17769,6 @@
           ],
           "ex": "Bugün gelemem, yarın olur mu?",
           "exEn": "I can't come today. Would tomorrow work?",
-          "mode": "recognition",
           "ask": "What change does the speaker suggest? Bugün gelemem, yarın olur mu?"
         }
       ]
@@ -18185,7 +17924,6 @@
           ],
           "ex": "Ürün sepete eklendi.",
           "exEn": "The item was added to the cart.",
-          "mode": "recognition",
           "ask": "Which stage is confirmed? Sepete eklendi."
         },
         {
@@ -18199,7 +17937,6 @@
           ],
           "ex": "Ödeme başarısız oldu.",
           "exEn": "The payment failed.",
-          "mode": "recognition",
           "ask": "What happened? Ödeme başarısız oldu."
         },
         {
@@ -18213,7 +17950,6 @@
           ],
           "ex": "Teslimat adresini kontrol edin.",
           "exEn": "Check the delivery address.",
-          "mode": "recognition",
           "ask": "What does this field ask for? Teslimat adresi."
         }
       ]
@@ -18369,7 +18105,6 @@
           ],
           "ex": "Ders yarın saat dokuzda.",
           "exEn": "Class is tomorrow at nine.",
-          "mode": "recognition",
           "ask": "Which summary preserves both details? İlan: Ders yarın saat 9'da."
         },
         {
@@ -18383,7 +18118,6 @@
           ],
           "ex": "Ece otobüsün gecikeceğini söylüyor.",
           "exEn": "Ece says the bus will be late.",
-          "mode": "recognition",
           "ask": "Which report preserves the message? Ece: Otobüs gecikecek."
         },
         {
@@ -18397,7 +18131,6 @@
           ],
           "ex": "Bugün kapalıymış.",
           "exEn": "I hear it is closed today.",
-          "mode": "recognition",
           "ask": "Which main point should you pass on? Kapıda “bugün kapalı” yazıyor."
         }
       ]
@@ -18553,7 +18286,6 @@
           ],
           "ex": "Ben okuyayım, sen yaz.",
           "exEn": "Let me read and you write.",
-          "mode": "recognition",
           "ask": "What does the speaker offer to do? Ben okuyayım."
         },
         {
@@ -18567,7 +18299,6 @@
           ],
           "ex": "Sen ne dersin, Ali?",
           "exEn": "What do you think, Ali?",
-          "mode": "recognition",
           "ask": "What is the speaker inviting? Sen ne dersin?"
         },
         {
@@ -18581,7 +18312,6 @@
           ],
           "ex": "Birlikte bakalım.",
           "exEn": "Let's look together.",
-          "mode": "recognition",
           "ask": "Which next step is suggested? Birlikte bakalım."
         }
       ]
@@ -18737,7 +18467,6 @@
           ],
           "ex": "Önce yedim, sonra çıktım.",
           "exEn": "I ate first and then went out.",
-          "mode": "recognition",
           "ask": "Which order is reported? Önce yedim, sonra çıktım."
         },
         {
@@ -18751,7 +18480,6 @@
           ],
           "ex": "Dün biz eve erken döndük.",
           "exEn": "We returned home early yesterday.",
-          "mode": "recognition",
           "ask": "Choose the finished action for we. Dün biz eve erken ___."
         },
         {
@@ -18765,7 +18493,6 @@
           ],
           "ex": "Sonunda eve geldim.",
           "exEn": "Finally I came home.",
-          "mode": "recognition",
           "ask": "Where does this event sit in the account? Sonunda eve geldim."
         }
       ]
@@ -18921,7 +18648,6 @@
           ],
           "ex": "Başın sağ olsun, yanındayım.",
           "exEn": "My condolences. I am here for you.",
-          "mode": "recognition",
           "ask": "Choose the appropriate condolence for a friend. Arkadaşının yakını vefat etti."
         },
         {
@@ -18935,7 +18661,6 @@
           ],
           "ex": "Çok güzeldi, elinize sağlık.",
           "exEn": "It was lovely. Thank you for making it.",
-          "mode": "recognition",
           "ask": "What might a guest say after the meal? Ev sahibi yemek hazırladı."
         },
         {
@@ -18949,7 +18674,6 @@
           ],
           "ex": "Yeni dükkânın hayırlı olsun.",
           "exEn": "Best wishes for your new shop.",
-          "mode": "recognition",
           "ask": "Which response fits this news? Yeni bir dükkân açtım."
         }
       ]
@@ -19105,7 +18829,6 @@
           ],
           "ex": "Kapıyı açar mısınız?",
           "exEn": "Would you open the door?",
-          "mode": "recognition",
           "ask": "Choose the polite request to a stranger. Bir yabancıya: Kapıyı ___?"
         },
         {
@@ -19119,7 +18842,6 @@
           ],
           "ex": "Kusura bakma, unuttum.",
           "exEn": "Sorry, I forgot.",
-          "mode": "recognition",
           "ask": "Choose the familiar apology. Yakın arkadaşına küçük bir hata için: ___."
         },
         {
@@ -19133,7 +18855,6 @@
           ],
           "ex": "Önemli değil, herkes hata yapar.",
           "exEn": "It's all right, everyone makes mistakes.",
-          "mode": "recognition",
           "ask": "Choose the reassuring reply. Özür dilerim."
         }
       ]
@@ -19289,7 +19010,6 @@
           ],
           "ex": "Tamam, gelirim.",
           "exEn": "Okay, I will come.",
-          "mode": "recognition",
           "ask": "Which standard word matches the chat abbreviation? tmm"
         },
         {
@@ -19303,7 +19023,6 @@
           ],
           "ex": "Ne haber, Ece?",
           "exEn": "What's up, Ece?",
-          "mode": "recognition",
           "ask": "Expand the friendly greeting. nbr"
         },
         {
@@ -19317,7 +19036,6 @@
           ],
           "ex": "Selam, buradayım.",
           "exEn": "Hi, I am here.",
-          "mode": "recognition",
           "ask": "What does this opening mean? slm"
         }
       ]
@@ -19473,7 +19191,6 @@
           ],
           "ex": "Ali amca komşumuz.",
           "exEn": "Ali amca is our neighbor.",
-          "mode": "recognition",
           "ask": "What can this address express? Mahallede komşuya “Ali amca” deniyor."
         },
         {
@@ -19487,7 +19204,6 @@
           ],
           "ex": "Hocam, sizi dinliyorum.",
           "exEn": "Teacher, I am listening.",
-          "mode": "recognition",
           "ask": "Choose the conventional respectful address. Öğretmene sesleniyorsun."
         },
         {
@@ -19501,7 +19217,6 @@
           ],
           "ex": "Affedersiniz, yardım eder misiniz?",
           "exEn": "Excuse me, would you help me?",
-          "mode": "recognition",
           "ask": "Choose the least familiar opening. Hiç tanımadığın birine resmî bir ortamda sesleniyorsun."
         }
       ]
@@ -19657,7 +19372,6 @@
           ],
           "ex": "Gelecekte hemşire olacağım.",
           "exEn": "I will become a nurse in the future.",
-          "mode": "recognition",
           "ask": "Choose the future for I. Gelecekte hemşire ___. (ben)"
         },
         {
@@ -19671,7 +19385,6 @@
           ],
           "ex": "İyi bir dinleyici olmak istiyorum.",
           "exEn": "I want to be a good listener.",
-          "mode": "recognition",
           "ask": "Choose the infinitive. İyi bir dinleyici ___ istiyorum."
         },
         {
@@ -19685,7 +19398,6 @@
           ],
           "ex": "Yarın toplantı olacak.",
           "exEn": "There will be a meeting tomorrow.",
-          "mode": "recognition",
           "ask": "What time does the existence statement describe? Yarın toplantı olacak."
         }
       ]
@@ -19841,7 +19553,6 @@
           ],
           "ex": "Ali burada beklesin.",
           "exEn": "Let Ali wait here.",
-          "mode": "recognition",
           "ask": "Choose the instruction about Ali. Ali burada ___. (let him wait)"
         },
         {
@@ -19855,7 +19566,6 @@
           ],
           "ex": "Onlar da duysunlar.",
           "exEn": "Let them hear too.",
-          "mode": "recognition",
           "ask": "Who is meant to hear? Onlar da duysunlar."
         },
         {
@@ -19869,7 +19579,6 @@
           ],
           "ex": "Burada sigara içmeyiniz.",
           "exEn": "Please do not smoke here.",
-          "mode": "recognition",
           "ask": "As a register comparison, what does this formal sign tell readers? Sigara içmeyiniz."
         }
       ]
@@ -20025,7 +19734,6 @@
           ],
           "ex": "Üç gündür buradayım.",
           "exEn": "I have been here for three days.",
-          "mode": "recognition",
           "ask": "What time relation is expressed? Üç gündür buradayım."
         },
         {
@@ -20039,7 +19747,6 @@
           ],
           "ex": "Saat ikiden beri bekliyorum.",
           "exEn": "I have been waiting since two o'clock.",
-          "mode": "recognition",
           "ask": "Choose the word for an ongoing action from a starting time. Saat ikiden ___ bekliyorum."
         },
         {
@@ -20053,7 +19760,6 @@
           ],
           "ex": "İki saat önce çıktım.",
           "exEn": "I went out two hours ago.",
-          "mode": "recognition",
           "ask": "When did this completed action happen? İki saat önce çıktım."
         }
       ]
@@ -20209,7 +19915,6 @@
           ],
           "ex": "Herkese ikişer bilet verdik.",
           "exEn": "We gave two tickets to each person.",
-          "mode": "recognition",
           "ask": "How are the tickets distributed? Herkese ikişer bilet."
         },
         {
@@ -20223,7 +19928,6 @@
           ],
           "ex": "Dördüncü gün döndük.",
           "exEn": "We came back on the fourth day.",
-          "mode": "recognition",
           "ask": "Which position is named? Dördüncü gün."
         },
         {
@@ -20237,7 +19941,6 @@
           ],
           "ex": "Fiyat yüzde yirmi arttı.",
           "exEn": "The price increased by twenty percent.",
-          "mode": "recognition",
           "ask": "What amount does the phrase mean? Yüzde yirmi."
         }
       ]
@@ -20393,7 +20096,6 @@
           ],
           "ex": "Size de iyi bayramlar!",
           "exEn": "Happy holidays to you too!",
-          "mode": "recognition",
           "ask": "Choose a conventional reply. Bayram mesajı geldi: İyi bayramlar!"
         },
         {
@@ -20407,7 +20109,6 @@
           ],
           "ex": "İnşallah yetişiriz.",
           "exEn": "I hope we make it in time.",
-          "mode": "recognition",
           "ask": "What attitude does the speaker express? İnşallah yetişiriz."
         },
         {
@@ -20421,7 +20122,6 @@
           ],
           "ex": "Cumhuriyet Bayramı kutlu olsun.",
           "exEn": "Happy Republic Day.",
-          "mode": "recognition",
           "ask": "Which occasion is named? Cumhuriyet Bayramı."
         }
       ]
@@ -20577,7 +20277,6 @@
           ],
           "ex": "Elli kişi geldi.",
           "exEn": "Fifty people arrived.",
-          "mode": "recognition",
           "ask": "How do the two words differ in meaning? elli — eli"
         },
         {
@@ -20591,7 +20290,6 @@
           ],
           "ex": "Bu onun hakkı.",
           "exEn": "This is his right.",
-          "mode": "recognition",
           "ask": "Complete “This is his right” with the standard possessive form. Bu onun ___. (hak)"
         },
         {
@@ -20605,7 +20303,6 @@
           ],
           "ex": "Bu hissi tanıyorum.",
           "exEn": "I recognize this feeling.",
-          "mode": "recognition",
           "ask": "Complete “I recognize this feeling” using the definite object form. Bu ___ tanıyorum. (his)"
         }
       ]

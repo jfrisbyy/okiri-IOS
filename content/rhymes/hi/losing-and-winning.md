@@ -3,7 +3,7 @@
 ## Original text
 
     मन के हारे हार है, मन के जीते जीत ।
-    कहै कबीर पिउ पाइये, मनहीं की परतीत ॥
+    कहै कबीर पिउ पाइये, मनहीँ की परतीत ॥
 
 ## Source
 
@@ -26,4 +26,4 @@ Independent review: RIGHTS-OK for the historical words and their exact match to 
 
 ## Flags
 
-[I] historical devotional Hindi / Sant poetry, period spelling, not modern Hindi prose, original sacred-poetry context, the Beloved is spiritual; outcomes are not a measure of a learner’s willpower. Editorial form: verse.
+[I] historical devotional Hindi / Sant poetry, period spelling, not modern Hindi prose, original sacred-poetry context, the Beloved is spiritual; outcomes are not a measure of a learner’s willpower. Editorial form: verse, chandrabindu as printed.

@@ -5,7 +5,7 @@
   {
    "id": "choose-your-words",
    "kind": "poem",
-   "title": "बोलै बोल बिचारि के, बैठै ठौर सँभारि",
+   "title": "बोलै बोल बिचारि कै, बैठै ठौर सँभारि",
    "title_en": "Choose your words",
    "author": "Kabir, traditional attribution",
    "source": {
@@ -59,7 +59,7 @@
   {
    "id": "gold-and-glass",
    "kind": "poem",
-   "title": "कबीर लज्जा लोक की, बोलै नाहीं साँच",
+   "title": "कबीर लज्जा लोक की, बोलै नाहीँ साँच",
    "title_en": "Gold and glass",
    "author": "Kabir, traditional attribution",
    "source": {
@@ -76,7 +76,8 @@
    "sensitivity": [
     "historical devotional Hindi / Sant poetry",
     "period spelling, not modern Hindi prose",
-    "original sacred-poetry context"
+    "original sacred-poetry context",
+    "chandrabindu as printed"
    ],
    "note_en": "Verse. Read the exact text and literal gloss in content/rhymes/hi/gold-and-glass.md. B1 is a provisional reading estimate.",
    "status": "candidate",
@@ -103,7 +104,8 @@
     "historical devotional Hindi / Sant poetry",
     "period spelling, not modern Hindi prose",
     "original sacred-poetry context",
-    "the Beloved is spiritual; outcomes are not a measure of a learner’s willpower"
+    "the Beloved is spiritual; outcomes are not a measure of a learner’s willpower",
+    "chandrabindu as printed"
    ],
    "note_en": "Verse. Read the exact text and literal gloss in content/rhymes/hi/losing-and-winning.md. B1 is a provisional reading estimate.",
    "status": "candidate",
@@ -156,7 +158,8 @@
    "sensitivity": [
     "historical devotional Hindi / Sant poetry",
     "period spelling, not modern Hindi prose",
-    "original sacred-poetry context"
+    "original sacred-poetry context",
+    "chandrabindu as printed"
    ],
    "note_en": "Verse. Read the exact text and literal gloss in content/rhymes/hi/sharing-a-piece-of-bread.md. B1 is a provisional reading estimate.",
    "status": "candidate",
@@ -183,7 +186,8 @@
     "historical devotional Hindi / Sant poetry",
     "period spelling, not modern Hindi prose",
     "original sacred-poetry context",
-    "reference to the Lord"
+    "reference to the Lord",
+    "chandrabindu as printed"
    ],
    "note_en": "Verse. Read the exact text and literal gloss in content/rhymes/hi/the-ant-and-the-elephant.md. B1 is a provisional reading estimate.",
    "status": "candidate",
@@ -192,7 +196,7 @@
   {
    "id": "the-colours-of-the-mind",
    "kind": "poem",
-   "title": "मन के बहुतक रंग हैं, छिन छिन बदलै सोय",
+   "title": "मन के बहुतक रँग हैं, छिन छिन बदलै सोय",
    "title_en": "The colours of the mind",
    "author": "Kabir, traditional attribution",
    "source": {
@@ -209,7 +213,8 @@
    "sensitivity": [
     "historical devotional Hindi / Sant poetry",
     "period spelling, not modern Hindi prose",
-    "original sacred-poetry context"
+    "original sacred-poetry context",
+    "chandrabindu as printed"
    ],
    "note_en": "Verse. Read the exact text and literal gloss in content/rhymes/hi/the-colours-of-the-mind.md. B1 is a provisional reading estimate.",
    "status": "candidate",
@@ -236,7 +241,8 @@
     "historical devotional Hindi / Sant poetry",
     "period spelling, not modern Hindi prose",
     "original sacred-poetry context",
-    "discuss the imagery without ranking or shaming children"
+    "discuss the imagery without ranking or shaming children",
+    "chandrabindu as printed"
    ],
    "note_en": "Verse. Read the exact text and literal gloss in content/rhymes/hi/the-date-palm.md. B1 is a provisional reading estimate.",
    "status": "candidate",
@@ -316,7 +322,8 @@
    "sensitivity": [
     "historical devotional Hindi / Sant poetry",
     "period spelling, not modern Hindi prose",
-    "original sacred-poetry context"
+    "original sacred-poetry context",
+    "chandrabindu as printed"
    ],
    "note_en": "Verse. Read the exact text and literal gloss in content/rhymes/hi/the-river-and-the-gift.md. B1 is a provisional reading estimate.",
    "status": "candidate",
@@ -368,7 +375,8 @@
    "sensitivity": [
     "historical devotional Hindi / Sant poetry",
     "period spelling, not modern Hindi prose",
-    "original sacred-poetry context"
+    "original sacred-poetry context",
+    "chandrabindu as printed"
    ],
    "note_en": "Verse. Read the exact text and literal gloss in content/rhymes/hi/water-in-a-boat.md. B1 is a provisional reading estimate.",
    "status": "candidate",

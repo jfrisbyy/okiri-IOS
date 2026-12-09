@@ -3,7 +3,7 @@
 ## Original text
 
     दान दिये धन ना घटै, नदी न घटै नीर ।
-    अपनी आँखों देखिये, यों कथि कहै कबीर ॥
+    अपनी आँखोँ देखिये, योँ कथि कहै कबीर ॥
 
 ## Source
 
@@ -26,4 +26,4 @@ Independent review: RIGHTS-OK for the historical words and their exact match to 
 
 ## Flags
 
-[I] historical devotional Hindi / Sant poetry, period spelling, not modern Hindi prose, original sacred-poetry context. Editorial form: verse.
+[I] historical devotional Hindi / Sant poetry, period spelling, not modern Hindi prose, original sacred-poetry context. Editorial form: verse, chandrabindu as printed.

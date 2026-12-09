@@ -3,7 +3,7 @@
 ## Original text
 
     बड़ा हुआ तो क्या हुआ, जैसे पेड़ खजूर ।
-    पंथी को छाया नहीं, फल लागै अति दूर ॥
+    पंथी को छाया नहीँ, फल लागै अति दूर ॥
 
 ## Source
 
@@ -26,4 +26,4 @@ Independent review: RIGHTS-OK for the historical words and their exact match to 
 
 ## Flags
 
-[I] historical devotional Hindi / Sant poetry, period spelling, not modern Hindi prose, original sacred-poetry context, discuss the imagery without ranking or shaming children. Editorial form: verse.
+[I] historical devotional Hindi / Sant poetry, period spelling, not modern Hindi prose, original sacred-poetry context, discuss the imagery without ranking or shaming children. Editorial form: verse, chandrabindu as printed.

@@ -6829,7 +6829,8 @@
             "i",
             "o"
           ],
-          "ask": "Which vowel occurs twice in this word? «casa»"
+          "ask": "Which vowel occurs twice in this word? «casa»",
+          "mode": "recognition"
         },
         {
           "id": "five-vowels.p2",
@@ -6842,20 +6843,22 @@
             "u",
             "e"
           ],
-          "ask": "Which vowel is in the middle of this word? «pan»"
+          "ask": "Which vowel is in the middle of this word? «pan»",
+          "mode": "recognition"
         },
         {
           "id": "five-vowels.p3",
           "fr": "piso / peso",
-          "en": "i por e",
+          "en": "i becomes e",
           "ex": "La primera vocal cambia de i a e.",
           "exEn": "The first vowel changes from i to e.",
           "options": [
-            "s por z",
-            "o por u",
-            "p por b"
+            "s becomes z",
+            "o becomes u",
+            "p becomes b"
           ],
-          "ask": "How does the first vowel change from the first word to the second? «piso / peso»"
+          "ask": "How does the first vowel change from the first word to the second? «piso / peso»",
+          "mode": "recognition"
         }
       ],
       "items": [
@@ -7010,7 +7013,8 @@
             "l",
             "a"
           ],
-          "ask": "Which letter is normally silent? «hola»"
+          "ask": "Which letter is normally silent? «hola»",
+          "mode": "recognition"
         },
         {
           "id": "letter-sound-correspondences.p2",
@@ -7023,7 +7027,8 @@
             "e",
             "o"
           ],
-          "ask": "Which letter is not pronounced here? «queso»"
+          "ask": "Which letter is not pronounced here? «queso»",
+          "mode": "recognition"
         },
         {
           "id": "letter-sound-correspondences.p3",
@@ -7036,7 +7041,8 @@
             "mano",
             "sol"
           ],
-          "ask": "Which word contains this letter? «La letra ñ»"
+          "ask": "Which word contains this letter? «La letra ñ»",
+          "mode": "recognition"
         }
       ],
       "items": [
@@ -7191,7 +7197,8 @@
             "pera",
             "cara"
           ],
-          "ask": "Which spelling here indicates a trill between vowels? «Entre dos vocales»"
+          "ask": "Which spelling here indicates a trill between vowels? «Entre dos vocales»",
+          "mode": "recognition"
         },
         {
           "id": "tapped-and-trilled-r.p2",
@@ -7204,7 +7211,8 @@
             "cara",
             "pera"
           ],
-          "ask": "Which word begins with the trill written as one r? «Al principio de una palabra»"
+          "ask": "Which word begins with the trill written as one r? «Al principio de una palabra»",
+          "mode": "recognition"
         },
         {
           "id": "tapped-and-trilled-r.p3",
@@ -7217,7 +7225,8 @@
             "a silent first letter",
             "an extra syllable in pero"
           ],
-          "ask": "What distinguishes the consonants in these two words? «pero / perro»"
+          "ask": "What distinguishes the consonants in these two words? «pero / perro»",
+          "mode": "recognition"
         }
       ],
       "items": [
@@ -7371,7 +7380,8 @@
             "tubo",
             "vaso",
             "vaca"
-          ]
+          ],
+          "mode": "recognition"
         },
         {
           "id": "b-v-merger.p2",
@@ -7383,7 +7393,8 @@
             "tuvo",
             "beso",
             "vela"
-          ]
+          ],
+          "mode": "recognition"
         },
         {
           "id": "b-v-merger.p3",
@@ -7396,7 +7407,8 @@
             "a different vowel in the first syllable",
             "a different number of syllables"
           ],
-          "ask": "In the target variety, what distinguishes these words? «tuvo / tubo»"
+          "ask": "In the target variety, what distinguishes these words? «tuvo / tubo»",
+          "mode": "recognition"
         }
       ],
       "items": [
@@ -7551,7 +7563,8 @@
             "the ch sound",
             "the m sound"
           ],
-          "ask": "What sound starts this word in the Latin American teaching model? «cena»"
+          "ask": "What sound starts this word in the Latin American teaching model? «cena»",
+          "mode": "recognition"
         },
         {
           "id": "seseo-and-distincion.p2",
@@ -7564,7 +7577,8 @@
             "a plural noun",
             "a silent z"
           ],
-          "ask": "What can it indicate if the z sounds like the th in English thin? «azul»"
+          "ask": "What can it indicate if the z sounds like the th in English thin? «azul»",
+          "mode": "recognition"
         },
         {
           "id": "seseo-and-distincion.p3",
@@ -7577,7 +7591,8 @@
             "cosa",
             "casa"
           ],
-          "ask": "Which word contains soft c before i? «c ante i»"
+          "ask": "Which word contains soft c before i? «c ante i»",
+          "mode": "recognition"
         }
       ],
       "items": [
@@ -7732,7 +7747,8 @@
             "an initial k in llave",
             "an initial m in yo"
           ],
-          "ask": "Under yeísmo, what do the initial consonants share? «yo / llave»"
+          "ask": "Under yeísmo, what do the initial consonants share? «yo / llave»",
+          "mode": "recognition"
         },
         {
           "id": "yeismo-variety.p2",
@@ -7745,7 +7761,8 @@
             "jave",
             "chave"
           ],
-          "ask": "Which is the standard spelling of the Spanish word for key? «Con esto abro la puerta.»"
+          "ask": "Which is the standard spelling of the Spanish word for key? «Con esto abro la puerta.»",
+          "mode": "recognition"
         },
         {
           "id": "yeismo-variety.p3",
@@ -7758,7 +7775,8 @@
             "key",
             "rain"
           ],
-          "ask": "If a Rioplatense speaker uses a sh-like sound here, what does the word mean? «calle»"
+          "ask": "If a Rioplatense speaker uses a sh-like sound here, what does the word mean? «calle»",
+          "mode": "recognition"
         }
       ],
       "items": [
@@ -8094,7 +8112,8 @@
             "!",
             "?"
           ],
-          "ask": "Which sign belongs at the beginning when making this a direct question? «Vienes hoy»"
+          "ask": "Which sign belongs at the beginning when making this a direct question? «Vienes hoy»",
+          "mode": "recognition"
         },
         {
           "id": "inverted-question-exclamation-marks.p2",
@@ -8107,7 +8126,8 @@
             "?",
             "!"
           ],
-          "ask": "Which sign belongs at the beginning when making this an exclamation? «Qué bonito»"
+          "ask": "Which sign belongs at the beginning when making this an exclamation? «Qué bonito»",
+          "mode": "recognition"
         },
         {
           "id": "inverted-question-exclamation-marks.p3",
@@ -8120,7 +8140,8 @@
             "Qué hora es.",
             "Qué hora es,"
           ],
-          "ask": "Which punctuation asks for the time? «Preguntar la hora»"
+          "ask": "Which punctuation asks for the time? «Preguntar la hora»",
+          "mode": "recognition"
         }
       ],
       "items": [
@@ -8275,7 +8296,8 @@
             "eme",
             "ele"
           ],
-          "ask": "What is this letter called? «ñ»"
+          "ask": "What is this letter called? «ñ»",
+          "mode": "recognition"
         },
         {
           "id": "alphabet-and-spelling-aloud.p2",
@@ -8288,7 +8310,8 @@
             "hache",
             "erre"
           ],
-          "ask": "What is the Spanish name of the @ symbol? «Una dirección de correo»"
+          "ask": "What is the Spanish name of the @ symbol? «Una dirección de correo»",
+          "mode": "recognition"
         },
         {
           "id": "alphabet-and-spelling-aloud.p3",
@@ -8301,7 +8324,8 @@
             "ñ",
             "l"
           ],
-          "ask": "Which letter has this name? «eme»"
+          "ask": "Which letter has this name? «eme»",
+          "mode": "recognition"
         }
       ],
       "items": [
@@ -8456,7 +8480,8 @@
             "Necesito agua.",
             "Traigo agua."
           ],
-          "ask": "Which option asks a yes-or-no question? «Sí o no»"
+          "ask": "Which option asks a yes-or-no question? «Sí o no»",
+          "mode": "recognition"
         },
         {
           "id": "question-intonation.p2",
@@ -8469,7 +8494,8 @@
             "the subject",
             "the word order"
           ],
-          "ask": "What distinguishes these two written utterances? «Vienes hoy. / ¿Vienes hoy?»"
+          "ask": "What distinguishes these two written utterances? «Vienes hoy. / ¿Vienes hoy?»",
+          "mode": "recognition"
         },
         {
           "id": "question-intonation.p3",
@@ -8482,7 +8508,8 @@
             "¿Cuándo trabajas?",
             "¿Dónde trabajas?"
           ],
-          "ask": "Which option presents «Trabajas mañana» as a statement?"
+          "ask": "Which option presents «Trabajas mañana» as a statement?",
+          "mode": "recognition"
         }
       ],
       "items": [
@@ -16484,7 +16511,8 @@
             "both are always equally closed",
             "both are silent"
           ],
-          "ask": "After a pause, which d in dedo normally has the less closed pronunciation?"
+          "ask": "After a pause, which d in dedo normally has the less closed pronunciation?",
+          "mode": "recognition"
         },
         {
           "id": "spirant-b-d-g.p2",
@@ -16497,7 +16525,8 @@
             "at the start of the word",
             "after an s"
           ],
-          "ask": "Where is the g in tengo?"
+          "ask": "Where is the g in tengo?",
+          "mode": "recognition"
         },
         {
           "id": "spirant-b-d-g.p3",
@@ -16510,7 +16539,8 @@
             "all b letters become v",
             "g disappears"
           ],
-          "ask": "What happens to the spelling when the consonant sounds softer? «la vida»"
+          "ask": "What happens to the spelling when the consonant sounds softer? «la vida»",
+          "mode": "recognition"
         }
       ],
       "items": [
@@ -16665,7 +16695,8 @@
             "mi libro",
             "mi casa"
           ],
-          "ask": "Which boundary brings final s next to a vowel? «Elige la pareja.»"
+          "ask": "Which boundary brings final s next to a vowel? «Elige la pareja.»",
+          "mode": "recognition"
         },
         {
           "id": "linking-and-synalepha.p2",
@@ -16678,7 +16709,8 @@
             "dos manos",
             "un tren"
           ],
-          "ask": "Which boundary puts two vowels next to each other? «Elige la pareja.»"
+          "ask": "Which boundary puts two vowels next to each other? «Elige la pareja.»",
+          "mode": "recognition"
         },
         {
           "id": "linking-and-synalepha.p3",
@@ -16691,7 +16723,8 @@
             "with a hyphen",
             "with an extra written vowel"
           ],
-          "ask": "How are these words written even when they run together? «los ojos»"
+          "ask": "How are these words written even when they run together? «los ojos»",
+          "mode": "recognition"
         }
       ],
       "items": [

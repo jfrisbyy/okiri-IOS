@@ -153,8 +153,7 @@
             "a plural verb ending",
             "di",
             "rumah"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "no-verb-inflection.p2",
@@ -167,8 +166,7 @@
             "It takes -s.",
             "It takes -i for this person.",
             "It must become makanan."
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "no-verb-inflection.p3",
@@ -181,8 +179,7 @@
             "Tomorrow we'll eat together.",
             "Yesterday they drank together.",
             "I eat alone today."
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -337,8 +334,7 @@
             "Rani",
             "both equally",
             "no one"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "svo-word-order.p2",
@@ -351,8 +347,7 @@
             "a person",
             "rice",
             "a book"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "svo-word-order.p3",
@@ -365,8 +360,7 @@
             "Rudi calls Ani.",
             "Ani sees Rudi.",
             "Rudi leaves before Ani."
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -521,8 +515,7 @@
             "kecil rumah",
             "rumah saya",
             "rumah lama"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "head-first-noun-phrase.p2",
@@ -535,8 +528,7 @@
             "someone called Buku",
             "a bookshop",
             "a letter to Rina"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "head-first-noun-phrase.p3",
@@ -549,8 +541,7 @@
             "I wrote this new book.",
             "I am selling an old book.",
             "I'm reading that old letter."
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -705,8 +696,7 @@
             "male only",
             "female only",
             "two women"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "personal-pronouns.p2",
@@ -719,8 +709,7 @@
             "the form designer",
             "the speaker's parents",
             "their friends"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "personal-pronouns.p3",
@@ -733,8 +722,7 @@
             "I'm waiting for Rina outside.",
             "Rina is calling her friend inside.",
             "They are both waiting for Rina."
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -899,8 +887,7 @@
             "kita",
             "mereka",
             "dia"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "kami-vs-kita.p2",
@@ -913,8 +900,7 @@
             "kami",
             "mereka",
             "dia"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "kami-vs-kita.p3",
@@ -927,8 +913,7 @@
             "no, only a different family",
             "only if the listener is older",
             "only if the house is empty"
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -1083,8 +1068,7 @@
             "ayah",
             "saya",
             "guru"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "zero-copula.p2",
@@ -1097,8 +1081,7 @@
             "tas",
             "ini",
             "an unwritten ending"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "zero-copula.p3",
@@ -1111,8 +1094,7 @@
             "My older sibling is going home.",
             "My younger sibling is at school.",
             "My friend owns a house."
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -1267,8 +1249,7 @@
             "Masih ada.",
             "Ada dua.",
             "Ada di sini."
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "ada-existential.p2",
@@ -1281,8 +1262,7 @@
             "There used to be a chair here.",
             "You must buy two chairs.",
             "There are no more chairs."
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "ada-existential.p3",
@@ -1295,8 +1275,7 @@
             "Does Ms Rina own the office?",
             "Is Ms Rina going to a shop?",
             "Is the office empty?"
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -1466,8 +1445,7 @@
             "that the person is busy",
             "that the person is tired",
             "that the person has arrived"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "negation-tidak-nggak-bukan.p2",
@@ -1480,8 +1458,7 @@
             "Aku sudah tahu.",
             "Aku pasti tahu.",
             "Aku mau tahu."
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "negation-tidak-nggak-bukan.p3",
@@ -1494,8 +1471,7 @@
             "The water isn't here.",
             "This water isn't mine.",
             "This water is hot."
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -1660,8 +1636,7 @@
             "Besok",
             "Lusa",
             "Sekarang"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "time-words-not-tense.p2",
@@ -1674,8 +1649,7 @@
             "Kemarin",
             "Tadi",
             "Dulu"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "time-words-not-tense.p3",
@@ -1688,8 +1662,7 @@
             "I have finished eating.",
             "I ate yesterday.",
             "I won't eat."
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -1844,8 +1817,7 @@
             "which drink you ordered",
             "where you live",
             "how old you are"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "yes-no-questions.p2",
@@ -1858,8 +1830,7 @@
             "Kamu mau apa?",
             "Kamu tinggal di mana?",
             "Kapan kamu pulang?"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "yes-no-questions.p3",
@@ -1872,8 +1843,7 @@
             "This used to be mine.",
             "You don't own anything.",
             "Which one is hers?"
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -2028,8 +1998,7 @@
             "ke mana",
             "dari mana",
             "kapan"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "question-words.p2",
@@ -2042,8 +2011,7 @@
             "ke mana",
             "di mana",
             "berapa"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "question-words.p3",
@@ -2056,8 +2024,7 @@
             "Who is reading?",
             "When did you write?",
             "Where do you buy books?"
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -2212,8 +2179,7 @@
             "dua pintu-pintu",
             "pintu-pintu satu",
             "sebuah pintu"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "no-plural-and-reduplication.p2",
@@ -2226,8 +2192,7 @@
             "orang",
             "an unwritten noun ending",
             "a classifier for fruit"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "no-plural-and-reduplication.p3",
@@ -2240,8 +2205,7 @@
             "Only one particular tree grows there.",
             "The market sells only juice.",
             "All the fruit has been eaten."
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -2396,8 +2360,7 @@
             "Seekor",
             "Sebuah",
             "Setahun"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "numeral-classifiers.p2",
@@ -2410,8 +2373,7 @@
             "seorang",
             "sebuah",
             "sekali"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "numeral-classifiers.p3",
@@ -2424,8 +2386,7 @@
             "kami",
             "membeli",
             "kemarin"
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -2580,8 +2541,7 @@
             "buku itu",
             "yang itu",
             "nama buku"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "demonstratives-ini-itu.p2",
@@ -2594,8 +2554,7 @@
             "counting tickets",
             "asking where they live",
             "refusing water"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "demonstratives-ini-itu.p3",
@@ -2608,8 +2567,7 @@
             "Which room is yours?",
             "That room is locked.",
             "I lost my room key."
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -2764,8 +2722,7 @@
             "Rani datang",
             "tas baru",
             "Rani membawa"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "possession-and-nya.p2",
@@ -2778,8 +2735,7 @@
             "the listener",
             "the bag itself",
             "the classroom"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "possession-and-nya.p3",
@@ -2792,8 +2748,7 @@
             "The cat has lost an eye.",
             "The cat opens the door.",
             "The cat sleeps with its eyes open."
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -2948,8 +2903,7 @@
             "Pernah",
             "Belum",
             "Sedang"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "modal-words-mau-bisa-harus.p2",
@@ -2962,8 +2916,7 @@
             "she has been ordered to swim",
             "she has been told a price",
             "she has lost permission"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "modal-words-mau-bisa-harus.p3",
@@ -2976,8 +2929,7 @@
             "The bus has already arrived.",
             "The bus has room for us.",
             "The bus never leaves."
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -3132,8 +3084,7 @@
             "Silakan",
             "Mari",
             "Sudah"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "imperatives-and-ayo.p2",
@@ -3146,8 +3097,7 @@
             "Tolong berdiri.",
             "Jangan duduk.",
             "Ayo pulang."
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "imperatives-and-ayo.p3",
@@ -3160,8 +3110,7 @@
             "I'm going home without you.",
             "Don't come home yet.",
             "Where do you live?"
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -3316,8 +3265,7 @@
             "ke",
             "dari",
             "untuk"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "basic-prepositions-di-ke-dari.p2",
@@ -3330,8 +3278,7 @@
             "di",
             "dari",
             "dengan"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "basic-prepositions-di-ke-dari.p3",
@@ -3344,8 +3291,7 @@
             "ke",
             "untuk",
             "sama"
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -3500,8 +3446,7 @@
             "asking for the name of the waiting place",
             "giving a yes answer to an earlier question",
             "marking yesterday"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "particle-ya-and-tags.p2",
@@ -3514,8 +3459,7 @@
             "Toko yang mana?",
             "Kapan toko itu tutup?",
             "Kenapa tokonya pindah?"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "particle-ya-and-tags.p3",
@@ -3528,8 +3472,7 @@
             "No, I refuse.",
             "Where is our meeting?",
             "I haven't decided yet."
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -3684,8 +3627,7 @@
             "membawa",
             "membeli",
             "membuka"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "verbs-as-whole-words.p2",
@@ -3698,8 +3640,7 @@
             "baca, membaca",
             "tulis, menulis",
             "duduk, tidur"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "verbs-as-whole-words.p3",
@@ -3712,8 +3653,7 @@
             "They prepare the guest room.",
             "They leave the guest room.",
             "They work with a guest."
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -3868,8 +3808,7 @@
             "bersih sangatnya",
             "bersih terlalu sangat",
             "sekali sangat"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "adjective-predicates.p2",
@@ -3882,8 +3821,7 @@
             "paling",
             "tidak pernah",
             "sama sekali tidak"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "adjective-predicates.p3",
@@ -3896,8 +3834,7 @@
             "The coffee is far too sweet.",
             "The coffee has no taste at all.",
             "The coffee is cold."
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -4052,8 +3989,7 @@
             "Yang hitam berapa?",
             "Ada di mana?",
             "Berapa tas?"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "yang-the-one.p2",
@@ -4066,8 +4002,7 @@
             "Which item belongs to her?",
             "This is only for him.",
             "Why did you bring that?"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "yang-the-one.p3",
@@ -4080,8 +4015,7 @@
             "Harganya murah.",
             "Yang murah berapa?",
             "Sepatunya mahal."
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -4236,8 +4170,7 @@
             "uang",
             "surat",
             "air"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "everyday-vocab.p2",
@@ -4250,8 +4183,7 @@
             "I sent Rini money.",
             "I called Rini yesterday.",
             "Rini left a book for me."
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "everyday-vocab.p3",
@@ -4264,8 +4196,7 @@
             "api",
             "meja",
             "tas"
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -4420,8 +4351,7 @@
             "twenty-five",
             "two hundred fifty",
             "two hundred fifty thousand"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "numbers-time.p2",
@@ -4434,8 +4364,7 @@
             "9:30",
             "9:15",
             "8:45"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "numbers-time.p3",
@@ -4448,8 +4377,7 @@
             "tujuh puluh",
             "tiga belas",
             "tujuh ribu"
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -4604,8 +4532,7 @@
             "kakak perempuan",
             "kakek",
             "kakak laki-laki"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "family-vocab.p2",
@@ -4618,8 +4545,7 @@
             "Kakek",
             "Paman",
             "Adik"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "family-vocab.p3",
@@ -4632,8 +4558,7 @@
             "I live with my children.",
             "My uncle is staying with us.",
             "I live alone."
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -4788,8 +4713,7 @@
             "beras dan susu",
             "teh dan gula",
             "ayam tanpa nasi"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "food-drink-vocab.p2",
@@ -4802,8 +4726,7 @@
             "pakai gula",
             "dengan susu",
             "tanpa es"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "food-drink-vocab.p3",
@@ -4816,8 +4739,7 @@
             "Would you like more plain water?",
             "Should I remove the rice?",
             "Do you have any milk?"
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -4972,8 +4894,7 @@
             "kamar tidur",
             "ruang tamu",
             "lemari"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "home-vocab.p2",
@@ -4986,8 +4907,7 @@
             "taman",
             "garasi",
             "kamar tidur"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "home-vocab.p3",
@@ -5000,8 +4920,7 @@
             "Please shut the bedroom window.",
             "Please move the chair outside.",
             "Please lock the wardrobe."
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -5156,8 +5075,7 @@
             "biru",
             "putih",
             "hitam"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "colors-vocab.p2",
@@ -5170,8 +5088,7 @@
             "tas hitam",
             "tas hijau",
             "baju putih"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "colors-vocab.p3",
@@ -5184,8 +5101,7 @@
             "This brown hat is too large.",
             "That grey shirt is wet.",
             "This purple bag is small."
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -5340,8 +5256,7 @@
             "hidung",
             "mata",
             "bahu"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "body-vocab.p2",
@@ -5354,8 +5269,7 @@
             "telinganya",
             "giginya",
             "bahunya"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "body-vocab.p3",
@@ -5368,8 +5282,7 @@
             "I comb my hair before sleeping.",
             "I wash my hands after waking.",
             "I close my eyes before walking."
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -5524,8 +5437,7 @@
             "jaket",
             "kaus kaki",
             "topi"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "clothing-vocab.p2",
@@ -5538,8 +5450,7 @@
             "rok",
             "sepatu",
             "celana"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "clothing-vocab.p3",
@@ -5552,8 +5463,7 @@
             "My younger sibling wears a red T-shirt.",
             "My younger sibling takes off a red hat.",
             "My younger sibling buys new red shoes."
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -5708,8 +5618,7 @@
             "cerah",
             "panas",
             "kering"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "weather-vocab.p2",
@@ -5722,8 +5631,7 @@
             "We put our umbrellas away for the dry season.",
             "We bring jackets to the beach.",
             "We have no umbrellas at home."
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "weather-vocab.p3",
@@ -5736,8 +5644,7 @@
             "cerah",
             "panas",
             "sejuk"
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -5892,8 +5799,7 @@
             "pasar",
             "stasiun",
             "gereja"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "places-town-vocab.p2",
@@ -5906,8 +5812,7 @@
             "Stasiun",
             "Pos keamanan",
             "Minimarket"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "places-town-vocab.p3",
@@ -5920,8 +5825,7 @@
             "The park is closed.",
             "Pay before entering the park.",
             "There is a playground in the park."
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -6076,8 +5980,7 @@
             "kanan",
             "lurus",
             "jauh"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "directions-vocab.p2",
@@ -6090,8 +5993,7 @@
             "kiri",
             "jauh",
             "dekat"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "directions-vocab.p3",
@@ -6104,8 +6006,7 @@
             "Turn around at the bridge.",
             "Cross under the bridge.",
             "Take a left before the bridge."
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -6260,8 +6161,7 @@
             "koki",
             "sopir",
             "polisi"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "jobs-vocab.p2",
@@ -6274,8 +6174,7 @@
             "guru",
             "koki",
             "petani"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "jobs-vocab.p3",
@@ -6288,8 +6187,7 @@
             "The drivers stop here.",
             "The police work there.",
             "The cooks buy rice there."
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -6444,8 +6342,7 @@
             "the fourth of August 2026",
             "the eighteenth of April 2026",
             "the eighth of May 2026"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "days-months-seasons.p2",
@@ -6458,8 +6355,7 @@
             "I'm staying only on Sunday.",
             "I arrived last Sunday.",
             "I stayed for one month."
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "days-months-seasons.p3",
@@ -6472,8 +6368,7 @@
             "Kamis",
             "Senin",
             "Sabtu"
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -6628,8 +6523,7 @@
             "pendek",
             "berat",
             "cepat"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "common-adjectives.p2",
@@ -6642,8 +6536,7 @@
             "The room's connection is fast.",
             "The room is too cold.",
             "There is no chair in this room."
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "common-adjectives.p3",
@@ -6656,8 +6549,7 @@
             "mahal",
             "panas",
             "berat"
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -6812,8 +6704,7 @@
             "membeli",
             "membaca",
             "membawa"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "common-verbs.p2",
@@ -6826,8 +6717,7 @@
             "tidur",
             "makan",
             "belajar"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "common-verbs.p3",
@@ -6840,8 +6730,7 @@
             "Rika brings her sibling a meal.",
             "Rika waits at school alone.",
             "Rika sends a letter home."
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -8468,8 +8357,7 @@
             "Saya dari Bali dan tinggal di Solo.",
             "Saya mau ke Solo besok.",
             "Saya belum pernah ke Bali."
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "introducing-yourself.p2",
@@ -8482,8 +8370,7 @@
             "How much is your fare, ma'am?",
             "Please call my mother.",
             "I haven't met her yet."
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "introducing-yourself.p3",
@@ -8496,8 +8383,7 @@
             "pulang dari",
             "akan mengunjungi",
             "lahir jauh dari"
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -8652,8 +8538,7 @@
             "Saya suka sekali teh manis.",
             "Saya selalu minta tambah gula.",
             "Saya paling suka teh manis."
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "likes-and-dislikes.p2",
@@ -8666,8 +8551,7 @@
             "Aku kurang suka film itu.",
             "Aku nggak suka film itu.",
             "Aku biasa saja melihat film itu."
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "likes-and-dislikes.p3",
@@ -8680,8 +8564,7 @@
             "We dislike being outside.",
             "We prefer running.",
             "We have already gone home."
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -8836,8 +8719,7 @@
             "Makan di sini.",
             "Tambah kursi.",
             "Pesan meja."
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "everyday-transactions.p2",
@@ -8850,8 +8732,7 @@
             "Could you weigh this for me, ma'am?",
             "Do you have a bigger one, ma'am?",
             "Would you like my seat, ma'am?"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "everyday-transactions.p3",
@@ -8864,8 +8745,7 @@
             "besok pagi",
             "murah",
             "sendiri"
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -9020,8 +8900,7 @@
             "your passport number",
             "your full name",
             "your email password"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "simple-online-posts.p2",
@@ -9034,8 +8913,7 @@
             "alamat rumah",
             "nomor telepon",
             "nama lengkap"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "simple-online-posts.p3",
@@ -9048,8 +8926,7 @@
             "We will play at the park tomorrow.",
             "We never play in the park.",
             "We play at home all day."
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -9204,8 +9081,7 @@
             "wait at gate two",
             "leave at three o'clock",
             "buy two tickets"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "relaying-simple-information.p2",
@@ -9218,8 +9094,7 @@
             "eight hours at home",
             "two o'clock behind the school",
             "eight tickets at the gate"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "relaying-simple-information.p3",
@@ -9232,8 +9107,7 @@
             "The journey starts at two.",
             "They need two tickets.",
             "They will travel in two days."
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -9388,8 +9262,7 @@
             "Selamat tidur.",
             "Maaf, salah nomor.",
             "Permisi, saya mau lewat."
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "greetings-politeness.p2",
@@ -9402,8 +9275,7 @@
             "Selamat pagi",
             "Selamat siang",
             "Selamat datang"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "greetings-politeness.p3",
@@ -9416,8 +9288,7 @@
             "Goodbye, I'll see you tonight.",
             "I'm sorry I forgot your name.",
             "Thank you for waiting for me."
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -9572,8 +9443,7 @@
             "Hei, kamu!",
             "Lo ke mana?",
             "Dik, sini!"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "address-terms.p2",
@@ -9586,8 +9456,7 @@
             "Nak",
             "gue",
             "dia"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "address-terms.p3",
@@ -9600,8 +9469,7 @@
             "Please write my name.",
             "Please call her by name.",
             "Please erase your address."
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -9778,8 +9646,7 @@
             "sedang",
             "belum",
             "besok"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "formal-and-colloquial-pairs.p2",
@@ -9792,8 +9659,7 @@
             "kayak",
             "bikin",
             "aja"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "formal-and-colloquial-pairs.p3",
@@ -9806,8 +9672,7 @@
             "It fell from a young tree.",
             "It feels like rough cloth.",
             "It used to be a darker colour."
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -9962,8 +9827,7 @@
             "atas",
             "depan",
             "dalam"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "place-nouns-atas-bawah-dalam.p2",
@@ -9976,8 +9840,7 @@
             "The table is behind two chairs.",
             "Both tables are under the chair.",
             "Two chairs are beside the table."
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "place-nouns-atas-bawah-dalam.p3",
@@ -9990,8 +9853,7 @@
             "dari luar",
             "di dalam",
             "dari dalam"
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -10330,8 +10192,7 @@
             "nyapu as the formal root",
             "apu",
             "menya"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "men-prefix.p2",
@@ -10344,8 +10205,7 @@
             "girim",
             "irim",
             "terima"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "men-prefix.p3",
@@ -10358,8 +10218,7 @@
             "mencatat",
             "memecat",
             "menutup"
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -10514,8 +10373,7 @@
             "berbuah",
             "bermain",
             "bertemu"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "ber-prefix.p2",
@@ -10528,8 +10386,7 @@
             "she sells glasses",
             "she broke a glass",
             "she lost her glasses"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "ber-prefix.p3",
@@ -10542,8 +10399,7 @@
             "belajar",
             "bersepeda",
             "bertemu"
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -10698,8 +10554,7 @@
             "the door",
             "the listener",
             "nobody"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "di-passive.p2",
@@ -10712,8 +10567,7 @@
             "Rina memasak nasi.",
             "Rina makan nasi.",
             "Sayur dimasak Rina."
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "di-passive.p3",
@@ -10726,8 +10580,7 @@
             "We must place the order again.",
             "We've already received our money.",
             "Our order is still in the basket."
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -10882,8 +10735,7 @@
             "di beli di pasar",
             "dibeli dipasar",
             "di beli dipasar"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "di-joined-or-apart.p2",
@@ -10896,8 +10748,7 @@
             "dicuci",
             "diambil",
             "dikirim"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "di-joined-or-apart.p3",
@@ -10910,8 +10761,7 @@
             "di beli",
             "membeli",
             "beli di"
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -11066,8 +10916,7 @@
             "Dina",
             "both Dina and the seller",
             "only the person selling it"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "suffix-kan.p2",
@@ -11080,8 +10929,7 @@
             "Dinginkan supnya.",
             "Makan supnya.",
             "Bawa mangkuknya."
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "suffix-kan.p3",
@@ -11094,8 +10942,7 @@
             "Please turn the fan off.",
             "Please clean the fan.",
             "Please sell the fan."
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -11250,8 +11097,7 @@
             "the cheapest door",
             "the person who opens it",
             "an invitation to buy it"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "ter-prefix.p2",
@@ -11264,8 +11110,7 @@
             "terendah",
             "terpendek",
             "termurah"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "ter-prefix.p3",
@@ -11278,8 +11123,7 @@
             "I gave my key to the neighbour.",
             "My house has no key.",
             "I found the key in the street."
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -11434,8 +11278,7 @@
             "baru saja",
             "selalu",
             "sering"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "belum-pernah-masih.p2",
@@ -11448,8 +11291,7 @@
             "Masih di kereta?",
             "Kereta baru datang?",
             "Besok naik kereta?"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "belum-pernah-masih.p3",
@@ -11462,8 +11304,7 @@
             "Dad is still at work.",
             "Dad has never been home.",
             "Dad will arrive at home next month."
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -11618,8 +11459,7 @@
             "another Dina",
             "the bus",
             "the person who bought the bag"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "yang-relative-clauses.p2",
@@ -11632,8 +11472,7 @@
             "surat yang saya baca",
             "orang yang menulis surat",
             "surat yang belum saya tulis"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "yang-relative-clauses.p3",
@@ -11646,8 +11485,7 @@
             "Someone is calling from the shop.",
             "Nobody is waiting outside.",
             "We are waiting inside."
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -11802,8 +11640,7 @@
             "Kursi ini paling mahal.",
             "Kursi ini lebih mahal.",
             "Kursi itu lebih murah."
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "comparatives.p2",
@@ -11816,8 +11653,7 @@
             "The blue string is longer than the red one.",
             "The blue string is the shortest one.",
             "The blue string is less expensive."
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "comparatives.p3",
@@ -11830,8 +11666,7 @@
             "kurang nyaman",
             "lebih sempit",
             "terlalu keras"
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -11986,8 +11821,7 @@
             "jadi",
             "atau",
             "habis itu"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "conjunctions-and-sequence.p2",
@@ -12000,8 +11834,7 @@
             "karena",
             "atau",
             "walaupun"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "conjunctions-and-sequence.p3",
@@ -12014,8 +11847,7 @@
             "We ate while riding the bus.",
             "We ate because there was no bus.",
             "We took the bus before we ate."
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -12170,8 +12002,7 @@
             "Waktu kami keluar, hujan turun.",
             "Kami keluar karena hujan.",
             "Kami sudah keluar tadi."
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "kalau-and-waktu.p2",
@@ -12184,8 +12015,7 @@
             "I was going to call if you fell asleep.",
             "I called you after you woke up.",
             "You were asleep when I called."
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "kalau-and-waktu.p3",
@@ -12198,8 +12028,7 @@
             "Karena sebenarnya",
             "Meskipun tidak ada",
             "Setelah semua"
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -12354,8 +12183,7 @@
             "the reader’s house",
             "the person hearing the story",
             "a plural verb ending"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "nya-functions.p2",
@@ -12368,8 +12196,7 @@
             "Bukunya",
             "Tasnya",
             "Tangannya"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "nya-functions.p3",
@@ -12382,8 +12209,7 @@
             "Adi bought someone else's bicycle.",
             "Adi came to borrow a bicycle.",
             "Adi arrived on foot without a bicycle."
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -12538,8 +12364,7 @@
             "two",
             "an unknown group",
             "one of each colour"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "doubling-for-meaning.p2",
@@ -12552,8 +12377,7 @@
             "They enter all at once.",
             "They stand outside together.",
             "Only one person may enter in total."
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "doubling-for-meaning.p3",
@@ -12566,8 +12390,7 @@
             "tiba-tiba",
             "bersama-sama",
             "jauh-jauh"
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -12722,8 +12545,7 @@
             "siapapun",
             "siapa-pun",
             "siapa punya"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "juga-and-pun.p2",
@@ -12736,8 +12558,7 @@
             "siapa pun",
             "apa pun",
             "satu pun"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "juga-and-pun.p3",
@@ -12750,8 +12571,7 @@
             "One chair is still available.",
             "Each person gets a chair.",
             "Even the chair is comfortable."
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -12906,8 +12726,7 @@
             "the cause of a delay",
             "the time of arrival",
             "the seller’s price"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "purpose-untuk-and-biar.p2",
@@ -12920,8 +12739,7 @@
             "karena ternyata",
             "padahal",
             "tetapi"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "purpose-untuk-and-biar.p3",
@@ -12934,8 +12752,7 @@
             "I have sold a bicycle to save space.",
             "I borrow money after buying the bike.",
             "I'm saving because my bike is already new."
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -13090,8 +12907,7 @@
             "tulisan",
             "bacaan",
             "lukisan"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "pe-and-an-nouns.p2",
@@ -13104,8 +12920,7 @@
             "pelukis",
             "penulis",
             "pembeli"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "pe-and-an-nouns.p3",
@@ -13118,8 +12933,7 @@
             "I need a sharp pencil to sign.",
             "I want a drink while writing.",
             "My drawing is already finished."
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -13274,8 +13088,7 @@
             "menunggu",
             "menonton",
             "menyapu"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "nasal-prefix-colloquial.p2",
@@ -13288,8 +13101,7 @@
             "tulis",
             "sapu",
             "cari"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "nasal-prefix-colloquial.p3",
@@ -13302,8 +13114,7 @@
             "She has found a motorcycle to buy.",
             "She's sending a motorcycle key.",
             "She has sold her motorcycle."
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -13458,8 +13269,7 @@
             "struk",
             "kembalian",
             "kode QR"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "shopping-money-vocab.p2",
@@ -13472,8 +13282,7 @@
             "the price is too low",
             "the shoes are too wide",
             "the payment failed"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "shopping-money-vocab.p3",
@@ -13486,8 +13295,7 @@
             "I owe the shop exactly a thousand.",
             "The item is on sale for a thousand.",
             "I have saved a thousand this week."
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -13642,8 +13450,7 @@
             "kapal feri",
             "kereta",
             "pesawat"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "travel-transport-vocab.p2",
@@ -13656,8 +13463,7 @@
             "gate two",
             "the arrivals hall",
             "bus stop five"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "travel-transport-vocab.p3",
@@ -13670,8 +13476,7 @@
             "The driver has cancelled the ride.",
             "The rider must go to the airport.",
             "The driver has finished the trip."
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -13826,8 +13631,7 @@
             "sakit gigi",
             "sakit perut",
             "sakit kaki"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "health-vocab.p2",
@@ -13840,8 +13644,7 @@
             "a train station",
             "a lecture hall",
             "a food stall"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "health-vocab.p3",
@@ -13854,8 +13657,7 @@
             "I want to visit the doctor without telling them.",
             "The doctor already cancelled tomorrow.",
             "I need to pay for a bus ticket."
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -14010,8 +13812,7 @@
             "My younger sibling has breakfast before bathing.",
             "My younger sibling sleeps through breakfast.",
             "My younger sibling bathes before dinner."
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "daily-routine-vocab.p2",
@@ -14024,8 +13825,7 @@
             "tidur",
             "berenang",
             "berangkat"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "daily-routine-vocab.p3",
@@ -14038,8 +13838,7 @@
             "beristirahat",
             "menunggu",
             "pulang"
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -14194,8 +13993,7 @@
             "catur",
             "sepak bola",
             "gitar"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "leisure-sports-vocab.p2",
@@ -14208,8 +14006,7 @@
             "Aku main sepak bola.",
             "Aku mencetak gol.",
             "Aku menendang bola di lapangan."
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "leisure-sports-vocab.p3",
@@ -14222,8 +14019,7 @@
             "Would you like to run up a hill?",
             "Want to practise chess at home?",
             "Will you sell the shop later?"
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -14378,8 +14174,7 @@
             "berbadan tinggi",
             "berkacamata",
             "memakai baju merah"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "describing-people.p2",
@@ -14392,8 +14187,7 @@
             "tinggi",
             "bergaris",
             "berambut panjang"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "describing-people.p3",
@@ -14406,8 +14200,7 @@
             "The child has lost Rina's glasses.",
             "Rina is looking for a child.",
             "The child selling glasses is Rina."
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -14562,8 +14355,7 @@
             "bangga",
             "senang",
             "lega"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "feelings-vocab.p2",
@@ -14576,8 +14368,7 @@
             "lega",
             "bangga",
             "rindu"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "feelings-vocab.p3",
@@ -14590,8 +14381,7 @@
             "I feel sad because there was no news.",
             "I was startled before the news.",
             "I feel ashamed to have asked."
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -14746,8 +14536,7 @@
             "danau",
             "hutan",
             "laut"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "nature-and-animals-vocab.p2",
@@ -14760,8 +14549,7 @@
             "two",
             "a group with no specified size",
             "one pair"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "nature-and-animals-vocab.p3",
@@ -14774,8 +14562,7 @@
             "The sea flows into that river.",
             "That lake has no river.",
             "The boat is sailing away from the river."
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -15482,8 +15269,7 @@
             "karena",
             "meskipun",
             "atau"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "everyday-connectors.p2",
@@ -15496,8 +15282,7 @@
             "jadi",
             "terus",
             "tetapi"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "everyday-connectors.p3",
@@ -15510,8 +15295,7 @@
             "I want to work so I can join in.",
             "I can join in because I finished work.",
             "I won't work because I joined in."
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -15666,8 +15450,7 @@
             "they have agreed to meet at eight",
             "they will never come",
             "the place has already changed"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "invitations-and-arrangements.p2",
@@ -15680,8 +15463,7 @@
             "I can come if you wait a minute.",
             "I'm glad you can make it.",
             "I decided to arrive early."
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "invitations-and-arrangements.p3",
@@ -15694,8 +15476,7 @@
             "samping sekolah",
             "belakang pasar",
             "dekat terminal"
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -15850,8 +15631,7 @@
             "the customer must choose an item",
             "the parcel has to be returned",
             "the seller must refund the money"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "online-transactions.p2",
@@ -15864,8 +15644,7 @@
             "Your parcel was received at home this morning.",
             "You need to order the parcel tomorrow.",
             "Your parcel was cancelled yesterday."
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "online-transactions.p3",
@@ -15878,8 +15657,7 @@
             "alamat lama teman",
             "nomor kursi",
             "jadwal kerja"
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -16034,8 +15812,7 @@
             "the course day is now Tuesday",
             "the start time is now five",
             "the course is cancelled"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "relaying-the-main-point.p2",
@@ -16048,8 +15825,7 @@
             "only before eight",
             "at seven thirty",
             "only tomorrow"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "relaying-the-main-point.p3",
@@ -16062,8 +15838,7 @@
             "The train leaves at twenty past two.",
             "The train is two minutes early.",
             "The train has been cancelled."
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -16218,8 +15993,7 @@
             "Siapa yang mencatat?",
             "Tolong kamu yang mencatat.",
             "Catatannya ada di mana?"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "group-task-language.p2",
@@ -16232,8 +16006,7 @@
             "What have I written on this plan?",
             "How much time did this plan take?",
             "Why will nobody come to the meeting?"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "group-task-language.p3",
@@ -16246,8 +16019,7 @@
             "the speaker alone",
             "the people addressed without the speaker",
             "only someone outside the group"
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -16402,8 +16174,7 @@
             "the bus ride",
             "the arrival tomorrow",
             "both events must have happened together"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "telling-what-you-did.p2",
@@ -16416,8 +16187,7 @@
             "saya",
             "beli",
             "roti"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "telling-what-you-did.p3",
@@ -16430,8 +16200,7 @@
             "First we left the house.",
             "We're still searching for a house.",
             "We will arrive home next week."
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -16586,8 +16355,7 @@
             "wait outside",
             "read it out loud",
             "cross out your name"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "polite-requests.p2",
@@ -16600,8 +16368,7 @@
             "Tolong pindahkan kursi ini.",
             "Silakan duduk, Pak.",
             "Kursinya ada di mana?"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "polite-requests.p3",
@@ -16614,8 +16381,7 @@
             "Where should I buy this bag?",
             "Thanks for bringing your own bag.",
             "Please don't touch this bag."
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -16770,8 +16536,7 @@
             "they will arrive tomorrow",
             "they cannot find the place",
             "they have only just left"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "informal-messages.p2",
@@ -16784,8 +16549,7 @@
             "jangan",
             "belum",
             "ingin"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "informal-messages.p3",
@@ -16798,8 +16562,7 @@
             "I can come tonight after all.",
             "I'm already there tonight.",
             "I might be free next month."
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -16954,8 +16717,7 @@
             "they have already arrived",
             "they are refusing the invitation",
             "they are demanding a new date"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "everyday-religious-formulas.p2",
@@ -16968,8 +16730,7 @@
             "Selamat tidur.",
             "Selamat malam.",
             "Sampai besok malam."
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "everyday-religious-formulas.p3",
@@ -16982,8 +16743,7 @@
             "Mr Ali asks the family to leave.",
             "Mr Ali gives directions to a clinic.",
             "Mr Ali says he is coming tomorrow."
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -17138,8 +16898,7 @@
             "kereta api",
             "sepeda",
             "kapal"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "indonesia-malaysia-differences.p2",
@@ -17152,8 +16911,7 @@
             "a room in an office",
             "a car for hire",
             "a train station"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "indonesia-malaysia-differences.p3",
@@ -17166,8 +16924,7 @@
             "We can enter this shop free of charge.",
             "We got free tickets from the shop.",
             "The shop will open when we arrive."
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -17322,8 +17079,7 @@
             "the listener",
             "a lecturer",
             "both are asking directions"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "jakarta-gue-lo.p2",
@@ -17336,8 +17092,7 @@
             "Gue cari stasiun, lo tahu?",
             "Lo ikut gue?",
             "Lu ke mana?"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "jakarta-gue-lo.p3",
@@ -17350,8 +17105,7 @@
             "Did my teacher eat, Dit?",
             "Are we going to buy lunch, Dit?",
             "What time did the shop open, Dit?"
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -17506,8 +17260,7 @@
             "Rani belum punya telepon.",
             "Telepon Rani rusak.",
             "Rani sedang menelepon."
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "negative-pronouns-and-scope.p2",
@@ -17520,8 +17273,7 @@
             "siapa-siapa",
             "kapan saja",
             "mana pun"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "negative-pronouns-and-scope.p3",
@@ -17534,8 +17286,7 @@
             "I'm only a little hungry.",
             "I'm very hungry already.",
             "I have not had anything to drink."
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -17690,8 +17441,7 @@
             "for two days only",
             "twice every day",
             "only on the second of the month"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "frequency-and-habit-words.p2",
@@ -17704,8 +17454,7 @@
             "setiap",
             "tiap",
             "sebelum"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "frequency-and-habit-words.p3",
@@ -17718,8 +17467,7 @@
             "jarang",
             "kadang-kadang",
             "sering"
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -17874,8 +17622,7 @@
             "dua lantai",
             "kedua lantai itu",
             "lantai pertama"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "ordinals-fractions-and-approximates.p2",
@@ -17888,8 +17635,7 @@
             "one half",
             "three quarters",
             "one tenth"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "ordinals-fractions-and-approximates.p3",
@@ -17902,8 +17648,7 @@
             "There are exactly one hundred chairs in that building.",
             "There are ten chairs in the building.",
             "They are removing chairs from the building."
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -18058,8 +17803,7 @@
             "to lend her coat",
             "to wait for a friend",
             "to ask someone to buy a bag"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "verb-chains.p2",
@@ -18072,8 +17816,7 @@
             "I want to go outside to spill water.",
             "I want to sell water indoors.",
             "I bought water before coming home."
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "verb-chains.p3",
@@ -18086,8 +17829,7 @@
             "only her sibling",
             "an unnamed driver",
             "two different people"
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -18242,8 +17984,7 @@
             "the office is hiring temporary staff",
             "everyone must move home",
             "the holiday allowance has doubled"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "holidays-and-calendar-vocab.p2",
@@ -18256,8 +17997,7 @@
             "puasa",
             "rapat",
             "cuti sakit"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "holidays-and-calendar-vocab.p3",
@@ -18270,8 +18010,7 @@
             "The worker books a pilgrimage before the holiday.",
             "The worker loses a travel ticket.",
             "The worker is told to work extra hours."
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -18426,8 +18165,7 @@
             "pinjam",
             "berangkat",
             "bawa"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "tahu-kenal-and-confusable-verbs.p2",
@@ -18440,8 +18178,7 @@
             "Dita",
             "both of them rent it from a shop",
             "a third person"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "tahu-kenal-and-confusable-verbs.p3",
@@ -18454,8 +18191,7 @@
             "tahu",
             "mengenal",
             "meminjamkan"
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -18610,8 +18346,7 @@
             "dia",
             "lo",
             "aku"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "beliau-and-respectful-reference.p2",
@@ -18624,8 +18359,7 @@
             "the person speaking",
             "both listeners",
             "the teacher's child"
-          ],
-          "mode": "recognition"
+          ]
         },
         {
           "id": "beliau-and-respectful-reference.p3",
@@ -18638,8 +18372,7 @@
             "Would she like to sit with her father?",
             "Where does your father work?",
             "Is this his own chair?"
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     }

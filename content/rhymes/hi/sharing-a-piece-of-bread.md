@@ -2,7 +2,7 @@
 
 ## Original text
 
-    सतही में सत बाँटई, रोटी में तैं टूक ।
+    सतही मैँ सत बाँटई, रोटी मैँ तैं टूक ।
     कहैं कबीर ता दास को, कबहुँ न आवै चूक ॥
 
 ## Source
@@ -26,4 +26,4 @@ Independent review: RIGHTS-OK for the historical words and their exact match to 
 
 ## Flags
 
-[I] historical devotional Hindi / Sant poetry, period spelling, not modern Hindi prose, original sacred-poetry context. Editorial form: verse.
+[I] historical devotional Hindi / Sant poetry, period spelling, not modern Hindi prose, original sacred-poetry context. Editorial form: verse, chandrabindu as printed.

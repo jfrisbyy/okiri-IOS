@@ -1825,3 +1825,51 @@ gained the `hat` and `ibo` adapters.
 **Gates (SE-14, asserted in `SpeakEvidenceTests`).** Recogniser noise alone never unmasters; a
 30% true error rate on a mastered concept (fresh or long-held) lapses it within 3 sessions; the
 productive-proof days match the mastery rule. All in French and `xx`.
+
+## Continuous Speak local acceptance
+
+Session 04 started at `3162ac1b2ebf324ad453920eabfc77051f870154`. The local replay uses the
+ordinary Learn → Speak entry and a fixed `speak:d1` inventory item in the Feed Speak prompt card.
+Both present `SpeakView` and pin the personal owner, target, native language, prompt, journal
+activity, processing consent and capture identity before recording. The debug launch supplies
+recognition and assist responses to the recorder and journal. The production route still selects
+chunked or after-session recognition when live capture is unavailable.
+
+| Evidence | Input and observed result |
+| --- | --- |
+| Journal controller and provider packet adapter | `providerReplayShowsPriorSentenceHintWhileNextSentenceContinues` sends `hard` as an interim word, finalizes `hardware`, then reconnects with an overlapping `hardware store` result and a duplicate final. The two sentences retain their ranges. The earlier bridge sends only `Hier je suis allé au` / `hardware store` / `pour réparer.` to the fixture assistant. `Ensuite je rentre.` enters while the response is pending. The ambiguous `und` word generates no hint. The display acknowledgement records `à la quincaillerie` once, at simulated session time 2.8 s and 1.6 s after the span ended. |
+| Recognition and assist isolation | `SpeakJournalRecognitionTests` covers malformed packets, capture and reconnect generations, bounded size, unknown tags and settled prefixes. `liveMixedLanguageReplayClosesAndReopensUnderOriginalScope` exercises Spanish `ferretería` through French/English scoped detection. `pendingHintCannotReachNewTargetAfterContextSwitch`, `readyHintCrossingRenderCutoffGoesToRecapUnlessSuperseded` and `delayedReplyEnrichesTheOriginalArchiveAfterFinish` verify scope and range checks and recap-only responses. `provisionalRecognitionFallsBackOrCancelsWithoutLeavingLocalAudio` replaces wholly provisional text, retains the original file bytes on Stop and discards provisional audio on Cancel. |
+| Private archive and analysis retry | `SpeakArchiveTests` interrupts close before and after moving sealed audio. A new archive instance reopens the same key with identical recording bytes, timestamps and shown-hint provenance, then completes retry against the saved payload. Unsealed inputs stay hidden and are purged. A tombstone survives reopening and prevents late analysis from returning the entry. Foreign owners, wrong targets or generations, revoked consent, cancellation and deletion all block the relevant delivery. |
+| Personal evidence consumer | `SpeakJournalEvidenceTests` submits an echo of `à la quincaillerie` for practice need, then submits later unaided use as independent French credit on its original day. A repeated delivery leaves one booking. Reopening with revoked consent, a changed assignment or an unrelated owner leaves the ledger empty. An authorized replay of that archived session creates one practice need and zero productive proof for the echo. |
+| Local backend handlers | Deno 2.3.7 ran 24 checks for assist, the speaking contract, transcription and analysis. The fixtures validate response shape and scope, and prevent a wrong owner, absent consent or exhausted cap from reaching the assistant or analyzer. |
+
+Swift 6.2 on Linux passed 32 focused checks and 70 adjacent checks from the same compiled suite.
+On this runner, `jsr.io` was unavailable. The Deno run used an import map for `@std/assert`
+1.0.13 and `@std/internal` pointing to their upstream source at
+`b3a2c2a2623db6b9ce833d79fbbb18e90722c269`.
+
+```sh
+HARNESS_IMAGE=docker.io/library/swift:6.2-noble ios/tools/linuxbuild/run.sh --filter 'SpeakJournal|SpeakArchive|BridgePicker' --jobs 3
+HARNESS_IMAGE=docker.io/library/swift:6.2-noble ios/tools/linuxbuild/run.sh --filter 'SpeakHintScheduler|SpeakEvidence|SpeakTranscribe|SpeakRouting|CodeSwitchSegmenter|TalkScreen' --jobs 3
+cd backend/supabase/functions
+deno test --no-lock --allow-read tests/speak_assist_test.ts tests/speak_contract_test.ts tests/speak_transcribe_test.ts tests/speak_analyze_test.ts
+```
+
+On a Mac with Xcode and an available iOS Simulator, set `SIMULATOR_UDID` to that device and run
+both selectors from the repository root. The Linux run parsed the native files and exercised the
+controller, file bytes and fixtures. The two selectors still require native execution.
+
+```sh
+xcodebuild test -project ios/Okiri.xcodeproj -scheme Okiri \
+  -destination "platform=iOS Simulator,id=$SIMULATOR_UDID" CODE_SIGNING_ALLOWED=NO \
+  -parallel-testing-enabled NO \
+  -only-testing:OkiriUITests/SpeakJournalUITests/testLiveHintFromFeedAndLearnWhileSpeaking \
+  -only-testing:OkiriUITests/SpeakArchiveUITests/testPrivateJournalReopensPlaysAndStaysDeletedAfterRelaunch
+```
+
+Actual microphone capture and provider-generated hints need an iPhone and an authorized live
+recognition and assist configuration. Speak through a completed mixed-language sentence, keep
+talking through the live hint, then stop and listen to the reopened archive recording. Verify
+audible playback on the device separately from the file and playback-control checks. The local
+evidence fixtures exercise the branch's personal ledger. A combined durable learner-store
+handoff remains a separate integration check.

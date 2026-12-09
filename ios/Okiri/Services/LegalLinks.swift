@@ -64,10 +64,12 @@ nonisolated enum LegalLinks {
 nonisolated enum AIConsentCopy {
     static let title = "Kiri and speaking use AI services"
     static let body = "To reply to you, check your answers and understand your voice, Okiri sends your messages and recordings to our AI providers: OpenRouter (which passes them to an AI model) and ElevenLabs (voice and speech recognition). They process it to give you an answer. We don't sell it, and we don't use it for advertising."
+    static let journalProcessing = "For speaking journals, Okiri may send audio for speech recognition and transcript text for hints and recaps. These services process it to provide those features."
+    static let journalStorage = "Your saved journal stays on this device. Private backup and speech training require separate permissions."
     static let allow = "Allow and continue"
     static let notNow = "Not now"
     static let learnMore = "Learn more in our Privacy Policy"
     static let settingsToggle = "Use AI services for Kiri and speaking"
-    static let settingsOnFooter = "Your messages and recordings go to OpenRouter and ElevenLabs only when you use Kiri, a scene, the translator or speaking practice."
+    static let settingsOnFooter = "Online AI processing applies when you use Kiri, a scene, the translator or speaking practice."
     static let settingsOffFooter = "Kiri, scenes, the translator and speaking practice will ask again before anything is sent. Videos, captions and lessons work as before."
 }

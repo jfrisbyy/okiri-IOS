@@ -1,0 +1,82 @@
+{
+  "fixture_version": 1,
+  "status": "proposal_fixture_only",
+  "description": "Synthetic discovery matrix. Expected outcomes are acceptance targets, not observed product behavior or a wire contract. No identity, topic ID, content, or account is real.",
+  "base_sha": "d6bf5f4d550601e545f92c9a48456209caed1efd",
+  "target_languages": ["fr", "es"],
+  "sources": [
+    {
+      "fixture_id": "creator-c",
+      "kind": "video_channel",
+      "source_id": "UCcccccccccccccccccccccc",
+      "label": "Creator C",
+      "target": "fr",
+      "pages": [
+        {"page": 1, "next": "c-page-2", "items": ["c-episode-1", "c-episode-2"]},
+        {"page": 2, "next": null, "items": ["c-episode-2", "c-episode-3", "c-withdrawn"]}
+      ],
+      "items": [
+        {"id": "c-episode-1", "eligible": true, "duration_seconds": 180, "chapters": [{"id": "c-moment-12", "start_seconds": 12}, {"id": "c-moment-49", "start_seconds": 49}]},
+        {"id": "c-episode-2", "eligible": true, "duration_seconds": 180, "chapters": []},
+        {"id": "c-episode-3", "eligible": true, "duration_seconds": 180, "chapters": []},
+        {"id": "c-withdrawn", "eligible": false, "exclusion": "withdrawn", "duration_seconds": 180, "chapters": []}
+      ],
+      "expectations": {"page_1_unique_eligible": 2, "after_page_2_unique_eligible": 3, "after_repeated_page_2_unique_eligible": 3, "excluded_ids": ["c-withdrawn"], "moment_49_playback_start_seconds": 49, "feed_clip_end_seconds": 49, "resume_start_seconds": 49}
+    },
+    {
+      "fixture_id": "creator-d",
+      "kind": "video_channel",
+      "source_id": "UCdddddddddddddddddddddd",
+      "label": "Creator D",
+      "target": "fr",
+      "pages": [{"page": 1, "next": null, "items": ["d-episode-1"]}],
+      "items": [{"id": "d-episode-1", "eligible": true, "duration_seconds": 120, "chapters": []}],
+      "expectations": {"page_1_unique_eligible": 1}
+    },
+    {
+      "fixture_id": "publisher-le-phare",
+      "kind": "publisher",
+      "stable_id": "publisher-le-phare-1",
+      "label": "Le Phare",
+      "target": "fr",
+      "items": [{"id": "publisher-ready-1", "version": "ready"}, {"id": "publisher-pending-2", "version": "pending"}],
+      "expectations": {"visible_ready_count": 1, "pending_is_not_ready": true}
+    },
+    {
+      "fixture_id": "story-account-le-phare",
+      "kind": "story_account_fallback",
+      "stable_id": "story-account-le-phare-1",
+      "label": "Le Phare",
+      "target": "fr",
+      "description": "Explicit account fallback, not a verified story-series contract.",
+      "items": [{"id": "story-piece-1", "eligible": true}],
+      "expectations": {"distinct_from": "publisher-le-phare-1"}
+    }
+  ],
+  "tag_queries": [
+    {"input": "#éCOUTE", "kind": "reviewed_alias", "target": "fr", "synthetic_canonical_topic_id": 900001, "expected_action": "canonical_topic"},
+    {"input": "écoute", "kind": "plain_text", "target": "fr", "expected_action": "text_query"},
+    {"input": "#inconnu-synthetique", "kind": "unknown_tag", "target": "fr", "expected_action": "text_query_or_no_match", "expected_follow_target": null},
+    {"input": "#音楽", "kind": "non_latin_unknown_tag", "target": "fr", "expected_action": "text_query_or_no_match", "expected_follow_target": null}
+  ],
+  "scopes": [
+    {"id": "personal-fr", "kind": "personal", "target": "fr", "reviewed_tag_follow_allowed": true},
+    {"id": "personal-es", "kind": "personal", "target": "es", "inherits_personal_fr_follow": false},
+    {"id": "class-fr-a", "kind": "classroom", "target": "fr", "follow_allowed": false, "inherits_personal_fr_follow": false},
+    {"id": "class-fr-b", "kind": "classroom", "target": "fr", "follow_allowed": false, "inherits_personal_fr_follow": false}
+  ],
+  "class_search_expectations": {
+    "outcomes": ["empty", "timeout", "revoked"],
+    "public_search_calls": 0,
+    "web_search_calls": 0,
+    "provider_calls": 0,
+    "personal_follow_writer_calls": 0,
+    "fallback_allowed": false,
+    "revoked_cache_preview_deep_link_access": false
+  },
+  "negative_fixture_records": [
+    {"id": "class-private-record", "kind": "class_private", "scope": "class-fr-a", "excluded_from": ["personal-fr", "class-fr-b"]},
+    {"id": "personal-journal-record", "kind": "personal_journal", "scope": "personal-fr", "excluded_from": ["class-fr-a", "class-fr-b"]},
+    {"id": "personal-library-record", "kind": "personal_library", "scope": "personal-fr", "excluded_from": ["class-fr-a", "class-fr-b"]}
+  ]
+}

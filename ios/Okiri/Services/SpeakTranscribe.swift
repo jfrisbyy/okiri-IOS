@@ -168,23 +168,34 @@ nonisolated struct SpeakChunkMerger: Hashable, Sendable {
 
     /// The words and sentences of the resolved prefix (through `throughSeq`, or less).
     func merged(through limit: Int? = nil) -> (words: [SpokenWord], sentences: [SpeakWordRange]) {
-        guard let through = throughSeq.map({ min($0, limit ?? $0) }), through >= 0 else { return ([], []) }
-        var words: [SpokenWord] = []
-        var sentences: [SpeakWordRange] = []
+        let snapshot = timeline(through: limit)
+        return (snapshot.words, snapshot.sentences)
+    }
+
+    func timeline(through limit: Int? = nil) -> SpeakTimelineSnapshot {
+        guard let through = throughSeq.map({ min($0, limit ?? $0) }), through >= 0 else { return SpeakTimelineSnapshot() }
+        var snapshot = SpeakTimelineSnapshot()
         for seq in 0...through {
-            guard let r = resolved[seq], r.status == .done, let chunkWords = r.words, !chunkWords.isEmpty else { continue }
-            let offset = r.start ?? 0
-            let base = words.count
-            for (k, w) in chunkWords.enumerated() {
-                words.append(SpokenWord(index: base + k, text: w.text, start: Self.ms(w.start + offset), end: Self.ms(w.end + offset),
-                                        confidence: w.confidence, lang: w.lang, state: w.state))
+            guard let result = resolved[seq] else { continue }
+            if result.status == .failed { snapshot.gaps.append(seq) }
+            guard result.status == .done, let chunkWords = result.words, !chunkWords.isEmpty else { continue }
+            let offset = result.start ?? 0
+            let base = snapshot.words.count
+            for (index, word) in chunkWords.enumerated() {
+                var shifted = word.reindexed(to: base + index, state: .final)
+                shifted.start = Self.ms(word.start + offset)
+                shifted.end = Self.ms(word.end + offset)
+                snapshot.words.append(shifted)
             }
-            let ranges = (r.sentences ?? []).filter { $0.last < chunkWords.count }
-            // Words outside every sentence still belong to one: the chunk's whole span.
-            sentences += ranges.isEmpty ? [SpeakWordRange(base, base + chunkWords.count - 1)]
-                                        : ranges.map { SpeakWordRange(base + $0.first, base + $0.last) }
+            let ranges = (result.sentences ?? []).filter { $0.first >= 0 && $0.last < chunkWords.count }
+            let sentences = ranges.isEmpty ? [SpeakWordRange(0, chunkWords.count - 1)] : ranges
+            for sentence in sentences {
+                let range = SpeakWordRange(base + sentence.first, base + sentence.last)
+                snapshot.completedSpans.append(SpeakTimelineCompletedSpan(sequence: seq, revision: 0, range: range,
+                                                                          end: snapshot.words[range.last].end))
+            }
         }
-        return (words, sentences)
+        return snapshot
     }
 
     private static func ms(_ x: Double) -> Double { (x * 1000).rounded() / 1000 }
@@ -261,7 +272,7 @@ nonisolated struct SpeakTranscribeLedger: Hashable, Sendable {
     /// chunk is sent again until its attempts run out, then it is a gap.
     mutating func apply(_ status: SpeakTranscribeStatus) {
         guard status.sessionId == sessionId else { return }
-        for result in status.chunks { merger.add(result) }
+        for result in status.chunks where planned[result.seq] != nil { merger.add(result) }
         if status.done {
             serverDone = true
             for seq in status.missing where !merger.isResolved(seq) {
@@ -336,7 +347,20 @@ nonisolated enum SpeakTranscribeMultipart {
 
 /// The live transport: signed requests to `speak-transcribe` through `ProxyClient`.
 nonisolated struct ProxySpeakTranscribeTransport: SpeakTranscribeTransport {
-    init() {}
+    private let ownerID: String?
+    private let canSend: @Sendable () async -> Bool
+
+    init(ownerID: String? = nil, canSend: @escaping @Sendable () async -> Bool = { true }) {
+        self.ownerID = ownerID
+        self.canSend = canSend
+    }
+
+    private func matchesOwner(_ signed: URLRequest) -> Bool {
+        guard let ownerID else { return true }
+        guard let header = signed.value(forHTTPHeaderField: "Authorization"), header.hasPrefix("Bearer "),
+              let userID = AIConsentPolicy.userId(fromAccessToken: String(header.dropFirst(7))) else { return false }
+        return ownerID == "account:\(userID)"
+    }
 
     func send(_ chunk: SpeakTranscribeChunkUpload, audio: Data) async -> SpeakTranscribeSendResult {
         guard audio.count <= Tuning.speakTranscribeMaxChunkBytes else { return .refused(status: 413) }
@@ -348,7 +372,9 @@ nonisolated struct ProxySpeakTranscribeTransport: SpeakTranscribeTransport {
         request.setValue("multipart/form-data; boundary=\(boundary)", forHTTPHeaderField: "Content-Type")
         request.httpBody = SpeakTranscribeMultipart.body(chunk, audio: audio, boundary: boundary)
         // No session (signed out) or no AI consent: refused, never retried into a loop (AS-2).
+        guard !Task.isCancelled, await canSend() else { return .refused(status: 403) }
         guard let signed = await ProxyClient.authorized(request) else { return .refused(status: 401) }
+        guard matchesOwner(signed), !Task.isCancelled, await canSend(), !Task.isCancelled else { return .refused(status: 403) }
         do {
             let (data, response) = try await URLSession.shared.data(for: signed)
             guard let http = response as? HTTPURLResponse else { return .failed }
@@ -367,7 +393,9 @@ nonisolated struct ProxySpeakTranscribeTransport: SpeakTranscribeTransport {
         http.timeoutInterval = Tuning.speakTranscribeTimeout
         http.setValue("application/json", forHTTPHeaderField: "Content-Type")
         http.httpBody = body
-        guard let signed = await ProxyClient.authorized(http),
+        guard !Task.isCancelled, await canSend(),
+              let signed = await ProxyClient.authorized(http), matchesOwner(signed),
+              !Task.isCancelled, await canSend(), !Task.isCancelled,
               let reply = try? await URLSession.shared.data(for: signed),
               let response = reply.1 as? HTTPURLResponse, (200..<300).contains(response.statusCode) else { return nil }
         return try? JSONDecoder().decode(SpeakTranscribeStatus.self, from: reply.0)
@@ -385,6 +413,8 @@ actor SpeakTranscribeUploader {
     private(set) var ledger: SpeakTranscribeLedger
     private var audio: [Int: Data] = [:]
     private let transport: any SpeakTranscribeTransport
+    private var sending = false
+    private var polling = false
     /// When the server last asked to be polled again, seconds.
     private(set) var pollAfterSeconds: Double = Tuning.speakTranscribeDefaultPollSeconds
     /// Calls in a row that reached nothing (a failed or offline send, an unanswered poll): the backoff's input.
@@ -399,20 +429,39 @@ actor SpeakTranscribeUploader {
         self.transport = transport
     }
 
-    /// A chunk the planner closed, with its encoded audio: sent at once.
-    func add(_ chunk: SpeakChunkPlanner.Chunk, audio data: Data) async {
+    /// Stages the original upload identity and bytes before any network wait.
+    @discardableResult
+    func stage(_ chunk: SpeakChunkPlanner.Chunk, audio data: Data) -> Bool {
+        if let existing = ledger.planned[chunk.seq] {
+            return existing == chunk && audio[chunk.seq] == data
+        }
+        guard ledger.lastSeq == nil else { return false }
         ledger.plan(chunk)
         audio[chunk.seq] = data
+        return true
+    }
+
+    /// A chunk the planner closed, with its encoded audio: sent at once.
+    @discardableResult
+    func add(_ chunk: SpeakChunkPlanner.Chunk, audio data: Data) async -> Bool {
+        guard stage(chunk, audio: data) else { return false }
         await sendPending()
+        return true
     }
 
     /// Sends every planned chunk not yet accepted (retries after a failure). Offline,
     /// it stops at the first chunk that could not leave: the rest wait for the network.
     func sendPending() async {
+        guard !sending else { return }
+        sending = true
+        defer { sending = false }
         for seq in ledger.toSend {
-            guard let upload = ledger.upload(for: seq), let data = audio[seq] else { continue }
+            guard !Task.isCancelled else { return }
+            guard !ledger.acknowledged.contains(seq), !ledger.merger.isResolved(seq),
+                  let upload = ledger.upload(for: seq), let data = audio[seq] else { continue }
             let result = await transport.send(upload, audio: data)
-            ledger.noteSent(seq: seq, result: result)   // the audio is kept until complete: "missing" may ask again
+            guard !Task.isCancelled else { return }
+            ledger.noteSent(seq: seq, result: result)
             switch result {
             case .accepted:
                 consecutiveFailures = 0
@@ -433,12 +482,18 @@ actor SpeakTranscribeUploader {
     /// Asks for the results still needed; returns the merged transcript so far.
     @discardableResult
     func refresh() async -> (words: [SpokenWord], sentences: [SpeakWordRange]) {
+        guard !polling, !Task.isCancelled else { return ledger.merger.merged() }
+        polling = true
+        defer { polling = false }
         await sendPending()
         let seqs = ledger.toPoll
-        if !seqs.isEmpty || (ledger.lastSeq != nil && !ledger.isComplete) {
+        if !Task.isCancelled, !seqs.isEmpty || (ledger.lastSeq != nil && !ledger.isComplete) {
             let op: SpeakTranscribeStatusRequest.Op = ledger.lastSeq != nil && !ledger.serverDone ? .done : .poll
-            if let status = await transport.status(SpeakTranscribeStatusRequest(op: op, sessionId: ledger.sessionId, seqs: seqs,
-                                                                               lastSeq: op == .done ? ledger.lastSeq : nil)) {
+            let request = SpeakTranscribeStatusRequest(op: op, sessionId: ledger.sessionId, seqs: seqs,
+                                                        lastSeq: op == .done ? ledger.lastSeq : nil)
+            let status = await transport.status(request)
+            guard !Task.isCancelled else { return ledger.merger.merged() }
+            if let status, status.sessionId == ledger.sessionId {
                 ledger.apply(status)
                 pollAfterSeconds = status.pollAfterSeconds > 0 ? status.pollAfterSeconds : Tuning.speakTranscribeDefaultPollSeconds
                 consecutiveFailures = 0
@@ -458,29 +513,55 @@ actor SpeakTranscribeUploader {
         return await refresh()
     }
 
-    /// The session ended: says "done", then polls (with backoff after failures) until
-    /// every chunk is resolved or `maxWait` seconds pass. Never a wait without end: past
-    /// the wait it returns what is ready (`complete == false`), and calling it again later
-    /// (the network is back) picks up where it stopped; nothing is sent twice.
+    /// The deadline includes sends and polls in flight. The returned revision
+    /// marks missing work with gaps; a separate retry can still resume the ledger.
     func finishAndWait(maxWait: Double = Tuning.speakTranscribeFinishWaitSeconds,
-                       sleep: @Sendable (Double) async -> Void = SpeakTranscribeUploader.sleep) async -> SpeakTranscriptResult {
-        if ledger.lastSeq == nil { await finish() } else { await refresh() }
+                       sleep: @Sendable @escaping (Double) async -> Void = SpeakTranscribeUploader.sleep) async -> SpeakTranscriptResult {
+        guard let last = ledger.planned.keys.max() else { return result }
+        ledger.noteDone(lastSeq: last)
+        let (signals, signal) = AsyncStream<Void>.makeStream()
+        let drain = Task {
+            await drainResults(maxWait: maxWait, sleep: sleep)
+            signal.yield(())
+        }
+        let deadline = Task {
+            await Self.sleep(maxWait)
+            signal.yield(())
+        }
+        defer {
+            signal.finish()
+            drain.cancel()
+            deadline.cancel()
+        }
+        var waits = signals.makeAsyncIterator()
+        _ = await waits.next()
+        return transcript(closing: true)
+    }
+
+    private func drainResults(maxWait: Double, sleep: @Sendable (Double) async -> Void) async {
+        await refresh()
         var waited = 0.0
-        while !ledger.isComplete, ledger.lastSeq != nil, waited < maxWait, !Task.isCancelled {
+        while !ledger.isComplete, waited < maxWait, !Task.isCancelled {
             let delay = SpeakTranscribeBackoff.delay(consecutiveFailures: consecutiveFailures, pollAfter: pollAfterSeconds)
             let step = max(0.01, min(delay, maxWait - waited))
             await sleep(step)
             waited += step
             await refresh()
         }
-        return result
     }
 
-    /// The transcript as it stands, with its completeness and gaps.
-    var result: SpeakTranscriptResult {
-        let merged = ledger.merger.merged()
-        return SpeakTranscriptResult(words: merged.words, sentences: merged.sentences, complete: ledger.isComplete,
-                                     gaps: ledger.gaps, chunks: ledger.planned.count, offline: isOffline, refusedStatus: lastRefusal)
+    /// The stable transcript as it stands, with its completeness and gaps.
+    var result: SpeakTranscriptResult { transcript(closing: false) }
+
+    private func transcript(closing: Bool) -> SpeakTranscriptResult {
+        var merger = ledger.merger
+        if closing, let last = ledger.lastSeq {
+            for seq in 0...last where !merger.isResolved(seq) { merger.giveUp(seq: seq) }
+        }
+        let snapshot = merger.timeline()
+        return SpeakTranscriptResult(words: snapshot.words, sentences: snapshot.sentences, complete: ledger.isComplete,
+                                     gaps: snapshot.gaps, chunks: ledger.planned.count, offline: isOffline,
+                                     refusedStatus: lastRefusal, completedSpans: snapshot.completedSpans)
     }
 
     var isComplete: Bool { ledger.isComplete }

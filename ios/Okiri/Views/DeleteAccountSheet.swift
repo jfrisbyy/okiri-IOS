@@ -179,8 +179,10 @@ struct DeleteAccountSheet: View {
     // MARK: Actions
 
     private func runDeletion() async {
+        let journalOwner = store.speakJournalContext.ownerID
         let code = flow.needsAppleReauthorization ? await reauthorizer.authorizationCode() : nil
         await flow.delete(appleCode: code, installId: store.telemetry.installId, transport: transport) {
+            try? await SpeakArchive.shared.deleteAll(ownerID: journalOwner)
             cloud?.setUser(nil)
             DeviceDataWipe.afterDeletion(store: store)
         }

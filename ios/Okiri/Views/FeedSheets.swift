@@ -567,7 +567,7 @@ struct FeedShadowingSheet: View {
                 case .unavailable(.permissionDenied): showSettingsAlert = true
                 case .unavailable(let other): stage = .notice(FeedShadowing.micNotice(for: other) ?? FeedShadowing.micFailedNotice)
                 case .audioSessionFailed: stage = .notice(FeedShadowing.micFailedNotice)
-                case .alreadyRecording: break
+                case .alreadyRecording, .invalidScope: break
                 }
             }
         }

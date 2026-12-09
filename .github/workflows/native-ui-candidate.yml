@@ -1,0 +1,60 @@
+name: Native UI candidate
+on:
+  push:
+    branches: [codex/okiri-20261209/native-ui]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: okiri-native-ui-candidate
+  cancel-in-progress: true
+
+jobs:
+  simulator:
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test the checked-out candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          xcodebuild -version
+          device=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; d=json.load(sys.stdin)["devices"]; print(next(x["udid"] for r,group in sorted(d.items(), reverse=True) if ".iOS-" in r for x in group if x["name"].startswith("iPhone")))')
+          xcrun simctl boot "$device"
+          xcrun simctl bootstatus "$device" -b
+          xcodebuild test -project ios/Okiri.xcodeproj -scheme Okiri \
+            -destination "platform=iOS Simulator,id=$device" CODE_SIGNING_ALLOWED=NO \
+            -parallel-testing-enabled NO -resultBundlePath native-ui.xcresult \
+            -only-testing:OkiriTests/StoreModeTests \
+            -only-testing:OkiriTests/PlaybackAvailabilityTests \
+            -only-testing:OkiriTests/WorkspaceContextTests \
+            -only-testing:OkiriTests/ContextualLibraryFlowTests \
+            -only-testing:OkiriUITests/NativeHomeUITests \
+            -only-testing:OkiriUITests/OkiriUITests/testSmartSearchOpensCreatorProfilePlaysItemAndReturns \
+            -only-testing:OkiriUITests/OkiriUITests/testSearchSourceArticleAndBack \
+            -only-testing:OkiriUITests/NativeClipPlayerUITests \
+            -only-testing:OkiriUITests/ReaderSelectionUITests \
+            -only-testing:OkiriUITests/TalkRecognitionFallbackUITests \
+            -only-testing:OkiriUITests/SpeakJournalUITests \
+            -only-testing:OkiriUITests/SpeakArchiveUITests
+      - name: Export simulator evidence
+        if: always()
+        shell: bash
+        run: |
+          if [ -d native-ui.xcresult ]; then
+            xcrun xcresulttool get test-results summary --path native-ui.xcresult > native-ui-summary.json
+            xcrun xcresulttool export attachments --path native-ui.xcresult --output-path native-ui-attachments
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-ui-${{ github.sha }}
+          path: |
+            native-ui.xcresult
+            native-ui-summary.json
+            native-ui-attachments

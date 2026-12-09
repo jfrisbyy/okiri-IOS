@@ -5,8 +5,8 @@
 //  FE-16 / smart search privacy (docs/redesign-pass3-notes.md: "Search history stays
 //  on the device and can be cleared"; build plan §2.10). Two lists, both only on
 //  this device:
-//    • the recent searches, newest first, capped (`searchHistoryCap`), each with the
-//      target language it was typed for;
+//    • the recent searches, newest first, capped (`searchHistoryCap`), isolated by
+//      actor and target language;
 //    • the search topics: topic-tree node ids a search raised, each until its expiry
 //      (`feedSearchTopicDays`), sent in the feed request's `searchTopics` (ids only,
 //      never the text).
@@ -20,11 +20,22 @@
 
 import Foundation
 
+/// A personal search partition. Class catalogue activity has no history partition.
+nonisolated struct SearchHistoryScope: Hashable, Sendable {
+    let accountID: String?
+    let languageCode: String
+
+    fileprivate var storageKey: String {
+        guard let accountID else { return "ff.searchHistory.v2.guest.\(languageCode)" }
+        return "ff.searchHistory.v2.account.\(accountID.utf8.count).\(accountID).\(languageCode)"
+    }
+}
+
 nonisolated struct SearchHistoryEntry: Codable, Hashable, Sendable, Identifiable {
     let query: String
     let languageCode: String
     let at: Date
-    var id: String { "\(languageCode)|\(SmartSearchText.fold(query))" }
+    var id: String { "\(languageCode)|\(SmartSearchTypedQuery.normalizedHashtag(query) ?? SmartSearchText.fold(query))" }
 }
 
 nonisolated struct SearchTopicEntry: Codable, Hashable, Sendable {
@@ -105,20 +116,32 @@ nonisolated struct SearchHistoryStore: @unchecked Sendable {
     static let key = "ff.searchHistory.v1"
 
     let defaults: UserDefaults?
+    private let storageKey: String
 
     init(defaults: UserDefaults? = .standard) {
         self.defaults = defaults
+        storageKey = Self.key
+    }
+
+    private init(defaults: UserDefaults?, storageKey: String) {
+        self.defaults = defaults
+        self.storageKey = storageKey
+    }
+
+    /// The old blob has no account ownership, so leave it outside personal partitions.
+    func scoped(to scope: SearchHistoryScope) -> SearchHistoryStore {
+        SearchHistoryStore(defaults: defaults, storageKey: scope.storageKey)
     }
 
     func load() -> SearchHistory {
-        guard let data = defaults?.data(forKey: Self.key),
+        guard let data = defaults?.data(forKey: storageKey),
               let history = try? JSONDecoder().decode(SearchHistory.self, from: data) else { return SearchHistory() }
         return history
     }
 
     func save(_ history: SearchHistory) {
         guard let defaults else { return }
-        if let data = try? JSONEncoder().encode(history) { defaults.set(data, forKey: Self.key) }
+        if let data = try? JSONEncoder().encode(history) { defaults.set(data, forKey: storageKey) }
     }
 
     /// Read, change and write back in one step.
@@ -130,8 +153,10 @@ nonisolated struct SearchHistoryStore: @unchecked Sendable {
         return history
     }
 
-    /// The feed request's `searchTopics` right now.
-    func activeTopicIds(now: Date = Date()) -> [Int] {
-        load().activeTopicIds(now: now)
+    /// Legacy callers cannot read topic IDs without an actor and target.
+    func activeTopicIds(now: Date = Date()) -> [Int] { [] }
+
+    func activeTopicIds(for scope: SearchHistoryScope, now: Date = Date()) -> [Int] {
+        scoped(to: scope).load().activeTopicIds(now: now)
     }
 }

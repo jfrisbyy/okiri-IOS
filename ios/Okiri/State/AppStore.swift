@@ -71,6 +71,11 @@ nonisolated enum DayKey {
 @MainActor
 @Observable
 final class AppStore {
+    /// Installed by a host with current source revisions, rights and workspace
+    /// authority. The pinned app has no approved contextual producer yet.
+    var maySaveContextualSelection: ((ContextualCaptureSelection, LibraryAccess) -> Bool)?
+    /// Resolves current source identity and return rights for the active personal Library.
+    var libraryMediaReturnPolicy: ((String, MediaReturnCue?, LibraryAccess) -> MediaReturnTarget?)?
     var gaps: [GapItem] = []
     var concepts: [Concept] = []
     var errors: [ErrorRecord] = []
@@ -400,11 +405,17 @@ final class AppStore {
     private let accountAskedKey = "ff.accountAsked.v1"
     /// Suffix under which an unreadable blob is preserved (never overwritten).
     private let corruptSuffix = ".corrupt"
+    private let libraryReviewSetsKey = "ff.libraryReviewSets.v1"
 
     /// Where state persists. `nil` means in-memory only: nothing is read from or
     /// written to UserDefaults. The headless driver and tests use that so the
     /// REAL engine runs on synthetic gaps/concepts without touching a device.
     private let persistence: UserDefaults?
+    @ObservationIgnored private(set) lazy var libraryMediaReturns = persistence.map { MediaReturnStore(defaults: $0) }
+
+    /// Local personal memberships only. Card schedules live in the learner's gaps.
+    private(set) var libraryReviewSetsByLanguage = LanguageKeyed<[LibraryReviewSet]>()
+    private(set) var libraryReviewRecordID = UUID()
     /// The content seeded gaps are refreshed against (engine-10-6): on launch, and
     /// whenever a cloud row is applied (store-11-4). The bundled file in the app;
     /// nil (the inline fallback) refreshes nothing. Tests inject a file.
@@ -439,6 +450,15 @@ final class AppStore {
         self.persistence = persistence
         self.languageRegistry = languageRegistry   // task #36
         load()
+    }
+
+    func writeLibraryReviewSets(_ sets: [LibraryReviewSet]) {
+        guard loadError == nil else { return }
+        var updated = libraryReviewSetsByLanguage
+        updated[activeLanguageCode] = sets.isEmpty ? nil : sets
+        guard let data = try? Self.makeEncoder().encode(updated) else { return }
+        persistence?.set(data, forKey: libraryReviewSetsKey)
+        libraryReviewSetsByLanguage = updated
     }
 
     // MARK: - Derived collections
@@ -888,13 +908,21 @@ final class AppStore {
     /// or a probe, is never re-tagged.
     func tagConcept(for gapId: String) {
         guard let gap = gaps.first(where: { $0.id == gapId }), gap.conceptId == nil, !gap.isProbe else { return }
+        let access = personalLibraryAccess
         let previous = tagChain
         tagChain = Task { [weak self] in
             await previous?.value
             guard let self,
+                  access == self.personalLibraryAccess,
                   let current = self.gaps.first(where: { $0.id == gapId }),
                   current.conceptId == nil else { return }
-            let result = await self.conceptTagger(current, self.concepts, self.tagLexicon)
+            let result: ConceptTagResult?
+            if current.contextualSelection != nil {
+                result = HeuristicTagger.tag(gap: current, concepts: self.concepts, lexicon: self.tagLexicon)
+            } else {
+                result = await self.conceptTagger(current, self.concepts, self.tagLexicon)
+            }
+            guard access == self.personalLibraryAccess else { return }
             guard let result else { return }
             self.applyConceptTag(result, to: gapId)
         }
@@ -2102,6 +2130,10 @@ final class AppStore {
 
         // Task #36: which language the live keys hold, before anything reads the active language.
         loadLearnerLanguages(from: defaults, decoder: decoder)
+        if let data = defaults.data(forKey: libraryReviewSetsKey),
+           let sets = try? decoder.decode(LanguageKeyed<[LibraryReviewSet]>.self, from: data) {
+            libraryReviewSetsByLanguage = sets
+        }
         switch decodeArray(GapItem.self, key: gapsKey, defaults: defaults, decoder: decoder) {
         case .absent: gaps = []
         case .decoded(let items):
@@ -2421,6 +2453,9 @@ final class AppStore {
     /// deliberate wipe (`resetProgress`) or another learner taking over the device
     /// removes them.
     private func resetAllState(discardCorruptBlobs: Bool) {
+        if let libraryMediaReturns, let context = libraryMediaReturnContext {
+            try? libraryMediaReturns.removePersonalRequests(learnerID: context.learnerID)
+        }
         invalidateLearnerActivation()
         saveTask?.cancel()
         saveTask = nil
@@ -2465,6 +2500,11 @@ final class AppStore {
         resetLearnerProfiles()   // FE-17: the profile and Kiri's memory go with the record (the account keeps its copy)
         resetLearnerLanguages()   // task #36: the other languages' records go with the record
         resetFirstOpenRecord()   // wave 5: a new guest record (its id, the account ask)
+        libraryReviewSetsByLanguage = LanguageKeyed()
+        libraryReviewRecordID = UUID()
+        persistence?.removeObject(forKey: libraryReviewSetsKey)
+        maySaveContextualSelection = nil
+        libraryMediaReturnPolicy = nil
         savedFeedItems = []
         // `languagePair` stays: it is the device's choice, not the learner's record.
         fullLessonPasses = [:]
@@ -3495,6 +3535,86 @@ extension AppStore {
 
     // MARK: Capture from a draft (E4 / E6 / E7)
 
+    /// The context of the caller opening its own on-device Library. Classroom
+    /// contexts have no access to the learner's private Library.
+    var personalLibraryAccess: LibraryAccess { libraryAccess(in: .personal) }
+
+    func libraryAccess(in scope: ContextualCaptureScope) -> LibraryAccess {
+        LibraryAccess(ownerID: lastSignedInUserId, guestRecordID: lastSignedInUserId == nil ? guestRecordId : nil,
+                      targetLanguageCode: activeLanguageCode, scope: scope)
+    }
+
+    private func isInPersonalLibrary(_ gap: GapItem) -> Bool {
+        LibraryCatalog.hasMet(gap)
+            && (gap.language ?? LanguageOffer.authoredContentLanguageCode) == activeLanguageCode
+    }
+
+    func libraryMatches(query: String, access: LibraryAccess,
+                        limit: Int = Tuning.smartSearchMaxOnDevice) -> [LibraryCardMatch] {
+        guard access == personalLibraryAccess else { return [] }
+        let folded = SmartSearchText.fold(query)
+        guard !folded.isEmpty else { return [] }
+        let matches = gaps.filter {
+            isInPersonalLibrary($0) && (SmartSearchLocal.matches($0.frenchWord, query: query)
+                                        || SmartSearchLocal.matches($0.englishTranslation, query: query))
+        }.sorted { lhs, rhs in
+            let leftExact = SmartSearchText.fold(lhs.frenchWord) == folded
+            let rightExact = SmartSearchText.fold(rhs.frenchWord) == folded
+            if leftExact != rightExact { return leftExact }
+            if lhs.frenchWord.count != rhs.frenchWord.count { return lhs.frenchWord.count < rhs.frenchWord.count }
+            return lhs.id < rhs.id
+        }
+        return matches.prefix(max(0, limit)).map { gap in
+            LibraryCardMatch(reference: LibraryCardReference(cardID: gap.id, access: access),
+                             surfaceForm: gap.frenchWord, meaning: gap.englishTranslation, isMastered: gap.isMastered)
+        }
+    }
+
+    func openLibraryCard(_ reference: LibraryCardReference, access: LibraryAccess) -> GapItem? {
+        guard access == personalLibraryAccess, reference.access == access else { return nil }
+        return gaps.first { $0.id == reference.cardID && isInPersonalLibrary($0) }
+    }
+
+    func canSaveContextualSelection(_ selection: ContextualCaptureSelection, access: LibraryAccess) -> Bool {
+        guard selection.isValid, access == libraryAccess(in: selection.scope),
+              selection.targetLanguageCode == activeLanguageCode else { return false }
+        if case .classroom = selection.scope, access.ownerID == nil { return false }
+        return maySaveContextualSelection?(selection, access) == true
+    }
+
+    func reviewedContextualGloss(for selection: ContextualCaptureSelection, access: LibraryAccess?,
+                                 reviewed: ReviewedCaptureGloss?) -> ReviewedCaptureGloss? {
+        guard let access, canSaveContextualSelection(selection, access: access),
+              let reviewed, reviewed.attests(selection) else { return nil }
+        return reviewed
+    }
+
+    func isCaptureSaved(_ draft: CaptureDraft) -> Bool {
+        if let selection = draft.contextualSelection {
+            guard let access = draft.captureAccess, canSaveContextualSelection(selection, access: access) else { return false }
+        }
+        return existingCard(matching: draft) != nil
+    }
+
+    private func existingCard(matching draft: CaptureDraft) -> GapItem? {
+        if let selection = draft.contextualSelection {
+            return savedContextualCard(selection: selection, sense: draft.reviewedGloss?.sense)
+        }
+        let key = Self.captureKey(draft.frenchWord)
+        // Legacy cards were keyed by headword within their personal target record.
+        return gaps.first { !$0.isProbe && $0.contextualSelection == nil && Self.captureKey($0.frenchWord) == key }
+    }
+
+    private func savedContextualCard(selection: ContextualCaptureSelection, sense: ReviewedSense?) -> GapItem? {
+        gaps.first { gap in
+            guard isInPersonalLibrary(gap), let original = gap.contextualSelection else { return false }
+            if let sense, let saved = gap.reviewedSense {
+                return sense.inventoryID == saved.inventoryID && sense.senseID == saved.senseID
+            }
+            return sense == nil && original.exactlyMatches(selection)
+        }
+    }
+
     /// Turn a capture draft into a scheduled, deduped gap. Category, level and
     /// difficulty come from `CaptureBuilder` (gloss detail + source level + the
     /// learner's level); `irtDifficulty` and the FSRS state from the store
@@ -3505,7 +3625,21 @@ extension AppStore {
     /// confidence); otherwise tagging is queued. Returns what happened so the
     /// surface can say "Saved" / "Already in your deck".
     @discardableResult
-    func capture(_ draft: CaptureDraft, now: Date = Date()) -> CaptureOutcome {
+    func capture(_ requested: CaptureDraft, now: Date = Date()) -> CaptureOutcome {
+        var draft = requested
+        if let selection = draft.contextualSelection {
+            guard let access = draft.captureAccess, canSaveContextualSelection(selection, access: access) else { return .rejected }
+            if let reviewed = draft.reviewedGloss {
+                guard let attested = CaptureBuilder.contextualDraft(selection: selection, access: access,
+                    sourceType: draft.sourceType, sourceTab: draft.sourceTab, lookup: .gloss(reviewed.gloss),
+                    reviewed: reviewed, sourceLevel: draft.sourceLevel, note: draft.note) else { return .rejected }
+                draft = attested
+            }
+            draft.frenchWord = selection.surfaceForm
+            draft.contextSentence = selection.spans.map(\.sourceText).joined(separator: "\n")
+        } else if draft.reviewedGloss != nil {
+            return .rejected
+        }
         let word = draft.frenchWord.trimmingCharacters(in: .whitespacesAndNewlines)
         // A headword has to be a word or a short phrase: "2030" or "%" picked out
         // of an article body is text, not vocabulary, and a whole paragraph swept
@@ -3517,12 +3651,12 @@ extension AppStore {
         // away in every format the scheduler can build for it, while still booking
         // FSRS progress and concept evidence — so it is never a card (read-8-2).
         guard !CaptureBuilder.isSelfGlossed(headword: word, meaning: draft.englishTranslation) else { return .rejected }
-        if let existing = existingGap(forWord: word) {
+        if let existing = existingCard(matching: draft) {
             // A form that two tenses spell the same way is ONE card in a deck
             // keyed by headword, so the conjugation tables ask for the second
             // reading to be folded into the card that already holds it (read-4-2)
             // rather than the page claiming the tense on screen is already saved.
-            if draft.mergeIntoExisting, let extended = extendCard(existing, with: draft) {
+            if draft.contextualSelection == nil, draft.mergeIntoExisting, let extended = extendCard(existing, with: draft) {
                 return .saved(extended)
             }
             return .duplicate(existing)
@@ -3537,7 +3671,8 @@ extension AppStore {
         let explanation = [draft.explanation.trimmingCharacters(in: .whitespacesAndNewlines),
                            note.isEmpty ? "" : "Note: \(note)"]
             .filter { !$0.isEmpty }.joined(separator: " · ")
-        let context = draft.contextSentence.trimmingCharacters(in: .whitespacesAndNewlines)
+        let context = draft.contextualSelection == nil
+            ? draft.contextSentence.trimmingCharacters(in: .whitespacesAndNewlines) : draft.contextSentence
         // The example is the gloss's own sentence, else the sentence the word was
         // met in — never the bare term.
         let example = draft.exampleSentence.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -3571,15 +3706,47 @@ extension AppStore {
         )
         gap.needsTranslation = translation.isEmpty
         gap.isTestable = draft.isTestable
+        gap.contextualSelection = draft.contextualSelection
+        gap.reviewedSense = draft.reviewedGloss?.sense
         let alternatives = (draft.acceptedAnswers ?? [])
             .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
             .filter { !$0.isEmpty && $0 != word }
         gap.acceptedAnswers = alternatives.isEmpty ? nil : alternatives
-        guard captureGap(gap) else {
-            return existingGap(forWord: word).map { .duplicate($0) } ?? .rejected
+        if let selection = gap.contextualSelection, gap.reviewedSense != nil,
+           let index = gaps.firstIndex(where: {
+               $0.needsTranslation && isInPersonalLibrary($0) && $0.contextualSelection?.exactlyMatches(selection) == true
+           }) {
+            finishContextualCapture(gap, at: index)
+            return .saved(gaps[index])
         }
+        addGap(gap)
         noteLearnerSave()
         return .saved(gaps.first { $0.id == gap.id } ?? gap)
+    }
+
+    /// A newly reviewed lookup may complete an offline save for this exact
+    /// selection. Keep the original identity, encounter and review state.
+    private func finishContextualCapture(_ resolved: GapItem, at index: Int) {
+        gaps[index].englishTranslation = resolved.englishTranslation
+        if !resolved.explanation.isEmpty {
+            let previous = gaps[index].explanation
+            gaps[index].explanation = [resolved.explanation, previous].filter { !$0.isEmpty }.joined(separator: " · ")
+        }
+        gaps[index].exampleSentence = resolved.exampleSentence
+        gaps[index].exampleTranslation = resolved.exampleTranslation
+        gaps[index].pronunciation = resolved.pronunciation
+        gaps[index].category = resolved.category
+        gaps[index].partOfSpeech = resolved.partOfSpeech
+        gaps[index].gender = resolved.gender
+        gaps[index].article = resolved.article
+        gaps[index].baseForm = resolved.baseForm
+        gaps[index].register = resolved.register
+        gaps[index].relatedWords = resolved.relatedWords
+        gaps[index].reviewedSense = resolved.reviewedSense
+        gaps[index].needsTranslation = false
+        gapsSinceLastLesson += 1
+        save()
+        tagConcept(for: gaps[index].id)
     }
 
     /// Fold a second reading of a headword the deck already holds into that card:
@@ -3634,7 +3801,9 @@ extension AppStore {
     /// no longer pending — filled in, or dropped as self-glossed (below).
     @discardableResult
     func applyResolvedTranslation(gapId: String, gloss: WordGloss) -> Bool {
-        guard gloss.isUsable, let idx = gaps.firstIndex(where: { $0.id == gapId }) else { return false }
+        guard gloss.isUsable,
+              let idx = gaps.firstIndex(where: { $0.id == gapId && $0.needsTranslation && $0.contextualSelection == nil })
+        else { return false }
         // The meaning came back as the headword itself ("situation" → "situation").
         // `capture` refuses such a draft outright and the save buttons grey out for
         // it (read-8-2), but a word saved offline is only glossed later — and a live
@@ -3698,7 +3867,10 @@ extension AppStore {
         guard !isResolvingTranslations else { return 0 }
         isResolvingTranslations = true
         defer { isResolvingTranslations = false }
-        let batch = pendingTranslations
+        let access = personalLibraryAccess
+        // The original contextual source may be private, synthetic or in a
+        // different language than the legacy French lookup supports.
+        let batch = pendingTranslations.filter { $0.contextualSelection == nil }
             .sorted { a, b in
                 let ta = translationAttempts[a.id] ?? 0, tb = translationAttempts[b.id] ?? 0
                 if ta != tb { return ta < tb }
@@ -3709,7 +3881,9 @@ extension AppStore {
         var failureStreak = 0
         for gap in batch {
             let context = gap.originalContext?.sentence ?? ""
-            switch await resolver(gap.frenchWord, context) {
+            let lookup = await resolver(gap.frenchWord, context)
+            guard access == personalLibraryAccess else { return resolved }
+            switch lookup {
             case .gloss(let g):
                 if applyResolvedTranslation(gapId: gap.id, gloss: g) {
                     resolved += 1

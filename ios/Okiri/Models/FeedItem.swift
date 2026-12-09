@@ -617,6 +617,9 @@ nonisolated struct SavedFeedItem: Codable, Identifiable, Hashable, Sendable {
     var clipEnd: Double?
     var durationSeconds: Int?
     var articleId: String?
+    var sourcePageRef: SourceRef?
+    /// Pool-backed entries can be rechecked against the current source catalogue.
+    var checksSourceEntryOnOpen: Bool?
     var topic: FeedTopic
     var savedAt: Date
 
@@ -633,13 +636,21 @@ nonisolated struct SavedFeedItem: Codable, Identifiable, Hashable, Sendable {
         clipEnd = item.video?.clipEnd
         durationSeconds = item.video?.durationSeconds
         articleId = item.article?.id
+        sourcePageRef = SourceRef.of(item)
+        checksSourceEntryOnOpen = item.origin != nil && sourcePageRef != nil
         topic = item.topic
         self.savedAt = savedAt
     }
 
+    var videoWindow: ClipWindow? {
+        guard kind == .clip, let clipStart, let clipEnd,
+              clipStart.isFinite, clipEnd.isFinite, clipStart >= 0, clipEnd > clipStart else { return nil }
+        return ClipWindow(start: clipStart, end: clipEnd)
+    }
+
     private enum CodingKeys: String, CodingKey {
         case id, kind, title, creator, platform, url, videoId, thumbnailUrl
-        case clipStart, clipEnd, durationSeconds, articleId, topic, savedAt
+        case clipStart, clipEnd, durationSeconds, articleId, sourcePageRef, checksSourceEntryOnOpen, topic, savedAt
     }
 
     init(from decoder: Decoder) throws {
@@ -656,6 +667,8 @@ nonisolated struct SavedFeedItem: Codable, Identifiable, Hashable, Sendable {
         clipEnd = try? c.decodeIfPresent(Double.self, forKey: .clipEnd)
         durationSeconds = try? c.decodeIfPresent(Int.self, forKey: .durationSeconds)
         articleId = try? c.decodeIfPresent(String.self, forKey: .articleId)
+        sourcePageRef = try? c.decodeIfPresent(SourceRef.self, forKey: .sourcePageRef)
+        checksSourceEntryOnOpen = try? c.decodeIfPresent(Bool.self, forKey: .checksSourceEntryOnOpen)
         topic = (try? c.decodeIfPresent(FeedTopic.self, forKey: .topic)) ?? .entertainment
         savedAt = (try? c.decodeIfPresent(Date.self, forKey: .savedAt)) ?? Date(timeIntervalSince1970: 0)
     }

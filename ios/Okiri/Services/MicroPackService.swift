@@ -184,6 +184,7 @@ final class MicroPackService {
         var cursor = cursors[code] ?? CoreTrackCursor()
         let after = cursor.nextOrdinal[String(band)] ?? 0
         guard let page = await transport.track(CoreTrackRequest(language: code, band: band, after: after, limit: Tuning.packPageSize)),
+              code == store.activeLanguageCode,
               page.v == LessonLibraryContract.version, page.language == code, page.band == band else { return [] }
 
         let introduced = MicroPackFlow.introducedLemmas(store.gaps)
@@ -221,6 +222,7 @@ final class MicroPackService {
     /// One pack's shared library item as a feed card, its gaps adopted and stamped.
     private func fetchCard(_ ref: CorePackRef, language: TargetLanguageConfig, snapshot: VocabularySnapshot,
                            now: Date) async -> FeedItem? {
+        guard language.code == store.activeLanguageCode else { return nil }
         let native = store.languagePair?.native.code ?? LanguagePair.default.native.code
         guard native != language.code else { return nil }
         let learner = LessonLibraryRequests.learner(coverageByBand: snapshot.textBandKnown, recurringErrors: [],
@@ -230,8 +232,10 @@ final class MicroPackService {
                                          need: CorePackNeed(language: language.code, nativeLanguage: native,
                                                             level: store.learnerLevel, packId: ref.packId),
                                          learner: learner)
-        guard let reply = await transport.pack(request), reply.response.v == LessonLibraryContract.version,
+        guard let reply = await transport.pack(request), language.code == store.activeLanguageCode,
+              reply.response.v == LessonLibraryContract.version,
               let item = reply.response.item, item.language == language.code, item.type == .wordPack,
+              item.nativeLanguage == nil || item.nativeLanguage == native,
               item.status != .retired, let map = reply.pack, map.packId == ref.packId,
               let pack = MicroPackFlow.make(item: item, lemmaMap: map) else { return nil }
         store.adoptMicroPack(pack, item: item, now: now)

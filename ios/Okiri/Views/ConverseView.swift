@@ -20,6 +20,8 @@
 //  and the status line show is `CallScreen` (view-free, harness-tested).
 //
 
+import AVFoundation
+import Combine
 import Foundation
 import SwiftUI
 import UIKit
@@ -35,7 +37,8 @@ struct ConverseView: View {
 
     @Environment(AppStore.self) private var store
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-    @State private var active: ConverseScenario? = nil
+    @Environment(\.talkCallAudio) private var audio
+    @State private var active: ConverseCallOpening? = nil
     @State private var reachability = NetworkReachability.shared
 
     /// The partner's colours: Okiri orange into rose.
@@ -58,6 +61,7 @@ struct ConverseView: View {
 
     /// Why no call can start right now (E11), independent of the scenario.
     private var serviceFailure: TalkServiceFailure? {
+        if audio?.isReplay == true { return nil }
         if !ConverseService.hasKey { return .noKey }
         if !reachability.isReachable { return .offline }
         return nil
@@ -69,9 +73,12 @@ struct ConverseView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: Space.lg) {
                     titleRow
-                    if let failure = serviceFailure {
+                    if store.activeLanguageCode != TargetLanguageConfig.french.code {
+                        Text("These Talk scenarios are available in French.")
+                            .scaledFont(16).foregroundStyle(Theme.textSecondary)
+                    } else if let failure = serviceFailure {
                         serviceBanner(failure)
-                    } else if !speakingReadiness.isOpen {
+                    } else if !speakingReadiness.isOpen, audio?.isReplay != true {
                         readinessBanner
                     }
                     Text("Choose a scenario")
@@ -90,8 +97,8 @@ struct ConverseView: View {
             .scrollIndicators(.hidden)
         }
         .task { reachability.start() }
-        .fullScreenCover(item: $active) { scenario in
-            ConverseCallView(scenario: scenario, accent: Theme.primary, gradient: Self.partnerGradient)
+        .fullScreenCover(item: $active) { opening in
+            ConverseCallView(opening: opening, accent: Theme.primary, gradient: Self.partnerGradient)
                 .environment(store)
         }
     }
@@ -159,13 +166,18 @@ struct ConverseView: View {
     // MARK: Scenario cards (E12)
 
     private func scenarioCard(_ scenario: ConverseScenario) -> some View {
-        let lockReason = ConverseScenarioGate.lockReason(required: scenario.requiredLevel, learner: userLevel, readiness: speakingReadiness)
-        let unavailable = serviceFailure != nil
+        let lockReason = audio?.isReplay == true ? nil : ConverseScenarioGate.lockReason(
+            required: scenario.requiredLevel, learner: userLevel, readiness: speakingReadiness
+        )
+        let unavailable = serviceFailure != nil || store.activeLanguageCode != TargetLanguageConfig.french.code
         let locked = lockReason != nil || unavailable
         return Button {
             guard !locked else { Haptics.tap(); return }
             Haptics.select()
-            active = scenario
+            let id = UUID()
+            let scope = store.speechCaptureScope(origin: .conversation(scenario.id), sessionID: id.uuidString)
+            active = ConverseCallOpening(id: id, scenario: scenario, scope: scope, level: userLevel,
+                                         liveConsent: PrivacyStore.shared.consents.aiConsent, audio: audio)
         } label: {
             scenarioCardLabel(scenario, lockReason: lockReason, unavailable: unavailable, locked: locked)
         }
@@ -208,10 +220,77 @@ struct ConverseView: View {
 }
 
 
+/// Presents the same scoped conversation screen that Learn opens.
+struct FeedTalkCallView: View {
+    let item: FeedItem
+    let onClose: () -> Void
+
+    @Environment(AppStore.self) private var store
+    @Environment(\.talkCallAudio) private var audio
+    @State private var opening: ConverseCallOpening?
+
+    static func scenario(for item: FeedItem) -> ConverseScenario? {
+        guard let scene = item.scene, scene.mode == .talk else { return nil }
+        return FeedScenes.tutorScenario(for: scene)
+    }
+
+    static func unavailability(for item: FeedItem, store: AppStore, audio: TalkCallAudio?) -> String? {
+        guard let scenario = scenario(for: item), store.activeLanguageCode == TargetLanguageConfig.french.code else {
+            return "This Talk scenario is unavailable for your current language."
+        }
+        if audio?.isReplay == true { return nil }
+        guard RemoteConfigStore.shared.isOn(.kiriChat), ConverseService.hasKey || audio != nil else {
+            return "Talk is unavailable in this build."
+        }
+        return ConverseScenarioGate.lockReason(required: scenario.requiredLevel, learner: store.learnerLevel,
+                                                readiness: store.readiness(for: .speaking))?.message
+    }
+
+    var body: some View {
+        Group {
+            if let opening {
+                ConverseCallView(opening: opening, accent: Theme.feedForest,
+                                 gradient: LinearGradient(colors: [Theme.feedForest, Theme.feedInk],
+                                                          startPoint: .top, endPoint: .bottom))
+            } else if let notice = Self.unavailability(for: item, store: store, audio: audio) {
+                ContentUnavailableView {
+                    Label("Call unavailable", systemImage: "phone.down")
+                } description: {
+                    Text(notice)
+                } actions: {
+                    Button("Close", action: onClose)
+                }
+            } else {
+                ProgressView("Opening call")
+            }
+        }
+        .task {
+            guard opening == nil, Self.unavailability(for: item, store: store, audio: audio) == nil,
+                  let scenario = Self.scenario(for: item) else { return }
+            let id = UUID()
+            let scope = store.speechCaptureScope(origin: .conversation(scenario.id), sessionID: id.uuidString)
+            opening = ConverseCallOpening(id: id, scenario: scenario, scope: scope, level: store.learnerLevel,
+                                         liveConsent: PrivacyStore.shared.consents.aiConsent, audio: audio,
+                                         feedConceptID: item.scene?.conceptId)
+        }
+    }
+}
+
 // MARK: - Call screen
 
-private struct ConverseCallView: View {
+private struct ConverseCallOpening: Identifiable {
+    let id: UUID
     let scenario: ConverseScenario
+    let scope: SpeechCaptureScope
+    let level: CEFRLevel
+    let liveConsent: ConsentRecord?
+    let audio: TalkCallAudio?
+    var feedConceptID: String? = nil
+}
+
+private struct ConverseCallView: View {
+    let opening: ConverseCallOpening
+    private var scenario: ConverseScenario { opening.scenario }
     let accent: Color
     let gradient: LinearGradient
 
@@ -225,15 +304,23 @@ private struct ConverseCallView: View {
     /// The orb and the call buttons are chrome: they grow with the text size, capped.
     @ScaledMetric(relativeTo: .title) private var chromeScaleRaw: CGFloat = 1
 
-    /// The engine's one notion of level (theta → CEFR), not a local gap-count rule.
-    private var userLevel: CEFRLevel { store.learnerLevel }
+    private var currentScope: SpeechCaptureScope {
+        store.speechCaptureScope(origin: opening.scope.origin, sessionID: opening.scope.sessionID)
+    }
 
+    @State private var live: TalkLiveSession?
+    @State private var joinTask: Task<Void, Never>?
+    @State private var listenTask: Task<Void, Never>?
+    @State private var hintTask: Task<Void, Never>?
+    @State private var started = false
+    @State private var captureTicket: TalkLiveTicket?
     @State private var elapsed = 0
     @State private var ended = false
     @State private var transcript: [ChatTurn] = []
     @State private var revealed: Set<UUID> = []
     @State private var draft = ""
     @State private var tutorThinking = false
+    @State private var creditedTurns: Set<UUID> = []
     @State private var hintLoading = false
     @State private var hintNotice: String? = nil
     /// A tutor suggestion held back because the learner had already typed
@@ -260,6 +347,7 @@ private struct ConverseCallView: View {
     @State private var recapRecorded = false
     @State private var timer: Timer? = nil
     @State private var replyTask: Task<Void, Never>? = nil
+    @State private var replyTicket: TalkLiveTicket?
     /// The spoken reply being transcribed. Held so ending or leaving the call can
     /// cancel it: a transcript that landed after End was sent as a turn, the tutor
     /// answered and spoke over the recap (or over Home), and its correction showed
@@ -303,6 +391,20 @@ private struct ConverseCallView: View {
         }
         .onAppear { startCall() }
         .onDisappear { teardown() }
+        .onChange(of: currentScope) { _, scope in
+            if scope != opening.scope {
+                teardown(keepRecap: false)
+                dismiss()
+            }
+        }
+        .onChange(of: opening.audio.flatMap(authorizedLiveScope)) { _, _ in reconcileLiveScope() }
+        .onReceive(NotificationCenter.default.publisher(for: UserDefaults.didChangeNotification)) { _ in
+            reconcileLiveScope()
+        }
+        .onChange(of: live?.phase) { _, phase in
+            if let captureTicket, phase != .connected(captureTicket) { cancelListening() }
+            if let replyTicket, phase != .connected(replyTicket) { interruptLiveReply(replyTicket) }
+        }
         .onChange(of: recorder.stoppedAtCap) { _, stopped in
             if stopped { finishListening() }
         }
@@ -316,7 +418,16 @@ private struct ConverseCallView: View {
         // (talkmedia-8-2). Calls and Siri are covered by
         // `AVAudioSession.interruptionNotification`, which the recorder observes.
         .onChange(of: scenePhase) { _, phase in
-            if phase == .background { recorder.noteInterrupted() }
+            if phase == .background {
+                if let live {
+                    cancelListening()
+                    live.suspend(.backgrounded)
+                } else {
+                    recorder.noteInterrupted()
+                }
+            } else if phase == .active {
+                live?.resume(.backgrounded)
+            }
         }
         .alert(MicAvailability.permissionDenied.title, isPresented: $showSettingsAlert) {
             Button("Open Settings") {
@@ -413,7 +524,7 @@ private struct ConverseCallView: View {
                 HStack(spacing: 14) {
                     Button {
                         Haptics.tap()
-                        NaturalVoice.shared.speak(turn.french, voice: isTutor ? .female : .male, surface: isTutor ? .kiriReply : .personal)
+                        speak(turn.french, voice: isTutor ? .female : .male, surface: isTutor ? .kiriReply : .personal)
                     } label: {
                         Image(systemName: "speaker.wave.2.fill").scaledFont(12)
                             .foregroundStyle(actionColor)
@@ -442,7 +553,7 @@ private struct ConverseCallView: View {
                           tint: isTutor ? nil : accent.opacity(0.75))
             .contextMenu {
                 // AS-2: "Report this reply" on the AI's lines.
-                if isTutor { AIReportMenuItem { reportReply = turn } }
+                if isTutor, opening.audio?.isReplay != true { AIReportMenuItem { reportReply = turn } }
             }
             if isTutor { Spacer(minLength: 40) }
         }
@@ -470,13 +581,29 @@ private struct ConverseCallView: View {
 
     // MARK: Input bar
 
-    private var micState: MicAvailability { recorder.availability }
+    private var micState: MicAvailability {
+        if opening.audio?.isReplay == true {
+            return connectedTicket != nil ? .ready : .transcriptionUnavailable
+        }
+        if connectedTicket != nil {
+            return .resolve(hasTranscriptionKey: true,
+                            inputAvailable: AVAudioSession.sharedInstance().isInputAvailable,
+                            permissionDenied: AVAudioApplication.shared.recordPermission == .denied)
+        }
+        return recorder.availability
+    }
+
+    private var connectedTicket: TalkLiveTicket? {
+        if case .connected(let ticket) = live?.phase { return ticket }
+        return nil
+    }
 
     private var inputBar: some View {
         VStack(spacing: Space.sm) {
             if let failure = turnFailure { turnFailureBanner(failure) }
             if let correction = lastCorrection { correctionBanner(correction) }
             hintRow
+            liveRouteStatus
             if let micNotice { noticeRow(icon: "mic.slash", text: micNotice, color: Theme.error) }
             if let interruptionNotice { noticeRow(icon: "exclamationmark.bubble", text: interruptionNotice, color: Theme.error) }
             if let dictationNotice { noticeRow(icon: "text.append", text: dictationNotice, color: accent) }
@@ -485,6 +612,30 @@ private struct ConverseCallView: View {
             controlRow
         }
         .padding(.horizontal, Layout.gutter).padding(.top, Space.sm).padding(.bottom, Space.md)
+    }
+
+    @ViewBuilder
+    private var liveRouteStatus: some View {
+        if let live {
+            switch live.phase {
+            case .joining:
+                ProgressView("Connecting live audio…").controlSize(.small)
+            case .fallback(let reason):
+                Text(reason.message).scaledFont(12).foregroundStyle(Theme.textSecondary)
+                if live.permitsReconnect {
+                    Button("Reconnect live audio", action: connectLive)
+                        .disabled(recorder.isRecording || recorder.isStarting || recorder.isTranscribing)
+                }
+            case .connected:
+                Button(opening.audio?.isReplay == true ? "Type your reply" : "Use push-to-talk or type") {
+                    cancelListening()
+                    live.useFallback()
+                    inputFocused = true
+                }
+            case .idle, .ended:
+                EmptyView()
+            }
+        }
     }
 
     private var replyRow: some View {
@@ -524,7 +675,10 @@ private struct ConverseCallView: View {
                               tint: tutorMuted ? Theme.secondary : nil) {
                 Haptics.tap()
                 tutorMuted.toggle()
-                if tutorMuted { NaturalVoice.shared.stop() }
+                if tutorMuted {
+                    NaturalVoice.shared.stop()
+                    if let ticket = connectedTicket { opening.audio?.interruptReply?(ticket) }
+                }
             }
             micControl
             GlassCircleButton(systemImage: hintLoading ? "hourglass" : "lightbulb.fill",
@@ -570,7 +724,8 @@ private struct ConverseCallView: View {
                 .contentShape(Circle())
             }
             .buttonStyle(.plain)
-            .disabled(recorder.isTranscribing || tutorThinking)
+            .disabled(recorder.isStarting || recorder.isTranscribing || (tutorThinking && !canInterruptLiveReply) ||
+                      (live != nil && connectedTicket == nil && live?.permitsFallback != true))
             .accessibilityLabel(recording ? "Stop recording" : (recorder.isTranscribing ? "Transcribing" : "Speak your reply"))
         }
     }
@@ -704,7 +859,7 @@ private struct ConverseCallView: View {
         .glassSurface(in: RoundedRectangle(cornerRadius: Layout.bannerRadius, style: .continuous), tint: color.opacity(0.2))
     }
 
-    private var canSend: Bool { !draft.trimmingCharacters(in: .whitespaces).isEmpty && !tutorThinking }
+    private var canSend: Bool { permitsInput && !draft.trimmingCharacters(in: .whitespaces).isEmpty && !tutorThinking }
 
     /// The latest tutor turn that fixed something (shown until the next reply).
     private var lastCorrection: ChatTurn? {
@@ -723,35 +878,108 @@ private struct ConverseCallView: View {
     // MARK: Actions
 
     private func startCall() {
+        guard !started, currentScope == opening.scope else { return }
+        started = true
         let greeting = ChatTurn(role: .tutor, french: scenario.greetingFrench, english: scenario.greetingEnglish, correction: nil)
         transcript = [greeting]
-        if !tutorMuted { NaturalVoice.shared.speak(scenario.greetingFrench, surface: .lessonLine) }
+        if !tutorMuted { speak(scenario.greetingFrench, surface: .lessonLine) }
+        if let audio = opening.audio, let scope = authorizedLiveScope(audio) {
+            audio.prepare?(opening.scope, opening.level)
+            live = TalkLiveSession(scope: scope, currentScope: { authorizedLiveScope(audio) })
+            connectLive()
+        }
         timer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { _ in
             Task { @MainActor in elapsed += 1 }
         }
     }
 
-    /// Stop everything that is running. Also records the recap, so a call that
-    /// is swiped away (onDisappear) keeps its corrections; `recordRecap` runs once.
-    private func teardown() {
-        timer?.invalidate()
-        timer = nil
+    private func speak(_ text: String, voice: NaturalVoiceID = .female, surface: VoiceSurface) {
+        guard opening.audio?.isReplay != true else { return }
+        NaturalVoice.shared.speak(text, voice: voice, surface: surface)
+    }
+
+    private func authorizedLiveScope(_ audio: TalkCallAudio) -> TalkLiveScope? {
+        guard currentScope == opening.scope, audio.allowsLive(opening.scope) else { return nil }
+        if !audio.isReplay {
+            let privacy = PrivacyStore.shared.consents
+            guard privacy.hasCurrentAIConsent, privacy.aiConsent == opening.liveConsent,
+                  !privacy.pendingAIWithdrawal else { return nil }
+        }
+        return TalkLiveScope(capture: opening.scope, isReplay: audio.isReplay)
+    }
+
+    private var canInterruptLiveReply: Bool {
+        connectedTicket != nil && opening.audio?.interruptReply != nil
+    }
+
+    private func interruptLiveReply(_ ticket: TalkLiveTicket) {
         replyTask?.cancel()
         replyTask = nil
+        replyTicket = nil
+        tutorThinking = false
+        opening.audio?.interruptReply?(ticket)
+    }
+
+    private func reconcileLiveScope() {
+        guard let live, !live.checkScope() else { return }
+        cancelListening()
+        if let replyTicket { interruptLiveReply(replyTicket) }
+    }
+
+    private func connectLive() {
+        guard let audio = opening.audio, let live else { return }
+        joinTask?.cancel()
+        joinTask = Task { await live.connect(using: audio.join) }
+    }
+
+    private func cancelListening() {
+        listenTask?.cancel()
+        listenTask = nil
         transcribeTask?.cancel()
         transcribeTask = nil
+        captureTicket = nil
+        recorder.cancel()
+    }
+
+    /// Stop everything that is running. Also records the recap, so a call that
+    /// is swiped away (onDisappear) keeps its corrections; `recordRecap` runs once.
+    private func teardown(keepRecap: Bool = true, finished: Bool = false) {
+        timer?.invalidate()
+        timer = nil
+        if let replyTicket { interruptLiveReply(replyTicket) }
+        replyTask?.cancel()
+        replyTask = nil
+        joinTask?.cancel()
+        joinTask = nil
+        hintTask?.cancel()
+        hintTask = nil
+        cancelListening()
+        if finished { live?.finish() } else { live?.cancel() }
         tutorThinking = false
         NaturalVoice.shared.stop()
-        recorder.cancel()
-        recordRecap()
+        if keepRecap { recordRecap() } else { recapRecorded = true }
     }
 
     /// The call is still running: not ended, and its recap not yet recorded (a
     /// call left with the chevron or swiped away is torn down without `ended`).
     /// Nothing may be sent to, or answered by, the tutor after that (talkmedia-11-4).
-    private var callIsLive: Bool { !ended && !recapRecorded }
+    private var callIsLive: Bool { started && !ended && !recapRecorded && currentScope == opening.scope }
+
+    private var permitsInput: Bool {
+        guard callIsLive else { return false }
+        guard let live else { return true }
+        if connectedTicket != nil, let audio = opening.audio {
+            return authorizedLiveScope(audio) != nil
+        }
+        return live.permitsFallback
+    }
 
     private func toggleListening() {
+        guard permitsInput, !recorder.isStarting, !recorder.isTranscribing, !recorder.stoppedAtCap else { return }
+        if tutorThinking {
+            guard canInterruptLiveReply, let ticket = connectedTicket else { return }
+            interruptLiveReply(ticket)
+        }
         if recorder.isRecording {
             Haptics.select()
             finishListening()
@@ -763,14 +991,40 @@ private struct ConverseCallView: View {
         interruptionNotice = nil
         pendingInterruptionNotice = nil
         NaturalVoice.shared.stop()
-        Task {
-            let result = await recorder.start(maxSeconds: Tuning.converseRecordingSeconds)
+        let ticket = connectedTicket
+        let selected: VoiceRecorder.Route
+        if let ticket, let audio = opening.audio {
+            guard authorizedLiveScope(audio) != nil else {
+                live?.checkScope()
+                return
+            }
+            selected = .live(audio.voice(ticket, opening.scope, opening.level))
+        } else {
+            guard live == nil || live?.permitsFallback == true, opening.audio?.isReplay != true else { return }
+            selected = .clip(language: "fra")
+        }
+        captureTicket = ticket
+        listenTask = Task {
+            guard !Task.isCancelled, callIsLive else { return }
+            let result = await recorder.start(
+                maxSeconds: Tuning.converseRecordingSeconds, scope: opening.scope, route: selected,
+                currentScope: {
+                    guard callIsLive else { return nil }
+                    if let ticket, let audio = opening.audio,
+                       authorizedLiveScope(audio) == nil || connectedTicket != ticket { return nil }
+                    return currentScope
+                },
+                onYield: { finishListening() }
+            )
+            guard !Task.isCancelled, callIsLive else { return }
+            listenTask = nil
             if case .failure(let failure) = result {
+                captureTicket = nil
                 switch failure {
                 case .unavailable(.permissionDenied): showSettingsAlert = true
                 case .unavailable(let state): micNotice = state.message(typedAlternative: "type your reply")
                 case .audioSessionFailed: micNotice = "The microphone couldn't start. Try again, or type your reply."
-                case .alreadyRecording: break
+                case .alreadyRecording, .invalidScope: break
                 }
             }
         }
@@ -783,7 +1037,11 @@ private struct ConverseCallView: View {
         guard let seconds else { return }
         let notice = InterruptedRecording.notice(secondsCaptured: seconds)
         interruptionNotice = notice
-        if InterruptedRecording.isWorthTranscribing(secondsCaptured: seconds) {
+        if let live, captureTicket != nil {
+            cancelListening()
+            live.suspend(.interrupted)
+            live.resume(.interrupted)
+        } else if InterruptedRecording.isWorthTranscribing(secondsCaptured: seconds) {
             // The fragment usually goes straight out as a turn; carry the notice
             // across that send so it survives `send()` clearing the notice rows.
             pendingInterruptionNotice = notice
@@ -797,13 +1055,19 @@ private struct ConverseCallView: View {
     /// A reply the learner had already typed is never thrown away: speech is
     /// appended to it and left for them to send (talkmedia-3-3).
     private func finishListening() {
+        guard callIsLive, transcribeTask == nil else { return }
+        let ticket = captureTicket
         transcribeTask = Task {
-            let outcome = await recorder.stopAndTranscribe(language: "fra")
-            // The call ended or was left while this was transcribing: the reply
-            // belongs to a call that is over (talkmedia-11-4).
+            let result = await recorder.finish(scope: opening.scope)
             guard !Task.isCancelled, callIsLive else { return }
+            transcribeTask = nil
+            captureTicket = nil
+            guard let result else { return }
+            if let ticket, live?.accept(eventID: "capture.\(result.identity.generation)", for: ticket) != true { return }
+            let outcome = result.outcome
             switch outcome {
             case .text(let text):
+                if ticket != nil { opening.audio?.acknowledgeCapture?(result.identity) }
                 let merge = DictationMerge.apply(heard: text, toDraft: draft)
                 switch merge {
                 case .send(let spoken):
@@ -827,7 +1091,7 @@ private struct ConverseCallView: View {
 
     private func send() {
         let text = draft.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard callIsLive, !text.isEmpty, !tutorThinking else { return }
+        guard permitsInput, !text.isEmpty, !tutorThinking else { return }
         Haptics.tap()
         draft = ""
         hintNotice = nil
@@ -849,31 +1113,64 @@ private struct ConverseCallView: View {
     /// Retry — never faked as a tutor line. The request itself is bounded by
     /// `Tuning.converseReplyTimeout`.
     private func respond() {
-        guard callIsLive, !tutorThinking else { return }
+        guard permitsInput, !tutorThinking else { return }
         tutorThinking = true
         turnFailure = nil
         let history = transcript
-        let level = userLevel
+        let level = opening.level
         let concepts = store.concepts
+        let ticket = connectedTicket
+        let eventID = UUID().uuidString
         replyTask?.cancel()
+        replyTicket = ticket
         replyTask = Task {
-            let result = await ConverseService.reply(scenario: scenario, level: level, history: history, concepts: concepts)
+            guard !Task.isCancelled else { return }
+            guard permitsInput, connectedTicket == ticket else {
+                replyTicket = nil
+                tutorThinking = false
+                return
+            }
+            let result: Result<ConverseReply, TalkServiceFailure>
+            if let audio = opening.audio, ticket != nil || audio.isReplay {
+                result = await audio.reply(ticket, history)
+            } else {
+                result = await ConverseService.reply(scenario: scenario, level: level, history: history, concepts: concepts)
+            }
             // A cancelled request never leaves the mic disabled behind "Tutor is replying…" (E26),
             // and a reply to a call that is over is never shown or spoken (talkmedia-11-4).
-            guard !Task.isCancelled, callIsLive else { tutorThinking = false; return }
+            guard !Task.isCancelled, callIsLive else { return }
+            replyTicket = nil
             tutorThinking = false
+            if let ticket, live?.accept(eventID: eventID, for: ticket) != true { return }
             switch result {
             case .success(let reply):
+                if let conceptID = opening.feedConceptID, opening.audio?.isReplay != true,
+                   let learnerTurn = history.last, learnerTurn.role == .user,
+                   creditedTurns.insert(learnerTurn.id).inserted {
+                    creditFeedReply(learnerTurn, conceptID: conceptID)
+                }
                 let turn = ChatTurn(role: .tutor, french: reply.french, english: reply.english, correction: reply.correction,
                                     correctedFrench: reply.correctedFrench, correctedEnglish: reply.correctedEnglish,
                                     conceptId: reply.conceptId)
                 withAnimation(Theme.motion(.spring(response: 0.35, dampingFraction: 0.85), reduceMotion: reduceMotion)) { transcript.append(turn) }
                 // Muted, the reply is only shown; its speaker still plays it on a tap.
-                if !tutorMuted { NaturalVoice.shared.speak(turn.french, surface: .kiriReply) }
+                if ticket == nil, !tutorMuted { speak(turn.french, surface: .kiriReply) }
             case .failure(let failure):
                 // A withheld reply (guardrails): the message leaves the transcript, so it is never sent again.
                 if failure.isSafetyDecline { transcript = TalkSafety.afterDecline(transcript) }
                 turnFailure = failure
+            }
+        }
+    }
+
+    private func creditFeedReply(_ turn: ChatTurn, conceptID: String) {
+        let activation = store.learnerActivation
+        let store = store
+        Task {
+            guard store.isCurrentActivation(activation) else { return }
+            let judgement = await store.judgeSceneReply(turn.french, conceptId: conceptID)
+            if judgement == nil, store.isCurrentActivation(activation) {
+                store.recordLearningActivity()
             }
         }
     }
@@ -886,20 +1183,22 @@ private struct ConverseCallView: View {
     /// A hint from the tutor, or — honestly labelled — the scenario's starter
     /// phrase when the tutor can't be reached (E11).
     private func requestHint() {
-        guard !hintLoading, !tutorThinking else { return }
+        guard permitsInput, !hintLoading, !tutorThinking else { return }
         hintNotice = nil
         hintSuggestion = nil
-        guard ConverseService.hasKey else {
+        guard ConverseService.hasKey, opening.audio?.isReplay != true else {
             offer(suggestion: scenario.starterPhraseFrench,
                   notice: "Hints from the tutor aren't available in this build — here's a starter phrase for this scene instead.")
             return
         }
         hintLoading = true
         let history = transcript
-        let level = userLevel
-        Task {
+        let level = opening.level
+        hintTask = Task {
             let result = await ConverseService.hint(scenario: scenario, level: level, history: history)
+            guard !Task.isCancelled, callIsLive else { return }
             hintLoading = false
+            guard permitsInput else { return }
             switch result {
             case .success(let hint):
                 offer(suggestion: hint.french, notice: nil)
@@ -944,8 +1243,7 @@ private struct ConverseCallView: View {
     }
 
     private func endCall() {
-        teardown()
-        recordRecap()
+        teardown(finished: true)
         withAnimation(Theme.motion(.spring(response: 0.45, dampingFraction: 0.85), reduceMotion: reduceMotion)) { ended = true }
     }
 
@@ -966,6 +1264,7 @@ private struct ConverseCallView: View {
     private func recordRecap() {
         guard !recapRecorded else { return }
         recapRecorded = true
+        guard currentScope == opening.scope, opening.audio?.isReplay != true else { return }
         let corrections = ConverseRecap.corrections(in: transcript)
         if !corrections.isEmpty {
             // The store decides what was added: it shortens a long correction to
@@ -1102,12 +1401,14 @@ private struct ConverseCallView: View {
                     }
                 }
                 Spacer(minLength: 0)
-                Button { Haptics.tap(); NaturalVoice.shared.speak(correction.correctedFrench) } label: {
-                    Image(systemName: "speaker.wave.2.fill").scaledFont(12).foregroundStyle(Theme.primaryText)
-                        .frame(width: 44, height: 44)
+                if opening.audio?.isReplay != true {
+                    Button { Haptics.tap(); speak(correction.correctedFrench, surface: .personal) } label: {
+                        Image(systemName: "speaker.wave.2.fill").scaledFont(12).foregroundStyle(Theme.primaryText)
+                            .frame(width: 44, height: 44)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("Hear the corrected line")
                 }
-                .buttonStyle(.plain)
-                .accessibilityLabel("Hear the corrected line")
             }
             HStack(spacing: Space.sm) {
                 // A concept is named only when the app has material behind it: a
@@ -1151,7 +1452,7 @@ private struct ConverseCallView: View {
                 Text(isTutor ? "Tutor" : "You").scaledFont(12, weight: .bold)
                     .foregroundStyle(isTutor ? Theme.primaryText : Theme.readableOnTint(Theme.secondary))
                 Spacer()
-                recapLineAction(turn)
+                if opening.audio?.isReplay != true { recapLineAction(turn) }
             }
             Text(turn.french).scaledFont(15, weight: .medium).foregroundStyle(Theme.text)
             if !turn.english.isEmpty {
@@ -1193,7 +1494,7 @@ private struct ConverseCallView: View {
     }
 
     private func savePhrase(_ turn: ChatTurn, french: String, english: String) {
-        guard !savedTutorIds.contains(turn.id) else { return }
+        guard opening.audio?.isReplay != true, currentScope == opening.scope, !savedTutorIds.contains(turn.id) else { return }
         guard store.captureConversePhrase(french: french, english: english, scenarioTitle: scenario.title) else {
             savedTutorIds.insert(turn.id)
             return

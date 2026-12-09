@@ -613,6 +613,26 @@ TALK-6/7 in parallel per language.
 | O9 | Soniox as a second STT vendor | Allow it into the bake-off for code-switch tags (Taglish, Swahili+English, Catalan+Spanish) subject to a no-retention contract |
 | O10 | Call caps | coach 30 min, scenario 15 min, silence end at 45 s, per-turn character caps (§5.5) |
 
+## French call adapter and local verification
+
+Learn opens the existing Conversation sheet and prepares the adapter with the selected scenario, local learner scope, language pair and level. The app host can supply `TalkCallAudio.nativeProvider` with a `TalkProviderAdapter`. The feature and service bindings require release approval. With no binding, Talk uses its existing recording and typed reply paths.
+
+The host supplies a current consent decision, a short-lived ticket issuer, and a scoped media connection. The issuer rechecks authenticated account, activity and provider capability against the ticket. The adapter currently admits approved French scenarios. Denied, revoked, or changed approval closes the live scope. Guest and fictional authority are exercised through the isolated replay host.
+
+The media connection accepts mono Float32 PCM and its native sample rate. It owns provider encoding and resampling. For Deepgram Nova-3, it supplies provider `Results` JSON with `is_final` and timed `channel.alternatives[].words`, a stable segment ID, a per-stream sequence and a connection generation. VAD changes and packet arrival use a monotonic call-relative clock. A provider fragment final can arrive during a pause. The app's turn policy controls when the learner yields. A capture finalization delivers all final fragments before returning its acknowledgement. The view acknowledges the admitted result once it accepts the current capture. A replacement connection can retry an unacknowledged segment and cannot add the same acknowledged segment again.
+
+The dialogue connection supplies moderated text chunks and self-contained audio clips. The native sink starts each clip and reports its completion. Interruption or revocation cancels queued work, stops the active clip and ignores callbacks from retired attempts. Only fully played segments contribute to the acknowledged reply prefix. The normal Talk control also supports tap-to-interrupt. The local controller test drives overlapping speech and checks that the active clip is stopped.
+
+Use the existing debug launch argument `-test-talk-replay` to open Learn with a fictional in-memory learner. Select Talk, then At a Café, then Speak your reply. The normal selector is `OkiriUITests/OkiriUITests/testTalkReplayFromLearnCommitsOneFrenchTurn`. The fixture sends prerecorded provider-shaped events through the same adapter setup and acknowledges playback in memory. The focused Linux suites exercise the controller and provider seam. A macOS simulator run is needed for SwiftUI navigation and the native build. Microphone release, actual interruption latency, headset transitions and first audible reply audio require a physical device and an approved live route.
+
+Session 03 ships `recognition_journal_replay_v1.json` for the branch-local progressive transcript consumer and `recognition_unsupported_replay_v1.json` for an unavailable route. Keep the session ID and stable segment ID as journal identity. A newer revision replaces provisional text on that segment. Settle each final once and keep unresolved language tags uncertain. Packet arrival sequence orders the stream and does not supply the segment ordinal.
+
+```sh
+HARNESS_IMAGE=docker.io/library/swift:6.2-noble ios/tools/linuxbuild/run.sh --filter 'Talk|SpeechCapture|SpeakRecognition' --jobs 3
+cd speech-worker
+python -m pytest -q
+```
+
 ## Sources (checked 8 December 2026 unless marked)
 - ElevenLabs models: https://elevenlabs.io/docs/overview/models
 - ElevenLabs API pricing: https://elevenlabs.io/pricing/api

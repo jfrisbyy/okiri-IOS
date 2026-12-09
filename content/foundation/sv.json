@@ -1841,6 +1841,1844 @@
           "ask": "Har du inte en nyckel? ___, här är den. — Which response explicitly overturns the negative assumption?"
         }
       ]
+    },
+    {
+      "id": "modal-verbs-bare-infinitive",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "After kan, vill, ska, måste and får, use the infinitive without att. The modal is the finite verb. Behöver can also come directly before an infinitive in ordinary expressions such as behöver gå.",
+        "examples": [
+          {
+            "fr": "Jag kan simma.",
+            "en": "I can swim.",
+            "note": "After kan, vill, ska, måste and får, use the infinitive without att. The modal is the finite verb. Behöver can also come directly before an infinitive in ordinary expressions such as behöver gå."
+          },
+          {
+            "fr": "Vi vill stanna här.",
+            "en": "We want to stay here.",
+            "note": "After kan, vill, ska, måste and får, use the infinitive without att. The modal is the finite verb. Behöver can also come directly before an infinitive in ordinary expressions such as behöver gå."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Han måste gå nu.",
+            "en": "He must go now.",
+            "note": "Måste takes the bare infinitive."
+          }
+        ],
+        "commonMistake": "Jag vill läsa takes läsa, not läser. The following verb does not take another finite ending."
+      },
+      "items": [
+        {
+          "id": "modal-verbs-bare-infinitive.1",
+          "fr": "Jag kan simma.",
+          "en": "I can swim.",
+          "note": "After kan, vill, ska, måste and får, use the infinitive without att. The modal is the finite verb. Behöver can also come directly before an infinitive in ordinary expressions such as behöver gå.",
+          "ex": "Jag kan simma.",
+          "exEn": "I can swim.",
+          "blank": "simma",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "modal-verbs-bare-infinitive.2",
+          "fr": "Vi vill stanna här.",
+          "en": "We want to stay here.",
+          "note": "After kan, vill, ska, måste and får, use the infinitive without att. The modal is the finite verb. Behöver can also come directly before an infinitive in ordinary expressions such as behöver gå.",
+          "ex": "Vi vill stanna här.",
+          "exEn": "We want to stay here.",
+          "blank": "stanna",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "modal-verbs-bare-infinitive.3",
+          "fr": "Han måste gå nu.",
+          "en": "He must go now.",
+          "note": "Måste takes the bare infinitive.",
+          "ex": "Han måste gå nu.",
+          "exEn": "He must go now.",
+          "blank": "gå",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "modal-verbs-bare-infinitive.4",
+          "fr": "Du får sitta där.",
+          "en": "You may sit there.",
+          "note": "After kan, vill, ska, måste and får, use the infinitive without att. The modal is the finite verb. Behöver can also come directly before an infinitive in ordinary expressions such as behöver gå.",
+          "ex": "Du får sitta där.",
+          "exEn": "You may sit there.",
+          "blank": "sitta",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "modal-verbs-bare-infinitive.5",
+          "fr": "De ska köpa mat.",
+          "en": "They are going to buy food.",
+          "note": "After kan, vill, ska, måste and får, use the infinitive without att. The modal is the finite verb. Behöver can also come directly before an infinitive in ordinary expressions such as behöver gå.",
+          "ex": "De ska köpa mat.",
+          "exEn": "They are going to buy food.",
+          "blank": "köpa",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "modal-verbs-bare-infinitive.6",
+          "fr": "Ni kan vänta inne.",
+          "en": "You can wait inside.",
+          "note": "After kan, vill, ska, måste and får, use the infinitive without att. The modal is the finite verb. Behöver can also come directly before an infinitive in ordinary expressions such as behöver gå.",
+          "ex": "Ni kan vänta inne.",
+          "exEn": "You can wait inside.",
+          "blank": "vänta",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "modal-verbs-bare-infinitive.7",
+          "fr": "Jag behöver ringa hem.",
+          "en": "I need to phone home.",
+          "note": "After kan, vill, ska, måste and får, use the infinitive without att. The modal is the finite verb. Behöver can also come directly before an infinitive in ordinary expressions such as behöver gå.",
+          "ex": "Jag behöver ringa hem.",
+          "exEn": "I need to phone home.",
+          "blank": "ringa",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "modal-verbs-bare-infinitive.8",
+          "fr": "Vill du dricka något?",
+          "en": "Would you like something to drink?",
+          "note": "After kan, vill, ska, måste and får, use the infinitive without att. The modal is the finite verb. Behöver can also come directly before an infinitive in ordinary expressions such as behöver gå.",
+          "ex": "Vill du dricka något?",
+          "exEn": "Would you like something to drink?",
+          "blank": "dricka",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "modal-verbs-bare-infinitive.9",
+          "fr": "Hon måste läsa brevet.",
+          "en": "She must read the letter.",
+          "note": "After kan, vill, ska, måste and får, use the infinitive without att. The modal is the finite verb. Behöver can also come directly before an infinitive in ordinary expressions such as behöver gå.",
+          "ex": "Hon måste läsa brevet.",
+          "exEn": "She must read the letter.",
+          "blank": "läsa",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "modal-verbs-bare-infinitive.10",
+          "fr": "Barnen får leka ute.",
+          "en": "The children are allowed to play outside.",
+          "note": "After kan, vill, ska, måste and får, use the infinitive without att. The modal is the finite verb. Behöver can also come directly before an infinitive in ordinary expressions such as behöver gå.",
+          "ex": "Barnen får leka ute.",
+          "exEn": "The children are allowed to play outside.",
+          "blank": "leka",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "modal-verbs-bare-infinitive.p1",
+          "fr": "Du får ___ där.",
+          "en": "sitta",
+          "ex": "Du får sitta där.",
+          "exEn": "You may sit there.",
+          "options": [
+            "sitter",
+            "satt",
+            "att sitter"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Swedish sentence for “You may sit there.”: Du får ___ där."
+        },
+        {
+          "id": "modal-verbs-bare-infinitive.p2",
+          "fr": "Vill du ___ något?",
+          "en": "dricka",
+          "ex": "Vill du dricka något?",
+          "exEn": "Would you like something to drink?",
+          "options": [
+            "dricker",
+            "drack",
+            "druckit"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Swedish sentence for “Would you like something to drink?”: Vill du ___ något?"
+        },
+        {
+          "id": "modal-verbs-bare-infinitive.p3",
+          "fr": "Maja vill ___ fönstret.",
+          "en": "öppna",
+          "ex": "Maja vill öppna fönstret.",
+          "exEn": "Maja wants to open the window.",
+          "options": [
+            "öppnar",
+            "öppnade",
+            "öppnat"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Swedish sentence for “Maja wants to open the window.”: Maja vill ___ fönstret."
+        }
+      ]
+    },
+    {
+      "id": "infinitive-with-att",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "An infinitive may follow att after expressions such as lätt att and roligt att. Some verbs allow the marker to be left out. In ordinary speech an infinitive att may sound like å. A modal such as kan takes a bare infinitive.",
+        "examples": [
+          {
+            "fr": "Det är lätt att läsa här.",
+            "en": "It is easy to read here.",
+            "note": "An infinitive may follow att after expressions such as lätt att and roligt att. Some verbs allow the marker to be left out. In ordinary speech an infinitive att may sound like å. A modal such as kan takes a bare infinitive."
+          },
+          {
+            "fr": "Det är roligt att spela tillsammans.",
+            "en": "It is fun to play together.",
+            "note": "An infinitive may follow att after expressions such as lätt att and roligt att. Some verbs allow the marker to be left out. In ordinary speech an infinitive att may sound like å. A modal such as kan takes a bare infinitive."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Jag kan spela piano.",
+            "en": "I can play the piano.",
+            "note": "Kan does not require an infinitive marker."
+          }
+        ],
+        "commonMistake": "Both få lov att gå and få gå can express permission, but the construction changes. Do not insert att after every verb."
+      },
+      "items": [
+        {
+          "id": "infinitive-with-att.1",
+          "fr": "Det är lätt att läsa här.",
+          "en": "It is easy to read here.",
+          "note": "An infinitive may follow att after expressions such as lätt att and roligt att. Some verbs allow the marker to be left out. In ordinary speech an infinitive att may sound like å. A modal such as kan takes a bare infinitive.",
+          "ex": "Det är lätt att läsa här.",
+          "exEn": "It is easy to read here.",
+          "blank": "att",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "infinitive-with-att.2",
+          "fr": "Det är roligt att spela tillsammans.",
+          "en": "It is fun to play together.",
+          "note": "An infinitive may follow att after expressions such as lätt att and roligt att. Some verbs allow the marker to be left out. In ordinary speech an infinitive att may sound like å. A modal such as kan takes a bare infinitive.",
+          "ex": "Det är roligt att spela tillsammans.",
+          "exEn": "It is fun to play together.",
+          "blank": "spela",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "infinitive-with-att.3",
+          "fr": "Jag kan spela piano.",
+          "en": "I can play the piano.",
+          "note": "Kan does not require an infinitive marker.",
+          "ex": "Jag kan spela piano.",
+          "exEn": "I can play the piano.",
+          "blank": "spela",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "infinitive-with-att.4",
+          "fr": "Hon försöker öppna dörren.",
+          "en": "She is trying to open the door.",
+          "note": "An infinitive may follow att after expressions such as lätt att and roligt att. Some verbs allow the marker to be left out. In ordinary speech an infinitive att may sound like å. A modal such as kan takes a bare infinitive.",
+          "ex": "Hon försöker öppna dörren.",
+          "exEn": "She is trying to open the door.",
+          "blank": "öppna",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "infinitive-with-att.5",
+          "fr": "Vi börjar att arbeta nu.",
+          "en": "We are starting to work now.",
+          "note": "An infinitive may follow att after expressions such as lätt att and roligt att. Some verbs allow the marker to be left out. In ordinary speech an infinitive att may sound like å. A modal such as kan takes a bare infinitive.",
+          "ex": "Vi börjar att arbeta nu.",
+          "exEn": "We are starting to work now.",
+          "blank": "att",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "infinitive-with-att.6",
+          "fr": "Han tycker om att rita.",
+          "en": "He likes to draw.",
+          "note": "An infinitive may follow att after expressions such as lätt att and roligt att. Some verbs allow the marker to be left out. In ordinary speech an infinitive att may sound like å. A modal such as kan takes a bare infinitive.",
+          "ex": "Han tycker om att rita.",
+          "exEn": "He likes to draw.",
+          "blank": "rita",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "infinitive-with-att.7",
+          "fr": "Jag lär mig att simma.",
+          "en": "I am learning to swim.",
+          "note": "An infinitive may follow att after expressions such as lätt att and roligt att. Some verbs allow the marker to be left out. In ordinary speech an infinitive att may sound like å. A modal such as kan takes a bare infinitive.",
+          "ex": "Jag lär mig att simma.",
+          "exEn": "I am learning to swim.",
+          "blank": "simma",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "infinitive-with-att.8",
+          "fr": "Det är skönt att vila.",
+          "en": "It is nice to rest.",
+          "note": "An infinitive may follow att after expressions such as lätt att and roligt att. Some verbs allow the marker to be left out. In ordinary speech an infinitive att may sound like å. A modal such as kan takes a bare infinitive.",
+          "ex": "Det är skönt att vila.",
+          "exEn": "It is nice to rest.",
+          "blank": "vila",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "infinitive-with-att.9",
+          "fr": "Tack för att du kom.",
+          "en": "Thank you for coming.",
+          "note": "Here att introduces a clause with its own subject and finite verb.",
+          "ex": "Tack för att du kom.",
+          "exEn": "Thank you for coming.",
+          "blank": "kom",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "infinitive-with-att.10",
+          "fr": "Det är svårt att höra här.",
+          "en": "It is hard to hear here.",
+          "note": "An infinitive may follow att after expressions such as lätt att and roligt att. Some verbs allow the marker to be left out. In ordinary speech an infinitive att may sound like å. A modal such as kan takes a bare infinitive.",
+          "ex": "Det är svårt att höra här.",
+          "exEn": "It is hard to hear here.",
+          "blank": "höra",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "infinitive-with-att.p1",
+          "fr": "Det är roligt att ___ tillsammans.",
+          "en": "spela",
+          "ex": "Det är roligt att spela tillsammans.",
+          "exEn": "It is fun to play together.",
+          "options": [
+            "spelar",
+            "spelade",
+            "spelat"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Swedish sentence for “It is fun to play together.”: Det är roligt att ___ tillsammans."
+        },
+        {
+          "id": "infinitive-with-att.p2",
+          "fr": "Jag kan ___ piano.",
+          "en": "spela",
+          "ex": "Jag kan spela piano.",
+          "exEn": "I can play the piano.",
+          "options": [
+            "att spelar",
+            "spelar",
+            "spelade"
+          ],
+          "mode": "recognition",
+          "ask": "Jag kan ___ piano. — Which form follows kan here?"
+        },
+        {
+          "id": "infinitive-with-att.p3",
+          "fr": "Det är dags ___ gå hem.",
+          "en": "att",
+          "ex": "Det är dags att gå hem.",
+          "exEn": "It is time to go home.",
+          "options": [
+            "med",
+            "på",
+            "och"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Swedish sentence for “It is time to go home.”: Det är dags ___ gå hem."
+        }
+      ]
+    },
+    {
+      "id": "imperative-forms",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "Use a short command form for instructions. Some forms look like the infinitive, such as vänta, while läs and skriv have no infinitive ending. One form works for one or more listeners. Tack or a question can make requests gentler.",
+        "examples": [
+          {
+            "fr": "Läs texten en gång till.",
+            "en": "Read the text once more.",
+            "note": "Use a short command form for instructions. Some forms look like the infinitive, such as vänta, while läs and skriv have no infinitive ending. One form works for one or more listeners. Tack or a question can make requests gentler."
+          },
+          {
+            "fr": "Vänta vid dörren, tack.",
+            "en": "Wait by the door, please.",
+            "note": "Use a short command form for instructions. Some forms look like the infinitive, such as vänta, while läs and skriv have no infinitive ending. One form works for one or more listeners. Tack or a question can make requests gentler."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Skriv ditt namn här.",
+            "en": "Write your name here.",
+            "note": "Skriv is the command from skriva."
+          }
+        ],
+        "commonMistake": "Du läser is a statement; Läs! asks the listener to read. Choose the command according to what you want someone to do."
+      },
+      "items": [
+        {
+          "id": "imperative-forms.1",
+          "fr": "Läs texten en gång till.",
+          "en": "Read the text once more.",
+          "note": "Use a short command form for instructions. Some forms look like the infinitive, such as vänta, while läs and skriv have no infinitive ending. One form works for one or more listeners. Tack or a question can make requests gentler.",
+          "ex": "Läs texten en gång till.",
+          "exEn": "Read the text once more.",
+          "blank": "Läs",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "imperative-forms.2",
+          "fr": "Vänta vid dörren, tack.",
+          "en": "Wait by the door, please.",
+          "note": "Use a short command form for instructions. Some forms look like the infinitive, such as vänta, while läs and skriv have no infinitive ending. One form works for one or more listeners. Tack or a question can make requests gentler.",
+          "ex": "Vänta vid dörren, tack.",
+          "exEn": "Wait by the door, please.",
+          "blank": "Vänta",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "imperative-forms.3",
+          "fr": "Skriv ditt namn här.",
+          "en": "Write your name here.",
+          "note": "Skriv is the command from skriva.",
+          "ex": "Skriv ditt namn här.",
+          "exEn": "Write your name here.",
+          "blank": "Skriv",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "imperative-forms.4",
+          "fr": "Öppna inte fönstret.",
+          "en": "Do not open the window.",
+          "note": "Use a short command form for instructions. Some forms look like the infinitive, such as vänta, while läs and skriv have no infinitive ending. One form works for one or more listeners. Tack or a question can make requests gentler.",
+          "ex": "Öppna inte fönstret.",
+          "exEn": "Do not open the window.",
+          "blank": "Öppna",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "imperative-forms.5",
+          "fr": "Kom lite närmare.",
+          "en": "Come a little closer.",
+          "note": "Use a short command form for instructions. Some forms look like the infinitive, such as vänta, while läs and skriv have no infinitive ending. One form works for one or more listeners. Tack or a question can make requests gentler.",
+          "ex": "Kom lite närmare.",
+          "exEn": "Come a little closer.",
+          "blank": "Kom",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "imperative-forms.6",
+          "fr": "Ta ett glas vatten.",
+          "en": "Have a glass of water.",
+          "note": "Use a short command form for instructions. Some forms look like the infinitive, such as vänta, while läs and skriv have no infinitive ending. One form works for one or more listeners. Tack or a question can make requests gentler.",
+          "ex": "Ta ett glas vatten.",
+          "exEn": "Have a glass of water.",
+          "blank": "Ta",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "imperative-forms.7",
+          "fr": "Ring om du blir sen.",
+          "en": "Call if you are running late.",
+          "note": "Use a short command form for instructions. Some forms look like the infinitive, such as vänta, while läs and skriv have no infinitive ending. One form works for one or more listeners. Tack or a question can make requests gentler.",
+          "ex": "Ring om du blir sen.",
+          "exEn": "Call if you are running late.",
+          "blank": "Ring",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "imperative-forms.8",
+          "fr": "Sitt här bredvid mig.",
+          "en": "Sit here beside me.",
+          "note": "Use a short command form for instructions. Some forms look like the infinitive, such as vänta, while läs and skriv have no infinitive ending. One form works for one or more listeners. Tack or a question can make requests gentler.",
+          "ex": "Sitt här bredvid mig.",
+          "exEn": "Sit here beside me.",
+          "blank": "Sitt",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "imperative-forms.9",
+          "fr": "Lyssna på frågan först.",
+          "en": "Listen to the question first.",
+          "note": "Use a short command form for instructions. Some forms look like the infinitive, such as vänta, while läs and skriv have no infinitive ending. One form works for one or more listeners. Tack or a question can make requests gentler.",
+          "ex": "Lyssna på frågan först.",
+          "exEn": "Listen to the question first.",
+          "blank": "Lyssna",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "imperative-forms.10",
+          "fr": "Gå in och sätt dig.",
+          "en": "Go inside and sit down.",
+          "note": "Use a short command form for instructions. Some forms look like the infinitive, such as vänta, while läs and skriv have no infinitive ending. One form works for one or more listeners. Tack or a question can make requests gentler.",
+          "ex": "Gå in och sätt dig.",
+          "exEn": "Go inside and sit down.",
+          "blank": "Gå",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "imperative-forms.p1",
+          "fr": "___ texten en gång till.",
+          "en": "Läs",
+          "ex": "Läs texten en gång till.",
+          "exEn": "Read the text once more.",
+          "options": [
+            "Läser",
+            "Läste",
+            "Läst"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Swedish sentence for “Read the text once more.”: ___ texten en gång till."
+        },
+        {
+          "id": "imperative-forms.p2",
+          "fr": "___ ditt namn här.",
+          "en": "Skriv",
+          "ex": "Skriv ditt namn här.",
+          "exEn": "Write your name here.",
+          "options": [
+            "Skriver",
+            "Skrev",
+            "Skrivit"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Swedish sentence for “Write your name here.”: ___ ditt namn här."
+        },
+        {
+          "id": "imperative-forms.p3",
+          "fr": "___ dörren försiktigt.",
+          "en": "Stäng",
+          "ex": "Stäng dörren försiktigt.",
+          "exEn": "Close the door gently.",
+          "options": [
+            "Stänger",
+            "Stängde",
+            "Stängt"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Swedish sentence for “Close the door gently.”: ___ dörren försiktigt."
+        }
+      ]
+    },
+    {
+      "id": "object-pronouns",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "Use mig, dig, honom, henne, oss, er or dem when a person is the object of an action. In ordinary speech mig, dig and dem often sound like mej, dej and dom. Sig refers back to a third-person subject in a reflexive expression.",
+        "examples": [
+          {
+            "fr": "Hon ser mig vid dörren.",
+            "en": "She sees me by the door.",
+            "note": "Use mig, dig, honom, henne, oss, er or dem when a person is the object of an action. In ordinary speech mig, dig and dem often sound like mej, dej and dom. Sig refers back to a third-person subject in a reflexive expression."
+          },
+          {
+            "fr": "Jag hör dig bra.",
+            "en": "I hear you clearly.",
+            "note": "Use mig, dig, honom, henne, oss, er or dem when a person is the object of an action. In ordinary speech mig, dig and dem often sound like mej, dej and dom. Sig refers back to a third-person subject in a reflexive expression."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Anna hjälper honom.",
+            "en": "Anna helps him.",
+            "note": "Honom is the person receiving the help."
+          }
+        ],
+        "commonMistake": "Hon ser honom and han ser henne reverse who sees whom. Keep track of both people, even with the same verb."
+      },
+      "items": [
+        {
+          "id": "object-pronouns.1",
+          "fr": "Hon ser mig vid dörren.",
+          "en": "She sees me by the door.",
+          "note": "Use mig, dig, honom, henne, oss, er or dem when a person is the object of an action. In ordinary speech mig, dig and dem often sound like mej, dej and dom. Sig refers back to a third-person subject in a reflexive expression.",
+          "ex": "Hon ser mig vid dörren.",
+          "exEn": "She sees me by the door.",
+          "blank": "mig",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "object-pronouns.2",
+          "fr": "Jag hör dig bra.",
+          "en": "I hear you clearly.",
+          "note": "Use mig, dig, honom, henne, oss, er or dem when a person is the object of an action. In ordinary speech mig, dig and dem often sound like mej, dej and dom. Sig refers back to a third-person subject in a reflexive expression.",
+          "ex": "Jag hör dig bra.",
+          "exEn": "I hear you clearly.",
+          "blank": "dig",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "object-pronouns.3",
+          "fr": "Anna hjälper honom.",
+          "en": "Anna helps him.",
+          "note": "Honom is the person receiving the help.",
+          "ex": "Anna hjälper honom.",
+          "exEn": "Anna helps him.",
+          "blank": "honom",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "object-pronouns.4",
+          "fr": "Olle känner henne sedan länge.",
+          "en": "Olle has known her for a long time.",
+          "note": "Use mig, dig, honom, henne, oss, er or dem when a person is the object of an action. In ordinary speech mig, dig and dem often sound like mej, dej and dom. Sig refers back to a third-person subject in a reflexive expression.",
+          "ex": "Olle känner henne sedan länge.",
+          "exEn": "Olle has known her for a long time.",
+          "blank": "henne",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "object-pronouns.5",
+          "fr": "Vänta på oss här.",
+          "en": "Wait for us here.",
+          "note": "Use mig, dig, honom, henne, oss, er or dem when a person is the object of an action. In ordinary speech mig, dig and dem often sound like mej, dej and dom. Sig refers back to a third-person subject in a reflexive expression.",
+          "ex": "Vänta på oss här.",
+          "exEn": "Wait for us here.",
+          "blank": "oss",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "object-pronouns.6",
+          "fr": "Barn, jag hämtar er klockan tre.",
+          "en": "Children, I will pick you up at three.",
+          "note": "Use mig, dig, honom, henne, oss, er or dem when a person is the object of an action. In ordinary speech mig, dig and dem often sound like mej, dej and dom. Sig refers back to a third-person subject in a reflexive expression.",
+          "ex": "Barn, jag hämtar er klockan tre.",
+          "exEn": "Children, I will pick you up at three.",
+          "blank": "er",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "object-pronouns.7",
+          "fr": "Vi hittar dem i köket.",
+          "en": "We find them in the kitchen.",
+          "note": "Use mig, dig, honom, henne, oss, er or dem when a person is the object of an action. In ordinary speech mig, dig and dem often sound like mej, dej and dom. Sig refers back to a third-person subject in a reflexive expression.",
+          "ex": "Vi hittar dem i köket.",
+          "exEn": "We find them in the kitchen.",
+          "blank": "dem",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "object-pronouns.8",
+          "fr": "Han tvättar sig på morgonen.",
+          "en": "He washes himself in the morning.",
+          "note": "Use mig, dig, honom, henne, oss, er or dem when a person is the object of an action. In ordinary speech mig, dig and dem often sound like mej, dej and dom. Sig refers back to a third-person subject in a reflexive expression.",
+          "ex": "Han tvättar sig på morgonen.",
+          "exEn": "He washes himself in the morning.",
+          "blank": "sig",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "object-pronouns.9",
+          "fr": "Kan du visa mig vägen?",
+          "en": "Can you show me the way?",
+          "note": "Use mig, dig, honom, henne, oss, er or dem when a person is the object of an action. In ordinary speech mig, dig and dem often sound like mej, dej and dom. Sig refers back to a third-person subject in a reflexive expression.",
+          "ex": "Kan du visa mig vägen?",
+          "exEn": "Can you show me the way?",
+          "blank": "mig",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "object-pronouns.10",
+          "fr": "Läraren hälsar på henne.",
+          "en": "The teacher greets her.",
+          "note": "Use mig, dig, honom, henne, oss, er or dem when a person is the object of an action. In ordinary speech mig, dig and dem often sound like mej, dej and dom. Sig refers back to a third-person subject in a reflexive expression.",
+          "ex": "Läraren hälsar på henne.",
+          "exEn": "The teacher greets her.",
+          "blank": "henne",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "object-pronouns.p1",
+          "fr": "Jag hör ___ bra.",
+          "en": "dig",
+          "ex": "Jag hör dig bra.",
+          "exEn": "I hear you clearly.",
+          "options": [
+            "du",
+            "hon",
+            "de"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Swedish sentence for “I hear you clearly.”: Jag hör ___ bra."
+        },
+        {
+          "id": "object-pronouns.p2",
+          "fr": "Vänta på oss här.",
+          "en": "the speaker and others",
+          "ex": "Vänta på oss här.",
+          "exEn": "Wait for us here.",
+          "options": [
+            "the listener alone",
+            "one absent woman",
+            "the listener's guests only"
+          ],
+          "mode": "recognition",
+          "ask": "Vänta på oss här. — Whom should the listener wait for?"
+        },
+        {
+          "id": "object-pronouns.p3",
+          "fr": "Du ringer oss i morgon.",
+          "en": "You will call us tomorrow.",
+          "ex": "Du ringer oss i morgon.",
+          "exEn": "You will call us tomorrow.",
+          "options": [
+            "We will call you tomorrow.",
+            "You will call them tomorrow.",
+            "They will call us tomorrow."
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "possessive-determiners",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "Min, mitt and mina agree with the noun being owned: min bok, mitt rum, mina barn. Din and vår follow a similar pattern. Hans, hennes and deras stay the same. The noun normally has no definite suffix after a possessive.",
+        "examples": [
+          {
+            "fr": "Min penna ligger här.",
+            "en": "My pen is here.",
+            "note": "Min, mitt and mina agree with the noun being owned: min bok, mitt rum, mina barn. Din and vår follow a similar pattern. Hans, hennes and deras stay the same. The noun normally has no definite suffix after a possessive."
+          },
+          {
+            "fr": "Mitt glas är tomt.",
+            "en": "My glass is empty.",
+            "note": "Min, mitt and mina agree with the noun being owned: min bok, mitt rum, mina barn. Din and vår follow a similar pattern. Hans, hennes and deras stay the same. The noun normally has no definite suffix after a possessive."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Mina skor är våta.",
+            "en": "My shoes are wet.",
+            "note": "Mina goes with a plural noun of either gender."
+          }
+        ],
+        "commonMistake": "Decide by the noun that comes after the possessive. My son and my room have the same owner but take min and mitt respectively."
+      },
+      "items": [
+        {
+          "id": "possessive-determiners.1",
+          "fr": "Min penna ligger här.",
+          "en": "My pen is here.",
+          "note": "Min, mitt and mina agree with the noun being owned: min bok, mitt rum, mina barn. Din and vår follow a similar pattern. Hans, hennes and deras stay the same. The noun normally has no definite suffix after a possessive.",
+          "ex": "Min penna ligger här.",
+          "exEn": "My pen is here.",
+          "blank": "Min",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "possessive-determiners.2",
+          "fr": "Mitt glas är tomt.",
+          "en": "My glass is empty.",
+          "note": "Min, mitt and mina agree with the noun being owned: min bok, mitt rum, mina barn. Din and vår follow a similar pattern. Hans, hennes and deras stay the same. The noun normally has no definite suffix after a possessive.",
+          "ex": "Mitt glas är tomt.",
+          "exEn": "My glass is empty.",
+          "blank": "Mitt",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "possessive-determiners.3",
+          "fr": "Mina skor är våta.",
+          "en": "My shoes are wet.",
+          "note": "Mina goes with a plural noun of either gender.",
+          "ex": "Mina skor är våta.",
+          "exEn": "My shoes are wet.",
+          "blank": "Mina",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "possessive-determiners.4",
+          "fr": "Är det din väska?",
+          "en": "Is that your bag?",
+          "note": "Min, mitt and mina agree with the noun being owned: min bok, mitt rum, mina barn. Din and vår follow a similar pattern. Hans, hennes and deras stay the same. The noun normally has no definite suffix after a possessive.",
+          "ex": "Är det din väska?",
+          "exEn": "Is that your bag?",
+          "blank": "din",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "possessive-determiners.5",
+          "fr": "Var är ditt barn?",
+          "en": "Where is your child?",
+          "note": "Min, mitt and mina agree with the noun being owned: min bok, mitt rum, mina barn. Din and vår follow a similar pattern. Hans, hennes and deras stay the same. The noun normally has no definite suffix after a possessive.",
+          "ex": "Var är ditt barn?",
+          "exEn": "Where is your child?",
+          "blank": "ditt",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "possessive-determiners.6",
+          "fr": "Jag har dina brev.",
+          "en": "I have your letters.",
+          "note": "Min, mitt and mina agree with the noun being owned: min bok, mitt rum, mina barn. Din and vår follow a similar pattern. Hans, hennes and deras stay the same. The noun normally has no definite suffix after a possessive.",
+          "ex": "Jag har dina brev.",
+          "exEn": "I have your letters.",
+          "blank": "dina",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "possessive-determiners.7",
+          "fr": "Vårt hus är nytt.",
+          "en": "Our house is new.",
+          "note": "Min, mitt and mina agree with the noun being owned: min bok, mitt rum, mina barn. Din and vår follow a similar pattern. Hans, hennes and deras stay the same. The noun normally has no definite suffix after a possessive.",
+          "ex": "Vårt hus är nytt.",
+          "exEn": "Our house is new.",
+          "blank": "Vårt",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "possessive-determiners.8",
+          "fr": "Våra vänner kommer snart.",
+          "en": "Our friends will come soon.",
+          "note": "Min, mitt and mina agree with the noun being owned: min bok, mitt rum, mina barn. Din and vår follow a similar pattern. Hans, hennes and deras stay the same. The noun normally has no definite suffix after a possessive.",
+          "ex": "Våra vänner kommer snart.",
+          "exEn": "Our friends will come soon.",
+          "blank": "Våra",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "possessive-determiners.9",
+          "fr": "Hennes son är lärare.",
+          "en": "Her son is a teacher.",
+          "note": "Min, mitt and mina agree with the noun being owned: min bok, mitt rum, mina barn. Din and vår follow a similar pattern. Hans, hennes and deras stay the same. The noun normally has no definite suffix after a possessive.",
+          "ex": "Hennes son är lärare.",
+          "exEn": "Her son is a teacher.",
+          "blank": "Hennes",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "possessive-determiners.10",
+          "fr": "Deras hund heter Bo.",
+          "en": "Their dog is called Bo.",
+          "note": "Min, mitt and mina agree with the noun being owned: min bok, mitt rum, mina barn. Din and vår follow a similar pattern. Hans, hennes and deras stay the same. The noun normally has no definite suffix after a possessive.",
+          "ex": "Deras hund heter Bo.",
+          "exEn": "Their dog is called Bo.",
+          "blank": "Deras",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "possessive-determiners.p1",
+          "fr": "___ glas är tomt.",
+          "en": "Mitt",
+          "ex": "Mitt glas är tomt.",
+          "exEn": "My glass is empty.",
+          "options": [
+            "Min",
+            "Mina",
+            "Mig"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Swedish sentence for “My glass is empty.”: ___ glas är tomt."
+        },
+        {
+          "id": "possessive-determiners.p2",
+          "fr": "___ skor är våta.",
+          "en": "Mina",
+          "ex": "Mina skor är våta.",
+          "exEn": "My shoes are wet.",
+          "options": [
+            "Min",
+            "Mitt",
+            "Mig"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Swedish sentence for “My shoes are wet.”: ___ skor är våta."
+        },
+        {
+          "id": "possessive-determiners.p3",
+          "fr": "Ta med ___ pass.",
+          "en": "ditt",
+          "ex": "Ta med ditt pass.",
+          "exEn": "Bring your passport.",
+          "options": [
+            "din",
+            "dina",
+            "dig"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Swedish sentence for “Bring your passport.”: Ta med ___ pass."
+        }
+      ]
+    },
+    {
+      "id": "genitive-s",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "Swedish can mark an owner by adding -s. The next noun normally stays indefinite: Annas bok, the book belonging to Anna. If a name already ends in s, its possessive is commonly written without another s.",
+        "examples": [
+          {
+            "fr": "Annas bil är liten.",
+            "en": "Anna's car is small.",
+            "note": "Swedish can mark an owner by adding -s. The next noun normally stays indefinite: Annas bok, the book belonging to Anna. If a name already ends in s, its possessive is commonly written without another s."
+          },
+          {
+            "fr": "Lärarens rum ligger här.",
+            "en": "The teacher's room is here.",
+            "note": "Swedish can mark an owner by adding -s. The next noun normally stays indefinite: Annas bok, the book belonging to Anna. If a name already ends in s, its possessive is commonly written without another s."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Lars syster är hemma.",
+            "en": "Lars's sister is home.",
+            "note": "Lars already ends in s, so the name looks unchanged."
+          }
+        ],
+        "commonMistake": "Avoid importing an English apostrophe into Annas in ordinary Swedish. Compare en väns rum with vännens rum."
+      },
+      "items": [
+        {
+          "id": "genitive-s.1",
+          "fr": "Annas bil är liten.",
+          "en": "Anna's car is small.",
+          "note": "Swedish can mark an owner by adding -s. The next noun normally stays indefinite: Annas bok, the book belonging to Anna. If a name already ends in s, its possessive is commonly written without another s.",
+          "ex": "Annas bil är liten.",
+          "exEn": "Anna's car is small.",
+          "blank": "Annas",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "genitive-s.2",
+          "fr": "Lärarens rum ligger här.",
+          "en": "The teacher's room is here.",
+          "note": "Swedish can mark an owner by adding -s. The next noun normally stays indefinite: Annas bok, the book belonging to Anna. If a name already ends in s, its possessive is commonly written without another s.",
+          "ex": "Lärarens rum ligger här.",
+          "exEn": "The teacher's room is here.",
+          "blank": "Lärarens",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "genitive-s.3",
+          "fr": "Lars syster är hemma.",
+          "en": "Lars's sister is home.",
+          "note": "Lars already ends in s, so the name looks unchanged.",
+          "ex": "Lars syster är hemma.",
+          "exEn": "Lars's sister is home.",
+          "blank": "Lars",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "genitive-s.4",
+          "fr": "Hundens mat står i köket.",
+          "en": "The dog's food is in the kitchen.",
+          "note": "Swedish can mark an owner by adding -s. The next noun normally stays indefinite: Annas bok, the book belonging to Anna. If a name already ends in s, its possessive is commonly written without another s.",
+          "ex": "Hundens mat står i köket.",
+          "exEn": "The dog's food is in the kitchen.",
+          "blank": "Hundens",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "genitive-s.5",
+          "fr": "Skolans dörr är låst.",
+          "en": "The school's door is locked.",
+          "note": "Swedish can mark an owner by adding -s. The next noun normally stays indefinite: Annas bok, the book belonging to Anna. If a name already ends in s, its possessive is commonly written without another s.",
+          "ex": "Skolans dörr är låst.",
+          "exEn": "The school's door is locked.",
+          "blank": "Skolans",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "genitive-s.6",
+          "fr": "Jag hör barnets röst.",
+          "en": "I hear the child's voice.",
+          "note": "Swedish can mark an owner by adding -s. The next noun normally stays indefinite: Annas bok, the book belonging to Anna. If a name already ends in s, its possessive is commonly written without another s.",
+          "ex": "Jag hör barnets röst.",
+          "exEn": "I hear the child's voice.",
+          "blank": "barnets",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "genitive-s.7",
+          "fr": "Familjens bord är stort.",
+          "en": "The family's table is large.",
+          "note": "Swedish can mark an owner by adding -s. The next noun normally stays indefinite: Annas bok, the book belonging to Anna. If a name already ends in s, its possessive is commonly written without another s.",
+          "ex": "Familjens bord är stort.",
+          "exEn": "The family's table is large.",
+          "blank": "Familjens",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "genitive-s.8",
+          "fr": "Det är Saras jacka.",
+          "en": "That is Sara's jacket.",
+          "note": "Swedish can mark an owner by adding -s. The next noun normally stays indefinite: Annas bok, the book belonging to Anna. If a name already ends in s, its possessive is commonly written without another s.",
+          "ex": "Det är Saras jacka.",
+          "exEn": "That is Sara's jacket.",
+          "blank": "Saras",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "genitive-s.9",
+          "fr": "Barnens cyklar står ute.",
+          "en": "The children's bikes are outside.",
+          "note": "Swedish can mark an owner by adding -s. The next noun normally stays indefinite: Annas bok, the book belonging to Anna. If a name already ends in s, its possessive is commonly written without another s.",
+          "ex": "Barnens cyklar står ute.",
+          "exEn": "The children's bikes are outside.",
+          "blank": "Barnens",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "genitive-s.10",
+          "fr": "Min väns hus är gult.",
+          "en": "My friend's house is yellow.",
+          "note": "Swedish can mark an owner by adding -s. The next noun normally stays indefinite: Annas bok, the book belonging to Anna. If a name already ends in s, its possessive is commonly written without another s.",
+          "ex": "Min väns hus är gult.",
+          "exEn": "My friend's house is yellow.",
+          "blank": "Min",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "genitive-s.p1",
+          "fr": "Anna äger en bil.",
+          "en": "Annas bil",
+          "ex": "Annas bil är liten.",
+          "exEn": "Anna's car is small.",
+          "options": [
+            "Anna bilen",
+            "Annas bilen",
+            "bilens Anna"
+          ],
+          "mode": "recognition",
+          "ask": "Anna äger en bil. — Which noun phrase means Anna's car?"
+        },
+        {
+          "id": "genitive-s.p2",
+          "fr": "Barnens cyklar står ute.",
+          "en": "the children",
+          "ex": "Barnens cyklar står ute.",
+          "exEn": "The children's bikes are outside.",
+          "options": [
+            "the teacher",
+            "one unknown visitor",
+            "the family dog"
+          ],
+          "mode": "recognition",
+          "ask": "Barnens cyklar står ute. — Who owns the bikes?"
+        },
+        {
+          "id": "genitive-s.p3",
+          "fr": "Maja äger flaskan.",
+          "en": "Majas flaska",
+          "ex": "Här är Majas vattenflaska.",
+          "exEn": "Here is Maja's water bottle.",
+          "options": [
+            "Maja flaskan",
+            "Majas flaskan",
+            "Majas ett flaska"
+          ],
+          "mode": "recognition",
+          "ask": "Maja äger flaskan. — Which is the normal possessive phrase?"
+        }
+      ]
+    },
+    {
+      "id": "predicative-adjective-agreement",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "After är an adjective agrees with the thing it describes. Common forms are en bil är ny, ett hus är nytt and bilarna är nya. Some adjectives follow special patterns, for instance liten, litet and små.",
+        "examples": [
+          {
+            "fr": "Bilen är röd.",
+            "en": "The car is red.",
+            "note": "After är an adjective agrees with the thing it describes. Common forms are en bil är ny, ett hus är nytt and bilarna är nya. Some adjectives follow special patterns, for instance liten, litet and små."
+          },
+          {
+            "fr": "Huset är rött.",
+            "en": "The house is red.",
+            "note": "After är an adjective agrees with the thing it describes. Common forms are en bil är ny, ett hus är nytt and bilarna är nya. Some adjectives follow special patterns, for instance liten, litet and små."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Bilarna är röda.",
+            "en": "The cars are red.",
+            "note": "Plural adjectives often have -a regardless of the noun's gender."
+          }
+        ],
+        "commonMistake": "Do not choose the adjective ending by the speaker's gender. The noun described supplies the gender or number."
+      },
+      "items": [
+        {
+          "id": "predicative-adjective-agreement.1",
+          "fr": "Bilen är röd.",
+          "en": "The car is red.",
+          "note": "After är an adjective agrees with the thing it describes. Common forms are en bil är ny, ett hus är nytt and bilarna är nya. Some adjectives follow special patterns, for instance liten, litet and små.",
+          "ex": "Bilen är röd.",
+          "exEn": "The car is red.",
+          "blank": "röd",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "predicative-adjective-agreement.2",
+          "fr": "Huset är rött.",
+          "en": "The house is red.",
+          "note": "After är an adjective agrees with the thing it describes. Common forms are en bil är ny, ett hus är nytt and bilarna är nya. Some adjectives follow special patterns, for instance liten, litet and små.",
+          "ex": "Huset är rött.",
+          "exEn": "The house is red.",
+          "blank": "rött",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "predicative-adjective-agreement.3",
+          "fr": "Bilarna är röda.",
+          "en": "The cars are red.",
+          "note": "Plural adjectives often have -a regardless of the noun's gender.",
+          "ex": "Bilarna är röda.",
+          "exEn": "The cars are red.",
+          "blank": "röda",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "predicative-adjective-agreement.4",
+          "fr": "Kaffet är varmt.",
+          "en": "The coffee is warm.",
+          "note": "After är an adjective agrees with the thing it describes. Common forms are en bil är ny, ett hus är nytt and bilarna är nya. Some adjectives follow special patterns, for instance liten, litet and små.",
+          "ex": "Kaffet är varmt.",
+          "exEn": "The coffee is warm.",
+          "blank": "varmt",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "predicative-adjective-agreement.5",
+          "fr": "Väskan är liten.",
+          "en": "The bag is small.",
+          "note": "After är an adjective agrees with the thing it describes. Common forms are en bil är ny, ett hus är nytt and bilarna är nya. Some adjectives follow special patterns, for instance liten, litet and små.",
+          "ex": "Väskan är liten.",
+          "exEn": "The bag is small.",
+          "blank": "liten",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "predicative-adjective-agreement.6",
+          "fr": "Glaset är litet.",
+          "en": "The glass is small.",
+          "note": "After är an adjective agrees with the thing it describes. Common forms are en bil är ny, ett hus är nytt and bilarna är nya. Some adjectives follow special patterns, for instance liten, litet and små.",
+          "ex": "Glaset är litet.",
+          "exEn": "The glass is small.",
+          "blank": "litet",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "predicative-adjective-agreement.7",
+          "fr": "Barnen är små.",
+          "en": "The children are little.",
+          "note": "After är an adjective agrees with the thing it describes. Common forms are en bil är ny, ett hus är nytt and bilarna är nya. Some adjectives follow special patterns, for instance liten, litet and små.",
+          "ex": "Barnen är små.",
+          "exEn": "The children are little.",
+          "blank": "små",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "predicative-adjective-agreement.8",
+          "fr": "Gatorna är långa.",
+          "en": "The streets are long.",
+          "note": "After är an adjective agrees with the thing it describes. Common forms are en bil är ny, ett hus är nytt and bilarna är nya. Some adjectives follow special patterns, for instance liten, litet and små.",
+          "ex": "Gatorna är långa.",
+          "exEn": "The streets are long.",
+          "blank": "långa",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "predicative-adjective-agreement.9",
+          "fr": "Rummet är tomt.",
+          "en": "The room is empty.",
+          "note": "After är an adjective agrees with the thing it describes. Common forms are en bil är ny, ett hus är nytt and bilarna är nya. Some adjectives follow special patterns, for instance liten, litet and små.",
+          "ex": "Rummet är tomt.",
+          "exEn": "The room is empty.",
+          "blank": "tomt",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "predicative-adjective-agreement.10",
+          "fr": "Stolarna är nya.",
+          "en": "The chairs are new.",
+          "note": "After är an adjective agrees with the thing it describes. Common forms are en bil är ny, ett hus är nytt and bilarna är nya. Some adjectives follow special patterns, for instance liten, litet and små.",
+          "ex": "Stolarna är nya.",
+          "exEn": "The chairs are new.",
+          "blank": "nya",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "predicative-adjective-agreement.p1",
+          "fr": "Huset är ___.",
+          "en": "rött",
+          "ex": "Huset är rött.",
+          "exEn": "The house is red.",
+          "options": [
+            "röd",
+            "röda",
+            "rödare"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Swedish sentence for “The house is red.”: Huset är ___."
+        },
+        {
+          "id": "predicative-adjective-agreement.p2",
+          "fr": "Barnen är ___.",
+          "en": "små",
+          "ex": "Barnen är små.",
+          "exEn": "The children are little.",
+          "options": [
+            "liten",
+            "litet",
+            "lilla"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Swedish sentence for “The children are little.”: Barnen är ___."
+        },
+        {
+          "id": "predicative-adjective-agreement.p3",
+          "fr": "Vattnet är ___.",
+          "en": "kallt",
+          "ex": "Vattnet är kallt.",
+          "exEn": "The water is cold.",
+          "options": [
+            "kall",
+            "kalla",
+            "kallast"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Swedish sentence for “The water is cold.”: Vattnet är ___."
+        }
+      ]
+    },
+    {
+      "id": "det-finns-existential",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "Use det finns to say that someone or something exists or is available. Use det är to identify something or describe it. Det finns stays the same before one thing and before several.",
+        "examples": [
+          {
+            "fr": "Det finns ett rum till.",
+            "en": "There is one more room.",
+            "note": "Use det finns to say that someone or something exists or is available. Use det är to identify something or describe it. Det finns stays the same before one thing and before several."
+          },
+          {
+            "fr": "Det finns två stolar här.",
+            "en": "There are two chairs here.",
+            "note": "Use det finns to say that someone or something exists or is available. Use det är to identify something or describe it. Det finns stays the same before one thing and before several."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Det är min bror.",
+            "en": "It is my brother.",
+            "note": "This identifies a person rather than announcing availability."
+          }
+        ],
+        "commonMistake": "A question about availability can begin Finns det ...? Det är vatten identifies a substance already at hand."
+      },
+      "items": [
+        {
+          "id": "det-finns-existential.1",
+          "fr": "Det finns ett rum till.",
+          "en": "There is one more room.",
+          "note": "Use det finns to say that someone or something exists or is available. Use det är to identify something or describe it. Det finns stays the same before one thing and before several.",
+          "ex": "Det finns ett rum till.",
+          "exEn": "There is one more room.",
+          "blank": "finns",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "det-finns-existential.2",
+          "fr": "Det finns två stolar här.",
+          "en": "There are two chairs here.",
+          "note": "Use det finns to say that someone or something exists or is available. Use det är to identify something or describe it. Det finns stays the same before one thing and before several.",
+          "ex": "Det finns två stolar här.",
+          "exEn": "There are two chairs here.",
+          "blank": "Det",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "det-finns-existential.3",
+          "fr": "Det är min bror.",
+          "en": "It is my brother.",
+          "note": "This identifies a person rather than announcing availability.",
+          "ex": "Det är min bror.",
+          "exEn": "It is my brother.",
+          "blank": "är",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "det-finns-existential.4",
+          "fr": "Finns det kaffe kvar?",
+          "en": "Is there any coffee left?",
+          "note": "Use det finns to say that someone or something exists or is available. Use det är to identify something or describe it. Det finns stays the same before one thing and before several.",
+          "ex": "Finns det kaffe kvar?",
+          "exEn": "Is there any coffee left?",
+          "blank": "Finns",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "det-finns-existential.5",
+          "fr": "Det finns inga platser kvar.",
+          "en": "There are no seats left.",
+          "note": "Use det finns to say that someone or something exists or is available. Use det är to identify something or describe it. Det finns stays the same before one thing and before several.",
+          "ex": "Det finns inga platser kvar.",
+          "exEn": "There are no seats left.",
+          "blank": "finns",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "det-finns-existential.6",
+          "fr": "Här finns en skola.",
+          "en": "There is a school here.",
+          "note": "Use det finns to say that someone or something exists or is available. Use det är to identify something or describe it. Det finns stays the same before one thing and before several.",
+          "ex": "Här finns en skola.",
+          "exEn": "There is a school here.",
+          "blank": "finns",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "det-finns-existential.7",
+          "fr": "Det är kallt ute.",
+          "en": "It is cold outside.",
+          "note": "Use det finns to say that someone or something exists or is available. Use det är to identify something or describe it. Det finns stays the same before one thing and before several.",
+          "ex": "Det är kallt ute.",
+          "exEn": "It is cold outside.",
+          "blank": "är",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "det-finns-existential.8",
+          "fr": "På bordet finns en lapp.",
+          "en": "There is a note on the table.",
+          "note": "Use det finns to say that someone or something exists or is available. Use det är to identify something or describe it. Det finns stays the same before one thing and before several.",
+          "ex": "På bordet finns en lapp.",
+          "exEn": "There is a note on the table.",
+          "blank": "finns",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "det-finns-existential.9",
+          "fr": "Det är vårt nya hem.",
+          "en": "It is our new home.",
+          "note": "Use det finns to say that someone or something exists or is available. Use det är to identify something or describe it. Det finns stays the same before one thing and before several.",
+          "ex": "Det är vårt nya hem.",
+          "exEn": "It is our new home.",
+          "blank": "är",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "det-finns-existential.10",
+          "fr": "Var finns det vatten?",
+          "en": "Where is water available?",
+          "note": "Use det finns to say that someone or something exists or is available. Use det är to identify something or describe it. Det finns stays the same before one thing and before several.",
+          "ex": "Var finns det vatten?",
+          "exEn": "Where is water available?",
+          "blank": "finns",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "det-finns-existential.p1",
+          "fr": "Det finns ett rum till.",
+          "en": "One more room is available.",
+          "ex": "Det finns ett rum till.",
+          "exEn": "There is one more room.",
+          "options": [
+            "This is my room.",
+            "Everyone has left the room.",
+            "The room is too small."
+          ],
+          "mode": "recognition",
+          "ask": "Det finns ett rum till. — What does the speaker say?"
+        },
+        {
+          "id": "det-finns-existential.p2",
+          "fr": "Det är min bror.",
+          "en": "identifies a person",
+          "ex": "Det är min bror.",
+          "exEn": "It is my brother.",
+          "options": [
+            "lists available seats",
+            "asks who is missing",
+            "says where someone lives"
+          ],
+          "mode": "recognition",
+          "ask": "Det är min bror. — What does the speaker do?"
+        },
+        {
+          "id": "det-finns-existential.p3",
+          "fr": "Det finns flera vägar dit.",
+          "en": "There are several ways to get there.",
+          "ex": "Det finns flera vägar dit.",
+          "exEn": "There are several ways to get there.",
+          "options": [
+            "The roads there are closed.",
+            "There is only one way there.",
+            "There is no way to get there."
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "basic-prepositions-time-place",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "I can locate someone inside a place or give a month. På occurs with many institutions and weekdays. Till points toward a destination, från marks origin and hos can indicate being with someone at their place.",
+        "examples": [
+          {
+            "fr": "Jag bor i Uppsala.",
+            "en": "I live in Uppsala.",
+            "note": "I can locate someone inside a place or give a month. På occurs with many institutions and weekdays. Till points toward a destination, från marks origin and hos can indicate being with someone at their place."
+          },
+          {
+            "fr": "Vi ses på fredag.",
+            "en": "We will see each other on Friday.",
+            "note": "I can locate someone inside a place or give a month. På occurs with many institutions and weekdays. Till points toward a destination, från marks origin and hos can indicate being with someone at their place."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Kursen börjar i mars.",
+            "en": "The course starts in March.",
+            "note": "The month follows i."
+          }
+        ],
+        "commonMistake": "A weekday and a month do not automatically take the same word. Compare på fredag with i mars."
+      },
+      "items": [
+        {
+          "id": "basic-prepositions-time-place.1",
+          "fr": "Jag bor i Uppsala.",
+          "en": "I live in Uppsala.",
+          "note": "I can locate someone inside a place or give a month. På occurs with many institutions and weekdays. Till points toward a destination, från marks origin and hos can indicate being with someone at their place.",
+          "ex": "Jag bor i Uppsala.",
+          "exEn": "I live in Uppsala.",
+          "blank": "i",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "basic-prepositions-time-place.2",
+          "fr": "Vi ses på fredag.",
+          "en": "We will see each other on Friday.",
+          "note": "I can locate someone inside a place or give a month. På occurs with many institutions and weekdays. Till points toward a destination, från marks origin and hos can indicate being with someone at their place.",
+          "ex": "Vi ses på fredag.",
+          "exEn": "We will see each other on Friday.",
+          "blank": "på",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "basic-prepositions-time-place.3",
+          "fr": "Kursen börjar i mars.",
+          "en": "The course starts in March.",
+          "note": "The month follows i.",
+          "ex": "Kursen börjar i mars.",
+          "exEn": "The course starts in March.",
+          "blank": "i",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "basic-prepositions-time-place.4",
+          "fr": "Jag åker till skolan.",
+          "en": "I am going to school.",
+          "note": "I can locate someone inside a place or give a month. På occurs with many institutions and weekdays. Till points toward a destination, från marks origin and hos can indicate being with someone at their place.",
+          "ex": "Jag åker till skolan.",
+          "exEn": "I am going to school.",
+          "blank": "till",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "basic-prepositions-time-place.5",
+          "fr": "Hon kommer från Norge.",
+          "en": "She comes from Norway.",
+          "note": "I can locate someone inside a place or give a month. På occurs with many institutions and weekdays. Till points toward a destination, från marks origin and hos can indicate being with someone at their place.",
+          "ex": "Hon kommer från Norge.",
+          "exEn": "She comes from Norway.",
+          "blank": "från",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "basic-prepositions-time-place.6",
+          "fr": "Vi äter hos farmor.",
+          "en": "We are eating at Grandma's place.",
+          "note": "I can locate someone inside a place or give a month. På occurs with many institutions and weekdays. Till points toward a destination, från marks origin and hos can indicate being with someone at their place.",
+          "ex": "Vi äter hos farmor.",
+          "exEn": "We are eating at Grandma's place.",
+          "blank": "hos",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "basic-prepositions-time-place.7",
+          "fr": "Kom med mig hem.",
+          "en": "Come home with me.",
+          "note": "I can locate someone inside a place or give a month. På occurs with many institutions and weekdays. Till points toward a destination, från marks origin and hos can indicate being with someone at their place.",
+          "ex": "Kom med mig hem.",
+          "exEn": "Come home with me.",
+          "blank": "med",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "basic-prepositions-time-place.8",
+          "fr": "Min syster är på jobbet.",
+          "en": "My sister is at work.",
+          "note": "I can locate someone inside a place or give a month. På occurs with many institutions and weekdays. Till points toward a destination, från marks origin and hos can indicate being with someone at their place.",
+          "ex": "Min syster är på jobbet.",
+          "exEn": "My sister is at work.",
+          "blank": "på",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "basic-prepositions-time-place.9",
+          "fr": "Tåget går klockan nio.",
+          "en": "The train leaves at nine.",
+          "note": "I can locate someone inside a place or give a month. På occurs with many institutions and weekdays. Till points toward a destination, från marks origin and hos can indicate being with someone at their place.",
+          "ex": "Tåget går klockan nio.",
+          "exEn": "The train leaves at nine.",
+          "blank": "klockan",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "basic-prepositions-time-place.10",
+          "fr": "Katten sover under bordet.",
+          "en": "The cat is sleeping under the table.",
+          "note": "I can locate someone inside a place or give a month. På occurs with many institutions and weekdays. Till points toward a destination, från marks origin and hos can indicate being with someone at their place.",
+          "ex": "Katten sover under bordet.",
+          "exEn": "The cat is sleeping under the table.",
+          "blank": "under",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "basic-prepositions-time-place.p1",
+          "fr": "Vi ses ___ fredag.",
+          "en": "på",
+          "ex": "Vi ses på fredag.",
+          "exEn": "We will see each other on Friday.",
+          "options": [
+            "till",
+            "från",
+            "hos"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Swedish sentence for “We will see each other on Friday.”: Vi ses ___ fredag."
+        },
+        {
+          "id": "basic-prepositions-time-place.p2",
+          "fr": "Hon kommer ___ Norge.",
+          "en": "från",
+          "ex": "Hon kommer från Norge.",
+          "exEn": "She comes from Norway.",
+          "options": [
+            "till",
+            "mot",
+            "med"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Swedish sentence for “She comes from Norway.”: Hon kommer ___ Norge."
+        },
+        {
+          "id": "basic-prepositions-time-place.p3",
+          "fr": "Pappa arbetar på sjukhuset.",
+          "en": "at the hospital",
+          "ex": "Pappa arbetar på sjukhuset.",
+          "exEn": "Dad works at the hospital.",
+          "options": [
+            "at the station",
+            "at home",
+            "at a school"
+          ],
+          "mode": "recognition",
+          "ask": "Pappa arbetar på sjukhuset. — Where does the father work?"
+        }
+      ]
+    },
+    {
+      "id": "conjunctions-och-men-eller-for",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "Och adds something, men introduces a contrast and eller offers a choice. För can link a statement to its reason with ordinary main-clause order. Och is commonly reduced in speech, but keep its normal spelling when writing.",
+        "examples": [
+          {
+            "fr": "Jag vill ha bröd och ost.",
+            "en": "I want bread and cheese.",
+            "note": "Och adds something, men introduces a contrast and eller offers a choice. För can link a statement to its reason with ordinary main-clause order. Och is commonly reduced in speech, but keep its normal spelling when writing."
+          },
+          {
+            "fr": "Det är sent, men vi stannar.",
+            "en": "It is late, but we are staying.",
+            "note": "Och adds something, men introduces a contrast and eller offers a choice. För can link a statement to its reason with ordinary main-clause order. Och is commonly reduced in speech, but keep its normal spelling when writing."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Vill du ha kaffe eller te?",
+            "en": "Would you like coffee or tea?",
+            "note": "Eller signals two alternatives."
+          }
+        ],
+        "commonMistake": "För and men express different links. Jag stannar, för jag är trött gives the reason for staying."
+      },
+      "items": [
+        {
+          "id": "conjunctions-och-men-eller-for.1",
+          "fr": "Jag vill ha bröd och ost.",
+          "en": "I want bread and cheese.",
+          "note": "Och adds something, men introduces a contrast and eller offers a choice. För can link a statement to its reason with ordinary main-clause order. Och is commonly reduced in speech, but keep its normal spelling when writing.",
+          "ex": "Jag vill ha bröd och ost.",
+          "exEn": "I want bread and cheese.",
+          "blank": "och",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "conjunctions-och-men-eller-for.2",
+          "fr": "Det är sent, men vi stannar.",
+          "en": "It is late, but we are staying.",
+          "note": "Och adds something, men introduces a contrast and eller offers a choice. För can link a statement to its reason with ordinary main-clause order. Och is commonly reduced in speech, but keep its normal spelling when writing.",
+          "ex": "Det är sent, men vi stannar.",
+          "exEn": "It is late, but we are staying.",
+          "blank": "men",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "conjunctions-och-men-eller-for.3",
+          "fr": "Vill du ha kaffe eller te?",
+          "en": "Would you like coffee or tea?",
+          "note": "Eller signals two alternatives.",
+          "ex": "Vill du ha kaffe eller te?",
+          "exEn": "Would you like coffee or tea?",
+          "blank": "eller",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "conjunctions-och-men-eller-for.4",
+          "fr": "Jag tar bussen, för det regnar.",
+          "en": "I am taking the bus because it is raining.",
+          "note": "Och adds something, men introduces a contrast and eller offers a choice. För can link a statement to its reason with ordinary main-clause order. Och is commonly reduced in speech, but keep its normal spelling when writing.",
+          "ex": "Jag tar bussen, för det regnar.",
+          "exEn": "I am taking the bus because it is raining.",
+          "blank": "för",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "conjunctions-och-men-eller-for.5",
+          "fr": "Han läser och hon skriver.",
+          "en": "He reads and she writes.",
+          "note": "Och adds something, men introduces a contrast and eller offers a choice. För can link a statement to its reason with ordinary main-clause order. Och is commonly reduced in speech, but keep its normal spelling when writing.",
+          "ex": "Han läser och hon skriver.",
+          "exEn": "He reads and she writes.",
+          "blank": "och",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "conjunctions-och-men-eller-for.6",
+          "fr": "Det är litet men fint.",
+          "en": "It is small but nice.",
+          "note": "Och adds something, men introduces a contrast and eller offers a choice. För can link a statement to its reason with ordinary main-clause order. Och is commonly reduced in speech, but keep its normal spelling when writing.",
+          "ex": "Det är litet men fint.",
+          "exEn": "It is small but nice.",
+          "blank": "men",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "conjunctions-och-men-eller-for.7",
+          "fr": "Vi kan gå idag eller imorgon.",
+          "en": "We can go today or tomorrow.",
+          "note": "Och adds something, men introduces a contrast and eller offers a choice. För can link a statement to its reason with ordinary main-clause order. Och is commonly reduced in speech, but keep its normal spelling when writing.",
+          "ex": "Vi kan gå idag eller imorgon.",
+          "exEn": "We can go today or tomorrow.",
+          "blank": "eller",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "conjunctions-och-men-eller-for.8",
+          "fr": "Hon ler, för hon är glad.",
+          "en": "She smiles because she is happy.",
+          "note": "Och adds something, men introduces a contrast and eller offers a choice. För can link a statement to its reason with ordinary main-clause order. Och is commonly reduced in speech, but keep its normal spelling when writing.",
+          "ex": "Hon ler, för hon är glad.",
+          "exEn": "She smiles because she is happy.",
+          "blank": "för",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "conjunctions-och-men-eller-for.9",
+          "fr": "Både jag och min bror kommer.",
+          "en": "Both my brother and I are coming.",
+          "note": "Och adds something, men introduces a contrast and eller offers a choice. För can link a statement to its reason with ordinary main-clause order. Och is commonly reduced in speech, but keep its normal spelling when writing.",
+          "ex": "Både jag och min bror kommer.",
+          "exEn": "Both my brother and I are coming.",
+          "blank": "och",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "conjunctions-och-men-eller-for.10",
+          "fr": "Du får gärna följa med, men du måste vara tyst.",
+          "en": "You are welcome to come along, but you must be quiet.",
+          "note": "Och adds something, men introduces a contrast and eller offers a choice. För can link a statement to its reason with ordinary main-clause order. Och is commonly reduced in speech, but keep its normal spelling when writing.",
+          "ex": "Du får gärna följa med, men du måste vara tyst.",
+          "exEn": "You are welcome to come along, but you must be quiet.",
+          "blank": "men",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "conjunctions-och-men-eller-for.p1",
+          "fr": "Vill du ha kaffe ___ te?",
+          "en": "eller",
+          "ex": "Vill du ha kaffe eller te?",
+          "exEn": "Would you like coffee or tea?",
+          "options": [
+            "och",
+            "för",
+            "men"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Swedish sentence for “Would you like coffee or tea?”: Vill du ha kaffe ___ te?"
+        },
+        {
+          "id": "conjunctions-och-men-eller-for.p2",
+          "fr": "Det är litet ___ fint.",
+          "en": "men",
+          "ex": "Det är litet men fint.",
+          "exEn": "It is small but nice.",
+          "options": [
+            "för",
+            "med",
+            "från"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Swedish sentence for “It is small but nice.”: Det är litet ___ fint."
+        },
+        {
+          "id": "conjunctions-och-men-eller-for.p3",
+          "fr": "Jag ringer nu, ___ jag behöver hjälp.",
+          "en": "för",
+          "ex": "Jag ringer nu, för jag behöver hjälp.",
+          "exEn": "I am calling now because I need help.",
+          "options": [
+            "eller",
+            "men",
+            "trots att"
+          ],
+          "mode": "recognition",
+          "ask": "Jag ringer nu, ___ jag behöver hjälp. — Which conjunction introduces the reason here?"
+        }
+      ]
     }
   ]
 }

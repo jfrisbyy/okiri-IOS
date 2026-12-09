@@ -256,8 +256,17 @@ private struct FeedScreen: View {
 
     init(store: AppStore, home: FeedHomeActions? = nil, adaptiveMaterial: AdaptiveMaterialProvider = .unavailable) {
         let homeEpoch = home?.activation?.epoch
-        let model = FeedModel(store: store, selection: home?.selection ?? .init(), scope: home?.scope,
-                              scopeIsCurrent: { home?.activation?.epoch == homeEpoch },
+        var sources = FeedSources.live
+        var seed: UInt64? = nil
+#if DEBUG
+        // The native kit's screenshot run: bundled candidates and a fixed seed (NativeKitFixture.swift).
+        if NativeKitFixture.isOn {
+            sources = NativeKitFixture.sources
+            seed = NativeKitFixture.seed
+        }
+#endif
+        let model = FeedModel(store: store, sources: sources, seed: seed, selection: home?.selection ?? .init(),
+                              scope: home?.scope, scopeIsCurrent: { home?.activation?.epoch == homeEpoch },
                               adaptiveMaterial: adaptiveMaterial)
         model.microPacks = MicroPackService.live(store: store).source()   // FE-13: the core-words track's packs
         // Native kit: under the home the feed opens on a post; "next practice" lives in My learning and the account menu.

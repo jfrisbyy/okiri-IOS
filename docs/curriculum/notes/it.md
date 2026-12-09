@@ -41,7 +41,7 @@ This file holds one grammar and usage entry per concept of the Italian map (`doc
 ### `subject-pronoun-dropping`
 - **Form:** Subject pronouns *io*, *tu*, *lui*, *lei*, *Lei* (formal), *noi*, *voi*, *loro*. The ending of the finite verb identifies the person, so the pronoun is normally absent. *Egli*, *ella*, *esso*, *essi* are formal written forms, recognition only. Overt pronouns appear for contrast, emphasis, after *anche* and *neanche*, and where verb forms are ambiguous (the three singular persons of the present subjunctive).
 - **Use:** Leaving the pronoun out is the neutral choice; putting it in signals contrast or new topic. In the neo-standard, *lui*, *lei*, *loro* are the normal third-person subjects.
-- **Pitfalls:** en, fr and pt-BR speakers over-use the pronoun, which sounds emphatic or contrastive [V-doc]. zh-Hans speakers drop subjects too (positive transfer) [V-doc]. es speakers transfer the same system (positive transfer) [I].
+- **Pitfalls:** en, fr and pt-BR speakers over-use the pronoun, which sounds emphatic or contrastive [V-doc]. zh-Hans speakers drop subjects too (positive transfer) [V-doc]. es speakers transfer the same system (positive transfer) [I]. hi is also a pro-drop language (positive transfer) [I].
 - **Teach and prove:** Paired listening (with and without the pronoun) and choose-the-natural-version items; translate items from en where the pronoun must be dropped. One productive use: a finite clause produced with no subject pronoun where none is needed, in a typed translate or Say-it.
 - **Sources:** Map row and en, zh-Hans, pt-BR, fr contrast notes, `docs/curriculum/it.md` [V-doc]; Salvi & Vanelli ch. 2 [I].
 
@@ -104,21 +104,21 @@ This file holds one grammar and usage entry per concept of the Italian map (`doc
 ### `questions-and-question-words`
 - **Form:** Yes/no questions keep statement order and are marked by intonation (`question-intonation`); the subject often follows the verb. Question words: *chi*, *che cosa* / *cosa* / *che*, *dove*, *quando*, *come*, *quanto* (agreeing: *quanto*, *quanta*, *quanti*, *quante*), *quale* (*quali*; *qual è* without apostrophe), *perché* (also "because"). Prepositions go first (*di chi*, *con chi*, *da dove*). *Come mai* asks "how come".
 - **Use:** No auxiliary like English do; no obligatory inversion. *Cosa* alone is neo-standard and fully accepted in speech.
-- **Pitfalls:** en speakers look for an auxiliary or inversion [I]. Spelling *qual'è* is a common error even among natives [I]. Non-agreement of *quanto* and *quale* [I]. zh-Hans and hi speakers mark yes/no questions with a particle and need intonation alone [V-doc]. Leaving a preposition at the end (en habit) [I].
+- **Pitfalls:** en speakers look for an auxiliary or inversion [I]. Spelling *qual'è* is a common error even among natives [I]. Non-agreement of *quanto* and *quale* [I]. zh-Hans speakers mark yes/no questions with a particle and need intonation alone [V-doc]; hi speakers likewise (*kyā*) [I]. Leaving a preposition at the end (en habit) [I].
 - **Teach and prove:** Match-question-to-answer, choose-the-question-word, typed fill-blank with *quanto* agreement, Say-it with rising melody. One productive use: a correctly formed question (right word, agreement, preposition first) typed or said in a scene.
 - **Sources:** Map row and zh-Hans contrast note, `docs/curriculum/it.md` [V-doc]; Serianni (interrogatives) [I].
 
 ### `adjective-agreement-position`
-- **Form:** Four-form adjectives in -o (-o, -a, -i, -e) and two-form adjectives in -e (-e singular, -i plural). A mixed-gender group takes the masculine plural. Adjectives in -co, -go follow the noun plural rules (*simpatici*, *lunghi*). Usual place: after the noun. A small set often goes before it (*bello*, *buono*, *grande*, *piccolo*, *nuovo*, *vecchio*, *brutto*, *giovane*); before a noun *buono* behaves like *un* (*buon*) and *bello* like the definite article (*bel*, *bell'*, *bei*, *begli*). Meaning shifts by position are B2 (`adjective-position-meaning`).
+- **Form:** Four-form adjectives in -o (-o, -a, -i, -e) and two-form adjectives in -e (-e singular, -i plural). A mixed-gender group takes the masculine plural. Adjectives in -co, -go follow the noun plural rules (*simpatici*, *lunghi*). Usual place: after the noun. A small set often goes before it (*bello*, *buono*, *grande*, *piccolo*, *nuovo*, *vecchio*, *brutto*, *giovane*); before a noun *buono* behaves like *un* (*buon*) and *bello* like the definite article (*bel*, *bell'*, *bei*, *begli*). At A1 these short forms are recognition-only chunks (*buongiorno*, *buon appetito*, *bel tempo*); they are produced and tested at B2 with the meaning shifts (`adjective-position-meaning`).
 - **Use:** Descriptions; colour, nationality and shape adjectives always follow the noun.
-- **Pitfalls:** en, zh-Hans and hi speakers put adjectives before the noun and skip agreement [V-doc]. fr speakers transfer the before/after split reasonably well [I]. Learners treat -e adjectives as four-form (*granda*) [I].
+- **Pitfalls:** en, zh-Hans and hi speakers skip agreement [V-doc] and put adjectives before the noun [I]. fr speakers transfer the before/after split reasonably well [I]. Learners treat -e adjectives as four-form (*granda*) [I].
 - **Teach and prove:** Agreement grids, choose-the-ending, noun-adjective ordering items, typed fill-blank. One productive use: an adjective with the correct ending and position after a noun in a typed or spoken description.
 - **Sources:** Map row and en, zh-Hans contrast notes, `docs/curriculum/it.md` [V-doc]; Serianni (adjective) [I].
 
 ### `possessives-with-article`
 - **Form:** *mio*, *mia*, *miei*, *mie*; *tuo*, *tua*, *tuoi*, *tue*; *suo*, *sua*, *suoi*, *sue*; *nostro*; *vostro*; *loro* (invariable). They agree with the thing owned and normally take the article (*il mio*, *la sua*). Exception: no article with a singular, unmodified family noun (*mia madre*, *suo fratello*), but the article returns in the plural (*i miei fratelli*), with a modifier or altered form, with *loro* (*la loro madre*), and usually with *mamma* and *papà* [I].
 - **Use:** *Suo* means his, her, its and (capitalised or not) formal your; context decides. The article is dropped in vocatives and some set phrases (*a casa mia*).
-- **Pitfalls:** en speakers make *suo* agree with the owner (*sua* for "his" when the noun is masculine) [I]. es and fr speakers drop the article (*mio libro*) [I]. pt-BR speakers can use the article (positive transfer) but transfer it to family nouns [I]. Overgeneralising the family exception to the plural [I].
+- **Pitfalls:** en speakers make *suo* agree with the owner (*sua* for "his" when the noun is masculine) [I]. es and fr speakers drop the article (*mio libro*) [I]. pt-BR speakers can use the article (positive transfer) but transfer it to family nouns [I]. hi speakers: Hindi possessives (*merā*, *merī*, *mere*) agree with the thing owned, a positive transfer for *suo*/*sua* [I]. Overgeneralising the family exception to the plural [I].
 - **Teach and prove:** Agreement drills by owned noun, choose article or none with family nouns, typed fill-blank, translate. One productive use: a possessive with correct agreement and correct article choice in a typed or spoken answer.
 - **Sources:** Map row, `docs/curriculum/it.md` [V-doc]; Serianni ch. VII (possessives) [I].
 
@@ -146,7 +146,7 @@ This file holds one grammar and usage entry per concept of the Italian map (`doc
 ### `piacere-construction`
 - **Form:** The thing liked is the subject and the person is an indirect object: *mi piace* plus singular noun or infinitive, *mi piacciono* plus plural noun; *ti*, *gli*, *le*, *Le*, *ci*, *vi*, *gli*. Stressed forms for contrast: *a me*, *a te*, *a lui*, *a lei*. Negative *non mi piace*. Past with *essere*, agreeing with the thing liked (*mi è piaciuto*, *mi sono piaciute*).
 - **Use:** The everyday way to express liking; *amare* is stronger and *adorare* informal-emphatic. Short replies: *anche a me*, *neanche a me* (not *anch'io*). *A me mi piace* is stigmatised in school norm (flagged, not taught) [I].
-- **Pitfalls:** en, fr and pt-BR speakers make the liker the subject (*io piaccio*, which means "I am liked") [V-doc]. es speakers transfer *gustar* (positive transfer) [I]; hi speakers' dative-experiencer construction is close [V-doc]. Singular verb with a plural noun (*mi piace i …*) [I].
+- **Pitfalls:** en, fr and pt-BR speakers make the liker the subject (*io piaccio*, which means "I am liked") [V-doc]; zh-Hans speakers too, since 喜欢 takes the liker as subject [I]. es speakers transfer *gustar* (positive transfer) [I]; hi speakers' dative-experiencer construction is close [V-doc]. Singular verb with a plural noun (*mi piace i …*) [I].
 - **Teach and prove:** Agreement choice *piace* / *piacciono*, choose-the-pronoun, typed translate from the native language, Say-it reply items. One productive use: a *piacere* clause with the right pronoun and number agreement typed or said.
 - **Sources:** Map row and en, hi contrast notes, `docs/curriculum/it.md` [V-doc]; Serianni (*piacere*) [I].
 
@@ -160,7 +160,7 @@ This file holds one grammar and usage entry per concept of the Italian map (`doc
 ### `passato-prossimo-intro`
 - **Form:** Present of *avere* or *essere* plus the past participle: -are → -ato, -ere → -uto, -ire → -ito. At A1, a small set of *essere* verbs (*andare*, *venire*, *arrivare*, *partire*, *uscire*, *entrare*, *tornare*, *restare*, *stare*, *essere*, *nascere*), whose participle agrees with the subject (*andato*, *andata*, *andati*, *andate*). Irregular participles and the full auxiliary rule follow at A2.
 - **Use:** The everyday past for completed events, including the distant past in most of Italy (the passato remoto is regional or literary, `passato-remoto-recognition`).
-- **Pitfalls:** es and pt-BR speakers use the simple past where Italian uses this compound tense [V-doc]. All learners except fr use *avere* with motion verbs [V-doc]. Agreement forgotten with *essere* [I]. zh-Hans speakers mark completion with a particle and omit the auxiliary [I].
+- **Pitfalls:** es and pt-BR speakers use the simple past where Italian uses this compound tense [V-doc]. en, es and pt-BR speakers use *avere* with motion verbs (single auxiliary) [V-doc it.md contrast notes]; zh-Hans and hi speakers have no auxiliary model and omit or mis-select it [I]. Agreement forgotten with *essere* [I]. zh-Hans speakers mark completion with a particle and omit the auxiliary [I].
 - **Teach and prove:** Present-to-past transforms, choose the auxiliary for the A1 set, typed fill-blank with agreement, short post items for `simple-online-posts`. One productive use: a correct auxiliary plus regular participle (with agreement after *essere*) typed or said about a past event.
 - **Sources:** Map row and es contrast note, `docs/curriculum/it.md` [V-doc]; Serianni (passato prossimo) [I]; placement at late A1 is the map's judgement [V-doc].
 
@@ -210,7 +210,7 @@ This file holds one grammar and usage entry per concept of the Italian map (`doc
 - **Form:** *testa*, *capelli*, *occhio*, *orecchio*, *naso*, *bocca*, *collo*, *braccio*, *mano*, *dito*, *gamba*, *ginocchio*, *piede*, *schiena*, *pancia*. Irregular plurals: *braccia*, *dita*, *ginocchia*, *labbra*, *ossa* (feminine plurals in -a), *orecchie*, and *mano*, *mani* (feminine).
 - **Use:** Describing people and, at A2, symptoms (`health-vocab`). Body parts take the article, not a possessive, with reflexive verbs (`reflexive-verbs`).
 - **Pitfalls:** Regular plurals for the -a group (*bracci*, *diti*) or the wrong article (*i braccia*) [I]. *Mano* treated as masculine (es *la mano* helps) [I]. *Capelli* (head hair) versus *peli* (body hair) [I].
-- **Teach and prove:** Picture labelling, singular-plural transforms with article, typed recall. One productive use: a body noun with correct plural and article typed or said.
+- **Teach and prove:** Picture labelling, singular-plural transforms with article for regular body nouns, typed recall; the plurals in -a and *mani* are shown and recognised at A1 and proved at A2 (`irregular-noun-gender-and-plural`). One productive use: a body noun with a regular plural and correct article typed or said.
 - **Sources:** Map row, `docs/curriculum/it.md` [V-doc]; Maiden & Robustelli ch. 3 (plurals in -a) [I].
 
 ### `clothing-vocab`
@@ -236,7 +236,7 @@ This file holds one grammar and usage entry per concept of the Italian map (`doc
 
 ### `directions-vocab`
 - **Form:** *destra*, *sinistra*, *dritto* / *diritto*, *avanti*, *indietro*, *vicino (a)*, *lontano (da)*, *accanto (a)*, *davanti (a)*, *dietro (a)*, *di fronte (a)*, *all'angolo*, *incrocio*, *semaforo*, *strada*, *via*; verbs *girare*, *andare*, *attraversare*, *prendere* (a street).
-- **Use:** Asking for and giving directions, usually with the Lei imperative as fixed forms (`imperative-formal-lei`) or the present.
+- **Use:** Asking for and giving directions. At A1 learners hear directions given with Lei imperatives (recognition) and give them with the present tense (*giri*/*gira* heard; *prende*, *va*, *gira* plus *a destra* produced); production of Lei imperatives comes at A2 (`imperative-formal-lei`).
 - **Pitfalls:** Each locative takes its own preposition (*vicino a*, *lontano da*) [I]. pt-BR speakers may hear *diritto* as "right" from *direita*/*direito* [I]. *Destra* and *dritto* confused by sound (all) [I].
 - **Teach and prove:** Map-following listening items, choose-the-preposition, Say-it directions. One productive use: a direction word with its preposition produced correctly in a direction scene.
 - **Sources:** Map row, `docs/curriculum/it.md` [V-doc]; word list [I].
@@ -251,7 +251,7 @@ This file holds one grammar and usage entry per concept of the Italian map (`doc
 ### `days-months-seasons`
 - **Form:** *lunedì*, *martedì*, *mercoledì*, *giovedì*, *venerdì* (stressed final vowel, invariable), *sabato*, *domenica*; *gennaio* to *dicembre*; *primavera*, *estate*, *autunno*, *inverno*. All written in lower case. Days are masculine except *domenica*.
 - **Use:** A bare day refers to a single coming or past day; with the article (*il lunedì*) it means every Monday. Months take *a* or *in*; seasons *in* or *d'* (*d'estate*).
-- **Pitfalls:** en speakers capitalise [V-doc]. The article for one-off days (*il lunedì* for "on Monday") [I]. Written accents dropped on *lunedì* to *venerdì* [I]. *Estate* means summer, not estate (en) [I].
+- **Pitfalls:** en speakers capitalise [I]. The article for one-off days (*il lunedì* for "on Monday") [I]. Written accents dropped on *lunedì* to *venerdì* [I]. *Estate* means summer, not estate (en) [I].
 - **Teach and prove:** Calendar items, spelling dictation, choose with or without article. One productive use: a day, month or season correctly spelt and used with the right article or preposition.
 - **Sources:** Map row, `docs/curriculum/it.md` [V-doc]; Serianni (capitalisation) [I].
 
@@ -298,16 +298,16 @@ This file holds one grammar and usage entry per concept of the Italian map (`doc
 - **Sources:** Map row and §4, `docs/curriculum/it.md` [V-doc]; Serianni ch. I; Canepari [I].
 
 ### `stress-and-written-accents`
-- **Form:** Stress mostly on the penultimate syllable (*parola piana*); antepenultimate stress (*tavolo*, *medico*, *pàrlano*) is not written and must be learnt; final stress is written with an accent (*città*, *perché*). Grave accent on à, è, ì, ò, ù; acute on é in *perché*, *poiché*, *né*, *sé*, *ventitré*. Monosyllables carry an accent only to distinguish homographs (*è*/*e*, *dà*/*da*, *là*/*la*, *lì*/*li*, *sì*/*si*, *né*/*ne*, *sé*/*se*, *tè*/*te*); *qui*, *qua*, *su*, *blu*, *tre*, *re*, *sto*, *fa*, *va* have none.
+- **Form:** Stress mostly on the penultimate syllable (*parola piana*); antepenultimate stress (*tavolo*, *medico*, *pàrlano*) is not written and must be learnt; final stress is written with an accent (*città*, *perché*). Grave accent on à, è, ì, ò, ù; acute on é in *perché*, *poiché*, *né*, *sé*, *ventitré*. Monosyllables take an accent to distinguish homographs (*è*/*e*, *dà*/*da*, *là*/*la*, *lì*/*li*, *sì*/*si*, *né*/*ne*, *sé*/*se*, *tè*/*te*) and when they end in a diphthong or have a diacritic i: *più*, *può*, *già*, *giù*, *ciò* [V Treccani EI *Accento grafico*, read 2026-12-09]; *qui*, *qua*, *su*, *blu*, *tre*, *re*, *sto*, *fa*, *va* have none [I].
 - **Use:** Stress changes meaning in a few pairs (*àncora*/*ancóra*, *prìncipi*/*princìpi*), recognised from context.
-- **Pitfalls:** fr speakers stress the final syllable [V-doc]. en speakers misplace stress on antepenultimate words [I]. es speakers apply the Spanish written-accent rules [I]. All write *pò* and *quà* [I].
+- **Pitfalls:** fr speakers stress the final syllable [V-doc]. en speakers misplace stress on antepenultimate words [I]. es speakers apply the Spanish written-accent rules [I]. All write *pò* and *quà* [I]. *Più*, *già*, *ciò*, *può* written without the accent (all) [I].
 - **Teach and prove:** Stress-marking listening items, Say-it with stress graded, spelling items for accents. One productive use: a word said with the right stressed syllable, or a final-stressed word spelt with the right accent.
-- **Sources:** Map row and §4, fr contrast note, `docs/curriculum/it.md` [V-doc]; Serianni ch. I; Maiden & Robustelli ch. 1 [I].
+- **Sources:** Map row and §4, fr contrast note, `docs/curriculum/it.md` [V-doc]; Treccani, *Enciclopedia dell'Italiano*, "Accento grafico" (Demartini 2010), https://www.treccani.it/enciclopedia/accento-grafico_(Enciclopedia-dell'Italiano)/ [V, read 2026-12-09]; Serianni ch. I; Maiden & Robustelli ch. 1 [I].
 
 ### `alphabet-and-spelling-aloud`
 - **Form:** 21 native letters with Italian names (*a*, *bi*, *ci*, *di*, *e*, *effe*, *gi*, *acca*, *i*, *elle*, *emme*, *enne*, *o*, *pi*, *cu*, *erre*, *esse*, *ti*, *u*, *vu*/*vi*, *zeta*) and five foreign ones (*i lunga*, *cappa*, *doppia vu*, *ics*, *ipsilon*/*i greca*). Spelling by town names (A for Ancona, B for Bologna and so on); *doppia* for a double letter; *apostrofo*, *accento*; email symbols *chiocciola* (@), *punto*, *trattino*, *trattino basso*.
 - **Use:** Spelling names, addresses and emails on the phone and at counters.
-- **Pitfalls:** Letter names transferred from the native language (*h* as "aitch", *j* as Spanish *jota*) [I]. en and fr speakers give *e* and *i* their own letter names, swapping them [I].
+- **Pitfalls:** Letter names transferred from the native language (*h* as "aitch", *j* as Spanish *jota*) [I]. en speakers swap *e* and *i* (English E = [iː], I = [aɪ]); fr speakers say *e* as [ə] and *u* as [y] [I].
 - **Teach and prove:** Listening dictation of spelt names, Say-it spelling of one's own name and email. One productive use: a name or email spelt aloud correctly with Italian letter names.
 - **Sources:** Map row, `docs/curriculum/it.md` [V-doc]; telephone spelling convention [I].
 
@@ -400,7 +400,7 @@ This file holds one grammar and usage entry per concept of the Italian map (`doc
 ### `imperfetto`
 - **Form:** Stem plus -avo, -avi, -ava, -avamo, -avate, -avano (-are), -evo … (-ere), -ivo … (-ire). Irregular: *essere* (*ero*, *eri*, *era*, *eravamo*, *eravate*, *erano*); *fare*, *dire*, *bere*, *tradurre*, *porre* use a long stem (*facevo*, *dicevo*, *bevevo*, *traducevo*, *ponevo*). Third plural stressed on the third-last syllable (*parlàvano*).
 - **Use:** Past description, habits, ongoing background states and actions; also polite softening (*volevo*). The contrast with the passato prossimo is B1.
-- **Pitfalls:** en speakers have "used to" and "was -ing" and under-use the imperfetto for states [V-doc]. Stress shifted to -àvano [I]. es, pt-BR and fr speakers transfer positively (*imperfecto*, *imperfeito*, *imparfait*) [I]. zh-Hans speakers mark aspect with particles, which helps the concept [V-doc].
+- **Pitfalls:** en speakers have "used to" and "was -ing" and under-use the imperfetto for states [I]. Stress moved to the penultimate (*parlavàno*, *dormivàno*) [I]. es, pt-BR and fr speakers transfer positively (*imperfecto*, *imperfeito*, *imparfait*) [I]. zh-Hans speakers mark aspect with particles, which helps the concept [V-doc].
 - **Teach and prove:** Childhood or past-routine scenes, conjugation choose-the-form, typed fill-blank. One productive use: a correctly formed imperfetto in a description of a past habit or state.
 - **Sources:** Map row, `docs/curriculum/it.md` [V-doc]; Serianni (imperfetto) [I].
 
@@ -462,7 +462,7 @@ This file holds one grammar and usage entry per concept of the Italian map (`doc
 
 ### `imperative-informal`
 - **Form:** *tu*: -are verbs -a (*parla*), -ere and -ire verbs -i (*prendi*, *dormi*, *finisci*). *noi* and *voi*: as the present (*andiamo*, *parlate*). Short irregular tu forms: *va'*, *da'*, *fa'*, *sta'*, *di'* (*vai*, *dai*, *fai*, *stai* also used); *abbi*, *sii*. Negative tu: *non* plus infinitive (*non parlare*); negative noi and voi: *non* plus the positive form.
-- **Use:** Instructions and suggestions among friends, recipes and apps addressing the user as tu.
+- **Use:** Instructions and suggestions among friends, recipes and apps addressing the user as tu. The most frequent tu imperatives carry enclitics (*dimmi*, *dammi*, *scusami*, *fammi*, *alzati*; *dimmi* and *dammi* rank 552 and 604 as forms [V-doc `frequency/it.md` §Build step 7]); at A2 they are taught as fixed forms, and the general attachment and doubling rule follows at B1 (`clitics-with-nonfinite`).
 - **Pitfalls:** *non parla* for the negative tu (all) [I]. es speakers transfer the subjunctive negative (*no hables*) as *non parli* [I]. -are verbs given -i (*parli*), which is the Lei form [I].
 - **Teach and prove:** Instruction scenes, affirmative-negative transforms, choose-the-form. One productive use: a correct tu imperative, affirmative or negative, typed or said.
 - **Sources:** Map row, `docs/curriculum/it.md` [V-doc]; Serianni (imperativo) [I].
@@ -505,7 +505,7 @@ This file holds one grammar and usage entry per concept of the Italian map (`doc
 ### `ne-partitive`
 - **Form:** *ne* replaces a noun counted or measured: with a number, a quantity word or *non*. Position like other clitics. In the passato prossimo the participle agrees with the quantified noun (*ne* + *ho* + *mangiate*: feminine plural when the counted noun is feminine plural).
 - **Use:** Obligatory when the noun is omitted after a number or quantity.
-- **Pitfalls:** es, pt-BR and en speakers omit *ne* [V-doc]. fr speakers transfer *en* positively [V-doc] but not the participle agreement, which French lacks with *en* [I]. Agreement forgotten (all) [I].
+- **Pitfalls:** es and pt-BR speakers omit *ne* [V-doc]; en speakers too [I]. fr speakers transfer *en* positively [V-doc] but not the participle agreement, which French lacks with *en* [I]. Agreement forgotten (all) [I].
 - **Teach and prove:** Shopping and counting dialogues, transform items, typed fill-blank. One productive use: *ne* with a number or quantity correctly placed in an answer.
 - **Sources:** Map row and es, pt-BR, fr contrast notes, `docs/curriculum/it.md` [V-doc]; placement A2 or B1 is a judgement to verify (§6) [V-doc].
 
@@ -517,7 +517,7 @@ This file holds one grammar and usage entry per concept of the Italian map (`doc
 - **Sources:** Map row, `docs/curriculum/it.md` [V-doc]; Serianni (complementi di tempo) [I].
 
 ### `irregular-noun-gender-and-plural`
-- **Form:** Masculines in -ma (*problema*, *sistema*, *tema*, *programma*, *clima*), plural -i; *cinema* invariable. Feminines in -o: *mano* (*mani*), *radio*, *foto*, *moto*, *auto* (invariable). -ista nouns for both genders (*il*/*la turista*, *i turisti*, *le turiste*). Irregular plurals: *uomo*, *uomini*; *uovo*, *uova* (feminine); *dio*, *dei* (*gli dei*); *bue*, *buoi*. -io: one i unless stressed (*negozio*, *negozi*; *zio*, *zii*). -cia, -gia: -cie, -gie after a vowel (*camicie*, *ciliegie*), -ce, -ge after a consonant (*arance*, *spiagge*).
+- **Form:** Masculines in -ma (*problema*, *sistema*, *tema*, *programma*, *clima*), plural -i; *cinema* invariable. Feminines in -o: *mano* (*mani*), *radio*, *foto*, *moto*, *auto* (invariable). -ista nouns for both genders (*il*/*la turista*, *i turisti*, *le turiste*). Irregular plurals: *uomo*, *uomini*; *uovo*, *uova* (feminine); body nouns with feminine plurals in -a (*braccio*, *braccia*; *dito*, *dita*; *ginocchio*, *ginocchia*; *labbro*, *labbra*), moved here from the A1 proof of `body-vocab`; *dio*, *dei* (*gli dei*); *bue*, *buoi*. -io: one i unless stressed (*negozio*, *negozi*; *zio*, *zii*). -cia, -gia: -cie, -gie after a vowel (*camicie*, *ciliegie*), -ce, -ge after a consonant (*arance*, *spiagge*).
 - **Use:** Frequent everyday nouns; errors are very audible through the article.
 - **Pitfalls:** en, zh-Hans and hi speakers apply the -o/-a rule (*la problema*) [I]. es and pt-BR speakers transfer *el problema*, *la mano*, *la foto* positively [I]. fr speakers transfer *le problème* positively [I]. Spelling of -cia/-gia plurals (natives too) [I].
 - **Teach and prove:** Exception cards, choose-the-article, singular-plural transforms, spelling dictation. One productive use: one of these nouns with correct article and plural typed or said.
@@ -785,10 +785,10 @@ This file holds one grammar and usage entry per concept of the Italian map (`doc
 - **Sources:** Map row and fr contrast note, `docs/curriculum/it.md` [V-doc]; Serianni ch. VII [I].
 
 ### `clitics-with-nonfinite`
-- **Form:** Pronouns attach to infinitives (*farlo*), gerunds (*facendolo*), *ecco* (*eccolo*) and tu/noi/voi imperatives (*fallo*, *dimmi*); after *va'*, *da'*, *fa'*, *sta'*, *di'* the consonant doubles (*dammi*, *fallo*, *dillo*, *vacci*) except with *gli* (*dagli*). With modals, before or attached (*lo* + *voglio* + infinitive, or *voglio* + *farlo*). Lei imperative: before (*lo faccia*). Negative tu: *non* + *farlo*, or *non* + *lo* + *fare*.
+- **Form:** Pronouns attach to infinitives (*farlo*), gerunds (*facendolo*), *ecco* (*eccolo*) and tu/noi/voi imperatives (*fallo*, *dimmi*); after *va'*, *da'*, *fa'*, *sta'*, *di'* the consonant doubles (*dammi*, *fallo*, *dillo*, *vacci*) except with *gli* (*dagli*). With modals, before or attached (*lo* + *voglio* + infinitive, or *voglio* + *farlo*). Lei imperative: before (*lo faccia*). Negative tu: *non* + *farlo*, or *non* + *lo* + *fare*. Modal in a compound tense: in careful use it takes the auxiliary of the infinitive (*sono dovuto* + *partire*, *ho dovuto* + *lavorare*), *avere* is accepted with any infinitive in speech, and a clitic placed before the modal brings the infinitive's auxiliary with it (*ci sono dovuto* + *andare*), while an attached clitic allows *avere* (*ho dovuto* + *andarci*) [I; Serianni] (added 2026-12-09, review B6).
 - **Use:** Required whenever a pronoun goes with a non-finite verb.
 - **Pitfalls:** *Dimi*, *fami* without doubling [I]. Attaching to the Lei imperative (*faccialo*) [I]. es transfers attachment positively [I]; pt-BR speakers prefer pre-verbal pronouns [I].
-- **Teach and prove:** Transform with pronoun, choose-the-position, typed fill-blank. One productive use: a correctly attached or placed pronoun with a non-finite verb.
+- **Teach and prove:** Transform with pronoun, choose-the-position, typed fill-blank, choose-the-auxiliary for a modal in the passato prossimo (with and without a clitic). One productive use: a correctly attached or placed pronoun with a non-finite verb, or a modal in a compound tense with an accepted auxiliary.
 - **Sources:** Map row, `docs/curriculum/it.md` [V-doc]; Serianni [I].
 
 ### `ci-and-ne-extended`
@@ -834,10 +834,10 @@ This file holds one grammar and usage entry per concept of the Italian map (`doc
 - **Sources:** Map row, `docs/curriculum/it.md` [V-doc]; Serianni [I].
 
 ### `verb-preposition-infinitive`
-- **Form:** *a*: *cominciare*, *imparare*, *riuscire*, *continuare*, *aiutare*, *andare*, *venire*. *di*: *finire*, *decidere*, *cercare*, *smettere*, *sperare*, *pensare*, *dimenticare*, *chiedere*, *dire*. None: *volere*, *potere*, *dovere*, *sapere*, *preferire*, *desiderare*, *piacere*, *bisogna*.
+- **Form:** *a*: *cominciare*, *imparare*, *riuscire*, *continuare*, *aiutare*, *andare*, *venire*. *di*: *finire*, *decidere*, *cercare*, *smettere*, *sperare*, *pensare*, *dimenticare*, *chiedere*, *dire*. None: *volere*, *potere*, *dovere*, *sapere*, *preferire*, *desiderare*, *piacere*, *bisogna*. Prepositions before an infinitive where English uses -ing: *per*, *senza*, *prima di*, *invece di* (also *dopo* + past infinitive, B2 `nonfinite-clauses`). Verb government before a noun: *dipendere da*, *pensare a*, *credere in*/*a*, *innamorarsi di*, *sposarsi con*, *telefonare a*, *parlare di*, *ringraziare di*/*per* (added 2026-12-09, review B15).
 - **Use:** Learnt verb by verb.
-- **Pitfalls:** en speakers have "to" for all [I]. es speakers transfer *tratar de* and fr *essayer de* positively for *cercare di* [I].
-- **Teach and prove:** Sort verbs, choose-the-preposition, typed fill-blank. One productive use: a correct verb plus preposition plus infinitive.
+- **Pitfalls:** en speakers have "to" for all [I], and produce a gerund after a preposition (*senza* + gerund for "without doing") [I]. es speakers transfer *tratar de* and fr *essayer de* positively for *cercare di* [I]. Wrong or missing governed preposition before a noun: en speakers drop it ("marry", "depend on" → *dipendere su*), and es and pt-BR speakers transfer *pensar en* / *pensar em* as *pensare in* [I].
+- **Teach and prove:** Sort verbs, choose-the-preposition (before an infinitive and before a noun object), typed fill-blank, translate an en "preposition + -ing" phrase. One productive use: a correct verb plus preposition plus infinitive, a preposition plus infinitive for an en -ing, or a verb with its governed preposition before a noun.
 - **Sources:** Map row, `docs/curriculum/it.md` [V-doc]; Serianni [I].
 
 ### `reported-speech-present`
@@ -946,7 +946,7 @@ This file holds one grammar and usage entry per concept of the Italian map (`doc
 - **Sources:** Map row, `docs/curriculum/it.md` [V-doc]; idiom selection [I], to be checked against a frequency source.
 
 ### `sequencing-a-story`
-- **Form:** *prima*, *poi*, *dopo*, *allora*, *alla fine*, *infine*, *a un certo punto*, *all'improvviso*, *mentre*, *quando*, *dopo che*, *dopo aver* / *essere* plus past participle, *prima di* plus infinitive; the historic present for film and book plots.
+- **Form:** *prima*, *poi*, *dopo*, *allora*, *alla fine*, *infine*, *a un certo punto*, *all'improvviso*, *mentre*, *quando*, *dopo che* plus a finite verb (the production form), *prima di* plus infinitive; *dopo aver* / *essere* plus past participle as a fixed chunk for recognition only (the past infinitive is taught at B2, `nonfinite-clauses`); the historic present for film and book plots.
 - **Use:** Telling a personal story or the plot of a film or book with `imperfetto-vs-passato-prossimo`.
 - **Pitfalls:** en speakers use *dopo* plus gerund for "after doing" [I]. *Prima che* with an infinitive for "before doing" [I]. Tense switching without reason [I].
 - **Teach and prove:** Ordering items, story retelling from pictures, written plot summary. One productive use: a narrative with at least two correct sequence markers and a correct tense choice.
@@ -978,7 +978,7 @@ This file holds one grammar and usage entry per concept of the Italian map (`doc
 - **Use:** Hopes, plans and ambitions with reasons.
 - **Pitfalls:** *Spero che* with the same subject (all) [I]. *Mi piacerebbe* built with the liker as subject (en, fr, pt-BR) [I]. Future with *andare a* [V-doc].
 - **Teach and prove:** Personal-plan scene, choose-the-structure. One productive use: a hope or plan with the correct structure plus a reason.
-- **Sources:** Map row, `docs/curriculum/it.md` [V-doc]; CEFR [V-doc, can-do.md].
+- **Sources:** Map row (prerequisites include `condizionale-presente` since 2026-12-09, for *vorrei* and *mi piacerebbe*), `docs/curriculum/it.md` [V-doc]; CEFR [V-doc, can-do.md].
 
 ### `online-comments-and-replies`
 - **Form:** *commento*, *commentare*, *rispondere a*, *condividere*, *mettere mi piace*, *taggare*, *seguire*, *follower*; clarification *cosa intendi?*, *in che senso?*; informal loan verbs in -are (*postare*, *linkare*).

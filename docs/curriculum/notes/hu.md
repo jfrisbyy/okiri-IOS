@@ -235,7 +235,7 @@ morphemes, function words and single forms; there are no invented example senten
 
 ### `numbers-time`
 - **Form:** *egy, kettő* (alone)/*két* (before a noun), *három … tíz*, *tizen-* (11–19), *húsz*, *huszon-* (21–29), *harminc*, *száz*, *ezer*; numbers to 2000 written as one word [I]. Time: *óra*, *perc*, *fél* (half), *negyed*, *háromnegyed*, counted towards the next hour; forint (*Ft*); dates year first (*2026. december 9.*).
-- **Use:** Prices, times, phone numbers, dates; *hány óra van?* for the time.
+- **Use:** Prices, times, phone numbers, dates; the fixed question formula *hány óra van?* for the time [I].
 - **Pitfalls:** All groups read *fél* + hour as half past that hour (it means half to it: *fél három* = 2:30); en (UK) speakers' "half three" is the opposite. *két* vs *kettő* swapped; plural after numbers (`plural-k`).
 - **Teach and prove:** Clock and price listening items; typed times and prices. One productive use = a correctly said or typed time with *fél/negyed* or a price.
 - **Sources:** RO, numerals and time [I]; AkH, writing of numbers [I]; date order per map [V-doc: `docs/curriculum/hu.md`].
@@ -391,7 +391,7 @@ morphemes, function words and single forms; there are no invented example senten
 - **Form:** Yes/no questions: rise-fall, peaking on the penultimate syllable; in a one-syllable question the rise-fall sits on that syllable; question-word questions fall [I].
 - **Use:** The only marker of a yes/no question in speech.
 - **Pitfalls:** en, es, pt-BR and fr speakers use a final rise; zh-Hans speakers add particles.
-- **Teach and prove:** Statement vs question listening; Say-it with contour. Productive use = Say-it pass; not counted for level-up.
+- **Teach and prove:** Statement vs question listening; Say-it with contour as practice. Proof = a discrimination item: choose statement or question from the audio of the same words. Say-it is practice, not proof, until contour scoring exists; not counted for level-up.
 - **Sources:** PH, intonation [I]; Kiss [I].
 
 ### `introducing-yourself`
@@ -659,7 +659,7 @@ morphemes, function words and single forms; there are no invented example senten
 - **Form:** The focused word carries the main sentence stress; the verb after it is destressed; in neutral sentences the prefix (*meg-* in *megcsinálom*) carries the stress [I].
 - **Use:** Signals contrast and answers.
 - **Pitfalls:** en, es, pt-BR and fr speakers stress the end of the sentence; zh-Hans speakers may use pitch rather than stress.
-- **Teach and prove:** Listen-and-mark stress; Say-it. Productive use = a Say-it pass; not counted for level-up.
+- **Teach and prove:** Listen-and-mark stress; Say-it as practice. Proof = a discrimination item: choose the version, by its stress placement, that answers a given question. Say-it is practice, not proof, until stress scoring exists; not counted for level-up.
 - **Sources:** Kiss, focus and stress [I]; PH [I].
 
 ### `everyday-connectors`
@@ -691,7 +691,7 @@ morphemes, function words and single forms; there are no invented example senten
 - **Sources:** CEFR mediation via `can-do.md` [V-doc]; RO, reported speech [I].
 
 ### `group-task-language`
-- **Form:** *menjünk*, *csináljuk*, *mit gondolsz?*, *ki csinálja?*, *rendben*, *oké*, *jó*.
+- **Form:** *menjünk*, *csináljuk*, the fixed question formulae *mit gondolsz?* and *ki csinálja?* [I], *rendben*, *oké*, *jó*.
 - **Use:** Suggesting, asking opinions and dividing a simple task.
 - **Pitfalls:** "Let's" forms are subjunctive 1pl and agree in definiteness (*csináljuk* vs *csináljunk valamit*); en speakers use *akar* questions; es, pt-BR and fr speakers transfer 1pl imperatives positively.
 - **Teach and prove:** Group scene targets. One productive use = a correct let's-form or opinion question in a scene.
@@ -976,7 +976,7 @@ morphemes, function words and single forms; there are no invented example senten
 - **Form:** Falling statements, rise-fall yes/no questions, list intonation, surprise and polite melodies, *ugye* tag [I].
 - **Use:** Expressive meaning.
 - **Pitfalls:** en uptalk; es, pt-BR and fr final rises.
-- **Teach and prove:** Listening, Say-it. Productive use = a Say-it pass; not counted for level-up.
+- **Teach and prove:** Listening, Say-it as practice. Proof = a discrimination item: match the audio to its function (statement, question, list, surprise). Say-it is practice, not proof, until contour scoring exists; not counted for level-up.
 - **Sources:** PH, intonation [I].
 
 ### `loanword-pronunciation`
@@ -1015,7 +1015,7 @@ morphemes, function words and single forms; there are no invented example senten
 - **Sources:** CEFR storytelling can-do via `can-do.md` [V-doc]; RO [I].
 
 ### `expressing-opinion`
-- **Form:** *szerintem* (*szerinted*, *szerinte*), *úgy gondolom, hogy*, *úgy érzem, hogy*, *véleményem szerint*, *egyetértek*, *mit gondolsz?*, *mi a véleményed?*.
+- **Form:** *szerintem* (*szerinted*, *szerinte*), *úgy gondolom, hogy*, *úgy érzem, hogy*, *véleményem szerint*, *egyetértek*, and the fixed question formulae *mit gondolsz?* and *mi a véleményed?* [I].
 - **Use:** Giving, supporting and asking for views; *szerintem* is the everyday choice, *véleményem szerint* more formal.
 - **Pitfalls:** *gondolom* alone means "I suppose"; en speakers drop *hogy* and *úgy*; es, pt-BR and fr speakers say *én gondolom* with a needless pronoun; zh-Hans and hi speakers put the opinion verb at the end [I].
 - **Teach and prove:** Opinion scenes and comment items. One productive use = an opinion with a correct framing phrase and *hogy*-clause.
@@ -1230,7 +1230,7 @@ morphemes, function words and single forms; there are no invented example senten
 - **Form:** Reading a text aloud with first-syllable stress on each word, a single stress on the first element of a compound, full vowel length in unstressed syllables, geminates held, unstressed articles (*a*, *az*, *egy*) leaning on the next word, and the verb unstressed after a focus.
 - **Use:** Reading aloud in class, at work and in Say-it items; long compounds and suffix chains are where learners lose rhythm.
 - **Pitfalls:** English speakers reduce unstressed vowels and shorten long ones; French speakers stress the phrase end; es and pt-BR speakers drop length; zh-Hans speakers insert vowels into clusters; hi speakers handle length and geminates well (positive) but may retroflex *t* and *d*.
-- **Teach and prove:** Say-it items reading two or three lines; transcript matching checks words, not rhythm (owner decision D8). One productive use: a Say-it reading whose transcript matches the text, including the long compounds.
+- **Teach and prove:** Say-it items reading two or three lines; transcript matching checks words, not rhythm (owner decision D8). What can be proved today: a Say-it reading whose transcript matches the text, including the long compounds; rhythm and length are practice, not proof, until duration scoring exists.
 - **Sources:** PH, stress and quantity [I]; full notes in `docs/curriculum/phonology/hu.md` [V-doc].
 
 ### `argument-connectors`
@@ -1269,10 +1269,10 @@ morphemes, function words and single forms; there are no invented example senten
 - **Sources:** CEFR B2 [V-doc: docs/curriculum/can-do.md]; [I] on loan-verb patterns.
 
 ### `polite-disagreement`
-- **Form:** *egyetért* (with -val/-vel), whose first element behaves like a prefix and separates under negation (*nem értek egyet*); *máshogy látom*, *szerintem viszont*, the conditional for softening.
+- **Form:** *egyetért* (with -val/-vel), whose first element behaves like a prefix and separates under negation (*nem* + *értek* + *egyet*, the prefix-like *egyet* after the verb) [I]; *máshogy látom*, *szerintem viszont*, the conditional for softening.
 - **Use:** Disagreeing without offence and defending a view in discussion.
 - **Pitfalls:** Keeping *egyet* attached under negation; omitting -val/-vel. Hungarian discussion tolerates fairly direct disagreement [I]; zh-Hans and hi speakers may be over-indirect, en speakers over-hedged.
-- **Teach and prove:** Scene target, word-order tiles for *nem értek egyet*, Say-it. One productive use: a polite disagreement move with correct *egyetért* syntax.
+- **Teach and prove:** Scene target, word-order tiles for negated *egyetért*, Say-it. One productive use: a polite disagreement move with correct *egyetért* syntax.
 - **Sources:** CEFR B2 [V-doc: docs/curriculum/can-do.md]; Kiss, prefix-like elements [I].
 
 ### `reformulating`
@@ -1386,7 +1386,7 @@ morphemes, function words and single forms; there are no invented example senten
 - **Form:** The yes/no question contour (rise on the penultimate syllable, fall on the last) [I], contrastive and emphatic stress on the focus, flat or exaggerated contours for irony and surprise.
 - **Use:** Signalling attitude, surprise, irony and emphasis in speech.
 - **Pitfalls:** English, Spanish, French and Portuguese speakers use a final rise for questions, which Hungarians may hear as surprise or an echo; zh-Hans speakers may add lexical pitch.
-- **Teach and prove:** Listening discrimination, Say-it; transcript scoring cannot check intonation (D8). One productive use: a Say-it item whose words match; intonation is advisory.
+- **Teach and prove:** Listening discrimination, Say-it as practice; transcript scoring cannot check intonation (D8). Proof = a discrimination item: choose the attitude (sincere, ironic, surprised) from the audio. Say-it is practice, not proof, until contour scoring exists.
 - **Sources:** PH, intonation [I]; phonology file [V-doc: docs/curriculum/phonology/hu.md].
 
 ### `dialect-pronunciation`
@@ -1609,7 +1609,7 @@ morphemes, function words and single forms; there are no invented example senten
 - **Sources:** KON [I].
 
 ### `institutional-and-diplomatic-register`
-- **Form:** Titles (*elnök úr*, *miniszter asszony*), *Hölgyeim és Uraim*, impersonal forms, *dr.* before the name.
+- **Form:** Titles (*elnök úr*, *miniszter asszony*), the fixed address formula *Hölgyeim és Uraim* [I], impersonal forms, *dr.* before the name.
 - **Use:** Formal public speech and institutional writing.
 - **Pitfalls:** Name order; title placement.
 - **Teach and prove:** Frames, typed formal text. One productive use: a correct formal address.

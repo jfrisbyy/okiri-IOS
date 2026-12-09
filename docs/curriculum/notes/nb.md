@@ -2,7 +2,7 @@
 
 ```gate
 language: nb
-concepts: 220
+concepts: 224
 written_by: workflow notes agents, 2026-12-09
 ```
 
@@ -21,8 +21,15 @@ the readiness brief (`docs/languages/nb.md`) are cited as [V-doc]. Every factual
 evidence tag: [V] verified today with the source named, [V-doc] taken from an Okiri doc, [V-att]
 attested in a named corpus, [I] the writer's own knowledge, not verified. No native speaker has
 checked this file; [I] claims should be reviewed before they are treated as settled.
-Target-language material is limited to labels, morphemes, function words, single forms and fixed
-chunks; there are no invented example sentences.
+Target-language material is limited to labels, morphemes, function words, single forms and
+short fixed chunks of two or three words (greetings, set formulas); a longer string appears only
+as a Bokmålsordboka expression cited by article URL [V]. There are no invented example
+sentences. **Review resolution, 9 December 2026:** the findings of two independent AI reviews were
+applied by a resolver (log: `docs/curriculum/reviews/nb.md`); four entries were added
+(`ordinals-and-dates`, `bli-become`, `prepositional-verbs-and-adjectives`,
+`aspectual-periphrases`), `da-vs-naar` moved to A2, and untagged Form, Use and Pitfalls claims in
+A1–B1 were tagged [I]. Pronunciation concepts are feedback only and never count for level-up
+(D8 [V-doc: docs/curriculum-map.md]).
 
 ## A1
 
@@ -97,7 +104,7 @@ chunks; there are no invented example sentences.
 - **Sources:** NRG, negation [I].
 
 ### `ja-nei-jo`
-- **Form:** *ja* (yes), *nei* (no), *jo* (yes, contradicting a negative question or statement). Short answers repeat the auxiliary or use *det*: *ja, det er*; *nei, det gjør jeg ikke* type frames are taught as labels only.
+- **Form:** *ja* (yes), *nei* (no), *jo* (yes, contradicting a negative question or statement). Short answers are taught as a label pattern, not as sentences: *ja* or *nei* + *det* + the auxiliary or *gjør* + subject (+ *ikke*) [I].
 - **Use:** *jo* is obligatory when answering "yes" to a negative question; using *ja* there sounds like agreement with the negative.
 - **Pitfalls:** en, es, pt-BR, hi and zh-Hans speakers have no separate word and answer *ja*; fr speakers have *si* and transfer well (positive transfer). zh-Hans speakers may answer by agreeing with the proposition (*nei* meaning "right, not") — a reversal to flag.
 - **Teach and prove:** Items: choose *ja*/*nei*/*jo* after audio questions, Say-it replies in a scene. One productive use = a correct *jo* in reply to a negative question.
@@ -127,7 +134,7 @@ chunks; there are no invented example sentences.
 ### `possessives-after-noun`
 - **Form:** *min*, *mi*, *mitt*, *mine*; *din*, *di*, *ditt*, *dine*; *vår*, *vårt*, *våre*; invariable *hans*, *hennes*, *deres*. Everyday order: definite noun plus possessive (noun with *-en*/*-a*/*-et*/*-ene*, then *min* etc.). Possessive before an indefinite-looking noun is the contrastive and written order. *mi* and *di* go with feminine nouns in feminine forms; *min* and *din* are accepted.
 - **Use:** The after-noun order is the neutral spoken order; the before-noun order stresses whose it is and is common in formal writing. Agreement follows the possessed noun's gender and number.
-- **Pitfalls:** en, es, pt-BR, fr, hi and zh-Hans speakers all put the possessive in front by default and forget the definite ending when it comes after. Agreeing with the owner instead of the thing is common for fr, es and pt-BR speakers.
+- **Pitfalls:** en, es, pt-BR, fr, hi and zh-Hans speakers all put the possessive in front by default and forget the definite ending when it comes after. Agreement with the possessed noun is positive transfer for fr, es and pt-BR speakers (their possessives agree with the thing owned); en speakers, used to owner-based *his*/*her*, are the ones who choose the form by the owner [I].
 - **Teach and prove:** Teach the after-noun order first, the front order as a contrast. Items: transform (front to after), typed fill-blank, choose-the-form. One productive use = a correct possessive with correct agreement and the definite ending in the after-noun order.
 - **Sources:** NRG, possessive pronouns [I]; frequency-first placement *(judgement)*, to verify against NoTa-Oslo counts [V-doc: docs/curriculum/nb.md §6].
 
@@ -174,11 +181,11 @@ chunks; there are no invented example sentences.
 - **Sources:** NRG, interrogative determiners [I]; spoken preference for *hva slags* and *hva for en* [I].
 
 ### `everyday-vocab`
-- **Form:** The most frequent lemmas of everyday speech (function words, core nouns, verbs, adjectives, adverbs), about the first several hundred of the A1 band of ~1,000 cumulative lemmas, ranked from spoken sources; each noun with gender and plural.
+- **Form:** The most frequent lemmas of everyday speech (function words, core nouns, verbs, adjectives, adverbs), about the first several hundred of the A1 band of ~1,000 cumulative lemmas, ranked by the FrequencyWords `no` subtitle list after lemmatisation; each noun with gender and plural.
 - **Use:** The words of greetings, home, shopping and daily talk, prioritised by spoken frequency over textbook order.
 - **Pitfalls:** Learning nouns without their article (all languages). Loans from English look familiar but take Norwegian gender and plural (en speakers). Danish- or Swedish-looking forms in other sources may be wrong for Bokmål.
 - **Teach and prove:** Items: picture choose, listen-and-choose, typed recall with article. One productive use = the word correctly typed or said (with correct gender for nouns) in a fill-blank, translate or Say-it item.
-- **Sources:** Ranking from NoTa-Oslo and other sources [V-doc: docs/curriculum/nb.md §3]; NoTa-Oslo existence [V-doc: docs/curriculum/nb.md §7].
+- **Sources:** Ranking and band rules [V-doc: docs/curriculum/frequency/nb.md, Lessons and feed]; NoTa-Oslo is NonCommercial and used only as an internal cross-check [V-doc: docs/curriculum/frequency/nb.md, Sources].
 
 ### `numbers-time`
 - **Form:** Numbers in tens-first order (*tjueen*, *tjueto*), *kroner* (*kr*) and *øre* rarely now; the 24-hour clock in writing and announcements; spoken clock: *kvart over*, *kvart på*, and *halv* plus the next hour (half to: *halv tre* = 2:30), with *fem på halv* and *fem over halv* for :25 and :35.
@@ -206,14 +213,14 @@ chunks; there are no invented example sentences.
 - **Use:** Menus, shopping lists, ordering. *middag* is the main hot meal, eaten in the late afternoon [I].
 - **Pitfalls:** en speakers equate *middag* with midday. Mass nouns take *mye*, not *mange*. Compounds dominate (`compound-nouns`).
 - **Teach and prove:** Items: picture choose, menu reading, Say-it ordering. One productive use = a food or drink word correctly used with article or quantity.
-- **Sources:** CEFR theme; cultural notes on meals [I].
+- **Sources:** CEFR theme [V-doc: docs/curriculum/can-do.md]; cultural notes on meals [I].
 
 ### `home-vocab`
 - **Form:** Rooms, furniture and household objects with their genders (*stue*, *kjøkken*, *bad*, *soverom*, *seng*, *bord*, *stol*); A1 band.
 - **Use:** Describing one's home and where things are (later with posture verbs).
 - **Pitfalls:** Gender guessing (*seng* feminine, *bord* neuter). Neuter one-syllable plurals unchanged (*bord*). en speakers take *rom* as "room" correctly but miss its unchanged plural.
 - **Teach and prove:** Items: picture choose, label a floor plan, typed recall with article. One productive use = a home word correctly used with gender.
-- **Sources:** CEFR theme; genders to be checked per word in Norsk Ordbank [I].
+- **Sources:** CEFR theme [V-doc: docs/curriculum/can-do.md]; genders to be checked per word in Norsk Ordbank [I].
 
 ### `colors-vocab`
 - **Form:** *rød*, *blå*, *grønn*, *gul*, *hvit*, *svart*, *grå*, *brun*, *rosa*, *lilla*, *oransje*, with their *-t* and *-e* forms; *rosa*, *lilla*, *oransje* are indeclinable.
@@ -241,21 +248,21 @@ chunks; there are no invented example sentences.
 - **Use:** Small talk and forecasts; impersonal *det* as subject; neuter adjective forms after *det er* (*kaldt*).
 - **Pitfalls:** es, pt-BR and zh-Hans speakers drop *det* (no dummy subject in their languages). Learners use the base adjective after *det er* instead of the neuter *-t*.
 - **Teach and prove:** Items: picture choose, typed fill-blank, Say-it about today's weather. One productive use = a weather statement with *det* and correct form.
-- **Sources:** CEFR theme; impersonal *det* [I].
+- **Sources:** CEFR theme [V-doc: docs/curriculum/can-do.md]; impersonal *det* [I].
 
 ### `places-town-vocab`
 - **Form:** Shops, services, stations and places (*butikk*, *apotek*, *post*, *bank*, *stasjon*, *sentrum*, *kiosk*, *bibliotek*), as written on signs; A1 band.
 - **Use:** Reading signs and asking for places, with the right *i*/*på* chunk.
 - **Pitfalls:** Preposition per noun (`basic-prepositions`). *apotek* (pharmacy) is a positive friend for es, pt-BR and fr speakers.
 - **Teach and prove:** Items: sign reading, picture choose, Say-it asking where a place is. One productive use = a place noun with its correct preposition chunk.
-- **Sources:** CEFR theme [I].
+- **Sources:** CEFR theme [V-doc: docs/curriculum/can-do.md].
 
 ### `directions-vocab`
 - **Form:** *til venstre*, *til høyre*, *rett fram*, *over*, *ved siden av*, *bak*, *foran*, *mellom*, inside imperatives (*gå*, *ta*, *sving*).
 - **Use:** Giving and following directions.
 - **Pitfalls:** Learners drop *til* in *til venstre*/*til høyre*. Movement versus location adverbs come at A2 (`adverbs-of-motion-and-place`).
 - **Teach and prove:** Items: map listening, choose-the-direction, Say-it directions. One productive use = a correct direction chunk produced.
-- **Sources:** CEFR theme [I].
+- **Sources:** CEFR theme [V-doc: docs/curriculum/can-do.md].
 
 ### `jobs-vocab`
 - **Form:** Job titles, mostly one form for all genders (*lærer*, *sykepleier*, *lege*, *ingeniør*); no article after *er* with a job.
@@ -289,14 +296,14 @@ chunks; there are no invented example sentences.
 - **Form:** Nine vowel letters *a*, *e*, *i*, *o*, *u*, *y*, *æ*, *ø*, *å*, each long or short; *u* is a central rounded vowel; *o* is often pronounced like *u* (*bok*, *sol*); diphthongs *ei*, *au*, *øy*.
 - **Use:** Vowel quality distinguishes many words; *y* and *u* are separate rounded vowels.
 - **Pitfalls:** es, pt-BR and hi speakers have no front rounded vowels and merge *y* with *i* and *ø* with *e*; fr speakers handle *y* and *ø* well (positive). en speakers read *u* as in "but" and *o* as in "go". zh-Hans speakers handle *y* (*ü*) well.
-- **Teach and prove:** Items: listen-and-choose minimal pairs, Say-it with feedback. Feedback on vowel quality; mastery by listening items, production is feedback only.
+- **Teach and prove:** Items: listen-and-choose minimal pairs, Say-it with feedback. Feedback on vowel quality; Practice by listening items; feedback only, not counted for level-up (D8).
 - **Sources:** Kristoffersen (2000), vowels [I].
 
 ### `vowel-length-and-double-consonants`
 - **Form:** Stressed syllables are long vowel plus short consonant, or short vowel plus long consonant; a double consonant letter marks a short vowel.
-- **Use:** Length distinguishes word pairs; spelling shows length reliably.
+- **Use:** Length distinguishes word pairs; spelling shows length in most words. Exceptions: Bokmål never writes a final *-mm* (*hjem*, *dum*, *som*, *fem* are short), and short function words have a single consonant after a short vowel (*han*, *hun*, *den*, *vil*, *til*) [I].
 - **Pitfalls:** es, pt-BR, fr and zh-Hans speakers do not use length contrastively. en speakers rely on vowel quality instead of length.
-- **Teach and prove:** Items: listen-and-choose long/short, spelling choice single/double letter, Say-it. Mastery by listening and spelling items.
+- **Teach and prove:** Items: listen-and-choose long/short, spelling choice single/double letter, Say-it. Practice by listening and spelling items; feedback only, not counted for level-up (D8).
 - **Sources:** Kristoffersen (2000), quantity [I].
 
 ### `tonal-accents`
@@ -317,14 +324,14 @@ chunks; there are no invented example sentences.
 - **Form:** The sh-sound spelt *sj*, *skj*, and *sk* before *i*, *y* (and *ei*, *øy*); the kj-sound spelt *kj*, *tj*, and *k* before *i*, *y* (and *ei*, *øy*) [I]. Many younger speakers merge them; the merger is accepted.
 - **Use:** Spelling-to-sound rules for reading aloud and spelling from dictation.
 - **Pitfalls:** en, es, pt-BR and fr speakers read *k* and *sk* before *i* as hard *k* and *sk*. es and pt-BR speakers lack the kj-sound. zh-Hans speakers map *kj* to pinyin *x* (close) [I].
-- **Teach and prove:** Items: listen-and-choose, spelling from audio, Say-it with feedback. Mastery by listening and spelling items; merger not penalised.
+- **Teach and prove:** Items: listen-and-choose, spelling from audio, Say-it with feedback. Practice by listening and spelling items; merger not penalised; feedback only, not counted for level-up (D8).
 - **Sources:** Kristoffersen (2000) [I].
 
 ### `sound-spelling-patterns`
-- **Form:** Silent *h* before *v* and *j* (*hv-*, *hj-*); silent final *d* after vowels and in *-ld*, *-nd*; silent *t* in the neuter article *-et* and in *det*; *g* before *i*, *y* in some words pronounced as *j*; *-ig* pronounced without *g*.
+- **Form:** Silent *h* before *v* and *j* (*hv-*, *hj-*); silent final *d* after vowels and in *-ld*, *-nd*; silent *t* in the pronoun *det* and in the definite neuter suffix *-et* (*huset*), while the indefinite article *et* keeps its *t*; *g* before *i*, *y* in some words pronounced as *j*; *-ig* pronounced without *g*.
 - **Use:** Reading aloud and recognising written forms of spoken words.
 - **Pitfalls:** All learners pronounce the silent letters; en speakers apply English values. hi and zh-Hans speakers pronounce every letter of the spelling.
-- **Teach and prove:** Items: listen-and-choose the spelling, dictation, read-aloud with feedback. Mastery by dictation and listening.
+- **Teach and prove:** Items: listen-and-choose the spelling, dictation, read-aloud with feedback. Practice by dictation and listening; feedback only, not counted for level-up (D8).
 - **Sources:** Kristoffersen (2000) [I]; Språkrådet spelling [I].
 
 ### `high-frequency-spoken-forms`
@@ -345,22 +352,22 @@ chunks; there are no invented example sentences.
 - **Form:** Stress on the first syllable of native words; prefixes *be-* and *for-* are unstressed; many loans keep final or later stress (*-ere* verbs, *-sjon* nouns stress the suffix) [I].
 - **Use:** Stress placement is part of intelligibility.
 - **Pitfalls:** fr speakers stress the last syllable; es and pt-BR speakers stress the penultimate. en speakers stress loans on the English syllable.
-- **Teach and prove:** Items: tap-the-stressed-syllable, Say-it with stress feedback. Mastery by listening item.
+- **Teach and prove:** Items: tap-the-stressed-syllable, Say-it with stress feedback. Practice by a listening item; feedback only, not counted for level-up (D8).
 - **Sources:** Kristoffersen (2000) [I].
 
 ### `alphabet-and-spelling-aloud`
 - **Form:** 29 letters including *æ*, *ø*, *å* at the end; letter names; symbols for email (*krøllalfa* for @, *punktum* for dot) [I].
 - **Use:** Spelling names, addresses and email on the phone.
 - **Pitfalls:** All learners misplace *æ*, *ø*, *å* in alphabetical order; en speakers use English letter names (*e*, *i*, *y*).
-- **Teach and prove:** Items: listen-and-type letters, Say-it spelling a name. One productive use = a correctly spelled-aloud name.
+- **Teach and prove:** Items: listen-and-type letters, multiple choice from spelled-aloud audio, Say-it spelling a name as practice. Proof is by typed or choice items, not by transcript match of spelled letters (recognisers transcribe them poorly [V-doc: docs/curriculum/phonology/nb.md]). Feedback only; not counted for level-up (D8).
 - **Sources:** Alphabet order [I]; email symbol names [I].
 
 ### `question-intonation`
-- **Form:** Questions are marked by word order and tags; in Eastern speech both statements and questions tend to end low, while Western dialects end high.
+- **Form:** Questions are marked by word order (verb first, *hv*-words) and tags (*ikke sant*, *eller*), not by pitch. Melodies differ by dialect: Eastern phrases end with a phrase-accent rise and little or no final fall (WP-NP [V, secondary, via docs/curriculum/phonology/nb.md]); how Western and Northern phrases end is [I] and is not stated in content until checked (map §6).
 - **Use:** Pitch alone is a weak cue for questions.
-- **Pitfalls:** en, es, pt-BR and fr speakers rely on rising intonation with statement order. Learners misread Western melodies as questions.
+- **Pitfalls:** en, es, pt-BR and fr speakers rely on rising intonation with statement order; learners misread a phrase-final rise in a statement as a question [I].
 - **Teach and prove:** Recognition: listen-and-choose question or statement; production is feedback only.
-- **Sources:** Kristoffersen (2000) [I].
+- **Sources:** Kristoffersen (2000) [I]; WP-NP [V, secondary, via docs/curriculum/phonology/nb.md].
 
 ### `introducing-yourself`
 - **Form:** Chunks for name, origin, home, age, job and languages: *jeg heter*, *jeg kommer fra*, *jeg bor i*, *jeg er ... år*, *jeg jobber som*, *jeg snakker*; and question frames *hva heter du*, *hvor kommer du fra*.
@@ -381,7 +388,7 @@ chunks; there are no invented example sentences.
 - **Use:** Shops, cafés and kiosks, where card and mobile payment are the norm.
 - **Pitfalls:** en speakers search for "please"; the polite work is done by *kan jeg få* and *takk*. Learners use the imperative.
 - **Teach and prove:** Items: scene target (order and pay), Say-it, listen-and-choose prices. One productive use = a completed order with a polite frame.
-- **Sources:** CEFR; HK-dir A1 [I]; card norm [I].
+- **Sources:** CEFR [V-doc: docs/curriculum/can-do.md]; HK-dir A1 [I]; card norm [I].
 
 ### `simple-online-posts`
 - **Form:** Short past-tense statements (*var*, *hadde*), reactions (*så fint*, *gratulerer*), and form labels (*navn*, *adresse*, *fødselsnummer*, *postnummer*).
@@ -402,13 +409,13 @@ chunks; there are no invented example sentences.
 - **Use:** *hei* works with everyone; *ha det* closes most exchanges.
 - **Pitfalls:** en and es speakers over-use *god dag* (sounds formal). Learners answer *hvordan går det* with long explanations.
 - **Teach and prove:** Items: scene target (greet and leave), listen-and-choose. One productive use = an appropriate greeting or leave-taking produced.
-- **Sources:** CEFR; spoken-usage [I].
+- **Sources:** CEFR [V-doc: docs/curriculum/can-do.md]; spoken-usage [I].
 
 ### `du-as-default`
 - **Form:** *du*, *deg*, *din* with everyone; formal *De* recognised only.
 - **Use:** First names and *du* are normal with teachers, doctors and managers.
-- **Pitfalls:** es, pt-BR, fr and hi speakers look for formal address; hi speakers have three levels. Using *De* sounds old-fashioned.
-- **Teach and prove:** Items: choose the form of address in scenes. One productive use = *du* used in a formal-looking scene.
+- **Pitfalls:** es, pt-BR, fr and hi speakers look for formal address; hi speakers have three levels; en speakers add titles (*herr*, *fru*) where Norwegians use first names. Using *De* sounds old-fashioned [I].
+- **Teach and prove:** Scene with a doctor, teacher or official: the learner addresses the person with *du* and the first name or a neutral frame, without English-style titles; distractors use *De* or *herr*/*fru*. One productive use = a correct, untitled *du* address produced in such a scene.
 - **Sources:** Språkrådet [I]; NRG [I].
 
 ### `takk-routines`
@@ -457,9 +464,9 @@ chunks; there are no invented example sentences.
 
 ### `double-definiteness`
 - **Form:** Front article *den* (masculine/feminine), *det* (neuter), *de* (plural), plus adjective in *-e*, plus noun with its definite ending. *liten* becomes *lille* (or *vesle*) in the definite singular and *små* in the plural.
-- **Use:** Any definite noun with an adjective. The front article may be dropped in fixed names and some set phrases (recognised).
-- **Pitfalls:** Learners who know Danish or Swedish drop the noun ending (Danish) or the front article; en, es, pt-BR and fr speakers use only one marker. zh-Hans and hi speakers omit both.
-- **Teach and prove:** Three-slot pattern (article, adjective, noun). Items: transform indefinite to definite with an adjective, typed fill-blank, choose-the-form. One productive use = all three markers correctly produced.
+- **Use:** Any definite noun with an adjective. The front article may be dropped in fixed names and some set phrases (recognised). Frequent words break the three-slot pattern: *hele* takes the definite noun with no front article [I]; *neste* and *forrige* take the bare noun (*neste uke*, *forrige uke*: Bokmålsordboka [V, https://ord.uib.no/bm/article/40705.json, read 2026-12-09], [V, https://ord.uib.no/bm/article/16748.json, read 2026-12-09]); *samme* takes either the bare or the definite noun, with or without *den* (Bokmålsordboka [V, https://ord.uib.no/bm/article/49935.json, read 2026-12-09]); *selve* takes the definite noun [I]. The demonstratives *denne*, *dette*, *disse* take the definite noun (`demonstratives-spoken`; Bokmålsordboka [V, https://ord.uib.no/bm/article/9740.json, read 2026-12-09]).
+- **Pitfalls:** Learners who know Danish or Swedish drop the noun ending (Danish) or the front article; en, es, pt-BR and fr speakers use only one marker. zh-Hans and hi speakers omit both. Learners drilled on the three slots over-apply them to *hele*, *neste*, *forrige* and *samme* [I].
+- **Teach and prove:** Three-slot pattern (article, adjective, noun). Items: transform indefinite to definite with an adjective, typed fill-blank, choose-the-form. One productive use = all three markers correctly produced, or the correct exception pattern after *hele*, *neste*, *forrige*, *samme* or *selve*.
 - **Sources:** NRG, definite noun phrases [I]; *liten* definite *lille*/*vesle*, plural *små* in Bokmålsordboka [V, https://ord.uib.no/bm/article/35408.json, read 2026-12-09].
 
 ### `comparative-superlative`
@@ -512,9 +519,9 @@ chunks; there are no invented example sentences.
 - **Sources:** NRG [I]; forms checked in Bokmålsordboka: *synes*, *finnes*, *lykkes*, *møtes* [V, https://ord.uib.no/bm/article/59064.json, /14771.json, /36242.json, /39922.json, read 2026-12-09].
 
 ### `demonstratives-spoken`
-- **Form:** Speech: *den her*, *det her*, *de her* (this/these) and *den der*, *det der*, *de der* (that/those), with a definite noun. Writing: *denne*, *dette*, *disse* with an indefinite-looking noun; *den*, *det*, *de* plus definite noun for "that".
+- **Form:** Speech: *den her*, *det her*, *de her* (this/these) and *den der*, *det der*, *de der* (that/those), with a definite noun. Writing: *denne*, *dette*, *disse* with the definite noun (*denne kniven*, *denne gangen* in Bokmålsordboka [V, https://ord.uib.no/bm/article/9740.json, read 2026-12-09]; corrected 9 December 2026, an earlier version said "indefinite-looking"); *den*, *det*, *de* plus definite noun for "that".
 - **Use:** Pointing and referring back; the spoken forms are the everyday default.
-- **Pitfalls:** All learners forget the definite ending with *den her*. Using the spoken forms in formal writing.
+- **Pitfalls:** All learners forget the definite ending with *den her* and with *denne*; learners who know Danish or written Swedish use the bare noun after *denne* [I]. en speakers map this/that one-to-one and miss the definite ending; zh-Hans speakers (*zhè*/*nà* + classifier) and hi speakers (*yah*/*vah*) have no ending to add [I]. Using the spoken forms in formal writing.
 - **Teach and prove:** Items: choose-the-form by register, typed fill-blank. One productive use = a correct demonstrative with the right noun form.
 - **Sources:** NRG, demonstratives [I]; spoken usage [I].
 
@@ -548,25 +555,25 @@ chunks; there are no invented example sentences.
 - **Sources:** NRG, temporal prepositions [I].
 
 ### `modal-past-and-polite-forms`
-- **Form:** Past modals *kunne*, *ville*, *skulle*, *måtte*, *burde* (same as their infinitives); polite chunks *kunne du*, *kunne jeg få*, *jeg skulle gjerne hatt* (past modal plus perfect infinitive in an ordering formula) [I].
+- **Form:** Past modals *kunne*, *ville*, *skulle*, *måtte*, *burde* (same as their infinitives); polite chunks *kunne du*, *kunne jeg få*, and the ordering formula labelled as *skulle* + *gjerne* + perfect infinitive (*hatt*) [I].
 - **Use:** Past ability, intention, plans and obligation; the past forms also soften requests in the present.
 - **Pitfalls:** en speakers use *vil* for "would". All learners add *å* after the modal. Learners read *skulle* only as "should" and miss its "was going to" meaning.
 - **Teach and prove:** Items: typed fill-blank, transform a bare imperative into a polite request, scene target in a shop. One productive use = a polite past-modal request produced.
 - **Sources:** NRG, modals [I]; forms in Bokmålsordboka (*kunne* past *kunne*; *burde* present *bør*, past *burde*) [V, https://ord.uib.no/bm/article/32751.json, /8158.json, read 2026-12-09].
 
 ### `relative-clauses-som`
-- **Form:** *som* for subject and object; omitted when it is the object; a preposition is placed at the end of the relative clause; in indirect questions a subject question word adds *som* (*hvem som*, *hva som*).
+- **Form:** *som* for subject and object; omitted when it is the object; a preposition is placed at the end of the relative clause; *hvem som* and *hva som* in indirect questions are recognised at A2 and taught at B1 (`indirect-questions-and-speech`).
 - **Use:** Describing people and things; relative clauses have subordinate word order (adverbials before the verb).
-- **Pitfalls:** es, pt-BR and fr speakers put the preposition before the relative word (*på som*-type errors). Learners omit subject *som*, which is not allowed. en speakers transfer *who/which* choices as *hvem*/*hva*.
+- **Pitfalls:** es, pt-BR and fr speakers put the preposition before the relative word (*på som*-type errors). Learners omit subject *som*, which is not allowed. en speakers transfer *who/which* choices as *hvem*/*hva*. zh-Hans speakers put the modifying clause before the noun (with *de*) and must learn the noun-first order [I]; hi speakers use the correlative *jo … vo* pattern and must replace it with one *som* after the noun [I].
 - **Teach and prove:** Items: join two clauses, typed fill-blank, choose *som* or nothing. One productive use = a correct relative clause with *som* (or correct omission).
 - **Sources:** NRG, relative clauses [I].
 
 ### `progressive-and-habitual`
-- **Form:** No progressive verb form. Ongoing action: plain present; *holder på med å* plus infinitive; posture verb plus *og* plus verb (*sitter og*, *står og*, *ligger og*), both verbs in the same tense. Habit: *pleier å* (present), *pleide å* (past; also *pleiet*, *pleia*).
+- **Form:** No progressive verb form. Ongoing action: plain present; *holder på med å* plus infinitive; posture verb plus *og* plus verb (*sitter og*, *står og*, *ligger og*), both verbs in the same tense. Habit: *pleier å* (present), *pleide å* (past); the habitual *pleie* has only the past *pleide* (participle *pleid*); the pasts *pleiet*/*pleia* belong to *pleie* "to nurse, care for" and are wrong here (Bokmålsordboka [V, https://ord.uib.no/bm/article/45231.json, read 2026-12-09] and https://ord.uib.no/bm/article/45230.json, read 2026-12-09).
 - **Use:** The posture-verb pattern is very frequent in speech and describes what someone is doing at the moment; *pleier å* marks usual behaviour.
 - **Pitfalls:** en speakers construct *er* plus verb for "is eating". Learners mix tenses in the posture pattern. es and pt-BR speakers calque *estar* + gerund. zh-Hans speakers handle the aspect idea (*zài*) but not the form.
 - **Teach and prove:** Items: describe a picture (scene target), typed fill-blank, transform tense of the pair. One productive use = a correct posture-verb or *holder på med* construction, or *pleier å*.
-- **Sources:** NRG, aspect [I]; *pleie* past forms in Bokmålsordboka [V, https://ord.uib.no/bm/article/45230.json, read 2026-12-09].
+- **Sources:** NRG, aspect [I]; habitual *pleie* past form in Bokmålsordboka [V, https://ord.uib.no/bm/article/45231.json, read 2026-12-09].
 
 ### `posture-verbs-for-location`
 - **Form:** *står* (upright), *ligger* (flat, and for towns and buildings), *sitter* (fixed in place, attached), *henger*; also after *det* in existential sentences.
@@ -606,58 +613,58 @@ chunks; there are no invented example sentences.
 ### `shopping-money-vocab`
 - **Form:** Shops, quantities, offers (*tilbud*), bottle deposit (*pant*), payment words, receipt (*kvittering*); A2 band (~1,000–2,000 cumulative lemmas).
 - **Use:** Supermarkets, kiosks, returning bottles, paying by card or mobile.
-- **Pitfalls:** *pant* has no en equivalent; *tilbud* is "offer" not "supply". Quantity words (`quantity-words`).
+- **Pitfalls:** *pant* has no en equivalent; *tilbud* is "offer" not "supply". Quantity words (`quantity-words`). Ads and notices use the s-passive (*selges*, *leies ut*): at A2 a verb in *-s* on a sign or ad is recognised as "is/are …-ed"; the form is taught at B1 (`s-passive`) [I].
 - **Teach and prove:** Items: picture choose, receipt reading, shop scene. One productive use = a shopping word used correctly in a transaction.
-- **Sources:** CEFR theme; *pant* system [I].
+- **Sources:** CEFR theme [V-doc: docs/curriculum/can-do.md]; *pant* system [I].
 
 ### `travel-transport-vocab`
 - **Form:** Trains, buses, trams, ferries, planes, tickets in apps, departures (*avgang*), delays (*forsinkelse*), platform (*spor*), announcements; A2 band.
 - **Use:** Reading timetables and understanding announcements.
 - **Pitfalls:** Prepositions with transport (*med* for means, *på* for some stations). *spor* versus *plattform*.
 - **Teach and prove:** Items: timetable reading, listen to an announcement, scene target. One productive use = a transport word used correctly in a question or request.
-- **Sources:** CEFR theme [I].
+- **Sources:** CEFR theme [V-doc: docs/curriculum/can-do.md].
 
 ### `health-vocab`
 - **Form:** Illness, symptoms, the regular GP (*fastlege*), pharmacy (*apotek*), calling in sick (*sykemelding*, *egenmelding*); A2 band.
 - **Use:** Describing symptoms, booking a doctor, reporting sick.
 - **Pitfalls:** *fastlege* and *egenmelding* have no direct equivalent; learners say *er syk i* for pain (should be *har vondt i*) [I].
 - **Teach and prove:** Items: picture choose, scene target at the doctor's. One productive use = a symptom described correctly.
-- **Sources:** CEFR theme; HK-dir [I]; health system terms [I].
+- **Sources:** CEFR theme [V-doc: docs/curriculum/can-do.md]; HK-dir [I]; health system terms [I].
 
 ### `daily-routine-vocab`
 - **Form:** Routine verbs, many reflexive or particle verbs (*stå opp*, *kle på seg*, *vaske seg*, *legge seg*), meals and times; A2 band.
 - **Use:** Describing the day.
-- **Pitfalls:** Dropping the reflexive or the particle; *legge seg* versus *ligge*.
+- **Pitfalls:** Dropping the reflexive or the particle; *legge seg* versus *ligge*. en speakers drop *seg* where English has no reflexive (*vaske seg*); es, pt-BR and fr speakers, whose routine verbs are also reflexive, transfer *seg* well (positive) but put it in their own position [I].
 - **Teach and prove:** Items: picture sequence, typed fill-blank, Say-it routine. One productive use = a routine verb with reflexive or particle correct.
-- **Sources:** CEFR theme [I].
+- **Sources:** CEFR theme [V-doc: docs/curriculum/can-do.md].
 
 ### `leisure-sports-vocab`
 - **Form:** Hobbies, clubs (*lag*, *forening*), skiing (*gå på ski*), hiking (*gå på tur*), the cabin (*hytte*), football, going out; A2 band.
 - **Use:** Talking about free time; outdoor life (*friluftsliv*) is central.
 - **Pitfalls:** *gå på ski* (ski, not walk); *på tur* versus *reise*.
 - **Teach and prove:** Items: picture choose, Say-it about free time. One productive use = a leisure chunk used correctly.
-- **Sources:** CEFR theme; cultural note [I].
+- **Sources:** CEFR theme [V-doc: docs/curriculum/can-do.md]; cultural note [I].
 
 ### `describing-people`
 - **Form:** Appearance and character adjectives, with indefinite, neuter, plural and definite forms; A2 band.
 - **Use:** Describing people in front of and after the noun.
-- **Pitfalls:** Agreement and double definiteness errors; *snill* (kind) versus en "nice".
+- **Pitfalls:** Agreement and double definiteness errors; *snill* (kind) versus en "nice"; es, pt-BR and fr speakers place descriptive adjectives after the noun [I].
 - **Teach and prove:** Items: picture description, typed fill-blank. One productive use = a description with correct adjective forms.
-- **Sources:** CEFR theme [I].
+- **Sources:** CEFR theme [V-doc: docs/curriculum/can-do.md].
 
 ### `feelings-vocab`
 - **Form:** Feelings and moods (*glad*, *lei seg*, *sint*, *redd*, *sliten*), reflexive verbs (*føle seg*, *glede seg*, *kjede seg*); A2 band.
 - **Use:** Saying how one feels.
-- **Pitfalls:** *glad* versus *lei seg*; dropping *seg*.
+- **Pitfalls:** *glad* versus *lei seg*; dropping *seg*. *lei seg* (sorry, sad) is read by en speakers as a form of "lie"; es, pt-BR and fr speakers use *være* + adjective where Norwegian uses a reflexive verb (*glede seg*, *kjede seg*) [I].
 - **Teach and prove:** Items: picture choose, Say-it. One productive use = a feeling expressed correctly.
-- **Sources:** CEFR theme [I].
+- **Sources:** CEFR theme [V-doc: docs/curriculum/can-do.md].
 
 ### `nature-and-animals-vocab`
 - **Form:** Mountains, fjords, forests, coast, weather and animals with plurals; A2 band.
 - **Use:** Describing landscape and trips.
-- **Pitfalls:** Unchanged neuter plurals; gender guessing.
+- **Pitfalls:** Unchanged neuter plurals; gender guessing. zh-Hans speakers leave nouns unmarked for plural; es, pt-BR and fr speakers carry over their own gender for look-alike words [I].
 - **Teach and prove:** Items: picture choose, typed plural. One productive use = a nature word with correct plural.
-- **Sources:** CEFR theme [I].
+- **Sources:** CEFR theme [V-doc: docs/curriculum/can-do.md].
 
 ### `tonal-accent-patterns`
 - **Form:** Broad patterns: accent 1 in most one-syllable words, including many of their definite forms; accent 2 in most native two-syllable words; compounds usually take accent 2; many loans take accent 1 [I]. The realisation differs by dialect.
@@ -677,7 +684,7 @@ chunks; there are no invented example sentences.
 - **Form:** Unstressed *e* is a weak, central vowel in endings such as *-er*, *-en*, *-et*, *-ene* and *-e*.
 - **Use:** These endings carry number, definiteness and tense, so hearing and producing them matters for meaning.
 - **Pitfalls:** es and pt-BR speakers give full vowel quality; en speakers swallow the endings so that definiteness and plural are lost; zh-Hans speakers drop final consonants after the weak vowel.
-- **Teach and prove:** Items: listen-and-choose the form (singular or plural, indefinite or definite), dictation. Mastery by listening and dictation items.
+- **Teach and prove:** Items: listen-and-choose the form (singular or plural, indefinite or definite), dictation. Practice by listening and dictation items; feedback only, not counted for level-up (D8).
 - **Sources:** Kristoffersen (2000) [I].
 
 ### `everyday-connectors`
@@ -692,7 +699,7 @@ chunks; there are no invented example sentences.
 - **Use:** Planning ahead is the norm; spontaneous visits are less common [I].
 - **Pitfalls:** Declining without a reason sounds blunt; en speakers translate "would you like" with *vil du like*.
 - **Teach and prove:** Items: scene target (invite, accept, decline), Say-it. One productive use = an invitation or reply with a time and place.
-- **Sources:** CEFR; cultural note [I].
+- **Sources:** CEFR [V-doc: docs/curriculum/can-do.md]; cultural note [I].
 
 ### `online-transactions`
 - **Form:** Booking, ordering and registering vocabulary (*bestille*, *registrere*, *logge inn*, *bekreftelse*, *kvittering*), login with electronic ID (BankID as a brand) [I].
@@ -711,7 +718,7 @@ chunks; there are no invented example sentences.
 ### `group-task-language`
 - **Form:** Chunks for asking opinions (*hva synes du*), suggesting (*skal vi*, *vi kan jo*), agreeing (*enig*, *greit*), volunteering (*jeg kan ta*) and dividing work; the voluntary work party (*dugnad*) as the cultural frame.
 - **Use:** Simple shared practical tasks with neighbours, colleagues or a club.
-- **Pitfalls:** Over-direct imperatives (all learners); es, pt-BR and hi speakers may expect a leader to assign tasks, while Norwegian practice is consensual [I]. *dugnad* has no direct equivalent in any of the served languages [I].
+- **Pitfalls:** Over-direct imperatives (all learners); learners used to hierarchical task allocation may wait for a leader to assign tasks, while Norwegian practice is consensual [I; behaviour-based, not tied to any nationality]. *dugnad* has no direct equivalent in any of the served languages [I].
 - **Teach and prove:** Items: scene target (plan a work party), Say-it suggestions, choose the polite suggestion. One productive use = a suggestion or a division of tasks produced in a fitting form.
 - **Sources:** CEFR (as French D9) [V-doc: docs/curriculum/can-do.md §2]; *dugnad* cultural note [I].
 
@@ -732,7 +739,7 @@ chunks; there are no invented example sentences.
 ### `informal-messages`
 - **Form:** Openings (*hei*, *heisann*), closings (*klem*, *ha det*, *snakkes*), common chat abbreviations and English loans, emoji conventions; formal *mvh* kept for formal mail [I].
 - **Use:** Short chats and thank-you notes to friends and acquaintances.
-- **Pitfalls:** Formal closings with friends; *klem* (hug) with people one does not know well. Learners copy dialect spellings from chats into formal writing.
+- **Pitfalls:** Formal closings with friends; *klem* (hug) with people one does not know well. Learners copy dialect spellings from chats into formal writing. Chats drop the subject or auxiliary (recognition at A2; production at C1, `subject-and-verb-ellipsis`), and learners read a verb-first fragment as a question [I].
 - **Teach and prove:** Items: write a short message (typed), choose the opening and closing for a relationship. One productive use = an informal message with suitable opening and closing.
 - **Sources:** CEFR [V-doc: docs/curriculum/can-do.md §2]; chat conventions [I].
 
@@ -855,7 +862,7 @@ chunks; there are no invented example sentences.
 - **Use:** Job seeking, workplaces and education.
 - **Pitfalls:** *videregående* is upper secondary, not "further education"; *barnehage* is kindergarten and nursery.
 - **Teach and prove:** Items: reading a job advert, Say-it about one's work. One productive use = a work or study word used correctly.
-- **Sources:** CEFR; HK-dir [I].
+- **Sources:** CEFR [V-doc: docs/curriculum/can-do.md]; HK-dir [I].
 
 ### `technology-internet-vocab`
 - **Form:** Devices, apps, accounts and digital services; English loans with Norwegian gender (*en app*, *en PC*, *et nettbrett*); B1 band.
@@ -876,19 +883,23 @@ chunks; there are no invented example sentences.
 - **Use:** Letters and websites from public services.
 - **Pitfalls:** Acronyms (*NAV*) read as words; formal letter style.
 - **Teach and prove:** Items: read a public letter, form fill. One productive use = an admin term used correctly.
-- **Sources:** CEFR; HK-dir [I].
+- **Sources:** CEFR [V-doc: docs/curriculum/can-do.md]; HK-dir [I].
 
 ### `false-friends`
-- **Form:** Words that look like a word in the learner's language but mean something else, listed per native language. For en (and hi speakers who know English): *eventuelt* (possibly, if applicable), *aktuell* (relevant, current), *gift* (married; also poison), *fart* (speed), *rar* (strange), *bra* (good). Lists for es, pt-BR and fr are drawn mainly from Latinate loans whose Norwegian sense is narrower or shifted, and for zh-Hans and hi mainly from English loans; each item is checked against Bokmålsordboka before use [I].
+- **Form:** Words that look like a word in the learner's language but mean something else, listed per native language. For en (and hi speakers who know English): *eventuelt* (possibly, if applicable), *aktuell* (relevant, current), *gift* (married; also poison), *fart* (speed), *rar* (strange), *bra* (good). Seed lists for the other native languages (meanings [I] unless marked; each item is checked against Bokmålsordboka before a lesson uses it):
+  - es: *novelle* (short story, not novel), *departement* (government ministry), *aksjon* (campaign, operation), *konsekvent* (consistent), *eksemplar* (copy of a book), *gymnas* (upper-secondary school, dated), *rar* (strange, not rare).
+  - pt-BR: *novelle* (short story, not novel or soap opera), *departement* (ministry), *aksjon* (campaign), *konsekvent* (consistent), *eksemplar* (copy), *rar* (strange), *puss* (plaster, polish).
+  - fr: *aksjon* (campaign, not share or action in general), *konsekvent* (consistent, not considerable), *departement* (ministry, not an administrative region), *eksemplar* (copy), *rar* (strange, not rare), *aktuell* (relevant, current: positive transfer from *actuel*).
+  - zh-Hans and hi (through English loans): the en list above, plus English loans whose Norwegian sense is narrower, such as *mobil* (mobile phone), *PC*, *jobb* (a job, also work in general), *kul* (cool) [I].
 - **Use:** Avoiding misunderstandings in reading and in conversation; B1 is where learners start guessing meanings from look-alikes.
 - **Pitfalls:** en speakers are the most exposed because of the shared Germanic and borrowed vocabulary. es, pt-BR and fr speakers over-trust Latinate loans. zh-Hans and hi speakers meet false friends mostly through English loans used with a Norwegian meaning.
 - **Teach and prove:** Items keyed by the learner's native language: choose the meaning, translate, spot-the-misunderstanding. One productive use = the Norwegian word used in its Norwegian meaning in a typed or spoken item.
-- **Sources:** Contrast notes, en list [V-doc: docs/curriculum/nb.md §5]; lists for the other native languages to be compiled and checked [I].
+- **Sources:** Contrast notes, en list [V-doc: docs/curriculum/nb.md §5]; seed lists for es, pt-BR, fr, zh-Hans and hi [I], to be checked item by item against Bokmålsordboka before use.
 
 ### `particle-verb-meanings`
 - **Form:** Recurring meanings of *opp* (completion, up), *ut* (out, to the end), *inn*, *ned*, *av* (off), *over*, *til*.
 - **Use:** Guessing unknown particle verbs.
-- **Pitfalls:** Taking the particle literally.
+- **Pitfalls:** Taking the particle literally. en speakers over-transfer English phrasal-verb meanings; es, pt-BR, fr, hi and zh-Hans speakers look for a single-verb equivalent and miss the stressed particle [I].
 - **Teach and prove:** Items: choose the meaning of a new particle verb. One productive use = a particle verb meaning deduced and used.
 - **Sources:** NRG [I].
 
@@ -903,7 +914,7 @@ chunks; there are no invented example sentences.
 - **Form:** Stress-timed rhythm: stressed syllables come at roughly even intervals and unstressed ones are shortened; the main sentence accent falls on new information; pronouns, auxiliaries and prepositions take weak forms; particles of particle verbs are stressed.
 - **Use:** Natural rhythm helps listeners segment speech and shows focus.
 - **Pitfalls:** es, pt-BR, fr and hi speakers use syllable-timed rhythm, giving every syllable equal weight. zh-Hans speakers stress every syllable. en speakers transfer stress timing well (positive) but stress verbs instead of particles.
-- **Teach and prove:** Items: listen-and-mark the stressed word, shadowing with feedback. Feedback only, not scored; mastery by listening items.
+- **Teach and prove:** Items: listen-and-mark the stressed word, shadowing with feedback. Feedback only, not scored; Practice by listening items; feedback only, not counted for level-up (D8).
 - **Sources:** Kristoffersen (2000), prosody [I].
 
 ### `connected-speech-reductions`
@@ -914,25 +925,25 @@ chunks; there are no invented example sentences.
 - **Sources:** Kristoffersen (2000) [I]; placement *(judgement)* [V-doc: docs/curriculum/nb.md §2].
 
 ### `dialect-melodies`
-- **Form:** Low-tone melodies of the East (accent peaks low, statements end low) against high-tone melodies of the West and North (statements end high) [I].
-- **Use:** Not misreading a high end in Western or Northern speech as a question.
+- **Form:** Low-tone word melodies of the East against high-tone word melodies of the West and North (WP-NP [V, secondary, via docs/curriculum/phonology/nb.md]). Eastern phrases end with a phrase-accent rise and little or no final fall (same source); how Western and Northern phrases end is [I] and is not stated in content until checked (map §6).
+- **Use:** Not misreading a phrase-final rise in any dialect as a question [I].
 - **Pitfalls:** en, es, pt-BR and fr speakers read any rise as a question. zh-Hans speakers hear the pitch differences readily but attach lexical meaning to them.
 - **Teach and prove:** Recognition only: listen-and-choose statement or question across dialects.
-- **Sources:** Kristoffersen (2000), intonation [I].
+- **Sources:** Kristoffersen (2000), intonation [I]; WP-NP [V, secondary, via docs/curriculum/phonology/nb.md].
 
 ### `spoken-fillers`
 - **Form:** Hesitation sounds (*eh*, *ehm*), *altså*, *liksom*, *på en måte*, the tags *ikke sant* and *eller* (at the end of a statement inviting agreement), *ja* inhaled as backchannel [I].
 - **Use:** Buying time and inviting agreement; backchanneling.
 - **Pitfalls:** Learners read tag *eller* as a real alternative question. es and pt-BR speakers over-use their own *eh*/*né* transfers.
 - **Teach and prove:** Items: listen-and-choose the function, Say-it with a filler in a conversation scene. One productive use = a natural filler or tag used appropriately.
-- **Sources:** CEFR; spoken usage [I].
+- **Sources:** CEFR [V-doc: docs/curriculum/can-do.md]; spoken usage [I].
 
 ### `idioms`
-- **Form:** High-frequency conversational idioms, taught as fixed units with their register; the list is drawn from frequency in spoken corpora and subtitles.
+- **Form:** High-frequency conversational idioms, taught as fixed units with their register. Inventory rule: every idiom a lesson uses is quoted from a Bokmålsordboka expression sub-entry (word class EXPR), cited by its article URL, and ranked by its frequency in the subtitle list and NB N-grams [V-doc: docs/curriculum/frequency/nb.md]; nothing is taught from memory. Two checked examples: *ha is i magen* ([V, https://ord.uib.no/bm/article/103845.json, read 2026-12-09]), *ta seg vann over hodet* ([V, https://ord.uib.no/bm/article/106192.json, read 2026-12-09]).
 - **Use:** Understanding and using common idioms in conversation.
 - **Pitfalls:** Literal translation; using informal idioms in formal settings; all learners.
 - **Teach and prove:** Items: choose the meaning, match to situation, Say-it. One productive use = an idiom used in a fitting context.
-- **Sources:** CEFR; idiom selection to be sourced from Bokmålsordboka and corpus counts [I].
+- **Sources:** CEFR [V-doc: docs/curriculum/can-do.md]; Bokmålsordboka expression entries [V, https://ord.uib.no/bm/article/103845.json, read 2026-12-09], [V, https://ord.uib.no/bm/article/106192.json, read 2026-12-09]; selection rule (judgement).
 
 ### `sequencing-a-story`
 - **Form:** Time clauses and sequencing words (*først*, *så*, *etterpå*, *til slutt*, *etter at*, *mens*, *da*) with pasts and pluperfects.
@@ -946,7 +957,7 @@ chunks; there are no invented example sentences.
 - **Use:** Giving and asking for opinions with brief reasons.
 - **Pitfalls:** en speakers use *tenker* for "think"; all learners confuse *synes* and *tror*.
 - **Teach and prove:** Items: choose the verb, Say-it opinion with a reason. One productive use = an opinion with the right verb and a reason clause.
-- **Sources:** CEFR; NRG [I].
+- **Sources:** CEFR [V-doc: docs/curriculum/can-do.md]; NRG [I].
 
 ### `cause-and-consequence`
 - **Form:** Reason connectors *fordi*, *siden*, *på grunn av* (plus noun); result connectors *derfor* (inversion), *så* (coordinating, no inversion); each with its own word order.
@@ -956,7 +967,7 @@ chunks; there are no invented example sentences.
 - **Sources:** CEFR [V-doc: docs/curriculum/can-do.md §2]; NRG [I].
 
 ### `complaints-and-problems`
-- **Form:** Problem description (*det er noe galt med*, *fungerer ikke*), polite complaint frames with past modals and indirect questions (*jeg lurer på om*), requests for a solution (*kunne dere*).
+- **Form:** Problem description with the key words *galt*, *feil*, *fungerer* + *ikke* [I]; polite complaint frames with past modals and indirect questions (the verb *lure på* + *om*); requests for a solution with *kunne* + *dere* [I].
 - **Use:** Shops, offices and rented flats; calm, factual complaints work best [I].
 - **Pitfalls:** Over-direct imperatives; emotional escalation that reads as rude. Direct-question order inside indirect frames.
 - **Teach and prove:** Items: scene target (return a faulty item), typed complaint email, choose the most effective phrasing. One productive use = a polite complaint that states the problem and asks for a solution.
@@ -1009,7 +1020,7 @@ chunks; there are no invented example sentences.
 - **Use:** Writing to offices, employers and landlords.
 - **Pitfalls:** es, pt-BR, fr and hi speakers use *De* and elaborate formulas, which read as old-fashioned.
 - **Teach and prove:** Items: write a formal email (typed), choose the closing. One productive use = a formal email with suitable conventions.
-- **Sources:** CEFR; Språkrådet klarspråk [I].
+- **Sources:** CEFR [V-doc: docs/curriculum/can-do.md]; Språkrådet klarspråk [I].
 
 ### `spoken-vs-written-norwegian`
 - **Form:** Norway has no official spoken standard: Bokmål and Nynorsk are written norms, and everyone speaks a dialect or regional variety. Typical gaps between written Bokmål and Eastern speech: pronoun forms (*jeg*, *meg*, *dem* as subject), dropped final consonants, feminine *-a* endings, *-a* past forms, possessive after the noun and *til* possession.
@@ -1027,7 +1038,7 @@ chunks; there are no invented example sentences.
 
 ### `nynorsk-recognition`
 - **Form:** Frequent Nynorsk forms that differ from Bokmål: pronouns *eg*, *kva*, *kven*; negation *ikkje*; infinitives in *-a* or *-e*; masculine plural *-ar* and feminine plural *-er*; *ho* for "she"; spellings such as *frå*, *ein*, *eit* [I].
-- **Use:** Reading NRK articles, captions and public texts in Nynorsk; Nynorsk is the main written form of about 11% of pupils and about 18% of NRK-TV airtime. Never required in production; a Nynorsk form in a Bokmål answer gets a note, not a fail.
+- **Use:** Reading NRK articles, captions and public texts in Nynorsk; Nynorsk is the main written form of about 11% of pupils (11.1% in 2025, SSB [V-doc: docs/curriculum/nb.md, Variety and orthography]); its share of NRK-TV airtime (about 18%) is [I], not given by the SSB source. Never required in production; a Nynorsk form in a Bokmål answer gets a note, not a fail.
 - **Pitfalls:** Learners mistake Nynorsk for spelling errors or for Danish. Learners who read much Nynorsk may mix forms into Bokmål writing.
 - **Teach and prove:** Recognition only: read-and-match to Bokmål, comprehension questions on tagged texts.
 - **Sources:** SSB målformstatistikk via the map [V-doc: docs/curriculum/nb.md, Variety and orthography and §7]; Nynorsk forms [I]; grading policy [V-doc: docs/languages/nb.md §1].
@@ -1123,35 +1134,35 @@ chunks; there are no invented example sentences.
 - **Use:** Following TV and radio news and reading news sites; the wording of reports (opplyser, bekrefter, melder).
 - **Pitfalls:** False friends: aktuell (topical, relevant; not "actual"), eventuelt (possibly), sak (case, story, matter) for English speakers; Spanish and Portuguese speakers map aktuell to actual/atual (current) correctly but over-use it [I]. Gender of compounds follows the last part.
 - **Teach and prove:** Match word to meaning; listen-and-choose from a headline; typed fill-blank. One productive use = the word used correctly in a typed summary sentence of a news item.
-- **Sources:** CEFR Companion Volume via `can-do.md`; word list [I]; frequency band [V-doc docs/curriculum/nb.md §3].
+- **Sources:** CEFR Companion Volume via `can-do.md` [V-doc: docs/curriculum/can-do.md]; word list [I]; frequency band [V-doc docs/curriculum/nb.md §3].
 
 ### `society-politics-vocab`
 - **Form:** Stortinget, regjeringen, statsminister, departement, fylke, kommune, stortingsvalg, kommunevalg, parti, velferdsstaten, NAV, Sametinget [I]. Band about ranks 3,000–5,000 [V-doc docs/curriculum/nb.md §3].
 - **Use:** News, civic life, letters from public bodies. Sámi institutions are named respectfully and accurately (sensitivity notes) [V-doc docs/languages/nb.md §6].
 - **Pitfalls:** departement means ministry, not a region (French département, Spanish departamento are false friends) [I]; kommune is a municipality, not a commune in the French sense. English speakers translate Storting as parliament and miss the definite form Stortinget used as a name.
 - **Teach and prove:** Match institution to role; typed fill-blank; choose-the-word in a news frame. One productive use = correct use in a typed explanation of a civic process.
-- **Sources:** CEFR via `can-do.md`; institutional facts [I]; sensitivity notes [V-doc docs/languages/nb.md §6].
+- **Sources:** CEFR via `can-do.md` [V-doc: docs/curriculum/can-do.md]; institutional facts [I]; sensitivity notes [V-doc docs/languages/nb.md §6].
 
 ### `business-and-economy-vocab`
 - **Form:** selskap, bedrift, firma, aksje, børs, arbeidsmarkedet, arbeidsledighet, lønnsoppgjør, fagforening, oljefondet (officially Statens pensjonsfond utland), eksport, handel [I]. Band about ranks 3,000–5,000 [V-doc docs/curriculum/nb.md §3].
 - **Use:** Economic news, the workplace, wage talks; the oil fund is a frequent and contested topic, handled with balanced sources [V-doc docs/languages/nb.md §6].
 - **Pitfalls:** selskap means both company and party or social gathering; konkurs (bankruptcy) against konkurranse (competition); French speakers equate aksje with action correctly but may misuse aksjon (campaign, police action) [I].
 - **Teach and prove:** Match word to meaning; typed fill-blank in a market report frame. One productive use = correct use in a typed answer about work or the economy.
-- **Sources:** CEFR via `can-do.md`; word list and fund name [I].
+- **Sources:** CEFR via `can-do.md` [V-doc: docs/curriculum/can-do.md]; word list and fund name [I].
 
 ### `science-environment-vocab`
 - **Form:** klima, klimaendringer, utslipp, fornybar, vannkraft, strøm, elbil, fiskeri, oppdrett, havbruk, forskning, helse [I]. Band about ranks 3,000–5,000 [V-doc docs/curriculum/nb.md §3].
 - **Use:** Environment and research news; hydropower and electric cars are distinctively Norwegian topics [I].
 - **Pitfalls:** strøm means both electricity and current; miljø means both environment and milieu (arbeidsmiljø); long compounds must be split for reading (klimagassutslipp) [I]. Chinese and Hindi speakers find compound decoding hardest.
 - **Teach and prove:** Compound-splitting items; match word to meaning; typed fill-blank. One productive use = correct use in a typed summary of an environment item.
-- **Sources:** CEFR via `can-do.md`; word list [I].
+- **Sources:** CEFR via `can-do.md` [V-doc: docs/curriculum/can-do.md]; word list [I].
 
 ### `arts-culture-vocab`
 - **Form:** roman, novelle, dikt, forfatter, forestilling, utstilling, anmeldelse, anmelder, terningkast (the die-score used in press reviews), serie, film, konsert [I]. Band about ranks 3,000–5,000 [V-doc docs/curriculum/nb.md §3].
 - **Use:** Reviews, recommendations and talk about books, film and music.
 - **Pitfalls:** novelle means short story, not novel (English novel, Spanish novela, Portuguese novela are false friends; roman is the novel) [I]. English speakers confuse anmeldelse (review) with a police report (anmeldelse also means a report to the police) [I].
 - **Teach and prove:** Match word to meaning; typed fill-blank in a review frame. One productive use = correct use in a typed short review.
-- **Sources:** CEFR via `can-do.md`; word list and terningkast convention [I].
+- **Sources:** CEFR via `can-do.md` [V-doc: docs/curriculum/can-do.md]; word list and terningkast convention [I].
 
 ### `word-building`
 - **Form:** Prefixes u- (negation), mis-, van- (bad), gjen- (again), sam- (together), for- (several meanings); suffixes -lig, -som, -bar, -løs, -fri, -messig, -aktig, -er (agent), -inne (dated feminine agent), plus the noun suffixes of `nominalisation`. Multi-part compounds with linking -s- or -e- [I].
@@ -1179,70 +1190,70 @@ chunks; there are no invented example sentences.
 - **Use:** Adding, contrasting, conceding and concluding in argument texts and discussion. imidlertid is formal and often sits after the verb rather than first [I]; for (because) is written-formal.
 - **Pitfalls:** English, Spanish, Portuguese and French speakers forget inversion after an adverb connector (verb third); learners invert after og or men, which do not trigger inversion. Hindi speakers put the verb last after fordi correctly but also after adverbs. Chinese speakers pair connectors (fordi ... så) as in yīnwèi ... suǒyǐ, which is redundant [I].
 - **Teach and prove:** Choose-the-connector; reorder-the-words after a connector; typed paragraph joining. One productive use = one adverb connector with correct inversion in a typed text.
-- **Sources:** NRG, conjunctions and adverbs [I]; CEFR via `can-do.md`.
+- **Sources:** NRG, conjunctions and adverbs [I]; CEFR via `can-do.md` [V-doc: docs/curriculum/can-do.md].
 
 ### `concession-and-opposition`
 - **Form:** selv om (clause), til tross for (noun phrase; til tross for at + clause), riktignok ... men, likevel, uansett, på den ene siden / på den andre siden, derimot, tvert imot [I].
 - **Use:** Granting a point and then countering it in debate and essays.
 - **Pitfalls:** selv alone means "even" or "self"; learners drop om. til tross for directly before a clause (without at) is a frequent error. Spanish, Portuguese and French speakers look for a subjunctive after selv om; English speakers confuse derimot (on the other hand, in contrast) with tvert imot (on the contrary) [I].
 - **Teach and prove:** Choose-the-form (selv om / til tross for / til tross for at); typed transform joining two claims. One productive use = one correct concessive structure in a typed or spoken answer.
-- **Sources:** NRG, concessive clauses [I]; CEFR via `can-do.md`.
+- **Sources:** NRG, concessive clauses [I]; CEFR via `can-do.md` [V-doc: docs/curriculum/can-do.md].
 
 ### `facilitating-a-discussion`
 - **Form:** Lexical items and short chunks: innspill (input), tanker, enig, uenig, bygge videre på, hva med, noen flere, runde (a round of comments) [I].
 - **Use:** Inviting others, linking to their ideas and keeping a group discussion going at school, work and in voluntary groups.
-- **Pitfalls:** Direct imperatives to invite people sound bossy; learners whose languages use honorific invitations (Hindi, Chinese) may sound overly formal, while direct naming of people can sound pushy [I].
+- **Pitfalls:** Direct imperatives to invite people sound bossy; learners used to honorific invitations may sound overly formal, while direct naming of people can sound pushy [I; behaviour-based, not tied to any nationality].
 - **Teach and prove:** Scene target in a group discussion; choose the fitting move. One productive use = one appropriate facilitating move in a scene.
-- **Sources:** CEFR Companion Volume, mediation scales, via `can-do.md`; chunks [I].
+- **Sources:** CEFR Companion Volume, mediation scales, via `can-do.md` [V-doc: docs/curriculum/can-do.md]; chunks [I].
 
 ### `hedging-and-nuance`
 - **Form:** nok (probably, after the finite verb), vel (I suppose, seeking agreement), kanskje, sannsynligvis, trolig, antakelig, muligens, visstnok; modals kan, må, skal ha (`modal-perfect-hearsay`); virke, se ut til [I].
 - **Use:** Softening claims in discussion and writing; Norwegian discussion style values cautious claims [I].
 - **Pitfalls:** nok as an adverb (probably) against nok as a quantity (enough): position decides. English speakers put kanskje before the verb in main clauses (verb third). Learners from all backgrounds over-hedge, stacking several adverbs. Chinese and Hindi speakers miss the attitude of vel [I].
 - **Teach and prove:** Choose the hedge for a level of certainty; place nok and vel correctly in reorder items. One productive use = one correctly placed hedge in a typed or spoken answer.
-- **Sources:** NRG, sentence adverbs and modal particles [I]; CEFR via `can-do.md`.
+- **Sources:** NRG, sentence adverbs and modal particles [I]; CEFR via `can-do.md` [V-doc: docs/curriculum/can-do.md].
 
 ### `online-collaboration`
 - **Form:** Items of shared online work: innspill, kommentar, tråd, delt dokument, endring, forslag, legge til, enig med [I].
 - **Use:** Linking one's contribution to others' in shared documents and chats, and handling disagreement in writing.
 - **Pitfalls:** Over-formal comments (letter style) sound distant; very short comments can sound curt. English loans (deadline, update) are common but learners over-use them [I].
 - **Teach and prove:** Scene target (reply in a shared-document thread); choose the fitting reply. One productive use = one appropriate written contribution in a scene.
-- **Sources:** CEFR Companion Volume, online interaction scales, via `can-do.md`; items [I].
+- **Sources:** CEFR Companion Volume, online interaction scales, via `can-do.md` [V-doc: docs/curriculum/can-do.md]; items [I].
 
 ### `polite-disagreement`
-- **Form:** ikke helt enig, tja, jo men, er du sikker på, jeg ser det litt annerledes; jo as the contradicting answer to a negative question [I].
+- **Form:** Single words and labels: *enig* with *ikke helt*, the hesitation *tja*, the downtoner *litt*, *annerledes* (differently), *sikker* in a checking question, *men* after a concession; *jo* as the contradicting answer to a negative question [I].
 - **Use:** Disagreeing in a consensus-minded culture: direct about facts, careful about people, often through a question [V-doc docs/curriculum/nb.md row, itself I]. Norwegian workplace hierarchy is flat; disagreeing with a manager is normal if polite [I].
-- **Pitfalls:** Speakers from more indirect traditions (often Chinese and Hindi learners) may find the directness about facts blunt and avoid disagreeing; speakers used to animated debate (Spanish, Portuguese, French learners may be) can sound aggressive [I; a tendency, not a rule]. Using ja instead of jo after a negative question is a grammar error for everyone.
+- **Pitfalls:** Learners used to indirect disagreement may find the directness about facts blunt and avoid disagreeing; learners used to animated, overlapping debate can sound aggressive [I; behaviour-based, not tied to any nationality]. Using ja instead of jo after a negative question is a grammar error for everyone.
 - **Teach and prove:** Scene target (disagree with a colleague); choose-the-response; jo vs ja items. One productive use = one appropriate disagreement move in a scene.
-- **Sources:** CEFR via `can-do.md`; cultural note [I].
+- **Sources:** CEFR via `can-do.md` [V-doc: docs/curriculum/can-do.md]; cultural note [I].
 
 ### `reformulating`
 - **Form:** altså, det vil si (dvs.), med andre ord, jeg mener, eller rettere sagt, sagt på en annen måte [I].
 - **Use:** Clarifying, correcting oneself and rephrasing for a listener.
 - **Pitfalls:** altså has several uses (so, that is, I mean); learners use it only as "therefore". English speakers translate "I mean" literally in every position [I].
 - **Teach and prove:** Choose-the-marker; Say-it with a rephrase scene. One productive use = one reformulation with a fitting marker in a spoken or typed scene.
-- **Sources:** CEFR via `can-do.md`; markers [I].
+- **Sources:** CEFR via `can-do.md` [V-doc: docs/curriculum/can-do.md]; markers [I].
 
 ### `relaying-detailed-arguments`
 - **Form:** Reporting verbs hevde, påstå, mene, understreke, peke på, argumentere for, mene at; ifølge; at-clauses with subordinate word order (sentence adverb before the verb); optional tense backshift [I].
 - **Use:** Passing on arguments from a text or meeting in one's field, attributing each claim.
 - **Pitfalls:** påstå implies doubt about the claim, unlike neutral hevde or mene; English speakers use påstå for "state" [I]. Main-clause order inside at-clauses (ikke after the verb) for English, Spanish, Portuguese and French speakers.
 - **Teach and prove:** Mediation task: summarise a text with attributions; choose the reporting verb by stance. One productive use = one correctly attributed claim with correct at-clause order.
-- **Sources:** CEFR Companion Volume, mediation scales, via `can-do.md`; verbs [I].
+- **Sources:** CEFR Companion Volume, mediation scales, via `can-do.md` [V-doc: docs/curriculum/can-do.md]; verbs [I].
 
 ### `structuring-an-argument`
 - **Form:** for det første, dernest, deretter, på den ene siden, på den andre siden, for og imot, avslutningsvis, konklusjon, drøfte (the essay verb: to discuss) [I].
 - **Use:** Argument texts and spoken presentations; the B1–B2 Norskprøven writing task asks for an opinion text [I].
 - **Pitfalls:** Learners list arguments without signposts, or use English-style signposts translated literally. Inversion after fronted signposts (`argument-connectors`) [I].
 - **Teach and prove:** Order the paragraph parts; typed argument text with a frame. One productive use = a typed argument with introduction, two weighed points and conclusion.
-- **Sources:** CEFR via `can-do.md`; Norskprøven B1–B2 writing task [I].
+- **Sources:** CEFR via `can-do.md` [V-doc: docs/curriculum/can-do.md]; Norskprøven B1–B2 writing task [I].
 
 ### `verb-noun-collocations`
 - **Form:** ta en beslutning / avgjørelse, fatte et vedtak, ta hensyn til, legge vekt på, stille et spørsmål, holde et foredrag, ta kontakt, ta ansvar, gjøre en innsats [I].
 - **Use:** Fixed verb-noun pairs of everyday and written Norwegian; the verb cannot be swapped.
 - **Pitfalls:** English speakers say *lage en beslutning (make a decision) and *gi et foredrag; French speakers transfer faire and say *gjøre et spørsmål for stille et spørsmål; Spanish and Portuguese speakers transfer tomar as ta, which often works (ta en beslutning) and sometimes does not [I]. Chinese and Hindi speakers use a general verb (gjøre, ha) for all pairs.
 - **Teach and prove:** Choose the verb for a noun; typed fill-blank. One productive use = one correct collocation in a typed answer.
-- **Sources:** CEFR via `can-do.md`; collocations [I].
+- **Sources:** CEFR via `can-do.md` [V-doc: docs/curriculum/can-do.md]; collocations [I].
 
 ### `professional-writing-register`
 - **Form:** Work emails with Hei plus first name, closings Vennlig hilsen or Med vennlig hilsen (mvh), du throughout; applications (søknad) and CVs; reports in plain style [I]. The language act requires public bodies to communicate "på eit klart og korrekt språk som er tilpassa målgruppa" (§ 9) [V lovdata].
@@ -1300,28 +1311,28 @@ chunks; there are no invented example sentences.
 - **Use:** Reports, essays, lectures and the Norskprøven C1 test [I].
 - **Pitfalls:** False friends: konsekvent (consistent, not "consequently"), eventuelt (possibly, if applicable), aktuell (relevant), kritikk (also review); drøfte (discuss pros and cons, not "drift") [I]. Latin-root transfer helps Spanish, Portuguese and French speakers but leads to calques.
 - **Teach and prove:** Match word to meaning; choose by register; typed fill-blank in an academic frame. One productive use = correct use in a typed academic paragraph.
-- **Sources:** CEFR via `can-do.md`; Norskprøven C1 [I]; word list [I].
+- **Sources:** CEFR via `can-do.md` [V-doc: docs/curriculum/can-do.md]; Norskprøven C1 [I]; word list [I].
 
 ### `proverbs-and-references`
 - **Form:** Common proverbs and references named as labels: Asbjørnsen and Moe's folk tales (Askeladden, De tre bukkene Bruse), Ibsen, Prøysen's Teskjekjerringa, Egner's Kardemomme by [V-doc docs/content-sources/by-language/germanic-nordic.md §5.1], Janteloven (from Sandemose, 1933) [I], dugnad, 17. mai [I]. Proverbs themselves are quoted only from a cited source in content.
 - **Use:** Recognising what natives allude to in conversation, media and humour.
 - **Pitfalls:** Translating a reference literally and missing the allusion; presenting Janteloven or koselig as national character rather than as ideas Norwegians discuss [V-doc docs/languages/nb.md §6]. All learner backgrounds.
 - **Teach and prove:** Recognition: match the reference to its source and meaning; explain it in a mediation item. One productive use = one reference correctly explained or used in a scene.
-- **Sources:** CEFR via `can-do.md`; references [V-doc germanic-nordic.md §5.1; docs/languages/nb.md §6]; Janteloven date [I].
+- **Sources:** CEFR via `can-do.md` [V-doc: docs/curriculum/can-do.md]; references [V-doc germanic-nordic.md §5.1; docs/languages/nb.md §6]; Janteloven date [I].
 
 ### `synonym-precision`
 - **Form:** Near-synonym sets: viktig / vesentlig / avgjørende; øke / stige / vokse; begynne / starte / innlede; slutte / stoppe / avslutte; mene / synes / tro; forskjell / ulikhet [I]. Band about ranks 5,000–8,000 [V-doc docs/curriculum/nb.md §3].
 - **Use:** Choosing the word with the right meaning, register and collocation (stige for prices and water, vokse for living things and economies) [I].
 - **Pitfalls:** mene, synes and tro for opinion: synes for personal experience, tro for belief or guess, mene for a considered view; English "think" maps to all three [I]. Spanish, Portuguese and French speakers choose the Latinate member (starte, avslutte) everywhere.
 - **Teach and prove:** Choose-the-word in a frame; explain the difference. One productive use = one correctly chosen near-synonym in a typed answer.
-- **Sources:** CEFR via `can-do.md`; sets [I].
+- **Sources:** CEFR via `can-do.md` [V-doc: docs/curriculum/can-do.md]; sets [I].
 
 ### `colloquial-lexicon`
-- **Form:** Informal words: digg, teit, kjip, sykt and drit- as intensifiers, fett (cool, Eastern youth), kos and koselig, chille [I]. Generational and regional colouring. Band outside the main frequency targets; drawn from the Okiri clip pool [V-doc docs/curriculum/nb.md §3].
+- **Form:** Informal words: digg, teit, kjip, sykt and drit- as intensifiers, fett (cool, Eastern youth), kos and koselig, chille [I]. Generational and regional colouring. Drawn from bands 5–7 of the subtitle ranking where the written profile is much lower (spoken-only words) [V-doc: docs/curriculum/frequency/nb.md, Lessons and feed]; the Okiri clip pool re-ranks them later.
 - **Use:** Films, series, youth speech and chat; mostly recognition.
 - **Pitfalls:** Using dated slang or slang in formal contexts; reading drit- and sykt literally (dirt, sick) instead of as intensifiers. English speakers misread sykt as illness [I].
 - **Teach and prove:** Recognition: match word to meaning and register; informal scene for optional production. One productive use = one appropriate colloquial word in an informal scene.
-- **Sources:** CEFR via `can-do.md`; words [I].
+- **Sources:** CEFR via `can-do.md` [V-doc: docs/curriculum/can-do.md]; words [I].
 
 ### `expressive-intonation`
 - **Form:** Pitch range, timing and final movement for surprise, irony, impatience and emphasis, layered on the dialect's own melody and the tonal accents [I].
@@ -1349,56 +1360,56 @@ chunks; there are no invented example sentences.
 - **Use:** Arguing a case at length, anticipating objections; Norwegian public debate values factual tone over rhetoric [I].
 - **Pitfalls:** Overstatement reads as aggressive; long rhetorical build-ups read as evasive. Tendencies across all backgrounds, sharper for learners from debate cultures that value rhetoric [I].
 - **Teach and prove:** Scene target (debate a proposal); typed persuasive text. One productive use = an argued position that anticipates one objection, spoken or typed.
-- **Sources:** CEFR via `can-do.md`; items [I].
+- **Sources:** CEFR via `can-do.md` [V-doc: docs/curriculum/can-do.md]; items [I].
 
 ### `explaining-cultural-references`
 - **Form:** Reference items: dugnad, friluftsliv, allemannsretten, koselig, matpakke, hytte, 17. mai, russ, Janteloven [I]; defining structures (en type, det vil si, som betyr).
 - **Use:** Explaining Norwegian culture to outsiders, and outsiders' culture to Norwegians.
 - **Pitfalls:** Turning positive ideas into clichés or national character [V-doc docs/languages/nb.md §6]; translating instead of explaining. All backgrounds.
 - **Teach and prove:** Mediation task: explain a reference to a named audience. One productive use = one accurate explanation in a typed or spoken mediation item.
-- **Sources:** CEFR mediation scales via `can-do.md`; sensitivity notes [V-doc docs/languages/nb.md §6]; items [I].
+- **Sources:** CEFR mediation scales via `can-do.md` [V-doc: docs/curriculum/can-do.md]; sensitivity notes [V-doc docs/languages/nb.md §6]; items [I].
 
 ### `idiomatic-fluency`
-- **Form:** Idioms and fixed expressions as units, for example ha is i magen (stay calm), ta seg vann over hodet (take on too much), hoppe i det [I]; particle verbs and particles in natural use.
+- **Form:** Idioms and fixed expressions as units, quoted only from a Bokmålsordboka expression entry, for example *ha is i magen* (stay calm; [V, https://ord.uib.no/bm/article/103845.json, read 2026-12-09]) and *ta seg vann over hodet* (take on more than one can manage; [V, https://ord.uib.no/bm/article/106192.json, read 2026-12-09]); particle verbs and particles in natural use.
 - **Use:** Natural speech without searching for words; idioms carry register.
 - **Pitfalls:** Literal translation of own-language idioms (English, Spanish, Portuguese, French, Hindi and Chinese calques alike); mixing two idioms; using a dated idiom [I].
 - **Teach and prove:** Choose the idiom for a situation; complete the idiom; Say-it. One productive use = one idiom used correctly in context.
-- **Sources:** CEFR via `can-do.md`; idioms [I].
+- **Sources:** CEFR via `can-do.md` [V-doc: docs/curriculum/can-do.md]; idioms [I].
 
 ### `irony-and-understatement`
 - **Form:** Understatement as praise: ikke så verst, ikke dumt, greit nok, helt ok; irony with sikkert, jaså, ja da; a flat tone carries the irony [I].
 - **Use:** Dry irony and understatement are common in Norwegian talk and media [I].
-- **Pitfalls:** Taking understatement literally (ikke så verst heard as lukewarm); Spanish, Portuguese, Hindi and Chinese speakers may expect more explicit praise; English speakers (especially British) find it familiar [I]. Overdoing irony in writing.
+- **Pitfalls:** Taking understatement literally (ikke så verst heard as lukewarm); learners used to explicit praise may miss it, while learners used to understatement find it familiar [I; behaviour-based, not tied to any nationality]. Overdoing irony in writing.
 - **Teach and prove:** Listen-and-choose the real meaning; online comment items. One productive use = one appropriate understatement in a scene.
-- **Sources:** CEFR via `can-do.md`; forms [I].
+- **Sources:** CEFR via `can-do.md` [V-doc: docs/curriculum/can-do.md]; forms [I].
 
 ### `steering-a-discussion`
 - **Form:** Meeting items: ordstyrer, referent, dagsorden, sak, eventuelt (the any-other-business item), oppsummere, gå videre, taletid [I].
 - **Use:** Chairing meetings in workplaces, associations and housing cooperatives, which follow a common meeting format [I].
 - **Pitfalls:** eventuelt as an agenda item is unknown to learners; over-direct steering sounds authoritarian in a flat-hierarchy setting [I]. All backgrounds.
 - **Teach and prove:** Scene target (chair a meeting item); choose the steering move. One productive use = one appropriate steering move in a scene.
-- **Sources:** CEFR mediation scales via `can-do.md`; meeting items [I].
+- **Sources:** CEFR mediation scales via `can-do.md` [V-doc: docs/curriculum/can-do.md]; meeting items [I].
 
 ### `storytelling-and-anecdote`
 - **Form:** Historic present in narration, plutselig, og så, liksom and bare as quotatives, direct speech with sa han / sa hun after the quote [I].
 - **Use:** Vivid anecdotes with timing and listener involvement.
 - **Pitfalls:** Switching tense unintentionally; quotative liksom over-used; English speakers translate "like" directly [I]. Chinese speakers omit tense entirely.
 - **Teach and prove:** Spoken scene (tell an anecdote); order story parts. One productive use = a spoken anecdote with consistent tense and one quotative.
-- **Sources:** CEFR via `can-do.md`; forms [I].
+- **Sources:** CEFR via `can-do.md` [V-doc: docs/curriculum/can-do.md]; forms [I].
 
 ### `synthesis-of-sources`
 - **Form:** ifølge, viser til, henviser til, derimot hevder, både ... og, mens, reporting verbs (`relaying-detailed-arguments`), citation conventions [I].
 - **Use:** Combining several sources into one account with each claim attributed, as in study and work reports.
 - **Pitfalls:** Losing attribution (plagiarism risk); overusing ifølge; at-clause word order [I]. All backgrounds.
 - **Teach and prove:** Mediation task: two short texts into one summary with attributions. One productive use = one typed synthesis with every claim attributed.
-- **Sources:** CEFR mediation scales via `can-do.md`; items [I].
+- **Sources:** CEFR mediation scales via `can-do.md` [V-doc: docs/curriculum/can-do.md]; items [I].
 
 ### `wordplay-and-humour`
 - **Form:** Puns on compounds and homographs, dialect humour, satire formats on NRK and TV 2 [I].
 - **Use:** Recognising jokes in media and conversation; humour about dialects is never at the speaker's expense in Okiri's own voice [V-doc docs/languages/nb.md §6].
 - **Pitfalls:** Missing the pun because a compound is read one way; taking satire literally; dialect jokes misread as mockery. All backgrounds [I].
 - **Teach and prove:** Recognition: explain why it is funny; match pun to the two meanings. Recognition-weighted; one productive use = one explained pun.
-- **Sources:** CEFR via `can-do.md`; sensitivity notes [V-doc docs/languages/nb.md §6]; formats [I].
+- **Sources:** CEFR via `can-do.md` [V-doc: docs/curriculum/can-do.md]; sensitivity notes [V-doc docs/languages/nb.md §6]; formats [I].
 
 ### `written-cohesion`
 - **Form:** Reference words dette, denne, det, slik, førstnevnte / sistnevnte, henholdsvis; connectors (`argument-connectors`); the first position of each sentence as the link to the previous one [I].
@@ -1412,28 +1423,28 @@ chunks; there are no invented example sentences.
 - **Use:** Moving between formal, neutral and informal Norwegian as the situation changes; in Norway the neutral register covers most situations [I].
 - **Pitfalls:** Learners stay in one register; using De sounds old-fashioned or ironic; mixing spoken dem into writing [I]. All backgrounds, especially Hindi, Chinese, Spanish, Portuguese and French speakers used to marked formal address.
 - **Teach and prove:** Rewrite a text for another audience; choose the register. One productive use = one appropriate register shift in a scene pair.
-- **Sources:** CEFR via `can-do.md`; map header (De recognition only) [V-doc docs/curriculum/nb.md].
+- **Sources:** CEFR via `can-do.md` [V-doc: docs/curriculum/can-do.md]; map header (De recognition only) [V-doc docs/curriculum/nb.md].
 
 ### `online-tone-and-register`
 - **Form:** Dialect spellings in informal writing (ka, ikkje, kke), emoji, hehe, mvh in emails, capitals as shouting [I].
 - **Use:** Adapting tone to platform and audience; written dialect is normal in informal online writing [I].
 - **Pitfalls:** Copying dialect spellings into formal texts; misreading short replies as rude [I]. All backgrounds.
 - **Teach and prove:** Choose the reply for a platform; rewrite a message. One productive use = one platform-appropriate message.
-- **Sources:** CEFR online scales via `can-do.md`; items [I].
+- **Sources:** CEFR online scales via `can-do.md` [V-doc: docs/curriculum/can-do.md]; items [I].
 
 ### `strong-language-awareness`
 - **Form:** Swear words and their rough strength: dritt, faen, jævla, helvete, satan, and stronger insults; most common Norwegian swear words come from religion (the devil, hell) [I].
 - **Use:** Understanding the strength of what is heard in series and conversation; recognition only, never required in production.
 - **Pitfalls:** English speakers translate faen as a stronger word than its common use; learners from all backgrounds use swear words in the wrong company [I].
 - **Teach and prove:** Recognition: rank by strength, match to situation. Recognition only.
-- **Sources:** CEFR via `can-do.md`; items [I].
+- **Sources:** CEFR via `can-do.md` [V-doc: docs/curriculum/can-do.md]; items [I].
 
 ### `literary-and-journalistic-register`
 - **Form:** Preterite narration, inverted quotation tags (sa han), ingress (lead) and nominal headlines, ifølge; literature in both written standards (Jon Fosse writes Nynorsk) [I].
 - **Use:** Reading literary prose and quality journalism.
 - **Pitfalls:** Reading headline ellipsis as an error; not recognising Nynorsk in literature [I]. All backgrounds.
 - **Teach and prove:** Recognition: identify text type and features; summarise. Recognition-weighted; one productive use = one typed summary of a feature or article.
-- **Sources:** CEFR via `can-do.md`; items [I].
+- **Sources:** CEFR via `can-do.md` [V-doc: docs/curriculum/can-do.md]; items [I].
 
 ### `multiethnolect-awareness`
 - **Form:** Features of the urban multiethnolect of younger Oslo speakers: loanwords such as wolla, jalla, sjofe; non-V2 order after a fronted adverbial; generalised en [I]. Described as a variety, not an error; the popular pejorative label is not used in Okiri's voice [V-doc docs/languages/nb.md §6].
@@ -1466,7 +1477,7 @@ chunks; there are no invented example sentences.
 ## C2
 
 ### `older-norms-and-riksmaal`
-- **Form:** Riksmål today is a conservative variant of Bokmål with no official status, normed privately by Det Norske Akademi for Språk og Litteratur since 1953 [V snl.no]. Key dates: 1907 and 1917 spelling reforms, 1929 renaming of riksmål and landsmål to bokmål and nynorsk, 1938 reform, 1981 reform admitting many riksmål forms as optional, 2005 reform [V snl.no]. Older Dano-Norwegian features as labels: capitalised nouns, aa for å, soft consonant spellings (b, d, g after vowels), forms such as efter, nu, sne [I].
+- **Form:** Riksmål today is a conservative variant of Bokmål with no official status, normed privately by Det Norske Akademi for Språk og Litteratur since 1953 [V snl.no]. Key dates: the 1907 spelling reform [I, not on the SNL page]; the 1917 reform, 1929 renaming of riksmål and landsmål to bokmål and nynorsk, 1938 reform, 1981 reform admitting many riksmål forms as optional, 2005 reform [V snl.no, for 1917 to 2005 and the 1953 Akademi fact]. Older Dano-Norwegian features as labels: capitalised nouns, aa for å, soft consonant spellings (b, d, g after vowels), forms such as efter, nu, sne [I].
 - **Use:** Reading older literature (Ibsen, the original folk-tale texts), conservative newspapers and writers, and understanding why spellings vary [V-doc docs/content-sources/by-language/germanic-nordic.md §5.1].
 - **Pitfalls:** Learners copy older forms into their own Bokmål, or think modern Bokmål is "wrong" against riksmål; learners who know Danish confuse Dano-Norwegian with modern Danish [I]. All backgrounds.
 - **Teach and prove:** Recognition only: match older forms to modern Bokmål; date a text by its spelling.
@@ -1484,14 +1495,14 @@ chunks; there are no invented example sentences.
 - **Use:** Choosing words that carry the intended stance; recognising slant in others' words.
 - **Pitfalls:** Using a loaded word unaware of its charge; all backgrounds. Sensitive topics need balanced framing [V-doc docs/languages/nb.md §6].
 - **Teach and prove:** Rank words by connotation; rewrite neutrally. One productive use = one neutral rewrite of a loaded phrase in a typed item.
-- **Sources:** CEFR via `can-do.md`; examples [I]; sensitivity notes [V-doc docs/languages/nb.md §6].
+- **Sources:** CEFR via `can-do.md` [V-doc: docs/curriculum/can-do.md]; examples [I]; sensitivity notes [V-doc docs/languages/nb.md §6].
 
 ### `rare-and-literary-lexicon`
 - **Form:** Literary and dated words: ei as a negation (not), hin (that, yonder), thi (for, because), sedvane, anselig [I]. Beyond ~8,000 lemmas [V-doc docs/curriculum/nb.md §3].
 - **Use:** Reading literature, essays and older texts.
 - **Pitfalls:** Taking ei for the feminine article; using dated words in modern writing [I]. All backgrounds.
 - **Teach and prove:** Recognition: match to modern equivalent. Recognition-weighted; one productive use = one correct paraphrase into modern Bokmål.
-- **Sources:** CEFR via `can-do.md`; words [I].
+- **Sources:** CEFR via `can-do.md` [V-doc: docs/curriculum/can-do.md]; words [I].
 
 ### `prosody-for-precision`
 - **Form:** Control of stress, tonal accent, rhythm and intonation together to signal fine distinctions (contrast, irony, scope of negation) [I].
@@ -1505,56 +1516,56 @@ chunks; there are no invented example sentences.
 - **Use:** Following any Norwegian speaker; dialects are used everywhere in public life [V-doc docs/languages/nb.md §0, itself I].
 - **Pitfalls:** Treating unfamiliar dialects as errors or as another language; all backgrounds [I].
 - **Teach and prove:** Recognition only: listening items tagged by dialect area. Not scored for production (D8).
-- **Sources:** CEFR via `can-do.md`; dialect notes [I].
+- **Sources:** CEFR via `can-do.md` [V-doc: docs/curriculum/can-do.md]; dialect notes [I].
 
 ### `allusion-and-wordplay`
 - **Form:** Allusions to folk tales, literature, songs, advertising and political quotes; wordplay on compounds, dialect forms and Bokmål/Nynorsk pairs [I].
 - **Use:** Understanding and making sophisticated allusions in conversation and writing.
 - **Pitfalls:** Missing an allusion; forcing wordplay into formal texts [I]. All backgrounds.
 - **Teach and prove:** Explain the allusion; recognition items. One productive use = one explained allusion or one apt allusion in a scene.
-- **Sources:** CEFR via `can-do.md`; [I].
+- **Sources:** CEFR via `can-do.md` [V-doc: docs/curriculum/can-do.md]; [I].
 
 ### `building-consensus`
 - **Form:** forankring (anchoring a decision), medvirkning, felles løsning, kompromiss, enighet, dugnad as a frame [I].
 - **Use:** Guiding complex discussions to agreement, central to Norwegian meeting culture [V-doc docs/curriculum/nb.md row, itself I].
 - **Pitfalls:** Pushing a decision too fast reads as disrespectful; never voting or deciding reads as weak. All backgrounds [I].
 - **Teach and prove:** Scene target (reach agreement in a meeting). One productive use = one consensus move that integrates two positions.
-- **Sources:** CEFR mediation scales via `can-do.md`; cultural note [I].
+- **Sources:** CEFR mediation scales via `can-do.md` [V-doc: docs/curriculum/can-do.md]; cultural note [I].
 
 ### `explaining-how-a-text-works`
 - **Form:** vinkling (news angle), framstilling, kilde, underforstått, ironisk, retorikk, slagside [I].
 - **Use:** Explaining how a text presents facts and arguments, including slant, understatement and irony.
 - **Pitfalls:** Summarising content instead of analysing technique; missing understatement [I]. All backgrounds.
 - **Teach and prove:** Mediation task: explain a text's angle. One productive use = one typed analysis naming one technique with evidence.
-- **Sources:** CEFR mediation scales via `can-do.md`; [I].
+- **Sources:** CEFR mediation scales via `can-do.md` [V-doc: docs/curriculum/can-do.md]; [I].
 
 ### `fine-modification`
 - **Form:** Degree words nokså, ganske, temmelig, litt, rimelig (colloquial "fairly"), relativt, særdeles, kjempe-; ikke helt, ikke akkurat; particles (`modal-particle-combinations`) [I].
 - **Use:** Conveying fine shades of meaning and stance.
 - **Pitfalls:** ganske can mean "quite" (fairly) or, in some uses, "completely"; English speakers misread it [I]. Spanish, Portuguese and French speakers overuse veldig.
 - **Teach and prove:** Rank degree words; choose for a precise meaning. One productive use = one precise modifier chosen correctly in a typed or spoken item.
-- **Sources:** CEFR via `can-do.md`; [I].
+- **Sources:** CEFR via `can-do.md` [V-doc: docs/curriculum/can-do.md]; [I].
 
 ### `genre-conventions`
 - **Form:** Report (sammendrag, innledning, drøfting, konklusjon), review (terningkast in the press), kronikk and debattinnlegg (op-eds), søknad, formal complex letters [I].
 - **Use:** Writing and reading the main genres to their conventions.
 - **Pitfalls:** Transferring first-language genre structure (long formal openings; English-style cover letters) [I]. All backgrounds.
 - **Teach and prove:** Order genre parts; typed text in a genre. One productive use = one typed text that follows its genre's structure.
-- **Sources:** CEFR via `can-do.md`; [I].
+- **Sources:** CEFR via `can-do.md` [V-doc: docs/curriculum/can-do.md]; [I].
 
 ### `managing-online-friction`
-- **Form:** Softening and repair items: misforstå, beklager, det var ikke ment sånn, emoji as tone markers [I].
+- **Form:** Softening and repair items as single forms: *misforstå*, *beklager*, *ment* (meant), *sånn*, emoji as tone markers [I].
 - **Use:** Anticipating and defusing misunderstandings and emotional reactions online.
 - **Pitfalls:** Over-apologising or escalating; misreading terse Norwegian messages as hostile [I]. All backgrounds.
 - **Teach and prove:** Scene target (defuse a thread). One productive use = one de-escalating reply.
-- **Sources:** CEFR online scales via `can-do.md`; [I].
+- **Sources:** CEFR online scales via `can-do.md` [V-doc: docs/curriculum/can-do.md]; [I].
 
 ### `self-repair-and-restructuring`
-- **Form:** altså, eller, nei vent, det jeg mener er, eller rettere sagt [I].
+- **Form:** Repair markers as single words and labels: *altså*, *eller*, *nei* + *vent*, *mener* in a "what I mean" frame, *rettere* (more precisely) [I].
 - **Use:** Restructuring around a difficulty so smoothly that listeners hardly notice.
 - **Pitfalls:** Restarting from the beginning; repairing in English. All backgrounds [I].
 - **Teach and prove:** Spoken scene with a planned gap. One productive use = one smooth self-repair in speech.
-- **Sources:** CEFR via `can-do.md`; [I].
+- **Sources:** CEFR via `can-do.md` [V-doc: docs/curriculum/can-do.md]; [I].
 
 ### `social-meaning-of-variation`
 - **Form:** What dialect, written standard (Bokmål, Nynorsk, riksmål) and sociolect signal; dialect loyalty; the legal equality of the two standards (språklova § 4) [V lovdata].
@@ -1568,11 +1579,11 @@ chunks; there are no invented example sentences.
 - **Use:** Understanding and producing the register of institutions and formal public speech.
 - **Pitfalls:** Mixing court levels; using everyday words in formal speech. All backgrounds [I].
 - **Teach and prove:** Rewrite into institutional register; recognition items. One productive use = one typed formal text in institutional register.
-- **Sources:** CEFR via `can-do.md`; [I].
+- **Sources:** CEFR via `can-do.md` [V-doc: docs/curriculum/can-do.md]; [I].
 
 ### `cross-cultural-mediation`
 - **Form:** Items for norms: likhet, likestilling, Janteloven, dugnad, uformell, beskjeden [I].
 - **Use:** Mediating between Norwegian and other communities, explaining norms of equality, informality and modesty.
 - **Pitfalls:** Stereotyping either side; presenting Norway as monoethnic (Sámi and national minorities) [V-doc docs/languages/nb.md §6].
 - **Teach and prove:** Mediation scene. One productive use = one balanced explanation of a norm.
-- **Sources:** CEFR mediation scales via `can-do.md`; sensitivity notes [V-doc docs/languages/nb.md §6].
+- **Sources:** CEFR mediation scales via `can-do.md` [V-doc: docs/curriculum/can-do.md]; sensitivity notes [V-doc docs/languages/nb.md §6].

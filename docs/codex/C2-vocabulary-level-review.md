@@ -42,8 +42,11 @@ register (`es-context-review.tsv`). No rank numbers are in the registers: the ra
   Not fixed. The reason column says which rewrite was drafted.
 
 **The vocabulary gate is therefore not closed for any of the eight.** Spanish remains the only pack with no open
-row. The validators still pass for all 18 language and level pairs, and the eight packs are byte-identical to
-Codex's delivery (the SHA-256 values in `C2-final-verification.md`).
+row. The validators still pass for all 18 language and level pairs. This review left the eight packs
+byte-identical to Codex's delivery (the SHA-256 values in `C2-final-verification.md`); the only later changes
+are the Q3 corrections (`docs/codex/Q3-corrections.md` on `claude/p24-codex-qa`): one Dutch rule, two Dutch
+items, one Spanish and one Italian probe stem, and the probe `mode` key. None of them touches a screened
+sentence except `nl` `alphabet-and-spelling-aloud.9` and `r-variants.p3`.
 
 ## Why the rewrites were drafted but not applied
 

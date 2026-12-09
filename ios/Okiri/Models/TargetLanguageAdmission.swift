@@ -18,6 +18,12 @@ nonisolated struct TargetLanguageProfile: Codable, Hashable, Sendable {
     /// Keys are TargetSurface raw values. A missing observation is unverified.
     let surfaces: [String: SurfaceEvidence]
 
+    var analyzer: String? {
+        guard let identifier = analyzerID?.trimmingCharacters(in: .whitespacesAndNewlines),
+              !identifier.isEmpty else { return nil }
+        return identifier
+    }
+
     static func normalizedCode(_ raw: String) -> String? {
         let code = raw.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
         guard (2...3).contains(code.utf8.count), code.utf8.allSatisfy({ (97...122).contains($0) }) else { return nil }
@@ -37,7 +43,7 @@ nonisolated extension TargetLanguageConfig {
             regionCode: "", relevanceLanguage: code, regionName: "",
             chartCategoryIds: [], shortsQueries: [], newsCategories: [], newsQueries: [:],
             newsApiLanguage: nil, asrLocale: nil, ttsLocale: nil,
-            tokenizerId: profile.analyzerID ?? "neutral-whitespace-v1",
+            tokenizerId: profile.analyzer ?? "neutral-whitespace-v1",
             bandEdges: [], vocabularyTargets: [:], supportByLevel: Self.sharedSupportDefaults,
             coverageWindows: nil, capabilities: profile.capabilities, profile: profile
         )
@@ -75,21 +81,24 @@ nonisolated struct TargetSurfaceAdmission: Hashable, Sendable {
     let configVersion: String?
     let packVersion: String?
     let measured: SurfaceEvidence
+    /// The observation is bound to this target and an eligible pack version.
+    let qualifiesAsEvidence: Bool
     let disableControl: RemoteSwitch?
     let disabledBySwitch: Bool
 
     /// These inputs are supplied by release and class policy owners.
     func access(releaseSelected: Bool, authorityGranted: Bool) -> Access {
-        Access(measuredReady: measured.status == .ready, disabledBySwitch: disabledBySwitch,
-               releaseSelected: releaseSelected, authorityGranted: authorityGranted)
+        Access(measuredReady: measured.status == .ready, qualifiesAsEvidence: qualifiesAsEvidence,
+               disabledBySwitch: disabledBySwitch, releaseSelected: releaseSelected, authorityGranted: authorityGranted)
     }
 
     struct Access: Hashable, Sendable {
         let measuredReady: Bool
+        let qualifiesAsEvidence: Bool
         let disabledBySwitch: Bool
         let releaseSelected: Bool
         let authorityGranted: Bool
-        var allowed: Bool { measuredReady && !disabledBySwitch && releaseSelected && authorityGranted }
+        var allowed: Bool { measuredReady && qualifiesAsEvidence && !disabledBySwitch && releaseSelected && authorityGranted }
     }
 }
 
@@ -105,35 +114,52 @@ nonisolated struct TargetAdmission: Hashable, Sendable {
     static func check(code: String, config: TargetLanguageConfig?,
                       effectiveConfig: RemoteConfig = RemoteConfigState.current,
                       allowsSynthetic: Bool = false) -> Self {
-        let profile = config?.profile
-        let bundled = config == .french
+        let code = TargetLanguageProfile.normalizedCode(code) ?? code
+        let matching = config?.code == code ? config : nil
+        let profile = matching?.profile
+        let bundled = matching == .french
+        let blockers = profileBlockers(code: code, config: config, bundled: bundled, allowsSynthetic: allowsSynthetic)
         let surfaces = TargetSurface.allCases.map { surface in
-            let measured = evidence(for: surface, config: config, bundled: bundled)
+            let measured = evidence(for: surface, config: matching, bundled: bundled)
             let control = surface.disableControl
             return TargetSurfaceAdmission(
                 target: code, surface: surface,
                 configVersion: profile?.configVersion ?? (bundled ? "bundled-fr" : nil),
                 packVersion: profile?.packVersion ?? (bundled ? "bundled-foundation-fr" : nil),
-                measured: measured, disableControl: control,
+                measured: measured, qualifiesAsEvidence: blockers.isEmpty, disableControl: control,
                 disabledBySwitch: control.map { !effectiveConfig.isOn($0) } ?? false
             )
         }
 
-        guard config != nil else { return Self(state: .unconfigured, reasons: ["Target configuration is missing"], surfaces: surfaces) }
+        guard config != nil else { return Self(state: .unconfigured, reasons: blockers, surfaces: surfaces) }
         if bundled { return Self(state: .available, reasons: [], surfaces: surfaces) }
 
+        let required = surfaces.filter {
+            TargetSurface.activationRequirements.contains($0.surface) && $0.measured.status != .ready
+        }
+        let reasons = blockers + required.map { $0.measured.reason }
+        return Self(state: reasons.isEmpty ? .available : .blocked, reasons: reasons, surfaces: surfaces)
+    }
+
+    private static func profileBlockers(code: String, config: TargetLanguageConfig?, bundled: Bool,
+                                        allowsSynthetic: Bool) -> [String] {
+        guard let config else { return ["Target configuration is missing"] }
+        guard config.code == code else { return ["Target configuration does not match this language"] }
+        if bundled { return [] }
+        guard let profile = config.profile else { return ["Versioned target profile is missing"] }
+        guard TargetLanguageProfile.normalizedCode(profile.code) == code,
+              !profile.configVersion.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+            return ["Target profile does not match this language or version"]
+        }
+
         var reasons = [String]()
-        if profile == nil { reasons.append("Versioned target profile is missing") }
-        if profile?.provenance == .synthetic && !allowsSynthetic {
+        if profile.provenance == .synthetic && !allowsSynthetic {
             reasons.append("Synthetic profile requires reviewed replacement")
         }
-        if profile?.packVersion?.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty != false {
+        if profile.packVersion?.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty != false {
             reasons.append("Reviewed content pack is missing")
         }
-        for row in surfaces where TargetSurface.activationRequirements.contains(row.surface) && row.measured.status != .ready {
-            reasons.append(row.measured.reason)
-        }
-        return Self(state: reasons.isEmpty ? .available : .blocked, reasons: reasons, surfaces: surfaces)
+        return reasons
     }
 
     private static func evidence(for surface: TargetSurface, config: TargetLanguageConfig?, bundled: Bool) -> SurfaceEvidence {
@@ -141,7 +167,7 @@ nonisolated struct TargetAdmission: Hashable, Sendable {
         if bundled { return bundledEvidence(for: surface, config: config) }
 
         switch surface {
-        case .segmentation where config.profile?.analyzerID?.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty != false:
+        case .segmentation where config.profile?.analyzer == nil:
             return SurfaceEvidence(status: .limited, reason: "Script analyser is missing. Plain source selection remains available")
         case .feed where !config.readiness.isFeedReady:
             let missing = LanguageReadiness.feedReadyRequirements.filter { !config.has($0) }.map(\.rawValue)

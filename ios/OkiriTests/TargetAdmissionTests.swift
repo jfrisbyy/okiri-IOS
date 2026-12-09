@@ -5,7 +5,7 @@ import Testing
 @MainActor
 struct TargetAdmissionTests {
     /// Engineering evidence only. No Korean curriculum, enrolment or provider has been reviewed.
-    private func profile(withPack: Bool) throws -> TargetLanguageConfig {
+    private func profile(withPack: Bool, analyzerID: String? = nil) throws -> TargetLanguageConfig {
         let raw = """
         {
           "code": "ko",
@@ -28,7 +28,10 @@ struct TargetAdmissionTests {
           }
         }
         """
-        let profile = try JSONDecoder().decode(TargetLanguageProfile.self, from: Data(raw.utf8))
+        var object = try #require(JSONSerialization.jsonObject(with: Data(raw.utf8)) as? [String: Any])
+        object["analyzerID"] = analyzerID
+        let encoded = try JSONSerialization.data(withJSONObject: object)
+        let profile = try JSONDecoder().decode(TargetLanguageProfile.self, from: encoded)
         return try #require(TargetLanguageConfig(profile: profile))
     }
 
@@ -53,7 +56,11 @@ struct TargetAdmissionTests {
         let scratch = ScratchDefaults()
         let registry: [TargetLanguageConfig] = [.french, config]
         let policy = AppStore(persistence: nil, languageRegistry: registry)
-        #expect(!policy.targetAdmission(code: "ko").available, "synthetic evidence is test-only")
+        let hidden = policy.targetAdmission(code: "ko")
+        #expect(!hidden.available, "synthetic evidence is test-only")
+        let measured = try #require(hidden.surfaces.first { $0.surface == .speak })
+        #expect(measured.measured.status == .ready)
+        #expect(!measured.access(releaseSelected: true, authorityGranted: true).allowed)
 
         let store = AppStore(persistence: scratch.defaults, languageRegistry: registry, allowsSyntheticLanguages: true)
         #expect(store.firstLaunchTargetOptions(native: .english).first { $0.code == "ko" }?.isSelectable == true)
@@ -77,7 +84,7 @@ struct TargetAdmissionTests {
     }
 
     @Test func optionalEvidenceAndFeedRequirementsStaySeparateFromActivation() throws {
-        let config = try profile(withPack: true)
+        let config = try profile(withPack: true, analyzerID: "  ")
         let admission = TargetAdmission.check(code: "ko", config: config, allowsSynthetic: true)
         #expect(admission.available)
         #expect(config.tokenizerId == "neutral-whitespace-v1")
@@ -90,15 +97,30 @@ struct TargetAdmissionTests {
         #expect(String(text[range]) == "한글")
     }
 
-    @Test func effectiveSpeechSwitchAndExternalDecisionsLeaveEnrollmentIntact() throws {
+    @Test func unrelatedEvidenceCannotAdmitAnotherTarget() throws {
+        let config = try profile(withPack: true)
+        let otherTarget = TargetAdmission.check(code: "am", config: config, allowsSynthetic: true)
+        #expect(!otherTarget.available)
+        let speaking = try #require(otherTarget.surfaces.first { $0.surface == .speak })
+        #expect(!speaking.access(releaseSelected: true, authorityGranted: true).allowed)
+    }
+
+    @Test func effectiveSpeechSwitchAndExternalDecisionsLeaveEnrollmentIntact() async throws {
         let config = try profile(withPack: true)
         let store = AppStore(persistence: nil, languageRegistry: [.french, config], allowsSyntheticLanguages: true)
         #expect(store.switchTargetLanguage(to: "ko"))
         let before = store.learnerLanguages
-        let enabled = try #require(RemoteConfigDecoding.decode(Data(#"{"v":1,"version":3,"switches":{"speech":true}}"#.utf8)))
-        let disabled = try #require(RemoteConfigDecoding.decode(Data(#"{"v":1,"version":4,"switches":{"speech":false}}"#.utf8)))
-        let on = store.targetAdmission(code: "ko", effectiveConfig: enabled.effective(channel: .testFlight))
-        let off = store.targetAdmission(code: "ko", effectiveConfig: disabled.effective(channel: .testFlight))
+        let replies = RemoteReplies([
+            Data(#"{"v":1,"version":3,"switches":{"speech":true}}"#.utf8),
+            Data(#"{"v":1,"version":4,"switches":{"speech":false}}"#.utf8),
+        ])
+        let remote = RemoteConfigStore(defaults: nil, transport: replies, channel: .testFlight, publishes: false)
+        #expect(await remote.refresh(force: true))
+        #expect(remote.current.version == 3 && remote.isOn(.speech))
+        let on = store.targetAdmission(code: "ko", effectiveConfig: remote.current)
+        #expect(await remote.refresh(force: true))
+        #expect(remote.current.version == 4 && !remote.isOn(.speech))
+        let off = store.targetAdmission(code: "ko", effectiveConfig: remote.current)
         let live = try #require(on.surfaces.first { $0.surface == .speak })
         let switchedOff = try #require(off.surfaces.first { $0.surface == .speak })
         #expect(live.measured == switchedOff.measured && switchedOff.disableControl == .speech)

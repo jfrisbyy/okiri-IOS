@@ -24300,9 +24300,9 @@
           "alts": [],
           "blank": "ventanilla",
           "en": "The woman at the counter asked me for the number. I handed it straight to her.",
-          "ex": "La señora de la ventanilla me pidió el número. Se lo pasé de mano en mano.",
+          "ex": "La señora de la ventanilla me pidió el número. Se lo di en la mano.",
           "exEn": "The woman at the counter asked me for the number. I handed it straight to her.",
-          "fr": "La señora de la ventanilla me pidió el número. Se lo pasé de mano en mano.",
+          "fr": "La señora de la ventanilla me pidió el número. Se lo di en la mano.",
           "id": "everyday-admin-vocab.3",
           "note": "Follow the steps in a routine bank or office visit. A cita reserves a time, a formulario collects information, and a firma confirms a document. Local forms use different terms for identification, so read the label on the particular form before filling it in.",
           "testable": true
@@ -24872,9 +24872,9 @@
           "alts": [],
           "blank": "patata",
           "en": "My grandfather's recipe says “patata.” I use the word papa for the same food.",
-          "ex": "En la receta de mi abuelo pone «patata». Yo uso la palabra papa para ese mismo alimento.",
+          "ex": "En la receta de mi abuelo dice «patata». Yo uso la palabra papa para ese mismo alimento.",
           "exEn": "My grandfather's recipe says “patata.” I use the word papa for the same food.",
-          "fr": "En la receta de mi abuelo pone «patata». Yo uso la palabra papa para ese mismo alimento.",
+          "fr": "En la receta de mi abuelo dice «patata». Yo uso la palabra papa para ese mismo alimento.",
           "id": "regional-lexical-variation.4",
           "note": "The same object can have several ordinary names. Infer the referent from the scene and learn the word used by the people speaking. A word can cross national borders and a speaker may use several forms. These examples name individual speakers and contexts.",
           "testable": false
@@ -25079,11 +25079,11 @@
         },
         {
           "alts": [],
-          "blank": "quedar",
-          "en": "I wrote to Ana in the morning. We decided to meet at the entrance at eight.",
-          "ex": "Le escribí a Ana por la mañana. Decidimos quedar en la entrada a las ocho.",
-          "exEn": "I wrote to Ana in the morning. We decided to meet at the entrance at eight.",
-          "fr": "Le escribí a Ana por la mañana. Decidimos quedar en la entrada a las ocho.",
+          "blank": "Quedamos en vernos",
+          "en": "I wrote to Ana in the morning. We agreed to meet at the entrance at eight.",
+          "ex": "Le escribí a Ana por la mañana. Quedamos en vernos en la entrada a las ocho.",
+          "exEn": "I wrote to Ana in the morning. We agreed to meet at the entrance at eight.",
+          "fr": "Le escribí a Ana por la mañana. Quedamos en vernos en la entrada a las ocho.",
           "id": "confusable-verb-pairs.6",
           "note": "Choose the Spanish verb by what happens in the scene. Pedir requests a thing or action and preguntar requests information. Volver is to return yourself; devolver returns an object. Tocar works for instruments and jugar for games. Reflexive forms can change the meaning of a verb.",
           "testable": true
@@ -25134,7 +25134,7 @@
         }
       ],
       "teaching": {
-        "commonMistake": "Me quedo en casa describes where I stay. Quedo con Ana a las siete arranges a meeting. Check what comes after the verb before translating it.",
+        "commonMistake": "Me quedo en casa describes where I stay. Quedamos en vernos a las siete arranges a meeting. Check what comes after the verb before translating it.",
         "contrast": [
           {
             "en": "I still have your book. I'm going to return it to you on Monday.",
@@ -25813,11 +25813,11 @@
         },
         {
           "alts": [],
-          "blank": "echo de menos",
-          "en": "My family writes to me a lot. Since I moved I've missed our family dinners.",
-          "ex": "Me escriben mucho desde casa. Desde que me mudé, echo de menos las cenas en familia.",
-          "exEn": "My family writes to me a lot. Since I moved I've missed our family dinners.",
-          "fr": "Me escriben mucho desde casa. Desde que me mudé, echo de menos las cenas en familia.",
+          "blank": "con la boca abierta",
+          "en": "I saw the ticket price. My jaw dropped.",
+          "ex": "Vi el precio de la entrada. Me quedé con la boca abierta.",
+          "exEn": "I saw the ticket price. My jaw dropped.",
+          "fr": "Vi el precio de la entrada. Me quedé con la boca abierta.",
           "id": "idioms.5",
           "note": "Some everyday expressions are understood as a whole. Use the outcome to decide whether the speaker means the literal action or an idiomatic one. Meter la pata can describe a mistake and tomar el pelo can mean teasing someone.",
           "testable": true
@@ -26887,11 +26887,11 @@
       "items": [
         {
           "alts": [],
-          "blank": "Qué buena pinta",
+          "blank": "Qué rico se ve",
           "en": "Ana posts a photo of her first loaf. I reply, “That looks great! How did you make it?”",
-          "ex": "Ana publica una foto de su primer pan. Le respondo: «¡Qué buena pinta! ¿Cómo lo hiciste?»",
+          "ex": "Ana publica una foto de su primer pan. Le respondo: «¡Qué rico se ve! ¿Cómo lo hiciste?»",
           "exEn": "Ana posts a photo of her first loaf. I reply, “That looks great! How did you make it?”",
-          "fr": "Ana publica una foto de su primer pan. Le respondo: «¡Qué buena pinta! ¿Cómo lo hiciste?»",
+          "fr": "Ana publica una foto de su primer pan. Le respondo: «¡Qué rico se ve! ¿Cómo lo hiciste?»",
           "id": "online-comments-and-replies.1",
           "note": "In an online reply, refer to the actual point raised by the previous person. Add a relevant experience, respond to the news or request clarification. A short reaction can work among friends. Check the addressee when several people are posting.",
           "testable": true
@@ -27008,7 +27008,7 @@
         "examples": [
           {
             "en": "Ana posts a photo of her first loaf. I reply, “That looks great! How did you make it?”",
-            "fr": "Ana publica una foto de su primer pan. Le respondo: «¡Qué buena pinta! ¿Cómo lo hiciste?»",
+            "fr": "Ana publica una foto de su primer pan. Le respondo: «¡Qué rico se ve! ¿Cómo lo hiciste?»",
             "note": "In an online reply, refer to the actual point raised by the previous person. Add a relevant experience, respond to the news or request clarification. A short reaction can work among friends. Check the addressee when several people are posting."
           },
           {

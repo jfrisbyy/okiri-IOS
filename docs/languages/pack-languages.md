@@ -38,6 +38,18 @@ cues or starter items; only `placement` is declared as a capability; probe ids l
 **Nothing is registered on the server.** `backend/supabase/functions/_shared/active_target_packs.json` stays
 empty: writing a pack there registers the target with the Edge Functions, which is part of switching it on.
 
+## Spanish B1 (Codex C6)
+
+`content/foundation/es-b1.json` (49 skills, 490 items, 147 probes; Codex C6 at `d95f371`, SHA-256 `b49a6e3c…` as published; `1ac31fe2…` here after the Q4 corrections) is
+loaded through the same path. `build_target_pack.py` appends a language's `<code>-b1.json` after its A1–A2 skills
+when the language is named in `B1_PACKS` (Spanish only: the German and Italian B1 files are drafts and stay on the
+Codex branch). It runs `validate_language_content.py … --level B1 --full`, which proves every B1 skill's A1/A2
+foundations are authored in the sibling pack, and refuses a B1 skill whose map prerequisite has no authored
+skill. The Spanish pack is content version 2: 152 concepts in the order A1, A2, B1; 42 of the 49 B1 concepts name
+an A1 or A2 prerequisite directly and the other 7 reach one through another B1 concept. B1 concepts are in the
+record and the placement bank; they are not in the first-run spine or the bridge seeded when reading opens
+(both stop at A2, as for French). The pack profile's `packVersion` is `2`; nothing else about Spanish's gate changed.
+
 ## What changed in the app
 
 - **`ios/Okiri/Services/LanguageCurriculum.swift`** (new): one language's concept map and content, built from a
@@ -80,7 +92,7 @@ otherwise): `ConjugationCard`, `CodeSwitchSegmenter.bundled`, `HeuristicTagger.t
 | Language | R1 device | R2 server | R3 lexicon | R4 TTS | R5 STT | R6 seeds | R7 content | Pack bundled | Vocabulary gate | Admission | Learnable |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | fr | pass | pass | pass | pass | pass | pass | pass | bundled curriculum | n/a | available | **yes (shipped)** |
-| es | pass | pass | **fail** | pass | pass | pass | pass | yes | closed (Codex) | blocked: no ready evidence | no |
+| es | pass | pass | **fail** | pass | pass | pass | pass | yes (A1–B1) | closed (Codex) | blocked: no ready evidence | no |
 | de | pass | pass | **fail** | pass | pass | pass | **fail** | no | open: 274 flagged | no profile | no |
 | it | pass | pass | **fail** | pass | pass | pass | **fail** | no | open: 250 flagged | no profile | no |
 | pt-BR (`pt`) | pass | pass | **fail** | pass | pass | pass | **fail** | no | open: 204 flagged | no profile | no |

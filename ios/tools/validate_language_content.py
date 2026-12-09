@@ -153,9 +153,14 @@ def validate(pack, language, concepts, level=None, full=False, sibling=None):
                 elif required_prior - sibling:
                     errors.append(f'{sid}: missing sibling prerequisites: ' + ', '.join(sorted(required_prior - sibling)))
                 if 'prerequisites' in skill:
+                    # Q4: a B1 skill names its direct prerequisites, which may be B1 skills (the order the app
+                    # unlocks in). They must resolve, through B1 ids, to exactly the mapped A1/A2 foundations.
                     named = skill['prerequisites']
-                    if not string_list(named) or len(named) != len(set(named)) or set(named) != required_prior:
-                        errors.append(f'{sid}: explicit prerequisites must match the mapped A1/A2 foundations')
+                    resolved = set()
+                    for parent in named if string_list(named) else ():
+                        resolved.update(prior_requirements(parent, concepts, (sid,)))
+                    if not string_list(named) or len(named) != len(set(named)) or resolved != required_prior:
+                        errors.append(f'{sid}: explicit prerequisites must resolve to the mapped A1/A2 foundations')
             except ValueError as error:
                 errors.append(f'{sid}: {error}')
         teaching = skill.get('teaching')

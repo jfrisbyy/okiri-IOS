@@ -152,6 +152,8 @@ def build(code, content_version):
             raise ValueError(f"{code}: {skill['id']} is {row['level']} in the map but sits in the other pack file")
         if is_b1 and any(p not in present for p in row["prerequisites"]):
             raise ValueError(f"{code}: B1 skill {skill['id']} has a prerequisite with no authored skill")
+        if is_b1 and skill.get("prerequisites", row["prerequisites"]) != row["prerequisites"]:
+            raise ValueError(f"{code}: B1 skill {skill['id']} names prerequisites that differ from the map")
         prerequisites = [p for p in row["prerequisites"] if p in present]
         dropped += [f"{skill['id']} -> {p}" for p in row["prerequisites"] if p not in present]
         teaching = skill["teaching"]

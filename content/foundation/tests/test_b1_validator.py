@@ -29,8 +29,14 @@ class B1Validation(unittest.TestCase):
         self.assertEqual(check(pack, 'es', self.tax, 'B1', sibling={'prior'}), [])
         self.assertIn('sample: missing sibling prerequisites: prior', check(pack, 'es', self.tax, 'B1', sibling=set()))
         self.assertIn('missing concepts: earlier', check(pack, 'es', self.tax, 'B1', True, {'prior'}))
+        # Q4: a direct B1 prerequisite is accepted when it resolves to the same A1/A2 foundations.
         pack['skills'][0]['prerequisites'] = ['earlier']
-        self.assertTrue(any('explicit prerequisites' in m for m in check(pack, 'es', self.tax, 'B1', sibling={'prior'})))
+        self.assertEqual(check(pack, 'es', self.tax, 'B1', sibling={'prior'}), [])
+        self.tax['other'] = Concept('grammar', 'A2', False)
+        for wrong in (['other'], ['earlier', 'other'], ['sample'], ['unknown'], ['earlier', 'earlier'], []):
+            pack['skills'][0]['prerequisites'] = wrong
+            problems = check(pack, 'es', self.tax, 'B1', sibling={'prior', 'other'})
+            self.assertTrue(any('sample: ' in m and m != [] for m in problems), wrong)
 
     def test_wrong_level_bad_edge_and_cycle(self):
         self.assertIn('sample: wrong level/category', V['validate'](fixture(), 'es', self.tax, 'A1'))

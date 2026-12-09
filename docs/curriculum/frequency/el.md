@@ -37,8 +37,8 @@ checksum in `version_pin` [V computed].
 | **wordfreq** (Robyn Speer) | Multi-genre word frequencies through a library | Subtitles, Wikipedia, web, news | Greek supported | Data CC BY-SA 4.0, code Apache 2.0 | [V] read 9 Dec 2026 | companion: cross-check for the written balance, through the library on the server; never exported as a bare CSV; data no longer updated |
 | **Okiri pool captions and Scribe transcripts** | Okiri's own counts | Okiri feed | grows | okiri-own | [V-doc: `docs/languages/el.md` §2.1] | companion now; **long-term primary** once ≥ 2M words exist (owner row O7) |
 | **Leipzig Corpora Collection** `ell_news_*`, `ell_wikipedia_2021`, `ell_newscrawl_2017` | Written news frequencies | News, Wikipedia | `ell_news_2023_10K`: 219,713 tokens, 36,136 types [V] | **Not cleared**: no licence file in the archive; terms page behind a bot challenge [V]; Wiktionary lists Leipzig as CC BY [V-doc] | [V] archive opened, terms not read | rejected until a person reads the terms (owner row O5) |
-| **SUBTLEX-GR** (Dimitropoulou et al. 2010) | Subtitle word frequencies, about 27M words | Subtitles | ~27M words [V via search, map §7] | not read | [I] | cross-check internal, if licensable |
-| **Hellenic National Corpus** (ILSP) | Balanced written corpus | Mixed | — | terms not read | [I] | rejected for now; ask ILSP |
+| **SUBTLEX-GR** (Dimitropoulou et al. 2010) | Subtitle word frequencies, about 27M words | Subtitles | 27,761,198 tokens, 597,540 types [V Dimitropoulou et al. 2010, https://www.frontiersin.org/article/10.3389/fpsyg.2010.00218/abstract, read 2026-12-09] | not read | [I] | cross-check internal, if licensable |
+| **Hellenic National Corpus** (ILSP) | Balanced written corpus | Mixed nearly 97 million words of written text [V HNC, https://hnc.ilsp.gr, read 2026-12-09] | free for research since June 2020 after registration, "all rights reserved" [V HNC, https://hnc.ilsp.gr, read 2026-12-09]; the linked Terms of Use not read | [I] |  rejected for now; ask ILSP |
 
 **Why FrequencyWords is primary** *(judgement)*: it is the only Greek list whose licence was read at
 the source and that is cleared for commercial use; it is spoken-like (subtitles), matching the feed;
@@ -81,7 +81,7 @@ artefacts), accents as typed by subtitlers.
 | **Leipzig Corpora Collection** `ell_news_*`, `ell_wikipedia_2021`, `ell_newscrawl_2017` | **Not cleared.** Archives download (opened `ell_news_2023_10K`: 219,713 tokens, 36,136 types, built 2024-12-05) [V], but the archive has no licence file and the terms page is behind a bot challenge that I did not get around [V]. Wiktionary lists Leipzig as CC BY [V-doc: `vocabulary-frequency-plan.md` §1.1] | Written-news comparison only after its terms are read by a person in a browser |
 | **SUBTLEX-GR** (Dimitropoulou et al. 2010) | Not read (distribution page did not respond on 8 Dec [V-doc: brief §2.1]) | Comparison, if licensable |
 | **Okiri pool captions and Scribe transcripts** | Okiri's own counts [V-doc: brief §2.1] | **Long-term primary** once ≥ 2M words exist; replaces FrequencyWords ranks for A1–B1 |
-| **Hellenic National Corpus (ILSP)** | Terms not read | Ask ILSP |
+| **Hellenic National Corpus (ILSP)** | Main page read 2026-12-09 (https://hnc.ilsp.gr): free for research, registration, all rights reserved; Terms of Use not read [V] | Ask ILSP |
 
 ## Licence obligations
 

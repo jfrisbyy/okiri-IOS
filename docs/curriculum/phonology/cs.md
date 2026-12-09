@@ -23,7 +23,7 @@ choice. Czech forms are single words or letters used as labels; the only Czech w
 are the ones quoted from Šimáčková et al. (2012), cited below as **JIPA 2012**.
 
 **Reference descriptions.** JIPA 2012, read today [V]. Named in it and not opened: Dankovičová
-(1997), "Czech", *JIPA* 27(1–2) 77–80, the earlier illustration; Palková (1997), *Fonetika a
+(1997), "Czech", *JIPA* 27(1–2) 77–80, doi:10.1017/S0025100300005442, the earlier illustration (bibliographic details [V Cambridge Core landing page, doi.org/10.1017/S0025100300005442, read 2026-12-09]; the text is paywalled and was not read, so no claim rests on it); Palková (1997), *Fonetika a
 fonologie češtiny* (PAL). The map's PAL, NES and SH references are [I].
 
 ---
@@ -83,7 +83,7 @@ Close to phonemic [I]. Rules the pronunciation card shows (interim notes §3, re
 - *d*, *t*, *n* before *i*, *í* and *ě* are the palatals *ď*, *ť*, *ň* (`palatal-consonants`);
   *ě* is not a vowel of its own: it marks the preceding palatal (*dě*, *tě*, *ně*), a /j/ after
   labials (*bě*, *pě*, *vě*) and /ɲɛ/ after *m* (*mě* said as *mně*) [I].
-- *ů* = *ú* (*ú* at the start of a root, *ů* elsewhere) [I]; JIPA 2012 lists both as /uː/ [V].
+- *ů* = *ú* (*ú* at the start of a root, *ů* elsewhere) [I]; JIPA 2012's vowel table lists only *ú* (in *úd*) and does not mention *ů*, so the equivalence is not checked against it.
 - *c* = /t͡s/; *ch* is one letter, alphabetised after *h*, and is /x/; *h* is voiced /ɦ/ [V for
   the values: JIPA 2012 consonant list].
 - Length is written with *čárka* (*á é í ó ú ý*) and *kroužek* (*ů*); *háček* marks *č ř š ž ě ď
@@ -156,7 +156,7 @@ Close to phonemic [I]. Rules the pronunciation card shows (interim notes §3, re
   greetings (`connected-speech-reductions`) are recognised, never required [I].
 - **Common Czech sound changes** (`common-czech-sound-changes`): prothetic *v-* before *o-* in
   frequent native words is lexicalised in Bohemian speech (*oči* ~ *voči*) [V: JIPA 2012]; *ej*
-  for *ý* (*dobrej*, *bejt*) and *ý*/*í* for *é* [I; SH, NES].
+  for *ý* (*dobrej*, *bejt*) [I; SH, NES]; *ý*/*í* for *é* in many native morphemes, Bohemian (*malý* for *malé*, *dýlka* for *délka*) [V JIPA 2012, doi:10.1017/S0025100312000102, read 2026-12-09].
 
 ---
 

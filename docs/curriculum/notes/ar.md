@@ -1778,6 +1778,14 @@ Say it before typing is proved.
 
 ## Sources
 
+- Unicode, read 2026-12-09 [V]: *Arabic* code chart U+0600–06FF, Unicode 18.0.0
+  (https://www.unicode.org/charts/PDF/U0600.pdf, saved and read locally: ARABIC-INDIC DIGIT ZERO
+  to NINE at U+0660–0669, ARABIC LETTER SUPERSCRIPT ALEF U+0670, ARABIC TATWEEL U+0640, harakat
+  U+064B–0652, hamza letters U+0621–0626); UAX #9, *Unicode Bidirectional Algorithm*, version
+  18.0.0, revision 52 (https://www.unicode.org/reports/tr9/: Arabic-Indic digits are bidi class
+  AN, and numbers keep left-to-right order inside right-to-left text). The shaping chapter was not
+  opened; "Unicode Arabic shaping [I]" tags stay [I].
+
 **Reference descriptions, from knowledge, not checked [I]:** Abdel-Massih, Abdel-Malek & Badawi,
 *A Reference Grammar of Egyptian Arabic*; Woidich (2006) *Das Kairenisch-Arabische*; Hinds &
 Badawi (1986) *A Dictionary of Egyptian Arabic*; Ryding (2005) *A Reference Grammar of Modern

@@ -68,16 +68,15 @@ are listed in `reviews/el.md`, "Post-review changes (migration)".
 
 **Reference descriptions** (full entries in §7):
 - **CGL:** the Centre for the Greek Language and its *Certificate of Attainment in Greek*
-  (*Πιστοποίηση Ελληνομάθειας*), six levels linked to the CEFR, A1 to C2; A1–B1 test the four
-  skills, B2–C2 add a use-of-language paper [V via secondary sources: SFU, UCLA and Greek
-  Ministry of Foreign Affairs pages]. **Every level placement attributed to CGL is from my
+  (*Πιστοποίηση Ελληνομάθειας*), six levels linked to the CEFR [I], A1 to C2; A1–B1 test the four
+  skills, B2–C2 add a use-of-language paper (grammar and vocabulary) [V CGL Guide to the examination, 2013, https://www.greek-language.gr/certification/sites/greeklanguage.gr.certification/files/guide.pdf, read 2026-12-09]. **Every level placement attributed to CGL is from my
   knowledge, tagged [I].** I found no official per-level word list [I] (verify).
 - **HMP:** Holton, Mackridge, Philippaki-Warburton, *Greek: A Comprehensive Grammar of the
   Modern Language* (Routledge), for description and terminology [I].
 - **TRI:** the Triantafyllidis tradition: *Νεοελληνική Γραμματική (της Δημοτικής)* and the
   *Λεξικό της Κοινής Νεοελληνικής*, both published online by the Centre for the Greek Language
-  (greek-language.gr, site responds) [I for contents].
-- **ARV:** Arvaniti's descriptions of Greek phonetics and intonation [I].
+  (greek-language.gr) [V Portal for the Greek Language, https://www.greek-language.gr, read 2026-12-09: the grammar PDF and the dictionary are listed; contents [I]].
+- **ARV:** Arvaniti's descriptions of Greek phonetics and intonation [I]; the 1999 JIPA illustration was read 2026-12-09 (see `phonology/el.md`), the intonation claims are not in it.
 - **MON:** the monotonic orthography as taught in Greek schools [I].
 - **FW:** letter and word frequencies computed today from FrequencyWords 2018 `el_50k`
   (OpenSubtitles counts, 1.14 billion letters) [V computed].
@@ -755,28 +754,30 @@ Owner rows from the review log (`reviews/el.md`, migration to STANDARD.md, 9 Dec
 ## 7. Sources
 
 - Arvaniti, A. (1999). Standard Modern Greek. *Journal of the International Phonetic
-  Association*, 29(2) (Illustrations of the IPA); Arvaniti, A. (2007). Greek phonetics: the
+  Association*, 29(2), 167–172 (Illustrations of the IPA). https://doi.org/10.1017/S0025100300006538
+  [V, full text read 2026-12-09]; Arvaniti, A. (2007). Greek phonetics: the
   state of the art. *Journal of Greek Linguistics*, 8. [I]
 - Centre for the Greek Language. *Certificate of Attainment in Greek* (Πιστοποίηση
   Ελληνομάθειας): six CEFR-linked levels, four skills at A1–B1 and an added use-of-language
-  paper at B2–C2 [V via secondary sources:
-  https://www.sfu.ca/hellenic-studies/about-us/greek-language/ellinomatheia.html ,
-  https://hellenic.ucla.edu/?p=1338 , and the candidate guide at
-  https://www.greek-language.gr/certification/sites/greeklanguage.gr.certification/files/guide.pdf
-  (listed in search; not opened)]. https://www.greek-language.gr [V responds]
+  paper at B2–C2 [V CGL Guide to the examination, January 2013, https://www.greek-language.gr/certification/sites/greeklanguage.gr.certification/files/guide.pdf,
+  read 2026-12-09; the CEFR link is [I]; the SFU page https://www.sfu.ca/hellenic-studies/about-us/greek-language/ellinomatheia.html
+  lists the six levels only, the UCLA page https://hellenic.ucla.edu/?p=1338 was behind a bot check]. https://www.greek-language.gr [V, read 2026-12-09]
 - Council of Europe (2020). *CEFR Companion volume*. (Via `can-do.md`.)
 - Dimitropoulou, M., Duñabeitia, J. A., Avilés, A., Corral, J., & Carreiras, M. (2010).
   Subtitle-based word frequencies as the best estimate of reading behavior: the case of Greek.
   *Frontiers in Psychology*, 1, 218. https://doi.org/10.3389/fpsyg.2010.00218 (SUBTLEX-GR, about
-  27 million words) [V via search]
+  27 million words) [V Dimitropoulou et al. 2010, https://www.frontiersin.org/article/10.3389/fpsyg.2010.00218/abstract, read 2026-12-09: 27,761,198 tokens, 597,540 types]
 - FrequencyWords (Hermit Dave), `content/2018/el/el_50k.txt`: MIT for the code; the lists are
   CC BY-SA 4.0 (README: "MIT License for code. CC-by-sa-4.0 for content.", read 9 Dec 2026) [V];
   counts from OpenSubtitles. https://github.com/hermitdave/FrequencyWords [V, read and counted
   today]
 - Holton, D., Mackridge, P., Philippaki-Warburton, I., & Spyropoulos, V. (2012). *Greek: A
   Comprehensive Grammar*. 2nd ed. Routledge. [I]
-- Triantafyllidis Institute (1941, reprinted). *Νεοελληνική Γραμματική (της Δημοτικής)*; (1998)
-  *Λεξικό της Κοινής Νεοελληνικής*. Online through the Portal for the Greek Language. [I]
+- Triantafyllidis, M. *Νεοελληνική Γραμματική (της Δημοτικής)* (1941, reprinted) [I for the year]; Institute of
+  Modern Greek Studies, Aristotle University of Thessaloniki (1998) *Λεξικό της Κοινής Νεοελληνικής*. Both
+  online through the Portal for the Greek Language [V, grammar PDF listed at
+  https://www.greek-language.gr/greekLang/modern_greek/tools/grammars/index.html, dictionary page
+  https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/index.html (December 1998), read 2026-12-09].
 - Microsoft Azure Speech language support, pronunciation assessment locales (el-GR not listed;
   el-GR real-time and batch transcription and voices Athina and Nestoras listed):
   https://learn.microsoft.com/en-us/azure/ai-services/speech-service/language-support [V]

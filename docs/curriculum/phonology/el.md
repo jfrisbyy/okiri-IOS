@@ -3,7 +3,7 @@
 ```gate
 language: el
 variety: Standard Modern Greek as spoken in Greece today, Athenian standard pronunciation; monotonic spelling (as in the map header)
-inventory_source: Arvaniti, A. (1999), "Standard Modern Greek", Journal of the International Phonetic Association 29(2), Illustrations of the IPA [I, not opened]; Arvaniti (2007), Journal of Greek Linguistics 8, via Wikipedia "Modern Greek phonology" [V, secondary, read 2026-12-09]
+inventory_source: Arvaniti, A. (1999), "Standard Modern Greek", Journal of the International Phonetic Association 29(2), 167–172, Illustrations of the IPA [V, https://doi.org/10.1017/S0025100300006538, read 2026-12-09]; Arvaniti (2007), Journal of Greek Linguistics 8, via Wikipedia "Modern Greek phonology" [V, secondary, read 2026-12-09]
 pronunciation_concepts: 20
 written_by: session 8 migration agent, 2026-12-09, from the interim notes/el.md §3 (author and resolver, 9 Dec 2026) and the 20 pronunciation blocks
 ```
@@ -20,11 +20,10 @@ writers' knowledge (Arvaniti 1999, 2007 and HMP as they know them, not opened).
 
 ## Inventory
 
-**Vowels.** Five vowels /i e a o u/; no phonemic length, no reduction, no nasal vowels. /e o/ are
-true-mid [e̞ o̞] and /a/ is near-open central [ɐ]; stressed vowels are somewhat longer and more
+**Vowels.** Five vowels /i e a o u/; no phonemic length, no reduction, no nasal vowels. /o/ is
+close-mid, /e/ lies between close-mid and open-mid and closer to open-mid (Arvaniti 1999: more accurately [ɛ]; the chart below, from Wikipedia, writes both as true-mid [e̞ o̞]), and /a/ is central and somewhat raised [ɐ] [V Arvaniti 1999 JIPA 29(2), https://doi.org/10.1017/S0025100300006538, read 2026-12-09, vowel section]; stressed vowels are somewhat longer and more
 peripheral; in casual speech unstressed /i/ and /u/ next to voiceless consonants may be devoiced
-or elided [V, secondary: Wikipedia, "Modern Greek phonology", https://en.wikipedia.org/wiki/Modern_Greek_phonology, read 2026-12-09; vowel qualities from Arvaniti 2007, pp. 25 and 28; the devoicing point cites Arvaniti 1999]. Unstressed /i/ (and /e/ in some words) before a vowel becomes a glide or
-palatalises the consonant before it [I].
+or elided [V, secondary: Wikipedia, "Modern Greek phonology", https://en.wikipedia.org/wiki/Modern_Greek_phonology, read 2026-12-09; vowel qualities from Arvaniti 2007, pp. 25 and 28; the devoicing point cites Arvaniti 1999]. /i/ before a vowel in the same syllable becomes a palatal fricative (glide) or palatalises the consonant before it [V Arvaniti 1999 JIPA 29(2), https://doi.org/10.1017/S0025100300006538, read 2026-12-09, sections on the palatal consonants and the vowel /i/]; the same for /e/ in some words [I].
 
 | | Front | Central | Back |
 |---|---|---|---|
@@ -52,10 +51,8 @@ and listed /ts dz/ as affricates [I]. The course teaches b, d, g with optional p
 inside words (`voiced-stops-from-digraphs`), which fits both analyses.
 
 **Main allophones** [V, secondary: Wikipedia, "Modern Greek phonology", https://en.wikipedia.org/wiki/Modern_Greek_phonology, read 2026-12-09; its tables are adapted from Arvaniti 2007, pp. 7 and 28]: palatals [c ɟ ç ʝ] for /k ɡ x ɣ/ before front vowels (and [ʎ ɲ] for
-/l n/ before a glide, [I]); /n/ assimilates in place to a following obstruent ([ɱ], [ŋ] before
-velars, as in the γκ, γγ, γχ, γξ spellings); voiced stops are pre-nasalised to varying degrees
-and rarely word-initially; /ɾ/ is a tap, a trill in clusters, sometimes an approximant between
-vowels; voiceless stops are unaspirated. No phonemic gemination in Standard Greek (double letters
+/l n/ before /i/ plus a vowel in the same syllable [V Arvaniti 1999 JIPA 29(2), https://doi.org/10.1017/S0025100300006538, read 2026-12-09, palatal consonants section]); /n/ assimilates in place to a following obstruent ([ɱ], [ŋ] before
+velars, as in the γκ, γγ, γχ, γξ spellings); voiced stops are pre-nasalised to varying degrees, never word-initially [V Arvaniti 1999 JIPA 29(2), https://doi.org/10.1017/S0025100300006538, read 2026-12-09, plosives section], and the pre-nasalisation is declining among younger Athenians; /ɾ/ is a tap, a short trill after a plosive or fricative, an approximant in fast speech [V Arvaniti 1999 JIPA 29(2), https://doi.org/10.1017/S0025100300006538, read 2026-12-09, rhotics section]; voiceless stops are unaspirated. No phonemic gemination in Standard Greek (double letters
 are single sounds); Cypriot keeps long consonants [I].
 
 **Stress, tone and length.** One stress per word on one of the last three syllables, phonologically
@@ -108,13 +105,12 @@ continuation rise; contrastive focus moves the nuclear accent, often with fronti
 Final -ν of δεν, μην, τον and την before a voiceless stop: the nasal assimilates or drops and the
 stop is voiced (the τον πατέρα type, quoted from the source), varying with dialect, speed and
 formality [V, secondary: Wikipedia, "Modern Greek phonology", https://en.wikipedia.org/wiki/Modern_Greek_phonology, read 2026-12-09; its tables are adapted from Arvaniti 2007, pp. 7 and 28]. Vowel elision and crasis in frequent pairs (pronoun or θα + verb starting with a
-vowel), written with an apostrophe; σ voices to [z] before voiced consonants; fast speech drops
-unstressed /i/ and /u/, most in northern varieties [I]. Concepts: `nasal-sandhi-and-linking`,
+vowel), written with an apostrophe [I]; word-final σ voices to [z] before a voiced consonant in the same phrase [V Arvaniti 1999 JIPA 29(2), https://doi.org/10.1017/S0025100300006538, read 2026-12-09, conventions section]; casual speech devoices and elides unstressed /i/ and /u/ next to voiceless consonants [V Arvaniti 1999 JIPA 29(2), https://doi.org/10.1017/S0025100300006538, read 2026-12-09, vowels section], most in northern varieties [I]. Concepts: `nasal-sandhi-and-linking`,
 `s-voicing-and-double-letters`, `fast-speech-elision`, `consonant-clusters`.
 
 ## Varieties
 
-**Taught:** Athenian standard pronunciation [I]. **Accepted and recognised, never marked wrong:**
+**Taught:** Athenian standard pronunciation [V Arvaniti 1999 JIPA 29(2), https://doi.org/10.1017/S0025100300006538, read 2026-12-09, introduction: the new standard is based on Dhimotiki as spoken in Athens]. **Accepted and recognised, never marked wrong:**
 northern varieties (unstressed /i/ and /u/ dropped, unstressed /e/ and /o/ raised), Cretan
 palatals, and Cypriot Greek (long consonants, its own palatal and affricate sounds) [I], recognised
 from C1 (`regional-pronunciation-recognition`, `cypriot-greek-awareness`) and at natural speed at
@@ -295,7 +291,7 @@ are given by label only, never as invented words or sentences.
   read 2026-12-09 [V, secondary]: consonant table (adapted from Arvaniti 2007, p. 7), vowel chart
   (Arvaniti 2007, p. 28), allophones, stress and sandhi sections.
 - Arvaniti, A. (1999). Standard Modern Greek. *Journal of the International Phonetic Association*
-  29(2) [I, not opened]. Arvaniti, A. (2007). Greek phonetics: the state of the art. *Journal of
+  29(2), 167–172, https://doi.org/10.1017/S0025100300006538 [V, full text read 2026-12-09 from the Cambridge PDF: consonant and vowel inventory, palatal allophones, prenasalisation, rhotics, devoicing, juncture, stress; the intonation claims are not in it]. Arvaniti, A. (2007). Greek phonetics: the state of the art. *Journal of
   Greek Linguistics* 8 [I, not opened; read through the secondary source above].
 - Holton, Mackridge, Philippaki-Warburton & Spyropoulos (2012), *Greek: A Comprehensive Grammar*,
   2nd ed. [I].

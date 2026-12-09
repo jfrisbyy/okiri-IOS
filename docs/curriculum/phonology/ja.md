@@ -1,7 +1,7 @@
 ```gate
 language: ja
 variety: Standard Japanese as spoken in Tokyo (共通語), Tokyo pitch accent; Kansai and other regional speech recognised from B2 and C1
-inventory_source: Wikipedia, "Japanese phonology" (en.wikipedia.org, read 2026-12-09), consonant and vowel tables adapted there from Okada (1999) "Japanese", Handbook of the International Phonetic Association, pp. 117–119, with Vance (2008) and Labrune (2012) [V, secondary]; Okada (1999) and Vance (2008) themselves were not opened [I]
+inventory_source: Wikipedia, "Japanese phonology" (en.wikipedia.org, read 2026-12-09), consonant and vowel tables adapted there from Okada (1999) "Japanese", Handbook of the International Phonetic Association, pp. 117–119, with Vance (2008) and Labrune (2012) [V, secondary]; Okada (1999) and Vance (2008) themselves were not opened [I]; Okada (1991), "Japanese", Illustrations of the IPA, JIPA 21(2), pp. 94–96, was opened and read on 2026-12-09 (evidence pass) [V Okada 1991 JIPA Japanese, doi.org/10.1017/S002510030000445X, read 2026-12-09]
 pronunciation_concepts: 39
 written_by: session 8 migration agent, 9 Dec 2026, from the interim notes/ja.md §3 and the pronunciation entries (author and resolver, 9 Dec 2026)
 ```
@@ -30,7 +30,7 @@ sentences.
 | Mid | e̞ (/e/) | | o̞ (/o/) |
 | Open | | ä (/a/) | |
 
-- Five vowels /a i u e o/, each short or long; length is phonemic (伯母さん/お祖母さん) [V, secondary].
+- Five vowels /a i u e o/, each short or long; length is phonemic (伯母さん/お祖母さん) [V, secondary]; Okada 1991 lists the same five vowels and gives short and long pairs for length [V Okada 1991 JIPA Japanese, doi.org/10.1017/S002510030000445X, read 2026-12-09].
 - /u/ is close back or near-back with unrounded or compressed lips and no salient
   protrusion [V, secondary]; one lip-imaging study (Nogita and Yamane 2019, cited on the same
   page) argues instead for slight protrusion and a fronted [ʉ], so the descriptions differ [V, secondary]; the rounded [u] of French or Portuguese is the transfer error [I]. No vowel reduction in unaccented position [I].
@@ -56,13 +56,13 @@ consonant table, citing Okada 1999, Vance 2008 and Labrune 2012]:
 - /r/ is most often an apical tap [ɾ], with lateral [l] a common variant, especially
   utterance-initially [V, secondary].
 - Word-initial /p t k/ are slightly aspirated, less than English, more than Spanish [V,
-  secondary]. /ɡ/ as [ŋ] word-internally is older Tokyo usage, rarer in younger speakers [I];
+  secondary]; Okada 1991 puts it more weakly: /p, t, ts, k/ "are weakly if ever aspirated" [V Okada 1991 JIPA Japanese, doi.org/10.1017/S002510030000445X, read 2026-12-09]. /ɡ/ is [ŋ] medially except among younger speakers, who often use a fricative [ɣ] between vowels instead [V Okada 1991 JIPA Japanese, doi.org/10.1017/S002510030000445X, read 2026-12-09];
   both are accepted.
 
 **Moraic segments** [V, secondary]: the moraic nasal /N/ (ん; [m] before /p b m/, [n] before
 /t d n/, [ŋ] before /k ɡ/, a nasalised vowel or glide before vowels and fricatives, and
 traditionally uvular [ɴ] at the end of an utterance, which instrumental work shows to be
-variable); the moraic obstruent /Q/ (っ, a held consonant); the second half of a long vowel. Each
+variable; Okada 1991 gives the same picture: very variable, a loose uvular nasal or a nasalised vowel word-finally before a pause, homorganic with a following consonant [V Okada 1991 JIPA Japanese, doi.org/10.1017/S002510030000445X, read 2026-12-09]); the moraic obstruent /Q/ (っ, a held consonant); the second half of a long vowel. Each
 is one mora (`moraic-n`, `geminate-consonants`, `vowel-length-contrast`).
 
 **Pitch accent** [V, secondary: Wikipedia, "Japanese phonology", read 9 Dec 2026, opening section]: Tokyo Japanese has a pitch accent, not stress or tone: the position or
@@ -107,7 +107,7 @@ From the interim notes §3 [I unless tagged]:
 - **Mora timing:** each kana, っ, ん and the second half of a long vowel take one beat
   (`mora-timing`).
 - **Pitch accent (Tokyo):** each word has a fixed high/low pattern; the first two morae differ in
-  pitch; the accent nucleus (the fall) is lexical; flat (平板) words have no fall. Four patterns:
+  pitch [V Okada 1991 JIPA Japanese, doi.org/10.1017/S002510030000445X, read 2026-12-09]; the accent nucleus (the fall) is lexical, marked on one mora, with a drop after it [V Okada 1991 JIPA Japanese, doi.org/10.1017/S002510030000445X, read 2026-12-09]; flat (平板) words have no fall: an unaccented word starts low and stays high from the second mora [V Okada 1991 JIPA Japanese, doi.org/10.1017/S002510030000445X, read 2026-12-09]. Four patterns:
   flat, head-high, middle-high, tail-high (`pitch-accent-tokyo`). The fall can be the only
   difference between words [V, secondary: Wikipedia, "Japanese phonology", read 9 Dec 2026, opening section]. Phrases carry one accent (`pitch-in-compounds-and-phrases`).
   Accent data come from UniDic and pyopenjtalk and are labelled "predicted" until reviewed
@@ -118,7 +118,7 @@ From the interim notes §3 [I unless tagged]:
   confirmation, level for agreement); boundary tones for surprise, doubt and emphasis
   (`phrase-intonation-ja`, `expressive-intonation`, `prosody-for-precision`).
 - **Devoicing:** /i u/ between voiceless consonants and in final -す are often voiceless in
-  Tokyo speech [V, secondary: Wikipedia, "Japanese phonology", section Devoicing, read 9 Dec 2026]; the norm is taught for
+  Tokyo speech [V, secondary: Wikipedia, "Japanese phonology", section Devoicing, read 9 Dec 2026]; Okada 1991 adds that it does not happen in accented or lengthened syllables, and that final unaccented /su/ is very often reduced to [s] [V Okada 1991 JIPA Japanese, doi.org/10.1017/S002510030000445X, read 2026-12-09]; the norm is taught for
   listening, not required (`vowel-devoicing`).
 
 ## Connected speech
@@ -460,3 +460,8 @@ sources read 8 December 2026]:
 devoiced morae greyed, long vowels and っ as their own beat, the romaji only inside the script
 track, audio from a reviewed Tokyo voice, and for minimal-pair items the pair family label
 (short/long, single/geminate, with/without ん, accent pattern).
+
+## Sources
+
+- Okada, Hideo (1991), "Japanese", Illustrations of the IPA, Journal of the International Phonetic Association 21(2), pp. 94–96: https://doi.org/10.1017/S002510030000445X (open-access PDF read 2026-12-09: https://www.cambridge.org/core/services/aop-cambridge-core/content/view/EF0E01DD40A1B2779F3ADFF96B5D97E3/S002510030000445Xa.pdf/japanese.pdf) [V]
+- Wikipedia, "Japanese phonology": https://en.wikipedia.org/wiki/Japanese_phonology (read 2026-12-09; secondary) [V, secondary]

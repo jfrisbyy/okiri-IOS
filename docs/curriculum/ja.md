@@ -111,7 +111,7 @@ actually produce where they differ from the textbook:
 
 **Orthography** [I unless tagged]:
 - **Kanji:** the Jōyō kanji table (Cabinet notice no. 2 of 30 November 2010) [V], 2,136
-  characters [V, secondary: animCJK README], is the ceiling for kanji the learner is asked to
+  characters [V Jōyō kanji table PDF (本表: 字種2136字), bunka.go.jp, read 2026-12-09; was V, secondary: animCJK README], is the ceiling for kanji the learner is asked to
   produce. Kanji are taught by frequency, word first (§ Kanji frequency plan). Words natives
   usually write in kana (こと, できる, ください as an auxiliary) are written in kana in Okiri's
   own text.
@@ -1032,7 +1032,7 @@ Notes on concepts, keyed by id, not new concepts. All are [I].
 **Checked or computed in this session (8 December 2026):**
 - **S1 Jōyō kanji table** (常用漢字表, Cabinet notice no. 2, 30 November 2010), Agency for
   Cultural Affairs: https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kijun/naikaku/kanji/
-  (read today; the count of 2,136 is from the animCJK README, secondary).
+  (read today; the count of 2,136 was from the animCJK README, secondary; the 本表 front matter "字種 2136 字" was read in https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kijun/naikaku/pdf/joyokanjihyo_20101130.pdf on 2026-12-09 [V]).
 - **S2 JF Standard for Japanese-Language Education**, the Japan Foundation:
   https://www.jfstandard.jpf.go.jp/ (read today: CEFR as its basis, the "Minna no Can-do"
   site, role-play tests up to B2).

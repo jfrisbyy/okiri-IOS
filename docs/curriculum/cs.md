@@ -111,7 +111,7 @@ speaks of everyday spoken Czech (*běžně mluvená čeština*) as a continuum b
 
 **Orthography.** The norms of the Czech Language Institute (Ústav pro jazyk český, ÚJČ AV ČR):
 *Pravidla českého pravopisu* [I] and the *Internetová jazyková příručka* at
-prirucka.ujc.cas.cz [V: site responds]. Length (*čárka*, *kroužek*) and *háček* change words and
+prirucka.ujc.cas.cz [V Internetová jazyková příručka, prirucka.ujc.cas.cz, read 2026-12-09: run by the ÚJČ, with a Výslovnost chapter]. Length (*čárka*, *kroužek*) and *háček* change words and
 are graded; but much informal Czech online is typed without diacritics [I], so informal chat
 answers without diacritics are accepted with a note *(judgement)*, and never in formal tasks
 (`docs/languages/cs.md` §2.3).
@@ -129,8 +129,8 @@ content; they are tagged and excluded from the Czech feed except at C1–C2 for 
   [V: existence, authors and dates via search results; contents not read]. Placements attributed
   to them are from my knowledge of the textbook tradition [I].
 - **RP-TP:** *Referenční popis češtiny pro účely zkoušky z českého jazyka pro trvalý pobyt*,
-  levels A1 and A2 (Cvejnová et al., NÚV) [V exists, via search result]. Since 1 September 2021
-  the permanent-residence exam is at A2 [V, Ministry of the Interior], so this description is
+  levels A1 and A2 (Cvejnová et al., NÚV) [V exists, via search result]. The permanent-residence
+  exam is at A2 [V Čeština pro cizince, cestina-pro-cizince.cz/trvaly-pobyt/en/, read 2026-12-09] (the date "since 1 September 2021" is [I]: the portal links the 2021-09-01 version of Government Regulation 31/2016 but states no date), so this description is
   a good check on A1–A2.
 - **PMČ:** Karlík, Nekula, Rusínová (eds.), *Příruční mluvnice češtiny* [I].
 - **NA:** Naughton, *Czech: An Essential Grammar* (Routledge), the standard learner reference
@@ -140,10 +140,10 @@ content; they are tagged and excluded from the Czech feed except at C1–C2 for 
 - **NES:** *Nový encyklopedický slovník češtiny* (CzechEncy online), entries on *obecná
   čeština*, *hovorová čeština* and the dialects [I].
 - **PAL:** Palková, *Fonetika a fonologie češtiny* (1994) [I].
-- **ÚJČ, PČP:** the ÚJČ language handbook online [V responds] and *Pravidla českého pravopisu*
+- **ÚJČ, PČP:** the ÚJČ language handbook online [V Internetová jazyková příručka, prirucka.ujc.cas.cz, read 2026-12-09] and *Pravidla českého pravopisu*
   [I].
 - **ORT:** ORTOFON v3, the Czech National Corpus's corpus of informal spoken Czech: 2.98 million
-  tokens, 243 hours, 1,121 speakers, with orthographic and phonetic transcription [V].
+  tokens, 243 hours, 1,121 speakers, with orthographic and phonetic transcription [V ORTOFON page, wiki.korpus.cz/doku.php/en:cnk:ortofon, read 2026-12-09].
 - **CEFR:** a communicative target from the shared can-do layer (`can-do.md`).
 
 **How far the sources were checked.** No reference grammar or reference level description was
@@ -577,9 +577,9 @@ archaic forms, stylistic word order, and the spelling norms natives also look up
 |---|---|---|---|
 | A1–A2 | RP-TP, the reference description for the residence exam | topic and word lists | [V exists]; contents not read |
 | A1–B2 | MŠMT reference level descriptions | topic and word lists | [V exists]; contents not read |
-| all | Czech National Corpus comparative frequency lists (SYN2000 to SYN2015), word forms and lemmas | written corpora | [V] **CC BY 4.0** |
+| all | Czech National Corpus comparative frequency lists (SYN2000 to SYN2015), word forms and lemmas | written corpora | [V CNC comparative lists, wiki.korpus.cz/doku.php/seznamy:srovnavaci_seznamy, read 2026-12-09] **CC BY 4.0** |
 | spoken | ORTOFON v3 (informal conversation) and ORAL (informal spoken Czech) | ORTOFON 2.98M tokens, 243 h | [V] size; corpus access through KonText; data licence under the CNC licence agreement (its page returned 503 today) |
-| all | Čermák & Křen et al., *A Frequency Dictionary of Czech* (Routledge, 2011) | 5,000 most frequent words [I] | [V exists, via search result: routledge.com/9780415576628]; print, for checking only |
+| all | Čermák & Křen et al., *A Frequency Dictionary of Czech* (Routledge, 2011) | 5,000 most frequent words [V Routledge product page, routledge.com/9780415576628, read 2026-12-09] | [V Routledge product page, routledge.com/9780415576628, read 2026-12-09]; print, for checking only |
 
 **Okiri targets.** The same receptive targets as French (D5): about 1,000, 2,000, 3,000, 5,000,
 8,000+ and 12,000+ cumulative lemmas for A1 to C2. **These are planning numbers, not research
@@ -627,7 +627,7 @@ Czech forms normalised first.
   differ (`moravian-and-bohemian-speech`).
 
 **What can be scored automatically** *(judgement; verify with the MMS-based scorer the owner
-chose; Azure pronunciation assessment does not list cs-CZ [V], so there is no commercial
+chose; Azure pronunciation assessment does not list cs-CZ [V Azure Speech language support, learn.microsoft.com/en-us/azure/ai-services/speech-service/language-support, read 2026-12-09: 33 locales, none Czech], so there is no commercial
 benchmark)*:
 - reliably: vowel length (duration ratios), first-syllable stress, *ch* versus *h*, syllabic *r*
   and *l* without inserted vowels;
@@ -825,11 +825,11 @@ open items, each an `owner` row of the disagreement log in `docs/curriculum/revi
 - Ústav pro jazyk český AV ČR. *Internetová jazyková příručka*. https://prirucka.ujc.cas.cz
   [V responds]
 - Czech National Corpus. ORTOFON (v1–v3 sizes, recording method).
-  https://wiki.korpus.cz/doku.php/en:cnk:ortofon [V, read 8 December 2026]; comparative
+  https://wiki.korpus.cz/doku.php/en:cnk:ortofon [V, read 8 and again 2026-12-09]; comparative
   frequency lists (CC BY 4.0). https://wiki.korpus.cz/doku.php/seznamy:srovnavaci_seznamy
   [V, read 8 December 2026]
 - Čermák, F., Křen, M., et al. (2011). *A Frequency Dictionary of Czech*. Routledge.
-  https://routledge.com/9780415576628 [V exists, via search result]
+  https://routledge.com/9780415576628 [V Routledge product page, read 2026-12-09]
 - Azure Speech language support, pronunciation assessment locales (cs-CZ not listed).
   https://learn.microsoft.com/en-us/azure/ai-services/speech-service/language-support [V, read
   8 December 2026]

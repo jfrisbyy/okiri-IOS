@@ -832,6 +832,13 @@ final class FeedModel {
 
     // MARK: - Clips and subtitles
 
+    /// Use the player's CC control when the timed-text lookup finished without a usable target-language track.
+    func needsPlayerCaptions(_ item: FeedItem) -> Bool {
+        guard let video = item.video, !video.requiresTargetTranscript, !ReverseVideo.isReverse(item),
+              !remoteConfig().storeMode, preparation[item.id] == .ready else { return false }
+        return subtitles[item.id]?.isEmpty != false
+    }
+
     /// Prepare the video cards from the one on screen to `Tuning.feedPrepareAhead` ahead.
     func prepareAhead(currentIndex index: Int) async {
         guard !items.isEmpty else { return }

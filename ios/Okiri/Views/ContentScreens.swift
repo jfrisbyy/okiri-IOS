@@ -212,7 +212,8 @@ struct WordReader: View {
     /// started in (token ids run through the whole article, so without this a
     /// drag could sweep paragraphs into one "word").
     @State private var anchorSpan: ClosedRange<Int>? = nil
-    @State private var tokenFrames: [Int: CGRect] = [:]
+    @State private var tokenGeometry = ReaderTokenGeometry()
+    @State private var loadedHeroURL: String?
     /// The photo open full screen.
     @State private var zoomed: ArticleImage? = nil
 
@@ -290,20 +291,26 @@ struct WordReader: View {
     @ViewBuilder
     private func opening(_ lead: ArticleImage?) -> some View {
         if let lead {
-            ArticleHeroView(image: lead, tint: tint) { zoomed = lead }
+            ArticleHeroView(image: lead, tint: tint, onDisplay: { loadedHeroURL = $0 }) { zoomed = lead }
                 .frame(maxWidth: .infinity)
-            ArticleCreditLine(image: lead)
+            if loadedHeroURL == lead.url {
+                ArticleCreditLine(image: lead)
                 .frame(maxWidth: .infinity, alignment: .trailing)
                 .articleColumn()
                 .padding(.top, Space.xs)
+            }
             titleBlock(textFirst: false)
                 .padding(.top, Space.md)
         } else {
+            if meta.kind != nil {
+                Color.clear.frame(height: MagazineSpace.heroDefaultHeight)
+                    .overlay { EditorialCoverArt() }.clipped()
+            }
             ArticleMastheadView(masthead: meta.masthead ?? meta.sourceName ?? ReaderCopy.libraryMasthead,
                                 creditLabel: meta.creditLabel, regionLabel: meta.regionLabel,
                                 regionEmoji: meta.regionEmoji, tint: tint)
                 .articleColumn()
-                .padding(.top, MagazineSpace.topBarClearance)
+                .padding(.top, meta.kind == nil ? MagazineSpace.topBarClearance : Space.md)
             titleBlock(textFirst: true)
                 .padding(.top, Space.xl)
         }
@@ -438,9 +445,9 @@ struct WordReader: View {
         }
         .coordinateSpace(.named("reader"))
         .onPreferenceChange(TokenFramesKey.self) { value in
-            Task { @MainActor in tokenFrames = value }
+            Task { @MainActor in tokenGeometry.frames = value }
         }
-        .gesture(phraseDragGesture)
+        .simultaneousGesture(phraseDragGesture)
     }
 
     @ViewBuilder
@@ -812,10 +819,10 @@ struct WordReader: View {
     /// Find the token under a point, falling back to the nearest word on the
     /// same line so fast sweeps never skip over words.
     private func tokenId(at point: CGPoint) -> Int? {
-        for (id, rect) in tokenFrames where rect.contains(point) { return id }
+        for (id, rect) in tokenGeometry.frames where rect.contains(point) { return id }
         var best: Int? = nil
         var bestDist = CGFloat.greatestFiniteMagnitude
-        for (id, rect) in tokenFrames where point.y >= rect.minY && point.y <= rect.maxY {
+        for (id, rect) in tokenGeometry.frames where point.y >= rect.minY && point.y <= rect.maxY {
             let dx = abs(rect.midX - point.x)
             if dx < bestDist { bestDist = dx; best = id }
         }
@@ -956,6 +963,10 @@ struct WordReader: View {
 
 /// Collects each word's frame in the reader coordinate space so a drag can
 /// hit-test which word the finger is currently over.
+private final class ReaderTokenGeometry {
+    var frames: [Int: CGRect] = [:]
+}
+
 private struct TokenFramesKey: PreferenceKey {
     static let defaultValue: [Int: CGRect] = [:]
     static func reduce(value: inout [Int: CGRect], nextValue: () -> [Int: CGRect]) {

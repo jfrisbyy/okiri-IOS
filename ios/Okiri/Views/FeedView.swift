@@ -116,8 +116,13 @@ private final class FeedPlayerCache {
     }
 
     /// Hand the pool's players to the cards around `currentIndex`.
-    func sync(_ items: [FeedItem], currentIndex: Int) {
-        pool.sync(FeedPlayerPoolPlan.wanted(in: items, currentIndex: currentIndex), items: items)
+    func sync(_ model: FeedModel, currentIndex: Int) {
+        let wants = FeedPlayerPoolPlan.wanted(in: model.items, currentIndex: currentIndex)
+        let nativeCaptions = Set(wants.compactMap { want -> String? in
+            guard let item = model.item(id: want.id), model.needsPlayerCaptions(item) else { return nil }
+            return item.id
+        })
+        pool.sync(wants, items: model.items, nativeCaptions: nativeCaptions, language: model.language.code)
     }
 
     func removeAll() {
@@ -225,6 +230,9 @@ private struct FeedScreen: View {
             stopWatching()
         }
         .onChange(of: currentId) { old, new in pageChanged(from: old, to: new) }
+        .onChange(of: currentId.flatMap { model.item(id: $0) }.map { model.needsPlayerCaptions($0) }) { _, _ in
+            preloadRetained()
+        }
         .onChange(of: scenePhase) { _, phase in
             if phase != .active { stopWatching() }
         }
@@ -310,7 +318,7 @@ private struct FeedScreen: View {
         return FeedCardPage(
             item: item,
             model: model,
-            controller: players.controller(for: item),
+            controller: isCurrent ? players.controller(for: item) : nil,
             shouldPlay: FeedPlayerPolicy.shouldPlay(isCurrent: isCurrent, screenVisible: screenActive,
                                                     overlayPresented: isOverlayPresented, userPaused: userPaused),
             isUserPaused: isCurrent && userPaused && item.kind.isVideo,
@@ -612,6 +620,7 @@ private struct FeedScreen: View {
         model.playbackDidStop()
         userPaused = false
         if let old {
+            players.pool.controller(for: old)?.pause()
             let leaving = model.item(id: old) ?? (shownItem?.id == old ? shownItem : nil)
             if let leaving {
                 model.cardDidDisappear(leaving, watchedSeconds: players.takeWatched(id: old))
@@ -640,7 +649,7 @@ private struct FeedScreen: View {
     /// Hand the pool's players to the cards around the one on screen (the next one is
     /// primed), before the lazy stack draws their pages.
     private func preloadRetained() {
-        players.sync(model.items, currentIndex: currentIndex)
+        players.sync(model, currentIndex: currentIndex)
     }
 
     /// The card on screen started playing: how long the swipe waited for video.
@@ -683,6 +692,7 @@ private struct FeedScreen: View {
 
     /// Feed hidden or app backgrounded: stop the clock and credit the time.
     private func stopWatching() {
+        if let currentId { players.pool.controller(for: currentId)?.pause() }
         model.playbackDidStop()
         model.flushWatchCredit()
     }

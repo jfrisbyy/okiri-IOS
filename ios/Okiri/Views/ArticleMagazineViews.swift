@@ -110,70 +110,45 @@ struct ArticleLevelSwitch {
 
 // MARK: - Photo loading
 
-/// One photo, loaded from the network: a shimmer while it comes, the photo, or a calm
-/// failure with a retry. Never a blank grey box.
+/// Bundled editorial artwork remains available when an outlet omits or withdraws its photo.
+struct EditorialCoverArt: View {
+    var contentMode: ContentMode = .fill
+
+    var body: some View {
+        Image("EditorialCover").resizable().aspectRatio(contentMode: contentMode)
+            .accessibilityLabel("Okiri editorial artwork")
+    }
+}
+
 struct ArticlePhoto: View {
     let image: ArticleImage
     var contentMode: ContentMode = .fill
-    /// True over the hero: the failure state is drawn on the tint rather than a well.
     var tint: Color = Theme.primary
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    var onDisplay: (String?) -> Void = { _ in }
     @State private var attempt = 0
 
     var body: some View {
-        AsyncImage(url: URL(string: image.url), transaction: Transaction(animation: fade)) { phase in
-            switch phase {
-            case .success(let loaded):
-                loaded.resizable().aspectRatio(contentMode: contentMode)
-            case .failure:
-                ArticlePhotoFailure(tint: tint) { attempt += 1 }
-            case .empty:
-                ArticlePhotoPlaceholder()
-            @unknown default:
-                ArticlePhotoPlaceholder()
+        AsyncImage(url: URL(string: image.url)) { phase in
+            Group {
+                if let photo = phase.image {
+                    photo.resizable().aspectRatio(contentMode: contentMode)
+                } else {
+                    EditorialCoverArt(contentMode: contentMode)
+                        .overlay(alignment: .bottomTrailing) {
+                            if case .failure = phase {
+                                Button { attempt += 1 } label: {
+                                    Image(systemName: "arrow.clockwise")
+                                        .padding(Space.sm).background(.thinMaterial, in: Circle())
+                                }
+                                .accessibilityLabel("Retry source photo")
+                                .padding(Space.sm)
+                            }
+                        }
+                }
             }
+            .onChange(of: phase.image == nil ? nil : image.url, initial: true) { _, url in onDisplay(url) }
         }
         .id(attempt)
-    }
-
-    private var fade: Animation? { Theme.motion(.easeOut(duration: 0.25), reduceMotion: reduceMotion) }
-}
-
-/// The loading state: the tertiary well with the app's shimmer (still under Reduce Motion).
-struct ArticlePhotoPlaceholder: View {
-    var body: some View {
-        MagazineColor.placeholder
-            .shimmer(tint: .white.opacity(0.12))
-            .accessibilityHidden(true)
-    }
-}
-
-/// A photo that did not load: a soft tinted panel that says so, with a retry.
-struct ArticlePhotoFailure: View {
-    let tint: Color
-    let onRetry: () -> Void
-
-    var body: some View {
-        ZStack {
-            LinearGradient(colors: [tint.opacity(0.28), MagazineColor.placeholder],
-                           startPoint: .topLeading, endPoint: .bottomTrailing)
-            VStack(spacing: Space.sm) {
-                Image(systemName: "photo")
-                    .scaledFont(22, weight: .semibold)
-                    .foregroundStyle(Theme.textSecondary)
-                    .accessibilityHidden(true)
-                Text("Photo didn't load")
-                    .scaledFont(MagazineType.caption, weight: .semibold)
-                    .foregroundStyle(Theme.textSecondary)
-                Button("Try again", action: onRetry)
-                    .scaledFont(MagazineType.caption, weight: .bold)
-                    .foregroundStyle(Theme.primaryText)
-                    .frame(minHeight: Theme.minimumHitTarget)
-                    .buttonStyle(.plain)
-                    .accessibilityHint("Loads the photo again")
-            }
-            .padding(Space.md)
-        }
     }
 }
 
@@ -185,6 +160,7 @@ struct ArticlePhotoFailure: View {
 struct ArticleHeroView: View {
     let image: ArticleImage
     let tint: Color
+    var onDisplay: (String?) -> Void = { _ in }
     let onOpen: () -> Void
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @ScaledMetric private var typeScale: CGFloat = 1
@@ -219,7 +195,7 @@ struct ArticleHeroView: View {
     /// that falls behind is above the screen); still under Reduce Motion.
     private var photo: some View {
         let parallax = reduceMotion ? 0 : MagazineSpace.heroParallax
-        return ArticlePhoto(image: image, tint: tint)
+        return ArticlePhoto(image: image, tint: tint, onDisplay: onDisplay)
             .visualEffect { content, proxy in
                 let minY = proxy.frame(in: .scrollView).minY
                 return content.offset(y: minY < 0 ? -minY * parallax : 0)
@@ -499,6 +475,7 @@ struct ArticleFigureView: View {
     let tint: Color
     let onOpen: () -> Void
 
+    @State private var loadedURL: String?
     private var radius: CGFloat { style == .inset ? MagazineSpace.figureRadius : 0 }
 
     var body: some View {
@@ -506,7 +483,7 @@ struct ArticleFigureView: View {
             // A tap, not a Button: the photo's own retry button sits inside it.
             Color.clear
                 .aspectRatio(image.displayAspectRatio, contentMode: .fit)
-                .overlay { ArticlePhoto(image: image, tint: tint) }
+                .overlay { ArticlePhoto(image: image, tint: tint) { loadedURL = $0 } }
                 .clipShape(RoundedRectangle(cornerRadius: radius, style: .continuous))
                 .contentShape(.rect)
                 .onTapGesture(perform: onOpen)
@@ -515,8 +492,10 @@ struct ArticleFigureView: View {
                 .accessibilityHint("Opens the photo full screen")
                 .accessibilityAddTraits([.isImage, .isButton])
                 .accessibilityAction { onOpen() }
-            ArticleCreditLine(image: image)
-                .padding(.horizontal, style == .fullWidth ? MagazineSpace.gutter : 0)
+            if loadedURL == image.url {
+                ArticleCreditLine(image: image)
+                    .padding(.horizontal, style == .fullWidth ? MagazineSpace.gutter : 0)
+            }
         }
     }
 }
@@ -766,6 +745,7 @@ struct ArticleImageViewer: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var scale: CGFloat = 1
+    @State private var loadedURL: String?
     @State private var settledScale: CGFloat = 1
     @State private var offset: CGSize = .zero
     @State private var settledOffset: CGSize = .zero
@@ -775,7 +755,7 @@ struct ArticleImageViewer: View {
     var body: some View {
         ZStack {
             MagazineColor.viewerGround.ignoresSafeArea()
-            ArticlePhoto(image: image, contentMode: .fit)
+            ArticlePhoto(image: image, contentMode: .fit) { loadedURL = $0 }
                 .scaleEffect(scale)
                 .offset(offset)
                 .gesture(magnify.simultaneously(with: pan))
@@ -799,10 +779,12 @@ struct ArticleImageViewer: View {
             .padding(.horizontal, Space.lg)
             .padding(.top, Space.sm)
             Spacer()
-            ArticleCreditLine(image: image, alignment: .center, color: MagazineColor.onPhoto.opacity(0.8))
+            if loadedURL == image.url {
+                ArticleCreditLine(image: image, alignment: .center, color: MagazineColor.onPhoto.opacity(0.8))
                 .frame(maxWidth: .infinity)
                 .padding(.horizontal, Space.xl)
                 .padding(.bottom, Space.lg)
+            }
         }
     }
 

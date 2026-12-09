@@ -128,7 +128,14 @@ struct FeedCardPage: View {
     }
 
     /// FE-19: how this card's video is presented (store mode, the captions-overlay and speech switches).
-    private var presentation: VideoPresentation { VideoPresentation.of(item, config: RemoteConfigStore.shared.current) }
+    private var presentation: VideoPresentation {
+        var config = RemoteConfigStore.shared.current
+        if !config.storeMode, controller?.vars.controls == true {
+            config.storeMode = true
+            return VideoPresentation.make(rights: .thirdPartyYouTube, config: config)
+        }
+        return VideoPresentation.of(item, config: config)
+    }
 
     /// What the cards read from the learner (headline stage, language names).
     private var context: FeedCardContext { model.cardContext }
@@ -364,10 +371,10 @@ struct FeedPlayerDriver: ViewModifier {   // FE-19: shared with StoreModeVideoPa
 
     private func sync() {
         guard controller.isReady else { return }
-        if let window { controller.hold(within: window) }
         if shouldPlay {
+            if let window { controller.hold(within: window) }
             controller.play()
-        } else if controller.isPlaying {
+        } else {
             controller.pause()
         }
     }
@@ -381,7 +388,7 @@ struct FeedPlayerDriver: ViewModifier {   // FE-19: shared with StoreModeVideoPa
     }
 
     private func timeChanged(_ time: Double) {
-        if let window { controller.hold(within: window) }
+        if shouldPlay, controller.isPlaying, let window { controller.hold(within: window) }
         onTimeSample(time, controller.isPlaying)
     }
 }
@@ -628,6 +635,7 @@ struct FeedNewsCard: View {
     /// The creator row's name (the source page, else the details sheet).
     let onCreator: () -> Void
 
+    @State private var displayedPhotoURL: String?
     private var article: NewsArticle? { item.article }
     private var family: FeedCardFamily { FeedCardFamily.of(item) }
     private var cover: FeedCardCover { FeedCardCover.of(item) }
@@ -638,8 +646,7 @@ struct FeedNewsCard: View {
     var body: some View {
         ZStack(alignment: .bottomLeading) {
             Color.black
-                .overlay(FeedArticleCover(cover: cover, family: family, title: item.title,
-                                          variant: FeedCardCover.variant(for: item.id)))
+                .overlay(FeedArticleCover(cover: cover, displayedPhotoURL: $displayedPhotoURL))
                 .overlay(
                     LinearGradient(stops: [.init(color: .clear, location: 0.2),
                                            .init(color: Color.black.opacity(0.7), location: 0.55),
@@ -684,7 +691,7 @@ struct FeedNewsCard: View {
     /// The image credit, only while a photo is the cover: a summary's ("Image: <outlet>"),
     /// else the article's own.
     private var imageCredit: String? {
-        guard case .image = cover else { return nil }
+        guard case .image(let url) = cover, displayedPhotoURL == url else { return nil }
         return item.newsCredit?.imageCreditLine ?? article?.imageCredit
     }
 

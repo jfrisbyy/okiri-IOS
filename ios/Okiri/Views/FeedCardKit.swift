@@ -219,38 +219,25 @@ struct FeedBadgeChip: View {
 /// typographic cover while it loads, when it fails, and when there is none.
 struct FeedArticleCover: View {
     let cover: FeedCardCover
-    let family: FeedCardFamily
-    let title: String
-    let variant: Int
+    @Binding var displayedPhotoURL: String?
 
     var body: some View {
         switch cover {
         case .image(let url):
-            AsyncImage(url: URL(string: url), transaction: Transaction(animation: .easeOut(duration: Tuning.feedPosterFadeSeconds))) { phase in
-                switch phase {
-                case .success(let image):
-                    image.resizable().aspectRatio(contentMode: .fill)
-                default:
-                    typographic
+            AsyncImage(url: URL(string: url)) { phase in
+                Group {
+                    if let photo = phase.image {
+                        photo.resizable().scaledToFill()
+                    } else {
+                        EditorialCoverArt()
+                    }
+                }
+                .onChange(of: phase.image == nil ? nil : url, initial: true) { _, value in
+                    displayedPhotoURL = value
                 }
             }
         case .typographic:
-            typographic
-        }
-    }
-
-    private var typographic: some View {
-        ZStack(alignment: .topLeading) {
-            FeedCardGround(family: family, variant: variant)
-            if let letter = FeedCardCover.watermark(for: title) {
-                Text(letter)
-                    .font(.system(size: KitLayout.letterSize, weight: .black, design: .serif))
-                    .foregroundStyle(.white.opacity(KitLayout.letterOpacity))
-                    .lineLimit(1)
-                    .padding(.leading, Space.lg)
-                    .padding(.top, KitLayout.letterSize * 0.25)
-                    .accessibilityHidden(true)
-            }
+            EditorialCoverArt()
         }
     }
 }

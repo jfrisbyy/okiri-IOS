@@ -25,7 +25,6 @@ private struct VideoSpeedScrubModifier: ViewModifier {
 
     @Environment(AppStore.self) private var store
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var axis: VideoSpeedScrub.Axis = .undecided
     @State private var startRate: Double = 1
     @State private var width: CGFloat = 0
     @State private var indicator: Double? = nil
@@ -51,21 +50,22 @@ private struct VideoSpeedScrubModifier: ViewModifier {
     // MARK: Gesture
 
     private func drag(_ controller: YouTubePlayerController) -> some Gesture {
-        DragGesture(minimumDistance: Tuning.videoScrubEngagePoints / 2)
-            .onChanged { value in
-                let dx = Double(value.translation.width), dy = Double(value.translation.height)
-                let was = axis
-                axis = VideoSpeedScrub.axis(dx: dx, dy: dy, current: axis)
-                guard axis == .horizontal else { return }
-                if was != .horizontal { startRate = controller.playbackRate }
+        HorizontalSpeedPan { state, dx in
+            switch state {
+            case .began:
+                startRate = controller.playbackRate
+            case .changed:
                 let rate = VideoSpeedScrub.rate(startRate: startRate, dx: dx, width: Double(width))
                 apply(rate, to: controller)
-            }
-            .onEnded { _ in
-                if axis == .horizontal { remember(controller.playbackRate) }
-                axis = .undecided
+            case .ended:
+                remember(controller.playbackRate)
                 scheduleHide()
+            case .cancelled, .failed:
+                scheduleHide()
+            default:
+                break
             }
+        }
     }
 
     private func step(_ controller: YouTubePlayerController, by delta: Int) {
@@ -118,6 +118,33 @@ private struct VideoSpeedScrubModifier: ViewModifier {
             try? await Task.sleep(nanoseconds: UInt64(Tuning.videoScrubIndicatorSeconds * 1_000_000_000))
             guard !Task.isCancelled else { return }
             withAnimation(Theme.motion(.easeOut(duration: 0.25), reduceMotion: reduceMotion)) { indicator = nil }
+        }
+    }
+}
+
+@available(iOS 18.0, *)
+private struct HorizontalSpeedPan: UIGestureRecognizerRepresentable {
+    let action: (UIGestureRecognizer.State, Double) -> Void
+
+    func makeCoordinator(converter: CoordinateSpaceConverter) -> Coordinator { Coordinator() }
+
+    func makeUIGestureRecognizer(context: Context) -> UIPanGestureRecognizer {
+        let pan = UIPanGestureRecognizer()
+        pan.maximumNumberOfTouches = 1
+        pan.cancelsTouchesInView = false
+        pan.delegate = context.coordinator
+        return pan
+    }
+
+    func handleUIGestureRecognizerAction(_ recognizer: UIPanGestureRecognizer, context: Context) {
+        action(recognizer.state, Double(recognizer.translation(in: recognizer.view).x))
+    }
+
+    final class Coordinator: NSObject, UIGestureRecognizerDelegate {
+        func gestureRecognizerShouldBegin(_ gestureRecognizer: UIGestureRecognizer) -> Bool {
+            guard let pan = gestureRecognizer as? UIPanGestureRecognizer else { return false }
+            let v = pan.velocity(in: pan.view)
+            return abs(v.x) > 0 && abs(v.x) > abs(v.y) * CGFloat(Tuning.videoScrubAxisRatio)
         }
     }
 }

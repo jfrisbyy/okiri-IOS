@@ -268,6 +268,25 @@ struct StoreModeTests {
         }
     }
 
+    @Test func nativeCaptionsOnlyReplaceMissingOptionalTimedText() async {
+        let card = video("plain")
+        let required = video("required", targetAudio: false, requiresTarget: true)
+        var providers = sources(pages: [], asked: TranscriptAskLog())
+        providers.captions = { _, _ in .noCaptions }
+        let model = FeedModel(store: EngineFixtures.store(), sources: providers, seed: 5)
+        model.remoteConfig = { self.config(storeMode: false) }
+        #expect(!model.needsPlayerCaptions(card))
+        await model.prepareClip(for: card)
+        #expect(model.needsPlayerCaptions(card))
+        await model.prepareClip(for: required)
+        #expect(!model.needsPlayerCaptions(required))
+
+        let available = FeedModel(store: EngineFixtures.store(), sources: sources(pages: [], asked: TranscriptAskLog()), seed: 5)
+        available.remoteConfig = { self.config(storeMode: false) }
+        await available.prepareClip(for: card)
+        #expect(!available.needsPlayerCaptions(card))
+    }
+
     @Test func theNewsKillSwitchKeepsNewsOutOfAComposedFeed() async {
         let store = EngineFixtures.store()
         let pages = [[news("n1"), news("n2"), video("v1"), video("v2"), news("s1", bucket: "story")]]

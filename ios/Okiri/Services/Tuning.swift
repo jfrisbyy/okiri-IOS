@@ -1075,7 +1075,7 @@ nonisolated extension Tuning {
     // MARK: Instant scrolling and unavailable videos (docs/unavailable-videos.md)
     /// Reusable YouTube players the feed keeps (the card on screen, the next, the previous):
     /// each loads the IFrame API once and switches videos by id. More costs memory (~40 MB each).
-    static let feedPlayerPoolSize: Int = 3
+    static let feedPlayerPoolSize: Int = 2
     /// Video cards ahead of the one on screen that get a player when the pool has room (the
     /// first is primed, the rest cued).
     static let feedPlayerPreloadAhead: Int = 2

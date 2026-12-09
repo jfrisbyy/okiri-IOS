@@ -567,9 +567,9 @@ then checked by hand for the top 2,000.
 | Resource | What it gives | Licence and caveats |
 |---|---|---|
 | **Helsinki Corpus of Swahili 2.0 (HCS 2.0)** (Language Bank of Finland, Kielipankki) | The main research corpus of standard Swahili, mostly news and books, available annotated (lemma, part of speech) and not annotated; size about 25M words (verify) | Licence differs by version [I; records seen 7 Dec 2026, no URL recorded]: the annotated version is CLARIN ACA+NC (academic, non-commercial); catalogue records conflict on whether the not-annotated version is CC BY; ELRA distributes it for commercial use (ELRA-W0119). Not used, even internally, without the ELRA commercial licence: NonCommercial restricts use, not only sharing (corrected 9 Dec 2026, `notes/sw.md` §4.2) |
-| **Swahili Wikipedia** | About 140,000 articles (`launch-languages.md` §4.1) [V there] | CC BY-SA 4.0; skewed towards short, stub-like articles and some machine-written ones. **Primary since the migration of 9 Dec 2026** (server-side ranks), because ODC-By is not in the standard's allowed licence set: `frequency/sw.md` |
+| **Swahili Wikipedia** | About 140,000 articles (`launch-languages.md` §4.1) [V there] | CC BY-SA 4.0; skewed towards short, stub-like articles and some machine-written ones. **Primary since the migration of 9 Dec 2026** (server-side ranks); the plan, pin and counts are built on it; ODC-By-1.0 has since been added to the allowed set, see `frequency/sw.md` |
 | **CC-100 `sw`** and **OSCAR** | Large web-crawled text (CC-100 332 MB compressed [V in launch-languages.md]) | Common Crawl terms; OSCAR's annotations CC0 but the text keeps its original rights [I]. Needs filtering for religious and machine-translated text |
-| **FineWeb-2 `swh_Latn`** | 569.5M words [V in launch-languages.md] | ODC-By 1.0; was the interim primary; since the migration of 9 Dec 2026 an internal cross-check until the owner adds ODC-By to the allowed set (`frequency/sw.md`, owner row in `reviews/sw.md`) |
+| **FineWeb-2 `swh_Latn`** | 569.5M words [V in launch-languages.md] | ODC-By 1.0; was the interim primary; since the migration of 9 Dec 2026 an internal cross-check; ODC-By-1.0 is now an allowed licence (`STANDARD.md` §2.4) and the licence page and dataset card were read 2026-12-09 and say ODC-By 1.0, so restoring it as primary is an owner choice (`frequency/sw.md`, log 21 in `reviews/sw.md`) |
 | **Kiswahili news** (BBC Swahili, DW Kiswahili, VOA Swahili, *Mwananchi*, *HabariLeo*, *Taifa Leo*) | Current standard and Kenyan usage for B1–C1 | Copyright of each outlet: compute frequencies internally, ship no text |
 | **TUKI *Kamusi ya Kiswahili Sanifu*** | Headword list and lemma boundaries | All rights reserved: reference only |
 
@@ -582,11 +582,11 @@ bulk of the lemmas, as in French (`curriculum-map.md` §9, "Implication").
 
 - **Vowels:** five, /a e i o u/, with stable quality whether stressed or not, no reduction
   and no length contrast in the standard (sequences of two identical vowels are two
-  syllables) (`five-vowels`, `vowel-sequences-and-glides`) [I].
+  syllables) (`five-vowels`, `vowel-sequences-and-glides`). Checked 2026-12-09: five vowel phonemes; long vowels are written as doubled vowels and "are not considered phonemic"; "never reduced" is Contini-Morava's view, while Polomé reports unstressed allophones and a possible [ə] word-finally, so the no-reduction target is a teaching choice *(judgement)* [V English Wikipedia "Swahili", en.wikipedia.org/wiki/Swahili, read 2026-12-09].
 - **Stress:** fixed on the penultimate syllable and predictable, shifting when suffixes
   and enclitics are added; a handful of Arabic loans keep an earlier stress
   (`penultimate-stress`, `enclitic-stress-shift`) [I]. Stress is not written.
-- **No lexical tone.** Swahili is the best-known Bantu language without tone [I]. Unlike
+- **No lexical tone.** "Unlike most Bantu languages, Swahili is not tonal" [V English Wikipedia "Swahili", en.wikipedia.org/wiki/Swahili, read 2026-12-09]. Unlike
   Lingala (`lingala-pilot.md` §2.4), nothing here is a tone concept; intonation carries
   questions and focus only.
 - **Prenasalised stops and affricates** mb, nd, ng, nj, nz as single onsets, word-initially
@@ -784,10 +784,10 @@ Notes on concepts, not new concepts, keyed by id.
 22. **Migration addition:** `confusable-verbs` (B1): check the five pairs against TUKI04 and
     a learner grammar; the post-migration check (reviewer C, `reviews/sw.md` C9) agreed
     from knowledge only [I] and fixed the notes' native-language Pitfalls (C1).
-23. **Owner (migration, review log 20):** the frequency primary is Swahili Wikipedia (CC BY-SA
-    4.0) only because ODC-By 1.0 is not in `docs/languages/STANDARD.md` §2.4's allowed licence set;
-    if session 7 or the owner adds ODC-By 1.0, restore FineWeb-2 `swh_Latn` as the primary
-    (`frequency/sw.md`).
+23. **Owner (migration, review log 20, updated by the evidence pass, log 21):** the frequency primary is Swahili Wikipedia (CC BY-SA
+    4.0). ODC-By-1.0 is now in `docs/languages/STANDARD.md` §2.4's allowed licence set and FineWeb-2's
+    licence page and card were read on 2026-12-09 and say ODC-By 1.0; restoring FineWeb-2 `swh_Latn`
+    as the primary needs a rebuild of the pin and counts and is the owner's call (`frequency/sw.md`).
 
 ---
 
@@ -810,8 +810,9 @@ Notes on concepts, not new concepts, keyed by id.
 - Language Bank of Finland (Kielipankki). *Helsinki Corpus of Swahili 2.0 (HCS 2.0)*,
   annotated and not-annotated versions. University of Helsinki. Licence records read
   7 December 2026: annotated version CLARIN ACA+NC; conflicting records for the
-  not-annotated version; commercial distribution via ELRA (ELRA-W0119). [I; seen
-  7 Dec 2026, no URL recorded]
+  not-annotated version; commercial distribution via ELRA (ELRA-W0119) [I; seen
+  7 Dec 2026, no URL recorded]. Corrected 2026-12-09: the Kielipankki page
+  (https://www.kielipankki.fi/corpora/hcs/) shows the usage-rights class "CLARIN RES +PLAN+BY+NC+LOC+NORED+ND", not ACA+NC, gives no ELRA route and no word count, and lists annotated and unannotated v2 [V Kielipankki HCS page, www.kielipankki.fi/corpora/hcs/, read 2026-12-09].
 - Mohamed, M. A. (2001). *Modern Swahili Grammar*. Nairobi: East African Educational
   Publishers. ISBN 9789966467614. (Also catalogued as Mohammed, M. A.) [I; seen 7 Dec
   2026, no URL recorded]
@@ -824,8 +825,11 @@ Notes on concepts, not new concepts, keyed by id.
   (A second edition is listed for 2006.) [I; seen 7 Dec 2026, no URL recorded]
 - TUKI (Taasisi ya Uchunguzi wa Kiswahili) (2004). *Kamusi ya Kiswahili Sanifu* (2nd ed.).
   Nairobi and Dar es Salaam: Oxford University Press. [I]
-- BAKITA (Baraza la Kiswahili la Taifa), Tanzania: standardisation and terminology
-  work. [I]
+- BAKITA (Baraza la Kiswahili la Taifa), Tanzania: terminology (istilahi) and dictionary work; its
+  homepage (https://www.bakita.go.tz/) lists a terminology standardisation and distribution service and a
+  terminology and dictionary section; how it standardises the language is not explained there [V BAKITA homepage, www.bakita.go.tz, read 2026-12-09].
+- English Wikipedia, "Swahili", https://en.wikipedia.org/wiki/Swahili (Phonology, Orthography and
+  Grammar sections), read 2026-12-09 [V]. Cites Contini-Morava 1997, Polomé 1967, Mohamed 2001, Lodhi 2003 (none opened).
 - *Tuseme Kiswahili* and *Kiswahili kwa Kitendo*: university Swahili courses for foreign
   learners (US programmes). Editions not checked. [I]
 - Okiri internal: `docs/curriculum/can-do.md`, `docs/curriculum-map.md` (§7, §9),

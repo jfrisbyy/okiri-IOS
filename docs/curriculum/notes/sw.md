@@ -84,21 +84,21 @@ recognition-first inside the block.
 - **Use:** nouns for people; the first class because self, family and jobs need it. Some kin and loan nouns for people sit in 9/10 and still take class 1/2 verb agreement (A2 `animate-noun-concord`).
 - **Pitfalls:** all natives: writing the singular m- as mu- everywhere, or using wa- on adjectives for non-human plurals; fr, es, pt-BR: looking for gender.
 - **Teach and prove:** chunks with one noun and its verb first, then the pattern; sort-by-prefix, plural recall, gap fill on the verb prefix. Mastery: correct sg/pl and verb agreement on unseen class 1/2 nouns. Evidence (G): recognition day 1, recall on a later day, one productive use (typed, Say-it or scene correct-use check on the Form above); both paths.
-- **Sources:** map source column: Moh01; T&S01; CM94 [I] (keys in the map §7; where a reviewer should expect the point, not read for this file); map row and placement note, `docs/curriculum/sw.md` [V-doc].
+- **Sources:** map source column: Moh01; T&S01; CM94 [I] (keys in the map §7; where a reviewer should expect the point, not read for this file); map row and placement note, `docs/curriculum/sw.md` [V-doc]. Form checked 2026-12-09 against the noun-class and concord section: classes 1 m-/mw- and 2 wa-, subject a-/wa-, object m-/wa- [V English Wikipedia "Swahili", en.wikipedia.org/wiki/Swahili, read 2026-12-09].
 
 ### `noun-class-pairs`
 - **Form:** 3/4 m-/mi-; 5/6 ji- or zero/ma-; 7/8 ki-/vi- (ch-/vy- before vowels); 9/10 N- or zero, plural identical; 11 u- with plural in 10.
 - **Use:** every noun is stored with its class; semantic tendencies (trees and body parts in 3/4, things and languages in 7/8, animals and loans in 9/10) are aids only.
 - **Pitfalls:** guessing the class from meaning; zh-Hans: treating the prefix like a classifier word that can be dropped; en: pluralising with -s logic on loans.
 - **Teach and prove:** introduce two pairs at a time with high-frequency nouns; sort tasks, sg/pl recall, "which class" from an unseen noun with a regular prefix. Mastery: 80%+ correct class on taught nouns, plurals produced without hint. Evidence (G): recognition day 1, recall on a later day, one productive use (typed, Say-it or scene correct-use check on the Form above); both paths.
-- **Sources:** map source column: Moh01; Ash44; CM94 [I] (keys in the map §7; where a reviewer should expect the point, not read for this file); map row and placement note, `docs/curriculum/sw.md` [V-doc].
+- **Sources:** map source column: Moh01; Ash44; CM94 [I] (keys in the map §7; where a reviewer should expect the point, not read for this file); map row and placement note, `docs/curriculum/sw.md` [V-doc]. Form checked 2026-12-09 against the noun-class and concord section: prefixes of classes 3/4, 5/6, 7/8, 9/10 and 11 with plural 10, and the semantic tendencies for trees, active body parts, tools and animals/loans (not "languages") [V English Wikipedia "Swahili", en.wikipedia.org/wiki/Swahili, read 2026-12-09].
 
 ### `subject-prefixes-and-concord`
 - **Form:** persons ni-, u-, a-, tu-, m-, wa-; one subject prefix per class (e.g. 3 u-, 4 i-, 5 li-, 6 ya-, 7 ki-, 8 vi-, 9 i-, 10 zi-).
 - **Use:** the verb always carries its subject; free pronouns are optional.
 - **Pitfalls:** en, fr, pt-BR: adding a free pronoun every time; all: using a- for any third-person subject regardless of class.
 - **Teach and prove:** persons first with one tense, then classes with known nouns; transformation (change the subject), listening identification of who did it. Mastery: subject prefix right for persons and the five A1 classes in free writing. Evidence (G): recognition day 1, recall on a later day, one productive use (typed, Say-it or scene correct-use check on the Form above); both paths.
-- **Sources:** map source column: Moh01; T&S01 [I] (keys in the map §7; where a reviewer should expect the point, not read for this file); map row and placement note, `docs/curriculum/sw.md` [V-doc].
+- **Sources:** map source column: Moh01; T&S01 [I] (keys in the map §7; where a reviewer should expect the point, not read for this file); map row and placement note, `docs/curriculum/sw.md` [V-doc]. Form checked 2026-12-09 against the noun-class and concord section: person prefixes ni-, u-, a-, tu-, m-, wa- and the class 3-10 subject prefixes listed [V English Wikipedia "Swahili", en.wikipedia.org/wiki/Swahili, read 2026-12-09].
 
 ### `independent-pronouns`
 - **Form:** mimi, wewe, yeye, sisi, ninyi (Kenyan nyinyi accepted), wao; short forms after na.
@@ -457,28 +457,28 @@ recognition-first inside the block.
 - **Use:** animacy overrides form in agreement.
 - **Pitfalls:** class 9 subject prefix for an animal; over-applying class 1 to possessives.
 - **Teach and prove:** animal and family descriptions; mixed concord chains. Mastery: correct verb agreement on 10 animate nouns outside 1/2. Evidence (G): recognition day 1, recall on a later day, one productive use (typed, Say-it or scene correct-use check on the Form above); both paths.
-- **Sources:** map source column: Moh01; CM94 [I] (keys in the map §7; where a reviewer should expect the point, not read for this file); map row and placement note, `docs/curriculum/sw.md` [V-doc].
+- **Sources:** map source column: Moh01; CM94 [I] (keys in the map §7; where a reviewer should expect the point, not read for this file); map row and placement note, `docs/curriculum/sw.md` [V-doc]. Form checked 2026-12-09 against the noun-class and concord section: that human-referring nouns take class 1-2 concord regardless of their own class (not the possessive and connective clause) [V English Wikipedia "Swahili", en.wikipedia.org/wiki/Swahili, read 2026-12-09].
 
 ### `noun-class-u-abstract`
 - **Form:** class 11 u- (plural in 10, with nasal changes), class 14 u- (no plural); subject prefix u-.
 - **Use:** long and extended things (11); abstract qualities (14).
 - **Pitfalls:** making plurals of class 14 abstracts; wrong 11→10 plural (nasal changes and irregular plurals, see `nasal-concord-class-9-10`).
 - **Teach and prove:** abstract nouns from known adjectives (link to B2 `word-building`). Mastery: correct concord and plural behaviour. Evidence (G): recognition day 1, recall on a later day, one productive use (typed, Say-it or scene correct-use check on the Form above); both paths.
-- **Sources:** map source column: Moh01; CM94 [I] (keys in the map §7; where a reviewer should expect the point, not read for this file); map row and placement note, `docs/curriculum/sw.md` [V-doc].
+- **Sources:** map source column: Moh01; CM94 [I] (keys in the map §7; where a reviewer should expect the point, not read for this file); map row and placement note, `docs/curriculum/sw.md` [V-doc]. Form checked 2026-12-09 against the noun-class and concord section: class 11 u- with plural in 10, class 14 u- abstract with no plural, subject prefix u- [V English Wikipedia "Swahili", en.wikipedia.org/wiki/Swahili, read 2026-12-09].
 
 ### `noun-class-15-infinitive`
 - **Form:** ku- infinitive as a noun with ku- agreement (kw- possessive prefix).
 - **Use:** the act of doing, as subject or object.
 - **Pitfalls:** using class 9 agreement for an infinitive subject.
 - **Teach and prove:** gerund-type contexts (reading is good). Mastery: correct ku- agreement. Evidence (G): recognition day 1, recall on a later day, one productive use (typed, Say-it or scene correct-use check on the Form above); both paths.
-- **Sources:** map source column: Moh01 [I] (keys in the map §7; where a reviewer should expect the point, not read for this file); map row and placement note, `docs/curriculum/sw.md` [V-doc].
+- **Sources:** map source column: Moh01 [I] (keys in the map §7; where a reviewer should expect the point, not read for this file); map row and placement note, `docs/curriculum/sw.md` [V-doc]. Form checked 2026-12-09 against the noun-class and concord section: class 15 ku-/kw- infinitives, ku- subject prefix, kwa- connective [V English Wikipedia "Swahili", en.wikipedia.org/wiki/Swahili, read 2026-12-09].
 
 ### `locative-classes-16-18`
 - **Form:** pa- (definite), ku- (general), m(u)- (inside) on verbs, possessives (p-, kw-, mw-), demonstratives (hapa, huku, humu).
 - **Use:** agreement with -ni nouns and the noun for place.
 - **Pitfalls:** agreeing with the noun's own class after -ni.
 - **Teach and prove:** room and town descriptions with inside/at/around contrast. Mastery: correct locative concord in descriptions. Evidence (G): recognition day 1, recall on a later day, one productive use (typed, Say-it or scene correct-use check on the Form above); both paths.
-- **Sources:** map source column: Moh01; Ash44 [I] (keys in the map §7; where a reviewer should expect the point, not read for this file); map row and placement note, `docs/curriculum/sw.md` [V-doc].
+- **Sources:** map source column: Moh01; Ash44 [I] (keys in the map §7; where a reviewer should expect the point, not read for this file); map row and placement note, `docs/curriculum/sw.md` [V-doc]. Form checked 2026-12-09 against the noun-class and concord section: pa- (precise), ku- (imprecise or motion), m(u)- (internal) and that any -ni noun takes class 16-18 agreement (not the p-/kw-/mw- possessive shapes or the demonstratives) [V English Wikipedia "Swahili", en.wikipedia.org/wiki/Swahili, read 2026-12-09].
 
 ### `object-markers`
 - **Form:** persons -ni-, -ku-, -m-(mw-), -tu-, -wa- (2pl: -wa- or -ku- with suffix -ni), -wa-; one per class; before the root; with an object marker, imperatives take subjunctive -e.

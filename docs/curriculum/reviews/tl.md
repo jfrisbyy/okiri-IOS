@@ -14,6 +14,11 @@ applied: 27
 rejected: 0
 owner: 0
 open: 0
+evidence_pass: 2026-12-09
+evidence_sources_fetched: 11
+evidence_sources_unreachable: 1
+evidence_tags_upgraded: 3
+evidence_claims_corrected: 5
 ```
 
 **Date:** 9 December 2026 (session 8, languages B). **What was reviewed:** the map
@@ -289,3 +294,36 @@ Eleven v4 table) and the brief (no `tl` recogniser routed) [V-doc]. No target-la
 was found in the migration text; no id was renamed or deleted. No owner row asked for this
 check, so none is closed. Gate counts are unchanged (the suite reads only `open`, which stays
 0); `reviewer_c` was added to the gate block.
+
+## Evidence pass (sources fetched)
+
+Date 2026-12-09. Pages were read through WebFetch (a summarising fetch tool); every upgrade rests on a passage it returned. JIPA "Illustrations of the IPA" has no Tagalog article cited by the files, so none was fetched. The Ortograpiyang Pambansa itself is not cited with a URL and was not fetched; the KWF rules stay [V, secondary] via Wikipedia.
+
+| # | source | URL | result | claims checked | upgraded | corrected |
+|---|---|---|---|---|---|---|
+| 1 | Wikipedia, Tagalog phonology | https://en.wikipedia.org/wiki/Tagalog_phonology | fetched 2026-12-09 | vowel and consonant tables, allophones, nasal assimilation, loan sounds, stress, tuldik, glottal elision, homograph table, dictionary classes, no tone/rhythm/aspiration statements | 0 | 4 |
+| 2 | Wikipedia, Filipino orthography | https://en.wikipedia.org/wiki/Filipino_orthography | fetched 2026-12-09 (first 100,000 of 141,957 characters) | 28 letters since 1987, 2013 Ortograpiyang Pambansa and 2014 Manwal, glottal hyphen, tuldik optional, ng/nang, e/i o/u, loans | 2 | 1 |
+| 3 | Glottolog reference 117594 | https://glottolog.org/resource/reference/id/117594 | fetched 2026-12-09 | Schachter and Otanes 1972 bibliographic details | 0 | 0 |
+| 4 | CC BY-SA 4.0 legal code | https://creativecommons.org/licenses/by-sa/4.0/legalcode.en | fetched 2026-12-09 | 1(7) elements, 2(a)(1) grant, 3(a), 3(b) | 0 (already [V]) | 0 |
+| 5 | CC BY 4.0 legal code | https://creativecommons.org/licenses/by/4.0/legalcode.en | fetched 2026-12-09 | 2(a)(1), 3(a), no NC or SA term | 0 (already [V]) | 0 |
+| 6 | FLEURS dataset card | https://huggingface.co/datasets/google/fleurs (README at raw/main/README.md) | fetched 2026-12-09 (landing page returned navigation only; the raw README was read in parts) | YAML licence, "All datasets are licensed under ... (CC-BY)", fil_ph config, rows 1,884 + 418 + 964 = 3,266, FLoRes derivation sentence | 0 (already [V]) | 0 |
+| 7 | FLORES README | https://github.com/facebookresearch/flores | fetched 2026-12-09 | "FLORES-200: CC-BY-SA 4.0" | 0 (already [V]) | 0 |
+| 8 | ODC-By 1.0 | https://opendatacommons.org/licenses/by/1-0/ | fetched 2026-12-09 | 3.1 commercial use, 4.3 notice | 0 (already [V]) | 0 |
+| 9 | Azure Speech language support | https://learn.microsoft.com/en-us/azure/ai-services/speech-service/language-support | fetched 2026-12-09 | pronunciation assessment table (33 locales, no fil-PH); fil-PH in speech to text, text to speech, language identification | 0 (map source line retagged) | 0 |
+| 10 | wordfreq README | https://github.com/rspeer/wordfreq | fetched 2026-12-09 | CC BY-SA 4.0 data, "unlikely to be updated again", fil sources | 0 (retagged with URL) | 0 |
+| 11 | FrequencyWords README | https://github.com/hermitdave/FrequencyWords | fetched 2026-12-09 | "CC-by-sa-4.0 for content", OpenSubtitles source (content/2018 path not listed on the page, 404 claim not re-checked) | 0 (retagged with URL) | 0 |
+| 12 | KWF library record | https://library.kwf.gov.ph/bib/1571 | unreachable: Anubis bot-protection page | none | 0 | 0 |
+
+Upgrades (3, [I] to [V]): phonology "Unwritten" glottal-stop hyphen line, phonology "Variable vowels" line (both source 2), map Himmelmann (2005) bibliographic entry (source 1 reference list; pages not checked). The `licence_checked` value was not changed: every licence statement in the gate block was re-read and matches.
+
+### Corrections and downgrades
+
+| # | file | concept or section | before | after | source |
+|---|---|---|---|---|---|
+| 1 | phonology/tl.md | Length, stress, tone | dictionary classes *malumay*, *mabilis*, *malumi*, *maragsa* tagged [V, secondary] | only *malumay* is named by the article; the other three classes downgraded to [I] (map [V-doc]) | 1 |
+| 2 | phonology/tl.md | `stress-and-accent-marks` Target | four classes tagged [V, secondary] | four classes [I]; accent marks stay [V, secondary] | 1 |
+| 3 | phonology/tl.md | Inventory, vowels | schwa accepted by the KWF "only" in loans from other Philippine languages | "in some loans" (article wording) | 1 |
+| 4 | phonology/tl.md | Inventory, consonants | /ɾ/ free variation between [ɾ], [r], [ɹ] | adds [ɽ], which the article marks "citation needed" | 1 |
+| 5 | tl.md | Orthography, accent marks | the rules say the marks are "not mandatory" (quoted) | the article says optional, used to show pronunciation or tell homophones apart; quotation removed | 2 |
+
+No correction contradicts a reviewer finding or a resolved log row (D14 on the *sala* set is untouched; the article's homograph table does list *sala* with the glosses D14 doubted, so the owner row stands for a dictionary check).

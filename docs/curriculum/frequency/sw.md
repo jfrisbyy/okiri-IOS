@@ -22,16 +22,15 @@ surface first, in lessons and in the feed (owner decision D4).
 **The primary changed in the migration, and why.** The interim plan chose **FineWeb-2
 `swh_Latn`** (ODC-By 1.0) as the primary. Its licence clears commercial use with attribution
 (ODC-By §3: "These rights explicitly include commercial use, and do not exclude any field of
-endeavour", re-read today at https://opendatacommons.org/licenses/by/1-0/ [V]; the dataset card
-still says `license: odc-by` [V, 9 Dec 2026]). But **ODC-By 1.0 is not in the standard's allowed
-set** (`STANDARD.md` §2.4: CC0, CC BY, CC BY-SA, ODbL, PDDL, MIT, Apache-2.0, public domain,
-Okiri's own), and this session does not edit the standard. So the gated primary is now
-**Swahili Wikipedia** under CC BY-SA 4.0, which is in the set and clears commercial use, used
-**server-side** as `vocabulary-frequency-plan.md` §1.2 describes. FineWeb-2 stays as an
-**internal cross-check** (the standard allows a source outside the set there). An owner row in
-the review log asks session 7 / the owner to add ODC-By 1.0 to the allowed set; if they do,
-FineWeb-2 (25 times larger, less skewed) should become the primary again, with Wikipedia as a
-companion.
+endeavour", read at https://opendatacommons.org/licenses/by/1-0/ [V ODC-By 1.0 legal text, opendatacommons.org, read 2026-12-09]; the dataset card
+says `license: odc-by` and "ODC-By 1.0" [V FineWeb-2 card, huggingface.co/datasets/HuggingFaceFW/fineweb-2, read 2026-12-09]). At the time of the migration
+ODC-By 1.0 was not in the standard's allowed set; **`STANDARD.md` §2.4 now lists ODC-By-1.0** (evidence
+pass 2026-12-09), so the licence is no longer a bar. The gated primary nevertheless stays
+**Swahili Wikipedia** under CC BY-SA 4.0, used **server-side** as `vocabulary-frequency-plan.md`
+§1.2 describes, because the version pin, the counts and the build steps below are all computed on
+the Wikipedia dump and a switch means recomputing them. FineWeb-2 stays as an **internal
+cross-check**. Restoring FineWeb-2 (25 times larger, less skewed) as the primary, with Wikipedia as
+a companion, is an owner decision (log row 21 in the review file).
 
 **Evidence tags.** [V] opened today at the URL given; [V computed] computed today from the named
 file; [V-doc] from an Okiri document; [I] the author's knowledge; *(judgement)* a policy choice.
@@ -41,12 +40,12 @@ file; [V-doc] from an Okiri document; [I] the author's knowledge; *(judgement)* 
 | Name | What it gives | Corpus | Size | Licence | Status | Use |
 |---|---|---|---|---|---|---|
 | **Swahili Wikipedia** (dump 2026-12-01, article namespace) | Word-form counts, then lemma counts after LX-8 | Encyclopaedic text, many short stub articles | 168,886 article texts, 22.17M tokens, 580,448 word-form types [V computed] | CC BY-SA 4.0 (also GFDL) | [V] licence and Terms of Use read today; dump listed with checksum [V] | **primary** (server-side ranks) |
-| **FineWeb-2 `swh_Latn`** (HuggingFaceFW) | Large filtered web text | Common Crawl, deduplicated | 569,542,024 words, 1,206,300 documents [V, dataset card] | ODC-By 1.0, plus Common Crawl Terms of Use | [V] card and ODC-By re-read today; ToU read 9 Dec (author) | **cross-check internal** (not in the standard's allowed set; owner row) |
-| FLEURS `sw_ke` transcripts | Read-speech sentences | FLEURS | small | CC BY 4.0 [V, dataset card, read by the author 9 Dec 2026] | [V] | companion (spoken cross-check, attribution) |
+| **FineWeb-2 `swh_Latn`** (HuggingFaceFW) | Large filtered web text | Common Crawl, deduplicated | 569,542,024 words, 1,206,300 documents [V FineWeb-2 card language table, huggingface.co/datasets/HuggingFaceFW/fineweb-2, read 2026-12-09] | ODC-By 1.0 (card: "released under the Open Data Commons Attribution License (ODC-By) v1.0"), plus Common Crawl Terms of Use | [V] card and ODC-By re-read today (2026-12-09, evidence pass); ToU read 9 Dec (author) | **cross-check internal** (not in the standard's allowed set; owner row) |
+| FLEURS `sw_ke` transcripts | Read-speech sentences | FLEURS | small | CC BY 4.0 [V FLEURS card (`cc-by-4.0`, Swahili in the language list), huggingface.co/datasets/google/fleurs, read 2026-12-09] | [V] | companion (spoken cross-check, attribution) |
 | Common Voice `sw` sentences | Read-speech prompts | Common Voice | small | CC0 [V-doc `launch-languages.md` §4.1]; the dataset moved to Mozilla Data Collective [V, HF card notice, 9 Dec] | licence to re-read at Mozilla Data Collective | companion once re-confirmed |
 | Okiri clip-pool transcripts | Spoken re-weighting from feed clips | Okiri's own counts | grows | storage terms open (`vocabulary-frequency-plan.md` §1.3.4) [V-doc] | [V-doc] | companion (long-term) |
 | Leipzig Corpora Collection | News sentences | Leipzig | `swa_newscrawl_2011_10K` | **not cleared**: download page behind an anti-bot challenge, tarball has no licence file [V, 9 Dec] | unknown | rejected until read at the source |
-| Helsinki Corpus of Swahili 2.0 | Annotated (lemma, POS) research corpus | news and books | about 25M words (verify) | annotated CLARIN ACA+NC; commercial only via ELRA-W0119 [I; records seen 7 Dec 2026, no URL] | NonCommercial | rejected (not even internal use without the ELRA licence; owner row) |
+| Helsinki Corpus of Swahili 2.0 | Annotated (lemma, POS) research corpus | news and books | about 25M words (verify) | usage-rights class on the Kielipankki page: CLARIN RES +PLAN+BY+NC+LOC+NORED+ND [V Kielipankki HCS page, www.kielipankki.fi/corpora/hcs/, read 2026-12-09]; the earlier "ACA+NC; commercial only via ELRA-W0119" is not on that page [I; records seen 7 Dec 2026] | NonCommercial | rejected (not even internal use without the ELRA licence; owner row) |
 | FrequencyWords | — | OpenSubtitles | — | — | no Swahili list (`content/2018/sw/sw_50k.txt` 404) [V, 9 Dec] | rejected |
 | wordfreq | — | — | — | — | Swahili absent from the README language table [V, 9 Dec] | rejected |
 | TUKI *Kamusi ya Kiswahili Sanifu* | Headwords, lemma boundaries | dictionary | — | all rights reserved [I] | — | reference only (consulted, never copied) |
@@ -171,7 +170,7 @@ row). Survival vocabulary (Swahili time, greetings, mobile money, transport) is 
   lemma list (internal) and with FLEURS/Common Voice; lemmas in the top 3,000 of one list and
   outside the top 10,000 of the other are reviewed by hand.
 
-**Sources read for this file.** Today (9 December 2026) [V]: CC BY-SA 4.0 legal code
+**Sources read for this file.** Today (9 December 2026) [V]: Kielipankki HCS page (https://www.kielipankki.fi/corpora/hcs/); FLEURS card (https://huggingface.co/datasets/google/fleurs); CC BY-SA 4.0 legal code
 (https://creativecommons.org/licenses/by-sa/4.0/legalcode.en); Wikimedia Terms of Use
 (https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use); dump index and `dumpstatus.json`
 (https://dumps.wikimedia.org/swwiki/20261201/); ODC-By 1.0 (https://opendatacommons.org/licenses/by/1-0/);

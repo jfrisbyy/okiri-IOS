@@ -55,6 +55,7 @@ parentheses mark the Arabic-loan fricatives and the non-contrastive aspirates).
 | Rhotic | | | r (tap or trill) | | | |
 
 Notes on the table:
+- The same source says multiple studies favour classifying prenasalisation as consonant clusters, not separate phonemes; the card still teaches mb, nd, ng, nj, mv, nz as single written units (map §4), which is a teaching choice *(judgement)* [V English Wikipedia "Swahili", en.wikipedia.org/wiki/Swahili, read 2026-12-09].
 - The secondary source marks the prenasalised stops with a devoicing diacritic; not adopted here
   (it is not in the map and was not checked against a primary source) [I].
 - Implosive realisation of b, d, j, g: listed by the secondary source as variants [V English Wikipedia "Swahili", en.wikipedia.org/wiki/Swahili, read 2026-12-09];
@@ -75,7 +76,10 @@ attitude.
 
 - Near-phonemic Latin spelling with no diacritics; stress is not written [I].
 - Digraphs: ch, sh, ny, ng', dh, th, gh, kh; q and x are not used in native words, c only in ch
-  (`alphabet-and-spelling-aloud`) [I].
+  (`alphabet-and-spelling-aloud`). Checked 2026-12-09 against the Wikipedia Orthography section and
+  consonant table: ch, sh, ng' and ny are the digraphs for native sounds, dh, th, gh and kh are
+  the Arabic-sound graphemes in the table, q and x are not used, and c is not used apart from ch,
+  unassimilated English loans and, occasionally, as a substitute for k in advertisements [V English Wikipedia "Swahili", en.wikipedia.org/wiki/Swahili, read 2026-12-09]..
 - ng' (the velar nasal) versus ng (the prenasalised stop): the apostrophe is meaningful. In one
   FineWeb-2 shard it arrived as U+0027 (2,190 tokens), U+2019 (2,442) and U+02BC (1); the
   grader must normalise all three [V computed, old notes §4.4, now `frequency/sw.md` Checks].

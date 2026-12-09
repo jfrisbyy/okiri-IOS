@@ -18,7 +18,8 @@ evidence_pass: 2026-12-09
 evidence_sources_fetched: 14
 evidence_sources_unreachable: 1
 evidence_tags_upgraded: 12
-evidence_claims_corrected: 7
+evidence_claims_corrected: 6
+evidence_tags_downgraded: 1
 ```
 
 # Haitian Creole (ht, Kreyòl ayisyen): reviews and disagreement log
@@ -316,7 +317,7 @@ notes have 197 entries, one per id, in map order.
 
 ## Evidence pass (sources fetched)
 
-Evidence pass of 2026-12-09 (AI; fetched sources read, nothing upgraded without a passage). Counts above: 14 sources fetched (the Leipzig tarball counts as fetched, its licence page as the one unreachable), 12 `[I]` tags upgraded to `[V]`, 7 claims corrected, 1 `[V]` downgraded to `[I]`, and 43 existing `[V]` tags rewritten into the full form `[V <source>, <URL or host>, read 2026-12-09]` (no change of content).
+Evidence pass of 2026-12-09 (AI; fetched sources read, nothing upgraded without a passage). Counts above: 14 sources fetched (the Leipzig tarball counts as fetched, its licence page as the one unreachable), 12 `[I]` tags upgraded to `[V]`, 6 claims corrected, 1 `[V]` downgraded to `[I]`, and 43 existing `[V]` tags rewritten into the full form `[V <source>, <URL or host>, read 2026-12-09]` (no change of content).
 
 | # | source | URL | result | claims checked | upgraded | corrected |
 |---|---|---|---|---|---|---|

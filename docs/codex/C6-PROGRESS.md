@@ -3,7 +3,7 @@
 | Item | Acceptance | State |
 |---|---|---|
 | 1 | Create this tracker from the Wave 1 content branch | [x] |
-| 2 | B1 filename, sibling prerequisites, completeness, tests and unchanged Spanish A1/A2 | [ ] |
+| 2 | B1 filename, sibling prerequisites, completeness, tests and unchanged Spanish A1/A2 | [x] |
 | 3 | Spanish, 49 pinned B1 concepts, both independent reviews and lexical screen | [ ] |
 | 4 | German, 52 pinned B1 concepts, both independent reviews and lexical screen | [ ] |
 | 5 | Italian, 47 pinned B1 concepts, both independent reviews and lexical screen | [ ] |
@@ -19,8 +19,9 @@
 
 ## Next step
 
-Implement the B1 validator and compare Spanish A1 and A2 before and after, while original Spanish drafts start.
+Author the language batches, run the private lexical screen and qualified sibling checks, and freeze each batch for independent reviews.
 
 ## Commit log
 
-- Establish the pinned base and checklist (this checkpoint).
+- `6cd22f0` established the pinned base and checklist.
+- B1 validation passed all eleven combined regressions. The Spanish A1 and A2 full outputs were byte-identical before and after, at 55/55 and 48/48.

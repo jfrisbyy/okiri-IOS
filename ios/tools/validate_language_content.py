@@ -20,6 +20,7 @@ class Concept:
     category: str
     level: str
     recognition: bool
+    prerequisites: tuple = ()
 
 
 def read_map(path, language):
@@ -35,13 +36,14 @@ def read_map(path, language):
             parts = [field.strip() for field in line.split('|', 6)]
             if len(parts) != 7 or not IDENTIFIER.fullmatch(parts[0]):
                 raise ValueError(f'{path}: malformed concept row: {line}')
-            key, _, category, level, _, _, description = parts
+            key, _, category, level, parents, _, description = parts
             if key in concepts or level not in (*LEVELS, 'B1', 'B2', 'C1', 'C2'):
                 raise ValueError(f'{path}: duplicate concept or invalid level: {key}')
             # A standalone marker scopes the rule to the entire concept.
             # Some descriptions mark only a particular construction as receptive.
             recognition = bool(re.search(r'(?:^|[.;])\s*recognition[ -]only[.!]?\s*$', description, re.I))
-            concepts[key] = Concept(category, level, recognition)
+            prerequisites = tuple(p.strip() for p in parents.split(',') if p.strip() not in {'', '-', '—'})
+            concepts[key] = Concept(category, level, recognition, prerequisites)
     if not all(any(c.level == level for c in concepts.values()) for level in LEVELS):
         raise ValueError(f'{path}: missing A1 or A2 machine-readable concepts')
     return concepts
@@ -94,8 +96,38 @@ def string_list(v):
     return isinstance(v, list) and all(isinstance(s, str) and s.strip() for s in v)
 
 
-def validate(pack, language, concepts, level=None, full=False):
+def prior_requirements(key, concepts, trail=()):
+    if key in trail:
+        raise ValueError('cyclic B1 prerequisite: ' + ' -> '.join((*trail, key)))
+    concept = concepts.get(key)
+    if concept is None or concept.level not in (*LEVELS, 'B1'):
+        raise ValueError(f'invalid B1 prerequisite: {key}')
+    if concept.level in LEVELS:
+        return {key}
+    result = set()
+    for parent in concept.prerequisites:
+        result.update(prior_requirements(parent, concepts, (*trail, key)))
+    return result
+
+
+def sibling_skills(pack, language, concepts):
+    if not isinstance(pack, dict) or pack.get('version') != 2 or pack.get('language') != language:
+        raise ValueError('expected matching v2 A1/A2 sibling')
+    rows = pack.get('skills')
+    if not isinstance(rows, list) or not rows:
+        raise ValueError('expected skills in A1/A2 sibling')
+    seen = set()
+    for skill in rows:
+        sid = skill.get('id') if isinstance(skill, dict) else None
+        if not isinstance(sid, str) or sid not in concepts or concepts[sid].level not in LEVELS or sid in seen:
+            raise ValueError(f'invalid A1/A2 sibling skill: {sid!r}')
+        seen.add(sid)
+    return seen
+
+
+def validate(pack, language, concepts, level=None, full=False, sibling=None):
     errors = []
+    allowed = ('B1',) if level == 'B1' else LEVELS
     if not isinstance(pack, dict):
         return ['file root must be an object']
     if pack.get('language') != language or pack.get('version') != 2:
@@ -111,8 +143,21 @@ def validate(pack, language, concepts, level=None, full=False):
             errors.append(f'{sid}: duplicate skill')
         seen_skills.add(sid)
         concept = concepts[sid]
-        if concept.level not in LEVELS or skill.get('level', concept.level) != concept.level or skill.get('category') != concept.category:
+        if concept.level not in allowed or skill.get('level', concept.level) != concept.level or skill.get('category') != concept.category:
             errors.append(f'{sid}: wrong level/category')
+        if level == 'B1' and concept.level == 'B1':
+            try:
+                required_prior = prior_requirements(sid, concepts)
+                if sibling is None:
+                    errors.append(f'{sid}: missing A1/A2 sibling pack')
+                elif required_prior - sibling:
+                    errors.append(f'{sid}: missing sibling prerequisites: ' + ', '.join(sorted(required_prior - sibling)))
+                if 'prerequisites' in skill:
+                    named = skill['prerequisites']
+                    if not string_list(named) or len(named) != len(set(named)) or set(named) != required_prior:
+                        errors.append(f'{sid}: explicit prerequisites must match the mapped A1/A2 foundations')
+            except ValueError as error:
+                errors.append(f'{sid}: {error}')
         teaching = skill.get('teaching')
         if not isinstance(teaching, dict):
             errors.append(f'{sid}: missing teaching')
@@ -180,23 +225,38 @@ def validate(pack, language, concepts, level=None, full=False):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('pack', type=Path)
-    parser.add_argument('--lang', choices=LANGUAGES, required=True)
-    parser.add_argument('--level', choices=LEVELS)
+    parser.add_argument('--lang', choices=LANGUAGES)
+    parser.add_argument('--level', choices=(*LEVELS, 'B1'))
     parser.add_argument('--full', action='store_true')
     args = parser.parse_args()
+    b1_name = args.pack.stem.removesuffix('-b1') if args.pack.stem.endswith('-b1') else None
+    if b1_name is not None and (b1_name not in LANGUAGES or args.lang not in (None, b1_name)
+                                or args.level not in (None, 'B1')):
+        parser.error('a <code>-b1.json file requires its matching language and B1 level')
+    language = args.lang or b1_name
+    if language is None:
+        parser.error('--lang is required unless the filename is <code>-b1.json')
+    level = 'B1' if b1_name is not None else args.level
     try:
-        concepts = read_map(FOUNDATION / '_maps' / f'{args.lang}.md', args.lang)
+        concepts = read_map(FOUNDATION / '_maps' / f'{language}.md', language)
+        if level == 'B1' and not any(c.level == 'B1' for c in concepts.values()):
+            raise ValueError(f'{language}: map has no B1 concepts')
         pack = json.loads(args.pack.read_text(encoding='utf-8'), object_pairs_hook=distinct_fields)
-        problems = validate(pack, args.lang, concepts, args.level, args.full)
+        sibling = None
+        if level == 'B1':
+            path = args.pack.with_name(f'{language}.json')
+            sibling = sibling_skills(json.loads(path.read_text(encoding='utf-8'),
+                                                object_pairs_hook=distinct_fields), language, concepts)
+        problems = validate(pack, language, concepts, level, args.full, sibling)
     except (OSError, ValueError) as error:
         print(error, file=sys.stderr)
         return 1
     if problems:
         print('\n'.join(problems), file=sys.stderr)
         return 1
-    selected = [k for k,c in concepts.items() if c.level in ((args.level,) if args.level else LEVELS)]
+    selected = [k for k,c in concepts.items() if c.level in ((level,) if level else LEVELS)]
     actual = sum(s['id'] in selected for s in pack['skills'])
-    print(f'{args.lang} {args.level or "A1+A2"}: {actual}/{len(selected)} skills covered; structural checks passed.')
+    print(f'{language} {level or "A1+A2"}: {actual}/{len(selected)} skills covered; structural checks passed.')
     return 0
 
 

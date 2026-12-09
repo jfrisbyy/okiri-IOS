@@ -4,7 +4,7 @@
 - [x] 2. Specify the primer schema.
 - [x] 3. Implement and test validation.
 - [BLOCKED] 4. Japanese. 217 symbols in both scripts, 386 qualifying uses; 32 have fewer than two distinct verified words. See ja/SOURCE.md and run --strict with the private rank table.
-- [ ] 5. Korean.
+- [BLOCKED] 5. Korean. 51 modern jamo and cluster forms. Nine have fewer than two distinct words in the complete eligible top bands; see ko/SOURCE.md. Both reviews resolved.
 - [x] 6. Russian.
 - [x] 7. Greek. 24 letters, 48 verified examples, four cumulative readings and two resolved reviews.
 - [ ] 8. Arabic.
@@ -35,3 +35,5 @@ b84fe4f added private rank and sequence verification. Russian now has two indepe
 a83cce1 published the measured Mandarin draft and exceptions. Greek now passes strict attestation and taught-before-use validation.
 
 bf1581f published the reviewed Greek primer. Japanese now has exact dictionary spelling/reading/entry replays and all rare-key exclusions remain visible.
+
+The Japanese two-script primer and Korean Hangul sequence passed their content checks; Korean records nine exact lexical holds.

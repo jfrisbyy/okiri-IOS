@@ -1,0 +1,2482 @@
+{
+  "version": 1,
+  "language": "ko",
+  "system": "Revised Romanization of Korean (2000)",
+  "direction": "ltr",
+  "source_refs": [
+    {
+      "id": "curriculum",
+      "url": "https://github.com/jfrisbyy/okiri-IOS/blob/6de1b649fbaa1d088a27574445ab88c152522212/docs/curriculum/ko.md",
+      "checked": "2026-12-09",
+      "tag": "[V-doc]"
+    },
+    {
+      "id": "phonology",
+      "url": "https://github.com/jfrisbyy/okiri-IOS/blob/6de1b649fbaa1d088a27574445ab88c152522212/docs/curriculum/phonology/ko.md",
+      "checked": "2026-12-09",
+      "tag": "[V-doc]"
+    },
+    {
+      "id": "romanization",
+      "url": "https://www.korean.go.kr/front_eng/roman/roman_01.do",
+      "checked": "2026-12-09",
+      "tag": "[V]"
+    }
+  ],
+  "units": [
+    {
+      "id": "ko-01",
+      "title": "Build an open syllable",
+      "symbols": [
+        {
+          "id": "ko-3147",
+          "name": "이응",
+          "forms": [
+            "ㅇ",
+            "ᄋ",
+            "ᆼ"
+          ],
+          "romanisation": "∅ / ng",
+          "system": "Revised Romanization of Korean (2000)",
+          "ipa": "∅ ~ ŋ",
+          "hint": "The circle is silent at the start; in the final slot it is the ng at the end of sing.",
+          "examples": [
+            {
+              "word": "안",
+              "reading": "an",
+              "meaning": "inside",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "안",
+                "rank": 4
+              }
+            },
+            {
+              "word": "왕",
+              "reading": "wang",
+              "meaning": "king",
+              "sound_note": "The first circle is silent and the final circle is ng. The vowel is previewed here.",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "왕",
+                "rank": 565
+              }
+            }
+          ]
+        },
+        {
+          "id": "ko-3134",
+          "name": "니은",
+          "forms": [
+            "ㄴ",
+            "ᄂ",
+            "ᆫ"
+          ],
+          "romanisation": "n",
+          "system": "Revised Romanization of Korean (2000)",
+          "ipa": "n",
+          "hint": "Touch the tongue tip at the upper gum ridge and let the air leave through the nose.",
+          "examples": [
+            {
+              "word": "내",
+              "reading": "nae",
+              "meaning": "my",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "내",
+                "rank": 3
+              }
+            },
+            {
+              "word": "네",
+              "reading": "ne",
+              "meaning": "yes",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "네",
+                "rank": 7
+              }
+            }
+          ]
+        },
+        {
+          "id": "ko-3141",
+          "name": "미음",
+          "forms": [
+            "ㅁ",
+            "ᄆ",
+            "ᆷ"
+          ],
+          "romanisation": "m",
+          "system": "Revised Romanization of Korean (2000)",
+          "ipa": "m",
+          "hint": "Keep both lips closed and let the voice hum through the nose.",
+          "examples": [
+            {
+              "word": "말",
+              "reading": "mal",
+              "meaning": "speech",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "말",
+                "rank": 52
+              }
+            },
+            {
+              "word": "밤",
+              "reading": "bam",
+              "meaning": "night",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "밤",
+                "rank": 151
+              }
+            }
+          ]
+        },
+        {
+          "id": "ko-3131",
+          "name": "기역",
+          "forms": [
+            "ㄱ",
+            "ᄀ",
+            "ᆨ"
+          ],
+          "romanisation": "g/k",
+          "system": "Revised Romanization of Korean (2000)",
+          "ipa": "k ~ ɡ",
+          "hint": "Close the back of the tongue; the plain onset may voice between vowels. A final stop has no released puff.",
+          "examples": [
+            {
+              "word": "그",
+              "reading": "geu",
+              "meaning": "that",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "그",
+                "rank": 1
+              }
+            },
+            {
+              "word": "개",
+              "reading": "gae",
+              "meaning": "dog",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "개",
+                "rank": 235
+              }
+            }
+          ]
+        },
+        {
+          "id": "ko-314f",
+          "name": "아",
+          "forms": [
+            "ㅏ",
+            "ᅡ"
+          ],
+          "romanisation": "a",
+          "system": "Revised Romanization of Korean (2000)",
+          "ipa": "a",
+          "hint": "Open the mouth for a single ah vowel.",
+          "examples": [
+            {
+              "word": "나",
+              "reading": "na",
+              "meaning": "I",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "나",
+                "rank": 34
+              }
+            },
+            {
+              "word": "차",
+              "reading": "cha",
+              "meaning": "car",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "차",
+                "rank": 139
+              }
+            }
+          ]
+        },
+        {
+          "id": "ko-3163",
+          "name": "이",
+          "forms": [
+            "ㅣ",
+            "ᅵ"
+          ],
+          "romanisation": "i",
+          "system": "Revised Romanization of Korean (2000)",
+          "ipa": "i",
+          "hint": "A high front vowel, close to ee in see.",
+          "examples": [
+            {
+              "word": "집",
+              "reading": "jip",
+              "meaning": "house",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "집",
+                "rank": 169
+              }
+            },
+            {
+              "word": "팀",
+              "reading": "tim",
+              "meaning": "team",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "팀",
+                "rank": 337
+              }
+            }
+          ]
+        }
+      ],
+      "drills": [
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ko-3147",
+          "prompt": "What is the sound or role of ㅇ at the start versus the bottom of a block?",
+          "answer": "∅ ~ ŋ"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ko-3147",
+          "prompt": "Choose the initial for ∅ / ng. The circle is silent at the start; in the final slot it is the ng at the end of sing.",
+          "answer": "ㅇ"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ko-3134",
+          "prompt": "What is the sound or role of ㄴ as an initial consonant?",
+          "answer": "n"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ko-3134",
+          "prompt": "Choose the initial for n. Touch the tongue tip at the upper gum ridge and let the air leave through the nose.",
+          "answer": "ㄴ"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ko-3141",
+          "prompt": "What is the sound or role of ㅁ as an initial consonant?",
+          "answer": "m"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ko-3141",
+          "prompt": "Choose the initial for m. Keep both lips closed and let the voice hum through the nose.",
+          "answer": "ㅁ"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ko-3131",
+          "prompt": "What is the sound or role of ㄱ as an initial consonant?",
+          "answer": "k ~ ɡ"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ko-3131",
+          "prompt": "Choose the initial for g/k. Close the back of the tongue; the plain onset may voice between vowels. A final stop has no released puff.",
+          "answer": "ㄱ"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ko-314f",
+          "prompt": "What is the sound or role of ㅏ in its vowel slot?",
+          "answer": "a"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ko-314f",
+          "prompt": "Choose the vowel spelling for a. Open the mouth for a single ah vowel.",
+          "answer": "ㅏ"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ko-3163",
+          "prompt": "What is the sound or role of ㅣ in its vowel slot?",
+          "answer": "i"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ko-3163",
+          "prompt": "Choose the vowel spelling for i. A high front vowel, close to ee in see.",
+          "answer": "ㅣ"
+        }
+      ],
+      "reading": {
+        "text": "아이",
+        "reading": "ai",
+        "meaning": "child",
+        "tokens": [
+          {
+            "id": "ko-3147",
+            "form": "ᄋ"
+          },
+          {
+            "id": "ko-314f",
+            "form": "ᅡ"
+          },
+          {
+            "id": "ko-3147",
+            "form": "ᄋ"
+          },
+          {
+            "id": "ko-3163",
+            "form": "ᅵ"
+          }
+        ]
+      },
+      "instruction": "Read one square, then move right. In 아, ㅇ starts the block silently and ㅏ sits to its right. Add a final underneath when the spelling requires it."
+    },
+    {
+      "id": "ko-02",
+      "title": "Read across and down",
+      "symbols": [
+        {
+          "id": "ko-3137",
+          "name": "디귿",
+          "forms": [
+            "ㄷ",
+            "ᄃ",
+            "ᆮ"
+          ],
+          "romanisation": "d/t",
+          "system": "Revised Romanization of Korean (2000)",
+          "ipa": "t ~ d",
+          "hint": "A plain tongue-tip stop; compare the puff of t and the tense onset of tt.",
+          "examples": [
+            {
+              "word": "두",
+              "reading": "du",
+              "meaning": "two",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "두",
+                "rank": 68
+              }
+            },
+            {
+              "word": "돈",
+              "reading": "don",
+              "meaning": "money",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "돈",
+                "rank": 130
+              }
+            }
+          ]
+        },
+        {
+          "id": "ko-3139",
+          "name": "리을",
+          "forms": [
+            "ㄹ",
+            "ᄅ",
+            "ᆯ"
+          ],
+          "romanisation": "r/l",
+          "system": "Revised Romanization of Korean (2000)",
+          "ipa": "ɾ ~ l",
+          "hint": "Tap between vowels; at the end of a syllable hold an l sound.",
+          "examples": [
+            {
+              "word": "물",
+              "reading": "mul",
+              "meaning": "water",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "물",
+                "rank": 249
+              }
+            },
+            {
+              "word": "별",
+              "reading": "byeol",
+              "meaning": "star",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "별",
+                "rank": 268
+              }
+            }
+          ]
+        },
+        {
+          "id": "ko-3142",
+          "name": "비읍",
+          "forms": [
+            "ㅂ",
+            "ᄇ",
+            "ᆸ"
+          ],
+          "romanisation": "b/p",
+          "system": "Revised Romanization of Korean (2000)",
+          "ipa": "p ~ b",
+          "hint": "A plain stop made with both lips, often voiced between vowels.",
+          "examples": [
+            {
+              "word": "비",
+              "reading": "bi",
+              "meaning": "rain",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "비",
+                "rank": 576
+              }
+            },
+            {
+              "word": "웹",
+              "reading": "wep",
+              "meaning": "the web",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "웹",
+                "rank": 1460
+              }
+            }
+          ]
+        },
+        {
+          "id": "ko-3145",
+          "name": "시옷",
+          "forms": [
+            "ㅅ",
+            "ᄉ",
+            "ᆺ"
+          ],
+          "romanisation": "s",
+          "system": "Revised Romanization of Korean (2000)",
+          "ipa": "s ~ ɕ",
+          "hint": "Direct the air through a narrow opening; before i it sounds closer to sh.",
+          "examples": [
+            {
+              "word": "수",
+              "reading": "su",
+              "meaning": "number",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "수",
+                "rank": 5
+              }
+            },
+            {
+              "word": "새",
+              "reading": "sae",
+              "meaning": "bird",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "새",
+                "rank": 123
+              }
+            }
+          ]
+        },
+        {
+          "id": "ko-3153",
+          "name": "어",
+          "forms": [
+            "ㅓ",
+            "ᅥ"
+          ],
+          "romanisation": "eo",
+          "system": "Revised Romanization of Korean (2000)",
+          "ipa": "ʌ",
+          "hint": "An open back vowel with less lip rounding than o; eo is one vowel here.",
+          "examples": [
+            {
+              "word": "엄마",
+              "reading": "eomma",
+              "meaning": "mum",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "엄마",
+                "rank": 56
+              }
+            },
+            {
+              "word": "저기",
+              "reading": "jeogi",
+              "meaning": "over there",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "저기",
+                "rank": 77
+              }
+            }
+          ]
+        },
+        {
+          "id": "ko-3157",
+          "name": "오",
+          "forms": [
+            "ㅗ",
+            "ᅩ"
+          ],
+          "romanisation": "o",
+          "system": "Revised Romanization of Korean (2000)",
+          "ipa": "o",
+          "hint": "Round the lips; the short stroke rises above the long bar.",
+          "examples": [
+            {
+              "word": "또",
+              "reading": "tto",
+              "meaning": "again",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "또",
+                "rank": 49
+              }
+            },
+            {
+              "word": "손",
+              "reading": "son",
+              "meaning": "hand",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "손",
+                "rank": 177
+              }
+            }
+          ]
+        },
+        {
+          "id": "ko-315c",
+          "name": "우",
+          "forms": [
+            "ㅜ",
+            "ᅮ"
+          ],
+          "romanisation": "u",
+          "system": "Revised Romanization of Korean (2000)",
+          "ipa": "u",
+          "hint": "Round the lips for oo; the short stroke points below the long bar.",
+          "examples": [
+            {
+              "word": "꿈",
+              "reading": "kkum",
+              "meaning": "dream",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "꿈",
+                "rank": 400
+              }
+            },
+            {
+              "word": "우리",
+              "reading": "uri",
+              "meaning": "we",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "우리",
+                "rank": 12
+              }
+            }
+          ]
+        }
+      ],
+      "drills": [
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ko-3137",
+          "prompt": "What is the sound or role of ㄷ as an initial consonant?",
+          "answer": "t ~ d"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ko-3137",
+          "prompt": "Choose the initial for d/t. A plain tongue-tip stop; compare the puff of t and the tense onset of tt.",
+          "answer": "ㄷ"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ko-3139",
+          "prompt": "What is the sound or role of ㄹ as an initial consonant?",
+          "answer": "ɾ ~ l"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ko-3139",
+          "prompt": "Choose the initial for r/l. Tap between vowels; at the end of a syllable hold an l sound.",
+          "answer": "ㄹ"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ko-3142",
+          "prompt": "What is the sound or role of ㅂ as an initial consonant?",
+          "answer": "p ~ b"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ko-3142",
+          "prompt": "Choose the initial for b/p. A plain stop made with both lips, often voiced between vowels.",
+          "answer": "ㅂ"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ko-3145",
+          "prompt": "What is the sound or role of ㅅ as an initial consonant?",
+          "answer": "s ~ ɕ"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ko-3145",
+          "prompt": "Choose the initial for s. Direct the air through a narrow opening; before i it sounds closer to sh.",
+          "answer": "ㅅ"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ko-3153",
+          "prompt": "What is the sound or role of ㅓ in its vowel slot?",
+          "answer": "ʌ"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ko-3153",
+          "prompt": "Choose the vowel spelling for eo. An open back vowel with less lip rounding than o; eo is one vowel here.",
+          "answer": "ㅓ"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ko-3157",
+          "prompt": "What is the sound or role of ㅗ in its vowel slot?",
+          "answer": "o"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ko-3157",
+          "prompt": "Choose the vowel spelling for o. Round the lips; the short stroke rises above the long bar.",
+          "answer": "ㅗ"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ko-315c",
+          "prompt": "What is the sound or role of ㅜ in its vowel slot?",
+          "answer": "u"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ko-315c",
+          "prompt": "Choose the vowel spelling for u. Round the lips for oo; the short stroke points below the long bar.",
+          "answer": "ㅜ"
+        }
+      ],
+      "reading": {
+        "text": "우리",
+        "reading": "uri",
+        "meaning": "we",
+        "tokens": [
+          {
+            "id": "ko-3147",
+            "form": "ᄋ"
+          },
+          {
+            "id": "ko-315c",
+            "form": "ᅮ"
+          },
+          {
+            "id": "ko-3139",
+            "form": "ᄅ"
+          },
+          {
+            "id": "ko-3163",
+            "form": "ᅵ"
+          }
+        ]
+      },
+      "instruction": "With a horizontal vowel place the initial above it: ㅇ over ㅜ makes 우. Read the syllable from the initial to the vowel."
+    },
+    {
+      "id": "ko-03",
+      "title": "Close a block",
+      "symbols": [
+        {
+          "id": "ko-3148",
+          "name": "지읒",
+          "forms": [
+            "ㅈ",
+            "ᄌ",
+            "ᆽ"
+          ],
+          "romanisation": "j",
+          "system": "Revised Romanization of Korean (2000)",
+          "ipa": "tɕ ~ dʑ",
+          "hint": "A plain affricate made with the tongue blade near the hard palate.",
+          "examples": [
+            {
+              "word": "지금",
+              "reading": "jigeum",
+              "meaning": "now",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "지금",
+                "rank": 27
+              }
+            },
+            {
+              "word": "진짜",
+              "reading": "jinjja",
+              "meaning": "real",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "진짜",
+                "rank": 54
+              }
+            }
+          ]
+        },
+        {
+          "id": "ko-314a",
+          "name": "치읓",
+          "forms": [
+            "ㅊ",
+            "ᄎ",
+            "ᆾ"
+          ],
+          "romanisation": "ch",
+          "system": "Revised Romanization of Korean (2000)",
+          "ipa": "tɕʰ",
+          "hint": "Release a distinct puff after this affricate.",
+          "examples": [
+            {
+              "word": "책",
+              "reading": "chaek",
+              "meaning": "book",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "책",
+                "rank": 359
+              }
+            },
+            {
+              "word": "친구",
+              "reading": "chingu",
+              "meaning": "friend",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "친구",
+                "rank": 111
+              }
+            }
+          ]
+        },
+        {
+          "id": "ko-314e",
+          "name": "히읗",
+          "forms": [
+            "ㅎ",
+            "ᄒ",
+            "ᇂ"
+          ],
+          "romanisation": "h",
+          "system": "Revised Romanization of Korean (2000)",
+          "ipa": "h",
+          "hint": "An h-like breath at the start; before a stop it can contribute aspiration.",
+          "examples": [
+            {
+              "word": "흙",
+              "reading": "heuk",
+              "meaning": "soil",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "흙",
+                "rank": 1899
+              }
+            },
+            {
+              "word": "하나",
+              "reading": "hana",
+              "meaning": "one",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "하나",
+                "rank": 76
+              }
+            }
+          ]
+        },
+        {
+          "id": "ko-314b",
+          "name": "키읔",
+          "forms": [
+            "ㅋ",
+            "ᄏ",
+            "ᆿ"
+          ],
+          "romanisation": "k",
+          "system": "Revised Romanization of Korean (2000)",
+          "ipa": "kʰ",
+          "hint": "An aspirated stop made at the back of the mouth.",
+          "examples": [
+            {
+              "word": "칼",
+              "reading": "kal",
+              "meaning": "knife",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "칼",
+                "rank": 295
+              }
+            },
+            {
+              "word": "키",
+              "reading": "ki",
+              "meaning": "height",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "키",
+                "rank": 594
+              }
+            }
+          ]
+        },
+        {
+          "id": "ko-314c",
+          "name": "티읕",
+          "forms": [
+            "ㅌ",
+            "ᄐ",
+            "ᇀ"
+          ],
+          "romanisation": "t",
+          "system": "Revised Romanization of Korean (2000)",
+          "ipa": "tʰ",
+          "hint": "Send a puff of breath after the tongue-tip stop.",
+          "examples": [
+            {
+              "word": "타",
+              "reading": "ta",
+              "meaning": "ride (informal imperative)",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "타",
+                "rank": 340
+              }
+            },
+            {
+              "word": "파티",
+              "reading": "pati",
+              "meaning": "party",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "파티",
+                "rank": 382
+              }
+            }
+          ]
+        },
+        {
+          "id": "ko-314d",
+          "name": "피읖",
+          "forms": [
+            "ㅍ",
+            "ᄑ",
+            "ᇁ"
+          ],
+          "romanisation": "p",
+          "system": "Revised Romanization of Korean (2000)",
+          "ipa": "pʰ",
+          "hint": "An aspirated stop made by opening both lips.",
+          "examples": [
+            {
+              "word": "커피",
+              "reading": "keopi",
+              "meaning": "coffee",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "커피",
+                "rank": 316
+              }
+            },
+            {
+              "word": "파티",
+              "reading": "pati",
+              "meaning": "party",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "파티",
+                "rank": 382
+              }
+            }
+          ]
+        },
+        {
+          "id": "ko-3161",
+          "name": "으",
+          "forms": [
+            "ㅡ",
+            "ᅳ"
+          ],
+          "romanisation": "eu",
+          "system": "Revised Romanization of Korean (2000)",
+          "ipa": "ɯ",
+          "hint": "Keep the tongue high and back without rounding your lips.",
+          "examples": [
+            {
+              "word": "오늘",
+              "reading": "oneul",
+              "meaning": "today",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "오늘",
+                "rank": 47
+              }
+            },
+            {
+              "word": "가끔",
+              "reading": "gakkeum",
+              "meaning": "occasionally",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "가끔",
+                "rank": 238
+              }
+            }
+          ]
+        }
+      ],
+      "drills": [
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ko-3148",
+          "prompt": "What is the sound or role of ㅈ as an initial consonant?",
+          "answer": "tɕ ~ dʑ"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ko-3148",
+          "prompt": "Choose the initial for j. A plain affricate made with the tongue blade near the hard palate.",
+          "answer": "ㅈ"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ko-314a",
+          "prompt": "What is the sound or role of ㅊ as an initial consonant?",
+          "answer": "tɕʰ"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ko-314a",
+          "prompt": "Choose the initial for ch. Release a distinct puff after this affricate.",
+          "answer": "ㅊ"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ko-314e",
+          "prompt": "What is the sound or role of ㅎ as an initial consonant?",
+          "answer": "h"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ko-314e",
+          "prompt": "Choose the initial for h. An h-like breath at the start; before a stop it can contribute aspiration.",
+          "answer": "ㅎ"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ko-314b",
+          "prompt": "What is the sound or role of ㅋ as an initial consonant?",
+          "answer": "kʰ"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ko-314b",
+          "prompt": "Choose the initial for k. An aspirated stop made at the back of the mouth.",
+          "answer": "ㅋ"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ko-314c",
+          "prompt": "What is the sound or role of ㅌ as an initial consonant?",
+          "answer": "tʰ"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ko-314c",
+          "prompt": "Choose the initial for t. Send a puff of breath after the tongue-tip stop.",
+          "answer": "ㅌ"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ko-314d",
+          "prompt": "What is the sound or role of ㅍ as an initial consonant?",
+          "answer": "pʰ"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ko-314d",
+          "prompt": "Choose the initial for p. An aspirated stop made by opening both lips.",
+          "answer": "ㅍ"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ko-3161",
+          "prompt": "What is the sound or role of ㅡ in its vowel slot?",
+          "answer": "ɯ"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ko-3161",
+          "prompt": "Choose the vowel spelling for eu. Keep the tongue high and back without rounding your lips.",
+          "answer": "ㅡ"
+        }
+      ],
+      "reading": {
+        "text": "큰",
+        "reading": "keun",
+        "meaning": "big (before a noun)",
+        "tokens": [
+          {
+            "id": "ko-314b",
+            "form": "ᄏ"
+          },
+          {
+            "id": "ko-3161",
+            "form": "ᅳ"
+          },
+          {
+            "id": "ko-3134",
+            "form": "ᆫ"
+          }
+        ]
+      },
+      "instruction": "Read initial, vowel, then the final underneath. In 큰 the final is n; do not add a vowel after it."
+    },
+    {
+      "id": "ko-04",
+      "title": "Listen for tight consonants",
+      "symbols": [
+        {
+          "id": "ko-3132",
+          "name": "쌍기역",
+          "forms": [
+            "ㄲ",
+            "ᄁ",
+            "ᆩ"
+          ],
+          "romanisation": "kk",
+          "system": "Revised Romanization of Korean (2000)",
+          "ipa": "k͈",
+          "hint": "Make the back-of-the-tongue stop with a tight onset; compare plain g.",
+          "examples": [
+            {
+              "word": "꿈",
+              "reading": "kkum",
+              "meaning": "dream",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "꿈",
+                "rank": 400
+              }
+            },
+            {
+              "word": "가끔",
+              "reading": "gakkeum",
+              "meaning": "occasionally",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "가끔",
+                "rank": 238
+              }
+            }
+          ]
+        },
+        {
+          "id": "ko-3138",
+          "name": "쌍디귿",
+          "forms": [
+            "ㄸ",
+            "ᄄ"
+          ],
+          "romanisation": "tt",
+          "system": "Revised Romanization of Korean (2000)",
+          "ipa": "t͈",
+          "hint": "Tighten the tongue-tip stop at the start of the syllable.",
+          "examples": [
+            {
+              "word": "딸",
+              "reading": "ttal",
+              "meaning": "daughter",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "딸",
+                "rank": 285
+              }
+            },
+            {
+              "word": "또",
+              "reading": "tto",
+              "meaning": "again",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "또",
+                "rank": 49
+              }
+            }
+          ]
+        },
+        {
+          "id": "ko-3143",
+          "name": "쌍비읍",
+          "forms": [
+            "ㅃ",
+            "ᄈ"
+          ],
+          "romanisation": "pp",
+          "system": "Revised Romanization of Korean (2000)",
+          "ipa": "p͈",
+          "hint": "Hold the lips firmly together and release a tense initial p.",
+          "examples": [
+            {
+              "word": "빵",
+              "reading": "ppang",
+              "meaning": "bread",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "빵",
+                "rank": 693
+              }
+            },
+            {
+              "word": "아빠",
+              "reading": "appa",
+              "meaning": "dad",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "아빠",
+                "rank": 69
+              }
+            }
+          ]
+        },
+        {
+          "id": "ko-3146",
+          "name": "쌍시옷",
+          "forms": [
+            "ㅆ",
+            "ᄊ",
+            "ᆻ"
+          ],
+          "romanisation": "ss",
+          "system": "Revised Romanization of Korean (2000)",
+          "ipa": "s͈ ~ ɕ͈",
+          "hint": "Tighten the hiss compared with the plain initial s.",
+          "examples": [
+            {
+              "word": "쌀",
+              "reading": "ssal",
+              "meaning": "uncooked rice",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "쌀",
+                "rank": 1160
+              }
+            },
+            {
+              "word": "싸움",
+              "reading": "ssaum",
+              "meaning": "fight",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "싸움",
+                "rank": 968
+              }
+            }
+          ]
+        },
+        {
+          "id": "ko-3149",
+          "name": "쌍지읒",
+          "forms": [
+            "ㅉ",
+            "ᄍ"
+          ],
+          "romanisation": "jj",
+          "system": "Revised Romanization of Korean (2000)",
+          "ipa": "tɕ͈",
+          "hint": "A tight affricate at the start; compare the plain sound in j.",
+          "examples": [
+            {
+              "word": "가짜",
+              "reading": "gajja",
+              "meaning": "fake",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "가짜",
+                "rank": 527
+              }
+            },
+            {
+              "word": "진짜",
+              "reading": "jinjja",
+              "meaning": "real",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "진짜",
+                "rank": 54
+              }
+            }
+          ]
+        }
+      ],
+      "drills": [
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ko-3132",
+          "prompt": "What is the sound or role of ㄲ as an initial consonant?",
+          "answer": "k͈"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ko-3132",
+          "prompt": "Choose the initial for kk. Make the back-of-the-tongue stop with a tight onset; compare plain g.",
+          "answer": "ㄲ"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ko-3138",
+          "prompt": "What is the sound or role of ㄸ as an initial consonant?",
+          "answer": "t͈"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ko-3138",
+          "prompt": "Choose the initial for tt. Tighten the tongue-tip stop at the start of the syllable.",
+          "answer": "ㄸ"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ko-3143",
+          "prompt": "What is the sound or role of ㅃ as an initial consonant?",
+          "answer": "p͈"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ko-3143",
+          "prompt": "Choose the initial for pp. Hold the lips firmly together and release a tense initial p.",
+          "answer": "ㅃ"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ko-3146",
+          "prompt": "What is the sound or role of ㅆ as an initial consonant?",
+          "answer": "s͈ ~ ɕ͈"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ko-3146",
+          "prompt": "Choose the initial for ss. Tighten the hiss compared with the plain initial s.",
+          "answer": "ㅆ"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ko-3149",
+          "prompt": "What is the sound or role of ㅉ as an initial consonant?",
+          "answer": "tɕ͈"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ko-3149",
+          "prompt": "Choose the initial for jj. A tight affricate at the start; compare the plain sound in j.",
+          "answer": "ㅉ"
+        }
+      ],
+      "reading": {
+        "text": "딸",
+        "reading": "ttal",
+        "meaning": "daughter",
+        "tokens": [
+          {
+            "id": "ko-3138",
+            "form": "ᄄ"
+          },
+          {
+            "id": "ko-314f",
+            "form": "ᅡ"
+          },
+          {
+            "id": "ko-3139",
+            "form": "ᆯ"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ko-05",
+      "title": "Vowels with a y glide",
+      "symbols": [
+        {
+          "id": "ko-3151",
+          "name": "야",
+          "forms": [
+            "ㅑ",
+            "ᅣ"
+          ],
+          "romanisation": "ya",
+          "system": "Revised Romanization of Korean (2000)",
+          "ipa": "ja",
+          "hint": "Start with y as in yes and move straight to ah.",
+          "examples": [
+            {
+              "word": "약",
+              "reading": "yak",
+              "meaning": "medicine",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "약",
+                "rank": 276
+              }
+            },
+            {
+              "word": "야구",
+              "reading": "yagu",
+              "meaning": "baseball",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "야구",
+                "rank": 1197
+              }
+            }
+          ]
+        },
+        {
+          "id": "ko-3155",
+          "name": "여",
+          "forms": [
+            "ㅕ",
+            "ᅧ"
+          ],
+          "romanisation": "yeo",
+          "system": "Revised Romanization of Korean (2000)",
+          "ipa": "jʌ",
+          "hint": "Begin with a y glide and move into eo.",
+          "examples": [
+            {
+              "word": "여기",
+              "reading": "yeogi",
+              "meaning": "here",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "여기",
+                "rank": 23
+              }
+            },
+            {
+              "word": "여자",
+              "reading": "yeoja",
+              "meaning": "woman",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "여자",
+                "rank": 126
+              }
+            }
+          ]
+        },
+        {
+          "id": "ko-315b",
+          "name": "요",
+          "forms": [
+            "ㅛ",
+            "ᅭ"
+          ],
+          "romanisation": "yo",
+          "system": "Revised Romanization of Korean (2000)",
+          "ipa": "jo",
+          "hint": "Glide from y into o.",
+          "examples": [
+            {
+              "word": "학교",
+              "reading": "hakgyo",
+              "meaning": "school",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "학교",
+                "rank": 281
+              }
+            },
+            {
+              "word": "요리",
+              "reading": "yori",
+              "meaning": "cooking",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "요리",
+                "rank": 812
+              }
+            }
+          ]
+        },
+        {
+          "id": "ko-3160",
+          "name": "유",
+          "forms": [
+            "ㅠ",
+            "ᅲ"
+          ],
+          "romanisation": "yu",
+          "system": "Revised Romanization of Korean (2000)",
+          "ipa": "ju",
+          "hint": "A y glide followed by the vowel in oo.",
+          "examples": [
+            {
+              "word": "이유",
+              "reading": "iyu",
+              "meaning": "reason",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "이유",
+                "rank": 535
+              }
+            },
+            {
+              "word": "휴가",
+              "reading": "hyuga",
+              "meaning": "vacation",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "휴가",
+                "rank": 768
+              }
+            }
+          ]
+        },
+        {
+          "id": "ko-3150",
+          "name": "애",
+          "forms": [
+            "ㅐ",
+            "ᅢ"
+          ],
+          "romanisation": "ae",
+          "system": "Revised Romanization of Korean (2000)",
+          "ipa": "ɛ ~ e",
+          "hint": "A front vowel often merged with e in Seoul; its shape has the short bar on the right and an extra tall stroke.",
+          "examples": [
+            {
+              "word": "내",
+              "reading": "nae",
+              "meaning": "my",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "내",
+                "rank": 3
+              }
+            },
+            {
+              "word": "새",
+              "reading": "sae",
+              "meaning": "bird",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "새",
+                "rank": 123
+              }
+            }
+          ]
+        },
+        {
+          "id": "ko-3154",
+          "name": "에",
+          "forms": [
+            "ㅔ",
+            "ᅦ"
+          ],
+          "romanisation": "e",
+          "system": "Revised Romanization of Korean (2000)",
+          "ipa": "e",
+          "hint": "A front vowel often merged with ae; this spelling puts the short bar on the left.",
+          "examples": [
+            {
+              "word": "어제",
+              "reading": "eoje",
+              "meaning": "yesterday",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "어제",
+                "rank": 204
+              }
+            },
+            {
+              "word": "네",
+              "reading": "ne",
+              "meaning": "yes",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "네",
+                "rank": 7
+              }
+            }
+          ]
+        }
+      ],
+      "drills": [
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ko-3151",
+          "prompt": "What is the sound or role of ㅑ in its vowel slot?",
+          "answer": "ja"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ko-3151",
+          "prompt": "Choose the vowel spelling for ya. Start with y as in yes and move straight to ah.",
+          "answer": "ㅑ"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ko-3155",
+          "prompt": "What is the sound or role of ㅕ in its vowel slot?",
+          "answer": "jʌ"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ko-3155",
+          "prompt": "Choose the vowel spelling for yeo. Begin with a y glide and move into eo.",
+          "answer": "ㅕ"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ko-315b",
+          "prompt": "What is the sound or role of ㅛ in its vowel slot?",
+          "answer": "jo"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ko-315b",
+          "prompt": "Choose the vowel spelling for yo. Glide from y into o.",
+          "answer": "ㅛ"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ko-3160",
+          "prompt": "What is the sound or role of ㅠ in its vowel slot?",
+          "answer": "ju"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ko-3160",
+          "prompt": "Choose the vowel spelling for yu. A y glide followed by the vowel in oo.",
+          "answer": "ㅠ"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ko-3150",
+          "prompt": "What is the sound or role of ㅐ in its vowel slot?",
+          "answer": "ɛ ~ e"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ko-3150",
+          "prompt": "Choose the vowel spelling for ae. A front vowel often merged with e in Seoul; its shape has the short bar on the right and an extra tall stroke.",
+          "answer": "ㅐ"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ko-3154",
+          "prompt": "What is the sound or role of ㅔ in its vowel slot?",
+          "answer": "e"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ko-3154",
+          "prompt": "Choose the vowel spelling for e. A front vowel often merged with ae; this spelling puts the short bar on the left.",
+          "answer": "ㅔ"
+        }
+      ],
+      "reading": {
+        "text": "요리",
+        "reading": "yori",
+        "meaning": "cooking",
+        "tokens": [
+          {
+            "id": "ko-3147",
+            "form": "ᄋ"
+          },
+          {
+            "id": "ko-315b",
+            "form": "ᅭ"
+          },
+          {
+            "id": "ko-3139",
+            "form": "ᄅ"
+          },
+          {
+            "id": "ko-3163",
+            "form": "ᅵ"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ko-06",
+      "title": "Complex vowels in blocks",
+      "symbols": [
+        {
+          "id": "ko-3152",
+          "name": "얘",
+          "forms": [
+            "ㅒ",
+            "ᅤ"
+          ],
+          "romanisation": "yae",
+          "system": "Revised Romanization of Korean (2000)",
+          "ipa": "jɛ ~ je",
+          "hint": "Glide from y into the vowel conventionally written ae. Compare the two short bars on the right.",
+          "examples": [
+            {
+              "word": "얘기",
+              "reading": "yaegi",
+              "meaning": "talk",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "얘기",
+                "rank": 101
+              }
+            }
+          ],
+          "example_hold": "Only 1 distinct reviewed examples contain this exact jamo in the available top bands."
+        },
+        {
+          "id": "ko-3156",
+          "name": "예",
+          "forms": [
+            "ㅖ",
+            "ᅨ"
+          ],
+          "romanisation": "ye",
+          "system": "Revised Romanization of Korean (2000)",
+          "ipa": "je",
+          "hint": "Glide into e; in some consonant-initial words the y glide can be absent.",
+          "examples": [
+            {
+              "word": "예",
+              "reading": "ye",
+              "meaning": "yes",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "예",
+                "rank": 90
+              }
+            },
+            {
+              "word": "시계",
+              "reading": "sigye",
+              "meaning": "clock",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "시계",
+                "rank": 800
+              }
+            }
+          ]
+        },
+        {
+          "id": "ko-3158",
+          "name": "와",
+          "forms": [
+            "ㅘ",
+            "ᅪ"
+          ],
+          "romanisation": "wa",
+          "system": "Revised Romanization of Korean (2000)",
+          "ipa": "wa",
+          "hint": "Glide from rounded w to ah.",
+          "examples": [
+            {
+              "word": "와",
+              "reading": "wa",
+              "meaning": "come (informal imperative)",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "와",
+                "rank": 82
+              }
+            },
+            {
+              "word": "왕",
+              "reading": "wang",
+              "meaning": "king",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "왕",
+                "rank": 565
+              }
+            }
+          ]
+        },
+        {
+          "id": "ko-3159",
+          "name": "왜",
+          "forms": [
+            "ㅙ",
+            "ᅫ"
+          ],
+          "romanisation": "wae",
+          "system": "Revised Romanization of Korean (2000)",
+          "ipa": "wɛ ~ we",
+          "hint": "A rounded glide to ae; the spelling contains o plus ae.",
+          "examples": [
+            {
+              "word": "왜",
+              "reading": "wae",
+              "meaning": "why",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "왜",
+                "rank": 9
+              }
+            },
+            {
+              "word": "돼지",
+              "reading": "dwaeji",
+              "meaning": "pig",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "돼지",
+                "rank": 556
+              }
+            }
+          ]
+        },
+        {
+          "id": "ko-315a",
+          "name": "외",
+          "forms": [
+            "ㅚ",
+            "ᅬ"
+          ],
+          "romanisation": "oe",
+          "system": "Revised Romanization of Korean (2000)",
+          "ipa": "we ~ ø",
+          "hint": "Often sounds like we in contemporary Seoul; the spelling joins o and i.",
+          "examples": [
+            {
+              "word": "회사",
+              "reading": "hoesa",
+              "meaning": "company",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "회사",
+                "rank": 416
+              }
+            },
+            {
+              "word": "외부",
+              "reading": "oebu",
+              "meaning": "outside",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "외부",
+                "rank": 982
+              }
+            }
+          ]
+        }
+      ],
+      "drills": [
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ko-3152",
+          "prompt": "What is the sound or role of ㅒ in its vowel slot?",
+          "answer": "jɛ ~ je"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ko-3152",
+          "prompt": "Choose the vowel spelling for yae. Glide from y into the vowel conventionally written ae. Compare the two short bars on the right.",
+          "answer": "ㅒ"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ko-3156",
+          "prompt": "What is the sound or role of ㅖ in its vowel slot?",
+          "answer": "je"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ko-3156",
+          "prompt": "Choose the vowel spelling for ye. Glide into e; in some consonant-initial words the y glide can be absent.",
+          "answer": "ㅖ"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ko-3158",
+          "prompt": "What is the sound or role of ㅘ in its vowel slot?",
+          "answer": "wa"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ko-3158",
+          "prompt": "Choose the vowel spelling for wa. Glide from rounded w to ah.",
+          "answer": "ㅘ"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ko-3159",
+          "prompt": "What is the sound or role of ㅙ in its vowel slot?",
+          "answer": "wɛ ~ we"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ko-3159",
+          "prompt": "Choose the vowel spelling for wae. A rounded glide to ae; the spelling contains o plus ae.",
+          "answer": "ㅙ"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ko-315a",
+          "prompt": "What is the sound or role of ㅚ in its vowel slot?",
+          "answer": "we ~ ø"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ko-315a",
+          "prompt": "Choose the vowel spelling for oe. Often sounds like we in contemporary Seoul; the spelling joins o and i.",
+          "answer": "ㅚ"
+        }
+      ],
+      "reading": {
+        "text": "왜",
+        "reading": "wae",
+        "meaning": "why",
+        "tokens": [
+          {
+            "id": "ko-3147",
+            "form": "ᄋ"
+          },
+          {
+            "id": "ko-3159",
+            "form": "ᅫ"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ko-07",
+      "title": "Round your lips, then glide",
+      "symbols": [
+        {
+          "id": "ko-315d",
+          "name": "워",
+          "forms": [
+            "ㅝ",
+            "ᅯ"
+          ],
+          "romanisation": "wo",
+          "system": "Revised Romanization of Korean (2000)",
+          "ipa": "wʌ",
+          "hint": "Start rounded and glide into eo.",
+          "examples": [
+            {
+              "word": "병원",
+              "reading": "byeongwon",
+              "meaning": "hospital",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "병원",
+                "rank": 344
+              }
+            },
+            {
+              "word": "공원",
+              "reading": "gongwon",
+              "meaning": "park",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "공원",
+                "rank": 808
+              }
+            }
+          ]
+        },
+        {
+          "id": "ko-315e",
+          "name": "웨",
+          "forms": [
+            "ㅞ",
+            "ᅰ"
+          ],
+          "romanisation": "we",
+          "system": "Revised Romanization of Korean (2000)",
+          "ipa": "we",
+          "hint": "Glide into e; this spelling is u plus e.",
+          "examples": [
+            {
+              "word": "웨딩",
+              "reading": "weding",
+              "meaning": "wedding",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "웨딩",
+                "rank": 1804
+              }
+            },
+            {
+              "word": "웹",
+              "reading": "wep",
+              "meaning": "the web",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "웹",
+                "rank": 1460
+              }
+            }
+          ]
+        },
+        {
+          "id": "ko-315f",
+          "name": "위",
+          "forms": [
+            "ㅟ",
+            "ᅱ"
+          ],
+          "romanisation": "wi",
+          "system": "Revised Romanization of Korean (2000)",
+          "ipa": "wi ~ y",
+          "hint": "The u-plus-i spelling is often pronounced with a w glide.",
+          "examples": [
+            {
+              "word": "뒤",
+              "reading": "dwi",
+              "meaning": "behind",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "뒤",
+                "rank": 372
+              }
+            },
+            {
+              "word": "위",
+              "reading": "wi",
+              "meaning": "above",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "위",
+                "rank": 654
+              }
+            }
+          ]
+        },
+        {
+          "id": "ko-3162",
+          "name": "의",
+          "forms": [
+            "ㅢ",
+            "ᅴ"
+          ],
+          "romanisation": "ui",
+          "system": "Revised Romanization of Korean (2000)",
+          "ipa": "ɰi ~ i ~ e",
+          "hint": "Begin unrounded then move toward i; after a consonant a common value is i, and the possessive particle can be e. The displayed words demonstrate the initial-vowel reading; the optional possessive pronunciation is a later context.",
+          "examples": [
+            {
+              "word": "의사",
+              "reading": "uisa",
+              "meaning": "doctor",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "의사",
+                "rank": 318
+              }
+            },
+            {
+              "word": "의미",
+              "reading": "uimi",
+              "meaning": "meaning",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "의미",
+                "rank": 745
+              }
+            }
+          ]
+        }
+      ],
+      "drills": [
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ko-315d",
+          "prompt": "What is the sound or role of ㅝ in its vowel slot?",
+          "answer": "wʌ"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ko-315d",
+          "prompt": "Choose the vowel spelling for wo. Start rounded and glide into eo.",
+          "answer": "ㅝ"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ko-315e",
+          "prompt": "What is the sound or role of ㅞ in its vowel slot?",
+          "answer": "we"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ko-315e",
+          "prompt": "Choose the vowel spelling for we. Glide into e; this spelling is u plus e.",
+          "answer": "ㅞ"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ko-315f",
+          "prompt": "What is the sound or role of ㅟ in its vowel slot?",
+          "answer": "wi ~ y"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ko-315f",
+          "prompt": "Choose the vowel spelling for wi. The u-plus-i spelling is often pronounced with a w glide.",
+          "answer": "ㅟ"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ko-3162",
+          "prompt": "What is the sound or role of ㅢ in its vowel slot?",
+          "answer": "ɰi ~ i ~ e"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ko-3162",
+          "prompt": "Choose the vowel spelling for ui. Begin unrounded then move toward i; after a consonant a common value is i, and the possessive particle can be e. The displayed words demonstrate the initial-vowel reading; the optional possessive pronunciation is a later context.",
+          "answer": "ㅢ"
+        }
+      ],
+      "reading": {
+        "text": "위",
+        "reading": "wi",
+        "meaning": "above",
+        "tokens": [
+          {
+            "id": "ko-3147",
+            "form": "ᄋ"
+          },
+          {
+            "id": "ko-315f",
+            "form": "ᅱ"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ko-08",
+      "title": "Two letters in the final slot",
+      "symbols": [
+        {
+          "id": "ko-3133",
+          "name": "기역시옷",
+          "forms": [
+            "ㄳ",
+            "ᆪ"
+          ],
+          "romanisation": "k",
+          "system": "Revised Romanization of Korean (2000)",
+          "ipa": "k̚",
+          "hint": "The final combines g and s; at a pause the k closes without a puff. Both spellings matter before a vowel.",
+          "examples": [],
+          "example_hold": "Only 0 distinct reviewed examples contain this exact jamo in the available top bands."
+        },
+        {
+          "id": "ko-3135",
+          "name": "니은지읒",
+          "forms": [
+            "ㄵ",
+            "ᆬ"
+          ],
+          "romanisation": "n",
+          "system": "Revised Romanization of Korean (2000)",
+          "ipa": "n",
+          "hint": "Final n plus j; at a pause only the n is heard.",
+          "examples": [],
+          "example_hold": "Only 0 distinct reviewed examples contain this exact jamo in the available top bands."
+        },
+        {
+          "id": "ko-3136",
+          "name": "니은히읗",
+          "forms": [
+            "ㄶ",
+            "ᆭ"
+          ],
+          "romanisation": "n",
+          "system": "Revised Romanization of Korean (2000)",
+          "ipa": "n",
+          "hint": "Final n plus h; the h may aspirate a following stop.",
+          "examples": [
+            {
+              "word": "많이",
+              "reading": "mani",
+              "meaning": "a lot",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "많이",
+                "rank": 73
+              }
+            },
+            {
+              "word": "않다",
+              "reading": "anta",
+              "meaning": "to not do",
+              "evidence": {
+                "source": "c1-form",
+                "entry": "않다",
+                "rank": 157
+              }
+            }
+          ]
+        },
+        {
+          "id": "ko-313a",
+          "name": "리을기역",
+          "forms": [
+            "ㄺ",
+            "ᆰ"
+          ],
+          "romanisation": "k",
+          "system": "Revised Romanization of Korean (2000)",
+          "ipa": "k̚",
+          "hint": "Final l plus g; at a pause its usual sound is the unreleased k. Context can change which letter is heard.",
+          "examples": [
+            {
+              "word": "닭",
+              "reading": "dak",
+              "meaning": "chicken",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "닭",
+                "rank": 920
+              }
+            },
+            {
+              "word": "흙",
+              "reading": "heuk",
+              "meaning": "soil",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "흙",
+                "rank": 1899
+              }
+            }
+          ]
+        },
+        {
+          "id": "ko-313b",
+          "name": "리을미음",
+          "forms": [
+            "ㄻ",
+            "ᆱ"
+          ],
+          "romanisation": "m",
+          "system": "Revised Romanization of Korean (2000)",
+          "ipa": "m",
+          "hint": "Final l plus m; at a pause the lips close for m.",
+          "examples": [],
+          "example_hold": "Only 0 distinct reviewed examples contain this exact jamo in the available top bands."
+        }
+      ],
+      "drills": [
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ko-3133",
+          "prompt": "What is the sound or role of ㄳ as a word-final cluster before a pause?",
+          "answer": "k̚"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ko-3133",
+          "prompt": "Choose the two-letter final spelling for k. The final combines g and s; at a pause the k closes without a puff. Both spellings matter before a vowel.",
+          "answer": "ㄳ"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ko-3135",
+          "prompt": "What is the sound or role of ㄵ as a word-final cluster before a pause?",
+          "answer": "n"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ko-3135",
+          "prompt": "Choose the two-letter final spelling for n. Final n plus j; at a pause only the n is heard.",
+          "answer": "ㄵ"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ko-3136",
+          "prompt": "What is the sound or role of ㄶ as a word-final cluster before a pause?",
+          "answer": "n"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ko-3136",
+          "prompt": "Choose the two-letter final spelling for n. Final n plus h; the h may aspirate a following stop.",
+          "answer": "ㄶ"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ko-313a",
+          "prompt": "What is the sound or role of ㄺ as a word-final cluster before a pause?",
+          "answer": "k̚"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ko-313a",
+          "prompt": "Choose the two-letter final spelling for k. Final l plus g; at a pause its usual sound is the unreleased k. Context can change which letter is heard.",
+          "answer": "ㄺ"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ko-313b",
+          "prompt": "What is the sound or role of ㄻ as a word-final cluster before a pause?",
+          "answer": "m"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ko-313b",
+          "prompt": "Choose the two-letter final spelling for m. Final l plus m; at a pause the lips close for m.",
+          "answer": "ㄻ"
+        }
+      ],
+      "reading": {
+        "text": "닭",
+        "reading": "dak",
+        "meaning": "chicken",
+        "tokens": [
+          {
+            "id": "ko-3137",
+            "form": "ᄃ"
+          },
+          {
+            "id": "ko-314f",
+            "form": "ᅡ"
+          },
+          {
+            "id": "ko-313a",
+            "form": "ᆰ"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ko-09",
+      "title": "Read final clusters in words",
+      "symbols": [
+        {
+          "id": "ko-313c",
+          "name": "리을비읍",
+          "forms": [
+            "ㄼ",
+            "ᆲ"
+          ],
+          "romanisation": "l / p",
+          "system": "Revised Romanization of Korean (2000)",
+          "ipa": "l ~ p̚",
+          "hint": "Final l plus b; commonly l at a pause, with lexical exceptions such as the stem of to step on.",
+          "examples": [],
+          "example_hold": "Only 0 distinct reviewed examples contain this exact jamo in the available top bands."
+        },
+        {
+          "id": "ko-313d",
+          "name": "리을시옷",
+          "forms": [
+            "ㄽ",
+            "ᆳ"
+          ],
+          "romanisation": "l",
+          "system": "Revised Romanization of Korean (2000)",
+          "ipa": "l",
+          "hint": "Final l plus s; at a pause the tongue holds l.",
+          "examples": [],
+          "example_hold": "Only 0 distinct reviewed examples contain this exact jamo in the available top bands."
+        },
+        {
+          "id": "ko-313e",
+          "name": "리을티읕",
+          "forms": [
+            "ㄾ",
+            "ᆴ"
+          ],
+          "romanisation": "l",
+          "system": "Revised Romanization of Korean (2000)",
+          "ipa": "l",
+          "hint": "Final l plus aspirated t; at a pause the held sound is l.",
+          "examples": [],
+          "example_hold": "Only 0 distinct reviewed examples contain this exact jamo in the available top bands."
+        },
+        {
+          "id": "ko-313f",
+          "name": "리을피읖",
+          "forms": [
+            "ㄿ",
+            "ᆵ"
+          ],
+          "romanisation": "p",
+          "system": "Revised Romanization of Korean (2000)",
+          "ipa": "p̚",
+          "hint": "Final l plus aspirated p; at a pause the lips close without releasing the p.",
+          "examples": [],
+          "example_hold": "Only 0 distinct reviewed examples contain this exact jamo in the available top bands."
+        },
+        {
+          "id": "ko-3140",
+          "name": "리을히읗",
+          "forms": [
+            "ㅀ",
+            "ᆶ"
+          ],
+          "romanisation": "l",
+          "system": "Revised Romanization of Korean (2000)",
+          "ipa": "l",
+          "hint": "Final l plus h; the h can affect a following stop.",
+          "examples": [],
+          "example_hold": "Only 0 distinct reviewed examples contain this exact jamo in the available top bands."
+        },
+        {
+          "id": "ko-3144",
+          "name": "비읍시옷",
+          "forms": [
+            "ㅄ",
+            "ᆹ"
+          ],
+          "romanisation": "p",
+          "system": "Revised Romanization of Korean (2000)",
+          "ipa": "p̚",
+          "hint": "Final b plus s; at a pause an unreleased p is heard.",
+          "examples": [
+            {
+              "word": "없이",
+              "reading": "eopsi",
+              "meaning": "without",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "없이",
+                "rank": 136
+              }
+            },
+            {
+              "word": "없음",
+              "reading": "eopseum",
+              "meaning": "absence",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "없음",
+                "rank": 685
+              }
+            }
+          ]
+        }
+      ],
+      "drills": [
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ko-313c",
+          "prompt": "What is the sound or role of ㄼ as a word-final cluster before a pause?",
+          "answer": "l ~ p̚"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ko-313c",
+          "prompt": "Choose the two-letter final spelling for l / p. Final l plus b; commonly l at a pause, with lexical exceptions such as the stem of to step on.",
+          "answer": "ㄼ"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ko-313d",
+          "prompt": "What is the sound or role of ㄽ as a word-final cluster before a pause?",
+          "answer": "l"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ko-313d",
+          "prompt": "Choose the two-letter final spelling for l. Final l plus s; at a pause the tongue holds l.",
+          "answer": "ㄽ"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ko-313e",
+          "prompt": "What is the sound or role of ㄾ as a word-final cluster before a pause?",
+          "answer": "l"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ko-313e",
+          "prompt": "Choose the two-letter final spelling for l. Final l plus aspirated t; at a pause the held sound is l.",
+          "answer": "ㄾ"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ko-313f",
+          "prompt": "What is the sound or role of ㄿ as a word-final cluster before a pause?",
+          "answer": "p̚"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ko-313f",
+          "prompt": "Choose the two-letter final spelling for p. Final l plus aspirated p; at a pause the lips close without releasing the p.",
+          "answer": "ㄿ"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ko-3140",
+          "prompt": "What is the sound or role of ㅀ as a word-final cluster before a pause?",
+          "answer": "l"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ko-3140",
+          "prompt": "Choose the two-letter final spelling for l. Final l plus h; the h can affect a following stop.",
+          "answer": "ㅀ"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ko-3144",
+          "prompt": "What is the sound or role of ㅄ as a word-final cluster before a pause?",
+          "answer": "p̚"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ko-3144",
+          "prompt": "Choose the two-letter final spelling for p. Final b plus s; at a pause an unreleased p is heard.",
+          "answer": "ㅄ"
+        }
+      ],
+      "reading": {
+        "text": "없이",
+        "reading": "eopsi",
+        "meaning": "without",
+        "tokens": [
+          {
+            "id": "ko-3147",
+            "form": "ᄋ"
+          },
+          {
+            "id": "ko-3153",
+            "form": "ᅥ"
+          },
+          {
+            "id": "ko-3144",
+            "form": "ᆹ"
+          },
+          {
+            "id": "ko-3147",
+            "form": "ᄋ"
+          },
+          {
+            "id": "ko-3163",
+            "form": "ᅵ"
+          }
+        ],
+        "sound_note": "없이 is conventionally written eopsi in Revised Romanization. In speech [업씨], the p closes the first syllable and the s before i is tense."
+      }
+    }
+  ],
+  "assessment_note": "The inverse task checks orthographic recognition. Merged vowels and neutralized codas cannot be recovered uniquely from their isolated audio; prompts therefore supply spelling or articulatory context."
+}

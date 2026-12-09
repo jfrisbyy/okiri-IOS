@@ -1,0 +1,3 @@
+# Korean findings and resolution
+
+[V] Both reviewers independently examined SHA-256 7a8ecec449e271f2ce385e1bf72ef5e1078295dafdaf955ed19e8283db7a3bc5. Unit 1–3 now include a worked open vertical syllable, a horizontal syllable and an initial/vowel/final construction; unit 3 reads attested 큰 “big”, using its own new letters. In the ㅇ pair the preview 왕 demonstrates the contrast between a silent onset and a final ng. Identical sounds use pedagogical clues about their spelling. Reverse prompts omit Korean letter names, so the candidate shape is not printed inside the clue. Forward questions now specify the relevant position. The 의 entry separates initial vowel exemplars from its possessive use. The final 없이 readout distinguishes RR from the tense spoken consonant.

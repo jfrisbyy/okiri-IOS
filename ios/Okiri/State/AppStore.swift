@@ -2858,10 +2858,7 @@ final class AppStore {
         } else {
             defaults.removeObject(forKey: journeyStartedAtKey)
         }
-        if let data = try? encoder.encode(allFeedTastes) {
-            defaults.set(data, forKey: feedTastesByLanguageKey)
-            defaults.removeObject(forKey: feedTasteKey)   // migrated (FE-21)
-        }
+        _ = writeFeedTastes(allFeedTastes, to: defaults, encoder: encoder)
         if let data = try? encoder.encode(savedFeedItems) { defaults.set(data, forKey: savedFeedItemsKey) }
         writeLearnerLanguages(to: defaults, encoder: encoder)   // task #36
         if let languagePair, let data = try? encoder.encode(languagePair) {
@@ -4403,11 +4400,25 @@ extension AppStore {
     /// activation check also rejects responses from an earlier visit to this target.
     @discardableResult
     func receiveFeedTasteSignal(_ signal: ScopedFeedTasteSignal, tree: FeedTopicTree, now: Date = Date()) -> Bool {
-        guard isCurrentPersonalTasteScope(signal.scope) else { return false }
+        guard loadError == nil, isCurrentPersonalTasteScope(signal.scope) else { return false }
         var taste = feedTaste
         guard taste.recordQualified(signal, tree: tree, now: now) else { return false }
+        if let defaults = persistence {
+            // Persist the effect and the event ID together before a producer can acknowledge it.
+            var tastes = allFeedTastes
+            tastes[feedTasteLanguageCode] = taste
+            guard writeFeedTastes(tastes, to: defaults, encoder: Self.makeEncoder()) else { return false }
+        }
         feedTaste = taste
         save(pushToCloud: false)
+        return true
+    }
+
+    private func writeFeedTastes(_ tastes: LanguageKeyed<FeedTaste>, to defaults: UserDefaults,
+                                 encoder: JSONEncoder) -> Bool {
+        guard let data = try? encoder.encode(tastes) else { return false }
+        defaults.set(data, forKey: feedTastesByLanguageKey)
+        defaults.removeObject(forKey: feedTasteKey)   // migrated (FE-21)
         return true
     }
 }

@@ -294,6 +294,15 @@ struct LanguagePlumbingTests {
         #expect(!store.receiveFeedTasteSignal(accepted, tree: tree, now: now))
         let frenchTaste = store.feedTaste
 
+        let immediatelyRelaunched = AppStore(persistence: scratch.defaults, languageRegistry: [.french, es])
+        let freshScope = immediatelyRelaunched.feedTasteScope(targetLanguageCode: "fr")
+        #expect(immediatelyRelaunched.feedTaste == frenchTaste)
+        #expect(!immediatelyRelaunched.receiveFeedTasteSignal(search(accepted.id, scope: freshScope), tree: tree, now: now))
+        #expect(store.hasPendingWrite)
+        store.flush()
+        let flushed = AppStore(persistence: scratch.defaults, languageRegistry: [.french, es])
+        #expect(flushed.feedTaste == frenchTaste)
+
         try #require(store.switchTargetLanguage(to: "es", now: now))
         let spanishScope = store.feedTasteScope(targetLanguageCode: "es")
         #expect(store.feedTaste == FeedTaste())

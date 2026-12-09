@@ -790,8 +790,62 @@ try {
         })
       ),
     );
+    const recordedRoot = await payload(
+      await discuss(teacher.token, classA, "compose", {
+        kind: "post",
+        reserveMedia: "video",
+      }),
+      201,
+    );
+    const recordedRootId: string = recordedRoot.post.id;
+    const recordedId = await reserve(
+      teacher.token,
+      classA,
+      recordedRootId,
+      "video",
+    );
+    await payload(await ready(teacher.token, recordedRootId, recordedId), 200);
+    await empty(
+      await get(student.token, classA, recordedRootId, recordedId, "playback"),
+      404,
+    );
+    await payload(
+      await discuss(teacher.token, classA, "submit", {
+        draftId: recordedRootId,
+        mediaId: recordedId,
+      }),
+      200,
+    );
+    const recorded = await get(
+      student.token,
+      classA,
+      recordedRootId,
+      recordedId,
+      "playback",
+    );
+    equal(recorded.status, 200);
+    equal(
+      await classMediaSha256(new Uint8Array(await recorded.arrayBuffer())),
+      playableSha,
+    );
+
+    const removed = await admin.auth.admin.deleteUser(teacher.id);
+    ok(!removed.error);
+    accounts.splice(accounts.indexOf(teacher.id), 1);
+    const [reservation] =
+      await sql`select payload->>'state' as state from school.class_media_reservations where id = ${recordedId}`;
+    equal(reservation.state, "ready");
+    await empty(
+      await get(student.token, classA, recordedRootId, recordedId, "playback"),
+      404,
+    );
+    equal((await payload(await cleanup(), 200)).removed, 1);
+    const erased = await admin.storage.from(CLASS_MEDIA_BUCKET).download(
+      `class-media/${recordedId}/playback`,
+    );
+    ok(erased.error);
     console.log(
-      `class-media journey: root+reply, one ready retry row, scanner absence/hold/fail, block/revocation, hold preservation and bounded Storage purge passed; playback bytes=${playback.length} sha256=${playableSha}`,
+      `class-media journey: video root+reply, one ready retry row, scanner absence/hold/fail, block/revocation, hold preservation and bounded Storage purge after account deletion passed; playback bytes=${playback.length} sha256=${playableSha}`,
     );
   } finally {
     await server.shutdown();

@@ -23,7 +23,7 @@ The test sends HTTP requests to the media and discussion handlers with real
 Supabase sessions, including TOTP-verified staff. Its school processor clears
 only the bundled PNG and MP4 fixtures under the synthetic class. It checks
 absent, uncertain, and failed processing, staff approval, a student reply and a
-staff root photo, exact retries and duplicate post references, current
+staff root photo and video, exact retries and duplicate post references, current
 membership, range playback, and revoked delivery. Bytes come from the private
 Storage bucket. SHA-256 of the 1,050-byte H.264 playback fixture is
 `09f0e1b9194b06c8ee4770b3870659030183960b3ae32472c5cff21426714379`.

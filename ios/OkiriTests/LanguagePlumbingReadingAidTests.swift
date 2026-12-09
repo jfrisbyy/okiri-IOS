@@ -10,7 +10,7 @@ struct LanguagePlumbingReadingAidTests {
     private let koreanSource = "e\u{0301}😀 \u{1112}\u{1161}\u{11AB}글 العربية 12"
 
     @Test func qualifiedReadingFadesCanBeRevealedAndReturnsOnSlip() throws {
-        let store = AppStore(persistence: nil, languageRegistry: [.french, .synthetic("ko")])
+        let store = AppStore(persistence: nil, languageRegistry: [.french, .synthetic("ko")], allowsSyntheticLanguages: true)
         #expect(store.switchTargetLanguage(to: "ko", now: now))
         store.concepts.append(EngineFixtures.concept(conceptId, category: .vocabulary))
         let cue = SourceTextCue(reference: reference(), text: koreanSource)
@@ -56,7 +56,7 @@ struct LanguagePlumbingReadingAidTests {
     @Test func sameAccountKeepsAidHistoryPerTargetAcrossSwitchAndRelaunch() throws {
         let scratch = ScratchDefaults()
         let registry: [TargetLanguageConfig] = [.french, .synthetic("ko")]
-        let store = AppStore(persistence: scratch.defaults, languageRegistry: registry)
+        let store = AppStore(persistence: scratch.defaults, languageRegistry: registry, allowsSyntheticLanguages: true)
         let frenchCue = SourceTextCue(reference: reference(target: "fr", source: "fr"), text: "l’école")
         let koreanCue = SourceTextCue(reference: reference(), text: koreanSource)
         let frenchAid = ScriptReadingAid(reference: frenchCue.reference, targetLanguageCode: "fr",
@@ -79,7 +79,7 @@ struct LanguagePlumbingReadingAidTests {
         store.save(pushToCloud: false)
         store.flush()
 
-        let relaunched = AppStore(persistence: scratch.defaults, languageRegistry: registry)
+        let relaunched = AppStore(persistence: scratch.defaults, languageRegistry: registry, allowsSyntheticLanguages: true)
         #expect(relaunched.activeLanguageCode == "ko")
         #expect(koreanAid.presentation(for: koreanCue, conceptId: conceptId, in: relaunched) == .faded("hangeul"))
         #expect(relaunched.switchTargetLanguage(to: "fr", now: now))
@@ -88,7 +88,7 @@ struct LanguagePlumbingReadingAidTests {
     }
 
     @Test func authoredExamplePassesItsExactReadingThroughTheFeedBuilder() throws {
-        let store = AppStore(persistence: nil, languageRegistry: [.french, .synthetic("ko")])
+        let store = AppStore(persistence: nil, languageRegistry: [.french, .synthetic("ko")], allowsSyntheticLanguages: true)
         #expect(store.switchTargetLanguage(to: "ko", now: now))
         store.concepts.append(EngineFixtures.concept(conceptId, category: .vocabulary))
         store.gaps = (0..<5).map { EngineFixtures.gap("reading-gap-\($0)", concept: conceptId, category: .vocabulary) }

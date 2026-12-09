@@ -312,7 +312,7 @@ nonisolated struct LessonSession {
     }
 
     func canReveal(_ q: LessonQuestion) -> Bool {
-        !isCapstone && !q.isInterstitial && revealsLeft > 0 && end == nil && !currentAnswered
+        !isCapstone && !q.isInterstitial && !(q.kind.isTyped && q.requiresReviewedSource) && revealsLeft > 0 && end == nil && !currentAnswered
     }
 
     /// A first try: not a remedial, and the gap has not been missed in this session.
@@ -395,9 +395,37 @@ nonisolated struct LessonSession {
     /// Grade and record the current (non-match) question. Nil when nothing can be
     /// answered: the lesson is over, the question was already answered, or it is a match round.
     mutating func submit(_ answer: LessonAnswer) -> LessonAnswerOutcome? {
-        guard end == nil, !currentAnswered, let q = current, q.kind != .match else { return nil }
+        guard end == nil, !currentAnswered, let q = current, q.kind != .match, !(q.kind.isTyped && q.requiresReviewedSource) else { return nil }
         let graded = Self.grade(answer, for: q)
         return resolve(q, correct: graded.correct, verdict: graded.verdict, given: graded.given, revealed: false)
+    }
+
+    /// Both Check and keyboard Done enter here. The field reports live IME
+    /// composition, and a stale question cannot write to a different target.
+    mutating func submitTyped(_ text: String, hasMarkedText: Bool,
+                              target: TargetLanguageConfig,
+                              reviewedAnalysis: ReviewedSourceAnalysis? = nil) -> LessonAnswerOutcome? {
+        guard !hasMarkedText, !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+              end == nil, !currentAnswered, var q = current, q.kind.isTyped,
+              GraderLanguageRules.targetCode(forGap: q.gap) == target.code else { return nil }
+        let verdict: AnswerVerdict
+        if q.requiresReviewedSource {
+            guard let source = q.reviewedSource, let analysis = reviewedAnalysis,
+                  analysis.reference.matches(source.reference),
+                  let reviewedVerdict = analysis.grade(text, expected: q.correctAnswer, target: target,
+                                                       cue: source.cue, active: analysis.authority) else { return nil }
+            verdict = reviewedVerdict
+            q.reviewedSourceAnalysis = analysis
+        } else if let native = GraderLanguageRules.transliteratedAnswer(text, for: q, target: target) {
+            // Transliteration can review the content. A script concept still
+            // needs a native-script answer, so this submission changes no state.
+            guard q.conceptId?.hasPrefix("script-") != true else { return nil }
+            verdict = .closeEnough(expected: native)
+        } else {
+            verdict = AnswerGrader.grade(typed: text, against: q.gap, expected: q.correctAnswer,
+                                         kind: q.kind, rules: .rules(for: target))
+        }
+        return resolve(q, correct: verdict.countsAsCorrect, verdict: verdict, given: text, revealed: false)
     }
 
     /// "Show me": the answer is shown, the miss is recorded with `firstTry: false`,
@@ -777,7 +805,8 @@ nonisolated struct LessonSession {
         let answer = q.correctAnswer
         // Only the forms that are genuinely another way to write the answer: a
         // separator-only variant is accepted when typed but never advertised.
-        let alternatives = AnswerGrader.displayAlternatives(for: q.gap, expected: answer, kind: q.kind)
+        let alternatives = q.reviewedSourceAnalysis?.answers?.accepted
+            ?? AnswerGrader.displayAlternatives(for: q.gap, expected: answer, kind: q.kind)
         let speech = LessonSpeech.spokenAnswer(for: q)
         if revealed {
             return LessonFeedback(tone: .revealed, title: "The answer is “\(answer)”", detail: q.explanation,

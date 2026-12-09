@@ -47,13 +47,13 @@ struct ProfileSummaryTests {
     @Test func personalLearningRestoresSeparateTargetActivityAfterRelaunch() throws {
         let scratch = ScratchDefaults()
         let registry: [TargetLanguageConfig] = [.french, .synthetic("es")]
-        let store = AppStore(persistence: scratch.defaults, languageRegistry: registry)
+        let store = AppStore(persistence: scratch.defaults, languageRegistry: registry, allowsSyntheticLanguages: true)
         store.recordActivityMinutes(.reading, minutes: 6, now: now)
         #expect(store.switchTargetLanguage(to: "es", now: now))
         #expect(store.personalLearningSummary(now: now)?.practiceMix.isEmpty == true)
         store.recordActivityMinutes(.listening, minutes: 4, now: now)
         #expect(store.switchTargetLanguage(to: "fr", now: now))
-        let restored = AppStore(persistence: scratch.defaults, languageRegistry: registry)
+        let restored = AppStore(persistence: scratch.defaults, languageRegistry: registry, allowsSyntheticLanguages: true)
         #expect(restored.personalLearningSummary(now: now)?.practiceMix == [.reading: 6])
         #expect(restored.switchTargetLanguage(to: "es", now: now))
         #expect(restored.personalLearningSummary(now: now)?.practiceMix == [.listening: 4])

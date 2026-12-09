@@ -22,7 +22,7 @@ struct ProfileAndProfilingTests {
 
     /// An in-memory store whose active language is `language`.
     private func store(_ language: TargetLanguageConfig) -> AppStore {
-        let s = AppStore(persistence: nil, languageRegistry: TargetLanguageConfig.testRuns)
+        let s = AppStore(persistence: nil, languageRegistry: TargetLanguageConfig.testRuns, allowsSyntheticLanguages: true)
         s.probeContent = EngineFixtures.syntheticProbes
         _ = s.switchTargetLanguage(to: language.code, now: now)
         return s

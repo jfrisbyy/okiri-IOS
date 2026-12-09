@@ -79,9 +79,24 @@ nonisolated enum FrenchAccentKeys {
 
 // MARK: - Question
 
+/// Approved per-item data supplied by the script exercise. Aliases belong only
+/// to this item and are used only when its target is active.
+nonisolated struct LessonScriptExercise: Sendable {
+    enum Tiles: Sendable {
+        case letters([String])
+        case morphemes([String])
+    }
+
+    let targetCode: String
+    var tiles: Tiles?
+    var transliterations: [String] = []
+}
+
 nonisolated struct LessonQuestion: Identifiable {
     /// Kept for source compatibility with the existing view (`LessonQuestion.Kind`).
     typealias Kind = QuestionKind
+
+    static let translationPrompt = "Translate to French:"
 
     let id = UUID()
     let gap: GapItem
@@ -118,8 +133,34 @@ nonisolated struct LessonQuestion: Identifiable {
     /// fill-blank, the content note otherwise.
     var explanation: String? = nil
     var source: QuestionSource = .local
+    var scriptExercise: LessonScriptExercise? = nil
+    var reviewedSourceAnalysis: ReviewedSourceAnalysis? = nil
+
+    var requiresReviewedSource: Bool {
+        reviewedSourceAnalysis != nil || gap.contextualSelection?.spans.contains { $0.reviewedReference != nil } == true
+    }
+
+    var reviewedSource: (reference: ReviewedSourceAnalysis.Reference, cue: SourceTextCue)? {
+        if let analysis = reviewedSourceAnalysis {
+            return (analysis.reference, .init(reference: analysis.reference.cueReference, text: analysis.sourceText))
+        }
+        guard let selection = gap.contextualSelection, selection.spans.count == 1,
+              let span = selection.spans.first, let reference = span.reviewedReference,
+              selection.itemID.utf8.elementsEqual(reference.itemId.utf8),
+              selection.targetLanguageCode.utf8.elementsEqual(reference.targetLanguage.utf8),
+              span.cueID.utf8.elementsEqual(reference.cueId.utf8),
+              span.revision.utf8.elementsEqual(reference.textRevision.utf8),
+              span.selectedText == correctAnswer else { return nil }
+        return (reference, .init(reference: reference.cueReference, text: span.sourceText))
+    }
 
     var conceptId: String? { gap.conceptId }
+
+    func prompt(for target: TargetLanguageConfig) -> String {
+        guard kind == .translation, prompt == Self.translationPrompt else { return prompt }
+        return "Translate to \(target.displayName):"
+    }
+
     var level: QuestionLevel { kind.level }
     /// The evidence format to record: a probe records as `.probe` whatever it looks like.
     var answerFormat: AnswerFormat { isProbe ? .probe : kind.answerFormat }

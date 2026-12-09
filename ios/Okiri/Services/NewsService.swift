@@ -60,6 +60,7 @@ nonisolated struct NewsArticle: Identifiable, Hashable {
     var shareAlikeNotice: Bool = false
     /// True when the server notes the text was simplified for the level (A1–B1).
     var simplifiedForLevel: Bool = false
+    var reviewedScriptLocator: ReviewedScriptMediaLocator? = nil
 
     /// The lead photo: the one `images` marks, else the card's `imageUrl` with its credit.
     var leadImage: ArticleImage? {

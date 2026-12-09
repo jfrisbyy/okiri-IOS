@@ -39,21 +39,31 @@ struct ContextualCaptureText: View {
                         .buttonStyle(.plain)
                         .accessibilityLabel("Play from \(Duration.seconds(timestamp).formatted(.time(pattern: .minuteSecond)))")
                     }
-                    FlowLayout(spacing: 0, lineSpacing: 6) {
-                        ForEach(cue.tokenRanges.indices, id: \.self) { index in
-                            let range = cue.tokenRanges[index]
-                            let previousEnd = index == 0 ? 0 : cue.tokenRanges[index - 1].upperBound
-                            if previousEnd < range.lowerBound,
-                               let gap = cue.span(previousEnd..<range.lowerBound).selectedText {
-                                Text(gap).font(font)
+                    Group {
+                        if source.reviewedRoute != nil {
+                            ReviewedScriptParagraph(cue: cue, revisionIdentity: source.revisionIdentity,
+                                                    foreground: foreground, onHold: onHold) { first, last in
+                                finish(from: .init(cueID: cue.id, index: first),
+                                       through: .init(cueID: cue.id, index: last))
                             }
-                            if let text = cue.span(range).selectedText {
-                                tokenButton(text, cue: cue, index: index)
+                        } else {
+                            FlowLayout(spacing: 0, lineSpacing: 6) {
+                                ForEach(cue.tokenRanges.indices, id: \.self) { index in
+                                    let range = cue.tokenRanges[index]
+                                    let previousEnd = index == 0 ? 0 : cue.tokenRanges[index - 1].upperBound
+                                    if previousEnd < range.lowerBound,
+                                       let gap = cue.span(previousEnd..<range.lowerBound).selectedText {
+                                        Text(gap).font(font)
+                                    }
+                                    if let text = cue.span(range).selectedText {
+                                        tokenButton(text, cue: cue, index: index)
+                                    }
+                                }
+                                if let end = cue.tokenRanges.last?.upperBound, end < cue.text.count,
+                                   let trailing = cue.span(end..<cue.text.count).selectedText {
+                                    Text(trailing).font(font)
+                                }
                             }
-                        }
-                        if let end = cue.tokenRanges.last?.upperBound, end < cue.text.count,
-                           let trailing = cue.span(end..<cue.text.count).selectedText {
-                            Text(trailing).font(font)
                         }
                     }
                     .foregroundStyle(foreground)
@@ -69,7 +79,8 @@ struct ContextualCaptureText: View {
         .onPreferenceChange(ContextualCaptureFrames.self) { value in
             Task { @MainActor in frames = value }
         }
-        .gesture(ReaderPhrasePress(cancelsTouchesInView: true, action: updateSelection))
+        .gesture(ReaderPhrasePress(cancelsTouchesInView: true, action: updateSelection),
+                 including: source.reviewedRoute == nil ? .all : .subviews)
         .onChange(of: source) { _, _ in clearSelection() }
         .onChange(of: source.revisionIdentity) { _, _ in clearSelection() }
     }

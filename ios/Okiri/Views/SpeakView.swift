@@ -102,7 +102,7 @@ struct SpeakView: View {
     private var prompt: SpeakingPrompt {
         suppliedPrompt ?? category.prompts[min(promptIndex, category.prompts.count - 1)]
     }
-    private var targetLanguageLabel: String { store.currentLanguagePair.target.label }
+    private var targetLanguageLabel: String { store.currentTargetLanguage.displayName }
     private var journal: SpeakJournal {
         #if DEBUG
         if let recognitionReplay { return recognitionReplay.journal }

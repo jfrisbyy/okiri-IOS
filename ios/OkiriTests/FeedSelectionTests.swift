@@ -114,7 +114,7 @@ struct FeedSelectionTests {
     }
 
     @Test func returningToTheSameTargetDoesNotAdmitAnOlderRequest() async throws {
-        let store = AppStore(persistence: nil, languageRegistry: [.french, .synthetic("es")])
+        let store = AppStore(persistence: nil, languageRegistry: [.french, .synthetic("es")], allowsSyntheticLanguages: true)
         let gate = SuspendedPage()
         let originalTarget = store.activeLanguageCode
         let scope = FeedSelectionScope(accountID: store.lastSignedInUserId, target: originalTarget)

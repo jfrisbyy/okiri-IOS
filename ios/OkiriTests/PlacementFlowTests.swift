@@ -137,7 +137,7 @@ struct PlacementFlowTests {
     @Test func aPlacementStaysWithItsTargetOnSwitchAndRelaunch() throws {
         let scratch = ScratchDefaults()
         let registry: [TargetLanguageConfig] = [.french, .synthetic("es")]
-        let store = AppStore(persistence: scratch.defaults, languageRegistry: registry)
+        let store = AppStore(persistence: scratch.defaults, languageRegistry: registry, allowsSyntheticLanguages: true)
         let file = syntheticContent()
         store.probeContent = { FoundationContentLoader.probes(for: $0, in: file) }
         store.foundationContent = { FoundationContentLoader.gaps(from: file, now: $0) }
@@ -164,7 +164,7 @@ struct PlacementFlowTests {
         #expect(store.concept(seed.id)?.observationCount == 0)
 
         #expect(store.switchTargetLanguage(to: "fr", now: now))
-        let relaunched = AppStore(persistence: scratch.defaults, languageRegistry: registry)
+        let relaunched = AppStore(persistence: scratch.defaults, languageRegistry: registry, allowsSyntheticLanguages: true)
         #expect(relaunched.activeLanguageCode == "fr" && relaunched.hasCompletedAssessment)
         #expect(!relaunched.showsFirstRunPlacement(reconciling: false, alreadyShowing: false))
         let restored = try #require(relaunched.concept(seed.id))
@@ -175,7 +175,7 @@ struct PlacementFlowTests {
     }
 
     @Test func returningToTheSameLanguageDoesNotReviveAnOldPlacement() {
-        let store = AppStore(persistence: nil, languageRegistry: [.french, .synthetic("es")])
+        let store = AppStore(persistence: nil, languageRegistry: [.french, .synthetic("es")], allowsSyntheticLanguages: true)
         var stale = store.makePlacementTest(seed: 1)
         _ = run(&stale) { _ in true }
         #expect(store.switchTargetLanguage(to: "es", now: now))

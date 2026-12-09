@@ -9,7 +9,7 @@ struct SpeakJournalEvidenceTests {
 
     @Test func echoedAndUnaidedUsesStayInTheOriginLanguageOnRetry() throws {
         // The second target uses a synthetic registry entry under the Spanish code.
-        let store = AppStore(persistence: nil, languageRegistry: [.french, .synthetic("es")])
+        let store = AppStore(persistence: nil, languageRegistry: [.french, .synthetic("es")], allowsSyntheticLanguages: true)
         store.concepts = [EngineFixtures.concept("c-a"), EngineFixtures.concept("c-b")]
         var first = SpeakFixtures.spoken("je vais hardware store je vais à la quincaillerie", id: "assisted")
         first.words[2].lang = .native

@@ -248,6 +248,7 @@ nonisolated struct ContextualCaptureSpan: Codable, Hashable, Sendable {
     let sourceText: String
     let range: Range<Int>
     let timestamp: Double?
+    var reviewedReference: ReviewedSourceAnalysis.Reference? = nil
 
     var selectedText: String? {
         guard !cueID.isEmpty, !revision.isEmpty,
@@ -272,6 +273,7 @@ nonisolated struct ContextualCaptureSelection: Codable, Hashable, Sendable {
     /// A trusted host can offer the current source page using this reference.
     /// The attribution ID survives even when the page is unavailable.
     var sourcePageRef: SourceRef? = nil
+    var reviewedRoute: ReviewedScriptRoute? = nil
 
     var isValid: Bool {
         scope.isValid && !targetLanguageCode.isEmpty && !itemID.isEmpty
@@ -290,6 +292,7 @@ nonisolated struct ContextualCaptureSelection: Codable, Hashable, Sendable {
               itemID.utf8.elementsEqual(other.itemID.utf8),
               targetLanguageCode.utf8.elementsEqual(other.targetLanguageCode.utf8)
         else { return false }
+        if let reviewedRoute, let otherRoute = other.reviewedRoute, !reviewedRoute.exactlyMatches(otherRoute) { return false }
         if case let (.classroom(id), .classroom(otherID)) = (scope, other.scope),
            !id.utf8.elementsEqual(otherID.utf8) { return false }
         if let attributionID, let otherID = other.attributionID,
@@ -314,10 +317,11 @@ nonisolated struct ContextualCaptureSource: Hashable, Sendable {
         let text: String
         let timestamp: Double?
         let tokenRanges: [Range<Int>]
+        var reviewedReference: ReviewedSourceAnalysis.Reference? = nil
 
         func span(_ range: Range<Int>) -> ContextualCaptureSpan {
             ContextualCaptureSpan(cueID: id, revision: revision, sourceText: text,
-                                  range: range, timestamp: timestamp)
+                                  range: range, timestamp: timestamp, reviewedReference: reviewedReference)
         }
     }
 
@@ -339,15 +343,18 @@ nonisolated struct ContextualCaptureSource: Hashable, Sendable {
     let sourcePageRef: SourceRef?
     let cues: [Cue]
     let allowsCrossCueSelection: Bool
+    let reviewedRoute: ReviewedScriptRoute?
 
     init?(scope: ContextualCaptureScope, targetLanguageCode: String, itemID: String,
           attributionID: String?, cues: [Cue], allowsCrossCueSelection: Bool,
-          sourcePageRef: SourceRef? = nil) {
+          sourcePageRef: SourceRef? = nil, allowsDisplayOnlyCues: Bool = false,
+          reviewedRoute: ReviewedScriptRoute? = nil) {
         guard scope.isValid, !targetLanguageCode.isEmpty, !itemID.isEmpty,
               sourcePageRef?.id.isEmpty != true,
-              !cues.isEmpty, Set(cues.map(\.id)).count == cues.count else { return nil }
+              !cues.isEmpty, cues.contains(where: { !$0.tokenRanges.isEmpty }),
+              Set(cues.map(\.id)).count == cues.count else { return nil }
         for cue in cues {
-            guard !cue.tokenRanges.isEmpty else { return nil }
+            guard !cue.tokenRanges.isEmpty || allowsDisplayOnlyCues else { return nil }
             var end = 0
             for range in cue.tokenRanges {
                 guard range.lowerBound >= end,
@@ -363,6 +370,7 @@ nonisolated struct ContextualCaptureSource: Hashable, Sendable {
         self.sourcePageRef = scope.allowsSourcePage ? sourcePageRef : nil
         self.cues = cues
         self.allowsCrossCueSelection = allowsCrossCueSelection
+        self.reviewedRoute = reviewedRoute
     }
 
     /// Accept token boundaries from the reviewed publisher track in their wire unit.
@@ -387,7 +395,8 @@ nonisolated struct ContextualCaptureSource: Hashable, Sendable {
     }
 
     func exactlyMatches(_ other: Self) -> Bool {
-        self == other && refreshStrings.elementsEqual(other.refreshStrings) { $0.utf8.elementsEqual($1.utf8) }
+        if let reviewedRoute, let otherRoute = other.reviewedRoute, !reviewedRoute.exactlyMatches(otherRoute) { return false }
+        return self == other && refreshStrings.elementsEqual(other.refreshStrings) { $0.utf8.elementsEqual($1.utf8) }
     }
 
     var revisionIdentity: [[UInt8]] { refreshStrings.map { Array($0.utf8) } }
@@ -395,7 +404,13 @@ nonisolated struct ContextualCaptureSource: Hashable, Sendable {
     fileprivate var refreshStrings: [String] {
         var identifiers = [itemID, targetLanguageCode, attributionID, sourcePageRef?.id].compactMap { $0 }
         if case .classroom(let id) = scope { identifiers.append(id) }
-        return identifiers + cues.flatMap { [$0.id, $0.revision, $0.text] }
+        return identifiers + cues.flatMap { cue in
+            var values = [cue.id, cue.revision, cue.text]
+            if let reference = cue.reviewedReference {
+                values += [reference.sourceLanguage, reference.variety, reference.packVersion, reference.sourceEdition]
+            }
+            return values
+        }
     }
 
     /// Normalizes reverse drags into the original cue and text order.
@@ -412,6 +427,7 @@ nonisolated struct ContextualCaptureSource: Hashable, Sendable {
         var tokenCount = 0
         for i in min(a, b)...max(a, b) {
             let cue = cues[i]
+            guard !cue.tokenRanges.isEmpty else { return nil }
             let start = cue.id == first.cueID ? first.index : 0
             let end = cue.id == last.cueID ? last.index : cue.tokenRanges.count - 1
             tokenCount += end - start + 1
@@ -421,7 +437,7 @@ nonisolated struct ContextualCaptureSource: Hashable, Sendable {
         }
         return ContextualCaptureSelection(scope: scope, targetLanguageCode: targetLanguageCode,
                                           itemID: itemID, attributionID: attributionID, spans: spans,
-                                          sourcePageRef: sourcePageRef)
+                                          sourcePageRef: sourcePageRef, reviewedRoute: reviewedRoute)
     }
 
     /// Replaying both endpoints enforces current scope, revision, ordering and
@@ -472,11 +488,12 @@ nonisolated struct WatchTranscriptLoadKey: Equatable {
     let reviewedSource: ContextualCaptureSource?
     let reviewedTranscript: [TranscriptSegment]?
     let reviewedDisplayTrack: ReviewedWatchDisplayTrack?
+    var reviewedOnly = false
 
     static func == (lhs: Self, rhs: Self) -> Bool {
         guard lhs.attempt == rhs.attempt, lhs.language == rhs.language, lhs.itemID == rhs.itemID,
               lhs.reviewedSource == rhs.reviewedSource, lhs.reviewedTranscript == rhs.reviewedTranscript,
-              lhs.reviewedDisplayTrack == rhs.reviewedDisplayTrack else { return false }
+              lhs.reviewedDisplayTrack == rhs.reviewedDisplayTrack, lhs.reviewedOnly == rhs.reviewedOnly else { return false }
         return lhs.refreshStrings.elementsEqual(rhs.refreshStrings) { $0.utf8.elementsEqual($1.utf8) }
     }
 

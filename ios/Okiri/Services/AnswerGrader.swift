@@ -46,6 +46,12 @@ nonisolated enum AnswerGrader {
         // Task #36: the card's own language's rules (the active language's, for every card
         // on the active record), unless a caller names the rules.
         let rules = explicitRules ?? GraderLanguageRules.rules(forGap: gap)
+        if rules.scriptComparison != .legacy {
+            let comparison = rules.scriptKey(typed)
+            guard !comparison.isEmpty else { return .incorrect }
+            return acceptedForms(for: gap, expected: expected, kind: kind, rules: rules)
+                .contains { commaless($0.normalized) == commaless(comparison) } ? .correct : .incorrect
+        }
         let typedNorm = normalize(typed)
         guard !typedNorm.isEmpty else { return .incorrect }
 
@@ -130,6 +136,19 @@ nonisolated enum AnswerGrader {
     static func acceptedForms(for gap: GapItem, expected: String, kind: QuestionKind,
                               rules explicitRules: GraderLanguageRules? = nil) -> [(display: String, normalized: String)] {
         let rules = explicitRules ?? GraderLanguageRules.rules(forGap: gap)   // task #36: the card's language
+        if rules.scriptComparison != .legacy {
+            // Use explicit item alternatives and the script's own comparisons.
+            // The French article, elision and accent rules below remain local to
+            // the legacy path. Transliteration is a separate lesson input mode.
+            let needsNativeScript = rules.containsTargetScript(expected)
+            var seen = Set<String>()
+            return ([expected] + (gap.acceptedAnswers ?? [])).compactMap { form in
+                let key = rules.scriptKey(form)
+                guard !key.isEmpty, !needsNativeScript || rules.containsTargetScript(form),
+                      seen.insert(key).inserted else { return nil }
+                return (display: form, normalized: key)
+            }
+        }
         var raw: [String] = [expected]
         raw.append(contentsOf: (gap.acceptedAnswers ?? []).filter {
             kind == .fillBlank ? fitsBlank($0, gap: gap, expected: expected)
@@ -219,6 +238,10 @@ nonisolated enum AnswerGrader {
     /// the same treatment an accent-stripped alternative gets in `acceptedForms`.
     static func displayAlternatives(for gap: GapItem, expected: String, kind: QuestionKind) -> [String] {
         guard kind.isTyped else { return [] }
+        let rules = GraderLanguageRules.rules(forGap: gap)
+        if rules.scriptComparison != .legacy {
+            return acceptedForms(for: gap, expected: expected, kind: kind, rules: rules).dropFirst().map { $0.display }
+        }
         let expectedNorm = normalize(expected)
         let expectedKey = spellingKey(expectedNorm)
         return acceptedForms(for: gap, expected: expected, kind: kind)

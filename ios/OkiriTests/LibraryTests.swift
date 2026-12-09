@@ -275,7 +275,7 @@ struct LibraryTests {
 
     @Test func namedSetsAndOldQueuesStayWithTheirLearnerAndTarget() throws {
         let scratch = ScratchDefaults()
-        let store = AppStore(persistence: scratch.defaults, languageRegistry: TargetLanguageConfig.testRuns)
+        let store = AppStore(persistence: scratch.defaults, languageRegistry: TargetLanguageConfig.testRuns, allowsSyntheticLanguages: true)
         store.beginSession(userId: "synthetic-learner-a")
         store.gaps = [card("overlapping", source: .reading)]
         let first = try #require(store.createLibraryReviewSet(named: "French", scope: store.libraryReviewScope))

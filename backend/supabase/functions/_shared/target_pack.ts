@@ -15,18 +15,35 @@ interface ActiveTargetPack {
   concepts: { id: string; level: CefrBand }[];
 }
 
+interface PackAdmissionProfile {
+  code: string;
+  displayName: string;
+  configVersion: string;
+  packVersion: string;
+  provenance: "reviewed" | "synthetic";
+  textLanguageTag: string;
+  rightToLeft: boolean;
+  analyzerID?: string;
+  capabilities: string[];
+  surfaces: Record<string, { status: "ready" | "limited" | "blocked" | "unverified"; reason: string }>;
+}
+
 const packs: readonly ActiveTargetPack[] = active.targets as unknown as ActiveTargetPack[];
 const byCode = new Map(packs.map((pack) => [pack.target.code, pack]));
+const profiles = (active.targetProfiles as unknown as PackAdmissionProfile[] | undefined) ?? [];
+const profileByCode = new Map(profiles.map((profile) => [profile.code, profile]));
 
 export function packedFeedLanguages(builtin: Record<string, LanguageConfig>): Record<string, LanguageConfig> {
   const languages = { ...builtin };
   for (const { target } of packs) {
     if (target.capabilities.feed) {
-      languages[target.code] = {
+      const registration = {
         ...target.registration,
+        targetProfile: profileByCode.get(target.code),
         code: target.code,
         allowedVarieties: [target.variety],
       };
+      languages[target.code] = registration;
     } else {
       delete languages[target.code];
     }

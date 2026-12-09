@@ -101,11 +101,60 @@ REFS = {
     "starterItemIds": "items",
     "speakingRouteIds": "speakingRoutes",
 }
+PROFILE_CAPABILITIES = (
+    "lexicon", "conceptMap", "packs", "starterSet", "outletCatalogue", "speakingPrompts",
+    "speechRecognition", "speechSynthesis",
+)
+PROFILE_SURFACES = (
+    "placement", "content", "feed", "sourceSelection", "segmentation", "readings",
+    "imeTiles", "grading", "tracing", "layout", "review", "speak",
+)
+
+
+def validate_admission(target):
+    path = "$.target.admission"
+    admission = record(target["admission"], path, "capabilities surfaces", "analyzerID")
+    if "analyzerID" in admission:
+        text(admission["analyzerID"], f"{path}.analyzerID", ID)
+    declared = array(admission["capabilities"], f"{path}.capabilities")
+    for index, capability in enumerate(declared):
+        choice(capability, f"{path}.capabilities[{index}]", PROFILE_CAPABILITIES)
+        if capability in declared[:index]:
+            fail("DUPLICATE_REFERENCE", f"{path}.capabilities[{index}]", "capability already declared")
+
+    surfaces = record(admission["surfaces"], f"{path}.surfaces", "", " ".join(PROFILE_SURFACES))
+    for name, observation in surfaces.items():
+        observation_path = f"{path}.surfaces.{name}"
+        record(observation, observation_path, "status reason evidence")
+        choice(observation["status"], f"{observation_path}.status", ("ready", "limited", "blocked", "unverified"))
+        text(observation["reason"], f"{observation_path}.reason")
+        text(observation["evidence"], f"{observation_path}.evidence")
+
+    supported = {
+        "placement": target["capabilities"]["placement"],
+        "content": bool(target["refs"]["starterItemIds"]),
+        "feed": target["capabilities"]["feed"] and {"lexicon", "starterSet", "outletCatalogue"}.issubset(declared),
+        "sourceSelection": bool(target["refs"]["cueIds"]),
+        "segmentation": "analyzerID" in admission,
+        "speak": target["capabilities"]["speaking"],
+    }
+    for name, available in supported.items():
+        if not available and surfaces.get(name, {}).get("status") == "ready":
+            fail("UNSUPPORTED_CAPABILITY", f"{path}.surfaces.{name}.status", "ready evidence requires the matching pack data")
+    supported_capabilities = {
+        "lexicon": target["registration"]["lexiconVersion"] is not None,
+        "conceptMap": bool(target["refs"]["conceptIds"]),
+        "starterSet": target["capabilities"]["lessonStarter"],
+        "speakingPrompts": target["capabilities"]["speaking"],
+    }
+    for index, capability in enumerate(declared):
+        if not supported_capabilities.get(capability, True):
+            fail("UNSUPPORTED_CAPABILITY", f"{path}.capabilities[{index}]", "capability requires the matching pack data")
 
 
 def validate_target(target):
     path = "$.target"
-    record(target, path, "code variety locale direction registration capabilities refs")
+    record(target, path, "code variety locale direction registration capabilities refs", "admission")
     code = text(target["code"], f"{path}.code", LANGUAGE)
     text(target["variety"], f"{path}.variety", ID)
     text(
@@ -363,4 +412,6 @@ def load_pack(directory):
     check_items(tables)
     check_content(tables)
     check_capabilities(manifest, tables)
+    if "admission" in manifest["target"]:
+        validate_admission(manifest["target"])
     return manifest, read_assets(tables, root)

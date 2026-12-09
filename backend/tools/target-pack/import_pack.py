@@ -205,12 +205,35 @@ COMMIT;
 """
 
 
+def admission_profile(pack):
+    target = pack["target"]
+    admission = target.get("admission", {})
+    config_digest = hashlib.sha256(canonical(target).encode("utf-8")).hexdigest()
+    profile = {
+        "code": target["code"],
+        "displayName": target["registration"]["displayName"],
+        "configVersion": f'{pack["schemaVersion"]}-{config_digest}',
+        "packVersion": str(pack["contentVersion"]),
+        "provenance": "synthetic" if pack["synthetic"] else "reviewed",
+        "textLanguageTag": target["locale"],
+        "rightToLeft": target["direction"] == "rtl",
+        "capabilities": admission.get("capabilities", []),
+        "surfaces": {
+            name: {"status": row["status"], "reason": row["reason"]}
+            for name, row in admission.get("surfaces", {}).items()
+        },
+    }
+    if "analyzerID" in admission:
+        profile["analyzerID"] = admission["analyzerID"]
+    return profile
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     dry_run = commands.add_parser("dry-run")
     dry_run.add_argument("pack", type=Path)
-    for name in ("stage", "activate", "rollback", "export", "registration-sql", "asset"):
+    for name in ("stage", "activate", "rollback", "export", "registration-sql", "admission-profile", "asset"):
         command = commands.add_parser(name)
         command.add_argument("store", type=Path)
         if name == "stage":
@@ -222,6 +245,8 @@ def main():
             command.add_argument("sha256")
             command.add_argument("output", type=Path)
         else:
+            if name == "admission-profile":
+                command.add_argument("language")
             command.add_argument("output", type=Path)
             command.add_argument("--allow-synthetic", action="store_true")
     args = parser.parse_args()
@@ -253,7 +278,14 @@ def main():
         artifact = active_pack_export(connection, args.allow_synthetic)
         if args.command == "registration-sql":
             output = postgres_registration(artifact)
+        elif args.command == "admission-profile":
+            language = text(args.language, "$.target.code", LANGUAGE)
+            pack = next((row for row in artifact["targets"] if row["target"]["code"] == language), None)
+            if pack is None:
+                fail("INACTIVE_TARGET", "$.target.code", "no active version for the requested target")
+            output = json.dumps(admission_profile(pack), ensure_ascii=False, indent=2) + "\n"
         else:
+            artifact["targetProfiles"] = [admission_profile(pack) for pack in artifact["targets"]]
             output = json.dumps(artifact, ensure_ascii=False, indent=2) + "\n"
         atomic_write(args.output, output.encode("utf-8"))
         return {"status": "exported", "targets": len(artifact["targets"])}

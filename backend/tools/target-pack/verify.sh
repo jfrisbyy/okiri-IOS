@@ -29,6 +29,7 @@ cases = {
     "schema": {"code": "UNSUPPORTED_SCHEMA", "path": "$.schemaVersion"},
     "checksum": {"code": "CHECKSUM_MISMATCH", "path": "$.assets[0].sha256"},
     "review": {"code": "MISSING_REVIEW", "path": "$.items[0].review"},
+    "admission": {"code": "UNSUPPORTED_CAPABILITY", "path": "$.target.admission.surfaces.feed.status"},
 }
 for name, expected in cases.items():
     import copy
@@ -43,6 +44,13 @@ for name, expected in cases.items():
         manifest["assets"][0]["sha256"] = "0" * 64
     elif name == "review":
         del manifest["items"][0]["review"]
+    elif name == "admission":
+        manifest["target"]["admission"] = {
+            "capabilities": [],
+            "surfaces": {"feed": {
+                "status": "ready", "reason": "Synthetic contradictory claim", "evidence": "fixture:probe"
+            }},
+        }
     path.write_text(json.dumps(manifest))
     cli = Path.cwd() / "backend/tools/target-pack/import_pack.py"
     result = subprocess.run(
@@ -67,6 +75,21 @@ fi
 rg -F SYNTHETIC_EXPORT "$work/error"
 pack export "$store" "$registry" --allow-synthetic
 node --experimental-strip-types --no-warnings "$tool/replay.mjs" "$work/edge" active
+pack admission-profile "$store" eo "$work/profile.json" --allow-synthetic
+python3 - "$work/profile.json" "$registry" <<'PY'
+import json
+import sys
+from pathlib import Path
+
+profile = json.loads(Path(sys.argv[1]).read_text())
+registry = json.loads(Path(sys.argv[2]).read_text())
+assert profile == next(row for row in registry["targetProfiles"] if row["code"] == "eo")
+assert profile["code"] == "eo" and profile["provenance"] == "synthetic"
+assert profile["packVersion"] == "1" and profile["textLanguageTag"] == "eo"
+assert profile["rightToLeft"] is False and "analyzerID" not in profile
+assert profile["capabilities"] == [] and profile["surfaces"] == {}
+print("Admission profile preserves identity and leaves unmeasured readiness to the consumer")
+PY
 pack registration-sql "$store" "$work/registration.sql" --allow-synthetic
 ffprobe -v error -show_entries stream=codec_name,duration -of compact "$work/mutated/tone.wav"
 

@@ -29,7 +29,8 @@ await import(new URL("feed/index.ts", bundle));
 const feed = handler;
 await import(new URL("lesson_starter/index.ts", bundle));
 const starter = handler;
-const { isTargetLanguage } = await import(new URL("_shared/languages.ts", bundle));
+const { isTargetLanguage, resolveLanguage } = await import(new URL("_shared/languages.ts", bundle));
+const { CONFIG } = await import(new URL("_shared/config.ts", bundle));
 
 const request = (endpoint, body) => new Request("https://fixture.invalid/" + endpoint, {
   method: "POST",
@@ -54,6 +55,9 @@ assert.equal(starterResult.status, enabled ? 200 : 400, await starterResult.clon
 assert.equal(isTargetLanguage("eo"), false, "starter registration changed originals target admission");
 
 if (enabled) {
+  const registration = resolveLanguage("eo", CONFIG);
+  assert.equal(registration.value.targetProfile.code, "eo");
+  assert.equal(registration.value.targetProfile.packVersion, "1");
   assert.equal(db.log.find(({ rpc }) => rpc === "feed_candidates_v2")?.args.p.language, "eo");
   assert.deepEqual((await starterResult.json()).result, { generated: 0, present: 1, failed: 0, stopped: "done" });
   assert(lessonQueries[0].some(([op, [field, value]]) => op === "eq" && field === "concept_id" && value === "greetings"));

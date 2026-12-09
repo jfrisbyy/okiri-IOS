@@ -13,6 +13,7 @@ python3 -B "$tool" stage /path/to/packs.sqlite /path/to/pack
 python3 -B "$tool" activate /path/to/packs.sqlite LANGUAGE CONTENT_VERSION
 python3 -B "$tool" export /path/to/packs.sqlite /path/to/active_target_packs.json
 python3 -B "$tool" registration-sql /path/to/packs.sqlite /path/to/registration.sql
+python3 -B "$tool" admission-profile /path/to/packs.sqlite LANGUAGE /path/to/target-profile.json
 ```
 
 Dry-run checks the manifest, local joins, review claims and asset SHA-256 bytes without creating a store. Stage copies verified bytes and the immutable manifest into SQLite in one transaction. Activate changes one target's active pointer in a separate transaction. Repeating the same stage and activate commands returns `already_staged` and `already_active`. A different manifest at the same language and content version returns `VERSION_CONFLICT`. Errors go to stderr with a stable `code`, JSONPath `path` and human-readable `message`.
@@ -30,6 +31,7 @@ Place the reviewed export at `backend/supabase/functions/_shared/active_target_p
 - Feed requests and jobs use the pack's feed declaration and its configured language and variety through `CONFIG.languages`. The pack registers a target and enables its request path. A live feed still needs eligible rows and the existing feed readiness checks.
 - The lesson starter accepts a registered pack target and takes its reviewed `conceptIds` by default. A caller who provides a subset supplies matching concept IDs and CEFR levels. The existing generation and review workflow runs after plan validation.
 - Placement, speaking and other clients consume the same JSON export. Scope all ID lookups to one pack's `target.code` and `target.variety`. Start with `target.refs` and find the rows in the named arrays. Read the probe target and optional question from its linked prompt, then read its answer and options from the probe.
+- The admission profile uses the iOS `TargetLanguageProfile` wire format. The active export also includes these records under `targetProfiles`. Feed registration exposes its matching profile to the backend. Its config version incorporates the target configuration hash. Its pack version is the active content version. The pack can supply optional `target.admission` with an `analyzerID`, declared engine `capabilities`, and measured `surfaces`. Each supplied surface records its `status`, user-facing `reason`, and review or verification `evidence`. Omitted observations stay unverified. Admission, release selection, and learner authority are separate decisions made by their consumers.
 - A media consumer can join each playable item to its source origin, optional series ID, source rights, review, topic handles, and asset IDs. Withdrawal revisions expose the source and item IDs, revision and review evidence for downstream suppression. This tooling validates staged metadata and checksums. Production media readiness also requires the relevant decoder, alignment and language review.
 - Rights and editorial review belong to this package. Kids eligibility is a separate downstream decision. Preserve the withdrawal revision and IDs when forwarding them to media and Kids consumers.
 

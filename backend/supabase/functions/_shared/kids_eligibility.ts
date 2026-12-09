@@ -1,4 +1,4 @@
-import { CEFR_BANDS, type CefrBand } from "./config.ts";
+import { CEFR_BANDS, type CefrBand, KIDS_CONFIG } from "./config.ts";
 import { isLanguageCode } from "./feed_v2_contract.ts";
 
 export const KIDS_MATURITIES = ["all", "7+", "10+", "13+", "16+", "18+"] as const;
@@ -155,7 +155,7 @@ export type KidsEligibilityReason =
 export type KidsEligibilityDecision = { allowed: true } | { allowed: false; reason: KidsEligibilityReason };
 
 const ALLOW = { allowed: true } as const;
-const APPEAL_FLOOR = 0.1;
+const APPEAL_FLOOR = KIDS_CONFIG.catalogue.appealFloor;
 const deny = (reason: KidsEligibilityReason): KidsEligibilityDecision => ({ allowed: false, reason });
 const isText = (value: unknown): value is string => typeof value === "string" && value.trim().length > 0;
 const isTime = (value: unknown): value is number => typeof value === "number" && Number.isSafeInteger(value) && value >= 0;

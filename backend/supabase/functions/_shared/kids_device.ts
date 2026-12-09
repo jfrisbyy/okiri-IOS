@@ -1,5 +1,9 @@
-/** Provisional maximum pending the shared-device lease decision. All timestamps are UTC milliseconds. */
-export const KIDS_OFFLINE_LEASE_MS = 15 * 60_000;
+import { KIDS_CONFIG } from "./config.ts";
+
+/** The weekly offline pack lease (spec §5.9, KIDS_CONFIG.offline.leaseDays). All timestamps are UTC milliseconds. */
+export const KIDS_OFFLINE_LEASE_MS = KIDS_CONFIG.offline.leaseDays * 24 * 60 * 60_000;
+/** The longest single admitted playback, and so the largest single progress record. */
+export const KIDS_MAX_PLAYBACK_MS = KIDS_CONFIG.offline.maxPlaybackMinutes * 60_000;
 
 export interface KidsDeviceScope {
   actorId: string;
@@ -202,7 +206,7 @@ function isQuiet(quiet: KidsDeviceControls["settings"]["quietHours"], minute: nu
 }
 
 function playbackEnd(snapshot: KidsDeviceSnapshot, clock: Intl.DateTimeFormat, day: string, now: number, endsAt: number): number {
-  // The lease bounds the scan to 15 minutes. Inspect local time at each minute to cover DST jumps and repeated hours.
+  // KIDS_MAX_PLAYBACK_MS bounds the scan. Inspect local time at each minute to cover DST jumps and repeated hours.
   for (let at = Math.floor(now / MINUTE_MS) * MINUTE_MS + MINUTE_MS; at < endsAt; at += MINUTE_MS) {
     const local = localTime(clock, at);
     if (local.day !== day || isQuiet(snapshot.controls.settings.quietHours, local.minute)) return at;
@@ -232,7 +236,7 @@ export class KidsDevice {
     const validQueue = restored
       ? queued.filter((event) =>
         event && isScope(event.scope) && typeof event.id === "string" && event.id !== "" &&
-        Number.isSafeInteger(event.activeMs) && event.activeMs > 0 && event.activeMs <= KIDS_OFFLINE_LEASE_MS && isLocalDay(event.localDay)
+        Number.isSafeInteger(event.activeMs) && event.activeMs > 0 && event.activeMs <= KIDS_MAX_PLAYBACK_MS && isLocalDay(event.localDay)
       )
         .map(({ id, scope, localDay, activeMs }) => ({ id, scope: copyScope(scope), localDay, activeMs }))
       : [];
@@ -262,7 +266,7 @@ export class KidsDevice {
     if (
       playback && isScope(playback.scope) && isLocalDay(playback.localDay) && typeof playback.id === "string" &&
       isTimestamp(playback.startedAt) && playback.startedAt <= this.#state.lastObservedAt && isTimestamp(playback.endsAt) &&
-      playback.endsAt > playback.startedAt && playback.endsAt - playback.startedAt <= KIDS_OFFLINE_LEASE_MS
+      playback.endsAt > playback.startedAt && playback.endsAt - playback.startedAt <= KIDS_MAX_PLAYBACK_MS
     ) {
       this.#state.playback = playback;
       // If the process ended without a stop event, account for elapsed play through the original deadline.
@@ -367,7 +371,7 @@ export class KidsDevice {
     const remaining = settings.dailyMinutes === null ? Infinity : settings.dailyMinutes * MINUTE_MS - used;
     if (remaining <= 0) return { allowed: false, reason: "daily_limit" };
     if (this.#state.playback) return { allowed: false, reason: "playback_active" };
-    const endsAt = playbackEnd(snapshot, clock, local.day, now, Math.min(now + remaining, expiresAt, item.expiresAt ?? Infinity));
+    const endsAt = playbackEnd(snapshot, clock, local.day, now, Math.min(now + remaining, now + KIDS_MAX_PLAYBACK_MS, expiresAt, item.expiresAt ?? Infinity));
     const playbackId = crypto.randomUUID();
     this.#state.playback = { id: playbackId, scope: copyScope(snapshot.scope), localDay: local.day, startedAt: now, endsAt };
     return { allowed: true, playbackId, endsAt, microphone: request.microphone ? "on_device" : "off", item: structuredClone(item) };

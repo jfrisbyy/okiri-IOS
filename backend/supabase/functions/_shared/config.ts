@@ -2225,3 +2225,54 @@ export const HQ_LOGS_CONFIG = {
   /** Milliseconds one Management API request may take. */
   upstreamTimeoutMs: 10_000,
 } as const;
+
+// MARK: - Okiri Kids backend (session 10, `kids` function, migration 0044). Edit only inside this block.
+
+export const KIDS_CONFIG = {
+  /** Child profiles (spec §2.3, §5.9). The SQL checks in 0044 must match (kids_family_test checks the migration). */
+  profiles: {
+    /** Up to five children per family (spec §5.9, proposed). */
+    maxPerFamily: 5,
+    /** Adults per family in v1: the parent who owns it. */
+    adultSeats: 1,
+    nicknameMaxChars: 24,
+    bands: ["4-6", "7-9", "10-12"] as readonly string[],
+    /** Avatars from our own fixed set (no photos). */
+    avatars: ["fox", "owl", "bear", "rabbit", "cat", "dog", "panda", "frog", "penguin", "lion", "turtle", "hedgehog"] as readonly string[],
+  },
+  /** Parent controls defaults (spec §5.9: 15 / 20 / 25 minutes by band). */
+  controls: {
+    defaultDailyMinutes: { "4-6": 15, "7-9": 20, "10-12": 25, "13-17": null } as Record<string, number | null>,
+    maxDailyMinutes: 1_440,
+    maxBlockedItems: 500,
+  },
+  /** Device pairing: a short-lived code the parent reads out, then a long random device token (both stored hashed). */
+  pairing: {
+    codeTtlMinutes: 10,
+    /** 8 characters from a 31-letter unambiguous alphabet (~8.5e11 codes): unguessable inside the TTL. */
+    codeLength: 8,
+    codeAlphabet: "ABCDEFGHJKMNPQRSTUVWXYZ23456789",
+    tokenBytes: 32,
+    maxDevicesPerFamily: 10,
+  },
+  /** Offline packs (spec §5.9: "this week's packs"). The device may play a pack offline this long after its last sync. */
+  offline: {
+    leaseDays: 7,
+    /** The longest single playback the device admits (bounds its local-time scan and one progress record). */
+    maxPlaybackMinutes: 60,
+  },
+  /** Daily progress aggregates (counts only, spec §2.3). One row per profile per day, kept 90 days then folded into totals. */
+  progress: {
+    retentionDays: 90,
+    /** A device may post days up to this many days back (and one day ahead, for time zones). */
+    maxBackfillDays: 14,
+    maxDaysPerPost: 14,
+    /** Per-day ceilings: a value above one is refused as implausible. */
+    maxPerDay: { minutes: 1_440, wordsProven: 200, songsLearned: 50, storiesFinished: 50 } as Record<string, number>,
+    summaryDays: 7,
+  },
+  /** Request limits for the `kids` function. */
+  http: { maxBodyBytes: 16_384 },
+  /** Kids catalogue: an item's appeal for the child's audience must reach this to be offered in a feed. */
+  catalogue: { appealFloor: 0.1 },
+} as const;

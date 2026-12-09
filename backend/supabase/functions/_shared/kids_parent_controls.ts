@@ -1,3 +1,5 @@
+import { KIDS_CONFIG } from "./config.ts";
+
 export interface KidsParentScope {
   workspaceId: string;
   profileId: string;
@@ -8,7 +10,7 @@ type KidsAgeBand = "4-6" | "7-9" | "10-12" | "13-17";
 export interface KidsParentGrant extends KidsParentScope {
   actorId: string;
   role: "parent" | "teacher" | "learner";
-  channel: "kids-home" | "kids-class" | "personal";
+  channel: "kids_home" | "kids_class" | "personal";
   status: "active" | "revoked";
   consent: "granted" | "withdrawn";
   ageBand: KidsAgeBand;
@@ -58,27 +60,30 @@ export interface KidsParentControlsEdit {
   changes: Partial<KidsParentControlsSettings>;
 }
 
-// Household totals across languages. Minutes and active days use household
-// local calendar periods. The other fields count demonstrated progress.
+// The one parent-summary contract (the `kids` function, s08's child_summary and the
+// iOS parent area). Counts only, for one child profile: minutes and active days use
+// the family's local calendar; the other fields count demonstrated progress over the
+// profile's lifetime (daily rows past retention are folded into totals).
 export interface KidsParentProgressSummary {
   minutesToday: number;
   daysActiveThisWeek: number;
   wordsProven: number;
-  phrasesProven: number;
   songsLearned: number;
   storiesFinished: number;
+  /** The last KIDS_CONFIG.progress.summaryDays local days, oldest first. */
+  minutesByDay: { day: string; minutes: number }[];
 }
 
 export interface KidsParentControlsStore {
-  read(scope: KidsParentScope): KidsParentControlsSnapshot | null;
+  read(scope: KidsParentScope): Promise<KidsParentControlsSnapshot | null>;
   // Atomic per scope. A missing row has version 0. The trusted Kids origin
   // must preserve the scope and versions across service instances and restarts.
   compareAndSet(
     scope: KidsParentScope,
     expectedVersion: number,
     next: KidsParentControlsSnapshot,
-  ): boolean;
-  summary(scope: KidsParentScope): KidsParentProgressSummary | null;
+  ): Promise<boolean>;
+  summary(scope: KidsParentScope): Promise<KidsParentProgressSummary | null>;
 }
 
 type Failure =
@@ -94,19 +99,19 @@ type ControlsResult = {
 type SummaryResult = { ok: true; summary: KidsParentProgressSummary } | Failure;
 
 const defaultDailyMinutes: Record<KidsAgeBand, number | null> = {
-  "4-6": 15,
-  "7-9": 20,
-  "10-12": 25,
-  "13-17": null,
+  "4-6": KIDS_CONFIG.controls.defaultDailyMinutes["4-6"],
+  "7-9": KIDS_CONFIG.controls.defaultDailyMinutes["7-9"],
+  "10-12": KIDS_CONFIG.controls.defaultDailyMinutes["10-12"],
+  "13-17": KIDS_CONFIG.controls.defaultDailyMinutes["13-17"],
 };
 
 const emptySummary: KidsParentProgressSummary = {
   minutesToday: 0,
   daysActiveThisWeek: 0,
   wordsProven: 0,
-  phrasesProven: 0,
   songsLearned: 0,
   storiesFinished: 0,
+  minutesByDay: [],
 };
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -155,6 +160,7 @@ const catalogueItemId = /^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}$/;
 
 function isBlockedItems(value: unknown): value is readonly string[] {
   if (!Array.isArray(value) || new Set(value).size !== value.length) return false;
+  if (value.length > KIDS_CONFIG.controls.maxBlockedItems) return false;
   for (const item of value) {
     if (typeof item !== "string" || !catalogueItemId.test(item)) return false;
   }
@@ -170,7 +176,7 @@ function isSettingsChange(
   return entries.length > 0 && entries.every(([key, setting]) => {
     switch (key) {
       case "dailyMinutes":
-        return (allowNoLimit && setting === null) || isIntInRange(setting, 0, 1440);
+        return (allowNoLimit && setting === null) || isIntInRange(setting, 0, KIDS_CONFIG.controls.maxDailyMinutes);
       case "quietHours":
         return isQuietHours(setting);
       case "blockedItems":
@@ -203,14 +209,15 @@ function parseEdit(value: unknown, ageBand: KidsAgeBand): KidsParentControlsEdit
   };
 }
 
-function defaultSnapshot(grant: KidsParentGrant): KidsParentControlsSnapshot {
+/** Version 0: the controls a profile has before its parent edits them (every content toggle off). */
+export function defaultKidsControls(scope: KidsParentScope, ageBand: KidsAgeBand, effectiveAt: string): KidsParentControlsSnapshot {
   return {
-    workspaceId: grant.workspaceId,
-    profileId: grant.profileId,
+    workspaceId: scope.workspaceId,
+    profileId: scope.profileId,
     version: 0,
-    effectiveAt: grant.effectiveAt,
+    effectiveAt,
     settings: {
-      dailyMinutes: defaultDailyMinutes[grant.ageBand],
+      dailyMinutes: defaultDailyMinutes[ageBand],
       quietHours: null,
       extraPlay: false,
       bedtime: false,
@@ -219,6 +226,10 @@ function defaultSnapshot(grant: KidsParentGrant): KidsParentControlsSnapshot {
       microphone: false,
     },
   };
+}
+
+function defaultSnapshot(grant: KidsParentGrant): KidsParentControlsSnapshot {
+  return defaultKidsControls(grant, grant.ageBand, grant.effectiveAt);
 }
 
 function copySettings(settings: KidsParentControlsSettings): KidsParentControlsSettings {
@@ -238,24 +249,29 @@ function copySettings(settings: KidsParentControlsSettings): KidsParentControlsS
 }
 
 function isCurrentGrant(grant: KidsParentGrant | null, scope: KidsParentScope, now: number): grant is KidsParentGrant {
-  return grant !== null && grant.role === "parent" && grant.channel === "kids-home" &&
+  return grant !== null && grant.role === "parent" && grant.channel === "kids_home" &&
     grant.status === "active" && grant.consent === "granted" && isIdentifier(grant.actorId) &&
     isIdentifier(grant.version) && sameScope(grant, scope) && Object.hasOwn(defaultDailyMinutes, grant.ageBand) &&
     Number.isFinite(now) && utcTimestamp(grant.effectiveAt) <= now && now < utcTimestamp(grant.expiresAt);
 }
 
-function normalizeSummary(value: KidsParentProgressSummary): KidsParentProgressSummary | null {
-  const summary = {
+export function normalizeKidsSummary(value: KidsParentProgressSummary): KidsParentProgressSummary | null {
+  const counts = {
     minutesToday: value.minutesToday,
     daysActiveThisWeek: value.daysActiveThisWeek,
     wordsProven: value.wordsProven,
-    phrasesProven: value.phrasesProven,
     songsLearned: value.songsLearned,
     storiesFinished: value.storiesFinished,
   };
-  return Object.values(summary).every((count) => isIntInRange(count, 0, Number.MAX_SAFE_INTEGER)) &&
-      summary.daysActiveThisWeek <= 7
-    ? summary
+  const days = Array.isArray(value.minutesByDay) ? value.minutesByDay : null;
+  if (
+    !days || days.length > KIDS_CONFIG.progress.summaryDays ||
+    !days.every((entry) => isRecord(entry) && typeof entry.day === "string" && /^\d{4}-\d\d-\d\d$/.test(entry.day) &&
+      isIntInRange(entry.minutes, 0, KIDS_CONFIG.progress.maxPerDay.minutes))
+  ) return null;
+  return Object.values(counts).every((count) => isIntInRange(count, 0, Number.MAX_SAFE_INTEGER)) &&
+      counts.daysActiveThisWeek <= 7
+    ? { ...counts, minutesByDay: days.map(({ day, minutes }) => ({ day, minutes })) }
     : null;
 }
 
@@ -275,9 +291,9 @@ export class KidsParentControlsService {
   }
 
   read(credentials: string, scope: KidsParentScope): Promise<ControlsResult> {
-    return this.withGrant<ControlsResult>(credentials, scope, (grant) => ({
+    return this.withGrant<ControlsResult>(credentials, scope, async (grant) => ({
       ok: true,
-      snapshot: this.snapshot(grant),
+      snapshot: await this.snapshot(grant),
       authorityVersion: grant.version,
     }));
   }
@@ -287,14 +303,14 @@ export class KidsParentControlsService {
     scope: KidsParentScope,
     edit: unknown,
   ): Promise<ControlsResult> {
-    return this.withGrant<ControlsResult>(credentials, scope, (grant, now, authorizedScope) => {
+    return this.withGrant<ControlsResult>(credentials, scope, async (grant, now, authorizedScope) => {
       const parsed = parseEdit(edit, grant.ageBand);
       if (!parsed) return { ok: false, code: "invalid_edit" };
       if (!sameScope(parsed.scope, grant) || parsed.authorityVersion !== grant.version) {
         return { ok: false, code: "forbidden" };
       }
 
-      const current = this.snapshot(grant);
+      const current = await this.snapshot(grant);
       if (parsed.expectedVersion !== current.version) {
         return { ok: false, code: "version_conflict", currentVersion: current.version };
       }
@@ -304,22 +320,22 @@ export class KidsParentControlsService {
         effectiveAt: new Date(Math.max(now, utcTimestamp(current.effectiveAt))).toISOString(),
         settings: copySettings({ ...current.settings, ...parsed.changes }),
       };
-      if (!this.#store.compareAndSet(authorizedScope, parsed.expectedVersion, next)) {
-        return { ok: false, code: "version_conflict", currentVersion: this.snapshot(grant).version };
+      if (!await this.#store.compareAndSet(authorizedScope, parsed.expectedVersion, next)) {
+        return { ok: false, code: "version_conflict", currentVersion: (await this.snapshot(grant)).version };
       }
-      return { ok: true, snapshot: this.snapshot(grant, next), authorityVersion: grant.version };
+      return { ok: true, snapshot: await this.snapshot(grant, next), authorityVersion: grant.version };
     });
   }
 
   summary(credentials: string, scope: KidsParentScope): Promise<SummaryResult> {
-    return this.withGrant<SummaryResult>(credentials, scope, (_grant, _now, authorizedScope) => {
-      const summary = normalizeSummary(this.#store.summary(authorizedScope) ?? emptySummary);
+    return this.withGrant<SummaryResult>(credentials, scope, async (_grant, _now, authorizedScope) => {
+      const summary = normalizeKidsSummary(await this.#store.summary(authorizedScope) ?? emptySummary);
       return summary ? { ok: true, summary } : { ok: false, code: "unavailable" };
     });
   }
 
-  private snapshot(grant: KidsParentGrant, stored?: KidsParentControlsSnapshot): KidsParentControlsSnapshot {
-    const value = stored ?? this.#store.read({
+  private async snapshot(grant: KidsParentGrant, stored?: KidsParentControlsSnapshot): Promise<KidsParentControlsSnapshot> {
+    const value = stored ?? await this.#store.read({
       workspaceId: grant.workspaceId,
       profileId: grant.profileId,
     });
@@ -343,7 +359,7 @@ export class KidsParentControlsService {
   private async withGrant<T>(
     credentials: string,
     scope: KidsParentScope,
-    action: (grant: KidsParentGrant, now: number, authorizedScope: KidsParentScope) => T,
+    action: (grant: KidsParentGrant, now: number, authorizedScope: KidsParentScope) => Promise<T>,
   ): Promise<T | Failure> {
     if (!isIdentifier(credentials) || !isScope(scope)) return { ok: false, code: "forbidden" };
     const requestedScope = { workspaceId: scope.workspaceId, profileId: scope.profileId };
@@ -359,7 +375,7 @@ export class KidsParentControlsService {
         !isCurrentGrant(grant, requestedScope, now) || grant.actorId !== actorId || grant.version !== version
       ) return { ok: false, code: "forbidden" };
 
-      return action(grant, now, requestedScope);
+      return await action(grant, now, requestedScope);
     } catch {
       return { ok: false, code: "unavailable" };
     }

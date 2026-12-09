@@ -206,3 +206,8 @@ verify_jwt = false
 # Okiri HQ (docs/okiri-hq.md): hq-logs verifies the owner's aal2 session and hq_admins row in the handler.
 [functions.hq-logs]
 verify_jwt = false
+
+# Okiri Kids (migration 0044, docs/okiri-kids-v1-build.md §4): parents authorise in code (a signed-in adult's JWT),
+# devices with their own paired token (X-Kids-Device); the gateway's JWT check would refuse the device calls.
+[functions.kids]
+verify_jwt = false

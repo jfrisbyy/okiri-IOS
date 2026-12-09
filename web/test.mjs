@@ -16,7 +16,8 @@ const REPO_DIR = path.resolve(WEB_DIR, "..");
 const COMPANY = path.join(WEB_DIR, "company.json");
 const tmp = (name) => fs.mkdtempSync(path.join(os.tmpdir(), `okiri-web-${name}-`));
 
-const PAGE_FILES = ["index.html", "privacy/index.html", "terms/index.html", "support/index.html", "delete-account/index.html", "404.html"];
+const PAGE_FILES = ["index.html", "privacy/index.html", "terms/index.html", "support/index.html", "delete-account/index.html",
+  "kids/index.html", "kids/privacy/index.html", "404.html"];
 
 function filledCompany() {
   const raw = JSON.parse(fs.readFileSync(COMPANY, "utf8"));
@@ -24,6 +25,7 @@ function filledCompany() {
     legal_name: "Test Person",
     entity_description: "an individual developer based in Texas, USA",
     mailing_address: "PO Box 1, Austin, TX 78701, USA",
+    contact_phone: "+1 512 555 0100",
     support_email: "support@okiri.app",
     privacy_email: "privacy@okiri.app",
     governing_law: "the State of Texas, USA",
@@ -225,4 +227,73 @@ test("Okiri HQ: --include keeps the /hq/* block and its CSP", () => {
   assert.ok(fs.existsSync(path.join(out, "hq", "index.html")));
   assert.match(fs.readFileSync(path.join(out, "_headers"), "utf8"), /\/hq\/\*\n {2}! Content-Security-Policy\n[\s\S]*?connect-src https:\/\/ubclvjqvddglcsvgxlaz\.supabase\.co/);
   assert.match(fs.readFileSync(path.join(out, "robots.txt"), "utf8"), /Disallow: \/hq\//);
+});
+
+// ---------------------------------------------------------------------------------------------------------------
+// Okiri Kids: the children's privacy policy at /kids/privacy/ (docs/legal/kids-privacy-policy.md)
+
+const read = (rel) => fs.readFileSync(path.join(REPO_DIR, rel), "utf8");
+const KIDS_POLICY = read("docs/legal/kids-privacy-policy.md");
+
+test("kids privacy page: builds with the COPPA notice parts, Kids header/footer, no YouTube line", () => {
+  const out = tmp("kids");
+  build({ draft: false, out, company: filledCompany(), quiet: true });
+  const html = fs.readFileSync(path.join(out, "kids/privacy/index.html"), "utf8");
+  assert.match(html, /<h1>Okiri Kids Privacy Policy<\/h1>/);
+  assert.match(html, /<link rel="canonical" href="https:\/\/okiri\.app\/kids\/privacy\/">/);
+  // Operator contact (name, address, phone, email), then the sections a parent needs.
+  for (const s of ["Test Person", "PO Box 1, Austin, TX 78701, USA", "+1 512 555 0100", "privacy@okiri.app"]) assert.ok(html.includes(s), `missing ${s}`);
+  for (const id of ["for-children", "who-we-are", "parental-gate", "on-device", "account", "collected", "use", "never", "sharing",
+    "parent-rights", "speech", "retention", "delete", "children-by-design", "security", "gdpr", "changes", "contact"]) {
+    assert.match(html, new RegExp(`<h[23] id="${id}">`), `missing section #${id}`);
+  }
+  assert.match(html, /<a href="\/privacy\/">Privacy Policy<\/a>/, "links the grown-up policy");
+  assert.match(html, /<a href="\/kids\/privacy\/" aria-current="page">Privacy<\/a>/);
+  assert.doesNotMatch(html, /YouTube API Services|Developed with/, "Okiri Kids uses no YouTube; no attribution line");
+  const landing = fs.readFileSync(path.join(out, "kids/index.html"), "utf8");
+  assert.match(landing, /<a href="\/kids\/privacy\/">Okiri Kids Privacy Policy<\/a>/);
+  assert.match(fs.readFileSync(path.join(out, "_redirects"), "utf8"), /^\/kids\/privacy-policy \/kids\/privacy\/ 301$/m);
+  assert.match(fs.readFileSync(path.join(out, "sitemap.xml"), "utf8"), /<loc>https:\/\/okiri\.app\/kids\/privacy\/<\/loc>/);
+});
+
+test("the Kids app's privacy link is exactly https://okiri.app/kids/privacy, and its okiri.app links are built pages", () => {
+  const site = JSON.parse(fs.readFileSync(COMPANY, "utf8")).site_url;
+  const parent = read("ios/OkiriKids/Views/Parent/ParentAreaView.swift");
+  assert.ok(parent.includes(`URL(string: "${site}/kids/privacy")`), "ParentAreaView must link https://okiri.app/kids/privacy");
+  const swift = [];
+  const walk = (d) => {
+    for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+      const f = path.join(d, e.name);
+      if (e.isDirectory()) walk(f);
+      else if (f.endsWith(".swift")) swift.push(f);
+    }
+  };
+  walk(path.join(REPO_DIR, "ios/OkiriKids"));
+  const links = swift.flatMap((f) => [...fs.readFileSync(f, "utf8").matchAll(/"https:\/\/okiri\.app(\/[^"]*)?"/g)].map((m) => m[1] || "/"));
+  assert.ok(links.length >= 1);
+  for (const p of links) assert.ok(ROUTES.includes(p.replace(/\/?$/, "/")), `Kids app links ${site}${p}, which this site doesn't build`);
+});
+
+test("the kids policy matches the code: notice version, retention, limits, no vendors Kids doesn't use", () => {
+  const notice = read("backend/supabase/functions/_shared/family_consent.ts").match(/parental_consent:\s*(\d+)/);
+  assert.ok(notice, "FAMILY_CONSENT_NOTICE.parental_consent not found");
+  assert.match(KIDS_POLICY, new RegExp(`\\*\\*Notice version:\\*\\* ${notice[1]}\\b`), "keep the policy's notice version equal to the backend's");
+  const config = read("backend/supabase/functions/_shared/config.ts");
+  const kidsConfig = config.slice(config.indexOf("export const KIDS_CONFIG"));
+  assert.match(kidsConfig, /retentionDays: 90,/);
+  assert.match(kidsConfig, /codeTtlMinutes: 10,/);
+  assert.match(kidsConfig, /nicknameMaxChars: 24,/);
+  assert.match(kidsConfig, /maxPerFamily: 5,/);
+  const tuning = read("ios/OkiriKids/Engine/KidsTuning.swift");
+  assert.match(tuning, /minutesRetentionDays = 90\b/);
+  assert.match(tuning, /maxProfiles = 5\b/);
+  assert.match(read("ios/OkiriKids/Platform/KidsSpeech.swift"), /requiresOnDeviceRecognition = true/);
+  assert.match(read("backend/migrations/0044_kids_family.sql"), /band\s+text not null check \(band in \('4-6', '7-9', '10-12'\)\)/);
+  for (const s of ["90 days", "10 minutes", "up to 24 characters", "up to five", "4–6, 7–9 or 10–12"]) assert.ok(KIDS_POLICY.includes(s), `policy should say "${s}"`);
+  // Kids sends nothing to these; the policy must not suggest otherwise (the safety lint keeps them out of the app).
+  for (const vendor of ["ElevenLabs", "OpenRouter", "OpenAI", "YouTube", "Google", "Supadata", "Perplexity"]) {
+    assert.ok(!KIDS_POLICY.includes(vendor), `kids policy mentions ${vendor}`);
+  }
+  // No birthday is ever asked for.
+  assert.doesNotMatch(read("ios/OkiriKids/Views/Parent/ChildEditorView.swift"), /DatePicker/);
 });

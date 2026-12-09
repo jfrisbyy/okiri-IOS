@@ -17,7 +17,8 @@ import {
 } from "../_shared/kids_parent_controls.ts";
 
 const started = Date.parse("2026-12-08T12:00:00Z");
-const grantExpiry = started + 60 * 60 * 1000;
+// Weekly packs: the grant outlives the device's offline lease (KIDS_OFFLINE_LEASE_MS) by an hour.
+const grantExpiry = started + KIDS_OFFLINE_LEASE_MS + 60 * 60 * 1000;
 const household = { workspaceId: "synthetic-home", channel: "kids_home", language: "fr" } as const;
 const younger = { ...household, profileId: "synthetic-six" };
 const older = { ...household, profileId: "synthetic-eleven" };
@@ -75,20 +76,21 @@ async function fixture(readAsset?: KidsServiceDeps["readAsset"]) {
   };
   const scopeKey = (scope: KidsParentScope) => JSON.stringify([scope.workspaceId, scope.profileId]);
   const controlsStore: KidsParentControlsStore = {
-    read: (scope) => state.get(scopeKey(scope)) ?? null,
+    read: (scope) => Promise.resolve(state.get(scopeKey(scope)) ?? null),
     compareAndSet: (scope, version, snapshot) => {
-      if ((state.get(scopeKey(scope))?.version ?? 0) !== version) return false;
+      if ((state.get(scopeKey(scope))?.version ?? 0) !== version) return Promise.resolve(false);
       state.set(scopeKey(scope), snapshot);
-      return true;
+      return Promise.resolve(true);
     },
-    summary: (scope) => ({
-      minutesToday: scope.profileId === younger.profileId ? 1 : 2,
-      daysActiveThisWeek: 1,
-      wordsProven: 2,
-      phrasesProven: 0,
-      songsLearned: 0,
-      storiesFinished: 0,
-    }),
+    summary: (scope) =>
+      Promise.resolve({
+        minutesToday: scope.profileId === younger.profileId ? 1 : 2,
+        daysActiveThisWeek: 1,
+        wordsProven: 2,
+        songsLearned: 0,
+        storiesFinished: 0,
+        minutesByDay: [],
+      }),
   };
   const parents = new KidsParentControlsService(
     {
@@ -99,7 +101,7 @@ async function fixture(readAsset?: KidsServiceDeps["readAsset"]) {
               ...scope,
               actorId: "synthetic-adult",
               role: "parent",
-              channel: "kids-home",
+              channel: "kids_home",
               status: "active",
               consent: revoked && scope.profileId === younger.profileId ? "withdrawn" : "granted",
               ageBand: scope.profileId === younger.profileId ? "4-6" : "10-12",
@@ -437,7 +439,8 @@ Deno.test("device consumption uses authenticated scoped snapshots and expires an
   equal((await request(older, "open", oldToken, { itemId: story.itemId, revision: "cut-1" })).status, 404);
   const cachedPlayback = device.open(offlineView, story, started);
   if (!cachedPlayback.allowed) throw new Error(`expected an unexpired offline admit, got ${cachedPlayback.reason}`);
-  equal(cachedPlayback.endsAt - started, 900_000);
+  // The weekly lease no longer cuts play at 15 minutes: the 10-12 band's 25-minute daily default does.
+  equal(cachedPlayback.endsAt - started, 1_500_000);
   equal(cachedPlayback.item.assetRef, "audio/older-story.opus");
 
   const expiry = started + KIDS_OFFLINE_LEASE_MS;
@@ -448,7 +451,7 @@ Deno.test("device consumption uses authenticated scoped snapshots and expires an
   const events = restarted.pendingProgress();
   equal(events.length, 1);
   deepEqual(events[0].scope, oldSnapshot.scope);
-  equal(events[0].activeMs, 900_000);
+  equal(events[0].activeMs, 1_500_000);
   const event = events[0];
   equal(restarted.acknowledgeProgress(event.id, youngSnapshot.scope), false);
 

@@ -72,6 +72,50 @@ struct TalkScreenTests {
         #expect(SpeakScreen.remainingFraction(secondsLeft: 10, capSeconds: 0) == 0)
     }
 
+    @Test func scopedFinishDrainsOnceAndKeepsTheCallerSession() throws {
+        let scope = SpeechCaptureScope(learner: .guest("learner"), origin: .speak("journal"),
+                                       targetLanguage: "fr", nativeLanguage: "en", sessionID: "speak-from-learn")
+        var gate = SpeechCaptureGate()
+        let opening = gate.begin(scope)
+        let first = try #require(opening)
+        let beforeStart = gate.beginFinish(scope)
+        #expect(beforeStart == nil)
+        let started = gate.didStart(first)
+        #expect(started)
+        let drain = gate.beginFinish(scope)
+        #expect(drain == first)
+        let repeatedDrain = gate.beginFinish(scope)
+        #expect(repeatedDrain == nil)
+        #expect(first.scope.sessionID == "speak-from-learn")
+        let finished = gate.didFinish(first)
+        #expect(finished)
+        let alreadyFinished = gate.didFinish(first)
+        #expect(!alreadyFinished)
+    }
+
+    @Test func cancelledFrenchCaptureCannotFinishInASpanishScope() throws {
+        let firstScope = SpeechCaptureScope(learner: .account("learner"), origin: .conversation("cafe"),
+                                            targetLanguage: "fr", nativeLanguage: "en", sessionID: "talk-fr")
+        let newScope = SpeechCaptureScope(learner: .account("learner"), origin: .speak("journal"),
+                                          targetLanguage: "es", nativeLanguage: "en", sessionID: "speak-es")
+        var gate = SpeechCaptureGate()
+        let frenchOpening = gate.begin(firstScope)
+        let first = try #require(frenchOpening)
+        gate.cancel()
+        let spanishOpening = gate.begin(newScope)
+        let second = try #require(spanishOpening)
+        #expect(second.generation > first.generation)
+        let staleStart = gate.didStart(first)
+        let staleFinish = gate.didFinish(first)
+        #expect(!staleStart && !staleFinish)
+        let started = gate.didStart(second)
+        #expect(started)
+        let wrongDrain = gate.beginFinish(firstScope)
+        #expect(wrongDrain == nil)
+        let drain = gate.beginFinish(newScope)
+        #expect(drain == second)
+    }
+
     // MARK: Call screen
 
     @Test func theOrbFollowsTheLearnerThenWorkThenTheTutorsVoice() {

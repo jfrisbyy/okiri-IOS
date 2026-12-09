@@ -130,7 +130,7 @@ struct FeedTalkSceneCard: View {
                 switch failure {
                 case .unavailable(let state): micNotice = state.message(typedAlternative: "scroll on")
                 case .audioSessionFailed: micNotice = "The microphone couldn't start. Try again."
-                case .alreadyRecording: break
+                case .alreadyRecording, .invalidScope: break
                 }
             }
         }

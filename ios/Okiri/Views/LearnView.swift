@@ -634,6 +634,7 @@ struct LearnView: View {
 /// them on their own. Each section closes itself from its own header (UX-03).
 private struct LearnPresentations: ViewModifier {
     let store: AppStore
+    @Environment(\.talkCallAudio) private var talkCallAudio
     @Binding var activeLesson: AssembledLesson?
     @Binding var activeSection: HomeSection?
     @Binding var activeResource: HomeResource?
@@ -670,8 +671,15 @@ private struct LearnPresentations: ViewModifier {
         case .watch: WatchView(onClose: close)
         case .listen: ListenView(onClose: close)
         case .converse:   // FE-19: the Kiri / AI chat kill switch
-            if RemoteConfigStore.shared.isOn(.kiriChat) { ConverseView(onClose: close) } else { RemoteFeatureOffView(title: "Conversation", onClose: close) }
+            if conversationEnabled { ConverseView(onClose: close) } else { RemoteFeatureOffView(title: "Conversation", onClose: close) }
         }
+    }
+
+    private var conversationEnabled: Bool {
+#if DEBUG
+        if talkCallAudio?.isReplay == true { return true }
+#endif
+        return RemoteConfigStore.shared.isOn(.kiriChat)
     }
 
     @ViewBuilder

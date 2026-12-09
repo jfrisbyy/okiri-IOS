@@ -72,8 +72,8 @@ struct SpeakView: View {
     /// Bumped whenever a round is left; a transcript that lands under a newer
     /// round is dropped even if its task handle was lost (talkmedia-10-6).
     @State private var roundToken = 0
-    /// Wave 4: which recogniser writes this round's transcript (the routing table's tier).
-    @State private var transcriptPlan: SpeakTranscriptPlan? = nil
+    @State private var captureScope: SpeechCaptureScope?
+    @State private var spokenAnswerScope: SpeechCaptureScope?
     @FocusState private var writeFocused: Bool
 
     enum Mode { case free, guided, write }
@@ -131,12 +131,15 @@ struct SpeakView: View {
         .onDisappear {
             NaturalVoice.shared.stop()
             recorder.cancel()
+            captureScope = nil
             // An answer still transcribing when the learner left is abandoned,
             // never graded and saved unseen (talkmedia-10-6).
             roundToken &+= 1
             transcribeTask?.cancel()
             transcribeTask = nil
             feedbackTask?.cancel()
+            feedbackTask = nil
+            feedbackLoading = false
         }
         .onChange(of: recorder.stoppedAtCap) { _, stopped in
             if stopped { finishRecording() }
@@ -153,20 +156,23 @@ struct SpeakView: View {
         .onChange(of: scenePhase) { _, phase in
             if phase == .background { recorder.noteInterrupted() }
         }
+        .onChange(of: currentCaptureScope) { _, current in
+            if let captureScope, current != captureScope { clearRound() }
+        }
+        .onChange(of: currentSpokenAnswerScope) { _, current in
+            if let spokenAnswerScope, current != spokenAnswerScope { clearRound() }
+        }
         .onChange(of: mode) { _, _ in
-            if recorder.isRecording { recorder.cancel() }
             NaturalVoice.shared.stop()
             clearRound()
         }
         // A new prompt is a new round: feedback on the previous prompt's answer
         // never stays under it, nor lands under it later (talkmedia-10-6).
         .onChange(of: promptIndex) { _, _ in
-            if recorder.isRecording { recorder.cancel() }
             customPrompt = nil
             clearRound()
         }
         .onChange(of: categoryIndex) { _, _ in
-            if recorder.isRecording { recorder.cancel() }
             customPrompt = nil
             clearRound()
         }
@@ -190,6 +196,9 @@ struct SpeakView: View {
     /// still transcribing is part of the round and is dropped with it, so its
     /// feedback never lands in the new tab (talkmedia-10-6).
     private func clearRound() {
+        if captureScope != nil { recorder.cancel() }
+        captureScope = nil
+        spokenAnswerScope = nil
         roundToken &+= 1
         transcribeTask?.cancel()
         transcribeTask = nil
@@ -675,9 +684,9 @@ struct SpeakView: View {
 
     /// Send a response for feedback. Bounded by `Tuning.speakFeedbackTimeout`;
     /// a failure is shown with its reason and a Retry.
-    private func runFeedback(for response: String, prompt promptText: String) {
+    private func runFeedback(for response: String, prompt promptText: String, scope: SpeechCaptureScope? = nil) {
         let text = response.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !text.isEmpty, !feedbackLoading else { return }
+        guard !text.isEmpty, !feedbackLoading, scope == nil || currentSpokenAnswerScope == scope else { return }
         // One attempt, one round: asking again for feedback on text that is
         // already graded on screen would book a second miss on the same card
         // (talkmedia-4-4). A retry after a failure still runs — no feedback is
@@ -693,11 +702,12 @@ struct SpeakView: View {
         lastRequest = (text, promptText)
         let level = store.learnerLevel
         let concepts = store.concepts
+        let round = roundToken
         feedbackTask?.cancel()
         feedbackTask = Task {
             let result = await SpeakFeedbackService.evaluate(response: text, prompt: promptText, level: level, concepts: concepts)
-            // A cancelled request never leaves the button on "Checking your French…" (E26).
-            guard !Task.isCancelled else { feedbackLoading = false; return }
+            guard !Task.isCancelled, round == roundToken,
+                  scope == nil || currentSpokenAnswerScope == scope else { return }
             feedbackLoading = false
             switch result {
             case .success(let fb):
@@ -721,7 +731,7 @@ struct SpeakView: View {
 
     private func retryFeedback() {
         guard let lastRequest else { return }
-        runFeedback(for: lastRequest.response, prompt: lastRequest.prompt)
+        runFeedback(for: lastRequest.response, prompt: lastRequest.prompt, scope: spokenAnswerScope)
     }
 
     @ViewBuilder
@@ -884,6 +894,26 @@ struct SpeakView: View {
         mode == .guided ? prompt.text : ""
     }
 
+    private func makeCaptureScope(sessionID: String) -> SpeechCaptureScope? {
+        let activityID: String
+        switch mode {
+        case .free: activityID = "free"
+        case .guided: activityID = prompt.id
+        case .write: return nil
+        }
+        return store.speechCaptureScope(origin: .speak(activityID), sessionID: sessionID)
+    }
+
+    private var currentCaptureScope: SpeechCaptureScope? {
+        guard let captureScope else { return nil }
+        return makeCaptureScope(sessionID: captureScope.sessionID)
+    }
+
+    private var currentSpokenAnswerScope: SpeechCaptureScope? {
+        guard let spokenAnswerScope else { return nil }
+        return makeCaptureScope(sessionID: spokenAnswerScope.sessionID)
+    }
+
     private func toggleRecording() {
         if recorder.isRecording {
             Haptics.select()
@@ -896,6 +926,11 @@ struct SpeakView: View {
             micNotice = state.message(typedAlternative: Self.typedAlternative)
             return
         }
+        guard captureScope == nil, scenePhase != .background,
+              let scope = makeCaptureScope(sessionID: UUID().uuidString) else { return }
+        captureScope = scope
+        spokenAnswerScope = nil
+        lastRequest = nil
         Haptics.tap()
         micNotice = nil
         spokenText = ""
@@ -907,22 +942,29 @@ struct SpeakView: View {
         Task {
             // One journal path (wave 4): the routing table picks the recogniser; chunked
             // languages upload while the learner speaks, the rest transcribe on stop.
-            let plan = SpeakTranscriptPlan.journal(language: store.activeLanguageCode,
-                                                   nativeLanguage: store.currentLanguagePair.native.code,
-                                                   table: await SpeakRouteClient.shared.cachedTable())
+            let table = await SpeakRouteClient.shared.cachedTable()
+            guard captureScope == scope else { return }
+            guard currentCaptureScope == scope, scenePhase != .background else {
+                captureScope = nil
+                return
+            }
+            let plan = SpeakTranscriptPlan.journal(language: scope.targetLanguage, nativeLanguage: scope.nativeLanguage,
+                                                   table: table)
             guard plan.isAvailable else {
+                captureScope = nil
                 micNotice = SpeakTranscriptCopy.unavailable
                 return
             }
-            transcriptPlan = plan
-            recorder.prepareTranscript(plan)
-            let result = await recorder.start(maxSeconds: cap)
+            let result = await recorder.start(maxSeconds: cap, scope: scope, route: .transcript(plan, consent: "none"),
+                                              currentScope: { currentCaptureScope })
+            guard captureScope == scope else { return }
             if case .failure(let failure) = result {
+                captureScope = nil
                 switch failure {
                 case .unavailable(.permissionDenied): showSettingsAlert = true
                 case .unavailable(let other): micNotice = other.message(typedAlternative: Self.typedAlternative)
                 case .audioSessionFailed: micNotice = "The microphone couldn't start. Try again, or use Write."
-                case .alreadyRecording: break
+                case .alreadyRecording, .invalidScope: break
                 }
             }
         }
@@ -932,20 +974,22 @@ struct SpeakView: View {
     private func finishRecording() {
         // A clip already on its way to the transcriber is the answer: a second
         // stop (the cap firing as the learner taps) has nothing new to send.
-        if !recorder.isRecording && recorder.isTranscribing { return }
+        guard transcribeTask == nil, let scope = captureScope else { return }
         let promptText = currentPromptText
         let round = roundToken
         transcribeTask = Task {
-            let outcome = await recorder.stopAndTranscribe(language: transcriptPlan?.language ?? "fra")
-            // The round this answer belonged to was left while it transcribed
-            // (talkmedia-10-6).
-            guard !Task.isCancelled, round == roundToken else { return }
+            let result = await recorder.finish(scope: scope)
+            guard !Task.isCancelled, round == roundToken, captureScope == scope else { return }
+            let stillCurrent = currentCaptureScope == scope
+            captureScope = nil
             transcribeTask = nil
+            guard stillCurrent, let outcome = result?.outcome else { return }
             switch outcome {
             case .text(let text):
+                spokenAnswerScope = scope
                 withAnimation(Theme.motion(.spring(response: 0.4, dampingFraction: 0.85), reduceMotion: reduceMotion)) { spokenText = text }
                 if feedbackAvailable {
-                    runFeedback(for: text, prompt: promptText)
+                    runFeedback(for: text, prompt: promptText, scope: scope)
                 } else {
                     feedbackFailure = .noKey
                 }
@@ -966,6 +1010,7 @@ struct SpeakView: View {
             finishRecording()
         } else {
             recorder.cancel()
+            captureScope = nil
         }
     }
 
@@ -1053,7 +1098,7 @@ struct SpeakView: View {
     private var micButton: some View {
         let state = micState
         let recording = recorder.isRecording
-        let busy = recorder.isTranscribing || feedbackLoading
+        let busy = (!recording && captureScope != nil) || recorder.isTranscribing || feedbackLoading
         let usable = state.isReady || state == .permissionDenied
         let tint: Color? = recording ? Theme.error : (usable ? Theme.primary : nil)
         return Button {

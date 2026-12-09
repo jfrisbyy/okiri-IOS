@@ -5,6 +5,7 @@
 //  Created by Rork on June 22, 2026.
 //
 
+import Foundation
 import XCTest
 
 final class OkiriUITests: XCTestCase {
@@ -70,6 +71,35 @@ final class OkiriUITests: XCTestCase {
         XCTAssertTrue(back.waitForExistence(timeout: 15), app.debugDescription)
         back.tap()
         XCTAssertTrue(firstVideo.waitForExistence(timeout: 15))
+    }
+
+    @MainActor
+    func testTalkReplayFromLearnCommitsOneFrenchTurn() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-test-talk-replay"]
+        app.launch()
+
+        let talk = app.buttons["Talk, A live conversation"].firstMatch
+        for _ in 0..<6 {
+            if talk.isHittable { break }
+            app.swipeUp()
+        }
+        XCTAssertTrue(talk.isHittable)
+        talk.tap()
+
+        let cafe = app.buttons["At a Café, start call"]
+        XCTAssertTrue(cafe.waitForExistence(timeout: 10))
+        cafe.tap()
+        let speak = app.buttons["Speak your reply"]
+        XCTAssertTrue(speak.waitForExistence(timeout: 10))
+        let ready = XCTNSPredicateExpectation(predicate: NSPredicate(format: "enabled == true"), object: speak)
+        XCTAssertEqual(XCTWaiter.wait(for: [ready], timeout: 10), .completed)
+        speak.tap()
+
+        XCTAssertTrue(app.staticTexts["Bien sûr, un café."].waitForExistence(timeout: 10))
+        XCTAssertEqual(app.staticTexts.matching(identifier: "Je voudrais un café.").count, 1)
+        app.buttons["End call and see recap"].tap()
+        XCTAssertFalse(app.buttons["Speak your reply"].exists)
     }
 
     @MainActor

@@ -27,6 +27,8 @@ struct OkiriApp: App {
                     .environment(store)
             } else if ProcessInfo.processInfo.arguments.contains("-test-watch-catalogue") {
                 WatchView(onClose: {}).environment(store)
+            } else if ProcessInfo.processInfo.arguments.contains("-test-talk-replay") {
+                TalkReplayLaunchView()
             } else {
                 root
             }

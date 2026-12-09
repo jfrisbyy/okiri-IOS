@@ -32,6 +32,7 @@ nonisolated struct SpeakRecognitionEvent: Codable, Hashable, Sendable {
     /// Strictly increases across emitted updates in this session, including after reconnect.
     let sequence: Int
     /// Assigned by capture. Resending the same audio segment keeps this ID.
+    /// A provider final seals this fragment. Turn yield belongs to the capture caller.
     let segmentId: String
     /// Strictly increases within this segment, including after reconnect.
     let revision: Int
@@ -48,6 +49,7 @@ nonisolated struct SpeakFrenchRecognitionAdapter: Sendable {
     private let nativeLanguage: String
     private let recogniser: SpeakRecogniser
     private var stream: SpeakRecognitionStream?
+    private var generation: Int = 0
     private var streamOffset: Double = 0
     private var lastPacketSequence: Int = 0
     private var sequence: Int = 0
@@ -68,17 +70,26 @@ nonisolated struct SpeakFrenchRecognitionAdapter: Sendable {
     @discardableResult
     mutating func open(_ next: SpeakRecognitionStream, offset: Double) -> Bool {
         guard !terminated, next.sessionId == sessionId, !next.streamId.isEmpty,
-              next.generation > (stream?.generation ?? 0),
+              next.generation > generation,
               offset.isFinite, offset >= 0 else { return false }
         stream = next
+        generation = next.generation
         streamOffset = offset
         lastPacketSequence = 0
         return true
     }
 
+    mutating func disconnect(_ from: SpeakRecognitionStream) {
+        if stream == from { stream = nil }
+    }
+
+    mutating func closeStream() {
+        stream = nil
+    }
+
     mutating func terminate() {
         terminated = true
-        stream = nil
+        closeStream()
     }
 
     mutating func receive(_ data: Data, stream from: SpeakRecognitionStream, segmentId: String,

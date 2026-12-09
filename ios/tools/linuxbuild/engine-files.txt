@@ -80,6 +80,8 @@ Services/SpeechToText.swift
 Services/SupabaseManager.swift
 Services/TalkScreens.swift
 Services/TalkSupport.swift
+Services/SpeechCaptureScope.swift
+Services/TalkLiveSession.swift
 Services/TranscriptService.swift
 Services/TranslationCache.swift
 Services/TranslationService.swift
@@ -159,6 +161,7 @@ Services/ProfilingAsks.swift        # FE-23 the ask catalogue, the scheduler, pr
 Services/FeedProfiling.swift        # FE-17/FE-23 inside FeedModel: priors on requests and composes, ask cards, answers
 Services/SpeakTranscriptClient.swift # wave 4 speaking device client: the speak-route table client, the transcript plan per tier, backoff, the result
 Services/SpeakFrenchRecognitionAdapter.swift
+Services/TalkFrenchRecognition.swift
 Services/VideoSpeedScrub.swift      # wave 4 speed scrub sideways on every video: gesture → rate, the 1× snap, remembered speeds, caption replay
 Models/ArticleLayout.swift          # magazine reader page plan (photos by afterParagraph, pull quote, section breaks, credits, reading time)
 Models/SmartSearchModels.swift       # smart search: row kinds, targets, top answer, the three sources' wire shapes
@@ -187,3 +190,4 @@ Services/SourcePageService.swift    # wave 5 source pages: signed-out client of 
 Services/FeedModel+SourcePage.swift # wave 5 source pages: FeedModel's query, open signal and event, Follow from the page
 Services/VoiceRouting.swift           # task #41 TTS routing: router, shared-line key, SHA-256
 State/AppStore+VoiceRouting.swift     # task #41 the learner context the voice router reads
+Services/TalkTurnPolicy.swift        # Talk endpoint, backchannel and interruption decisions

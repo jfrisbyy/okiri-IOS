@@ -3,6 +3,7 @@
   "sessionId": "72a514cb-6dbd-48bc-98dd-2e07ab2181e2",
   "targetLanguage": "fr",
   "nativeLanguage": "en",
+  "syntheticLearnerId": "synthetic-adult",
   "segmentId": "turn-1",
   "firstStream": { "sessionId": "72a514cb-6dbd-48bc-98dd-2e07ab2181e2", "streamId": "fr-stream-1", "generation": 1 },
   "reconnectedStream": { "sessionId": "72a514cb-6dbd-48bc-98dd-2e07ab2181e2", "streamId": "fr-stream-2", "generation": 2 },

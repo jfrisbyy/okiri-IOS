@@ -32,16 +32,19 @@ final class SpeakChunkedCapture {
     private var segmentStart: Double = 0
     private var nextSeq = 0
     private var meter: Task<Void, Never>?
-    private var uploads: Task<Void, Never>?
+    private var uploads: [Int: Task<Void, Never>] = [:]
+    private let canContinue: () -> Bool
     /// The recorder now writing (VoiceRecorder stops this one at the cap or an interruption).
     private let onRollOver: (AVAudioRecorder, URL) -> Void
 
     init(plan: SpeakTranscriptPlan, sessionId: String, consent: String, settings: [String: Any],
-         recorder: AVAudioRecorder, fileURL: URL, onRollOver: @escaping (AVAudioRecorder, URL) -> Void) {
+         recorder: AVAudioRecorder, fileURL: URL, canContinue: @escaping () -> Bool,
+         onRollOver: @escaping (AVAudioRecorder, URL) -> Void) {
         self.uploader = SpeakTranscribeUploader(sessionId: sessionId, language: plan.language, consent: consent)
         self.settings = settings
         self.recorder = recorder
         self.fileURL = fileURL
+        self.canContinue = canContinue
         self.onRollOver = onRollOver
         recorder.isMeteringEnabled = true
     }
@@ -53,7 +56,7 @@ final class SpeakChunkedCapture {
         meter = Task { [weak self] in
             while !Task.isCancelled {
                 try? await Task.sleep(nanoseconds: UInt64(frame * 1_000_000_000))
-                guard let self, !Task.isCancelled, self.recorder.isRecording else { return }
+                guard let self, !Task.isCancelled, self.canContinue(), self.recorder.isRecording else { return }
                 self.recorder.updateMeters()
                 let closed = self.planner.append([Double(self.recorder.averagePower(forChannel: 0))])
                 if !closed.isEmpty { self.rollOver() }
@@ -95,11 +98,13 @@ final class SpeakChunkedCapture {
         nextSeq += 1
         let data = (try? Data(contentsOf: url)) ?? Data()
         try? FileManager.default.removeItem(at: url)
-        let previous = uploads
-        let uploader = uploader
-        uploads = Task {
+        let previous = uploads[chunk.seq - 1]
+        uploads[chunk.seq] = Task { [weak self] in
             await previous?.value
-            await uploader.add(chunk, audio: data)
+            guard let self else { return }
+            defer { self.uploads[chunk.seq] = nil }
+            guard !Task.isCancelled, self.canContinue() else { return }
+            await self.uploader.add(chunk, audio: data)
         }
     }
 
@@ -115,7 +120,8 @@ final class SpeakChunkedCapture {
         } else {
             try? FileManager.default.removeItem(at: fileURL)
         }
-        await uploads?.value
+        await uploads[nextSeq - 1]?.value
+        guard !Task.isCancelled, canContinue() else { return await uploader.result }
         return await uploader.finishAndWait()
     }
 
@@ -123,7 +129,8 @@ final class SpeakChunkedCapture {
     func cancel() {
         stopMetering()
         if recorder.isRecording { recorder.stop() }
-        uploads?.cancel()
+        for upload in uploads.values { upload.cancel() }
+        uploads.removeAll()
         try? FileManager.default.removeItem(at: fileURL)
     }
 }

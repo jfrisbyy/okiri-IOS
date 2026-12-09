@@ -140,7 +140,7 @@ export function forbidsImages(html: string): boolean {
 export function genericNewsImage(url: string): boolean {
   try {
     const path = new URL(url).pathname.toLowerCase();
-    return /(?:^|[\/_.-])(?:logo|favicon|placeholder|default|no[-_]?image|tech_software)(?:[\/_.-]|$)/.test(path);
+    return /(?:^|[\/_.-])(?:logo|favicon|placeholder|default|generic|no[-_]?image|news[-_]story|tech_software)(?:[\/_.-]|$)/.test(path);
   } catch { return true; }
 }
 

@@ -165,7 +165,7 @@ nonisolated enum GuestAccessCopy {
     static func title(_ feature: PaidFeature) -> String {
         switch feature {
         case .kiri: return "Sign in to talk with Kiri"
-        case .scenes: return "Sign in to build new guides"
+        case .scenes: return "Sign in to make new guides"
         case .speaking: return "Sign in for speaking feedback"
         case .tapToLearn: return "Sign in to look up words"
         case .translation: return "Sign in to translate"

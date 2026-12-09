@@ -80,3 +80,28 @@ store mode stays off live, caption pulls continue; this session changes neither)
   the engine eval suites), Node shim 879/0, speech worker 86 passed, web 12/12, iOS lints clean (foundation, import,
   kids safety, language, privacy manifest), union_registries --check clean, sync_feed_fixtures --check clean.
   No hot files. Phase B (guest sign-in CTA, guest feed fallback) waits for "R6 landed".
+- 2026-12-09 19:15 — Phase B started on roadmap §10.2 item 13 (hub ready). Merged `claude/p24-integrate` (fea8d7e).
+- 2026-12-09 20:00 — Phase B, part 1 on `claude/p24-store`:
+  - **Guest sign-in call to action.** New pure gate `FeatureGate.guestAccess(isGuest:surface:backendAvailable:)` and
+    `GuestAccessCopy` (in `FeatureGate.swift`); the view `GuestSignInCard` and `AppStore.guestAccess(on:)` (in
+    `AccountPromptSheet.swift`). A guest sees "Sign in to …" with a button on cards and screens, and one line with
+    no button and no sheet on video surfaces (the YouTube rule). Wired into: Talk (`ConverseView`: the scenario
+    list, a failed turn, hints, the mic notice, the feed Talk card), feed Text scenes (`FeedSceneCards`), Speak
+    (`SpeakView`: feedback and mic), "Say it" (`FeedSheets`), guides (`ScenariosView`, with its translate helper),
+    word lookups (`LookupUnavailableView`, `SmartSearchLookupFailure`, `TranslatorView`, the word sheet opened from
+    a video), captions (`WatchPlayerView`: the transcript notice and the coverage footnote), video browse and search
+    (`WatchView`), the natural-voice notice (`ListenView`). Copy for no-backend builds is unchanged.
+  - **Guest feed fallback** in `PoolFeedService.poolFirst` (`guestRetries`, `hasSession`, `guestStarter`) and
+    `GuestFeedFallback`: a guest never takes the direct path (its proxies need a session, which gave the "no key"
+    notice), asks the pool once more after a timeout, network error or 5xx, then gets the fallback with an honest
+    reason; the pool rests 30 s for a guest (`Tuning.feedPoolGuestRetryAfterSeconds`, one block at the end of
+    `Tuning.swift`). Checked live: the `feed` function answers a guest starter request (30 items).
+  - **Finding:** with no content at all the feed composes only the Today card; mini lessons, quick checks and
+    speaking prompts join only between content cards. So the "bundled starter set" is thin until a `FeedModel.swift`
+    edit composes Okiri's own cards alone (checklist A15b). Nothing third-party is bundled: `WatchCatalog` is empty,
+    and a snapshot of YouTube metadata or dated news should not ship in the binary.
+  - **Waiting for "R6 landed"** (both in `FeedModel.swift`): A14b scene and Say-it cards not composed for guests;
+    A15b the starter set composing Okiri's own cards alone.
+  - Not changed: signed-in learners who declined the AI permission still read "… isn't available in this build".
+  - Other: review notes §5.2 and §5.3 updated; `ios-screenshots.yml` uploads `Package.resolved` (A18).
+  - Hot files touched: `Tuning.swift` (one appended block). No `FeedModel.swift`, no `project.pbxproj` (no new files).

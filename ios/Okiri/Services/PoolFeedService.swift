@@ -556,10 +556,11 @@ nonisolated enum PoolFeedService {
 /// key proxies need a session), so the order is: the pool, the pool once more on a passing failure, then the
 /// bundled starter set.
 ///
-/// The starter set is what ships in the app: Okiri's own cards (Today, mini lessons, quick checks and speaking
-/// prompts from `FoundationContent.json`, which the feed model composes with or without content cards) plus the
-/// verified curated videos in `WatchCatalog` (none yet). It deliberately bundles no third-party video metadata
-/// and no dated news: stored YouTube data goes stale and is not ours to ship, and old news reads as broken.
+/// The starter set is what ships in the app: the verified curated videos in `WatchCatalog` (none yet) and Okiri's
+/// own cards, which the feed model adds. Today that is only the Today card when there is no content at all:
+/// mini lessons, quick checks and speaking prompts join between content cards, and composing them alone is a
+/// `FeedModel` edit that waits for the feed line. It deliberately bundles no third-party video metadata and no
+/// dated news: stored YouTube data goes stale and is not ours to ship, and old news reads as broken.
 nonisolated enum GuestFeedFallback {
     /// Whether asking again at once can plausibly succeed (a slow or dropped request, a server error).
     static func isTransient(_ failure: PoolFetchFailure) -> Bool {

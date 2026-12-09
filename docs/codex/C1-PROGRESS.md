@@ -43,7 +43,7 @@
 - [x] pcm — measured 4,074 lemmas and 4,671 form–lemma rows. [Report](../../backend/tools/lexicon/languages/pcm/BUILD-REPORT.md)
 - [x] so — measured 382 lemmas and 504 form–lemma rows. [Report](../../backend/tools/lexicon/languages/so/BUILD-REPORT.md)
 - [x] tw — measured 267 lemmas and 292 form–lemma rows. [Report](../../backend/tools/lexicon/languages/tw/BUILD-REPORT.md)
-- [ ] kea source, grant, mapping, measurement.
+- [x] kea — measured 278 lemmas and 278 form–lemma rows. [Report](../../backend/tools/lexicon/languages/kea/BUILD-REPORT.md)
 - [ ] ha source, grant, mapping, measurement.
 - [ ] am source, grant, mapping, measurement.
 - [ ] zu source, grant, mapping, measurement.
@@ -57,7 +57,7 @@ Track the supplied roster by unique code (43 non-French plus French). Rank input
 
 ## Next step
 
-Publish checked report for kea.
+Publish checked report for ha.
 
 ## Commits
 

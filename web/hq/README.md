@@ -26,8 +26,7 @@ function errors.
 5. **MFA.** Authentication → Multi-Factor (or Sign In / Providers → MFA): make sure **TOTP** is enabled.
 6. **First sign-in** at https://okiri.app/hq/: after the password (or link), HQ shows a QR code and a text key;
    add it to your authenticator app and enter the 6-digit code. Later sign-ins just ask for the code.
-7. **Function errors panel** shows "Not connected" until the `hq-logs` function's `HQ_MANAGEMENT_TOKEN` secret (a Supabase management token) is set (see that
-   function's README).
+7. **Function errors panel** shows "Not connected" until the `hq-logs` function's `HQ_MANAGEMENT_TOKEN` secret (a Supabase personal access token) is set as an Edge Function secret (see `docs/okiri-hq.md`).
 
 ## Security model
 

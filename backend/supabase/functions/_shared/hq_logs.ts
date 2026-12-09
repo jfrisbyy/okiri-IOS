@@ -247,8 +247,12 @@ export function aggregate(
 // ── The Management API ───────────────────────────────────────────────────────────────────────────────────────
 
 class UpstreamError extends Error {
-  constructor(readonly reason: string, readonly detail: string) {
+  readonly reason: string;
+  readonly detail: string;
+  constructor(reason: string, detail: string) {
     super(reason);
+    this.reason = reason;
+    this.detail = detail;
   }
 }
 

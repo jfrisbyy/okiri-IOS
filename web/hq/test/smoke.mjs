@@ -201,7 +201,7 @@ try {
     await page.screenshot({ path: path.join(SHOTS, `${String(i + 3).padStart(2, "0")}-${tab}.png`), fullPage: true });
   }
   assert(await page.locator("#panel-usage svg.chart rect.bar").count() >= 14, "usage chart bars");
-  assert(await page.locator("#panel-spend .budget").count() === 5, "five budget bars");
+  assert(await page.locator("#panel-spend .budget").count() === 6, "six budget bars");
   assert((await page.textContent("#panel-spend")).includes("estimate"), "estimates marked");
   assert(await page.locator("#panel-health tr.bad, #panel-health tr.warn").count() >= 3, "unhealthy rows highlighted");
   assert((await page.textContent("#panel-health")).includes("<script>alert(1)</script> must render as text"), "log text escaped");

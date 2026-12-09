@@ -560,6 +560,7 @@
     const ttsGlobal = tts.filter((r) => r.kind === "tts_chars");
     const ttsTotalChars = ttsGlobal.reduce((t, r) => t + num(r.used), 0);
     const supa = counters.filter((r) => r.kind === "supadata_credits");
+    const supaAllToday = quota.filter((r) => r.provider === "supadata" && dayOf(r.day) === today).reduce((t, r) => t + num(r.units), 0);
     const quotaTotals = new Map();
     for (const r of quota) {
       const k = `${r.provider} / ${r.kind}`;
@@ -575,7 +576,8 @@
         budgetBar("Backend LLM", backendToday, COSTS.LLM_DAILY_BUDGET_USD, fmtUsd),
         budgetBar("Learner LLM (llm-proxy)", proxyToday, COSTS.PROXY_LLM_DAILY_BUDGET_USD, fmtUsd),
         budgetBar("TTS characters", ttsToday, COSTS.TTS_GLOBAL_DAILY_CHARS, fmtN, h("span", { class: "muted small" }, `≈ ${fmtUsd(ttsUsd(ttsToday))}`, estimateTag())),
-        budgetBar("Supadata credits", supaToday, COSTS.SUPADATA_DAILY_CREDITS, fmtN, h("span", { class: "muted small" }, `≈ ${fmtUsdSmall(supaUsd(supaToday))}`, estimateTag())),
+        budgetBar("Supadata credits, all uses (quota_ledger)", supaAllToday, COSTS.SUPADATA_PLAN_DAILY_CREDITS, fmtN),
+        budgetBar("Supadata credits, proxy + lessons", supaToday, COSTS.SUPADATA_DAILY_CREDITS, fmtN, h("span", { class: "muted small" }, `≈ ${fmtUsdSmall(supaUsd(supaToday))}`, estimateTag())),
         budgetBar("YouTube units (Pacific day)", ytToday, COSTS.YOUTUBE_DAILY_UNITS, fmtN),
         h("p", { class: "muted small" }, `UTC day ${today}; YouTube quota resets at midnight Pacific (${ptDay}).`)),
       h("div", { class: "tiles" },

@@ -47,6 +47,9 @@ window.OKIRI_HQ_CONFIG = Object.freeze({
     /** Supadata credits the proxy and lesson clip checks may spend per UTC day (counter `supadata_credits`).
      *  Source: _shared/config.ts, proxy.transcript.globalDailyCredits = 60. */
     SUPADATA_DAILY_CREDITS: 60,
+    /** Supadata credits per UTC day across every use (enrich, captions, proxy, lessons: quota_ledger provider
+     *  "supadata"). Source: _shared/config.ts, enrich.dailyTranscriptCap = 100 (override SUPADATA_DAILY_CAP). */
+    SUPADATA_PLAN_DAILY_CREDITS: 100,
     /** Supadata Pro plan: $17 a month for 3,000 credits, so about $0.0057 a credit. ESTIMATE.
      *  Source: docs/costs-and-pricing.md (Supadata row). */
     SUPADATA_USD_PER_CREDIT: 17 / 3000,

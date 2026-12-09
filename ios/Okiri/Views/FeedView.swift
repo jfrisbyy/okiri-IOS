@@ -2,29 +2,12 @@
 //  FeedView.swift
 //  Okiri
 //
-//  For you (docs/redesign-spec.md, pass 2): a vertical paging feed of YouTube
-//  Shorts, clips from long videos, news snaps, quick checks, speaking prompts,
-//  micro lessons and progress cards, one full-bleed card per page. Pass 2 makes
-//  it the whole home screen (`AppHomeView`): the Today card is the first page
-//  (`TodayCard.swift`), and the top bar holds the level ring (opens Learn),
-//  "For you" and the avatar (opens Profile). On its own (`FeedView()`) the top
-//  bar keeps feed settings and the language pill. Each page carries its own
-//  calm chrome (`FeedCards.swift`).
-//
-//  This screen owns the players: only the card on screen plays, the next one
-//  is preloaded, and players further away are torn down (`FeedPlayerPolicy`).
-//  It reports what happens — a card came or went, playback started or
-//  stopped, a like, a save, a lookup — to `FeedModel`, which decides and
-//  records everything. Watching time is credited when the feed goes away or
-//  the app leaves the foreground.
-//
+//  Vertical feed, with one settled page owning playback and learning evidence.
 
 import Foundation
 import SwiftUI
 
-/// What the feed-first home (`AppHomeView`) hands the feed: the two top buttons,
-/// the Today card's starts, and whether one of its own covers is up. The feed
-/// only reports taps; the home decides and presents.
+/// In-flight results belong to the Home selection that started them.
 final class FeedHomeActivation {
     var epoch = UUID()
 }
@@ -35,7 +18,6 @@ struct FeedHomeActions {
     var refreshToken: Int = 0
     /// One of the home's covers (Learn, Profile, a lesson) is over the feed.
     var isCovered: Bool = false
-    /// Top-left level ring.
     var openLearn: () -> Void
     var selection = FeedSelection()
     var scope: FeedSelectionScope? = nil
@@ -48,9 +30,7 @@ struct FeedHomeActions {
     var overlayChanged: (Bool) -> Void = { _ in }
 }
 
-/// The For You feed. Reads the store from the environment. As the whole home
-/// screen (`AppHomeView`) it carries the level ring and avatar buttons and the
-/// Today card's actions; on its own (`init()`) it keeps its original chrome.
+/// The Personal feed. Home owns navigation when it mounts the feed.
 struct FeedView: View {
     @Environment(AppStore.self) private var store
     private let home: FeedHomeActions?
@@ -211,11 +191,8 @@ private struct FeedScreen: View {
 
     init(store: AppStore, home: FeedHomeActions? = nil) {
         let homeEpoch = home?.activation?.epoch
-        let learner = store.learnerActivation
         let model = FeedModel(store: store, selection: home?.selection ?? .init(), scope: home?.scope,
-                              scopeIsCurrent: {
-                                  store.isCurrentActivation(learner) && home?.activation?.epoch == homeEpoch
-                              })
+                              scopeIsCurrent: { home?.activation?.epoch == homeEpoch })
         model.microPacks = MicroPackService.live(store: store).source()   // FE-13: the core-words track's packs
         _model = State(initialValue: model)
         self.home = home
@@ -400,7 +377,7 @@ private struct FeedScreen: View {
             isUserPaused: isCurrent && userPaused && item.kind.isVideo,
             savedKeys: savedKeys,
             insets: insets,
-            actions: cardActions,
+            actions: cardActions(for: item),
             canProgress: isCurrent && cardIsActive
         )
     }
@@ -543,7 +520,7 @@ private struct FeedScreen: View {
 
     // MARK: Card actions
 
-    private var cardActions: FeedCardActions {
+    private func cardActions(for page: FeedItem) -> FeedCardActions {
         FeedCardActions(
             togglePause: { togglePause() },
             doubleTapLike: { item in
@@ -587,6 +564,7 @@ private struct FeedScreen: View {
                 if correct { Haptics.success() } else { Haptics.error() }
             },
             playbackChanged: { playing in
+                guard currentId == page.id else { return }
                 if playing, cardIsActive, !userPaused {
                     model.playbackDidStart()
                     firstFrameShown()
@@ -779,7 +757,7 @@ private struct FeedScreen: View {
     }
 
     private func preloadRetained() {
-        guard isVisible, store.isCurrentActivation(activation) else { return }
+        guard isVisible, model.acceptsResults else { return }
         players.sync(model, currentIndex: currentIndex)
     }
 
@@ -796,7 +774,7 @@ private struct FeedScreen: View {
     /// error page was never visible: the embed only shows from its first real frame);
     /// ahead, the card is dropped before the learner reaches it.
     private func videoUnavailable(cardId: String, failure: PlaybackFailure, preloaded: Bool) {
-        guard isVisible, store.isCurrentActivation(activation), let item = model.item(id: cardId) else { return }
+        guard isVisible, model.acceptsResults, let item = model.item(id: cardId) else { return }
         players.forget(id: cardId)
         if cardId == currentId {
             firstFrame.cancel()

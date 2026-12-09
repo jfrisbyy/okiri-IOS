@@ -79,7 +79,7 @@ final class FeedModel {
 
     /// Each Home activation owns one independent model and its async results.
     var acceptsResults: Bool {
-        guard !deactivated, !Task.isCancelled, store.isCurrentActivation(activation) else { return false }
+        guard !deactivated, !Task.isCancelled, store.isCurrentActivation(activation), scopeIsCurrent() else { return false }
         guard let scope else { return true }
         return scope.accountID == store.lastSignedInUserId && scope.target == store.activeLanguageCode
     }

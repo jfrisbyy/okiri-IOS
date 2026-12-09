@@ -1,0 +1,102 @@
+{
+ "_doc": "Edition-checked Rhymes & tales texts. See content/rhymes/ for the original, gloss, rights basis, and suitability.",
+ "lang": "id",
+ "items": [
+  {
+   "id": "asking-directions",
+   "kind": "proverb",
+   "title": "Malu bertanja, sesat didjalan.",
+   "title_en": "Asking directions",
+   "author": "Traditional Indonesian saying; recorded in the US Defense Language Institute course",
+   "source": {
+    "url": "https://files.eric.ed.gov/fulltext/ED189839.pdf#page=81",
+    "edition": "Defense Language Institute, Indonesian Basic Course, Volume XIII: Outline of Geography. April 1973; printed June 1973, reprinted September 1978. ERIC ED189839.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at PDF page 81, printed p. 86, Lesson Unit 8, section B, example 4. Introductory words, enclosing quotation marks and any final comma linking the quotation to the host sentence are excluded; layout wraps are joined"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Historical course spelling; retain the printed form"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/id/asking-directions.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "fire-and-smoke",
+   "kind": "proverb",
+   "title": "Ada api, ada asap",
+   "title_en": "Fire and smoke",
+   "author": "Traditional Indonesian saying; recorded in the US Defense Language Institute course",
+   "source": {
+    "url": "https://files.eric.ed.gov/fulltext/ED189839.pdf#page=20",
+    "edition": "Defense Language Institute, Indonesian Basic Course, Volume XIII: Outline of Geography. April 1973; printed June 1973, reprinted September 1978. ERIC ED189839.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at PDF page 20, printed p. 17, Lesson Unit 2, item 14, first quotation. Introductory words, enclosing quotation marks and any final comma linking the quotation to the host sentence are excluded; layout wraps are joined"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Historical course spelling; retain the printed form"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/id/fire-and-smoke.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "pools-and-fields",
+   "kind": "proverb",
+   "title": "Lain lubuk lain ikannja, lain padang lain belalangnja",
+   "title_en": "Pools and fields",
+   "author": "Traditional Indonesian saying; recorded in the US Defense Language Institute course",
+   "source": {
+    "url": "https://files.eric.ed.gov/fulltext/ED189839.pdf#page=40",
+    "edition": "Defense Language Institute, Indonesian Basic Course, Volume XIII: Outline of Geography. April 1973; printed June 1973, reprinted September 1978. ERIC ED189839.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at PDF page 40, printed pp. 40/41, Lesson Unit 4, section II.A, opening paragraph. Introductory words, enclosing quotation marks and any final comma linking the quotation to the host sentence are excluded; layout wraps are joined"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Historical course spelling; retain the printed form"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/id/pools-and-fields.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "sugar-and-ants",
+   "kind": "proverb",
+   "title": "Ada gula, ada semut.",
+   "title_en": "Sugar and ants",
+   "author": "Traditional Indonesian saying; recorded in the US Defense Language Institute course",
+   "source": {
+    "url": "https://files.eric.ed.gov/fulltext/ED189839.pdf#page=20",
+    "edition": "Defense Language Institute, Indonesian Basic Course, Volume XIII: Outline of Geography. April 1973; printed June 1973, reprinted September 1978. ERIC ED189839.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at PDF page 20, printed p. 17, Lesson Unit 2, item 14, second quotation. Introductory words, enclosing quotation marks and any final comma linking the quotation to the host sentence are excluded; layout wraps are joined"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Historical course spelling; retain the printed form"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/id/sugar-and-ants.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  }
+ ]
+}

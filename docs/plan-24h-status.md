@@ -102,3 +102,20 @@ Base hot-file work on `claude/p24-integrate` once "hub ready" is posted below; i
      row is split into four builders. `10129dd`.
   The gate reports one failing file per run and each run waits about ten minutes for a runner.
 - The simulator tests (`native-ui-candidate.yml`) run on `main` only, so the gate does not queue behind them.
+  4. `ContextualCaptureText.swift`: a gesture mask passed to a `UIGestureRecognizerRepresentable` (script line).
+     `ReaderPhrasePress` has an `isEnabled` flag instead. `9aef3a1`.
+  5. `FeedView.swift`: the body's modifier chain could not be type-checked in reasonable time (feed line on the
+     hub). Split into four views, same modifiers in the same order. `14d5604`.
+- 9 Dec 20:30 · **R6 landed. `main` → `14d5604`** (fast-forward from `efee6db`): salvage, s05 script line, s02 feed
+  line, the audit fixes and the build gate.
+  - macOS build gate run 48395696430 green on `14d5604`: Okiri, Okiri with `OKIRI_SCHOOL_WORKSPACES`, Okiri Kids
+    (`xcodebuild build-for-testing`; it compiles, it runs no tests). This is the first commit of `main` since the
+    hub that builds in Xcode.
+  - Linux: iOS harness 1928 tests in 166 suites passed at `8169528` (7 known issues, EngineEval); the commits after
+    it touch only views and `TalkCallAudio.swift`, which the harness does not compile. Backend and pg-checks as above.
+  - Not verified: nothing has run on a simulator or a phone at this commit. The simulator tests
+    (`native-ui-candidate.yml`) run on this push to `main`; their result will be posted here.
+  - **Session 4 / the deploy session:** the feed line changes the `events` and `feed` functions (`slotPropensity`
+    in the closed events catalog, the `x-okiri-feed-empty-reason` header). Deploy both before an iOS build of this
+    `main` ships. Kids `0044` and the school range stay undeployed.
+  - Sessions 5 and 9: hot-file work is open; base it on `claude/p24-integrate`.

@@ -206,7 +206,9 @@ function allowedSubjects(
   }
 }
 
-function assignmentRow(scope: ClassProgressScope, rollup: ClassAssignmentRollup): ClassProgressAssignmentRow {
+type ClassProgressProjectionScope = Pick<ClassProgressScope, "classId" | "targetLanguage" | "studentIds" | "until">;
+
+function assignmentRow(scope: ClassProgressProjectionScope, rollup: ClassAssignmentRollup): ClassProgressAssignmentRow {
   const due = parseInstant(rollup.dueAt);
   const until = parseInstant(scope.until);
   const completed = rollup.completedAt === null ? null : parseInstant(rollup.completedAt);
@@ -241,7 +243,7 @@ function assignmentRow(scope: ClassProgressScope, rollup: ClassAssignmentRollup)
   };
 }
 
-function activityRow(scope: ClassProgressScope, rollup: ClassStudentRollup): ClassProgressActivityRow {
+function activityRow(scope: ClassProgressProjectionScope, rollup: ClassStudentRollup): ClassProgressActivityRow {
   return {
     row_kind: "class_activity",
     class_id: scope.classId,
@@ -263,6 +265,25 @@ function activityRow(scope: ClassProgressScope, rollup: ClassStudentRollup): Cla
 
 function compareIds(a: string, b: string): number {
   return a < b ? -1 : a > b ? 1 : 0;
+}
+
+/** Projects the exact same scoped snapshot for a dashboard or an audited export. */
+export function projectClassProgressSnapshot(
+  snapshot: ClassProgressSnapshot | null,
+  scope: ClassProgressProjectionScope,
+): { rows: ClassProgressAssignmentRow[]; activity: ClassProgressActivityRow[] } | null {
+  const subjects = new Set(scope.studentIds);
+  if (
+    !snapshot || snapshot.classId !== scope.classId || snapshot.targetLanguage !== scope.targetLanguage ||
+    snapshot.assignments.some((row) => !subjects.has(row.studentId)) ||
+    snapshot.activity.some((row) => !subjects.has(row.studentId))
+  ) return null;
+
+  const rows = snapshot.assignments.map((row) => assignmentRow(scope, row)).sort((a, b) =>
+    compareIds(a.student_id, b.student_id) || compareIds(a.assignment_id, b.assignment_id)
+  );
+  const activity = snapshot.activity.map((row) => activityRow(scope, row)).sort((a, b) => compareIds(a.student_id, b.student_id));
+  return { rows, activity };
 }
 
 function aggregate(
@@ -306,18 +327,9 @@ async function readProgress(
     until: filter.until,
     viewedAt: new Date(now).toISOString(),
   };
-  const snapshot = await deps.readSnapshot(scope);
-  const subjects = new Set(studentIds);
-  if (
-    !snapshot || snapshot.classId !== scope.classId || snapshot.targetLanguage !== scope.targetLanguage ||
-    snapshot.assignments.some((row) => !subjects.has(row.studentId)) ||
-    snapshot.activity.some((row) => !subjects.has(row.studentId))
-  ) return { ok: false, reason: "forbidden" };
-
-  const rows = snapshot.assignments.map((row) => assignmentRow(scope, row)).sort((a, b) =>
-    compareIds(a.student_id, b.student_id) || compareIds(a.assignment_id, b.assignment_id)
-  );
-  const activity = snapshot.activity.map((row) => activityRow(scope, row)).sort((a, b) => compareIds(a.student_id, b.student_id));
+  const projection = projectClassProgressSnapshot(await deps.readSnapshot(scope), scope);
+  if (!projection) return { ok: false, reason: "forbidden" };
+  const { rows, activity } = projection;
   if (!await deps.confirmAndAudit(read, revision, scope, studentIds)) return { ok: false, reason: "forbidden" };
 
   const value: ClassDashboard = role === "parent"

@@ -417,6 +417,45 @@ struct SourcePageTests {
         #expect(!SourcePageAnswers.entryAvailable(status: 200, data: Data("{}".utf8)))
     }
 
+#if DEBUG
+    @Test func injectedCreatorPagesDeliverBothMomentsAndModelPlaybackRecovery() async throws {
+        let source = ref(id: "UCabcdefghijklmnopqrstuv")
+        let query = SourcePageQuery(ref: source, languageCode: "fr", level: .A2, nativeCode: "en", countryCode: nil,
+                                    pageVersion: SourcePageWire.incrementalVersion)
+        let sources = SourcePageSearchFixture.sources
+        let installId = "synthetic-source-fixture"
+        guard case .page(let firstWire) = await sources.page(query, installId: installId) else {
+            Issue.record("The creator fixture first page should be present")
+            return
+        }
+        let first = try #require(SourcePageModel.build(ref: source, wire: firstWire, language: .french, learnerLevel: .A2))
+        let secondQuery = try #require(first.continuation.nextQuery(from: query))
+        guard case .page(let nextWire) = await sources.page(secondQuery, installId: installId) else {
+            Issue.record("The continuation should return the creator's second page")
+            return
+        }
+        let next = try #require(SourcePageModel.build(ref: source, wire: nextWire, language: .french, learnerLevel: .A2))
+        let page = first.appending(next)
+        #expect(first.allEntries.count == 2)
+        #expect(page.allEntries.map(\.videoId) == ["SRCFIX00001", "SRCFIX00002", "SRCFIX00003"])
+        #expect(page.continuation == .end)
+        let moments = try #require(page.sections.first { $0.style == .moments }?.moments)
+        #expect(moments.map(\.moment.start) == [12, 49])
+        let later = try #require(moments.last)
+        let selected = page.playTarget(for: later)
+        #expect(selected.startAt == 49)
+        #expect(await sources.entryAvailable(selected.entryCheck, on: query, installId: installId))
+        #expect(!(await sources.entryAvailable(.episode(id: "SRCFIX00002", moment: nil), on: query, installId: installId)))
+        let upload = try #require(page.allEntries.first { $0.id == "SRCFIX00003" })
+        let firstPlay = page.playTarget(for: upload, learnerLevel: .A2)
+        #expect(firstPlay.needsFirstPlay)
+        #expect(await sources.entryAvailable(firstPlay.entryCheck, on: query, installId: installId))
+        let outcome = await sources.firstPlay(videoId: upload.id, channelId: source.id, languageCode: "fr",
+                                              installId: installId)
+        #expect(outcome == .refused && !outcome.mayPlay)
+    }
+#endif
+
     @Test func aClassroomPageDoesNotUseTheLivePublicEndpoint() async {
         let query = SourcePageQuery(ref: ref(), languageCode: "fr", level: .B1, nativeCode: "en", countryCode: nil,
                                     pageVersion: SourcePageWire.incrementalVersion, scope: .classroom("synthetic-class"))

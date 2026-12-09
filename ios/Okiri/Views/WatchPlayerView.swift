@@ -31,6 +31,12 @@ private enum PlayerLayout {
     static let fullscreenPlaySize: CGFloat = 56
 }
 
+#if DEBUG
+extension EnvironmentValues {
+    @Entry var sourcePageFixtureWatch = false
+}
+#endif
+
 struct WatchPlayerView: View {
     let video: YTVideo
     /// "Next video" on the unavailable state (docs/unavailable-videos.md): the caller moves
@@ -40,6 +46,9 @@ struct WatchPlayerView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(AppStore.self) private var store
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+#if DEBUG
+    @Environment(\.sourcePageFixtureWatch) private var sourcePageFixtureWatch
+#endif
     /// The timestamp column holds text, so it widens with the learner's text size.
     @ScaledMetric(relativeTo: .caption) private var timeColumnWidth: CGFloat = 42
 
@@ -129,6 +138,25 @@ struct WatchPlayerView: View {
     }
 
     var body: some View {
+#if DEBUG
+        if sourcePageFixtureWatch {
+            VStack(spacing: 0) {
+                topBar
+                Text("Start at \(SourcePageText.at(controller.startAt ?? 0))")
+                    .accessibilityIdentifier("discovery-source-watch-offset")
+                Spacer()
+            }
+            .background { Theme.background.ignoresSafeArea() }
+        } else {
+            watchContent
+        }
+#else
+        watchContent
+#endif
+    }
+
+    @ViewBuilder
+    private var watchContent: some View {
         if RemoteConfigStore.shared.storeMode {   // FE-19 store mode: YouTube's player alone, no Okiri transcript
             StoreModeWatchView(video: video, controller: controller, onNextVideo: onNextVideo)
         } else {

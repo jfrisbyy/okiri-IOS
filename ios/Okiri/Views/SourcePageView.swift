@@ -167,6 +167,14 @@ struct SourcePageView: View {
         return model != nil
     }
 
+    private var isFixture: Bool {
+#if DEBUG
+        SourcePageSearchFixture.isInjected(sources)
+#else
+        false
+#endif
+    }
+
     var body: some View {
         NavigationStack {
             ZStack {
@@ -204,8 +212,12 @@ struct SourcePageView: View {
             Text("This item can’t be opened right now. Pick another item or try again later.")
         }
         .fullScreenCover(item: $watch) { w in
-            WatchPlayerView(video: w.video, startAt: w.startAt)
-                .environment(store)
+            let player = WatchPlayerView(video: w.video, startAt: w.startAt).environment(store)
+#if DEBUG
+            player.environment(\.sourcePageFixtureWatch, isFixture)
+#else
+            player
+#endif
         }
         .fullScreenCover(item: $article) { a in
             NavigationStack {
@@ -441,6 +453,7 @@ struct SourcePageView: View {
                         }
                     }
                 }
+                .accessibilityIdentifier("discovery-source-moments")
             case .articles:
                 VStack(spacing: Space.md) {
                     ForEach(section.articles, id: \.id) { item in
@@ -556,6 +569,7 @@ struct SourcePageView: View {
         }
         .buttonStyle(.plain)
         .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("discovery-source-moment-\(moment.entry.videoId)-\(moment.moment.start)")
     }
 
     private func articleRow(_ item: FeedItem) -> some View {
@@ -611,10 +625,14 @@ struct SourcePageView: View {
             .aspectRatio(aspect, contentMode: .fit)
             .frame(width: width)
             .overlay {
-                AsyncImage(url: url) { image in
-                    image.resizable().scaledToFill()
-                } placeholder: {
+                if isFixture {
                     Theme.backgroundTertiary
+                } else {
+                    AsyncImage(url: url) { image in
+                        image.resizable().scaledToFill()
+                    } placeholder: {
+                        Theme.backgroundTertiary
+                    }
                 }
             }
             .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))

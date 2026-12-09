@@ -122,16 +122,36 @@ nonisolated struct LiveSourcePageSources: SourcePageSources {
 }
 
 #if DEBUG
-/// Synthetic publisher used only when the Search launcher injects its UI-test transport.
+/// Synthetic catalogue used only when the Search launcher injects its UI-test transport.
 nonisolated enum SourcePageSearchFixture {
-    static var sources: any SourcePageSources { Publisher() }
+    static var sources: any SourcePageSources { Catalogue() }
 
-    private struct Publisher: SourcePageSources {
+    static func isInjected(_ sources: any SourcePageSources) -> Bool { sources is Catalogue }
+
+    private struct Catalogue: SourcePageSources {
         private let outlet = FeedV2Outlet(id: "le-phare.example", name: "Le Phare")
         private let storyId = "74bced75-21a3-4a7c-ba07-f4a27d7c2223"
+        private let creatorId = "UCabcdefghijklmnopqrstuv"
+        private let episodeId = "SRCFIX00001"
+        private let expiredId = "SRCFIX00002"
+        private let rejectedId = "SRCFIX00003"
+        private let secondPage = "synthetic-source-page-2"
+        private let early = SourceMomentWire(start: 12, end: 25, level: .A2)
+        private let later = SourceMomentWire(start: 49, end: 60, level: .A2)
 
         func page(_ query: SourcePageQuery, installId: String) async -> SourcePageFetch {
-            guard matches(query) else { return .noPage }
+            guard isPersonal(query) else { return .noPage }
+            switch query.ref.kind {
+            case .news where query.ref.id == outlet.id && query.cursor == nil:
+                return publisherPage(query)
+            case .video where query.ref.id == creatorId:
+                return creatorPage(query)
+            default:
+                return .noPage
+            }
+        }
+
+        private func publisherPage(_ query: SourcePageQuery) -> SourcePageFetch {
             let language = query.languageCode
             let summary = FeedV2NewsSummary(
                 storyId: storyId, summary: "Fixture article for checking Search navigation.",
@@ -153,17 +173,58 @@ nonisolated enum SourcePageSearchFixture {
             ))
         }
 
+        private func creatorPage(_ query: SourcePageQuery) -> SourcePageFetch {
+            let episodes: [SourceEpisodeWire]
+            let pagination: SourcePagePaginationWire
+            switch query.cursor {
+            case nil:
+                episodes = [
+                    episode(episodeId, title: "Fixture episode one", moments: [early]),
+                    episode(expiredId, title: "Fixture expired episode")
+                ]
+                pagination = SourcePagePaginationWire(state: "more", cursor: secondPage)
+            case .some(let cursor) where cursor == secondPage:
+                episodes = [
+                    episode(episodeId, title: "Fixture episode one", moments: [early, later]),
+                    episode(rejectedId, title: "Fixture rejected upload", inPool: false)
+                ]
+                pagination = SourcePagePaginationWire(state: "end")
+            default:
+                return .invalidCursor
+            }
+            return .page(SourcePageWire(
+                kind: "video", id: creatorId, language: query.languageCode, level: query.level,
+                profile: SourceProfileWire(name: "Fixture Creator", platform: "youtube"), layout: "shows",
+                episodes: episodes, sections: [SourceSectionWire(id: "latest", ids: episodes.map(\.videoId))],
+                pagination: pagination
+            ))
+        }
+
+        private func episode(_ id: String, title: String, moments: [SourceMomentWire] = [], inPool: Bool = true)
+            -> SourceEpisodeWire {
+            SourceEpisodeWire(videoId: id, title: title, thumbnailUrl: "", durationSeconds: 120, isShort: false,
+                              inPool: inPool, moments: moments)
+        }
+
         func entryAvailable(_ entry: SourcePageEntryCheck, on query: SourcePageQuery, installId: String) async -> Bool {
-            matches(query) && entry == .article(id: articleID(query))
+            guard isPersonal(query) else { return false }
+            switch entry {
+            case .article(let id):
+                return query.ref.kind == .news && query.ref.id == outlet.id && id == articleID(query)
+            case .episode(let id, let moment):
+                guard query.ref.kind == .video, query.ref.id == creatorId else { return false }
+                if id == rejectedId { return moment == nil }
+                guard id == episodeId else { return false }
+                return moment == nil || [early, later].contains { ClipWindow(start: $0.start, end: $0.end) == moment }
+            }
         }
 
         func firstPlay(videoId: String, channelId: String, languageCode: String, installId: String) async -> SourceFirstPlay {
             .refused
         }
 
-        private func matches(_ query: SourcePageQuery) -> Bool {
-            query.scope == .personal && query.ref.kind == .news && query.ref.id == outlet.id
-                && query.pageVersion == SourcePageWire.incrementalVersion && query.cursor == nil
+        private func isPersonal(_ query: SourcePageQuery) -> Bool {
+            query.scope == .personal && query.pageVersion == SourcePageWire.incrementalVersion
         }
 
         private func articleID(_ query: SourcePageQuery) -> String {

@@ -150,7 +150,8 @@ final class FeedSimulation {
         dayZero = EngineFixtures.now
         viewer = SyntheticViewer(archetype: archetype, catalogue: catalogue, seed: config.seed)
         source = SimCandidateSource(catalogue: catalogue, mode: config.mode, dayZero: dayZero)
-        store = EngineFixtures.store()
+        // The learner is on this target, as in the app: feed taste, asks and follows are scoped to it.
+        store = EngineFixtures.store(selecting: config.language, now: EngineFixtures.now)
         packs = SimCorePacks(store: store, language: config.language, catalogue: catalogue)
     }
 

@@ -78,5 +78,5 @@ Times are UTC, 9–10 Dec 2026. Newest last.
 - Lints: `foundation_lint`, `import_lint`, `language_lint`, `privacy_manifest_lint` clean. `sync_feed_fixtures.py --check`: 5 fixtures in step. `tools/integrate/union_registries.py --check`: clean.
 - Views: `swiftc -parse` clean on FeedView, ContentScreens, AppHomeView, FeedCards (not a type check).
 
-HANDOVER claude/p24-feed-line @ SHA_PLACEHOLDER: s02 feed line (s02 fixed + adaptive-material + beginner-feed research + learning-loop's own deltas) merged onto the hub, one activation token, checks above.
+HANDOVER claude/p24-feed-line @ b361927 (the handover commit; code identical to its parent): s02 feed line (s02 fixed + adaptive-material + beginner-feed research + learning-loop's own deltas) merged onto the hub, one activation token, checks above.
 

@@ -1,0 +1,91 @@
+{
+  "language": "ms",
+  "status": "ready",
+  "plan_source": "FrequencyWords 2018 (Hermit Dave; OpenSubtitles 2018 via OPUS), content/2018/ms/ms_full.txt (with ms_50k.txt); interim primary until Okiri pool captions reach 2M running words",
+  "resources": [
+    {
+      "id": "frequencies",
+      "url": "https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/content/2018/ms/ms_full.txt",
+      "kind": "data",
+      "sha256": "35e1840ab6d69bc7e1674261cf4250d6e30bed720b77a4fe9b957b4fa27554d0"
+    },
+    {
+      "id": "frequency_declaration",
+      "url": "https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/README.md",
+      "kind": "evidence",
+      "sha256": "a92fcc50e27f7b2d5860ec1c1ce794dc4c892d945bfa4c8c3136cdfd213ee710"
+    },
+    {
+      "id": "frequency_terms",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/legalcode.txt",
+      "kind": "terms",
+      "sha256": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5"
+    },
+    {
+      "id": "dictionary",
+      "url": "https://kaikki.org/dictionary/Malay/kaikki.org-dictionary-Malay.jsonl",
+      "kind": "data",
+      "sha256": "d4b211c01a2206ae4136a6b35ca0cd1412e053cf95bcb639837a4f4559d3c592"
+    },
+    {
+      "id": "dictionary_declaration",
+      "url": "https://kaikki.org/dictionary/",
+      "kind": "evidence",
+      "sha256": "cf9de3055d71ac51596e43a998724fc8ee192177fc7720f7227b02205e4b9e67"
+    },
+    {
+      "id": "dictionary_terms_pointer",
+      "url": "https://en.wiktionary.org/wiki/Wiktionary:Copyrights",
+      "kind": "evidence",
+      "sha256": "5baa4317d0a161c6f64e140e0c3e404bba8bf1f16ea9c08373e78ef7d45fddfb"
+    },
+    {
+      "id": "dictionary_license",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/legalcode.txt",
+      "kind": "terms",
+      "sha256": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5"
+    }
+  ],
+  "grants": [
+    {
+      "license": "CC-BY-SA-4.0",
+      "attribution": "Hermit Dave, FrequencyWords 2018 (OPUS OpenSubtitles 2018).",
+      "url": "https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/README.md",
+      "quote": "CC-by-sa-4.0 for content.",
+      "terms_resource": "frequency_terms",
+      "covers": [
+        "frequencies"
+      ],
+      "obligations": "Attribute the source and changes; share adapted frequency database under CC BY-SA 4.0."
+    },
+    {
+      "license": "CC-BY-SA-4.0",
+      "attribution": "English Wiktionary contributors, Malay entries; extracted by Wiktextract / kaikki.org. See individual page history on en.wiktionary.org for contributing authors.",
+      "url": "https://kaikki.org/dictionary/",
+      "quote": "This data is made available under the same licenses as Wiktionary - both CC-BY-SA and GFDL.",
+      "terms_resource": "dictionary_license",
+      "covers": [
+        "dictionary"
+      ],
+      "obligations": "Attribute the authors and identify changes. Retain the same licence on adaptations when share-alike applies."
+    }
+  ],
+  "frequency_file": "ms_full.txt",
+  "primary_format": "frequencywords",
+  "version": "FrequencyWords 2018",
+  "format": "dictionary",
+  "method": "Primary token counts joined to Wiktionary headwords and explicit inflection readings. Ambiguous or unattested forms remain in the coverage denominator. This is a bounded observed-mapping baseline; planned full morphology and register reweighting are separate.",
+  "curriculum": "https://github.com/jfrisbyy/okiri-IOS/blob/cd099a1da3b7ae549aa89448cc62e19ea8acbbcd/docs/curriculum/frequency/ms.md",
+  "planned_mapping": "Malaya stemmer (MIT, https://github.com/huseinzol05/malaya, LICENSE read 2026-12-09 by the author [V]) plus Okiri clitic splitting and root-plus-affix rules; MALINDO Morph for evaluation only until its licence is confirmed",
+  "script": "Latin",
+  "normalization": "Unicode NFC and lowercase with source spellings retained. Unassigned and ambiguous readings follow the documented source-specific adapter policy.",
+  "reviewed_on": "2026-12-09",
+  "band_edges": [
+    1000,
+    2000,
+    3000,
+    5000,
+    8000,
+    12000
+  ]
+}

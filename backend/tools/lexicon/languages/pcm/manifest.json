@@ -1,0 +1,70 @@
+{
+  "language": "pcm",
+  "status": "ready",
+  "plan_source": "UD_Naija-NSC (NaijaSynCor spoken treebank, dir. Bernard Caron), pcm_nsc-ud-train, -dev and -test .conllu, text_orthographic tier",
+  "resources": [
+    {
+      "id": "morphology_declaration",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Naija-NSC/8877d801f1ad9e5e7eb52f509d83f25d6695c2e1/README.md",
+      "kind": "evidence",
+      "sha256": "6ac6945b6a79735507ec579d382afee09cf224548eb0325c4acbddbd39ecdbf9"
+    },
+    {
+      "id": "morphology_license",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Naija-NSC/8877d801f1ad9e5e7eb52f509d83f25d6695c2e1/LICENSE.txt",
+      "kind": "terms",
+      "sha256": "899b1804a12ebc090b96339614eede1b64b686721b650a71430b55b5235f7f79"
+    },
+    {
+      "id": "morph0",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Naija-NSC/8877d801f1ad9e5e7eb52f509d83f25d6695c2e1/pcm_nsc-ud-dev.conllu",
+      "kind": "data",
+      "sha256": "58464c52306947943e2481d78bd726ab10aafd7d33a41124b04a88c88de6138f"
+    },
+    {
+      "id": "morph1",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Naija-NSC/8877d801f1ad9e5e7eb52f509d83f25d6695c2e1/pcm_nsc-ud-test.conllu",
+      "kind": "data",
+      "sha256": "a34ab2014316f799ea64a898adf0cd4c7cc409db836d5e9e1e5a3fdd402f6f4c"
+    },
+    {
+      "id": "morph2",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Naija-NSC/8877d801f1ad9e5e7eb52f509d83f25d6695c2e1/pcm_nsc-ud-train.conllu",
+      "kind": "data",
+      "sha256": "a0332cdd17c24e812739683cfbd7eaab4d6c8f1efcb94aa9bc886b1f7c25aa27"
+    }
+  ],
+  "grants": [
+    {
+      "license": "CC-BY-SA-4.0",
+      "attribution": "Universal Dependencies Naija-NSC 8877d801f1ad9e5e7eb52f509d83f25d6695c2e1; original treebank authors and contributors credited in the linked README.",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Naija-NSC/8877d801f1ad9e5e7eb52f509d83f25d6695c2e1/README.md",
+      "quote": "License: CC BY-SA 4.0",
+      "terms_resource": "morphology_license",
+      "covers": [
+        "morph0",
+        "morph1",
+        "morph2"
+      ],
+      "obligations": "Retain attribution and change notice; redistribute adaptation under CC BY-SA 4.0 when required."
+    }
+  ],
+  "treebank": "Naija-NSC",
+  "version": "NaijaSynCor 8877d801f1ad9e5e7eb52f509d83f25d6695c2e1",
+  "method": "Observed form/lemma token occurrences from the NaijaSynCor lexical rows (plan orthographic-folding comparison remains separate).",
+  "format": "conllu",
+  "curriculum": "https://github.com/jfrisbyy/okiri-IOS/blob/cd099a1da3b7ae549aa89448cc62e19ea8acbbcd/docs/curriculum/frequency/pcm.md",
+  "planned_mapping": "n/a for ranking: Naija has no inflection, so ranks are of normalised forms (Okiri's own regex tokeniser and spelling fold table, Okiri code, no third-party licence); the UD LEMMA column (automatic, CC BY-SA 4.0) only seeds the fold table",
+  "band_edges": [
+    500,
+    1000,
+    2000,
+    3000,
+    4500,
+    6500,
+    9000
+  ],
+  "script": "Latin",
+  "normalization": "Unicode NFC and lowercase with source spellings retained. Unassigned and ambiguous readings follow the documented source-specific adapter policy.",
+  "reviewed_on": "2026-12-09"
+}

@@ -1,0 +1,122 @@
+{
+  "language": "tw",
+  "plan_source": "WAXAL v2.0.0, Akan ASR transcripts (config aka_asr, University of Ghana; `transcription` column; Akan natural speech describing pictures)",
+  "resources": [
+    {
+      "id": "transcript_train",
+      "url": "https://datasets-server.huggingface.co/rows?dataset=google%2FWaxalNLP&config=aka_asr&split=train",
+      "revision": "5f4d8ca24f2b9d168b2ee545f1febaaff4b40580",
+      "config": "aka_asr",
+      "split": "train",
+      "projection": "waxal_transcripts",
+      "kind": "data",
+      "limit": 100,
+      "sha256": "191af6dba9d03f223091260c1b588140b24056640d6f5d1d48f3b9513685edb5"
+    },
+    {
+      "id": "transcript_validation",
+      "url": "https://datasets-server.huggingface.co/rows?dataset=google%2FWaxalNLP&config=aka_asr&split=validation",
+      "revision": "5f4d8ca24f2b9d168b2ee545f1febaaff4b40580",
+      "config": "aka_asr",
+      "split": "validation",
+      "projection": "waxal_transcripts",
+      "kind": "data",
+      "limit": 100,
+      "sha256": "6a89f54344b9e083b83f867135e49af6bd6cfb4345b0a68d56592c425135ea8d"
+    },
+    {
+      "id": "transcript_test",
+      "url": "https://datasets-server.huggingface.co/rows?dataset=google%2FWaxalNLP&config=aka_asr&split=test",
+      "revision": "5f4d8ca24f2b9d168b2ee545f1febaaff4b40580",
+      "config": "aka_asr",
+      "split": "test",
+      "projection": "waxal_transcripts",
+      "kind": "data",
+      "limit": 100,
+      "sha256": "2a28e38669d201b7a40e0ad3ff44c7f47a63bc3f1e98fe44ba6cef47cc3a2e51"
+    },
+    {
+      "id": "waxal_declaration",
+      "url": "https://huggingface.co/datasets/google/WaxalNLP/raw/5f4d8ca24f2b9d168b2ee545f1febaaff4b40580/README.md",
+      "kind": "evidence",
+      "sha256": "60b3ffe00b11d23790e3176d42500f7ea83d8e6e663adef9f560ff438f5c475e"
+    },
+    {
+      "id": "waxal_terms",
+      "url": "https://creativecommons.org/licenses/by/4.0/legalcode.txt",
+      "kind": "terms",
+      "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411"
+    },
+    {
+      "id": "dictionary",
+      "url": "https://kaikki.org/dictionary/Akan/kaikki.org-dictionary-Akan.jsonl",
+      "kind": "data",
+      "sha256": "6533ddaf93bb218757f3db683e185a6217369ab0d6f360c0ccaa13e713626d39"
+    },
+    {
+      "id": "dictionary_declaration",
+      "url": "https://kaikki.org/dictionary/",
+      "kind": "evidence",
+      "sha256": "cf9de3055d71ac51596e43a998724fc8ee192177fc7720f7227b02205e4b9e67"
+    },
+    {
+      "id": "dictionary_terms_pointer",
+      "url": "https://en.wiktionary.org/wiki/Wiktionary:Copyrights",
+      "kind": "evidence",
+      "sha256": "5baa4317d0a161c6f64e140e0c3e404bba8bf1f16ea9c08373e78ef7d45fddfb"
+    },
+    {
+      "id": "dictionary_license",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/legalcode.txt",
+      "kind": "terms",
+      "sha256": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5"
+    }
+  ],
+  "grants": [
+    {
+      "license": "CC-BY-4.0",
+      "attribution": "University of Ghana, Google Research, WAXAL v2.0.0 aka_asr.",
+      "url": "https://huggingface.co/datasets/google/WaxalNLP/raw/5f4d8ca24f2b9d168b2ee545f1febaaff4b40580/README.md",
+      "quote": "University of Ghana | Akan, Ewe, Dagbani, Dagaare, Ikposo                                       | `CC-BY-4.0`",
+      "terms_resource": "waxal_terms",
+      "covers": [
+        "transcript_train",
+        "transcript_validation",
+        "transcript_test"
+      ],
+      "obligations": "Attribute the authors and identify changes. Retain the same licence on adaptations when share-alike applies."
+    },
+    {
+      "license": "CC-BY-SA-4.0",
+      "attribution": "English Wiktionary contributors, Akan entries; extracted by Wiktextract / kaikki.org. See individual page history on en.wiktionary.org for contributing authors.",
+      "url": "https://kaikki.org/dictionary/",
+      "quote": "This data is made available under the same licenses as Wiktionary - both CC-BY-SA and GFDL.",
+      "terms_resource": "dictionary_license",
+      "covers": [
+        "dictionary"
+      ],
+      "obligations": "Attribute the authors and identify changes. Retain the same licence on adaptations when share-alike applies."
+    }
+  ],
+  "version": "WAXAL v2.0.0 5f4d8ca24f2b9d168b2ee545f1febaaff4b40580",
+  "primary_format": "transcripts",
+  "sample_scope": "First 100 utterances of each of train, validation and test (300 total). Full projection received HTTP 429 and requires a future fetch. The measured denominator is this fixed sample.",
+  "variety_note": "WAXAL Akan ASR primary per Twi plan; supplementary Akan lexical observations do not establish Twi-only provenance.",
+  "status": "ready",
+  "format": "dictionary",
+  "method": "Primary token counts joined to Wiktionary headwords and explicit inflection readings. Ambiguous or unattested forms remain in the coverage denominator. This is a bounded observed-mapping baseline; planned full morphology and register reweighting are separate.",
+  "curriculum": "https://github.com/jfrisbyy/okiri-IOS/blob/cd099a1da3b7ae549aa89448cc62e19ea8acbbcd/docs/curriculum/frequency/tw.md",
+  "planned_mapping": "Okiri's own rule-based Twi prefix analyser (docs/languages/tw.md §2.2; not written yet; Okiri-owned code, no third-party licence)",
+  "script": "Latin",
+  "normalization": "Unicode NFC and lowercase with source spellings retained. Preserve distinct ɛ and ɔ. The text projection is exactly 100 approved-format utterance rows per split.",
+  "reviewed_on": "2026-12-09",
+  "band_edges": [
+    500,
+    900,
+    1800,
+    2800,
+    4500,
+    6500,
+    9000
+  ]
+}

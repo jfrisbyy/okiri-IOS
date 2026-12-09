@@ -78,7 +78,7 @@ export function pemToDer(pem: string): Uint8Array | null {
 export async function appleClientSecret(secrets: AppleSecrets, now: Date): Promise<string> {
   const der = pemToDer(secrets.privateKey);
   if (!der) throw new Error("APPLE_PRIVATE_KEY is not PEM");
-  const key = await crypto.subtle.importKey("pkcs8", der, { name: "ECDSA", namedCurve: "P-256" }, false, ["sign"]);
+  const key = await crypto.subtle.importKey("pkcs8", der as BufferSource, { name: "ECDSA", namedCurve: "P-256" }, false, ["sign"]);
   const iat = Math.floor(now.getTime() / 1000);
   const header = { alg: "ES256", kid: secrets.keyId, typ: "JWT" };
   const payload = {

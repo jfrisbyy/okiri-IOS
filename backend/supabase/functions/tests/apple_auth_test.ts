@@ -73,7 +73,7 @@ Deno.test("apple: the client secret is an ES256 JWT Apple can verify", async () 
   assertEquals(payload.aud, "https://appleid.apple.com");
   assertEquals(payload.exp - payload.iat, APP_STORE_CONFIG.apple.clientSecretTtlSeconds);
   assertEquals(b64urlDecode(sig).length, 64, "raw r || s, as JWS wants");
-  const ok = await crypto.subtle.verify({ name: "ECDSA", hash: "SHA-256" }, publicKey, b64urlDecode(sig), new TextEncoder().encode(`${h}.${p}`));
+  const ok = await crypto.subtle.verify({ name: "ECDSA", hash: "SHA-256" }, publicKey, b64urlDecode(sig) as BufferSource, new TextEncoder().encode(`${h}.${p}`));
   assert(ok, "the signature verifies with the public key");
 });
 

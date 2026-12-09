@@ -9,16 +9,17 @@ contains no target-language example sentences.
 ```gate
 language: de
 variety: German Standard German (Bundesdeutsch), neutral standard pronunciation of the reference pronunciation dictionaries; Austrian and Swiss Standard German accepted (map header)
-inventory_source: Kohler, Klaus J. (1999), "German", Handbook of the International Phonetic Association, Cambridge University Press, pp. 86–89 (first published as Kohler 1990, "German", Journal of the IPA 20(1): 48–50, doi:10.1017/S0025100300004084) [I, article text not read; its Cambridge Core landing page titled "German | Journal of the International Phonetic Association" was reached at https://doi.org/10.1017/S0025100300004084 on 2026-12-09, paywalled]; phoneme tables as summarised from Kohler 1999, Mangold 2005 (Duden 6), Krech et al. 2009 and Dudenredaktion/Kleiner/Knöbl 2015 in Wikipedia "Standard German phonology" (https://en.wikipedia.org/wiki/Standard_German_phonology) [V, secondary, read 2026-12-09]
+inventory_source: Kohler, Klaus J. (1999), "German", Handbook of the International Phonetic Association, Cambridge University Press, pp. 86–89 (first published as Kohler 1990, "German", Journal of the IPA 20(1): 48–50, doi:10.1017/S0025100300004084) [V Kohler 1990, doi.org/10.1017/S0025100300004084, read 2026-12-09: the Cambridge Core PDF of the 3-page illustration was read as page scans (consonant table, vowel table and chart, conventions, recorded passage)]; phoneme tables as summarised from Kohler 1999, Mangold 2005 (Duden 6), Krech et al. 2009 and Dudenredaktion/Kleiner/Knöbl 2015 in Wikipedia "Standard German phonology" (https://en.wikipedia.org/wiki/Standard_German_phonology) [V, secondary, read 2026-12-09]
 pronunciation_concepts: 23
 ```
 
 **Sources used in this file** (keys used in the tags below):
 - **KOH**: Kohler, Klaus J. (1999). "German." *Handbook of the International Phonetic Association*,
   pp. 86–89. Cambridge University Press. ISBN 0-521-65236-7. First published as Kohler (1990),
-  *Journal of the IPA* 20(1): 48–50, doi:10.1017/S0025100300004084. The DOI resolved to the
-  Cambridge Core page on 2026-12-09 (title read; the article is paywalled and its text was not
-  read). Content is cited through WP. [I]
+  *Journal of the IPA* 20(1): 48–50, doi:10.1017/S0025100300004084. The 1990 article (3
+  pages, a scanned PDF at the DOI) was read on 2026-12-09 [V Kohler 1990, doi.org/10.1017/S0025100300004084,
+  read 2026-12-09]; the 1999 Handbook was not read, so page numbers such as "KOH:88" come from WP's
+  citations [V, secondary: WP]. Kohler 1990 describes "many educated Germans in the North".
 - **WP**: Wikipedia, "Standard German phonology",
   https://en.wikipedia.org/wiki/Standard_German_phonology, read 2026-12-09. A secondary source; it
   summarises KOH, Mangold (2005, Duden vol. 6, 6th ed.), Krech et al. (2009, *Deutsches
@@ -111,13 +112,18 @@ Parentheses: marginal or allophonic.
 | Rhotic | | | | | r (realised [ʁ], [ʀ], [r] or vocalised [ɐ]) | |
 
 Main allophones [V, secondary: WP unless marked]:
-- **/r/**: voiced uvular fricative [ʁ] or approximant [ʁ̞] in most areas (KOH, Mangold 2005);
+- **/r/**: voiced uvular fricative [ʁ] or approximant [ʁ̞] in most areas (KOH, Mangold 2005; Kohler's
+  table has [ʁ], an approximant between vowels, devoiced after voiceless plosives and fricatives,
+  vocalised to [ɐ] before a consonant or word-finally, *-er* as [ɐ] [V Kohler 1990, doi.org/10.1017/S0025100300004084, read 2026-12-09]);
   uvular trill [ʀ] in conservative speech; apical trill [r] in Bavaria, much of Austria and
   Switzerland; devoiced after voiceless consonants (*treten*); vocalised to [ɐ̯] after vowels in
   the syllable coda.
 - **ç ~ x ~ χ** (*ch*): [ç] after front vowels, consonants and word-initially in loans; [x] after
   /uː oː/; [χ] after /a aː/, with [x] or [χ] after /ʊ ɔ aʊ̯/ (KOH). The diminutive *-chen* is
-  always [ç] (*Frauchen* vs *rauchen*).
+  always [ç] (*Frauchen* vs *rauchen*). Kohler 1990 agrees: [ç] after front vowels and consonants
+  within a morpheme and morpheme-initially (*Chemie*, *-chen*), [χ] after low back vowels (*Bach*,
+  *doch*), [x] after high and mid back vowels (*Buch*, *hoch*) [V Kohler 1990, doi.org/10.1017/S0025100300004084, read 2026-12-09].
+  His recorded passage has *-ig* as [ç] in *einig* and [ɡ] in *wenigen* [V-att Kohler 1990 recorded passage, doi.org/10.1017/S0025100300004084].
 - **Fortis /p t k/**: aspirated at the start of a word or stressed syllable, weaker elsewhere;
   many southern speakers do not aspirate. Affricates are never aspirated.
 - **Lenis /b d ɡ z ʒ/**: voiced in the north between voiced sounds, weakly voiced or voiceless
@@ -177,7 +183,7 @@ unless marked:
 | *au* | /aʊ̯/ | |
 | *ch* | [ç] or [x]/[χ] | see `ich-and-ach-sounds`; word-initial in loans varies [ç]/[k]/[ʃ] (*China*, *Chemie*) [V, secondary: WP] |
 | *chs* | /ks/ | in the same morpheme: *sechs*, *Fuchs* |
-| *-ig* (word-final) | [ɪç] north, [ɪk] south | both accepted (MAP) |
+| *-ig* (word-final) | [ɪç] north (prescribed by Siebs), [ɪɡ̊] south (voiceless lenis) | both accepted (MAP) |
 | *sch* | /ʃ/ | |
 | *sp*, *st* stem-initial | /ʃp/, /ʃt/ | /sp/, /st/ inside a stem and in the north-west dialect area |
 | *s* | /z/ before a vowel (north), /s/ elsewhere | southern standard /s/ before vowels accepted |
@@ -262,10 +268,10 @@ All [I] unless marked; heard in the feed, taught for recognition (`connected-spe
 - **Accepted: Austrian Standard German** (MSB, via WP) [V, secondary: WP]: back [ɑ(ː)] for
   /a aː/; voiceless lenes /b d ɡ z/; /k/ affricated before front vowels; approximant /j/; laxed
   long vowels before r (*Lehrer* [ˈlɛɐ̯ʁɐ]); r absorbed after /a/ (*rar*); alveolar r common;
-  uvular [χ] after /ɔ/. Also [I]: *-ig* as [ɪk]; final stress in some loans (*Kaffee*).
+  uvular [χ] after /ɔ/. *-ig* as [ɪɡ̊], a voiceless lenis (WP: not merged with the fricative in Austro-Bavarian and Alemannic and the corresponding standard varieties) [V Standard German phonology, en.wikipedia.org/wiki/Standard_German_phonology, read 2026-12-09]. Also [I]: final stress in some loans (*Kaffee*).
 - **Accepted: Swiss Standard German:** *ss* for *ß* in spelling [V, secondary: WP-CH]; alveolar
   trill r and less r-vocalisation [V, secondary: WP]; [x] for *ch* after front vowels in many
-  speakers, [ɪk] for *-ig*, initial stress on many loanwords (*Büro*), full vowels in unstressed
+  speakers, [ɪɡ̊] for *-ig* [V, secondary: WP], initial stress on many loanwords (*Büro*), full vowels in unstressed
   syllables, no aspiration of /p t k/ for many speakers [I].
 - **Regional colouring of the German standard** (recognition at C2): western (Rhineland,
   west-central) [ʃ]/[ɕ] for /ç/, with hypercorrect [ç] for /ʃ/ (*Fisch*) [V, secondary: WP,
@@ -298,7 +304,7 @@ All [I] unless marked; heard in the feed, taught for recognition (`connected-spe
   inside a phrase the language model usually writes the intended word, so the error passes [I].
   Phoneme scoring (D8, planned) could score length reliably in isolated minimal pairs (MAP §4
   judgement).
-- **Sources:** WP [V, secondary]; KOH [I]; DA [I]; MAP §4, §5 [V-doc]; native-language notes [I].
+- **Sources:** WP [V, secondary]; KOH [V Kohler 1990 JIPA 20(1):48–50, doi.org/10.1017/S0025100300004084, read 2026-12-09]; DA [I]; MAP §4, §5 [V-doc]; native-language notes [I].
 
 ### `umlauts`
 
@@ -316,12 +322,12 @@ All [I] unless marked; heard in the feed, taught for recognition (`connected-spe
   recogniser write the intended form [I]. *ä*/*e* is never scored (merger accepted). Phoneme
   scoring (D8, planned): umlaut vs plain vowel is one of the reliably scorable contrasts (MAP §4
   judgement).
-- **Sources:** WP [V, secondary]; KOH [I]; MAP §4, §5 [V-doc]; native-language notes [I].
+- **Sources:** WP [V, secondary]; KOH [V Kohler 1990 JIPA 20(1):48–50, doi.org/10.1017/S0025100300004084, read 2026-12-09]; MAP §4, §5 [V-doc]; native-language notes [I].
 
 ### `ich-and-ach-sounds`
 
 - **Target:** *ch* as [ç] after front vowels, consonants, in *-chen* and in *-ig*; as [x]/[χ] after
-  /a o u au/; final *-ig* as [ɪç] (north) or [ɪk] (south), both accepted [V, secondary: WP;
+  /a o u au/; final *-ig* as [ɪç] (north) or [ɪɡ̊] (south), both accepted [V, secondary: WP;
   acceptance policy V-doc: MAP]. Only the suffix *-ig* takes the fricative (prescribed by Siebs);
   in Austro-Bavarian and Alemannic standard it is a lenis [ɪɡ̊]. Final *g* elsewhere is [k]
   (*Tag*); the fricative for it (*Krieg* with [ç], *lag* with [x]), frequent in central and
@@ -337,9 +343,9 @@ All [I] unless marked; heard in the feed, taught for recognition (`connected-spe
   *Bach* – *back* ([x] vs [k]) [I].
 - **Scoring:** Transcript matching cannot see the wrong allophone ([x] for [ç] still yields *ich*)
   and usually not [ʃ] for [ç] in context; it can catch *Kirsche* for *Kirche* in isolation [I].
-  *-ig* as [ɪk] must never be marked wrong. Phoneme scoring (D8, planned): ich vs ach vs [k] is
+  *-ig* as [ɪɡ̊] must never be marked wrong. Phoneme scoring (D8, planned): ich vs ach vs [k] is
   scorable (MAP §4 judgement).
-- **Sources:** WP [V, secondary]; KOH [I]; DA [I]; MAP §1 variety, §4, §5 [V-doc].
+- **Sources:** WP [V, secondary]; KOH [V Kohler 1990 JIPA 20(1):48–50, doi.org/10.1017/S0025100300004084, read 2026-12-09]; DA [I]; MAP §1 variety, §4, §5 [V-doc].
 
 ### `final-devoicing`
 
@@ -356,7 +362,7 @@ All [I] unless marked; heard in the feed, taught for recognition (`connected-spe
 - **Scoring:** Invisible to transcript matching: a voiced final yields the same word [I]. Phoneme
   scoring (D8, planned) can score it (MAP §4 judgement). Southern and Swiss speakers have
   voiceless lenes anyway [V, secondary: WP]; do not penalise weak voicing.
-- **Sources:** WP [V, secondary]; KOH [I]; DA [I]; MAP §4, §5 [V-doc].
+- **Sources:** WP [V, secondary]; KOH [I; Kohler 1990 read 2026-12-09, silent on this entry]; DA [I]; MAP §4, §5 [V-doc].
 
 ### `uvular-and-vocalised-r`
 
@@ -375,7 +381,7 @@ All [I] unless marked; heard in the feed, taught for recognition (`connected-spe
   policy). It can catch r–l swaps when they change the word, and *-e*/*-er* errors only when the
   recogniser does not fix the ending from grammar [I]. Phoneme scoring (D8): vocalised r "with
   care" (MAP §4 judgement).
-- **Sources:** WP [V, secondary]; KOH [I]; MAP §4, §5 [V-doc].
+- **Sources:** WP [V, secondary]; KOH [V Kohler 1990 JIPA 20(1):48–50, doi.org/10.1017/S0025100300004084, read 2026-12-09]; MAP §4, §5 [V-doc].
 
 ### `sound-spelling-patterns`
 
@@ -453,7 +459,7 @@ All [I] unless marked; heard in the feed, taught for recognition (`connected-spe
   isolation [I]. Phoneme scoring (D8, planned): presence of the glottal stop scorable (MAP §4
   judgement). It is optional in southern and fast speech [V, secondary: WP]: never mark a missing
   glottal stop wrong in connected speech.
-- **Sources:** WP [V, secondary]; KOH [I]; MAP §4, §5 [V-doc].
+- **Sources:** WP [V, secondary]; KOH [V Kohler 1990 JIPA 20(1):48–50, doi.org/10.1017/S0025100300004084, read 2026-12-09]; MAP §4, §5 [V-doc].
 
 ### `schwa-and-reduced-endings`
 
@@ -469,7 +475,7 @@ All [I] unless marked; heard in the feed, taught for recognition (`connected-spe
   language model often writes the grammatical ending regardless of what was said; ending errors
   are better tested in typed items than in speech [I]. Phoneme scoring: "with care" (MAP §4
   judgement).
-- **Sources:** WP [V, secondary]; KOH [I]; MAP §4, §5 [V-doc].
+- **Sources:** WP [V, secondary]; KOH [V Kohler 1990 JIPA 20(1):48–50, doi.org/10.1017/S0025100300004084, read 2026-12-09]; MAP §4, §5 [V-doc].
 
 ### `affricates-and-clusters`
 
@@ -484,7 +490,7 @@ All [I] unless marked; heard in the feed, taught for recognition (`connected-spe
 - **Scoring:** Transcript matching catches [f] for [pf] and [z] for [ts] when another word results
   (*Fund*, *soll*); an inserted vowel sometimes makes the recogniser write a different or wrong
   word, sometimes not [I]. Phoneme scoring: epenthetic vowels scorable (MAP §4 judgement).
-- **Sources:** WP [V, secondary]; KOH [I]; MAP §4, §5 [V-doc].
+- **Sources:** WP [V, secondary]; KOH [I; Kohler 1990 read 2026-12-09, silent on this entry]; MAP §4, §5 [V-doc].
 
 ### `s-sounds`
 
@@ -518,7 +524,7 @@ All [I] unless marked; heard in the feed, taught for recognition (`connected-spe
   lenis word (*Bar* for *Paar*) in isolation; in context the language model usually restores the
   intended word [I]. Mastery proof is a scored listening-discrimination item (which word did you
   hear); Say-it is feedback only until phoneme scoring (D8) exists.
-- **Sources:** WP [V, secondary]; KOH [I]; DA [I]; MAP §4 [V-doc]; native-language notes [I].
+- **Sources:** WP [V, secondary]; KOH [V Kohler 1990 JIPA 20(1):48–50, doi.org/10.1017/S0025100300004084, read 2026-12-09]; DA [I]; MAP §4 [V-doc]; native-language notes [I].
 
 ### `sentence-stress-and-rhythm`
 
@@ -605,10 +611,10 @@ All [I] unless marked; heard in the feed, taught for recognition (`connected-spe
 ### `standard-variety-pronunciation`
 
 - **Target:** Following Austrian and Swiss standard pronunciation: back [ɑ(ː)], voiceless lenes,
-  alveolar r, [ɪk] for *-ig*, [k] for initial *ch* in loans (*China*, *Chemie*), Swiss initial
+  alveolar r, [ɪɡ̊] for *-ig*, [k] for initial *ch* in loans (*China*, *Chemie*), Swiss initial
   stress on loans and Austrian final stress in some (*Kaffee*) [V, secondary: WP for AT vowels,
   lenes, r, *ch*; I for loan stress and *-ig*].
-- **Common errors:** (in listening) misparsing [ɪk] as *-ik*, not recognising [k] in *Chemie*,
+- **Common errors:** (in listening) misparsing [ɪɡ̊] as *-ik*, not recognising [k] in *Chemie*,
   hearing voiceless lenes as fortis (*Dank*/*Tank*) [I].
 - **Minimal pairs:** single words in two varieties: *König* ([ç] vs [k]), *Chemie* ([ç]/[k]/[ʃ])
   [V, secondary: WP for *Chemie*], *Büro*, *Kaffee* (stress) [I].
@@ -691,7 +697,7 @@ below has been measured on this stack; every item is [I] and "not measured" unle
   anglicisms may come back in English spelling. Not measured.
 - **Accents.** Recognition accuracy for learners with es, pt-BR, zh-Hans or hi accents, and for
   Austrian and Swiss speakers, is not measured. Southern and alveolar r, voiceless *s* and *-ig*
-  as [ɪk] are accepted by policy and should not cause failures; whether the recogniser copes is
+  as [ɪɡ̊] are accepted by policy and should not cause failures; whether the recogniser copes is
   not measured.
 - **Spelled letters** (`alphabet-and-spelling-aloud`) and single-word utterances are the weakest
   case for any recogniser (no context); use listening items or longer prompts. Not measured.

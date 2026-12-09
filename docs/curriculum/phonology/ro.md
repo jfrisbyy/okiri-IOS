@@ -97,7 +97,7 @@ Main allophones:
 - **/r/:** listed as an alveolar trill [V: en.wikipedia.org/wiki/Romanian_phonology, read 9 December 2026]; in running speech it is very often a single
   tap [ɾ], with a full trill in emphatic or initial position [I]. Uvular r is idiosyncratic, not
   standard [I].
-- **/t/, /d/, /n/** are dental, not alveolar [I] (map §5 Hindi note [V-doc]).
+- **/t/, /d/** (with /t͡s/, /s/, /z/) are apico-dental; **/n/, /l/, /r/** are apico-alveolar, not dental [V Romanian phonology (Wikipedia), en.wikipedia.org, read 2026-12-09; corrected from "/t/, /d/, /n/ are dental"] (map §5 Hindi note [V-doc], which concerns /t/ and /d/ only).
 - **/l/** is clear (not velarised) in all positions [I].
 - Voiceless plosives are unaspirated [I].
 - A non-syllabic labial marker /ʷ/ existed in Old Romanian and survives in some local speech; no
@@ -119,7 +119,7 @@ Romanian spelling is close to phonemic; most learner errors come from a handful 
   and names [I].
 - ⟨ă⟩ = /ə/; ⟨î⟩ and ⟨â⟩ = /ɨ/ (one sound, two letters); ⟨ș⟩ = /ʃ/; ⟨ț⟩ = /t͡s/ [V: en.wikipedia.org/wiki/Romanian_phonology, read 9 December 2026].
 - **î or â** (the 1993 Academy rule, kept in DOOM3): ⟨î⟩ at the start and end of a word and at the
-  start of a compound element (e.g. *neînțeles*, *preaînalt*), ⟨â⟩ elsewhere inside a word, and
+  start of a compound element (e.g. *neînțeles*, *preaînalt*), ⟨â⟩ elsewhere inside a word [V Romanian phonology (Wikipedia), en.wikipedia.org, read 2026-12-09; î at word beginnings and ends, â elsewhere, î kept in prefixed forms such as *neînțeles*; *preaînalt* and the 1993 label not on the page], and
   the verb forms *sunt*, *suntem*, *sunteți* replace *sînt* [I] (map [V-doc]). The special
   treatment of *român* belonged to the 1964–1993 rule, not the current one (`older-spellings`) [I].
 - **Comma below, not cedilla:** ⟨ș, ț⟩ are U+0219 and U+021B; the look-alikes ⟨ş, ţ⟩ (U+015F,
@@ -132,16 +132,16 @@ Romanian spelling is close to phonemic; most learner errors come from a handful 
 |---|---|---|
 | c | /k/ | a, ă, â, î, o, u, consonants, word-finally |
 | ce, ci | /t͡ʃ/ | e, i |
-| che, chi | /k/ (palatalised [kʲ]) | e, i |
+| che, chi | /k/ (palatalised [kʲ] [I]) | e, i |
 | g | /ɡ/ | a, ă, â, î, o, u, consonants |
 | ge, gi | /d͡ʒ/ | e, i |
-| ghe, ghi | /ɡ/ ([ɡʲ]) | e, i |
+| ghe, ghi | /ɡ/ ([ɡʲ] [I]) | e, i |
 
 [V: en.wikipedia.org/wiki/Romanian_phonology, read 9 December 2026; for the letter–sound values; the table layout is the author's, I.] The ⟨h⟩ in
 *ch*, *gh* and the ⟨i⟩ in *ci*, *gi* before another vowel (*ciorbă*, *giulgiu*) are often silent
 diacritics of the consonant, not sounds of their own [I].
 
-**The letter i (`final-non-syllabic-i`).** ⟨i⟩ has three values [I]:
+**The letter i (`final-non-syllabic-i`).** ⟨i⟩ has three values [V Romanian phonology (Wikipedia), en.wikipedia.org, read 2026-12-09; /i/ and /j/ both spelled ⟨i⟩ in the tables, and the word-final palatalisation rule]:
 1. syllabic /i/ (*vin*, *mic*);
 2. the glide /j/ before or after a vowel (*iar*, *mai*);
 3. word-final after a consonant, no syllable at all: only palatalisation of the consonant
@@ -151,7 +151,7 @@ diacritics of the consonant, not sounds of their own [I].
    *copil*].
 
 **The letter e.** Word-initial ⟨e⟩ in the personal pronouns (*el*, *ea*, *ei*, *ele*, *eu*) and
-in forms of *a fi* (*este*, *e*, *eram*, *ești*) is said with a /j/ glide: [jel], [jeste] [I].
+in forms of *a fi* (*este*, *e*, *eram*, *ești*) is said with a /j/ glide: [jel] [V-att Wikipedia "Romanian phonology" example text transcription of *El*, en.wikipedia.org, read 2026-12-09], [jeste] [I].
 Elsewhere, initial ⟨e⟩ is a plain vowel (*elev*, *ecran*) [I]. ⟨ea⟩ = /e̯a/; ⟨eo⟩,
 ⟨eu⟩ glide sequences [V: en.wikipedia.org/wiki/Romanian_phonology, read 9 December 2026].
 
@@ -185,8 +185,7 @@ diphthong status of ⟨ie⟩, ⟨ia⟩ in some words, the initial glide of *el*,
   words ending in a consonant, but with many exceptions; therefore every word is taught with its
   stress [I].
 
-**Rhythm (`sentence-stress-and-rhythm`).** Romanian is usually described as between stress-timed
-and syllable-timed; unstressed vowels are not reduced, so it sounds more even than English [I].
+**Rhythm (`sentence-stress-and-rhythm`).** Romanian is syllable-timed, like most Romance languages [V Romanian phonology (Wikipedia), en.wikipedia.org, read 2026-12-09; corrected from "between stress-timed and syllable-timed"]; unstressed vowels are not reduced, so it sounds more even than English [I].
 Clitics (*mi*, *îl*, *l-*, *s-*, *se*) are unstressed and lean on the verb [I].
 
 **Intonation (`question-intonation`, `expressive-intonation`, `prosody-for-precision`).**

@@ -71,9 +71,11 @@ code. It follows the structure in `can-do.md` §3 and is the Norwegian bundle th
 (hi), Brazilian Portuguese (pt-BR), French (fr). Contrast notes are in §5.
 
 **Reference descriptions** (full entries in §7):
-- **HK-dir:** the national curriculum for Norwegian for adult immigrants and the *Norskprøven*,
-  which tests A1–B2 in three tiers (A1–A2, A2–B1, B1–B2) and C1 separately, with no C2 test
-  [V, prove.hkdir.no, through search, 8 December 2026]. The curriculum's level-by-level content
+- **HK-dir:** the national curriculum for Norwegian for adult immigrants and the *Norskprøven*.
+  The HK-dir page lists the six CEFR levels A1–C2 and says that Norway has tests for A1–C1 but
+  not for C2 [V HK-dir, https://prove.hkdir.no/en/language-levels, read 2026-12-09]. The earlier
+  statement that the test is split into three tiers (A1–A2, A2–B1, B1–B2) with C1 separate is
+  not on that page and is downgraded to [I] (2026-12-09). The curriculum's level-by-level content
   was not read; placements attributed to it are [I].
 - **NRG:** Faarlund, Lie & Vannebo, *Norsk referansegrammatikk* (1997), for word order, the
   field model and the verb system [I].
@@ -115,7 +117,7 @@ notes.
 | | A1 | A2 | B1 | B2 | C1 | C2 |
 |---|---|---|---|---|---|---|
 | **In one line** | Gets through predictable exchanges in Eastern-style Norwegian; hears the two word melodies | Talks about the past and plans; handles routine tasks | Independent on familiar topics; recognises the main dialects and reads Nynorsk | Follows TV news and debate in several dialects; writes Bokmål consistently | Follows any regional speech with little effort; reads Nynorsk fluently; switches register | Controls style and variation; mediates between communities |
-| **Norskprøven reference** | A1–A2 test [V] | A1–A2 and A2–B1 tests [V] | A2–B1 and B1–B2 tests [V] | B1–B2 test [V] | C1 test [V] | no test [V] |
+| **Norskprøven reference** | A1–A2 test [I] | A1–A2 and A2–B1 tests [I] | A2–B1 and B1–B2 tests [I] | B1–B2 test [I] | C1 test [V HK-dir, prove.hkdir.no, read 2026-12-09] | no test [V HK-dir, prove.hkdir.no, read 2026-12-09] |
 | **Okiri receptive target, cumulative lemmas** (as French D5; §3) | ~1,000 | ~2,000 | ~3,000 | ~5,000 | ~8,000+ | ~12,000+ |
 | **Feed media the learner can follow** | Learner-directed Eastern Norwegian, very slow, strong visuals, subtitles in both languages | Slow, clear learner series, children's TV and children's news | Clear speech in Eastern and, tagged, other dialects; youth series; Nynorsk text with support | Normal-speed news and talk shows in any major dialect; most films and series | Fast colloquial speech, strong dialects, comedy | Anything, including strongly local dialects |
 
@@ -667,19 +669,19 @@ In rough order of impact:
 - Faarlund, J. T., Lie, S., & Vannebo, K. I. (1997). *Norsk referansegrammatikk*.
   Universitetsforlaget. [I]
 - HK-dir. *Norskprøven*: language levels and test structure. https://prove.hkdir.no/en/language-levels
-  [V, through search, 8 December 2026]
+  [V, read 2026-12-09 for the six levels and the A1–C1 tests without C2; the three-tier structure is [I]]
 - Kristoffersen, G. (2000). *The Phonology of Norwegian*. Oxford University Press. [I]
 - Nasjonalbiblioteket, Språkbanken. *Norwegian Parliamentary Speech Corpus 2.0* (CC0).
-  https://www.nb.no/sprakbanken/ ; https://huggingface.co/datasets/NbAiLab/NPSC [V, through search]
+  https://www.nb.no/sprakbanken/ ; https://huggingface.co/datasets/NbAiLab/NPSC [V Hugging Face dataset card, read 2026-12-09: sound and transcriptions CC-ZERO, the Hugging Face curation CC-BY-SA-3, about 140 hours, Bokmål 87.2% and Nynorsk 12.8%; the version "2.0" is from the Språkbanken catalogue entry `oai-nb-no-sbr-84`, see `frequency/nb.md`]
 - Språkbanken. *Norsk Ordbank* (CC BY 4.0), per https://ordbokene.no/eng/about/open-data
   [V, read 8 December 2026]
 - Statistics Norway (SSB). Nynorsk as main written form in schools (2025: 11.1% of pupils).
   https://www.ssb.no/utdanning/grunnskoler/artikler/kor-mange-har-nynorsk-som-hovudmal-i-noreg
-  [V, through search, 8 December 2026]. The page gives no NRK airtime figure (review A,
-  9 December 2026).
+  [V SSB, www.ssb.no, read 2026-12-09: 11.1% of pupils in 2025, 68,842 pupils, down 6.6 percentage
+  points since 1992]. The page gives no NRK airtime figure (review A, 9 December 2026).
 - `docs/curriculum/frequency/nb.md` (frequency plan, licences read 9 December 2026) [V-doc].
 - Text Laboratory, University of Oslo. *NoTa-Oslo*. https://tekstlab.uio.no/nota/oslo/english.html
-  [V exists, through search]
+  [V NoTa-Oslo page, read 2026-12-09: 166 Oslo informants, about 957,000 words, built 2004–2006]
 - Council of Europe (2020). *CEFR Companion Volume*. (Via `can-do.md`.)
 - Internal: `docs/curriculum/can-do.md`; `docs/curriculum/da.md`; `docs/curriculum/de.md`;
   `docs/launch-languages.md` §2–3; `docs/vocabulary-frequency-plan.md` §1;

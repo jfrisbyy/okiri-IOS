@@ -139,8 +139,8 @@ fonosintattico [V Treccani EI *Pronuncia*]; and the stress of non-final-stressed
 |---|---|---|
 | a, i, u | /a i u/ | always full; i and u before another vowel are usually the glides /j w/ (*piuma*, *uomo*) [V B&L 2005; JIPA 2004] |
 | e, o | /e ɛ/, /o ɔ/ under stress; /e o/ unstressed | spelling never shows the stressed quality except by an accent on a final vowel [V Treccani EI *Pronuncia*, *Accento grafico*] |
-| c, g + a, o, u or consonant | /k g/ | [I] |
-| c, g + e, i | /tʃ dʒ/ | [I]; *cielo*, *gelo* [V B&L 2005, p. 133] |
+| c, g + a, o, u or consonant | /k g/ | /k/ in *cane*, /g/ in *gusto* [V Treccani EI *Alfabeto*, https://www.treccani.it/enciclopedia/alfabeto_(Enciclopedia-dell'Italiano)/, read 2026-12-09]; before a consonant [I] |
+| c, g + e, i | /tʃ dʒ/ | /tʃ/ in *cesta*, /dʒ/ in *angelo* [V Treccani EI *Alfabeto*, https://www.treccani.it/enciclopedia/alfabeto_(Enciclopedia-dell'Italiano)/, read 2026-12-09]; *cielo*, *gelo* [V B&L 2005, p. 133] |
 | ch, gh + e, i | /k g/ | h keeps them hard [I] |
 | ci, gi + a, o, u | /tʃ dʒ/; the i is silent (diacritic) unless stressed | *cialda*, *giallo* [V JIPA 2004]; the i "può avere semplice funzione diacritica" [V Treccani EI *Alfabeto*]; stressed i is a vowel (*farmacia*) [I] |
 | sc + e, i; sci + a, o, u | /ʃ/ (long between vowels) | *sciali* [V JIPA 2004]; *uscio*, *ascia* [V B&L 2005] |
@@ -150,7 +150,7 @@ fonosintattico [V Treccani EI *Pronuncia*]; and the stress of non-final-stressed
 | qu; cu + vowel | /kw/ | *quando*, *quota* [V B&L 2005]; *cuore* with c [I] |
 | s | /s/ or /z/ | see Inventory; spelling never shows voicing [V Treccani EI *Pronuncia*] |
 | z, zz | /ts/ or /dz/, long between vowels | *pazza*, *gazza* [V JIPA 2004]; spelling does not show voicing (*razza* 'race' /ts/ vs *razza* 'ray' /dz/) [V B&L 2005, p. 133] |
-| double letters | long consonant | *fatto*, *callo* [V B&L 2005]; cq is long /kkw/ (*acqua*) [I] |
+| double letters | long consonant | *fatto*, *callo* [V B&L 2005]; cq is long /kkw/ (*acqua*; q "raddoppiato con c") [V Treccani EI *Alfabeto*, https://www.treccani.it/enciclopedia/alfabeto_(Enciclopedia-dell'Italiano)/, read 2026-12-09] |
 | h | silent | "non rappresenta mai un suono" except optional aspiration in interjections; diacritic in ch, gh and in *ho, hai, ha, hanno* [V Treccani EI *Alfabeto*; the verb forms I] |
 | r, rr | /r/, long /rr/ | [V JIPA 2004, *rare*]; see `r-tap-and-trill` |
 | j, k, w, x, y (loans) | j = [j] in German loans, [dʒ] in English, [ʒ] in French; k = /k/; w = [v] (German, Italianised) or [w] (English); x = [ks] ([gs] in the North); y = [j] | [V Treccani EI *Pronuncia*] |
@@ -220,7 +220,7 @@ Mancini & Voghera 1994 as cited in [V Treccani EI *Accento*]).
   Florence it is the rising final boundary tone that marks the question [V Treccani EI
   *Intonazione*, tab. 2 and text]. A learner who hears a southern question that ends low must
   still recognise it as a question.
-- **Yes/no questions keep statement word order**, so melody alone marks them [I] (the map's
+- **Yes/no questions keep statement word order** [I]; intonation is the distinctive element between assertion and yes/no question ("interrogative polari", rising final contour in central and northern varieties) [V Treccani EI *Intonazione*, https://www.treccani.it/enciclopedia/intonazione_(Enciclopedia-dell'Italiano)/, read 2026-12-09] (the map's
   `question-intonation` row, [V-doc `docs/curriculum/it.md`]).
 
 ---

@@ -56,8 +56,7 @@ grammar (the article as an ending, the case system, *să* where they expect an i
 
 **Reference descriptions** (full entries in §7).
 - **Nivel prag:** V. Moldovan, L. Pop and L. Uricaru, *Nivel prag. Pentru învățarea limbii române
-  ca limbă străină* (Council of Europe, 2002), the Romanian Threshold Level description [V,
-  I: seen cited in a diacronia.ro article, 8 December 2026, not opened]. Its inventories were not read;
+  ca limbă străină* (Strasbourg: Council of Europe, 2002), the Romanian Threshold Level description [V Vasiu and Arieșan, "RFL – Cohesion. Linking words and phrases (level B2)", reference list and note 6, diacronia.ro, https://www.diacronia.ro/indexing/details/V4042/pdf, read 2026-12-09; the citation only, Nivel prag itself not opened]. Its inventories were not read;
   placements attributed to it are [I].
 - **Moldova adult curriculum:** the national curriculum of Romanian for adult migrants and
   refugees (levels A1–B2), published with the Council of Europe [I: seen in search results on
@@ -698,8 +697,7 @@ In rough order of impact:
   române* (GBLR), 2010 and 2016. [I]
 - Council of Europe (2020). *CEFR Companion Volume*. (Via `can-do.md`.)
 - Moldovan, V., Pop, L., & Uricaru, L. (2002). *Nivel prag. Pentru învățarea limbii române ca limbă
-  străină*. Strasbourg: Council of Europe. [I: seen cited at
-  https://www.diacronia.ro/indexing/details/V4042/pdf]
+  străină*. Strasbourg: Council of Europe. [V citation read in Vasiu and Arieșan, diacronia.ro, https://www.diacronia.ro/indexing/details/V4042/pdf, read 2026-12-09; the work itself not opened]
 - Council of Europe and the Republic of Moldova. National curriculum of Romanian for adult
   migrants and refugees (A1–B2). https://rm.coe.int/curriculumul-national-la-limba-romana/48802e12a5
   [I: HTTP 403 on 9 December 2026]; state B1 and B2 test papers: https://ance.gov.md/sites/default/files/b1.pdf ,

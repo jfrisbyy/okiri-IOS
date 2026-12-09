@@ -70,7 +70,7 @@ come in unrounded and rounded sets [V JIPA].
   against *servir*). For /ø/–/œ/ and /o/–/ɔ/ the contrast is limited mostly to closed
   monosyllables; mid-high /ø, o/ occur before /z/ [V JIPA p. 73].
 - **Length.** "Most speakers no longer maintain any length contrast" [V JIPA p. 74]. Vowels are
-  lengthened before /ʁ/ [V JIPA p. 75], and /o, ø, ɑ/ and nasal vowels before any final
+  "often lengthened" before /ʁ/ [V JIPA p. 75], and /o, ø, ɑ/ and nasal vowels before any final
   consonant [V WP-phon, citing standard descriptions].
 
 ### Nasal vowels
@@ -217,11 +217,12 @@ WP-phon]. The grader stays lenient on e/ɛ (§Varieties).
 ## Connected speech
 
 - **Enchaînement.** A pronounced final consonant is resyllabified onto a following vowel-initial
-  word [V JIPA p. 75]. It happens across most word boundaries within an utterance [V WP-liaison].
+  word [V JIPA p. 75]. Liaison consonants are realised with enchaînement, and so are pronounced final
+  consonants before a vowel-initial word in connected speech (*cher ami*) [V WP Liaison (French), en.wikipedia.org/wiki/Liaison_(French), read 2026-12-09]; how many boundaries it covers is [I].
 - **Liaison.** "Underlying word-final consonants that are not pronounced before a consonant are
   pronounced only when preceding a vowel in the same rhythmic group" [V JIPA p. 75]. The usual
-  liaison consonants are [z] (written *s, x, z*), [t] (written *t, d*) and [n]; [ʁ] and [p] are
-  rare [I]. Grammars class contexts as **mandatory**, **impossible** and **optional**, and
+  liaison consonants are [z] (written *s, x, z*), [t] (written *t, d*) and [n]; [ʁ] (from *-er*) and [p]
+  (only after *trop* and *beaucoup*) occur [V WP Liaison (French), en.wikipedia.org/wiki/Liaison_(French), read 2026-12-09]; both are rare [I]. Grammars class contexts as **mandatory**, **impossible** and **optional**, and
   "relatively few contexts" are systematic in spontaneous speech [V WP-liaison]:
   - mandatory (typical): determiner + noun, pronoun + verb, verb + clitic pronoun (imperative +
     *en*/*y* "always" [V WP-liaison]), many fixed expressions;
@@ -268,8 +269,9 @@ WP-phon]. The grader stays lenient on e/ɛ (§Varieties).
   - **Switzerland:** *septante*, *huitante* (some cantons), *nonante* [I]; slower tempo is a
     stereotype, not a description [I].
   - **Quebec:** /a/–/ɑ/ kept [I; not in WP-phon, whose /a/–/ɑ/ discussion is about France]; lax allophones [ɪ ʏ ʊ] of /i y u/ in closed syllables
-    (*petite* against *petit*); /t d/ affricated to [ts dz] before /i y/; /ɛ̃/ → [ẽ], /ɑ̃/ → [ã]
-    [V WP-phon, citing Walker 1984 and Carignan 2011]; close vowels devoiced between voiceless
+    (*petite* against *petit*); /ɛ̃/ → [ẽ], /ɑ̃/ → [ã]
+    [V WP-phon, citing Walker 1984 and Carignan 2011]; /t/ affricated in the page's transcription of
+    *petit* [pə.t͡si], while the rule "/t d/ → [ts dz] before /i y/" is not stated there [I]; close vowels devoiced between voiceless
     consonants [V WP-phon]; diphthongised long vowels [I].
   - **West and Central African French:** often an alveolar tap or trill for /ʁ/ [I; JIPA notes
     "an apical trill [r] occurs in some dialects" without naming them, V JIPA]; syllable-timed
@@ -292,8 +294,8 @@ path of `pronunciation-cadence-mms.md` at Practice level only, never counted tow
 ### `guttural-r`
 - **Target:** /ʁ/, a uvular fricative, often an approximant word-finally; it "may also be
   devoiced" and a uvular trill [ʀ] is "fairly common" for some speakers [V JIPA p. 75]; devoiced
-  [χ] after voiceless obstruents (*très*, *quatre*) [I; WP-phon lists a voiceless positional
-  allophone [χ]]; [ʀ] accepted by the grader [I, Okiri policy].
+  [χ] "before or after a voiceless obstruent or at the end of a sentence" [V WP French phonology, en.wikipedia.org/wiki/French_phonology, read 2026-12-09]; the
+  examples *très*, *quatre* are the author's choice [I]; [ʀ] accepted by the grader [I, Okiri policy].
 - **Common errors:** en: alveolar or retroflex approximant [ɹ], or a vocalised r after vowels
   (non-rhotic English) [I]. es: alveolar tap [ɾ] or trill [r] [I]. pt-BR: the Brazilian
   "strong r" is often already a velar or glottal fricative [x, h], close but too far back or
@@ -313,7 +315,7 @@ path of `pronunciation-cadence-mms.md` at Practice level only, never counted tow
 
 ### `nasal-vowels`
 - **Target:** /ɑ̃/ (*sans*), /ɔ̃/ (*son*), /ɛ̃/ (*saint*); /œ̃/ accepted, usually merged with /ɛ̃/
-  in the taught standard. No nasal consonant follows the vowel [V JIPA p. 74]. The Accent page models *un* as
+  in the taught standard. No nasal consonant follows the vowel [I]. The Accent page models *un* as
   /œ̃/ (`ResourcesData.swift`), the conservative value, while lessons model /ɛ̃/; both are
   accepted until the owner picks one model (map judgement call 12) [V-doc for the Accent page].
 - **Common errors:** en: oral vowel + [n] or [ŋ] (*bon* as [bɔn]); /ɑ̃/ and /ɔ̃/ confused [V-doc

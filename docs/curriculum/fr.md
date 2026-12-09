@@ -499,7 +499,7 @@ specific | fixed-prepositional-phrases | Complex prepositions learnt as wholes
 One fenced `concepts` block per level, in the seven-field format of `can-do.md` §4:
 `id | Display name | category | level | prerequisites | can-do ids | description`. Id, name,
 category, level, prerequisites and description are copied from `ConceptTaxonomy.swift` in its
-order; only the can-do ids are added here.
+order by `ios/tools/languages/fr_map.py`; only the can-do ids are added here.
 
 ### A1 (52 concepts)
 

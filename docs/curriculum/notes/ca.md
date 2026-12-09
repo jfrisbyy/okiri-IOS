@@ -34,35 +34,35 @@ One entry was added (`negation-extended-sino-ni`, B1).
 - **Sources:** IEC *Gramàtica de la llengua catalana* (GIEC, 2016), chapter on the noun and gender [I]; Wheeler, Yates & Dols, *Catalan: A Comprehensive Grammar* (WYD), gender chapter [I]; the gender contrasts with Spanish and French are [I] and need native or dictionary (DIEC2) checking.
 
 ### `plural-formation`
-- **Form:** Most nouns add -s (llibre, llibres). Nouns in -a take -es, with the spelling changes -ca to -ques, -ga to -gues, -ça to -ces, -ja to -ges, -gua to -gües, -qua to -qües (vaca, vaques; platja, platges; llengua, llengües). Many masculines ending in stressed -s, -ç, -x take -os (gas, gasos; braç, braços; peix, peixos), and some in -às, -ís, -ús, -ós take -ssos (nas, nassos). Nouns ending in a stressed vowel usually add -ns (mà, mans; pa, pans). Masculine nouns in -s not stressed on the last syllable are invariable (llapis). [I]
+- **Form:** Most nouns add -s (llibre, llibres). Nouns in -a take -es, with the spelling changes -ca to -ques, -ga to -gues, -ça to -ces, -ja to -ges, -gua to -gües, -qua to -qües (vaca, vaques; platja, platges; llengua, llengües). Many masculines ending in stressed -s, -ç, -x take -os (gas, gasos; braç, braços; peix, peixos), and some in -às, -ís, -ús, -ós take -ssos (nas, nassos). Nouns ending in a stressed vowel usually add -ns (mà, mans; pa, pans). Masculine nouns in -s not stressed on the last syllable are invariable (llapis). [V Wikipedia Catalan grammar, en.wikipedia.org/wiki/Catalan_grammar, read 2026-12-09; the rules and the source's own examples pa/pans, gas/gasos, braç/braços, llapis; the other example words and the word "stressed" before -s are not in it and stay I]
 - **Use:** Number agreement runs through article, noun, adjective and participle. The masculine plural covers mixed groups (els pares, els germans). [I]
 - **Pitfalls:** All learners forget the spelling changes before -es (writing vaces); Spanish speakers write -as plurals (casas) by transfer. The -ns plurals of stressed-vowel words (mans, germans) surprise en, zh-Hans and hi speakers. Spanish and pt-BR speakers apply -es after consonants (Spanish árboles) where Catalan adds -s (arbres). zh-Hans speakers omit plural marking. [I]
 - **Teach and prove:** Transform singular to plural (typed), grouped by pattern; choose-the-form for the -os and -ns types. One productive use: a correctly spelled plural typed in a transform or fill-blank for a noun with a spelling change.
 - **Sources:** Wikipedia, "Catalan grammar", section on nouns (plural -s, -es from -a with -ques/-gues/-gües/-qües/-ces/-ges, -ns after a stressed vowel, -os and -ssos, invariable paroxytones in -s), https://en.wikipedia.org/wiki/Catalan_grammar [V, secondary, read 2026-12-09]; GIEC, the plural [I]; IEC *Ortografia catalana* (OIEC, 2016) for the spelling changes [I].
 
 ### `definite-articles`
-- **Form:** el, la, els, les. El and la become l' before a vowel or silent h (l'home, l'aigua). La is not apostrophised before an unstressed i or u (la universitat, la humitat), before letter names (la i), and in a few fixed forms such as la una (the hour). Els and les never elide. A colloquial masculine lo (and los) is heard in North-Western speech [I].
+- **Form:** el, la, els, les [V Wikipedia Catalan grammar, en.wikipedia.org/wiki/Catalan_grammar, read 2026-12-09]. El and la become l' before a vowel or silent h (l'home, l'aigua) [V Wikipedia Catalan grammar, en.wikipedia.org/wiki/Catalan_grammar, read 2026-12-09]. La is not apostrophised before an unstressed i or u (la universitat, la humitat) or in la una (the hour) [V Wikipedia Catalan grammar, en.wikipedia.org/wiki/Catalan_grammar, read 2026-12-09]; before letter names (la i) and in other fixed forms [I]. Els and les never elide [I]. A dialectal masculine lo (and los) is used in Western Catalonia [V Wikipedia Catalan grammar, en.wikipedia.org/wiki/Catalan_grammar, read 2026-12-09].
 - **Use:** Catalan uses the article for things in general and with verbs of liking (el cafè, m'agrada la música), with days for habits (els dilluns), with body parts and clothes instead of a possessive, and with first names in Central speech (see `personal-article`). [I]
 - **Pitfalls:** English and zh-Hans speakers drop the article in general statements and after agradar; hi speakers (no articles) omit it widely. French speakers over-apostrophise la before unstressed i/u (French l'université). Spanish and pt-BR speakers know the general use but forget l' elision (writing el home). [I]
 - **Teach and prove:** Choose-the-form (el, la, l'), then typed fill-blank; spelling of the apostrophe is flagged, not failed, at A1 (map grading note 4). One productive use: a correct article, including l' where needed, typed before a noun in a fill-blank or produced in Say-it.
 - **Sources:** Wikipedia, "Catalan orthography", apostrophe rules (elision before vowel and silent h; no elision of la before unstressed i/u, letter names, la una), https://en.wikipedia.org/wiki/Catalan_orthography [V, secondary, read 2026-12-09]; GIEC, the article [I]; OIEC, the apostrophe [I].
 
 ### `personal-article`
-- **Form:** In Central speech first names take an article: en before a masculine name beginning with a consonant (en Pere), l' before any name beginning with a vowel (l'Oriol, l'Anna), la before a feminine name beginning with a consonant (la Maria). Balearic uses na for women (na Maria) and en for men. Most Valencian speech omits the article [I].
+- **Form:** In Central speech first names take an article: en before a masculine name beginning with a consonant (en Pere), l' before any name beginning with a vowel (l'Oriol, l'Anna), la before a feminine name beginning with a consonant (la Maria). Balearic uses na for women (na Maria) and en for men [I]. Most Valencian speech omits the article [I]. The source confirms that forenames take an article, with l' before a vowel-initial name, la before a feminine name, and en, na and n' as the alternative personal forms [V Wikipedia Catalan grammar, en.wikipedia.org/wiki/Catalan_grammar, read 2026-12-09]; it does not say which varieties use which form.
 - **Use:** Normal, neutral reference to a known person by first name in speech and informal writing; not used in direct address (calling to someone). Omitting it in Central speech sounds foreign or very formal. [I]
 - **Pitfalls:** en, zh-Hans and hi speakers find an article before a name unnatural and leave it out. Spanish speakers may avoid it because the article before names is marked in standard Spanish [I]. All learners confuse the article en with the preposition en. pt-BR speakers have a head start (o João).
 - **Teach and prove:** Choose-the-form (en, la, l', none) with names, then typed fill-blank; scene target talking about a third person. Valencian omission is accepted when the learner produces it. One productive use: correct personal article before a name in a typed or spoken answer.
-- **Sources:** Wikipedia, "Catalan grammar", section on the personal article (masculine en, feminine na, elided n' before a vowel; the Central la is not described there), https://en.wikipedia.org/wiki/Catalan_grammar [V, secondary, read 2026-12-09]; GIEC, the personal article [I]; WYD [I]; Central la and Valencian omission [I].
+- **Sources:** Wikipedia, "Catalan grammar", section on the personal article (el, la and l' as the ordinary forms; masculine en, feminine na and elided n' before a vowel as alternative forms; no variety is named), https://en.wikipedia.org/wiki/Catalan_grammar [V, secondary, read 2026-12-09]; GIEC, the personal article [I]; WYD [I]; Central la and Valencian omission [I].
 
 ### `indefinite-articles`
-- **Form:** un, una, uns, unes. Uns and unes mean "some" or "about" (uns vint). No article with an unqualified job, nationality or religion after ser (és metge, és francès); the article returns when the noun is qualified. [I]
+- **Form:** un, una, uns, unes [V Wikipedia Catalan grammar, en.wikipedia.org/wiki/Catalan_grammar, read 2026-12-09]. Uns and unes mean "some" or "about" (uns vint). No article with an unqualified job, nationality or religion after ser (és metge, és francès); the article returns when the noun is qualified. [I]
 - **Use:** Introducing new things and people; uns and unes for an unspecified plural or an approximate number. [I]
 - **Pitfalls:** English speakers add the article with jobs ("is a doctor"); hi and zh-Hans speakers, whose languages use "one" differently, overuse or omit un. Spanish and French speakers know the job rule; French speakers may expect des for every plural where Catalan often uses no article. [I]
 - **Teach and prove:** Choose-the-form (un, una, uns, unes, none), typed fill-blank, translate from the native language with a job. One productive use: correct omission or choice of the article in a typed answer about someone's job.
 - **Sources:** GIEC, the indefinite article [I]; WYD [I].
 
 ### `subject-pronouns`
-- **Form:** jo, tu, ell, ella, vostè; nosaltres, vosaltres, ells, elles, vostès. Vostè and vostès take third-person verbs. Vós (formal or older singular, with second-person plural verb forms) for recognition only. Nosaltres and vosaltres have no feminine forms. [I]
+- **Form:** jo, tu, ell, ella, vostè; nosaltres, vosaltres, ells, elles, vostès [V Wikipedia Catalan grammar, en.wikipedia.org/wiki/Catalan_grammar, read 2026-12-09]. Vostè and vostès take third-person verbs. Vós (formal or older singular, with second-person plural verb forms) for recognition only. Nosaltres and vosaltres have no feminine forms. [I]
 - **Use:** Mostly omitted (see `subject-pronoun-dropping`); used for contrast, emphasis, after prepositions in their strong form (amb mi, per a tu: jo becomes mi after prepositions) and alone in short answers. [I]
 - **Pitfalls:** Spanish speakers produce nosotras or vosotras analogues (*nosaltras); English and zh-Hans speakers use a second-person verb with vostè; all learners keep jo after a preposition (*amb jo, *per a jo) where Catalan uses mi; Spanish speakers also look for a fused form like conmigo, which Catalan lacks (amb mi). [I]
 - **Teach and prove:** Match pronoun to verb form (choose-the-form), typed fill-blank; vós appears only in listening. One productive use: a correct pronoun-verb pairing, including vostè with a third-person verb, typed or spoken.
@@ -118,21 +118,21 @@ One entry was added (`negation-extended-sino-ni`, B1).
 - **Sources:** GIEC, irregular verbs [I]; frequency order from SUBTLEX-CAT (Boada et al. 2019) [V-doc: `docs/curriculum/ca.md` Sources records the Crossref check; the ranks themselves are I].
 
 ### `modal-plus-infinitive`
-- **Form:** voler + infinitive, poder + infinitive, haver de + infinitive (he de, has de, ha de, hem de, heu de, han de), saber + infinitive for a learnt skill. Spoken tenir que is recognised and accepted in chat. [I]
+- **Form:** voler + infinitive, poder + infinitive, haver de + infinitive [V Wikipedia Catalan grammar, en.wikipedia.org/wiki/Catalan_grammar, read 2026-12-09] (he de, has de, ha de, hem de, heu de, han de), saber + infinitive for a learnt skill. Spoken tenir que is recognised [V Wikipedia Catalan grammar, en.wikipedia.org/wiki/Catalan_grammar, read 2026-12-09]: the source calls it not standard and widely used colloquially; that it is accepted in chat is [I].
 - **Use:** Wanting, possibility or permission, obligation, ability. Saber nedar (know how) against poder (be able now or allowed). [I]
 - **Pitfalls:** Spanish speakers say tenir que (from tener que) and use poder for learnt skills; English speakers use poder for every "can". pt-BR speakers produce ter que. Haver de with "de" is often dropped by all learners. [I]
 - **Teach and prove:** Choose-the-modal, typed fill-blank, translate. Haver de is the produced form; tenir que is accepted in chat items but not counted as a productive use of the standard form. One productive use: a correct modal plus infinitive, with haver de where obligation is asked.
 - **Sources:** GIEC, modal periphrases [I]; DIEC2 entries haver, poder, saber [I].
 
 ### `talking-about-plans`
-- **Form:** Present tense with a time word (demà, aquest cap de setmana), pensar + infinitive (intend), tenir previst. Anar a + infinitive as a future is heard and recognised but not taught as the main future (judgement call 2 of the map). [I]
+- **Form:** Present tense with a time word (demà, aquest cap de setmana), pensar + infinitive (intend) [V Wikipedia Catalan grammar, en.wikipedia.org/wiki/Catalan_grammar, read 2026-12-09], tenir previst [I]. Anar a + infinitive as a future is heard and recognised but not taught as the main future (judgement call 2 of the map). [I]
 - **Use:** Talking about near, arranged plans in speech; the simple future (`futur-simple`, A2) for predictions and promises. [I]
 - **Pitfalls:** The critical trap: vaig + infinitive is the past in Catalan (`periphrastic-past`), so Spanish (voy a), French (je vais) and pt-BR (vou) speakers produce a past when they mean a future. English "going to" leads to the same error. zh-Hans and hi speakers rely on time words and need the present-for-future norm made explicit. [I]
 - **Teach and prove:** Contrast items: choose which form means future; typed fill-blank with time words; scene target arranging plans. One productive use: a plan stated with present plus time word or pensar plus infinitive, without vaig + infinitive.
 - **Sources:** GIEC, verbal periphrases and the future [I]; the placement and the anar a decision are the map's judgement [V-doc: `docs/curriculum/ca.md` judgement call 2].
 
 ### `estar-gerund-progressive`
-- **Form:** estar + gerund. Regular gerunds: -ar to -ant (parlant), -re/-er to -ent (perdent), -ir to -int (dormint, servint). Frequent irregulars: fent, dient, sent (ser), veient, bevent, escrivint [I].
+- **Form:** estar + gerund [V Wikipedia Catalan grammar, en.wikipedia.org/wiki/Catalan_grammar, read 2026-12-09]. Regular gerunds: -ar to -ant (parlant), -re/-er to -ent (perdent), -ir to -int (dormint, servint). Frequent irregulars: fent, dient, sent (ser), veient, bevent, escrivint [I].
 - **Use:** An action in progress at the moment; less used than English progressive, since the simple present also covers the present moment. [I]
 - **Pitfalls:** English speakers overuse it for habits and the future (English "I'm leaving tomorrow"); zh-Hans speakers map it to 在 and overuse it. Spanish and pt-BR speakers transfer the use well but may use Spanish -ando/-iendo endings. [I]
 - **Teach and prove:** Picture description items, typed fill-blank of the gerund, choose present or progressive. One productive use: a correct estar + gerund typed or spoken for an action in progress.
@@ -160,25 +160,25 @@ One entry was added (`negation-extended-sino-ni`, B1).
 - **Sources:** GIEC, interrogatives [I]; WYD, interrogative que [I].
 
 ### `adjective-agreement`
-- **Form:** Four-form adjectives (petit, petita, petits, petites) and two-form adjectives (gran, grans; jove, joves; fàcil, fàcils). Feminine spelling and sound changes: groc, groga; blau, blava; nou, nova; feminine plurals with the -a to -es changes (grogues). Most adjectives follow the noun; bo becomes bon before a noun (bon dia). [I]
+- **Form:** Four-form adjectives (petit, petita, petits, petites) and two-form adjectives (gran, grans; jove, joves; fàcil, fàcils): the four-form and two-form patterns are described in the source, whose examples are verd and indiferent [V Wikipedia Catalan grammar, en.wikipedia.org/wiki/Catalan_grammar, read 2026-12-09]. Feminine spelling and sound changes: groc, groga; blau, blava; nou, nova [V Wikipedia Catalan grammar, en.wikipedia.org/wiki/Catalan_grammar, read 2026-12-09]; feminine plurals with the -a to -es changes (grogues) [V Wikipedia Catalan grammar, en.wikipedia.org/wiki/Catalan_grammar, read 2026-12-09]. Most adjectives follow the noun [V Wikipedia Catalan grammar, en.wikipedia.org/wiki/Catalan_grammar, read 2026-12-09]; bo becomes bon before a noun (bon dia) [I].
 - **Use:** Description; agreement with the noun in gender and number, including with mixed groups (masculine plural). [I]
 - **Pitfalls:** en, zh-Hans speakers omit agreement; hi speakers agree but by different gender assignments. Spanish speakers miss the stem changes (*blaua, *groca); French speakers put the wrong adjectives before the noun. [I]
 - **Teach and prove:** Choose-the-form, transform gender and number (typed), describe-the-picture. One productive use: a correctly agreeing adjective, with stem change where needed, typed or spoken.
 - **Sources:** GIEC, the adjective [I]; OIEC, spelling alternations [I].
 
 ### `possessives-with-article`
-- **Form:** el meu, la meva, els meus, les meves; el teu, la teva; el seu, la seva; el nostre, la nostra, els nostres, les nostres; el vostre (same pattern); el seu (their). Valencian meua, teua, seua are correct standard forms. The short forms mon, ma, ton, ta, son, sa with family words (mon pare) are recognised [I].
+- **Form:** el meu, la meva, els meus, les meves; el teu, la teva; el seu, la seva; el nostre, la nostra, els nostres, les nostres; el vostre (same pattern); el seu (their) [V Wikipedia Catalan grammar, en.wikipedia.org/wiki/Catalan_grammar, read 2026-12-09]. Valencian meua, teua, seua are correct standard forms [V Wikipedia Valencian language, en.wikipedia.org/wiki/Valencian_language, read 2026-12-09]. The short forms mon, ma, ton, ta, son, sa with family words (mon pare) are recognised [V Wikipedia Catalan grammar, en.wikipedia.org/wiki/Catalan_grammar, read 2026-12-09].
 - **Use:** The article is part of the possessive in normal use. Seu is ambiguous (his, her, their, your-vostè); context or de + pronoun resolves it. [I]
 - **Pitfalls:** Spanish and French speakers drop the article (Spanish mi casa, French ma maison). English, zh-Hans and hi speakers agree the possessive with the owner instead of the thing owned (*el seu casa for la seva casa, with a masculine owner) [I].
 - **Teach and prove:** Choose-the-form, typed fill-blank with article, translate. Valencian forms accepted. One productive use: a possessive with article and correct agreement, typed or spoken.
-- **Sources:** GIEC, possessives [I]; GNV for meua and seua [I].
+- **Sources:** GIEC, possessives [I]; Wikipedia, "Catalan grammar", possessives, https://en.wikipedia.org/wiki/Catalan_grammar [V, secondary, read 2026-12-09]; Wikipedia, "Valencian language", meua against meva, https://en.wikipedia.org/wiki/Valencian_language [V, secondary, read 2026-12-09]; GNV for meua and seua [I].
 
 ### `demonstratives-aquest-aquell`
-- **Form:** Central two-way system: aquest, aquesta, aquests, aquestes (near) and aquell, aquella, aquells, aquelles (far); neuter això, allò; adverbs aquí (also ací in Valencian), allà, allí. Valencian three-way este, eixe, aquell (and açò, això, allò) recognised and accepted. [I]
+- **Form:** Central two-way system: aquest, aquesta, aquests, aquestes (near) and aquell, aquella, aquells, aquelles (far); neuter això, allò; adverbs aquí (also ací in Valencian), allà, allí. Valencian three-way este, eixe, aquell (and açò, això, allò) recognised and accepted [V Wikipedia Valencian language, en.wikipedia.org/wiki/Valencian_language, read 2026-12-09]. [I]
 - **Use:** Pointing and referring back; neuter forms for unnamed things and ideas. [I]
 - **Pitfalls:** Spanish speakers expect a three-way system (este, ese, aquel) and map ese to aquest or invent eixe forms in Central contexts (accepted anyway). English speakers confuse això (that, neuter) with aquest. hi and zh-Hans speakers miss agreement. [I]
 - **Teach and prove:** Choose by distance in pictures; typed fill-blank with agreement. One productive use: an agreeing demonstrative typed or spoken.
-- **Sources:** GIEC, demonstratives [I]; GNV, the Valencian three-way system [I].
+- **Sources:** GIEC, demonstratives [I]; Wikipedia, "Valencian language", the three-way system este, eixe, aquell, https://en.wikipedia.org/wiki/Valencian_language [V, secondary, read 2026-12-09]; GNV, the Valencian three-way system [I].
 
 ### `basic-prepositions`
 - **Form:** a, en, de (d'), amb, des de, fins a. Location and destination with a before place names and the definite article (a Barcelona, a la platja); en before un, algun, aquest, aquell and similar determiners [I: the 2016 GIEC is reported to allow en before the definite article too; check].
@@ -414,7 +414,7 @@ One entry was added (`negation-extended-sino-ni`, B1).
 ## A2
 
 ### `perfet-compost`
-- **Form:** Present of haver (he, has, ha, hem, heu, han) + past participle. Regular participles: -ar to -at (parlat), -re/-er to -ut (perdut), -ir to -it (dormit, servit). Frequent irregular participles: fet, dit, vist, escrit, obert, mort, pres, après, estat or sigut (ser), and velar ones: pogut, volgut, tingut, vingut, conegut, begut. The participle is invariable, except that agreement with a preceding third-person la or les (l'he vista) is the traditional standard [I: check the GIEC's current position on optionality].
+- **Form:** Present of haver (he, has, ha, hem, heu, han) + past participle; the perfect is formed only with haver [V Wikipedia Catalan grammar, en.wikipedia.org/wiki/Catalan_grammar, read 2026-12-09]. Regular participles: -ar to -at (parlat), -re/-er to -ut (perdut), -ir to -it (dormit, servit). Frequent irregular participles: fet, dit, vist, escrit, obert, mort, pres, après, estat or sigut (ser), and velar ones: pogut, volgut, tingut, vingut, conegut, begut. The participle agrees in gender and number with a preceding third-person direct-object pronoun, el or l', la, els, les (l'he vist, l'he vista, els he vistos, les he vistes) [V Wikipedia Catalan grammar, en.wikipedia.org/wiki/Catalan_grammar, read 2026-12-09]; it does not agree with ho or with en/ne [V Wikipedia Catalan grammar, en.wikipedia.org/wiki/Catalan_grammar, read 2026-12-09]. Whether the agreement is obligatory or optional in the GIEC is [I: check the GIEC's current position].
 - **Use:** Events within a period that includes now (avui, aquest matí, aquesta setmana, aquest any) and life experience without a time (mai, alguna vegada). Also recent events just before speaking. [I]
 - **Pitfalls:** Spanish speakers use Spanish participles (*hecho, *dicho) or tenir as auxiliary; French speakers choose ser as auxiliary with motion and reflexive verbs (French je suis allé), but Catalan always uses haver. English speakers use it with ahir. pt-BR speakers barely use a compound past (Portuguese tenho falado means a repeated action) and avoid it. [I]
 - **Teach and prove:** Participle drills (transform infinitive to participle), choose-the-auxiliary, typed fill-blank with today words, Say-it about one's day. One productive use: a correct perfet compost with an irregular participle, typed or spoken, in a today context.
@@ -442,7 +442,7 @@ One entry was added (`negation-extended-sino-ni`, B1).
 - **Sources:** GIEC, the imperfect [I]; NL A2 [I].
 
 ### `direct-object-pronouns`
-- **Form:** Before the verb: el, la, els, les, ho (neuter), with l' before a vowel or h (l'he vist). After infinitives, gerunds and positive commands, attached with a hyphen: -lo, -la, -los, -les, -ho after a consonant (menjar-lo), 'l and 'ls after a vowel (compra'l). [I]
+- **Form:** Before the verb: el, la, els, les, ho (neuter) [V Wikipedia Catalan grammar, en.wikipedia.org/wiki/Catalan_grammar, read 2026-12-09], with l' before a vowel or h (l'he vist) [V Wikipedia Catalan grammar, en.wikipedia.org/wiki/Catalan_grammar, read 2026-12-09]. After infinitives, gerunds and positive commands, attached with a hyphen: -lo, -la, -los, -les, -ho after a consonant (menjar-lo), 'l and 'ls after a vowel (compra'l). [I]
 - **Use:** Replace a direct object already known; ho for a whole idea or a clause (ho sé). [I]
 - **Pitfalls:** Spanish speakers use lo for the masculine (*lo vull) and le for people; French speakers transfer placement but forget elision and hyphens. English speakers place the pronoun after a finite verb (*vull el). All learners forget ho for ideas (Spanish lo, French le). Spanish speakers put a before a personal direct object (Spanish veo a Juan); the standard does not, outside stated exceptions [I: exceptions to check in GIEC and Optimot].
 - **Teach and prove:** Transform noun to pronoun (typed), choose placement (before or attached), translate. Hyphen and apostrophe errors flagged, not failed, at A2. One productive use: a correctly placed and shaped direct object pronoun, typed.
@@ -491,14 +491,14 @@ One entry was added (`negation-extended-sino-ni`, B1).
 - **Sources:** GIEC, the imperative [I].
 
 ### `obligation-haver-de-caldre`
-- **Form:** haver de + infinitive (personal obligation); cal + infinitive or noun (cal paciència), s'ha de + infinitive (general necessity); cal que + subjunctive at B1. Spoken tenir que is recognised and accepted in chat. [I]
+- **Form:** haver de + infinitive (personal obligation); cal + infinitive (caldre), s'ha de + infinitive (impersonal obligation, haver-se de) [V Wikipedia Catalan grammar, en.wikipedia.org/wiki/Catalan_grammar, read 2026-12-09]; cal + noun (cal paciència) and cal que + subjunctive at B1 [I]. Spoken tenir que is recognised [V Wikipedia Catalan grammar, en.wikipedia.org/wiki/Catalan_grammar, read 2026-12-09]; that it is accepted in chat is [I].
 - **Use:** Saying what someone must do or what is necessary in general. [I]
 - **Pitfalls:** Spanish and pt-BR speakers produce tenir que; English speakers miss impersonal cal and use haver de for everything; French speakers transfer il faut to cal well. [I]
 - **Teach and prove:** Choose haver de or cal, typed fill-blank, translate. One productive use: a standard obligation form (haver de or cal), typed or spoken.
 - **Sources:** GIEC, modal periphrases [I]; DIEC2 entry caldre [I].
 
 ### `comparatives-superlatives`
-- **Form:** més … que, menys … que; tan + adjective/adverb + com, tant/tanta/tants/tantes + noun + com, verb + tant com; millor, pitjor, major, menor; el més; absolute superlative -íssim (caríssim). [I]
+- **Form:** més … que, menys … que; el més … de [V Wikipedia Catalan grammar, en.wikipedia.org/wiki/Catalan_grammar, read 2026-12-09]; tan + adjective/adverb + com, tant/tanta/tants/tantes + noun + com, verb + tant com; millor, pitjor, major, menor [I]; absolute superlative -íssim [V Wikipedia Catalan grammar, en.wikipedia.org/wiki/Catalan_grammar, read 2026-12-09] (caríssim [I]).
 - **Use:** Comparing people, things and options. [I]
 - **Pitfalls:** Spanish speakers use tan with nouns and que for com; English speakers say *més … de; French speakers transfer aussi/autant to tan/tant well. [I]
 - **Teach and prove:** Comparison of pictures, typed fill-blank, transform. One productive use: a correct comparative typed or spoken.
@@ -512,7 +512,7 @@ One entry was added (`negation-extended-sino-ni`, B1).
 - **Sources:** GIEC, quantifiers [I]; WYD [I].
 
 ### `acabar-de-and-soler`
-- **Form:** acabar de + infinitive; soler (solc, sols, sol, solem, soleu, solen) + infinitive; imperfect solia. [I]
+- **Form:** acabar de + infinitive; soler + infinitive [V Wikipedia Catalan grammar, en.wikipedia.org/wiki/Catalan_grammar, read 2026-12-09]; soler (solc, sols, sol, solem, soleu, solen); imperfect solia [I].
 - **Use:** Just-completed actions; habitual actions. [I]
 - **Pitfalls:** English speakers use the perfect for "just"; Spanish speakers use acabar de well but avoid soler; French speakers know venir de and confuse venir de with Catalan venir de (coming from). [I]
 - **Teach and prove:** Typed fill-blank, translate. One productive use: acabar de or soler + infinitive correctly typed or spoken.
@@ -547,7 +547,7 @@ One entry was added (`negation-extended-sino-ni`, B1).
 - **Sources:** GIEC, relatives [I].
 
 ### `adverbs-ment`
-- **Form:** Feminine adjective + -ment (ràpida to ràpidament, clara to clarament); adjectives without a distinct feminine add -ment directly (fàcilment). Common irregular adverbs bé, malament. [I]
+- **Form:** Feminine adjective + -ment (ràpida to ràpidament, clara to clarament) [V Wikipedia Catalan grammar, en.wikipedia.org/wiki/Catalan_grammar, read 2026-12-09]; adjectives without a distinct feminine add -ment directly (fàcilment). Common irregular adverbs bé, malament. [I]
 - **Use:** Manner and attitude adverbs. [I]
 - **Pitfalls:** All learners build on the masculine (*ràpidment); Spanish speakers say bien for bé. [I]
 - **Teach and prove:** Transform adjective to adverb (typed). One productive use: a correct -ment adverb.
@@ -1157,7 +1157,7 @@ Every Catalan form in this part is [I] unless its Sources line says it was read 
 - **Sources:** GIEC, pronominal verbs [I]; Map B2 table [V-doc].
 
 ### `participle-agreement-with-pronouns`
-- **Form:** With a preceding third-person accusative clitic, the participle may agree: *la* → *-ada* (*l'he vista*), *les* → *-ades/-es*, partitive *en* → agreement with the quantified noun [I]. The map calls it optional; how strongly the norm recommends it for feminine *la/les* needs checking [I].
+- **Form:** With a preceding third-person accusative clitic, the participle can agree: *la* → *l'he vista*, *les* → *les he vistes*, *els* → *els he vistos* [V Wikipedia Catalan grammar, en.wikipedia.org/wiki/Catalan_grammar, read 2026-12-09]. Partitive *en* → agreement with the quantified noun [I: the same source says the agreement does not occur with ho and en/ne; the conflict is not resolved, check the GIEC]. The map calls it optional; how strongly the norm recommends it for feminine *la/les* needs checking [I].
 - **Use:** Careful speech and writing; frequent in literature and broadcast.
 - **Pitfalls:** Spanish and English speakers never agree with *haber/have*. French speakers know the rule (*je l'ai vue*) and may over-apply it to *ho* or *li*, which never trigger agreement [I]. Grade agreement as a plus, never its absence as an error.
 - **Teach and prove:** Recognition first (match pronoun to participle ending), then optional production. Productive use = an agreeing participle after *la/les* in a careful-writing item; absence does not fail.

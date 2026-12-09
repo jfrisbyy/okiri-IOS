@@ -49,18 +49,20 @@ struct EvalMasteryTests {
 
     struct Run { let provenDay: Int?; let masteredAtEnd: Bool }
 
-    /// `ability` is the true probability of KNOWING the item; recognition adds a 1/4 guess.
+    /// `ability` is the true probability of KNOWING the item; recognition adds a guess among the options shown.
     static func run(ability: Double, days: Int, seed: UInt64) -> Run {
         let s = store()
         var rng = SeededGenerator(seed: seed)
         let gapIds = s.gaps.filter { $0.conceptId == conceptId }.map(\.id)
+        // The learner guesses among the options the engine presents.
+        let guess = 1 / Double(s.optionCount)
         var provenDay: Int? = nil
         var k = 0
         for d in 0..<days {
             let dayStart = EngineFixtures.now.addingTimeInterval(Double(d) * day + 9 * 3_600)
             for (i, format) in dailyFormats.enumerated() {
                 let recognition = Tuning.masteryEvidence(for: format) == [.recognition]
-                let p = recognition ? 0.25 + 0.75 * ability : 0.95 * ability
+                let p = recognition ? guess + (1 - guess) * ability : 0.95 * ability
                 let correct = rng.uniform() < p
                 s.recordAnswer(gapId: gapIds[k % gapIds.count], correct: correct, format: format, firstTry: true,
                                now: dayStart.addingTimeInterval(Double(i) * 120))
@@ -93,7 +95,7 @@ struct EvalMasteryTests {
                 EvalScorecard.record(area: Self.area, id: "M-proven-\(ability)", value: proven, golden: "report", pass: true, "concept proven within 21 days at true ability \(ability)")
             }
         }
-        evalExpect(failures.isEmpty, known: "ENG-MASTERY", "mastery goldens missed at abilities \(failures)")
+        evalExpect(failures.isEmpty, "mastery goldens missed at abilities \(failures)")
     }
 
     @Test("A forgotten concept leaves the mastered state")
@@ -105,12 +107,13 @@ struct EvalMasteryTests {
             let s = Self.store()
             var rng = SeededGenerator(seed: UInt64(7_000 + r))
             let gapIds = s.gaps.filter { $0.conceptId == Self.conceptId }.map(\.id)
+            let guess = 1 / Double(s.optionCount)
             var k = 0
             func answer(ability: Double, d: Int) {
                 let dayStart = EngineFixtures.now.addingTimeInterval(Double(d) * Self.day + 9 * 3_600)
                 for (i, format) in Self.dailyFormats.enumerated() {
                     let recognition = Tuning.masteryEvidence(for: format) == [.recognition]
-                    let p = recognition ? 0.25 + 0.75 * ability : 0.95 * ability
+                    let p = recognition ? guess + (1 - guess) * ability : 0.95 * ability
                     s.recordAnswer(gapId: gapIds[k % gapIds.count], correct: rng.uniform() < p, format: format, firstTry: true,
                                    now: dayStart.addingTimeInterval(Double(i) * 120))
                     k += 1
@@ -129,7 +132,7 @@ struct EvalMasteryTests {
         EvalScorecard.detail(area: Self.area, id: "M-forgotten", "mastered after 10 strong days: \(proven)/\(runs)")
         let ok = EvalScorecard.atLeast(Self.area, "M-forgotten-demotes", rate, 0.90,
                                        "a mastered concept answered at truth 0.3 leaves .mastered within 10 days")
-        evalExpect(ok, known: "ENG-MASTERY-STICKY", "forgotten concept demoted in \(rate) of runs")
+        evalExpect(ok, "forgotten concept demoted in \(rate) of runs")
     }
 
     @Test("Lesson loop: the engine's mastered set is truly held")
@@ -170,6 +173,6 @@ struct EvalMasteryTests {
                                        "share of engine-mastered (non-provisional) concepts truly held at day 30 (A2 learner, 2 lessons/day)")
         ok = EvalScorecard.atLeast(Self.area, "M-loop-recall", EvalStats.mean(recalls), 0.50,
                                    "share of practised concepts truly held (truth ≥ 0.85) that the engine credits") && ok
-        evalExpect(ok, known: "ENG-MASTERY-LOOP", "lesson-loop precision \(precisions) recall \(recalls)")
+        evalExpect(ok, "lesson-loop precision \(precisions) recall \(recalls)")
     }
 }

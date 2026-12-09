@@ -18,7 +18,8 @@ struct LanguagePlumbingReadingAidTests {
                                    reading: "hangeul")
         #expect(aid.presentation(for: cue, conceptId: conceptId, in: store) == .shown("hangeul"))
 
-        for _ in 0..<8 {
+        // Enough answers for the earn line's floor (`Tuning.masteryEarnMinObservations`).
+        for _ in 0..<Int(Tuning.masteryEarnMinObservations) {
             store.recordConceptAnswer(conceptId: conceptId, correct: true, evidence: [.recognition, .recall], now: now)
         }
         #expect(store.concept(conceptId)?.meetsEarnLine == true)

@@ -26,6 +26,9 @@
 //   • A correct answer never carries θ past the CENTRE of the item's own band: easy
 //     material answered well for ever is not evidence of a higher level. Only items
 //     of the next band can promote.
+//   • An answer counts by how independent it was of teaching (`Independence`): a
+//     check-in or a probe, asked cold, counts double; the first answer on an item the
+//     lesson has just taught counts half; a repeat in the same sitting a quarter.
 //
 
 import Foundation
@@ -62,12 +65,35 @@ nonisolated enum AbilityEstimate {
         return 4 * p * (1 - p)
     }
 
+    /// How much an answer says about the LEVEL, by how independent it was of teaching.
+    nonisolated enum Independence: Sendable {
+        /// Asked cold: a check-in on something believed known, or a probe of something never taught.
+        case cold
+        /// A spaced review of an item answered before.
+        case spaced
+        /// The first answer on an item the lesson has just taught.
+        case justTaught
+        /// A repeat in the same sitting.
+        case sameSitting
+
+        var weight: Double {
+            switch self {
+            case .cold: return Tuning.abilityColdWeight
+            case .spaced: return 1
+            case .justTaught: return Tuning.abilityJustTaughtWeight
+            case .sameSitting: return Tuning.abilitySameSittingWeight
+            }
+        }
+    }
+
     /// θ after one graded answer on an item of `level` (or, unstated, of `difficulty`).
-    static func updated(theta: Double, correct: Bool, level: CEFRLevel?, difficulty: Double) -> Double {
+    static func updated(theta: Double, correct: Bool, level: CEFRLevel?, difficulty: Double,
+                        independence: Independence = .spaced) -> Double {
         guard theta.isFinite else { return Tuning.placementTheta(for: .A1) }
         let band = band(level: level, difficulty: difficulty.isFinite ? difficulty : theta)
         let expected = expectedSuccess(theta: theta, band: band)
-        let move = Tuning.abilityStep * information(theta: theta, band: band) * ((correct ? 1 : 0) - expected)
+        let move = Tuning.abilityStep * independence.weight * information(theta: theta, band: band)
+            * ((correct ? 1 : 0) - expected)
         var next = theta + move
         if correct {
             // Never past the centre of the item's own band (and never down on a hit).
@@ -88,6 +114,12 @@ nonisolated extension Tuning {
     static let abilitySuccessSpan: Double = 0.70
     /// How sharply the expected rate changes with θ (per θ unit; a band is 0.8 wide).
     static let abilityDiscrimination: Double = 2.2
-    /// The most one answer can move θ.
+    /// The most one spaced answer can move θ.
     static let abilityStep: Double = 0.08
+    /// An answer asked cold (a check-in, a probe) is the cleanest read of the level; a
+    /// right answer moments after the lesson taught the item, or repeated in the same
+    /// sitting, is mostly the lesson's doing.
+    static let abilityColdWeight: Double = 2
+    static let abilityJustTaughtWeight: Double = 0.5
+    static let abilitySameSittingWeight: Double = 0.25
 }

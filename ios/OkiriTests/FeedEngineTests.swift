@@ -208,17 +208,61 @@ struct FeedEngineTests {
         #expect(taste.learnedTopics.first?.barFraction == 0)
     }
 
-    @Test func notInterestedTurnsDownTheCreatorAndEventuallyTheTopic() {
+    /// Engine audit A3/A4: a "not interested" tap turns down the VIDEO CHANNEL (a news
+    /// outlet is never blocked by one story) and lowers the level-1 bar; it takes
+    /// `Tuning.tasteDomainMuteNodes` DIFFERENT sub-topics of one domain, each turned down
+    /// inside `Tuning.tasteNearBlockedDays`, to mute the domain, and the mute lapses with
+    /// the marks behind it. Two taps on the same sub-topic never mute it.
+    @Test func notInterestedTurnsDownTheCreatorAndEventuallyTheTopic() throws {
+        let tree = try FeedTopicTreeTests.shippedTree()
+        let day: TimeInterval = 86_400
+        let sports = try #require(tree.level1Node(for: .sports))
+        let subTopics = Array(tree.children(of: sports).prefix(max(3, Tuning.tasteDomainMuteNodes)))
+        #expect(subTopics.count >= Tuning.tasteDomainMuteNodes, "the shipped tree has enough sports sub-topics")
+        func card(_ id: String, creator: String, node: Int, topic: FeedTopic = .sports) -> FeedItem {
+            var item = video(id, creator: creator, topic: topic)
+            item.topics = [FeedTopicWeight(id: node, w: 1)]
+            return item
+        }
+        func tap(_ taste: inout FeedTaste, _ item: FeedItem, at when: Date) {
+            taste.record(.notInterested, item: item, features: TasteItemFeatures(item: item, tree: tree),
+                         fit: .comfort, tree: tree, now: when)
+        }
         var taste = FeedTaste()
-        let item = video("a", creator: "  Some Channel ", topic: .gaming)
-        taste.record(.notInterested, item: item)
+        let first = card("a", creator: "  Some Channel ", node: subTopics[0])
+        tap(&taste, first, at: now)
         #expect(taste.notInterestedCreators.contains("some channel"))
-        #expect(!taste.allows(item))
+        #expect(!taste.allows(first))
         #expect(!taste.allows(video("b", creator: "some channel", topic: .music)), "every card of that creator")
-        #expect(taste.allows(video("c", creator: "other", topic: .gaming)), "the topic is only lowered at first")
-        taste.record(.notInterested, item: video("d", creator: "x", topic: .gaming))
-        #expect(taste.notInterestedTopics.contains(.gaming), "repeated turn-downs mute the topic")
-        #expect(!taste.allows(video("e", creator: "y", topic: .gaming)))
+        #expect(taste.allows(card("c", creator: "other", node: subTopics[0])), "the topic is only lowered at first")
+        // A second tap on the SAME sub-topic (another channel) is still one corner of the domain.
+        tap(&taste, card("d", creator: "x", node: subTopics[0]), at: now)
+        #expect(!taste.notInterestedTopics.contains(.sports), "two taps on one sub-topic do not mute the domain")
+        #expect(taste.allows(card("e", creator: "y", node: subTopics[1])))
+        #expect(taste.affinity(for: .sports) < 0, "the level-1 bar still drops")
+        // Different sub-topics of the domain, up to the mute count, mute it.
+        for (i, node) in subTopics.dropFirst().prefix(Tuning.tasteDomainMuteNodes - 1).enumerated() {
+            #expect(!taste.notInterestedTopics.contains(.sports), "\(i + 1) distinct sub-topics are not enough yet")
+            tap(&taste, card("m\(i)", creator: "m\(i)", node: node), at: now)
+        }
+        #expect(taste.notInterestedTopics.contains(.sports),
+                "\(Tuning.tasteDomainMuteNodes) different sub-topics mute the topic")
+        #expect(!taste.allows(card("f", creator: "z", node: subTopics[0])))
+        // The mute lapses with the marks: after `tasteNearBlockedDays` any later signal re-reads it.
+        let later = now.addingTimeInterval((Tuning.tasteNearBlockedDays + 1) * day)
+        let other = card("g", creator: "g", node: subTopics[0], topic: .music)
+        taste.record(.liked, item: other, features: TasteItemFeatures(item: other, tree: tree), fit: .comfort, tree: tree, now: later)
+        #expect(taste.notInterestedTopics.isEmpty, "the mute lapses with its marks")
+        #expect(taste.allows(card("h", creator: "h", node: subTopics[1])))
+    }
+
+    /// Engine audit A4: one tap on one story is about the story, not its outlet.
+    @Test func aNewsNotInterestedDoesNotBlockTheOutlet() {
+        var taste = FeedTaste()
+        taste.record(.notInterested, item: news("n1", creator: "Some Outlet", topic: .politics))
+        #expect(taste.notInterestedCreators.isEmpty, "a news card's creator is its outlet")
+        #expect(taste.allows(news("n2", creator: "Some Outlet", topic: .sports)))
+        #expect(taste.affinity(for: .politics) == Tuning.feedTasteNotInterestedDelta)
     }
 
     @Test func practiceCardsAreNotATaste() {
@@ -282,7 +326,11 @@ struct FeedEngineTests {
     @Test func exitSignalsAreDecidedFromDwellAndWatchTime() {
         let short = video("a", creator: "c", duration: 40)
         #expect(FeedSignal.onExit(item: short, dwellSeconds: 0.5, watchedSeconds: 0.5) == .skippedFast)
-        #expect(FeedSignal.onExit(item: short, dwellSeconds: 30, watchedSeconds: 20) == .watched(fraction: 0.5))
+        // Attention is read over min(window, 30 s): 20 s of a 40 s window is 20/30, not 0.5.
+        #expect(FeedSignal.onExit(item: short, dwellSeconds: 30, watchedSeconds: 20)
+                == .watched(fraction: 20 / min(40, Tuning.tasteAttentionFullSeconds)))
+        #expect(FeedSignal.onExit(item: short, dwellSeconds: 40, watchedSeconds: Tuning.tasteAttentionFullSeconds)
+                == .watched(fraction: 1), "a full 30 s on a card with a longer window is a full watch")
         #expect(FeedSignal.onExit(item: news("n"), dwellSeconds: 30, watchedSeconds: nil) == nil)
         #expect(FeedSignal.onExit(item: news("n"), dwellSeconds: 0.2, watchedSeconds: nil) == .skippedFast)
         #expect(FeedSignal.onExit(item: insert("q", kind: .quickCheck), dwellSeconds: 0.1, watchedSeconds: nil) == nil)

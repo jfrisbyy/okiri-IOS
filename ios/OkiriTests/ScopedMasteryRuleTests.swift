@@ -10,7 +10,7 @@ struct ScopedMasteryRuleTests {
         let store = AppStore(persistence: nil, languageRegistry: [.french, .synthetic("es")], allowsSyntheticLanguages: true)
         let id = "present-er-verbs"
         store.foundationContent = EngineFixtures.syntheticContent(for: [id])
-        store.concepts = [EngineFixtures.mastered(id)]
+        store.concepts = [EngineFixtures.earned(id)]
         store.recordConceptAnswer(conceptId: id, correct: true, evidence: [.recognition, .recall], now: now,
                                   originalDayKey: "2027-01-10")
         #expect(store.masteryNeeds(id) == [.productive, .anotherDay])
@@ -39,14 +39,21 @@ struct ScopedMasteryRuleTests {
 
     @Test func recognitionOnlyNeedsTwoRecognitionDaysAndTheEarnLine() {
         let id = "recognition-only-fixture"
-        var concept = EngineFixtures.mastered(id)
+        var concept = EngineFixtures.earned(id)
         concept.productive = false
         concept.proof.record([.recognition], dayKey: "2027-01-10")
-        concept.proof.record([.recall, .productive], dayKey: "2027-01-11")
         #expect(MasteryRule.needs(concept) == [.anotherDay])
-        concept.proof.record([.recognition], dayKey: "2027-01-11")
+        // A typed answer on the second day is at least a recognition there (engine audit E3):
+        // it books recognition proof through the entry point, and "another day" counts
+        // every correct day.
+        concept.applyMasteryAnswer(correct: true, weight: 1, isCheckIn: false, untested: false,
+                                   evidence: [.recall, .productive], at: now.addingTimeInterval(EngineFixtures.day),
+                                   dayKey: "2027-01-11")
+        #expect(concept.proof.recognitionDays == ["2027-01-10", "2027-01-11"])
         #expect(concept.isProvenMastered)
+        // Below the earn line with nothing held, the estimate is what is missing again.
         concept.alpha = 1
+        concept.holdsMastery = false
         #expect(MasteryRule.needs(concept) == [.estimate])
     }
 
@@ -93,10 +100,10 @@ struct ScopedMasteryRuleTests {
     }
 
     @Test func mergingTheSameConceptPreservesProofAndAnEarnedStampWithoutAddingCounts() {
-        var account = EngineFixtures.mastered("synthetic-concept")
+        var account = EngineFixtures.earned("synthetic-concept")
         account.applyMasteryAnswer(correct: true, weight: 1, isCheckIn: false, untested: false,
                                    evidence: [.recognition], at: now, dayKey: "2027-01-10")
-        var device = EngineFixtures.mastered(account.id)
+        var device = EngineFixtures.earned(account.id)
         let later = now.addingTimeInterval(EngineFixtures.day)
         device.applyMasteryAnswer(correct: true, weight: 1, isCheckIn: false, untested: false,
                                   evidence: [.recall, .productive], at: later, dayKey: "2027-01-11")

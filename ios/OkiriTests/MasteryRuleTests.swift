@@ -66,6 +66,9 @@ struct MasteryRuleTests {
     @Test func masteredNeedsTheEstimateNoSeedAndTheProof() {
         var concept = EngineFixtures.mastered("c1", category: .vocabulary)
         #expect(concept.state == .mastered && !concept.isProvenMastered, "believed is not proven")
+        #expect(MasteryRule.needs(concept) == [.estimate, .recognition, .recall, .anotherDay],
+                "the engine believes it, but the earn line wants \(Tuning.masteryEarnMinObservations) answered observations, not \(concept.observationCount)")
+        concept.observationCount = Tuning.masteryEarnMinObservations
         #expect(MasteryRule.needs(concept) == [.recognition, .recall, .anotherDay])
         concept.proof.record([.recognition, .recall], dayKey: "2027-01-15")
         concept.proof.record([.recognition], dayKey: "2027-01-16")
@@ -129,16 +132,17 @@ struct MasteryRuleTests {
 
     @Test func theLessonPathProvesAndLevelsUpThroughRecordAnswer() throws {
         let s = store(["present-er-verbs", "everyday-vocab"])
-        // Day 1: recognition and a typed answer on each; day 2: the same again.
+        // Day 1: recognition and typed answers on each; day 2: the same again. Six answers a
+        // day, so the two days together carry the answered weight the earn line asks for
+        // (`Tuning.masteryEarnMinObservations`).
+        let formats: [AnswerFormat] = [.multipleChoice, .fillBlank, .translation, .multipleChoice, .fillBlank, .translation]
         for d in 0..<2 {
             let when = now.addingTimeInterval(Double(d) * day)
             for cid in ["present-er-verbs", "everyday-vocab"] {
-                s.recordAnswer(gapId: try firstGap(s, cid, 0), correct: true, format: .multipleChoice,
-                               firstTry: true, isCheckIn: false, now: when)
-                s.recordAnswer(gapId: try firstGap(s, cid, 1), correct: true, format: .fillBlank,
-                               firstTry: true, isCheckIn: false, now: when)
-                s.recordAnswer(gapId: try firstGap(s, cid, 2), correct: true, format: .translation,
-                               firstTry: true, isCheckIn: false, now: when)
+                for (n, format) in formats.enumerated() {
+                    s.recordAnswer(gapId: try firstGap(s, cid, n % 4), correct: true, format: format,
+                                   firstTry: true, isCheckIn: false, now: when)
+                }
             }
         }
         #expect(s.concept("present-er-verbs")?.isProvenMastered == true)
@@ -154,8 +158,11 @@ struct MasteryRuleTests {
         for d in 0..<2 {
             let when = now.addingTimeInterval(Double(d) * day)
             for cid in ["present-er-verbs", "everyday-vocab"] {
-                for n in 0..<3 {
-                    s.recordAnswer(gapId: try firstGap(s, cid, n), correct: true, format: n == 0 ? .multipleChoice : .arrange,
+                // Six answers a day (recognition and arranged recall, never a typed use) so the
+                // answered weight reaches the earn line's floor.
+                for n in 0..<6 {
+                    s.recordAnswer(gapId: try firstGap(s, cid, n % 4), correct: true,
+                                   format: n % 3 == 0 ? .multipleChoice : .arrange,
                                    firstTry: true, isCheckIn: false, now: when)
                 }
             }
@@ -182,8 +189,9 @@ struct MasteryRuleTests {
         s.recordAnswer(gapId: try firstGap(s, "present-er-verbs", 2), correct: true, format: .arrange,
                        firstTry: true, isCheckIn: false, now: next)
         s.recordSceneJudgement(.correctUse(form: "x", confirmedByModel: false), conceptId: "present-er-verbs", now: next)
-        // Wave 2: the earn line is 0.85, so the estimate needs a few more right answers.
-        for _ in 0..<3 {
+        // The earn line is 0.85 on at least `Tuning.masteryEarnMinObservations` of answered
+        // weight, so the estimate needs a good run more right answers.
+        for _ in 0..<12 {
             s.recordConceptCheck(conceptId: "present-er-verbs", format: .multipleChoice, correct: true, now: next)
         }
         let concept = try #require(s.concept("present-er-verbs"))

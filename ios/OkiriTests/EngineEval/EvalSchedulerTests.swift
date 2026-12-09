@@ -132,7 +132,7 @@ struct EvalSchedulerTests {
         ok = EvalScorecard.within(Self.area, "R-recall-late", lateRecall, (target - 0.07)...(target + 0.07),
                                   "observed recall at reviews 5+ (runaway intervals show here)") && ok
         ok = EvalScorecard.atMost(Self.area, "R-ece", ece, 0.08, "calibration error of the engine's predicted recall") && ok
-        evalExpect(ok, known: "ENG-FSRS", "scheduler recall: overall \(overall), early \(earlyRecall), late \(lateRecall), ECE \(ece)")
+        evalExpect(ok, "scheduler recall: overall \(overall), early \(earlyRecall), late \(lateRecall), ECE \(ece)")
     }
 
     @Test("Answering the same item twice in one sitting does not space it")
@@ -147,7 +147,7 @@ struct EvalSchedulerTests {
         let ratio = again.stability / before
         let ok = EvalScorecard.atMost(Self.area, "R-same-session", ratio, 1.25,
                                       "stability growth from a second correct answer 60 s after the first")
-        evalExpect(ok, known: "ENG-FSRS-CRAM", "same-session repeat grew stability ×\(ratio)")
+        evalExpect(ok, "same-session repeat grew stability ×\(ratio)")
     }
 
     @Test("Successes never shrink stability; a miss always comes back sooner than a hit")
@@ -170,6 +170,6 @@ struct EvalSchedulerTests {
         }
         let rate = Double(violations) / Double(checked)
         let ok = EvalScorecard.atMost(Self.area, "R-monotone", rate, 0, "share of reviews where a success shrinks stability or a miss is not sooner")
-        evalExpect(ok, known: "ENG-FSRS-MONO", "monotonicity violations \(violations)/\(checked)")
+        evalExpect(ok, "monotonicity violations \(violations)/\(checked)")
     }
 }

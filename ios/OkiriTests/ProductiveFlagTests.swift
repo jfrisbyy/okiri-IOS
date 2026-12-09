@@ -56,7 +56,7 @@ struct ProductiveFlagTests {
         #expect(MasteryRule.missingProof(proof, category: .vocabulary) == [.recall])
 
         // Through the concept: needs, mastery and the hysteresis hold all read the flag (xx concept).
-        var concept = EngineFixtures.mastered("xx-recognised-form", category: .grammar)
+        var concept = EngineFixtures.earned("xx-recognised-form", category: .grammar)
         concept.proof = proof
         #expect(!concept.isProvenMastered)
         concept.productive = false
@@ -74,7 +74,10 @@ struct ProductiveFlagTests {
             let when = now.addingTimeInterval(Double(d) * day)
             for cid in ["passe-simple", "present-er-verbs"] {
                 let gaps = s.gaps(forConcept: cid).sorted { $0.id < $1.id }
-                for n in 0..<4 {
+                // Six answers a sitting: three sittings carry the answered weight the earn line
+                // asks for (`Tuning.masteryEarnMinObservations`) at the multiple-choice weight.
+                for n in 0..<6 {
+                    let n = n % gaps.count
                     s.recordAnswer(gapId: try #require(gaps.indices.contains(n) ? gaps[n].id : nil), correct: true,
                                    format: .multipleChoice, firstTry: true, isCheckIn: false, now: when)
                 }

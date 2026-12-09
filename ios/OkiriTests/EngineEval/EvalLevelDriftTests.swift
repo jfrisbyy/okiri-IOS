@@ -109,6 +109,49 @@ struct EvalLevelDriftTests {
         }
         var ok = EvalScorecard.atMost(Self.area, "L-steady-changes", changes.max() ?? 0, 2, "most band changes in 30 days for a correctly placed A2 learner")
         ok = EvalScorecard.atLeast(Self.area, "L-steady-end", Double(endWithin1) / Double(seeds.count), 1.0, "ends within one band of A2") && ok
-        evalExpect(ok, known: "ENG-LEVEL-STEADY", "steady A2: changes \(changes), end within one band \(endWithin1)")
+        evalExpect(ok, "steady A2: changes \(changes), end within one band \(endWithin1)")
+    }
+
+    // MARK: The ability rule on its own evidence
+
+    /// The level `AbilityEstimate` reads after `answers` COLD answers (a check-in, a
+    /// probe, a graded feed card: nothing just taught) from a learner of fixed true
+    /// level, starting at `start`. Each item sits at the band the engine currently
+    /// reads, or one above it every `stretchEvery`-th item (the feed's stretch zone).
+    /// The lesson loop above cannot show this: inside Foundation it serves A1 items
+    /// to everyone, so it holds no evidence about any other band.
+    static func ruleTrace(truth: CEFRLevel, start: CEFRLevel, answers: Int, stretchEvery: Int, seed: UInt64) -> CEFRLevel {
+        var rng = SeededGenerator(seed: seed)
+        var theta = Tuning.placementTheta(for: start)
+        var level = start
+        for i in 0..<answers {
+            let stretch = stretchEvery > 0 && i % stretchEvery == stretchEvery - 1
+            let band = stretch ? (CEFRLevel.allCases.first { $0.order == level.order + 1 } ?? level) : level
+            let d = band.order - truth.order
+            let knows = d < 0 ? 0.95 : d == 0 ? 0.80 : d == 1 ? 0.20 : 0.03
+            let correct = rng.uniform() < 0.25 + 0.75 * knows
+            theta = AbilityEstimate.updated(theta: theta, correct: correct, level: band,
+                                            difficulty: Tuning.irtDifficulty(for: band), independence: .cold)
+            level = ConceptSelector.level(forTheta: theta, previous: level)
+        }
+        return level
+    }
+
+    @Test("The ability rule follows cold evidence: down when over-placed, up on stretch items, never up on its own band")
+    func abilityRuleOnColdEvidence() {
+        let seeds: [UInt64] = Array(1...40)
+        // True A1 read as B1, served cold items at the level the engine reads: 60 answers.
+        let down = EvalStats.share(seeds) { Self.ruleTrace(truth: .A1, start: .B1, answers: 60, stretchEvery: 0, seed: $0).order <= CEFRLevel.A2.order }
+        // True B1 read as A1, one item in four a band above the reading: 160 answers.
+        let up = EvalStats.share(seeds) { Self.ruleTrace(truth: .B1, start: .A1, answers: 160, stretchEvery: 4, seed: $0) == .B1 }
+        // True A2 read as A2, the same mix for 600 answers: must still read A2 (no inflation).
+        let steady = EvalStats.share(seeds) { Self.ruleTrace(truth: .A2, start: .A2, answers: 600, stretchEvery: 4, seed: $0) == .A2 }
+        // True A2 answering ONLY A2 items at their own rate for 600 answers never reads B1.
+        let ownBand = EvalStats.share(seeds) { Self.ruleTrace(truth: .A2, start: .A2, answers: 600, stretchEvery: 0, seed: $0).order <= CEFRLevel.A2.order }
+        var ok = EvalScorecard.atLeast(Self.area, "L-rule-over-down-60", down, 0.8, "true A1 read as B1 reads ≤ A2 within 60 cold answers at the level read")
+        ok = EvalScorecard.atLeast(Self.area, "L-rule-under-up-160", up, 0.8, "true B1 read as A1 reads B1 within 160 cold answers, one in four a band above") && ok
+        ok = EvalScorecard.atLeast(Self.area, "L-rule-steady-600", steady, 0.9, "true A2 still reads A2 after 600 cold answers, one in four a band above") && ok
+        ok = EvalScorecard.atLeast(Self.area, "L-rule-no-inflation", ownBand, 1.0, "true A2 on A2 items only never reads above A2 in 600 answers") && ok
+        evalExpect(ok, "ability rule on cold evidence: down \(down), up \(up), steady \(steady), own band \(ownBand)")
     }
 }

@@ -498,8 +498,9 @@ struct ConceptSelectorTests {
             #expect(!item.reason.isEmpty, "\(item.gapId) carries a reason")
             #expect(item.role == .review)
         }
-        // Weakest first: frontier-* (r=0.40, fresh) before done-* (r=0.64).
-        #expect(output.gapIds == g.frontierGapIds + g.doneGapIds)
+        // Engine audit B6: answered items first, weakest first (done-*); the never-answered
+        // frontier-* items come after them however low their nominal recall.
+        #expect(output.gapIds == g.doneGapIds + g.frontierGapIds)
         #expect(output.headline == "Reviewing: Vocabulary")
         #expect(output.request.scopeName == "Vocabulary")
     }
@@ -513,7 +514,8 @@ struct ConceptSelectorTests {
         let ids = ["root-0", "root-0", "blocked-0", "done-0", "retired", "does-not-exist", "root-0"]
         let output = ConceptSelector(store: g.store).select(.scoped(ids, name: "Mixed", now: now))
 
-        #expect(output.gapIds == ["root-0", "done-0"], "dedupe, drop blocked + resting mastered + unknown, weakest first")
+        #expect(output.gapIds == ["done-0", "root-0"],
+                "dedupe, drop blocked + resting mastered + unknown; answered (done-0) before never-answered (root-0)")
 
         // A mastered gap whose schedule wants a check is practicable again (B3).
         g.store.gaps.append(EngineFixtures.gap("lapsing", concept: g.root, due: now.addingTimeInterval(-EngineFixtures.day),
@@ -735,16 +737,18 @@ struct ConceptSelectorTests {
         #expect(output.checkInItems.map { $0.gapId } == ["known-0"], "practised material still returns as ONE check-in")
         #expect(output.items.count == Tuning.lessonSize)
         let review = output.items.filter { $0.role == .review }.map { $0.gapId }
-        #expect(Array(review.prefix(reserved)) == Array(unaskedIds.prefix(reserved)),
+        // The saved words are practised and overdue, so the reservation is capped at half.
+        let unaskedSlots = max(1, reserved / 2)
+        #expect(Array(review.prefix(unaskedSlots)) == Array(unaskedIds.prefix(unaskedSlots)),
                 "the reserved review slots go to the mastered concept's unasked items, ahead of older review")
-        // What is left of the lesson after the spine, the check-in and the reserved
-        // slots goes to oldest-first review again.
+        // What is left of the lesson after the spine, the check-in and the reserved slots
+        // goes to practised, overdue review, weakest first (the longest overdue here).
         let spineAndCheckIns = output.items.filter { $0.role == .target || $0.role == .checkIn }.count
-        let rest = Tuning.lessonSize - spineAndCheckIns - reserved
+        let rest = Tuning.lessonSize - spineAndCheckIns - unaskedSlots
         #expect(rest >= 1, "the fixture leaves at least one slot past the reserved ones")
-        #expect(Array(review.dropFirst(reserved)) == Array(savedIds.prefix(rest)),
-                "capped at the reserved slots: the next slots are the oldest due review again")
-        #expect(!review.contains(unaskedIds[reserved]), "the unasked item past the reserved slots waits for the next lesson")
+        #expect(Array(review.dropFirst(unaskedSlots)) == Array(savedIds.prefix(rest)),
+                "the slots past the reservation are the weakest overdue review, ahead of the other unasked items")
+        #expect(!review.contains(unaskedIds[unaskedSlots]), "the unasked item past the reserved slots waits for the next lesson")
     }
 
     /// A consolidation day (nothing left to teach) let check-ins take every slot, so

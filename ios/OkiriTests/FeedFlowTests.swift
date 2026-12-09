@@ -410,7 +410,13 @@ struct FeedFlowTests {
         for (a, b) in zip(counted, counted.dropFirst()) {
             #expect(a.kind.isContent || b.kind.isContent, "no two inserts in a row after a prune")
         }
-        #expect(!model.items.dropFirst(model.currentIndex + 1).contains { $0.source.creatorKey == first.source.creatorKey })
+        // Engine audit A4: every card of this fixture is NEWS, and a news card's creator is its
+        // outlet. One "not interested" on one story is about the story's topic, so the outlet's
+        // other stories stay (a video channel is still turned down; see
+        // FeedEngineTests.notInterestedTurnsDownTheCreatorAndEventuallyTheTopic).
+        #expect(first.kind == .news)
+        #expect(!model.taste.notInterestedCreators.contains(first.source.creatorKey), "the outlet is not blocked")
+        #expect(model.taste.allows(first), "one tap does not mute the story's topic either")
     }
 
     @Test(arguments: TargetLanguageConfig.testRuns)

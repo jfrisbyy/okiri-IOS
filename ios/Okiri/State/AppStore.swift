@@ -1654,6 +1654,7 @@ final class AppStore {
         let g = grade ?? (correct ? .good : .again)
         let checkIn = isCheckIn ?? (concept(gap.conceptId)?.state == .mastered)
 
+        let firstAnswer = gap.reviewCount == 0
         let spacedAnswer = gap.fsrs.map { $0.reps == 0 || FSRS.spacingCredit(retrievability: FSRS.retrievability(state: $0, now: now)) >= Tuning.gapMasterySpacingCredit } ?? true
         gap.fsrs = FSRS.review(state: gap.fsrs, grade: g, now: now)
         gap.lastReviewedAt = now
@@ -1667,6 +1668,8 @@ final class AppStore {
         // the streak whether or not the answer was right (`recordLearningActivity`).
         masteryDays.insert(dayKey(now))
 
+        let levelEvidence: AbilityEstimate.Independence =
+            (checkIn || format == .probe) ? .cold : firstAnswer ? .justTaught : spacedAnswer ? .spaced : .sameSitting
         if correct {
             gap.consecutiveCorrect += 1
             // The working level follows the evidence (`AbilityEstimate`, engine audit
@@ -1674,7 +1677,8 @@ final class AppStore {
             // and a correct answer never carries ability past the centre of the item's
             // own band, so easy material answered well is not a promotion.
             abilityTheta = AbilityEstimate.updated(theta: abilityTheta, correct: true,
-                                                   level: gap.cefrLevel, difficulty: gap.irtDifficulty)
+                                                   level: gap.cefrLevel, difficulty: gap.irtDifficulty,
+                                                   independence: levelEvidence)
             // Engine audit B11: the badge is not earned inside one sitting. The streak's
             // closing answer must be a spaced one (`FSRS.spacingCredit`).
             if gap.consecutiveCorrect >= Tuning.gapMasteryStreak && gap.masteredAt == nil && spacedAnswer {
@@ -1683,7 +1687,8 @@ final class AppStore {
         } else {
             gap.consecutiveCorrect = 0
             abilityTheta = AbilityEstimate.updated(theta: abilityTheta, correct: false,
-                                                   level: gap.cefrLevel, difficulty: gap.irtDifficulty)
+                                                   level: gap.cefrLevel, difficulty: gap.irtDifficulty,
+                                                   independence: levelEvidence)
         }
         if g == .again {
             // A lapse un-masters: the badge is earned again with a fresh streak.

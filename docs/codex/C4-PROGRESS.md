@@ -43,7 +43,7 @@
 [x] 39. jam — 15 independently checked pieces.
 [ ] 40. pcm — verify 15–30 eligible pieces.
 [ ] 41. so — verify 15–30 eligible pieces.
-[ ] 42. tw — verify 15–30 eligible pieces.
+[x] 42. tw — 18 independently checked pieces.
 [ ] 43. kea — verify 15–30 eligible pieces.
 [x] 44. ha — 15 independently checked pieces.
 [ ] 45. am — verify 15–30 eligible pieces.

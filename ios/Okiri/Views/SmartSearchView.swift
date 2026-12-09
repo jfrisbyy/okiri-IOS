@@ -63,9 +63,14 @@ enum SmartSearchKindStyle {
 struct SmartSearchView: View {
     let onClosed: () -> Void
     @Environment(AppStore.self) private var store
+    @Environment(AuthManager.self) private var auth
 
     var body: some View {
-        SmartSearchScreen(store: store, onClosed: onClosed)
+        SmartSearchScreen(store: store, account: {
+            if auth.isLoading || auth.isSigningOut { return .unavailable }
+            if let id = auth.user?.id { return .signedIn(id) }
+            return .guest
+        }, onClosed: onClosed)
     }
 }
 
@@ -79,6 +84,7 @@ private struct SmartSearchScreen: View {
     @State private var expanded = false
     /// The page has faded in.
     @State private var shown = false
+    @State private var closing = false
     @FocusState private var fieldFocused: Bool
 
     @State private var watch: SmartSearchWatchRequest? = nil
@@ -88,8 +94,8 @@ private struct SmartSearchScreen: View {
     @State private var conceptSheet: SmartSearchConceptRequest? = nil
     @State private var wordSheet: SmartSearchSaveRequest? = nil
 
-    init(store: AppStore, onClosed: @escaping () -> Void) {
-        _model = State(initialValue: SmartSearchModel(store: store))
+    init(store: AppStore, account: @escaping () -> SmartSearchModel.Account, onClosed: @escaping () -> Void) {
+        _model = State(initialValue: SmartSearchModel(store: store, account: account))
         self.onClosed = onClosed
     }
 
@@ -105,6 +111,14 @@ private struct SmartSearchScreen: View {
             .padding(.top, Space.xs)
         }
         .onAppear(perform: appear)
+        .onChange(of: model.currentContext) {
+            model.synchronizeContext()
+            watch = nil
+            webPage = nil
+            original = nil
+            conceptSheet = nil
+            wordSheet = nil
+        }
         .modifier(SmartSearchPresentations(store: store, watch: $watch, webPage: $webPage, original: $original,
                                            originalTitle: originalTitle, conceptSheet: $conceptSheet,
                                            wordSheet: $wordSheet))
@@ -128,13 +142,16 @@ private struct SmartSearchScreen: View {
             ScrollView { SmartSearchShimmer().padding(.horizontal, Space.lg) }
                 .scrollIndicators(.hidden)
         case .results:
-            SmartSearchResultsList(model: model, onOpen: openRow(_:), onOpenSource: openSource(_:))
+            let generation = model.generation
+            SmartSearchResultsList(model: model, onOpen: { openRow($0, generation: generation) },
+                                   onOpenSource: { openSource($0, generation: generation) })
         }
     }
 
     // MARK: Open and close
 
     private func appear() {
+        guard !expanded, !closing else { return }
         // Reduce Motion: no width animation; the field is simply there and the page cross-fades.
         if reduceMotion {
             expanded = true
@@ -144,11 +161,13 @@ private struct SmartSearchScreen: View {
         withAnimation(.easeOut(duration: Tuning.smartSearchExpandSeconds)) { shown = true }
         Task { @MainActor in
             try? await Task.sleep(nanoseconds: UInt64(Tuning.smartSearchExpandSeconds * 1_000_000_000))
-            fieldFocused = true
+            if !closing { fieldFocused = true }
         }
     }
 
     private func close() {
+        guard !closing else { return }
+        closing = true
         fieldFocused = false
         model.close()
         if !reduceMotion {
@@ -163,10 +182,10 @@ private struct SmartSearchScreen: View {
 
     // MARK: Rows
 
-    private func openRow(_ row: SmartSearchResult) {
+    private func openRow(_ row: SmartSearchResult, generation: Int) {
+        guard model.canOpen(row, generation: generation) else { return }
         Haptics.tap()
         fieldFocused = false
-        model.didOpen(row)
         switch row.target {
         case .video(let v):
             watch = SmartSearchWatchRequest(video: YTVideo(videoId: v.videoId, title: v.title, channel: v.channel,
@@ -174,6 +193,7 @@ private struct SmartSearchScreen: View {
                                                            views: 0),
                                             startAt: v.clipStart)
         case .web(let url, let site):
+            guard Self.httpsURL(url) else { return }
             webPage = SmartSearchWebRequest(url: url, site: site, title: row.title)
         case .original(let id, let url, let outlet):
             originalTitle = row.title
@@ -183,13 +203,14 @@ private struct SmartSearchScreen: View {
         case .libraryWord(let word):
             wordSheet = SmartSearchSaveRequest(word: word)
         case .savedClip(let id):
-            openSavedClip(id: id, title: row.title)
+            guard openSavedClip(id: id, title: row.title) else { return }
         }
+        model.didOpen(row, generation: generation)
     }
 
     /// A saved clip opens as the Profile grid opens it (`SavedClipDestination`).
-    private func openSavedClip(id: String, title: String) {
-        guard let clip = store.savedFeedItems.first(where: { $0.id == id }) else { return }
+    private func openSavedClip(id: String, title: String) -> Bool {
+        guard let clip = store.savedFeedItems.first(where: { $0.id == id }) else { return false }
         switch SavedClipDestination.of(clip) {
         case .video(let video, let startAt):
             watch = SmartSearchWatchRequest(video: video, startAt: startAt)
@@ -197,13 +218,20 @@ private struct SmartSearchScreen: View {
             webPage = SmartSearchWebRequest(url: url.absoluteString, site: SmartSearchText.site(of: url.absoluteString) ?? "",
                                             title: title)
         case .unavailable:
-            break
+            return false
         }
+        return true
     }
 
-    private func openSource(_ source: SmartSearchSource) {
+    private func openSource(_ source: SmartSearchSource, generation: Int) {
+        guard model.canOpen(source, generation: generation), Self.httpsURL(source.url) else { return }
         Haptics.tap()
         webPage = SmartSearchWebRequest(url: source.url, site: source.site, title: source.title)
+    }
+
+    private static func httpsURL(_ raw: String) -> Bool {
+        guard let url = URL(string: raw) else { return false }
+        return url.scheme?.lowercased() == "https" && url.host != nil
     }
 }
 

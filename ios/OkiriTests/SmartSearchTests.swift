@@ -501,6 +501,31 @@ private struct StubSources: SmartSearchSources {
     func originals(topicIds: [Int]) async -> [SmartSearchResult] { newsRows }
 }
 
+private actor DelayedSearchSources: SmartSearchSources {
+    private var videoCalls: [String: CheckedContinuation<[SmartSearchResult], Never>] = [:]
+
+    func videos(query: String, languageCode: String, installId: String) async -> [SmartSearchResult] {
+        await withCheckedContinuation { videoCalls["\(languageCode):\(query)"] = $0 }
+    }
+
+    func web(query: String, languageCode: String, level: CEFRLevel, answer: Bool,
+             installId: String) async -> SmartSearchWebOutcome { .results([], answer: nil) }
+
+    func originals(topicIds: [Int]) async -> [SmartSearchResult] { [] }
+
+    func waitForVideo(_ key: String) async -> Bool {
+        for _ in 0..<100 {
+            if videoCalls[key] != nil { return true }
+            try? await Task.sleep(for: .milliseconds(5))
+        }
+        return false
+    }
+
+    func releaseVideo(_ key: String, row: SmartSearchResult) {
+        videoCalls.removeValue(forKey: key)?.resume(returning: [row])
+    }
+}
+
 @MainActor
 struct SmartSearchModelTests {
     private func settle(_ model: SmartSearchModel) async {
@@ -530,7 +555,9 @@ struct SmartSearchModelTests {
         #expect(Set(model.page?.ranked.map(\.kind) ?? []) == [.video, .web, .news])
         #expect(model.recent.first?.query == "basketball")
 
-        if let news = model.page?.ranked.first(where: { $0.kind == .news }) { model.didOpen(news) }
+        if let news = model.page?.ranked.first(where: { $0.kind == .news }) {
+            model.didOpen(news, generation: model.generation)
+        }
         model.close()
         #expect(store.feedTaste.affinity(for: .sports) > before)
         #expect(history.activeTopicIds().contains(1203))
@@ -568,5 +595,70 @@ struct SmartSearchModelTests {
         model.submit(" a ")
         #expect(model.phase == .history)
         #expect(model.recent.isEmpty)
+    }
+
+    @Test func rapidSearchAcrossTargetsRejectsLateResultsAndPriorActions() async throws {
+        let store = AppStore(persistence: nil, languageRegistry: TargetLanguageConfig.testRuns)
+        let history = SearchHistoryStore(defaults: SS.defaults())
+        let sources = DelayedSearchSources()
+        var now = SS.now
+        let model = SmartSearchModel(store: store, sources: sources, historyStore: history,
+                                     tree: try SS.tree(), clock: { now })
+        let stale = SS.video("stale", title: "Old target", fallback: .sports)
+        let current = SS.video("current", title: "Current target", fallback: .music)
+        let firstKey = "\(store.currentTargetLanguage.code):first search"
+        model.submit("first search")
+        let oldGeneration = model.generation
+        #expect(await sources.waitForVideo(firstKey))
+
+        try #require(store.switchTargetLanguage(to: "xx", now: now))
+        model.submit("second search")
+        #expect(await sources.waitForVideo("xx:second search"))
+        now = now.addingTimeInterval(1)
+        await sources.releaseVideo("xx:second search", row: current)
+        await settle(model)
+        await sources.releaseVideo(firstKey, row: stale)
+        for _ in 0..<10 { await Task.yield() }
+
+        #expect(model.phase == .results)
+        #expect(model.page?.ranked.map(\.id) == [current.id])
+        #expect(model.recent.map(\.query) == ["second search"])
+        #expect(model.canOpen(current, generation: model.generation))
+        #expect(!model.canOpen(stale, generation: model.generation))
+        #expect(!model.canOpen(current, generation: oldGeneration))
+        model.close()
+        #expect(store.feedTaste.affinity(for: .sports) == 0)
+        #expect(!model.canOpen(current, generation: model.generation))
+    }
+
+    @Test func accountSwitchAndCloseDiscardUnfinishedSearches() async throws {
+        let store = AppStore(persistence: nil)
+        let history = SearchHistoryStore(defaults: SS.defaults())
+        let sources = DelayedSearchSources()
+        var account = SmartSearchModel.Account.guest
+        let tree = try SS.tree()
+        let model = SmartSearchModel(store: store, sources: sources, historyStore: history,
+                                     tree: tree, account: { account }, clock: { SS.now })
+        let row = SS.video("late", title: "Late response", fallback: .sports)
+        let initialKey = "\(store.currentTargetLanguage.code):guest query"
+        model.submit("guest query")
+        #expect(await sources.waitForVideo(initialKey))
+
+        account = .signedIn("synthetic-account")
+        model.synchronizeContext()
+        #expect(model.currentContext == nil, "record has not bound to the new account")
+        #expect(model.page == nil)
+        _ = store.beginSession(userId: "synthetic-account")
+        let nextKey = "\(store.currentTargetLanguage.code):signed in query"
+        model.submit("signed in query")
+        #expect(await sources.waitForVideo(nextKey))
+        model.close()
+        await sources.releaseVideo(initialKey, row: row)
+        await sources.releaseVideo(nextKey, row: row)
+        for _ in 0..<10 { await Task.yield() }
+
+        #expect(model.page == nil)
+        #expect(history.activeTopicIds(now: SS.now).isEmpty)
+        #expect(store.feedTaste.affinity(for: .sports) == 0)
     }
 }

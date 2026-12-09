@@ -16195,6 +16195,1846 @@
           "ask": "Jag vaknar tidigt men ligger kvar i sängen. — Where is the speaker after waking?"
         }
       ]
+    },
+    {
+      "id": "leisure-sports-vocab",
+      "category": "vocabulary",
+      "level": "A2",
+      "teaching": {
+        "rule": "Use spela for many sports, games and instruments, and gå på for attending a public event. A match is the competition itself, while a träning practises the skills. A förening is an organisation or club you can join.",
+        "examples": [
+          {
+            "fr": "Vi har träning på tisdagar.",
+            "en": "We have practice on Tuesdays.",
+            "note": "Use spela for many sports, games and instruments, and gå på for attending a public event. A match is the competition itself, while a träning practises the skills. A förening is an organisation or club you can join."
+          },
+          {
+            "fr": "Hon spelar en match på söndag.",
+            "en": "She plays a match on Sunday.",
+            "note": "Use spela for many sports, games and instruments, and gå på for attending a public event. A match is the competition itself, while a träning practises the skills. A förening is an organisation or club you can join."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Vi går på konsert ikväll.",
+            "en": "We are going to a concert tonight.",
+            "note": "Går på describes attending."
+          }
+        ],
+        "commonMistake": "Spela fotboll means play football; gå på fotboll can mean go to watch it. Check the action as well as the sport."
+      },
+      "items": [
+        {
+          "id": "leisure-sports-vocab.1",
+          "fr": "Vi har träning på tisdagar.",
+          "en": "We have practice on Tuesdays.",
+          "note": "Use spela for many sports, games and instruments, and gå på for attending a public event. A match is the competition itself, while a träning practises the skills. A förening is an organisation or club you can join.",
+          "ex": "Vi har träning på tisdagar.",
+          "exEn": "We have practice on Tuesdays.",
+          "blank": "träning",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "leisure-sports-vocab.2",
+          "fr": "Hon spelar en match på söndag.",
+          "en": "She plays a match on Sunday.",
+          "note": "Use spela for many sports, games and instruments, and gå på for attending a public event. A match is the competition itself, while a träning practises the skills. A förening is an organisation or club you can join.",
+          "ex": "Hon spelar en match på söndag.",
+          "exEn": "She plays a match on Sunday.",
+          "blank": "match",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "leisure-sports-vocab.3",
+          "fr": "Vi går på konsert ikväll.",
+          "en": "We are going to a concert tonight.",
+          "note": "Går på describes attending.",
+          "ex": "Vi går på konsert ikväll.",
+          "exEn": "We are going to a concert tonight.",
+          "blank": "konsert",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "leisure-sports-vocab.4",
+          "fr": "Min bror samlar på frimärken.",
+          "en": "My brother collects stamps.",
+          "note": "Use spela for many sports, games and instruments, and gå på for attending a public event. A match is the competition itself, while a träning practises the skills. A förening is an organisation or club you can join.",
+          "ex": "Min bror samlar på frimärken.",
+          "exEn": "My brother collects stamps.",
+          "blank": "frimärken",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "leisure-sports-vocab.5",
+          "fr": "Jag är med i en förening för löpare.",
+          "en": "I belong to a club for runners.",
+          "note": "Use spela for many sports, games and instruments, and gå på for attending a public event. A match is the competition itself, while a träning practises the skills. A förening is an organisation or club you can join.",
+          "ex": "Jag är med i en förening för löpare.",
+          "exEn": "I belong to a club for runners.",
+          "blank": "förening",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "leisure-sports-vocab.6",
+          "fr": "Ska vi spela schack efter maten?",
+          "en": "Shall we play chess after dinner?",
+          "note": "Use spela for many sports, games and instruments, and gå på for attending a public event. A match is the competition itself, while a träning practises the skills. A förening is an organisation or club you can join.",
+          "ex": "Ska vi spela schack efter maten?",
+          "exEn": "Shall we play chess after dinner?",
+          "blank": "schack",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "leisure-sports-vocab.7",
+          "fr": "Vi tar en promenad längs sjön.",
+          "en": "We take a walk along the lake.",
+          "note": "Use spela for many sports, games and instruments, and gå på for attending a public event. A match is the competition itself, while a träning practises the skills. A förening is an organisation or club you can join.",
+          "ex": "Vi tar en promenad längs sjön.",
+          "exEn": "We take a walk along the lake.",
+          "blank": "promenad",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "leisure-sports-vocab.8",
+          "fr": "De hyr skidor till turen.",
+          "en": "They rent skis for the trip.",
+          "note": "Use spela for many sports, games and instruments, and gå på for attending a public event. A match is the competition itself, while a träning practises the skills. A förening is an organisation or club you can join.",
+          "ex": "De hyr skidor till turen.",
+          "exEn": "They rent skis for the trip.",
+          "blank": "skidor",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "leisure-sports-vocab.9",
+          "fr": "Jag ser fram emot min simkurs.",
+          "en": "I am looking forward to my swimming course.",
+          "note": "Use spela for many sports, games and instruments, and gå på for attending a public event. A match is the competition itself, while a träning practises the skills. A förening is an organisation or club you can join.",
+          "ex": "Jag ser fram emot min simkurs.",
+          "exEn": "I am looking forward to my swimming course.",
+          "blank": "simkurs",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "leisure-sports-vocab.10",
+          "fr": "På helgen gillar vi att vandra.",
+          "en": "At weekends we like to hike.",
+          "note": "Use spela for many sports, games and instruments, and gå på for attending a public event. A match is the competition itself, while a träning practises the skills. A förening is an organisation or club you can join.",
+          "ex": "På helgen gillar vi att vandra.",
+          "exEn": "At weekends we like to hike.",
+          "blank": "vandra",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "leisure-sports-vocab.p1",
+          "fr": "Vi har träning på tisdagar.",
+          "en": "practice",
+          "ex": "Vi har träning på tisdagar.",
+          "exEn": "We have practice on Tuesdays.",
+          "options": [
+            "a prize ceremony",
+            "a final match",
+            "a break"
+          ],
+          "mode": "recognition",
+          "ask": "Vi har träning på tisdagar. — In this sentence, what does “träning” mean?"
+        },
+        {
+          "id": "leisure-sports-vocab.p2",
+          "fr": "Ska vi spela schack efter maten?",
+          "en": "chess",
+          "ex": "Ska vi spela schack efter maten?",
+          "exEn": "Shall we play chess after dinner?",
+          "options": [
+            "football",
+            "cards",
+            "tennis"
+          ],
+          "mode": "recognition",
+          "ask": "Ska vi spela schack efter maten? — In this sentence, what does “schack” mean?"
+        },
+        {
+          "id": "leisure-sports-vocab.p3",
+          "fr": "Publiken jublar när vårt lag gör mål.",
+          "en": "team",
+          "ex": "Publiken jublar när vårt lag gör mål.",
+          "exEn": "The crowd cheers when our team scores.",
+          "options": [
+            "referee",
+            "coach",
+            "spectator"
+          ],
+          "mode": "recognition",
+          "ask": "Publiken jublar när vårt lag gör mål. — In this sentence, what does “lag” mean?"
+        }
+      ]
+    },
+    {
+      "id": "describing-people",
+      "category": "vocabulary",
+      "level": "A2",
+      "teaching": {
+        "rule": "Use har for features like hair and eyes and är for characteristics such as lugn or vänlig. Before a noun the adjective can change with its gender and number. Distinguish what someone looks like from how they behave.",
+        "examples": [
+          {
+            "fr": "Min farbror har ett kort skägg.",
+            "en": "My uncle has a short beard.",
+            "note": "Use har for features like hair and eyes and är for characteristics such as lugn or vänlig. Before a noun the adjective can change with its gender and number. Distinguish what someone looks like from how they behave."
+          },
+          {
+            "fr": "Hon är tålmodig med barnen.",
+            "en": "She is patient with the children.",
+            "note": "Use har for features like hair and eyes and är for characteristics such as lugn or vänlig. Before a noun the adjective can change with its gender and number. Distinguish what someone looks like from how they behave."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Min granne har långt hår.",
+            "en": "My neighbour has long hair.",
+            "note": "Hår is a neuter noun here."
+          }
+        ],
+        "commonMistake": "Compare långt hår, which describes the hair, with en lång person, which describes the person's height."
+      },
+      "items": [
+        {
+          "id": "describing-people.1",
+          "fr": "Min farbror har ett kort skägg.",
+          "en": "My uncle has a short beard.",
+          "note": "Use har for features like hair and eyes and är for characteristics such as lugn or vänlig. Before a noun the adjective can change with its gender and number. Distinguish what someone looks like from how they behave.",
+          "ex": "Min farbror har ett kort skägg.",
+          "exEn": "My uncle has a short beard.",
+          "blank": "skägg",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "describing-people.2",
+          "fr": "Hon är tålmodig med barnen.",
+          "en": "She is patient with the children.",
+          "note": "Use har for features like hair and eyes and är for characteristics such as lugn or vänlig. Before a noun the adjective can change with its gender and number. Distinguish what someone looks like from how they behave.",
+          "ex": "Hon är tålmodig med barnen.",
+          "exEn": "She is patient with the children.",
+          "blank": "tålmodig",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "describing-people.3",
+          "fr": "Min granne har långt hår.",
+          "en": "My neighbour has long hair.",
+          "note": "Hår is a neuter noun here.",
+          "ex": "Min granne har långt hår.",
+          "exEn": "My neighbour has long hair.",
+          "blank": "långt",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "describing-people.4",
+          "fr": "Jag ser en vänlig kvinna vid dörren.",
+          "en": "I see a friendly woman at the door.",
+          "note": "Use har for features like hair and eyes and är for characteristics such as lugn or vänlig. Before a noun the adjective can change with its gender and number. Distinguish what someone looks like from how they behave.",
+          "ex": "Jag ser en vänlig kvinna vid dörren.",
+          "exEn": "I see a friendly woman at the door.",
+          "blank": "vänlig",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "describing-people.5",
+          "fr": "Han har bruna ögon.",
+          "en": "He has brown eyes.",
+          "note": "Use har for features like hair and eyes and är for characteristics such as lugn or vänlig. Before a noun the adjective can change with its gender and number. Distinguish what someone looks like from how they behave.",
+          "ex": "Han har bruna ögon.",
+          "exEn": "He has brown eyes.",
+          "blank": "bruna",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "describing-people.6",
+          "fr": "Min syster är lång för sin ålder.",
+          "en": "My sister is tall for her age.",
+          "note": "Use har for features like hair and eyes and är for characteristics such as lugn or vänlig. Before a noun the adjective can change with its gender and number. Distinguish what someone looks like from how they behave.",
+          "ex": "Min syster är lång för sin ålder.",
+          "exEn": "My sister is tall for her age.",
+          "blank": "lång",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "describing-people.7",
+          "fr": "Hon har lockigt hår.",
+          "en": "She has curly hair.",
+          "note": "Use har for features like hair and eyes and är for characteristics such as lugn or vänlig. Before a noun the adjective can change with its gender and number. Distinguish what someone looks like from how they behave.",
+          "ex": "Hon har lockigt hår.",
+          "exEn": "She has curly hair.",
+          "blank": "lockigt",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "describing-people.8",
+          "fr": "Vår lärare är lugn även när det är stökigt.",
+          "en": "Our teacher is calm even when it is noisy.",
+          "note": "Use har for features like hair and eyes and är for characteristics such as lugn or vänlig. Before a noun the adjective can change with its gender and number. Distinguish what someone looks like from how they behave.",
+          "ex": "Vår lärare är lugn även när det är stökigt.",
+          "exEn": "Our teacher is calm even when it is noisy.",
+          "blank": "lugn",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "describing-people.9",
+          "fr": "Jag känner igen hans mörka glasögon.",
+          "en": "I recognise his dark glasses.",
+          "note": "Use har for features like hair and eyes and är for characteristics such as lugn or vänlig. Before a noun the adjective can change with its gender and number. Distinguish what someone looks like from how they behave.",
+          "ex": "Jag känner igen hans mörka glasögon.",
+          "exEn": "I recognise his dark glasses.",
+          "blank": "glasögon",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "describing-people.10",
+          "fr": "Barnet har fräknar på näsan.",
+          "en": "The child has freckles on their nose.",
+          "note": "Use har for features like hair and eyes and är for characteristics such as lugn or vänlig. Before a noun the adjective can change with its gender and number. Distinguish what someone looks like from how they behave.",
+          "ex": "Barnet har fräknar på näsan.",
+          "exEn": "The child has freckles on their nose.",
+          "blank": "fräknar",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "describing-people.p1",
+          "fr": "Hon är tålmodig med barnen.",
+          "en": "patient",
+          "ex": "Hon är tålmodig med barnen.",
+          "exEn": "She is patient with the children.",
+          "options": [
+            "impatient",
+            "forgetful",
+            "strict"
+          ],
+          "mode": "recognition",
+          "ask": "Hon är tålmodig med barnen. — In this sentence, what does “tålmodig” mean?"
+        },
+        {
+          "id": "describing-people.p2",
+          "fr": "Min granne har ___ hår.",
+          "en": "långt",
+          "ex": "Min granne har långt hår.",
+          "exEn": "My neighbour has long hair.",
+          "options": [
+            "lång",
+            "långa",
+            "långe"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Swedish sentence for “My neighbour has long hair.”: Min granne har ___ hår."
+        },
+        {
+          "id": "describing-people.p3",
+          "fr": "Vår nya granne är hjälpsam och bär ofta våra kassar.",
+          "en": "helpful",
+          "ex": "Vår nya granne är hjälpsam och bär ofta våra kassar.",
+          "exEn": "Our new neighbour is helpful and often carries our bags.",
+          "options": [
+            "shy",
+            "careless",
+            "jealous"
+          ],
+          "mode": "recognition",
+          "ask": "Vår nya granne är hjälpsam och bär ofta våra kassar. — In this sentence, what does “hjälpsam” mean?"
+        }
+      ]
+    },
+    {
+      "id": "feelings-vocab",
+      "category": "vocabulary",
+      "level": "A2",
+      "teaching": {
+        "rule": "Describe a feeling with jag är or jag känner mig and an adjective. Bli can mark a change, as in jag blev glad. The preposition can help name the cause: rädd för, stolt över and nöjd med.",
+        "examples": [
+          {
+            "fr": "Jag känner mig orolig inför provet.",
+            "en": "I feel worried about the test.",
+            "note": "Describe a feeling with jag är or jag känner mig and an adjective. Bli can mark a change, as in jag blev glad. The preposition can help name the cause: rädd för, stolt över and nöjd med."
+          },
+          {
+            "fr": "Vi är stolta över resultatet.",
+            "en": "We are proud of the result.",
+            "note": "Describe a feeling with jag är or jag känner mig and an adjective. Bli can mark a change, as in jag blev glad. The preposition can help name the cause: rädd för, stolt över and nöjd med."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Hon blev lättad när bussen kom.",
+            "en": "She felt relieved when the bus arrived.",
+            "note": "Blev signals a change of state."
+          }
+        ],
+        "commonMistake": "Jag känner mig orolig names a feeling; jag känner en granne means I know a neighbour. The reflexive pronoun matters."
+      },
+      "items": [
+        {
+          "id": "feelings-vocab.1",
+          "fr": "Jag känner mig orolig inför provet.",
+          "en": "I feel worried about the test.",
+          "note": "Describe a feeling with jag är or jag känner mig and an adjective. Bli can mark a change, as in jag blev glad. The preposition can help name the cause: rädd för, stolt över and nöjd med.",
+          "ex": "Jag känner mig orolig inför provet.",
+          "exEn": "I feel worried about the test.",
+          "blank": "orolig",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "feelings-vocab.2",
+          "fr": "Vi är stolta över resultatet.",
+          "en": "We are proud of the result.",
+          "note": "Describe a feeling with jag är or jag känner mig and an adjective. Bli can mark a change, as in jag blev glad. The preposition can help name the cause: rädd för, stolt över and nöjd med.",
+          "ex": "Vi är stolta över resultatet.",
+          "exEn": "We are proud of the result.",
+          "blank": "stolta",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "feelings-vocab.3",
+          "fr": "Hon blev lättad när bussen kom.",
+          "en": "She felt relieved when the bus arrived.",
+          "note": "Blev signals a change of state.",
+          "ex": "Hon blev lättad när bussen kom.",
+          "exEn": "She felt relieved when the bus arrived.",
+          "blank": "lättad",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "feelings-vocab.4",
+          "fr": "Jag är rädd för stora hundar.",
+          "en": "I am afraid of large dogs.",
+          "note": "Describe a feeling with jag är or jag känner mig and an adjective. Bli can mark a change, as in jag blev glad. The preposition can help name the cause: rädd för, stolt över and nöjd med.",
+          "ex": "Jag är rädd för stora hundar.",
+          "exEn": "I am afraid of large dogs.",
+          "blank": "rädd",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "feelings-vocab.5",
+          "fr": "Han blev besviken när filmen ställdes in.",
+          "en": "He was disappointed when the film was cancelled.",
+          "note": "Describe a feeling with jag är or jag känner mig and an adjective. Bli can mark a change, as in jag blev glad. The preposition can help name the cause: rädd för, stolt över and nöjd med.",
+          "ex": "Han blev besviken när filmen ställdes in.",
+          "exEn": "He was disappointed when the film was cancelled.",
+          "blank": "besviken",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "feelings-vocab.6",
+          "fr": "Vi känner oss trygga här.",
+          "en": "We feel safe here.",
+          "note": "Describe a feeling with jag är or jag känner mig and an adjective. Bli can mark a change, as in jag blev glad. The preposition can help name the cause: rädd för, stolt över and nöjd med.",
+          "ex": "Vi känner oss trygga här.",
+          "exEn": "We feel safe here.",
+          "blank": "trygga",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "feelings-vocab.7",
+          "fr": "Hon är nöjd med sitt arbete.",
+          "en": "She is pleased with her work.",
+          "note": "Describe a feeling with jag är or jag känner mig and an adjective. Bli can mark a change, as in jag blev glad. The preposition can help name the cause: rädd för, stolt över and nöjd med.",
+          "ex": "Hon är nöjd med sitt arbete.",
+          "exEn": "She is pleased with her work.",
+          "blank": "nöjd",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "feelings-vocab.8",
+          "fr": "Jag är nyfiken på slutet.",
+          "en": "I am curious about the ending.",
+          "note": "Describe a feeling with jag är or jag känner mig and an adjective. Bli can mark a change, as in jag blev glad. The preposition can help name the cause: rädd för, stolt över and nöjd med.",
+          "ex": "Jag är nyfiken på slutet.",
+          "exEn": "I am curious about the ending.",
+          "blank": "nyfiken",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "feelings-vocab.9",
+          "fr": "Han blev arg när glaset gick sönder.",
+          "en": "He became angry when the glass broke.",
+          "note": "Describe a feeling with jag är or jag känner mig and an adjective. Bli can mark a change, as in jag blev glad. The preposition can help name the cause: rädd för, stolt över and nöjd med.",
+          "ex": "Han blev arg när glaset gick sönder.",
+          "exEn": "He became angry when the glass broke.",
+          "blank": "arg",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "feelings-vocab.10",
+          "fr": "Jag är ledsen över att du åker.",
+          "en": "I am sad that you are leaving.",
+          "note": "Describe a feeling with jag är or jag känner mig and an adjective. Bli can mark a change, as in jag blev glad. The preposition can help name the cause: rädd för, stolt över and nöjd med.",
+          "ex": "Jag är ledsen över att du åker.",
+          "exEn": "I am sad that you are leaving.",
+          "blank": "ledsen",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "feelings-vocab.p1",
+          "fr": "Vi är stolta över resultatet.",
+          "en": "proud",
+          "ex": "Vi är stolta över resultatet.",
+          "exEn": "We are proud of the result.",
+          "options": [
+            "jealous",
+            "afraid",
+            "ashamed"
+          ],
+          "mode": "recognition",
+          "ask": "Vi är stolta över resultatet. — In this sentence, what does “stolta” mean?"
+        },
+        {
+          "id": "feelings-vocab.p2",
+          "fr": "Hon blev lättad när bussen kom.",
+          "en": "relieved",
+          "ex": "Hon blev lättad när bussen kom.",
+          "exEn": "She felt relieved when the bus arrived.",
+          "options": [
+            "embarrassed",
+            "angry",
+            "lonely"
+          ],
+          "mode": "recognition",
+          "ask": "Hon blev lättad när bussen kom. — In this sentence, what does “lättad” mean?"
+        },
+        {
+          "id": "feelings-vocab.p3",
+          "fr": "Efter ditt samtal kände jag mig lugn.",
+          "en": "calm",
+          "ex": "Efter ditt samtal kände jag mig lugn.",
+          "exEn": "After your call I felt calm.",
+          "options": [
+            "anxious",
+            "amused",
+            "surprised"
+          ],
+          "mode": "recognition",
+          "ask": "Efter ditt samtal kände jag mig lugn. — In this sentence, what does “lugn” mean?"
+        }
+      ]
+    },
+    {
+      "id": "nature-and-animals-vocab",
+      "category": "vocabulary",
+      "level": "A2",
+      "teaching": {
+        "rule": "Swedish words distinguish skog, sjö, hav and fjäll. Nature signs can also name paths, habitats and restrictions. Allemansrätten refers to public access to the outdoors with responsibilities and limits. A specific area can have its own rules.",
+        "examples": [
+          {
+            "fr": "Vi följer en stig genom skogen.",
+            "en": "We follow a path through the forest.",
+            "note": "Swedish words distinguish skog, sjö, hav and fjäll. Nature signs can also name paths, habitats and restrictions. Allemansrätten refers to public access to the outdoors with responsibilities and limits. A specific area can have its own rules."
+          },
+          {
+            "fr": "De bor nära en sjö.",
+            "en": "They live near a lake.",
+            "note": "Swedish words distinguish skog, sjö, hav and fjäll. Nature signs can also name paths, habitats and restrictions. Allemansrätten refers to public access to the outdoors with responsibilities and limits. A specific area can have its own rules."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ett rådjur står i skogen.",
+            "en": "A deer is standing in the forest.",
+            "note": "Skogen denotes the wooded area."
+          }
+        ],
+        "commonMistake": "En sjö is a lake; havet is the sea. A sign about protecting animals can concern one part of a route rather than every natural area."
+      },
+      "items": [
+        {
+          "id": "nature-and-animals-vocab.1",
+          "fr": "Vi följer en stig genom skogen.",
+          "en": "We follow a path through the forest.",
+          "note": "Swedish words distinguish skog, sjö, hav and fjäll. Nature signs can also name paths, habitats and restrictions. Allemansrätten refers to public access to the outdoors with responsibilities and limits. A specific area can have its own rules.",
+          "ex": "Vi följer en stig genom skogen.",
+          "exEn": "We follow a path through the forest.",
+          "blank": "stig",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "nature-and-animals-vocab.2",
+          "fr": "De bor nära en sjö.",
+          "en": "They live near a lake.",
+          "note": "Swedish words distinguish skog, sjö, hav and fjäll. Nature signs can also name paths, habitats and restrictions. Allemansrätten refers to public access to the outdoors with responsibilities and limits. A specific area can have its own rules.",
+          "ex": "De bor nära en sjö.",
+          "exEn": "They live near a lake.",
+          "blank": "sjö",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "nature-and-animals-vocab.3",
+          "fr": "Ett rådjur står i skogen.",
+          "en": "A deer is standing in the forest.",
+          "note": "Skogen denotes the wooded area.",
+          "ex": "Ett rådjur står i skogen.",
+          "exEn": "A deer is standing in the forest.",
+          "blank": "skogen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "nature-and-animals-vocab.4",
+          "fr": "Vattnet rinner i en bäck.",
+          "en": "The water flows in a stream.",
+          "note": "Swedish words distinguish skog, sjö, hav and fjäll. Nature signs can also name paths, habitats and restrictions. Allemansrätten refers to public access to the outdoors with responsibilities and limits. A specific area can have its own rules.",
+          "ex": "Vattnet rinner i en bäck.",
+          "exEn": "The water flows in a stream.",
+          "blank": "bäck",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "nature-and-animals-vocab.5",
+          "fr": "Vi ser ett högt fjäll framför oss.",
+          "en": "We see a high mountain ahead of us.",
+          "note": "Swedish words distinguish skog, sjö, hav and fjäll. Nature signs can also name paths, habitats and restrictions. Allemansrätten refers to public access to the outdoors with responsibilities and limits. A specific area can have its own rules.",
+          "ex": "Vi ser ett högt fjäll framför oss.",
+          "exEn": "We see a high mountain ahead of us.",
+          "blank": "fjäll",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "nature-and-animals-vocab.6",
+          "fr": "Barnen plockar bär vid stigen.",
+          "en": "The children pick berries beside the path.",
+          "note": "Swedish words distinguish skog, sjö, hav and fjäll. Nature signs can also name paths, habitats and restrictions. Allemansrätten refers to public access to the outdoors with responsibilities and limits. A specific area can have its own rules.",
+          "ex": "Barnen plockar bär vid stigen.",
+          "exEn": "The children pick berries beside the path.",
+          "blank": "bär",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "nature-and-animals-vocab.7",
+          "fr": "En älg korsar vägen.",
+          "en": "A moose crosses the road.",
+          "note": "Swedish words distinguish skog, sjö, hav and fjäll. Nature signs can also name paths, habitats and restrictions. Allemansrätten refers to public access to the outdoors with responsibilities and limits. A specific area can have its own rules.",
+          "ex": "En älg korsar vägen.",
+          "exEn": "A moose crosses the road.",
+          "blank": "älg",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "nature-and-animals-vocab.8",
+          "fr": "En liten fågel sitter i trädet.",
+          "en": "A small bird is sitting in the tree.",
+          "note": "Swedish words distinguish skog, sjö, hav and fjäll. Nature signs can also name paths, habitats and restrictions. Allemansrätten refers to public access to the outdoors with responsibilities and limits. A specific area can have its own rules.",
+          "ex": "En liten fågel sitter i trädet.",
+          "exEn": "A small bird is sitting in the tree.",
+          "blank": "fågel",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "nature-and-animals-vocab.9",
+          "fr": "Ta med allt skräp hem.",
+          "en": "Take all your litter home.",
+          "note": "Swedish words distinguish skog, sjö, hav and fjäll. Nature signs can also name paths, habitats and restrictions. Allemansrätten refers to public access to the outdoors with responsibilities and limits. A specific area can have its own rules.",
+          "ex": "Ta med allt skräp hem.",
+          "exEn": "Take all your litter home.",
+          "blank": "skräp",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "nature-and-animals-vocab.10",
+          "fr": "På skylten står det om allemansrätten.",
+          "en": "The sign describes the right of public access to nature.",
+          "note": "Swedish words distinguish skog, sjö, hav and fjäll. Nature signs can also name paths, habitats and restrictions. Allemansrätten refers to public access to the outdoors with responsibilities and limits. A specific area can have its own rules.",
+          "ex": "På skylten står det om allemansrätten.",
+          "exEn": "The sign describes the right of public access to nature.",
+          "blank": "allemansrätten",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "nature-and-animals-vocab.p1",
+          "fr": "Vi följer en stig genom skogen.",
+          "en": "path",
+          "ex": "Vi följer en stig genom skogen.",
+          "exEn": "We follow a path through the forest.",
+          "options": [
+            "meadow",
+            "stream",
+            "bridge"
+          ],
+          "mode": "recognition",
+          "ask": "Vi följer en stig genom skogen. — In this sentence, what does “stig” mean?"
+        },
+        {
+          "id": "nature-and-animals-vocab.p2",
+          "fr": "Vattnet rinner i en bäck.",
+          "en": "stream",
+          "ex": "Vattnet rinner i en bäck.",
+          "exEn": "The water flows in a stream.",
+          "options": [
+            "lake",
+            "cliff",
+            "clearing"
+          ],
+          "mode": "recognition",
+          "ask": "Vattnet rinner i en bäck. — In this sentence, what does “bäck” mean?"
+        },
+        {
+          "id": "nature-and-animals-vocab.p3",
+          "fr": "Vi står vid havet och ser båtarna.",
+          "en": "sea",
+          "ex": "Vi står vid havet och ser båtarna.",
+          "exEn": "We stand by the sea and watch the boats.",
+          "options": [
+            "forest",
+            "river",
+            "pond"
+          ],
+          "mode": "recognition",
+          "ask": "Vi står vid havet och ser båtarna. — In this sentence, what does “havet” mean?"
+        }
+      ]
+    },
+    {
+      "id": "confusable-everyday-verbs",
+      "category": "vocabulary",
+      "level": "A2",
+      "teaching": {
+        "rule": "Veta introduces knowing a fact, känna can describe knowing a person and kunna can express a skill. Tycka gives an opinion, tro a belief and tänka the act of thinking. Lära sig is to learn, while lära någon something is to teach someone.",
+        "examples": [
+          {
+            "fr": "Jag vet vad det kostar.",
+            "en": "I know what it costs.",
+            "note": "Veta introduces knowing a fact, känna can describe knowing a person and kunna can express a skill. Tycka gives an opinion, tro a belief and tänka the act of thinking. Lära sig is to learn, while lära någon something is to teach someone."
+          },
+          {
+            "fr": "Jag känner din granne.",
+            "en": "I know your neighbour.",
+            "note": "Veta introduces knowing a fact, känna can describe knowing a person and kunna can express a skill. Tycka gives an opinion, tro a belief and tänka the act of thinking. Lära sig is to learn, while lära någon something is to teach someone."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Min syster kan simma långt.",
+            "en": "My sister can swim a long way.",
+            "note": "Kan expresses ability."
+          }
+        ],
+        "commonMistake": "Låna can describe borrowing or lending. The object and direction matter: låna en bok av Bo means borrow from Bo, and låna ut en bok till Bo means lend to Bo."
+      },
+      "items": [
+        {
+          "id": "confusable-everyday-verbs.1",
+          "fr": "Jag vet vad det kostar.",
+          "en": "I know what it costs.",
+          "note": "Veta introduces knowing a fact, känna can describe knowing a person and kunna can express a skill. Tycka gives an opinion, tro a belief and tänka the act of thinking. Lära sig is to learn, while lära någon something is to teach someone.",
+          "ex": "Jag vet vad det kostar.",
+          "exEn": "I know what it costs.",
+          "blank": "vet",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "confusable-everyday-verbs.2",
+          "fr": "Jag känner din granne.",
+          "en": "I know your neighbour.",
+          "note": "Veta introduces knowing a fact, känna can describe knowing a person and kunna can express a skill. Tycka gives an opinion, tro a belief and tänka the act of thinking. Lära sig is to learn, while lära någon something is to teach someone.",
+          "ex": "Jag känner din granne.",
+          "exEn": "I know your neighbour.",
+          "blank": "känner",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "confusable-everyday-verbs.3",
+          "fr": "Min syster kan simma långt.",
+          "en": "My sister can swim a long way.",
+          "note": "Kan expresses ability.",
+          "ex": "Min syster kan simma långt.",
+          "exEn": "My sister can swim a long way.",
+          "blank": "kan",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "confusable-everyday-verbs.4",
+          "fr": "Jag tycker att filmen är fin.",
+          "en": "I think the film is lovely.",
+          "note": "Veta introduces knowing a fact, känna can describe knowing a person and kunna can express a skill. Tycka gives an opinion, tro a belief and tänka the act of thinking. Lära sig is to learn, while lära någon something is to teach someone.",
+          "ex": "Jag tycker att filmen är fin.",
+          "exEn": "I think the film is lovely.",
+          "blank": "tycker",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "confusable-everyday-verbs.5",
+          "fr": "Han tror att bussen går här.",
+          "en": "He believes the bus leaves from here.",
+          "note": "Veta introduces knowing a fact, känna can describe knowing a person and kunna can express a skill. Tycka gives an opinion, tro a belief and tänka the act of thinking. Lära sig is to learn, while lära någon something is to teach someone.",
+          "ex": "Han tror att bussen går här.",
+          "exEn": "He believes the bus leaves from here.",
+          "blank": "tror",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "confusable-everyday-verbs.6",
+          "fr": "Vi tänker på resan.",
+          "en": "We are thinking about the trip.",
+          "note": "Veta introduces knowing a fact, känna can describe knowing a person and kunna can express a skill. Tycka gives an opinion, tro a belief and tänka the act of thinking. Lära sig is to learn, while lära någon something is to teach someone.",
+          "ex": "Vi tänker på resan.",
+          "exEn": "We are thinking about the trip.",
+          "blank": "tänker",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "confusable-everyday-verbs.7",
+          "fr": "Min vän kör bilen till jobbet.",
+          "en": "My friend drives the car to work.",
+          "note": "Veta introduces knowing a fact, känna can describe knowing a person and kunna can express a skill. Tycka gives an opinion, tro a belief and tänka the act of thinking. Lära sig is to learn, while lära någon something is to teach someone.",
+          "ex": "Min vän kör bilen till jobbet.",
+          "exEn": "My friend drives the car to work.",
+          "blank": "kör",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "confusable-everyday-verbs.8",
+          "fr": "Barnet lär sig att skriva.",
+          "en": "The child is learning to write.",
+          "note": "Veta introduces knowing a fact, känna can describe knowing a person and kunna can express a skill. Tycka gives an opinion, tro a belief and tänka the act of thinking. Lära sig is to learn, while lära någon something is to teach someone.",
+          "ex": "Barnet lär sig att skriva.",
+          "exEn": "The child is learning to write.",
+          "blank": "sig",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "confusable-everyday-verbs.9",
+          "fr": "Farfar lär mig att fiska.",
+          "en": "Grandpa teaches me to fish.",
+          "note": "Veta introduces knowing a fact, känna can describe knowing a person and kunna can express a skill. Tycka gives an opinion, tro a belief and tänka the act of thinking. Lära sig is to learn, while lära någon something is to teach someone.",
+          "ex": "Farfar lär mig att fiska.",
+          "exEn": "Grandpa teaches me to fish.",
+          "blank": "mig",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "confusable-everyday-verbs.10",
+          "fr": "Jag lånar boken av Sara.",
+          "en": "I borrow the book from Sara.",
+          "note": "Veta introduces knowing a fact, känna can describe knowing a person and kunna can express a skill. Tycka gives an opinion, tro a belief and tänka the act of thinking. Lära sig is to learn, while lära någon something is to teach someone.",
+          "ex": "Jag lånar boken av Sara.",
+          "exEn": "I borrow the book from Sara.",
+          "blank": "av",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "confusable-everyday-verbs.p1",
+          "fr": "Jag ___ vad det kostar.",
+          "en": "vet",
+          "ex": "Jag vet vad det kostar.",
+          "exEn": "I know what it costs.",
+          "options": [
+            "känner",
+            "kan",
+            "lär"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Swedish sentence for “I know what it costs.”: Jag ___ vad det kostar."
+        },
+        {
+          "id": "confusable-everyday-verbs.p2",
+          "fr": "Barnet lär sig att skriva.",
+          "en": "the child",
+          "ex": "Barnet lär sig att skriva.",
+          "exEn": "The child is learning to write.",
+          "options": [
+            "Grandpa",
+            "the teacher",
+            "the speaker"
+          ],
+          "mode": "recognition",
+          "ask": "Barnet lär sig att skriva. — Who is learning in this example?"
+        },
+        {
+          "id": "confusable-everyday-verbs.p3",
+          "fr": "Hon lånar ut sin cykel till mig.",
+          "en": "the speaker",
+          "ex": "Hon lånar ut sin cykel till mig.",
+          "exEn": "She lends her bicycle to me.",
+          "options": [
+            "the owner herself",
+            "a neighbour named in the sentence",
+            "nobody"
+          ],
+          "mode": "recognition",
+          "ask": "Hon lånar ut sin cykel till mig. — Who receives the bicycle temporarily?"
+        }
+      ]
+    },
+    {
+      "id": "particle-verb-stress",
+      "category": "pronunciation",
+      "level": "A2",
+      "teaching": {
+        "rule": "A stressed particle can combine with a verb to produce a new meaning. Compare hälsa PÅ någon, visit someone, with HÄLSA på någon, greet someone. Context and stress together distinguish readings. In print we can explain the intended stress but cannot hear it.",
+        "examples": [
+          {
+            "fr": "Vi hälsar på hos mormor hela dagen.",
+            "en": "We visit Grandma for the whole day.",
+            "note": "The particle is stressed for visiting."
+          },
+          {
+            "fr": "Jag hälsar på grannen genom att säga hej.",
+            "en": "I greet the neighbour by saying hello.",
+            "note": "With this meaning the greeting verb carries stress."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Jag tycker om den här låten.",
+            "en": "I like this song.",
+            "note": "The particle om is stressed in the liking expression."
+          }
+        ],
+        "commonMistake": "A visible particle does not by itself guarantee one reading. Use an actual context, such as saying hello or staying for a visit, before inferring what was meant."
+      },
+      "items": [
+        {
+          "id": "particle-verb-stress.1",
+          "fr": "Vi hälsar på hos mormor hela dagen.",
+          "en": "We visit Grandma for the whole day.",
+          "note": "The particle is stressed for visiting.",
+          "ex": "Vi hälsar på hos mormor hela dagen.",
+          "exEn": "We visit Grandma for the whole day.",
+          "blank": "på",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "particle-verb-stress.2",
+          "fr": "Jag hälsar på grannen genom att säga hej.",
+          "en": "I greet the neighbour by saying hello.",
+          "note": "With this meaning the greeting verb carries stress.",
+          "ex": "Jag hälsar på grannen genom att säga hej.",
+          "exEn": "I greet the neighbour by saying hello.",
+          "blank": "hälsar",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "particle-verb-stress.3",
+          "fr": "Jag tycker om den här låten.",
+          "en": "I like this song.",
+          "note": "The particle om is stressed in the liking expression.",
+          "ex": "Jag tycker om den här låten.",
+          "exEn": "I like this song.",
+          "blank": "om",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "particle-verb-stress.4",
+          "fr": "Vi ställer in kvällens möte.",
+          "en": "We cancel this evening's meeting.",
+          "note": "A stressed particle can combine with a verb to produce a new meaning. Compare hälsa PÅ någon, visit someone, with HÄLSA på någon, greet someone. Context and stress together distinguish readings. In print we can explain the intended stress but cannot hear it.",
+          "ex": "Vi ställer in kvällens möte.",
+          "exEn": "We cancel this evening's meeting.",
+          "blank": "in",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "particle-verb-stress.5",
+          "fr": "Hon skriver ner numret på en lapp.",
+          "en": "She writes down the number on a note.",
+          "note": "A stressed particle can combine with a verb to produce a new meaning. Compare hälsa PÅ någon, visit someone, with HÄLSA på någon, greet someone. Context and stress together distinguish readings. In print we can explain the intended stress but cannot hear it.",
+          "ex": "Hon skriver ner numret på en lapp.",
+          "exEn": "She writes down the number on a note.",
+          "blank": "ner",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "particle-verb-stress.6",
+          "fr": "Slå av ljudet en stund.",
+          "en": "Turn off the sound for a moment.",
+          "note": "A stressed particle can combine with a verb to produce a new meaning. Compare hälsa PÅ någon, visit someone, with HÄLSA på någon, greet someone. Context and stress together distinguish readings. In print we can explain the intended stress but cannot hear it.",
+          "ex": "Slå av ljudet en stund.",
+          "exEn": "Turn off the sound for a moment.",
+          "blank": "av",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "particle-verb-stress.7",
+          "fr": "Han slår på lampan igen.",
+          "en": "He switches the lamp on again.",
+          "note": "A stressed particle can combine with a verb to produce a new meaning. Compare hälsa PÅ någon, visit someone, with HÄLSA på någon, greet someone. Context and stress together distinguish readings. In print we can explain the intended stress but cannot hear it.",
+          "ex": "Han slår på lampan igen.",
+          "exEn": "He switches the lamp on again.",
+          "blank": "på",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "particle-verb-stress.8",
+          "fr": "Kan du dela ut korten?",
+          "en": "Can you hand out the cards?",
+          "note": "A stressed particle can combine with a verb to produce a new meaning. Compare hälsa PÅ någon, visit someone, with HÄLSA på någon, greet someone. Context and stress together distinguish readings. In print we can explain the intended stress but cannot hear it.",
+          "ex": "Kan du dela ut korten?",
+          "exEn": "Can you hand out the cards?",
+          "blank": "ut",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "particle-verb-stress.9",
+          "fr": "Vi tar reda på svaret.",
+          "en": "We find out the answer.",
+          "note": "A stressed particle can combine with a verb to produce a new meaning. Compare hälsa PÅ någon, visit someone, with HÄLSA på någon, greet someone. Context and stress together distinguish readings. In print we can explain the intended stress but cannot hear it.",
+          "ex": "Vi tar reda på svaret.",
+          "exEn": "We find out the answer.",
+          "blank": "reda",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "particle-verb-stress.10",
+          "fr": "De kom fram till stationen.",
+          "en": "They arrived at the station.",
+          "note": "A stressed particle can combine with a verb to produce a new meaning. Compare hälsa PÅ någon, visit someone, with HÄLSA på någon, greet someone. Context and stress together distinguish readings. In print we can explain the intended stress but cannot hear it.",
+          "ex": "De kom fram till stationen.",
+          "exEn": "They arrived at the station.",
+          "blank": "fram",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "particle-verb-stress.p1",
+          "fr": "Vi hälsar på hos mormor hela dagen.",
+          "en": "pay a visit",
+          "ex": "Vi hälsar på hos mormor hela dagen.",
+          "exEn": "We visit Grandma for the whole day.",
+          "options": [
+            "wave hello in passing",
+            "write a greeting card",
+            "say goodbye"
+          ],
+          "mode": "recognition",
+          "ask": "Vi hälsar på hos mormor hela dagen. — Which meaning is supported by the visit and its duration?"
+        },
+        {
+          "id": "particle-verb-stress.p2",
+          "fr": "Vi ställer IN mötet.",
+          "en": "it is cancelled",
+          "ex": "Vi ställer in kvällens möte.",
+          "exEn": "We cancel this evening's meeting.",
+          "options": [
+            "it starts earlier",
+            "it is moved outdoors",
+            "it gains another speaker"
+          ],
+          "mode": "recognition",
+          "ask": "Vi ställer IN mötet. — What happens to the meeting?"
+        },
+        {
+          "id": "particle-verb-stress.p3",
+          "fr": "Vi hälsade på hos Bo och åt middag där.",
+          "en": "på",
+          "ex": "Vi hälsade på hos Bo och åt middag där.",
+          "exEn": "We visited Bo and had dinner there.",
+          "options": [
+            "hos",
+            "the first syllable of middag",
+            "the final vowel of Bo"
+          ],
+          "mode": "recognition",
+          "ask": "Vi hälsade på hos Bo och åt middag där. — Which part carries the particle stress for the meaning “visit”?"
+        }
+      ]
+    },
+    {
+      "id": "compound-word-accent",
+      "category": "pronunciation",
+      "level": "A2",
+      "teaching": {
+        "rule": "In Central Standard Swedish, a compound typically has its main stress on the first part and secondary stress on the final part, with word accent 2. The parts together name one concept. Regional word melodies can differ.",
+        "examples": [
+          {
+            "fr": "Min skolväska är tung.",
+            "en": "My schoolbag is heavy.",
+            "note": "Skol- is the first part and väska is the final part."
+          },
+          {
+            "fr": "En sommardag kan vara lång.",
+            "en": "A summer day can be long.",
+            "note": "Sommar carries the main compound stress."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Jag hittar inte min husnyckel.",
+            "en": "I cannot find my house key.",
+            "note": "Nyckel supplies the final component."
+          }
+        ],
+        "commonMistake": "Secondary stress does not mean the second part becomes the main stressed word. A written pattern prepares a learner for listening but cannot qualify their spoken melody."
+      },
+      "items": [
+        {
+          "id": "compound-word-accent.1",
+          "fr": "Min skolväska är tung.",
+          "en": "My schoolbag is heavy.",
+          "note": "Skol- is the first part and väska is the final part.",
+          "ex": "Min skolväska är tung.",
+          "exEn": "My schoolbag is heavy.",
+          "blank": "skolväska",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "compound-word-accent.2",
+          "fr": "En sommardag kan vara lång.",
+          "en": "A summer day can be long.",
+          "note": "Sommar carries the main compound stress.",
+          "ex": "En sommardag kan vara lång.",
+          "exEn": "A summer day can be long.",
+          "blank": "sommardag",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "compound-word-accent.3",
+          "fr": "Jag hittar inte min husnyckel.",
+          "en": "I cannot find my house key.",
+          "note": "Nyckel supplies the final component.",
+          "ex": "Jag hittar inte min husnyckel.",
+          "exEn": "I cannot find my house key.",
+          "blank": "husnyckel",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "compound-word-accent.4",
+          "fr": "Vi bor i ett radhus.",
+          "en": "We live in a terraced house.",
+          "note": "In Central Standard Swedish, a compound typically has its main stress on the first part and secondary stress on the final part, with word accent 2. The parts together name one concept. Regional word melodies can differ.",
+          "ex": "Vi bor i ett radhus.",
+          "exEn": "We live in a terraced house.",
+          "blank": "radhus",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "compound-word-accent.5",
+          "fr": "Det står en kaffekopp här.",
+          "en": "There is a coffee cup here.",
+          "note": "In Central Standard Swedish, a compound typically has its main stress on the first part and secondary stress on the final part, with word accent 2. The parts together name one concept. Regional word melodies can differ.",
+          "ex": "Det står en kaffekopp här.",
+          "exEn": "There is a coffee cup here.",
+          "blank": "kaffekopp",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "compound-word-accent.6",
+          "fr": "Min arbetsplats ligger nära stationen.",
+          "en": "My workplace is near the station.",
+          "note": "In Central Standard Swedish, a compound typically has its main stress on the first part and secondary stress on the final part, with word accent 2. The parts together name one concept. Regional word melodies can differ.",
+          "ex": "Min arbetsplats ligger nära stationen.",
+          "exEn": "My workplace is near the station.",
+          "blank": "arbetsplats",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "compound-word-accent.7",
+          "fr": "Jag tar två matlådor till jobbet.",
+          "en": "I take two lunch boxes to work.",
+          "note": "In Central Standard Swedish, a compound typically has its main stress on the first part and secondary stress on the final part, with word accent 2. The parts together name one concept. Regional word melodies can differ.",
+          "ex": "Jag tar två matlådor till jobbet.",
+          "exEn": "I take two lunch boxes to work.",
+          "blank": "matlådor",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "compound-word-accent.8",
+          "fr": "Vi köper ett födelsedagskort.",
+          "en": "We buy a birthday card.",
+          "note": "In Central Standard Swedish, a compound typically has its main stress on the first part and secondary stress on the final part, with word accent 2. The parts together name one concept. Regional word melodies can differ.",
+          "ex": "Vi köper ett födelsedagskort.",
+          "exEn": "We buy a birthday card.",
+          "blank": "födelsedagskort",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "compound-word-accent.9",
+          "fr": "Den nya busshållplatsen ligger där.",
+          "en": "The new bus stop is over there.",
+          "note": "In Central Standard Swedish, a compound typically has its main stress on the first part and secondary stress on the final part, with word accent 2. The parts together name one concept. Regional word melodies can differ.",
+          "ex": "Den nya busshållplatsen ligger där.",
+          "exEn": "The new bus stop is over there.",
+          "blank": "busshållplatsen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "compound-word-accent.10",
+          "fr": "Deras köksbord är runt.",
+          "en": "Their kitchen table is round.",
+          "note": "In Central Standard Swedish, a compound typically has its main stress on the first part and secondary stress on the final part, with word accent 2. The parts together name one concept. Regional word melodies can differ.",
+          "ex": "Deras köksbord är runt.",
+          "exEn": "Their kitchen table is round.",
+          "blank": "köksbord",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "compound-word-accent.p1",
+          "fr": "skolväska",
+          "en": "skol-",
+          "ex": "Min skolväska är tung.",
+          "exEn": "My schoolbag is heavy.",
+          "options": [
+            "the last vowel of väska",
+            "the two parts equally",
+            "an unstressed linking vowel"
+          ],
+          "mode": "recognition",
+          "ask": "skolväska — Which component normally carries primary compound stress?"
+        },
+        {
+          "id": "compound-word-accent.p2",
+          "fr": "sommardag",
+          "en": "dag",
+          "ex": "En sommardag kan vara lång.",
+          "exEn": "A summer day can be long.",
+          "options": [
+            "the first vowel in sommar",
+            "an unspoken final article",
+            "neither part"
+          ],
+          "mode": "recognition",
+          "ask": "sommardag — Which component normally carries the secondary stress?"
+        },
+        {
+          "id": "compound-word-accent.p3",
+          "fr": "skolbok",
+          "en": "main stress on skol, secondary stress on bok",
+          "ex": "Min nya skolbok är tunn.",
+          "exEn": "My new schoolbook is thin.",
+          "options": [
+            "main stress only on a following word",
+            "main stress on bok and none on skol",
+            "both parts completely unstressed"
+          ],
+          "mode": "recognition",
+          "ask": "skolbok — Which reference pattern fits this ordinary compound?"
+        }
+      ]
+    },
+    {
+      "id": "double-consonant-spelling",
+      "category": "pronunciation",
+      "level": "A2",
+      "teaching": {
+        "rule": "Swedish often writes a doubled consonant after a short stressed vowel; ck commonly represents a long k sound. A final m is often single in spelling despite a short preceding vowel, as in rum, but can double before an ending, as in rummet. Similar alternations occur in some n words.",
+        "examples": [
+          {
+            "fr": "Ett rum står tomt.",
+            "en": "A room stands empty.",
+            "note": "Swedish often writes a doubled consonant after a short stressed vowel; ck commonly represents a long k sound. A final m is often single in spelling despite a short preceding vowel, as in rum, but can double before an ending, as in rummet. Similar alternations occur in some n words."
+          },
+          {
+            "fr": "Vi öppnar rummet efter lunch.",
+            "en": "We open the room after lunch.",
+            "note": "Swedish often writes a doubled consonant after a short stressed vowel; ck commonly represents a long k sound. A final m is often single in spelling despite a short preceding vowel, as in rum, but can double before an ending, as in rummet. Similar alternations occur in some n words."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Jag väntar på en vän.",
+            "en": "I am waiting for a friend.",
+            "note": "The final n is single in this form."
+          }
+        ],
+        "commonMistake": "Do not mechanically double every final consonant after a short vowel. Compare vän with vännen and rum with rummet."
+      },
+      "items": [
+        {
+          "id": "double-consonant-spelling.1",
+          "fr": "Ett rum står tomt.",
+          "en": "A room stands empty.",
+          "note": "Swedish often writes a doubled consonant after a short stressed vowel; ck commonly represents a long k sound. A final m is often single in spelling despite a short preceding vowel, as in rum, but can double before an ending, as in rummet. Similar alternations occur in some n words.",
+          "ex": "Ett rum står tomt.",
+          "exEn": "A room stands empty.",
+          "blank": "rum",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "double-consonant-spelling.2",
+          "fr": "Vi öppnar rummet efter lunch.",
+          "en": "We open the room after lunch.",
+          "note": "Swedish often writes a doubled consonant after a short stressed vowel; ck commonly represents a long k sound. A final m is often single in spelling despite a short preceding vowel, as in rum, but can double before an ending, as in rummet. Similar alternations occur in some n words.",
+          "ex": "Vi öppnar rummet efter lunch.",
+          "exEn": "We open the room after lunch.",
+          "blank": "rummet",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "double-consonant-spelling.3",
+          "fr": "Jag väntar på en vän.",
+          "en": "I am waiting for a friend.",
+          "note": "The final n is single in this form.",
+          "ex": "Jag väntar på en vän.",
+          "exEn": "I am waiting for a friend.",
+          "blank": "vän",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "double-consonant-spelling.4",
+          "fr": "Vännen vinkar från dörren.",
+          "en": "The friend waves from the door.",
+          "note": "Swedish often writes a doubled consonant after a short stressed vowel; ck commonly represents a long k sound. A final m is often single in spelling despite a short preceding vowel, as in rum, but can double before an ending, as in rummet. Similar alternations occur in some n words.",
+          "ex": "Vännen vinkar från dörren.",
+          "exEn": "The friend waves from the door.",
+          "blank": "Vännen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "double-consonant-spelling.5",
+          "fr": "Snart är det sommar.",
+          "en": "It will soon be summer.",
+          "note": "Swedish often writes a doubled consonant after a short stressed vowel; ck commonly represents a long k sound. A final m is often single in spelling despite a short preceding vowel, as in rum, but can double before an ending, as in rummet. Similar alternations occur in some n words.",
+          "ex": "Snart är det sommar.",
+          "exEn": "It will soon be summer.",
+          "blank": "sommar",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "double-consonant-spelling.6",
+          "fr": "Vi säger tack för maten.",
+          "en": "We say thanks for the meal.",
+          "note": "Swedish often writes a doubled consonant after a short stressed vowel; ck commonly represents a long k sound. A final m is often single in spelling despite a short preceding vowel, as in rum, but can double before an ending, as in rummet. Similar alternations occur in some n words.",
+          "ex": "Vi säger tack för maten.",
+          "exEn": "We say thanks for the meal.",
+          "blank": "tack",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "double-consonant-spelling.7",
+          "fr": "Min väska är full.",
+          "en": "My bag is full.",
+          "note": "Swedish often writes a doubled consonant after a short stressed vowel; ck commonly represents a long k sound. A final m is often single in spelling despite a short preceding vowel, as in rum, but can double before an ending, as in rummet. Similar alternations occur in some n words.",
+          "ex": "Min väska är full.",
+          "exEn": "My bag is full.",
+          "blank": "full",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "double-consonant-spelling.8",
+          "fr": "Hon kom hem före mig.",
+          "en": "She came home before me.",
+          "note": "Swedish often writes a doubled consonant after a short stressed vowel; ck commonly represents a long k sound. A final m is often single in spelling despite a short preceding vowel, as in rum, but can double before an ending, as in rummet. Similar alternations occur in some n words.",
+          "ex": "Hon kom hem före mig.",
+          "exEn": "She came home before me.",
+          "blank": "hem",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "double-consonant-spelling.9",
+          "fr": "Vi är hemma igen.",
+          "en": "We are home again.",
+          "note": "Swedish often writes a doubled consonant after a short stressed vowel; ck commonly represents a long k sound. A final m is often single in spelling despite a short preceding vowel, as in rum, but can double before an ending, as in rummet. Similar alternations occur in some n words.",
+          "ex": "Vi är hemma igen.",
+          "exEn": "We are home again.",
+          "blank": "hemma",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "double-consonant-spelling.10",
+          "fr": "Det är kallt i källaren.",
+          "en": "It is cold in the cellar.",
+          "note": "Swedish often writes a doubled consonant after a short stressed vowel; ck commonly represents a long k sound. A final m is often single in spelling despite a short preceding vowel, as in rum, but can double before an ending, as in rummet. Similar alternations occur in some n words.",
+          "ex": "Det är kallt i källaren.",
+          "exEn": "It is cold in the cellar.",
+          "blank": "kallt",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "double-consonant-spelling.p1",
+          "fr": "ett rum → det här ___",
+          "en": "rummet",
+          "ex": "Vi öppnar rummet efter lunch.",
+          "exEn": "We open the room after lunch.",
+          "options": [
+            "rumet",
+            "rummett",
+            "rumett"
+          ],
+          "mode": "recognition",
+          "ask": "ett rum → det här ___ — Which spelling gives the definite singular?"
+        },
+        {
+          "id": "double-consonant-spelling.p2",
+          "fr": "en vän → den här ___",
+          "en": "vännen",
+          "ex": "Vännen vinkar från dörren.",
+          "exEn": "The friend waves from the door.",
+          "options": [
+            "vänen",
+            "vännet",
+            "vennen"
+          ],
+          "mode": "recognition",
+          "ask": "en vän → den här ___ — Which spelling gives the definite singular?"
+        },
+        {
+          "id": "double-consonant-spelling.p3",
+          "fr": "ett ___ för två personer",
+          "en": "rum",
+          "ex": "Deras rumsnummer står på nyckeln.",
+          "exEn": "Their room number is on the key.",
+          "options": [
+            "rumm",
+            "ruum",
+            "röm"
+          ],
+          "mode": "recognition",
+          "ask": "ett ___ för två personer — Which spelling gives the ordinary indefinite word for a room?"
+        }
+      ]
+    },
+    {
+      "id": "everyday-connectors",
+      "category": "phrasing",
+      "level": "A2",
+      "teaching": {
+        "rule": "Use och or men to add or contrast, and för or eftersom to give a reason. Eftersom introduces subordinate order. Så can introduce a result and sen a next step. Choose the connector by what relation the two ideas express.",
+        "examples": [
+          {
+            "fr": "Jag väntar, för jag har tid.",
+            "en": "I am waiting because I have time.",
+            "note": "Use och or men to add or contrast, and för or eftersom to give a reason. Eftersom introduces subordinate order. Så can introduce a result and sen a next step. Choose the connector by what relation the two ideas express."
+          },
+          {
+            "fr": "Vi går när regnet slutar.",
+            "en": "We will go when the rain stops.",
+            "note": "Use och or men to add or contrast, and för or eftersom to give a reason. Eftersom introduces subordinate order. Så can introduce a result and sen a next step. Choose the connector by what relation the two ideas express."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Det regnade, så jag tog bussen.",
+            "en": "It rained, so I took the bus.",
+            "note": "Så introduces the result here."
+          }
+        ],
+        "commonMistake": "Jag gick hem för att vila states a purpose. Jag gick hem eftersom jag var trött supplies the reason."
+      },
+      "items": [
+        {
+          "id": "everyday-connectors.1",
+          "fr": "Jag väntar, för jag har tid.",
+          "en": "I am waiting because I have time.",
+          "note": "Use och or men to add or contrast, and för or eftersom to give a reason. Eftersom introduces subordinate order. Så can introduce a result and sen a next step. Choose the connector by what relation the two ideas express.",
+          "ex": "Jag väntar, för jag har tid.",
+          "exEn": "I am waiting because I have time.",
+          "blank": "för",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "everyday-connectors.2",
+          "fr": "Vi går när regnet slutar.",
+          "en": "We will go when the rain stops.",
+          "note": "Use och or men to add or contrast, and för or eftersom to give a reason. Eftersom introduces subordinate order. Så can introduce a result and sen a next step. Choose the connector by what relation the two ideas express.",
+          "ex": "Vi går när regnet slutar.",
+          "exEn": "We will go when the rain stops.",
+          "blank": "när",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "everyday-connectors.3",
+          "fr": "Det regnade, så jag tog bussen.",
+          "en": "It rained, so I took the bus.",
+          "note": "Så introduces the result here.",
+          "ex": "Det regnade, så jag tog bussen.",
+          "exEn": "It rained, so I took the bus.",
+          "blank": "så",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "everyday-connectors.4",
+          "fr": "Jag vet att du vill följa med.",
+          "en": "I know that you want to come along.",
+          "note": "Use och or men to add or contrast, and för or eftersom to give a reason. Eftersom introduces subordinate order. Så can introduce a result and sen a next step. Choose the connector by what relation the two ideas express.",
+          "ex": "Jag vet att du vill följa med.",
+          "exEn": "I know that you want to come along.",
+          "blank": "att",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "everyday-connectors.5",
+          "fr": "Hon vill hjälpa men har inte tid.",
+          "en": "She wants to help but has no time.",
+          "note": "Use och or men to add or contrast, and för or eftersom to give a reason. Eftersom introduces subordinate order. Så can introduce a result and sen a next step. Choose the connector by what relation the two ideas express.",
+          "ex": "Hon vill hjälpa men har inte tid.",
+          "exEn": "She wants to help but has no time.",
+          "blank": "men",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "everyday-connectors.6",
+          "fr": "Ta en frukt eller en smörgås.",
+          "en": "Take a piece of fruit or a sandwich.",
+          "note": "Use och or men to add or contrast, and för or eftersom to give a reason. Eftersom introduces subordinate order. Så can introduce a result and sen a next step. Choose the connector by what relation the two ideas express.",
+          "ex": "Ta en frukt eller en smörgås.",
+          "exEn": "Take a piece of fruit or a sandwich.",
+          "blank": "eller",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "everyday-connectors.7",
+          "fr": "Ring mig om du behöver hjälp.",
+          "en": "Call me if you need help.",
+          "note": "Use och or men to add or contrast, and för or eftersom to give a reason. Eftersom introduces subordinate order. Så can introduce a result and sen a next step. Choose the connector by what relation the two ideas express.",
+          "ex": "Ring mig om du behöver hjälp.",
+          "exEn": "Call me if you need help.",
+          "blank": "om",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "everyday-connectors.8",
+          "fr": "Först läser vi och sen börjar vi skriva.",
+          "en": "First we read and then we start writing.",
+          "note": "Use och or men to add or contrast, and för or eftersom to give a reason. Eftersom introduces subordinate order. Så can introduce a result and sen a next step. Choose the connector by what relation the two ideas express.",
+          "ex": "Först läser vi och sen börjar vi skriva.",
+          "exEn": "First we read and then we start writing.",
+          "blank": "sen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "everyday-connectors.9",
+          "fr": "Jag stänger dörren eftersom det är kallt.",
+          "en": "I close the door because it is cold.",
+          "note": "Use och or men to add or contrast, and för or eftersom to give a reason. Eftersom introduces subordinate order. Så can introduce a result and sen a next step. Choose the connector by what relation the two ideas express.",
+          "ex": "Jag stänger dörren eftersom det är kallt.",
+          "exEn": "I close the door because it is cold.",
+          "blank": "eftersom",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "everyday-connectors.10",
+          "fr": "Han tar på sig jackan och går ut.",
+          "en": "He puts on his jacket and goes out.",
+          "note": "Use och or men to add or contrast, and för or eftersom to give a reason. Eftersom introduces subordinate order. Så can introduce a result and sen a next step. Choose the connector by what relation the two ideas express.",
+          "ex": "Han tar på sig jackan och går ut.",
+          "exEn": "He puts on his jacket and goes out.",
+          "blank": "och",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "everyday-connectors.p1",
+          "fr": "Vi går ___ regnet slutar.",
+          "en": "när",
+          "ex": "Vi går när regnet slutar.",
+          "exEn": "We will go when the rain stops.",
+          "options": [
+            "utan",
+            "eller",
+            "men"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Swedish sentence for “We will go when the rain stops.”: Vi går ___ regnet slutar."
+        },
+        {
+          "id": "everyday-connectors.p2",
+          "fr": "Hon vill hjälpa ___ har inte tid.",
+          "en": "men",
+          "ex": "Hon vill hjälpa men har inte tid.",
+          "exEn": "She wants to help but has no time.",
+          "options": [
+            "och därför",
+            "eftersom hon",
+            "innan hon"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Swedish sentence for “She wants to help but has no time.”: Hon vill hjälpa ___ har inte tid."
+        },
+        {
+          "id": "everyday-connectors.p3",
+          "fr": "Vi missade tåget, så vi fick vänta.",
+          "en": "the result of missing the train",
+          "ex": "Vi missade tåget, så vi fick vänta.",
+          "exEn": "We missed the train, so we had to wait.",
+          "options": [
+            "the reason the train was late",
+            "the time of departure",
+            "an alternative to waiting"
+          ],
+          "mode": "recognition",
+          "ask": "Vi missade tåget, så vi fick vänta. — What does the second part give?"
+        }
+      ]
+    },
+    {
+      "id": "invitations-and-arrangements",
+      "category": "phrasing",
+      "level": "A2",
+      "teaching": {
+        "rule": "Invite someone with vill du or ska vi, accept with gärna or decline with a clear reason if you choose. To finalise an arrangement give a day, time and place. Boka om or flytta can change an existing plan.",
+        "examples": [
+          {
+            "fr": "Ska vi ta en fika efter jobbet?",
+            "en": "Shall we have a coffee after work?",
+            "note": "Invite someone with vill du or ska vi, accept with gärna or decline with a clear reason if you choose. To finalise an arrangement give a day, time and place. Boka om or flytta can change an existing plan."
+          },
+          {
+            "fr": "Ja, gärna, jag slutar fyra.",
+            "en": "Yes, gladly; I finish at four.",
+            "note": "Invite someone with vill du or ska vi, accept with gärna or decline with a clear reason if you choose. To finalise an arrangement give a day, time and place. Boka om or flytta can change an existing plan."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Tyvärr kan jag inte på måndag.",
+            "en": "Unfortunately I cannot make it on Monday.",
+            "note": "This rejects the day without necessarily rejecting another meeting."
+          }
+        ],
+        "commonMistake": "Vi får se leaves the plan open. Ja, klockan två vid entrén confirms the time and place and can be acted on."
+      },
+      "items": [
+        {
+          "id": "invitations-and-arrangements.1",
+          "fr": "Ska vi ta en fika efter jobbet?",
+          "en": "Shall we have a coffee after work?",
+          "note": "Invite someone with vill du or ska vi, accept with gärna or decline with a clear reason if you choose. To finalise an arrangement give a day, time and place. Boka om or flytta can change an existing plan.",
+          "ex": "Ska vi ta en fika efter jobbet?",
+          "exEn": "Shall we have a coffee after work?",
+          "blank": "Ska",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "invitations-and-arrangements.2",
+          "fr": "Ja, gärna, jag slutar fyra.",
+          "en": "Yes, gladly; I finish at four.",
+          "note": "Invite someone with vill du or ska vi, accept with gärna or decline with a clear reason if you choose. To finalise an arrangement give a day, time and place. Boka om or flytta can change an existing plan.",
+          "ex": "Ja, gärna, jag slutar fyra.",
+          "exEn": "Yes, gladly; I finish at four.",
+          "blank": "gärna",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "invitations-and-arrangements.3",
+          "fr": "Tyvärr kan jag inte på måndag.",
+          "en": "Unfortunately I cannot make it on Monday.",
+          "note": "This rejects the day without necessarily rejecting another meeting.",
+          "ex": "Tyvärr kan jag inte på måndag.",
+          "exEn": "Unfortunately I cannot make it on Monday.",
+          "blank": "kan",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "invitations-and-arrangements.4",
+          "fr": "Vad sägs om torsdag istället?",
+          "en": "How about Thursday instead?",
+          "note": "Invite someone with vill du or ska vi, accept with gärna or decline with a clear reason if you choose. To finalise an arrangement give a day, time and place. Boka om or flytta can change an existing plan.",
+          "ex": "Vad sägs om torsdag istället?",
+          "exEn": "How about Thursday instead?",
+          "blank": "torsdag",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "invitations-and-arrangements.5",
+          "fr": "Vi träffas vid entrén.",
+          "en": "We will meet at the entrance.",
+          "note": "Invite someone with vill du or ska vi, accept with gärna or decline with a clear reason if you choose. To finalise an arrangement give a day, time and place. Boka om or flytta can change an existing plan.",
+          "ex": "Vi träffas vid entrén.",
+          "exEn": "We will meet at the entrance.",
+          "blank": "entrén",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "invitations-and-arrangements.6",
+          "fr": "Passar klockan tre för dig?",
+          "en": "Does three o'clock work for you?",
+          "note": "Invite someone with vill du or ska vi, accept with gärna or decline with a clear reason if you choose. To finalise an arrangement give a day, time and place. Boka om or flytta can change an existing plan.",
+          "ex": "Passar klockan tre för dig?",
+          "exEn": "Does three o'clock work for you?",
+          "blank": "tre",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "invitations-and-arrangements.7",
+          "fr": "Kan vi flytta mötet till fredag?",
+          "en": "Can we move the meeting to Friday?",
+          "note": "Invite someone with vill du or ska vi, accept with gärna or decline with a clear reason if you choose. To finalise an arrangement give a day, time and place. Boka om or flytta can change an existing plan.",
+          "ex": "Kan vi flytta mötet till fredag?",
+          "exEn": "Can we move the meeting to Friday?",
+          "blank": "flytta",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "invitations-and-arrangements.8",
+          "fr": "Jag tar gärna med min syster.",
+          "en": "I would be happy to bring my sister.",
+          "note": "Invite someone with vill du or ska vi, accept with gärna or decline with a clear reason if you choose. To finalise an arrangement give a day, time and place. Boka om or flytta can change an existing plan.",
+          "ex": "Jag tar gärna med min syster.",
+          "exEn": "I would be happy to bring my sister.",
+          "blank": "syster",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "invitations-and-arrangements.9",
+          "fr": "Kan du komma en timme senare?",
+          "en": "Can you come an hour later?",
+          "note": "Invite someone with vill du or ska vi, accept with gärna or decline with a clear reason if you choose. To finalise an arrangement give a day, time and place. Boka om or flytta can change an existing plan.",
+          "ex": "Kan du komma en timme senare?",
+          "exEn": "Can you come an hour later?",
+          "blank": "timme",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "invitations-and-arrangements.10",
+          "fr": "Vi ses där efter lektionen.",
+          "en": "We will meet there after the lesson.",
+          "note": "Invite someone with vill du or ska vi, accept with gärna or decline with a clear reason if you choose. To finalise an arrangement give a day, time and place. Boka om or flytta can change an existing plan.",
+          "ex": "Vi ses där efter lektionen.",
+          "exEn": "We will meet there after the lesson.",
+          "blank": "lektionen",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "invitations-and-arrangements.p1",
+          "fr": "Ska vi ta en fika? Ja, gärna!",
+          "en": "accepted",
+          "ex": "Ja, gärna, jag slutar fyra.",
+          "exEn": "Yes, gladly; I finish at four.",
+          "options": [
+            "declined",
+            "asked for directions",
+            "cancelled the booking"
+          ],
+          "mode": "recognition",
+          "ask": "Ska vi ta en fika? Ja, gärna! — What response did the speaker give?"
+        },
+        {
+          "id": "invitations-and-arrangements.p2",
+          "fr": "Kan vi flytta mötet till fredag?",
+          "en": "move the meeting to Friday",
+          "ex": "Kan vi flytta mötet till fredag?",
+          "exEn": "Can we move the meeting to Friday?",
+          "options": [
+            "change the entrance",
+            "remove one guest",
+            "cancel permanently"
+          ],
+          "mode": "recognition",
+          "ask": "Kan vi flytta mötet till fredag? — Which change is being suggested?"
+        },
+        {
+          "id": "invitations-and-arrangements.p3",
+          "fr": "Onsdag går inte. Ska vi ses på lördag istället?",
+          "en": "Saturday",
+          "ex": "Onsdag går inte. Ska vi ses på lördag istället?",
+          "exEn": "Wednesday does not work. Shall we meet on Saturday instead?",
+          "options": [
+            "Wednesday",
+            "Sunday",
+            "Friday"
+          ],
+          "mode": "recognition",
+          "ask": "Onsdag går inte. Ska vi ses på lördag istället? — Which day is the alternative?"
+        }
+      ]
     }
   ]
 }

@@ -249,11 +249,11 @@
         },
         {
           "id": "svo-word-order.4",
-          "fr": "Ayah membaca koran.",
-          "en": "Dad reads the newspaper.",
+          "fr": "Ayah membaca buku itu.",
+          "en": "Dad reads that book.",
           "note": "The verb is between the reader and the thing read.",
-          "ex": "Ayah membaca koran.",
-          "exEn": "Dad reads the newspaper.",
+          "ex": "Ayah membaca buku itu.",
+          "exEn": "Dad reads that book.",
           "blank": "membaca",
           "alts": [],
           "testable": true
@@ -304,10 +304,10 @@
         },
         {
           "id": "svo-word-order.9",
-          "fr": "Rudi memanggil Ani sesudah makan.",
+          "fr": "Rudi memanggil Ani setelah makan.",
           "en": "Rudi calls Ani after eating.",
           "note": "The second name is the person called.",
-          "ex": "Rudi memanggil Ani sesudah makan.",
+          "ex": "Rudi memanggil Ani setelah makan.",
           "exEn": "Rudi calls Ani after eating.",
           "blank": "Ani",
           "alts": [],
@@ -875,11 +875,11 @@
         },
         {
           "id": "kami-vs-kita.10",
-          "fr": "Sekarang giliran kita, ayo masuk.",
-          "en": "It's our turn now, come on in.",
+          "fr": "Ayo masuk, kita sudah bisa mulai.",
+          "en": "Come in, we can start now.",
           "note": "The speaker and listener can go in together.",
-          "ex": "Sekarang giliran kita, ayo masuk.",
-          "exEn": "It's our turn now, come on in.",
+          "ex": "Ayo masuk, kita sudah bisa mulai.",
+          "exEn": "Come in, we can start now.",
           "blank": "kita",
           "alts": [],
           "testable": true
@@ -1123,8 +1123,8 @@
         "commonMistake": "Distinguish Ada buku di meja, which introduces a book, from Buku itu ada di meja, which locates a particular book.",
         "examples": [
           {
-            "fr": "Ada nasi di dapur.",
-            "en": "There's rice in the kitchen.",
+            "fr": "Ada air di meja.",
+            "en": "There is water on the table.",
             "note": "Ada introduces what is present."
           },
           {
@@ -1144,11 +1144,11 @@
       "items": [
         {
           "id": "ada-existential.1",
-          "fr": "Ada nasi di dapur.",
-          "en": "There's rice in the kitchen.",
+          "fr": "Ada air di meja.",
+          "en": "There is water on the table.",
           "note": "Ada introduces what is present.",
-          "ex": "Ada nasi di dapur.",
-          "exEn": "There's rice in the kitchen.",
+          "ex": "Ada air di meja.",
+          "exEn": "There is water on the table.",
           "blank": "Ada",
           "alts": [],
           "testable": true
@@ -1834,10 +1834,10 @@
         {
           "id": "yes-no-questions.p1",
           "fr": "Pilih jawaban.",
-          "en": "whether you are thirsty",
-          "ask": "What does the speaker want to know in Apa kamu haus?",
-          "ex": "Apa kamu haus?",
-          "exEn": "Are you thirsty?",
+          "en": "whether you are busy",
+          "ask": "What does the speaker want to know in Apa kamu sibuk?",
+          "ex": "Apa kamu sibuk?",
+          "exEn": "Are you busy?",
           "options": [
             "which drink you ordered",
             "where you live",
@@ -2133,11 +2133,11 @@
         },
         {
           "id": "no-plural-and-reduplication.5",
-          "fr": "Anak-anak bermain di taman.",
-          "en": "The children are playing in the park.",
+          "fr": "Anak-anak bermain di sini.",
+          "en": "The children are playing here.",
           "note": "The written repeat has a hyphen.",
-          "ex": "Anak-anak bermain di taman.",
-          "exEn": "The children are playing in the park.",
+          "ex": "Anak-anak bermain di sini.",
+          "exEn": "The children are playing here.",
           "blank": "Anak-anak",
           "alts": [],
           "testable": true
@@ -2317,11 +2317,11 @@
         },
         {
           "id": "numeral-classifiers.5",
-          "fr": "Dua ekor ikan ada di ember.",
-          "en": "There are two fish in the bucket.",
+          "fr": "Saya melihat dua ekor ikan di air.",
+          "en": "I see two fish in the water.",
           "note": "Ikan is an animal.",
-          "ex": "Dua ekor ikan ada di ember.",
-          "exEn": "There are two fish in the bucket.",
+          "ex": "Saya melihat dua ekor ikan di air.",
+          "exEn": "I see two fish in the water.",
           "blank": "ekor",
           "alts": [],
           "testable": true
@@ -2570,14 +2570,14 @@
         {
           "id": "demonstratives-ini-itu.p1",
           "fr": "Pilih jawaban.",
-          "en": "cangkir ini",
-          "ask": "Point to the cup in your hand. Which noun phrase means this cup?",
-          "ex": "Cangkir ini masih bersih.",
-          "exEn": "This cup is still clean.",
+          "en": "buku ini",
+          "ask": "Point to the book in your hand. Which phrase means this book?",
+          "ex": "Buku ini masih baru.",
+          "exEn": "This book is still new.",
           "options": [
-            "cangkir itu",
-            "ini siapa",
-            "itu saja"
+            "buku itu",
+            "yang itu",
+            "nama buku"
           ],
           "mode": "recognition"
         },
@@ -3000,8 +3000,8 @@
         ],
         "contrast": [
           {
-            "fr": "Jangan pegang panci panas itu.",
-            "en": "Don't touch that hot pot.",
+            "fr": "Jangan buka pintu depan.",
+            "en": "Don't open the front door.",
             "note": "Jangan prohibits an action."
           }
         ]
@@ -3031,11 +3031,11 @@
         },
         {
           "id": "imperatives-and-ayo.3",
-          "fr": "Jangan pegang panci panas itu.",
-          "en": "Don't touch that hot pot.",
+          "fr": "Jangan buka pintu depan.",
+          "en": "Don't open the front door.",
           "note": "Jangan prohibits an action.",
-          "ex": "Jangan pegang panci panas itu.",
-          "exEn": "Don't touch that hot pot.",
+          "ex": "Jangan buka pintu depan.",
+          "exEn": "Don't open the front door.",
           "blank": "Jangan",
           "alts": [],
           "testable": true
@@ -3121,11 +3121,11 @@
       "probes": [
         {
           "id": "imperatives-and-ayo.p1",
-          "fr": "___ pegang panci panas itu.",
+          "fr": "___ buka pintu depan.",
           "en": "Jangan",
-          "ask": "Complete the Indonesian for “Don't touch that hot pot.”: ___ pegang panci panas itu.",
-          "ex": "Jangan pegang panci panas itu.",
-          "exEn": "Don't touch that hot pot.",
+          "ask": "Complete the Indonesian for “Don't open the front door.”: ___ buka pintu depan.",
+          "ex": "Jangan buka pintu depan.",
+          "exEn": "Don't open the front door.",
           "options": [
             "Silakan",
             "Mari",
@@ -3410,11 +3410,11 @@
         },
         {
           "id": "particle-ya-and-tags.4",
-          "fr": "Pelan-pelan, ya, jalannya licin.",
-          "en": "Take it slowly, okay, the road is slippery.",
+          "fr": "Hati-hati, ya, sudah gelap.",
+          "en": "Please be careful, okay, it is already dark.",
           "note": "The speaker shows care.",
-          "ex": "Pelan-pelan, ya, jalannya licin.",
-          "exEn": "Take it slowly, okay, the road is slippery.",
+          "ex": "Hati-hati, ya, sudah gelap.",
+          "exEn": "Please be careful, okay, it is already dark.",
           "blank": "ya",
           "alts": [],
           "testable": true
@@ -3605,11 +3605,11 @@
         },
         {
           "id": "verbs-as-whole-words.5",
-          "fr": "Rani membeli tiket kereta.",
-          "en": "Rani buys a train ticket.",
+          "fr": "Rani membeli buku cerita.",
+          "en": "Rani buys a storybook.",
           "note": "Membeli pairs with beli.",
-          "ex": "Rani membeli tiket kereta.",
-          "exEn": "Rani buys a train ticket.",
+          "ex": "Rani membeli buku cerita.",
+          "exEn": "Rani buys a storybook.",
           "blank": "membeli",
           "alts": [],
           "testable": true
@@ -3690,8 +3690,8 @@
           "fr": "Pilih jawaban.",
           "en": "beli, membeli",
           "ask": "Which pair refers to buying in ordinary conversation and in written language?",
-          "ex": "Saya membeli tiket kereta.",
-          "exEn": "I buy a train ticket.",
+          "ex": "Saya membeli buku cerita.",
+          "exEn": "I buy a storybook.",
           "options": [
             "baca, membaca",
             "tulis, menulis",
@@ -3778,11 +3778,11 @@
         },
         {
           "id": "adjective-predicates.4",
-          "fr": "Sup saya agak asin.",
-          "en": "My soup is somewhat salty.",
+          "fr": "Kamar depan agak panas.",
+          "en": "The front room is somewhat hot.",
           "note": "Agak reduces the intensity.",
-          "ex": "Sup saya agak asin.",
-          "exEn": "My soup is somewhat salty.",
+          "ex": "Kamar depan agak panas.",
+          "exEn": "The front room is somewhat hot.",
           "blank": "agak",
           "alts": [],
           "testable": true
@@ -3800,11 +3800,11 @@
         },
         {
           "id": "adjective-predicates.6",
-          "fr": "Film tadi seru banget.",
-          "en": "That film was really exciting.",
+          "fr": "Film tadi bagus banget.",
+          "en": "That film was really good.",
           "note": "Banget is casual and follows seru.",
-          "ex": "Film tadi seru banget.",
-          "exEn": "That film was really exciting.",
+          "ex": "Film tadi bagus banget.",
+          "exEn": "That film was really good.",
           "blank": "banget",
           "alts": [],
           "testable": true
@@ -3871,11 +3871,11 @@
         },
         {
           "id": "adjective-predicates.p2",
-          "fr": "Sup saya ___ asin.",
+          "fr": "Kamar depan ___ panas.",
           "en": "agak",
-          "ask": "Complete the Indonesian for “My soup is somewhat salty.”: Sup saya ___ asin.",
-          "ex": "Sup saya agak asin.",
-          "exEn": "My soup is somewhat salty.",
+          "ask": "Complete the Indonesian for “The front room is somewhat hot.”: Kamar depan ___ panas.",
+          "ex": "Kamar depan agak panas.",
+          "exEn": "The front room is somewhat hot.",
           "options": [
             "paling",
             "tidak pernah",
@@ -4330,11 +4330,11 @@
         },
         {
           "id": "numbers-time.4",
-          "fr": "Ada seratus kursi di aula.",
-          "en": "There are a hundred chairs in the hall.",
+          "fr": "Ada seratus kursi di sini.",
+          "en": "There are a hundred chairs here.",
           "note": "Se- supplies one.",
-          "ex": "Ada seratus kursi di aula.",
-          "exEn": "There are a hundred chairs in the hall.",
+          "ex": "Ada seratus kursi di sini.",
+          "exEn": "There are a hundred chairs here.",
           "blank": "seratus",
           "alts": [],
           "testable": true
@@ -5208,8 +5208,8 @@
         ],
         "contrast": [
           {
-            "fr": "Adik membuka mata pelan-pelan.",
-            "en": "My younger sibling slowly opens their eyes.",
+            "fr": "Adik membuka mata lagi.",
+            "en": "My younger sibling opens their eyes again.",
             "note": "Mata means “eyes” here."
           }
         ]
@@ -5239,11 +5239,11 @@
         },
         {
           "id": "body-vocab.3",
-          "fr": "Adik membuka mata pelan-pelan.",
-          "en": "My younger sibling slowly opens their eyes.",
+          "fr": "Adik membuka mata lagi.",
+          "en": "My younger sibling opens their eyes again.",
           "note": "Mata means “eyes” here.",
-          "ex": "Adik membuka mata pelan-pelan.",
-          "exEn": "My younger sibling slowly opens their eyes.",
+          "ex": "Adik membuka mata lagi.",
+          "exEn": "My younger sibling opens their eyes again.",
           "blank": "mata",
           "alts": [],
           "testable": true
@@ -6571,11 +6571,11 @@
         },
         {
           "id": "common-adjectives.7",
-          "fr": "Air dalam panci masih panas.",
-          "en": "The water in the pot is still hot.",
+          "fr": "Air minum ini masih panas.",
+          "en": "This drinking water is still hot.",
           "note": "Panas means “hot” here.",
-          "ex": "Air dalam panci masih panas.",
-          "exEn": "The water in the pot is still hot.",
+          "ex": "Air minum ini masih panas.",
+          "exEn": "This drinking water is still hot.",
           "blank": "panas",
           "alts": [],
           "testable": true
@@ -6593,11 +6593,11 @@
         },
         {
           "id": "common-adjectives.9",
-          "fr": "Kursi kayu ini berat.",
-          "en": "This wooden chair is heavy.",
+          "fr": "Kursi besar ini berat.",
+          "en": "This big chair is heavy.",
           "note": "Berat means “heavy” here.",
-          "ex": "Kursi kayu ini berat.",
-          "exEn": "This wooden chair is heavy.",
+          "ex": "Kursi besar ini berat.",
+          "exEn": "This big chair is heavy.",
           "blank": "berat",
           "alts": [],
           "testable": true
@@ -6852,8 +6852,8 @@
         "commonMistake": "Do not read every written e as the vowel in meja. The first vowel of besar is a schwa in the reference described here.",
         "examples": [
           {
-            "fr": "Saya melihat meja kayu.",
-            "en": "I see a wooden table.",
+            "fr": "Saya melihat meja kecil.",
+            "en": "I see a small table.",
             "note": "The e in meja is a full mid vowel."
           },
           {
@@ -6873,11 +6873,11 @@
       "items": [
         {
           "id": "six-vowels.1",
-          "fr": "Saya melihat meja kayu.",
-          "en": "I see a wooden table.",
+          "fr": "Saya melihat meja kecil.",
+          "en": "I see a small table.",
           "note": "The e in meja is a full mid vowel.",
-          "ex": "Saya melihat meja kayu.",
-          "exEn": "I see a wooden table.",
+          "ex": "Saya melihat meja kecil.",
+          "exEn": "I see a small table.",
           "blank": "meja",
           "alts": [],
           "testable": true
@@ -6939,22 +6939,22 @@
         },
         {
           "id": "six-vowels.7",
-          "fr": "Kami beli ikan segar.",
-          "en": "We buy fresh fish.",
+          "fr": "Kami beli ikan untuk makan malam.",
+          "en": "We buy fish for dinner.",
           "note": "Ikan starts with i.",
-          "ex": "Kami beli ikan segar.",
-          "exEn": "We buy fresh fish.",
+          "ex": "Kami beli ikan untuk makan malam.",
+          "exEn": "We buy fish for dinner.",
           "blank": "ikan",
           "alts": [],
           "testable": true
         },
         {
           "id": "six-vowels.8",
-          "fr": "Ada ular di kebun.",
-          "en": "There's a snake in the garden.",
+          "fr": "Ada ular di jalan.",
+          "en": "There is a snake on the road.",
           "note": "Ular starts with u.",
-          "ex": "Ada ular di kebun.",
-          "exEn": "There's a snake in the garden.",
+          "ex": "Ada ular di jalan.",
+          "exEn": "There is a snake on the road.",
           "blank": "ular",
           "alts": [],
           "testable": true
@@ -7642,22 +7642,22 @@
         },
         {
           "id": "r-sound.4",
-          "fr": "Kami pesan telur rebus.",
-          "en": "We order a boiled egg.",
+          "fr": "Kami mau satu telur.",
+          "en": "We want one egg.",
           "note": "Telur has a final r.",
-          "ex": "Kami pesan telur rebus.",
-          "exEn": "We order a boiled egg.",
+          "ex": "Kami mau satu telur.",
+          "exEn": "We want one egg.",
           "blank": "telur",
           "alts": [],
           "testable": false
         },
         {
           "id": "r-sound.5",
-          "fr": "Gerobak itu punya dua roda.",
-          "en": "That cart has two wheels.",
+          "fr": "Mobil ini punya empat roda.",
+          "en": "This car has four wheels.",
           "note": "Initial r uses the tongue tip.",
-          "ex": "Gerobak itu punya dua roda.",
-          "exEn": "That cart has two wheels.",
+          "ex": "Mobil ini punya empat roda.",
+          "exEn": "This car has four wheels.",
           "blank": "roda",
           "alts": [],
           "testable": false
@@ -7826,11 +7826,11 @@
         },
         {
           "id": "even-stress.4",
-          "fr": "Sekarang giliran adik saya.",
-          "en": "Now it's my younger sibling's turn.",
+          "fr": "Buku biru ini untuk adik saya.",
+          "en": "This blue book is for my younger sibling.",
           "note": "Listen to the whole final phrase.",
-          "ex": "Sekarang giliran adik saya.",
-          "exEn": "Now it's my younger sibling's turn.",
+          "ex": "Buku biru ini untuk adik saya.",
+          "exEn": "This blue book is for my younger sibling.",
           "blank": "adik saya",
           "alts": [],
           "testable": false
@@ -9883,11 +9883,11 @@
         },
         {
           "id": "place-nouns-atas-bawah-dalam.5",
-          "fr": "Kami duduk di depan panggung.",
-          "en": "We sit in front of the stage.",
-          "note": "Depan locates us relative to the stage.",
-          "ex": "Kami duduk di depan panggung.",
-          "exEn": "We sit in front of the stage.",
+          "fr": "Kami duduk di depan kelas.",
+          "en": "We sit at the front of the classroom.",
+          "note": "Depan names the front part of the room.",
+          "ex": "Kami duduk di depan kelas.",
+          "exEn": "We sit at the front of the classroom.",
           "blank": "depan",
           "alts": [],
           "testable": true
@@ -10370,8 +10370,8 @@
         "commonMistake": "Berjalan describes walking. The existence of this form does not mean every activity needs ber-.",
         "examples": [
           {
-            "fr": "Mereka berjalan ke halte.",
-            "en": "They walk to the bus stop.",
+            "fr": "Mereka berjalan ke sekolah.",
+            "en": "They walk to school.",
             "note": "Jalan forms berjalan for the activity."
           },
           {
@@ -10391,11 +10391,11 @@
       "items": [
         {
           "id": "ber-prefix.1",
-          "fr": "Mereka berjalan ke halte.",
-          "en": "They walk to the bus stop.",
+          "fr": "Mereka berjalan ke sekolah.",
+          "en": "They walk to school.",
           "note": "Jalan forms berjalan for the activity.",
-          "ex": "Mereka berjalan ke halte.",
-          "exEn": "They walk to the bus stop.",
+          "ex": "Mereka berjalan ke sekolah.",
+          "exEn": "They walk to school.",
           "blank": "berjalan",
           "alts": [],
           "testable": true
@@ -11031,11 +11031,11 @@
         },
         {
           "id": "suffix-kan.9",
-          "fr": "Dita mengeringkan rambut dengan handuk.",
-          "en": "Dita dries her hair with a towel.",
+          "fr": "Dita mengeringkan rambut setelah mandi.",
+          "en": "Dita dries her hair after bathing.",
           "note": "Kering becomes make dry.",
-          "ex": "Dita mengeringkan rambut dengan handuk.",
-          "exEn": "Dita dries her hair with a towel.",
+          "ex": "Dita mengeringkan rambut setelah mandi.",
+          "exEn": "Dita dries her hair after bathing.",
           "blank": "mengeringkan",
           "alts": [],
           "testable": true
@@ -13011,11 +13011,11 @@
         },
         {
           "id": "pe-and-an-nouns.5",
-          "fr": "Kami mencicipi masakan Ibu.",
-          "en": "We taste Mum's cooking.",
+          "fr": "Kami suka masakan Ibu.",
+          "en": "We like Mum’s cooking.",
           "note": "Masakan is prepared food.",
-          "ex": "Kami mencicipi masakan Ibu.",
-          "exEn": "We taste Mum's cooking.",
+          "ex": "Kami suka masakan Ibu.",
+          "exEn": "We like Mum’s cooking.",
           "blank": "masakan",
           "alts": [],
           "testable": true
@@ -13239,11 +13239,11 @@
         },
         {
           "id": "nasal-prefix-colloquial.9",
-          "fr": "Petugas mengirim pemberitahuan resmi.",
-          "en": "The official sends a formal notice.",
+          "fr": "Petugas mengirim surat resmi.",
+          "en": "The official sends a formal letter.",
           "note": "A formal setting favours mengirim.",
-          "ex": "Petugas mengirim pemberitahuan resmi.",
-          "exEn": "The official sends a formal notice.",
+          "ex": "Petugas mengirim surat resmi.",
+          "exEn": "The official sends a formal letter.",
           "blank": "mengirim",
           "alts": [],
           "testable": true
@@ -14722,11 +14722,11 @@
         },
         {
           "id": "nature-and-animals-vocab.10",
-          "fr": "Kakek merawat tanaman di halaman.",
-          "en": "Grandpa looks after plants in the yard.",
+          "fr": "Kakek suka tanaman di depan rumah.",
+          "en": "Grandpa likes the plants in front of the house.",
           "note": "Tanaman means “plants” here.",
-          "ex": "Kakek merawat tanaman di halaman.",
-          "exEn": "Grandpa looks after plants in the yard.",
+          "ex": "Kakek suka tanaman di depan rumah.",
+          "exEn": "Grandpa likes the plants in front of the house.",
           "blank": "tanaman",
           "alts": [],
           "testable": true
@@ -14906,11 +14906,11 @@
         },
         {
           "id": "two-e-sounds.10",
-          "fr": "Kafe ini menjual sate ayam.",
-          "en": "This café sells chicken satay.",
+          "fr": "Di sini ada sate ayam.",
+          "en": "They have chicken satay here.",
           "note": "Sate ends in a full e.",
-          "ex": "Kafe ini menjual sate ayam.",
-          "exEn": "This café sells chicken satay.",
+          "ex": "Di sini ada sate ayam.",
+          "exEn": "They have chicken satay here.",
           "blank": "sate",
           "alts": [],
           "testable": true
@@ -16183,11 +16183,11 @@
         },
         {
           "id": "group-task-language.9",
-          "fr": "Kamu urus foto, saya urus teks.",
-          "en": "You handle the photo; I'll handle the text.",
+          "fr": "Kamu pilih foto, saya tulis teks.",
+          "en": "You choose the photo; I’ll write the text.",
           "note": "Two roles are assigned.",
-          "ex": "Kamu urus foto, saya urus teks.",
-          "exEn": "You handle the photo; I'll handle the text.",
+          "ex": "Kamu pilih foto, saya tulis teks.",
+          "exEn": "You choose the photo; I’ll write the text.",
           "blank": "teks",
           "alts": [],
           "testable": true

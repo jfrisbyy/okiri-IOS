@@ -32,10 +32,38 @@ enum NativeKitFixture {
             var batch = FeedSourceBatch()
             guard request.page == 0 else { return batch }
             let articles = await articleItems()
-            let videos = FeedSourceService.curatedVideoItems(language: request.language)
+            let videos = FeedSourceService.curatedVideoItems(language: request.language) + videoItems
             batch.items = FeedSourceService.deduplicated((articles + videos).filter { request.includes($0.kind) })
             return batch
         }, transcript: { _ in .segments(captionLines, language: .french, origin: .nativeFrench) })
+    }
+
+    /// Stand-in video posts, one for each caption look (`FeedLooks` picks the look from the post's id,
+    /// its topic and its title): open-licence films on YouTube, titled as fixtures. A video the
+    /// simulator cannot play stays in this feed (`FeedView.videoUnavailable`), so the looks can be
+    /// captured without a working player.
+    nonisolated static var videoItems: [FeedItem] {
+        [video("YE7VzlLtp-4", title: "Fixture film: a morning by the water", short: true),          // caption
+         video("WhWc3b3KhnY", title: "Fixture film: the question at the market", short: true),      // quote
+         video("aqz-KE-bpKQ", title: "Le matin, tout commence", short: true),                       // cover
+         video("eRsGyueVLvQ", title: "Fixture film: words to catch", short: true),                  // words
+         video("TLkA0RELQ1g", title: "Fixture song", short: true, topic: .music),                   // lyrics
+         video("R6MlUcmOul8", title: "Fixture film: along the coast", short: false),                // wide, caption
+         video("SkVqJ1SGeL0", title: "Fixture film: the wide words", short: false),                 // wide, words
+         video("Y-rmzh0PI3c", title: "Fixture podcast: a quiet voice", short: false)]               // wide, podcast
+    }
+
+    private nonisolated static func video(_ id: String, title: String, short: Bool,
+                                          topic: FeedTopic = .entertainment) -> FeedItem {
+        var video = FeedVideo(videoId: id, durationSeconds: short ? 24 : 600, isShort: short,
+                              thumbnailUrl: "https://i.ytimg.com/vi/\(id)/hqdefault.jpg",
+                              isTargetLanguageAudio: true, requiresTargetTranscript: false)
+        if !short {
+            video.clipStart = 0
+            video.clipEnd = 24
+        }
+        return FeedItem(id: "yt:\(id)", kind: short ? .short : .clip, topic: topic, level: .A2, title: title,
+                        source: FeedSource(creator: "Fixture Studio", platform: .youtube, url: nil), video: video)
     }
 
     /// A short stand-in caption track (the same for every fixture video), so the screenshot run shows the

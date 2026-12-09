@@ -1152,6 +1152,10 @@ private struct FeedScreen: View {
     /// error page was never visible: the embed only shows from its first real frame);
     /// ahead, the card is dropped before the learner reaches it.
     private func videoUnavailable(item: FeedItem, code: Int?, preloaded: Bool) {
+        #if DEBUG
+        // The screenshot fixture keeps its stand-in videos whether or not the simulator can play them.
+        if NativeKitFixture.isOn { return }
+        #endif
         guard isVisible, model.acceptsResults, model.item(id: item.id) != nil else { return }
         let failedCurrent = currentId.flatMap { model.item(id: $0) }.flatMap { current in
             current.video?.videoId == item.video?.videoId ? current : nil

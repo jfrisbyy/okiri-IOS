@@ -204,6 +204,7 @@ private struct AppHomeScreen: View {
                     .padding(.horizontal, Space.sm)
                     .frame(minHeight: Theme.minimumHitTarget)
                     .glassSurface(in: Capsule(), interactive: true)
+                    .contentShape(Capsule())
                 }
                 .buttonStyle(.plain)
                 .foregroundStyle(.white)
@@ -239,6 +240,7 @@ private struct AppHomeScreen: View {
                 .padding(.horizontal, Space.xl)
                 .frame(maxWidth: 185)
                 .glassSurface(in: Capsule(), interactive: true)
+                .contentShape(Capsule())
             }
             .buttonStyle(.plain)
             .foregroundStyle(.white)
@@ -297,7 +299,6 @@ private struct AppHomeScreen: View {
             .frame(maxWidth: 400, maxHeight: max(110, maxHeight - Layout.bannerTop - Space.md), alignment: .top)
             .padding(.top, Layout.bannerTop)
             .padding(.horizontal, Space.lg)
-            .accessibilityAddTraits(.isModal)
             .accessibilityAction(.escape) { closeMenu() }
             .onKeyPress(.escape) {
                 closeMenu()

@@ -76,6 +76,7 @@ struct NativeAccountMenu: View {
                         Text(identity.displayName)
                             .font(.title3.weight(.semibold))
                             .accessibilityAddTraits(.isHeader)
+                            .accessibilityIdentifier("home-account-name")
                         Text("\(target) · \(context)")
                             .font(.subheadline)
                             .foregroundStyle(Theme.feedForest)
@@ -152,6 +153,7 @@ struct NativeFeedPicker: View {
                     Text("Your feed")
                         .font(.title2.weight(.semibold))
                         .accessibilityAddTraits(.isHeader)
+                        .accessibilityIdentifier("home-feed-picker-title")
                     Spacer()
                     NativeFeedMenuClose(onClose: onClose)
                 }
@@ -304,6 +306,7 @@ private struct NativeFeedMenuClose: View {
         .buttonStyle(.plain)
         .keyboardShortcut(.cancelAction)
         .accessibilityLabel("Close")
+        .accessibilityIdentifier("home-menu-close")
     }
 }
 
@@ -325,6 +328,7 @@ private struct NativeFeedPanel<Content: View>: View {
         .foregroundStyle(Theme.feedInk)
         .background(Theme.feedPaper, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
         .shadow(color: .black.opacity(0.25), radius: 24, y: 6)
+        .accessibilityElement(children: .contain)
         .accessibilityAddTraits(.isModal)
     }
 }

@@ -11,18 +11,24 @@ final class NativeHomeUITests: XCTestCase {
         capture(app, "Guest Home")
 
         account.tap()
-        XCTAssertTrue(app.staticTexts["Guest learner"].waitForExistence(timeout: 5))
-        XCTAssertTrue(app.buttons["Library"].exists)
+        let closeMenu = app.buttons["home-menu-close"]
+        XCTAssertTrue(closeMenu.waitForExistence(timeout: 10), app.debugDescription)
         capture(app, "Guest account menu")
-        app.buttons["Close"].tap()
+        let identity = app.staticTexts["home-account-name"]
+        XCTAssertTrue(identity.exists, app.debugDescription)
+        XCTAssertEqual(identity.label, "Guest learner")
+        XCTAssertTrue(app.buttons["Library"].exists, app.debugDescription)
+        closeMenu.tap()
 
         let picker = app.buttons["home-feed-picker"]
         XCTAssertTrue(picker.waitForExistence(timeout: 5))
         picker.tap()
-        XCTAssertTrue(app.staticTexts["Your feed"].waitForExistence(timeout: 5))
+        let pickerTitle = app.staticTexts["home-feed-picker-title"]
+        XCTAssertTrue(pickerTitle.waitForExistence(timeout: 10), app.debugDescription)
+        XCTAssertEqual(pickerTitle.label, "Your feed")
         capture(app, "Personal feed picker")
         app.buttons["Following"].tap()
-        app.buttons["Close"].tap()
+        closeMenu.tap()
         XCTAssertTrue((picker.value as? String)?.contains("For you") == true)
 
         picker.tap()

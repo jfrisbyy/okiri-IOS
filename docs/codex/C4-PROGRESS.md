@@ -12,7 +12,7 @@
 [x] 8. nl — 15 independently checked pieces.
 [x] 9. sv — 15 independently checked pieces.
 [x] 10. pl — 15 independently checked pieces.
-[ ] 11. tr — verify 15–30 eligible pieces.
+[x] 11. tr — 18 independently checked pieces.
 [ ] 12. id — verify 15–30 eligible pieces.
 [x] 13. ca — 17 independently checked pieces.
 [x] 14. gl — 17 independently checked pieces.

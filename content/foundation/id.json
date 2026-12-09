@@ -7901,14 +7901,14 @@
         {
           "id": "even-stress.p3",
           "fr": "Pilih jawaban.",
-          "en": "which phrase to practise; listening is needed to assess the sound",
-          "ask": "What can a written example establish about a learner's actual rhythm?",
-          "ex": "Kita pulang setelah makan.",
-          "exEn": "We're going home after eating.",
+          "en": "di sini",
+          "ask": "A friend heard di sana. You correct them with Kami menunggu di sini. Which words carry the location contrast?",
+          "ex": "Kami menunggu di sini.",
+          "exEn": "We wait here.",
           "options": [
-            "the exact audio pitch produced",
-            "a measured duration of each syllable",
-            "proof of a particular regional accent"
+            "kami",
+            "menunggu",
+            "the first syllable of kami alone"
           ],
           "mode": "recognition"
         }
@@ -8622,15 +8622,15 @@
         },
         {
           "id": "likes-and-dislikes.p2",
-          "fr": "Aku suka ___ film itu.",
-          "en": "banget",
-          "ask": "Complete the Indonesian for “I really like that film.”: Aku suka ___ film itu.",
+          "fr": "Pilih jawaban.",
+          "en": "Aku suka banget film itu.",
+          "ask": "Which reply expresses stronger liking than Aku agak suka film itu?",
           "ex": "Aku suka banget film itu.",
           "exEn": "I really like that film.",
           "options": [
-            "kemarin",
-            "sendiri",
-            "besok"
+            "Aku kurang suka film itu.",
+            "Aku nggak suka film itu.",
+            "Aku biasa saja melihat film itu."
           ],
           "mode": "recognition"
         },
@@ -13797,6 +13797,1846 @@
             "I want to visit the doctor without telling them.",
             "The doctor already cancelled tomorrow.",
             "I need to pay for a bus ticket."
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "daily-routine-vocab",
+      "level": "A2",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "Describe a day's routine with a time and a familiar activity. Bangun means wake or get up, mandi means bathe, and sarapan is breakfast. Use sebelum or setelah to show which activity happens first.",
+        "commonMistake": "Bangun and bangun tidur mark waking. Tidur alone places the person asleep or going to sleep.",
+        "examples": [
+          {
+            "fr": "Saya bangun pukul enam setiap pagi.",
+            "en": "I get up at six every morning.",
+            "note": "The time sets the start of the day."
+          },
+          {
+            "fr": "Adik mandi sebelum sarapan.",
+            "en": "My younger sibling bathes before breakfast.",
+            "note": "Sebelum puts bathing first."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Kami sarapan bersama di dapur.",
+            "en": "We have breakfast together in the kitchen.",
+            "note": "Sarapan is the morning meal."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "daily-routine-vocab.1",
+          "fr": "Saya bangun pukul enam setiap pagi.",
+          "en": "I get up at six every morning.",
+          "note": "The time sets the start of the day.",
+          "ex": "Saya bangun pukul enam setiap pagi.",
+          "exEn": "I get up at six every morning.",
+          "blank": "bangun",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "daily-routine-vocab.2",
+          "fr": "Adik mandi sebelum sarapan.",
+          "en": "My younger sibling bathes before breakfast.",
+          "note": "Sebelum puts bathing first.",
+          "ex": "Adik mandi sebelum sarapan.",
+          "exEn": "My younger sibling bathes before breakfast.",
+          "blank": "mandi",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "daily-routine-vocab.3",
+          "fr": "Kami sarapan bersama di dapur.",
+          "en": "We have breakfast together in the kitchen.",
+          "note": "Sarapan is the morning meal.",
+          "ex": "Kami sarapan bersama di dapur.",
+          "exEn": "We have breakfast together in the kitchen.",
+          "blank": "sarapan",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "daily-routine-vocab.4",
+          "fr": "Ayah berangkat kerja pukul tujuh.",
+          "en": "Dad leaves for work at seven.",
+          "note": "Berangkat is departure.",
+          "ex": "Ayah berangkat kerja pukul tujuh.",
+          "exEn": "Dad leaves for work at seven.",
+          "blank": "berangkat",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "daily-routine-vocab.5",
+          "fr": "Saya belajar setelah makan siang.",
+          "en": "I study after lunch.",
+          "note": "Setelah puts study second.",
+          "ex": "Saya belajar setelah makan siang.",
+          "exEn": "I study after lunch.",
+          "blank": "belajar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "daily-routine-vocab.6",
+          "fr": "Sore hari kami berolahraga.",
+          "en": "In the late afternoon we exercise.",
+          "note": "Berolahraga names the activity.",
+          "ex": "Sore hari kami berolahraga.",
+          "exEn": "In the late afternoon we exercise.",
+          "blank": "berolahraga",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "daily-routine-vocab.7",
+          "fr": "Biasanya saya beristirahat sebentar.",
+          "en": "I usually rest for a moment.",
+          "note": "Biasanya makes it habitual.",
+          "ex": "Biasanya saya beristirahat sebentar.",
+          "exEn": "I usually rest for a moment.",
+          "blank": "beristirahat",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "daily-routine-vocab.8",
+          "fr": "Kami makan malam di rumah.",
+          "en": "We eat dinner at home.",
+          "note": "Malam sets the time of the meal.",
+          "ex": "Kami makan malam di rumah.",
+          "exEn": "We eat dinner at home.",
+          "blank": "makan malam",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "daily-routine-vocab.9",
+          "fr": "Sebelum tidur, dia membaca sebentar.",
+          "en": "Before bed she reads for a little while.",
+          "note": "The reading comes first.",
+          "ex": "Sebelum tidur, dia membaca sebentar.",
+          "exEn": "Before bed she reads for a little while.",
+          "blank": "membaca",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "daily-routine-vocab.10",
+          "fr": "Anak itu tidur pukul sembilan malam.",
+          "en": "That child goes to sleep at nine at night.",
+          "note": "The clock time specifies bedtime.",
+          "ex": "Anak itu tidur pukul sembilan malam.",
+          "exEn": "That child goes to sleep at nine at night.",
+          "blank": "tidur",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "daily-routine-vocab.p1",
+          "fr": "Adik mandi sebelum sarapan.",
+          "en": "My younger sibling bathes before breakfast.",
+          "ask": "What does this Indonesian sentence mean? “Adik mandi sebelum sarapan.”",
+          "ex": "Adik mandi sebelum sarapan.",
+          "exEn": "My younger sibling bathes before breakfast.",
+          "options": [
+            "My younger sibling has breakfast before bathing.",
+            "My younger sibling sleeps through breakfast.",
+            "My younger sibling bathes before dinner."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "daily-routine-vocab.p2",
+          "fr": "Kami ___ bersama di dapur.",
+          "en": "sarapan",
+          "ask": "Complete the Indonesian for “We have breakfast together in the kitchen.”: Kami ___ bersama di dapur.",
+          "ex": "Kami sarapan bersama di dapur.",
+          "exEn": "We have breakfast together in the kitchen.",
+          "options": [
+            "tidur",
+            "berenang",
+            "berangkat"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "daily-routine-vocab.p3",
+          "fr": "Pilih jawaban.",
+          "en": "berangkat",
+          "ask": "Which verb describes the moment Dad sets off for work?",
+          "ex": "Ayah berangkat kerja pagi-pagi.",
+          "exEn": "Dad leaves for work early.",
+          "options": [
+            "beristirahat",
+            "menunggu",
+            "pulang"
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "leisure-sports-vocab",
+      "level": "A2",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "Describe activities with bermain, berolahraga, or a familiar activity verb. Bulu tangkis is badminton and sepak bola is football. Nongkrong is conversational for hanging out and is best introduced in a peer setting.",
+        "commonMistake": "Menonton a match means watching. Bermain in the same setting puts you on the playing side.",
+        "examples": [
+          {
+            "fr": "Dina bermain bulu tangkis tiap Sabtu.",
+            "en": "Dina plays badminton every Saturday.",
+            "note": "The two words name the sport."
+          },
+          {
+            "fr": "Kami menonton sepak bola di rumah.",
+            "en": "We watch football at home.",
+            "note": "Menonton makes us spectators."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Anak-anak berenang di kolam.",
+            "en": "The children swim in the pool.",
+            "note": "Berenang is the activity."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "leisure-sports-vocab.1",
+          "fr": "Dina bermain bulu tangkis tiap Sabtu.",
+          "en": "Dina plays badminton every Saturday.",
+          "note": "The two words name the sport.",
+          "ex": "Dina bermain bulu tangkis tiap Sabtu.",
+          "exEn": "Dina plays badminton every Saturday.",
+          "blank": "bulu tangkis",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "leisure-sports-vocab.2",
+          "fr": "Kami menonton sepak bola di rumah.",
+          "en": "We watch football at home.",
+          "note": "Menonton makes us spectators.",
+          "ex": "Kami menonton sepak bola di rumah.",
+          "exEn": "We watch football at home.",
+          "blank": "sepak bola",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "leisure-sports-vocab.3",
+          "fr": "Anak-anak berenang di kolam.",
+          "en": "The children swim in the pool.",
+          "note": "Berenang is the activity.",
+          "ex": "Anak-anak berenang di kolam.",
+          "exEn": "The children swim in the pool.",
+          "blank": "berenang",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "leisure-sports-vocab.4",
+          "fr": "Mau nongkrong di warung nanti?",
+          "en": "Want to hang out at the stall later?",
+          "note": "Nongkrong is conversational.",
+          "ex": "Mau nongkrong di warung nanti?",
+          "exEn": "Want to hang out at the stall later?",
+          "blank": "nongkrong",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "leisure-sports-vocab.5",
+          "fr": "Hari Minggu kami mendaki bukit.",
+          "en": "On Sunday we hike up a hill.",
+          "note": "Mendaki describes going up on foot.",
+          "ex": "Hari Minggu kami mendaki bukit.",
+          "exEn": "On Sunday we hike up a hill.",
+          "blank": "mendaki",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "leisure-sports-vocab.6",
+          "fr": "Saya suka menggambar saat libur.",
+          "en": "I like drawing on days off.",
+          "note": "Menggambar means “drawing” here.",
+          "ex": "Saya suka menggambar saat libur.",
+          "exEn": "I like drawing on days off.",
+          "blank": "menggambar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "leisure-sports-vocab.7",
+          "fr": "Mereka bersepeda mengelilingi taman.",
+          "en": "They cycle around the park.",
+          "note": "Bersepeda means “cycle” here.",
+          "ex": "Mereka bersepeda mengelilingi taman.",
+          "exEn": "They cycle around the park.",
+          "blank": "bersepeda",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "leisure-sports-vocab.8",
+          "fr": "Rudi latihan gitar sepulang sekolah.",
+          "en": "Rudi practises guitar after school.",
+          "note": "Gitar means “guitar” here.",
+          "ex": "Rudi latihan gitar sepulang sekolah.",
+          "exEn": "Rudi practises guitar after school.",
+          "blank": "gitar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "leisure-sports-vocab.9",
+          "fr": "Kami bermain catur setelah makan.",
+          "en": "We play chess after eating.",
+          "note": "Catur means “chess” here.",
+          "ex": "Kami bermain catur setelah makan.",
+          "exEn": "We play chess after eating.",
+          "blank": "catur",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "leisure-sports-vocab.10",
+          "fr": "Aku mau nonton pertandingan besok.",
+          "en": "I want to watch the match tomorrow.",
+          "note": "Nonton is conversational for watching.",
+          "ex": "Aku mau nonton pertandingan besok.",
+          "exEn": "I want to watch the match tomorrow.",
+          "blank": "nonton",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "leisure-sports-vocab.p1",
+          "fr": "Dina bermain ___ tiap Sabtu.",
+          "en": "bulu tangkis",
+          "ask": "Complete the Indonesian for “Dina plays badminton every Saturday.”: Dina bermain ___ tiap Sabtu.",
+          "ex": "Dina bermain bulu tangkis tiap Sabtu.",
+          "exEn": "Dina plays badminton every Saturday.",
+          "options": [
+            "catur",
+            "sepak bola",
+            "gitar"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "leisure-sports-vocab.p2",
+          "fr": "Pilih jawaban.",
+          "en": "Aku nonton sepak bola.",
+          "ask": "Which line makes the speaker a spectator at the football match?",
+          "ex": "Aku nonton sepak bola sore ini.",
+          "exEn": "I'm watching football this afternoon.",
+          "options": [
+            "Aku main sepak bola.",
+            "Aku mencetak gol.",
+            "Aku menendang bola di lapangan."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "leisure-sports-vocab.p3",
+          "fr": "Mau nongkrong di warung nanti?",
+          "en": "Want to hang out at the stall later?",
+          "ask": "What does this Indonesian sentence mean? “Mau nongkrong di warung nanti?”",
+          "ex": "Mau nongkrong di warung nanti?",
+          "exEn": "Want to hang out at the stall later?",
+          "options": [
+            "Would you like to run up a hill?",
+            "Want to practise chess at home?",
+            "Will you sell the shop later?"
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "describing-people",
+      "level": "A2",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "Use one clear detail to identify someone. Berambut describes a person's hair, memakai introduces clothing and sifat words such as ramah describe character. Describe what you observe without assuming personality from appearance.",
+        "commonMistake": "Berambut pendek describes short hair. Pendek applied directly to a person usually describes height.",
+        "examples": [
+          {
+            "fr": "Dia berambut pendek dan berkacamata.",
+            "en": "She has short hair and wears glasses.",
+            "note": "Berambut introduces the hair description."
+          },
+          {
+            "fr": "Rudi tinggi seperti kakaknya.",
+            "en": "Rudi is tall like his older sibling.",
+            "note": "Tinggi describes height here."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Siapa yang memakai topi merah?",
+            "en": "Who is wearing the red hat?",
+            "note": "Clothing can identify a person."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "describing-people.1",
+          "fr": "Dia berambut pendek dan berkacamata.",
+          "en": "She has short hair and wears glasses.",
+          "note": "Berambut introduces the hair description.",
+          "ex": "Dia berambut pendek dan berkacamata.",
+          "exEn": "She has short hair and wears glasses.",
+          "blank": "berambut pendek",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "describing-people.2",
+          "fr": "Rudi tinggi seperti kakaknya.",
+          "en": "Rudi is tall like his older sibling.",
+          "note": "Tinggi describes height here.",
+          "ex": "Rudi tinggi seperti kakaknya.",
+          "exEn": "Rudi is tall like his older sibling.",
+          "blank": "tinggi",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "describing-people.3",
+          "fr": "Siapa yang memakai topi merah?",
+          "en": "Who is wearing the red hat?",
+          "note": "Clothing can identify a person.",
+          "ex": "Siapa yang memakai topi merah?",
+          "exEn": "Who is wearing the red hat?",
+          "blank": "topi merah",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "describing-people.4",
+          "fr": "Guru kami sangat sabar.",
+          "en": "Our teacher is very patient.",
+          "note": "Sabar describes character.",
+          "ex": "Guru kami sangat sabar.",
+          "exEn": "Our teacher is very patient.",
+          "blank": "sabar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "describing-people.5",
+          "fr": "Tetangga baru itu ramah.",
+          "en": "That new neighbour is friendly.",
+          "note": "Ramah means “friendly” here.",
+          "ex": "Tetangga baru itu ramah.",
+          "exEn": "That new neighbour is friendly.",
+          "blank": "ramah",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "describing-people.6",
+          "fr": "Ia selalu berkata jujur.",
+          "en": "She always speaks honestly.",
+          "note": "Jujur concerns honesty.",
+          "ex": "Ia selalu berkata jujur.",
+          "exEn": "She always speaks honestly.",
+          "blank": "jujur",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "describing-people.7",
+          "fr": "Anak yang berkacamata itu Rina.",
+          "en": "The child wearing glasses is Rina.",
+          "note": "Berkacamata marks an attribute.",
+          "ex": "Anak yang berkacamata itu Rina.",
+          "exEn": "The child wearing glasses is Rina.",
+          "blank": "berkacamata",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "describing-people.8",
+          "fr": "Teman saya pendiam di kelas.",
+          "en": "My friend is quiet in class.",
+          "note": "Pendiam means “quiet by nature” here.",
+          "ex": "Teman saya pendiam di kelas.",
+          "exEn": "My friend is quiet in class.",
+          "blank": "pendiam",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "describing-people.9",
+          "fr": "Orang itu memakai baju bergaris.",
+          "en": "That person is wearing a striped shirt.",
+          "note": "The pattern describes the clothing.",
+          "ex": "Orang itu memakai baju bergaris.",
+          "exEn": "That person is wearing a striped shirt.",
+          "blank": "bergaris",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "describing-people.10",
+          "fr": "Kakak saya rajin membantu di rumah.",
+          "en": "My older sibling is diligent about helping at home.",
+          "note": "Rajin describes a habit.",
+          "ex": "Kakak saya rajin membantu di rumah.",
+          "exEn": "My older sibling is diligent about helping at home.",
+          "blank": "rajin",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "describing-people.p1",
+          "fr": "Pilih jawaban.",
+          "en": "berambut pendek",
+          "ask": "Which phrase describes someone's hair length?",
+          "ex": "Dita berambut pendek.",
+          "exEn": "Dita has short hair.",
+          "options": [
+            "berbadan tinggi",
+            "berkacamata",
+            "memakai baju merah"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "describing-people.p2",
+          "fr": "Guru kami sangat ___.",
+          "en": "sabar",
+          "ask": "Complete the Indonesian for “Our teacher is very patient.”: Guru kami sangat ___.",
+          "ex": "Guru kami sangat sabar.",
+          "exEn": "Our teacher is very patient.",
+          "options": [
+            "tinggi",
+            "bergaris",
+            "berambut panjang"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "describing-people.p3",
+          "fr": "Anak yang berkacamata itu Rina.",
+          "en": "The child wearing glasses is Rina.",
+          "ask": "What does this Indonesian sentence mean? “Anak yang berkacamata itu Rina.”",
+          "ex": "Anak yang berkacamata itu Rina.",
+          "exEn": "The child wearing glasses is Rina.",
+          "options": [
+            "The child has lost Rina's glasses.",
+            "Rina is looking for a child.",
+            "The child selling glasses is Rina."
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "feelings-vocab",
+      "level": "A2",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "Name your feeling directly or use merasa to introduce it. Senang, sedih and khawatir name different states. Terkejut describes being surprised. Casual kesel often expresses annoyance and pairs with neutral kesal.",
+        "commonMistake": "Takut is fear and khawatir is worry. The same event can evoke either, so notice which feeling the speaker actually names.",
+        "examples": [
+          {
+            "fr": "Saya senang mendengar kabar itu.",
+            "en": "I'm pleased to hear that news.",
+            "note": "The news gives the speaker pleasure."
+          },
+          {
+            "fr": "Dia sedih karena temannya pindah.",
+            "en": "She's sad because her friend moved away.",
+            "note": "The move explains the feeling."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Kami khawatir tentang keadaan Ibu.",
+            "en": "We're worried about Mum's condition.",
+            "note": "Khawatir expresses concern."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "feelings-vocab.1",
+          "fr": "Saya senang mendengar kabar itu.",
+          "en": "I'm pleased to hear that news.",
+          "note": "The news gives the speaker pleasure.",
+          "ex": "Saya senang mendengar kabar itu.",
+          "exEn": "I'm pleased to hear that news.",
+          "blank": "senang",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "feelings-vocab.2",
+          "fr": "Dia sedih karena temannya pindah.",
+          "en": "She's sad because her friend moved away.",
+          "note": "The move explains the feeling.",
+          "ex": "Dia sedih karena temannya pindah.",
+          "exEn": "She's sad because her friend moved away.",
+          "blank": "sedih",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "feelings-vocab.3",
+          "fr": "Kami khawatir tentang keadaan Ibu.",
+          "en": "We're worried about Mum's condition.",
+          "note": "Khawatir expresses concern.",
+          "ex": "Kami khawatir tentang keadaan Ibu.",
+          "exEn": "We're worried about Mum's condition.",
+          "blank": "khawatir",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "feelings-vocab.4",
+          "fr": "Aku terkejut mendengar suara keras.",
+          "en": "I'm startled by a loud noise.",
+          "note": "Terkejut is a state caused by surprise.",
+          "ex": "Aku terkejut mendengar suara keras.",
+          "exEn": "I'm startled by a loud noise.",
+          "blank": "terkejut",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "feelings-vocab.5",
+          "fr": "Rina merasa malu waktu salah menyebut nama.",
+          "en": "Rina feels embarrassed when she says the wrong name.",
+          "note": "Malu means “embarrassed” here.",
+          "ex": "Rina merasa malu waktu salah menyebut nama.",
+          "exEn": "Rina feels embarrassed when she says the wrong name.",
+          "blank": "malu",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "feelings-vocab.6",
+          "fr": "Aku kesel harus menunggu lagi.",
+          "en": "I'm annoyed that I have to wait again.",
+          "note": "Kesel is conversational.",
+          "ex": "Aku kesel harus menunggu lagi.",
+          "exEn": "I'm annoyed that I have to wait again.",
+          "blank": "kesel",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "feelings-vocab.7",
+          "fr": "Dia takut naik lift sendirian.",
+          "en": "He's afraid to take the lift alone.",
+          "note": "Takut means “afraid” here.",
+          "ex": "Dia takut naik lift sendirian.",
+          "exEn": "He's afraid to take the lift alone.",
+          "blank": "takut",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "feelings-vocab.8",
+          "fr": "Saya merasa lega setelah mendapat kabar.",
+          "en": "I feel relieved after receiving news.",
+          "note": "Lega means “relieved” here.",
+          "ex": "Saya merasa lega setelah mendapat kabar.",
+          "exEn": "I feel relieved after receiving news.",
+          "blank": "lega",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "feelings-vocab.9",
+          "fr": "Kami bangga pada kerja tim ini.",
+          "en": "We're proud of this team's work.",
+          "note": "Bangga means “proud” here.",
+          "ex": "Kami bangga pada kerja tim ini.",
+          "exEn": "We're proud of this team's work.",
+          "blank": "bangga",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "feelings-vocab.10",
+          "fr": "Aku rindu suasana rumah.",
+          "en": "I miss the feeling of home.",
+          "note": "Rindu expresses longing.",
+          "ex": "Aku rindu suasana rumah.",
+          "exEn": "I miss the feeling of home.",
+          "blank": "rindu",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "feelings-vocab.p1",
+          "fr": "Kami ___ tentang keadaan Ibu.",
+          "en": "khawatir",
+          "ask": "Complete the Indonesian for “We're worried about Mum's condition.”: Kami ___ tentang keadaan Ibu.",
+          "ex": "Kami khawatir tentang keadaan Ibu.",
+          "exEn": "We're worried about Mum's condition.",
+          "options": [
+            "bangga",
+            "senang",
+            "lega"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "feelings-vocab.p2",
+          "fr": "Pilih jawaban.",
+          "en": "kesal",
+          "ask": "Which more neutral word expresses the annoyance in Aku kesel?",
+          "ex": "Saya kesal karena harus menunggu.",
+          "exEn": "I'm annoyed because I have to wait.",
+          "options": [
+            "lega",
+            "bangga",
+            "rindu"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "feelings-vocab.p3",
+          "fr": "Saya merasa lega setelah mendapat kabar.",
+          "en": "I feel relieved after receiving news.",
+          "ask": "What does this Indonesian sentence mean? “Saya merasa lega setelah mendapat kabar.”",
+          "ex": "Saya merasa lega setelah mendapat kabar.",
+          "exEn": "I feel relieved after receiving news.",
+          "options": [
+            "I feel sad because there was no news.",
+            "I was startled before the news.",
+            "I feel ashamed to have asked."
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "nature-and-animals-vocab",
+      "level": "A2",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "Recognise places in nature and the animals that live there. Hutan is a forest, laut the sea, gunung a mountain and gunung berapi a volcano. Some animal names, such as kupu-kupu, have a doubled spelling even for one animal.",
+        "commonMistake": "A doubled animal name does not by itself give a count. Seekor can introduce a single animal with that name.",
+        "examples": [
+          {
+            "fr": "Kami berjalan di hutan dekat desa.",
+            "en": "We walk in the forest near the village.",
+            "note": "Hutan names the whole forest."
+          },
+          {
+            "fr": "Dari pantai kita bisa melihat laut.",
+            "en": "From the beach we can see the sea.",
+            "note": "Laut is the body of salt water."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Mereka melihat gunung berapi dari desa.",
+            "en": "They see a volcano from the village.",
+            "note": "Gunung berapi is a volcano."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "nature-and-animals-vocab.1",
+          "fr": "Kami berjalan di hutan dekat desa.",
+          "en": "We walk in the forest near the village.",
+          "note": "Hutan names the whole forest.",
+          "ex": "Kami berjalan di hutan dekat desa.",
+          "exEn": "We walk in the forest near the village.",
+          "blank": "hutan",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "nature-and-animals-vocab.2",
+          "fr": "Dari pantai kita bisa melihat laut.",
+          "en": "From the beach we can see the sea.",
+          "note": "Laut is the body of salt water.",
+          "ex": "Dari pantai kita bisa melihat laut.",
+          "exEn": "From the beach we can see the sea.",
+          "blank": "laut",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "nature-and-animals-vocab.3",
+          "fr": "Mereka melihat gunung berapi dari desa.",
+          "en": "They see a volcano from the village.",
+          "note": "Gunung berapi is a volcano.",
+          "ex": "Mereka melihat gunung berapi dari desa.",
+          "exEn": "They see a volcano from the village.",
+          "blank": "gunung berapi",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "nature-and-animals-vocab.4",
+          "fr": "Banyak pohon tumbuh di tepi sungai.",
+          "en": "Many trees grow along the river.",
+          "note": "Pohon means “trees” here.",
+          "ex": "Banyak pohon tumbuh di tepi sungai.",
+          "exEn": "Many trees grow along the river.",
+          "blank": "pohon",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "nature-and-animals-vocab.5",
+          "fr": "Seekor kupu-kupu terbang dari bunga itu.",
+          "en": "A butterfly flies off that flower.",
+          "note": "Seekor makes the count one.",
+          "ex": "Seekor kupu-kupu terbang dari bunga itu.",
+          "exEn": "A butterfly flies off that flower.",
+          "blank": "kupu-kupu",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "nature-and-animals-vocab.6",
+          "fr": "Seekor kura-kura mendekati air.",
+          "en": "A turtle approaches the water.",
+          "note": "Kura-kura is a single animal name.",
+          "ex": "Seekor kura-kura mendekati air.",
+          "exEn": "A turtle approaches the water.",
+          "blank": "kura-kura",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "nature-and-animals-vocab.7",
+          "fr": "Kami melihat burung di atas pohon.",
+          "en": "We see a bird up in the tree.",
+          "note": "Burung means “bird” here.",
+          "ex": "Kami melihat burung di atas pohon.",
+          "exEn": "We see a bird up in the tree.",
+          "blank": "burung",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "nature-and-animals-vocab.8",
+          "fr": "Di tengah danau ada perahu kecil.",
+          "en": "There is a small boat in the middle of the lake.",
+          "note": "Danau means “lake” here.",
+          "ex": "Di tengah danau ada perahu kecil.",
+          "exEn": "There is a small boat in the middle of the lake.",
+          "blank": "danau",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "nature-and-animals-vocab.9",
+          "fr": "Sungai itu mengalir ke laut.",
+          "en": "That river flows into the sea.",
+          "note": "Sungai means “river” here.",
+          "ex": "Sungai itu mengalir ke laut.",
+          "exEn": "That river flows into the sea.",
+          "blank": "Sungai",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "nature-and-animals-vocab.10",
+          "fr": "Kakek merawat tanaman di halaman.",
+          "en": "Grandpa looks after plants in the yard.",
+          "note": "Tanaman means “plants” here.",
+          "ex": "Kakek merawat tanaman di halaman.",
+          "exEn": "Grandpa looks after plants in the yard.",
+          "blank": "tanaman",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "nature-and-animals-vocab.p1",
+          "fr": "Mereka melihat ___ dari desa.",
+          "en": "gunung berapi",
+          "ask": "Complete the Indonesian for “They see a volcano from the village.”: Mereka melihat ___ dari desa.",
+          "ex": "Mereka melihat gunung berapi dari desa.",
+          "exEn": "They see a volcano from the village.",
+          "options": [
+            "danau",
+            "hutan",
+            "laut"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "nature-and-animals-vocab.p2",
+          "fr": "Pilih jawaban.",
+          "en": "one",
+          "ask": "How many turtles are explicitly identified in seekor kura-kura?",
+          "ex": "Seekor kura-kura ada di batu.",
+          "exEn": "One turtle is on the rock.",
+          "options": [
+            "two",
+            "a group with no specified size",
+            "one pair"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "nature-and-animals-vocab.p3",
+          "fr": "Sungai itu mengalir ke laut.",
+          "en": "That river flows into the sea.",
+          "ask": "What does this Indonesian sentence mean? “Sungai itu mengalir ke laut.”",
+          "ex": "Sungai itu mengalir ke laut.",
+          "exEn": "That river flows into the sea.",
+          "options": [
+            "The sea flows into that river.",
+            "That lake has no river.",
+            "The boat is sailing away from the river."
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "two-e-sounds",
+      "level": "A2",
+      "category": "pronunciation",
+      "teaching": {
+        "rule": "In ordinary spelling, the same written e may represent schwa or a fuller mid vowel. In the reference pronunciation teras meaning terrace has a full first vowel and têras meaning core has schwa. Context identifies the word. Ê may be used to clarify the reading.",
+        "commonMistake": "Treat ê as an optional aid. A reader may need the surrounding sentence to interpret a plain unmarked spelling.",
+        "examples": [
+          {
+            "fr": "Kami duduk di teras rumah.",
+            "en": "We sit on the terrace of the house.",
+            "note": "Teras meaning terrace has full first e."
+          },
+          {
+            "fr": "Ia membahas persoalan teras dalam rapat.",
+            "en": "He discusses the core issue at the meeting.",
+            "note": "Têras meaning core has first-vowel schwa."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Tas berat itu milik Rani.",
+            "en": "That heavy bag belongs to Rani.",
+            "note": "The first e in berat is schwa."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "two-e-sounds.1",
+          "fr": "Kami duduk di teras rumah.",
+          "en": "We sit on the terrace of the house.",
+          "note": "Teras meaning terrace has full first e.",
+          "ex": "Kami duduk di teras rumah.",
+          "exEn": "We sit on the terrace of the house.",
+          "blank": "teras",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "two-e-sounds.2",
+          "fr": "Ia membahas persoalan teras dalam rapat.",
+          "en": "He discusses the core issue at the meeting.",
+          "note": "Têras meaning core has first-vowel schwa.",
+          "ex": "Ia membahas persoalan teras dalam rapat.",
+          "exEn": "He discusses the core issue at the meeting.",
+          "blank": "teras",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "two-e-sounds.3",
+          "fr": "Tas berat itu milik Rani.",
+          "en": "That heavy bag belongs to Rani.",
+          "note": "The first e in berat is schwa.",
+          "ex": "Tas berat itu milik Rani.",
+          "exEn": "That heavy bag belongs to Rani.",
+          "blank": "berat",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "two-e-sounds.4",
+          "fr": "Ayah membeli meja lipat.",
+          "en": "Dad buys a folding table.",
+          "note": "The e in meja is a full mid vowel.",
+          "ex": "Ayah membeli meja lipat.",
+          "exEn": "Dad buys a folding table.",
+          "blank": "meja",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "two-e-sounds.5",
+          "fr": "Adik membawa gelas kosong.",
+          "en": "My younger sibling brings an empty glass.",
+          "note": "The first e in gelas is schwa.",
+          "ex": "Adik membawa gelas kosong.",
+          "exEn": "My younger sibling brings an empty glass.",
+          "blank": "gelas",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "two-e-sounds.6",
+          "fr": "Enak sekali sup ini.",
+          "en": "This soup is really tasty.",
+          "note": "Enak begins with a fuller e.",
+          "ex": "Enak sekali sup ini.",
+          "exEn": "This soup is really tasty.",
+          "blank": "Enak",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "two-e-sounds.7",
+          "fr": "Dia memilih keju untuk roti.",
+          "en": "She chooses cheese for the bread.",
+          "note": "Keju begins with a schwa syllable.",
+          "ex": "Dia memilih keju untuk roti.",
+          "exEn": "She chooses cheese for the bread.",
+          "blank": "keju",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "two-e-sounds.8",
+          "fr": "Rani mengupas nanas di teras.",
+          "en": "Rani peels a pineapple on the terrace.",
+          "note": "The location gives teras its terrace sense.",
+          "ex": "Rani mengupas nanas di teras.",
+          "exEn": "Rani peels a pineapple on the terrace.",
+          "blank": "nanas",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "two-e-sounds.9",
+          "fr": "Kertas itu jatuh dari meja.",
+          "en": "That paper fell off the table.",
+          "note": "Kertas has schwa in its first syllable.",
+          "ex": "Kertas itu jatuh dari meja.",
+          "exEn": "That paper fell off the table.",
+          "blank": "Kertas",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "two-e-sounds.10",
+          "fr": "Kafe ini menjual sate ayam.",
+          "en": "This café sells chicken satay.",
+          "note": "Sate ends in a full e.",
+          "ex": "Kafe ini menjual sate ayam.",
+          "exEn": "This café sells chicken satay.",
+          "blank": "sate",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "two-e-sounds.p1",
+          "fr": "Pilih jawaban.",
+          "en": "a schwa sound",
+          "ask": "A reading aid writes têras for the core sense. What does ê mark?",
+          "ex": "Yang dibahas adalah soal teras.",
+          "exEn": "What is being discussed is the core issue.",
+          "options": [
+            "a full a sound",
+            "a silent letter",
+            "a rolled consonant"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "two-e-sounds.p2",
+          "fr": "Pilih jawaban.",
+          "en": "the terrace of a house",
+          "ask": "In Kami duduk di teras depan, which sense determines the first vowel?",
+          "ex": "Kami duduk di teras depan.",
+          "exEn": "We sit on the front terrace.",
+          "options": [
+            "the core of an argument",
+            "the trunk of a tree",
+            "the price of a seat"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "two-e-sounds.p3",
+          "fr": "Pilih jawaban.",
+          "en": "berat and meja",
+          "ask": "Which pair contrasts first-syllable schwa with a full mid e in the reference words?",
+          "ex": "Meja itu berat.",
+          "exEn": "That table is heavy.",
+          "options": [
+            "rumah and kaki",
+            "kota and susu",
+            "ikan and itu"
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "diphthongs-ai-au-ei-oi",
+      "level": "A2",
+      "category": "pronunciation",
+      "teaching": {
+        "rule": "Some Indonesian words use the written diphthongs ai, au, ei and oi. Compare pantai, pulau, survei and amboi. In informal speech familiar endings can sound like a single vowel, as in pake beside pakai or kalo beside kalau.",
+        "commonMistake": "Two vowel letters are not automatically one diphthong in every word. Learn the examples in their own words and distinguish casual spellings from standard writing.",
+        "examples": [
+          {
+            "fr": "Kami duduk di pantai sore itu.",
+            "en": "We sat on the beach that afternoon.",
+            "note": "Pantai gives a final ai."
+          },
+          {
+            "fr": "Kapal itu menuju pulau kecil.",
+            "en": "The boat is heading to a small island.",
+            "note": "Pulau gives final au."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Hasil survei sudah keluar.",
+            "en": "The survey results are out.",
+            "note": "Survei gives final ei."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "diphthongs-ai-au-ei-oi.1",
+          "fr": "Kami duduk di pantai sore itu.",
+          "en": "We sat on the beach that afternoon.",
+          "note": "Pantai gives a final ai.",
+          "ex": "Kami duduk di pantai sore itu.",
+          "exEn": "We sat on the beach that afternoon.",
+          "blank": "pantai",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "diphthongs-ai-au-ei-oi.2",
+          "fr": "Kapal itu menuju pulau kecil.",
+          "en": "The boat is heading to a small island.",
+          "note": "Pulau gives final au.",
+          "ex": "Kapal itu menuju pulau kecil.",
+          "exEn": "The boat is heading to a small island.",
+          "blank": "pulau",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "diphthongs-ai-au-ei-oi.3",
+          "fr": "Hasil survei sudah keluar.",
+          "en": "The survey results are out.",
+          "note": "Survei gives final ei.",
+          "ex": "Hasil survei sudah keluar.",
+          "exEn": "The survey results are out.",
+          "blank": "survei",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "diphthongs-ai-au-ei-oi.4",
+          "fr": "“Amboi, indah sekali!” katanya.",
+          "en": "“Oh, how lovely!” she said.",
+          "note": "Amboi illustrates oi in an interjection.",
+          "ex": "“Amboi, indah sekali!” katanya.",
+          "exEn": "“Oh, how lovely!” she said.",
+          "blank": "Amboi",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "diphthongs-ai-au-ei-oi.5",
+          "fr": "Aku pake jaket sekarang.",
+          "en": "I'm wearing a jacket now.",
+          "note": "Pake is a casual representation of pakai.",
+          "ex": "Aku pake jaket sekarang.",
+          "exEn": "I'm wearing a jacket now.",
+          "blank": "pake",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "diphthongs-ai-au-ei-oi.6",
+          "fr": "Saya pakai sepatu ke kantor.",
+          "en": "I wear shoes to the office.",
+          "note": "Pakai is the standard spelling.",
+          "ex": "Saya pakai sepatu ke kantor.",
+          "exEn": "I wear shoes to the office.",
+          "blank": "pakai",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "diphthongs-ai-au-ei-oi.7",
+          "fr": "Kalo sempat, mampir ya.",
+          "en": "If you have time, drop by.",
+          "note": "Kalo reflects a casual form of kalau.",
+          "ex": "Kalo sempat, mampir ya.",
+          "exEn": "If you have time, drop by.",
+          "blank": "Kalo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "diphthongs-ai-au-ei-oi.8",
+          "fr": "Kalau ada waktu, silakan datang.",
+          "en": "If you have time, please come.",
+          "note": "Kalau is the standard spelling.",
+          "ex": "Kalau ada waktu, silakan datang.",
+          "exEn": "If you have time, please come.",
+          "blank": "Kalau",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "diphthongs-ai-au-ei-oi.9",
+          "fr": "Anak itu pandai berenang.",
+          "en": "That child is good at swimming.",
+          "note": "Pandai supplies a final ai.",
+          "ex": "Anak itu pandai berenang.",
+          "exEn": "That child is good at swimming.",
+          "blank": "pandai",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "diphthongs-ai-au-ei-oi.10",
+          "fr": "Warna tasnya hijau.",
+          "en": "The bag's colour is green.",
+          "note": "Hijau supplies a final au.",
+          "ex": "Warna tasnya hijau.",
+          "exEn": "The bag's colour is green.",
+          "blank": "hijau",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "diphthongs-ai-au-ei-oi.p1",
+          "fr": "Pilih jawaban.",
+          "en": "pakai",
+          "ask": "Which spelling is standard for informal pake in aku pake jaket?",
+          "ex": "Saya pakai jaket.",
+          "exEn": "I wear a jacket.",
+          "options": [
+            "paku",
+            "peka",
+            "paket"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "diphthongs-ai-au-ei-oi.p2",
+          "fr": "Pilih jawaban.",
+          "en": "survei",
+          "ask": "Which familiar word has the written diphthong ei?",
+          "ex": "Mereka mengadakan survei.",
+          "exEn": "They carry out a survey.",
+          "options": [
+            "pulau",
+            "pantai",
+            "hijau"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "diphthongs-ai-au-ei-oi.p3",
+          "fr": "Kalo sempat, mampir ya.",
+          "en": "If you have time, drop by.",
+          "ask": "What does this Indonesian sentence mean? “Kalo sempat, mampir ya.”",
+          "ex": "Kalo sempat, mampir ya.",
+          "exEn": "If you have time, drop by.",
+          "options": [
+            "Leave now even if you have time.",
+            "You've already missed your visit.",
+            "You must come at a fixed time."
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "loanword-sounds",
+      "level": "A2",
+      "category": "pronunciation",
+      "teaching": {
+        "rule": "Loanwords can contain f, v, z and consonant clusters. A written v often sounds close to f in the Indonesian reference examples. Pronunciation varies by word and speaker. Preserve standard spelling in written messages.",
+        "commonMistake": "A speaker's pronunciation of video does not turn its standard spelling into fideo. English insertions in mixed speech can follow different conventions.",
+        "examples": [
+          {
+            "fr": "Saya kirim video singkat.",
+            "en": "I send a short video.",
+            "note": "The written initial is v."
+          },
+          {
+            "fr": "Mereka melihat foto lama.",
+            "en": "They look at an old photo.",
+            "note": "The written initial is f."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Dokter menjelaskan manfaat vitamin itu.",
+            "en": "The doctor explains the benefit of that vitamin.",
+            "note": "Vitamin keeps its initial v in writing."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "loanword-sounds.1",
+          "fr": "Saya kirim video singkat.",
+          "en": "I send a short video.",
+          "note": "The written initial is v.",
+          "ex": "Saya kirim video singkat.",
+          "exEn": "I send a short video.",
+          "blank": "video",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "loanword-sounds.2",
+          "fr": "Mereka melihat foto lama.",
+          "en": "They look at an old photo.",
+          "note": "The written initial is f.",
+          "ex": "Mereka melihat foto lama.",
+          "exEn": "They look at an old photo.",
+          "blank": "foto",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "loanword-sounds.3",
+          "fr": "Dokter menjelaskan manfaat vitamin itu.",
+          "en": "The doctor explains the benefit of that vitamin.",
+          "note": "Vitamin keeps its initial v in writing.",
+          "ex": "Dokter menjelaskan manfaat vitamin itu.",
+          "exEn": "The doctor explains the benefit of that vitamin.",
+          "blank": "vitamin",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "loanword-sounds.4",
+          "fr": "Rapatnya membahas zona aman.",
+          "en": "The meeting discusses the safe zone.",
+          "note": "Zona begins with z.",
+          "ex": "Rapatnya membahas zona aman.",
+          "exEn": "The meeting discusses the safe zone.",
+          "blank": "zona",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "loanword-sounds.5",
+          "fr": "Petugas meminta salinan visa.",
+          "en": "The official asks for a copy of the visa.",
+          "note": "A spoken f-like onset can have written v.",
+          "ex": "Petugas meminta salinan visa.",
+          "exEn": "The official asks for a copy of the visa.",
+          "blank": "visa",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "loanword-sounds.6",
+          "fr": "Kami ikut festival musik.",
+          "en": "We take part in a music festival.",
+          "note": "Festival has initial f.",
+          "ex": "Kami ikut festival musik.",
+          "exEn": "We take part in a music festival.",
+          "blank": "festival",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "loanword-sounds.7",
+          "fr": "Ibu memeriksa jadwal kereta.",
+          "en": "Mum checks the train timetable.",
+          "note": "Keep the established Indonesian spelling.",
+          "ex": "Ibu memeriksa jadwal kereta.",
+          "exEn": "Mum checks the train timetable.",
+          "blank": "jadwal",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "loanword-sounds.8",
+          "fr": "Rani sedang stres karena ujian.",
+          "en": "Rani is stressed because of the exam.",
+          "note": "The initial consonant cluster is written st.",
+          "ex": "Rani sedang stres karena ujian.",
+          "exEn": "Rani is stressed because of the exam.",
+          "blank": "stres",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "loanword-sounds.9",
+          "fr": "Dia datang ke klinik siang tadi.",
+          "en": "She came to the clinic earlier today.",
+          "note": "Klinik begins with the written cluster kl.",
+          "ex": "Dia datang ke klinik siang tadi.",
+          "exEn": "She came to the clinic earlier today.",
+          "blank": "klinik",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "loanword-sounds.10",
+          "fr": "Kami naik truk ke pasar.",
+          "en": "We take a truck to the market.",
+          "note": "Truk begins with the written cluster tr.",
+          "ex": "Kami naik truk ke pasar.",
+          "exEn": "We take a truck to the market.",
+          "blank": "truk",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "loanword-sounds.p1",
+          "fr": "Pilih jawaban.",
+          "en": "video",
+          "ask": "Someone pronounces the start of video close to f. What standard spelling should the learner use?",
+          "ex": "Saya melihat video itu.",
+          "exEn": "I see that video.",
+          "options": [
+            "fideo",
+            "pideo",
+            "wideo"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "loanword-sounds.p2",
+          "fr": "Pilih jawaban.",
+          "en": "klinik",
+          "ask": "Which example starts with the written consonant cluster kl?",
+          "ex": "Klinik itu sudah buka.",
+          "exEn": "That clinic is already open.",
+          "options": [
+            "foto",
+            "visa",
+            "zona"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "loanword-sounds.p3",
+          "fr": "Pilih jawaban.",
+          "en": "z",
+          "ask": "Which written initial belongs to zona in zona aman?",
+          "ex": "Zona aman ada di sini.",
+          "exEn": "The safe zone is here.",
+          "options": [
+            "v",
+            "f",
+            "j"
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "everyday-connectors",
+      "level": "A2",
+      "category": "phrasing",
+      "teaching": {
+        "rule": "Pick a connector by the relationship between the statements. Dan adds, tapi contrasts, karena explains why and jadi introduces a consequence. Terus can move on to the next event in a casual account.",
+        "commonMistake": "Try separating the sentences first. Ask whether the second part is a reason, a result, a contrast or simply what happened next.",
+        "examples": [
+          {
+            "fr": "Dia membawa air dan roti untuk perjalanan.",
+            "en": "She brings water and bread for the trip.",
+            "note": "Dan adds both things."
+          },
+          {
+            "fr": "Aku mau ikut, tapi harus kerja.",
+            "en": "I want to join in, but I have to work.",
+            "note": "The obligation conflicts with the wish."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Busnya terlambat, jadi kami menunggu.",
+            "en": "The bus is late, so we wait.",
+            "note": "Waiting is the consequence."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "everyday-connectors.1",
+          "fr": "Dia membawa air dan roti untuk perjalanan.",
+          "en": "She brings water and bread for the trip.",
+          "note": "Dan adds both things.",
+          "ex": "Dia membawa air dan roti untuk perjalanan.",
+          "exEn": "She brings water and bread for the trip.",
+          "blank": "dan",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-connectors.2",
+          "fr": "Aku mau ikut, tapi harus kerja.",
+          "en": "I want to join in, but I have to work.",
+          "note": "The obligation conflicts with the wish.",
+          "ex": "Aku mau ikut, tapi harus kerja.",
+          "exEn": "I want to join in, but I have to work.",
+          "blank": "tapi",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-connectors.3",
+          "fr": "Busnya terlambat, jadi kami menunggu.",
+          "en": "The bus is late, so we wait.",
+          "note": "Waiting is the consequence.",
+          "ex": "Busnya terlambat, jadi kami menunggu.",
+          "exEn": "The bus is late, so we wait.",
+          "blank": "jadi",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-connectors.4",
+          "fr": "Kami menunggu karena busnya terlambat.",
+          "en": "We wait because the bus is late.",
+          "note": "The delay is the reason.",
+          "ex": "Kami menunggu karena busnya terlambat.",
+          "exEn": "We wait because the bus is late.",
+          "blank": "karena",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-connectors.5",
+          "fr": "Aku mandi, terus pakai baju.",
+          "en": "I have a shower, then get dressed.",
+          "note": "Terus advances the sequence.",
+          "ex": "Aku mandi, terus pakai baju.",
+          "exEn": "I have a shower, then get dressed.",
+          "blank": "terus",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-connectors.6",
+          "fr": "Saya telepon Ibu dan Ayah.",
+          "en": "I call Mum and Dad.",
+          "note": "Both people are included.",
+          "ex": "Saya telepon Ibu dan Ayah.",
+          "exEn": "I call Mum and Dad.",
+          "blank": "dan",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-connectors.7",
+          "fr": "Kopinya enak, tapi terlalu manis untuk saya.",
+          "en": "The coffee is good, but too sweet for me.",
+          "note": "Tapi marks contrast.",
+          "ex": "Kopinya enak, tapi terlalu manis untuk saya.",
+          "exEn": "The coffee is good, but too sweet for me.",
+          "blank": "tapi",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-connectors.8",
+          "fr": "Dompetnya tertinggal, jadi dia pulang dulu.",
+          "en": "She left her wallet, so she goes home first.",
+          "note": "The return follows from the missing wallet.",
+          "ex": "Dompetnya tertinggal, jadi dia pulang dulu.",
+          "exEn": "She left her wallet, so she goes home first.",
+          "blank": "jadi",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-connectors.9",
+          "fr": "Saya pilih bus karena lebih murah.",
+          "en": "I choose the bus because it's cheaper.",
+          "note": "The price is a reason.",
+          "ex": "Saya pilih bus karena lebih murah.",
+          "exEn": "I choose the bus because it's cheaper.",
+          "blank": "karena",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-connectors.10",
+          "fr": "Kami pesan makan, terus cari tempat duduk.",
+          "en": "We order food, then look for seats.",
+          "note": "Terus marks what happens next.",
+          "ex": "Kami pesan makan, terus cari tempat duduk.",
+          "exEn": "We order food, then look for seats.",
+          "blank": "terus",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "everyday-connectors.p1",
+          "fr": "Busnya terlambat, ___ kami menunggu.",
+          "en": "jadi",
+          "ask": "Complete the Indonesian for “The bus is late, so we wait.”: Busnya terlambat, ___ kami menunggu.",
+          "ex": "Busnya terlambat, jadi kami menunggu.",
+          "exEn": "The bus is late, so we wait.",
+          "options": [
+            "karena",
+            "meskipun",
+            "atau"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "everyday-connectors.p2",
+          "fr": "Kami menunggu ___ busnya terlambat.",
+          "en": "karena",
+          "ask": "Complete the Indonesian for “We wait because the bus is late.”: Kami menunggu ___ busnya terlambat.",
+          "ex": "Kami menunggu karena busnya terlambat.",
+          "exEn": "We wait because the bus is late.",
+          "options": [
+            "jadi",
+            "terus",
+            "tetapi"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "everyday-connectors.p3",
+          "fr": "Aku mau ikut, tapi harus kerja.",
+          "en": "I want to join in, but I have to work.",
+          "ask": "What does this Indonesian sentence mean? “Aku mau ikut, tapi harus kerja.”",
+          "ex": "Aku mau ikut, tapi harus kerja.",
+          "exEn": "I want to join in, but I have to work.",
+          "options": [
+            "I want to work so I can join in.",
+            "I can join in because I finished work.",
+            "I won't work because I joined in."
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "invitations-and-arrangements",
+      "level": "A2",
+      "category": "phrasing",
+      "teaching": {
+        "rule": "Ayo and yuk invite someone to act together. Respond with a clear acceptance, a proposed time, or a gentle refusal with a reason. Nanti in a hesitant reply can leave a decision open, so confirm the actual arrangement before making plans.",
+        "commonMistake": "A polite later is not always a promise for a specific time. Look for an agreed place and hour.",
+        "examples": [
+          {
+            "fr": "Yuk, makan siang bareng.",
+            "en": "Let's have lunch together.",
+            "note": "Yuk makes the invitation casual."
+          },
+          {
+            "fr": "Ayo kita ke taman besok.",
+            "en": "Let's go to the park tomorrow.",
+            "note": "The listener is invited along."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Boleh, jam berapa kita ketemu?",
+            "en": "Sure, what time shall we meet?",
+            "note": "Boleh accepts in this context."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "invitations-and-arrangements.1",
+          "fr": "Yuk, makan siang bareng.",
+          "en": "Let's have lunch together.",
+          "note": "Yuk makes the invitation casual.",
+          "ex": "Yuk, makan siang bareng.",
+          "exEn": "Let's have lunch together.",
+          "blank": "Yuk",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "invitations-and-arrangements.2",
+          "fr": "Ayo kita ke taman besok.",
+          "en": "Let's go to the park tomorrow.",
+          "note": "The listener is invited along.",
+          "ex": "Ayo kita ke taman besok.",
+          "exEn": "Let's go to the park tomorrow.",
+          "blank": "Ayo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "invitations-and-arrangements.3",
+          "fr": "Boleh, jam berapa kita ketemu?",
+          "en": "Sure, what time shall we meet?",
+          "note": "Boleh accepts in this context.",
+          "ex": "Boleh, jam berapa kita ketemu?",
+          "exEn": "Sure, what time shall we meet?",
+          "blank": "Boleh",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "invitations-and-arrangements.4",
+          "fr": "Maaf, kali ini aku nggak bisa.",
+          "en": "Sorry, I can't this time.",
+          "note": "A refusal can remain friendly.",
+          "ex": "Maaf, kali ini aku nggak bisa.",
+          "exEn": "Sorry, I can't this time.",
+          "blank": "Maaf",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "invitations-and-arrangements.5",
+          "fr": "Aku harus menjemput adik sore ini.",
+          "en": "I have to pick up my younger sibling this afternoon.",
+          "note": "This can explain why a time won't work.",
+          "ex": "Aku harus menjemput adik sore ini.",
+          "exEn": "I have to pick up my younger sibling this afternoon.",
+          "blank": "menjemput",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "invitations-and-arrangements.6",
+          "fr": "Bagaimana kalau hari Jumat?",
+          "en": "How about Friday?",
+          "note": "The speaker proposes another day.",
+          "ex": "Bagaimana kalau hari Jumat?",
+          "exEn": "How about Friday?",
+          "blank": "hari Jumat",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "invitations-and-arrangements.7",
+          "fr": "Kita bertemu di depan bioskop.",
+          "en": "We'll meet in front of the cinema.",
+          "note": "This gives the precise meeting place.",
+          "ex": "Kita bertemu di depan bioskop.",
+          "exEn": "We'll meet in front of the cinema.",
+          "blank": "depan bioskop",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "invitations-and-arrangements.8",
+          "fr": "Nanti dulu, aku cek jadwal.",
+          "en": "Let me check my schedule first.",
+          "note": "The invitation is still undecided.",
+          "ex": "Nanti dulu, aku cek jadwal.",
+          "exEn": "Let me check my schedule first.",
+          "blank": "Nanti dulu",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "invitations-and-arrangements.9",
+          "fr": "Aku bisa setelah jam tiga.",
+          "en": "I'm free after three o'clock.",
+          "note": "The reply sets a time boundary.",
+          "ex": "Aku bisa setelah jam tiga.",
+          "exEn": "I'm free after three o'clock.",
+          "blank": "jam tiga",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "invitations-and-arrangements.10",
+          "fr": "Jadi, kita ketemu Sabtu pagi, ya?",
+          "en": "So we're meeting on Saturday morning, right?",
+          "note": "Jadi here checks the arrangement.",
+          "ex": "Jadi, kita ketemu Sabtu pagi, ya?",
+          "exEn": "So we're meeting on Saturday morning, right?",
+          "blank": "Jadi",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "invitations-and-arrangements.p1",
+          "fr": "Pilih jawaban.",
+          "en": "they will check; there is no confirmed meeting yet",
+          "ask": "A friend says Nanti dulu, aku cek jadwal. What is settled?",
+          "ex": "Aku cek jadwal dulu.",
+          "exEn": "I'll check my schedule first.",
+          "options": [
+            "they have agreed to meet at eight",
+            "they will never come",
+            "the place has already changed"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "invitations-and-arrangements.p2",
+          "fr": "Maaf, kali ini aku nggak bisa.",
+          "en": "Sorry, I can't this time.",
+          "ask": "What does this Indonesian sentence mean? “Maaf, kali ini aku nggak bisa.”",
+          "ex": "Maaf, kali ini aku nggak bisa.",
+          "exEn": "Sorry, I can't this time.",
+          "options": [
+            "I can come if you wait a minute.",
+            "I'm glad you can make it.",
+            "I decided to arrive early."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "invitations-and-arrangements.p3",
+          "fr": "Kita bertemu di ___.",
+          "en": "depan bioskop",
+          "ask": "Complete the Indonesian for “We'll meet in front of the cinema.”: Kita bertemu di ___.",
+          "ex": "Kita bertemu di depan bioskop.",
+          "exEn": "We'll meet in front of the cinema.",
+          "options": [
+            "dengan siapa",
+            "dari siapa",
+            "karena hujan"
           ],
           "mode": "recognition"
         }

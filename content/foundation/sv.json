@@ -5519,6 +5519,1846 @@
           "ask": "Complete the Swedish sentence for “There is a green glass on the table.”: På bordet står ett ___ glas."
         }
       ]
+    },
+    {
+      "id": "body-vocab",
+      "category": "vocabulary",
+      "level": "A1",
+      "teaching": {
+        "rule": "Body words often need their own plural forms, such as en hand, händer and en fot, fötter. When the owner is obvious, Swedish commonly uses a definite noun in a phrase like jag har ont i ryggen.",
+        "examples": [
+          {
+            "fr": "Min vänstra hand är kall.",
+            "en": "My left hand is cold.",
+            "note": "Body words often need their own plural forms, such as en hand, händer and en fot, fötter. When the owner is obvious, Swedish commonly uses a definite noun in a phrase like jag har ont i ryggen."
+          },
+          {
+            "fr": "Tvätta händerna före maten.",
+            "en": "Wash your hands before the meal.",
+            "note": "Body words often need their own plural forms, such as en hand, händer and en fot, fötter. When the owner is obvious, Swedish commonly uses a definite noun in a phrase like jag har ont i ryggen."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Jag har ont i ryggen.",
+            "en": "My back hurts.",
+            "note": "The body part has a definite ending even though English uses my."
+          }
+        ],
+        "commonMistake": "For two feet use fötter. A simple -ar ending does not work for every body word."
+      },
+      "items": [
+        {
+          "id": "body-vocab.1",
+          "fr": "Min vänstra hand är kall.",
+          "en": "My left hand is cold.",
+          "note": "Body words often need their own plural forms, such as en hand, händer and en fot, fötter. When the owner is obvious, Swedish commonly uses a definite noun in a phrase like jag har ont i ryggen.",
+          "ex": "Min vänstra hand är kall.",
+          "exEn": "My left hand is cold.",
+          "blank": "hand",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "body-vocab.2",
+          "fr": "Tvätta händerna före maten.",
+          "en": "Wash your hands before the meal.",
+          "note": "Body words often need their own plural forms, such as en hand, händer and en fot, fötter. When the owner is obvious, Swedish commonly uses a definite noun in a phrase like jag har ont i ryggen.",
+          "ex": "Tvätta händerna före maten.",
+          "exEn": "Wash your hands before the meal.",
+          "blank": "händerna",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "body-vocab.3",
+          "fr": "Jag har ont i ryggen.",
+          "en": "My back hurts.",
+          "note": "The body part has a definite ending even though English uses my.",
+          "ex": "Jag har ont i ryggen.",
+          "exEn": "My back hurts.",
+          "blank": "ryggen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "body-vocab.4",
+          "fr": "Han har ont i ett öra.",
+          "en": "One ear hurts.",
+          "note": "Body words often need their own plural forms, such as en hand, händer and en fot, fötter. When the owner is obvious, Swedish commonly uses a definite noun in a phrase like jag har ont i ryggen.",
+          "ex": "Han har ont i ett öra.",
+          "exEn": "One ear hurts.",
+          "blank": "öra",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "body-vocab.5",
+          "fr": "Mina fötter är våta.",
+          "en": "My feet are wet.",
+          "note": "Body words often need their own plural forms, such as en hand, händer and en fot, fötter. When the owner is obvious, Swedish commonly uses a definite noun in a phrase like jag har ont i ryggen.",
+          "ex": "Mina fötter är våta.",
+          "exEn": "My feet are wet.",
+          "blank": "fötter",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "body-vocab.6",
+          "fr": "Blunda med båda ögonen.",
+          "en": "Close both eyes.",
+          "note": "Body words often need their own plural forms, such as en hand, händer and en fot, fötter. When the owner is obvious, Swedish commonly uses a definite noun in a phrase like jag har ont i ryggen.",
+          "ex": "Blunda med båda ögonen.",
+          "exEn": "Close both eyes.",
+          "blank": "ögonen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "body-vocab.7",
+          "fr": "Jag har en lös tand.",
+          "en": "I have a loose tooth.",
+          "note": "Body words often need their own plural forms, such as en hand, händer and en fot, fötter. When the owner is obvious, Swedish commonly uses a definite noun in a phrase like jag har ont i ryggen.",
+          "ex": "Jag har en lös tand.",
+          "exEn": "I have a loose tooth.",
+          "blank": "tand",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "body-vocab.8",
+          "fr": "Hon lyfter sin högra arm.",
+          "en": "She raises her right arm.",
+          "note": "Body words often need their own plural forms, such as en hand, händer and en fot, fötter. When the owner is obvious, Swedish commonly uses a definite noun in a phrase like jag har ont i ryggen.",
+          "ex": "Hon lyfter sin högra arm.",
+          "exEn": "She raises her right arm.",
+          "blank": "arm",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "body-vocab.9",
+          "fr": "Jag böjer mitt knä.",
+          "en": "I bend my knee.",
+          "note": "Body words often need their own plural forms, such as en hand, händer and en fot, fötter. When the owner is obvious, Swedish commonly uses a definite noun in a phrase like jag har ont i ryggen.",
+          "ex": "Jag böjer mitt knä.",
+          "exEn": "I bend my knee.",
+          "blank": "knä",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "body-vocab.10",
+          "fr": "Hans näsa är röd.",
+          "en": "His nose is red.",
+          "note": "Body words often need their own plural forms, such as en hand, händer and en fot, fötter. When the owner is obvious, Swedish commonly uses a definite noun in a phrase like jag har ont i ryggen.",
+          "ex": "Hans näsa är röd.",
+          "exEn": "His nose is red.",
+          "blank": "näsa",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "body-vocab.p1",
+          "fr": "Tvätta händerna före maten.",
+          "en": "hands",
+          "ex": "Tvätta händerna före maten.",
+          "exEn": "Wash your hands before the meal.",
+          "options": [
+            "feet",
+            "knees",
+            "eyes"
+          ],
+          "mode": "recognition",
+          "ask": "Tvätta händerna före maten. — In this sentence, what does “händerna” mean?"
+        },
+        {
+          "id": "body-vocab.p2",
+          "fr": "Mina fötter är våta.",
+          "en": "feet",
+          "ex": "Mina fötter är våta.",
+          "exEn": "My feet are wet.",
+          "options": [
+            "fingers",
+            "arms",
+            "ears"
+          ],
+          "mode": "recognition",
+          "ask": "Mina fötter är våta. — In this sentence, what does “fötter” mean?"
+        },
+        {
+          "id": "body-vocab.p3",
+          "fr": "Hon borstar sina ___.",
+          "en": "tänder",
+          "ex": "Hon borstar sina tänder.",
+          "exEn": "She brushes her teeth.",
+          "options": [
+            "tand",
+            "tanden",
+            "tänderna"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Swedish sentence for “She brushes her teeth.”: Hon borstar sina ___."
+        }
+      ]
+    },
+    {
+      "id": "clothing-vocab",
+      "category": "vocabulary",
+      "level": "A1",
+      "teaching": {
+        "rule": "Learn clothes with their gender and usual number. A pair of trousers is normally plural byxor, while en jacka names one jacket. In a shop, prova clothes to try them on and ask for a different storlek.",
+        "examples": [
+          {
+            "fr": "Jag tar på mig en jacka.",
+            "en": "I put on a jacket.",
+            "note": "Learn clothes with their gender and usual number. A pair of trousers is normally plural byxor, while en jacka names one jacket. In a shop, prova clothes to try them on and ask for a different storlek."
+          },
+          {
+            "fr": "Har ni en mindre storlek?",
+            "en": "Do you have a smaller size?",
+            "note": "Learn clothes with their gender and usual number. A pair of trousers is normally plural byxor, while en jacka names one jacket. In a shop, prova clothes to try them on and ask for a different storlek."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Jag vill prova de här byxorna.",
+            "en": "I would like to try on these trousers.",
+            "note": "Trying them on comes before the purchase decision."
+          }
+        ],
+        "commonMistake": "Prova en skjorta means try a shirt on. Köpa en skjorta means buy one; the actions need not happen together."
+      },
+      "items": [
+        {
+          "id": "clothing-vocab.1",
+          "fr": "Jag tar på mig en jacka.",
+          "en": "I put on a jacket.",
+          "note": "Learn clothes with their gender and usual number. A pair of trousers is normally plural byxor, while en jacka names one jacket. In a shop, prova clothes to try them on and ask for a different storlek.",
+          "ex": "Jag tar på mig en jacka.",
+          "exEn": "I put on a jacket.",
+          "blank": "jacka",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "clothing-vocab.2",
+          "fr": "Har ni en mindre storlek?",
+          "en": "Do you have a smaller size?",
+          "note": "Learn clothes with their gender and usual number. A pair of trousers is normally plural byxor, while en jacka names one jacket. In a shop, prova clothes to try them on and ask for a different storlek.",
+          "ex": "Har ni en mindre storlek?",
+          "exEn": "Do you have a smaller size?",
+          "blank": "storlek",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "clothing-vocab.3",
+          "fr": "Jag vill prova de här byxorna.",
+          "en": "I would like to try on these trousers.",
+          "note": "Trying them on comes before the purchase decision.",
+          "ex": "Jag vill prova de här byxorna.",
+          "exEn": "I would like to try on these trousers.",
+          "blank": "prova",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "clothing-vocab.4",
+          "fr": "Min skjorta har blå knappar.",
+          "en": "My shirt has blue buttons.",
+          "note": "Learn clothes with their gender and usual number. A pair of trousers is normally plural byxor, while en jacka names one jacket. In a shop, prova clothes to try them on and ask for a different storlek.",
+          "ex": "Min skjorta har blå knappar.",
+          "exEn": "My shirt has blue buttons.",
+          "blank": "skjorta",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "clothing-vocab.5",
+          "fr": "Var är min röda mössa?",
+          "en": "Where is my red hat?",
+          "note": "Learn clothes with their gender and usual number. A pair of trousers is normally plural byxor, while en jacka names one jacket. In a shop, prova clothes to try them on and ask for a different storlek.",
+          "ex": "Var är min röda mössa?",
+          "exEn": "Where is my red hat?",
+          "blank": "mössa",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "clothing-vocab.6",
+          "fr": "Dina strumpor ligger här.",
+          "en": "Your socks are here.",
+          "note": "Learn clothes with their gender and usual number. A pair of trousers is normally plural byxor, while en jacka names one jacket. In a shop, prova clothes to try them on and ask for a different storlek.",
+          "ex": "Dina strumpor ligger här.",
+          "exEn": "Your socks are here.",
+          "blank": "strumpor",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "clothing-vocab.7",
+          "fr": "Hon köper ett par skor.",
+          "en": "She buys a pair of shoes.",
+          "note": "Learn clothes with their gender and usual number. A pair of trousers is normally plural byxor, while en jacka names one jacket. In a shop, prova clothes to try them on and ask for a different storlek.",
+          "ex": "Hon köper ett par skor.",
+          "exEn": "She buys a pair of shoes.",
+          "blank": "skor",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "clothing-vocab.8",
+          "fr": "Han tar av sig sin tröja.",
+          "en": "He takes off his sweater.",
+          "note": "Learn clothes with their gender and usual number. A pair of trousers is normally plural byxor, while en jacka names one jacket. In a shop, prova clothes to try them on and ask for a different storlek.",
+          "ex": "Han tar av sig sin tröja.",
+          "exEn": "He takes off his sweater.",
+          "blank": "tröja",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "clothing-vocab.9",
+          "fr": "Den här kjolen är för lång.",
+          "en": "This skirt is too long.",
+          "note": "Learn clothes with their gender and usual number. A pair of trousers is normally plural byxor, while en jacka names one jacket. In a shop, prova clothes to try them on and ask for a different storlek.",
+          "ex": "Den här kjolen är för lång.",
+          "exEn": "This skirt is too long.",
+          "blank": "kjolen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "clothing-vocab.10",
+          "fr": "Jag bär en varm halsduk.",
+          "en": "I wear a warm scarf.",
+          "note": "Learn clothes with their gender and usual number. A pair of trousers is normally plural byxor, while en jacka names one jacket. In a shop, prova clothes to try them on and ask for a different storlek.",
+          "ex": "Jag bär en varm halsduk.",
+          "exEn": "I wear a warm scarf.",
+          "blank": "halsduk",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "clothing-vocab.p1",
+          "fr": "Har ni en mindre storlek?",
+          "en": "size",
+          "ex": "Har ni en mindre storlek?",
+          "exEn": "Do you have a smaller size?",
+          "options": [
+            "price",
+            "colour",
+            "pocket"
+          ],
+          "mode": "recognition",
+          "ask": "Har ni en mindre storlek? — In this sentence, what does “storlek” mean?"
+        },
+        {
+          "id": "clothing-vocab.p2",
+          "fr": "Jag vill prova de här byxorna.",
+          "en": "try on",
+          "ex": "Jag vill prova de här byxorna.",
+          "exEn": "I would like to try on these trousers.",
+          "options": [
+            "pay for",
+            "return",
+            "wash"
+          ],
+          "mode": "recognition",
+          "ask": "Jag vill prova de här byxorna. — In this sentence, what does “prova” mean?"
+        },
+        {
+          "id": "clothing-vocab.p3",
+          "fr": "Mina handskar ligger i jackan.",
+          "en": "gloves",
+          "ex": "Mina handskar ligger i jackan.",
+          "exEn": "My gloves are in the jacket.",
+          "options": [
+            "socks",
+            "buttons",
+            "shoes"
+          ],
+          "mode": "recognition",
+          "ask": "Mina handskar ligger i jackan. — In this sentence, what does “handskar” mean?"
+        }
+      ]
+    },
+    {
+      "id": "weather-vocab",
+      "category": "vocabulary",
+      "level": "A1",
+      "teaching": {
+        "rule": "Swedish often uses det as the subject of weather expressions such as det regnar or det snöar. Adjectives describing the weather after det är usually have a neuter form, as in det är kallt.",
+        "examples": [
+          {
+            "fr": "Det regnar i stan.",
+            "en": "It is raining in town.",
+            "note": "Swedish often uses det as the subject of weather expressions such as det regnar or det snöar. Adjectives describing the weather after det är usually have a neuter form, as in det är kallt."
+          },
+          {
+            "fr": "Det snöar här ikväll.",
+            "en": "It is snowing here tonight.",
+            "note": "Swedish often uses det as the subject of weather expressions such as det regnar or det snöar. Adjectives describing the weather after det är usually have a neuter form, as in det är kallt."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Det är kallt i skuggan.",
+            "en": "It is cold in the shade.",
+            "note": "Kallt describes the weather after det är."
+          }
+        ],
+        "commonMistake": "Det is still there when there is no object to point at. Det regnar is a complete description of the weather."
+      },
+      "items": [
+        {
+          "id": "weather-vocab.1",
+          "fr": "Det regnar i stan.",
+          "en": "It is raining in town.",
+          "note": "Swedish often uses det as the subject of weather expressions such as det regnar or det snöar. Adjectives describing the weather after det är usually have a neuter form, as in det är kallt.",
+          "ex": "Det regnar i stan.",
+          "exEn": "It is raining in town.",
+          "blank": "regnar",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "weather-vocab.2",
+          "fr": "Det snöar här ikväll.",
+          "en": "It is snowing here tonight.",
+          "note": "Swedish often uses det as the subject of weather expressions such as det regnar or det snöar. Adjectives describing the weather after det är usually have a neuter form, as in det är kallt.",
+          "ex": "Det snöar här ikväll.",
+          "exEn": "It is snowing here tonight.",
+          "blank": "snöar",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "weather-vocab.3",
+          "fr": "Det är kallt i skuggan.",
+          "en": "It is cold in the shade.",
+          "note": "Kallt describes the weather after det är.",
+          "ex": "Det är kallt i skuggan.",
+          "exEn": "It is cold in the shade.",
+          "blank": "kallt",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "weather-vocab.4",
+          "fr": "Solen skiner på gården.",
+          "en": "The sun is shining in the yard.",
+          "note": "Swedish often uses det as the subject of weather expressions such as det regnar or det snöar. Adjectives describing the weather after det är usually have a neuter form, as in det är kallt.",
+          "ex": "Solen skiner på gården.",
+          "exEn": "The sun is shining in the yard.",
+          "blank": "Solen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "weather-vocab.5",
+          "fr": "I natt blir det frost.",
+          "en": "There will be frost tonight.",
+          "note": "Swedish often uses det as the subject of weather expressions such as det regnar or det snöar. Adjectives describing the weather after det är usually have a neuter form, as in det är kallt.",
+          "ex": "I natt blir det frost.",
+          "exEn": "There will be frost tonight.",
+          "blank": "frost",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "weather-vocab.6",
+          "fr": "Det är mulet över sjön.",
+          "en": "It is cloudy over the lake.",
+          "note": "Swedish often uses det as the subject of weather expressions such as det regnar or det snöar. Adjectives describing the weather after det är usually have a neuter form, as in det är kallt.",
+          "ex": "Det är mulet över sjön.",
+          "exEn": "It is cloudy over the lake.",
+          "blank": "mulet",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "weather-vocab.7",
+          "fr": "I dag blåser det mycket.",
+          "en": "It is very windy today.",
+          "note": "Swedish often uses det as the subject of weather expressions such as det regnar or det snöar. Adjectives describing the weather after det är usually have a neuter form, as in det är kallt.",
+          "ex": "I dag blåser det mycket.",
+          "exEn": "It is very windy today.",
+          "blank": "blåser",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "weather-vocab.8",
+          "fr": "Marken är täckt av snö.",
+          "en": "The ground is covered with snow.",
+          "note": "Swedish often uses det as the subject of weather expressions such as det regnar or det snöar. Adjectives describing the weather after det är usually have a neuter form, as in det är kallt.",
+          "ex": "Marken är täckt av snö.",
+          "exEn": "The ground is covered with snow.",
+          "blank": "snö",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "weather-vocab.9",
+          "fr": "Det är varmt ute.",
+          "en": "It is warm outside.",
+          "note": "Swedish often uses det as the subject of weather expressions such as det regnar or det snöar. Adjectives describing the weather after det är usually have a neuter form, as in det är kallt.",
+          "ex": "Det är varmt ute.",
+          "exEn": "It is warm outside.",
+          "blank": "varmt",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "weather-vocab.10",
+          "fr": "Vi hör åska på avstånd.",
+          "en": "We hear thunder in the distance.",
+          "note": "Swedish often uses det as the subject of weather expressions such as det regnar or det snöar. Adjectives describing the weather after det är usually have a neuter form, as in det är kallt.",
+          "ex": "Vi hör åska på avstånd.",
+          "exEn": "We hear thunder in the distance.",
+          "blank": "åska",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "weather-vocab.p1",
+          "fr": "Det regnar i stan.",
+          "en": "raining",
+          "ex": "Det regnar i stan.",
+          "exEn": "It is raining in town.",
+          "options": [
+            "snowing",
+            "freezing",
+            "clearing"
+          ],
+          "mode": "recognition",
+          "ask": "Det regnar i stan. — In this sentence, what does “regnar” mean?"
+        },
+        {
+          "id": "weather-vocab.p2",
+          "fr": "Det är mulet över sjön.",
+          "en": "cloudy",
+          "ex": "Det är mulet över sjön.",
+          "exEn": "It is cloudy over the lake.",
+          "options": [
+            "sunny",
+            "foggy",
+            "windless"
+          ],
+          "mode": "recognition",
+          "ask": "Det är mulet över sjön. — In this sentence, what does “mulet” mean?"
+        },
+        {
+          "id": "weather-vocab.p3",
+          "fr": "På morgonen är det dimma i dalen.",
+          "en": "fog",
+          "ex": "På morgonen är det dimma i dalen.",
+          "exEn": "In the morning there is fog in the valley.",
+          "options": [
+            "rain",
+            "hail",
+            "sunshine"
+          ],
+          "mode": "recognition",
+          "ask": "På morgonen är det dimma i dalen. — In this sentence, what does “dimma” mean?"
+        }
+      ]
+    },
+    {
+      "id": "places-town-vocab",
+      "category": "vocabulary",
+      "level": "A1",
+      "teaching": {
+        "rule": "A town sign may name the service rather than explain what happens inside. Borrow a book at a bibliotek, buy medicine at an apotek and wait for a bus at a hållplats. Learn the place in its everyday phrase.",
+        "examples": [
+          {
+            "fr": "Vi lånar böcker på biblioteket.",
+            "en": "We borrow books at the library.",
+            "note": "A town sign may name the service rather than explain what happens inside. Borrow a book at a bibliotek, buy medicine at an apotek and wait for a bus at a hållplats. Learn the place in its everyday phrase."
+          },
+          {
+            "fr": "Jag köper boken i en bokhandel.",
+            "en": "I buy the book in a bookshop.",
+            "note": "A town sign may name the service rather than explain what happens inside. Borrow a book at a bibliotek, buy medicine at an apotek and wait for a bus at a hållplats. Learn the place in its everyday phrase."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Han hämtar sin medicin på apoteket.",
+            "en": "He collects his medicine at the pharmacy.",
+            "note": "The pharmacy supplies medicine."
+          }
+        ],
+        "commonMistake": "Ett bibliotek lends books to readers. En bokhandel sells them. Both places may display the same book."
+      },
+      "items": [
+        {
+          "id": "places-town-vocab.1",
+          "fr": "Vi lånar böcker på biblioteket.",
+          "en": "We borrow books at the library.",
+          "note": "A town sign may name the service rather than explain what happens inside. Borrow a book at a bibliotek, buy medicine at an apotek and wait for a bus at a hållplats. Learn the place in its everyday phrase.",
+          "ex": "Vi lånar böcker på biblioteket.",
+          "exEn": "We borrow books at the library.",
+          "blank": "biblioteket",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "places-town-vocab.2",
+          "fr": "Jag köper boken i en bokhandel.",
+          "en": "I buy the book in a bookshop.",
+          "note": "A town sign may name the service rather than explain what happens inside. Borrow a book at a bibliotek, buy medicine at an apotek and wait for a bus at a hållplats. Learn the place in its everyday phrase.",
+          "ex": "Jag köper boken i en bokhandel.",
+          "exEn": "I buy the book in a bookshop.",
+          "blank": "bokhandel",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "places-town-vocab.3",
+          "fr": "Han hämtar sin medicin på apoteket.",
+          "en": "He collects his medicine at the pharmacy.",
+          "note": "The pharmacy supplies medicine.",
+          "ex": "Han hämtar sin medicin på apoteket.",
+          "exEn": "He collects his medicine at the pharmacy.",
+          "blank": "apoteket",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "places-town-vocab.4",
+          "fr": "Bussen stannar vid vår hållplats.",
+          "en": "The bus stops at our bus stop.",
+          "note": "A town sign may name the service rather than explain what happens inside. Borrow a book at a bibliotek, buy medicine at an apotek and wait for a bus at a hållplats. Learn the place in its everyday phrase.",
+          "ex": "Bussen stannar vid vår hållplats.",
+          "exEn": "The bus stops at our bus stop.",
+          "blank": "hållplats",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "places-town-vocab.5",
+          "fr": "Tåget står på stationen.",
+          "en": "The train is at the station.",
+          "note": "A town sign may name the service rather than explain what happens inside. Borrow a book at a bibliotek, buy medicine at an apotek and wait for a bus at a hållplats. Learn the place in its everyday phrase.",
+          "ex": "Tåget står på stationen.",
+          "exEn": "The train is at the station.",
+          "blank": "stationen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "places-town-vocab.6",
+          "fr": "De äter på en restaurang.",
+          "en": "They eat at a restaurant.",
+          "note": "A town sign may name the service rather than explain what happens inside. Borrow a book at a bibliotek, buy medicine at an apotek and wait for a bus at a hållplats. Learn the place in its everyday phrase.",
+          "ex": "De äter på en restaurang.",
+          "exEn": "They eat at a restaurant.",
+          "blank": "restaurang",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "places-town-vocab.7",
+          "fr": "Vi köper bröd på ett bageri.",
+          "en": "We buy bread at a bakery.",
+          "note": "A town sign may name the service rather than explain what happens inside. Borrow a book at a bibliotek, buy medicine at an apotek and wait for a bus at a hållplats. Learn the place in its everyday phrase.",
+          "ex": "Vi köper bröd på ett bageri.",
+          "exEn": "We buy bread at a bakery.",
+          "blank": "bageri",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "places-town-vocab.8",
+          "fr": "Det är marknad på torget.",
+          "en": "There is a market in the square.",
+          "note": "A town sign may name the service rather than explain what happens inside. Borrow a book at a bibliotek, buy medicine at an apotek and wait for a bus at a hållplats. Learn the place in its everyday phrase.",
+          "ex": "Det är marknad på torget.",
+          "exEn": "There is a market in the square.",
+          "blank": "torget",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "places-town-vocab.9",
+          "fr": "De träffas i parken.",
+          "en": "They meet in the park.",
+          "note": "A town sign may name the service rather than explain what happens inside. Borrow a book at a bibliotek, buy medicine at an apotek and wait for a bus at a hållplats. Learn the place in its everyday phrase.",
+          "ex": "De träffas i parken.",
+          "exEn": "They meet in the park.",
+          "blank": "parken",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "places-town-vocab.10",
+          "fr": "Läkaren arbetar på en vårdcentral.",
+          "en": "The doctor works at a health centre.",
+          "note": "A town sign may name the service rather than explain what happens inside. Borrow a book at a bibliotek, buy medicine at an apotek and wait for a bus at a hållplats. Learn the place in its everyday phrase.",
+          "ex": "Läkaren arbetar på en vårdcentral.",
+          "exEn": "The doctor works at a health centre.",
+          "blank": "vårdcentral",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "places-town-vocab.p1",
+          "fr": "Jag köper boken i en bokhandel.",
+          "en": "bookshop",
+          "ex": "Jag köper boken i en bokhandel.",
+          "exEn": "I buy the book in a bookshop.",
+          "options": [
+            "library",
+            "bakery",
+            "chemist's"
+          ],
+          "mode": "recognition",
+          "ask": "Jag köper boken i en bokhandel. — In this sentence, what does “bokhandel” mean?"
+        },
+        {
+          "id": "places-town-vocab.p2",
+          "fr": "Han hämtar sin medicin på apoteket.",
+          "en": "pharmacy",
+          "ex": "Han hämtar sin medicin på apoteket.",
+          "exEn": "He collects his medicine at the pharmacy.",
+          "options": [
+            "school",
+            "library",
+            "town hall"
+          ],
+          "mode": "recognition",
+          "ask": "Han hämtar sin medicin på apoteket. — In this sentence, what does “apoteket” mean?"
+        },
+        {
+          "id": "places-town-vocab.p3",
+          "fr": "Jag vill se filmen på bio.",
+          "en": "cinema",
+          "ex": "Jag vill se filmen på bio.",
+          "exEn": "I want to see the film at the cinema.",
+          "options": [
+            "theatre",
+            "market",
+            "stadium"
+          ],
+          "mode": "recognition",
+          "ask": "Jag vill se filmen på bio. — In this sentence, what does “bio” mean?"
+        }
+      ]
+    },
+    {
+      "id": "directions-vocab",
+      "category": "vocabulary",
+      "level": "A1",
+      "teaching": {
+        "rule": "Route instructions often begin with an action such as gå or sväng. Höger and vänster name sides, rakt fram means straight ahead and mitt emot places something directly opposite a landmark.",
+        "examples": [
+          {
+            "fr": "Sväng höger vid banken.",
+            "en": "Turn right at the bank.",
+            "note": "Route instructions often begin with an action such as gå or sväng. Höger and vänster name sides, rakt fram means straight ahead and mitt emot places something directly opposite a landmark."
+          },
+          {
+            "fr": "Gå rakt fram till bron.",
+            "en": "Go straight ahead to the bridge.",
+            "note": "Route instructions often begin with an action such as gå or sväng. Höger and vänster name sides, rakt fram means straight ahead and mitt emot places something directly opposite a landmark."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Skolan ligger mitt emot torget.",
+            "en": "The school is opposite the square.",
+            "note": "The square is a landmark, not the destination."
+          }
+        ],
+        "commonMistake": "Distinguish a direction from a location. Sväng vänster tells you to turn; på vänster sida says where something is."
+      },
+      "items": [
+        {
+          "id": "directions-vocab.1",
+          "fr": "Sväng höger vid banken.",
+          "en": "Turn right at the bank.",
+          "note": "Route instructions often begin with an action such as gå or sväng. Höger and vänster name sides, rakt fram means straight ahead and mitt emot places something directly opposite a landmark.",
+          "ex": "Sväng höger vid banken.",
+          "exEn": "Turn right at the bank.",
+          "blank": "höger",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "directions-vocab.2",
+          "fr": "Gå rakt fram till bron.",
+          "en": "Go straight ahead to the bridge.",
+          "note": "Route instructions often begin with an action such as gå or sväng. Höger and vänster name sides, rakt fram means straight ahead and mitt emot places something directly opposite a landmark.",
+          "ex": "Gå rakt fram till bron.",
+          "exEn": "Go straight ahead to the bridge.",
+          "blank": "rakt fram",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "directions-vocab.3",
+          "fr": "Skolan ligger mitt emot torget.",
+          "en": "The school is opposite the square.",
+          "note": "The square is a landmark, not the destination.",
+          "ex": "Skolan ligger mitt emot torget.",
+          "exEn": "The school is opposite the square.",
+          "blank": "mitt emot",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "directions-vocab.4",
+          "fr": "Håll till vänster på stigen.",
+          "en": "Keep left on the path.",
+          "note": "Route instructions often begin with an action such as gå or sväng. Höger and vänster name sides, rakt fram means straight ahead and mitt emot places something directly opposite a landmark.",
+          "ex": "Håll till vänster på stigen.",
+          "exEn": "Keep left on the path.",
+          "blank": "vänster",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "directions-vocab.5",
+          "fr": "Gå förbi huset med den blå dörren.",
+          "en": "Go past the house with the blue door.",
+          "note": "Route instructions often begin with an action such as gå or sväng. Höger and vänster name sides, rakt fram means straight ahead and mitt emot places something directly opposite a landmark.",
+          "ex": "Gå förbi huset med den blå dörren.",
+          "exEn": "Go past the house with the blue door.",
+          "blank": "förbi",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "directions-vocab.6",
+          "fr": "Stanna vid nästa hörn.",
+          "en": "Stop at the next corner.",
+          "note": "Route instructions often begin with an action such as gå or sväng. Höger and vänster name sides, rakt fram means straight ahead and mitt emot places something directly opposite a landmark.",
+          "ex": "Stanna vid nästa hörn.",
+          "exEn": "Stop at the next corner.",
+          "blank": "hörn",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "directions-vocab.7",
+          "fr": "Gå över gatan när det är grönt.",
+          "en": "Go across the street when the light is green.",
+          "note": "Route instructions often begin with an action such as gå or sväng. Höger and vänster name sides, rakt fram means straight ahead and mitt emot places something directly opposite a landmark.",
+          "ex": "Gå över gatan när det är grönt.",
+          "exEn": "Go across the street when the light is green.",
+          "blank": "över",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "directions-vocab.8",
+          "fr": "Vägen går genom parken.",
+          "en": "The road goes through the park.",
+          "note": "Route instructions often begin with an action such as gå or sväng. Höger and vänster name sides, rakt fram means straight ahead and mitt emot places something directly opposite a landmark.",
+          "ex": "Vägen går genom parken.",
+          "exEn": "The road goes through the park.",
+          "blank": "genom",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "directions-vocab.9",
+          "fr": "Butiken ligger bredvid hotellet.",
+          "en": "The shop is next to the hotel.",
+          "note": "Route instructions often begin with an action such as gå or sväng. Höger and vänster name sides, rakt fram means straight ahead and mitt emot places something directly opposite a landmark.",
+          "ex": "Butiken ligger bredvid hotellet.",
+          "exEn": "The shop is next to the hotel.",
+          "blank": "bredvid",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "directions-vocab.10",
+          "fr": "Nu måste vi vända.",
+          "en": "Now we have to turn back.",
+          "note": "Route instructions often begin with an action such as gå or sväng. Höger and vänster name sides, rakt fram means straight ahead and mitt emot places something directly opposite a landmark.",
+          "ex": "Nu måste vi vända.",
+          "exEn": "Now we have to turn back.",
+          "blank": "vända",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "directions-vocab.p1",
+          "fr": "Sväng höger vid banken.",
+          "en": "right",
+          "ex": "Sväng höger vid banken.",
+          "exEn": "Turn right at the bank.",
+          "options": [
+            "left",
+            "back",
+            "straight ahead"
+          ],
+          "mode": "recognition",
+          "ask": "Sväng höger vid banken. — In this sentence, what does “höger” mean?"
+        },
+        {
+          "id": "directions-vocab.p2",
+          "fr": "Skolan ligger mitt emot torget.",
+          "en": "opposite",
+          "ex": "Skolan ligger mitt emot torget.",
+          "exEn": "The school is opposite the square.",
+          "options": [
+            "behind",
+            "inside",
+            "past"
+          ],
+          "mode": "recognition",
+          "ask": "Skolan ligger mitt emot torget. — In this sentence, what does “mitt emot” mean?"
+        },
+        {
+          "id": "directions-vocab.p3",
+          "fr": "Gå först till torget och sväng sedan vänster.",
+          "en": "turn left",
+          "ex": "Gå först till torget och sväng sedan vänster.",
+          "exEn": "First go to the square and then turn left.",
+          "options": [
+            "turn right",
+            "cross the bridge",
+            "go back to the start"
+          ],
+          "mode": "recognition",
+          "ask": "Gå först till torget och sväng sedan vänster. — What do you do when you reach the square?"
+        }
+      ]
+    },
+    {
+      "id": "jobs-vocab",
+      "category": "vocabulary",
+      "level": "A1",
+      "teaching": {
+        "rule": "Many Swedish job titles use the same noun for people of different genders. When saying someone's profession after är, a bare noun is common: hon är lärare. A longer description can take an article.",
+        "examples": [
+          {
+            "fr": "Mira är lärare på min skola.",
+            "en": "Mira is a teacher at my school.",
+            "note": "Many Swedish job titles use the same noun for people of different genders. When saying someone's profession after är, a bare noun is common: hon är lärare. A longer description can take an article."
+          },
+          {
+            "fr": "Han är läkare på sjukhuset.",
+            "en": "He is a doctor at the hospital.",
+            "note": "Many Swedish job titles use the same noun for people of different genders. When saying someone's profession after är, a bare noun is common: hon är lärare. A longer description can take an article."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Min vän är busschaufför.",
+            "en": "My friend is a bus driver.",
+            "note": "The profession follows är directly."
+          }
+        ],
+        "commonMistake": "En lärare kommer says a teacher is coming. Hon är lärare identifies her profession, with no article needed."
+      },
+      "items": [
+        {
+          "id": "jobs-vocab.1",
+          "fr": "Mira är lärare på min skola.",
+          "en": "Mira is a teacher at my school.",
+          "note": "Many Swedish job titles use the same noun for people of different genders. When saying someone's profession after är, a bare noun is common: hon är lärare. A longer description can take an article.",
+          "ex": "Mira är lärare på min skola.",
+          "exEn": "Mira is a teacher at my school.",
+          "blank": "lärare",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "jobs-vocab.2",
+          "fr": "Han är läkare på sjukhuset.",
+          "en": "He is a doctor at the hospital.",
+          "note": "Many Swedish job titles use the same noun for people of different genders. When saying someone's profession after är, a bare noun is common: hon är lärare. A longer description can take an article.",
+          "ex": "Han är läkare på sjukhuset.",
+          "exEn": "He is a doctor at the hospital.",
+          "blank": "läkare",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "jobs-vocab.3",
+          "fr": "Min vän är busschaufför.",
+          "en": "My friend is a bus driver.",
+          "note": "The profession follows är directly.",
+          "ex": "Min vän är busschaufför.",
+          "exEn": "My friend is a bus driver.",
+          "blank": "busschaufför",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "jobs-vocab.4",
+          "fr": "Jag arbetar som kock.",
+          "en": "I work as a cook.",
+          "note": "Many Swedish job titles use the same noun for people of different genders. When saying someone's profession after är, a bare noun is common: hon är lärare. A longer description can take an article.",
+          "ex": "Jag arbetar som kock.",
+          "exEn": "I work as a cook.",
+          "blank": "kock",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "jobs-vocab.5",
+          "fr": "Hon är sjuksköterska på natten.",
+          "en": "She works as a nurse at night.",
+          "note": "Many Swedish job titles use the same noun for people of different genders. When saying someone's profession after är, a bare noun is common: hon är lärare. A longer description can take an article.",
+          "ex": "Hon är sjuksköterska på natten.",
+          "exEn": "She works as a nurse at night.",
+          "blank": "sjuksköterska",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "jobs-vocab.6",
+          "fr": "Min granne är bagare.",
+          "en": "My neighbour is a baker.",
+          "note": "Many Swedish job titles use the same noun for people of different genders. When saying someone's profession after är, a bare noun is common: hon är lärare. A longer description can take an article.",
+          "ex": "Min granne är bagare.",
+          "exEn": "My neighbour is a baker.",
+          "blank": "bagare",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "jobs-vocab.7",
+          "fr": "Min syster arbetar som polis.",
+          "en": "My sister works as a police officer.",
+          "note": "Many Swedish job titles use the same noun for people of different genders. When saying someone's profession after är, a bare noun is common: hon är lärare. A longer description can take an article.",
+          "ex": "Min syster arbetar som polis.",
+          "exEn": "My sister works as a police officer.",
+          "blank": "polis",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "jobs-vocab.8",
+          "fr": "Vi ringer en elektriker.",
+          "en": "We call an electrician.",
+          "note": "Many Swedish job titles use the same noun for people of different genders. When saying someone's profession after är, a bare noun is common: hon är lärare. A longer description can take an article.",
+          "ex": "Vi ringer en elektriker.",
+          "exEn": "We call an electrician.",
+          "blank": "elektriker",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "jobs-vocab.9",
+          "fr": "De behöver en snickare till huset.",
+          "en": "They need a carpenter for the house.",
+          "note": "Many Swedish job titles use the same noun for people of different genders. When saying someone's profession after är, a bare noun is common: hon är lärare. A longer description can take an article.",
+          "ex": "De behöver en snickare till huset.",
+          "exEn": "They need a carpenter for the house.",
+          "blank": "snickare",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "jobs-vocab.10",
+          "fr": "Han arbetar som frisör.",
+          "en": "He works as a hairdresser.",
+          "note": "Many Swedish job titles use the same noun for people of different genders. When saying someone's profession after är, a bare noun is common: hon är lärare. A longer description can take an article.",
+          "ex": "Han arbetar som frisör.",
+          "exEn": "He works as a hairdresser.",
+          "blank": "frisör",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "jobs-vocab.p1",
+          "fr": "Mira är lärare på min skola.",
+          "en": "teacher",
+          "ex": "Mira är lärare på min skola.",
+          "exEn": "Mira is a teacher at my school.",
+          "options": [
+            "doctor",
+            "nurse",
+            "driver"
+          ],
+          "mode": "recognition",
+          "ask": "Mira är lärare på min skola. — In this sentence, what does “lärare” mean?"
+        },
+        {
+          "id": "jobs-vocab.p2",
+          "fr": "Jag arbetar som kock.",
+          "en": "cook",
+          "ex": "Jag arbetar som kock.",
+          "exEn": "I work as a cook.",
+          "options": [
+            "baker",
+            "carpenter",
+            "waiter"
+          ],
+          "mode": "recognition",
+          "ask": "Jag arbetar som kock. — In this sentence, what does “kock” mean?"
+        },
+        {
+          "id": "jobs-vocab.p3",
+          "fr": "En tandläkare undersöker min tand.",
+          "en": "dentist",
+          "ex": "En tandläkare undersöker min tand.",
+          "exEn": "A dentist examines my tooth.",
+          "options": [
+            "doctor",
+            "pharmacist",
+            "hairdresser"
+          ],
+          "mode": "recognition",
+          "ask": "En tandläkare undersöker min tand. — In this sentence, what does “tandläkare” mean?"
+        }
+      ]
+    },
+    {
+      "id": "days-months-seasons",
+      "category": "vocabulary",
+      "level": "A1",
+      "teaching": {
+        "rule": "Write Swedish weekdays, months and seasons with a lowercase initial inside a sentence. Use på with a named future weekday and i for a month. Forms such as i vintras refer back to last winter.",
+        "examples": [
+          {
+            "fr": "Vi ses på måndag.",
+            "en": "We will meet on Monday.",
+            "note": "Write Swedish weekdays, months and seasons with a lowercase initial inside a sentence. Use på with a named future weekday and i for a month. Forms such as i vintras refer back to last winter."
+          },
+          {
+            "fr": "Skolan börjar i augusti.",
+            "en": "School starts in August.",
+            "note": "Write Swedish weekdays, months and seasons with a lowercase initial inside a sentence. Use på with a named future weekday and i for a month. Forms such as i vintras refer back to last winter."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Jag var där i måndags.",
+            "en": "I was there last Monday.",
+            "note": "I måndags locates an event in the past."
+          }
+        ],
+        "commonMistake": "På måndag means on Monday, often the coming one. I måndags points back to last Monday instead."
+      },
+      "items": [
+        {
+          "id": "days-months-seasons.1",
+          "fr": "Vi ses på måndag.",
+          "en": "We will meet on Monday.",
+          "note": "Write Swedish weekdays, months and seasons with a lowercase initial inside a sentence. Use på with a named future weekday and i for a month. Forms such as i vintras refer back to last winter.",
+          "ex": "Vi ses på måndag.",
+          "exEn": "We will meet on Monday.",
+          "blank": "måndag",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "days-months-seasons.2",
+          "fr": "Skolan börjar i augusti.",
+          "en": "School starts in August.",
+          "note": "Write Swedish weekdays, months and seasons with a lowercase initial inside a sentence. Use på with a named future weekday and i for a month. Forms such as i vintras refer back to last winter.",
+          "ex": "Skolan börjar i augusti.",
+          "exEn": "School starts in August.",
+          "blank": "augusti",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "days-months-seasons.3",
+          "fr": "Jag var där i måndags.",
+          "en": "I was there last Monday.",
+          "note": "I måndags locates an event in the past.",
+          "ex": "Jag var där i måndags.",
+          "exEn": "I was there last Monday.",
+          "blank": "måndags",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "days-months-seasons.4",
+          "fr": "Hon fyller år i maj.",
+          "en": "Her birthday is in May.",
+          "note": "Write Swedish weekdays, months and seasons with a lowercase initial inside a sentence. Use på with a named future weekday and i for a month. Forms such as i vintras refer back to last winter.",
+          "ex": "Hon fyller år i maj.",
+          "exEn": "Her birthday is in May.",
+          "blank": "maj",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "days-months-seasons.5",
+          "fr": "Det blir kallt på vintern.",
+          "en": "It gets cold in winter.",
+          "note": "Write Swedish weekdays, months and seasons with a lowercase initial inside a sentence. Use på with a named future weekday and i for a month. Forms such as i vintras refer back to last winter.",
+          "ex": "Det blir kallt på vintern.",
+          "exEn": "It gets cold in winter.",
+          "blank": "vintern",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "days-months-seasons.6",
+          "fr": "Vi plockar bär på sommaren.",
+          "en": "We pick berries in summer.",
+          "note": "Write Swedish weekdays, months and seasons with a lowercase initial inside a sentence. Use på with a named future weekday and i for a month. Forms such as i vintras refer back to last winter.",
+          "ex": "Vi plockar bär på sommaren.",
+          "exEn": "We pick berries in summer.",
+          "blank": "sommaren",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "days-months-seasons.7",
+          "fr": "Vi åker hem på fredag.",
+          "en": "We are going home on Friday.",
+          "note": "Write Swedish weekdays, months and seasons with a lowercase initial inside a sentence. Use på with a named future weekday and i for a month. Forms such as i vintras refer back to last winter.",
+          "ex": "Vi åker hem på fredag.",
+          "exEn": "We are going home on Friday.",
+          "blank": "fredag",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "days-months-seasons.8",
+          "fr": "Hösten börjar snart.",
+          "en": "Autumn will start soon.",
+          "note": "Write Swedish weekdays, months and seasons with a lowercase initial inside a sentence. Use på with a named future weekday and i for a month. Forms such as i vintras refer back to last winter.",
+          "ex": "Hösten börjar snart.",
+          "exEn": "Autumn will start soon.",
+          "blank": "Hösten",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "days-months-seasons.9",
+          "fr": "Det regnar ofta här på våren.",
+          "en": "It often rains here in spring.",
+          "note": "Write Swedish weekdays, months and seasons with a lowercase initial inside a sentence. Use på with a named future weekday and i for a month. Forms such as i vintras refer back to last winter.",
+          "ex": "Det regnar ofta här på våren.",
+          "exEn": "It often rains here in spring.",
+          "blank": "våren",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "days-months-seasons.10",
+          "fr": "Mötet är på tisdag.",
+          "en": "The meeting is on Tuesday.",
+          "note": "Write Swedish weekdays, months and seasons with a lowercase initial inside a sentence. Use på with a named future weekday and i for a month. Forms such as i vintras refer back to last winter.",
+          "ex": "Mötet är på tisdag.",
+          "exEn": "The meeting is on Tuesday.",
+          "blank": "tisdag",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "days-months-seasons.p1",
+          "fr": "Vi ses på måndag.",
+          "en": "Monday",
+          "ex": "Vi ses på måndag.",
+          "exEn": "We will meet on Monday.",
+          "options": [
+            "Friday",
+            "Tuesday",
+            "Thursday"
+          ],
+          "mode": "recognition",
+          "ask": "Vi ses på måndag. — In this sentence, what does “måndag” mean?"
+        },
+        {
+          "id": "days-months-seasons.p2",
+          "fr": "Jag kom hit i måndags.",
+          "en": "last Monday",
+          "ex": "Jag var där i måndags.",
+          "exEn": "I was there last Monday.",
+          "options": [
+            "next Monday",
+            "every Monday",
+            "next month"
+          ],
+          "mode": "recognition",
+          "ask": "Jag kom hit i måndags. — When did the speaker come?"
+        },
+        {
+          "id": "days-months-seasons.p3",
+          "fr": "Han kommer tillbaka i oktober.",
+          "en": "October",
+          "ex": "Han kommer tillbaka i oktober.",
+          "exEn": "He comes back in October.",
+          "options": [
+            "September",
+            "November",
+            "December"
+          ],
+          "mode": "recognition",
+          "ask": "Han kommer tillbaka i oktober. — In this sentence, what does “oktober” mean?"
+        }
+      ]
+    },
+    {
+      "id": "common-adjectives",
+      "category": "vocabulary",
+      "level": "A1",
+      "teaching": {
+        "rule": "Use common adjectives to compare everyday qualities such as size, price and age. After är, many adjectives have a basic form, a neuter form ending in -t and a plural in -a. Some do not follow that pattern.",
+        "examples": [
+          {
+            "fr": "Min cykel är gammal.",
+            "en": "My bicycle is old.",
+            "note": "Use common adjectives to compare everyday qualities such as size, price and age. After är, many adjectives have a basic form, a neuter form ending in -t and a plural in -a. Some do not follow that pattern."
+          },
+          {
+            "fr": "Det nya rummet är stort.",
+            "en": "The new room is large.",
+            "note": "Use common adjectives to compare everyday qualities such as size, price and age. After är, many adjectives have a basic form, a neuter form ending in -t and a plural in -a. Some do not follow that pattern."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Alla husen är små.",
+            "en": "All the houses are small.",
+            "note": "The ordinary plural of liten is små."
+          }
+        ],
+        "commonMistake": "Gammal means old and gammla is not the spelling of its plural. Compare gammal, gammalt and gamla."
+      },
+      "items": [
+        {
+          "id": "common-adjectives.1",
+          "fr": "Min cykel är gammal.",
+          "en": "My bicycle is old.",
+          "note": "Use common adjectives to compare everyday qualities such as size, price and age. After är, many adjectives have a basic form, a neuter form ending in -t and a plural in -a. Some do not follow that pattern.",
+          "ex": "Min cykel är gammal.",
+          "exEn": "My bicycle is old.",
+          "blank": "gammal",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "common-adjectives.2",
+          "fr": "Det nya rummet är stort.",
+          "en": "The new room is large.",
+          "note": "Use common adjectives to compare everyday qualities such as size, price and age. After är, many adjectives have a basic form, a neuter form ending in -t and a plural in -a. Some do not follow that pattern.",
+          "ex": "Det nya rummet är stort.",
+          "exEn": "The new room is large.",
+          "blank": "stort",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "common-adjectives.3",
+          "fr": "Alla husen är små.",
+          "en": "All the houses are small.",
+          "note": "The ordinary plural of liten is små.",
+          "ex": "Alla husen är små.",
+          "exEn": "All the houses are small.",
+          "blank": "små",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "common-adjectives.4",
+          "fr": "Den här vägen är kort.",
+          "en": "This road is short.",
+          "note": "Use common adjectives to compare everyday qualities such as size, price and age. After är, many adjectives have a basic form, a neuter form ending in -t and a plural in -a. Some do not follow that pattern.",
+          "ex": "Den här vägen är kort.",
+          "exEn": "This road is short.",
+          "blank": "kort",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "common-adjectives.5",
+          "fr": "Soppan är god.",
+          "en": "The soup is tasty.",
+          "note": "Use common adjectives to compare everyday qualities such as size, price and age. After är, many adjectives have a basic form, a neuter form ending in -t and a plural in -a. Some do not follow that pattern.",
+          "ex": "Soppan är god.",
+          "exEn": "The soup is tasty.",
+          "blank": "god",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "common-adjectives.6",
+          "fr": "Biljetterna är dyra.",
+          "en": "The tickets are expensive.",
+          "note": "Use common adjectives to compare everyday qualities such as size, price and age. After är, many adjectives have a basic form, a neuter form ending in -t and a plural in -a. Some do not follow that pattern.",
+          "ex": "Biljetterna är dyra.",
+          "exEn": "The tickets are expensive.",
+          "blank": "dyra",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "common-adjectives.7",
+          "fr": "Dörrarna är öppna.",
+          "en": "The doors are open.",
+          "note": "Use common adjectives to compare everyday qualities such as size, price and age. After är, many adjectives have a basic form, a neuter form ending in -t and a plural in -a. Some do not follow that pattern.",
+          "ex": "Dörrarna är öppna.",
+          "exEn": "The doors are open.",
+          "blank": "öppna",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "common-adjectives.8",
+          "fr": "Det här provet är svårt.",
+          "en": "This test is difficult.",
+          "note": "Use common adjectives to compare everyday qualities such as size, price and age. After är, many adjectives have a basic form, a neuter form ending in -t and a plural in -a. Some do not follow that pattern.",
+          "ex": "Det här provet är svårt.",
+          "exEn": "This test is difficult.",
+          "blank": "svårt",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "common-adjectives.9",
+          "fr": "Min väska är tung.",
+          "en": "My bag is heavy.",
+          "note": "Use common adjectives to compare everyday qualities such as size, price and age. After är, many adjectives have a basic form, a neuter form ending in -t and a plural in -a. Some do not follow that pattern.",
+          "ex": "Min väska är tung.",
+          "exEn": "My bag is heavy.",
+          "blank": "tung",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "common-adjectives.10",
+          "fr": "Våra rum är ljusa.",
+          "en": "Our rooms are bright.",
+          "note": "Use common adjectives to compare everyday qualities such as size, price and age. After är, many adjectives have a basic form, a neuter form ending in -t and a plural in -a. Some do not follow that pattern.",
+          "ex": "Våra rum är ljusa.",
+          "exEn": "Our rooms are bright.",
+          "blank": "ljusa",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "common-adjectives.p1",
+          "fr": "Det nya rummet är ___.",
+          "en": "stort",
+          "ex": "Det nya rummet är stort.",
+          "exEn": "The new room is large.",
+          "options": [
+            "stor",
+            "stora",
+            "störst"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Swedish sentence for “The new room is large.”: Det nya rummet är ___."
+        },
+        {
+          "id": "common-adjectives.p2",
+          "fr": "Biljetterna är dyra.",
+          "en": "expensive",
+          "ex": "Biljetterna är dyra.",
+          "exEn": "The tickets are expensive.",
+          "options": [
+            "cheap",
+            "short",
+            "heavy"
+          ],
+          "mode": "recognition",
+          "ask": "Biljetterna är dyra. — In this sentence, what does “dyra” mean?"
+        },
+        {
+          "id": "common-adjectives.p3",
+          "fr": "Äpplet är ___.",
+          "en": "surt",
+          "ex": "Äpplet är surt.",
+          "exEn": "The apple is sour.",
+          "options": [
+            "sur",
+            "sura",
+            "surast"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Swedish sentence for “The apple is sour.”: Äpplet är ___."
+        }
+      ]
+    },
+    {
+      "id": "common-verbs",
+      "category": "vocabulary",
+      "level": "A1",
+      "teaching": {
+        "rule": "Connect a frequent verb to its everyday action. Several common verbs have special past forms, like se → såg and gå → gick. A particle can change the action: gå ut means go out and komma in means come in.",
+        "examples": [
+          {
+            "fr": "Vi gör en lista.",
+            "en": "We make a list.",
+            "note": "Connect a frequent verb to its everyday action. Several common verbs have special past forms, like se → såg and gå → gick. A particle can change the action: gå ut means go out and komma in means come in."
+          },
+          {
+            "fr": "Jag ser din bil.",
+            "en": "I see your car.",
+            "note": "Connect a frequent verb to its everyday action. Several common verbs have special past forms, like se → såg and gå → gick. A particle can change the action: gå ut means go out and komma in means come in."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Igår såg jag en räv.",
+            "en": "Yesterday I saw a fox.",
+            "note": "Såg is the past of se."
+          }
+        ],
+        "commonMistake": "Se and höra describe different senses. Repeat the action or direction in a whole sentence to distinguish close verbs and particles."
+      },
+      "items": [
+        {
+          "id": "common-verbs.1",
+          "fr": "Vi gör en lista.",
+          "en": "We make a list.",
+          "note": "Connect a frequent verb to its everyday action. Several common verbs have special past forms, like se → såg and gå → gick. A particle can change the action: gå ut means go out and komma in means come in.",
+          "ex": "Vi gör en lista.",
+          "exEn": "We make a list.",
+          "blank": "gör",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "common-verbs.2",
+          "fr": "Jag ser din bil.",
+          "en": "I see your car.",
+          "note": "Connect a frequent verb to its everyday action. Several common verbs have special past forms, like se → såg and gå → gick. A particle can change the action: gå ut means go out and komma in means come in.",
+          "ex": "Jag ser din bil.",
+          "exEn": "I see your car.",
+          "blank": "ser",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "common-verbs.3",
+          "fr": "Igår såg jag en räv.",
+          "en": "Yesterday I saw a fox.",
+          "note": "Såg is the past of se.",
+          "ex": "Igår såg jag en räv.",
+          "exEn": "Yesterday I saw a fox.",
+          "blank": "såg",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "common-verbs.4",
+          "fr": "Han hör vad jag säger.",
+          "en": "He hears what I say.",
+          "note": "Connect a frequent verb to its everyday action. Several common verbs have special past forms, like se → såg and gå → gick. A particle can change the action: gå ut means go out and komma in means come in.",
+          "ex": "Han hör vad jag säger.",
+          "exEn": "He hears what I say.",
+          "blank": "hör",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "common-verbs.5",
+          "fr": "Vill du sitta här en stund?",
+          "en": "Would you like to sit here for a while?",
+          "note": "Connect a frequent verb to its everyday action. Several common verbs have special past forms, like se → såg and gå → gick. A particle can change the action: gå ut means go out and komma in means come in.",
+          "ex": "Vill du sitta här en stund?",
+          "exEn": "Would you like to sit here for a while?",
+          "blank": "sitta",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "common-verbs.6",
+          "fr": "Jag tar med mig en bok.",
+          "en": "I take a book along.",
+          "note": "Connect a frequent verb to its everyday action. Several common verbs have special past forms, like se → såg and gå → gick. A particle can change the action: gå ut means go out and komma in means come in.",
+          "ex": "Jag tar med mig en bok.",
+          "exEn": "I take a book along.",
+          "blank": "tar",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "common-verbs.7",
+          "fr": "Vi går ut efter maten.",
+          "en": "We go out after the meal.",
+          "note": "Connect a frequent verb to its everyday action. Several common verbs have special past forms, like se → såg and gå → gick. A particle can change the action: gå ut means go out and komma in means come in.",
+          "ex": "Vi går ut efter maten.",
+          "exEn": "We go out after the meal.",
+          "blank": "ut",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "common-verbs.8",
+          "fr": "Kan jag komma in?",
+          "en": "May I come in?",
+          "note": "Connect a frequent verb to its everyday action. Several common verbs have special past forms, like se → såg and gå → gick. A particle can change the action: gå ut means go out and komma in means come in.",
+          "ex": "Kan jag komma in?",
+          "exEn": "May I come in?",
+          "blank": "in",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "common-verbs.9",
+          "fr": "Hon ger barnet en filt.",
+          "en": "She gives the child a blanket.",
+          "note": "Connect a frequent verb to its everyday action. Several common verbs have special past forms, like se → såg and gå → gick. A particle can change the action: gå ut means go out and komma in means come in.",
+          "ex": "Hon ger barnet en filt.",
+          "exEn": "She gives the child a blanket.",
+          "blank": "ger",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "common-verbs.10",
+          "fr": "Vi vet inte svaret.",
+          "en": "We do not know the answer.",
+          "note": "Connect a frequent verb to its everyday action. Several common verbs have special past forms, like se → såg and gå → gick. A particle can change the action: gå ut means go out and komma in means come in.",
+          "ex": "Vi vet inte svaret.",
+          "exEn": "We do not know the answer.",
+          "blank": "vet",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "common-verbs.p1",
+          "fr": "Igår såg jag en räv.",
+          "en": "saw",
+          "ex": "Igår såg jag en räv.",
+          "exEn": "Yesterday I saw a fox.",
+          "options": [
+            "heard",
+            "took",
+            "gave"
+          ],
+          "mode": "recognition",
+          "ask": "Igår såg jag en räv. — In this sentence, what does “såg” mean?"
+        },
+        {
+          "id": "common-verbs.p2",
+          "fr": "Vi går ut efter maten.",
+          "en": "out",
+          "ex": "Vi går ut efter maten.",
+          "exEn": "We go out after the meal.",
+          "options": [
+            "in",
+            "down",
+            "home"
+          ],
+          "mode": "recognition",
+          "ask": "Vi går ut efter maten. — In this sentence, what does “ut” mean?"
+        },
+        {
+          "id": "common-verbs.p3",
+          "fr": "Igår ___ jag hela vägen hem.",
+          "en": "gick",
+          "ex": "Igår gick jag hela vägen hem.",
+          "exEn": "Yesterday I walked all the way home.",
+          "options": [
+            "gå",
+            "går",
+            "gått"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Swedish sentence for “Yesterday I walked all the way home.”: Igår ___ jag hela vägen hem."
+        }
+      ]
+    },
+    {
+      "id": "vowel-length-and-quantity",
+      "category": "pronunciation",
+      "level": "A1",
+      "teaching": {
+        "rule": "A stressed Swedish syllable often pairs a long vowel with a shorter following consonant or a short vowel with a longer consonant. Doubled spelling and ck can signal a short vowel. Compare tak, a roof, and tack, thanks.",
+        "examples": [
+          {
+            "fr": "Det är snö på vårt tak.",
+            "en": "There is snow on our roof.",
+            "note": "Tak has a long stressed a."
+          },
+          {
+            "fr": "Tack för din hjälp.",
+            "en": "Thanks for your help.",
+            "note": "Tack has a short a and a longer k sound."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Han äter glass i solen.",
+            "en": "He eats ice cream in the sun.",
+            "note": "Glass and glas have different quantities and different meanings."
+          }
+        ],
+        "commonMistake": "A spelling choice in print shows word recognition. It cannot measure how long a learner actually holds the vowel or consonant."
+      },
+      "items": [
+        {
+          "id": "vowel-length-and-quantity.1",
+          "fr": "Det är snö på vårt tak.",
+          "en": "There is snow on our roof.",
+          "note": "Tak has a long stressed a.",
+          "ex": "Det är snö på vårt tak.",
+          "exEn": "There is snow on our roof.",
+          "blank": "tak",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "vowel-length-and-quantity.2",
+          "fr": "Tack för din hjälp.",
+          "en": "Thanks for your help.",
+          "note": "Tack has a short a and a longer k sound.",
+          "ex": "Tack för din hjälp.",
+          "exEn": "Thanks for your help.",
+          "blank": "Tack",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "vowel-length-and-quantity.3",
+          "fr": "Han äter glass i solen.",
+          "en": "He eats ice cream in the sun.",
+          "note": "Glass and glas have different quantities and different meanings.",
+          "ex": "Han äter glass i solen.",
+          "exEn": "He eats ice cream in the sun.",
+          "blank": "glass",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "vowel-length-and-quantity.4",
+          "fr": "Hon dricker ur ett glas.",
+          "en": "She drinks from a glass.",
+          "note": "A stressed Swedish syllable often pairs a long vowel with a shorter following consonant or a short vowel with a longer consonant. Doubled spelling and ck can signal a short vowel. Compare tak, a roof, and tack, thanks.",
+          "ex": "Hon dricker ur ett glas.",
+          "exEn": "She drinks from a glass.",
+          "blank": "glas",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "vowel-length-and-quantity.5",
+          "fr": "Tröjan är vit.",
+          "en": "The sweater is white.",
+          "note": "A stressed Swedish syllable often pairs a long vowel with a shorter following consonant or a short vowel with a longer consonant. Doubled spelling and ck can signal a short vowel. Compare tak, a roof, and tack, thanks.",
+          "ex": "Tröjan är vit.",
+          "exEn": "The sweater is white.",
+          "blank": "vit",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "vowel-length-and-quantity.6",
+          "fr": "Huset är vitt.",
+          "en": "The house is white.",
+          "note": "A stressed Swedish syllable often pairs a long vowel with a shorter following consonant or a short vowel with a longer consonant. Doubled spelling and ck can signal a short vowel. Compare tak, a roof, and tack, thanks.",
+          "ex": "Huset är vitt.",
+          "exEn": "The house is white.",
+          "blank": "vitt",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "vowel-length-and-quantity.7",
+          "fr": "Här är vägen hal.",
+          "en": "The road is slippery here.",
+          "note": "A stressed Swedish syllable often pairs a long vowel with a shorter following consonant or a short vowel with a longer consonant. Doubled spelling and ck can signal a short vowel. Compare tak, a roof, and tack, thanks.",
+          "ex": "Här är vägen hal.",
+          "exEn": "The road is slippery here.",
+          "blank": "hal",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "vowel-length-and-quantity.8",
+          "fr": "Vår hall är full av skor.",
+          "en": "Our hallway is full of shoes.",
+          "note": "A stressed Swedish syllable often pairs a long vowel with a shorter following consonant or a short vowel with a longer consonant. Doubled spelling and ck can signal a short vowel. Compare tak, a roof, and tack, thanks.",
+          "ex": "Vår hall är full av skor.",
+          "exEn": "Our hallway is full of shoes.",
+          "blank": "hall",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "vowel-length-and-quantity.9",
+          "fr": "Jag köper sill till maten.",
+          "en": "I buy herring for the meal.",
+          "note": "A stressed Swedish syllable often pairs a long vowel with a shorter following consonant or a short vowel with a longer consonant. Doubled spelling and ck can signal a short vowel. Compare tak, a roof, and tack, thanks.",
+          "ex": "Jag köper sill till maten.",
+          "exEn": "I buy herring for the meal.",
+          "blank": "sill",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "vowel-length-and-quantity.10",
+          "fr": "Vi behöver en sil till teet.",
+          "en": "We need a strainer for the tea.",
+          "note": "A stressed Swedish syllable often pairs a long vowel with a shorter following consonant or a short vowel with a longer consonant. Doubled spelling and ck can signal a short vowel. Compare tak, a roof, and tack, thanks.",
+          "ex": "Vi behöver en sil till teet.",
+          "exEn": "We need a strainer for the tea.",
+          "blank": "sil",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "vowel-length-and-quantity.p1",
+          "fr": "snö på vårt tak",
+          "en": "mat",
+          "ex": "Det är snö på vårt tak.",
+          "exEn": "There is snow on our roof.",
+          "options": [
+            "matt",
+            "tack",
+            "hall"
+          ],
+          "mode": "recognition",
+          "ask": "snö på vårt tak — Which word has the same long vowel quantity as tak?"
+        },
+        {
+          "id": "vowel-length-and-quantity.p2",
+          "fr": "Hon dricker ur ett glas.",
+          "en": "Hon äter glass.",
+          "ex": "Hon dricker ur ett glas.",
+          "exEn": "She drinks from a glass.",
+          "options": [
+            "Hon fyller sitt glas.",
+            "Hon diskar glaset.",
+            "Hon köper ett vinglas."
+          ],
+          "mode": "recognition",
+          "ask": "Hon dricker ur ett glas. — Which context uses the short-vowel word instead?"
+        },
+        {
+          "id": "vowel-length-and-quantity.p3",
+          "fr": "Hon tar en ___ med choklad.",
+          "en": "glass",
+          "ex": "Hon tar en glass med choklad.",
+          "exEn": "She has a chocolate ice cream.",
+          "options": [
+            "glas",
+            "glans",
+            "gräs"
+          ],
+          "mode": "recognition",
+          "ask": "Hon tar en ___ med choklad. — Choose the short-vowel word for ice cream."
+        }
+      ]
     }
   ]
 }

@@ -17,13 +17,17 @@ export interface NewClassroom {
 export interface ClassroomManagementTransaction {
   /** Throws for a denied create or unavailable target language. */
   authorizeCreate(actor: string, candidate: NewClassroom): Promise<void>;
-  /** Insert on first use of the ID, then hold the row lock through commit. */
+  /**
+   * Insert on first use of the ID, then hold the row lock through commit.
+   * Reuse the stored metadata when the same resource ID already exists.
+   */
   lockOrInsertProvisioning(candidate: NewClassroom): Promise<ClassroomLifecycle>;
   /** Locks only the requested class and checks current archive authority, including on retries. */
   lockForArchive(actor: string, classId: string): Promise<ClassroomLifecycle>;
   /**
    * Creates the owner grant for a new class. For an existing one, verifies the actor
-   * is the same owner and the operation can be retried. Runs in the class transaction.
+   * is the same owner and the operation can be retried. A pending row already
+   * in storage cannot be claimed by knowing its ID. Runs in the class transaction.
    */
   ensureOwner(actor: string, classroom: ClassroomLifecycle): Promise<void>;
   /** Disable join codes and revoke classroom grants while holding the class lock. */
@@ -71,12 +75,14 @@ export async function archiveClassroom(
   // inaccessible while the same operation retries.
   const closing = await store.transaction(async (tx) => {
     const classroom = await tx.lockForArchive(actor, classId);
+    if (classroom.id !== classId) throw new ClassroomLifecycleConflict("Archive requires the requested classroom");
     if (classroom.lifecycle_state === "archived" || classroom.lifecycle_state === "archiving") return classroom;
     return await tx.setLifecycle(classId, "archiving");
   });
   if (closing.lifecycle_state === "archived") return closing;
   return await store.transaction(async (tx) => {
     const classroom = await tx.lockForArchive(actor, classId);
+    if (classroom.id !== classId) throw new ClassroomLifecycleConflict("Archive requires the requested classroom");
     if (classroom.lifecycle_state === "archived") return classroom;
     if (classroom.lifecycle_state !== "archiving") throw new ClassroomLifecycleConflict("Classroom is not closing");
     await tx.revokeAccess(classroom);

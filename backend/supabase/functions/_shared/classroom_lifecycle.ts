@@ -33,7 +33,6 @@ export async function readActiveClassroom(
   at: Date,
 ): Promise<ClassroomLifecycle | null> {
   const classroom = await reader.readClassroom(classId);
-  return classroom?.id === classId && classroom.organization_id === organizationId && classroomIsActive(classroom, at)
-    ? classroom
-    : null;
+  if (classroom?.id !== classId || classroom.organization_id !== organizationId || !classroomIsActive(classroom, at)) return null;
+  return classroom;
 }

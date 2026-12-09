@@ -32,6 +32,7 @@ class FixtureStore implements ClassroomManagementStore {
   private codes = new Set<string>();
   failActivation = false;
   failRevocation = false;
+  archiveRedirect?: string;
 
   readClassroom = (id: string) => Promise.resolve(this.classrooms.get(id) ?? null);
 
@@ -69,7 +70,7 @@ class FixtureStore implements ClassroomManagementStore {
         return Promise.resolve(classroom);
       },
       lockForArchive: (actor, id) => {
-        const classroom = classrooms.get(id);
+        const classroom = classrooms.get(this.archiveRedirect ?? id);
         // The fixture uses an organization manager that can still reconcile
         // after class grants have been revoked.
         return classroom && actor === teacher ? Promise.resolve(classroom) : Promise.reject(new Error("denied"));
@@ -112,6 +113,7 @@ Deno.test("failed activation rolls back the classroom and owner grant, then retr
   const created = await createClassroom(store, teacher, classA);
   equal(created.lifecycle_state, "active");
   deepStrictEqual(await createClassroom(store, teacher, classA), created);
+  deepStrictEqual(await createClassroom(store, teacher, { ...classA, news_enabled: true }), created);
   equal(store.classCount, 1);
   equal(store.ownerCount, 1);
 });
@@ -124,6 +126,9 @@ Deno.test("an interrupted archive refuses access and code enrollment while anoth
   store.issueCode(classB.id);
   equal(await store.enrollWithCode(classA.id), true);
   await rejects(archiveClassroom(store, student, classA.id), { message: "denied" });
+  store.archiveRedirect = classB.id;
+  await rejects(archiveClassroom(store, teacher, classA.id), { message: "Archive requires the requested classroom" });
+  store.archiveRedirect = undefined;
 
   store.failRevocation = true;
   await rejects(archiveClassroom(store, teacher, classA.id), { message: "cleanup interrupted" });

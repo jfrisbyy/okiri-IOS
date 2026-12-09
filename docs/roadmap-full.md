@@ -29,7 +29,7 @@ App Review, the YouTube audit and the other outside answers (§4).
 | Okiri Kids 1.0 submitted (ages 4–12, on the device only) | 18 Dec | when two outside answers arrive |
 | 28 languages switched on | 21 Dec | first half of January |
 | Okiri 1.1 submitted (paywall, Read, Kiri) | 23 Dec | mid-January |
-| All 44 languages learnable at A1–A2 | 1 Jan | February |
+| 43 languages learnable at A1–A2 (English, the 44th, follows on 5 Jan with the interface in other languages) | 1 Jan | February |
 | Both 2.0 releases submitted (everything, all 44 languages to their final level) | 14 Jan | late February to March 2027 |
 
 **The order.** Phase 1 (W1–W3) closes the push, takes French through every gate and builds the machine that
@@ -354,7 +354,7 @@ on from the server between releases.
 | 1. One trunk, French through every gate, the language machine | W1–W3 | `main` builds in Xcode for both targets and deploys by script. French passes C1–C6, R1–R7 and Q1–Q6 with lessons in production. Spanish, German, Italian and Brazilian Portuguese have been through the onboarding kit. The owner has run a build on a phone. |
 | 2. Okiri 1.0 to App Review, with the Kids 1.0 lane | W4–W7, Kids to W8 | Okiri 1.0 is "Waiting for Review". The YouTube application is submitted and true. A Kids 1.0 candidate exists. |
 | 3. The review window, launch, money and reach | W8–W13 | Okiri 1.0 is live with store mode on. 28 languages are at L2. The paywall passes its sandbox cases. Okiri 1.1 is submitted. |
-| 4. Schools, families, voice and scripts | W14–W25 | The teacher and parent dashboards are live. Kids 1.1 and Okiri 1.2 are submitted. All 44 languages are at L2 or have a recorded exception. The own talk pipeline serves every language whose numbers pass. |
+| 4. Schools, families, voice and scripts | W14–W25 | The teacher and parent dashboards are live. Kids 1.1 and Okiri 1.2 are submitted. Every language except English is at L2 or has a recorded exception; English needs the interface in another language and follows in W26. The own talk pipeline serves every language whose numbers pass. |
 | 5. Depth and completion | W26–W35 | All 44 languages are at L4 or have a recorded exception. The final audit is clean. Both 2.0 releases are submitted. |
 
 ### 4.3 Three calendars
@@ -368,7 +368,7 @@ on from the server between releases.
 | Okiri 1.1 submitted | 23 Dec | 28 Dec | mid-January |
 | Okiri Kids 1.1 submitted | 29 Dec | 8 Jan | late January to February |
 | Okiri 1.2 submitted | 30 Dec | 10 Jan | late January |
-| All 44 languages at L2 | 1 Jan | 13 Jan | February |
+| 43 languages at L2 (all but English) | 1 Jan | 13 Jan | February |
 | Okiri 1.3 and Kids 1.2 submitted | 5 Jan | 20 Jan | February |
 | Both 2.0 releases submitted | 14 Jan | 5 Feb | late February to March 2027 |
 
@@ -582,6 +582,10 @@ W33's web checkout and offers. Do not shed audit rounds, the language gates or t
   them.
 - The integrator and the verifier-deployer work in every wave (§1.4). They appear in a layout only when
   they also hold a named item.
+- No path is owned by two sessions in the same wave, and no session carries more than about 70 hours at
+  the midpoint. A session of that size runs most of its work in subagents.
+- Paths marked "(new)" do not exist yet. The others are as on `main` or on the push branches on 9 December;
+  INT-1 corrects them against what actually landed.
 
 **Item prefixes.** `INT` integration · `SEC` security · `REL` reliability · `OPS` operations · `ENG` engine ·
 `LES` lessons · `LNG` languages · `SCR` script languages · `NAT` native-language interface · `STO` store ·
@@ -622,8 +626,8 @@ The push ends with branches; this phase ends with one trunk that builds on a Mac
 |---|---|---|---|
 | Integrator | `integration/w01` | INT-1, INT-4 | `docs/session-state.md`, merge commits only; `backend/migrations/LEDGER.md`, `backend/tools/pg-check/` |
 | Verifier-deployer | deploys from `main` | OPS-2 | production and staging only; `backend/types.ts` |
-| A | `claude/w01-int-a` | INT-2, SEC-1 | `.github/workflows/`, `ios/tools/`; `.gitignore`, `ios/Okiri/Config.swift`, `ios/tools/` (the `expo/` removal is the owner's) |
-| B | `claude/w01-int-b` | INT-3, STO-1 | `ios/Okiri/Views/{DeckView,ContentScreens,WatchPlayerView}.swift`, `Services/{TalkCallAudio,SearchHistory,PoolFeedService}.swift`, `State/AppStore.swift`; `docs/launch-kit/device-checklist.md` (new) |
+| A | `claude/w01-int-a` | INT-2, SEC-1 | `.github/workflows/`, `ios/tools/ci/` (new); `.gitignore`, `ios/Okiri/Config.swift`, `ios/tools/secret-scan/` (new); the `expo/` removal is the owner's |
+| B | `claude/w01-int-b` | INT-3, STO-1 | `ios/Okiri/Views/{DeckView,ContentScreens,WatchPlayerView}.swift`, `Services/{TalkCallAudio,SearchHistory,PoolFeedService}.swift`; the `AppStore.capture()` fix goes to session E as a patch; `docs/launch-kit/device-checklist.md` (new) |
 | C | `claude/w01-ops-c` | OPS-1 | `backend/tools/deploy/` (new), `docs/deploy-*.md` |
 | D | `claude/w01-les-d` | LES-1, LES-2 | `_shared/lesson_*`, `lesson_prompts.ts`, `lesson_checks.ts`, `backend/tools/lesson-eval/` (new); data loads; `backend/tools/lesson-import/` (new) |
 | E | `claude/w01-eng-e` | ENG-1 | `ios/Okiri/Models/{FSRS,Concept,FeedTaste}.swift`, `Services/{AssessmentService,MasteryRule}.swift`, `State/AppStore.swift` (hot, this session only) |
@@ -719,15 +723,15 @@ Four waves take Okiri 1.0 to App Review: release behaviour, an audit, a fix roun
 |---|---|---|---|
 | A | `claude/w04-sto-a` | STO-2 | `ios/Okiri/Services/{StoreMode,RemoteConfigLaunch,YouTubeService,NativeClipPlayer}.swift`, `Models/RemoteConfig.swift` |
 | B | `claude/w04-sto-b` | STO-3 | `enrich/`, `lessons/`, `_shared/lesson_store.ts`, `refresh/`, one held migration |
-| C | `claude/w04-sto-c` | STO-4, STO-5 | `ios/Okiri/Services/{TalkSupport,FeatureGate,PaywallPolicy,TranslationService}.swift`, `Views/{ConverseView,ProfileView}.swift`, `Models/WatchCatalog.swift`; `ios/Okiri/Views/WelcomeView.swift`, `Services/AgeSignal.swift` (new), `docs/legal/`, `docs/app-store-submission-kit.md` |
-| D | `claude/w04-sto-d` | STO-6, STO-7 | `web/`, `docs/legal/`, one migration (takedown); `ios/Okiri.xcodeproj` (hot, this session only), `backend/supabase/functions/apple-notifications/` (new) |
+| C | `claude/w04-sto-c` | STO-4, STO-5 | `ios/Okiri/Services/{TalkSupport,FeatureGate,PaywallPolicy,TranslationService}.swift`, `Views/{ConverseView,ProfileView}.swift`, `Models/WatchCatalog.swift`; `ios/Okiri/Views/WelcomeView.swift`, `Services/AgeSignal.swift` (new), `docs/legal/terms.md`, `docs/app-store-submission-kit.md` |
+| D | `claude/w04-sto-d` | STO-6, STO-7 | `web/` (legal pages, `company.json`), `docs/legal/privacy-policy.md`, one migration (takedown); `ios/Okiri.xcodeproj` (hot, this session only), `backend/supabase/functions/apple-notifications/` (new) |
 | E | `claude/w04-sto-e` | STO-8 | `.github/workflows/screenshots.yml` (new), `marketing/aso/` (new), `ios/OkiriUITests/` |
 | F | `claude/w04-sec-f` | SEC-2 | `events/`, `_shared/{anon_limits,availability,proxy,tts_routing}.ts`, `llm-proxy/`, `stt-proxy/`, one migration |
 | G | `claude/w04-rel-g` | REL-2 | `_shared/ops_flags.ts` (new), `ios/Okiri/Services/RemoteFlags.swift` (new), `docs/runbook.md` (new) |
-| H | `claude/w04-eng-h` | ENG-4 | `ios/OkiriTests/FeedSim/`, `Services/RankerConfig.swift`, `events/`, `docs/engine-gates.md` (new) |
+| H | `claude/w04-eng-h` | ENG-4 | `ios/OkiriTests/FeedSim/`, `Services/RankerConfig.swift`, `docs/engine-gates.md` (new); event fields it needs go to session F as a patch |
 | J | `claude/w04-kid-j` | KID-1 | `docs/okiri-kids-*.md`, `docs/legal/kids-*` (new) |
 | K | `claude/w04-kid-k` | KID-2 | `ios/OkiriKids/Engine/`, `ios/tools/kidsbuild/`, `ios/tools/kids_safety_lint.py` |
-| L | `claude/w04-kid-l` | KID-3 | `ios/OkiriKids/Views/`, `ios/OkiriKids/Engine/ParentalGate.swift` |
+| L | `claude/w04-kid-l` | KID-3 | `ios/OkiriKids/Views/`, `ios/OkiriKids/Gate/` (the parental gate) |
 
 **Migrations reserved:** 0105–0109. **Hot files and notes:** `project.pbxproj` belongs to session D; `FeedModel.swift` is frozen except for H.
 
@@ -818,17 +822,17 @@ While Apple reviews, one session stays on call in every wave. The others switch 
 | **PAY-1** | Paywall v2 specification and data model: the owner's decision sheet, the spec rewrite, entitlement model v2 (plans, the sources `web`, `class`, `family_seat`, fixtures, contract, Swift enum), revenue rows kept on account deletion | 30–44 | — | O-PAY1 | Fixtures v2 pass on device and server; no v1 plan name remains |
 | **HQ-2** | HQ v2: health, unit economics, full controls per language and per app, the approvals queue, the alerts feed, the acceptance report view | 40–60 | REL-2, LNG-8 | O-HQ1 | Every kill switch flips from HQ with an audit row; the spend panel is within 15% of the provider bills |
 | **REV-1** | Review on-call for both apps until approval (one session in every wave W8–W13): answer App Review within hours, the hotfix path, resubmission | 30–50 | STO-11 | Owner replies in App Store Connect | Each rejection is answered within 4 hours of receipt with a fix or a reply |
-| **KID-10** | Kids store pack and audit: the `/kids` page and children's privacy policy, the label sheet, review notes that explain the parental gate, the age band, metadata, screenshots; the Kids audit round and fixes; submission | 30–45 | KID-6, KID-7, KID-9 | O-KID0, O-APL2, O-LEG1, O-EL1 | The Kids Category checklist is green; counsel has skimmed the policy; "Waiting for Review" |
+| **KID-10** | Kids store pack and audit: the `/kids` page and children's privacy policy, the label sheet, review notes that explain the parental gate, the age band, metadata, screenshots; the Kids audit round and fixes; submission | 30–45 | KID-6, KID-7, KID-9 | O-KID0, O-APL2, O-LEG1, O-EL1 | The Kids Category checklist is green; the lawyer has read the policy, or the owner has published it in writing as their own statement; "Waiting for Review" |
 
 | Session | Branch | Items | Owns |
 |---|---|---|---|
 | A–C | `claude/w08-lng-a-c` | LNG-W2 | per-language paths for `nl sv ro id da nb` |
 | D | `claude/w08-lng-d` | LNG-10, MED-0 | `lang-nlp/` (new service), `_shared/lang_nlp_client.ts` (new), `_shared/text_layer.ts` (new); `infra/` (new): container host, deploy script |
-| E | `claude/w08-mkt-e` | MKT-1 | `marketing/`, `web/` (site merge) |
+| E | `claude/w08-mkt-e` | MKT-1 | `marketing/{publish,review,site,languages}/`, `web/french/` (site merge) |
 | F | `claude/w08-pay-f` | PAY-1 | `docs/monetization-spec.md`, `backend/migrations/` (entitlements v2), `_shared/entitlement_*`, `ios/Okiri/Models/Entitlement.swift` |
 | G | `claude/w08-hq-g` | HQ-2 | `web/hq/`, `backend/supabase/functions/admin/` |
 | H | `claude/w08-rev-h` | REV-1 | hotfixes only, through the integrator |
-| J–L | `claude/w08-kid-j-l` | KID-10 | `web/` (`/kids`), `docs/legal/kids-privacy.md`, `marketing/aso/kids/` |
+| J–L | `claude/w08-kid-j-l` | KID-10 | `web/kids/` (new), `docs/legal/kids-privacy.md`, `marketing/aso/kids/` |
 
 **Migrations reserved:** 0125–0129. **Hot files and notes:** Language sessions take two languages each.
 
@@ -887,10 +891,10 @@ While Apple reviews, one session stays on call in every wave. The others switch 
 | Session | Branch | Items | Owns |
 |---|---|---|---|
 | A–C | `claude/w11-lng-a-c` | LNG-W5 | per-language paths for `gl ceb sw ha zu` |
-| D | `claude/w11-lib-d` | LIB-2 | `backend/supabase/functions/library_*` (new), `backend/tools/library/`, `web/hq/` (review pages) |
-| E | `claude/w11-pay-e` | PAY-4 | `backend/migrations/` (usage), `_shared/usage_meter.ts` (new), `web/hq/` |
+| D | `claude/w11-lib-d` | LIB-2 | `backend/supabase/functions/library_*` (new), `backend/tools/library/`, `web/hq/library/` (review pages) |
+| E | `claude/w11-pay-e` | PAY-4 | one migration (usage), `_shared/usage_meter.ts` (new), `web/hq/money/` |
 | F | `claude/w11-eng-f` | ENG-6 | `ios/Okiri/Services/{AssessmentService,ContinuousPlacement*}.swift`, `backend/supabase/functions/assessment/` (new) |
-| G | `claude/w11-out-g` | OUT-1 | `marketing/outreach/` (new), `backend/migrations/` (CRM) |
+| G | `claude/w11-out-g` | OUT-1 | `marketing/outreach/` (new), one migration (CRM) |
 
 **Migrations reserved:** 0140–0144.
 
@@ -909,7 +913,7 @@ While Apple reviews, one session stays on call in every wave. The others switch 
 |---|---|---|---|
 | A–C | `claude/w12-rd-a-c` | RD-1 | `ios/Okiri/Views/Read/` (new), `Services/Library*.swift` (new), `backend/supabase/functions/books/` (new) |
 | D | `claude/w12-pay-d` | PAY-5 | `docs/legal/`, `docs/launch-kit/` |
-| E–F | `claude/w12-nat-e-f` | NAT-1 | `ios/Okiri/Resources/Localizable.xcstrings` (new), all of `ios/Okiri/Views/` (string extraction, one pass) |
+| E–F | `claude/w12-nat-e-f` | NAT-1 | `ios/Okiri/Resources/Localizable.xcstrings` (new), and every existing view file for one pass of string extraction (see the hot-file note) |
 | G | `claude/w12-kir-g` | KIR-1 | `ios/Okiri/Views/Kiri/` (new), `Services/Kiri*.swift` |
 
 **Migrations reserved:** 0145–0149. **Hot files and notes:** NAT-1 touches every view file: it runs alone on `Views/` in this wave, and RD-1 and KIR-1 add only new files.
@@ -930,7 +934,7 @@ While Apple reviews, one session stays on call in every wave. The others switch 
 |---|---|---|---|
 | A | `claude/w13-rel-a` | REL-3 | `docs/runbook.md`, production flags |
 | B–C | `claude/w13-sto-b-c` | STO-13 | fixes; `docs/launch-kit/submission-1.1.md` |
-| D–E | `claude/w13-mkt-d-e` | MKT-2 | `marketing/` |
+| D–E | `claude/w13-mkt-d-e` | MKT-2 | `marketing/{publish,languages,render,analytics}/` |
 | F | `claude/w13-nl-f` | NL-1 | `marketing/newsletter/`, `marketing/site/` |
 | G–H | `claude/w13-fea-g-h` | FEA-1 | `ios/Okiri/Views/` (settings, feed chrome), `Theme/`, `_shared/follows.ts` |
 
@@ -984,9 +988,9 @@ Twelve waves in lanes that share no files: the school lane (teacher web, class l
 
 | Session | Branch | Items | Owns |
 |---|---|---|---|
-| A | `claude/w15-sch-a` | SCH-4 | `web/teacher/`, `web/classroom-staff/` |
+| A | `claude/w15-sch-a` | SCH-4 | `web/teacher/{shell,auth}/`, `web/teacher/build.mjs`, `web/classroom-staff/` (folded in) |
 | B | `claude/w15-sch-b` | SCH-5 | `ios/Okiri/Services/ClassActivityWriter.swift` (new), `backend/supabase/functions/class-analytics/` (new) |
-| C | `claude/w15-sch-c` | SCH-7 | `_shared/classroom_assignment*.ts`, `ios/Okiri/Services/FeedComposer.swift` (assigned source), `web/teacher/` |
+| C | `claude/w15-sch-c` | SCH-7 | `_shared/classroom_assignment*.ts`, `ios/Okiri/Services/FeedComposer.swift` (assigned source), `web/teacher/assignments/` (new) |
 | D | `claude/w15-kid-d` | KID-12 | `backend/kids/family/`, `ios/OkiriKids/Views/Parent/` |
 | E | `claude/w15-scr-e` | SCR-6 | `backend/tools/script-gold/` (new) |
 | F | `claude/w15-vox-f` | VOX-2 | `talk-worker/`, `backend/supabase/functions/{talk-token,talk-events}/` (new) |
@@ -1009,9 +1013,9 @@ Twelve waves in lanes that share no files: the school lane (teacher web, class l
 
 | Session | Branch | Items | Owns |
 |---|---|---|---|
-| A–B | `claude/w16-sch-a-b` | SCH-6 | `web/teacher/` |
+| A–B | `claude/w16-sch-a-b` | SCH-6 | `web/teacher/{classes,students,analytics}/` |
 | C | `claude/w16-sch-c` | SCH-8 | `ios/Okiri/Services/{SteeringPlan,LearningSlotPlanner,FeedComposer}.swift`, `Tuning.swift` (one block) |
-| D | `claude/w16-sch-d` | SCH-9 | `_shared/class_moderation_scan.ts`, `moderation-worker/` (new), `web/teacher/` (console) |
+| D | `claude/w16-sch-d` | SCH-9 | `_shared/class_moderation_scan.ts`, `moderation-worker/` (new), `web/teacher/moderation/` (new) |
 | E | `claude/w16-kid-e` | KID-13a | `ios/OkiriKids/Views/Games/` |
 | F–G | `claude/w16-scr-f-g` | SCR-2 | per-language paths for `ru el ko`, `Resources/Scripts/` (new) |
 | H | `claude/w16-vox-h` | VOX-3 | `ios/Okiri/Services/Talk*.swift`, `Views/Talk/` |
@@ -1048,19 +1052,18 @@ Twelve waves in lanes that share no files: the school lane (teacher web, class l
 
 | ID | Item | Hours | Depends on | Owner input | Done when |
 |---|---|---|---|---|---|
+| **BIZ-2** | Sales-readiness pack: student privacy policy, the national data privacy agreement with exhibits and state addenda, FERPA and COPPA school terms, a VPAT from an accessibility audit, the security overview, the incident plan | 25–35 | SCH-6 | O-LEG1 | Each document exists and is dated, and the lawyer has read it before it goes to a school |
 | **COL-1** | College class layer: boosts limited to the class layer, tests that a professor never sees personal history, class access credited against an existing subscription, the term-end offer | 30–45 | SCH-7, SCH-8, PAY-4 | — | Isolation tests pass; a subscriber who joins a class is not billed twice |
 | **BIZ-1** | School and university money: licences, seats, terms, quotes, purchase orders, invoices, admin views, the class talk pool | 60–90 | PAY-4, SCH-3 | O-PAY1 | An invoice for a three-class pilot is generated and reconciles with the seats |
-| **BIZ-2** | Sales-readiness pack: student privacy policy, the national data privacy agreement with exhibits and state addenda, FERPA and COPPA school terms, a VPAT from an accessibility audit, the security overview, the incident plan | 25–35 | SCH-6 | O-LEG1 | Each document exists, is dated, and counsel has skimmed it |
 | **AGE-1** | Age and appeal tags: the ratings schema, a classifier with fail-closed rules and an AI-labelled set of 1,000 items, tagging of generated content, the composer's maturity filter and appeal weight, two synthetic learners | 70–100 | CNT-2, ENG-4 | — | At A1 in teen mode ≥ 60% of content cards have teen appeal ≥ 0.5; an unrated item never reaches an under-18 profile |
 | **VOX-4** | Talk pedagogy and analytics: the ramp from native to target language, live code-switch help, way-off nudges, scenario slots and missions, speed and length by level, a recap identical across routes, cost per call | 42–56 | VOX-3, SPK-1 | — | Mode fixtures pass; coach and in-character modes behave as the pass-3 rules say |
 | **SCR-3** | Script languages 2 to L2: Hindi, Japanese | 75–110 | SCR-1, SCR-6 | O-LNG3 | As SCR-2; furigana appears only where two tools agree |
 
 | Session | Branch | Items | Owns |
 |---|---|---|---|
-| A | `claude/w18-col-a` | COL-1 | `ios/Okiri/State/Workspace*.swift`, `_shared/entitlement_*` |
-| B | `claude/w18-biz-b` | BIZ-1 | `backend/migrations/` (licences), `web/teacher/admin/` (new) |
-| C | `claude/w18-biz-c` | BIZ-2 | `docs/schools/` (new) |
-| D–E | `claude/w18-age-d-e` | AGE-1 | `backend/migrations/` (ratings), `_shared/content_ratings.ts` (new), `ios/Okiri/Services/FeedComposer.swift` (maturity filter) |
+| A | `claude/w18-biz-a` | BIZ-2, COL-1 | `docs/schools/` (new); `ios/Okiri/State/Workspace*.swift`, `_shared/entitlement_*` |
+| B–C | `claude/w18-biz-b-c` | BIZ-1 | one migration (licences), `web/teacher/admin/` (new) |
+| D–E | `claude/w18-age-d-e` | AGE-1 | one migration (ratings), `_shared/content_ratings.ts` (new), `ios/Okiri/Services/FeedComposer.swift` (maturity filter) |
 | F | `claude/w18-vox-f` | VOX-4 | `talk-worker/`, `ios/Okiri/Services/Talk*.swift` |
 | G–H | `claude/w18-scr-g-h` | SCR-3 | per-language paths for `hi ja` |
 
@@ -1109,7 +1112,7 @@ Twelve waves in lanes that share no files: the school lane (teacher web, class l
 | C–E | `claude/w20-lng-c-e` | LNG-LR1 | per-language paths for `ln ht so`, `speech-worker/config/` |
 | F–H | `claude/w20-cnt-f-h` | CNT-3 | `_shared/feed_v2_*`, `ios/Okiri/Services/NativeClipPlayer.swift`, `Views/Feed/`, `media-worker/` |
 
-**Migrations reserved:** 0185–0189.
+**Migrations reserved:** 0185–0189. **Hot files and notes:** The audit sessions (A–B) change product files only through fixes the integrator lands.
 
 #### W21 · Chinese, Arabic, Amharic; the interface in six languages (31 Dec) · 299–456 h
 
@@ -1137,16 +1140,17 @@ Twelve waves in lanes that share no files: the school lane (teacher web, class l
 |---|---|---|---|---|---|
 | **LNG-LR2** | Low-resource languages 2 to L2: Jamaican Patwa, Nigerian Pidgin, Twi, Cape Verdean Creole (own recognition, spelling tables, attested-only content; voice as the owner decides) | 160–240 | LNG-LR1 | O-EL2, O-LNG2 | Each reaches L2 for the surfaces it can honestly support; any surface without a voice or recogniser is off with a reason |
 | **VOX-5** | Talk in every language: recogniser adapters, hesitation lexicons and fillers by checked generation, the 20-line synthesis test per language scored by round trip | 74–90 | VOX-4, VOX-9 | O-EL2 | Every launch language has a tested route or is `off` with a reason |
-| **MKT-4a** | Language accounts, batch 1 (ten languages that have passed acceptance) | 40–60 | MKT-3 | O-MKT1 | Each account posts evergreen formats inside the caps after its warm-up |
 | **VOX-6** | Own recognition live on a GPU for Haitian Creole and Lingala, then Patwa, Pidgin, Kriolu and Twi | 20–28 | MED-1, LNG-LR1 | O-VOX3 | Haitian Creole and Lingala calls answer at ≤ 1.3 s p50 |
+| **MKT-4a** | Language accounts, batch 1 (ten languages that have passed acceptance) | 40–60 | MKT-3 | O-MKT1 | Each account posts evergreen formats inside the caps after its warm-up |
 
 | Session | Branch | Items | Owns |
 |---|---|---|---|
 | A–D | `claude/w22-lng-a-d` | LNG-LR2 | per-language paths for `jam pcm tw kea` |
-| E–G | `claude/w22-vox-e-g` | VOX-5 | `talk-worker/config/`, `languages/manifest/` |
-| H | `claude/w22-mkt-h` | MKT-4a, VOX-6 | `marketing/languages/`; `speech-worker/`, `infra/` |
+| E–F | `claude/w22-vox-e-f` | VOX-5 | `talk-worker/config/`, `languages/manifest/` |
+| G | `claude/w22-vox-g` | VOX-6 | `speech-worker/`, `infra/` |
+| H | `claude/w22-mkt-h` | MKT-4a | `marketing/languages/` |
 
-**Migrations reserved:** 0195–0199.
+**Migrations reserved:** 0195–0199. **Hot files and notes:** VOX-5 edits only the voice and talk blocks of a manifest. LNG-LR2 owns the manifests of its four languages and takes VOX-5's lines as a patch.
 
 #### W23 · Teens, family, effect charts, worksheets (2 Jan) · 273–407 h
 
@@ -1162,10 +1166,11 @@ Twelve waves in lanes that share no files: the school lane (teacher web, class l
 
 | Session | Branch | Items | Owns |
 |---|---|---|---|
-| A–C | `claude/w23-kid-a-c` | KID-15 | `ios/OkiriKids/` (teen surfaces), `backend/kids/school/` |
-| D | `claude/w23-par-d` | PAR-2b, PAR-2c | `backend/kids/family/`, `ios/OkiriKids/Views/Parent/`; `web/parent/`, `backend/kids/family/` |
-| E–F | `claude/w23-sch-e-f` | SCH-18 | `web/teacher/`, `backend/supabase/functions/steering-report/` (new) |
-| G–H | `claude/w23-sch-g-h` | SCH-13 | `web/teacher/`, `backend/supabase/functions/class-export/` |
+| A–B | `claude/w23-kid-a-b` | KID-15 | `ios/OkiriKids/Teen/` (new), `backend/kids/school/` |
+| C–D | `claude/w23-par-c-d` | PAR-2b | `backend/kids/family/` (seats, controls), `ios/OkiriKids/Views/Parent/` |
+| E | `claude/w23-par-e` | PAR-2c | `web/parent/` (sliders), `backend/kids/family_feed/` (new) |
+| F–G | `claude/w23-sch-f-g` | SCH-18 | `web/teacher/steering/` (new), `backend/supabase/functions/steering-report/` (new) |
+| H | `claude/w23-sch-h` | SCH-13 | `web/teacher/print/` (new), `backend/supabase/functions/class-export/` |
 
 **Migrations reserved:** 0200–0204.
 
@@ -1184,9 +1189,9 @@ Twelve waves in lanes that share no files: the school lane (teacher web, class l
 
 | Session | Branch | Items | Owns |
 |---|---|---|---|
-| A | `claude/w24-sch-a` | SCH-14 | `web/teacher/`, `_shared/class_challenges.ts` (new) |
-| B | `claude/w24-sch-b` | SCH-15 | `backend/supabase/functions/teacher-assistant/` (new), `web/teacher/` |
-| C | `claude/w24-sch-c` | SCH-16 | `backend/supabase/functions/curriculum-upload/` (new), `web/teacher/` |
+| A | `claude/w24-sch-a` | SCH-14 | `web/teacher/challenges/` (new), `_shared/class_challenges.ts` (new) |
+| B | `claude/w24-sch-b` | SCH-15 | `backend/supabase/functions/teacher-assistant/` (new), `web/teacher/assistant/` (new) |
+| C | `claude/w24-sch-c` | SCH-16 | `backend/supabase/functions/curriculum-upload/` (new), `web/teacher/curriculum/` (new) |
 | D | `claude/w24-sch-d` | SCH-17 | `backend/supabase/functions/roster-sync/` (new) |
 | E–G | `claude/w24-cnt-e-g` | CNT-4 | `media-worker/`, `backend/tools/voa/` (new) |
 | H | `claude/w24-mkt-h` | MKT-4b | `marketing/languages/` |
@@ -1294,7 +1299,7 @@ The last phase is depth: every language from A2 to C2, placement pools, speaking
 | Session | Branch | Items | Owns |
 |---|---|---|---|
 | A–C | `claude/w29-spk-a-c` | SPK-5 | `pronunciation-lab/configs/`, `ios/Okiri/Resources/SoundDrills/` (new) |
-| D | `claude/w29-spk-d` | SPK-6 | `pronunciation-lab/`, `backend/tools/reference-audio/` (new) |
+| D | `claude/w29-spk-d` | SPK-6 | `pronunciation-lab/reference/` (new), `backend/tools/reference-audio/` (new) |
 | E–F | `claude/w29-nat-e-f` | NAT-5 | `Resources/ConceptMaps/` overlays, library loads |
 | G | `claude/w29-mkt-g` | MKT-4c | `marketing/languages/` |
 
@@ -1407,8 +1412,8 @@ The last phase is depth: every language from A2 to C2, placement pools, speaking
 | Session | Branch | Items | Owns |
 |---|---|---|---|
 | A | `claude/w34-pay-a` | PAY-8 | `ios/Okiri/Services/FeatureGate.swift`, `entitlements/` |
-| B | `claude/w34-hq-b` | HQ-3 | `web/hq/` |
-| C | `claude/w34-hq-c` | HQ-4 | `web/hq/`, `backend/supabase/functions/admin/` |
+| B | `claude/w34-hq-b` | HQ-3 | `web/hq/{content,marketing,crm,newsletters}/` |
+| C | `claude/w34-hq-c` | HQ-4 | `web/hq/{support,ask}/`, `backend/supabase/functions/admin/` |
 | D | `claude/w34-mkt-d` | MKT-5 | `marketing/aso/`, `marketing/analytics/` |
 | E | `claude/w34-mkt-e` | MKT-6 | `marketing/publish/official.mjs`, `media-worker/` |
 | F | `claude/w34-cnt-f` | CNT-10, OUT-2 | `docs/outreach/` (new); `marketing/outreach/` |
@@ -1724,7 +1729,7 @@ files on the `claude/p24-*` branches. Where a session has already done something
 
 | # | Change | Why | Who, how long |
 |---|---|---|---|
-| 1 | **Make a real Apple build a condition of every `main` fast-forward.** Add `main`, `integration/**` and `claude/p24-**` to the `push` triggers of `.github/workflows/ios-simulator.yml`, add an `xcodebuild build-for-testing` step for the `Okiri` scheme, then for `OkiriKids` when it lands and for a configuration with `OKIRI_SCHOOL_WORKSPACES` set. Until that lands, dispatch the workflow by hand on `claude/p24-integrate` before each fast-forward. | On the integration branch the simulator workflow still fires only on the old handoff branch, and it runs four tests. The Linux harness compiles no views. The hub brings about 30,000 lines of SwiftUI that Xcode has never compiled with the school flag on, the Kids targets were added to the project file without a Mac, and Rork builds from `main`. The audits already found one Darwin-only compile error and five closure ternaries, the pattern that crashes Xcode. | Session 1, 0.5 h. The repository is public today, so the macOS runner costs nothing; see change 7. |
+| 1 | **Make a real Apple build a condition of every `main` fast-forward.** The quickest route: the hub brought a second workflow, `native-ui-candidate.yml`, that already runs `xcodebuild test` on a macOS runner in two groups, but only for pushes to the old Codex branch. Point its trigger, and the trigger of `ios-simulator.yml`, at `main`, `integration/**` and `claude/p24-**`. Add a `build-for-testing` step for `OkiriKids` when it lands, and one for a configuration with `OKIRI_SCHOOL_WORKSPACES` set. Until that lands, dispatch the workflow by hand on `claude/p24-integrate` before each fast-forward. | At 17:40 UTC no macOS workflow fires on the integration branch: `ios-simulator.yml` triggers only on the old handoff branch and runs four tests. The Linux harness compiles no views. The hub brings about 30,000 lines of SwiftUI that Xcode has never compiled with the school flag on, the Kids targets were added to the project file without a Mac, and Rork builds from `main`. The audits already found one Darwin-only compile error and five closure ternaries, the pattern that crashes Xcode. | Session 1, 0.5 h. The repository is public today, so the macOS runner costs nothing; see change 7. |
 | 2 | **Give every audit fix an owner.** The plan assigns the merge mechanics but not the correctness fixes in the table in §10.3. | Without owners they land on `main` as known defects. Two of them (the closure ternaries, the open `typed-search` endpoint) block a build or a deploy. | Sessions as listed in §10.3, about 14–20 h in total |
 | 3 | **Post one migration table now.** The hub holds 0036, 0048–0052, 0056–0062, 0066 and 0068. Sessions have since picked their own numbers: 0037 (session 4), 0044 (session 10), 0080 (session 11). Nothing collides, by luck. Reserve the rest: 0038–0039 backend follow-ups (session 4); 0045–0047 Kids (session 10); 0069–0074 lessons and engine (sessions 5, 6); 0075–0079 languages and store (sessions 7, 8, 9); 0081–0089 spare. Rule: a migration depends only on lower numbers, and never on the undeployed school range 0048–0068. | Three sessions each needed "the next free number" in the first hour. The Codex night produced two different `0058` files this way. From W1 the numbers are reserved per wave (§1.4). | Session 1 posts the table, 0.2 h |
 | 4 | **Treat `Tuning.swift`, `config.ts`, `project.pbxproj`, `LanguagePair.swift`, `TargetLanguageConfig.swift` and `user_data_registry_test.ts` as hot files.** For the two constants files, each session appends one block at the end under its own `MARK`, and never reorders. | The rules send every new constant to two files of 2,835 and 2,150 lines, so every session edits them. The script line is rewriting `LanguagePair` (`targetCode`) while the language sessions plan to wire configs. Sessions 9 and 10 and the hub all touch the project file. | Session 1 posts the rule; no cost |

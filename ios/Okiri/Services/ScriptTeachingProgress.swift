@@ -36,7 +36,8 @@ nonisolated struct ScriptTeachingProgress: Codable, Equatable, Sendable {
     mutating func recordClip(encounteredWords words: [String] = [], wordIDs: [String] = []) {
         recordEncounteredWords(words)
         recordEncounteredWordIDs(wordIDs)
-        clipsSinceCard = min(4, (clipsSinceCard ?? 0) + 1)
+        // Saturates at the feed spacing: only `>= Tuning.feedScriptTeachingEvery` is ever asked.
+        clipsSinceCard = min(Tuning.feedScriptTeachingEvery, (clipsSinceCard ?? 0) + 1)
     }
 
     mutating func recordFeedCardPresentation() {

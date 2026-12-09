@@ -27,6 +27,11 @@ nonisolated struct ScriptTeachingEngine {
         self.calendar = calendar
     }
 
+    /// Whether a target has a script course at all: its grader compares a non-Latin script (Hangul, Cyrillic).
+    static func teachesScript(for targetCode: String) -> Bool {
+        GraderLanguageRules.rules(for: targetCode).scriptComparison != .legacy
+    }
+
     func open(_ item: ScriptTeachingItem, now: Date = Date()) -> ScriptTeachingAttempt? {
         guard now.timeIntervalSinceReferenceDate.isFinite, pack.items.contains(item), cueInstalled(item),
               item.kind != .trace || traceGlyph(for: item) != nil else { return nil }
@@ -58,7 +63,7 @@ nonisolated struct ScriptTeachingEngine {
         guard progress.scopeKey == scope.progressKey,
               !milestone(progress: progress, masteredConceptIDs: masteredConceptIDs) else { return nil }
         let clips = clipsSinceLastCard ?? progress.clipsSinceCard
-        if let clips, clips < 2 { return nil }
+        if let clips, clips < Tuning.feedScriptTeachingEvery { return nil }
         return practiceItems(progress).first { !progress.hasCompletedPractice($0) }
     }
 
@@ -102,7 +107,7 @@ nonisolated struct ScriptTeachingEngine {
     func milestone(progress: ScriptTeachingProgress, masteredConceptIDs: Set<String> = []) -> Bool {
         guard progress.scopeKey == scope.progressKey else { return false }
         switch pack.milestone {
-        case .timedReading: return progress.gatePassDays.count >= 2
+        case .timedReading: return progress.gatePassDays.count >= Tuning.scriptTeachingGatePassDays
         case .scriptConcepts: return requiredConcepts.isSubset(of: masteredConceptIDs)
         }
     }
@@ -116,10 +121,11 @@ nonisolated struct ScriptTeachingEngine {
         }
         switch pack.milestone {
         case .timedReading:
-            let remaining = 2 - progress.gatePassDays.count
+            let remaining = Tuning.scriptTeachingGatePassDays - progress.gatePassDays.count
             return ScriptTeachingStatus(complete: false, reason: remaining == 1
                 ? "Pass the unaided reading check on one more day."
-                : "Read at least nine of ten familiar words in time on two different days.")
+                : "Read at least \(Tuning.scriptTeachingGateMinCorrect) of \(Tuning.scriptTeachingGateWordCount) familiar words "
+                    + "in time on \(Tuning.scriptTeachingGatePassDays) different days.")
         case .scriptConcepts:
             let remaining = requiredConcepts.subtracting(masteredConceptIDs).count
             return ScriptTeachingStatus(complete: false, reason: remaining == 1
@@ -141,9 +147,13 @@ nonisolated struct ScriptTeachingEngine {
         var unlocked: Set<String> = []
         for group in pack.groups {
             unlocked.insert(group.id)
-            if !group.unitIDs.allSatisfy({ progress.independentRecognition[$0, default: []].count >= 2 }) { break }
+            if !group.unitIDs.allSatisfy({ Self.unitUnlocked($0, progress: progress) }) { break }
         }
         return unlocked
+    }
+
+    private static func unitUnlocked(_ unit: String, progress: ScriptTeachingProgress) -> Bool {
+        progress.independentRecognition[unit, default: []].count >= Tuning.scriptTeachingUnitRecognitionsToUnlock
     }
 
     private func available(_ item: ScriptTeachingItem, progress: ScriptTeachingProgress, unlocked: Set<String>) -> Bool {
@@ -151,9 +161,9 @@ nonisolated struct ScriptTeachingEngine {
         if let audio = item.audio, !progress.hasEncountered(audio.word, wordID: audio.wordID) { return false }
         if !item.kind.isRecognition {
             if let unit = item.unitID {
-                guard progress.independentRecognition[unit, default: []].count >= 2 else { return false }
+                guard Self.unitUnlocked(unit, progress: progress) else { return false }
             } else if let group = pack.groups.first(where: { $0.id == item.groupID }) ?? pack.groups.first {
-                guard group.unitIDs.allSatisfy({ progress.independentRecognition[$0, default: []].count >= 2 }) else { return false }
+                guard group.unitIDs.allSatisfy({ Self.unitUnlocked($0, progress: progress) }) else { return false }
             }
         }
         if item.kind == .trace { return traceGlyph(for: item) != nil }
@@ -200,10 +210,12 @@ nonisolated struct ScriptTeachingEngine {
                            progress: inout ScriptTeachingProgress) -> ScriptTeachingResult {
         var result = ScriptTeachingResult(outcome: .incorrect, conceptID: item.conceptID)
         guard case let .timedReading(id, seconds) = pack.milestone, id == item.conceptID,
-              answers.count == 10, item.gateWords.count == 10, gateWordsKnown(item, progress: progress) else { return result }
+              answers.count == Tuning.scriptTeachingGateWordCount, item.gateWords.count == Tuning.scriptTeachingGateWordCount,
+              gateWordsKnown(item, progress: progress) else { return result }
         let correct = zip(answers, item.gateWords).filter { matches($0.0, answers: $0.1.answers) }.count
         result.correctCount = correct
-        guard correct >= 9, now.timeIntervalSince(attempt.startedAt) <= seconds else { return result }
+        guard correct >= Tuning.scriptTeachingGateMinCorrect,
+              now.timeIntervalSince(attempt.startedAt) <= seconds else { return result }
         result.outcome = assisted ? .aided : .produced
         if !assisted { progress.recordGatePass(on: attempt.dayKey) }
         return result
@@ -231,7 +243,8 @@ nonisolated struct ScriptTeachingEngine {
                       && validItem(item, pack: pack, rules: rules)
               }) else { return false }
         guard unitIDs.allSatisfy({ unit in
-            pack.items.filter { $0.unitID == unit && ($0.kind == .letter || $0.kind == .confusable) }.count >= 2
+            pack.items.filter { $0.unitID == unit && ($0.kind == .letter || $0.kind == .confusable) }.count
+                >= Tuning.scriptTeachingUnitRecognitionsToUnlock
         }) else { return false }
         switch (rules.scriptComparison, pack.milestone) {
         case let (.hangul, .timedReading(conceptID, seconds)):
@@ -272,8 +285,9 @@ nonisolated struct ScriptTeachingEngine {
         case .gate:
             let words = item.gateWords.map { rules.scriptKey($0.prompt) }
             let wordIDs = item.gateWords.compactMap(\.wordID)
-            return words.count == 10 && Set(words).count == 10 && words.allSatisfy { !$0.isEmpty }
-                && (pack.provenance != .reviewed || (Set(wordIDs).count == 10 && wordIDs.allSatisfy { !$0.isEmpty }))
+            return words.count == Tuning.scriptTeachingGateWordCount && Set(words).count == words.count
+                && words.allSatisfy { !$0.isEmpty }
+                && (pack.provenance != .reviewed || (Set(wordIDs).count == words.count && wordIDs.allSatisfy { !$0.isEmpty }))
                 && item.gateWords.allSatisfy { word in
                     guard !word.answers.isEmpty, rules.containsTargetScript(word.prompt) else { return false }
                     // A reviewed reading attempt must ask the learner to decode the prompt, rather than copy it.

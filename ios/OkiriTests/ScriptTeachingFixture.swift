@@ -1,7 +1,8 @@
-#if DEBUG
 import Foundation
+@testable import Okiri
 
-/// Local, deterministic teaching records for replay. The catalog has no reviewed distribution profile.
+/// Local, deterministic teaching records for replay (test target only, never shipped in the app).
+/// The catalog has no reviewed distribution profile.
 nonisolated enum ScriptTeachingFixture {
     static let revision = "okiri-script-fixture-v1"
     private static let fixtureSource = "Okiri authored test fixture"
@@ -290,4 +291,3 @@ nonisolated enum ScriptTeachingFixture {
                    ])
     }()
 }
-#endif

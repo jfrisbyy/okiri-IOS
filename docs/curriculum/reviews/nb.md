@@ -31,6 +31,12 @@ findings_b: 25
 applied: 42
 rejected: 0
 open: 0
+evidence_pass: 2026-12-09
+evidence_sources_fetched: 17
+evidence_sources_unreachable: 1
+evidence_tags_upgraded: 31
+evidence_claims_corrected: 0
+evidence_tags_downgraded: 5
 ```
 
 Counts: every finding was accepted on its merits and applied, three of them with a correction or a
@@ -102,3 +108,56 @@ narrower scope than the reviewer proposed (logged). Two findings also raised own
 | D5 | Scope of the inventory fixes (B11 false friends, B14 idioms) | (A10 requires a [V] URL for any idiom quoted) | 5–8 checked items per native language; 10–15 idioms with [V] links, or a sourcing rule | False friends: seed lists tagged [I] with a check-before-use rule, not 5–8 dictionary-checked items each; idioms: the sourcing rule plus two [V] examples | Checking 30+ false-friend senses and 15 idioms by URL is lesson-authoring work; tagging the seeds [I] is honest and the rule stops unchecked items reaching lessons | resolved |
 | D6 | Participle in the motion periphrasis (B13) | — | Calls *kom gående* "komme + past participle" | Concept added; described as *komme* + present participle | *gående* and *kjørende* are present participles in *-ende* [I] | resolved |
 | D7 | Overlapping findings (A7/B10, A10/B2, A11/B21) | Raised from accuracy | Raised from pedagogy | Applied once; both reviewers' rows marked applied | The reviewers agree on the fix | resolved |
+
+
+---
+
+## Evidence pass (sources fetched)
+
+Evidence pass of 2026-12-09 (STANDARD §2.6, brief "evidence pass"). Every source below was fetched
+and read for the claims named; wikitext, JSON and HTML pages were saved as data and parsed with
+scripts, never executed. "Upgraded" counts `[I]` tags converted wholly or partly to `[V]` or
+`[V-att]` (the rest of a line keeps its `[I]`); 31 tags were converted and 55 new `[V]` or `[V-att]`
+tags were written, because one line often carries several verified forms. "Downgraded" counts `[V]`
+tags the fetched page does not support. Kristoffersen 2000, *Norsk referansegrammatikk* and the other
+printed references have no URL and were not read; they stay `[I]`.
+
+| # | source | URL | result | claims checked | upgraded | corrected |
+|---|---|---|---|---|---|---|
+| 1 | Wikipedia, Help:IPA/Norwegian (raw wikitext) | https://en.wikipedia.org/w/index.php?title=Help:IPA/Norwegian&action=raw | fetched 2026-12-09 | about 30 word and symbol examples in phonology (*sjø*, *skjerf*, *slott*, *tjuv*, *hjelpe*, *bønder*/*bønner*, *dåd*, *òg*, *attaché*, *journal* …), all confirmed | 1 (*ng*, *nk*) | 0 |
+| 2 | Wikipedia, Norwegian phonology (raw wikitext) | https://en.wikipedia.org/w/index.php?title=Norwegian_phonology&action=raw | fetched 2026-12-09 | consonant and vowel tables, allophone notes, tonal accents, intonation, retroflexes, ingressive *ja*, compounds, varieties (about 40), all confirmed | 4 (*hvem*, *og*, retroflex clusters, retroflexion across words) | 0 |
+| 3 | IPA, list of the JIPA "Illustrations of the IPA" since 1998 | https://www.internationalphoneticassociation.org/content/audio-files-illustrations-ipa-public | fetched 2026-12-09 | whether a Norwegian illustration exists: none listed (Danish, Dutch and German are) | 1 (gate line `inventory_source`, phonology Sources) | 0 |
+| 4 | FrequencyWords README | https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/README.md | fetched 2026-12-09 | licence statement ("MIT License for code. CC-by-sa-4.0 for content."): confirmed | 0 (already `[V]`) | 0 |
+| 5 | CC BY-SA 4.0 legal code | https://creativecommons.org/licenses/by-sa/4.0/legalcode.en | fetched 2026-12-09 | text is Attribution-ShareAlike 4.0; no NonCommercial term; commercial use and ShareAlike as the gate block says: confirmed | 0 (already `[V]`) | 0 |
+| 6 | Språkbanken resource catalogue (JSON, 208 records) | https://www.nb.no/sprakbanken/ressurskatalog/resources.json | fetched 2026-12-09 | licences and sizes of Ordbank (CC-BY), NB n-grams 2026 and 2016 (CC0), NPSC 2.0, NB Samtale (CC0; 24 h, 69 speakers, 12,080 segments), NoTa-Oslo transcriptions (CC BY-NC-SA 4.0; 166 informants, about 957,000 tokens), NoWaC, Aviskorpus (CC BY-NC), CLARINO list (CC BY 3.0), Humit Tagger (MIT): all confirmed | 0 (already `[V]`) | 0 |
+| 7 | Språkbanken catalogue page, NoWaC frequency lists | https://www.nb.no/sprakbanken/ressurskatalog/oai-tekstlab-uio-no-nowac-freq/ | fetched 2026-12-09 | CC BY-NC-SA, about 700 million tokens, crawl Nov 2009 to Jan 2010: confirmed | 0 (already `[V]`) | 0 |
+| 8 | HK-dir, Language levels | https://prove.hkdir.no/en/language-levels | fetched 2026-12-09 | six CEFR levels; "tests for the levels A1-C1, but not for C2"; B2 for admission, B1 oral for citizenship. The three-tier split is not on the page | 0 | 0 (5 downgraded, table below) |
+| 9 | SSB, Kor mange har nynorsk som hovudmål i Noreg? | https://www.ssb.no/utdanning/grunnskoler/artikler/kor-mange-har-nynorsk-som-hovudmal-i-noreg | fetched 2026-12-09 | 11.1% of pupils in 2025, 68,842 pupils, down 6.6 points since 1992, no NRK airtime figure: confirmed; page also quotes Språkrådet that Nynorsk is a written language | 1 (phonology, Bokmål vs Nynorsk) | 0 |
+| 10 | ordbøkene.no, Copyright / open data | https://ordbokene.no/eng/about/open-data | fetched 2026-12-09 | inflection data from the Language Bank under CC-BY 4.0; dictionaries by the Language Council and UiB: confirmed | 0 (already `[V]`) | 0 |
+| 11 | Hugging Face dataset card NbAiLab/NPSC | https://huggingface.co/datasets/NbAiLab/NPSC | fetched 2026-12-09 | sound and transcriptions CC-ZERO, Hugging Face curation CC-BY-SA-3, 140.3 h, Bokmål 87.2%; the version label "2.0" is not on the card (it comes from catalogue entry `oai-nb-no-sbr-84`) | 0 (map `[V, through search]` re-read and re-tagged) | 0 |
+| 12 | NoTa-Oslo, Text Laboratory | https://tekstlab.uio.no/nota/oslo/english.html | fetched 2026-12-09 | 166 informants, about 957,000 words, built 2004–2006: confirmed | 0 (map `[V exists]` re-tagged with the facts) | 0 |
+| 13 | Språkbanken landing page | https://www.nb.no/sprakbanken/ | fetched 2026-12-09 | catalogue landing page only; no claim of the files depends on more than its existence | 0 | 0 |
+| 14 | Lov om språk (språklova) | https://lovdata.no/dokument/NL/lov/2021-05-21-42 | fetched 2026-12-09 | § 4 *likeverdige* and *jamstilte*, § 9 "klart og korrekt språk … tilpassa målgruppa", § 13 at least 25 percent: all confirmed | 0 (already `[V]`) | 0 |
+| 15 | Store norske leksikon, riksmål | https://snl.no/riksmål | fetched 2026-12-09 | 1917, 1929, 1938, 1953, 1981 and 2005 facts, *syv* allowed but not *tyve*: confirmed. 1907 appears only as the year the association became Riksmålsforbundet, not as a spelling reform, so the notes' `[I, not on the SNL page]` stands | 0 (already `[V]`) | 0 |
+| 16 | Språkrådet, Klarspråk | https://sprakradet.no/klarsprak/ | fetched 2026-12-09 | menu and topics only, as the notes say | 0 | 0 |
+| 17 | Bokmålsordboka article JSON (74 articles cited in the notes, plus *ville* 68339, *skulle* 53801, *måtte* 40055 and *trives* 62329 read for this pass) | https://ord.uib.no/bm/article/<id>.json (for example https://ord.uib.no/bm/article/6390.json) | fetched 2026-12-09 | about 150 forms: noun, verb and adjective paradigms, the *pleie* pair, *låne* definitions, *denne*, *neste*, *samme* and the expression entries: all existing `[V]` forms confirmed | 24 (notes, `Form` lines of 24 entries) | 0 |
+| 18 | Cambridge Core, JIPA Illustrations collection | https://www.cambridge.org/core/journals/journal-of-the-international-phonetic-association/illustrations-of-the-ipa | unreachable: only site navigation came back through the page reader, no article list | 0 | 0 | 0 |
+
+Row 18 is not counted among the 17 fetched sources; it is the one unreachable source. Row 3 answers
+the question it was meant to answer.
+
+### Corrections and downgrades
+
+| # | file | concept or section | before | after | source |
+|---|---|---|---|---|---|
+| 1 | map | Reference descriptions, HK-dir bullet | "tests A1–B2 in three tiers (A1–A2, A2–B1, B1–B2) and C1 separately, with no C2 test [V]" | "tests for A1–C1 but not C2 [V, read 2026-12-09]"; the three-tier split is `[I]` (downgraded, 1) | https://prove.hkdir.no/en/language-levels (row 8) |
+| 2 | map | §1 level table, row "Norskprøven reference", cells A1, A2, B1, B2 | `[V]` on each tier placement | `[I]` on each (downgraded, 4); the C1 and "no C2 test" cells are re-tagged `[V HK-dir, read 2026-12-09]` | https://prove.hkdir.no/en/language-levels (row 8) |
+
+No claim was contradicted by a fetched source. Two points were checked and left as they were:
+(a) WP-NP says /rd/ across word boundaries "may be" [ɾd]; its own sample transcription has the
+retroflex [ɖ] in *var den*, so the claim "retroflex across word boundaries" is not wrong, only
+optional; both facts are now stated in the phonology and notes entries, and the claim for *rs*, *rt*,
+*rn*, *rl* across boundaries stays `[I]`. (b) The map's NPSC entry says "2.0 (CC0)": the Hugging
+Face card gives CC0 for sound and transcriptions but CC-BY-SA-3 for its own curation; this is
+recorded in the map's §7 entry. No log row was needed, because no reviewer finding or resolved log
+row was reversed.

@@ -26,8 +26,7 @@ Base hot-file work on `claude/p24-integrate` once "hub ready" is posted below; i
   Sessions 2 and 3: rebase / re-merge onto `claude/p24-integrate`, not a local hub replica.
 - Session 11 (HQ v1) landed after the hub: 0080, hq-logs registered, registry disposition for hq_audit_log.actor_id.
   deno test 836/0, Node shim 835/0, web tests and HQ smoke green.
-- **main not yet written**: the push to `main` needs the owner's explicit OK in this session (asked). Everything
-  verified is on `claude/p24-integrate` meanwhile.
+- Owner approved session 1 writing main (fast-forward only, verified batches).
 - Landed on `claude/p24-integrate` (backend checks green, full Swift harness running): session 5 phase A
   (`35535c2`, phase A only — phase B commits not taken), session 6 lessons (`c258caa`), session 10 Kids v1.
   Kids run: 139/139, kids safety lint clean.
@@ -37,3 +36,5 @@ Base hot-file work on `claude/p24-integrate` once "hub ready" is posted below; i
   pg-checks, privacy block). Do not re-add the family files.
 - **Note for sessions 2/3/5/6:** the integrated tree now has config.ts blocks RELIABILITY / HQ_LOGS / KIDS at
   the end; merge `claude/p24-integrate` before handing over so the registry unions stay trivial.
+- **main → `efee6db`** (fast-forward from a3355e0): hub + batch 0 + session 4 B1/B2. Harness 1803/1803, backend green.
+  Session 4 may deploy from main.

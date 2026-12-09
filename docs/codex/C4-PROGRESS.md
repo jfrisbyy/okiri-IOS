@@ -16,7 +16,7 @@
 [ ] 12. id — verify 15–30 eligible pieces.
 [ ] 13. ca — verify 15–30 eligible pieces.
 [x] 14. gl — 17 independently checked pieces.
-[ ] 15. ro — verify 15–30 eligible pieces.
+[x] 15. ro — 16 independently checked pieces.
 [x] 16. en — 16 independently checked pieces.
 [ ] 17. nb — verify 15–30 eligible pieces.
 [x] 18. da — 15 independently checked pieces.

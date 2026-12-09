@@ -1,0 +1,423 @@
+{
+ "_doc": "Edition-checked Rhymes & tales texts. See content/rhymes/ for the original, gloss, rights basis, and suitability.",
+ "lang": "ro",
+ "items": [
+  {
+   "id": "a-broad-cloak",
+   "kind": "riddle",
+   "title": "Am o manta largă, mare",
+   "title_en": "A Broad Cloak",
+   "author": "Traditional; collected by Artur Gorovei",
+   "source": {
+    "url": "https://archive.org/download/artur-gorovei-cimiliturile-romanilor-1898/page/n18.jpg",
+    "edition": "Artur Gorovei, Cimiliturile românilor (Bucuresci, Institutul de Arte Grafice Carol Göbl, 1898).",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 1, scan n18, riddle no. 1; answer rubric I, “Acoperemîntul caseĭ” (the roof of a house). Bucovina, communicated by S. Fl. Marian, footnote 1. Verse transcribed as printed. Number, selection asterisk, rubric, and footnote marker are editorial and kept outside the verse."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Romanian orthography",
+    "spoken riddle",
+    "answer: the roof of a house"
+   ],
+   "note_en": "Riddle. Read the exact text and literal gloss in content/rhymes/ro/a-broad-cloak.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "a-striped-kerchief",
+   "kind": "riddle",
+   "title": "Năframă vĕrgată",
+   "title_en": "A Striped Kerchief",
+   "author": "Traditional; collected by Artur Gorovei",
+   "source": {
+    "url": "https://archive.org/download/artur-gorovei-cimiliturile-romanilor-1898/page/n140.jpg",
+    "edition": "Artur Gorovei, Cimiliturile românilor (Bucuresci, Institutul de Arte Grafice Carol Göbl, 1898).",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 123, scan n140, riddle no. 643; answer rubric CXLV, “Curcubeul” (the rainbow). Suceava county, personally collected, footnote 6. Verse transcribed as printed. Number, selection asterisk, rubric, and footnote marker are editorial and kept outside the verse."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Romanian orthography",
+    "spoken riddle",
+    "answer: the rainbow"
+   ],
+   "note_en": "Riddle. Read the exact text and literal gloss in content/rhymes/ro/a-striped-kerchief.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "a-tree-with-twelve-branches",
+   "kind": "riddle",
+   "title": "Am un copaciŭ cu 12 ramurĭ:",
+   "title_en": "A Tree with Twelve Branches",
+   "author": "Traditional; collected by Artur Gorovei",
+   "source": {
+    "url": "https://archive.org/download/artur-gorovei-cimiliturile-romanilor-1898/page/n32.jpg",
+    "edition": "Artur Gorovei, Cimiliturile românilor (Bucuresci, Institutul de Arte Grafice Carol Göbl, 1898).",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 15, scan n32, riddle no. 68; answer rubric VI, “Anul” (the year). Footnote 1 names the Bulgărescu collection, numbers 19 and 154. Verse transcribed as printed. Number, selection asterisk, rubric, and footnote marker are editorial and kept outside the verse."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Romanian orthography",
+    "spoken riddle",
+    "answer: the year"
+   ],
+   "note_en": "Riddle. Read the exact text and literal gloss in content/rhymes/ro/a-tree-with-twelve-branches.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "a-voice-from-the-high-seat",
+   "kind": "riddle",
+   "title": "Șéde domnul Buzdugan",
+   "title_en": "A Voice from the High Seat",
+   "author": "Traditional; collected by Artur Gorovei",
+   "source": {
+    "url": "https://archive.org/download/artur-gorovei-cimiliturile-romanilor-1898/page/n102.jpg",
+    "edition": "Artur Gorovei, Cimiliturile românilor (Bucuresci, Institutul de Arte Grafice Carol Göbl, 1898).",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 85, scan n102, riddle no. 442; answer rubric CVI, “Clopotul” (the bell). Suceava county, personally collected, footnote 2. Verse transcribed as printed. Number, selection asterisk, rubric, and footnote marker are editorial and kept outside the verse."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Romanian orthography",
+    "spoken riddle",
+    "answer: the bell"
+   ],
+   "note_en": "Riddle. Read the exact text and literal gloss in content/rhymes/ro/a-voice-from-the-high-seat.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "black-sheep-in-a-white-field",
+   "kind": "riddle",
+   "title": "Câmpul alb, oile negre",
+   "title_en": "Black Sheep in a White Field",
+   "author": "Traditional; collected by Artur Gorovei",
+   "source": {
+    "url": "https://archive.org/download/artur-gorovei-cimiliturile-romanilor-1898/page/n62.jpg",
+    "edition": "Artur Gorovei, Cimiliturile românilor (Bucuresci, Institutul de Arte Grafice Carol Göbl, 1898).",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 45, scan n62, riddle no. 244; answer rubric LIV, “Cartea” (the book). Footnote 7 cites Sbiera no.125 and other Romanian editions. Verse transcribed as printed. Number, selection asterisk, rubric, and footnote marker are editorial and kept outside the verse."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Romanian orthography",
+    "spoken riddle",
+    "answer: the book"
+   ],
+   "note_en": "Riddle. Read the exact text and literal gloss in content/rhymes/ro/black-sheep-in-a-white-field.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "four-brothers-in-one-coat",
+   "kind": "riddle",
+   "title": "Am patru frațĭ voinicĭ",
+   "title_en": "Four Brothers in One Coat",
+   "author": "Traditional; collected by Artur Gorovei",
+   "source": {
+    "url": "https://archive.org/download/artur-gorovei-cimiliturile-romanilor-1898/page/n256.jpg",
+    "edition": "Artur Gorovei, Cimiliturile românilor (Bucuresci, Institutul de Arte Grafice Carol Göbl, 1898).",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 239, scan n256, riddle no. 1206; answer rubric CCXCII, “Nuca” (the walnut). Footnote 5 credits Românul glumeț no.184. Verse transcribed as printed. Number, selection asterisk, rubric, and footnote marker are editorial and kept outside the verse."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Romanian orthography",
+    "spoken riddle",
+    "answer: the walnut"
+   ],
+   "note_en": "Riddle. Read the exact text and literal gloss in content/rhymes/ro/four-brothers-in-one-coat.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "i-fly-without-wings",
+   "kind": "riddle",
+   "title": "La trup sunt ușor",
+   "title_en": "I Fly Without Wings",
+   "author": "Traditional; collected by Artur Gorovei",
+   "source": {
+    "url": "https://archive.org/download/artur-gorovei-cimiliturile-romanilor-1898/page/n174.jpg",
+    "edition": "Artur Gorovei, Cimiliturile românilor (Bucuresci, Institutul de Arte Grafice Carol Göbl, 1898).",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 157, scan n174, riddle no. 814; answer rubric CLXXX, “Fulgul” (a light flake or tuft of down). Footnote 1 cites Ispirescu no. 49 and other Romanian collections. Verse transcribed as printed. Number, selection asterisk, rubric, and footnote marker are editorial and kept outside the verse."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Romanian orthography",
+    "spoken riddle",
+    "answer: a light flake or tuft of down",
+    "English answer allows both down and a flake; do not use for single-answer grading"
+   ],
+   "note_en": "Riddle. Read the exact text and literal gloss in content/rhymes/ro/i-fly-without-wings.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "mother-and-daughter",
+   "kind": "riddle",
+   "title": "Mama nasce fata",
+   "title_en": "Mother and Daughter",
+   "author": "Traditional; collected by Artur Gorovei",
+   "source": {
+    "url": "https://archive.org/download/artur-gorovei-cimiliturile-romanilor-1898/page/n33.jpg",
+    "edition": "Artur Gorovei, Cimiliturile românilor (Bucuresci, Institutul de Arte Grafice Carol Göbl, 1898).",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 16, scan n33, riddle no. 78; answer rubric VIII, “Apa și ghéța” (water and ice). Footnote 7 credits the Sbiera collection, no. 147. Verse transcribed as printed. Number, selection asterisk, rubric, and footnote marker are editorial and kept outside the verse."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Romanian orthography",
+    "spoken riddle",
+    "answer: water and ice"
+   ],
+   "note_en": "Riddle. Read the exact text and literal gloss in content/rhymes/ro/mother-and-daughter.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "no-horns-or-feathers",
+   "kind": "riddle",
+   "title": "N’are córne, și tot împunge;",
+   "title_en": "No Horns or Feathers",
+   "author": "Traditional; collected by Artur Gorovei",
+   "source": {
+    "url": "https://archive.org/download/artur-gorovei-cimiliturile-romanilor-1898/page/n27.jpg",
+    "edition": "Artur Gorovei, Cimiliturile românilor (Bucuresci, Institutul de Arte Grafice Carol Göbl, 1898).",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 10, scan n27, riddle no. 44; answer rubric IV, “Albina” (the bee). Footnote 1 cites the Budapest periodical in the Romanian section. Verse transcribed as printed. Number, selection asterisk, rubric, and footnote marker are editorial and kept outside the verse."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Romanian orthography",
+    "spoken riddle",
+    "answer: the bee"
+   ],
+   "note_en": "Riddle. Read the exact text and literal gloss in content/rhymes/ro/no-horns-or-feathers.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "round-and-bottomless",
+   "kind": "riddle",
+   "title": "Ce-ĭ rotund",
+   "title_en": "Round and Bottomless",
+   "author": "Traditional; collected by Artur Gorovei",
+   "source": {
+    "url": "https://archive.org/download/artur-gorovei-cimiliturile-romanilor-1898/page/n81.jpg",
+    "edition": "Artur Gorovei, Cimiliturile românilor (Bucuresci, Institutul de Arte Grafice Carol Göbl, 1898).",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 64, scan n81, riddle no. 335; answer rubric LXXX, “Cercul” (the hoop). Broșteni, Suceava county, communicated by M. Lupescu, footnote 3. Verse transcribed as printed. Number, selection asterisk, rubric, and footnote marker are editorial and kept outside the verse."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Romanian orthography",
+    "spoken riddle",
+    "answer: the hoop"
+   ],
+   "note_en": "Riddle. Read the exact text and literal gloss in content/rhymes/ro/round-and-bottomless.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "snow-indoors",
+   "kind": "riddle",
+   "title": "În casă ninge și afară nu",
+   "title_en": "Snow Indoors",
+   "author": "Traditional; collected by Artur Gorovei",
+   "source": {
+    "url": "https://archive.org/download/artur-gorovei-cimiliturile-romanilor-1898/page/n81.jpg",
+    "edition": "Artur Gorovei, Cimiliturile românilor (Bucuresci, Institutul de Arte Grafice Carol Göbl, 1898).",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 64, scan n81, riddle no. 336; answer rubric LXXXI, “Cernutul” (sifting). Footnote 4 cites Bulgărescu. Verse transcribed as printed. Number, selection asterisk, rubric, and footnote marker are editorial and kept outside the verse."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Romanian orthography",
+    "spoken riddle",
+    "answer: sifting"
+   ],
+   "note_en": "Riddle. Read the exact text and literal gloss in content/rhymes/ro/snow-indoors.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-little-fence-maker",
+   "kind": "riddle",
+   "title": "Am un om mititel",
+   "title_en": "The Little Fence Maker",
+   "author": "Traditional; collected by Artur Gorovei",
+   "source": {
+    "url": "https://archive.org/download/artur-gorovei-cimiliturile-romanilor-1898/page/n18.jpg",
+    "edition": "Artur Gorovei, Cimiliturile românilor (Bucuresci, Institutul de Arte Grafice Carol Göbl, 1898).",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 1, scan n18, riddle no. 2; answer rubric II, “Acul” (the needle). Suceava county, personally collected, footnote 2. Verse transcribed as printed. Number, selection asterisk, rubric, and footnote marker are editorial and kept outside the verse."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Romanian orthography",
+    "spoken riddle",
+    "answer: the needle"
+   ],
+   "note_en": "Riddle. Read the exact text and literal gloss in content/rhymes/ro/the-little-fence-maker.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-little-pot-in-the-grass",
+   "kind": "riddle",
+   "title": "Ulcelușă unsă",
+   "title_en": "The Little Pot in the Grass",
+   "author": "Traditional; collected by Artur Gorovei",
+   "source": {
+    "url": "https://archive.org/download/artur-gorovei-cimiliturile-romanilor-1898/page/n205.jpg",
+    "edition": "Artur Gorovei, Cimiliturile românilor (Bucuresci, Institutul de Arte Grafice Carol Göbl, 1898).",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 188, scan n205, riddle no. 948; answer rubric CCXXIII, “Iepurele” (the hare). Footnote 4 cites Ispirescu no. 63 and Bulgărescu no. 759. Verse transcribed as printed. Number, selection asterisk, rubric, and footnote marker are editorial and kept outside the verse."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Romanian orthography",
+    "spoken riddle",
+    "answer: the hare"
+   ],
+   "note_en": "Riddle. Read the exact text and literal gloss in content/rhymes/ro/the-little-pot-in-the-grass.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-little-thing-that-fills-a-room",
+   "kind": "riddle",
+   "title": "Mică mititică",
+   "title_en": "The Little Thing That Fills a Room",
+   "author": "Traditional; collected by Artur Gorovei",
+   "source": {
+    "url": "https://archive.org/download/artur-gorovei-cimiliturile-romanilor-1898/page/n224.jpg",
+    "edition": "Artur Gorovei, Cimiliturile românilor (Bucuresci, Institutul de Arte Grafice Carol Göbl, 1898).",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 207, scan n224, riddle no. 1046; answer rubric CCLII, “Luminarea” (the candle). Footnote 6 cites Bulgărescu no. 601. Verse transcribed as printed. Number, selection asterisk, rubric, and footnote marker are editorial and kept outside the verse."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Romanian orthography",
+    "spoken riddle",
+    "answer: the candle"
+   ],
+   "note_en": "Riddle. Read the exact text and literal gloss in content/rhymes/ro/the-little-thing-that-fills-a-room.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "what-is-already-made",
+   "kind": "riddle",
+   "title": "Ce-ĭ gata și tot trebue gătit?",
+   "title_en": "What Is Already Made",
+   "author": "Traditional; collected by Artur Gorovei",
+   "source": {
+    "url": "https://archive.org/download/artur-gorovei-cimiliturile-romanilor-1898/page/n291.jpg",
+    "edition": "Artur Gorovei, Cimiliturile românilor (Bucuresci, Institutul de Arte Grafice Carol Göbl, 1898).",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 274, scan n291, riddle no. 1335; answer rubric CCCIX, “Patul” (the bed). Bucovina, S. Fl. Marian, footnote 3 follows the same attribution as footnote 2. Verse transcribed as printed. Number, selection asterisk, rubric, and footnote marker are editorial and kept outside the verse."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Romanian orthography",
+    "spoken riddle",
+    "answer: the bed"
+   ],
+   "note_en": "Riddle. Read the exact text and literal gloss in content/rhymes/ro/what-is-already-made.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "wings-and-a-slender-body",
+   "kind": "riddle",
+   "title": "Aripĭ are",
+   "title_en": "Wings and a Slender Body",
+   "author": "Traditional; collected by Artur Gorovei",
+   "source": {
+    "url": "https://archive.org/download/artur-gorovei-cimiliturile-romanilor-1898/page/n168.jpg",
+    "edition": "Artur Gorovei, Cimiliturile românilor (Bucuresci, Institutul de Arte Grafice Carol Göbl, 1898).",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 151, scan n168, riddle no. 787; answer rubric CLXXIII, “Fluturele” (the butterfly). Găinești, Suceava county, communicated by P. Herescu, footnote 4. Verse transcribed as printed. Number, selection asterisk, rubric, and footnote marker are editorial and kept outside the verse."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Romanian orthography",
+    "spoken riddle",
+    "answer: the butterfly"
+   ],
+   "note_en": "Riddle. Read the exact text and literal gloss in content/rhymes/ro/wings-and-a-slender-body.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  }
+ ]
+}

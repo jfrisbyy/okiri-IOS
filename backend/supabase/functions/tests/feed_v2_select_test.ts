@@ -6,7 +6,8 @@ import { CONFIG } from "../_shared/config.ts";
 import { feedV2ItemProblems, feedV2ResponseProblems, lexProblems } from "../_shared/feed_v2_contract.ts";
 import type { CandidateSource, FeedV2Request } from "../_shared/feed_v2_contract.ts";
 import {
-  adjacentNodes, allocateQuotas, apportion, assemble, banditExploreDomains, buildResponse, demandTopics, expandNodes, newsItemV2, newsSplit,
+  adjacentNodes, allocateQuotas, apportion, assemble, banditExploreDomains, buildResponse, candidateRejection, demandTopics, expandNodes,
+  finalizeFeedPage, newsItemV2, newsSplit,
   parseFeedRequestV2, planRequest, sampleTopics, toFeedItemV2,
 } from "../_shared/feed_v2_select.ts";
 import type { NewsCandidateRow, PoolCandidateRow } from "../_shared/feed_v2_select.ts";
@@ -344,4 +345,30 @@ Deno.test("buildResponse: a valid v2 response in both languages, origin on every
 Deno.test("news demand counts level-1 domains of positive interests only", () => {
   const r = request("fr", { topics: [{ id: 1203, a: 0.9 }, { id: 12011, a: 0.5 }, { id: 2001, a: 0.4 }, { id: 4401, a: -0.5 }] });
   assertEquals(demandTopics(TOPIC_TREE, r), [12, 20]);
+});
+
+Deno.test("final supply keeps a Spanish twin eligible after French withdrawal and rejects a late French item", () => {
+  const spanish = { ...LANGUAGES.xx, code: "es", displayName: "Spanish" };
+  const french = request("fr", { kinds: ["clip"], exclude: ["yt:SAMEVIDEO01"], blocked: { topics: [], creators: ["UCfixtureChannel00000001"] } });
+  const spanishRequest = { ...french, language: "es", exclude: [], blocked: { topics: [], creators: [] } };
+  const frenchPlan = planRequest(TOPIC_TREE, french, LANGUAGES.fr, null);
+  const spanishPlan = planRequest(TOPIC_TREE, spanishRequest, spanish, null);
+  const twin = poolRow({ id: "SAMEVIDEO01", kind: "clip", channel_id: "UCfixtureChannel00000001" });
+  const wrong = toFeedItemV2(TOPIC_TREE, poolRow({ id: "WRONGVIDEO1" }), "interest", 1, "fr");
+  const frenchResponse = buildResponse(TOPIC_TREE, french, frenchPlan, [], [], null).response;
+  const beforeWithdrawal = toFeedItemV2(TOPIC_TREE, twin, "official", 1, "fr");
+  const blocked = toFeedItemV2(TOPIC_TREE, { ...twin, id: "BLOCKVIDEO1" }, "reverse", 1, "fr");
+  const screenFrench = candidateRejection(french, frenchPlan);
+  assertEquals([screenFrench(beforeWithdrawal), screenFrench(blocked)], ["excluded-item", "blocked-creator"]);
+  const empty = finalizeFeedPage(french, frenchPlan, { ...frenchResponse, items: [beforeWithdrawal, blocked] });
+  assertEquals(empty.response.items.map(({ id }) => id), []);
+  assertEquals(empty.response.countsBySource, {});
+  assertEquals(empty.rejected, { "excluded-item": 1, "blocked-creator": 1 });
+
+  const spanishTwin = toFeedItemV2(TOPIC_TREE, twin, "interest", 0.5, "es");
+  const spanishResponse = buildResponse(TOPIC_TREE, spanishRequest, spanishPlan, [], [], null).response;
+  const sparse = finalizeFeedPage(spanishRequest, spanishPlan, { ...spanishResponse, items: [spanishTwin, wrong] });
+  assertEquals(sparse.response.items.map(({ id, language }) => [id, language]), [["yt:SAMEVIDEO01", "es"]]);
+  assertEquals(sparse.response.countsBySource, { interest: 1 });
+  assertEquals(sparse.rejected, { "wrong-language": 1 });
 });

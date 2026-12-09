@@ -83,6 +83,6 @@ extension AppStore {
     /// Whether this learner's early learning cards lead with look-alike words (their level and language pair).
     var lookAlikesFirst: Bool {
         let pair = currentLanguagePair
-        return LookAlikeWords.applies(level: learnerLevel, nativeCode: pair.native.code, targetCode: pair.target.code)
+        return LookAlikeWords.applies(level: learnerLevel, nativeCode: pair.native.code, targetCode: pair.targetCode)
     }
 }

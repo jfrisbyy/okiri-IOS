@@ -1,0 +1,124 @@
+{
+  "description": "Synthetic reviewed mappings, rights, class IDs and content. Topic 1104 is the pinned Listening practice taste node.",
+  "languages": ["fr", "xx"],
+  "cases": [
+    {
+      "name": "French NFC and case",
+      "request": {"v": 1, "language": "fr", "scope": {"kind": "personal"}, "query": {"kind": "hashtag", "value": "#e\u0301COUTE"}},
+      "response": {
+        "v": 1, "language": "fr", "scope": {"kind": "personal"}, "queryKind": "hashtag", "status": "matched",
+        "hits": [
+          {"kind": "tag", "title": "Listening practice", "target": {"kind": "topic", "id": 1104}, "follow": {"kind": "topic", "ref": "1104", "label": "Listening practice"}},
+          {"kind": "video", "title": "Écoute video", "target": {"kind": "video", "id": "aaaaaaaaaaa"}},
+          {"kind": "publisherItem", "title": "Écoute publisher", "target": {"kind": "publisherItem", "id": "publisher-item"}},
+          {"kind": "story", "title": "Écoute story", "target": {"kind": "story", "id": "story-item"}},
+          {"kind": "source", "title": "Écoute catalogue", "target": {"kind": "source", "source": {"kind": "news", "id": "le-phare.example"}}},
+          {"kind": "source", "title": "Écoute catalogue", "target": {"kind": "source", "source": {"kind": "story", "id": "stories.okiri.app"}}}
+        ]
+      }
+    },
+    {
+      "name": "French exact alias",
+      "request": {"v": 1, "language": "fr", "scope": {"kind": "personal"}, "query": {"kind": "hashtag", "value": "#ÉCOUTE_2"}},
+      "sameResponseAs": "French NFC and case"
+    },
+    {
+      "name": "French plain vocabulary",
+      "request": {"v": 1, "language": "fr", "scope": {"kind": "personal"}, "query": {"kind": "text", "value": "écoute"}},
+      "response": {
+        "v": 1, "language": "fr", "scope": {"kind": "personal"}, "queryKind": "text", "status": "matched",
+        "hits": [
+          {"kind": "video", "title": "Écoute video", "target": {"kind": "video", "id": "aaaaaaaaaaa"}},
+          {"kind": "publisherItem", "title": "Écoute publisher", "target": {"kind": "publisherItem", "id": "publisher-item"}},
+          {"kind": "story", "title": "Écoute story", "target": {"kind": "story", "id": "story-item"}},
+          {"kind": "source", "title": "Écoute catalogue", "target": {"kind": "source", "source": {"kind": "news", "id": "le-phare.example"}}},
+          {"kind": "source", "title": "Écoute catalogue", "target": {"kind": "source", "source": {"kind": "story", "id": "stories.okiri.app"}}},
+          {"kind": "video", "title": "Écoute untagged", "target": {"kind": "video", "id": "bbbbbbbbbbb"}}
+        ]
+      }
+    },
+    {
+      "name": "Unknown tag",
+      "request": {"v": 1, "language": "fr", "scope": {"kind": "personal"}, "query": {"kind": "hashtag", "value": "#unknown"}},
+      "response": {"v": 1, "language": "fr", "scope": {"kind": "personal"}, "queryKind": "hashtag", "status": "empty", "hits": []}
+    },
+    {
+      "name": "Unaccented spelling stays distinct",
+      "request": {"v": 1, "language": "fr", "scope": {"kind": "personal"}, "query": {"kind": "hashtag", "value": "#ecoute"}},
+      "sameResponseAs": "Unknown tag"
+    },
+    {
+      "name": "Latin and Cyrillic letters stay distinct",
+      "request": {"v": 1, "language": "fr", "scope": {"kind": "personal"}, "query": {"kind": "hashtag", "value": "#éсoute"}},
+      "sameResponseAs": "Unknown tag"
+    },
+    {
+      "name": "Second target has its own catalogue",
+      "request": {"v": 1, "language": "xx", "scope": {"kind": "personal"}, "query": {"kind": "hashtag", "value": "#éCOUTE"}},
+      "response": {"v": 1, "language": "xx", "scope": {"kind": "personal"}, "queryKind": "hashtag", "status": "empty", "hits": []}
+    },
+    {
+      "name": "Second target plain vocabulary",
+      "request": {"v": 1, "language": "xx", "scope": {"kind": "personal"}, "query": {"kind": "text", "value": "écoute"}},
+      "response": {"v": 1, "language": "xx", "scope": {"kind": "personal"}, "queryKind": "text", "status": "matched", "hits": [
+        {"kind": "story", "title": "Écoute СЛОВО", "target": {"kind": "story", "id": "second-story"}}
+      ]}
+    },
+    {
+      "name": "Non-Latin tag",
+      "request": {"v": 1, "language": "xx", "scope": {"kind": "personal"}, "query": {"kind": "hashtag", "value": "#СЛОВО"}},
+      "response": {"v": 1, "language": "xx", "scope": {"kind": "personal"}, "queryKind": "hashtag", "status": "matched", "hits": [
+        {"kind": "tag", "title": "Second target topic", "target": {"kind": "topic", "id": 1104}},
+        {"kind": "story", "title": "Écoute СЛОВО", "target": {"kind": "story", "id": "second-story"}}
+      ]}
+    },
+    {
+      "name": "Code punctuation is text",
+      "request": {"v": 1, "language": "fr", "scope": {"kind": "personal"}, "query": {"kind": "text", "value": "C#"}},
+      "response": {"v": 1, "language": "fr", "scope": {"kind": "personal"}, "queryKind": "text", "status": "matched", "hits": [
+        {"kind": "video", "title": "C# video", "target": {"kind": "video", "id": "ccccccccccc"}}
+      ]}
+    },
+    {
+      "name": "Class A empty",
+      "request": {"v": 1, "language": "fr", "scope": {"kind": "class", "id": "A"}, "query": {"kind": "hashtag", "value": "#éCOUTE"}},
+      "response": {"v": 1, "language": "fr", "scope": {"kind": "class", "id": "A"}, "queryKind": "hashtag", "status": "empty", "hits": []}
+    },
+    {
+      "name": "Class B class-only catalogue",
+      "request": {"v": 1, "language": "fr", "scope": {"kind": "class", "id": "B"}, "query": {"kind": "hashtag", "value": "#éCOUTE"}},
+      "response": {"v": 1, "language": "fr", "scope": {"kind": "class", "id": "B"}, "queryKind": "hashtag", "status": "matched", "hits": [
+        {"kind": "tag", "title": "Listening practice", "target": {"kind": "topic", "id": 1104}},
+        {"kind": "story", "title": "Écoute class story", "target": {"kind": "story", "id": "class-story"}}
+      ]}
+    },
+    {
+      "name": "Class B timeout",
+      "request": {"v": 1, "language": "fr", "scope": {"kind": "class", "id": "B"}, "query": {"kind": "hashtag", "value": "#éCOUTE"}},
+      "response": {"v": 1, "language": "fr", "scope": {"kind": "class", "id": "B"}, "queryKind": "hashtag", "status": "unavailable", "hits": []}
+    },
+    {
+      "name": "Class B membership revoked",
+      "request": {"v": 1, "language": "fr", "scope": {"kind": "class", "id": "B"}, "query": {"kind": "hashtag", "value": "#éCOUTE"}},
+      "response": {"v": 1, "language": "fr", "scope": {"kind": "class", "id": "B"}, "queryKind": "hashtag", "status": "forbidden", "hits": []}
+    }
+  ],
+  "tags": {
+    "fr": [{"tag": "#écoute", "aliases": ["#écoute_2"], "topicId": 1104, "title": "Listening practice", "personalFollow": true}],
+    "xx": [{"tag": "#слово", "aliases": [], "topicId": 1104, "title": "Second target topic", "personalFollow": false}]
+  },
+  "records": [
+    {"target": {"kind": "video", "id": "aaaaaaaaaaa"}, "language": "fr", "title": "Écoute video", "topicIds": [1104]},
+    {"target": {"kind": "video", "id": "aaaaaaaaaaa"}, "language": "fr", "title": "Écoute video duplicate", "topicIds": [1104]},
+    {"target": {"kind": "publisherItem", "id": "publisher-item"}, "language": "fr", "title": "Écoute publisher", "topicIds": [1104]},
+    {"target": {"kind": "story", "id": "story-item"}, "language": "fr", "title": "Écoute story", "topicIds": [1104]},
+    {"target": {"kind": "source", "source": {"kind": "news", "id": "le-phare.example"}}, "language": "fr", "title": "Écoute catalogue", "topicIds": [1104]},
+    {"target": {"kind": "source", "source": {"kind": "story", "id": "stories.okiri.app"}}, "language": "fr", "title": "Écoute catalogue", "topicIds": [1104]},
+    {"target": {"kind": "video", "id": "bbbbbbbbbbb"}, "language": "fr", "title": "Écoute untagged", "topicIds": []},
+    {"target": {"kind": "video", "id": "ccccccccccc"}, "language": "fr", "title": "C# video", "topicIds": []},
+    {"target": {"kind": "story", "id": "second-story"}, "language": "xx", "title": "Écoute СЛОВО", "topicIds": [1104]},
+    {"target": {"kind": "video", "id": "ddddddddddd"}, "language": "fr", "title": "Écoute withdrawn", "topicIds": [1104], "availability": "withdrawn"},
+    {"target": {"kind": "story", "id": "denied-story"}, "language": "fr", "title": "Écoute unlicensed", "topicIds": [1104], "rights": "denied"},
+    {"target": {"kind": "story", "id": "class-story"}, "language": "fr", "title": "Écoute class story", "topicIds": [1104], "visibility": {"kind": "class", "id": "B"}}
+  ]
+}

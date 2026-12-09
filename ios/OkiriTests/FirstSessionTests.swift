@@ -84,7 +84,9 @@ struct FirstSessionTests {
 
     @Test(arguments: TargetLanguageConfig.testRuns)
     func theFirstSessionAsksTheStarterSetAndHoldsLearningBack(_ language: TargetLanguageConfig) async throws {
-        let store = EngineFixtures.store()
+        let store = AppStore(persistence: nil, languageRegistry: TargetLanguageConfig.testRuns, allowsSyntheticLanguages: true)
+        store.probeContent = EngineFixtures.syntheticProbes
+        try #require(store.switchTargetLanguage(to: language.code, now: EngineFixtures.now))
         let source = SimCandidateSource(catalogue: SimWorld.catalogue(for: language), mode: .v2Quotas, dayZero: EngineFixtures.now)
         source.setContext(SimRequestContext(day: 1, level: store.learnerLevel))
         let model = FeedModel(store: store, language: language, sources: source.feedSources, seed: 5)
@@ -263,7 +265,7 @@ struct FeedContextTests {
         let batch = await fetch(request)
         #expect(batch.poolFailure == nil && !batch.items.isEmpty, "the ordinary request's page is served")
         #expect(transport.requests.map(\.starter) == [true, false], "one starter ask, then one ordinary ask")
-        #expect(circuit.allows(Date()), "the pool is not rested")
+        #expect(circuit.allows(Date(), scope: PoolFeedScope(languageCode: language.code)), "the pool is not rested")
         // A curated starter set answers at once: no second ask.
         let curated = StubPoolTransport([.response(full)])
         let again = PoolFeedService.poolFirst(

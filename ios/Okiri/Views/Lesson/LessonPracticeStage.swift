@@ -97,6 +97,11 @@ struct LessonPracticeStage: View {
             LessonPrimaryButton(title: model.primaryButtonTitle, enabled: model.canSubmit) {
                 model.check(store: store)
             }
+            if model.reviewedAnswerUnavailable {
+                Text("This source is currently unavailable for grading.")
+                    .scaledFont(15, weight: .regular)
+                    .foregroundStyle(Theme.textSecondary)
+            }
             if model.canReveal {
                 Button {
                     Haptics.select()
@@ -200,6 +205,7 @@ struct LessonFillColumn: Layout {
 struct LessonQuestionCard: View {
     let model: LessonViewModel
     let question: LessonQuestion
+    @Environment(AppStore.self) private var store
 
     var body: some View {
         VStack(alignment: .leading, spacing: Space.md) {
@@ -238,7 +244,7 @@ struct LessonQuestionCard: View {
 
     private var prompt: some View {
         HStack(alignment: .top, spacing: Space.md) {
-            Text(question.prompt)
+            Text(question.prompt(for: store.currentTargetLanguage))
                 .scaledFont(LessonLayout.prompt, weight: .bold)
                 .tracking(-0.3)
                 .foregroundStyle(Theme.text)

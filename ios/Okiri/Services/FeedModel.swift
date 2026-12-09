@@ -66,6 +66,61 @@ nonisolated enum FeedPreparation: Hashable, Sendable {
 @Observable
 final class FeedModel {
     let language: FeedLanguage
+    let selection: FeedSelection
+    private let scope: FeedSelectionScope?
+    private let scopeIsCurrent: () -> Bool
+    private let activation: LearnerActivation
+    @ObservationIgnored private var deactivated = false
+    @ObservationIgnored private var examinedIDs: [String] = []
+    @ObservationIgnored private var preparationRequests: [String: UUID] = [:]
+    private var sourceHasMore = true
+    private var practiceHasMore = false
+    @ObservationIgnored private var restoringItemID: String?
+    let followScope: FeedTasteScope
+    @ObservationIgnored private let cacheOwnerID: String
+    private(set) var playbackGeneration = UUID()
+    @ObservationIgnored private var pendingReturn: FeedScopedReturn?
+    @ObservationIgnored private var consumedReturnIDs: Set<UUID> = []
+    @ObservationIgnored private var returnImpression = FeedImpressionTracker()
+    @ObservationIgnored private var returnFrame: (itemID: String, playback: FeedReturnPlaybackTarget, presentedAt: Date)?
+    @ObservationIgnored var onQualifiedImpression: ((FeedQualifiedImpression) -> Void)?
+    @ObservationIgnored var onQualifiedReturn: ((FeedQualifiedReturn) -> Bool)?
+
+    /// The learner activation this model was built for (`AppStore.learnerActivation`): the one
+    /// token for "which learner record and target is current" (s01; s02's feed scope reads it).
+    var activationID: UUID { activation.epoch }
+
+    /// The store is still on this model's learner record and target activation.
+    var isCurrentActivation: Bool { store.isCurrentActivation(activation) }
+
+    /// Each Home activation owns one independent model and its async results.
+    var acceptsResults: Bool {
+        guard !deactivated, !Task.isCancelled, store.isCurrentActivation(activation), scopeIsCurrent() else { return false }
+        guard let scope else { return true }
+        return scope.accountID == store.lastSignedInUserId && scope.target == store.activeLanguageCode
+    }
+
+    /// Results still belong to this model and to the playback generation that asked for them.
+    func acceptsPlayback(_ generation: UUID) -> Bool {
+        acceptsResults && generation == playbackGeneration
+    }
+
+    func deactivate() {
+        deactivated = true
+        watchSession = nil
+        impressions.reset()
+    }
+
+    private struct ComprehensionScope: Equatable {
+        let target: String
+        let activation: UUID
+    }
+
+    private struct ComprehensionBasis {
+        let scope: ComprehensionScope
+        let snapshot: VocabularySnapshot
+        let context: ComprehensionContext
+    }
 
     /// The composed feed, in display order.
     private(set) var items: [FeedItem] = []
@@ -79,6 +134,44 @@ final class FeedModel {
     private(set) var videoFailure: MediaServiceFailure? = nil
     /// Why live news is missing (curated stories stand in), nil when live.
     private(set) var newsFailure: NewsFailure? = nil
+    private var firstPagePoolFailure: PoolFetchFailure?
+
+    var emptyInventoryMessage: String? {
+        if selection.isDefault { return forYouEmptyInventoryMessage }
+        guard hasLoaded, items.isEmpty else { return nil }
+        if selection.stream == .following && followList.isEmpty {
+            return "Follow creators or topics to see their posts here."
+        }
+        switch firstPagePoolFailure {
+        case .timedOut, .http, .network, .invalidResponse:
+            return "The feed is temporarily unavailable. Try again in a moment."
+        default:
+            break
+        }
+        if videoFailure == .offline || newsFailure == .offline {
+            return "You’re offline. Reconnect and try again."
+        }
+        if canContinueFilteredLoad {
+            return "No matching posts in the pages checked so far."
+        }
+        return selection.stream == .following
+            ? "There are no eligible posts from your follows right now."
+            : "There are no eligible posts in these formats right now."
+    }
+
+    /// For You (the default selection): explain an empty shared inventory (s02).
+    private var forYouEmptyInventoryMessage: String? {
+        guard isExhausted, !items.contains(where: { $0.kind.isContent }),
+              videoFailure != .offline, newsFailure != .offline else { return nil }
+        switch firstPagePoolFailure {
+        case .emptyFirstPage:
+            return "There are no videos or stories available for this feed right now."
+        case .timedOut, .http, .network, .invalidResponse:
+            return "Videos and stories are temporarily unavailable. Try again in a moment."
+        case .notConfigured, .skipped, .disabled, nil:
+            return nil
+        }
+    }
     /// Transcript and clip-window state per card id.
     private(set) var preparation: [String: FeedPreparation] = [:]
     /// Transcript lines in the feed language per card id (subtitles).
@@ -107,6 +200,7 @@ final class FeedModel {
     @ObservationIgnored private let sources: FeedSources
     /// FE-19: the effective remote config (kill switches, store mode); tests pass their own.
     @ObservationIgnored var remoteConfig: () -> RemoteConfig = { RemoteConfigState.current }
+    @ObservationIgnored var scriptTeachingCard: () -> FeedItem? = { nil }
     @ObservationIgnored private var ranker: FeedRanker
     @ObservationIgnored private var insertRandom: LessonRandom
     /// Fetched candidates not yet composed into `items`.
@@ -119,8 +213,14 @@ final class FeedModel {
     @ObservationIgnored private var shortsQueryOffset = 0
     /// When each card on screen appeared.
     @ObservationIgnored private var appearedAt: [String: Date] = [:]
+    /// Cards that have appeared at least once in this feed, including quick swipes.
+    @ObservationIgnored private var shownItemIDs: Set<String> = []
+    @ObservationIgnored private var awaitingFirstFrame: Set<String> = []
+    @ObservationIgnored private var videoExposureNeedsImpression: Set<String> = []
+    @ObservationIgnored private var failedVideoIDs: Set<String> = []
     /// Foreground video time since the last credit.
     @ObservationIgnored private var watchSession: ActivitySession? = nil
+    @ObservationIgnored private var watchedSecondsFromEarlierCards: TimeInterval = 0
     /// Today's card, built once per load from the store.
     @ObservationIgnored private var todayCard: FeedItem? = nil
     /// Micro lessons prepared for this load (the selector's top concepts).
@@ -163,12 +263,17 @@ final class FeedModel {
     @ObservationIgnored private var lastComposedAt: Date? = nil
     /// FE-10: the vocabulary snapshot and comprehension context of the last compose: one per
     /// recompose (FE-6's contract), read by the scorer and by every zone estimate until the next.
-    @ObservationIgnored private var composeBasis: (snapshot: VocabularySnapshot, context: ComprehensionContext)? = nil
+    @ObservationIgnored private var composeBasis: ComprehensionBasis? = nil
     /// FE-8: the last fetch was answered by the shared pool (refetch below
     /// `Tuning.feedCandidateRefetchBelow` instead of a page).
     @ObservationIgnored private(set) var lastFetchUsedPool = false
     /// FE-12: the comprehension-check service (none yet: the stub returns nothing).
     @ObservationIgnored var comprehensionChecks: FeedComprehensionCheckSource = .none
+    @ObservationIgnored private let adaptiveMaterial: AdaptiveMaterialProvider
+    @ObservationIgnored private var preparedClips: [String: AdaptiveMaterialChoice] = [:]
+    @ObservationIgnored private var pendingPreparedArticle: AdaptiveMaterialChoice?
+    @ObservationIgnored private var readPreparedArticles: [String: AdaptiveMaterialChoice] = [:]
+    @ObservationIgnored private var preparedChecks: [String: AdaptiveMaterialChoice] = [:]
     /// FE-13: micro packs ready for the feed (the core-words track's word packs); none by default.
     /// The app sets `MicroPackService.source()`; the simulation and tests set their own.
     @ObservationIgnored var microPacks: FeedMicroPackSource = .none
@@ -220,16 +325,45 @@ final class FeedModel {
 
     /// `language` nil = the store's current target language (FE-21); tests pass a config.
     init(store: AppStore, language: FeedLanguage? = nil, sources: FeedSources = .live, seed: UInt64? = nil,
-         sceneResponder: FeedSceneResponder = .live) {
+         sceneResponder: FeedSceneResponder = .live, selection: FeedSelection = .init(),
+         scope: FeedSelectionScope? = nil, scopeIsCurrent: @escaping () -> Bool = { true },
+         adaptiveMaterial: AdaptiveMaterialProvider = .unavailable) {
         self.store = store
+        self.selection = selection
+        self.scope = scope
+        self.scopeIsCurrent = scopeIsCurrent
+        activation = store.learnerActivation
         self.scenes = FeedSceneController(store: store, responder: sceneResponder)
-        self.language = language ?? store.currentTargetLanguage
+        let target = language ?? store.currentTargetLanguage
+        self.language = target
+        self.followScope = store.feedTasteScope(targetLanguageCode: target.code)
+        self.cacheOwnerID = store.lastSignedInUserId.map { "account:\($0)" } ?? "guest:\(store.guestRecordId)"
         self.sources = sources
+        self.adaptiveMaterial = adaptiveMaterial
         self.ranker = FeedRanker(seed: seed)
         self.insertRandom = LessonRandom(seed: seed.map { $0 &+ 1 })
         self.microRandom = LessonRandom(seed: seed.map { $0 &+ 2 })
         self.flowRandom = LessonRandom(seed: seed.map { $0 &+ 3 })
         self.tasteRandom = LessonRandom(seed: seed.map { $0 &+ 4 })
+    }
+
+    /// Returns the composed card to seek to when this request still belongs to the feed.
+    func stageReturn(_ request: FeedScopedReturn?) -> String? {
+        guard isCurrentActivation else { return nil }
+        guard let request else {
+            pendingReturn = nil
+            returnImpression.reset()
+            return nil
+        }
+        guard request.scope == followScope, store.canUsePersonalFollows(in: request.scope),
+              !consumedReturnIDs.contains(request.id) else { return nil }
+        if pendingReturn != request {
+            pendingReturn = request
+            returnImpression.reset()
+        }
+        guard let candidate = item(id: request.itemID), request.matches(candidate), taste.allows(candidate),
+              preparation[candidate.id] != .unavailable else { return nil }
+        return candidate.id
     }
 
     // MARK: - Reading
@@ -280,19 +414,21 @@ final class FeedModel {
     /// With a usable device cache the cached cards show at once (behind the
     /// Today card) and a fresh page is fetched behind them.
     func load(now: Date = Date()) async {
+        guard acceptsResults, !hasLoaded, !isLoading else { return }
         store.follows.syncIfDue(language: language.code, now: now)   // FE-22: the account's follows, when due
-        microPacks.refresh(language, now)   // FE-13: refill the pack shelf in the background
-        beginFirstSessionIfNeeded()   // FE-15
+        if selection.includesLocalPractice { microPacks.refresh(language, now) }
+        if selection.isDefault { beginFirstSessionIfNeeded() }
         store.feedAppearedForSignUpPrompt(now: now)   // wave 5: the account ask counts active scrolling only
         beginContext(now: now)   // context signals
         await loadFirstPage(now: now, useCache: true)
     }
 
     private func loadFirstPage(now: Date, useCache: Bool) async {
-        guard !hasLoaded, !isLoading else { return }
-        preparePracticeCards(now: now)
-        if useCache {
-            let cached = store.feedCache.load(language: language, now: now)
+        guard acceptsResults, !hasLoaded, !isLoading else { return }
+        let generation = playbackGeneration
+        if selection.includesLocalPractice { preparePracticeCards(now: now) }
+        if useCache && selection.isDefault {
+            let cached = store.feedCache.load(language: language, ownerID: cacheOwnerID, now: now)
             if !cached.isEmpty {
                 pool = cached
                 adoptLexProfiles(cached)
@@ -302,6 +438,7 @@ final class FeedModel {
                     isShowingCachedPage = true
                     // The fresh page joins the pool behind the cached cards.
                     await fetchPage(now: now)
+                    guard acceptsPlayback(generation) else { return }
                     if items.filter({ $0.kind.isContent }).count < Tuning.feedPageSize { composePage(now: now) }
                     isShowingCachedPage = false
                     saveCache(now: now)
@@ -315,24 +452,42 @@ final class FeedModel {
         if firstSession != nil && firstCardBudgetMs > 0 {
             await raceFirstPage(now: now)   // FE-15: Okiri's own cards first if the starter set is slow
         } else {
-            await fetchPage(now: now)
+            await fetchEligiblePages(now: now)
         }
+        guard acceptsPlayback(generation) else { return }
         composePage(now: now)
         hasLoaded = true
-        isExhausted = !items.contains { $0.kind.isContent }
+        isExhausted = selection.isDefault
+            ? !items.contains { $0.kind.isContent } : !sourceHasMore && !practiceHasMore
         saveCache(now: now)
     }
 
     /// Start over: a fresh first page (pull to refresh). Session quota spent stays spent.
     func refresh(now: Date = Date()) async {
-        guard !isLoading else { return }
+        guard acceptsResults, !isLoading else { return }
+        playbackGeneration = UUID()
+        appearedAt = [:]
+        awaitingFirstFrame = []
+        videoExposureNeedsImpression = []
+        failedVideoIDs = []
         items = []
         pool = []
         cadence = FeedCadence()
         chartTokens = [:]
         page = 0
+        examinedIDs = []
+        sourceHasMore = true
+        practiceHasMore = false
+        videoFailure = nil
+        newsFailure = nil
+        // Kept: a refresh the open circuit skips still has the first page's reason (s02).
         preparation = [:]
+        preparationRequests = [:]
         subtitles = [:]
+        preparedClips = [:]
+        pendingPreparedArticle = nil
+        readPreparedArticles = [:]
+        preparedChecks = [:]
         quickCheckChoices = [:]
         microLessonChoices = [:]
         microLessonTyped = [:]
@@ -340,6 +495,9 @@ final class FeedModel {
         sayItResults = [:]
         sayItRevealed = []
         impressions.reset()
+        shownItemIDs = []
+        returnImpression.reset()
+        returnFrame = nil
         exitedCards = []
         requestIds = [:]
         flowState = FeedFlowState()
@@ -356,8 +514,10 @@ final class FeedModel {
     /// Compose (and fetch, when the pool runs low) the next page once the card
     /// on screen is within `Tuning.feedLoadMoreThreshold` of the end.
     func loadMoreIfNeeded(currentIndex index: Int, now: Date = Date()) async {
+        guard isCurrentActivation, !Task.isCancelled else { return }
+        let generation = playbackGeneration
         currentIndex = max(0, index)
-        guard hasLoaded, !isLoading, !isExhausted else { return }
+        guard acceptsResults, hasLoaded, !isLoading, !isExhausted else { return }
         let nearEnd = index >= items.count - Tuning.feedLoadMoreThreshold
         // FE-11: with the per-swipe recompose the tail never runs short while the pool has
         // cards, so the pool is refilled as it runs low (§2.6 step 5), not only at the end.
@@ -368,14 +528,68 @@ final class FeedModel {
         // FE-8: a pool page holds ~150 candidates; ask again once fewer than
         // `feedCandidateRefetchBelow` usable ones are left (the direct path: a page).
         let refetchBelow = lastFetchUsedPool ? max(Tuning.feedPageSize, Tuning.feedCandidateRefetchBelow) : Tuning.feedPageSize
-        if usable < refetchBelow { await fetchPage(now: now) }
-        guard nearEnd else { return }
+        if usable < refetchBelow { await fetchEligiblePages(now: now) }
+        guard nearEnd, acceptsPlayback(generation) else { return }
         composePage(now: now)
-        if items.count == before { isExhausted = true }
+        if selection.isDefault {
+            if items.count == before { isExhausted = true }
+        } else {
+            isExhausted = !sourceHasMore && !practiceHasMore
+        }
         saveCache(now: now)
     }
 
+    /// Bound an automatic sparse scan. The footer can continue on demand when
+    /// a source still supplies pages but the selected families are infrequent.
+    private func fetchEligiblePages(now: Date) async {
+        if selection.isDefault {
+            await fetchPage(now: now)
+            return
+        }
+        for _ in 0..<3 {
+            guard acceptsResults, sourceHasMore else { break }
+            let previous = pool.count
+            await fetchPage(now: now)
+            if pool.count > previous { break }
+        }
+    }
+
+    func continueFilteredLoad(now: Date = Date()) async {
+        guard acceptsResults, !selection.isDefault, !isLoading, sourceHasMore else { return }
+        await fetchEligiblePages(now: now)
+        guard acceptsResults else { return }
+        composePage(now: now)
+        isExhausted = !sourceHasMore && !practiceHasMore
+    }
+
+    /// Restore only an item accepted by a current candidate source. The recalled
+    /// id is a preference, never permission to display an old cached item.
+    func restorePosition(itemID: String, now: Date = Date()) async {
+        guard acceptsResults, hasLoaded, !isLoading, self.item(id: itemID) == nil else { return }
+        restoringItemID = itemID
+        defer { restoringItemID = nil }
+        for _ in 0..<3 {
+            guard acceptsResults, self.item(id: itemID) == nil else { break }
+            guard selection.isDefault || sourceHasMore else { break }
+            let before = pool.count
+            await fetchPage(now: now)
+            guard acceptsResults else { return }
+            if pool.count == before { continue }
+            composePage(now: now)
+        }
+    }
+
+    var canContinueFilteredLoad: Bool { !selection.isDefault && sourceHasMore && !isLoading }
+
     private func fetchPage(now: Date) async {
+        guard acceptsResults else { return }
+        let generation = playbackGeneration
+        let kinds = selection.sourceKinds(allowed: FeedKind.allCases.filter { $0.isContent && !store.feedTaste.isHidden($0) })
+        if !selection.isDefault,
+           kinds.isEmpty || (selection.stream == .following && followList.isEmpty) {
+            sourceHasMore = false
+            return
+        }
         isLoading = true
         defer { isLoading = false }
         let allowance = max(0, min(Tuning.feedShortsSearchesPerLoad, Tuning.feedShortsSearchSessionCap - shortsSearchesUsed))
@@ -384,12 +598,17 @@ final class FeedModel {
             page: page,
             chartTokens: chartTokens,
             shortsSearches: store.feedTaste.isHidden(.short) ? 0 : allowance,
-            shortsQueryOffset: shortsQueryOffset
+            shortsQueryOffset: shortsQueryOffset,
+            kinds: selection.isDefault ? nil : Set(kinds)
         )
         let requestId = store.telemetry.makeId()
+        // A filtered feed also holds back what it already examined (and filtered out) recently.
+        let recentlyExamined = Array(examinedIDs.suffix(Tuning.feedPoolExcludeMax).reversed())
+        let held = recentlyExamined + items.filter { $0.kind.isContent }.map(\.id) + pool.map(\.id)
+        request.poolScope = PoolFeedScope(languageCode: language.code, activationID: store.feedActivationID)
+        request.poolEligibility = PoolFeedEligibility(taste: store.allFeedTastes[language.code] ?? FeedTaste(), excludedIds: Set(held))
         // FE-8: the shared pool's request (the source asks it first, then falls back).
         if Tuning.feedPoolEnabled {
-            let held = items.filter { $0.kind.isContent }.map(\.id) + pool.map(\.id)
             var inputs = store.poolFeedInputs(language: language, requestId: requestId, held: held, now: now)
             inputs.follows = followList.wireFollows   // FE-22: the server's follows source and followed outlets
             applyProfile(to: &inputs, now: now)   // FE-17: profile nodes; a stated band for a learner not yet placed
@@ -408,9 +627,17 @@ final class FeedModel {
                                                    blockedTopics: hints.blockedTopics, blockedCreators: hints.blockedCreators)
             }
             request.pool = PoolFeedRequests.request(inputs)
+            // The live Discover RPC is only included in mixed-inventory
+            // requests. Keep its source enabled, then admit only selected rows.
+            let readsDiscovery = selection.formats.contains(.discovery) || selection.formats.contains(.stories)
+            request.pool?.kinds = readsDiscovery
+                ? FeedKind.allCases.filter { $0.isContent && !store.feedTaste.isHidden($0) }
+                : kinds
+            if let restoringItemID { request.pool?.exclude.removeAll { $0 == restoringItemID } }
         }
         let requestedAt = Date()
         let batch = await sources.fetch(request)
+        guard acceptsPlayback(generation) else { return }
         let latency = Date().timeIntervalSince(requestedAt)
         page += 1
         chartTokens = batch.chartTokens
@@ -418,9 +645,20 @@ final class FeedModel {
         shortsQueryOffset += batch.shortsSearchesUsed
         if request.page == 0 || batch.videoFailure != nil { videoFailure = batch.videoFailure }
         if request.page == 0 || batch.newsFailure != nil { newsFailure = batch.newsFailure }
+        if request.page == 0, batch.poolFailure != .skipped { firstPagePoolFailure = batch.poolFailure }
         var known = Set(items.map { $0.id })
         known.formUnion(pool.map { $0.id })
-        let fresh = batch.items.filter { known.insert($0.id).inserted }
+        var fresh = batch.items.filter { item in
+            item.video.map { !failedVideoIDs.contains($0.videoId) } != false && known.insert(item.id).inserted
+        }
+        if !selection.isDefault {
+            let examined = Set(examinedIDs)
+            let novel = fresh.filter { !examined.contains($0.id) }
+            examinedIDs.append(contentsOf: novel.map(\.id))
+            sourceHasMore = !novel.isEmpty || !batch.chartTokens.isEmpty
+            let follows = followList
+            fresh = novel.filter { selection.allows($0, follows: follows, tree: tasteTree) }
+        }
         pool += fresh
         for item in fresh { requestIds[item.id] = requestId }
         lastFetchUsedPool = batch.pool != nil
@@ -463,12 +701,13 @@ final class FeedModel {
     }
 
     private func composePage(now: Date) {
-        applyFollows()   // FE-22: taste reads the follows as they stand
+        guard isCurrentActivation else { return }
+        if readsActiveLearningTarget { applyFollows() }
         mergeMicroPacks(now: now)   // FE-13: pack cards ready on the shelf join the learning pool
-        var context = FeedRankContext(level: store.learnerLevel, taste: store.feedTaste, now: now,
-                                      watchingUnlocked: isWatchingUnlocked, language: language)
+        var context = compositionContext(now: now)
+        context.declaredInterests = store.declaredFeedInterestSeed(in: followScope)
         lastComposedAt = now
-        context.scoring = scoringInputs(now: now)   // FE-10: one taste and one vocabulary snapshot per compose
+        if readsActiveLearningTarget { context.scoring = scoringInputs(now: now) }
         let inputs = buildComposeInputs(now: now)
         composeInputs = inputs
         compose(context: context, inputs: inputs, maxContent: Tuning.feedPageSize, now: now)
@@ -479,6 +718,9 @@ final class FeedModel {
     private func buildComposeInputs(now: Date) -> FeedComposeInputs {
         composeInputsStale = false
         swipesSinceInputs = 0
+        guard readsActiveLearningTarget else {
+            return FeedComposeInputs(quick: [], speak: [], progress: [], scenes: [], conceptTargets: [:])
+        }
         // Proving cards first (D6): typed recall checks and Say-it lines for the
         // concepts closest to mastery, then the casual cards the feed always had.
         // FE-21: a language without a concept map gets no concept cards, and one
@@ -490,12 +732,10 @@ final class FeedModel {
         // FE-13: graded checks on pack words; FE-15: grouped into graded review cards (a remainder stays single).
         let day = store.vocabularyDay(now)
         var due = store.feedPackWordChecks(now: now, language: language, limit: Tuning.packReviewPoolWords)
-        if store.currentTargetLanguage.code == language.code {   // FE-15: today's pack words, recognised the same day
-            let taste = store.feedTaste
-            due += PackReview.sameDayChecks(gaps: store.gaps, model: store.vocabularyModel, day: day, calendar: store.calendar,
-                                            seenPack: { taste.hasSeen($0) }, language: language,
-                                            limit: max(0, Tuning.packReviewPoolWords - due.count))
-        }
+        let taste = store.feedTaste   // FE-15: today's pack words, recognised the same day
+        due += PackReview.sameDayChecks(gaps: store.gaps, model: store.vocabularyModel, day: day, calendar: store.calendar,
+                                        seenPack: { taste.hasSeen($0) }, language: language,
+                                        limit: max(0, Tuning.packReviewPoolWords - due.count))
         let packWords = PackReview.split(due, day: day, language: language)
         let quick = recall + packWords.singles
             + (readiness.offersConceptCards
@@ -512,7 +752,7 @@ final class FeedModel {
         let sceneCards = store.feedSceneCards(targets: targets, now: now, language: language)
         let conceptTargets = readiness.offersConceptCards ? store.feedConceptTargets(now: now) : [:]
         return FeedComposeInputs(quick: quick, speak: speak, progress: progress, scenes: sceneCards,
-                                 conceptTargets: conceptTargets, reviews: packWords.cards)
+                                 conceptTargets: conceptTargets, reviews: packWords.cards, dayKey: store.dayKey(now))
     }
 
     /// FE-11: one composition from the pool with the given insert pools, appended to `items`.
@@ -521,33 +761,103 @@ final class FeedModel {
         var context = context
         let remote = remoteConfig()   // FE-19: the kill switches and store mode
         let inputs = RemoteKillSwitches.inputs(inputs, config: remote)
+        let follows = followList
+        let eligible: (FeedItem) -> Bool = { self.selection.allows($0, follows: follows, tree: self.tasteTree) }
         var plan = slotPlan(now: now, targets: inputs.conceptTargets)
         // Context signals: this learner's habits here, the connection, the sitting's length.
-        contextTilt = currentContextTilt(now: now)
+        contextTilt = readsActiveLearningTarget ? currentContextTilt(now: now) : .neutral
         plan.mix = contextTilt.apply(to: plan.mix)
         context.kindBias = contextTilt.kindBias
         plan.zonesFromScorer = zoneEstimator == nil && !lexProfiles.isEmpty   // FE-11: one coverage pass
-        if let first = firstSession {   // FE-15: the scripted first session
+        if readsActiveLearningTarget, let first = firstSession {   // FE-15: the scripted first session
             if first.isScripted { context.scriptRank = FirstSession.scriptOrder(pool, tree: tasteTree) }
             plan.firstLearningAfter = Tuning.firstSessionPackAfterCard
         }
         // Task #35: official Okiri cards only within their share of the recent feed.
-        let candidates = RemoteKillSwitches.candidates(OfficialShare.candidates(pool, shown: items, follows: followList), config: remote)
-        let reverseShare = RemoteKillSwitches.reverseShare(composeReverseShare, config: remote)   // wave 5: reverse videos within this learner's share
-        let composition = ranker.compose(candidates: ReverseMix.candidates(candidates, shown: items, share: reverseShare), quickChecks: inputs.quick, speakPrompts: inputs.speak,
-                                         context: context, cadence: cadence, maxContent: maxContent,
-                                         excluding: Set(items.map { $0.id }),
-                                         today: todayCard, microLessons: firstOpenLearningCards() + inputs.reviews, progress: inputs.progress,
-                                         scenes: inputs.scenes, plan: plan,
-                                         follows: FollowShare(list: followList, tree: tasteTree, feed: items),
-                                         afterContent: afterContent)
-        let composed = ReverseMix.topUp(composition.items, pool: pool, shown: items, share: reverseShare)   // and the bridge
+        let available = pool.filter { preparation[$0.id] != .unavailable && eligible($0) }
+        let candidates = RemoteKillSwitches.candidates(OfficialShare.candidates(available, shown: items, follows: follows), config: remote)
+        let microLessons = (firstOpenLearningCards() + inputs.reviews).filter(eligible)
+        if !selection.isDefault && selection.includesLocalPractice && candidates.isEmpty && !sourceHasMore {
+            composePracticeOnly(inputs: inputs, lessons: microLessons, plan: plan, eligible: eligible)
+            return
+        }
+        // Wave 5: reverse videos within this learner's share (none outside the active target).
+        let reverseShare = readsActiveLearningTarget ? RemoteKillSwitches.reverseShare(composeReverseShare, config: remote) : 0
+        let offered = ReverseMix.candidates(candidates, shown: items, share: reverseShare)
+        let today = selection.isDefault ? todayCard : nil
+        let scriptCard = selection.isDefault ? scriptTeachingCard() : nil   // s05: the script lesson rides the ordinary composer
+        let tree = tasteTree
+        let quick = inputs.quick.filter(eligible), speak = inputs.speak.filter(eligible)
+        let progress = inputs.progress.filter(eligible), scenes = inputs.scenes.filter(eligible)
+        func rankedPage(using ranker: inout FeedRanker, candidates: [FeedItem], shown: [FeedItem],
+                        cadence: FeedCadence, limit: Int, afterContent: Bool) -> FeedComposition {
+            ranker.compose(candidates: candidates, quickChecks: quick, speakPrompts: speak,
+                           context: context, cadence: cadence, maxContent: limit, excluding: Set(shown.map(\.id)),
+                           today: today, microLessons: microLessons, progress: progress, scenes: scenes,
+                           plan: plan, follows: FollowShare(list: follows, tree: tree, feed: shown),
+                           scriptTeaching: scriptCard, afterContent: afterContent)
+        }
+        // A queued return may lead this tail if the ordinary composer can place it.
+        // Merely planning it leaves the queue intact for the impression owner.
+        var returned: FeedComposition?
+        if maxContent > 0, readsActiveLearningTarget, let request = pendingReturn,
+           request.scope == followScope,
+           let candidate = offered.first(where: request.matches) {
+            var attempt = ranker
+            let trial = rankedPage(using: &attempt, candidates: [candidate], shown: items,
+                                   cadence: cadence, limit: 1, afterContent: afterContent)
+            if trial.items.contains(where: { $0.id == request.itemID }) {
+                ranker = attempt
+                returned = trial
+            }
+        }
+        let prefix = returned?.items ?? []
+        let composition = rankedPage(using: &ranker, candidates: offered, shown: items + prefix,
+                                     cadence: returned?.cadence ?? cadence, limit: maxContent - (returned == nil ? 0 : 1),
+                                     afterContent: returned == nil && afterContent)
+        let composed = ReverseMix.topUp(prefix + composition.items, pool: available, shown: items, share: reverseShare)   // and the bridge
         items += composed
         cadence = composition.cadence
+        composerMarks.merge(returned?.marks ?? [:]) { _, new in new }
         composerMarks.merge(composition.marks) { _, new in new }
         let used = Set(composed.map { $0.id })
         pool.removeAll { used.contains($0.id) }
         microPool.removeAll { used.contains($0.id) }
+    }
+
+    /// A learner who explicitly chooses practice can scroll practice without
+    /// having to watch intervening videos. Keep the usual learning planner.
+    private func composePracticeOnly(inputs: FeedComposeInputs, lessons: [FeedItem], plan: FeedSlotPlan,
+                                     eligible: (FeedItem) -> Bool) {
+        var seen = Set(items.map(\.id))
+        let taste = store.feedTaste
+        var offered = (inputs.quick + lessons + inputs.speak + inputs.scenes).compactMap { item
+            -> (FeedItem, LearningCardCandidate)? in
+            guard eligible(item), taste.allows(item), seen.insert(item.id).inserted,
+                  let candidate = LearningCardCandidate.from(item) else { return nil }
+            return (item, candidate)
+        }
+        for _ in 0..<Tuning.feedPageSize {
+            let fresh = offered.indices.filter { !taste.hasSeen(offered[$0].0.id) }
+            let indices = fresh.isEmpty ? Array(offered.indices) : fresh
+            guard let next = LearningSlotPlanner.pick(indices.map { offered[$0].1 }, targets: plan.targets,
+                                                       session: cadence.planner, profile: plan.profile) else { break }
+            let (item, candidate) = offered.remove(at: indices[next])
+            items.append(item)
+            cadence.planner.shown(candidate)
+            cadence.learningCards += 1
+            cadence.insertCards += 1
+        }
+        practiceHasMore = offered.contains { LearningSlotPlanner.isEligible($0.1, targets: plan.targets) }
+    }
+
+    private var readsActiveLearningTarget: Bool {
+        isCurrentActivation && store.currentTargetLanguage.code == language.code
+    }
+
+    private func compositionContext(now: Date) -> FeedRankContext {
+        FeedRankContext(level: comprehensionLevel, taste: comprehensionTaste, now: now,
+                        watchingUnlocked: readsActiveLearningTarget && isWatchingUnlocked, language: language)
     }
 
     // MARK: - FE-10: what the scorer reads
@@ -565,22 +875,51 @@ final class FeedModel {
                                     ? flowState.sessionSuccessRate : nil)
     }
 
-    /// FE-10: the vocabulary snapshot and comprehension context of this feed's language:
-    /// the store's model when the feed is in the store's current language, else that
-    /// language's level prior (a feed in another language never reads this one's words).
-    /// The window is shifted by the difficulty tolerance τ taste v2 learns (FE-9).
-    private func comprehensionBasis(now: Date) -> (snapshot: VocabularySnapshot, context: ComprehensionContext) {
-        let tolerance = store.feedTaste.difficultyTolerance
-        guard store.currentTargetLanguage.code == language.code else {
-            let level = store.vocabularyPriorLevel
-            return (VocabularySnapshot.prior(config: language, level: level, day: store.vocabularyDay(now)),
-                    Comprehensibility.context(config: language, level: level, tolerance: tolerance))
+    private var comprehensionScope: ComprehensionScope {
+        ComprehensionScope(target: language.code, activation: store.feedActivationID)
+    }
+
+    private var currentComprehensionBasis: ComprehensionBasis? {
+        guard let composeBasis, composeBasis.scope == comprehensionScope else { return nil }
+        return composeBasis
+    }
+
+    private var isActiveComprehensionTarget: Bool { store.currentTargetLanguage.code == language.code }
+
+    private var parkedComprehensionLevel: CEFRLevel? {
+        guard let record = store.parkedLanguageRecord(language.code), record.hasCompletedAssessment else { return nil }
+        return record.latchedLevel.flatMap(CEFRLevel.init(rawValue:)) ?? CEFRLevel(rawValue: record.assessedLevel)
+    }
+
+    private var comprehensionLevel: CEFRLevel {
+        isActiveComprehensionTarget ? store.learnerLevel : (parkedComprehensionLevel ?? .A1)
+    }
+
+    private var comprehensionTaste: FeedTaste {
+        isActiveComprehensionTarget ? store.feedTaste : FeedTaste()
+    }
+
+    /// Read personal vocabulary and tolerance from the active target. For a parked or
+    /// unopened target, start with its level prior and default support.
+    private func comprehensionBasis(now: Date) -> ComprehensionBasis {
+        let scope = comprehensionScope
+        if isActiveComprehensionTarget {
+            return ComprehensionBasis(scope: scope, snapshot: store.vocabularySnapshot(now: now),
+                                      context: store.comprehensionContext(tolerance: store.feedTaste.difficultyTolerance))
         }
-        return (store.vocabularySnapshot(now: now), store.comprehensionContext(tolerance: tolerance))
+        let level = parkedComprehensionLevel
+        return ComprehensionBasis(scope: scope,
+                                  snapshot: VocabularySnapshot.prior(config: language, level: level, day: store.vocabularyDay(now)),
+                                  context: Comprehensibility.context(config: language, level: level))
     }
 
     /// FE-10: the comprehension zone the flow controller sees for a card (for measurement).
     func flowZone(for item: FeedItem) -> FeedSlotZone? { zones.zone(for: item) }
+
+    /// The vocabulary and support actually used by the current composition.
+    var composedComprehension: (vocabulary: VocabularySnapshot, context: ComprehensionContext)? {
+        currentComprehensionBasis.map { ($0.snapshot, $0.context) }
+    }
 
     // MARK: - FE-12: the slot plan, flow and comprehension checks
 
@@ -588,9 +927,9 @@ final class FeedModel {
     /// items with a lexical profile (one snapshot per call), else the level stub.
     private var zones: any FeedZoneEstimating {
         if let zoneEstimator { return zoneEstimator }
-        let fallback = FeedLevelZoneEstimator(level: store.learnerLevel)
+        let fallback = FeedLevelZoneEstimator(level: comprehensionLevel)
         guard !lexProfiles.isEmpty else { return fallback }
-        let basis = composeBasis ?? comprehensionBasis(now: lastComposedAt ?? Date())   // FE-10: the scorer's basis
+        let basis = currentComprehensionBasis ?? comprehensionBasis(now: lastComposedAt ?? Date())
         return FeedValueZoneEstimator(snapshot: basis.snapshot, context: basis.context, language: language,
                                       profiles: lexProfiles, fallback: fallback)
     }
@@ -606,10 +945,15 @@ final class FeedModel {
 
     /// What the composer needs from FE-12 for one page.
     private func slotPlan(now: Date, targets cached: [String: ConceptTarget]? = nil) -> FeedSlotPlan {
+        guard readsActiveLearningTarget else {
+            return FeedSlotPlan.make(level: .A1, flow: flowState, context: FeedContextSignals(),
+                                     zones: FeedLevelZoneEstimator(level: .A1), targets: [:],
+                                     profile: LearningPlannerProfile(level: .A1))
+        }
         let level = store.learnerLevel
         let targets = cached ?? (language.readiness.offersConceptCards ? store.feedConceptTargets(now: now) : [:])
         // FE-13: the core-word term reads FE-6's snapshot of this compose (unproven share of a pack's lemmas).
-        let snapshot = composeBasis?.snapshot
+        let snapshot = currentComprehensionBasis?.snapshot
         return FeedSlotPlan.make(level: level, flow: flowState, context: context(at: now), zones: zones,
                                  targets: targets,
                                  profile: LearningPlannerProfile(level: level, goalTopics: profileGoalTopics(now: now),   // FE-17
@@ -619,8 +963,9 @@ final class FeedModel {
     /// FE-13: pack cards on the shelf that this feed has not shown, placed or seen, and whose
     /// words are not all proven, join the micro-lesson pool the planner picks from.
     private func mergeMicroPacks(now: Date) {
+        guard readsActiveLearningTarget, selection.includesLocalPractice else { return }
         let cards = microPacks.cards(language.code)
-        guard !cards.isEmpty, store.currentTargetLanguage.code == language.code else { return }
+        guard !cards.isEmpty else { return }
         let snapshot = store.vocabularySnapshot(now: now)
         let taste = store.feedTaste
         for card in cards where !taste.hasSeen(card.id) && !items.contains(where: { $0.id == card.id })
@@ -635,8 +980,9 @@ final class FeedModel {
     /// on screen once the event is over; it and the `Tuning.feedFlowLockedAhead`
     /// cards after it never move.
     private func recordFlow(_ outcome: FeedFlowOutcome, onScreen: Int?) {
+        guard isCurrentActivation else { return }
         let easing = flowState.record(outcome)
-        let start = max(onScreen ?? currentIndex, currentIndex) + 1 + max(0, Tuning.feedFlowLockedAhead)
+        let start = max(lastShownIndex + 1, max(onScreen ?? currentIndex, currentIndex) + 1 + max(0, Tuning.feedFlowLockedAhead))
         guard start < items.count else { return }
         let before = items.map(\.id)
         let zones = self.zones
@@ -679,12 +1025,13 @@ final class FeedModel {
     /// again from `start` (cards that cannot be placed go back to the pool), and the
     /// composer's counters follow the feed.
     private func repairTail(from start: Int) {
+        let start = max(start, lastShownIndex + 1)
         let spaced = FeedFlow.repairSpacing(items, from: start)
         items = spaced.kept
         for card in spaced.removed where !pool.contains(where: { $0.id == card.id }) { pool.append(card) }
         let repaired = FeedFlow.repairInserts(items, lockedThrough: start - 1)
         items = repaired.kept
-        for card in repaired.dropped where card.kind == .microLesson && !FeedFlow.isComprehensionCheck(card)
+        for card in repaired.dropped where card.kind == .microLesson && card.scriptTeaching == nil && !FeedFlow.isComprehensionCheck(card)
             && !microPool.contains(where: { $0.id == card.id }) {
             microPool.append(card)
         }
@@ -707,6 +1054,8 @@ final class FeedModel {
         cadence.contentCards = items.filter { $0.kind.isContent }.count
         cadence.insertCards = items.filter(FeedFlow.isInsert).count
         cadence.learningCards = items.filter(FeedFlow.isLearning).count
+        cadence.videosSinceScriptTeaching = items.reversed().prefix { $0.scriptTeaching == nil }
+            .filter { $0.kind.isVideo && $0.video != nil }.count
         let zones = self.zones
         cadence.stretchCards = items.filter { $0.kind.isContent && zones.zone(for: $0) == .stretch }.count
         resyncCadenceTail()
@@ -726,7 +1075,7 @@ final class FeedModel {
         var after = flowState
         after.record(outcome)
         let checked = offerComprehensionCheck(after: item, at: index, zone: zone, fastSkip: fastSkip,
-                                              watched: watched, state: after)
+                                              watched: watched, state: after, now: now)
         recordFlow(outcome, onScreen: index.map { $0 + 1 })
         if checked { flowState.checkShown() }
     }
@@ -735,21 +1084,28 @@ final class FeedModel {
     /// comprehension check (rare, never after a fast skip or a hard moment,
     /// favouring stretch items). Returns whether one was placed.
     private func offerComprehensionCheck(after item: FeedItem, at index: Int?, zone: FeedSlotZone?, fastSkip: Bool,
-                                         watched: Double?, state: FeedFlowState) -> Bool {
+                                         watched: Double?, state: FeedFlowState, now: Date) -> Bool {
+        guard readsActiveLearningTarget else { return false }
         let roll = Double.random(in: 0..<1, using: &flowRandom)
         guard FeedFlow.shouldOfferCheck(zone: zone, fastSkip: fastSkip, watchedFraction: watched,
-                                        state: state, roll: roll),
-              let check = comprehensionChecks.check(item, store.learnerLevel),
+                                        state: state, roll: roll) else { return false }
+        let prepared = preparedCheck(after: item, watched: watched, now: now)
+        guard let check = prepared?.card ?? comprehensionChecks.check(item, store.learnerLevel),
+              selection.allows(check, follows: followList, tree: tasteTree),
               FeedFlow.isLearning(check), !store.feedTaste.isHidden(check.kind),
               !items.contains(where: { $0.id == check.id }) else { return false }
         let position = max((index ?? currentIndex) + 1, currentIndex + 1)
         // Never two learning cards in a row: no check when an insert comes next.
-        guard position <= items.count, position == items.count || items[position].kind.isContent else { return false }
+        guard position > lastShownIndex, position <= items.count,
+              position == items.count || items[position].kind.isContent else { return false }
         items.insert(check, at: position)
+        if let prepared { preparedChecks[check.id] = prepared.choice }
         // The check counts toward the learning share: it takes the place of the next
         // learning card in the unlocked tail (a micro lesson goes back to the pool).
         let unlocked = position + 1 + max(0, Tuning.feedFlowLockedAhead)
-        if let next = items.indices.first(where: { $0 >= unlocked && FeedFlow.isLearning(items[$0]) }) {
+        if let next = items.indices.first(where: {
+            $0 >= unlocked && FeedFlow.isLearning(items[$0]) && items[$0].scriptTeaching == nil
+        }) {
             let replaced = items.remove(at: next)
             if replaced.kind == .microLesson && !FeedFlow.isComprehensionCheck(replaced)
                 && !microPool.contains(where: { $0.id == replaced.id }) {
@@ -773,6 +1129,7 @@ final class FeedModel {
     /// Build the Today card and the micro lessons once per load, and set the
     /// level baseline the first time the feed sees the learner.
     private func preparePracticeCards(now: Date) {
+        guard readsActiveLearningTarget else { return }
         let snapshot = store.feedPracticeSnapshot(now: now)
         todayCard = FeedPractice.todayItem(snapshot, language: language)
         if store.feedTaste.levelBaseline == nil {
@@ -821,7 +1178,20 @@ final class FeedModel {
 
     /// Keep the content cards from the one on screen onward for the next launch.
     private func saveCache(now: Date) {
-        store.feedCache.save(items, from: currentIndex, language: language, now: now)
+        guard acceptsResults, selection.isDefault else { return }
+        if preparedClips.isEmpty {
+            store.feedCache.save(items, from: currentIndex, language: language, ownerID: cacheOwnerID, now: now)
+            return
+        }
+        let cacheable = items.map { item in
+            guard preparedClips[item.id] != nil else { return item }
+            var original = item
+            original.video?.clipStart = nil
+            original.video?.clipEnd = nil
+            original.video?.hasPreparedWindow = false
+            return original
+        }
+        store.feedCache.save(cacheable, from: currentIndex, language: language, ownerID: cacheOwnerID, now: now)
     }
 
     /// Save the cache now (the view calls this when the app leaves the foreground).
@@ -835,6 +1205,11 @@ final class FeedModel {
     /// A window, a reverse video or an alternate-language clip must not play behind an unavailable notice.
     func canMountPlayer(for item: FeedItem) -> Bool {
         guard let video = item.video, preparation[item.id] != .unavailable else { return false }
+        if video.hasPreparedWindow || preparedClips[item.id] != nil {
+            guard let choice = preparedClips[item.id], readsActiveLearningTarget, !remoteConfig().storeMode,
+                  preparedClipMatches(choice, item: item),
+                  adaptiveMaterial.isCurrent(choice, scope: adaptiveScope, now: Date()) else { return false }
+        }
         if video.requiresTargetTranscript || ReverseVideo.isReverse(item) {
             return preparation[item.id] == .ready && subtitles[item.id]?.isEmpty == false
         }
@@ -850,13 +1225,14 @@ final class FeedModel {
 
     /// Prepare the video cards from the one on screen to `Tuning.feedPrepareAhead` ahead.
     func prepareAhead(currentIndex index: Int) async {
-        guard !items.isEmpty else { return }
+        guard acceptsResults, !items.isEmpty else { return }
+        let generation = playbackGeneration
         let lower = min(max(0, index), items.count - 1)
         let upper = min(items.count - 1, lower + max(0, Tuning.feedPrepareAhead))
         let targets = items[lower...upper].filter { $0.kind.isVideo && preparation[$0.id] == nil }
         await withTaskGroup(of: Void.self) { group in
             for item in targets {
-                group.addTask { await self.prepareClip(for: item) }
+                group.addTask { await self.prepareClip(for: item, generation: generation) }
             }
         }
     }
@@ -865,16 +1241,30 @@ final class FeedModel {
     /// as subtitles, and choose a clip's window with `ClipFinder`. A video that
     /// may only play with target-language captions is dropped when they are not
     /// there; any other clip falls back to `ClipFinder.fallbackWindow`.
-    func prepareClip(for item: FeedItem) async {
-        guard let video = item.video, preparation[item.id] == nil else { return }
+    func prepareClip(for item: FeedItem, generation: UUID? = nil, now: Date? = nil) async {
+        // Prefetch is pinned to cards still held by this generation. Direct callers
+        // may also prepare a standalone item (for example a caption preview).
+        let needsMembership = generation != nil || self.item(id: item.id) != nil
+        let generation = generation ?? playbackGeneration
+        guard acceptsPlayback(generation), let video = item.video,
+              !needsMembership || self.item(id: item.id)?.video?.videoId == video.videoId,
+              preparation[item.id] == nil else { return }
         let id = item.id
+        let request = UUID()
+        preparationRequests[id] = request
         preparation[id] = .loading
+        defer {
+            if preparationRequests[id] == request {
+                preparationRequests[id] = nil
+                if preparation[id] == .loading { preparation[id] = nil }
+            }
+        }
         // FE-19 store mode: a third-party YouTube video plays with YouTube's captions only (no Okiri caption fetch).
         switch StoreModeClipPlan.plan(for: item, config: remoteConfig()) {
         case .fetchCaptions: break
         case .drop: drop(id); return
         case .youTubeCaptionsOnly:
-            if !video.isShort && video.clipWindow == nil {
+            if !video.isShort && video.clipWindow == nil && self.item(id: id)?.video?.clipWindow == nil {
                 setWindow(ClipFinder.fallbackWindow(durationSeconds: video.durationSeconds), for: id)
             }
             preparation[id] = .ready
@@ -883,12 +1273,16 @@ final class FeedModel {
         // Wave 5: a reverse card plays only with its checked AI subtitles in the feed language (never native lines).
         if ReverseVideo.isReverse(item) {
             let lines = await sources.reverseSubtitles(video.videoId, language.code, ReverseVideo.variant(for: store.learnerLevel))
+            guard acceptsPlayback(generation), preparationRequests[id] == request,
+                  !needsMembership || self.item(id: id)?.video?.videoId == video.videoId else { return }
             guard !lines.isEmpty else { drop(id); return }
             subtitles[id] = lines
             preparation[id] = .ready
             return
         }
         let result = await sources.captions(video.videoId, language)   // wave 5: captions in the feed's target language
+        guard acceptsPlayback(generation), preparationRequests[id] == request,
+              !needsMembership || self.item(id: id)?.video?.videoId == video.videoId else { return }
         switch result {
         case .segments(let segments, let lineLanguage, _):
             let inTarget = language.accepts(lineLanguage)
@@ -898,25 +1292,146 @@ final class FeedModel {
             }
             if inTarget { subtitles[id] = segments }
             // FE-8 (D4): a pool clip keeps the server's window; subtitles are still fetched.
-            if !video.isShort && video.clipWindow == nil {
-                setWindow(ClipFinder.bestWindow(segments: segments, durationSeconds: video.durationSeconds), for: id)
+            if !video.isShort && video.clipWindow == nil && self.item(id: id)?.video?.clipWindow == nil {
+                let at = now ?? Date()
+                if inTarget, item.source.platform == .youtube, readsActiveLearningTarget, !remoteConfig().storeMode,
+                   pendingReturn?.itemID != id, !isSaved(item),
+                   self.item(id: id) != nil,
+                   let choice = adaptiveMaterial.clip(source: .video(video.videoId), segments: segments,
+                                                      duration: video.durationSeconds, scope: adaptiveScope,
+                                                      needs: adaptiveNeeds(now: at), now: at),
+                   case .clip(let window) = choice.rendition.content {
+                    preparedClips[id] = choice
+                    setWindow(window, for: id, prepared: true)
+                } else {
+                    setWindow(ClipFinder.bestWindow(segments: segments, durationSeconds: video.durationSeconds), for: id)
+                }
             }
         case .noCaptions, .unavailable:
             if video.requiresTargetTranscript {
                 drop(id)
                 return
             }
-            if !video.isShort && video.clipWindow == nil {
+            if !video.isShort && video.clipWindow == nil && self.item(id: id)?.video?.clipWindow == nil {
                 setWindow(ClipFinder.fallbackWindow(durationSeconds: video.durationSeconds), for: id)
             }
         }
         preparation[id] = .ready
     }
 
-    private func setWindow(_ window: ClipWindow, for id: String) {
+    private var adaptiveScope: AdaptiveMaterialScope {
+        AdaptiveMaterialScope(target: language.code, native: store.currentLanguagePair.native.code,
+                              level: store.learnerLevel, region: Locale.current.region?.identifier.uppercased())
+    }
+
+    private func adaptiveNeeds(now: Date) -> Set<String> {
+        Set(store.feedConceptTargets(now: now).values.filter { !$0.isLevelImplied && $0.gapWeight >= Tuning.adaptiveMaterialNeedMinGapWeight }.map(\.conceptId))
+    }
+
+    /// Opens a prepared rendition of this admitted article, preserving its credit and outer identity.
+    func prepareArticle(for item: FeedItem, now: Date = Date()) -> NewsArticle? {
+        pendingPreparedArticle = nil
+        readPreparedArticles[item.id] = nil
+        guard readsActiveLearningTarget, self.item(id: item.id) == item, item.kind == .news,
+              let article = item.article, let originalID = item.newsCredit?.storyId,
+              let original = UUID(uuidString: originalID),
+              let choice = adaptiveMaterial.article(source: .article(original.uuidString.lowercased()), article: article,
+                                                   scope: adaptiveScope, needs: adaptiveNeeds(now: now), now: now),
+              case .article(let body, _) = choice.rendition.content else { return nil }
+        pendingPreparedArticle = choice
+        var prepared = article
+        prepared.body = body
+        prepared.level = choice.scope.level
+        return prepared
+    }
+
+    func isPreparedArticle(_ article: NewsArticle) -> Bool {
+        guard let choice = pendingPreparedArticle, let original = item(id: article.id),
+              case .article(let id) = choice.edition.source, original.newsCredit?.storyId.lowercased() == id,
+              let base = original.article, AdaptiveMaterialProvider.articleDigest(base) == choice.edition.sourceDigest,
+              case .article(let body, _) = choice.rendition.content else { return false }
+        var expected = base
+        expected.body = body
+        expected.level = choice.scope.level
+        return AdaptiveMaterialProvider.articleDigest(article) == AdaptiveMaterialProvider.articleDigest(expected)
+    }
+
+    func preparedArticleIsCurrent(_ article: NewsArticle, now: Date = Date()) -> Bool {
+        guard readsActiveLearningTarget, isPreparedArticle(article), let choice = pendingPreparedArticle else { return false }
+        return adaptiveMaterial.isCurrent(choice, scope: adaptiveScope, now: now)
+    }
+
+    func notePreparedArticleRead(_ article: NewsArticle, since: Date, now: Date = Date()) {
+        guard preparedArticleIsCurrent(article, now: now), let choice = pendingPreparedArticle,
+              now.timeIntervalSince(since) >= Tuning.feedImpressionMinMs / 1_000 else { return }
+        readPreparedArticles[article.id] = choice
+    }
+
+    private func preparedClipMatches(_ choice: AdaptiveMaterialChoice, item: FeedItem) -> Bool {
+        guard let video = item.video, choice.edition.source == .video(video.videoId),
+              case .clip(let window) = choice.rendition.content else { return false }
+        return item.playWindow == window && window.end <= Double(video.durationSeconds)
+    }
+
+    private func preparedCheck(after item: FeedItem, watched: Double?, now: Date)
+        -> (card: FeedItem, choice: AdaptiveMaterialChoice)? {
+        let choice: AdaptiveMaterialChoice
+        if let clip = preparedClips[item.id], watched != nil, hasQualifiedImpression(item),
+           !remoteConfig().storeMode, preparedClipMatches(clip, item: item) {
+            choice = clip
+        } else if let article = readPreparedArticles.removeValue(forKey: item.id),
+                  let original = item.article, AdaptiveMaterialProvider.articleDigest(original) == article.edition.sourceDigest {
+            choice = article
+        } else {
+            return nil
+        }
+        guard let libraryItem = adaptiveMaterial.reviewedCheck(for: choice, scope: adaptiveScope, now: now),
+              let check = LessonLibraryCards.comprehensionCheck(from: libraryItem) else { return nil }
+        // This card id carries the library identity and never aliases the level-only check.
+        let id = AdaptiveMaterialProvider.checkKey(itemID: check.itemId, choice: choice)
+        let card = LessonLibraryCards.comprehensionCard(check, contentItemId: id, conceptId: nil, language: language)
+        return (card, choice)
+    }
+
+    private func answerPreparedCheck(_ item: FeedItem, choice: AdaptiveMaterialChoice, itemIndex: Int,
+                                     optionIndex: Int, now: Date) -> Bool? {
+        guard appearedAt[item.id] != nil, self.item(id: item.id) == item,
+              let library = currentPreparedCheck(choice, now: now),
+              library.questions.indices.contains(itemIndex), let lesson = item.microLesson,
+              lesson.items.indices.contains(itemIndex), microLessonChoices[item.id]?[itemIndex] == nil else { return nil }
+        let question = lesson.items[itemIndex]
+        guard question.options.indices.contains(optionIndex) else { return nil }
+        let correct = question.isCorrect(optionIndex)
+        let reviewed = library.questions[itemIndex]
+        let concept = reviewed.role == .word ? reviewed.conceptId : nil
+        microLessonChoices[item.id, default: [:]][itemIndex] = optionIndex
+        recordFlow(.answer(correct: correct), onScreen: items.firstIndex { $0.id == item.id })
+        recordLearningAnswer(item, correct: correct, format: question.kind.answerFormat, conceptId: concept, now: now)
+        if let concept {
+            store.recordConceptCheck(conceptId: concept, format: .multipleChoice, correct: correct, now: now)
+        } else {
+            store.recordLearningActivity(now: now)
+        }
+        return correct
+    }
+
+    func canShowComprehensionCheck(_ item: FeedItem, now: Date = Date()) -> Bool {
+        guard item.id.hasPrefix(AdaptiveMaterialProvider.checkPrefix) else { return true }
+        guard let choice = preparedChecks[item.id] else { return false }
+        return currentPreparedCheck(choice, now: now) != nil
+    }
+
+    private func currentPreparedCheck(_ choice: AdaptiveMaterialChoice, now: Date) -> LibraryItem? {
+        guard readsActiveLearningTarget else { return nil }
+        if case .video = choice.edition.source, remoteConfig().storeMode { return nil }
+        return adaptiveMaterial.reviewedCheck(for: choice, scope: adaptiveScope, now: now)
+    }
+
+    private func setWindow(_ window: ClipWindow, for id: String, prepared: Bool = false) {
         guard let index = items.firstIndex(where: { $0.id == id }), var video = items[index].video else { return }
         video.clipStart = window.start
         video.clipEnd = window.end
+        video.hasPreparedWindow = prepared
         items[index].video = video
     }
 
@@ -938,19 +1453,30 @@ final class FeedModel {
     /// of that video leaves the feed wherever it is (the view has already moved past one on
     /// screen), it is remembered as unplayable and reported once (`AppStore.recordUnplayable`).
     /// The card gets no exit signal or dwell: the learner did nothing to it.
-    func playbackUnavailable(_ item: FeedItem, code: Int, preloaded: Bool, now: Date = Date()) {
-        guard let videoId = item.video?.videoId else { return }
-        store.recordUnplayable(itemId: item.id, videoId: videoId, code: code, surface: .feed, preloaded: preloaded,
-                               language: language.code, now: now)
+    func playbackUnavailable(_ item: FeedItem, code: Int?, preloaded: Bool, now: Date = Date()) {
+        guard acceptsResults, let videoId = item.video?.videoId,
+              self.item(id: item.id)?.video?.videoId == videoId else { return }
+        failedVideoIDs.insert(videoId)
+        if let code {
+            store.recordUnplayable(itemId: item.id, videoId: videoId, code: code, surface: .feed, preloaded: preloaded,
+                                   language: language.code, now: now)
+        }
         for card in items where card.video?.videoId == videoId {
-            appearedAt[card.id] = nil
+            if appearedAt.removeValue(forKey: card.id) != nil { finishWatchCard(now: now, failed: true) }
+            awaitingFirstFrame.remove(card.id)
+            videoExposureNeedsImpression.remove(card.id)
+            impressions.cancelVisibility(card.id)
+            returnImpression.cancelVisibility(card.id)
+            if returnFrame?.itemID == card.id { returnFrame = nil }
             scenes.end(card.id)
         }
         removeCards(ofVideo: videoId)
+        saveCache(now: now)
     }
 
     /// `playback_first_frame`: a swipe waited `milliseconds` for video on `item`.
     func playbackFirstFrame(_ item: FeedItem, milliseconds: Int, preloaded: Bool, now: Date = Date()) {
+        guard acceptsResults else { return }
         emit(TelemetryEvents.playbackFirstFrame(itemId: item.id, milliseconds: milliseconds, preloaded: preloaded), now: now)
     }
 
@@ -973,15 +1499,52 @@ final class FeedModel {
 
     /// A card came on screen: it counts as seen. A level-up card moves the level
     /// baseline, so the same level is never celebrated twice.
-    func cardDidAppear(_ item: FeedItem, now: Date = Date()) {
+    func cardDidAppear(_ item: FeedItem, awaitingFrame: Bool = false, initiallyVisible: Bool = true,
+                       now: Date = Date()) {
+        guard acceptsResults else { return }
         appearedAt[item.id] = now
-        if let index = items.firstIndex(where: { $0.id == item.id }) { currentIndex = index }
+        returnFrame = nil
+        if pendingReturn?.itemID == item.id { returnImpression.reset() }
+        if let index = items.firstIndex(where: { $0.id == item.id }) {
+            currentIndex = index
+            shownItemIDs.insert(item.id)
+        }
+        if awaitingFrame {
+            awaitingFirstFrame.insert(item.id)
+            videoExposureNeedsImpression.insert(item.id)
+        } else {
+            markUsefulExposure(item, now: now)
+            if initiallyVisible { cardVisibilityChanged(item, visibleShare: 1, now: now) }
+        }
+    }
+
+    func cardPlaybackBecameUseful(_ item: FeedItem, now: Date = Date()) {
+        guard isCurrentActivation, let current = self.item(id: item.id),
+              current.video?.videoId == item.video?.videoId,
+              FeedReturnPlaybackTarget(item: current) == FeedReturnPlaybackTarget(item: item),
+              (preparedClips[item.id] == nil && item.video?.hasPreparedWindow != true) || canMountPlayer(for: item),
+              awaitingFirstFrame.remove(item.id) != nil else { return }
+        if let playback = FeedReturnPlaybackTarget(item: item) {
+            returnFrame = (item.id, playback, now)
+        }
+        appearedAt[item.id] = now
+        cardVisibilityChanged(item, visibleShare: 1, now: now)
+    }
+
+    func cardPlaybackNeedsAnotherFrame(_ item: FeedItem, now: Date = Date()) {
+        guard isCurrentActivation, appearedAt[item.id] != nil else { return }
+        cardVisibilityChanged(item, visibleShare: 0, now: now)
+        if returnFrame?.itemID == item.id { returnFrame = nil }
+        awaitingFirstFrame.insert(item.id)
+    }
+
+    private func markUsefulExposure(_ item: FeedItem, now: Date) {
+        guard readsActiveLearningTarget else { return }
         var taste = store.feedTaste
         taste.markSeen(item.id)
         if case .levelUp(let level)? = item.progress?.moment { taste.levelBaseline = level }
         store.feedTaste = taste
         persist()
-        cardVisibilityChanged(item, visibleShare: 1, now: now)
         profilingCardAppeared(item, now: now)   // FE-23
     }
 
@@ -989,19 +1552,49 @@ final class FeedModel {
     /// at least `Tuning.feedImpressionMinVisibleShare` visible for
     /// `Tuning.feedImpressionMinMs` makes one impression; the decision is made here.
     func cardVisibilityChanged(_ item: FeedItem, visibleShare: Double, now: Date = Date()) {
+        guard acceptsResults, !awaitingFirstFrame.contains(item.id) else { return }
         if impressions.visibility(item.id, share: visibleShare, now: now) { recordImpression(item, now: now) }
+        if pendingReturn?.itemID == item.id,
+           returnImpression.visibility(item.id, share: visibleShare, now: now) {
+            offerQualifiedReturn(for: item, presentedAt: appearedAt[item.id])
+        }
+    }
+
+    private func offerQualifiedReturn(for item: FeedItem, presentedAt: Date?) {
+        guard isCurrentActivation, let request = pendingReturn, request.scope == followScope,
+              let current = self.item(id: item.id), request.matches(current), let presentedAt else { return }
+        let frame = returnFrame.flatMap { $0.itemID == current.id ? $0 : nil }
+        if let expected = request.expectedPlayback, frame?.playback != expected { return }
+        let showing = FeedQualifiedReturn(request: request, itemID: current.id, playback: frame?.playback,
+                                         presentedAt: frame?.presentedAt ?? presentedAt)
+        guard onQualifiedReturn?(showing) == true else { return }
+        consumedReturnIDs.insert(request.id)
+        if pendingReturn == request { pendingReturn = nil }
+    }
+
+    func hasQualifiedImpression(_ item: FeedItem) -> Bool {
+        isCurrentActivation && impressions.wasImpressed(item.id)
     }
 
     /// A card left the screen after `watchedSeconds` of playback (videos): a fast
     /// skip or the watched fraction becomes a signal (`FeedSignal.onExit`).
-    func cardDidDisappear(_ item: FeedItem, watchedSeconds: Double? = nil, now: Date = Date()) {
+    func cardDidDisappear(_ item: FeedItem, watchedSeconds: Double? = nil, visibleSeconds: Double? = nil,
+                          now: Date = Date()) {
+        guard acceptsResults else { return }
         // Scrolling away ends a Talk or Text scene (pass 3).
         scenes.end(item.id)
         guard let appeared = appearedAt.removeValue(forKey: item.id) else { return }
+        defer {
+            videoExposureNeedsImpression.remove(item.id)
+            if returnFrame?.itemID == item.id { returnFrame = nil }
+        }
+        guard awaitingFirstFrame.remove(item.id) == nil else { return }
+        if item.kind.isVideo { finishWatchCard(now: now) }
         store.noteFeedActivity(now: now)   // wave 5: "Create an account to save your progress" after active scrolling
         let current = self.item(id: item.id) ?? item
-        let dwell = max(0, now.timeIntervalSince(appeared))
-        let signal = FeedSignal.onExit(item: current, dwellSeconds: dwell, watchedSeconds: watchedSeconds)
+        let dwell = max(0, visibleSeconds ?? now.timeIntervalSince(appeared))
+        let signal = FeedSignal.onExit(item: current, dwellSeconds: dwell, watchedSeconds: watchedSeconds,
+                                       usefulFrameConfirmed: current.kind.isVideo)
         if let signal {
             record(signal, for: current, now: now)
         } else if let read = FeedSignal.onNewsExit(item: current, dwellSeconds: dwell) {
@@ -1009,6 +1602,10 @@ final class FeedModel {
         }
         if current.kind.isContent { tasteCardLeft(current, signal: signal, watchedSeconds: watchedSeconds, now: now) }
         recordExit(current, dwell: dwell, watchedSeconds: watchedSeconds, now: now)
+        if pendingReturn?.itemID == item.id, returnImpression.left(item.id, now: now) {
+            offerQualifiedReturn(for: item, presentedAt: appeared)
+        }
+        guard isCurrentActivation else { return }
         // FE-12: the flow controller reads what just happened.
         if current.kind.isContent {
             contentLeft(current, signal: signal, watchedSeconds: watchedSeconds, now: now)
@@ -1030,6 +1627,7 @@ final class FeedModel {
 
     /// The active card's video started (or resumed) playing in the foreground.
     func playbackDidStart(now: Date = Date()) {
+        guard acceptsResults else { return }
         if watchSession == nil {
             watchSession = ActivitySession(modality: .watching, startedAt: now)
         } else {
@@ -1039,7 +1637,13 @@ final class FeedModel {
 
     /// The video paused, scrolled away or the app left the foreground.
     func playbackDidStop(now: Date = Date()) {
+        guard acceptsResults else { return }
         watchSession?.pause(at: now)
+    }
+
+    private func finishWatchCard(now: Date, failed: Bool = false) {
+        if !failed, let watchSession { watchedSecondsFromEarlierCards += watchSession.activeSeconds(at: now) }
+        watchSession = nil
     }
 
     /// Credit the foreground video time gathered so far to Watching through the
@@ -1047,10 +1651,12 @@ final class FeedModel {
     /// Returns the minutes credited.
     @discardableResult
     func flushWatchCredit(now: Date = Date()) -> Int {
-        guard var session = watchSession else { return 0 }
-        session.pause(at: now)
-        watchSession = nil
-        return store.creditActivity(.watching, activeSeconds: session.activeSeconds(at: now), now: now)
+        guard acceptsResults else { return 0 }
+        finishWatchCard(now: now)
+        let seconds = watchedSecondsFromEarlierCards
+        watchedSecondsFromEarlierCards = 0
+        guard seconds > 0 else { return 0 }
+        return store.creditActivity(.watching, activeSeconds: seconds, now: now)
     }
 
     // MARK: - Signals
@@ -1059,6 +1665,7 @@ final class FeedModel {
     /// the session layer) and persist it. FE-9: where the card sat for the learner
     /// (its comprehension zone) decides how much a skip says about taste.
     func record(_ signal: FeedSignal, for item: FeedItem, now: Date = Date()) {
+        guard acceptsResults, readsActiveLearningTarget else { return }
         var taste = store.feedTaste
         let features = tasteFeatures(for: item)
         let fit = item.kind.isContent ? TasteFitClass(zone: zones.zone(for: item)) : .unknown
@@ -1081,9 +1688,16 @@ final class FeedModel {
 
     func isSaved(_ item: FeedItem) -> Bool { store.savedFeedItems.contains { $0.id == item.id } }
 
+    /// A prepared playback approval does not confer a Library save or exact-return grant.
+    func canSaveCurrentMaterial(_ item: FeedItem) -> Bool {
+        (item.video?.hasPreparedWindow != true && preparedClips[item.id] == nil) || isSaved(item)
+    }
+
     /// Save to (or remove from) the Profile grid, newest first, capped at `Tuning.feedSavedCap`.
     func toggleSave(_ item: FeedItem, now: Date = Date()) {
+        guard acceptsResults else { return }
         let current = self.item(id: item.id) ?? item
+        guard canSaveCurrentMaterial(item), canSaveCurrentMaterial(current) else { return }
         if isSaved(current) {
             store.savedFeedItems.removeAll { $0.id == current.id }
             record(.unsaved, for: current, now: now)
@@ -1099,6 +1713,7 @@ final class FeedModel {
 
     /// Remove a saved card (Profile grid), without a taste signal.
     func removeSaved(id: String) {
+        guard acceptsResults else { return }
         store.savedFeedItems.removeAll { $0.id == id }
         persist()
     }
@@ -1106,6 +1721,7 @@ final class FeedModel {
     /// "Not interested": the creator is turned down, the topic drops, and
     /// upcoming cards the taste no longer allows leave the feed.
     func notInterested(_ item: FeedItem, now: Date = Date()) {
+        guard acceptsResults else { return }
         // FE-22: never silently over a follow; the view asks "Unfollow?" first.
         if let handle = followList.followedCreatorHandle(of: item) {
             unfollowAsk = FeedUnfollowAsk(item: self.item(id: item.id) ?? item, handle: handle)
@@ -1165,6 +1781,7 @@ final class FeedModel {
     /// (or already held); false when the card has no profile or the form is not in it.
     @discardableResult
     func capturedWord(_ outcome: CaptureOutcome, form: String, onItemId itemId: String) -> Bool {
+        guard acceptsResults else { return false }
         let gap: GapItem
         switch outcome {
         case .saved(let g), .duplicate(let g): gap = g
@@ -1220,12 +1837,15 @@ final class FeedModel {
     /// Following the card's own channel or outlet is also taste's strongest signal (FE-9).
     @discardableResult
     func follow(_ handle: FeedFollowHandle, on item: FeedItem? = nil, surface: FollowSurface = .card,
-                now: Date = Date()) -> FollowOutcome {
-        let outcome = store.follows.follow(handle, language: language.code, now: now)
+                scope: FeedTasteScope? = nil, now: Date = Date()) -> FollowOutcome {
+        guard acceptsResults else { return .invalid }
+        let actionScope = scope ?? followScope
+        guard actionScope == followScope else { return .invalid }
+        let outcome = store.follows.follow(handle, scope: actionScope, now: now)
         guard outcome == .followed else { return outcome }
         if let item { checkImpression(item, now: now) }
         emit(TelemetryEvents.follow(true, kind: handle.kind.rawValue, ref: handle.ref, surface: surface.rawValue), now: now)
-        if let item, handle.kind != .topic { record(.followed, for: item, now: now) }
+        recordCreatorFollow(.followed, handle: handle, item: item, now: now)
         applyFollows()
         return outcome
     }
@@ -1233,17 +1853,26 @@ final class FeedModel {
     /// Unfollow (a tombstone the account's other devices learn of). The floor and Cr = 1 go at once.
     @discardableResult
     func unfollow(_ handle: FeedFollowHandle, on item: FeedItem? = nil, surface: FollowSurface = .card,
-                  now: Date = Date()) -> Bool {
-        guard store.follows.unfollow(handle, language: language.code, now: now) else { return false }
+                  scope: FeedTasteScope? = nil, now: Date = Date()) -> Bool {
+        guard acceptsResults else { return false }
+        let actionScope = scope ?? followScope
+        guard actionScope == followScope, store.follows.unfollow(handle, scope: actionScope, now: now) else { return false }
         emit(TelemetryEvents.follow(false, kind: handle.kind.rawValue, ref: handle.ref, surface: surface.rawValue), now: now)
-        if let item, handle.kind != .topic { record(.unfollowed, for: item, now: now) }
+        recordCreatorFollow(.unfollowed, handle: handle, item: item, now: now)
         applyFollows()
         return true
+    }
+
+    private func recordCreatorFollow(_ signal: FeedSignal, handle: FeedFollowHandle, item: FeedItem?, now: Date) {
+        guard let item, handle.kind != .topic,
+              followHandles(for: item).contains(where: { $0.id == handle.id }) else { return }
+        record(signal, for: item, now: now)
     }
 
     /// The answer to "Unfollow?": unfollow and turn the card down, or keep following (the
     /// follow stands and nothing is learned from the tap).
     func answerUnfollowAsk(unfollow: Bool, now: Date = Date()) {
+        guard acceptsResults else { return }
         guard let ask = unfollowAsk else { return }
         unfollowAsk = nil
         guard unfollow else { return }
@@ -1268,7 +1897,10 @@ final class FeedModel {
     }
 
     /// Ask the account for this language's follows when due (Profile's Following list opening).
-    func syncFollows(now: Date = Date()) { store.follows.syncIfDue(language: language.code, now: now) }
+    func syncFollows(now: Date = Date()) {
+        guard followScope.activationID == store.feedActivationID else { return }
+        store.follows.syncIfDue(language: language.code, now: now)
+    }
 
     /// Taste's view of the follows (FE-9's `TasteReadContext`), profile priors kept.
     func applyFollows() {
@@ -1337,6 +1969,7 @@ final class FeedModel {
     /// lesson answer would be (D6); otherwise it only counts the day (pass 2).
     @discardableResult
     func answerQuickCheck(_ item: FeedItem, optionIndex: Int, now: Date = Date()) -> Bool? {
+        guard acceptsResults, readsActiveLearningTarget else { return nil }
         guard let check = item.quickCheck, !check.isRecall, quickCheckChoices[item.id] == nil,
               check.options.indices.contains(optionIndex) else { return nil }
         quickCheckChoices[item.id] = optionIndex
@@ -1362,10 +1995,16 @@ final class FeedModel {
     /// empty, or its item is gone.
     @discardableResult
     func answerRecallCheck(_ item: FeedItem, typed text: String, now: Date = Date()) -> AnswerVerdict? {
+        guard acceptsResults, readsActiveLearningTarget else { return nil }
         guard let prompt = (self.item(id: item.id) ?? item).quickCheck?.recall,
               recallCheckAnswers[item.id] == nil,
               !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
               let gap = store.gaps.first(where: { $0.id == prompt.gapId }) else { return nil }
+        if let origin = prompt.practiceOrigin {
+            guard gap.nextReviewAt <= now, store.pendingSpeakPractice(at: now).contains(where: {
+                $0.origin == origin && $0.gap?.id == gap.id
+            }) else { return nil }
+        }
         let verdict = FeedProving.grade(text, prompt: prompt, gap: gap)
         recallCheckAnswers[item.id] = FeedTypedAnswer(text: text, verdict: verdict)
         recordFlow(.answer(correct: verdict.countsAsCorrect), onScreen: items.firstIndex { $0.id == item.id })
@@ -1401,6 +2040,7 @@ final class FeedModel {
 
     /// The learner asked to see the French before saying it.
     func revealSayIt(_ item: FeedItem) {
+        guard acceptsResults else { return }
         guard item.sayIt != nil else { return }
         sayItRevealed.insert(item.id)
     }
@@ -1415,6 +2055,7 @@ final class FeedModel {
     /// card is not a Say-it card or nothing was heard.
     @discardableResult
     func recordSayItAttempt(_ item: FeedItem, transcript: String, now: Date = Date()) -> FeedSayItResult? {
+        guard acceptsResults, readsActiveLearningTarget else { return nil }
         guard let sayIt = (self.item(id: item.id) ?? item).sayIt,
               !transcript.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return nil }
         let result = SayItGrader.grade(attempt: transcript, sayIt: sayIt)
@@ -1443,6 +2084,11 @@ final class FeedModel {
     /// an index is out of range.
     @discardableResult
     func answerMicroLesson(_ item: FeedItem, itemIndex: Int, optionIndex: Int, now: Date = Date()) -> Bool? {
+        guard acceptsResults, readsActiveLearningTarget else { return nil }
+        if item.id.hasPrefix(AdaptiveMaterialProvider.checkPrefix) {
+            guard let choice = preparedChecks[item.id] else { return nil }
+            return answerPreparedCheck(item, choice: choice, itemIndex: itemIndex, optionIndex: optionIndex, now: now)
+        }
         guard let lesson = (self.item(id: item.id) ?? item).microLesson,
               lesson.items.indices.contains(itemIndex) else { return nil }
         let question = lesson.items[itemIndex]
@@ -1469,7 +2115,7 @@ final class FeedModel {
     @discardableResult
     func answerMicroLessonTyped(_ item: FeedItem, itemIndex: Int, typed text: String,
                                 now: Date = Date()) -> AnswerVerdict? {
-        guard let lesson = (self.item(id: item.id) ?? item).microLesson,
+        guard acceptsResults, readsActiveLearningTarget, !item.id.hasPrefix(AdaptiveMaterialProvider.checkPrefix), let lesson = (self.item(id: item.id) ?? item).microLesson,
               lesson.items.indices.contains(itemIndex),
               let prompt = lesson.items[itemIndex].typed,
               microLessonTyped[item.id]?[itemIndex] == nil,
@@ -1521,8 +2167,9 @@ final class FeedModel {
     /// Turn a card kind off or on. Upcoming cards of a hidden kind leave the feed.
     /// The Today card cannot be hidden.
     func setHidden(_ kind: FeedKind, _ hidden: Bool) {
-        guard kind.isHideable else { return }
+        guard readsActiveLearningTarget, kind.isHideable else { return }
         var taste = store.feedTaste
+        taste.markExplicitFeedPreference()
         if hidden { taste.hiddenKinds.insert(kind) } else { taste.hiddenKinds.remove(kind) }
         store.feedTaste = taste
         persist()
@@ -1533,7 +2180,9 @@ final class FeedModel {
     var stretch: Bool { store.feedTaste.stretch }
 
     func setStretch(_ on: Bool) {
+        guard readsActiveLearningTarget else { return }
         var taste = store.feedTaste
+        taste.markExplicitFeedPreference()
         taste.stretch = on
         store.feedTaste = taste
         persist()
@@ -1542,8 +2191,22 @@ final class FeedModel {
     /// "What it learned about you", strongest first.
     var learnedTopics: [FeedTopicAffinity] { store.feedTaste.learnedTopics }
 
+    var futureTargetInterestOptions: [FeedTopic] {
+        guard store.isCurrentPersonalTasteScope(followScope) else { return [] }
+        return DeclaredFeedInterests.availableTopics(in: tasteTree)
+    }
+
+    var futureTargetInterests: Set<FeedTopic> {
+        store.declaredFeedInterests(in: followScope)
+    }
+
+    func setFutureTargetInterests(_ topics: Set<FeedTopic>) {
+        store.setDeclaredFeedInterests(topics, in: followScope, tree: tasteTree)
+    }
+
     /// Forget what the feed learned (settings stay).
     func resetTaste(now: Date = Date()) {
+        guard readsActiveLearningTarget else { return }
         var taste = store.feedTaste
         taste.reset()
         store.feedTaste = taste
@@ -1566,12 +2229,14 @@ final class FeedModel {
     /// back to the pool); content cards that close up within the creator spacing are
     /// swapped or go back to the pool; the composer's counters follow the feed.
     private func pruneUpcoming() {
+        guard readsActiveLearningTarget else { return }
         let taste = store.feedTaste
+        let lockedThrough = max(currentIndex, lastShownIndex)
         items = items.enumerated()
-            .filter { $0.offset <= currentIndex || taste.allows($0.element) }
+            .filter { $0.offset <= lockedThrough || taste.allows($0.element) }
             .map { $0.element }
         pool.removeAll { !taste.allows($0) }
-        repairTail(from: currentIndex + 1)
+        repairTail(from: lockedThrough + 1)
     }
 
     /// Feed state is local only (not in the cloud snapshot yet): no sync clock bump.
@@ -1588,12 +2253,15 @@ final class FeedModel {
 
     /// Count the card's impression if it has qualified by now (before any event about it).
     private func checkImpression(_ item: FeedItem, now: Date) {
+        guard isCurrentActivation, !awaitingFirstFrame.contains(item.id) else { return }
         if impressions.check(item.id, now: now) { recordImpression(item, now: now) }
     }
 
     /// `feed_card_view` (every card), plus `learning_card_view` for a learning card.
     private func recordImpression(_ item: FeedItem, now: Date) {
+        guard isCurrentActivation else { return }
         let current = self.item(id: item.id) ?? item
+        if videoExposureNeedsImpression.remove(current.id) != nil { markUsefulExposure(current, now: now) }
         let position = (items.firstIndex { $0.id == current.id } ?? currentIndex) + 1
         var context = FeedImpressionContext()
         context.requestId = requestIds[current.id]
@@ -1603,7 +2271,13 @@ final class FeedModel {
             context.sourceScore = origin.score
             context.propensity = origin.propensity
         }
+        if let mark = composerMarks[current.id] {
+            context.explore = mark.exploration
+            context.slotPropensity = mark.slotPropensity
+            if mark.exploration { context.slot = .explore }
+        }
         emit(TelemetryEvents.impression(current, position: position, context: context), now: now)
+        if current.kind.isContent { onQualifiedImpression?(FeedQualifiedImpression(scope: followScope, itemID: current.id)) }
         guard TelemetryEvents.defaultSlot(for: current.kind) == .learning else { return }
         let conceptId = current.proving?.conceptId ?? current.microLesson?.conceptId
             ?? current.quickCheck?.conceptId ?? current.sayIt?.conceptId
@@ -1647,6 +2321,7 @@ final class FeedModel {
     /// prompt has none, so leaving it is not a skip). A Talk or Text scene left with
     /// no reply is a skip.
     private func isAnswerable(_ item: FeedItem) -> Bool {
+        guard item.scriptTeaching == nil else { return false }
         switch item.kind {
         case .quickCheck, .microLesson, .talkScene, .textScene: return true
         case .speakPrompt: return item.sayIt != nil
@@ -1675,9 +2350,14 @@ nonisolated struct FeedComposeInputs: Sendable {
     var conceptTargets: [String: ConceptTarget]
     /// FE-15: graded review cards on pack words (micro-lesson cards).
     var reviews: [FeedItem] = []
+    var dayKey: String? = nil
 }
 
 extension FeedModel {
+    private var lastShownIndex: Int {
+        items.lastIndex { shownItemIDs.contains($0.id) } ?? -1
+    }
+
     /// After a content card leaves: everything after the next `Tuning.feedLockedAhead` cards
     /// (prepared and playing) goes back to its pool and is re-scored and re-composed with
     /// the taste, session, flow and follows as they stand now. The insert pools and the
@@ -1685,7 +2365,8 @@ extension FeedModel {
     /// the taste snapshot is fresh. Swipe animations are never blocked: the view only reads
     /// `items`, and the locked cards never change.
     fileprivate func recomposeTail(after left: FeedItem, now: Date) {
-        guard recomposesPerSwipe, hasLoaded, !isLoading, composeInputs != nil,
+        guard isCurrentActivation, recomposesPerSwipe, hasLoaded, !isLoading,
+              let previousInputs = composeInputs,
               let leftIndex = items.firstIndex(where: { $0.id == left.id }) else {
             lastRecomposeSkip = "not ready (loaded \(hasLoaded), loading \(isLoading), inputs \(composeInputs != nil))"
             return
@@ -1693,7 +2374,7 @@ extension FeedModel {
         swipesSinceInputs += 1
         // Everything after the locked cards is recomposed; a tail the flow controller (or a
         // prune) left short is filled back up to `feedRecomposeMinContent` content cards.
-        let start = min(items.count, max(leftIndex, currentIndex) + 1 + max(0, Tuning.feedLockedAhead))
+        let start = min(items.count, max(lastShownIndex + 1, max(leftIndex, currentIndex) + 1 + max(0, Tuning.feedLockedAhead)))
         let started = ContinuousClock.now
         let tail = Array(items[start...])
         let removedContent = tail.filter { $0.kind.isContent }.count
@@ -1704,27 +2385,29 @@ extension FeedModel {
         for card in tail {
             if card.kind.isContent {
                 if pooled.insert(card.id).inserted { pool.append(card) }
-            } else if card.kind == .microLesson, !FeedFlow.isComprehensionCheck(card), !PackReview.isReviewCard(card),
+            } else if card.kind == .microLesson, card.scriptTeaching == nil,
+                      !FeedFlow.isComprehensionCheck(card), !PackReview.isReviewCard(card),
                       pooledLessons.insert(card.id).inserted {
                 microPool.append(card)
             }
         }
         rebuildCadence()
-        var context = FeedRankContext(level: store.learnerLevel, taste: store.feedTaste, now: now,
-                                      watchingUnlocked: isWatchingUnlocked, language: language)
+        var context = compositionContext(now: now)
+        context.declaredInterests = store.declaredFeedInterestSeed(in: followScope)
         let inputs: FeedComposeInputs
-        if composeInputsStale || swipesSinceInputs >= max(1, Tuning.feedRecomposeInputsEveryCards) || composeInputs == nil {
+        if composeInputsStale || swipesSinceInputs >= max(1, Tuning.feedRecomposeInputsEveryCards)
+            || (readsActiveLearningTarget && previousInputs.dayKey != store.dayKey(now)) {
             // An answer moved the store (proving targets, pack words due): read the insert pools
             // again. The vocabulary basis stays the page's, so a card's zone does not flip between
             // the compose that chose it and the moment it shows (a page refreshes it).
-            applyFollows()
+            if readsActiveLearningTarget { applyFollows() }
             mergeMicroPacks(now: now)
             inputs = buildComposeInputs(now: now)
             composeInputs = inputs
         } else {
-            inputs = composeInputs!
+            inputs = previousInputs
         }
-        context.scoring = recomposeScoringInputs(now: now)
+        if readsActiveLearningTarget { context.scoring = recomposeScoringInputs(now: now) }
         compose(context: context, inputs: inputs,
                 maxContent: FeedComposer.tailContentTarget(removedContent: removedContent), now: now,
                 afterContent: items.last?.kind.isContent ?? false)
@@ -1737,7 +2420,8 @@ extension FeedModel {
     /// estimate thinks gets items in their real comfort window. Selection only: no word is
     /// marked known, and a missing tap is never proof.
     fileprivate func calibrateFromTaps(_ item: FeedItem, signal: FeedSignal?, watchedSeconds: Double?, now: Date) {
-        guard Tuning.feedTapCalibrationEnabled, signal != .skippedFast, let basis = composeBasis,
+        guard Tuning.feedTapCalibrationEnabled, isActiveComprehensionTarget, signal != .skippedFast,
+              let basis = currentComprehensionBasis,
               let lex = item.lex ?? lexProfiles[item.id], lex.isWellFormed else { return }
         let fraction: Double
         if item.kind.isVideo {
@@ -1761,7 +2445,7 @@ extension FeedModel {
     /// The scorer's inputs for a recompose: a fresh taste snapshot (the swipe just taught
     /// it), the last compose's vocabulary basis (answers move it; a page refreshes it).
     private func recomposeScoringInputs(now: Date) -> FeedScoringInputs {
-        guard let basis = composeBasis else { return scoringInputs(now: now) }
+        guard let basis = currentComprehensionBasis else { return scoringInputs(now: now) }
         var inputs = FeedScoringInputs(taste: tasteSnapshot(now: now), tree: tasteTree, vocabulary: basis.snapshot,
                                        comprehension: basis.context, profiles: lexProfiles, config: rankerConfig,
                                        flowSuccess: flowState.successes + flowState.failures >= max(1, Tuning.feedFlowMinOutcomes)
@@ -1804,7 +2488,8 @@ extension FeedModel {
     /// Wave 5 (first open): the micro lessons the composer may place, with the very first learning
     /// card of a new learner made very easy (`FirstOpen.easyFirstPack`).
     fileprivate func firstOpenLearningCards() -> [FeedItem] {
-        FirstOpen.learningCards(microPool, firstPending: FirstOpen.firstLearningCardPending(
+        guard readsActiveLearningTarget else { return [] }
+        return FirstOpen.learningCards(microPool, firstPending: FirstOpen.firstLearningCardPending(
             seenContent: store.feedTaste.recentlySeen.count, shown: items))
     }
 
@@ -1818,14 +2503,22 @@ extension FeedModel {
         }
         let clock = ContinuousClock()
         let deadline = clock.now.advanced(by: .milliseconds(Int64(max(0, firstCardBudgetMs))))
-        while !done.finished && clock.now < deadline {
-            try? await Task.sleep(nanoseconds: Self.raceTickNanoseconds)
+        await withTaskCancellationHandler {
+            while acceptsResults && !done.finished && clock.now < deadline {
+                try? await Task.sleep(nanoseconds: Self.raceTickNanoseconds)
+            }
+            guard acceptsResults else {
+                fetching.cancel()
+                return
+            }
+            if !done.finished {
+                firstSessionRaceLost = true
+                showOkiriCardsFirst(now: now)
+            }
+            await fetching.value
+        } onCancel: {
+            fetching.cancel()
         }
-        if !done.finished {
-            firstSessionRaceLost = true
-            showOkiriCardsFirst(now: now)
-        }
-        await fetching.value
     }
 
     /// How often the race looks at the starter request (10 ms).
@@ -1837,7 +2530,9 @@ extension FeedModel {
         mergeMicroPacks(now: now)
         var first: [FeedItem] = []
         if let todayCard { first.append(todayCard) }
-        if let pack = microPool.first(where: MicroPackFlow.isPackCard) {
+        if readsActiveLearningTarget, let pack = microPool.first(where: {
+            MicroPackFlow.isPackCard($0) && store.feedTaste.allows($0)
+        }) {
             first.append(pack)
             microPool.removeAll { $0.id == pack.id }
         }
@@ -1945,9 +2640,9 @@ extension FeedModel {
     /// are on ends, so it is never over a playing video and never before playback. Inside the
     /// locked cards, so a recompose keeps it. False when the feed is not ready or already holds it.
     func placeProfilingCard(_ card: FeedItem, after left: FeedItem) -> Bool {
-        guard hasLoaded, !items.contains(where: { $0.id == card.id }) else { return false }
+        guard acceptsResults, selection.isDefault, hasLoaded, !items.contains(where: { $0.id == card.id }) else { return false }
         let anchor = max(currentIndex, items.firstIndex(where: { $0.id == left.id }) ?? currentIndex)
-        let index = min(items.count, anchor + 2)
+        let index = min(items.count, max(lastShownIndex + 1, anchor + 2))
         items.insert(card, at: index)
         return true
     }

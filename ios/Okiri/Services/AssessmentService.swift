@@ -72,6 +72,35 @@ nonisolated struct PlacementRandom: RandomNumberGenerator {
 
 // MARK: - Result
 
+/// The identity of an immutable, currently eligible placement pack.
+nonisolated struct PlacementPackIdentity: Codable, Hashable, Sendable {
+    let languageCode: String
+    let variety: String
+    let revision: String
+}
+
+/// One inventory decision supplies both the question bank and the grading taxonomy.
+nonisolated struct PlacementInput {
+    let identity: PlacementPackIdentity
+    let concepts: [Concept]
+    let baseConceptIds: Set<String>
+    let probes: [String: [FoundationProbeContent]]
+    let items: [String: [FoundationItemContent]]
+    var usesBundledFallback = false
+
+    func reviewGaps(now: Date) -> [GapItem] {
+        concepts.flatMap { concept in
+            (items[concept.id] ?? []).enumerated().compactMap { index, item in
+                guard item.isTestable, !item.fr.isEmpty, !item.en.isEmpty else { return nil }
+                var gap = FoundationContentLoader.gap(from: item, conceptId: concept.id, index: index,
+                                                       category: concept.category, level: concept.cefrLevel, now: now)
+                gap.language = identity.languageCode
+                return gap
+            }
+        }
+    }
+}
+
 nonisolated struct PlacementResult {
     /// Highest vocab band the learner cleared (0 = none cleared → true beginner on vocab).
     var vocabBand: Int
@@ -108,6 +137,12 @@ nonisolated struct PlacementResult {
     var askedCounts: [String: Int] = [:]
     /// The lowest band each category was MISSED at; a category never missed is absent.
     var lowestMissedBand: [GapCategory: Int] = [:]
+    /// The personal target whose bank produced these answers.
+    var targetLanguageCode: String = LanguageOffer.authoredContentLanguageCode
+    /// An explicit beginner choice can place a learner without assessment answers.
+    var isDeclaredBeginner: Bool = false
+    var activation: LearnerActivation? = nil
+    var packIdentity: PlacementPackIdentity? = nil
 
     /// The category the evidence shows AHEAD of the other, or nil. A cleared band is
     /// a floor, not a ceiling: above A1 the bank holds little vocabulary, so a
@@ -144,6 +179,10 @@ nonisolated struct PlacementResult {
 /// then `record(_:correct:)`, and repeats until `next()` returns nil.
 nonisolated struct PlacementEngine {
     private let bank: [AssessmentQuestion]
+    let targetLanguageCode: String
+    let activation: LearnerActivation?
+    private let input: PlacementInput?
+    var packIdentity: PlacementPackIdentity? { input?.identity }
     private(set) var asked: [AssessmentQuestion] = []
     private(set) var missed: [AssessmentQuestion] = []
     private(set) var correctCount: Int = 0
@@ -177,8 +216,13 @@ nonisolated struct PlacementEngine {
 
     /// `seed` makes the staircase fully reproducible (tests, the headless driver);
     /// the app leaves it nil.
-    init(bank: [AssessmentQuestion] = AssessmentService.bank, seed: UInt64? = nil) {
-        self.bank = bank
+    init(bank: [AssessmentQuestion]? = nil, seed: UInt64? = nil,
+         targetLanguageCode: String = LanguageOffer.authoredContentLanguageCode,
+         activation: LearnerActivation? = nil, input: PlacementInput? = nil) {
+        self.bank = bank ?? (targetLanguageCode == LanguageOffer.authoredContentLanguageCode ? AssessmentService.bank : [])
+        self.targetLanguageCode = targetLanguageCode
+        self.activation = activation
+        self.input = input
         self.random = PlacementRandom(seed: seed)
     }
 
@@ -325,6 +369,9 @@ nonisolated struct PlacementEngine {
     /// fewer. Three correct answers on one concept are one step, not three. An item
     /// with no concept is its own one-item concept and steps immediately.
     mutating func record(_ q: AssessmentQuestion, correct: Bool) {
+        guard !declaredBeginner, asked.count < maxItems,
+              bank.contains(where: { $0.id == q.id }),
+              !asked.contains(where: { $0.id == q.id }) else { return }
         let firstMissOnConcept = q.conceptId.map { !missedConceptIds.contains($0) } ?? true
         asked.append(q)
         if correct {
@@ -374,13 +421,20 @@ nonisolated struct PlacementEngine {
 
     /// `items` is the Foundation content lookup used to seed a real headword for a
     /// concept whose probe was missed (see `AssessmentService.gaps(forMissed:)`);
-    /// the app takes the bundled default, tests inject synthetic content.
-    func result(items: (String) -> [FoundationItemContent] = { FoundationContentLoader.items(for: $0) }) -> PlacementResult {
+    /// the bundled lookup is available for its authored target only.
+    func result(items: ((String) -> [FoundationItemContent])? = nil) -> PlacementResult {
         if declaredBeginner {
             return PlacementResult(
                 vocabBand: 0, grammarBand: 0, estimatedLevel: .A1, isTrueBeginner: true,
-                masteredConceptIds: [], missedGaps: [], askedCount: 0, correctCount: 0
+                masteredConceptIds: [], missedGaps: [], askedCount: 0, correctCount: 0,
+                targetLanguageCode: targetLanguageCode, isDeclaredBeginner: true, activation: activation, packIdentity: packIdentity
             )
+        }
+        let lookup: (String) -> [FoundationItemContent] = { id in
+            if let input { return input.items[id] ?? [] }
+            if let items { return items(id) }
+            return targetLanguageCode == LanguageOffer.authoredContentLanguageCode
+                ? FoundationContentLoader.items(for: id) : []
         }
         let vocab = clearedBand(for: .vocabulary)
         let grammar = clearedBand(for: .grammar)
@@ -398,7 +452,11 @@ nonisolated struct PlacementEngine {
         // its category's cleared band, is seeded as (provisional) mastery; a BASE
         // concept at or below the cleared bands that was not fully probed is only an
         // inferred head start.
-        let inBand = AssessmentService.masteredConcepts(vocabBand: vocab, grammarBand: grammar, excluding: missedConcepts)
+        let taxonomy = input?.concepts ?? ConceptTaxonomy.seed()
+        let inBand = AssessmentService.masteredConcepts(
+            vocabBand: vocab, grammarBand: grammar, excluding: missedConcepts,
+            taxonomy: taxonomy, baseConceptIds: input?.baseConceptIds ?? ConceptTaxonomy.baseConceptIds
+        )
         let mastered = seededConceptIds(fullyProbed: fullyProbed, vocabBand: vocab, grammarBand: grammar)
         let inferred = inBand.filter { !fullyProbed.contains($0) }
         return PlacementResult(
@@ -407,14 +465,16 @@ nonisolated struct PlacementEngine {
             estimatedLevel: level,
             isTrueBeginner: beginner,
             masteredConceptIds: mastered,
-            missedGaps: AssessmentService.gaps(forMissed: missed, items: items),
+            missedGaps: AssessmentService.gaps(forMissed: missed, items: lookup, taxonomy: taxonomy,
+                                                 language: input?.usesBundledFallback == false ? targetLanguageCode : nil),
             askedCount: asked.count,
             correctCount: correctCount,
             seedsAreProvisional: true,
             missedConceptIds: missedConcepts.sorted(),
             inferredConceptIds: inferred,
             askedCounts: askedCounts,
-            lowestMissedBand: lowestMissed
+            lowestMissedBand: lowestMissed,
+            targetLanguageCode: targetLanguageCode, activation: activation, packIdentity: packIdentity
         )
     }
 
@@ -442,7 +502,7 @@ nonisolated struct PlacementEngine {
     /// cleared band was read from; anything outside grammar and vocabulary is never
     /// seeded, as a text test cannot judge it.
     private func seededConceptIds(fullyProbed: Set<String>, vocabBand: Int, grammarBand: Int) -> [String] {
-        let levels = Dictionary(ConceptTaxonomy.seed().map { ($0.id, $0.cefrLevel) }, uniquingKeysWith: { a, _ in a })
+        let levels = Dictionary((input?.concepts ?? ConceptTaxonomy.seed()).map { ($0.id, $0.cefrLevel) }, uniquingKeysWith: { a, _ in a })
         return fullyProbed.filter { cid in
             guard let level = levels[cid],
                   let category = asked.first(where: { $0.conceptId == cid })?.category else { return false }
@@ -531,9 +591,11 @@ nonisolated enum AssessmentService {
     /// this list: the base concepts here that were not fully probed. The mastered
     /// tier is read from the evidence instead, and is not limited to the base set
     /// (`PlacementEngine.seededConceptIds`, firstrun-10-1).
-    static func masteredConcepts(vocabBand: Int, grammarBand: Int, excluding missed: Set<String> = []) -> [String] {
-        ConceptTaxonomy.seed().compactMap { concept in
-            guard ConceptTaxonomy.baseConceptIds.contains(concept.id), !missed.contains(concept.id) else { return nil }
+    static func masteredConcepts(vocabBand: Int, grammarBand: Int, excluding missed: Set<String> = [],
+                                 taxonomy: [Concept] = ConceptTaxonomy.seed(),
+                                 baseConceptIds: Set<String> = ConceptTaxonomy.baseConceptIds) -> [String] {
+        taxonomy.compactMap { concept in
+            guard baseConceptIds.contains(concept.id), !missed.contains(concept.id) else { return nil }
             let conceptBand = bandForLevel(concept.cefrLevel)
             switch concept.category {
             case .vocabulary:
@@ -614,8 +676,12 @@ nonisolated enum AssessmentService {
     /// shipped bank with no band-2 vocabulary at all — an A2-level learner then read
     /// "Vocabulary: Just starting" and was seeded as a knower less often than an
     /// A1-only one.
-    static func placementBank(concepts: [Concept], probes: (String) -> [FoundationProbeContent]) -> [AssessmentQuestion] {
+    static func placementBank(concepts: [Concept],
+                              targetLanguageCode: String = LanguageOffer.authoredContentLanguageCode,
+                              includeBundledFallback: Bool = true,
+                              probes: (String) -> [FoundationProbeContent]) -> [AssessmentQuestion] {
         let content = contentBank(concepts: concepts, probes: probes)
+        guard includeBundledFallback, targetLanguageCode == LanguageOffer.authoredContentLanguageCode else { return content }
         let coveredConcepts = Set(content.compactMap { $0.conceptId })
         let coveredBands = Set(content.map { BandKey(category: $0.category, band: $0.band) })
         let fallback = bank.filter { q in
@@ -652,7 +718,9 @@ nonisolated enum AssessmentService {
     /// `missedConceptIds`, so it is excluded from the mastery seeds and — when it is
     /// a base concept — the first-run Foundation slice teaches it anyway.
     static func gaps(forMissed missed: [AssessmentQuestion], now: Date = Date(),
-                     items: (String) -> [FoundationItemContent] = { FoundationContentLoader.items(for: $0) }) -> [GapItem] {
+                     items: (String) -> [FoundationItemContent] = { FoundationContentLoader.items(for: $0) },
+                     taxonomy: [Concept] = ConceptTaxonomy.seed(), language: String? = nil) -> [GapItem] {
+        let taxonomyConcepts = Dictionary(taxonomy.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
         var result: [GapItem] = []
         var seenHeadwords = Set<String>()
         var seededConcepts = Set<String>()
@@ -679,8 +747,8 @@ nonisolated enum AssessmentService {
                 }
                 continue
             }
-            guard let cid = q.conceptId, !seededConcepts.contains(cid) else { continue }
-            seededConcepts.insert(cid)
+            guard let cid = q.conceptId, seededConcepts.insert(cid).inserted else { continue }
+            let concept = language == nil ? nil : taxonomyConcepts[cid]
             let content = items(cid)
             var taken = 0
             for (idx, item) in content.enumerated() where taken < Tuning.placementMissSeedItems {
@@ -689,18 +757,17 @@ nonisolated enum AssessmentService {
                 guard !seenHeadwords.contains(key) else { continue }
                 seenHeadwords.insert(key)
                 result.append(FoundationContentLoader.gap(from: item, conceptId: cid, index: idx,
-                                                          category: q.category, level: q.level,
+                                                          category: concept?.category ?? q.category,
+                                                          level: concept?.cefrLevel ?? q.level,
                                                           difficulty: .hard, now: now))
                 taken += 1
             }
         }
+        if let language {
+            for index in result.indices { result[index].language = language }
+        }
         return result
     }
-
-    /// The taxonomy's concepts by id: a missed hand item files under its concept's
-    /// category and level, not the placement item's (firstrun-11-5).
-    private static let taxonomyConcepts: [String: Concept] = Dictionary(
-        ConceptTaxonomy.seed().map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
 
     /// A gap built from a hand-bank placement item the learner missed (a real
     /// headword → meaning pair) whose concept has no content item for it. It files

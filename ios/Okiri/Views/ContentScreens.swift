@@ -22,6 +22,8 @@ import Translation
 
 struct ReaderView: View {
     let piece: ReadingPiece
+    var contextualSource: ContextualCaptureSource? = nil
+    var contextualGloss: ((ContextualCaptureSelection) -> ReviewedCaptureGloss?)? = nil
     var body: some View {
         WordReader(
             title: piece.title,
@@ -37,7 +39,10 @@ struct ReaderView: View {
                 regionLabel: piece.region.label,
                 regionEmoji: piece.region.flag,
                 readingMinutes: piece.minutes
-            )
+            ),
+            contextualSource: contextualSource,
+            contextualGloss: contextualGloss,
+            itemID: piece.id
         )
     }
 }
@@ -59,8 +64,12 @@ struct ArticleReaderView: View {
     /// The feed the article was opened from; nil from Read (no card to save or follow).
     var feedModel: FeedModel? = nil
     var sourceItem: FeedItem? = nil
+    var contextualSource: ContextualCaptureSource? = nil
+    var contextualGloss: ((ContextualCaptureSelection) -> ReviewedCaptureGloss?)? = nil
+    var startsPrepared = false
 
     @Environment(AppStore.self) private var store
+    @Environment(\.dismiss) private var dismiss
     @State private var rewrites = NewsRewriteClient()
     /// The level version shown in place of the opened article (nil: the opened one).
     @State private var version: NewsArticle? = nil
@@ -68,6 +77,7 @@ struct ArticleReaderView: View {
     @State private var media: NewsArticle? = nil
     @State private var pendingLevel: CEFRLevel? = nil
     @State private var failedLevel: CEFRLevel? = nil
+    @State private var readingSince = Date()
 
     private var current: NewsArticle {
         let shown = version ?? article
@@ -90,6 +100,19 @@ struct ArticleReaderView: View {
     }
 
     var body: some View {
+        if startsPrepared, version == nil, feedModel?.preparedArticleIsCurrent(article) != true {
+            ContentUnavailableView("Article unavailable", systemImage: "doc.text")
+                .toolbar {
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button("Close") { dismiss() }
+                    }
+                }
+        } else {
+            reader
+        }
+    }
+
+    private var reader: some View {
         WordReader(
             title: current.title,
             level: current.level,
@@ -99,15 +122,23 @@ struct ArticleReaderView: View {
             sourceTab: "read",
             meta: ArticleMeta(article: current),
             feed: feedContext,
-            levelSwitch: levelSwitch
+            levelSwitch: levelSwitch,
+            contextualSource: contextualSource,
+            contextualGloss: contextualGloss,
+            itemID: current.id, scriptLocator: current.reviewedScriptLocator
         )
         .task { await loadMedia() }
+        .onAppear { readingSince = Date() }
+        .onChange(of: current.body) { readingSince = Date() }
+        .onDisappear {
+            if startsPrepared, version == nil { feedModel?.notePreparedArticleRead(current, since: readingSince) }
+        }
     }
 
     /// A card carries only its lead photo: ask for the story's level version once, for the
     /// photos inside the text and the sources. Silent on any failure.
     private func loadMedia() async {
-        guard Tuning.articleFetchMediaOnOpen, media == nil, !article.hasInlineImages,
+        guard !startsPrepared, Tuning.articleFetchMediaOnOpen, media == nil, !article.hasInlineImages,
               let feedModel, let item = sourceItem ?? feedModel.item(id: article.id) else { return }
         media = await rewrites.levelArticle(for: item, level: article.level, store: store,
                                             language: feedModel.language)
@@ -129,6 +160,7 @@ struct ArticleReaderView: View {
             let fetched = await rewrites.levelArticle(for: context.item, level: level, store: store,
                                                       language: context.model.language)
             pendingLevel = nil
+            guard !Task.isCancelled, context.model.isCurrentActivation else { return }
             if let fetched {
                 version = fetched
                 if media == nil, fetched.hasInlineImages { media = fetched }
@@ -166,6 +198,8 @@ private struct GlossTarget: Identifiable {
     let id = UUID()
     let term: String
     let context: String
+    var selection: ContextualCaptureSelection? = nil
+    var captureAccess: LibraryAccess? = nil
 }
 
 /// Drawing values for the reader's cards and the word sheet (design tokens; the
@@ -178,15 +212,24 @@ private enum ReaderLayout {
 
 /// A normal swipe exceeds the movement tolerance before the hold begins, leaving
 /// scrolling to the reader. A stationary press can then drag across nearby words.
-private struct ReaderPhrasePress: UIGestureRecognizerRepresentable {
+struct ReaderPhrasePress: UIGestureRecognizerRepresentable {
+    var cancelsTouchesInView = false
+    /// False leaves the recogniser installed but inert, so only the subviews' own gestures run
+    /// (what `GestureMask.subviews` does for a SwiftUI gesture; a representable takes no mask).
+    var isEnabled = true
     let action: (UIGestureRecognizer.State, CGPoint) -> Void
 
     func makeUIGestureRecognizer(context: Context) -> UILongPressGestureRecognizer {
         let press = UILongPressGestureRecognizer()
         press.minimumPressDuration = Tuning.readerPhraseHoldSeconds
         press.allowableMovement = 8
-        press.cancelsTouchesInView = false
+        press.cancelsTouchesInView = cancelsTouchesInView
+        press.isEnabled = isEnabled
         return press
+    }
+
+    func updateUIGestureRecognizer(_ recognizer: UILongPressGestureRecognizer, context: Context) {
+        recognizer.isEnabled = isEnabled
     }
 
     func handleUIGestureRecognizerAction(_ recognizer: UILongPressGestureRecognizer, context: Context) {
@@ -222,10 +265,23 @@ struct WordReader: View {
     var feed: ArticleFeedContext? = nil
     /// Read the story at another level, when it offers that.
     var levelSwitch: ArticleLevelSwitch? = nil
+    var contextualSource: ContextualCaptureSource? = nil
+    var contextualGloss: ((ContextualCaptureSelection) -> ReviewedCaptureGloss?)? = nil
+    var itemID: String? = nil
+    var scriptLocator: ReviewedScriptMediaLocator? = nil
 
     // Selection state
+    private struct ReviewedReaderLoad: Hashable {
+        let itemID: String?
+        let original: [UInt8]
+        let locator: ReviewedScriptMediaLocator?
+        let access: LibraryAccess
+    }
+
     @State private var target: GlossTarget? = nil
+    @State private var reviewedSelectionTask: Task<Void, Never>? = nil
     @State private var savedTerms: Set<String> = []
+    @State private var accessibleAnchor: Int? = nil
     @State private var selectionMode = false
     @State private var anchorId: Int? = nil
     @State private var focusId: Int? = nil
@@ -239,6 +295,31 @@ struct WordReader: View {
     @State private var zoomed: ArticleImage? = nil
 
     private var blocks: [ContentBlock] { Self.parse(text) }
+
+    private var scriptRoute: ReviewedScriptRoute? { itemID.map { .reader(itemID: $0) } }
+
+    private var scriptSurface: ReviewedScriptSurface? {
+        guard let scriptRoute, let current = store.reviewedScriptSurface(for: scriptRoute),
+              current.locator == scriptLocator else { return nil }
+        return current
+    }
+
+    private var allowsLegacyLookup: Bool {
+        store.currentTargetLanguage.code == "fr" && contextualSource == nil && scriptLocator == nil &&
+            scriptRoute.map { !store.managesReviewedScriptRoute($0) } != false
+    }
+
+    private var selectableReading: ContextualCaptureSource? {
+        let reviewed = store.reviewedScriptPackVersion.flatMap {
+            scriptSurface?.selectionSource(activeTarget: store.currentTargetLanguage.code, activePack: $0)
+        }
+        guard let source = reviewed ?? contextualSource, source.scope == .personal,
+              let itemID, source.itemID.utf8.elementsEqual(itemID.utf8),
+              source.targetLanguageCode.utf8.elementsEqual(store.currentTargetLanguage.code.utf8),
+              source.cues.map(\.text).joined(separator: "\n").utf8.elementsEqual(text.utf8)
+        else { return nil }
+        return source
+    }
     /// The words this piece offers to look up and save. The rule lives in the
     /// engine (`KeyVocabulary`): elisions split off, names dropped — a chip is
     /// one tap from a deck card, so it has to be a headword (read-4-1).
@@ -277,7 +358,27 @@ struct WordReader: View {
         .toolbar(.hidden, for: .navigationBar)
         // The story is read aloud from inside this screen; leaving it must not
         // leave a five-paragraph narration playing over the rest of the app.
-        .onDisappear { NaturalVoice.shared.stop() }
+        .onDisappear {
+            reviewedSelectionTask?.cancel()
+            NaturalVoice.shared.stop()
+        }
+        .onChange(of: text) { _, _ in clearSelection() }
+        .onChange(of: store.currentTargetLanguage.code) { _, _ in clearSelection() }
+        .onChange(of: store.learnerActivation) { _, _ in clearSelection() }
+        .onChange(of: selectableReading) { _, _ in clearSelection() }
+        .onChange(of: selectableReading?.revisionIdentity) { _, _ in clearSelection() }
+        .task(id: ReviewedReaderLoad(itemID: itemID, original: Array(text.utf8),
+                                     locator: scriptLocator, access: store.personalLibraryAccess)) {
+            guard let itemID, let scriptLocator,
+                  let surface = scriptLocator.readerSurface(itemID: itemID, original: text,
+                                                            access: store.personalLibraryAccess) else { return }
+            store.setReviewedScriptSurface(surface, for: surface.route)
+        }
+        .task(id: scriptSurface?.id) {
+            if scriptSurface != nil, let scriptRoute {
+                await store.loadReviewedScriptSurface(for: scriptRoute)
+            }
+        }
         .sheet(item: $target) { t in glossSheet(t) }
         .fullScreenCover(item: $zoomed) { image in ArticleImageViewer(image: image) }
     }
@@ -297,10 +398,12 @@ struct WordReader: View {
             // ("le matin" for "matin") once the gloss shows the meanings agree
             // (read-10-5, read-11-5).
             alreadySaved: savedTerms.contains(t.term.lowercased())
-                || KeyVocabulary.isSaved(t.term, in: store.savedHeadwordKeys())
-        ) {
-            savedTerms.insert(t.term.lowercased())
-        }
+                || KeyVocabulary.isSaved(t.term, in: store.savedHeadwordKeys()),
+            onSave: { savedTerms.insert(t.term.lowercased()) },
+            selection: t.selection,
+            captureAccess: t.captureAccess,
+            reviewedGloss: t.selection.flatMap { contextualGloss?($0) }
+        )
         .presentationDetents([.medium, .large])
         .presentationDragIndicator(.visible)
         .presentationContentInteraction(.scrolls)
@@ -367,10 +470,27 @@ struct WordReader: View {
         if pageBlocks.isEmpty {
             emptyBody.articleColumn().padding(.top, Space.xl)
         } else {
-            hintRow.articleColumn().padding(.top, Space.lg).padding(.bottom, Space.xl)
-            articleBody(page, blocks: pageBlocks)
+            if let source = selectableReading {
+                ContextualCaptureText(
+                    source: source,
+                    font: bodyFont(MagazineType.body, weight: .regular),
+                    foreground: Theme.text,
+                    onSelection: openSelection
+                )
+                .articleColumn()
+                .padding(.vertical, Space.xl)
+            } else if allowsLegacyLookup {
+                hintRow.articleColumn().padding(.top, Space.lg).padding(.bottom, Space.xl)
+                articleBody(page, blocks: pageBlocks)
+            } else {
+                Text(text)
+                    .font(bodyFont(MagazineType.body, weight: .regular))
+                    .foregroundStyle(Theme.text)
+                    .articleColumn()
+                    .padding(.vertical, Space.xl)
+            }
             if meta.isExcerpt { excerptNote.articleColumn().padding(.bottom, Space.xl) }
-            keyVocabSection.articleColumn()
+            if allowsLegacyLookup { keyVocabSection.articleColumn() }
         }
         if !savedTerms.isEmpty { savedFooter.articleColumn().padding(.top, Space.xl) }
         ArticleFooterView(meta: meta, tint: tint, feed: feed)
@@ -651,7 +771,14 @@ struct WordReader: View {
         let control = wordView
             .onTapGesture { handleTap(token: token) }
             .accessibilityAddTraits(.isButton)
-            .accessibilityHint("Opens the translation")
+            .accessibilityHint("Opens the translation. Use actions to select a phrase.")
+            .accessibilityAction(named: Text("Start phrase here")) { accessibleAnchor = token.id }
+            .accessibilityAction(named: Text("End phrase here")) {
+                guard let start = accessibleAnchor, let span = selectableSpan(containing: start) else { return }
+                let end = clampedFocus(anchor: start, candidate: token.id, within: span)
+                accessibleAnchor = nil
+                presentSelection(from: start, to: end)
+            }
         // The underline that marks a saved word gets said in words — but only
         // for saved words, so the reader is not read out as a wall of values.
         if !lookupable {
@@ -780,7 +907,7 @@ struct WordReader: View {
                 anchorSpan = span
             }
         } else if let anchor = anchorId {
-            let clamped = clampedFocus(anchor: anchor, candidate: id)
+            let clamped = clampedFocus(anchor: anchor, candidate: id, within: anchorSpan ?? anchor...anchor)
             if focusId != clamped {
                 Haptics.tap()
                 withAnimation(Theme.motion(.easeOut(duration: 0.12), reduceMotion: reduceMotion)) { focusId = clamped }
@@ -790,8 +917,7 @@ struct WordReader: View {
 
     /// How far the highlight may reach from `anchor` toward `candidate`: inside
     /// the anchor's own sentence and no wider than `Tuning.maxCaptureWords`.
-    private func clampedFocus(anchor: Int, candidate: Int) -> Int {
-        let span = anchorSpan ?? anchor...anchor
+    private func clampedFocus(anchor: Int, candidate: Int, within span: ClosedRange<Int>) -> Int {
         let inParagraph = min(max(candidate, span.lowerBound), span.upperBound)
         let reach = max(0, Tuning.maxCaptureWords - 1)
         return inParagraph > anchor ? min(inParagraph, anchor + reach) : max(inParagraph, anchor - reach)
@@ -821,8 +947,12 @@ struct WordReader: View {
         guard selectionMode, let a = anchorId, let f = focusId else {
             endSelection(); return
         }
-        let lo = min(a, f), hi = max(a, f)
         endSelection()
+        presentSelection(from: a, to: f)
+    }
+
+    private func presentSelection(from start: Int, to end: Int) {
+        let lo = min(start, end), hi = max(start, end)
         // A one-word selection is a tap by another name and takes the same
         // headword rule; a phrase is kept exactly as it was swept.
         if lo == hi, let hit = token(withId: lo) {
@@ -880,6 +1010,35 @@ struct WordReader: View {
             context = SentenceExtractor.sentence(containing: clean, in: text)
         }
         target = GlossTarget(term: clean, context: context)
+    }
+
+    private func openSelection(_ selection: ContextualCaptureSelection) {
+        reviewedSelectionTask?.cancel()
+        if let route = selection.reviewedRoute, let cue = selection.spans.first?.reviewedReference,
+           store.reviewedScriptSurface(for: route)?.locator != nil {
+            reviewedSelectionTask = Task { @MainActor in
+                let current = await store.loadReviewedScriptSurface(for: route, onlyCue: cue)
+                guard current, !Task.isCancelled else { return }
+                showSelection(selection)
+            }
+        } else {
+            showSelection(selection)
+        }
+    }
+
+    private func showSelection(_ selection: ContextualCaptureSelection) {
+        guard selectableReading?.validates(selection) == true else { return }
+        Haptics.select()
+        target = GlossTarget(term: selection.surfaceForm,
+                             context: selection.spans.map(\.sourceText).joined(separator: " "),
+                             selection: selection, captureAccess: store.libraryAccess(in: selection.scope))
+    }
+
+    private func clearSelection() {
+        reviewedSelectionTask?.cancel()
+        endSelection()
+        accessibleAnchor = nil
+        target = nil
     }
 
     private func endSelection() {
@@ -1046,12 +1205,31 @@ struct GlossSheet: View {
     var sourceLevel: CEFRLevel? = nil
     let alreadySaved: Bool
     var onSave: () -> Void
+    var selection: ContextualCaptureSelection? = nil
+    var captureAccess: LibraryAccess? = nil
+    var reviewedGloss: ReviewedCaptureGloss? = nil
 
     @State private var deviceTranslation: TranslationSession.Configuration?
-    @State private var lookup: LookupState = .loading
+    @State private var legacyLookup: LookupState = .loading
+
+    private var currentReviewedGloss: ReviewedCaptureGloss? {
+        guard let selection else { return nil }
+        return store.reviewedContextualGloss(for: selection, access: captureAccess, reviewed: reviewedGloss)
+    }
+
+    private var lookup: LookupState {
+        guard selection != nil else { return legacyLookup }
+        return currentReviewedGloss.map { .loaded($0.gloss) } ?? .failed(.notConfigured)
+    }
     @State private var attempt = 0
     @State private var note = ""
     @State private var path: [WordRoute] = []
+    /// Term links push a word page only for a plain lookup, never for a reviewed
+    /// selection (no closure ternary in the view: it crashes Xcode's type checker).
+    private var termTapAction: ((String) -> Void)? {
+        guard selection == nil else { return nil }
+        return { term in path.append(WordRoute(term: term, context: "")) }
+    }
 
     var body: some View {
         NavigationStack(path: $path) {
@@ -1072,6 +1250,18 @@ struct GlossSheet: View {
     /// What Save would store right now: the gloss (with the learner's note), or —
     /// after a failed lookup — the bare word with its sentence for later.
     private var draft: CaptureDraft? {
+        if let selection {
+            guard let captureAccess, store.canSaveContextualSelection(selection, access: captureAccess) else { return nil }
+            let result: GlossLookup
+            switch lookup {
+            case .loading: return nil
+            case .loaded(let gloss): result = .gloss(gloss)
+            case .failed(let reason): result = .unavailable(reason)
+            }
+            return CaptureBuilder.contextualDraft(selection: selection, access: captureAccess,
+                sourceType: .reading, sourceTab: sourceTab, lookup: result, reviewed: currentReviewedGloss,
+                sourceLevel: sourceLevel, note: note)
+        }
         switch lookup {
         case .loading:
             return nil
@@ -1111,11 +1301,11 @@ struct GlossSheet: View {
             do {
                 let result = try await session.translate(term)
                 guard !Task.isCancelled else { return }
-                guard !result.targetText.isEmpty else { lookup = .failed(.serviceError); return }
-                lookup = .loaded(WordGloss(term: term, translation: result.targetText, explanation: "",
+                guard !result.targetText.isEmpty else { legacyLookup = .failed(.serviceError); return }
+                legacyLookup = .loaded(WordGloss(term: term, translation: result.targetText, explanation: "",
                                            example: "", exampleTranslation: ""))
             } catch {
-                if !Task.isCancelled { lookup = .failed(.serviceError) }
+                if !Task.isCancelled { legacyLookup = .failed(.serviceError) }
             }
         }
     }
@@ -1124,15 +1314,19 @@ struct GlossSheet: View {
         HStack(alignment: .top, spacing: 10) {
             VStack(alignment: .leading, spacing: 3) {
                 Text(term)
+                    .accessibilityIdentifier("reader-gloss-term")
                     .scaledSerifDisplay(term.count > 22 ? 22 : 28, weight: .bold)
                     .foregroundStyle(Theme.primaryText)
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityAddTraits(.isHeader)
+                if let selection, let reading = store.reviewedScriptReading(for: selection) {
+                    Text(reading).font(.subheadline).foregroundStyle(Theme.textSecondary)
+                }
                 if let g = lookup.gloss, !g.pronunciation.isEmpty {
                     PhoneticLine(text: g.pronunciation)
                 }
             }
-            SpeakButton(text: term, size: 38)
+            if selection == nil { SpeakButton(text: term, size: 38) }
             Spacer()
         }
     }
@@ -1144,8 +1338,20 @@ struct GlossSheet: View {
                 Text(g.translation).font(.headline).foregroundStyle(Theme.text)
                     .fixedSize(horizontal: false, vertical: true)
             }
-            GlossRichDetail(gloss: g, accent: Theme.primary, onTermTap: { path.append(WordRoute(term: $0, context: "")) })
-            if !g.example.isEmpty {
+            GlossRichDetail(gloss: g, accent: Theme.primary, onTermTap: termTapAction)
+            if let reviewedGloss = currentReviewedGloss,
+               !reviewedGloss.sense.examples.isEmpty {
+                DisclosureGroup("Reviewed examples") {
+                    ForEach(reviewedGloss.sense.examples, id: \.id) { example in
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text(example.text).font(.body)
+                            Text(example.translation).font(.subheadline).foregroundStyle(Theme.textSecondary)
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(.vertical, Space.sm)
+                    }
+                }
+            } else if selection == nil, !g.example.isEmpty {
                 VStack(alignment: .leading, spacing: 6) {
                     HStack(spacing: 8) {
                         Text("Example").font(.caption.weight(.bold)).foregroundStyle(Theme.secondary)
@@ -1206,6 +1412,7 @@ struct GlossSheet: View {
     /// WITH THE SAME MEANING: "matin" (morning) is the deck's "le matin"
     /// (read-10-5), "été" (been) is not its "l'été" (summer) (read-11-5).
     private var isAlreadySaved: Bool {
+        if selection != nil { return draft.map { store.isCaptureSaved($0) } ?? false }
         if alreadySaved { return true }
         guard let gloss = lookup.gloss else { return false }
         let saved = store.savedHeadwordMeanings()
@@ -1214,7 +1421,8 @@ struct GlossSheet: View {
     }
 
     private func loadGloss() async {
-        lookup = .loading
+        guard selection == nil else { return }
+        legacyLookup = .loading
         let source = store.activeLanguageCode
         let target = store.currentLanguagePair.native.code
         let result: GlossLookup
@@ -1233,7 +1441,7 @@ struct GlossSheet: View {
             }
             return
         }
-        lookup = LookupState(result)
+        legacyLookup = LookupState(result)
         // A successful lookup proves the service is reachable: fill in any
         // captures that were saved offline (E4).
         if case .gloss = result, !store.pendingTranslations.isEmpty {

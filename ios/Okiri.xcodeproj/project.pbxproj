@@ -25,12 +25,21 @@
 			remoteGlobalIDString = 105FC5792E9EAD3100EA8BCF;
 			remoteInfo = Okiri;
 		};
+		4B1D5000000000000000000D /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 105FC5722E9EAD3100EA8BCF /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 4B1D50000000000000000005;
+			remoteInfo = OkiriKids;
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
 		105FC57A2E9EAD3100EA8BCF /* Okiri.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Okiri.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		105FC5892E9EAD3200EA8BCF /* OkiriTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = OkiriTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		105FC5932E9EAD3200EA8BCF /* OkiriUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = OkiriUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		4B1D50000000000000000001 /* OkiriKids.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = OkiriKids.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		4B1D50000000000000000002 /* OkiriKidsTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = OkiriKidsTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -56,6 +65,20 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		4B1D50000000000000000008 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4B1D5000000000000000000B /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -74,6 +97,16 @@
 			path = OkiriUITests;
 			sourceTree = "<group>";
 		};
+		4B1D50000000000000000003 /* OkiriKids */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = OkiriKids;
+			sourceTree = "<group>";
+		};
+		4B1D50000000000000000004 /* OkiriKidsTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = OkiriKidsTests;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXGroup section */
@@ -83,6 +116,8 @@
 				105FC57C2E9EAD3100EA8BCF /* Okiri */,
 				105FC58C2E9EAD3200EA8BCF /* OkiriTests */,
 				105FC5962E9EAD3200EA8BCF /* OkiriUITests */,
+				4B1D50000000000000000003 /* OkiriKids */,
+				4B1D50000000000000000004 /* OkiriKidsTests */,
 				105FC57B2E9EAD3100EA8BCF /* Products */,
 			);
 			sourceTree = "<group>";
@@ -93,6 +128,8 @@
 				105FC57A2E9EAD3100EA8BCF /* Okiri.app */,
 				105FC5892E9EAD3200EA8BCF /* OkiriTests.xctest */,
 				105FC5932E9EAD3200EA8BCF /* OkiriUITests.xctest */,
+				4B1D50000000000000000001 /* OkiriKids.app */,
+				4B1D50000000000000000002 /* OkiriKidsTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -169,6 +206,51 @@
 			productReference = 105FC5932E9EAD3200EA8BCF /* OkiriUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
 		};
+		4B1D50000000000000000005 /* OkiriKids */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4B1D5000000000000000000F /* Build configuration list for PBXNativeTarget "OkiriKids" */;
+			buildPhases = (
+				4B1D50000000000000000007 /* Sources */,
+				4B1D50000000000000000008 /* Frameworks */,
+				4B1D50000000000000000009 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				4B1D50000000000000000003 /* OkiriKids */,
+			);
+			name = OkiriKids;
+			packageProductDependencies = (
+			);
+			productName = OkiriKids;
+			productReference = 4B1D50000000000000000001 /* OkiriKids.app */;
+			productType = "com.apple.product-type.application";
+		};
+		4B1D50000000000000000006 /* OkiriKidsTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4B1D50000000000000000010 /* Build configuration list for PBXNativeTarget "OkiriKidsTests" */;
+			buildPhases = (
+				4B1D5000000000000000000A /* Sources */,
+				4B1D5000000000000000000B /* Frameworks */,
+				4B1D5000000000000000000C /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				4B1D5000000000000000000E /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				4B1D50000000000000000004 /* OkiriKidsTests */,
+			);
+			name = OkiriKidsTests;
+			packageProductDependencies = (
+			);
+			productName = OkiriKidsTests;
+			productReference = 4B1D50000000000000000002 /* OkiriKidsTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -190,6 +272,13 @@
 						CreatedOnToolsVersion = 26.0;
 						TestTargetID = 105FC5792E9EAD3100EA8BCF;
 					};
+					4B1D50000000000000000005 = {
+						CreatedOnToolsVersion = 26.0;
+					};
+					4B1D50000000000000000006 = {
+						CreatedOnToolsVersion = 26.0;
+						TestTargetID = 4B1D50000000000000000005;
+					};
 				};
 			};
 			buildConfigurationList = 105FC5752E9EAD3100EA8BCF /* Build configuration list for PBXProject "Okiri" */;
@@ -209,6 +298,8 @@
 				105FC5792E9EAD3100EA8BCF /* Okiri */,
 				105FC5882E9EAD3200EA8BCF /* OkiriTests */,
 				105FC5922E9EAD3200EA8BCF /* OkiriUITests */,
+				4B1D50000000000000000005 /* OkiriKids */,
+				4B1D50000000000000000006 /* OkiriKidsTests */,
 			);
 			packageReferences = (
 				XX20EB7F6EA71E9F2E096CXX /* XCRemoteSwiftPackageReference "supabase-swift" */,
@@ -232,6 +323,20 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		105FC5912E9EAD3200EA8BCF /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4B1D50000000000000000009 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4B1D5000000000000000000C /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -262,6 +367,20 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		4B1D50000000000000000007 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4B1D5000000000000000000A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -274,6 +393,11 @@
 			isa = PBXTargetDependency;
 			target = 105FC5792E9EAD3100EA8BCF /* Okiri */;
 			targetProxy = 105FC5942E9EAD3200EA8BCF /* PBXContainerItemProxy */;
+		};
+		4B1D5000000000000000000E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 4B1D50000000000000000005 /* OkiriKids */;
+			targetProxy = 4B1D5000000000000000000D /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -557,6 +681,128 @@
 			};
 			name = Release;
 		};
+		4B1D50000000000000000011 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Okiri Kids";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "A grown-up turned on speaking games. Okiri Kids listens on this device while your child says one word. Nothing is recorded, stored or sent anywhere.";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Speaking games check one practice word on this device only. No audio or text leaves the device.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UIUserInterfaceStyle = Light;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = app.rork.apgxcsnbqfp5hbx27xamf.kids;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "OKIRI_KIDS $(inherited)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		4B1D50000000000000000012 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Okiri Kids";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "A grown-up turned on speaking games. Okiri Kids listens on this device while your child says one word. Nothing is recorded, stored or sent anywhere.";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Speaking games check one practice word on this device only. No audio or text leaves the device.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UIUserInterfaceStyle = Light;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = app.rork.apgxcsnbqfp5hbx27xamf.kids;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "OKIRI_KIDS $(inherited)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		4B1D50000000000000000013 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = app.rork.apgxcsnbqfp5hbx27xamf.kids.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/OkiriKids.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/OkiriKids";
+			};
+			name = Debug;
+		};
+		4B1D50000000000000000014 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = app.rork.apgxcsnbqfp5hbx27xamf.kids.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/OkiriKids.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/OkiriKids";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -592,6 +838,24 @@
 			buildConfigurations = (
 				105FC5A42E9EAD3200EA8BCF /* Debug */,
 				105FC5A52E9EAD3200EA8BCF /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		4B1D5000000000000000000F /* Build configuration list for PBXNativeTarget "OkiriKids" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4B1D50000000000000000011 /* Debug */,
+				4B1D50000000000000000012 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		4B1D50000000000000000010 /* Build configuration list for PBXNativeTarget "OkiriKidsTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4B1D50000000000000000013 /* Debug */,
+				4B1D50000000000000000014 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

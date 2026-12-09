@@ -332,7 +332,7 @@ nonisolated enum LessonQuestionParser {
             let english = matchesGloss(statement, of: gap) ? statement : gap.englishTranslation
             var explanation = "\(expected) — \(english)"
             if let note { explanation += "\n\(note)" }
-            return LessonQuestion(gap: gap, kind: .translation, prompt: "Translate to French:",
+            return LessonQuestion(gap: gap, kind: .translation, prompt: LessonQuestion.translationPrompt,
                                   correctAnswer: expected, statement: english,
                                   hint: nil, explanation: explanation)
 

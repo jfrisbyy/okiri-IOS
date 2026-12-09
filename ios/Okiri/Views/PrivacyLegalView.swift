@@ -13,9 +13,12 @@
 import SwiftUI
 
 struct PrivacyLegalView: View {
+    @Environment(AppStore.self) private var store
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
     @State private var aiAllowed = PrivacyStore.shared.consents.hasCurrentAIConsent
+    @State private var recordingDeletionOwner: String?
+    @State private var recordingDeletionFailed = false
 
     private enum Layout {
         static let gutter: CGFloat = 20
@@ -43,6 +46,23 @@ struct PrivacyLegalView: View {
             }
         }
         .task { await AIConsentSync.flushPendingWithdrawal() }
+        .confirmationDialog("Delete all private speaking journals?", isPresented: Binding(
+            get: { recordingDeletionOwner != nil },
+            set: { if !$0 { recordingDeletionOwner = nil } }
+        ), titleVisibility: .visible) {
+            Button("Delete journals", role: .destructive) {
+                guard let owner = recordingDeletionOwner, owner == store.speakJournalContext.ownerID else { return }
+                Task {
+                    do { try await SpeakArchive.shared.deleteAll(ownerID: owner) }
+                    catch { recordingDeletionFailed = true }
+                }
+            }
+        } message: {
+            Text("This removes your journal recordings, transcripts and recaps from this device.")
+        }
+        .alert("Couldn’t delete your journals", isPresented: $recordingDeletionFailed) {
+            Button("OK", role: .cancel) {}
+        }
     }
 
     // MARK: Privacy
@@ -61,6 +81,14 @@ struct PrivacyLegalView: View {
                     .scaledFont(13)
                     .foregroundStyle(Theme.textSecondary)
                     .fixedSize(horizontal: false, vertical: true)
+                Divider()
+                Text(AIConsentCopy.journalStorage)
+                    .scaledFont(13)
+                    .foregroundStyle(Theme.textSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                Button("Delete all journal recordings", role: .destructive) {
+                    recordingDeletionOwner = store.speakJournalContext.ownerID
+                }
             }
             .padding(16)
             .frame(maxWidth: .infinity, alignment: .leading)

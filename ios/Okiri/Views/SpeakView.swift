@@ -17,6 +17,7 @@
 //  screen is up is `SpeakScreen.stage` (view-free, harness-tested).
 //
 
+import Combine
 import Foundation
 import SwiftUI
 import UIKit
@@ -25,6 +26,7 @@ struct SpeakView: View {
     /// Closes Speak back to Home (UX-03), drawn in Speak's own header beside the
     /// title: the section's one way out, as in Read and My words.
     let onClose: () -> Void
+    private let suppliedPromptIsCustom: Bool
 
     /// `initialPrompt` opens Speak straight into that prompt in Guided mode (the
     /// feed's speak card); without one Speak opens in Free mode as before.
@@ -34,7 +36,8 @@ struct SpeakView: View {
         _mode = State(initialValue: entry.guided ? Mode.guided : Mode.free)
         _categoryIndex = State(initialValue: entry.categoryIndex)
         _promptIndex = State(initialValue: entry.promptIndex)
-        _customPrompt = State(initialValue: entry.customPrompt)
+        _suppliedPrompt = State(initialValue: entry.suppliedPrompt)
+        suppliedPromptIsCustom = entry.customPrompt != nil
     }
 
     @Environment(AppStore.self) private var store
@@ -43,16 +46,19 @@ struct SpeakView: View {
     /// The app leaving the foreground stops microphone capture (no background
     /// audio mode), so the recording has to stop with it (talkmedia-4-3).
     @Environment(\.scenePhase) private var scenePhase
+    #if DEBUG
+    @Environment(\.speakJournalReplay) private var recognitionReplay
+    #endif
     /// The mic and its ring are chrome: they grow with the text size, capped.
     @ScaledMetric(relativeTo: .title) private var chromeScaleRaw: CGFloat = 1
     @State private var mode: Mode
     @State private var selectedDuration = Tuning.speakDefaultDurationMinutes
     @State private var categoryIndex: Int
     @State private var promptIndex: Int
-    /// A handed-in prompt the catalog does not hold, shown as given until the
-    /// learner moves to another prompt.
-    @State private var customPrompt: SpeakingPrompt?
+    @State private var suppliedPrompt: SpeakingPrompt?
     @State private var recorder = VoiceRecorder()
+    @State private var deviceJournal = SpeakJournal()
+    @State private var startTask: Task<Void, Never>?
     @State private var spokenText = ""
     @State private var micNotice: String? = nil
     @State private var showSettingsAlert = false
@@ -63,7 +69,7 @@ struct SpeakView: View {
     @State private var feedbackOutcome: AppStore.SpeakFeedbackOutcome? = nil
     @State private var feedbackLoading = false
     @State private var feedbackFailure: TalkServiceFailure? = nil
-    @State private var lastRequest: (response: String, prompt: String)? = nil
+    @State private var lastRequest: (response: String, prompt: String, context: SpeakJournalContext)? = nil
     @State private var feedbackTask: Task<Void, Never>? = nil
     /// The stop → transcribe → feedback hand-off of a finished recording, kept so
     /// leaving the round (another tab, another prompt, leaving Speak) cancels a
@@ -72,8 +78,6 @@ struct SpeakView: View {
     /// Bumped whenever a round is left; a transcript that lands under a newer
     /// round is dropped even if its task handle was lost (talkmedia-10-6).
     @State private var roundToken = 0
-    /// Wave 4: which recogniser writes this round's transcript (the routing table's tier).
-    @State private var transcriptPlan: SpeakTranscriptPlan? = nil
     @FocusState private var writeFocused: Bool
 
     enum Mode { case free, guided, write }
@@ -94,17 +98,49 @@ struct SpeakView: View {
 
     private var chromeScale: CGFloat { Theme.chromeScale(chromeScaleRaw) }
     private var category: PromptCategory { SpeakingData.categories[categoryIndex] }
+    private var customPrompt: SpeakingPrompt? { suppliedPromptIsCustom ? suppliedPrompt : nil }
     private var prompt: SpeakingPrompt {
-        customPrompt ?? category.prompts[min(promptIndex, category.prompts.count - 1)]
+        suppliedPrompt ?? category.prompts[min(promptIndex, category.prompts.count - 1)]
     }
-    private var micState: MicAvailability { recorder.availability }
+    private var targetLanguageLabel: String { store.currentTargetLanguage.displayName }
+    private var journal: SpeakJournal {
+        #if DEBUG
+        if let recognitionReplay { return recognitionReplay.journal }
+        #endif
+        return deviceJournal
+    }
+    private var journalContext: SpeakJournalContext {
+        Self.currentJournalContext(store, usesReplay: usesRecognitionReplay)
+    }
+    private static func currentJournalContext(_ store: AppStore, usesReplay: Bool) -> SpeakJournalContext {
+        let context = store.speakJournalContext
+        #if DEBUG
+        if usesReplay { return SpeakJournalReplayConfiguration.context(from: context) }
+        #endif
+        return context
+    }
+    private var usesRecognitionReplay: Bool {
+        #if DEBUG
+        return recognitionReplay != nil
+        #else
+        return false
+        #endif
+    }
+    private var micState: MicAvailability { usesRecognitionReplay ? .ready : recorder.availability }
     private var feedbackAvailable: Bool { SpeakFeedbackService.hasKey }
-    private var stage: SpeakScreen.Stage {
-        SpeakScreen.stage(isRecording: recorder.isRecording, isTranscribing: recorder.isTranscribing,
-                          feedbackLoading: feedbackLoading, hasSpokenText: !spokenText.isEmpty,
-                          hasFeedback: feedback != nil, hasFailure: feedbackFailure != nil)
+    private var canShowJournalReview: Bool {
+        journal.scope?.context.hasSameAuthorization(as: journalContext) == true
     }
-    private static let typedAlternative = "use Write to get feedback on typed French"
+    private var journalRecap: SpeakRecap? { canShowJournalReview ? journal.recap : nil }
+    private var archiveSaveFailed: Bool { canShowJournalReview && journal.archiveSaveFailed }
+    private var stage: SpeakScreen.Stage {
+        SpeakScreen.stage(isRecording: recorder.isRecording, isTranscribing: transcribeTask != nil,
+                          feedbackLoading: canShowJournalReview && feedbackLoading,
+                          hasSpokenText: canShowJournalReview && !spokenText.isEmpty,
+                          hasFeedback: canShowJournalReview && (feedback != nil || journal.recap != nil),
+                          hasFailure: canShowJournalReview && (feedbackFailure != nil || journal.archiveSaveFailed))
+    }
+    private let typedAlternative = "use Write to get feedback on typed text"
 
     var body: some View {
         NavigationStack {
@@ -127,19 +163,13 @@ struct SpeakView: View {
             .toolbar(.hidden, for: .navigationBar)
         }
         // Wave 4: keep the speak-route table fresh, so the mic tap reads it without waiting.
-        .task { _ = await SpeakRouteClient.shared.table() }
+        .task { if !usesRecognitionReplay { _ = await SpeakRouteClient.shared.table() } }
         .onDisappear {
             NaturalVoice.shared.stop()
-            recorder.cancel()
-            // An answer still transcribing when the learner left is abandoned,
-            // never graded and saved unseen (talkmedia-10-6).
-            roundToken &+= 1
-            transcribeTask?.cancel()
-            transcribeTask = nil
-            feedbackTask?.cancel()
+            clearRound()
         }
         .onChange(of: recorder.stoppedAtCap) { _, stopped in
-            if stopped { finishRecording() }
+            if stopped { finishRecording(reason: .hardCap) }
         }
         .onChange(of: recorder.interruptedSeconds) { _, seconds in
             handleInterruption(seconds)
@@ -151,30 +181,36 @@ struct SpeakView: View {
         // the fragment (talkmedia-8-2). Calls and Siri are covered by
         // `AVAudioSession.interruptionNotification`, which the recorder observes.
         .onChange(of: scenePhase) { _, phase in
-            if phase == .background { recorder.noteInterrupted() }
+            if phase == .background {
+                if startTask != nil, !recorder.isRecording { clearRound() }
+                recorder.noteInterrupted()
+            }
         }
-        .onChange(of: mode) { _, _ in
-            if recorder.isRecording { recorder.cancel() }
-            NaturalVoice.shared.stop()
+        .onChange(of: journalContext) { previous, current in
+            guard !previous.hasSameAuthorization(as: current) else { return }
             clearRound()
+            if previous.ownerID != current.ownerID || previous.targetLanguage != current.targetLanguage {
+                NaturalVoice.shared.stop()
+                suppliedPrompt = nil
+                categoryIndex = 0
+                promptIndex = 0
+                writeText = ""
+                mode = .free
+            }
         }
-        // A new prompt is a new round: feedback on the previous prompt's answer
-        // never stays under it, nor lands under it later (talkmedia-10-6).
-        .onChange(of: promptIndex) { _, _ in
-            if recorder.isRecording { recorder.cancel() }
-            customPrompt = nil
-            clearRound()
-        }
-        .onChange(of: categoryIndex) { _, _ in
-            if recorder.isRecording { recorder.cancel() }
-            customPrompt = nil
-            clearRound()
+        .onReceive(NotificationCenter.default.publisher(for: UserDefaults.didChangeNotification)
+            .receive(on: RunLoop.main)) { _ in
+            // PrivacyStore's consent values are persisted rather than observable.
+            if (journal.scope.map { !$0.context.hasSameAuthorization(as: journalContext) } ?? false)
+                || (lastRequest.map { !$0.context.hasSameAuthorization(as: store.speakJournalContext) } ?? false) {
+                clearRound()
+            }
         }
         .alert(MicAvailability.permissionDenied.title, isPresented: $showSettingsAlert) {
             Button("Open Settings") { openSettings() }
             Button("Not now", role: .cancel) {}
         } message: {
-            Text(MicAvailability.permissionDenied.message(typedAlternative: Self.typedAlternative))
+            Text(MicAvailability.permissionDenied.message(typedAlternative: typedAlternative))
         }
     }
 
@@ -191,8 +227,7 @@ struct SpeakView: View {
     /// feedback never lands in the new tab (talkmedia-10-6).
     private func clearRound() {
         roundToken &+= 1
-        transcribeTask?.cancel()
-        transcribeTask = nil
+        cancelVoiceRound()
         feedbackTask?.cancel()
         feedbackTask = nil
         feedbackLoading = false
@@ -202,6 +237,18 @@ struct SpeakView: View {
         spokenText = ""
         lastRequest = nil
         micNotice = nil
+        showSettingsAlert = false
+    }
+
+    private func cancelVoiceRound() {
+        if journal.scope != nil || recorder.isRecording {
+            journal.cancel()
+            recorder.cancel()
+        }
+        startTask?.cancel()
+        startTask = nil
+        transcribeTask?.cancel()
+        transcribeTask = nil
     }
 
     // MARK: - Top bar (stats bound to the store — E16)
@@ -215,19 +262,32 @@ struct SpeakView: View {
                     .foregroundStyle(Theme.text)
                     .accessibilityAddTraits(.isHeader)
                 Spacer()
-                SectionCloseButton(action: onClose)
-            }
-            ScrollView(.horizontal) {
-                HStack(spacing: Space.sm) {
-                    statPill("chart.line.uptrend.xyaxis", "\(store.totalMinutes(.speaking))", "total min")
-                    statPill("clock", "\(store.minutesThisWeek(.speaking))", "this week")
-                    statPill("text.book.closed", "\(store.speechGaps.count)", "saved")
+                if recorder.isRecording {
+                    Button("Cancel") { closeSpeak() }
+                        .buttonStyle(GlassCapsuleButtonStyle())
+                        .accessibilityLabel("Cancel recording and close Speak")
+                } else {
+                    SectionCloseButton(action: closeSpeak)
                 }
             }
-            .scrollIndicators(.hidden)
+            if !recorder.isRecording {
+                ScrollView(.horizontal) {
+                    HStack(spacing: Space.sm) {
+                        statPill("chart.line.uptrend.xyaxis", "\(store.totalMinutes(.speaking))", "total min")
+                        statPill("clock", "\(store.minutesThisWeek(.speaking))", "this week")
+                        statPill("text.book.closed", "\(store.speechGaps.count)", "saved")
+                    }
+                }
+                .scrollIndicators(.hidden)
+            }
         }
         .padding(.horizontal, Layout.gutter)
         .padding(.top, Space.sm)
+    }
+
+    private func closeSpeak() {
+        clearRound()
+        onClose()
     }
 
     private func statPill(_ icon: String, _ value: String, _ label: String) -> some View {
@@ -254,7 +314,10 @@ struct SpeakView: View {
     private func modeButton(_ title: String, _ m: Mode, _ icon: String) -> some View {
         let active = mode == m
         return Button {
-            Haptics.tap()
+            guard mode != m else { return }
+            if !recorder.isRecording { Haptics.tap() }
+            clearRound()
+            NaturalVoice.shared.stop()
             withAnimation(Theme.motion(.spring(response: 0.3, dampingFraction: 0.8), reduceMotion: reduceMotion)) { mode = m }
         } label: {
             HStack(spacing: 6) {
@@ -286,10 +349,15 @@ struct SpeakView: View {
     private func speakContent(guided: Bool) -> some View {
         VStack(alignment: .leading, spacing: Space.xl) {
             switch stage {
-            case .prompt, .recording:
+            case .prompt:
                 if guided { guidedPrompt } else { freeBrief }
-                if !feedbackAvailable { unavailableCard }
+                if store.activeLanguageHasAuthoredContent, !feedbackAvailable { unavailableCard }
                 micNoticeCard
+            case .recording:
+                Text(journal.scope?.prompt?.text ?? "Speak freely")
+                    .scaledFont(Layout.promptSize, weight: .bold)
+                    .foregroundStyle(Theme.text)
+                    .fixedSize(horizontal: false, vertical: true)
             case .review:
                 promptSummary(guided: guided)
                 reviewSection
@@ -307,7 +375,7 @@ struct SpeakView: View {
                     .tracking(-0.4)
                     .scaledFont(Layout.promptSize, weight: .bold)
                     .foregroundStyle(Theme.text)
-                Text("Talk about anything in French. Recording stops automatically at the length you pick.")
+                Text("Talk about anything in \(targetLanguageLabel). Recording stops automatically at the length you pick.")
                     .scaledFont(16)
                     .foregroundStyle(Theme.textSecondary)
                     .fixedSize(horizontal: false, vertical: true)
@@ -353,7 +421,7 @@ struct SpeakView: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .disabled(recorder.isRecording)
+        .disabled(startTask != nil)
         .accessibilityLabel("\(label), \(description)")
         .accessibilityAddTraits(active ? .isSelected : [])
     }
@@ -380,9 +448,9 @@ struct SpeakView: View {
 
     private var guidedPrompt: some View {
         VStack(alignment: .leading, spacing: Space.lg) {
-            if !recorder.isRecording { categoryChips }
+            categoryChips
             promptHero
-            if !recorder.isRecording, customPrompt == nil { promptNav }
+            if customPrompt == nil { promptNav }
             guidedCapPill
         }
     }
@@ -402,8 +470,7 @@ struct SpeakView: View {
         let active = categoryIndex == idx && customPrompt == nil
         return Button {
             Haptics.tap()
-            customPrompt = nil
-            categoryIndex = idx; promptIndex = 0
+            selectPrompt(category: idx, index: 0)
         } label: {
             HStack(spacing: 6) {
                 Image(systemName: cat.icon).scaledFont(13, weight: .semibold)
@@ -473,7 +540,11 @@ struct SpeakView: View {
             GlassCircleButton(systemImage: "chevron.left", accessibilityLabel: "Previous prompt",
                               foreground: promptIndex == 0 ? Theme.textMuted : Color.white) {
                 Haptics.tap()
-                if promptIndex > 0 { withAnimation(Theme.motion(.default, reduceMotion: reduceMotion)) { promptIndex -= 1 } }
+                if promptIndex > 0 {
+                    withAnimation(Theme.motion(.default, reduceMotion: reduceMotion)) {
+                        selectPrompt(category: categoryIndex, index: promptIndex - 1)
+                    }
+                }
             }
             .disabled(promptIndex == 0)
             Spacer()
@@ -489,10 +560,22 @@ struct SpeakView: View {
             GlassCircleButton(systemImage: "chevron.right", accessibilityLabel: "Next prompt",
                               foreground: promptIndex == category.prompts.count - 1 ? Theme.textMuted : Color.white) {
                 Haptics.tap()
-                if promptIndex < category.prompts.count - 1 { withAnimation(Theme.motion(.default, reduceMotion: reduceMotion)) { promptIndex += 1 } }
+                if promptIndex < category.prompts.count - 1 {
+                    withAnimation(Theme.motion(.default, reduceMotion: reduceMotion)) {
+                        selectPrompt(category: categoryIndex, index: promptIndex + 1)
+                    }
+                }
             }
             .disabled(promptIndex == category.prompts.count - 1)
         }
+    }
+
+    private func selectPrompt(category: Int, index: Int) {
+        guard categoryIndex != category || promptIndex != index || suppliedPrompt != nil else { return }
+        clearRound()
+        suppliedPrompt = nil
+        categoryIndex = category
+        promptIndex = index
     }
 
     /// Guided answers have one fixed cap (`Tuning.speakGuidedRecordingSeconds`).
@@ -521,22 +604,100 @@ struct SpeakView: View {
     private var reviewSection: some View {
         VStack(alignment: .leading, spacing: Space.lg) {
             micNoticeCard
-            if recorder.isTranscribing { progressRow("Transcribing your speech…") }
-            if !spokenText.isEmpty { heardCard }
-            if feedbackLoading { progressRow("Getting feedback…") }
-            if !feedbackAvailable, feedbackFailure != .noKey { unavailableCard }
-            feedbackResults
+            if transcribeTask != nil { progressRow("Transcribing your speech…") }
+            if archiveSaveFailed { Text("This journal couldn’t be saved.").foregroundStyle(Theme.errorText) }
+            if canShowJournalReview, !spokenText.isEmpty { heardCard }
+            if let recap = journalRecap {
+                recapCard(recap)
+            } else if canShowJournalReview {
+                if feedbackLoading { progressRow("Getting feedback…") }
+                if store.activeLanguageHasAuthoredContent, !feedbackAvailable, feedbackFailure != .noKey { unavailableCard }
+                feedbackResults
+            }
         }
+    }
+
+    private func recapCard(_ recap: SpeakRecap) -> some View {
+        let selected = recap.items.filter { $0.said != nil || $0.better != nil }
+        let additional = recap.everything.filter { item in
+            (item.said != nil || item.better != nil) && !selected.contains(item)
+        }
+        return VStack(alignment: .leading, spacing: Space.md) {
+            Text("Journal recap")
+                .scaledFont(20, weight: .semibold)
+                .foregroundStyle(Theme.text)
+                .accessibilityAddTraits(.isHeader)
+            switch recap.state {
+            case .shell:
+                Label("Analyzing your journal…", systemImage: "clock")
+                    .foregroundStyle(Theme.textSecondary)
+            case .analysisFailed:
+                Text("Analysis is incomplete.").foregroundStyle(Theme.textSecondary)
+            case .lowQuality:
+                Text("Some of this recording was hard to hear.").foregroundStyle(Theme.textSecondary)
+            case .full:
+                EmptyView()
+            }
+            if recap.stats.targetWords > 0 {
+                Text("Words spoken in \(targetLanguageLabel) · \(recap.stats.targetWords)")
+                    .scaledFont(15, weight: .medium)
+                    .foregroundStyle(Theme.textSecondary)
+            }
+            ForEach(Array(selected.enumerated()), id: \.offset) { _, item in
+                recapItem(item)
+            }
+            if !additional.isEmpty {
+                DisclosureGroup("Everything from this session") {
+                    VStack(alignment: .leading, spacing: Space.md) {
+                        ForEach(Array(additional.enumerated()), id: \.offset) { _, item in
+                            recapItem(item)
+                        }
+                    }
+                    .padding(.top, Space.sm)
+                }
+                .foregroundStyle(Theme.primaryText)
+            }
+        }
+        .padding(Space.lg)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .glassSurface(in: RoundedRectangle(cornerRadius: Layout.cardRadius, style: .continuous))
+    }
+
+    private func recapItem(_ item: SpeakRecapItem) -> some View {
+        let title: String
+        switch item.kind {
+        case .wentWell: title = "Went well"
+        case .error: title = "Correction"
+        case .switch: title = "In \(targetLanguageLabel)"
+        case .betterPhrasing: title = "Another way to say it"
+        case .bridge: title = "Helpful phrase"
+        }
+        return VStack(alignment: .leading, spacing: Space.xs) {
+            Text(title).scaledFont(13, weight: .semibold).foregroundStyle(Theme.textSecondary)
+            if let said = item.said, said != item.better {
+                Text(said).foregroundStyle(item.better == nil ? Theme.text : Theme.textSecondary)
+            }
+            if let better = item.better {
+                Text(better).scaledFont(18, weight: .medium).foregroundStyle(Theme.text)
+            }
+            if let meaning = item.meaning {
+                Text(meaning).foregroundStyle(Theme.textSecondary)
+            }
+        }
+        .fixedSize(horizontal: false, vertical: true)
+        .accessibilityElement(children: .combine)
     }
 
     /// After a guided answer, the way on to the next prompt in the category.
     @ViewBuilder
     private var nextPromptButton: some View {
-        if customPrompt == nil, !recorder.isTranscribing, !feedbackLoading,
+        if customPrompt == nil, transcribeTask == nil, !feedbackLoading,
            promptIndex < category.prompts.count - 1 {
             Button {
                 Haptics.tap()
-                withAnimation(Theme.motion(.default, reduceMotion: reduceMotion)) { promptIndex += 1 }
+                withAnimation(Theme.motion(.default, reduceMotion: reduceMotion)) {
+                    selectPrompt(category: categoryIndex, index: promptIndex + 1)
+                }
             } label: {
                 Label("Next prompt", systemImage: "arrow.right")
             }
@@ -562,6 +723,7 @@ struct SpeakView: View {
             Text(spokenText).scaledFont(19, weight: .medium).foregroundStyle(Theme.text)
                 .lineSpacing(2)
                 .fixedSize(horizontal: false, vertical: true)
+                .accessibilityIdentifier("speak-journal-transcript")
         }
         .padding(Space.lg)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -610,7 +772,7 @@ struct SpeakView: View {
                 Spacer()
                 Button {
                     Haptics.tap()
-                    promptIndex = (promptIndex + 1) % category.prompts.count
+                    selectPrompt(category: categoryIndex, index: (promptIndex + 1) % category.prompts.count)
                 } label: {
                     Label("New prompt", systemImage: "shuffle")
                         .scaledFont(13, weight: .semibold).foregroundStyle(Theme.primaryText)
@@ -675,9 +837,11 @@ struct SpeakView: View {
 
     /// Send a response for feedback. Bounded by `Tuning.speakFeedbackTimeout`;
     /// a failure is shown with its reason and a Retry.
-    private func runFeedback(for response: String, prompt promptText: String) {
+    private func runFeedback(for response: String, prompt promptText: String, context pinnedContext: SpeakJournalContext? = nil) {
+        let current = store.speakJournalContext
+        let context = pinnedContext ?? current
         let text = response.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !text.isEmpty, !feedbackLoading else { return }
+        guard !text.isEmpty, !feedbackLoading, context.hasSameAuthorization(as: current) else { return }
         // One attempt, one round: asking again for feedback on text that is
         // already graded on screen would book a second miss on the same card
         // (talkmedia-4-4). A retry after a failure still runs — no feedback is
@@ -690,19 +854,31 @@ struct SpeakView: View {
         feedbackFailure = nil
         feedback = nil
         feedbackOutcome = nil
-        lastRequest = (text, promptText)
-        let level = store.learnerLevel
+        lastRequest = (text, promptText, context)
+        let round = roundToken
+        let shouldBookWrittenFeedback = mode == .write
         let concepts = store.concepts
         feedbackTask?.cancel()
         feedbackTask = Task {
-            let result = await SpeakFeedbackService.evaluate(response: text, prompt: promptText, level: level, concepts: concepts)
-            // A cancelled request never leaves the button on "Checking your French…" (E26).
-            guard !Task.isCancelled else { feedbackLoading = false; return }
+            guard !Task.isCancelled, round == roundToken else { return }
+            guard context.hasSameAuthorization(as: store.speakJournalContext) else {
+                clearRound()
+                return
+            }
+            let result = await SpeakFeedbackService.evaluate(response: text, prompt: promptText, level: context.level, concepts: concepts)
+            guard !Task.isCancelled, round == roundToken else { return }
+            guard context.hasSameAuthorization(as: store.speakJournalContext) else {
+                clearRound()
+                return
+            }
             feedbackLoading = false
+            feedbackTask = nil
             switch result {
             case .success(let fb):
                 Haptics.success()
-                let outcome = store.recordSpeakFeedback(original: text, feedback: fb, promptText: promptText)
+                let outcome = shouldBookWrittenFeedback
+                    ? store.recordSpeakFeedback(original: text, feedback: fb, promptText: promptText)
+                    : nil
                 withAnimation(Theme.motion(.spring(response: 0.4, dampingFraction: 0.85), reduceMotion: reduceMotion)) {
                     feedback = fb
                     feedbackOutcome = outcome
@@ -710,7 +886,7 @@ struct SpeakView: View {
                 // The feedback call just succeeded, so the same service is reachable:
                 // fill in any deck cards still waiting for a meaning (this round's
                 // if the model gave none, or older offline captures).
-                if !store.pendingTranslations.isEmpty {
+                if shouldBookWrittenFeedback, !store.pendingTranslations.isEmpty {
                     await store.resolvePendingTranslations(using: TranslationService.lookup(term:context:))
                 }
             case .failure(let failure):
@@ -721,7 +897,7 @@ struct SpeakView: View {
 
     private func retryFeedback() {
         guard let lastRequest else { return }
-        runFeedback(for: lastRequest.response, prompt: lastRequest.prompt)
+        runFeedback(for: lastRequest.response, prompt: lastRequest.prompt, context: lastRequest.context)
     }
 
     @ViewBuilder
@@ -880,76 +1056,124 @@ struct SpeakView: View {
 
     // MARK: - Microphone (speech-to-text)
 
-    private var currentPromptText: String {
-        mode == .guided ? prompt.text : ""
-    }
-
     private func toggleRecording() {
         if recorder.isRecording {
-            Haptics.select()
-            finishRecording()
+            finishRecording(reason: .swipe)
             return
         }
+        if recorder.stoppedAtCap {
+            finishRecording(reason: .hardCap)
+            return
+        }
+        if journal.scope != nil, let seconds = recorder.interruptedSeconds {
+            handleInterruption(seconds)
+            return
+        }
+        guard startTask == nil, transcribeTask == nil else { return }
         let state = micState
         guard state.isReady || state == .permissionDenied else {
             Haptics.tap()
-            micNotice = state.message(typedAlternative: Self.typedAlternative)
+            micNotice = state.message(typedAlternative: typedAlternative)
             return
         }
         Haptics.tap()
-        micNotice = nil
-        spokenText = ""
-        feedback = nil
-        feedbackOutcome = nil
-        feedbackFailure = nil
+        clearRound()
         NaturalVoice.shared.stop()
+        let context = journalContext
+        guard context.processingConsent != nil else {
+            AIConsentCenter.shared.consentNeeded()
+            return
+        }
+        guard let scope = journal.begin(context: context, prompt: mode == .guided ? prompt : nil) else { return }
+        let round = roundToken
         let cap = mode == .free ? SpeakRecordingCap.seconds(forMinutes: selectedDuration) : Tuning.speakGuidedRecordingSeconds
-        Task {
-            // One journal path (wave 4): the routing table picks the recogniser; chunked
-            // languages upload while the learner speaks, the rest transcribe on stop.
-            let plan = SpeakTranscriptPlan.journal(language: store.activeLanguageCode,
-                                                   nativeLanguage: store.currentLanguagePair.native.code,
-                                                   table: await SpeakRouteClient.shared.cachedTable())
+        startTask = Task {
+            defer { if round == roundToken { startTask = nil } }
+            let table = await recordingTable()
+            guard !Task.isCancelled, journal.isCurrent(scope, context: journalContext) else { return }
+            let plan = SpeakTranscriptPlan.journal(language: context.targetLanguage, nativeLanguage: context.nativeLanguage,
+                                                   table: table, liveStreaming: usesRecognitionReplay || Tuning.speakLiveStreamingAvailable)
             guard plan.isAvailable else {
+                journal.cancel()
                 micNotice = SpeakTranscriptCopy.unavailable
                 return
             }
-            transcriptPlan = plan
-            recorder.prepareTranscript(plan)
-            let result = await recorder.start(maxSeconds: cap)
+            // Resolve the permission prompt before handing scope to the recorder.
+            // A pending permission response can outlive the view that requested it.
+            let permitted = usesRecognitionReplay ? true : await recorder.requestPermission()
+            guard !Task.isCancelled, journal.isCurrent(scope, context: journalContext) else { return }
+            guard permitted else {
+                journal.cancel()
+                showSettingsAlert = true
+                return
+            }
+            let store = store
+            let usesReplay = usesRecognitionReplay
+            journal.configure(scope, plan: plan, table: table, vocabulary: store.vocabularySnapshot(), isAuthorized: {
+                context.hasSameAuthorization(as: Self.currentJournalContext(store, usesReplay: usesReplay))
+            })
+            // The worker's consent field controls retention for training.
+            recorder.prepareTranscript(plan, sessionId: scope.sessionID, consent: "none") { [weak journal = journal] packet in
+                journal?.receive(packet, from: scope)
+            }
+            let result = await startCapture(scope, maxSeconds: cap)
+            guard !Task.isCancelled, journal.isCurrent(scope, context: journalContext) else { return }
             if case .failure(let failure) = result {
+                journal.cancel()
+                recorder.prepareTranscript(nil)
                 switch failure {
                 case .unavailable(.permissionDenied): showSettingsAlert = true
-                case .unavailable(let other): micNotice = other.message(typedAlternative: Self.typedAlternative)
+                case .unavailable(let other): micNotice = other.message(typedAlternative: typedAlternative)
                 case .audioSessionFailed: micNotice = "The microphone couldn't start. Try again, or use Write."
-                case .alreadyRecording: break
+                case .alreadyRecording, .invalidScope: break
                 }
             }
         }
     }
 
-    /// Stop (or pick up the cap's stop), transcribe, and ask for feedback.
-    private func finishRecording() {
-        // A clip already on its way to the transcriber is the answer: a second
-        // stop (the cap firing as the learner taps) has nothing new to send.
-        if !recorder.isRecording && recorder.isTranscribing { return }
-        let promptText = currentPromptText
+    private func recordingTable() async -> SpeakRoutingTable {
+        #if DEBUG
+        if usesRecognitionReplay { return SpeakJournalReplay.table }
+        #endif
+        return await SpeakRouteClient.shared.cachedTable()
+    }
+
+    private func startCapture(_ scope: SpeakJournalScope, maxSeconds: Int) async -> Result<Void, VoiceRecorder.StartFailure> {
+        #if DEBUG
+        if usesRecognitionReplay {
+            return recorder.startRecognitionReplay(maxSeconds: maxSeconds, packets: SpeakJournalReplay.packets(for: scope))
+        }
+        #endif
+        return await recorder.start(maxSeconds: maxSeconds) { journal.isCurrent(scope, context: journalContext) }
+    }
+
+    /// Pick up the manual, cap or interruption stop and settle the same journal once.
+    private func finishRecording(reason: SpeakEndReason) {
+        guard let scope = journal.scope else { return }
+        guard journal.isCurrent(scope, context: journalContext) else {
+            clearRound()
+            return
+        }
+        guard journal.beginFinish(scope) else { return }
         let round = roundToken
         transcribeTask = Task {
-            let outcome = await recorder.stopAndTranscribe(language: transcriptPlan?.language ?? "fra")
-            // The round this answer belonged to was left while it transcribed
-            // (talkmedia-10-6).
+            let outcome = await journal.transcribe(scope) {
+                await recorder.stopAndTranscribe(language: SpeakRouting.normalised(scope.context.targetLanguage),
+                                                 useCapturedTranscript: journal.hasSettledRecognition(scope))
+            }
+            guard !Task.isCancelled, round == roundToken else { return }
+            let finished = await journal.finish(scope, outcome: outcome, reason: reason, currentContext: { journalContext }, store: store)
             guard !Task.isCancelled, round == roundToken else { return }
             transcribeTask = nil
-            switch outcome {
-            case .text(let text):
+            guard finished, scope.context.hasSameAuthorization(as: journalContext) else { return }
+            let fallbackText: String?
+            if case .text(let text) = outcome { fallbackText = text } else { fallbackText = nil }
+            if let text = journal.finalizedText ?? fallbackText {
                 withAnimation(Theme.motion(.spring(response: 0.4, dampingFraction: 0.85), reduceMotion: reduceMotion)) { spokenText = text }
-                if feedbackAvailable {
-                    runFeedback(for: text, prompt: promptText)
-                } else {
-                    feedbackFailure = .noKey
+                if !usesRecognitionReplay, journalRecap == nil, store.activeLanguageHasAuthoredContent {
+                    runFeedback(for: text, prompt: scope.prompt?.text ?? "", context: scope.context)
                 }
-            case .nothingHeard, .failed:
+            } else {
                 micNotice = outcome.message
             }
         }
@@ -960,12 +1184,12 @@ struct SpeakView: View {
     /// for feedback when there is enough of it to grade — never silently treat a
     /// few seconds as the whole answer (talkmedia-4-3).
     private func handleInterruption(_ seconds: Int?) {
-        guard let seconds else { return }
+        guard journal.scope != nil, let seconds else { return }
         micNotice = InterruptedRecording.notice(secondsCaptured: seconds)
         if InterruptedRecording.isWorthTranscribing(secondsCaptured: seconds) {
-            finishRecording()
+            finishRecording(reason: scenePhase == .background ? .background : .interruption)
         } else {
-            recorder.cancel()
+            cancelVoiceRound()
         }
     }
 
@@ -979,7 +1203,7 @@ struct SpeakView: View {
                 Image(systemName: "mic.slash.fill").scaledFont(15).foregroundStyle(Theme.textSecondary).accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: Space.xs) {
                     Text(state.title).scaledFont(15, weight: .bold).foregroundStyle(Theme.text)
-                    Text(state.message(typedAlternative: Self.typedAlternative))
+                    Text(state.message(typedAlternative: typedAlternative))
                         .scaledFont(13).foregroundStyle(Theme.textSecondary)
                         .fixedSize(horizontal: false, vertical: true)
                     if state.canOpenSettings {
@@ -1014,9 +1238,12 @@ struct SpeakView: View {
         let state = micState
         let usable = state.isReady || state == .permissionDenied
         if recorder.isRecording {
-            return "Listening… \(SpeakRecordingCap.countdown(secondsLeft: recorder.secondsLeft)) left · tap to stop"
-        } else if recorder.isTranscribing || feedbackLoading {
-            return recorder.isTranscribing ? "Transcribing…" : "Getting feedback…"
+            if recorder.isPaused { return "Recording paused · tap to finish" }
+            return "Listening… \(SpeakRecordingCap.countdown(secondsLeft: recorder.secondsLeft)) left · tap to finish"
+        } else if startTask != nil {
+            return "Preparing microphone…"
+        } else if transcribeTask != nil || feedbackLoading {
+            return transcribeTask != nil ? "Transcribing…" : "Getting feedback…"
         } else if !usable {
             return state.title
         } else if state == .permissionDenied {
@@ -1032,10 +1259,46 @@ struct SpeakView: View {
         let recording = recorder.isRecording
         return VStack(spacing: Space.md) {
             if recording {
-                SpeakWaveform(color: Theme.errorText)
-                    .padding(.horizontal, Layout.gutter * 2)
+                if !recorder.isPaused {
+                    SpeakWaveform(color: Theme.errorText)
+                        .padding(.horizontal, Layout.gutter * 2)
+                }
+                if let scope = journal.scope, let hint = journal.liveHint,
+                   scope.context.hasSameAuthorization(as: journalContext) {
+                    Text(hint.text)
+                        .scaledFont(20, weight: .semibold)
+                        .foregroundStyle(Theme.text)
+                        .multilineTextAlignment(.center)
+                        .lineLimit(2)
+                        .padding(.horizontal, Layout.gutter)
+                        .id(hint.id)
+                        .accessibilityIdentifier("speak-journal-hint")
+                        .onAppear {
+                            if recorder.isRecording, journal.isCurrent(scope, context: journalContext) {
+                                journal.markHintDisplayed(hint)
+                            }
+                        }
+                }
             }
-            micButton
+            HStack(spacing: Space.lg) {
+                if recording, !usesRecognitionReplay {
+                    Button {
+                        guard let scope = journal.scope, journal.isCurrent(scope, context: journalContext) else {
+                            clearRound()
+                            return
+                        }
+                        let changed = recorder.isPaused ? recorder.resume() : recorder.pause()
+                        if !changed { micNotice = "Couldn’t change the recording. You can finish and keep what was captured." }
+                    } label: {
+                        Label(recorder.isPaused ? "Resume" : "Pause",
+                              systemImage: recorder.isPaused ? "play.fill" : "pause.fill")
+                            .minimumHitTarget()
+                    }
+                    .buttonStyle(.okiriGlass)
+                    .accessibilityIdentifier("speak-journal-pause")
+                }
+                micButton
+            }
             Text(micTitle)
                 .scaledFont(15, weight: .semibold)
                 .foregroundStyle(recording ? Theme.errorText : Theme.textSecondary)
@@ -1044,6 +1307,14 @@ struct SpeakView: View {
                 .minimumScaleFactor(0.8)
                 .padding(.horizontal, Layout.gutter)
                 .accessibilityHidden(true)
+            if stage == .prompt, !recording, micState.isReady {
+                Text("Audio may be sent for speech recognition. Your transcript may be sent for hints and a recap. Journals are saved on this device.")
+                    .scaledFont(12)
+                    .foregroundStyle(Theme.textSecondary)
+                    .multilineTextAlignment(.center)
+                    .padding(.horizontal, Layout.gutter)
+                    .accessibilityIdentifier("speak-journal-disclosure")
+            }
         }
         .padding(.top, Space.md)
         .padding(.bottom, Space.lg)
@@ -1053,7 +1324,7 @@ struct SpeakView: View {
     private var micButton: some View {
         let state = micState
         let recording = recorder.isRecording
-        let busy = recorder.isTranscribing || feedbackLoading
+        let busy = startTask != nil || transcribeTask != nil || feedbackLoading
         let usable = state.isReady || state == .permissionDenied
         let tint: Color? = recording ? Theme.error : (usable ? Theme.primary : nil)
         return Button {
@@ -1085,7 +1356,8 @@ struct SpeakView: View {
         .disabled(!usable || busy)
         .pressable()
         .accessibilityLabel(micTitle)
-        .accessibilityHint(usable ? "" : state.message(typedAlternative: Self.typedAlternative))
+        .accessibilityIdentifier("speak-journal-mic")
+        .accessibilityHint(usable ? "" : state.message(typedAlternative: typedAlternative))
     }
 }
 

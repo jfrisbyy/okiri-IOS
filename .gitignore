@@ -3,3 +3,4 @@ node_modules
 .expo
 .rork
 .claude/worktrees/
+__pycache__/

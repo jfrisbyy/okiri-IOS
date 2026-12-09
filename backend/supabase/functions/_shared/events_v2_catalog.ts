@@ -52,6 +52,7 @@ export const EVENTS_V2: Pick<EventsContractV2, "common" | "catalog"> = {
         source: "enum:follows|interest|adjacent|trending|fresh|explore|search|vocab|starter|news|packs|direct|curated",
         sourceScore: "number",
         propensity: "number",
+        slotPropensity: "number",
         value: "number",
         valueTerms: "map<number>",
         coverage: "number",

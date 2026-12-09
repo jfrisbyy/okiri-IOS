@@ -17,6 +17,48 @@ struct ProfileSummaryTests {
     private let now = EngineFixtures.now
     private let day = EngineFixtures.day
 
+    @Test func personalLearningKeepsNoRecordDistinctFromZeroAndCountsProof() throws {
+        let store = AppStore(persistence: nil)
+        let key = store.dayKey(now)
+        let yesterday = try #require(store.calendar.date(byAdding: .day, value: -1, to: now))
+        let previousKey = store.dayKey(yesterday)
+        store.activityProgress = ["\(key)|watching": 0, "\(previousKey)|reading": 9]
+        store.lessonsCompletedByDay = [key: 1]
+        let withoutProof = try #require(store.personalLearningSummary(now: now))
+        #expect(withoutProof.days.count == 7)
+        #expect(withoutProof.days.first?.hasRecord == false)
+        #expect(withoutProof.days.last?.hasRecord == true)
+        #expect(withoutProof.days.last?.minutes[.watching] == 0)
+        #expect(withoutProof.days.last?.minutes[.reading] == nil)
+        #expect(withoutProof.days.last?.lessons == 1)
+        #expect(withoutProof.practiceMix == [.reading: 9, .watching: 0])
+        #expect(withoutProof.recalledSkills == nil)
+        #expect(withoutProof.productiveSkills == nil)
+
+        var concept = EngineFixtures.concept("tested")
+        concept.proof.record([.recall], dayKey: key)
+        concept.proof.record([.recall], dayKey: previousKey)
+        store.concepts = [concept]
+        let withProof = try #require(store.personalLearningSummary(now: now))
+        #expect(withProof.recalledSkills == 1)
+        #expect(withProof.productiveSkills == 0)
+    }
+
+    @Test func personalLearningRestoresSeparateTargetActivityAfterRelaunch() throws {
+        let scratch = ScratchDefaults()
+        let registry: [TargetLanguageConfig] = [.french, .synthetic("es")]
+        let store = AppStore(persistence: scratch.defaults, languageRegistry: registry, allowsSyntheticLanguages: true)
+        store.recordActivityMinutes(.reading, minutes: 6, now: now)
+        #expect(store.switchTargetLanguage(to: "es", now: now))
+        #expect(store.personalLearningSummary(now: now)?.practiceMix.isEmpty == true)
+        store.recordActivityMinutes(.listening, minutes: 4, now: now)
+        #expect(store.switchTargetLanguage(to: "fr", now: now))
+        let restored = AppStore(persistence: scratch.defaults, languageRegistry: registry, allowsSyntheticLanguages: true)
+        #expect(restored.personalLearningSummary(now: now)?.practiceMix == [.reading: 6])
+        #expect(restored.switchTargetLanguage(to: "es", now: now))
+        #expect(restored.personalLearningSummary(now: now)?.practiceMix == [.listening: 4])
+    }
+
     // MARK: Strength dashes
 
     @Test func strengthDashesCountTheStreakUpToTheMasteryTarget() {

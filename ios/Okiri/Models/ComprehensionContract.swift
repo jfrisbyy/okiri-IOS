@@ -52,6 +52,8 @@ nonisolated enum CoverageClass: String, Codable, CaseIterable, Hashable, Sendabl
 /// its coverage window shifted by the learner's difficulty tolerance τ, and the
 /// level the band fallback uses.
 nonisolated struct ComprehensionContext: Hashable, Sendable {
+    /// The lexicon whose lemma ids this context can read.
+    let languageCode: String
     /// The learner's level; nil on day one (no level yet: the beginner tier).
     let level: CEFRLevel?
     /// The subtitle support the item will be shown with.

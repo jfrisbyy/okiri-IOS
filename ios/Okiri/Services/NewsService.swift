@@ -32,7 +32,7 @@ nonisolated struct NewsArticle: Identifiable, Hashable {
     /// never published, and for a live story whose service sent no readable date:
     /// the card then prints no time rather than an invented "4h ago" (read-10-6).
     let publishedAt: Date?
-    let body: String
+    var body: String
     /// The article's web address (also the basis of `id`); nil for curated pieces.
     var url: String? = nil
     /// Curated fallback pieces carry an authored level; live articles an estimate.
@@ -60,6 +60,7 @@ nonisolated struct NewsArticle: Identifiable, Hashable {
     var shareAlikeNotice: Bool = false
     /// True when the server notes the text was simplified for the level (A1–B1).
     var simplifiedForLevel: Bool = false
+    var reviewedScriptLocator: ReviewedScriptMediaLocator? = nil
 
     /// The lead photo: the one `images` marks, else the card's `imageUrl` with its credit.
     var leadImage: ArticleImage? {

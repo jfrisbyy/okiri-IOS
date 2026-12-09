@@ -1,0 +1,366 @@
+{
+ "about": "Golden needs for the lesson writer/judge evaluation (session 6, 9 Dec 2026). French only (the one wired target language). Every need is what production would send; packId cases carry the lemmas the server resolves from the lexicon (lemmas table, ids in the pack id). Source texts are real production rows: an A2 level version of original 846d5d2e (news) and the native French captions of video eBY-a6BPy6Y, 0-40 s.",
+ "sources": {
+  "article:846d5d2e-f716-4163-8e29-49a9c398ecce": "Près de 4 millions de Syriens rentrent chez eux\n\nPrès de 4 millions de Syriens sont rentrés chez eux.\nC'est deux ans après la transition politique.\nCe chiffre inclut les réfugiés et les personnes déplacées.\nL'UNHCR demande un soutien international constant.\nLe financement humanitaire est encore insuffisant.\nLe 8 décembre 2024 est un jour d'espoir et de souffrance.\nIl est important d'impliquer la société civile et les victimes.",
+  "clip:eBY-a6BPy6Y:0-40": "Le parquet à Grenoble lui rouvre l'enquête préliminaire sur la mort de Morgane, cette jeune femme qui avait appelé le SAMU et qui n'avait pas été prise en charge. Et cette réouverture est vécue comme une première victoire pour ses parents qui veulent comprendre pourquoi les services d'urgence n'ont pas pris son appel au sérieux. Elle avait été retrouvée morte chez elle d'une embolie pulmonaire. Ses parents ont déposé une plainte. On veut juste comprendre, comprendre pourquoi le ce 2 avril, finalement, pourquoi ce régulateur il a pas voulu écouter notre fille. C'est ça aujourd'hui qu'on on veut on veut comprendre pourquoi. On veut comprendre pourquoi il a pas écouté, mais aussi on veut comprendre pourquoi dans un premier temps le dossier de Morgane, on le classe sans suite."
+ },
+ "cases": [
+  {
+   "id": "ml-definite-articles-en",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": "definite-articles",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "ml-indefinite-articles-es",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": "indefinite-articles",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "es"
+  },
+  {
+   "id": "ml-noun-gender-hi",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": "noun-gender",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "hi"
+  },
+  {
+   "id": "ml-negation-zh",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": "negation",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "zh"
+  },
+  {
+   "id": "ml-passe-compose-avoir-en",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "A2",
+    "conceptId": "passe-compose-avoir",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "ml-imparfait-vs-pc-pt",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "B1",
+    "conceptId": "imparfait-vs-pc",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "pt"
+  },
+  {
+   "id": "ml-liaison-en",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": "liaison",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "ml-tu-vs-vous-es",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": "tu-vs-vous",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "es"
+  },
+  {
+   "id": "ml-savoir-vs-connaitre-en",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "A2",
+    "conceptId": "savoir-vs-connaitre",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "ml-en-y-pronouns-ar",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "B1",
+    "conceptId": "en-y-pronouns",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "ar"
+  },
+  {
+   "id": "ls-present-er-verbs-en",
+   "need": {
+    "type": "lesson_set",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": "present-er-verbs",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "ls-futur-simple-es",
+   "need": {
+    "type": "lesson_set",
+    "language": "fr",
+    "level": "A2",
+    "conceptId": "futur-simple",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "es"
+  },
+  {
+   "id": "wp-core-band1-en",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "être",
+     "je",
+     "de",
+     "avoir",
+     "le"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:1.2.3.4.5"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "wp-core-band2-hi",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A2",
+    "conceptId": null,
+    "targets": [
+     "vérifier",
+     "bizarre",
+     "dollar",
+     "parfois",
+     "plaisir"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:502.503.504.505.507"
+   },
+   "nativeLanguage": "hi"
+  },
+  {
+   "id": "wp-personal-en",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A2",
+    "conceptId": null,
+    "targets": [
+     "parfois",
+     "vérifier",
+     "plaisir",
+     "bizarre"
+    ],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pp-greetings-politeness-en",
+   "need": {
+    "type": "phrase_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": "greetings-politeness",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pp-invitations-es",
+   "need": {
+    "type": "phrase_pack",
+    "language": "fr",
+    "level": "A2",
+    "conceptId": "invitations-and-arrangements",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "es"
+  },
+  {
+   "id": "sp-ordering-food-en",
+   "need": {
+    "type": "scenario_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [],
+    "theme": "ordering-food",
+    "source": null
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "sp-at-the-doctor-zh",
+   "need": {
+    "type": "scenario_pack",
+    "language": "fr",
+    "level": "A2",
+    "conceptId": null,
+    "targets": [],
+    "theme": "at-the-doctor",
+    "source": null
+   },
+   "nativeLanguage": "zh"
+  },
+  {
+   "id": "cc-article-a2-en",
+   "need": {
+    "type": "comprehension_check",
+    "language": "fr",
+    "level": "A2",
+    "conceptId": null,
+    "targets": [],
+    "theme": null,
+    "source": {
+     "kind": "article",
+     "originalId": "846d5d2e-f716-4163-8e29-49a9c398ecce"
+    }
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "cc-clip-a2-es",
+   "need": {
+    "type": "comprehension_check",
+    "language": "fr",
+    "level": "A2",
+    "conceptId": null,
+    "targets": [],
+    "theme": null,
+    "source": {
+     "kind": "clip",
+     "videoId": "eBY-a6BPy6Y",
+     "start": 0,
+     "end": 40
+    }
+   },
+   "nativeLanguage": "es"
+  },
+  {
+   "id": "cc-clip-b1-target",
+   "need": {
+    "type": "comprehension_check",
+    "language": "fr",
+    "level": "B1",
+    "conceptId": null,
+    "targets": [],
+    "theme": null,
+    "source": {
+     "kind": "clip",
+     "videoId": "eBY-a6BPy6Y",
+     "start": 0,
+     "end": 40
+    }
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "ml-conditionnel-passe-en",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "B2",
+    "conceptId": "conditionnel-passe",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "ml-dropped-ne-in-speech-es",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "A2",
+    "conceptId": "dropped-ne-in-speech",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "es"
+  },
+  {
+   "id": "ml-imparfait-vs-pc-en",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "B1",
+    "conceptId": "imparfait-vs-pc",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "en"
+  }
+ ]
+}

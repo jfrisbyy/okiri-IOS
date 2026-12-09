@@ -50,6 +50,33 @@ struct FeedCardFlowTests {
         #expect(FeedMicroLessonFlow.phase(itemCount: 4, answered: [0], advanced: -2) == .answered(0))
     }
 
+    @Test func microProgressionOnlyConsumesAnActiveAnsweredPromptOnce() throws {
+        var progression = FeedMicroProgression()
+        progression.schedule(index: 0, phase: .asking(0))
+        #expect(progression.ticket == nil)
+        let uncommitted = progression.continueAnswer(index: 0, phase: .asking(0))
+        #expect(!uncommitted)
+
+        progression.schedule(index: 0, phase: .answered(0))
+        let cancelled = try #require(progression.ticket)
+        progression.hold()
+        let held = progression.continueAnswer(index: 0, phase: .answered(0), automatic: cancelled)
+        #expect(!held)
+        #expect(progression.advanced == 0)
+        let manual = progression.continueAnswer(index: 0, phase: .answered(0))
+        #expect(manual)
+
+        progression.schedule(index: 1, phase: .answered(1))
+        let next = try #require(progression.ticket)
+        let stale = progression.continueAnswer(index: 1, phase: .answered(1), automatic: cancelled)
+        #expect(!stale)
+        let automatic = progression.continueAnswer(index: 1, phase: .answered(1), automatic: next)
+        #expect(automatic)
+        let duplicate = progression.continueAnswer(index: 1, phase: .answered(1), automatic: next)
+        #expect(!duplicate)
+        #expect(FeedMicroLessonFlow.phase(itemCount: 2, answered: [0, 1], advanced: progression.advanced) == .finished)
+    }
+
     @Test func microLessonContinueLabelFinishesOnTheLastItem() {
         #expect(FeedMicroLessonFlow.continueLabel(after: 0, itemCount: 3) == "Next")
         #expect(FeedMicroLessonFlow.continueLabel(after: 2, itemCount: 3) == "Finish")

@@ -42,11 +42,11 @@ export function generationReply(item: LibraryItem): string {
 /** The type a generation prompt asks for (read from the prompt's own brief). */
 export function typeAsked(req: LlmRequest): LibraryItemType {
   const s = req.system;
-  if (s.includes("A one-minute micro lesson")) return "micro_lesson";
-  if (s.includes("The item set of a full lesson")) return "lesson_set";
-  if (s.includes("A word pack")) return "word_pack";
-  if (s.includes("A phrase pack")) return "phrase_pack";
-  if (s.includes("A scenario pack")) return "scenario_pack";
+  if (s.includes("ITEM: a one-minute micro lesson")) return "micro_lesson";
+  if (s.includes("ITEM: the question set of a full lesson")) return "lesson_set";
+  if (s.includes("ITEM: a word pack")) return "word_pack";
+  if (s.includes("ITEM: a phrase pack")) return "phrase_pack";
+  if (s.includes("ITEM: a scenario pack")) return "scenario_pack";
   return "comprehension_check";
 }
 

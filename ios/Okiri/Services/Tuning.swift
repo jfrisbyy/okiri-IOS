@@ -1032,6 +1032,27 @@ nonisolated extension Tuning {
     /// Seconds on a content card under which leaving it counts as a fast skip.
     static let feedFastSkipSeconds: TimeInterval = 2
 
+    // Scoped feed signals
+    /// Longest identifier (UTF-8 bytes) a feed item or a scoped taste signal may carry.
+    static let feedMaxIdentifierBytes: Int = 128
+    /// A scoped taste signal older than this (since it happened) is refused, in seconds.
+    static let feedTasteSignalMaxLifetime: TimeInterval = 86_400
+    /// How long a source-page open stays valid as a taste signal, in seconds.
+    static let feedSourceOpenSignalLifetime: TimeInterval = 60
+
+    // Adaptive material (prepared editorial renditions; dormant until a resolver is wired)
+    /// A learner need counts for choosing a prepared rendition at this concept gap weight or more.
+    static let adaptiveMaterialNeedMinGapWeight: Double = 0.5
+    /// Largest prepared article body accepted, in UTF-8 bytes.
+    static let adaptiveMaterialMaxArticleBytes: Int = 32_000
+    /// Editorial quality scale a rendition must sit on.
+    static let adaptiveMaterialQualityRange: ClosedRange<Int> = 0...100
+    /// Renditions within this many quality points of the strongest are comparable: one that
+    /// addresses more evidenced gaps may be chosen over the strongest.
+    static let adaptiveMaterialComparableQualityMargin: Int = 10
+    /// Questions a prepared comprehension check must carry.
+    static let adaptiveMaterialCheckQuestions: ClosedRange<Int> = 2...3
+
     // Clip finder
     /// Shortest clip window, in seconds.
     static let feedClipMinSeconds: Double = 20
@@ -1139,6 +1160,8 @@ nonisolated extension Tuning {
     static let feedProgressSlippingDays: Int = 7
     /// Most inserted cards (checks, prompts, micro lessons, progress) per content card: the feed stays mostly media.
     static let feedMaxInsertShare: Double = 0.4
+    /// Content clips between two script-teaching cards (Korean/Russian reading and writing practice).
+    static let feedScriptTeachingEvery: Int = 3
     /// Most content cards the on-device cache keeps from the last ranked page.
     static let feedCacheMaxCards: Int = 16
     /// Hours a cached page stays usable at launch; older caches are ignored.
@@ -1617,6 +1640,8 @@ nonisolated extension Tuning {
     // the chunked tier; docs/speaking-engine-design.md §11). The server's caps are backend CONFIG.speak.transcribe.
     /// The Edge Function the phone uploads chunks to.
     static let speakTranscribeFunction: String = "speak-transcribe"
+    /// The consent-gated Edge Function that receives contextual text for bridge and segment requests.
+    static let speakAssistFunction: String = "speak-assist"
     /// Audio level frames the chunk planner reads (seconds per frame).
     static let speakTranscribeFrameSeconds: Double = 0.1
     /// A chunk is cut at the first pause once it holds this many seconds of audio…
@@ -2017,6 +2042,8 @@ nonisolated extension Tuning {
     static let packFunction: String = "lessons"
     /// A track or pack request that has not answered by now is dropped (no pack this time).
     static let packRequestTimeoutSeconds: Double = 8
+    /// Seconds a reviewed source-analysis request (`lessons` `op: "reviewedScript"`) may take before the cue shows no reviewed analysis.
+    static let reviewedScriptRequestTimeout: TimeInterval = 8
     /// The track is asked again at most this often per language (the shelf refills from what it has).
     static let packRefreshMinIntervalSeconds: Double = 600
     /// Graded checks on pack words (recall or recognition) offered to the planner per compose.
@@ -2832,4 +2859,111 @@ nonisolated extension Tuning {
     static let ttsRemoteFeatureSharedCache: String = "tts_shared_cache"
     /// The premium voice (premium Kiri).
     static let ttsRemoteFeaturePremium: String = "tts_premium"
+}
+
+// MARK: - Continuous placement (`ContinuousPlacementEstimate`, `ContinuousPlacementStore`). The working estimate learned
+// from everyday graded activity and the starting point it commits. Edit only inside this block.
+
+nonisolated extension Tuning {
+    // The estimator's prior and drift (`ContinuousPlacementEstimate`).
+    /// The band whose placement θ is every skill's prior mean before any evidence.
+    static let continuousPlacementPriorLevel: CEFRLevel = .A1
+    /// Prior standard deviation of each skill's ability, θ units.
+    static let continuousPlacementPriorSD: Double = 1.5
+    /// Prior correlation between any two skills' abilities.
+    static let continuousPlacementPriorCorrelation: Double = 0.6
+    /// Variance each skill's ability gains per elapsed UTC day without evidence.
+    static let continuousPlacementVariancePerDay: Double = 0.004
+    /// Smallest posterior variance one answer can leave (keeps the update numerically stable).
+    static let continuousPlacementVarianceMinimum: Double = 1e-9
+    /// Days after which the starting point is committed whatever the evidence.
+    static let continuousPlacementCalibrationDays: Double = 7
+    /// Survival probability grammar and vocabulary must both reach at a band's cut for the conservative band.
+    static let continuousPlacementFloorProbability: Double = 0.7
+    /// Probability of the modal band needed to commit the starting point before the deadline.
+    static let continuousPlacementCommitProbability: Double = 0.75
+    /// Simpson slices integrating the bivariate normal over correlation (Plackett's identity); must be even.
+    static let continuousPlacementJointSurvivalSlices: Int = 24
+    /// Largest absolute correlation the joint survival integrates to (keeps the density finite).
+    static let continuousPlacementCorrelationClamp: Double = 0.999
+
+    // Items and the evidence each outcome is worth (`ContinuousPlacementItem`, `ContinuousPlacementOutcome`).
+    /// IRT discrimination an item has when its pack names none.
+    static let continuousPlacementDefaultDiscrimination: Double = 1
+    /// IRT guessing floor an item has when its pack names none.
+    static let continuousPlacementDefaultGuess: Double = 0
+    /// Highest IRT discrimination a usable item may carry.
+    static let continuousPlacementMaxDiscrimination: Double = 4
+    /// Weight of an unassisted graded answer on a calibrated practice or probe item.
+    static let continuousPlacementCalibratedWeight: Double = 1
+    /// Weight of an unassisted graded answer on an uncalibrated practice or probe item.
+    static let continuousPlacementUncalibratedWeight: Double = 0.5
+    /// Weight of an unassisted graded answer in a scene.
+    static let continuousPlacementSceneWeight: Double = 0.5
+    /// Weight of a graded speaking sample.
+    static let continuousPlacementSpeakingSampleWeight: Double = 0.3
+    /// Weight of a "too hard" / "fine" tap on a reading or listening item.
+    static let continuousPlacementDifficultyFeedbackWeight: Double = 0.2
+    /// Weight of a word tap on a vocabulary item (read as a miss).
+    static let continuousPlacementWordTapWeight: Double = 0.1
+    /// Weight of a fast comfort-mode skip of a reading or listening item (read as a miss).
+    static let continuousPlacementFastSkipWeight: Double = 0.05
+    /// A skip counts as fast below this many seconds on the card.
+    static let continuousPlacementFastSkipMaxSeconds: Double = 3
+    /// Fast skips count only in the learner's sessions 1 through this.
+    static let continuousPlacementFastSkipMaxSession: Int = 3
+    /// Most word taps per stimulus that count as evidence.
+    static let continuousPlacementWordTapsPerStimulus: Int = 3
+    /// Most graded answers per skill and stimulus that count as evidence.
+    static let continuousPlacementGradedPerStimulus: Int = 2
+    /// Weight multiplier on a repeat graded answer for the same skill and stimulus.
+    static let continuousPlacementRepeatGradedFactor: Double = 0.7
+    /// Seconds after presentation within which an outcome is still accepted.
+    static let continuousPlacementRecordWindowSeconds: Double = 1_800
+
+    // Probe pacing and choice (`ContinuousPlacementPace`, `ContinuousPlacementStore.nextProbe`).
+    /// Cards since the last probe before another may appear while the starting point is calibrating.
+    static let continuousPlacementProbeSpacingCalibrating: Int = 4
+    /// Cards since the last probe before another may appear once the starting point is committed.
+    static let continuousPlacementProbeSpacingCommitted: Int = 12
+    /// Highest share of learning slots that may be probes while calibrating.
+    static let continuousPlacementProbeShareCalibrating: Double = 0.5
+    /// Highest share of learning slots that may be probes once committed.
+    static let continuousPlacementProbeShareCommitted: Double = 0.2
+    /// Lowest share of cards that must stay media cards when a probe is added.
+    static let continuousPlacementMinMediaShare: Double = 0.7
+    /// Once committed, a skill is probed only while its standard error exceeds this.
+    static let continuousPlacementProbeMinStandardError: Double = 0.65
+    /// Predicted success range a probe must fall in (neither a giveaway nor a wall).
+    static let continuousPlacementProbeSuccessRange: ClosedRange<Double> = 0.65...0.85
+    /// Information-gain boost for grammar and vocabulary probes while calibrating (they set the starting floor).
+    static let continuousPlacementFloorSkillProbeBoost: Double = 1.25
+
+    // Retention anchors (`ContinuousPlacementRetention`).
+    /// Days after proof at which a retention check may be scheduled.
+    static let continuousPlacementRetentionDays: Set<Int> = [7, 30, 90]
+    /// Earliest a retention check is due, as a fraction of its scheduled delay.
+    static let continuousPlacementRetentionEarlyFactor: Double = 0.8
+    /// Latest a retention check is due, as a fraction of its scheduled delay.
+    static let continuousPlacementRetentionLateFactor: Double = 1.2
+}
+
+// MARK: - Script teaching (non-Latin reading and writing course; ScriptTeachingEngine, ScriptTeachingAudioPlayer)
+nonisolated extension Tuning {
+    /// Independent recognitions (distinct letter/confusable items) a unit needs before its production items and the next group open.
+    static let scriptTeachingUnitRecognitionsToUnlock: Int = 2
+    /// Words in one timed reading check.
+    static let scriptTeachingGateWordCount: Int = 10
+    /// Words read correctly in time for a reading check to pass.
+    static let scriptTeachingGateMinCorrect: Int = 9
+    /// Different days with a passed unaided reading check that complete the timed-reading milestone.
+    static let scriptTeachingGatePassDays: Int = 2
+    /// Most optional trace/build exercises Learn lists beside the next practice item.
+    static let scriptTeachingOptionalPracticeMax: Int = 2
+    /// Longest a script cue may take to play before it counts as failed, in seconds.
+    static let scriptTeachingCueTimeoutSeconds: Int = 15
+    /// Seconds before a cue's end at which playback counts as heard (capped at a quarter of the cue).
+    static let scriptTeachingCueEndToleranceSeconds: Double = 0.03
+    /// Milliseconds between two playback-position checks while a script cue plays.
+    static let scriptTeachingCuePollMilliseconds: Int = 60
 }

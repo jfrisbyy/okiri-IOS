@@ -32,6 +32,7 @@ import type { ItemStats } from "./lesson_quality.ts";
 import { generationPrompt, lessonJudgePrompt } from "./lesson_prompts.ts";
 import { utcDayOf } from "./text_utils.ts";
 import { corePackProblems, isItemForPack, packLemmaMap, resolveCorePack } from "./core_packs.ts";
+import { conceptBrief, hasConceptMap } from "./concept_briefs.ts";
 import type { CorePackLemma, CorePackSource } from "./core_packs.ts";
 
 type LibCfg = typeof CONFIG.lessonLibrary;
@@ -108,7 +109,10 @@ export interface LibraryDeps {
 
 export type GetOutcome =
   | { ok: true; item: LibraryItem; reused: boolean; fit: number | null; pack?: { packId: string; lemmas: CorePackLemma[] } }
-  | { ok: false; error: "no_shared_item" | "generation_failed" | "budget" | "global_cap" | "user_cap" | "source_unavailable" | "pack_not_found" };
+  | {
+    ok: false;
+    error: "no_shared_item" | "generation_failed" | "budget" | "global_cap" | "user_cap" | "source_unavailable" | "pack_not_found" | "unknown_concept";
+  };
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -149,13 +153,24 @@ export function generationNeed(need: LessonNeed, personal: boolean): LessonNeed 
   }
 }
 
+/**
+ * Whether a concept id can be taught in a language: it is in the language's course map (the writer
+ * is told what the concept is from there). A language with no map at all (the synthetic test
+ * language) is not checked. Session 6, 9 December 2026: before this a mistyped or foreign id made
+ * the writer guess a lesson from the slug.
+ */
+export function conceptKnown(language: string, conceptId: string | null): boolean {
+  if (conceptId === null || !hasConceptMap(language)) return true;
+  return conceptBrief(language, conceptId) !== null;
+}
+
 /** The native language an item for this need is written for (null: target-only). */
 export function itemNativeLanguage(need: LessonNeed, cfg: LibCfg = CONFIG.lessonLibrary): string | null {
   if (need.type === "comprehension_check" && !comprehensionInNative(need.level, cfg.comprehensionTargetLanguageFrom)) return null;
   return need.nativeLanguage;
 }
 
-function parseJudge(text: string, model: string, cfg: LibCfg): { judge: JudgeOutcome; alternatives: Record<string, unknown> } {
+export function parseJudge(text: string, model: string, cfg: LibCfg = CONFIG.lessonLibrary): { judge: JudgeOutcome; alternatives: Record<string, unknown> } {
   const j = extractJson(text);
   if (!j) return { judge: { ok: false, score: 0, issues: [{ question: null, code: "unreadable" }], model }, alternatives: {} };
   const issues: { question: string | null; code: string }[] = [];
@@ -340,6 +355,8 @@ export async function getItem(
 
   const genNeed = generationNeed(need, personal);
   if (genNeed === null) return { ok: false, error: "no_shared_item" };
+  // Signed-in callers only: a guest is answered no_shared_item below whatever the id (H3).
+  if (caller.userId !== null && !conceptKnown(genNeed.language, genNeed.conceptId)) return { ok: false, error: "unknown_concept" };
   const capped = await generationAllowed(deps, caller.userId, personal, cfg);
   if (capped) return capped;
   const isPersonal = personal && (genNeed.targets.length > 0 || learner.recurringErrors.length > 0);
@@ -436,6 +453,8 @@ export interface StarterStats {
   failed: number;
   /** R3: failed items by the last attempt's reason (e.g. `{ "llm_error:402": 24 }`), so the run row says why. */
   failedByReason: Record<string, number>;
+  /** Concept ids of the plan that are not in the language's course map (never generated). */
+  unknownConcepts: string[];
   stopped: "done" | "max_per_run" | "time" | "budget" | "global_cap";
 }
 
@@ -454,8 +473,12 @@ export async function runStarterSet(deps: LibraryDeps, plan: StarterPlan, timeLe
   const cfg = deps.cfg ?? CONFIG.lessonLibrary;
   const natives = (plan.natives ?? cfg.starter.natives).filter((n) => n !== plan.language);
   const types = (plan.types ?? cfg.starter.types as LibraryItemType[]).filter((t) => t !== "comprehension_check");
-  const stats: StarterStats = { generated: 0, present: 0, failed: 0, failedByReason: {}, stopped: "done" };
+  const stats: StarterStats = { generated: 0, present: 0, failed: 0, failedByReason: {}, unknownConcepts: [], stopped: "done" };
   for (const concept of plan.concepts) {
+    if (!conceptKnown(plan.language, concept.id)) {
+      stats.unknownConcepts.push(concept.id);
+      continue;
+    }
     for (const type of types) {
       for (const native of natives) {
         if (stats.generated >= cfg.starter.maxPerRun) return { ...stats, stopped: "max_per_run" };

@@ -27,126 +27,100 @@ private enum Layout {
     static let bubbleRadius: CGFloat = 18
     static let titleSize: CGFloat = 26
     static let emojiSize: CGFloat = 34
-    static let micSize: CGFloat = 84
     static let sendSize: CGFloat = 44
     static let bubbleInset: CGFloat = 48
 }
 
 // MARK: - Talk
 
-/// A Talk scene: situation, opening line, "Answer out loud".
+/// An authored practice invitation. Audio is owned by the presented call.
 struct FeedTalkSceneCard: View {
     let item: FeedItem
     let scene: FeedScene
-    let scenes: FeedSceneController
     let insets: FeedChromeInsets
     let onDoubleTap: () -> Void
-
-    @State private var recorder = VoiceRecorder()
-    @State private var micNotice: String? = nil
-    @State private var transcribeTask: Task<Void, Never>? = nil
-
-    private var state: FeedSceneState? { scenes.state(for: item) }
+    let onPickUp: () -> Void
+    @Environment(AppStore.self) private var store
+    @Environment(\.talkCallAudio) private var audio
+    @State private var declined = false
 
     var body: some View {
-        ZStack(alignment: .top) {
-            // Talk scenes stay dark in both appearances (pass 3, light mode); wave 5: the Talk ground.
-            FeedCardGround(family: .talk, variant: FeedCardCover.variant(for: item.id))
-                .contentShape(Rectangle())
+        ZStack {
+            LinearGradient(colors: [Theme.feedForest.opacity(0.88), Color(hex: "102921")],
+                           startPoint: .top, endPoint: .bottom)
                 .onTapGesture(count: 2, perform: onDoubleTap)
                 .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: Space.md) {
-                FeedSceneHeader(scene: scene, why: item.why, systemImage: "waveform")
-                Spacer(minLength: Space.sm)
-                FeedSceneThread(state: state, opening: scene, conceptName: scene.conceptName, speakable: true)
-                FeedSceneStatusLine(state: state, onRetry: { _ = scenes.retry(item) })
-                if let micNotice {
-                    Text(micNotice)
-                        .scaledFont(14, weight: .semibold)
-                        .foregroundStyle(Theme.warningText)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-                Spacer(minLength: Space.sm)
-                if state?.status.isOver != true { micRow }
+            ViewThatFits(in: .vertical) {
+                invitation
+                    .frame(maxHeight: .infinity, alignment: .center)
+                ScrollView { invitation }
+                    .scrollIndicators(.hidden)
             }
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
             .padding(.leading, Space.lg)
             .padding(.trailing, Layout.railClearance)
             .padding(.top, insets.top)
             .padding(.bottom, insets.bottom)
         }
-        .environment(\.colorScheme, .dark)
-        .onChange(of: state?.turns.count) { _, _ in speakLatestTutorLine() }
-        .onDisappear {
-            transcribeTask?.cancel()
-            transcribeTask = nil
-            recorder.cancel()
-            NaturalVoice.shared.stop()
-        }
     }
 
-    private var canAnswer: Bool {
-        guard let state else { return true }
-        switch state.status {
-        case .waiting, .failed: return true
-        case .replying, .finished, .left: return false
-        }
-    }
-
-    private var micRow: some View {
-        HStack(spacing: Space.lg) {
-            GlassCircleButton(systemImage: recorder.isTranscribing ? "hourglass" : (recorder.isRecording ? "stop.fill" : "mic.fill"),
-                              accessibilityLabel: recorder.isRecording ? "Stop recording" : FeedSceneFlow.talkAction,
-                              size: Layout.micSize, tint: Theme.primary, action: toggleMic)
-                .disabled(!canAnswer || recorder.isTranscribing)
-            Text(recorder.isRecording ? "Listening… tap to stop" : FeedSceneFlow.talkAction)
-                .scaledFont(16, weight: .semibold)
-                .foregroundStyle(.white.opacity(0.85))
+    private var invitation: some View {
+        VStack(alignment: .leading, spacing: Space.lg) {
+            Text(scene.emoji)
+                .font(.system(.largeTitle))
+                .padding(Space.lg)
+                .background(.white.opacity(0.14), in: Circle())
                 .accessibilityHidden(true)
-        }
-    }
-
-    /// The character's newest reply is spoken once it arrives (the opening has its own
-    /// replay button, so the microphone never records it).
-    private func speakLatestTutorLine() {
-        guard let state, !state.status.isOver, state.turns.count > 1, !recorder.isRecording,
-              let last = state.turns.last, last.role == .tutor else { return }
-        NaturalVoice.shared.speak(last.french, surface: .sceneLine)
-    }
-
-    private func toggleMic() {
-        if recorder.isRecording {
-            Haptics.select()
-            finishListening()
-            return
-        }
-        Haptics.tap()
-        micNotice = nil
-        NaturalVoice.shared.stop()
-        scenes.start(item)
-        Task {
-            let result = await recorder.start(maxSeconds: Tuning.feedSceneRecordingSeconds)
-            if case .failure(let failure) = result {
-                switch failure {
-                case .unavailable(let state): micNotice = state.message(typedAlternative: "scroll on")
-                case .audioSessionFailed: micNotice = "The microphone couldn't start. Try again."
-                case .alreadyRecording: break
+            Label(declined ? "Call declined" : "Incoming practice call", systemImage: "phone")
+                .scaledFont(13, weight: .semibold)
+                .foregroundStyle(Theme.feedPeach)
+                .accessibilityIdentifier("feed-talk-invitation")
+            Text(scene.title)
+                .scaledSerifDisplay(38, weight: .semibold)
+                .foregroundStyle(Theme.feedPaper)
+                .accessibilityAddTraits(.isHeader)
+            Text(scene.situation)
+                .scaledFont(17)
+                .foregroundStyle(Theme.feedPaper.opacity(0.9))
+                .fixedSize(horizontal: false, vertical: true)
+            if !declined {
+                if let notice = FeedTalkCallView.unavailability(for: item, store: store, audio: audio) {
+                    Text(notice)
+                        .scaledFont(14)
+                        .foregroundStyle(Theme.feedPeach)
+                } else {
+                    ViewThatFits(in: .horizontal) {
+                        HStack(spacing: Space.md) { actions }
+                        VStack(alignment: .leading, spacing: Space.md) { actions }
+                    }
                 }
             }
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
-    private func finishListening() {
-        transcribeTask = Task {
-            let outcome = await recorder.stopAndTranscribe(language: "fra")
-            guard !Task.isCancelled else { return }
-            switch outcome {
-            case .text(let text):
-                scenes.send(item, reply: text, source: .spoken)
-            case .nothingHeard, .failed:
-                micNotice = outcome.message
-            }
+    @ViewBuilder
+    private var actions: some View {
+        Button {
+            Haptics.tap()
+            declined = true
+        } label: {
+            Label("Decline", systemImage: "phone.down")
+                .padding(.horizontal, Space.md)
+                .minimumHitTarget()
+                .foregroundStyle(Theme.feedPaper)
+                .background(.white.opacity(0.13), in: Capsule())
         }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("feed-talk-decline")
+        Button(action: onPickUp) {
+            Label("Pick up", systemImage: "phone.fill")
+                .padding(.horizontal, Space.md)
+                .minimumHitTarget()
+                .foregroundStyle(Theme.feedForest)
+                .background(Theme.feedPaper, in: Capsule())
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("feed-talk-pick-up")
     }
 }
 
@@ -161,6 +135,7 @@ struct FeedTextSceneCard: View {
     let language: FeedLanguage
     let insets: FeedChromeInsets
     let onDoubleTap: () -> Void
+    var canInteract = false
 
     @State private var draft = ""
     @FocusState private var fieldFocused: Bool
@@ -187,9 +162,14 @@ struct FeedTextSceneCard: View {
             .padding(.top, insets.top)
             .padding(.bottom, insets.bottom)
         }
+        .disabled(!canInteract)
+        .onChange(of: canInteract) { _, active in
+            if !active { fieldFocused = false }
+        }
     }
 
     private var canReply: Bool {
+        guard canInteract else { return false }
         guard let state else { return true }
         switch state.status {
         case .waiting, .failed: return true
@@ -203,6 +183,7 @@ struct FeedTextSceneCard: View {
         VStack(alignment: .leading, spacing: Space.sm) {
             ForEach(suggestions, id: \.self) { suggestion in
                 Button {
+                    guard canReply else { return }
                     Haptics.tap()
                     scenes.start(item)
                     scenes.send(item, reply: suggestion, source: .suggestion)

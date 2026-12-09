@@ -1,0 +1,111 @@
+# Swedish (sv): reviews and disagreement log
+
+```gate
+language: sv
+reviewer_a: reviewA:sv workflow agent 2026-12-09
+reviewer_b: reviewB:sv workflow agent 2026-12-09
+independent: yes
+findings_a: 27
+findings_b: 22
+applied: 49
+rejected: 0
+open: 0
+```
+
+**What this is.** Two independent AI reviews of the four Swedish files (`docs/curriculum/sv.md`,
+`notes/sv.md`, `phonology/sv.md`, `frequency/sv.md`), and the resolution pass, 9 December 2026
+(STANDARD §2.6). Reviewer A read for linguistic accuracy, reviewer B for pedagogy and
+completeness. Neither saw the other's findings. The resolver (a third workflow agent) judged
+every finding on the merits, applied the ones it accepted in the same change, and logged the
+cross-file conflicts and the one owner decision below. AI only: no native speaker has checked
+any of this.
+
+**Sources the resolver read today (2026-12-09)** to judge findings:
+- https://en.wikipedia.org/w/index.php?title=Swedish_phonology&action=raw [V]: "18 vowel phonemes
+  in most dialects"; short /ɛ/ and /e/ merged in central and eastern areas (*hetta* = *hätta*);
+  pre-/r/ lowering to [æ]; r + l "does not uniformly cause retroflexion" (*karl* may be [kɑːr],
+  *sorl* [soːɭ] or [soːrl]); Central Swedish /r/ often a fricative [ʐ].
+- https://en.wikipedia.org/w/index.php?title=Swedish_grammar&action=raw [V]: the four passive types
+  (s-passive, *bli*, *vara*, *få* + participle) under "Passive voice"; the s-passive formation
+  (-s added, -r replaced, -e- lost except in monosyllables and -s stems) in the Verbs
+  introduction; "In most dialects, the final -t of the definite neuter suffix is silent".
+- https://sprakbanken.se/en/resources/suc3 [V]: SUC 3.0 "requires that every user signs an
+  individual license"; the statistics file and the scrambled SUCX download are CC BY 4.0.
+
+Counts: 27 + 22 = 49 findings; 49 applied, 0 rejected. One applied finding (B1) also needs an
+owner decision (FE-21, log row 3), which is in the map's "Judgement calls to verify" (item 11).
+The map gained one concept (`consonant-clusters-and-r`, A1), so it now has 232 concepts; the
+notes gate `concepts` is 232 and the phonology gate `pronunciation_concepts` is 24.
+
+---
+
+## Reviewer A (linguistic accuracy)
+
+| # | file | concept or section | severity | finding | outcome |
+|---|---|---|---|---|---|
+| A1 | notes | `nominalisation` | major | -ande/-ende neuters said to have an unchanged plural; they take -n (*meddelanden*), only common-gender person nouns are zero-plural (*studerande*) | applied: Form rewritten with both types; typed plural item for each type added to Teach and prove |
+| A2 | map | `strong-language-awareness` | major | Description mentions illness-based swear words (a Dutch carry-over), contradicted by the note; map not fixed | applied: description in table and concepts block now names the devil-, hell- and body-based words and ends "recognition only" (merged with B8, log row 1) |
+| A3 | map | Pronunciation inventory notes, ä and e | major | "kept apart before r" is inverted; short e = short ä in central Swedish, long e/ä distinct, both open before r | applied: bullet rewritten and tagged [V] (Wikipedia, Swedish phonology, read today) |
+| A4 | notes | A1–B1 entries, whole file | major | Form/Use/Pitfalls of A1–B1 carry no evidence tags; intro weaker than the standard | applied: [I] added to every untagged sentence of Form, Use and Pitfalls in A1–B1 (537 sentences); intro now says every claim in every field is tagged |
+| A5 | phonology | Inventory > Vowels | major | "Seventeen vowel phonemes" credited to WP, which says 18 | applied: EUR 17 [V, secondary: EUR] and WP 18 for most dialects [V, read today] stated separately; `nine-vowels` Target and the notes and map counts aligned |
+| A6 | map | `weak-adjective-after-possessive` | minor | *förra* listed with the possessive pattern; it takes a definite noun | applied: *förra* removed from the pattern, noted as taking a definite noun (table and concepts block) |
+| A7 | map | `infinitive-clauses` | minor | *innan* listed with an infinitive; the note says it takes a full clause | applied: description now "för att, utan att, efter att (ha) and istället för att with an infinitive; innan with a full clause" |
+| A8 | notes | `present-tense-r` | minor | *bör* and *får* listed among modals with "no -r" | applied: *kan, vill, ska, måste* add no -r; *bör* has stem r, *får* the present -r; same fix in `modal-verbs-bare-infinitive` Form |
+| A9 | notes | `modal-verbs-bare-infinitive` | minor | fr/es/pt-BR modals take a bare infinitive, so no de/a model for *att* | applied: claim limited to linker periphrases (*avoir à, tener que, ter que* → *måste att*) [I] |
+| A10 | notes | `infinitive-with-att` | minor | *börja, sluta, försöka* given as required-att examples and as optional-att verbs | applied: required examples now *lova, glömma, vägra* [I]; the three stay in the optional list |
+| A11 | notes | `possessive-determiners` | minor | Spanish has no article + possessive model | applied: claim limited to pt-BR, with its variation noted [I] |
+| A12 | notes | `family-vocab` | minor | zh-Hans listed as lacking side-specific kin terms and as having them | applied: zh-Hans removed from the first list |
+| A13 | notes | `nine-vowels` (vs phonology) | minor | Notes and phonology give opposite fr predictions for Swedish u | applied: notes now follow phonology ([y], merging u and y) [I] (log row 4) |
+| A14 | notes | `soft-k-g-sk` | minor | *rike* given as an inflected hard-k example; it illustrates the unstressed-syllable rule | applied: *rike* moved to the unstressed rule; *bänken*, *säcken* given as inflected examples [I] |
+| A15 | notes | `s-passive` | minor | Missing: -s stems keep -es (*läses*) | applied: added to Form and transform items [V, Wikipedia read today]; the conflicting "*läss*" in `passive-forms-advanced` corrected too (log row 6) |
+| A16 | notes | `arts-culture-vocab` | minor | roman/novell transfer claims wrong for es and fr | applied: roman transparent for fr, pt-BR; novell a trap for en, es, pt-BR and positive for fr [I] |
+| A17 | notes | `retroflex-clusters` | minor | *Karl* a poor rl example; r + l fusion is variable | applied: *Karl* dropped; rl stated as unreliable, no rl example at A1 [V, Wikipedia read today] |
+| A18 | phonology | Vowels table, i row | minor | "fricated" not in the cited EUR text | applied: "often diphthongised [ij]" [V, secondary: EUR]; frication [I] |
+| A19 | phonology | `question-intonation`, hi | minor | Hindi *kyā* is clause-initial, not final | applied: "clause-initial yes/no particle *kyā* plus a final rise" [I], matching the notes |
+| A20 | phonology | `retroflex-clusters`, minimal pairs | minor | *fart* / *fat* not minimal (quantity and quality differ) | applied: *bord* / *bod* leads; *fart* / *fat* marked near-minimal [I]; Scoring example changed to *bod* for *bord* |
+| A21 | phonology | `compound-word-accent` (vs notes) | minor | Contradictory transfer predictions in the two files | applied: one [I] prediction per language in both files (log row 5) |
+| A22 | frequency | Build step 3 / Checks 4 | minor | *många* PN rows lemmatised as `mången..pn.1` | applied: `mången..pn.1` → *många* in the hand table and in Checks 4 [V-att, reviewer A's check] |
+| A23 | frequency | Build step 4, *dom* fold | minor | A form-level fold would merge the noun `dom..nn.1` into the pronoun | applied: fold stated on lemgrams; `dom..nn.1` left untouched |
+| A24 | frequency | Sources row 6, SUC 3.0 | minor | CC BY 4.0 applies to the statistics only; the corpus needs a signed licence | applied: row now says so [V, page re-read today by the resolver] |
+| A25 | map | Pronunciation inventory notes, Azure [V] | minor | [V] with no traceable source | applied: retagged [V-doc: `docs/languages/sv.md` §4, source S5] with the URL; Azure added to Sources |
+| A26 | map | Inventory notes / `nine-vowels` | minor | *u* called a rounded front vowel; it is central | applied: "the rounded front vowels y and ö and the central rounded u" in the inventory notes, table and concepts block |
+| A27 | notes | B2–C2 entries | minor | Swedish forms not italicised from about `ha-deletion` on | applied: Swedish (and other target-language) forms in the Form, Use, Pitfalls and Teach and prove fields of B2–C2 italicised by a word-list pass and spot-checked; a few English homographs used as Swedish words (*fast*, *men*) were left plain where context was ambiguous |
+
+## Reviewer B (pedagogy and completeness)
+
+| # | file | concept or section | severity | finding | outcome |
+|---|---|---|---|---|---|
+| B1 | map | Recognition-only concepts (`spoken-fillers`, `regional-standard-recognition`, `strong-language-awareness`, `multiethnolect-recognition`, `literary-and-archaic-forms`, `colloquial-lexicon`) | major | Recognition only in the notes but not marked in the map, so counted for level-up | applied: the five descriptions now end "recognition only"; level-up counts exclude them until FE-21 (B1 40, C1 23, C2 14; 203 total); grading note lists them; `colloquial-lexicon` keeps a productive use (general slang), stated in its note (log row 2); FE-21 is an owner decision (log row 3) |
+| B2 | map | `bli-passive` / `past-participle-forms` | major | Prerequisites run backwards | applied: `past-participle-forms` ← `supine-and-perfect`, `attributive-adjective-indefinite`; `bli-passive` ← `s-passive`, `past-participle-forms`; validate.py passes |
+| B3 | notes | `object-pronouns`, `personal-pronouns` vs `written-de-dem` | major | A1 typed items would test the de/dem split deferred to B1 | applied: both notes and the map's grading notes say typed items at A1–A2 accept *dom, de, dem* and *mej/mig, dej/dig, sej/sig*; de/dem choice only from B1 |
+| B4 | notes | `vowel-length-and-quantity`, `nine-vowels`, `sj-and-tj-sounds`, `word-stress`, `particle-verb-stress`, `spoken-reduced-forms` | major | Mastery defined by scorer outputs that do not exist | applied: Teach and prove rewritten to forced-choice or constrained items plus Say-it with feedback only, "practice evidence; not counted for level-up (D8)"; the map's "What can be scored automatically" now separates today from once phoneme scoring is built (log row 7) |
+| B5 | map | Completeness: `p-segmental-inventory` | major | Clusters, r and v/w/b difficulties named in the contrast notes have no concept | applied: new A1 pronunciation concept `consonant-clusters-and-r` (map table, concepts block, coverage row, contrast-note pointers, notes entry, phonology entry; counts updated: 232 concepts, 24 pronunciation) |
+| B6 | frequency | Lessons and feed, A1 core | major | Raw Twitter ranks skew towards news and politics for A1 | applied: Build step 6 (blended rank with the 8 Sidor and SUC 3.0 companions, deferral rule, Kelly/SVALex as internal flags only); A1 rows draw from the blended rank; later steps renumbered |
+| B7 | frequency | Build step 7, `sv_forms.tsv` | major | Ambiguous spoken spellings (*ja, de, sen, å, va, dom*) mis-lemmatised by a single mapping | applied: named in Build step 4; `sv_forms.tsv` gets an `ambiguous` flag and candidate lemmas; grader and clip-enrichment rules stated |
+| B8 | map | `strong-language-awareness` | major | Same as A2: map not fixed after the note corrected it | applied: see A2 (log row 1) |
+| B9 | notes | `gender-neutral-hen` vs A1 pronoun notes | major | B2 concept repeats A1 morphology; register not tested | applied: B2 Teach and prove is now a register-choice task with a context-appropriate choice as productive use; A1 notes mark *hen* as met for recognition, production optional |
+| B10 | map | `subjunctive-remnants` | minor | Description ends "recognition only" though *vore* is produced | applied: reordered ("Fixed subjunctives in set phrases recognised; vore ... still produced"); stays counted for level-up |
+| B11 | map, notes | `indefinite-pronouns`, `ha-deletion`, `conditional-om-clauses` | minor | Incomplete prerequisites; B1 note teaches B2 past unreal pattern | applied: `inte-placement` added to `indefinite-pronouns`; `subordinate-clause-order` to `ha-deletion`; past unreal removed from the B1 note with a pointer to `unreal-past-conditionals` |
+| B12 | notes | `questions-and-inversion`, `clothing-vocab` | minor | A1 items test var/vart and reflexive particle verbs before their A2 concepts | applied: A1 tests *var* only (*vart* as a chunk); *ha på sig*, *ta på sig* labelled fixed chunks until A2 |
+| B13 | notes | `relaying-the-main-point`, `expressing-opinion`, `reported-speech-tense`, `summarising-a-short-text`, `informal-go-between` | minor | Clause order cannot be proved without a sentence adverb | applied: each Teach and prove requires *inte* or another sentence adverb in the clause |
+| B14 | notes | `spoken-reduced-forms` / `connected-speech-reductions` | minor | Frequent final reductions (silent -t of the definite neuter, *dag*, -ig, *mycket*) unannounced before B1 | applied: added to `spoken-reduced-forms` (notes and phonology) as recognition, silent -t [V, Wikipedia read today], the others [I] |
+| B15 | notes | `modal-verbs-bare-infinitive` | minor | *får* + infinitive as have to / get to missing | applied: Use, a pitfall (en, es, pt-BR, fr) and a choose-the-meaning item added [I] |
+| B16 | notes | `infinitive-with-att` / `spoken-reduced-forms` | minor | och/att spelling confusion missing | applied: pitfall in both notes and a choose *och*/*att* dictation item [I] |
+| B17 | map, notes | `likes-and-dislikes` / `comparative-superlative` | minor | *gärna, hellre, helst* not covered | applied: added to the `comparative-superlative` description and note (Form, Pitfalls, a choose-the-form item) [I] |
+| B18 | map, notes | `g-passive`, `passive-forms-advanced` | minor | The *få* passive (fourth type) missing | applied: added for recognition to the description, the note and the g-passive coverage row [V, Wikipedia read today] |
+| B19 | map | Completeness check paragraph; A1 placement | minor | Brief §5 is the wrong citation; "scored loosely" contradicts "feedback only" | applied: citation now §1 and §7; placement says feedback only, not scored (D8) |
+| B20 | frequency | Targets and bands / Lessons and feed | minor | No explicit level-to-band mapping; "known" undefined | applied: level-to-band table (A1 = 1–2 ... beyond = 8), reach-back rule, "known" = per-lemma mastery with the level's bands as prior |
+| B21 | frequency | Lessons and feed, phrasing concepts | minor | No rank source for lexis inside grammar and phrasing concepts; closed sets not pinned | applied: table ordering `particle-verbs`, `verb-noun-collocations`, `idioms`, `verb-and-adjective-prepositions` and others; question words, possessives and demonstratives added to the pinned lists |
+| B22 | notes | `s-passive` Sources | minor | Section pointer wrong ("Passive voice" instead of the Verbs introduction) | applied: pointer changed to "Verbs", introductory paragraphs, [V] kept (re-read today) |
+
+## Disagreement log
+
+| # | topic | reviewer A | reviewer B | resolution | reason | status |
+|---|---|---|---|---|---|---|
+| 1 | Wording of `strong-language-awareness` | Name the devil/hell-based curses (*fan, jävla, helvete, skit-*) | "Mainly religious and bodily words; recognition only" | Merged: "mainly devil-, hell- and body-based: fan, jävla, helvete, skit- ... ; recognition only" | Both found the same defect; the merged text keeps A's forms and B's recognition-only marker | resolved |
+| 2 | `colloquial-lexicon`: recognition only or productive | Not raised | Either give it a productive use or mark it recognition only | Kept productive: general slang in an informal scene; group-marked words recognition only | The note already allowed production of general slang; marking the whole concept recognition only would drop a real C1 can-do use | resolved |
+| 3 | FE-21 exemption for the five recognition-only concepts outside pronunciation | Not raised | Needs FE-21 for B1 (2), C1, C2 | Counts exclude them until the owner decides (B1 40, C1 23, C2 14); added to the map's "Judgement calls to verify" item 11 | STANDARD §2.1: recognition-only concepts count for level-up only after the owner's FE-21 exemption | owner |
+| 4 | fr prediction for Swedish *u* (notes vs phonology) | Pick one or state both as [I] variants | Not raised | Notes now follow phonology: fr speakers map *u* to French *u* [y], merging *u* and *y* [I] | Swedish long *u* [ʉː] is a close central rounded vowel and the letter is *u*, so both spelling and sound pull towards [y]; Swedish *o* is the [u]-like vowel | resolved |
+| 5 | Compound-accent transfer predictions (notes vs phonology) | Harmonise on one [I] prediction per language | Not raised | en first-part stress (positive), accent 2 flattened; fr last part; es, pt-BR stress shifted to the last part; zh-Hans a tone per syllable; hi equal stress; same text in both files | Follows each language's own compound or word stress pattern; all [I] | resolved |
+| 6 | `passive-forms-advanced` gave "*läses* beside *läss*" | -s stems keep -es (*läses*, not *läss*), raised on `s-passive` | Not raised | Both notes now say -s stems keep -es; the short-form example changed to *stärkes*/*stärks* | Wikipedia's Verbs section, read today, names "verbs where the root ends in -s" as an exception to the loss of -e- | resolved |
+| 7 | What pronunciation can be scored today (map vs phonology vs notes) | Not raised | Notes promise scorer-based proof that the phonology file says does not exist | Map's scoring paragraph now separates today (transcript matching on real-word pairs) from once phoneme scoring is built; notes say practice evidence, outside level-up (D8) | The phonology Scoring fields are the more careful statement and match owner decision D8 | resolved |

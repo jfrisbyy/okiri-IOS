@@ -53,6 +53,8 @@ struct FeedCardActions {
     /// Wave 5 (source pages): the creator, channel or outlet name on a card was tapped. The
     /// source-pages package routes it; while nil, the name opens the details sheet as before.
     var onOpenSource: ((SourceRef) -> Void)? = nil
+    var openTalk: (FeedItem) -> Void = { _ in }
+    var advanceAfterPractice: (FeedItem) -> Void = { _ in }
 }
 
 /// Room the chrome takes on every page, so card content never sits under it.
@@ -102,6 +104,7 @@ struct FeedCardPage: View {
     let savedKeys: Set<String>
     let insets: FeedChromeInsets
     let actions: FeedCardActions
+    var canProgress = false
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var burstCount = 0
@@ -175,13 +178,14 @@ struct FeedCardPage: View {
                               insets: insets, onDoubleTap: doubleTap,
                               onReveal: { actions.revealSayIt(item) }, onSay: { actions.sayIt(item) })
             } else {
-                FeedSpeakPromptCard(item: item, insets: insets, onDoubleTap: doubleTap,
+                FeedSpeakPromptCard(item: item, targetName: context.targetName, insets: insets, onDoubleTap: doubleTap,
                                     onSpeak: { actions.speak(item) })
             }
         case .microLesson:
             FeedMicroLessonCard(item: item, model: model, insets: insets, onDoubleTap: doubleTap,
                                 onAnswer: { itemIndex, option in actions.answerMicro(item, itemIndex, option) },
-                                onAnswerTyped: { itemIndex, text in actions.answerTyped(item, itemIndex, text) })
+                                onAnswerTyped: { itemIndex, text in actions.answerTyped(item, itemIndex, text) },
+                                canProgress: canProgress, advanceFeed: { actions.advanceAfterPractice(item) })
         case .progress:
             if let ask = model.profilingAsk(for: item) {   // FE-23: a phased ask is its own card
                 FeedProfilingAskCard(item: item, ask: ask, model: model, insets: insets)
@@ -190,10 +194,11 @@ struct FeedCardPage: View {
             }
         case .talkScene, .textScene:
             if let scene = item.scene, scene.mode == .talk {
-                FeedTalkSceneCard(item: item, scene: scene, scenes: model.scenes, insets: insets, onDoubleTap: doubleTap)
+                FeedTalkSceneCard(item: item, scene: scene, insets: insets, onDoubleTap: doubleTap,
+                                  onPickUp: { actions.openTalk(item) })
             } else if let scene = item.scene {
                 FeedTextSceneCard(item: item, scene: scene, scenes: model.scenes, language: model.language, insets: insets,
-                                  onDoubleTap: doubleTap)
+                                  onDoubleTap: doubleTap, canInteract: canProgress)
             } else {
                 AuraBackground()
             }
@@ -248,7 +253,7 @@ struct FeedCardPage: View {
                 FeedActionRail(
                     isLiked: model.isLiked(item),
                     isSaved: model.isSaved(item),
-                    allowsSave: FeedChromeRules.allowsSave(item.kind),
+                    allowsSave: FeedChromeRules.allowsSave(item.kind) && model.canSaveCurrentMaterial(item),
                     onLike: { actions.toggleLike(item) },
                     onSave: { actions.toggleSave(item) },
                     onMore: { actions.showDetails(item) }
@@ -647,6 +652,14 @@ struct FeedNewsCard: View {
     }
 
     var body: some View {
+        if let article, family == .story || family == .discover {
+            feature(article)
+        } else {
+            photoLed
+        }
+    }
+
+    private var photoLed: some View {
         ZStack(alignment: .bottomLeading) {
             Color.black
                 .overlay(FeedArticleCover(cover: cover, displayedPhotoURL: $displayedPhotoURL))
@@ -685,6 +698,46 @@ struct FeedNewsCard: View {
         }
     }
 
+    private func feature(_ article: NewsArticle) -> some View {
+        ZStack {
+            Theme.feedForest
+                .modifier(FeedTapTargets(onDoubleTap: onDoubleTap))
+                .accessibilityHidden(true)
+            ViewThatFits(in: .vertical) {
+                featureContent(article)
+                    .frame(maxHeight: .infinity, alignment: .center)
+                ScrollView { featureContent(article) }
+                    .scrollIndicators(.hidden)
+            }
+            .padding(.leading, Space.lg)
+            .padding(.trailing, Layout.railClearance)
+            .padding(.top, insets.top)
+            .padding(.bottom, insets.bottom)
+        }
+    }
+
+    private func featureContent(_ article: NewsArticle) -> some View {
+        VStack(alignment: .leading, spacing: Space.md) {
+            FeedKickerChip(item: item, trailing: levelLabel)
+            FeedEditorialImages(article: article, cover: cover)
+                .frame(height: 152)
+                .clipShape(RoundedRectangle(cornerRadius: 20))
+            FeedPaperPanel {
+                VStack(alignment: .leading, spacing: Space.sm) {
+                    FeedHeadlineSandwichView(sandwich: sandwich, context: context, onRead: onRead,
+                                              paper: true, readLabel: family == .story ? "Read the story" : "Explore the story")
+                    if sandwich.showsSummary, let summary = article.contextSummary, !summary.isEmpty {
+                        Text(summary)
+                            .scaledFont(15)
+                            .foregroundStyle(Theme.feedInk.opacity(0.85))
+                            .lineLimit(2)
+                    }
+                }
+            }
+            FeedCreatorRowView(line: FeedCreatorLine.of(item), family: family, onTap: onCreator)
+        }
+    }
+
     /// "A2", or "≈ A2" for an estimate; nil when the card has no level.
     private var levelLabel: String? {
         guard let level = item.level else { return nil }
@@ -719,6 +772,78 @@ struct FeedNewsCard: View {
             // FE-8: "Okiri summary · <outlet> · <date>" is read out with the row; the outlet's
             // name opens its page (wave 5, source pages).
             FeedCreatorRowView(line: FeedCreatorLine.of(item), family: family, onTap: onCreator)
+        }
+    }
+}
+
+/// Uses the article's credited images, including a swipeable spread where available.
+private struct FeedEditorialImages: View {
+    let article: NewsArticle
+    let cover: FeedCardCover
+    @State private var displayedPhotoURL: String?
+
+    private var photos: [ArticleImage] {
+        var seen = Set<String>()
+        return article.allImages.filter { $0.isLoadable && seen.insert($0.url).inserted }.prefix(5).map { $0 }
+    }
+
+    var body: some View {
+        if photos.count > 1 {
+            TabView {
+                ForEach(photos) { photo in
+                    image(photo)
+                }
+            }
+            .tabViewStyle(.page(indexDisplayMode: .automatic))
+            .accessibilityLabel("Article photos")
+        } else if let photo = photos.first {
+            image(photo)
+        } else {
+            Color.clear
+                .overlay { FeedArticleCover(cover: cover, displayedPhotoURL: $displayedPhotoURL) }
+                .overlay(alignment: .topLeading) {
+                    if case .image(let originalURL) = cover, displayedPhotoURL == originalURL,
+                       let credit = article.imageCredit {
+                        creditLabel(credit)
+                    }
+                }
+                .clipped()
+        }
+    }
+
+    private func image(_ photo: ArticleImage) -> some View {
+        FeedEditorialPhoto(photo: photo)
+    }
+
+    private func creditLabel(_ credit: String) -> some View {
+        Text(credit)
+            .scaledFont(11, weight: .semibold)
+            .foregroundStyle(.white)
+            .padding(Space.sm)
+            .background(.black.opacity(0.66), in: Capsule())
+            .padding(Space.sm)
+    }
+}
+
+private struct FeedEditorialPhoto: View {
+    let photo: ArticleImage
+    @State private var displayed = false
+
+    var body: some View {
+        Color.clear.overlay {
+            ArticlePhoto(image: photo, onDisplay: { displayed = $0 != nil })
+                .accessibilityLabel(photo.alt ?? "Article photo")
+        }
+        .clipped()
+        .overlay(alignment: .topLeading) {
+            if displayed && !photo.credit.isEmpty {
+                Text(photo.credit)
+                    .scaledFont(11, weight: .semibold)
+                    .foregroundStyle(.white)
+                    .padding(Space.sm)
+                    .background(.black.opacity(0.66), in: Capsule())
+                    .padding(Space.sm)
+            }
         }
     }
 }
@@ -849,54 +974,61 @@ struct FeedQuickCheckCard: View {
 /// words to use, and a mic that opens Speak with it.
 struct FeedSpeakPromptCard: View {
     let item: FeedItem
+    let targetName: String
     let insets: FeedChromeInsets
     let onDoubleTap: () -> Void
     let onSpeak: () -> Void
 
     var body: some View {
         ZStack {
-            FeedCardGround(family: .speak, variant: FeedCardCover.variant(for: item.id))
+            LinearGradient(colors: [Theme.feedForest, Theme.feedInk], startPoint: .top, endPoint: .bottom)
                 .modifier(FeedTapTargets(onDoubleTap: onDoubleTap))
                 .accessibilityHidden(true)
             if let prompt = item.speakPrompt {
-                content(prompt)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
-                    .padding(.leading, Space.lg)
-                    .padding(.trailing, Layout.railClearance)
-                    .padding(.top, insets.top)
-                    .padding(.bottom, insets.bottom)
+                ViewThatFits(in: .vertical) {
+                    content(prompt)
+                        .frame(maxHeight: .infinity, alignment: .center)
+                    ScrollView { content(prompt) }
+                        .scrollIndicators(.hidden)
+                }
+                .padding(.leading, Space.lg)
+                .padding(.trailing, Layout.railClearance)
+                .padding(.top, insets.top)
+                .padding(.bottom, insets.bottom)
             }
         }
     }
 
     private func content(_ prompt: SpeakingPrompt) -> some View {
-        VStack(alignment: .leading, spacing: Space.lg) {
-            FeedKickerChip(family: .speak)
-            Spacer(minLength: Space.md)
-            Text(prompt.text)
-                .scaledSerifDisplay(30, weight: .bold)
-                .foregroundStyle(.white)
-                .fixedSize(horizontal: false, vertical: true)
-            Text(prompt.challenge)
-                .scaledFont(17, weight: .medium)
-                .foregroundStyle(.white.opacity(0.75))
-            if !prompt.vocabularyFocus.isEmpty {
-                FlowLayout(spacing: Space.sm, lineSpacing: Space.sm) {
-                    ForEach(Array(prompt.vocabularyFocus.enumerated()), id: \.offset) { _, word in
-                        GlassPill { Text(word) }
-                    }
+        FeedPaperPanel {
+            VStack(alignment: .leading, spacing: Space.lg) {
+                Label("Private Speak", systemImage: "waveform")
+                    .scaledFont(13, weight: .semibold)
+                    .foregroundStyle(Theme.feedForest)
+                Text(prompt.text)
+                    .scaledSerifDisplay(32, weight: .semibold)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityAddTraits(.isHeader)
+                if !prompt.challenge.isEmpty {
+                    Text(prompt.challenge)
+                        .scaledFont(16)
+                        .foregroundStyle(Theme.feedInk.opacity(0.8))
                 }
-                .accessibilityElement(children: .combine)
-                .accessibilityLabel("Words to use: \(prompt.vocabularyFocus.joined(separator: ", "))")
-            }
-            Spacer(minLength: Space.md)
-            HStack(spacing: Space.lg) {
-                GlassCircleButton(systemImage: "mic.fill", accessibilityLabel: "Answer this prompt out loud",
-                                  size: Layout.micSize, tint: Theme.primary, action: onSpeak)
-                Text("Tap to answer in French")
-                    .scaledFont(15, weight: .semibold)
-                    .foregroundStyle(.white.opacity(0.8))
-                    .accessibilityHidden(true)
+                if !prompt.vocabularyFocus.isEmpty {
+                    Text(prompt.vocabularyFocus.joined(separator: " · "))
+                        .scaledFont(15, weight: .medium)
+                        .accessibilityLabel("Suggested words: \(prompt.vocabularyFocus.joined(separator: ", "))")
+                }
+                Button(action: onSpeak) {
+                    Label("Open Speak", systemImage: "mic")
+                        .padding(.horizontal, Space.lg)
+                        .minimumHitTarget()
+                        .foregroundStyle(Theme.feedPaper)
+                        .background(Theme.feedForest, in: Capsule())
+                }
+                .buttonStyle(.plain)
+                .accessibilityHint("Opens this \(targetName) prompt in your private journal")
+                .accessibilityIdentifier("feed-open-speak")
             }
         }
     }

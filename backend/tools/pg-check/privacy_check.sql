@@ -5,7 +5,8 @@
 -- app_account_token null), B's are untouched, the answer reports them as unlinked, the registry explains both
 -- tables; the three prune jobs are scheduled exactly once (0035 was applied twice); prune_account_deletions
 -- removes only closed audit rows past the retention; prune_speak_transcribe, prune_proxy_usage and
--- prune_unplayable_reports clear old rows.
+-- prune_unplayable_reports clear old rows. Revoking a school membership preserves Personal progress, and
+-- deleting the adult account removes its access grants while preserving the school's audit.
 -- Learner rows are tagged with French and the synthetic "xx" language where a language applies.
 
 \set ON_ERROR_STOP 1
@@ -90,6 +91,39 @@ begin
   v := public.delete_user_data(a);
   if (v ->> 'unlinked:public.revenue_events')::int <> 0 or (v ->> 'unlinked:public.store_subscriptions')::int <> 0 then
     raise exception 'second run %', v;
+  end if;
+end $$;
+
+-- School authorization and the school-controlled audit have separate retention.
+do $$
+declare
+  a uuid := 'aaaaaaaa-0000-4000-8000-00000000000a';
+  b uuid := 'bbbbbbbb-0000-4000-8000-00000000000b';
+  org uuid := 'aaaaaaaa-0000-4000-8000-00000000000c';
+  class_a uuid := 'aaaaaaaa-0000-4000-8000-00000000000d';
+  class_b uuid := 'aaaaaaaa-0000-4000-8000-00000000000e';
+begin
+  insert into public.user_seen (user_id, language, item_id, first_seen, last_seen)
+  values (a, 'fr', 'yt:abcdefghijk', now(), now());
+  insert into school.orgs (id, kind) values (org, 'school');
+  insert into school.class_memberships (class_id, actor_id, role, age_band) values
+    (class_a, a, 'student', '18_plus'), (class_b, a, 'student', '18_plus');
+  insert into school.data_access_log (school_id, class_id, target_language, actor_id, subject_id, action, reason) values
+    (org, class_a, 'fr', a, b, 'read', 'instruction'), (org, class_a, 'fr', b, a, 'read', 'instruction');
+
+  update school.class_memberships set revoked_at = statement_timestamp() where actor_id = a and class_id = class_a;
+  if not exists (select 1 from public.user_seen where user_id = a and language = 'fr')
+     or not exists (select 1 from school.class_memberships where actor_id = a and class_id = class_b and revoked_at is null)
+     or (select count(*) from school.data_access_log where class_id = class_a) <> 2 then
+    raise exception 'class A revocation touched Personal, class B, or school audit';
+  end if;
+
+  perform public.delete_user_data(a);
+  delete from auth.users where id = a;
+  if exists (select 1 from public.user_seen where user_id = a)
+     or exists (select 1 from school.class_memberships where actor_id = a)
+     or (select count(*) from school.data_access_log where class_id = class_a and (actor_id = a or subject_id = a)) <> 2 then
+    raise exception 'account deletion must remove Personal and access grants and retain school audit';
   end if;
 end $$;
 

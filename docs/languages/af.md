@@ -1,5 +1,7 @@
 # Afrikaans (`af`): launch readiness brief
 
+> **Update, 9 December 2026 (session 7):** this language passed the curriculum gate of `docs/languages/STANDARD.md`. The current map, notes, phonology, frequency plan and review log are `docs/curriculum/af.md`, `notes/af.md`, `phonology/af.md`, `frequency/af.md` and `reviews/af.md`; where this brief disagrees with them (concept counts, the frequency source, comma or variety rules), those files win. Status per check: `docs/languages/acceptance-report.md`.
+
 **Status:** for owner review, 8 December 2026. Documents only; nothing here changes code.
 The concept map is `docs/curriculum/af.md` (193 concepts, A1–C2, passes `validate.py`).
 

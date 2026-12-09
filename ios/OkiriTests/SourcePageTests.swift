@@ -228,11 +228,15 @@ struct SourcePageTests {
         #expect(hard.moments.first?.start == 300, "the B2 episode's A2 moment is its easiest")
         #expect(page.playTarget(for: hard, learnerLevel: .A2).startAt == 300, "a hard episode opens on its easiest moment")
         #expect(page.playTarget(for: hard, learnerLevel: .B2).startAt == nil, "not hard for a B2 learner")
+        let original = page.originalTarget(for: hard)
+        #expect(original.video.videoId == hard.videoId)
+        #expect(original.startAt == nil && original.moment == nil)
         let upload = try #require(page.allEntries.first { $0.videoId == vid(3) })
         let first = page.playTarget(for: upload, learnerLevel: .A2)
         #expect(first.needsFirstPlay && first.channelId == channel, "a never-played upload is added to the pool on first play")
         let moment = try #require(page.sections.first { $0.style == .moments }?.moments.last)
         #expect(page.playTarget(for: moment).startAt == moment.moment.start)
+        #expect(page.playTarget(for: moment).moment == ClipWindow(start: moment.moment.start, end: moment.moment.end))
     }
 
     @Test func moreUploadsJoinTheLatestListOnce() throws {
@@ -245,6 +249,130 @@ struct SourcePageTests {
         let latest = try #require(merged.sections.first { $0.id == "latest" })
         #expect(latest.entries.map(\.videoId) == [vid(3), vid(2), vid(1), vid(4), vid(7)], "only the new upload is added")
         #expect(!merged.canLoadMore)
+    }
+
+    @Test func incrementalChannelAppendsOneEpisodeAndKeepsBothMomentsAndResume() throws {
+        let firstWire = try decode("""
+        {"v":1,"kind":"video","id":"\(channel)","language":"fr","profile":{"name":"Creator C"},
+         "episodes":[{"videoId":"\(vid(1))","title":"Episode 1","durationSeconds":1200,"inPool":true,
+                      "moments":[{"start":12,"end":25}]},
+                     {"videoId":"\(vid(2))","title":"Episode 2","durationSeconds":1200,"inPool":true}],
+         "sections":[{"id":"latest","ids":["\(vid(1))","\(vid(2))"]}],
+         "pagination":{"state":"more","cursor":"opaque/+?="},"followHandle":{"kind":"channel","ref":"\(channel)"}}
+        """)
+        let lastWire = try decode("""
+        {"v":1,"kind":"video","id":"\(channel)","language":"fr","profile":{"name":"Creator C"},
+         "episodes":[{"videoId":"\(vid(1))","title":"Episode 1","durationSeconds":1200,"inPool":true,
+                      "moments":[{"start":12,"end":25},{"start":49,"end":60}]},
+                     {"videoId":"\(vid(3))","title":"Episode 3","durationSeconds":1200,"inPool":true}],
+         "sections":[{"id":"latest","ids":["\(vid(1))","\(vid(3))","\(vid(3))","\(vid(4))"]}],
+         "pagination":{"state":"end"},"followHandle":{"kind":"channel","ref":"\(channel)"}}
+        """)
+        let page = try #require(SourcePageModel.build(ref: ref(), wire: firstWire, language: .french, learnerLevel: .A2,
+                                                      opening: clipCard(channelId: channel, clipEnd: 25)))
+        let next = try #require(SourcePageModel.build(ref: ref(), wire: lastWire, language: .french, learnerLevel: .A2))
+        #expect(firstWire.episodes.count == 2)
+        #expect(page.allEntries.count == 2)
+        #expect(page.sections.first { $0.id == "latest" }?.entries.count == 2)
+        #expect(page.continuation == .more("opaque/+?="))
+        #expect(page.eligibleFollowHandle?.ref == channel)
+        let classroom = try #require(SourcePageModel.build(ref: ref(), wire: firstWire, language: .french,
+                                                           learnerLevel: .A2, scope: .classroom("synthetic-class")))
+        #expect(classroom.eligibleFollowHandle == nil)
+        let merged = page.appending(next).appending(next)
+        let episodes = try #require(merged.sections.first { $0.id == "latest" })
+        #expect(lastWire.episodes.count == 2)
+        #expect(merged.allEntries.count == 3)
+        #expect(episodes.entries.map(\.id) == [vid(1), vid(2), vid(3)])
+        #expect(episodes.entries.first?.moments.map(\.start) == [12, 49])
+        let moments = try #require(merged.sections.first { $0.style == .moments })
+        #expect(moments.moments.map(\.moment.start) == [12, 49])
+        let later = try #require(moments.moments.last)
+        let target = merged.playTarget(for: later)
+        #expect(target.startAt == 49)
+        #expect(target.entryCheck == .episode(id: vid(1), moment: ClipWindow(start: 49, end: 60)))
+        let resume = try #require(merged.resume)
+        #expect(merged.playTarget(for: resume).startAt == 25)
+        #expect(merged.continuation == .end)
+    }
+
+    @Test func aSingletonAndAnEmptyTransientDeltaHaveDifferentContinuations() throws {
+        let singleton = SourcePageWire(kind: "video", id: otherChannel, language: "fr", level: .A2,
+                                       profile: SourceProfileWire(name: "Creator D", platform: "youtube"), layout: "shows",
+                                       episodes: [SourceEpisodeWire(videoId: vid(1), title: "Episode 1", thumbnailUrl: "",
+                                                                    durationSeconds: 240, isShort: false)],
+                                       pagination: SourcePagePaginationWire(state: "end"))
+        let page = try #require(SourcePageModel.build(ref: ref(id: otherChannel), wire: singleton,
+                                                      language: .french, learnerLevel: .A2))
+        #expect(singleton.episodes.count == 1)
+        #expect(page.allEntries.count == 1)
+        #expect(page.sections.first { $0.id == "latest" }?.entries.count == 1)
+        #expect(page.continuation == .end)
+        #expect(page.eligibleFollowHandle == nil)
+
+        let transient = try decode("""
+        {"v":1,"kind":"video","id":"\(otherChannel)","language":"fr","profile":{"name":"Creator D"},
+         "pagination":{"state":"unavailable"},"more":false,"followHandle":{"kind":"topic","ref":"12"}}
+        """)
+        let next = try #require(SourcePageModel.build(ref: ref(id: otherChannel), wire: transient,
+                                                      language: .french, learnerLevel: .A2))
+        #expect(next.isEmpty)
+        #expect(next.eligibleFollowHandle == nil)
+        let merged = page.appending(next)
+        #expect(merged.allEntries.count == 1)
+        #expect(merged.continuation == .unavailable(nil))
+        let initial = SourcePageQuery(ref: ref(id: otherChannel), languageCode: "fr", level: .A2,
+                                      nativeCode: "en", countryCode: nil, pageVersion: 2)
+        let previous = try #require(SourcePageContinuation.more("retry_me").nextQuery(from: initial))
+        #expect(merged.continuation.nextQuery(from: initial) == initial)
+        #expect(SourcePageContinuation.unavailable("retry_me").nextQuery(from: initial) == previous)
+        #expect(page.continuation.nextQuery(from: initial) == nil)
+    }
+
+    @Test func incrementalPublisherAppendsArticleRevisionsByWireIDAndKeepsSeriesDistinct() throws {
+        func wire(_ source: SourceRef, articles: [String], state: String) throws -> SourcePageWire {
+            try decode("""
+            {"v":1,"kind":"\(source.kind.rawValue)","id":"\(source.id)","language":"fr",
+             "profile":{"name":"Le Phare","platform":"news"},"layout":"articles",
+             "articles":[\(articles.joined(separator: ","))],"pagination":\(state)}
+            """)
+        }
+        let publisher = ref(.news, id: "le-phare.example", name: "Le Phare")
+        let series = ref(.story, id: "stories.okiri.app", name: "Le Phare")
+        let first = try wire(publisher, articles: [articleJSON(1, language: "fr")],
+                             state: #"{"state":"more","cursor":"page-2"}"#)
+        let last = try wire(publisher, articles: [articleJSON(1, language: "fr"),
+                                                 articleJSON(1, language: "fr", level: "B2"),
+                                                 articleJSON(2, language: "fr")], state: #"{"state":"end"}"#)
+        let page = try #require(SourcePageModel.build(ref: publisher, wire: first, language: .french, learnerLevel: .B1))
+        let next = try #require(SourcePageModel.build(ref: publisher, wire: last, language: .french, learnerLevel: .B1))
+        #expect(page.canLoadMore)
+        let merged = page.appending(next)
+        let articles = try #require(merged.sections.first?.articles)
+        #expect(articles.map(\.id) == ["news:story1:fr:B1", "news:story1:fr:B2", "news:story2:fr:B1"])
+        #expect(articles.map(\.newsCredit?.summaryLevel) == [.B1, .B2, .B1])
+        #expect(!merged.canLoadMore)
+        #expect(SourcePageModel.build(ref: series, wire: first, language: .french, learnerLevel: .B1) == nil)
+    }
+
+    @Test func incrementalRequestPreservesOpaqueCursorsAndLegacyMore() throws {
+        let query = SourcePageQuery(ref: ref(), languageCode: "fr", level: .B1, nativeCode: "en",
+                                    countryCode: nil, pageVersion: SourcePageWire.incrementalVersion)
+        let cursor = "opaque/+?=&"
+        let page2 = try #require(SourcePageContinuation.more(cursor).nextQuery(from: query))
+        let queryItems = Dictionary(uniqueKeysWithValues: SourcePageRequests.queryItems(page2)
+            .compactMap { item in item.value.map { (item.name, $0) } })
+        #expect(queryItems["pageVersion"] == "2")
+        #expect(queryItems["cursor"] == cursor)
+        #expect(queryItems["more"] == nil)
+        let legacy = try #require(SourcePageContinuation.legacyMore.nextQuery(from: query))
+        #expect(SourcePageRequests.queryItems(legacy).contains(URLQueryItem(name: "more", value: "1")))
+        #expect(SourcePageRequests.queryItems(legacy).allSatisfy { $0.name != "pageVersion" && $0.name != "cursor" })
+        let malformed = try decode("""
+        {"v":1,"kind":"video","id":"\(channel)","language":"fr","profile":{},
+         "more":true,"pagination":{"state":"more"}}
+        """)
+        #expect(SourcePageContinuation(wire: malformed, kind: .video) == .unavailable(nil))
     }
 
     // MARK: - Text, requests, answers
@@ -275,12 +403,85 @@ struct SourcePageTests {
         }
     }
 
+    @Test func eligibilityChecksPreserveExactArticleAndMomentIdentity() {
+        let source = ref(.news, id: "le-phare.example")
+        let query = SourcePageQuery(ref: source, languageCode: "fr", level: .B1, nativeCode: "en", countryCode: "FR",
+                                    more: true, cursor: "unused")
+        let article = SourcePageRequests.entryQueryItems(query, entry: .article(id: "news:story1:fr:B1"))
+        #expect(article.contains(URLQueryItem(name: "entryId", value: "article:news:story1:fr:B1")))
+        #expect(article.contains(URLQueryItem(name: "pageVersion", value: "2")))
+        #expect(article.allSatisfy { $0.name != "cursor" && $0.name != "more" })
+        let moment = SourcePageRequests.entryQueryItems(query, entry: .episode(id: vid(1), moment: .init(start: 49, end: 60)))
+        #expect(moment.contains(URLQueryItem(name: "entryId", value: "episode:\(vid(1))")))
+        #expect(moment.contains(URLQueryItem(name: "start", value: "49.0")))
+        #expect(moment.contains(URLQueryItem(name: "end", value: "60.0")))
+        let allowed = Data(#"{"status":"available"}"#.utf8)
+        #expect(SourcePageAnswers.entryAvailable(status: 200, data: allowed))
+        #expect(!SourcePageAnswers.entryAvailable(status: 404, data: allowed))
+        #expect(!SourcePageAnswers.entryAvailable(status: 200, data: Data("{}".utf8)))
+    }
+
+#if DEBUG
+    @Test func injectedCreatorPagesDeliverBothMomentsAndModelPlaybackRecovery() async throws {
+        let source = ref(id: "UCabcdefghijklmnopqrstuv")
+        let query = SourcePageQuery(ref: source, languageCode: "fr", level: .A2, nativeCode: "en", countryCode: nil,
+                                    pageVersion: SourcePageWire.incrementalVersion)
+        let sources = SourcePageSearchFixture.sources
+        let installId = "synthetic-source-fixture"
+        guard case .page(let firstWire) = await sources.page(query, installId: installId) else {
+            Issue.record("The creator fixture first page should be present")
+            return
+        }
+        let first = try #require(SourcePageModel.build(ref: source, wire: firstWire, language: .french, learnerLevel: .A2))
+        let secondQuery = try #require(first.continuation.nextQuery(from: query))
+        guard case .page(let nextWire) = await sources.page(secondQuery, installId: installId) else {
+            Issue.record("The continuation should return the creator's second page")
+            return
+        }
+        let next = try #require(SourcePageModel.build(ref: source, wire: nextWire, language: .french, learnerLevel: .A2))
+        let page = first.appending(next)
+        #expect(first.allEntries.count == 2)
+        #expect(page.allEntries.map(\.videoId) == ["SRCFIX00001", "SRCFIX00002", "SRCFIX00003"])
+        #expect(page.continuation == .end)
+        #expect(await sources.page(secondQuery, installId: installId) == .page(nextWire))
+        #expect(page.appending(next).allEntries == page.allEntries)
+        let moments = try #require(page.sections.first { $0.style == .moments }?.moments)
+        #expect(moments.map(\.moment.start) == [12, 49])
+        let episode = try #require(page.allEntries.first { $0.videoId == "SRCFIX00001" })
+        let full = page.playTarget(for: episode, learnerLevel: .A2)
+        #expect(full.startAt == nil && full.moment == nil && !full.needsFirstPlay)
+        #expect(await sources.entryAvailable(full.entryCheck, on: query, installId: installId))
+        for moment in moments {
+            let selected = page.playTarget(for: moment)
+            #expect(selected.video.videoId == full.video.videoId)
+            #expect(selected.startAt == moment.moment.start)
+            #expect(await sources.entryAvailable(selected.entryCheck, on: query, installId: installId))
+        }
+        #expect(!(await sources.entryAvailable(.episode(id: "SRCFIX00002", moment: nil), on: query, installId: installId)))
+        let upload = try #require(page.allEntries.first { $0.id == "SRCFIX00003" })
+        let firstPlay = page.playTarget(for: upload, learnerLevel: .A2)
+        #expect(firstPlay.needsFirstPlay)
+        #expect(await sources.entryAvailable(firstPlay.entryCheck, on: query, installId: installId))
+        let outcome = await sources.firstPlay(videoId: upload.id, channelId: source.id, languageCode: "fr",
+                                              installId: installId)
+        #expect(outcome == .refused && !outcome.mayPlay)
+    }
+#endif
+
+    @Test func aClassroomPageDoesNotUseTheLivePublicEndpoint() async {
+        let query = SourcePageQuery(ref: ref(), languageCode: "fr", level: .B1, nativeCode: "en", countryCode: nil,
+                                    pageVersion: SourcePageWire.incrementalVersion, scope: .classroom("synthetic-class"))
+        #expect(await LiveSourcePageSources().page(query, installId: "fixture-install") == .noPage)
+    }
+
     @Test func answersReadAsPagesLimitsAndFirstPlays() throws {
         let data = Data(channelPageJSON(language: "fr").utf8)
         if case .page(let wire) = SourcePageAnswers.page(status: 200, data: data) { #expect(wire.id == channel) } else {
             Issue.record("a 200 is a page")
         }
         #expect(SourcePageAnswers.page(status: 200, data: Data("{}".utf8)) == .unavailable)
+        #expect(SourcePageAnswers.page(status: 400, data: Data(), hasCursor: true) == .invalidCursor)
+        #expect(SourcePageAnswers.page(status: 403, data: Data()) == .noPage)
         #expect(SourcePageAnswers.page(status: 404, data: Data()) == .noPage)
         #expect(SourcePageAnswers.page(status: 429, data: Data()) == .limited)
         #expect(SourcePageAnswers.page(status: 503, data: Data()) == .unavailable)
@@ -314,6 +515,40 @@ struct SourcePageTests {
         model.openedSourcePage(ref(id: otherChannel), from: card, origin: .card, layout: nil, resumed: false, now: now)
         let other = try #require(store.telemetry.pendingEvents.last { $0.name == "source_page_open" })
         #expect(other.properties["itemId"] == nil)
+    }
+
+    @Test func sourcePageTasteAndFollowStayInTheQualifiedActivation() async throws {
+        let store = AppStore(persistence: nil, languageRegistry: languages, allowsSyntheticLanguages: true)
+        let card = clipCard(channelId: channel)
+        let model = FeedModel(store: store, sources: FeedSources(
+            fetch: { _ in FeedSourceBatch(items: [card]) }, transcript: { _ in .noCaptions }
+        ), seed: 6)
+        model.firstCardBudgetMs = 0
+        await model.load(now: now)
+        let composed = try #require(model.item(id: card.id))
+        model.cardDidAppear(composed, awaitingFrame: true, now: now)
+        let beforeUnqualifiedOpen = store.feedTaste
+        model.openedSourcePage(ref(), from: composed, origin: .card, layout: .shows, resumed: false, now: now)
+        #expect(store.feedTaste == beforeUnqualifiedOpen)
+        model.cardPlaybackBecameUseful(composed, now: now)
+        let qualifiedAt = now.addingTimeInterval(1)
+        model.cardVisibilityChanged(composed, visibleShare: 1, now: qualifiedAt)
+        let beforeQualifiedOpen = store.feedTaste
+        model.openedSourcePage(ref(), from: composed, origin: .card, layout: .shows, resumed: false, now: qualifiedAt)
+        #expect(store.feedTaste != beforeQualifiedOpen)
+
+        let page = try #require(SourcePageModel.build(ref: ref(), wire: decode(channelPageJSON(language: "fr")),
+                                                      language: .french, learnerLevel: .A2))
+        #expect(model.toggleFollowSource(page, opening: composed, now: qualifiedAt) == .followed)
+        try #require(store.switchTargetLanguage(to: "xx", now: qualifiedAt))
+        try #require(store.switchTargetLanguage(to: "fr", now: qualifiedAt))
+        let taste = store.feedTaste
+        #expect(!model.isFollowingSource(page))
+        #expect(model.toggleFollowSource(page, opening: composed, now: qualifiedAt) == nil)
+        model.openedSourcePage(ref(), from: composed, origin: .card, layout: .shows, resumed: false, now: qualifiedAt)
+        #expect(store.feedTaste == taste)
+        let newFeed = FeedModel(store: store, seed: 6)
+        #expect(newFeed.isFollowingSource(page))
     }
 
     @Test func followFromThePageUsesTheFollowList() throws {

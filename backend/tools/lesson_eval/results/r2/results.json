@@ -1,0 +1,4651 @@
+{
+ "about": "Run r2 (prompt v2 with choice-concept and giveaway rules; judge with the anchored score scale; attempt 2 with the fill-blank uniqueness and pronunciation rules). Writer and judge were independent Claude subagents given the exact production prompts. Generated text kept as evidence; not reviewed, never served.",
+ "attempts": {
+  "1": [
+   {
+    "case": "cc-article-a2-en",
+    "type": "comprehension_check",
+    "final": "pass",
+    "stage": "judge",
+    "problems": [],
+    "judge": {
+     "ok": true,
+     "score": 0.88,
+     "issues": [],
+     "model": "eval-judge"
+    },
+    "item": {
+     "v": 1,
+     "id": "eval-cc-article-a2-en",
+     "type": "comprehension_check",
+     "language": "fr",
+     "nativeLanguage": "en",
+     "level": "A2",
+     "conceptId": null,
+     "targets": [],
+     "theme": null,
+     "source": {
+      "kind": "article",
+      "ref": "article:846d5d2e-f716-4163-8e29-49a9c398ecce",
+      "textHash": "eval"
+     },
+     "title": "Syrians going home",
+     "intro": null,
+     "entries": [],
+     "scenario": null,
+     "questions": [
+      {
+       "id": "q1",
+       "kind": "mc",
+       "role": "gist",
+       "promptLanguage": "native",
+       "prompt": "What is the text mainly about?",
+       "statement": null,
+       "options": [
+        "Nearly 4 million Syrians have returned home",
+        "Nearly 4 million Syrians have left their country",
+        "A new government has closed the borders of Syria",
+        "Aid workers are leaving Syria"
+       ],
+       "correctIndex": 0,
+       "correct": null,
+       "answer": null,
+       "accepted": [],
+       "closeEnough": [],
+       "form": "Près de 4 millions de Syriens sont rentrés chez eux",
+       "meaning": "Nearly 4 million Syrians have gone back home",
+       "hint": null,
+       "explanation": "The title and the first line say that nearly 4 million Syrians are going back home.",
+       "conceptId": null,
+       "targets": [],
+       "evidence": "recognition"
+      },
+      {
+       "id": "q2",
+       "kind": "tf",
+       "role": "detail",
+       "promptLanguage": "native",
+       "prompt": "True or false?",
+       "statement": "The figure of 4 million counts only refugees.",
+       "options": [],
+       "correctIndex": null,
+       "correct": false,
+       "answer": null,
+       "accepted": [],
+       "closeEnough": [],
+       "form": "Ce chiffre inclut les réfugiés et les personnes déplacées",
+       "meaning": null,
+       "hint": null,
+       "explanation": "The text says the figure includes refugees and displaced people, not only refugees.",
+       "conceptId": null,
+       "targets": [],
+       "evidence": "recognition"
+      },
+      {
+       "id": "q3",
+       "kind": "mc",
+       "role": "word",
+       "promptLanguage": "native",
+       "prompt": "In \"Le financement humanitaire est encore insuffisant\", what does \"insuffisant\" mean?",
+       "statement": null,
+       "options": [
+        "not enough",
+        "too much",
+        "finished",
+        "new"
+       ],
+       "correctIndex": 0,
+       "correct": null,
+       "answer": null,
+       "accepted": [],
+       "closeEnough": [],
+       "form": "insuffisant",
+       "meaning": "not enough",
+       "hint": null,
+       "explanation": "\"Insuffisant\" means not enough: humanitarian funding is still not enough, so the UNHCR asks for support.",
+       "conceptId": null,
+       "targets": [],
+       "evidence": "recognition"
+      }
+     ],
+     "bandCounts": null,
+     "personal": false,
+     "status": "active",
+     "promptVersion": 2,
+     "createdAt": "2026-12-09T00:00:00.000Z"
+    }
+   },
+   {
+    "case": "cc-clip-a2-es",
+    "type": "comprehension_check",
+    "final": "fail",
+    "stage": "judge",
+    "problems": [
+     "level",
+     "q3:level",
+     "q1:unnatural"
+    ],
+    "judge": {
+     "ok": false,
+     "score": 0.55,
+     "issues": [
+      {
+       "question": null,
+       "code": "level"
+      },
+      {
+       "question": "q3",
+       "code": "level"
+      },
+      {
+       "question": "q1",
+       "code": "unnatural"
+      }
+     ],
+     "model": "eval-judge"
+    },
+    "item": {
+     "v": 1,
+     "id": "eval-cc-clip-a2-es",
+     "type": "comprehension_check",
+     "language": "fr",
+     "nativeLanguage": "es",
+     "level": "A2",
+     "conceptId": null,
+     "targets": [],
+     "theme": null,
+     "source": {
+      "kind": "clip",
+      "ref": "clip:eBY-a6BPy6Y:0-40",
+      "textHash": "eval"
+     },
+     "title": "La muerte de Morgane",
+     "intro": null,
+     "entries": [],
+     "scenario": null,
+     "questions": [
+      {
+       "id": "q1",
+       "kind": "mc",
+       "role": "gist",
+       "promptLanguage": "native",
+       "prompt": "¿De qué trata principalmente el texto?",
+       "statement": null,
+       "options": [
+        "La fiscalía de Grenoble reabre la investigación sobre la muerte de Morgane",
+        "Morgane se curó gracias a los servicios de urgencia",
+        "Los padres de Morgane trabajan en el SAMU",
+        "La fiscalía de Grenoble cierra para siempre el caso de Morgane"
+       ],
+       "correctIndex": 0,
+       "correct": null,
+       "answer": null,
+       "accepted": [],
+       "closeEnough": [],
+       "form": "Le parquet à Grenoble rouvre l'enquête préliminaire",
+       "meaning": "La fiscalía de Grenoble reabre la investigación preliminar",
+       "hint": null,
+       "explanation": "El texto empieza diciendo que la fiscalía de Grenoble reabre la investigación sobre la muerte de Morgane, y sus padres lo ven como una primera victoria.",
+       "conceptId": null,
+       "targets": [],
+       "evidence": "recognition"
+      },
+      {
+       "id": "q2",
+       "kind": "tf",
+       "role": "detail",
+       "promptLanguage": "native",
+       "prompt": "¿Verdadero o falso?",
+       "statement": "Morgane murió de un ataque al corazón en el hospital.",
+       "options": [],
+       "correctIndex": null,
+       "correct": false,
+       "answer": null,
+       "accepted": [],
+       "closeEnough": [],
+       "form": "Elle avait été retrouvée morte chez elle d'une embolie pulmonaire",
+       "meaning": null,
+       "hint": null,
+       "explanation": "El texto dice que la encontraron muerta en su casa, de una embolia pulmonar.",
+       "conceptId": null,
+       "targets": [],
+       "evidence": "recognition"
+      },
+      {
+       "id": "q3",
+       "kind": "mc",
+       "role": "word",
+       "promptLanguage": "native",
+       "prompt": "En «dans un premier temps le dossier de Morgane, on le classe sans suite», ¿qué significa «classer sans suite»?",
+       "statement": null,
+       "options": [
+        "archivar el caso sin continuar la investigación",
+        "llevar el caso a juicio",
+        "enviar el caso a otra ciudad",
+        "publicar el caso en la prensa"
+       ],
+       "correctIndex": 0,
+       "correct": null,
+       "answer": null,
+       "accepted": [],
+       "closeEnough": [],
+       "form": "classer sans suite",
+       "meaning": "archivar un caso sin darle curso",
+       "hint": null,
+       "explanation": "«Classer sans suite» quiere decir cerrar un caso sin seguir con él; por eso la reapertura es una victoria para los padres.",
+       "conceptId": null,
+       "targets": [],
+       "evidence": "recognition"
+      }
+     ],
+     "bandCounts": null,
+     "personal": false,
+     "status": "active",
+     "promptVersion": 2,
+     "createdAt": "2026-12-09T00:00:00.000Z"
+    }
+   },
+   {
+    "case": "cc-clip-b1-target",
+    "type": "comprehension_check",
+    "final": "pass",
+    "stage": "judge",
+    "problems": [],
+    "judge": {
+     "ok": true,
+     "score": 0.87,
+     "issues": [],
+     "model": "eval-judge"
+    },
+    "item": {
+     "v": 1,
+     "id": "eval-cc-clip-b1-target",
+     "type": "comprehension_check",
+     "language": "fr",
+     "nativeLanguage": null,
+     "level": "B1",
+     "conceptId": null,
+     "targets": [],
+     "theme": null,
+     "source": {
+      "kind": "clip",
+      "ref": "clip:eBY-a6BPy6Y:0-40",
+      "textHash": "eval"
+     },
+     "title": "L'enquête sur la mort de Morgane",
+     "intro": null,
+     "entries": [],
+     "scenario": null,
+     "questions": [
+      {
+       "id": "q1",
+       "kind": "mc",
+       "role": "gist",
+       "promptLanguage": "target",
+       "prompt": "De quoi parle surtout ce reportage ?",
+       "statement": null,
+       "options": [
+        "De la réouverture de l'enquête sur la mort de Morgane, que ses parents attendaient",
+        "D'une nouvelle loi qui change le fonctionnement du SAMU",
+        "D'un médecin du SAMU qui a été condamné par la justice",
+        "D'une campagne pour apprendre les gestes de premiers secours"
+       ],
+       "correctIndex": 0,
+       "correct": null,
+       "answer": null,
+       "accepted": [],
+       "closeEnough": [],
+       "form": "Le parquet rouvre l'enquête préliminaire sur la mort de Morgane",
+       "meaning": "La justice recommence à enquêter sur la mort de Morgane",
+       "hint": null,
+       "explanation": "Le reportage annonce que le parquet de Grenoble rouvre l'enquête, ce que les parents voient comme une première victoire.",
+       "conceptId": null,
+       "targets": [],
+       "evidence": "recognition"
+      },
+      {
+       "id": "q2",
+       "kind": "tf",
+       "role": "detail",
+       "promptLanguage": "target",
+       "prompt": "Vrai ou faux ?",
+       "statement": "Après son appel, Morgane a été emmenée à l'hôpital, où elle est morte.",
+       "options": [],
+       "correctIndex": null,
+       "correct": false,
+       "answer": null,
+       "accepted": [],
+       "closeEnough": [],
+       "form": "Elle avait été retrouvée morte chez elle",
+       "meaning": null,
+       "hint": null,
+       "explanation": "C'est faux : Morgane n'a pas été prise en charge, et on l'a retrouvée morte chez elle d'une embolie pulmonaire.",
+       "conceptId": null,
+       "targets": [],
+       "evidence": "recognition"
+      },
+      {
+       "id": "q3",
+       "kind": "mc",
+       "role": "word",
+       "promptLanguage": "target",
+       "prompt": "Dans le reportage, Morgane « n'avait pas été prise en charge ». Qu'est-ce que cela veut dire ?",
+       "statement": null,
+       "options": [
+        "Personne ne s'est occupé d'elle ni ne l'a soignée",
+        "Elle n'avait pas payé ses frais médicaux",
+        "Elle n'avait pas chargé son téléphone",
+        "Elle avait refusé de parler au SAMU"
+       ],
+       "correctIndex": 0,
+       "correct": null,
+       "answer": null,
+       "accepted": [],
+       "closeEnough": [],
+       "form": "être pris en charge",
+       "meaning": "recevoir de l'aide ou des soins de la part d'un service",
+       "hint": null,
+       "explanation": "« Être pris en charge » signifie qu'un service s'occupe de vous ; ici, le SAMU ne lui a envoyé aucune aide.",
+       "conceptId": null,
+       "targets": [],
+       "evidence": "recognition"
+      }
+     ],
+     "bandCounts": null,
+     "personal": false,
+     "status": "active",
+     "promptVersion": 2,
+     "createdAt": "2026-12-09T00:00:00.000Z"
+    }
+   },
+   {
+    "case": "ls-futur-simple-es",
+    "type": "lesson_set",
+    "final": "fail",
+    "stage": "judge",
+    "problems": [
+     "q8:ambiguous",
+     "q8:incorrect",
+     "q9:wrong_key",
+     "q9:ambiguous"
+    ],
+    "judge": {
+     "ok": false,
+     "score": 0.45,
+     "issues": [
+      {
+       "question": "q8",
+       "code": "ambiguous"
+      },
+      {
+       "question": "q8",
+       "code": "incorrect"
+      },
+      {
+       "question": "q9",
+       "code": "wrong_key"
+      },
+      {
+       "question": "q9",
+       "code": "ambiguous"
+      }
+     ],
+     "model": "eval-judge"
+    },
+    "item": {
+     "v": 1,
+     "id": "eval-ls-futur-simple-es",
+     "type": "lesson_set",
+     "language": "fr",
+     "nativeLanguage": "es",
+     "level": "A2",
+     "conceptId": "futur-simple",
+     "targets": [],
+     "theme": null,
+     "source": null,
+     "title": "El futuro simple",
+     "intro": {
+      "rule": "El futuro simple se forma con el infinitivo + -ai, -as, -a, -ons, -ez, -ont (los verbos en -re pierden la -e final). Se prefiere a aller + infinitivo para planes lejanos, promesas, predicciones y después de « quand ».",
+      "example": "L'année prochaine, je visiterai le Japon.",
+      "exampleMeaning": "El año que viene visitaré Japón.",
+      "commonMistake": "Usar el presente después de « quand » para hablar del futuro, o inventar formas regulares para los verbos irregulares."
+     },
+     "entries": [],
+     "scenario": null,
+     "questions": [
+      {
+       "id": "q1",
+       "kind": "mc",
+       "role": null,
+       "promptLanguage": "native",
+       "prompt": "Elige la forma correcta del verbo téléphoner: « Demain, je ___ à Marie. »",
+       "statement": null,
+       "options": [
+        "téléphonerai",
+        "téléphoneras",
+        "téléphonera",
+        "téléphonerons"
+       ],
+       "correctIndex": 0,
+       "correct": null,
+       "answer": null,
+       "accepted": [],
+       "closeEnough": [],
+       "form": "téléphonerai",
+       "meaning": "llamaré (por teléfono)",
+       "hint": null,
+       "explanation": "Con « je », la terminación del futuro es -ai: je téléphonerai.",
+       "conceptId": "futur-simple",
+       "targets": [],
+       "evidence": "recognition"
+      },
+      {
+       "id": "q2",
+       "kind": "mc",
+       "role": null,
+       "promptLanguage": "native",
+       "prompt": "Elige la forma correcta del verbo prendre: « Tu ___ le train de huit heures. »",
+       "statement": null,
+       "options": [
+        "prendras",
+        "prenderas",
+        "prendrai",
+        "prendra"
+       ],
+       "correctIndex": 0,
+       "correct": null,
+       "answer": null,
+       "accepted": [],
+       "closeEnough": [],
+       "form": "prendras",
+       "meaning": "tomarás",
+       "hint": null,
+       "explanation": "Los verbos en -re pierden la -e: prendre → prendr-, y con « tu » se añade -as.",
+       "conceptId": "futur-simple",
+       "targets": [],
+       "evidence": "recognition"
+      },
+      {
+       "id": "q3",
+       "kind": "mc",
+       "role": null,
+       "promptLanguage": "native",
+       "prompt": "¿Cuál es el futuro simple de être con « nous »?",
+       "statement": null,
+       "options": [
+        "serons",
+        "êtrons",
+        "sommerons"
+       ],
+       "correctIndex": 0,
+       "correct": null,
+       "answer": null,
+       "accepted": [],
+       "closeEnough": [],
+       "form": "serons",
+       "meaning": "seremos / estaremos",
+       "hint": null,
+       "explanation": "Être es irregular: su raíz de futuro es ser-, y con « nous » se añade -ons.",
+       "conceptId": "futur-simple",
+       "targets": [],
+       "evidence": "recognition"
+      },
+      {
+       "id": "q4",
+       "kind": "tf",
+       "role": null,
+       "promptLanguage": "native",
+       "prompt": "¿Verdadero o falso?",
+       "statement": "Para formar el futuro simple de un verbo en -er, se añade la terminación al infinitivo completo: « parler » → « je parlerai ».",
+       "options": [],
+       "correctIndex": null,
+       "correct": true,
+       "answer": null,
+       "accepted": [],
+       "closeEnough": [],
+       "form": "parlerai",
+       "meaning": null,
+       "hint": null,
+       "explanation": "En los verbos en -er, el infinitivo entero sirve de raíz: parler + -ai.",
+       "conceptId": "futur-simple",
+       "targets": [],
+       "evidence": "recognition"
+      },
+      {
+       "id": "q5",
+       "kind": "tf",
+       "role": null,
+       "promptLanguage": "native",
+       "prompt": "¿Verdadero o falso?",
+       "statement": "En « Quand il fera beau, nous sortirons », el francés usa el futuro simple después de « quand ».",
+       "options": [],
+       "correctIndex": null,
+       "correct": true,
+       "answer": null,
+       "accepted": [],
+       "closeEnough": [],
+       "form": "fera",
+       "meaning": null,
+       "hint": null,
+       "explanation": "Para una acción futura, el francés pone futuro después de « quand », donde el español usa el subjuntivo.",
+       "conceptId": "futur-simple",
+       "targets": [],
+       "evidence": "recognition"
+      },
+      {
+       "id": "q6",
+       "kind": "mc",
+       "role": null,
+       "promptLanguage": "native",
+       "prompt": "Elige la forma correcta del verbo aller: « Ils ___ en vacances en juillet. »",
+       "statement": null,
+       "options": [
+        "iront",
+        "alleront",
+        "iraient"
+       ],
+       "correctIndex": 0,
+       "correct": null,
+       "answer": null,
+       "accepted": [],
+       "closeEnough": [],
+       "form": "iront",
+       "meaning": "irán",
+       "hint": null,
+       "explanation": "Aller es irregular: su raíz de futuro es ir-, y con « ils » se añade -ont.",
+       "conceptId": "futur-simple",
+       "targets": [],
+       "evidence": "recognition"
+      },
+      {
+       "id": "q7",
+       "kind": "fill_blank",
+       "role": null,
+       "promptLanguage": "target",
+       "prompt": "Quand tu _____ grand, tu comprendras.",
+       "statement": null,
+       "options": [],
+       "correctIndex": null,
+       "correct": null,
+       "answer": "seras",
+       "accepted": [],
+       "closeEnough": [],
+       "form": "seras",
+       "meaning": "seas (en el futuro)",
+       "hint": "Cuando seas mayor, entenderás.",
+       "explanation": "Después de « quand » se usa el futuro simple; être tiene la raíz ser-, y con « tu » se añade -as.",
+       "conceptId": "futur-simple",
+       "targets": [],
+       "evidence": "recall"
+      },
+      {
+       "id": "q8",
+       "kind": "fill_blank",
+       "role": null,
+       "promptLanguage": "target",
+       "prompt": "Si tu viens samedi, je te _____ la ville.",
+       "statement": null,
+       "options": [],
+       "correctIndex": null,
+       "correct": null,
+       "answer": "montrerai",
+       "accepted": [],
+       "closeEnough": [],
+       "form": "montrerai",
+       "meaning": "enseñaré, mostraré",
+       "hint": "Si vienes el sábado, te enseño la ciudad.",
+       "explanation": "Una promesa tras « si » + presente va en futuro simple: montrer + -ai.",
+       "conceptId": "futur-simple",
+       "targets": [],
+       "evidence": "recall"
+      },
+      {
+       "id": "q9",
+       "kind": "translate",
+       "role": null,
+       "promptLanguage": "native",
+       "prompt": "",
+       "statement": "Cuando llegues, te llamaré.",
+       "options": [],
+       "correctIndex": null,
+       "correct": null,
+       "answer": "Quand tu arriveras, je t'appellerai.",
+       "accepted": [
+        "Lorsque tu arriveras, je t'appellerai.",
+        "Quand tu arriveras, je vais t'appeler."
+       ],
+       "closeEnough": [],
+       "form": "arriveras",
+       "meaning": "llegues (en el futuro)",
+       "hint": "Después de « quand », el francés no usa el presente.",
+       "explanation": "Después de « quand » va el futuro simple (tu arriveras); appeler dobla la l en futuro: j'appellerai.",
+       "conceptId": "futur-simple",
+       "targets": [],
+       "evidence": "recall"
+      }
+     ],
+     "bandCounts": null,
+     "personal": false,
+     "status": "active",
+     "promptVersion": 2,
+     "createdAt": "2026-12-09T00:00:00.000Z"
+    }
+   },
+   {
+    "case": "ls-present-er-verbs-en",
+    "type": "lesson_set",
+    "final": "pass",
+    "stage": "judge",
+    "problems": [],
+    "judge": {
+     "ok": true,
+     "score": 0.93,
+     "issues": [],
+     "model": "eval-judge"
+    },
+    "item": {
+     "v": 1,
+     "id": "eval-ls-present-er-verbs-en",
+     "type": "lesson_set",
+     "language": "fr",
+     "nativeLanguage": "en",
+     "level": "A1",
+     "conceptId": "present-er-verbs",
+     "targets": [],
+     "theme": null,
+     "source": null,
+     "title": "Present tense: -er verbs",
+     "intro": {
+      "rule": "Drop the -er and add the ending for the subject: je -e, tu -es, il/elle -e, nous -ons, vous -ez, ils/elles -ent. The endings -e, -es and -ent all sound the same.",
+      "example": "Je regarde la télé le soir.",
+      "exampleMeaning": "I watch TV in the evening.",
+      "commonMistake": "Keeping the -er infinitive after a subject, or pronouncing the silent -ent of the ils/elles form."
+     },
+     "entries": [],
+     "scenario": null,
+     "questions": [
+      {
+       "id": "q1",
+       "kind": "mc",
+       "role": null,
+       "promptLanguage": "native",
+       "prompt": "Which form goes with nous? « Nous ___ français. »",
+       "statement": null,
+       "options": [
+        "parlons",
+        "parlez",
+        "parlent",
+        "parle"
+       ],
+       "correctIndex": 0,
+       "correct": null,
+       "answer": null,
+       "accepted": [],
+       "closeEnough": [],
+       "form": "parlons",
+       "meaning": "we speak",
+       "hint": null,
+       "explanation": "With nous, the ending is -ons: nous parlons.",
+       "conceptId": "present-er-verbs",
+       "targets": [],
+       "evidence": "recognition"
+      },
+      {
+       "id": "q2",
+       "kind": "mc",
+       "role": null,
+       "promptLanguage": "native",
+       "prompt": "Choose the right form of habiter: « Tu ___ à Paris ? »",
+       "statement": null,
+       "options": [
+        "habites",
+        "habite",
+        "habitez",
+        "habiter"
+       ],
+       "correctIndex": 0,
+       "correct": null,
+       "answer": null,
+       "accepted": [],
+       "closeEnough": [],
+       "form": "habites",
+       "meaning": "you live",
+       "hint": null,
+       "explanation": "With tu, the ending is -es: tu habites.",
+       "conceptId": "present-er-verbs",
+       "targets": [],
+       "evidence": "recognition"
+      },
+      {
+       "id": "q3",
+       "kind": "mc",
+       "role": null,
+       "promptLanguage": "native",
+       "prompt": "Which sentence is correct?",
+       "statement": null,
+       "options": [
+        "Vous aimez le chocolat ?",
+        "Vous aime le chocolat ?",
+        "Vous aimer le chocolat ?",
+        "Vous aimons le chocolat ?"
+       ],
+       "correctIndex": 0,
+       "correct": null,
+       "answer": null,
+       "accepted": [],
+       "closeEnough": [],
+       "form": "aimez",
+       "meaning": "you like",
+       "hint": null,
+       "explanation": "With vous, the ending is -ez: vous aimez.",
+       "conceptId": "present-er-verbs",
+       "targets": [],
+       "evidence": "recognition"
+      },
+      {
+       "id": "q4",
+       "kind": "tf",
+       "role": null,
+       "promptLanguage": "native",
+       "prompt": "True or false?",
+       "statement": "In « Ils chantent », you do not pronounce the -ent ending.",
+       "options": [],
+       "correctIndex": null,
+       "correct": true,
+       "answer": null,
+       "accepted": [],
+       "closeEnough": [],
+       "form": "chantent",
+       "meaning": null,
+       "hint": null,
+       "explanation": "The -ent of the ils/elles form is silent, so « ils chantent » sounds like « il chante ».",
+       "conceptId": "present-er-verbs",
+       "targets": [],
+       "evidence": "recognition"
+      },
+      {
+       "id": "q5",
+       "kind": "tf",
+       "role": null,
+       "promptLanguage": "native",
+       "prompt": "True or false?",
+       "statement": "« Je travailles le lundi. » is correct.",
+       "options": [],
+       "correctIndex": null,
+       "correct": false,
+       "answer": null,
+       "accepted": [],
+       "closeEnough": [],
+       "form": "travaille",
+       "meaning": null,
+       "hint": null,
+       "explanation": "With je, the ending is -e: je travaille. The -es ending is for tu.",
+       "conceptId": "present-er-verbs",
+       "targets": [],
+       "evidence": "recognition"
+      },
+      {
+       "id": "q6",
+       "kind": "fill_blank",
+       "role": null,
+       "promptLanguage": "target",
+       "prompt": "Elles _____ au tennis le samedi.",
+       "statement": null,
+       "options": [],
+       "correctIndex": null,
+       "correct": null,
+       "answer": "jouent",
+       "accepted": [],
+       "closeEnough": [],
+       "form": "jouent",
+       "meaning": "they play",
+       "hint": "They play tennis on Saturdays.",
+       "explanation": "With elles, the ending is -ent: elles jouent.",
+       "conceptId": "present-er-verbs",
+       "targets": [],
+       "evidence": "recall"
+      },
+      {
+       "id": "q7",
+       "kind": "fill_blank",
+       "role": null,
+       "promptLanguage": "target",
+       "prompt": "Nous _____ beaucoup de musique.",
+       "statement": null,
+       "options": [],
+       "correctIndex": null,
+       "correct": null,
+       "answer": "écoutons",
+       "accepted": [],
+       "closeEnough": [],
+       "form": "écoutons",
+       "meaning": "we listen to",
+       "hint": "We listen to a lot of music.",
+       "explanation": "With nous, the ending is -ons: nous écoutons.",
+       "conceptId": "present-er-verbs",
+       "targets": [],
+       "evidence": "recall"
+      },
+      {
+       "id": "q8",
+       "kind": "translate",
+       "role": null,
+       "promptLanguage": "native",
+       "prompt": "",
+       "statement": "She closes the door.",
+       "options": [],
+       "correctIndex": null,
+       "correct": null,
+       "answer": "Elle ferme la porte.",
+       "accepted": [],
+       "closeEnough": [],
+       "form": "ferme",
+       "meaning": "she closes",
+       "hint": "Use the verb fermer.",
+       "explanation": "With elle, the ending is -e: elle ferme.",
+       "conceptId": "present-er-verbs",
+       "targets": [],
+       "evidence": "recall"
+      }
+     ],
+     "bandCounts": null,
+     "personal": false,
+     "status": "active",
+     "promptVersion": 2,
+     "createdAt": "2026-12-09T00:00:00.000Z"
+    }
+   },
+   {
+    "case": "ml-conditionnel-passe-en",
+    "type": "micro_lesson",
+    "final": "fail",
+    "stage": "judge",
+    "problems": [
+     "q2:ambiguous",
+     "q3:ambiguous"
+    ],
+    "judge": {
+     "ok": false,
+     "score": 0.55,
+     "issues": [
+      {
+       "question": "q2",
+       "code": "ambiguous"
+      },
+      {
+       "question": "q3",
+       "code": "ambiguous"
+      }
+     ],
+     "model": "eval-judge"
+    },
+    "item": {
+     "v": 1,
+     "id": "eval-ml-conditionnel-passe-en",
+     "type": "micro_lesson",
+     "language": "fr",
+     "nativeLanguage": "en",
+     "level": "B2",
+     "conceptId": "conditionnel-passe",
+     "targets": [],
+     "theme": null,
+     "source": null,
+     "title": "Past conditional: what would have been",
+     "intro": {
+      "rule": "Form it with avoir or être in the present conditional plus a past participle (j'aurais pris, tu serais resté). Use it for what would have happened if the past had been different, and with devoir or pouvoir for regrets and missed chances.",
+      "example": "Avec un meilleur GPS, nous serions arrivés à l'heure.",
+      "exampleMeaning": "With a better GPS, we would have arrived on time.",
+      "commonMistake": "Using the present conditional (je devrais) for a moment that is already over, or using avoir with verbs like partir and venir, which take être."
+     },
+     "entries": [],
+     "scenario": null,
+     "questions": [
+      {
+       "id": "q1",
+       "kind": "mc",
+       "role": null,
+       "promptLanguage": "native",
+       "prompt": "You missed your train because you left home late. Which sentence expresses your regret?",
+       "statement": null,
+       "options": [
+        "Je devrais partir plus tôt.",
+        "J'aurais dû partir plus tôt.",
+        "Je dois partir plus tôt.",
+        "J'avais dû partir plus tôt."
+       ],
+       "correctIndex": 1,
+       "correct": null,
+       "answer": null,
+       "accepted": [],
+       "closeEnough": [],
+       "form": "j'aurais dû",
+       "meaning": "I should have",
+       "hint": null,
+       "explanation": "The chance is gone, so the regret needs the past conditional of devoir: j'aurais dû + infinitive.",
+       "conceptId": "conditionnel-passe",
+       "targets": [],
+       "evidence": "recognition"
+      },
+      {
+       "id": "q2",
+       "kind": "tf",
+       "role": null,
+       "promptLanguage": "native",
+       "prompt": "True or false?",
+       "statement": "« Elle aurait parti sans nous » is correct.",
+       "options": [],
+       "correctIndex": null,
+       "correct": false,
+       "answer": null,
+       "accepted": [],
+       "closeEnough": [],
+       "form": "serait partie",
+       "meaning": null,
+       "hint": null,
+       "explanation": "Partir takes être, and the participle agrees with elle: « Elle serait partie sans nous ».",
+       "conceptId": "conditionnel-passe",
+       "targets": [],
+       "evidence": "recognition"
+      },
+      {
+       "id": "q3",
+       "kind": "fill_blank",
+       "role": null,
+       "promptLanguage": "target",
+       "prompt": "Si j'avais su, je _____ plus tôt.",
+       "statement": null,
+       "options": [],
+       "correctIndex": null,
+       "correct": null,
+       "answer": "serais venu",
+       "accepted": [
+        "serais venue"
+       ],
+       "closeEnough": [
+        "je serais venu"
+       ],
+       "form": "serais venu",
+       "meaning": "would have come",
+       "hint": "If I had known, I would have come earlier.",
+       "explanation": "Si + pluperfect calls for the past conditional; venir takes être, so serais venu (venue if the speaker is a woman).",
+       "conceptId": "conditionnel-passe",
+       "targets": [],
+       "evidence": "recall"
+      },
+      {
+       "id": "q4",
+       "kind": "translate",
+       "role": null,
+       "promptLanguage": "native",
+       "prompt": "",
+       "statement": "You should have told me.",
+       "options": [],
+       "correctIndex": null,
+       "correct": null,
+       "answer": "Tu aurais dû me le dire.",
+       "accepted": [
+        "Vous auriez dû me le dire."
+       ],
+       "closeEnough": [],
+       "form": "aurais dû",
+       "meaning": "should have",
+       "hint": "A reproach about something that is already over.",
+       "explanation": "A reproach about the past uses the past conditional of devoir followed by the infinitive: tu aurais dû + dire.",
+       "conceptId": "conditionnel-passe",
+       "targets": [],
+       "evidence": "recall"
+      }
+     ],
+     "bandCounts": null,
+     "personal": false,
+     "status": "active",
+     "promptVersion": 2,
+     "createdAt": "2026-12-09T00:00:00.000Z"
+    }
+   },
+   {
+    "case": "ml-definite-articles-en",
+    "type": "micro_lesson",
+    "final": "pass",
+    "stage": "judge",
+    "problems": [],
+    "judge": {
+     "ok": true,
+     "score": 0.9,
+     "issues": [],
+     "model": "eval-judge"
+    },
+    "item": {
+     "v": 1,
+     "id": "eval-ml-definite-articles-en",
+     "type": "micro_lesson",
+     "language": "fr",
+     "nativeLanguage": "en",
+     "level": "A1",
+     "conceptId": "definite-articles",
+     "targets": [],
+     "theme": null,
+     "source": null,
+     "title": "The: le, la, les",
+     "intro": {
+      "rule": "Use le before a masculine singular noun, la before a feminine singular noun, and les before any plural noun.",
+      "example": "J'aime le café et la musique.",
+      "exampleMeaning": "I like coffee and music.",
+      "commonMistake": "Using le with every noun, or keeping le / la in front of a plural noun. Learn each noun together with its article."
+     },
+     "entries": [],
+     "scenario": null,
+     "questions": [
+      {
+       "id": "q1",
+       "kind": "mc",
+       "role": null,
+       "promptLanguage": "native",
+       "prompt": "Which article goes with \"maison\" (house), a feminine singular noun?",
+       "statement": null,
+       "options": [
+        "le",
+        "la",
+        "les"
+       ],
+       "correctIndex": 1,
+       "correct": null,
+       "answer": null,
+       "accepted": [],
+       "closeEnough": [],
+       "form": "la maison",
+       "meaning": "the house",
+       "hint": null,
+       "explanation": "Maison is feminine and singular, so it takes la.",
+       "conceptId": "definite-articles",
+       "targets": [],
+       "evidence": "recognition"
+      },
+      {
+       "id": "q2",
+       "kind": "tf",
+       "role": null,
+       "promptLanguage": "native",
+       "prompt": "True or false?",
+       "statement": "\"Le pomme\" is correct, because \"pomme\" (apple) is singular.",
+       "options": [],
+       "correctIndex": null,
+       "correct": false,
+       "answer": null,
+       "accepted": [],
+       "closeEnough": [],
+       "form": "la pomme",
+       "meaning": null,
+       "hint": null,
+       "explanation": "Pomme is feminine, so it is la pomme. Being singular is not enough: le is only for masculine nouns.",
+       "conceptId": "definite-articles",
+       "targets": [],
+       "evidence": "recognition"
+      },
+      {
+       "id": "q3",
+       "kind": "mc",
+       "role": null,
+       "promptLanguage": "native",
+       "prompt": "How do you say \"the books\"?",
+       "statement": null,
+       "options": [
+        "le livres",
+        "la livres",
+        "les livres"
+       ],
+       "correctIndex": 2,
+       "correct": null,
+       "answer": null,
+       "accepted": [],
+       "closeEnough": [],
+       "form": "les livres",
+       "meaning": "the books",
+       "hint": null,
+       "explanation": "Every plural noun takes les, whatever its gender.",
+       "conceptId": "definite-articles",
+       "targets": [],
+       "evidence": "recognition"
+      },
+      {
+       "id": "q4",
+       "kind": "fill_blank",
+       "role": null,
+       "promptLanguage": "target",
+       "prompt": "Elle ferme _____ porte.",
+       "statement": null,
+       "options": [],
+       "correctIndex": null,
+       "correct": null,
+       "answer": "la",
+       "accepted": [],
+       "closeEnough": [
+        "la porte"
+       ],
+       "form": "la",
+       "meaning": "the (feminine singular)",
+       "hint": "She closes the door.",
+       "explanation": "Porte is feminine and singular, so it takes la.",
+       "conceptId": "definite-articles",
+       "targets": [],
+       "evidence": "recall"
+      }
+     ],
+     "bandCounts": null,
+     "personal": false,
+     "status": "active",
+     "promptVersion": 2,
+     "createdAt": "2026-12-09T00:00:00.000Z"
+    }
+   },
+   {
+    "case": "ml-dropped-ne-in-speech-es",
+    "type": "micro_lesson",
+    "final": "pass",
+    "stage": "judge",
+    "problems": [],
+    "judge": {
+     "ok": true,
+     "score": 0.92,
+     "issues": [],
+     "model": "eval-judge"
+    },
+    "item": {
+     "v": 1,
+     "id": "eval-ml-dropped-ne-in-speech-es",
+     "type": "micro_lesson",
+     "language": "fr",
+     "nativeLanguage": "es",
+     "level": "A2",
+     "conceptId": "dropped-ne-in-speech",
+     "targets": [],
+     "theme": null,
+     "source": null,
+     "title": "La negación sin « ne » al hablar",
+     "intro": {
+      "rule": "En la conversación, los franceses suelen omitir el « ne » de la negación y dicen solo « pas », « rien », « jamais »... Por escrito, sobre todo en textos formales, hay que mantener « ne ».",
+      "example": "Je sais pas où il habite.",
+      "exampleMeaning": "No sé dónde vive.",
+      "commonMistake": "Copiar el francés hablado al escribir y olvidar el « ne » en un texto formal, o creer que una frase sin « ne » no es negativa."
+     },
+     "entries": [],
+     "scenario": null,
+     "questions": [
+      {
+       "id": "q1",
+       "kind": "tf",
+       "role": null,
+       "promptLanguage": "native",
+       "prompt": "¿Verdadero o falso?",
+       "statement": "Un amigo te dice « Il vient pas ce soir ». La frase es negativa: significa que no viene esta noche.",
+       "options": [],
+       "correctIndex": null,
+       "correct": true,
+       "answer": null,
+       "accepted": [],
+       "closeEnough": [],
+       "form": "il vient pas",
+       "meaning": null,
+       "hint": null,
+       "explanation": "Al hablar, « pas » basta para negar: sin « ne », la frase sigue siendo negativa.",
+       "conceptId": "dropped-ne-in-speech",
+       "targets": [],
+       "evidence": "recognition"
+      },
+      {
+       "id": "q2",
+       "kind": "mc",
+       "role": null,
+       "promptLanguage": "native",
+       "prompt": "¿Dónde es más normal oír « J'ai pas faim » ?",
+       "statement": null,
+       "options": [
+        "En una conversación entre amigos",
+        "En un discurso oficial",
+        "En una carta para pedir trabajo"
+       ],
+       "correctIndex": 0,
+       "correct": null,
+       "answer": null,
+       "accepted": [],
+       "closeEnough": [],
+       "form": "j'ai pas",
+       "meaning": "no tengo",
+       "hint": null,
+       "explanation": "Omitir el « ne » es propio del francés hablado e informal, no de situaciones formales.",
+       "conceptId": "dropped-ne-in-speech",
+       "targets": [],
+       "evidence": "recognition"
+      },
+      {
+       "id": "q3",
+       "kind": "mc",
+       "role": null,
+       "promptLanguage": "native",
+       "prompt": "Escribes un correo a tu profesora para avisar de que faltarás. ¿Qué frase eliges?",
+       "statement": null,
+       "options": [
+        "Je ne pourrai pas venir au cours demain.",
+        "Je pourrai pas venir au cours demain.",
+        "Pourrai pas venir au cours demain."
+       ],
+       "correctIndex": 0,
+       "correct": null,
+       "answer": null,
+       "accepted": [],
+       "closeEnough": [],
+       "form": "ne ... pas",
+       "meaning": "no",
+       "hint": null,
+       "explanation": "En un texto escrito y formal se mantiene la negación completa con « ne ... pas ».",
+       "conceptId": "dropped-ne-in-speech",
+       "targets": [],
+       "evidence": "recognition"
+      },
+      {
+       "id": "q4",
+       "kind": "fill_blank",
+       "role": null,
+       "promptLanguage": "target",
+       "prompt": "Madame, nous _____ pouvons pas accepter votre demande.",
+       "statement": null,
+       "options": [],
+       "correctIndex": null,
+       "correct": null,
+       "answer": "ne",
+       "accepted": [],
+       "closeEnough": [],
+       "form": "ne",
+       "meaning": "no (primera parte de la negación)",
+       "hint": "Señora, no podemos aceptar su solicitud.",
+       "explanation": "Es una carta formal: por escrito no se omite el « ne » de la negación.",
+       "conceptId": "dropped-ne-in-speech",
+       "targets": [],
+       "evidence": "recall"
+      }
+     ],
+     "bandCounts": null,
+     "personal": false,
+     "status": "active",
+     "promptVersion": 2,
+     "createdAt": "2026-12-09T00:00:00.000Z"
+    }
+   },
+   {
+    "case": "ml-en-y-pronouns-ar",
+    "type": "micro_lesson",
+    "final": "pass",
+    "stage": "judge",
+    "problems": [],
+    "judge": {
+     "ok": true,
+     "score": 0.85,
+     "issues": [
+      {
+       "question": null,
+       "code": "other"
+      }
+     ],
+     "model": "eval-judge"
+    },
+    "item": {
+     "v": 1,
+     "id": "eval-ml-en-y-pronouns-ar",
+     "type": "micro_lesson",
+     "language": "fr",
+     "nativeLanguage": "ar",
+     "level": "B1",
+     "conceptId": "en-y-pronouns",
+     "targets": [],
+     "theme": null,
+     "source": null,
+     "title": "الضميران en و y",
+     "intro": {
+      "rule": "نستعمل en بدل de + اسم (مع أفعال مثل parler de أو مع الكميات)، ونستعمل y بدل à + شيء أو مكان (مع أفعال مثل penser à). يوضع الضمير مباشرة قبل الفعل.",
+      "example": "Le cinéma ? J'y vais souvent le samedi.",
+      "exampleMeaning": "السينما؟ أذهب إليها كثيرًا يوم السبت.",
+      "commonMistake": "استعمال y مع فعل يأخذ de (أو العكس)، أو وضع الضمير بعد الفعل كما نفعل في العربية."
+     },
+     "entries": [],
+     "scenario": null,
+     "questions": [
+      {
+       "id": "q1",
+       "kind": "mc",
+       "role": null,
+       "promptLanguage": "native",
+       "prompt": "« Tu t'intéresses à la politique ? — Oui, je m'___ intéresse. » اختر الضمير الصحيح.",
+       "statement": null,
+       "options": [
+        "y",
+        "en",
+        "le"
+       ],
+       "correctIndex": 0,
+       "correct": null,
+       "answer": null,
+       "accepted": [],
+       "closeEnough": [],
+       "form": "y",
+       "meaning": "بها / فيها (بدل à + شيء)",
+       "hint": null,
+       "explanation": "الفعل s'intéresser يأخذ à، لذلك نعوّض à la politique بالضمير y.",
+       "conceptId": "en-y-pronouns",
+       "targets": [],
+       "evidence": "recognition"
+      },
+      {
+       "id": "q2",
+       "kind": "tf",
+       "role": null,
+       "promptLanguage": "native",
+       "prompt": "صحيح أم خطأ؟",
+       "statement": "الجملة « Des enfants ? Elle en a trois. » صحيحة.",
+       "options": [],
+       "correctIndex": null,
+       "correct": true,
+       "answer": null,
+       "accepted": [],
+       "closeEnough": [],
+       "form": "en",
+       "meaning": null,
+       "hint": null,
+       "explanation": "مع الكميات نعوّض de + اسم بالضمير en، ويبقى العدد في آخر الجملة.",
+       "conceptId": "en-y-pronouns",
+       "targets": [],
+       "evidence": "recognition"
+      },
+      {
+       "id": "q3",
+       "kind": "mc",
+       "role": null,
+       "promptLanguage": "native",
+       "prompt": "أيّ جملة تعوّض بشكل صحيح « Il parle de son travail » ؟",
+       "statement": null,
+       "options": [
+        "Il en parle.",
+        "Il y parle.",
+        "Il parle en.",
+        "Il lui parle."
+       ],
+       "correctIndex": 0,
+       "correct": null,
+       "answer": null,
+       "accepted": [],
+       "closeEnough": [],
+       "form": "en",
+       "meaning": "عنه (بدل de + شيء)",
+       "hint": null,
+       "explanation": "الفعل parler يأخذ هنا de، فنستعمل en ونضعه قبل الفعل.",
+       "conceptId": "en-y-pronouns",
+       "targets": [],
+       "evidence": "recognition"
+      },
+      {
+       "id": "q4",
+       "kind": "fill_blank",
+       "role": null,
+       "promptLanguage": "target",
+       "prompt": "Ce problème ? Nous _____ réfléchissons depuis une semaine.",
+       "statement": null,
+       "options": [],
+       "correctIndex": null,
+       "correct": null,
+       "answer": "y",
+       "accepted": [],
+       "closeEnough": [],
+       "form": "y",
+       "meaning": "فيه (بدل à + شيء)",
+       "hint": "هذه المشكلة؟ نحن نفكّر فيها منذ أسبوع.",
+       "explanation": "الفعل réfléchir يأخذ à، لذلك نعوّض à ce problème بالضمير y قبل الفعل.",
+       "conceptId": "en-y-pronouns",
+       "targets": [],
+       "evidence": "recall"
+      }
+     ],
+     "bandCounts": null,
+     "personal": false,
+     "status": "active",
+     "promptVersion": 2,
+     "createdAt": "2026-12-09T00:00:00.000Z"
+    }
+   },
+   {
+    "case": "ml-imparfait-vs-pc-en",
+    "type": "micro_lesson",
+    "final": "pass",
+    "stage": "judge",
+    "problems": [],
+    "judge": {
+     "ok": true,
+     "score": 0.9,
+     "issues": [],
+     "model": "eval-judge"
+    },
+    "item": {
+     "v": 1,
+     "id": "eval-ml-imparfait-vs-pc-en",
+     "type": "micro_lesson",
+     "language": "fr",
+     "nativeLanguage": "en",
+     "level": "B1",
+     "conceptId": "imparfait-vs-pc",
+     "targets": [],
+     "theme": null,
+     "source": null,
+     "title": "Imparfait or passé composé?",
+     "intro": {
+      "rule": "Use the imparfait for background: descriptions, states, ongoing actions and habits. Use the passé composé for completed events that move the story forward.",
+      "example": "Il pleuvait quand nous sommes sortis du restaurant.",
+      "exampleMeaning": "It was raining when we left the restaurant.",
+      "commonMistake": "Using the passé composé for every past verb, even for the setting, a person's feelings or a repeated habit."
+     },
+     "entries": [],
+     "scenario": null,
+     "questions": [
+      {
+       "id": "q1",
+       "kind": "mc",
+       "role": null,
+       "promptLanguage": "native",
+       "prompt": "Which form completes « Je lisais tranquillement quand le téléphone ___ » ?",
+       "statement": null,
+       "options": [
+        "sonnait",
+        "a sonné",
+        "avait sonné"
+       ],
+       "correctIndex": 1,
+       "correct": null,
+       "answer": null,
+       "accepted": [],
+       "closeEnough": [],
+       "form": "a sonné",
+       "meaning": "the phone ringing (one sudden event)",
+       "hint": null,
+       "explanation": "The ringing is a sudden, completed event that interrupts the ongoing reading, so it takes the passé composé.",
+       "conceptId": "imparfait-vs-pc",
+       "targets": [],
+       "evidence": "recognition"
+      },
+      {
+       "id": "q2",
+       "kind": "tf",
+       "role": null,
+       "promptLanguage": "native",
+       "prompt": "True or false?",
+       "statement": "In « Il faisait beau et les enfants jouaient dehors », both verbs are in the imparfait because they set the scene.",
+       "options": [],
+       "correctIndex": null,
+       "correct": true,
+       "answer": null,
+       "accepted": [],
+       "closeEnough": [],
+       "form": "faisait, jouaient",
+       "meaning": null,
+       "hint": null,
+       "explanation": "The weather and an ongoing activity are background description, so both take the imparfait.",
+       "conceptId": "imparfait-vs-pc",
+       "targets": [],
+       "evidence": "recognition"
+      },
+      {
+       "id": "q3",
+       "kind": "mc",
+       "role": null,
+       "promptLanguage": "native",
+       "prompt": "You went to the cinema once last Saturday and want to say so. Which sentence fits?",
+       "statement": null,
+       "options": [
+        "Samedi dernier, j'allais au cinéma.",
+        "Samedi dernier, je suis allé au cinéma.",
+        "Samedi dernier, j'irais au cinéma."
+       ],
+       "correctIndex": 1,
+       "correct": null,
+       "answer": null,
+       "accepted": [],
+       "closeEnough": [],
+       "form": "je suis allé",
+       "meaning": "a single, finished outing",
+       "hint": null,
+       "explanation": "A one-off, completed event at a specific time takes the passé composé.",
+       "conceptId": "imparfait-vs-pc",
+       "targets": [],
+       "evidence": "recognition"
+      },
+      {
+       "id": "q4",
+       "kind": "fill_blank",
+       "role": null,
+       "promptLanguage": "target",
+       "prompt": "Quand j'étais petit, nous _____ à la campagne.",
+       "statement": null,
+       "options": [],
+       "correctIndex": null,
+       "correct": null,
+       "answer": "habitions",
+       "accepted": [
+        "vivions"
+       ],
+       "closeEnough": [],
+       "form": "habitions",
+       "meaning": "where we lived as an ongoing situation",
+       "hint": "When I was little, we lived in the countryside.",
+       "explanation": "Where you lived throughout your childhood is a lasting background situation, so it takes the imparfait.",
+       "conceptId": "imparfait-vs-pc",
+       "targets": [],
+       "evidence": "recall"
+      }
+     ],
+     "bandCounts": null,
+     "personal": false,
+     "status": "active",
+     "promptVersion": 2,
+     "createdAt": "2026-12-09T00:00:00.000Z"
+    }
+   },
+   {
+    "case": "ml-imparfait-vs-pc-pt",
+    "type": "micro_lesson",
+    "final": "pass",
+    "stage": "judge",
+    "problems": [],
+    "judge": {
+     "ok": true,
+     "score": 0.84,
+     "issues": [],
+     "model": "eval-judge"
+    },
+    "item": {
+     "v": 1,
+     "id": "eval-ml-imparfait-vs-pc-pt",
+     "type": "micro_lesson",
+     "language": "fr",
+     "nativeLanguage": "pt",
+     "level": "B1",
+     "conceptId": "imparfait-vs-pc",
+     "targets": [],
+     "theme": null,
+     "source": null,
+     "title": "Imparfait ou passé composé?",
+     "intro": {
+      "rule": "Use o imparfait para descrever o cenário, estados e hábitos no passado. Use o passé composé para ações pontuais e concluídas que fazem a história avançar.",
+      "example": "Nous dormions quand l'orage a commencé.",
+      "exampleMeaning": "Estávamos dormindo quando a tempestade começou.",
+      "commonMistake": "Usar o passé composé para descrever como as coisas eram no passado (o clima, a idade, um costume), em vez do imparfait."
+     },
+     "entries": [],
+     "scenario": null,
+     "questions": [
+      {
+       "id": "q1",
+       "kind": "tf",
+       "role": null,
+       "promptLanguage": "native",
+       "prompt": "Verdadeiro ou falso?",
+       "statement": "Em « Chaque été, ma grand-mère préparait des confitures », o imparfait está correto porque se trata de um hábito.",
+       "options": [],
+       "correctIndex": null,
+       "correct": true,
+       "answer": null,
+       "accepted": [],
+       "closeEnough": [],
+       "form": "préparait",
+       "meaning": null,
+       "hint": null,
+       "explanation": "Ações repetidas como costume no passado ficam no imparfait.",
+       "conceptId": "imparfait-vs-pc",
+       "targets": [],
+       "evidence": "recognition"
+      },
+      {
+       "id": "q2",
+       "kind": "mc",
+       "role": null,
+       "promptLanguage": "native",
+       "prompt": "Qual forma completa « Hier, Marc ___ son vélo pour aller au travail » ? Aconteceu uma única vez, ontem.",
+       "statement": null,
+       "options": [
+        "prenait",
+        "a pris",
+        "prend"
+       ],
+       "correctIndex": 1,
+       "correct": null,
+       "answer": null,
+       "accepted": [],
+       "closeEnough": [],
+       "form": "a pris",
+       "meaning": "ir de bicicleta (uma vez, ontem)",
+       "hint": null,
+       "explanation": "Uma ação única e concluída, situada em « hier », pede o passé composé.",
+       "conceptId": "imparfait-vs-pc",
+       "targets": [],
+       "evidence": "recognition"
+      },
+      {
+       "id": "q3",
+       "kind": "mc",
+       "role": null,
+       "promptLanguage": "native",
+       "prompt": "Qual frase descreve o cenário de fundo no início de uma história?",
+       "statement": null,
+       "options": [
+        "Il a neigé sur toute la ville.",
+        "Il neigeait sur toute la ville.",
+        "Il neigera sur toute la ville."
+       ],
+       "correctIndex": 1,
+       "correct": null,
+       "answer": null,
+       "accepted": [],
+       "closeEnough": [],
+       "form": "il neigeait",
+       "meaning": "o tempo que fazia (cenário)",
+       "hint": null,
+       "explanation": "O tempo que fazia é descrição de fundo, por isso vai no imparfait.",
+       "conceptId": "imparfait-vs-pc",
+       "targets": [],
+       "evidence": "recognition"
+      },
+      {
+       "id": "q4",
+       "kind": "fill_blank",
+       "role": null,
+       "promptLanguage": "target",
+       "prompt": "Je regardais la télé quand Paul _____.",
+       "statement": null,
+       "options": [],
+       "correctIndex": null,
+       "correct": null,
+       "answer": "a appelé",
+       "accepted": [
+        "a téléphoné"
+       ],
+       "closeEnough": [],
+       "form": "a appelé",
+       "meaning": "o ato de ligar para alguém",
+       "hint": "Cena: eu estava vendo televisão (ação em andamento) e, de repente, chega uma ligação do Paul.",
+       "explanation": "A ligação é um acontecimento pontual que interrompe a ação em andamento, por isso vai no passé composé.",
+       "conceptId": "imparfait-vs-pc",
+       "targets": [],
+       "evidence": "recall"
+      }
+     ],
+     "bandCounts": null,
+     "personal": false,
+     "status": "active",
+     "promptVersion": 2,
+     "createdAt": "2026-12-09T00:00:00.000Z"
+    }
+   },
+   {
+    "case": "ml-indefinite-articles-es",
+    "type": "micro_lesson",
+    "final": "pass",
+    "stage": "judge",
+    "problems": [],
+    "judge": {
+     "ok": true,
+     "score": 0.9,
+     "issues": [],
+     "model": "eval-judge"
+    },
+    "item": {
+     "v": 1,
+     "id": "eval-ml-indefinite-articles-es",
+     "type": "micro_lesson",
+     "language": "fr",
+     "nativeLanguage": "es",
+     "level": "A1",
+     "conceptId": "indefinite-articles",
+     "targets": [],
+     "theme": null,
+     "source": null,
+     "title": "Un, une, des",
+     "intro": {
+      "rule": "Usa un con un sustantivo masculino singular, une con uno femenino singular y des con cualquier sustantivo en plural.",
+      "example": "Elle a un frère et une sœur.",
+      "exampleMeaning": "Ella tiene un hermano y una hermana.",
+      "commonMistake": "Quitar el artículo en plural como en español («tengo amigos»): en francés el plural necesita des. Además, el género no siempre coincide con el español."
+     },
+     "entries": [],
+     "scenario": null,
+     "questions": [
+      {
+       "id": "q1",
+       "kind": "mc",
+       "role": null,
+       "promptLanguage": "native",
+       "prompt": "¿Qué artículo va con «pomme» (manzana), un sustantivo femenino singular?",
+       "statement": null,
+       "options": [
+        "un",
+        "une",
+        "des"
+       ],
+       "correctIndex": 1,
+       "correct": null,
+       "answer": null,
+       "accepted": [],
+       "closeEnough": [],
+       "form": "une pomme",
+       "meaning": "una manzana",
+       "hint": null,
+       "explanation": "Pomme es femenino y singular, así que lleva une.",
+       "conceptId": "indefinite-articles",
+       "targets": [],
+       "evidence": "recognition"
+      },
+      {
+       "id": "q2",
+       "kind": "tf",
+       "role": null,
+       "promptLanguage": "native",
+       "prompt": "¿Verdadero o falso?",
+       "statement": "«Il mange un bonbons» es correcto.",
+       "options": [],
+       "correctIndex": null,
+       "correct": false,
+       "answer": null,
+       "accepted": [],
+       "closeEnough": [],
+       "form": "des bonbons",
+       "meaning": null,
+       "hint": null,
+       "explanation": "Bonbons está en plural, así que lleva des: «Il mange des bonbons».",
+       "conceptId": "indefinite-articles",
+       "targets": [],
+       "evidence": "recognition"
+      },
+      {
+       "id": "q3",
+       "kind": "fill_blank",
+       "role": null,
+       "promptLanguage": "target",
+       "prompt": "Je cherche _____ voiture.",
+       "statement": null,
+       "options": [],
+       "correctIndex": null,
+       "correct": null,
+       "answer": "une",
+       "accepted": [],
+       "closeEnough": [
+        "une voiture"
+       ],
+       "form": "une",
+       "meaning": "un / una (femenino singular)",
+       "hint": "Busco un coche.",
+       "explanation": "Voiture es femenino en francés, aunque «coche» sea masculino en español, así que lleva une.",
+       "conceptId": "indefinite-articles",
+       "targets": [],
+       "evidence": "recall"
+      },
+      {
+       "id": "q4",
+       "kind": "translate",
+       "role": null,
+       "promptLanguage": "native",
+       "prompt": "",
+       "statement": "Tengo libros.",
+       "options": [],
+       "correctIndex": null,
+       "correct": null,
+       "answer": "J'ai des livres.",
+       "accepted": [],
+       "closeEnough": [],
+       "form": "des livres",
+       "meaning": "libros (unos libros)",
+       "hint": "En francés el plural no va sin artículo.",
+       "explanation": "Donde el español no pone artículo en plural, el francés usa des.",
+       "conceptId": "indefinite-articles",
+       "targets": [],
+       "evidence": "recall"
+      }
+     ],
+     "bandCounts": null,
+     "personal": false,
+     "status": "active",
+     "promptVersion": 2,
+     "createdAt": "2026-12-09T00:00:00.000Z"
+    }
+   },
+   {
+    "case": "ml-liaison-en",
+    "type": "micro_lesson",
+    "final": "fail",
+    "stage": "judge",
+    "problems": [
+     "q4:off_concept"
+    ],
+    "judge": {
+     "ok": false,
+     "score": 0.4,
+     "issues": [
+      {
+       "question": "q4",
+       "code": "off_concept"
+      }
+     ],
+     "model": "eval-judge"
+    },
+    "item": {
+     "v": 1,
+     "id": "eval-ml-liaison-en",
+     "type": "micro_lesson",
+     "language": "fr",
+     "nativeLanguage": "en",
+     "level": "A1",
+     "conceptId": "liaison",
+     "targets": [],
+     "theme": null,
+     "source": null,
+     "title": "Liaison: linking words",
+     "intro": {
+      "rule": "Many French words end in a silent consonant. Before a word that starts with a vowel or a silent h, that consonant is pronounced and joined to the next word.",
+      "example": "Nous avons un petit appartement.",
+      "exampleMeaning": "We have a small flat.",
+      "commonMistake": "Keeping the final consonant silent before a vowel, so the two words sound cut apart."
+     },
+     "entries": [],
+     "scenario": null,
+     "questions": [
+      {
+       "id": "q1",
+       "kind": "mc",
+       "role": null,
+       "promptLanguage": "native",
+       "prompt": "In which phrase is the final s of les linked to the next word?",
+       "statement": null,
+       "options": [
+        "les livres",
+        "les amis",
+        "les tables"
+       ],
+       "correctIndex": 1,
+       "correct": null,
+       "answer": null,
+       "accepted": [],
+       "closeEnough": [],
+       "form": "les amis",
+       "meaning": "the friends",
+       "hint": null,
+       "explanation": "Amis starts with a vowel, so the s of les is pronounced and joined to it; livres and tables start with a consonant.",
+       "conceptId": "liaison",
+       "targets": [],
+       "evidence": "recognition"
+      },
+      {
+       "id": "q2",
+       "kind": "tf",
+       "role": null,
+       "promptLanguage": "native",
+       "prompt": "True or false?",
+       "statement": "In « et un », the t of et is linked to un.",
+       "options": [],
+       "correctIndex": null,
+       "correct": false,
+       "answer": null,
+       "accepted": [],
+       "closeEnough": [],
+       "form": "et un",
+       "meaning": "and one",
+       "hint": null,
+       "explanation": "There is never a liaison after et: its t always stays silent, even before a vowel.",
+       "conceptId": "liaison",
+       "targets": [],
+       "evidence": "recognition"
+      },
+      {
+       "id": "q3",
+       "kind": "mc",
+       "role": null,
+       "promptLanguage": "native",
+       "prompt": "In « deux enfants », the x of deux is linked to enfants. Which letter's sound does it take?",
+       "statement": null,
+       "options": [
+        "s",
+        "z",
+        "k"
+       ],
+       "correctIndex": 1,
+       "correct": null,
+       "answer": null,
+       "accepted": [],
+       "closeEnough": [],
+       "form": "deux enfants",
+       "meaning": "two children",
+       "hint": null,
+       "explanation": "In a liaison, a final s or x is pronounced like z.",
+       "conceptId": "liaison",
+       "targets": [],
+       "evidence": "recognition"
+      },
+      {
+       "id": "q4",
+       "kind": "fill_blank",
+       "role": null,
+       "promptLanguage": "target",
+       "prompt": "Où _____ ce soir ?",
+       "statement": null,
+       "options": [],
+       "correctIndex": null,
+       "correct": null,
+       "answer": "va-t-il",
+       "accepted": [],
+       "closeEnough": [],
+       "form": "va-t-il",
+       "meaning": "is he going",
+       "hint": "Where is he going tonight?",
+       "explanation": "Va ends in a vowel and il starts with one, so a linking t is added between them: va-t-il.",
+       "conceptId": "liaison",
+       "targets": [],
+       "evidence": "recall"
+      }
+     ],
+     "bandCounts": null,
+     "personal": false,
+     "status": "active",
+     "promptVersion": 2,
+     "createdAt": "2026-12-09T00:00:00.000Z"
+    }
+   },
+   {
+    "case": "ml-negation-zh",
+    "type": "micro_lesson",
+    "final": "pass",
+    "stage": "judge",
+    "problems": [],
+    "judge": {
+     "ok": true,
+     "score": 0.9,
+     "issues": [],
+     "model": "eval-judge"
+    },
+    "item": {
+     "v": 1,
+     "id": "eval-ml-negation-zh",
+     "type": "micro_lesson",
+     "language": "fr",
+     "nativeLanguage": "zh",
+     "level": "A1",
+     "conceptId": "negation",
+     "targets": [],
+     "theme": null,
+     "source": null,
+     "title": "否定句：ne… pas",
+     "intro": {
+      "rule": "用 ne… pas 把变位动词夹在中间：ne 放在动词前，pas 放在动词后。在元音开头的动词前，ne 变成 n'。",
+      "example": "Je ne parle pas allemand.",
+      "exampleMeaning": "我不会说德语。",
+      "commonMistake": "只用 pas，或者把 pas 放在动词前面（像中文的“不”一样），例如错说成 « Je pas parle »。"
+     },
+     "entries": [],
+     "scenario": null,
+     "questions": [
+      {
+       "id": "q1",
+       "kind": "mc",
+       "role": null,
+       "promptLanguage": "native",
+       "prompt": "哪一句是正确的否定句？",
+       "statement": null,
+       "options": [
+        "Il ne pas dort.",
+        "Il ne dort pas.",
+        "Il dort ne pas."
+       ],
+       "correctIndex": 1,
+       "correct": null,
+       "answer": null,
+       "accepted": [],
+       "closeEnough": [],
+       "form": "ne dort pas",
+       "meaning": "他不在睡觉",
+       "hint": null,
+       "explanation": "ne 在动词前，pas 在动词后，把动词夹在中间。",
+       "conceptId": "negation",
+       "targets": [],
+       "evidence": "recognition"
+      },
+      {
+       "id": "q2",
+       "kind": "tf",
+       "role": null,
+       "promptLanguage": "native",
+       "prompt": "对还是错？",
+       "statement": "« Nous n'aimons pas le thé » 是正确的，因为在元音前 ne 要变成 n'。",
+       "options": [],
+       "correctIndex": null,
+       "correct": true,
+       "answer": null,
+       "accepted": [],
+       "closeEnough": [],
+       "form": "n'aimons pas",
+       "meaning": null,
+       "hint": null,
+       "explanation": "aimons 以元音开头，所以 ne 省音成 n'，pas 仍然放在动词后面。",
+       "conceptId": "negation",
+       "targets": [],
+       "evidence": "recognition"
+      },
+      {
+       "id": "q3",
+       "kind": "mc",
+       "role": null,
+       "promptLanguage": "native",
+       "prompt": "想说“从来不”，应该用哪一组？",
+       "statement": null,
+       "options": [
+        "ne… pas",
+        "ne… jamais",
+        "ne… rien",
+        "ne… plus"
+       ],
+       "correctIndex": 1,
+       "correct": null,
+       "answer": null,
+       "accepted": [],
+       "closeEnough": [],
+       "form": "ne… jamais",
+       "meaning": "从来不",
+       "hint": null,
+       "explanation": "ne… jamais 表示“从来不”；ne… pas 是“不”，ne… rien 是“什么都不”，ne… plus 是“不再”。",
+       "conceptId": "negation",
+       "targets": [],
+       "evidence": "recognition"
+      },
+      {
+       "id": "q4",
+       "kind": "fill_blank",
+       "role": null,
+       "promptLanguage": "target",
+       "prompt": "Tu _____ aujourd'hui ?",
+       "statement": null,
+       "options": [],
+       "correctIndex": null,
+       "correct": null,
+       "answer": "ne travailles pas",
+       "accepted": [],
+       "closeEnough": [
+        "tu ne travailles pas"
+       ],
+       "form": "ne travailles pas",
+       "meaning": "不工作",
+       "hint": "你今天不上班吗？",
+       "explanation": "否定时 ne 放在 travailles 前面，pas 放在后面。",
+       "conceptId": "negation",
+       "targets": [],
+       "evidence": "recall"
+      }
+     ],
+     "bandCounts": null,
+     "personal": false,
+     "status": "active",
+     "promptVersion": 2,
+     "createdAt": "2026-12-09T00:00:00.000Z"
+    }
+   },
+   {
+    "case": "ml-noun-gender-hi",
+    "type": "micro_lesson",
+    "final": "fail",
+    "stage": "judge",
+    "problems": [
+     "q4:ambiguous"
+    ],
+    "judge": {
+     "ok": false,
+     "score": 0.55,
+     "issues": [
+      {
+       "question": "q4",
+       "code": "ambiguous"
+      }
+     ],
+     "model": "eval-judge"
+    },
+    "item": {
+     "v": 1,
+     "id": "eval-ml-noun-gender-hi",
+     "type": "micro_lesson",
+     "language": "fr",
+     "nativeLanguage": "hi",
+     "level": "A1",
+     "conceptId": "noun-gender",
+     "targets": [],
+     "theme": null,
+     "source": null,
+     "title": "संज्ञा का लिंग",
+     "intro": {
+      "rule": "फ़्रेंच में हर संज्ञा या तो पुल्लिंग होती है या स्त्रीलिंग। पुल्लिंग संज्ञा के साथ le / un और स्त्रीलिंग संज्ञा के साथ la / une आता है।",
+      "example": "Le soleil est chaud.",
+      "exampleMeaning": "सूरज गरम है।",
+      "commonMistake": "हिंदी शब्द का लिंग मान लेना। जैसे हिंदी में 'किताब' स्त्रीलिंग है, पर फ़्रेंच में 'livre' पुल्लिंग है। हर शब्द को उसके article के साथ याद करें।"
+     },
+     "entries": [],
+     "scenario": null,
+     "questions": [
+      {
+       "id": "q1",
+       "kind": "mc",
+       "role": null,
+       "promptLanguage": "native",
+       "prompt": "'एक घर' के लिए सही रूप कौन-सा है?",
+       "statement": null,
+       "options": [
+        "un maison",
+        "une maison",
+        "le maison"
+       ],
+       "correctIndex": 1,
+       "correct": null,
+       "answer": null,
+       "accepted": [],
+       "closeEnough": [],
+       "form": "une maison",
+       "meaning": "एक घर",
+       "hint": null,
+       "explanation": "हिंदी में 'घर' पुल्लिंग है, पर फ़्रेंच में 'maison' स्त्रीलिंग है, इसलिए une maison।",
+       "conceptId": "noun-gender",
+       "targets": [],
+       "evidence": "recognition"
+      },
+      {
+       "id": "q2",
+       "kind": "tf",
+       "role": null,
+       "promptLanguage": "native",
+       "prompt": "सही या ग़लत?",
+       "statement": "'voiture' (गाड़ी) पुल्लिंग शब्द है, इसलिए 'le voiture' सही है।",
+       "options": [],
+       "correctIndex": null,
+       "correct": false,
+       "answer": null,
+       "accepted": [],
+       "closeEnough": [],
+       "form": "la voiture",
+       "meaning": null,
+       "hint": null,
+       "explanation": "'voiture' स्त्रीलिंग है, इसलिए सही रूप la voiture है।",
+       "conceptId": "noun-gender",
+       "targets": [],
+       "evidence": "recognition"
+      },
+      {
+       "id": "q3",
+       "kind": "mc",
+       "role": null,
+       "promptLanguage": "native",
+       "prompt": "इनमें से कौन-सा शब्द पुल्लिंग है?",
+       "statement": null,
+       "options": [
+        "chaise",
+        "fenêtre",
+        "stylo",
+        "table"
+       ],
+       "correctIndex": 2,
+       "correct": null,
+       "answer": null,
+       "accepted": [],
+       "closeEnough": [],
+       "form": "le stylo",
+       "meaning": "पेन",
+       "hint": null,
+       "explanation": "'stylo' (पेन) पुल्लिंग है: le stylo। बाक़ी तीनों स्त्रीलिंग हैं: la chaise, la fenêtre, la table।",
+       "conceptId": "noun-gender",
+       "targets": [],
+       "evidence": "recognition"
+      },
+      {
+       "id": "q4",
+       "kind": "fill_blank",
+       "role": null,
+       "promptLanguage": "target",
+       "prompt": "J'ouvre _____ porte.",
+       "statement": null,
+       "options": [],
+       "correctIndex": null,
+       "correct": null,
+       "answer": "la",
+       "accepted": [],
+       "closeEnough": [
+        "la porte"
+       ],
+       "form": "la",
+       "meaning": "स्त्रीलिंग एकवचन article",
+       "hint": "मैं दरवाज़ा खोलता हूँ।",
+       "explanation": "हिंदी में 'दरवाज़ा' पुल्लिंग है, पर फ़्रेंच में 'porte' स्त्रीलिंग है, इसलिए la।",
+       "conceptId": "noun-gender",
+       "targets": [],
+       "evidence": "recall"
+      }
+     ],
+     "bandCounts": null,
+     "personal": false,
+     "status": "active",
+     "promptVersion": 2,
+     "createdAt": "2026-12-09T00:00:00.000Z"
+    }
+   },
+   {
+    "case": "ml-passe-compose-avoir-en",
+    "type": "micro_lesson",
+    "final": "pass",
+    "stage": "judge",
+    "problems": [],
+    "judge": {
+     "ok": true,
+     "score": 0.9,
+     "issues": [],
+     "model": "eval-judge"
+    },
+    "item": {
+     "v": 1,
+     "id": "eval-ml-passe-compose-avoir-en",
+     "type": "micro_lesson",
+     "language": "fr",
+     "nativeLanguage": "en",
+     "level": "A2",
+     "conceptId": "passe-compose-avoir",
+     "targets": [],
+     "theme": null,
+     "source": null,
+     "title": "Passé composé with avoir",
+     "intro": {
+      "rule": "To talk about a finished action in the past, use the present tense of avoir (ai, as, a, avons, avez, ont) followed by the past participle of the verb.",
+      "example": "Mon frère a regardé un film hier soir.",
+      "exampleMeaning": "My brother watched a film last night.",
+      "commonMistake": "Leaving out avoir and using the past participle alone, or using the infinitive instead of the past participle."
+     },
+     "entries": [],
+     "scenario": null,
+     "questions": [
+      {
+       "id": "q1",
+       "kind": "tf",
+       "role": null,
+       "promptLanguage": "native",
+       "prompt": "True or false?",
+       "statement": "In « Ils ont parlé au professeur », the helper verb is être.",
+       "options": [],
+       "correctIndex": null,
+       "correct": false,
+       "answer": null,
+       "accepted": [],
+       "closeEnough": [],
+       "form": "ont parlé",
+       "meaning": null,
+       "hint": null,
+       "explanation": "The helper verb is ont, the present of avoir for ils: ils ont + parlé.",
+       "conceptId": "passe-compose-avoir",
+       "targets": [],
+       "evidence": "recognition"
+      },
+      {
+       "id": "q2",
+       "kind": "mc",
+       "role": null,
+       "promptLanguage": "native",
+       "prompt": "Which sentence correctly says that Léa took the bus?",
+       "statement": null,
+       "options": [
+        "Léa est pris le bus.",
+        "Léa a pris le bus.",
+        "Léa a prendre le bus.",
+        "Léa pris le bus."
+       ],
+       "correctIndex": 1,
+       "correct": null,
+       "answer": null,
+       "accepted": [],
+       "closeEnough": [],
+       "form": "a pris",
+       "meaning": "took",
+       "hint": null,
+       "explanation": "Use a (avoir for elle) plus the past participle pris; avoir can't be left out or replaced by être here.",
+       "conceptId": "passe-compose-avoir",
+       "targets": [],
+       "evidence": "recognition"
+      },
+      {
+       "id": "q3",
+       "kind": "mc",
+       "role": null,
+       "promptLanguage": "native",
+       "prompt": "Which word completes « Hier, vous ___ acheté du pain ? »",
+       "statement": null,
+       "options": [
+        "avons",
+        "avez",
+        "êtes",
+        "ont"
+       ],
+       "correctIndex": 1,
+       "correct": null,
+       "answer": null,
+       "accepted": [],
+       "closeEnough": [],
+       "form": "avez acheté",
+       "meaning": "you bought",
+       "hint": null,
+       "explanation": "With vous, the form of avoir is avez: vous avez acheté.",
+       "conceptId": "passe-compose-avoir",
+       "targets": [],
+       "evidence": "recognition"
+      },
+      {
+       "id": "q4",
+       "kind": "fill_blank",
+       "role": null,
+       "promptLanguage": "target",
+       "prompt": "Samedi, nous _____ nos amis au parc.",
+       "statement": null,
+       "options": [],
+       "correctIndex": null,
+       "correct": null,
+       "answer": "avons vu",
+       "accepted": [],
+       "closeEnough": [],
+       "form": "avons vu",
+       "meaning": "saw",
+       "hint": "On Saturday, we saw our friends at the park.",
+       "explanation": "Nous takes avons, and the past participle of voir is vu.",
+       "conceptId": "passe-compose-avoir",
+       "targets": [],
+       "evidence": "recall"
+      }
+     ],
+     "bandCounts": null,
+     "personal": false,
+     "status": "active",
+     "promptVersion": 2,
+     "createdAt": "2026-12-09T00:00:00.000Z"
+    }
+   },
+   {
+    "case": "ml-savoir-vs-connaitre-en",
+    "type": "micro_lesson",
+    "final": "fail",
+    "stage": "judge",
+    "problems": [
+     "other",
+     "q4:unnatural"
+    ],
+    "judge": {
+     "ok": false,
+     "score": 0.86,
+     "issues": [
+      {
+       "question": null,
+       "code": "other"
+      },
+      {
+       "question": "q4",
+       "code": "unnatural"
+      }
+     ],
+     "model": "eval-judge"
+    },
+    "item": {
+     "v": 1,
+     "id": "eval-ml-savoir-vs-connaitre-en",
+     "type": "micro_lesson",
+     "language": "fr",
+     "nativeLanguage": "en",
+     "level": "A2",
+     "conceptId": "savoir-vs-connaitre",
+     "targets": [],
+     "theme": null,
+     "source": null,
+     "title": "Savoir or connaître?",
+     "intro": {
+      "rule": "Use savoir for facts and for knowing how to do something (savoir + infinitive, or savoir + que/où/si...). Use connaître for people, places and things you are familiar with; it is always followed by a noun.",
+      "example": "Elle connaît mon frère, mais elle ne sait pas où il habite.",
+      "exampleMeaning": "She knows my brother, but she doesn't know where he lives.",
+      "commonMistake": "Using savoir with a person or a place, for example « je sais Paris » instead of « je connais Paris »."
+     },
+     "entries": [],
+     "scenario": null,
+     "questions": [
+      {
+       "id": "q1",
+       "kind": "mc",
+       "role": null,
+       "promptLanguage": "native",
+       "prompt": "You have been to Lyon many times and you are familiar with the city. Which sentence says that?",
+       "statement": null,
+       "options": [
+        "Je connais bien Lyon.",
+        "Je sais bien Lyon.",
+        "Je sais où est Lyon."
+       ],
+       "correctIndex": 0,
+       "correct": null,
+       "answer": null,
+       "accepted": [],
+       "closeEnough": [],
+       "form": "connaître",
+       "meaning": "to know, be familiar with (a place)",
+       "hint": null,
+       "explanation": "Being familiar with a place takes connaître. « Je sais où est Lyon » only means you know where it is on a map.",
+       "conceptId": "savoir-vs-connaitre",
+       "targets": [],
+       "evidence": "recognition"
+      },
+      {
+       "id": "q2",
+       "kind": "tf",
+       "role": null,
+       "promptLanguage": "native",
+       "prompt": "True or false?",
+       "statement": "« Je connais conduire » is correct French for saying you know how to drive.",
+       "options": [],
+       "correctIndex": null,
+       "correct": false,
+       "answer": null,
+       "accepted": [],
+       "closeEnough": [],
+       "form": "savoir + infinitive",
+       "meaning": null,
+       "hint": null,
+       "explanation": "Knowing how to do something is savoir + infinitive: « Je sais conduire ». Connaître is never followed by an infinitive.",
+       "conceptId": "savoir-vs-connaitre",
+       "targets": [],
+       "evidence": "recognition"
+      },
+      {
+       "id": "q3",
+       "kind": "mc",
+       "role": null,
+       "promptLanguage": "native",
+       "prompt": "Which of these would you say in French with connaître, not savoir?",
+       "statement": null,
+       "options": [
+        "I know this restaurant (I have eaten there).",
+        "I know what time it opens.",
+        "I know how to cook.",
+        "I know that it is closed today."
+       ],
+       "correctIndex": 0,
+       "correct": null,
+       "answer": null,
+       "accepted": [],
+       "closeEnough": [],
+       "form": "connaître",
+       "meaning": "to know, be familiar with",
+       "hint": null,
+       "explanation": "Being familiar with a place is connaître. A time, a skill or a fact (que...) takes savoir.",
+       "conceptId": "savoir-vs-connaitre",
+       "targets": [],
+       "evidence": "recognition"
+      },
+      {
+       "id": "q4",
+       "kind": "fill_blank",
+       "role": null,
+       "promptLanguage": "target",
+       "prompt": "Nous ne _____ pas encore nos nouveaux voisins.",
+       "statement": null,
+       "options": [],
+       "correctIndex": null,
+       "correct": null,
+       "answer": "connaissons",
+       "accepted": [],
+       "closeEnough": [],
+       "form": "connaissons",
+       "meaning": "(we) know, are acquainted with",
+       "hint": "We have never met our new neighbours yet.",
+       "explanation": "Knowing people takes connaître; with nous it is « connaissons ».",
+       "conceptId": "savoir-vs-connaitre",
+       "targets": [],
+       "evidence": "recall"
+      }
+     ],
+     "bandCounts": null,
+     "personal": false,
+     "status": "active",
+     "promptVersion": 2,
+     "createdAt": "2026-12-09T00:00:00.000Z"
+    }
+   },
+   {
+    "case": "ml-tu-vs-vous-es",
+    "type": "micro_lesson",
+    "final": "pass",
+    "stage": "judge",
+    "problems": [],
+    "judge": {
+     "ok": true,
+     "score": 0.85,
+     "issues": [],
+     "model": "eval-judge"
+    },
+    "item": {
+     "v": 1,
+     "id": "eval-ml-tu-vs-vous-es",
+     "type": "micro_lesson",
+     "language": "fr",
+     "nativeLanguage": "es",
+     "level": "A1",
+     "conceptId": "tu-vs-vous",
+     "targets": [],
+     "theme": null,
+     "source": null,
+     "title": "¿Tu o vous?",
+     "intro": {
+      "rule": "Usa « tu » con la familia, los amigos, los niños y la gente joven en un ambiente informal. Usa « vous » con desconocidos, clientes o en el trabajo.",
+      "example": "Excusez-moi, monsieur, vous parlez anglais ?",
+      "exampleMeaning": "Disculpe, señor, ¿habla inglés?",
+      "commonMistake": "Usar « tu » con un desconocido, como se hace a menudo en español; en francés, si dudas, usa « vous »."
+     },
+     "entries": [],
+     "scenario": null,
+     "questions": [
+      {
+       "id": "q1",
+       "kind": "mc",
+       "role": null,
+       "promptLanguage": "native",
+       "prompt": "¿Con quién usas normalmente « tu »?",
+       "statement": null,
+       "options": [
+        "Con el médico",
+        "Con tu hermano pequeño",
+        "Con una dependienta en una tienda",
+        "Con el director de un banco"
+       ],
+       "correctIndex": 1,
+       "correct": null,
+       "answer": null,
+       "accepted": [],
+       "closeEnough": [],
+       "form": "tu",
+       "meaning": "trato informal",
+       "hint": null,
+       "explanation": "Con la familia y la gente cercana se usa « tu »; con los demás, « vous ».",
+       "conceptId": "tu-vs-vous",
+       "targets": [],
+       "evidence": "recognition"
+      },
+      {
+       "id": "q2",
+       "kind": "tf",
+       "role": null,
+       "promptLanguage": "native",
+       "prompt": "¿Verdadero o falso?",
+       "statement": "Para hablar a dos amigos a la vez, se usa « vous ».",
+       "options": [],
+       "correctIndex": null,
+       "correct": true,
+       "answer": null,
+       "accepted": [],
+       "closeEnough": [],
+       "form": "vous",
+       "meaning": null,
+       "hint": null,
+       "explanation": "« Vous » también es el plural: sirve para hablar a varias personas, aunque sean amigos.",
+       "conceptId": "tu-vs-vous",
+       "targets": [],
+       "evidence": "recognition"
+      },
+      {
+       "id": "q3",
+       "kind": "mc",
+       "role": null,
+       "promptLanguage": "native",
+       "prompt": "Tu sobrino de seis años te enseña un dibujo. ¿Qué le dices?",
+       "statement": null,
+       "options": [
+        "Vous dessinez bien !",
+        "Il dessine bien !",
+        "Tu dessines bien !"
+       ],
+       "correctIndex": 2,
+       "correct": null,
+       "answer": null,
+       "accepted": [],
+       "closeEnough": [],
+       "form": "tu dessines",
+       "meaning": "hablarle a un niño de la familia",
+       "hint": null,
+       "explanation": "A un niño, y más si es de tu familia, se le habla de « tu ».",
+       "conceptId": "tu-vs-vous",
+       "targets": [],
+       "evidence": "recognition"
+      },
+      {
+       "id": "q4",
+       "kind": "fill_blank",
+       "role": null,
+       "promptLanguage": "target",
+       "prompt": "Pardon, madame, _____ où est la gare ?",
+       "statement": null,
+       "options": [],
+       "correctIndex": null,
+       "correct": null,
+       "answer": "vous savez",
+       "accepted": [],
+       "closeEnough": [],
+       "form": "vous savez",
+       "meaning": "pregunta educada a una desconocida sobre el camino",
+       "hint": "Situación: en la calle, le preguntas el camino a la estación a una señora mayor que no conoces.",
+       "explanation": "Con una persona desconocida se usa « vous », así que el verbo va en la forma de vous: vous savez.",
+       "conceptId": "tu-vs-vous",
+       "targets": [],
+       "evidence": "recall"
+      }
+     ],
+     "bandCounts": null,
+     "personal": false,
+     "status": "active",
+     "promptVersion": 2,
+     "createdAt": "2026-12-09T00:00:00.000Z"
+    }
+   },
+   {
+    "case": "pp-greetings-politeness-en",
+    "type": "phrase_pack",
+    "final": "pass",
+    "stage": "judge",
+    "problems": [],
+    "judge": {
+     "ok": true,
+     "score": 0.86,
+     "issues": [
+      {
+       "question": null,
+       "code": "other"
+      }
+     ],
+     "model": "eval-judge"
+    },
+    "item": {
+     "v": 1,
+     "id": "eval-pp-greetings-politeness-en",
+     "type": "phrase_pack",
+     "language": "fr",
+     "nativeLanguage": "en",
+     "level": "A1",
+     "conceptId": "greetings-politeness",
+     "targets": [
+      "bonjour",
+      "salut",
+      "s'il vous plaît",
+      "s'il te plaît",
+      "merci beaucoup"
+     ],
+     "theme": null,
+     "source": null,
+     "title": "Polite or friendly?",
+     "intro": null,
+     "entries": [
+      {
+       "form": "bonjour",
+       "meaning": "hello, good morning (polite, works with anyone)",
+       "example": "Bonjour, madame !",
+       "exampleMeaning": "Hello, madam!"
+      },
+      {
+       "form": "salut",
+       "meaning": "hi (only with friends and family)",
+       "example": "Salut, Léa ! Ça va ?",
+       "exampleMeaning": "Hi, Léa! How are you?"
+      },
+      {
+       "form": "s'il vous plaît",
+       "meaning": "please (polite, to a stranger or to several people)",
+       "example": "Un café, s'il vous plaît.",
+       "exampleMeaning": "A coffee, please."
+      },
+      {
+       "form": "s'il te plaît",
+       "meaning": "please (to a friend or a child)",
+       "example": "Passe-moi le pain, s'il te plaît.",
+       "exampleMeaning": "Pass me the bread, please."
+      },
+      {
+       "form": "merci beaucoup",
+       "meaning": "thank you very much",
+       "example": "Merci beaucoup, monsieur !",
+       "exampleMeaning": "Thank you very much, sir!"
+      }
+     ],
+     "scenario": null,
+     "questions": [
+      {
+       "id": "q1",
+       "kind": "mc",
+       "role": null,
+       "promptLanguage": "native",
+       "prompt": "You walk into a bakery and greet the baker, a woman you don't know. What do you say?",
+       "statement": null,
+       "options": [
+        "Salut !",
+        "Bonjour, madame !",
+        "Merci beaucoup !"
+       ],
+       "correctIndex": 1,
+       "correct": null,
+       "answer": null,
+       "accepted": [],
+       "closeEnough": [],
+       "form": "bonjour",
+       "meaning": "hello (polite)",
+       "hint": null,
+       "explanation": "With a stranger, use the polite \"bonjour\"; \"salut\" is only for people you know well.",
+       "conceptId": "greetings-politeness",
+       "targets": [
+        "bonjour",
+        "salut"
+       ],
+       "evidence": "recognition"
+      },
+      {
+       "id": "q2",
+       "kind": "tf",
+       "role": null,
+       "promptLanguage": "native",
+       "prompt": "True or false?",
+       "statement": "You can say \"s'il te plaît\" to a waiter you don't know.",
+       "options": [],
+       "correctIndex": null,
+       "correct": false,
+       "answer": null,
+       "accepted": [],
+       "closeEnough": [],
+       "form": "s'il te plaît",
+       "meaning": null,
+       "hint": null,
+       "explanation": "With a stranger, say \"s'il vous plaît\"; keep \"s'il te plaît\" for friends, family and children.",
+       "conceptId": "greetings-politeness",
+       "targets": [
+        "s'il te plaît",
+        "s'il vous plaît"
+       ],
+       "evidence": "recognition"
+      },
+      {
+       "id": "q3",
+       "kind": "fill_blank",
+       "role": null,
+       "promptLanguage": "target",
+       "prompt": "Un thé, _____, monsieur.",
+       "statement": null,
+       "options": [],
+       "correctIndex": null,
+       "correct": null,
+       "answer": "s'il vous plaît",
+       "accepted": [],
+       "closeEnough": [],
+       "form": "s'il vous plaît",
+       "meaning": "please (polite)",
+       "hint": "A tea, please, sir.",
+       "explanation": "You call him \"monsieur\", so he is someone you address politely: use \"s'il vous plaît\".",
+       "conceptId": "greetings-politeness",
+       "targets": [
+        "s'il vous plaît"
+       ],
+       "evidence": "recall"
+      }
+     ],
+     "bandCounts": null,
+     "personal": false,
+     "status": "active",
+     "promptVersion": 2,
+     "createdAt": "2026-12-09T00:00:00.000Z"
+    }
+   },
+   {
+    "case": "pp-invitations-es",
+    "type": "phrase_pack",
+    "final": "pass",
+    "stage": "judge",
+    "problems": [],
+    "judge": {
+     "ok": true,
+     "score": 0.88,
+     "issues": [],
+     "model": "eval-judge"
+    },
+    "item": {
+     "v": 1,
+     "id": "eval-pp-invitations-es",
+     "type": "phrase_pack",
+     "language": "fr",
+     "nativeLanguage": "es",
+     "level": "A2",
+     "conceptId": "invitations-and-arrangements",
+     "targets": [
+      "ça te dit ?",
+      "avec plaisir",
+      "je suis désolé",
+      "on se retrouve"
+     ],
+     "theme": null,
+     "source": null,
+     "title": "Invitar y quedar",
+     "intro": null,
+     "entries": [
+      {
+       "form": "Ça te dit ?",
+       "meaning": "¿Te apetece?",
+       "example": "On va au cinéma samedi, ça te dit ?",
+       "exampleMeaning": "Vamos al cine el sábado, ¿te apetece?"
+      },
+      {
+       "form": "Avec plaisir",
+       "meaning": "Con mucho gusto",
+       "example": "Un café demain ? — Avec plaisir !",
+       "exampleMeaning": "¿Un café mañana? — ¡Con mucho gusto!"
+      },
+      {
+       "form": "Je suis désolé",
+       "meaning": "Lo siento",
+       "example": "Je suis désolé, je ne peux pas venir ce soir.",
+       "exampleMeaning": "Lo siento, no puedo ir esta noche."
+      },
+      {
+       "form": "On se retrouve",
+       "meaning": "Quedamos (en un lugar y a una hora)",
+       "example": "On se retrouve devant la gare à huit heures ?",
+       "exampleMeaning": "¿Quedamos delante de la estación a las ocho?"
+      }
+     ],
+     "scenario": null,
+     "questions": [
+      {
+       "id": "q1",
+       "kind": "mc",
+       "role": null,
+       "promptLanguage": "native",
+       "prompt": "Un amigo te invita al cine el sábado y quieres ir. ¿Qué respondes?",
+       "statement": null,
+       "options": [
+        "Avec plaisir !",
+        "Je suis désolé.",
+        "Ça te dit ?"
+       ],
+       "correctIndex": 0,
+       "correct": null,
+       "answer": null,
+       "accepted": [],
+       "closeEnough": [],
+       "form": "Avec plaisir",
+       "meaning": "Con mucho gusto",
+       "hint": null,
+       "explanation": "«Avec plaisir» acepta la invitación; «Je suis désolé» se usa para disculparse o rechazar, y «Ça te dit ?» sirve para proponer algo.",
+       "conceptId": "invitations-and-arrangements",
+       "targets": [
+        "avec plaisir",
+        "je suis désolé",
+        "ça te dit ?"
+       ],
+       "evidence": "recognition"
+      },
+      {
+       "id": "q2",
+       "kind": "tf",
+       "role": null,
+       "promptLanguage": "native",
+       "prompt": "¿Verdadero o falso?",
+       "statement": "«On se retrouve devant la gare ?» sirve para proponer un lugar donde verse.",
+       "options": [],
+       "correctIndex": null,
+       "correct": true,
+       "answer": null,
+       "accepted": [],
+       "closeEnough": [],
+       "form": "On se retrouve",
+       "meaning": "Quedamos (en un lugar y a una hora)",
+       "hint": null,
+       "explanation": "«On se retrouve» propone un punto de encuentro: aquí, delante de la estación.",
+       "conceptId": "invitations-and-arrangements",
+       "targets": [
+        "on se retrouve"
+       ],
+       "evidence": "recognition"
+      },
+      {
+       "id": "q3",
+       "kind": "fill_blank",
+       "role": null,
+       "promptLanguage": "target",
+       "prompt": "Je suis _____, je ne peux pas venir samedi.",
+       "statement": null,
+       "options": [],
+       "correctIndex": null,
+       "correct": null,
+       "answer": "désolé",
+       "accepted": [
+        "désolée",
+        "navré",
+        "navrée"
+       ],
+       "closeEnough": [],
+       "form": "Je suis désolé",
+       "meaning": "Lo siento",
+       "hint": "Lo siento, no puedo ir el sábado.",
+       "explanation": "Para rechazar una invitación con educación, primero te disculpas con «Je suis désolé» (o «désolée» si quien habla es una mujer).",
+       "conceptId": "invitations-and-arrangements",
+       "targets": [
+        "je suis désolé"
+       ],
+       "evidence": "recall"
+      }
+     ],
+     "bandCounts": null,
+     "personal": false,
+     "status": "active",
+     "promptVersion": 2,
+     "createdAt": "2026-12-09T00:00:00.000Z"
+    }
+   },
+   {
+    "case": "sp-at-the-doctor-zh",
+    "type": "scenario_pack",
+    "final": "pass",
+    "stage": "judge",
+    "problems": [],
+    "judge": {
+     "ok": true,
+     "score": 0.86,
+     "issues": [
+      {
+       "question": "q2",
+       "code": "other"
+      }
+     ],
+     "model": "eval-judge"
+    },
+    "item": {
+     "v": 1,
+     "id": "eval-sp-at-the-doctor-zh",
+     "type": "scenario_pack",
+     "language": "fr",
+     "nativeLanguage": "zh",
+     "level": "A2",
+     "conceptId": null,
+     "targets": [
+      "un rendez-vous",
+      "le médecin",
+      "avoir mal à",
+      "avoir de la fièvre",
+      "tousser",
+      "une ordonnance"
+     ],
+     "theme": "at-the-doctor",
+     "source": null,
+     "title": "看医生",
+     "intro": null,
+     "entries": [
+      {
+       "form": "un rendez-vous",
+       "meaning": "预约",
+       "example": "J'ai un rendez-vous chez le médecin à dix heures.",
+       "exampleMeaning": "我十点预约了看医生。"
+      },
+      {
+       "form": "le médecin",
+       "meaning": "医生",
+       "example": "Le médecin est très gentil.",
+       "exampleMeaning": "医生人很好。"
+      },
+      {
+       "form": "avoir mal à",
+       "meaning": "（某个部位）疼",
+       "example": "J'ai mal à la tête depuis hier.",
+       "exampleMeaning": "我从昨天开始头疼。"
+      },
+      {
+       "form": "avoir de la fièvre",
+       "meaning": "发烧",
+       "example": "Mon fils a de la fièvre ce matin.",
+       "exampleMeaning": "我儿子今天早上发烧了。"
+      },
+      {
+       "form": "tousser",
+       "meaning": "咳嗽",
+       "example": "Je tousse beaucoup la nuit.",
+       "exampleMeaning": "我晚上咳嗽得很厉害。"
+      },
+      {
+       "form": "une ordonnance",
+       "meaning": "处方",
+       "example": "Le médecin m'a donné une ordonnance.",
+       "exampleMeaning": "医生给我开了一张处方。"
+      }
+     ],
+     "scenario": "你在法国生病了，去诊所看医生，向医生说明你的症状。",
+     "questions": [
+      {
+       "id": "q1",
+       "kind": "mc",
+       "role": null,
+       "promptLanguage": "native",
+       "prompt": "你想告诉医生你头疼，应该怎么说？",
+       "statement": null,
+       "options": [
+        "J'ai mal à la tête.",
+        "J'ai de la fièvre.",
+        "Je tousse."
+       ],
+       "correctIndex": 0,
+       "correct": null,
+       "answer": null,
+       "accepted": [],
+       "closeEnough": [],
+       "form": "avoir mal à",
+       "meaning": "（某个部位）疼",
+       "hint": null,
+       "explanation": "«avoir mal à» 加身体部位表示那里疼；«avoir de la fièvre» 是发烧，«tousser» 是咳嗽。",
+       "conceptId": null,
+       "targets": [
+        "avoir mal à",
+        "avoir de la fièvre",
+        "tousser"
+       ],
+       "evidence": "recognition"
+      },
+      {
+       "id": "q2",
+       "kind": "tf",
+       "role": null,
+       "promptLanguage": "native",
+       "prompt": "对还是错？",
+       "statement": "«J'ai un rendez-vous chez le médecin» 的意思是“我预约了看医生”。",
+       "options": [],
+       "correctIndex": null,
+       "correct": true,
+       "answer": null,
+       "accepted": [],
+       "closeEnough": [],
+       "form": "un rendez-vous",
+       "meaning": null,
+       "hint": null,
+       "explanation": "«un rendez-vous» 指事先约好的时间，看医生时就是“预约”。",
+       "conceptId": null,
+       "targets": [
+        "un rendez-vous",
+        "le médecin"
+       ],
+       "evidence": "recognition"
+      },
+      {
+       "id": "q3",
+       "kind": "fill_blank",
+       "role": null,
+       "promptLanguage": "target",
+       "prompt": "Le médecin m'a donné une _____.",
+       "statement": null,
+       "options": [],
+       "correctIndex": null,
+       "correct": null,
+       "answer": "ordonnance",
+       "accepted": [],
+       "closeEnough": [],
+       "form": "ordonnance",
+       "meaning": "处方",
+       "hint": "医生给我开了一张处方。",
+       "explanation": "看完病后，医生开的用来去药店买药的单子叫 «une ordonnance»。",
+       "conceptId": null,
+       "targets": [
+        "une ordonnance"
+       ],
+       "evidence": "recall"
+      }
+     ],
+     "bandCounts": null,
+     "personal": false,
+     "status": "active",
+     "promptVersion": 2,
+     "createdAt": "2026-12-09T00:00:00.000Z"
+    }
+   },
+   {
+    "case": "sp-ordering-food-en",
+    "type": "scenario_pack",
+    "final": "pass",
+    "stage": "judge",
+    "problems": [],
+    "judge": {
+     "ok": true,
+     "score": 0.9,
+     "issues": [],
+     "model": "eval-judge"
+    },
+    "item": {
+     "v": 1,
+     "id": "eval-sp-ordering-food-en",
+     "type": "scenario_pack",
+     "language": "fr",
+     "nativeLanguage": "en",
+     "level": "A1",
+     "conceptId": null,
+     "targets": [
+      "la carte",
+      "je voudrais",
+      "le plat du jour",
+      "une carafe d'eau",
+      "l'addition",
+      "s'il vous plaît"
+     ],
+     "theme": "ordering-food",
+     "source": null,
+     "title": "Ordering at a café",
+     "intro": null,
+     "entries": [
+      {
+       "form": "la carte",
+       "meaning": "the menu",
+       "example": "La carte, s'il vous plaît.",
+       "exampleMeaning": "The menu, please."
+      },
+      {
+       "form": "je voudrais",
+       "meaning": "I would like",
+       "example": "Je voudrais une salade.",
+       "exampleMeaning": "I would like a salad."
+      },
+      {
+       "form": "le plat du jour",
+       "meaning": "the dish of the day",
+       "example": "Le plat du jour, c'est le poulet.",
+       "exampleMeaning": "The dish of the day is chicken."
+      },
+      {
+       "form": "une carafe d'eau",
+       "meaning": "a jug of tap water",
+       "example": "Une carafe d'eau, s'il vous plaît.",
+       "exampleMeaning": "A jug of tap water, please."
+      },
+      {
+       "form": "l'addition",
+       "meaning": "the bill",
+       "example": "L'addition, s'il vous plaît.",
+       "exampleMeaning": "The bill, please."
+      },
+      {
+       "form": "s'il vous plaît",
+       "meaning": "please (polite)",
+       "example": "Un café, s'il vous plaît.",
+       "exampleMeaning": "A coffee, please."
+      }
+     ],
+     "scenario": "You sit down at a small café in Paris and order lunch from the waiter.",
+     "questions": [
+      {
+       "id": "q1",
+       "kind": "mc",
+       "role": null,
+       "promptLanguage": "native",
+       "prompt": "You want to see what food the café has. What do you ask for?",
+       "statement": null,
+       "options": [
+        "la carte",
+        "l'addition",
+        "le plat du jour"
+       ],
+       "correctIndex": 0,
+       "correct": null,
+       "answer": null,
+       "accepted": [],
+       "closeEnough": [],
+       "form": "la carte",
+       "meaning": "the menu",
+       "hint": null,
+       "explanation": "\"La carte\" is the menu; \"l'addition\" is the bill, and \"le plat du jour\" is just one dish.",
+       "conceptId": null,
+       "targets": [
+        "la carte",
+        "l'addition",
+        "le plat du jour"
+       ],
+       "evidence": "recognition"
+      },
+      {
+       "id": "q2",
+       "kind": "tf",
+       "role": null,
+       "promptLanguage": "native",
+       "prompt": "True or false?",
+       "statement": "\"Je voudrais le plat du jour\" means \"I would like the dish of the day\".",
+       "options": [],
+       "correctIndex": null,
+       "correct": true,
+       "answer": null,
+       "accepted": [],
+       "closeEnough": [],
+       "form": "je voudrais",
+       "meaning": "I would like",
+       "hint": null,
+       "explanation": "\"Je voudrais\" is the polite way to order: \"I would like\".",
+       "conceptId": null,
+       "targets": [
+        "je voudrais",
+        "le plat du jour"
+       ],
+       "evidence": "recognition"
+      },
+      {
+       "id": "q3",
+       "kind": "translate",
+       "role": null,
+       "promptLanguage": "native",
+       "prompt": "",
+       "statement": "The bill, please.",
+       "options": [],
+       "correctIndex": null,
+       "correct": null,
+       "answer": "L'addition, s'il vous plaît.",
+       "accepted": [
+        "La note, s'il vous plaît."
+       ],
+       "closeEnough": [],
+       "form": "l'addition",
+       "meaning": "the bill",
+       "hint": null,
+       "explanation": "At the end of the meal you ask for \"l'addition\", politely with \"s'il vous plaît\".",
+       "conceptId": null,
+       "targets": [
+        "l'addition",
+        "s'il vous plaît"
+       ],
+       "evidence": "recall"
+      }
+     ],
+     "bandCounts": null,
+     "personal": false,
+     "status": "active",
+     "promptVersion": 2,
+     "createdAt": "2026-12-09T00:00:00.000Z"
+    }
+   },
+   {
+    "case": "wp-core-band1-en",
+    "type": "word_pack",
+    "final": "pass",
+    "stage": "judge",
+    "problems": [],
+    "judge": {
+     "ok": true,
+     "score": 0.9,
+     "issues": [],
+     "model": "eval-judge"
+    },
+    "item": {
+     "v": 1,
+     "id": "eval-wp-core-band1-en",
+     "type": "word_pack",
+     "language": "fr",
+     "nativeLanguage": "en",
+     "level": "A1",
+     "conceptId": null,
+     "targets": [
+      "être",
+      "je",
+      "de",
+      "avoir",
+      "le"
+     ],
+     "theme": null,
+     "source": null,
+     "title": "Five everyday building blocks",
+     "intro": null,
+     "entries": [
+      {
+       "form": "être",
+       "meaning": "to be",
+       "example": "Je suis à la maison.",
+       "exampleMeaning": "I am at home."
+      },
+      {
+       "form": "je",
+       "meaning": "I",
+       "example": "Je suis content.",
+       "exampleMeaning": "I am happy."
+      },
+      {
+       "form": "de",
+       "meaning": "from, of",
+       "example": "Je suis de Paris.",
+       "exampleMeaning": "I am from Paris."
+      },
+      {
+       "form": "avoir",
+       "meaning": "to have",
+       "example": "J'ai un chat.",
+       "exampleMeaning": "I have a cat."
+      },
+      {
+       "form": "le",
+       "meaning": "the (before a masculine noun)",
+       "example": "Le chat est petit.",
+       "exampleMeaning": "The cat is small."
+      }
+     ],
+     "scenario": null,
+     "questions": [
+      {
+       "id": "q1",
+       "kind": "mc",
+       "role": null,
+       "promptLanguage": "native",
+       "prompt": "What does \"avoir\" mean?",
+       "statement": null,
+       "options": [
+        "to have",
+        "to be",
+        "the",
+        "from"
+       ],
+       "correctIndex": 0,
+       "correct": null,
+       "answer": null,
+       "accepted": [],
+       "closeEnough": [],
+       "form": "avoir",
+       "meaning": "to have",
+       "hint": null,
+       "explanation": "\"Avoir\" means \"to have\": \"J'ai un chat\" is \"I have a cat\".",
+       "conceptId": null,
+       "targets": [
+        "avoir"
+       ],
+       "evidence": "recognition"
+      },
+      {
+       "id": "q2",
+       "kind": "tf",
+       "role": null,
+       "promptLanguage": "native",
+       "prompt": "True or false?",
+       "statement": "\"Être\" means \"to have\".",
+       "options": [],
+       "correctIndex": null,
+       "correct": false,
+       "answer": null,
+       "accepted": [],
+       "closeEnough": [],
+       "form": "être",
+       "meaning": null,
+       "hint": null,
+       "explanation": "\"Être\" means \"to be\"; \"to have\" is \"avoir\".",
+       "conceptId": null,
+       "targets": [
+        "être",
+        "avoir"
+       ],
+       "evidence": "recognition"
+      },
+      {
+       "id": "q3",
+       "kind": "fill_blank",
+       "role": null,
+       "promptLanguage": "target",
+       "prompt": "Je _____ de Paris.",
+       "statement": null,
+       "options": [],
+       "correctIndex": null,
+       "correct": null,
+       "answer": "suis",
+       "accepted": [],
+       "closeEnough": [],
+       "form": "suis",
+       "meaning": "am",
+       "hint": "I am from Paris.",
+       "explanation": "With \"je\", the verb \"être\" becomes \"suis\".",
+       "conceptId": null,
+       "targets": [
+        "être",
+        "je",
+        "de"
+       ],
+       "evidence": "recall"
+      }
+     ],
+     "bandCounts": null,
+     "personal": false,
+     "status": "active",
+     "promptVersion": 2,
+     "createdAt": "2026-12-09T00:00:00.000Z",
+     "packId": "core:fr:1.2.3.4.5"
+    }
+   },
+   {
+    "case": "wp-core-band2-hi",
+    "type": "word_pack",
+    "final": "pass",
+    "stage": "judge",
+    "problems": [],
+    "judge": {
+     "ok": true,
+     "score": 0.88,
+     "issues": [],
+     "model": "eval-judge"
+    },
+    "item": {
+     "v": 1,
+     "id": "eval-wp-core-band2-hi",
+     "type": "word_pack",
+     "language": "fr",
+     "nativeLanguage": "hi",
+     "level": "A2",
+     "conceptId": null,
+     "targets": [
+      "vérifier",
+      "bizarre",
+      "dollar",
+      "parfois",
+      "plaisir"
+     ],
+     "theme": null,
+     "source": null,
+     "title": "रोज़मर्रा के पाँच उपयोगी शब्द",
+     "intro": null,
+     "entries": [
+      {
+       "form": "vérifier",
+       "meaning": "जाँचना",
+       "example": "J'ai vérifié l'adresse deux fois.",
+       "exampleMeaning": "मैंने पता दो बार जाँचा।"
+      },
+      {
+       "form": "bizarre",
+       "meaning": "अजीब",
+       "example": "Ce bruit est bizarre.",
+       "exampleMeaning": "यह आवाज़ अजीब है।"
+      },
+      {
+       "form": "dollar",
+       "meaning": "डॉलर",
+       "example": "Ce livre coûte dix dollars.",
+       "exampleMeaning": "इस किताब की कीमत दस डॉलर है।"
+      },
+      {
+       "form": "parfois",
+       "meaning": "कभी-कभी",
+       "example": "Parfois, je vais au travail à pied.",
+       "exampleMeaning": "कभी-कभी मैं पैदल काम पर जाता हूँ।"
+      },
+      {
+       "form": "plaisir",
+       "meaning": "खुशी, आनंद",
+       "example": "C'est un plaisir de travailler avec toi.",
+       "exampleMeaning": "तुम्हारे साथ काम करना खुशी की बात है।"
+      }
+     ],
+     "scenario": null,
+     "questions": [
+      {
+       "id": "q1",
+       "kind": "mc",
+       "role": null,
+       "promptLanguage": "native",
+       "prompt": "\"parfois\" का क्या अर्थ है?",
+       "statement": null,
+       "options": [
+        "कभी-कभी",
+        "हमेशा",
+        "कभी नहीं",
+        "आज"
+       ],
+       "correctIndex": 0,
+       "correct": null,
+       "answer": null,
+       "accepted": [],
+       "closeEnough": [],
+       "form": "parfois",
+       "meaning": "कभी-कभी",
+       "hint": null,
+       "explanation": "\"parfois\" का अर्थ है कभी-कभी, यानी हर बार नहीं।",
+       "conceptId": null,
+       "targets": [
+        "parfois"
+       ],
+       "evidence": "recognition"
+      },
+      {
+       "id": "q2",
+       "kind": "tf",
+       "role": null,
+       "promptLanguage": "native",
+       "prompt": "सही या गलत?",
+       "statement": "\"bizarre\" का अर्थ है \"अजीब\"।",
+       "options": [],
+       "correctIndex": null,
+       "correct": true,
+       "answer": null,
+       "accepted": [],
+       "closeEnough": [],
+       "form": "bizarre",
+       "meaning": null,
+       "hint": null,
+       "explanation": "सही: \"Ce bruit est bizarre\" का अर्थ है \"यह आवाज़ अजीब है\"।",
+       "conceptId": null,
+       "targets": [
+        "bizarre"
+       ],
+       "evidence": "recognition"
+      },
+      {
+       "id": "q3",
+       "kind": "fill_blank",
+       "role": null,
+       "promptLanguage": "target",
+       "prompt": "J'ai _____ le prix : c'est dix dollars.",
+       "statement": null,
+       "options": [],
+       "correctIndex": null,
+       "correct": null,
+       "answer": "vérifié",
+       "accepted": [],
+       "closeEnough": [],
+       "form": "vérifié",
+       "meaning": "जाँचा",
+       "hint": "मैंने कीमत जाँची: दस डॉलर है।",
+       "explanation": "\"j'ai\" के बाद भूतकाल में \"vérifier\" का रूप \"vérifié\" होता है।",
+       "conceptId": null,
+       "targets": [
+        "vérifier",
+        "dollar"
+       ],
+       "evidence": "recall"
+      }
+     ],
+     "bandCounts": null,
+     "personal": false,
+     "status": "active",
+     "promptVersion": 2,
+     "createdAt": "2026-12-09T00:00:00.000Z",
+     "packId": "core:fr:502.503.504.505.507"
+    }
+   },
+   {
+    "case": "wp-personal-en",
+    "type": "word_pack",
+    "final": "pass",
+    "stage": "judge",
+    "problems": [],
+    "judge": {
+     "ok": true,
+     "score": 0.88,
+     "issues": [],
+     "model": "eval-judge"
+    },
+    "item": {
+     "v": 1,
+     "id": "eval-wp-personal-en",
+     "type": "word_pack",
+     "language": "fr",
+     "nativeLanguage": "en",
+     "level": "A2",
+     "conceptId": null,
+     "targets": [
+      "parfois",
+      "vérifier",
+      "plaisir",
+      "bizarre",
+      "toujours"
+     ],
+     "theme": null,
+     "source": null,
+     "title": "Sometimes, strange, with pleasure",
+     "intro": null,
+     "entries": [
+      {
+       "form": "parfois",
+       "meaning": "sometimes",
+       "example": "Parfois, il pleut le matin.",
+       "exampleMeaning": "Sometimes it rains in the morning."
+      },
+      {
+       "form": "vérifier",
+       "meaning": "to check",
+       "example": "Vérifie ton billet avant de partir.",
+       "exampleMeaning": "Check your ticket before you leave."
+      },
+      {
+       "form": "plaisir",
+       "meaning": "pleasure",
+       "example": "Je t'aide avec plaisir.",
+       "exampleMeaning": "I'm happy to help you."
+      },
+      {
+       "form": "bizarre",
+       "meaning": "strange, weird",
+       "example": "C'est bizarre, il n'est pas encore là.",
+       "exampleMeaning": "That's strange, he isn't here yet."
+      },
+      {
+       "form": "toujours",
+       "meaning": "always",
+       "example": "Elle arrive toujours en retard.",
+       "exampleMeaning": "She always arrives late."
+      }
+     ],
+     "scenario": null,
+     "questions": [
+      {
+       "id": "q1",
+       "kind": "tf",
+       "role": null,
+       "promptLanguage": "native",
+       "prompt": "True or false?",
+       "statement": "\"Parfois\" means \"always\".",
+       "options": [],
+       "correctIndex": null,
+       "correct": false,
+       "answer": null,
+       "accepted": [],
+       "closeEnough": [],
+       "form": "parfois",
+       "meaning": null,
+       "hint": null,
+       "explanation": "\"Parfois\" means \"sometimes\"; \"always\" is \"toujours\".",
+       "conceptId": null,
+       "targets": [
+        "parfois",
+        "toujours"
+       ],
+       "evidence": "recognition"
+      },
+      {
+       "id": "q2",
+       "kind": "mc",
+       "role": null,
+       "promptLanguage": "native",
+       "prompt": "Which word means \"to check\"?",
+       "statement": null,
+       "options": [
+        "plaisir",
+        "vérifier",
+        "parfois",
+        "toujours"
+       ],
+       "correctIndex": 1,
+       "correct": null,
+       "answer": null,
+       "accepted": [],
+       "closeEnough": [],
+       "form": "vérifier",
+       "meaning": "to check",
+       "hint": null,
+       "explanation": "\"Vérifier\" means \"to check\": \"Vérifie ton billet\" is \"Check your ticket\".",
+       "conceptId": null,
+       "targets": [
+        "vérifier"
+       ],
+       "evidence": "recognition"
+      },
+      {
+       "id": "q3",
+       "kind": "translate",
+       "role": null,
+       "promptLanguage": "native",
+       "prompt": "",
+       "statement": "With pleasure!",
+       "options": [],
+       "correctIndex": null,
+       "correct": null,
+       "answer": "Avec plaisir !",
+       "accepted": [
+        "Volontiers !",
+        "Avec grand plaisir !"
+       ],
+       "closeEnough": [],
+       "form": "plaisir",
+       "meaning": "pleasure",
+       "hint": null,
+       "explanation": "\"Avec plaisir\" is the usual friendly way to say you are happy to do something.",
+       "conceptId": null,
+       "targets": [
+        "plaisir"
+       ],
+       "evidence": "recall"
+      }
+     ],
+     "bandCounts": null,
+     "personal": false,
+     "status": "active",
+     "promptVersion": 2,
+     "createdAt": "2026-12-09T00:00:00.000Z"
+    }
+   }
+  ],
+  "2": [
+   {
+    "case": "cc-clip-a2-es",
+    "type": "comprehension_check",
+    "final": "pass",
+    "stage": "judge",
+    "problems": [],
+    "judge": {
+     "ok": true,
+     "score": 0.84,
+     "issues": [
+      {
+       "question": "q3",
+       "code": "other"
+      }
+     ],
+     "model": "eval-judge"
+    },
+    "item": {
+     "v": 1,
+     "id": "eval-cc-clip-a2-es",
+     "type": "comprehension_check",
+     "language": "fr",
+     "nativeLanguage": "es",
+     "level": "A2",
+     "conceptId": null,
+     "targets": [],
+     "theme": null,
+     "source": {
+      "kind": "clip",
+      "ref": "clip:eBY-a6BPy6Y:0-40",
+      "textHash": "eval"
+     },
+     "title": "Los padres de Morgane quieren entender",
+     "intro": null,
+     "entries": [],
+     "scenario": null,
+     "questions": [
+      {
+       "id": "q1",
+       "kind": "mc",
+       "role": "gist",
+       "promptLanguage": "native",
+       "prompt": "¿De qué habla sobre todo el texto?",
+       "statement": null,
+       "options": [
+        "Los padres de una joven muerta quieren saber por qué el SAMU no la ayudó.",
+        "Un hospital de Grenoble abre un nuevo servicio de urgencias.",
+        "Una joven cuenta cómo se curó de una enfermedad grave."
+       ],
+       "correctIndex": 0,
+       "correct": null,
+       "answer": null,
+       "accepted": [],
+       "closeEnough": [],
+       "form": "On veut juste comprendre",
+       "meaning": "Solo queremos entender",
+       "hint": null,
+       "explanation": "Los padres dicen varias veces «on veut comprendre pourquoi»: quieren saber por qué no escucharon a su hija.",
+       "conceptId": null,
+       "targets": [],
+       "evidence": "recognition"
+      },
+      {
+       "id": "q2",
+       "kind": "tf",
+       "role": "detail",
+       "promptLanguage": "native",
+       "prompt": "¿Verdadero o falso?",
+       "statement": "Morgane murió en el hospital.",
+       "options": [],
+       "correctIndex": null,
+       "correct": false,
+       "answer": null,
+       "accepted": [],
+       "closeEnough": [],
+       "form": "chez elle",
+       "meaning": "en su casa",
+       "hint": null,
+       "explanation": "El texto dice «elle avait été retrouvée morte chez elle»: la encontraron muerta en su casa.",
+       "conceptId": null,
+       "targets": [],
+       "evidence": "recognition"
+      },
+      {
+       "id": "q3",
+       "kind": "mc",
+       "role": "word",
+       "promptLanguage": "native",
+       "prompt": "Para los padres, abrir de nuevo la investigación es «une première victoire». ¿Qué quiere decir?",
+       "statement": null,
+       "options": [
+        "una primera victoria",
+        "una primera derrota",
+        "un primer error"
+       ],
+       "correctIndex": 0,
+       "correct": null,
+       "answer": null,
+       "accepted": [],
+       "closeEnough": [],
+       "form": "une première victoire",
+       "meaning": "una primera victoria",
+       "hint": null,
+       "explanation": "«Victoire» es «victoria»: los padres están contentos porque la investigación empieza otra vez.",
+       "conceptId": null,
+       "targets": [],
+       "evidence": "recognition"
+      }
+     ],
+     "bandCounts": null,
+     "personal": false,
+     "status": "active",
+     "promptVersion": 2,
+     "createdAt": "2026-12-09T00:00:00.000Z"
+    }
+   },
+   {
+    "case": "ls-futur-simple-es",
+    "type": "lesson_set",
+    "final": "fail",
+    "stage": "judge",
+    "problems": [
+     "q6:ambiguous",
+     "q1:other"
+    ],
+    "judge": {
+     "ok": false,
+     "score": 0.68,
+     "issues": [
+      {
+       "question": "q6",
+       "code": "ambiguous"
+      },
+      {
+       "question": "q1",
+       "code": "other"
+      }
+     ],
+     "model": "eval-judge"
+    },
+    "item": {
+     "v": 1,
+     "id": "eval-ls-futur-simple-es",
+     "type": "lesson_set",
+     "language": "fr",
+     "nativeLanguage": "es",
+     "level": "A2",
+     "conceptId": "futur-simple",
+     "targets": [],
+     "theme": null,
+     "source": null,
+     "title": "El futuro simple",
+     "intro": {
+      "rule": "El futuro simple se forma con el infinitivo + -ai, -as, -a, -ons, -ez, -ont (je parlerai, tu parleras, il parlera). Se prefiere a «aller + infinitivo» para planes lejanos o poco seguros, para predicciones y después de «quand» cuando se habla del futuro.",
+      "example": "L'été prochain, nous prendrons le train pour Nice.",
+      "exampleMeaning": "El verano que viene, tomaremos el tren a Niza.",
+      "commonMistake": "Usar el presente después de «quand» cuando se habla del futuro, o inventar raíces regulares para verbos irregulares (por ejemplo «faire» → «fairai» en lugar de «ferai»)."
+     },
+     "entries": [],
+     "scenario": null,
+     "questions": [
+      {
+       "id": "q1",
+       "kind": "mc",
+       "role": null,
+       "promptLanguage": "native",
+       "prompt": "¿Cuál es la terminación del futuro simple con «je»?",
+       "statement": null,
+       "options": [
+        "-rai",
+        "-ras",
+        "-ra",
+        "-rons"
+       ],
+       "correctIndex": 0,
+       "correct": null,
+       "answer": null,
+       "accepted": [],
+       "closeEnough": [],
+       "form": "-rai",
+       "meaning": "terminación de «yo» en futuro",
+       "hint": null,
+       "explanation": "Con «je» se añade -ai al infinitivo: je parlerai, je finirai.",
+       "conceptId": "futur-simple",
+       "targets": [],
+       "evidence": "recognition"
+      },
+      {
+       "id": "q2",
+       "kind": "mc",
+       "role": null,
+       "promptLanguage": "native",
+       "prompt": "¿Cuál es el futuro simple de «parler» con «ils»?",
+       "statement": null,
+       "options": [
+        "parleront",
+        "parlaient",
+        "parlerons",
+        "parlerez"
+       ],
+       "correctIndex": 0,
+       "correct": null,
+       "answer": null,
+       "accepted": [],
+       "closeEnough": [],
+       "form": "ils parleront",
+       "meaning": "ellos hablarán",
+       "hint": null,
+       "explanation": "Con «ils» la terminación es -ont: ils parleront. «Parlerons» es para «nous» y «parlerez» para «vous».",
+       "conceptId": "futur-simple",
+       "targets": [],
+       "evidence": "recognition"
+      },
+      {
+       "id": "q3",
+       "kind": "mc",
+       "role": null,
+       "promptLanguage": "native",
+       "prompt": "«Voir» tiene una raíz irregular en futuro. ¿Qué forma es correcta en «Elle ___ ses amis ce week-end»?",
+       "statement": null,
+       "options": [
+        "verra",
+        "voira",
+        "voirera"
+       ],
+       "correctIndex": 0,
+       "correct": null,
+       "answer": null,
+       "accepted": [],
+       "closeEnough": [],
+       "form": "elle verra",
+       "meaning": "ella verá",
+       "hint": null,
+       "explanation": "El futuro de «voir» usa la raíz verr-: je verrai, elle verra.",
+       "conceptId": "futur-simple",
+       "targets": [],
+       "evidence": "recognition"
+      },
+      {
+       "id": "q4",
+       "kind": "tf",
+       "role": null,
+       "promptLanguage": "native",
+       "prompt": "¿Verdadero o falso?",
+       "statement": "«Je vais partir» y «je partirai» hablan los dos del futuro, pero «je vais partir» suele indicar algo cercano o ya decidido.",
+       "options": [],
+       "correctIndex": null,
+       "correct": true,
+       "answer": null,
+       "accepted": [],
+       "closeEnough": [],
+       "form": "je partirai",
+       "meaning": "me iré",
+       "hint": null,
+       "explanation": "«Aller + infinitivo» es para lo inmediato o ya previsto; el futuro simple, para lo más lejano o menos seguro.",
+       "conceptId": "futur-simple",
+       "targets": [],
+       "evidence": "recognition"
+      },
+      {
+       "id": "q5",
+       "kind": "tf",
+       "role": null,
+       "promptLanguage": "native",
+       "prompt": "¿Verdadero o falso?",
+       "statement": "En «Quand je serai à Lyon, je t'écrirai», también se puede decir «quand je suis à Lyon».",
+       "options": [],
+       "correctIndex": null,
+       "correct": false,
+       "answer": null,
+       "accepted": [],
+       "closeEnough": [],
+       "form": "quand je serai",
+       "meaning": "cuando esté",
+       "hint": null,
+       "explanation": "Después de «quand», si se habla del futuro, el francés usa el futuro simple, no el presente.",
+       "conceptId": "futur-simple",
+       "targets": [],
+       "evidence": "recognition"
+      },
+      {
+       "id": "q6",
+       "kind": "mc",
+       "role": null,
+       "promptLanguage": "native",
+       "prompt": "¿Qué forma completa la frase «Quand il ___ 18 ans, il passera son permis»?",
+       "statement": null,
+       "options": [
+        "aura",
+        "a",
+        "va avoir"
+       ],
+       "correctIndex": 0,
+       "correct": null,
+       "answer": null,
+       "accepted": [],
+       "closeEnough": [],
+       "form": "il aura",
+       "meaning": "él tendrá",
+       "hint": null,
+       "explanation": "Tras «quand» con sentido de futuro va el futuro simple: «aura», de «avoir».",
+       "conceptId": "futur-simple",
+       "targets": [],
+       "evidence": "recognition"
+      },
+      {
+       "id": "q7",
+       "kind": "fill_blank",
+       "role": null,
+       "promptLanguage": "target",
+       "prompt": "S'il fait beau samedi, j'_____ à la plage.",
+       "statement": null,
+       "options": [],
+       "correctIndex": null,
+       "correct": null,
+       "answer": "irai",
+       "accepted": [],
+       "closeEnough": [],
+       "form": "irai",
+       "meaning": "iré",
+       "hint": "Si hace buen tiempo el sábado, iré a la playa.",
+       "explanation": "«Aller» tiene la raíz irregular ir- en futuro: j'irai, tu iras, il ira.",
+       "conceptId": "futur-simple",
+       "targets": [],
+       "evidence": "recall"
+      },
+      {
+       "id": "q8",
+       "kind": "fill_blank",
+       "role": null,
+       "promptLanguage": "target",
+       "prompt": "Quand nous _____ à Paris, nous visiterons le Louvre.",
+       "statement": null,
+       "options": [],
+       "correctIndex": null,
+       "correct": null,
+       "answer": "serons",
+       "accepted": [],
+       "closeEnough": [],
+       "form": "serons",
+       "meaning": "estaremos",
+       "hint": "Cuando estemos en París, visitaremos el Louvre.",
+       "explanation": "Después de «quand» con sentido de futuro se usa el futuro simple; «être» tiene la raíz ser-: nous serons.",
+       "conceptId": "futur-simple",
+       "targets": [],
+       "evidence": "recall"
+      },
+      {
+       "id": "q9",
+       "kind": "translate",
+       "role": null,
+       "promptLanguage": "native",
+       "prompt": "",
+       "statement": "Cuando seas mayor, viajarás.",
+       "options": [],
+       "correctIndex": null,
+       "correct": null,
+       "answer": "Quand tu seras grand, tu voyageras.",
+       "accepted": [
+        "Quand tu seras grande, tu voyageras.",
+        "Tu voyageras quand tu seras grand.",
+        "Tu voyageras quand tu seras grande."
+       ],
+       "closeEnough": [],
+       "form": "tu seras, tu voyageras",
+       "meaning": "serás, viajarás",
+       "hint": null,
+       "explanation": "Los dos verbos van en futuro simple: «quand» con sentido futuro pide «seras», y la predicción va con «voyageras».",
+       "conceptId": "futur-simple",
+       "targets": [],
+       "evidence": "recall"
+      }
+     ],
+     "bandCounts": null,
+     "personal": false,
+     "status": "active",
+     "promptVersion": 2,
+     "createdAt": "2026-12-09T00:00:00.000Z"
+    }
+   },
+   {
+    "case": "ml-conditionnel-passe-en",
+    "type": "micro_lesson",
+    "final": "fail",
+    "stage": "judge",
+    "problems": [
+     "q3:other"
+    ],
+    "judge": {
+     "ok": false,
+     "score": 0.74,
+     "issues": [
+      {
+       "question": "q3",
+       "code": "other"
+      }
+     ],
+     "model": "eval-judge"
+    },
+    "item": {
+     "v": 1,
+     "id": "eval-ml-conditionnel-passe-en",
+     "type": "micro_lesson",
+     "language": "fr",
+     "nativeLanguage": "en",
+     "level": "B2",
+     "conceptId": "conditionnel-passe",
+     "targets": [],
+     "theme": null,
+     "source": null,
+     "title": "The past conditional",
+     "intro": {
+      "rule": "Form it with avoir or être in the present conditional + the past participle (j'aurais fait, elle serait venue). Use it for what would have happened in the past under other conditions, and for regrets: j'aurais dû, j'aurais pu, j'aurais aimé.",
+      "example": "Sans ton aide, nous aurions perdu le match.",
+      "exampleMeaning": "Without your help, we would have lost the match.",
+      "commonMistake": "Putting the conditional in the si-clause ('si j'aurais pu') instead of the pluperfect ('si j'avais pu')."
+     },
+     "entries": [],
+     "scenario": null,
+     "questions": [
+      {
+       "id": "q1",
+       "kind": "tf",
+       "role": null,
+       "promptLanguage": "native",
+       "prompt": "True or false?",
+       "statement": "'J'aurais pu venir' means 'I could have come'.",
+       "options": [],
+       "correctIndex": null,
+       "correct": true,
+       "answer": null,
+       "accepted": [],
+       "closeEnough": [],
+       "form": "j'aurais pu",
+       "meaning": "I could have",
+       "hint": null,
+       "explanation": "'J'aurais pu' is the past conditional of 'pouvoir': something that was possible but did not happen.",
+       "conceptId": "conditionnel-passe",
+       "targets": [],
+       "evidence": "recognition"
+      },
+      {
+       "id": "q2",
+       "kind": "mc",
+       "role": null,
+       "promptLanguage": "native",
+       "prompt": "Which form completes 'Sans la grève, ils ___ hier' (arriver)?",
+       "statement": null,
+       "options": [
+        "seraient arrivés",
+        "auraient arrivé",
+        "arriveraient",
+        "étaient arrivés"
+       ],
+       "correctIndex": 0,
+       "correct": null,
+       "answer": null,
+       "accepted": [],
+       "closeEnough": [],
+       "form": "seraient arrivés",
+       "meaning": "would have arrived",
+       "hint": null,
+       "explanation": "'Arriver' takes être, so the past conditional is 'ils seraient arrivés', with the participle agreeing.",
+       "conceptId": "conditionnel-passe",
+       "targets": [],
+       "evidence": "recognition"
+      },
+      {
+       "id": "q3",
+       "kind": "fill_blank",
+       "role": null,
+       "promptLanguage": "target",
+       "prompt": "Avec un peu plus de temps, nous _____ fini le projet.",
+       "statement": null,
+       "options": [],
+       "correctIndex": null,
+       "correct": null,
+       "answer": "aurions",
+       "accepted": [],
+       "closeEnough": [],
+       "form": "aurions",
+       "meaning": "would have",
+       "hint": "With a bit more time, we would have finished the project.",
+       "explanation": "'Finir' takes avoir; the past conditional with nous is 'nous aurions fini'.",
+       "conceptId": "conditionnel-passe",
+       "targets": [],
+       "evidence": "recall"
+      },
+      {
+       "id": "q4",
+       "kind": "translate",
+       "role": null,
+       "promptLanguage": "native",
+       "prompt": "",
+       "statement": "I should have listened to you.",
+       "options": [],
+       "correctIndex": null,
+       "correct": null,
+       "answer": "J'aurais dû t'écouter.",
+       "accepted": [
+        "J'aurais dû vous écouter."
+       ],
+       "closeEnough": [],
+       "form": "j'aurais dû",
+       "meaning": "I should have",
+       "hint": null,
+       "explanation": "Regret about the past uses 'j'aurais dû' + infinitive; 'je devrais' would only mean 'I should'.",
+       "conceptId": "conditionnel-passe",
+       "targets": [],
+       "evidence": "recall"
+      }
+     ],
+     "bandCounts": null,
+     "personal": false,
+     "status": "active",
+     "promptVersion": 2,
+     "createdAt": "2026-12-09T00:00:00.000Z"
+    }
+   },
+   {
+    "case": "ml-liaison-en",
+    "type": "micro_lesson",
+    "final": "fail",
+    "stage": "judge",
+    "problems": [
+     "q4:off_concept"
+    ],
+    "judge": {
+     "ok": false,
+     "score": 0.7,
+     "issues": [
+      {
+       "question": "q4",
+       "code": "off_concept"
+      }
+     ],
+     "model": "eval-judge"
+    },
+    "item": {
+     "v": 1,
+     "id": "eval-ml-liaison-en",
+     "type": "micro_lesson",
+     "language": "fr",
+     "nativeLanguage": "en",
+     "level": "A1",
+     "conceptId": "liaison",
+     "targets": [],
+     "theme": null,
+     "source": null,
+     "title": "Linking sounds: liaison",
+     "intro": {
+      "rule": "A final consonant that is normally silent (like s, x or t) is pronounced when the next word starts with a vowel or a silent h. It joins onto that word: s and x sound like z.",
+      "example": "Nous avons un chat.",
+      "exampleMeaning": "We have a cat.",
+      "commonMistake": "Leaving a gap and dropping the link (saying 'noo avon' instead of 'noo-za-von'), or sounding the s before a word that starts with a consonant."
+     },
+     "entries": [],
+     "scenario": null,
+     "questions": [
+      {
+       "id": "q1",
+       "kind": "mc",
+       "role": null,
+       "promptLanguage": "native",
+       "prompt": "In which phrase is the s of 'les' linked to the next word?",
+       "statement": null,
+       "options": [
+        "les enfants",
+        "les livres",
+        "les chats"
+       ],
+       "correctIndex": 0,
+       "correct": null,
+       "answer": null,
+       "accepted": [],
+       "closeEnough": [],
+       "form": "les enfants",
+       "meaning": "the children",
+       "hint": null,
+       "explanation": "'enfants' starts with a vowel, so the s of 'les' is linked and sounds like z: 'lay-zahn-fahn'. Before 'livres' and 'chats' it stays silent.",
+       "conceptId": "liaison",
+       "targets": [],
+       "evidence": "recognition"
+      },
+      {
+       "id": "q2",
+       "kind": "tf",
+       "role": null,
+       "promptLanguage": "native",
+       "prompt": "True or false?",
+       "statement": "In 'vous êtes', the s of 'vous' is linked to 'êtes'.",
+       "options": [],
+       "correctIndex": null,
+       "correct": true,
+       "answer": null,
+       "accepted": [],
+       "closeEnough": [],
+       "form": "vous êtes",
+       "meaning": null,
+       "hint": null,
+       "explanation": "'êtes' starts with a vowel, so the s is pronounced as z: 'voo-zet'.",
+       "conceptId": "liaison",
+       "targets": [],
+       "evidence": "recognition"
+      },
+      {
+       "id": "q3",
+       "kind": "mc",
+       "role": null,
+       "promptLanguage": "native",
+       "prompt": "In which phrase is the t at the end of 'c'est' linked to the next word?",
+       "statement": null,
+       "options": [
+        "c'est mon livre",
+        "c'est un livre",
+        "c'est le livre"
+       ],
+       "correctIndex": 1,
+       "correct": null,
+       "answer": null,
+       "accepted": [],
+       "closeEnough": [],
+       "form": "c'est un",
+       "meaning": "it is a",
+       "hint": null,
+       "explanation": "'un' starts with a vowel, so the t is pronounced: 'say-tun'. Before 'mon' and 'le' it stays silent.",
+       "conceptId": "liaison",
+       "targets": [],
+       "evidence": "recognition"
+      },
+      {
+       "id": "q4",
+       "kind": "translate",
+       "role": null,
+       "promptLanguage": "native",
+       "prompt": "",
+       "statement": "two hours",
+       "options": [],
+       "correctIndex": null,
+       "correct": null,
+       "answer": "deux heures",
+       "accepted": [],
+       "closeEnough": [],
+       "form": "deux heures",
+       "meaning": "two hours",
+       "hint": "In the French word for hours, the h is silent.",
+       "explanation": "The x of 'deux' links to 'heures' and sounds like z: 'deu-zeur'.",
+       "conceptId": "liaison",
+       "targets": [],
+       "evidence": "recall"
+      }
+     ],
+     "bandCounts": null,
+     "personal": false,
+     "status": "active",
+     "promptVersion": 2,
+     "createdAt": "2026-12-09T00:00:00.000Z"
+    }
+   },
+   {
+    "case": "ml-noun-gender-hi",
+    "type": "micro_lesson",
+    "final": "pass",
+    "stage": "judge",
+    "problems": [],
+    "judge": {
+     "ok": true,
+     "score": 0.85,
+     "issues": [
+      {
+       "question": "q2",
+       "code": "other"
+      }
+     ],
+     "model": "eval-judge"
+    },
+    "item": {
+     "v": 1,
+     "id": "eval-ml-noun-gender-hi",
+     "type": "micro_lesson",
+     "language": "fr",
+     "nativeLanguage": "hi",
+     "level": "A1",
+     "conceptId": "noun-gender",
+     "targets": [],
+     "theme": null,
+     "source": null,
+     "title": "संज्ञा का लिंग",
+     "intro": {
+      "rule": "फ्रेंच में हर संज्ञा या तो पुल्लिंग होती है या स्त्रीलिंग: पुल्लिंग के साथ le आता है, स्त्रीलिंग के साथ la। इसलिए हर नया शब्द उसके आर्टिकल के साथ याद कीजिए।",
+      "example": "Le livre est sur la table.",
+      "exampleMeaning": "किताब मेज़ पर है।",
+      "commonMistake": "हिंदी के लिंग से फ्रेंच लिंग का अंदाज़ा लगाना: हिंदी में 'किताब' स्त्रीलिंग है, पर फ्रेंच में livre पुल्लिंग है।"
+     },
+     "entries": [],
+     "scenario": null,
+     "questions": [
+      {
+       "id": "q1",
+       "kind": "mc",
+       "role": null,
+       "promptLanguage": "native",
+       "prompt": "'घर' के लिए सही रूप कौन-सा है?",
+       "statement": null,
+       "options": [
+        "le maison",
+        "la maison",
+        "un maison"
+       ],
+       "correctIndex": 1,
+       "correct": null,
+       "answer": null,
+       "accepted": [],
+       "closeEnough": [],
+       "form": "la maison",
+       "meaning": "घर",
+       "hint": null,
+       "explanation": "maison स्त्रीलिंग है, इसलिए इसके साथ la (या une) आता है।",
+       "conceptId": "noun-gender",
+       "targets": [],
+       "evidence": "recognition"
+      },
+      {
+       "id": "q2",
+       "kind": "tf",
+       "role": null,
+       "promptLanguage": "native",
+       "prompt": "सही या गलत?",
+       "statement": "pain (रोटी) स्त्रीलिंग संज्ञा है।",
+       "options": [],
+       "correctIndex": null,
+       "correct": false,
+       "answer": null,
+       "accepted": [],
+       "closeEnough": [],
+       "form": "le pain",
+       "meaning": null,
+       "hint": null,
+       "explanation": "pain पुल्लिंग है: le pain। हिंदी में 'रोटी' स्त्रीलिंग है, पर इससे फ्रेंच लिंग तय नहीं होता।",
+       "conceptId": "noun-gender",
+       "targets": [],
+       "evidence": "recognition"
+      },
+      {
+       "id": "q3",
+       "kind": "mc",
+       "role": null,
+       "promptLanguage": "native",
+       "prompt": "इनमें से कौन-सी संज्ञा पुल्लिंग है?",
+       "statement": null,
+       "options": [
+        "fleur",
+        "chaise",
+        "garçon"
+       ],
+       "correctIndex": 2,
+       "correct": null,
+       "answer": null,
+       "accepted": [],
+       "closeEnough": [],
+       "form": "le garçon",
+       "meaning": "लड़का",
+       "hint": null,
+       "explanation": "garçon पुल्लिंग है (le garçon); fleur और chaise स्त्रीलिंग हैं (la fleur, la chaise)।",
+       "conceptId": "noun-gender",
+       "targets": [],
+       "evidence": "recognition"
+      },
+      {
+       "id": "q4",
+       "kind": "fill_blank",
+       "role": null,
+       "promptLanguage": "target",
+       "prompt": "J'ai _____ voiture.",
+       "statement": null,
+       "options": [],
+       "correctIndex": null,
+       "correct": null,
+       "answer": "une",
+       "accepted": [],
+       "closeEnough": [],
+       "form": "une",
+       "meaning": "एक (स्त्रीलिंग संज्ञा के साथ)",
+       "hint": "मेरे पास एक कार है।",
+       "explanation": "voiture स्त्रीलिंग है, इसलिए 'एक' के लिए un नहीं, une आता है।",
+       "conceptId": "noun-gender",
+       "targets": [],
+       "evidence": "recall"
+      }
+     ],
+     "bandCounts": null,
+     "personal": false,
+     "status": "active",
+     "promptVersion": 2,
+     "createdAt": "2026-12-09T00:00:00.000Z"
+    }
+   },
+   {
+    "case": "ml-savoir-vs-connaitre-en",
+    "type": "micro_lesson",
+    "final": "pass",
+    "stage": "judge",
+    "problems": [],
+    "judge": {
+     "ok": true,
+     "score": 0.9,
+     "issues": [],
+     "model": "eval-judge"
+    },
+    "item": {
+     "v": 1,
+     "id": "eval-ml-savoir-vs-connaitre-en",
+     "type": "micro_lesson",
+     "language": "fr",
+     "nativeLanguage": "en",
+     "level": "A2",
+     "conceptId": "savoir-vs-connaitre",
+     "targets": [],
+     "theme": null,
+     "source": null,
+     "title": "Savoir or connaître?",
+     "intro": {
+      "rule": "Use savoir for facts and skills: it comes before que, a question word (où, quand, si...) or an infinitive. Use connaître for being familiar with a person, a place or a thing: it is followed directly by a noun.",
+      "example": "Je connais ce restaurant, mais je ne sais pas où il est.",
+      "exampleMeaning": "I know this restaurant, but I don't know where it is.",
+      "commonMistake": "Using savoir with a person or a place, as in 'je sais Paul', instead of connaître."
+     },
+     "entries": [],
+     "scenario": null,
+     "questions": [
+      {
+       "id": "q1",
+       "kind": "mc",
+       "role": null,
+       "promptLanguage": "native",
+       "prompt": "You want to ask a friend whether they have met Marie. Which sentence is correct?",
+       "statement": null,
+       "options": [
+        "Tu sais Marie ?",
+        "Tu connais Marie ?",
+        "Tu sais de Marie ?"
+       ],
+       "correctIndex": 1,
+       "correct": null,
+       "answer": null,
+       "accepted": [],
+       "closeEnough": [],
+       "form": "connaître",
+       "meaning": "to know (a person), to be familiar with",
+       "hint": null,
+       "explanation": "Marie is a person, so you use connaître: Tu connais Marie ?",
+       "conceptId": "savoir-vs-connaitre",
+       "targets": [],
+       "evidence": "recognition"
+      },
+      {
+       "id": "q2",
+       "kind": "tf",
+       "role": null,
+       "promptLanguage": "native",
+       "prompt": "True or false?",
+       "statement": "'Je sais nager' means 'I can swim' (I know how to swim).",
+       "options": [],
+       "correctIndex": null,
+       "correct": true,
+       "answer": null,
+       "accepted": [],
+       "closeEnough": [],
+       "form": "savoir + infinitive",
+       "meaning": null,
+       "hint": null,
+       "explanation": "Savoir followed by an infinitive means knowing how to do something, a skill.",
+       "conceptId": "savoir-vs-connaitre",
+       "targets": [],
+       "evidence": "recognition"
+      },
+      {
+       "id": "q3",
+       "kind": "mc",
+       "role": null,
+       "promptLanguage": "native",
+       "prompt": "Which verb completes the sentence 'Elle ___ que le magasin ferme à midi.'?",
+       "statement": null,
+       "options": [
+        "sait",
+        "connaît",
+        "connaissait"
+       ],
+       "correctIndex": 0,
+       "correct": null,
+       "answer": null,
+       "accepted": [],
+       "closeEnough": [],
+       "form": "sait",
+       "meaning": "knows (a fact)",
+       "hint": null,
+       "explanation": "It is a fact introduced by que, so you need savoir: elle sait que...",
+       "conceptId": "savoir-vs-connaitre",
+       "targets": [],
+       "evidence": "recognition"
+      },
+      {
+       "id": "q4",
+       "kind": "fill_blank",
+       "role": null,
+       "promptLanguage": "target",
+       "prompt": "Nous _____ bien ce quartier.",
+       "statement": null,
+       "options": [],
+       "correctIndex": null,
+       "correct": null,
+       "answer": "connaissons",
+       "accepted": [],
+       "closeEnough": [],
+       "form": "connaissons",
+       "meaning": "we know, we are familiar with",
+       "hint": "We know this neighbourhood well.",
+       "explanation": "A neighbourhood is a place you are familiar with, followed directly by a noun, so you use connaître: nous connaissons.",
+       "conceptId": "savoir-vs-connaitre",
+       "targets": [],
+       "evidence": "recall"
+      }
+     ],
+     "bandCounts": null,
+     "personal": false,
+     "status": "active",
+     "promptVersion": 2,
+     "createdAt": "2026-12-09T00:00:00.000Z"
+    }
+   }
+  ]
+ }
+}

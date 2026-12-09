@@ -34,6 +34,6 @@ export function fixtureJson(name: string, dir: URL = FIXTURES_DIR): any {
 
 /** Lower-case hex SHA-256 of some bytes. */
 export async function sha256Hex(bytes: Uint8Array): Promise<string> {
-  const digest = await crypto.subtle.digest("SHA-256", bytes as BufferSource);
+  const digest = await crypto.subtle.digest("SHA-256", bytes.slice());
   return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }

@@ -74,6 +74,28 @@ private enum Layout {
     static let ringLine: CGFloat = 6
     static let glyphSize: CGFloat = 26
     static let appearScale: CGFloat = 0.85
+    /// The listen look: the play button and its glyph, the waveform's bars, the revealed line, the note.
+    static let playSize: CGFloat = 52
+    static let playGlyph: CGFloat = 18
+    static let waveBar: CGFloat = 3
+    static let waveSpacing: CGFloat = 5
+    static let waveHeight: CGFloat = 34
+    static let waveBars: [CGFloat] = [8, 18, 12, 26, 14, 22, 10, 18, 28, 12, 20, 10, 16, 24, 12, 18, 8]
+    static let listenLineSize: CGFloat = 22
+    static let noteRadius: CGFloat = 12
+    static let noteHorizontal: CGFloat = 16
+    static let noteVertical: CGFloat = 13
+    /// The match look: its title and the two columns of tiles.
+    static let matchTitleSize: CGFloat = 40
+    static let tileHeight: CGFloat = 62
+    static let tileRadius: CGFloat = 14
+    static let tileInset: CGFloat = 16
+    static let tileWordSize: CGFloat = 22
+    static let tileMeaningSize: CGFloat = 17
+    static let tileSelectedLine: CGFloat = 2
+    static let tileRowSpacing: CGFloat = 10
+    static let tileColumnSpacing: CGFloat = 12
+    static let tileMarkSize: CGFloat = 15
 
     /// The serif display size for a word, cloze or sentence of this length.
     static func displaySize(for text: String) -> CGFloat {
@@ -97,6 +119,8 @@ private enum Layout {
 private struct FeedPaperSheet<Content: View>: View {
     let insets: FeedChromeInsets
     let onDoubleTap: () -> Void
+    /// The sheet's paper: sand for every practice card, the kit's paper for the match look.
+    var paper: Color = Theme.kitSand
     @ViewBuilder var content: () -> Content
 
     var body: some View {
@@ -115,7 +139,7 @@ private struct FeedPaperSheet<Content: View>: View {
 
     private var ground: some View {
         VStack(spacing: 0) {
-            Theme.kitSand
+            paper
             Theme.kitForest
                 .frame(height: insets.bottom)
         }
@@ -141,6 +165,8 @@ private struct FeedPracticeHead: View {
     var stepCount = 0
     /// How much of the rule is filled (answered steps over all steps; 1 for a card without steps).
     var fraction: Double = 1
+    /// A counter in words in place of "01 / 02" ("2 of 4 matched"), for the match look.
+    var trailing: String? = nil
 
     private var shownTopic: String? {
         guard let topic else { return nil }
@@ -195,7 +221,14 @@ private struct FeedPracticeHead: View {
 
     @ViewBuilder
     private var counter: some View {
-        if let step, stepCount > 1 {
+        if let trailing {
+            Text(trailing)
+                .kitSans(12, weight: .semibold)
+                .monospacedDigit()
+                .foregroundStyle(Theme.kitSoft)
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
+        } else if let step, stepCount > 1 {
             Text(String(format: "%02d / %02d", step, stepCount))
                 .kitSans(11, weight: .semibold)
                 .monospacedDigit()
@@ -271,16 +304,23 @@ private struct FeedPracticeOptions: View {
     let chosen: Int?
     let correctIndex: Int
     let onAnswer: (Int) -> Void
+    /// Always ruled rows under a hairline (the listen look), whatever the options' length.
+    var rowsOnly = false
 
     private var usesBoxes: Bool {
-        options.count <= Layout.boxMaxCount && options.allSatisfy { $0.count <= Layout.boxMaxCharacters }
+        !rowsOnly && options.count <= Layout.boxMaxCount && options.allSatisfy { $0.count <= Layout.boxMaxCharacters }
     }
 
     var body: some View {
         if usesBoxes {
             HStack(spacing: Space.sm) { buttons(boxed: true) }
         } else {
-            VStack(spacing: 0) { buttons(boxed: false) }
+            VStack(spacing: 0) {
+                if rowsOnly {
+                    KitRule()
+                }
+                buttons(boxed: false)
+            }
         }
     }
 
@@ -467,6 +507,11 @@ struct FeedMicroLessonCard: View {
     @AppStorage("okiri.feed.microAutoAdvance") private var savedPreferences = Data()
     @State private var progression = FeedMicroProgression()
     @State private var revealedReading: FeedReadingReveal?
+    /// The listen look: this card's own utterances, and the items whose French the learner showed.
+    @State private var listenOwner = UUID()
+    @State private var listenRevealed: Set<String> = []
+    /// The match look: the word or meaning tile waiting for its partner.
+    @State private var matchPick = FeedMatchPick()
 
     private var preferenceOwner: String {
         store.lastSignedInUserId.map { "account:\($0)" } ?? "guest:\(store.guestRecordId)"
@@ -491,18 +536,18 @@ struct FeedMicroLessonCard: View {
     private var lesson: FeedMicroLesson? { (model.item(id: item.id) ?? item).microLesson }
 
     var body: some View {
-        FeedPaperSheet(insets: insets, onDoubleTap: onDoubleTap) {
-            if let lesson {
-                content(lesson)
-            }
-        }
+        sheet
         .onChange(of: lesson?.exampleReadingAid) { _, _ in revealedReading = nil }
         .onChange(of: canAutoAdvance) { _, allowed in
             if !allowed { progression.hold() }
         }
+        .onChange(of: canProgress) { _, current in
+            if !current { leavePage() }
+        }
         .onChange(of: preferenceOwner) { _, _ in
             progression = FeedMicroProgression()
         }
+        .onDisappear(perform: leavePage)
         .task(id: progression.ticket) {
             guard let ticket = progression.ticket, let lesson, canAutoAdvance else { return }
             do {
@@ -512,6 +557,30 @@ struct FeedMicroLessonCard: View {
             }
             guard !Task.isCancelled else { return }
             finishAnswer(ticket.index, lesson: lesson, automatic: ticket)
+        }
+    }
+
+    /// The match look when this lesson can wear it honestly, else the lesson as it always was.
+    @ViewBuilder
+    private var sheet: some View {
+        if let lesson, let board = matchBoard(lesson) {
+            FeedPaperSheet(insets: insets, onDoubleTap: onDoubleTap, paper: Theme.kitPaper) {
+                matchContent(lesson, board: board)
+            }
+        } else {
+            FeedPaperSheet(insets: insets, onDoubleTap: onDoubleTap) {
+                if let lesson {
+                    content(lesson)
+                }
+            }
+        }
+    }
+
+    /// The page stopped being current: silence this card's French and drop a half-made pair.
+    private func leavePage() {
+        matchPick = FeedMatchPick()
+        if NaturalVoice.shared.owner == listenOwner {
+            NaturalVoice.shared.stop()
         }
     }
 
@@ -536,7 +605,9 @@ struct FeedMicroLessonCard: View {
         let answered = model.microLessonScore(for: item).answered
         let step: Int? = count > 1 ? (phase.itemIndex.map { $0 + 1 } ?? count) : nil
         let fraction = count > 0 ? Double(answered) / Double(count) : 1
-        return FeedPracticeHead(kind: FeedCardFamily.kicker(for: item), topic: lesson.conceptName,
+        let listens = listenLine(at: phase.itemIndex, in: lesson) != nil
+        let kind = listens ? FeedPracticeLooks.listenKicker : FeedCardFamily.kicker(for: item)
+        return FeedPracticeHead(kind: kind, topic: lesson.conceptName,
                                 step: step, stepCount: count, fraction: fraction)
     }
 
@@ -550,6 +621,11 @@ struct FeedMicroLessonCard: View {
                                         onSubmit: { text in
                                             commitAnswer(index) { onAnswerTyped(index, text) }
                                         })
+                } else if let line = listenLine(at: index, in: lesson) {
+                    listenQuestion(lesson.items[index], line: line, chosen: nil,
+                                   onAnswer: { option in
+                                       commitAnswer(index) { onAnswer(index, option) }
+                                   })
                 } else {
                     FeedMicroQuestionView(question: lesson.items[index], chosen: nil,
                                           onAnswer: { option in
@@ -576,6 +652,11 @@ struct FeedMicroLessonCard: View {
             if let prompt = question.typed {
                 FeedTypedRecallView(prompt: prompt, answer: model.microLessonTypedAnswer(for: item, itemIndex: index),
                                     onSubmit: { _ in })
+            } else if let line = listenLine(at: index, in: lesson) {
+                listenQuestion(question, line: line, chosen: chosen, onAnswer: { _ in })
+                if let chosen {
+                    listenNote(question, line: line, chosen: chosen)
+                }
             } else {
                 FeedMicroQuestionView(question: question, chosen: chosen, onAnswer: { _ in })
                 if let chosen {

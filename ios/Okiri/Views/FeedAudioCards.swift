@@ -151,6 +151,7 @@ private enum FeedAudioTimeline {
 
     /// "1:04", or "1:02:09" past an hour.
     static func clock(_ seconds: Double) -> String {
+        guard seconds.isFinite else { return "0:00" }
         let total = max(0, Int(seconds.rounded(.down)))
         let hours = total / 3600
         let minutes = (total % 3600) / 60
@@ -163,7 +164,8 @@ private enum FeedAudioTimeline {
 
     /// Whole minutes of an episode, at least one.
     static func minutes(_ seconds: Double) -> Int {
-        max(1, Int((seconds / 60).rounded()))
+        guard seconds.isFinite else { return 1 }
+        return max(1, Int((seconds / 60).rounded()))
     }
 }
 
@@ -216,10 +218,6 @@ struct FeedAudioPostCard: View {
 
     func kickerParts(_ kind: String) -> [String] {
         [kind, post.detail, post.level?.rawValue].compactMap { $0 }
-    }
-
-    func clamped(_ seconds: Double) -> Double {
-        min(max(0, seconds), max(0, post.durationSeconds))
     }
 }
 
@@ -287,7 +285,7 @@ private struct FeedAudioSongLayout: View {
                 .padding(.top, 4)
             FeedAudioProgressLine(progress: card.progress)
                 .modifier(FeedAudioSeekArea(time: card.time, duration: post.durationSeconds,
-                                            seek: card.actions.seek, clamp: card.clamped))
+                                            seek: card.actions.seek))
         }
     }
 
@@ -458,7 +456,7 @@ private struct FeedAudioPodcastLayout: View {
             FeedAudioPlayButton(isPlaying: card.isPlaying, style: .filled, action: card.actions.togglePlay)
             FeedAudioWaveform(progress: card.progress, isPlaying: card.isPlaying)
                 .modifier(FeedAudioSeekArea(time: card.time, duration: post.durationSeconds,
-                                            seek: card.actions.seek, clamp: card.clamped))
+                                            seek: card.actions.seek))
             Text(FeedAudioTimeline.clock(card.time))
                 .kitSans(Layout.elapsedSize, weight: .semibold)
                 .monospacedDigit()
@@ -660,7 +658,6 @@ private struct FeedAudioSeekArea: ViewModifier {
     let time: Double
     let duration: Double
     let seek: (Double) -> Void
-    let clamp: (Double) -> Double
 
     func body(content: Content) -> some View {
         content
@@ -675,6 +672,10 @@ private struct FeedAudioSeekArea: ViewModifier {
             .accessibilityLabel("Playback position")
             .accessibilityValue(FeedAudioTimeline.clock(time) + " of " + FeedAudioTimeline.clock(duration))
             .accessibilityAdjustableAction { direction in nudge(direction) }
+    }
+
+    private func clamp(_ seconds: Double) -> Double {
+        min(max(0, seconds), max(0, duration))
     }
 
     private func tapLayer(width: CGFloat) -> some View {
@@ -784,8 +785,8 @@ private struct FeedAudioByline: View {
     private func linkButton(_ link: FeedAudioBylineLink) -> some View {
         Button(action: link.action) {
             Text(link.title)
-                .kitSans(Layout.linkSize, weight: .semibold)
                 .underline()
+                .kitSans(Layout.linkSize, weight: .semibold)
                 .foregroundStyle(Color.white)
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)
@@ -825,9 +826,7 @@ private struct FeedAudioByline: View {
 
 #if DEBUG
 /// Fictional sample values for the design previews only; nothing outside DEBUG reaches them.
-private enum FeedAudioPreviewSamples {
-    static let insets = FeedChromeInsets(top: 104, bottom: 120, safeBottom: 34)
-
+private nonisolated enum FeedAudioPreviewSamples {
     static let song = FeedAudioPost(
         id: "preview-song", kind: .song, title: "Petite lumière", creator: "Les Exemples",
         level: .B1, durationSeconds: 194,
@@ -855,11 +854,11 @@ private enum FeedAudioPreviewSamples {
 
 #Preview("Audio post · song") {
     FeedAudioPostCard(post: FeedAudioPreviewSamples.song, time: 2, isPlaying: true,
-                      translation: FeedAudioPreviewSamples.english, insets: FeedAudioPreviewSamples.insets)
+                      translation: FeedAudioPreviewSamples.english, insets: FeedChromeInsets(top: 104, bottom: 120, safeBottom: 34))
 }
 
 #Preview("Audio post · podcast") {
     FeedAudioPostCard(post: FeedAudioPreviewSamples.podcast, time: 3, isPlaying: false, isFollowing: true,
-                      translation: FeedAudioPreviewSamples.english, insets: FeedAudioPreviewSamples.insets)
+                      translation: FeedAudioPreviewSamples.english, insets: FeedChromeInsets(top: 104, bottom: 120, safeBottom: 34))
 }
 #endif

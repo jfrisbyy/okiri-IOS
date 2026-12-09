@@ -641,27 +641,45 @@ private struct SmartSearchResultsList: View {
     let onOpenCatalogue: (SmartSearchCatalogueHit) -> Void
 
     var body: some View {
-        ScrollView {
-            LazyVStack(alignment: .leading, spacing: SearchLayout.rowSpacing) {
-                ForEach(catalogueHits, id: \.target) { hit in
-                    SmartSearchCatalogueRow(hit: hit,
-                                           canOpenSource: model.canOpenCatalogueSource(hit)) { onOpenCatalogue(hit) }
+        VStack(spacing: 0) {
+            tabs
+            ScrollView {
+                LazyVStack(alignment: .leading, spacing: 0) {
+                    ForEach(catalogueHits, id: \.target) { hit in
+                        SmartSearchCatalogueRow(hit: hit,
+                                               canOpenSource: model.canOpenCatalogueSource(hit)) { onOpenCatalogue(hit) }
+                    }
+                    if model.catalogueOnly {
+                        SmartSearchCatalogueNotice(state: model.catalogueState)
+                    } else {
+                        legacyResults
+                    }
+                    if model.catalogueActionUnavailable {
+                        SmartSearchCatalogueNotice(state: .unavailable)
+                    }
                 }
-                if model.catalogueOnly {
-                    SmartSearchCatalogueNotice(state: model.catalogueState)
-                } else {
-                    legacyResults
-                }
-                if model.catalogueActionUnavailable {
-                    SmartSearchCatalogueNotice(state: .unavailable)
-                }
+                .padding(.horizontal, KitMetrics.pageMargin)
+                .padding(.bottom, Space.xxl)
             }
-            .padding(.horizontal, Space.lg)
-            .padding(.bottom, Space.xxl)
+            .scrollIndicators(.hidden)
+            .scrollDismissesKeyboard(.interactively)
+            .accessibilityIdentifier("smart-search-results")
         }
-        .scrollIndicators(.hidden)
-        .scrollDismissesKeyboard(.interactively)
-        .accessibilityIdentifier("smart-search-results")
+    }
+
+    /// The filter as tabs under the field (kit `.nd-tabs`), or a plain hairline when there is nothing to filter.
+    @ViewBuilder
+    private var tabs: some View {
+        if showsTabs {
+            SmartSearchFilterTabs(model: model)
+        } else {
+            KitRule()
+        }
+    }
+
+    private var showsTabs: Bool {
+        guard !model.catalogueOnly, let page = model.page else { return false }
+        return !page.filterKinds.isEmpty || page.filter != nil
     }
 
     private var catalogueHits: [SmartSearchCatalogueHit] {
@@ -674,13 +692,15 @@ private struct SmartSearchResultsList: View {
     private var legacyResults: some View {
         if let answer = model.topAnswer {
             SmartSearchTopAnswerView(answer: answer, page: model.page, onOpen: onOpen, onOpenSource: onOpenSource)
+                .padding(.top, SearchLayout.sectionTop)
                 .modifier(SmartSearchAppear(index: 0))
         }
         if let best = model.page?.bestMatch {
             SmartSearchBestMatch(row: best) { onOpen(best) }
+                .padding(.top, SearchLayout.sectionTop)
                 .modifier(SmartSearchAppear(index: 1))
         }
-        SmartSearchListHeader(model: model)
+        SmartSearchSectionTitle(title: "Results")
         rows
         SmartSearchWebFooter(state: model.webState)
         if isEmpty && catalogueHits.isEmpty { SmartSearchNoResults() }
@@ -696,6 +716,20 @@ private struct SmartSearchResultsList: View {
 
     private var isEmpty: Bool {
         model.topAnswer == nil && (model.page?.ranked.isEmpty ?? true) && model.webState != .loading
+    }
+}
+
+/// A section's title on paper ("Results").
+private struct SmartSearchSectionTitle: View {
+    let title: String
+
+    var body: some View {
+        Text(title)
+            .kitSans(17, weight: .semibold, tight: true)
+            .foregroundStyle(Theme.kitInk)
+            .accessibilityAddTraits(.isHeader)
+            .padding(.top, SearchLayout.sectionTop)
+            .padding(.bottom, SearchLayout.sectionBottom)
     }
 }
 
@@ -719,24 +753,58 @@ private struct SmartSearchCatalogueRow: View {
         }
     }
 
+    private var hint: String {
+        if hit.kind == .source {
+            if canOpenSource { return "Opens the source profile" }
+            return "Source profile unavailable"
+        }
+        if hit.kind == .tag { return "Opens the topic catalogue" }
+        return "Opens the result"
+    }
+
     var body: some View {
         Button(action: action) {
             HStack(spacing: Space.md) {
-                Image(systemName: icon).accessibilityHidden(true)
-                Text(hit.title).multilineTextAlignment(.leading)
-                Spacer()
-                Image(systemName: "chevron.right").accessibilityHidden(true)
+                glyph
+                Text(hit.title)
+                    .kitSans(15, weight: .semibold, tight: true)
+                    .foregroundStyle(Theme.kitInk)
+                    .multilineTextAlignment(.leading)
+                Spacer(minLength: 0)
+                Image(systemName: "chevron.right")
+                    .kitSans(13, weight: .semibold)
+                    .foregroundStyle(Theme.kitSoft)
+                    .accessibilityHidden(true)
             }
-            .scaledFont(16, weight: .semibold)
-            .foregroundStyle(Theme.text)
-            .frame(minHeight: Theme.minimumHitTarget)
+            .padding(.vertical, SearchLayout.rowVerticalPadding)
+            .frame(minHeight: SearchLayout.rowMinHeight)
+            .kitRuleBelow()
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .disabled(hit.kind == .source && !canOpenSource)
         .accessibilityIdentifier(accessibilityID)
-        .accessibilityHint(hit.kind == .source ? (canOpenSource ? "Opens the source profile" : "Source profile unavailable")
-                           : hit.kind == .tag ? "Opens the topic catalogue" : "Opens the result")
+        .accessibilityHint(hint)
+    }
+
+    /// A source wears a round avatar-sized mark (the catalogue carries no picture); the rest a square tile.
+    @ViewBuilder
+    private var glyph: some View {
+        if hit.kind == .source {
+            glyphImage
+                .background(Theme.kitFill, in: Circle())
+        } else {
+            glyphImage
+                .background(Theme.kitFill, in: RoundedRectangle(cornerRadius: SearchLayout.tileRadius, style: .continuous))
+        }
+    }
+
+    private var glyphImage: some View {
+        Image(systemName: icon)
+            .kitSans(17)
+            .foregroundStyle(Theme.kitSoft)
+            .frame(width: SearchLayout.avatar, height: SearchLayout.avatar)
+            .accessibilityHidden(true)
     }
 }
 
@@ -745,12 +813,20 @@ private struct SmartSearchCatalogueNotice: View {
 
     var body: some View {
         switch state {
-        case .empty: Text("Nothing found in this catalogue.")
-        case .unsupported: Text("This search is unavailable in the catalogue.")
-        case .unavailable: Text("The catalogue couldn’t load right now.")
-        case .forbidden: Text("The catalogue is unavailable for this account.")
+        case .empty: note("Nothing found in this catalogue.")
+        case .unsupported: note("This search is unavailable in the catalogue.")
+        case .unavailable: note("The catalogue couldn’t load right now.")
+        case .forbidden: note("The catalogue is unavailable for this account.")
         case .idle, .loading, .ready: EmptyView()
         }
+    }
+
+    private func note(_ text: String) -> some View {
+        Text(text)
+            .kitSans(14)
+            .foregroundStyle(Theme.kitSoft)
+            .fixedSize(horizontal: false, vertical: true)
+            .padding(.top, Space.lg)
     }
 }
 
@@ -766,7 +842,7 @@ private struct SmartSearchTopicCatalogueView: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                LazyVStack(alignment: .leading, spacing: SearchLayout.rowSpacing) {
+                LazyVStack(alignment: .leading, spacing: 0) {
                     if topic.items.isEmpty { SmartSearchCatalogueNotice(state: .empty) }
                     ForEach(topic.items, id: \.target) { hit in
                         SmartSearchCatalogueRow(hit: hit,
@@ -776,10 +852,16 @@ private struct SmartSearchTopicCatalogueView: View {
                         SmartSearchCatalogueNotice(state: .unavailable)
                     }
                 }
-                .padding(Space.lg)
+                .padding(.horizontal, KitMetrics.pageMargin)
+                .padding(.vertical, Space.lg)
             }
-            .background(AuraBackground())
+            .background { Theme.kitPaper.ignoresSafeArea() }
+            .foregroundStyle(Theme.kitInk)
             .navigationTitle(topic.hit.title)
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbarBackground(Theme.kitPaper, for: .navigationBar)
+            .toolbarBackground(.visible, for: .navigationBar)
+            .toolbarColorScheme(.light, for: .navigationBar)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Close") { dismiss() } }
                 if model.canFollow(topic.hit, generation: generation) {
@@ -791,6 +873,8 @@ private struct SmartSearchTopicCatalogueView: View {
                     }
                 }
             }
+            .tint(Theme.kitTeal)
+            .environment(\.colorScheme, .light)
         }
         .fullScreenCover(item: $item) { item in
             SmartSearchCatalogueItemView(item: item).environment(store)
@@ -843,49 +927,60 @@ private struct SmartSearchTopAnswerView: View {
     }
 }
 
-/// "Results" and the small "All results ▾" filter.
-private struct SmartSearchListHeader: View {
-    let model: SmartSearchModel
-
-    var body: some View {
-        HStack {
-            Text("Results")
-                .scaledFont(17, weight: .bold)
-                .foregroundStyle(Theme.text)
-                .accessibilityAddTraits(.isHeader)
-            Spacer(minLength: 0)
-            SmartSearchFilterMenu(model: model)
-        }
-        .padding(.top, Space.xs)
-    }
-}
-
-private struct SmartSearchFilterMenu: View {
+/// The result filter as a row of tabs: the selected one in ink over an amber rule, the others soft.
+private struct SmartSearchFilterTabs: View {
     let model: SmartSearchModel
 
     private var current: SmartSearchKind? { model.page?.filter }
 
     var body: some View {
-        Menu {
-            Button("All results") { model.setFilter(nil) }
-            ForEach(model.page?.filterKinds ?? []) { kind in
-                Button(kind.filterLabel) { model.setFilter(kind) }
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: SearchLayout.tabSpacing) {
+                SmartSearchFilterTab(title: "All", label: "All results", selected: current == nil) {
+                    model.setFilter(nil)
+                }
+                ForEach(model.page?.filterKinds ?? []) { kind in
+                    SmartSearchFilterTab(title: kind.filterLabel, label: kind.filterLabel, selected: current == kind) {
+                        model.setFilter(kind)
+                    }
+                }
             }
-        } label: {
-            HStack(spacing: 4) {
-                Text(current?.filterLabel ?? "All results")
-                Image(systemName: "chevron.down")
-                    .scaledFont(11, weight: .bold)
-                    .accessibilityHidden(true)
-            }
-            .scaledFont(14, weight: .semibold)
-            .foregroundStyle(Theme.textSecondary)
-            .padding(.horizontal, Space.md)
-            .frame(minHeight: Theme.minimumHitTarget)
-            .contentShape(Rectangle())
+            .padding(.horizontal, KitMetrics.pageMargin)
         }
+        .background(alignment: .bottom) { KitRule() }
+        .accessibilityElement(children: .contain)
         .accessibilityLabel("Filter results")
-        .accessibilityValue(current?.filterLabel ?? "All results")
+    }
+}
+
+private struct SmartSearchFilterTab: View {
+    let title: String
+    let label: String
+    let selected: Bool
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            Text(title)
+                .kitSans(13, weight: selected ? .semibold : .regular)
+                .foregroundStyle(selected ? Theme.kitInk : Theme.kitSoft)
+                .frame(minHeight: SearchLayout.tabHeight)
+                .overlay(alignment: .bottom) { underline }
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(label)
+        .accessibilityAddTraits(selected ? .isSelected : [])
+    }
+
+    @ViewBuilder
+    private var underline: some View {
+        if selected {
+            Rectangle()
+                .fill(Theme.kitAmber)
+                .frame(height: SearchLayout.tabUnderline)
+                .accessibilityHidden(true)
+        }
     }
 }
 
@@ -896,7 +991,7 @@ private struct SmartSearchWebFooter: View {
     var body: some View {
         switch state {
         case .loading:
-            VStack(alignment: .leading, spacing: SearchLayout.rowSpacing) {
+            VStack(alignment: .leading, spacing: 0) {
                 SmartSearchSkeletonRow()
                 SmartSearchSkeletonRow()
             }
@@ -904,9 +999,10 @@ private struct SmartSearchWebFooter: View {
             .accessibilityLabel("Searching the web")
         case .unavailable(let reason):
             Text(reason.note)
-                .scaledFont(13)
-                .foregroundStyle(Theme.textMuted)
+                .kitSans(13)
+                .foregroundStyle(Theme.kitSoft)
                 .fixedSize(horizontal: false, vertical: true)
+                .padding(.top, Space.md)
         case .idle, .done:
             EmptyView()
         }
@@ -917,11 +1013,12 @@ private struct SmartSearchNoResults: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Space.sm) {
             Text("Nothing found")
-                .scaledFont(18, weight: .bold)
-                .foregroundStyle(Theme.text)
+                .kitDisplay(24)
+                .foregroundStyle(Theme.kitInk)
             Text("Try fewer words, another spelling, or a topic in English.")
-                .scaledFont(15)
-                .foregroundStyle(Theme.textSecondary)
+                .kitSans(15)
+                .foregroundStyle(Theme.kitSoft)
+                .fixedSize(horizontal: false, vertical: true)
         }
         .padding(.top, Space.lg)
     }
@@ -938,25 +1035,20 @@ private struct SmartSearchBestMatch: View {
         Button(action: action) {
             VStack(alignment: .leading, spacing: Space.sm) {
                 Text("Best match")
-                    .scaledFont(12, weight: .heavy)
-                    .textCase(.uppercase)
-                    .foregroundStyle(Theme.textMuted)
+                    .kitSans(13, weight: .semibold)
+                    .foregroundStyle(Theme.kitSoft)
                 SmartSearchThumbnail(url: row.thumbnailUrl, kind: row.kind, radius: SearchLayout.heroRadius)
                     .frame(height: SearchLayout.heroHeight * min(scale, SearchLayout.maxThumbScale))
                     .frame(maxWidth: .infinity)
-                SmartSearchKindLabel(kind: row.kind)
                 Text(row.title)
-                    .scaledFont(20, weight: .bold)
-                    .foregroundStyle(Theme.text)
+                    .kitDisplay(22)
+                    .foregroundStyle(Theme.kitInk)
                     .multilineTextAlignment(.leading)
                     .lineLimit(3)
-                if !row.detail.isEmpty {
-                    Text(row.detail)
-                        .scaledFont(14)
-                        .foregroundStyle(Theme.textSecondary)
-                        .lineLimit(2)
-                }
+                SmartSearchMetaLine(kind: row.kind, detail: row.detail)
             }
+            .padding(.bottom, Space.md)
+            .kitRuleBelow()
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -968,7 +1060,8 @@ private struct SmartSearchBestMatch: View {
 
 // MARK: - Rows
 
-/// One row: thumbnail, coloured type label, title, detail. Every kind looks the same.
+/// One plain row on paper: a 16:9 thumbnail for a video, a square tile for reading and the
+/// Library, then the title and a soft meta line ("Video · channel · 3:05"), over a hairline.
 struct SmartSearchRowView: View {
     let row: SmartSearchResult
     let compact: Bool
@@ -979,13 +1072,15 @@ struct SmartSearchRowView: View {
 
     var body: some View {
         Button(action: action) {
-            HStack(alignment: .top, spacing: Space.md) {
-                SmartSearchThumbnail(url: row.thumbnailUrl, kind: row.kind, radius: SearchLayout.thumbRadius)
-                    .frame(width: (compact ? SearchLayout.compactThumbWidth : SearchLayout.rowThumbWidth) * thumbScale,
-                           height: (compact ? SearchLayout.compactThumbHeight : SearchLayout.rowThumbHeight) * thumbScale)
+            HStack(alignment: .center, spacing: Space.md) {
+                SmartSearchThumbnail(url: row.thumbnailUrl, kind: row.kind, radius: thumbRadius)
+                    .frame(width: thumbSize.width * thumbScale, height: thumbSize.height * thumbScale)
                 text
                 Spacer(minLength: 0)
             }
+            .padding(.vertical, SearchLayout.rowVerticalPadding)
+            .frame(minHeight: minHeight)
+            .kitRuleBelow()
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -994,20 +1089,54 @@ struct SmartSearchRowView: View {
         .accessibilityHint(Self.hint(for: row.kind))
     }
 
+    private var minHeight: CGFloat {
+        if compact { return SearchLayout.compactRowMinHeight }
+        return SearchLayout.rowMinHeight
+    }
+
+    private var thumbRadius: CGFloat {
+        if row.kind == .video { return SearchLayout.thumbRadius }
+        return SearchLayout.tileRadius
+    }
+
+    private var thumbSize: CGSize {
+        if row.kind == .video {
+            if compact { return CGSize(width: SearchLayout.compactVideoWidth, height: SearchLayout.compactVideoHeight) }
+            return CGSize(width: SearchLayout.videoThumbWidth, height: SearchLayout.videoThumbHeight)
+        }
+        if compact { return CGSize(width: SearchLayout.compactSquareThumb, height: SearchLayout.compactSquareThumb) }
+        return CGSize(width: SearchLayout.squareThumb, height: SearchLayout.squareThumb)
+    }
+
+    /// Reading (web pages, news, posts, books) sets its title in the editorial serif, as the kit does.
+    private var readsAsReading: Bool {
+        switch row.kind {
+        case .web, .news, .post, .book: return true
+        case .video, .lesson, .library: return false
+        }
+    }
+
     private var text: some View {
         VStack(alignment: .leading, spacing: 3) {
-            SmartSearchKindLabel(kind: row.kind)
+            title
+            SmartSearchMetaLine(kind: row.kind, detail: row.detail)
+        }
+    }
+
+    @ViewBuilder
+    private var title: some View {
+        if readsAsReading {
             Text(row.title)
-                .scaledFont(compact ? 15 : 16, weight: .semibold)
-                .foregroundStyle(Theme.text)
+                .kitDisplay(compact ? 16 : 18)
+                .foregroundStyle(Theme.kitInk)
                 .multilineTextAlignment(.leading)
                 .lineLimit(compact ? 2 : 3)
-            if !row.detail.isEmpty {
-                Text(row.detail)
-                    .scaledFont(13)
-                    .foregroundStyle(Theme.textSecondary)
-                    .lineLimit(2)
-            }
+        } else {
+            Text(row.title)
+                .kitSans(15, weight: .semibold, tight: true)
+                .foregroundStyle(Theme.kitInk)
+                .multilineTextAlignment(.leading)
+                .lineLimit(compact ? 2 : 3)
         }
     }
 
@@ -1023,18 +1152,21 @@ struct SmartSearchRowView: View {
     }
 }
 
-struct SmartSearchKindLabel: View {
+/// "Video · channel · 3:05": the kind, then the row's own detail, soft.
+struct SmartSearchMetaLine: View {
     let kind: SmartSearchKind
+    let detail: String
 
     var body: some View {
-        Text(kind.label)
-            .scaledFont(11, weight: .heavy)
-            .textCase(.uppercase)
-            .foregroundStyle(SmartSearchKindStyle.color(kind))
+        Text(SmartSearchText.detail([kind.label, detail]))
+            .kitSans(12)
+            .foregroundStyle(Theme.kitSoft)
+            .multilineTextAlignment(.leading)
+            .lineLimit(2)
     }
 }
 
-/// The row's picture, or the kind's glyph on a quiet tile.
+/// The row's picture, or the kind's glyph on a quiet paper tile.
 struct SmartSearchThumbnail: View {
     let url: String?
     let kind: SmartSearchKind
@@ -1043,10 +1175,10 @@ struct SmartSearchThumbnail: View {
     var body: some View {
         ZStack {
             RoundedRectangle(cornerRadius: radius, style: .continuous)
-                .fill(Theme.backgroundTertiary)
+                .fill(Theme.kitFill)
             Image(systemName: kind.systemImage)
-                .scaledFont(20, weight: .semibold)
-                .foregroundStyle(SmartSearchKindStyle.color(kind).opacity(0.8))
+                .kitSans(18)
+                .foregroundStyle(Theme.kitSoft)
             if let url, let parsed = URL(string: url) {
                 AsyncImage(url: parsed) { image in
                     image.resizable().scaledToFill()
@@ -1062,16 +1194,18 @@ struct SmartSearchThumbnail: View {
 
 // MARK: - Shimmer and stagger
 
-/// The loading page: a card and rows in skeleton, with a soft moving sheen (still under Reduce Motion).
+/// The loading page: an answer block and rows in skeleton, with a soft moving sheen (still under Reduce Motion).
 private struct SmartSearchShimmer: View {
     var body: some View {
-        VStack(alignment: .leading, spacing: SearchLayout.rowSpacing) {
+        VStack(alignment: .leading, spacing: 0) {
             RoundedRectangle(cornerRadius: SmartSearchCardLayout.radius, style: .continuous)
-                .fill(Theme.backgroundTertiary)
+                .fill(Theme.kitFill)
                 .frame(height: 120)
+                .padding(.bottom, SearchLayout.sectionTop)
             RoundedRectangle(cornerRadius: SearchLayout.heroRadius, style: .continuous)
-                .fill(Theme.backgroundTertiary)
+                .fill(Theme.kitFill)
                 .frame(height: SearchLayout.heroHeight)
+                .padding(.bottom, Space.sm)
             ForEach(0..<4, id: \.self) { _ in SmartSearchSkeletonRow() }
         }
         .modifier(SmartSearchSheen())
@@ -1082,16 +1216,18 @@ private struct SmartSearchShimmer: View {
 
 private struct SmartSearchSkeletonRow: View {
     var body: some View {
-        HStack(alignment: .top, spacing: Space.md) {
+        HStack(alignment: .center, spacing: Space.md) {
             RoundedRectangle(cornerRadius: SearchLayout.thumbRadius, style: .continuous)
-                .fill(Theme.backgroundTertiary)
-                .frame(width: SearchLayout.rowThumbWidth, height: SearchLayout.rowThumbHeight)
+                .fill(Theme.kitFill)
+                .frame(width: SearchLayout.videoThumbWidth, height: SearchLayout.videoThumbHeight)
             VStack(alignment: .leading, spacing: Space.sm) {
-                Capsule().fill(Theme.backgroundTertiary).frame(width: 48, height: 10)
-                Capsule().fill(Theme.backgroundTertiary).frame(height: 14)
-                Capsule().fill(Theme.backgroundTertiary).frame(width: 140, height: 10)
+                Capsule().fill(Theme.kitFill).frame(height: 14)
+                Capsule().fill(Theme.kitFill).frame(width: 140, height: 10)
             }
         }
+        .padding(.vertical, SearchLayout.rowVerticalPadding)
+        .frame(minHeight: SearchLayout.rowMinHeight)
+        .kitRuleBelow()
         .modifier(SmartSearchSheen())
     }
 }
@@ -1113,7 +1249,8 @@ private struct SmartSearchSheen: ViewModifier {
 
     private var sheen: some View {
         GeometryReader { geo in
-            LinearGradient(colors: [.clear, Color.white.opacity(0.08), .clear], startPoint: .leading, endPoint: .trailing)
+            LinearGradient(colors: [.clear, Theme.kitMenuPaper.opacity(SearchLayout.sheenOpacity), .clear],
+                           startPoint: .leading, endPoint: .trailing)
                 .frame(width: geo.size.width * 0.6)
                 .offset(x: travel * geo.size.width)
         }

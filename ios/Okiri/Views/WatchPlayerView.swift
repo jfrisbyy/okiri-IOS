@@ -1001,6 +1001,8 @@ struct WatchPlayerView: View {
 private struct FullscreenPlayerView: View {
     let controller: YouTubePlayerController
     let title: String
+    /// The video's channel, shown before the title in the slim top row.
+    let channel: String
     let activeSegmentValue: TranscriptSegment?
     let lookupEnabled: Bool
     /// Provenance of the transcript on screen, carried into every capture made
@@ -1021,6 +1023,7 @@ private struct FullscreenPlayerView: View {
     init(
         controller: YouTubePlayerController,
         title: String,
+        channel: String,
         activeSegment: TranscriptSegment?,
         lookupEnabled: Bool,
         origin: TranscriptOrigin,
@@ -1032,6 +1035,7 @@ private struct FullscreenPlayerView: View {
     ) {
         self.controller = controller
         self.title = title
+        self.channel = channel
         self.activeSegmentValue = activeSegment
         self.lookupEnabled = lookupEnabled
         self.origin = origin
@@ -1219,13 +1223,13 @@ private struct PlayerScrubber: View {
     var body: some View {
         GeometryReader { geo in
             let ratio = fraction
+            // The kit's hairline progress: a light fill on a translucent track, with a small thumb.
             ZStack(alignment: .leading) {
-                Capsule().fill(Color.white.opacity(0.16)).frame(height: 4)
-                Capsule().fill(tint).frame(width: geo.size.width * min(1, max(0, ratio)), height: 4)
-                Circle().fill(.white).frame(width: 11, height: 11)
-                    .overlay(Circle().stroke(tint.opacity(0.5), lineWidth: 1))
+                Capsule().fill(Color.white.opacity(0.36)).frame(height: 3)
+                Capsule().fill(tint).frame(width: geo.size.width * min(1, max(0, ratio)), height: 3)
+                Circle().fill(tint).frame(width: 11, height: 11)
                     .offset(x: geo.size.width * min(1, max(0, ratio)) - 5.5)
-                    .shadow(color: .black.opacity(0.35), radius: 2.5, y: 1)
+                    .shadow(color: PlayerPalette.scrim.opacity(0.35), radius: 2.5, y: 1)
             }
             .frame(height: 14)
             .contentShape(Rectangle())
@@ -1259,14 +1263,20 @@ private struct PlayerScrubber: View {
     }
 }
 
-/// Skip-back / play-pause / skip-forward row with a playback-speed pill.
+/// Skip-back / play-pause / skip-forward with a playback-speed pill, in the kit's look on the
+/// dark ground: bare white glyphs, a paper play disc, an outlined speed pill. Portrait spreads
+/// them across the row; the landscape bar (`showsTime`) packs them left with the time beside
+/// them and the speed at the trailing end (kit mockup PlayerLandscape).
 private struct PlayerButtons: View {
     @Environment(AppStore.self) private var store
     let controller: YouTubePlayerController
     @Binding var speedIndex: Int
     let speeds: [Double]
+    /// The play disc's fill.
     let tint: Color
     var playSize: CGFloat = 60
+    /// The landscape bar: the elapsed and total time sit beside the transport buttons.
+    var showsTime: Bool = false
     /// The play circle is chrome around a glyph that scales with Dynamic Type,
     /// so the circle grows with it and the glyph never spills out.
     @ScaledMetric(relativeTo: .title2) private var controlScale: CGFloat = 1
@@ -1276,40 +1286,94 @@ private struct PlayerButtons: View {
     private var stepLabel: String { "\(Int(step)) seconds" }
 
     var body: some View {
-        HStack(spacing: 4) {
-            Button { Haptics.tap(); controller.seek(to: max(0, controller.currentTime - step)) } label: {
-                Image(systemName: "gobackward.\(Int(step))").font(.title2).foregroundStyle(.white)
-                    .frame(maxWidth: .infinity).frame(minHeight: 44)
-            }
-            .buttonStyle(.plain)
-            .accessibilityLabel("Back \(stepLabel)")
-            Button { Haptics.select(); controller.togglePlay() } label: {
-                Image(systemName: controller.isPlaying ? "pause.fill" : "play.fill")
-                    .scaledFont(playSize * 0.4).foregroundStyle(.white)
-                    .frame(width: scaledPlaySize, height: scaledPlaySize)
-                    .glassSurface(in: Circle(), tint: tint.opacity(0.45), interactive: true)
-            }
-            .buttonStyle(.plain)
-            .frame(maxWidth: .infinity)
-            .accessibilityLabel(controller.isPlaying ? "Pause" : "Play")
-            Button { Haptics.tap(); controller.seek(to: controller.currentTime + step) } label: {
-                Image(systemName: "goforward.\(Int(step))").font(.title2).foregroundStyle(.white)
-                    .frame(maxWidth: .infinity).frame(minHeight: 44)
-            }
-            .buttonStyle(.plain)
-            .accessibilityLabel("Forward \(stepLabel)")
-            Button { cycleSpeed() } label: {
-                Text(speedLabel).font(.footnote.weight(.bold)).foregroundStyle(.white)
-                    .minimumScaleFactor(0.7)
-                    .frame(width: 50, height: 32)
-                    .frame(minWidth: 44, minHeight: 44)
-            }
-            .buttonStyle(.plain)
-            .accessibilityLabel("Playback speed \(speedLabel)")
-            .accessibilityHint("Cycles to the next speed")
+        if showsTime {
+            barRow
+        } else {
+            spreadRow
         }
-        .padding(.horizontal, 10).padding(.vertical, 4)
-        .glassSurface(in: Capsule())
+    }
+
+    private var spreadRow: some View {
+        HStack(spacing: 4) {
+            backButton.frame(maxWidth: .infinity)
+            playButton.frame(maxWidth: .infinity)
+            forwardButton.frame(maxWidth: .infinity)
+            speedButton
+        }
+    }
+
+    private var barRow: some View {
+        HStack(spacing: 4) {
+            backButton
+            playButton
+            forwardButton
+            timeText.padding(.leading, 8)
+            Spacer(minLength: 8)
+            speedButton
+        }
+    }
+
+    private var backButton: some View {
+        Button { Haptics.tap(); controller.seek(to: max(0, controller.currentTime - step)) } label: {
+            Image(systemName: "gobackward.\(Int(step))").font(.title2).foregroundStyle(.white)
+                .frame(minWidth: 44, minHeight: 44)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Back \(stepLabel)")
+    }
+
+    private var playButton: some View {
+        Button { Haptics.select(); controller.togglePlay() } label: {
+            Image(systemName: controller.isPlaying ? "pause.fill" : "play.fill")
+                .scaledFont(playSize * 0.4).foregroundStyle(Theme.kitForest)
+                .frame(width: scaledPlaySize, height: scaledPlaySize)
+                .background(tint, in: Circle())
+                .contentShape(Circle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(controller.isPlaying ? "Pause" : "Play")
+    }
+
+    private var forwardButton: some View {
+        Button { Haptics.tap(); controller.seek(to: controller.currentTime + step) } label: {
+            Image(systemName: "goforward.\(Int(step))").font(.title2).foregroundStyle(.white)
+                .frame(minWidth: 44, minHeight: 44)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Forward \(stepLabel)")
+    }
+
+    private var speedButton: some View {
+        Button { cycleSpeed() } label: {
+            Text(speedLabel).kitSans(13, weight: .semibold).foregroundStyle(.white)
+                .minimumScaleFactor(0.7)
+                .padding(.horizontal, 10)
+                .frame(minWidth: 44, minHeight: PlayerLayout.pillHeight)
+                .overlay(RoundedRectangle(cornerRadius: PlayerLayout.pillRadius, style: .continuous)
+                    .strokeBorder(PlayerPalette.outline, lineWidth: 1))
+                .frame(minWidth: 44, minHeight: 44)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Playback speed \(speedLabel)")
+        .accessibilityHint("Cycles to the next speed")
+    }
+
+    private var timeText: some View {
+        Text(verbatim: "\(timeLabel(controller.currentTime)) / \(timeLabel(controller.duration))")
+            .monospacedDigit()
+            .kitSans(12, weight: .semibold)
+            .foregroundStyle(.white)
+            .lineLimit(1)
+            .accessibilityLabel("\(timeLabel(controller.currentTime)) of \(timeLabel(controller.duration))")
+    }
+
+    private func timeLabel(_ seconds: Double) -> String {
+        guard seconds.isFinite, seconds >= 0 else { return "0:00" }
+        let total = Int(seconds)
+        return String(format: "%d:%02d", total / 60, total % 60)
     }
 
     private func cycleSpeed() {
@@ -1326,12 +1390,13 @@ private struct PlayerButtons: View {
 
 // MARK: - Floating subtitle
 
-/// A soft-scrim subtitle whose individual words remain tappable for lookup
-/// (French lines only — an English line is shown but not looked up).
+/// The spoken line set large over the lower part of the picture (kit mockup PlayerLandscape):
+/// white words with a soft shadow, no panel. Words stay tappable for lookup (French lines
+/// only — an English line is shown but not looked up).
 private struct FloatingSubtitle: View {
     let text: String
     let savedKeys: Set<String>
-    var fontSize: CGFloat = 18
+    var fontSize: CGFloat = PlayerLayout.landscapeLineSize
     var lookupEnabled: Bool = true
     let onWordTap: (String) -> Void
 
@@ -1341,15 +1406,13 @@ private struct FloatingSubtitle: View {
             isActive: true,
             savedKeys: savedKeys,
             fontSize: fontSize,
-            baseColor: .white.opacity(0.95),
+            baseColor: .white,
             activeColor: .white,
             alignment: .center,
             lookupEnabled: lookupEnabled,
             onWordTap: onWordTap
         )
-        .shadow(color: .black.opacity(0.85), radius: 6, y: 1)
-        .padding(.horizontal, 18).padding(.vertical, 11)
-        .glassSurface(in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+        .shadow(color: PlayerPalette.scrim.opacity(0.7), radius: 6, y: 1)
         .frame(maxWidth: 660)
     }
 }
@@ -1388,11 +1451,11 @@ private struct FlowWords: View {
                 // to look up, and the save button could only refuse it (talkmedia-11-6).
                 let lookupable = lookupEnabled && TranscriptCapture.isLookupable(headword)
                 let saved = lookupable && TranscriptCapture.isHighlighted(headword, savedKeys: savedKeys)
+                // A saved word carries the kit's peach underline (mockups PlayerWide / PlayerLandscape).
                 Text(token)
-                    .scaledFont(fontSize, weight: isActive ? .semibold : .regular)
-                    .foregroundStyle(saved ? Theme.primary : (isActive ? activeColor : baseColor))
-                    .padding(.horizontal, saved ? 5 : 0).padding(.vertical, saved ? 1 : 0)
-                    .background(saved ? Theme.primary.opacity(0.16) : Color.clear, in: RoundedRectangle(cornerRadius: 5))
+                    .underline(saved, color: Theme.kitPeach)
+                    .kitSans(fontSize, weight: isActive ? .semibold : .regular, tight: fontSize >= 24)
+                    .foregroundStyle(isActive ? activeColor : baseColor)
                     .contentShape(Rectangle())
                     .onTapGesture { if lookupable { onWordTap(headword) } }
                     .accessibilityAddTraits(lookupable ? .isButton : [])
@@ -1494,78 +1557,21 @@ struct WordCaptureSheet: View {
         }
     }
 
+    /// The kit word card (mockup PlayerWord): on menu paper in the light scheme, the grammar line,
+    /// the headword in serif with its speaker, "Here it means", "Also", an example, then Save.
+    /// Pushed word pages (`TranslationCardView`) keep their own look.
     private var rootCard: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 18) {
-                HStack(alignment: .center, spacing: 12) {
-                    VStack(alignment: .leading, spacing: 3) {
-                        Text(displayedWord).scaledSerifDisplay(26, weight: .bold).foregroundStyle(Theme.text)
-                        if case .loaded(let g) = lookup {
-                            if !g.pronunciation.isEmpty { PhoneticLine(text: g.pronunciation) }
-                            Text(g.translation).font(.subheadline.weight(.medium)).foregroundStyle(Theme.readableOnTint(accent))
-                        }
-                    }
-                    Spacer()
-                    if let selection, let reading = store.reviewedScriptReading(for: selection) {
-                        Text(reading).font(.subheadline).foregroundStyle(Theme.textSecondary)
-                    }
-                    if selection == nil {
-                        HStack(spacing: 8) {
-                            GlassCircleButton(systemImage: "tortoise.fill", accessibilityLabel: "Listen slowly") {
-                                Haptics.tap(); NaturalVoice.shared.speak(word, rate: Tuning.slowVoiceRate, surface: .wordTap)
-                            }
-                            GlassCircleButton(systemImage: "speaker.wave.2.fill", accessibilityLabel: "Listen", size: 48,
-                                              tint: accent) {
-                                Haptics.tap(); NaturalVoice.shared.speak(word, surface: .wordTap)
-                            }
-                        }
-                    }
-                }
-
-                if !displayedContext.isEmpty {
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text(displayedContext).font(.footnote).foregroundStyle(Theme.textSecondary)
-                            .fixedSize(horizontal: false, vertical: true)
-                            .accessibilityLabel("In the transcript: \(displayedContext)")
-                        // The line is machine-translated French: say so here too,
-                        // because the card will not quote it (talkmedia-7-1).
-                        if let provenance = TranscriptCopy.originFootnote(origin) {
-                            Text(provenance).font(.caption2).foregroundStyle(Theme.textMuted)
-                                .fixedSize(horizontal: false, vertical: true)
-                        }
-                    }
-                }
-
-                switch lookup {
-                case .loading:
-                    LookupLoadingView(accent: accent)
-                case .loaded(let g):
-                    GlossRichDetail(gloss: g, accent: accent, onTermTap: termTapAction)
-                    if let reviewedGloss = currentReviewedGloss {
-                        if !reviewedGloss.sense.examples.isEmpty {
-                            DisclosureGroup("Reviewed examples") {
-                                ForEach(reviewedGloss.sense.examples, id: \.id) { example in
-                                    exampleBlock(example.text, translation: example.translation)
-                                }
-                            }
-                        }
-                    } else if selection == nil, !g.example.isEmpty {
-                        exampleBlock(g.example, translation: g.exampleTranslation)
-                    }
-                case .failed(let failure):
-                    if selection != nil {
-                        Text("A reviewed meaning is unavailable.").font(.footnote).foregroundStyle(Theme.textSecondary)
-                    } else {
-                        LookupUnavailableView(failure: failure, accent: accent, onRetry: { attempt += 1 })
-                    }
-                }
-
-                SaveToDeckButton(draft: draft, accent: accent, alreadySaved: alreadySaved, isBusy: lookup == .loading,
-                                 onSaved: onSaved)
+            VStack(alignment: .leading, spacing: 14) {
+                sheetHeader
+                lookupSection
+                contextNote
+                actionRow
             }
-            .padding(.horizontal, 22).padding(.top, 22).padding(.bottom, 28)
+            .padding(.horizontal, KitMetrics.pageMargin).padding(.top, 22).padding(.bottom, 28)
         }
-        .background(Theme.background)
+        .background(Theme.kitMenuPaper)
+        .environment(\.colorScheme, .light)
         .toolbar(.hidden, for: .navigationBar)
         // Closing the sheet silences whatever it was speaking (talkmedia-3-4).
         .onDisappear { NaturalVoice.shared.stop() }
@@ -1581,36 +1587,317 @@ struct WordCaptureSheet: View {
         }
     }
 
-    private func exampleBlock(_ text: String, translation: String) -> some View {
-        VStack(alignment: .leading, spacing: 6) {
-            if selection == nil {
-                HStack(spacing: 8) {
-                    Text("Example").font(.caption2.weight(.bold)).foregroundStyle(Theme.textSecondary)
-                    Button { Haptics.tap(); NaturalVoice.shared.speak(text, surface: .learningCard) } label: {
-                        Image(systemName: "speaker.wave.2").font(.footnote).foregroundStyle(accent)
-                            .frame(minWidth: 44, minHeight: 44)
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel("Listen to the example")
-                    Button { Haptics.tap(); NaturalVoice.shared.speak(text, rate: Tuning.slowVoiceRate, surface: .learningCard) } label: {
-                        Image(systemName: "tortoise.fill").font(.caption).foregroundStyle(accent.opacity(0.8))
-                            .frame(minWidth: 44, minHeight: 44)
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel("Listen to the example slowly")
+    // MARK: Header
+
+    /// Part of speech, gender, article and register from the gloss, when it has any.
+    private var grammarLine: String? {
+        guard let g = lookup.gloss else { return nil }
+        let parts = [g.partOfSpeech, g.gender, g.article, g.register].filter { !$0.isEmpty }
+        if parts.isEmpty { return nil }
+        return parts.joined(separator: " · ")
+    }
+
+    private var sheetHeader: some View {
+        HStack(alignment: .top, spacing: 12) {
+            VStack(alignment: .leading, spacing: 4) {
+                if let grammarLine {
+                    Text(grammarLine).kitSans(12, weight: .semibold).foregroundStyle(Theme.kitAmberText)
+                }
+                Text(displayedWord).kitDisplay(40).foregroundStyle(Theme.kitForest)
+                    .fixedSize(horizontal: false, vertical: true)
+                if let pronunciation = lookup.gloss?.pronunciation, !pronunciation.isEmpty {
+                    Text(pronunciation).kitSans(14).foregroundStyle(Theme.kitSoft)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityLabel("Pronounced \(pronunciation)")
+                }
+                if let selection, let reading = store.reviewedScriptReading(for: selection) {
+                    Text(reading).kitSans(15).foregroundStyle(Theme.kitSoft)
                 }
             }
-            Text(text).font(.subheadline.weight(.semibold)).foregroundStyle(Theme.text)
+            Spacer(minLength: 0)
+            if selection == nil {
+                listenButton
+            }
+        }
+    }
+
+    private var listenButton: some View {
+        Button { Haptics.tap(); NaturalVoice.shared.speak(word, surface: .wordTap) } label: {
+            squareIcon("speaker.wave.2.fill")
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Listen")
+    }
+
+    private var slowListenButton: some View {
+        Button { Haptics.tap(); NaturalVoice.shared.speak(word, rate: Tuning.slowVoiceRate, surface: .wordTap) } label: {
+            squareIcon("tortoise.fill")
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Listen slowly")
+    }
+
+    /// A kit secondary control on paper: a hairline square with an ink glyph.
+    private func squareIcon(_ systemImage: String) -> some View {
+        Image(systemName: systemImage)
+            .scaledFont(18, weight: .semibold)
+            .foregroundStyle(Theme.kitForest)
+            .frame(width: PlayerLayout.sheetSquare, height: PlayerLayout.sheetSquare)
+            .overlay(RoundedRectangle(cornerRadius: PlayerLayout.controlRadius, style: .continuous)
+                .strokeBorder(Theme.kitBorder, lineWidth: 1))
+            .contentShape(RoundedRectangle(cornerRadius: PlayerLayout.controlRadius, style: .continuous))
+    }
+
+    // MARK: Lookup states
+
+    @ViewBuilder
+    private var lookupSection: some View {
+        switch lookup {
+        case .loading:
+            lookupLoading
+        case .loaded(let g):
+            glossDetail(g)
+        case .failed(let failure):
+            if selection != nil {
+                Text("A reviewed meaning is unavailable.").kitSans(13).foregroundStyle(Theme.kitSoft)
+            } else {
+                lookupFailure(failure)
+            }
+        }
+    }
+
+    /// Bounded by `Tuning.glossTimeoutSeconds` in the service, so this never runs forever.
+    private var lookupLoading: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            RoundedRectangle(cornerRadius: PlayerLayout.sheetNoteRadius, style: .continuous)
+                .fill(Theme.kitMint)
+                .frame(height: 58)
+                .accessibilityHidden(true)
+            HStack(spacing: 8) {
+                ProgressView().controlSize(.small).tint(Theme.kitTeal)
+                Text("Looking it up…").kitSans(13).foregroundStyle(Theme.kitSoft)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("Looking it up")
+    }
+
+    /// What went wrong, what to do, and a retry when a retry could help (a missing key never gets one).
+    private func lookupFailure(_ failure: TranslationFailure) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(spacing: 8) {
+                Image(systemName: failureIcon(failure)).kitSans(14, weight: .semibold)
+                    .foregroundStyle(Theme.kitAmberText)
+                    .accessibilityHidden(true)
+                Text(failure.title).kitSans(15, weight: .semibold).foregroundStyle(Theme.kitInk)
+            }
+            Text(failure.message).kitSans(13).foregroundStyle(Theme.kitSoft)
+                .fixedSize(horizontal: false, vertical: true)
+            if failure.isRetryable {
+                Button { Haptics.tap(); attempt += 1 } label: {
+                    Label("Try again", systemImage: "arrow.clockwise")
+                        .kitSans(14, weight: .semibold).foregroundStyle(Theme.kitTeal)
+                        .minimumHitTarget()
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Try again")
+                .accessibilityHint("Looks the word up again")
+            }
+        }
+        .padding(14)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Theme.kitSand, in: RoundedRectangle(cornerRadius: PlayerLayout.sheetNoteRadius, style: .continuous))
+    }
+
+    private func failureIcon(_ failure: TranslationFailure) -> String {
+        switch failure {
+        case .notConfigured: return "key.slash"
+        case .offline: return "wifi.slash"
+        case .serviceError: return "exclamationmark.triangle.fill"
+        }
+    }
+
+    // MARK: Gloss
+
+    private func glossDetail(_ g: WordGloss) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            if !g.translation.isEmpty {
+                meaningNote(g.translation)
+            }
+            if !g.explanation.isEmpty {
+                Text(g.explanation).kitSans(14).foregroundStyle(Theme.kitSoft)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            if !g.otherMeanings.isEmpty {
+                Text("Also: \(g.otherMeanings.joined(separator: ", "))").kitSans(13).foregroundStyle(Theme.kitSoft)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            if !g.baseForm.isEmpty {
+                baseFormLine(g)
+            }
+            termSection(g)
+            examples(g)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    /// "Here it means": the gloss looked up with the line the word was met in.
+    private func meaningNote(_ translation: String) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text("Here it means").kitSans(11, weight: .semibold).foregroundStyle(Theme.kitSoft)
+            Text(translation).kitSans(19, weight: .semibold).foregroundStyle(Theme.kitForest)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(.horizontal, 14).padding(.vertical, 12)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Theme.kitMint, in: RoundedRectangle(cornerRadius: PlayerLayout.sheetNoteRadius, style: .continuous))
+        .accessibilityElement(children: .combine)
+    }
+
+    private func baseFormLine(_ g: WordGloss) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: 5) {
+            Text("Base form:").kitSans(13, weight: .semibold).foregroundStyle(Theme.kitSoft)
+            Text(g.baseForm).kitSans(13, weight: .bold).foregroundStyle(Theme.kitInk)
+            if !g.baseFormNote.isEmpty {
+                Text("· \(g.baseFormNote)").kitSans(13).foregroundStyle(Theme.kitSoft)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .accessibilityElement(children: .combine)
+    }
+
+    @ViewBuilder
+    private func termSection(_ g: WordGloss) -> some View {
+        if !g.similarPhrases.isEmpty {
+            termGroup("Phrases with similar meaning", terms: g.similarPhrases)
+        } else if !g.relatedWords.isEmpty {
+            termGroup("Related words", terms: g.relatedWords)
+        }
+    }
+
+    private func termGroup(_ label: String, terms: [String]) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(label).kitSans(11, weight: .semibold).foregroundStyle(Theme.kitSoft)
+                .accessibilityAddTraits(.isHeader)
+            FlowLayout(spacing: 6, lineSpacing: 6) {
+                ForEach(terms, id: \.self) { term in
+                    termChip(term)
+                }
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    /// A related word opens its own card only for a plain lookup (`termTapAction`).
+    @ViewBuilder
+    private func termChip(_ term: String) -> some View {
+        if let onTermTap = termTapAction {
+            Button { Haptics.tap(); onTermTap(term) } label: {
+                chipLabel(term, tappable: true)
+                    .minimumHitTarget()
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(term)
+            .accessibilityHint("Opens a card for this word")
+        } else {
+            chipLabel(term, tappable: false)
+        }
+    }
+
+    private func chipLabel(_ term: String, tappable: Bool) -> some View {
+        HStack(spacing: 4) {
+            Text(term).kitSans(13, weight: .medium).foregroundStyle(Theme.kitTeal)
+            if tappable {
+                Image(systemName: "arrow.up.right").scaledFont(9, weight: .bold)
+                    .foregroundStyle(Theme.kitTeal)
+                    .accessibilityHidden(true)
+            }
+        }
+        .padding(.horizontal, 10).padding(.vertical, 5)
+        .background(Theme.kitMint, in: Capsule())
+    }
+
+    @ViewBuilder
+    private func examples(_ g: WordGloss) -> some View {
+        if let reviewedGloss = currentReviewedGloss {
+            if !reviewedGloss.sense.examples.isEmpty {
+                DisclosureGroup("Reviewed examples") {
+                    ForEach(reviewedGloss.sense.examples, id: \.id) { example in
+                        exampleBlock(example.text, translation: example.translation)
+                    }
+                }
+                .tint(Theme.kitTeal)
+            }
+        } else if selection == nil, !g.example.isEmpty {
+            exampleBlock(g.example, translation: g.exampleTranslation)
+        }
+    }
+
+    private func exampleBlock(_ text: String, translation: String) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            KitRule(color: Theme.kitBorder)
+            if selection == nil {
+                exampleListenRow(text)
+            }
+            Text(text).kitDisplay(18).foregroundStyle(Theme.kitInk)
                 .fixedSize(horizontal: false, vertical: true)
             if !translation.isEmpty {
-                Text(translation).font(.footnote).foregroundStyle(Theme.textSecondary)
+                Text(translation).kitSans(13).foregroundStyle(Theme.kitSoft)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(14)
-        .background(accent.opacity(0.1)).clipShape(.rect(cornerRadius: PlayerLayout.rowRadius, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: PlayerLayout.rowRadius, style: .continuous).stroke(accent.opacity(0.22), lineWidth: 1))
+    }
+
+    private func exampleListenRow(_ text: String) -> some View {
+        HStack(spacing: 0) {
+            Text("Example").kitSans(11, weight: .semibold).foregroundStyle(Theme.kitSoft)
+            Spacer(minLength: 0)
+            Button { Haptics.tap(); NaturalVoice.shared.speak(text, surface: .learningCard) } label: {
+                Image(systemName: "speaker.wave.2").scaledFont(15).foregroundStyle(Theme.kitTeal)
+                    .frame(minWidth: 44, minHeight: 44)
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Listen to the example")
+            Button { Haptics.tap(); NaturalVoice.shared.speak(text, rate: Tuning.slowVoiceRate, surface: .learningCard) } label: {
+                Image(systemName: "tortoise.fill").scaledFont(13).foregroundStyle(Theme.kitTeal)
+                    .frame(minWidth: 44, minHeight: 44)
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Listen to the example slowly")
+        }
+    }
+
+    // MARK: Context and actions
+
+    /// The line the word was met in, and — for machine-translated French — where it came from,
+    /// because the card will not quote it (talkmedia-7-1).
+    @ViewBuilder
+    private var contextNote: some View {
+        if !displayedContext.isEmpty {
+            VStack(alignment: .leading, spacing: 4) {
+                Text(displayedContext).kitSans(13).foregroundStyle(Theme.kitSoft)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityLabel("In the transcript: \(displayedContext)")
+                if let provenance = TranscriptCopy.originFootnote(origin) {
+                    Text(provenance).kitSans(11).foregroundStyle(Theme.kitSoft)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            }
+            .padding(.top, 2)
+        }
+    }
+
+    private var actionRow: some View {
+        HStack(spacing: 8) {
+            SaveToDeckButton(draft: draft, accent: Theme.kitTeal, alreadySaved: alreadySaved,
+                             isBusy: lookup == .loading, onSaved: onSaved)
+            if selection == nil {
+                slowListenButton
+            }
+        }
+        .padding(.top, 2)
     }
 }
 

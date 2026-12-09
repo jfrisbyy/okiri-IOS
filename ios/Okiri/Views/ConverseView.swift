@@ -281,13 +281,71 @@ struct FeedTalkCallView: View {
             }
         }
         .task {
-            guard opening == nil, Self.unavailability(for: item, store: store, audio: audio) == nil,
-                  let scenario = Self.scenario(for: item) else { return }
-            let id = UUID()
-            let scope = store.speechCaptureScope(origin: .conversation(scenario.id), sessionID: id.uuidString)
-            opening = ConverseCallOpening(id: id, scenario: scenario, scope: scope, level: store.learnerLevel,
-                                         liveConsent: PrivacyStore.shared.consents.aiConsent, audio: audio,
-                                         feedConceptID: item.scene?.conceptId)
+            guard opening == nil else { return }
+            opening = Self.makeOpening(for: item, store: store, audio: audio)
+        }
+    }
+}
+
+// MARK: - Inline call (the feed's Talk post)
+
+/// How a call held inside a feed post ended.
+enum ConverseInlineOutcome {
+    /// Back to the invitation: the learner never said anything, or the call could not stay open.
+    case closed
+    /// Ended after at least one reply; the recap was recorded exactly as the full-screen call records it.
+    case saved(FeedTalkCallSummary)
+}
+
+/// What an ended inline call recorded, from the call's own state only.
+struct FeedTalkCallSummary: Hashable {
+    /// The learner's replies in the call.
+    let replies: Int
+    /// Tutor corrections the store added to My words on leaving.
+    let correctionsSaved: Int
+    /// Tutor corrections that were already in My words.
+    let correctionsAlreadySaved: Int
+}
+
+/// The call drawn in a feed post rather than presented: where it sits, whether its post is the
+/// settled current page, and how it hands its end back to the post (never through `dismiss()`).
+private struct ConverseInlineCall {
+    let insets: FeedChromeInsets
+    let isActive: Bool
+    let onEnded: (ConverseInlineOutcome) -> Void
+}
+
+/// The feed's Talk post, picked up: the same scoped call `FeedTalkCallView` opens, drawn in the
+/// post on its call ground. Scrolling away, leaving the screen or End all end it the way the
+/// full-screen call's leave does; the post then shows what was saved.
+struct FeedInlineTalkCall: View {
+    let item: FeedItem
+    let insets: FeedChromeInsets
+    let isActive: Bool
+    let onEnded: (ConverseInlineOutcome) -> Void
+
+    @Environment(AppStore.self) private var store
+    @Environment(\.talkCallAudio) private var audio
+    @State private var opening: ConverseCallOpening?
+
+    var body: some View {
+        Group {
+            if let opening {
+                ConverseCallView(opening: opening, accent: Theme.feedForest, gradient: FeedTalkCallView.gradient,
+                                 inline: ConverseInlineCall(insets: insets, isActive: isActive, onEnded: onEnded))
+            } else {
+                ProgressView()
+                    .tint(.white)
+                    .accessibilityLabel("Opening call")
+            }
+        }
+        .task {
+            guard opening == nil else { return }
+            guard isActive, let made = FeedTalkCallView.makeOpening(for: item, store: store, audio: audio) else {
+                onEnded(.closed)
+                return
+            }
+            opening = made
         }
     }
 }
@@ -309,6 +367,8 @@ private struct ConverseCallView: View {
     private var scenario: ConverseScenario { opening.scenario }
     let accent: Color
     let gradient: LinearGradient
+    /// Set when the call is drawn inside a feed post instead of presented full screen.
+    var inline: ConverseInlineCall? = nil
 
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
@@ -379,6 +439,10 @@ private struct ConverseCallView: View {
     @State private var tutorMuted = false
     /// AS-2: the reply the learner long-pressed to report.
     @State private var reportReply: ChatTurn? = nil
+    /// Inline: the post was told how the call ended (it is told once).
+    @State private var inlineExited = false
+    /// Inline: the learner asked for the text field ("Type instead").
+    @State private var inlineTyping = false
 
     /// Design values for the call screen (not engine constants).
     private enum Layout {
@@ -400,6 +464,13 @@ private struct ConverseCallView: View {
         static let threadInset: CGFloat = 40
         static let recapMark: CGFloat = 56
         static let disabledOpacity: Double = 0.45
+        /// Inline (in a feed post): Kiri's mark, the partner card and its line.
+        static let inlineMark: CGFloat = 36
+        static let inlineCardPadding: CGFloat = 20
+        static let inlineCardRadius: CGFloat = 20
+        static let inlineCardNotch: CGFloat = 4
+        static let inlineLineSize: CGFloat = 32
+        static let inlineLineCompact: CGFloat = 24
     }
 
     /// The partner on the call: the same caller the feed's incoming Talk call names.
@@ -421,14 +492,21 @@ private struct ConverseCallView: View {
     private var statusLine: String { CallScreen.statusLine(orbState, elapsedSeconds: elapsed) }
 
     var body: some View {
-        callPage
-        .onAppear { startCall() }
-        .onDisappear { teardown() }
+        presentation
+        .onAppear { appear() }
+        .onDisappear {
+            leaveInlineCall()
+            teardown()
+        }
         .onChange(of: currentScope) { _, scope in
             if scope != opening.scope {
                 teardown(keepRecap: false)
-                dismiss()
+                exitCall(.closed)
             }
+        }
+        // Inline: the post stopped being the feed's settled current page (scrolled away).
+        .onChange(of: inline?.isActive) { _, active in
+            if active == false { leaveInlineCall() }
         }
         .onChange(of: opening.audio.flatMap(authorizedLiveScope)) { _, _ in reconcileLiveScope() }
         .onReceive(NotificationCenter.default.publisher(for: UserDefaults.didChangeNotification)) { _ in
@@ -472,6 +550,16 @@ private struct ConverseCallView: View {
         }
         .sheet(item: $reportReply) { turn in
             AIReportSheet(language: store.activeLanguageCode, surface: .inCharacter, reply: turn.french)
+        }
+    }
+
+    /// Full screen: the call and its recap on paper. Inline: the call in the feed post.
+    @ViewBuilder
+    private var presentation: some View {
+        if let inline {
+            inlinePage(inline)
+        } else {
+            callPage
         }
     }
 
@@ -867,7 +955,13 @@ private struct ConverseCallView: View {
 
     private var replyRow: some View {
         HStack(alignment: .bottom, spacing: Space.sm) {
-            TextField("Reply in French…", text: $draft, axis: .vertical)
+            replyField
+            sendButton()
+        }
+    }
+
+    private var replyField: some View {
+        TextField("Reply in French…", text: $draft, axis: .vertical)
                 .kitSans(17)
                 .lineLimit(1...4)
                 .foregroundStyle(Theme.kitInk)
@@ -881,17 +975,15 @@ private struct ConverseCallView: View {
                 .overlay(RoundedRectangle(cornerRadius: Layout.fieldRadius, style: .continuous)
                     .strokeBorder(Theme.kitBorder, lineWidth: 1))
                 .accessibilityLabel("Your reply in French")
-            sendButton
-        }
     }
 
-    private var sendButton: some View {
+    private func sendButton(fill: Color = Theme.kitForest, glyph: Color = Theme.kitCream) -> some View {
         Button { send() } label: {
             Image(systemName: "arrow.up")
                 .font(.system(size: 17, weight: .bold))
-                .foregroundStyle(Theme.kitCream)
+                .foregroundStyle(glyph)
                 .frame(width: Layout.sendSize, height: Layout.sendSize)
-                .background(Theme.kitForest, in: Circle())
+                .background(fill, in: Circle())
                 .contentShape(Circle())
         }
         .buttonStyle(.plain)
@@ -978,7 +1070,8 @@ private struct ConverseCallView: View {
         return recorder.isRecording ? "stop.fill" : "mic.fill"
     }
 
-    private func micFace(recording: Bool, size: CGFloat) -> some View {
+    private func micFace(recording: Bool, size: CGFloat, idleFill: Color = Theme.kitForest,
+                         idleGlyph: Color = Theme.kitCream) -> some View {
         ZStack {
             if recording {
                 ProgressRing(fraction: SpeakScreen.remainingFraction(secondsLeft: recorder.secondsLeft,
@@ -988,9 +1081,9 @@ private struct ConverseCallView: View {
             }
             Image(systemName: micGlyph)
                 .font(.system(size: size * 0.36, weight: .bold))
-                .foregroundStyle(Theme.kitCream)
+                .foregroundStyle(recording ? Theme.kitCream : idleGlyph)
                 .frame(width: size, height: size)
-                .background(recording ? Theme.kitAmber : Theme.kitForest, in: Circle())
+                .background(recording ? Theme.kitAmber : idleFill, in: Circle())
         }
         .contentShape(Circle())
     }
@@ -1175,6 +1268,15 @@ private struct ConverseCallView: View {
     }
 
     // MARK: Actions
+
+    /// Inline, a post that is no longer the current page when the call appears never starts it.
+    private func appear() {
+        if inline?.isActive == false {
+            exitCall(.closed)
+            return
+        }
+        startCall()
+    }
 
     private func startCall() {
         guard !started, currentScope == opening.scope else { return }
@@ -1543,18 +1645,50 @@ private struct ConverseCallView: View {
 
     private func endCall() {
         teardown(finished: true)
+        // Inline, the recap is not shown: the post shows what was saved instead.
+        if inline != nil {
+            ended = true
+            exitCall(.saved(inlineSummary))
+            return
+        }
         withAnimation(Theme.motion(.spring(response: 0.45, dampingFraction: 0.85), reduceMotion: reduceMotion)) { ended = true }
     }
 
     /// The header chevron: a call the learner took part in ends like the End
     /// button (recap + corrections saved); one they never spoke in just closes.
+    /// Inline, End, scrolling away and leaving the screen all take this exit.
     private func leaveCall() {
         if userExchanges == 0 {
             teardown()
-            dismiss()
+            exitCall(.closed)
         } else {
             endCall()
         }
+    }
+
+    /// Inline: the post scrolled away or left the screen. Ends the call once, like the chevron.
+    private func leaveInlineCall() {
+        guard inline != nil, !inlineExited else { return }
+        leaveCall()
+    }
+
+    /// Leave the call screen. Full screen that is `dismiss()`; inline it never dismisses (inside
+    /// the feed that could pop the app's navigation): the post is told the outcome, once.
+    private func exitCall(_ outcome: ConverseInlineOutcome) {
+        guard let inline else {
+            dismiss()
+            return
+        }
+        guard !inlineExited else { return }
+        inlineExited = true
+        inputFocused = false
+        inline.onEnded(outcome)
+    }
+
+    /// What the inline call recorded (read after `teardown` has run `recordRecap`).
+    private var inlineSummary: FeedTalkCallSummary {
+        FeedTalkCallSummary(replies: userExchanges, correctionsSaved: savedCorrectionIds.count,
+                            correctionsAlreadySaved: duplicateCorrectionIds.count)
     }
 
     /// Save every tutor correction through the store once (E10): the corrected

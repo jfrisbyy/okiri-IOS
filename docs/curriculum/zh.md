@@ -1002,7 +1002,9 @@ and Sino-xenic vocabulary: strong positive transfer for reading, false friends o
     the vocabulary, phrasing and register notes, the Use of the pronunciation notes, every Sources
     line, the phonology file's IPA tables, minimal pairs and speech-technology notes, and the
     frequency file's version pin and band edges were written at the migration and seen by neither
-    AI reviewer (`reviews/zh.md`, Post-review changes). A later review pass or the owner checks them.
+    AI reviewer (`reviews/zh.md`, Post-review changes). **Resolved 9 Dec 2026:** a third
+    independent AI pass (reviewer C, linguistic accuracy and evidence honesty) checked them and
+    applied its 22 findings (`reviews/zh.md`, Post-migration check); no new owner item. Still AI only.
 
 ---
 

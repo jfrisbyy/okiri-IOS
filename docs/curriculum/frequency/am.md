@@ -4,11 +4,11 @@
 language: am
 primary_source: FLEURS am_et transcripts (google/fleurs, data/am_et train.tsv, dev.tsv, test.tsv; raw transcription column only)
 primary_url: https://huggingface.co/datasets/google/fleurs
-primary_licence: CC-BY-4.0
-licence_url: https://creativecommons.org/licenses/by/4.0/legalcode.en
-licence_checked: 2026-12-09 [V] (CC BY 4.0 legal code read with curl at licence_url, HTTP 200, §2(a)(1) "reproduce and Share the Licensed Material, in whole or in part; and produce, reproduce, and Share Adapted Material", no NonCommercial or NoDerivatives term; FLEURS card read at primary_url, README "license: - cc-by-4.0" and "All datasets are licensed under the Creative Commons license (CC-BY)", API tag license:cc-by-4.0)
+primary_licence: CC-BY-SA-4.0
+licence_url: https://creativecommons.org/licenses/by-sa/4.0/legalcode.en
+licence_checked: 2026-12-09 [V] (CC BY-SA 4.0 legal code read with curl at licence_url; FLORES README read with curl; FLEURS card CC BY 4.0 read earlier the same day) (cautious reading, lead session 9 Dec: FLEURS transcripts are FLORES-200 sentences; the FLORES README, read with curl 2026-12-09 [V], says "FLORES-200: CC-BY-SA 4.0"; the FLEURS card says CC BY 4.0; counsel decides, see reviews)
 commercial_use: yes
-share_alike: no
+share_alike: yes (cautious reading, lead session 9 Dec: FLEURS transcripts are FLORES-200 sentences; the FLORES README, read with curl 2026-12-09 [V], says "FLORES-200: CC-BY-SA 4.0"; the FLEURS card says CC BY 4.0; counsel decides, see reviews)
 lemmatised: no
 lemmatiser: HornMorpho (hltdi/HornMorpho v5.3.6; GPL-3.0 per docs/languages/am.md S17 [V-doc], licence file not opened; server-side only in lang-nlp, never on device), with Okiri's own clitic splitter as fallback (Okiri code, no third-party licence)
 version_pin: google/fleurs commit 70bb2e84b976b7e960aa89f1c648e09c59f894dd (lastModified 2026-05-15), read via the Hugging Face API 2026-12-09 [V]
@@ -85,6 +85,9 @@ second person nearly absent; 436 of its top 1,000 forms overlap filtered FineWeb
 reading I], and it is CC BY-SA 4.0, so it stays a server-side check.
 
 ## Licence obligations
+
+**Lead change (9 Dec, after reviewer C on ha):** the gate now declares the stricter licence of the underlying FLORES-200 text, CC BY-SA 4.0, so a rank file bundled in the app is released as a separate CC BY-SA 4.0 file with attribution (to FLORES-200/Meta and FLEURS/Google). Server-side ranking triggers nothing. Which licence governs the transcripts is a question for counsel (owner).
+
 
 Following `vocabulary-frequency-plan.md` §1.2:
 - **FLEURS (CC BY 4.0), primary.** Attribution only, no share-alike. Server-side ranking

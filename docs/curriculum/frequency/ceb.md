@@ -4,11 +4,11 @@
 language: ceb
 primary_source: FLEURS ceb_ph (google/fleurs, Hugging Face), transcripts of the train/dev/test splits, re-ranked by Okiri's own caption counts once the pool passes ~2M running words
 primary_url: https://huggingface.co/datasets/google/fleurs
-primary_licence: CC-BY-4.0
-licence_url: https://creativecommons.org/licenses/by/4.0/legalcode.en
-licence_checked: 2026-12-09 [V] (CC BY 4.0 legal code read at licence_url; FLEURS card read at primary_url, YAML "license: cc-by-4.0" and "All datasets are licensed under the Creative Commons license (CC-BY)")
+primary_licence: CC-BY-SA-4.0
+licence_url: https://creativecommons.org/licenses/by-sa/4.0/legalcode.en
+licence_checked: 2026-12-09 [V] (CC BY-SA 4.0 legal code read with curl at licence_url; FLORES README read with curl; FLEURS card CC BY 4.0 read earlier the same day) (cautious reading, lead session 9 Dec: FLEURS transcripts are FLORES-200 sentences; the FLORES README, read with curl 2026-12-09 [V], says "FLORES-200: CC-BY-SA 4.0"; the FLEURS card says CC BY 4.0; counsel decides, see reviews)
 commercial_use: yes
-share_alike: no (the FLEURS card licence; the transcript text is FLoRes, whose own release is CC BY-SA 4.0, so a shipped derived file is treated as share-alike until the owner decides: Licence obligations, map judgement call 21)
+share_alike: yes (cautious reading, lead session 9 Dec: FLEURS transcripts are FLORES-200 sentences; the FLORES README, read with curl 2026-12-09 [V], says "FLORES-200: CC-BY-SA 4.0"; the FLEURS card says CC BY 4.0; counsel decides, see reviews)
 lemmatised: no
 lemmatiser: Okiri's own Cebuano affix analyser on the Tagalog analyser engine (Okiri code, okiri-own; rules not derived from a licensed database)
 version_pin: google/fleurs dataset commit 70bb2e84b976b7e960aa89f1c648e09c59f894dd (last modified 2026-05-15T09:35:34Z per the Hugging Face API, read 2026-12-09) [V]
@@ -84,6 +84,9 @@ from the hand-pinned lists and, once the pool is large enough, from Okiri's capt
 FineWeb-2 may inform the order internally (a cross-check) until the owner decides.
 
 ## Licence obligations
+
+**Lead change (9 Dec, after reviewer C on ha):** the gate now declares the stricter licence of the underlying FLORES-200 text, CC BY-SA 4.0, so a rank file bundled in the app is released as a separate CC BY-SA 4.0 file with attribution (to FLORES-200/Meta and FLEURS/Google). Server-side ranking triggers nothing. Which licence governs the transcripts is a question for counsel (owner).
+
 
 Following `vocabulary-frequency-plan.md` §1.2 [V-doc]:
 - **FLEURS (CC BY 4.0): attribution, no share-alike.** A server-side rank table needs no

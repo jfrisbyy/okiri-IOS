@@ -14,7 +14,9 @@ reviewed) and the pronunciation blocks of the notes; the map's § Pronunciation 
 and § Contrast notes are the short summary [V-doc: `docs/curriculum/zh.md`]. **New at the
 migration and seen by neither AI reviewer:** the IPA tables and their source line, the Minimal
 pairs lines, the Varieties section as a section, and the numbered speech-technology lines (map
-judgement call 23). AI only: no native speaker or phonetician checked this file.
+judgement call 23). Those parts were then checked by a third independent AI pass (reviewer C,
+9 Dec 2026; five minimal-pair lines and one Varieties line corrected, `reviews/zh.md`,
+Post-migration check). AI only: no native speaker or phonetician checked this file.
 
 **Evidence.** The IPA tables were checked against the Wikipedia article "Standard Chinese
 phonology" (https://en.wikipedia.org/wiki/Standard_Chinese_phonology, raw wikitext read

@@ -352,3 +352,7 @@ two-word chunk. Remaining entries had no finding. **Counts:** 15 rows (12 minor,
 text change; 3 checks with severity none), 14 applied, 1 owner (C15, map call 27). The log's M2 is now resolved; `owner_rows` drops
 from 15 to 14. Nothing is open. Re-run after the edits: `validate.py` OK and
 `acceptance.py --lang am` C1–C6 pass.
+
+## Lead note (9 Dec 2026): FLEURS licence made consistent
+
+Reviewer C for Hausa found that FLEURS transcripts are FLORES-200 sentences, and the FLORES README says "FLORES-200: CC-BY-SA 4.0" (re-read with curl by the lead today [V]). For consistency across languages, `frequency/am.md` now declares `CC-BY-SA-4.0` with `share_alike: yes`. Commercial use is unaffected. Counsel decides which licence governs (owner item, as for ha).

@@ -22,7 +22,8 @@ source and the measurements, B6–B8, B13; `docs/curriculum/reviews/zh.md`). It 
 lessons and in the feed (owner decision D4). AI only; documents only. **New at the migration and
 seen by neither reviewer:** the gate block (version pin and checksums), the band edges, the
 per-concept band mapping in Lessons and feed and the source table's standard columns (map
-judgement call 23).
+judgement call 23); a third AI pass (reviewer C, 9 Dec 2026) re-read the licence texts,
+re-computed the pins and reworded the band-edge rationale (`reviews/zh.md`, Post-migration check).
 
 **Licence check today (9 December 2026, migration)** [V]: the CC BY-SA 4.0 legal code was read
 with curl at the `licence_url` above. Its grant lets the licensee "reproduce and Share the

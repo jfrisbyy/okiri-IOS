@@ -269,3 +269,7 @@ reviewers A and B; the suite does not count reviewer C rows, so they are left un
 `open` stays 0. No earlier owner row asked for this check, so none is closed here. Item 3 of
 "Post-review changes" has now been checked by this pass.
 
+
+## Lead note (9 Dec 2026): FLEURS licence made consistent
+
+Reviewer C for Hausa found that FLEURS transcripts are FLORES-200 sentences, and the FLORES README says "FLORES-200: CC-BY-SA 4.0" (re-read with curl by the lead today [V]). For consistency across languages, `frequency/ceb.md` now declares `CC-BY-SA-4.0` with `share_alike: yes`. Commercial use is unaffected. Counsel decides which licence governs (owner item, as for ha).

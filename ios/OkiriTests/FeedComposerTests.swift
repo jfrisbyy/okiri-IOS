@@ -493,6 +493,11 @@ struct FeedRecomposeTests {
 /// FE-11's budget: one recompose of `FeedSimGates.recomposeCandidates` scored candidates
 /// through the real composer, with taste v2, FE-6's vocabulary basis and the slot plan.
 enum FeedRecomposeBench {
+    struct CacheTiming {
+        let cold: Double
+        let warm: Double
+    }
+
     /// Median of `runs` recomposes, ms (the first run warms up and is dropped).
     @MainActor
     static func millis(runs: Int = 7) -> Double {
@@ -516,6 +521,51 @@ enum FeedRecomposeBench {
         return samples.sorted()[samples.count / 2]
     }
 
+    /// Compare the first compose after a vocabulary update with the following
+    /// cached compose. Each arm gets its own cache, and the order alternates.
+    @MainActor
+    static func pairedVocabularyMillis(_ candidates: [FeedItem], control: FeedRankContext,
+                                       adjusted: FeedRankContext) -> (control: CacheTiming, adjusted: CacheTiming) {
+        let controlPlan = ComposerFixtures.plan(control, language: control.language)
+        let adjustedPlan = ComposerFixtures.plan(adjusted, language: adjusted.language)
+        let clock = ContinuousClock()
+
+        func sample(_ context: FeedRankContext, plan: FeedSlotPlan, seed: UInt64) -> CacheTiming {
+            var context = context
+            context.scoring?.comprehensionCache = FeedComprehensionCache()
+            func compose() -> Double {
+                var ranker = FeedRanker(seed: seed)
+                let start = clock.now
+                _ = ranker.compose(candidates: candidates, quickChecks: [], speakPrompts: [], context: context,
+                                   maxContent: Tuning.feedRecomposeMinContent, plan: plan)
+                let duration = (clock.now - start).components
+                return Double(duration.seconds) * 1_000 + Double(duration.attoseconds) / 1e15
+            }
+            let cold = compose()
+            return CacheTiming(cold: cold, warm: compose())
+        }
+
+        // Warm up both implementations before keeping any timings.
+        _ = sample(control, plan: controlPlan, seed: 0)
+        _ = sample(adjusted, plan: adjustedPlan, seed: 0)
+        var controlSamples: [CacheTiming] = []
+        var adjustedSamples: [CacheTiming] = []
+        for seed: UInt64 in 1...7 {
+            if seed.isMultiple(of: 2) {
+                controlSamples.append(sample(control, plan: controlPlan, seed: seed))
+                adjustedSamples.append(sample(adjusted, plan: adjustedPlan, seed: seed))
+            } else {
+                adjustedSamples.append(sample(adjusted, plan: adjustedPlan, seed: seed))
+                controlSamples.append(sample(control, plan: controlPlan, seed: seed))
+            }
+        }
+        func median(_ samples: [CacheTiming]) -> CacheTiming {
+            CacheTiming(cold: samples.map(\.cold).sorted()[samples.count / 2],
+                        warm: samples.map(\.warm).sorted()[samples.count / 2])
+        }
+        return (median(controlSamples), median(adjustedSamples))
+    }
+
     static var isOptimised: Bool {
         #if DEBUG
         return false
@@ -532,6 +582,45 @@ struct FeedRecomposeBudget {
         print("G13 recompose of \(FeedSimGates.recomposeCandidates) candidates: \(String(format: "%.2f", ms)) ms (\(FeedRecomposeBench.isOptimised ? "release" : "debug") build)")
         if FeedRecomposeBench.isOptimised {
             #expect(ms <= FeedSimGates.recomposeBudgetMillis, "G13: \(ms) ms > \(FeedSimGates.recomposeBudgetMillis) ms")
+        }
+    }
+
+    @Test func beginnerCoverageRecomposeOf200CandidatesFitsTheBudget() throws {
+        let catalogue = BeginnerInventoryPartition.development(SimWorld.french)
+        let candidates = ComposerFixtures.candidates(catalogue, count: FeedSimGates.recomposeCandidates, seed: 11, band: .A1)
+        try #require(candidates.count == FeedSimGates.recomposeCandidates)
+        try #require(Set(candidates.map(\.id)).count == candidates.count)
+
+        let now = EngineFixtures.now
+        let control = ComposerFixtures.context(catalogue.language, taste: FeedTaste(), now: now, level: .A1)
+        let snapshot = try #require(control.scoring?.vocabulary)
+        let band = 1
+        var evidence = BeginnerCoverageEvidence()
+        for lemmaID in [1, 2] {
+            evidence.observe(.graded(lemmaId: lemmaID, band: band, correct: false, kinds: [.recall], day: snapshot.day))
+        }
+        try #require(evidence.support(for: band, on: snapshot.day) == .paired)
+        let corrected = evidence.adjusted(snapshot)
+        try #require(corrected.textBandKnown[band - 1] < snapshot.textBandKnown[band - 1])
+        var adjusted = control
+        adjusted.scoring?.vocabulary = corrected
+        adjusted.scoring?.comprehensionCache = FeedComprehensionCache()
+
+        let before = FeedScorer(context: control)
+        let after = FeedScorer(context: adjusted)
+        let probe = try #require(candidates.first { $0.lex?.bands.contains(band) == true })
+        let controlCoverage = try #require(before.assess(probe).coverage)
+        let adjustedCoverage = try #require(after.assess(probe).coverage)
+        try #require(adjustedCoverage < controlCoverage)
+
+        let times = FeedRecomposeBench.pairedVocabularyMillis(candidates, control: control, adjusted: adjusted)
+        let budget = FeedSimGates.recomposeBudgetMillis
+        let build = FeedRecomposeBench.isOptimised ? "release" : "debug"
+        func ms(_ value: Double) -> String { String(format: "%.3f", value) }
+        print("BEGINNER G13 \(build) candidates=\(candidates.count) releaseBudget=\(ms(budget)) ms warmControlMedian=\(ms(times.control.warm)) ms warmAdjustedMedian=\(ms(times.adjusted.warm)) ms coldControlMedian=\(ms(times.control.cold)) ms coldAdjustedMedian=\(ms(times.adjusted.cold)) ms")
+        if FeedRecomposeBench.isOptimised {
+            #expect(times.control.warm <= budget, "The control meets the established warm recompose budget")
+            #expect(times.adjusted.warm <= budget, "Subsequent recomposes reuse the updated vocabulary cache")
         }
     }
 

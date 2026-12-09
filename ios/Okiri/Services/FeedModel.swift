@@ -1864,6 +1864,7 @@ final class FeedModel {
         if let mark = composerMarks[current.id] {
             context.explore = mark.exploration
             context.slotPropensity = mark.slotPropensity
+            if mark.exploration { context.slot = .explore }
         }
         emit(TelemetryEvents.impression(current, position: position, context: context), now: now)
         if current.kind.isContent { onQualifiedImpression?(FeedQualifiedImpression(scope: followScope, itemID: current.id)) }

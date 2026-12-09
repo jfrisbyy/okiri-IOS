@@ -54,6 +54,7 @@
         "source": "enum:follows|interest|adjacent|trending|fresh|explore|search|vocab|starter|news|packs|direct|curated",
         "sourceScore": "number",
         "propensity": "number",
+        "slotPropensity": "number",
         "value": "number",
         "valueTerms": "map<number>",
         "coverage": "number",
@@ -517,7 +518,9 @@
           "position": 1,
           "source": "starter",
           "coverageClass": "unknown",
-          "slotType": "content",
+          "explore": true,
+          "slotPropensity": 0.5,
+          "slotType": "explore",
           "support": "dual"
         }
       },

@@ -97,6 +97,9 @@ Deno.test("closed events: missing, mistyped, unknown and prototype-named propert
     "known words never leave the device: no property can carry them");
   assertEquals(problem({ ...view, properties: { ...view.properties, toString: "x" } }), "unknown_property");
   assertEquals(problem({ ...view, properties: { ...view.properties, valueTerms: { taste: "high" } } }), "bad_property_value");
+  assertEquals(problem({ ...view, properties: { ...view.properties, slotPropensity: 0.5 } }), null);
+  assertEquals(problem({ ...view, properties: { ...view.properties, slotPropensity: "0.5" } }), "bad_property_value");
+  assertEquals(problem({ ...view, properties: { ...view.properties, slotPropensity: Infinity } }), "bad_property_value");
   assertEquals(problem({ ...view, properties: { ...view.properties, learnerBand: "B1" } }), null, "the learner's band rides on any event");
   assertEquals(problem({ ...view, name: "constructor" }), "unknown_event");
   assertEquals(problem({ ...view, name: "made_up_event" }), "unknown_event");

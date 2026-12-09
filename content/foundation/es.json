@@ -11621,6 +11621,1786 @@
           "testable": true
         }
       ]
+    },
+    {
+      "id": "imperative-tu-usted",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "Use different commands for familiar tú, formal usted and plural ustedes. Habla, hable and hablen all ask someone to speak. Some tú commands are short and irregular, such as ven, di, haz, pon, sal, sé, ten and ve. Attach pronouns to affirmative commands.",
+        "examples": [
+          {
+            "fr": "Habla más despacio, Ana.",
+            "en": "Speak more slowly, Ana.",
+            "note": "Use different commands for familiar tú, formal usted and plural ustedes. Habla, hable and hablen all ask someone to speak. Some tú commands are short and irregular, such as ven, di, haz, pon, sal, sé, ten and ve. Attach pronouns to affirmative commands."
+          },
+          {
+            "fr": "Hable más despacio, señor.",
+            "en": "Speak more slowly, sir.",
+            "note": "Use different commands for familiar tú, formal usted and plural ustedes. Habla, hable and hablen all ask someone to speak. Some tú commands are short and irregular, such as ven, di, haz, pon, sal, sé, ten and ve. Attach pronouns to affirmative commands."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Hablen conmigo, por favor.",
+            "en": "Please speak with me, everyone.",
+            "note": "Use different commands for familiar tú, formal usted and plural ustedes. Habla, hable and hablen all ask someone to speak. Some tú commands are short and irregular, such as ven, di, haz, pon, sal, sé, ten and ve. Attach pronouns to affirmative commands."
+          }
+        ],
+        "commonMistake": "The polite command hable is addressed to one person. Háblenme is addressed to a group and keeps a written accent when me is attached."
+      },
+      "probes": [
+        {
+          "id": "imperative-tu-usted.p1",
+          "fr": "Ana, ___ aquí. (venir, tú)",
+          "en": "ven",
+          "ex": "Ana, ven aquí un momento.",
+          "exEn": "Ana, come here for a moment.",
+          "options": [
+            "venga",
+            "vengan",
+            "venir"
+          ]
+        },
+        {
+          "id": "imperative-tu-usted.p2",
+          "fr": "Señor, ___ aquí. (firmar, usted)",
+          "en": "firme",
+          "ex": "Señor, firme aquí.",
+          "exEn": "Sir, sign here.",
+          "options": [
+            "firma",
+            "firmen",
+            "firmar"
+          ]
+        },
+        {
+          "id": "imperative-tu-usted.p3",
+          "fr": "Señoras y señores, ___ a la sala. (pasar, ustedes)",
+          "en": "pasen",
+          "ex": "Pasen a la sala, por favor.",
+          "exEn": "Please go into the room.",
+          "options": [
+            "pasa",
+            "pase",
+            "pasar"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "imperative-tu-usted.1",
+          "fr": "Habla más despacio, Ana.",
+          "en": "Speak more slowly, Ana.",
+          "note": "Use different commands for familiar tú, formal usted and plural ustedes. Habla, hable and hablen all ask someone to speak. Some tú commands are short and irregular, such as ven, di, haz, pon, sal, sé, ten and ve. Attach pronouns to affirmative commands.",
+          "ex": "Habla más despacio, Ana.",
+          "exEn": "Speak more slowly, Ana.",
+          "blank": "Habla",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "imperative-tu-usted.2",
+          "fr": "Hable más despacio, señor.",
+          "en": "Speak more slowly, sir.",
+          "note": "Use different commands for familiar tú, formal usted and plural ustedes. Habla, hable and hablen all ask someone to speak. Some tú commands are short and irregular, such as ven, di, haz, pon, sal, sé, ten and ve. Attach pronouns to affirmative commands.",
+          "ex": "Hable más despacio, señor.",
+          "exEn": "Speak more slowly, sir.",
+          "blank": "Hable",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "imperative-tu-usted.3",
+          "fr": "Hablen conmigo, por favor.",
+          "en": "Please speak with me, everyone.",
+          "note": "Use different commands for familiar tú, formal usted and plural ustedes. Habla, hable and hablen all ask someone to speak. Some tú commands are short and irregular, such as ven, di, haz, pon, sal, sé, ten and ve. Attach pronouns to affirmative commands.",
+          "ex": "Hablen conmigo, por favor.",
+          "exEn": "Please speak with me, everyone.",
+          "blank": "Hablen",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "imperative-tu-usted.4",
+          "fr": "Ven a casa, Luis.",
+          "en": "Come home, Luis.",
+          "note": "Use different commands for familiar tú, formal usted and plural ustedes. Habla, hable and hablen all ask someone to speak. Some tú commands are short and irregular, such as ven, di, haz, pon, sal, sé, ten and ve. Attach pronouns to affirmative commands.",
+          "ex": "Ven a casa, Luis.",
+          "exEn": "Come home, Luis.",
+          "blank": "Ven",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "imperative-tu-usted.5",
+          "fr": "Pon el vaso aquí.",
+          "en": "Put the glass here.",
+          "note": "Use different commands for familiar tú, formal usted and plural ustedes. Habla, hable and hablen all ask someone to speak. Some tú commands are short and irregular, such as ven, di, haz, pon, sal, sé, ten and ve. Attach pronouns to affirmative commands.",
+          "ex": "Pon el vaso aquí.",
+          "exEn": "Put the glass here.",
+          "blank": "Pon",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "imperative-tu-usted.6",
+          "fr": "Haz la tarea ahora.",
+          "en": "Do the homework now.",
+          "note": "Use different commands for familiar tú, formal usted and plural ustedes. Habla, hable and hablen all ask someone to speak. Some tú commands are short and irregular, such as ven, di, haz, pon, sal, sé, ten and ve. Attach pronouns to affirmative commands.",
+          "ex": "Haz la tarea ahora.",
+          "exEn": "Do the homework now.",
+          "blank": "Haz",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "imperative-tu-usted.7",
+          "fr": "Dime tu nombre.",
+          "en": "Tell me your name.",
+          "note": "Use different commands for familiar tú, formal usted and plural ustedes. Habla, hable and hablen all ask someone to speak. Some tú commands are short and irregular, such as ven, di, haz, pon, sal, sé, ten and ve. Attach pronouns to affirmative commands.",
+          "ex": "Dime tu nombre.",
+          "exEn": "Tell me your name.",
+          "blank": "Dime",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "imperative-tu-usted.8",
+          "fr": "Tome asiento, señora.",
+          "en": "Take a seat, ma'am.",
+          "note": "Use different commands for familiar tú, formal usted and plural ustedes. Habla, hable and hablen all ask someone to speak. Some tú commands are short and irregular, such as ven, di, haz, pon, sal, sé, ten and ve. Attach pronouns to affirmative commands.",
+          "ex": "Tome asiento, señora.",
+          "exEn": "Take a seat, ma'am.",
+          "blank": "Tome",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "imperative-tu-usted.9",
+          "fr": "Miren esta foto.",
+          "en": "Look at this photo, everyone.",
+          "note": "Use different commands for familiar tú, formal usted and plural ustedes. Habla, hable and hablen all ask someone to speak. Some tú commands are short and irregular, such as ven, di, haz, pon, sal, sé, ten and ve. Attach pronouns to affirmative commands.",
+          "ex": "Miren esta foto.",
+          "exEn": "Look at this photo, everyone.",
+          "blank": "Miren",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "imperative-tu-usted.10",
+          "fr": "Sal por esa puerta.",
+          "en": "Go out through that door.",
+          "note": "Use different commands for familiar tú, formal usted and plural ustedes. Habla, hable and hablen all ask someone to speak. Some tú commands are short and irregular, such as ven, di, haz, pon, sal, sé, ten and ve. Attach pronouns to affirmative commands.",
+          "ex": "Sal por esa puerta.",
+          "exEn": "Go out through that door.",
+          "blank": "Sal",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "tener-que-hay-que",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "Tener que plus an infinitive names the person who has to act. Hay que plus an infinitive gives a general requirement without a subject. Deber plus an infinitive can give advice or an obligation, depending on the situation.",
+        "examples": [
+          {
+            "fr": "Tengo que salir pronto.",
+            "en": "I have to leave soon.",
+            "note": "Tener que plus an infinitive names the person who has to act. Hay que plus an infinitive gives a general requirement without a subject. Deber plus an infinitive can give advice or an obligation, depending on the situation."
+          },
+          {
+            "fr": "Hay que esperar aquí.",
+            "en": "One has to wait here.",
+            "note": "Tener que plus an infinitive names the person who has to act. Hay que plus an infinitive gives a general requirement without a subject. Deber plus an infinitive can give advice or an obligation, depending on the situation."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Debes beber agua.",
+            "en": "You should drink water.",
+            "note": "Tener que plus an infinitive names the person who has to act. Hay que plus an infinitive gives a general requirement without a subject. Deber plus an infinitive can give advice or an obligation, depending on the situation."
+          }
+        ],
+        "commonMistake": "Keep que after tener and hay in these expressions, but use deber directly with the action."
+      },
+      "probes": [
+        {
+          "id": "tener-que-hay-que.p1",
+          "fr": "Yo ___ que escribir un mensaje.",
+          "en": "tengo",
+          "ex": "Yo tengo que escribir un mensaje.",
+          "exEn": "I have to write a message.",
+          "options": [
+            "hay",
+            "tiene",
+            "debo"
+          ]
+        },
+        {
+          "id": "tener-que-hay-que.p2",
+          "fr": "Regla general, sin sujeto: ___ que guardar silencio.",
+          "en": "Hay",
+          "ex": "Hay que guardar silencio.",
+          "exEn": "Everyone must remain quiet.",
+          "options": [
+            "Tengo",
+            "Tiene",
+            "Tenemos"
+          ]
+        },
+        {
+          "id": "tener-que-hay-que.p3",
+          "fr": "Nosotros ___ que volver a casa.",
+          "en": "tenemos",
+          "ex": "Nosotros tenemos que volver a casa.",
+          "exEn": "We have to go home.",
+          "options": [
+            "tienen",
+            "tengo",
+            "hay"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "tener-que-hay-que.1",
+          "fr": "Tengo que salir pronto.",
+          "en": "I have to leave soon.",
+          "note": "Tener que plus an infinitive names the person who has to act. Hay que plus an infinitive gives a general requirement without a subject. Deber plus an infinitive can give advice or an obligation, depending on the situation.",
+          "ex": "Tengo que salir pronto.",
+          "exEn": "I have to leave soon.",
+          "blank": "Tengo que",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "tener-que-hay-que.2",
+          "fr": "Hay que esperar aquí.",
+          "en": "One has to wait here.",
+          "note": "Tener que plus an infinitive names the person who has to act. Hay que plus an infinitive gives a general requirement without a subject. Deber plus an infinitive can give advice or an obligation, depending on the situation.",
+          "ex": "Hay que esperar aquí.",
+          "exEn": "One has to wait here.",
+          "blank": "Hay que",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "tener-que-hay-que.3",
+          "fr": "Debes beber agua.",
+          "en": "You should drink water.",
+          "note": "Tener que plus an infinitive names the person who has to act. Hay que plus an infinitive gives a general requirement without a subject. Deber plus an infinitive can give advice or an obligation, depending on the situation.",
+          "ex": "Debes beber agua.",
+          "exEn": "You should drink water.",
+          "blank": "Debes",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "tener-que-hay-que.4",
+          "fr": "Tenemos que estudiar hoy.",
+          "en": "We have to study today.",
+          "note": "Tener que plus an infinitive names the person who has to act. Hay que plus an infinitive gives a general requirement without a subject. Deber plus an infinitive can give advice or an obligation, depending on the situation.",
+          "ex": "Tenemos que estudiar hoy.",
+          "exEn": "We have to study today.",
+          "blank": "Tenemos que",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "tener-que-hay-que.5",
+          "fr": "¿Tienes que trabajar?",
+          "en": "Do you have to work?",
+          "note": "Tener que plus an infinitive names the person who has to act. Hay que plus an infinitive gives a general requirement without a subject. Deber plus an infinitive can give advice or an obligation, depending on the situation.",
+          "ex": "¿Tienes que trabajar?",
+          "exEn": "Do you have to work?",
+          "blank": "Tienes que",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "tener-que-hay-que.6",
+          "fr": "Mis hijas tienen que leer.",
+          "en": "My daughters have to read.",
+          "note": "Tener que plus an infinitive names the person who has to act. Hay que plus an infinitive gives a general requirement without a subject. Deber plus an infinitive can give advice or an obligation, depending on the situation.",
+          "ex": "Mis hijas tienen que leer.",
+          "exEn": "My daughters have to read.",
+          "blank": "tienen que",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "tener-que-hay-que.7",
+          "fr": "Hay que pagar antes de entrar.",
+          "en": "You have to pay before entering.",
+          "note": "Tener que plus an infinitive names the person who has to act. Hay que plus an infinitive gives a general requirement without a subject. Deber plus an infinitive can give advice or an obligation, depending on the situation.",
+          "ex": "Hay que pagar antes de entrar.",
+          "exEn": "You have to pay before entering.",
+          "blank": "Hay que",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "tener-que-hay-que.8",
+          "fr": "Mi hermano debe descansar.",
+          "en": "My brother should rest.",
+          "note": "Tener que plus an infinitive names the person who has to act. Hay que plus an infinitive gives a general requirement without a subject. Deber plus an infinitive can give advice or an obligation, depending on the situation.",
+          "ex": "Mi hermano debe descansar.",
+          "exEn": "My brother should rest.",
+          "blank": "debe",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "tener-que-hay-que.9",
+          "fr": "Tuve que llamar a Marta.",
+          "en": "I had to call Marta.",
+          "note": "Tener que plus an infinitive names the person who has to act. Hay que plus an infinitive gives a general requirement without a subject. Deber plus an infinitive can give advice or an obligation, depending on the situation.",
+          "ex": "Tuve que llamar a Marta.",
+          "exEn": "I had to call Marta.",
+          "blank": "Tuve que",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "tener-que-hay-que.10",
+          "fr": "No tienes que venir hoy.",
+          "en": "You don't have to come today.",
+          "note": "Tener que plus an infinitive names the person who has to act. Hay que plus an infinitive gives a general requirement without a subject. Deber plus an infinitive can give advice or an obligation, depending on the situation.",
+          "ex": "No tienes que venir hoy.",
+          "exEn": "You don't have to come today.",
+          "blank": "tienes que",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "comparatives-superlatives",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "Compare two things with más or menos plus an adjective and que. For equality use tan plus an adjective and como. Mejor and peor already mean better and worse, so they do not need más. Add an article to identify the most or least in a group.",
+        "examples": [
+          {
+            "fr": "Este tren es más rápido que el otro.",
+            "en": "This train is faster than the other one.",
+            "note": "Compare two things with más or menos plus an adjective and que. For equality use tan plus an adjective and como. Mejor and peor already mean better and worse, so they do not need más. Add an article to identify the most or least in a group."
+          },
+          {
+            "fr": "Mi casa es tan grande como la tuya.",
+            "en": "My house is as big as yours.",
+            "note": "Compare two things with más or menos plus an adjective and que. For equality use tan plus an adjective and como. Mejor and peor already mean better and worse, so they do not need más. Add an article to identify the most or least in a group."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Esta sopa es mejor que la otra.",
+            "en": "This soup is better than the other one.",
+            "note": "Compare two things with más or menos plus an adjective and que. For equality use tan plus an adjective and como. Mejor and peor already mean better and worse, so they do not need más. Add an article to identify the most or least in a group."
+          }
+        ],
+        "commonMistake": "Avoid más mejor. Use mejor que for better than and el mejor or la mejor for the best."
+      },
+      "probes": [
+        {
+          "id": "comparatives-superlatives.p1",
+          "fr": "Es tan alto ___ su padre.",
+          "en": "como",
+          "ex": "Es tan alto como su padre.",
+          "exEn": "He's as tall as his father.",
+          "options": [
+            "que",
+            "de",
+            "por"
+          ]
+        },
+        {
+          "id": "comparatives-superlatives.p2",
+          "fr": "Esta mesa es más pequeña ___ aquella.",
+          "en": "que",
+          "ex": "Esta mesa es más pequeña que aquella.",
+          "exEn": "This table is smaller than that one.",
+          "options": [
+            "como",
+            "de",
+            "para"
+          ]
+        },
+        {
+          "id": "comparatives-superlatives.p3",
+          "fr": "Tengo ___ sillas como tú. (as many)",
+          "en": "tantas",
+          "ex": "Tengo tantas sillas como tú.",
+          "exEn": "I have as many chairs as you do.",
+          "options": [
+            "tanto",
+            "tanta",
+            "tan"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "comparatives-superlatives.1",
+          "fr": "Este tren es más rápido que el otro.",
+          "en": "This train is faster than the other one.",
+          "note": "Compare two things with más or menos plus an adjective and que. For equality use tan plus an adjective and como. Mejor and peor already mean better and worse, so they do not need más. Add an article to identify the most or least in a group.",
+          "ex": "Este tren es más rápido que el otro.",
+          "exEn": "This train is faster than the other one.",
+          "blank": "más rápido que",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "comparatives-superlatives.2",
+          "fr": "Mi casa es tan grande como la tuya.",
+          "en": "My house is as big as yours.",
+          "note": "Compare two things with más or menos plus an adjective and que. For equality use tan plus an adjective and como. Mejor and peor already mean better and worse, so they do not need más. Add an article to identify the most or least in a group.",
+          "ex": "Mi casa es tan grande como la tuya.",
+          "exEn": "My house is as big as yours.",
+          "blank": "tan grande como",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "comparatives-superlatives.3",
+          "fr": "Esta sopa es mejor que la otra.",
+          "en": "This soup is better than the other one.",
+          "note": "Compare two things with más or menos plus an adjective and que. For equality use tan plus an adjective and como. Mejor and peor already mean better and worse, so they do not need más. Add an article to identify the most or least in a group.",
+          "ex": "Esta sopa es mejor que la otra.",
+          "exEn": "This soup is better than the other one.",
+          "blank": "mejor que",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "comparatives-superlatives.4",
+          "fr": "Ese camino es menos largo.",
+          "en": "That route is less long.",
+          "note": "Compare two things with más or menos plus an adjective and que. For equality use tan plus an adjective and como. Mejor and peor already mean better and worse, so they do not need más. Add an article to identify the most or least in a group.",
+          "ex": "Ese camino es menos largo.",
+          "exEn": "That route is less long.",
+          "blank": "menos largo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "comparatives-superlatives.5",
+          "fr": "Ella tiene tantos libros como yo.",
+          "en": "She has as many books as I do.",
+          "note": "Compare two things with más or menos plus an adjective and que. For equality use tan plus an adjective and como. Mejor and peor already mean better and worse, so they do not need más. Add an article to identify the most or least in a group.",
+          "ex": "Ella tiene tantos libros como yo.",
+          "exEn": "She has as many books as I do.",
+          "blank": "tantos libros como",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "comparatives-superlatives.6",
+          "fr": "Mi hijo mayor tiene doce años.",
+          "en": "My older son is twelve.",
+          "note": "Compare two things with más or menos plus an adjective and que. For equality use tan plus an adjective and como. Mejor and peor already mean better and worse, so they do not need más. Add an article to identify the most or least in a group.",
+          "ex": "Mi hijo mayor tiene doce años.",
+          "exEn": "My older son is twelve.",
+          "blank": "mayor",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "comparatives-superlatives.7",
+          "fr": "Es la tienda más barata del barrio.",
+          "en": "It's the cheapest shop in the neighborhood.",
+          "note": "Compare two things with más or menos plus an adjective and que. For equality use tan plus an adjective and como. Mejor and peor already mean better and worse, so they do not need más. Add an article to identify the most or least in a group.",
+          "ex": "Es la tienda más barata del barrio.",
+          "exEn": "It's the cheapest shop in the neighborhood.",
+          "blank": "más barata",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "comparatives-superlatives.8",
+          "fr": "Mi cuarto es pequeñísimo.",
+          "en": "My room is extremely small.",
+          "note": "Compare two things with más or menos plus an adjective and que. For equality use tan plus an adjective and como. Mejor and peor already mean better and worse, so they do not need más. Add an article to identify the most or least in a group.",
+          "ex": "Mi cuarto es pequeñísimo.",
+          "exEn": "My room is extremely small.",
+          "blank": "pequeñísimo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "comparatives-superlatives.9",
+          "fr": "Hoy el servicio es peor.",
+          "en": "The service is worse today.",
+          "note": "Compare two things with más or menos plus an adjective and que. For equality use tan plus an adjective and como. Mejor and peor already mean better and worse, so they do not need más. Add an article to identify the most or least in a group.",
+          "ex": "Hoy el servicio es peor.",
+          "exEn": "The service is worse today.",
+          "blank": "peor",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "comparatives-superlatives.10",
+          "fr": "Tengo tanta agua como tú.",
+          "en": "I have as much water as you do.",
+          "note": "Compare two things with más or menos plus an adjective and que. For equality use tan plus an adjective and como. Mejor and peor already mean better and worse, so they do not need más. Add an article to identify the most or least in a group.",
+          "ex": "Tengo tanta agua como tú.",
+          "exEn": "I have as much water as you do.",
+          "blank": "tanta agua como",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "muy-vs-mucho",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "Use muy before an adjective or another adverb: muy alto, muy bien. Use mucho after a verb to say a lot. Before a noun, change mucho to match its gender and number: mucho tiempo, muchas horas.",
+        "examples": [
+          {
+            "fr": "La sopa está muy caliente.",
+            "en": "The soup is very hot.",
+            "note": "Use muy before an adjective or another adverb: muy alto, muy bien. Use mucho after a verb to say a lot. Before a noun, change mucho to match its gender and number: mucho tiempo, muchas horas."
+          },
+          {
+            "fr": "Me gusta mucho la sopa.",
+            "en": "I like the soup a lot.",
+            "note": "Use muy before an adjective or another adverb: muy alto, muy bien. Use mucho after a verb to say a lot. Before a noun, change mucho to match its gender and number: mucho tiempo, muchas horas."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Hay mucha sopa.",
+            "en": "There is a lot of soup.",
+            "note": "Use muy before an adjective or another adverb: muy alto, muy bien. Use mucho after a verb to say a lot. Before a noun, change mucho to match its gender and number: mucho tiempo, muchas horas."
+          }
+        ],
+        "commonMistake": "Muy does not change for feminine or plural nouns. In muy buenas, buenas agrees with the noun and muy stays the same."
+      },
+      "probes": [
+        {
+          "id": "muy-vs-mucho.p1",
+          "fr": "La casa es ___ bonita. (very)",
+          "en": "muy",
+          "ex": "La casa es muy bonita.",
+          "exEn": "The house is very pretty.",
+          "options": [
+            "muchos",
+            "muchas",
+            "mucha"
+          ]
+        },
+        {
+          "id": "muy-vs-mucho.p2",
+          "fr": "Tengo ___ preguntas. (many)",
+          "en": "muchas",
+          "ex": "Tengo muchas preguntas.",
+          "exEn": "I have many questions.",
+          "options": [
+            "muy",
+            "mucho",
+            "mucha"
+          ]
+        },
+        {
+          "id": "muy-vs-mucho.p3",
+          "fr": "Trabajo ___. (a lot)",
+          "en": "mucho",
+          "ex": "Últimamente trabajo mucho.",
+          "exEn": "I work a lot lately.",
+          "options": [
+            "muy",
+            "muchos",
+            "muchas"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "muy-vs-mucho.1",
+          "fr": "La sopa está muy caliente.",
+          "en": "The soup is very hot.",
+          "note": "Use muy before an adjective or another adverb: muy alto, muy bien. Use mucho after a verb to say a lot. Before a noun, change mucho to match its gender and number: mucho tiempo, muchas horas.",
+          "ex": "La sopa está muy caliente.",
+          "exEn": "The soup is very hot.",
+          "blank": "muy",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "muy-vs-mucho.2",
+          "fr": "Me gusta mucho la sopa.",
+          "en": "I like the soup a lot.",
+          "note": "Use muy before an adjective or another adverb: muy alto, muy bien. Use mucho after a verb to say a lot. Before a noun, change mucho to match its gender and number: mucho tiempo, muchas horas.",
+          "ex": "Me gusta mucho la sopa.",
+          "exEn": "I like the soup a lot.",
+          "blank": "mucho",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "muy-vs-mucho.3",
+          "fr": "Hay mucha sopa.",
+          "en": "There is a lot of soup.",
+          "note": "Use muy before an adjective or another adverb: muy alto, muy bien. Use mucho after a verb to say a lot. Before a noun, change mucho to match its gender and number: mucho tiempo, muchas horas.",
+          "ex": "Hay mucha sopa.",
+          "exEn": "There is a lot of soup.",
+          "blank": "mucha",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "muy-vs-mucho.4",
+          "fr": "Llegaron muchas personas.",
+          "en": "Many people arrived.",
+          "note": "Use muy before an adjective or another adverb: muy alto, muy bien. Use mucho after a verb to say a lot. Before a noun, change mucho to match its gender and number: mucho tiempo, muchas horas.",
+          "ex": "Llegaron muchas personas.",
+          "exEn": "Many people arrived.",
+          "blank": "muchas",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "muy-vs-mucho.5",
+          "fr": "Hablas muy bien.",
+          "en": "You speak very well.",
+          "note": "Use muy before an adjective or another adverb: muy alto, muy bien. Use mucho after a verb to say a lot. Before a noun, change mucho to match its gender and number: mucho tiempo, muchas horas.",
+          "ex": "Hablas muy bien.",
+          "exEn": "You speak very well.",
+          "blank": "muy",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "muy-vs-mucho.6",
+          "fr": "Tenemos mucho tiempo.",
+          "en": "We have a lot of time.",
+          "note": "Use muy before an adjective or another adverb: muy alto, muy bien. Use mucho after a verb to say a lot. Before a noun, change mucho to match its gender and number: mucho tiempo, muchas horas.",
+          "ex": "Tenemos mucho tiempo.",
+          "exEn": "We have a lot of time.",
+          "blank": "mucho",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "muy-vs-mucho.7",
+          "fr": "Mis amigos estudian mucho.",
+          "en": "My friends study a lot.",
+          "note": "Use muy before an adjective or another adverb: muy alto, muy bien. Use mucho after a verb to say a lot. Before a noun, change mucho to match its gender and number: mucho tiempo, muchas horas.",
+          "ex": "Mis amigos estudian mucho.",
+          "exEn": "My friends study a lot.",
+          "blank": "mucho",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "muy-vs-mucho.8",
+          "fr": "Los cuartos son muy pequeños.",
+          "en": "The rooms are very small.",
+          "note": "Use muy before an adjective or another adverb: muy alto, muy bien. Use mucho after a verb to say a lot. Before a noun, change mucho to match its gender and number: mucho tiempo, muchas horas.",
+          "ex": "Los cuartos son muy pequeños.",
+          "exEn": "The rooms are very small.",
+          "blank": "muy",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "muy-vs-mucho.9",
+          "fr": "Traigo muchos libros.",
+          "en": "I'm bringing many books.",
+          "note": "Use muy before an adjective or another adverb: muy alto, muy bien. Use mucho after a verb to say a lot. Before a noun, change mucho to match its gender and number: mucho tiempo, muchas horas.",
+          "ex": "Traigo muchos libros.",
+          "exEn": "I'm bringing many books.",
+          "blank": "muchos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "muy-vs-mucho.10",
+          "fr": "Hace mucho frío.",
+          "en": "It's very cold.",
+          "note": "Use muy before an adjective or another adverb: muy alto, muy bien. Use mucho after a verb to say a lot. Before a noun, change mucho to match its gender and number: mucho tiempo, muchas horas.",
+          "ex": "Hace mucho frío.",
+          "exEn": "It's very cold.",
+          "blank": "mucho",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "acabar-de-recent-past",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "A present form of acabar, followed by de and an infinitive, reports something that has just happened. Acabo de llegar means I have just arrived. Change acabar for the person and keep the following action in the infinitive.",
+        "examples": [
+          {
+            "fr": "Acabo de llegar.",
+            "en": "I've just arrived.",
+            "note": "A present form of acabar, followed by de and an infinitive, reports something that has just happened. Acabo de llegar means I have just arrived. Change acabar for the person and keep the following action in the infinitive."
+          },
+          {
+            "fr": "Ana acaba de salir.",
+            "en": "Ana has just gone out.",
+            "note": "A present form of acabar, followed by de and an infinitive, reports something that has just happened. Acabo de llegar means I have just arrived. Change acabar for the person and keep the following action in the infinitive."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Terminamos el trabajo ayer.",
+            "en": "We finished the work yesterday.",
+            "note": "This reports a completed event yesterday without saying it just happened."
+          }
+        ],
+        "commonMistake": "Do not drop de or conjugate the second verb. Acabamos de comer means we just ate."
+      },
+      "probes": [
+        {
+          "id": "acabar-de-recent-past.p1",
+          "fr": "Yo ___ de comprar pan. (just bought)",
+          "en": "acabo",
+          "ex": "Yo acabo de comprar pan.",
+          "exEn": "I've just bought bread.",
+          "options": [
+            "acaba",
+            "acaban",
+            "acabamos"
+          ]
+        },
+        {
+          "id": "acabar-de-recent-past.p2",
+          "fr": "Mis amigos acaban ___ venir.",
+          "en": "de",
+          "ex": "Mis amigos acaban de venir.",
+          "exEn": "My friends have just come.",
+          "options": [
+            "a",
+            "con",
+            "en"
+          ]
+        },
+        {
+          "id": "acabar-de-recent-past.p3",
+          "fr": "Acabamos de ___. (to finish)",
+          "en": "terminar",
+          "ex": "Acabamos de terminar.",
+          "exEn": "We've just finished.",
+          "options": [
+            "terminamos",
+            "terminan",
+            "terminó"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "acabar-de-recent-past.1",
+          "fr": "Acabo de llegar.",
+          "en": "I've just arrived.",
+          "note": "A present form of acabar, followed by de and an infinitive, reports something that has just happened. Acabo de llegar means I have just arrived. Change acabar for the person and keep the following action in the infinitive.",
+          "ex": "Acabo de llegar.",
+          "exEn": "I've just arrived.",
+          "blank": "Acabo de",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "acabar-de-recent-past.2",
+          "fr": "Ana acaba de salir.",
+          "en": "Ana has just gone out.",
+          "note": "A present form of acabar, followed by de and an infinitive, reports something that has just happened. Acabo de llegar means I have just arrived. Change acabar for the person and keep the following action in the infinitive.",
+          "ex": "Ana acaba de salir.",
+          "exEn": "Ana has just gone out.",
+          "blank": "acaba de",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "acabar-de-recent-past.3",
+          "fr": "Terminamos el trabajo ayer.",
+          "en": "We finished the work yesterday.",
+          "note": "This reports a completed event yesterday without saying it just happened.",
+          "ex": "Terminamos el trabajo ayer.",
+          "exEn": "We finished the work yesterday.",
+          "blank": "ayer",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "acabar-de-recent-past.4",
+          "fr": "Mis padres acaban de llamar.",
+          "en": "My parents have just called.",
+          "note": "A present form of acabar, followed by de and an infinitive, reports something that has just happened. Acabo de llegar means I have just arrived. Change acabar for the person and keep the following action in the infinitive.",
+          "ex": "Mis padres acaban de llamar.",
+          "exEn": "My parents have just called.",
+          "blank": "acaban de",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "acabar-de-recent-past.5",
+          "fr": "Acabamos de comer.",
+          "en": "We've just eaten.",
+          "note": "A present form of acabar, followed by de and an infinitive, reports something that has just happened. Acabo de llegar means I have just arrived. Change acabar for the person and keep the following action in the infinitive.",
+          "ex": "Acabamos de comer.",
+          "exEn": "We've just eaten.",
+          "blank": "Acabamos de",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "acabar-de-recent-past.6",
+          "fr": "¿Acabas de volver?",
+          "en": "Have you just come back?",
+          "note": "A present form of acabar, followed by de and an infinitive, reports something that has just happened. Acabo de llegar means I have just arrived. Change acabar for the person and keep the following action in the infinitive.",
+          "ex": "¿Acabas de volver?",
+          "exEn": "Have you just come back?",
+          "blank": "Acabas de",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "acabar-de-recent-past.7",
+          "fr": "El tren acaba de pasar.",
+          "en": "The train has just passed.",
+          "note": "A present form of acabar, followed by de and an infinitive, reports something that has just happened. Acabo de llegar means I have just arrived. Change acabar for the person and keep the following action in the infinitive.",
+          "ex": "El tren acaba de pasar.",
+          "exEn": "The train has just passed.",
+          "blank": "acaba de",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "acabar-de-recent-past.8",
+          "fr": "Acabo de ver tu mensaje.",
+          "en": "I've just seen your message.",
+          "note": "A present form of acabar, followed by de and an infinitive, reports something that has just happened. Acabo de llegar means I have just arrived. Change acabar for the person and keep the following action in the infinitive.",
+          "ex": "Acabo de ver tu mensaje.",
+          "exEn": "I've just seen your message.",
+          "blank": "Acabo de",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "acabar-de-recent-past.9",
+          "fr": "Ustedes acaban de entrar.",
+          "en": "You all have just come in.",
+          "note": "A present form of acabar, followed by de and an infinitive, reports something that has just happened. Acabo de llegar means I have just arrived. Change acabar for the person and keep the following action in the infinitive.",
+          "ex": "Ustedes acaban de entrar.",
+          "exEn": "You all have just come in.",
+          "blank": "acaban de",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "acabar-de-recent-past.10",
+          "fr": "Mi hermana acaba de pagar.",
+          "en": "My sister has just paid.",
+          "note": "A present form of acabar, followed by de and an infinitive, reports something that has just happened. Acabo de llegar means I have just arrived. Change acabar for the person and keep the following action in the infinitive.",
+          "ex": "Mi hermana acaba de pagar.",
+          "exEn": "My sister has just paid.",
+          "blank": "acaba de",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "duration-hace-desde",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "Hace dos días with a completed past verb means two days ago. Desde introduces a starting point. Desde hace introduces a duration that continues into the present. Hace dos años que vivo aquí also describes an ongoing two-year period.",
+        "examples": [
+          {
+            "fr": "Llegué hace dos días.",
+            "en": "I arrived two days ago.",
+            "note": "Hace dos días with a completed past verb means two days ago. Desde introduces a starting point. Desde hace introduces a duration that continues into the present. Hace dos años que vivo aquí also describes an ongoing two-year period."
+          },
+          {
+            "fr": "Trabajo aquí desde el lunes.",
+            "en": "I've worked here since Monday.",
+            "note": "Hace dos días with a completed past verb means two days ago. Desde introduces a starting point. Desde hace introduces a duration that continues into the present. Hace dos años que vivo aquí also describes an ongoing two-year period."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Vivo aquí desde hace dos años.",
+            "en": "I've lived here for two years.",
+            "note": "Hace dos días with a completed past verb means two days ago. Desde introduces a starting point. Desde hace introduces a duration that continues into the present. Hace dos años que vivo aquí also describes an ongoing two-year period."
+          }
+        ],
+        "commonMistake": "Choose desde el lunes for since Monday and desde hace tres días for for the past three days. A date and a length of time do different jobs."
+      },
+      "probes": [
+        {
+          "id": "duration-hace-desde.p1",
+          "fr": "Llegué ___ una hora. (an hour ago)",
+          "en": "hace",
+          "ex": "Llegué hace una hora.",
+          "exEn": "I arrived an hour ago.",
+          "options": [
+            "desde",
+            "con",
+            "a"
+          ]
+        },
+        {
+          "id": "duration-hace-desde.p2",
+          "fr": "Vivo aquí ___ 2020. (since)",
+          "en": "desde",
+          "ex": "Vivo aquí desde 2020.",
+          "exEn": "I've lived here since 2020.",
+          "options": [
+            "hace",
+            "durante",
+            "para"
+          ]
+        },
+        {
+          "id": "duration-hace-desde.p3",
+          "fr": "Trabajo aquí desde ___ cinco años.",
+          "en": "hace",
+          "ex": "Trabajo aquí desde hace cinco años.",
+          "exEn": "I've worked here for five years.",
+          "options": [
+            "que",
+            "en",
+            "a"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "duration-hace-desde.1",
+          "fr": "Llegué hace dos días.",
+          "en": "I arrived two days ago.",
+          "note": "Hace dos días with a completed past verb means two days ago. Desde introduces a starting point. Desde hace introduces a duration that continues into the present. Hace dos años que vivo aquí also describes an ongoing two-year period.",
+          "ex": "Llegué hace dos días.",
+          "exEn": "I arrived two days ago.",
+          "blank": "hace dos días",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "duration-hace-desde.2",
+          "fr": "Trabajo aquí desde el lunes.",
+          "en": "I've worked here since Monday.",
+          "note": "Hace dos días with a completed past verb means two days ago. Desde introduces a starting point. Desde hace introduces a duration that continues into the present. Hace dos años que vivo aquí also describes an ongoing two-year period.",
+          "ex": "Trabajo aquí desde el lunes.",
+          "exEn": "I've worked here since Monday.",
+          "blank": "desde el lunes",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "duration-hace-desde.3",
+          "fr": "Vivo aquí desde hace dos años.",
+          "en": "I've lived here for two years.",
+          "note": "Hace dos días with a completed past verb means two days ago. Desde introduces a starting point. Desde hace introduces a duration that continues into the present. Hace dos años que vivo aquí also describes an ongoing two-year period.",
+          "ex": "Vivo aquí desde hace dos años.",
+          "exEn": "I've lived here for two years.",
+          "blank": "desde hace dos años",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "duration-hace-desde.4",
+          "fr": "La vi hace una semana.",
+          "en": "I saw her a week ago.",
+          "note": "Hace dos días with a completed past verb means two days ago. Desde introduces a starting point. Desde hace introduces a duration that continues into the present. Hace dos años que vivo aquí also describes an ongoing two-year period.",
+          "ex": "La vi hace una semana.",
+          "exEn": "I saw her a week ago.",
+          "blank": "hace una semana",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "duration-hace-desde.5",
+          "fr": "Nos conocemos desde niños.",
+          "en": "We've known each other since childhood.",
+          "note": "Hace dos días with a completed past verb means two days ago. Desde introduces a starting point. Desde hace introduces a duration that continues into the present. Hace dos años que vivo aquí also describes an ongoing two-year period.",
+          "ex": "Nos conocemos desde niños.",
+          "exEn": "We've known each other since childhood.",
+          "blank": "desde niños",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "duration-hace-desde.6",
+          "fr": "Hace tres meses que estudio español.",
+          "en": "I've been studying Spanish for three months.",
+          "note": "Hace dos días with a completed past verb means two days ago. Desde introduces a starting point. Desde hace introduces a duration that continues into the present. Hace dos años que vivo aquí also describes an ongoing two-year period.",
+          "ex": "Hace tres meses que estudio español.",
+          "exEn": "I've been studying Spanish for three months.",
+          "blank": "Hace tres meses que",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "duration-hace-desde.7",
+          "fr": "No lo veo desde enero.",
+          "en": "I haven't seen him since January.",
+          "note": "Hace dos días with a completed past verb means two days ago. Desde introduces a starting point. Desde hace introduces a duration that continues into the present. Hace dos años que vivo aquí also describes an ongoing two-year period.",
+          "ex": "No lo veo desde enero.",
+          "exEn": "I haven't seen him since January.",
+          "blank": "desde enero",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "duration-hace-desde.8",
+          "fr": "Salieron hace un momento.",
+          "en": "They went out a moment ago.",
+          "note": "Hace dos días with a completed past verb means two days ago. Desde introduces a starting point. Desde hace introduces a duration that continues into the present. Hace dos años que vivo aquí also describes an ongoing two-year period.",
+          "ex": "Salieron hace un momento.",
+          "exEn": "They went out a moment ago.",
+          "blank": "hace un momento",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "duration-hace-desde.9",
+          "fr": "Espero desde las ocho.",
+          "en": "I've been waiting since eight.",
+          "note": "Hace dos días with a completed past verb means two days ago. Desde introduces a starting point. Desde hace introduces a duration that continues into the present. Hace dos años que vivo aquí also describes an ongoing two-year period.",
+          "ex": "Espero desde las ocho.",
+          "exEn": "I've been waiting since eight.",
+          "blank": "desde las ocho",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "duration-hace-desde.10",
+          "fr": "Mi tía vive aquí desde hace poco.",
+          "en": "My aunt has lived here for a short time.",
+          "note": "Hace dos días with a completed past verb means two days ago. Desde introduces a starting point. Desde hace introduces a duration that continues into the present. Hace dos años que vivo aquí also describes an ongoing two-year period.",
+          "ex": "Mi tía vive aquí desde hace poco.",
+          "exEn": "My aunt has lived here for a short time.",
+          "blank": "desde hace poco",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "indefinite-and-negative-words",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "Algo means something and nada means nothing. Alguien means someone and nadie means nobody. If a negative word follows the verb, normally put no before the verb too. If the negative word comes first, omit that no.",
+        "examples": [
+          {
+            "fr": "No hay nada aquí.",
+            "en": "There's nothing here.",
+            "note": "Algo means something and nada means nothing. Alguien means someone and nadie means nobody. If a negative word follows the verb, normally put no before the verb too. If the negative word comes first, omit that no."
+          },
+          {
+            "fr": "Nadie vino ayer.",
+            "en": "Nobody came yesterday.",
+            "note": "Algo means something and nada means nothing. Alguien means someone and nadie means nobody. If a negative word follows the verb, normally put no before the verb too. If the negative word comes first, omit that no."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "¿Hay algo para comer?",
+            "en": "Is there something to eat?",
+            "note": "Algo means something and nada means nothing. Alguien means someone and nadie means nobody. If a negative word follows the verb, normally put no before the verb too. If the negative word comes first, omit that no."
+          }
+        ],
+        "commonMistake": "No vino nadie and Nadie vino both mean nobody came. The two negative words in the first version do not make it positive."
+      },
+      "probes": [
+        {
+          "id": "indefinite-and-negative-words.p1",
+          "fr": "No veo a ___. (anyone)",
+          "en": "nadie",
+          "ex": "No veo a nadie en la calle.",
+          "exEn": "I don't see anyone on the street.",
+          "options": [
+            "todos",
+            "esa",
+            "ambos"
+          ]
+        },
+        {
+          "id": "indefinite-and-negative-words.p2",
+          "fr": "___ vino. (Nobody came.)",
+          "en": "Nadie",
+          "ex": "Nadie vino a la fiesta.",
+          "exEn": "Nobody came to the party.",
+          "options": [
+            "Alguien",
+            "Siempre",
+            "También"
+          ]
+        },
+        {
+          "id": "indefinite-and-negative-words.p3",
+          "fr": "No queda ___. (nothing is left)",
+          "en": "nada",
+          "ex": "No queda nada de pan.",
+          "exEn": "There's no bread left at all.",
+          "options": [
+            "algo",
+            "todo",
+            "alguien"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "indefinite-and-negative-words.1",
+          "fr": "No hay nada aquí.",
+          "en": "There's nothing here.",
+          "note": "Algo means something and nada means nothing. Alguien means someone and nadie means nobody. If a negative word follows the verb, normally put no before the verb too. If the negative word comes first, omit that no.",
+          "ex": "No hay nada aquí.",
+          "exEn": "There's nothing here.",
+          "blank": "nada",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "indefinite-and-negative-words.2",
+          "fr": "Nadie vino ayer.",
+          "en": "Nobody came yesterday.",
+          "note": "Algo means something and nada means nothing. Alguien means someone and nadie means nobody. If a negative word follows the verb, normally put no before the verb too. If the negative word comes first, omit that no.",
+          "ex": "Nadie vino ayer.",
+          "exEn": "Nobody came yesterday.",
+          "blank": "Nadie",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "indefinite-and-negative-words.3",
+          "fr": "¿Hay algo para comer?",
+          "en": "Is there something to eat?",
+          "note": "Algo means something and nada means nothing. Alguien means someone and nadie means nobody. If a negative word follows the verb, normally put no before the verb too. If the negative word comes first, omit that no.",
+          "ex": "¿Hay algo para comer?",
+          "exEn": "Is there something to eat?",
+          "blank": "algo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "indefinite-and-negative-words.4",
+          "fr": "Alguien llamó esta mañana.",
+          "en": "Someone called this morning.",
+          "note": "Algo means something and nada means nothing. Alguien means someone and nadie means nobody. If a negative word follows the verb, normally put no before the verb too. If the negative word comes first, omit that no.",
+          "ex": "Alguien llamó esta mañana.",
+          "exEn": "Someone called this morning.",
+          "blank": "Alguien",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "indefinite-and-negative-words.5",
+          "fr": "No conozco a nadie allí.",
+          "en": "I don't know anyone there.",
+          "note": "Algo means something and nada means nothing. Alguien means someone and nadie means nobody. If a negative word follows the verb, normally put no before the verb too. If the negative word comes first, omit that no.",
+          "ex": "No conozco a nadie allí.",
+          "exEn": "I don't know anyone there.",
+          "blank": "nadie",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "indefinite-and-negative-words.6",
+          "fr": "Nunca salimos tarde.",
+          "en": "We never go out late.",
+          "note": "Algo means something and nada means nothing. Alguien means someone and nadie means nobody. If a negative word follows the verb, normally put no before the verb too. If the negative word comes first, omit that no.",
+          "ex": "Nunca salimos tarde.",
+          "exEn": "We never go out late.",
+          "blank": "Nunca",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "indefinite-and-negative-words.7",
+          "fr": "No tengo ningún mensaje.",
+          "en": "I don't have any messages.",
+          "note": "Algo means something and nada means nothing. Alguien means someone and nadie means nobody. If a negative word follows the verb, normally put no before the verb too. If the negative word comes first, omit that no.",
+          "ex": "No tengo ningún mensaje.",
+          "exEn": "I don't have any messages.",
+          "blank": "ningún",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "indefinite-and-negative-words.8",
+          "fr": "¿Tienes alguna pregunta más?",
+          "en": "Do you have another question?",
+          "note": "Algo means something and nada means nothing. Alguien means someone and nadie means nobody. If a negative word follows the verb, normally put no before the verb too. If the negative word comes first, omit that no.",
+          "ex": "¿Tienes alguna pregunta más?",
+          "exEn": "Do you have another question?",
+          "blank": "alguna",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "indefinite-and-negative-words.9",
+          "fr": "Ya no vivo en esa calle.",
+          "en": "I no longer live on that street.",
+          "note": "Algo means something and nada means nothing. Alguien means someone and nadie means nobody. If a negative word follows the verb, normally put no before the verb too. If the negative word comes first, omit that no.",
+          "ex": "Ya no vivo en esa calle.",
+          "exEn": "I no longer live on that street.",
+          "blank": "Ya no",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "indefinite-and-negative-words.10",
+          "fr": "Todavía no he comido.",
+          "en": "I haven't eaten yet.",
+          "note": "Algo means something and nada means nothing. Alguien means someone and nadie means nobody. If a negative word follows the verb, normally put no before the verb too. If the negative word comes first, omit that no.",
+          "ex": "Todavía no he comido.",
+          "exEn": "I haven't eaten yet.",
+          "blank": "Todavía no",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "por-para-basic",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "Para can mark who receives something, a purpose, a destination or a deadline. Por can mark a reason, a route or an exchange. Compare un regalo para Ana, a gift for Ana, with gracias por el regalo, thanks for the gift.",
+        "examples": [
+          {
+            "fr": "Este regalo es para ti.",
+            "en": "This gift is for you.",
+            "note": "Para can mark who receives something, a purpose, a destination or a deadline. Por can mark a reason, a route or an exchange. Compare un regalo para Ana, a gift for Ana, with gracias por el regalo, thanks for the gift."
+          },
+          {
+            "fr": "Gracias por el libro.",
+            "en": "Thanks for the book.",
+            "note": "Para can mark who receives something, a purpose, a destination or a deadline. Por can mark a reason, a route or an exchange. Compare un regalo para Ana, a gift for Ana, with gracias por el regalo, thanks for the gift."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Caminamos por el centro.",
+            "en": "We walk through downtown.",
+            "note": "Para can mark who receives something, a purpose, a destination or a deadline. Por can mark a reason, a route or an exchange. Compare un regalo para Ana, a gift for Ana, with gracias por el regalo, thanks for the gift."
+          }
+        ],
+        "commonMistake": "English for can point to either relationship. Decide whether the phrase answers for whom or for what reason."
+      },
+      "probes": [
+        {
+          "id": "por-para-basic.p1",
+          "fr": "Gracias ___ su ayuda.",
+          "en": "por",
+          "ex": "Gracias por su ayuda hoy.",
+          "exEn": "Thank you for your help today.",
+          "options": [
+            "para",
+            "sin",
+            "hacia"
+          ]
+        },
+        {
+          "id": "por-para-basic.p2",
+          "fr": "El pedido es ___ mañana. (deadline)",
+          "en": "para",
+          "ex": "El pedido es para mañana.",
+          "exEn": "The order is for tomorrow.",
+          "options": [
+            "sin",
+            "entre",
+            "por qué"
+          ]
+        },
+        {
+          "id": "por-para-basic.p3",
+          "fr": "Pagué diez pesos ___ el pan. (in exchange for)",
+          "en": "por",
+          "ex": "Pagué diez pesos por el pan.",
+          "exEn": "I paid ten pesos for the bread.",
+          "options": [
+            "desde",
+            "hasta",
+            "hacia"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "por-para-basic.1",
+          "fr": "Este regalo es para ti.",
+          "en": "This gift is for you.",
+          "note": "Para can mark who receives something, a purpose, a destination or a deadline. Por can mark a reason, a route or an exchange. Compare un regalo para Ana, a gift for Ana, with gracias por el regalo, thanks for the gift.",
+          "ex": "Este regalo es para ti.",
+          "exEn": "This gift is for you.",
+          "blank": "para",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "por-para-basic.2",
+          "fr": "Gracias por el libro.",
+          "en": "Thanks for the book.",
+          "note": "Para can mark who receives something, a purpose, a destination or a deadline. Por can mark a reason, a route or an exchange. Compare un regalo para Ana, a gift for Ana, with gracias por el regalo, thanks for the gift.",
+          "ex": "Gracias por el libro.",
+          "exEn": "Thanks for the book.",
+          "blank": "por",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "por-para-basic.3",
+          "fr": "Caminamos por el centro.",
+          "en": "We walk through downtown.",
+          "note": "Para can mark who receives something, a purpose, a destination or a deadline. Por can mark a reason, a route or an exchange. Compare un regalo para Ana, a gift for Ana, with gracias por el regalo, thanks for the gift.",
+          "ex": "Caminamos por el centro.",
+          "exEn": "We walk through downtown.",
+          "blank": "por",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "por-para-basic.4",
+          "fr": "Estudio para aprender.",
+          "en": "I study in order to learn.",
+          "note": "Para can mark who receives something, a purpose, a destination or a deadline. Por can mark a reason, a route or an exchange. Compare un regalo para Ana, a gift for Ana, with gracias por el regalo, thanks for the gift.",
+          "ex": "Estudio para aprender.",
+          "exEn": "I study in order to learn.",
+          "blank": "para",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "por-para-basic.5",
+          "fr": "La tarea es para mañana.",
+          "en": "The homework is due tomorrow.",
+          "note": "Para can mark who receives something, a purpose, a destination or a deadline. Por can mark a reason, a route or an exchange. Compare un regalo para Ana, a gift for Ana, with gracias por el regalo, thanks for the gift.",
+          "ex": "La tarea es para mañana.",
+          "exEn": "The homework is due tomorrow.",
+          "blank": "para",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "por-para-basic.6",
+          "fr": "Cambié mi silla por esa mesa.",
+          "en": "I traded my chair for that table.",
+          "note": "Para can mark who receives something, a purpose, a destination or a deadline. Por can mark a reason, a route or an exchange. Compare un regalo para Ana, a gift for Ana, with gracias por el regalo, thanks for the gift.",
+          "ex": "Cambié mi silla por esa mesa.",
+          "exEn": "I traded my chair for that table.",
+          "blank": "por",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "por-para-basic.7",
+          "fr": "Salimos para Lima.",
+          "en": "We're leaving for Lima.",
+          "note": "Para can mark who receives something, a purpose, a destination or a deadline. Por can mark a reason, a route or an exchange. Compare un regalo para Ana, a gift for Ana, with gracias por el regalo, thanks for the gift.",
+          "ex": "Salimos para Lima.",
+          "exEn": "We're leaving for Lima.",
+          "blank": "para",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "por-para-basic.8",
+          "fr": "Lo hice por mi hija.",
+          "en": "I did it for my daughter's sake.",
+          "note": "Para can mark who receives something, a purpose, a destination or a deadline. Por can mark a reason, a route or an exchange. Compare un regalo para Ana, a gift for Ana, with gracias por el regalo, thanks for the gift.",
+          "ex": "Lo hice por mi hija.",
+          "exEn": "I did it for my daughter's sake.",
+          "blank": "por",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "por-para-basic.9",
+          "fr": "Trabaja por la mañana.",
+          "en": "She works in the morning.",
+          "note": "Para can mark who receives something, a purpose, a destination or a deadline. Por can mark a reason, a route or an exchange. Compare un regalo para Ana, a gift for Ana, with gracias por el regalo, thanks for the gift.",
+          "ex": "Trabaja por la mañana.",
+          "exEn": "She works in the morning.",
+          "blank": "por",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "por-para-basic.10",
+          "fr": "¿Es para mí la carta?",
+          "en": "Is the letter for me?",
+          "note": "Para can mark who receives something, a purpose, a destination or a deadline. Por can mark a reason, a route or an exchange. Compare un regalo para Ana, a gift for Ana, with gracias por el regalo, thanks for the gift.",
+          "ex": "¿Es para mí la carta?",
+          "exEn": "Is the letter for me?",
+          "blank": "para",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "relative-que-donde",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "Use que to attach information to a person or thing, and donde to say where something happens. These relative words carry no written accent. Compare el lugar donde vivo with the question ¿Dónde vives?",
+        "examples": [
+          {
+            "fr": "La carta que escribí está aquí.",
+            "en": "The letter I wrote is here.",
+            "note": "Use que to attach information to a person or thing, and donde to say where something happens. These relative words carry no written accent. Compare el lugar donde vivo with the question ¿Dónde vives?"
+          },
+          {
+            "fr": "Esta es la casa donde nací.",
+            "en": "This is the house where I was born.",
+            "note": "Use que to attach information to a person or thing, and donde to say where something happens. These relative words carry no written accent. Compare el lugar donde vivo with the question ¿Dónde vives?"
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "¿Dónde nació Ana?",
+            "en": "Where was Ana born?",
+            "note": "The accent belongs on the question word in a question."
+          }
+        ],
+        "commonMistake": "When you mean the house where she lives, use donde without an accent. The accented form dónde introduces a direct or indirect question about place."
+      },
+      "probes": [
+        {
+          "id": "relative-que-donde.p1",
+          "fr": "El libro ___ compré es nuevo.",
+          "en": "que",
+          "ex": "El libro que compré es nuevo.",
+          "exEn": "The book I bought is new.",
+          "options": [
+            "dónde",
+            "qué",
+            "cuando"
+          ]
+        },
+        {
+          "id": "relative-que-donde.p2",
+          "fr": "Esta es la plaza ___ jugaba. (where)",
+          "en": "donde",
+          "ex": "Esta es la plaza donde jugaba.",
+          "exEn": "This is the square where I used to play.",
+          "options": [
+            "qué",
+            "cuál",
+            "por qué"
+          ]
+        },
+        {
+          "id": "relative-que-donde.p3",
+          "fr": "Una pregunta: «¿___ vives?» (where)",
+          "en": "Dónde",
+          "ex": "¿Dónde vives ahora?",
+          "exEn": "Where do you live now?",
+          "options": [
+            "Donde",
+            "Que",
+            "Quien"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "relative-que-donde.1",
+          "fr": "La carta que escribí está aquí.",
+          "en": "The letter I wrote is here.",
+          "note": "Use que to attach information to a person or thing, and donde to say where something happens. These relative words carry no written accent. Compare el lugar donde vivo with the question ¿Dónde vives?",
+          "ex": "La carta que escribí está aquí.",
+          "exEn": "The letter I wrote is here.",
+          "blank": "que",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relative-que-donde.2",
+          "fr": "Esta es la casa donde nací.",
+          "en": "This is the house where I was born.",
+          "note": "Use que to attach information to a person or thing, and donde to say where something happens. These relative words carry no written accent. Compare el lugar donde vivo with the question ¿Dónde vives?",
+          "ex": "Esta es la casa donde nací.",
+          "exEn": "This is the house where I was born.",
+          "blank": "donde",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relative-que-donde.3",
+          "fr": "¿Dónde nació Ana?",
+          "en": "Where was Ana born?",
+          "note": "The accent belongs on the question word in a question.",
+          "ex": "¿Dónde nació Ana?",
+          "exEn": "Where was Ana born?",
+          "blank": "Dónde",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relative-que-donde.4",
+          "fr": "Conozco a la persona que llamó.",
+          "en": "I know the person who called.",
+          "note": "Use que to attach information to a person or thing, and donde to say where something happens. These relative words carry no written accent. Compare el lugar donde vivo with the question ¿Dónde vives?",
+          "ex": "Conozco a la persona que llamó.",
+          "exEn": "I know the person who called.",
+          "blank": "que",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relative-que-donde.5",
+          "fr": "Me gusta el libro que lees.",
+          "en": "I like the book you're reading.",
+          "note": "Use que to attach information to a person or thing, and donde to say where something happens. These relative words carry no written accent. Compare el lugar donde vivo with the question ¿Dónde vives?",
+          "ex": "Me gusta el libro que lees.",
+          "exEn": "I like the book you're reading.",
+          "blank": "que",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relative-que-donde.6",
+          "fr": "Esa es la calle donde crecí.",
+          "en": "That's the street where I grew up.",
+          "note": "Use que to attach information to a person or thing, and donde to say where something happens. These relative words carry no written accent. Compare el lugar donde vivo with the question ¿Dónde vives?",
+          "ex": "Esa es la calle donde crecí.",
+          "exEn": "That's the street where I grew up.",
+          "blank": "donde",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relative-que-donde.7",
+          "fr": "La comida que preparaste está rica.",
+          "en": "The food you made is delicious.",
+          "note": "Use que to attach information to a person or thing, and donde to say where something happens. These relative words carry no written accent. Compare el lugar donde vivo with the question ¿Dónde vives?",
+          "ex": "La comida que preparaste está rica.",
+          "exEn": "The food you made is delicious.",
+          "blank": "que",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relative-que-donde.8",
+          "fr": "La ciudad donde vivo es pequeña.",
+          "en": "The city where I live is small.",
+          "note": "Use que to attach information to a person or thing, and donde to say where something happens. These relative words carry no written accent. Compare el lugar donde vivo with the question ¿Dónde vives?",
+          "ex": "La ciudad donde vivo es pequeña.",
+          "exEn": "The city where I live is small.",
+          "blank": "donde",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relative-que-donde.9",
+          "fr": "Busca el papel que falta.",
+          "en": "Look for the paper that's missing.",
+          "note": "Use que to attach information to a person or thing, and donde to say where something happens. These relative words carry no written accent. Compare el lugar donde vivo with the question ¿Dónde vives?",
+          "ex": "Busca el papel que falta.",
+          "exEn": "Look for the paper that's missing.",
+          "blank": "que",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relative-que-donde.10",
+          "fr": "Volví a la escuela donde estudié.",
+          "en": "I went back to the school where I studied.",
+          "note": "Use que to attach information to a person or thing, and donde to say where something happens. These relative words carry no written accent. Compare el lugar donde vivo with the question ¿Dónde vives?",
+          "ex": "Volví a la escuela donde estudié.",
+          "exEn": "I went back to the school where I studied.",
+          "blank": "donde",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "adverbs-mente",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "Form many adverbs of manner by adding -mente to the feminine singular adjective, or its single shared form. Rápida becomes rápidamente and normal becomes normalmente. Keep an accent already written on the base adjective.",
+        "examples": [
+          {
+            "fr": "Salió rápidamente.",
+            "en": "She left quickly.",
+            "note": "Form many adverbs of manner by adding -mente to the feminine singular adjective, or its single shared form. Rápida becomes rápidamente and normal becomes normalmente. Keep an accent already written on the base adjective."
+          },
+          {
+            "fr": "Habló claramente.",
+            "en": "He spoke clearly.",
+            "note": "Form many adverbs of manner by adding -mente to the feminine singular adjective, or its single shared form. Rápida becomes rápidamente and normal becomes normalmente. Keep an accent already written on the base adjective."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Normalmente vuelvo temprano.",
+            "en": "I normally come back early.",
+            "note": "Form many adverbs of manner by adding -mente to the feminine singular adjective, or its single shared form. Rápida becomes rápidamente and normal becomes normalmente. Keep an accent already written on the base adjective."
+          }
+        ],
+        "commonMistake": "The adverb does not agree with a noun. Rápidamente stays the same regardless of who moves quickly."
+      },
+      "probes": [
+        {
+          "id": "adverbs-mente.p1",
+          "fr": "De rápida se forma ___.",
+          "en": "rápidamente",
+          "ex": "La niña lee rápidamente.",
+          "exEn": "The girl reads quickly.",
+          "options": [
+            "rápidomente",
+            "rapidamente",
+            "rápidasmente"
+          ]
+        },
+        {
+          "id": "adverbs-mente.p2",
+          "fr": "De normal se forma ___.",
+          "en": "normalmente",
+          "ex": "Ella llega normalmente a las seis.",
+          "exEn": "She normally arrives at six.",
+          "options": [
+            "normalamente",
+            "normalmentea",
+            "normalesmente"
+          ]
+        },
+        {
+          "id": "adverbs-mente.p3",
+          "fr": "Completa con el adverbio de fácil: lo hice ___.",
+          "en": "fácilmente",
+          "ex": "Lo hice fácilmente.",
+          "exEn": "I did it easily.",
+          "options": [
+            "facilmente",
+            "fácilas",
+            "fácilesmente"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "adverbs-mente.1",
+          "fr": "Salió rápidamente.",
+          "en": "She left quickly.",
+          "note": "Form many adverbs of manner by adding -mente to the feminine singular adjective, or its single shared form. Rápida becomes rápidamente and normal becomes normalmente. Keep an accent already written on the base adjective.",
+          "ex": "Salió rápidamente.",
+          "exEn": "She left quickly.",
+          "blank": "rápidamente",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adverbs-mente.2",
+          "fr": "Habló claramente.",
+          "en": "He spoke clearly.",
+          "note": "Form many adverbs of manner by adding -mente to the feminine singular adjective, or its single shared form. Rápida becomes rápidamente and normal becomes normalmente. Keep an accent already written on the base adjective.",
+          "ex": "Habló claramente.",
+          "exEn": "He spoke clearly.",
+          "blank": "claramente",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adverbs-mente.3",
+          "fr": "Normalmente vuelvo temprano.",
+          "en": "I normally come back early.",
+          "note": "Form many adverbs of manner by adding -mente to the feminine singular adjective, or its single shared form. Rápida becomes rápidamente and normal becomes normalmente. Keep an accent already written on the base adjective.",
+          "ex": "Normalmente vuelvo temprano.",
+          "exEn": "I normally come back early.",
+          "blank": "Normalmente",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adverbs-mente.4",
+          "fr": "Abre la caja lentamente.",
+          "en": "She opens the box slowly.",
+          "note": "Form many adverbs of manner by adding -mente to the feminine singular adjective, or its single shared form. Rápida becomes rápidamente and normal becomes normalmente. Keep an accent already written on the base adjective.",
+          "ex": "Abre la caja lentamente.",
+          "exEn": "She opens the box slowly.",
+          "blank": "lentamente",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adverbs-mente.5",
+          "fr": "Respondió correctamente.",
+          "en": "He answered correctly.",
+          "note": "Form many adverbs of manner by adding -mente to the feminine singular adjective, or its single shared form. Rápida becomes rápidamente and normal becomes normalmente. Keep an accent already written on the base adjective.",
+          "ex": "Respondió correctamente.",
+          "exEn": "He answered correctly.",
+          "blank": "correctamente",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adverbs-mente.6",
+          "fr": "Fácilmente encontramos la casa.",
+          "en": "We easily found the house.",
+          "note": "Form many adverbs of manner by adding -mente to the feminine singular adjective, or its single shared form. Rápida becomes rápidamente and normal becomes normalmente. Keep an accent already written on the base adjective.",
+          "ex": "Fácilmente encontramos la casa.",
+          "exEn": "We easily found the house.",
+          "blank": "Fácilmente",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adverbs-mente.7",
+          "fr": "Llegaron exactamente a las dos.",
+          "en": "They arrived at exactly two.",
+          "note": "Form many adverbs of manner by adding -mente to the feminine singular adjective, or its single shared form. Rápida becomes rápidamente and normal becomes normalmente. Keep an accent already written on the base adjective.",
+          "ex": "Llegaron exactamente a las dos.",
+          "exEn": "They arrived at exactly two.",
+          "blank": "exactamente",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adverbs-mente.8",
+          "fr": "Vive tranquilamente.",
+          "en": "She lives peacefully.",
+          "note": "Form many adverbs of manner by adding -mente to the feminine singular adjective, or its single shared form. Rápida becomes rápidamente and normal becomes normalmente. Keep an accent already written on the base adjective.",
+          "ex": "Vive tranquilamente.",
+          "exEn": "She lives peacefully.",
+          "blank": "tranquilamente",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adverbs-mente.9",
+          "fr": "Lo dijo amablemente.",
+          "en": "He said it kindly.",
+          "note": "Form many adverbs of manner by adding -mente to the feminine singular adjective, or its single shared form. Rápida becomes rápidamente and normal becomes normalmente. Keep an accent already written on the base adjective.",
+          "ex": "Lo dijo amablemente.",
+          "exEn": "He said it kindly.",
+          "blank": "amablemente",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adverbs-mente.10",
+          "fr": "Realmente no sé.",
+          "en": "I really don't know.",
+          "note": "Form many adverbs of manner by adding -mente to the feminine singular adjective, or its single shared form. Rápida becomes rápidamente and normal becomes normalmente. Keep an accent already written on the base adjective.",
+          "ex": "Realmente no sé.",
+          "exEn": "I really don't know.",
+          "blank": "Realmente",
+          "alts": [],
+          "testable": true
+        }
+      ]
     }
   ]
 }

@@ -6738,6 +6738,742 @@
           "mode": "recognition"
         }
       ]
+    },
+    {
+      "id": "pure-vowels",
+      "level": "A1",
+      "category": "pronunciation",
+      "teaching": {
+        "rule": "Give each Italian syllable its vowel. In the reference pronunciation an unstressed final vowel stays audible, so preserve the last vowel of words such as pane. A, e, i, o and u are the five vowel letters. Stressed e and o can each have more than one quality.",
+        "examples": [
+          {
+            "fr": "Mangio il pane.",
+            "en": "I eat bread.",
+            "note": "The final e remains audible."
+          },
+          {
+            "fr": "Qui vendono diversi pani.",
+            "en": "They sell different kinds of bread here.",
+            "note": "Final i distinguishes pani from pane."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Oggi si vede la luna.",
+            "en": "The moon is visible today.",
+            "note": "Finish luna with an a sound."
+          }
+        ],
+        "commonMistake": "Do not turn every unstressed vowel into the weak sound at the start of English “about.” Keep the written final vowel distinct, especially when it marks number."
+      },
+      "items": [
+        {
+          "id": "pure-vowels.1",
+          "fr": "pane",
+          "en": "bread as a pronunciation example",
+          "note": "The final e remains audible.",
+          "ex": "Mangio il pane.",
+          "exEn": "I eat bread.",
+          "blank": "pane",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "pure-vowels.2",
+          "fr": "pani",
+          "en": "loaves or types of bread",
+          "note": "Final i distinguishes pani from pane.",
+          "ex": "Qui vendono diversi pani.",
+          "exEn": "They sell different kinds of bread here.",
+          "blank": "pani",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "pure-vowels.3",
+          "fr": "luna",
+          "en": "moon",
+          "note": "Finish luna with an a sound.",
+          "ex": "Oggi si vede la luna.",
+          "exEn": "The moon is visible today.",
+          "blank": "luna",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "pure-vowels.4",
+          "fr": "sole",
+          "en": "sun",
+          "note": "Keep the e of the second syllable.",
+          "ex": "Oggi c’è il sole.",
+          "exEn": "The sun is out today.",
+          "blank": "sole",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "pure-vowels.5",
+          "fr": "vino",
+          "en": "wine",
+          "note": "Keep the final o audible.",
+          "ex": "Il vino è sul tavolo.",
+          "exEn": "The wine is on the table.",
+          "blank": "vino",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "pure-vowels.6",
+          "fr": "amica",
+          "en": "female friend",
+          "note": "The beginning and ending of amica each contain a full a.",
+          "ex": "Lina è una mia amica.",
+          "exEn": "Lina is a friend of mine.",
+          "blank": "amica",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "pure-vowels.7",
+          "fr": "musica",
+          "en": "music",
+          "note": "The final syllable ca still has a clear vowel.",
+          "ex": "Ascolto musica in camera.",
+          "exEn": "I listen to music in my room.",
+          "blank": "musica",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "pure-vowels.8",
+          "fr": "foto",
+          "en": "photo",
+          "note": "An unstressed final o stays audible even though foto is feminine.",
+          "ex": "Guardo la foto.",
+          "exEn": "I'm looking at the photo.",
+          "blank": "foto",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "pure-vowels.9",
+          "fr": "uno",
+          "en": "one",
+          "note": "Keep u distinct from the final o.",
+          "ex": "Ne prendo uno.",
+          "exEn": "I'll take one.",
+          "blank": "uno",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "pure-vowels.10",
+          "fr": "domani",
+          "en": "tomorrow",
+          "note": "Let the final i be heard.",
+          "ex": "Passa da me domani.",
+          "exEn": "Come by my place tomorrow.",
+          "blank": "domani",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "pure-vowels.p1",
+          "fr": "Scegli la risposta.",
+          "en": "e",
+          "ex": "Compro del pane.",
+          "exEn": "I buy some bread.",
+          "options": [
+            "a",
+            "o",
+            "u"
+          ],
+          "mode": "recognition",
+          "ask": "Which vowel letter ends pane?"
+        },
+        {
+          "id": "pure-vowels.p2",
+          "fr": "Il fornaio prepara diversi pani.",
+          "en": "final e becomes i",
+          "ex": "Il fornaio prepara diversi pani.",
+          "exEn": "The baker makes different kinds of bread.",
+          "options": [
+            "final e becomes a",
+            "initial p becomes b",
+            "the last vowel is silent"
+          ],
+          "mode": "recognition",
+          "ask": "Compare pane and pani. Which change signals the plural here?"
+        },
+        {
+          "id": "pure-vowels.p3",
+          "fr": "Scegli la risposta.",
+          "en": "i",
+          "ex": "Ci penso domani.",
+          "exEn": "I'll think about it tomorrow.",
+          "options": [
+            "e",
+            "a",
+            "o"
+          ],
+          "mode": "recognition",
+          "ask": "Which final vowel should remain audible in domani?"
+        }
+      ]
+    },
+    {
+      "id": "double-consonants",
+      "level": "A1",
+      "category": "pronunciation",
+      "teaching": {
+        "rule": "One consonant letter and two can distinguish Italian words. In the reference pronunciation, hold the doubled consonant longer: pala means shovel and palla means ball. Practice the difference inside the word while keeping the surrounding vowels clear.",
+        "examples": [
+          {
+            "fr": "Passami la pala.",
+            "en": "Pass me the shovel.",
+            "note": "Pala has a single l."
+          },
+          {
+            "fr": "Lancia la palla.",
+            "en": "Throw the ball.",
+            "note": "The longer ll distinguishes palla from pala."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Il biglietto è caro.",
+            "en": "The ticket is expensive.",
+            "note": "Caro has a single r between vowels."
+          }
+        ],
+        "commonMistake": "Do not add an extra vowel between the two letters of a double consonant. It is one longer consonant, not two syllables."
+      },
+      "items": [
+        {
+          "id": "double-consonants.1",
+          "fr": "pala",
+          "en": "shovel",
+          "note": "Pala has a single l.",
+          "ex": "Passami la pala.",
+          "exEn": "Pass me the shovel.",
+          "blank": "pala",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "double-consonants.2",
+          "fr": "palla",
+          "en": "ball",
+          "note": "The longer ll distinguishes palla from pala.",
+          "ex": "Lancia la palla.",
+          "exEn": "Throw the ball.",
+          "blank": "palla",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "double-consonants.3",
+          "fr": "caro",
+          "en": "dear or expensive",
+          "note": "Caro has a single r between vowels.",
+          "ex": "Il biglietto è caro.",
+          "exEn": "The ticket is expensive.",
+          "blank": "caro",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "double-consonants.4",
+          "fr": "carro",
+          "en": "cart",
+          "note": "Carro has a longer rr than caro.",
+          "ex": "Il carro è pieno di legna.",
+          "exEn": "The cart is full of wood.",
+          "blank": "carro",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "double-consonants.5",
+          "fr": "sete",
+          "en": "thirst",
+          "note": "Sete has a single t.",
+          "ex": "Ho sete dopo la corsa.",
+          "exEn": "I'm thirsty after the run.",
+          "blank": "sete",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "double-consonants.6",
+          "fr": "sette",
+          "en": "seven",
+          "note": "Sette contains a long tt.",
+          "ex": "Siamo in sette.",
+          "exEn": "There are seven of us.",
+          "blank": "sette",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "double-consonants.7",
+          "fr": "nono",
+          "en": "ninth",
+          "note": "Nono has two short n sounds separated by a vowel.",
+          "ex": "Abita al nono piano.",
+          "exEn": "He lives on the ninth floor.",
+          "blank": "nono",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "double-consonants.8",
+          "fr": "nonno",
+          "en": "grandfather",
+          "note": "The middle nn is long.",
+          "ex": "Mio nonno legge.",
+          "exEn": "My grandfather is reading.",
+          "blank": "nonno",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "double-consonants.9",
+          "fr": "note",
+          "en": "notes",
+          "note": "Note has a single t.",
+          "ex": "Leggo le note.",
+          "exEn": "I read the notes.",
+          "blank": "note",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "double-consonants.10",
+          "fr": "notte",
+          "en": "night",
+          "note": "Notte has a double tt.",
+          "ex": "È già notte.",
+          "exEn": "It's already night.",
+          "blank": "notte",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "double-consonants.p1",
+          "fr": "Scegli la risposta.",
+          "en": "palla",
+          "ex": "Prendo la palla.",
+          "exEn": "I pick up the ball.",
+          "options": [
+            "pala",
+            "pane",
+            "pelo"
+          ],
+          "mode": "recognition",
+          "ask": "Which word means a ball you can throw?"
+        },
+        {
+          "id": "double-consonants.p2",
+          "fr": "Scegli la risposta.",
+          "en": "nonno",
+          "ex": "Il nonno è qui.",
+          "exEn": "Grandfather is here.",
+          "options": [
+            "nono",
+            "nove",
+            "nome"
+          ],
+          "mode": "recognition",
+          "ask": "Which spelling means “grandfather”?"
+        },
+        {
+          "id": "double-consonants.p3",
+          "fr": "Ho sete alle sette.",
+          "en": "sete / sette",
+          "ex": "Ho sete alle sette.",
+          "exEn": "I am thirsty at seven.",
+          "options": [
+            "sera / sere",
+            "solo / sola",
+            "rosa / rose"
+          ],
+          "mode": "recognition",
+          "ask": "Which pair contrasts “thirst” and “seven”?"
+        }
+      ]
+    },
+    {
+      "id": "c-g-before-e-i",
+      "level": "A1",
+      "category": "pronunciation",
+      "teaching": {
+        "rule": "C and g normally have a soft sound before e or i, as in cena and gelato. An h keeps the hard sound in che, chi, ghe and ghi. Before a, o or u, an i can mark the soft sound without adding a separate syllable, as in ciao.",
+        "examples": [
+          {
+            "fr": "Prepariamo la cena.",
+            "en": "We're preparing dinner.",
+            "note": "C before e is soft here."
+          },
+          {
+            "fr": "Porto fuori il cane.",
+            "en": "I take the dog outside.",
+            "note": "C before a has a hard k sound."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Giro la chiave.",
+            "en": "I turn the key.",
+            "note": "Ch before i preserves the hard c."
+          }
+        ],
+        "commonMistake": "In chi, the h keeps c hard. In ci the c sounds like the beginning of English “cheese.”"
+      },
+      "items": [
+        {
+          "id": "c-g-before-e-i.1",
+          "fr": "cena",
+          "en": "dinner",
+          "note": "C before e is soft here.",
+          "ex": "Prepariamo la cena.",
+          "exEn": "We're preparing dinner.",
+          "blank": "cena",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "c-g-before-e-i.2",
+          "fr": "cane",
+          "en": "dog",
+          "note": "C before a has a hard k sound.",
+          "ex": "Porto fuori il cane.",
+          "exEn": "I take the dog outside.",
+          "blank": "cane",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "c-g-before-e-i.3",
+          "fr": "chiave",
+          "en": "key",
+          "note": "Ch before i preserves the hard c.",
+          "ex": "Giro la chiave.",
+          "exEn": "I turn the key.",
+          "blank": "chiave",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "c-g-before-e-i.4",
+          "fr": "giro",
+          "en": "tour or ride",
+          "note": "G before i has a soft sound here.",
+          "ex": "Facciamo un giro.",
+          "exEn": "Let's go for a ride.",
+          "blank": "giro",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "c-g-before-e-i.5",
+          "fr": "gatto",
+          "en": "cat",
+          "note": "G before a is hard.",
+          "ex": "Il gatto mi guarda.",
+          "exEn": "The cat looks at me.",
+          "blank": "gatto",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "c-g-before-e-i.6",
+          "fr": "ghepardo",
+          "en": "cheetah",
+          "note": "Gh preserves hard g before e.",
+          "ex": "Il ghepardo corre veloce.",
+          "exEn": "The cheetah runs fast.",
+          "blank": "ghepardo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "c-g-before-e-i.7",
+          "fr": "amiche",
+          "en": "female friends",
+          "note": "In the plural of amica, add h to preserve the hard c.",
+          "ex": "Le mie amiche ballano.",
+          "exEn": "My friends are dancing.",
+          "blank": "amiche",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "c-g-before-e-i.8",
+          "fr": "ghiaccio",
+          "en": "ice",
+          "note": "Gh begins with a hard g before i.",
+          "ex": "Vorrei del ghiaccio.",
+          "exEn": "I'd like some ice.",
+          "blank": "ghiaccio",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "c-g-before-e-i.9",
+          "fr": "ciao",
+          "en": "hi or bye",
+          "note": "I helps mark soft c before a.",
+          "ex": "Gli dico ciao.",
+          "exEn": "I say hi to him.",
+          "blank": "ciao",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "c-g-before-e-i.10",
+          "fr": "giacca",
+          "en": "jacket as a soft-g example",
+          "note": "The beginning has soft g; it is not three separate syllables.",
+          "ex": "Indosso una giacca leggera.",
+          "exEn": "I'm wearing a light jacket.",
+          "blank": "giacca",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "c-g-before-e-i.p1",
+          "fr": "Scegli la risposta.",
+          "en": "chiave",
+          "ex": "Cerco una chiave.",
+          "exEn": "I'm looking for a key.",
+          "options": [
+            "cena",
+            "cibo",
+            "cielo"
+          ],
+          "mode": "recognition",
+          "ask": "Which starts with a hard c sound?"
+        },
+        {
+          "id": "c-g-before-e-i.p2",
+          "fr": "Scegli la risposta.",
+          "en": "amiche",
+          "ex": "Vengono le mie amiche.",
+          "exEn": "My friends are coming.",
+          "options": [
+            "amice",
+            "amici",
+            "amicha"
+          ],
+          "mode": "recognition",
+          "ask": "Choose the spelling that preserves hard c in the plural of amica."
+        },
+        {
+          "id": "c-g-before-e-i.p3",
+          "fr": "Scegli la risposta.",
+          "en": "giro",
+          "ex": "Faccio un giro a piedi.",
+          "exEn": "I go for a walk.",
+          "options": [
+            "gatto",
+            "gusto",
+            "gomma"
+          ],
+          "mode": "recognition",
+          "ask": "Which begins with the soft g sound heard in gelato?"
+        }
+      ]
+    },
+    {
+      "id": "gli-gn-sc-digraphs",
+      "level": "A1",
+      "category": "pronunciation",
+      "teaching": {
+        "rule": "In common words such as figlio, bagno and pesce, letters work together to represent one consonant sound. Gn has a palatal nasal sound, and sc before e or i sounds much like English sh. Listen to a model for gli in figlio; two separate English sounds g and l are a poor guide.",
+        "examples": [
+          {
+            "fr": "Mio figlio canta.",
+            "en": "My son sings.",
+            "note": "Gli belongs together in the middle of figlio."
+          },
+          {
+            "fr": "Una foglia cade.",
+            "en": "A leaf falls.",
+            "note": "The i helps represent the palatal consonant before a."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Vado in bagno.",
+            "en": "I'm going to the bathroom.",
+            "note": "Gn is a single consonant sound."
+          }
+        ],
+        "commonMistake": "Scuola starts with sk because sc is followed by u. That is different from the sound of sc in scena."
+      },
+      "items": [
+        {
+          "id": "gli-gn-sc-digraphs.1",
+          "fr": "mio figlio",
+          "en": "my son as a gli example",
+          "note": "Gli belongs together in the middle of figlio.",
+          "ex": "Mio figlio canta.",
+          "exEn": "My son sings.",
+          "blank": "Mio figlio",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "gli-gn-sc-digraphs.2",
+          "fr": "foglia",
+          "en": "leaf",
+          "note": "The i helps represent the palatal consonant before a.",
+          "ex": "Una foglia cade.",
+          "exEn": "A leaf falls.",
+          "blank": "foglia",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "gli-gn-sc-digraphs.3",
+          "fr": "bagno",
+          "en": "bathroom (gn sound)",
+          "note": "Gn is a single consonant sound.",
+          "ex": "Vado in bagno.",
+          "exEn": "I'm going to the bathroom.",
+          "blank": "bagno",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "gli-gn-sc-digraphs.4",
+          "fr": "sogno",
+          "en": "dream",
+          "note": "Keep gn together when reading.",
+          "ex": "Ricordo un sogno.",
+          "exEn": "I remember a dream.",
+          "blank": "sogno",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "gli-gn-sc-digraphs.5",
+          "fr": "pesce",
+          "en": "fish (sc sound)",
+          "note": "Sc before e has an sh-like sound.",
+          "ex": "Il pesce nuota.",
+          "exEn": "The fish swims.",
+          "blank": "pesce",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "gli-gn-sc-digraphs.6",
+          "fr": "scena",
+          "en": "scene",
+          "note": "Sc before e starts this word with an sh-like sound.",
+          "ex": "La scena è breve.",
+          "exEn": "The scene is short.",
+          "blank": "scena",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "gli-gn-sc-digraphs.7",
+          "fr": "scuola",
+          "en": "school",
+          "note": "Sc before u begins with sk.",
+          "ex": "Entro a scuola.",
+          "exEn": "I go into school.",
+          "blank": "scuola",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "gli-gn-sc-digraphs.8",
+          "fr": "sciarpa",
+          "en": "scarf (initial sound)",
+          "note": "The i here helps mark the sh-like sound before a.",
+          "ex": "Indosso una sciarpa.",
+          "exEn": "I'm wearing a scarf.",
+          "blank": "sciarpa",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "gli-gn-sc-digraphs.9",
+          "fr": "ragno",
+          "en": "spider",
+          "note": "Read gn together.",
+          "ex": "C’è un ragno sul muro.",
+          "exEn": "There's a spider on the wall.",
+          "blank": "ragno",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "gli-gn-sc-digraphs.10",
+          "fr": "aglio",
+          "en": "garlic",
+          "note": "The middle of aglio contains the same gli sound as figlio.",
+          "ex": "Aggiungo un po’ di aglio.",
+          "exEn": "I add a little garlic.",
+          "blank": "aglio",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "gli-gn-sc-digraphs.p1",
+          "fr": "Scegli la risposta.",
+          "en": "ragno",
+          "ex": "Il ragno è piccolo.",
+          "exEn": "The spider is small.",
+          "options": [
+            "ramo",
+            "rapa",
+            "raro"
+          ],
+          "mode": "recognition",
+          "ask": "Which contains the same middle consonant as bagno?"
+        },
+        {
+          "id": "gli-gn-sc-digraphs.p2",
+          "fr": "Scegli la risposta.",
+          "en": "scuola",
+          "ex": "La scuola apre presto.",
+          "exEn": "The school opens early.",
+          "options": [
+            "scena",
+            "scimmia",
+            "scienza"
+          ],
+          "mode": "recognition",
+          "ask": "Which starts with sk rather than the sh-like sound?"
+        },
+        {
+          "id": "gli-gn-sc-digraphs.p3",
+          "fr": "Scegli la risposta.",
+          "en": "foglia",
+          "ex": "Trovo una foglia.",
+          "exEn": "I find a leaf.",
+          "options": [
+            "foca",
+            "folla",
+            "filo"
+          ],
+          "mode": "recognition",
+          "ask": "Which contains the gli sound heard in figlio?"
+        }
+      ]
     }
   ]
 }

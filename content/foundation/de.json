@@ -13063,29 +13063,31 @@
       "probes": [
         {
           "id": "possession-s-and-von.p1",
-          "fr": "Der Schlüssel von ___ Vater ist hier.",
-          "en": "meinem",
-          "ex": "Der Schlüssel von meinem Vater ist hier.",
-          "exEn": "My father's key is here.",
+          "fr": "Mias Rucksack",
+          "en": "der Rucksack von Mia",
+          "ex": "Mias Rucksack ist grün.",
+          "exEn": "Mia's backpack is green.",
+          "mode": "recognition",
           "options": [
-            "meinen",
-            "mein",
-            "meines"
+            "der Rucksack für Mia",
+            "der Rucksack ohne Mia",
+            "der Rucksack neben Mia"
           ],
-          "mode": "recognition"
+          "ask": "Which phrase identifies the same backpack as Mias Rucksack?"
         },
         {
           "id": "possession-s-and-von.p2",
-          "fr": "Das Haus von ___ Großeltern ist alt.",
-          "en": "meinen",
-          "ex": "Das Haus von meinen Großeltern ist alt.",
-          "exEn": "My grandparents' house is old.",
+          "fr": "Frau Berg sucht Tims Schlüssel.",
+          "en": "Tim",
+          "ex": "Frau Berg sucht Tims Schlüssel.",
+          "exEn": "Ms. Berg is looking for Tim's key.",
+          "mode": "recognition",
           "options": [
-            "meine",
-            "meiner",
-            "meinem"
+            "Frau Berg",
+            "both people together",
+            "no one; the owner is unspecified"
           ],
-          "mode": "recognition"
+          "ask": "Who owns the key in Frau Berg sucht Tims Schlüssel?"
         },
         {
           "id": "possession-s-and-von.p3",
@@ -13606,29 +13608,31 @@
       "probes": [
         {
           "id": "sondern-vs-aber.p1",
-          "fr": "Wir wohnen nicht in Bonn, ___ in Köln.",
+          "fr": "Wir brauchen nicht Zucker, ___ Salz.",
           "en": "sondern",
-          "ex": "Wir wohnen nicht in Bonn, sondern in Köln.",
-          "exEn": "We live in Cologne, not Bonn.",
+          "ex": "Wir brauchen nicht Zucker, sondern Salz.",
+          "exEn": "We need salt instead of sugar.",
+          "mode": "recognition",
           "options": [
+            "aber",
             "denn",
-            "oder",
-            "weil"
+            "oder"
           ],
-          "mode": "recognition"
+          "ask": "Replace the rejected ingredient with the right one. Which connector does that?"
         },
         {
           "id": "sondern-vs-aber.p2",
-          "fr": "Sie wartet, ___ die Tür ist zu.",
-          "en": "denn",
-          "ex": "Sie wartet, denn die Tür ist zu.",
-          "exEn": "She is waiting because the door is closed.",
+          "fr": "Das Zimmer ist hell, ___ ziemlich laut.",
+          "en": "aber",
+          "ex": "Das Zimmer ist hell, aber ziemlich laut.",
+          "exEn": "The room is bright but quite noisy.",
+          "mode": "recognition",
           "options": [
-            "weil",
             "sondern",
-            "damit"
+            "denn",
+            "oder"
           ],
-          "mode": "recognition"
+          "ask": "Add a contrasting disadvantage, without correcting the first statement. Which connector fits?"
         },
         {
           "id": "sondern-vs-aber.p3",
@@ -13847,7 +13851,7 @@
         "contrast": [
           {
             "fr": "Ein Paar Schuhe steht hier.",
-            "en": "A pair of shoes stands here.",
+            "en": "There is a pair of shoes here.",
             "note": "German commonly puts a unit or container directly before what it measures: ein Kilo Reis, eine Flasche Wasser. In many unit expressions the unit has no plural ending after a number. Compare ein paar for a few with ein Paar for a pair."
           }
         ],
@@ -13879,10 +13883,10 @@
         {
           "id": "quantity-and-measure-expressions.3",
           "fr": "Ein Paar Schuhe steht hier.",
-          "en": "A pair of shoes stands here.",
+          "en": "There is a pair of shoes here.",
           "note": "German commonly puts a unit or container directly before what it measures: ein Kilo Reis, eine Flasche Wasser. In many unit expressions the unit has no plural ending after a number. Compare ein paar for a few with ein Paar for a pair.",
           "ex": "Ein Paar Schuhe steht hier.",
-          "exEn": "A pair of shoes stands here.",
+          "exEn": "There is a pair of shoes here.",
           "blank": "Paar",
           "alts": [],
           "testable": true
@@ -13969,9 +13973,9 @@
         {
           "id": "quantity-and-measure-expressions.p1",
           "fr": "Ein Paar Schuhe steht hier.",
-          "en": "A pair of shoes stands here.",
+          "en": "There is a pair of shoes here.",
           "ex": "Ein Paar Schuhe steht hier.",
-          "exEn": "A pair of shoes stands here.",
+          "exEn": "There is a pair of shoes here.",
           "options": [
             "A few pairs of shoes are here.",
             "Many shoes are missing.",
@@ -14330,42 +14334,42 @@
       "probes": [
         {
           "id": "shopping-money-vocab.p1",
-          "fr": "Der Preis steht am Regal.",
-          "en": "The price is shown on the shelf.",
-          "ex": "Der Preis steht am Regal.",
-          "exEn": "The price is shown on the shelf.",
+          "fr": "Ich brauche Wechselgeld.",
+          "en": "I need change.",
+          "ex": "Ich brauche Wechselgeld.",
+          "exEn": "I need change.",
+          "mode": "recognition",
           "options": [
-            "We need a packet of rice.",
-            "Please keep the till receipt.",
-            "Can I exchange that?"
-          ],
-          "mode": "recognition"
+            "I need a receipt.",
+            "I need a bank statement.",
+            "I need a shopping bag."
+          ]
         },
         {
           "id": "shopping-money-vocab.p2",
-          "fr": "Kann ich das umtauschen?",
-          "en": "Can I exchange that?",
-          "ex": "Kann ich das umtauschen?",
-          "exEn": "Can I exchange that?",
+          "fr": "Sie bezahlt bar.",
+          "en": "She pays in cash.",
+          "ex": "Sie bezahlt bar.",
+          "exEn": "She pays in cash.",
+          "mode": "recognition",
           "options": [
-            "Here is your change.",
-            "The milk is on special offer.",
-            "The apples cost two euros per kilo."
-          ],
-          "mode": "recognition"
+            "She pays by card.",
+            "She pays by bank transfer.",
+            "She pays by phone."
+          ]
         },
         {
           "id": "shopping-money-vocab.p3",
-          "fr": "Die Kundin zahlt mit Bargeld.",
-          "en": "The customer pays in cash.",
-          "ex": "Die Kundin zahlt mit Bargeld.",
-          "exEn": "The customer pays in cash.",
+          "fr": "Bitte bringen Sie eine Packung Reis.",
+          "en": "Please bring a packet of rice.",
+          "ex": "Bitte bringen Sie eine Packung Reis.",
+          "exEn": "Please bring a packet of rice.",
+          "mode": "recognition",
           "options": [
-            "The price is shown on the shelf.",
-            "I pay at the checkout.",
-            "Do you have small change?"
-          ],
-          "mode": "recognition"
+            "Please bring a bowl of rice.",
+            "Please bring a sack of rice.",
+            "Please bring a spoonful of rice."
+          ]
         }
       ]
     },
@@ -14513,42 +14517,42 @@
       "probes": [
         {
           "id": "travel-transport-vocab.p1",
-          "fr": "Bitte auf Gleis fünf umsteigen.",
-          "en": "Please change trains at track five.",
-          "ex": "Bitte auf Gleis fünf umsteigen.",
-          "exEn": "Please change trains at track five.",
+          "fr": "Unser Zug fällt heute aus.",
+          "en": "Our train is cancelled today.",
+          "ex": "Unser Zug fällt heute aus.",
+          "exEn": "Our train is cancelled today.",
+          "mode": "recognition",
           "options": [
-            "Departure is at half past eight.",
-            "Our arrival is scheduled for noon.",
-            "I need a return ticket."
-          ],
-          "mode": "recognition"
+            "Our train is ten minutes late today.",
+            "Our train is on time today.",
+            "Our train leaves early today."
+          ]
         },
         {
           "id": "travel-transport-vocab.p2",
-          "fr": "Ich brauche eine Rückfahrkarte.",
-          "en": "I need a return ticket.",
-          "ex": "Ich brauche eine Rückfahrkarte.",
-          "exEn": "I need a return ticket.",
+          "fr": "Ich kaufe eine Rückfahrkarte nach Köln.",
+          "en": "I buy a return ticket to Cologne.",
+          "ex": "Ich kaufe eine Rückfahrkarte nach Köln.",
+          "exEn": "I buy a return ticket to Cologne.",
+          "mode": "recognition",
           "options": [
-            "The bus is cancelled today.",
-            "The train is ten minutes late.",
-            "The next train goes directly there."
-          ],
-          "mode": "recognition"
+            "I buy a one-way ticket to Cologne.",
+            "I buy a weekly ticket to Cologne.",
+            "I buy a group ticket to Cologne."
+          ]
         },
         {
           "id": "travel-transport-vocab.p3",
-          "fr": "Wir fahren mit der Straßenbahn.",
-          "en": "We are taking the tram.",
-          "ex": "Wir fahren mit der Straßenbahn.",
-          "exEn": "We are taking the tram.",
+          "fr": "Wir müssen in Essen umsteigen.",
+          "en": "We have to change trains in Essen.",
+          "ex": "Wir müssen in Essen umsteigen.",
+          "exEn": "We have to change trains in Essen.",
+          "mode": "recognition",
           "options": [
-            "Please change trains at track five.",
-            "Where is the platform?",
-            "Our connecting service will not wait."
-          ],
-          "mode": "recognition"
+            "We have to meet the driver in Essen.",
+            "We have to buy tickets in Essen.",
+            "We have to stay overnight in Essen."
+          ]
         }
       ]
     },

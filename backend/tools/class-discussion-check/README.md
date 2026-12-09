@@ -15,6 +15,12 @@ deno run --config=deno.json --frozen \
   ../../tools/class-discussion-check/journey.ts
 ```
 
+When using a running disposable Supabase CLI project, the wrapper reads its local configuration and passes the credentials directly to the journey process.
+
+```sh
+python3 backend/tools/class-discussion-check/run_journey.py /path/to/local/project
+```
+
 ## Authenticated client sequence
 
 Send JSON with `Content-Type: application/json` and `Authorization: Bearer <caller session>` to `POST /functions/v1/class-discussion`. For an Edge gateway, also supply the project's public API key as `apikey`.

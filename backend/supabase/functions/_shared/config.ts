@@ -193,12 +193,14 @@ export const CONFIG = {
 
   // MARK: Difficulty — v1 heuristic, UNCALIBRATED (see docs/backend-clip-pool.md).
   difficulty: {
-    /** Version stored with every estimate; bump when features or weights change. */
-    version: 1,
+    /** Version stored with every estimate; bump when features or weights change. 2: elision-aware long words, sparse-speech rate. */
+    version: 2,
     /** Fewest transcript words before a band is estimated at all. */
     minWords: 40,
     /** Speech rate (words/s) mapped to 0 (slow) … 1 (fast). */
     speechRateRange: [1.5, 3.5] as [number, number],
+    /** Below this share of the span covered by caption lines, the rate is words over the covered time (difficulty.ts speechRate). */
+    sparseSpeechShare: 0.6,
     /** Mean sentence length (words) mapped to 0 … 1. */
     sentenceWordsRange: [5, 20] as [number, number],
     /** Share of tokens outside the frequency list's top ranks, mapped to 0 … 1. */

@@ -8,6 +8,11 @@ findings_b: 13
 applied: 29
 rejected: 0
 open: 0
+evidence_pass: 2026-12-09
+evidence_sources_fetched: 9
+evidence_sources_unreachable: 0
+evidence_tags_upgraded: 11
+evidence_claims_corrected: 3
 ```
 
 # Swahili (sw): reviews and disagreement log
@@ -167,6 +172,7 @@ is fixed; PASS WITH OPEN ITEMS once B1–B7 are addressed.
 | 18 | All Swahili-language claims remain [I]; the map §6 judgement calls (-li-/-me- order, copula omission, Kenyan acceptance list, implosives and aspiration, conjoined-noun concord) | checked from memory only | checked from memory only | carried as judgement calls; the migration checked only the phoneme inventory against a secondary source (`phonology/sw.md`) | no reference grammar was opened by anyone; former open item 10; map §6 items 1–12 and 21 | owner |
 | 19 | The 9 December additions: answer polarity in `yes-no-answers-and-tags`, B1 placement of `everyday-euphemisms-and-taboo` | not contested | not contested | kept; map §6 item 12 | the author asked for confirmation (old notes §5 item 1); neither reviewer objected | resolved |
 | 20 | Frequency primary: ODC-By 1.0 (FineWeb-2) is not in `STANDARD.md` §2.4's allowed set (migration finding) | not reviewed (standard posted after the review) | B9 confirmed the ODC-By licence clears commercial use | primary switched to Swahili Wikipedia (CC BY-SA 4.0, server-side); FineWeb-2 kept as internal cross-check | the gate's licence rule cannot be met with ODC-By; asking session 7 / the owner to add ODC-By 1.0 to the allowed set, then restore FineWeb-2 as primary; map §6 item 23 | owner |
+| 21 | Frequency primary after ODC-By-1.0 joined the allowed set (evidence pass; supersedes the premise of row 20) | not reviewed | not reviewed | FineWeb-2 card and ODC-By 1.0 legal text were read 2026-12-09 and both say ODC-By 1.0 (commercial use explicit, §3.1), and `STANDARD.md` §2.4 now lists ODC-By-1.0, so the licence bar in row 20 no longer holds. Primary stays Swahili Wikipedia: pin, counts and build are computed on it, and a switch needs a rebuild | licence obstacle removed; switching primary is a rebuild decision, recorded in map §6 item 23 | resolved |
 
 ---
 
@@ -334,3 +340,31 @@ Reference grammars and dictionaries (not read, [I]; full entries in the map §7)
 Ashton 1944; Thompson & Schleicher 2001; Contini-Morava 1994; TUKI 2004; KICD, TIE and KNEC
 syllabi; Steere 1870 (PD tales), Taylor 1891 and Velten 1907 (PD proverb and text sources);
 Maw & Kelly 1975 (intonation, cited in review).
+
+---
+
+## Evidence pass (sources fetched)
+
+Run 2026-12-09 on the five Swahili files. Every upgrade below traces to a passage read that day.
+
+| # | source | URL | result | claims checked | upgraded | corrected |
+|---|---|---|---|---|---|---|
+| E1 | English Wikipedia "Swahili" (Phonology, Orthography, Grammar) | https://en.wikipedia.org/wiki/Swahili | fetched 2026-12-09 (raw wikitext) | vowel inventory, consonant table, aspiration, tone, digraphs, q/x/c, noun-class concord table | 9 | 1 |
+| E2 | ODC-By 1.0 legal text | https://opendatacommons.org/licenses/by/1-0/ | fetched 2026-12-09 | version, §3.1 commercial use, §4.3 notice | 0 (tags already V, reformatted) | 1 |
+| E3 | FineWeb-2 dataset card (raw README) | https://huggingface.co/datasets/HuggingFaceFW/fineweb-2 | fetched 2026-12-09 | `license: odc-by`, "ODC-By v1.0", swh_Latn row 569,542,024 words / 1,206,300 docs | 0 (already V) | 0 |
+| E4 | CC BY-SA 4.0 legal code | https://creativecommons.org/licenses/by-sa/4.0/legalcode.en | fetched 2026-12-09 | version, no NC term in the grant, ShareAlike | 0 (already V) | 0 |
+| E5 | WALS Swahili | https://wals.info/languoid/lect/wals_code_swa | fetched 2026-12-09; feature table came back empty, only metadata and references | none | 0 | 0 |
+| E6 | PHOIBLE Swahili | https://phoible.org/languages/swah1253 | fetched 2026-12-09; lists inventories SPA 145 (36 segments) and AA 823 (37); the inventory page returned a full IPA chart, not usable | none (no claim rests on it) | 0 | 0 |
+| E7 | Kielipankki, Helsinki Corpus of Swahili | https://www.kielipankki.fi/corpora/hcs/ | fetched 2026-12-09 | usage class, size, ELRA | 1 | 1 |
+| E8 | FLEURS dataset card | https://huggingface.co/datasets/google/fleurs | fetched 2026-12-09 | `cc-by-4.0`, Swahili in language list | 0 (already V) | 0 |
+| E9 | BAKITA homepage | https://www.bakita.go.tz/ | fetched 2026-12-09 | terminology and dictionary work | 1 | 0 |
+
+Upgrades (11): `phonology/sw.md` digraph, q/x and c bullet (1); map §4 vowel and no-tone bullets (2); map §7 BAKITA entry (1); seven `notes/sw.md` Form checks (`noun-class-m-wa`, `noun-class-pairs`, `subject-prefixes-and-concord`, `noun-class-u-abstract`, `noun-class-15-infinitive`, `locative-classes-16-18`, `animate-noun-concord`), each limited to what the concord table states. Existing `[V, secondary]` tags in the phonology file were rewritten as full `[V English Wikipedia ...]` tags (format only, not counted). Downgrades: none. WALS and PHOIBLE were reachable but gave nothing usable; Ashton, Mohamed, Contini-Morava, Polomé, Lodhi, Thompson and Schleicher, TUKI04 and the CEFR companion volume were not opened and stay `[I]`.
+
+### Corrections and downgrades
+
+| # | file | concept or section | before | after | source |
+|---|---|---|---|---|---|
+| 1 | frequency, map | Helsinki Corpus of Swahili row; map §7 | annotated version "CLARIN ACA+NC; commercial only via ELRA-W0119" [I] | page shows "CLARIN RES +PLAN+BY+NC+LOC+NORED+ND"; no ELRA route and no word count on the page; status stays rejected | E7 |
+| 2 | frequency, map | primary-source paragraph; map §4 sources table; map §6 item 23 | "ODC-By 1.0 is not in the standard's allowed set" | ODC-By-1.0 is in `STANDARD.md` §2.4; the card and licence page say ODC-By 1.0; Wikipedia stays primary, switch is an owner rebuild decision (log row 21) | E2, E3 |
+| 3 | phonology | Inventory, notes on the table | prenasalised stops presented only as single onsets | added: the source says multiple studies classify prenasalisation as consonant clusters; the card's single-unit treatment is a teaching choice | E1 |

@@ -365,7 +365,17 @@ nonisolated struct PlacementEngine {
         // the start band. The staircase position (`currentBand`) is still kept by
         // `record`, but it steps down on one miss and up only after three clean items,
         // so asking AT it settled a band low and noise dragged it lower.
-        let target = asked.isEmpty ? band : mostOpenBand
+        // A category that has missed something and cleared nothing is asked at the
+        // bottom band: aimed at the overall boundary, an A1 learner's vocabulary was
+        // only ever asked a band up, and read as zero in a third of the runs.
+        let target: Int
+        if asked.isEmpty {
+            target = band
+        } else if let c = preferredCategory, missed.contains(where: { $0.category == c }), clearedBand(for: c) == 0 {
+            target = minBand
+        } else {
+            target = mostOpenBand
+        }
         for delta in 0...maxBand {
             if let m = pick(in: target + delta) { return m.presented(using: &random) }
             if delta > 0, let m = pick(in: target - delta) { return m.presented(using: &random) }
@@ -407,7 +417,12 @@ nonisolated struct PlacementEngine {
 
     // MARK: The level the answers support (engine audit C1–C3)
 
-    /// P(level = L | answers) for L in 0…`maxBand` (0: below A1), over every answer or
+    /// The highest band the bank can tell apart: levels above its top item are one level
+    /// to this test (a bank that stops at band 3 can never separate B1 from B2, and
+    /// keeping both open meant no strong learner ever reached the stop confidence).
+    private var topBand: Int { min(maxBand, max(minBand, bank.map { $0.band }.max() ?? maxBand)) }
+
+    /// P(level = L | answers) for L in 0…`topBand` (0: below A1), over every answer or
     /// one category's. The model of one answer: a learner knows an item at or below
     /// their level with `Tuning.placementKnownRate`, one band above with
     /// `placementNextBandRate`, further up with `placementFarBandRate`, and otherwise
@@ -417,12 +432,19 @@ nonisolated struct PlacementEngine {
     /// beginner cleared A2 in 9 % of runs, in most of them having MISSED the one A1
     /// item asked.
     private func levelBelief(category: GapCategory? = nil) -> [Double] {
-        var weight = [Double](repeating: 1, count: maxBand + 1)
+        var weight = [Double](repeating: 1, count: topBand + 1)
         let missedIds = Set(missed.map { $0.id })
+        var missedConcepts = Set<String>()
         for q in asked where category == nil || q.category == category {
             let guess = 1 / Double(max(2, q.options.count))
             let wasRight = !missedIds.contains(q.id)
-            for level in 0...maxBand {
+            // A concept already missed tells nothing new when a bank with nothing else
+            // left asks it again: its items are one fact, not three.
+            if let cid = q.conceptId {
+                if missedConcepts.contains(cid) { continue }
+                if !wasRight { missedConcepts.insert(cid) }
+            }
+            for level in 0...topBand {
                 let known = q.band <= level ? Tuning.placementKnownRate
                     : q.band == level + 1 ? Tuning.placementNextBandRate : Tuning.placementFarBandRate
                 let p = known + (1 - known) * guess
@@ -441,7 +463,7 @@ nonisolated struct PlacementEngine {
         let belief = levelBelief(category: category)
         let missedIds = Set(missed.map { $0.id })
         var best = 0
-        for b in stride(from: maxBand, through: minBand, by: -1) {
+        for b in stride(from: topBand, through: minBand, by: -1) {
             let hits = asked.filter { (category == nil || $0.category == category) && $0.band >= b && !missedIds.contains($0.id) }.count
             guard hits >= Tuning.placementThinBandMinItems else { continue }
             if (minBand...b).allSatisfy({ belief[$0...].reduce(0, +) >= confidence }) { best = b; break }
@@ -460,7 +482,7 @@ nonisolated struct PlacementEngine {
     private var mostOpenBand: Int {
         let belief = levelBelief()
         var best = minBand, bestGap = Double.infinity
-        for b in minBand...maxBand {
+        for b in minBand...topBand {
             let gap = abs(belief[b...].reduce(0, +) - 0.5)
             if gap < bestGap - 1e-12 { best = b; bestGap = gap }
         }
@@ -569,7 +591,7 @@ nonisolated struct PlacementEngine {
 
     /// The band a category has cleared: the highest band its own answers support with
     /// `Tuning.placementCategoryConfidence` (`supportedBand`). It decides what is seeded
-    /// and whether the learner is a true beginner, so it asks for more than the level does.
+    /// and whether the learner is a true beginner.
     private func clearedBand(for category: GapCategory) -> Int {
         supportedBand(category: category, confidence: Tuning.placementCategoryConfidence)
     }
@@ -939,8 +961,8 @@ nonisolated extension Tuning {
     static let placementFarBandRate: Double = 0.05
     /// P(level ≥ b) the answers must give before the learner is PLACED at band b.
     static let placementLevelConfidence: Double = 0.6
-    /// The same for one category's cleared band (seeding, true beginner): stricter.
-    static let placementCategoryConfidence: Double = 0.75
+    /// The same for one category's cleared band (seeding, true beginner).
+    static let placementCategoryConfidence: Double = 0.6
     /// The share of belief one level must hold before the test stops early.
     static let placementStopConfidence: Double = 0.9
 }

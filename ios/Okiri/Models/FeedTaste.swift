@@ -604,6 +604,12 @@ nonisolated struct FeedTaste: Codable, Hashable, Sendable {
         case .watched(let fraction), .read(let fraction):
             let dwelt = min(1, max(0, fraction.isFinite ? fraction : 0))
             topicDelta = Tuning.feedTasteWatchedWeight * (dwelt - Tuning.tasteTopicNeutralFraction)
+        case .skippedFast:
+            // With the centring artefact gone (the mean used to carry every like, so an
+            // ordinary skip was written at −0.5 and more), a skip needs its own weight:
+            // at −0.1 a domain skipped EVERY time could read no lower than −0.4 and kept
+            // a third of its share. A domain always skipped now reads near −0.8.
+            topicDelta = effect.topic * Tuning.tasteSkipTopicScale
         default:
             topicDelta = effect.topic
         }
@@ -1015,6 +1021,9 @@ nonisolated extension Tuning {
     /// usual dwell is taken off at read time, so this only sets what a first card says:
     /// design §7.1 reads a 30–80 % watch as a small plus, never a minus.
     static let tasteTopicNeutralFraction: Double = 0.3
+    /// What a fast skip's topic delta (`feedTasteSkipDelta`, × the above-window factor) is
+    /// multiplied by when it is written to the topic nodes.
+    static let tasteSkipTopicScale: Double = 2.5
     /// A card left below this watched fraction is one bandit failure for its domain.
     static let tasteBanditLeftEarlyFraction: Double = 0.15
     /// Different sub-topics of one domain turned down (inside `tasteNearBlockedDays`)

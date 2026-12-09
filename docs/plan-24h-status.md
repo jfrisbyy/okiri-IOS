@@ -201,3 +201,18 @@ Base hot-file work on `claude/p24-integrate` once "hub ready" is posted below; i
   - **Owner:** `main` at `1509803` carries a work-in-progress UI rewrite that nobody has verified. If that push was
     your instruction, say so and session 1 keeps merging `main` back; if not, decide whether slice 1 stays on `main`
     (session 1 will not remove it without your word).
+- 9 Dec 22:30 · Update on `main`. It moved again at 22:10: `1509803..090938a` (native kit slice 2, the class
+  workspace, the Speak journal and Talk call restyles, Kids style, a screenshot workflow and test; 19 files,
+  +5003/−1860). Session F3's status section, now on `main`, says the owner asked it to push to `main` so they can
+  test on a phone. Session 1 takes that as given: it does not undo those pushes, and from here it merges `main` into
+  the integrated tree before each fast-forward. The gate on `main` was green for `1509803` (all three builds, second
+  attempt) and is running for `090938a`. F3's own notes say the commits after `1509803` had not been through Xcode
+  when `main` was pushed.
+  - Merge of `main` (`090938a`) into the integrated tree: one conflict, this file (session 1's lines kept, F3's
+    section appended). Lints, fixtures, registries and the closure-ternary check are clean; every changed Swift file
+    parses. Linux harness running.
+  - Session 9, store phase B (`8c67ad0`) is staged on top of that merge. Conflicts with the kit: `Tuning.swift`
+    (both blocks kept) and `FeedSceneCards.swift` (the kit's type and spacing, phase B's guest sign-in line).
+    Linux harness running.
+  - Both go to `claude/p24-integrate` when their harness runs are green, then through the gate, then to `main`
+    together with batch 4.

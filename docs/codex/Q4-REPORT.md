@@ -2,15 +2,15 @@
 
 Session Q4, branch `claude/p24-codex-qa`. Same method as Q3 (`docs/codex/Q3-REPORT.md`): a seeded random sample (seed `20261209`, `random.sample` over ids in file order) of at least 10 % of each set, every sampled item read in full by this session, a 5 % gate (more than 5 % of sampled items with a real error sends the whole set to a full read), no verdict delegated to subagents. A "real error" is a wrong or unnatural target string, an inaccurate teaching claim, a probe or question with zero or several defensible answers, or a wrong level. Every fix is listed in `docs/codex/Q4-corrections.md` for session F8b to apply; no content file was edited on this branch.
 
-**Status: in progress.** Set 1 (Spanish B1) complete; sets 2 (ru/el primers) and 3 (fr/id readers) follow.
+**Status: in progress.** Sets 1 (Spanish B1) and 2 (ru/el primers) complete; set 3 (fr/id readers) follows.
 
 ## Summary
 
 | Set | Source | Items | Sampled | Real errors | Verdict |
 |---|---|---:|---:|---:|---|
 | C6 Spanish B1 (`content/foundation/es-b1.json`) | `origin/codex/p24-content-b1` @ d95f371 | 49 skills | 8 → **49 (full read)** | 1 in sample (12.5 %); **5 skills in the full read (10.2 %)** + 1 structural | **fails the gate; stands after the 5 string corrections and the prerequisite restoration** |
-| C7 Russian primer (`content/scripts/ru/primer.json`) | `origin/codex/p24-scripts` | – | all | – | pending |
-| C7 Modern Greek primer (`content/scripts/el/primer.json`) | `origin/codex/p24-scripts` | – | all | – | pending |
+| C7 Russian primer (`content/scripts/ru/primer.json`) | `origin/codex/p24-scripts` | 33 letters, 6 units, 72 drills | all 33 | 0 (3 minor) | stands |
+| C7 Modern Greek primer (`content/scripts/el/primer.json`) | `origin/codex/p24-scripts` | 24 letters, 4 units, 52 drills | all 24 | 0 (2 minor, 1 coverage gap) | stands |
 | C8 French readers (`content/readers/fr/*.json`) | `origin/codex/p24-readers` | 16 | – | – | pending |
 | C8 Indonesian readers (`content/readers/id/*.json`) | `origin/codex/p24-readers` | 16 | – | – | pending |
 
@@ -49,3 +49,26 @@ What is right: the grammar of the whole pack is correct. Subjunctive forms and t
 - `online-comments-and-replies.6` *ya la escribí* → *ya la anoté* for a date.
 - Structural: the `note` field on 7 to 10 items of most skills is a verbatim copy of `teaching.rule`; harmless, but the app shows it under each item, so a shorter item-specific note would read better.
 - `regional-lexical-variation` has mixed `testable` values and no probe `mode`; the map does not flag it recognition-only, so this is consistent with the Q3 contract.
+
+## 2. C7 · Russian and Modern Greek script primers (every symbol read)
+
+Method: both `primer.json` files read symbol by symbol (forms, name, ISO 9 / ELOT 743 romanisation, learner reading, IPA, hint, every example word with its gloss and reading), every drill and every unit reading. A script check confirmed that each drill targets a symbol taught in that unit or earlier, that every reading token names an already-taught symbol with one of its declared forms, and that the NFC concatenation of token forms equals the reading text. Codex's own `validate_primer.py` passes both files with no holds (ru 33 symbols / 72 drills, el 24 symbols / 52 drills).
+
+| Primer | Symbols read | Drills on untaught symbols | Reading tokens untaught | Real errors | Verdict |
+|---|---:|---:|---:|---:|---|
+| ru | 33 of 33 | 0 of 72 | 0 (мама, мир, дом, мой, школа, эти люди) | 0 | stands |
+| el | 24 of 24 | 0 of 52 | 0 (ένα, νερό, γάλα, φωνή) | 0 | stands |
+
+**Russian.** All 33 letters are present with correct print forms and names (эм, тэ, ка, эн, эс, пэ, эр, эль, дэ, вэ, бэ, и краткое, гэ, зэ, жэ, ша, че, ха, эф, цэ, ща, мягкий знак, твёрдый знак). The ISO 9:1995 System A column is exact for every letter (я â, ю û, ё ë, ж ž, ш š, ч č, щ ŝ, ц c, х h, э è, ь ʹ, ъ ʺ). The BGN/PCGN-style learner readings (ye, ya, yu, yo, zh, sh, ch, shch, ts, kh, y for ы and й) match the declared aid and the example readings (ещё yeshchyo, объяснить obʺyasnitʹ, трёх tryokh). IPA is right, including ы /ɨ/, ж /ʐ/, ш /ʂ/, ч /tɕ/, щ /ɕː/, э /ɛ/ and the two signs as /∅/. The hints are accurate: unstressed о sounds a-like, чу/щу keep the consonant soft, й cannot carry stress, ъ separates a prefix from е/ё/ю/я, final в/г/з devoice (named in `learner_note` for юг and глаз). Teaching order (а м о т к н → и с п р у л → д в б ы → е я й г з → ж ш ч х ю → ё ф ц щ э ь ъ) is sound; the readings use only taught letters. Every example word is a real, correctly spelled Russian word with a correct gloss (как, она, мы, мой, он, это, ты, эти, так, кто, нет, они, дни, мир, всё, сам, пора, парк, рот, рука, уже, улица, лес, зал, дом, два, вы, вот, брат, банк, сын, язык, ещё, век, я, моя, чай, чей, юг, шаг, глаз, знак, жить, жена, школа, шесть, час, ключ, ход, трёх, люди, моё, съёмки, факт, фото, отец, лицо, ища, вещь, этот, этого, день, мать, объект, объяснить).
+
+Minor notes (not counted; the README explicitly allows later letters to appear in examples as preview):
+- `ru-0441` (с, unit 2) example *всё* has two of three letters untaught at that point (в unit 3, ё unit 6); *сам* is the other example, and *сон*, *нос* or *сок* would stay inside the unit's inventory.
+- Unit 4 leans on unit-5/6 letters for three of five symbols: *ещё* (щ, ё) for е, *чай* and *чей* (ч) for й, *юг* (ю) for г. *мой/май* for й and *год/нога* for г use only taught letters.
+- `ru-0449` (щ) example *ища* ("while searching") is a rare gerund; real and correctly spelled, but *площадь*, *женщина* or *помощь* would serve a beginner better.
+
+**Modern Greek.** All 24 letters are present with correct names (άλφα … ωμέγα, with λάμδα and γιώτα in their modern spellings), the three sigma forms (σ, Σ, ς), accented forms on every vowel and the dialytika forms on ι and υ. The ELOT 743 column is exact (β v, γ g, δ d, θ th, ξ x, χ ch, ψ ps, η i, ω o, υ y) and the example readings follow it with pedagogical stress (γιατί giatí, κυρία kyría, βράδυ vrády, όχι óchi). IPA is right (κ /k ~ c/, γ /ɣ ~ ʝ/, χ /x ~ ç/, σ /s ~ z/, δ /ð/, θ /θ/, ρ /ɾ/), the hints are accurate (no y-glide on ε, voicing of σ before voiced consonants, palatalisation before front vowels, ο and ω identical in sound) and the "named inverse" sound-to-symbol drills for ι/η/υ and ο/ω correctly avoid asking the learner to recover historical spelling from a bare /i/ or /o/. Every example word is real and correctly spelled with a correct gloss (θα, αν, με, μα, δεν, ένα, το, από, τι, ήταν, εγώ, έχω, και, καλή, για, όχι, φως, πίσω, ώρα, ξέρω, λέω, θέλω, πολύ, ποτέ, βάζω, βήμα, γιατί, λόγος, εδώ, δύο, θέση, θεός, ζω, ζωή, έξω, ξανά, φωνή, φίλος, χέρι, χαρά, ψηλά, ψωμί, κόρη, πόλη, βλέπω, χωρίς, κυρία, βράδυ); *φως* usefully shows final ς.
+
+Minor notes and one gap (not counted):
+- Unit 1 (six letters) previews many later letters in its examples: *θα*, *δεν*, *ήταν*, *εγώ*, *έχω*. Hard to avoid with six letters; *τα*, *να*, *ναι*, *ότι* would keep more inside the inventory.
+- `el-03b3` (γ) example *λόγος* is glossed "reason"; "word, speech" is the more frequent sense, and "reason" is right only in some contexts. Acceptable.
+- **Coverage gap, not an error in the data:** the Greek primer teaches single letters only. The digraphs ου /u/, αι /e/, ει and οι /i/, αυ/ευ (av/af, ev/ef) and μπ, ντ, γκ, τσ, τζ are needed to decode almost any Greek sentence (*και* is in the primer with reading *kai* and IPA explained only in SOURCE.md). The README leaves digraphs optional, so this is a scope note for the content plan rather than a correction: a fifth unit on vowel digraphs and the nasal-stop clusters would complete the decoder.

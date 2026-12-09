@@ -83,6 +83,7 @@ nonisolated struct OriginalContext: Codable, Hashable {
     var sourceTab: String
     var capturedAt: Date
     var reExposureCount: Int
+    var sourceSpan: SourceTextSpan?
     /// True when `sentence` is the learner's OWN French (their slip in Converse,
     /// their transcribed speaking attempt) rather than French they encountered.
     /// A learner-authored line is never shown as "Seen in the wild" and is never
@@ -90,12 +91,14 @@ nonisolated struct OriginalContext: Codable, Hashable {
     var isLearnerAuthored: Bool = false
 
     init(sentence: String, translation: String? = nil, sourceTab: String,
-         capturedAt: Date, reExposureCount: Int, isLearnerAuthored: Bool = false) {
+         capturedAt: Date, reExposureCount: Int, isLearnerAuthored: Bool = false,
+         sourceSpan: SourceTextSpan? = nil) {
         self.sentence = sentence
         self.translation = translation
         self.sourceTab = sourceTab
         self.capturedAt = capturedAt
         self.reExposureCount = reExposureCount
+        self.sourceSpan = sourceSpan
         self.isLearnerAuthored = isLearnerAuthored
     }
 
@@ -108,6 +111,7 @@ nonisolated struct OriginalContext: Codable, Hashable {
         sourceTab = try c.decodeIfPresent(String.self, forKey: .sourceTab) ?? ""
         capturedAt = try c.decodeIfPresent(Date.self, forKey: .capturedAt) ?? Date()
         reExposureCount = try c.decodeIfPresent(Int.self, forKey: .reExposureCount) ?? 0
+        sourceSpan = try c.decodeIfPresent(SourceTextSpan.self, forKey: .sourceSpan)
         isLearnerAuthored = try c.decodeIfPresent(Bool.self, forKey: .isLearnerAuthored) ?? false
     }
 }

@@ -257,6 +257,54 @@ struct ReadCaptureTests {
         return s
     }
 
+    private struct RevisionedCaptureFixture: Decodable {
+        let cue: SourceTextCue
+        let span: SourceTextSpan
+        let expectedText: String
+    }
+
+    @Test func revisionedScriptSelectionSavesAndGradesWithoutChangingSource() throws {
+        // Engineering fixture only. The synthetic profile must never qualify Korean.
+        let fixture = try FeedContractFixtures.decode(RevisionedCaptureFixture.self, "source-text-span-v1.json")
+        let cue = fixture.cue
+        let selection = fixture.span
+        let target = TargetLanguageConfig.synthetic(cue.reference.targetLanguage)
+        let scratch = ScratchDefaults()
+        scratch.defaults.set(try JSONEncoder().encode(LearnerLanguages(active: target.code)),
+                             forKey: AppStore.learnerLanguagesKey)
+        let store = AppStore(persistence: scratch.defaults, languageRegistry: [.french, target])
+        store.conceptTagger = { _, _, _ in nil }
+
+        let gloss = WordGloss(term: "한글", translation: "Korean alphabet", explanation: "",
+                             example: "", exampleTranslation: "")
+        let draft = try #require(CaptureDraft(selection: selection, in: cue, gloss: gloss, sourceTab: "read"))
+        #expect(Array(draft.frenchWord.utf16) == Array(fixture.expectedText.utf16))
+        #expect(quietStore().capture(draft, now: now) == .rejected, "a French store cannot save the other target's capture")
+        var changed = draft
+        changed.frenchWord = "헌글"
+        #expect(store.capture(changed, now: now) == .rejected)
+
+        let staleReference = SourceTextReference(targetLanguage: target.code, itemId: "synthetic-item",
+                                                 cueId: "cue-1", textRevision: "synthetic-r2",
+                                                 sourceLanguage: target.code)
+        let staleCue = SourceTextCue(reference: staleReference, text: cue.text)
+        #expect(CaptureDraft(selection: selection, in: staleCue, gloss: gloss, sourceTab: "read") == nil)
+        guard case .saved(let gap) = store.capture(draft, now: now) else {
+            Issue.record("the active synthetic profile should save the revisioned selection")
+            return
+        }
+        #expect(gap.language == target.code)
+        let context = try #require(gap.originalContext)
+        let decoded = try JSONDecoder().decode(OriginalContext.self, from: JSONEncoder().encode(context))
+        #expect(decoded.sourceSpan == selection)
+        #expect(Array(decoded.sentence.utf16) == Array(cue.text.utf16))
+        #expect(Array(gap.frenchWord.utf16) == Array(fixture.expectedText.utf16))
+        let question = LessonQuestion(gap: gap, kind: .translation, prompt: gap.englishTranslation,
+                                      correctAnswer: gap.frenchWord)
+        #expect(LessonSession.grade(.typed("한글"), for: question).correct)
+        #expect(!LessonSession.grade(.typed("헌글"), for: question).correct)
+    }
+
     @Test func captureDerivesCategoryFromPartOfSpeechAndRegister() {
         let s = quietStore()
         func cat(_ draft: CaptureDraft) -> GapCategory? {

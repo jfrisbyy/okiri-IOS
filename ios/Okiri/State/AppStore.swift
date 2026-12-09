@@ -3403,6 +3403,13 @@ extension AppStore {
     /// surface can say "Saved" / "Already in your deck".
     @discardableResult
     func capture(_ draft: CaptureDraft, now: Date = Date()) -> CaptureOutcome {
+        if let span = draft.sourceSpan {
+            let cue = SourceTextCue(reference: span.reference, text: draft.contextSentence)
+            guard span.reference.targetLanguage == activeLanguageCode,
+                  span.reference.targetLanguage == currentTargetLanguage.code,
+                  let selected = span.text(in: cue),
+                  selected.utf16.elementsEqual(draft.frenchWord.utf16) else { return .rejected }
+        }
         let word = draft.frenchWord.trimmingCharacters(in: .whitespacesAndNewlines)
         // A headword has to be a word or a short phrase: "2030" or "%" picked out
         // of an article body is text, not vocabulary, and a whole paragraph swept
@@ -3434,7 +3441,9 @@ extension AppStore {
         let explanation = [draft.explanation.trimmingCharacters(in: .whitespacesAndNewlines),
                            note.isEmpty ? "" : "Note: \(note)"]
             .filter { !$0.isEmpty }.joined(separator: " · ")
-        let context = draft.contextSentence.trimmingCharacters(in: .whitespacesAndNewlines)
+        let context = draft.sourceSpan == nil
+            ? draft.contextSentence.trimmingCharacters(in: .whitespacesAndNewlines)
+            : draft.contextSentence
         // The example is the gloss's own sentence, else the sentence the word was
         // met in — never the bare term.
         let example = draft.exampleSentence.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -3462,12 +3471,13 @@ extension AppStore {
             relatedWords: draft.relatedWords,
             originalContext: context.isEmpty ? nil : OriginalContext(sentence: context, translation: nil,
                                                                       sourceTab: draft.sourceTab, capturedAt: now,
-                                                                      reExposureCount: 0),
+                                                                      reExposureCount: 0, sourceSpan: draft.sourceSpan),
             conceptId: linked?.id,
             now: now
         )
         gap.needsTranslation = translation.isEmpty
         gap.isTestable = draft.isTestable
+        gap.language = draft.sourceSpan?.reference.targetLanguage
         let alternatives = (draft.acceptedAnswers ?? [])
             .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
             .filter { !$0.isEmpty && $0 != word }

@@ -37,7 +37,7 @@
 - [x] tl — measured 112 lemmas and 134 form–lemma rows. [Report](../../backend/tools/lexicon/languages/tl/BUILD-REPORT.md)
 - [x] ceb — measured 229 lemmas and 263 form–lemma rows. [Report](../../backend/tools/lexicon/languages/ceb/BUILD-REPORT.md)
 - [x] sw — measured 8,182 lemmas and 15,355 form–lemma rows. [Report](../../backend/tools/lexicon/languages/sw/BUILD-REPORT.md)
-- [ ] ln source, grant, mapping, measurement.
+- [x] ln — measured 208 lemmas and 229 form–lemma rows. [Report](../../backend/tools/lexicon/languages/ln/BUILD-REPORT.md)
 - [ ] ht source, grant, mapping, measurement.
 - [ ] jam source, grant, mapping, measurement.
 - [ ] pcm source, grant, mapping, measurement.
@@ -57,7 +57,7 @@ Track the supplied roster by unique code (43 non-French plus French). Rank input
 
 ## Next step
 
-Publish checked report for ln.
+Publish checked report for ht.
 
 ## Commits
 

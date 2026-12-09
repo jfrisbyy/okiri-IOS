@@ -5521,6 +5521,1846 @@
           "ask": "Choose the polite instruction. Lütfen burada ___. (beklemek)"
         }
       ]
+    },
+    {
+      "id": "coordinating-conjunctions",
+      "level": "A1",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Join things with ve, add a contrast with ama or fakat, and give a choice with ya da or veya. Separate de or da comes after the thing you are adding and means too.",
+        "examples": [
+          {
+            "fr": "Ece ve Can geldi.",
+            "en": "Ece and Can arrived.",
+            "note": "Ve connects two names."
+          },
+          {
+            "fr": "Gitmek istiyorum ama yorgunum.",
+            "en": "I want to go, but I am tired.",
+            "note": "Ama marks the contrast."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ben de geliyorum.",
+            "en": "I am coming too.",
+            "note": "De follows the person being added."
+          }
+        ],
+        "commonMistake": "Adding something with de or da takes a space. Compare evde, at home, with ev de, the house too."
+      },
+      "items": [
+        {
+          "id": "coordinating-conjunctions.1",
+          "fr": "Ece ve Can geldi.",
+          "en": "Ece and Can arrived.",
+          "ex": "Ece ve Can geldi.",
+          "exEn": "Ece and Can arrived.",
+          "blank": "ve",
+          "note": "Ve connects two names.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "coordinating-conjunctions.2",
+          "fr": "Gitmek istiyorum ama yorgunum.",
+          "en": "I want to go, but I am tired.",
+          "ex": "Gitmek istiyorum ama yorgunum.",
+          "exEn": "I want to go, but I am tired.",
+          "blank": "ama",
+          "note": "Ama marks the contrast.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "coordinating-conjunctions.3",
+          "fr": "Ben de geliyorum.",
+          "en": "I am coming too.",
+          "ex": "Ben de geliyorum.",
+          "exEn": "I am coming too.",
+          "blank": "de",
+          "note": "De follows the person being added.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "coordinating-conjunctions.4",
+          "fr": "Çay ya da kahve ister misin?",
+          "en": "Would you like tea or coffee?",
+          "ex": "Çay ya da kahve ister misin?",
+          "exEn": "Would you like tea or coffee?",
+          "blank": "ya da",
+          "note": "Ya da presents alternatives.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "coordinating-conjunctions.5",
+          "fr": "Elma ve armut aldık.",
+          "en": "We bought apples and pears.",
+          "ex": "Elma ve armut aldık.",
+          "exEn": "We bought apples and pears.",
+          "blank": "ve",
+          "note": "Both kinds of fruit are included.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "coordinating-conjunctions.6",
+          "fr": "Küçük ama rahat.",
+          "en": "It is small but comfortable.",
+          "ex": "Küçük ama rahat.",
+          "exEn": "It is small but comfortable.",
+          "blank": "ama",
+          "note": "The second description contrasts with the first.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "coordinating-conjunctions.7",
+          "fr": "O da biliyor.",
+          "en": "He knows too.",
+          "ex": "O da biliyor.",
+          "exEn": "He knows too.",
+          "blank": "da",
+          "note": "After o, use the separate word da.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "coordinating-conjunctions.8",
+          "fr": "Bugün veya yarın konuşalım.",
+          "en": "Let's talk today or tomorrow.",
+          "ex": "Bugün veya yarın konuşalım.",
+          "exEn": "Let's talk today or tomorrow.",
+          "blank": "veya",
+          "note": "Veya offers a choice between days.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "coordinating-conjunctions.9",
+          "fr": "Yol uzun fakat güzel.",
+          "en": "The journey is long but beautiful.",
+          "ex": "Yol uzun fakat güzel.",
+          "exEn": "The journey is long but beautiful.",
+          "blank": "fakat",
+          "note": "Fakat introduces a contrast.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "coordinating-conjunctions.10",
+          "fr": "Biz de bekledik.",
+          "en": "We waited too.",
+          "ex": "Biz de bekledik.",
+          "exEn": "We waited too.",
+          "blank": "de",
+          "note": "De adds the speaker's group.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "coordinating-conjunctions.p1",
+          "fr": "Ali geldi. Ece ___ geldi.",
+          "en": "de",
+          "options": [
+            "ve",
+            "ama",
+            "veya"
+          ],
+          "ex": "Ali geldi. Ece de geldi.",
+          "exEn": "Ali arrived. Ece arrived too.",
+          "mode": "recognition",
+          "ask": "Which word adds Ece? Ali geldi. Ece ___ geldi."
+        },
+        {
+          "id": "coordinating-conjunctions.p2",
+          "fr": "Ekmek ___ süt aldım.",
+          "en": "ve",
+          "options": [
+            "fakat",
+            "ama",
+            "mi"
+          ],
+          "ex": "Ekmek ve süt aldım.",
+          "exEn": "I bought bread and milk.",
+          "mode": "recognition",
+          "ask": "Choose the connector meaning and. Ekmek ___ süt aldım."
+        },
+        {
+          "id": "coordinating-conjunctions.p3",
+          "fr": "Soğuk ___ güneşli.",
+          "en": "ama",
+          "options": [
+            "veya",
+            "ya da",
+            "mı"
+          ],
+          "ex": "Soğuk ama güneşli.",
+          "exEn": "It is cold but sunny.",
+          "mode": "recognition",
+          "ask": "Choose the connector for a contrast. Soğuk ___ güneşli."
+        }
+      ]
+    },
+    {
+      "id": "need-lazim-gerek",
+      "level": "A1",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Name the thing needed and add lazım or gerek. Bana can show that the speaker needs it. For someone else, use the appropriate person form, as in sana, to you.",
+        "examples": [
+          {
+            "fr": "Bana su lazım.",
+            "en": "I need water.",
+            "note": "Bana names the person with the need."
+          },
+          {
+            "fr": "Bir kalem gerek.",
+            "en": "A pen is needed.",
+            "note": "Gerek follows the thing needed."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Sana ne lazım?",
+            "en": "What do you need?",
+            "note": "Sana refers to the listener."
+          }
+        ],
+        "commonMistake": "Distinguish lazım, needed, from var, available. Bana su lazım tells you what I need, even if there is no water here."
+      },
+      "items": [
+        {
+          "id": "need-lazim-gerek.1",
+          "fr": "Bana su lazım.",
+          "en": "I need water.",
+          "ex": "Bana su lazım.",
+          "exEn": "I need water.",
+          "blank": "lazım",
+          "note": "Bana names the person with the need.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "need-lazim-gerek.2",
+          "fr": "Bir kalem gerek.",
+          "en": "A pen is needed.",
+          "ex": "Bir kalem gerek.",
+          "exEn": "A pen is needed.",
+          "blank": "gerek",
+          "note": "Gerek follows the thing needed.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "need-lazim-gerek.3",
+          "fr": "Sana ne lazım?",
+          "en": "What do you need?",
+          "ex": "Sana ne lazım?",
+          "exEn": "What do you need?",
+          "blank": "lazım",
+          "note": "Sana refers to the listener.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "need-lazim-gerek.4",
+          "fr": "Bize bir masa lazım.",
+          "en": "We need a table.",
+          "ex": "Bize bir masa lazım.",
+          "exEn": "We need a table.",
+          "blank": "lazım",
+          "note": "Bize means to us.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "need-lazim-gerek.5",
+          "fr": "Bana iki bilet gerek.",
+          "en": "I need two tickets.",
+          "ex": "Bana iki bilet gerek.",
+          "exEn": "I need two tickets.",
+          "blank": "gerek",
+          "note": "The number goes before bilet.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "need-lazim-gerek.6",
+          "fr": "Biraz zaman lazım.",
+          "en": "Some time is needed.",
+          "ex": "Biraz zaman lazım.",
+          "exEn": "Some time is needed.",
+          "blank": "lazım",
+          "note": "Biraz zaman is the needed amount.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "need-lazim-gerek.7",
+          "fr": "Başka ne gerek?",
+          "en": "What else is needed?",
+          "ex": "Başka ne gerek?",
+          "exEn": "What else is needed?",
+          "blank": "gerek",
+          "note": "Gerek asks for another requirement.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "need-lazim-gerek.8",
+          "fr": "Ona para lazım.",
+          "en": "He needs money.",
+          "ex": "Ona para lazım.",
+          "exEn": "He needs money.",
+          "blank": "lazım",
+          "note": "Ona names the person who needs it.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "need-lazim-gerek.9",
+          "fr": "Sizlere yardım lazım mı?",
+          "en": "Do you all need help?",
+          "ex": "Sizlere yardım lazım mı?",
+          "exEn": "Do you all need help?",
+          "blank": "lazım mı",
+          "note": "Mı asks whether help is needed.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "need-lazim-gerek.10",
+          "fr": "Bu iş için bir gün gerek.",
+          "en": "One day is needed for this job.",
+          "ex": "Bu iş için bir gün gerek.",
+          "exEn": "One day is needed for this job.",
+          "blank": "gerek",
+          "note": "The needed time comes before gerek.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "need-lazim-gerek.p1",
+          "fr": "Bana bir anahtar lazım.",
+          "en": "I need a key.",
+          "options": [
+            "I have three keys.",
+            "I lost the key.",
+            "I gave you the key."
+          ],
+          "ex": "Bana bir anahtar lazım.",
+          "exEn": "I need a key.",
+          "mode": "recognition",
+          "ask": "What does the speaker need? Bana bir anahtar lazım."
+        },
+        {
+          "id": "need-lazim-gerek.p2",
+          "fr": "___ bir sandalye lazım. (we)",
+          "en": "Bize",
+          "options": [
+            "Bizden",
+            "Bizi",
+            "Bizde"
+          ],
+          "ex": "Bize bir sandalye lazım.",
+          "exEn": "We need a chair.",
+          "mode": "recognition",
+          "ask": "Choose the form that names us as the people who need it. ___ bir sandalye lazım. (we)"
+        },
+        {
+          "id": "need-lazim-gerek.p3",
+          "fr": "Bir bilet gerek.",
+          "en": "A ticket is needed.",
+          "options": [
+            "The ticket is torn.",
+            "The bus has left.",
+            "I found two tickets."
+          ],
+          "ex": "Bir bilet gerek.",
+          "exEn": "A ticket is needed.",
+          "mode": "recognition",
+          "ask": "What does gerek express? Bir bilet gerek."
+        }
+      ]
+    },
+    {
+      "id": "everyday-vocab",
+      "level": "A1",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "Learn everyday nouns in short requests and statements. Notice their forms when you pick up a particular thing. For example, kitap appears as kitabı when it is the book you are picking up.",
+        "examples": [
+          {
+            "fr": "Bir kitap arıyorum.",
+            "en": "I am looking for a book.",
+            "note": "Kitap is a book."
+          },
+          {
+            "fr": "Kitabı bana ver.",
+            "en": "Give me the book.",
+            "note": "Kitap has the object form kitabı."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Çocuğu duydum.",
+            "en": "I heard the child.",
+            "note": "Çocuk changes to çocuğu as an object."
+          }
+        ],
+        "commonMistake": "A spelling may change before an ending. Compare kitap and kitabı, and çocuk and çocuğu."
+      },
+      "items": [
+        {
+          "id": "everyday-vocab.1",
+          "fr": "Bir kitap arıyorum.",
+          "en": "I am looking for a book.",
+          "ex": "Bir kitap arıyorum.",
+          "exEn": "I am looking for a book.",
+          "blank": "kitap",
+          "note": "Kitap is a book.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "everyday-vocab.2",
+          "fr": "Kitabı bana ver.",
+          "en": "Give me the book.",
+          "ex": "Kitabı bana ver.",
+          "exEn": "Give me the book.",
+          "blank": "Kitabı",
+          "note": "Kitap has the object form kitabı.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "everyday-vocab.3",
+          "fr": "Çocuğu duydum.",
+          "en": "I heard the child.",
+          "ex": "Çocuğu duydum.",
+          "exEn": "I heard the child.",
+          "blank": "Çocuğu",
+          "note": "Çocuk changes to çocuğu as an object.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "everyday-vocab.4",
+          "fr": "Kapı nerede?",
+          "en": "Where is the door?",
+          "ex": "Kapı nerede?",
+          "exEn": "Where is the door?",
+          "blank": "Kapı",
+          "note": "Kapı names a door.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "everyday-vocab.5",
+          "fr": "Anahtarı getirdim.",
+          "en": "I brought the key.",
+          "ex": "Anahtarı getirdim.",
+          "exEn": "I brought the key.",
+          "blank": "Anahtarı",
+          "note": "Anahtar takes -ı for the identified key.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "everyday-vocab.6",
+          "fr": "Yol burada bitiyor.",
+          "en": "The road ends here.",
+          "ex": "Yol burada bitiyor.",
+          "exEn": "The road ends here.",
+          "blank": "Yol",
+          "note": "Yol names a road or way.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "everyday-vocab.7",
+          "fr": "Sesi duyuyor musun?",
+          "en": "Can you hear the sound?",
+          "ex": "Sesi duyuyor musun?",
+          "exEn": "Can you hear the sound?",
+          "blank": "Sesi",
+          "note": "Ses becomes sesi when it is the object.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "everyday-vocab.8",
+          "fr": "Bu yer boş mu?",
+          "en": "Is this place free?",
+          "ex": "Bu yer boş mu?",
+          "exEn": "Is this place free?",
+          "blank": "yer",
+          "note": "Yer can mean a place or seat in context.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "everyday-vocab.9",
+          "fr": "Bana bir kalem ver.",
+          "en": "Give me a pen.",
+          "ex": "Bana bir kalem ver.",
+          "exEn": "Give me a pen.",
+          "blank": "kalem",
+          "note": "Kalem names a pen or pencil.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "everyday-vocab.10",
+          "fr": "Bu insan kim?",
+          "en": "Who is this person?",
+          "ex": "Bu insan kim?",
+          "exEn": "Who is this person?",
+          "blank": "insan",
+          "note": "İnsan means a person or human being.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "everyday-vocab.p1",
+          "fr": "Çocuk dışarıda.",
+          "en": "The child is outside.",
+          "options": [
+            "The key is outside.",
+            "The road is closed.",
+            "The table is outside."
+          ],
+          "ex": "Çocuk dışarıda.",
+          "exEn": "The child is outside.",
+          "mode": "recognition",
+          "ask": "What is çocuk? Çocuk dışarıda."
+        },
+        {
+          "id": "everyday-vocab.p2",
+          "fr": "Bu anahtar benim.",
+          "en": "This key is mine.",
+          "options": [
+            "This book is mine.",
+            "This pen is mine.",
+            "This door is mine."
+          ],
+          "ex": "Bu anahtar benim.",
+          "exEn": "This key is mine.",
+          "mode": "recognition",
+          "ask": "Which object belongs to the speaker? Bu anahtar benim."
+        },
+        {
+          "id": "everyday-vocab.p3",
+          "fr": "Lütfen ___ getir. (kitap)",
+          "en": "kitabı",
+          "options": [
+            "kitapa",
+            "kitapta",
+            "kitaptan"
+          ],
+          "ex": "Lütfen kitabı getir.",
+          "exEn": "Please bring the book.",
+          "mode": "recognition",
+          "ask": "Choose the object form of book. Lütfen ___ getir. (kitap)"
+        }
+      ]
+    },
+    {
+      "id": "numbers-time",
+      "level": "A1",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "Build numbers from tens and units, as in yirmi üç, twenty-three. For the hour use saat, with buçuk for half past. In clock phrases, geçiyor counts minutes past and var counts minutes to the next hour.",
+        "examples": [
+          {
+            "fr": "Saat üç buçuk.",
+            "en": "It is half past three.",
+            "note": "Buçuk follows the hour."
+          },
+          {
+            "fr": "Saat ikiyi çeyrek geçiyor.",
+            "en": "It is quarter past two.",
+            "note": "Çeyrek is a quarter of an hour."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Saat dörde çeyrek var.",
+            "en": "It is quarter to four.",
+            "note": "Var counts down to the next hour."
+          }
+        ],
+        "commonMistake": "Say yüz for one hundred and bin for one thousand. At quarter to four the hour you name is dört, not üç."
+      },
+      "items": [
+        {
+          "id": "numbers-time.1",
+          "fr": "Saat üç buçuk.",
+          "en": "It is half past three.",
+          "ex": "Saat üç buçuk.",
+          "exEn": "It is half past three.",
+          "blank": "üç buçuk",
+          "note": "Buçuk follows the hour.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "numbers-time.2",
+          "fr": "Saat ikiyi çeyrek geçiyor.",
+          "en": "It is quarter past two.",
+          "ex": "Saat ikiyi çeyrek geçiyor.",
+          "exEn": "It is quarter past two.",
+          "blank": "çeyrek",
+          "note": "Çeyrek is a quarter of an hour.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "numbers-time.3",
+          "fr": "Saat dörde çeyrek var.",
+          "en": "It is quarter to four.",
+          "ex": "Saat dörde çeyrek var.",
+          "exEn": "It is quarter to four.",
+          "blank": "çeyrek",
+          "note": "Var counts down to the next hour.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "numbers-time.4",
+          "fr": "Bu yirmi beş lira.",
+          "en": "This is twenty-five lira.",
+          "ex": "Bu yirmi beş lira.",
+          "exEn": "This is twenty-five lira.",
+          "blank": "yirmi beş",
+          "note": "Yirmi plus beş makes twenty-five.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "numbers-time.5",
+          "fr": "Yüz liram var.",
+          "en": "I have one hundred lira.",
+          "ex": "Yüz liram var.",
+          "exEn": "I have one hundred lira.",
+          "blank": "Yüz",
+          "note": "Use yüz without bir.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "numbers-time.6",
+          "fr": "Bin kişi geldi.",
+          "en": "A thousand people came.",
+          "ex": "Bin kişi geldi.",
+          "exEn": "A thousand people came.",
+          "blank": "Bin",
+          "note": "Use bin for one thousand.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "numbers-time.7",
+          "fr": "Saat dokuzda açılıyor.",
+          "en": "It opens at nine.",
+          "ex": "Saat dokuzda açılıyor.",
+          "exEn": "It opens at nine.",
+          "blank": "dokuzda",
+          "note": "The hour takes the location ending.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "numbers-time.8",
+          "fr": "Bu kalem elli kuruş.",
+          "en": "This pen is fifty kuruş.",
+          "ex": "Bu kalem elli kuruş.",
+          "exEn": "This pen is fifty kuruş.",
+          "blank": "elli",
+          "note": "Elli is fifty.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "numbers-time.9",
+          "fr": "Biletim on iki lira.",
+          "en": "My ticket costs twelve lira.",
+          "ex": "Biletim on iki lira.",
+          "exEn": "My ticket costs twelve lira.",
+          "blank": "on iki",
+          "note": "On comes before iki.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "numbers-time.10",
+          "fr": "Saat altıyı on geçiyor.",
+          "en": "It is ten past six.",
+          "ex": "Saat altıyı on geçiyor.",
+          "exEn": "It is ten past six.",
+          "blank": "on",
+          "note": "The number before geçiyor gives the minutes.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "numbers-time.p1",
+          "fr": "Saat bire çeyrek var.",
+          "en": "12:45",
+          "options": [
+            "1:15",
+            "1:45",
+            "12:15"
+          ],
+          "ex": "Saat bire çeyrek var.",
+          "exEn": "It is quarter to one.",
+          "mode": "recognition",
+          "ask": "Which time is this? Saat bire çeyrek var."
+        },
+        {
+          "id": "numbers-time.p2",
+          "fr": "Saat yedi buçuk.",
+          "en": "7:30",
+          "options": [
+            "7:15",
+            "6:30",
+            "8:30"
+          ],
+          "ex": "Saat yedi buçuk.",
+          "exEn": "It is half past seven.",
+          "mode": "recognition",
+          "ask": "Which time is this? Saat yedi buçuk."
+        },
+        {
+          "id": "numbers-time.p3",
+          "fr": "Kırk iki lira.",
+          "en": "42 lira",
+          "options": [
+            "24 lira",
+            "40 lira",
+            "12 lira"
+          ],
+          "ex": "Kırk iki lira verdim.",
+          "exEn": "I gave forty-two lira.",
+          "mode": "recognition",
+          "ask": "How much is this? Kırk iki lira."
+        }
+      ]
+    },
+    {
+      "id": "family-vocab",
+      "level": "A1",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "Ablam means my older sister and ağabeyim means my older brother. Turkish distinguishes a mother's siblings from a father's siblings. Learn these terms together with the my ending.",
+        "examples": [
+          {
+            "fr": "Annem erken kalkar.",
+            "en": "My mother gets up early.",
+            "note": "Anne takes -m for my mother."
+          },
+          {
+            "fr": "Babam çay içiyor.",
+            "en": "My father is drinking tea.",
+            "note": "Baba takes -m for my father."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Dayım annemin kardeşi.",
+            "en": "My maternal uncle is my mother's brother.",
+            "note": "Dayı identifies the maternal side."
+          }
+        ],
+        "commonMistake": "Dayı and amca both translate as uncle. Use dayı for your mother's brother and amca for your father's brother."
+      },
+      "items": [
+        {
+          "id": "family-vocab.1",
+          "fr": "Annem erken kalkar.",
+          "en": "My mother gets up early.",
+          "ex": "Annem erken kalkar.",
+          "exEn": "My mother gets up early.",
+          "blank": "Annem",
+          "note": "Anne takes -m for my mother.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "family-vocab.2",
+          "fr": "Babam çay içiyor.",
+          "en": "My father is drinking tea.",
+          "ex": "Babam çay içiyor.",
+          "exEn": "My father is drinking tea.",
+          "blank": "Babam",
+          "note": "Baba takes -m for my father.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "family-vocab.3",
+          "fr": "Dayım annemin kardeşi.",
+          "en": "My maternal uncle is my mother's brother.",
+          "ex": "Dayım annemin kardeşi.",
+          "exEn": "My maternal uncle is my mother's brother.",
+          "blank": "Dayım",
+          "note": "Dayı identifies the maternal side.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "family-vocab.4",
+          "fr": "Amcam babamın kardeşi.",
+          "en": "My paternal uncle is my father's brother.",
+          "ex": "Amcam babamın kardeşi.",
+          "exEn": "My paternal uncle is my father's brother.",
+          "blank": "Amcam",
+          "note": "Amca identifies the paternal side.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "family-vocab.5",
+          "fr": "Teyzem bize geldi.",
+          "en": "My maternal aunt came to visit us.",
+          "ex": "Teyzem bize geldi.",
+          "exEn": "My maternal aunt came to visit us.",
+          "blank": "Teyzem",
+          "note": "Teyze is your mother's sister.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "family-vocab.6",
+          "fr": "Halam bizi aradı.",
+          "en": "My paternal aunt called us.",
+          "ex": "Halam bizi aradı.",
+          "exEn": "My paternal aunt called us.",
+          "blank": "Halam",
+          "note": "Hala is your father's sister.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "family-vocab.7",
+          "fr": "Ablam benden büyük.",
+          "en": "My sister is older than me.",
+          "ex": "Ablam benden büyük.",
+          "exEn": "My sister is older than me.",
+          "blank": "Ablam",
+          "note": "Abla specifically names an older sister.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "family-vocab.8",
+          "fr": "Ağabeyim evde değil.",
+          "en": "My older brother is not at home.",
+          "ex": "Ağabeyim evde değil.",
+          "exEn": "My older brother is not at home.",
+          "blank": "Ağabeyim",
+          "note": "Ağabey is an older brother.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "family-vocab.9",
+          "fr": "Dedem bahçede oturuyor.",
+          "en": "My grandfather is sitting in the garden.",
+          "ex": "Dedem bahçede oturuyor.",
+          "exEn": "My grandfather is sitting in the garden.",
+          "blank": "Dedem",
+          "note": "Dede is grandfather.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "family-vocab.10",
+          "fr": "Kardeşim bugün geliyor.",
+          "en": "My sibling is coming today.",
+          "ex": "Kardeşim bugün geliyor.",
+          "exEn": "My sibling is coming today.",
+          "blank": "Kardeşim",
+          "note": "Kardeş alone does not specify gender.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "family-vocab.p1",
+          "fr": "Annemin kız kardeşi benim ___.",
+          "en": "teyzem",
+          "options": [
+            "halam",
+            "dayım",
+            "amcam"
+          ],
+          "ex": "Annemin kız kardeşi benim teyzem.",
+          "exEn": "My mother's sister is my maternal aunt.",
+          "mode": "recognition",
+          "ask": "Choose the family term. Annemin kız kardeşi benim ___."
+        },
+        {
+          "id": "family-vocab.p2",
+          "fr": "Babamın erkek kardeşi benim ___.",
+          "en": "amcam",
+          "options": [
+            "dayım",
+            "halam",
+            "teyzem"
+          ],
+          "ex": "Babamın erkek kardeşi benim amcam.",
+          "exEn": "My father's brother is my paternal uncle.",
+          "mode": "recognition",
+          "ask": "Choose the family term. Babamın erkek kardeşi benim ___."
+        },
+        {
+          "id": "family-vocab.p3",
+          "fr": "Ablam burada.",
+          "en": "My older sister is here.",
+          "options": [
+            "My younger brother is here.",
+            "My mother is here.",
+            "My father's sister is here."
+          ],
+          "ex": "Ablam burada.",
+          "exEn": "My older sister is here.",
+          "mode": "recognition",
+          "ask": "Who is here? Ablam burada."
+        }
+      ]
+    },
+    {
+      "id": "food-drink-vocab",
+      "level": "A1",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "Use food words with the amount or container you want, as in bir bardak su. Learn drink names and a few menu phrases together so you can order and recognize what is offered.",
+        "examples": [
+          {
+            "fr": "Bir bardak su alabilir miyim?",
+            "en": "May I have a glass of water?",
+            "note": "Su is water."
+          },
+          {
+            "fr": "Bir dilim ekmek istiyorum.",
+            "en": "I would like a slice of bread.",
+            "note": "Dilim measures a slice."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Çay bardağı boş.",
+            "en": "The tea glass is empty.",
+            "note": "This compound names the container."
+          }
+        ],
+        "commonMistake": "A glass of tea is bir bardak çay. An empty tea glass is a çay bardağı. The order changes what you are asking for."
+      },
+      "items": [
+        {
+          "id": "food-drink-vocab.1",
+          "fr": "Bir bardak su alabilir miyim?",
+          "en": "May I have a glass of water?",
+          "ex": "Bir bardak su alabilir miyim?",
+          "exEn": "May I have a glass of water?",
+          "blank": "su",
+          "note": "Su is water.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "food-drink-vocab.2",
+          "fr": "Bir dilim ekmek istiyorum.",
+          "en": "I would like a slice of bread.",
+          "ex": "Bir dilim ekmek istiyorum.",
+          "exEn": "I would like a slice of bread.",
+          "blank": "ekmek",
+          "note": "Dilim measures a slice.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "food-drink-vocab.3",
+          "fr": "Çay bardağı boş.",
+          "en": "The tea glass is empty.",
+          "ex": "Çay bardağı boş.",
+          "exEn": "The tea glass is empty.",
+          "blank": "Çay bardağı",
+          "note": "This compound names the container.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "food-drink-vocab.4",
+          "fr": "Kahvaltıda peynir yiyorum.",
+          "en": "I eat cheese for breakfast.",
+          "ex": "Kahvaltıda peynir yiyorum.",
+          "exEn": "I eat cheese for breakfast.",
+          "blank": "peynir",
+          "note": "Peynir is cheese.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "food-drink-vocab.5",
+          "fr": "Bir yumurta yeter.",
+          "en": "One egg is enough.",
+          "ex": "Bir yumurta yeter.",
+          "exEn": "One egg is enough.",
+          "blank": "yumurta",
+          "note": "Yumurta is an egg.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "food-drink-vocab.6",
+          "fr": "Kahve şekersiz olsun.",
+          "en": "I would like my coffee without sugar.",
+          "ex": "Kahve şekersiz olsun.",
+          "exEn": "I would like my coffee without sugar.",
+          "blank": "Kahve",
+          "note": "Kahve is coffee.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "food-drink-vocab.7",
+          "fr": "Bugün çorba var mı?",
+          "en": "Is there soup today?",
+          "ex": "Bugün çorba var mı?",
+          "exEn": "Is there soup today?",
+          "blank": "çorba",
+          "note": "Çorba is soup.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "food-drink-vocab.8",
+          "fr": "Yoğurt çok soğuk.",
+          "en": "The yogurt is very cold.",
+          "ex": "Yoğurt çok soğuk.",
+          "exEn": "The yogurt is very cold.",
+          "blank": "Yoğurt",
+          "note": "Yoğurt names the dairy food.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "food-drink-vocab.9",
+          "fr": "Bir kilo elma aldık.",
+          "en": "We bought a kilo of apples.",
+          "ex": "Bir kilo elma aldık.",
+          "exEn": "We bought a kilo of apples.",
+          "blank": "elma",
+          "note": "The food follows the quantity.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "food-drink-vocab.10",
+          "fr": "Çaya şeker koymuyorum.",
+          "en": "I don't put sugar in my tea.",
+          "ex": "Çaya şeker koymuyorum.",
+          "exEn": "I don't put sugar in my tea.",
+          "blank": "şeker",
+          "note": "Şeker is sugar.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "food-drink-vocab.p1",
+          "fr": "Bir bardak süt istiyorum.",
+          "en": "I would like a glass of milk.",
+          "options": [
+            "I would like some soup.",
+            "I would like a tea glass.",
+            "I would like a slice of bread."
+          ],
+          "ex": "Bir bardak süt istiyorum.",
+          "exEn": "I would like a glass of milk.",
+          "mode": "recognition",
+          "ask": "What is being ordered? Bir bardak süt istiyorum."
+        },
+        {
+          "id": "food-drink-vocab.p2",
+          "fr": "Menüde peynir var.",
+          "en": "Cheese is on the menu.",
+          "options": [
+            "Soup is on the menu.",
+            "Eggs are on the menu.",
+            "Apples are on the menu."
+          ],
+          "ex": "Menüde peynir var.",
+          "exEn": "Cheese is on the menu.",
+          "mode": "recognition",
+          "ask": "Which food is listed? Menüde peynir var."
+        },
+        {
+          "id": "food-drink-vocab.p3",
+          "fr": "Bir dilim ekmek.",
+          "en": "A slice of bread.",
+          "options": [
+            "A glass of water.",
+            "A cup of coffee.",
+            "A bowl of soup."
+          ],
+          "ex": "Bir dilim ekmek aldım.",
+          "exEn": "I took a slice of bread.",
+          "mode": "recognition",
+          "ask": "What does the phrase describe? Bir dilim ekmek."
+        }
+      ]
+    },
+    {
+      "id": "home-vocab",
+      "level": "A1",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "Learn rooms with a location ending so you can describe where something is. Mutfak is the kitchen and mutfakta means in the kitchen. Furniture names often follow the same pattern.",
+        "examples": [
+          {
+            "fr": "Annem mutfakta.",
+            "en": "My mother is in the kitchen.",
+            "note": "Mutfak takes -ta."
+          },
+          {
+            "fr": "Havlu banyoda.",
+            "en": "The towel is in the bathroom.",
+            "note": "Banyo takes -da."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Yatak odası serin.",
+            "en": "The bedroom is cool.",
+            "note": "Yatak odası is a compound."
+          }
+        ],
+        "commonMistake": "Distinguish oda, a room, from ev, the home as a whole. A bedroom is a yatak odası."
+      },
+      "items": [
+        {
+          "id": "home-vocab.1",
+          "fr": "Annem mutfakta.",
+          "en": "My mother is in the kitchen.",
+          "ex": "Annem mutfakta.",
+          "exEn": "My mother is in the kitchen.",
+          "blank": "mutfakta",
+          "note": "Mutfak takes -ta.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "home-vocab.2",
+          "fr": "Havlu banyoda.",
+          "en": "The towel is in the bathroom.",
+          "ex": "Havlu banyoda.",
+          "exEn": "The towel is in the bathroom.",
+          "blank": "banyoda",
+          "note": "Banyo takes -da.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "home-vocab.3",
+          "fr": "Yatak odası serin.",
+          "en": "The bedroom is cool.",
+          "ex": "Yatak odası serin.",
+          "exEn": "The bedroom is cool.",
+          "blank": "Yatak odası",
+          "note": "Yatak odası is a compound.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "home-vocab.4",
+          "fr": "Salonda iki pencere var.",
+          "en": "There are two windows in the living room.",
+          "ex": "Salonda iki pencere var.",
+          "exEn": "There are two windows in the living room.",
+          "blank": "Salonda",
+          "note": "Salon names the living room here.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "home-vocab.5",
+          "fr": "Anahtar çekmecede.",
+          "en": "The key is in the drawer.",
+          "ex": "Anahtar çekmecede.",
+          "exEn": "The key is in the drawer.",
+          "blank": "çekmecede",
+          "note": "Çekmece takes -de.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "home-vocab.6",
+          "fr": "Dolap dolu.",
+          "en": "The cupboard is full.",
+          "ex": "Dolap dolu.",
+          "exEn": "The cupboard is full.",
+          "blank": "Dolap",
+          "note": "Dolap can mean cupboard or wardrobe.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "home-vocab.7",
+          "fr": "Koltuk rahat.",
+          "en": "The armchair is comfortable.",
+          "ex": "Koltuk rahat.",
+          "exEn": "The armchair is comfortable.",
+          "blank": "Koltuk",
+          "note": "Koltuk is an armchair or seat.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "home-vocab.8",
+          "fr": "Kitaplar rafta.",
+          "en": "The books are on the shelf.",
+          "ex": "Kitaplar rafta.",
+          "exEn": "The books are on the shelf.",
+          "blank": "rafta",
+          "note": "Raf takes -ta.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "home-vocab.9",
+          "fr": "Masa pencerenin yanında.",
+          "en": "The table is beside the window.",
+          "ex": "Masa pencerenin yanında.",
+          "exEn": "The table is beside the window.",
+          "blank": "Masa",
+          "note": "Masa means table.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "home-vocab.10",
+          "fr": "Buzdolabı boş.",
+          "en": "The refrigerator is empty.",
+          "ex": "Buzdolabı boş.",
+          "exEn": "The refrigerator is empty.",
+          "blank": "Buzdolabı",
+          "note": "Buzdolabı names the refrigerator.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "home-vocab.p1",
+          "fr": "Banyoda ayna var.",
+          "en": "There is a mirror in the bathroom.",
+          "options": [
+            "There is a mirror in the kitchen.",
+            "The fridge is empty.",
+            "The table is beside the window."
+          ],
+          "ex": "Banyoda ayna var.",
+          "exEn": "There is a mirror in the bathroom.",
+          "mode": "recognition",
+          "ask": "Where is the mirror? Banyoda ayna var."
+        },
+        {
+          "id": "home-vocab.p2",
+          "fr": "Oturma odası büyük.",
+          "en": "The living room is large.",
+          "options": [
+            "The kitchen is large.",
+            "The bedroom is dark.",
+            "The drawer is full."
+          ],
+          "ex": "Oturma odası büyük.",
+          "exEn": "The living room is large.",
+          "mode": "recognition",
+          "ask": "Which room is described? Oturma odası büyük."
+        },
+        {
+          "id": "home-vocab.p3",
+          "fr": "Kitabı rafa koydum.",
+          "en": "I put the book on the shelf.",
+          "options": [
+            "I closed the window.",
+            "I put the book in the fridge.",
+            "I found the book downstairs."
+          ],
+          "ex": "Kitabı rafa koydum.",
+          "exEn": "I put the book on the shelf.",
+          "mode": "recognition",
+          "ask": "Where did the speaker put the book? Kitabı rafa koydum."
+        }
+      ]
+    },
+    {
+      "id": "colors-vocab",
+      "level": "A1",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "Put a color before a noun to describe it, as in mavi çanta. Mavi covers blue in general, while lacivert means navy blue. The color word stays the same with different nouns.",
+        "examples": [
+          {
+            "fr": "Mavi gömleği seçtim.",
+            "en": "I chose the blue shirt.",
+            "note": "Mavi means blue."
+          },
+          {
+            "fr": "Lacivert bir ceket giydi.",
+            "en": "She wore a navy-blue jacket.",
+            "note": "Lacivert is a dark shade of blue."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Beyaz kapı açık.",
+            "en": "The white door is open.",
+            "note": "Beyaz describes kapı without changing."
+          }
+        ],
+        "commonMistake": "Use ordinary color names such as siyah and beyaz for clothes. Kara and ak also occur in fixed expressions, so their uses do not always match."
+      },
+      "items": [
+        {
+          "id": "colors-vocab.1",
+          "fr": "Mavi gömleği seçtim.",
+          "en": "I chose the blue shirt.",
+          "ex": "Mavi gömleği seçtim.",
+          "exEn": "I chose the blue shirt.",
+          "blank": "Mavi",
+          "note": "Mavi means blue.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "colors-vocab.2",
+          "fr": "Lacivert bir ceket giydi.",
+          "en": "She wore a navy-blue jacket.",
+          "ex": "Lacivert bir ceket giydi.",
+          "exEn": "She wore a navy-blue jacket.",
+          "blank": "Lacivert",
+          "note": "Lacivert is a dark shade of blue.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "colors-vocab.3",
+          "fr": "Beyaz kapı açık.",
+          "en": "The white door is open.",
+          "ex": "Beyaz kapı açık.",
+          "exEn": "The white door is open.",
+          "blank": "Beyaz",
+          "note": "Beyaz describes kapı without changing.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "colors-vocab.4",
+          "fr": "Siyah ayakkabı arıyorum.",
+          "en": "I am looking for black shoes.",
+          "ex": "Siyah ayakkabı arıyorum.",
+          "exEn": "I am looking for black shoes.",
+          "blank": "Siyah",
+          "note": "Siyah is the everyday color term.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "colors-vocab.5",
+          "fr": "Yeşil elma ekşi.",
+          "en": "The green apple is sour.",
+          "ex": "Yeşil elma ekşi.",
+          "exEn": "The green apple is sour.",
+          "blank": "Yeşil",
+          "note": "Yeşil means green.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "colors-vocab.6",
+          "fr": "Sarı çanta benim.",
+          "en": "The yellow bag is mine.",
+          "ex": "Sarı çanta benim.",
+          "exEn": "The yellow bag is mine.",
+          "blank": "Sarı",
+          "note": "Sarı means yellow.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "colors-vocab.7",
+          "fr": "Kırmızı kalem sende mi?",
+          "en": "Do you have the red pen?",
+          "ex": "Kırmızı kalem sende mi?",
+          "exEn": "Do you have the red pen?",
+          "blank": "Kırmızı",
+          "note": "Kırmızı means red.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "colors-vocab.8",
+          "fr": "Gri pantolon temiz.",
+          "en": "The gray trousers are clean.",
+          "ex": "Gri pantolon temiz.",
+          "exEn": "The gray trousers are clean.",
+          "blank": "Gri",
+          "note": "Gri means gray.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "colors-vocab.9",
+          "fr": "Mor çiçekler açtı.",
+          "en": "The purple flowers have bloomed.",
+          "ex": "Mor çiçekler açtı.",
+          "exEn": "The purple flowers have bloomed.",
+          "blank": "Mor",
+          "note": "Mor stays singular before plural çiçekler.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "colors-vocab.10",
+          "fr": "Pembe bir fincan aldım.",
+          "en": "I bought a pink cup.",
+          "ex": "Pembe bir fincan aldım.",
+          "exEn": "I bought a pink cup.",
+          "blank": "Pembe",
+          "note": "Pembe means pink.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "colors-vocab.p1",
+          "fr": "Lacivert bir etek.",
+          "en": "A navy-blue skirt.",
+          "options": [
+            "A green skirt.",
+            "A pink skirt.",
+            "A white skirt."
+          ],
+          "ex": "Lacivert bir etek aldım.",
+          "exEn": "I bought a navy-blue skirt.",
+          "mode": "recognition",
+          "ask": "Which color is specified? Lacivert bir etek."
+        },
+        {
+          "id": "colors-vocab.p2",
+          "fr": "Sarı bir araba gördüm.",
+          "en": "I saw a yellow car.",
+          "options": [
+            "I saw a gray car.",
+            "I saw a black car.",
+            "I saw a purple car."
+          ],
+          "ex": "Sarı bir araba gördüm.",
+          "exEn": "I saw a yellow car.",
+          "mode": "recognition",
+          "ask": "Which color is sarı? Sarı bir araba gördüm."
+        },
+        {
+          "id": "colors-vocab.p3",
+          "fr": "Yeşil ve mavi.",
+          "en": "Green and blue.",
+          "options": [
+            "Red and blue.",
+            "Black and white.",
+            "Yellow and green."
+          ],
+          "ex": "Yeşil ve mavi çok güzel.",
+          "exEn": "Green and blue are very pretty.",
+          "mode": "recognition",
+          "ask": "Which pair of colors is named? Yeşil ve mavi."
+        }
+      ]
+    },
+    {
+      "id": "body-vocab",
+      "level": "A1",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "Body parts often carry a possessive ending. To say where it hurts, use the body part as the subject of ağrıyor, as in başım ağrıyor. Some words lose a vowel before the ending.",
+        "examples": [
+          {
+            "fr": "Başım ağrıyor.",
+            "en": "My head hurts.",
+            "note": "Başım means my head."
+          },
+          {
+            "fr": "Ayağım üşüyor.",
+            "en": "My foot is cold.",
+            "note": "Ayak becomes ayağım."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Burnum tıkalı.",
+            "en": "My nose is blocked.",
+            "note": "Burun loses a vowel in burnum."
+          }
+        ],
+        "commonMistake": "Learn burun together with burnum and ağız together with ağzım. Keep the changed stem when saying my nose or my mouth."
+      },
+      "items": [
+        {
+          "id": "body-vocab.1",
+          "fr": "Başım ağrıyor.",
+          "en": "My head hurts.",
+          "ex": "Başım ağrıyor.",
+          "exEn": "My head hurts.",
+          "blank": "Başım",
+          "note": "Başım means my head.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "body-vocab.2",
+          "fr": "Ayağım üşüyor.",
+          "en": "My foot is cold.",
+          "ex": "Ayağım üşüyor.",
+          "exEn": "My foot is cold.",
+          "blank": "Ayağım",
+          "note": "Ayak becomes ayağım.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "body-vocab.3",
+          "fr": "Burnum tıkalı.",
+          "en": "My nose is blocked.",
+          "ex": "Burnum tıkalı.",
+          "exEn": "My nose is blocked.",
+          "blank": "Burnum",
+          "note": "Burun loses a vowel in burnum.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "body-vocab.4",
+          "fr": "Ağzım kuru.",
+          "en": "My mouth is dry.",
+          "ex": "Ağzım kuru.",
+          "exEn": "My mouth is dry.",
+          "blank": "Ağzım",
+          "note": "Ağız loses its second vowel.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "body-vocab.5",
+          "fr": "Elim sıcak.",
+          "en": "My hand is warm.",
+          "ex": "Elim sıcak.",
+          "exEn": "My hand is warm.",
+          "blank": "Elim",
+          "note": "El takes -im.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "body-vocab.6",
+          "fr": "Gözlerim yoruldu.",
+          "en": "My eyes are tired.",
+          "ex": "Gözlerim yoruldu.",
+          "exEn": "My eyes are tired.",
+          "blank": "Gözlerim",
+          "note": "The possessive ending follows the plural.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "body-vocab.7",
+          "fr": "Dişim ağrıyor.",
+          "en": "My tooth aches.",
+          "ex": "Dişim ağrıyor.",
+          "exEn": "My tooth aches.",
+          "blank": "Dişim",
+          "note": "Diş means tooth.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "body-vocab.8",
+          "fr": "Kulağım çınlıyor.",
+          "en": "My ear is ringing.",
+          "ex": "Kulağım çınlıyor.",
+          "exEn": "My ear is ringing.",
+          "blank": "Kulağım",
+          "note": "Kulak changes k to ğ.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "body-vocab.9",
+          "fr": "Boynum ağrıyor.",
+          "en": "My neck hurts.",
+          "ex": "Boynum ağrıyor.",
+          "exEn": "My neck hurts.",
+          "blank": "Boynum",
+          "note": "Boyun becomes boynum.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "body-vocab.10",
+          "fr": "Dizim iyi.",
+          "en": "My knee is fine.",
+          "ex": "Dizim iyi.",
+          "exEn": "My knee is fine.",
+          "blank": "Dizim",
+          "note": "Diz takes -im.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "body-vocab.p1",
+          "fr": "Karnım ağrıyor.",
+          "en": "My stomach hurts.",
+          "options": [
+            "My tooth hurts.",
+            "My foot is cold.",
+            "My eyes are tired."
+          ],
+          "ex": "Karnım ağrıyor.",
+          "exEn": "My stomach hurts.",
+          "mode": "recognition",
+          "ask": "Which part of the body is mentioned? Karnım ağrıyor."
+        },
+        {
+          "id": "body-vocab.p2",
+          "fr": "Elimi yıkıyorum.",
+          "en": "I am washing my hand.",
+          "options": [
+            "I am brushing my teeth.",
+            "I am drying my hair.",
+            "I am closing my eyes."
+          ],
+          "ex": "Elimi yıkıyorum.",
+          "exEn": "I am washing my hand.",
+          "mode": "recognition",
+          "ask": "What is being washed? Elimi yıkıyorum."
+        },
+        {
+          "id": "body-vocab.p3",
+          "fr": "Burnum iyi.",
+          "en": "My nose is fine.",
+          "options": [
+            "My arm is fine.",
+            "My knee is fine.",
+            "My ear is fine."
+          ],
+          "ex": "Burnum iyi.",
+          "exEn": "My nose is fine.",
+          "mode": "recognition",
+          "ask": "Which body part is mentioned? Burnum iyi."
+        }
+      ]
+    },
+    {
+      "id": "clothing-vocab",
+      "level": "A1",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "Name the garment you want to look at or try on. When you point to a particular garment, mark it as a direct object, as in bu ceketi. A shop may also ask about beden, the size.",
+        "examples": [
+          {
+            "fr": "Bu cekete bakabilir miyim?",
+            "en": "May I look at this jacket?",
+            "note": "Bakmak takes a destination ending on the thing looked at."
+          },
+          {
+            "fr": "Gömleği deniyorum.",
+            "en": "I am trying on the shirt.",
+            "note": "Gömlek becomes gömleği."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Kazak biraz büyük.",
+            "en": "The sweater is a little big.",
+            "note": "Kazak names a sweater."
+          }
+        ],
+        "commonMistake": "Distinguish gömlek, usually a shirt, from kazak, a sweater. Use denemek for trying an item on."
+      },
+      "items": [
+        {
+          "id": "clothing-vocab.1",
+          "fr": "Bu cekete bakabilir miyim?",
+          "en": "May I look at this jacket?",
+          "ex": "Bu cekete bakabilir miyim?",
+          "exEn": "May I look at this jacket?",
+          "blank": "cekete",
+          "note": "Bakmak takes a destination ending on the thing looked at.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "clothing-vocab.2",
+          "fr": "Gömleği deniyorum.",
+          "en": "I am trying on the shirt.",
+          "ex": "Gömleği deniyorum.",
+          "exEn": "I am trying on the shirt.",
+          "blank": "Gömleği",
+          "note": "Gömlek becomes gömleği.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "clothing-vocab.3",
+          "fr": "Kazak biraz büyük.",
+          "en": "The sweater is a little big.",
+          "ex": "Kazak biraz büyük.",
+          "exEn": "The sweater is a little big.",
+          "blank": "Kazak",
+          "note": "Kazak names a sweater.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "clothing-vocab.4",
+          "fr": "Elbiseyi beğendim.",
+          "en": "I liked the dress.",
+          "ex": "Elbiseyi beğendim.",
+          "exEn": "I liked the dress.",
+          "blank": "Elbiseyi",
+          "note": "The particular dress takes -yi.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "clothing-vocab.5",
+          "fr": "Etek çok kısa.",
+          "en": "The skirt is very short.",
+          "ex": "Etek çok kısa.",
+          "exEn": "The skirt is very short.",
+          "blank": "Etek",
+          "note": "Etek means skirt.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "clothing-vocab.6",
+          "fr": "Pantolonu değiştirdim.",
+          "en": "I exchanged the trousers.",
+          "ex": "Pantolonu değiştirdim.",
+          "exEn": "I exchanged the trousers.",
+          "blank": "Pantolonu",
+          "note": "Pantolon names the garment in the singular.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "clothing-vocab.7",
+          "fr": "Çoraplarım nerede?",
+          "en": "Where are my socks?",
+          "ex": "Çoraplarım nerede?",
+          "exEn": "Where are my socks?",
+          "blank": "Çoraplarım",
+          "note": "Çoraplarım means my socks.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "clothing-vocab.8",
+          "fr": "Ayakkabılar dar.",
+          "en": "The shoes are tight.",
+          "ex": "Ayakkabılar dar.",
+          "exEn": "The shoes are tight.",
+          "blank": "Ayakkabılar",
+          "note": "Dar describes a tight fit.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "clothing-vocab.9",
+          "fr": "Montumu aldım.",
+          "en": "I took my coat.",
+          "ex": "Montumu aldım.",
+          "exEn": "I took my coat.",
+          "blank": "Montumu",
+          "note": "Montumu combines my and the object ending.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "clothing-vocab.10",
+          "fr": "Hangi beden olsun?",
+          "en": "What size would you like?",
+          "ex": "Hangi beden olsun?",
+          "exEn": "What size would you like?",
+          "blank": "beden",
+          "note": "Beden is clothing size here.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "clothing-vocab.p1",
+          "fr": "Bu kazağı deneyebilir miyim?",
+          "en": "May I try on this sweater?",
+          "options": [
+            "May I return these shoes?",
+            "Is this shirt clean?",
+            "Where is my skirt?"
+          ],
+          "ex": "Bu kazağı deneyebilir miyim?",
+          "exEn": "May I try on this sweater?",
+          "mode": "recognition",
+          "ask": "Which garment does the customer want to try? Bu kazağı deneyebilir miyim?"
+        },
+        {
+          "id": "clothing-vocab.p2",
+          "fr": "Etek arıyorum.",
+          "en": "I am looking for a skirt.",
+          "options": [
+            "I am looking for socks.",
+            "I am looking for shoes.",
+            "I am looking for a coat."
+          ],
+          "ex": "Etek arıyorum.",
+          "exEn": "I am looking for a skirt.",
+          "mode": "recognition",
+          "ask": "What does the customer want? Etek arıyorum."
+        },
+        {
+          "id": "clothing-vocab.p3",
+          "fr": "Gömlek dar.",
+          "en": "The shirt is tight.",
+          "options": [
+            "The trousers are long.",
+            "The dress is blue.",
+            "The sweater is cheap."
+          ],
+          "ex": "Gömlek dar.",
+          "exEn": "The shirt is tight.",
+          "mode": "recognition",
+          "ask": "What is the problem? Gömlek dar."
+        }
+      ]
     }
   ]
 }

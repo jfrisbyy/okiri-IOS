@@ -43,6 +43,7 @@ Continue the remaining authoring, collect separate accuracy/pedagogy reports for
 - 7a871bb Start Brazilian Portuguese Foundation content and record independent review evidence
 - 416f17f Extend five Foundation packs and record independent Polish accuracy findings
 - 58c4b94 Expand six Foundation packs and repair rendered assessment prompts
+- 8c48b7c Freeze complete Italian and expand Dutch, Polish, Turkish and Portuguese content
 
 ## Current structural inventory
 
@@ -52,10 +53,10 @@ Continue the remaining authoring, collect separate accuracy/pedagogy reports for
 | de | 55/55 | 47/47 | 1020 | 306 |
 | it | 52/52 | 45/45 | 970 | 291 |
 | pt-BR | 40/51 | 0/49 | 400 | 120 |
-| nl | 56/56 | 24/47 | 800 | 240 |
+| nl | 56/56 | 34/47 | 900 | 270 |
 | sv | 0/58 | 0/47 | 0 | 0 |
-| pl | 61/61 | 9/46 | 700 | 210 |
-| tr | 30/65 | 0/47 | 300 | 90 |
+| pl | 61/61 | 19/46 | 800 | 240 |
+| tr | 40/65 | 0/47 | 400 | 120 |
 | id | 0/55 | 0/46 | 0 | 0 |
 
 The report and individual review files identify the exact stage reached.

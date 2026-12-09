@@ -328,7 +328,7 @@
       "probes": [
         {
           "id": "indefinite-article-een.p1",
-          "fr": "Zij is ___ .",
+          "fr": "Zij is ___.",
           "en": "arts",
           "ex": "Zij is arts.",
           "exEn": "She is a doctor.",
@@ -338,7 +338,7 @@
             "de artsen"
           ],
           "mode": "recognition",
-          "ask": "Zij is ___ . — Complete the simple profession label meaning “She is a doctor.”"
+          "ask": "Zij is ___. — Complete the simple profession label meaning “She is a doctor.”"
         },
         {
           "id": "indefinite-article-een.p2",
@@ -1210,11 +1210,11 @@
         },
         {
           "id": "zijn-and-hebben.8",
-          "fr": "Ze is uit België.",
-          "en": "She is from Belgium.",
+          "fr": "Ze is vandaag in België.",
+          "en": "She is in Belgium today.",
           "note": "Use zijn for identity, age, location and origin, and hebben for possession and expressions such as honger hebben. Learn their irregular forms as units. Plural zijn and hebben are the same as their infinitives.",
-          "ex": "Ze is uit België.",
-          "exEn": "She is from Belgium.",
+          "ex": "Ze is vandaag in België.",
+          "exEn": "She is in Belgium today.",
           "blank": "is",
           "testable": true,
           "alts": []
@@ -1457,7 +1457,7 @@
         },
         {
           "id": "verb-second.p3",
-          "fr": "Na het eten • Sam • bellen",
+          "fr": "Na het eten • Sam • zijn moeder • bellen",
           "en": "belt Sam zijn moeder",
           "ex": "Na het eten belt Sam zijn moeder.",
           "exEn": "After the meal Sam calls his mother.",
@@ -1467,7 +1467,7 @@
             "Sam belt zijn moeder"
           ],
           "mode": "recognition",
-          "ask": "Na het eten • Sam • bellen — Start a statement with Na het eten. Which words come next?"
+          "ask": "Na het eten • Sam • zijn moeder • bellen — Start a statement with Na het eten. Which words come next?"
         }
       ]
     },
@@ -2108,11 +2108,11 @@
         },
         {
           "id": "diminutive-je.6",
-          "fr": "Het koninkje draagt een kroon.",
-          "en": "The little king is wearing a crown.",
+          "fr": "Het koninkje op de tekening draagt een kroon.",
+          "en": "The little king in the drawing is wearing a crown.",
           "note": "A diminutive has an ending such as -je, -tje, -pje, -etje or -kje. Every singular diminutive takes het. A diminutive may describe a small object or make a request sound friendly.",
-          "ex": "Het koninkje draagt een kroon.",
-          "exEn": "The little king is wearing a crown.",
+          "ex": "Het koninkje op de tekening draagt een kroon.",
+          "exEn": "The little king in the drawing is wearing a crown.",
           "blank": "koninkje",
           "testable": true,
           "alts": []
@@ -6239,16 +6239,16 @@
         {
           "id": "places-town-vocab.p3",
           "fr": "Bij de bakker kopen we brood.",
-          "en": "baker's shop",
+          "en": "at the baker's",
           "ex": "Bij de bakker kopen we brood.",
-          "exEn": "We buy bread at the baker's shop.",
+          "exEn": "We buy bread at the baker's.",
           "options": [
             "pharmacy",
             "town hall",
             "school"
           ],
           "mode": "recognition",
-          "ask": "Bij de bakker kopen we brood. — In this sentence, what does “bakker” mean?"
+          "ask": "Bij de bakker kopen we brood. — In this sentence, what does “Bij de bakker” mean?"
         }
       ]
     },
@@ -9906,9 +9906,9 @@
         },
         {
           "id": "relaying-simple-information.p3",
-          "fr": "Het briefje zegt: zaal twee.",
+          "fr": "Op het briefje staat: zaal twee.",
           "en": "The note says hall two.",
-          "ex": "Het briefje zegt: zaal twee.",
+          "ex": "Op het briefje staat: zaal twee.",
           "exEn": "The note says hall two.",
           "options": [
             "The note says hall three.",
@@ -10067,7 +10067,7 @@
           "exEn": "Good night, sleep well.",
           "options": [
             "Goedemorgen!",
-            "Tot gisteren!",
+            "Goedemiddag!",
             "Smakelijk eten!"
           ],
           "mode": "recognition",
@@ -11743,9 +11743,9 @@
         },
         {
           "id": "reflexive-verbs.p3",
-          "fr": "De klok gaat snel. Ik moet ___ haasten.",
+          "fr": "De tijd vliegt. Ik moet ___ haasten.",
           "en": "me",
-          "ex": "De klok gaat snel. Ik moet me haasten.",
+          "ex": "De tijd vliegt. Ik moet me haasten.",
           "exEn": "Time is flying. I must hurry.",
           "options": [
             "zich",
@@ -11753,7 +11753,7 @@
             "je"
           ],
           "mode": "recognition",
-          "ask": "Complete the Dutch sentence for “Time is flying. I must hurry.”: De klok gaat snel. Ik moet ___ haasten."
+          "ask": "Complete the Dutch sentence for “Time is flying. I must hurry.”: De tijd vliegt. Ik moet ___ haasten."
         }
       ]
     },
@@ -11770,7 +11770,7 @@
             "note": "Point to a de-word or a plural with deze nearby and die farther away. With a singular het-word, choose dit nearby and dat farther away. Use zo'n for an example of a kind and zulke with plural count nouns."
           },
           {
-            "fr": "Wil je dat brood daar boven?",
+            "fr": "Wil je dat brood daarboven?",
             "en": "Do you want that loaf up there?",
             "note": "Point to a de-word or a plural with deze nearby and die farther away. With a singular het-word, choose dit nearby and dat farther away. Use zo'n for an example of a kind and zulke with plural count nouns."
           }
@@ -11798,10 +11798,10 @@
         },
         {
           "id": "demonstratives-deze-die-dit-dat.2",
-          "fr": "Wil je dat brood daar boven?",
+          "fr": "Wil je dat brood daarboven?",
           "en": "Do you want that loaf up there?",
           "note": "Point to a de-word or a plural with deze nearby and die farther away. With a singular het-word, choose dit nearby and dat farther away. Use zo'n for an example of a kind and zulke with plural count nouns.",
-          "ex": "Wil je dat brood daar boven?",
+          "ex": "Wil je dat brood daarboven?",
           "exEn": "Do you want that loaf up there?",
           "blank": "dat",
           "testable": true,
@@ -14693,6 +14693,1845 @@
           ],
           "mode": "recognition",
           "ask": "Onze buurvrouw is behulpzaam; ze draagt vaak mijn tas. — In this sentence, what does “behulpzaam” mean?"
+        }
+      ]
+    },
+    {
+      "id": "feelings-vocab",
+      "category": "vocabulary",
+      "level": "A2",
+      "teaching": {
+        "rule": "Say ik ben plus an adjective or ik voel me plus an adjective to describe your own state. Other expressions include bang zijn voor, blij zijn met and zich zorgen maken over. The feeling and its cause can be expressed separately.",
+        "examples": [
+          {
+            "fr": "Ik voel me rustig na de wandeling.",
+            "en": "I feel calm after the walk.",
+            "note": "Say ik ben plus an adjective or ik voel me plus an adjective to describe your own state. Other expressions include bang zijn voor, blij zijn met and zich zorgen maken over. The feeling and its cause can be expressed separately."
+          },
+          {
+            "fr": "Hij is trots op zijn dochter.",
+            "en": "He is proud of his daughter.",
+            "note": "Say ik ben plus an adjective or ik voel me plus an adjective to describe your own state. Other expressions include bang zijn voor, blij zijn met and zich zorgen maken over. The feeling and its cause can be expressed separately."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ik maak me zorgen over mijn broer.",
+            "en": "I worry about my brother.",
+            "note": "Zich zorgen maken over names what worries someone."
+          }
+        ],
+        "commonMistake": "The me in ik voel me belongs to the person who feels this way. In hij voelt zich onzeker, change both the verb and the pronoun."
+      },
+      "items": [
+        {
+          "id": "feelings-vocab.1",
+          "fr": "Ik voel me rustig na de wandeling.",
+          "en": "I feel calm after the walk.",
+          "note": "Say ik ben plus an adjective or ik voel me plus an adjective to describe your own state. Other expressions include bang zijn voor, blij zijn met and zich zorgen maken over. The feeling and its cause can be expressed separately.",
+          "ex": "Ik voel me rustig na de wandeling.",
+          "exEn": "I feel calm after the walk.",
+          "blank": "rustig",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "feelings-vocab.2",
+          "fr": "Hij is trots op zijn dochter.",
+          "en": "He is proud of his daughter.",
+          "note": "Say ik ben plus an adjective or ik voel me plus an adjective to describe your own state. Other expressions include bang zijn voor, blij zijn met and zich zorgen maken over. The feeling and its cause can be expressed separately.",
+          "ex": "Hij is trots op zijn dochter.",
+          "exEn": "He is proud of his daughter.",
+          "blank": "trots",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "feelings-vocab.3",
+          "fr": "Ik maak me zorgen over mijn broer.",
+          "en": "I worry about my brother.",
+          "note": "Zich zorgen maken over names what worries someone.",
+          "ex": "Ik maak me zorgen over mijn broer.",
+          "exEn": "I worry about my brother.",
+          "blank": "zorgen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "feelings-vocab.4",
+          "fr": "Ze is teleurgesteld over het resultaat.",
+          "en": "She is disappointed with the result.",
+          "note": "Say ik ben plus an adjective or ik voel me plus an adjective to describe your own state. Other expressions include bang zijn voor, blij zijn met and zich zorgen maken over. The feeling and its cause can be expressed separately.",
+          "ex": "Ze is teleurgesteld over het resultaat.",
+          "exEn": "She is disappointed with the result.",
+          "blank": "teleurgesteld",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "feelings-vocab.5",
+          "fr": "We waren opgelucht toen de sleutel terug was.",
+          "en": "We were relieved when the key turned up again.",
+          "note": "Say ik ben plus an adjective or ik voel me plus an adjective to describe your own state. Other expressions include bang zijn voor, blij zijn met and zich zorgen maken over. The feeling and its cause can be expressed separately.",
+          "ex": "We waren opgelucht toen de sleutel terug was.",
+          "exEn": "We were relieved when the key turned up again.",
+          "blank": "opgelucht",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "feelings-vocab.6",
+          "fr": "Voor het gesprek ben ik zenuwachtig.",
+          "en": "I am nervous before the meeting.",
+          "note": "Say ik ben plus an adjective or ik voel me plus an adjective to describe your own state. Other expressions include bang zijn voor, blij zijn met and zich zorgen maken over. The feeling and its cause can be expressed separately.",
+          "ex": "Voor het gesprek ben ik zenuwachtig.",
+          "exEn": "I am nervous before the meeting.",
+          "blank": "zenuwachtig",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "feelings-vocab.7",
+          "fr": "Hij voelt zich eenzaam in de nieuwe stad.",
+          "en": "He feels lonely in the new city.",
+          "note": "Say ik ben plus an adjective or ik voel me plus an adjective to describe your own state. Other expressions include bang zijn voor, blij zijn met and zich zorgen maken over. The feeling and its cause can be expressed separately.",
+          "ex": "Hij voelt zich eenzaam in de nieuwe stad.",
+          "exEn": "He feels lonely in the new city.",
+          "blank": "eenzaam",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "feelings-vocab.8",
+          "fr": "Ik ben benieuwd naar je verhaal.",
+          "en": "I am curious about your story.",
+          "note": "Say ik ben plus an adjective or ik voel me plus an adjective to describe your own state. Other expressions include bang zijn voor, blij zijn met and zich zorgen maken over. The feeling and its cause can be expressed separately.",
+          "ex": "Ik ben benieuwd naar je verhaal.",
+          "exEn": "I am curious about your story.",
+          "blank": "benieuwd",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "feelings-vocab.9",
+          "fr": "De kinderen zijn enthousiast over het plan.",
+          "en": "The children are enthusiastic about the plan.",
+          "note": "Say ik ben plus an adjective or ik voel me plus an adjective to describe your own state. Other expressions include bang zijn voor, blij zijn met and zich zorgen maken over. The feeling and its cause can be expressed separately.",
+          "ex": "De kinderen zijn enthousiast over het plan.",
+          "exEn": "The children are enthusiastic about the plan.",
+          "blank": "enthousiast",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "feelings-vocab.10",
+          "fr": "Mijn zus is verdrietig omdat haar vriendin verhuist.",
+          "en": "My sister is sad because her friend is moving away.",
+          "note": "Say ik ben plus an adjective or ik voel me plus an adjective to describe your own state. Other expressions include bang zijn voor, blij zijn met and zich zorgen maken over. The feeling and its cause can be expressed separately.",
+          "ex": "Mijn zus is verdrietig omdat haar vriendin verhuist.",
+          "exEn": "My sister is sad because her friend is moving away.",
+          "blank": "verdrietig",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "feelings-vocab.p1",
+          "fr": "Hij is trots op zijn dochter.",
+          "en": "proud",
+          "ex": "Hij is trots op zijn dochter.",
+          "exEn": "He is proud of his daughter.",
+          "options": [
+            "afraid",
+            "jealous",
+            "angry"
+          ],
+          "mode": "recognition",
+          "ask": "Hij is trots op zijn dochter. — In this sentence, what does “trots” mean?"
+        },
+        {
+          "id": "feelings-vocab.p2",
+          "fr": "We waren opgelucht toen de sleutel terug was.",
+          "en": "relieved",
+          "ex": "We waren opgelucht toen de sleutel terug was.",
+          "exEn": "We were relieved when the key turned up again.",
+          "options": [
+            "ashamed",
+            "confused",
+            "bored"
+          ],
+          "mode": "recognition",
+          "ask": "We waren opgelucht toen de sleutel terug was. — In this sentence, what does “opgelucht” mean?"
+        },
+        {
+          "id": "feelings-vocab.p3",
+          "fr": "Na dat goede nieuws voelde ik me blij.",
+          "en": "happy",
+          "ex": "Na dat goede nieuws voelde ik me blij.",
+          "exEn": "After that good news I felt happy.",
+          "options": [
+            "worried",
+            "sad",
+            "annoyed"
+          ],
+          "mode": "recognition",
+          "ask": "Na dat goede nieuws voelde ik me blij. — In this sentence, what does “blij” mean?"
+        }
+      ]
+    },
+    {
+      "id": "nature-and-animals-vocab",
+      "category": "vocabulary",
+      "level": "A2",
+      "teaching": {
+        "rule": "Common landscape words distinguish a low-lying managed polder, a sandy dune, a ditch and a dyke. Describe what you actually see with articles and ordinary verbs, for example de koe graast or de eend zwemt.",
+        "examples": [
+          {
+            "fr": "De duinen liggen achter het strand.",
+            "en": "The dunes lie behind the beach.",
+            "note": "Common landscape words distinguish a low-lying managed polder, a sandy dune, a ditch and a dyke. Describe what you actually see with articles and ordinary verbs, for example de koe graast or de eend zwemt."
+          },
+          {
+            "fr": "Er loopt een pad over de dijk.",
+            "en": "A path runs along the dyke.",
+            "note": "Common landscape words distinguish a low-lying managed polder, a sandy dune, a ditch and a dyke. Describe what you actually see with articles and ordinary verbs, for example de koe graast or de eend zwemt."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "In de sloot naast de weg zwemmen eenden.",
+            "en": "Ducks swim in the ditch beside the road.",
+            "note": "A sloot carries water and is often narrow."
+          }
+        ],
+        "commonMistake": "A dijk is the raised bank that holds back water. A sloot is the narrow watercourse beside a field or road."
+      },
+      "items": [
+        {
+          "id": "nature-and-animals-vocab.1",
+          "fr": "De duinen liggen achter het strand.",
+          "en": "The dunes lie behind the beach.",
+          "note": "Common landscape words distinguish a low-lying managed polder, a sandy dune, a ditch and a dyke. Describe what you actually see with articles and ordinary verbs, for example de koe graast or de eend zwemt.",
+          "ex": "De duinen liggen achter het strand.",
+          "exEn": "The dunes lie behind the beach.",
+          "blank": "duinen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "nature-and-animals-vocab.2",
+          "fr": "Er loopt een pad over de dijk.",
+          "en": "A path runs along the dyke.",
+          "note": "Common landscape words distinguish a low-lying managed polder, a sandy dune, a ditch and a dyke. Describe what you actually see with articles and ordinary verbs, for example de koe graast or de eend zwemt.",
+          "ex": "Er loopt een pad over de dijk.",
+          "exEn": "A path runs along the dyke.",
+          "blank": "dijk",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "nature-and-animals-vocab.3",
+          "fr": "In de sloot naast de weg zwemmen eenden.",
+          "en": "Ducks swim in the ditch beside the road.",
+          "note": "A sloot carries water and is often narrow.",
+          "ex": "In de sloot naast de weg zwemmen eenden.",
+          "exEn": "Ducks swim in the ditch beside the road.",
+          "blank": "sloot",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "nature-and-animals-vocab.4",
+          "fr": "De koe staat in de wei.",
+          "en": "The cow is standing in the meadow.",
+          "note": "Common landscape words distinguish a low-lying managed polder, a sandy dune, a ditch and a dyke. Describe what you actually see with articles and ordinary verbs, for example de koe graast or de eend zwemt.",
+          "ex": "De koe staat in de wei.",
+          "exEn": "The cow is standing in the meadow.",
+          "blank": "wei",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "nature-and-animals-vocab.5",
+          "fr": "Een rietstengel buigt in de wind.",
+          "en": "A reed stem bends in the wind.",
+          "note": "Common landscape words distinguish a low-lying managed polder, a sandy dune, a ditch and a dyke. Describe what you actually see with articles and ordinary verbs, for example de koe graast or de eend zwemt.",
+          "ex": "Een rietstengel buigt in de wind.",
+          "exEn": "A reed stem bends in the wind.",
+          "blank": "rietstengel",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "nature-and-animals-vocab.6",
+          "fr": "De polder ligt lager dan het water eromheen.",
+          "en": "The polder lies lower than the water around it.",
+          "note": "Common landscape words distinguish a low-lying managed polder, a sandy dune, a ditch and a dyke. Describe what you actually see with articles and ordinary verbs, for example de koe graast or de eend zwemt.",
+          "ex": "De polder ligt lager dan het water eromheen.",
+          "exEn": "The polder lies lower than the water around it.",
+          "blank": "polder",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "nature-and-animals-vocab.7",
+          "fr": "In het bos ruikt het naar natte bladeren.",
+          "en": "The woodland smells of wet leaves.",
+          "note": "Common landscape words distinguish a low-lying managed polder, a sandy dune, a ditch and a dyke. Describe what you actually see with articles and ordinary verbs, for example de koe graast or de eend zwemt.",
+          "ex": "In het bos ruikt het naar natte bladeren.",
+          "exEn": "The woodland smells of wet leaves.",
+          "blank": "bos",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "nature-and-animals-vocab.8",
+          "fr": "Een schaap loopt achter het hek.",
+          "en": "A sheep walks behind the fence.",
+          "note": "Common landscape words distinguish a low-lying managed polder, a sandy dune, a ditch and a dyke. Describe what you actually see with articles and ordinary verbs, for example de koe graast or de eend zwemt.",
+          "ex": "Een schaap loopt achter het hek.",
+          "exEn": "A sheep walks behind the fence.",
+          "blank": "schaap",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "nature-and-animals-vocab.9",
+          "fr": "De tak van de boom is gebroken.",
+          "en": "The branch of the tree has broken.",
+          "note": "Common landscape words distinguish a low-lying managed polder, a sandy dune, a ditch and a dyke. Describe what you actually see with articles and ordinary verbs, for example de koe graast or de eend zwemt.",
+          "ex": "De tak van de boom is gebroken.",
+          "exEn": "The branch of the tree has broken.",
+          "blank": "tak",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "nature-and-animals-vocab.10",
+          "fr": "Er zit een kikker tussen de planten.",
+          "en": "There is a frog among the plants.",
+          "note": "Common landscape words distinguish a low-lying managed polder, a sandy dune, a ditch and a dyke. Describe what you actually see with articles and ordinary verbs, for example de koe graast or de eend zwemt.",
+          "ex": "Er zit een kikker tussen de planten.",
+          "exEn": "There is a frog among the plants.",
+          "blank": "kikker",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "nature-and-animals-vocab.p1",
+          "fr": "Er loopt een pad over de dijk.",
+          "en": "dyke",
+          "ex": "Er loopt een pad over de dijk.",
+          "exEn": "A path runs along the dyke.",
+          "options": [
+            "pier",
+            "bridge",
+            "drain"
+          ],
+          "mode": "recognition",
+          "ask": "Er loopt een pad over de dijk. — In this sentence, what does “dijk” mean?"
+        },
+        {
+          "id": "nature-and-animals-vocab.p2",
+          "fr": "De koe staat in de wei.",
+          "en": "meadow",
+          "ex": "De koe staat in de wei.",
+          "exEn": "The cow is standing in the meadow.",
+          "options": [
+            "stable",
+            "orchard",
+            "barn"
+          ],
+          "mode": "recognition",
+          "ask": "De koe staat in de wei. — In this sentence, what does “wei” mean?"
+        },
+        {
+          "id": "nature-and-animals-vocab.p3",
+          "fr": "We volgen het fietspad langs de rivier.",
+          "en": "river",
+          "ex": "We volgen het fietspad langs de rivier.",
+          "exEn": "We follow the cycle path along the river.",
+          "options": [
+            "lake",
+            "canal",
+            "pond"
+          ],
+          "mode": "recognition",
+          "ask": "We volgen het fietspad langs de rivier. — In this sentence, what does “rivier” mean?"
+        }
+      ]
+    },
+    {
+      "id": "word-stress",
+      "category": "pronunciation",
+      "level": "A2",
+      "teaching": {
+        "rule": "In common Dutch words the strong syllable often comes first. A separable particle usually takes stress, while ordinary unstressed prefixes such as be- and ver- do not. Loanwords can have final stress. Print drills identify the expected location; they cannot measure spoken stress.",
+        "examples": [
+          {
+            "fr": "Ik ga haar opbellen.",
+            "en": "I am going to call her.",
+            "note": "The separable particle op takes stress."
+          },
+          {
+            "fr": "Hij wil de rekening betalen.",
+            "en": "He wants to pay the bill.",
+            "note": "The unstressed prefix be- comes before the stressed syllable taal."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Dit is een cadeau voor mijn zus.",
+            "en": "This is a gift for my sister.",
+            "note": "In cadeau the strong part comes at the end."
+          }
+        ],
+        "commonMistake": "Do not decide from the first letter alone. Compare OPbellen with beTALen and caDEAU. The capitals here mark a syllable for explanation only."
+      },
+      "items": [
+        {
+          "id": "word-stress.1",
+          "fr": "Ik ga haar opbellen.",
+          "en": "I am going to call her.",
+          "note": "The separable particle op takes stress.",
+          "ex": "Ik ga haar opbellen.",
+          "exEn": "I am going to call her.",
+          "blank": "opbellen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "word-stress.2",
+          "fr": "Hij wil de rekening betalen.",
+          "en": "He wants to pay the bill.",
+          "note": "The unstressed prefix be- comes before the stressed syllable taal.",
+          "ex": "Hij wil de rekening betalen.",
+          "exEn": "He wants to pay the bill.",
+          "blank": "betalen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "word-stress.3",
+          "fr": "Dit is een cadeau voor mijn zus.",
+          "en": "This is a gift for my sister.",
+          "note": "In cadeau the strong part comes at the end.",
+          "ex": "Dit is een cadeau voor mijn zus.",
+          "exEn": "This is a gift for my sister.",
+          "blank": "cadeau",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "word-stress.4",
+          "fr": "Wil je de dozen inpakken?",
+          "en": "Would you pack the boxes?",
+          "note": "Inpakken has a stressed separable particle.",
+          "ex": "Wil je de dozen inpakken?",
+          "exEn": "Would you pack the boxes?",
+          "blank": "inpakken",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "word-stress.5",
+          "fr": "Ik kan het verhaal vertellen.",
+          "en": "I can tell the story.",
+          "note": "The initial ver- is not stressed here.",
+          "ex": "Ik kan het verhaal vertellen.",
+          "exEn": "I can tell the story.",
+          "blank": "vertellen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "word-stress.6",
+          "fr": "Ze gaat morgen meedoen.",
+          "en": "She is going to take part tomorrow.",
+          "note": "The particle mee is stressed.",
+          "ex": "Ze gaat morgen meedoen.",
+          "exEn": "She is going to take part tomorrow.",
+          "blank": "meedoen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "word-stress.7",
+          "fr": "Ik heb mijn sleutel terug.",
+          "en": "I have my key back.",
+          "note": "The first syllable of sleutel is stressed.",
+          "ex": "Ik heb mijn sleutel terug.",
+          "exEn": "I have my key back.",
+          "blank": "sleutel",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "word-stress.8",
+          "fr": "We eten samen in het hotel.",
+          "en": "We eat together at the hotel.",
+          "note": "The second syllable carries the stress.",
+          "ex": "We eten samen in het hotel.",
+          "exEn": "We eat together at the hotel.",
+          "blank": "hotel",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "word-stress.9",
+          "fr": "Ze wil haar tas ophalen.",
+          "en": "She wants to collect her bag.",
+          "note": "The first syllable carries stress.",
+          "ex": "Ze wil haar tas ophalen.",
+          "exEn": "She wants to collect her bag.",
+          "blank": "ophalen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "word-stress.10",
+          "fr": "Ik kan het niet goed begrijpen.",
+          "en": "I cannot understand it well.",
+          "note": "The syllable grijp carries the stress.",
+          "ex": "Ik kan het niet goed begrijpen.",
+          "exEn": "I cannot understand it well.",
+          "blank": "begrijpen",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "word-stress.p1",
+          "fr": "betalen",
+          "en": "taal",
+          "ex": "Hij wil de rekening betalen.",
+          "exEn": "He wants to pay the bill.",
+          "options": [
+            "be",
+            "the final -en",
+            "all syllables equally"
+          ],
+          "mode": "recognition",
+          "ask": "betalen — Which part carries the main stress when this infinitive is spoken?"
+        },
+        {
+          "id": "word-stress.p2",
+          "fr": "cadeau",
+          "en": "on the final syllable",
+          "ex": "Dit is een cadeau voor mijn zus.",
+          "exEn": "This is a gift for my sister.",
+          "options": [
+            "on the first syllable",
+            "equally on both syllables",
+            "only on a separate following word"
+          ],
+          "mode": "recognition",
+          "ask": "cadeau — Where does the main stress fall in this word for a gift?"
+        },
+        {
+          "id": "word-stress.p3",
+          "fr": "uitleggen",
+          "en": "opbellen",
+          "ex": "Onze docent wil het nog eens uitleggen.",
+          "exEn": "Our teacher wants to explain it again.",
+          "options": [
+            "betalen",
+            "vertellen",
+            "begrijpen"
+          ],
+          "mode": "recognition",
+          "ask": "Which word has stress on its initial separable particle like uitleggen?"
+        }
+      ]
+    },
+    {
+      "id": "weak-forms",
+      "category": "pronunciation",
+      "level": "A2",
+      "teaching": {
+        "rule": "In casual speech several short words lose stress. Spellings such as m'n, z'n, d'r, 'n and 't can represent reduced forms. Je, ze and we can also be weak forms. In ordinary formal writing the full spellings are often easier to recognise.",
+        "examples": [
+          {
+            "fr": "Ik ben m'n sleutel kwijt.",
+            "en": "I have lost my key.",
+            "note": "M'n stands for mijn."
+          },
+          {
+            "fr": "Hij doet z'n jas dicht.",
+            "en": "He fastens his coat.",
+            "note": "Z'n stands for zijn."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ze zoekt d'r tas.",
+            "en": "She is looking for her bag.",
+            "note": "D'r represents unstressed haar here."
+          }
+        ],
+        "commonMistake": "Do not assume each weak form always has one meaning everywhere. In d'r jas the following noun helps identify a possessive."
+      },
+      "items": [
+        {
+          "id": "weak-forms.1",
+          "fr": "Ik ben m'n sleutel kwijt.",
+          "en": "I have lost my key.",
+          "note": "M'n stands for mijn.",
+          "ex": "Ik ben m'n sleutel kwijt.",
+          "exEn": "I have lost my key.",
+          "blank": "m'n",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "weak-forms.2",
+          "fr": "Hij doet z'n jas dicht.",
+          "en": "He fastens his coat.",
+          "note": "Z'n stands for zijn.",
+          "ex": "Hij doet z'n jas dicht.",
+          "exEn": "He fastens his coat.",
+          "blank": "z'n",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "weak-forms.3",
+          "fr": "Ze zoekt d'r tas.",
+          "en": "She is looking for her bag.",
+          "note": "D'r represents unstressed haar here.",
+          "ex": "Ze zoekt d'r tas.",
+          "exEn": "She is looking for her bag.",
+          "blank": "d'r",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "weak-forms.4",
+          "fr": "Ik neem 'n kop koffie.",
+          "en": "I will have a cup of coffee.",
+          "note": "'n represents the article een.",
+          "ex": "Ik neem 'n kop koffie.",
+          "exEn": "I will have a cup of coffee.",
+          "blank": "'n",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "weak-forms.5",
+          "fr": "'t Regent alweer.",
+          "en": "It is raining again.",
+          "note": "'t is a reduced spelling of het.",
+          "ex": "'t Regent alweer.",
+          "exEn": "It is raining again.",
+          "blank": "'t",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "weak-forms.6",
+          "fr": "We zijn bijna thuis.",
+          "en": "We are almost home.",
+          "note": "The fully stressed subject is wij.",
+          "ex": "We zijn bijna thuis.",
+          "exEn": "We are almost home.",
+          "blank": "We",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "weak-forms.7",
+          "fr": "Morgen zie ik je weer.",
+          "en": "I will see you again tomorrow.",
+          "note": "Here je is the person addressed as an object.",
+          "ex": "Morgen zie ik je weer.",
+          "exEn": "I will see you again tomorrow.",
+          "blank": "je",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "weak-forms.8",
+          "fr": "Waar zijn de kinderen? Ze spelen buiten.",
+          "en": "Where are the children? They are playing outside.",
+          "note": "In context ze refers to more than one child.",
+          "ex": "Waar zijn de kinderen? Ze spelen buiten.",
+          "exEn": "Where are the children? They are playing outside.",
+          "blank": "Ze",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "weak-forms.9",
+          "fr": "Dat is m'n broer bij de deur.",
+          "en": "That is my brother by the door.",
+          "note": "In casual speech several short words lose stress. Spellings such as m'n, z'n, d'r, 'n and 't can represent reduced forms. Je, ze and we can also be weak forms. In ordinary formal writing the full spellings are often easier to recognise.",
+          "ex": "Dat is m'n broer bij de deur.",
+          "exEn": "That is my brother by the door.",
+          "blank": "m'n",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "weak-forms.10",
+          "fr": "Ik zie z'n fiets nog buiten staan.",
+          "en": "I can still see his bike outside.",
+          "note": "In casual speech several short words lose stress. Spellings such as m'n, z'n, d'r, 'n and 't can represent reduced forms. Je, ze and we can also be weak forms. In ordinary formal writing the full spellings are often easier to recognise.",
+          "ex": "Ik zie z'n fiets nog buiten staan.",
+          "exEn": "I can still see his bike outside.",
+          "blank": "z'n",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "weak-forms.p1",
+          "fr": "Ik ben m'n sleutel kwijt.",
+          "en": "mijn",
+          "ex": "Ik ben m'n sleutel kwijt.",
+          "exEn": "I have lost my key.",
+          "options": [
+            "me",
+            "men",
+            "hem"
+          ],
+          "mode": "recognition",
+          "ask": "Ik ben m'n sleutel kwijt. — Which full word can replace the reduced possessive here?"
+        },
+        {
+          "id": "weak-forms.p2",
+          "fr": "'t Regent alweer.",
+          "en": "het",
+          "ex": "'t Regent alweer.",
+          "exEn": "It is raining again.",
+          "options": [
+            "een",
+            "de",
+            "dit"
+          ],
+          "mode": "recognition",
+          "ask": "'t Regent alweer. — Which full form is represented by the first word?"
+        },
+        {
+          "id": "weak-forms.p3",
+          "fr": "Ik heb d'r handschoenen gevonden.",
+          "en": "hers",
+          "ex": "Ik heb d'r handschoenen gevonden.",
+          "exEn": "I have found her gloves.",
+          "options": [
+            "his",
+            "mine",
+            "theirs"
+          ],
+          "mode": "recognition",
+          "ask": "Ik heb d'r handschoenen gevonden. — Whose gloves are these according to the sentence?"
+        }
+      ]
+    },
+    {
+      "id": "voicing-assimilation",
+      "category": "pronunciation",
+      "level": "A2",
+      "teaching": {
+        "rule": "In connected Dutch, adjacent consonants can influence one another's voicing. The final consonant of op can sound more like b before a voiced b in brood, while the written word stays op. The extent varies with speaker and tempo. Use this feature for feedback.",
+        "examples": [
+          {
+            "fr": "Ik eet kaas op brood.",
+            "en": "I eat cheese on bread.",
+            "note": "The p in op comes before the voiced b in brood."
+          },
+          {
+            "fr": "De zakdoek zit in mijn zak.",
+            "en": "The handkerchief is in my pocket.",
+            "note": "The k stands before d inside the compound."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Er ligt sneeuw op de stoep.",
+            "en": "There is snow on the pavement.",
+            "note": "P and d meet across a word boundary."
+          }
+        ],
+        "commonMistake": "Do not change the spelling just because a consonant sounds more voiced or less voiced in a phrase. A written choice cannot establish how the learner actually pronounced it."
+      },
+      "items": [
+        {
+          "id": "voicing-assimilation.1",
+          "fr": "Ik eet kaas op brood.",
+          "en": "I eat cheese on bread.",
+          "note": "The p in op comes before the voiced b in brood.",
+          "ex": "Ik eet kaas op brood.",
+          "exEn": "I eat cheese on bread.",
+          "blank": "op brood",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "voicing-assimilation.2",
+          "fr": "De zakdoek zit in mijn zak.",
+          "en": "The handkerchief is in my pocket.",
+          "note": "The k stands before d inside the compound.",
+          "ex": "De zakdoek zit in mijn zak.",
+          "exEn": "The handkerchief is in my pocket.",
+          "blank": "zakdoek",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "voicing-assimilation.3",
+          "fr": "Er ligt sneeuw op de stoep.",
+          "en": "There is snow on the pavement.",
+          "note": "P and d meet across a word boundary.",
+          "ex": "Er ligt sneeuw op de stoep.",
+          "exEn": "There is snow on the pavement.",
+          "blank": "op de",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "voicing-assimilation.4",
+          "fr": "Wij lopen langs de voetbalclub.",
+          "en": "We walk past the football club.",
+          "note": "The t of voet stands before b.",
+          "ex": "Wij lopen langs de voetbalclub.",
+          "exEn": "We walk past the football club.",
+          "blank": "voetbalclub",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "voicing-assimilation.5",
+          "fr": "De postbode stopt bij ons huis.",
+          "en": "The postal worker stops at our house.",
+          "note": "T precedes b in postbode.",
+          "ex": "De postbode stopt bij ons huis.",
+          "exEn": "The postal worker stops at our house.",
+          "blank": "postbode",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "voicing-assimilation.6",
+          "fr": "De klapdeur valt dicht.",
+          "en": "The swing door closes.",
+          "note": "P comes before d in the compound.",
+          "ex": "De klapdeur valt dicht.",
+          "exEn": "The swing door closes.",
+          "blank": "klapdeur",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "voicing-assimilation.7",
+          "fr": "Ik wil dit boek ook bekijken.",
+          "en": "I would also like to have a look at this book.",
+          "note": "K meets b across the words.",
+          "ex": "Ik wil dit boek ook bekijken.",
+          "exEn": "I would also like to have a look at this book.",
+          "blank": "ook bekijken",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "voicing-assimilation.8",
+          "fr": "De hoofddoek is blauw.",
+          "en": "The headscarf is blue.",
+          "note": "The two written d letters meet at the compound boundary.",
+          "ex": "De hoofddoek is blauw.",
+          "exEn": "The headscarf is blue.",
+          "blank": "hoofddoek",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "voicing-assimilation.9",
+          "fr": "De opdracht is voor morgen.",
+          "en": "The assignment is for tomorrow.",
+          "note": "The p stands before the voiced d.",
+          "ex": "De opdracht is voor morgen.",
+          "exEn": "The assignment is for tomorrow.",
+          "blank": "opdracht",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "voicing-assimilation.10",
+          "fr": "De bal ligt op tafel.",
+          "en": "The ball is on the table.",
+          "note": "The following t is voiceless, unlike b in op brood.",
+          "ex": "De bal ligt op tafel.",
+          "exEn": "The ball is on the table.",
+          "blank": "op tafel",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "voicing-assimilation.p1",
+          "fr": "op brood",
+          "en": "p followed by b",
+          "ex": "Ik eet kaas op brood.",
+          "exEn": "I eat cheese on bread.",
+          "options": [
+            "b followed by p",
+            "p followed by t",
+            "t followed by b"
+          ],
+          "mode": "recognition",
+          "ask": "op brood — Which written pair meets at the boundary and can influence voicing?"
+        },
+        {
+          "id": "voicing-assimilation.p2",
+          "fr": "voetbalclub",
+          "en": "voet",
+          "ex": "Wij lopen langs de voetbalclub.",
+          "exEn": "We walk past the football club.",
+          "options": [
+            "voed",
+            "foet",
+            "foed"
+          ],
+          "mode": "recognition",
+          "ask": "voetbalclub — Which spelling is kept for the first part even when its final consonant sounds more voiced?"
+        },
+        {
+          "id": "voicing-assimilation.p3",
+          "fr": "op dit raam",
+          "en": "op de weg",
+          "ex": "Ik plak het briefje op dit raam.",
+          "exEn": "I stick the note on this window.",
+          "options": [
+            "op tafel",
+            "op straat",
+            "op papier"
+          ],
+          "mode": "recognition",
+          "ask": "op dit raam — Which other phrase also places a written p immediately before a voiced d sound?"
+        }
+      ]
+    },
+    {
+      "id": "vowel-minimal-pairs",
+      "category": "pronunciation",
+      "level": "A2",
+      "teaching": {
+        "rule": "Dutch vowel contrasts distinguish words such as man and maan, buur and boer, and hout and huid. Use familiar meaningful pairs such as buur and boer to anchor listening. Printed prompts can test the word intended in context; acoustic discrimination needs audio.",
+        "examples": [
+          {
+            "fr": "De man draagt een jas.",
+            "en": "The man is wearing a coat.",
+            "note": "Compare man with maan."
+          },
+          {
+            "fr": "De maan staat boven het huis.",
+            "en": "The moon is above the house.",
+            "note": "Changing a to aa changes the word and meaning."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "De buur komt eten.",
+            "en": "The neighbour is coming to dinner.",
+            "note": "Buur with uu and boer with oe differ in sound and meaning."
+          }
+        ],
+        "commonMistake": "A single vowel letter can represent a long vowel in an open syllable. Compare maan and man in a closed syllable before relying on doubled letters as a general rule."
+      },
+      "items": [
+        {
+          "id": "vowel-minimal-pairs.1",
+          "fr": "De man draagt een jas.",
+          "en": "The man is wearing a coat.",
+          "note": "Compare man with maan.",
+          "ex": "De man draagt een jas.",
+          "exEn": "The man is wearing a coat.",
+          "blank": "man",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "vowel-minimal-pairs.2",
+          "fr": "De maan staat boven het huis.",
+          "en": "The moon is above the house.",
+          "note": "Changing a to aa changes the word and meaning.",
+          "ex": "De maan staat boven het huis.",
+          "exEn": "The moon is above the house.",
+          "blank": "maan",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "vowel-minimal-pairs.3",
+          "fr": "De buur komt eten.",
+          "en": "The neighbour is coming to dinner.",
+          "note": "Buur with uu and boer with oe differ in sound and meaning.",
+          "ex": "De buur komt eten.",
+          "exEn": "The neighbour is coming to dinner.",
+          "blank": "buur",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "vowel-minimal-pairs.4",
+          "fr": "De boer melkt de koe.",
+          "en": "The farmer milks the cow.",
+          "note": "Dutch vowel contrasts distinguish words such as man and maan, buur and boer, and hout and huid. Use familiar meaningful pairs such as buur and boer to anchor listening. Printed prompts can test the word intended in context; acoustic discrimination needs audio.",
+          "ex": "De boer melkt de koe.",
+          "exEn": "The farmer milks the cow.",
+          "blank": "boer",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "vowel-minimal-pairs.5",
+          "fr": "De warme soep staat klaar.",
+          "en": "The hot soup is ready.",
+          "note": "Compare oe in soep with eu in a word such as neus.",
+          "ex": "De warme soep staat klaar.",
+          "exEn": "The hot soup is ready.",
+          "blank": "soep",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "vowel-minimal-pairs.6",
+          "fr": "Na het fietsen is mijn neus rood.",
+          "en": "After cycling my nose is red.",
+          "note": "Dutch vowel contrasts distinguish words such as man and maan, buur and boer, and hout and huid. Use familiar meaningful pairs such as buur and boer to anchor listening. Printed prompts can test the word intended in context; acoustic discrimination needs audio.",
+          "ex": "Na het fietsen is mijn neus rood.",
+          "exEn": "After cycling my nose is red.",
+          "blank": "neus",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "vowel-minimal-pairs.7",
+          "fr": "Het hout ligt bij de haard.",
+          "en": "The wood is by the fireplace.",
+          "note": "Compare hout and huid.",
+          "ex": "Het hout ligt bij de haard.",
+          "exEn": "The wood is by the fireplace.",
+          "blank": "hout",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "vowel-minimal-pairs.8",
+          "fr": "Mijn huid voelt droog aan.",
+          "en": "My skin feels dry.",
+          "note": "Dutch vowel contrasts distinguish words such as man and maan, buur and boer, and hout and huid. Use familiar meaningful pairs such as buur and boer to anchor listening. Printed prompts can test the word intended in context; acoustic discrimination needs audio.",
+          "ex": "Mijn huid voelt droog aan.",
+          "exEn": "My skin feels dry.",
+          "blank": "huid",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "vowel-minimal-pairs.9",
+          "fr": "De mus zit op de tak.",
+          "en": "The sparrow is on the branch.",
+          "note": "Its vowel differs from the long vowel in muur.",
+          "ex": "De mus zit op de tak.",
+          "exEn": "The sparrow is on the branch.",
+          "blank": "mus",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "vowel-minimal-pairs.10",
+          "fr": "De muur is pas geverfd.",
+          "en": "The wall has just been painted.",
+          "note": "Dutch vowel contrasts distinguish words such as man and maan, buur and boer, and hout and huid. Use familiar meaningful pairs such as buur and boer to anchor listening. Printed prompts can test the word intended in context; acoustic discrimination needs audio.",
+          "ex": "De muur is pas geverfd.",
+          "exEn": "The wall has just been painted.",
+          "blank": "muur",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "vowel-minimal-pairs.p1",
+          "fr": "De ___ staat boven het huis.",
+          "en": "maan",
+          "ex": "De maan staat boven het huis.",
+          "exEn": "The moon is above the house.",
+          "options": [
+            "man",
+            "men",
+            "mijn"
+          ],
+          "mode": "recognition",
+          "ask": "De ___ staat boven het huis. — Which spelling fits the meaning “the moon”?"
+        },
+        {
+          "id": "vowel-minimal-pairs.p2",
+          "fr": "De ___ melkt de koe.",
+          "en": "boer",
+          "ex": "De boer melkt de koe.",
+          "exEn": "The farmer milks the cow.",
+          "options": [
+            "buur",
+            "beer",
+            "baar"
+          ],
+          "mode": "recognition",
+          "ask": "De ___ melkt de koe. — Which word describes the farmer here?"
+        },
+        {
+          "id": "vowel-minimal-pairs.p3",
+          "fr": "De ___ moet voor maart betaald zijn.",
+          "en": "huur",
+          "ex": "De huur moet voor maart betaald zijn.",
+          "exEn": "The rent must be paid before March.",
+          "options": [
+            "hoor",
+            "haar",
+            "hier"
+          ],
+          "mode": "recognition",
+          "ask": "De ___ moet voor maart betaald zijn. — Which spelling means “the rent”?"
+        }
+      ]
+    },
+    {
+      "id": "everyday-connectors",
+      "category": "phrasing",
+      "level": "A2",
+      "teaching": {
+        "rule": "En and maar link comparable parts. Want gives a reason with main-clause order, while omdat and als generally send the finite verb to the end of their subordinate clause. Daarna and dan at the front of a main clause normally come before its finite verb.",
+        "examples": [
+          {
+            "fr": "Ik neem soep en een broodje.",
+            "en": "I will have soup and a roll.",
+            "note": "En and maar link comparable parts. Want gives a reason with main-clause order, while omdat and als generally send the finite verb to the end of their subordinate clause. Daarna and dan at the front of a main clause normally come before its finite verb."
+          },
+          {
+            "fr": "Het is warm, maar de wind is koud.",
+            "en": "It is warm, but the wind is cold.",
+            "note": "En and maar link comparable parts. Want gives a reason with main-clause order, while omdat and als generally send the finite verb to the end of their subordinate clause. Daarna and dan at the front of a main clause normally come before its finite verb."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ik ga liggen, want ik ben moe.",
+            "en": "I am going to lie down because I am tired.",
+            "note": "The words after want have main-clause order."
+          }
+        ],
+        "commonMistake": "Compare want ik ben moe with omdat ik moe ben. When a subordinate clause comes first, put the main finite verb next, as in als het regent, blijf ik binnen."
+      },
+      "items": [
+        {
+          "id": "everyday-connectors.1",
+          "fr": "Ik neem soep en een broodje.",
+          "en": "I will have soup and a roll.",
+          "note": "En and maar link comparable parts. Want gives a reason with main-clause order, while omdat and als generally send the finite verb to the end of their subordinate clause. Daarna and dan at the front of a main clause normally come before its finite verb.",
+          "ex": "Ik neem soep en een broodje.",
+          "exEn": "I will have soup and a roll.",
+          "blank": "en",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "everyday-connectors.2",
+          "fr": "Het is warm, maar de wind is koud.",
+          "en": "It is warm, but the wind is cold.",
+          "note": "En and maar link comparable parts. Want gives a reason with main-clause order, while omdat and als generally send the finite verb to the end of their subordinate clause. Daarna and dan at the front of a main clause normally come before its finite verb.",
+          "ex": "Het is warm, maar de wind is koud.",
+          "exEn": "It is warm, but the wind is cold.",
+          "blank": "maar",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "everyday-connectors.3",
+          "fr": "Ik ga liggen, want ik ben moe.",
+          "en": "I am going to lie down because I am tired.",
+          "note": "The words after want have main-clause order.",
+          "ex": "Ik ga liggen, want ik ben moe.",
+          "exEn": "I am going to lie down because I am tired.",
+          "blank": "want",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "everyday-connectors.4",
+          "fr": "Ik blijf thuis omdat mijn zoon ziek is.",
+          "en": "I am staying home because my son is ill.",
+          "note": "En and maar link comparable parts. Want gives a reason with main-clause order, while omdat and als generally send the finite verb to the end of their subordinate clause. Daarna and dan at the front of a main clause normally come before its finite verb.",
+          "ex": "Ik blijf thuis omdat mijn zoon ziek is.",
+          "exEn": "I am staying home because my son is ill.",
+          "blank": "omdat",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "everyday-connectors.5",
+          "fr": "Als de bel gaat, open ik de deur.",
+          "en": "If the bell rings, I open the door.",
+          "note": "En and maar link comparable parts. Want gives a reason with main-clause order, while omdat and als generally send the finite verb to the end of their subordinate clause. Daarna and dan at the front of a main clause normally come before its finite verb.",
+          "ex": "Als de bel gaat, open ik de deur.",
+          "exEn": "If the bell rings, I open the door.",
+          "blank": "Als",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "everyday-connectors.6",
+          "fr": "Eerst eten we. Daarna gaan we wandelen.",
+          "en": "First we eat. After that we go for a walk.",
+          "note": "En and maar link comparable parts. Want gives a reason with main-clause order, while omdat and als generally send the finite verb to the end of their subordinate clause. Daarna and dan at the front of a main clause normally come before its finite verb.",
+          "ex": "Eerst eten we. Daarna gaan we wandelen.",
+          "exEn": "First we eat. After that we go for a walk.",
+          "blank": "Daarna",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "everyday-connectors.7",
+          "fr": "Ik ben vrij op vrijdag. Dan kan ik helpen.",
+          "en": "I am free on Friday. Then I can help.",
+          "note": "En and maar link comparable parts. Want gives a reason with main-clause order, while omdat and als generally send the finite verb to the end of their subordinate clause. Daarna and dan at the front of a main clause normally come before its finite verb.",
+          "ex": "Ik ben vrij op vrijdag. Dan kan ik helpen.",
+          "exEn": "I am free on Friday. Then I can help.",
+          "blank": "Dan",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "everyday-connectors.8",
+          "fr": "Zij wil mee, maar ze heeft geen tijd.",
+          "en": "She wants to come along, but she has no time.",
+          "note": "En and maar link comparable parts. Want gives a reason with main-clause order, while omdat and als generally send the finite verb to the end of their subordinate clause. Daarna and dan at the front of a main clause normally come before its finite verb.",
+          "ex": "Zij wil mee, maar ze heeft geen tijd.",
+          "exEn": "She wants to come along, but she has no time.",
+          "blank": "maar",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "everyday-connectors.9",
+          "fr": "Met de fiets gaat het sneller omdat de brug open is.",
+          "en": "It is quicker by bicycle because the bridge is open.",
+          "note": "En and maar link comparable parts. Want gives a reason with main-clause order, while omdat and als generally send the finite verb to the end of their subordinate clause. Daarna and dan at the front of a main clause normally come before its finite verb.",
+          "ex": "Met de fiets gaat het sneller omdat de brug open is.",
+          "exEn": "It is quicker by bicycle because the bridge is open.",
+          "blank": "omdat",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "everyday-connectors.10",
+          "fr": "Ik snij het brood en jij zet thee.",
+          "en": "I will cut the bread and you make tea.",
+          "note": "En and maar link comparable parts. Want gives a reason with main-clause order, while omdat and als generally send the finite verb to the end of their subordinate clause. Daarna and dan at the front of a main clause normally come before its finite verb.",
+          "ex": "Ik snij het brood en jij zet thee.",
+          "exEn": "I will cut the bread and you make tea.",
+          "blank": "en",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "everyday-connectors.p1",
+          "fr": "Ik ga liggen, want ___.",
+          "en": "ik ben moe",
+          "ex": "Ik ga liggen, want ik ben moe.",
+          "exEn": "I am going to lie down because I am tired.",
+          "options": [
+            "ik moe ben",
+            "ben moe ik",
+            "moe ik ben"
+          ],
+          "mode": "recognition",
+          "ask": "Ik ga liggen, want ___. — Which word order completes the reason?"
+        },
+        {
+          "id": "everyday-connectors.p2",
+          "fr": "Ik blijf thuis omdat ___.",
+          "en": "mijn zoon ziek is",
+          "ex": "Ik blijf thuis omdat mijn zoon ziek is.",
+          "exEn": "I am staying home because my son is ill.",
+          "options": [
+            "is mijn zoon ziek",
+            "mijn zoon is ziek",
+            "ziek is mijn zoon"
+          ],
+          "mode": "recognition",
+          "ask": "Ik blijf thuis omdat ___. — Which order completes the subordinate clause?"
+        },
+        {
+          "id": "everyday-connectors.p3",
+          "fr": "We horen niets, ___ het raam is dicht.",
+          "en": "want",
+          "ex": "We horen niets, want het raam is dicht.",
+          "exEn": "We hear nothing because the window is closed.",
+          "options": [
+            "omdat",
+            "hoewel",
+            "terwijl"
+          ],
+          "mode": "recognition",
+          "ask": "We horen niets, ___ het raam is dicht. — Which connector introduces this reason with the printed main-clause order?"
+        }
+      ]
+    },
+    {
+      "id": "invitations-and-arrangements",
+      "category": "phrasing",
+      "level": "A2",
+      "teaching": {
+        "rule": "An invitation can propose an activity, then a time and place. Accept with graag or dat lijkt me leuk, decline with a brief reason if you wish, and use past ... je or schikt ... to check someone's availability.",
+        "examples": [
+          {
+            "fr": "Heb je zin om zaterdag te wandelen?",
+            "en": "Do you feel like going for a walk on Saturday?",
+            "note": "An invitation can propose an activity, then a time and place. Accept with graag or dat lijkt me leuk, decline with a brief reason if you wish, and use past ... je or schikt ... to check someone's availability."
+          },
+          {
+            "fr": "Kwart over vier past me goed.",
+            "en": "A quarter past four suits me.",
+            "note": "An invitation can propose an activity, then a time and place. Accept with graag or dat lijkt me leuk, decline with a brief reason if you wish, and use past ... je or schikt ... to check someone's availability."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Bedankt, maar ik kan die avond niet.",
+            "en": "Thank you, but I cannot make it that evening.",
+            "note": "This declines without rejecting the friendship."
+          }
+        ],
+        "commonMistake": "Ik kan niet means the time does not work. Ik heb er geen zin in expresses a different reason and can sound blunt in a friendly invitation."
+      },
+      "items": [
+        {
+          "id": "invitations-and-arrangements.1",
+          "fr": "Heb je zin om zaterdag te wandelen?",
+          "en": "Do you feel like going for a walk on Saturday?",
+          "note": "An invitation can propose an activity, then a time and place. Accept with graag or dat lijkt me leuk, decline with a brief reason if you wish, and use past ... je or schikt ... to check someone's availability.",
+          "ex": "Heb je zin om zaterdag te wandelen?",
+          "exEn": "Do you feel like going for a walk on Saturday?",
+          "blank": "zin",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "invitations-and-arrangements.2",
+          "fr": "Kwart over vier past me goed.",
+          "en": "A quarter past four suits me.",
+          "note": "An invitation can propose an activity, then a time and place. Accept with graag or dat lijkt me leuk, decline with a brief reason if you wish, and use past ... je or schikt ... to check someone's availability.",
+          "ex": "Kwart over vier past me goed.",
+          "exEn": "A quarter past four suits me.",
+          "blank": "past",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "invitations-and-arrangements.3",
+          "fr": "Bedankt, maar ik kan die avond niet.",
+          "en": "Thank you, but I cannot make it that evening.",
+          "note": "This declines without rejecting the friendship.",
+          "ex": "Bedankt, maar ik kan die avond niet.",
+          "exEn": "Thank you, but I cannot make it that evening.",
+          "blank": "kan",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "invitations-and-arrangements.4",
+          "fr": "Zullen we bij de ingang afspreken?",
+          "en": "Shall we meet at the entrance?",
+          "note": "An invitation can propose an activity, then a time and place. Accept with graag or dat lijkt me leuk, decline with a brief reason if you wish, and use past ... je or schikt ... to check someone's availability.",
+          "ex": "Zullen we bij de ingang afspreken?",
+          "exEn": "Shall we meet at the entrance?",
+          "blank": "afspreken",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "invitations-and-arrangements.5",
+          "fr": "Ja, dat lijkt me leuk.",
+          "en": "Yes, that sounds nice.",
+          "note": "An invitation can propose an activity, then a time and place. Accept with graag or dat lijkt me leuk, decline with a brief reason if you wish, and use past ... je or schikt ... to check someone's availability.",
+          "ex": "Ja, dat lijkt me leuk.",
+          "exEn": "Yes, that sounds nice.",
+          "blank": "leuk",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "invitations-and-arrangements.6",
+          "fr": "Schikt donderdagmiddag voor jou?",
+          "en": "Does Thursday afternoon suit you?",
+          "note": "An invitation can propose an activity, then a time and place. Accept with graag or dat lijkt me leuk, decline with a brief reason if you wish, and use past ... je or schikt ... to check someone's availability.",
+          "ex": "Schikt donderdagmiddag voor jou?",
+          "exEn": "Does Thursday afternoon suit you?",
+          "blank": "Schikt",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "invitations-and-arrangements.7",
+          "fr": "Ik kan pas na de lunch.",
+          "en": "I am only free after lunch.",
+          "note": "An invitation can propose an activity, then a time and place. Accept with graag or dat lijkt me leuk, decline with a brief reason if you wish, and use past ... je or schikt ... to check someone's availability.",
+          "ex": "Ik kan pas na de lunch.",
+          "exEn": "I am only free after lunch.",
+          "blank": "na",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "invitations-and-arrangements.8",
+          "fr": "Mag mijn zus ook meekomen?",
+          "en": "Can my sister come along too?",
+          "note": "An invitation can propose an activity, then a time and place. Accept with graag or dat lijkt me leuk, decline with a brief reason if you wish, and use past ... je or schikt ... to check someone's availability.",
+          "ex": "Mag mijn zus ook meekomen?",
+          "exEn": "Can my sister come along too?",
+          "blank": "meekomen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "invitations-and-arrangements.9",
+          "fr": "Kunnen we het een dag verzetten?",
+          "en": "Can we move it by one day?",
+          "note": "An invitation can propose an activity, then a time and place. Accept with graag or dat lijkt me leuk, decline with a brief reason if you wish, and use past ... je or schikt ... to check someone's availability.",
+          "ex": "Kunnen we het een dag verzetten?",
+          "exEn": "Can we move it by one day?",
+          "blank": "verzetten",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "invitations-and-arrangements.10",
+          "fr": "Tot zaterdag, ik zet het in mijn agenda.",
+          "en": "See you Saturday; I will put it in my diary.",
+          "note": "An invitation can propose an activity, then a time and place. Accept with graag or dat lijkt me leuk, decline with a brief reason if you wish, and use past ... je or schikt ... to check someone's availability.",
+          "ex": "Tot zaterdag, ik zet het in mijn agenda.",
+          "exEn": "See you Saturday; I will put it in my diary.",
+          "blank": "agenda",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "invitations-and-arrangements.p1",
+          "fr": "Heb je zin om zaterdag te wandelen?",
+          "en": "Ja, graag!",
+          "ex": "Heb je zin om zaterdag te wandelen?",
+          "exEn": "Do you feel like going for a walk on Saturday?",
+          "options": [
+            "Nee, ik ben weg.",
+            "Ik kan zaterdag niet.",
+            "Liever een andere keer."
+          ],
+          "mode": "recognition",
+          "ask": "Heb je zin om zaterdag te wandelen? — Which reply accepts the invitation?"
+        },
+        {
+          "id": "invitations-and-arrangements.p2",
+          "fr": "Zullen we bij de ingang afspreken?",
+          "en": "Shall we meet at the entrance?",
+          "ex": "Zullen we bij de ingang afspreken?",
+          "exEn": "Shall we meet at the entrance?",
+          "options": [
+            "Shall we stay behind the entrance?",
+            "Shall we meet at the exit?",
+            "Must we close the entrance?"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "invitations-and-arrangements.p3",
+          "fr": "Vrijdag lukt niet. Zondag kan ik wel.",
+          "en": "Sunday as an alternative",
+          "ex": "Vrijdag lukt niet. Zondag kan ik wel.",
+          "exEn": "Friday does not work. I am free on Sunday though.",
+          "options": [
+            "cancelling every meeting",
+            "Friday evening instead",
+            "leaving the time undecided"
+          ],
+          "mode": "recognition",
+          "ask": "Vrijdag lukt niet. Zondag kan ik wel. — What does the second sentence propose?"
+        }
+      ]
+    },
+    {
+      "id": "online-transactions",
+      "category": "phrasing",
+      "level": "A2",
+      "teaching": {
+        "rule": "During an online transaction, an order or booking often asks you to enter details, choose delivery or collection, confirm and then check the confirmation. Distinguish annuleren from wijzigen when plans change.",
+        "examples": [
+          {
+            "fr": "Vul je afleveradres in.",
+            "en": "Enter your delivery address.",
+            "note": "During an online transaction, an order or booking often asks you to enter details, choose delivery or collection, confirm and then check the confirmation. Distinguish annuleren from wijzigen when plans change."
+          },
+          {
+            "fr": "Ik heb een bevestiging per mail gekregen.",
+            "en": "I have received a confirmation by email.",
+            "note": "During an online transaction, an order or booking often asks you to enter details, choose delivery or collection, confirm and then check the confirmation. Distinguish annuleren from wijzigen when plans change."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Uw bestelling is ontvangen.",
+            "en": "Your order has been received.",
+            "note": "Ontvangen here describes the seller receiving an order."
+          }
+        ],
+        "commonMistake": "Bestelling ontvangen means the shop received the order. It does not by itself say the item has been dispatched or delivered."
+      },
+      "items": [
+        {
+          "id": "online-transactions.1",
+          "fr": "Vul je afleveradres in.",
+          "en": "Enter your delivery address.",
+          "note": "During an online transaction, an order or booking often asks you to enter details, choose delivery or collection, confirm and then check the confirmation. Distinguish annuleren from wijzigen when plans change.",
+          "ex": "Vul je afleveradres in.",
+          "exEn": "Enter your delivery address.",
+          "blank": "afleveradres",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "online-transactions.2",
+          "fr": "Ik heb een bevestiging per mail gekregen.",
+          "en": "I have received a confirmation by email.",
+          "note": "During an online transaction, an order or booking often asks you to enter details, choose delivery or collection, confirm and then check the confirmation. Distinguish annuleren from wijzigen when plans change.",
+          "ex": "Ik heb een bevestiging per mail gekregen.",
+          "exEn": "I have received a confirmation by email.",
+          "blank": "bevestiging",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "online-transactions.3",
+          "fr": "Uw bestelling is ontvangen.",
+          "en": "Your order has been received.",
+          "note": "Ontvangen here describes the seller receiving an order.",
+          "ex": "Uw bestelling is ontvangen.",
+          "exEn": "Your order has been received.",
+          "blank": "bestelling",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "online-transactions.4",
+          "fr": "Klik op betalen als alles klopt.",
+          "en": "Click pay if everything is correct.",
+          "note": "During an online transaction, an order or booking often asks you to enter details, choose delivery or collection, confirm and then check the confirmation. Distinguish annuleren from wijzigen when plans change.",
+          "ex": "Klik op betalen als alles klopt.",
+          "exEn": "Click pay if everything is correct.",
+          "blank": "betalen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "online-transactions.5",
+          "fr": "Kan ik mijn boeking nog wijzigen?",
+          "en": "Can I still change my booking?",
+          "note": "During an online transaction, an order or booking often asks you to enter details, choose delivery or collection, confirm and then check the confirmation. Distinguish annuleren from wijzigen when plans change.",
+          "ex": "Kan ik mijn boeking nog wijzigen?",
+          "exEn": "Can I still change my booking?",
+          "blank": "wijzigen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "online-transactions.6",
+          "fr": "Ik wil de afspraak online annuleren.",
+          "en": "I would like to cancel the appointment online.",
+          "note": "During an online transaction, an order or booking often asks you to enter details, choose delivery or collection, confirm and then check the confirmation. Distinguish annuleren from wijzigen when plans change.",
+          "ex": "Ik wil de afspraak online annuleren.",
+          "exEn": "I would like to cancel the appointment online.",
+          "blank": "annuleren",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "online-transactions.7",
+          "fr": "Kies een tijdvak voor de bezorging.",
+          "en": "Choose a time slot for delivery.",
+          "note": "During an online transaction, an order or booking often asks you to enter details, choose delivery or collection, confirm and then check the confirmation. Distinguish annuleren from wijzigen when plans change.",
+          "ex": "Kies een tijdvak voor de bezorging.",
+          "exEn": "Choose a time slot for delivery.",
+          "blank": "tijdvak",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "online-transactions.8",
+          "fr": "Je kunt het pakket morgen afhalen.",
+          "en": "You can collect the parcel tomorrow.",
+          "note": "During an online transaction, an order or booking often asks you to enter details, choose delivery or collection, confirm and then check the confirmation. Distinguish annuleren from wijzigen when plans change.",
+          "ex": "Je kunt het pakket morgen afhalen.",
+          "exEn": "You can collect the parcel tomorrow.",
+          "blank": "afhalen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "online-transactions.9",
+          "fr": "Ik typ het bestelnummer in het vak.",
+          "en": "I enter the order number in the box.",
+          "note": "During an online transaction, an order or booking often asks you to enter details, choose delivery or collection, confirm and then check the confirmation. Distinguish annuleren from wijzigen when plans change.",
+          "ex": "Ik typ het bestelnummer in het vak.",
+          "exEn": "I enter the order number in the box.",
+          "blank": "bestelnummer",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "online-transactions.10",
+          "fr": "De verzendkosten staan onder het bedrag.",
+          "en": "The shipping costs appear below the amount.",
+          "note": "During an online transaction, an order or booking often asks you to enter details, choose delivery or collection, confirm and then check the confirmation. Distinguish annuleren from wijzigen when plans change.",
+          "ex": "De verzendkosten staan onder het bedrag.",
+          "exEn": "The shipping costs appear below the amount.",
+          "blank": "verzendkosten",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "online-transactions.p1",
+          "fr": "Ik heb een bevestiging per mail gekregen.",
+          "en": "confirmation",
+          "ex": "Ik heb een bevestiging per mail gekregen.",
+          "exEn": "I have received a confirmation by email.",
+          "options": [
+            "complaint",
+            "delivery van",
+            "password"
+          ],
+          "mode": "recognition",
+          "ask": "Ik heb een bevestiging per mail gekregen. — In this sentence, what does “bevestiging” mean?"
+        },
+        {
+          "id": "online-transactions.p2",
+          "fr": "Ik wil de afspraak online annuleren.",
+          "en": "cancel",
+          "ex": "Ik wil de afspraak online annuleren.",
+          "exEn": "I would like to cancel the appointment online.",
+          "options": [
+            "reschedule",
+            "confirm",
+            "attend"
+          ],
+          "mode": "recognition",
+          "ask": "Ik wil de afspraak online annuleren. — In this sentence, what does “annuleren” mean?"
+        },
+        {
+          "id": "online-transactions.p3",
+          "fr": "Je inschrijving is voltooid.",
+          "en": "complete",
+          "ex": "Je inschrijving is voltooid.",
+          "exEn": "Your registration is complete.",
+          "options": [
+            "pending",
+            "expired",
+            "cancelled"
+          ],
+          "mode": "recognition",
+          "ask": "Je inschrijving is voltooid. — In this sentence, what does “voltooid” mean?"
+        }
+      ]
+    },
+    {
+      "id": "relaying-the-main-point",
+      "category": "phrasing",
+      "level": "A2",
+      "teaching": {
+        "rule": "Pass on the main point of a notice using er staat dat or de omroep zegt dat. Keep the essential time, place, action or change. Dat normally sends the finite verb to the end of the clause it introduces.",
+        "examples": [
+          {
+            "fr": "Er staat dat de lift kapot is.",
+            "en": "It says that the lift is broken.",
+            "note": "Pass on the main point of a notice using er staat dat or de omroep zegt dat. Keep the essential time, place, action or change. Dat normally sends the finite verb to the end of the clause it introduces."
+          },
+          {
+            "fr": "Mijn broer zegt dat de bus later komt.",
+            "en": "My brother says the bus will come later.",
+            "note": "Pass on the main point of a notice using er staat dat or de omroep zegt dat. Keep the essential time, place, action or change. Dat normally sends the finite verb to the end of the clause it introduces."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Op het bord staat dat we de zijdeur moeten nemen.",
+            "en": "The sign says we have to use the side door.",
+            "note": "The practical instruction is which door to use."
+          }
+        ],
+        "commonMistake": "A message saying a class starts later is different from a cancellation. Preserve details such as which room or which day was changed."
+      },
+      "items": [
+        {
+          "id": "relaying-the-main-point.1",
+          "fr": "Er staat dat de lift kapot is.",
+          "en": "It says that the lift is broken.",
+          "note": "Pass on the main point of a notice using er staat dat or de omroep zegt dat. Keep the essential time, place, action or change. Dat normally sends the finite verb to the end of the clause it introduces.",
+          "ex": "Er staat dat de lift kapot is.",
+          "exEn": "It says that the lift is broken.",
+          "blank": "dat",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "relaying-the-main-point.2",
+          "fr": "Mijn broer zegt dat de bus later komt.",
+          "en": "My brother says the bus will come later.",
+          "note": "Pass on the main point of a notice using er staat dat or de omroep zegt dat. Keep the essential time, place, action or change. Dat normally sends the finite verb to the end of the clause it introduces.",
+          "ex": "Mijn broer zegt dat de bus later komt.",
+          "exEn": "My brother says the bus will come later.",
+          "blank": "komt",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "relaying-the-main-point.3",
+          "fr": "Op het bord staat dat we de zijdeur moeten nemen.",
+          "en": "The sign says we have to use the side door.",
+          "note": "The practical instruction is which door to use.",
+          "ex": "Op het bord staat dat we de zijdeur moeten nemen.",
+          "exEn": "The sign says we have to use the side door.",
+          "blank": "nemen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "relaying-the-main-point.4",
+          "fr": "De mail zegt dat de les om tien uur begint.",
+          "en": "The email says that the class starts at ten.",
+          "note": "Pass on the main point of a notice using er staat dat or de omroep zegt dat. Keep the essential time, place, action or change. Dat normally sends the finite verb to the end of the clause it introduces.",
+          "ex": "De mail zegt dat de les om tien uur begint.",
+          "exEn": "The email says that the class starts at ten.",
+          "blank": "begint",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "relaying-the-main-point.5",
+          "fr": "Geef door dat de sleutel bij de buren ligt.",
+          "en": "Pass on that the key is with the neighbours.",
+          "note": "Pass on the main point of a notice using er staat dat or de omroep zegt dat. Keep the essential time, place, action or change. Dat normally sends the finite verb to the end of the clause it introduces.",
+          "ex": "Geef door dat de sleutel bij de buren ligt.",
+          "exEn": "Pass on that the key is with the neighbours.",
+          "blank": "ligt",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "relaying-the-main-point.6",
+          "fr": "De omroep zegt dat het spoor is gewijzigd.",
+          "en": "The announcement says the track has changed.",
+          "note": "Pass on the main point of a notice using er staat dat or de omroep zegt dat. Keep the essential time, place, action or change. Dat normally sends the finite verb to the end of the clause it introduces.",
+          "ex": "De omroep zegt dat het spoor is gewijzigd.",
+          "exEn": "The announcement says the track has changed.",
+          "blank": "gewijzigd",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "relaying-the-main-point.7",
+          "fr": "Er staat dat je eigen eten mag meenemen.",
+          "en": "It says that you can bring your own food.",
+          "note": "Pass on the main point of a notice using er staat dat or de omroep zegt dat. Keep the essential time, place, action or change. Dat normally sends the finite verb to the end of the clause it introduces.",
+          "ex": "Er staat dat je eigen eten mag meenemen.",
+          "exEn": "It says that you can bring your own food.",
+          "blank": "meenemen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "relaying-the-main-point.8",
+          "fr": "De brief zegt dat de balie woensdag sluit.",
+          "en": "The letter says the desk closes on Wednesday.",
+          "note": "Pass on the main point of a notice using er staat dat or de omroep zegt dat. Keep the essential time, place, action or change. Dat normally sends the finite verb to the end of the clause it introduces.",
+          "ex": "De brief zegt dat de balie woensdag sluit.",
+          "exEn": "The letter says the desk closes on Wednesday.",
+          "blank": "sluit",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "relaying-the-main-point.9",
+          "fr": "Mijn collega meldt dat de vergadering online is.",
+          "en": "My colleague reports that the meeting is online.",
+          "note": "Pass on the main point of a notice using er staat dat or de omroep zegt dat. Keep the essential time, place, action or change. Dat normally sends the finite verb to the end of the clause it introduces.",
+          "ex": "Mijn collega meldt dat de vergadering online is.",
+          "exEn": "My colleague reports that the meeting is online.",
+          "blank": "is",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "relaying-the-main-point.10",
+          "fr": "Op de kaart staat dat het fietspad hier eindigt.",
+          "en": "The map says that the cycle path ends here.",
+          "note": "Pass on the main point of a notice using er staat dat or de omroep zegt dat. Keep the essential time, place, action or change. Dat normally sends the finite verb to the end of the clause it introduces.",
+          "ex": "Op de kaart staat dat het fietspad hier eindigt.",
+          "exEn": "The map says that the cycle path ends here.",
+          "blank": "eindigt",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "relaying-the-main-point.p1",
+          "fr": "Gebruik de zijdeur. De hoofdingang is dicht.",
+          "en": "We moeten de zijdeur nemen.",
+          "ex": "Op het bord staat dat we de zijdeur moeten nemen.",
+          "exEn": "The sign says we have to use the side door.",
+          "options": [
+            "We moeten de hoofdingang nemen.",
+            "Alle deuren zijn dicht.",
+            "We moeten morgen terugkomen."
+          ],
+          "mode": "recognition",
+          "ask": "Gebruik de zijdeur. De hoofdingang is dicht. — Which message accurately passes on the instruction?"
+        },
+        {
+          "id": "relaying-the-main-point.p2",
+          "fr": "De les begint vandaag om tien uur.",
+          "en": "today's start time",
+          "ex": "De mail zegt dat de les om tien uur begint.",
+          "exEn": "The email says that the class starts at ten.",
+          "options": [
+            "tomorrow's teacher",
+            "the cost of the lesson",
+            "the new classroom number"
+          ],
+          "mode": "recognition",
+          "ask": "De les begint vandaag om tien uur. — What detail must be passed on?"
+        },
+        {
+          "id": "relaying-the-main-point.p3",
+          "fr": "Vandaag is het zwembad dicht.",
+          "en": "Je kunt er vandaag niet zwemmen.",
+          "ex": "Op de deur staat dat het zwembad vandaag dicht is.",
+          "exEn": "The notice on the door says that the pool is closed today.",
+          "options": [
+            "Je kunt er morgen niet zwemmen.",
+            "Het zwembad sluit voorgoed.",
+            "Het zwembad gaat vandaag later open."
+          ],
+          "mode": "recognition",
+          "ask": "Vandaag is het zwembad dicht. — Which message preserves what the notice says?"
         }
       ]
     }

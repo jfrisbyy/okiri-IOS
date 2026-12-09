@@ -12701,6 +12701,1816 @@
           "exEn": "These dogs are big."
         }
       ]
+    },
+    {
+      "id": "plural-cases-basic",
+      "level": "A2",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Learn frequent plural case phrases as units. W sklepach answers where, z kolegami names companions, and dla kolegów names the people something is for. Some common nouns have special forms such as dziećmi and ludźmi.",
+        "examples": [
+          {
+            "fr": "W tych sklepach jest tanio.",
+            "en": "It is cheap in these shops.",
+            "note": "Location uses sklepach."
+          },
+          {
+            "fr": "Rozmawiam z kolegami z pracy.",
+            "en": "I am talking with friends from work.",
+            "note": "Companions take kolegami."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Kupuję prezent dla dzieci.",
+            "en": "I am buying a present for the children.",
+            "note": "Dla takes genitive dzieci."
+          }
+        ],
+        "commonMistake": "Do not apply the regular -ami ending to dzieci in the standard companion phrase. Use z dziećmi."
+      },
+      "items": [
+        {
+          "id": "plural-cases-basic.1",
+          "fr": "W tych sklepach jest tanio.",
+          "en": "It is cheap in these shops.",
+          "ex": "W tych sklepach jest tanio.",
+          "exEn": "It is cheap in these shops.",
+          "note": "Location uses sklepach.",
+          "blank": "sklepach",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "plural-cases-basic.2",
+          "fr": "Rozmawiam z kolegami z pracy.",
+          "en": "I am talking with friends from work.",
+          "ex": "Rozmawiam z kolegami z pracy.",
+          "exEn": "I am talking with friends from work.",
+          "note": "Companions take kolegami.",
+          "blank": "kolegami",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "plural-cases-basic.3",
+          "fr": "Kupuję prezent dla dzieci.",
+          "en": "I am buying a present for the children.",
+          "ex": "Kupuję prezent dla dzieci.",
+          "exEn": "I am buying a present for the children.",
+          "note": "Dla takes genitive dzieci.",
+          "blank": "dzieci",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "plural-cases-basic.4",
+          "fr": "Idę z dziećmi na spacer.",
+          "en": "I am going for a walk with the children.",
+          "ex": "Idę z dziećmi na spacer.",
+          "exEn": "I am going for a walk with the children.",
+          "note": "The irregular instrumental is dziećmi.",
+          "blank": "dziećmi",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "plural-cases-basic.5",
+          "fr": "W dużych miastach jest dużo ludzi.",
+          "en": "There are many people in big cities.",
+          "ex": "W dużych miastach jest dużo ludzi.",
+          "exEn": "There are many people in big cities.",
+          "note": "Miastach is the locative plural.",
+          "blank": "miastach",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "plural-cases-basic.6",
+          "fr": "Czekamy na przystankach.",
+          "en": "We are waiting at the stops.",
+          "ex": "Czekamy na przystankach.",
+          "exEn": "We are waiting at the stops.",
+          "note": "Fixed locations take przystankach.",
+          "blank": "przystankach",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "plural-cases-basic.7",
+          "fr": "Czasem piszę o książkach.",
+          "en": "I sometimes write about books.",
+          "ex": "Czasem piszę o książkach.",
+          "exEn": "I sometimes write about books.",
+          "note": "O takes locative książkach.",
+          "blank": "książkach",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "plural-cases-basic.8",
+          "fr": "Rozmawia z ludźmi na ulicy.",
+          "en": "She talks with people in the street.",
+          "ex": "Rozmawia z ludźmi na ulicy.",
+          "exEn": "She talks with people in the street.",
+          "note": "Ludźmi is an irregular instrumental plural.",
+          "blank": "ludźmi",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "plural-cases-basic.9",
+          "fr": "To pokój dla gości.",
+          "en": "It is a room for guests.",
+          "ex": "To pokój dla gości.",
+          "exEn": "It is a room for guests.",
+          "note": "Dla takes the genitive plural.",
+          "blank": "gości",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "plural-cases-basic.10",
+          "fr": "Wierzę swoim przyjaciołom.",
+          "en": "I trust my friends.",
+          "ex": "Wierzę swoim przyjaciołom.",
+          "exEn": "I trust my friends.",
+          "note": "Przyjaciołom is dative plural.",
+          "blank": "przyjaciołom",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "plural-cases-basic.p1",
+          "ask": "Fill the companion form for children. Idziemy z ___. (dzieci)",
+          "fr": "Idziemy z ___. (dzieci)",
+          "en": "dziećmi",
+          "options": [
+            "dzieci",
+            "dzieciach",
+            "dzieciom"
+          ],
+          "ex": "Idziemy z dziećmi.",
+          "exEn": "We are going with the children."
+        },
+        {
+          "id": "plural-cases-basic.p2",
+          "ask": "Which form gives a location in several shops? w wielu ___",
+          "fr": "w wielu ___",
+          "en": "sklepach",
+          "options": [
+            "sklepami",
+            "sklepów",
+            "sklepom"
+          ],
+          "ex": "W wielu sklepach można tak płacić.",
+          "exEn": "In many shops you can pay that way."
+        },
+        {
+          "id": "plural-cases-basic.p3",
+          "ask": "Who are the presents intended for in To prezenty dla gości?",
+          "fr": "To prezenty dla gości.",
+          "en": "the guests",
+          "options": [
+            "the hosts",
+            "the shop staff",
+            "the speaker only"
+          ],
+          "ex": "To prezenty dla gości.",
+          "exEn": "These are presents for guests."
+        }
+      ]
+    },
+    {
+      "id": "adjective-declension-singular",
+      "level": "A2",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Change a singular adjective for both the gender and the case of its noun. Compare nowy dom, bez nowego domu, przy nowym domu and z nową torbą. Surnames ending in -ski or -ska follow adjective patterns too.",
+        "examples": [
+          {
+            "fr": "To nowy most.",
+            "en": "It is a new bridge.",
+            "note": "Masculine nominative has nowy."
+          },
+          {
+            "fr": "Szukam nowego mostu.",
+            "en": "I am looking for the new bridge.",
+            "note": "Genitive nowego matches mostu."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Przyglądam się nowemu obrazowi.",
+            "en": "I am looking closely at the new picture.",
+            "note": "Dative nowemu matches obrazowi."
+          }
+        ],
+        "commonMistake": "Do not put a dictionary-form adjective in front of a declined noun. In z nowym kolegą the adjective is instrumental too."
+      },
+      "items": [
+        {
+          "id": "adjective-declension-singular.1",
+          "fr": "To nowy most.",
+          "en": "It is a new bridge.",
+          "ex": "To nowy most.",
+          "exEn": "It is a new bridge.",
+          "note": "Masculine nominative has nowy.",
+          "blank": "nowy",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adjective-declension-singular.2",
+          "fr": "Szukam nowego mostu.",
+          "en": "I am looking for the new bridge.",
+          "ex": "Szukam nowego mostu.",
+          "exEn": "I am looking for the new bridge.",
+          "note": "Genitive nowego matches mostu.",
+          "blank": "nowego",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adjective-declension-singular.3",
+          "fr": "Przyglądam się nowemu obrazowi.",
+          "en": "I am looking closely at the new picture.",
+          "ex": "Przyglądam się nowemu obrazowi.",
+          "exEn": "I am looking closely at the new picture.",
+          "note": "Dative nowemu matches obrazowi.",
+          "blank": "nowemu",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adjective-declension-singular.4",
+          "fr": "Rozmawiam z nowym lekarzem.",
+          "en": "I am talking to the new doctor.",
+          "ex": "Rozmawiam z nowym lekarzem.",
+          "exEn": "I am talking to the new doctor.",
+          "note": "Instrumental masculine takes nowym.",
+          "blank": "nowym",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adjective-declension-singular.5",
+          "fr": "Mieszkam w nowym domu.",
+          "en": "I live in a new house.",
+          "ex": "Mieszkam w nowym domu.",
+          "exEn": "I live in a new house.",
+          "note": "Locative masculine also takes nowym.",
+          "blank": "nowym",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adjective-declension-singular.6",
+          "fr": "To nowa torba mamy.",
+          "en": "It is Mum's new bag.",
+          "ex": "To nowa torba mamy.",
+          "exEn": "It is Mum's new bag.",
+          "note": "Feminine nominative takes nowa.",
+          "blank": "nowa",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adjective-declension-singular.7",
+          "fr": "Nie mam nowej torby.",
+          "en": "I do not have a new bag.",
+          "ex": "Nie mam nowej torby.",
+          "exEn": "I do not have a new bag.",
+          "note": "Feminine genitive takes nowej.",
+          "blank": "nowej",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adjective-declension-singular.8",
+          "fr": "Lubię tę nową ulicę.",
+          "en": "I like this new street.",
+          "ex": "Lubię tę nową ulicę.",
+          "exEn": "I like this new street.",
+          "note": "Feminine accusative takes nową.",
+          "blank": "nową",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adjective-declension-singular.9",
+          "fr": "Rozmawiam z panią Kowalską.",
+          "en": "I am speaking with Ms Kowalska.",
+          "ex": "Rozmawiam z panią Kowalską.",
+          "exEn": "I am speaking with Ms Kowalska.",
+          "note": "The surname follows the feminine instrumental.",
+          "blank": "Kowalską",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adjective-declension-singular.10",
+          "fr": "Piszę do pana Kowalskiego.",
+          "en": "I am writing to Mr Kowalski.",
+          "ex": "Piszę do pana Kowalskiego.",
+          "exEn": "I am writing to Mr Kowalski.",
+          "note": "The masculine adjective-like surname takes the genitive here.",
+          "blank": "Kowalskiego",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "adjective-declension-singular.p1",
+          "ask": "Agree with feminine torby after bez. bez ___ torby",
+          "fr": "bez ___ torby",
+          "en": "nowej",
+          "options": [
+            "nową",
+            "nowa",
+            "nowym"
+          ],
+          "ex": "Nie wyjdę bez nowej torby.",
+          "exEn": "I will not go out without the new bag."
+        },
+        {
+          "id": "adjective-declension-singular.p2",
+          "ask": "Choose the instrumental form of Kowalska after z panią. z panią ___",
+          "fr": "z panią ___",
+          "en": "Kowalską",
+          "options": [
+            "Kowalska",
+            "Kowalskiej",
+            "Kowalski"
+          ],
+          "ex": "Idę z panią Kowalską.",
+          "exEn": "I am going with Ms Kowalska."
+        },
+        {
+          "id": "adjective-declension-singular.p3",
+          "ask": "Which form agrees with the recipient lekarzowi? Pomagam ___ lekarzowi.",
+          "fr": "Pomagam ___ lekarzowi.",
+          "en": "młodemu",
+          "options": [
+            "młody",
+            "młodym",
+            "młodego"
+          ],
+          "ex": "Pomagam młodemu lekarzowi.",
+          "exEn": "I help the young doctor."
+        }
+      ]
+    },
+    {
+      "id": "motion-verbs-determinate",
+      "level": "A2",
+      "category": "grammar",
+      "teaching": {
+        "rule": "For a journey currently in one direction, say idę on foot, jadę by transport or lecę by air. For repeated journeys use chodzę, jeżdżę and latam. Prefixes can add a destination or boundary, as in wejść and wyjść.",
+        "examples": [
+          {
+            "fr": "Co dzień chodzę do szkoły.",
+            "en": "I walk to school every day.",
+            "note": "Chodzę describes a regular journey."
+          },
+          {
+            "fr": "Teraz idę na lekcję.",
+            "en": "I am walking to class now.",
+            "note": "Idę describes one directed trip."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Co tydzień jeżdżę tam pociągiem.",
+            "en": "I take the train there every week.",
+            "note": "Jeżdżę describes repeated trips."
+          }
+        ],
+        "commonMistake": "Walking regularly and walking there right now need different present verbs. Compare codziennie chodzę with teraz idę."
+      },
+      "items": [
+        {
+          "id": "motion-verbs-determinate.1",
+          "fr": "Co dzień chodzę do szkoły.",
+          "en": "I walk to school every day.",
+          "ex": "Co dzień chodzę do szkoły.",
+          "exEn": "I walk to school every day.",
+          "note": "Chodzę describes a regular journey.",
+          "blank": "chodzę",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "motion-verbs-determinate.2",
+          "fr": "Teraz idę na lekcję.",
+          "en": "I am walking to class now.",
+          "ex": "Teraz idę na lekcję.",
+          "exEn": "I am walking to class now.",
+          "note": "Idę describes one directed trip.",
+          "blank": "idę",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "motion-verbs-determinate.3",
+          "fr": "Co tydzień jeżdżę tam pociągiem.",
+          "en": "I take the train there every week.",
+          "ex": "Co tydzień jeżdżę tam pociągiem.",
+          "exEn": "I take the train there every week.",
+          "note": "Jeżdżę describes repeated trips.",
+          "blank": "jeżdżę",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "motion-verbs-determinate.4",
+          "fr": "Teraz jadę do centrum.",
+          "en": "I am travelling to the centre now.",
+          "ex": "Teraz jadę do centrum.",
+          "exEn": "I am travelling to the centre now.",
+          "note": "Jadę describes the current journey.",
+          "blank": "jadę",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "motion-verbs-determinate.5",
+          "fr": "Często latam do Warszawy.",
+          "en": "I often fly to Warsaw.",
+          "ex": "Często latam do Warszawy.",
+          "exEn": "I often fly to Warsaw.",
+          "note": "Latam describes repeated flights.",
+          "blank": "latam",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "motion-verbs-determinate.6",
+          "fr": "Właśnie lecę do domu.",
+          "en": "I am flying home right now.",
+          "ex": "Właśnie lecę do domu.",
+          "exEn": "I am flying home right now.",
+          "note": "Lecę describes the current flight.",
+          "blank": "lecę",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "motion-verbs-determinate.7",
+          "fr": "Chcę wejść do środka.",
+          "en": "I want to go inside.",
+          "ex": "Chcę wejść do środka.",
+          "exEn": "I want to go inside.",
+          "note": "Wejść gives movement inward.",
+          "blank": "wejść",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "motion-verbs-determinate.8",
+          "fr": "Muszę wyjść z domu.",
+          "en": "I need to leave the house.",
+          "ex": "Muszę wyjść z domu.",
+          "exEn": "I need to leave the house.",
+          "note": "Wyjść gives movement out.",
+          "blank": "wyjść",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "motion-verbs-determinate.9",
+          "fr": "Czy możesz przyjść o piątej?",
+          "en": "Can you come at five?",
+          "ex": "Czy możesz przyjść o piątej?",
+          "exEn": "Can you come at five?",
+          "note": "Przyjść presents arrival on foot or coming to a place.",
+          "blank": "przyjść",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "motion-verbs-determinate.10",
+          "fr": "Chcemy pojechać tam w maju.",
+          "en": "We want to travel there in May.",
+          "ex": "Chcemy pojechać tam w maju.",
+          "exEn": "We want to travel there in May.",
+          "note": "Pojechać presents one planned trip by transport.",
+          "blank": "pojechać",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "motion-verbs-determinate.p1",
+          "ask": "Choose the usual verb for a repeated bike commute. Codziennie ___ rowerem do pracy.",
+          "fr": "Codziennie ___ rowerem do pracy.",
+          "en": "jeżdżę",
+          "options": [
+            "jadę",
+            "lecę",
+            "idę"
+          ],
+          "ex": "Codziennie jeżdżę rowerem do pracy.",
+          "exEn": "I cycle to work every day."
+        },
+        {
+          "id": "motion-verbs-determinate.p2",
+          "ask": "Which verb presents ONE flight already in progress? Teraz ___ samolotem do domu.",
+          "fr": "Teraz ___ samolotem do domu.",
+          "en": "lecę",
+          "options": [
+            "latam",
+            "chodzę",
+            "jeżdżę"
+          ],
+          "ex": "Teraz lecę samolotem do domu.",
+          "exEn": "I am flying home now."
+        },
+        {
+          "id": "motion-verbs-determinate.p3",
+          "ask": "You are outside and want to get inside. Which infinitive fits? Chcę ___ do domu.",
+          "fr": "Chcę ___ do domu.",
+          "en": "wejść",
+          "options": [
+            "wyjść",
+            "wychodzić",
+            "odjechać"
+          ],
+          "ex": "Chcę wejść do domu.",
+          "exEn": "I want to enter the house."
+        }
+      ]
+    },
+    {
+      "id": "comparative-superlative",
+      "level": "A2",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Compare two things with an adjective comparative and niż, or with od and its genitive phrase. Add naj- for the highest degree. Learn irregular pairs such as dobry/lepszy, zły/gorszy, duży/większy and mały/mniejszy.",
+        "examples": [
+          {
+            "fr": "Ten pokój jest większy od mojego.",
+            "en": "This room is larger than mine.",
+            "note": "Większy compares sizes."
+          },
+          {
+            "fr": "Ta torba jest mniejsza niż moja.",
+            "en": "This bag is smaller than mine.",
+            "note": "Mniejsza agrees with torba."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ten wynik jest lepszy niż wczoraj.",
+            "en": "This result is better than yesterday.",
+            "note": "Dobry has comparative lepszy."
+          }
+        ],
+        "commonMistake": "Do not add bardziej to a comparative already marked for degree. Use większy, not bardziej większy."
+      },
+      "items": [
+        {
+          "id": "comparative-superlative.1",
+          "fr": "Ten pokój jest większy od mojego.",
+          "en": "This room is larger than mine.",
+          "ex": "Ten pokój jest większy od mojego.",
+          "exEn": "This room is larger than mine.",
+          "note": "Większy compares sizes.",
+          "blank": "większy",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "comparative-superlative.2",
+          "fr": "Ta torba jest mniejsza niż moja.",
+          "en": "This bag is smaller than mine.",
+          "ex": "Ta torba jest mniejsza niż moja.",
+          "exEn": "This bag is smaller than mine.",
+          "note": "Mniejsza agrees with torba.",
+          "blank": "mniejsza",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "comparative-superlative.3",
+          "fr": "Ten wynik jest lepszy niż wczoraj.",
+          "en": "This result is better than yesterday.",
+          "ex": "Ten wynik jest lepszy niż wczoraj.",
+          "exEn": "This result is better than yesterday.",
+          "note": "Dobry has comparative lepszy.",
+          "blank": "lepszy",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "comparative-superlative.4",
+          "fr": "Dziś pogoda jest gorsza.",
+          "en": "Today the weather is worse.",
+          "ex": "Dziś pogoda jest gorsza.",
+          "exEn": "Today the weather is worse.",
+          "note": "Zła has comparative gorsza.",
+          "blank": "gorsza",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "comparative-superlative.5",
+          "fr": "To najlepszy film roku.",
+          "en": "It is the best film of the year.",
+          "ex": "To najlepszy film roku.",
+          "exEn": "It is the best film of the year.",
+          "note": "Add naj- to lepszy.",
+          "blank": "najlepszy",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "comparative-superlative.6",
+          "fr": "To najdroższa rzecz w sklepie.",
+          "en": "It is the most expensive thing in the shop.",
+          "ex": "To najdroższa rzecz w sklepie.",
+          "exEn": "It is the most expensive thing in the shop.",
+          "note": "Najdroższa agrees with rzecz.",
+          "blank": "najdroższa",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "comparative-superlative.7",
+          "fr": "Ten bilet jest tańszy o dwa złote.",
+          "en": "This ticket is cheaper by two złoty.",
+          "ex": "Ten bilet jest tańszy o dwa złote.",
+          "exEn": "This ticket is cheaper by two złoty.",
+          "note": "Tani has comparative tańszy.",
+          "blank": "tańszy",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "comparative-superlative.8",
+          "fr": "Ania jest starsza od Ewy.",
+          "en": "Ania is older than Ewa.",
+          "ex": "Ania jest starsza od Ewy.",
+          "exEn": "Ania is older than Ewa.",
+          "note": "Od takes genitive Ewy.",
+          "blank": "od",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "comparative-superlative.9",
+          "fr": "Nowy tekst jest łatwiejszy niż stary.",
+          "en": "The new text is easier than the old one.",
+          "ex": "Nowy tekst jest łatwiejszy niż stary.",
+          "exEn": "The new text is easier than the old one.",
+          "note": "Niż introduces the second term.",
+          "blank": "niż",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "comparative-superlative.10",
+          "fr": "Ta odpowiedź jest bardziej dokładna.",
+          "en": "This answer is more precise.",
+          "ex": "Ta odpowiedź jest bardziej dokładna.",
+          "exEn": "This answer is more precise.",
+          "note": "Bardziej can form an analytic comparative.",
+          "blank": "bardziej",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "comparative-superlative.p1",
+          "ask": "Which is the comparative of dobry?",
+          "fr": "dobry",
+          "en": "lepszy",
+          "options": [
+            "najlepszy",
+            "gorszy",
+            "dobrze"
+          ],
+          "ex": "To lepszy plan.",
+          "exEn": "It is a better plan."
+        },
+        {
+          "id": "comparative-superlative.p2",
+          "ask": "What does najmniejszy mean?",
+          "fr": "najmniejszy",
+          "en": "the smallest",
+          "options": [
+            "smaller",
+            "the largest",
+            "small enough"
+          ],
+          "ex": "To najmniejszy pokój.",
+          "exEn": "It is the smallest room."
+        },
+        {
+          "id": "comparative-superlative.p3",
+          "ask": "Use the construction with genitive Ewy. Adam jest młodszy ___ Ewy.",
+          "fr": "Adam jest młodszy ___ Ewy.",
+          "en": "od",
+          "options": [
+            "na",
+            "przez",
+            "ze"
+          ],
+          "ex": "Adam jest młodszy od Ewy.",
+          "exEn": "Adam is younger than Ewa."
+        }
+      ]
+    },
+    {
+      "id": "dative-experiencer",
+      "level": "A2",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Some states in Polish are expressed with the person in the dative: jest mi zimno, przykro mi, chce mi się spać. Liking a specific thing or its taste also uses a dative person. Notice who experiences the feeling before choosing the pronoun.",
+        "examples": [
+          {
+            "fr": "Zimno mi w tym pokoju.",
+            "en": "I feel cold in this room.",
+            "note": "Mi identifies the speaker."
+          },
+          {
+            "fr": "Czy ci ciepło?",
+            "en": "Do you feel warm?",
+            "note": "Ci identifies one listener."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Przykro mu z tego powodu.",
+            "en": "He is sorry about that.",
+            "note": "Mu refers to a male experiencer."
+          }
+        ],
+        "commonMistake": "Mi is the person experiencing the cold or liking the taste. It does not behave like the English subject I."
+      },
+      "items": [
+        {
+          "id": "dative-experiencer.1",
+          "fr": "Zimno mi w tym pokoju.",
+          "en": "I feel cold in this room.",
+          "ex": "Zimno mi w tym pokoju.",
+          "exEn": "I feel cold in this room.",
+          "note": "Mi identifies the speaker.",
+          "blank": "mi",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "dative-experiencer.2",
+          "fr": "Czy ci ciepło?",
+          "en": "Do you feel warm?",
+          "ex": "Czy ci ciepło?",
+          "exEn": "Do you feel warm?",
+          "note": "Ci identifies one listener.",
+          "blank": "ci",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "dative-experiencer.3",
+          "fr": "Przykro mu z tego powodu.",
+          "en": "He is sorry about that.",
+          "ex": "Przykro mu z tego powodu.",
+          "exEn": "He is sorry about that.",
+          "note": "Mu refers to a male experiencer.",
+          "blank": "mu",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "dative-experiencer.4",
+          "fr": "Jest jej smutno.",
+          "en": "She feels sad.",
+          "ex": "Jest jej smutno.",
+          "exEn": "She feels sad.",
+          "note": "Jej marks the female experiencer.",
+          "blank": "jej",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "dative-experiencer.5",
+          "fr": "Chce nam się spać.",
+          "en": "We feel sleepy.",
+          "ex": "Chce nam się spać.",
+          "exEn": "We feel sleepy.",
+          "note": "Nam identifies the speaker's group.",
+          "blank": "nam",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "dative-experiencer.6",
+          "fr": "Czy wam wygodnie?",
+          "en": "Are you all comfortable?",
+          "ex": "Czy wam wygodnie?",
+          "exEn": "Are you all comfortable?",
+          "note": "Wam addresses several people.",
+          "blank": "wam",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "dative-experiencer.7",
+          "fr": "Ten film im się podoba.",
+          "en": "They like this film.",
+          "ex": "Ten film im się podoba.",
+          "exEn": "They like this film.",
+          "note": "Im names the people who like it.",
+          "blank": "im",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "dative-experiencer.8",
+          "fr": "Dziecku smakuje zupa.",
+          "en": "The child likes the taste of the soup.",
+          "ex": "Dziecku smakuje zupa.",
+          "exEn": "The child likes the taste of the soup.",
+          "note": "Dziecku is the person enjoying the soup.",
+          "blank": "smakuje",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "dative-experiencer.9",
+          "fr": "Nie chce mi się dziś gotować.",
+          "en": "I do not feel like cooking today.",
+          "ex": "Nie chce mi się dziś gotować.",
+          "exEn": "I do not feel like cooking today.",
+          "note": "Chce mi się expresses an inclination.",
+          "blank": "mi",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "dative-experiencer.10",
+          "fr": "Mojej mamie jest gorąco.",
+          "en": "My mum feels hot.",
+          "ex": "Mojej mamie jest gorąco.",
+          "exEn": "My mum feels hot.",
+          "note": "Gorąco describes her state.",
+          "blank": "gorąco",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "dative-experiencer.p1",
+          "ask": "Name a female experiencer: “She feels cold.” Jest ___ zimno.",
+          "fr": "Jest ___ zimno.",
+          "en": "jej",
+          "options": [
+            "nią",
+            "ona",
+            "ją"
+          ],
+          "ex": "Jest jej zimno.",
+          "exEn": "She feels cold."
+        },
+        {
+          "id": "dative-experiencer.p2",
+          "ask": "Who feels sleepy in Chce nam się spać?",
+          "fr": "Chce nam się spać.",
+          "en": "the speaker and others",
+          "options": [
+            "one male listener",
+            "one woman only",
+            "people excluding the speaker"
+          ],
+          "ex": "Chce nam się spać.",
+          "exEn": "We feel sleepy."
+        },
+        {
+          "id": "dative-experiencer.p3",
+          "ask": "Choose the pronoun for several people addressed directly. Czy ___ smakuje zupa?",
+          "fr": "Czy ___ smakuje zupa?",
+          "en": "wam",
+          "options": [
+            "im",
+            "nam",
+            "jej"
+          ],
+          "ex": "Czy wam smakuje zupa?",
+          "exEn": "Do you all like the taste of the soup?"
+        }
+      ]
+    },
+    {
+      "id": "subordinators-basic",
+      "level": "A2",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Introduce a statement with że, a reason with bo or ponieważ, a time with kiedy or gdy, and a condition with jeśli or jeżeli. Put a comma between the clauses. With one shared subject, żeby and an infinitive can introduce purpose.",
+        "examples": [
+          {
+            "fr": "Wiem, że tu mieszkasz.",
+            "en": "I know that you live here.",
+            "note": "Że introduces the content of knowing."
+          },
+          {
+            "fr": "Zostałam w domu, bo padało.",
+            "en": "I stayed home because it was raining.",
+            "note": "Bo gives the reason."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Nie idę, ponieważ jestem chora.",
+            "en": "I am not going because I am ill.",
+            "note": "Ponieważ is a reason connector."
+          }
+        ],
+        "commonMistake": "Bo gives a reason; żeby gives a purpose. In Poszedłem tam, żeby kupić chleb, the shopping is why the speaker went."
+      },
+      "items": [
+        {
+          "id": "subordinators-basic.1",
+          "fr": "Wiem, że tu mieszkasz.",
+          "en": "I know that you live here.",
+          "ex": "Wiem, że tu mieszkasz.",
+          "exEn": "I know that you live here.",
+          "note": "Że introduces the content of knowing.",
+          "blank": "że",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subordinators-basic.2",
+          "fr": "Zostałam w domu, bo padało.",
+          "en": "I stayed home because it was raining.",
+          "ex": "Zostałam w domu, bo padało.",
+          "exEn": "I stayed home because it was raining.",
+          "note": "Bo gives the reason.",
+          "blank": "bo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subordinators-basic.3",
+          "fr": "Nie idę, ponieważ jestem chora.",
+          "en": "I am not going because I am ill.",
+          "ex": "Nie idę, ponieważ jestem chora.",
+          "exEn": "I am not going because I am ill.",
+          "note": "Ponieważ is a reason connector.",
+          "blank": "ponieważ",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subordinators-basic.4",
+          "fr": "Zadzwoń, kiedy wrócisz.",
+          "en": "Call when you get back.",
+          "ex": "Zadzwoń, kiedy wrócisz.",
+          "exEn": "Call when you get back.",
+          "note": "Kiedy introduces the time of the call.",
+          "blank": "kiedy",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subordinators-basic.5",
+          "fr": "Jeśli chcesz, usiądź tutaj.",
+          "en": "If you want to, sit here.",
+          "ex": "Jeśli chcesz, usiądź tutaj.",
+          "exEn": "If you want to, sit here.",
+          "note": "Jeśli introduces a condition.",
+          "blank": "Jeśli",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subordinators-basic.6",
+          "fr": "Jeżeli będzie padać, zostaniemy w domu.",
+          "en": "If it rains, we will stay at home.",
+          "ex": "Jeżeli będzie padać, zostaniemy w domu.",
+          "exEn": "If it rains, we will stay at home.",
+          "note": "Jeżeli is another conditional connector.",
+          "blank": "Jeżeli",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subordinators-basic.7",
+          "fr": "Idę do sklepu, żeby kupić ryż.",
+          "en": "I am going to the shop to buy rice.",
+          "ex": "Idę do sklepu, żeby kupić ryż.",
+          "exEn": "I am going to the shop to buy rice.",
+          "note": "Żeby plus an infinitive gives purpose.",
+          "blank": "żeby",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subordinators-basic.8",
+          "fr": "Cieszę się, że jesteś tutaj.",
+          "en": "I am glad that you are here.",
+          "ex": "Cieszę się, że jesteś tutaj.",
+          "exEn": "I am glad that you are here.",
+          "note": "Że introduces what the speaker is glad about.",
+          "blank": "że",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subordinators-basic.9",
+          "fr": "Gdy weszłam, już spał.",
+          "en": "When I went in, he was already asleep.",
+          "ex": "Gdy weszłam, już spał.",
+          "exEn": "When I went in, he was already asleep.",
+          "note": "Gdy sets the time.",
+          "blank": "Gdy",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subordinators-basic.10",
+          "fr": "Uczę się, aby rozumieć więcej.",
+          "en": "I study in order to understand more.",
+          "ex": "Uczę się, aby rozumieć więcej.",
+          "exEn": "I study in order to understand more.",
+          "note": "Aby can introduce purpose.",
+          "blank": "aby",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "subordinators-basic.p1",
+          "ask": "Choose the connector meaning “because.” Czekam, ___ autobus ma przyjechać za chwilę.",
+          "fr": "Czekam, ___ autobus ma przyjechać za chwilę.",
+          "en": "bo",
+          "options": [
+            "żeby",
+            "jeśli",
+            "gdyby"
+          ],
+          "ex": "Czekam, bo autobus ma przyjechać za chwilę.",
+          "exEn": "I am waiting because the bus is due soon."
+        },
+        {
+          "id": "subordinators-basic.p2",
+          "ask": "Express purpose with an infinitive. Wracam, ___ zabrać klucz.",
+          "fr": "Wracam, ___ zabrać klucz.",
+          "en": "żeby",
+          "options": [
+            "bo",
+            "że",
+            "jeśli"
+          ],
+          "ex": "Wracam, żeby zabrać klucz.",
+          "exEn": "I am going back to get the key."
+        },
+        {
+          "id": "subordinators-basic.p3",
+          "ask": "Introduce a condition meaning “if there is time.” ___ będzie czas, pójdziemy pieszo.",
+          "fr": "___ będzie czas, pójdziemy pieszo.",
+          "en": "Jeśli",
+          "options": [
+            "Ponieważ",
+            "Żeby",
+            "Choć"
+          ],
+          "ex": "Jeśli będzie czas, pójdziemy pieszo.",
+          "exEn": "If there is time, we will walk."
+        }
+      ]
+    },
+    {
+      "id": "conditional-polite",
+      "level": "A2",
+      "category": "grammar",
+      "teaching": {
+        "rule": "For a polite request use forms such as chciałbym or chciałabym for I would like. For a respectful question, agree with the addressee: czy mógłby pan or czy mogłaby pani. The next action is an infinitive.",
+        "examples": [
+          {
+            "fr": "Chciałabym prosić o pomoc.",
+            "en": "I would like to ask for help, says a woman.",
+            "note": "The ending identifies a female speaker."
+          },
+          {
+            "fr": "Chciałbym zapytać o cenę.",
+            "en": "I would like to ask about the price, says a man.",
+            "note": "This form identifies a male speaker."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Czy mógłby pan zaczekać?",
+            "en": "Could you wait, sir?",
+            "note": "Mógłby agrees with pan."
+          }
+        ],
+        "commonMistake": "Choose chciałbym or chciałabym according to the speaker, but mógłby pan or mogłaby pani according to the person asked."
+      },
+      "items": [
+        {
+          "id": "conditional-polite.1",
+          "fr": "Chciałabym prosić o pomoc.",
+          "en": "I would like to ask for help, says a woman.",
+          "ex": "Chciałabym prosić o pomoc.",
+          "exEn": "I would like to ask for help, says a woman.",
+          "note": "The ending identifies a female speaker.",
+          "blank": "Chciałabym",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "conditional-polite.2",
+          "fr": "Chciałbym zapytać o cenę.",
+          "en": "I would like to ask about the price, says a man.",
+          "ex": "Chciałbym zapytać o cenę.",
+          "exEn": "I would like to ask about the price, says a man.",
+          "note": "This form identifies a male speaker.",
+          "blank": "Chciałbym",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "conditional-polite.3",
+          "fr": "Czy mógłby pan zaczekać?",
+          "en": "Could you wait, sir?",
+          "ex": "Czy mógłby pan zaczekać?",
+          "exEn": "Could you wait, sir?",
+          "note": "Mógłby agrees with pan.",
+          "blank": "mógłby",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "conditional-polite.4",
+          "fr": "Czy mogłaby pani powtórzyć?",
+          "en": "Could you repeat that, ma'am?",
+          "ex": "Czy mogłaby pani powtórzyć?",
+          "exEn": "Could you repeat that, ma'am?",
+          "note": "Mogłaby agrees with pani.",
+          "blank": "mogłaby",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "conditional-polite.5",
+          "fr": "Czy mógłbyś mi pomóc?",
+          "en": "Could you help me, asks someone addressing a male friend?",
+          "ex": "Czy mógłbyś mi pomóc?",
+          "exEn": "Could you help me, asks someone addressing a male friend?",
+          "note": "The familiar request still takes an infinitive.",
+          "blank": "pomóc",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "conditional-polite.6",
+          "fr": "Czy mogłabyś zamknąć drzwi?",
+          "en": "Could you close the door, asks someone addressing a female friend?",
+          "ex": "Czy mogłabyś zamknąć drzwi?",
+          "exEn": "Could you close the door, asks someone addressing a female friend?",
+          "note": "The familiar feminine form is mogłabyś.",
+          "blank": "mogłabyś",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "conditional-polite.7",
+          "fr": "Chcielibyśmy zapłacić.",
+          "en": "We would like to pay, says a mixed group.",
+          "ex": "Chcielibyśmy zapłacić.",
+          "exEn": "We would like to pay, says a mixed group.",
+          "note": "The mixed group uses chcielibyśmy.",
+          "blank": "Chcielibyśmy",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "conditional-polite.8",
+          "fr": "Chciałybyśmy usiąść razem.",
+          "en": "We would like to sit together, say several women.",
+          "ex": "Chciałybyśmy usiąść razem.",
+          "exEn": "We would like to sit together, say several women.",
+          "note": "The group of women uses chciałybyśmy.",
+          "blank": "Chciałybyśmy",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "conditional-polite.9",
+          "fr": "Czy mogę prosić o wodę?",
+          "en": "May I ask for water?",
+          "ex": "Czy mogę prosić o wodę?",
+          "exEn": "May I ask for water?",
+          "note": "Czy mogę prosić gives an alternative polite request.",
+          "blank": "prosić",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "conditional-polite.10",
+          "fr": "Chciałabym zamówić herbatę.",
+          "en": "I would like to order tea, says a woman.",
+          "ex": "Chciałabym zamówić herbatę.",
+          "exEn": "I would like to order tea, says a woman.",
+          "note": "Zamówić stays in the infinitive.",
+          "blank": "zamówić",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "conditional-polite.p1",
+          "ask": "A female speaker politely requests a ticket. Choose her form. ___ bilet, proszę.",
+          "fr": "___ bilet, proszę.",
+          "en": "Chciałabym",
+          "options": [
+            "Chciałbym",
+            "Chciałybyśmy",
+            "Chcielibyśmy"
+          ],
+          "ex": "Chciałabym bilet, proszę.",
+          "exEn": "I would like a ticket, please."
+        },
+        {
+          "id": "conditional-polite.p2",
+          "ask": "Address one woman formally: “Could you help?” Czy ___ pani pomóc?",
+          "fr": "Czy ___ pani pomóc?",
+          "en": "mogłaby",
+          "options": [
+            "mógłby",
+            "mogliby",
+            "mógłbym"
+          ],
+          "ex": "Czy mogłaby pani pomóc?",
+          "exEn": "Could you help, ma'am?"
+        },
+        {
+          "id": "conditional-polite.p3",
+          "ask": "What is the request in Czy mógłby pan powtórzyć?",
+          "fr": "Czy mógłby pan powtórzyć?",
+          "en": "to repeat something",
+          "options": [
+            "to wait outside",
+            "to pay cash",
+            "to close a window"
+          ],
+          "ex": "Czy mógłby pan powtórzyć?",
+          "exEn": "Could you repeat that, sir?"
+        }
+      ]
+    },
+    {
+      "id": "numerals-and-case",
+      "level": "A2",
+      "category": "grammar",
+      "teaching": {
+        "rule": "With ordinary counted things, 2–4 take the ordinary plural and 5–21 take the genitive plural. The pattern recurs in larger numbers: 22–24 take ordinary plural, but 12–14 and 21 take the genitive plural. A five-type number as subject normally takes a singular neuter past verb.",
+        "examples": [
+          {
+            "fr": "Jeden bilet wystarczy.",
+            "en": "One ticket will be enough.",
+            "note": "Jeden takes a singular noun."
+          },
+          {
+            "fr": "Leżą tu dwie mapy.",
+            "en": "Two maps are lying here.",
+            "note": "Dwie goes with feminine mapy."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Mam trzy torby.",
+            "en": "I have three bags.",
+            "note": "Trzy takes the ordinary plural here."
+          }
+        ],
+        "commonMistake": "Do not use the singular noun after twenty-one. Compare jeden bilet and dwadzieścia jeden biletów."
+      },
+      "items": [
+        {
+          "id": "numerals-and-case.1",
+          "fr": "Jeden bilet wystarczy.",
+          "en": "One ticket will be enough.",
+          "ex": "Jeden bilet wystarczy.",
+          "exEn": "One ticket will be enough.",
+          "note": "Jeden takes a singular noun.",
+          "blank": "bilet",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "numerals-and-case.2",
+          "fr": "Leżą tu dwie mapy.",
+          "en": "Two maps are lying here.",
+          "ex": "Leżą tu dwie mapy.",
+          "exEn": "Two maps are lying here.",
+          "note": "Dwie goes with feminine mapy.",
+          "blank": "mapy",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "numerals-and-case.3",
+          "fr": "Mam trzy torby.",
+          "en": "I have three bags.",
+          "ex": "Mam trzy torby.",
+          "exEn": "I have three bags.",
+          "note": "Trzy takes the ordinary plural here.",
+          "blank": "torby",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "numerals-and-case.4",
+          "fr": "Kupiliśmy dwanaście biletów.",
+          "en": "We bought twelve tickets.",
+          "ex": "Kupiliśmy dwanaście biletów.",
+          "exEn": "We bought twelve tickets.",
+          "note": "Twelve takes the genitive plural.",
+          "blank": "biletów",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "numerals-and-case.5",
+          "fr": "Przyszło pięć osób.",
+          "en": "Five people came.",
+          "ex": "Przyszło pięć osób.",
+          "exEn": "Five people came.",
+          "note": "Five takes genitive plural osób.",
+          "blank": "osób",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "numerals-and-case.6",
+          "fr": "Pięć osób czekało rano.",
+          "en": "Five people were waiting in the morning.",
+          "ex": "Pięć osób czekało rano.",
+          "exEn": "Five people were waiting in the morning.",
+          "note": "A five-type subject typically has neuter singular past agreement.",
+          "blank": "czekało",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "numerals-and-case.7",
+          "fr": "W klasie są dwadzieścia cztery krzesła.",
+          "en": "There are twenty-four chairs in the class.",
+          "ex": "W klasie są dwadzieścia cztery krzesła.",
+          "exEn": "There are twenty-four chairs in the class.",
+          "note": "Twenty-four takes the ordinary plural.",
+          "blank": "krzesła",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "numerals-and-case.8",
+          "fr": "Bilet kosztuje dwadzieścia jeden złotych.",
+          "en": "The ticket costs twenty-one złoty.",
+          "ex": "Bilet kosztuje dwadzieścia jeden złotych.",
+          "exEn": "The ticket costs twenty-one złoty.",
+          "note": "The amount uses złotych.",
+          "blank": "złotych",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "numerals-and-case.9",
+          "fr": "Dwaj panowie stoją przy oknie.",
+          "en": "Two gentlemen are standing by the window.",
+          "ex": "Dwaj panowie stoją przy oknie.",
+          "exEn": "Two gentlemen are standing by the window.",
+          "note": "Dwaj pairs with masculine-personal panowie.",
+          "blank": "Dwaj",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "numerals-and-case.10",
+          "fr": "Dwóch panów czekało na zewnątrz.",
+          "en": "Two gentlemen were waiting outside.",
+          "ex": "Dwóch panów czekało na zewnątrz.",
+          "exEn": "Two gentlemen were waiting outside.",
+          "note": "Dwóch panów takes singular czekało in this construction.",
+          "blank": "Dwóch",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "numerals-and-case.p1",
+          "ask": "Choose the noun after fourteen. czternaście ___ (książka)",
+          "fr": "czternaście ___ (książka)",
+          "en": "książek",
+          "options": [
+            "książki",
+            "książka",
+            "książkami"
+          ],
+          "ex": "Mam czternaście książek.",
+          "exEn": "I have fourteen books."
+        },
+        {
+          "id": "numerals-and-case.p2",
+          "ask": "Complete “twenty-two tickets.” dwadzieścia dwa ___",
+          "fr": "dwadzieścia dwa ___",
+          "en": "bilety",
+          "options": [
+            "biletów",
+            "bilet",
+            "biletami"
+          ],
+          "ex": "Kupiliśmy dwadzieścia dwa bilety.",
+          "exEn": "We bought twenty-two tickets."
+        },
+        {
+          "id": "numerals-and-case.p3",
+          "ask": "Five people came. Choose the standard verb agreement for Pięć osób. Pięć osób ___ rano.",
+          "fr": "Pięć osób ___ rano.",
+          "en": "przyszło",
+          "options": [
+            "przyszedł",
+            "przyszła",
+            "przyszli"
+          ],
+          "ex": "Pięć osób przyszło rano.",
+          "exEn": "Five people came in the morning."
+        }
+      ]
+    },
+    {
+      "id": "time-expressions",
+      "level": "A2",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Name a point in time with w poniedziałek or o piątej. Za godzinę points one hour forward and godzinę temu one hour back. Od … do gives two endpoints, while przez dwa dni tells how long the activity lasted.",
+        "examples": [
+          {
+            "fr": "Przyjdę za godzinę.",
+            "en": "I will come in an hour.",
+            "note": "Za counts forward from now."
+          },
+          {
+            "fr": "Wrócił godzinę temu.",
+            "en": "He came back an hour ago.",
+            "note": "Temu counts backward from now."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Pracuję od ósmej do trzeciej.",
+            "en": "I work from eight to three.",
+            "note": "Od and do give the endpoints."
+          }
+        ],
+        "commonMistake": "Za godzinę and godzinę temu point in different directions from now. Choose the direction before choosing the expression."
+      },
+      "items": [
+        {
+          "id": "time-expressions.1",
+          "fr": "Przyjdę za godzinę.",
+          "en": "I will come in an hour.",
+          "ex": "Przyjdę za godzinę.",
+          "exEn": "I will come in an hour.",
+          "note": "Za counts forward from now.",
+          "blank": "godzinę",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "time-expressions.2",
+          "fr": "Wrócił godzinę temu.",
+          "en": "He came back an hour ago.",
+          "ex": "Wrócił godzinę temu.",
+          "exEn": "He came back an hour ago.",
+          "note": "Temu counts backward from now.",
+          "blank": "temu",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "time-expressions.3",
+          "fr": "Pracuję od ósmej do trzeciej.",
+          "en": "I work from eight to three.",
+          "ex": "Pracuję od ósmej do trzeciej.",
+          "exEn": "I work from eight to three.",
+          "note": "Od and do give the endpoints.",
+          "blank": "do",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "time-expressions.4",
+          "fr": "Czekałam przez dwa dni.",
+          "en": "I waited for two days.",
+          "ex": "Czekałam przez dwa dni.",
+          "exEn": "I waited for two days.",
+          "note": "Przez gives duration.",
+          "blank": "przez",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "time-expressions.5",
+          "fr": "Spotkanie będzie w poniedziałek.",
+          "en": "The meeting will be on Monday.",
+          "ex": "Spotkanie będzie w poniedziałek.",
+          "exEn": "The meeting will be on Monday.",
+          "note": "W names the weekday.",
+          "blank": "poniedziałek",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "time-expressions.6",
+          "fr": "Lekcja zaczyna się o piątej.",
+          "en": "The lesson starts at five.",
+          "ex": "Lekcja zaczyna się o piątej.",
+          "exEn": "The lesson starts at five.",
+          "note": "O takes an hour form.",
+          "blank": "piątej",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "time-expressions.7",
+          "fr": "Wyjeżdżam w weekend.",
+          "en": "I am leaving at the weekend.",
+          "ex": "Wyjeżdżam w weekend.",
+          "exEn": "I am leaving at the weekend.",
+          "note": "W weekend names the time period.",
+          "blank": "weekend",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "time-expressions.8",
+          "fr": "Byłam tam tydzień temu.",
+          "en": "I was there a week ago.",
+          "ex": "Byłam tam tydzień temu.",
+          "exEn": "I was there a week ago.",
+          "note": "Tydzień temu looks back.",
+          "blank": "temu",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "time-expressions.9",
+          "fr": "Za dwa tygodnie zaczynam pracę.",
+          "en": "I start work in two weeks.",
+          "ex": "Za dwa tygodnie zaczynam pracę.",
+          "exEn": "I start work in two weeks.",
+          "note": "Za dwa tygodnie looks ahead.",
+          "blank": "tygodnie",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "time-expressions.10",
+          "fr": "Od rana pada deszcz.",
+          "en": "It has been raining since morning.",
+          "ex": "Od rana pada deszcz.",
+          "exEn": "It has been raining since morning.",
+          "note": "Od marks the starting point.",
+          "blank": "rana",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "time-expressions.p1",
+          "ask": "Which phrase puts an event one hour in the future?",
+          "fr": "time from now",
+          "en": "za godzinę",
+          "options": [
+            "godzinę temu",
+            "od godziny",
+            "przez godzinę"
+          ],
+          "ex": "Autobus będzie za godzinę.",
+          "exEn": "The bus will be here in an hour."
+        },
+        {
+          "id": "time-expressions.p2",
+          "ask": "Which gives the duration, “for three days”?",
+          "fr": "duration",
+          "en": "przez trzy dni",
+          "options": [
+            "trzy dni temu",
+            "za trzy dni",
+            "od trzeciej"
+          ],
+          "ex": "Byliśmy tam przez trzy dni.",
+          "exEn": "We were there for three days."
+        },
+        {
+          "id": "time-expressions.p3",
+          "ask": "Complete “from Monday to Friday.” od poniedziałku ___ piątku",
+          "fr": "od poniedziałku ___ piątku",
+          "en": "do",
+          "options": [
+            "za",
+            "na",
+            "przez"
+          ],
+          "ex": "Pracuję od poniedziałku do piątku.",
+          "exEn": "I work from Monday to Friday."
+        }
+      ]
+    },
+    {
+      "id": "relative-ktory",
+      "level": "A2",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Który introduces information about a person or thing already named. Its gender and number match that noun, but its case depends on what it does in its own clause. Compare książka, która leży with książka, którą czytam. In informal speech you may also hear co introducing a relative clause.",
+        "examples": [
+          {
+            "fr": "To sklep, który już znasz.",
+            "en": "It is the shop that you already know.",
+            "note": "Masculine inanimate object appears as który."
+          },
+          {
+            "fr": "To mapa, która leży na stole.",
+            "en": "It is the map that lies on the table.",
+            "note": "Mapa is the subject of leży."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "To mapa, którą kupiłam rano.",
+            "en": "It is the map that I bought in the morning.",
+            "note": "The relative is the direct object of kupiłam."
+          }
+        ],
+        "commonMistake": "Do not automatically copy the case of the earlier noun. In znam kobietę, która tu pracuje the woman is the subject of pracuje, so use która."
+      },
+      "items": [
+        {
+          "id": "relative-ktory.1",
+          "fr": "To sklep, który już znasz.",
+          "en": "It is the shop that you already know.",
+          "ex": "To sklep, który już znasz.",
+          "exEn": "It is the shop that you already know.",
+          "note": "Masculine inanimate object appears as który.",
+          "blank": "który",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relative-ktory.2",
+          "fr": "To mapa, która leży na stole.",
+          "en": "It is the map that lies on the table.",
+          "ex": "To mapa, która leży na stole.",
+          "exEn": "It is the map that lies on the table.",
+          "note": "Mapa is the subject of leży.",
+          "blank": "która",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relative-ktory.3",
+          "fr": "To mapa, którą kupiłam rano.",
+          "en": "It is the map that I bought in the morning.",
+          "ex": "To mapa, którą kupiłam rano.",
+          "exEn": "It is the map that I bought in the morning.",
+          "note": "The relative is the direct object of kupiłam.",
+          "blank": "którą",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relative-ktory.4",
+          "fr": "To pani, której pomagam.",
+          "en": "This is the lady whom I help.",
+          "ex": "To pani, której pomagam.",
+          "exEn": "This is the lady whom I help.",
+          "note": "Pomagać takes a dative relative.",
+          "blank": "której",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relative-ktory.5",
+          "fr": "To brat, którego znasz.",
+          "en": "This is the brother whom you know.",
+          "ex": "To brat, którego znasz.",
+          "exEn": "This is the brother whom you know.",
+          "note": "The male person is the object of znasz.",
+          "blank": "którego",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relative-ktory.6",
+          "fr": "To dzieci, które grają w parku.",
+          "en": "These are the children who play in the park.",
+          "ex": "To dzieci, które grają w parku.",
+          "exEn": "These are the children who play in the park.",
+          "note": "Dzieci takes plural które.",
+          "blank": "które",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relative-ktory.7",
+          "fr": "To koledzy, którzy tu mieszkają.",
+          "en": "These are the male friends who live here.",
+          "ex": "To koledzy, którzy tu mieszkają.",
+          "exEn": "These are the male friends who live here.",
+          "note": "Koledzy as subject takes którzy.",
+          "blank": "którzy",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relative-ktory.8",
+          "fr": "To dom, w którym mieszkam.",
+          "en": "This is the house where I live.",
+          "ex": "To dom, w którym mieszkam.",
+          "exEn": "This is the house where I live.",
+          "note": "W requires the locative w którym.",
+          "blank": "którym",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relative-ktory.9",
+          "fr": "To ławka, na której siedzę.",
+          "en": "That is the bench on which I am sitting.",
+          "ex": "To ławka, na której siedzę.",
+          "exEn": "That is the bench on which I am sitting.",
+          "note": "Stationary na takes której here.",
+          "blank": "której",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relative-ktory.10",
+          "fr": "To osoba, z którą pracuję.",
+          "en": "It is the person with whom I work.",
+          "ex": "To osoba, z którą pracuję.",
+          "exEn": "It is the person with whom I work.",
+          "note": "The companion after z takes którą.",
+          "blank": "którą",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "relative-ktory.p1",
+          "ask": "The woman is the subject of pracuje. Choose the relative. Znam kobietę, ___ tu pracuje.",
+          "fr": "Znam kobietę, ___ tu pracuje.",
+          "en": "która",
+          "options": [
+            "którą",
+            "której",
+            "którym"
+          ],
+          "ex": "Znam kobietę, która tu pracuje.",
+          "exEn": "I know the woman who works here."
+        },
+        {
+          "id": "relative-ktory.p2",
+          "ask": "The book is what I am reading. Complete the clause. To książka, ___ czytam.",
+          "fr": "To książka, ___ czytam.",
+          "en": "którą",
+          "options": [
+            "która",
+            "której",
+            "którzy"
+          ],
+          "ex": "To książka, którą czytam.",
+          "exEn": "This is the book I am reading."
+        },
+        {
+          "id": "relative-ktory.p3",
+          "ask": "Choose the locative relative after w. To miasto, w ___ mieszkam.",
+          "fr": "To miasto, w ___ mieszkam.",
+          "en": "którym",
+          "options": [
+            "które",
+            "którego",
+            "którą"
+          ],
+          "ex": "To miasto, w którym mieszkam.",
+          "exEn": "This is the city where I live."
+        }
+      ]
     }
   ]
 }

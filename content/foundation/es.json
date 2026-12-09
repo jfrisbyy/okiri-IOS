@@ -5377,7 +5377,7 @@
       "probes": [
         {
           "id": "clothing-vocab.p1",
-          "fr": "Primero los pies, después los zapatos.",
+          "fr": "Ya tengo los zapatos. ¿Qué me pongo primero?",
           "en": "calcetines",
           "ex": "Me pongo los calcetines.",
           "exEn": "I put on my socks.",
@@ -5386,7 +5386,7 @@
             "faldas",
             "chaquetas"
           ],
-          "ask": "Which item goes on your feet before your shoes? «Primero los pies, después los zapatos.»"
+          "ask": "Which item goes on your feet before your shoes? «Ya tengo los zapatos. ¿Qué me pongo primero?»"
         },
         {
           "id": "clothing-vocab.p2",
@@ -7913,11 +7913,11 @@
         {
           "id": "stress-and-written-accent.p2",
           "fr": "café",
-          "en": "fé",
+          "en": "the last syllable, -fé",
           "ex": "Quiero café.",
           "exEn": "I want coffee.",
           "options": [
-            "ca",
+            "the first syllable, ca-",
             "both equally",
             "neither"
           ],
@@ -9715,7 +9715,7 @@
         },
         {
           "id": "tu-usted-ustedes.p3",
-          "fr": "A un amigo de tú: «¿___ venir?» (want)",
+          "fr": "Hablas con un amigo al que tuteas: «¿___ venir?» (want)",
           "en": "Quieres",
           "ex": "Luis, ¿quieres venir?",
           "exEn": "Luis, do you want to come?",
@@ -9951,11 +9951,11 @@
         },
         {
           "id": "preterito-indefinido-regular.5",
-          "fr": "El sábado vendimos la mesa.",
-          "en": "On Saturday we sold the table.",
+          "fr": "El sábado pasado vendimos la mesa.",
+          "en": "Last Saturday we sold the table.",
           "note": "Use the preterite for a finished event. For hablar the yo and third-person singular forms are hablé and habló. For comer and vivir, listen for and write -í and -ió. A time such as ayer often makes the completed reading clear.",
-          "ex": "El sábado vendimos la mesa.",
-          "exEn": "On Saturday we sold the table.",
+          "ex": "El sábado pasado vendimos la mesa.",
+          "exEn": "Last Saturday we sold the table.",
           "blank": "vendimos",
           "alts": [],
           "testable": true
@@ -10006,12 +10006,12 @@
         },
         {
           "id": "preterito-indefinido-regular.10",
-          "fr": "Salimos del hotel a las nueve.",
-          "en": "We left the hotel at nine.",
+          "fr": "Ayer salimos del hotel a las nueve.",
+          "en": "Yesterday we left the hotel at nine.",
           "note": "Use the preterite for a finished event. For hablar the yo and third-person singular forms are hablé and habló. For comer and vivir, listen for and write -í and -ió. A time such as ayer often makes the completed reading clear.",
-          "ex": "Salimos del hotel a las nueve.",
-          "exEn": "We left the hotel at nine.",
-          "blank": "Salimos",
+          "ex": "Ayer salimos del hotel a las nueve.",
+          "exEn": "Yesterday we left the hotel at nine.",
+          "blank": "salimos",
           "alts": [],
           "testable": true
         }
@@ -11474,7 +11474,7 @@
       "probes": [
         {
           "id": "reflexive-verbs.p1",
-          "fr": "Yo ___ despierto temprano. (wake up myself)",
+          "fr": "Yo ___ despierto temprano. (I wake up early)",
           "en": "me",
           "ex": "Yo me despierto temprano.",
           "exEn": "I wake up early.",
@@ -11486,7 +11486,7 @@
         },
         {
           "id": "reflexive-verbs.p2",
-          "fr": "Nosotros ___ sentamos aquí. (sit down ourselves)",
+          "fr": "Nosotros ___ sentamos aquí. (we sit down here)",
           "en": "nos",
           "ex": "Nosotros nos sentamos aquí.",
           "exEn": "We sit down here.",
@@ -15596,15 +15596,15 @@
         {
           "id": "leisure-sports-vocab.p3",
           "fr": "Vi el partido con Ana.",
-          "en": "partido",
+          "en": "a match",
           "ex": "El partido terminó a las seis.",
           "exEn": "The match ended at six.",
           "options": [
-            "instrumento",
-            "dibujo",
-            "baile"
+            "a concert",
+            "a dance",
+            "a play"
           ],
-          "ask": "Which word is a sports match? «Vi el partido con Ana.»"
+          "ask": "What did the speaker watch? «Vi el partido con Ana.»"
         }
       ],
       "items": [
@@ -17393,7 +17393,7 @@
         },
         {
           "id": "online-transactions.p3",
-          "fr": "Para no seguir con el pedido, pulsa ___.",
+          "fr": "Para no seguir con el pedido, pulse ___.",
           "en": "Cancelar",
           "ex": "Puedes cancelar el pedido.",
           "exEn": "You can cancel the order.",

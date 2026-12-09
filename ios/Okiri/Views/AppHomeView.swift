@@ -171,6 +171,9 @@ private struct AppHomeScreen: View {
         if let classroom {
             if let grant = currentClassGrant {
                 NativeClassroomFeed(membership: classroom, grant: grant) { present(.classProgress) }
+                    .safeAreaInset(edge: .bottom, spacing: 0) {
+                        LiveClassInvitation(membership: classroom, grant: grant).id(classroom)
+                    }
             } else {
                 ContentUnavailableView {
                     Label("Classroom access unavailable", systemImage: "lock")
@@ -331,6 +334,10 @@ private struct AppHomeScreen: View {
                 showAddLanguage = true
             }))
         }
+        if FeedClassroomClient.enabled, UUID(uuidString: scope.accountID ?? "") != nil {
+            actions.append(.init(title: "Teach live", symbol: "dot.radiowaves.left.and.right",
+                                 action: { present(.liveStaff) }))
+        }
         actions.append(.init(title: "Settings", symbol: "gearshape", action: { present(.settings) }))
         return actions
     }
@@ -372,6 +379,10 @@ private struct AppHomeScreen: View {
         case .classProgress:
             if let classroom, let grant = currentClassGrant {
                 NativeClassProgressView(membership: classroom, grant: grant)
+            }
+        case .liveStaff:
+            if let accountID = UUID(uuidString: scope.accountID ?? "") {
+                LiveClassStaffEntry(accountID: accountID)
             }
         }
     }
@@ -520,7 +531,7 @@ private enum HomeMenu: Hashable {
 }
 
 private enum HomeDestination: String, Identifiable {
-    case learning, library, talk, speak, settings, classProgress
+    case learning, library, talk, speak, settings, classProgress, liveStaff
 
     var id: String { rawValue }
 }

@@ -29,17 +29,17 @@ const EXPLICIT = [
   "public.store_subscriptions.user_id",
 ];
 
-const SCHOOL_LOGIN_CASCADE = new Set([
-  "school.org_memberships.actor_id",
-  "school.enrollment_receipts.actor_id",
-  "school.class_memberships.actor_id",
-  "school.support_class_grants.actor_id",
-]);
+const SCHOOL_SCOPE = {
+  "school.org_memberships.actor_id": "authorization; revoke with organization membership or remove with login",
+  "school.enrollment_receipts.actor_id": "redemption receipt; remove with login",
+  "school.class_memberships.actor_id": "authorization; revoke with class membership or remove with login",
+  "school.support_class_grants.actor_id": "authorization; revoke with support grant or remove with login",
+  "school.data_access_log.actor_id": "school audit; retain under the school's DPA and legal holds",
+  "school.data_access_log.subject_id": "school audit; retain under the school's DPA and legal holds",
+};
 
+// School-owned records stay scoped to their DPA and legal holds.
 const SCHOOL_RECORDS = new Set([
-  "school.data_access_log.actor_id",
-  "school.data_access_log.subject_id",
-  // School-owned records are retained under the school's DPA and legal holds.
   "public.classroom_activity_ledger.student_id",
   "public.classroom_assignments.target_id",
 ]);
@@ -53,6 +53,7 @@ interface Column {
   type: string;
   authFk: boolean;
   authDeleteCascade?: boolean;
+  authDeleteSetNull?: boolean;
 }
 
 function sqlFiles(dir: URL): { name: string; text: string }[] {
@@ -120,7 +121,8 @@ export function learnerColumns(file: string, sql: string): Column[] {
       }
       const [name, type = ""] = def.split(" ");
       cols.push({ file, table, column: name.replace(/"/g, "").toLowerCase(), type: type.toLowerCase(), authFk: /references auth\.users/i.test(def),
-        authDeleteCascade: /references auth\.users\s*\([^)]*\) on delete cascade\b/i.test(def) });
+        authDeleteCascade: /references auth\.users\s*\([^)]*\) on delete cascade\b/i.test(def),
+        authDeleteSetNull: /references auth\.users\s*\([^)]*\) on delete set null\b/i.test(def) });
     }
   }
   const alter = /alter\s+table\s+(?:if\s+exists\s+)?(?:only\s+)?([a-z_][a-z0-9_]*\.)?([a-z_][a-z0-9_]*)\s+add\s+column\s+(?:if\s+not\s+exists\s+)?([a-z_][a-z0-9_]*)\s+([a-z0-9_]+)([^;,]*)/gi;
@@ -134,10 +136,39 @@ export function learnerColumns(file: string, sql: string): Column[] {
   });
 }
 
+// Account deletion drops these school links through the declared auth foreign keys.
+const SCHOOL_DISCUSSION_CASCADES = new Set([
+  "school.discussion_posts.author_id",
+  "school.discussion_reactions.author_id",
+  "school.discussion_reports.reporter_id",
+  "school.discussion_blocks.blocker_id",
+  "school.discussion_blocks.blocked_id",
+  "school.class_export_extra_grants.account_id",
+]);
+
+const LIVE_CLASS_ACCOUNT_CASCADES = new Set([
+  "school.live_class_answers.student_id",
+  "school.live_class_scores.student_id",
+]);
+
 function covered(c: Column): boolean {
-  const qualified = `${c.table}.${c.column}`;
-  if (EXPLICIT.includes(qualified) || SCHOOL_RECORDS.has(qualified)) return true;
-  if (SCHOOL_LOGIN_CASCADE.has(qualified)) return c.authDeleteCascade === true;
+  const schoolColumn = `${c.table}.${c.column}`;
+  if (SCHOOL_DISCUSSION_CASCADES.has(schoolColumn) || LIVE_CLASS_ACCOUNT_CASCADES.has(schoolColumn)) {
+    return c.authDeleteCascade === true;
+  }
+  if (schoolColumn === "school.discussion_moderation_audit.actor_id") return c.authDeleteSetNull === true;
+  // The school cleanup worker needs the origin until it removes private objects and the reservation.
+  if (schoolColumn === "school.class_media_reservations.account_id") return c.type === "uuid";
+  // Expiry removes the artifacts before account-deleted export tombstones can be purged.
+  if (schoolColumn === "school.class_export_jobs.account_id") return c.type === "uuid";
+
+  if (Object.hasOwn(SCHOOL_SCOPE, schoolColumn) || SCHOOL_RECORDS.has(schoolColumn)) return true;
+  if (schoolColumn === "school.class_export_audit.actor_id") return c.type === "uuid"; // 0052 purge_class_export_audit.
+  if (schoolColumn === "public.classroom_assignments.subject_id") return c.type === "text"; // Content item or concept.
+  if (EXPLICIT.includes(`${c.table}.${c.column}`)) return true;
+  if (c.table === "school.classroom_join_codes" && (c.column === "issuer_id" || c.column === "learner_id")) {
+    return c.authDeleteCascade === true;
+  }
   return /^(public|speech)\./.test(c.table) && c.column === "user_id" && c.type === "uuid";
 }
 
@@ -214,6 +245,17 @@ Deno.test("registry: the parser catches a learner column that is not named user_
     create table public.ok (user_id uuid not null, x text, check (x <> ''));`;
   const cols = learnerColumns("x.sql", sql).filter((c) => !covered(c)).map((c) => `${c.table}.${c.column}`);
   assertEquals(cols, ["public.push_tokens.learner", "public.push_tokens.device_token", "public.extra.owner_id"]);
+});
+
+
+Deno.test("registry: private classroom join codes cascade on staff or learner deletion", () => {
+  const migration = files.find((file) => file.name === "0056_classroom_join_codes.sql");
+  assert(migration);
+  const parties = learnerColumns(migration.name, migration.text).filter((column) =>
+    column.table === "school.classroom_join_codes" && ["issuer_id", "learner_id"].includes(column.column)
+  );
+  assertEquals(parties.map((column) => column.column).sort(), ["issuer_id", "learner_id"]);
+  assert(parties.every((column) => column.authFk && column.authDeleteCascade && covered(column)));
 });
 
 Deno.test("registry: the main account sweep does not cover learner keys in independent stores", () => {

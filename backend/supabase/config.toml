@@ -122,6 +122,10 @@ verify_jwt = false
 [functions.entitlements]
 verify_jwt = false
 
+# Dashboard reads verify the bearer session and commit signed-in class audits before returning data.
+[functions.classroom-progress]
+verify_jwt = false
+
 # Shared captions: captions serves the stored native captions of POOL videos to every learner,
 # signed in or not (the public project key is enough); refuses ids not in the pool, and fetches a
 # missing one inside a global daily cap and per-IP limits (docs/captions-for-everyone.md).
@@ -159,15 +163,35 @@ verify_jwt = false
 [functions.pack_pregen]
 verify_jwt = false
 
+[functions.classroom-join]
+verify_jwt = false
+
+# Classroom discussion verifies the signed-in caller in code and resolves live class grants in SQL.
+[functions.class-discussion]
+verify_jwt = false
+
+# Classroom moderation verifies member sessions and scopes retention calls to the scheduler secret.
+[functions.class-moderation]
+verify_jwt = false
+
+# Private media verifies sessions and rechecks class access for every byte-range request.
+[functions.class-media]
+verify_jwt = false
+
+# Exports verify the caller and fresh school-record MFA in code.
+[functions.class-export]
+verify_jwt = false
+
+# The scope endpoint verifies the user's JWT in code and as an authenticated PostgREST caller.
+[functions.school-scope]
+verify_jwt = false
+
 [functions.speak-assist]
 verify_jwt = false
 
 [functions.speak-analyze]
 verify_jwt = false
 
-# Signed-in endpoints verify the caller before resolving a classroom grant or returning audited progress.
-[functions.school-scope]
-verify_jwt = false
-
-[functions.classroom-progress]
+# Live Class verifies user JWTs or a bounded display token at the endpoint.
+[functions.live-class]
 verify_jwt = false

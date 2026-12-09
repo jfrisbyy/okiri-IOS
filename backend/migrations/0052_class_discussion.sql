@@ -254,6 +254,7 @@ create table if not exists school.class_export_snapshots (
   id uuid not null unique,
   job_id uuid primary key references school.class_export_jobs (id) on delete cascade
 );
+alter table school.class_export_snapshots add column if not exists confirmation_id text;
 
 create table if not exists school.class_export_rows (
   job_id uuid not null references school.class_export_snapshots (job_id) on delete cascade,

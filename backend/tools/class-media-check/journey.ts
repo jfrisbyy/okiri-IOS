@@ -55,6 +55,15 @@ const [photo, video, playback] = await Promise.all([
   fixture("video.mp4"),
   fixture("playback.mp4"),
 ]);
+// A different valid MP4 revision with the same size and video data.
+const oldVideo = video.slice();
+const titleOffset = new TextDecoder("ascii").decode(video).indexOf(
+  "Synthetic original metadata",
+);
+ok(titleOffset >= 0);
+oldVideo[titleOffset] = "s".charCodeAt(0);
+const oldVideoSha = await classMediaSha256(oldVideo);
+ok(oldVideoSha !== videoSha);
 
 async function totp(seed: string): Promise<string> {
   const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
@@ -125,23 +134,16 @@ async function actor(name: string, staff = false) {
   return { id, base, token: verified.data.access_token };
 }
 
-type ProcessInput = Parameters<ClassMediaSchoolProcessor["process"]>[0];
-const receipts = new Map<
-  string,
-  Pick<
-    ProcessInput,
-    | "sourceSha256"
-    | "accountId"
-    | "grantId"
-    | "orgId"
-    | "threadId"
-    | "classId"
-    | "language"
-  >
->();
+type ReceiptBinding = Omit<
+  Parameters<ClassMediaSchoolProcessor["check"]>[0],
+  "scanId"
+>;
+const receipts = new Map<string, ReceiptBinding>();
+const revokedReceipts = new Set<string>();
 const photosAllowed = new Set<string>();
 let processing: "clear" | "hold" | "fail" = "clear";
 let checks: "clear" | "hold" | "fail" = "clear";
+let receiptBinding: "exact" | "stale-revision" | "wrong-class" = "exact";
 let processes = 0;
 const school: ClassMediaSchoolProcessor = {
   async process(input) {
@@ -164,15 +166,21 @@ const school: ClassMediaSchoolProcessor = {
       threadId,
       classId,
       language,
+      mediaId,
+      kind,
     } = input;
     receipts.set(scanId, {
-      sourceSha256,
+      sourceSha256: receiptBinding === "stale-revision"
+        ? oldVideoSha
+        : sourceSha256,
       accountId,
       grantId,
       orgId: schoolOrg,
       threadId,
-      classId,
+      classId: receiptBinding === "wrong-class" ? classB : classId,
       language,
+      mediaId,
+      kind,
     });
     return {
       outcome: "clear",
@@ -191,6 +199,8 @@ const school: ClassMediaSchoolProcessor = {
       threadId,
       classId,
       language,
+      mediaId,
+      kind,
     },
   ) {
     const bound = receipts.get(scanId);
@@ -205,8 +215,10 @@ const school: ClassMediaSchoolProcessor = {
             threadId,
             classId,
             language,
+            mediaId,
+            kind,
           })
-        ? checks
+        ? revokedReceipts.has(scanId) ? "fail" : checks
         : "hold",
     );
   },
@@ -241,6 +253,52 @@ async function empty(response: Response, status: number) {
   );
   equal(response.headers.get("location"), null);
   equal((await response.arrayBuffer()).byteLength, 0);
+}
+
+async function assertQuarantined(mediaId: string) {
+  const [reservation] =
+    await sql`select payload->>'state' as state, payload->>'sourceSha256' as source_sha,
+    payload->'publication' as publication from school.class_media_reservations where id = ${mediaId}`;
+  deepStrictEqual({ ...reservation }, {
+    state: "reserved",
+    source_sha: videoSha,
+    publication: null,
+  });
+  const bucket = admin.storage.from(CLASS_MEDIA_BUCKET);
+  const folder = `class-media/${mediaId}`;
+  const listed = await bucket.list(folder);
+  ok(!listed.error);
+  deepStrictEqual(listed.data.map(({ name }) => name), ["source"]);
+  const original = await bucket.download(`${folder}/source`);
+  ok(!original.error && original.data);
+  equal(
+    await classMediaSha256(new Uint8Array(await original.data.arrayBuffer())),
+    videoSha,
+  );
+}
+
+async function denyDirectStorage(
+  token: string,
+  mediaId: string,
+  variant: string,
+) {
+  const object = `${CLASS_MEDIA_BUCKET}/class-media/${mediaId}/${variant}`;
+  const auth = { apikey: anon, authorization: `Bearer ${token}` };
+  const direct = await fetch(
+    `${api}/storage/v1/object/authenticated/${object}`,
+    { headers: auth },
+  );
+  ok(
+    !direct.ok &&
+      !(direct.headers.get("content-type") ?? "").startsWith("video/"),
+  );
+  await direct.body?.cancel();
+  const signed = await fetch(`${api}/storage/v1/object/sign/${object}`, {
+    method: "POST",
+    headers: { ...auth, "content-type": "application/json" },
+    body: JSON.stringify({ expiresIn: 60 }),
+  });
+  ok(!signed.ok && !(await signed.text()).includes("signedURL"));
 }
 
 try {
@@ -499,6 +557,16 @@ try {
       ),
       404,
     );
+    await assertQuarantined(videoId);
+    for (const token of [student.token, teacher.token, bStudent.token]) {
+      await denyDirectStorage(token, videoId, "source");
+    }
+    const replaced = await fetch(query(classA, threadId, videoId), {
+      method: "PUT",
+      headers: jsonHeaders(student.token, "video/mp4"),
+      body: oldVideo,
+    });
+    equal((await payload(replaced, 409)).status, "conflict");
     equal(processes, 0);
     equal(
       (await payload(await ready(student.token, threadId, videoId), 202))
@@ -512,6 +580,20 @@ try {
       200,
     );
 
+    for (const binding of ["stale-revision", "wrong-class"] as const) {
+      receiptBinding = binding;
+      equal(
+        (await payload(await ready(student.token, threadId, videoId), 202))
+          .status,
+        "held",
+      );
+      await assertQuarantined(videoId);
+      await empty(
+        await get(teacher.token, classA, threadId, videoId, "preview"),
+        404,
+      );
+    }
+    receiptBinding = "exact";
     processing = "hold";
     equal(
       (await payload(await ready(student.token, threadId, videoId), 202))
@@ -519,6 +601,7 @@ try {
       "held",
     );
     processing = "clear";
+    const beforeRetry = processes;
     const retries = await Promise.all([
       ready(student.token, threadId, videoId),
       ready(student.token, threadId, videoId),
@@ -527,7 +610,7 @@ try {
       retries.map((res) => payload(res, 200)),
     );
     deepStrictEqual(first, exactRetry);
-    equal(processes, 3);
+    equal(processes, beforeRetry + 1);
     deepStrictEqual(first.attachment.variants, [
       "playback",
       "preview",
@@ -570,6 +653,31 @@ try {
       videoId,
     );
     equal(bFeed.posts.length, 0);
+    for (const classId of [classA, classB]) {
+      await payload(
+        await discuss(bStudent.token, classId, "compose", {
+          kind: "reply",
+          media: { id: videoId, kind: "video" },
+          parentId: threadId,
+        }),
+        404,
+      );
+    }
+    const publishedWithoutMedia = async () => {
+      const feed = await payload(
+        await discuss(student.token, classA, "list"),
+        200,
+      );
+      equal(
+        feed.posts.find((post: { id: string }) => post.id === threadId).text,
+        prompt,
+      );
+      const reply = feed.posts.find((post: { id: string }) =>
+        post.id === replyId
+      );
+      equal(reply.state, "published");
+      equal(reply.media, null);
+    };
 
     for (const token of [student.token, teacher.token]) {
       const bytes = await get(token, classA, threadId, videoId, "playback");
@@ -623,32 +731,101 @@ try {
     );
     deepStrictEqual(reference.attachment, first.attachment);
     ok(!JSON.stringify(reference).includes("class-media/"));
+    await empty(
+      await get(
+        teacher.token,
+        classA,
+        threadId,
+        videoId,
+        "playback",
+        noScanner,
+        "bytes=0-11",
+      ),
+      404,
+    );
+    await empty(
+      await act(teacher.token, noScanner, "attachment", classA, threadId, {
+        mediaId: videoId,
+      }),
+      404,
+    );
+    const committedScan = `synthetic-${videoId}`;
+    const exactReceipt = receipts.get(committedScan);
+    ok(exactReceipt);
+    receipts.set(committedScan, { ...exactReceipt, sourceSha256: oldVideoSha });
+    await empty(
+      await get(
+        teacher.token,
+        classA,
+        threadId,
+        videoId,
+        "playback",
+        configured,
+        "bytes=0-11",
+      ),
+      404,
+    );
+    receipts.set(committedScan, exactReceipt);
     checks = "hold";
     await empty(
       await get(teacher.token, classA, threadId, videoId, "playback"),
       404,
     );
     checks = "clear";
+    await payload(
+      await discuss(teacher.token, classA, "lock", {
+        postId: threadId,
+        locked: true,
+      }),
+      200,
+    );
+    await empty(
+      await get(teacher.token, classA, threadId, videoId, "preview"),
+      404,
+    );
+    await publishedWithoutMedia();
+    await payload(
+      await discuss(teacher.token, classA, "lock", {
+        postId: threadId,
+        locked: false,
+      }),
+      200,
+    );
+    await payload(
+      await discuss(teacher.token, classA, "controls", {
+        policy: { studentPosting: "off" },
+      }),
+      200,
+    );
+    await empty(
+      await get(teacher.token, classA, threadId, videoId, "preview"),
+      404,
+    );
+    await publishedWithoutMedia();
+    await payload(
+      await discuss(teacher.token, classA, "controls", {
+        policy: { studentPosting: "approval" },
+      }),
+      200,
+    );
+    const restored = await get(
+      teacher.token,
+      classA,
+      threadId,
+      videoId,
+      "playback",
+      configured,
+      "bytes=0-11",
+    );
+    equal(restored.status, 206);
+    deepStrictEqual(
+      new Uint8Array(await restored.arrayBuffer()),
+      playback.slice(0, 12),
+    );
     for (
       const token of [student.token, teacher.token, bStudent.token, other.token]
     ) {
-      const object = `${CLASS_MEDIA_BUCKET}/class-media/${videoId}/playback`;
-      const auth = { apikey: anon, authorization: `Bearer ${token}` };
-      const direct = await fetch(
-        `${api}/storage/v1/object/authenticated/${object}`,
-        { headers: auth },
-      );
-      ok(
-        !direct.ok &&
-          !(direct.headers.get("content-type") ?? "").startsWith("video/"),
-      );
-      await direct.body?.cancel();
-      const signed = await fetch(`${api}/storage/v1/object/sign/${object}`, {
-        method: "POST",
-        headers: { ...auth, "content-type": "application/json" },
-        body: JSON.stringify({ expiresIn: 60 }),
-      });
-      ok(!signed.ok && !(await signed.text()).includes("signedURL"));
+      await denyDirectStorage(token, videoId, "playback");
     }
 
     await sql`insert into school.discussion_blocks (class_id, blocker_id, blocked_id) values (${classA}, ${student.id}, ${teacher.id})`;
@@ -707,6 +884,31 @@ try {
       await classMediaSha256(new Uint8Array(await rootBytes.arrayBuffer())),
       photoSha,
     );
+
+    revokedReceipts.add(committedScan);
+    await empty(
+      await get(
+        teacher.token,
+        classA,
+        threadId,
+        videoId,
+        "playback",
+        configured,
+        "bytes=0-11",
+      ),
+      404,
+    );
+    await empty(
+      await get(student.token, classA, threadId, videoId, "preview"),
+      404,
+    );
+    await empty(
+      await act(teacher.token, configured, "attachment", classA, threadId, {
+        mediaId: videoId,
+      }),
+      404,
+    );
+    await publishedWithoutMedia();
 
     await sql`update school.class_memberships set revoked_at = now() where class_id = ${classA} and actor_id = ${student.id}`;
     await empty(await ready(student.token, threadId, revoked), 404);
@@ -845,7 +1047,7 @@ try {
     );
     ok(erased.error);
     console.log(
-      `class-media journey: video root+reply, one ready retry row, scanner absence/hold/fail, block/revocation, hold preservation and bounded Storage purge after account deletion passed; playback bytes=${playback.length} sha256=${playableSha}`,
+      `class-media journey: source-only quarantine, absent/failed/stale/wrong-class/revoked receipts, video root+reply, one ready retry row, membership revocation, hold preservation and bounded Storage purge passed; playback bytes=${playback.length} sha256=${playableSha}`,
     );
   } finally {
     await server.shutdown();

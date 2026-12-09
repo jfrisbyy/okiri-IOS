@@ -13,19 +13,21 @@ export function createExportStorage(
     throw new Error("Invalid export Storage configuration");
   }
   const headers = { authorization: "Bearer " + serverKey, apikey: serverKey };
+  const key = (job: ClassExportJob) => job.artifactAttempt === undefined ? job.id : `${job.id}/attempt-${job.artifactAttempt}`;
   const url = (job?: ClassExportJob, read = false) =>
-    new URL((read ? "authenticated/" : "") + BUCKET + (job ? "/" + encodeURIComponent(job.id) : ""), root);
+    new URL((read ? "authenticated/" : "") + BUCKET + (job ? "/" + key(job).split("/").map(encodeURIComponent).join("/") : ""), root);
 
-  async function remove(job: ClassExportJob) {
+  async function removeKeys(prefixes: string[]) {
     const response = await fetch(url(), {
       method: "DELETE",
       headers: { ...headers, "content-type": "application/json" },
-      body: JSON.stringify({ prefixes: [job.id] }),
+      body: JSON.stringify({ prefixes }),
       redirect: "error",
     });
     await response.body?.cancel();
     if (!response.ok) throw new Error("Export Storage delete failed");
   }
+  const discard = (job: ClassExportJob) => removeKeys([key(job)]);
 
   return {
     async put(job, chunks) {
@@ -46,12 +48,13 @@ export function createExportStorage(
             "cache-control": "no-store",
           },
           body: ReadableStream.from(liveChunks()),
+          signal: AbortSignal.timeout(Math.min(10 * 60_000, Math.max(1, expires - now().getTime()))),
           redirect: "error",
         });
         await response.body?.cancel();
         if (!response.ok || now().getTime() >= expires) throw new Error("Export Storage write failed");
       } catch (error) {
-        await remove(job);
+        await discard(job);
         throw error;
       }
     },
@@ -62,6 +65,7 @@ export function createExportStorage(
       if (response.status === 400 || response.status === 404) return null;
       throw new Error("Export Storage read failed");
     },
-    remove,
+    discard,
+    remove: (job) => removeKeys([job.id, ...Array.from({ length: job.attempts }, (_, index) => `${job.id}/attempt-${index + 1}`)]),
   };
 }

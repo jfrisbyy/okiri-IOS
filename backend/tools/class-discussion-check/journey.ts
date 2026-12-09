@@ -119,6 +119,13 @@ const prompt = "Synthetic classroom prompt";
 const reply = "Synthetic classroom reply";
 const classAItemId = "synthetic-class-a-item";
 
+function submissionGate() {
+  return {
+    entered: Promise.withResolvers<void>(),
+    release: Promise.withResolvers<void>(),
+  };
+}
+
 try {
   const teacher = await createActor("teacher", true);
   const aStudent = await createActor("a-student");
@@ -147,6 +154,10 @@ try {
 
   // Only the exact synthetic strings and class A item are cleared by this fixture.
   let itemApproved = true;
+  let nextScan: ReturnType<typeof submissionGate> | undefined;
+  let nextSubmission:
+    | (ReturnType<typeof submissionGate> & { draftId: string })
+    | undefined;
   const endpoint = createDiscussionEndpoint({
     allowDirect: true,
     approvedItem: (_tx, post) =>
@@ -156,15 +167,36 @@ try {
           post.orgId === org && post.authorId === aStudent.id,
       ),
     scanner: {
-      checkText: (_classId, text) =>
-        Promise.resolve(
-          text === prompt || text === reply ? "clear" : "uncertain",
-        ),
+      async checkText(classId, text) {
+        if (classId === classA && text === reply && nextScan) {
+          const gate = nextScan;
+          nextScan = undefined;
+          gate.entered.resolve();
+          await gate.release.promise;
+        }
+        return classId === classA && (text === prompt || text === reply)
+          ? "clear"
+          : "uncertain";
+      },
     },
   });
   const server = Deno.serve(
     { hostname: "127.0.0.1", port: 0, onListen() {} },
-    endpoint,
+    async (req) => {
+      const gate = nextSubmission;
+      if (gate && req.method === "POST") {
+        const body = await req.clone().json();
+        if (
+          body.classId === classA && body.action === "submit" &&
+          body.draftId === gate.draftId
+        ) {
+          nextSubmission = undefined;
+          gate.entered.resolve();
+          await gate.release.promise;
+        }
+      }
+      return await endpoint(req);
+    },
   );
   const defaultServer = defaultEndpoint ? null : Deno.serve(
     { hostname: "127.0.0.1", port: 0, onListen() {} },
@@ -180,6 +212,7 @@ try {
     ) => {
       const response = await fetch(target, {
         method: "POST",
+        signal: AbortSignal.timeout(10_000),
         headers: {
           "Content-Type": "application/json",
           apikey: anonKey,
@@ -196,6 +229,35 @@ try {
     const withoutScanner = requestAt(
       defaultEndpoint ?? loopback(defaultServer!.addr.port),
     );
+    const submit = (draftId: string) =>
+      request(aStudent.token, classA, "submit", { draftId });
+    const waitForRequest = async (
+      gate: ReturnType<typeof submissionGate>,
+      response: ReturnType<typeof submit>,
+    ) => {
+      await Promise.race([
+        gate.entered.promise,
+        response.then(() => {
+          throw new Error("Submission returned before reaching the test gate");
+        }),
+      ]);
+    };
+    const submitAcrossChange = async (
+      draftId: string,
+      change: () => Promise<void>,
+    ) => {
+      const gate = { ...submissionGate(), draftId };
+      nextSubmission = gate;
+      const inFlight = submit(draftId);
+      try {
+        await waitForRequest(gate, inFlight);
+        await change();
+      } finally {
+        nextSubmission = undefined;
+        gate.release.resolve();
+      }
+      return await inFlight;
+    };
     equal((await request(null, classA, "list")).status, 401);
     equal((await request(teacher.baseToken, classA, "list")).status, 404);
     equal(
@@ -227,14 +289,30 @@ try {
         .status,
       404,
     );
-    equal(
-      (await request(aStudent.token, classA, "submit", { draftId: replyId }))
-        .status,
-      200,
-    );
-    const retry = await request(aStudent.token, classA, "submit", {
-      draftId: replyId,
-    });
+    const scan = submissionGate();
+    nextScan = scan;
+    const firstSubmit = submit(replyId);
+    const retryArrival = { ...submissionGate(), draftId: replyId };
+    let concurrentRetry: ReturnType<typeof submit> | undefined;
+    try {
+      await waitForRequest(scan, firstSubmit);
+      nextSubmission = retryArrival;
+      concurrentRetry = submit(replyId);
+      await waitForRequest(retryArrival, concurrentRetry);
+    } finally {
+      nextScan = undefined;
+      nextSubmission = undefined;
+      retryArrival.release.resolve();
+      scan.release.resolve();
+    }
+    equal((await firstSubmit).status, 200);
+    const concurrent = await concurrentRetry;
+    if (concurrent.status === 200) equal(concurrent.body.post.id, replyId);
+    else {deepStrictEqual(concurrent, {
+        status: 503,
+        body: { v: 1, error: "discussion_unavailable" },
+      });}
+    const retry = await submit(replyId);
     equal(retry.status, 200);
     equal(retry.body.post.id, replyId);
     const scoped = await request(aStudent.token, classA, "list");
@@ -249,6 +327,14 @@ try {
     equal(bView.body.language, "xx");
     deepStrictEqual(bView.body.posts, []);
     equal((await request(bStudent.token, classA, "list")).status, 404);
+    equal(
+      (await request(bStudent.token, classA, "compose", {
+        kind: "reply",
+        text: reply,
+        parentId: promptId,
+      })).status,
+      404,
+    );
     const [row] =
       await sql`select author_id, org_id, class_id, thread_id, count(*) over ()::int as rows
       from school.discussion_posts where id = ${replyId}`;
@@ -259,6 +345,27 @@ try {
       thread_id: promptId,
       rows: 1,
     });
+    const assertDraftAndPublished = async (
+      draftId: string,
+      publishedIds: string[],
+    ) => {
+      const [stored] =
+        await sql`select class_id, author_id, thread_id, payload->>'state' as state,
+        payload->>'publishedAt' as published_at from school.discussion_posts where id = ${draftId}`;
+      deepStrictEqual({ ...stored }, {
+        class_id: classA,
+        author_id: aStudent.id,
+        thread_id: promptId,
+        state: "draft",
+        published_at: null,
+      });
+      const feed = await request(teacher.token, classA, "list");
+      equal(feed.status, 200);
+      deepStrictEqual(
+        feed.body.posts.map((post: { id: string }) => post.id).sort(),
+        [...publishedIds].sort(),
+      );
+    };
 
     const reaction = { postId: replyId, reaction: "thanks" };
     equal(
@@ -301,8 +408,15 @@ try {
       withoutScanner(aStudent.token, classA, "submit", { draftId: pendingId });
     const controls = (policy: Record<string, unknown>) =>
       withoutScanner(teacher.token, classA, "controls", { policy });
-    equal((await controls({ studentPosting: "off" })).status, 200);
+    const disabled = await submitAcrossChange(pendingId, async () => {
+      equal((await controls({ studentPosting: "off" })).status, 200);
+    });
+    deepStrictEqual(disabled, {
+      status: 403,
+      body: { v: 1, error: "student_posting_off" },
+    });
     equal((await submitPending()).body.error, "student_posting_off");
+    await assertDraftAndPublished(pendingId, [promptId, replyId]);
     equal(
       (await withoutScanner(aStudent.token, classA, "react", reaction)).body
         .error,
@@ -313,14 +427,21 @@ try {
       2,
     );
     equal((await controls({ studentPosting: "direct" })).status, 200);
-    equal(
-      (await withoutScanner(teacher.token, classA, "lock", {
-        postId: promptId,
-        locked: true,
-      })).status,
-      200,
-    );
+    const locked = await submitAcrossChange(pendingId, async () => {
+      equal(
+        (await withoutScanner(teacher.token, classA, "lock", {
+          postId: promptId,
+          locked: true,
+        })).status,
+        200,
+      );
+    });
+    deepStrictEqual(locked, {
+      status: 403,
+      body: { v: 1, error: "thread_locked" },
+    });
     equal((await submitPending()).body.error, "thread_locked");
+    await assertDraftAndPublished(pendingId, [promptId, replyId]);
     equal(
       (await withoutScanner(teacher.token, classA, "lock", {
         postId: promptId,
@@ -480,7 +601,29 @@ try {
       .find((post: { id: string }) => post.id === shareId);
     equal(withdrawn.itemId, null);
 
-    await sql`update school.class_memberships set revoked_at = now() where class_id = ${classA} and actor_id = ${aStudent.id}`;
+    const revoking = await request(aStudent.token, classA, "compose", {
+      kind: "reply",
+      parentId: promptId,
+      text: reply,
+    });
+    equal(revoking.status, 201);
+    const revokedDraftId = revoking.body.post.id;
+    const revoked = await submitAcrossChange(revokedDraftId, async () => {
+      const changed =
+        await sql`update school.class_memberships set revoked_at = now() where class_id = ${classA} and actor_id = ${aStudent.id}`;
+      equal(changed.count, 1);
+    });
+    deepStrictEqual(revoked, {
+      status: 404,
+      body: { v: 1, error: "class_not_found" },
+    });
+    deepStrictEqual(await submit(revokedDraftId), revoked);
+    await assertDraftAndPublished(revokedDraftId, [
+      promptId,
+      replyId,
+      pendingId,
+      shareId,
+    ]);
     equal((await request(aStudent.token, classA, "list")).status, 404);
     equal(
       (await request(aStudent.token, classA, "submit", { draftId: replyId }))
@@ -490,6 +633,16 @@ try {
     await sql`insert into school.class_memberships (class_id, actor_id, role, age_band)
       values (${classA}, ${aStudent.id}, 'student', '18_plus')`;
     equal((await request(aStudent.token, classA, "list")).status, 200);
+    deepStrictEqual(await submit(revokedDraftId), {
+      status: 404,
+      body: { v: 1, error: "post_not_found" },
+    });
+    await assertDraftAndPublished(revokedDraftId, [
+      promptId,
+      replyId,
+      pendingId,
+      shareId,
+    ]);
     equal(
       (await request(aStudent.token, classA, "submit", { draftId: replyId }))
         .status,
@@ -503,11 +656,11 @@ try {
     equal(deleted.error, null);
     ids.splice(ids.indexOf(aStudent.id), 1);
     const [remaining] =
-      await sql`select count(*)::int as count from school.discussion_posts where id in (${replyId}, ${shareId})`;
+      await sql`select count(*)::int as count from school.discussion_posts where id in (${replyId}, ${shareId}, ${revokedDraftId})`;
     equal(remaining.count, 0);
 
     console.log(
-      "Class discussion journey passed: MFA, Class A prompt/reply/list/reaction/share, cross-class refusal, off and lock refusals, persisted no-scanner hold, teacher review cannot clear a missing scan, synthetic scanner clears the same reply, unavailable media/share refusal, scoped share revocation, feed closure and reopening, distinct immutable class languages, revocation and reissue, private table, account cleanup.",
+      "Class discussion journey passed: MFA, Class A prompt/reply/list/reaction/share, concurrent reply retry, cross-class refusal, in-flight off/lock/revocation refusals with unchanged draft and published feed, persisted no-scanner hold, teacher review cannot clear a missing scan, synthetic scanner clears the same reply, unavailable media/share refusal, scoped share revocation, feed closure and reopening, distinct immutable class languages, grant reissue, private table, account cleanup.",
     );
   } finally {
     await Promise.all([server.shutdown(), defaultServer?.shutdown()]);

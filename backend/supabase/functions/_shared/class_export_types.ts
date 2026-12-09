@@ -60,6 +60,8 @@ export interface ClassExportJob {
   expiresAt: string;
   revision: number;
   attempts: number;
+  // Older ready jobs use the original job-only object key.
+  artifactAttempt?: number;
   state: ClassExportState;
   snapshot: ClassExportSnapshot | null;
 }
@@ -155,8 +157,12 @@ export interface ClassExportPorts {
     get(jobId: string): Promise<ClassExportJob | null>;
     // Atomically replace the row only at expectedRevision. The adapter keeps its binding immutable.
     update(job: ClassExportJob, expectedRevision: number): Promise<boolean>;
+    // An exclusive database lock that survives API process restarts by releasing on disconnect.
+    lock?<T>(id: string, run: () => Promise<T>): Promise<T>;
   };
   dataset: {
+    // The delegated caller must reconfirm even when a previous attempt wrote a snapshot.
+    prepare?(job: ClassExportJob): Promise<ClassExportSnapshot>;
     // A snapshot is private and idempotent by job ID, including after failed writes or retries.
     // A write that finishes after job expiry must abort or remove its temporary data.
     snapshot(job: ClassExportJob): Promise<ClassExportSnapshot>;
@@ -176,5 +182,7 @@ export interface ClassExportPorts {
     put(job: ClassExportJob, chunks: AsyncIterable<Uint8Array>): Promise<void>;
     open(job: ClassExportJob): Promise<ReadableStream<Uint8Array> | null>;
     remove(job: ClassExportJob): Promise<void>;
+    // Remove only a single attempt's key. Never delete a successor's artifact.
+    discard?(job: ClassExportJob): Promise<void>;
   };
 }

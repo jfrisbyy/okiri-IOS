@@ -23,6 +23,7 @@ def main():
     parser.add_argument("--supabase", default="supabase")
     parser.add_argument("--deno", default="deno")
     parser.add_argument("--media-fixture", action="store_true", help="Use synthetic scanner output with the local private media bucket.")
+    parser.add_argument("--delegated-fixture", action="store_true", help="Use a durable synthetic progress confirmation and crash a worker after private upload.")
     args = parser.parse_args()
 
     status = subprocess.run(
@@ -49,17 +50,26 @@ def main():
     env.pop("SUPABASE_PUBLISHABLE_KEYS", None)
 
     functions = Path(__file__).resolve().parents[2] / "supabase" / "functions"
+    child_permission = []
+    if args.delegated_fixture:
+        executable = subprocess.check_output(
+            [args.deno, "eval", "console.log(Deno.execPath())"], cwd=functions, env=env, text=True
+        ).strip()
+        child_permission = [f"--allow-run={executable}"]
     result = subprocess.run(
         [
             args.deno,
             "run",
+            "--check",
             "--config=deno.json",
             "--frozen",
             f"--allow-net=127.0.0.1,{api_address},{database_address}",
             "--allow-env",
             "--allow-read=tests/fixtures/class_media/photo.png",
+            *child_permission,
             "../../tools/class-export-check/journey.ts",
             *(["--media-fixture"] if args.media_fixture else []),
+            *(["--delegated-fixture"] if args.delegated_fixture else []),
         ],
         cwd=functions,
         env=env,

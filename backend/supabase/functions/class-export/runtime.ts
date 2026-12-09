@@ -1,12 +1,19 @@
 import postgres from "npm:postgres@3.4.7";
 import { createClient } from "npm:@supabase/supabase-js@2.49.4";
-import { ClassExportError, type ClassExportRequest, ClassExportService, type ClassExportSession } from "../_shared/class_export.ts";
+import {
+  ClassExportError,
+  type ClassExportPorts,
+  type ClassExportRequest,
+  ClassExportService,
+  type ClassExportSession,
+} from "../_shared/class_export.ts";
 import type { ClassMediaSchoolProcessor } from "../_shared/class_media.ts";
 import { classMediaStorage } from "../_shared/class_media_storage.ts";
 import { adminClient, callerUserId, json, preflight, requireSecret } from "../_shared/runtime.ts";
 import { appendExportAudit, authorizeExport, exportJobs } from "./database.ts";
 import { exportDataset } from "./dataset.ts";
 import { createExportStorage } from "./storage.ts";
+import type { DelegatedProgress } from "./delegated.ts";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 const MAX_BODY = 8192;
@@ -85,9 +92,15 @@ function schedulerAuthorized(req: Request): boolean {
 }
 
 export function createClassExportEndpoint(
-  options: { mediaSchool?: Pick<ClassMediaSchoolProcessor, "check">; reportError?: (error: unknown) => void } = {},
+  options: {
+    mediaSchool?: Pick<ClassMediaSchoolProcessor, "check">;
+    delegatedProgress?: DelegatedProgress;
+    artifacts?: ClassExportPorts["artifacts"];
+    reportError?: (error: unknown) => void;
+  } = {},
 ) {
   let connection: postgres.Sql | undefined;
+  let locks: postgres.Sql | undefined;
   const now = () => new Date();
   const db = () =>
     connection ??= postgres(requireSecret("SUPABASE_DB_URL"), {
@@ -105,14 +118,18 @@ export function createClassExportEndpoint(
       const body = await readBody(req);
       const authorization = req.headers.get("authorization") ?? "";
       const sweep = body.action === "sweep";
-      if (sweep && !schedulerAuthorized(req)) return response({ error: "forbidden" }, 403);
+      const work = body.action === "work";
+      const internal = sweep || work;
+      if (internal && !schedulerAuthorized(req)) return response({ error: "forbidden" }, 403);
       if (sweep && body.jobId !== undefined && !uuid(body.jobId)) throw new ClassExportError("invalid_request");
-      if (!sweep && !/^Bearer\s+\S+$/i.test(authorization)) return response({ error: "sign_in_required" }, 401);
+      if (work && !uuid(body.jobId)) throw new ClassExportError("invalid_request");
+      if (work && !options.delegatedProgress) return response({ error: "export_unavailable" }, 503);
+      if (!internal && !/^Bearer\s+\S+$/i.test(authorization)) return response({ error: "sign_in_required" }, 401);
 
       const service = adminClient();
-      const user = sweep ? null : await callerUserId(req, service);
-      if (!sweep && !user) return response({ error: "sign_in_required" }, 401);
-      if (!sweep && !uuid(body.classId)) return response({ error: "forbidden" }, 403);
+      const user = internal ? null : await callerUserId(req, service);
+      if (!internal && !user) return response({ error: "sign_in_required" }, 401);
+      if (!internal && !uuid(body.classId)) return response({ error: "forbidden" }, 403);
 
       const baseUrl = requireSecret("SUPABASE_URL");
       const serviceKey = platformKey("SUPABASE_SECRET_KEYS", "SUPABASE_SERVICE_ROLE_KEY");
@@ -124,15 +141,28 @@ export function createClassExportEndpoint(
         : null;
       const until = user ? freshTotpUntil(authorization, user, now().getTime()) : 0;
       const sql = db();
+      // Keep long-running advisory lock transactions separate from data queries.
+      const lockPool = locks ??= postgres(requireSecret("SUPABASE_DB_URL"), {
+        max: 4,
+        prepare: false,
+        connect_timeout: 5,
+        idle_timeout: 20,
+      });
+      const artifacts = options.artifacts ?? createExportStorage(baseUrl, serviceKey, now);
+      const jobs = exportJobs(sql, lockPool);
       const exports = new ClassExportService({
         now,
         limits: LIMITS,
         newJobId: () => crypto.randomUUID(),
         reauthenticate: (session) => Promise.resolve(session.accountId === user && now().getTime() < until),
         authorize: (query) =>
-          now().getTime() < until && (!query.includeMedia || !!options.mediaSchool) ? authorizeExport(sql, query) : Promise.resolve(null),
+          (work
+              ? query.mode === "teacher" && query.format === "progress_csv" && !query.includeMedia
+              : now().getTime() < until && (!query.includeMedia || !!options.mediaSchool))
+            ? authorizeExport(sql, query)
+            : Promise.resolve(null),
         audit: (event) => appendExportAudit(sql, event),
-        jobs: exportJobs(sql),
+        jobs,
         dataset: exportDataset(
           sql,
           service,
@@ -144,9 +174,16 @@ export function createClassExportEndpoint(
               storage: classMediaStorage(new URL("/storage/v1", baseUrl).href, "class-media-private", serviceKey),
             }
             : undefined,
+          work ? options.delegatedProgress : undefined,
         ),
-        artifacts: createExportStorage(baseUrl, serviceKey, now),
+        artifacts,
       });
+
+      if (work) {
+        const job = await jobs.get(body.jobId as string);
+        if (job?.binding.format !== "progress_csv") return response({ error: "forbidden" }, 403);
+        return response({ state: await exports.run(job.id) });
+      }
 
       if (sweep) {
         const selected = typeof body.jobId === "string" ? body.jobId : null;
@@ -206,5 +243,5 @@ export function createClassExportEndpoint(
       return response({ error: error.code }, status);
     }
   };
-  return Object.assign(handler, { close: () => connection?.end() });
+  return Object.assign(handler, { close: () => Promise.all([connection?.end(), locks?.end()]) });
 }

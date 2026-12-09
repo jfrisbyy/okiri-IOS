@@ -54,14 +54,13 @@ function common(binding: ClassExportBinding, rollup: Rollup) {
   };
 }
 
-// Use Session 10's scoped, dated progress RPCs. Only the actor client
-// can commit the final audit. No rows are returned until the audit commits.
-export async function readAuditedProgress(
+// Resolve the expected current scope. The signed-in or delegated audit still
+// has to authorize release for that scope.
+export async function resolveProgressGrant(
   service: Db,
-  actor: Db,
   binding: ClassExportBinding,
   now: Date,
-): Promise<ClassProgressDatasetRow[]> {
+): Promise<ProgressGrant> {
   const student = binding.scope.kind === "student" ? binding.scope.studentId : null;
   const { data: rawGrant, error: grantError } = await service.rpc("resolve_classroom_progress_grant", {
     p_actor_id: binding.accountId,
@@ -77,10 +76,23 @@ export async function readAuditedProgress(
   if (
     !grant || grant.classId !== binding.classId || grant.revision !== binding.scopeRevision ||
     grant.targetLanguage !== binding.targetLanguage || (grant.role !== "teacher" && grant.role !== "co_teacher") ||
+    !Array.isArray(grant.studentIds) || new Set(grant.studentIds).size !== grant.studentIds.length ||
     Date.parse(binding.window.start) < Date.parse(grant.termStartsAt) ||
     Date.parse(binding.window.end) > Math.min(now.getTime(), Date.parse(grant.termEndsAt)) ||
     (student !== null && (grant.studentIds.length !== 1 || grant.studentIds[0] !== student))
   ) throw new ClassExportError("forbidden");
+  return grant;
+}
+
+// The signed-in path releases rows only after the actor client commits the audit.
+export async function readAuditedProgress(
+  service: Db,
+  actor: Db,
+  binding: ClassExportBinding,
+  now: Date,
+): Promise<ClassProgressDatasetRow[]> {
+  const grant = await resolveProgressGrant(service, binding, now);
+  const student = binding.scope.kind === "student" ? binding.scope.studentId : null;
 
   const { data: rawSnapshot, error: snapshotError } = await service.rpc("read_classroom_progress_snapshot", {
     p_class_id: binding.classId,

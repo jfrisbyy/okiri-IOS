@@ -16,6 +16,7 @@ import {
 } from "../_shared/class_media.ts";
 import type { Db } from "../_shared/runtime.ts";
 import { readAuditedProgress } from "./progress.ts";
+import { type DelegatedProgress, type DelegatedProgressConfirmation, readDelegatedProgress } from "./delegated.ts";
 
 type Sql = postgres.Sql | postgres.TransactionSql;
 const PAGE = 128;
@@ -155,46 +156,77 @@ export function exportDataset(
   actor: Db | null,
   now: () => Date,
   mediaScope?: MediaScope,
+  delegated?: DelegatedProgress,
 ): ClassExportPorts["dataset"] {
+  let confirmation: DelegatedProgressConfirmation | undefined;
   async function* source(tx: postgres.TransactionSql, job: ClassExportJob): AsyncGenerator<PersistedRow> {
     if (job.binding.format === "discussion_zip") {
       yield* liveDiscussion(tx, job.binding, mediaScope);
       return;
     }
-    if (!actor) throw new ClassExportError("forbidden");
-    const progress = await readAuditedProgress(service, actor, job.binding, now());
+    const progress = confirmation?.rows ?? (actor ? await readAuditedProgress(service, actor, job.binding, now()) : null);
+    if (!progress) throw new ClassExportError("forbidden");
     for (const row of progress) yield { row, schoolId: job.binding.schoolId, window: job.binding.window };
   }
 
-  return {
-    async snapshot(job) {
-      const [existing] = await sql<{ id: string }[]>`
-        select id from school.class_export_snapshots where job_id = ${job.id}
+  async function snapshot(job: ClassExportJob): Promise<ClassExportSnapshot> {
+    const [existing] = await sql<{ id: string; confirmation_id: string | null }[]>`
+        select id, confirmation_id from school.class_export_snapshots where job_id = ${job.id}
       `;
-      if (existing) return { id: existing.id, jobId: job.id, binding: job.binding };
-      const id = crypto.randomUUID();
-      await sql.begin("isolation level repeatable read", async (tx) => {
-        await tx`insert into school.class_export_snapshots (id, job_id) values (${id}, ${job.id})`;
-        let ordinal = 0;
-        let pending: PersistedRow[] = [];
-        async function writePage() {
-          await tx`
+    if (existing) {
+      const snapshot = { id: existing.id, jobId: job.id, binding: job.binding };
+      if (confirmation) {
+        if (existing.confirmation_id !== null && existing.confirmation_id !== confirmation.confirmationId) {
+          throw new ClassExportError("forbidden");
+        }
+        // A signed-in attempt may have created this snapshot before a delegated retry.
+        let index = 0;
+        for await (const { row } of readRows<ClassExportProgressRow>(sql, snapshot)) {
+          if (index >= confirmation.rows.length || canonical(row) !== canonical(confirmation.rows[index++])) {
+            throw new ClassExportError("forbidden");
+          }
+        }
+        if (index !== confirmation.rows.length) throw new ClassExportError("forbidden");
+        if (existing.confirmation_id === null) {
+          await sql`update school.class_export_snapshots set confirmation_id = ${confirmation.confirmationId}
+              where job_id = ${job.id} and confirmation_id is null`;
+        }
+      }
+      return snapshot;
+    }
+    const id = crypto.randomUUID();
+    await sql.begin("isolation level repeatable read", async (tx) => {
+      await tx`insert into school.class_export_snapshots (id, job_id, confirmation_id)
+          values (${id}, ${job.id}, ${confirmation?.confirmationId ?? null})`;
+      let ordinal = 0;
+      let pending: PersistedRow[] = [];
+      async function writePage() {
+        await tx`
             insert into school.class_export_rows (job_id, ordinal, row)
             select ${job.id}::uuid, ${ordinal}::bigint + n, payload
             from jsonb_array_elements(${JSON.stringify(pending)}::text::jsonb) with ordinality as a(payload,n)
           `;
-          ordinal += pending.length;
-          pending = [];
-        }
-        for await (const row of source(tx, job)) {
-          pending.push(row);
-          if (pending.length === PAGE) await writePage();
-        }
-        if (pending.length) await writePage();
-        if (now().getTime() >= Date.parse(job.expiresAt)) throw new ClassExportError("expired");
-      });
-      return { id, jobId: job.id, binding: job.binding };
-    },
+        ordinal += pending.length;
+        pending = [];
+      }
+      for await (const row of source(tx, job)) {
+        pending.push(row);
+        if (pending.length === PAGE) await writePage();
+      }
+      if (pending.length) await writePage();
+      if (now().getTime() >= Date.parse(job.expiresAt)) throw new ClassExportError("expired");
+    });
+    return { id, jobId: job.id, binding: job.binding };
+  }
+
+  return {
+    snapshot,
+    prepare: delegated
+      ? async (job) => {
+        confirmation = await readDelegatedProgress(service, delegated, job, now);
+        return await snapshot(job);
+      }
+      : undefined,
     progress: (snapshot) => readRows<ClassExportProgressRow>(sql, snapshot),
     discussion: (snapshot) => readRows<ClassExportDiscussionRow>(sql, snapshot),
     async media(snapshot, recordId, attachmentId) {
@@ -209,7 +241,9 @@ export function exportDataset(
       })();
     },
     async current(snapshot) {
-      if (snapshot.binding.format === "progress_csv") return true;
+      if (snapshot.binding.format === "progress_csv") {
+        return !delegated || !!confirmation && now().getTime() < Date.parse(confirmation.expiresAt);
+      }
       const stored = readRows<ClassExportDiscussionRow>(sql, snapshot);
       try {
         for await (const row of liveDiscussion(sql, snapshot.binding, mediaScope)) {

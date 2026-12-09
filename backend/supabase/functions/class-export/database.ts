@@ -1,11 +1,19 @@
 import type postgres from "npm:postgres@3.4.7";
-import type { ClassExportAuthority, ClassExportJob, ClassExportPorts } from "../_shared/class_export.ts";
+import { type ClassExportAuthority, ClassExportError, type ClassExportJob, type ClassExportPorts } from "../_shared/class_export.ts";
 
 type Sql = postgres.Sql;
 type Authorization = Parameters<ClassExportPorts["authorize"]>[0];
 
-export function exportJobs(sql: Sql): ClassExportPorts["jobs"] {
+export function exportJobs(sql: Sql, locks: Sql): ClassExportPorts["jobs"] {
   return {
+    lock: (id, run) =>
+      locks.begin(async (tx) => {
+        const [row] = await tx<{ acquired: boolean }[]>`
+          select pg_try_advisory_xact_lock(hashtextextended('okiri.class-export:' || ${id}::text, 0)) as acquired
+        `;
+        if (!row.acquired) throw new ClassExportError("unavailable");
+        return await run();
+      }) as ReturnType<typeof run>,
     create(job) {
       return sql.begin(async (tx) => {
         await tx`
@@ -34,6 +42,7 @@ export function exportJobs(sql: Sql): ClassExportPorts["jobs"] {
         where id = ${job.id} and revision = ${expectedRevision}
           and payload->'binding' = ${JSON.stringify(job.binding)}::text::jsonb
           and payload->>'createdAt' = ${job.createdAt}
+          and (${job.state} <> 'ready' or expires_at > clock_timestamp())
         returning id
       `;
       return rows.length === 1;

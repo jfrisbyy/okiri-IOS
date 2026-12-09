@@ -82,13 +82,13 @@ function sameAuthority(left: ClassExportAuthority, right: ClassExportAuthority):
     left.grantId === right.grantId && left.mediaGrantId === right.mediaGrantId && left.scopeRevision === right.scopeRevision;
 }
 
-function sameBinding(left: ClassExportBinding, right: ClassExportBinding): boolean {
+export function sameClassExportBinding(left: ClassExportBinding, right: ClassExportBinding): boolean {
   return sameAuthority(left, right) && left.format === right.format && left.schemaVersion === right.schemaVersion &&
     left.window.start === right.window.start && left.window.end === right.window.end;
 }
 
 function boundSnapshot(job: ClassExportJob, snapshot: ClassExportSnapshot | null): ClassExportSnapshot {
-  if (!snapshot?.id || snapshot.jobId !== job.id || !sameBinding(snapshot.binding, job.binding)) {
+  if (!snapshot?.id || snapshot.jobId !== job.id || !sameClassExportBinding(snapshot.binding, job.binding)) {
     throw new ClassExportError("forbidden");
   }
   return snapshot;
@@ -193,7 +193,9 @@ export class ClassExportService {
     };
     await this.authorizeJob(job, "enqueue");
     const stored = await this.ports.jobs.create(job);
-    if (stored.requestId !== job.requestId || !sameBinding(stored.binding, job.binding)) throw new ClassExportError("request_conflict");
+    if (stored.requestId !== job.requestId || !sameClassExportBinding(stored.binding, job.binding)) {
+      throw new ClassExportError("request_conflict");
+    }
     return { id: stored.id, state: stored.state, expiresAt: stored.expiresAt };
   }
 
@@ -222,18 +224,43 @@ export class ClassExportService {
     }
   }
 
-  // Only the queue consumer calls run. Compare-and-swap allows one worker to claim a queued job.
+  private locked<T>(jobId: string, run: () => Promise<T>): Promise<T> {
+    return this.ports.jobs.lock ? this.ports.jobs.lock(jobId, run) : run();
+  }
+
   async run(jobId: string): Promise<ClassExportJob["state"] | null> {
+    return await this.locked(jobId, () => this.runClaim(jobId));
+  }
+
+  private async runClaim(jobId: string): Promise<ClassExportJob["state"] | null> {
     let job = await this.ports.jobs.get(jobId);
-    if (!job || job.state !== "queued") return job?.state ?? null;
-    if (this.isExpired(job)) return await this.expire(jobId);
-    const claim = { ...job, state: "running" as const, attempts: job.attempts + 1, revision: job.revision + 1 };
+    if (!job || job.state === "expired" || job.state === "deleted") return job?.state ?? null;
+    if (this.isExpired(job)) return await this.expireClaim(jobId);
+    if (job.state !== "queued" && !(job.state === "running" && this.ports.jobs.lock)) return job.state;
+    const previous = job;
+    if (job.attempts >= this.limits.maxAttempts) {
+      if (job.state === "running") await this.ports.artifacts.remove(job);
+      return (await this.transition(job, { state: "failed" })).state;
+    }
+    const attempts = job.attempts + 1;
+    const claim = {
+      ...job,
+      state: "running" as const,
+      attempts,
+      revision: job.revision + 1,
+      ...(this.ports.jobs.lock ? { artifactAttempt: attempts } : {}),
+    };
     if (!await this.ports.jobs.update(claim, job.revision)) return (await this.ports.jobs.get(jobId))?.state ?? null;
     job = claim;
     let published = false;
     try {
+      if (this.ports.jobs.lock && previous.attempts > 0) await this.ports.artifacts.remove(previous);
       await this.authorizeJob(job, "snapshot");
-      const snapshot = boundSnapshot(job, job.snapshot ?? await this.ports.dataset.snapshot(job));
+      const snapshot = boundSnapshot(
+        job,
+        this.ports.dataset.prepare ? await this.ports.dataset.prepare(job) : job.snapshot ?? await this.ports.dataset.snapshot(job),
+      );
+      if (job.snapshot && job.snapshot.id !== snapshot.id) throw new ClassExportError("forbidden");
       if (!job.snapshot) job = await this.transition(job, { snapshot });
 
       await this.authorizeJob(job, "generate");
@@ -247,16 +274,25 @@ export class ClassExportService {
       await this.authorizeJob(job, "publish");
       await this.checkSnapshot(job, snapshot, "publish");
     } catch (error) {
-      if (this.isExpired(job)) return await this.expire(jobId);
+      if (this.isExpired(job)) return await this.expireClaim(jobId);
       // Leave the job claimed if cleanup fails. It cannot serve bytes or start another write.
-      if (published) await this.ports.artifacts.remove(job);
+      if (published) await (this.ports.artifacts.discard?.(job) ?? this.ports.artifacts.remove(job));
       const revoked = error instanceof ClassExportError && error.code === "forbidden";
       const state = revoked ? "revoked" : job.attempts >= this.limits.maxAttempts ? "failed" : "queued";
       return (await this.transition(job, { state })).state;
     }
-    if (this.isExpired(job)) return await this.expire(jobId);
-    // If the database response is lost, leave the single artifact for the durable state to resolve.
-    return (await this.transition(job, { state: "ready" })).state;
+    if (this.isExpired(job)) return await this.expireClaim(jobId);
+    try {
+      return (await this.transition(job, { state: "ready" })).state;
+    } catch (error) {
+      // A lost response may mean the ready commit succeeded. A fenced-out attempt owns only its key.
+      const stored = await this.ports.jobs.get(job.id);
+      if (stored?.state === "ready" && stored.artifactAttempt === job.artifactAttempt) return "ready";
+      if (!stored || stored.artifactAttempt !== job.artifactAttempt || stored.state !== "running") {
+        await this.ports.artifacts.discard?.(job);
+      }
+      throw error;
+    }
   }
 
   private async ownedJob(session: ClassExportSession, jobId: string, action: ClassExportAccess): Promise<ClassExportJob> {
@@ -317,13 +353,19 @@ export class ClassExportService {
   }
 
   async delete(session: ClassExportSession, jobId: string): Promise<ClassExportJob["state"]> {
-    const job = await this.ownedJob(session, jobId, "delete");
-    await this.authorizeJob(job, "delete", session);
-    return await this.clean(job, "deleting", "deleted");
+    return await this.locked(jobId, async () => {
+      const job = await this.ownedJob(session, jobId, "delete");
+      await this.authorizeJob(job, "delete", session);
+      return await this.clean(job, "deleting", "deleted");
+    });
   }
 
   // Only a trusted cleanup worker calls expire. Keep the tombstone so request IDs cannot recreate data.
   async expire(jobId: string): Promise<ClassExportJob["state"] | null> {
+    return await this.locked(jobId, () => this.expireClaim(jobId));
+  }
+
+  private async expireClaim(jobId: string): Promise<ClassExportJob["state"] | null> {
     const job = await this.ports.jobs.get(jobId);
     if (!job || !this.isExpired(job)) return job?.state ?? null;
     await this.audit(job.binding, "expire", job.binding.accountId, job.id, true);
@@ -335,7 +377,11 @@ export class ClassExportService {
     pending: "deleting" | "expiring",
     done: "deleted" | "expired",
   ): Promise<ClassExportJob["state"]> {
-    if (job.state === "deleted" || job.state === "expired" || (job.state === "running" && pending === "deleting")) return job.state;
+    if (
+      job.state === "deleted" || job.state === "expired" || (job.state === "running" && pending === "deleting" && !this.ports.jobs.lock)
+    ) {
+      return job.state;
+    }
     if (job.state === "deleting") {
       pending = "deleting";
       done = "deleted";

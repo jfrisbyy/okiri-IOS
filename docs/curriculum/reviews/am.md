@@ -1,17 +1,38 @@
-# Amharic (am): reviews, resolution and verdict
+# Amharic (am): reviews and disagreement log
 
-**Date:** 9 December 2026 (session 8, languages B). **Files reviewed:** `docs/curriculum/am.md`
-(the map) and `docs/curriculum/notes/am.md` (the teaching notes), as the author left them: 218
-concepts, 218 notes blocks, `validate.py` OK. Format: `docs/curriculum/notes/README.md` §4.
+```gate
+language: am
+reviewer_a: workflow reviewA:am 2026-12-09 (linguistic accuracy)
+reviewer_b: workflow reviewB:am 2026-12-09 (pedagogy, completeness, evidence and licence)
+resolver: workflow resolver:am 2026-12-09; migration to STANDARD.md by session 8 on 2026-12-09
+independent: yes
+findings_a: 15
+findings_b: 14
+applied: 28
+rejected: 1
+owner_rows: 15
+open: 0
+```
+
+**What was reviewed.** `docs/curriculum/am.md` (the map) and `docs/curriculum/notes/am.md` (the
+interim notes: per-concept blocks, completeness check, pronunciation notes and frequency plan),
+as the author left them on 9 December 2026: 218 concepts, 218 notes blocks, `validate.py` OK.
+The interim format was `docs/curriculum/notes/README.md` §4. The same day the files were migrated
+to `docs/languages/STANDARD.md` (session 7's standard): the completeness check became the map's
+coverage block, the pronunciation notes became `phonology/am.md` and the frequency plan
+`frequency/am.md`. The reviewers did not see the migrated files; what changed in substance is in
+"Post-review changes (migration)" below.
+
+**Independence.** Reviewer A (linguistic accuracy) and reviewer B (pedagogy and completeness,
+plus evidence tags and the frequency-source licence) were separate workflow agents with no shared
+context; neither saw the other's findings. A resolver then judged each finding on its merits.
 
 **AI only.** Both reviewers and the resolver are AI. **No native speaker or Amharic linguist
 checked any of this work, and none is promised.** Every grammar correction below comes from the
 reviewers' and the resolver's memory of Leslau (1995, 2000) and Appleyard (1995) [I]. None of
-those books was opened at the page today. The open items say which claims matter most.
+those books was opened at the page today. The owner rows say which claims matter most.
 
-Each reviewer worked without seeing the other's findings. Reviewer A checked linguistic accuracy.
-Reviewer B checked learning design, evidence and the frequency-source licence. The resolver judged
-each finding on its merits and checked these claims against the repository and the web:
+The resolver checked these claims against the repository and the web:
 - the `MasteryRule.swift` header: two days, recognition and recall, a productive use for grammar
   (typed or `SceneJudge`), "say it" proves nothing, the recognition-only exemption, and both the
   lesson and feed paths booking evidence through one recorder [V-doc];
@@ -21,95 +42,177 @@ each finding on its merits and checked these claims against the repository and t
 - the prerequisite rows that B4, B9, B10 and B11 name, in the implementation list;
 - `docs/languages/am.md` §2.1 rows 3, 4 and 7, and `african-creole.md` §1 (ASb, Global
   Storybooks, StoryWeaver figures) [V-doc];
-- the Leyu (Addis Ababa) and BDU licences, read today in the Hugging Face API metadata:
-  both `cc-by-4.0` [V: https://huggingface.co/api/datasets/leyu-amharic/leyu-amharic-addis-ababa-dialect,
+- the Leyu (Addis Ababa) and BDU licences, read in the Hugging Face API metadata: both
+  `cc-by-4.0` [V: https://huggingface.co/api/datasets/leyu-amharic/leyu-amharic-addis-ababa-dialect,
   https://huggingface.co/api/datasets/chappM/amharic-bdu-asr].
 
 The resolver did not re-open the FineWeb-2, ODC-By, Common Crawl or WAXAL pages; Reviewer B's
-re-check of all four today is accepted as reported and tagged as such in the notes.
+re-check of all four is accepted as reported.
 
-**Result after resolution:**
-- `docs/curriculum/am.md` still has **218 concepts**, and the notes still have **218 blocks**:
-  one per id, in map order, each with the map's level and category [V computed, resolver
-  script].
-- One concept was re-levelled: `hypothetical-conditional-bi` moved from B1 to A2. Per-level
-  counts are now 71/48/35/27/21/16. The level-up count stays at 184 (49/42/33/26/20/14).
-- Seven prerequisites were added and none removed. No id was renamed or deleted.
-- The recognition-only list grew from 9 to 11.
-- `python3 docs/curriculum/validate.py docs/curriculum/am.md` reports OK [V computed].
+**Result after resolution (interim):**
+- the map had **218 concepts** and the notes **218 blocks**, one per id, in map order
+  [V computed, resolver script];
+- one concept re-levelled: `hypothetical-conditional-bi` B1 → A2 (71/48/35/27/21/16; level-up
+  184);
+- seven prerequisites added, none removed; no id renamed or deleted; the recognition-only list
+  grew from 9 to 11;
+- `python3 docs/curriculum/validate.py docs/curriculum/am.md` reported OK [V computed].
+
+**After the migration:** 219 concepts (one added, `confusable-verbs-am`, see Post-review
+changes), 71/48/36/27/21/16, level-up 185; `validate.py` OK [V computed, 9 Dec 2026].
+
+**Severity and blockers.** Reviewer A raised two **blockers** (A1 `without-sa-m`, A2
+`aspectual-auxiliaries-am`). Both were applied in the interim resolver pass, before the
+migration, and the interim verdict was **PASS WITH OPEN ITEMS** (kept verbatim below). No blocker
+is outstanding, none ends as `owner`, and no concept is marked pending.
 
 ---
 
-## 1. Reviewer A: linguistic accuracy
+## Reviewer A (linguistic accuracy)
 
 Reviewer A judged forms and placements against Leslau 1995/2000 and Appleyard 1995, all from
-memory [I]. No CEFR-style inventory exists for Amharic. Reviewer A opened no external source
-today and ran `validate.py` (OK).
+memory [I]. No CEFR-style inventory exists for Amharic. Reviewer A opened no external source and
+ran `validate.py` (OK). Overall: sound in most places (fidel facts, inventory, core A1
+morphology, the Ethiopian clock and calendar, most of the nine additions); two blockers (A1, A2)
+and four majors (A3–A6) taught false grammar or left gaps; not PASS from A's side until A1–A6
+were resolved, which they were.
 
-| # | Severity | Finding (summary) | Concept ids |
-|---|---|---|---|
-| A1 | blocker | "Without / before doing" was described as ሳ- with the negative -ም. The construction is ሳ- + the negative imperfective with **no** final -ም (the map's own ሳይሄድ has none). As written, learners would add -ም and produce a non-existent form. | `without-sa-m` |
-| A2 | blocker | Converb + ኖረ was labelled experiential ("has ever done"). It is the inferential/mirative ("it turns out"); the experiential is converb + ዐወቀ (ያውቃል type). "Finish" normally takes the converb + ጨረሰ, and the durative is mostly እየ- + imperfective + ቆየ. The G23 row's "no evidential system" left the inferential with no home. | `aspectual-auxiliaries-am`; notes §1 G8, G23; §5 item 3 |
-| A3 | major | The conditionals were framed the wrong way round. ቢ- + imperfective is the ordinary "if" for real and unreal conditions; ከ- + perfective is the narrower "if/once". The counterfactual takes ቢ- … ኖሮ in the if-clause and ነበር in the main clause. | `conditional-ke`, `hypothetical-conditional-bi`, `counterfactual-past-am` |
-| A4 | major | The negation rule gave wrong 1sg forms. The present-future 1sg negative is አል- … -ም (አልሄድም, አላውቅም), not አይ-, and it differs from the 3sg past negative አልሄደም only by the last letter's order. | `negation-al-m` |
-| A5 | major | Polite እርስዎ was called "plural-like". It takes 3rd-person-plural agreement, the copula ነዎት and the possessive -ዎ, not the 2pl forms. The notes claimed fr and hi transfer the T/V idea well, but vous and आप are 2pl in form, so the predictable error is 2pl agreement. The possessive list lacked -ዎ. | `polite-you-ersso`, `possessive-suffixes`; notes §1 G29 |
-| A6 | major | ሆነ as the copula's future, infinitive and "become" (ይሆናል, መሆን, ሆኗል) had no home. ይሆናል sat only under "probably", which contradicted the G7 row. | `past-copula-neber`, `copula-new`, `possibility-yichalal`, `hopes-plans-ambitions`; notes §1 G1, G7 |
-| A7 | minor | Off-by-one Ethiopian hour: the notes said the day starts at about 6 a.m. as "hour 1". 7 a.m. is 1 o'clock; 6 a.m. is 12 o'clock. | `ethiopian-time-and-calendar` |
-| A8 | minor | (a) ነበር inflects as copula or existential but is invariant as an auxiliary; (b) "her" is -(ኣ)ት; (c) Ethiopic numerals are multiplicative-additive, not additive; (d) the imperfective ending is -al with he, -allähu with I. | `past-copula-neber`, `object-suffixes-on-verbs`, `script-ethiopic-numerals`, `present-future-imperfective` |
-| A9 | minor | The derived-row pairs omitted ጠ/ጨ. The irregular-forms block in the notes ("third and fourth orders") did not match the map (second-order ሩ, ፉ). | `script-derived-rows`, `script-irregular-forms`, map Confusables |
-| A10 | minor | The romanisation used ə for the sixth order while the inventory glossed the first-order ä as "(ə)". That blurs the very ä/ɨ contrast `seven-vowels-am` teaches. | map inventory notes, Reading aids item 1, judgement call 3 |
-| A11 | minor | The comitative ከ- … ጋር ("with") was missing from the A1 frames. | `prepositions-and-postpositions-am` |
-| A12 | minor | The map said the shown formula is "used by Christians and Muslims", the notes "by Christians". The shown formula is Christian; the faith-neutral ተመስገን was missing. | `religious-everyday-formulas` |
-| A13 | minor | Some map example forms were clauses, not labels (መሄድ እፈልጋለሁ, እየሄደ ነው, ዝም አለ, ሊሆን ይችላል, ሄዶ ነበር). Fixed social formulas may stay. | `want-and-can`, `present-progressive-eye`, `compound-verbs-ale`, `possibility-yichalal`, `past-copula-neber` |
-| A14 | minor | The taught model is "Addis Ababa and Shewa speech", yet Shewa was listed among recognition-only regional varieties. The ኸ→ሀ fold also folds ኧ of interjections; acceptable for counting, not for grading reading. | map Dialect section, `regional-accents`, `regional-varieties-recognition-am`; notes §4 rule 2 |
-| A15 | minor | Level placements rest on memory only; no published learner sequence (Leslau 2000 lesson order, FSI/DLI, the Ethiopian MoE L2 syllabus) is named as an open check. | map "Reference descriptions"; notes §5 |
+| # | file | concept or section | severity | finding | outcome |
+|---|---|---|---|---|---|
+| A1 | map, notes | `without-sa-m` | blocker | "Without / before doing" was described as ሳ- with the negative -ም. The construction is ሳ- + the negative imperfective with **no** final -ም (the map's own ሳይሄድ has none). As written, learners would add -ም and produce a non-existent form. | applied |
+| A2 | map, notes §1 (now map coverage block), notes §5 | `aspectual-auxiliaries-am`; G8, G23 | blocker | Converb + ኖረ was labelled experiential ("has ever done"). It is the inferential/mirative ("it turns out"); the experiential is converb + ዐወቀ (ያውቃል type). "Finish" normally takes the converb + ጨረሰ, and the durative is mostly እየ- + imperfective + ቆየ. The G23 row's "no evidential system" left the inferential with no home. | applied |
+| A3 | map, notes | `conditional-ke`, `hypothetical-conditional-bi`, `counterfactual-past-am` | major | The conditionals were framed the wrong way round. ቢ- + imperfective is the ordinary "if" for real and unreal conditions; ከ- + perfective is the narrower "if/once". The counterfactual takes ቢ- … ኖሮ in the if-clause and ነበር in the main clause. | applied (re-levelled `hypothetical-conditional-bi` B1 → A2; log D2) |
+| A4 | map, notes | `negation-al-m` | major | The negation rule gave wrong 1sg forms. The present-future 1sg negative is አል- … -ም (አልሄድም, አላውቅም), not አይ-, and it differs from the 3sg past negative አልሄደም only by the last letter's order. | applied |
+| A5 | map, notes | `polite-you-ersso`, `possessive-suffixes`; G29 | major | Polite እርስዎ was called "plural-like". It takes 3rd-person-plural agreement, the copula ነዎት and the possessive -ዎ, not the 2pl forms. The notes claimed fr and hi transfer the T/V idea well, but vous and आप are 2pl in form, so the predictable error is 2pl agreement. The possessive list lacked -ዎ. | applied (log D10) |
+| A6 | map, notes | `past-copula-neber`, `copula-new`, `possibility-yichalal`, `hopes-plans-ambitions`; G1, G7 | major | ሆነ as the copula's future, infinitive and "become" (ይሆናል, መሆን, ሆኗል) had no home. ይሆናል sat only under "probably", which contradicted the G7 row. | applied |
+| A7 | notes, map | `ethiopian-time-and-calendar` | minor | Off-by-one Ethiopian hour: the notes said the day starts at about 6 a.m. as "hour 1". 7 a.m. is 1 o'clock; 6 a.m. is 12 o'clock. | applied |
+| A8 | map, notes | `past-copula-neber`, `object-suffixes-on-verbs`, `script-ethiopic-numerals`, `present-future-imperfective` | minor | (a) ነበር inflects as copula or existential but is invariant as an auxiliary; (b) "her" is -(ኣ)ት; (c) Ethiopic numerals are multiplicative-additive, not additive; (d) the imperfective ending is -al with he, -allähu with I. | applied |
+| A9 | map, notes | `script-derived-rows`, `script-irregular-forms`, map Confusables | minor | The derived-row pairs omitted ጠ/ጨ. The irregular-forms block in the notes ("third and fourth orders") did not match the map (second-order ሩ, ፉ). | applied |
+| A10 | map, notes §3 (now phonology/am.md) | map inventory notes, Reading aids item 1, judgement call 3 | minor | The romanisation used ə for the sixth order while the inventory glossed the first-order ä as "(ə)". That blurs the very ä/ɨ contrast `seven-vowels-am` teaches. | applied |
+| A11 | map, notes | `prepositions-and-postpositions-am` | minor | The comitative ከ- … ጋር ("with") was missing from the A1 frames. | applied |
+| A12 | map, notes | `religious-everyday-formulas` | minor | The map said the shown formula is "used by Christians and Muslims", the notes "by Christians". The shown formula is Christian; the faith-neutral ተመስገን was missing. | applied |
+| A13 | map, notes | `want-and-can`, `present-progressive-eye`, `compound-verbs-ale`, `possibility-yichalal`, `past-copula-neber` | minor | Some map example forms were clauses, not labels (መሄድ እፈልጋለሁ, እየሄደ ነው, ዝም አለ, ሊሆን ይችላል, ሄዶ ነበር). Fixed social formulas may stay. | applied (log D1) |
+| A14 | map, notes §4 (now frequency/am.md) | map Dialect section, `regional-accents`, `regional-varieties-recognition-am`; normalisation rule 2 | minor | The taught model is "Addis Ababa and Shewa speech", yet Shewa was listed among recognition-only regional varieties. The ኸ→ሀ fold also folds ኧ of interjections; acceptable for counting, not for grading reading. | applied |
+| A15 | map, notes §5 | map "Reference descriptions" | minor | Level placements rest on memory only; no published learner sequence (Leslau 2000 lesson order, FSI/DLI, the Ethiopian MoE L2 syllabus) is named as an open check. | applied (open check logged as owner row O2) |
 
-**Reviewer A overall:** sound in most places: the fidel facts, the inventory, the core A1
-morphology, the Ethiopian clock and calendar examples and most of the nine additions. Two
-blockers teach false grammar (A1, A2), and four majors (A3–A6). Not PASS from A's side until
-A1–A6 are resolved. All of A's grammar judgements are [I].
+## Reviewer B (pedagogy and completeness)
 
-## 2. Reviewer B: learning design and evidence
+Reviewer B re-checked on 9 Dec 2026: `validate.py` (OK; 218 concepts; can-dos covered); the 218
+notes blocks against the map (one per id, in order, level and category matching); the 103 shared
+ids of `can-do.md` §2; the unfiltered FineWeb-2 `amh_Ethi` test file, re-counted (3,973
+documents, 1,810,902 tokens); the 25 WAXAL `amh` parquet files; FrequencyWords (no `2018/am`,
+404, with a 200 control for fr) and wordfreq (no Amharic); and the licences at the source [V]:
+the FineWeb-2 README (`license: odc-by`, plus the Common Crawl terms), ODC-By 1.0 §4.2–4.4, the
+Common Crawl terms of use (last updated 7 March 2024) §1–3, and the WAXAL README (Digital
+Umuganda, including Amharic: `CC-BY-SA-4.0`). Overall: the structure is sound and the evidence
+tags mostly honest; every [V] item was reproducible; FAIL from B's side until B1–B9 were resolved
+(no blockers, nine majors).
 
-Reviewer B re-checked these today:
-- `validate.py` (OK; 218 concepts; can-dos covered);
-- the 218 notes blocks against the map (one per id, in order, level and category matching);
-- the 103 shared ids of `can-do.md` §2;
-- the unfiltered FineWeb-2 `amh_Ethi` test file, re-counted (3,973 documents, 1,810,902 tokens;
-  the notes' filtered figures sit slightly below, as expected);
-- the 25 WAXAL `amh` parquet files exist; FrequencyWords has no `2018/am` file (404, with a 200
-  control for fr); wordfreq has no Amharic;
-- licences, re-fetched at the source [V]:
-  - the FineWeb-2 README (`license: odc-by`, plus the Common Crawl terms);
-  - ODC-By 1.0 §4.2–4.4;
-  - the Common Crawl terms of use (last updated 7 March 2024), §1–3;
-  - the WAXAL README (Digital Umuganda, including Amharic: `CC-BY-SA-4.0`).
+| # | file | concept or section | severity | finding | outcome |
+|---|---|---|---|---|---|
+| B1 | map, notes §4–§5 (now frequency/am.md) | map "Vocabulary targets"; frequency plan; open question 1 | major | The notes make spam-filtered FineWeb-2 the primary ranking source, but the map's "Vocabulary targets per level" still said web text is "never the ranking source", and the map's revision note did not mention the change. §5 Q1 named only the brief. | applied (the choice itself: log D7, M1) |
+| B2 | notes §4 (now frequency/am.md) | frequency plan | major | The source choice measured only WAXAL (the one share-alike spoken set) and never assessed the CC BY candidates already listed: Leyu, BDU, the public-domain VOA archive, and the CC BY learner texts (ASb, Global Storybooks, StoryWeaver). None appeared even under "Not chosen". | applied (in part; remainder logged, see log D5) |
+| B3 | notes §4 (now frequency/am.md) | frequency plan | major | Licence mixing: the A1 band was "FineWeb-2 re-weighted by WAXAL", while WAXAL was "server-side only" and a bundled FineWeb-2 rank table was planned. A bundled WAXAL-influenced table cannot meet both CC BY-SA §3(b) and ODC-By §4.2(a)/§4.4. | applied |
+| B4 | map, notes | `script-reading-fluency`, `script-remaining-rows`, `script-irregular-forms`, `script-ejective-letters`, `script-punctuation`, `script-handwriting-strokes`, `script-keyboard-input` | major | The reading gate was undefined ("threshold to be tuned"), and six A1 script concepts sat outside its prerequisite closure, including `script-ejective-letters`. A learner could finish A1 without proving ejective against plain. `non-latin-foundation.md` §2.4 already fixes the gate. | applied |
+| B5 | notes | §2 preamble; `numbers-time`, `seven-vowels-am`, `gemination-contrast`, `labialised-consonants-am` | major | Mastery notes asked for evidence the app cannot record: "typed in fidel or spoken" in the default, "one spoken price", "an intelligible repeat", including for gemination, which no recogniser outputs. The two-day rule was never mentioned. | applied |
+| B6 | notes | §2 preamble; `greetings-politeness`, `everyday-transactions`, `polite-you-ersso` and others | major | Mastery was never described for the feed path. Many criteria need multi-turn Talk scenes ("a full exchange with an elder", "completing a purchase", "polite forms throughout a role play"). | applied (in part; remainder logged, see log D6 and O9) |
+| B7 | map, notes | `frequentative-stems`, `amharic-english-mixing`, `religious-everyday-formulas`, `idioms`, `proverbs-and-references`, `ideophones-and-expressive-verbs`, `irony-and-understatement`, `ejectives-in-connected-speech` | major | The notes gave recognition-only mastery to more concepts than the map's list of nine. Under `MasteryRule`, `frequentative-stems` could never be mastered. | applied (log D8) |
+| B8 | notes | `summarising-a-short-text`, `polite-disagreement`, `debate-and-persuasion`, `storytelling-and-anecdote`, `building-consensus`, `managing-online-friction`, `fine-modification`, `self-repair-and-restructuring`, `connotation-and-nuance` | major | B2–C2 criteria could not be checked: "rated polite", "rated effective", "rated engaging", "one rated success", "fluent repair", "gist", "mastery is 80%", with no item type, rubric or grader, while Amharic LLM quality is unvalidated (brief §5). | applied (grader validation: owner row O3) |
+| B9 | map, notes | `ethiopian-time-and-calendar`, `days-months-seasons`, `relaying-simple-information` | major | Calendar arithmetic gated basic A1 concepts: `days-months-seasons` (a base id) and `relaying-simple-information` depend on `ethiopian-time-and-calendar`, whose mastery was converting time and date both ways. Weekday names need none of it. | applied (in part; remainder logged, see log D4) |
+| B10 | map, notes | `introducing-yourself`, `obligation-allebet`, `greetings-politeness`, `topic-and-discourse-clitics-am` | minor | Concepts used morphology their prerequisites did not include: `introducing-yourself` (ስሜ, ከ-), `obligation-allebet` (-ብ-, ያስፈልገኛል), and the A1 greetings' -ስ "and you?" (taught at B1). | applied |
+| B11 | map | `seven-vowels-am`, `ejective-consonants`, `gemination-contrast`, `labialised-consonants-am` | minor | "Sound first" was reversed in the prerequisites: the sound concepts depend on their script concepts, so heritage learners who hear but cannot read are held back. | rejected (see log) |
+| B12 | notes §4 (now frequency/am.md) | licence obligations | minor | Licence conclusions right, wording incomplete: the planned notice lacked the §4.3 "available under this License" wording; "no share-alike" needed the §4.2(a)/§4.4 qualifier for a conveyed derivative database; only the Common Crawl introduction had been read (B read §1–3: no non-commercial term; crawled content stays the originator's responsibility). | applied |
+| B13 | notes, map | `past-copula-neber`, `greetings-politeness` | minor | New clause-length chunks in the notes: ሄዶ ነበር (constructed) and ደህና ነኝ (a full sentence copied from the map). | applied (log D1) |
+| B14 | notes §4 (now frequency/am.md) | WAXAL reading | minor | "Picture-description speech" was tagged [V computed] but is an inference from counts; the WAXAL card calls the set "transcribed natural speech". The counts themselves re-checked fine. | applied (protocol check: owner row O4) |
 
-| # | Severity | Finding (summary) | Concept ids / place |
-|---|---|---|---|
-| B1 | major | The notes make spam-filtered FineWeb-2 the primary ranking source, but the map's "Vocabulary targets per level" still said web text is "never the ranking source", and the map's revision note did not mention the change. §5 Q1 named only the brief. | map "Vocabulary targets"; notes §4, §5 Q1 |
-| B2 | major | The source choice measured only WAXAL (the one share-alike spoken set) and never assessed the CC BY candidates already listed: Leyu, BDU, the public-domain VOA archive, and the CC BY learner texts (ASb, Global Storybooks, StoryWeaver). None appeared even under "Not chosen". | notes §4 |
-| B3 | major | Licence mixing: the A1 band was "FineWeb-2 re-weighted by WAXAL", while WAXAL was "server-side only" and a bundled FineWeb-2 rank table was planned. A bundled WAXAL-influenced table cannot meet both CC BY-SA §3(b) and ODC-By §4.2(a)/§4.4. | notes §4 |
-| B4 | major | The reading gate was undefined ("threshold to be tuned"), and six A1 script concepts sat outside its prerequisite closure, including `script-ejective-letters`. A learner could finish A1 without proving ejective against plain. `non-latin-foundation.md` §2.4 already fixes the gate. | `script-reading-fluency`, `script-remaining-rows`, `script-irregular-forms`, `script-ejective-letters`, `script-punctuation`, `script-handwriting-strokes`, `script-keyboard-input` |
-| B5 | major | Mastery notes asked for evidence the app cannot record: "typed in fidel or spoken" in the default, "one spoken price", "an intelligible repeat", including for gemination, which no recogniser outputs. The two-day rule was never mentioned. | notes §2 preamble; `numbers-time`, `seven-vowels-am`, `gemination-contrast`, `labialised-consonants-am` |
-| B6 | major | Mastery was never described for the feed path. Many criteria need multi-turn Talk scenes ("a full exchange with an elder", "completing a purchase", "polite forms throughout a role play"). | notes §2 preamble; `greetings-politeness`, `everyday-transactions`, `polite-you-ersso` and others |
-| B7 | major | The notes gave recognition-only mastery to more concepts than the map's list of nine: `frequentative-stems`, `amharic-english-mixing`, `religious-everyday-formulas`, `idioms`, `proverbs-and-references`, `ideophones-and-expressive-verbs`, `irony-and-understatement`, `ejectives-in-connected-speech`. Under `MasteryRule`, `frequentative-stems` could never be mastered. | as listed |
-| B8 | major | B2–C2 criteria could not be checked: "rated polite", "rated effective", "rated engaging", "one rated success", "fluent repair", "gist", "mastery is 80%", with no item type, rubric or grader, while Amharic LLM quality is unvalidated (brief §5). | `summarising-a-short-text`, `polite-disagreement`, `debate-and-persuasion`, `storytelling-and-anecdote`, `building-consensus`, `managing-online-friction`, `fine-modification`, `self-repair-and-restructuring`, `connotation-and-nuance` |
-| B9 | major | Calendar arithmetic gated basic A1 concepts: `days-months-seasons` (a base id) and `relaying-simple-information` depend on `ethiopian-time-and-calendar`, whose mastery was converting time and date both ways. Weekday names need none of it. | `ethiopian-time-and-calendar`, `days-months-seasons`, `relaying-simple-information` |
-| B10 | minor | Concepts used morphology their prerequisites did not include: `introducing-yourself` (ስሜ, ከ-), `obligation-allebet` (-ብ-, ያስፈልገኛል), and the A1 greetings' -ስ "and you?" (taught at B1). | `introducing-yourself`, `obligation-allebet`, `greetings-politeness`, `topic-and-discourse-clitics-am` |
-| B11 | minor | "Sound first" was reversed in the prerequisites: the sound concepts depend on their script concepts, so heritage learners who hear but cannot read are held back. | `seven-vowels-am`, `ejective-consonants`, `gemination-contrast`, `labialised-consonants-am` |
-| B12 | minor | Licence conclusions right, wording incomplete: the planned notice lacked the §4.3 "available under this License" wording; "no share-alike" needed the §4.2(a)/§4.4 qualifier for a conveyed derivative database; only the Common Crawl introduction had been read (B read §1–3: no non-commercial term; crawled content stays the originator's responsibility). | notes §4 |
-| B13 | minor | New clause-length chunks in the notes: ሄዶ ነበር (constructed) and ደህና ነኝ (a full sentence copied from the map). | `past-copula-neber`, `greetings-politeness` |
-| B14 | minor | "Picture-description speech" was tagged [V computed] but is an inference from counts; the WAXAL card calls the set "transcribed natural speech". The counts themselves re-checked fine. | notes §4 |
-
-**Reviewer B overall:** the structure is sound and the evidence tags are mostly honest; every
-[V] item was reproducible today and the licence facts are right at the source. The weaknesses
-are in learning design and the frequency plan. FAIL from B's side until B1–B9 are resolved (no
-blockers, nine majors).
+**Counts:** 29 findings (A: 2 blockers, 4 majors, 9 minors; B: 9 majors, 5 minors). Outcomes:
+**28 applied** (25 in full; B2, B6 and B9 in part, the remainders logged as rows D4, D5, D6 and
+O9), **1 rejected** (B11, logged as D3 with status `owner`), 0 left to the owner as findings.
+Owner decisions arising from the review are log rows with status `owner`.
 
 ---
 
-## 3. Resolution table
+## Disagreement log
+
+Every point where the reviewers, the author or the resolver disagreed (D1–D10), every open item of
+the interim verdict (O1–O9, now owner rows) and the migration's owner questions (M1, M2). Each
+`owner` row is also a judgement call in the map (`docs/curriculum/am.md`, "Judgement calls to
+verify", calls 13–26).
+
+| # | topic | reviewer A | reviewer B | resolution | reason | status |
+|---|---|---|---|---|---|---|
+| D1 | Fixed greeting formulas as examples (A13 vs B13) | Fixed social formulas such as ደህና ነኝ may stay as lexicalised chunks | ደህና ነኝ is a full sentence; describe it by label | For B on ደህና ነኝ (now "ደህና + copula 1sg"); single-unit formulas not clause-shaped in use (ጤና ይስጥልኝ, እንኳን … as a label, እግዚአብሔር ይመስገን) stay as attested citation formulas *(judgement)* | The no-invented-sentences rule; attested formulas are quoted, not authored | resolved |
+| D2 | How to fix the conditionals (A3) | Re-level `hypothetical-conditional-bi` to A2, or at least add ቢ- recognition to `conditional-ke` | (no finding) | Re-levelled to A2 with a revision note; the author had ቢ- at B1 as "hypothetical" | Recognition-only at A2 would leave the most frequent "if" unproduced for a whole level | resolved |
+| D3 | Sound concepts gated by script (B11, rejected) | (no finding) | Remove the script prerequisites from the four sound concepts, or invert them | Not changed: removal is outside the interim pass's permitted edits (add, re-level, re-describe, add prerequisites) and inversion creates cycles; the planner may schedule listening items as practice before the script concept is proved | An owner decision on removing prerequisites, or an engine rule that lets listening practice run ahead (map call 13) | owner |
+| D4 | Calendar prerequisite (B9, in part) | (no finding) | Remove `ethiopian-time-and-calendar` as a prerequisite of `days-months-seasons`, and lighten its A1 mastery | Lightened only (A1 reads a clock time and recognises a date; conversion moved to A2 `invitations-and-arrangements`); prerequisite kept | Prerequisites could be added, not removed, in that pass; the overload is gone; the owner may drop the prerequisite (map call 14) | owner |
+| D5 | Spoken check columns (B2, in part) | (no finding) | Check Leyu and BDU licences and count them; add storybook counts | Licences checked (`cc-by-4.0` [V]) and columns named in `frequency/am.md`; counting not done | A measurement job: count Leyu, BDU and the CC BY storybooks and compare top-1,000 with FLEURS and FineWeb-2 before the A1–A2 bands are frozen (map call 15) | owner |
+| D6 | Feed evidence depth (B6, in part) | (no finding) | A feed line in each block where it differs, and Talk-scene markers | A default in the notes preamble plus markers and lines in the edited blocks; the migrated **Teach and prove** field holds them | The default is countable and matches `MasteryRule`; per-entry refinement is content authoring (O9) | resolved |
+| D7 | Interim primary ranking source (author vs brief §2.1; B1) | (no finding) | Filtered FineWeb-2 is acceptable only if the map says the same and licence mixing is fixed | Map and notes made to agree and the licence split fixed (B3); after the migration FLEURS `am_et` is the primary and FineWeb-2 a companion (M1) | The brief says web text is "never the ranking source"; the owner confirms the role of FineWeb-2 and updates the brief (map call 16) | owner |
+| D8 | Recognition-only or recall (B7) | (no finding) | Either give recall or productive evidence, or add to the recognition-only list | Per concept: recognition-only for `frequentative-stems` (forms unverified) and `religious-everyday-formulas` (never required); recall for the six others | Every concept now has a path `MasteryRule` can book | resolved |
+| D9 | Evidentials (A2 vs the author's G23 row) | Converb + ኖረ is an inferential/mirative strategy | (no finding) | For A: the G23 row names two evidential strategies (converb + ኖረ, reportative አሉ); "no evidential morphology" stays true | The author's "no evidential system" left the inferential homeless | resolved |
+| D10 | Polite-you transfer (A5 vs the author) | fr and hi predict 2pl agreement errors | (no finding) | For A in the notes and the map's fr and hi contrast notes; the author had said es, fr, pt-BR, hi transfer the T/V idea well | vous and आप are 2pl in form; እርስዎ takes 3pl | resolved |
+| O1 | Grammar corrections rest on AI memory [I] | ሳ- without -ም; converb + ኖረ against + ዐወቀ; ቢ- as the general if and ቢ- … ኖሮ … ነበር; 1sg አል-; polite 3pl with ነዎት and -ዎ; ሆነ as suppletive copula; multiplicative numerals; ጠ/ጨ and the irregular-form list | Condolence formulas, verb type labels, the clitics -ስ and -ማ (from the author's open questions) | Read Leslau 1995 or 2000 at the page before content is written on these | No source was opened; AI only (map call 17) | owner |
+| O2 | Level order against a published learner sequence (A15) | Leslau 2000 lesson order, FSI/DLI, the Ethiopian MoE L2 syllabus | — | Order stays *(judgement)* until one is opened and cited [V] | Nothing was opened (map call 18) | owner |
+| O3 | Amharic grader validation for the B2–C2 criteria (B8) | — | The criteria are checklists; the grader is unvalidated for Amharic | Validate the frontier-model grader against a small hand-checked set (two models agreeing) before these criteria count | Brief §5 puts Amharic LLM quality at the tier-3 process (map call 19) | owner |
+| O4 | WAXAL collection protocol (B14) | — | The card says "transcribed natural speech"; the counts suggest prompted description | Read the WAXAL paper's protocol | Inference from counts only (map call 20) | owner |
+| O5 | Counsel questions | — | ODC-By with CC BY-SA in one derived database; whether any rank table ships | Listed in `frequency/am.md`, Licence obligations; with the HornMorpho GPL-3.0 server-only reading (licence file not opened) and Leyu provenance | Legal reading needs counsel (map call 21) | owner |
+| O6 | FE-21 recognition-only exemption | — | Two grammar ids need it (`geez-and-archaic-forms-recognition`, `frequentative-stems`) | `recognitionOnlyIds` must list all 11 recognition-only ids when Amharic is wired | Owner's FE-21 decision (map call 22) | owner |
+| O7 | Curriculum index counts | — | — | `docs/curriculum/README.md` should read am 219 (71/48/36/27/21/16), not 209 | Out of scope for this session (file owned elsewhere) (map call 23) | owner |
+| O8 | Author's open questions | Neither reviewer objected to the questions | — | Answering negative yes/no questions; intonation contours; the timing of strong language; Leipzig (unverified); the map's judgement calls 1–12; a paid linguist review (not assumed) | Need a published source or an owner decision (map call 24) | owner |
+| O9 | Per-entry feed lines and Talk-scene markers (B6/D6) | — | Wanted in every phrasing and register entry | Category default applies until entries are refined by hand | Content-authoring scope (map call 25) | owner |
+| M1 | Frequency primary licence under the standard (migration) | — | — | FineWeb-2's ODC-By 1.0 allows commercial use and has no ND term but is not in `STANDARD.md` §2.4's allowed set; FLEURS `am_et` (CC BY 4.0, read today) is the primary and FineWeb-2 a companion for ranks past ~300, pending the owner: add `odc-by-1.0` to the allowed set, accept it as a companion, or wait for the pool | The suite's licence rule; no source was dropped (map call 16) | owner |
+| M2 | New concept `confusable-verbs-am` (migration) | — | — | Added at B1 for the domain `v-confusable-verbs`, which had no concept; its pairs and the forms ወሰደ, አመጣ, ዐወቀ, ተዋወቀ are [I] | Not seen by either reviewer; verify the pairs before content is written (map call 26) | owner |
+
+---
+
+## Post-review changes (migration)
+
+Substantive changes made on 9 December 2026 while migrating to `STANDARD.md`, which neither
+reviewer saw. No concept id was renamed, re-levelled or removed; `validate.py` reports OK with
+219 concepts.
+1. **Map coverage block.** `## Completeness checklist` added to `docs/curriculum/am.md` with a row
+   for each of the 65 domains of `STANDARD.md` §3.3 and seven `specific` rows, built from the
+   interim §1 table (kept beneath the block). No domain is `n/a` and none needs `late:`. Domains
+   the interim checklist did not name were mapped to existing concepts with an [I] note:
+   `g-adverbs` (no adverb suffix; manner by a word + አለ, frequency words, preverbal position),
+   `g-future-anteriority` (ከ- + perfective), `g-sequence-of-tenses` (none: relative tense from the
+   main verb), `g-mood-full` (እንዲ- against እንደ-), `g-case-system` (only accusative -ን and
+   genitive የ-).
+2. **One concept added:** `confusable-verbs-am` (B1, vocabulary; prerequisites `common-verbs`,
+   `verb-types-and-irregular-verbs-am`; can-do `cando.b1.vocabulary`), because
+   `v-confusable-verbs` had no concept. Counts 218 → 219, B1 35 → 36, vocabulary 45 → 46,
+   level-up 184 → 185. Its forms are [I] except ሄደ (FineWeb-2) and ወጣ, ገባ (FLEURS) [V-att]. Owner
+   row M2.
+3. **Notes restructured** to the five fields. The interim fields were carried over without loss
+   (mapping in the notes header). **New text:** the **Pitfalls** of the vocabulary,
+   pronunciation, phrasing and register entries that had no errors line, and of `reciprocal-stems`
+   and `by-doing-be-me` (from the map's contrast notes where one exists, otherwise [I]); a
+   **Form** line naming the prerequisites' frames for phrasing and register entries that had no
+   frame line; the **Sources** field of every entry (quoting the map row's sources and example
+   forms, with the map's [M-att] quoted as [V-att: FineWeb-2 sample, via map]); the level rank
+   band in each vocabulary **Form**.
+4. **Frequency primary changed** from FineWeb-2 (ODC-By 1.0) to FLEURS `am_et` (CC BY 4.0) to
+   meet the standard's licence rule; FineWeb-2 is kept as a companion pending the owner (M1). The
+   CC BY 4.0 legal code, the FLEURS card and its commit, and ODC-By §3.1 were read today [V]; the
+   FLEURS `am_et` transcripts were downloaded and counted (1,922 sentences, 31,914 tokens)
+   [V computed]. Proposed band edges `[500, 1_000, 2_000, 3_000, 5_000, 7_500, 10_000]` are new
+   *(judgement)*. The map's "Vocabulary targets per level" method was rewritten to match.
+5. **Phonology file.** IPA consonant and vowel tables and the allophone rules transcribed today
+   from Wikipedia's *Amharic* "Phonology" section, which cites Hayward and Hayward (1999) [V,
+   secondary]. They add what the interim notes did not say: /b/ → [β̞] between sonorants, /sʼ/
+   mostly [tsʼ], the tap/trill split by gemination, fronting and rounding of the central vowels,
+   and the article's "no consensus on stress". The labialised h of `labialised-consonants-am` is
+   not in the source table and is flagged [I]. The **Common errors** and **Minimal pairs** lines
+   of the 34 pronunciation entries are new (map contrast notes or [I]); "Speech technology notes"
+   adds numbers, abbreviations and loanwords as "not measured".
+6. **Map judgement calls 13–26** added for the owner rows above, a migration revision note in the
+   map header, and the FLEURS and Wikipedia readings added to the map's Sources.
+7. **Blockers:** none outstanding. A1 and A2 were applied in the interim pass; the migration did
+   not reopen them.
+
+---
+
+## Interim resolution table (9 Dec 2026, kept verbatim)
 
 | Finding | Decision | What changed | Why |
 |---|---|---|---|
@@ -148,26 +251,7 @@ blockers, nine majors).
 
 ---
 
-## 4. Disagreement log
-
-| # | Topic | Positions | Outcome |
-|---|---|---|---|
-| D1 | Fixed greeting formulas as examples (A13 vs B13) | **A:** fixed social formulas such as ደህና ነኝ may stay as lexicalised chunks. **B:** ደህና ነኝ is a full sentence; describe it by label. | **Resolved for B** on ደህና ነኝ (now "ደህና + copula 1sg"). Single-unit formulas that are not clause-shaped in use (ጤና ይስጥልኝ, እንኳን … as a label, እግዚአብሔር ይመስገን) stay as attested citation formulas *(judgement)*. |
-| D2 | How to fix the conditionals (A3) | **A:** re-level `hypothetical-conditional-bi` to A2, or at least add ቢ- recognition to `conditional-ke`. **Author:** ቢ- at B1 as "hypothetical". | **Resolved: re-levelled to A2** with a Revision note. Recognition-only at A2 would leave the most frequent "if" unproduced for a whole level. |
-| D3 | Sound concepts gated by script (B11, rejected for this pass) | **B:** remove the script prerequisites from the four sound concepts, or invert them. **Resolver:** removal is outside the permitted edits (add, re-level, re-describe, add prerequisites); inversion creates cycles. | **Open.** Settled by an owner decision on removing prerequisites, or by an engine rule that lets listening practice run ahead of prerequisites. Logged in notes §5 item 12. |
-| D4 | Calendar prerequisite (B9, partly) | **B:** remove `ethiopian-time-and-calendar` as a prerequisite of `days-months-seasons`, and lighten its A1 mastery. **Resolver:** lighten only; keep the prerequisite. | **Partly settled.** The overload is gone (A1 asks reading a clock time and recognising a date). **Open:** the owner may drop the prerequisite (notes §5 item 17). |
-| D5 | Spoken check columns (B2, partly) | **B:** check Leyu and BDU licences today and count them, add storybook counts. **Resolver:** licences checked and recorded, columns named; counting not done in this pass. | **Open:** the counts and the top-1,000 comparison (notes §5 item 14). |
-| D6 | Feed evidence depth (B6, partly) | **B:** a feed line in each block where it differs, and Talk-scene markers. **Resolver:** a default in the preamble plus markers and lines in the edited blocks. | **Partly accepted.** The default is countable and matches `MasteryRule`; the rest is content-authoring work. |
-| D7 | Interim primary ranking source (author vs brief §2.1; B1) | **Brief:** spoken first; web text "never the ranking source". **Author:** filtered FineWeb-2 as interim primary, since WAXAL looks like prompted description speech. **B:** acceptable only if the map says the same and licence mixing is fixed. | **Partly settled:** map and notes now agree, and the licence split is fixed (B3). **Open:** the owner confirms the choice and updates the brief (notes §5 item 1). |
-| D8 | Recognition-only or recall (B7) | **B:** either give recall/productive evidence or add to the recognition-only list. | **Resolver chose per concept:** recognition-only for `frequentative-stems` (forms unverified) and `religious-everyday-formulas` (never required); recall for the six others. |
-| D9 | Evidentials (A2 vs the author's G23 row) | **Author:** "no grammatical evidential system". **A:** converb + ኖረ is an inferential/mirative strategy. | **Resolved for A:** the G23 row now names two evidential strategies; "no evidential morphology" stays true. |
-| D10 | Polite-you transfer (A5 vs the author) | **Author:** es, fr, pt-BR, hi transfer the T/V idea well. **A:** fr and hi predict 2pl agreement errors. | **Resolved for A** in the notes and the map's fr and hi contrast notes. |
-
-Only one finding (B11) was rejected, and only for this pass; it is logged above as open.
-
----
-
-## 5. Verdict
+## Interim verdict (9 Dec 2026, kept verbatim)
 
 **PASS WITH OPEN ITEMS.** Both blockers (A1, A2) and all four of Reviewer A's majors (A3–A6) are
 fixed in `docs/curriculum/am.md` and `docs/curriculum/notes/am.md`. Six of Reviewer B's nine
@@ -177,15 +261,15 @@ level-up), the notes have 218 blocks, and `validate.py` reports OK. Both reviewe
 resolver were AI. **No native speaker checked this work.**
 
 **Open items:**
-1. **(open major, B2)** Count the CC BY check columns: Leyu and BDU transcripts (spoken) and the
+1. **(was open major, B2)** Count the CC BY check columns: Leyu and BDU transcripts (spoken) and the
    ASb, Global Storybooks and StoryWeaver Amharic texts (learner). Compare their top-1,000 with
    filtered FineWeb-2 before the A1–A2 bands are frozen.
-2. **(open major, B1/D7)** The owner confirms filtered FineWeb-2 as the interim primary ranking
+2. **(was open major, B1/D7)** The owner confirms filtered FineWeb-2 as the interim primary ranking
    source and updates `docs/languages/am.md` §2.1.
-3. **(open major, B9/D4)** The owner decides whether to drop `ethiopian-time-and-calendar` as a
+3. **(was open major, B9/D4)** The owner decides whether to drop `ethiopian-time-and-calendar` as a
    prerequisite of `days-months-seasons`. The A1 overload is already removed through mastery
    evidence.
-4. **(open, B6/D6)** Per-block feed lines and Talk-scene markers for the phrasing and register
+4. **(was open, B6/D6)** Per-block feed lines and Talk-scene markers for the phrasing and register
    blocks not edited in this pass.
 5. **Grammar corrections rest on AI memory [I].** These need a reading of Leslau 1995 or 2000 at
    the page:
@@ -219,3 +303,5 @@ resolver were AI. **No native speaker checked this work.**
     - Leipzig (unverified);
     - the map's judgement calls 1–12;
     - a paid linguist review, which is an owner decision and is not assumed.
+
+The interim open items 1–13 above are now the owner rows of the Disagreement log (D3, D4, D5, D7, O1–O9).

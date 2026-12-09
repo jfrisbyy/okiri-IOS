@@ -1,13 +1,39 @@
-# Twi (tw): reviews, resolution and verdict
+```gate
+language: tw
+reviewer_a: workflow reviewA:tw 2026-12-09 (linguistic accuracy, interim pass)
+reviewer_b: workflow reviewB:tw 2026-12-09 (pedagogy and completeness, interim pass)
+independent: yes
+findings_a: 16
+findings_b: 14
+applied: 30
+rejected: 0
+owner: 11
+open: 0
+```
 
-**Status:** resolver's file, session 8 (languages B), 9 December 2026. Written to the standard
-in `docs/curriculum/notes/README.md` §4. Files reviewed and resolved:
-`docs/curriculum/tw.md` (the map) and `docs/curriculum/notes/tw.md` (the teaching notes).
+# Twi (tw): reviews and disagreement log
 
-**Who reviewed.** Both reviewers were AI. Each worked without seeing the other's findings. **No
-native speaker of Twi and no Akan linguist checked any of this work, and none is promised.**
-Where the AI reviewers and the resolver could not settle a point, it is logged below as open,
-not hidden.
+**Status:** resolver's file, session 8 (languages B), 9 December 2026, migrated the same day to
+`docs/languages/STANDARD.md` §2.6. The two reviews and the resolution were run on the interim
+files (`docs/curriculum/tw.md` and the interim `docs/curriculum/notes/tw.md`, written to
+`docs/curriculum/notes/README.md` §4). The migration moved their content into the five standard
+files: map, `notes/tw.md`, `phonology/tw.md`, `frequency/tw.md` and this file. In the tables
+below, "file" names where the finding applied at review time and, in brackets, where that text
+lives now. Every original finding is kept with its wording; the interim resolution table is kept
+in full under "Resolution detail".
+
+**Reviewers.** Reviewer A (linguistic accuracy) and reviewer B (learning design and evidence)
+were separate AI agent runs, each given the language's files and the cited references, never
+the other's findings. The resolver was a third pass. **No native speaker of Twi and no Akan
+linguist checked any of this work, and none is promised.** Where the AI reviewers and the
+resolver could not settle a point, it is logged below with status `owner`, not hidden ("open" in
+the interim file); every `owner` row is also a numbered item in the map's "Judgement calls to
+verify" (items 13–24).
+
+**Outcome counts.** 30 findings (A 16, B 14); all 30 applied (B2, B10 and B11 in part, with the
+remainder as `owner` rows 5 and 9); none rejected. No finding was a blocker, so no concept is
+marked pending. The interim verdict was "PASS WITH OPEN ITEMS"; the migration turned each open
+item into an `owner` row.
 
 **What the resolver checked independently today**, so that decisions do not rest on the
 reviewers' word alone:
@@ -39,30 +65,30 @@ reviewers' word alone:
 
 ---
 
-## Reviewer A: linguistic accuracy
+## Reviewer A (linguistic accuracy)
 
 Reference inventory used: none opened. Judgements were made from the reviewer's knowledge of
 Dolphyne 1988, Osam 1994/2004, Boadi 2005, Saah, Kügler's Akan intonation work and the FSI
 *Twi Basic Course* order [I]. No CEFR-aligned inventory for Twi exists [I].
 
-| # | Severity | Where | Finding |
-|---|---|---|---|
-| A1 | major | map `consecutive-clauses`, `serial-verbs-basic`, `aspect-choice-in-narrative`, `narrative-consecutive-chains`; notes | The consecutive marker is described the wrong way round. After a past first verb every verb carries the past (correct, not an error); consecutive *a-* goes on non-initial verbs after a future, progressive or other non-past first verb. The notes list correct behaviour as an error, and *a-* is never taught at A2. |
-| A2 | major | map and notes `past-and-perfect-negation` | The description omits the core fact: negative past = *a-* + nasal + root; negative perfect = nasal + root + completive vowel (Asante *-eɛ*). Prefix and suffix swap relative to the positive forms. |
-| A3 | major | map `future-negative`, `negation-nasal-prefix`; notes | *re-* + nasal is also the ordinary negative progressive; no concept or note says so. |
-| A4 | major | map A1 grammar; notes §1 G2/G3 | No concept for possession between two nouns (possessor + possessed, no linker, tonal change). |
-| A5 | major | map A2/B1 grammar; notes §1 G6/G8 | Clause-initial *na* as a past-time marker for states and the progressive is missing. |
-| A6 | major | map `question-intonation`, `yes-no-questions`; notes | Question melody unspecified; invites an English-style rise. Akan polar questions use a final low or falling pitch with lengthening. |
-| A7 | major | map revision note, `posture-verbs-location`, A2 placement notes; notes | Raw word-form counts cannot show that *gyina*, *si*, *te*, *hyɛ* are used as posture verbs or that they "dominate" scenes; they are homographs, and the corpus is picture description. |
-| A8 | minor | map and notes `independent-pronouns` | *ɔno* for things is wrong; *ɛno* (or nothing) for inanimates. |
-| A9 | minor | map and notes `demonstratives-yi-saa` | *saa* is "so, such, like that", not plain "that"; the distal is *no* after the noun or *ɛno* alone. |
-| A10 | minor | map `subject-pronoun-prefixes`; notes | 3pl *wɔ-* is written *wo-* before advanced-root verbs, identical to 2sg *wo-*; tone only tells them apart. Grading must know. |
-| A11 | minor | map `two-level-tones`, `syllabic-nasals` | Downstep missing at A1; syllabic nasals take the place of articulation, not the place, of the next consonant. |
-| A12 | minor | notes `yes-no-questions`, §3.4 | The inference "intonation carries most questions" from 8 *anaa* tokens is invalid in a monologue corpus with almost no questions. |
-| A13 | minor | map example cells | Composed [I] phrases and clauses remain (*wɔ pon no so*, *me bo afu*, *me nua*, *me dea*), and single inflected verbs are punctuated as sentences. |
-| A14 | minor | map A1 placement notes, `simple-online-posts` | `cando.a1.online` asks for "what they did", but the whole past waits for A2. |
-| A15 | minor | map `modals-tumi-ese-se`, `verbal-nouns-tw`; notes G12 | Necessity *hia* / *ɛhia sɛ* and learned ability *nim* missing; *adwuma* is not a transparent verbal noun. |
-| A16 | minor | notes §3.5; map zh-Hans contrast notes | Hindi "aspirate awareness" is no advantage (Twi has no aspiration contrast); "level, not contours" overstates the zh-Hans difference. |
+| # | file | concept or section | severity | finding | outcome |
+|---|---|---|---|---|---|
+| A1 | map, notes | map `consecutive-clauses`, `serial-verbs-basic`, `aspect-choice-in-narrative`, `narrative-consecutive-chains`; notes | major | The consecutive marker is described the wrong way round. After a past first verb every verb carries the past (correct, not an error); consecutive *a-* goes on non-initial verbs after a future, progressive or other non-past first verb. The notes list correct behaviour as an error, and *a-* is never taught at A2. | applied |
+| A2 | map, notes | map and notes `past-and-perfect-negation` | major | The description omits the core fact: negative past = *a-* + nasal + root; negative perfect = nasal + root + completive vowel (Asante *-eɛ*). Prefix and suffix swap relative to the positive forms. | applied |
+| A3 | map, notes | map `future-negative`, `negation-nasal-prefix`; notes | major | *re-* + nasal is also the ordinary negative progressive; no concept or note says so. | applied |
+| A4 | map, notes | map A1 grammar; notes §1 G2/G3 | major | No concept for possession between two nouns (possessor + possessed, no linker, tonal change). | applied |
+| A5 | map, notes | map A2/B1 grammar; notes §1 G6/G8 | major | Clause-initial *na* as a past-time marker for states and the progressive is missing. | applied |
+| A6 | map, notes | map `question-intonation`, `yes-no-questions`; notes | major | Question melody unspecified; invites an English-style rise. Akan polar questions use a final low or falling pitch with lengthening. | applied |
+| A7 | map, notes | map revision note, `posture-verbs-location`, A2 placement notes; notes | major | Raw word-form counts cannot show that *gyina*, *si*, *te*, *hyɛ* are used as posture verbs or that they "dominate" scenes; they are homographs, and the corpus is picture description. | applied |
+| A8 | map, notes | map and notes `independent-pronouns` | minor | *ɔno* for things is wrong; *ɛno* (or nothing) for inanimates. | applied |
+| A9 | map, notes | map and notes `demonstratives-yi-saa` | minor | *saa* is "so, such, like that", not plain "that"; the distal is *no* after the noun or *ɛno* alone. | applied |
+| A10 | map, notes | map `subject-pronoun-prefixes`; notes | minor | 3pl *wɔ-* is written *wo-* before advanced-root verbs, identical to 2sg *wo-*; tone only tells them apart. Grading must know. | applied |
+| A11 | map | map `two-level-tones`, `syllabic-nasals` | minor | Downstep missing at A1; syllabic nasals take the place of articulation, not the place, of the next consonant. | applied |
+| A12 | notes (now phonology) | notes `yes-no-questions`, §3.4 | minor | The inference "intonation carries most questions" from 8 *anaa* tokens is invalid in a monologue corpus with almost no questions. | applied |
+| A13 | map | map example cells | minor | Composed [I] phrases and clauses remain (*wɔ pon no so*, *me bo afu*, *me nua*, *me dea*), and single inflected verbs are punctuated as sentences. | applied |
+| A14 | map, notes | map A1 placement notes, `simple-online-posts` | minor | `cando.a1.online` asks for "what they did", but the whole past waits for A2. | applied |
+| A15 | map, notes | map `modals-tumi-ese-se`, `verbal-nouns-tw`; notes G12 | minor | Necessity *hia* / *ɛhia sɛ* and learned ability *nim* missing; *adwuma* is not a transparent verbal noun. | applied |
+| A16 | map, notes (now phonology) | notes §3.5; map zh-Hans contrast notes | minor | Hindi "aspirate awareness" is no advantage (Twi has no aspiration contrast); "level, not contours" overstates the zh-Hans difference. | applied |
 
 **Reviewer A overall:** core Asante Twi description broadly accurate (copula split, prefixes,
 nasal negation, *re-*, *bɛ-*, *rebɛ-*, perfect, serial *ma*/*de*, causative, *sɛ … a*,
@@ -71,7 +97,9 @@ order [I]. Not PASS until A1–A7 are resolved or logged as open, every fix stay
 
 ---
 
-## Reviewer B: learning design and evidence
+---
+
+## Reviewer B (pedagogy and completeness)
 
 Independent licence re-check at the source today: WAXAL README (v2.0.0, 03/2026) gives
 University of Ghana Akan ASR and TTS as CC-BY-4.0; HF API gated=False; UGSpeechData DOI page
@@ -79,22 +107,22 @@ University of Ghana Akan ASR and TTS as CC-BY-4.0; HF API gated=False; UGSpeechD
 Mechanical checks: `validate.py` OK (203); one notes block per id in map order; every can-do
 served; no prerequisite above its dependent.
 
-| # | Severity | Where | Finding |
-|---|---|---|---|
-| B1 | major | notes header, §4.2, §4.3 | False [V] claim: the MasakhaPOS README has no language list, and the repository does contain `data/twi/train.txt`. Exclusion is still right (NC), but the stated reason is wrong and an inference was tagged [V]. |
-| B2 | major | notes §2 | Mastery evidence is not concrete: 8 of 203 blocks mention it; the default omits the D6 rule (recall on a later day, two productive routes for grammar); no feed-path route is named; B1+ "Teach and test" lines are activity names with no scorable criterion. |
-| B3 | major | notes `subject-pronoun-prefixes`, `past-completive`, `past-and-perfect-negation`, `optative-subjunctive`, `causative-ma` | Tone and ATR are taught after concepts that depend on them (`grammatical-tone` B1, `vowel-harmony-atr` A2); the optative/negative contrast is tone-only, so its productive use cannot be verified by typing or ASR. |
-| B4 | major | notes `proverbs-recognition`, `narrative-consecutive-chains`, §4.2, §3.7 | Four places depend on or promise native review ("after native review", "native-corrected sample", "native voice when available", "until a native-rated test set exists"). |
-| B5 | major | map example cells; notes `likes-and-dislikes`, `feelings-vocab` | The revision note claims invented sentences were removed, but composed [I] strings remain; *ɛyɛ me dɛ* and the feeling chunks are called attested without a source. |
-| B6 | major | notes pronunciation blocks B1–C2 | The phonology can-dos B1–C2 are production statements, but every serving concept is listening-only or advisory; `prosody-for-precision` has no attainable evidence. The validator's coverage check hides this. |
-| B7 | major | map `simple-online-posts`; notes | `cando.a1.online` "what they did" is not reachable at A1; the A1 block points to *ayekoo* from B1. |
-| B8 | minor | notes §4.6 | CC BY 4.0 has no §3(b) (that is the BY-SA ShareAlike section); the clause is §3(a)(4). Attribution omits the citation, version and pinned revision. |
-| B9 | minor | notes `locative-postpositions`, `family-vocab`, §3.6, `informal-messages` | *ase* ranks 78 (not top 40); *papa* 72 (not top 60); small drift in type, token and *3*-token counts; split not always stated. |
-| B10 | minor | notes vocabulary blocks | 36 of 46 vocabulary blocks lack a size target; per-entry data stated once only; 25 blocks are 2 lines long. |
-| B11 | minor | map prerequisites; A1 blocks | `imperatives-tw` waits on negation; `focus-na` waits on relatives though A1 questions use *na*; `negation-nasal-prefix` lacks `syllabic-nasals`; A1 blocks use *firi*, *te*, *ma yɛn-* without marking them as chunks. |
-| B12 | minor | notes §1 S3, P3 | S3 has neither concept nor "N/A: reason"; `vowel-harmony-atr` is word-internal, not connected speech. |
-| B13 | minor | notes §4.5, §4.2 | Common Voice used in the A2 band though the MDC terms were not read; African Storybook Asante Twi (CC BY 4.0) left out. |
-| B14 | minor | notes passim | Undefined tags and codes (`[V-att WAX via map]`, AGY, OBENG, YANK95); WAX (twi_tts) can be confused with the aka_asr counts. |
+| # | file | concept or section | severity | finding | outcome |
+|---|---|---|---|---|---|
+| B1 | notes (now frequency) | notes header, §4.2, §4.3 | major | False [V] claim: the MasakhaPOS README has no language list, and the repository does contain `data/twi/train.txt`. Exclusion is still right (NC), but the stated reason is wrong and an inference was tagged [V]. | applied |
+| B2 | notes | notes §2 | major | Mastery evidence is not concrete: 8 of 203 blocks mention it; the default omits the D6 rule (recall on a later day, two productive routes for grammar); no feed-path route is named; B1+ "Teach and test" lines are activity names with no scorable criterion. | applied (convention; remainder owner, log 9) |
+| B3 | notes | notes `subject-pronoun-prefixes`, `past-completive`, `past-and-perfect-negation`, `optative-subjunctive`, `causative-ma` | major | Tone and ATR are taught after concepts that depend on them (`grammatical-tone` B1, `vowel-harmony-atr` A2); the optative/negative contrast is tone-only, so its productive use cannot be verified by typing or ASR. | applied |
+| B4 | notes (now phonology) | notes `proverbs-recognition`, `narrative-consecutive-chains`, §4.2, §3.7 | major | Four places depend on or promise native review ("after native review", "native-corrected sample", "native voice when available", "until a native-rated test set exists"). | applied |
+| B5 | map, notes | map example cells; notes `likes-and-dislikes`, `feelings-vocab` | major | The revision note claims invented sentences were removed, but composed [I] strings remain; *ɛyɛ me dɛ* and the feeling chunks are called attested without a source. | applied |
+| B6 | notes (now phonology) | notes pronunciation blocks B1–C2 | major | The phonology can-dos B1–C2 are production statements, but every serving concept is listening-only or advisory; `prosody-for-precision` has no attainable evidence. The validator's coverage check hides this. | applied |
+| B7 | map, notes | map `simple-online-posts`; notes | major | `cando.a1.online` "what they did" is not reachable at A1; the A1 block points to *ayekoo* from B1. | applied |
+| B8 | notes (now frequency) | notes §4.6 | minor | CC BY 4.0 has no §3(b) (that is the BY-SA ShareAlike section); the clause is §3(a)(4). Attribution omits the citation, version and pinned revision. | applied |
+| B9 | notes (now phonology) | notes `locative-postpositions`, `family-vocab`, §3.6, `informal-messages` | minor | *ase* ranks 78 (not top 40); *papa* 72 (not top 60); small drift in type, token and *3*-token counts; split not always stated. | applied |
+| B10 | notes | notes vocabulary blocks | minor | 36 of 46 vocabulary blocks lack a size target; per-entry data stated once only; 25 blocks are 2 lines long. | applied (convention; remainder owner, log 9) |
+| B11 | map | map prerequisites; A1 blocks | minor | `imperatives-tw` waits on negation; `focus-na` waits on relatives though A1 questions use *na*; `negation-nasal-prefix` lacks `syllabic-nasals`; A1 blocks use *firi*, *te*, *ma yɛn-* without marking them as chunks. | applied (edges kept; owner, log 5) |
+| B12 | notes | notes §1 S3, P3 | minor | S3 has neither concept nor "N/A: reason"; `vowel-harmony-atr` is word-internal, not connected speech. | applied |
+| B13 | notes (now frequency) | notes §4.5, §4.2 | minor | Common Voice used in the A2 band though the MDC terms were not read; African Storybook Asante Twi (CC BY 4.0) left out. | applied |
+| B14 | notes | notes passim | minor | Undefined tags and codes (`[V-att WAX via map]`, AGY, OBENG, YANK95); WAX (twi_tts) can be confused with the aka_asr counts. | applied |
 
 **Reviewer B overall:** structure sound and licence correct (CC BY 4.0, commercial use, no
 share-alike), with a wrong clause number. FAIL until B1–B7 are resolved or logged as owner
@@ -102,7 +130,14 @@ decisions; none needs a concept renamed or removed.
 
 ---
 
-## Resolution table
+---
+
+## Resolution detail
+
+The interim resolution table, kept as the resolver wrote it ("partly" there is "applied" above,
+with the remainder in the log). Section numbers refer to the interim notes: §1 is now the map's
+Completeness checklist, §2 `notes/tw.md`, §3 `phonology/tw.md`, §4 `frequency/tw.md`, §5 the
+`owner` rows below.
 
 | Finding | Decision | What changed | Why |
 |---|---|---|---|
@@ -145,86 +180,70 @@ blocks.
 
 ## Disagreement log
 
-1. **A14 (minor) against B7 (major): the A1 online can-do.** A rated it minor and offered
-   either a chunk-level past at A1 or a placement note. B rated it major (a can-do nominally
-   served only) and offered chunks or a setting note plus `cando.a2.online` on
-   `past-completive`. **Outcome:** treated as major; both chunks at A1 and the A2 can-do link
-   were applied. **Open (minor):** a US university Twi syllabus would confirm that the past
-   belongs at A2 (map judgement call 5).
-2. **A13 (minor) against B5 (major): composed [I] strings.** A: minor, since none is
-   ungrammatical as far as A can tell. B: major, because the revision note claimed the removal
-   and the cells ship in the bundle. **Outcome:** treated as major; every listed string was
-   replaced and the revision note corrected.
-3. **A10 (minor, a grading note) against B3 (major, re-level tone).** Not a conflict: A asks
-   grading to accept either reading of written *wo-*; B asks for the order fix. **Outcome:**
-   both applied.
-4. **A7 against the author: posture-verb evidence.** The author drew functional claims from
-   word-form counts; A showed the homographs and the corpus bias. B independently reproduced
-   the counts (B9) but did not challenge the inference. **Outcome:** the counts stand as
-   [V computed]; the functional claim is [I]. Not open.
-5. **B11 against the session rules: removing prerequisite edges.** B proposed dropping
-   `negation-nasal-prefix` from `imperatives-tw` and `relative-clauses-a-no` from `focus-na`.
-   The resolver's rules allow adding prerequisites, not removing them. **Outcome:** edges kept;
-   the teaching order is fixed in the notes, and the *na* in A1 question words is a chunk.
-   **Open (minor):** whether `docs/languages/STANDARD.md` allows removing an edge; if it does,
-   both removals are safe (neither creates a gap).
-6. **B5's scope against the resolver: punctuated greeting formulas.** B listed composed
-   clauses and punctuated verb forms; the map also shows fixed greeting and courtesy formulas
-   with punctuation (*Wo ho te sɛn? Me ho yɛ.*, *Maakye!*, *Agoo! Amee.*). **Outcome
-   (resolver):** kept as citation formulas, as the author's revision note and the pl and ln
-   precedents allow. **Open (minor):** if the shared standard reads `can-do.md` §3 strictly,
-   strip the punctuation.
-7. **B1 against the author: MasakhaPOS.** **Outcome:** settled at the source by the resolver
-   (Twi split exists). Not open.
-8. **B9 against the author: ranks.** **Outcome:** settled by recount. Not open.
-9. **B2 and B10: per-block lines against a convention.** **Outcome:** partly, as in the pl
-   resolution: one convention and one table cover every block; concrete per-block frames are
-   written with the content. **Open (minor).**
-10. **A6, A1, A2, A3, A5 and A4 content: AI-only knowledge.** Reviewer B did not assess these;
-    the resolver agrees with A on each [I], but no one opened Osam, Dolphyne, Kügler or the FSI
-    course. **Open:** settled when an AI reviewer can open those sources (notes §5 item 13).
-11. **B6: production evidence for phonology B1–C2.** Reviewer A did not address it.
-    **Outcome:** stated as an owner decision. **Open (major for the owner, not a content
-    error):** accept receptive evidence, or commission a rated tone test set.
+Every point where the reviewers disagreed, where a reviewer's option was declined, or where an
+item could not be closed inside these files. Rows 1–11 are the interim log (its "open" rows are
+now `owner`); rows 12–17 are the interim verdict's open items and the interim notes' §5 open
+questions that had no log row. No finding was rejected.
 
-No finding was rejected.
+| # | topic | reviewer A | reviewer B | resolution | reason | status |
+|---|---|---|---|---|---|---|
+| 1 | A1 online can-do (A14 against B7) | minor; chunk past at A1 or a placement note | major; chunks or a setting note plus `cando.a2.online` on `past-completive` | Treated as major; chunks at A1 and the A2 can-do link applied. The remaining question (does a US university syllabus put the past at A2?) goes to the owner | Course-order evidence was not opened; map judgement call 13 | owner |
+| 2 | Composed [I] strings (A13 against B5) | minor; none ungrammatical as far as A can tell | major; the revision note claimed removal and the cells ship | Treated as major; every listed string replaced and the revision note corrected | `can-do.md` §3 | resolved |
+| 3 | Grading note against re-levelling tone (A10, B3) | grading accepts either reading of written *wo-* | re-level `grammatical-tone` to A2 | Both applied | Not a conflict | resolved |
+| 4 | Posture-verb evidence (A7 against the author) | word-form counts cannot show posture use | reproduced the counts (B9), did not challenge the inference | Counts stay [V computed]; the functional claim is [I] | Homographs and picture-task bias | resolved |
+| 5 | Removing prerequisite edges (B11 against the session rules) | — | drop `negation-nasal-prefix` from `imperatives-tw` and `relative-clauses-a-no` from `focus-na` | Edges kept; teaching order set in the notes; *na* in A1 question words is a chunk | `docs/languages/STANDARD.md` is silent on removing an edge (it rules only on ids and re-levelling); the owner decides; map judgement call 14 | owner |
+| 6 | Punctuated greeting and courtesy formulas (B5 scope against the resolver) | — | listed composed clauses and punctuated verb forms | Fixed greeting formulas (*Wo ho te sɛn? Me ho yɛ.*, *Maakye!*, *Agoo! Amee.*) kept as citation formulas, tagged [I] | STANDARD's ground rule allows longer target-language strings only when quoted from a cited source; the formulas are conventional, not invented, but uncited; owner decides (cite, strip punctuation, or keep); map judgement call 15 | owner |
+| 7 | MasakhaPOS (B1 against the author) | — | false [V] claim | Settled at the source by the resolver (Twi split exists; NC) | Verified | resolved |
+| 8 | Ranks (B9 against the author) | — | ranks drifted | Settled by recount | Verified [V computed] | resolved |
+| 9 | Per-block lines against a convention (B2, B10) | — | concrete mastery evidence and vocabulary detail per block | One D6 convention and one size table cover every block; the migration wrote a Teach-and-prove field for every entry from the interim lines; concrete per-concept frames are written with the content | As in the pl resolution; map judgement call 16 | owner |
+| 10 | AI-only knowledge behind A1–A6 content | proposed the corrections [I] | did not assess | Resolver agrees with A on each [I]; no one opened Osam, Dolphyne, Kügler or the FSI course | Settled only when an AI reviewer can open those sources; map judgement call 17 | owner |
+| 11 | Production evidence for phonology B1–C2 (B6) | did not address | stated the gap | Stated as an owner decision (map "Proving content" 7) | No tone scorer exists; accept receptive evidence or commission a rated tone test set; map judgement call 18 | owner |
+| 12 | FE-21 exemption (former verdict open item 3) | — | — | `akuapem-variant-recognition` and `biblical-and-literary-forms-recognition` need the recognition-only exemption; `optative-subjunctive` and `causative-ma` join only if the tone-free productive route is rejected | Owner decision; map judgement call 19 | owner |
+| 13 | WAXAL licence metadata (former verdict open item 6; notes §5 item 1) | — | licence correct (CC BY 4.0), clause number wrong (B8, applied) | Akan treated as CC BY 4.0 per the provider tables, re-read 9 Dec 2026 [V]; top-level metadata also lists CC BY-SA 4.0 | One-line confirmation from Google Research or the University of Ghana; lawyer list; map judgement call 20 | owner |
+| 14 | Common Voice MDC terms and MasakhaPOS NC use (former verdict open item 6; notes §5 items 10, 11) | — | B13, B1 | Common Voice out of the ranking until the MDC terms are read; MasakhaPOS excluded (NC) | Owner decision or permission request; map judgement call 21 | owner |
+| 15 | Index counts in `docs/curriculum/README.md` (former verdict open item 8; notes §5 item 2) | — | — | The index should read 53/46/39/29/23/16 (206) after the migration | Outside this session's files; map judgement call 22 | owner |
+| 16 | Fante filter, picture-task bias, prefix analyser validation (former verdict open item 9; notes §5 items 3, 4, 8) | A7 (homographs, picture task) | B9 (recounts) | Documented in `frequency/tw.md` Build and Checks | Needs a better filter, pool transcripts and an AI-reviewer pair on 500 forms; map judgement call 23 | owner |
+| 17 | Pitch-line fading and the quantifier re-level (notes §5 items 6, 9; B12) | — | S3 N/A wording (applied) | Pitch line kept on the card; `quantifiers-tw` at A2 | Owner decision on fading; confirm no A2 content assumes B1; map judgement call 24 | owner |
+
+---
+
+## Post-review changes (migration)
+
+Substantive changes made on 9 December 2026 in the migration to the shared standard, which
+neither reviewer saw. All Twi claims in them are [I].
+
+1. **Added `confusable-verbs` (B1 vocabulary)** to the map, with a notes entry, because the
+   universal domain `v-confusable-verbs` (`STANDARD.md` §3.3) had no concept: *hunu*/*hwɛ*,
+   *te*/*tie*, *ka*/*kasa*/*kyerɛ*, *sua*/*kyerɛ*, and bring and take as the serials *de* … *ba*
+   and *de* … *kɔ*. Counts 205 → 206; B1 vocabulary 7 → 8; level-up 190 → 191; the notes'
+   size-target table gives it about 20 pinned verbs. Glosses to verify (judgement call 17).
+2. **`past-state-na`, Use:** one sentence added: with the perfect *a-*, clause-initial *na*
+   gives the past before the past [I]. It realises the domain `g-anteriority-past` in the
+   coverage block. To verify (judgement call 17).
+3. **Coverage block** written from the interim §1 table: 66 domain rows, `shared:false-friends`
+   n/a, five `specific` rows; `g-relative-basic` carries a `late:` reason (relatives are B1);
+   `g-case-system` is n/a. The interim tables moved verbatim into the map under it.
+4. **Notes rewritten to the five-field format.** Pitfalls were written new for the 44
+   vocabulary and 15 pronunciation entries that had no "Typical errors" line (from the old
+   hard-contrasts table for pronunciation, [I] for vocabulary). Sources fields name the map's
+   source codes and example cells.
+5. **Phonology:** the IPA consonant and vowel tables were checked against a secondary source
+   read today (English Wikipedia "Twi-Fante language", citing Osam 1994 and Schachter 1968)
+   [V, secondary]. It describes three tones (H, M, L) with terracing where the map has two
+   levels with downstep; both give the same pitch line for teaching, and the choice is
+   judgement call 17. Minimal-pair lines are labels; no pair is cited from a dictionary.
+6. **Frequency plan:** licence text re-read today at the CC BY 4.0 legal code and the WAXAL card
+   (`licence_checked: 2026-12-09 [V]`); the primary is unchanged (CC BY 4.0 is in the allowed
+   set). Proposed band edges 500, 900, 1,800, 2,800, 4,500, 6,500, 9,000 *(judgement)*.
+7. **Map judgement calls 13–24** added (the `owner` rows above).
 
 ---
 
 ## Verdict
 
-**PASS WITH OPEN ITEMS.**
+**PASS (curriculum documents), with owner items.** Every finding of both reviewers was applied;
+none was a blocker; no disagreement is open. The owner rows are decisions or checks that cannot
+be closed inside these files (sources not openable, licences to confirm, policy choices). The
+linguistic corrections rest on AI knowledge only.
 
-Every major finding of both reviewers was applied, either in full or, for B2, as a single
-convention covering all 205 blocks plus concrete lines on the corrected grammar blocks. The
-map passes `validate.py` (205 concepts, bullets match) and the notes have exactly one block per
-concept id, in map order and at the map's level and category. The verdict is not PASS because
-the linguistic corrections rest on AI knowledge only, and owner decisions remain.
-
-**Open items:**
-1. **Verification of [I] analyses** (no native speaker exists for this work): the consecutive
-   *a-* rule, negative past and perfect shapes, *re-N-* as negative progressive, past-time
-   *na*, associative possession and its tone change, the question melody, *saa*, *ɛno*,
-   causative *ma* + optative, the sentence-final particles. Check against Osam 2004, Dolphyne
-   1988, Kügler and the FSI *Twi Basic Course* when an AI reviewer can open them (notes §5
-   items 7, 13).
-2. **Owner decision: phonology can-dos B1–C2** evidenced receptively in tw, or a rated tone
-   test set commissioned (map "Proving content" 7; notes §5 item 12).
-3. **FE-21 exemption** for `akuapem-variant-recognition` and
-   `biblical-and-literary-forms-recognition`; `optative-subjunctive` and `causative-ma` only if
-   the tone-free productive route is rejected (notes §5 item 5).
-4. **Per-block mastery frames** for grammar and B1+ phrasing and register concepts, written
-   with the content (B2).
-5. **Vocabulary block detail** beyond the shared size table (B10).
-6. **Licences:** WAXAL metadata ambiguity (CC BY-SA and CC BY listed; Akan under CC BY 4.0 in
-   both provider tables), for a one-line confirmation and the lawyer list (notes §5 item 1);
-   Mozilla Data Collective terms for Common Voice `tw` (item 10); MasakhaPOS NC use (item 11).
-7. **Prerequisite removal and punctuated formulas** under the shared standard (disagreement
-   log 5, 6).
-8. **Index:** `docs/curriculum/README.md` still lists tw as 52/39/36/29/23/16 (195). It should
-   read 53/46/38/29/23/16 (205). That file is outside this session's files and is left to the
-   index owner.
-9. **Fante filter heuristic** and **picture-task bias** in the primary list (notes §5 items 4,
-   8).
-
-Both reviewers and the resolver are AI. No native speaker checked this work.
+Both reviewers, the resolver and the migration are AI. No native speaker checked this work.

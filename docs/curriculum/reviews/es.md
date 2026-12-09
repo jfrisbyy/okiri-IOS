@@ -15,6 +15,7 @@ evidence_sources_fetched: 16
 evidence_sources_unreachable: 4
 evidence_tags_upgraded: 152
 evidence_claims_corrected: 40
+q2_check: 21 sampled, 2 errors, re-checked in full
 ```
 
 This file records two independent AI reviews of the four Spanish curriculum files
@@ -224,3 +225,38 @@ Unchanged [I]: Gramática rows with no matching inventory item (`tener-expressio
 `causative-hacer-dejar`, `word-building`), all Funciones, Nociones, Ortografía rows, every RAE
 (NGLE, OLE, DPD, CORPES) claim, Hualde 2005 and Sosa 1999 claims, and the learner-transfer
 (pitfall) clauses.
+
+## Q2 spot-check (Fable 5.1, 2026-12-09)
+
+**Q2: 21 sampled, 2 errors, re-checked in full.** Claims upgraded by the evidence pass were listed by diff of the four content files between `9c2a7075` and the branch head (205 new `[V]`/`[V-att]` tags, duplicates on one line counted separately); sample = `random.Random("Q2-es-2026-12-09").sample`, at least 10 % and at least 5. Each cited source was re-fetched by the checker itself with curl (WebFetch was not available in the session); PDFs were read with pdftotext or rendered to images; Wikipedia pages as raw wikitext. Error = the fetched text does not state the tagged claim or the cited section. Gate: at most 5 % errors.
+
+| # | file:line | tag (short) | result | what the source says |
+|---|---|---|---|---|
+| 0 | `es.md:21` | [V]… | hold | meta |
+| 17 | `es.md:188` | [V, PCIC Pronunciación y prosodia A1–A2 inventory, cvc.cerva… | hold | PCIC Pron A1-A2 §5.1 fonemas vocálicos |
+| 32 | `es.md:250` | [V, PCIC Gramática A1–A2 inventory, cvc.cervantes.es, read 2… | hold | PCIC Gram A2 §6.1 nada, nadie; §8.2 nunca |
+| 35 | `es.md:253` | [V, PCIC Gramática A1–A2 inventory, cvc.cervantes.es, read 2… | hold | §8.1 Adverbios en -mente |
+| 44 | `es.md:271` | [V, PCIC Pronunciación y prosodia B1–B2 inventory, cvc.cerva… | hold | PCIC Pron B1-B2 §5.2.2 fricativas sonoras en alternancia con oclusivas |
+| 52 | `es.md:315` | [V, PCIC Gramática B1–B2 inventory, cvc.cervantes.es, read 2… | hold | B1 §9.2.1 para que + subjuntivo; §15.3.5 Finales |
+| 54 | `es.md:319` | [V, PCIC Gramática B1–B2 inventory, cvc.cervantes.es, read 2… | hold | B1 §9.1.2, §9.1.3 |
+| 56 | `es.md:321` | [V, PCIC Gramática B1–B2 inventory, cvc.cervantes.es, read 2… | error | B1 §15.3.5 is Finales (para only); por causal is §15.3.4 Causales. Section description corrected |
+| 59 | `es.md:324` | [V, PCIC Gramática A1–A2 inventory, cvc.cervantes.es, read 2… | error | A1-A2 inventory has no §2.6; 'sustantivación mediante el neutro lo' is B1 §2.6 in the B1-B2 inventory. Reference corrected |
+| 60 | `es.md:325` | [V, PCIC Gramática B1–B2 inventory, cvc.cervantes.es, read 2… | hold | B1 §9.1.2 estilo indirecto |
+| 95 | `notes/es.md:37` | [V, PCIC Gramática A1–A2 inventory, cvc.cervantes.es, read 2… | hold | A1 §1.3 |
+| 98 | `notes/es.md:58` | [V, PCIC Gramática A1–A2 inventory, cvc.cervantes.es, read 2… | hold | A1 §7.1.1 |
+| 115 | `notes/es.md:466` | [V, PCIC Gramática A1–A2 inventory, cvc.cervantes.es, read 2… | hold | A2 §7.1.2 |
+| 123 | `notes/es.md:522` | [V, PCIC Gramática A1–A2 inventory, cvc.cervantes.es, read 2… | hold | A2 §15.3.1 desde |
+| 127 | `notes/es.md:550` | [V, PCIC Gramática A1–A2 inventory, cvc.cervantes.es, read 2… | hold | A2 §8.1 |
+| 139 | `notes/es.md:762` | [V, PCIC Gramática B1–B2 inventory, cvc.cervantes.es, read 2… | hold | B1 §9.2.1, §15.1.2 |
+| 147 | `notes/es.md:832` | [V, PCIC Gramática B1–B2 inventory, cvc.cervantes.es, read 2… | hold | B1 §7.1.4, §7.1.5 |
+| 159 | `notes/es.md:986` | [V, PCIC Pronunciación y prosodia B1–B2 inventory, cvc.cerva… | hold | Pron B1-B2 §2.2.4, §2.3 |
+| 168 | `notes/es.md:1170` | [V, PCIC Gramática B1–B2 inventory, cvc.cervantes.es, read 2… | hold | B2 §9.2.1, §15.3.1, §15.3.9 |
+| 171 | `notes/es.md:1198` | [V, PCIC Gramática B1–B2 inventory, cvc.cervantes.es, read 2… | hold | B2 §12.1, §9.4.3 |
+| 175 | `notes/es.md:1289` | [V, PCIC Gramática B1–B2 inventory, cvc.cervantes.es, read 2… | hold | §12.2.5 |
+
+All 197 PCIC-tagged claims were checked by script against the six inventory pages (section number exists in the cited level's inventory) and by eye for topic: all exist except the two 'A2 2.6' instances; every heading matches the concept. Non-PCIC upgrades: Avelino 2018 PDF confirms the glottal-stop onset claim; JIPA 2003 PDF reachable; the Creative Commons compatible-licences page also names the Free Art License 1.3, which the frequency file omitted (wording corrected, verdict unchanged).
+
+Corrections applied (claims reworded to what the source states or the unsupported part retagged `[I]`):
+- es.md and notes/es.md `por-vs-para`: §15.3.5 described as por and para -> §15.3.4 causales (por), §15.3.5 finales (para)
+- es.md and notes/es.md `neuter-lo`: 'A2 (2.6)' -> B1 §2.6 of the B1-B2 inventory, tagged to that inventory
+- frequency/es.md: BY-SA 4.0 compatible list also names the Free Art License 1.3

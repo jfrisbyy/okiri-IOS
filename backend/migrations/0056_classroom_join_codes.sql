@@ -11,9 +11,9 @@ begin;
 create table if not exists school.classroom_join_codes (
   code_hash bytea primary key check (octet_length(code_hash) = 32),
   class_id uuid not null references public.classrooms (id),
-  issuer_id uuid not null,
+  issuer_id uuid not null references auth.users(id) on delete cascade,
   issuer_grant_id uuid not null,
-  learner_id uuid not null,
+  learner_id uuid not null references auth.users(id) on delete cascade,
   issued_at timestamptz not null,
   expires_at timestamptz not null check (expires_at > issued_at),
   revoked_at timestamptz,

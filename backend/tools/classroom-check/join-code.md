@@ -47,3 +47,7 @@ CLASSROOM_SIGNED_IN_CASE=joins bash backend/tools/classroom-check/run_signed_in_
 The PostgreSQL 17 check observed one enrollment and a matching replay under a real lock wait. It also verified that archive wins when it already holds the classroom row, stale replay leaves a replacement grant untouched, B remains usable, and replaying migration 0056 preserves the redemption record. Denied or incomplete adapters produced no grant, including an injected write before adapter denial.
 
 The signed-in runner uses disposable GoTrue, PostgREST, PostgreSQL and the normal `classroom-join` HTTP handler. It first observes no A grant without an adapter. Then it installs a **test-only** enrollment function and verifies parallel HTTP claims, stale A replay denial after re-enrollment and B’s unchanged grant. The local roster and learner eligibility are fixtures. A production enrollment provider must implement the locked `school.enroll_classroom_join_student(uuid,uuid,uuid)` boundary. This migration creates no enrollment provider.
+
+The private code row is deleted when either the issuing staff account or the
+intended learner account is deleted. This does not delete a roster grant or
+any earned classroom credit.

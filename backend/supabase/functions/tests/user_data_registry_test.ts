@@ -36,6 +36,7 @@ interface Column {
   column: string;
   type: string;
   authFk: boolean;
+  authDeleteCascade?: boolean;
 }
 
 function sqlFiles(dir: URL): { name: string; text: string }[] {
@@ -102,7 +103,8 @@ export function learnerColumns(file: string, sql: string): Column[] {
         continue;
       }
       const [name, type = ""] = def.split(" ");
-      cols.push({ file, table, column: name.replace(/"/g, "").toLowerCase(), type: type.toLowerCase(), authFk: /references auth\.users/i.test(def) });
+      cols.push({ file, table, column: name.replace(/"/g, "").toLowerCase(), type: type.toLowerCase(), authFk: /references auth\.users/i.test(def),
+        authDeleteCascade: /references auth\.users\s*\([^)]*\) on delete cascade\b/i.test(def) });
     }
   }
   const alter = /alter\s+table\s+(?:if\s+exists\s+)?(?:only\s+)?([a-z_][a-z0-9_]*\.)?([a-z_][a-z0-9_]*)\s+add\s+column\s+(?:if\s+not\s+exists\s+)?([a-z_][a-z0-9_]*)\s+([a-z0-9_]+)([^;,]*)/gi;
@@ -115,6 +117,9 @@ export function learnerColumns(file: string, sql: string): Column[] {
 
 function covered(c: Column): boolean {
   if (EXPLICIT.includes(`${c.table}.${c.column}`)) return true;
+  if (c.table === "school.classroom_join_codes" && (c.column === "issuer_id" || c.column === "learner_id")) {
+    return c.authDeleteCascade === true;
+  }
   return c.column === "user_id" && c.type === "uuid";
 }
 
@@ -191,4 +196,15 @@ Deno.test("registry: the parser catches a learner column that is not named user_
     create table public.ok (user_id uuid not null, x text, check (x <> ''));`;
   const cols = learnerColumns("x.sql", sql).filter((c) => !covered(c)).map((c) => `${c.table}.${c.column}`);
   assertEquals(cols, ["public.push_tokens.learner", "public.push_tokens.device_token", "public.extra.owner_id"]);
+});
+
+
+Deno.test("registry: private classroom join codes cascade on staff or learner deletion", () => {
+  const migration = files.find((file) => file.name === "0056_classroom_join_codes.sql");
+  assert(migration);
+  const parties = learnerColumns(migration.name, migration.text).filter((column) =>
+    column.table === "school.classroom_join_codes" && ["issuer_id", "learner_id"].includes(column.column)
+  );
+  assertEquals(parties.map((column) => column.column).sort(), ["issuer_id", "learner_id"]);
+  assert(parties.every((column) => column.authFk && column.authDeleteCascade && covered(column)));
 });

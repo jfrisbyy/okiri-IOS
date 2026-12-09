@@ -91,3 +91,10 @@ committed audit rows for that attempt.
 The enrollment database function named in the join contract and the background
 CSV artifact store are explicit external boundaries. Independent checks use
 local fixtures at those boundaries.
+
+An additional local GoTrue/PostgREST gradebook run at `2185013` verified
+recent TOTP authorization and exact authorization retry. A signed-in actor
+could not invoke the service-only generation RPC. Two worker calls returned
+the same three rows with one committed subject audit. Delivery was denied
+before generation and after staff revocation. This run used the same branch
+authority fixture and a local worker. No outside job storage was involved.

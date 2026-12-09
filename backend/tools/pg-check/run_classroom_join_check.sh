@@ -179,4 +179,7 @@ expect "$b_grant" "$(actor_query "$learner" aal1 "grant_id from public.school_wo
 
 sql < "$MIG/0056_classroom_join_codes.sql"
 expect "$original" "$(sql -c "select enrollment_grant_id from school.classroom_join_codes where operation_id='$operation'")"
-echo "pg-check: classroom join-code authority, retry, scope isolation, archive race, and migration replay passed"
+expect t "$(sql -c "select exists (select from school.classroom_join_codes where learner_id='$second_learner')")"
+sql -c "delete from auth.users where id='$second_learner'"
+expect 0 "$(sql -c "select count(*) from school.classroom_join_codes where learner_id='$second_learner'")"
+echo "pg-check: classroom join-code authority, retry, scope isolation, archive race, migration replay, and account cleanup passed"

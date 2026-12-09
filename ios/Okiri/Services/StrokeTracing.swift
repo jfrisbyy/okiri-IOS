@@ -46,6 +46,8 @@ nonisolated struct TraceGlyph: Sendable {
     fileprivate let orders: [[Int]]
     fileprivate let lastRule: StrokeTracing.Result?
     fileprivate let finalStrokes: Set<Int>
+
+    var guideStrokes: [[TracePoint]] { medians }
 }
 
 /// The caller supplies locally installed files and trusted approvals from the same asset inventory.

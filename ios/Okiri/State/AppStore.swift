@@ -65,6 +65,9 @@ nonisolated enum DayKey {
 @MainActor
 @Observable
 final class AppStore {
+    /// Installed by the active, reviewed script pack host. A missing pack leaves its
+    /// reading milestone pending while ordinary practice and watching stay available.
+    var scriptTeachingMilestone: ((String) -> Bool)?
     var gaps: [GapItem] = []
     var concepts: [Concept] = []
     var errors: [ErrorRecord] = []
@@ -4239,7 +4242,16 @@ extension AppStore {
     var certifiedLevel: CEFRLevel {
         LevelProgress.certifiedLevel(floor: levelFloor, authoredByBand: authoredConceptsByBand,
                                      mastered: provenConceptIds,
-                                     vocabularyHeld: { self.vocabularyHoldsLevel($0) })   // FE-18
+                                     scriptMilestoneMet: { self.scriptTeachingMilestoneMet },
+                                     vocabularyHeld: { self.vocabularyHoldsLevel($0) })
+    }
+
+    private var scriptTeachingMilestoneMet: Bool {
+        let target = activeLanguageCode
+        switch GraderLanguageRules.rules(for: target).scriptComparison {
+        case .legacy: return true
+        case .hangul, .cyrillic: return scriptTeachingMilestone?(target) == true
+        }
     }
 
     /// Progress through the displayed level's skills (the level ring), with the vocabulary

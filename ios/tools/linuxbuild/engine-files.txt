@@ -190,3 +190,7 @@ Services/FeedModel+SourcePage.swift # wave 5 source pages: FeedModel's query, op
 Services/VoiceRouting.swift           # task #41 TTS routing: router, shared-line key, SHA-256
 State/AppStore+VoiceRouting.swift     # task #41 the learner context the voice router reads
 Services/StrokeTracing.swift          # optional offline stroke tracing and median asset adapter
+Services/ScriptTeachingModels.swift
+Services/ScriptTeachingEngine.swift
+Services/ScriptTeachingProgress.swift
+Services/ScriptTeachingFixture.swift

@@ -1139,6 +1139,7 @@ nonisolated extension Tuning {
     static let feedProgressSlippingDays: Int = 7
     /// Most inserted cards (checks, prompts, micro lessons, progress) per content card: the feed stays mostly media.
     static let feedMaxInsertShare: Double = 0.4
+    static let feedScriptTeachingEvery = 3
     /// Most content cards the on-device cache keeps from the last ranked page.
     static let feedCacheMaxCards: Int = 16
     /// Hours a cached page stays usable at launch; older caches are ignored.

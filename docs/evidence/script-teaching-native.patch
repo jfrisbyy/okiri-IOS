@@ -1,0 +1,689 @@
+diff --git a/ios/Okiri/Models/FeedItem.swift b/ios/Okiri/Models/FeedItem.swift
+--- a/ios/Okiri/Models/FeedItem.swift
++++ b/ios/Okiri/Models/FeedItem.swift
+@@ -550,6 +550,9 @@
+     var today: FeedToday? = nil
+     /// The micro lesson's rule and items (`.microLesson` only).
+     var microLesson: FeedMicroLesson? = nil
++    /// A local script exercise carried by the existing Mini lessons filter and renderer slot.
++    var scriptTeaching: ScriptTeachingItem? = nil
++    var scriptTeachingScope: ScriptTeachingScope? = nil
+     /// The progress moment (`.progress` only).
+     var progress: FeedProgress? = nil
+     /// A concept line to say from the English (`.speakPrompt` only, instead of a catalog prompt).
+@@ -591,6 +594,13 @@
+     var nativeHeadline: String? = nil
+     var targetLine: String? = nil
+
++    static func scriptLesson(_ item: ScriptTeachingItem, scope: ScriptTeachingScope) -> FeedItem {
++        FeedItem(id: "script-teaching:\(scope.targetCode):\(scope.revision):\(item.id)",
++                 kind: .microLesson, topic: .learning, level: .A1, title: "Script practice",
++                 source: FeedSource(creator: "Okiri", platform: .okiri, url: nil),
++                 scriptTeaching: item, scriptTeachingScope: scope)
++    }
++
+     /// The time window the card plays: a clip's window, a Short's whole length.
+     var playWindow: ClipWindow? {
+         guard let video else { return nil }
+diff --git a/ios/Okiri/OkiriApp.swift b/ios/Okiri/OkiriApp.swift
+--- a/ios/Okiri/OkiriApp.swift
++++ b/ios/Okiri/OkiriApp.swift
+@@ -31,6 +31,8 @@
+                 SmartSearchSourceFixtureLauncher()
+             } else if ProcessInfo.processInfo.arguments.contains("-test-talk-replay") {
+                 TalkReplayLaunchView()
++            } else if let scriptReplay = ScriptTeachingReplayLaunchView.options {
++                ScriptTeachingReplayLaunchView(options: scriptReplay).environment(auth)
+             } else if let replay = SpeakArchiveReplayLaunchView.options {
+                 SpeakArchiveReplayLaunchView(options: replay).environment(auth)
+             } else if let entry = SpeakJournalReplayLaunchView.entry {
+diff --git a/ios/Okiri/Services/FeedModel.swift b/ios/Okiri/Services/FeedModel.swift
+--- a/ios/Okiri/Services/FeedModel.swift
++++ b/ios/Okiri/Services/FeedModel.swift
+@@ -153,6 +153,7 @@
+     @ObservationIgnored private let sources: FeedSources
+     /// FE-19: the effective remote config (kill switches, store mode); tests pass their own.
+     @ObservationIgnored var remoteConfig: () -> RemoteConfig = { RemoteConfigState.current }
++    @ObservationIgnored var scriptTeachingCard: () -> FeedItem? = { nil }
+     @ObservationIgnored private var ranker: FeedRanker
+     @ObservationIgnored private var insertRandom: LessonRandom
+     /// Fetched candidates not yet composed into `items`.
+@@ -683,6 +684,7 @@
+                                          microLessons: lessons, progress: inputs.progress.filter(eligible),
+                                          scenes: inputs.scenes.filter(eligible), plan: plan,
+                                          follows: FollowShare(list: follows, tree: tasteTree, feed: items),
++                                         scriptTeaching: scriptTeachingCard().flatMap { eligible($0) ? $0 : nil },
+                                          afterContent: afterContent)
+         let composed = ReverseMix.topUp(composition.items, pool: pool.filter(eligible), shown: items, share: reverseShare)   // and the bridge
+         items += composed
+@@ -877,6 +879,8 @@
+         cadence.contentCards = items.filter { $0.kind.isContent }.count
+         cadence.insertCards = items.filter(FeedFlow.isInsert).count
+         cadence.learningCards = items.filter(FeedFlow.isLearning).count
++        cadence.videosSinceScriptTeaching = items.reversed().prefix { $0.scriptTeaching == nil }
++            .filter { $0.kind.isVideo && $0.video != nil }.count
+         let zones = self.zones
+         cadence.stretchCards = items.filter { $0.kind.isContent && zones.zone(for: $0) == .stretch }.count
+         resyncCadenceTail()
+@@ -920,7 +924,9 @@
+         // The check counts toward the learning share: it takes the place of the next
+         // learning card in the unlocked tail (a micro lesson goes back to the pool).
+         let unlocked = position + 1 + max(0, Tuning.feedFlowLockedAhead)
+-        if let next = items.indices.first(where: { $0 >= unlocked && FeedFlow.isLearning(items[$0]) }) {
++        if let next = items.indices.first(where: {
++            $0 >= unlocked && FeedFlow.isLearning(items[$0]) && items[$0].scriptTeaching == nil
++        }) {
+             let replaced = items.remove(at: next)
+             if replaced.kind == .microLesson && !FeedFlow.isComprehensionCheck(replaced)
+                 && !microPool.contains(where: { $0.id == replaced.id }) {
+@@ -1908,7 +1914,8 @@
+         for card in tail {
+             if card.kind.isContent {
+                 if pooled.insert(card.id).inserted { pool.append(card) }
+-            } else if card.kind == .microLesson, !FeedFlow.isComprehensionCheck(card), !PackReview.isReviewCard(card),
++            } else if card.kind == .microLesson, card.scriptTeaching == nil,
++                      !FeedFlow.isComprehensionCheck(card), !PackReview.isReviewCard(card),
+                       pooledLessons.insert(card.id).inserted {
+                 microPool.append(card)
+             }
+@@ -1985,6 +1992,12 @@
+         cadence.todayPlaced = cadence.todayPlaced || items.contains { $0.kind == .today }
+     }
+
++    /// A new pack can arrive or be withheld without resetting the current page or the locked tail.
++    func scriptTeachingProviderChanged(currentID: String?, now: Date = Date()) {
++        guard acceptsResults, let currentID, let current = item(id: currentID) else { return }
++        recomposeTail(after: current, now: now)
++    }
++
+     /// FE-11: the composer's window memory follows the feed as it stands.
+     fileprivate func resyncComposerMemory() {
+         let content = items.filter { $0.kind.isContent }
+diff --git a/ios/Okiri/Services/FeedRanker.swift b/ios/Okiri/Services/FeedRanker.swift
+--- a/ios/Okiri/Services/FeedRanker.swift
++++ b/ios/Okiri/Services/FeedRanker.swift
+@@ -188,6 +188,8 @@
+     var recentKinds: [FeedKind] = []
+     /// Content cards since the last micro lesson.
+     var sinceMicroLesson: Int = 0
++    /// Eligible videos composed since the last script exercise.
++    var videosSinceScriptTeaching: Int = 0
+     /// Content cards since the last progress card.
+     var sinceProgress: Int = 0
+     /// Content cards composed so far (the insert-share cap counts against it).
+@@ -289,6 +291,7 @@
+                           scenes: [FeedItem] = [],
+                           plan: FeedSlotPlan? = nil,
+                           follows: FollowShare? = nil,
++                          scriptTeaching: FeedItem? = nil,
+                           afterContent: Bool = false) -> FeedComposition {
+         let taste = context.taste
+         var unique = Set<String>()
+@@ -344,6 +347,12 @@
+         var quickPool = Self.insertPool(quickChecks, kind: .quickCheck, taste: taste, excluding: excluding, seen: seenIds, seenOrder: seenOrder)
+         var speakPool = Self.insertPool(speakPrompts, kind: .speakPrompt, taste: taste, excluding: excluding, seen: seenIds, seenOrder: seenOrder)
+         var microPool = Self.insertPool(microLessons, kind: .microLesson, taste: taste, excluding: excluding, seen: seenIds, seenOrder: seenOrder)
++            .filter { $0.scriptTeaching == nil }
++        var scriptCard = scriptTeaching.flatMap { card in
++            card.kind == .microLesson && card.scriptTeaching != nil
++                && card.scriptTeachingScope?.targetCode == context.language.code
++                && taste.allows(card) && !excluding.contains(card.id) ? card : nil
++        }
+         var progressPool = Self.insertPool(progress, kind: .progress, taste: taste, excluding: excluding, seen: seenIds, seenOrder: seenOrder)
+             .filter { !seenIds.contains($0.id) }
+         // Talk and Text scenes share one slot (pass 3), each kind hideable on its own.
+@@ -433,6 +442,7 @@
+             state.sinceQuickCheck += 1
+             state.sinceSpeakPrompt += 1
+             state.sinceMicroLesson += 1
++            if item.kind.isVideo, item.video != nil { state.videosSinceScriptTeaching += 1 }
+             state.sinceProgress += 1
+             state.sinceScene += 1
+             state.contentCards += 1
+@@ -451,6 +461,14 @@
+         func insertAfterContent() {
+             guard insertAllowed() else { return }
+             if let plan, state.contentCards < plan.firstLearningAfter { return }   // FE-15
++            if let card = scriptCard, state.videosSinceScriptTeaching >= Tuning.feedScriptTeachingEvery {
++                out.append(card)
++                scriptCard = nil
++                state.videosSinceScriptTeaching = 0
++                state.insertCards += 1
++                state.learningCards += 1
++                return
++            }
+             if let plan {
+                 // FE-12: one learning slot opens whenever the learning cards fall behind
+                 // the session mix's share of every card so far; progress cards keep their
+diff --git a/ios/Okiri/Services/Tuning.swift b/ios/Okiri/Services/Tuning.swift
+--- a/ios/Okiri/Services/Tuning.swift
++++ b/ios/Okiri/Services/Tuning.swift
+@@ -1139,6 +1139,7 @@
+     static let feedProgressSlippingDays: Int = 7
+     /// Most inserted cards (checks, prompts, micro lessons, progress) per content card: the feed stays mostly media.
+     static let feedMaxInsertShare: Double = 0.4
++    static let feedScriptTeachingEvery = 3
+     /// Most content cards the on-device cache keeps from the last ranked page.
+     static let feedCacheMaxCards: Int = 16
+     /// Hours a cached page stays usable at launch; older caches are ignored.
+diff --git a/ios/Okiri/Views/FeedView.swift b/ios/Okiri/Views/FeedView.swift
+--- a/ios/Okiri/Views/FeedView.swift
++++ b/ios/Okiri/Views/FeedView.swift
+@@ -53,6 +53,10 @@
+ /// Today card's actions; on its own (`init()`) it keeps its original chrome.
+ struct FeedView: View {
+     @Environment(AppStore.self) private var store
++    @Environment(\.scriptTeaching) private var scriptTeaching
++#if DEBUG
++    @Environment(\.scriptTeachingReplaySources) private var scriptReplaySources
++#endif
+     private let home: FeedHomeActions?
+
+     init() { home = nil }
+@@ -60,7 +64,11 @@
+     init(home: FeedHomeActions) { self.home = home }
+
+     var body: some View {
+-        FeedScreen(store: store, home: home)
++        #if DEBUG
++        FeedScreen(store: store, home: home, scriptTeaching: scriptTeaching, replaySources: scriptReplaySources)
++        #else
++        FeedScreen(store: store, home: home, scriptTeaching: scriptTeaching)
++        #endif
+     }
+ }
+
+@@ -203,20 +211,27 @@
+     @State private var searchOpen = false
+     /// Wave 5 (source pages): the page a card's creator, channel or outlet name opened.
+     @State private var sourcePage: SourcePageRequest?
++    @State private var scriptTeachingSheet: ScriptTeachingSheet?
++    private let scriptTeaching: ScriptTeachingPresentation?
++    private let replaysScriptCandidates: Bool
+
+     private let home: FeedHomeActions?
+     private let activation: LearnerActivation
+
+     private static let footerId = "feed.footer"
+
+-    init(store: AppStore, home: FeedHomeActions? = nil) {
++    init(store: AppStore, home: FeedHomeActions? = nil, scriptTeaching: ScriptTeachingPresentation? = nil,
++         replaySources: FeedSources? = nil) {
+         let homeEpoch = home?.activation?.epoch
+         let learner = store.learnerActivation
+-        let model = FeedModel(store: store, selection: home?.selection ?? .init(), scope: home?.scope,
++        let model = FeedModel(store: store, sources: replaySources ?? .live,
++                              selection: home?.selection ?? .init(), scope: home?.scope,
+                               scopeIsCurrent: {
+                                   store.isCurrentActivation(learner) && home?.activation?.epoch == homeEpoch
+                               })
+-        model.microPacks = MicroPackService.live(store: store).source()   // FE-13: the core-words track's packs
++        if replaySources == nil { model.microPacks = MicroPackService.live(store: store).source() }
++        self.scriptTeaching = scriptTeaching
++        replaysScriptCandidates = replaySources != nil
+         _model = State(initialValue: model)
+         self.home = home
+         activation = store.learnerActivation
+@@ -231,7 +246,7 @@
+     private var isOverlayPresented: Bool {
+         detailsItem != nil || showSettings || wordSelection != nil || watchRequest != nil
+             || articleToRead != nil || speakPrompt != nil || shadowingRequest != nil || searchOpen
+-            || sourcePage != nil || talkItem != nil
++            || sourcePage != nil || talkItem != nil || scriptTeachingSheet != nil
+     }
+
+     /// The card on screen may play: the feed is visible, the app is active and
+@@ -253,6 +268,11 @@
+         }
+         .background(Theme.background.ignoresSafeArea())
+         .task { await initialLoad() }
++        .onChange(of: scriptTeaching.map { ObjectIdentifier($0) }) { _, _ in
++            scriptTeachingSheet = nil
++            bindScriptTeaching()
++            model.scriptTeachingProviderChanged(currentID: currentId)
++        }
+         .onAppear { isVisible = true }
+         .onDisappear {
+             isVisible = false
+@@ -289,6 +309,7 @@
+             try? await Task.sleep(for: .milliseconds(Int(Tuning.feedImpressionMinMs) + 1))
+             guard !Task.isCancelled, cardIsActive, currentId == id, let item = model.item(id: id) else { return }
+             model.cardVisibilityChanged(item, visibleShare: 1)
++            scriptTeaching?.recordFeedPresentation(item)
+         }
+         .onChange(of: currentId.flatMap { model.item(id: $0) }.map { model.needsPlayerCaptions($0) }) { _, _ in
+             preloadRetained()
+@@ -309,6 +330,9 @@
+         .fullScreenCover(item: $talkItem) { item in
+             FeedTalkCallView(item: item, onClose: { talkItem = nil })
+                 .environment(store)
++        }
++        .sheet(item: $scriptTeachingSheet) { sheet in
++            ScriptTeachingExercise(sheet: sheet)
+         }
+         .modifier(sheets)
+         .modifier(SourcePagePresentation(request: $sourcePage, model: model, store: store))   // wave 5: source pages
+@@ -381,9 +405,22 @@
+     /// any other card through `FeedCardPage`.
+     @ViewBuilder
+     private func page(_ item: FeedItem, insets: FeedChromeInsets, savedKeys: Set<String>) -> some View {
+-        if item.kind == .today, let today = liveToday ?? item.today {
++        if let practice = item.scriptTeaching {
++            let eligible = scriptTeaching?.accepts(practice, scope: item.scriptTeachingScope) == true
++            ScriptTeachingFeedPage(item: practice, insets: insets, isEligible: eligible, isActive: isActionable(item)) {
++                guard isActionable(item), let scriptTeaching,
++                      scriptTeaching.accepts(practice, scope: item.scriptTeachingScope) else { return }
++                scriptTeachingSheet = ScriptTeachingSheet(item: practice, presentation: scriptTeaching)
++            }
++        } else if item.kind == .today, let today = liveToday ?? item.today {
+             TodayCardPage(today: today, ring: store.levelRingBadge, showsDueCount: store.showsDueCount,
+                           insets: insets, actions: todayActions)
++        } else if replaysScriptCandidates && item.kind.isVideo {
++            Text(item.title)
++                .font(.title.bold())
++                .frame(maxWidth: .infinity, maxHeight: .infinity)
++                .background(AuraBackground())
++                .accessibilityIdentifier("script-teaching.replay.clip")
+         } else {
+             cardPage(item, insets: insets, savedKeys: savedKeys)
+         }
+@@ -681,13 +718,35 @@
+
+     // MARK: Events
+
++    private func bindScriptTeaching() {
++        let capturedStore = store
++        let learner = activation
++        let feedActivation = home?.activation
++        let homeEpoch = feedActivation?.epoch
++        let scriptTeaching = self.scriptTeaching
++        model.scriptTeachingCard = { [weak capturedStore, weak feedActivation, weak scriptTeaching] in
++            guard let capturedStore, capturedStore.isCurrentActivation(learner), feedActivation?.epoch == homeEpoch,
++                  let scriptTeaching, scriptTeaching.engine.scope.targetCode == capturedStore.activeLanguageCode else { return nil }
++            return scriptTeaching.nextFeedCard()
++        }
++        if let scriptTeaching, scriptTeaching.engine.pack.provenance == .reviewed {
++            store.scriptTeachingMilestone = { [weak scriptTeaching] target in
++                guard let scriptTeaching, scriptTeaching.engine.scope.targetCode == target else { return false }
++                return scriptTeaching.milestoneComplete
++            }
++        } else {
++            store.scriptTeachingMilestone = nil
++        }
++    }
++
+     private func initialLoad() async {
++        bindScriptTeaching()
+         players.pool.onFailure = { cardId, failure, preloaded in
+             videoUnavailable(cardId: cardId, failure: failure, preloaded: preloaded)
+         }
+         await model.load()
+         guard !Task.isCancelled, store.isCurrentActivation(activation) else { return }
+-        let position = home.flatMap { $0.scope?.loadPosition(for: $0.selection) }
++        let position = replaysScriptCandidates ? nil : home.flatMap { $0.scope?.loadPosition(for: $0.selection) }
+         if let position {
+             await model.restorePosition(itemID: position.itemID)
+         }
+@@ -709,6 +768,7 @@
+     }
+
+     private func savePosition() {
++        guard !replaysScriptCandidates else { return }
+         guard model.acceptsResults, let home, let scope = home.scope, let item = shownItem else { return }
+         let playback: FeedResumePlayback?
+         if let pendingSeek, pendingSeek.matches(item) {
+@@ -745,8 +805,9 @@
+         if let old {
+             players.pool.controller(for: old)?.pause()
+             if let leaving = shownItem, leaving.id == old {
+-                model.cardDidDisappear(leaving, watchedSeconds: players.takeWatched(id: old),
+-                                       visibleSeconds: dwell?.activeSeconds(at: Date()))
++                let watched = players.takeWatched(id: old)
++                if leaving.kind.isVideo, let watched, watched > 0 { scriptTeaching?.recordClip() }
++                model.cardDidDisappear(leaving, watchedSeconds: watched, visibleSeconds: dwell?.activeSeconds(at: Date()))
+             }
+         }
+         shownItem = nil
+@@ -779,7 +840,7 @@
+     }
+
+     private func preloadRetained() {
+-        guard isVisible, store.isCurrentActivation(activation) else { return }
++        guard !replaysScriptCandidates, isVisible, store.isCurrentActivation(activation) else { return }
+         players.sync(model, currentIndex: currentIndex)
+     }
+
+@@ -864,8 +925,9 @@
+         let current = model.item(id: item.id) ?? item
+         // FE-8: the tap resolves its lemma from the card's own form map (FE-6); a card
+         // without a profile keeps only the taste signal.
+-        model.lookedUpWord(form: word, on: current, lex: current.lex,
+-                           atSeconds: players.controller(for: current)?.currentTime ?? 0)
++        let lemmaID = model.lookedUpWord(form: word, on: current, lex: current.lex,
++                                        atSeconds: players.controller(for: current)?.currentTime ?? 0)
++        scriptTeaching?.recordEncountered(word, wordID: lemmaID.map { String($0) })
+         wordSelection = FeedWordSelection(word: word, context: line,
+                                           origin: FeedWordLookup.origin(for: current.video), itemId: current.id)
+     }
+diff --git a/ios/Okiri/Views/LearnView.swift b/ios/Okiri/Views/LearnView.swift
+--- a/ios/Okiri/Views/LearnView.swift
++++ b/ios/Okiri/Views/LearnView.swift
+@@ -81,6 +81,7 @@
+                 startRow(next)
+                 if store.isCapstoneReady { capstoneRow }
+                 practiceSection(next)
++                ScriptTeachingLearnPanel(targetCode: store.activeLanguageCode)
+                 focusSection(showsDueCount: next.showsDueCount)
+                 toolsSection
+                 libraryRow
+@@ -118,7 +119,7 @@
+                     .scaledFont(Layout.titleSize, weight: .bold)
+                     .foregroundStyle(Theme.text)
+                     .accessibilityAddTraits(.isHeader)
+-                Text("French · \(ring.badge) \(LearnPath.bandName(ring.level))")
++                Text("\(store.currentTargetLanguage.displayName) · \(ring.badge) \(LearnPath.bandName(ring.level))")
+                     .scaledFont(15, weight: .medium)
+                     .foregroundStyle(Theme.primaryText)
+             }
+diff --git a/ios/Okiri/Views/ScriptTeachingReplayLaunchView.swift b/ios/Okiri/Views/ScriptTeachingReplayLaunchView.swift
+new file mode 100644
+--- /dev/null
++++ b/ios/Okiri/Views/ScriptTeachingReplayLaunchView.swift
+@@ -0,0 +1,143 @@
++#if DEBUG
++import AVFoundation
++import SwiftUI
++
++private struct ScriptTeachingReplaySourcesKey: EnvironmentKey {
++    static let defaultValue: FeedSources? = nil
++}
++
++extension EnvironmentValues {
++    var scriptTeachingReplaySources: FeedSources? {
++        get { self[ScriptTeachingReplaySourcesKey.self] }
++        set { self[ScriptTeachingReplaySourcesKey.self] = newValue }
++    }
++}
++
++/// The regular Home, feed composer and Learn, backed by an isolated synthetic learner.
++/// It supplies candidate metadata and simulates cue completion. It plays no recorded media.
++@MainActor
++struct ScriptTeachingReplayLaunchView: View {
++    struct Options {
++        let target: String
++        let learner: UUID
++        let withheld: Bool
++        let unavailableAudio: Bool
++        let audible: Bool
++    }
++
++    static var options: Options? {
++        let args = ProcessInfo.processInfo.arguments
++        func argument(_ flag: String) -> String? {
++            guard let index = args.firstIndex(of: flag), args.indices.contains(index + 1) else { return nil }
++            return args[index + 1]
++        }
++        guard let target = argument("-test-script-teaching"), ["ko", "ru", "fr"].contains(target),
++              let learner = argument("-script-teaching-learner").flatMap(UUID.init(uuidString:)) else { return nil }
++        return Options(target: target, learner: learner, withheld: args.contains("-script-teaching-withheld"),
++                       unavailableAudio: args.contains("-script-teaching-audio-unavailable"),
++                       audible: args.contains("-script-teaching-audible"))
++    }
++
++    @State private var store: AppStore
++    @State private var presentation: ScriptTeachingPresentation?
++    private let sources: FeedSources
++
++    init(options: Options) {
++        let languages = TargetLanguageConfig.shipped
++        let registry = languages.contains(where: { $0.code == options.target })
++            ? languages : languages + [Self.replayLanguage(options.target)]
++        let store = AppStore(persistence: nil, languageRegistry: registry)
++        store.guestRecordIdCache = options.learner.uuidString
++        let selected = store.switchTargetLanguage(to: options.target)
++        _store = State(initialValue: store)
++        _presentation = State(initialValue: selected && !options.withheld ? Self.makePresentation(store, options: options) : nil)
++        sources = Self.sources(for: options.target)
++    }
++
++    var body: some View {
++        AppHomeView()
++            .environment(store)
++            .environment(\.scriptTeaching, presentation)
++            .environment(\.scriptTeachingReplaySources, sources)
++    }
++
++    private static func makePresentation(_ store: AppStore, options: Options) -> ScriptTeachingPresentation? {
++        guard let pack = ScriptTeachingFixture.pack(for: options.target),
++              let defaults = UserDefaults(suiteName: "okiri.script-teaching.replay.\(options.learner.uuidString)") else { return nil }
++        let activation = store.learnerActivation
++        let scope = ScriptTeachingScope(accountID: options.learner.uuidString, targetCode: options.target,
++                                        activationID: activation.epoch, revision: pack.revision)
++        let directory = FileManager.default.temporaryDirectory
++            .appendingPathComponent("script-teaching-\(options.learner.uuidString)", isDirectory: true)
++        let asset = try? ScriptTeachingFixture.strokeAdapter(for: options.target, in: directory)
++        guard let engine = ScriptTeachingEngine(scope: scope, pack: pack, strokeAssets: asset, allowsSynthetic: true) else { return nil }
++        let storage = ScriptTeachingProgressStore(defaults: defaults)
++        var progress = storage.load(scope: scope)
++        progress.recordEncounteredWords(ScriptTeachingFixture.encounteredWords(for: options.target))
++        progress.recordKnownWords(ScriptTeachingFixture.knownWords(for: options.target))
++        guard storage.save(progress, scope: scope) else { return nil }
++        return ScriptTeachingPresentation(engine: engine, storage: storage, currentScope: { [weak store] in
++            guard let store, store.lastSignedInUserId == nil, store.isCurrentActivation(activation) else { return nil }
++            return scope
++        }, playCue: { cue in
++            guard cue.url == nil, !options.unavailableAudio else { return false }
++            if options.audible { return await ScriptTeachingReplaySpeech.play(cue.word, target: options.target) }
++            do { try await Task.sleep(for: .milliseconds(100)) }
++            catch { return false }
++            return !Task.isCancelled
++        })
++    }
++
++    private static func replayLanguage(_ code: String) -> TargetLanguageConfig {
++        TargetLanguageConfig(code: code, displayName: code == "ko" ? "Korean" : "Russian", allowedVarieties: [],
++                             regionCode: "", relevanceLanguage: code, regionName: "", chartCategoryIds: [], shortsQueries: [],
++                             newsCategories: [], newsQueries: [:], newsApiLanguage: nil, asrLocale: nil, ttsLocale: nil,
++                             tokenizerId: code, bandEdges: [], vocabularyTargets: [:], supportByLevel: [:],
++                             coverageWindows: nil, capabilities: [])
++    }
++
++    private static func sources(for code: String) -> FeedSources {
++        FeedSources(fetch: { request in
++            guard request.language.code == code, request.page == 0, request.includes(.short) else { return FeedSourceBatch() }
++            let topics: [FeedTopic] = [.culture, .travel, .science, .music, .sports, .lifestyle]
++            let clips = topics.enumerated().map { index, topic in
++                let id = "replay-\(index)"
++                return FeedItem(id: id, kind: .short, topic: topic, level: .a1, title: "Synthetic clip \(index + 1)",
++                                source: FeedSource(creator: "Replay \(index + 1)", platform: .youtube, url: nil),
++                                video: FeedVideo(videoId: id, durationSeconds: 30, isShort: true, thumbnailUrl: "",
++                                                 isTargetLanguageAudio: true, requiresTargetTranscript: false))
++            }
++            return FeedSourceBatch(items: clips)
++        }, transcript: { _ in .noCaptions })
++    }
++}
++
++@MainActor
++private final class ScriptTeachingReplaySpeech: NSObject, AVSpeechSynthesizerDelegate {
++    private var completed = false
++
++    static func play(_ word: String, target: String) async -> Bool {
++        let locale = target == "ko" ? "ko-KR" : "ru-RU"
++        guard let voice = AVSpeechSynthesisVoice.speechVoices().first(where: { $0.language == locale }) else { return false }
++        let listener = ScriptTeachingReplaySpeech()
++        let speaker = AVSpeechSynthesizer()
++        speaker.delegate = listener
++        let utterance = AVSpeechUtterance(string: word)
++        utterance.voice = voice
++        speaker.speak(utterance)
++        defer { speaker.stopSpeaking(at: .immediate) }
++        let clock = ContinuousClock()
++        let deadline = clock.now + .seconds(8)
++        while clock.now < deadline && !Task.isCancelled {
++            if listener.completed { return true }
++            do { try await Task.sleep(for: .milliseconds(55)) }
++            catch { return false }
++        }
++        return false
++    }
++
++    nonisolated func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didFinish utterance: AVSpeechUtterance) {
++        Task { @MainActor [weak self] in self?.completed = true }
++    }
++}
++#endif
+diff --git a/ios/OkiriUITests/ScriptTeachingUITests.swift b/ios/OkiriUITests/ScriptTeachingUITests.swift
+new file mode 100644
+--- /dev/null
++++ b/ios/OkiriUITests/ScriptTeachingUITests.swift
+@@ -0,0 +1,149 @@
++import XCTest
++
++final class ScriptTeachingUITests: XCTestCase {
++    @MainActor
++    func testScriptTeachingFeedAndLearn() {
++        continueAfterFailure = false
++        let app = XCUIApplication()
++        let learner = UUID()
++        launch(app, target: "ko", learner: learner)
++        let start = app.buttons["script-teaching.feed.open"]
++        reachFeedCard(start, in: app)
++        start.tap()
++        hearWord(in: app)
++        app.buttons["script-teaching.choice.1"].tap()
++        XCTAssertTrue(app.staticTexts["Try again."].waitForExistence(timeout: 5))
++        app.buttons["script-teaching.choice.0"].tap()
++        XCTAssertTrue(app.staticTexts["You recognized it."].waitForExistence(timeout: 5))
++        XCTAssertTrue(app.staticTexts["script-teaching.word"].exists)
++        app.buttons["script-teaching.close"].tap()
++
++        launch(app, target: "ko", learner: learner)
++        openLearn(in: app)
++        let next = app.buttons["script-teaching.learn.open"]
++        reveal(next, in: app)
++        XCTAssertTrue(next.label.contains("Tell the symbols apart"))
++        let trace = app.buttons["script-teaching.learn.trace"]
++        reveal(trace, in: app)
++        trace.tap()
++        let canvas = app.descendants(matching: .any)["script-teaching.trace.canvas"].firstMatch
++        reveal(canvas, in: app)
++        stroke(canvas, from: (400, 200), to: (400, 820))
++        stroke(canvas, from: (400, 500), to: (660, 500))
++        app.buttons["script-teaching.trace.check"].tap()
++        XCTAssertTrue(app.staticTexts["Try the stroke in the other direction."].waitForExistence(timeout: 5))
++        let undo = app.buttons["script-teaching.trace.undo"]
++        undo.tap()
++        undo.tap()
++        stroke(canvas, from: (400, 820), to: (400, 200))
++        stroke(canvas, from: (400, 500), to: (660, 500))
++        app.buttons["script-teaching.trace.check"].tap()
++        XCTAssertTrue(app.staticTexts["You produced it on your own."].waitForExistence(timeout: 5))
++        app.buttons["script-teaching.close"].tap()
++
++        let build = app.buttons["script-teaching.learn.build"]
++        reveal(build, in: app)
++        build.tap()
++        [0, 1, 2].forEach { app.buttons["script-teaching.tile.\($0)"].tap() }
++        app.buttons["script-teaching.check"].tap()
++        XCTAssertTrue(app.staticTexts["You produced it on your own."].waitForExistence(timeout: 5))
++        app.buttons["script-teaching.close"].tap()
++
++        reveal(trace, in: app)
++        trace.tap()
++        app.buttons["script-teaching.trace.guide"].tap()
++        stroke(canvas, from: (400, 820), to: (400, 200))
++        stroke(canvas, from: (400, 500), to: (660, 500))
++        app.buttons["script-teaching.trace.check"].tap()
++        XCTAssertTrue(app.staticTexts["Practiced with help."].waitForExistence(timeout: 5))
++        app.buttons["script-teaching.close"].tap()
++
++        launch(app, target: "ru", learner: learner)
++        reachFeedCard(start, in: app)
++        start.tap()
++        hearWord(in: app)
++        app.buttons["script-teaching.choice.0"].tap()
++        XCTAssertTrue(app.staticTexts["You recognized it."].waitForExistence(timeout: 5))
++        XCTAssertEqual(app.staticTexts["script-teaching.word"].label, "мама")
++    }
++
++    @MainActor
++    func testScriptTeachingWithholdingKeepsFeed() {
++        continueAfterFailure = false
++        let app = XCUIApplication()
++        let learner = UUID()
++        launch(app, target: "ko", learner: learner, extras: ["-script-teaching-audio-unavailable"])
++        let start = app.buttons["script-teaching.feed.open"]
++        reachFeedCard(start, in: app)
++        start.tap()
++        app.buttons["script-teaching.hear"].tap()
++        XCTAssertTrue(app.staticTexts["script-teaching.unavailable"].waitForExistence(timeout: 5))
++        XCTAssertFalse(app.staticTexts["script-teaching.word"].exists)
++        XCTAssertFalse(app.buttons["script-teaching.choice.0"].exists)
++        app.buttons["script-teaching.close"].tap()
++        app.swipeUp()
++        XCTAssertTrue(app.buttons["home-feed-picker"].isHittable)
++
++        launch(app, target: "ru", learner: learner, extras: ["-script-teaching-withheld"])
++        app.swipeUp()
++        XCTAssertTrue(app.staticTexts["script-teaching.replay.clip"].waitForExistence(timeout: 5))
++        XCTAssertFalse(start.exists)
++        openLearn(in: app)
++        let unavailable = app.staticTexts["script-teaching.unavailable"]
++        reveal(unavailable, in: app)
++        XCTAssertTrue(unavailable.label.contains("Reviewed script practice"))
++
++        launch(app, target: "fr", learner: learner)
++        XCTAssertTrue(app.staticTexts["Today"].waitForExistence(timeout: 10))
++        openLearn(in: app)
++        XCTAssertTrue(app.staticTexts["Learn"].exists)
++        XCTAssertFalse(app.buttons["script-teaching.learn.open"].exists)
++    }
++
++    @MainActor
++    private func launch(_ app: XCUIApplication, target: String, learner: UUID, extras: [String] = []) {
++        app.terminate()
++        app.launchArguments = ["-test-script-teaching", target, "-script-teaching-learner", learner.uuidString] + extras
++        app.launch()
++        XCTAssertTrue(app.buttons["home-account"].waitForExistence(timeout: 20))
++    }
++
++    @MainActor
++    private func reachFeedCard(_ item: XCUIElement, in app: XCUIApplication) {
++        for _ in 0..<8 where !item.isHittable { app.swipeUp() }
++        XCTAssertTrue(item.isHittable, "The normal feed composer should place the local script exercise")
++    }
++
++    @MainActor
++    private func openLearn(in app: XCUIApplication) {
++        app.buttons["home-account"].tap()
++        let learn = app.buttons["Learn"]
++        XCTAssertTrue(learn.waitForExistence(timeout: 8))
++        learn.tap()
++        XCTAssertTrue(app.staticTexts["Learn"].waitForExistence(timeout: 8))
++    }
++
++    @MainActor
++    private func hearWord(in app: XCUIApplication) {
++        let hear = app.buttons["script-teaching.hear"]
++        XCTAssertTrue(hear.waitForExistence(timeout: 8))
++        XCTAssertFalse(app.staticTexts["script-teaching.word"].exists)
++        XCTAssertFalse(app.buttons["script-teaching.choice.0"].exists)
++        hear.tap()
++        XCTAssertTrue(app.buttons["script-teaching.choice.0"].waitForExistence(timeout: 8))
++        XCTAssertFalse(app.staticTexts["script-teaching.word"].exists)
++    }
++
++    @MainActor
++    private func reveal(_ item: XCUIElement, in app: XCUIApplication) {
++        for _ in 0..<4 where !item.isHittable { app.swipeUp() }
++        XCTAssertTrue(item.isHittable)
++    }
++
++    @MainActor
++    private func stroke(_ canvas: XCUIElement, from start: (Double, Double), to end: (Double, Double)) {
++        let first = canvas.coordinate(withNormalizedOffset: CGVector(dx: start.0 / 1024, dy: (1024 - start.1) / 1148))
++        let last = canvas.coordinate(withNormalizedOffset: CGVector(dx: end.0 / 1024, dy: (1024 - end.1) / 1148))
++        first.press(forDuration: 0.05, thenDragTo: last)
++    }
++}

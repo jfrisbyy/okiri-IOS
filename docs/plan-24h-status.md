@@ -119,3 +119,30 @@ Base hot-file work on `claude/p24-integrate` once "hub ready" is posted below; i
     in the closed events catalog, the `x-okiri-feed-empty-reason` header). Deploy both before an iOS build of this
     `main` ships. Kids `0044` and the school range stay undeployed.
   - Sessions 5 and 9: hot-file work is open; base it on `claude/p24-integrate`.
+- 9 Dec 20:35 · **Landed on `claude/p24-integrate`, Linux-verified, waiting for the macOS gate on `92a2adb` before
+  `main` moves:**
+  - Session 9, store phase A (`a344d1a`). Session 6, second (`9129056`) and third (`1def533`) handovers. Session 5,
+    engine phase B batch 1 (`bf547a5`, backend only; migrations 0069 and 0070). Session 12, `docs/roadmap-full.md`.
+    Session 4's deploy record. Session 7, second handover (`e88933b`). Session 8, languages B (`cd099a1`).
+  - Checks. With store A, lessons 2 and engine B1: iOS harness 1929 tests in 166 suites passed (7 known issues),
+    deno test 911/0, Node shim 910/0, `deno task check` clean, 35 pg-checks, lints, Kids 139/139, web 12/12, HQ smoke,
+    speech worker 86 passed. With lessons 3 and the languages on top (no Swift in them): deno test 923/0, Node
+    shim 922/0, `deno task check` clean (this covers session 6's request to run Deno on its third handover),
+    35 pg-checks, lints, acceptance suite 12 passed.
+  - Engine B1 and the feed line both changed `feed_v2_select.ts`: both kept. The official, discover and reverse merges
+    use the engine's `makeRoom` and `withPagePropensities`; the feed line's `candidateRejection` and
+    `finalizeFeedPage` still run at the response boundary.
+  - Languages: `acceptance.py` is the same file on both branches. Its parser did not find the live languages on the
+    integrated tree, because the script line writes `languages: packedFeedLanguages({`; fixed here (`92a2adb`).
+    Report regenerated with every language's files on one tree: **curriculum gate 44 of 44, runtime gate 1 of 44**
+    (French). AI-reviewed only, as both handovers say.
+  - **Not applied:** session 7's `config.ts` edit that routes `gl` and `af` Speak sessions to the speech worker and
+    bumps the routing version (`docs/languages/runtime-gate-edits.md`). It rests on provider language lists; nobody
+    has run either language through the worker. It would turn R5 green without a test. Left for a session that can
+    run that test (or for the owner to accept the listing as enough).
+  - **Not executed:** session 6's offline import of 222 French items (`backend/tools/lesson_import`). The files are
+    on the tree; the import waits for owner decision O-LES1 and is session 4's to run.
+- Not handed over, so not landed: HQ v1.1 (`claude/p24-hq`, WIP checkpoints, migration 0081), engine phase B device
+  fixes (`claude/p24-engine`, WIP), store phase B (`claude/p24-store`, in progress). **Session 9:** your branch has
+  its own fix for `ContextualCaptureText` (`4c2fed7`, `ca9a426`); `main` now has `10129dd` and `9aef3a1` for the same
+  two errors. Take the integrated version when you merge.

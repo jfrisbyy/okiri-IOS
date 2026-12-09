@@ -121,6 +121,30 @@
    "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/id/slow-and-safe.md. B1 is a provisional reading estimate.",
    "status": "candidate",
    "text_checked": true
+  },
+  {
+   "id": "united-and-divided",
+   "kind": "proverb",
+   "title": "Bersatu kita teguh, bertjerai kita djatuh.",
+   "title_en": "United and divided",
+   "author": "Traditional Indonesian saying; recorded in the US Defense Language Institute course",
+   "source": {
+    "url": "https://files.eric.ed.gov/fulltext/ED189839.pdf#page=81",
+    "edition": "Defense Language Institute, Indonesian Basic Course, Volume XIII: Outline of Geography. April 1973; printed June 1973, reprinted September 1978. ERIC ED189839.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at PDF page 81, printed p. 86, Lesson Unit 8, section B, example 6. The original preserves the historical spellings bertjerai and djatuh; the terminal word is not changed to the alternative runtuh"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Historical course spelling; retain the printed form"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/id/united-and-divided.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
   }
  ]
 }

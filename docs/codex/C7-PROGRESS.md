@@ -2,7 +2,7 @@
 
 - [x] 1. Create the progress record.
 - [x] 2. Specify the primer schema.
-- [ ] 3. Implement and test validation.
+- [x] 3. Implement and test validation.
 - [ ] 4. Japanese.
 - [ ] 5. Korean.
 - [ ] 6. Russian.
@@ -20,8 +20,10 @@ The package permits C7-prefixed documents only, so the generic C1 progress filen
 
 ## Next step
 
-Implement and test the evidence and reading validator.
+Author the independent script primers using the pinned source inventories and qualifying evidence.
 
 ## Commit log
 
 85c40d8 opens the C7 ledger and records its base.
+
+55c803b specifies the schema. The validator checkpoint tests word-attestation identity, NFC, canonical Hangul composition, RTL joining, reading replay, duplicate symbols and bidirectional drills.

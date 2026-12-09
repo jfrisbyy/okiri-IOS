@@ -49,14 +49,16 @@ struct PlacementChoiceView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: Space.lg) {
                     header
-                    choiceCard(
-                        title: OnboardingCopy.placementTestTitle,
-                        detail: OnboardingCopy.placementTestDetail,
-                        systemImage: "graduationcap.fill",
-                        colors: [Color(hex: "FB923C"), Color(hex: "C2410C")],
-                        hint: "Starts a short level check",
-                        action: { startTest() }
-                    )
+                    if store.canTakePlacementTest {
+                        choiceCard(
+                            title: OnboardingCopy.placementTestTitle,
+                            detail: OnboardingCopy.placementTestDetail,
+                            systemImage: "graduationcap.fill",
+                            colors: [Color(hex: "FB923C"), Color(hex: "C2410C")],
+                            hint: "Starts a short level check",
+                            action: { startTest() }
+                        )
+                    }
                     choiceCard(
                         title: OnboardingCopy.figureItOutTitle,
                         detail: OnboardingCopy.figureItOutDetail,
@@ -81,10 +83,12 @@ struct PlacementChoiceView: View {
                 .foregroundStyle(Theme.text)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityAddTraits(.isHeader)
-            Text(OnboardingCopy.placementSubtitle)
-                .scaledFont(16)
-                .foregroundStyle(Theme.textSecondary)
-                .fixedSize(horizontal: false, vertical: true)
+            if store.canTakePlacementTest {
+                Text(OnboardingCopy.placementSubtitle)
+                    .scaledFont(16)
+                    .foregroundStyle(Theme.textSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
         }
         .padding(.top, Space.xl)
         .padding(.bottom, Space.sm)

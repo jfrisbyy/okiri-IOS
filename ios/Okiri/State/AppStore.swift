@@ -2590,6 +2590,8 @@ final class AppStore {
     /// Seeded concepts keep their Foundation gaps too: they are the items the
     /// verification check-ins ride on, and what gets taught if a seed fails.
     func applyPlacement(_ result: PlacementResult, isFirstRun: Bool, now: Date = Date()) {
+        guard result.targetLanguageCode == activeLanguageCode,
+              result.isDeclaredBeginner || (canTakePlacementTest && result.askedCount > 0) else { return }
         // A7: a "first run" is only a first run while nothing has placed this
         // learner yet. If a reconcile applied an account snapshot that already
         // completed placement (another device) while the first-run assessment was
@@ -4155,11 +4157,18 @@ extension AppStore {
         !isGuest && !hasCompletedAssessment && loadError == nil
     }
 
-    /// "Take a placement test": the existing adaptive placement on the bundled
-    /// probes — the same bank `AssessmentView` builds. Feed it answers, then hand
-    /// its `result()` to `applyPlacementTest(_:)`.
+    /// Placement requires questions supplied for the active personal target.
+    /// The bundled hand bank and probes currently cover one target.
+    var canTakePlacementTest: Bool { activeLanguageHasAuthoredContent }
+
+    /// Build a scoped assessment from this target's questions. Feed it answers,
+    /// then hand its `result()` to `applyPlacementTest(_:)`.
     func makePlacementTest(seed: UInt64? = nil) -> PlacementEngine {
-        PlacementEngine(bank: AssessmentService.placementBank(concepts: concepts, probes: probeContent), seed: seed)
+        let code = activeLanguageCode
+        let bank = canTakePlacementTest
+            ? AssessmentService.placementBank(concepts: concepts, targetLanguageCode: code, probes: probeContent)
+            : []
+        return PlacementEngine(bank: bank, seed: seed, targetLanguageCode: code)
     }
 
     /// Apply a finished placement test: a first placement, or a retake that only
@@ -4173,7 +4182,7 @@ extension AppStore {
     /// lesson answers. A learner already placed keeps their placement.
     func placeAsDeclaredBeginner(now: Date = Date()) {
         guard !hasCompletedAssessment else { return }
-        var engine = PlacementEngine(bank: [])
+        var engine = PlacementEngine(bank: [], targetLanguageCode: activeLanguageCode)
         engine.declareBeginner()
         applyPlacement(engine.result(), isFirstRun: true, now: now)
     }

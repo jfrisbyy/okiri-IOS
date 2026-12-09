@@ -108,6 +108,10 @@ nonisolated struct PlacementResult {
     var askedCounts: [String: Int] = [:]
     /// The lowest band each category was MISSED at; a category never missed is absent.
     var lowestMissedBand: [GapCategory: Int] = [:]
+    /// The personal target whose bank produced these answers.
+    var targetLanguageCode: String = LanguageOffer.authoredContentLanguageCode
+    /// An explicit beginner choice can place a learner without assessment answers.
+    var isDeclaredBeginner: Bool = false
 
     /// The category the evidence shows AHEAD of the other, or nil. A cleared band is
     /// a floor, not a ceiling: above A1 the bank holds little vocabulary, so a
@@ -144,6 +148,7 @@ nonisolated struct PlacementResult {
 /// then `record(_:correct:)`, and repeats until `next()` returns nil.
 nonisolated struct PlacementEngine {
     private let bank: [AssessmentQuestion]
+    let targetLanguageCode: String
     private(set) var asked: [AssessmentQuestion] = []
     private(set) var missed: [AssessmentQuestion] = []
     private(set) var correctCount: Int = 0
@@ -177,8 +182,10 @@ nonisolated struct PlacementEngine {
 
     /// `seed` makes the staircase fully reproducible (tests, the headless driver);
     /// the app leaves it nil.
-    init(bank: [AssessmentQuestion] = AssessmentService.bank, seed: UInt64? = nil) {
-        self.bank = bank
+    init(bank: [AssessmentQuestion]? = nil, seed: UInt64? = nil,
+         targetLanguageCode: String = LanguageOffer.authoredContentLanguageCode) {
+        self.bank = bank ?? (targetLanguageCode == LanguageOffer.authoredContentLanguageCode ? AssessmentService.bank : [])
+        self.targetLanguageCode = targetLanguageCode
         self.random = PlacementRandom(seed: seed)
     }
 
@@ -325,6 +332,9 @@ nonisolated struct PlacementEngine {
     /// fewer. Three correct answers on one concept are one step, not three. An item
     /// with no concept is its own one-item concept and steps immediately.
     mutating func record(_ q: AssessmentQuestion, correct: Bool) {
+        guard !declaredBeginner, asked.count < maxItems,
+              bank.contains(where: { $0.id == q.id }),
+              !asked.contains(where: { $0.id == q.id }) else { return }
         let firstMissOnConcept = q.conceptId.map { !missedConceptIds.contains($0) } ?? true
         asked.append(q)
         if correct {
@@ -374,13 +384,18 @@ nonisolated struct PlacementEngine {
 
     /// `items` is the Foundation content lookup used to seed a real headword for a
     /// concept whose probe was missed (see `AssessmentService.gaps(forMissed:)`);
-    /// the app takes the bundled default, tests inject synthetic content.
-    func result(items: (String) -> [FoundationItemContent] = { FoundationContentLoader.items(for: $0) }) -> PlacementResult {
+    /// the bundled lookup is available for its authored target only.
+    func result(items: ((String) -> [FoundationItemContent])? = nil) -> PlacementResult {
         if declaredBeginner {
             return PlacementResult(
                 vocabBand: 0, grammarBand: 0, estimatedLevel: .A1, isTrueBeginner: true,
-                masteredConceptIds: [], missedGaps: [], askedCount: 0, correctCount: 0
+                masteredConceptIds: [], missedGaps: [], askedCount: 0, correctCount: 0,
+                targetLanguageCode: targetLanguageCode, isDeclaredBeginner: true
             )
+        }
+        let lookup = items ?? { id in
+            targetLanguageCode == LanguageOffer.authoredContentLanguageCode
+                ? FoundationContentLoader.items(for: id) : []
         }
         let vocab = clearedBand(for: .vocabulary)
         let grammar = clearedBand(for: .grammar)
@@ -407,14 +422,15 @@ nonisolated struct PlacementEngine {
             estimatedLevel: level,
             isTrueBeginner: beginner,
             masteredConceptIds: mastered,
-            missedGaps: AssessmentService.gaps(forMissed: missed, items: items),
+            missedGaps: AssessmentService.gaps(forMissed: missed, items: lookup),
             askedCount: asked.count,
             correctCount: correctCount,
             seedsAreProvisional: true,
             missedConceptIds: missedConcepts.sorted(),
             inferredConceptIds: inferred,
             askedCounts: askedCounts,
-            lowestMissedBand: lowestMissed
+            lowestMissedBand: lowestMissed,
+            targetLanguageCode: targetLanguageCode
         )
     }
 
@@ -614,8 +630,11 @@ nonisolated enum AssessmentService {
     /// shipped bank with no band-2 vocabulary at all — an A2-level learner then read
     /// "Vocabulary: Just starting" and was seeded as a knower less often than an
     /// A1-only one.
-    static func placementBank(concepts: [Concept], probes: (String) -> [FoundationProbeContent]) -> [AssessmentQuestion] {
+    static func placementBank(concepts: [Concept],
+                              targetLanguageCode: String = LanguageOffer.authoredContentLanguageCode,
+                              probes: (String) -> [FoundationProbeContent]) -> [AssessmentQuestion] {
         let content = contentBank(concepts: concepts, probes: probes)
+        guard targetLanguageCode == LanguageOffer.authoredContentLanguageCode else { return content }
         let coveredConcepts = Set(content.compactMap { $0.conceptId })
         let coveredBands = Set(content.map { BandKey(category: $0.category, band: $0.band) })
         let fallback = bank.filter { q in

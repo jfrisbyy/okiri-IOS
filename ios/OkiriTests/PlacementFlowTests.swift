@@ -88,6 +88,96 @@ struct PlacementFlowTests {
         return asked
     }
 
+    @Test func activeTargetPlacementStartsAtTheBandSupportedByAnswers() {
+        let beginner = contentStore()
+        var beginnerTest = beginner.makePlacementTest(seed: 1)
+        _ = run(&beginnerTest) { _ in false }
+        let beginnerResult = beginnerTest.result()
+        beginner.applyPlacementTest(beginnerResult, now: now)
+        #expect(beginnerResult.isTrueBeginner && beginner.assessedLevel == .A1)
+        #expect(beginner.hasCompletedAssessment && beginner.isInFoundation)
+        #expect(beginner.concepts.allSatisfy { !$0.isProvisional })
+
+        let falseBeginner = contentStore()
+        var falseBeginnerTest = falseBeginner.makePlacementTest(seed: 1)
+        _ = run(&falseBeginnerTest) { $0.category == .vocabulary }
+        let falseBeginnerResult = falseBeginnerTest.result()
+        falseBeginner.applyPlacementTest(falseBeginnerResult, now: now)
+        #expect(!falseBeginnerResult.isTrueBeginner && falseBeginnerResult.vocabBand > 0)
+        #expect(falseBeginnerResult.grammarBand == 0)
+        #expect(falseBeginner.hasCompletedAssessment)
+
+        let advanced = contentStore()
+        var advancedTest = advanced.makePlacementTest(seed: 1)
+        _ = run(&advancedTest) { _ in true }
+        let advancedResult = advancedTest.result()
+        advanced.applyPlacementTest(advancedResult, now: now)
+        #expect(advanced.hasCompletedAssessment && advanced.assessedLevel.order > beginner.assessedLevel.order)
+        let seeds = advanced.concepts.filter(\.isProvisional)
+        #expect(!seeds.isEmpty)
+        #expect(seeds.allSatisfy {
+            !$0.isVerifiedMastered && $0.provisionalPasses == 0
+                && $0.nextCheckInAt == now.addingTimeInterval(Tuning.seedVerificationDays * day)
+        })
+    }
+
+    @Test func placementAnswersCountOnlyOnceAndOnlyForTheTestBank() throws {
+        let store = contentStore()
+        var engine = store.makePlacementTest(seed: 1)
+        var another = store.makePlacementTest(seed: 2)
+        var foreign = try #require(another.next())
+        // Hand-bank items can share IDs across tests; use a probe unique to another bank.
+        while !foreign.isProbe {
+            another.record(foreign, correct: true)
+            foreign = try #require(another.next())
+        }
+        engine.record(foreign, correct: true)
+        #expect(engine.asked.isEmpty)
+        let first = try #require(engine.next())
+        engine.record(first, correct: true)
+        engine.record(first, correct: false)
+        #expect(engine.asked.count == 1 && engine.correctCount == 1 && engine.missed.isEmpty)
+    }
+
+    @Test func aPlacementStaysWithItsTargetOnSwitchAndRelaunch() throws {
+        let scratch = ScratchDefaults()
+        let registry: [TargetLanguageConfig] = [.french, .synthetic("es")]
+        let store = AppStore(persistence: scratch.defaults, languageRegistry: registry)
+        let file = syntheticContent()
+        store.probeContent = { FoundationContentLoader.probes(for: $0, in: file) }
+        store.foundationContent = { FoundationContentLoader.gaps(from: file, now: $0) }
+        #expect(store.chooseLanguages(native: .english, target: .french))
+        let entry = AppEntryState(isGuest: store.isGuest, hasChosenLanguages: store.hasChosenLanguages,
+                                  needsPlacementChoice: store.needsPlacementChoice)
+        #expect(AppEntry.route(for: entry) == .app && !store.hasCompletedAssessment)
+
+        var french = store.makePlacementTest(seed: 1)
+        _ = run(&french) { _ in true }
+        let result = french.result()
+        store.applyPlacementTest(result, now: now)
+        let seed = try #require(store.concepts.first(where: \.isProvisional))
+        #expect(seed.nextCheckInAt != nil)
+
+        #expect(store.switchTargetLanguage(to: "es", now: now))
+        #expect(!store.canTakePlacementTest)
+        var spanish = store.makePlacementTest(seed: 1)
+        #expect(spanish.next() == nil)
+        store.applyPlacementTest(spanish.result(), now: now)
+        store.applyPlacementTest(result, now: now)
+        #expect(!store.hasCompletedAssessment && store.gaps.isEmpty)
+        #expect(store.concept(seed.id)?.observationCount == 0)
+
+        #expect(store.switchTargetLanguage(to: "fr", now: now))
+        let relaunched = AppStore(persistence: scratch.defaults, languageRegistry: registry)
+        #expect(relaunched.activeLanguageCode == "fr" && relaunched.hasCompletedAssessment)
+        #expect(!relaunched.showsFirstRunPlacement(reconciling: false, alreadyShowing: false))
+        let restored = try #require(relaunched.concept(seed.id))
+        #expect(restored.isProvisional && !restored.isVerifiedMastered)
+        #expect(restored.nextCheckInAt == seed.nextCheckInAt)
+        #expect(restored.observationCount == seed.observationCount)
+        #expect(relaunched.parkedLanguageRecord("es")?.hasCompletedAssessment == false)
+    }
+
     // MARK: D6 / B9 — the placement bank is built from content probes
 
     @Test func placementBankComesFromShippedContentProbesWithHandItemsOnlyAsFallback() throws {
@@ -765,9 +855,7 @@ struct PlacementFlowTests {
     @Test func firstPlacementSetsTheLevelItMeasured() {
         let s = EngineFixtures.store()
         s.abilityTheta = 2.0
-        let weak = PlacementResult(vocabBand: 0, grammarBand: 0, estimatedLevel: .A1, isTrueBeginner: true,
-                                   masteredConceptIds: [], missedGaps: [], askedCount: 0, correctCount: 0)
-        s.applyPlacement(weak, isFirstRun: true, now: now)
+        s.placeAsDeclaredBeginner(now: now)
         #expect(s.assessedLevel == .A1 && s.abilityTheta < 0)
     }
 

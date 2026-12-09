@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Okiri HQ</title>
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="hq.css">
+<script src="vendor/supabase-2.119.2.js" defer></script>
+<script src="config.js" defer></script>
+<script src="hq.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="logo">Okiri HQ</span> <span class="env" id="env-label">production</span></div>
+  <div class="top-actions" id="top-actions" hidden>
+    <span class="muted small" id="refreshed-at">Not loaded yet</span>
+    <button type="button" class="btn" id="btn-refresh">Refresh</button>
+    <span class="muted small who" id="who-email"></span>
+    <button type="button" class="btn btn-quiet" id="btn-signout">Sign out</button>
+  </div>
+</header>
+
+<div class="banners" id="banners" aria-live="polite"></div>
+
+<main id="main">
+  <noscript><p class="panel">Okiri HQ needs JavaScript.</p></noscript>
+
+  <section class="screen" id="screen-loading">
+    <p class="muted">Loading…</p>
+  </section>
+
+  <section class="screen auth" id="screen-signin" hidden>
+    <h1>Sign in</h1>
+    <p class="muted">Owner access only. Every page is checked on the server.</p>
+    <form id="form-signin" class="stack" novalidate>
+      <label>Email <input type="email" id="in-email" autocomplete="username" required></label>
+      <label>Password <input type="password" id="in-password" autocomplete="current-password"></label>
+      <button type="submit" class="btn btn-primary">Sign in</button>
+      <button type="button" class="btn" id="btn-magic">Email me a sign-in link</button>
+      <p class="msg" id="signin-msg" role="status"></p>
+    </form>
+  </section>
+
+  <section class="screen auth" id="screen-mfa" hidden>
+    <h1>Two-step check</h1>
+    <div id="mfa-enrol" hidden>
+      <p>Scan this code with your authenticator app (1Password, Google Authenticator, Authy…), then enter the
+        6-digit code it shows. You only do this once.</p>
+      <img id="mfa-qr" class="qr" alt="QR code for the authenticator app" width="200" height="200">
+      <p class="small">Can't scan? Enter this key by hand: <code id="mfa-secret" class="secret"></code></p>
+    </div>
+    <p id="mfa-challenge-text" hidden>Enter the 6-digit code from your authenticator app.</p>
+    <form id="form-mfa" class="stack" novalidate>
+      <label>Code <input id="in-code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required></label>
+      <button type="submit" class="btn btn-primary">Verify</button>
+      <p class="msg" id="mfa-msg" role="status"></p>
+    </form>
+    <button type="button" class="btn btn-quiet" id="btn-signout-mfa">Sign out</button>
+  </section>
+
+  <section class="screen auth" id="screen-denied" hidden>
+    <h1>No access</h1>
+    <p>This account is not an HQ admin.</p>
+    <button type="button" class="btn" id="btn-signout-denied">Sign out</button>
+  </section>
+
+  <section class="screen" id="screen-app" hidden>
+    <nav class="tabs" id="tabs" role="tablist">
+      <button type="button" role="tab" data-tab="overview">Overview</button>
+      <button type="button" role="tab" data-tab="usage">Usage</button>
+      <button type="button" role="tab" data-tab="spend">Spend</button>
+      <button type="button" role="tab" data-tab="content">Content</button>
+      <button type="button" role="tab" data-tab="health">Health</button>
+      <button type="button" role="tab" data-tab="controls">Controls</button>
+    </nav>
+    <div class="tab-panel" id="panel-overview" role="tabpanel" data-panel="overview"></div>
+    <div class="tab-panel" id="panel-usage" role="tabpanel" data-panel="usage" hidden></div>
+    <div class="tab-panel" id="panel-spend" role="tabpanel" data-panel="spend" hidden></div>
+    <div class="tab-panel" id="panel-content" role="tabpanel" data-panel="content" hidden></div>
+    <div class="tab-panel" id="panel-health" role="tabpanel" data-panel="health" hidden></div>
+    <div class="tab-panel" id="panel-controls" role="tabpanel" data-panel="controls" hidden></div>
+  </section>
+</main>
+
+<dialog id="confirm-dialog" class="dialog">
+  <form id="form-confirm" class="stack" novalidate>
+    <h2 id="confirm-title">Confirm change</h2>
+    <p class="muted small" id="confirm-desc"></p>
+    <div class="diff">
+      <div><span class="label">Now</span><code id="confirm-old"></code></div>
+      <div class="arrow">→</div>
+      <div><span class="label">New</span><code id="confirm-new"></code></div>
+    </div>
+    <label>Reason (required, saved in the audit log)
+      <textarea id="confirm-reason" rows="3" maxlength="500" required></textarea></label>
+    <label id="confirm-word-wrap" hidden>Type <strong>STORE</strong> to confirm
+      <input id="confirm-word" autocomplete="off" spellcheck="false"></label>
+    <p class="msg" id="confirm-msg" role="status"></p>
+    <div class="row-end">
+      <button type="button" class="btn btn-quiet" id="confirm-cancel">Cancel</button>
+      <button type="submit" class="btn btn-primary" id="confirm-ok" disabled>Apply change</button>
+    </div>
+  </form>
+</dialog>
+</body>
+</html>

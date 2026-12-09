@@ -14,7 +14,7 @@ open: 0
 evidence_pass: 2026-12-09
 evidence_sources_fetched: 22
 evidence_sources_unreachable: 4
-evidence_tags_upgraded: 18
+evidence_tags_upgraded: 17
 evidence_claims_corrected: 5
 ```
 
@@ -120,6 +120,8 @@ removed), and `capitals-and-punctuation` moved from A2 to A1 with its id unchang
 | 10 | NGSL rule: counts of moved headwords (B1) | — | Rewrite the rule and list in Checks how many of the 33 move | Rule rewritten; Checks says all 33 are expected to move into the A1 band [I], exact counts at the lemma build | The lemmatiser has not been run, so lemma ranks do not exist; a count today would be invented | resolved |
 | 11 | Unbuilt item types (B3) | — | Per-entry fallbacks, or an engine-needs line | One fallback table in the notes header that applies to every entry, plus inline rewrites of the key proofs; engine needs in map judgement call 13 | One rule keeps the 247 entries consistent and is what a lesson writer reads first; the engine work is an owner scheduling decision | resolved |
 | 12 | Evidence tags in B2–C2 Pitfalls (A16) | Add [I] per field or per Sources entry | — | [I] appended to the 60 untagged B2–C2 Pitfalls fields, and a header rule | The suggested fix; per-claim tagging inside each field would add no information, as all are Swan & Smith or the writers' knowledge | resolved |
+| 13 | GA dark l (A15, evidence pass E1, E2) | Notes and phonology made consistent: GA l dark "in most positions, onsets included" [I: Wells 1982] | — | Corrected in both files to "generally dark, but to varying degrees: before stressed vowels … neutral or only slightly velarized" [V, secondary] | The English phonology page, citing Wells 1982 p. 490, says so; "onsets included" overstated it | resolved |
+| 14 | LFC core stress item (A1, B4, evidence pass E4, E5) | The core prosodic item is "nuclear (contrastive) stress" | Same | Wording narrowed to "contrastive stress", the term in the summary of Jenkins's list that was read; "nuclear" kept only as [I] | The review resolution tagged "nuclear" [V] but the page says "Contrastive stress is present"; the finding itself (word stress non-core) stands | resolved |
 
 No finding was rejected. No row is open.
 
@@ -149,8 +151,8 @@ re-downloaded and re-computed. `[V ...]` tags added carry the source name, host 
 | 15 | UD English-EWT LICENSE | https://raw.githubusercontent.com/UniversalDependencies/UD_English-EWT/master/LICENSE.txt | fetched 2026-12-09 | CC BY-SA 4.0 text | 0 (already [V]; confirmed) | 0 |
 | 16 | Hillenbrand 2003, JIPA 33(1) (S1) | https://www.cambridge.org/core/services/aop-cambridge-core/content/view/5A8CECE6958DD48F85113A210E6554F4/S0025100303001221a.pdf/american-english-southern-michigan.pdf | fetched 2026-12-09 (PDF text extracted) | consonant keywords, "applies as well" for Ladefoged, /ɑ/ vs /ɔ/ contrast, Northern Cities /æ/ raised and /ɛ/ lowered, table 1 duration ratios, broad and narrow transcriptions | 0 (all existing [V S1] tags confirmed) | 0 |
 | 17 | Roach 2004, JIPA 34(2) (S2) | https://www.cambridge.org/core/services/aop-cambridge-core/content/view/D4AFF0A7118E7081ACF7C7586FF87590/S0025100304001768a.pdf/british-english-received-pronunciation.pdf | fetched 2026-12-09 (PDF text extracted) | consonant chart and keywords, fortis/lenis, aspiration, glottal stop, clear/dark l, syllabic consonants, vowel table, schwa, free and fixed stress, stress-timed rhythm | 0 (all existing [V S2] tags confirmed) | 0 |
-| 18 | Wikipedia, "English phonology" (S3) | https://en.wikipedia.org/w/index.php?title=English_phonology&action=raw | fetched 2026-12-09 | 24 consonants, flap, glottalisation, aspiration, GA /l/, TRAP before nasals, LOT/PALM sets, yod-dropping, clusters, syllabic consonants, Canadian raising | 5 | 1 |
-| 19 | Wikipedia, "Lingua Franca Core" | https://en.wikipedia.org/w/index.php?title=Lingua_Franca_Core&action=raw | fetched 2026-12-09 | core and non-core lists (Jenkins 2002 pp. 96–98) against 17 LFC statements in the map, notes and phonology | 11 | 4 |
+| 18 | Wikipedia, "English phonology" (S3) | https://en.wikipedia.org/w/index.php?title=English_phonology&action=raw | fetched 2026-12-09 | 24 consonants, flap, glottalisation, aspiration, GA /l/, TRAP before nasals, LOT/PALM sets, yod-dropping, clusters, syllabic consonants, Canadian raising | 5 | 2 |
+| 19 | Wikipedia, "Lingua Franca Core" | https://en.wikipedia.org/w/index.php?title=Lingua_Franca_Core&action=raw | fetched 2026-12-09 | core and non-core lists (Jenkins 2002 pp. 96–98) against 17 LFC statements in the map, notes and phonology | 10 | 3 |
 | 20 | Wikipedia, "Academic Word List" | https://en.wikipedia.org/w/index.php?title=Academic_Word_List&action=raw | fetched 2026-12-09 | 570 families, ten sublists, Victoria University of Wellington (notes `academic-lexicon`) | 0 (already [V]; confirmed) | 0 |
 | 21 | Wikipedia, "English Profile" | https://en.wikipedia.org/wiki/English_Profile | fetched 2026-12-09 | EGP built on the Cambridge Learner Corpus; gives no counts | 0 (no count claim can rest on it) | 0 |
 | 22 | Capel 2012, English Profile Journal 3, e1 | https://www.cambridge.org/core/product/identifier/S2041536212000013/type/journal_article | fetched 2026-12-09 | "around 4,700 headwords … up to B2", "6,970 headwords … A1 to C2", "around 15,000 senses and phrases" | 2 (map §3, frequency EVP row) | 0 |
@@ -160,9 +162,9 @@ re-downloaded and re-computed. `[V ...]` tags added carry the source name, host 
 | 26 | O'Keeffe and Mark 2017, EGP methodology | https://doi.org/10.1075/ijcl.22.4.01oke | unreachable: HTTP 404 | the "about 1,200 can-do statements" figure in the map header | 0 | 0 |
 
 Rows 1–22 are the 22 sources fetched, rows 23–26 the 4 unreachable (counts in the gate block).
-The 18 upgrades are: Capel totals (map §3 and the frequency EVP row, rows 22; counted as 2), five
-claims from "English phonology" (GA /l/ in the rhotic-r entry, TRAP before nasals, LOT/PALM in GA,
-yod-dropping, flap across word boundaries) and eleven Lingua Franca Core statements (th substitution
+The 17 upgrades are: Capel totals (map §3 and the frequency EVP row; counted as 2), five
+claims from "English phonology" (GA dark l in the rhotic-r entry, TRAP before nasals, LOT/PALM in GA,
+yod-dropping, flap across word boundaries) and ten Lingua Franca Core statements (th substitution
 in phonology and notes; consonant clusters in phonology Target and Sources and in notes Use and
 Sources; vowel-length use and Sources; final-voicing Sources; contrastive stress in notes). The JIPA
 illustrations (S1, S2) needed no change: every [V S1] and [V S2] tag was re-read against the PDF and

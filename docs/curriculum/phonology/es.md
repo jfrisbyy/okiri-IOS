@@ -103,7 +103,7 @@ learner hears an affricate after a pause or nasal and an approximant elsewhere.
 [V JIPA 2003, p. 255, *zona*]; /ʎ/ (spelled ll) survives in the Castilian description but is
 merged with /ʝ/ "in all the large cities in the Iberian Peninsula" [V JIPA 2003, p. 258], so it
 may survive in non-urban Spain [I]. Some Andean and Paraguayan
-speech keeps /ʎ/ [I] (Hualde 2005).
+speech keeps /ʎ/ [V PCIC Pronunciación A1–A2 5.2.1, cvc.cervantes.es, read 2026-12-09].
 
 ### Main allophones (what the learner hears)
 
@@ -227,7 +227,7 @@ verb forms with enclitic pronouns can be stressed on the fourth syllable from th
 | Feature | Taught (Latin American standard) | Accepted, recognition | Where (recognition) | Map concept |
 |---|---|---|---|---|
 | c(e,i), z | /s/ (seseo) | /θ/ (distinción) | Castile, central Spain [V JIPA 2003]; also northern Spain [I]; ceceo in parts of Andalusia [V JIPA 2003, p. 258] | `seseo-and-distincion` |
-| ll vs y | one sound /ʝ/ (yeísmo) | /ʎ/ for ll; [ʒ ~ ʃ] for both | /ʎ/: Castilian description [V], some Andean and Paraguayan speech [I]; [ʒ]: "some countries of South America" [V JIPA 2003]; [ʃ] ~ [ʒ] in Buenos Aires [V Coloma 2018]; Uruguay [I] | `yeismo-variety`, `regional-consonant-variation` |
+| ll vs y | one sound /ʝ/ (yeísmo) | /ʎ/ for ll; [ʒ ~ ʃ] for both | /ʎ/: Castilian description [V], some Andean and Paraguayan speech [V PCIC Pronunciación A1–A2 5.2.1, cvc.cervantes.es, read 2026-12-09]; [ʒ]: "some countries of South America" [V JIPA 2003]; [ʃ] ~ [ʒ] in Buenos Aires [V Coloma 2018]; Uruguay [I] | `yeismo-variety`, `regional-consonant-variation` |
 | coda s | [s] | [h] or zero | Andalusia, the Canaries, Latin America [V JIPA 2003, p. 258]; weakened in the Caribbean, Central America, Venezuela, the coasts of Colombia, Ecuador, Mexico and Peru, Chile and the Buenos Aires region, and kept in the Mexican highlands, Quito and Lima [V PCIC Pronunciación y prosodia B1–B2, cvc.cervantes.es, read 2026-12-09, 5.2.6] | `regional-consonant-variation` |
 | j, g(e,i) | [x] | [h]; uvular [χ] | [h]: parts of Andalusia, the Canaries, Latin America [V JIPA 2003]; [χ] strong in central and northern Spain [I] | `regional-consonant-variation` |
 | coda r and l | distinct | merged or exchanged ([l] for r, [i̯] or [r] for both) | islands and coasts: Puerto Rico, Cuba, the Dominican Republic, Panama, the coasts of Colombia, Ecuador, Venezuela and Peru, central Chile [V PCIC Pronunciación y prosodia C1–C2, cvc.cervantes.es, read 2026-12-09, 5.2.4]; parts of Andalusia [I] | `regional-consonant-variation` |
@@ -721,7 +721,7 @@ item below is "not measured" as to frequency.**
 - English Wikipedia, "Spanish phonology" (wikitext read through the MediaWiki API), used only to
   locate references (Hualde 2005; Martínez Celdrán 2004); reviewer A reported that it also lists
   Murcian (2015) and Eastern Andalusian (2020) JIPA illustrations; its reference list was re-read
-  in the evidence pass (2026-12-09) and shows neither [V]; no claim here rests on it alone.
+  in the evidence pass (2026-12-09) and shows neither in its visible part [V]; no claim here rests on it alone.
 - Instituto Cervantes (2006). *Plan curricular del Instituto Cervantes*, Pronunciación y prosodia
   inventories A1–A2, B1–B2 and C1–C2, read in the evidence pass of 2026-12-09 [V]:
   https://cvc.cervantes.es/ensenanza/biblioteca_ele/plan_curricular/niveles/03_pronunciacion_inventario_a1-a2.htm,

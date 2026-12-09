@@ -563,14 +563,14 @@ have the same quality (`five-vowels`). Diphthongs with the weak vowels i and u
 (`diphthongs-and-hiatus`), and vowels merged across word boundaries in connected speech
 (`linking-and-synalepha`).
 
-**Consonants (taught variety)** [I]:
+**Consonants (taught variety)** [V JIPA 2003 consonant table and conventions, doi:10.1017/S0025100303001373; Avelino 2018, doi:10.1017/S0025100316000232; PCIC Pronunciación C1–C2 5.2.6, cvc.cervantes.es, read 2026-12-09, for the regions of [h]; the PDF and HTML were re-read 2026-12-09]:
 - stops /p t k/ unaspirated and /b d g/, the voiced ones softened to approximants between
   vowels and after most consonants (`spirant-b-d-g`); /t d/ dental;
 - fricatives /f s x/, with /x/ realised as [h] in the Caribbean, Central America and parts of
   Colombia and Spain; seseo, so c before e and i, z and s are all /s/ (`seseo-and-distincion`);
 - affricate /tʃ/; palatal /ʝ/ for both ll and y (`yeismo-variety`);
 - nasals /m n ɲ/; laterals /l/ (the palatal lateral of ll survives in some Andean and
-  Paraguayan speech [I] and in parts of non-urban Spain: JIPA 2003, p. 258 says it merged "in
+  Paraguayan speech [V PCIC Pronunciación A1–A2 5.2.1, cvc.cervantes.es, read 2026-12-09: Colombia's eastern cordillera, Ecuador (Loja, Azuay, Cañar), Peru except Lima, Bolivia except Tarija, Paraguay, Chile except Chiloé, parts of Uruguay and Argentina] and in parts of non-urban Spain [I]: JIPA 2003, p. 258 says it merged "in
   all the large cities in the Iberian Peninsula" [V, via `phonology/es.md`]);
 - rhotics: the tap and the trill, contrastive only between vowels (`tapped-and-trilled-r`).
 

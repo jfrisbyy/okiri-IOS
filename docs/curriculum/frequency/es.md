@@ -83,7 +83,7 @@ version_pin: repo HEAD 525f9b560de45753a5ea01069454e72e9aa541c6 (git ls-remote, 
   License"; file `LICENCE`) and `lemmatization-es.txt` downloaded again: 497,560 lines, sha256
   `6d3638c2…`, the same as the version pin.
 - Not reachable on 2026-12-09: https://cental.uclouvain.be/cefrlex/elelex/download/ (HTTP 503; the
-  ELELex terms above stay as read on the earlier day), https://www.rae.es/banco-de-datos/corpes-xxi
+  ELELex terms above stay as recorded by the authoring pass earlier on 2026-12-09), https://www.rae.es/banco-de-datos/corpes-xxi
   (HTTP 403), https://wortschatz.uni-leipzig.de/en/download/Spanish (bot-check page), so the
   CORPES XXI, Leipzig and ELELex rows are unchanged.
 

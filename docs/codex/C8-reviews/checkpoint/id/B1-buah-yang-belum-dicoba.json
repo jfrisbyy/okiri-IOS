@@ -1,0 +1,100 @@
+{
+  "id": "id:B1:buah-yang-belum-dicoba",
+  "language": "id",
+  "level": "B1",
+  "title": "Buah yang belum dicoba",
+  "source": {
+    "work": "Kettu ja pihlajanmarjat",
+    "author": "Aesop, traditionally attributed; Werner Anttila, translator of the source edition",
+    "edition": "Aisopoksen satuja, Arvi A. Karisto, Hämeenlinna, 1927 · named fable",
+    "year": 1927,
+    "url": "https://www.gutenberg.org/cache/epub/74326/pg74326.txt#:~:text=KETTU%20JA%20PIHLAJANMARJAT",
+    "rights": "The title leaf dates this Finnish edition to 1927 and credits Werner Anttila. The C3 catalogue records his death in 1954, identifies ancient Aesop, and states “PD-US (Gutenberg)”. The author wrote this Indonesian version from the identified fable; the edition is a Greek-tradition source, not Indonesian folklore. The catalogue flags Spain and Mexico.",
+    "rights_url": "https://www.gutenberg.org/ebooks/74326"
+  },
+  "paragraphs": [
+    "Di bawah sebuah pohon, Rubah menengadah begitu lama sampai lehernya terasa sedikit kaku. Di atasnya tergantung banyak buah kecil yang tumbuh berkelompok. Ia menyukai buah itu. Bahkan sebelum sampai di bawah pohon, ia sudah membayangkan rasanya dan berpikir bahwa perjalanan sejauh apa pun akan terasa pantas kalau ia bisa makan di sana.",
+    "Ia segera memilih kumpulan buah yang tampak paling dekat. Dari bawah, jaraknya tidak terlihat terlalu jauh. Rubah mundur beberapa langkah, memandang tempat yang ia tuju, lalu melompat. Kakinya kembali menyentuh tanah tanpa hasil. Ia mengangkat kepala lagi. Mungkin ia tadi memilih tempat yang salah untuk mulai melompat. Setelah bergeser sedikit, ia mencoba sekali lagi. Buah itu masih ada di atasnya, utuh dan sama sekali belum tersentuh.",
+    "Kalau ada yang menanyakan alasannya bertahan di bawah pohon, Rubah mungkin akan menjawab bahwa ia hanya perlu satu lompatan yang sedikit lebih tinggi. Namun tidak ada yang bertanya. Setiap percobaan adalah keputusan Rubah sendiri. Ketika salah satu usaha gagal, selalu ada alasan untuk melakukan satu percobaan lagi. Barangkali ia dapat melompat lebih tinggi dari sebelah kiri. Barangkali dari arah lain cabang yang membawa buah itu sedikit lebih rendah.",
+    "Lama-lama kakinya lelah. Ia tidak lagi melompat setinggi saat baru tiba. Keinginan untuk mengambil buah itu belum hilang, tetapi tenaganya sudah hampir habis. Kalau ia pergi sekarang, ia mesti mengakui bahwa buah yang ia inginkan memang berada di luar jangkauannya. Jika tetap mencoba, satu-satunya hal yang pasti ia dapat hanyalah tubuh yang lebih lelah.",
+    "Akhirnya Rubah berbalik. Sebelum meninggalkan pohon, ia melirik sekali lagi dan berkata dengan suara pelan, “Biar saja. Buah itu pasti asam.” Ia menggerakkan ekornya ke arah buah di atas seolah-olah ia baru saja menolak sesuatu yang benar-benar ditawarkan kepadanya. Lalu ia berlari pergi.",
+    "Dari awal sampai akhir, tidak satu buah pun masuk ke mulutnya. Pendapat Rubah tentang rasa buah berubah tepat ketika ia memutuskan untuk berhenti mencoba. Apakah buah itu manis atau asam, ia tetap tidak tahu. Yang sudah ia ketahui dengan cukup baik hanyalah tinggi pohon itu dan batas tenaga kakinya. Menjelang akhir hari, buah-buah yang membuatnya datang masih tergantung di tempat yang sama. Yang pergi membawa cerita berbeda tentang rasanya hanyalah Rubah."
+  ],
+  "glossary": [
+    {
+      "term": "rubah",
+      "meaning_en": "fox"
+    },
+    {
+      "term": "menengadah",
+      "meaning_en": "to look up"
+    },
+    {
+      "term": "menggantung",
+      "meaning_en": "to hang"
+    },
+    {
+      "term": "melompat",
+      "meaning_en": "to jump"
+    },
+    {
+      "term": "utuh",
+      "meaning_en": "intact"
+    },
+    {
+      "term": "lelah",
+      "meaning_en": "tired"
+    },
+    {
+      "term": "jangkauan",
+      "meaning_en": "reach"
+    },
+    {
+      "term": "asam",
+      "meaning_en": "sour"
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Apa yang Rubah yakini sebelum ia mencoba mengambil buah?",
+      "options": [
+        "Buah itu sudah terlalu asam untuk dimakan.",
+        "Buah itu layak dicari meskipun ia harus berjalan jauh.",
+        "Cabang paling rendah akan jatuh dengan sendirinya.",
+        "Hewan lain akan menurunkan buah untuknya."
+      ],
+      "answer": 1
+    },
+    {
+      "prompt": "Mengapa ia beberapa kali berpindah tempat di bawah pohon?",
+      "options": [
+        "Ia ingin menjaga supaya hewan lain tidak dapat melihatnya.",
+        "Ia memeriksa buah yang sudah jatuh di tanah.",
+        "Ia mengira tempat memulai lompatan mungkin memengaruhi hasilnya.",
+        "Ia ingin segera menemukan jalan pulang tercepat."
+      ],
+      "answer": 2
+    },
+    {
+      "prompt": "Pada saat apa ia mengatakan bahwa buah itu pasti asam?",
+      "options": [
+        "Saat ia baru saja melihat pohon dari jauh",
+        "Setelah ia memakan satu buah dari tanah",
+        "Ketika seekor hewan lain menawarkan buah berbeda",
+        "Ketika ia memutuskan pergi setelah berulang kali gagal"
+      ],
+      "answer": 3
+    },
+    {
+      "prompt": "Hal apa yang benar-benar ia ketahui pada akhir cerita?",
+      "options": [
+        "Ia tidak berhasil menjangkau buah tersebut.",
+        "Buah itu terasa asam ketika digigit.",
+        "Buah di sisi kiri lebih manis daripada di sisi kanan.",
+        "Esok hari cabang itu akan lebih rendah."
+      ],
+      "answer": 0
+    }
+  ],
+  "discussion": "Bagaimana cara membedakan perubahan pendapat karena pengalaman dari perubahan pendapat karena kecewa?"
+}

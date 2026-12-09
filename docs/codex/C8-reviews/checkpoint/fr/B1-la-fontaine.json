@@ -1,0 +1,95 @@
+{
+  "id": "fr:B1:la-fontaine",
+  "language": "fr",
+  "level": "B1",
+  "title": "Deux demandes au bord de l’eau",
+  "source": {
+    "work": "Les Fées",
+    "author": "Charles Perrault (1628–1703)",
+    "edition": "Perrault’s Popular Tales, edited from the original editions by Andrew Lang. Oxford, Clarendon Press, 1888. Project Gutenberg 33931 reproduces that edition via a later reprint.",
+    "year": 1888,
+    "url": "https://www.gutenberg.org/cache/epub/33931/pg33931-images.html#fees",
+    "rights": "The verified Oxford imprint is 1888. Perrault died in 1703 and historical editor Lang in 1912. The catalogue says “Public domain in the USA.” The new narration draws only on the historical plot, not images or later reprint matter.",
+    "rights_url": "https://www.gutenberg.org/ebooks/33931"
+  },
+  "paragraphs": [
+    "Dans une maison vivaient une mère et ses deux filles. L’aînée lui ressemblait par son caractère, et c’était aussi celle à qui elle pardonnait le plus facilement ses mauvaises manières. À la cadette, en revanche, elle réservait les travaux les plus fatigants. Deux fois par jour, la jeune fille devait aller remplir une grande cruche à une fontaine assez éloignée de la maison. Personne ne comptait les pas que cette corvée lui coûtait.",
+    "Un jour, comme elle allait rentrer, une vieille femme lui demanda à boire. La jeune fille aurait pu lui tendre sa cruche et reprendre son chemin. Elle fit mieux : elle choisit l’eau la plus claire, rinça la cruche et la tint pendant que la femme buvait. La personne qu’elle aidait n’était pas une simple passante. C’était une fée qui avait pris cette apparence pour voir comment on répondrait à sa demande.",
+    "En remerciement, la fée lui annonça un don singulier. Des fleurs ou des pierres précieuses sortiraient de sa bouche chaque fois qu’elle parlerait. La jeune fille ne savait pas encore si elle devait s’en réjouir. En arrivant chez elle, elle s’excusa d’être en retard. Sa mère, qui s’apprêtait à la gronder, vit soudain des objets précieux tomber au milieu de ses paroles. Pour une fois, elle voulut écouter jusqu’au bout l’histoire de cette longue absence.",
+    "Elle envoya aussitôt sa fille aînée à la même fontaine. Cette fois, la fée se présenta sous l’apparence d’une dame vêtue comme une princesse. La jeune fille, persuadée qu’elle devait rencontrer une pauvre vieille femme, ne vit aucune raison de servir cette inconnue. Elle lui répondit sèchement de boire toute seule. Quand la mère demanda à son retour si l’expérience avait réussi, ce furent des crapauds et des serpents qui accompagnèrent sa réponse.",
+    "Les deux filles avaient pris le même chemin, apporté une cruche et entendu la même demande. Mais l’une avait vu une personne qui avait soif. L’autre avait surtout cherché la personne capable de distribuer une récompense. Le fils du roi rencontra plus tard la cadette et entendit à son tour son histoire. Cette fois, au moins, quelqu’un la laissa raconter ce qui s’était passé avant de l’emmener au palais."
+  ],
+  "glossary": [
+    {
+      "term": "aînée",
+      "meaning_en": "older daughter"
+    },
+    {
+      "term": "cadette",
+      "meaning_en": "younger daughter"
+    },
+    {
+      "term": "cruche",
+      "meaning_en": "water jug"
+    },
+    {
+      "term": "corvée",
+      "meaning_en": "chore"
+    },
+    {
+      "term": "gronder",
+      "meaning_en": "scold"
+    },
+    {
+      "term": "crapauds",
+      "meaning_en": "toads"
+    },
+    {
+      "term": "sèchement",
+      "meaning_en": "curtly"
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Quel travail fait régulièrement la cadette ?",
+      "options": [
+        "Elle prépare les vêtements de la princesse.",
+        "Elle compte les pierres pour sa mère.",
+        "Elle va chercher de l’eau loin de chez elle.",
+        "Elle accompagne sa sœur au palais."
+      ],
+      "answer": 2
+    },
+    {
+      "prompt": "Quel geste montre qu’elle veut vraiment aider la vieille femme ?",
+      "options": [
+        "Elle demande à être payée avant de donner à boire.",
+        "Elle répond à la place de sa sœur.",
+        "Elle propose d’aller chercher le fils du roi.",
+        "Elle tient elle-même la cruche pendant que la femme boit."
+      ],
+      "answer": 3
+    },
+    {
+      "prompt": "Pourquoi la sœur aînée ne reconnaît-elle pas la fée ?",
+      "options": [
+        "La fée porte cette fois des habits élégants.",
+        "La fée parle une autre langue.",
+        "La cruche cache complètement son visage.",
+        "La première rencontre s’était faite au palais."
+      ],
+      "answer": 0
+    },
+    {
+      "prompt": "Qu’est-ce qui oppose le mieux les deux visites ?",
+      "options": [
+        "Une sœur apporte de l’eau, l’autre du vin.",
+        "La cadette pense à la soif, l’aînée à la récompense.",
+        "Une sœur visite la fontaine seule, l’autre avec sa mère.",
+        "La fée refuse de parler lors de la première visite."
+      ],
+      "answer": 1
+    }
+  ],
+  "discussion": "Qu’est-ce qui te montre qu’une personne a vraiment pris le temps de t’aider ?"
+}

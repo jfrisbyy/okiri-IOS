@@ -1,0 +1,100 @@
+{
+  "id": "id:B1:lima-malam-di-penungkiran",
+  "language": "id",
+  "level": "B1",
+  "title": "Lima malam di Penungkiran",
+  "source": {
+    "work": "Perasi, De kabouters, Karo tradition",
+    "author": "Traditional tale; recorded by C. M. Pleyte",
+    "edition": "Bataksche vertellingen, Amsterdam, 1894 · printed p. 89",
+    "year": 1894,
+    "url": "https://archive.org/details/batakschevertel00tuukgoog/page/n107/mode/1up",
+    "rights": "The digitization metadata says “NOT_IN_COPYRIGHT”. The digitized 1894 edition identifies compiler Cornelis Marinus Pleyte (1863–1917). Original Indonesian retelling of the indicated episode. US text evidence only.",
+    "rights_url": "https://archive.org/metadata/batakschevertel00tuukgoog"
+  },
+  "paragraphs": [
+    "Dalam sebuah cerita Karo, putri seorang laki-laki bernama Perasi pernah melewati sebuah tempat yang bernama Uruk Bintang Maria. Seorang raja dari kaum omang, makhluk kecil dalam cerita itu, melihatnya. Ia ingin menikahi putri Perasi. Namun ia merasa bahwa jika ia datang untuk bertanya langsung, baik sang putri maupun ayahnya tidak akan setuju. Alih-alih bertanya kepada perempuan itu, ia menyusun sebuah tawaran bagi ayahnya.",
+    "Di Penungkiran, raja omang berbicara tentang sesuatu yang ia kira diinginkan Perasi. Ia akan membuat Sultan Deli mengakui kedudukan Perasi sebagai pemimpin. Sebagai imbalan, Perasi harus menyerahkan putrinya untuk menjadi istrinya. Raja omang menjelaskan bahwa ia mempunyai cara untuk memaksa Sultan memenuhi keinginan tersebut. Ia akan mengalihkan aliran sungai Deli ke sungai lain. Selama Sultan belum mengakui Perasi, air Deli tidak akan kembali ke jalurnya.",
+    "Bagaimana jika Sultan mengirim pasukan untuk melawan? Raja omang juga punya jawaban untuk itu. Ia akan menggunakan hewan dan tanaman beracun untuk menghadang mereka. Yang lebih penting lagi, Sultan tidak akan segera menyadari apa yang terjadi. Raja omang akan membuat tempat itu gelap selama tujuh hari. Sebelum terang kembali, rencananya seharusnya sudah berhasil.",
+    "Perasi menerima tawaran tersebut. Ketika semuanya menjadi gelap, ia mula-mula merasa telah melihat bukti bahwa raja omang sungguh-sungguh bermaksud menepati janji. Sebab ternyata raja itu memang bisa mengubah siang menjadi malam. Tetapi dua hal itu berbeda. Kemampuan membuat gelap belum membuktikan bahwa ia juga akan mengalihkan air sungai, apalagi bahwa Sultan akan menyetujui apa yang diminta darinya.",
+    "Setelah lima hari dan lima malam, Perasi mulai ketakutan. Ia tidak tahan menunggu dua hari lagi tanpa tahu apa yang sedang terjadi di dekatnya. Ia menyuruh orang-orang membuat suara keras dengan senjata dan alat musik logam. Akhirnya terang kembali. Sekarang mereka bisa melihat sendiri apa yang telah dilakukan raja omang selama ini.",
+    "Air sungai Deli masih mengalir melalui jalur yang sama seperti semula. Sang putri, sebaliknya, telah dibawa pergi di tengah kegelapan. Dalam cerita itu, ia tidak pulang lagi. Perasi tadi hanya menanyakan apakah sang raja dapat memenuhi syarat yang ia tawarkan. Ia lupa bertanya kepada orang yang nasibnya justru paling banyak ditentukan oleh kesepakatan itu. Ketika siang kembali ke Penungkiran, sungai itu masih ada di sana, tetapi putrinya sudah tidak ada."
+  ],
+  "glossary": [
+    {
+      "term": "omang",
+      "meaning_en": "small spirit beings in this Karo tale"
+    },
+    {
+      "term": "sultan",
+      "meaning_en": "ruler called a sultan"
+    },
+    {
+      "term": "imbalan",
+      "meaning_en": "something offered in exchange"
+    },
+    {
+      "term": "aliran",
+      "meaning_en": "course or flow of water"
+    },
+    {
+      "term": "beracun",
+      "meaning_en": "poisonous"
+    },
+    {
+      "term": "menghadang",
+      "meaning_en": "to block the way of"
+    },
+    {
+      "term": "kegelapan",
+      "meaning_en": "darkness"
+    },
+    {
+      "term": "nasib",
+      "meaning_en": "fate"
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Mengapa raja omang membuat tawaran khusus kepada Perasi?",
+      "options": [
+        "Ia sudah mendapat izin sang putri untuk berbicara tentang sungai.",
+        "Ia memperkirakan permintaan menikah secara langsung akan ditolak.",
+        "Ia ingin Perasi memimpin pasukan Sultan Deli.",
+        "Ia tidak tahu di mana ia bisa bertemu dengan sang putri."
+      ],
+      "answer": 1
+    },
+    {
+      "prompt": "Apa yang hendak dijadikan alat untuk menekan Sultan?",
+      "options": [
+        "Pengembalian putrinya dari hutan",
+        "Suara alat musik setelah lima hari",
+        "Perubahan jalur sungai Deli",
+        "Sebuah tempat duduk baru untuk Perasi"
+      ],
+      "answer": 2
+    },
+    {
+      "prompt": "Mengapa gelapnya desa tidak cukup sebagai bukti seluruh rencana?",
+      "options": [
+        "Kegelapan tidak termasuk dalam rencana awal raja omang.",
+        "Sultan sudah mengakui Perasi sebelum hari menjadi gelap.",
+        "Penduduk masih bisa melihat sungai berpindah pada malam itu.",
+        "Itu hanya menunjukkan satu kemampuan, sementara janji lain belum terlaksana."
+      ],
+      "answer": 3
+    },
+    {
+      "prompt": "Apa yang diketahui Perasi ketika terang kembali?",
+      "options": [
+        "Sungai tetap di jalurnya, tetapi putrinya telah dibawa pergi.",
+        "Putrinya pulang, tetapi air sungai telah hilang.",
+        "Sultan mengirim pasukan dan menolak berunding.",
+        "Semua janji ditepati setelah tujuh hari penuh."
+      ],
+      "answer": 0
+    }
+  ],
+  "discussion": "Siapa yang seharusnya ikut menentukan keputusan sejak awal, dan bagian mana dari percakapan yang akan berubah?"
+}

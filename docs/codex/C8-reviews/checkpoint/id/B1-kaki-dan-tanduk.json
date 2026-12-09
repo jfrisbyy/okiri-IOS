@@ -1,0 +1,96 @@
+{
+  "id": "id:B1:kaki-dan-tanduk",
+  "language": "id",
+  "level": "B1",
+  "title": "Apa yang dilihat Rusa di air",
+  "source": {
+    "work": "Hirvi katselemassa veteen",
+    "author": "Aesop, traditionally attributed; Werner Anttila, translator of the source edition",
+    "edition": "Aisopoksen satuja, Arvi A. Karisto, Hämeenlinna, 1927 · named fable",
+    "year": 1927,
+    "url": "https://www.gutenberg.org/cache/epub/74326/pg74326.txt#:~:text=HIRVI%20KATSELEMASSA%20VETEEN",
+    "rights": "The title leaf dates this Finnish edition to 1927 and credits Werner Anttila. The C3 catalogue records his death in 1954, identifies ancient Aesop, and states “PD-US (Gutenberg)”. The author wrote this Indonesian version from the identified fable; the edition is a Greek-tradition source, not Indonesian folklore. The catalogue flags Spain and Mexico.",
+    "rights_url": "https://www.gutenberg.org/ebooks/74326"
+  },
+  "paragraphs": [
+    "Air sungai sedang tenang ketika seekor rusa menundukkan kepala untuk minum. Ia melihat bayangan dirinya sendiri dengan cukup jelas. Biasanya ia hanya merasa berat tanduk di atas kepalanya, karena ia tidak bisa melihat tanduk itu tanpa bantuan air. Sekarang cabang-cabang tanduknya terlihat lengkap di permukaan sungai. Ia berhenti minum sebentar untuk memperhatikan semuanya.",
+    "“Seandainya semua bagian tubuhku sebagus ini,” pikir Rusa. Ia melihat lebih jauh ke bawah. Empat kaki yang panjang dan kurus berdiri di tepi air. Bagi Rusa, kaki seperti itu tampak kurang sesuai untuk membawa kepala yang begitu indah. Ia mencoba mengubah cara berdiri, tetapi bayangan yang kembali kepadanya tetap sama. Tanduk itu membuatnya merasa kuat, sedangkan keempat kaki itu membuatnya merasa sebaliknya.",
+    "Dari tempat yang tidak terlihat di air, ia mendengar anjing-anjing mendekat. Suaranya cepat sekali bertambah keras. Dalam sekejap, Rusa tidak lagi peduli apakah ia tampak baik saat berdiri. Keempat kakinya sudah membawanya berlari. Di atas tanah terbuka ia dapat menjaga jarak dari anjing-anjing itu. Ketika menoleh sebentar, ia melihat mereka tertinggal jauh. Ia meneruskan larinya ke dalam hutan.",
+    "Di sana jalan berubah. Pohon-pohon tumbuh rapat dan cabang yang rendah memenuhi ruang di atas kepalanya. Kakinya masih cukup kuat untuk berlari, tetapi tiba-tiba tubuhnya tertahan. Tanduk yang ia kagumi tadi tersangkut di antara cabang. Setiap kali ia mencoba maju, kepalanya justru tertarik ke belakang. Anjing-anjing yang tadinya hampir hilang dari pandangan sekarang dapat mendekatinya kembali.",
+    "Di bawah pohon itu Rusa teringat pada bayangannya. Air sungai memang telah menunjukkan bentuk kaki dan tanduk dengan jelas. Namun air tidak dapat menunjukkan bagaimana kaki itu bekerja saat ada bahaya, atau bagaimana tanduk itu akan bergerak di antara cabang yang rapat. Kesalahan tadi bukan kesalahan bayangan di air. Rusalah yang telah memakai satu ukuran, yaitu keindahan, untuk menjawab pertanyaan yang berbeda: bagian tubuh mana yang akan menyelamatkannya?",
+    "Ketika anjing-anjing akhirnya menyusul, ia sudah tahu jawaban yang tidak terpikirkan olehnya di tepi sungai. Yang dahulu ia pandang rendah telah membawanya jauh dari bahaya. Yang selama ini paling ia kagumi justru membuatnya berhenti di tempat yang paling berbahaya. Ia baru mengerti perbedaannya ketika jalan terbuka telah tertinggal jauh di belakang dan ia tidak lagi dapat kembali ke sana."
+  ],
+  "glossary": [
+    {
+      "term": "tanduk",
+      "meaning_en": "antlers"
+    },
+    {
+      "term": "rusa",
+      "meaning_en": "deer"
+    },
+    {
+      "term": "bayangan",
+      "meaning_en": "reflection"
+    },
+    {
+      "term": "cabang",
+      "meaning_en": "branch"
+    },
+    {
+      "term": "kurus",
+      "meaning_en": "thin or slender"
+    },
+    {
+      "term": "tersangkut",
+      "meaning_en": "caught or snagged"
+    },
+    {
+      "term": "menyusul",
+      "meaning_en": "to catch up"
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Mengapa Rusa berhenti minum?",
+      "options": [
+        "Ia ingin memperhatikan tanduknya di air yang tenang.",
+        "Ia sudah mendengar anjing di seberang sungai.",
+        "Ia melihat rusa lain yang hendak menyerangnya.",
+        "Ia melihat cabang yang jatuh menghalangi jalan."
+      ],
+      "answer": 0
+    },
+    {
+      "prompt": "Di tempat mana kaki Rusa membantunya paling jelas?",
+      "options": [
+        "Di bawah pohon saat tanduknya tidak bisa bergerak",
+        "Di tanah terbuka saat ia dapat menjauhi para anjing",
+        "Di tepi air saat ia mencoba memperbaiki bayangan",
+        "Di dalam air saat ia menyembunyikan tanduk"
+      ],
+      "answer": 1
+    },
+    {
+      "prompt": "Apa penyebab langsung anjing-anjing bisa mendekati Rusa kembali?",
+      "options": [
+        "Kakinya sejak awal terlalu lemah untuk berlari.",
+        "Ia berhenti untuk minum lagi sebelum masuk hutan.",
+        "Tanduknya tersangkut di antara cabang.",
+        "Ia sengaja kembali untuk melihat anjing-anjing."
+      ],
+      "answer": 2
+    },
+    {
+      "prompt": "Mengapa cerita mengatakan bahwa bayangan di air tidak salah?",
+      "options": [
+        "Bayangan telah menunjukkan semua cabang di dalam hutan.",
+        "Bayangan menunjukkan bahwa tanduknya sebenarnya rusak.",
+        "Bayangan memberi tanda tentang datangnya anjing.",
+        "Bayangan menunjukkan bentuk tubuh, sementara Rusa sendiri yang menilai kegunaannya."
+      ],
+      "answer": 3
+    }
+  ],
+  "discussion": "Pernahkah pendapatmu tentang kegunaan suatu benda berubah setelah kamu benar-benar membutuhkannya?"
+}

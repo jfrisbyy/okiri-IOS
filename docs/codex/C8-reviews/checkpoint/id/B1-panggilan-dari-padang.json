@@ -1,0 +1,96 @@
+{
+  "id": "id:B1:panggilan-dari-padang",
+  "language": "id",
+  "level": "B1",
+  "title": "Panggilan yang sama dari padang",
+  "source": {
+    "work": "Paimenpoika",
+    "author": "Aesop, traditionally attributed; Werner Anttila, translator of the source edition",
+    "edition": "Aisopoksen satuja, Arvi A. Karisto, Hämeenlinna, 1927 · named fable",
+    "year": 1927,
+    "url": "https://www.gutenberg.org/cache/epub/74326/pg74326.txt#:~:text=PAIMENPOIKA",
+    "rights": "The title leaf dates this Finnish edition to 1927 and credits Werner Anttila. The C3 catalogue records his death in 1954, identifies ancient Aesop, and states “PD-US (Gutenberg)”. The author wrote this Indonesian version from the identified fable; the edition is a Greek-tradition source, not Indonesian folklore. The catalogue flags Spain and Mexico.",
+    "rights_url": "https://www.gutenberg.org/ebooks/74326"
+  },
+  "paragraphs": [
+    "Dari tempat ia menjaga domba, anak itu bisa melihat rumah-rumah desa, tetapi tidak bisa mendengar apa yang dibicarakan orang di sana. Pada hari-hari biasa, setiap orang sibuk dengan pekerjaan sendiri. Begitu ada tanda bahaya, keadaannya akan berubah. Kalau anak itu berteriak bahwa ada serigala, orang-orang akan meninggalkan apa pun yang sedang mereka kerjakan dan berlari ke padang untuk menolongnya.",
+    "Ia ingin melihat hal itu terjadi bahkan pada hari ketika tidak ada apa pun di dekat dombanya. Ia mengumpulkan napas lalu berteriak, “Serigala! Ada serigala!” Dari jauh ia melihat orang-orang keluar. Ada yang berlari paling cepat dan ada yang menyusul di belakang. Mereka tidak punya kesempatan untuk memeriksa padang terlebih dahulu. Jika kabar itu benar, menunggu lebih lama hanya akan memberi serigala lebih banyak waktu.",
+    "Sesampainya di sana, mereka tidak melihat hewan lain di antara domba-domba yang sedang makan. Anak itu masih berdiri di tempatnya. Ia terhibur karena satu suara saja dapat membuat begitu banyak orang datang. Bagi mereka yang harus berjalan pulang dan kembali bekerja, kejadiannya tentu terasa berbeda.",
+    "Ternyata satu kali belum cukup baginya. Pada hari lain ia mengulangi panggilan yang sama. Selama beberapa waktu, orang-orang masih bersedia datang. Mereka tahu bahwa peringatan yang salah kemarin belum tentu salah hari ini. Namun lama-kelamaan, suara dari padang itu mengingatkan mereka pada anak yang sedang bermain-main, bukan pada domba yang perlu diselamatkan.",
+    "Lalu datang hari ketika serigala benar-benar mendekat. Anak itu berteriak seperti biasanya. Dari padang ia bisa melihat desa yang sama dan jalan tempat orang-orang pernah datang kepadanya. Ia tahu bahwa kali ini setiap kata yang ia ucapkan benar. Di desa, orang-orang juga mendengar kata-kata yang sama persis seperti sebelumnya. Yang tidak dapat mereka lihat dari rumah adalah alasan di balik teriakannya hari ini.",
+    "Tak seorang pun berlari ke padang, dan kawanan domba pun diserang. Bagi anak itu perbedaan antara panggilannya yang sekarang dan yang dulu sangat jelas. Ia sedang melihat serigala dengan matanya sendiri. Bagi orang yang berada jauh di desa, satu-satunya pegangan adalah pengalaman mereka sebelumnya. Ia telah memakai tanda bahaya berkali-kali untuk membuat orang datang ketika tidak ada bahaya. Pada hari ketika ia paling membutuhkan bantuan, tanda itu sudah kehilangan artinya."
+  ],
+  "glossary": [
+    {
+      "term": "domba",
+      "meaning_en": "sheep"
+    },
+    {
+      "term": "serigala",
+      "meaning_en": "wolf"
+    },
+    {
+      "term": "padang",
+      "meaning_en": "open pasture"
+    },
+    {
+      "term": "menyusul",
+      "meaning_en": "to follow and catch up"
+    },
+    {
+      "term": "peringatan",
+      "meaning_en": "warning"
+    },
+    {
+      "term": "kawanan",
+      "meaning_en": "flock"
+    },
+    {
+      "term": "pegangan",
+      "meaning_en": "something one can rely on"
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Apa yang mula-mula ingin dilihat anak itu?",
+      "options": [
+        "Domba-dombanya menyeberangi jalan menuju desa",
+        "Serigala lari ketika ia menepuk tangan",
+        "Orang-orang berlari datang meskipun tidak ada bahaya",
+        "Orang desa membawa semua domba pulang"
+      ],
+      "answer": 2
+    },
+    {
+      "prompt": "Mengapa penduduk langsung datang pada panggilan awal?",
+      "options": [
+        "Mereka dapat melihat sendiri serigala sejak keluar rumah.",
+        "Anak itu sudah membawa bukti ke tengah desa.",
+        "Mereka sudah berjanji datang untuk mengganti penggembala.",
+        "Kalau serigala sungguh ada, menunda pertolongan akan menambah bahaya."
+      ],
+      "answer": 3
+    },
+    {
+      "prompt": "Apa yang berbeda antara anak dan penduduk pada panggilan terakhir?",
+      "options": [
+        "Anak melihat serigala, sementara penduduk hanya mendengar teriakannya dari jauh.",
+        "Penduduk melihat serigala, sementara anak bersembunyi di desa.",
+        "Anak memakai kata lain yang belum pernah didengar penduduk.",
+        "Penduduk telah memindahkan semua domba ke tempat lain."
+      ],
+      "answer": 0
+    },
+    {
+      "prompt": "Apa yang menyebabkan tanda bahaya kehilangan artinya bagi penduduk?",
+      "options": [
+        "Suara anak pada hari itu tidak terdengar sampai desa.",
+        "Tanda yang sama berkali-kali dipakai ketika tidak ada bahaya.",
+        "Para penduduk sudah lupa jalan untuk mencapai padang.",
+        "Mereka tidak lagi tahu hewan apa yang dijaga anak itu."
+      ],
+      "answer": 1
+    }
+  ],
+  "discussion": "Apa yang bisa dilakukan seseorang untuk membangun kembali kepercayaan setelah beberapa kali memberi kabar yang tidak benar?"
+}

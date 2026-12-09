@@ -1,0 +1,95 @@
+{
+  "id": "fr:B1:une-annee-pour-repondre",
+  "language": "fr",
+  "level": "B1",
+  "title": "Le rendez-vous de Riquet",
+  "source": {
+    "work": "Riquet à la Houppe",
+    "author": "Charles Perrault (1628–1703)",
+    "edition": "Perrault’s Popular Tales, edited from the original editions by Andrew Lang. Oxford, Clarendon Press, 1888. Project Gutenberg 33931 reproduces that edition via a later reprint.",
+    "year": 1888,
+    "url": "https://www.gutenberg.org/cache/epub/33931/pg33931-images.html#riq",
+    "rights": "The verified Oxford imprint is 1888. Perrault died in 1703 and historical editor Lang in 1912. The catalogue says “Public domain in the USA.” The new narration draws only on the historical plot, not images or later reprint matter.",
+    "rights_url": "https://www.gutenberg.org/ebooks/33931"
+  },
+  "paragraphs": [
+    "Dans un royaume, on parlait beaucoup d’un petit prince à qui une mèche de cheveux avait valu le nom de Riquet à la Houppe. Les gens avaient d’abord commenté son apparence, mais ils découvraient vite qu’il voyait les choses d’une façon surprenante. Une fée lui avait aussi accordé le pouvoir de partager avec la personne qu’il aimerait ce qu’on appelait alors de l’esprit : la capacité de comprendre, de répondre et de faire vivre une conversation.",
+    "Ailleurs, une princesse souffrait de la situation inverse. On vantait sans cesse son apparence, mais chaque fois qu’elle prenait la parole, la conversation semblait lui échapper. Un jour, elle s’éloigna du palais pour réfléchir dans la forêt. Elle y rencontra Riquet qui lui demanda la raison de sa tristesse. Il ne lui dit pas simplement qu’elle n’avait aucune raison d’être malheureuse. Il l’écouta expliquer ce que les compliments des autres ne pouvaient pas remplacer.",
+    "Riquet lui proposa alors de partager son don. En échange, elle devrait l’épouser dans un an. Un an lui semblait un délai si long qu’elle accepta. Dès ce moment, elle trouva des réponses et des questions là où elle n’avait vu auparavant que des mots difficiles. Au palais, on remarqua bientôt le changement. Les gens se rapprochaient d’elle pour le plaisir de l’entendre parler.",
+    "Un an plus tard, elle retourna dans la forêt. Elle entendit des préparatifs sous ses pieds : on travaillait déjà au repas de mariage de Riquet. Elle se rappela soudain la parole donnée. Justement parce qu’elle comprenait désormais très bien ce que signifiait une promesse, elle hésitait à offrir une réponse toute faite. Riquet accepta de lui poser directement la question : si son apparence était le seul obstacle, savait-elle qu’elle pouvait le transformer ? La même fée lui avait donné à elle aussi un pouvoir, celui de rendre beau l’être qu’elle aimerait.",
+    "Elle souhaita que cela arrive, et Riquet devint à ses yeux l’homme qu’elle voulait épouser. Le conte garde ici deux explications possibles. La magie de la fée avait peut-être véritablement agi. Ou bien la princesse appréciait tellement le caractère du prince que son regard sur lui avait changé. Elle demanda l’accord de son père, puis les deux jeunes gens se marièrent. Ce qui s’était transformé exactement, personne autour d’eux ne pouvait le mesurer."
+  ],
+  "glossary": [
+    {
+      "term": "mèche de cheveux",
+      "meaning_en": "lock of hair"
+    },
+    {
+      "term": "avait valu le nom de",
+      "meaning_en": "had earned the name"
+    },
+    {
+      "term": "de l’esprit",
+      "meaning_en": "wit and intelligence"
+    },
+    {
+      "term": "délai",
+      "meaning_en": "period of time"
+    },
+    {
+      "term": "préparatifs",
+      "meaning_en": "preparations"
+    },
+    {
+      "term": "parole donnée",
+      "meaning_en": "promise made"
+    },
+    {
+      "term": "obstacle",
+      "meaning_en": "barrier"
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Quel don Riquet peut-il partager ?",
+      "options": [
+        "Le pouvoir de vivre cent ans.",
+        "La connaissance de tous les chemins.",
+        "Le pouvoir de changer les animaux en personnes.",
+        "L’esprit."
+      ],
+      "answer": 3
+    },
+    {
+      "prompt": "Pourquoi la princesse accepte-t-elle d’abord la proposition ?",
+      "options": [
+        "Le délai d’un an lui semble très long.",
+        "Elle a déjà préparé le mariage.",
+        "Son père le lui a demandé ce matin-là.",
+        "Elle a vu son propre pouvoir agir."
+      ],
+      "answer": 0
+    },
+    {
+      "prompt": "Qu’est-ce qui lui rappelle sa promesse ?",
+      "options": [
+        "Une invitation arrive par la poste.",
+        "Elle entend les préparatifs du repas de mariage.",
+        "Son père prépare deux couverts.",
+        "Elle retrouve les vêtements de la fée."
+      ],
+      "answer": 1
+    },
+    {
+      "prompt": "Que laisse ouverte la fin du récit ?",
+      "options": [
+        "La princesse peut avoir oublié une deuxième fois son engagement.",
+        "La fée peut avoir offert son don à une autre personne.",
+        "La transformation peut venir de la magie ou du regard de la princesse.",
+        "Le mariage peut avoir lieu avant leur première rencontre."
+      ],
+      "answer": 2
+    }
+  ],
+  "discussion": "As-tu déjà changé d’avis sur une personne après avoir parlé plus longtemps avec elle ?"
+}

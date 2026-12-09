@@ -1,0 +1,81 @@
+{
+  "id": "tr:A1:agacta-yol",
+  "language": "tr",
+  "level": "A1",
+  "title": "Ağacın tepesinde bir yol",
+  "source": {
+    "work": "The Pleasantries of Cogia Nasr Eddin Efendi — The boys and the sandals",
+    "author": "Traditional Nasreddin Hoca tale; source translation by George Borrow",
+    "edition": "The Turkish Jester, Ipswich, 1884; 1924 Norwich text, anecdote beginning “One day the boys of the town said to one another, 'Come, let us get the Cogia…”",
+    "year": 1884,
+    "url": "https://www.gutenberg.org/cache/epub/16244/pg16244.txt#:~:text=One%20day%20the%20boys%20of%20the%20town%20said%20to%20one%20another%2C%20%27Come%2C%20let%20us%20get%20the%20Cogia",
+    "rights": "The online edition states “Public domain in the USA.” It transcribes the 1924 Norwich edition and reproduces the 1884 Ipswich title page. Traditional Turkish anecdote, printed in an English translation by George Borrow (1803–1881); this is a new Turkish retelling.",
+    "rights_url": "https://www.gutenberg.org/ebooks/16244"
+  },
+  "paragraphs": [
+    "Bir grup çocuk büyük bir ağacın altında duruyor. Nasreddin Hoca yoldan geliyor. Çocuklardan biri arkadaşına yavaşça bir şey söylüyor. Hoca'nın ayakkabılarını almak istiyorlar. Bunun için Hoca'nın ayakkabılarını çıkarıp yerde bırakması gerekiyor. Peki, bunu nasıl yapacaklar?",
+    "Çocuklardan biri yüksek sesle konuşuyor. “Ne kadar büyük bir ağaç! Kimse bu ağaca çıkamaz.” Hoca bu sözü duyuyor ve duruyor. “Ben çıkarım,” diyor. Çocuklar ona bakıyor. “Hayır, çıkamazsın!” Hoca hiç acele etmiyor. Önce giysisini topluyor. Sonra ayakkabılarını çıkarıyor. Çocuklar yere bakıyor ama ayakkabılar yerde değil. Hoca onları giysisinin içine koyuyor.",
+    "“Hocam, ağacın üstünde ayakkabıyla ne yapacaksın?” diye soruyorlar. Hoca bir elini ağacın gövdesine koyuyor. “Belli mi olur?” diyor. “Yukarıda bir yol bulursam ayakkabılarım yanımda olsun.” Çocuklar başlarını kaldırıp yukarıya bakıyor. Ağaçta bir yol görünmüyor. Yerde alacak ayakkabı da yok."
+  ],
+  "glossary": [
+    {
+      "term": "tepesinde",
+      "meaning_en": "at the top"
+    },
+    {
+      "term": "yüksek sesle",
+      "meaning_en": "aloud"
+    },
+    {
+      "term": "giysisini",
+      "meaning_en": "his garment"
+    },
+    {
+      "term": "gövdesine",
+      "meaning_en": "on its trunk"
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Ayakkabıları kim almak istiyor?",
+      "options": [
+        "Hoca",
+        "Bir satıcı",
+        "Çocuklar",
+        "Bir komşu"
+      ],
+      "answer": 2
+    },
+    {
+      "prompt": "Çocuklar Hoca'yı nasıl durduruyor?",
+      "options": [
+        "Ona bir yol soruyorlar.",
+        "Yere para bırakıyorlar.",
+        "Bir ayakkabı istiyorlar.",
+        "Kimsenin ağaca çıkamayacağını söylüyorlar."
+      ],
+      "answer": 3
+    },
+    {
+      "prompt": "Hoca ayakkabılarını nereye koyuyor?",
+      "options": [
+        "Giysisinin içine",
+        "Ağacın altına",
+        "Yolun ortasına",
+        "Bir çocuğun eline"
+      ],
+      "answer": 0
+    },
+    {
+      "prompt": "Hoca'ya göre ayakkabılar ne zaman işe yarayabilir?",
+      "options": [
+        "Çocuklar evlerine giderse",
+        "Yukarıda bir yol bulursa",
+        "Ağaç yere düşerse",
+        "Yolda yağmur yağarsa"
+      ],
+      "answer": 1
+    }
+  ],
+  "discussion": "Hoca ayakkabılarını yerde bıraksa çocuklar ne yapar?"
+}

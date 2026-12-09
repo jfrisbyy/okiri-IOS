@@ -1,0 +1,96 @@
+{
+  "id": "id:B1:tanah-di-atas-laut",
+  "language": "id",
+  "level": "B1",
+  "title": "Segenggam tanah di atas laut",
+  "source": {
+    "work": "Naga padoha, De aardbeving, Toba tradition",
+    "author": "Traditional tale; recorded by C. M. Pleyte",
+    "edition": "Bataksche vertellingen, Amsterdam, 1894 · printed p. 78",
+    "year": 1894,
+    "url": "https://archive.org/details/batakschevertel00tuukgoog/page/n96/mode/1up",
+    "rights": "The digitization metadata says “NOT_IN_COPYRIGHT”. The digitized 1894 edition identifies compiler Cornelis Marinus Pleyte (1863–1917). Original Indonesian retelling of the indicated episode. US text evidence only.",
+    "rights_url": "https://archive.org/metadata/batakschevertel00tuukgoog"
+  },
+  "paragraphs": [
+    "Dalam sebuah cerita Toba, pada awalnya yang terlihat oleh Boru Deak Parudjar hanyalah laut. Ia meninggalkan langit setelah Mangala-bulan terus mengganggunya meskipun ia telah menolak mendampinginya. Sekarang ia sudah bebas dari gangguan itu, tetapi tidak ada tempat untuk meletakkan kaki. Ke mana pun ia melihat, hanya air yang terbentang di hadapannya.",
+    "Jauh dari sana, ayahnya mendengar tangis yang ia kenal. Ia belum tahu apa yang telah terjadi, maka ia mengirim seekor burung kecil untuk mencari putrinya. Burung itu menemukan Boru Deak Parudjar di laut dan kembali membawa kabar bahwa ia membutuhkan pertolongan. Kali ini sang ayah tidak mengirim perahu. Ia memberikan segenggam tanah kepada burung itu. Dengan tanah tersebut, putrinya akan bisa membuat tempat untuk berdiri.",
+    "Di tangan Boru Deak Parudjar, tanah yang semula begitu sedikit tumbuh perlahan. Mula-mula hanya sebagian kecil air yang tertutup. Kemudian tanah itu menjadi semakin luas. Dari atas, putri itu melihat sebuah daratan mulai terbentuk. Dari bawah, ada yang merasakan perubahan lain. Naga Padoha, penghuni laut, tidak lagi mendapat cahaya matahari seperti sebelumnya. Semakin luas tanah di atas, semakin sedikit terang yang sampai ke tempatnya.",
+    "Naga itu berputar dengan marah. Air pun bergerak dan tanah yang baru dibuat kembali hilang ke dalam laut. Putri itu harus mulai dari awal. Tetapi kali ini, selain tanah baru, ayahnya mengirim seorang penolong bernama Mombang Ulubalang. Sementara putri itu kembali bekerja, Mombang menghadapi Naga Padoha. Setelah berhasil mengalahkannya, ia mengikat naga itu supaya tanah yang baru tumbuh tidak kembali hilang seperti yang pertama.",
+    "Pekerjaan sang putri akhirnya selesai. Namun Naga Padoha masih bisa menggoyangkan tubuhnya. Dalam cerita ini, gerakan itulah yang membuat sebagian tanah naik menjadi gunung dan sebagian lagi turun menjadi lembah. Bahkan ketika permukaan bumi terlihat benar-benar tenang, penghuninya di dalam laut sesekali masih bergerak.",
+    "Orang yang mendengarkan cerita itu dapat membayangkan dua pengalaman yang terjadi di tempat yang sama. Di atas, seseorang yang tidak punya tempat berpijak akhirnya dapat membangun rumah bagi kehidupan. Di bawah, seekor naga merasakan cahaya yang berkurang saat rumah itu mulai terbentuk. Ketika bumi bergetar lagi dalam kisah ini, orang-orang di atas kembali teringat pada makhluk yang berada jauh di bawah kaki mereka."
+  ],
+  "glossary": [
+    {
+      "term": "segenggam",
+      "meaning_en": "a handful"
+    },
+    {
+      "term": "putri",
+      "meaning_en": "daughter in the story"
+    },
+    {
+      "term": "naga",
+      "meaning_en": "dragon or great serpent"
+    },
+    {
+      "term": "daratan",
+      "meaning_en": "an expanse of land"
+    },
+    {
+      "term": "penghuni",
+      "meaning_en": "inhabitant"
+    },
+    {
+      "term": "lembah",
+      "meaning_en": "valley"
+    },
+    {
+      "term": "berpijak",
+      "meaning_en": "to stand on firm footing"
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Mengapa ayah Boru Deak Parudjar pertama-tama mengirim burung?",
+      "options": [
+        "Ia ingin burung mengalahkan naga di laut.",
+        "Ia ingin burung memilih gunung tertinggi.",
+        "Ia tidak ingin putrinya turun dari perahu.",
+        "Ia ingin mengetahui penyebab tangis putrinya."
+      ],
+      "answer": 3
+    },
+    {
+      "prompt": "Perubahan apa yang dirasakan Naga Padoha ketika tanah membesar?",
+      "options": [
+        "Cahaya yang sampai kepadanya berkurang.",
+        "Air laut berubah menjadi tanah di bawahnya.",
+        "Ia melihat lebih banyak gunung dari tempatnya.",
+        "Ia mendengar burung meminta pertolongan."
+      ],
+      "answer": 0
+    },
+    {
+      "prompt": "Apa yang berbeda saat putri itu mencoba untuk kedua kalinya?",
+      "options": [
+        "Ia harus menunggu sampai laut benar-benar kering.",
+        "Ada penolong yang menghadapi naga sementara ia bekerja.",
+        "Ia menolak memakai tanah pemberian ayahnya.",
+        "Naga membantunya membawa tanah dari langit."
+      ],
+      "answer": 1
+    },
+    {
+      "prompt": "Dalam kisah ini, apa hubungan naga dengan bentuk bumi?",
+      "options": [
+        "Ia memilih tempat membangun rumah sang putri.",
+        "Ia membawa cahaya dari lembah ke pegunungan.",
+        "Gerak tubuh naga membuat permukaan naik dan turun.",
+        "Ia menentukan kapan burung boleh turun dari langit."
+      ],
+      "answer": 2
+    }
+  ],
+  "discussion": "Bagaimana cerita tentang tempat yang sama berubah jika diceritakan dari sudut pandang penghuni laut?"
+}

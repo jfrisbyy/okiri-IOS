@@ -1,0 +1,95 @@
+{
+  "id": "fr:B1:deux-chemins",
+  "language": "fr",
+  "level": "B1",
+  "title": "Qui arrive le premier ?",
+  "source": {
+    "work": "Le petit chaperon rouge",
+    "author": "Charles Perrault (1628–1703)",
+    "edition": "Perrault’s Popular Tales, edited from the original editions by Andrew Lang. Oxford, Clarendon Press, 1888. Project Gutenberg 33931 reproduces that edition via a later reprint.",
+    "year": 1888,
+    "url": "https://www.gutenberg.org/cache/epub/33931/pg33931-images.html#rouge",
+    "rights": "The verified Oxford imprint is 1888. Perrault died in 1703 and historical editor Lang in 1912. The catalogue says “Public domain in the USA.” The new narration draws only on the historical plot, not images or later reprint matter.",
+    "rights_url": "https://www.gutenberg.org/ebooks/33931"
+  },
+  "paragraphs": [
+    "Dans le village, on reconnaissait de loin la petite fille à son chaperon rouge, une capuche que sa grand-mère lui avait offerte. Un matin, sa mère lui confia une galette et un petit pot de beurre pour la vieille dame, qui était malade. La mission était simple : aller jusqu’au village voisin, porter le repas et prendre des nouvelles. Ce n’était pas une course. C’est le loup qu’elle rencontra dans la forêt qui en fit une.",
+    "Il lui demanda où elle allait. Comme elle ne savait pas encore à quel point il pouvait être dangereux de renseigner cet inconnu, elle lui indiqua la maison de sa grand-mère. Des bûcherons travaillaient tout près. Le loup jugea préférable d’attendre et proposa de suivre un autre chemin qu’elle. Ils verraient ainsi qui arriverait le premier. À ses yeux, les deux chemins n’étaient pourtant pas équivalents : il avait choisi le plus court et il comptait courir.",
+    "De son côté, la petite fille s’arrêtait au bord du chemin. Elle cueillait des fleurs et regardait les papillons. Pendant qu’elle profitait de la promenade, le loup était déjà devant la maison. Il frappa et imita la voix de l’enfant. La grand-mère, malade, ne pouvait pas venir lui ouvrir. Elle expliqua de son lit comment faire entrer le visiteur. Une fois à l’intérieur, le loup la dévora, referma la porte et prit sa place.",
+    "Lorsque la fillette arriva enfin, la voix qui lui répondit lui parut bien grave. Elle imagina que sa grand-mère avait pris froid et entra tout de même. Dans la chambre, son étonnement grandit. Elle posa une question sur les bras qu’elle trouvait immenses, puis sur les jambes, les oreilles et les yeux. À chaque fois, celui qu’elle prenait pour sa grand-mère lui donnait une explication qui faisait durer leur échange.",
+    "À sa dernière question, celle qui concernait les dents, le loup cessa de jouer son rôle et dévora l’enfant. Dans cette version du conte, aucun passant n’arrive ensuite pour annuler ce qui vient de se produire. Le récit laisse le lecteur revenir au début de la rencontre : l’inconnu qui parlait si gentiment connaissait, dès la première conversation, l’adresse et les deux chemins. La responsabilité du piège appartient à celui qui l’avait préparé."
+  ],
+  "glossary": [
+    {
+      "term": "chaperon",
+      "meaning_en": "hood or head covering"
+    },
+    {
+      "term": "galette",
+      "meaning_en": "flat cake"
+    },
+    {
+      "term": "bûcherons",
+      "meaning_en": "woodcutters"
+    },
+    {
+      "term": "équivalents",
+      "meaning_en": "equivalent"
+    },
+    {
+      "term": "cueillait",
+      "meaning_en": "was picking"
+    },
+    {
+      "term": "dévora",
+      "meaning_en": "devoured"
+    },
+    {
+      "term": "piège",
+      "meaning_en": "trap"
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Pourquoi la fillette part-elle de chez elle ?",
+      "options": [
+        "Pour gagner une course à travers les bois.",
+        "Pour acheter une capuche rouge.",
+        "Pour porter un repas à sa grand-mère malade.",
+        "Pour retrouver les bûcherons."
+      ],
+      "answer": 2
+    },
+    {
+      "prompt": "Pourquoi le loup attend-il avant d’agir dans la forêt ?",
+      "options": [
+        "Il ne connaît pas le chemin de la maison.",
+        "Il espère recevoir une part de galette.",
+        "Il veut d’abord se reposer.",
+        "Des bûcherons se trouvent à proximité."
+      ],
+      "answer": 3
+    },
+    {
+      "prompt": "Comment explique-t-elle d’abord la voix grave qu’elle entend ?",
+      "options": [
+        "Elle pense que sa grand-mère a pris froid.",
+        "Elle pense que les bûcherons rendent visite à sa grand-mère.",
+        "Elle croit être devant une autre maison.",
+        "Elle sait déjà que le loup est à l’intérieur."
+      ],
+      "answer": 0
+    },
+    {
+      "prompt": "Quelle différence le récit souligne-t-il entre les deux personnages au départ ?",
+      "options": [
+        "La fillette sait tout des raccourcis mais le loup hésite.",
+        "Le loup prépare un piège alors que l’enfant croit faire une promenade.",
+        "Ils veulent tous les deux atteindre la maison à la même vitesse.",
+        "Le loup ignore leur destination alors que la petite fille l’a oubliée."
+      ],
+      "answer": 1
+    }
+  ],
+  "discussion": "Quand tu découvres un récit qui se termine autrement que dans ton souvenir, qu’as-tu envie de comparer ?"
+}

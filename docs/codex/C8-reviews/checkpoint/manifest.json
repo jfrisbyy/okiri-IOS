@@ -1,0 +1,125 @@
+{
+  "scope": "Unreleased author drafts at the requested stop. Each digest covers exactly the named JSON.",
+  "readers": [
+    {
+      "id": "fr:B1:cent-ans-plus-tard",
+      "file": "docs/codex/C8-reviews/checkpoint/fr/B1-cent-ans-plus-tard.json",
+      "sha256": "dcbd562ddb8eccf38872454a765be21b25bb9e5a0e87386885da2a03ee87bdcb",
+      "structure": "passed"
+    },
+    {
+      "id": "fr:B1:deux-chemins",
+      "file": "docs/codex/C8-reviews/checkpoint/fr/B1-deux-chemins.json",
+      "sha256": "e38ccb8032cd3ca9c8c2fb17eddfde6031c19107d3de31a5071177610724b4af",
+      "structure": "passed"
+    },
+    {
+      "id": "fr:B1:deux-soirs-au-bal",
+      "file": "docs/codex/C8-reviews/checkpoint/fr/B1-deux-soirs-au-bal.json",
+      "sha256": "ac924c4cd695cc04966308ef95ccb0bffd999cda7b49af73d128f9fbd9599425",
+      "structure": "passed"
+    },
+    {
+      "id": "fr:B1:la-fontaine",
+      "file": "docs/codex/C8-reviews/checkpoint/fr/B1-la-fontaine.json",
+      "sha256": "e04f6145fd16de4315a371dc7aee6f6c3f8d131657ecfb80bb4ff261f97dc0eb",
+      "structure": "passed"
+    },
+    {
+      "id": "fr:B1:petits-cailloux",
+      "file": "docs/codex/C8-reviews/checkpoint/fr/B1-petits-cailloux.json",
+      "sha256": "3a4e2c7eba23c025ba08bba48115290ae0fdcf15ff8f37a593bfae6307a7a23d",
+      "structure": "glossary term is absent from story"
+    },
+    {
+      "id": "fr:B1:promesses-du-chat",
+      "file": "docs/codex/C8-reviews/checkpoint/fr/B1-promesses-du-chat.json",
+      "sha256": "7602caf24efba87e32d0ce3800cc42a1a7dc8d82aa46c3828be06989d3176820",
+      "structure": "glossary term is absent from story"
+    },
+    {
+      "id": "fr:B1:trois-voeux-pour-deux",
+      "file": "docs/codex/C8-reviews/checkpoint/fr/B1-trois-voeux-pour-deux.json",
+      "sha256": "da5fe80e7fa4e2ad6eb5ad0b08dffb3e30c0c3fee7cadad559b08a41b50c57b0",
+      "structure": "passed"
+    },
+    {
+      "id": "fr:B1:une-annee-pour-repondre",
+      "file": "docs/codex/C8-reviews/checkpoint/fr/B1-une-annee-pour-repondre.json",
+      "sha256": "15903a69dd8ba9de4f96b4bea1991593d5fa0ffed584e94e255273db2a3b79a6",
+      "structure": "passed"
+    },
+    {
+      "id": "id:B1:buah-yang-belum-dicoba",
+      "file": "docs/codex/C8-reviews/checkpoint/id/B1-buah-yang-belum-dicoba.json",
+      "sha256": "5a1f66963f3008655b9bc56e5726d74089850cb510afa42c6c9628ad0ea3638e",
+      "structure": "glossary term is absent from story"
+    },
+    {
+      "id": "id:B1:harga-sebuah-padang",
+      "file": "docs/codex/C8-reviews/checkpoint/id/B1-harga-sebuah-padang.json",
+      "sha256": "c4f299df8e507eb5ae126cb88ca66a3906f3872a14a9d7c0b59b30de59cd06dc",
+      "structure": "glossary term is absent from story"
+    },
+    {
+      "id": "id:B1:kaki-dan-tanduk",
+      "file": "docs/codex/C8-reviews/checkpoint/id/B1-kaki-dan-tanduk.json",
+      "sha256": "ccbb06e251efc9ab447ceb93586aad4777aa702fe104168d45d2c3a66d6d0865",
+      "structure": "passed"
+    },
+    {
+      "id": "id:B1:lima-malam-di-penungkiran",
+      "file": "docs/codex/C8-reviews/checkpoint/id/B1-lima-malam-di-penungkiran.json",
+      "sha256": "165d3ae9ebbe9838dcba11a90798d9ea720978bc18aeaccfdc996d433fd92014",
+      "structure": "glossary term is absent from story"
+    },
+    {
+      "id": "id:B1:panggilan-dari-padang",
+      "file": "docs/codex/C8-reviews/checkpoint/id/B1-panggilan-dari-padang.json",
+      "sha256": "069f0576d8bd4b4255787868eb5f2b4129cb460b82082a38d61cda4a2ef5c0c4",
+      "structure": "passed"
+    },
+    {
+      "id": "id:B1:suara-dalam-pohon",
+      "file": "docs/codex/C8-reviews/checkpoint/id/B1-suara-dalam-pohon.json",
+      "sha256": "60d9b69d86e006f761a40fab0859620f4d55b34af6f993071792f02123c0f76b",
+      "structure": "passed"
+    },
+    {
+      "id": "id:B1:tanah-di-atas-laut",
+      "file": "docs/codex/C8-reviews/checkpoint/id/B1-tanah-di-atas-laut.json",
+      "sha256": "3ca92b70d2c828edd62b321fe2354802b845545e533a288e58b6a6b5486c99a9",
+      "structure": "passed"
+    },
+    {
+      "id": "id:B1:tiga-kali-ke-sungai",
+      "file": "docs/codex/C8-reviews/checkpoint/id/B1-tiga-kali-ke-sungai.json",
+      "sha256": "bacb323f09103a5155d476c9c1fd7736d32b3e12efcc3aefbfa5b56b926ecc8a",
+      "structure": "passed"
+    },
+    {
+      "id": "tr:A1:agacta-yol",
+      "file": "docs/codex/C8-reviews/checkpoint/tr/A1-agacta-yol.json",
+      "sha256": "c73c57391731588e9e64304262277cca33f72ea03748057984b02ec0eb3f3b0a",
+      "structure": "glossary term is absent from story"
+    },
+    {
+      "id": "tr:A1:ay-kac-para",
+      "file": "docs/codex/C8-reviews/checkpoint/tr/A1-ay-kac-para.json",
+      "sha256": "9ced0d99213921112fc22b31289c9378810e6ec2dd20d73bc0809e9884a15207",
+      "structure": "passed"
+    },
+    {
+      "id": "tr:A1:dokuz-akce",
+      "file": "docs/codex/C8-reviews/checkpoint/tr/A1-dokuz-akce.json",
+      "sha256": "4f58cd8cf78f6db5e7043ac261486b4aaf71b350b228989a770ba5ced96e0c44",
+      "structure": "passed"
+    },
+    {
+      "id": "tr:A1:ordek-corbasi",
+      "file": "docs/codex/C8-reviews/checkpoint/tr/A1-ordek-corbasi.json",
+      "sha256": "04d0f9bc626c50c97ada4880c0bea1b580796520ecd950a32bb86bdf4351d0cc",
+      "structure": "passed"
+    }
+  ]
+}

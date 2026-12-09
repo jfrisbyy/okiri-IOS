@@ -1,0 +1,96 @@
+{
+  "id": "fr:B1:deux-soirs-au-bal",
+  "language": "fr",
+  "level": "B1",
+  "title": "Ce qui reste après minuit",
+  "source": {
+    "work": "Cendrillon, ou la petite pantoufle de verre",
+    "author": "Charles Perrault (1628–1703)",
+    "edition": "Perrault’s Popular Tales, edited from the original editions by Andrew Lang. Oxford, Clarendon Press, 1888. Project Gutenberg 33931 reproduces that edition via a later reprint.",
+    "year": 1888,
+    "url": "https://www.gutenberg.org/cache/epub/33931/pg33931-images.html#cend",
+    "rights": "The verified Oxford imprint is 1888. Perrault died in 1703 and historical editor Lang in 1912. The catalogue says “Public domain in the USA.” The new narration draws only on the historical plot, not images or later reprint matter.",
+    "rights_url": "https://www.gutenberg.org/ebooks/33931"
+  },
+  "paragraphs": [
+    "Depuis que son père s’était remarié, une jeune fille passait ses journées à travailler dans la maison. On la connaissait surtout sous un surnom, Cendrillon, car elle allait parfois s’asseoir près des cendres pour se reposer. Quand les filles de sa belle-mère reçurent une invitation au bal, c’est pourtant à elle qu’elles demandèrent conseil. Elle savait mieux que personne choisir un ruban ou arranger leurs cheveux.",
+    "Le soir venu, Cendrillon les regarda partir. Sa marraine la trouva en larmes et comprit ce qui lui faisait de la peine. Elle lui demanda de rapporter une citrouille du jardin. Quelques instants plus tard, à la place du légume, une voiture attendait devant la maison. D’autres transformations suivirent, puis la marraine remplaça les vieux habits de sa filleule par une tenue de fête. Elle lui donna aussi deux petites chaussures de verre. Une seule condition : il fallait qu’elle soit de retour avant minuit.",
+    "Au premier bal, les deux sœurs ne reconnurent pas celle qui les avait coiffées. Elles racontèrent ensuite à Cendrillon qu’une jeune inconnue leur avait même offert des fruits. Cendrillon écouta sans révéler son secret. Elle avait quitté la fête avant l’heure et retrouvé ses habits ordinaires. Elle savait donc que la parole de sa marraine devait être prise au sérieux.",
+    "Le deuxième soir, le prince resta à ses côtés si longtemps qu’en entendant la première sonnerie de minuit, elle crut d’abord qu’il était bien plus tôt. Elle se leva brusquement et descendit l’escalier en courant. Le prince ne put ramasser qu’une petite chaussure de verre. Cendrillon rentra à pied. L’autre chaussure, elle, était toujours en sa possession.",
+    "Le prince fit essayer la chaussure dans tout le pays. Quand arriva le tour des deux sœurs, ni l’une ni l’autre ne put y faire entrer son pied. Cendrillon demanda si elle pouvait essayer aussi. Elles se mirent à rire, mais l’homme chargé de l’essai accepta sa demande. La chaussure lui allait parfaitement. Elle sortit alors l’autre de sa poche et la posa à côté de la première.",
+    "Les deux sœurs comprirent enfin qui les avait accueillies au bal. Elles demandèrent pardon. Cendrillon aurait pu leur rappeler chacune de leurs moqueries. Elle préféra les relever et leur ouvrir sa porte. À présent, pour entrer dans sa maison, elles n’auraient plus besoin d’une invitation au palais."
+  ],
+  "glossary": [
+    {
+      "term": "cendres",
+      "meaning_en": "ashes"
+    },
+    {
+      "term": "marraine",
+      "meaning_en": "godmother"
+    },
+    {
+      "term": "citrouille",
+      "meaning_en": "pumpkin"
+    },
+    {
+      "term": "filleule",
+      "meaning_en": "godchild"
+    },
+    {
+      "term": "sonnerie",
+      "meaning_en": "chime"
+    },
+    {
+      "term": "moqueries",
+      "meaning_en": "taunts"
+    },
+    {
+      "term": "surnom",
+      "meaning_en": "nickname"
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Pourquoi les sœurs demandent-elles de l’aide à Cendrillon ?",
+      "options": [
+        "Elle seule a reçu une invitation.",
+        "Elle sait conduire la voiture magique.",
+        "Elle sait les coiffer et les conseiller pour le bal.",
+        "Elle connaît déjà personnellement le prince."
+      ],
+      "answer": 2
+    },
+    {
+      "prompt": "Comment Cendrillon sait-elle que sa marraine impose une vraie limite ?",
+      "options": [
+        "Ses sœurs lui montrent le règlement du palais.",
+        "Le prince lui prête une montre.",
+        "La voiture disparaît avant le premier bal.",
+        "Elle est rentrée à temps après le premier bal et a retrouvé ses habits ordinaires."
+      ],
+      "answer": 3
+    },
+    {
+      "prompt": "Que rapporte le prince de la fuite de Cendrillon ?",
+      "options": [
+        "Une seule chaussure de verre.",
+        "Les deux chaussures de verre.",
+        "Le ruban d’une des sœurs.",
+        "La citrouille du jardin."
+      ],
+      "answer": 0
+    },
+    {
+      "prompt": "Quel geste complète la preuve après l’essai de la chaussure ?",
+      "options": [
+        "Le prince reconnaît sa voix au téléphone.",
+        "Cendrillon montre la deuxième chaussure.",
+        "Les deux sœurs sortent leurs invitations.",
+        "La marraine raconte toute l’histoire au messager."
+      ],
+      "answer": 1
+    }
+  ],
+  "discussion": "Quand quelqu’un te demande pardon, qu’est-ce qui lui montre que tu as entendu sa demande ?"
+}

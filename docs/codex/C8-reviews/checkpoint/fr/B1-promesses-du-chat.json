@@ -1,0 +1,95 @@
+{
+  "id": "fr:B1:promesses-du-chat",
+  "language": "fr",
+  "level": "B1",
+  "title": "Le nom que personne ne connaissait",
+  "source": {
+    "work": "Le Maistre Chat, ou le Chat Botté",
+    "author": "Charles Perrault (1628–1703)",
+    "edition": "Perrault’s Popular Tales, edited from the original editions by Andrew Lang. Oxford, Clarendon Press, 1888. Project Gutenberg 33931 reproduces that edition via a later reprint.",
+    "year": 1888,
+    "url": "https://www.gutenberg.org/cache/epub/33931/pg33931-images.html#chat",
+    "rights": "The verified Oxford imprint is 1888. Perrault died in 1703 and historical editor Lang in 1912. The catalogue says “Public domain in the USA.” The new narration draws only on the historical plot, not images or later reprint matter.",
+    "rights_url": "https://www.gutenberg.org/ebooks/33931"
+  },
+  "paragraphs": [
+    "À la mort d’un meunier, ses trois fils se partagèrent ce qu’il laissait. L’aîné reçut le moulin, le deuxième un âne et le plus jeune un chat. Il ne fallut pas longtemps au jeune homme pour calculer ce que ses frères pourraient faire de leur part. Mais de quoi pouvait-il vivre avec un chat ? L’animal, qui l’écoutait, lui demanda simplement un sac et une paire de bottes. Avant de juger ce que valait son héritage, son maître pouvait au moins lui donner une chance.",
+    "Quelques jours plus tard, le chat entra au palais avec du gibier qu’il avait attrapé. Il le présenta comme un cadeau envoyé par le marquis de Carabas. Le roi n’avait jamais rencontré ce marquis, et pour cause : le chat venait d’inventer tout à la fois son nom et son titre. Mais à force de recevoir des cadeaux de sa part, le roi finit par croire qu’il connaissait déjà ce généreux voisin.",
+    "Un matin, le chat apprit que le roi allait passer près de la rivière avec sa fille. Il conseilla à son maître d’aller s’y baigner. Le jeune homme ne savait toujours pas où son compagnon voulait en venir. Au passage de la voiture, le chat appela à l’aide : on était en train, disait-il, de voler les habits du marquis ! En réalité, il les avait cachés lui-même. Le roi fit apporter de beaux vêtements à l’homme qu’il souhaitait depuis longtemps remercier et l’invita à monter dans sa voiture.",
+    "Le chat courut en avant. Aux gens qui travaillaient le long de la route, il ordonna de dire que les terres appartenaient à Carabas. Lorsqu’on posait la question dans la voiture, partout on entendait donc la même réponse. Restait à trouver au nouveau marquis une maison digne de ses terres imaginaires.",
+    "Dans un château vivait un ogre capable de changer de forme. Le chat admira fort sa transformation en lion, puis fit semblant de douter qu’un si grand personnage sache aussi devenir tout petit. L’ogre choisit la forme d’une souris. C’était précisément celle qu’espérait le chat : il n’en fit qu’une bouchée. Au moment où le carrosse passa la porte, le chat put souhaiter au roi la bienvenue dans le château du marquis de Carabas. Son maître avait gagné une place au palais. Pour le roi, qui ne connaissait que les cadeaux et les beaux habits, l’histoire avait toujours eu l’air vraie."
+  ],
+  "glossary": [
+    {
+      "term": "aîné",
+      "meaning_en": "eldest"
+    },
+    {
+      "term": "héritage",
+      "meaning_en": "inheritance"
+    },
+    {
+      "term": "gibier",
+      "meaning_en": "wild game"
+    },
+    {
+      "term": "marquis",
+      "meaning_en": "marquess, a noble title"
+    },
+    {
+      "term": "ogre",
+      "meaning_en": "ogre"
+    },
+    {
+      "term": "fit semblant",
+      "meaning_en": "pretended"
+    },
+    {
+      "term": "carrosse",
+      "meaning_en": "carriage"
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Qu’est-ce que le plus jeune fils reçoit vraiment de son père ?",
+      "options": [
+        "Le chat.",
+        "Le titre de marquis.",
+        "Le château.",
+        "Le moulin."
+      ],
+      "answer": 0
+    },
+    {
+      "prompt": "Pourquoi le roi a-t-il l’impression de connaître Carabas ?",
+      "options": [
+        "Il l’a vu grandir près du moulin.",
+        "Il reçoit régulièrement des cadeaux envoyés sous ce nom.",
+        "Il lui a déjà acheté des terres.",
+        "Sa fille étudie avec lui."
+      ],
+      "answer": 1
+    },
+    {
+      "prompt": "Pourquoi faut-il des habits neufs au jeune homme près de la rivière ?",
+      "options": [
+        "L’ogre les a changés en bottes.",
+        "Un frère les a vendus au marché.",
+        "Le chat a caché les siens pour obtenir l’aide du roi.",
+        "Ils ne lui vont plus depuis un an."
+      ],
+      "answer": 2
+    },
+    {
+      "prompt": "Quelle erreur l’ogre commet-il devant le chat ?",
+      "options": [
+        "Il quitte son château pour chercher le roi.",
+        "Il oublie soudain comment se transformer.",
+        "Il donne un vrai titre au fils du meunier.",
+        "Il choisit une forme que le chat peut facilement attraper."
+      ],
+      "answer": 3
+    }
+  ],
+  "discussion": "Si trois personnes te racontent la même chose, qu’aimerais-tu savoir avant d’y croire ?"
+}

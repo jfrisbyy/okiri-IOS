@@ -1,0 +1,92 @@
+{
+  "id": "fr:B1:trois-voeux-pour-deux",
+  "language": "fr",
+  "level": "B1",
+  "title": "La valeur du troisième souhait",
+  "source": {
+    "work": "Les Souhaits Ridicules",
+    "author": "Charles Perrault (1628–1703)",
+    "edition": "Perrault’s Popular Tales, edited from the original editions by Andrew Lang. Oxford, Clarendon Press, 1888. Project Gutenberg 33931 reproduces that edition via a later reprint.",
+    "year": 1888,
+    "url": "https://www.gutenberg.org/cache/epub/33931/pg33931-images.html#Sou",
+    "rights": "The verified Oxford imprint is 1888. Perrault died in 1703 and historical editor Lang in 1912. The catalogue says “Public domain in the USA.” The new narration draws only on the historical plot, not images or later reprint matter.",
+    "rights_url": "https://www.gutenberg.org/ebooks/33931"
+  },
+  "paragraphs": [
+    "En rentrant du bois, un bûcheron pensait à tout ce qui manquait dans sa petite maison. Sa vie lui paraissait faite de longues journées de travail qui ramenaient toujours les mêmes soucis. À l’entendre se plaindre ainsi, on aurait cru qu’il savait parfaitement ce qu’il ferait si quelqu’un lui offrait enfin un peu de pouvoir sur sa propre vie.",
+    "Un dieu se présenta devant lui. Le bûcheron, d’abord effrayé, finit par comprendre que cette visite était une chance. Trois de ses souhaits pourraient devenir réalité. Rien ne l’obligeait à les prononcer tout de suite : il pouvait rentrer en parler avec sa femme, peser chaque idée et prendre le temps de choisir. En chemin, il se promit de réfléchir avant d’ouvrir la bouche. Trois phrases suffiraient à changer leur avenir.",
+    "Sa femme, en apprenant la nouvelle, jugea qu’ils feraient mieux de ne rien décider ce soir-là. On choisit mal quand on est fatigué et que le dîner attend. L’homme s’installa près du feu. Le repos lui faisait tant de bien qu’il oublia, pendant un instant, la promesse qu’il venait de recevoir. « Avec un feu pareil, dit-il, j’aimerais bien avoir un beau morceau de boudin à faire cuire. » Il avait à peine parlé que le boudin se trouvait devant eux.",
+    "Sa femme lui reprocha d’avoir échangé toute une possibilité de bonheur contre un simple dîner. Vexé, le bûcheron lui répondit qu’il aimerait voir ce boudin suspendu au bout de son nez. Il n’avait pas davantage pensé au don en prononçant cette deuxième phrase. Pourtant, elle fut suivie d’effet aussi vite que la première.",
+    "Il ne restait plus qu’un souhait. L’homme pensa au pouvoir d’un roi. Il pouvait encore le demander, mais sa femme devrait alors paraître à la cour avec un boudin sur le nez. Elle ne voulait pas de ce royaume à ce prix. Pour la première fois, ils savaient exactement ce qu’ils voulaient tous les deux. Leur dernier souhait fit disparaître le boudin du visage de la femme.",
+    "Ils n’étaient pas plus riches qu’au matin. Le bûcheron avait eu trois occasions de choisir, et il n’avait vraiment su choisir qu’au moment où il lui fallait réparer les deux premières. Ce soir-là, il regarda le feu sans demander à voix haute ce qu’ils pourraient bien manger."
+  ],
+  "glossary": [
+    {
+      "term": "bûcheron",
+      "meaning_en": "woodcutter"
+    },
+    {
+      "term": "souhaits",
+      "meaning_en": "wishes"
+    },
+    {
+      "term": "peser chaque idée",
+      "meaning_en": "weigh each idea"
+    },
+    {
+      "term": "boudin",
+      "meaning_en": "blood sausage"
+    },
+    {
+      "term": "vexé",
+      "meaning_en": "offended"
+    },
+    {
+      "term": "suivie d’effet",
+      "meaning_en": "put into effect"
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Pourquoi le couple décide-t-il d’attendre avant de choisir ?",
+      "options": [
+        "Le dieu interdit de parler avant le matin.",
+        "La femme ne comprend pas la langue du dieu.",
+        "Le premier souhait a déjà disparu.",
+        "Il vaut mieux réfléchir après s’être reposé."
+      ],
+      "answer": 3
+    },
+    {
+      "prompt": "Quelle phrase utilise le premier souhait ?",
+      "options": [
+        "Une remarque sur ce que l’homme aimerait faire cuire.",
+        "Une demande de pouvoir au roi.",
+        "Une promesse faite à sa femme.",
+        "Une prière pour rentrer chez lui."
+      ],
+      "answer": 0
+    },
+    {
+      "prompt": "Qu’est-ce qui distingue le deuxième souhait du premier ?",
+      "options": [
+        "Il est longuement préparé par le couple.",
+        "Il est prononcé sous l’effet de la colère.",
+        "Il est prononcé par la femme seule.",
+        "Il reste sans effet."
+      ],
+      "answer": 1
+    },
+    {
+      "prompt": "Pourquoi le bûcheron renonce-t-il à demander un royaume ?",
+      "options": [
+        "Le dieu lui interdit de demander du pouvoir.",
+        "Sa femme veut plutôt une maison neuve.",
+        "Le dernier souhait est nécessaire pour réparer ce qu’il vient de faire.",
+        "Il ne lui reste déjà plus aucun souhait."
+      ],
+      "answer": 2
+    }
+  ],
+  "discussion": "Quel souhait mériterait, selon toi, qu’on prenne une nuit pour y réfléchir ?"
+}

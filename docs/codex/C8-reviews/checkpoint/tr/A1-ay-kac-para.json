@@ -1,0 +1,85 @@
+{
+  "id": "tr:A1:ay-kac-para",
+  "language": "tr",
+  "level": "A1",
+  "title": "Ay kaç para?",
+  "source": {
+    "work": "The Pleasantries of Cogia Nasr Eddin Efendi — The moon and the market",
+    "author": "Traditional Nasreddin Hoca tale; source translation by George Borrow",
+    "edition": "The Turkish Jester, Ipswich, 1884; 1924 Norwich text, anecdote beginning “One day the Cogia Nasr Eddin Efendi passing along the bazaar, an individual coming up to him…”",
+    "year": 1884,
+    "url": "https://www.gutenberg.org/cache/epub/16244/pg16244.txt#:~:text=One%20day%20the%20Cogia%20Nasr%20Eddin%20Efendi%20passing%20along%20the%20bazaar%2C%20an%20individual%20coming%20up%20to%20him",
+    "rights": "The online edition states “Public domain in the USA.” It transcribes the 1924 Norwich edition and reproduces the 1884 Ipswich title page. Traditional Turkish anecdote, printed in an English translation by George Borrow (1803–1881); this is a new Turkish retelling.",
+    "rights_url": "https://www.gutenberg.org/ebooks/16244"
+  },
+  "paragraphs": [
+    "Nasreddin Hoca bugün çarşıda yürüyor. Bir adam onu görüyor ve yanına geliyor. “Merhaba, Hocam. Sana kısa bir sorum var,” diyor. Hoca duruyor. Adam bir şey almak istemiyor. Elinde satacak bir şey de yok. Onun sorusu ay hakkında. “Hoca, bugün ay kaçında? Üç mü, dört mü?” diye soruyor.",
+    "Hoca önce adama, sonra çevresindeki dükkânlara bakıyor. Çarşıda insanlar her gün sayı söylüyor. Biri üç diyor, diğeri dört diyor. Ama onlar genellikle gökteki aydan söz etmiyor. Bir şey alıyorlar ya da bir şey satıyorlar.",
+    "“Ben nereden bileyim?” diyor Hoca. Adam şaşırıyor. Hoca bir adım daha atıyor, sonra başını çeviriyor. “Ben ay alıp satmıyorum ki!” Adamın sorduğu şey elbette ayın fiyatı değil. Adam hangi gün olduğunu öğrenmek istiyor. Ama Hoca ona çarşıdaki bir satıcı gibi cevap veriyor."
+  ],
+  "glossary": [
+    {
+      "term": "çarşıda",
+      "meaning_en": "in the market"
+    },
+    {
+      "term": "dükkânlara",
+      "meaning_en": "at the shops"
+    },
+    {
+      "term": "gökteki",
+      "meaning_en": "in the sky"
+    },
+    {
+      "term": "satıcı",
+      "meaning_en": "seller"
+    },
+    {
+      "term": "fiyatı",
+      "meaning_en": "price"
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Konuşma nerede geçiyor?",
+      "options": [
+        "Evde",
+        "Okulda",
+        "Ormanda",
+        "Çarşıda"
+      ],
+      "answer": 3
+    },
+    {
+      "prompt": "Adam aslında ne öğrenmek istiyor?",
+      "options": [
+        "Ayın kaçıncı günü olduğunu",
+        "Bir dükkânın fiyatını",
+        "Hoca'nın evini",
+        "Kaç dükkân olduğunu"
+      ],
+      "answer": 0
+    },
+    {
+      "prompt": "Hoca ne alıp satmadığını söylüyor?",
+      "options": [
+        "Ekmeği",
+        "Ayı",
+        "Elmayı",
+        "Kitabı"
+      ],
+      "answer": 1
+    },
+    {
+      "prompt": "Hoca kimin gibi cevap veriyor?",
+      "options": [
+        "Bir öğretmen gibi ders vererek",
+        "Bir çocuk gibi oyun isteyerek",
+        "Bir satıcı gibi",
+        "Bir yolcu gibi yol sorarak"
+      ],
+      "answer": 2
+    }
+  ],
+  "discussion": "Birine bugünün tarihini Türkçe nasıl sorarsın?"
+}

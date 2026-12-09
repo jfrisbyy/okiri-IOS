@@ -1,0 +1,96 @@
+{
+  "id": "id:B1:harga-sebuah-padang",
+  "language": "id",
+  "level": "B1",
+  "title": "Harga sebuah padang rumput",
+  "source": {
+    "work": "Hirvi ja hevonen",
+    "author": "Aesop, traditionally attributed; Werner Anttila, translator of the source edition",
+    "edition": "Aisopoksen satuja, Arvi A. Karisto, Hämeenlinna, 1927 · named fable",
+    "year": 1927,
+    "url": "https://www.gutenberg.org/cache/epub/74326/pg74326.txt#:~:text=HIRVI%20JA%20HEVONEN",
+    "rights": "The title leaf dates this Finnish edition to 1927 and credits Werner Anttila. The C3 catalogue records his death in 1954, identifies ancient Aesop, and states “PD-US (Gutenberg)”. The author wrote this Indonesian version from the identified fable; the edition is a Greek-tradition source, not Indonesian folklore. The catalogue flags Spain and Mexico.",
+    "rights_url": "https://www.gutenberg.org/ebooks/74326"
+  },
+  "paragraphs": [
+    "Kuda tidak menyangka bahwa sebidang padang rumput bisa membuat hidupnya berubah. Sebelumnya ia biasa datang ke sana kapan pun ia lapar. Tidak ada pintu yang harus dibuka atau orang yang harus dimintai izin. Pada suatu hari Kuda bertengkar dengan Rusa tentang siapa yang boleh makan di sana. Dalam pertengkaran itu Rusalah yang menang. Kuda terpaksa pergi mencari tempat lain.",
+    "Jalan yang ia pilih membawanya bertemu dengan seorang laki-laki. Kuda menceritakan semuanya kepadanya. Ia tidak mengeluh tentang rumput di tempat baru atau tentang jauhnya perjalanan. Yang terus ia bicarakan adalah Rusa. Mengapa Rusa boleh tinggal di sana sedangkan ia harus pergi? Semakin lama ia menceritakan penghinaan yang ia alami, semakin ingin ia kembali secepat mungkin.",
+    "Orang itu bersedia membantu, tetapi ia punya beberapa syarat. Ia perlu naik di atas punggung Kuda supaya bisa mendekati Rusa dengan pedangnya. Agar ia tidak jatuh, Kuda harus memakai pelana. Ia juga perlu mengarahkan Kuda ketika mereka berlari. Untuk itu ia harus memasang alat kendali di mulut Kuda. Bagi orang itu, syarat tersebut terdengar masuk akal. Bagaimana ia bisa membantu kalau ia tidak bisa duduk dengan aman dan memilih jalan?",
+    "Kuda mendengarkan penjelasan itu sambil terus memikirkan padang rumput yang ingin ia rebut kembali. Ia menjawab ya untuk setiap syarat. Ia tidak bertanya berapa lama pelana itu perlu dipakai. Ia juga tidak bertanya siapa yang akan melepaskan alat kendali itu kalau urusan dengan Rusa selesai. Selama ini ia selalu bebas pergi kapan saja. Ia mengira sesudah masalahnya selesai, tentu semuanya akan kembali seperti dulu.",
+    "Begitu orang itu sudah duduk dan memegang kendali, ada dua keinginan di atas satu pasang kaki depan dan satu pasang kaki belakang. Kuda ingin mengejar Rusa. Orang itu sekarang dapat menyuruhnya berjalan, berhenti, atau berbelok untuk keperluannya sendiri. Bahkan bila rumput yang diperebutkan akhirnya tersedia lagi, Kuda harus menunggu seseorang membawanya ke sana.",
+    "Dalam fabel ini, Kuda menemukan lawan yang ingin ia kalahkan, lalu memilih sendiri orang yang akan menolongnya. Ia sibuk memikirkan apa yang dapat dilakukan penolong itu kepada Rusa. Yang tidak pernah ia pikirkan sebelumnya adalah apa yang kelak dapat dilakukan orang tersebut kepadanya. Padang rumput itu hanya satu tempat di antara banyak tempat. Kebebasan memilih jalan tadinya ia bawa ke mana pun ia pergi."
+  ],
+  "glossary": [
+    {
+      "term": "padang rumput",
+      "meaning_en": "meadow"
+    },
+    {
+      "term": "rusa",
+      "meaning_en": "deer"
+    },
+    {
+      "term": "penghinaan",
+      "meaning_en": "humiliation"
+    },
+    {
+      "term": "pedang",
+      "meaning_en": "sword"
+    },
+    {
+      "term": "pelana",
+      "meaning_en": "saddle"
+    },
+    {
+      "term": "kendali",
+      "meaning_en": "reins or control"
+    },
+    {
+      "term": "merebut",
+      "meaning_en": "to win back by force"
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Apa yang paling mengganggu Kuda ketika bertemu laki-laki itu?",
+      "options": [
+        "Rusa menang dan tetap tinggal di padang yang diperebutkan.",
+        "Makanan di tempat barunya sama sekali tidak dapat dimakan.",
+        "Ia tidak tahu cara mencapai padang rumput itu lagi.",
+        "Laki-laki itu melarangnya mencari tempat lain."
+      ],
+      "answer": 0
+    },
+    {
+      "prompt": "Untuk apa laki-laki itu meminta alat kendali?",
+      "options": [
+        "Untuk mengikat Rusa di padang rumput yang lama",
+        "Untuk mengarahkan Kuda ketika ia berada di atas punggungnya",
+        "Untuk membawa lebih banyak rumput sekaligus",
+        "Untuk menggantung pedangnya di bawah pelana"
+      ],
+      "answer": 1
+    },
+    {
+      "prompt": "Hal apa yang tidak ditanyakan Kuda saat menyetujui syarat?",
+      "options": [
+        "Apakah laki-laki itu ingin memakai pedang",
+        "Di mana laki-laki itu akan duduk",
+        "Siapa yang akan melepas alat kendali sesudah urusannya selesai",
+        "Siapa lawan yang akan mereka dekati"
+      ],
+      "answer": 2
+    },
+    {
+      "prompt": "Apa yang akhirnya lebih sulit bagi Kuda?",
+      "options": [
+        "Mengingat apa yang ia inginkan sejak awal",
+        "Mengetahui di mana Rusa mencari makan",
+        "Menemukan seseorang yang bersedia menolongnya",
+        "Memilih sendiri kapan ia akan pergi"
+      ],
+      "answer": 3
+    }
+  ],
+  "discussion": "Sebelum menyetujui bantuan, bagaimana kamu membedakan syarat yang perlu dari syarat yang akan merugikanmu nanti?"
+}

@@ -1,0 +1,96 @@
+{
+  "id": "id:B1:suara-dalam-pohon",
+  "language": "id",
+  "level": "B1",
+  "title": "Suara dari dalam pohon",
+  "source": {
+    "work": "Djonaha, the disputed fields and the voice in the tree, Batak tale",
+    "author": "Traditional tale; recorded by C. M. Pleyte",
+    "edition": "Bataksche vertellingen, Amsterdam, 1894 · printed p. 211",
+    "year": 1894,
+    "url": "https://archive.org/details/batakschevertel00tuukgoog/page/n229/mode/1up",
+    "rights": "The digitization metadata says “NOT_IN_COPYRIGHT”. The digitized 1894 edition identifies compiler Cornelis Marinus Pleyte (1863–1917). Original Indonesian retelling of the indicated episode. US text evidence only.",
+    "rights_url": "https://archive.org/metadata/batakschevertel00tuukgoog"
+  },
+  "paragraphs": [
+    "Bunyi logam terdengar dari depan rumah Djonaha. Orang-orang yang sedang bekerja meninggalkan pekerjaan mereka sebentar. Kalau Djonaha memanggil, tentu ia punya sesuatu yang penting untuk disampaikan. Namun pada pagi itu ia tidak memberi perintah. Ia justru menawarkan pertukaran yang menurutnya akan menguntungkan orang-orang di desanya.",
+    "“Di sebelah sana masih ada tanah yang belum pernah ditanami,” katanya. “Coba bayangkan hasilnya kalau kalian mulai mengerjakannya. Untuk apa bertahan di ladang lama kalau hasil ladang baru mungkin jauh lebih besar? Kalau kalian pindah ke tempat baru itu, biar aku saja yang memakai ladang lama.” Sebagian orang saling memandang. Mereka tahu berapa banyak pekerjaan yang diperlukan sebelum tanah baru bisa memberi hasil. Tetapi Djonaha pandai meyakinkan orang. Akhirnya mereka sepakat untuk mencoba.",
+    "Hasilnya berbeda dari yang mereka harapkan. Mereka pun datang meminta ladang lama mereka kembali. Percakapan berlangsung lama tanpa ada yang mau mengalah. Djonaha kemudian mengusulkan agar mereka bertanya kepada roh yang, menurut cerita, tinggal di sebatang pohon dekat tempat orang biasa mandi. Mereka memilih hari untuk datang bersama, supaya semua bisa mendengar jawaban yang sama.",
+    "Sebelum hari itu tiba, Djonaha menemui ibunya. Ia memintanya naik ke pohon itu dan bersembunyi. Jadi ketika orang-orang datang dan bertanya siapa yang berhak atas ladang tersebut, terdengarlah suara yang jelas dari antara daun. Ladang itu milik Djonaha, katanya.",
+    "Seorang kepala desa lain mendengar keputusan itu. Ia tahu betapa banyak orang yang telah bekerja di ladang tersebut. “Kalau pohon ini memberi keputusan yang tidak adil,” katanya, “untuk apa kita mempertahankannya?” Orang-orang segera mengambil kapak. Ketika batang pohon mulai berbunyi karena dipukul, Djonaha tak sanggup lagi berpura-pura tenang. Di dalam pohon bukan hanya ada jawaban yang sudah ia siapkan. Di sana ada ibunya.",
+    "“Berhenti dulu! Ibuku masih di atas,” serunya. Ia berjanji akan membayar denda dan menyediakan makanan kalau mereka membiarkan ibunya turun dengan selamat. Orang-orang berhenti menebang. Sesudah Djonaha mengakui apa yang telah ia lakukan, mereka makan bersama dan setiap pemilik menerima kembali bagiannya. Kali ini orang-orang tidak perlu menunggu suara lain untuk mengetahui keputusan akhirnya. Besok mereka dapat kembali ke ladang masing-masing dan bekerja di sana seperti sebelum pertukaran itu terjadi. Tak ada lagi yang harus menyerahkan hasil kerjanya kepada Djonaha."
+  ],
+  "glossary": [
+    {
+      "term": "ladang",
+      "meaning_en": "field for growing crops"
+    },
+    {
+      "term": "roh",
+      "meaning_en": "spirit in the story"
+    },
+    {
+      "term": "kapak",
+      "meaning_en": "axe"
+    },
+    {
+      "term": "batang",
+      "meaning_en": "tree trunk"
+    },
+    {
+      "term": "menebang",
+      "meaning_en": "to fell a tree"
+    },
+    {
+      "term": "denda",
+      "meaning_en": "fine payable for wrongdoing"
+    },
+    {
+      "term": "logam",
+      "meaning_en": "metal"
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Mengapa warga mula-mula bersedia menukar ladang?",
+      "options": [
+        "Seorang kepala desa sudah menyatakan ladang mereka milik Djonaha.",
+        "Djonaha meyakinkan mereka bahwa ladang baru mungkin memberi hasil lebih banyak.",
+        "Ibu Djonaha menjanjikan makanan kalau mereka pindah.",
+        "Tanah lama sudah tidak dapat ditanami sama sekali."
+      ],
+      "answer": 1
+    },
+    {
+      "prompt": "Mengapa warga memilih hari untuk datang ke pohon bersama?",
+      "options": [
+        "Supaya semua bisa mulai menebang bersama",
+        "Supaya ibu Djonaha sempat menyiapkan hidangan",
+        "Supaya semua mendengar jawaban yang sama",
+        "Supaya kepala desa tidak dapat datang ke sana"
+      ],
+      "answer": 2
+    },
+    {
+      "prompt": "Apa yang membuat Djonaha mengaku?",
+      "options": [
+        "Ia mendengar suara yang berbeda dari kesepakatan.",
+        "Ia melihat bahwa ladang baru memberi hasil baik.",
+        "Ia mendengar warga membatalkan pertukaran sejak awal.",
+        "Ia takut ibunya terluka jika pohon itu tumbang."
+      ],
+      "answer": 3
+    },
+    {
+      "prompt": "Apa yang berubah pada akhir cerita?",
+      "options": [
+        "Setiap orang mendapat kembali bagian ladangnya.",
+        "Djonaha mendapat kedua ladang dengan membayar denda.",
+        "Ibu Djonaha menjadi pemilik ladang baru.",
+        "Keputusan tentang ladang ditunda sampai panen."
+      ],
+      "answer": 0
+    }
+  ],
+  "discussion": "Bagaimana warga bisa memeriksa sebuah keputusan bila orang yang mengusulkan cara memeriksanya juga mendapat keuntungan?"
+}

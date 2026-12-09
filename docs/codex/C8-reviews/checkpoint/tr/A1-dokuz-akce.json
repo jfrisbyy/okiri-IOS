@@ -1,0 +1,85 @@
+{
+  "id": "tr:A1:dokuz-akce",
+  "language": "tr",
+  "level": "A1",
+  "title": "Dokuz akçe yeter mi?",
+  "source": {
+    "work": "The Pleasantries of Cogia Nasr Eddin Efendi — The nine coins in a dream",
+    "author": "Traditional Nasreddin Hoca tale; source translation by George Borrow",
+    "edition": "The Turkish Jester, Ipswich, 1884; 1924 Norwich text, anecdote beginning “One night the Cogia dreamt that he was given nine aspres, whereupon the Cogia said, 'O now…”",
+    "year": 1884,
+    "url": "https://www.gutenberg.org/cache/epub/16244/pg16244.txt#:~:text=One%20night%20the%20Cogia%20dreamt%20that%20he%20was%20given%20nine%20aspres%2C%20whereupon%20the%20Cogia%20said%2C%20%27O%20now",
+    "rights": "The online edition states “Public domain in the USA.” It transcribes the 1924 Norwich edition and reproduces the 1884 Ipswich title page. Traditional Turkish anecdote, printed in an English translation by George Borrow (1803–1881); this is a new Turkish retelling.",
+    "rights_url": "https://www.gutenberg.org/ebooks/16244"
+  },
+  "paragraphs": [
+    "Nasreddin Hoca gece evinde uyuyor. Rüyasında biri geliyor. Adam elini açıyor. Avucunda küçük paralar var. Hoca onları sayıyor. Bir, iki, üç... Sonunda dokuz akçe görüyor. Adam bütün paraları Hoca'ya veriyor. Hoca elindeki paraya bakıyor ama hemen gitmiyor.",
+    "“Bir tane daha verir misin?” diye soruyor. “O zaman on akçem olur.” Sonra biraz daha düşünüyor. “Hayır, bir dakika! Bir tane daha iyi olur. Bana on bir akçe ver.” İki kişi konuşmaya başlıyor. Biri dokuz diyor, öbürü on bir istiyor.",
+    "Tam o sırada Hoca uyanıyor. Odasında kimse yok. Önce sağ eline, sonra sol eline bakıyor. Ne dokuz akçe var ne de bir. Hoca yatağında doğruluyor. Bu kez ne istediğini biliyor. Yeniden gözlerini kapatıyor, iki elini uzatıyor. “Peki peki,” diyor usulca. “Dokuz da olur. Sen dokuzu ver!”"
+  ],
+  "glossary": [
+    {
+      "term": "akçe",
+      "meaning_en": "an old coin"
+    },
+    {
+      "term": "rüyasında",
+      "meaning_en": "in his dream"
+    },
+    {
+      "term": "avucunda",
+      "meaning_en": "in his palm"
+    },
+    {
+      "term": "uzatıyor",
+      "meaning_en": "holds out"
+    },
+    {
+      "term": "usulca",
+      "meaning_en": "softly"
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Hoca paraları nerede görüyor?",
+      "options": [
+        "Yolda",
+        "Bahçede",
+        "Rüyasında",
+        "Dükkânda"
+      ],
+      "answer": 2
+    },
+    {
+      "prompt": "Adam ilk önce kaç akçe veriyor?",
+      "options": [
+        "On",
+        "On bir",
+        "Bir",
+        "Dokuz"
+      ],
+      "answer": 3
+    },
+    {
+      "prompt": "Hoca uyanınca ne yapıyor?",
+      "options": [
+        "Ellerine bakıyor.",
+        "Kapıyı açıyor.",
+        "Pazara gidiyor.",
+        "Adama para veriyor."
+      ],
+      "answer": 0
+    },
+    {
+      "prompt": "Hoca sonunda kaç akçe istiyor?",
+      "options": [
+        "On iki",
+        "Dokuz",
+        "Yirmi",
+        "Bir"
+      ],
+      "answer": 1
+    }
+  ],
+  "discussion": "Adama bir cümle söyleyebilirsin. Ne söylersin?"
+}

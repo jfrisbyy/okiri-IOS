@@ -1,0 +1,92 @@
+{
+  "id": "fr:B1:petits-cailloux",
+  "language": "fr",
+  "level": "B1",
+  "title": "Les poches du Petit Poucet",
+  "source": {
+    "work": "Le petit Pouçet",
+    "author": "Charles Perrault (1628–1703)",
+    "edition": "Perrault’s Popular Tales, edited from the original editions by Andrew Lang. Oxford, Clarendon Press, 1888. Project Gutenberg 33931 reproduces that edition via a later reprint.",
+    "year": 1888,
+    "url": "https://www.gutenberg.org/cache/epub/33931/pg33931-images.html#poucet",
+    "rights": "The verified Oxford imprint is 1888. Perrault died in 1703 and historical editor Lang in 1912. The catalogue says “Public domain in the USA.” The new narration draws only on the historical plot, not images or later reprint matter.",
+    "rights_url": "https://www.gutenberg.org/ebooks/33931"
+  },
+  "paragraphs": [
+    "On aurait pu écouter longtemps les conversations de cette famille sans entendre la voix de son plus jeune enfant. Le garçon était si petit à sa naissance qu’on l’avait appelé le Petit Poucet. Ses six frères parlaient généralement avant lui. Dans cette maison où il fallait déjà partager tout le reste, personne ne s’inquiétait de lui laisser une part de la conversation. On avait fini par confondre son silence avec une absence d’idées.",
+    "Un soir, alors que les enfants étaient censés dormir, Poucet entendit la voix de son père. Il se leva sans bruit et se cacha près du lieu où parlaient ses parents. La famille n’avait presque plus rien à manger. Le père proposait de conduire les sept garçons dans les bois et de s’éloigner sans eux. Il disait ne plus pouvoir les regarder souffrir de la faim. La mère ne supportait pas l’idée de les abandonner. Pourtant, après une longue et douloureuse discussion, elle finit par accepter.",
+    "Poucet retourna auprès de ses frères. Il ne les réveilla pas pour leur répéter la conversation. Il avait déjà compris que se souvenir des paroles de son père ne suffirait pas à les protéger. Avant le départ du lendemain, il se rendit au bord d’un ruisseau. Il choisit de petits cailloux blancs et en remplit ses poches.",
+    "Dans la forêt, il marcha derrière les autres. À mesure que le groupe avançait, il laissait tomber une pierre. Il n’essayait pas de retenir le nom des arbres, ni de compter les chemins qui tournaient à droite. Toutes ces choses risquaient de se ressembler dans l’obscurité. Les cailloux, en revanche, dessineraient le même chemin au retour.",
+    "Un peu plus tard, les garçons s’aperçurent qu’il n’y avait plus d’adultes autour d’eux. Leurs appels restèrent sans réponse. Pour les plus grands, la forêt semblait désormais immense. Poucet leur demanda simplement de le suivre. D’un caillou au suivant, ils s’approchèrent de la maison.",
+    "Avant d’entrer, ils entendirent leur mère regretter à voix haute leur absence. Ils répondirent tous ensemble de l’autre côté de la porte. Cette première fois, les sept frères rentrèrent sans qu’il en manque un seul. Pour y parvenir, ils avaient dû, pendant toute une soirée, laisser le plus petit d’entre eux marcher devant."
+  ],
+  "glossary": [
+    {
+      "term": "se leva",
+      "meaning_en": "got up"
+    },
+    {
+      "term": "souffrir de la faim",
+      "meaning_en": "suffer from hunger"
+    },
+    {
+      "term": "ruisseau",
+      "meaning_en": "stream"
+    },
+    {
+      "term": "cailloux",
+      "meaning_en": "pebbles"
+    },
+    {
+      "term": "obscurité",
+      "meaning_en": "darkness"
+    },
+    {
+      "term": "en revanche",
+      "meaning_en": "on the other hand"
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Pourquoi la famille juge-t-elle mal les capacités de Poucet ?",
+      "options": [
+        "Il oublie toujours le chemin de la maison.",
+        "Il refuse de partager son repas.",
+        "Ses frères ont déjà étudié en ville.",
+        "Elle prend son silence pour un manque d’idées."
+      ],
+      "answer": 3
+    },
+    {
+      "prompt": "Que fait Poucet après avoir entendu ses parents ?",
+      "options": [
+        "Il prépare un moyen de retrouver le chemin.",
+        "Il raconte immédiatement tout à ses frères.",
+        "Il réveille sa mère pour discuter.",
+        "Il quitte la maison avec ses frères dans la nuit."
+      ],
+      "answer": 0
+    },
+    {
+      "prompt": "Pourquoi choisit-il de laisser des pierres ?",
+      "options": [
+        "Il veut gagner un concours entre les frères.",
+        "Elles indiquent le chemin même si les arbres se ressemblent.",
+        "Il pense pouvoir acheter du pain avec elles.",
+        "Il veut empêcher son père d’entrer dans la forêt."
+      ],
+      "answer": 1
+    },
+    {
+      "prompt": "Comment les parents découvrent-ils que les enfants sont revenus ?",
+      "options": [
+        "Ils trouvent les poches de Poucet dans la cuisine.",
+        "Un bûcheron vient les prévenir.",
+        "Les garçons répondent de l’autre côté de la porte.",
+        "Ils voient au loin une lumière dans la forêt."
+      ],
+      "answer": 2
+    }
+  ],
+  "discussion": "Quand une personne parle peu dans un groupe, qu’est-ce qui peut lui donner la possibilité de montrer son idée ?"
+}

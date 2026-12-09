@@ -1,0 +1,96 @@
+{
+  "id": "id:B1:tiga-kali-ke-sungai",
+  "language": "id",
+  "level": "B1",
+  "title": "Tiga perjalanan melewati sungai",
+  "source": {
+    "work": "Kaupustelijan aasi",
+    "author": "Aesop, traditionally attributed; Werner Anttila, translator of the source edition",
+    "edition": "Aisopoksen satuja, Arvi A. Karisto, Hämeenlinna, 1927 · named fable",
+    "year": 1927,
+    "url": "https://www.gutenberg.org/cache/epub/74326/pg74326.txt#:~:text=KAUPUSTELIJAN%20AASI",
+    "rights": "The title leaf dates this Finnish edition to 1927 and credits Werner Anttila. The C3 catalogue records his death in 1954, identifies ancient Aesop, and states “PD-US (Gutenberg)”. The author wrote this Indonesian version from the identified fable; the edition is a Greek-tradition source, not Indonesian folklore. The catalogue flags Spain and Mexico.",
+    "rights_url": "https://www.gutenberg.org/ebooks/74326"
+  },
+  "paragraphs": [
+    "Pedagang itu sudah selesai membeli garam ketika ia mulai mengikat keranjang di kedua sisi punggung keledainya. Mereka masih harus melewati sebuah sungai sebelum sampai di rumah. Bagi pedagang, garam di dalam keranjang adalah barang yang hendak dijual. Bagi keledai, garam itu terutama berarti beban berat yang harus ia bawa sepanjang jalan.",
+    "Pada perjalanan pertama, keledai terpeleset ketika menyeberang. Untuk beberapa saat ia kesulitan berdiri. Air masuk ke dalam keranjang dan sebagian besar garam pun larut. Saat keledai akhirnya bisa melangkah lagi, ia terkejut. Beban di punggungnya kini terasa jauh lebih ringan. Tidak ada yang membantunya mengangkat keranjang, dan pedagang juga tidak berhenti untuk mengambil barang. Apa pun yang membuat garam itu hilang pasti ada hubungannya dengan air sungai.",
+    "Pedagang melihat berapa sedikit garam yang tersisa. Ia tidak mungkin pulang dengan barang sesedikit itu, jadi ia mengajak keledai kembali ke tempat ia membeli garam. Kali ini ia membeli lebih banyak. Ketika mereka tiba kembali di sungai, keledai masih ingat bagaimana rasanya berjalan setelah terjatuh tadi. Ia tidak menunggu kakinya terpeleset lagi. Dengan sengaja ia menjatuhkan diri ke dalam air. Ketika berhasil berdiri, ia mengeluarkan suara gembira. Sekali lagi, cara itu berhasil.",
+    "Barangkali keledai mengira pedagang hanya melihat hewan yang kurang hati-hati. Sebenarnya orang itu memperhatikan perbedaan antara dua kejadian tadi. Pada perjalanan pertama, keledainya berusaha keras untuk berdiri kembali. Pada perjalanan kedua, ia kelihatan justru menunggu kesempatan untuk jatuh. Mereka kembali lagi untuk membeli barang, tetapi kini pedagang memilih barang yang berbeda.",
+    "Ia mengisi keranjang dengan spons. Barang baru itu ringan ketika kering, sehingga perjalanan menuju sungai terasa lebih mudah. Keledai mungkin bisa lewat begitu saja. Namun ketika sampai di air, ia mengulangi cara yang sebelumnya sudah dua kali mengurangi bebannya. Kali ini air tidak membawa isi keranjang pergi. Air justru masuk ke dalam spons dan tetap berada di sana ketika keledai berdiri kembali.",
+    "Dari tepi sungai sampai ke rumah, keledai harus berjalan dengan beban yang jauh lebih berat. Tempatnya sama, airnya sama, dan gerakan yang ia lakukan juga sama. Ada satu hal yang ia lupa periksa: apa yang sebenarnya ia bawa di dalam keranjangnya kali ini. Kesalahan itu terasa di punggungnya sepanjang sisa perjalanan."
+  ],
+  "glossary": [
+    {
+      "term": "garam",
+      "meaning_en": "salt"
+    },
+    {
+      "term": "keranjang",
+      "meaning_en": "basket"
+    },
+    {
+      "term": "keledai",
+      "meaning_en": "donkey"
+    },
+    {
+      "term": "beban",
+      "meaning_en": "load"
+    },
+    {
+      "term": "terpeleset",
+      "meaning_en": "to slip"
+    },
+    {
+      "term": "larut",
+      "meaning_en": "to dissolve"
+    },
+    {
+      "term": "spons",
+      "meaning_en": "sponge"
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Apa yang terjadi tanpa disengaja pada perjalanan pertama?",
+      "options": [
+        "Keledai terpeleset saat menyeberangi sungai.",
+        "Pedagang mengisi keranjang dengan spons.",
+        "Keledai memutus tali pengikat keranjang.",
+        "Pedagang menjual garam di tepi sungai."
+      ],
+      "answer": 0
+    },
+    {
+      "prompt": "Mengapa pedagang kembali membeli garam setelah perjalanan pertama?",
+      "options": [
+        "Ia ingin memenuhi pesanan baru dari rumah.",
+        "Garam yang tersisa terlalu sedikit untuk dibawa pulang.",
+        "Ia ingin mengajari keledai berjalan lebih lambat.",
+        "Keranjang yang pertama sudah tidak bisa dipakai."
+      ],
+      "answer": 1
+    },
+    {
+      "prompt": "Apa yang ditangkap pedagang dari perjalanan kedua?",
+      "options": [
+        "Keledainya takut pada jembatan.",
+        "Garam yang kedua lebih sulit larut.",
+        "Keledainya sengaja menjatuhkan diri.",
+        "Ia memilih jalan yang salah."
+      ],
+      "answer": 2
+    },
+    {
+      "prompt": "Apa yang membuat hasil perjalanan terakhir berbeda?",
+      "options": [
+        "Air di sungai tiba-tiba menjadi lebih dalam.",
+        "Keledai berhenti sebelum mencapai sungai.",
+        "Pedagang melepaskan keranjang pada saat terakhir.",
+        "Spons menyimpan air sementara garam larut."
+      ],
+      "answer": 3
+    }
+  ],
+  "discussion": "Apa yang sebaiknya diperiksa sebelum menggunakan kembali cara yang pernah berhasil?"
+}

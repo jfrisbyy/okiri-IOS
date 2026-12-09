@@ -1,0 +1,96 @@
+{
+  "id": "fr:B1:cent-ans-plus-tard",
+  "language": "fr",
+  "level": "B1",
+  "title": "Le château qui reprend son souffle",
+  "source": {
+    "work": "La belle au bois dormant, première partie",
+    "author": "Charles Perrault (1628–1703)",
+    "edition": "Perrault’s Popular Tales, edited from the original editions by Andrew Lang. Oxford, Clarendon Press, 1888. Project Gutenberg 33931 reproduces that edition via a later reprint.",
+    "year": 1888,
+    "url": "https://www.gutenberg.org/cache/epub/33931/pg33931-images.html#belle",
+    "rights": "The verified Oxford imprint is 1888. Perrault died in 1703 and historical editor Lang in 1912. The catalogue says “Public domain in the USA.” The new narration draws only on the historical plot, not images or later reprint matter.",
+    "rights_url": "https://www.gutenberg.org/ebooks/33931"
+  },
+  "paragraphs": [
+    "Au baptême d’une princesse, on avait préparé une place pour chacune des fées que l’on croyait encore en vie. Le roi avait même fait fabriquer de beaux couverts pour ses invitées. Personne ne s’attendait donc à voir entrer une très vieille fée que l’on n’avait pas vue depuis des années. On lui apporta une chaise, mais il n’y avait plus de beau couvert pour elle. Elle comprit cette différence comme une insulte.",
+    "Les premières fées offrirent à la petite fille de beaux dons. Quand vint le tour de la vieille invitée, sa promesse fit taire toute la salle : un jour, la princesse se piquerait la main et en mourrait. Heureusement, une jeune fée n’avait pas encore parlé. Elle ne pouvait pas effacer entièrement les paroles déjà prononcées, mais elle pouvait en changer la fin. La princesse dormirait cent ans. Alors, elle se réveillerait.",
+    "Le roi voulut protéger son enfant en interdisant les fuseaux dans tout son royaume. Des années plus tard, sa fille monta pourtant dans une petite pièce au sommet d’une tour. Une vieille femme, qui ne connaissait pas l’interdiction, travaillait avec un de ces objets. Curieuse, la princesse voulut essayer à son tour. Elle se piqua et tomba, sans un bruit.",
+    "La jeune fée revint. Que trouverait la princesse à son réveil si tous ceux qu’elle connaissait avaient disparu ? Elle endormit les gens du château, jusqu’aux cuisiniers et aux petits chiens. Le roi et la reine quittèrent ensuite les lieux. Des arbres poussèrent si près les uns des autres que le chemin disparut.",
+    "Cent ans plus tard, un prince aperçut des tours au-dessus des arbres. Il entendit plusieurs explications étranges avant de rencontrer un vieil homme qui lui parla de la princesse. Lorsqu’il se présenta à l’entrée du bois, les branches s’écartèrent devant lui. Dans le château silencieux, il passa devant des gens immobiles, comme arrêtés au milieu d’un geste.",
+    "Enfin, il trouva la princesse. Il s’approcha et tomba à genoux. À cet instant précis, les cent années promises étaient terminées : la princesse ouvrit les yeux. Elle avait sans doute eu plus de temps que lui pour préparer ses premières paroles, car le prince, lui, ne savait plus très bien quoi dire. En bas, la cuisine reprenait vie. Après un sommeil aussi long, il était grand temps de passer à table."
+  ],
+  "glossary": [
+    {
+      "term": "baptême",
+      "meaning_en": "baptism"
+    },
+    {
+      "term": "couverts",
+      "meaning_en": "cutlery"
+    },
+    {
+      "term": "dons",
+      "meaning_en": "gifts"
+    },
+    {
+      "term": "se piquerait",
+      "meaning_en": "would prick herself"
+    },
+    {
+      "term": "fuseaux",
+      "meaning_en": "spindles for spinning thread"
+    },
+    {
+      "term": "royaume",
+      "meaning_en": "kingdom"
+    },
+    {
+      "term": "à genoux",
+      "meaning_en": "on his knees"
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Pourquoi la vieille fée se sent-elle mal reçue ?",
+      "options": [
+        "On lui interdit d’entrer dans la salle.",
+        "La princesse refuse de lui sourire.",
+        "Sa place n’a pas le même couvert que les autres.",
+        "Un cuisinier renverse son assiette."
+      ],
+      "answer": 2
+    },
+    {
+      "prompt": "Que peut encore changer la jeune fée ?",
+      "options": [
+        "La princesse ne touchera jamais le fuseau.",
+        "Les cent années deviennent une seule nuit.",
+        "La vieille fée doit quitter le royaume.",
+        "La mort annoncée devient un long sommeil."
+      ],
+      "answer": 3
+    },
+    {
+      "prompt": "Pourquoi les gens du château sont-ils aussi endormis ?",
+      "options": [
+        "Pour que la princesse retrouve des visages familiers à son réveil.",
+        "Pour cacher au roi l’accident de sa fille.",
+        "Pour faire croire au prince que le château est vide.",
+        "Pour empêcher les cuisiniers de parler à la vieille fée."
+      ],
+      "answer": 0
+    },
+    {
+      "prompt": "Que se passe-t-il au moment où la princesse ouvre les yeux ?",
+      "options": [
+        "Le roi détruit le dernier fuseau du pays.",
+        "Le délai annoncé prend fin et le prince est près d’elle.",
+        "La vieille femme lui présente ses excuses.",
+        "Le prince vient de l’embrasser pour la réveiller."
+      ],
+      "answer": 1
+    }
+  ],
+  "discussion": "Si tu pouvais montrer notre époque à une personne qui a dormi cent ans, par quoi commencerais-tu ?"
+}

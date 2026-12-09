@@ -79,4 +79,27 @@ create trigger classrooms_update_guard
   before update on public.classrooms
   for each row execute function public.guard_classroom_update();
 
+-- Replace 0048's empty lifecycle feed so current roster grants resolve against
+-- the exact class and version. For active classes, grant windows may begin no
+-- earlier than activation, including when activation was delayed into term.
+create or replace view school.roster_class_lifecycle as
+select id as class_id,
+       organization_id as org_id,
+       target_language,
+       case lifecycle_state
+         when 'active' then 'active'
+         when 'archived' then 'archived'
+         else 'reconciling'
+       end as status,
+       case when lifecycle_state = 'active'
+         then greatest(term_starts_at, lifecycle_effective_at)
+         else term_starts_at
+       end as term_start,
+       term_ends_at as term_end,
+       policy_revision::text
+from public.classrooms;
+
+revoke all on school.roster_class_lifecycle from public, anon, authenticated;
+grant select on school.roster_class_lifecycle to service_role;
+
 commit;

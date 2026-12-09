@@ -9,6 +9,10 @@ begin
   assert not has_table_privilege('authenticated', 'public.classrooms', 'SELECT');
   assert has_table_privilege('service_role', 'public.classrooms', 'SELECT');
   assert not has_table_privilege('service_role', 'public.classrooms', 'DELETE');
+  assert not has_table_privilege('authenticated', 'school.roster_class_lifecycle', 'SELECT');
+  assert has_table_privilege('service_role', 'school.roster_class_lifecycle', 'SELECT');
+  assert (select status = 'active' and policy_revision = '1'
+          from school.roster_class_lifecycle where class_id = class_a);
   assert (select target_language = 'fr' and not news_enabled and lifecycle_state = 'active'
           from public.classrooms where id = class_a);
   assert (select target_language = 'fr' and news_enabled and lifecycle_state = 'active'
@@ -16,10 +20,14 @@ begin
 
   update public.classrooms set lifecycle_state = 'archiving' where id = class_a
   returning lifecycle_effective_at into archived_at;
+  assert (select status = 'reconciling' and policy_revision = '2'
+          from school.roster_class_lifecycle where class_id = class_a);
   assert (select lifecycle_state = 'archiving' and policy_revision = 2 from public.classrooms where id = class_a);
   assert (select lifecycle_state = 'active' and policy_revision = 1 from public.classrooms where id = class_b);
 
   update public.classrooms set lifecycle_state = 'archived' where id = class_a;
+  assert (select status = 'archived' and policy_revision = '3'
+          from school.roster_class_lifecycle where class_id = class_a);
   assert (select lifecycle_effective_at >= archived_at and policy_revision = 3 from public.classrooms where id = class_a);
 
   begin

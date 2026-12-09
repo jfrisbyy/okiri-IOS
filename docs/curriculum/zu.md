@@ -11,6 +11,27 @@ translation of the French map. Claude drafted it from reference grammars, genera
 the attested forms listed below; no native speaker or isiZulu linguist has reviewed it, and it
 says so concept by concept.
 
+**Revision (9 Dec 2026, session 8).** Completeness pass against the checklist in
+`docs/curriculum/notes/README.md` §5 (teaching notes in `docs/curriculum/notes/zu.md`).
+Eighteen concepts added; no id renamed, deleted or re-levelled. AI-written; no native-speaker
+review is assumed or promised.
+- A1 grammar: `descriptive-copulative-zu` (G1: predicative adjectives and relatives, and the
+  se- locative copulative for being at a place).
+- A2 grammar: `negative-indefinites-zu` (G9), `prohibitions-musa-zu` (G11: don't was only at
+  B2 inside `negative-moods-full`), `similarity-njenga-zu` (G13: equality),
+  `numerals-above-five-and-ordinals-zu` (G14), `locative-adverbs-kwa-zu` (G15),
+  `duration-and-frequency-zu` (G16), `instrumental-nga-zu` (means, language and manner),
+  `word-division-and-spelling-zu` (S1, S2: conjunctive writing, capitals and hyphens).
+- A2 pronunciation: `syllabic-nasals-and-prenasalised-zu` (P1).
+- B1 grammar: `auxiliary-deficient-verbs-zu` (G8 habitual, G24), `subject-inversion-and-topic-zu`
+  (G25 before the C1 clefts), `reduplication-zu` and `diminutive-and-feminine-suffixes-zu`
+  (G26), `discourse-particles-zu` (G27). B1 register: `euphemisms-and-taboo-topics-zu` (R4
+  before C1).
+- B2 grammar: `oblique-and-possessive-relatives-zu` (G19: object, place and whose relatives),
+  `reversive-and-other-extensions-zu` (G22).
+Counts below are updated: 215 concepts, 197 counted for level-up. Level tables carry a row for
+each addition; their example forms are labels, mostly [I].
+
 **Launch level.** Written for **full launch level** (no beta label, content as immersive as French
 or Spanish), the level the owner asked about on 8 December 2026. Whether isiZulu launches at that
 level is an owner decision; `docs/languages/zu.md` gives the evidence and the gaps.
@@ -123,13 +144,13 @@ The South African school curricula (CAPS FAL and SAL) are the nearest graded des
 
 | | A1 | A2 | B1 | B2 | C1 | C2 | Total |
 |---|---|---|---|---|---|---|---|
-| Grammar | 22 | 18 | 14 | 7 | 2 | 3 | 66 |
+| Grammar | 23 | 26 | 19 | 9 | 2 | 3 | 82 |
 | Vocabulary | 15 | 9 | 7 | 6 | 4 | 2 | 43 |
-| Pronunciation | 7 | 3 | 2 | 2 | 1 | 2 | 17 |
+| Pronunciation | 7 | 4 | 2 | 2 | 1 | 2 | 18 |
 | Phrasing | 5 | 5 | 11 | 10 | 9 | 7 | 47 |
-| Register | 3 | 4 | 3 | 4 | 7 | 3 | 24 |
-| **All concepts** | 52 | 39 | 37 | 29 | 23 | 17 | 197 |
-| **Counted for level-up** (excluding pronunciation, D8) | 45 | 36 | 35 | 27 | 22 | 15 | 180 |
+| Register | 3 | 4 | 4 | 4 | 7 | 3 | 25 |
+| **All concepts** | 53 | 48 | 43 | 31 | 23 | 17 | 215 |
+| **Counted for level-up** (excluding pronunciation, D8) | 46 | 44 | 41 | 29 | 22 | 15 | 197 |
 
 | | A1 | A2 | B1 | B2 | C1 | C2 |
 |---|---|---|---|---|---|---|
@@ -137,7 +158,7 @@ The South African school curricula (CAPS FAL and SAL) are the nearest graded des
 | **Receptive vocabulary target, cumulative lemmas** (planning numbers, not measured) | ~1,000 | ~2,000 | ~3,000 | ~5,000 | ~7,000+ | ~10,000+ |
 | **Feed media the learner can follow** | Learner-directed isiZulu (Zulu Lessons with Thando, Zamani Zulu), children's songs, slow family vlogs | Vlogs, cooking, simple interviews, gospel and slow songs with lyrics | Ukhozi FM TV talk, SABC Izindaba read clearly, simple drama | TV news, Mzansi Magic dramas, podcasts, sport talk | Sketch comedy (MDM Sketch Comedy), maskandi lyrics, talk radio | Anything: izibongo, rural speech, parliament, wordplay-heavy comedy |
 
-**Total:** 197 concepts. Grammar is front-loaded, as in the Swahili and Somali maps:
+**Total:** 215 concepts (197 before the 9 December revision). Grammar is front-loaded, as in the Swahili and Somali maps:
 - **A1–B1** carry the noun classes and agreement, the concords, the main tenses and moods, the
   extensions, possessives, locatives, relatives and the participial.
 - **B2 and up** lean on register, news style, culture and phrasing *(judgement)*.
@@ -170,8 +191,8 @@ The South African school curricula (CAPS FAL and SAL) are the nearest graded des
 - people: strangers addressed as *baba*, *mama*, *gogo*, *bhuti*, *sisi* by age;
 - for urban heritage learners: a family visit, a wedding, a family WhatsApp group.
 
-**Concepts (52)**
-- Grammar (22): `noun-classes-intro-zu`, `augment-and-vocative-zu`, `personal-pronouns-zu`, `subject-concords-zu`, `present-tense-ya-long-form`, `copulative-ngu-yi`, `negation-present-a-i`, `existential-kukhona-akukho`, `yes-no-questions-zu`, `question-words-zu`, `possessive-pronouns-zu`, `demonstratives-zu`, `adjectives-concord-intro`, `having-na`, `locative-e-ini`, `future-zo`, `recent-past-ile`, `imperative-zu`, `infinitive-uku`, `object-concord-chunks`, `numbers-with-nouns-zu`, `conjunctions-na-futhi-kodwa`
+**Concepts (53)**
+- Grammar (23): `noun-classes-intro-zu`, `augment-and-vocative-zu`, `personal-pronouns-zu`, `subject-concords-zu`, `present-tense-ya-long-form`, `copulative-ngu-yi`, `negation-present-a-i`, `existential-kukhona-akukho`, `yes-no-questions-zu`, `question-words-zu`, `possessive-pronouns-zu`, `demonstratives-zu`, `adjectives-concord-intro`, `having-na`, `locative-e-ini`, `future-zo`, `recent-past-ile`, `imperative-zu`, `infinitive-uku`, `object-concord-chunks`, `numbers-with-nouns-zu`, `conjunctions-na-futhi-kodwa`, `descriptive-copulative-zu`
 - Vocabulary (15): `everyday-vocab`, `numbers-time`, `family-vocab`, `food-drink-vocab`, `home-vocab`, `colors-vocab`, `body-vocab`, `clothing-vocab`, `weather-vocab`, `places-town-vocab`, `directions-vocab`, `jobs-vocab`, `days-months-seasons`, `common-adjectives`, `common-verbs`
 - Pronunciation (7): `alphabet-and-spelling-aloud`, `question-intonation`, `five-vowels-zu`, `penultimate-stress-zu`, `clicks-c-q-x`, `lateral-fricatives-hl-dl`, `aspiration-p-ph-t-th-k-kh`
 - Phrasing (5): `introducing-yourself`, `likes-and-dislikes`, `everyday-transactions`, `simple-online-posts`, `relaying-simple-information`
@@ -201,6 +222,7 @@ The South African school curricula (CAPS FAL and SAL) are the nearest graded des
 | `object-concord-chunks` | grammar | Fixed chunks with an object concord before the verb stem (I love you, I don't know him, help me) before the system is taught at A2 | *ngiyamthanda* [V-att: FLEURS]; *ngiyakuthanda* [I] | `present-tense-ya-long-form` | PM98 [I] |
 | `numbers-with-nouns-zu` | grammar | isiZulu numbers 1–5 agree with the noun like adjectives (ababili, ezimbili); higher numbers, prices, phone numbers and clock times are usually said in English in everyday speech, and both are taught | *ababili*, *ezimbili* [V-att: FLEURS] | `adjectives-concord-intro` | PM98 [I]; English numbers in speech [I] (verify) |
 | `conjunctions-na-futhi-kodwa` | grammar | na- between nouns, futhi and kanye for and/also, kodwa for but, noma for or: the most frequent words of the FLEURS sample [M] | *futhi*, *kanye*, *kodwa*, *noma* [V-att: FLEURS] | `having-na` | FLEURS count [M]; PM98 [I] |
+| `descriptive-copulative-zu` | grammar | Predicative adjectives and relatives take the concord without the relative or adjective initial vowel (the house is big, the car is red), and locatives take se- or s- with a subject concord for being at a place (ngise-, use-); the A1 way to say what something is like and where someone is | *ngise-* (label) [I] | `adjectives-concord-intro`, `locative-e-ini` | PM98 [I] |
 | `everyday-vocab` | vocabulary | The highest-frequency words of everyday isiZulu, from the spoken frequency list once it exists, with function words pinned | *kakhulu*, *manje*, *izolo* [V-att: FLEURS] | — | Frequency list (planned) |
 | `numbers-time` | vocabulary | Counting 1–10 in isiZulu, clock times and prices as heard (often in English), ngo- for at, and isikhathi | *isikhathi* [V-att: FLEURS] | `numbers-with-nouns-zu` | [I] |
 | `family-vocab` | vocabulary | umama, ubaba, ugogo, umkhulu, ingane, izingane, abazali, umfowethu and udadewethu; family words double as respectful address (register) | *umama*, *ingane*, *izingane*, *umfana*, *indoda* [V-att: FLEURS]; *abazali* [V-att: Ilanga] | `possessive-pronouns-zu` | [I] |
@@ -244,10 +266,10 @@ and times are said in many settings (verify with the caption corpus).
 
 **Can do:** `cando.a2.*` in `can-do.md` §1.
 
-**Concepts (39)**
-- Grammar (18): `noun-classes-full-zu`, `class-agreement-zu`, `object-concords-zu`, `remote-past-a`, `negative-past-and-future`, `possessive-concord-of`, `locative-ku-people`, `relative-stems-zu`, `subjunctive-zu`, `potential-nga`, `passive-w`, `applicative-el`, `comparison-kuno`, `time-clauses-uma-lapho`, `obligation-kufanele`, `quantifiers-onke-nye`, `reflexive-zi`, `class-pronouns-zu`
+**Concepts (48)**
+- Grammar (26): `noun-classes-full-zu`, `class-agreement-zu`, `object-concords-zu`, `remote-past-a`, `negative-past-and-future`, `possessive-concord-of`, `locative-ku-people`, `relative-stems-zu`, `subjunctive-zu`, `potential-nga`, `passive-w`, `applicative-el`, `comparison-kuno`, `time-clauses-uma-lapho`, `obligation-kufanele`, `quantifiers-onke-nye`, `reflexive-zi`, `class-pronouns-zu`, `negative-indefinites-zu`, `prohibitions-musa-zu`, `similarity-njenga-zu`, `numerals-above-five-and-ordinals-zu`, `locative-adverbs-kwa-zu`, `duration-and-frequency-zu`, `instrumental-nga-zu`, `word-division-and-spelling-zu`
 - Vocabulary (9): `shopping-money-vocab`, `travel-transport-vocab`, `health-vocab`, `daily-routine-vocab`, `leisure-sports-vocab`, `describing-people`, `feelings-vocab`, `nature-and-animals-vocab`, `loanword-adaptation-zu`
-- Pronunciation (3): `implosive-b-vs-bh`, `click-variants-zu`, `tone-awareness-zu`
+- Pronunciation (4): `implosive-b-vs-bh`, `click-variants-zu`, `tone-awareness-zu`, `syllabic-nasals-and-prenasalised-zu`
 - Phrasing (5): `everyday-connectors`, `invitations-and-arrangements`, `online-transactions`, `relaying-the-main-point`, `group-task-language`
 - Register (4): `polite-requests`, `informal-messages`, `english-code-switching-zu`, `respect-plural-address`
 
@@ -271,6 +293,14 @@ and times are said in many settings (verify with the caption corpus).
 | `quantifiers-onke-nye` | grammar | -onke (all, every: wonke, zonke, yonke), -nye (one, other, some: ezinye, abanye) and -phi (which) with class agreement | *wonke*, *zonke*, *yonke*, *ezinye*, *abanye* [V-att: FLEURS] | `class-agreement-zu` | PM98 [I] |
 | `reflexive-zi` | grammar | The reflexive prefix -zi- in the object slot (feel oneself, wash oneself) and common lexicalised reflexive verbs | *ngizizwa* [V-att: FLEURS] | `object-concords-zu` | PM98 [I] |
 | `class-pronouns-zu` | grammar | Absolute pronouns for every class (lona, sona, zona, khona, yona) and the with-forms (nalo, naso) | *khona* [V-att: FLEURS]; *yona* [I] | `personal-pronouns-zu`, `noun-classes-full-zu` | PM98 [I] |
+| `negative-indefinites-zu` | grammar | Negative indefinites: the noun without its initial vowel after a negative verb for nobody and no one (muntu), lutho for nothing, and neze, nhlobo and ngeke for not at all and never; the augment rule is the key | *lutho*, *neze*, *nhlobo* [I] | `negation-present-a-i`, `augment-and-vocative-zu` | PM98 [I] |
+| `prohibitions-musa-zu` | grammar | Telling someone not to do something: musa or musani plus uku- or the subjunctive, and the negative subjunctive unga-...-i (ungahambi); the full set of negative moods follows at B2 | *musa*, *musani*, *unga-...-i* [I] | `imperative-zu`, `subjunctive-zu` | PM98 [I] |
+| `similarity-njenga-zu` | grammar | Equality and similarity with njenga- and its coalesced forms (njengo-, njenge-), -fana na- (resemble) and ngokufanayo; the equality half of comparison | *njengoba* [V-att: FLEURS]; *njengo-*, *njenge-* [I] | `comparison-kuno`, `having-na` | PM98 [I] |
+| `numerals-above-five-and-ordinals-zu` | grammar | isiZulu numbers above five are nouns (isithupha, isikhombisa...) linked with a relative or possessive, tens built on amashumi, and ordinals with the possessive concord (-okuqala, -esibili); read in news and formal text, while English numbers stay normal in speech | *amashumi* [I]; *okuqala* [I] | `numbers-with-nouns-zu`, `possessive-concord-of` | PM98 [I] |
+| `locative-adverbs-kwa-zu` | grammar | Locative adverbs followed by kwa- plus the noun: phezu kwa- (on), ngaphansi kwa- (under), eduze kwa- (near), phakathi kwa- (between), ngaphandle kwa- (outside, without), phambi kwa- (in front of), emva kwa- (behind, after) | *phakathi*, *ngaphandle* [I] (check FLEURS) | `locative-e-ini`, `possessive-concord-of` | PM98 [I] |
+| `duration-and-frequency-zu` | grammar | Frequency with njalo, kaningi and ka- plus a number (kanye, kabili: once, twice), duration and limits with kusukela (since) and kuze kube (until), and ngo- for clock times and days | *njalo*, *kusukela* [I] | `numbers-time`, `days-months-seasons` | PM98 [I] |
+| `instrumental-nga-zu` | grammar | Instrument, means and language with nga- plus the noun, merging with its initial vowel (nge-, ngo-, nga-: by car, with a knife, in isiZulu), and manner adverbs with ka- and ngoku- (kahle, kancane, ngokushesha) | *ngesiZulu*, *ngokushesha* [I]; *kahle* [V-att: FLEURS] | `having-na` | PM98 [I] |
+| `word-division-and-spelling-zu` | grammar | Conjunctive writing (concords, tense markers, locatives and possessives joined to their word), the capital kept inside a word after a prefix (eThekwini), the hyphen before a vowel-initial loan, a capital or a number (i-albhamu), and typing on any Latin keyboard with no diacritics | *eThekwini* [V-att: Isolezwe]; *i-albhamu* [V-att: Ilanga] | `alphabet-and-spelling-aloud`, `loanword-adaptation-zu` | PanSALB rules [V existence] |
 | `shopping-money-vocab` | vocabulary | imali, prices, rand and cents, change, spaza shops, markets and supermarket words, much of it English in speech | *imali* [V-att: FLEURS] | `everyday-transactions` | [I] |
 | `travel-transport-vocab` | vocabulary | Minibus taxis (itekisi) and their hand signs and ranks, buses, cars and trains | *imoto*, *ibhasi*, *itekisi* [V-att: FLEURS] | — | [I] |
 | `health-vocab` | vocabulary | Illness, the clinic, medicine, feeling better | *ezempilo* [V-att: FLEURS] | `body-vocab` | [I] |
@@ -283,6 +313,7 @@ and times are said in many settings (verify with the caption corpus).
 | `implosive-b-vs-bh` | pronunciation | Implosive b against plain bh (as English b); the contrast separates words | — | `aspiration-p-ph-t-th-k-kh` | PM98 [I] |
 | `click-variants-zu` | pronunciation | Each click in voiced (gc, gq, gx), nasal (nc, nq, nx) and aspirated (ch, qh, xh) form; recognised at A2, produced as well as possible | *-ngcono*, *-nqoba*, *-xhumana* [I] | `clicks-c-q-x` | PM98 [I] |
 | `tone-awareness-zu` | pronunciation | isiZulu is tonal but writes no tone; some word pairs differ only in tone, and depressor consonants lower tone; heard in reference audio, not scored | — | `penultimate-stress-zu` | PM98 [I] |
+| `syllabic-nasals-and-prenasalised-zu` | pronunciation | The syllabic nasal of um- before consonant-initial stems (counted as a syllable, so it can carry the penultimate stress), the prenasalised clusters mb, nd, ng, nk, nj, ny at the start of words and syllables, and the velar nasal; English speakers insert a vowel or drop the nasal | *um-*, *mb*, *nk* (labels) | `five-vowels-zu`, `penultimate-stress-zu` | PM98 [I] |
 | `everyday-connectors` | phrasing | ngoba, ngakho, bese, ngemva kwalokho, kodwa, futhi to join simple sentences | *ngoba*, *ngakho*, *bese*, *ngemva* [V-att: FLEURS] | `conjunctions-na-futhi-kodwa` | CEFR |
 | `invitations-and-arrangements` | phrasing | Inviting, accepting, refusing politely and fixing a time with masi- and -zo- | — | `future-zo`, `subjunctive-zu` | CEFR |
 | `online-transactions` | phrasing | Airtime and data, mobile money, delivery and booking messages | — | `shopping-money-vocab` | CEFR |
@@ -303,12 +334,12 @@ are among the attested FLEURS forms [V-att: FLEURS]. The subjunctive is A2 throu
 
 **Can do:** `cando.b1.*` in `can-do.md` §1.
 
-**Concepts (37)**
-- Grammar (14): `participial-mood-zu`, `relative-clauses-zu`, `past-continuous-be`, `conditional-uma-ngabe`, `causative-is`, `reciprocal-an`, `stative-ek`, `reported-speech-zu`, `aspect-sa-se`, `copulative-tenses-zu`, `purpose-and-result-zu`, `superlative-zu`, `negative-relative-and-participial`, `compound-tenses-intro-zu`
+**Concepts (43)**
+- Grammar (19): `participial-mood-zu`, `relative-clauses-zu`, `past-continuous-be`, `conditional-uma-ngabe`, `causative-is`, `reciprocal-an`, `stative-ek`, `reported-speech-zu`, `aspect-sa-se`, `copulative-tenses-zu`, `purpose-and-result-zu`, `superlative-zu`, `negative-relative-and-participial`, `compound-tenses-intro-zu`, `auxiliary-deficient-verbs-zu`, `subject-inversion-and-topic-zu`, `reduplication-zu`, `diminutive-and-feminine-suffixes-zu`, `discourse-particles-zu`
 - Vocabulary (7): `work-and-study-vocab`, `technology-internet-vocab`, `housing-vocab`, `everyday-admin-vocab`, `false-friends`, `ideophones-zu`, `verb-extension-families`
 - Pronunciation (2): `tone-pairs-recognition`, `connected-speech-zu`
 - Phrasing (11): `spoken-fillers`, `idioms`, `sequencing-a-story`, `expressing-opinion`, `cause-and-consequence`, `complaints-and-problems`, `hopes-plans-ambitions`, `online-comments-and-replies`, `summarising-a-short-text`, `checking-understanding`, `informal-go-between`
-- Register (3): `formal-register`, `hlonipha-respect-basics`, `social-formulas-zu`
+- Register (4): `formal-register`, `hlonipha-respect-basics`, `social-formulas-zu`, `euphemisms-and-taboo-topics-zu`
 
 | Id | Category | What it covers | Example forms | Prerequisites | Source |
 |---|---|---|---|---|---|
@@ -326,6 +357,11 @@ are among the attested FLEURS forms [V-att: FLEURS]. The subjunctive is A2 throu
 | `superlative-zu` | grammar | Superlatives with kunazo zonke, kunabo bonke and kakhulu | *kunazo zonke* [I] | `comparison-kuno` | PM98 [I] |
 | `negative-relative-and-participial` | grammar | Negatives inside relative and participial clauses (-nga- forms: ongahambi, engazi) | *engazi* [I] | `relative-clauses-zu`, `participial-mood-zu` | PM98 [I] |
 | `compound-tenses-intro-zu` | grammar | Recognising compound forms built from be- plus a second verb (had done, was going to); produced in the common two | *bengizohamba* [I] | `past-continuous-be` | PM98 [I] |
+| `auxiliary-deficient-verbs-zu` | grammar | Deficient (auxiliary) verbs that take a second verb in the participial, subjunctive or infinitive: -vame (usually), -hlale (always), -phinde and -buye (again), -cishe (nearly), -sheshe (quickly), -ze (until, eventually), -vele (just, naturally), -ke (ever); isiZulu's main way to mark habit and manner | *-vame*, *-phinde*, *-cishe* (stems) [I] | `participial-mood-zu`, `subjunctive-zu` | PM98 [I] |
+| `subject-inversion-and-topic-zu` | grammar | Basic SVO and its common variations: the subject after the verb with impersonal ku- for new or focused subjects, an object concord plus a postposed noun for a known object, and the conjoint (short) verb form marking what follows as new information | *ku-* (impersonal concord, label) | `class-agreement-zu`, `object-concords-zu` | PM98 [I] |
+| `reduplication-zu` | grammar | Reduplicated verb stems for doing something a little, casually or repeatedly, and reduplicated adjectives, adverbs and ideophones for intensity or distribution; how penultimate stress falls on the doubled form | *-hambahamba* (stem) [I] | `common-verbs`, `adjectives-concord-intro` | PM98 [I] |
+| `diminutive-and-feminine-suffixes-zu` | grammar | The diminutive suffix -ana or -anyana with its consonant changes (the same palatalisation as the locative and passive), and -kazi for female, big or important; size and attitude changes, and words that lexicalised (intombazana) | *-ana*, *-anyana*, *-kazi* [I] | `noun-classes-full-zu` | PM98 [I] |
+| `discourse-particles-zu` | grammar | The particles and enclitics that carry stance and flow in speech: -ke (then, so), phela (you see, after all), nje (just), impela (really, indeed), -bo and -ze for emphasis, angithi for agreement-seeking; their placement and tone of voice | *nje* [V-att: FLEURS]; *phela*, *impela* [I] | `yes-no-questions-zu`, `everyday-connectors` | PM98 [I] |
 | `work-and-study-vocab` | vocabulary | Jobs, the workplace, school, university, applications | *abafundi* [V-att: FLEURS] | — | [I] |
 | `technology-internet-vocab` | vocabulary | Phones, data, apps, social media; mostly English loans in speech, with the coined isiZulu terms recognised | — | — | [I] |
 | `housing-vocab` | vocabulary | Renting, township and suburb housing, water and electricity problems | *inkinga yamanzi* [V-att: Ilanga] | — | [I] |
@@ -349,6 +385,7 @@ are among the attested FLEURS forms [V-att: FLEURS]. The subjunctive is A2 throu
 | `formal-register` | register | Formal isiZulu in letters, notices, radio and meetings: full forms, isiZulu over English words, respectful address | — | `respect-plural-address` | [I] |
 | `hlonipha-respect-basics` | register | The everyday side of hlonipha: not calling elders by name, using kin terms and plurals, lowering the voice and eyes; the avoidance vocabulary itself is C1 recognition | — | `kin-and-respect-address-zu` | [I] |
 | `social-formulas-zu` | register | The fixed formulas for sorry, condolence, congratulations and thanks to many (siyabonga, ngiyaxolisa, halala) | *ngiyaxolisa* [I] | `greetings-politeness` | [I] |
+| `euphemisms-and-taboo-topics-zu` | register | The polite ways to speak of death (-dlula emhlabeni, and ukukhothama only for the king), illness, the body and sex, and the topics avoided before elders; the step before strong-language awareness at C1 | *ukukhothama* [V-att: Ilanga (ekhotheme)] | `hlonipha-respect-basics`, `social-formulas-zu` | [I] |
 
 **Placement.** The participial (situative) mood and relative clauses carry B1, as they do in
 school curricula for additional-language learners [I: CAPS, not read at inventory level]. Ideophones
@@ -358,8 +395,8 @@ are B1 vocabulary: frequent in storytelling and radio, and easy to teach as word
 
 **Can do:** `cando.b2.*` in `can-do.md` §1.
 
-**Concepts (29)**
-- Grammar (7): `negative-moods-full`, `passive-agent-ngu`, `extension-stacking`, `remote-future-yo`, `exclusive-ka-not-yet`, `concessive-clauses-zu`, `headline-syntax-zu`
+**Concepts (31)**
+- Grammar (9): `negative-moods-full`, `passive-agent-ngu`, `extension-stacking`, `remote-future-yo`, `exclusive-ka-not-yet`, `concessive-clauses-zu`, `headline-syntax-zu`, `oblique-and-possessive-relatives-zu`, `reversive-and-other-extensions-zu`
 - Vocabulary (6): `news-and-media-vocab`, `society-politics-vocab`, `business-and-economy-vocab`, `science-environment-vocab`, `arts-culture-vocab`, `word-building`
 - Pronunciation (2): `kzn-and-gauteng-accent-recognition`, `intonation-for-meaning-zu`
 - Phrasing (10): `argument-connectors`, `concession-and-opposition`, `facilitating-a-discussion`, `hedging-and-nuance`, `online-collaboration`, `polite-disagreement`, `reformulating`, `relaying-detailed-arguments`, `structuring-an-argument`, `verb-noun-collocations`
@@ -374,6 +411,8 @@ are B1 vocabulary: frequent in storytelling and radio, and easy to teach as word
 | `exclusive-ka-not-yet` | grammar | The negative exclusive -ka- (angikahambi, not yet) and its participial forms | *angikahambi* [I] | `aspect-sa-se`, `negative-past-and-future` | PM98 [I] |
 | `concessive-clauses-zu` | grammar | nakuba, noma, ngisho noma with the participial: although, even if, even though | *nakuba*, *ngisho* [V-att: FLEURS] | `participial-mood-zu` | PM98 [I] |
 | `headline-syntax-zu` | grammar | Isolezwe and Ilanga headlines: verb first, impersonal ku- and passives, the subject after the verb, and the recent past without its -ile | *Kuboshwe ...*, *Kuqashwe izikhulu ...* [V-att: Ilanga]; *Ligwetshiwe iphoyisa ...* [V-att: Isolezwe] | `passive-w`, `remote-past-a` | Headlines read today [V-att] |
+| `oblique-and-possessive-relatives-zu` | grammar | Relative clauses on the object with a resumptive object concord, on a place with lapho or a locative, and on a possessor (whose) with a possessive pronoun agreeing with the head noun; frequent in news and formal writing | *lapho* [V-att: FLEURS] | `relative-clauses-zu`, `object-concords-zu` | PM98 [I] |
+| `reversive-and-other-extensions-zu` | grammar | The reversive extension -ulul- or -ul- (undo, untie, uncover), the intensive -isis-, the perfective -elel- and positional -am-, met mostly as dictionary words; recognising them aids guessing unknown verbs | *-ulul-*, *-isis-* (labels) [I] | `verb-extension-families`, `causative-is` | PM98 [I] |
 | `news-and-media-vocab` | vocabulary | SABC Izindaba, Ukhozi FM and newspaper vocabulary; courts, police, municipalities | *enkantolo*, *isidumbu* [V-att: Isolezwe] | `headline-syntax-zu` | [I] |
 | `society-politics-vocab` | vocabulary | Elections, parties, service delivery, protest and the GNU, as covered in isiZulu news | *ababhikishi*, *abavoti* [V-att: FLEURS] | — | [I] |
 | `business-and-economy-vocab` | vocabulary | Work, prices, taxes, unemployment | *abakhokhi bentela* [V-att: Isolezwe] | — | [I] |
@@ -717,7 +756,7 @@ One fenced `concepts` block per level, in the seven-field format of `can-do.md` 
 are the isiZulu bundle loaded by language code (`zu`); they are not appended to the French
 `ConceptTaxonomy.swift`.
 
-### A1 (52 concepts)
+### A1 (53 concepts)
 
 ```concepts
 noun-classes-intro-zu | Noun classes: the first four pairs | grammar | A1 | - | cando.a1.grammar, cando.a1.vocabulary | Every noun belongs to a class shown by its prefix; A1 meets the four most frequent singular/plural pairs (um-/aba- for people, isi-/izi-, i(li)-/ama-, in-/izin-) and learns each noun with its plural
@@ -742,6 +781,7 @@ infinitive-uku | Infinitives: uku- | grammar | A1 | noun-classes-intro-zu | cand
 object-concord-chunks | Object concords as chunks | grammar | A1 | present-tense-ya-long-form | cando.a1.grammar, cando.a1.interaction | Fixed chunks with an object concord before the verb stem (I love you, I don't know him, help me) before the system is taught at A2
 numbers-with-nouns-zu | Numbers with nouns | grammar | A1 | adjectives-concord-intro | cando.a1.grammar, cando.a1.mediation | isiZulu numbers 1–5 agree with the noun like adjectives (ababili, ezimbili); higher numbers, prices, phone numbers and clock times are usually said in English in everyday speech, and both are taught
 conjunctions-na-futhi-kodwa | And, also, but, or | grammar | A1 | having-na | cando.a1.grammar, cando.a1.writing | na- between nouns, futhi and kanye for and/also, kodwa for but, noma for or: the most frequent words of the FLEURS sample [M]
+descriptive-copulative-zu | Describing and locating: it is big, I am at home | grammar | A1 | adjectives-concord-intro, locative-e-ini | cando.a1.grammar, cando.a1.speaking | Predicative adjectives and relatives take the concord without the relative or adjective initial vowel (the house is big, the car is red), and locatives take se- or s- with a subject concord for being at a place (ngise-, use-); the A1 way to say what something is like and where someone is
 everyday-vocab | Everyday words | vocabulary | A1 | - | cando.a1.vocabulary | The highest-frequency words of everyday isiZulu, from the spoken frequency list once it exists, with function words pinned
 numbers-time | Numbers and time | vocabulary | A1 | numbers-with-nouns-zu | cando.a1.vocabulary, cando.a1.listening | Counting 1–10 in isiZulu, clock times and prices as heard (often in English), ngo- for at, and isikhathi
 family-vocab | Family | vocabulary | A1 | possessive-pronouns-zu | cando.a1.vocabulary, cando.a1.speaking | umama, ubaba, ugogo, umkhulu, ingane, izingane, abazali, umfowethu and udadewethu; family words double as respectful address (register)
@@ -774,7 +814,7 @@ kin-and-respect-address-zu | Baba, mama, gogo: addressing people | register | A1
 standard-and-urban-zulu-awareness | Standard and urban isiZulu | register | A1 | - | cando.a1.listening, cando.a1.reading | Okiri teaches the written standard used in schools, Isolezwe and SABC; city speech in Durban and Gauteng mixes in English and urban slang, and both are real isiZulu
 ```
 
-### A2 (39 concepts)
+### A2 (48 concepts)
 
 ```concepts
 noun-classes-full-zu | All the noun classes | grammar | A2 | noun-classes-intro-zu | cando.a2.grammar, cando.a2.vocabulary | The full class system: 1a/2a (u-/o-: ugogo, ogogo), 3/4 (um-/imi-), 11 (u(lu)-), 14 (ubu-), 15 (uku-), the loanword classes and the plural patterns that surprise learners
@@ -795,6 +835,14 @@ obligation-kufanele | Must: kufanele, kumele | grammar | A2 | subjunctive-zu | c
 quantifiers-onke-nye | All, some, other: -onke, -nye | grammar | A2 | class-agreement-zu | cando.a2.grammar | -onke (all, every: wonke, zonke, yonke), -nye (one, other, some: ezinye, abanye) and -phi (which) with class agreement
 reflexive-zi | Myself, yourself: -zi- | grammar | A2 | object-concords-zu | cando.a2.grammar | The reflexive prefix -zi- in the object slot (feel oneself, wash oneself) and common lexicalised reflexive verbs
 class-pronouns-zu | It and they for things | grammar | A2 | personal-pronouns-zu, noun-classes-full-zu | cando.a2.grammar | Absolute pronouns for every class (lona, sona, zona, khona, yona) and the with-forms (nalo, naso)
+negative-indefinites-zu | Nobody, nothing, never | grammar | A2 | negation-present-a-i, augment-and-vocative-zu | cando.a2.grammar, cando.a2.interaction | Negative indefinites: the noun without its initial vowel after a negative verb for nobody and no one (muntu), lutho for nothing, and neze, nhlobo and ngeke for not at all and never; the augment rule is the key
+prohibitions-musa-zu | Don't: musa and unga-...-i | grammar | A2 | imperative-zu, subjunctive-zu | cando.a2.grammar, cando.a2.interaction | Telling someone not to do something: musa or musani plus uku- or the subjunctive, and the negative subjunctive unga-...-i (ungahambi); the full set of negative moods follows at B2
+similarity-njenga-zu | Like and as: njenga- | grammar | A2 | comparison-kuno, having-na | cando.a2.grammar, cando.a2.speaking | Equality and similarity with njenga- and its coalesced forms (njengo-, njenge-), -fana na- (resemble) and ngokufanayo; the equality half of comparison
+numerals-above-five-and-ordinals-zu | Numbers above five and first, second, third | grammar | A2 | numbers-with-nouns-zu, possessive-concord-of | cando.a2.grammar, cando.a2.listening | isiZulu numbers above five are nouns (isithupha, isikhombisa...) linked with a relative or possessive, tens built on amashumi, and ordinals with the possessive concord (-okuqala, -esibili); read in news and formal text, while English numbers stay normal in speech
+locative-adverbs-kwa-zu | On top of, under, near, between: phezu kwa- | grammar | A2 | locative-e-ini, possessive-concord-of | cando.a2.grammar, cando.a2.listening | Locative adverbs followed by kwa- plus the noun: phezu kwa- (on), ngaphansi kwa- (under), eduze kwa- (near), phakathi kwa- (between), ngaphandle kwa- (outside, without), phambi kwa- (in front of), emva kwa- (behind, after)
+duration-and-frequency-zu | How long and how often | grammar | A2 | numbers-time, days-months-seasons | cando.a2.grammar, cando.a2.speaking | Frequency with njalo, kaningi and ka- plus a number (kanye, kabili: once, twice), duration and limits with kusukela (since) and kuze kube (until), and ngo- for clock times and days
+instrumental-nga-zu | By, with, in: nga- and manner | grammar | A2 | having-na | cando.a2.grammar, cando.a2.speaking | Instrument, means and language with nga- plus the noun, merging with its initial vowel (nge-, ngo-, nga-: by car, with a knife, in isiZulu), and manner adverbs with ka- and ngoku- (kahle, kancane, ngokushesha)
+word-division-and-spelling-zu | Writing isiZulu: one word per verb, capitals and hyphens | grammar | A2 | alphabet-and-spelling-aloud, loanword-adaptation-zu | cando.a2.writing, cando.a2.reading | Conjunctive writing (concords, tense markers, locatives and possessives joined to their word), the capital kept inside a word after a prefix (eThekwini), the hyphen before a vowel-initial loan, a capital or a number (i-albhamu), and typing on any Latin keyboard with no diacritics
 shopping-money-vocab | Shopping and money | vocabulary | A2 | everyday-transactions | cando.a2.vocabulary | imali, prices, rand and cents, change, spaza shops, markets and supermarket words, much of it English in speech
 travel-transport-vocab | Transport | vocabulary | A2 | - | cando.a2.vocabulary, cando.a2.listening | Minibus taxis (itekisi) and their hand signs and ranks, buses, cars and trains
 health-vocab | Health | vocabulary | A2 | body-vocab | cando.a2.vocabulary | Illness, the clinic, medicine, feeling better
@@ -807,6 +855,7 @@ loanword-adaptation-zu | English loans in isiZulu | vocabulary | A2 | noun-class
 implosive-b-vs-bh | b and bh | pronunciation | A2 | aspiration-p-ph-t-th-k-kh | cando.a2.phonology | Implosive b against plain bh (as English b); the contrast separates words
 click-variants-zu | Click variants: gc, nc, ch... | pronunciation | A2 | clicks-c-q-x | cando.a2.phonology, cando.a2.listening | Each click in voiced (gc, gq, gx), nasal (nc, nq, nx) and aspirated (ch, qh, xh) form; recognised at A2, produced as well as possible
 tone-awareness-zu | Tone you can't see | pronunciation | A2 | penultimate-stress-zu | cando.a2.phonology | isiZulu is tonal but writes no tone; some word pairs differ only in tone, and depressor consonants lower tone; heard in reference audio, not scored
+syllabic-nasals-and-prenasalised-zu | Syllabic m and nasal clusters: um-, mb, nd, ng, nk | pronunciation | A2 | five-vowels-zu, penultimate-stress-zu | cando.a2.phonology | The syllabic nasal of um- before consonant-initial stems (counted as a syllable, so it can carry the penultimate stress), the prenasalised clusters mb, nd, ng, nk, nj, ny at the start of words and syllables, and the velar nasal; English speakers insert a vowel or drop the nasal
 everyday-connectors | Everyday connectors | phrasing | A2 | conjunctions-na-futhi-kodwa | cando.a2.writing, cando.a2.speaking | ngoba, ngakho, bese, ngemva kwalokho, kodwa, futhi to join simple sentences
 invitations-and-arrangements | Invitations and plans | phrasing | A2 | future-zo, subjunctive-zu | cando.a2.interaction, cando.a2.online | Inviting, accepting, refusing politely and fixing a time with masi- and -zo-
 online-transactions | Online transactions | phrasing | A2 | shopping-money-vocab | cando.a2.online | Airtime and data, mobile money, delivery and booking messages
@@ -818,7 +867,7 @@ english-code-switching-zu | English inside isiZulu | register | A2 | standard-an
 respect-plural-address | The plural of respect | register | A2 | kin-and-respect-address-zu | cando.a2.interaction | Addressing an elder or stranger with plural forms (sanibonani, ninjani) and the third person; what it signals
 ```
 
-### B1 (37 concepts)
+### B1 (43 concepts)
 
 ```concepts
 participial-mood-zu | The participial (situative) mood | grammar | B1 | time-clauses-uma-lapho | cando.b1.grammar | Participial forms (subject concords e-, be-, si- and so on) after uma, lapho, njengoba and in while-clauses: I saw him walking
@@ -835,6 +884,11 @@ purpose-and-result-zu | So that, therefore | grammar | B1 | subjunctive-zu | can
 superlative-zu | The most | grammar | B1 | comparison-kuno | cando.b1.grammar | Superlatives with kunazo zonke, kunabo bonke and kakhulu
 negative-relative-and-participial | Negative relatives and participials | grammar | B1 | relative-clauses-zu, participial-mood-zu | cando.b1.grammar, cando.b1.reading | Negatives inside relative and participial clauses (-nga- forms: ongahambi, engazi)
 compound-tenses-intro-zu | Compound tenses: be- plus a verb | grammar | B1 | past-continuous-be | cando.b1.grammar | Recognising compound forms built from be- plus a second verb (had done, was going to); produced in the common two
+auxiliary-deficient-verbs-zu | Auxiliary verbs: usually, again, nearly, always | grammar | B1 | participial-mood-zu, subjunctive-zu | cando.b1.grammar, cando.b1.speaking | Deficient (auxiliary) verbs that take a second verb in the participial, subjunctive or infinitive: -vame (usually), -hlale (always), -phinde and -buye (again), -cishe (nearly), -sheshe (quickly), -ze (until, eventually), -vele (just, naturally), -ke (ever); isiZulu's main way to mark habit and manner
+subject-inversion-and-topic-zu | Word order: subject after the verb, object concord and topic | grammar | B1 | class-agreement-zu, object-concords-zu | cando.b1.grammar, cando.b1.listening | Basic SVO and its common variations: the subject after the verb with impersonal ku- for new or focused subjects, an object concord plus a postposed noun for a known object, and the conjoint (short) verb form marking what follows as new information
+reduplication-zu | Reduplication: a bit, here and there | grammar | B1 | common-verbs, adjectives-concord-intro | cando.b1.grammar, cando.b1.vocabulary | Reduplicated verb stems for doing something a little, casually or repeatedly, and reduplicated adjectives, adverbs and ideophones for intensity or distribution; how penultimate stress falls on the doubled form
+diminutive-and-feminine-suffixes-zu | Diminutive -ana and feminine -kazi | grammar | B1 | noun-classes-full-zu | cando.b1.grammar, cando.b1.vocabulary | The diminutive suffix -ana or -anyana with its consonant changes (the same palatalisation as the locative and passive), and -kazi for female, big or important; size and attitude changes, and words that lexicalised (intombazana)
+discourse-particles-zu | Discourse particles: -ke, phela, nje, impela | grammar | B1 | yes-no-questions-zu, everyday-connectors | cando.b1.grammar, cando.b1.interaction | The particles and enclitics that carry stance and flow in speech: -ke (then, so), phela (you see, after all), nje (just), impela (really, indeed), -bo and -ze for emphasis, angithi for agreement-seeking; their placement and tone of voice
 work-and-study-vocab | Work and study | vocabulary | B1 | - | cando.b1.vocabulary | Jobs, the workplace, school, university, applications
 technology-internet-vocab | Technology and the internet | vocabulary | B1 | - | cando.b1.vocabulary | Phones, data, apps, social media; mostly English loans in speech, with the coined isiZulu terms recognised
 housing-vocab | Housing | vocabulary | B1 | - | cando.b1.vocabulary | Renting, township and suburb housing, water and electricity problems
@@ -858,9 +912,10 @@ informal-go-between | Informal go-between | phrasing | B1 | reported-speech-zu |
 formal-register | Formal register | register | B1 | respect-plural-address | cando.b1.writing, cando.b1.speaking | Formal isiZulu in letters, notices, radio and meetings: full forms, isiZulu over English words, respectful address
 hlonipha-respect-basics | Hlonipha: respect behaviour | register | B1 | kin-and-respect-address-zu | cando.b1.interaction, cando.b1.listening | The everyday side of hlonipha: not calling elders by name, using kin terms and plurals, lowering the voice and eyes; the avoidance vocabulary itself is C1 recognition
 social-formulas-zu | Condolence, congratulation and apology | register | B1 | greetings-politeness | cando.b1.interaction, cando.b1.online | The fixed formulas for sorry, condolence, congratulations and thanks to many (siyabonga, ngiyaxolisa, halala)
+euphemisms-and-taboo-topics-zu | Talking about death, illness and the body politely | register | B1 | hlonipha-respect-basics, social-formulas-zu | cando.b1.interaction, cando.b1.listening | The polite ways to speak of death (-dlula emhlabeni, and ukukhothama only for the king), illness, the body and sex, and the topics avoided before elders; the step before strong-language awareness at C1
 ```
 
-### B2 (29 concepts)
+### B2 (31 concepts)
 
 ```concepts
 negative-moods-full | Negatives in every mood | grammar | B2 | negative-relative-and-participial, subjunctive-zu | cando.b2.grammar | Negative subjunctive (-nga-, ungahambi), negative imperative (ungahambi, musa uku-), negative potential and infinitive (ukungahambi)
@@ -870,6 +925,8 @@ remote-future-yo | Remote future: -yo- | grammar | B2 | future-zo | cando.b2.gra
 exclusive-ka-not-yet | Not yet: -ka- | grammar | B2 | aspect-sa-se, negative-past-and-future | cando.b2.grammar | The negative exclusive -ka- (angikahambi, not yet) and its participial forms
 concessive-clauses-zu | Although and even if | grammar | B2 | participial-mood-zu | cando.b2.grammar, cando.b2.writing | nakuba, noma, ngisho noma with the participial: although, even if, even though
 headline-syntax-zu | Headline isiZulu | grammar | B2 | passive-w, remote-past-a | cando.b2.reading, cando.b2.grammar | Isolezwe and Ilanga headlines: verb first, impersonal ku- and passives, the subject after the verb, and the recent past without its -ile
+oblique-and-possessive-relatives-zu | Relatives on objects, places and owners: whose, where | grammar | B2 | relative-clauses-zu, object-concords-zu | cando.b2.grammar, cando.b2.reading | Relative clauses on the object with a resumptive object concord, on a place with lapho or a locative, and on a possessor (whose) with a possessive pronoun agreeing with the head noun; frequent in news and formal writing
+reversive-and-other-extensions-zu | Reversive -ulul- and less common extensions | grammar | B2 | verb-extension-families, causative-is | cando.b2.grammar, cando.b2.vocabulary | The reversive extension -ulul- or -ul- (undo, untie, uncover), the intensive -isis-, the perfective -elel- and positional -am-, met mostly as dictionary words; recognising them aids guessing unknown verbs
 news-and-media-vocab | News and media | vocabulary | B2 | headline-syntax-zu | cando.b2.vocabulary, cando.b2.listening | SABC Izindaba, Ukhozi FM and newspaper vocabulary; courts, police, municipalities
 society-politics-vocab | Society and politics | vocabulary | B2 | - | cando.b2.vocabulary | Elections, parties, service delivery, protest and the GNU, as covered in isiZulu news
 business-and-economy-vocab | Business and economy | vocabulary | B2 | - | cando.b2.vocabulary | Work, prices, taxes, unemployment

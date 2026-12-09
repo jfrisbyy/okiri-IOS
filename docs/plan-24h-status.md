@@ -7,3 +7,10 @@
   (to be reconciled with session 7's `docs/languages/STANDARD.md` once posted).
 - Running: per-language workflows (author → two independent reviewers → resolver), 4 languages
   each, plus a writing-system spec and gap list.
+- 9 Dec ~17:40: session 7's `docs/languages/STANDARD.md` adopted (copied unchanged with
+  `ios/tools/languages/acceptance.py`). Per-language work started in the interim format is
+  migrated to the standard's five files after its reviews finish; the suite is the judge.
+- 9 Dec ~17:30: writing-system layer committed: `docs/writing-systems.md` (spec for 28
+  languages, gaps G1–G20; top: vi tone marks graded as correct, Devanagari tokeniser cuts
+  combining marks, ja/zh tap segmentation and Han language tagging, no RTL, Codex A1 cap on
+  ko/ru) and a dormant `_shared/script_text.ts` with tests (Node shim 659/659; deno not run).

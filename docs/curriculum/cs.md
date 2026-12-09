@@ -10,6 +10,21 @@ distance between written standard Czech (*spisovná čeština*) and the Common C
 map. Claude drafted it from reference grammars and general knowledge. No native speaker or
 Czech linguist has reviewed it.
 
+**Revision (9 Dec 2026, session 8).** Completeness pass against the languages-B checklist
+(`docs/curriculum/notes/README.md` §5); the per-item table is in `docs/curriculum/notes/cs.md`
+§1. Ten concepts added, none renamed, deleted or re-levelled: A1 `typing-czech-diacritics`
+(S2); A2 `imperative-full-and-at` (G11, G23), `adverbs-from-adjectives` (G13 and adverb
+formation), `consonant-and-vowel-alternations` (stem alternations behind every case ending),
+`holidays-and-customs-vocab` (V4); B1 `two-way-prepositions` (G15), `time-clauses-nez-dokud`
+(G18), `reflexive-sebe-and-reciprocals` (G3, G22), `causation-nechat-dat` (G22),
+`impersonal-modal-predicates` (G12). Three descriptions widened: `yes-no-questions` names the
+tag questions *ne?* and *viď?* (G10); `tykani-vs-vykani` names the singular *-l* form and
+adjective with *vy* to one person (G29); `discourse-particles` names *přece*, *vždyť* and
+*snad* (G27). Totals move from 214 to 224 concepts (201 counted for level-up). The CNC data
+licence agreement was read today: it forbids commercial use of ORTOFON and ORAL data and of
+statistics derived from them, so judgement call 9 below is settled against them (notes §4).
+Still AI-drafted only; no native speaker has reviewed it, and none is promised.
+
 **Launch level.** The owner decided on 8 December 2026 that every launch language ships at
 full launch level, with no beta label (`redesign-pass3-notes.md`, "The full launch list").
 Nothing in this map is labelled beta. Routing, sources and the build checklist are in
@@ -110,13 +125,13 @@ excluded from level-up (owner decision D8 in `curriculum-map.md`).
 
 | | A1 | A2 | B1 | B2 | C1 | C2 | Total |
 |---|---|---|---|---|---|---|---|
-| Grammar | 26 | 20 | 18 | 11 | 3 | 3 | 81 |
-| Vocabulary | 15 | 8 | 6 | 6 | 4 | 2 | 41 |
-| Pronunciation | 10 | 3 | 3 | 2 | 2 | 2 | 22 |
+| Grammar | 26 | 23 | 23 | 11 | 3 | 3 | 89 |
+| Vocabulary | 15 | 9 | 6 | 6 | 4 | 2 | 42 |
+| Pronunciation | 11 | 3 | 3 | 2 | 2 | 2 | 23 |
 | Phrasing | 5 | 6 | 12 | 10 | 9 | 7 | 49 |
 | Register | 3 | 3 | 3 | 3 | 6 | 3 | 21 |
-| **All concepts** | 59 | 40 | 42 | 32 | 24 | 17 | 214 |
-| **Counted for level-up** (excluding pronunciation, D8) | 49 | 37 | 39 | 30 | 22 | 15 | 192 |
+| **All concepts** | 60 | 44 | 47 | 32 | 24 | 17 | 224 |
+| **Counted for level-up** (excluding pronunciation, D8) | 49 | 41 | 44 | 30 | 22 | 15 | 201 |
 
 | | A1 | A2 | B1 | B2 | C1 | C2 |
 |---|---|---|---|---|---|---|
@@ -124,7 +139,7 @@ excluded from level-up (owner decision D8 in `curriculum-map.md`).
 | **Receptive vocabulary target, cumulative lemmas (planning numbers, as French D5)** | ~1,000 | ~2,000 | ~3,000 | ~5,000 | ~8,000+ | ~12,000+ |
 | **Feed media the learner can follow** | Learner-directed Czech, very slow, strong visuals, both subtitles | Slow, clear learner series, street interviews and children's content with Czech subtitles | Vlogs, explainers and regional news at moderate speed | Normal-speed news, talk shows, podcasts, most series and films | Fast Common Czech, comedy, slang, Moravian and Silesian speech | Anything, including literary readings and dense debate |
 
-**Total:** 214 concepts (grammar 81, vocabulary 41, pronunciation 22, phrasing 49, register 21); 192 count for level-up. Of the ids, 103 are the shared ids of `can-do.md` §2 (all of them) and
+**Total:** 224 concepts (grammar 89, vocabulary 42, pronunciation 23, phrasing 49, register 21); 201 count for level-up (revision of 9 December 2026: ten added). Of the ids, 103 are the shared ids of `can-do.md` §2 (all of them) and
 the rest are Czech-specific. Nothing is authored yet.
 
 **Why the shape differs.** Czech front-loads case morphology as German and Finnish do, but
@@ -153,10 +168,10 @@ list has display names and can-do ids.
 
 Can-dos: `cando.a1.*` (`can-do.md` §1, A1).
 
-**Concepts (59)**
+**Concepts (60)**
 - Grammar (26): `noun-gender-and-animacy`, `no-articles`, `personal-pronouns-and-drop`, `byt-present`, `present-conjugation-types`, `negation-ne-and-double`, `yes-no-questions`, `question-words`, `nominative-plural`, `accusative-singular`, `adjective-agreement-basic`, `possessives-muj-tvuj`, `demonstratives-ten-ta-to`, `locative-basic`, `motion-to-places`, `genitive-after-quantities`, `instrumental-s`, `vocative`, `modal-verbs`, `mit-rad-and-libit-se`, `reflexive-se-si`, `clitic-second-position`, `past-tense-l-participle`, `imperative-basic`, `motion-verbs-jit-jet`, `conjunctions-a-ale-nebo`.
 - Vocabulary (15): `everyday-vocab`, `numbers-time`, `family-vocab`, `food-drink-vocab`, `home-vocab`, `colors-vocab`, `body-vocab`, `clothing-vocab`, `weather-vocab`, `places-town-vocab`, `directions-vocab`, `jobs-vocab`, `days-months-seasons`, `common-adjectives`, `common-verbs`.
-- Pronunciation (10): `vowel-length`, `letter-sound-correspondence`, `palatal-consonants`, `r-hacek`, `syllabic-r-and-l`, `first-syllable-stress`, `voicing-assimilation`, `common-czech-sound-changes`, `alphabet-and-spelling-aloud`, `question-intonation`.
+- Pronunciation (11): `vowel-length`, `letter-sound-correspondence`, `palatal-consonants`, `r-hacek`, `syllabic-r-and-l`, `first-syllable-stress`, `voicing-assimilation`, `common-czech-sound-changes`, `alphabet-and-spelling-aloud`, `question-intonation`, `typing-czech-diacritics`.
 - Phrasing (5): `introducing-yourself`, `likes-and-dislikes`, `everyday-transactions`, `simple-online-posts`, `relaying-simple-information`.
 - Register (3): `greetings-politeness`, `tykani-vs-vykani`, `spisovna-and-obecna-cestina`.
 
@@ -168,7 +183,7 @@ Can-dos: `cando.a1.*` (`can-do.md` §1, A1).
 | `byt-present` | grammar | jsem, jsi, je, jsme, jste, jsou; the spoken jseš recognised, and není for is not | `personal-pronouns-and-drop` | RP A1 [I]; SH [I] |
 | `present-conjugation-types` | grammar | The -á- type (dělat), -í- type (mluvit), -uje- type (pracovat) and -e- type (číst, psát), and mít | `byt-present` | RP A1 [I]; NA [I] |
 | `negation-ne-and-double` | grammar | ne- written together with the verb, and double negation with nikdo, nic, nikde, nikdy | `present-conjugation-types` | RP A1 [I] |
-| `yes-no-questions` | grammar | Statement word order or the verb first, marked by melody; jo as the everyday yes and ano as the neutral one | `present-conjugation-types` | PMČ [I]; SH [I] |
+| `yes-no-questions` | grammar | Statement word order or the verb first, marked by melody; jo as the everyday yes and ano as the neutral one; the tag questions ne? and viď? (viďte to vy) | `present-conjugation-types` | PMČ [I]; SH [I] |
 | `question-words` | grammar | co, kdo, kde, kam, odkud, kdy, jak, kolik, proč, který, jaký, čí | `yes-no-questions` | RP A1 [I] |
 | `nominative-plural` | grammar | The frequent plural endings by gender (-y, -i, -e, -a) and the irregular lidé and děti | `noun-gender-and-animacy` | RP A1 [I] |
 | `accusative-singular` | grammar | Direct objects: -a to -u for feminines, -a for animate masculines, no change for inanimates and neuters; after mít, chtít, potřebovat | `noun-gender-and-animacy` | RP A1 [I]; NA [I] |
@@ -213,13 +228,14 @@ Can-dos: `cando.a1.*` (`can-do.md` §1, A1).
 | `common-czech-sound-changes` | pronunciation | The sound changes heard in everyday speech in Bohemia: ej for ý (dobrej), í or ý for é, v- before o- (vokno), recognised from the start and accepted | `vowel-length` | SH [I]; NES [I]; ORT [V corpus exists] |
 | `alphabet-and-spelling-aloud` | pronunciation | Letter names with háček and čárka spoken (s s háčkem, a s čárkou) and the symbols needed to spell an email address | `letter-sound-correspondence` | CEFR; [I] |
 | `question-intonation` | pronunciation | A rise at the end of yes/no questions and a fall in question-word questions | `yes-no-questions`, `first-syllable-stress` | PAL [I] |
+| `typing-czech-diacritics` | pronunciation | Typing háček, čárka and kroužek on phone and computer keyboards (long-press, the Czech layout's top row), and when chat without diacritics is accepted | `alphabet-and-spelling-aloud` | [I]; added 9 Dec 2026 (S2) *(judgement)* |
 | `introducing-yourself` | phrasing | Name, origin, where you live, age, job and languages, and asking the same of others with ty or vy | `byt-present`, `question-words`, `greetings-politeness`, `tykani-vs-vykani` | CEFR (as French D3) |
 | `likes-and-dislikes` | phrasing | Saying what you like and dislike with mít rád, rád plus a verb and líbit se | `mit-rad-and-libit-se` | CEFR (as French D3) |
 | `everyday-transactions` | phrasing | Ordering, asking prices, buying and paying with chtěl bych as a chunk, dám si and prosím | `numbers-time`, `modal-verbs`, `accusative-singular` | CEFR |
 | `simple-online-posts` | phrasing | Short posts about what you did or liked, reacting to posts, and the field labels of Czech forms (jméno, příjmení, datum narození) | `introducing-yourself`, `likes-and-dislikes`, `past-tense-l-participle` | CEFR (as French D9) |
 | `relaying-simple-information` | phrasing | Passing on a name, number, price, time or place from a sign, notice or another person | `numbers-time`, `locative-basic` | CEFR (as French D9) |
 | `greetings-politeness` | register | dobrý den, ahoj and čau, na shledanou and the spoken nashle, děkuju and díky, prosím in its several uses, promiňte | — | CEFR; [I] |
-| `tykani-vs-vykani` | register | vy with plural verb forms to strangers, older people and at work; ty with friends, family and children; who offers ty first | `personal-pronouns-and-drop` | RP A1 [I] |
+| `tykani-vs-vykani` | register | vy with plural verb forms to strangers, older people and at work, with the -l form and adjectives singular for one person (byl jste, jste unavený); ty with friends, family and children; who offers ty first | `personal-pronouns-and-drop` | RP A1 [I] |
 | `spisovna-and-obecna-cestina` | register | Written standard Czech (spisovná čeština) and the Common Czech (obecná čeština) heard in most everyday speech in Bohemia: what differs and when each is expected | `personal-pronouns-and-drop` | SH [I]; NES [I] |
 
 **Placement.** Five choices are mine *(judgement)*:
@@ -243,9 +259,9 @@ Can-dos: `cando.a1.*` (`can-do.md` §1, A1).
 
 Can-dos: `cando.a2.*` (`can-do.md` §1, A2).
 
-**Concepts (40)**
-- Grammar (20): `verbal-aspect-pairs`, `future-tense`, `genitive-case`, `dative-case`, `locative-case-full`, `instrumental-case-full`, `pronoun-case-forms`, `plural-cases-basic`, `adjective-declension-singular`, `common-czech-endings`, `motion-verbs-determinate`, `comparative-superlative`, `dative-experiencer`, `subordinators-basic`, `conditional-polite`, `numerals-and-case`, `time-expressions`, `possessive-adjectives`, `relative-ktery-and-co`, `diminutives`.
-- Vocabulary (8): `shopping-money-vocab`, `travel-transport-vocab`, `health-vocab`, `daily-routine-vocab`, `leisure-sports-vocab`, `describing-people`, `feelings-vocab`, `nature-and-animals-vocab`.
+**Concepts (44)**
+- Grammar (23): `verbal-aspect-pairs`, `future-tense`, `genitive-case`, `dative-case`, `locative-case-full`, `instrumental-case-full`, `pronoun-case-forms`, `plural-cases-basic`, `adjective-declension-singular`, `common-czech-endings`, `motion-verbs-determinate`, `comparative-superlative`, `dative-experiencer`, `subordinators-basic`, `conditional-polite`, `numerals-and-case`, `time-expressions`, `possessive-adjectives`, `relative-ktery-and-co`, `diminutives`, `imperative-full-and-at`, `adverbs-from-adjectives`, `consonant-and-vowel-alternations`.
+- Vocabulary (9): `shopping-money-vocab`, `travel-transport-vocab`, `health-vocab`, `daily-routine-vocab`, `leisure-sports-vocab`, `describing-people`, `feelings-vocab`, `nature-and-animals-vocab`, `holidays-and-customs-vocab`.
 - Pronunciation (3): `vowel-length-contrasts`, `consonant-clusters`, `glottal-stop-and-linking`.
 - Phrasing (6): `everyday-connectors`, `invitations-and-arrangements`, `online-transactions`, `relaying-the-main-point`, `group-task-language`, `telling-what-you-did`.
 - Register (3): `polite-requests`, `informal-messages`, `titles-and-address`.
@@ -272,6 +288,9 @@ Can-dos: `cando.a2.*` (`can-do.md` §1, A2).
 | `possessive-adjectives` | grammar | Possessive adjectives from names (Petrův, Janin) and their everyday use beside the genitive | `adjective-declension-singular` | RP A2 [I] |
 | `relative-ktery-and-co` | grammar | který agreeing with its noun, and the everyday co (ten kluk, co tam byl) heard in speech | `subordinators-basic` | PMČ [I]; SH [I] |
 | `diminutives` | grammar | -ek, -ka, -ko and -íček, -ička, frequent in speech for small things, affection and politeness (chvilku, pivko) | `noun-gender-and-animacy` | PMČ [I] |
+| `imperative-full-and-at` | grammar | Forming the imperative from the present stem (-0, -i, -ej; -me, -te), the first-person plural pojďme and dělejme, and ať with the present for let him, let them and wishes | `imperative-basic`, `verbal-aspect-pairs` | RP A2 [I]; NA [I]; added 9 Dec 2026 (G11, G23) |
+| `adverbs-from-adjectives` | grammar | Adverbs in -e or -ě and -o from adjectives (dobře, rychle, dlouho), their comparatives (líp, víc, dřív, rychleji) and the predicative use (je hezky, je mi dobře) | `adjective-declension-singular`, `comparative-superlative` | RP A2 [I]; added 9 Dec 2026 (G13) |
+| `consonant-and-vowel-alternations` | grammar | The stem changes behind the endings: k to c, h to z, ch to š, r to ř before -e or -i (Praha and v Praze, kluk and kluci), and long to short vowels in the stem (dům and domu, kůň and koně) | `locative-case-full`, `nominative-plural` | PMČ [I]; NA [I]; added 9 Dec 2026 *(judgement)* |
 | `shopping-money-vocab` | vocabulary | Shops, quantities, prices, offers and paying by card | `everyday-transactions` | CEFR |
 | `travel-transport-vocab` | vocabulary | Tickets, passes, apps, platforms, delays and announcements | `motion-verbs-determinate` | CEFR |
 | `health-vocab` | vocabulary | Illness and pain (bolí mě, je mi špatně), the doctor's surgery and the pharmacy | `body-vocab`, `dative-experiencer` | CEFR |
@@ -280,6 +299,7 @@ Can-dos: `cando.a2.*` (`can-do.md` §1, A2).
 | `describing-people` | vocabulary | Appearance and character | `adjective-declension-singular` | CEFR |
 | `feelings-vocab` | vocabulary | Feelings and moods, many with a dative person | `dative-experiencer` | CEFR |
 | `nature-and-animals-vocab` | vocabulary | Forests, mountains, rivers, plants and animals | `locative-case-full` | CEFR |
+| `holidays-and-customs-vocab` | vocabulary | Christmas Eve and Christmas, Easter, name days (svátek, jmeniny), state holidays and the customs and foods that go with them | `days-months-seasons`, `food-drink-vocab` | CEFR; [I]; added 9 Dec 2026 (V4) |
 | `vowel-length-contrasts` | pronunciation | Minimal pairs for length in frequent words and endings, held without lengthening stressed short vowels | `vowel-length` | PAL [I] |
 | `consonant-clusters` | pronunciation | Long clusters at the start of words (čtvrt, zmrzlina, pstruh) without inserted vowels | `syllabic-r-and-l`, `voicing-assimilation` | PAL [I] |
 | `glottal-stop-and-linking` | pronunciation | The glottal stop before vowel-initial words in Bohemian speech and the smoother linking of Moravian speech, both accepted | `first-syllable-stress` | PAL [I] |
@@ -305,8 +325,8 @@ countries [I].
 
 Can-dos: `cando.b1.*` (`can-do.md` §1, B1).
 
-**Concepts (42)**
-- Grammar (18): `conditional-full`, `if-clauses-kdyby-jestli`, `aby-clauses`, `plural-declension-full`, `reflexive-passive-and-byt`, `passive-participles`, `aspect-in-narrative-and-commands`, `prefixed-verbs-meaning`, `indefinite-and-negative-pronouns`, `indirect-speech-and-questions`, `verbal-nouns-ni`, `numerals-ordinal-and-dates`, `connector-adverbs`, `word-order-and-emphasis`, `reflexive-svuj`, `verb-government`, `relative-jenz-recognition`, `i-y-spelling`.
+**Concepts (47)**
+- Grammar (23): `conditional-full`, `if-clauses-kdyby-jestli`, `aby-clauses`, `plural-declension-full`, `reflexive-passive-and-byt`, `passive-participles`, `aspect-in-narrative-and-commands`, `prefixed-verbs-meaning`, `indefinite-and-negative-pronouns`, `indirect-speech-and-questions`, `verbal-nouns-ni`, `numerals-ordinal-and-dates`, `connector-adverbs`, `word-order-and-emphasis`, `reflexive-svuj`, `verb-government`, `relative-jenz-recognition`, `i-y-spelling`, `two-way-prepositions`, `time-clauses-nez-dokud`, `reflexive-sebe-and-reciprocals`, `causation-nechat-dat`, `impersonal-modal-predicates`.
 - Vocabulary (6): `work-and-study-vocab`, `technology-internet-vocab`, `housing-vocab`, `everyday-admin-vocab`, `false-friends`, `everyday-slang-and-loans`.
 - Pronunciation (3): `connected-speech-reductions`, `intonation-patterns`, `assimilation-across-words`.
 - Phrasing (12): `discourse-particles`, `spoken-fillers`, `idioms`, `sequencing-a-story`, `expressing-opinion`, `cause-and-consequence`, `complaints-and-problems`, `hopes-plans-ambitions`, `online-comments-and-replies`, `summarising-a-short-text`, `checking-understanding`, `informal-go-between`.
@@ -332,6 +352,11 @@ Can-dos: `cando.b1.*` (`can-do.md` §1, B1).
 | `verb-government` | grammar | Verbs with a fixed case or preposition (čekat na, bát se, zeptat se, věřit, starat se o), learnt as units | `dative-case`, `genitive-case` | RP B1 [I] |
 | `relative-jenz-recognition` | grammar | jenž, jež and their cases recognised in formal writing and news | `relative-ktery-and-co` | PMČ [I] |
 | `i-y-spelling` | grammar | Spelling i or y after hard, soft and ambiguous consonants, the core listed words, and -i or -y in plural and past-tense endings | `plural-declension-full`, `letter-sound-correspondence` | ÚJČ [I]; PČP [I] |
+| `two-way-prepositions` | grammar | v, na, před, za, nad, pod, mezi with the locative or instrumental for where and the accusative for where to (na stole and na stůl, pod stolem and pod stůl) | `instrumental-case-full`, `motion-to-places` | RP B1 [I]; added 9 Dec 2026 (G15) |
+| `time-clauses-nez-dokud` | grammar | než for before, dokud and dokud ne for while and until, zatímco, jakmile, sotva and až with the future; aspect in each | `subordinators-basic`, `verbal-aspect-pairs` | RP B1 [I]; added 9 Dec 2026 (G18) |
+| `reflexive-sebe-and-reciprocals` | grammar | The full reflexive pronoun sebe, sobě, sebou in all cases (u sebe, pro sebe), and se and si as each other, with navzájem | `reflexive-se-si`, `pronoun-case-forms` | PMČ [I]; added 9 Dec 2026 (G3, G22) |
+| `causation-nechat-dat` | grammar | nechat and dát with the infinitive for having something done or letting it happen (nechat si opravit, dát si ušít), and nechat be for let be | `reflexive-se-si`, `modal-verbs` | PMČ [I]; added 9 Dec 2026 (G22) |
+| `impersonal-modal-predicates` | grammar | Impersonal modality: je třeba, je nutné, je možné, je potřeba, lze and the everyday dá se and nedá se, with the dative person where needed | `modal-verbs`, `dative-experiencer` | RP B1 [I]; added 9 Dec 2026 (G12) |
 | `work-and-study-vocab` | vocabulary | Workplaces, schooling, applications and meetings | `everyday-connectors` | CEFR |
 | `technology-internet-vocab` | vocabulary | Devices, apps and online life, with the many English loans and their Czech endings | `online-transactions` | CEFR |
 | `housing-vocab` | vocabulary | Renting, panel blocks and older flats, bills and repairs | `home-vocab` | CEFR |
@@ -341,7 +366,7 @@ Can-dos: `cando.b1.*` (`can-do.md` §1, B1).
 | `connected-speech-reductions` | pronunciation | The reductions of fast speech (dobrý den heard as one word, jako and vlastně shortened), recognised and never required | `common-czech-sound-changes`, `consonant-clusters` | PAL [I]; ORT [I] |
 | `intonation-patterns` | pronunciation | Falling statements, rising questions, lists, and the melody of surprise and politeness | `question-intonation` | PAL [I] |
 | `assimilation-across-words` | pronunciation | Voicing assimilation across word boundaries and with prepositions (v Praze, s bratrem) | `voicing-assimilation` | PAL [I] |
-| `discourse-particles` | phrasing | no, jako, prostě, vlastně, teda, hele, jo, fakt and že jo as they shape everyday talk | `everyday-connectors` | SH [I]; ORT [I] |
+| `discourse-particles` | phrasing | no, jako, prostě, vlastně, teda, hele, jo, fakt and že jo as they shape everyday talk, and the persuasive přece, vždyť and snad | `everyday-connectors` | SH [I]; ORT [I] |
 | `spoken-fillers` | phrasing | ehm, no, jako and prostě to hold the floor while thinking | `discourse-particles` | CEFR; [I] |
 | `idioms` | phrasing | Frequent idioms of everyday speech | `everyday-vocab` | CEFR |
 | `sequencing-a-story` | phrasing | Telling a story or a film plot in order with nejdřív, pak, nakonec | `telling-what-you-did`, `connector-adverbs` | CEFR |
@@ -664,7 +689,10 @@ In rough order of impact:
 8. **Moravian and Silesian framing** in `moravian-and-bohemian-speech` and `dialect-awareness`,
    reviewed by speakers from Moravia and Silesia.
 9. **Frequency-list licences:** the CNC lists are CC BY 4.0 [V]; ORTOFON and ORAL terms come
-   from the CNC licence agreement, which could not be read today.
+   from the CNC licence agreement, which could not be read on 8 December. Read on 9 December
+   2026 [V]: it limits use to research and forbids commercial use of the data "or any
+   derivative work (including but not limited to statistics …)". ORTOFON and ORAL counts are
+   therefore out unless the CNC grants a separate commercial licence (`notes/cs.md` §4).
 10. **Slovak clips** excluded from the Czech feed below C1.
 
 ---
@@ -712,7 +740,7 @@ level, prerequisites, can-do ids, description). Validated with
 `python3 docs/curriculum/validate.py docs/curriculum/cs.md`. The bundle is loaded by language
 code (`lingala-pilot.md` §2.1); it is not appended to the French `ConceptTaxonomy.swift`.
 
-### A1 (59 concepts)
+### A1 (60 concepts)
 
 ```concepts
 noun-gender-and-animacy | Gender and animacy | grammar | A1 | - | cando.a1.grammar | Masculine animate, masculine inanimate, feminine and neuter, guessed from the ending (consonant, -a, -o, -e, -í) with the frequent exceptions learnt with each noun
@@ -721,7 +749,7 @@ personal-pronouns-and-drop | Pronouns and pronoun drop | grammar | A1 | noun-gen
 byt-present | být | grammar | A1 | personal-pronouns-and-drop | cando.a1.grammar, cando.a1.speaking | jsem, jsi, je, jsme, jste, jsou; the spoken jseš recognised, and není for is not
 present-conjugation-types | Present-tense verb types | grammar | A1 | byt-present | cando.a1.grammar | The -á- type (dělat), -í- type (mluvit), -uje- type (pracovat) and -e- type (číst, psát), and mít
 negation-ne-and-double | Negation | grammar | A1 | present-conjugation-types | cando.a1.grammar, cando.a1.interaction | ne- written together with the verb, and double negation with nikdo, nic, nikde, nikdy
-yes-no-questions | Yes/no questions | grammar | A1 | present-conjugation-types | cando.a1.interaction | Statement word order or the verb first, marked by melody; jo as the everyday yes and ano as the neutral one
+yes-no-questions | Yes/no questions | grammar | A1 | present-conjugation-types | cando.a1.interaction | Statement word order or the verb first, marked by melody; jo as the everyday yes and ano as the neutral one; the tag questions ne? and viď? (viďte to vy)
 question-words | Question words | grammar | A1 | yes-no-questions | cando.a1.interaction | co, kdo, kde, kam, odkud, kdy, jak, kolik, proč, který, jaký, čí
 nominative-plural | Plural in the basic form | grammar | A1 | noun-gender-and-animacy | cando.a1.grammar | The frequent plural endings by gender (-y, -i, -e, -a) and the irregular lidé and děti
 accusative-singular | The object form | grammar | A1 | noun-gender-and-animacy | cando.a1.grammar | Direct objects: -a to -u for feminines, -a for animate masculines, no change for inanimates and neuters; after mít, chtít, potřebovat
@@ -766,17 +794,18 @@ voicing-assimilation | Voicing and final devoicing | pronunciation | A1 | letter
 common-czech-sound-changes | Common Czech sounds | pronunciation | A1 | vowel-length | cando.a1.listening, cando.a1.phonology | The sound changes heard in everyday speech in Bohemia: ej for ý (dobrej), í or ý for é, v- before o- (vokno), recognised from the start and accepted
 alphabet-and-spelling-aloud | Alphabet and spelling aloud | pronunciation | A1 | letter-sound-correspondence | cando.a1.phonology, cando.a1.writing | Letter names with háček and čárka spoken (s s háčkem, a s čárkou) and the symbols needed to spell an email address
 question-intonation | Question intonation | pronunciation | A1 | yes-no-questions, first-syllable-stress | cando.a1.phonology, cando.a1.interaction | A rise at the end of yes/no questions and a fall in question-word questions
+typing-czech-diacritics | Typing Czech letters | pronunciation | A1 | alphabet-and-spelling-aloud | cando.a1.writing, cando.a1.online | Typing háček, čárka and kroužek on phone and computer keyboards (long-press, the Czech layout's top row), and when chat without diacritics is accepted
 introducing-yourself | Introducing yourself | phrasing | A1 | byt-present, question-words, greetings-politeness, tykani-vs-vykani | cando.a1.speaking, cando.a1.interaction | Name, origin, where you live, age, job and languages, and asking the same of others with ty or vy
 likes-and-dislikes | Likes and dislikes | phrasing | A1 | mit-rad-and-libit-se | cando.a1.speaking | Saying what you like and dislike with mít rád, rád plus a verb and líbit se
 everyday-transactions | Everyday transactions | phrasing | A1 | numbers-time, modal-verbs, accusative-singular | cando.a1.interaction, cando.a1.listening | Ordering, asking prices, buying and paying with chtěl bych as a chunk, dám si and prosím
 simple-online-posts | Simple online posts | phrasing | A1 | introducing-yourself, likes-and-dislikes, past-tense-l-participle | cando.a1.online, cando.a1.writing | Short posts about what you did or liked, reacting to posts, and the field labels of Czech forms (jméno, příjmení, datum narození)
 relaying-simple-information | Relaying simple information | phrasing | A1 | numbers-time, locative-basic | cando.a1.mediation, cando.a1.reading | Passing on a name, number, price, time or place from a sign, notice or another person
 greetings-politeness | Greetings and politeness | register | A1 | - | cando.a1.interaction | dobrý den, ahoj and čau, na shledanou and the spoken nashle, děkuju and díky, prosím in its several uses, promiňte
-tykani-vs-vykani | ty and vy | register | A1 | personal-pronouns-and-drop | cando.a1.interaction, cando.a1.grammar | vy with plural verb forms to strangers, older people and at work; ty with friends, family and children; who offers ty first
+tykani-vs-vykani | ty and vy | register | A1 | personal-pronouns-and-drop | cando.a1.interaction, cando.a1.grammar | vy with plural verb forms to strangers, older people and at work, with the -l form and adjectives singular for one person (byl jste, jste unavený); ty with friends, family and children; who offers ty first
 spisovna-and-obecna-cestina | Standard and Common Czech | register | A1 | personal-pronouns-and-drop | cando.a1.listening, cando.a1.reading | Written standard Czech (spisovná čeština) and the Common Czech (obecná čeština) heard in most everyday speech in Bohemia: what differs and when each is expected
 ```
 
-### A2 (40 concepts)
+### A2 (44 concepts)
 
 ```concepts
 verbal-aspect-pairs | Aspect pairs | grammar | A2 | past-tense-l-participle | cando.a2.grammar | Imperfective for process and repetition, perfective for one completed action; pairs made with a prefix, a suffix change or another stem (brát and vzít)
@@ -799,6 +828,9 @@ time-expressions | Time expressions | grammar | A2 | locative-case-full | cando.
 possessive-adjectives | Petrův and Janin | grammar | A2 | adjective-declension-singular | cando.a2.grammar | Possessive adjectives from names (Petrův, Janin) and their everyday use beside the genitive
 relative-ktery-and-co | který and spoken co | grammar | A2 | subordinators-basic | cando.a2.grammar | který agreeing with its noun, and the everyday co (ten kluk, co tam byl) heard in speech
 diminutives | Diminutives | grammar | A2 | noun-gender-and-animacy | cando.a2.grammar, cando.a2.vocabulary | -ek, -ka, -ko and -íček, -ička, frequent in speech for small things, affection and politeness (chvilku, pivko)
+imperative-full-and-at | Imperative and ať | grammar | A2 | imperative-basic, verbal-aspect-pairs | cando.a2.grammar, cando.a2.interaction | Forming the imperative from the present stem (-0, -i, -ej; -me, -te), the first-person plural pojďme and dělejme, and ať with the present for let him, let them and wishes
+adverbs-from-adjectives | Adverbs from adjectives | grammar | A2 | adjective-declension-singular, comparative-superlative | cando.a2.grammar | Adverbs in -e or -ě and -o from adjectives (dobře, rychle, dlouho), their comparatives (líp, víc, dřív, rychleji) and the predicative use (je hezky, je mi dobře)
+consonant-and-vowel-alternations | Stem alternations | grammar | A2 | locative-case-full, nominative-plural | cando.a2.grammar | The stem changes behind the endings: k to c, h to z, ch to š, r to ř before -e or -i (Praha and v Praze, kluk and kluci), and long to short vowels in the stem (dům and domu, kůň and koně)
 shopping-money-vocab | Shopping and money | vocabulary | A2 | everyday-transactions | cando.a2.vocabulary | Shops, quantities, prices, offers and paying by card
 travel-transport-vocab | Travel and transport | vocabulary | A2 | motion-verbs-determinate | cando.a2.vocabulary, cando.a2.listening | Tickets, passes, apps, platforms, delays and announcements
 health-vocab | Health | vocabulary | A2 | body-vocab, dative-experiencer | cando.a2.vocabulary | Illness and pain (bolí mě, je mi špatně), the doctor's surgery and the pharmacy
@@ -807,6 +839,7 @@ leisure-sports-vocab | Leisure and sports | vocabulary | A2 | likes-and-dislikes
 describing-people | Describing people | vocabulary | A2 | adjective-declension-singular | cando.a2.vocabulary | Appearance and character
 feelings-vocab | Feelings | vocabulary | A2 | dative-experiencer | cando.a2.vocabulary | Feelings and moods, many with a dative person
 nature-and-animals-vocab | Nature and animals | vocabulary | A2 | locative-case-full | cando.a2.vocabulary | Forests, mountains, rivers, plants and animals
+holidays-and-customs-vocab | Holidays and customs | vocabulary | A2 | days-months-seasons, food-drink-vocab | cando.a2.vocabulary, cando.a2.reading | Christmas Eve and Christmas, Easter, name days (svátek, jmeniny), state holidays and the customs and foods that go with them
 vowel-length-contrasts | Length that changes meaning | pronunciation | A2 | vowel-length | cando.a2.phonology | Minimal pairs for length in frequent words and endings, held without lengthening stressed short vowels
 consonant-clusters | Consonant clusters | pronunciation | A2 | syllabic-r-and-l, voicing-assimilation | cando.a2.phonology | Long clusters at the start of words (čtvrt, zmrzlina, pstruh) without inserted vowels
 glottal-stop-and-linking | Glottal stop and linking | pronunciation | A2 | first-syllable-stress | cando.a2.phonology, cando.a2.listening | The glottal stop before vowel-initial words in Bohemian speech and the smoother linking of Moravian speech, both accepted
@@ -821,7 +854,7 @@ informal-messages | Informal messages | register | A2 | spisovna-and-obecna-cest
 titles-and-address | Titles in address | register | A2 | vocative, tykani-vs-vykani | cando.a2.interaction, cando.a2.reading | pane and paní with the surname or title in the vocative (pane doktore, paní inženýrko), academic titles in formal settings, and slečna as dated
 ```
 
-### B1 (42 concepts)
+### B1 (47 concepts)
 
 ```concepts
 conditional-full | The conditional | grammar | B1 | conditional-polite | cando.b1.grammar | bych, bys, by, bychom, byste, by with the -l form in all persons; the past conditional recognised
@@ -842,6 +875,11 @@ reflexive-svuj | svůj | grammar | B1 | possessives-muj-tvuj | cando.b1.grammar 
 verb-government | Verbs and their cases | grammar | B1 | dative-case, genitive-case | cando.b1.grammar | Verbs with a fixed case or preposition (čekat na, bát se, zeptat se, věřit, starat se o), learnt as units
 relative-jenz-recognition | jenž in writing | grammar | B1 | relative-ktery-and-co | cando.b1.reading | jenž, jež and their cases recognised in formal writing and news
 i-y-spelling | i or y | grammar | B1 | plural-declension-full, letter-sound-correspondence | cando.b1.writing | Spelling i or y after hard, soft and ambiguous consonants, the core listed words, and -i or -y in plural and past-tense endings
+two-way-prepositions | Location and direction | grammar | B1 | instrumental-case-full, motion-to-places | cando.b1.grammar | v, na, před, za, nad, pod, mezi with the locative or instrumental for where and the accusative for where to (na stole and na stůl, pod stolem and pod stůl)
+time-clauses-nez-dokud | Time clauses | grammar | B1 | subordinators-basic, verbal-aspect-pairs | cando.b1.grammar, cando.b1.writing | než for before, dokud and dokud ne for while and until, zatímco, jakmile, sotva and až with the future; aspect in each
+reflexive-sebe-and-reciprocals | sebe and each other | grammar | B1 | reflexive-se-si, pronoun-case-forms | cando.b1.grammar | The full reflexive pronoun sebe, sobě, sebou in all cases (u sebe, pro sebe), and se and si as each other, with navzájem
+causation-nechat-dat | Having something done | grammar | B1 | reflexive-se-si, modal-verbs | cando.b1.grammar, cando.b1.interaction | nechat and dát with the infinitive for having something done or letting it happen (nechat si opravit, dát si ušít), and nechat be for let be
+impersonal-modal-predicates | je třeba and dá se | grammar | B1 | modal-verbs, dative-experiencer | cando.b1.grammar, cando.b1.reading | Impersonal modality: je třeba, je nutné, je možné, je potřeba, lze and the everyday dá se and nedá se, with the dative person where needed
 work-and-study-vocab | Work and study | vocabulary | B1 | everyday-connectors | cando.b1.vocabulary | Workplaces, schooling, applications and meetings
 technology-internet-vocab | Technology and the internet | vocabulary | B1 | online-transactions | cando.b1.vocabulary, cando.b1.online | Devices, apps and online life, with the many English loans and their Czech endings
 housing-vocab | Housing | vocabulary | B1 | home-vocab | cando.b1.vocabulary | Renting, panel blocks and older flats, bills and repairs
@@ -851,7 +889,7 @@ everyday-slang-and-loans | Everyday slang and loans | vocabulary | B1 | informal
 connected-speech-reductions | Fast-speech reductions | pronunciation | B1 | common-czech-sound-changes, consonant-clusters | cando.b1.listening, cando.b1.phonology | The reductions of fast speech (dobrý den heard as one word, jako and vlastně shortened), recognised and never required
 intonation-patterns | Intonation patterns | pronunciation | B1 | question-intonation | cando.b1.phonology | Falling statements, rising questions, lists, and the melody of surprise and politeness
 assimilation-across-words | Voicing across words | pronunciation | B1 | voicing-assimilation | cando.b1.phonology | Voicing assimilation across word boundaries and with prepositions (v Praze, s bratrem)
-discourse-particles | Discourse particles | phrasing | B1 | everyday-connectors | cando.b1.listening, cando.b1.interaction | no, jako, prostě, vlastně, teda, hele, jo, fakt and že jo as they shape everyday talk
+discourse-particles | Discourse particles | phrasing | B1 | everyday-connectors | cando.b1.listening, cando.b1.interaction | no, jako, prostě, vlastně, teda, hele, jo, fakt and že jo as they shape everyday talk, and the persuasive přece, vždyť and snad
 spoken-fillers | Spoken fillers | phrasing | B1 | discourse-particles | cando.b1.interaction | ehm, no, jako and prostě to hold the floor while thinking
 idioms | Idioms | phrasing | B1 | everyday-vocab | cando.b1.vocabulary | Frequent idioms of everyday speech
 sequencing-a-story | Sequencing a story | phrasing | B1 | telling-what-you-did, connector-adverbs | cando.b1.speaking | Telling a story or a film plot in order with nejdřív, pak, nakonec

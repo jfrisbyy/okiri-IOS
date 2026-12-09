@@ -1687,3 +1687,247 @@ claims are [I] unless tagged.
 - **Typical errors:** one-sided framing.
 - **Teach and test:** mediation tasks. Mastery: mediates.
 
+---
+
+## §3 Pronunciation, tone and phoneme notes
+
+**Inventory** [I unless tagged]:
+- **Vowels:** /a i u e o/, short and long (length phonemic); う unrounded or weakly rounded,
+  centralised in Tokyo speech. No reduction in unstressed position.
+- **Consonants:** /p b t d k g/, /s z/, /h/, /m n/, /r/ (flap), /j w/; allophones that matter to
+  learners: し [ɕi], ち [tɕi], つ [tsu], ふ [ɸu], ひ [çi], じ/ぢ and ず/づ merged, word-initial
+  ざ-row often affricated; /g/ as [ŋ] word-internally in older Tokyo speech, rarer in younger
+  speakers (both accepted).
+- **Moraic segments:** っ (geminate, one mora), ん (moraic nasal, assimilates), the second half
+  of a long vowel (one mora).
+- **Prosody:** Tokyo pitch accent: each word has a fixed high/low pattern, the first two morae
+  differ in pitch, and the accent nucleus (the fall) is lexical; flat (平板) words have no fall.
+  Not stress, not tone. Downstep through the phrase. Kansai has a different system (recognition
+  only).
+- **Devoicing:** /i u/ between voiceless consonants and in final -す; Tokyo norm, not required.
+
+**Hard contrasts per native language:**
+| Native | Hardest contrasts | Positive transfer |
+|---|---|---|
+| en | long vs short vowels, っ, mora timing, pure vowels (no diphthongs), r flap, つ word-initially, ふ, pitch not stress | — |
+| es | vowel length, っ, ん as a mora, つ, ず/す voicing | five vowels, the flap |
+| zh-Hans | vowel length, っ, pitch accent heard as tone, voicing (が/か: Mandarin contrasts aspiration, not voicing) [I], ん as a mora | syllable-sized units, kanji |
+| hi | ず/つ, single liquid for r and l, pitch accent | vowel length, geminates, SOV prosody |
+| pt-BR | mora timing, nasalised vowels before ん, vowel reduction, つ and ち | open syllables |
+| fr | rounded う, length, っ, ふ, final-syllable stress habit not needed | no lexical stress (pitch accent is new but does not fight stress) |
+
+**Connected speech:** rendaku and counter sound changes (learnt per word), ん assimilation,
+vowel devoicing, contractions (-てる, -ちゃう, -なきゃ, じゃ, って), casual reductions
+(すいません, ありがとうございます shortened, ん for の and ら), and particle dropping in casual
+speech.
+
+**Intonation:** phrase-initial rise and downstep; final rise for casual questions; final
+particles carry intonation that changes meaning (ね rising for confirmation, level for
+agreement); boundary tones for surprise, doubt and emphasis (C1).
+
+**Script–sound mapping:** kana are close to one-letter-one-mora with these exceptions: は, へ,
+を as particles; long vowels spelt えい and おう but said as long え and long お; small kana;
+じ/ぢ and ず/づ homophones; katakana ー; kanji readings depend on the word (heteronyms such as
+今日, 一日, 上手, 方, 何, 生 need reviewed readings) [V-doc: `docs/languages/ja.md` §E.2].
+
+**What ASR and TTS can and cannot do** [V-doc: `docs/languages/ja.md` §4, which cites its own
+sources read 8 December 2026]:
+- **Caption ASR:** YouTube captions first, then ElevenLabs Scribe; Japanese output has no word
+  spacing, so segmentation is always the analyser's job.
+- **Learner ASR:** Deepgram Nova-3 `multi` includes Japanese; a transcript can catch only
+  errors that change the word (missing long vowel or っ, wrong particle, wrong verb form or
+  politeness level), and only after both sides are converted to kana.
+- **Cannot be scored from a transcript:** pitch accent, devoicing, r quality, vowel quality,
+  mora timing when the word survives.
+- **Pronunciation scorer at launch:** Azure pronunciation assessment `ja-JP`; Okiri's own
+  mora-level scorer later. Pitch accent and devoicing are feedback only (D8).
+- **TTS:** ElevenLabs and Azure `ja-JP` voices; heteronyms and names sent as kana so audio and
+  furigana agree; generated clips round-tripped through ASR to check readings.
+
+**What the pronunciation card must show:** kana with mora boundaries (dots), the accent line
+(high/low over each mora, from UniDic and pyopenjtalk, labelled "predicted" until reviewed),
+devoiced morae greyed, long vowels and っ as their own beat, the romaji only inside the script
+track, audio from a reviewed Tokyo voice, and for minimal-pair items the pair family label
+(short/long, single/geminate, with/without ん, accent pattern).
+
+---
+
+## §4 Frequency vocabulary plan
+
+### 4.1 Primary source: wordfreq `ja` (data CC BY-SA 4.0, code Apache-2.0)
+
+- **What it is:** Robyn Speer's wordfreq, version 3.1.1 installed today; its Japanese list
+  blends five sources: Wikipedia, subtitles (OPUS OpenSubtitles 2018), web, Twitter and Reddit
+  [V: README source table row "Japanese ja 5 … Yes Yes - - Yes Yes Yes -", read today].
+- **Licence, quoted at the source today (9 Dec 2026,
+  https://raw.githubusercontent.com/rspeer/wordfreq/master/README.md, section "License"):**
+  "`wordfreq` is freely redistributable under the Apache license (see `LICENSE.txt`), and it
+  includes data files that may be redistributed under a Creative Commons
+  Attribution-ShareAlike 4.0 license (<https://creativecommons.org/licenses/by-sa/4.0/>)." The
+  same section adds that its OpenSubtitles data "may be used with attribution to OpenSubtitles"
+  and lists Wikipedia, ParaCrawl and the Leeds Internet Corpus among its CC-licensed sources [V].
+- **Commercial use:** allowed (CC BY-SA has no NonCommercial term) [V-doc:
+  `vocabulary-frequency-plan.md` §1.2].
+- **Two conditions read today that shape Okiri's use** [V]:
+  1. The data is frozen: "the data is unlikely to be updated again" (README, top). Words that
+     appeared after about 2021 are missing or under-ranked; Okiri's caption pool fills the gap.
+  2. The README answers "Can I convert wordfreq to a more convenient form … like a CSV file?"
+     with "No. The CSV format does not have any space for attribution or license information".
+     Okiri therefore never ships a bare CSV of wordfreq values; see 4.6.
+- **Size and coverage computed today** [V computed: wordfreq 3.1.1, `get_frequency_dict('ja')`
+  and `top_n_list('ja', …)`]: 214,960 forms in the large Japanese list; the top 1,000 forms carry
+  70.6% of the list's token frequency and the top 2,000 carry 77.0%. These are **forms** (MeCab
+  short units with particles and endings), not lemmas: the top 40 include の, に, て, は, が, た,
+  を, です, ます and inflection fragments such as なっ and まし [V computed]. Lemma coverage will
+  be lower per rank once particles and endings are moved to grammar.
+- **Why wordfreq and not the others:** the large spoken and written Japanese lists are
+  restricted (BCCWJ list free for research and education only; CSJ paid; ReazonSpeech limited to
+  Article 30-4 purposes) [V-doc: `docs/languages/ja.md` §2 and map source S7]; FrequencyWords'
+  Japanese file path returned 404 today and OpenSubtitles Japanese text has no word spaces, so
+  space-split counts would be unusable [V for the 404; I for the spacing]; Leipzig could not be
+  verified (below). wordfreq is the only checked, commercial-use, word-level Japanese list with
+  a spoken-like component (subtitles, Twitter, Reddit). *(judgement)*
+
+### 4.2 Fallback and companions
+
+| Source | Role | Licence checked today | Consequence |
+|---|---|---|---|
+| **Tatoeba Japanese sentences** (249,021 sentences [V-doc: map S6]) counted with Sudachi | **Fallback** ranking with no share-alike; conversational check | Terms of use read today: sentences carry CC BY 2.0 FR or CC0; "We are not generally opposed to using our content for commercial purposes. However, this choice depends primarily on contributors." [V https://tatoeba.org/en/terms_of_use] | Attribution only; per-sentence licences must be respected (CC BY and CC0 sentences only); counts derived by Okiri are facts [I] |
+| **UD_Japanese-GSD** treebank | Gold segmentation check for the lemmatiser | "licensed under the Creative Commons License Attribution-ShareAlike 4.0 International" [V LICENSE.txt today] | Internal testing only; nothing shipped |
+| **Okiri caption pool + Scribe transcripts** | **Long-term primary** once ≥ 5M characters [V-doc: `docs/languages/ja.md` §2.1] | Counting only, never redistributed [V-doc] | Blended with wordfreq; ranks stay server-side |
+| **scriptin/kanji-frequency** | Kanji sets per level | CC BY 4.0 [V-doc: map S3, verified 8 Dec] | Attribution |
+| **Leipzig Corpora Collection (Japanese)** | Would be a no-share-alike written cross-check | **Not verified:** the site served an anti-bot challenge and the download host a 403 today | Cleared only when a person opens the terms page or Leipzig confirms by email; Wiktionary's claim of CC BY 4.0 [V-doc: `vocabulary-frequency-plan.md` §1.1] is secondary |
+| **BCCWJ frequency list, CSJ** | Comparison only if NINJAL grants commercial use | Research and education only; CSJ paid [V-doc] | Not used until NINJAL agrees in writing |
+
+### 4.3 Segmenter, lemmatiser and their licences
+
+- **SudachiPy + SudachiDict** (mode B, normalised dictionary form) for lemmas. SudachiPy's
+  LICENSE file is the Apache License 2.0 [V, read today]; SudachiDict's README says "SudachiDict
+  by Works Applications Co., Ltd. is licensed under the Apache License, Version2.0" [V, read
+  today, https://raw.githubusercontent.com/WorksApplications/SudachiDict/develop/README.md].
+- **fugashi + UniDic** for readings and accent types. NINJAL's commercial-use page, read today:
+  "GPL v2.0 / LGPL v2.1 / 修正BSD のトリプルライセンスですので、営利目的での利用は自由に行うことができます"
+  ("as a triple licence of GPL 2.0, LGPL 2.1 and modified BSD, it may be used freely for
+  profit"), for written UniDic 2.x and later and spoken UniDic 2.2.x and later [V,
+  https://clrd.ninjal.ac.jp/unidic/commerce_use.html]. Okiri takes it under modified BSD.
+- wordfreq's own Japanese tokenisation is MeCab with ipadic [V: README]; its forms are
+  re-analysed with Sudachi before ranking (4.4).
+
+### 4.4 Normalisation
+
+1. Unicode NFKC (half-width katakana and full-width Latin folded) [V-doc: `docs/languages/ja.md` §E.3].
+2. Each wordfreq form is analysed with Sudachi; its frequency is credited to the **normalised
+   dictionary form** (分かる, わかる and 解る merge; 食べ and 食べる merge).
+3. **Removed from the vocabulary ranks and pinned as grammar:** particles, the copula, auxiliary
+   verbs and endings (ます, た, ない, れる/られる, そう, らしい), inflection fragments (なっ, まし).
+4. **Spoken contractions** (-てる, -ちゃう, -なきゃ, じゃん) map to their full forms for counting;
+   the spoken form is kept for display [V-doc: `docs/languages/ja.md` §2.2].
+5. **Variants merged:** okurigana variants, loanword long-vowel variants (コンピューター and
+   コンピュータ), iteration marks, old character forms; hiragana and katakana spellings of the
+   same native word merge when Sudachi gives one normalised form.
+6. **Excluded:** digits, Latin-only tokens, emoji, kaomoji, w and 笑 (pinned to
+   `informal-messages`), and proper nouns (person and place names), except place names in the
+   A1–A2 hand lists.
+7. **Hand-pinned to the top, not ranked:** particles, こそあど, numbers and counters, greetings and
+   set phrases, aizuchi and fillers [V-doc: `docs/languages/ja.md` §2.2].
+8. **Audit before use:** the top 2,000 lemmas are reviewed by two AI reviewers for segmentation
+   errors (wordfreq's MeCab units against Sudachi's), with Tatoeba and caption-pool ranks as
+   tie-breakers *(judgement)*.
+
+### 4.5 Rank bands per level
+
+Cumulative lemma targets from the map (§ Vocabulary targets); ranks are lemma ranks after 4.4,
+hand-pinned closed classes excluded.
+
+| Level | Lemma rank band | Cumulative receptive target | Kanji (cumulative) |
+|---|---|---|---|
+| A1 | 1–1,000 | ~1,000 | ~100 |
+| A2 | 1,001–2,000 | ~2,000 | ~300 |
+| B1 | 2,001–3,500 | ~3,500 | ~650 |
+| B2 | 3,501–6,000 | ~6,000 | ~1,000 |
+| C1 | 6,001–10,000 | ~10,000 | ~1,600 |
+| C2 | 10,001–15,000+ | ~15,000+ | 2,136 Jōyō + common others |
+
+The bands are planning numbers [V-doc: map]; thematic concepts can pull a lower-ranked word
+into an earlier level (konbini, station and admin words) with a note.
+
+### 4.6 The share-alike consequence
+
+Following `vocabulary-frequency-plan.md` §1.2 [V-doc]:
+- **Server-side rank only** (Supabase `word_frequency`, hidden by RLS; clients get "teach these
+  next" or per-clip band shares): nothing is shared, so share-alike is not triggered; attribution
+  is still given in the app's Sources screen *(judgement)*.
+- **A derived lemma-rank table bundled in the app:** that file, and only that file, is released
+  under CC BY-SA 4.0 with attribution to wordfreq (Robyn Speer, with its Zenodo citation) and to
+  its sources (OpenSubtitles, Wikipedia, the web and social-media sources the README names), a
+  statement that it was modified (re-lemmatised, filtered, re-ranked), a licence link, and the
+  same file published at a public URL without DRM. Because the wordfreq README asks that its data
+  not be stripped of attribution, the shipped file carries the attribution and licence inside
+  the file header, not only in a side file.
+- **Tatoeba counts** (CC BY) may be combined into the same CC BY-SA table (CC BY material may be
+  adapted under CC BY-SA) [I].
+- **Not affected:** app code, lesson content, glosses (JMdict glosses are themselves CC BY-SA and
+  live in their own file [V-doc: `docs/languages/ja.md` §4]), the backend and learner data.
+- **For counsel** (`vocabulary-frequency-plan.md` §1.5): whether per-clip band shares add up to a
+  substantial portion; the same question as French.
+
+---
+
+## §5 Open questions and owner decisions
+
+1. **Recognition-only exemption** for `headline-grammar-recognition` and
+   `classical-japanese-recognition` (grammar) still needs confirming for Japanese (map grading
+   note 1). The added `imperative-and-prohibitive-forms` is kept productive through quoting; if
+   reviewers judge quoting too thin, it needs the exemption too.
+2. **A2 grew from 52 to 60** with seven grammar additions. If A2 is too heavy, the candidates to
+   move to B1 are `plural-suffixes-tachi`, `noun-lists-ya-ka-toka` and `o-go-beautifying-prefix`
+   *(judgement)*.
+3. **`docs/curriculum/README.md`** still lists ja at 239 concepts; it is outside this session's
+   files and needs updating by whoever owns the index (259 now; level counts 76/60/49/34/24/16).
+4. **wordfreq is frozen** (data to about 2021). When the caption pool reaches its size target,
+   decide the blend weights (pool against wordfreq) and whether wordfreq stays as a check only.
+5. **Leipzig's Japanese corpora**: a person should open the terms page (blocked for automated
+   clients today) to see whether a no-share-alike written list is available.
+6. **NINJAL**: ask whether BCCWJ lemma counts may be used commercially; if yes, it becomes the
+   written companion.
+7. **Pitch accent data** (UniDic, pyopenjtalk) is predicted; no reviewed accent list exists. AI
+   review can check consistency against the NHK dictionary only where a licensed copy is
+   available [I].
+8. **No native-speaker review** is assumed. The AI reviewers should test every [I] form claim
+   in §2, especially the keigo forms, the counter sound changes and the Kansai forms.
+9. **Gendered speech framing** in `first-person-and-speech-styles` and `casual-sentence-particles`
+   (map judgement call 10) remains open for the reviewers.
+
+---
+
+## §6 Sources
+
+**Read or computed today (9 December 2026):**
+- wordfreq README (licence section, Japanese source row, sunset note, CSV question):
+  https://raw.githubusercontent.com/rspeer/wordfreq/master/README.md [V]
+- wordfreq 3.1.1 from PyPI, Japanese list size and coverage [V computed]
+- FrequencyWords README and LICENSE (MIT code, CC BY-SA 4.0 content); Japanese 2018 50k path
+  returned 404: https://github.com/hermitdave/FrequencyWords [V]
+- SudachiPy LICENSE (Apache 2.0):
+  https://raw.githubusercontent.com/WorksApplications/SudachiPy/develop/LICENSE [V]
+- SudachiDict README, "Licenses" section:
+  https://raw.githubusercontent.com/WorksApplications/SudachiDict/develop/README.md [V]
+- NINJAL UniDic commercial use: https://clrd.ninjal.ac.jp/unidic/commerce_use.html [V]
+- UD_Japanese-GSD LICENSE.txt:
+  https://raw.githubusercontent.com/UniversalDependencies/UD_Japanese-GSD/master/LICENSE.txt [V]
+- Tatoeba terms of use: https://tatoeba.org/en/terms_of_use [V]
+- Leipzig Corpora Collection: https://wortschatz.uni-leipzig.de/en/download/Japanese (anti-bot
+  challenge) and https://downloads.wortschatz-leipzig.de/corpora/ (403) [V: failure only]
+- `python3 docs/curriculum/validate.py docs/curriculum/ja.md`: OK, 259 concepts [V computed]
+
+**Okiri documents [V-doc]:** `docs/curriculum/ja.md` (the map, its sources S1–S8, kanji plan
+and contrast notes); `docs/curriculum/can-do.md` §1–§4; `docs/curriculum/notes/README.md`;
+`docs/languages/ja.md` §2 (frequency plan), §E (engine), §4 (speech routing);
+`docs/vocabulary-frequency-plan.md` §1; `docs/non-latin-foundation.md` §2–§4;
+`docs/content-sources/by-language/asian.md` §1 (Aozora Bunko and public-domain terms).
+
+**From knowledge, not checked today [I]:** Makino and Tsutsui, *A Dictionary of Basic /
+Intermediate / Advanced Japanese Grammar*; Martin (1975) *A Reference Grammar of Japanese*;
+Vance (2008) *The Sounds of Japanese*; NHK accent dictionary (2016); Agency for Cultural Affairs
+keigo guidelines (2007); the Japan Foundation's JF Standard and *Marugoto*; modern kana usage
+(1986).

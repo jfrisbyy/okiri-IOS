@@ -1174,7 +1174,7 @@ Checklist from `docs/curriculum/notes/README.md` §5. "added" marks a concept ad
 
 #### `checking-understanding` · B1 · phrasing
 - **Situation:** confirming what was said.
-- **Frame:** -다고요?, 다시 한번 말씀해 주시겠어요 as a chunk, 무슨 뜻이에요.
+- **Frame:** -다고요 (rising), a request to repeat built on 다시 + 말씀 + -아/어 주시겠어요, and a meaning question with 무슨 뜻.
 - **Register boundary:** -다고요 with rising tone is neutral; with falling tone it can sound irritated.
 - **Teach and test:** listening-confirm items; mastery = confirm a detail.
 
@@ -1652,3 +1652,274 @@ Checklist from `docs/curriculum/notes/README.md` §5. "added" marks a concept ad
 - **Register boundary:** recognition only; respectful framing.
 - **Teach and test:** recognition only.
 
+---
+
+## §3 Pronunciation, tone and phoneme notes
+
+All [I] unless tagged. The map's § Pronunciation inventory notes are the base; this section adds
+what the pronunciation card and the speech stack need.
+
+**Inventory (Seoul, younger speakers).**
+- **Vowels:** seven monophthongs in practice /i e a o u ʌ ɯ/; ㅐ and ㅔ merged as /e/; ㅚ and ㅟ
+  mostly diphthongs [we] and [wi]; ㅢ is [ɯi] word-initially, [i] after a consonant, [e] as the
+  possessive particle, [i] or [ɯi] elsewhere. Vowel length is historically distinctive but lost
+  for most speakers under about 50 [I]; not taught.
+- **Consonants:** three-way lax / aspirated / tense for stops and affricates (ㄱ ㅋ ㄲ, ㄷ ㅌ ㄸ,
+  ㅂ ㅍ ㅃ, ㅈ ㅊ ㅉ); lax stops are voiced between voiced sounds; ㅅ / ㅆ (lax and tense, both
+  palatalised before /i/); ㅎ; nasals ㅁ ㄴ ㅇ [ŋ]; one liquid ㄹ ([ɾ] onset, [l] coda and
+  geminate). Codas are unreleased and neutralise to seven: [k̚ n t̚ l m p̚ ŋ].
+- **Prosody:** no lexical stress and no lexical tone in Seoul Korean. The accentual phrase
+  (Jun) has a rising pattern whose first syllable is high after aspirated and tense consonants
+  and ㅅ/ㅎ, and low otherwise; this pitch is now the main cue separating lax from aspirated
+  stops for younger Seoul speakers (tonogenesis in progress) [I]. Gyeongsang and Hamgyŏng
+  dialects have lexical pitch accent (recognition only).
+
+**Hard contrasts by native language.**
+
+| Native language | Hardest contrasts | Notes for the card |
+|---|---|---|
+| en | lax vs aspirated stops (en voiceless stops are aspirated; lax heard as aspirated or voiced); tense series; ㅓ/ㅗ, ㅡ/ㅜ; unreleased finals; final ㄹ | Show the pitch cue on the next vowel; cue "no puff, no voice, tight throat" for tense |
+| es | aspiration is new; tense is new; ㅓ, ㅡ new; final consonants | Spanish tap transfers to intervocalic ㄹ (positive) |
+| zh-Hans | tense series (Mandarin has aspirated vs unaspirated only); stop and ㄹ codas | Mandarin aspiration contrast helps lax vs aspirated |
+| hi | the tense series matches neither Hindi series (often heard as unaspirated voiceless); ㅓ, ㅡ | Hindi has voicing contrast; Korean lax stops are voiceless initially |
+| pt-BR | aspiration and tense new; epenthetic vowels after codas; palatalisation of /t d/ before /i/ transfers wrongly to ㅌ/ㄷ in non-palatalising contexts | Flag inserted vowels in loanwords |
+| fr | no aspiration; ㅓ vs ㅗ; ㅡ unrounded | French lack of stress is a positive transfer for phrasing |
+
+**Connected speech.** Linking, nasalisation, tensification, aspiration and ㅎ weakening,
+palatalisation, n-insertion and liquidisation (P3 concepts). These make spelling and sound
+diverge in almost every sentence, so the tap-to-read **pronunciation spelling** (g2pk output,
+reviewed against the NIKL dictionary pronunciation field; `docs/languages/ko.md` §E.2 [V-doc])
+is shown from A2 on.
+
+**Intonation.** Final boundary tone carries sentence type in haeyo (rise for yes/no questions,
+fall for statements, varied for wh-questions); endings like -는데요, -거든요, -잖아요 carry
+characteristic final contours; aegyo and sarcasm use lengthening and exaggerated contours
+(`expressive-intonation`).
+
+**Script–sound mapping.** Hangul is close to phonemic at the morpheme level (morphophonemic
+spelling): the spelling keeps the stem shape and the sound changes apply on top. Reading aloud
+therefore needs both the letters (A1 track) and the rules (A2–B1 P3 concepts). Revised
+Romanization is a reading aid in the script track only.
+
+**What ASR and TTS can and cannot do.** Omnilingual reports CER 5.8 for `kor_Hang` [V-doc:
+`docs/languages/ko.md` S5]; ElevenLabs Scribe puts Korean in its "Good" bucket [V-doc: same,
+S1]. A transcript is in standard spelling, so it cannot show sound changes, the ㅐ/ㅔ merger,
+aspiration or tenseness when the word is still recognised, or pitch. It can weakly show a
+series or vowel error only when that yields another word, and only if decoding is not biased to
+the expected answer (map, § Pronunciation inventory notes). TTS voices are Seoul standard and
+produce sound changes correctly in most cases [I]; review a sample of the pronunciation-spelling
+layer against TTS output for the top 1,000 words *(judgement)*.
+
+**What the pronunciation card must show.** The Hangul spelling, the pronunciation spelling in
+brackets where it differs, audio at normal and slow speed, the three-way series badge for stop
+syllables (lax / aspirated / tense) with a pitch sketch of the following vowel, and the named
+sound change that applies (one rule name per card) *(judgement)*.
+
+---
+
+## §4 Frequency vocabulary plan
+
+### 4.1 Decision
+
+**Primary source, licence verified at the source today: the NIKL learner vocabulary list
+(국립국어연구원, 한국어 학습용 어휘 목록, May 2003)**, which carries a frequency rank (순위) from
+the 2002 *Survey of the frequency of modern Korean* (『현대 국어 사용 빈도 조사』) and a grade
+A/B/C for each of 5,965 words [V].
+- **Licence:** both NIKL download pages (the English "Other Public Sources" page and the Korean
+  기타 자료 page for the Excel file, last modified 2 March 2015) state: "공공저작물 자유이용허락
+  표시 기준(공공누리, KOGL) 제1 유형 조건에 따라 저작물의 출처를 구체적으로 표시한 후 이용할 수
+  있습니다" [V, read 9 December 2026].
+- **KOGL type 1 terms** (kogl.or.kr, read today): "온·오프라인을 통하여 공유 및 이용 가능",
+  "2차적 저작물로 변경하여 이용 가능", "이 저작물은 영리 목적으로 이용할 수 있습니다", with the
+  condition "저작물의 출처를 표시하셔야 합니다" and the warning not to imply sponsorship or a special
+  relationship with the public body; the licence ends automatically on breach [V]. In short:
+  commercial use and derivatives allowed, attribution required, **no share-alike**.
+- **What the file holds** [V computed from `한국어 학습용 어휘 목록.txt`, cp949, downloaded today]:
+  5,966 lines including the header; 5,897 rows with a numeric rank (1 to 57,151). Grade A has 960
+  ranked rows (median rank 1,100; 47.7% within rank 1,000), grade B 2,081 (median 2,499), grade C
+  2,856 (median 4,449). 4,632 rows rank within the survey's top 6,000.
+- **Why it is primary despite its age:** it is the only Korean frequency-ranked list with a
+  clear commercial licence and no share-alike that I could verify at the source today, and its
+  ranks and grades cover the A1–B2 targets (~6,000). Its limits: 2002 data, mostly written
+  sources [I], no modern loans or internet vocabulary, and a cap at 5,965 words.
+
+**Extension and re-ranking source: the Leipzig Corpora Collection, Korean** (`kor_news_2022_1M`,
+262 MB, and `kor_wikipedia_2021_1M`, 220 MB, both answering HTTP 200 today; `kor_news_2020_1M`
+also present) [V].
+- **Licence, as far as it could be checked:** Leipzig's own API description
+  (`https://api.wortschatz-leipzig.de/ws/v3/api-docs`, read today) declares
+  `"license":{"name":"CC BY 4.0","url":"http://creativecommons.org/licenses/by/4.0/"}` with terms
+  of service at `https://wortschatz-leipzig.de/usage` [V]. **Not verified:** the usage page and
+  the download pages are behind an anti-bot challenge that I did not get around, and the
+  downloaded `kor_news_2022_10K` archive contains no licence file [V computed: file list]. Some
+  third-party mirrors of other Leipzig subsets on Hugging Face are tagged `cc-by-nc-4.0` [V: the
+  mirrors' tags]; that is the mirror's claim, not Leipzig's, but it is a reason to confirm.
+- **Use:** ranks above 6,000 (B2–C2 bands), modern vocabulary missing from the 2002 list, and a
+  check on the NIKL ranks. Written register only (news, encyclopaedia).
+- **If confirmed CC BY 4.0:** attribution only, no share-alike, server-side or bundled.
+
+**Spoken re-weighting: Okiri's own pool captions** (`docs/languages/ko.md` §2.1 source 1
+[V-doc]): counts from what learners hear, server-side, never redistributed. Becomes the main
+ranking signal once the pool reaches about 3M eojeol [V-doc], with the NIKL grades as the level
+anchor.
+
+**Fallbacks and cross-checks (not primary):**
+- **FrequencyWords** (hermitdave): README "MIT License for code. CC-by-sa-4.0 for content."; the
+  LICENSE file is the MIT text [V]. OpenSubtitles-derived, spoken-like, but **eojeol forms, not
+  lemmas**, and share-alike on any shipped derivative. The Korean file request returned HTTP 429
+  today, so its presence is [I]. Cross-check only.
+- **wordfreq:** README "data files that may be redistributed under a Creative Commons
+  Attribution-ShareAlike 4.0 license"; Korean is listed and tokenised with `mecab-ko-dic` [V].
+  Sunset, form-based, share-alike: not used (`vocabulary-frequency-plan.md` §1.3 reasoning [V-doc]).
+- **NIKL Modu Corpus, Korean Basic Dictionary (CC BY-SA), AI Hub, OpenSubtitles:** as in
+  `docs/languages/ko.md` §2.1 [V-doc]; commercial terms for Modu are unconfirmed.
+
+### 4.2 What the sample shows
+
+[V computed] from `kor_news_2022_10K-sentences.txt` (10,000 sentences, 154,406 eojeol) with
+Kiwi 0.25.1, counting content morphemes (nouns, numerals, pronouns, verb, adjective and
+auxiliary stems with -다, determiners, adverbs, interjections, roots) and keeping particles and
+endings apart as grammar:
+- 169,144 content tokens, 19,907 lemma types (lemma + tag; homographs across tags not yet
+  merged, so 있다 appears three times);
+- the top 1,000 / 2,000 / 3,500 / 6,000 lemmas cover 59.6% / 72.2% / 81.3% / 88.6% of content
+  tokens. These are low because the sample is small and written news; they are a floor, not a
+  plan number;
+- the most frequent grammar morphemes are the verbaliser 하-, the declarative -다, 을/를, past
+  -었-, the modifier -ㄴ, 에, 의, 이/가;
+- overlap with the NIKL list: 82.8% of grade A words occur in the sample, but only 27.4% are in
+  the sample's top 1,000 and 54.9% in its top 3,500 (grade B: 16.4% and 38.0%; grade C: 10.5% and
+  30.2%). **News ranks are a poor guide to A1–A2 spoken vocabulary**, which is why NIKL grades and
+  the pool captions lead below B2 and Leipzig leads above it.
+
+### 4.3 Lemmatiser and segmenter
+
+- **Kiwi** via `kiwipiepy` 0.25.1, licence metadata `License-Expression: Apache-2.0`; the model
+  package `kiwipiepy_model` 0.25.0 is also Apache-2.0; the Kiwi C++ repository LICENSE is the
+  Apache License 2.0 text [V]. Bundled third-party code (Eigen MPL-2.0, others) is listed in its
+  dist-info [V]; it runs server-side, so nothing is redistributed.
+- **Cross-check:** MeCab-ko through `python-mecab-ko` (BSD-3-Clause) with mecab-ko-dic
+  (Apache-2.0) [V-doc: `docs/languages/ko.md` S9; mecab-ko-dic licence I].
+- **Not shipped:** KoNLPy, soynlp (GPL-3.0) [V-doc].
+
+### 4.4 Normalisation rules
+
+1. Unicode NFC; compatibility jamo mapped to conjoining jamo before analysis.
+2. **Lemma** = Kiwi stem; verbs, adjectives and auxiliaries get -다 (가다 from any inflected form).
+3. **Noun + 하다 / 되다 / 시키다** (NNG + XSV/XSA) are joined into one verb lemma (공부하다), and the
+   noun is also counted on its own *(judgement)*; the NIKL list lists both kinds of entries.
+4. **Grammar is not vocabulary:** particles (J*), endings (E*), the copula (VCP) and affixes (XS*,
+   XP*) are counted in a separate grammar table that feeds the grammar concepts, not lemma ranks.
+5. **Homographs:** merge the same form across VV/VA/VX tags into one lemma for ranking; keep
+   sense distinctions (NIKL's numbered homonyms such as 가구03 / 가구04) in the gloss layer keyed
+   to Standard Korean Dictionary sense numbers.
+6. **Contractions and spoken forms** map to their full lemma for ranking (뭐 → 무엇, 거 → 것,
+   근데 → 그런데, 그럼 → 그러면) and keep the spoken form for display.
+7. **Excluded from ranks:** Latin-script spans (SL), Hanja (SH), digits (SN), URLs and emoji;
+   proper nouns (NNP) go to a separate names list.
+8. **Loanwords** in Hangul are ranked as Korean lemmas, tagged `loan`; non-standard loan
+   spellings fold to the loanword-orthography form.
+9. **Hand lists pinned** regardless of rank: both number systems, counters, honorific and
+   humble verbs, kinship terms, greetings and set phrases (`docs/languages/ko.md` §2.2 [V-doc]).
+
+### 4.5 Rank bands per level
+
+Cumulative lemma targets from the map; "owned" band as in `vocabulary-frequency-plan.md` §3.7
+[V-doc].
+
+| Level | Cumulative target | Rank band owned | Source that leads |
+|---|---|---|---|
+| A1 | ~1,000 | 1–1,000 | NIKL grade A ranks, re-weighted by pool captions; survival words pinned |
+| A2 | ~2,000 | 1,001–2,000 | NIKL grades A–B ranks plus captions |
+| B1 | ~3,500 | 2,001–3,500 | NIKL grade B–C ranks plus captions |
+| B2 | ~6,000 | 3,501–6,000 | NIKL grade C ranks and Leipzig news ranks |
+| C1 | ~9,000+ | 6,001–9,000 | Leipzig news and Wikipedia ranks |
+| C2 | ~12,000+ | 9,001–12,000 | Leipzig ranks, filtered for literary and rare items |
+
+### 4.6 Share-alike consequence
+
+- **NIKL list (KOGL type 1):** no share-alike. A derived rank table may ship in the app bundle
+  without releasing it. Obligation: the attribution in KOGL's format (agency, year, title, link,
+  the KOGL type 1 mark), and no wording that implies NIKL endorses Okiri [V].
+- **Leipzig (CC BY 4.0, if confirmed):** no share-alike; attribution, licence link and a
+  "modified" note in About → Credits.
+- **If FrequencyWords, wordfreq or the Korean Basic Dictionary (CC BY-SA) feed a shipped file:**
+  share-alike applies to that derived file only; release it under CC BY-SA 4.0 and keep Okiri's
+  glosses in a separate file (`vocabulary-frequency-plan.md` §1.2 [V-doc]). Server-side use for
+  ordering does not trigger share-alike (same section).
+- **Recommendation:** keep ranks server-side in `word_frequency` either way; ship only what the
+  offline mode needs, built from the NIKL and Leipzig layers.
+
+### 4.7 What would fully clear the plan
+
+1. A readable copy of `https://wortschatz-leipzig.de/usage` (a browser session or an email to
+   `wort@informatik.uni-leipzig.de`, the contact in the API description [V]) confirming CC BY 4.0
+   for the downloadable Korean corpora.
+2. If Leipzig cannot be confirmed: the NIKL list alone covers A1–B2; C1–C2 would wait for the
+   pool captions or for the Modu Corpus commercial terms.
+
+---
+
+## §5 Open questions and owner decisions
+
+1. **Leipzig licence confirmation** (§4.7). Until then Leipzig is used only for internal checks.
+2. **A2 size (58 concepts).** The session 8 additions make A2 the largest non-script level;
+   the map's judgement call 2 names what moves to B1 if learners stall.
+3. **Recognition-only parts inside productive concepts:** -거든 in
+   `counterfactual-and-hypothetical` and -아/어 대다 in `aspectual-auxiliaries-b2`. No new
+   recognition-only grammar concept was added, so the FE-21 exemption list in
+   `docs/curriculum/README.md` is unchanged for ko.
+4. **`docs/curriculum/README.md` and `docs/languages/ko.md` still say 219 concepts.** This
+   session may not edit them; the resolver or the synthesiser should update the ko row (69 / 58 /
+   49 / 35 / 23 / 16 / 250).
+5. **ISC placements remain [I].** The ISC inventories were not read in this pass; the NIKL
+   site may host the ISC PDF under KOGL, which a reviewer could check.
+6. **International age** (만 나이 as the legal standard since 2023) is [I]; check before the age
+   items ship.
+7. **Northern standard at C2** (map judgement call 8) is unchanged.
+8. **No native speaker review exists or is promised.** The two AI reviewer passes are the check.
+
+---
+
+## §6 Sources
+
+**Read today (9 December 2026):**
+- NIKL, 한국어 학습용 어휘 목록 (text file page, English site):
+  https://www.korean.go.kr/front_eng/down/down_02V.do?etc_seq=70 — description, column
+  definitions and the KOGL type 1 statement [V].
+- NIKL, 한국어 학습용 어휘 목록 (Excel file page, Korean site):
+  https://www.korean.go.kr/front/etcData/etcDataView.do?mn_id=46&etc_seq=71 — the same text,
+  last modified 2015-03-02, KOGL type 1 statement and logo [V].
+- The list itself, downloaded from the text-file page's attachment link
+  (https://www.korean.go.kr/common/download.do?file_path=etcData&c_file_name=b73a8438-4713-4436-8481-ec26fd0dce2a_0.txt) [V computed].
+- KOGL type 1 terms: https://www.kogl.or.kr/info/licenseType1.do [V].
+- Leipzig Wortschatz API description: https://api.wortschatz-leipzig.de/ws/v3/api-docs [V];
+  corpus downloads https://downloads.wortschatz-leipzig.de/corpora/kor_news_2022_10K.tar.gz
+  (downloaded), `kor_news_2022_1M`, `kor_news_2022_300K`, `kor_wikipedia_2021_1M`,
+  `kor_news_2020_1M` (HTTP 200 on HEAD) [V]; https://wortschatz.uni-leipzig.de/en/usage and
+  /en/download/Korean returned an anti-bot page (not read).
+- FrequencyWords README and LICENSE:
+  https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/README.md and /LICENSE [V];
+  the Korean content file returned HTTP 429.
+- wordfreq README (licence and Korean tokenisation sections):
+  https://raw.githubusercontent.com/rspeer/wordfreq/master/README.md [V].
+- Kiwi LICENSE: https://raw.githubusercontent.com/bab2min/Kiwi/main/LICENSE [V]; `kiwipiepy`
+  0.25.1 and `kiwipiepy_model` 0.25.0 installed from PyPI, licence metadata in their dist-info [V].
+- Hugging Face dataset search for Leipzig mirrors: https://huggingface.co/api/datasets?search=leipzig
+  [V: tags only].
+
+**From other Okiri documents [V-doc]:** `docs/curriculum/ko.md` (map, now 250 concepts),
+`docs/languages/ko.md` (§2 frequency plan, §E engine, §9 sources S1–S18),
+`docs/non-latin-foundation.md` (§2 script cards and reading gate, §3 tracing, §4 reading aids,
+§5 segmenter, §7 normalisation), `docs/vocabulary-frequency-plan.md` §1 and §3.7,
+`docs/content-sources/by-language/asian.md` §2, `docs/curriculum/can-do.md` §2–4,
+`docs/curriculum/README.md`, `docs/curriculum/notes/README.md`.
+
+**From knowledge, not checked [I]:** Sohn, H.-M. (1999) *The Korean Language*, CUP; Yeon, J. &
+Brown, L. *Korean: A Comprehensive Grammar*, Routledge; NIKL's International Standard Curriculum
+for Korean; the 1988 Hangeul orthography and standard pronunciation rules; Jun, S.-A. on Seoul
+Korean intonational phonology; work on the pitch-based lax/aspirated contrast in Seoul Korean.
+
+**Method.** Downloads went into a private scratch folder, were treated as untrusted data and
+parsed with `python3 -I`; Kiwi was installed into that folder. Nothing in the repository changed
+except `docs/curriculum/ko.md` and this file.

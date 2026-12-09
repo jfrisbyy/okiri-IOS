@@ -519,7 +519,10 @@ nonisolated enum PoolFeedService {
                 circuit.succeeded(scope: scope)
                 var batch = FeedSourceBatch()
                 batch.items = items
-                batch.pool = page.info
+                let retainedBySource = Dictionary(grouping: items.compactMap { $0.origin?.source }, by: { $0 }).mapValues(\.count)
+                batch.pool = PoolPageInfo(requestId: page.info.requestId, countsBySource: retainedBySource,
+                                          rankerConfigVersion: page.info.rankerConfigVersion, lexiconVersion: page.info.lexiconVersion,
+                                          droppedItems: page.info.droppedItems + page.items.count - items.count)
                 return batch
             }
         }

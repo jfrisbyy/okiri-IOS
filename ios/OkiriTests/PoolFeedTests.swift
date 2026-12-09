@@ -391,6 +391,18 @@ struct PoolFeedTests {
         #expect(batch.chartTokens.isEmpty)
     }
 
+    @Test func poolCountsDescribeRetainedCandidatesAfterExclusion() async throws {
+        let response = try fixture(.french)
+        let transport = StubPoolTransport([.response(response)])
+        let fetch = try source(transport, circuit: PoolFeedCircuit(), clock: StubClock(now), log: FallbackLog())
+        var request = try request(.french, requestId: response.requestId)
+        request.pool?.exclude = ["yt:AAAAAAAAB01"]
+        let batch = await fetch(request)
+        #expect(batch.items.map(\.id) == ["yt:AAAAAAAAB02", "yt:AAAAAAAAB03", "yt:AAAAAAAAB04", "news:fixture-story-0001:fr:A2"])
+        #expect(batch.pool?.countsBySource == ["interest": 1, "explore": 1, "vocab": 1, "news": 1])
+        #expect(batch.pool?.droppedItems == 2)
+    }
+
     @Test func aFailedPoolFallsBackAndRestsBeforeAskingAgain() async throws {
         let response = try fixture(.french)
         let transport = StubPoolTransport([.failed(.http(500)), .response(response)])

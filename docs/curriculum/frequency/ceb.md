@@ -2,33 +2,35 @@
 
 ```gate
 language: ceb
-primary_source: FLEURS ceb_ph (google/fleurs, Hugging Face), transcripts of the train/dev/test splits, re-ranked by Okiri's own caption counts once the pool passes ~2M running words
-primary_url: https://huggingface.co/datasets/google/fleurs
-primary_licence: CC-BY-SA-4.0
-licence_url: https://creativecommons.org/licenses/by-sa/4.0/legalcode.en
-licence_checked: 2026-12-09 [V] (CC BY-SA 4.0 legal code read with curl at licence_url; FLORES README read with curl; FLEURS card CC BY 4.0 read earlier the same day) (cautious reading, lead session 9 Dec: FLEURS transcripts are FLORES-200 sentences; the FLORES README, read with curl 2026-12-09 [V], says "FLORES-200: CC-BY-SA 4.0"; the FLEURS card says CC BY 4.0; counsel decides, see reviews)
+primary_source: FineWeb-2 ceb_Latn (HuggingFaceFW/fineweb-2), filtered (bot-made encyclopaedia text and religious publishers removed), re-ranked by Okiri's own caption counts once the pool passes ~2M running words; FLEURS ceb_ph is the speech-side companion
+primary_url: https://huggingface.co/datasets/HuggingFaceFW/fineweb-2
+primary_licence: ODC-By-1.0
+licence_url: https://opendatacommons.org/licenses/by/1-0/
+licence_checked: 2026-12-09 [V] (ODC-By 1.0 text read at licence_url on 2026-12-09, title "Open Data Commons Attribution License (ODC-By) v1.0", §3.1 "These rights explicitly include commercial use, and do not exclude any field of endeavour."; FineWeb-2 card raw README read 2026-12-09: YAML "license: odc-by", "License: Open Data Commons Attribution License (ODC-By) v1.0", "also subject to CommonCrawl's Terms of Use"; the FLEURS companion's licence facts are below)
 commercial_use: yes
-share_alike: yes (cautious reading, lead session 9 Dec: FLEURS transcripts are FLORES-200 sentences; the FLORES README, read with curl 2026-12-09 [V], says "FLORES-200: CC-BY-SA 4.0"; the FLEURS card says CC BY 4.0; counsel decides, see reviews)
+share_alike: no
 lemmatised: no
 lemmatiser: Okiri's own Cebuano affix analyser on the Tagalog analyser engine (Okiri code, okiri-own; rules not derived from a licensed database)
-version_pin: google/fleurs dataset commit 70bb2e84b976b7e960aa89f1c648e09c59f894dd (last modified 2026-05-15T09:35:34Z per the Hugging Face API, read 2026-12-09) [V]
+version_pin: HuggingFaceFW/fineweb-2 dataset commit af9c13333eb981300149d5ca60a8e9d659b276b9 (last modified 2025-10-27T18:32:07Z per the Hugging Face API, read 2026-12-09) [V]; companion google/fleurs commit 70bb2e84b976b7e960aa89f1c648e09c59f894dd (last modified 2026-05-15T09:35:34Z, read 2026-12-09) [V]
 ```
 
 **Status:** migrated, session 8 (languages B), 9 December 2026, from the interim notes §4
 (`docs/curriculum/notes/ceb.md`, reviewed by two independent AI reviewers,
 `docs/curriculum/reviews/ceb.md`) to `docs/languages/STANDARD.md` §2.4. **AI only.**
 
-**The primary source changed in the migration.** The interim plan proposed filtered FineWeb-2
-`ceb_Latn` (ODC-By 1.0) as the licence-clear base ranks, pending an owner decision. ODC-By 1.0
-allows commercial use (re-read today, below) but is **not in the licence set allowed by
-STANDARD §2.4** (CC0-1.0, CC-BY-4.0, CC-BY-SA-4.0, ODbL-1.0, PDDL-1.0, MIT, Apache-2.0,
-public-domain, okiri-own), so it cannot be the gated primary. The clearing primary is
-**FLEURS `ceb_ph` (CC BY 4.0)**, the only candidate in the allowed set whose licence was read at
-the source today, with Okiri's own caption counts as the re-ranker. FineWeb-2 becomes an
-**internal cross-check**; whether ODC-By 1.0 should join the allowed set, and FineWeb-2 rank
-again, is an owner decision (map judgement call 18; review log D10). This also meets the
-readiness brief's rule that FineWeb-2 is "never the ranking source" [V-doc:
-`docs/languages/ceb.md` §2.1].
+**The primary source was restored by the evidence pass (9 December 2026).** The migration had
+replaced filtered FineWeb-2 `ceb_Latn` by FLEURS `ceb_ph` because ODC-By 1.0 was not yet in the
+STANDARD §2.4 licence set. STANDARD now lists ODC-By-1.0 as an allowed primary licence, and the
+licence pages were read again on 2026-12-09: the FineWeb-2 dataset card says "License: Open Data
+Commons Attribution License (ODC-By) v1.0" (YAML `license: odc-by`) and adds that use "is also
+subject to CommonCrawl's Terms of Use"; the ODC-By 1.0 text at
+https://opendatacommons.org/licenses/by/1-0/ says "These rights explicitly include commercial
+use" and has no share-alike term [V]. So FineWeb-2 is the primary again (web text, large, one
+licence, no share-alike), FLEURS `ceb_ph` stays as the **speech-side companion and internal
+cross-check** with its upstream CC BY-SA 4.0 question (below) no longer touching the shipped
+ranks, and Okiri's own caption counts remain the re-ranker. The Common Crawl Terms of Use
+question stays open for the owner and a lawyer (map judgement call 18; review log D10, now
+superseded by the evidence pass).
 
 **Licence check today (9 December 2026)** [V]:
 - **CC BY 4.0 legal code**, https://creativecommons.org/licenses/by/4.0/legalcode.en, read with

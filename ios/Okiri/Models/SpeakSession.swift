@@ -82,7 +82,7 @@ nonisolated struct SpeakWordRange: Codable, Hashable, Sendable {
 /// One recognised (or typed) word.
 nonisolated struct SpokenWord: Codable, Hashable, Sendable {
     /// Position in the session's transcript; every span refers to it.
-    let index: Int
+    private(set) var index: Int
     var text: String
     /// Seconds from the session start.
     var start: Double
@@ -103,6 +103,13 @@ nonisolated struct SpokenWord: Codable, Hashable, Sendable {
         self.lang = lang
         self.state = state
         self.sourceLanguage = sourceLanguage
+    }
+
+    func reindexed(to index: Int, state: SpokenWordState? = nil) -> SpokenWord {
+        var copy = self
+        copy.index = index
+        if let state { copy.state = state }
+        return copy
     }
 
     private enum CodingKeys: String, CodingKey {
@@ -319,6 +326,12 @@ nonisolated struct BridgeRequest: Codable, Hashable, Sendable {
     let register: String?
     /// Ask the server whether a short span is a target-language loanword.
     let checkTarget: Bool
+    /// Scoped journal clients may bridge a supported third language.
+    var sourceLanguage: String? = nil
+    var beforeInSentence: Int? = nil
+    var generation: Int? = nil
+    var revision: Int? = nil
+    var range: SpeakWordRange? = nil
 }
 
 /// Lemma ids and bands the server attached (FE-5); ranks never reach the phone.

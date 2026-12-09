@@ -35,11 +35,21 @@ struct TalkScreenTests {
         #expect(entry.customPrompt == nil)
     }
 
+    @Test func theFrenchFeedCardSuppliesTheGuidedJournalPrompt() throws {
+        var rng = LessonRandom(seed: 12)
+        let cards = FeedInserts.speakPrompts(level: .A2, stretch: false, language: .french, rng: &rng)
+        let prompt = try #require(cards.first { $0.id == "speak:d1" }?.speakPrompt)
+        let entry = SpeakScreen.entry(for: prompt)
+        #expect(entry.guided)
+        #expect(entry.suppliedPrompt == prompt)
+    }
+
     @Test func aPromptIsMatchedByTextWhenItsIdIsUnknown() throws {
         let original = try #require(catalog.first?.prompts.dropFirst().first)
         let copy = SpeakingPrompt(id: "elsewhere", text: original.text, challenge: "", vocabularyFocus: [])
         let entry = SpeakScreen.entry(for: copy)
         #expect(entry.guided && entry.categoryIndex == 0 && entry.promptIndex == 1 && entry.customPrompt == nil)
+        #expect(entry.suppliedPrompt == copy)
     }
 
     @Test func aPromptOutsideTheCatalogIsShownAsGiven() {

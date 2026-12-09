@@ -45,6 +45,12 @@ private struct SavedWatchRequest: Identifiable {
     let startAt: Double?
 }
 
+private struct SpeakArchiveSelection: Identifiable {
+    let ownerID: String
+    let language: String
+    var id: String { "\(ownerID)/\(language)" }
+}
+
 private extension View {
     /// The Profile's glass card: padded, full width, rounded glass.
     func profileCard(padding: CGFloat = 18) -> some View {
@@ -83,6 +89,7 @@ struct ProfileView: View {
     @State private var showAllSaved = false
     /// The Library (words, phrases, saved clips) is open.
     @State private var showLibrary = false
+    @State private var speakArchive: SpeakArchiveSelection?
     @Environment(CloudSync.self) private var cloud: CloudSync?
     /// Icon medallions grow with the learner's text size so the glyphs inside
     /// them stay proportionate instead of overflowing.
@@ -139,7 +146,11 @@ struct ProfileView: View {
             .fullScreenCover(isPresented: $showLibrary) {
                 DeckView(onClose: { showLibrary = false }).environment(store)
             }
-            .sheet(isPresented: $showPrivacyLegal) { PrivacyLegalView() }
+            .sheet(isPresented: $showPrivacyLegal) { PrivacyLegalView().environment(store) }
+            .sheet(item: $speakArchive) { archive in
+                SpeakArchiveView(ownerID: archive.ownerID, language: archive.language)
+                    .environment(store)
+            }
             .sheet(isPresented: $showNotifications) { NotificationSettingsView() }
             .sheet(isPresented: $showDeleteAccount) {
                 DeleteAccountSheet(isGuest: store.isGuest, usesSignInWithApple: auth.signedInWithApple)
@@ -451,6 +462,13 @@ struct ProfileView: View {
                             title: "Library", subtitle: "Your words, phrases and saved clips",
                             hint: "Opens your Library") {
                     showLibrary = true
+                }
+                rowDivider
+                settingsRow(icon: "waveform", tint: Theme.indigo,
+                            title: "Your voice", subtitle: "Recordings, transcripts and recaps",
+                            hint: "Opens your private speaking journals") {
+                    let context = store.speakJournalContext
+                    speakArchive = SpeakArchiveSelection(ownerID: context.ownerID, language: context.targetLanguage)
                 }
                 rowDivider
                 settingsRow(icon: "sparkles.rectangle.stack", tint: Theme.primary,

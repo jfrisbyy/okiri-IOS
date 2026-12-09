@@ -76,7 +76,14 @@ verify_jwt = false
 [functions.speak-transcribe]
 verify_jwt = false
 
+[functions.speak-assist]
+verify_jwt = false
+
 [functions.speak-route]
+verify_jwt = false
+
+# The handler verifies the current account and AI consent before reading journal text.
+[functions.speak-analyze]
 verify_jwt = false
 
 # Wave 2 lesson library: lessons serves guests shared items and reads a signed-in caller's token

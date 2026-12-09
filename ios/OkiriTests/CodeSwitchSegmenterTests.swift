@@ -235,12 +235,16 @@ struct CodeSwitchSegmenterTests {
                                                       sessionEnded: false, revisedFrom: 7).first)
         let old = SpanDetectionResponse(spans: [span], sessionId: initial.sessionId, generation: initial.generation,
                                         revision: initial.revision, range: initial.range)
-        #expect(!detection.accept(old, for: initial, words: words))
-        #expect(!detection.accept(old, for: updated, words: words))
+        let acceptedOld = detection.accept(old, for: initial, words: words)
+        let acceptedWrongRevision = detection.accept(old, for: updated, words: words)
+        #expect(!acceptedOld)
+        #expect(!acceptedWrongRevision)
         let found = SpanDetectionResponse(spans: [quote, span], sessionId: updated.sessionId, generation: updated.generation,
                                           revision: updated.revision, range: updated.range)
-        #expect(detection.accept(found, for: updated, words: words))
-        #expect(!detection.accept(found, for: updated, words: words))
+        let accepted = detection.accept(found, for: updated, words: words)
+        let acceptedDuplicate = detection.accept(found, for: updated, words: words)
+        #expect(accepted)
+        #expect(!acceptedDuplicate)
         #expect(detection.requests(words: words, sentences: sentences, revision: 3, sessionEnded: false).isEmpty)
         #expect(detection.known == [span, quote])
         #expect(detection.sentThrough == 17)
@@ -254,7 +258,8 @@ struct CodeSwitchSegmenterTests {
         #expect(final.words[7].lang == .unsure && final.words[7].sourceLanguage == "es")
         #expect(final.words[10...13].allSatisfy { $0.lang == .unsure && $0.sourceLanguage == nil })
         detection.invalidate()
-        #expect(!detection.accept(found, for: updated, words: words))
+        let acceptedAfterInvalidation = detection.accept(found, for: updated, words: words)
+        #expect(!acceptedAfterInvalidation)
         #expect(detection.known.isEmpty)
     }
 
@@ -271,7 +276,8 @@ struct CodeSwitchSegmenterTests {
             DetectedSpan(range: SpeakWordRange(1, 1), lang: .unsure, said: "Claude", aside: true),
             DetectedSpan(range: SpeakWordRange(2, 2), lang: .native, said: "fin"),
         ], sessionId: request.sessionId, generation: request.generation, revision: request.revision, range: request.range)
-        #expect(detection.accept(result, for: request, words: words))
+        let accepted = detection.accept(result, for: request, words: words)
+        #expect(accepted)
         #expect(detection.known.map(\.said) == ["Claude"])
     }
 

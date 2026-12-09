@@ -700,11 +700,11 @@ export const CONFIG = {
     /** Heavier web-search model, used only when a first pass returns fewer than discover.minSources sources. */
     researchDeepModel: "perplexity/sonar-pro",
     /** Sampling temperature per task kind. */
-    temperature: { rewrite: 0.5, piece: 0.6, story: 0.9, research: 0.2, ideate: 0.9, judge: 0, classify: 0 } as Record<string, number>,
+    temperature: { rewrite: 0.5, piece: 0.6, story: 0.9, research: 0.2, ideate: 0.9, judge: 0, classify: 0, speakAnalyze: 0 } as Record<string, number>,
     /** Output token ceiling per task kind. */
-    maxTokens: { rewrite: 1800, piece: 1400, story: 2200, research: 1600, ideate: 500, judge: 300, classify: 200 } as Record<string, number>,
+    maxTokens: { rewrite: 1800, piece: 1400, story: 2200, research: 1600, ideate: 500, judge: 300, classify: 200, speakAnalyze: 2400 } as Record<string, number>,
     /** Estimated cost per call in micro-USD (1e-6 $) used by the daily budget ledger; replaced by measured figures after beta (inferred). */
-    estimatedMicroUsd: { rewrite: 700, piece: 900, story: 1400, research: 6000, ideate: 200, judge: 150, classify: 80 } as Record<string, number>,
+    estimatedMicroUsd: { rewrite: 700, piece: 900, story: 1400, research: 6000, ideate: 200, judge: 150, classify: 80, speakAnalyze: 12000 } as Record<string, number>,
     /** Attribution headers OpenRouter asks for. */
     appTitle: "Okiri",
   },
@@ -1295,6 +1295,8 @@ export const CONFIG = {
         ln: "chunked", ht: "chunked", ig: "chunked",
       } as Record<string, "liveTagged" | "liveTarget" | "chunked">,
     },
+    /** Contextual speech assistance uses transient, bounded text and a fast model. */
+    assist: { model: "google/gemini-3.1-flash-lite", timeoutMs: 8_000 },
     /** speak-transcribe: audio chunks uploaded while the learner speaks → the speech worker → words in the session
      *  contract. The limits are a SAFETY CAP against a bug or abuse looping a recording, never a product limit. */
     transcribe: {

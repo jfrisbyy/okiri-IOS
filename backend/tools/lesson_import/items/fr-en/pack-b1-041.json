@@ -1,0 +1,161 @@
+{
+ "case": "pack-b1-041",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.84,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.84,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "ed6b8b22-9529-4653-8683-e331b71ecfd4",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "rentrer",
+   "air",
+   "mort",
+   "tenir",
+   "papa"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Dad, Home and Air",
+  "intro": null,
+  "entries": [
+   {
+    "form": "rentrer",
+    "meaning": "to go home, to come back",
+    "example": "Je rentre à six heures.",
+    "exampleMeaning": "I get home at six o'clock."
+   },
+   {
+    "form": "air",
+    "meaning": "air; look (avoir l'air = to seem)",
+    "example": "L'air est frais ici.",
+    "exampleMeaning": "The air is cool here."
+   },
+   {
+    "form": "mort",
+    "meaning": "dead; death",
+    "example": "Le poisson est mort.",
+    "exampleMeaning": "The fish is dead."
+   },
+   {
+    "form": "tenir",
+    "meaning": "to hold",
+    "example": "Elle tient un livre.",
+    "exampleMeaning": "She is holding a book."
+   },
+   {
+    "form": "papa",
+    "meaning": "dad",
+    "example": "Papa travaille ici.",
+    "exampleMeaning": "Dad works here."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which word means \"dead\"?",
+    "statement": null,
+    "options": [
+     "air",
+     "mort",
+     "tenir",
+     "rentrer"
+    ],
+    "correctIndex": 1,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "mort",
+    "meaning": "dead",
+    "hint": null,
+    "explanation": "Mort means \"dead\" (or \"death\" as a noun).",
+    "conceptId": null,
+    "targets": [
+     "mort"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "\"Tenir\" means \"to hold\".",
+    "options": [],
+    "correctIndex": null,
+    "correct": true,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "tenir",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Yes, tenir means \"to hold\".",
+    "conceptId": null,
+    "targets": [
+     "tenir"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Papa _____ à six heures.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "rentre",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "rentre",
+    "meaning": "he gets home",
+    "hint": "Dad gets home at six o'clock.",
+    "explanation": "With papa (he), rentrer becomes rentre.",
+    "conceptId": null,
+    "targets": [
+     "rentrer",
+     "papa"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:206.207.208.209.210"
+ }
+}

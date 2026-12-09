@@ -1,0 +1,160 @@
+{
+ "case": "pack-b2-072",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.86,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.86,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "2a410767-aad0-4343-8437-0c0f143d0132",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "appartement",
+   "doux",
+   "excuse",
+   "respirer",
+   "debout"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Home, Breath and Standing Up",
+  "intro": null,
+  "entries": [
+   {
+    "form": "appartement",
+    "meaning": "apartment",
+    "example": "J'habite dans un appartement.",
+    "exampleMeaning": "I live in an apartment."
+   },
+   {
+    "form": "doux",
+    "meaning": "soft, gentle, sweet",
+    "example": "Le chat est doux.",
+    "exampleMeaning": "The cat is soft and gentle."
+   },
+   {
+    "form": "excuse",
+    "meaning": "excuse, apology",
+    "example": "Ton excuse est bonne.",
+    "exampleMeaning": "Your excuse is good."
+   },
+   {
+    "form": "respirer",
+    "meaning": "to breathe",
+    "example": "Il faut respirer.",
+    "exampleMeaning": "You have to breathe."
+   },
+   {
+    "form": "debout",
+    "meaning": "standing, on one's feet",
+    "example": "Je suis debout.",
+    "exampleMeaning": "I am standing up."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which word means \"standing, on one's feet\"?",
+    "statement": null,
+    "options": [
+     "doux",
+     "debout",
+     "excuse",
+     "respirer"
+    ],
+    "correctIndex": 1,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "debout",
+    "meaning": "standing, on one's feet",
+    "hint": null,
+    "explanation": "Debout means standing up. Doux is soft, excuse is an excuse and respirer is to breathe.",
+    "conceptId": null,
+    "targets": [
+     "debout"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "Respirer means \"to breathe\".",
+    "options": [],
+    "correctIndex": null,
+    "correct": true,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "respirer",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Yes, respirer is the verb to breathe.",
+    "conceptId": null,
+    "targets": [
+     "respirer"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "J'habite dans un _____.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "appartement",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "appartement",
+    "meaning": "apartment",
+    "hint": "I live in an apartment.",
+    "explanation": "Appartement is a masculine noun, so it follows un.",
+    "conceptId": null,
+    "targets": [
+     "appartement"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:864.865.866.867.868"
+ }
+}

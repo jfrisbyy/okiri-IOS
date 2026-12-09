@@ -1,0 +1,171 @@
+{
+ "case": "pack-b1-052",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.82,
+  "issues": [
+   {
+    "question": null,
+    "code": "other"
+   }
+  ],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.82,
+   "issues": [
+    {
+     "question": null,
+     "code": "other"
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.85,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "11e4ff15-00f5-480c-8d67-d1b1160f6e53",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "histoire",
+   "combien",
+   "marcher",
+   "tant",
+   "tirer"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Story, How Much, Walk",
+  "intro": null,
+  "entries": [
+   {
+    "form": "histoire",
+    "meaning": "story, history",
+    "example": "C'est une belle histoire.",
+    "exampleMeaning": "It is a nice story."
+   },
+   {
+    "form": "combien",
+    "meaning": "how much, how many",
+    "example": "Combien de pommes as-tu ?",
+    "exampleMeaning": "How many apples do you have?"
+   },
+   {
+    "form": "marcher",
+    "meaning": "to walk",
+    "example": "Je marche dans la rue.",
+    "exampleMeaning": "I walk in the street."
+   },
+   {
+    "form": "tant",
+    "meaning": "so much, so many",
+    "example": "Elle aime tant son chien.",
+    "exampleMeaning": "She loves her dog so much."
+   },
+   {
+    "form": "tirer",
+    "meaning": "to pull, to shoot",
+    "example": "Tire la porte, s'il te plaît.",
+    "exampleMeaning": "Pull the door, please."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which French word means \"how much\" or \"how many\"?",
+    "statement": null,
+    "options": [
+     "combien",
+     "tant",
+     "tirer"
+    ],
+    "correctIndex": 0,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "combien",
+    "meaning": "how much, how many",
+    "hint": null,
+    "explanation": "\"Combien\" is used to ask about a quantity or a price.",
+    "conceptId": null,
+    "targets": [
+     "combien",
+     "tant",
+     "tirer"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "\"Marcher\" means \"to walk\".",
+    "options": [],
+    "correctIndex": null,
+    "correct": true,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "marcher",
+    "meaning": null,
+    "hint": null,
+    "explanation": "\"Marcher\" means to walk, as in \"Je marche dans la rue.\"",
+    "conceptId": null,
+    "targets": [
+     "marcher"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "translate",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "",
+    "statement": "How many dogs?",
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "Combien de chiens ?",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "combien",
+    "meaning": "how much, how many",
+    "hint": null,
+    "explanation": "\"Combien de\" is followed by a plural noun to ask how many.",
+    "conceptId": null,
+    "targets": [
+     "combien"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:261.262.263.264.265"
+ }
+}

@@ -1,0 +1,142 @@
+{
+ "case": "ml-colors-vocab",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.88,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.9,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "7ac4b025-3c24-4d88-81d7-7d8f88d3153b",
+  "type": "micro_lesson",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": "colors-vocab",
+  "targets": [],
+  "theme": null,
+  "source": null,
+  "title": "Basic colours",
+  "intro": {
+   "rule": "Colours are adjectives, so most of them agree with the noun and add -e for a feminine noun. A few, such as marron, never change.",
+   "example": "Le ciel est bleu.",
+   "exampleMeaning": "The sky is blue.",
+   "commonMistake": "Leaving the colour in its masculine form after a feminine noun."
+  },
+  "entries": [],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "What does 'rouge' mean?",
+    "statement": null,
+    "options": [
+     "orange",
+     "pink",
+     "red",
+     "brown"
+    ],
+    "correctIndex": 2,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "rouge",
+    "meaning": "red",
+    "hint": null,
+    "explanation": "Rouge means red.",
+    "conceptId": "colors-vocab",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "Jaune means 'orange'.",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "jaune",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Jaune means yellow; orange is orange.",
+    "conceptId": "colors-vocab",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Ma voiture est _____.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "verte",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "verte",
+    "meaning": "green (feminine)",
+    "hint": "My car is green.",
+    "explanation": "Voiture is feminine, so vert takes an -e: verte.",
+    "conceptId": "colors-vocab",
+    "targets": [],
+    "evidence": "recall"
+   },
+   {
+    "id": "q4",
+    "kind": "translate",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "",
+    "statement": "I have a white cat.",
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "J'ai un chat blanc.",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "blanc",
+    "meaning": "white",
+    "hint": null,
+    "explanation": "Chat is masculine, so the colour stays blanc and goes after the noun.",
+    "conceptId": "colors-vocab",
+    "targets": [],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z"
+ }
+}

@@ -1,0 +1,160 @@
+{
+ "case": "pack-b2-073",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.82,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.9,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.82,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "8f94f4b9-f418-4f8f-8b60-c26a53f22761",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "survivre",
+   "naître",
+   "bière",
+   "horrible",
+   "doigt"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Beer, Fingers and Birth",
+  "intro": null,
+  "entries": [
+   {
+    "form": "survivre",
+    "meaning": "to survive",
+    "example": "Il peut survivre.",
+    "exampleMeaning": "He can survive."
+   },
+   {
+    "form": "naître",
+    "meaning": "to be born",
+    "example": "Le bébé va naître demain.",
+    "exampleMeaning": "The baby is going to be born tomorrow."
+   },
+   {
+    "form": "bière",
+    "meaning": "beer",
+    "example": "Je bois une bière.",
+    "exampleMeaning": "I am drinking a beer."
+   },
+   {
+    "form": "horrible",
+    "meaning": "horrible, awful",
+    "example": "Le film est horrible.",
+    "exampleMeaning": "The film is awful."
+   },
+   {
+    "form": "doigt",
+    "meaning": "finger",
+    "example": "J'ai mal au doigt.",
+    "exampleMeaning": "My finger hurts."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which word means \"finger\"?",
+    "statement": null,
+    "options": [
+     "bière",
+     "doigt",
+     "horrible",
+     "naître"
+    ],
+    "correctIndex": 1,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "doigt",
+    "meaning": "finger",
+    "hint": null,
+    "explanation": "Doigt means finger. Bière is beer, horrible is awful and naître is to be born.",
+    "conceptId": null,
+    "targets": [
+     "doigt"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "Naître means \"to be born\".",
+    "options": [],
+    "correctIndex": null,
+    "correct": true,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "naître",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Yes, naître is the verb to be born. Survivre is a different verb: to survive.",
+    "conceptId": null,
+    "targets": [
+     "naître"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Je bois une _____.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "bière",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "bière",
+    "meaning": "beer",
+    "hint": "I am drinking a beer.",
+    "explanation": "Bière is a feminine noun, so it follows une.",
+    "conceptId": null,
+    "targets": [
+     "bière"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:869.870.871.872.873"
+ }
+}

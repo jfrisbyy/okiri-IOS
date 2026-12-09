@@ -1,0 +1,164 @@
+{
+ "case": "pack-b1-051",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.85,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.87,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.85,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "402ef73e-d0cb-4ef1-8c40-78d144304e4f",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "année",
+   "payer",
+   "demain",
+   "excuser",
+   "tard"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Pay, Tomorrow, Late",
+  "intro": null,
+  "entries": [
+   {
+    "form": "année",
+    "meaning": "year",
+    "example": "Cette année, j'ai un chien.",
+    "exampleMeaning": "This year, I have a dog."
+   },
+   {
+    "form": "payer",
+    "meaning": "to pay",
+    "example": "Je paie le café.",
+    "exampleMeaning": "I pay for the coffee."
+   },
+   {
+    "form": "demain",
+    "meaning": "tomorrow",
+    "example": "Demain, je travaille.",
+    "exampleMeaning": "Tomorrow, I work."
+   },
+   {
+    "form": "excuser",
+    "meaning": "to excuse",
+    "example": "Excusez-moi, madame.",
+    "exampleMeaning": "Excuse me, madam."
+   },
+   {
+    "form": "tard",
+    "meaning": "late",
+    "example": "Il est tard.",
+    "exampleMeaning": "It is late."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which French word means \"tomorrow\"?",
+    "statement": null,
+    "options": [
+     "demain",
+     "tard",
+     "année"
+    ],
+    "correctIndex": 0,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "demain",
+    "meaning": "tomorrow",
+    "hint": null,
+    "explanation": "\"Demain\" means tomorrow; \"tard\" means late and \"année\" means year.",
+    "conceptId": null,
+    "targets": [
+     "demain",
+     "tard",
+     "année"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "\"Tard\" means \"early\".",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "tard",
+    "meaning": null,
+    "hint": null,
+    "explanation": "\"Tard\" means late, not early.",
+    "conceptId": null,
+    "targets": [
+     "tard"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "translate",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "",
+    "statement": "I pay tomorrow.",
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "Je paie demain.",
+    "accepted": [
+     "Je paye demain."
+    ],
+    "closeEnough": [],
+    "form": "payer",
+    "meaning": "to pay",
+    "hint": null,
+    "explanation": "\"Payer\" can be written \"je paie\" or \"je paye\" in the present; \"demain\" means tomorrow.",
+    "conceptId": null,
+    "targets": [
+     "payer",
+     "demain"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:256.257.258.259.260"
+ }
+}

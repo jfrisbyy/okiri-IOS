@@ -1,0 +1,159 @@
+{
+ "case": "pack-b1-027",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.88,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "d483fcdc-b40a-4f7b-8278-14b8288f85c5",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "vrai",
+   "fille",
+   "avant",
+   "connaître",
+   "mourir"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "True, Before and Knowing",
+  "intro": null,
+  "entries": [
+   {
+    "form": "vrai",
+    "meaning": "true, real",
+    "example": "Ce n'est pas vrai !",
+    "exampleMeaning": "That is not true!"
+   },
+   {
+    "form": "fille",
+    "meaning": "girl; daughter",
+    "example": "Ma fille a six ans.",
+    "exampleMeaning": "My daughter is six years old."
+   },
+   {
+    "form": "avant",
+    "meaning": "before",
+    "example": "Je travaille avant le dîner.",
+    "exampleMeaning": "I work before dinner."
+   },
+   {
+    "form": "connaître",
+    "meaning": "to know (a person or a place)",
+    "example": "Je veux connaître ton ami.",
+    "exampleMeaning": "I want to get to know your friend."
+   },
+   {
+    "form": "mourir",
+    "meaning": "to die",
+    "example": "Cette fleur va mourir.",
+    "exampleMeaning": "This flower is going to die."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "What does \"avant\" mean?",
+    "statement": null,
+    "options": [
+     "after",
+     "before",
+     "always"
+    ],
+    "correctIndex": 1,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "avant",
+    "meaning": "before",
+    "hint": null,
+    "explanation": "\"Avant\" means before, as in \"avant le dîner\".",
+    "conceptId": null,
+    "targets": [
+     "avant"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "« Fille » can mean \"girl\" or \"daughter\".",
+    "options": [],
+    "correctIndex": null,
+    "correct": true,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "fille",
+    "meaning": null,
+    "hint": null,
+    "explanation": "\"Fille\" means girl, and also daughter, as in \"ma fille\".",
+    "conceptId": null,
+    "targets": [
+     "fille"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Ce n'est pas _____ !",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "vrai",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "vrai",
+    "meaning": "true, real",
+    "hint": "That is not true!",
+    "explanation": "\"Vrai\" means true, so \"ce n'est pas vrai\" says it is not true.",
+    "conceptId": null,
+    "targets": [
+     "vrai"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:136.137.138.139.140"
+ }
+}

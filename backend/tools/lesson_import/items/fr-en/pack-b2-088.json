@@ -1,0 +1,161 @@
+{
+ "case": "pack-b2-088",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.88,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.9,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "97b64652-e812-4c18-879a-e7ef4ceadd28",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "copain",
+   "niveau",
+   "bain",
+   "rose",
+   "anglais"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Friends, Baths and English",
+  "intro": null,
+  "entries": [
+   {
+    "form": "copain",
+    "meaning": "friend, pal (informal); boyfriend",
+    "example": "Mon copain est gentil.",
+    "exampleMeaning": "My friend is nice."
+   },
+   {
+    "form": "niveau",
+    "meaning": "level",
+    "example": "Mon niveau est bon.",
+    "exampleMeaning": "My level is good."
+   },
+   {
+    "form": "bain",
+    "meaning": "bath",
+    "example": "Je prends un bain.",
+    "exampleMeaning": "I am taking a bath."
+   },
+   {
+    "form": "rose",
+    "meaning": "pink; rose (the flower)",
+    "example": "Cette fleur est rose.",
+    "exampleMeaning": "This flower is pink."
+   },
+   {
+    "form": "anglais",
+    "meaning": "English; English person",
+    "example": "Mon copain est anglais.",
+    "exampleMeaning": "My friend is English."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which French word means \"bath\"?",
+    "statement": null,
+    "options": [
+     "bain",
+     "niveau",
+     "rose"
+    ],
+    "correctIndex": 0,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "bain",
+    "meaning": "bath",
+    "hint": null,
+    "explanation": "Bain means \"bath\", as in je prends un bain.",
+    "conceptId": null,
+    "targets": [
+     "bain"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "The French word \"rose\" can mean \"pink\".",
+    "options": [],
+    "correctIndex": null,
+    "correct": true,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "rose",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Rose is both the flower and the colour pink.",
+    "conceptId": null,
+    "targets": [
+     "rose"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "translate",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "",
+    "statement": "She speaks English.",
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "Elle parle anglais.",
+    "accepted": [
+     "Elle parle l'anglais."
+    ],
+    "closeEnough": [],
+    "form": "anglais",
+    "meaning": "English",
+    "hint": null,
+    "explanation": "After parler, the language name can stand alone (parle anglais) or take l' (parle l'anglais).",
+    "conceptId": null,
+    "targets": [
+     "anglais"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:944.945.946.947.948"
+ }
+}

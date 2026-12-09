@@ -1,0 +1,146 @@
+{
+ "case": "ml-present-irregular",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.86,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.86,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "aa2350dc-65eb-44e8-89bc-62c748dceb35",
+  "type": "micro_lesson",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": "present-irregular",
+  "targets": [],
+  "theme": null,
+  "source": null,
+  "title": "Être, avoir, aller, faire",
+  "intro": {
+   "rule": "Être, avoir, aller and faire are irregular: their present forms do not follow the regular -er endings and must be learned by heart.",
+   "example": "Mes parents sont à la maison.",
+   "exampleMeaning": "My parents are at home.",
+   "commonMistake": "Treating these verbs as regular -er verbs and inventing forms such as « il alle »."
+  },
+  "entries": [],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Choose the correct form of aller (to go) with nous.",
+    "statement": null,
+    "options": [
+     "allons",
+     "allez",
+     "vont",
+     "allent"
+    ],
+    "correctIndex": 0,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "nous allons",
+    "meaning": "we go",
+    "hint": null,
+    "explanation": "Nous allons is the nous form of aller. Allez is for vous and vont is for ils.",
+    "conceptId": "present-irregular",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "With vous, the verb faire is « vous faisez ».",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "vous faites",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Faire is irregular: the vous form is vous faites, not faisez.",
+    "conceptId": "present-irregular",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Tu _____ quel âge ?",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "as",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "as",
+    "meaning": "you have",
+    "hint": "How old are you?",
+    "explanation": "French gives age with avoir, and the tu form is as: tu as quel âge ?",
+    "conceptId": "present-irregular",
+    "targets": [],
+    "evidence": "recall"
+   },
+   {
+    "id": "q4",
+    "kind": "translate",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "",
+    "statement": "We are tired.",
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "Nous sommes fatigués.",
+    "accepted": [
+     "Nous sommes fatiguées.",
+     "On est fatigués.",
+     "On est fatiguées."
+    ],
+    "closeEnough": [],
+    "form": "nous sommes",
+    "meaning": "we are",
+    "hint": null,
+    "explanation": "The nous form of être is sommes; the adjective agrees with the people.",
+    "conceptId": "present-irregular",
+    "targets": [],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z"
+ }
+}

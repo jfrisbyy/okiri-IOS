@@ -1,0 +1,160 @@
+{
+ "case": "pack-b2-035",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.83,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.84,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.83,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "a1d6be95-dde7-40b1-8b32-f0dc2483b661",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "prévenir",
+   "prouver",
+   "patient",
+   "est",
+   "conseil"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Advice, Proof and Patience",
+  "intro": null,
+  "entries": [
+   {
+    "form": "prévenir",
+    "meaning": "to warn, to tell in advance",
+    "example": "Je dois te prévenir.",
+    "exampleMeaning": "I must warn you."
+   },
+   {
+    "form": "prouver",
+    "meaning": "to prove",
+    "example": "Je peux le prouver.",
+    "exampleMeaning": "I can prove it."
+   },
+   {
+    "form": "patient",
+    "meaning": "patient",
+    "example": "Il est patient.",
+    "exampleMeaning": "He is patient."
+   },
+   {
+    "form": "est",
+    "meaning": "is (he, she or it is)",
+    "example": "Le café est chaud.",
+    "exampleMeaning": "The coffee is hot."
+   },
+   {
+    "form": "conseil",
+    "meaning": "advice, piece of advice",
+    "example": "J'ai un conseil pour toi.",
+    "exampleMeaning": "I have a piece of advice for you."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which word means “advice”?",
+    "statement": null,
+    "options": [
+     "conseil",
+     "patient",
+     "prouver"
+    ],
+    "correctIndex": 0,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "conseil",
+    "meaning": "advice",
+    "hint": null,
+    "explanation": "“Conseil” is the French word for advice.",
+    "conceptId": null,
+    "targets": [
+     "conseil"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "« Prévenir » means “to warn, to tell in advance”.",
+    "options": [],
+    "correctIndex": null,
+    "correct": true,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "prévenir",
+    "meaning": null,
+    "hint": null,
+    "explanation": "“Prévenir” is used to warn someone or let them know before something happens.",
+    "conceptId": null,
+    "targets": [
+     "prévenir"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Il _____ patient.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "est",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "est",
+    "meaning": "is",
+    "hint": "He is patient.",
+    "explanation": "With “il”, the verb “être” takes the form “est”.",
+    "conceptId": null,
+    "targets": [
+     "est",
+     "patient"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:677.678.679.680.681"
+ }
+}

@@ -1,0 +1,155 @@
+{
+ "case": "ml-shopping-money-vocab",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.85,
+  "issues": [
+   {
+    "question": "q4",
+    "code": "other"
+   }
+  ],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [
+    {
+     "question": "q4",
+     "code": "other"
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.85,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 2,
+ "item": {
+  "v": 1,
+  "id": "a4df0b4a-4556-4955-8ba5-0a7014f0826f",
+  "type": "micro_lesson",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A2",
+  "conceptId": "shopping-money-vocab",
+  "targets": [],
+  "theme": null,
+  "source": null,
+  "title": "Shopping and money words",
+  "intro": {
+   "rule": "Useful shop words: le prix (the price), la taille (the size of clothes), les soldes (the sales) and payer (to pay).",
+   "example": "Cette robe coûte trente euros.",
+   "exampleMeaning": "This dress costs thirty euros.",
+   "commonMistake": "Using « la grandeur » for clothes size; in a shop the word is la taille."
+  },
+  "entries": [],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "A cashier asks you: « Vous payez comment ? » What does she want to know?",
+    "statement": null,
+    "options": [
+     "How tall you are",
+     "How you want to pay",
+     "How many things you bought"
+    ],
+    "correctIndex": 1,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "Vous payez comment ?",
+    "meaning": "How are you paying?",
+    "hint": null,
+    "explanation": "Payer means 'to pay'; the cashier is asking whether you pay by card, in cash and so on.",
+    "conceptId": "shopping-money-vocab",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "During « les soldes », shops sell things at higher prices than usual.",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "les soldes",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Les soldes are the sales: prices go down.",
+    "conceptId": "shopping-money-vocab",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "A shirt is too big for you. What do you ask the shop assistant?",
+    "statement": null,
+    "options": [
+     "Vous avez une taille plus petite ?",
+     "Où est la caisse ?",
+     "Je paie en espèces."
+    ],
+    "correctIndex": 0,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "une taille plus petite",
+    "meaning": "a smaller size",
+    "hint": null,
+    "explanation": "La taille is the size of clothes, so you ask for une taille plus petite.",
+    "conceptId": "shopping-money-vocab",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q4",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Excusez-moi, je voudrais payer à la _____ , s'il vous plaît.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "caisse",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "caisse",
+    "meaning": "checkout, till",
+    "hint": "Excuse me, I would like to pay at the checkout, please.",
+    "explanation": "You pay at la caisse, the checkout or till.",
+    "conceptId": "shopping-money-vocab",
+    "targets": [],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z"
+ }
+}

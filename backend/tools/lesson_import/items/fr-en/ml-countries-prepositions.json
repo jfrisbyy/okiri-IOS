@@ -1,0 +1,144 @@
+{
+ "case": "ml-countries-prepositions",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.88,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.9,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "16f9fb9c-5357-4e9f-8c6f-49c204e4bd7c",
+  "type": "micro_lesson",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": "countries-prepositions",
+  "targets": [],
+  "theme": null,
+  "source": null,
+  "title": "In and to: countries and cities",
+  "intro": {
+   "rule": "Use en before feminine countries (and countries that start with a vowel), au before masculine countries, aux before plural countries, and à before cities.",
+   "example": "Ma cousine habite en Italie.",
+   "exampleMeaning": "My cousin lives in Italy.",
+   "commonMistake": "Using one preposition for every place, such as 'en Paris' for a city or 'à France' for a country."
+  },
+  "entries": [],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which phrase correctly means 'in Canada'?",
+    "statement": null,
+    "options": [
+     "en Canada",
+     "au Canada",
+     "aux Canada",
+     "à Canada"
+    ],
+    "correctIndex": 1,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "au Canada",
+    "meaning": "in Canada",
+    "hint": null,
+    "explanation": "Le Canada is a masculine country, so it takes au.",
+    "conceptId": "countries-prepositions",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "To say 'in Lyon', you say 'en Lyon'.",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "à Lyon",
+    "meaning": null,
+    "hint": null,
+    "explanation": "False. Cities take à, so it is à Lyon.",
+    "conceptId": "countries-prepositions",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Mes grands-parents habitent _____ États-Unis.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "aux",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "aux",
+    "meaning": "My grandparents live in the United States.",
+    "hint": "My grandparents live in the United States.",
+    "explanation": "Les États-Unis is plural, so it takes aux.",
+    "conceptId": "countries-prepositions",
+    "targets": [],
+    "evidence": "recall"
+   },
+   {
+    "id": "q4",
+    "kind": "translate",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "",
+    "statement": "We are going to Spain.",
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "Nous allons en Espagne.",
+    "accepted": [
+     "On va en Espagne."
+    ],
+    "closeEnough": [],
+    "form": "en Espagne",
+    "meaning": "We are going to Spain.",
+    "hint": null,
+    "explanation": "L'Espagne is a feminine country, so it takes en.",
+    "conceptId": "countries-prepositions",
+    "targets": [],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z"
+ }
+}

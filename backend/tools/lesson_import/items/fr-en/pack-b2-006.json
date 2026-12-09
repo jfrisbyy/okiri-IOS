@@ -1,0 +1,161 @@
+{
+ "case": "pack-b2-006",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.88,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "f8320bb9-56ad-4e1c-81a5-a3b2628cdf2f",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "lit",
+   "preuve",
+   "message",
+   "ceci",
+   "pauvre"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Bed, Proof and Messages",
+  "intro": null,
+  "entries": [
+   {
+    "form": "lit",
+    "meaning": "bed",
+    "example": "Le lit est grand.",
+    "exampleMeaning": "The bed is big."
+   },
+   {
+    "form": "preuve",
+    "meaning": "proof, evidence",
+    "example": "Où est la preuve ?",
+    "exampleMeaning": "Where is the proof?"
+   },
+   {
+    "form": "message",
+    "meaning": "message",
+    "example": "J'ai un message pour toi.",
+    "exampleMeaning": "I have a message for you."
+   },
+   {
+    "form": "ceci",
+    "meaning": "this",
+    "example": "Ceci est pour toi.",
+    "exampleMeaning": "This is for you."
+   },
+   {
+    "form": "pauvre",
+    "meaning": "poor, unfortunate",
+    "example": "Ce pauvre chien a faim.",
+    "exampleMeaning": "This poor dog is hungry."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "What does \"preuve\" mean?",
+    "statement": null,
+    "options": [
+     "bed",
+     "message",
+     "proof"
+    ],
+    "correctIndex": 2,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "preuve",
+    "meaning": "proof, evidence",
+    "hint": null,
+    "explanation": "\"Preuve\" means proof or evidence.",
+    "conceptId": null,
+    "targets": [
+     "preuve",
+     "lit",
+     "message"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "\"Ceci\" means \"this\".",
+    "options": [],
+    "correctIndex": null,
+    "correct": true,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "ceci",
+    "meaning": null,
+    "hint": null,
+    "explanation": "\"Ceci\" points to something close to you and means \"this\".",
+    "conceptId": null,
+    "targets": [
+     "ceci"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "translate",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "",
+    "statement": "I have a message.",
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "J'ai un message.",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "message",
+    "meaning": "message",
+    "hint": null,
+    "explanation": "\"J'ai\" means \"I have\" and \"message\" is a masculine noun, so it takes \"un\".",
+    "conceptId": null,
+    "targets": [
+     "message"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:532.533.534.535.536"
+ }
+}

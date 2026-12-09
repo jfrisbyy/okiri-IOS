@@ -1,0 +1,144 @@
+{
+ "case": "ml-contractions-au-du",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.88,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.9,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "e97a8db8-6247-4af3-844e-35726c03d2a0",
+  "type": "micro_lesson",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": "contractions-au-du",
+  "targets": [],
+  "theme": null,
+  "source": null,
+  "title": "Au, aux, du and des",
+  "intro": {
+   "rule": "The words à and de merge with the articles le and les: à + le = au, à + les = aux, de + le = du, de + les = des. The merge is compulsory. With la and l', nothing changes.",
+   "example": "Mon père rentre du bureau à six heures.",
+   "exampleMeaning": "My father comes back from the office at six o'clock.",
+   "commonMistake": "Writing the two words separately, as in 'à le' or 'de le', instead of merging them."
+  },
+  "entries": [],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which sentence is correct?",
+    "statement": null,
+    "options": [
+     "Elle va à le cinéma.",
+     "Elle va au cinéma.",
+     "Elle va du cinéma.",
+     "Elle va aux cinéma."
+    ],
+    "correctIndex": 1,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "au",
+    "meaning": "She goes to the cinema.",
+    "hint": null,
+    "explanation": "À + le must merge into au. Aux is only for plural nouns, and du means 'of the' or 'from the'.",
+    "conceptId": "contractions-au-du",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "'Je parle de le professeur' is correct French.",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "du",
+    "meaning": null,
+    "hint": null,
+    "explanation": "False. De + le must merge into du: je parle du professeur.",
+    "conceptId": "contractions-au-du",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Ils sont _____ restaurant ce soir.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "au",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "au",
+    "meaning": "They are at the restaurant tonight.",
+    "hint": "They are at the restaurant tonight.",
+    "explanation": "À + le restaurant becomes au restaurant.",
+    "conceptId": "contractions-au-du",
+    "targets": [],
+    "evidence": "recall"
+   },
+   {
+    "id": "q4",
+    "kind": "translate",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "",
+    "statement": "They speak to the children.",
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "Ils parlent aux enfants.",
+    "accepted": [
+     "Elles parlent aux enfants."
+    ],
+    "closeEnough": [],
+    "form": "aux",
+    "meaning": "They speak to the children.",
+    "hint": null,
+    "explanation": "À + les enfants becomes aux enfants.",
+    "conceptId": "contractions-au-du",
+    "targets": [],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z"
+ }
+}

@@ -1,0 +1,142 @@
+{
+ "case": "ml-adjective-agreement",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.86,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.86,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "1bd47ba6-0d4a-4dce-8377-a809d8ac580d",
+  "type": "micro_lesson",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": "adjective-agreement",
+  "targets": [],
+  "theme": null,
+  "source": null,
+  "title": "Adjectives that agree",
+  "intro": {
+   "rule": "In French an adjective matches its noun: add -e for a feminine noun and -s for a plural noun. Adjectives that already end in -e do not add another one.",
+   "example": "Les fleurs sont jolies.",
+   "exampleMeaning": "The flowers are pretty.",
+   "commonMistake": "Using the masculine singular form with every noun, as in 'une fille intelligent' instead of making it agree."
+  },
+  "entries": [],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which form of 'grand' (big) goes with 'une maison'?",
+    "statement": null,
+    "options": [
+     "grand",
+     "grande",
+     "grands",
+     "grandes"
+    ],
+    "correctIndex": 1,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "grande",
+    "meaning": "big (feminine singular)",
+    "hint": null,
+    "explanation": "Maison is feminine and singular, so the adjective takes -e: grande.",
+    "conceptId": "adjective-agreement",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "Mes amis sont contente.",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "contents",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Amis is plural (masculine here), so the adjective must be plural too: contents.",
+    "conceptId": "adjective-agreement",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Elle est très _____.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "fatiguée",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "fatiguée",
+    "meaning": "tired (feminine singular)",
+    "hint": "She is very tired.",
+    "explanation": "Elle is feminine singular, so fatigué takes an -e: fatiguée.",
+    "conceptId": "adjective-agreement",
+    "targets": [],
+    "evidence": "recall"
+   },
+   {
+    "id": "q4",
+    "kind": "translate",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "",
+    "statement": "The cars are small.",
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "Les voitures sont petites.",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "petites",
+    "meaning": "small (feminine plural)",
+    "hint": null,
+    "explanation": "Voitures is feminine and plural, so petit becomes petites.",
+    "conceptId": "adjective-agreement",
+    "targets": [],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z"
+ }
+}

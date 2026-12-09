@@ -1,0 +1,162 @@
+{
+ "case": "pack-b2-055",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.82,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.82,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "24169e41-a3fa-4277-83dc-8af2d72b65b8",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "plusieurs",
+   "soldat",
+   "bar",
+   "âme",
+   "gosse"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Soldier, Bar and Soul",
+  "intro": null,
+  "entries": [
+   {
+    "form": "plusieurs",
+    "meaning": "several",
+    "example": "J'ai plusieurs amis.",
+    "exampleMeaning": "I have several friends."
+   },
+   {
+    "form": "soldat",
+    "meaning": "soldier",
+    "example": "Le soldat est jeune.",
+    "exampleMeaning": "The soldier is young."
+   },
+   {
+    "form": "bar",
+    "meaning": "bar",
+    "example": "Nous allons au bar.",
+    "exampleMeaning": "We are going to the bar."
+   },
+   {
+    "form": "âme",
+    "meaning": "soul",
+    "example": "Elle a une belle âme.",
+    "exampleMeaning": "She has a beautiful soul."
+   },
+   {
+    "form": "gosse",
+    "meaning": "kid (informal)",
+    "example": "Ce gosse est petit.",
+    "exampleMeaning": "This kid is small."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which French word means \"soul\"?",
+    "statement": null,
+    "options": [
+     "bar",
+     "soldat",
+     "âme"
+    ],
+    "correctIndex": 2,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "âme",
+    "meaning": "soul",
+    "hint": null,
+    "explanation": "Âme means soul. Don't forget the circumflex on the a.",
+    "conceptId": null,
+    "targets": [
+     "âme",
+     "bar",
+     "soldat"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "The word gosse is an informal way to say \"kid\".",
+    "options": [],
+    "correctIndex": null,
+    "correct": true,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "gosse",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Gosse is a casual word for a kid or child.",
+    "conceptId": null,
+    "targets": [
+     "gosse"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "translate",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "",
+    "statement": "several soldiers",
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "plusieurs soldats",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "plusieurs",
+    "meaning": "several",
+    "hint": null,
+    "explanation": "Plusieurs means several and is always followed by a plural noun.",
+    "conceptId": null,
+    "targets": [
+     "plusieurs",
+     "soldat"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:779.780.781.782.783"
+ }
+}

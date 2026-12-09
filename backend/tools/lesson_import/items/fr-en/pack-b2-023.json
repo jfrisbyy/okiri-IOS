@@ -1,0 +1,162 @@
+{
+ "case": "pack-b2-023",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.84,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.84,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.85,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "7a678da2-866e-4386-862e-b153cd63b810",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "ancien",
+   "clé",
+   "médecin",
+   "reprendre",
+   "déranger"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Doctors, Keys and Interruptions",
+  "intro": null,
+  "entries": [
+   {
+    "form": "ancien",
+    "meaning": "former; old",
+    "example": "C'est mon ancien professeur.",
+    "exampleMeaning": "He is my former teacher."
+   },
+   {
+    "form": "clé",
+    "meaning": "key",
+    "example": "Où est ma clé ?",
+    "exampleMeaning": "Where is my key?"
+   },
+   {
+    "form": "médecin",
+    "meaning": "doctor",
+    "example": "Le médecin est là.",
+    "exampleMeaning": "The doctor is here."
+   },
+   {
+    "form": "reprendre",
+    "meaning": "to resume; to take back",
+    "example": "Je reprends le travail lundi.",
+    "exampleMeaning": "I go back to work on Monday."
+   },
+   {
+    "form": "déranger",
+    "meaning": "to disturb; to bother",
+    "example": "Je ne veux pas déranger.",
+    "exampleMeaning": "I do not want to disturb anyone."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which word means \"key\"?",
+    "statement": null,
+    "options": [
+     "médecin",
+     "clé",
+     "ancien",
+     "déranger"
+    ],
+    "correctIndex": 1,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "clé",
+    "meaning": "key",
+    "hint": null,
+    "explanation": "Clé means key. Médecin is a doctor.",
+    "conceptId": null,
+    "targets": [
+     "clé"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "\"Médecin\" means \"doctor\".",
+    "options": [],
+    "correctIndex": null,
+    "correct": true,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "médecin",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Médecin is the French word for a doctor.",
+    "conceptId": null,
+    "targets": [
+     "médecin"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Excusez-moi, je ne veux pas vous _____.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "déranger",
+    "accepted": [
+     "gêner"
+    ],
+    "closeEnough": [],
+    "form": "déranger",
+    "meaning": "to disturb; to bother",
+    "hint": "Excuse me, I do not want to disturb you.",
+    "explanation": "After \"ne veux pas\" the verb stays in its dictionary form: déranger.",
+    "conceptId": null,
+    "targets": [
+     "déranger"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:617.618.619.620.621"
+ }
+}

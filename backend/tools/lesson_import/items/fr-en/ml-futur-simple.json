@@ -1,0 +1,147 @@
+{
+ "case": "ml-futur-simple",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.88,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 2,
+ "item": {
+  "v": 1,
+  "id": "7f64ed09-5b37-4345-8329-f37497d3d09c",
+  "type": "micro_lesson",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A2",
+  "conceptId": "futur-simple",
+  "targets": [],
+  "theme": null,
+  "source": null,
+  "title": "The simple future",
+  "intro": {
+   "rule": "Build the simple future from the whole infinitive plus -ai, -as, -a, -ons, -ez, -ont. It suits promises, predictions and distant plans; aller + infinitive suits what is about to happen.",
+   "example": "L'année prochaine, je visiterai Rome.",
+   "exampleMeaning": "Next year, I will visit Rome.",
+   "commonMistake": "Forgetting the r that comes from the infinitive before the ending."
+  },
+  "entries": [],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which sentence uses the simple future?",
+    "statement": null,
+    "options": [
+     "Demain, je vais travailler.",
+     "Demain, je travaillerai.",
+     "Hier, j'ai travaillé.",
+     "Chaque jour, je travaille."
+    ],
+    "correctIndex": 1,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "je travaillerai",
+    "meaning": "I will work",
+    "hint": null,
+    "explanation": "Je travaillerai is the infinitive travailler plus -ai, the simple future. The first option is the near future with aller.",
+    "conceptId": "futur-simple",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "The form 'elle dansera' is made of the infinitive danser plus the ending -a.",
+    "options": [],
+    "correctIndex": null,
+    "correct": true,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "elle dansera",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Danser + a gives dansera, so the r of the infinitive stays before the ending.",
+    "conceptId": "futur-simple",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which form is 'tu' in the simple future of 'regarder'?",
+    "statement": null,
+    "options": [
+     "tu regarderas",
+     "tu regardes",
+     "tu regardais",
+     "tu as regardé"
+    ],
+    "correctIndex": 0,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "tu regarderas",
+    "meaning": "you will watch",
+    "hint": null,
+    "explanation": "Regarder + -as gives regarderas. The other forms are present, imperfect and past.",
+    "conceptId": "futur-simple",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q4",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Demain, il _____ à son professeur.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "parlera",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "parlera",
+    "meaning": "he will talk",
+    "hint": "Tomorrow he will talk to his teacher.",
+    "explanation": "Parler + -a gives parlera, the simple future for il.",
+    "conceptId": "futur-simple",
+    "targets": [],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z"
+ }
+}

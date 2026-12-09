@@ -1,0 +1,162 @@
+{
+ "case": "pack-b1-035",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.85,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.9,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.85,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 2,
+ "item": {
+  "v": 1,
+  "id": "e6f4ba77-f02b-47fe-81e7-4ca8e82d0c44",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "problème",
+   "revenir",
+   "voilà",
+   "cela",
+   "écouter"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Problems, listening and here you go",
+  "intro": null,
+  "entries": [
+   {
+    "form": "problème",
+    "meaning": "problem",
+    "example": "Ce problème est difficile.",
+    "exampleMeaning": "This problem is difficult."
+   },
+   {
+    "form": "revenir",
+    "meaning": "to come back",
+    "example": "Je reviens dans cinq minutes.",
+    "exampleMeaning": "I will be back in five minutes."
+   },
+   {
+    "form": "voilà",
+    "meaning": "here is, there it is",
+    "example": "Voilà ton café !",
+    "exampleMeaning": "Here is your coffee!"
+   },
+   {
+    "form": "cela",
+    "meaning": "that",
+    "example": "Cela ne fait rien.",
+    "exampleMeaning": "That does not matter."
+   },
+   {
+    "form": "écouter",
+    "meaning": "to listen (to)",
+    "example": "J'écoute la radio le soir.",
+    "exampleMeaning": "I listen to the radio in the evening."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "You hand a friend a cup of coffee and say 'Here you go!' Which word fits?",
+    "statement": null,
+    "options": [
+     "cela",
+     "voilà",
+     "revenir",
+     "problème"
+    ],
+    "correctIndex": 1,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "voilà",
+    "meaning": "here is",
+    "hint": null,
+    "explanation": "Voilà is what you say when you hand something over or point to it.",
+    "conceptId": null,
+    "targets": [
+     "voilà"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "« Revenir » means 'to leave'.",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "revenir",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Revenir means 'to come back', the opposite of leaving.",
+    "conceptId": null,
+    "targets": [
+     "revenir"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Il y a un _____ avec mon téléphone.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "problème",
+    "accepted": [
+     "souci"
+    ],
+    "closeEnough": [],
+    "form": "problème",
+    "meaning": "problem",
+    "hint": "There is a problem with my phone.",
+    "explanation": "Un problème is 'a problem'; un souci is a common everyday synonym.",
+    "conceptId": null,
+    "targets": [
+     "problème"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:176.177.178.179.180"
+ }
+}

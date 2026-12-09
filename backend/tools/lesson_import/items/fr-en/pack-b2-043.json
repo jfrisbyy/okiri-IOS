@@ -1,0 +1,161 @@
+{
+ "case": "pack-b2-043",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.85,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.85,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.85,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "889af877-875d-416e-82fa-edad75f59eac",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "virer",
+   "fier",
+   "dos",
+   "ficher",
+   "inspecteur"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Pride, body and work words",
+  "intro": null,
+  "entries": [
+   {
+    "form": "virer",
+    "meaning": "to fire, to kick out (informal)",
+    "example": "Le patron va virer Paul.",
+    "exampleMeaning": "The boss is going to fire Paul."
+   },
+   {
+    "form": "fier",
+    "meaning": "proud",
+    "example": "Je suis fier de toi.",
+    "exampleMeaning": "I am proud of you."
+   },
+   {
+    "form": "dos",
+    "meaning": "back (of the body)",
+    "example": "J'ai mal au dos.",
+    "exampleMeaning": "My back hurts."
+   },
+   {
+    "form": "ficher",
+    "meaning": "to do, to put (informal)",
+    "example": "Qu'est-ce que tu fiches ici ?",
+    "exampleMeaning": "What are you doing here? (informal)"
+   },
+   {
+    "form": "inspecteur",
+    "meaning": "inspector",
+    "example": "L'inspecteur arrive.",
+    "exampleMeaning": "The inspector is arriving."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which French word means \"back\" (the part of the body)?",
+    "statement": null,
+    "options": [
+     "fier",
+     "inspecteur",
+     "dos"
+    ],
+    "correctIndex": 2,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "dos",
+    "meaning": "back (of the body)",
+    "hint": null,
+    "explanation": "Dos means back, as in J'ai mal au dos. Fier is proud and inspecteur is inspector.",
+    "conceptId": null,
+    "targets": [
+     "dos",
+     "fier",
+     "inspecteur"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "« Fier » means \"proud\".",
+    "options": [],
+    "correctIndex": null,
+    "correct": true,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "fier",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Yes, fier means proud, as in Je suis fier de toi.",
+    "conceptId": null,
+    "targets": [
+     "fier"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "J'ai mal au _____.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "dos",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "dos",
+    "meaning": "back (of the body)",
+    "hint": "My back hurts.",
+    "explanation": "Dos means back, and avoir mal au dos is the way to say your back hurts.",
+    "conceptId": null,
+    "targets": [
+     "dos"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:717.718.719.720.721"
+ }
+}

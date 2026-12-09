@@ -1,0 +1,159 @@
+{
+ "case": "pack-b1-009",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.88,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.9,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "6df6e233-9e7f-41d1-84e1-73f8f156bfad",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "plus",
+   "mon",
+   "voir",
+   "au",
+   "moi"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Core words: more, my, see, to the, me",
+  "intro": null,
+  "entries": [
+   {
+    "form": "plus",
+    "meaning": "more",
+    "example": "Je veux plus de pain.",
+    "exampleMeaning": "I want more bread."
+   },
+   {
+    "form": "mon",
+    "meaning": "my (before a masculine noun)",
+    "example": "Voici mon ami.",
+    "exampleMeaning": "Here is my friend."
+   },
+   {
+    "form": "voir",
+    "meaning": "to see",
+    "example": "Je vois un chat.",
+    "exampleMeaning": "I see a cat."
+   },
+   {
+    "form": "au",
+    "meaning": "to the, at the (before a masculine noun)",
+    "example": "Je vais au marché.",
+    "exampleMeaning": "I am going to the market."
+   },
+   {
+    "form": "moi",
+    "meaning": "me",
+    "example": "Viens avec moi.",
+    "exampleMeaning": "Come with me."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "What does \"moi\" mean?",
+    "statement": null,
+    "options": [
+     "my",
+     "more",
+     "me"
+    ],
+    "correctIndex": 2,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "moi",
+    "meaning": "me",
+    "hint": null,
+    "explanation": "\"Moi\" means \"me\", as in \"avec moi\".",
+    "conceptId": null,
+    "targets": [
+     "moi"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "The word \"voir\" means \"to hear\".",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "voir",
+    "meaning": null,
+    "hint": null,
+    "explanation": "\"Voir\" means \"to see\".",
+    "conceptId": null,
+    "targets": [
+     "voir"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Il est _____ parc.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "au",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "au",
+    "meaning": "to the, at the (before a masculine noun)",
+    "hint": "He is at the park.",
+    "explanation": "\"Au\" is \"à\" plus \"le\" joined together, used before a masculine noun.",
+    "conceptId": null,
+    "targets": [
+     "au"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:46.47.48.49.50"
+ }
+}

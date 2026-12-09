@@ -1,0 +1,161 @@
+{
+ "case": "pack-b2-058",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.85,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.85,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "8cac36a7-5adf-4700-8b37-196bc218d203",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "étrange",
+   "marché",
+   "soleil",
+   "crier",
+   "visite"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Market, Sun and Shouting",
+  "intro": null,
+  "entries": [
+   {
+    "form": "étrange",
+    "meaning": "strange",
+    "example": "C'est étrange.",
+    "exampleMeaning": "That is strange."
+   },
+   {
+    "form": "marché",
+    "meaning": "market",
+    "example": "Je vais au marché.",
+    "exampleMeaning": "I am going to the market."
+   },
+   {
+    "form": "soleil",
+    "meaning": "sun",
+    "example": "Il y a du soleil.",
+    "exampleMeaning": "It is sunny."
+   },
+   {
+    "form": "crier",
+    "meaning": "to shout",
+    "example": "Les enfants aiment crier.",
+    "exampleMeaning": "Children like to shout."
+   },
+   {
+    "form": "visite",
+    "meaning": "visit",
+    "example": "La visite est longue.",
+    "exampleMeaning": "The visit is long."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which French word means \"sun\"?",
+    "statement": null,
+    "options": [
+     "marché",
+     "soleil",
+     "visite"
+    ],
+    "correctIndex": 1,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "soleil",
+    "meaning": "sun",
+    "hint": null,
+    "explanation": "Soleil means sun. A market is un marché and a visit is une visite.",
+    "conceptId": null,
+    "targets": [
+     "soleil",
+     "marché",
+     "visite"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "The verb crier means \"to cry\" (to shed tears).",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "crier",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Crier means to shout or to yell, not to cry tears.",
+    "conceptId": null,
+    "targets": [
+     "crier"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Je vais au _____.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "marché",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "marché",
+    "meaning": "market",
+    "hint": "I am going to the market.",
+    "explanation": "Marché is masculine, so it follows au (à + le).",
+    "conceptId": null,
+    "targets": [
+     "marché"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:794.795.796.797.798"
+ }
+}

@@ -1,0 +1,159 @@
+{
+ "case": "pack-b1-084",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.85,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.9,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.85,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "f404b8b3-3cb8-414d-877d-107338036d59",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "exactement",
+   "expliquer",
+   "cher",
+   "jeter",
+   "recevoir"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Exactly, expensive and explaining",
+  "intro": null,
+  "entries": [
+   {
+    "form": "exactement",
+    "meaning": "exactly",
+    "example": "C'est exactement ça.",
+    "exampleMeaning": "That's exactly it."
+   },
+   {
+    "form": "expliquer",
+    "meaning": "to explain",
+    "example": "Elle explique tout.",
+    "exampleMeaning": "She explains everything."
+   },
+   {
+    "form": "cher",
+    "meaning": "expensive; dear",
+    "example": "Ce livre est cher.",
+    "exampleMeaning": "This book is expensive."
+   },
+   {
+    "form": "jeter",
+    "meaning": "to throw, to throw away",
+    "example": "Je jette ça.",
+    "exampleMeaning": "I'm throwing this away."
+   },
+   {
+    "form": "recevoir",
+    "meaning": "to receive",
+    "example": "Je reçois un message.",
+    "exampleMeaning": "I'm getting a message."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "What does 'cher' mean when talking about a price?",
+    "statement": null,
+    "options": [
+     "cheap",
+     "expensive",
+     "exactly"
+    ],
+    "correctIndex": 1,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "cher",
+    "meaning": "expensive",
+    "hint": null,
+    "explanation": "For a price, 'cher' means expensive.",
+    "conceptId": null,
+    "targets": [
+     "cher"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "« jeter » means « to keep ».",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "jeter",
+    "meaning": null,
+    "hint": null,
+    "explanation": "'Jeter' means to throw or throw away, the opposite of keeping.",
+    "conceptId": null,
+    "targets": [
+     "jeter"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "C'est _____ ça.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "exactement",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "exactement",
+    "meaning": "exactly",
+    "hint": "That's exactly it.",
+    "explanation": "'Exactement' means exactly and goes before 'ça' here.",
+    "conceptId": null,
+    "targets": [
+     "exactement"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:421.422.423.424.425"
+ }
+}

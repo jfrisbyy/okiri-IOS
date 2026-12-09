@@ -1,0 +1,161 @@
+{
+ "case": "pack-b2-099",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.85,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.87,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.85,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "761deb70-47d1-4607-83fc-3cb61445a7fb",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "adresse",
+   "morceau",
+   "causer",
+   "douleur",
+   "honnête"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Address, Pain and Honesty",
+  "intro": null,
+  "entries": [
+   {
+    "form": "adresse",
+    "meaning": "address",
+    "example": "Voici mon adresse.",
+    "exampleMeaning": "Here is my address."
+   },
+   {
+    "form": "morceau",
+    "meaning": "piece, bit",
+    "example": "Je mange un morceau de pain.",
+    "exampleMeaning": "I am eating a piece of bread."
+   },
+   {
+    "form": "causer",
+    "meaning": "to cause (also: to chat, informal)",
+    "example": "Je ne veux pas causer de problème.",
+    "exampleMeaning": "I do not want to cause a problem."
+   },
+   {
+    "form": "douleur",
+    "meaning": "pain",
+    "example": "J'ai une douleur au dos.",
+    "exampleMeaning": "I have a pain in my back."
+   },
+   {
+    "form": "honnête",
+    "meaning": "honest",
+    "example": "Mon frère est honnête.",
+    "exampleMeaning": "My brother is honest."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which word means \"honest\"?",
+    "statement": null,
+    "options": [
+     "adresse",
+     "honnête",
+     "douleur"
+    ],
+    "correctIndex": 1,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "honnête",
+    "meaning": "honest",
+    "hint": null,
+    "explanation": "Honnête means \"honest\". Adresse is an address and douleur is pain.",
+    "conceptId": null,
+    "targets": [
+     "honnête",
+     "adresse",
+     "douleur"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "\"Douleur\" means \"pain\".",
+    "options": [],
+    "correctIndex": null,
+    "correct": true,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "douleur",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Douleur means \"pain\", as in \"J'ai une douleur au dos\".",
+    "conceptId": null,
+    "targets": [
+     "douleur"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Quelle est ton _____ ?",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "adresse",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "adresse",
+    "meaning": "address",
+    "hint": "What is your address?",
+    "explanation": "Adresse means \"address\", and it is feminine: ton adresse (ton is used before a vowel).",
+    "conceptId": null,
+    "targets": [
+     "adresse"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:1000.1001.1002.1003.1004"
+ }
+}

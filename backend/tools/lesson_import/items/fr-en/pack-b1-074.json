@@ -1,0 +1,161 @@
+{
+ "case": "pack-b1-074",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.88,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.9,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "047b2495-4b38-46da-8d14-45e03cae12bd",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "photo",
+   "devant",
+   "loin",
+   "prier",
+   "monter"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Photo, In Front, Far, Pray, Go Up",
+  "intro": null,
+  "entries": [
+   {
+    "form": "photo",
+    "meaning": "photo",
+    "example": "C'est une belle photo.",
+    "exampleMeaning": "It is a beautiful photo."
+   },
+   {
+    "form": "devant",
+    "meaning": "in front of",
+    "example": "Le chat est devant la porte.",
+    "exampleMeaning": "The cat is in front of the door."
+   },
+   {
+    "form": "loin",
+    "meaning": "far",
+    "example": "La gare est loin d'ici.",
+    "exampleMeaning": "The station is far from here."
+   },
+   {
+    "form": "prier",
+    "meaning": "to pray",
+    "example": "Elle prie le soir.",
+    "exampleMeaning": "She prays in the evening."
+   },
+   {
+    "form": "monter",
+    "meaning": "to go up, to get on",
+    "example": "Elle monte dans le train.",
+    "exampleMeaning": "She gets on the train."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which French word means \"far\"?",
+    "statement": null,
+    "options": [
+     "devant",
+     "loin",
+     "photo"
+    ],
+    "correctIndex": 1,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "loin",
+    "meaning": "far",
+    "hint": null,
+    "explanation": "Loin means far. Devant means in front of, so it is about position, not distance.",
+    "conceptId": null,
+    "targets": [
+     "loin",
+     "devant",
+     "photo"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "The verb monter means \"to go up\".",
+    "options": [],
+    "correctIndex": null,
+    "correct": true,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "monter",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Monter means to go up, and it is also used for getting on a bus or a train.",
+    "conceptId": null,
+    "targets": [
+     "monter"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Je _____ dans le bus.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "monte",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "monter",
+    "meaning": "to go up, to get on",
+    "hint": "I get on the bus.",
+    "explanation": "With je, the verb monter becomes monte.",
+    "conceptId": null,
+    "targets": [
+     "monter"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:371.372.373.374.375"
+ }
+}

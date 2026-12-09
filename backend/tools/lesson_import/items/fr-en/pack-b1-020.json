@@ -1,0 +1,161 @@
+{
+ "case": "pack-b1-020",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.85,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.85,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.85,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "5dbfa42d-e5bb-419f-83aa-649c64d7589a",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "ta",
+   "est-ce que",
+   "quelque",
+   "appeler",
+   "temps"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Asking and Calling",
+  "intro": null,
+  "entries": [
+   {
+    "form": "ta",
+    "meaning": "your (before a feminine word, to a friend)",
+    "example": "Où est ta clé ?",
+    "exampleMeaning": "Where is your key?"
+   },
+   {
+    "form": "est-ce que",
+    "meaning": "phrase that turns a statement into a question",
+    "example": "Est-ce que tu aimes le thé ?",
+    "exampleMeaning": "Do you like tea?"
+   },
+   {
+    "form": "quelque",
+    "meaning": "some (quelque chose = something)",
+    "example": "Tu veux quelque chose ?",
+    "exampleMeaning": "Do you want something?"
+   },
+   {
+    "form": "appeler",
+    "meaning": "to call",
+    "example": "Je veux appeler ma mère.",
+    "exampleMeaning": "I want to call my mother."
+   },
+   {
+    "form": "temps",
+    "meaning": "time; weather",
+    "example": "Je n'ai pas le temps.",
+    "exampleMeaning": "I don't have time."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "What does \"appeler\" mean?",
+    "statement": null,
+    "options": [
+     "to call",
+     "to eat",
+     "to wait",
+     "to leave"
+    ],
+    "correctIndex": 0,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "appeler",
+    "meaning": "to call",
+    "hint": null,
+    "explanation": "\"Appeler\" means to call someone, for example on the phone.",
+    "conceptId": null,
+    "targets": [
+     "appeler"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "In « Je n'ai pas le temps », the word « temps » means \"weather\".",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "temps",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Here \"temps\" means time: \"I don't have time.\" The word can also mean weather, but not in this sentence.",
+    "conceptId": null,
+    "targets": [
+     "temps"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "_____ tu as le temps ?",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "Est-ce que",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "est-ce que",
+    "meaning": "phrase that turns a statement into a question",
+    "hint": "Do you have time?",
+    "explanation": "\"Est-ce que\" at the start turns \"tu as le temps\" into a yes-or-no question.",
+    "conceptId": null,
+    "targets": [
+     "est-ce que",
+     "temps"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:101.102.103.104.105"
+ }
+}

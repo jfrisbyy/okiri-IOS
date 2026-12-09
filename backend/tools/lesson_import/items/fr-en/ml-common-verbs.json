@@ -1,0 +1,142 @@
+{
+ "case": "ml-common-verbs",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.83,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.83,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.85,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "63735a0c-840a-47ac-880e-175f654e362b",
+  "type": "micro_lesson",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": "common-verbs",
+  "targets": [],
+  "theme": null,
+  "source": null,
+  "title": "Common everyday verbs",
+  "intro": {
+   "rule": "A small group of very frequent verbs covers most daily situations. Learn each one with its everyday meanings, not just a single English translation.",
+   "example": "Nous prenons le train à huit heures.",
+   "exampleMeaning": "We take the train at eight o'clock.",
+   "commonMistake": "Translating word for word from English. French often uses one verb where English uses several, for example prendre for taking a bus, a coffee or a shower."
+  },
+  "entries": [],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which French verb means 'to have'?",
+    "statement": null,
+    "options": [
+     "être",
+     "avoir",
+     "faire",
+     "aimer"
+    ],
+    "correctIndex": 1,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "avoir",
+    "meaning": "to have",
+    "hint": null,
+    "explanation": "Avoir means 'to have'. Être means 'to be', faire 'to do' or 'to make', and aimer 'to like' or 'to love'.",
+    "conceptId": "common-verbs",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "The verb faire can mean both 'to do' and 'to make'.",
+    "options": [],
+    "correctIndex": null,
+    "correct": true,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "faire",
+    "meaning": null,
+    "hint": null,
+    "explanation": "True. Faire covers both ideas, as in faire ses devoirs (do homework) and faire un gâteau (make a cake).",
+    "conceptId": "common-verbs",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Tu _____ un café ?",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "veux",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "veux",
+    "meaning": "Do you want a coffee?",
+    "hint": "Do you want a coffee?",
+    "explanation": "Vouloir means 'to want'. With tu, it becomes veux.",
+    "conceptId": "common-verbs",
+    "targets": [],
+    "evidence": "recall"
+   },
+   {
+    "id": "q4",
+    "kind": "translate",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "",
+    "statement": "She goes to school.",
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "Elle va à l'école.",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "va",
+    "meaning": "She goes to school.",
+    "hint": null,
+    "explanation": "Aller means 'to go'. With elle, it becomes va.",
+    "conceptId": "common-verbs",
+    "targets": [],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z"
+ }
+}

@@ -1,0 +1,159 @@
+{
+ "case": "pack-b1-010",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.88,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.9,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "a2906d4a-3398-4c34-821d-70d0da068b48",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "oui",
+   "sur",
+   "ils",
+   "quoi",
+   "comme"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Yes, on, they, what, like",
+  "intro": null,
+  "entries": [
+   {
+    "form": "oui",
+    "meaning": "yes",
+    "example": "Oui, j'aime le café.",
+    "exampleMeaning": "Yes, I like coffee."
+   },
+   {
+    "form": "sur",
+    "meaning": "on",
+    "example": "Le chat est sur la table.",
+    "exampleMeaning": "The cat is on the table."
+   },
+   {
+    "form": "ils",
+    "meaning": "they (masculine or mixed group)",
+    "example": "Ils sont à la maison.",
+    "exampleMeaning": "They are at home."
+   },
+   {
+    "form": "quoi",
+    "meaning": "what",
+    "example": "C'est quoi ?",
+    "exampleMeaning": "What is it?"
+   },
+   {
+    "form": "comme",
+    "meaning": "like, as",
+    "example": "Elle est grande comme son père.",
+    "exampleMeaning": "She is as tall as her father."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which French word means \"yes\"?",
+    "statement": null,
+    "options": [
+     "quoi",
+     "oui",
+     "comme"
+    ],
+    "correctIndex": 1,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "oui",
+    "meaning": "yes",
+    "hint": null,
+    "explanation": "\"Oui\" means \"yes\". \"Quoi\" means \"what\" and \"comme\" means \"like\".",
+    "conceptId": null,
+    "targets": [
+     "oui"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "In French, \"ils\" means \"they\".",
+    "options": [],
+    "correctIndex": null,
+    "correct": true,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "ils",
+    "meaning": null,
+    "hint": null,
+    "explanation": "\"Ils\" means \"they\" for a group of men or a mixed group.",
+    "conceptId": null,
+    "targets": [
+     "ils"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Le livre est _____ la table.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "sur",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "sur",
+    "meaning": "on",
+    "hint": "The book is on the table.",
+    "explanation": "\"Sur\" means \"on\", so \"sur la table\" is \"on the table\".",
+    "conceptId": null,
+    "targets": [
+     "sur"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:51.52.53.54.55"
+ }
+}

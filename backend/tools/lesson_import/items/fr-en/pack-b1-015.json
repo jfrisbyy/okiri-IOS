@@ -1,0 +1,159 @@
+{
+ "case": "pack-b1-015",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.88,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.9,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "68502e24-0c3e-4b34-8927-1d28864c7899",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "comment",
+   "par",
+   "croire",
+   "aimer",
+   "ou"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "How, by, believe, like, or",
+  "intro": null,
+  "entries": [
+   {
+    "form": "comment",
+    "meaning": "how",
+    "example": "Comment ça va ?",
+    "exampleMeaning": "How are you?"
+   },
+   {
+    "form": "par",
+    "meaning": "by, through",
+    "example": "Il passe par la porte.",
+    "exampleMeaning": "He goes through the door."
+   },
+   {
+    "form": "croire",
+    "meaning": "to believe, to think so",
+    "example": "Je crois que oui.",
+    "exampleMeaning": "I think so."
+   },
+   {
+    "form": "aimer",
+    "meaning": "to like, to love",
+    "example": "J'aime le café.",
+    "exampleMeaning": "I like coffee."
+   },
+   {
+    "form": "ou",
+    "meaning": "or",
+    "example": "Tu veux du thé ou du café ?",
+    "exampleMeaning": "Do you want tea or coffee?"
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which French word means \"how\"?",
+    "statement": null,
+    "options": [
+     "aimer",
+     "comment",
+     "par"
+    ],
+    "correctIndex": 1,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "comment",
+    "meaning": "how",
+    "hint": null,
+    "explanation": "\"Comment\" means \"how\", as in \"Comment ça va ?\".",
+    "conceptId": null,
+    "targets": [
+     "comment"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "In French, \"aimer\" means \"to like\" or \"to love\".",
+    "options": [],
+    "correctIndex": null,
+    "correct": true,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "aimer",
+    "meaning": null,
+    "hint": null,
+    "explanation": "\"Aimer\" means both \"to like\" and \"to love\".",
+    "conceptId": null,
+    "targets": [
+     "aimer"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Tu veux du thé _____ du café ?",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "ou",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "ou",
+    "meaning": "or",
+    "hint": "Do you want tea or coffee?",
+    "explanation": "\"Ou\" means \"or\" and joins two choices.",
+    "conceptId": null,
+    "targets": [
+     "ou"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:76.77.78.79.80"
+ }
+}

@@ -1,0 +1,160 @@
+{
+ "case": "pack-b2-019",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.85,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.85,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.86,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "676db2e4-8828-4827-88c4-9eff2d7720f9",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "retard",
+   "crime",
+   "calmer",
+   "calme",
+   "lettre"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Calm, Crime and Letters",
+  "intro": null,
+  "entries": [
+   {
+    "form": "retard",
+    "meaning": "delay, lateness",
+    "example": "Je suis en retard.",
+    "exampleMeaning": "I am late."
+   },
+   {
+    "form": "crime",
+    "meaning": "crime",
+    "example": "Ce crime est grave.",
+    "exampleMeaning": "This crime is serious."
+   },
+   {
+    "form": "calmer",
+    "meaning": "to calm (down)",
+    "example": "Je veux calmer mon frère.",
+    "exampleMeaning": "I want to calm my brother."
+   },
+   {
+    "form": "calme",
+    "meaning": "calm, quiet",
+    "example": "La rue est calme.",
+    "exampleMeaning": "The street is quiet."
+   },
+   {
+    "form": "lettre",
+    "meaning": "letter",
+    "example": "J'écris une lettre.",
+    "exampleMeaning": "I am writing a letter."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which French word is the verb meaning \"to calm\"?",
+    "statement": null,
+    "options": [
+     "calme",
+     "calmer",
+     "crime"
+    ],
+    "correctIndex": 1,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "calmer",
+    "meaning": "to calm (down)",
+    "hint": null,
+    "explanation": "Calmer is the verb to calm. Calme is the adjective meaning calm or quiet.",
+    "conceptId": null,
+    "targets": [
+     "calmer",
+     "calme"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "The French sentence « Je suis en retard » means « I am late ».",
+    "options": [],
+    "correctIndex": null,
+    "correct": true,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "retard",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Yes, \"être en retard\" means to be late; retard means delay.",
+    "conceptId": null,
+    "targets": [
+     "retard"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "J'écris une _____.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "lettre",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "lettre",
+    "meaning": "letter",
+    "hint": "I am writing a letter.",
+    "explanation": "Lettre means letter, and it is feminine, so we say \"une lettre\".",
+    "conceptId": null,
+    "targets": [
+     "lettre"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:597.598.599.600.601"
+ }
+}

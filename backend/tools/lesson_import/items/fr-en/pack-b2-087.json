@@ -1,0 +1,160 @@
+{
+ "case": "pack-b2-087",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.82,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.82,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.9,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "0fbdab49-398d-470b-8b06-16dd56a9cf82",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "honte",
+   "don",
+   "nouvelle",
+   "fuir",
+   "poursuivre"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Shame, News and Running Away",
+  "intro": null,
+  "entries": [
+   {
+    "form": "honte",
+    "meaning": "shame (avoir honte = to be ashamed)",
+    "example": "J'ai honte.",
+    "exampleMeaning": "I am ashamed."
+   },
+   {
+    "form": "don",
+    "meaning": "gift, talent",
+    "example": "Elle a un don pour la musique.",
+    "exampleMeaning": "She has a gift for music."
+   },
+   {
+    "form": "nouvelle",
+    "meaning": "news, a piece of news",
+    "example": "J'ai une bonne nouvelle.",
+    "exampleMeaning": "I have good news."
+   },
+   {
+    "form": "fuir",
+    "meaning": "to flee, to run away",
+    "example": "Les gens fuient la ville.",
+    "exampleMeaning": "People are fleeing the city."
+   },
+   {
+    "form": "poursuivre",
+    "meaning": "to chase, to pursue",
+    "example": "Le policier veut poursuivre le voleur.",
+    "exampleMeaning": "The policeman wants to chase the thief."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which French word means \"shame\"?",
+    "statement": null,
+    "options": [
+     "don",
+     "honte",
+     "nouvelle"
+    ],
+    "correctIndex": 1,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "honte",
+    "meaning": "shame",
+    "hint": null,
+    "explanation": "Honte means \"shame\". J'ai honte means \"I am ashamed\".",
+    "conceptId": null,
+    "targets": [
+     "honte"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "The French verb \"fuir\" means \"to chase\".",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "fuir",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Fuir means \"to flee\". To chase someone is poursuivre.",
+    "conceptId": null,
+    "targets": [
+     "fuir",
+     "poursuivre"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "J'ai une bonne _____.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "nouvelle",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "nouvelle",
+    "meaning": "news",
+    "hint": "I have good news.",
+    "explanation": "Une bonne nouvelle is a feminine phrase, so bonne goes with nouvelle.",
+    "conceptId": null,
+    "targets": [
+     "nouvelle"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:939.940.941.942.943"
+ }
+}

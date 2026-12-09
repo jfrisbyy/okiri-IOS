@@ -1,0 +1,153 @@
+{
+ "case": "ml-near-future",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.86,
+  "issues": [
+   {
+    "question": "q3",
+    "code": "other"
+   }
+  ],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.86,
+   "issues": [
+    {
+     "question": "q3",
+     "code": "other"
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "29d85c92-c9c0-49b1-86a2-1b717843dbdb",
+  "type": "micro_lesson",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": "near-future",
+  "targets": [],
+  "theme": null,
+  "source": null,
+  "title": "Near future with aller",
+  "intro": {
+   "rule": "To say what is about to happen, use the present of \"aller\" (je vais, tu vas, il va, nous allons, vous allez, ils vont) followed by the infinitive.",
+   "example": "Ce soir, je vais cuisiner.",
+   "exampleMeaning": "Tonight, I am going to cook.",
+   "commonMistake": "Conjugating the second verb too, as in \"je vais mange\"; after \"aller\" the verb stays in the infinitive."
+  },
+  "entries": [],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "You are telling a friend about your plan for tomorrow. Which sentence fits?",
+    "statement": null,
+    "options": [
+     "Demain, je vais travailler.",
+     "Hier, j'ai travaillé.",
+     "Chaque jour, je travaille."
+    ],
+    "correctIndex": 0,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "je vais travailler",
+    "meaning": "I am going to work.",
+    "hint": null,
+    "explanation": "\"Je vais\" plus an infinitive talks about what is about to happen.",
+    "conceptId": "near-future",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "In \"Nous allons voyager\", only \"allons\" changes with the subject, and \"voyager\" stays in the infinitive.",
+    "options": [],
+    "correctIndex": null,
+    "correct": true,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "Nous allons voyager.",
+    "meaning": "We are going to travel.",
+    "hint": null,
+    "explanation": "\"Aller\" is conjugated, and the main verb stays in the infinitive.",
+    "conceptId": "near-future",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Demain, tu _____ visiter le musée.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "vas",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "vas",
+    "meaning": "Tomorrow, you are going to visit the museum.",
+    "hint": "Tomorrow, you are going to visit the museum.",
+    "explanation": "\"Vas\" is the \"tu\" form of \"aller\".",
+    "conceptId": "near-future",
+    "targets": [],
+    "evidence": "recall"
+   },
+   {
+    "id": "q4",
+    "kind": "translate",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "",
+    "statement": "They are going to sleep.",
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "Ils vont dormir.",
+    "accepted": [
+     "Elles vont dormir."
+    ],
+    "closeEnough": [],
+    "form": "Ils vont dormir.",
+    "meaning": "They are going to sleep.",
+    "hint": null,
+    "explanation": "\"Vont\" is the \"ils\" and \"elles\" form of \"aller\", followed by the infinitive \"dormir\".",
+    "conceptId": "near-future",
+    "targets": [],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z"
+ }
+}

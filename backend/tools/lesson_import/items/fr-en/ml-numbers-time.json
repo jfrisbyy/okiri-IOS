@@ -1,0 +1,142 @@
+{
+ "case": "ml-numbers-time",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.88,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "91619d57-66fa-43db-8fcf-581888d445d7",
+  "type": "micro_lesson",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": "numbers-time",
+  "targets": [],
+  "theme": null,
+  "source": null,
+  "title": "Numbers, time and dates",
+  "intro": {
+   "rule": "Tell the time with il est + a number + heure(s), and give a date with le + a number + the month. Only the first of the month uses premier; every other day uses a plain number.",
+   "example": "Mon anniversaire est le douze mai.",
+   "exampleMeaning": "My birthday is on 12 May.",
+   "commonMistake": "Saying le deuxième or le troisième for dates. Only the 1st is ordinal (le premier); other dates just use the number."
+  },
+  "entries": [],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "What time does this sentence give: Il est trois heures et demie ?",
+    "statement": null,
+    "options": [
+     "3:30",
+     "2:30",
+     "3:15",
+     "4:30"
+    ],
+    "correctIndex": 0,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "trois heures et demie",
+    "meaning": "half past three",
+    "hint": null,
+    "explanation": "Et demie means half past, so trois heures et demie is 3:30.",
+    "conceptId": "numbers-time",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "Quarante means 14.",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "quarante",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Quarante is 40. The number 14 is quatorze.",
+    "conceptId": "numbers-time",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Noël, c'est le _____ décembre.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "vingt-cinq",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "vingt-cinq",
+    "meaning": "twenty-five",
+    "hint": "Christmas is on the twenty-fifth of December.",
+    "explanation": "Dates use le + a plain number + the month, so le vingt-cinq décembre.",
+    "conceptId": "numbers-time",
+    "targets": [],
+    "evidence": "recall"
+   },
+   {
+    "id": "q4",
+    "kind": "translate",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "",
+    "statement": "It is eight o'clock.",
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "Il est huit heures.",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "Il est huit heures",
+    "meaning": "It is eight o'clock",
+    "hint": null,
+    "explanation": "The time is given with il est + number + heures.",
+    "conceptId": "numbers-time",
+    "targets": [],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z"
+ }
+}

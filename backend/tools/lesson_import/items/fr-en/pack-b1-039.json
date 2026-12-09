@@ -1,0 +1,161 @@
+{
+ "case": "pack-b1-039",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.85,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.85,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "49fa8cf1-c686-49bf-885a-5abb18258cb7",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "cet",
+   "beau",
+   "rendre",
+   "argent",
+   "truc"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "This, Beautiful and Money",
+  "intro": null,
+  "entries": [
+   {
+    "form": "cet",
+    "meaning": "this, that (before a masculine noun starting with a vowel)",
+    "example": "Cet homme est grand.",
+    "exampleMeaning": "This man is tall."
+   },
+   {
+    "form": "beau",
+    "meaning": "beautiful, handsome, nice",
+    "example": "Il fait beau.",
+    "exampleMeaning": "The weather is nice."
+   },
+   {
+    "form": "rendre",
+    "meaning": "to give back, to return",
+    "example": "Je rends le livre.",
+    "exampleMeaning": "I am giving back the book."
+   },
+   {
+    "form": "argent",
+    "meaning": "money, silver",
+    "example": "Je n'ai pas d'argent.",
+    "exampleMeaning": "I have no money."
+   },
+   {
+    "form": "truc",
+    "meaning": "thing, thingy (informal)",
+    "example": "Donne-moi ce truc.",
+    "exampleMeaning": "Give me that thing."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which French word means \"money\"?",
+    "statement": null,
+    "options": [
+     "truc",
+     "argent",
+     "beau",
+     "rendre"
+    ],
+    "correctIndex": 1,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "argent",
+    "meaning": "money, silver",
+    "hint": null,
+    "explanation": "Argent means \"money\", as in Je n'ai pas d'argent (I have no money).",
+    "conceptId": null,
+    "targets": [
+     "argent"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "Cet is used before a masculine noun that starts with a vowel, such as cet homme.",
+    "options": [],
+    "correctIndex": null,
+    "correct": true,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "cet",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Before a masculine noun that starts with a vowel, \"this\" is written cet, as in cet homme.",
+    "conceptId": null,
+    "targets": [
+     "cet"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Cet homme est _____.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "beau",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "beau",
+    "meaning": "beautiful, handsome, nice",
+    "hint": "This man is handsome.",
+    "explanation": "Beau means \"handsome\" or \"beautiful\" and stays masculine here because homme is masculine.",
+    "conceptId": null,
+    "targets": [
+     "beau",
+     "cet"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:196.197.198.199.200"
+ }
+}

@@ -1,0 +1,141 @@
+{
+ "case": "ml-definite-articles",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.87,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.87,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.9,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 2,
+ "item": {
+  "v": 1,
+  "id": "f08a55fd-e536-4125-804c-1d1b11e8fc75",
+  "type": "micro_lesson",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": "definite-articles",
+  "targets": [],
+  "theme": null,
+  "source": null,
+  "title": "Le, la, les",
+  "intro": {
+   "rule": "French nouns are masculine or feminine. Use le before a masculine singular noun, la before a feminine singular noun, and les before any plural noun. Before a vowel sound, le and la become l'.",
+   "example": "Le père lit le journal.",
+   "exampleMeaning": "The father is reading the newspaper.",
+   "commonMistake": "Using le for every noun, as in 'le fenêtre' instead of 'la fenêtre'."
+  },
+  "entries": [],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which article goes with the singular noun 'fille' (girl)?",
+    "statement": null,
+    "options": [
+     "le",
+     "la",
+     "les"
+    ],
+    "correctIndex": 1,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "la fille",
+    "meaning": "the girl",
+    "hint": null,
+    "explanation": "Fille is feminine and singular, so it takes la.",
+    "conceptId": "definite-articles",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "'Le maison' is correct for 'the house'.",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "la maison",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Maison is feminine, so it is la maison.",
+    "conceptId": "definite-articles",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Nous regardons _____ photos.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "les",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "les",
+    "meaning": "We are looking at the photos.",
+    "hint": "We are looking at the photos.",
+    "explanation": "Photos is plural, so the definite article is les.",
+    "conceptId": "definite-articles",
+    "targets": [],
+    "evidence": "recall"
+   },
+   {
+    "id": "q4",
+    "kind": "translate",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "",
+    "statement": "the door",
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "la porte",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "la porte",
+    "meaning": "the door",
+    "hint": null,
+    "explanation": "Porte is feminine singular, so it takes la.",
+    "conceptId": "definite-articles",
+    "targets": [],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z"
+ }
+}

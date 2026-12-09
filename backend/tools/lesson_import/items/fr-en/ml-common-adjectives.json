@@ -1,0 +1,142 @@
+{
+ "case": "ml-common-adjectives",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.85,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.85,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.85,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 2,
+ "item": {
+  "v": 1,
+  "id": "71530561-500a-4dcf-88d1-c895268b7d9d",
+  "type": "micro_lesson",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": "common-adjectives",
+  "targets": [],
+  "theme": null,
+  "source": null,
+  "title": "Common adjectives",
+  "intro": {
+   "rule": "Learn describing words in pairs of opposites, such as rapide and lent, or facile and difficile. In French the adjective agrees with the noun it describes.",
+   "example": "Ma tante est très gentille.",
+   "exampleMeaning": "My aunt is very kind.",
+   "commonMistake": "Forgetting to make the adjective agree with a feminine noun, as in 'une fille gentil' instead of 'une fille gentille'."
+  },
+  "entries": [],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which adjective is the opposite of 'grand' (big)?",
+    "statement": null,
+    "options": [
+     "petit",
+     "vieux",
+     "lent",
+     "content"
+    ],
+    "correctIndex": 0,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "petit",
+    "meaning": "small",
+    "hint": null,
+    "explanation": "Petit means small, the opposite of grand; vieux means old, lent slow and content happy.",
+    "conceptId": "common-adjectives",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "Content means 'sad'.",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "content",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Content means happy or pleased; sad is triste.",
+    "conceptId": "common-adjectives",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Le café est trop _____ : je ne peux pas le boire.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "chaud",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "chaud",
+    "meaning": "The coffee is too hot: I cannot drink it.",
+    "hint": "The coffee is too hot: I cannot drink it.",
+    "explanation": "Chaud means hot, and it is masculine to match le café.",
+    "conceptId": "common-adjectives",
+    "targets": [],
+    "evidence": "recall"
+   },
+   {
+    "id": "q4",
+    "kind": "translate",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "",
+    "statement": "The film is good.",
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "Le film est bon.",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "bon",
+    "meaning": "The film is good.",
+    "hint": null,
+    "explanation": "Bon means good, and it is masculine to match le film.",
+    "conceptId": "common-adjectives",
+    "targets": [],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z"
+ }
+}

@@ -1,0 +1,53 @@
+{
+ "writer": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": "offline:anthropic/claude-sonnet (two independent subagent judges, strict protocol)",
+ "judges": 2,
+ "cases": "plan-fr-en.json",
+ "byType": {
+  "word_pack": {
+   "cases": 200,
+   "firstRules": 200,
+   "firstPass": 136,
+   "pass": 156,
+   "problems": {
+    "qN:other": 9,
+    "qN:ambiguous": 29,
+    "level": 77,
+    "incorrect": 17,
+    "qN:level": 11,
+    "other": 20,
+    "ambiguous": 1,
+    "qN:unnatural": 3,
+    "off_concept": 9,
+    "qN:incorrect": 5,
+    "unnatural": 22,
+    "qN:unsupported": 1,
+    "qN:not_gradable": 10,
+    "qN:translate_answer_printed": 1,
+    "qN:wrong_key": 1
+   }
+  },
+  "micro_lesson": {
+   "cases": 80,
+   "firstRules": 72,
+   "firstPass": 45,
+   "pass": 66,
+   "problems": {
+    "incorrect": 6,
+    "qN:ambiguous": 46,
+    "qN:mc_duplicate_options": 2,
+    "qN:incorrect": 2,
+    "other": 2,
+    "unsupported": 1,
+    "qN:other": 12,
+    "qN:wrong_language": 2,
+    "qN:answer_in_intro_example": 3,
+    "qN:wrong_key": 3,
+    "qN:unsupported": 3,
+    "qN:not_gradable": 1,
+    "qN:typed_answer_too_long": 5,
+    "ambiguous": 1
+   }
+  }
+ }
+}

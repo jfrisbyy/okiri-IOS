@@ -1,0 +1,160 @@
+{
+ "case": "pack-b1-022",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.86,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.86,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "d1f8c8de-fe29-4859-867a-24bf6098e0ee",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "encore",
+   "partir",
+   "notre",
+   "homme",
+   "mes"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Leaving, Again and Mine",
+  "intro": null,
+  "entries": [
+   {
+    "form": "encore",
+    "meaning": "again, more, still",
+    "example": "Tu veux encore du thé ?",
+    "exampleMeaning": "Do you want more tea?"
+   },
+   {
+    "form": "partir",
+    "meaning": "to leave, to go away",
+    "example": "Je dois partir maintenant.",
+    "exampleMeaning": "I have to leave now."
+   },
+   {
+    "form": "notre",
+    "meaning": "our (one thing)",
+    "example": "Notre maison est petite.",
+    "exampleMeaning": "Our house is small."
+   },
+   {
+    "form": "homme",
+    "meaning": "man",
+    "example": "Cet homme est content.",
+    "exampleMeaning": "This man is happy."
+   },
+   {
+    "form": "mes",
+    "meaning": "my (more than one thing)",
+    "example": "Mes amis sont ici.",
+    "exampleMeaning": "My friends are here."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "What does \"mes\" mean?",
+    "statement": null,
+    "options": [
+     "my (more than one thing)",
+     "our",
+     "again",
+     "man"
+    ],
+    "correctIndex": 0,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "mes",
+    "meaning": "my (more than one thing)",
+    "hint": null,
+    "explanation": "\"Mes\" means \"my\" and goes before things in the plural, like \"mes amis\".",
+    "conceptId": null,
+    "targets": [
+     "mes"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "« Partir » means \"to arrive\".",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "partir",
+    "meaning": null,
+    "hint": null,
+    "explanation": "\"Partir\" means to leave or to go away, the opposite of arriving.",
+    "conceptId": null,
+    "targets": [
+     "partir"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Où sont _____ clés ?",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "mes",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "mes",
+    "meaning": "my (more than one thing)",
+    "hint": "Where are my keys?",
+    "explanation": "\"Clés\" is plural, so \"my\" is \"mes\".",
+    "conceptId": null,
+    "targets": [
+     "mes"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:111.112.113.114.115"
+ }
+}

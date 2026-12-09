@@ -1,0 +1,159 @@
+{
+ "case": "pack-b1-008",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.87,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.87,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "6fc39722-6bbd-4654-87f7-c9806213b697",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "du",
+   "y",
+   "non",
+   "avec",
+   "devoir"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Core words: some, there, no, with, must",
+  "intro": null,
+  "entries": [
+   {
+    "form": "du",
+    "meaning": "some, of the (before a masculine noun)",
+    "example": "Je veux du pain.",
+    "exampleMeaning": "I want some bread."
+   },
+   {
+    "form": "y",
+    "meaning": "there",
+    "example": "J'y vais.",
+    "exampleMeaning": "I am going there."
+   },
+   {
+    "form": "non",
+    "meaning": "no",
+    "example": "Non, merci.",
+    "exampleMeaning": "No, thank you."
+   },
+   {
+    "form": "avec",
+    "meaning": "with",
+    "example": "Elle est avec Marie.",
+    "exampleMeaning": "She is with Marie."
+   },
+   {
+    "form": "devoir",
+    "meaning": "must, to have to",
+    "example": "Je dois partir.",
+    "exampleMeaning": "I have to leave."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which word means \"with\"?",
+    "statement": null,
+    "options": [
+     "du",
+     "non",
+     "avec"
+    ],
+    "correctIndex": 2,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "avec",
+    "meaning": "with",
+    "hint": null,
+    "explanation": "\"Avec\" means \"with\", as in \"avec Marie\".",
+    "conceptId": null,
+    "targets": [
+     "avec"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "\"Y\" can mean \"there\", as in \"J'y vais\".",
+    "options": [],
+    "correctIndex": null,
+    "correct": true,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "y",
+    "meaning": null,
+    "hint": null,
+    "explanation": "\"Y\" stands for a place already mentioned: \"J'y vais\" means \"I am going there\".",
+    "conceptId": null,
+    "targets": [
+     "y"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Je viens _____ toi.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "avec",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "avec",
+    "meaning": "with",
+    "hint": "I am coming with you.",
+    "explanation": "\"Avec\" means \"with\" and goes before the person.",
+    "conceptId": null,
+    "targets": [
+     "avec"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:41.42.43.44.45"
+ }
+}

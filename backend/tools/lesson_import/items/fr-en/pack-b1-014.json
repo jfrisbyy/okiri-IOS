@@ -1,0 +1,170 @@
+{
+ "case": "pack-b1-014",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.86,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.87,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.86,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 2,
+ "item": {
+  "v": 1,
+  "id": "14d3a7fe-aa93-48f3-8b08-c429526d7c6f",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "prendre",
+   "quand",
+   "son",
+   "alors",
+   "ton",
+   "frère"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Taking, when and your",
+  "intro": null,
+  "entries": [
+   {
+    "form": "prendre",
+    "meaning": "to take",
+    "example": "Je prends le bus à huit heures.",
+    "exampleMeaning": "I take the bus at eight."
+   },
+   {
+    "form": "quand",
+    "meaning": "when",
+    "example": "Quand est-ce que tu arrives ?",
+    "exampleMeaning": "When are you arriving?"
+   },
+   {
+    "form": "son",
+    "meaning": "his, her (before a masculine noun)",
+    "example": "Son sac est sur la table.",
+    "exampleMeaning": "His/Her bag is on the table."
+   },
+   {
+    "form": "alors",
+    "meaning": "so, then",
+    "example": "J'ai faim, alors je mange.",
+    "exampleMeaning": "I am hungry, so I eat."
+   },
+   {
+    "form": "ton",
+    "meaning": "your (one friend, before a masculine noun)",
+    "example": "Ton père est à la maison ?",
+    "exampleMeaning": "Is your father at home?"
+   },
+   {
+    "form": "frère",
+    "meaning": "brother",
+    "example": "Mon frère a dix ans.",
+    "exampleMeaning": "My brother is ten years old."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which word means 'when' in a question about time?",
+    "statement": null,
+    "options": [
+     "son",
+     "alors",
+     "quand",
+     "ton"
+    ],
+    "correctIndex": 2,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "quand",
+    "meaning": "when",
+    "hint": null,
+    "explanation": "Quand means 'when'; alors means 'so', and son and ton mean 'his/her' and 'your'.",
+    "conceptId": null,
+    "targets": [
+     "quand"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "In « son frère », the word « son » can mean 'his' or 'her'.",
+    "options": [],
+    "correctIndex": null,
+    "correct": true,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "son",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Son agrees with the noun that follows (frère), not with the owner, so it can be 'his' or 'her'.",
+    "conceptId": null,
+    "targets": [
+     "son",
+     "frère"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Il est tard, _____ on part.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "alors",
+    "accepted": [
+     "donc"
+    ],
+    "closeEnough": [],
+    "form": "alors",
+    "meaning": "so",
+    "hint": "It is late, so we are leaving.",
+    "explanation": "Alors links a reason to its result, like 'so'.",
+    "conceptId": null,
+    "targets": [
+     "alors"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:71.72.73.74.75"
+ }
+}

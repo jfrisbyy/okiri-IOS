@@ -1,0 +1,160 @@
+{
+ "case": "pack-b1-018",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.88,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.9,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "c9c62c20-27b0-413d-8bf2-25cf6ba665c4",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "aussi",
+   "même",
+   "attendre",
+   "sa",
+   "deux"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Also, same, wait, his or her, two",
+  "intro": null,
+  "entries": [
+   {
+    "form": "aussi",
+    "meaning": "also, too",
+    "example": "Moi aussi, j'aime ça.",
+    "exampleMeaning": "I like it too."
+   },
+   {
+    "form": "même",
+    "meaning": "same, even",
+    "example": "C'est le même café.",
+    "exampleMeaning": "It is the same coffee."
+   },
+   {
+    "form": "attendre",
+    "meaning": "to wait, to wait for",
+    "example": "J'attends le bus.",
+    "exampleMeaning": "I am waiting for the bus."
+   },
+   {
+    "form": "sa",
+    "meaning": "his, her (before a feminine word)",
+    "example": "Voici sa sœur.",
+    "exampleMeaning": "Here is his sister."
+   },
+   {
+    "form": "deux",
+    "meaning": "two",
+    "example": "J'ai deux chats.",
+    "exampleMeaning": "I have two cats."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which French word means \"two\"?",
+    "statement": null,
+    "options": [
+     "deux",
+     "aussi",
+     "attendre"
+    ],
+    "correctIndex": 0,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "deux",
+    "meaning": "two",
+    "hint": null,
+    "explanation": "\"Deux\" is the number two, as in \"deux chats\".",
+    "conceptId": null,
+    "targets": [
+     "deux"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "In French, \"même\" means \"also\".",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "même",
+    "meaning": null,
+    "hint": null,
+    "explanation": "\"Même\" means \"same\" or \"even\". The word for \"also\" is \"aussi\".",
+    "conceptId": null,
+    "targets": [
+     "même",
+     "aussi"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Marie aime _____ mère.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "sa",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "sa",
+    "meaning": "his, her (before a feminine word)",
+    "hint": "Marie loves her mother.",
+    "explanation": "\"Mère\" is a feminine word, so \"her\" is \"sa\".",
+    "conceptId": null,
+    "targets": [
+     "sa"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:91.92.93.94.95"
+ }
+}

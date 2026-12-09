@@ -1,0 +1,153 @@
+{
+ "case": "ml-imparfait",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.86,
+  "issues": [
+   {
+    "question": "q2",
+    "code": "level"
+   }
+  ],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.86,
+   "issues": [
+    {
+     "question": "q2",
+     "code": "level"
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.87,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "43620aeb-0919-427c-80c0-9c45cdacdd32",
+  "type": "micro_lesson",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A2",
+  "conceptId": "imparfait",
+  "targets": [],
+  "theme": null,
+  "source": null,
+  "title": "The imparfait",
+  "intro": {
+   "rule": "The imparfait describes the past as it was: habits, repeated actions and the background. Take the nous form of the present, drop -ons, and add -ais, -ais, -ait, -ions, -iez, -aient.",
+   "example": "Le dimanche, ma grand-mère préparait toujours un gâteau.",
+   "exampleMeaning": "On Sundays, my grandmother always made a cake.",
+   "commonMistake": "Using the passé composé for habits and background descriptions."
+  },
+  "entries": [],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which sentence describes a repeated habit from childhood?",
+    "statement": null,
+    "options": [
+     "Hier, j'ai joué au foot.",
+     "Demain, je jouerai au foot.",
+     "Enfant, je jouais au foot tous les samedis."
+    ],
+    "correctIndex": 2,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "je jouais",
+    "meaning": "I used to play",
+    "hint": null,
+    "explanation": "A repeated habit in the past takes the imparfait: je jouais.",
+    "conceptId": "imparfait",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "« Je parlai » is the imparfait of parler.",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "je parlais",
+    "meaning": null,
+    "hint": null,
+    "explanation": "The imparfait of je is parlais, with -ais. Je parlai is a different, literary tense.",
+    "conceptId": "imparfait",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Quand nous étions petits, nous _____ chez ma grand-mère tous les étés.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "allions",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "allions",
+    "meaning": "used to go",
+    "hint": "When we were little, we went to my grandmother's every summer.",
+    "explanation": "A habit repeated every summer takes the imparfait: nous allions (stem all- + -ions).",
+    "conceptId": "imparfait",
+    "targets": [],
+    "evidence": "recall"
+   },
+   {
+    "id": "q4",
+    "kind": "translate",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "",
+    "statement": "It was raining and I was tired.",
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "Il pleuvait et j'étais fatigué.",
+    "accepted": [
+     "Il pleuvait et j'étais fatiguée."
+    ],
+    "closeEnough": [],
+    "form": "il pleuvait, j'étais",
+    "meaning": "it was raining, I was",
+    "hint": null,
+    "explanation": "Weather and states in the background of a past scene take the imparfait: il pleuvait, j'étais.",
+    "conceptId": "imparfait",
+    "targets": [],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z"
+ }
+}

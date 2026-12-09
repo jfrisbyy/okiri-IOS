@@ -1,0 +1,142 @@
+{
+ "case": "ml-comparatives-superlatives",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.86,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.86,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.87,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "af3a567a-4c17-4e1a-873e-f36173ba85b1",
+  "type": "micro_lesson",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A2",
+  "conceptId": "comparatives-superlatives",
+  "targets": [],
+  "theme": null,
+  "source": null,
+  "title": "Comparatives and superlatives",
+  "intro": {
+   "rule": "Use plus ... que (more than), moins ... que (less than) and aussi ... que (as ... as) to compare. For the top or bottom of the list, put the definite article before plus or moins, and make it agree with the noun.",
+   "example": "Mon frère est plus grand que moi.",
+   "exampleMeaning": "My brother is taller than me.",
+   "commonMistake": "Forgetting que (qu' before a vowel) and leaving the two things compared with nothing to link them."
+  },
+  "entries": [],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which sentence means 'This bag is cheaper than that one'?",
+    "statement": null,
+    "options": [
+     "Ce sac est plus cher que celui-là.",
+     "Ce sac est moins cher que celui-là.",
+     "Ce sac est aussi cher que celui-là.",
+     "Ce sac est le moins cher."
+    ],
+    "correctIndex": 1,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "moins cher que",
+    "meaning": "cheaper than",
+    "hint": null,
+    "explanation": "Cheaper than means less expensive than, so French uses moins cher que.",
+    "conceptId": "comparatives-superlatives",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "'Pierre est moins rapide que Paul' means that Pierre is faster than Paul.",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "moins rapide que",
+    "meaning": null,
+    "hint": null,
+    "explanation": "False. Moins ... que means 'less ... than', so Pierre is less fast than Paul.",
+    "conceptId": "comparatives-superlatives",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Julie court _____ vite de toute l'équipe.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "le plus",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "le plus",
+    "meaning": "Julie runs the fastest of the whole team.",
+    "hint": "Julie runs the fastest of the whole team.",
+    "explanation": "For the top of the list, put le before plus: le plus vite means 'the fastest'.",
+    "conceptId": "comparatives-superlatives",
+    "targets": [],
+    "evidence": "recall"
+   },
+   {
+    "id": "q4",
+    "kind": "translate",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "",
+    "statement": "Anna is more tired than Paul.",
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "Anna est plus fatiguée que Paul.",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "plus fatiguée que",
+    "meaning": "Anna is more tired than Paul.",
+    "hint": null,
+    "explanation": "Use plus + adjective + que. The adjective agrees with Anna, so it takes an extra e: fatiguée.",
+    "conceptId": "comparatives-superlatives",
+    "targets": [],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z"
+ }
+}

@@ -16,6 +16,7 @@ evidence_sources_fetched: 16
 evidence_sources_unreachable: 2
 evidence_tags_upgraded: 18
 evidence_claims_corrected: 3
+q2_check: 5 sampled, 0 errors, upgrades stand
 ```
 
 **Date:** 9 December 2026 (session 8, languages B). **Files reviewed:** `docs/curriculum/id.md`
@@ -230,3 +231,15 @@ Sneddon CJI (books, tags stay [I]); EYD V consonant pages and the other KBBI ent
 
 No existing [V] tag was downgraded: every [V] whose source was fetched above was supported
 (*sy* by [s] and *kh* by [h] were never [V]; they stay [I], and JIPA's *kh* to /k/ is added).
+
+## Q2 spot-check (Fable 5.1, 2026-12-09)
+
+**Q2: 5 sampled, 0 errors, upgrades stand.** Claims upgraded by the evidence pass were listed by diff of the four content files between `d0240afd` and the branch head (27 new `[V]`/`[V-att]` tags, duplicates on one line counted separately); sample = `random.Random("Q2-id-2026-12-09").sample`, at least 10 % and at least 5. Each cited source was re-fetched by the checker itself with curl (WebFetch was not available in the session); PDFs were read with pdftotext or rendered to images; Wikipedia pages as raw wikitext. Error = the fetched text does not state the tagged claim or the cited section. Gate: at most 5 % errors.
+
+| # | file:line | tag (short) | result | what the source says |
+|---|---|---|---|---|
+| 1 | `id.md:146` | [V, silent on a mapping]… | hold | Permendikbud 27/2017 PDF: BIPA 1 sampai dengan BIPA 7; 'diadaptasi dari CEFR'; UKBI |
+| 16 | `phonology/id.md:65` | [V JIPA]… | hold | Soderberg & Olson 2008 PDF: consonants in parentheses found only in loan words |
+| 22 | `phonology/id.md:154` | [V]… | hold | PDF reachable |
+| 23 | `phonology/id.md:164` | [V JIPA, 2026-12-09]… | hold | PDF: /r/ normally a trill, sometimes a tap |
+| 26 | `phonology/id.md:192` | [V JIPA, 2026-12-09]… | hold | PDF: /p t k/ unaspirated |

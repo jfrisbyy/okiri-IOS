@@ -723,25 +723,27 @@ struct SpeakView: View {
             (item.said != nil || item.better != nil) && !selected.contains(item)
         }
         return VStack(alignment: .leading, spacing: Space.md) {
+            KitRule()
             Text("Journal recap")
-                .scaledFont(20, weight: .semibold)
-                .foregroundStyle(Theme.text)
+                .kitDisplay(Layout.transcriptSize)
+                .foregroundStyle(Theme.kitInk)
                 .accessibilityAddTraits(.isHeader)
             switch recap.state {
             case .shell:
                 Label("Analyzing your journal…", systemImage: "clock")
-                    .foregroundStyle(Theme.textSecondary)
+                    .kitSans(15)
+                    .foregroundStyle(Theme.kitSoft)
             case .analysisFailed:
-                Text("Analysis is incomplete.").foregroundStyle(Theme.textSecondary)
+                Text("Analysis is incomplete.").kitSans(15).foregroundStyle(Theme.kitSoft)
             case .lowQuality:
-                Text("Some of this recording was hard to hear.").foregroundStyle(Theme.textSecondary)
+                Text("Some of this recording was hard to hear.").kitSans(15).foregroundStyle(Theme.kitSoft)
             case .full:
                 EmptyView()
             }
             if recap.stats.targetWords > 0 {
                 Text("Words spoken in \(targetLanguageLabel) · \(recap.stats.targetWords)")
-                    .scaledFont(15, weight: .medium)
-                    .foregroundStyle(Theme.textSecondary)
+                    .kitSans(15, weight: .medium)
+                    .foregroundStyle(Theme.kitSoft)
             }
             ForEach(Array(selected.enumerated()), id: \.offset) { _, item in
                 recapItem(item)
@@ -755,12 +757,12 @@ struct SpeakView: View {
                     }
                     .padding(.top, Space.sm)
                 }
-                .foregroundStyle(Theme.primaryText)
+                .kitSans(15, weight: .semibold)
+                .foregroundStyle(Theme.kitForest)
+                .tint(Theme.kitForest)
             }
         }
-        .padding(Space.lg)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .glassSurface(in: RoundedRectangle(cornerRadius: Layout.cardRadius, style: .continuous))
     }
 
     private func recapItem(_ item: SpeakRecapItem) -> some View {
@@ -773,18 +775,19 @@ struct SpeakView: View {
         case .bridge: title = "Helpful phrase"
         }
         return VStack(alignment: .leading, spacing: Space.xs) {
-            Text(title).scaledFont(13, weight: .semibold).foregroundStyle(Theme.textSecondary)
+            Text(title).kitSans(12, weight: .semibold).foregroundStyle(Theme.kitSoft)
             if let said = item.said, said != item.better {
-                Text(said).foregroundStyle(item.better == nil ? Theme.text : Theme.textSecondary)
+                Text(said).kitSans(15).foregroundStyle(item.better == nil ? Theme.kitInk : Theme.kitSoft)
             }
             if let better = item.better {
-                Text(better).scaledFont(18, weight: .medium).foregroundStyle(Theme.text)
+                Text(better).kitSans(18, weight: .bold).foregroundStyle(Theme.kitForest)
             }
             if let meaning = item.meaning {
-                Text(meaning).foregroundStyle(Theme.textSecondary)
+                Text(meaning).kitSans(15).foregroundStyle(Theme.kitSoft)
             }
         }
         .fixedSize(horizontal: false, vertical: true)
+        .mintNote(radius: Layout.noteRadius, padding: Layout.notePadding)
         .accessibilityElement(children: .combine)
     }
 
@@ -800,34 +803,32 @@ struct SpeakView: View {
                 }
             } label: {
                 Label("Next prompt", systemImage: "arrow.right")
+                    .frame(maxWidth: .infinity)
             }
-            .buttonStyle(GlassCapsuleButtonStyle(fullWidth: true))
+            .buttonStyle(KitOutlineButtonStyle())
         }
     }
 
     private func progressRow(_ text: String) -> some View {
         HStack(spacing: Space.md) {
-            ProgressView().tint(Theme.primary).accessibilityHidden(true)
-            Text(text).scaledFont(15).foregroundStyle(Theme.textSecondary)
+            ProgressView().tint(Theme.kitForest).accessibilityHidden(true)
+            Text(text).kitSans(15).foregroundStyle(Theme.kitSoft)
         }
-        .padding(.horizontal, Space.lg)
         .frame(minHeight: Theme.minimumHitTarget)
-        .glassSurface(in: Capsule())
         .accessibilityElement(children: .combine)
     }
 
     private var heardCard: some View {
         VStack(alignment: .leading, spacing: Space.sm) {
+            KitRule()
             Label("What we heard", systemImage: "ear")
-                .scaledFont(13, weight: .semibold).foregroundStyle(Theme.textSecondary)
-            Text(spokenText).scaledFont(19, weight: .medium).foregroundStyle(Theme.text)
+                .kitSans(12, weight: .semibold).foregroundStyle(Theme.kitSoft)
+            Text(spokenText).kitDisplay(Layout.transcriptSize).foregroundStyle(Theme.kitInk)
                 .lineSpacing(2)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityIdentifier("speak-journal-transcript")
         }
-        .padding(Space.lg)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .glassSurface(in: RoundedRectangle(cornerRadius: Layout.cardRadius, style: .continuous))
     }
 
     // MARK: - Write & get feedback
@@ -835,12 +836,12 @@ struct SpeakView: View {
     private var writeSection: some View {
         VStack(alignment: .leading, spacing: Space.lg) {
             VStack(alignment: .leading, spacing: Space.sm) {
+                modeRow("Speak · Write")
                 Text("Write it")
-                    .tracking(-0.4)
-                    .scaledFont(Layout.promptSize, weight: .bold)
-                    .foregroundStyle(Theme.text)
+                    .kitDisplay(Layout.writeTitleSize)
+                    .foregroundStyle(Theme.kitForest)
                 Text("Respond in French and get corrections, a fluency note, and a more natural phrasing.")
-                    .scaledFont(16).foregroundStyle(Theme.textSecondary)
+                    .kitSans(15).foregroundStyle(Theme.kitSoft)
                     .fixedSize(horizontal: false, vertical: true)
             }
 
@@ -853,13 +854,15 @@ struct SpeakView: View {
                 runFeedback(for: writeText, prompt: prompt.text)
             } label: {
                 HStack(spacing: 10) {
-                    if feedbackLoading { ProgressView().tint(.white).accessibilityHidden(true) }
+                    if feedbackLoading { ProgressView().tint(Theme.kitCream).accessibilityHidden(true) }
                     else { Image(systemName: "sparkles").accessibilityHidden(true) }
                     Text(feedbackLoading ? "Checking your French…" : "Get feedback")
                 }
             }
-            .buttonStyle(.okiriPrimary)
+            .buttonStyle(KitFilledButtonStyle(fill: Theme.kitForest, text: Theme.kitCream, fullWidth: true,
+                                              radius: Layout.buttonRadius))
             .disabled(!canGetFeedback)
+            .opacity(canGetFeedback || feedbackLoading ? 1 : 0.45)
 
             feedbackResults
         }
@@ -867,47 +870,41 @@ struct SpeakView: View {
 
     private var writePromptCard: some View {
         VStack(alignment: .leading, spacing: Space.sm) {
+            KitRule()
             HStack {
-                Text("Respond to this").scaledFont(13, weight: .semibold).foregroundStyle(Theme.textSecondary)
+                Text("Respond to this").kitSans(12, weight: .semibold).foregroundStyle(Theme.kitSoft)
                 Spacer()
                 Button {
                     Haptics.tap()
                     selectPrompt(category: categoryIndex, index: (promptIndex + 1) % category.prompts.count)
                 } label: {
-                    Label("New prompt", systemImage: "shuffle")
-                        .scaledFont(13, weight: .semibold).foregroundStyle(Theme.primaryText)
+                    Label("New prompt", systemImage: "arrow.left.arrow.right")
+                        .kitSans(15, weight: .semibold).foregroundStyle(Theme.kitInk)
                         .frame(minHeight: Theme.minimumHitTarget)
+                        .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
             }
-            Text(prompt.text).scaledFont(22, weight: .semibold).foregroundStyle(Theme.text)
-                .lineSpacing(2)
+            Text(prompt.text).kitDisplay(24).foregroundStyle(Theme.kitForest)
                 .fixedSize(horizontal: false, vertical: true)
             if !prompt.challenge.isEmpty {
-                Text(prompt.challenge).scaledFont(15).foregroundStyle(Theme.textSecondary)
+                Text(prompt.challenge).kitSans(15).foregroundStyle(Theme.kitSoft)
             }
         }
-        .padding(Space.lg)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(
-            LinearGradient(colors: [category.color.opacity(0.24), Color.clear],
-                           startPoint: .topLeading, endPoint: .bottomTrailing)
-                .clipShape(RoundedRectangle(cornerRadius: Layout.cardRadius, style: .continuous))
-        )
-        .glassSurface(in: RoundedRectangle(cornerRadius: Layout.cardRadius, style: .continuous))
     }
 
     private var writeEditor: some View {
         ZStack(alignment: .topLeading) {
             if writeText.isEmpty {
                 Text("Write your answer in French…")
-                    .scaledFont(17).foregroundStyle(Theme.textMuted)
+                    .kitSans(17).foregroundStyle(Theme.kitSoft)
                     .padding(.horizontal, 14).padding(.vertical, 14)
                     .accessibilityHidden(true)
             }
             TextEditor(text: $writeText)
-                .scaledFont(17)
-                .foregroundStyle(Theme.text)
+                .kitSans(17)
+                .foregroundStyle(Theme.kitInk)
                 .scrollContentBackground(.hidden)
                 .frame(minHeight: 140)
                 .padding(.horizontal, 10).padding(.vertical, 6)
@@ -915,8 +912,8 @@ struct SpeakView: View {
                 .autocorrectionDisabled()
                 .accessibilityLabel("Your answer in French")
         }
-        .background(RoundedRectangle(cornerRadius: Layout.cardRadius, style: .continuous).fill(Theme.backgroundTertiary.opacity(0.85)))
-        .overlay(RoundedRectangle(cornerRadius: Layout.cardRadius, style: .continuous).stroke(Theme.border, lineWidth: 1))
+        .background(RoundedRectangle(cornerRadius: Layout.buttonRadius, style: .continuous).fill(Theme.kitMenuPaper))
+        .overlay(RoundedRectangle(cornerRadius: Layout.buttonRadius, style: .continuous).stroke(Theme.kitBorder, lineWidth: 1))
     }
 
     private var canGetFeedback: Bool {
@@ -1010,51 +1007,47 @@ struct SpeakView: View {
     private func failureCard(_ failure: TalkServiceFailure) -> some View {
         HStack(alignment: .top, spacing: Space.md) {
             Image(systemName: failure == .offline ? "wifi.slash" : "exclamationmark.triangle.fill")
-                .scaledFont(15).foregroundStyle(Theme.errorText).accessibilityHidden(true)
+                .kitSans(15).foregroundStyle(Theme.kitAmberText).accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 3) {
-                Text(failure.title).scaledFont(15, weight: .bold).foregroundStyle(Theme.text)
-                Text(failure.message).scaledFont(13).foregroundStyle(Theme.textSecondary)
+                Text(failure.title).kitSans(15, weight: .bold).foregroundStyle(Theme.kitInk)
+                Text(failure.message).kitSans(14).foregroundStyle(Theme.kitInk)
                     .fixedSize(horizontal: false, vertical: true)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             if failure.isRetryable, lastRequest != nil {
                 Button("Retry") { Haptics.tap(); retryFeedback() }
-                    .buttonStyle(GlassCapsuleButtonStyle(tint: Theme.error))
+                    .buttonStyle(KitOutlineButtonStyle())
             }
         }
-        .padding(Space.lg)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .glassSurface(in: RoundedRectangle(cornerRadius: Layout.cardRadius, style: .continuous), tint: Theme.error.opacity(0.35))
+        .sandNote(radius: Layout.noteRadius, padding: Layout.notePadding)
     }
 
     /// The build has no AI key: say so once, plainly, instead of a dead button.
     private var unavailableCard: some View {
         HStack(alignment: .top, spacing: Space.md) {
-            Image(systemName: "bolt.slash.fill").scaledFont(15).foregroundStyle(Theme.warningText).accessibilityHidden(true)
+            Image(systemName: "bolt.slash.fill").kitSans(15).foregroundStyle(Theme.kitAmberText).accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 3) {
-                Text("Feedback isn't available in this build").scaledFont(15, weight: .bold).foregroundStyle(Theme.text)
+                Text("Feedback isn't available in this build").kitSans(15, weight: .bold).foregroundStyle(Theme.kitInk)
                 Text("AI feedback needs the tutor service, which isn't included here. You can still practice out loud and review your saved phrases.")
-                    .scaledFont(13).foregroundStyle(Theme.textSecondary)
+                    .kitSans(14).foregroundStyle(Theme.kitInk)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
-        .padding(Space.lg)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .glassSurface(in: RoundedRectangle(cornerRadius: Layout.cardRadius, style: .continuous), tint: Theme.warning.opacity(0.3))
+        .sandNote(radius: Layout.noteRadius, padding: Layout.notePadding)
     }
 
     /// What the feedback left behind: saved phrases and concept evidence (E13).
     private func outcomeCard(_ outcome: AppStore.SpeakFeedbackOutcome) -> some View {
         VStack(alignment: .leading, spacing: Space.sm) {
             Label("Words saved", systemImage: "tray.and.arrow.down")
-                .scaledFont(13, weight: .semibold).foregroundStyle(Theme.textSecondary)
+                .kitSans(12, weight: .semibold).foregroundStyle(Theme.kitSoft)
             HStack(alignment: .top, spacing: Space.sm) {
                 Image(systemName: outcome.tooLongToSave ? "text.alignleft"
                         : (outcome.savedCount > 0 ? "tray.and.arrow.down.fill" : "checkmark.circle"))
-                    .scaledFont(15)
-                    .foregroundStyle(outcome.tooLongToSave ? Theme.textSecondary : Theme.successText)
+                    .kitSans(15)
+                    .foregroundStyle(outcome.tooLongToSave ? Theme.kitSoft : Theme.kitForest)
                     .accessibilityHidden(true)
-                Text(outcomeHeadline(outcome)).scaledFont(15, weight: .semibold).foregroundStyle(Theme.text)
+                Text(outcomeHeadline(outcome)).kitSans(15, weight: .semibold).foregroundStyle(Theme.kitInk)
                     .fixedSize(horizontal: false, vertical: true)
             }
             // Only concepts with material behind them are named, the strengths
@@ -1062,12 +1055,10 @@ struct SpeakView: View {
             if !outcome.surfacedMissedConceptIds.isEmpty || !outcome.surfacedStrongConceptIds.isEmpty {
                 FlowChips(items: outcome.surfacedMissedConceptIds.compactMap { store.concept($0)?.name }.map { "Work on: \($0)" }
                           + outcome.surfacedStrongConceptIds.compactMap { store.concept($0)?.name }.map { "Solid: \($0)" },
-                          color: Theme.secondary)
+                          color: Theme.kitMoss)
             }
         }
-        .padding(Space.lg)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .glassSurface(in: RoundedRectangle(cornerRadius: Layout.cardRadius, style: .continuous), tint: Theme.success.opacity(0.22))
+        .mintNote(radius: Layout.noteRadius, padding: Layout.notePadding)
     }
 
     /// What the round left in the deck, in the learner's terms — including the
@@ -1089,14 +1080,15 @@ struct SpeakView: View {
     private func feedbackCard(_ f: SpeakFeedback) -> some View {
         VStack(alignment: .leading, spacing: Space.md) {
             scoreHeader(f.score)
-            Text("Fixes").scaledFont(20, weight: .semibold).foregroundStyle(Theme.text)
+            KitRule()
+            Text("Fixes").kitDisplay(Layout.transcriptSize).foregroundStyle(Theme.kitInk)
                 .accessibilityAddTraits(.isHeader)
-            feedbackRow("checkmark.circle.fill", Theme.successText, "Corrected", f.corrected, speakable: true)
+            feedbackRow("checkmark.circle.fill", Theme.kitForest, "Corrected", f.corrected, speakable: true)
             if !f.natural.isEmpty {
-                feedbackRow("sparkles", Theme.primaryText, "More natural", f.natural, speakable: true)
+                feedbackRow("sparkles", Theme.kitMoss, "More natural", f.natural, speakable: true)
             }
             if !f.note.isEmpty {
-                feedbackRow("lightbulb.fill", Theme.warningText, "Tip", f.note, speakable: false)
+                feedbackRow("lightbulb.fill", Theme.kitAmberText, "Tip", f.note, speakable: false)
             }
         }
         .reducedMotionTransition(AnyTransition.move(edge: .bottom).combined(with: .opacity))
@@ -1104,19 +1096,17 @@ struct SpeakView: View {
 
     private func scoreHeader(_ score: Int) -> some View {
         HStack(spacing: Space.lg) {
-            ProgressRing(fraction: Double(score) / 100, lineWidth: Layout.ringLine, color: scoreColor(score)) {
-                Text("\(score)").scaledFont(20, weight: .heavy).foregroundStyle(Theme.text)
+            PaperScoreRing(fraction: Double(score) / 100, lineWidth: Layout.ringLine, color: scoreColor(score)) {
+                Text("\(score)").kitDisplay(22).foregroundStyle(Theme.kitInk)
             }
             .frame(width: Layout.scoreRing * chromeScale, height: Layout.scoreRing * chromeScale)
             VStack(alignment: .leading, spacing: 2) {
-                Text("Fluency").scaledFont(17, weight: .semibold).foregroundStyle(Theme.text)
-                Text("out of 100").scaledFont(13).foregroundStyle(Theme.textSecondary)
+                Text("Fluency").kitSans(17, weight: .semibold).foregroundStyle(Theme.kitInk)
+                Text("out of 100").kitSans(12).foregroundStyle(Theme.kitSoft)
             }
             Spacer(minLength: 0)
         }
-        .padding(Space.lg)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .glassSurface(in: RoundedRectangle(cornerRadius: Layout.cardRadius, style: .continuous))
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Fluency")
         .accessibilityValue("\(score) out of 100")
@@ -1125,12 +1115,12 @@ struct SpeakView: View {
     private func feedbackRow(_ icon: String, _ color: Color, _ label: String, _ text: String, speakable: Bool) -> some View {
         VStack(alignment: .leading, spacing: Space.xs) {
             HStack(spacing: 6) {
-                Image(systemName: icon).scaledFont(13).foregroundStyle(color).accessibilityHidden(true)
-                Text(label).scaledFont(13, weight: .bold).foregroundStyle(color)
+                Image(systemName: icon).kitSans(12).foregroundStyle(color).accessibilityHidden(true)
+                Text(label).kitSans(12, weight: .semibold).foregroundStyle(Theme.kitSoft)
                 Spacer()
                 if speakable {
                     Button { Haptics.tap(); NaturalVoice.shared.speak(text) } label: {
-                        Image(systemName: "speaker.wave.2.fill").scaledFont(13).foregroundStyle(color)
+                        Image(systemName: "speaker.wave.2.fill").kitSans(13).foregroundStyle(Theme.kitForest)
                             .frame(width: Theme.minimumHitTarget, height: Theme.minimumHitTarget)
                             .contentShape(Rectangle())
                     }
@@ -1138,20 +1128,17 @@ struct SpeakView: View {
                     .accessibilityLabel("Hear \(label.lowercased()) phrasing")
                 }
             }
-            Text(text).scaledFont(18, weight: .medium).foregroundStyle(Theme.text)
+            Text(text).kitSans(18, weight: .bold).foregroundStyle(Theme.kitForest)
                 .lineSpacing(2)
                 .fixedSize(horizontal: false, vertical: true)
         }
-        .padding(.horizontal, Space.lg)
-        .padding(.vertical, Space.md)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .glassSurface(in: RoundedRectangle(cornerRadius: Layout.cardRadius, style: .continuous))
+        .mintNote(radius: Layout.noteRadius, padding: Layout.notePadding)
     }
 
     private func scoreColor(_ score: Int) -> Color {
-        if score >= Tuning.speakScoreStrongFloor { return Theme.success }
-        if score >= Tuning.speakScoreFairFloor { return Theme.warning }
-        return Theme.error
+        if score >= Tuning.speakScoreStrongFloor { return Theme.kitMoss }
+        if score >= Tuning.speakScoreFairFloor { return Theme.kitHoney }
+        return Theme.kitAmber
     }
 
     // MARK: - Microphone (speech-to-text)
@@ -1300,33 +1287,29 @@ struct SpeakView: View {
         let state = micState
         if !state.isReady {
             HStack(alignment: .top, spacing: Space.md) {
-                Image(systemName: "mic.slash.fill").scaledFont(15).foregroundStyle(Theme.textSecondary).accessibilityHidden(true)
+                Image(systemName: "mic.slash.fill").kitSans(15).foregroundStyle(Theme.kitSoft).accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: Space.xs) {
-                    Text(state.title).scaledFont(15, weight: .bold).foregroundStyle(Theme.text)
+                    Text(state.title).kitSans(15, weight: .bold).foregroundStyle(Theme.kitInk)
                     Text(state.message(typedAlternative: typedAlternative))
-                        .scaledFont(13).foregroundStyle(Theme.textSecondary)
+                        .kitSans(14).foregroundStyle(Theme.kitInk)
                         .fixedSize(horizontal: false, vertical: true)
                     if state.canOpenSettings {
                         Button { Haptics.tap(); openSettings() } label: {
-                            Text("Open Settings").scaledFont(13, weight: .bold).foregroundStyle(Theme.primaryText)
+                            Text("Open Settings").kitSans(15, weight: .semibold).foregroundStyle(Theme.kitForest)
                                 .minimumHitTarget()
                         }
                         .buttonStyle(.plain)
                     }
                 }
             }
-            .padding(Space.lg)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .glassSurface(in: RoundedRectangle(cornerRadius: Layout.cardRadius, style: .continuous))
+            .sandNote(radius: Layout.noteRadius, padding: Layout.notePadding)
         } else if let micNotice {
             HStack(alignment: .top, spacing: Space.md) {
-                Image(systemName: "exclamationmark.circle").scaledFont(15).foregroundStyle(Theme.errorText).accessibilityHidden(true)
-                Text(micNotice).scaledFont(13).foregroundStyle(Theme.text)
+                Image(systemName: "exclamationmark.circle").kitSans(15).foregroundStyle(Theme.kitAmberText).accessibilityHidden(true)
+                Text(micNotice).kitSans(14).foregroundStyle(Theme.kitInk)
                     .fixedSize(horizontal: false, vertical: true)
             }
-            .padding(Space.lg)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .glassSurface(in: RoundedRectangle(cornerRadius: Layout.cardRadius, style: .continuous), tint: Theme.error.opacity(0.3))
+            .sandNote(radius: Layout.noteRadius, padding: Layout.notePadding)
         }
     }
 
@@ -1359,98 +1342,120 @@ struct SpeakView: View {
         let recording = recorder.isRecording
         return VStack(spacing: Space.md) {
             if recording {
-                if !recorder.isPaused {
-                    SpeakWaveform(color: Theme.errorText)
-                        .padding(.horizontal, Layout.gutter * 2)
-                }
                 if let scope = journal.scope, let hint = journal.liveHint,
                    scope.context.hasSameAuthorization(as: journalContext) {
-                    Text(hint.text)
-                        .scaledFont(20, weight: .semibold)
-                        .foregroundStyle(Theme.text)
-                        .multilineTextAlignment(.center)
-                        .lineLimit(2)
-                        .padding(.horizontal, Layout.gutter)
-                        .id(hint.id)
-                        .accessibilityIdentifier("speak-journal-hint")
-                        .onAppear {
-                            if recorder.isRecording, journal.isCurrent(scope, context: journalContext) {
-                                journal.markHintDisplayed(hint)
-                            }
-                        }
+                    hintNote(hint, scope: scope)
                 }
-            }
-            HStack(spacing: Space.lg) {
-                if recording, !usesRecognitionReplay {
-                    Button {
-                        guard let scope = journal.scope, journal.isCurrent(scope, context: journalContext) else {
-                            clearRound()
-                            return
-                        }
-                        let changed = recorder.isPaused ? recorder.resume() : recorder.pause()
-                        if !changed { micNotice = "Couldn’t change the recording. You can finish and keep what was captured." }
-                    } label: {
-                        Label(recorder.isPaused ? "Resume" : "Pause",
-                              systemImage: recorder.isPaused ? "play.fill" : "pause.fill")
-                            .minimumHitTarget()
-                    }
-                    .buttonStyle(.okiriGlass)
-                    .accessibilityIdentifier("speak-journal-pause")
+                if !recorder.isPaused {
+                    SpeakWaveform(color: Theme.kitMoss)
+                        .padding(.horizontal, Layout.gutter * 2)
                 }
+                HStack(spacing: Space.sm) {
+                    if !usesRecognitionReplay { pauseButton }
+                    micButton
+                }
+                Text(micTitle)
+                    .kitSans(11)
+                    .foregroundStyle(Theme.kitSoft)
+                    .multilineTextAlignment(.center)
+                    .lineLimit(2)
+                    .minimumScaleFactor(0.8)
+                    .accessibilityHidden(true)
+            } else {
                 micButton
             }
-            Text(micTitle)
-                .scaledFont(15, weight: .semibold)
-                .foregroundStyle(recording ? Theme.errorText : Theme.textSecondary)
-                .multilineTextAlignment(.center)
-                .lineLimit(2)
-                .minimumScaleFactor(0.8)
-                .padding(.horizontal, Layout.gutter)
-                .accessibilityHidden(true)
             if stage == .prompt, !recording, micState.isReady {
                 Text("Audio may be sent for speech recognition. Your transcript may be sent for hints and a recap. Journals are saved on this device.")
-                    .scaledFont(12)
-                    .foregroundStyle(Theme.textSecondary)
+                    .kitSans(11)
+                    .foregroundStyle(Theme.kitSoft)
                     .multilineTextAlignment(.center)
-                    .padding(.horizontal, Layout.gutter)
+                    .fixedSize(horizontal: false, vertical: true)
                     .accessibilityIdentifier("speak-journal-disclosure")
             }
         }
+        .padding(.horizontal, Layout.gutter)
         .padding(.top, Space.md)
         .padding(.bottom, Space.lg)
         .frame(maxWidth: .infinity)
     }
 
+    /// The live hint: a pale green note with an amber bar on its leading edge,
+    /// "In <language>" above the suggested phrase.
+    private func hintNote(_ hint: SpeakJournalHint, scope: SpeakJournalScope) -> some View {
+        VStack(alignment: .leading, spacing: Space.xs) {
+            Text("In \(targetLanguageLabel)")
+                .kitSans(11)
+                .foregroundStyle(Theme.kitSoft)
+            Text(hint.text)
+                .kitSans(19, weight: .bold)
+                .foregroundStyle(Theme.kitForest)
+                .lineLimit(2)
+                .accessibilityIdentifier("speak-journal-hint")
+        }
+        .padding(Layout.hintPadding)
+        .padding(.leading, Layout.hintBar)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Theme.kitMint)
+        .overlay(alignment: .leading) {
+            Rectangle().fill(Theme.kitHoney).frame(width: Layout.hintBar).accessibilityHidden(true)
+        }
+        .clipShape(RoundedRectangle(cornerRadius: Layout.hintRadius, style: .continuous))
+        .id(hint.id)
+        .onAppear {
+            if recorder.isRecording, journal.isCurrent(scope, context: journalContext) {
+                journal.markHintDisplayed(hint)
+            }
+        }
+    }
+
+    /// Pause / Resume while recording: the outline button beside Finish.
+    private var pauseButton: some View {
+        Button {
+            guard let scope = journal.scope, journal.isCurrent(scope, context: journalContext) else {
+                clearRound()
+                return
+            }
+            let changed = recorder.isPaused ? recorder.resume() : recorder.pause()
+            if !changed { micNotice = "Couldn’t change the recording. You can finish and keep what was captured." }
+        } label: {
+            Label(recorder.isPaused ? "Resume" : "Pause",
+                  systemImage: recorder.isPaused ? "play.fill" : "pause.fill")
+                .kitSans(15, weight: .semibold)
+                .foregroundStyle(Theme.kitInk)
+                .lineLimit(1)
+                .padding(.horizontal, Layout.pausePadding)
+                .frame(minHeight: Layout.buttonHeight)
+                .background(Theme.kitMenuPaper,
+                            in: RoundedRectangle(cornerRadius: Layout.buttonRadius, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: Layout.buttonRadius, style: .continuous)
+                    .strokeBorder(Theme.kitBorder, lineWidth: 1))
+                .contentShape(RoundedRectangle(cornerRadius: Layout.buttonRadius, style: .continuous))
+        }
+        .buttonStyle(.plain)
+        .fixedSize(horizontal: true, vertical: false)
+        .accessibilityIdentifier("speak-journal-pause")
+    }
+
+    /// The start bar before recording (its title is `micTitle`) and Finish while
+    /// recording: one control, one action, one label for assistive tech.
     private var micButton: some View {
         let state = micState
         let recording = recorder.isRecording
         let busy = startTask != nil || transcribeTask != nil || feedbackLoading
         let usable = state.isReady || state == .permissionDenied
-        let tint: Color? = recording ? Theme.error : (usable ? Theme.primary : nil)
         return Button {
             toggleRecording()
         } label: {
-            ZStack {
-                if recording {
-                    ProgressRing(fraction: SpeakScreen.remainingFraction(secondsLeft: recorder.secondsLeft,
-                                                                         capSeconds: recorder.capSeconds),
-                                 lineWidth: Layout.ringLine, color: Theme.error)
-                        .frame(width: Layout.ringSize * chromeScale, height: Layout.ringSize * chromeScale)
-                }
-                Group {
-                    if busy {
-                        ProgressView().tint(.white)
-                    } else {
-                        Image(systemName: recording ? "stop.fill" : (usable ? "mic.fill" : "mic.slash.fill"))
-                            .font(.system(size: Layout.micSize * chromeScale * 0.36, weight: .semibold))
-                            .foregroundStyle(usable ? Color.white : Theme.textMuted)
-                    }
-                }
-                .frame(width: Layout.micSize * chromeScale, height: Layout.micSize * chromeScale)
-                .glassSurface(in: Circle(), tint: tint, interactive: true)
-            }
-            .frame(width: Layout.ringSize * chromeScale, height: Layout.ringSize * chromeScale)
-            .contentShape(Circle())
+            micButtonLabel(recording: recording, busy: busy, usable: usable)
+                .kitSans(15, weight: .semibold)
+                .foregroundStyle(Theme.kitCream)
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
+                .padding(.horizontal, Space.lg)
+                .frame(maxWidth: .infinity, minHeight: Layout.buttonHeight)
+                .background(Theme.kitForest.opacity(usable ? 1 : 0.45),
+                            in: RoundedRectangle(cornerRadius: Layout.buttonRadius, style: .continuous))
+                .contentShape(RoundedRectangle(cornerRadius: Layout.buttonRadius, style: .continuous))
         }
         .buttonStyle(.plain)
         .disabled(!usable || busy)
@@ -1458,6 +1463,54 @@ struct SpeakView: View {
         .accessibilityLabel(micTitle)
         .accessibilityIdentifier("speak-journal-mic")
         .accessibilityHint(usable ? "" : state.message(typedAlternative: typedAlternative))
+    }
+
+    @ViewBuilder
+    private func micButtonLabel(recording: Bool, busy: Bool, usable: Bool) -> some View {
+        HStack(spacing: Space.sm) {
+            if busy {
+                ProgressView().tint(Theme.kitCream)
+            } else {
+                Image(systemName: recording ? "stop.fill" : (usable ? "mic" : "mic.slash"))
+                    .accessibilityHidden(true)
+            }
+            Text(recording ? "Finish" : micTitle)
+        }
+    }
+}
+
+/// A fluency ring drawn for paper: a hairline track and the score's arc.
+private struct PaperScoreRing<Label: View>: View {
+    let fraction: Double
+    var lineWidth: CGFloat
+    var color: Color
+    @ViewBuilder var label: () -> Label
+
+    var body: some View {
+        ZStack {
+            Circle().stroke(Theme.kitRule, lineWidth: lineWidth)
+            Circle()
+                .trim(from: 0, to: CGFloat(min(max(fraction, 0), 1)))
+                .stroke(color, style: StrokeStyle(lineWidth: lineWidth, lineCap: .round))
+                .rotationEffect(.degrees(-90))
+            label()
+        }
+    }
+}
+
+/// The two note grounds of this screen: a pale green note (feedback, recap)
+/// and a sand note (permission, availability and error notices).
+private extension View {
+    func mintNote(radius: CGFloat, padding: CGFloat) -> some View {
+        self.padding(padding)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(Theme.kitMint, in: RoundedRectangle(cornerRadius: radius, style: .continuous))
+    }
+
+    func sandNote(radius: CGFloat, padding: CGFloat) -> some View {
+        self.padding(padding)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(Theme.kitSand, in: RoundedRectangle(cornerRadius: radius, style: .continuous))
     }
 }
 
@@ -1501,20 +1554,24 @@ private struct SpeakWaveform: View {
     }
 }
 
-/// Simple wrapping chips row for vocabulary tags: glass capsules.
+/// Simple wrapping chips row for tags on paper: hairline capsules with a
+/// small key dot in `color`. (Used only by Speak.)
 struct FlowChips: View {
     let items: [String]
-    var color: Color = Theme.primary
+    var color: Color = Theme.kitMoss
     var body: some View {
         LazyVGrid(columns: [GridItem(.adaptive(minimum: 96), spacing: 8, alignment: .leading)], alignment: .leading, spacing: 8) {
             ForEach(items, id: \.self) { word in
-                Text(word)
-                    .scaledFont(14, weight: .semibold)
-                    .italic()
-                    .foregroundStyle(Theme.readableOnTint(color))
-                    .lineLimit(2)
-                    .padding(.horizontal, 12).padding(.vertical, 7)
-                    .glassSurface(in: Capsule(), tint: color.opacity(0.5))
+                HStack(spacing: 6) {
+                    Circle().fill(color).frame(width: 5, height: 5).accessibilityHidden(true)
+                    Text(word)
+                        .kitSans(14, weight: .semibold)
+                        .foregroundStyle(Theme.kitInk)
+                        .lineLimit(2)
+                }
+                .padding(.horizontal, 12).padding(.vertical, 7)
+                .background(Theme.kitMenuPaper, in: Capsule())
+                .overlay(Capsule().strokeBorder(Theme.kitBorder, lineWidth: 1))
             }
         }
     }

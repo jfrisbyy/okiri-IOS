@@ -17,22 +17,24 @@ nonisolated struct ContinuousPlacementItem: Codable, Hashable, Sendable {
     let stimulusID: String
     let skill: ContinuousPlacementSkill
     let difficulty: Double
-    var discrimination: Double = 1
-    var guess: Double = 0
+    var discrimination: Double = Tuning.continuousPlacementDefaultDiscrimination
+    var guess: Double = Tuning.continuousPlacementDefaultGuess
     var calibrated = false
     var use: ContinuousPlacementUse = .practice
 
     fileprivate var isUsable: Bool {
         !id.isEmpty && !stimulusID.isEmpty && difficulty.isFinite
-            && discrimination.isFinite && discrimination > 0 && discrimination <= 4
+            && discrimination.isFinite && discrimination > 0
+            && discrimination <= Tuning.continuousPlacementMaxDiscrimination
             && guess.isFinite && (0..<1).contains(guess)
     }
 
     fileprivate var gradedWeight: Double {
         switch use {
-        case .practice, .probe: return calibrated ? 1 : 0.5
-        case .scene: return 0.5
-        case .speakingSample: return 0.3
+        case .practice, .probe:
+            return calibrated ? Tuning.continuousPlacementCalibratedWeight : Tuning.continuousPlacementUncalibratedWeight
+        case .scene: return Tuning.continuousPlacementSceneWeight
+        case .speakingSample: return Tuning.continuousPlacementSpeakingSampleWeight
         case .retention: return 0
         }
     }
@@ -60,12 +62,16 @@ nonisolated struct ContinuousPlacementPace: Sendable {
     let easingAfterMiss: Bool
 
     fileprivate func permitsProbe(calibrating: Bool) -> Bool {
-        guard !easingAfterMiss, cardsSinceProbe >= (calibrating ? 4 : 12),
+        let spacing = calibrating
+            ? Tuning.continuousPlacementProbeSpacingCalibrating : Tuning.continuousPlacementProbeSpacingCommitted
+        let probeShare = calibrating
+            ? Tuning.continuousPlacementProbeShareCalibrating : Tuning.continuousPlacementProbeShareCommitted
+        guard !easingAfterMiss, cardsSinceProbe >= spacing,
               mediaCards >= 0, probes >= 0, learningSlots >= probes else { return false }
         let nextLearning = Double(learningSlots) + 1
         let nextProbes = Double(probes) + 1
-        return nextProbes / nextLearning <= (calibrating ? 0.5 : 0.2)
-            && Double(mediaCards) / (Double(mediaCards) + nextLearning) >= 0.7
+        return nextProbes / nextLearning <= probeShare
+            && Double(mediaCards) / (Double(mediaCards) + nextLearning) >= Tuning.continuousPlacementMinMediaShare
     }
 }
 
@@ -77,9 +83,11 @@ nonisolated struct ContinuousPlacementRetention: Codable, Hashable, Sendable {
 
     fileprivate func isDue(for item: ContinuousPlacementItem, at now: Date) -> Bool {
         let scheduled = Double(days) * 86_400
-        return [7, 30, 90].contains(days) && !itemID.isEmpty && !stimulusID.isEmpty
+        let window = scheduled * Tuning.continuousPlacementRetentionEarlyFactor
+            ... scheduled * Tuning.continuousPlacementRetentionLateFactor
+        return Tuning.continuousPlacementRetentionDays.contains(days) && !itemID.isEmpty && !stimulusID.isEmpty
             && itemID != item.id && stimulusID != item.stimulusID
-            && (scheduled * 0.8...scheduled * 1.2).contains(now.timeIntervalSince(provenAt))
+            && window.contains(now.timeIntervalSince(provenAt))
     }
 }
 
@@ -102,12 +110,13 @@ nonisolated enum ContinuousPlacementOutcome: Codable, Equatable, Sendable {
         switch self {
         case let .graded(correct, assisted) where !assisted: return (correct, item.gradedWeight)
         case let .difficultyFeedback(tooHard) where item.skill == .reading || item.skill == .listening:
-            return (!tooHard, 0.2)
-        case .wordTap where item.skill == .vocabulary: return (false, 0.1)
+            return (!tooHard, Tuning.continuousPlacementDifficultyFeedbackWeight)
+        case .wordTap where item.skill == .vocabulary: return (false, Tuning.continuousPlacementWordTapWeight)
         case let .fastSkip(seconds, session, comfort)
-            where comfort && (0..<3).contains(seconds) && (1...3).contains(session)
+            where comfort && (0..<Tuning.continuousPlacementFastSkipMaxSeconds).contains(seconds)
+                && (1...Tuning.continuousPlacementFastSkipMaxSession).contains(session)
                 && (item.skill == .reading || item.skill == .listening):
-            return (false, 0.05)
+            return (false, Tuning.continuousPlacementFastSkipWeight)
         default: return nil
         }
     }
@@ -234,7 +243,8 @@ final class ContinuousPlacementStore {
         guard exposure.pack == attempt.pack, exposure.item == attempt.item, exposure.generation == attempt.generation,
               exposure.presentedAt == attempt.presentedAt, exposure.retention == attempt.retention else { return .rejected }
         if let existing = exposure.result { return existing == outcome ? .duplicate : .rejected }
-        guard attempt.generation == generation, (0...1_800).contains(now.timeIntervalSince(attempt.presentedAt)) else {
+        let window = 0...Tuning.continuousPlacementRecordWindowSeconds
+        guard attempt.generation == generation, window.contains(now.timeIntervalSince(attempt.presentedAt)) else {
             return .rejected
         }
         profile.exposures[index].result = outcome
@@ -264,7 +274,9 @@ final class ContinuousPlacementStore {
             var weight = scored.weight
             if case .wordTap = outcome {
                 tapCounts[item.stimulusID, default: 0] += 1
-                guard tapCounts[item.stimulusID, default: 0] <= 3 else { return nil }
+                guard tapCounts[item.stimulusID, default: 0] <= Tuning.continuousPlacementWordTapsPerStimulus else {
+                    return nil
+                }
             }
             let graded: Bool
             if case .graded = outcome {
@@ -272,8 +284,8 @@ final class ContinuousPlacementStore {
                 let key = item.skill.rawValue + ":" + item.stimulusID
                 stimulusCounts[key, default: 0] += 1
                 let count = stimulusCounts[key, default: 0]
-                guard count <= 2 else { return nil }
-                if count == 2 { weight *= 0.7 }
+                guard count <= Tuning.continuousPlacementGradedPerStimulus else { return nil }
+                if count > 1 { weight *= Tuning.continuousPlacementRepeatGradedFactor }
             } else {
                 graded = false
             }
@@ -317,11 +329,14 @@ final class ContinuousPlacementStore {
         let candidates = inventory.items.compactMap { item -> (item: ContinuousPlacementItem, gain: Double)? in
             guard item.use == .probe, itemCounts[item.id] == 1, item.isUsable, !exposed.contains(item.stimulusID),
                   profile.invalidItems[inventory.pack]?.contains(item.id) != true,
-                  calibrating || estimate.belief(for: item.skill).standardError > 0.65 else { return nil }
+                  calibrating
+                    || estimate.belief(for: item.skill).standardError > Tuning.continuousPlacementProbeMinStandardError
+            else { return nil }
             let success = estimate.predictedSuccess(skill: item.skill, difficulty: item.difficulty,
                                                     discrimination: item.discrimination, guess: item.guess)
-            guard (0.65...0.85).contains(success) else { return nil }
-            let weight = calibrating && (item.skill == .grammar || item.skill == .vocabulary) ? 1.25 : 1
+            guard Tuning.continuousPlacementProbeSuccessRange.contains(success) else { return nil }
+            let weight = calibrating && (item.skill == .grammar || item.skill == .vocabulary)
+                ? Tuning.continuousPlacementFloorSkillProbeBoost : 1
             let gain = estimate.informationGain(skill: item.skill, difficulty: item.difficulty,
                                                 discrimination: item.discrimination, guess: item.guess, weight: item.gradedWeight)
             return (item, weight * gain)

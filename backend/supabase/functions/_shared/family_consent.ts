@@ -179,7 +179,11 @@ function grantReceipt(
 
 /** Actor user IDs and device IDs come from authenticated server context. Grants are read by the resolver. */
 export class FamilyConsent {
-  constructor(private readonly deps: FamilyConsentDeps) {}
+  private readonly deps: FamilyConsentDeps;
+
+  constructor(deps: FamilyConsentDeps) {
+    this.deps = deps;
+  }
 
   private async decide<T>(profileId: string, update: (tx: FamilyConsentTransaction) => Decision<T> | Promise<Decision<T>>) {
     return await this.deps.store.transact(profileId, update) ?? deny("scope_not_found");

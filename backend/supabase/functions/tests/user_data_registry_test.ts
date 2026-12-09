@@ -1,13 +1,14 @@
 // The user-data registry check (AS-1a; docs/app-store-submission-kit.md §5.3): every table column that can
-// identify a learner must be covered by `delete_user_data` (migration 0021). This scans EVERY migration (and the
+// identify a learner must have a deletion or retention path. This scans EVERY migration (and the
 // speech worker's schema) on each run, so a table another package adds later fails here until it is covered:
-//   • a uuid `user_id` column is covered by the function's sweep (any table in public or speech);
+//   • a uuid `user_id` column in public or speech is covered by the main account sweep;
 //   • any other learner column (a foreign key to auth.users not named user_id, an install id, a `subject`,
 //     an owner/account/device reference, an email) must be in the explicit list, which must equal the
 //     `explicit` list in `user_data_coverage()` (the same rule, checked live by the pg-check).
+//   • separately authorized school columns belong to the school registry below.
 // The live check (backend/tools/pg-check/account_deletion_check.sql) runs the function on a seeded database.
 
-import { assert, assertEquals } from "jsr:@std/assert@1.0.13";
+import { deepStrictEqual as assertEquals, ok as assert } from "node:assert/strict";
 
 const MIGRATIONS = new URL("../../../migrations/", import.meta.url);
 const SPEECH_SQL = new URL("../../../../speech-worker/sql/", import.meta.url);
@@ -28,7 +29,15 @@ const EXPLICIT = [
   "public.store_subscriptions.user_id",
 ];
 
-const LEARNER_NAME = /^(user_id|install_id|subject|owner|owner_id|account_id|learner_id|created_by|device_id|device_token|email)$|user_id$|install_id$|learner_id$/;
+const SCHOOL_SCOPE = {
+  "school.org_memberships.actor_id": "authorization; revoke with organization membership or remove with login",
+  "school.class_memberships.actor_id": "authorization; revoke with class membership or remove with login",
+  "school.support_class_grants.actor_id": "authorization; revoke with support grant or remove with login",
+  "school.data_access_log.actor_id": "school audit; retain under the school's DPA and legal holds",
+  "school.data_access_log.subject_id": "school audit; retain under the school's DPA and legal holds",
+};
+
+const LEARNER_NAME = /^(user_id|install_id|subject|owner|owner_id|account_id|learner_id|created_by|device_id|device_token|email|actor_id|subject_id|child_ref)$|user_id$|install_id$|learner_id$/;
 
 interface Column {
   file: string;
@@ -114,8 +123,9 @@ export function learnerColumns(file: string, sql: string): Column[] {
 }
 
 function covered(c: Column): boolean {
-  if (EXPLICIT.includes(`${c.table}.${c.column}`)) return true;
-  return c.column === "user_id" && c.type === "uuid";
+  const qualified = `${c.table}.${c.column}`;
+  if (EXPLICIT.includes(qualified) || Object.hasOwn(SCHOOL_SCOPE, qualified)) return true;
+  return /^(public|speech)\./.test(c.table) && c.column === "user_id" && c.type === "uuid";
 }
 
 const files = [...sqlFiles(MIGRATIONS), ...sqlFiles(SPEECH_SQL).map((f) => ({ ...f, name: `speech-worker/${f.name}` }))];
@@ -130,13 +140,13 @@ Deno.test("registry: the scan sees the known learner tables", () => {
   }
 });
 
-Deno.test("registry: every learner column in every migration is covered by delete_user_data", () => {
+Deno.test("registry: every learner column in every migration has a scoped disposition", () => {
   const uncovered = files.flatMap((f) => learnerColumns(f.name, f.text)).filter((c) => !covered(c));
   assertEquals(
     uncovered.map((c) => `${c.file}: ${c.table}.${c.column} (${c.type}${c.authFk ? ", references auth.users" : ""})`),
     [],
-    "name the learner column user_id (uuid) so the sweep covers it, or handle it explicitly in delete_user_data and add it to " +
-      "EXPLICIT here and to the explicit list in user_data_coverage()",
+    "Register the learner column under the owning store's deletion or retention path. For a main account column, " +
+      "use the UUID user_id sweep or handle it in delete_user_data and the explicit list in user_data_coverage().",
   );
 });
 
@@ -191,4 +201,17 @@ Deno.test("registry: the parser catches a learner column that is not named user_
     create table public.ok (user_id uuid not null, x text, check (x <> ''));`;
   const cols = learnerColumns("x.sql", sql).filter((c) => !covered(c)).map((c) => `${c.table}.${c.column}`);
   assertEquals(cols, ["public.push_tokens.learner", "public.push_tokens.device_token", "public.extra.owner_id"]);
+});
+
+Deno.test("registry: the main account sweep does not cover learner keys in independent stores", () => {
+  const sql = `create table school.data_access_log (actor_id uuid not null, subject_id uuid not null);
+    create table school.pending_work (user_id uuid not null);
+    create table kids.profiles (child_ref uuid not null);`;
+  const cols = learnerColumns("scope.sql", sql);
+  assertEquals(cols.filter(covered).map((c) => `${c.table}.${c.column}`), [
+    "school.data_access_log.actor_id", "school.data_access_log.subject_id",
+  ]);
+  assertEquals(cols.filter((c) => !covered(c)).map((c) => `${c.table}.${c.column}`), [
+    "school.pending_work.user_id", "kids.profiles.child_ref",
+  ]);
 });

@@ -1,7 +1,10 @@
 name: Native UI candidate
 on:
+  # Roadmap §10.2 change 1: the simulator tests follow the integrated tree, not the retired Codex branch.
   push:
-    branches: [codex/okiri-20261209/native-ui]
+    branches: [main, 'integration/**', claude/p24-integrate]
+    paths: ['ios/**', '.github/workflows/native-ui-candidate.yml']
+  workflow_dispatch:
 
 permissions:
   contents: read

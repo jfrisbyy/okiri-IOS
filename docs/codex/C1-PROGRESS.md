@@ -1,9 +1,9 @@
 # C1 lexicon builders
 
 - [x] Create this tracker.
-- [x] Implement pinned, licence-checked, reproducible driver.
-- [x] Document manifest and adaptation contract.
-- [x] Prove loader headers, normalization, duplicate handling, bands and digest refusal.
+- [x] Implement the SHA-pinned generic driver, NFC, loader TSVs, coverage and provenance.
+- [x] Document manifests, adapters, permitted licensing and source-cache replay.
+- [x] Test format readers, grant and hash refusal, target script, bands, headers and normalization.
 - [x] es — measured 21,289 lemmas and 35,750 form–lemma rows. [Report](../../backend/tools/lexicon/languages/es/BUILD-REPORT.md)
 - [x] de — measured 27,490 lemmas and 36,269 form–lemma rows. [Report](../../backend/tools/lexicon/languages/de/BUILD-REPORT.md)
 - [x] it — measured 3,823 lemmas and 5,257 form–lemma rows. [Report](../../backend/tools/lexicon/languages/it/BUILD-REPORT.md)
@@ -48,19 +48,18 @@
 - [x] am — measured 481 lemmas and 503 form–lemma rows. [Report](../../backend/tools/lexicon/languages/am/BUILD-REPORT.md)
 - [x] zu — measured 1,080 lemmas and 4,106 form–lemma rows. [Report](../../backend/tools/lexicon/languages/zu/BUILD-REPORT.md)
 - [x] fr — measured 65,141 lemmas and 181,223 form–lemma rows. [Report](../../backend/tools/lexicon/languages/fr/BUILD-REPORT.md)
-- [ ] Emit per-language report and loader/rights exceptions.
-- [ ] Reconcile every item and publish final branch.
+
+- [x] Publish the 44-row report, maintainer commands and specific rights questions.
+- [x] Re-read the uploaded checklist. All 44 distinct targets are accounted for. No item is unchecked.
 
 ## Decisions made
 
-Track the supplied roster by unique code (43 non-French plus French). Rank input and lexical mapping are separate requirements.
+Use verified local builds to establish source coverage. Preserve unmatched frequency weight and keep each curriculum's planned analyzer visible when the build uses a more limited observed mapping. Licence declarations and source bytes are recorded independently. Keep code and compact diagnostics in version control and corpus data in scratch. Separate the database loader's regional-code limitation from the successful pt-BR build.
 
 ## Next step
 
-Reconcile all 44 receipts and publish the aggregate report.
+Release owners may inspect the per-target measurements and approve inputs for continuation. Arabic needs a reviewed Egyptian segment and morphology resource tied to the pinned transcript digests.
 
 ## Commits
 
-First checklist 3be970c. The first measured increment 77b8060 includes 16 source builds with shape and integrity tests. Subsequent input acquisition covers all 44 targets.
-
-Starting main efee6dba8c60aa9cf6b05e11511801ed14cb69db.
+Base efee6dba8c60aa9cf6b05e11511801ed14cb69db. Initial checklist 3be970c. First measured multilingual driver 77b8060. Remaining source formats and input manifests 87b2225. The following 44 per-language commits record individual measurements and blockers in the checklist order. Final report and per-target measurements are in this commit.

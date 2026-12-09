@@ -737,8 +737,8 @@ struct ConceptSelectorTests {
         #expect(output.checkInItems.map { $0.gapId } == ["known-0"], "practised material still returns as ONE check-in")
         #expect(output.items.count == Tuning.lessonSize)
         let review = output.items.filter { $0.role == .review }.map { $0.gapId }
-        // The saved words are practised and overdue, so the reservation is capped at half.
-        let unaskedSlots = max(1, reserved / 2)
+        // The reservation takes every review slot (engine-4-1; audit B7 stays open).
+        let unaskedSlots = reserved
         #expect(Array(review.prefix(unaskedSlots)) == Array(unaskedIds.prefix(unaskedSlots)),
                 "the reserved review slots go to the mastered concept's unasked items, ahead of older review")
         // What is left of the lesson after the spine, the check-in and the reserved slots

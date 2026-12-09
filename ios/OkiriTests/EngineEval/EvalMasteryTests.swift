@@ -75,7 +75,10 @@ struct EvalMasteryTests {
 
     @Test("False certification and time to proof by true ability")
     func certificationByAbility() {
-        let runs = 100
+        // 300 runs per ability: at 100 the two goldens that pull against each other (≤ 2 %
+        // false certification at 0.5, ≥ 90 % proven in a week at 0.95) moved by a run or
+        // two with the seeds, more than the margin either has.
+        let runs = 300
         var failures: [String] = []
         for ability in [0.0, 0.3, 0.5, 0.65, 0.8, 0.95] {
             let results = (0..<runs).map { Self.run(ability: ability, days: 21, seed: UInt64(1_000 + $0) &* 31 &+ UInt64(ability * 100)) }

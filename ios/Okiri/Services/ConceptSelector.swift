@@ -655,14 +655,13 @@ struct ConceptSelector {
         //    lesson — that queue never drained: a concept mastered on its first few
         //    items kept the rest unasked for the whole run. Capped at `reviewSlots`, so
         //    any further slot is still oldest-first review.
-        //    Engine audit B7: while a PRACTISED item is actually overdue, that
-        //    reservation takes at most half the review slots. It used to take them all,
-        //    so with any never-answered item of a mastered concept around, an overdue
-        //    review of another learning concept got no lesson slot at all.
+        //    Engine audit B7 (open): this reservation can take every review slot, so an
+        //    overdue review of another concept waits while such items exist. Halving it
+        //    was tried and stranded never-asked items again in the 60-day run
+        //    (`HeadlessDriverTests.trueBeginnerSixtyDays`): two review slots a lesson
+        //    cannot serve both queues. It needs more review capacity, not a new split.
         let unasked = review.filter { $0.isNew && belongsToMasteredConcept($0) }
-        let overdueWaits = review.contains { !$0.isNew && $0.nextReviewAt <= now }
-        let unaskedSlots = overdueWaits ? max(1, config.reviewSlots / 2) : config.reviewSlots
-        for gap in unasked.prefix(unaskedSlots) {
+        for gap in unasked.prefix(config.reviewSlots) {
             if items.count >= size { break }
             take(gap, role: .review)
         }

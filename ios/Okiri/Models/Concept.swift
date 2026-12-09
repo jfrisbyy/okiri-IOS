@@ -367,8 +367,11 @@ nonisolated extension Tuning {
     /// rule (`Concept.meetsEarnLine`). The engine's own belief still needs only
     /// `minObservations`. At 4, an unbroken run of six answers inside a concept's first
     /// two sittings met the earn line, and a learner who truly knew half the concept was
-    /// certified in 5 % of simulated runs (golden ≤ 2 %; `EvalMasteryTests`).
-    static let masteryEarnMinObservations: Double = 10
+    /// certified in 5 % of simulated runs (golden ≤ 2 %; `EvalMasteryTests`). At 8, with
+    /// the guess correction, a 6,000-run simulation of that eval gives 1.3 % false
+    /// certification at ability 0.5 and 93 % proven within a week at 0.95; at 10 the
+    /// first falls to 0.5 % but the second to 90 %, on the golden's edge.
+    static let masteryEarnMinObservations: Double = 8
     /// The guess rate assumed for an answer picked among options when the caller does
     /// not pass the real one (four options).
     static let masteryRecognitionGuessRate: Double = 0.25

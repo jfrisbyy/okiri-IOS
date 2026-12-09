@@ -27,6 +27,6 @@ time: additive, harness green (unmet goldens are `withKnownIssue`). The EngineEv
 
 ## Phase B
 
-- 2026-12-09 ~19:00 · **Phase B started.** Merged `claude/p24-integrate` @ 28489c7 (hub + session 4 B1). Order:
+- 2026-12-09 ~17:50 · **Phase B started.** Merged `claude/p24-integrate` @ 28489c7 (hub + session 4 B1). Order:
   non-hot fixes first (backend D, placement/mastery/scheduler/taste files not on the hot list), hot-file fixes
   (AppStore, FeedModel, …) after "R6 landed".

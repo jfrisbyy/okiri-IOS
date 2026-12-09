@@ -1,7 +1,7 @@
 # C7 script primers
 
 - [x] 1. Create the progress record.
-- [ ] 2. Specify the primer schema.
+- [x] 2. Specify the primer schema.
 - [ ] 3. Implement and test validation.
 - [ ] 4. Japanese.
 - [ ] 5. Korean.
@@ -20,8 +20,8 @@ The package permits C7-prefixed documents only, so the generic C1 progress filen
 
 ## Next step
 
-Specify the data and provenance contract, then validate it against real script and word-list inputs.
+Implement and test the evidence and reading validator.
 
 ## Commit log
 
-Initial entry opens the C7 ledger and records its base.
+85c40d8 opens the C7 ledger and records its base.

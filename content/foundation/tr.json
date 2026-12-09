@@ -391,7 +391,7 @@
         "contrast": [
           {
             "fr": "Ben bekliyorum, sen git.",
-            "en": "I will wait. You go.",
+            "en": "I am waiting. You go ahead.",
             "note": "Ben and sen contrast the two people."
           }
         ],
@@ -423,9 +423,9 @@
         {
           "id": "personal-pronouns-and-drop.3",
           "fr": "Ben bekliyorum, sen git.",
-          "en": "I will wait. You go.",
+          "en": "I am waiting. You go ahead.",
           "ex": "Ben bekliyorum, sen git.",
-          "exEn": "I will wait. You go.",
+          "exEn": "I am waiting. You go ahead.",
           "blank": "Ben",
           "note": "Ben and sen contrast the two people.",
           "testable": true,
@@ -942,8 +942,8 @@
         ],
         "contrast": [
           {
-            "fr": "Evde bekliyor.",
-            "en": "Someone is waiting at home.",
+            "fr": "Ali evde bekliyor.",
+            "en": "Ali is waiting at home.",
             "note": "The voiced v in ev takes -de."
           }
         ],
@@ -974,11 +974,11 @@
         },
         {
           "id": "suffix-consonant-alternation.3",
-          "fr": "Evde bekliyor.",
-          "en": "Someone is waiting at home.",
-          "ex": "Evde bekliyor.",
-          "exEn": "Someone is waiting at home.",
-          "blank": "Evde",
+          "fr": "Ali evde bekliyor.",
+          "en": "Ali is waiting at home.",
+          "ex": "Ali evde bekliyor.",
+          "exEn": "Ali is waiting at home.",
+          "blank": "evde",
           "note": "The voiced v in ev takes -de.",
           "testable": true,
           "alts": []
@@ -1126,8 +1126,8 @@
         ],
         "contrast": [
           {
-            "fr": "Çantasını buldu.",
-            "en": "She found her bag.",
+            "fr": "Ece kendi çantasını buldu.",
+            "en": "Ece found her own bag.",
             "note": "N comes after the possessive ending before the object ending."
           }
         ],
@@ -1158,11 +1158,11 @@
         },
         {
           "id": "buffer-consonants.3",
-          "fr": "Çantasını buldu.",
-          "en": "She found her bag.",
-          "ex": "Çantasını buldu.",
-          "exEn": "She found her bag.",
-          "blank": "Çantasını",
+          "fr": "Ece kendi çantasını buldu.",
+          "en": "Ece found her own bag.",
+          "ex": "Ece kendi çantasını buldu.",
+          "exEn": "Ece found her own bag.",
+          "blank": "çantasını",
           "note": "N comes after the possessive ending before the object ending.",
           "testable": true,
           "alts": []
@@ -1494,8 +1494,8 @@
         ],
         "contrast": [
           {
-            "fr": "O doktor.",
-            "en": "She is a doctor.",
+            "fr": "Ablam hastanede çalışıyor. O doktor.",
+            "en": "My older sister works at a hospital. She is a doctor.",
             "note": "There is no person ending in this third-person description."
           }
         ],
@@ -1526,10 +1526,10 @@
         },
         {
           "id": "personal-endings-copula.3",
-          "fr": "O doktor.",
-          "en": "She is a doctor.",
-          "ex": "O doktor.",
-          "exEn": "She is a doctor.",
+          "fr": "Ablam hastanede çalışıyor. O doktor.",
+          "en": "My older sister works at a hospital. She is a doctor.",
+          "ex": "Ablam hastanede çalışıyor. O doktor.",
+          "exEn": "My older sister works at a hospital. She is a doctor.",
           "blank": "doktor",
           "note": "There is no person ending in this third-person description.",
           "testable": true,
@@ -1847,7 +1847,7 @@
       "level": "A1",
       "category": "grammar",
       "teaching": {
-        "rule": "To say something exists or is available, put var after it. Use yok for absence. Add mı or mu to ask about availability. You can name the place at the start.",
+        "rule": "To say something exists or is available, put var after it. Use yok for absence. Var mı? asks Is there any? Yok mu? asks Isn’t there any? You can name the place at the start.",
         "examples": [
           {
             "fr": "Masada su var.",
@@ -3824,7 +3824,7 @@
       "probes": [
         {
           "id": "locative-da.p1",
-          "fr": "Nerede? Ankara___.",
+          "fr": "Nerede? ___. (Ankara)",
           "en": "Ankara'da",
           "options": [
             "Ankara'ya",
@@ -3834,7 +3834,7 @@
           "ex": "Ankara'da kalıyorum.",
           "exEn": "I am staying in Ankara.",
           "mode": "recognition",
-          "ask": "Choose the complete word meaning in Ankara. Nerede? Ankara___."
+          "ask": "Choose the complete word meaning in Ankara. Nerede? ___. (Ankara)"
         },
         {
           "id": "locative-da.p2",

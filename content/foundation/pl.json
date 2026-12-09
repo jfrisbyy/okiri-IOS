@@ -8350,8 +8350,8 @@
             "note": "Być has y."
           },
           {
-            "fr": "Nie wolno bić dzieci.",
-            "en": "Hitting children is forbidden.",
+            "fr": "Nie wolno bić w ten bęben.",
+            "en": "You must not beat this drum.",
             "note": "Bić has i."
           }
         ],
@@ -8378,10 +8378,10 @@
         },
         {
           "id": "y-vs-i-vowel.2",
-          "fr": "Nie wolno bić dzieci.",
-          "en": "Hitting children is forbidden.",
-          "ex": "Nie wolno bić dzieci.",
-          "exEn": "Hitting children is forbidden.",
+          "fr": "Nie wolno bić w ten bęben.",
+          "en": "You must not beat this drum.",
+          "ex": "Nie wolno bić w ten bęben.",
+          "exEn": "You must not beat this drum.",
           "note": "Bić has i.",
           "blank": "bić",
           "alts": [],
@@ -8974,9 +8974,9 @@
         },
         {
           "id": "voicing-assimilation.6",
-          "fr": "Do wpisania kodu mam minutę.",
+          "fr": "Mam minutę na wpisanie kodu.",
           "en": "I have a minute to enter the code.",
-          "ex": "Do wpisania kodu mam minutę.",
+          "ex": "Mam minutę na wpisanie kodu.",
           "exEn": "I have a minute to enter the code.",
           "note": "Before a vowel the d is voiced.",
           "blank": "kodu",
@@ -10312,7 +10312,7 @@
           "id": "simple-online-posts.p1",
           "ask": "A button says Dodaj komentarz. What does it let you do?",
           "fr": "Dodaj komentarz.",
-          "en": "add a reply",
+          "en": "add a comment",
           "options": [
             "delete your account",
             "change your password",
@@ -10362,7 +10362,7 @@
             "note": "Pass on her return time."
           },
           {
-            "fr": "Kurs jest w sali pięć.",
+            "fr": "Kurs jest w sali numer pięć.",
             "en": "The course is in room five.",
             "note": "Pięć is the room number."
           }
@@ -10390,9 +10390,9 @@
         },
         {
           "id": "relaying-simple-information.2",
-          "fr": "Kurs jest w sali pięć.",
+          "fr": "Kurs jest w sali numer pięć.",
           "en": "The course is in room five.",
-          "ex": "Kurs jest w sali pięć.",
+          "ex": "Kurs jest w sali numer pięć.",
           "exEn": "The course is in room five.",
           "note": "Pięć is the room number.",
           "blank": "pięć",
@@ -11034,7 +11034,7 @@
       "probes": [
         {
           "id": "everyday-spoken-forms.p1",
-          "ask": "Two friends agree on a time. What does Dobra, będę o piątej do?",
+          "ask": "Two friends agree on a time. What does “Dobra, będę o piątej” do?",
           "fr": "Dobra, będę o piątej.",
           "en": "accepts the arrangement",
           "options": [
@@ -14509,6 +14509,1816 @@
           ],
           "ex": "To miasto, w którym mieszkam.",
           "exEn": "This is the city where I live."
+        }
+      ]
+    },
+    {
+      "id": "diminutives",
+      "level": "A2",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Diminutives can mark small size, warmth or friendliness, depending on context. Learn familiar pairs such as dom/domek and kot/kotek. In a request chwileczkę often softens the wait, and familiar first names such as Kasia also belong to everyday speech.",
+        "examples": [
+          {
+            "fr": "Nad rzeką stoi domek.",
+            "en": "A little house stands by the river.",
+            "note": "Domek is a diminutive of dom."
+          },
+          {
+            "fr": "Ten kotek chce spać.",
+            "en": "This little cat wants to sleep.",
+            "note": "Kotek comes from kot."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Masz chwilkę?",
+            "en": "Do you have a moment?",
+            "note": "Chwilkę softens the request."
+          }
+        ],
+        "commonMistake": "Kawka does not guarantee a small cup. In a friendly invitation it can simply sound sociable."
+      },
+      "items": [
+        {
+          "id": "diminutives.1",
+          "fr": "Nad rzeką stoi domek.",
+          "en": "A little house stands by the river.",
+          "ex": "Nad rzeką stoi domek.",
+          "exEn": "A little house stands by the river.",
+          "note": "Domek is a diminutive of dom.",
+          "blank": "domek",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "diminutives.2",
+          "fr": "Ten kotek chce spać.",
+          "en": "This little cat wants to sleep.",
+          "ex": "Ten kotek chce spać.",
+          "exEn": "This little cat wants to sleep.",
+          "note": "Kotek comes from kot.",
+          "blank": "kotek",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "diminutives.3",
+          "fr": "Masz chwilkę?",
+          "en": "Do you have a moment?",
+          "ex": "Masz chwilkę?",
+          "exEn": "Do you have a moment?",
+          "note": "Chwilkę softens the request.",
+          "blank": "chwilkę",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "diminutives.4",
+          "fr": "Jeszcze chwileczkę, proszę.",
+          "en": "Just another moment, please.",
+          "ex": "Jeszcze chwileczkę, proszę.",
+          "exEn": "Just another moment, please.",
+          "note": "The diminutive makes the wait sound brief.",
+          "blank": "chwileczkę",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "diminutives.5",
+          "fr": "Może kawka po pracy?",
+          "en": "How about a coffee after work?",
+          "ex": "Może kawka po pracy?",
+          "exEn": "How about a coffee after work?",
+          "note": "Kawka can sound friendly.",
+          "blank": "kawka",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "diminutives.6",
+          "fr": "To jej mała córeczka.",
+          "en": "This is her little daughter.",
+          "ex": "To jej mała córeczka.",
+          "exEn": "This is her little daughter.",
+          "note": "Córeczka can express affection.",
+          "blank": "córeczka",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "diminutives.7",
+          "fr": "Pod oknem stoi stolik.",
+          "en": "A small table stands by the window.",
+          "ex": "Pod oknem stoi stolik.",
+          "exEn": "A small table stands by the window.",
+          "note": "Stolik is a small table.",
+          "blank": "stolik",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "diminutives.8",
+          "fr": "Dziecko trzyma rączkę mamy.",
+          "en": "The child holds Mum's hand.",
+          "ex": "Dziecko trzyma rączkę mamy.",
+          "exEn": "The child holds Mum's hand.",
+          "note": "Rączka can be an affectionate word for a hand.",
+          "blank": "rączkę",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "diminutives.9",
+          "fr": "Kasia to moja koleżanka.",
+          "en": "Kasia is a friend of mine.",
+          "ex": "Kasia to moja koleżanka.",
+          "exEn": "Kasia is a friend of mine.",
+          "note": "Kasia is a familiar form of Katarzyna.",
+          "blank": "Kasia",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "diminutives.10",
+          "fr": "Tomek właśnie dzwoni.",
+          "en": "Tomek is calling now.",
+          "ex": "Tomek właśnie dzwoni.",
+          "exEn": "Tomek is calling now.",
+          "note": "Tomek is a familiar form of Tomasz.",
+          "blank": "Tomek",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "diminutives.p1",
+          "ask": "What does domek usually add to dom?",
+          "fr": "dom → domek",
+          "en": "a small or affectionately described house",
+          "options": [
+            "a completely different building type",
+            "a plural ending",
+            "a future action"
+          ],
+          "ex": "To mały domek.",
+          "exEn": "It is a little house."
+        },
+        {
+          "id": "diminutives.p2",
+          "ask": "A friend says Może kawka? Which reading fits?",
+          "fr": "Może kawka?",
+          "en": "a friendly invitation for coffee",
+          "options": [
+            "a strict measurement of cup size",
+            "a formal order to leave",
+            "a refusal of coffee"
+          ],
+          "ex": "Może kawka po obiedzie?",
+          "exEn": "How about a coffee after lunch?"
+        },
+        {
+          "id": "diminutives.p3",
+          "ask": "Which familiar name belongs with Katarzyna?",
+          "fr": "Katarzyna",
+          "en": "Kasia",
+          "options": [
+            "Basia",
+            "Ola",
+            "Ewa"
+          ],
+          "ex": "Kasia jest w domu.",
+          "exEn": "Kasia is at home."
+        }
+      ]
+    },
+    {
+      "id": "imperative-full-and-niech",
+      "level": "A2",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Direct one friend with singular forms such as napisz. Add -my for a proposal that includes you and -cie for several people: napiszmy and napiszcie. In third-person requests and wishes, niech is followed by a finite verb.",
+        "examples": [
+          {
+            "fr": "Otwórz zeszyt.",
+            "en": "Open your notebook.",
+            "note": "Otwórz addresses one familiar person."
+          },
+          {
+            "fr": "Otwórzcie książki.",
+            "en": "Open your books, everyone.",
+            "note": "The -cie ending addresses several people."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Zróbmy to razem.",
+            "en": "Let us do it together.",
+            "note": "-my includes the speaker."
+          }
+        ],
+        "commonMistake": "Napiszmy includes the speaker. Napiszcie gives an instruction to several other people."
+      },
+      "items": [
+        {
+          "id": "imperative-full-and-niech.1",
+          "fr": "Otwórz zeszyt.",
+          "en": "Open your notebook.",
+          "ex": "Otwórz zeszyt.",
+          "exEn": "Open your notebook.",
+          "note": "Otwórz addresses one familiar person.",
+          "blank": "Otwórz",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "imperative-full-and-niech.2",
+          "fr": "Otwórzcie książki.",
+          "en": "Open your books, everyone.",
+          "ex": "Otwórzcie książki.",
+          "exEn": "Open your books, everyone.",
+          "note": "The -cie ending addresses several people.",
+          "blank": "Otwórzcie",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "imperative-full-and-niech.3",
+          "fr": "Zróbmy to razem.",
+          "en": "Let us do it together.",
+          "ex": "Zróbmy to razem.",
+          "exEn": "Let us do it together.",
+          "note": "-my includes the speaker.",
+          "blank": "Zróbmy",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "imperative-full-and-niech.4",
+          "fr": "Napisz swój numer.",
+          "en": "Write your number down.",
+          "ex": "Napisz swój numer.",
+          "exEn": "Write your number down.",
+          "note": "Napisz is a familiar singular instruction.",
+          "blank": "Napisz",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "imperative-full-and-niech.5",
+          "fr": "Napiszcie do mnie jutro.",
+          "en": "Write to me tomorrow, all of you.",
+          "ex": "Napiszcie do mnie jutro.",
+          "exEn": "Write to me tomorrow, all of you.",
+          "note": "Napiszcie addresses several people.",
+          "blank": "Napiszcie",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "imperative-full-and-niech.6",
+          "fr": "Poczekajmy na Anię.",
+          "en": "Let us wait for Ania.",
+          "ex": "Poczekajmy na Anię.",
+          "exEn": "Let us wait for Ania.",
+          "note": "Poczekajmy proposes a shared action.",
+          "blank": "Poczekajmy",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "imperative-full-and-niech.7",
+          "fr": "Wypij trochę wody.",
+          "en": "Drink a little water.",
+          "ex": "Wypij trochę wody.",
+          "exEn": "Drink a little water.",
+          "note": "Wypij is a familiar command.",
+          "blank": "Wypij",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "imperative-full-and-niech.8",
+          "fr": "Niech pan podpisze tutaj.",
+          "en": "Please sign here, sir.",
+          "ex": "Niech pan podpisze tutaj.",
+          "exEn": "Please sign here, sir.",
+          "note": "The verb after niech pan is third-person singular.",
+          "blank": "podpisze",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "imperative-full-and-niech.9",
+          "fr": "Niech wrócą przed nocą.",
+          "en": "Let them return before nightfall.",
+          "ex": "Niech wrócą przed nocą.",
+          "exEn": "Let them return before nightfall.",
+          "note": "Wrócą is a third-person plural form.",
+          "blank": "wrócą",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "imperative-full-and-niech.10",
+          "fr": "Oby jutro było ciepło!",
+          "en": "If only it were warm tomorrow!",
+          "ex": "Oby jutro było ciepło!",
+          "exEn": "If only it were warm tomorrow!",
+          "note": "Oby introduces a wish.",
+          "blank": "Oby",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "imperative-full-and-niech.p1",
+          "ask": "Invite others to write together with you. ___ to razem.",
+          "fr": "___ to razem.",
+          "en": "Napiszmy",
+          "options": [
+            "Napisz",
+            "Napiszcie",
+            "Napisał"
+          ],
+          "ex": "Napiszmy to razem.",
+          "exEn": "Let us write it together."
+        },
+        {
+          "id": "imperative-full-and-niech.p2",
+          "ask": "Address several friends, without including yourself. ___ na mnie! (wait)",
+          "fr": "___ na mnie! (wait)",
+          "en": "Poczekajcie",
+          "options": [
+            "Poczekajmy",
+            "Poczekaj",
+            "Poczekał"
+          ],
+          "ex": "Poczekajcie na mnie!",
+          "exEn": "Wait for me, all of you!"
+        },
+        {
+          "id": "imperative-full-and-niech.p3",
+          "ask": "Which verb completes a formal request? Niech pani ___ tutaj.",
+          "fr": "Niech pani ___ tutaj.",
+          "en": "podpisze",
+          "options": [
+            "podpisz",
+            "podpiszę",
+            "podpisać"
+          ],
+          "ex": "Niech pani podpisze tutaj.",
+          "exEn": "Please sign here, ma'am."
+        }
+      ]
+    },
+    {
+      "id": "powinien-should",
+      "level": "A2",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Powinien gives advice or an expectation and is followed by an infinitive. Choose its form for the person and gender: powinienem or powinnam for I, powinien or powinna for he or she, powinni for a masculine-personal group. Powinno się gives advice generally.",
+        "examples": [
+          {
+            "fr": "Jan: Powinienem odpocząć.",
+            "en": "Jan: I should rest.",
+            "note": "A male speaker uses powinienem."
+          },
+          {
+            "fr": "Ola: Powinnam zadzwonić.",
+            "en": "Ola: I should call.",
+            "note": "A female speaker uses powinnam."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ona powinna zostać w domu.",
+            "en": "She should stay at home.",
+            "note": "Powinna agrees with ona."
+          }
+        ],
+        "commonMistake": "Powinnam już iść is advice or a felt obligation. It is usually less categorical than muszę już iść."
+      },
+      "items": [
+        {
+          "id": "powinien-should.1",
+          "fr": "Jan: Powinienem odpocząć.",
+          "en": "Jan: I should rest.",
+          "ex": "Jan: Powinienem odpocząć.",
+          "exEn": "Jan: I should rest.",
+          "note": "A male speaker uses powinienem.",
+          "blank": "Powinienem",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "powinien-should.2",
+          "fr": "Ola: Powinnam zadzwonić.",
+          "en": "Ola: I should call.",
+          "ex": "Ola: Powinnam zadzwonić.",
+          "exEn": "Ola: I should call.",
+          "note": "A female speaker uses powinnam.",
+          "blank": "Powinnam",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "powinien-should.3",
+          "fr": "Ona powinna zostać w domu.",
+          "en": "She should stay at home.",
+          "ex": "Ona powinna zostać w domu.",
+          "exEn": "She should stay at home.",
+          "note": "Powinna agrees with ona.",
+          "blank": "powinna",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "powinien-should.4",
+          "fr": "On powinien przeprosić.",
+          "en": "He should apologize.",
+          "ex": "On powinien przeprosić.",
+          "exEn": "He should apologize.",
+          "note": "Powinien agrees with on.",
+          "blank": "powinien",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "powinien-should.5",
+          "fr": "Dziecko powinno już spać.",
+          "en": "The child should be asleep already.",
+          "ex": "Dziecko powinno już spać.",
+          "exEn": "The child should be asleep already.",
+          "note": "Powinno agrees with dziecko.",
+          "blank": "powinno",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "powinien-should.6",
+          "fr": "Marek i Jan powinni wyjść wcześniej.",
+          "en": "Marek and Jan should leave earlier.",
+          "ex": "Marek i Jan powinni wyjść wcześniej.",
+          "exEn": "Marek and Jan should leave earlier.",
+          "note": "A male-personal group takes powinni.",
+          "blank": "powinni",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "powinien-should.7",
+          "fr": "Moje siostry powinny odpocząć.",
+          "en": "My sisters should rest.",
+          "ex": "Moje siostry powinny odpocząć.",
+          "exEn": "My sisters should rest.",
+          "note": "A group of women takes powinny.",
+          "blank": "powinny",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "powinien-should.8",
+          "fr": "Powinno się myć ręce.",
+          "en": "One should wash one's hands.",
+          "ex": "Powinno się myć ręce.",
+          "exEn": "One should wash one's hands.",
+          "note": "Powinno się gives general advice.",
+          "blank": "Powinno",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "powinien-should.9",
+          "fr": "Kasiu, powinnaś zjeść śniadanie.",
+          "en": "Kasia, you should have breakfast.",
+          "ex": "Kasiu, powinnaś zjeść śniadanie.",
+          "exEn": "Kasia, you should have breakfast.",
+          "note": "The form addresses one female person.",
+          "blank": "powinnaś",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "powinien-should.10",
+          "fr": "Tomku, powinieneś poczekać.",
+          "en": "Tomek, you should wait.",
+          "ex": "Tomku, powinieneś poczekać.",
+          "exEn": "Tomek, you should wait.",
+          "note": "The form addresses one male person.",
+          "blank": "powinieneś",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "powinien-should.p1",
+          "ask": "Anna speaks about herself. Choose the form for I should. ___ więcej spać.",
+          "fr": "___ więcej spać.",
+          "en": "Powinnam",
+          "options": [
+            "Powinienem",
+            "Powinnaś",
+            "Powinni"
+          ],
+          "ex": "Powinnam więcej spać.",
+          "exEn": "I should sleep more."
+        },
+        {
+          "id": "powinien-should.p2",
+          "ask": "Give general advice without naming a person. ___ się dużo pić.",
+          "fr": "___ się dużo pić.",
+          "en": "Powinno",
+          "options": [
+            "Powinna",
+            "Powinieneś",
+            "Powinienem"
+          ],
+          "ex": "Powinno się dużo pić.",
+          "exEn": "One should drink plenty."
+        },
+        {
+          "id": "powinien-should.p3",
+          "ask": "Choose the form for two sisters. Anna i Ewa ___ odpocząć.",
+          "fr": "Anna i Ewa ___ odpocząć.",
+          "en": "powinny",
+          "options": [
+            "powinni",
+            "powinna",
+            "powinien"
+          ],
+          "ex": "Anna i Ewa powinny odpocząć.",
+          "exEn": "Anna and Ewa should rest."
+        }
+      ]
+    },
+    {
+      "id": "adverbs-from-adjectives",
+      "level": "A2",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Describe how an action happens with an adverb, commonly ending in -o, -e or -ie. Compare szybki pociąg with jedzie szybko. Dobrze and źle have irregular comparatives lepiej and gorzej. An adverb does not agree with the person performing the action.",
+        "examples": [
+          {
+            "fr": "Ewa mówi cicho.",
+            "en": "Ewa speaks quietly.",
+            "note": "Cicho describes how she speaks."
+          },
+          {
+            "fr": "Jan chodzi szybko.",
+            "en": "Jan walks quickly.",
+            "note": "Szybki gives the adverb szybko."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Pisz wolno, proszę.",
+            "en": "Write slowly, please.",
+            "note": "Wolno describes the action."
+          }
+        ],
+        "commonMistake": "Do not use an adjective to describe how someone reads. Czyta dobrze describes the reading; dobra książka describes the book."
+      },
+      "items": [
+        {
+          "id": "adverbs-from-adjectives.1",
+          "fr": "Ewa mówi cicho.",
+          "en": "Ewa speaks quietly.",
+          "ex": "Ewa mówi cicho.",
+          "exEn": "Ewa speaks quietly.",
+          "note": "Cicho describes how she speaks.",
+          "blank": "cicho",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adverbs-from-adjectives.2",
+          "fr": "Jan chodzi szybko.",
+          "en": "Jan walks quickly.",
+          "ex": "Jan chodzi szybko.",
+          "exEn": "Jan walks quickly.",
+          "note": "Szybki gives the adverb szybko.",
+          "blank": "szybko",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adverbs-from-adjectives.3",
+          "fr": "Pisz wolno, proszę.",
+          "en": "Write slowly, please.",
+          "ex": "Pisz wolno, proszę.",
+          "exEn": "Write slowly, please.",
+          "note": "Wolno describes the action.",
+          "blank": "wolno",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adverbs-from-adjectives.4",
+          "fr": "Dziś czuję się dobrze.",
+          "en": "I feel well today.",
+          "ex": "Dziś czuję się dobrze.",
+          "exEn": "I feel well today.",
+          "note": "Dobrze is the adverb paired with dobry.",
+          "blank": "dobrze",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adverbs-from-adjectives.5",
+          "fr": "Źle słyszę, mów głośniej.",
+          "en": "I cannot hear well; speak louder.",
+          "ex": "Źle słyszę, mów głośniej.",
+          "exEn": "I cannot hear well; speak louder.",
+          "note": "Głośniej gives a comparison.",
+          "blank": "głośniej",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adverbs-from-adjectives.6",
+          "fr": "Ania czyta ładnie.",
+          "en": "Ania reads nicely.",
+          "ex": "Ania czyta ładnie.",
+          "exEn": "Ania reads nicely.",
+          "note": "Ładny gives ładnie.",
+          "blank": "ładnie",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adverbs-from-adjectives.7",
+          "fr": "Wczoraj czułam się gorzej.",
+          "en": "Yesterday I felt worse.",
+          "ex": "Wczoraj czułam się gorzej.",
+          "exEn": "Yesterday I felt worse.",
+          "note": "Gorzej compares źle.",
+          "blank": "gorzej",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adverbs-from-adjectives.8",
+          "fr": "Teraz widzę lepiej.",
+          "en": "I can see better now.",
+          "ex": "Teraz widzę lepiej.",
+          "exEn": "I can see better now.",
+          "note": "Lepiej compares dobrze.",
+          "blank": "lepiej",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adverbs-from-adjectives.9",
+          "fr": "Tu jest spokojnie.",
+          "en": "It is peaceful here.",
+          "ex": "Tu jest spokojnie.",
+          "exEn": "It is peaceful here.",
+          "note": "An adverb describes the general state.",
+          "blank": "spokojnie",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adverbs-from-adjectives.10",
+          "fr": "Nauczyciel mówi wyraźnie.",
+          "en": "The teacher speaks clearly.",
+          "ex": "Nauczyciel mówi wyraźnie.",
+          "exEn": "The teacher speaks clearly.",
+          "note": "Wyraźnie describes manner.",
+          "blank": "wyraźnie",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "adverbs-from-adjectives.p1",
+          "ask": "Choose the adverb from szybki. Pociąg jedzie ___.",
+          "fr": "Pociąg jedzie ___.",
+          "en": "szybko",
+          "options": [
+            "szybki",
+            "szybka",
+            "szybkie"
+          ],
+          "ex": "Pociąg jedzie szybko.",
+          "exEn": "The train goes fast."
+        },
+        {
+          "id": "adverbs-from-adjectives.p2",
+          "ask": "Choose the comparative of dobrze. Dziś czytam ___ niż wczoraj.",
+          "fr": "Dziś czytam ___ niż wczoraj.",
+          "en": "lepiej",
+          "options": [
+            "dobry",
+            "najlepszy",
+            "dobra"
+          ],
+          "ex": "Dziś czytam lepiej niż wczoraj.",
+          "exEn": "I read better today than yesterday."
+        },
+        {
+          "id": "adverbs-from-adjectives.p3",
+          "ask": "What does cicho describe in Jan mówi cicho?",
+          "fr": "Jan mówi cicho.",
+          "en": "how Jan speaks",
+          "options": [
+            "Jan’s age",
+            "the topic he discusses",
+            "the person he addresses"
+          ],
+          "ex": "Jan mówi cicho.",
+          "exEn": "Jan speaks quietly."
+        }
+      ]
+    },
+    {
+      "id": "ordinals-and-dates",
+      "level": "A2",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Use ordinal forms for order and dates. The day or event determines the case: dziś jest ósmy grudnia, but wracam ósmego grudnia. Learn oba and obie for both things and dwoje with dzieci. Years and birthday dates can be learned as whole spoken phrases.",
+        "examples": [
+          {
+            "fr": "Dziś jest pierwszy maja.",
+            "en": "Today is May first.",
+            "note": "A date stated as today's day takes pierwszy."
+          },
+          {
+            "fr": "Wracam pierwszego maja.",
+            "en": "I return on May first.",
+            "note": "The event date takes pierwszego."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Wyjeżdżam ósmego grudnia.",
+            "en": "I leave on December eighth.",
+            "note": "Month form grudnia follows the day."
+          }
+        ],
+        "commonMistake": "In a date the month remains genitive. Compare grudzień as a month name with ósmego grudnia for an event date."
+      },
+      "items": [
+        {
+          "id": "ordinals-and-dates.1",
+          "fr": "Dziś jest pierwszy maja.",
+          "en": "Today is May first.",
+          "ex": "Dziś jest pierwszy maja.",
+          "exEn": "Today is May first.",
+          "note": "A date stated as today's day takes pierwszy.",
+          "blank": "pierwszy",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ordinals-and-dates.2",
+          "fr": "Wracam pierwszego maja.",
+          "en": "I return on May first.",
+          "ex": "Wracam pierwszego maja.",
+          "exEn": "I return on May first.",
+          "note": "The event date takes pierwszego.",
+          "blank": "pierwszego",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ordinals-and-dates.3",
+          "fr": "Wyjeżdżam ósmego grudnia.",
+          "en": "I leave on December eighth.",
+          "ex": "Wyjeżdżam ósmego grudnia.",
+          "exEn": "I leave on December eighth.",
+          "note": "Month form grudnia follows the day.",
+          "blank": "grudnia",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ordinals-and-dates.4",
+          "fr": "To nasz drugi dzień tutaj.",
+          "en": "It is our second day here.",
+          "ex": "To nasz drugi dzień tutaj.",
+          "exEn": "It is our second day here.",
+          "note": "Drugi is an ordinal.",
+          "blank": "drugi",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ordinals-and-dates.5",
+          "fr": "Zajęcia są na trzecim piętrze.",
+          "en": "Classes are on the third floor.",
+          "ex": "Zajęcia są na trzecim piętrze.",
+          "exEn": "Classes are on the third floor.",
+          "note": "Stationary na takes trzecim.",
+          "blank": "trzecim",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ordinals-and-dates.6",
+          "fr": "Obie siostry mieszkają w Polsce.",
+          "en": "Both sisters live in Poland.",
+          "ex": "Obie siostry mieszkają w Polsce.",
+          "exEn": "Both sisters live in Poland.",
+          "note": "Obie goes with feminine sisters.",
+          "blank": "Obie",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ordinals-and-dates.7",
+          "fr": "Oba okna są zamknięte.",
+          "en": "Both windows are closed.",
+          "ex": "Oba okna są zamknięte.",
+          "exEn": "Both windows are closed.",
+          "note": "Oba goes with neuter windows.",
+          "blank": "Oba",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ordinals-and-dates.8",
+          "fr": "Obaj panowie znają drogę.",
+          "en": "Both gentlemen know the way.",
+          "ex": "Obaj panowie znają drogę.",
+          "exEn": "Both gentlemen know the way.",
+          "note": "Obaj goes with masculine-personal panowie.",
+          "blank": "Obaj",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ordinals-and-dates.9",
+          "fr": "Mam dwoje dzieci.",
+          "en": "I have two children.",
+          "ex": "Mam dwoje dzieci.",
+          "exEn": "I have two children.",
+          "note": "Use the collective dwoje with dzieci.",
+          "blank": "dwoje",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ordinals-and-dates.10",
+          "fr": "Przyjechali w dwa tysiące drugim roku.",
+          "en": "They arrived in the year 2002.",
+          "ex": "Przyjechali w dwa tysiące drugim roku.",
+          "exEn": "They arrived in the year 2002.",
+          "note": "The final part of this spoken year is an ordinal.",
+          "blank": "drugim",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "ordinals-and-dates.p1",
+          "ask": "Complete the EVENT date, “I am leaving on December eighth.” Wyjeżdżam ___ grudnia.",
+          "fr": "Wyjeżdżam ___ grudnia.",
+          "en": "ósmego",
+          "options": [
+            "ósmy",
+            "ósma",
+            "ósmym"
+          ],
+          "ex": "Wyjeżdżam ósmego grudnia.",
+          "exEn": "I am leaving on December eighth."
+        },
+        {
+          "id": "ordinals-and-dates.p2",
+          "ask": "Choose “both” for two sisters. ___ siostry pracują.",
+          "fr": "___ siostry pracują.",
+          "en": "Obie",
+          "options": [
+            "Oba",
+            "Obaj",
+            "Obu"
+          ],
+          "ex": "Obie siostry pracują.",
+          "exEn": "Both sisters work."
+        },
+        {
+          "id": "ordinals-and-dates.p3",
+          "ask": "Choose the standard collective numeral with dzieci. ___ dzieci czeka.",
+          "fr": "___ dzieci czeka.",
+          "en": "Dwoje",
+          "options": [
+            "Dwa",
+            "Dwie",
+            "Dwaj"
+          ],
+          "ex": "Dwoje dzieci czeka.",
+          "exEn": "Two children are waiting."
+        }
+      ]
+    },
+    {
+      "id": "shopping-money-vocab",
+      "level": "A2",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "At a shop, distinguish the price, the change after payment and the proof of purchase. You can ask about discounts, quantities and whether paying by phone is possible. Keep the unit with the price when comparing offers.",
+        "examples": [
+          {
+            "fr": "Czy jest promocja na kawę?",
+            "en": "Is coffee on special offer?",
+            "note": "Promocja can mean a special offer."
+          },
+          {
+            "fr": "Ile kosztuje kilogram jabłek?",
+            "en": "How much is a kilogram of apples?",
+            "note": "Kilogram gives the unit used for the price."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Poproszę pół kilo sera.",
+            "en": "I would like half a kilo of cheese.",
+            "note": "Pół kilo is common in speech."
+          }
+        ],
+        "commonMistake": "Promocja refers to a special offer here. Paragon is the receipt, while reszta can mean the change returned to you."
+      },
+      "items": [
+        {
+          "id": "shopping-money-vocab.1",
+          "fr": "Czy jest promocja na kawę?",
+          "en": "Is coffee on special offer?",
+          "ex": "Czy jest promocja na kawę?",
+          "exEn": "Is coffee on special offer?",
+          "note": "Promocja can mean a special offer.",
+          "blank": "promocja",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "shopping-money-vocab.2",
+          "fr": "Ile kosztuje kilogram jabłek?",
+          "en": "How much is a kilogram of apples?",
+          "ex": "Ile kosztuje kilogram jabłek?",
+          "exEn": "How much is a kilogram of apples?",
+          "note": "Kilogram gives the unit used for the price.",
+          "blank": "kilogram",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "shopping-money-vocab.3",
+          "fr": "Poproszę pół kilo sera.",
+          "en": "I would like half a kilo of cheese.",
+          "ex": "Poproszę pół kilo sera.",
+          "exEn": "I would like half a kilo of cheese.",
+          "note": "Pół kilo is common in speech.",
+          "blank": "kilo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "shopping-money-vocab.4",
+          "fr": "Czy mogę zapłacić telefonem?",
+          "en": "Can I pay with my phone?",
+          "ex": "Czy mogę zapłacić telefonem?",
+          "exEn": "Can I pay with my phone?",
+          "note": "Telefonem gives the payment method.",
+          "blank": "telefonem",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "shopping-money-vocab.5",
+          "fr": "Proszę zachować paragon.",
+          "en": "Please keep the receipt.",
+          "ex": "Proszę zachować paragon.",
+          "exEn": "Please keep the receipt.",
+          "note": "A paragon records the purchase.",
+          "blank": "paragon",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "shopping-money-vocab.6",
+          "fr": "Dostałam pięć złotych reszty.",
+          "en": "I received five złoty in change.",
+          "ex": "Dostałam pięć złotych reszty.",
+          "exEn": "I received five złoty in change.",
+          "note": "Reszta is the money returned.",
+          "blank": "reszty",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "shopping-money-vocab.7",
+          "fr": "Czy to cena za sztukę?",
+          "en": "Is that the price per item?",
+          "ex": "Czy to cena za sztukę?",
+          "exEn": "Is that the price per item?",
+          "note": "Cena is the price.",
+          "blank": "cena",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "shopping-money-vocab.8",
+          "fr": "Ta para jest tańsza.",
+          "en": "This pair is cheaper.",
+          "ex": "Ta para jest tańsza.",
+          "exEn": "This pair is cheaper.",
+          "note": "Tańsza compares the price.",
+          "blank": "tańsza",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "shopping-money-vocab.9",
+          "fr": "Chciałbym zwrócić te buty.",
+          "en": "I would like to return these shoes.",
+          "ex": "Chciałbym zwrócić te buty.",
+          "exEn": "I would like to return these shoes.",
+          "note": "Zwrócić means return the goods.",
+          "blank": "zwrócić",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "shopping-money-vocab.10",
+          "fr": "Stoję w kolejce do kasy.",
+          "en": "I am standing in line for the checkout.",
+          "ex": "Stoję w kolejce do kasy.",
+          "exEn": "I am standing in line for the checkout.",
+          "note": "Kolejka is a queue.",
+          "blank": "kolejce",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "shopping-money-vocab.p1",
+          "ask": "Which do you keep as proof that you bought something?",
+          "fr": "shop",
+          "en": "paragon",
+          "options": [
+            "reszta",
+            "cena",
+            "kolejka"
+          ],
+          "ex": "Mam paragon z wczoraj.",
+          "exEn": "I have yesterday's receipt."
+        },
+        {
+          "id": "shopping-money-vocab.p2",
+          "ask": "You paid twenty for an item costing sixteen. What do the remaining four złoty represent?",
+          "fr": "20 zł − 16 zł",
+          "en": "reszta",
+          "options": [
+            "promocja",
+            "sztuka",
+            "cena całej rzeczy"
+          ],
+          "ex": "Dostaję cztery złote reszty.",
+          "exEn": "I get four złoty in change."
+        },
+        {
+          "id": "shopping-money-vocab.p3",
+          "ask": "What does cena za sztukę mean?",
+          "fr": "cena za sztukę",
+          "en": "price per individual item",
+          "options": [
+            "price per kilogram",
+            "price for all items together",
+            "cash only"
+          ],
+          "ex": "To cena za sztukę.",
+          "exEn": "That is the price per item."
+        }
+      ]
+    },
+    {
+      "id": "travel-transport-vocab",
+      "level": "A2",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "Travel information tells you where a train leaves, whether it is delayed, and whether you must change services. A peron is a platform and a tor is a track. Check which number the announcement gives before relaying it.",
+        "examples": [
+          {
+            "fr": "Pociąg odjeżdża z peronu drugiego.",
+            "en": "The train departs from platform two.",
+            "note": "Peron refers to the platform."
+          },
+          {
+            "fr": "Na którym torze stoi pociąg?",
+            "en": "Which track is the train on?",
+            "note": "Tor is the track."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Mamy dziesięć minut opóźnienia.",
+            "en": "We are ten minutes late.",
+            "note": "Opóźnienie reports a delay."
+          }
+        ],
+        "commonMistake": "Peron and tor are different labels. An announcement can give both a platform number and a track number."
+      },
+      "items": [
+        {
+          "id": "travel-transport-vocab.1",
+          "fr": "Pociąg odjeżdża z peronu drugiego.",
+          "en": "The train departs from platform two.",
+          "ex": "Pociąg odjeżdża z peronu drugiego.",
+          "exEn": "The train departs from platform two.",
+          "note": "Peron refers to the platform.",
+          "blank": "peronu",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "travel-transport-vocab.2",
+          "fr": "Na którym torze stoi pociąg?",
+          "en": "Which track is the train on?",
+          "ex": "Na którym torze stoi pociąg?",
+          "exEn": "Which track is the train on?",
+          "note": "Tor is the track.",
+          "blank": "torze",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "travel-transport-vocab.3",
+          "fr": "Mamy dziesięć minut opóźnienia.",
+          "en": "We are ten minutes late.",
+          "ex": "Mamy dziesięć minut opóźnienia.",
+          "exEn": "We are ten minutes late.",
+          "note": "Opóźnienie reports a delay.",
+          "blank": "opóźnienia",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "travel-transport-vocab.4",
+          "fr": "Mam bilet w aplikacji.",
+          "en": "My ticket is in the app.",
+          "ex": "Mam bilet w aplikacji.",
+          "exEn": "My ticket is in the app.",
+          "note": "Aplikacja may hold an electronic ticket.",
+          "blank": "aplikacji",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "travel-transport-vocab.5",
+          "fr": "Przesiadam się na autobus.",
+          "en": "I am changing to a bus.",
+          "ex": "Przesiadam się na autobus.",
+          "exEn": "I am changing to a bus.",
+          "note": "Przesiadać się means to change vehicles.",
+          "blank": "autobus",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "travel-transport-vocab.6",
+          "fr": "Czy to bilet powrotny?",
+          "en": "Is this a return ticket?",
+          "ex": "Czy to bilet powrotny?",
+          "exEn": "Is this a return ticket?",
+          "note": "Powrotny concerns the journey back.",
+          "blank": "powrotny",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "travel-transport-vocab.7",
+          "fr": "Bilet w jedną stronę, proszę.",
+          "en": "A one-way ticket, please.",
+          "ex": "Bilet w jedną stronę, proszę.",
+          "exEn": "A one-way ticket, please.",
+          "note": "W jedną stronę specifies one way.",
+          "blank": "stronę",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "travel-transport-vocab.8",
+          "fr": "Gdzie jest kasa biletowa?",
+          "en": "Where is the ticket office?",
+          "ex": "Gdzie jest kasa biletowa?",
+          "exEn": "Where is the ticket office?",
+          "note": "Kasa biletowa sells tickets.",
+          "blank": "kasa",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "travel-transport-vocab.9",
+          "fr": "Nasz lot jest odwołany.",
+          "en": "Our flight is cancelled.",
+          "ex": "Nasz lot jest odwołany.",
+          "exEn": "Our flight is cancelled.",
+          "note": "Odwołany is different from delayed.",
+          "blank": "odwołany",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "travel-transport-vocab.10",
+          "fr": "Słucham komunikatu na dworcu.",
+          "en": "I am listening to the station announcement.",
+          "ex": "Słucham komunikatu na dworcu.",
+          "exEn": "I am listening to the station announcement.",
+          "note": "Komunikat is an announcement.",
+          "blank": "komunikatu",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "travel-transport-vocab.p1",
+          "ask": "The announcement says opóźnienie: 15 minut. What does that mean?",
+          "fr": "opóźnienie: 15 minut",
+          "en": "the service is fifteen minutes late",
+          "options": [
+            "the service is cancelled",
+            "the ticket lasts fifteen days",
+            "platform fifteen"
+          ],
+          "ex": "Pociąg ma piętnaście minut opóźnienia.",
+          "exEn": "The train is fifteen minutes late."
+        },
+        {
+          "id": "travel-transport-vocab.p2",
+          "ask": "Which ticket takes you only in one direction?",
+          "fr": "ticket",
+          "en": "bilet w jedną stronę",
+          "options": [
+            "bilet powrotny",
+            "bilet tam i z powrotem",
+            "karta na cały miesiąc"
+          ],
+          "ex": "Chcę bilet w jedną stronę.",
+          "exEn": "I want a one-way ticket."
+        },
+        {
+          "id": "travel-transport-vocab.p3",
+          "ask": "What action is needed if Musimy się przesiąść?",
+          "fr": "Musimy się przesiąść.",
+          "en": "change to another service",
+          "options": [
+            "buy a return ticket",
+            "leave our luggage behind",
+            "wait until tomorrow"
+          ],
+          "ex": "Musimy się przesiąść w Łodzi.",
+          "exEn": "We must change in Łódź."
+        }
+      ]
+    },
+    {
+      "id": "health-vocab",
+      "level": "A2",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "Describe a symptom with boleć and the person affected, or use czuję się to say how you feel. Ask for a visit or a prescription if appropriate. Distinguish the symptom from the item or service you need.",
+        "examples": [
+          {
+            "fr": "Mam gorączkę od wczoraj.",
+            "en": "I have had a fever since yesterday.",
+            "note": "Gorączka is fever."
+          },
+          {
+            "fr": "Męczy mnie kaszel.",
+            "en": "I am troubled by a cough.",
+            "note": "Kaszel means cough."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Bolą mnie kolana.",
+            "en": "My knees hurt.",
+            "note": "Plural knees take bolą."
+          }
+        ],
+        "commonMistake": "With boli mnie głowa the head is the grammatical subject. Two painful knees take bolą, even when only one person is affected."
+      },
+      "items": [
+        {
+          "id": "health-vocab.1",
+          "fr": "Mam gorączkę od wczoraj.",
+          "en": "I have had a fever since yesterday.",
+          "ex": "Mam gorączkę od wczoraj.",
+          "exEn": "I have had a fever since yesterday.",
+          "note": "Gorączka is fever.",
+          "blank": "gorączkę",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "health-vocab.2",
+          "fr": "Męczy mnie kaszel.",
+          "en": "I am troubled by a cough.",
+          "ex": "Męczy mnie kaszel.",
+          "exEn": "I am troubled by a cough.",
+          "note": "Kaszel means cough.",
+          "blank": "kaszel",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "health-vocab.3",
+          "fr": "Bolą mnie kolana.",
+          "en": "My knees hurt.",
+          "ex": "Bolą mnie kolana.",
+          "exEn": "My knees hurt.",
+          "note": "Plural knees take bolą.",
+          "blank": "kolana",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "health-vocab.4",
+          "fr": "Boli mnie gardło.",
+          "en": "I have a sore throat.",
+          "ex": "Boli mnie gardło.",
+          "exEn": "I have a sore throat.",
+          "note": "Gardło refers to the throat.",
+          "blank": "gardło",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "health-vocab.5",
+          "fr": "Czuję się dziś słabo.",
+          "en": "I feel weak today.",
+          "ex": "Czuję się dziś słabo.",
+          "exEn": "I feel weak today.",
+          "note": "Słabo describes how you feel.",
+          "blank": "słabo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "health-vocab.6",
+          "fr": "Chcę umówić wizytę.",
+          "en": "I want to make a medical appointment.",
+          "ex": "Chcę umówić wizytę.",
+          "exEn": "I want to make a medical appointment.",
+          "note": "Umówić wizytę arranges the visit.",
+          "blank": "wizytę",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "health-vocab.7",
+          "fr": "Myślę, że jestem chory.",
+          "en": "I think I am ill, says a man.",
+          "ex": "Myślę, że jestem chory.",
+          "exEn": "I think I am ill, says a man.",
+          "note": "Chory is masculine.",
+          "blank": "chory",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "health-vocab.8",
+          "fr": "Lekarz wypisał receptę.",
+          "en": "The doctor wrote a prescription.",
+          "ex": "Lekarz wypisał receptę.",
+          "exEn": "The doctor wrote a prescription.",
+          "note": "Recepta is a prescription.",
+          "blank": "receptę",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "health-vocab.9",
+          "fr": "Kupuję lek w aptece.",
+          "en": "I am buying medicine at the pharmacy.",
+          "ex": "Kupuję lek w aptece.",
+          "exEn": "I am buying medicine at the pharmacy.",
+          "note": "Lek means a medicine.",
+          "blank": "lek",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "health-vocab.10",
+          "fr": "Muszę odpocząć w domu.",
+          "en": "I need to rest at home.",
+          "ex": "Muszę odpocząć w domu.",
+          "exEn": "I need to rest at home.",
+          "note": "Odpocząć means to rest.",
+          "blank": "odpocząć",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "health-vocab.p1",
+          "ask": "Which is a symptom described by Mam kaszel?",
+          "fr": "Mam kaszel.",
+          "en": "a cough",
+          "options": [
+            "fever",
+            "a stomach ache",
+            "a sore knee"
+          ],
+          "ex": "Mam kaszel.",
+          "exEn": "I have a cough."
+        },
+        {
+          "id": "health-vocab.p2",
+          "ask": "Which form agrees with plural uszy? ___ mnie uszy.",
+          "fr": "___ mnie uszy.",
+          "en": "Bolą",
+          "options": [
+            "Boli",
+            "Bolisz",
+            "Bolę"
+          ],
+          "ex": "Bolą mnie uszy.",
+          "exEn": "My ears hurt."
+        },
+        {
+          "id": "health-vocab.p3",
+          "ask": "What did the doctor write if she says To recepta?",
+          "fr": "To recepta.",
+          "en": "a prescription",
+          "options": [
+            "a receipt for groceries",
+            "a bus timetable",
+            "an address label"
+          ],
+          "ex": "To recepta na lek.",
+          "exEn": "It is a prescription for medicine."
+        }
+      ]
+    },
+    {
+      "id": "daily-routine-vocab",
+      "level": "A2",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "Tell the order of your day with najpierw, potem and wieczorem. Learn whether a routine verb includes się, as in budzę się and ubieram się, or takes an object without it, as in myję zęby.",
+        "examples": [
+          {
+            "fr": "Budzę się o siódmej.",
+            "en": "I wake up at seven.",
+            "note": "Budzić się describes waking up."
+          },
+          {
+            "fr": "Potem wstaję z łóżka.",
+            "en": "Then I get out of bed.",
+            "note": "Wstawać means to get up."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Rano myję zęby.",
+            "en": "I brush my teeth in the morning.",
+            "note": "Myć zęby names this routine in Polish."
+          }
+        ],
+        "commonMistake": "Myję się means I wash myself. When naming the object in myję ręce or myję zęby, use the ordinary verb and the body part."
+      },
+      "items": [
+        {
+          "id": "daily-routine-vocab.1",
+          "fr": "Budzę się o siódmej.",
+          "en": "I wake up at seven.",
+          "ex": "Budzę się o siódmej.",
+          "exEn": "I wake up at seven.",
+          "note": "Budzić się describes waking up.",
+          "blank": "Budzę",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "daily-routine-vocab.2",
+          "fr": "Potem wstaję z łóżka.",
+          "en": "Then I get out of bed.",
+          "ex": "Potem wstaję z łóżka.",
+          "exEn": "Then I get out of bed.",
+          "note": "Wstawać means to get up.",
+          "blank": "wstaję",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "daily-routine-vocab.3",
+          "fr": "Rano myję zęby.",
+          "en": "I brush my teeth in the morning.",
+          "ex": "Rano myję zęby.",
+          "exEn": "I brush my teeth in the morning.",
+          "note": "Myć zęby names this routine in Polish.",
+          "blank": "myję",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "daily-routine-vocab.4",
+          "fr": "Szybko się ubieram.",
+          "en": "I get dressed quickly.",
+          "ex": "Szybko się ubieram.",
+          "exEn": "I get dressed quickly.",
+          "note": "Ubierać się is reflexive.",
+          "blank": "ubieram",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "daily-routine-vocab.5",
+          "fr": "Przygotowuję śniadanie dla dzieci.",
+          "en": "I prepare breakfast for the children.",
+          "ex": "Przygotowuję śniadanie dla dzieci.",
+          "exEn": "I prepare breakfast for the children.",
+          "note": "Śniadanie is breakfast.",
+          "blank": "śniadanie",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "daily-routine-vocab.6",
+          "fr": "Wychodzę do pracy o ósmej.",
+          "en": "I leave for work at eight.",
+          "ex": "Wychodzę do pracy o ósmej.",
+          "exEn": "I leave for work at eight.",
+          "note": "Wychodzić describes leaving.",
+          "blank": "Wychodzę",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "daily-routine-vocab.7",
+          "fr": "Po pracy robię zakupy.",
+          "en": "I do the shopping after work.",
+          "ex": "Po pracy robię zakupy.",
+          "exEn": "I do the shopping after work.",
+          "note": "Robić zakupy is the usual collocation.",
+          "blank": "zakupy",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "daily-routine-vocab.8",
+          "fr": "Wieczorem biorę prysznic.",
+          "en": "I take a shower in the evening.",
+          "ex": "Wieczorem biorę prysznic.",
+          "exEn": "I take a shower in the evening.",
+          "note": "Brać prysznic means to shower.",
+          "blank": "prysznic",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "daily-routine-vocab.9",
+          "fr": "Kładę się spać około dziesiątej.",
+          "en": "I go to bed at about ten.",
+          "ex": "Kładę się spać około dziesiątej.",
+          "exEn": "I go to bed at about ten.",
+          "note": "Kłaść się spać marks bedtime.",
+          "blank": "Kładę",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "daily-routine-vocab.10",
+          "fr": "W weekend odpoczywam dłużej.",
+          "en": "At the weekend I rest longer.",
+          "ex": "W weekend odpoczywam dłużej.",
+          "exEn": "At the weekend I rest longer.",
+          "note": "Odpoczywać describes resting.",
+          "blank": "odpoczywam",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "daily-routine-vocab.p1",
+          "ask": "What happens in Budzę się o szóstej?",
+          "fr": "Budzę się o szóstej.",
+          "en": "I wake up at six",
+          "options": [
+            "I get dressed at six",
+            "I fall asleep at six",
+            "I eat at six"
+          ],
+          "ex": "Budzę się o szóstej.",
+          "exEn": "I wake up at six."
+        },
+        {
+          "id": "daily-routine-vocab.p2",
+          "ask": "Which is the ordinary phrase for brushing your teeth?",
+          "fr": "morning routine",
+          "en": "myję zęby",
+          "options": [
+            "myję włosy",
+            "myję ręce",
+            "ubieram się"
+          ],
+          "ex": "Myję zęby po śniadaniu.",
+          "exEn": "I brush my teeth after breakfast."
+        },
+        {
+          "id": "daily-routine-vocab.p3",
+          "ask": "Which action normally ends the waking day?",
+          "fr": "daily routine",
+          "en": "kładę się spać",
+          "options": [
+            "wstaję",
+            "jem śniadanie",
+            "wychodzę rano"
+          ],
+          "ex": "Już kładę się spać.",
+          "exEn": "I am going to bed now."
+        }
+      ]
+    },
+    {
+      "id": "leisure-sports-vocab",
+      "level": "A2",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "Talk about free time by naming the activity and its usual verb. Use grać w for a game or team sport but grać na with an instrument. Other common plans are a walk, a trip to the cinema or a visit to a garden allotment.",
+        "examples": [
+          {
+            "fr": "Gram w siatkówkę z koleżankami.",
+            "en": "I play volleyball with my friends.",
+            "note": "Siatkówka is volleyball."
+          },
+          {
+            "fr": "Oni grają w piłkę nożną.",
+            "en": "They are playing football.",
+            "note": "Piłka nożna is football."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Lubię grać na gitarze.",
+            "en": "I like playing the guitar.",
+            "note": "The instrument follows na."
+          }
+        ],
+        "commonMistake": "Piłka nożna is football and siatkówka is volleyball. Do not use the instrument phrase grać na before these sports."
+      },
+      "items": [
+        {
+          "id": "leisure-sports-vocab.1",
+          "fr": "Gram w siatkówkę z koleżankami.",
+          "en": "I play volleyball with my friends.",
+          "ex": "Gram w siatkówkę z koleżankami.",
+          "exEn": "I play volleyball with my friends.",
+          "note": "Siatkówka is volleyball.",
+          "blank": "siatkówkę",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "leisure-sports-vocab.2",
+          "fr": "Oni grają w piłkę nożną.",
+          "en": "They are playing football.",
+          "ex": "Oni grają w piłkę nożną.",
+          "exEn": "They are playing football.",
+          "note": "Piłka nożna is football.",
+          "blank": "nożną",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "leisure-sports-vocab.3",
+          "fr": "Lubię grać na gitarze.",
+          "en": "I like playing the guitar.",
+          "ex": "Lubię grać na gitarze.",
+          "exEn": "I like playing the guitar.",
+          "note": "The instrument follows na.",
+          "blank": "gitarze",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "leisure-sports-vocab.4",
+          "fr": "W niedzielę jedziemy na działkę.",
+          "en": "On Sunday we are going to the allotment.",
+          "ex": "W niedzielę jedziemy na działkę.",
+          "exEn": "On Sunday we are going to the allotment.",
+          "note": "Działka can name a recreational garden plot.",
+          "blank": "działkę",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "leisure-sports-vocab.5",
+          "fr": "Idę z bratem na mecz.",
+          "en": "I am going to a match with my brother.",
+          "ex": "Idę z bratem na mecz.",
+          "exEn": "I am going to a match with my brother.",
+          "note": "Mecz is a match.",
+          "blank": "mecz",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "leisure-sports-vocab.6",
+          "fr": "Dziś mam trening.",
+          "en": "I have training today.",
+          "ex": "Dziś mam trening.",
+          "exEn": "I have training today.",
+          "note": "Trening is a training session.",
+          "blank": "trening",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "leisure-sports-vocab.7",
+          "fr": "Wieczorem idziemy do kina.",
+          "en": "We are going to the cinema this evening.",
+          "ex": "Wieczorem idziemy do kina.",
+          "exEn": "We are going to the cinema this evening.",
+          "note": "Do kina gives the outing.",
+          "blank": "kina",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "leisure-sports-vocab.8",
+          "fr": "Czy lubisz pływać w jeziorze?",
+          "en": "Do you enjoy swimming in the lake?",
+          "ex": "Czy lubisz pływać w jeziorze?",
+          "exEn": "Do you enjoy swimming in the lake?",
+          "note": "Pływać describes swimming.",
+          "blank": "pływać",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "leisure-sports-vocab.9",
+          "fr": "Wolny czas spędzam na rowerze.",
+          "en": "I spend my free time cycling.",
+          "ex": "Wolny czas spędzam na rowerze.",
+          "exEn": "I spend my free time cycling.",
+          "note": "Na rowerze identifies cycling.",
+          "blank": "rowerze",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "leisure-sports-vocab.10",
+          "fr": "Nasza drużyna wygrała mecz.",
+          "en": "Our team won the match.",
+          "ex": "Nasza drużyna wygrała mecz.",
+          "exEn": "Our team won the match.",
+          "note": "Drużyna means team.",
+          "blank": "drużyna",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "leisure-sports-vocab.p1",
+          "ask": "Which sport is siatkówka?",
+          "fr": "siatkówka",
+          "en": "volleyball",
+          "options": [
+            "football",
+            "swimming",
+            "tennis"
+          ],
+          "ex": "W sobotę gramy w siatkówkę.",
+          "exEn": "On Saturday we play volleyball."
+        },
+        {
+          "id": "leisure-sports-vocab.p2",
+          "ask": "Which phrase names playing an instrument?",
+          "fr": "leisure",
+          "en": "grać na pianinie",
+          "options": [
+            "grać w piłkę",
+            "grać w szachy",
+            "grać w siatkówkę"
+          ],
+          "ex": "Ola lubi grać na pianinie.",
+          "exEn": "Ola likes playing the piano."
+        },
+        {
+          "id": "leisure-sports-vocab.p3",
+          "ask": "What are you going to watch in Idziemy na mecz?",
+          "fr": "Idziemy na mecz.",
+          "en": "a match",
+          "options": [
+            "a museum exhibition",
+            "a film at home",
+            "a concert"
+          ],
+          "ex": "Idziemy na mecz.",
+          "exEn": "We are going to a match."
         }
       ]
     }

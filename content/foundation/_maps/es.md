@@ -1,4 +1,4 @@
-<!-- Source commit: a944b49147553693990e89ca92b7fe14ae762da1; path: docs/curriculum/es.md -->
+<!-- Source commit: e88933bdc7e328dbf73e7a464f3a3d930e5593fa; path: docs/curriculum/es.md -->
 # Spanish (es): concept map, A1 to C2
 
 **Status:** proposal for owner review, 7 December 2026. Documents only; nothing here changes
@@ -15,6 +15,13 @@ A2 `prepositional-pronouns`, `preposition-plus-infinitive`, `quantifiers`, `pero
 `adjective-position-meaning`, `confusable-verb-pairs`; B2 `causative-hacer-dejar`. Their levels
 are [I] *(judgement)*, to be checked with the rest against the PCIC Gramática inventory
 (Judgement call 1). The map now has 243 concepts.
+
+**Changes, 2026-12-09 (evidence pass, `docs/curriculum/reviews/es.md`).** The PCIC Gramática
+inventory C1–C2 and the Pronunciación y prosodia inventories were read, and the Source cells of
+the grammar and pronunciation rows were retagged item by item: confirmed placements now carry
+[V] with the section number, placements the inventory contradicts keep the map level by
+*(judgement)* and state the PCIC level. No concept id and no level was changed; still 243
+concepts.
 
 **Changes, 2026-12-09 (review resolution, `docs/curriculum/reviews/es.md`).** The PCIC Gramática
 inventories A1–A2 and B1–B2 were read and the grammar rows checked against their level columns;
@@ -68,9 +75,19 @@ Spanish itself). Contrast notes are in the section of that name.
   imperfect (9.2.2) and perfect (9.2.3) subjunctive at B2; "Leísmo de persona" at B2. Rows citing
   these now carry [V]; where this map departs from them (`stem-changing-verbs`,
   `irregular-yo-forms`, `estar-gerund-progressive` at A1, `futuro-simple` at A2,
-  `leismo-recognition` at B1) the row says *(judgement)* and states the PCIC level. **Not
-  verified:** every other PCIC placement below (other Gramática rows, and all rows citing the
-  Funciones, Nociones, Pronunciación and other inventories) is from knowledge, tagged [I].
+  `leismo-recognition` at B1) the row says *(judgement)* and states the PCIC level. **Evidence
+  pass, 2026-12-09:** the Gramática inventory C1–C2
+  (https://cvc.cervantes.es/ensenanza/biblioteca_ele/plan_curricular/niveles/02_gramatica_inventario_c1-c2.htm)
+  and the Pronunciación y prosodia inventories A1–A2, B1–B2 and C1–C2
+  (https://cvc.cervantes.es/ensenanza/biblioteca_ele/plan_curricular/niveles/03_pronunciacion_inventario_a1-a2.htm,
+  `..._b1-b2.htm`, `..._c1-c2.htm`) were read as well, and the Gramática and Pronunciación rows
+  below were checked item by item against them (`reviews/es.md`, section "Evidence pass"). The
+  Pronunciación inventories band two levels together (A1–A2, B1–B2, C1–C2), so they confirm the
+  band but not the A1 against A2 split inside it. **Not verified:** the Gramática rows for which
+  the inventory has no matching item (for example `tener-expressions`, `basic-prepositions`,
+  `saber-vs-conocer`, `causative-hacer-dejar`, `cleft-sentences`, `word-building`,
+  `diminutives-ito`), and every row citing the Funciones, Nociones, Ortografía and other
+  inventories, remain from knowledge, tagged [I].
 - **NGLE:** RAE and ASALE, *Nueva gramática de la lengua española* (2009), for terminology
   and the description of each construction; chapter numbers are from memory [I].
 - **OLE:** RAE and ASALE, *Ortografía de la lengua española* (2010), for the alphabet, the
@@ -131,29 +148,29 @@ surnames on forms and the 24-hour clock in timetables.
 
 | Id | Category | What it covers | Prerequisites | Source |
 |---|---|---|---|---|
-| `noun-gender` | grammar | Every noun is masculine or feminine; the -o and -a tendency, frequent exceptions, and el before feminine nouns with stressed initial a- | — | PCIC Gramática A1 [I]; NGLE ch. 2 [I] |
-| `plural-formation` | grammar | Plural -s after a vowel and -es after a consonant, z becoming c before -es, and written accents gained or lost in the plural | `noun-gender` | PCIC Gramática A1 [I]; OLE [I] |
-| `definite-articles` | grammar | The four definite articles, their use for things in general and for things liked, and with titles when speaking about someone | `noun-gender`, `plural-formation` | PCIC Gramática A1 [I] |
-| `indefinite-articles` | grammar | The indefinite articles, and no article with an unqualified job, nationality or religion after ser | `noun-gender`, `plural-formation` | PCIC Gramática A1 [I] |
-| `subject-pronouns` | grammar | The subject pronouns, with usted and ustedes taught (vosotros and vos are shown for recognition) | — | PCIC Gramática A1 [I]; DPD *vos*, *vosotros* [I] |
+| `noun-gender` | grammar | Every noun is masculine or feminine; the -o and -a tendency, frequent exceptions, and el before feminine nouns with stressed initial a- | — | PCIC Gramática A1 (1.2) [V, PCIC Gramática A1–A2 inventory, cvc.cervantes.es, read 2026-12-09]; NGLE ch. 2 [I] |
+| `plural-formation` | grammar | Plural -s after a vowel and -es after a consonant, z becoming c before -es, and written accents gained or lost in the plural | `noun-gender` | PCIC Gramática A1 (1.3) [V, PCIC Gramática A1–A2 inventory, cvc.cervantes.es, read 2026-12-09]; OLE [I] |
+| `definite-articles` | grammar | The four definite articles, their use for things in general and for things liked, and with titles when speaking about someone | `noun-gender`, `plural-formation` | PCIC Gramática A1 (3.1) [V, PCIC Gramática A1–A2 inventory, cvc.cervantes.es, read 2026-12-09] |
+| `indefinite-articles` | grammar | The indefinite articles, and no article with an unqualified job, nationality or religion after ser | `noun-gender`, `plural-formation` | PCIC Gramática A1 (3.2) [V, PCIC Gramática A1–A2 inventory, cvc.cervantes.es, read 2026-12-09] |
+| `subject-pronouns` | grammar | The subject pronouns, with usted and ustedes taught (vosotros and vos are shown for recognition) | — | PCIC Gramática A1 (7.1.1) [V, PCIC Gramática A1–A2 inventory, cvc.cervantes.es, read 2026-12-09]; DPD *vos*, *vosotros* [I] |
 | `present-ar-er-ir` | grammar | The three regular present-tense conjugations, with the ustedes form as the plural you | `subject-pronouns` | PCIC Gramática A1 (9.1.1) [V, PCIC Gramática A1–A2 inventory, cvc.cervantes.es, read 2026-12-09] |
 | `subject-pronoun-dropping` | grammar | The verb ending shows the subject, so pronouns are dropped unless needed for contrast, emphasis or to resolve usted and él | `present-ar-er-ir` | NGLE ch. 33 [I] |
-| `ser-vs-estar` | grammar | The forms of both verbs for to be, and the A1 choice: ser for identity, origin, job and characteristics; estar for location and current state | `subject-pronouns` | PCIC Gramática A1 [I]; NGLE ch. 37 [I] |
-| `hay-existential` | grammar | Hay for what exists, with an indefinite article, a number or no article, against estar with a definite noun for where a known thing is | `indefinite-articles`, `ser-vs-estar` | PCIC Gramática A1 [I] |
+| `ser-vs-estar` | grammar | The forms of both verbs for to be, and the A1 choice: ser for identity, origin, job and characteristics; estar for location and current state | `subject-pronouns` | PCIC Gramática A1 (12.1, ser and estar without an adjective; with adjectives A2, change of meaning B2) [V, PCIC Gramática A1–A2 and B1–B2 inventories, cvc.cervantes.es, read 2026-12-09]; NGLE ch. 37 [I] |
+| `hay-existential` | grammar | Hay for what exists, with an indefinite article, a number or no article, against estar with a definite noun for where a known thing is | `indefinite-articles`, `ser-vs-estar` | PCIC Gramática A1 (13.3, impersonal haber) [V, PCIC Gramática A1–A2 inventory, cvc.cervantes.es, read 2026-12-09] |
 | `tener-expressions` | grammar | Tener for possession, age, hunger, thirst, heat, cold, fear and being in a hurry, where English and French differ | `present-ar-er-ir` | PCIC Gramática A1 [I] |
 | `stem-changing-verbs` | grammar | Present-tense e to ie, o to ue and e to i in stressed stems, with the nosotros (and vosotros) forms unchanged | `present-ar-er-ir` | PCIC Gramática A2 (9.1.1) [V, PCIC Gramática A1–A2 inventory, cvc.cervantes.es, read 2026-12-09]; A1 placement *(judgement)* |
 | `irregular-yo-forms` | grammar | Verbs irregular only in the yo form (the -go and -zco verbs, *sé*, *doy*, *veo*) and the fully irregular ir | `present-ar-er-ir` | PCIC Gramática: ir A1, saber, dar and the frequent irregularities A2 (9.1.1) [V, PCIC Gramática A1–A2 inventory, cvc.cervantes.es, read 2026-12-09]; A1 placement *(judgement)* |
-| `querer-poder-infinitive` | grammar | Wanting, being able and needing to do something: a conjugated verb followed by an infinitive | `stem-changing-verbs` | PCIC Gramática A1 [I] |
-| `ir-a-future` | grammar | The near future with ir a plus infinitive: the everyday way to talk about plans | `irregular-yo-forms`, `basic-prepositions` | PCIC Gramática A1 [I] |
+| `querer-poder-infinitive` | grammar | Wanting, being able and needing to do something: a conjugated verb followed by an infinitive | `stem-changing-verbs` | PCIC Gramática: querer + infinitive A1 (9.4.1, 15.1.1), poder + infinitive A2 (12.1) [V, PCIC Gramática A1–A2 inventory, cvc.cervantes.es, read 2026-12-09]; A1 placement of poder *(judgement)* |
+| `ir-a-future` | grammar | The near future with ir a plus infinitive: the everyday way to talk about plans | `irregular-yo-forms`, `basic-prepositions` | PCIC Gramática A2 (12.1, ir a; 9.1.1, programmed future with the present) [V, PCIC Gramática A1–A2 inventory, cvc.cervantes.es, read 2026-12-09]; A1 placement *(judgement)* |
 | `estar-gerund-progressive` | grammar | The progressive for an action in progress now, with regular and common irregular gerunds; not used for future plans | `ser-vs-estar` | PCIC Gramática A2 (9.4.2) [V, PCIC Gramática A1–A2 inventory, cvc.cervantes.es, read 2026-12-09]; A1 placement *(judgement)* |
-| `gustar-type-verbs` | grammar | The thing liked is the subject and the person an indirect object (*me*, *te*, *le*, *nos*, *les*); also encantar and interesar | `present-ar-er-ir`, `definite-articles` | PCIC Gramática A1 [I]; NGLE ch. 35 [I] |
-| `negation-no` | grammar | No placed before the verb and before any object pronoun; short negative answers | `present-ar-er-ir` | PCIC Gramática A1 [I] |
-| `question-words` | grammar | Yes/no questions with no inversion needed, question words with their written accent, cuánto agreement, and qué vs cuál | `present-ar-er-ir` | PCIC Gramática A1 [I]; OLE (diacritic accent) [I] |
-| `adjective-agreement` | grammar | Adjectives agree in gender and number and usually follow the noun; adjectives with one form for both genders | `noun-gender`, `plural-formation` | PCIC Gramática A1 [I] |
-| `possessive-adjectives` | grammar | *Mi*, *tu*, *su*, *nuestro* and plurals; agreement with the thing owned, and the ambiguity of *su* | `noun-gender` | PCIC Gramática A1 [I] |
-| `demonstratives` | grammar | Este, ese and aquel and their forms: a three-way distance system, plus the neuter esto, eso, aquello | `noun-gender` | PCIC Gramática A1 [I] |
+| `gustar-type-verbs` | grammar | The thing liked is the subject and the person an indirect object (*me*, *te*, *le*, *nos*, *les*); also encantar and interesar | `present-ar-er-ir`, `definite-articles` | PCIC Gramática A1 (12.1 and 7.1.3, gustar) [V, PCIC Gramática A1–A2 inventory, cvc.cervantes.es, read 2026-12-09]; NGLE ch. 35 [I] |
+| `negation-no` | grammar | No placed before the verb and before any object pronoun; short negative answers | `present-ar-er-ir` | PCIC Gramática A1 (13.3) [V, PCIC Gramática A1–A2 inventory, cvc.cervantes.es, read 2026-12-09] |
+| `question-words` | grammar | Yes/no questions with no inversion needed, question words with their written accent, cuánto agreement, and qué vs cuál | `present-ar-er-ir` | PCIC Gramática A1 (7.3) [V, PCIC Gramática A1–A2 inventory, cvc.cervantes.es, read 2026-12-09]; OLE (diacritic accent) [I] |
+| `adjective-agreement` | grammar | Adjectives agree in gender and number and usually follow the noun; adjectives with one form for both genders | `noun-gender`, `plural-formation` | PCIC Gramática A1 (2.2, 2.3) [V, PCIC Gramática A1–A2 inventory, cvc.cervantes.es, read 2026-12-09] |
+| `possessive-adjectives` | grammar | *Mi*, *tu*, *su*, *nuestro* and plurals; agreement with the thing owned, and the ambiguity of *su* | `noun-gender` | PCIC Gramática A1 (5) [V, PCIC Gramática A1–A2 inventory, cvc.cervantes.es, read 2026-12-09] |
+| `demonstratives` | grammar | Este, ese and aquel and their forms: a three-way distance system, plus the neuter esto, eso, aquello | `noun-gender` | PCIC Gramática A1 (4) [V, PCIC Gramática A1–A2 inventory, cvc.cervantes.es, read 2026-12-09] |
 | `basic-prepositions` | grammar | A, en, de, con, desde and hasta for place, origin, means and company; en for both in and on | — | PCIC Gramática A1 [I] |
-| `contractions-al-del` | grammar | A plus el and de plus el contract; no other article contracts, and not before a capitalised title | `definite-articles`, `basic-prepositions` | PCIC Gramática A1 [I]; OLE [I] |
+| `contractions-al-del` | grammar | A plus el and de plus el contract; no other article contracts, and not before a capitalised title | `definite-articles`, `basic-prepositions` | PCIC Gramática A1 (3.1) [V, PCIC Gramática A1–A2 inventory, cvc.cervantes.es, read 2026-12-09]; OLE [I] |
 | `everyday-vocab` | vocabulary | Core high-frequency words for people, objects and daily life | — | CEFR; frequency list (§ Vocabulary targets) |
 | `numbers-time` | vocabulary | Numbers to a million with uno, un and una, the agreeing hundreds, invariable mil and millón de plus noun, years, the ordinals to the tenth with agreement and primer and tercer, prices, dates and telling the time with ser | — | PCIC Gramática A1 (cardinals including mil; ordinals to 10.º) [V, PCIC Gramática A1–A2 inventory, cvc.cervantes.es, read 2026-12-09]; PCIC Nociones generales A1 [I] |
 | `family-vocab` | vocabulary | Family members, and masculine plurals that cover mixed groups | — | PCIC Nociones específicas A1 [I] |
@@ -169,23 +186,23 @@ surnames on forms and the 24-hour clock in timetables.
 | `days-months-seasons` | vocabulary | Days and months written in lower case, and dates said with el and the cardinal number | `numbers-time` | PCIC Nociones generales A1 [I]; OLE [I] |
 | `common-adjectives` | vocabulary | Frequent describing words and their opposites | `adjective-agreement` | CEFR; frequency list |
 | `common-verbs` | vocabulary | The most frequent verbs, learnt as infinitives with their present forms | `present-ar-er-ir` | CEFR; frequency list |
-| `five-vowels` | pronunciation | Five pure vowels, never reduced in unstressed syllables and never glided | — | PCIC Pronunciación A1 [I]; NGLE *Fonética* [I] |
+| `five-vowels` | pronunciation | Five pure vowels, never reduced in unstressed syllables and never glided | — | PCIC Pronunciación y prosodia A1–A2 (5.1, vowels) [V, PCIC Pronunciación y prosodia A1–A2 inventory, cvc.cervantes.es, read 2026-12-09]; the inventory bands A1 and A2 together, so the A1 placement is *(judgement)*; NGLE *Fonética* [I] |
 | `letter-sound-correspondences` | pronunciation | The regular spelling: silent h, c and g before e and i, j, qu, gu, ñ, ll, x and z | `five-vowels` | OLE [I]; PCIC Pronunciación y Ortografía A1 [I] |
-| `tapped-and-trilled-r` | pronunciation | The single tap and the trill, their contrast between vowels, and where each one occurs | `letter-sound-correspondences` | PCIC Pronunciación A1-A2 [I] |
+| `tapped-and-trilled-r` | pronunciation | The single tap and the trill, their contrast between vowels, and where each one occurs | `letter-sound-correspondences` | PCIC Pronunciación y prosodia A1–A2 (5.2.1, simple and multiple vibrant) [V, PCIC Pronunciación y prosodia A1–A2 inventory, cvc.cervantes.es, read 2026-12-09] |
 | `b-v-merger` | pronunciation | B and v spell the same sound; the letter is a spelling matter only | `letter-sound-correspondences` | OLE [I]; DPD [I] |
 | `seseo-and-distincion` | pronunciation | Taught: c before e and i, z and s all said as /s/ (seseo). Recognised: the /θ/ of central and northern Spain | `letter-sound-correspondences` | DPD *seseo* [I]; NGLE *Fonética* [I] |
 | `yeismo-variety` | pronunciation | Ll and y said alike, as in most varieties; the Rioplatense sh-like variant for recognition | `letter-sound-correspondences` | DPD *yeísmo* [I] |
 | `stress-and-written-accent` | pronunciation | The default stress rules, the written accent that marks exceptions, and stress pairs that change meaning | `five-vowels` | OLE ch. on the tilde [I] |
 | `inverted-question-exclamation-marks` | pronunciation | The opening question and exclamation marks, placed where the question or exclamation begins | `question-words` | OLE [I] |
 | `alphabet-and-spelling-aloud` | pronunciation | Letter names, ñ, accented letters and the symbols needed to spell a name or an email address aloud | `letter-sound-correspondences` | OLE (letter names) [I] |
-| `question-intonation` | pronunciation | The rising melody that turns a statement into a yes/no question with no change of word order | `question-words` | PCIC Pronunciación A1 [I] |
+| `question-intonation` | pronunciation | The rising melody that turns a statement into a yes/no question with no change of word order | `question-words` | PCIC Pronunciación y prosodia A1–A2 (2.3, interrogative intonation) [V, PCIC Pronunciación y prosodia A1–A2 inventory, cvc.cervantes.es, read 2026-12-09]; the inventory bands A1 and A2 together, so the A1 placement is *(judgement)* |
 | `introducing-yourself` | phrasing | Name (with llamarse as a fixed chunk), age, nationality, where you live and the languages you speak | `ser-vs-estar`, `tener-expressions`, `greetings-politeness` | CEFR (shared id); PCIC Funciones A1 [I] |
 | `likes-and-dislikes` | phrasing | Saying what you like, love or dislike with gustar-type verbs, and agreeing or disagreeing with también and tampoco | `gustar-type-verbs` | CEFR (shared id); PCIC Funciones A1 [I] |
 | `everyday-transactions` | phrasing | Buying, ordering, asking the price and paying, addressing staff with usted | `numbers-time`, `querer-poder-infinitive`, `question-words` | CEFR (shared id); PCIC Funciones A1 [I] |
 | `simple-online-posts` | phrasing | A short post about what you did or liked, a reaction to a post, and an online form with personal details (two surnames, date order) | `introducing-yourself`, `likes-and-dislikes` | CEFR (shared id) |
 | `relaying-simple-information` | phrasing | Passing on a name, time, price or place taken from a sign, a notice or another person | `numbers-time`, `hay-existential` | CEFR (shared id) |
 | `greetings-politeness` | register | Greetings by time of day, thanks, apologies and leave-taking, and the norms for kisses and handshakes | — | PCIC Funciones and Saberes socioculturales A1 [I] |
-| `tu-usted-ustedes` | register | Tú for friends and peers, usted for strangers and service, ustedes for any plural you; vosotros noted as Spain's informal plural | `subject-pronouns`, `greetings-politeness` | DPD *usted*, *vosotros* [I]; PCIC Gramática A1 [I] |
+| `tu-usted-ustedes` | register | Tú for friends and peers, usted for strangers and service, ustedes for any plural you; vosotros noted as Spain's informal plural | `subject-pronouns`, `greetings-politeness` | DPD *usted*, *vosotros* [I]; PCIC Gramática A1 (7.1.1, ustedes as the only plural you in Hispanoamérica) [V, PCIC Gramática A1–A2 inventory, cvc.cervantes.es, read 2026-12-09] |
 
 **Placement.** Spanish A1 is heavier in verb morphology than French A1: three conjugations,
 stem changes and the irregular yo forms are needed for the first self-description, so they
@@ -216,32 +233,32 @@ pronunciation, as French files `accent-marks` *(judgement)*.
 | Id | Category | What it covers | Prerequisites | Source |
 |---|---|---|---|---|
 | `preterito-indefinido-regular` | grammar | Regular preterite forms for completed past events, with the accented yo and third-person endings | `present-ar-er-ir` | PCIC Gramática A2 (9.1.3) [V, PCIC Gramática A1–A2 inventory, cvc.cervantes.es, read 2026-12-09] |
-| `preterito-indefinido-irregular` | grammar | Ser and ir sharing forms, strong-stem preterites with unstressed endings, -ir stem changes and the -gué, -qué, -cé spellings | `preterito-indefinido-regular` | PCIC Gramática A2 [V, secondary: start level; details I] |
+| `preterito-indefinido-irregular` | grammar | Ser and ir sharing forms, strong-stem preterites with unstressed endings, -ir stem changes and the -gué, -qué, -cé spellings | `preterito-indefinido-regular` | PCIC Gramática A2 (9.1.3, stems of tener, hacer, estar; ser and ir; ver and dar) [V, PCIC Gramática A1–A2 inventory, cvc.cervantes.es, read 2026-12-09] |
 | `preterito-perfecto` | grammar | Haber plus past participle, regular and irregular participles; experiences and ya, todavía no and alguna vez | `preterito-indefinido-regular` | PCIC Gramática A2 (9.1.6) [V, PCIC Gramática A1–A2 inventory, cvc.cervantes.es, read 2026-12-09] |
 | `perfecto-vs-indefinido-variety` | grammar | Latin America mostly uses the preterite for recent completed events, Spain the perfect for today and this week: produce the first, recognise the second | `preterito-perfecto`, `preterito-indefinido-irregular` | DPD [I]; NGLE ch. 23 [I] |
 | `imperfecto` | grammar | Imperfect forms (only ser, ir and ver irregular) for description, habits and background in the past | `preterito-indefinido-regular` | PCIC Gramática A2 (9.1.2) [V, PCIC Gramática A1–A2 inventory, cvc.cervantes.es, read 2026-12-09] |
-| `indefinido-vs-imperfecto` | grammar | Completed events against background, habit and description, at the scale of a short past story | `imperfecto`, `preterito-indefinido-irregular` | PCIC Gramática A2 [I] |
+| `indefinido-vs-imperfecto` | grammar | Completed events against background, habit and description, at the scale of a short past story | `imperfecto`, `preterito-indefinido-irregular` | PCIC Gramática A2 (9.1.2 and 9.1.3, both tenses at A2; the contrast is not a separate item) [V, PCIC Gramática A1–A2 inventory, cvc.cervantes.es, read 2026-12-09] |
 | `personal-a` | grammar | A before a direct object that is a specific person or a pet | `basic-prepositions` | PCIC Gramática A2 [V, PCIC Gramática A1–A2 inventory, cvc.cervantes.es, read 2026-12-09] |
-| `direct-object-pronouns` | grammar | *Lo*, *la*, *los*, *las*: before a conjugated verb, or attached to an infinitive or gerund | `personal-a`, `present-ar-er-ir` | PCIC Gramática A2 [I] |
-| `indirect-object-pronouns` | grammar | *Le* and *les* with giving, telling and asking verbs, and doubling a named indirect object with the pronoun | `gustar-type-verbs` | PCIC Gramática A2 [I]; NGLE ch. 35 [I] |
-| `reflexive-verbs` | grammar | Reflexive pronouns for daily routine, their placement, and frequent verbs whose meaning shifts with *se* | `present-ar-er-ir` | PCIC Gramática A2 [I] |
-| `imperative-tu-usted` | grammar | Affirmative tú commands including the short irregulars, usted and ustedes commands, and attached pronouns | `present-ar-er-ir`, `irregular-yo-forms`, `stem-changing-verbs`, `direct-object-pronouns`, `reflexive-verbs` | PCIC Gramática A2 [I] |
-| `tener-que-hay-que` | grammar | Personal obligation, impersonal necessity, and advice with deber | `tener-expressions`, `hay-existential` | PCIC Gramática A1-A2 [I] |
-| `comparatives-superlatives` | grammar | Más and menos que, tan and tanto como with agreement, mejor, peor, mayor, menor, the relative superlative and -ísimo | `adjective-agreement` | PCIC Gramática A2 [I] |
-| `muy-vs-mucho` | grammar | Muy before adjectives and adverbs, mucho agreeing with nouns and after verbs | `adjective-agreement` | PCIC Gramática A1-A2 [I] |
-| `acabar-de-recent-past` | grammar | Saying that something has just happened | `querer-poder-infinitive` | PCIC Gramática A2 [I] |
-| `duration-hace-desde` | grammar | Time ago with hace, since with desde, and how long something has lasted with desde hace or hace … que | `basic-prepositions`, `numbers-time` | PCIC Gramática A2 [I] |
-| `indefinite-and-negative-words` | grammar | Algo and nada, alguien and nadie, alguno and ninguno, siempre and nunca, and double negation, with ya no and todavía (no) for aspectual negation | `negation-no` | PCIC Gramática A2 [I] |
-| `por-para-basic` | grammar | Para for purpose, destination, recipient and deadline; por for cause, route, exchange and parts of the day | `basic-prepositions` | PCIC Gramática A2 [I] |
-| `relative-que-donde` | grammar | Joining clauses with que and donde, without the accent the question words carry | `question-words` | PCIC Gramática A2 [I] |
-| `adverbs-mente` | grammar | Adverbs built on the feminine adjective, keeping its written accent | `adjective-agreement` | PCIC Gramática A2 [I]; OLE [I] |
-| `apocope-adjectives` | grammar | Buen, mal, primer, tercer, algún, ningún and gran before a noun, and the change of meaning of gran | `adjective-agreement` | PCIC Gramática A2 [I] |
+| `direct-object-pronouns` | grammar | *Lo*, *la*, *los*, *las*: before a conjugated verb, or attached to an infinitive or gerund | `personal-a`, `present-ar-er-ir` | PCIC Gramática A2 (7.1.2) [V, PCIC Gramática A1–A2 inventory, cvc.cervantes.es, read 2026-12-09] |
+| `indirect-object-pronouns` | grammar | *Le* and *les* with giving, telling and asking verbs, and doubling a named indirect object with the pronoun | `gustar-type-verbs` | PCIC Gramática A2 (7.1.3) [V, PCIC Gramática A1–A2 inventory, cvc.cervantes.es, read 2026-12-09]; NGLE ch. 35 [I] |
+| `reflexive-verbs` | grammar | Reflexive pronouns for daily routine, their placement, and frequent verbs whose meaning shifts with *se* | `present-ar-er-ir` | PCIC Gramática A1 (7.1.4, reflexive pronoun) [V, PCIC Gramática A1–A2 inventory, cvc.cervantes.es, read 2026-12-09]; A2 placement *(judgement)* |
+| `imperative-tu-usted` | grammar | Affirmative tú commands including the short irregulars, usted and ustedes commands, and attached pronouns | `present-ar-er-ir`, `irregular-yo-forms`, `stem-changing-verbs`, `direct-object-pronouns`, `reflexive-verbs` | PCIC Gramática A2 (9.3) [V, PCIC Gramática A1–A2 inventory, cvc.cervantes.es, read 2026-12-09] |
+| `tener-que-hay-que` | grammar | Personal obligation, impersonal necessity, and advice with deber | `tener-expressions`, `hay-existential` | PCIC Gramática A2 (12.1, 9.4.1) [V, PCIC Gramática A1–A2 inventory, cvc.cervantes.es, read 2026-12-09] |
+| `comparatives-superlatives` | grammar | Más and menos que, tan and tanto como with agreement, mejor, peor, mayor, menor, the relative superlative and -ísimo | `adjective-agreement` | PCIC Gramática A2 (2.5, 15.3.8) [V, PCIC Gramática A1–A2 inventory, cvc.cervantes.es, read 2026-12-09] |
+| `muy-vs-mucho` | grammar | Muy before adjectives and adverbs, mucho agreeing with nouns and after verbs | `adjective-agreement` | PCIC Gramática A1 (2.5 and 8.2, muy; 6.1, mucho) [V, PCIC Gramática A1–A2 inventory, cvc.cervantes.es, read 2026-12-09] |
+| `acabar-de-recent-past` | grammar | Saying that something has just happened | `querer-poder-infinitive` | PCIC Gramática A2 (12.1) [V, PCIC Gramática A1–A2 inventory, cvc.cervantes.es, read 2026-12-09] |
+| `duration-hace-desde` | grammar | Time ago with hace, since with desde, and how long something has lasted with desde hace or hace … que | `basic-prepositions`, `numbers-time` | PCIC Gramática A2 (15.3.1, desde and desde hace) [V, PCIC Gramática A1–A2 inventory, cvc.cervantes.es, read 2026-12-09] |
+| `indefinite-and-negative-words` | grammar | Algo and nada, alguien and nadie, alguno and ninguno, siempre and nunca, and double negation, with ya no and todavía (no) for aspectual negation | `negation-no` | PCIC Gramática A2 (6.1 and 8.2, nada, nadie, nunca) [V, PCIC Gramática A1–A2 inventory, cvc.cervantes.es, read 2026-12-09] |
+| `por-para-basic` | grammar | Para for purpose, destination, recipient and deadline; por for cause, route, exchange and parts of the day | `basic-prepositions` | PCIC Gramática A2 (15.3.5 para of purpose is already A1; 15.3.4 por of cause A2) [V, PCIC Gramática A1–A2 inventory, cvc.cervantes.es, read 2026-12-09] |
+| `relative-que-donde` | grammar | Joining clauses with que and donde, without the accent the question words carry | `question-words` | PCIC Gramática A1 (7.2 and 15.2, relative que) [V, PCIC Gramática A1–A2 inventory, cvc.cervantes.es, read 2026-12-09]; A2 placement *(judgement)* |
+| `adverbs-mente` | grammar | Adverbs built on the feminine adjective, keeping its written accent | `adjective-agreement` | PCIC Gramática A2 (8.1) [V, PCIC Gramática A1–A2 inventory, cvc.cervantes.es, read 2026-12-09]; OLE [I] |
+| `apocope-adjectives` | grammar | Buen, mal, primer, tercer, algún, ningún and gran before a noun, and the change of meaning of gran | `adjective-agreement` | PCIC Gramática B1 (2.4, buen, mal, gran) [V, PCIC Gramática B1–B2 inventory, cvc.cervantes.es, read 2026-12-09]; primer and tercer A2 (6.1) [V, PCIC Gramática A1–A2 inventory, cvc.cervantes.es, read 2026-12-09]; A2 placement *(judgement)* |
 | `futuro-simple` | grammar | Future forms and the irregular stems, for predictions and promises; less frequent than ir a in speech | `ir-a-future` | PCIC Gramática B1 (9.1.4) [V, PCIC Gramática B1–B2 inventory, cvc.cervantes.es, read 2026-12-09]; A2 placement *(judgement)* |
-| `prepositional-pronouns` | grammar | Mí, ti and sí after a preposition, the fused forms conmigo, contigo and consigo, yo and tú after entre and según, and a mí for emphasis or contrast with gustar-type verbs | `subject-pronouns`, `basic-prepositions`, `gustar-type-verbs` | PCIC Gramática A1-A2 [I]; A2 placement *(judgement)* |
-| `preposition-plus-infinitive` | grammar | After a preposition (antes de, después de, sin, para) the verb is an infinitive where English uses an -ing form; the gerund never follows a preposition | `basic-prepositions`, `querer-poder-infinitive` | PCIC Gramática A2 [I]; NGLE (the infinitive) [I] |
-| `quantifiers` | grammar | Todo with an article, invariable cada, otro with no indefinite article before it, and demasiado, bastante and poco agreeing before a noun but invariable as adverbs | `muy-vs-mucho`, `definite-articles` | PCIC Gramática A2 [I] |
-| `pero-vs-sino` | grammar | Pero for a contrast that adds, sino after a negative to replace what was denied, and sino que before a conjugated verb | `negation-no`, `everyday-connectors` | PCIC Gramática A2-B1 [I]; A2 placement *(judgement)* |
-| `exclamatives` | grammar | Qué before a noun, adjective or adverb, qué with a noun followed by tan or más, cuánto and cómo in exclamations, all with the written accent and the opening ¡ | `question-words`, `inverted-question-exclamation-marks` | PCIC Gramática A2 [I]; OLE (diacritic accent) [I] |
+| `prepositional-pronouns` | grammar | Mí, ti and sí after a preposition, the fused forms conmigo, contigo and consigo, yo and tú after entre and según, and a mí for emphasis or contrast with gustar-type verbs | `subject-pronouns`, `basic-prepositions`, `gustar-type-verbs` | PCIC Gramática A2 (7.1.6) [V, PCIC Gramática A1–A2 inventory, cvc.cervantes.es, read 2026-12-09]; A2 placement *(judgement)* |
+| `preposition-plus-infinitive` | grammar | After a preposition (antes de, después de, sin, para) the verb is an infinitive where English uses an -ing form; the gerund never follows a preposition | `basic-prepositions`, `querer-poder-infinitive` | PCIC Gramática A2 (15.1.1 and 15.3.1) [V, PCIC Gramática A1–A2 inventory, cvc.cervantes.es, read 2026-12-09]; NGLE (the infinitive) [I] |
+| `quantifiers` | grammar | Todo with an article, invariable cada, otro with no indefinite article before it, and demasiado, bastante and poco agreeing before a noun but invariable as adverbs | `muy-vs-mucho`, `definite-articles` | PCIC Gramática A1–A2 (6.1) [V, PCIC Gramática A1–A2 inventory, cvc.cervantes.es, read 2026-12-09] |
+| `pero-vs-sino` | grammar | Pero for a contrast that adds, sino after a negative to replace what was denied, and sino que before a conjugated verb | `negation-no`, `everyday-connectors` | PCIC Gramática: pero A1 (14.3) [V, PCIC Gramática A1–A2 inventory, cvc.cervantes.es, read 2026-12-09]; sino B2 (14.3) [V, PCIC Gramática B1–B2 inventory, cvc.cervantes.es, read 2026-12-09]; A2 placement *(judgement)*; A2 placement *(judgement)* |
+| `exclamatives` | grammar | Qué before a noun, adjective or adverb, qué with a noun followed by tan or más, cuánto and cómo in exclamations, all with the written accent and the opening ¡ | `question-words`, `inverted-question-exclamation-marks` | PCIC Gramática A2 (7.4) [V, PCIC Gramática A1–A2 inventory, cvc.cervantes.es, read 2026-12-09]; OLE (diacritic accent) [I] |
 | `si-clauses-real` | grammar | Conditional si with the present indicative for real or likely conditions, and a present, future or command in the main clause; never the present subjunctive or the future after conditional si | `futuro-simple`, `imperative-tu-usted` | PCIC Gramática A2 (15.3.6, si + present in both clauses) [V, PCIC Gramática A1–A2 inventory, cvc.cervantes.es, read 2026-12-09]; future and command main clauses *(judgement)* |
 | `shopping-money-vocab` | vocabulary | Shops, sizes, quantities, prices, payment and the local currency names | `numbers-time` | PCIC Nociones específicas A2 [I] |
 | `travel-transport-vocab` | vocabulary | Transport, tickets, stations, hotels, and the regional names for buses and cars | `places-town-vocab` | PCIC Nociones específicas A2 [I] |
@@ -252,8 +269,8 @@ pronunciation, as French files `accent-marks` *(judgement)*.
 | `feelings-vocab` | vocabulary | Emotions and moods, mostly with estar plus adjective | `ser-vs-estar` | PCIC Nociones específicas A2 [I] |
 | `nature-and-animals-vocab` | vocabulary | Animals, the countryside, landscapes and the natural world | `weather-vocab` | PCIC Nociones específicas A2 [I] |
 | `saber-vs-conocer` | vocabulary | Knowing facts and how to do something against being familiar with people, places and things | `irregular-yo-forms`, `personal-a` | PCIC Gramática and Nociones A2 [I] |
-| `spirant-b-d-g` | pronunciation | B, d and g softened between vowels and after most consonants, and kept hard after a pause or a nasal | `b-v-merger` | PCIC Pronunciación A2 [I]; NGLE *Fonética* [I] |
-| `linking-and-synalepha` | pronunciation | Final consonants linked to the next vowel and vowels merged across word boundaries, so words run together in speech, with the onset clusters (pr, tr, bl) and final consonants that linking resyllabifies | `five-vowels` | PCIC Pronunciación A2 [I] |
+| `spirant-b-d-g` | pronunciation | B, d and g softened between vowels and after most consonants, and kept hard after a pause or a nasal | `b-v-merger` | PCIC Pronunciación y prosodia B1–B2 (5.2.2, fricative or approximant allophones alternating with stops) [V, PCIC Pronunciación y prosodia B1–B2 inventory, cvc.cervantes.es, read 2026-12-09]; A1–A2 (5.2.1) lists only the stop and fricative contrasts [V, PCIC Pronunciación y prosodia A1–A2 inventory, cvc.cervantes.es, read 2026-12-09]; A2 placement *(judgement)*; NGLE *Fonética* [I] |
+| `linking-and-synalepha` | pronunciation | Final consonants linked to the next vowel and vowels merged across word boundaries, so words run together in speech, with the onset clusters (pr, tr, bl) and final consonants that linking resyllabifies | `five-vowels` | PCIC Pronunciación y prosodia A1–A2 (5.3, linking of vowels and the sirrema) [V, PCIC Pronunciación y prosodia A1–A2 inventory, cvc.cervantes.es, read 2026-12-09]; the inventory bands A1 and A2 together |
 | `diphthongs-and-hiatus` | pronunciation | Weak and strong vowels, which pairs form one syllable, and the written accent that breaks a diphthong | `stress-and-written-accent` | OLE [I] |
 | `everyday-connectors` | phrasing | Y (and its form e), pero, porque, entonces, después and luego for linking simple sentences | `present-ar-er-ir` | CEFR (shared id); PCIC Tácticas A2 [I] |
 | `invitations-and-arrangements` | phrasing | Suggesting, accepting, declining, fixing a time and place, and apologising | `querer-poder-infinitive`, `ir-a-future`, `days-months-seasons` | CEFR (shared id); PCIC Funciones A2 [I] |
@@ -291,27 +308,27 @@ files `savoir-vs-connaitre`.
 | Id | Category | What it covers | Prerequisites | Source |
 |---|---|---|---|---|
 | `presente-subjuntivo-forms` | grammar | Forms built on the yo stem with the opposite theme vowel, the six irregulars and the stem changes | `irregular-yo-forms`, `stem-changing-verbs` | PCIC Gramática B1 (9.2.1) [V, PCIC Gramática B1–B2 inventory, cvc.cervantes.es, read 2026-12-09] |
-| `subjunctive-wishes-influence` | grammar | Wanting, hoping, asking and advising that someone else does something, and ojalá | `presente-subjuntivo-forms` | PCIC Gramática B1 [I] |
-| `subjunctive-emotion` | grammar | Reacting to someone else's action: pleasure, regret, surprise and fear followed by que and the subjunctive | `subjunctive-wishes-influence`, `gustar-type-verbs` | PCIC Gramática B1 [I] |
-| `subjunctive-doubt-denial` | grammar | Negated opinion verbs and doubt with the subjunctive, against affirmed opinion with the indicative | `subjunctive-wishes-influence` | PCIC Gramática B1 [I] |
-| `subjunctive-impersonal` | grammar | Value judgements and necessity with the subjunctive, statements of truth and certainty with the indicative | `subjunctive-wishes-influence` | PCIC Gramática B1 [I] |
-| `subjunctive-time-clauses` | grammar | Cuando, hasta que and en cuanto with the subjunctive for future events and the indicative for habits and the past | `subjunctive-wishes-influence`, `futuro-simple` | PCIC Gramática B1 [I] |
-| `para-que-purpose` | grammar | Para plus infinitive with the same subject, para que plus subjunctive with a different one | `subjunctive-wishes-influence`, `por-para-basic` | PCIC Gramática B1 [I] |
-| `negative-imperative` | grammar | Negative commands with subjunctive forms, pronouns before the verb in the negative and attached in the affirmative, and nosotros commands | `imperative-tu-usted`, `presente-subjuntivo-forms`, `direct-object-pronouns` | PCIC Gramática B1 [I] |
+| `subjunctive-wishes-influence` | grammar | Wanting, hoping, asking and advising that someone else does something, and ojalá | `presente-subjuntivo-forms` | PCIC Gramática B1 (9.2.1 and 15.1.2) [V, PCIC Gramática B1–B2 inventory, cvc.cervantes.es, read 2026-12-09] |
+| `subjunctive-emotion` | grammar | Reacting to someone else's action: pleasure, regret, surprise and fear followed by que and the subjunctive | `subjunctive-wishes-influence`, `gustar-type-verbs` | PCIC Gramática B1 (15.1.2) [V, PCIC Gramática B1–B2 inventory, cvc.cervantes.es, read 2026-12-09] |
+| `subjunctive-doubt-denial` | grammar | Negated opinion verbs and doubt with the subjunctive, against affirmed opinion with the indicative | `subjunctive-wishes-influence` | PCIC Gramática B1 (15.1.2, no creer que; 9.2.1, quizá and tal vez; negated opinion verbs also at B2 in 9.2.1) [V, PCIC Gramática B1–B2 inventory, cvc.cervantes.es, read 2026-12-09] |
+| `subjunctive-impersonal` | grammar | Value judgements and necessity with the subjunctive, statements of truth and certainty with the indicative | `subjunctive-wishes-influence` | PCIC Gramática B1 (9.2.1 and 15.1.2) [V, PCIC Gramática B1–B2 inventory, cvc.cervantes.es, read 2026-12-09] |
+| `subjunctive-time-clauses` | grammar | Cuando, hasta que and en cuanto with the subjunctive for future events and the indicative for habits and the past | `subjunctive-wishes-influence`, `futuro-simple` | PCIC Gramática B1 (9.2.1 and 15.3.1) [V, PCIC Gramática B1–B2 inventory, cvc.cervantes.es, read 2026-12-09] |
+| `para-que-purpose` | grammar | Para plus infinitive with the same subject, para que plus subjunctive with a different one | `subjunctive-wishes-influence`, `por-para-basic` | PCIC Gramática B1 (9.2.1 and 15.3.5) [V, PCIC Gramática B1–B2 inventory, cvc.cervantes.es, read 2026-12-09] |
+| `negative-imperative` | grammar | Negative commands with subjunctive forms, pronouns before the verb in the negative and attached in the affirmative, and nosotros commands | `imperative-tu-usted`, `presente-subjuntivo-forms`, `direct-object-pronouns` | PCIC Gramática B1 (9.3) [V, PCIC Gramática B1–B2 inventory, cvc.cervantes.es, read 2026-12-09] |
 | `condicional-simple` | grammar | Conditional forms for advice, polite requests, wishes and hypotheses | `futuro-simple` | PCIC Gramática B1 (9.1.5) [V, PCIC Gramática B1–B2 inventory, cvc.cervantes.es, read 2026-12-09] |
 | `pluscuamperfecto` | grammar | Imperfect of haber plus participle for the past before the past | `preterito-perfecto`, `imperfecto` | PCIC Gramática B1 (9.1.8) [V, PCIC Gramática B1–B2 inventory, cvc.cervantes.es, read 2026-12-09] |
-| `past-tenses-in-narrative` | grammar | Combining preterite, imperfect, past progressive and pluperfect to tell a story with background and sequence | `indefinido-vs-imperfecto`, `pluscuamperfecto`, `estar-gerund-progressive` | PCIC Gramática B1 [I] |
-| `double-object-pronouns` | grammar | Indirect before direct, *le* and *les* becoming *se*, and placement with infinitives and commands | `direct-object-pronouns`, `indirect-object-pronouns` | PCIC Gramática B1 [I] |
-| `por-vs-para` | grammar | The full contrast: duration, agent, means, opinion, deadline, comparison and frequent fixed expressions | `por-para-basic` | PCIC Gramática B1 [I] |
-| `ser-estar-meaning-shift` | grammar | Adjectives whose meaning changes with the verb, estar for a perceived change, and ser for where an event takes place | `ser-vs-estar` | PCIC Gramática B1 [I]; NGLE ch. 37 [I] |
-| `relative-lo-que-el-que` | grammar | Lo que for a whole idea, el que and quien after prepositions and without an antecedent | `relative-que-donde` | PCIC Gramática B1 [I] |
-| `neuter-lo` | grammar | Lo plus adjective for an abstract quality, and lo as a pronoun standing for a whole idea | `definite-articles` | PCIC Gramática B1 [I] |
-| `reported-speech-basic` | grammar | Reporting with decir que and with si or a question word, with present and simple past shifts | `preterito-indefinido-irregular`, `imperfecto` | PCIC Gramática B1 [I] |
-| `se-impersonal-passive` | grammar | *Se* for general statements and for passive meaning, with the verb agreeing with the thing | `reflexive-verbs` | PCIC Gramática B1 [I] |
-| `accidental-se` | grammar | *Se* plus an indirect object for accidents and unplanned events, which takes blame off the speaker | `se-impersonal-passive`, `indirect-object-pronouns` | PCIC Gramática B1-B2 [I]; B1 placement *(judgement)* |
-| `verbal-periphrases` | grammar | Empezar a, volver a, dejar de, seguir plus gerund, and llevar plus time plus gerund, and soler plus infinitive for habits in the present and past | `querer-poder-infinitive`, `estar-gerund-progressive` | PCIC Gramática B1 [I] |
-| `future-of-probability` | grammar | Using the simple future to guess about the present | `futuro-simple` | PCIC Gramática B1 [I] |
-| `stressed-possessives` | grammar | Mío, tuyo, suyo and their forms after a noun, and with an article as pronouns | `possessive-adjectives` | PCIC Gramática A2-B1 [I]; B1 placement *(judgement)* |
+| `past-tenses-in-narrative` | grammar | Combining preterite, imperfect, past progressive and pluperfect to tell a story with background and sequence | `indefinido-vs-imperfecto`, `pluscuamperfecto`, `estar-gerund-progressive` | PCIC Gramática B1 (9.1.2 and 9.1.3) [V, PCIC Gramática B1–B2 inventory, cvc.cervantes.es, read 2026-12-09] |
+| `double-object-pronouns` | grammar | Indirect before direct, *le* and *les* becoming *se*, and placement with infinitives and commands | `direct-object-pronouns`, `indirect-object-pronouns` | PCIC Gramática B1 (7.1.4 and 7.1.5) [V, PCIC Gramática B1–B2 inventory, cvc.cervantes.es, read 2026-12-09] |
+| `por-vs-para` | grammar | The full contrast: duration, agent, means, opinion, deadline, comparison and frequent fixed expressions | `por-para-basic` | PCIC Gramática B1 (15.3.5, causality and purpose: por and para) [V, PCIC Gramática B1–B2 inventory, cvc.cervantes.es, read 2026-12-09] |
+| `ser-estar-meaning-shift` | grammar | Adjectives whose meaning changes with the verb, estar for a perceived change, and ser for where an event takes place | `ser-vs-estar` | PCIC Gramática B2 (12.1, adjectives with ser and estar: change of meaning) [V, PCIC Gramática B1–B2 inventory, cvc.cervantes.es, read 2026-12-09]; B1 placement *(judgement)*; NGLE ch. 37 [I] |
+| `relative-lo-que-el-que` | grammar | Lo que for a whole idea, el que and quien after prepositions and without an antecedent | `relative-que-donde` | PCIC Gramática B2 (7.2, el que and lo que) [V, PCIC Gramática B1–B2 inventory, cvc.cervantes.es, read 2026-12-09]; B1 placement *(judgement)* |
+| `neuter-lo` | grammar | Lo plus adjective for an abstract quality, and lo as a pronoun standing for a whole idea | `definite-articles` | PCIC Gramática A2 (7.1.2, neuter lo; 2.6, nominalisation with neuter lo) [V, PCIC Gramática A1–A2 inventory, cvc.cervantes.es, read 2026-12-09]; B1 placement *(judgement)* |
+| `reported-speech-basic` | grammar | Reporting with decir que and with si or a question word, with present and simple past shifts | `preterito-indefinido-irregular`, `imperfecto` | PCIC Gramática B1 (9.1.2, estilo indirecto) [V, PCIC Gramática B1–B2 inventory, cvc.cervantes.es, read 2026-12-09] |
+| `se-impersonal-passive` | grammar | *Se* for general statements and for passive meaning, with the verb agreeing with the thing | `reflexive-verbs` | PCIC Gramática B1 (7.1.4) [V, PCIC Gramática B1–B2 inventory, cvc.cervantes.es, read 2026-12-09] |
+| `accidental-se` | grammar | *Se* plus an indirect object for accidents and unplanned events, which takes blame off the speaker | `se-impersonal-passive`, `indirect-object-pronouns` | PCIC Gramática B2 (7.1.4, se me + verb) [V, PCIC Gramática B1–B2 inventory, cvc.cervantes.es, read 2026-12-09]; B1 placement *(judgement)*; B1 placement *(judgement)* |
+| `verbal-periphrases` | grammar | Empezar a, volver a, dejar de, seguir plus gerund, and llevar plus time plus gerund, and soler plus infinitive for habits in the present and past | `querer-poder-infinitive`, `estar-gerund-progressive` | PCIC Gramática B1 (12.1) [V, PCIC Gramática B1–B2 inventory, cvc.cervantes.es, read 2026-12-09] |
+| `future-of-probability` | grammar | Using the simple future to guess about the present | `futuro-simple` | PCIC Gramática B1 (9.1.4) [V, PCIC Gramática B1–B2 inventory, cvc.cervantes.es, read 2026-12-09] |
+| `stressed-possessives` | grammar | Mío, tuyo, suyo and their forms after a noun, and with an article as pronouns | `possessive-adjectives` | PCIC Gramática B1 (5, tonic possessive with and without article) [V, PCIC Gramática B1–B2 inventory, cvc.cervantes.es, read 2026-12-09]; tonic forms as an answer already A2 [V, PCIC Gramática A1–A2 inventory, cvc.cervantes.es, read 2026-12-09]; B1 placement *(judgement)* |
 | `leismo-recognition` | grammar | Recognising *le* for a masculine person as direct object, frequent in Spain and accepted by the norm; *lo* stays the form produced. Recognition only. | `direct-object-pronouns`, `indirect-object-pronouns` | DPD *leísmo* [I]; PCIC Gramática B2 ("Leísmo de persona") [V, PCIC Gramática B1–B2 inventory, cvc.cervantes.es, read 2026-12-09]; B1 placement *(judgement)* |
 | `word-order-and-subject-position` | grammar | Flexible subject-verb-object order: the subject after the verb in questions with a question word, with gustar-type verbs and with verbs of appearing and happening, and new information placed last | `subject-pronoun-dropping`, `question-words`, `gustar-type-verbs` | NGLE (word order) [I]; B1 placement *(judgement)* |
 | `adjective-position-meaning` | grammar | Adjectives whose meaning changes before and after the noun (grande, viejo, pobre, nuevo, mismo, cierto, único), and descriptive adjectives placed first for emphasis or style | `apocope-adjectives` | PCIC Gramática B1 [I]; NGLE (the adjective) [I] |
@@ -323,7 +340,7 @@ files `savoir-vs-connaitre`.
 | `motion-verbs-deixis` | vocabulary | Choosing between the motion verbs by where the speaker is, which differs from English and French usage | `everyday-vocab` | NGLE [I]; PCIC Gramática B1 [I] |
 | `regional-lexical-variation` | vocabulary | Frequent everyday words that differ between Mexico, the Andes, the Southern Cone, the Caribbean and Spain, and the taboo ones | `everyday-vocab` | DPD [I]; ASALE *Diccionario de americanismos* [I] |
 | `confusable-verb-pairs` | vocabulary | Pedir and preguntar, salir, irse and dejar, quedar and quedarse, volver and devolver, tocar and jugar, and darse cuenta against realizar | `saber-vs-conocer`, `motion-verbs-deixis` | PCIC Nociones específicas B1 [I]; *(judgement)* |
-| `intonation-patterns` | pronunciation | Falling statements and question-word questions, rising yes/no questions, lists, and the melody of a contrast | `question-intonation` | PCIC Pronunciación B1 [I] |
+| `intonation-patterns` | pronunciation | Falling statements and question-word questions, rising yes/no questions, lists, and the melody of a contrast | `question-intonation` | PCIC Pronunciación y prosodia B1–B2 (2.2.4 and 2.3) [V, PCIC Pronunciación y prosodia B1–B2 inventory, cvc.cervantes.es, read 2026-12-09]; the inventory bands B1 and B2 together |
 | `regional-consonant-variation` | pronunciation | Recognising aspirated or dropped s, the Rioplatense sh-like ll and y, weakened final d, and Caribbean r and l | `seseo-and-distincion`, `yeismo-variety` | NGLE *Fonética* [I]; DPD [I] |
 | `spoken-fillers` | phrasing | Fillers and hesitation markers, and which are regional | `everyday-connectors` | CEFR (shared id); PCIC Tácticas B1 [I] |
 | `idioms` | phrasing | Frequent idioms shared across the Spanish-speaking world, marked where they are regional | `everyday-vocab` | CEFR (shared id) |
@@ -364,25 +381,25 @@ than its morphology at this level *(judgement)*.
 | Id | Category | What it covers | Prerequisites | Source |
 |---|---|---|---|---|
 | `imperfecto-subjuntivo` | grammar | Forms built on the third-person plural preterite, the -ra and -se endings (-ra usual in Latin America), after past triggers | `presente-subjuntivo-forms`, `preterito-indefinido-irregular` | PCIC Gramática B2 (9.2.2) [V, PCIC Gramática B1–B2 inventory, cvc.cervantes.es, read 2026-12-09] |
-| `sequence-of-tenses` | grammar | Matching the subjunctive tense to the tense of the main clause | `imperfecto-subjuntivo` | PCIC Gramática B2 [I] |
+| `sequence-of-tenses` | grammar | Matching the subjunctive tense to the tense of the main clause | `imperfecto-subjuntivo` | PCIC Gramática B2 (9.1.5 and 9.1.10, consecutio temporum) [V, PCIC Gramática B1–B2 inventory, cvc.cervantes.es, read 2026-12-09] |
 | `perfecto-subjuntivo` | grammar | Present subjunctive of haber plus participle for completed events under a subjunctive trigger | `presente-subjuntivo-forms`, `preterito-perfecto` | PCIC Gramática B2 (9.2.3) [V, PCIC Gramática B1–B2 inventory, cvc.cervantes.es, read 2026-12-09] |
-| `si-clauses-hypothetical` | grammar | Si with the imperfect subjunctive and the conditional for unlikely present conditions; real conditions with the indicative | `imperfecto-subjuntivo`, `condicional-simple`, `si-clauses-real` | PCIC Gramática B2 [I] |
-| `pluscuamperfecto-subjuntivo` | grammar | Imperfect subjunctive of haber plus participle, after past triggers and in regrets | `imperfecto-subjuntivo`, `pluscuamperfecto` | PCIC Gramática B2 [I] |
-| `condicional-compuesto` | grammar | Conditional of haber plus participle for unreal past results and conjecture about the past | `condicional-simple`, `preterito-perfecto` | PCIC Gramática B2 [I] |
-| `si-clauses-past-unreal` | grammar | Counterfactual past conditions and mixed conditionals, and the spoken pluperfect subjunctive in both clauses | `si-clauses-hypothetical`, `pluscuamperfecto-subjuntivo`, `condicional-compuesto` | PCIC Gramática B2-C1 [I] |
-| `futuro-perfecto` | grammar | Future of haber plus participle for completion by a future point and for conjecture about the recent past | `futuro-simple`, `future-of-probability` | PCIC Gramática B2 [I] |
-| `subjunctive-relative-clauses` | grammar | Indicative for a known antecedent, subjunctive for an unknown or non-existent one | `subjunctive-wishes-influence`, `relative-lo-que-el-que` | PCIC Gramática B1-B2 [I] |
-| `aunque-mood` | grammar | Concession with the indicative for new facts and the subjunctive for hypothetical or already known ones | `subjunctive-doubt-denial`, `imperfecto-subjuntivo` | PCIC Gramática B2 [I] |
-| `subjunctive-adverbial-conjunctions` | grammar | Antes de que, sin que, a menos que, con tal de que and en caso de que | `para-que-purpose`, `subjunctive-time-clauses` | PCIC Gramática B2 [I] |
-| `como-si` | grammar | Como si with the imperfect or pluperfect subjunctive for comparisons with unreal situations | `imperfecto-subjuntivo` | PCIC Gramática B2 [I] |
+| `si-clauses-hypothetical` | grammar | Si with the imperfect subjunctive and the conditional for unlikely present conditions; real conditions with the indicative | `imperfecto-subjuntivo`, `condicional-simple`, `si-clauses-real` | PCIC Gramática B2 (15.3.6) [V, PCIC Gramática B1–B2 inventory, cvc.cervantes.es, read 2026-12-09] |
+| `pluscuamperfecto-subjuntivo` | grammar | Imperfect subjunctive of haber plus participle, after past triggers and in regrets | `imperfecto-subjuntivo`, `pluscuamperfecto` | PCIC Gramática B2 (9.2.4) [V, PCIC Gramática B1–B2 inventory, cvc.cervantes.es, read 2026-12-09] |
+| `condicional-compuesto` | grammar | Conditional of haber plus participle for unreal past results and conjecture about the past | `condicional-simple`, `preterito-perfecto` | PCIC Gramática B2 (9.1.10) [V, PCIC Gramática B1–B2 inventory, cvc.cervantes.es, read 2026-12-09] |
+| `si-clauses-past-unreal` | grammar | Counterfactual past conditions and mixed conditionals, and the spoken pluperfect subjunctive in both clauses | `si-clauses-hypothetical`, `pluscuamperfecto-subjuntivo`, `condicional-compuesto` | PCIC Gramática B2 (15.3.6 and 9.1.10, past unreal conditions) [V, PCIC Gramática B1–B2 inventory, cvc.cervantes.es, read 2026-12-09] |
+| `futuro-perfecto` | grammar | Future of haber plus participle for completion by a future point and for conjecture about the recent past | `futuro-simple`, `future-of-probability` | PCIC Gramática B2 (9.1.9) [V, PCIC Gramática B1–B2 inventory, cvc.cervantes.es, read 2026-12-09] |
+| `subjunctive-relative-clauses` | grammar | Indicative for a known antecedent, subjunctive for an unknown or non-existent one | `subjunctive-wishes-influence`, `relative-lo-que-el-que` | PCIC Gramática B2 (9.2.1, subjunctive in adjective clauses) [V, PCIC Gramática B1–B2 inventory, cvc.cervantes.es, read 2026-12-09] |
+| `aunque-mood` | grammar | Concession with the indicative for new facts and the subjunctive for hypothetical or already known ones | `subjunctive-doubt-denial`, `imperfecto-subjuntivo` | PCIC Gramática B2 (15.3.9 and 9.2.1: aunque + indicative B1, + subjunctive B2) [V, PCIC Gramática B1–B2 inventory, cvc.cervantes.es, read 2026-12-09] |
+| `subjunctive-adverbial-conjunctions` | grammar | Antes de que, sin que, a menos que, con tal de que and en caso de que | `para-que-purpose`, `subjunctive-time-clauses` | PCIC Gramática B2 (9.2.1, 15.3.1, 15.3.9) [V, PCIC Gramática B1–B2 inventory, cvc.cervantes.es, read 2026-12-09] |
+| `como-si` | grammar | Como si with the imperfect or pluperfect subjunctive for comparisons with unreal situations | `imperfecto-subjuntivo` | PCIC Gramática C1 (15.3.3, como si + subjunctive) [V, PCIC Gramática C1–C2 inventory, cvc.cervantes.es, read 2026-12-09]; B2 placement *(judgement)* |
 | `mood-contrast-meaning` | grammar | Verbs such as decir, sentir and parecer with the indicative to report and the subjunctive to influence or react; el hecho de que | `subjunctive-doubt-denial`, `subjunctive-emotion` | PCIC Gramática B2 [I]; NGLE ch. 25 [I] |
-| `reported-speech-backshift` | grammar | Full tense backshift, and reported commands and requests with the subjunctive | `reported-speech-basic`, `imperfecto-subjuntivo` | PCIC Gramática B2 [I] |
-| `passive-voice` | grammar | Ser plus participle in news and formal text, estar plus participle for a resulting state, and why *se* is usually preferred | `se-impersonal-passive` | PCIC Gramática B2 [I] |
-| `relatives-formal-cuyo` | grammar | El cual and its forms after prepositions, and cuyo agreeing with the thing possessed | `relative-lo-que-el-que` | PCIC Gramática B2 [I] |
+| `reported-speech-backshift` | grammar | Full tense backshift, and reported commands and requests with the subjunctive | `reported-speech-basic`, `imperfecto-subjuntivo` | PCIC Gramática B2 (9.1.5 and 9.1.10, consecutio temporum) [V, PCIC Gramática B1–B2 inventory, cvc.cervantes.es, read 2026-12-09] |
+| `passive-voice` | grammar | Ser plus participle in news and formal text, estar plus participle for a resulting state, and why *se* is usually preferred | `se-impersonal-passive` | PCIC Gramática B2 (12.1 and 9.4.3) [V, PCIC Gramática B1–B2 inventory, cvc.cervantes.es, read 2026-12-09] |
+| `relatives-formal-cuyo` | grammar | El cual and its forms after prepositions, and cuyo agreeing with the thing possessed | `relative-lo-que-el-que` | PCIC Gramática C1 (2.1.3 cuyo; 7.2) [V, PCIC Gramática C1–C2 inventory, cvc.cervantes.es, read 2026-12-09]; B2 placement *(judgement)* |
 | `verbs-of-change` | grammar | Ponerse, volverse, hacerse, quedarse, convertirse en and llegar a ser, by kind of change | `reflexive-verbs`, `ser-estar-meaning-shift` | PCIC Gramática B2 [I] |
 | `cleft-sentences` | grammar | Ser plus a relative clause for focus, with ser agreeing and the relative chosen for person, place, time and manner | `relative-lo-que-el-que` | PCIC Gramática B2 [I]; NGLE ch. 40 [I] |
-| `infinitive-constructions` | grammar | Al plus infinitive for when, de plus infinitive for if, and the infinitive used as a noun | `querer-poder-infinitive` | PCIC Gramática B2 [I] |
-| `gerund-clauses` | grammar | The gerund for manner, means, cause and condition, and whose subject it takes | `estar-gerund-progressive` | PCIC Gramática B2 [I]; NGLE ch. 27 [I] |
+| `infinitive-constructions` | grammar | Al plus infinitive for when, de plus infinitive for if, and the infinitive used as a noun | `querer-poder-infinitive` | PCIC Gramática B2 (9.4.1) [V, PCIC Gramática B1–B2 inventory, cvc.cervantes.es, read 2026-12-09] |
+| `gerund-clauses` | grammar | The gerund for manner, means, cause and condition, and whose subject it takes | `estar-gerund-progressive` | PCIC Gramática B2 (9.4.2) [V, PCIC Gramática B1–B2 inventory, cvc.cervantes.es, read 2026-12-09]; NGLE ch. 27 [I] |
 | `causative-hacer-dejar` | grammar | Hacer and dejar plus infinitive for making and letting someone act, the object pronoun placed before hacer or dejar, and a reflexive verb where English says have something done | `infinitive-constructions`, `double-object-pronouns` | PCIC Gramática B2 [I]; NGLE (causative constructions) [I] |
 | `news-and-media-vocab` | vocabulary | The language of news, headlines and current affairs | `everyday-vocab` | PCIC Nociones específicas B2 [I] |
 | `society-politics-vocab` | vocabulary | Government, elections, social issues and institutions, with country-specific names | `news-and-media-vocab` | PCIC Nociones específicas B2 [I] |
@@ -390,8 +407,8 @@ than its morphology at this level *(judgement)*.
 | `science-environment-vocab` | vocabulary | Climate, energy, health science and research | `nature-and-animals-vocab` | PCIC Nociones específicas B2 [I] |
 | `arts-culture-vocab` | vocabulary | Film, literature, music and the visual arts, and talking about a work | `leisure-sports-vocab` | PCIC Nociones específicas B2 [I] |
 | `word-building` | vocabulary | Prefixes and suffixes for nouns, adjectives and verbs, and word families | `adverbs-mente` | PCIC Gramática (formación de palabras) B2 [I]; NGLE chs. 5-11 [I] |
-| `prepositional-verbs` | vocabulary | Verbs that govern a preposition (thinking of, depending on, dreaming of, counting on) and the preposition kept before que | `basic-prepositions` | PCIC Gramática B2 [I]; DPD [I] |
-| `emphatic-stress-and-focus` | pronunciation | Moving the nuclear stress and pitch to mark contrast and focus | `intonation-patterns` | PCIC Pronunciación B2 [I] |
+| `prepositional-verbs` | vocabulary | Verbs that govern a preposition (thinking of, depending on, dreaming of, counting on) and the preposition kept before que | `basic-prepositions` | PCIC Gramática B1–B2 (12.2.5, frequent verbs with a preposition B1; verbs + infinitive and fixed constructions B2) [V, PCIC Gramática B1–B2 inventory, cvc.cervantes.es, read 2026-12-09]; DPD [I] |
+| `emphatic-stress-and-focus` | pronunciation | Moving the nuclear stress and pitch to mark contrast and focus | `intonation-patterns` | PCIC Pronunciación y prosodia C1–C2 (3.2.3, stress for emphasis) [V, PCIC Pronunciación y prosodia C1–C2 inventory, cvc.cervantes.es, read 2026-12-09]; B2 placement *(judgement)* |
 | `connected-speech-reductions` | pronunciation | Recognising the dropped d of -ado, shortened para and other reductions of informal speech | `linking-and-synalepha`, `spirant-b-d-g` | NGLE *Fonética* [I] |
 | `argument-connectors` | phrasing | Connectors for adding, contrasting, concluding and giving examples | `cause-and-consequence` | CEFR (shared id); PCIC Tácticas B2 [I] |
 | `concession-and-opposition` | phrasing | Aunque, a pesar de, sin embargo and no obstante | `aunque-mood` | CEFR (shared id) |
@@ -426,14 +443,14 @@ the learner can say which variety a text is in *(judgement)*.
 
 | Id | Category | What it covers | Prerequisites | Source |
 |---|---|---|---|---|
-| `subjunctive-fine-contrasts` | grammar | Subjunctive for known facts in topic position, de ahí que, el que plus subjunctive, and the finer points of mood after quizás and tal vez (placement after the verb, a lo mejor with the indicative) | `mood-contrast-meaning`, `aunque-mood` | PCIC Gramática C1 [I]; NGLE ch. 25 [I] |
-| `nominalisation` | grammar | Turning verbs and clauses into noun phrases for dense formal and academic prose | `word-building` | PCIC Gramática C1 [I] |
-| `impersonal-constructions-formal` | grammar | Choosing between *se*, uno, the third-person plural, the ser passive and nominal forms, and agreement in passive *se* | `passive-voice` | PCIC Gramática C1 [I]; DPD *se* [I] |
-| `advanced-periphrases` | grammar | Venir a, andar plus gerund, acabar por, llegar a and tener plus participle, with their nuances | `verbal-periphrases` | PCIC Gramática C1 [I]; NGLE ch. 28 [I] |
+| `subjunctive-fine-contrasts` | grammar | Subjunctive for known facts in topic position, de ahí que, el que plus subjunctive, and the finer points of mood after quizás and tal vez (placement after the verb, a lo mejor with the indicative) | `mood-contrast-meaning`, `aunque-mood` | PCIC Gramática C1 (9.2.1) [V, PCIC Gramática C1–C2 inventory, cvc.cervantes.es, read 2026-12-09]; NGLE ch. 25 [I] |
+| `nominalisation` | grammar | Turning verbs and clauses into noun phrases for dense formal and academic prose | `word-building` | PCIC Gramática C1 (10.1) [V, PCIC Gramática C1–C2 inventory, cvc.cervantes.es, read 2026-12-09] |
+| `impersonal-constructions-formal` | grammar | Choosing between *se*, uno, the third-person plural, the ser passive and nominal forms, and agreement in passive *se* | `passive-voice` | PCIC Gramática C1 (7.1.4) [V, PCIC Gramática C1–C2 inventory, cvc.cervantes.es, read 2026-12-09]; DPD *se* [I] |
+| `advanced-periphrases` | grammar | Venir a, andar plus gerund, acabar por, llegar a and tener plus participle, with their nuances | `verbal-periphrases` | PCIC Gramática C1 (12.1) [V, PCIC Gramática C1–C2 inventory, cvc.cervantes.es, read 2026-12-09]; NGLE ch. 28 [I] |
 | `ra-form-indicative-recognition` | grammar | Recognising the -ra form used as a pluperfect or preterite in journalistic and literary writing. Recognition only. | `imperfecto-subjuntivo`, `pluscuamperfecto` | NGLE ch. 24 [I]; DPD [I] |
 | `information-structure` | grammar | Fronted topics with clitic doubling, subjects after the verb, and focus fronting | `cleft-sentences`, `double-object-pronouns` | NGLE ch. 40 [I] |
-| `conditional-variants` | grammar | De plus infinitive, the gerund, como plus subjunctive for warnings, siempre que and con que | `si-clauses-past-unreal`, `infinitive-constructions` | PCIC Gramática C1 [I] |
-| `concessive-variants` | grammar | Por más que, por mucho que, si bien, aun cuando and a pesar de que | `aunque-mood` | PCIC Gramática C1 [I] |
+| `conditional-variants` | grammar | De plus infinitive, the gerund, como plus subjunctive for warnings, siempre que and con que | `si-clauses-past-unreal`, `infinitive-constructions` | PCIC Gramática C1 (15.3.6) [V, PCIC Gramática C1–C2 inventory, cvc.cervantes.es, read 2026-12-09] |
+| `concessive-variants` | grammar | Por más que, por mucho que, si bien, aun cuando and a pesar de que | `aunque-mood` | PCIC Gramática C1 (15.3.9) [V, PCIC Gramática C1–C2 inventory, cvc.cervantes.es, read 2026-12-09] |
 | `gerund-norms` | grammar | The gerund of a later action and the gerund used as an adjective: frequent in writing, censured by the norm | `gerund-clauses` | DPD *gerundio* [I] |
 | `dequeismo-queismo` | grammar | De que where only que is correct, and the reverse: recognised in speech, avoided in careful writing | `prepositional-verbs` | DPD *dequeísmo*, *queísmo* [I] |
 | `article-fine-points` | grammar | Zero article with bare plurals and in headlines, generic reference, and the article before first names in some regions | `definite-articles`, `indefinite-articles` | NGLE ch. 14-15 [I] |
@@ -442,7 +459,7 @@ the learner can say which variety a text is in *(judgement)*.
 | `synonym-precision` | vocabulary | Choosing between near-synonyms by meaning, register and collocation | `word-building` | CEFR (shared id) |
 | `regional-colloquial-lexicon` | vocabulary | Frequent colloquial words and address terms of the main regions, for recognition, with the ones that are offensive elsewhere. Recognition only. | `regional-lexical-variation` | ASALE *Diccionario de americanismos* [I] |
 | `anglicisms-and-calques` | vocabulary | Borrowings and calques from English, which are accepted and which the norm advises against | `false-friends` | DPD [I] |
-| `expressive-intonation` | pronunciation | Intonation for surprise, irony, insistence and politeness | `emphatic-stress-and-focus` | CEFR (shared id); PCIC Pronunciación C1 [I] |
+| `expressive-intonation` | pronunciation | Intonation for surprise, irony, insistence and politeness | `emphatic-stress-and-focus` | CEFR (shared id); PCIC Pronunciación y prosodia C1–C2 (2.4, expressive speech acts and exclamations of surprise) [V, PCIC Pronunciación y prosodia C1–C2 inventory, cvc.cervantes.es, read 2026-12-09]; the inventory bands C1 and C2 together |
 | `debate-and-persuasion` | phrasing | Persuading, rebutting and holding the floor in a debate | `structuring-an-argument`, `polite-disagreement` | CEFR (shared id) |
 | `explaining-cultural-references` | phrasing | Explaining a cultural reference, custom or allusion to someone outside the culture | `proverbs-and-references` | CEFR (shared id); PCIC Saberes socioculturales C1 [I] |
 | `idiomatic-fluency` | phrasing | Using idioms and fixed expressions naturally and following them at speed | `idioms` | CEFR (shared id) |
@@ -547,14 +564,14 @@ have the same quality (`five-vowels`). Diphthongs with the weak vowels i and u
 (`diphthongs-and-hiatus`), and vowels merged across word boundaries in connected speech
 (`linking-and-synalepha`).
 
-**Consonants (taught variety)** [I]:
+**Consonants (taught variety)** [V JIPA 2003 consonant table and conventions, doi:10.1017/S0025100303001373; Avelino 2018, doi:10.1017/S0025100316000232; PCIC Pronunciación C1–C2 5.2.6, cvc.cervantes.es, read 2026-12-09, for the regions of [h]; the PDF and HTML were re-read 2026-12-09]:
 - stops /p t k/ unaspirated and /b d g/, the voiced ones softened to approximants between
   vowels and after most consonants (`spirant-b-d-g`); /t d/ dental;
 - fricatives /f s x/, with /x/ realised as [h] in the Caribbean, Central America and parts of
   Colombia and Spain; seseo, so c before e and i, z and s are all /s/ (`seseo-and-distincion`);
 - affricate /tʃ/; palatal /ʝ/ for both ll and y (`yeismo-variety`);
 - nasals /m n ɲ/; laterals /l/ (the palatal lateral of ll survives in some Andean and
-  Paraguayan speech [I] and in parts of non-urban Spain: JIPA 2003, p. 258 says it merged "in
+  Paraguayan speech [V PCIC Pronunciación A1–A2 5.2.1, cvc.cervantes.es, read 2026-12-09: Colombia's eastern cordillera, Ecuador (Loja, Azuay, Cañar), Peru except Lima, Bolivia except Tarija, Paraguay, Chile except Chiloé, parts of Uruguay and Argentina] and in parts of non-urban Spain [I]: JIPA 2003, p. 258 says it merged "in
   all the large cities in the Iberian Peninsula" [V, via `phonology/es.md`]);
 - rhotics: the tap and the trill, contrastive only between vowels (`tapped-and-trilled-r`).
 
@@ -740,9 +757,16 @@ Notes on concepts, keyed by id, not new concepts. All are [I] unless marked.
    2026-12-09 (header): the subjunctive, past tenses, conditional, pluperfect and personal a match
    [V]. The map departs from the PCIC, by judgement, for `stem-changing-verbs` and the A2 part of
    `irregular-yo-forms` (PCIC A2, here A1), `estar-gerund-progressive` (PCIC A2, here A1),
-   `futuro-simple` (PCIC B1, here A2) and `leismo-recognition` (PCIC B2, here B1). Still to check:
-   the C1–C2 Gramática inventory and every non-Gramática inventory row (Funciones, Nociones,
-   Pronunciación), all [I].
+   `futuro-simple` (PCIC B1, here A2) and `leismo-recognition` (PCIC B2, here B1). The evidence
+   pass of 2026-12-09 read the C1–C2 Gramática inventory and the three Pronunciación inventories
+   and found further departures, all kept by judgement with the PCIC level stated in the row's
+   Source cell: A1 `ir-a-future` (PCIC A2) and the *poder* part of `querer-poder-infinitive`
+   (PCIC A2); A2 `reflexive-verbs` (PCIC A1), `relative-que-donde` (*que* A1), `apocope-adjectives`
+   (PCIC B1) and `pero-vs-sino` (*sino* B2); B1 `neuter-lo` (PCIC A2), `ser-estar-meaning-shift`,
+   `relative-lo-que-el-que` and `accidental-se` (PCIC B2); B2 `como-si` and `relatives-formal-cuyo`
+   (PCIC C1); pronunciation `spirant-b-d-g` (PCIC B1–B2) and `emphatic-stress-and-focus` (PCIC
+   C1–C2). Still to check: every Funciones, Nociones, Ortografía and other non-Gramática,
+   non-Pronunciación inventory row, all [I].
 2. **A1 size (55, 10 of them pronunciation).** Present-tense morphology is front-loaded; if beta
    error rates show overload, move `demonstratives`' aquel series and `contractions-al-del` to A2.
 3. **Production of the Latin American past-tense pattern** (`perfecto-vs-indefinido-variety`):
@@ -794,7 +818,14 @@ Notes on concepts, keyed by id, not new concepts. All are [I] unless marked.
   the ASELE proceedings hosted on the CVC, as summarised by search), that the three past
   tenses start at A2. On 2026-12-09 (review resolution) the Gramática inventories A1–A2 and
   B1–B2 were read at cvc.cervantes.es (`.../plan_curricular/niveles/02_gramatica_inventario_a1-a2.htm`
-  and `..._b1-b2.htm`); see the header for what they confirmed.
+  and `..._b1-b2.htm`); see the header for what they confirmed. On 2026-12-09 (evidence pass) the
+  C1–C2 Gramática inventory
+  (https://cvc.cervantes.es/ensenanza/biblioteca_ele/plan_curricular/niveles/02_gramatica_inventario_c1-c2.htm)
+  and the Pronunciación y prosodia inventories
+  (https://cvc.cervantes.es/ensenanza/biblioteca_ele/plan_curricular/niveles/03_pronunciacion_inventario_a1-a2.htm,
+  `..._b1-b2.htm`, `..._c1-c2.htm`) were read, and the index page
+  https://cvc.cervantes.es/ensenanza/biblioteca_ele/plan_curricular/ lists the inventories as
+  Gramática, Pronunciación, Ortografía, Funciones and so on; the page gives no publication year.
 - **Davies, M. & Davies, K. H. (2018).** *A Frequency Dictionary of Spanish: Core Vocabulary
   for Learners*, 2nd edition. Routledge (Routledge Frequency Dictionaries). ISBN
   978-1-138-68654-0. Verified: web corpus of over 2 billion words from 21 countries, 5,000

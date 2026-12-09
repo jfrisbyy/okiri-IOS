@@ -1,4 +1,4 @@
-<!-- Source commit: a944b49147553693990e89ca92b7fe14ae762da1; path: docs/curriculum/it.md -->
+<!-- Source commit: e88933bdc7e328dbf73e7a464f3a3d930e5593fa; path: docs/curriculum/it.md -->
 # Italian (it): A1–C2 concept map
 
 **Status:** proposal for owner review, 7 December 2026. Documents only; nothing here changes

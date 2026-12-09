@@ -142,7 +142,13 @@ def validate(pack, language, concepts, level=None, full=False):
                         errors.append(f'{pos}: expected three distinct distractors')
                     elif isinstance(row.get('en'), str) and key_for(row['en']) in set(map(key_for, opts)):
                         errors.append(f'{pos}: answer is a distractor')
-                    if concept.recognition and (row.get('mode') != 'recognition' or not isinstance(row.get('fr'), str) or '___' in row['fr']):
+                    cue, ask = row.get('fr'), row.get('ask')
+                    if 'ask' in row and (not isinstance(ask, str) or not ask.strip()):
+                        errors.append(f'{pos}: ask must be non-empty text')
+                    if isinstance(ask, str) and isinstance(cue, str) and '___' in cue and '___' not in ask:
+                        errors.append(f'{pos}: displayed custom question omits its cloze')
+                    if concept.recognition and (row.get('mode') != 'recognition' or not isinstance(cue, str)
+                                                or '___' in cue or (isinstance(ask, str) and '___' in ask)):
                         errors.append(f'{pos}: recognition-only needs a recognition question')
                     continue
                 required(row, 'note blank', pos, errors)

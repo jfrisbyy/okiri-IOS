@@ -11,3 +11,8 @@
 | Independent A, 7a871bb | numbers-time.10 | Czekam już dziesięć minut now has the natural ongoing translation “I have been waiting for ten minutes.” |
 | Independent A, 7a871bb | everyday-vocab.7 | Replaced the abstract phrase with Mam blisko do pracy, updating the blank, meaning and note. |
 | Independent A, 7a871bb | vocative-in-address.5 | Familiar Piotrze now introduces usiądź tutaj; the surrounding formal panie example remains independently illustrated. |
+| Independent A, 8c48b7c | relaying-simple-information.2 | Changed room-number phrase to w sali numer pięć. |
+| Independent A, 8c48b7c | simple-online-posts.p1 | Changed keyed meaning to add a comment. |
+| Independent A, 8c48b7c | y-vs-i-vowel.2 | Replaced the earlier example with an instruction about a drum, preserving bić and its vowel contrast. |
+| Independent A, 8c48b7c | everyday-spoken-forms.p1 | Surrounded the quoted Polish reply with typographic quotation marks. |
+| Independent A, 8c48b7c | voicing-assimilation.6 | Moved the time limit first: Mam minutę na wpisanie kodu. |

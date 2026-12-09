@@ -44,6 +44,7 @@ Continue the remaining authoring, collect separate accuracy/pedagogy reports for
 - 416f17f Extend five Foundation packs and record independent Polish accuracy findings
 - 58c4b94 Expand six Foundation packs and repair rendered assessment prompts
 - 8c48b7c Freeze complete Italian and expand Dutch, Polish, Turkish and Portuguese content
+- ccb8b1c Resolve full Spanish linguistic review and record independent Dutch and Turkish findings
 
 ## Current structural inventory
 
@@ -55,7 +56,7 @@ Continue the remaining authoring, collect separate accuracy/pedagogy reports for
 | pt-BR | 40/51 | 0/49 | 400 | 120 |
 | nl | 56/56 | 34/47 | 900 | 270 |
 | sv | 0/58 | 0/47 | 0 | 0 |
-| pl | 61/61 | 19/46 | 800 | 240 |
+| pl | 61/61 | 29/46 | 900 | 270 |
 | tr | 40/65 | 0/47 | 400 | 120 |
 | id | 0/55 | 0/46 | 0 | 0 |
 

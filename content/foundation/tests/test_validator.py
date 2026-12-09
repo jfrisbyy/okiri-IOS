@@ -1,4 +1,3 @@
-import copy
 import json
 from pathlib import Path
 import runpy
@@ -48,6 +47,17 @@ class Tests(unittest.TestCase):
         errors = '\n'.join(V['validate'](pack,'es',TAX))
         for text in ('NFC','answer is a distractor','repeated stable ID','blank absent'):
             self.assertIn(text, errors)
+
+    def test_custom_prompt_must_display_its_cloze(self):
+        pack = fixture()
+        probe = pack['skills'][0]['probes'][0]
+        probe.update(fr='Ana ___ aquí.', ask='Choose the present.')
+        self.assertIn('displayed custom question omits its cloze',
+                      '\n'.join(V['validate'](pack, 'es', TAX)))
+        probe['ask'] += ' Ana ___ aquí.'
+        self.assertEqual(V['validate'](pack, 'es', TAX), [])
+        probe['ask'] = 1
+        self.assertIn('ask must be non-empty text', '\n'.join(V['validate'](pack, 'es', TAX)))
 
     def test_recognition(self):
         tax = {'sample': CONCEPT('grammar','A1',True)}

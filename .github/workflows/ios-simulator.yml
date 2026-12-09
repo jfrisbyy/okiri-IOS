@@ -8,11 +8,16 @@ on:
       suite:
         description: Simulator tests to run
         type: choice
-        options: [baseline, discovery, discovery-ui]
+        options: [baseline, discovery, discovery-ui, coordinator-search-ui]
         default: baseline
       discovery_sha:
         description: Exact S12 commit for discovery-ui
         type: string
+      discovery_ui_journey:
+        description: Discovery journey to exercise for discovery-ui
+        type: choice
+        options: [publisher, creator]
+        default: publisher
 permissions:
   contents: read
 jobs:
@@ -21,21 +26,39 @@ jobs:
     timeout-minutes: 35
     env:
       TEST_SUITE: ${{ inputs.suite }}
-      DISCOVERY_UI_TEST: testSearchSourceArticleAndBack
+      PUBLISHER_UI_TEST: testSearchSourceArticleAndBack
+      CREATOR_UI_TEST: testSmartSearchOpensCreatorProfilePlaysItemAndReturns
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
       - name: Verify and check out pinned discovery commit
-        if: github.event_name == 'workflow_dispatch' && (inputs.suite == 'discovery' || inputs.suite == 'discovery-ui')
+        if: github.event_name == 'workflow_dispatch' && (inputs.suite == 'discovery' || inputs.suite == 'discovery-ui' || inputs.suite == 'coordinator-search-ui')
         env:
           DISCOVERY_COMMIT: 4bec30efeb4c3901b11cceaf3a5b4179259e2093
           DISCOVERY_REF: refs/heads/codex/okiri-20261208/s12
           REQUESTED_DISCOVERY_COMMIT: ${{ inputs.discovery_sha }}
+          DISCOVERY_UI_JOURNEY: ${{ inputs.discovery_ui_journey }}
         shell: bash
         run: |
           set -euo pipefail
-          if [[ "$TEST_SUITE" == discovery-ui ]]; then
+          ui_tests=''
+          if [[ "$TEST_SUITE" == coordinator-search-ui ]]; then
+            test "$GITHUB_REF" = refs/heads/codex/okiri-20261208/s00
+            DISCOVERY_COMMIT=3c0d00814ba6542103fabf04c24100539e7cba89
+            if [[ -n "$REQUESTED_DISCOVERY_COMMIT" && "$REQUESTED_DISCOVERY_COMMIT" != "$DISCOVERY_COMMIT" ]]; then
+              echo 'Coordinator search verification uses its fixed, reviewed S12 base' >&2
+              exit 1
+            fi
+            patch="$RUNNER_TEMP/discovery-search-submit.patch"
+            git show "$GITHUB_SHA:.github/fixtures/discovery-search-submit.patch" > "$patch"
+            ui_tests="$PUBLISHER_UI_TEST $CREATOR_UI_TEST"
+          elif [[ "$TEST_SUITE" == discovery-ui ]]; then
+            case "${DISCOVERY_UI_JOURNEY:-publisher}" in
+              publisher) ui_tests=$PUBLISHER_UI_TEST ;;
+              creator) ui_tests=$CREATOR_UI_TEST ;;
+              *) echo 'Unknown Discovery UI journey' >&2; exit 1 ;;
+            esac
             if [[ ! "$REQUESTED_DISCOVERY_COMMIT" =~ ^[0-9a-f]{40}$ ]]; then
               echo 'Discovery UI requires a 40-character lowercase commit SHA' >&2
               exit 1
@@ -46,11 +69,23 @@ jobs:
           git merge-base --is-ancestor "$DISCOVERY_COMMIT" FETCH_HEAD
           git checkout --detach "$DISCOVERY_COMMIT"
           test "$(git rev-parse HEAD)" = "$DISCOVERY_COMMIT"
-          if [[ "$TEST_SUITE" == discovery-ui ]] &&
-             ! git grep -q -E "func[[:space:]]+$DISCOVERY_UI_TEST[[:space:]]*\(" HEAD -- ios/OkiriUITests; then
-            echo "Missing Discovery UI test: $DISCOVERY_UI_TEST" >&2
-            exit 1
+          if [[ "$TEST_SUITE" == coordinator-search-ui ]]; then
+            git apply --check --index "$patch"
+            git apply --index "$patch"
+            product_tree=$(git write-tree)
+            printf 'Coordinator revision %s, S12 base %s, patched product tree %s\n' "$GITHUB_SHA" "$DISCOVERY_COMMIT" "$product_tree"
+            if [[ "$product_tree" != 3848f3ecc5bd87d1c58d02b7cb2a8dff33e0decc ]]; then
+              echo 'Candidate differs from the reviewed Search fix and regression tests' >&2
+              exit 1
+            fi
           fi
+          for ui_test in $ui_tests; do
+            if ! git grep --cached -q -E "func[[:space:]]+$ui_test[[:space:]]*\(" -- ios/OkiriUITests; then
+              echo "Missing Discovery UI test: $ui_test" >&2
+              exit 1
+            fi
+          done
+          printf 'DISCOVERY_UI_TESTS=%s\n' "$ui_tests" >> "$GITHUB_ENV"
       - name: Build Okiri and run selected simulator tests
         shell: bash
         run: |
@@ -65,7 +100,7 @@ jobs:
                 -only-testing:OkiriUITests/OkiriUITests/testArticleCanScrollBackToHeadlineFromFooter
               )
               ;;
-            discovery|discovery-ui)
+            discovery|discovery-ui|coordinator-search-ui)
               tests=(
                 -only-testing:OkiriTests/SmartSearchRankingTests
                 -only-testing:OkiriTests/SmartSearchModelTests
@@ -77,22 +112,28 @@ jobs:
               exit 1
               ;;
           esac
-          if [[ "$suite" == discovery-ui ]]; then
-            tests+=("-only-testing:OkiriUITests/OkiriUITests/$DISCOVERY_UI_TEST")
+          if [[ "$suite" == discovery-ui || "$suite" == coordinator-search-ui ]]; then
+            for ui_test in ${DISCOVERY_UI_TESTS:?Missing test selection}; do
+              tests+=("-only-testing:OkiriUITests/OkiriUITests/$ui_test")
+            done
           fi
-          printf 'Product SHA %s\n' "$(git rev-parse HEAD)"
+          if [[ "$suite" != coordinator-search-ui ]]; then
+            printf 'Product SHA %s\n' "$(git rev-parse HEAD)"
+          fi
           printf 'Test filter %s\n' "${tests[@]}"
           device=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; d=json.load(sys.stdin)["devices"]; print(next(x["udid"] for r,group in sorted(d.items(), reverse=True) if ".iOS-" in r for x in group if x["name"].startswith("iPhone")))')
           build=(xcodebuild test -project ios/Okiri.xcodeproj -scheme Okiri
             -destination "platform=iOS Simulator,id=$device" CODE_SIGNING_ALLOWED=NO
             -parallel-testing-enabled NO "${tests[@]}")
-          if [[ "$suite" == discovery-ui ]]; then
+          if [[ "$suite" == discovery-ui || "$suite" == coordinator-search-ui ]]; then
             log="$RUNNER_TEMP/okiri-discovery-ui.log"
             "${build[@]}" | tee "$log"
-            if ! grep -Fq "Test Case '-[OkiriUITests.OkiriUITests $DISCOVERY_UI_TEST]' passed (" "$log"; then
-              echo "Discovery UI test did not report a passing result: $DISCOVERY_UI_TEST" >&2
-              exit 1
-            fi
+            for ui_test in $DISCOVERY_UI_TESTS; do
+              if ! grep -Fq "Test Case '-[OkiriUITests.OkiriUITests $ui_test]' passed (" "$log"; then
+                echo "Discovery UI test did not report a passing result: $ui_test" >&2
+                exit 1
+              fi
+            done
           else
             "${build[@]}"
           fi

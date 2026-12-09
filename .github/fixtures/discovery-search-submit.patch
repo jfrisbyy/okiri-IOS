@@ -1,0 +1,94 @@
+diff --git a/ios/Okiri/Services/SmartSearchModel.swift b/ios/Okiri/Services/SmartSearchModel.swift
+index 242c82eb12aefa65ab1184002705fc65306c3a7b..f3f9af374f9236a3547860911e9bf26ed0757b61 100644
+--- a/ios/Okiri/Services/SmartSearchModel.swift
++++ b/ios/Okiri/Services/SmartSearchModel.swift
+@@ -202,9 +202,10 @@ final class SmartSearchModel {
+     // MARK: Searching
+ 
+     /// Search what the field holds (or `query`, a tapped recent search).
+-    func submit(_ query: String? = nil, now: Date? = nil) {
++    @discardableResult
++    func submit(_ query: String? = nil, now: Date? = nil) -> Bool {
+         synchronizeContext()
+-        guard !isClosed, query != nil || !isComposing, let context = currentContext else { return }
++        guard !isClosed, query != nil || !isComposing, let context = currentContext else { return false }
+         draftTask?.cancel()
+         draftTask = nil
+         if let query {
+@@ -212,12 +213,13 @@ final class SmartSearchModel {
+             isComposing = false
+         }
+         let clean = cleanedQuery
+-        guard clean.count >= Tuning.smartSearchMinQueryChars else { return }
++        guard clean.count >= Tuning.smartSearchMinQueryChars else { return false }
+         if explicitlySubmitted, request?.context == context, page?.query == clean,
+            !catalogueOnly || (catalogueState != .unavailable && catalogueState != .forbidden) {
+-            return
++            return true
+         }
+         beginSearch(clean, context: context, explicitly: true, now: now ?? clock())
++        return true
+     }
+ 
+     /// Only a committed draft can request suggestions. Ordinary drafts stay on the device.
+diff --git a/ios/Okiri/Views/SmartSearchView.swift b/ios/Okiri/Views/SmartSearchView.swift
+index b381404902b19aeefd18bb1231a41415ebd514cc..c7e007ee9410cd080ed5a25718a539c72538f889 100644
+--- a/ios/Okiri/Views/SmartSearchView.swift
++++ b/ios/Okiri/Views/SmartSearchView.swift
+@@ -382,7 +382,9 @@ private struct SmartSearchTextField: View {
+         HStack(spacing: Space.xs) {
+             SmartSearchDraftField(text: model.text, focused: $fieldFocused,
+                                   onEdit: { model.edit($0, isComposing: $1) },
+-                                  onSubmit: { model.submit() })
++                                  onSubmit: {
++                                      if model.submit() { fieldFocused = false }
++                                  })
+             if !model.text.isEmpty {
+                 Button {
+                     model.edit("", isComposing: false)
+diff --git a/ios/OkiriTests/SmartSearchTests.swift b/ios/OkiriTests/SmartSearchTests.swift
+index 5671ee408eeccefeb143a01df7e2123688d31c77..c2f293a1ae2803668fe6951604aba992a4dcd296 100644
+--- a/ios/OkiriTests/SmartSearchTests.swift
++++ b/ios/OkiriTests/SmartSearchTests.swift
+@@ -753,7 +753,7 @@ struct SmartSearchModelTests {
+     @Test func aTooShortQueryDoesNothing() throws {
+         let model = SmartSearchModel(store: AppStore(persistence: nil), sources: StubSources(),
+                                      historyStore: SearchHistoryStore(defaults: SS.defaults()), tree: try SS.tree())
+-        model.submit(" a ")
++        #expect(!model.submit(" a "))
+         #expect(model.phase == .history)
+         #expect(model.recent.isEmpty)
+     }
+@@ -829,8 +829,8 @@ struct SmartSearchModelTests {
+         let store = AppStore(persistence: defaults, languageRegistry: TargetLanguageConfig.testRuns)
+         let model = SmartSearchModel(store: store, sources: spy, historyStore: SearchHistoryStore(defaults: defaults),
+                                      tree: try SS.tree())
+-        model.submit("#e\u{301}COUTE")
+-        model.submit()
++        #expect(model.submit("#e\u{301}COUTE"))
++        #expect(model.submit())
+         await settle(model)
+         let tag = try #require(model.catalogueHits.first)
+         #expect(tag.target == .topic(id: 1104))
+@@ -998,7 +998,7 @@ struct SmartSearchModelTests {
+         let model = SmartSearchModel(store: store, sources: spy, historyStore: history, tree: try SS.tree(),
+                                      receiveFeedback: { feedback.append($0); return true })
+         model.edit("#éCOUTE", isComposing: true)
+-        model.submit()
++        #expect(!model.submit())
+         try await Task.sleep(for: .milliseconds(350))
+         #expect(await spy.searchCalls.isEmpty)
+         #expect(model.recent.isEmpty)
+diff --git a/ios/OkiriUITests/OkiriUITests.swift b/ios/OkiriUITests/OkiriUITests.swift
+index e706588ea978ba364d96e022f4ceec06435a7d53..9c7ac9602a9e92d169c44614ac94f630df87638f 100644
+--- a/ios/OkiriUITests/OkiriUITests.swift
++++ b/ios/OkiriUITests/OkiriUITests.swift
+@@ -87,6 +87,8 @@ final class OkiriUITests: XCTestCase {
+         XCTAssertTrue(field.waitForExistence(timeout: 10), app.debugDescription)
+         field.tap()
+         field.typeText("Le Phare catalogue\n")
++        XCTAssertTrue(app.keyboards.firstMatch.waitForNonExistence(timeout: 5),
++                      "Submitting Search should leave the full results list available.")
+ 
+         let result = app.buttons["smart-search-source-news:le-phare.example"].firstMatch
+         let results = app.scrollViews["smart-search-results"].firstMatch

@@ -114,7 +114,7 @@ the other's findings. The process is AI only: no native speaker has checked any 
 | 6 | Size of N in the vocabulary-field proof (B10) | (not raised) | N distinct lemmas, "for example 8 at A1–A2, 10 at B1+". | B's example values adopted and tagged [I, a proposal] in both files. | Beta data can tune N. The values are a proposal, not a verified threshold. | resolved |
 | 7 | How to tag the B2–C2 claims (A10, B5) | Tag each normative or distributional claim. | Tag inline in every field; a tag in Sources does not cover the claims. | A tag at the end of every untagged Form, Use or Pitfalls field, with a header rule that it covers the field. Claims backed by the PCIC or JIPA get [V]. | This meets B's per-field requirement and A's per-claim aim at the granularity the evidence supports, and leaves no factual clause untagged. | resolved |
 | 8 | PCIC placements kept as judgement (A4, A23): `estar-gerund-progressive` A1 (PCIC A2), `leismo-recognition` B1 (PCIC B2) | Keep them if wanted, but declare them *(judgement)*. | (B16 only: re-level `si-clauses-real`) | Kept and declared, each with its PCIC level, in the map rows, the Placement paragraphs, Judgement call 1 and the notes. | The map's reasons still hold: "what are you doing" is an A1 exchange, and the B1 feed reaches Peninsular media. A asked only that the departures be declared. | resolved |
-| 9 | PCIC departures kept by judgement after the evidence pass (extends row 8) | A4, A23 asked for each departure to be declared | (B16 only) | The map level is kept and the row states the PCIC level for 19 concepts: A1 `ir-a-future`, `querer-poder-infinitive` (poder); A2 `tener-que-hay-que`, `muy-vs-mucho`, `prepositional-pronouns` (PCIC level corrected, map level equal or earlier), `reflexive-verbs`, `relative-que-donde`, `apocope-adjectives`, `pero-vs-sino`; B1 `neuter-lo`, `ser-estar-meaning-shift`, `relative-lo-que-el-que`, `accidental-se`; B2 `si-clauses-past-unreal` (PCIC level corrected), `como-si`, `relatives-formal-cuyo`; pronunciation `spirant-b-d-g`, `emphatic-stress-and-focus`. Listed in map Judgement call 1 | The PCIC inventories (Gramática C1–C2 and Pronunciación read today) place these items at another level than the map. The map's sequencing reasons (what a learner needs first) are unchanged, and ids and levels are not moved without the owner (log row 8 applies) | resolved |
+| 9 | PCIC departures kept by judgement after the evidence pass (extends row 8) | A4, A23 asked for each departure to be declared | (B16 only) | The map level is kept and the row states the PCIC level for 18 concepts: A1 `ir-a-future`, `querer-poder-infinitive` (poder); A2 `tener-que-hay-que`, `muy-vs-mucho`, `prepositional-pronouns` (PCIC level corrected, map level equal or earlier), `reflexive-verbs`, `relative-que-donde`, `apocope-adjectives`, `pero-vs-sino`; B1 `neuter-lo`, `ser-estar-meaning-shift`, `relative-lo-que-el-que`, `accidental-se`; B2 `si-clauses-past-unreal` (PCIC level corrected), `como-si`, `relatives-formal-cuyo`; pronunciation `spirant-b-d-g`, `emphatic-stress-and-focus`. Listed in map Judgement call 1 | The PCIC inventories (Gramática C1–C2 and Pronunciación read today) place these items at another level than the map. The map's sequencing reasons (what a learner needs first) are unchanged, and ids and levels are not moved without the owner (log row 8 applies) | resolved |
 | 10 | Murcian (2015) and Eastern Andalusian (2020) JIPA illustrations (A, `phonology/es.md` Inventory and Sources) | Reported them as listed in the English Wikipedia article "Spanish phonology" | (not raised) | The statement is no longer made as a fact: the article's reference list, read today, shows Castilian (2003), Argentine (2018) and Martínez Celdrán (2004) and no Murcian or Eastern Andalusian JIPA entry in the part of the page that was visible | The tail of the page (further reading) was not visible, so the claim is neither confirmed nor refuted; no curriculum claim rests on it | resolved |
 | 11 | Glottal stops before vowel-initial words (`linking-and-synalepha`) | (not raised) | (not raised) | The note "no glottal stops before word-initial vowels [I]" is replaced by Avelino 2018's statement that a glottal stop is non-phonemic but may be inserted as the onset of an onsetless syllable [V] | The Mexico City illustration transcribes one such insertion in its passage; the learner target (no strong break between words) is unchanged | resolved |
 
@@ -155,8 +155,12 @@ removed and no map level was changed; still 243 concepts.
 Rows 1–16 are the 16 sources fetched; rows 17–20 are the four unreachable. In the PCIC
 Pronunciación rows the "region claims" are the upgraded [I] clauses of the Varieties table of
 `phonology/es.md` (coda s, word-final n, merged r and l, the ll/y distinction regions) and of the
-map's pronunciation notes. Tags counted: 152 upgraded in total (143 PCIC source cells in the
-map, the notes and the phonology concept notes, and 9 clauses elsewhere).
+map's pronunciation notes. Tags counted: 152 upgraded in total: 143 PCIC source-cell tags in the
+map, the notes and the phonology concept notes (an entry that cites two inventories is counted
+under each in the table, so the column sums are larger than 143), and 9 clauses elsewhere (3 region
+clauses of the Varieties table, 2 ll/y region clauses in `phonology/es.md`, the consonant block and
+the ll/y regions of the map's pronunciation notes, the ODbL share-alike clause and the CC
+compatibility clause in `frequency/es.md`).
 
 ### Corrections and downgrades
 
@@ -207,7 +211,7 @@ map, the notes and the phonology concept notes, and 9 clauses elsewhere).
 Table 2 holds 40 corrections (rows 1–38 are the map, notes and phonology Source cells whose PCIC
 level the inventory contradicted: the same concept can appear once per file; rows 39–40 are the
 glottal-stop note and the reported Wikipedia listing) and 1 downgrade (row 41). The map levels of
-the 19 concepts in rows 1–38 are unchanged; the Source cell now states the PCIC level and the
+the 18 concepts in rows 1–38 are unchanged; the Source cell now states the PCIC level and the
 row says *(judgement)* for the map's placement (log row 9, map Judgement call 1).
 
 Checked and left unchanged: the existing [V] PCIC tags (personal a, the three past tenses, the

@@ -248,8 +248,8 @@ struct LanguagePlumbingTests {
         #expect(store.concepts == mastery)
 
         let stalled = video("fr-stall")
-        model.cardDidAppear(stalled, now: now.addingTimeInterval(100))
         let beforeStall = store.feedTaste
+        model.cardDidAppear(stalled, awaitingFrame: true, now: now.addingTimeInterval(100))
         model.cardDidDisappear(stalled, watchedSeconds: 0, now: now.addingTimeInterval(100.1))
         #expect(store.feedTaste == beforeStall)
         #expect(store.concepts == mastery)

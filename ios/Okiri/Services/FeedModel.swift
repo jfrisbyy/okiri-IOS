@@ -223,6 +223,9 @@ final class FeedModel {
     @ObservationIgnored private var watchedSecondsFromEarlierCards: TimeInterval = 0
     /// Today's card, built once per load from the store.
     @ObservationIgnored private var todayCard: FeedItem? = nil
+    /// Native kit hook (session F3, views): false when the home keeps Today's "next practice" out of the
+    /// feed (My learning and the account menu carry it). Set before the first load.
+    @ObservationIgnored var pinsTodayCard = true
     /// Micro lessons prepared for this load (the selector's top concepts).
     @ObservationIgnored private var microPool: [FeedItem] = []
     /// The micro lessons' seeded shuffles (distractor order).
@@ -1131,7 +1134,8 @@ final class FeedModel {
     private func preparePracticeCards(now: Date) {
         guard readsActiveLearningTarget else { return }
         let snapshot = store.feedPracticeSnapshot(now: now)
-        todayCard = FeedPractice.todayItem(snapshot, language: language)
+        // Native kit (session F3): Home shows "next practice" in My learning and the account menu instead.
+        todayCard = pinsTodayCard ? FeedPractice.todayItem(snapshot, language: language) : nil
         if store.feedTaste.levelBaseline == nil {
             var taste = store.feedTaste
             taste.levelBaseline = snapshot.level

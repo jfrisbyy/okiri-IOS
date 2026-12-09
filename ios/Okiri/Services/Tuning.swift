@@ -2967,3 +2967,14 @@ nonisolated extension Tuning {
     /// Milliseconds between two playback-position checks while a script cue plays.
     static let scriptTeachingCuePollMilliseconds: Int = 60
 }
+
+// MARK: - Native kit (session F3: the feed's post chrome, menus and profiles; Views/FeedPostChrome.swift)
+nonisolated extension Tuning {
+    /// Most "Show again later" requests kept per learner and target; the oldest go first.
+    static let feedShowAgainMaxPending: Int = 50
+    /// Lines a post's caption may take under its picture before it is cut.
+    static let feedPostCaptionMaxLines: Int = 3
+    /// Caption lengths (characters) up to which a post's caption is set large, then medium; longer ones are small.
+    static let feedPostCaptionLargeMaxCharacters: Int = 34
+    static let feedPostCaptionMediumMaxCharacters: Int = 64
+}

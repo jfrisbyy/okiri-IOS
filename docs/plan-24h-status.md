@@ -216,3 +216,21 @@ Base hot-file work on `claude/p24-integrate` once "hub ready" is posted below; i
     Linux harness running.
   - Both go to `claude/p24-integrate` when their harness runs are green, then through the gate, then to `main`
     together with batch 4.
+
+## Session F3 (native UI, `claude/p24-native-ui`)
+
+- 9 Dec ~22:05 UTC · **Owner asked this session to push to `main` so they can test on a phone.** `main` fast-forwarded
+  `a23d9e8 → 1509803` (non-force) by this session at the owner's request, outside the usual integrator path.
+  Session 1: `claude/p24-integrate` no longer contains `main`; merge `origin/main` before the next fast-forward.
+- HANDOVER claude/p24-native-ui @ 1509803: native kit slice 1 (feed opens on a post, Today un-pinned via
+  `FeedModel.pinsTodayCard`; post chrome with caption, byline, Follow, bookmark, Show again; toolbar with avatar
+  disclosure, centred selector, one Search; account menu, feed picker, My learning, creator page on the kit's paper;
+  guest Following empty state). Checks run: Apple build gate `okiri-school-workspaces` green on `1509803` (run
+  48411451843; the `okiri` and `okiri-kids` jobs of that run were cancelled by this session to free a runner and have
+  NOT been built); Linux harness 84/84 in FeedSelection, FeedPassTwo, FeedCardDesign, FeedEngine; 4 iOS lints clean;
+  sync_feed_fixtures in step. NOT yet run on this SHA: simulator tests and screenshots (native-kit-screenshots run
+  48411892686 in progress on `0be41b4`), the full harness (running).
+- Known gaps at `1509803`: Show again later stores a scoped request (`FeedSelectionScope.toggleShowAgain`) that the
+  ranker does not consume yet (session F2: please bind); no like control on store-mode video pages.
+- Later commits on the branch (card families, native player, Talk call, Speak journal, class workspace, Kids style;
+  head `71fe162`) have not been through Xcode yet: build gate run 48415269806 in progress. `main` follows once green.

@@ -14,10 +14,13 @@
 //  why it cannot be used (permission / no speech key / no input device).
 //
 //  Redesign (docs/redesign-spec.md, "Talk"): the scenario list is glass rows on
-//  the aura background, and a call is a call screen — a gradient orb for the
-//  partner, live captions as chat bubbles, glass captions / mute / hint
-//  buttons around the mic, a red hang-up, then the recap in glass. What the orb
-//  and the status line show is `CallScreen` (view-free, harness-tested).
+//  the aura background. A call is drawn in the native kit's "Live conversation"
+//  look (design/native-kit/references/interaction/speaking.jpg): cream paper,
+//  Kiri's mark and name with a quiet End in the header, the partner's line in
+//  play in a soft green block, earlier lines as a thread, suggested replies as
+//  outlined rows, paper captions / mute / hint buttons around a deep-green mic,
+//  then the recap on paper. What the status line shows is `CallScreen`
+//  (view-free, harness-tested).
 //
 
 import AVFoundation
@@ -366,16 +369,34 @@ private struct ConverseCallView: View {
 
     /// Design values for the call screen (not engine constants).
     private enum Layout {
-        static let gutter: CGFloat = 16
-        static let orbLarge: CGFloat = 200
-        static let orbSmall: CGFloat = 104
-        static let bubbleRadius: CGFloat = 22
-        static let bannerRadius: CGFloat = 18
-        static let micSize: CGFloat = 68
+        static let gutter: CGFloat = KitMetrics.pageMargin
+        static let partnerMark: CGFloat = 44
+        static let quietMark: CGFloat = 96
+        static let partnerRadius: CGFloat = 22
+        static let partnerPadding: CGFloat = 19
+        static let statusDot: CGFloat = 7
+        static let typingDot: CGFloat = 5
+        static let replyRadius: CGFloat = 14
+        static let fieldRadius: CGFloat = 22
+        static let noticeRadius: CGFloat = 12
+        static let suggestionRadius: CGFloat = 10
+        static let suggestionHeight: CGFloat = 48
+        static let micSize: CGFloat = 72
         static let ringLine: CGFloat = 4
-        static let hangUpSize: CGFloat = 56
-        static let hangUpRed = Color(hex: "DC2626")
+        static let sendSize: CGFloat = 44
+        static let threadInset: CGFloat = 40
+        static let recapMark: CGFloat = 56
+        static let disabledOpacity: Double = 0.45
     }
+
+    /// The partner on the call: the same caller the feed's incoming Talk call names.
+    private static let partnerName = "Kiri"
+    private static let partnerMonogram = "k"
+    /// The scroll anchor of the partner's block (the bottom of the conversation).
+    private static let partnerAnchor = "partner"
+
+    /// Talk scenarios are French-only: the list and the feed entry refuse any other language.
+    private var languageName: String { TargetLanguageConfig.french.displayName }
 
     private var chromeScale: CGFloat { Theme.chromeScale(chromeScaleRaw) }
 
@@ -384,11 +405,10 @@ private struct ConverseCallView: View {
                             tutorThinking: tutorThinking, tutorSpeaking: NaturalVoice.shared.isSpeaking)
     }
 
+    private var statusLine: String { CallScreen.statusLine(orbState, elapsedSeconds: elapsed) }
+
     var body: some View {
-        ZStack {
-            AuraBackground()
-            if ended { reviewView } else { chatView }
-        }
+        callPage
         .onAppear { startCall() }
         .onDisappear { teardown() }
         .onChange(of: currentScope) { _, scope in
@@ -442,62 +462,111 @@ private struct ConverseCallView: View {
         }
     }
 
+    /// The call and its recap on cream paper. The light scheme is forced on this content only, so
+    /// the text field and progress views draw for paper; the alert and the report sheet are
+    /// attached outside it and keep the app's own scheme.
+    private var callPage: some View {
+        ZStack {
+            Theme.kitCream.ignoresSafeArea()
+            if ended { reviewView } else { chatView }
+        }
+        .foregroundStyle(Theme.kitInk)
+        .tint(Theme.kitForest)
+        .environment(\.colorScheme, .light)
+    }
+
     // MARK: Call
 
     private var chatView: some View {
         VStack(spacing: 0) {
-            callTopBar
-            PartnerOrb(state: orbState, gradient: gradient, emoji: scenario.emoji,
-                       size: (showCaptions ? Layout.orbSmall : Layout.orbLarge) * chromeScale)
-                .padding(.vertical, showCaptions ? Space.md : Space.xxl)
-                .accessibilityElement(children: .ignore)
-                .accessibilityLabel("Your tutor")
-                .accessibilityValue(CallScreen.statusLine(orbState, elapsedSeconds: elapsed))
-            if showCaptions {
-                captions
-            } else {
-                Spacer(minLength: 0)
-            }
+            callHeader
+            KitRule().padding(.horizontal, Layout.gutter)
+            conversation
             inputBar
         }
     }
 
-    private var callTopBar: some View {
-        HStack(spacing: Space.md) {
-            // Leaving is the same exit as ending the call (E10): the recap is
-            // shown and every tutor correction is saved — unless the learner
-            // never said anything, when there is nothing to recap.
-            GlassCircleButton(systemImage: "chevron.down", accessibilityLabel: "Leave conversation") {
-                Haptics.tap(); leaveCall()
-            }
-            VStack(spacing: 2) {
-                Text(scenario.titleFrench).scaledFont(17, weight: .bold).foregroundStyle(Theme.text)
-                    .lineLimit(1).minimumScaleFactor(0.8)
-                Text(CallScreen.statusLine(orbState, elapsedSeconds: elapsed))
-                    .scaledFont(13).foregroundStyle(Theme.textSecondary)
-                    .monospacedDigit()
-            }
-            .frame(maxWidth: .infinity)
-            .accessibilityElement(children: .combine)
-            GlassPill {
-                Text(scenario.requiredLevel.rawValue)
-            }
-            .accessibilityLabel("Level \(scenario.requiredLevel.rawValue)")
+    /// Kiri's mark and name, the scene and language, and the End control (the call's hang-up).
+    private var callHeader: some View {
+        HStack(spacing: Space.sm) {
+            leaveButton
+            FeedCreatorMark(monogram: Self.partnerMonogram, size: Layout.partnerMark, tone: .paper)
+            partnerTitle
+            Spacer(minLength: 0)
+            endButton
         }
-        .padding(.horizontal, Layout.gutter)
-        .padding(.top, Space.sm)
+        .padding(.trailing, Layout.gutter)
+        .padding(.leading, Space.xs)
+        .padding(.vertical, Space.sm)
     }
 
-    private var captions: some View {
+    /// Leaving is the same exit as ending the call (E10): the recap is shown and
+    /// every tutor correction is saved — unless the learner never said anything,
+    /// when there is nothing to recap.
+    private var leaveButton: some View {
+        Button { Haptics.tap(); leaveCall() } label: {
+            Image(systemName: "chevron.down")
+                .font(.system(size: 16, weight: .semibold))
+                .foregroundStyle(Theme.kitInk)
+                .frame(width: Theme.minimumHitTarget, height: Theme.minimumHitTarget)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Leave conversation")
+    }
+
+    private var partnerTitle: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(Self.partnerName)
+                .kitSans(17, weight: .semibold, tight: true)
+                .foregroundStyle(Theme.kitInk)
+                .lineLimit(1)
+            HStack(spacing: 4) {
+                Text("\(scenario.titleFrench) · \(languageName)")
+                    .lineLimit(1)
+                Text("· \(scenario.requiredLevel.rawValue)")
+                    .accessibilityLabel("Level \(scenario.requiredLevel.rawValue)")
+            }
+            .kitSans(12)
+            .foregroundStyle(Theme.kitSoft)
+            .minimumScaleFactor(0.8)
+        }
+        .accessibilityElement(children: .combine)
+    }
+
+    private var endButton: some View {
+        Button { Haptics.select(); endCall() } label: {
+            HStack(spacing: 6) {
+                Image(systemName: "phone.down")
+                    .font(.system(size: 13, weight: .semibold))
+                    .accessibilityHidden(true)
+                Text("End")
+                    .kitSans(15, weight: .semibold)
+            }
+            .foregroundStyle(Theme.kitAmberText)
+            .padding(.horizontal, Space.xs)
+            .frame(minWidth: Theme.minimumHitTarget, minHeight: Theme.minimumHitTarget)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("End call and see recap")
+    }
+
+    /// The conversation: earlier lines as a thread, then the partner's block with the line
+    /// in play. Each line shows once — the block holds the partner's line only while it is
+    /// the last turn — and the view follows the newest turn.
+    private var conversation: some View {
         ScrollViewReader { proxy in
             ScrollView {
-                LazyVStack(spacing: Space.md) {
-                    ForEach(transcript) { turn in
-                        bubble(turn).id(turn.id)
+                LazyVStack(alignment: .leading, spacing: Space.lg) {
+                    if showCaptions {
+                        ForEach(threadTurns) { turn in
+                            threadLine(turn).id(turn.id)
+                        }
                     }
-                    if tutorThinking { typingIndicator.id("typing") }
+                    partnerBlock.id(Self.partnerAnchor)
                 }
-                .padding(.horizontal, Layout.gutter).padding(.top, Space.xs).padding(.bottom, Space.sm)
+                .padding(.horizontal, Layout.gutter).padding(.top, Space.lg).padding(.bottom, Space.sm)
             }
             .scrollIndicators(.hidden)
             .onChange(of: transcript.count) { _, _ in scrollToEnd(proxy) }
@@ -506,77 +575,201 @@ private struct ConverseCallView: View {
         }
     }
 
-    private func bubble(_ turn: ChatTurn) -> some View {
-        let isTutor = turn.role == .tutor
-        let isRevealed = revealed.contains(turn.id)
-        let actionColor: Color = isTutor ? Theme.primaryText : Color.white.opacity(0.9)
-        return HStack {
-            if !isTutor { Spacer(minLength: 40) }
-            VStack(alignment: .leading, spacing: Space.xs) {
-                Text(turn.french).scaledFont(17, weight: .medium)
-                    .foregroundStyle(Theme.text)
-                    .fixedSize(horizontal: false, vertical: true)
-                if isRevealed, !turn.english.isEmpty {
-                    Text(turn.english).scaledFont(14)
-                        .foregroundStyle(isTutor ? Theme.textSecondary : Color.white.opacity(0.85))
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-                HStack(spacing: 14) {
-                    Button {
-                        Haptics.tap()
-                        speak(turn.french, voice: isTutor ? .female : .male, surface: isTutor ? .kiriReply : .personal)
-                    } label: {
-                        Image(systemName: "speaker.wave.2.fill").scaledFont(12)
-                            .foregroundStyle(actionColor)
-                            .frame(minWidth: 44, minHeight: 44)
-                    }
-                    .buttonStyle(.plain)
-                    // Playback would end a reply being recorded (talkmedia-10-8).
-                    .disabled(recorder.isRecording)
-                    .accessibilityLabel("Hear this line")
-                    if !turn.english.isEmpty {
-                        Button {
-                            Haptics.tap()
-                            if isRevealed { revealed.remove(turn.id) } else { revealed.insert(turn.id) }
-                        } label: {
-                            Text(isRevealed ? "Hide" : "Translate").scaledFont(12, weight: .semibold)
-                                .foregroundStyle(actionColor)
-                                .minimumHitTarget()
-                        }
-                        .buttonStyle(.plain)
-                        .accessibilityLabel(isRevealed ? "Hide the English translation" : "Show the English translation")
-                    }
-                }
+    /// The partner's line in the block: the last turn, while it is the partner's.
+    private var currentPartnerTurn: ChatTurn? {
+        guard let last = transcript.last, last.role == .tutor else { return nil }
+        return last
+    }
+
+    /// Every other turn, in order.
+    private var threadTurns: [ChatTurn] {
+        guard let current = currentPartnerTurn else { return transcript }
+        return transcript.filter { $0.id != current.id }
+    }
+
+    private var lastReplyID: UUID? { transcript.last(where: { $0.role == .user })?.id }
+
+    // MARK: Partner block
+
+    /// The soft green block: what the partner is doing, and their line in play. With
+    /// captions off it holds only the status and Kiri's mark, and the learner listens.
+    private var partnerBlock: some View {
+        VStack(alignment: .leading, spacing: Space.md) {
+            partnerStatusRow
+            if showCaptions {
+                if let turn = currentPartnerTurn { partnerLine(turn) }
+            } else {
+                FeedCreatorMark(monogram: Self.partnerMonogram, size: Layout.quietMark * chromeScale, tone: .paper)
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, Space.lg)
             }
-            .padding(.horizontal, 14).padding(.top, Space.md).padding(.bottom, 2)
-            .glassSurface(in: RoundedRectangle(cornerRadius: Layout.bubbleRadius, style: .continuous),
-                          tint: isTutor ? nil : accent.opacity(0.75))
-            .contextMenu {
-                // AS-2: "Report this reply" on the AI's lines.
-                if isTutor, opening.audio?.isReplay != true { AIReportMenuItem { reportReply = turn } }
-            }
-            if isTutor { Spacer(minLength: 40) }
         }
-        .transition(reduceMotion
-                    ? AnyTransition.opacity
-                    : AnyTransition.move(edge: isTutor ? .leading : .trailing).combined(with: .opacity))
+        .padding(Layout.partnerPadding)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Theme.kitMint, in: RoundedRectangle(cornerRadius: Layout.partnerRadius, style: .continuous))
+    }
+
+    private var partnerStatusRow: some View {
+        HStack(spacing: Space.sm) {
+            HStack(spacing: Space.sm) {
+                Circle().fill(Theme.kitMoss)
+                    .frame(width: Layout.statusDot, height: Layout.statusDot)
+                Text(statusLine)
+                    .kitSans(12, weight: .semibold)
+                    .foregroundStyle(Theme.kitForest)
+                    .monospacedDigit()
+            }
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("Your tutor")
+            .accessibilityValue(statusLine)
+            if tutorThinking { typingIndicator }
+        }
     }
 
     private var typingIndicator: some View {
-        HStack {
-            HStack(spacing: 4) {
-                ForEach(0..<3) { i in
-                    Circle().fill(Theme.textSecondary).frame(width: 7, height: 7)
-                        .opacity(0.4)
-                        .reducedMotionAnimation(.easeInOut(duration: 0.6).repeatForever().delay(Double(i) * 0.18), value: tutorThinking)
-                }
+        HStack(spacing: 4) {
+            ForEach(0..<3) { i in
+                Circle().fill(Theme.kitMoss).frame(width: Layout.typingDot, height: Layout.typingDot)
+                    .opacity(0.5)
+                    .reducedMotionAnimation(.easeInOut(duration: 0.6).repeatForever().delay(Double(i) * 0.18), value: tutorThinking)
             }
-            .padding(.horizontal, 16).padding(.vertical, 14)
-            .glassSurface(in: RoundedRectangle(cornerRadius: Layout.bubbleRadius, style: .continuous))
-            .accessibilityElement(children: .ignore)
-            .accessibilityLabel("Tutor is replying")
-            Spacer(minLength: 40)
         }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Tutor is replying")
+    }
+
+    private func partnerLine(_ turn: ChatTurn) -> some View {
+        VStack(alignment: .leading, spacing: Space.sm) {
+            Text(turn.french)
+                .kitDisplay(28)
+                .foregroundStyle(Theme.kitForest)
+                .fixedSize(horizontal: false, vertical: true)
+            if revealed.contains(turn.id), !turn.english.isEmpty {
+                Text(turn.english)
+                    .kitSans(15)
+                    .foregroundStyle(Theme.kitSoft)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            lineActions(turn)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .contextMenu { reportMenu(turn) }
+        .transition(lineTransition(isTutor: true))
+    }
+
+    // MARK: Thread
+
+    @ViewBuilder
+    private func threadLine(_ turn: ChatTurn) -> some View {
+        switch turn.role {
+        case .tutor: partnerThreadLine(turn)
+        case .user: learnerThreadLine(turn)
+        }
+    }
+
+    private func partnerThreadLine(_ turn: ChatTurn) -> some View {
+        VStack(alignment: .leading, spacing: Space.xs) {
+            Text(Self.partnerName)
+                .kitSans(11, weight: .semibold)
+                .foregroundStyle(Theme.kitSoft)
+            Text(turn.french)
+                .kitDisplay(20)
+                .foregroundStyle(Theme.kitInk)
+                .fixedSize(horizontal: false, vertical: true)
+            if revealed.contains(turn.id), !turn.english.isEmpty {
+                Text(turn.english)
+                    .kitSans(14)
+                    .foregroundStyle(Theme.kitSoft)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            lineActions(turn)
+        }
+        .padding(.trailing, Layout.threadInset)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .contextMenu { reportMenu(turn) }
+        .transition(lineTransition(isTutor: true))
+    }
+
+    private func learnerThreadLine(_ turn: ChatTurn) -> some View {
+        VStack(alignment: .trailing, spacing: Space.xs) {
+            if turn.id == lastReplyID {
+                Text("Your last reply")
+                    .kitSans(11, weight: .semibold)
+                    .foregroundStyle(Theme.kitSoft)
+            }
+            VStack(alignment: .leading, spacing: Space.xs) {
+                Text(turn.french)
+                    .kitSans(16)
+                    .foregroundStyle(Theme.kitInk)
+                    .fixedSize(horizontal: false, vertical: true)
+                if revealed.contains(turn.id), !turn.english.isEmpty {
+                    Text(turn.english)
+                        .kitSans(14)
+                        .foregroundStyle(Theme.kitSoft)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                lineActions(turn)
+            }
+            .padding(.horizontal, 14).padding(.top, Space.md).padding(.bottom, 2)
+            .background(Theme.kitSelectedFill,
+                        in: RoundedRectangle(cornerRadius: Layout.replyRadius, style: .continuous))
+        }
+        .padding(.leading, Layout.threadInset)
+        .frame(maxWidth: .infinity, alignment: .trailing)
+        .transition(lineTransition(isTutor: false))
+    }
+
+    /// A line's quiet actions: hear it again, and the English when it has one.
+    private func lineActions(_ turn: ChatTurn) -> some View {
+        let isTutor = turn.role == .tutor
+        let isRevealed = revealed.contains(turn.id)
+        return HStack(spacing: Space.lg) {
+            Button {
+                Haptics.tap()
+                speak(turn.french, voice: isTutor ? .female : .male, surface: isTutor ? .kiriReply : .personal)
+            } label: {
+                quietActionLabel(systemImage: "speaker.wave.2.fill", text: "Hear it")
+            }
+            .buttonStyle(.plain)
+            // Playback would end a reply being recorded (talkmedia-10-8).
+            .disabled(recorder.isRecording)
+            .accessibilityLabel("Hear this line")
+            if !turn.english.isEmpty {
+                Button {
+                    Haptics.tap()
+                    if isRevealed { revealed.remove(turn.id) } else { revealed.insert(turn.id) }
+                } label: {
+                    quietActionLabel(systemImage: "character.bubble", text: isRevealed ? "Hide" : "Translate")
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(isRevealed ? "Hide the English translation" : "Show the English translation")
+            }
+        }
+    }
+
+    private func quietActionLabel(systemImage: String, text: String) -> some View {
+        HStack(spacing: 6) {
+            Image(systemName: systemImage)
+                .font(.system(size: 12, weight: .semibold))
+                .accessibilityHidden(true)
+            Text(text)
+                .kitSans(13, weight: .semibold)
+        }
+        .foregroundStyle(Theme.kitForest)
+        .minimumHitTarget()
+    }
+
+    /// AS-2: "Report this reply" on the AI's lines.
+    @ViewBuilder
+    private func reportMenu(_ turn: ChatTurn) -> some View {
+        if turn.role == .tutor, opening.audio?.isReplay != true {
+            AIReportMenuItem { reportReply = turn }
+        }
+    }
+
+    private func lineTransition(isTutor: Bool) -> AnyTransition {
+        if reduceMotion { return AnyTransition.opacity }
+        return AnyTransition.move(edge: isTutor ? .leading : .trailing).combined(with: .opacity)
     }
 
     // MARK: Input bar
@@ -604,9 +797,11 @@ private struct ConverseCallView: View {
             if let correction = lastCorrection { correctionBanner(correction) }
             hintRow
             liveRouteStatus
-            if let micNotice { noticeRow(icon: "mic.slash", text: micNotice, color: Theme.error) }
-            if let interruptionNotice { noticeRow(icon: "exclamationmark.bubble", text: interruptionNotice, color: Theme.error) }
-            if let dictationNotice { noticeRow(icon: "text.append", text: dictationNotice, color: accent) }
+            if let micNotice { noticeRow(icon: "mic.slash", text: micNotice, color: Theme.kitAmberText) }
+            if let interruptionNotice {
+                noticeRow(icon: "exclamationmark.bubble", text: interruptionNotice, color: Theme.kitAmberText)
+            }
+            if let dictationNotice { noticeRow(icon: "text.append", text: dictationNotice, color: Theme.kitForest) }
             replyRow
             micStatusRow
             controlRow
@@ -619,85 +814,125 @@ private struct ConverseCallView: View {
         if let live {
             switch live.phase {
             case .joining:
-                ProgressView("Connecting live audio…").controlSize(.small)
+                ProgressView("Connecting live audio…")
+                    .controlSize(.small)
+                    .foregroundStyle(Theme.kitSoft)
             case .fallback(let reason):
-                Text(reason.message).scaledFont(12).foregroundStyle(Theme.textSecondary)
-                if live.permitsReconnect {
-                    Button("Reconnect live audio", action: connectLive)
-                        .disabled(recorder.isRecording || recorder.isStarting || recorder.isTranscribing)
-                }
+                reconnectNotice(reason.message, canReconnect: live.permitsReconnect)
             case .connected:
                 Button(opening.audio?.isReplay == true ? "Type your reply" : "Use push-to-talk or type") {
                     cancelListening()
                     live.useFallback()
                     inputFocused = true
                 }
+                .buttonStyle(KitOutlineButtonStyle(tint: Theme.kitTeal))
             case .idle, .ended:
                 EmptyView()
             }
         }
     }
 
+    private var reconnectBlocked: Bool {
+        recorder.isRecording || recorder.isStarting || recorder.isTranscribing
+    }
+
+    private func reconnectNotice(_ message: String, canReconnect: Bool) -> some View {
+        VStack(alignment: .leading, spacing: Space.sm) {
+            Text(message)
+                .kitSans(13)
+                .foregroundStyle(Theme.kitInk)
+                .fixedSize(horizontal: false, vertical: true)
+            if canReconnect {
+                Button("Reconnect live audio", action: connectLive)
+                    .buttonStyle(KitOutlineButtonStyle())
+                    .disabled(reconnectBlocked)
+                    .opacity(reconnectBlocked ? Layout.disabledOpacity : 1)
+            }
+        }
+        .callNoticeSurface(radius: Layout.noticeRadius)
+    }
+
     private var replyRow: some View {
-        HStack(spacing: Space.sm) {
+        HStack(alignment: .bottom, spacing: Space.sm) {
             TextField("Reply in French…", text: $draft, axis: .vertical)
-                .scaledFont(17).lineLimit(1...4)
-                .foregroundStyle(Theme.text)
+                .kitSans(17)
+                .lineLimit(1...4)
+                .foregroundStyle(Theme.kitInk)
                 .focused($inputFocused)
                 .submitLabel(.send)
                 .onSubmit(send)
-                .padding(.horizontal, Space.lg).padding(.vertical, Space.md)
-                .glassSurface(in: RoundedRectangle(cornerRadius: Layout.bubbleRadius, style: .continuous))
+                .padding(.horizontal, Space.lg).padding(.vertical, 10)
+                .frame(minHeight: Theme.minimumHitTarget)
+                .background(Theme.kitMenuPaper,
+                            in: RoundedRectangle(cornerRadius: Layout.fieldRadius, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: Layout.fieldRadius, style: .continuous)
+                    .strokeBorder(Theme.kitBorder, lineWidth: 1))
                 .accessibilityLabel("Your reply in French")
-
-            GlassCircleButton(systemImage: "arrow.up", accessibilityLabel: "Send reply",
-                              tint: canSend ? accent : nil,
-                              foreground: canSend ? Color.white : Theme.textMuted) {
-                send()
-            }
-            .disabled(!canSend)
+            sendButton
         }
     }
 
-    /// The call's controls: captions, mute, the mic, a hint, and hang up.
+    private var sendButton: some View {
+        Button { send() } label: {
+            Image(systemName: "arrow.up")
+                .font(.system(size: 17, weight: .bold))
+                .foregroundStyle(Theme.kitCream)
+                .frame(width: Layout.sendSize, height: Layout.sendSize)
+                .background(Theme.kitForest, in: Circle())
+                .contentShape(Circle())
+        }
+        .buttonStyle(.plain)
+        .disabled(!canSend)
+        .opacity(canSend ? 1 : Layout.disabledOpacity)
+        .accessibilityLabel("Send reply")
+    }
+
+    /// The call's controls: captions, mute, the mic, and a hint. The hang-up is
+    /// the End control in the header.
     private var controlRow: some View {
-        HStack(alignment: .center, spacing: Space.lg) {
-            GlassCircleButton(systemImage: showCaptions ? "captions.bubble.fill" : "captions.bubble",
-                              accessibilityLabel: showCaptions ? "Hide captions" : "Show captions",
-                              tint: showCaptions ? Theme.secondary : nil) {
-                Haptics.tap()
-                withAnimation(Theme.motion(.spring(response: 0.35, dampingFraction: 0.85), reduceMotion: reduceMotion)) {
-                    showCaptions.toggle()
-                }
+        VStack(spacing: Space.xs) {
+            HStack(alignment: .center, spacing: Space.xl) {
+                captionsButton
+                muteButton
+                micControl
+                hintButton
             }
-            GlassCircleButton(systemImage: tutorMuted ? "speaker.slash.fill" : "speaker.wave.2.fill",
-                              accessibilityLabel: tutorMuted ? "Unmute the tutor's voice" : "Mute the tutor's voice",
-                              tint: tutorMuted ? Theme.secondary : nil) {
-                Haptics.tap()
-                tutorMuted.toggle()
-                if tutorMuted {
-                    NaturalVoice.shared.stop()
-                    if let ticket = connectedTicket { opening.audio?.interruptReply?(ticket) }
-                }
-            }
-            micControl
-            GlassCircleButton(systemImage: hintLoading ? "hourglass" : "lightbulb.fill",
-                              accessibilityLabel: hintLoading ? "Fetching a hint" : "Suggest what to say") {
-                Haptics.tap(); requestHint()
-            }
-            .disabled(hintLoading || tutorThinking)
-            Button { Haptics.select(); endCall() } label: {
-                Image(systemName: "phone.down.fill")
-                    .font(.system(size: Layout.hangUpSize * 0.4, weight: .semibold))
-                    .foregroundStyle(Color.white)
-                    .frame(width: Layout.hangUpSize, height: Layout.hangUpSize)
-                    .background(Circle().fill(Layout.hangUpRed))
-                    .contentShape(Circle())
-            }
-            .buttonStyle(.plain)
-            .accessibilityLabel("End call and see recap")
+            micCaption
         }
         .frame(maxWidth: .infinity)
+    }
+
+    private var captionsButton: some View {
+        CallPaperCircleButton(systemImage: showCaptions ? "captions.bubble.fill" : "captions.bubble",
+                              accessibilityLabel: showCaptions ? "Hide captions" : "Show captions",
+                              isOn: showCaptions) {
+            Haptics.tap()
+            withAnimation(Theme.motion(.spring(response: 0.35, dampingFraction: 0.85), reduceMotion: reduceMotion)) {
+                showCaptions.toggle()
+            }
+        }
+    }
+
+    private var muteButton: some View {
+        CallPaperCircleButton(systemImage: tutorMuted ? "speaker.slash.fill" : "speaker.wave.2.fill",
+                              accessibilityLabel: tutorMuted ? "Unmute the tutor's voice" : "Mute the tutor's voice",
+                              isOn: tutorMuted) {
+            Haptics.tap()
+            tutorMuted.toggle()
+            if tutorMuted {
+                NaturalVoice.shared.stop()
+                if let ticket = connectedTicket { opening.audio?.interruptReply?(ticket) }
+            }
+        }
+    }
+
+    private var hintButton: some View {
+        CallPaperCircleButton(systemImage: hintLoading ? "hourglass" : "lightbulb.fill",
+                              accessibilityLabel: hintLoading ? "Fetching a hint" : "Suggest what to say",
+                              isOn: false) {
+            Haptics.tap(); requestHint()
+        }
+        .disabled(hintLoading || tutorThinking)
     }
 
     /// The mic: shown only when voice input can work (E14); the status row
@@ -705,28 +940,56 @@ private struct ConverseCallView: View {
     @ViewBuilder
     private var micControl: some View {
         if micState.isReady {
-            let recording = recorder.isRecording
-            let size = Layout.micSize * chromeScale
             Button { toggleListening() } label: {
-                ZStack {
-                    if recording {
-                        ProgressRing(fraction: SpeakScreen.remainingFraction(secondsLeft: recorder.secondsLeft,
-                                                                             capSeconds: recorder.capSeconds),
-                                     lineWidth: Layout.ringLine, color: Layout.hangUpRed)
-                            .frame(width: size + Layout.ringLine * 3, height: size + Layout.ringLine * 3)
-                    }
-                    Image(systemName: recorder.isTranscribing ? "hourglass" : (recording ? "stop.fill" : "mic.fill"))
-                        .font(.system(size: size * 0.36, weight: .bold))
-                        .foregroundStyle(Color.white)
-                        .frame(width: size, height: size)
-                        .glassSurface(in: Circle(), tint: recording ? Layout.hangUpRed : accent, interactive: true)
-                }
-                .contentShape(Circle())
+                micFace(recording: recorder.isRecording, size: Layout.micSize * chromeScale)
             }
             .buttonStyle(.plain)
-            .disabled(recorder.isStarting || recorder.isTranscribing || (tutorThinking && !canInterruptLiveReply) ||
-                      (live != nil && connectedTicket == nil && live?.permitsFallback != true))
-            .accessibilityLabel(recording ? "Stop recording" : (recorder.isTranscribing ? "Transcribing" : "Speak your reply"))
+            .disabled(micDisabled)
+            .opacity(micDisabled ? Layout.disabledOpacity : 1)
+            .accessibilityLabel(micLabel)
+        }
+    }
+
+    private var micDisabled: Bool {
+        recorder.isStarting || recorder.isTranscribing || (tutorThinking && !canInterruptLiveReply) ||
+            (live != nil && connectedTicket == nil && live?.permitsFallback != true)
+    }
+
+    private var micLabel: String {
+        if recorder.isRecording { return "Stop recording" }
+        return recorder.isTranscribing ? "Transcribing" : "Speak your reply"
+    }
+
+    private var micGlyph: String {
+        if recorder.isTranscribing { return "hourglass" }
+        return recorder.isRecording ? "stop.fill" : "mic.fill"
+    }
+
+    private func micFace(recording: Bool, size: CGFloat) -> some View {
+        ZStack {
+            if recording {
+                ProgressRing(fraction: SpeakScreen.remainingFraction(secondsLeft: recorder.secondsLeft,
+                                                                     capSeconds: recorder.capSeconds),
+                             lineWidth: Layout.ringLine, color: Theme.kitAmber)
+                    .frame(width: size + Layout.ringLine * 3, height: size + Layout.ringLine * 3)
+            }
+            Image(systemName: micGlyph)
+                .font(.system(size: size * 0.36, weight: .bold))
+                .foregroundStyle(Theme.kitCream)
+                .frame(width: size, height: size)
+                .background(recording ? Theme.kitAmber : Theme.kitForest, in: Circle())
+        }
+        .contentShape(Circle())
+    }
+
+    /// The mic's caption, the same words as its accessibility label (so hidden from VoiceOver).
+    @ViewBuilder
+    private var micCaption: some View {
+        if micState.isReady {
+            Text(micLabel)
+                .kitSans(13, weight: .semibold)
+                .foregroundStyle(Theme.kitInk)
+                .accessibilityHidden(true)
         }
     }
 
@@ -737,126 +1000,150 @@ private struct ConverseCallView: View {
     private var micStatusRow: some View {
         if recorder.isRecording {
             HStack(spacing: 6) {
-                Image(systemName: "waveform").scaledFont(11).foregroundStyle(Theme.errorText)
+                Image(systemName: "waveform").scaledFont(11).foregroundStyle(Theme.kitAmberText)
                     .accessibilityHidden(true)
                 Text("Listening… \(SpeakRecordingCap.countdown(secondsLeft: recorder.secondsLeft)) left, tap stop when done")
-                    .scaledFont(12, weight: .medium).foregroundStyle(Theme.textSecondary)
+                    .kitSans(12, weight: .medium).foregroundStyle(Theme.kitSoft)
             }
         } else if recorder.isTranscribing {
             HStack(spacing: 6) {
                 ProgressView().controlSize(.mini).accessibilityHidden(true)
-                Text("Transcribing what you said…").scaledFont(12).foregroundStyle(Theme.textSecondary)
+                Text("Transcribing what you said…").kitSans(12).foregroundStyle(Theme.kitSoft)
             }
         } else if !micState.isReady {
-            HStack(spacing: 6) {
-                Image(systemName: "mic.slash.fill").scaledFont(11).foregroundStyle(Theme.textMuted)
-                    .accessibilityHidden(true)
-                Text(micState.message(typedAlternative: "type your reply"))
-                    .scaledFont(12).foregroundStyle(Theme.textSecondary)
-                    .fixedSize(horizontal: false, vertical: true)
-                if micState.canOpenSettings {
-                    Button {
-                        Haptics.tap()
-                        if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
-                    } label: {
-                        Text("Open Settings").scaledFont(12, weight: .bold).foregroundStyle(Theme.primaryText)
-                            .minimumHitTarget()
-                    }
-                    .buttonStyle(.plain)
+            micUnavailableNotice
+        }
+    }
+
+    private var micUnavailableNotice: some View {
+        HStack(alignment: .center, spacing: Space.sm) {
+            Image(systemName: "mic.slash.fill").scaledFont(13).foregroundStyle(Theme.kitSoft)
+                .accessibilityHidden(true)
+            Text(micState.message(typedAlternative: "type your reply"))
+                .kitSans(13).foregroundStyle(Theme.kitInk)
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            if micState.canOpenSettings {
+                Button {
+                    Haptics.tap()
+                    if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
+                } label: {
+                    Text("Open Settings").kitSans(13, weight: .semibold).foregroundStyle(Theme.kitTeal)
+                        .minimumHitTarget()
                 }
+                .buttonStyle(.plain)
             }
         }
+        .callNoticeSurface(radius: Layout.noticeRadius)
     }
 
     private func correctionBanner(_ turn: ChatTurn) -> some View {
         HStack(alignment: .top, spacing: Space.sm) {
-            Image(systemName: "checkmark.bubble.fill").scaledFont(13).foregroundStyle(Theme.warningText)
+            Image(systemName: "checkmark.bubble.fill").scaledFont(13).foregroundStyle(Theme.kitAmberText)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 3) {
                 if let corrected = turn.correctedFrench {
-                    Text(corrected).scaledFont(14, weight: .semibold).foregroundStyle(Theme.text)
+                    Text(corrected).kitSans(15, weight: .semibold).foregroundStyle(Theme.kitInk)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
                 if let note = turn.correction {
-                    Text(note).scaledFont(13).foregroundStyle(Theme.textSecondary)
+                    Text(note).kitSans(13).foregroundStyle(Theme.kitAmberText)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .padding(.horizontal, Space.md).padding(.vertical, 10)
-        .glassSurface(in: RoundedRectangle(cornerRadius: Layout.bannerRadius, style: .continuous), tint: Theme.warning.opacity(0.25))
+        .callNoticeSurface(radius: Layout.noticeRadius)
     }
 
     private func turnFailureBanner(_ failure: TalkServiceFailure) -> some View {
         HStack(alignment: .top, spacing: Space.sm) {
             Image(systemName: failure == .offline ? "wifi.slash" : "exclamationmark.triangle.fill")
-                .scaledFont(13).foregroundStyle(Theme.errorText)
+                .scaledFont(13).foregroundStyle(Theme.kitAmberText)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 3) {
-                Text(failure.title).scaledFont(13, weight: .bold).foregroundStyle(Theme.text)
-                Text(failure.message).scaledFont(13).foregroundStyle(Theme.textSecondary)
+                Text(failure.title).kitSans(15, weight: .semibold).foregroundStyle(Theme.kitInk)
+                Text(failure.message).kitSans(13).foregroundStyle(Theme.kitInk)
                     .fixedSize(horizontal: false, vertical: true)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             if failure.isRetryable {
                 Button("Retry") { Haptics.tap(); retryTurn() }
-                    .buttonStyle(GlassCapsuleButtonStyle(tint: Theme.error))
+                    .buttonStyle(KitOutlineButtonStyle())
             }
         }
-        .padding(.horizontal, Space.md).padding(.vertical, 10)
-        .glassSurface(in: RoundedRectangle(cornerRadius: Layout.bannerRadius, style: .continuous), tint: Theme.error.opacity(0.3))
+        .callNoticeSurface(radius: Layout.noticeRadius)
     }
 
     /// The hint line: the tutor's note, and — when the learner already had a
-    /// reply in progress — the suggested line with "Use this" / "Keep mine".
-    /// Nothing here ever overwrites the draft on its own (talkmedia-2-2).
+    /// reply in progress — the suggested line as a "Try a reply" row ("Use this")
+    /// with "Keep mine". Nothing here ever overwrites the draft on its own (talkmedia-2-2).
     @ViewBuilder
     private var hintRow: some View {
         if hintNotice != nil || hintSuggestion != nil {
             VStack(alignment: .leading, spacing: Space.sm) {
-                HStack(alignment: .top, spacing: Space.sm) {
-                    Image(systemName: "lightbulb").scaledFont(13).foregroundStyle(Theme.warningText)
-                        .accessibilityHidden(true)
-                    VStack(alignment: .leading, spacing: 3) {
-                        if let hintNotice {
-                            Text(hintNotice).scaledFont(13).foregroundStyle(Theme.textSecondary)
-                                .fixedSize(horizontal: false, vertical: true)
-                        }
-                        if let hintSuggestion {
-                            Text(hintSuggestion).scaledFont(14, weight: .semibold).foregroundStyle(Theme.text)
-                                .fixedSize(horizontal: false, vertical: true)
-                        }
-                    }
-                    .frame(maxWidth: .infinity, alignment: .leading)
+                if hintSuggestion != nil {
+                    Text("Try a reply")
+                        .kitSans(12, weight: .medium)
+                        .foregroundStyle(Theme.kitSoft)
+                        .accessibilityAddTraits(.isHeader)
+                }
+                if let hintNotice {
+                    Text(hintNotice).kitSans(13).foregroundStyle(Theme.kitSoft)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
                 if let suggestion = hintSuggestion {
-                    HStack(spacing: Space.md) {
-                        Button("Use this") { Haptics.tap(); useSuggestion(suggestion) }
-                            .buttonStyle(PrimaryCapsuleButtonStyle(fullWidth: false))
-                            .accessibilityHint("Replaces what you have typed with the suggested line")
-                        Button { Haptics.tap(); dismissHint() } label: {
-                            Text("Keep mine").scaledFont(13, weight: .semibold).foregroundStyle(Theme.textSecondary)
-                                .minimumHitTarget()
-                        }
-                        .buttonStyle(.plain)
-                        .accessibilityHint("Dismisses the suggestion and keeps your reply")
+                    suggestionRow(suggestion)
+                    Button { Haptics.tap(); dismissHint() } label: {
+                        Text("Keep mine").kitSans(13, weight: .semibold).foregroundStyle(Theme.kitTeal)
+                            .minimumHitTarget()
                     }
+                    .buttonStyle(.plain)
+                    .accessibilityHint("Dismisses the suggestion and keeps your reply")
                 }
             }
-            .padding(.horizontal, Space.md).padding(.vertical, 10)
-            .glassSurface(in: RoundedRectangle(cornerRadius: Layout.bannerRadius, style: .continuous), tint: Theme.warning.opacity(0.18))
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
+    }
+
+    /// A suggested reply as a full-width outlined row; tapping it is "Use this".
+    private func suggestionRow(_ suggestion: String) -> some View {
+        Button { Haptics.tap(); useSuggestion(suggestion) } label: {
+            HStack(spacing: Space.sm) {
+                Text(suggestion)
+                    .kitSans(15, weight: .semibold)
+                    .foregroundStyle(Theme.kitInk)
+                    .multilineTextAlignment(.leading)
+                    .fixedSize(horizontal: false, vertical: true)
+                Spacer(minLength: 0)
+                Image(systemName: "arrow.right")
+                    .font(.system(size: 12, weight: .semibold))
+                    .foregroundStyle(Theme.kitSoft)
+                    .accessibilityHidden(true)
+            }
+            .padding(.horizontal, Space.lg).padding(.vertical, Space.sm)
+            .frame(maxWidth: .infinity, minHeight: Layout.suggestionHeight, alignment: .leading)
+            .background(Theme.kitMenuPaper,
+                        in: RoundedRectangle(cornerRadius: Layout.suggestionRadius, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: Layout.suggestionRadius, style: .continuous)
+                .strokeBorder(Theme.kitBorder, lineWidth: 1))
+            .contentShape(RoundedRectangle(cornerRadius: Layout.suggestionRadius, style: .continuous))
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Use this")
+        .accessibilityValue(suggestion)
+        .accessibilityHint("Replaces what you have typed with the suggested line")
     }
 
     private func noticeRow(icon: String, text: String, color: Color) -> some View {
         HStack(alignment: .top, spacing: Space.sm) {
-            Image(systemName: icon).scaledFont(13).foregroundStyle(Theme.readableOnTint(color))
+            Image(systemName: icon).scaledFont(13).foregroundStyle(color)
                 .accessibilityHidden(true)
-            Text(text).scaledFont(13).foregroundStyle(Theme.textSecondary)
+            Text(text).kitSans(13).foregroundStyle(Theme.kitInk)
                 .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .padding(.horizontal, Space.md).padding(.vertical, 10)
-        .glassSurface(in: RoundedRectangle(cornerRadius: Layout.bannerRadius, style: .continuous), tint: color.opacity(0.2))
+        .callNoticeSurface(radius: Layout.noticeRadius)
     }
 
     private var canSend: Bool { permitsInput && !draft.trimmingCharacters(in: .whitespaces).isEmpty && !tutorThinking }
@@ -870,8 +1157,7 @@ private struct ConverseCallView: View {
 
     private func scrollToEnd(_ proxy: ScrollViewProxy) {
         withAnimation(Theme.motion(.easeOut(duration: 0.25), reduceMotion: reduceMotion)) {
-            if tutorThinking { proxy.scrollTo("typing", anchor: .bottom) }
-            else if let last = transcript.last { proxy.scrollTo(last.id, anchor: .bottom) }
+            proxy.scrollTo(Self.partnerAnchor, anchor: .bottom)
         }
     }
 
@@ -1301,144 +1587,171 @@ private struct ConverseCallView: View {
 
     private var reviewView: some View {
         ScrollView {
-            VStack(spacing: Space.lg) {
+            VStack(alignment: .leading, spacing: Space.xl) {
                 recapHeader
-                HStack(spacing: Space.md) {
-                    recapStat(value: timeString, label: "Duration")
-                    recapStat(value: "\(userExchanges)", label: "Your lines")
-                    recapStat(value: "\(corrections.count + unsavableNotes.count)", label: "To fix")
-                }
+                recapStats
                 whatToFixSection
                 transcriptSection
                 Button { Haptics.tap(); dismiss() } label: {
                     Text("Done")
                 }
-                .buttonStyle(.okiriPrimary)
+                .buttonStyle(KitFilledButtonStyle(fullWidth: true))
             }
-            .padding(.horizontal, 20).padding(.top, Space.xxl).padding(.bottom, 40)
+            .padding(.horizontal, Layout.gutter).padding(.top, Space.xxl).padding(.bottom, 40)
         }
         .scrollIndicators(.hidden)
     }
 
     private var recapHeader: some View {
-        VStack(spacing: Space.md) {
-            Text(scenario.emoji).font(.system(.largeTitle)).minimumScaleFactor(0.6)
-                .frame(width: 88, height: 88)
-                .background(Circle().fill(gradient))
+        VStack(alignment: .leading, spacing: Space.sm) {
+            FeedCreatorMark(monogram: Self.partnerMonogram, size: Layout.recapMark, tone: .paper)
                 .overlay(alignment: .bottomTrailing) {
-                    Image(systemName: "checkmark.seal.fill").scaledFont(24).foregroundStyle(Theme.successText)
-                        .background(Circle().fill(Theme.background).padding(2))
+                    Image(systemName: "checkmark.seal.fill").scaledFont(20).foregroundStyle(Theme.kitMoss)
+                        .background(Circle().fill(Theme.kitCream).padding(2))
+                        .accessibilityHidden(true)
                 }
-                .accessibilityHidden(true)
             Text("Conversation recap")
-                .tracking(-0.4)
-                .scaledFont(30, weight: .bold).foregroundStyle(Theme.text)
+                .kitDisplay(34)
+                .foregroundStyle(Theme.kitInk)
+                .fixedSize(horizontal: false, vertical: true)
                 .accessibilityAddTraits(.isHeader)
-            Text(scenario.title).scaledFont(16).foregroundStyle(Theme.textSecondary)
+            Text(scenario.title).kitSans(15).foregroundStyle(Theme.kitSoft)
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    private var recapStats: some View {
+        VStack(spacing: 0) {
+            KitRule()
+            HStack(alignment: .top, spacing: Space.md) {
+                recapStat(value: timeString, label: "Duration")
+                recapStat(value: "\(userExchanges)", label: "Your lines")
+                recapStat(value: "\(corrections.count + unsavableNotes.count)", label: "To fix")
+            }
+            .padding(.vertical, Space.md)
+            KitRule()
+        }
+    }
+
+    private func recapSectionLabel(_ text: String) -> some View {
+        Text(text)
+            .kitSans(12, weight: .semibold)
+            .foregroundStyle(Theme.kitSoft)
+            .accessibilityAddTraits(.isHeader)
     }
 
     private var transcriptSection: some View {
         VStack(alignment: .leading, spacing: Space.sm) {
-            Text("Transcript").scaledFont(20, weight: .semibold).foregroundStyle(Theme.text)
-                .accessibilityAddTraits(.isHeader)
+            recapSectionLabel("Transcript")
             ForEach(transcript) { turn in
                 recapLine(turn)
             }
         }
-        .padding(Space.lg)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .glassSurface(in: RoundedRectangle(cornerRadius: 24, style: .continuous))
     }
 
     /// Every correction the tutor made, paired with the slip it fixes (E10).
     private var whatToFixSection: some View {
         VStack(alignment: .leading, spacing: Space.md) {
-            Text("What to fix").scaledFont(20, weight: .semibold).foregroundStyle(Theme.text)
-                .accessibilityAddTraits(.isHeader)
+            recapSectionLabel("What to fix")
             if corrections.isEmpty && unsavableNotes.isEmpty {
                 Text(userExchanges == 0
                      ? "You didn't say anything this time — next call, try the starter phrase."
                      : "No corrections — the tutor had nothing to fix. Nice work.")
-                    .scaledFont(15).foregroundStyle(Theme.textSecondary)
+                    .kitSans(15).foregroundStyle(Theme.kitSoft)
                     .fixedSize(horizontal: false, vertical: true)
             }
             ForEach(corrections) { correction in
                 correctionCard(correction)
             }
             ForEach(Array(unsavableNotes.enumerated()), id: \.offset) { _, note in
-                HStack(alignment: .top, spacing: Space.sm) {
-                    Image(systemName: "lightbulb.fill").scaledFont(13).foregroundStyle(Theme.warningText)
-                        .accessibilityHidden(true)
-                    Text(note).scaledFont(13).foregroundStyle(Theme.textSecondary)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
+                unsavableNote(note)
             }
         }
-        .padding(Space.lg)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .glassSurface(in: RoundedRectangle(cornerRadius: 24, style: .continuous))
+    }
+
+    private func unsavableNote(_ note: String) -> some View {
+        HStack(alignment: .top, spacing: Space.sm) {
+            Image(systemName: "lightbulb.fill").scaledFont(13).foregroundStyle(Theme.kitAmberText)
+                .accessibilityHidden(true)
+            Text(note).kitSans(13).foregroundStyle(Theme.kitInk)
+                .fixedSize(horizontal: false, vertical: true)
+        }
     }
 
     private func correctionCard(_ correction: ConverseCorrection) -> some View {
-        let saved = savedCorrectionIds.contains(correction.id)
-        let duplicate = duplicateCorrectionIds.contains(correction.id)
-        return VStack(alignment: .leading, spacing: 6) {
-            Text(correction.originalFrench).scaledFont(13).foregroundStyle(Theme.textSecondary).strikethrough()
+        VStack(alignment: .leading, spacing: 6) {
+            Text(correction.originalFrench).strikethrough().kitSans(13).foregroundStyle(Theme.kitSoft)
                 .accessibilityLabel("You said: \(correction.originalFrench)")
             HStack(alignment: .top, spacing: Space.sm) {
-                Image(systemName: "arrow.turn.down.right").scaledFont(12).foregroundStyle(Theme.successText)
+                Image(systemName: "arrow.turn.down.right").scaledFont(12).foregroundStyle(Theme.kitMoss)
                     .accessibilityHidden(true)
-                VStack(alignment: .leading, spacing: 3) {
-                    Text(correction.correctedFrench).scaledFont(17, weight: .semibold).foregroundStyle(Theme.text)
-                        .accessibilityLabel("Corrected: \(correction.correctedFrench)")
-                    if let english = correction.englishTranslation {
-                        Text(english).scaledFont(13).foregroundStyle(Theme.textSecondary)
-                    }
-                    if !correction.explanation.isEmpty {
-                        Text(correction.explanation).scaledFont(13).foregroundStyle(Theme.textSecondary)
-                            .fixedSize(horizontal: false, vertical: true)
-                    }
-                }
+                correctionText(correction)
                 Spacer(minLength: 0)
                 if opening.audio?.isReplay != true {
                     Button { Haptics.tap(); speak(correction.correctedFrench, surface: .personal) } label: {
-                        Image(systemName: "speaker.wave.2.fill").scaledFont(12).foregroundStyle(Theme.primaryText)
+                        Image(systemName: "speaker.wave.2.fill").scaledFont(12).foregroundStyle(Theme.kitForest)
                             .frame(width: 44, height: 44)
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel("Hear the corrected line")
                 }
             }
-            HStack(spacing: Space.sm) {
-                // A concept is named only when the app has material behind it: a
-                // B1–C1 label on a slip with no lesson, card or probe to open is a
-                // diagnosis the learner cannot act on (store-6-3, talkmedia-10-7).
-                // The evidence itself is recorded either way.
-                if let id = correction.conceptId, store.hasTeachableMaterial(id),
-                   let name = store.concept(id)?.name {
-                    Pill(text: name, color: accent)
-                }
-                Spacer(minLength: 0)
-                Label(saved ? HomeCopy.savedToMyWords : (duplicate ? HomeCopy.alreadyInMyWords : "Nothing to save"),
-                      systemImage: saved || duplicate ? "checkmark.circle.fill" : "circle.dashed")
-                    .scaledFont(12, weight: .semibold)
-                    .foregroundStyle(saved || duplicate ? Theme.successText : Theme.textSecondary)
+            correctionFooter(correction)
+        }
+        .padding(.bottom, Space.md)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .kitRuleBelow()
+    }
+
+    private func correctionText(_ correction: ConverseCorrection) -> some View {
+        VStack(alignment: .leading, spacing: 3) {
+            Text(correction.correctedFrench).kitDisplay(20).foregroundStyle(Theme.kitInk)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityLabel("Corrected: \(correction.correctedFrench)")
+            if let english = correction.englishTranslation {
+                Text(english).kitSans(13).foregroundStyle(Theme.kitSoft)
+            }
+            if !correction.explanation.isEmpty {
+                Text(correction.explanation).kitSans(13).foregroundStyle(Theme.kitAmberText)
+                    .fixedSize(horizontal: false, vertical: true)
             }
         }
-        .padding(Space.md)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(RoundedRectangle(cornerRadius: Space.lg, style: .continuous).fill(Color.white.opacity(0.05)))
+    }
+
+    private func correctionFooter(_ correction: ConverseCorrection) -> some View {
+        let saved = savedCorrectionIds.contains(correction.id)
+        let duplicate = duplicateCorrectionIds.contains(correction.id)
+        return HStack(spacing: Space.sm) {
+            // A concept is named only when the app has material behind it: a
+            // B1–C1 label on a slip with no lesson, card or probe to open is a
+            // diagnosis the learner cannot act on (store-6-3, talkmedia-10-7).
+            // The evidence itself is recorded either way.
+            if let id = correction.conceptId, store.hasTeachableMaterial(id),
+               let name = store.concept(id)?.name {
+                Text(name)
+                    .kitSans(11, weight: .semibold)
+                    .foregroundStyle(Theme.kitForest)
+                    .padding(.horizontal, 8).padding(.vertical, 4)
+                    .background(Theme.kitSelectedFill, in: Capsule())
+            }
+            Spacer(minLength: 0)
+            Label(saved ? HomeCopy.savedToMyWords : (duplicate ? HomeCopy.alreadyInMyWords : "Nothing to save"),
+                  systemImage: saved || duplicate ? "checkmark.circle.fill" : "circle.dashed")
+                .kitSans(12, weight: .semibold)
+                .foregroundStyle(saved || duplicate ? Theme.kitForest : Theme.kitSoft)
+        }
     }
 
     private func recapStat(value: String, label: String) -> some View {
-        VStack(spacing: Space.xs) {
-            Text(value).scaledFont(20, weight: .bold).foregroundStyle(Theme.primaryText)
+        VStack(alignment: .leading, spacing: Space.xs) {
+            Text(value).kitDisplay(28).foregroundStyle(Theme.kitInk)
                 .monospacedDigit()
-            Text(label).scaledFont(12).foregroundStyle(Theme.textSecondary)
+                .lineLimit(1).minimumScaleFactor(0.7)
+            Text(label).kitSans(12).foregroundStyle(Theme.kitSoft)
         }
-        .frame(maxWidth: .infinity).padding(.vertical, 14)
-        .glassSurface(in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+        .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityElement(children: .combine)
     }
 
@@ -1449,19 +1762,31 @@ private struct ConverseCallView: View {
         let isTutor = turn.role == .tutor
         return VStack(alignment: .leading, spacing: Space.xs) {
             HStack {
-                Text(isTutor ? "Tutor" : "You").scaledFont(12, weight: .bold)
-                    .foregroundStyle(isTutor ? Theme.primaryText : Theme.readableOnTint(Theme.secondary))
+                Text(isTutor ? "Tutor" : "You").kitSans(12, weight: .bold)
+                    .foregroundStyle(isTutor ? Theme.kitForest : Theme.kitAmberText)
                 Spacer()
                 if opening.audio?.isReplay != true { recapLineAction(turn) }
             }
-            Text(turn.french).scaledFont(15, weight: .medium).foregroundStyle(Theme.text)
+            recapLineText(turn)
             if !turn.english.isEmpty {
-                Text(turn.english).scaledFont(13).foregroundStyle(Theme.textSecondary)
+                Text(turn.english).kitSans(13).foregroundStyle(Theme.kitSoft)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.vertical, 6)
-        .overlay(alignment: .bottom) { Rectangle().fill(Theme.border).frame(height: 0.5) }
+        .kitRuleBelow()
+    }
+
+    @ViewBuilder
+    private func recapLineText(_ turn: ChatTurn) -> some View {
+        switch turn.role {
+        case .tutor:
+            Text(turn.french).kitDisplay(20).foregroundStyle(Theme.kitInk)
+                .fixedSize(horizontal: false, vertical: true)
+        case .user:
+            Text(turn.french).kitSans(16).foregroundStyle(Theme.kitInk)
+                .fixedSize(horizontal: false, vertical: true)
+        }
     }
 
     @ViewBuilder
@@ -1471,7 +1796,7 @@ private struct ConverseCallView: View {
             let saved = savedTutorIds.contains(turn.id) || store.hasGap(forWord: french)
             Button { savePhrase(turn, french: french, english: english) } label: {
                 Image(systemName: saved ? "checkmark.circle.fill" : "plus.circle")
-                    .scaledFont(17).foregroundStyle(saved ? Theme.successText : Theme.textSecondary)
+                    .scaledFont(17).foregroundStyle(saved ? Theme.kitForest : Theme.kitSoft)
                     .frame(width: 44, height: 44)
             }
             .buttonStyle(.plain).disabled(saved)
@@ -1479,14 +1804,14 @@ private struct ConverseCallView: View {
         case .some(.correction(let correction)):
             let kept = savedCorrectionIds.contains(correction.id) || duplicateCorrectionIds.contains(correction.id)
             Label(kept ? "Correction saved" : "Corrected above", systemImage: kept ? "checkmark.circle.fill" : "arrow.turn.down.right")
-                .scaledFont(12, weight: .semibold)
-                .foregroundStyle(kept ? Theme.successText : Theme.textSecondary)
+                .kitSans(12, weight: .semibold)
+                .foregroundStyle(kept ? Theme.kitForest : Theme.kitSoft)
         case .some(.tooLongForACard):
             // The store would refuse this line, so the recap says why
             // instead of showing a save button that does nothing (talkmedia-4-1).
             Label("Too long for a card", systemImage: "text.alignleft")
-                .scaledFont(12, weight: .semibold)
-                .foregroundStyle(Theme.textSecondary)
+                .kitSans(12, weight: .semibold)
+                .foregroundStyle(Theme.kitSoft)
                 .accessibilityLabel("Too long to save as a card — a card holds a word or a short phrase from one sentence")
         case .none:
             EmptyView()
@@ -1504,68 +1829,46 @@ private struct ConverseCallView: View {
     }
 }
 
-// MARK: - Partner orb
+// MARK: - Paper call controls
 
-/// The call partner: a gradient orb with the scenario's emoji. It breathes
-/// while the tutor speaks or the learner is heard, and holds still when idle
-/// or under Reduce Motion. Its state comes from `CallScreen.orbState`.
-private struct PartnerOrb: View {
-    let state: CallScreen.OrbState
-    let gradient: LinearGradient
-    let emoji: String
-    let size: CGFloat
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+/// A round secondary call control on paper (captions, mute, hint): a private paper
+/// counterpart of the shared glass circle button. "On" reads as the kit's selected wash.
+private struct CallPaperCircleButton: View {
+    let systemImage: String
+    let accessibilityLabel: String
+    let isOn: Bool
+    let action: () -> Void
+
+    @Environment(\.isEnabled) private var isEnabled
 
     private enum Layout {
-        static let haloScale: CGFloat = 1.28
-        static let pulseAmplitude: Double = 0.06
-        static let pulseSpeed: Double = 4
-        static let thinkingSpeed: Double = 1.6
-        static let emojiShare: CGFloat = 0.38
+        static let size: CGFloat = 44
+        static let glyph: CGFloat = 17
+        static let disabledOpacity: Double = 0.45
     }
-
-    private var animated: Bool { !reduceMotion && state != .idle }
 
     var body: some View {
-        TimelineView(.animation(minimumInterval: 1.0 / 30.0, paused: !animated)) { context in
-            let pulse = pulseScale(context.date.timeIntervalSinceReferenceDate)
-            ZStack {
-                Circle()
-                    .fill(gradient)
-                    .opacity(0.28)
-                    .frame(width: size * Layout.haloScale, height: size * Layout.haloScale)
-                    .scaleEffect(pulse)
-                    .blur(radius: size * 0.08)
-                Circle()
-                    .fill(gradient)
-                    .frame(width: size, height: size)
-                    .overlay(
-                        Circle().fill(
-                            RadialGradient(colors: [Color.white.opacity(0.35), Color.clear],
-                                           center: UnitPoint(x: 0.3, y: 0.25), startRadius: 0, endRadius: size * 0.6)
-                        )
-                    )
-                    .overlay(Circle().stroke(ringColor, lineWidth: 3))
-                    .scaleEffect(1 + (pulse - 1) * 0.5)
-                Text(emoji)
-                    .font(.system(size: size * Layout.emojiShare))
-            }
-            .frame(width: size * Layout.haloScale, height: size * Layout.haloScale)
+        Button(action: action) {
+            Image(systemName: systemImage)
+                .font(.system(size: Layout.glyph, weight: .semibold))
+                .foregroundStyle(isOn ? Theme.kitForest : Theme.kitInk)
+                .frame(width: Layout.size, height: Layout.size)
+                .background(isOn ? Theme.kitSelectedFill : Theme.kitMenuPaper, in: Circle())
+                .overlay(Circle().strokeBorder(isOn ? Theme.kitSelectedStroke : Theme.kitBorder, lineWidth: 1))
+                .contentShape(Circle())
         }
-        .frame(maxWidth: .infinity)
+        .buttonStyle(.plain)
+        .opacity(isEnabled ? 1 : Layout.disabledOpacity)
+        .accessibilityLabel(accessibilityLabel)
     }
+}
 
-    private var ringColor: Color {
-        switch state {
-        case .listening: return Theme.errorText
-        case .speaking: return Color.white.opacity(0.85)
-        case .transcribing, .thinking, .idle: return Color.white.opacity(0.18)
-        }
-    }
-
-    private func pulseScale(_ time: TimeInterval) -> CGFloat {
-        guard animated else { return 1 }
-        let speed = (state == .thinking || state == .transcribing) ? Layout.thinkingSpeed : Layout.pulseSpeed
-        return CGFloat(1 + Layout.pulseAmplitude * sin(time * speed))
+private extension View {
+    /// A call notice on paper (a reconnect, a failed turn, the microphone, a correction): a sand block.
+    func callNoticeSurface(radius: CGFloat) -> some View {
+        padding(.horizontal, Space.md)
+            .padding(.vertical, 10)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(Theme.kitSand, in: RoundedRectangle(cornerRadius: radius, style: .continuous))
     }
 }

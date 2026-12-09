@@ -199,7 +199,7 @@ struct FeedSimComprehensibilityGateTests {
                      lex: FeedLexProfile(lemmaIds: ids, counts: counts, bands: bands, forms: [:], wps: nil, sps: nil))
         }
         let easier = clip("supported-short", level: .A1, ids: [common, rare], counts: [98, 2], bands: [1, 8])
-        let stronger = clip("longer-next", level: .B1, ids: [common, frequent, rare], counts: [67, 28, 5], bands: [1, 2, 8])
+        let stronger = clip("longer-next", level: .B1, ids: [common, frequent, rare], counts: [67, 27, 6], bands: [1, 2, 8])
         let inventory = [easier, stronger]
 
         func store(theta: Double, proofDaysAgo: Double? = nil) -> AppStore {

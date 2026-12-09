@@ -1,6 +1,6 @@
 # C4 · Public-domain cultural catalogue
 
-[V] December 9, 2026. 633 individually checked dossiers across 40 targets. 38 of 44 meet the 15-piece minimum. The four inherited catalogues retain their previous entries; only newly verified dossiers appear in these counts.
+[V] December 9, 2026. 662 individually checked dossiers across 41 targets. 40 of 44 meet the 15-piece minimum. The four inherited catalogues retain their previous entries; only newly verified dossiers appear in these counts.
 
 | Target | Kept | Rights fail | Unsure | Other editorial omissions | Sources and gaps |
 |---|---:|---:|---:|---:|---|
@@ -21,7 +21,7 @@
 | nb | 16 | 0 | 0 | 0 | [Edition 1](https://www.nb.no/services/image/resolver/URN:NBN:no-nb_digibok_2017120626001_0009/full/980,/0/native.jpg) · [Dossiers](../../content/rhymes/nb/) |
 | da | 15 | 0 | 0 | 0 | [Edition 1](https://www.gutenberg.org/cache/epub/51090/pg51090.txt) · [Dossiers](../../content/rhymes/da/) |
 | fi | 15 | 0 | 0 | 0 | [Edition 1](https://www.gutenberg.org/cache/epub/7078/pg7078.txt) · [Dossiers](../../content/rhymes/fi/) |
-| af | 0 | 0 | 0 | 0 | [Review and source limitations](C4-rejected.md#af) |
+| af | 18 | 0 | 0 | 0 | [Edition 1](https://www.dbnl.org/tekst/_nee003191301_01/_nee003191301_01_0244.php) · [Dossiers](../../content/rhymes/af/) |
 | hu | 16 | 0 | 0 | 0 | [Edition 1](https://archive.org/download/magyarpldabeszd00plgoog/page/n35.jpg) · [Dossiers](../../content/rhymes/hu/) |
 | cs | 20 | 0 | 0 | 0 | [Edition 1](https://cs.wikisource.org/w/index.php?oldid=344170) · [Dossiers](../../content/rhymes/cs/) |
 | sk | 16 | 0 | 0 | 0 | [Edition 1](https://archive.org/download/slovenskpslovpo00ztgoog/page/n162.jpg) · [Dossiers](../../content/rhymes/sk/) |
@@ -36,7 +36,7 @@
 | ms | 18 | 0 | 0 | 0 | [Edition 1](https://archive.org/download/journalofstra23241891roya/page/n301.jpg) · [Dossiers](../../content/rhymes/ms/) |
 | vi | 21 | 0 | 0 | 0 | [Edition 1](https://vi.wikisource.org/wiki/Trang:T%E1%BB%A5c%20ng%E1%BB%AF%2C%20c%E1%BB%95%20ng%E1%BB%AF%2C%20gia%20ng%C3%B4n.djvu/17) · [Dossiers](../../content/rhymes/vi/) |
 | tl | 15 | 0 | 0 | 0 | [Edition 1](https://www.gutenberg.org/cache/epub/14358/pg14358.txt) · [Dossiers](../../content/rhymes/tl/) |
-| ceb | 4 | 0 | 0 | 0 | [Edition 1](https://www.gutenberg.org/cache/epub/40074/pg40074-images.html#ingun2) · [Dossiers](../../content/rhymes/ceb/) · [Review and source limitations](C4-rejected.md#ceb) |
+| ceb | 15 | 0 | 0 | 0 | [Edition 1](https://www.gutenberg.org/cache/epub/40074/pg40074-images.html#ingun2) · [Edition 2](https://archive.org/details/aqr7923.0001.001.umich.edu/page/n44/mode/1up) · [Edition 3](https://archive.org/details/aqp5055.0001.001.umich.edu/page/n57/mode/1up) · [Dossiers](../../content/rhymes/ceb/) |
 | sw | 16 | 0 | 0 | 0 | [Edition 1](https://archive.org/download/AfricanAphorisms/page/7.jpg) · [Dossiers](../../content/rhymes/sw/) |
 | ln | 1 | 0 | 0 | 0 | [Edition 1](https://fsi-language-courses-media.nyc3.cdn.digitaloceanspaces.com/languages/Lingala/Basic/FSI%20-%20Lingala%20Basic%20Course%20-%20Student%20Text.pdf#page=97) · [Dossiers](../../content/rhymes/ln/) · [Review and source limitations](C4-rejected.md#ln) |
 | ht | 15 | 0 | 0 | 0 | [Edition 1](https://www.gutenberg.org/cache/epub/44866/pg44866.txt) · [Dossiers](../../content/rhymes/ht/) |

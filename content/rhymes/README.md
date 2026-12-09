@@ -16,3 +16,4 @@ Each `<target>/<slug>.md` is one reviewed piece for a recited, chanted or sung e
 Catalogue kind `riddle` identifies a question/answer piece. The current video type gate has no riddle kind. Keep these as catalogue candidates pending an explicit renderer mapping. A rights decision applies only to the stated territory and use.
 
 Catalogue kind `game_verse` denotes a documented traditional recitation or verse-matching game. For Japanese karuta the current records preserve classical period romanization and the authors traditionally credited in the historical anthology. Modern script teaching requires a separately verified script source.
+[V-doc] The social-rhyme script accepts `poem`, `counting_rhyme` and `nursery_rhyme`. Catalogue records use those kinds for historical couplets and folk stanzas, counting-out recitations and fingerplays. The dossier retains the narrower form. Traditional sayings use the catalogue kind `proverb`.

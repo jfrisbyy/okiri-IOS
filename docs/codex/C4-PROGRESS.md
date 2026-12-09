@@ -57,8 +57,8 @@ Use the public-domain-only text rule for material committed to the repository. S
 
 ## Next step
 
-Complete the remaining source and independent checks for Afrikaans, Cebuano and Indonesian, then audit the underfilled Central/East African and Pidgin targets.
+Independently read the Somali proverbs on pages 74–78 of Reinisch’s 1900 Texte and review active Indonesian, Lingala and Nigerian Pidgin primary-source leads.
 
 ## Commit log
 
-The tracker began at `d108aba` and the schema at `514c18a`. Reproduce the complete ordered publication log with `git log --reverse --format="%h %s" efee6db..HEAD`. Recent batch tips include `132b709` (Norwegian/Japanese report), `4d728b7` (Turkish), `12af296` (Greek), `c20581c` (Korean), `69156e9` (Hindi), `f7fa1b0` (Cebuano), and `58d07eb` (Lingala).
+The tracker began at `d108aba` and the schema at `514c18a`. Reproduce the complete ordered publication log with `git log --reverse --format="%h %s" efee6db..HEAD`. Recent batch tips include `132b709` (Norwegian/Japanese report), `4d728b7` (Turkish), `12af296` (Greek), `c20581c` (Korean), `69156e9` (Hindi), `f7fa1b0` (Cebuano), `58d07eb` (Lingala), `db8fe41` (complete Cebuano) and `b127765` (Afrikaans).

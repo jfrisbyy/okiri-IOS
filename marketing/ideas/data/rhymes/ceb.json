@@ -104,7 +104,7 @@
   },
   {
    "id": "bird-and-flowers",
-   "kind": "folk verse",
+   "kind": "poem",
    "title": "May usa ka langgam",
    "title_en": "The bird and the flowers",
    "author": "Traditional Cebuano verse, collected by Fernando Buyser (1879–1946)",
@@ -131,7 +131,7 @@
   },
   {
    "id": "drifting-tree",
-   "kind": "folk verse",
+   "kind": "poem",
    "title": "Ingon ako sa kahoy tabigi",
    "title_en": "The floating tree",
    "author": "Traditional Cebuano verse, collected by Fernando Buyser (1879–1946)",
@@ -157,7 +157,7 @@
   },
   {
    "id": "house-in-the-mountains",
-   "kind": "folk verse",
+   "kind": "poem",
    "title": "Didto niadtong bukid",
    "title_en": "House in the mountains",
    "author": "Traditional Cebuano verse, collected by Fernando Buyser (1879–1946)",
@@ -208,7 +208,7 @@
   },
   {
    "id": "rain-and-water",
-   "kind": "folk verse",
+   "kind": "poem",
    "title": "Sa paggikan ko sa bukid",
    "title_en": "Keeping dry in the rain",
    "author": "Traditional Cebuano verse, collected by Fernando Buyser (1879–1946)",
@@ -235,7 +235,7 @@
   },
   {
    "id": "rose-geranium",
-   "kind": "folk verse",
+   "kind": "poem",
    "title": "Malvarosa",
    "title_en": "Rose geranium",
    "author": "Traditional Cebuano verse, collected by Fernando Buyser (1879–1946)",
@@ -286,7 +286,7 @@
   },
   {
    "id": "swept-floor",
-   "kind": "folk verse",
+   "kind": "poem",
    "title": "Diri, dinhi ka lingkod",
    "title_en": "A place to sit",
    "author": "Traditional Cebuano verse, collected by Fernando Buyser (1879–1946)",
@@ -337,7 +337,7 @@
   },
   {
    "id": "the-flying-light",
-   "kind": "folk verse",
+   "kind": "poem",
    "title": "¿Diin ka gikan kahayag?",
    "title_en": "Where does the light come from?",
    "author": "Traditional Cebuano verse, collected by Fernando Buyser (1879–1946)",

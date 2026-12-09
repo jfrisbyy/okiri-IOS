@@ -79,7 +79,7 @@
   },
   {
    "id": "five-finger-names",
-   "kind": "fingerplay",
+   "kind": "nursery_rhyme",
    "title": "Dedo mindinho",
    "title_en": "Five Finger Names",
    "author": "Historical Brazilian oral verse collected in Sylvio Roméro’s edition",
@@ -206,7 +206,7 @@
   },
   {
    "id": "go-and-hide",
-   "kind": "counting-out rhyme",
+   "kind": "counting_rhyme",
    "title": "Tantanguê",
    "title_en": "Go and Hide",
    "author": "Historical Brazilian oral verse collected in Sylvio Roméro’s edition",

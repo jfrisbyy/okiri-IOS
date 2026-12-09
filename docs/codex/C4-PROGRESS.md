@@ -4,12 +4,12 @@
 
 [x] 1. Create this tracker.
 [x] 2. Document the edition and gloss schema.
-[ ] 3. fr — verify 15–30 eligible pieces.
-[ ] 4. es — verify 15–30 eligible pieces.
-[ ] 5. de — verify 15–30 eligible pieces.
-[ ] 6. it — verify 15–30 eligible pieces.
+[x] 3. fr — 15 independently checked pieces.
+[x] 4. es — 15 independently checked pieces.
+[x] 5. de — 15 independently checked pieces.
+[x] 6. it — 15 independently checked pieces.
 [ ] 7. pt-BR — verify 15–30 eligible pieces.
-[ ] 8. nl — verify 15–30 eligible pieces.
+[x] 8. nl — 15 independently checked pieces.
 [ ] 9. sv — verify 15–30 eligible pieces.
 [ ] 10. pl — verify 15–30 eligible pieces.
 [ ] 11. tr — verify 15–30 eligible pieces.
@@ -17,9 +17,9 @@
 [ ] 13. ca — verify 15–30 eligible pieces.
 [ ] 14. gl — verify 15–30 eligible pieces.
 [ ] 15. ro — verify 15–30 eligible pieces.
-[ ] 16. en — verify 15–30 eligible pieces.
+[x] 16. en — 16 independently checked pieces.
 [ ] 17. nb — verify 15–30 eligible pieces.
-[ ] 18. da — verify 15–30 eligible pieces.
+[x] 18. da — 15 independently checked pieces.
 [ ] 19. fi — verify 15–30 eligible pieces.
 [ ] 20. af — verify 15–30 eligible pieces.
 [ ] 21. hu — verify 15–30 eligible pieces.
@@ -40,7 +40,7 @@
 [ ] 36. sw — verify 15–30 eligible pieces.
 [ ] 37. ln — verify 15–30 eligible pieces.
 [ ] 38. ht — verify 15–30 eligible pieces.
-[ ] 39. jam — verify 15–30 eligible pieces.
+[x] 39. jam — 15 independently checked pieces.
 [ ] 40. pcm — verify 15–30 eligible pieces.
 [ ] 41. so — verify 15–30 eligible pieces.
 [ ] 42. tw — verify 15–30 eligible pieces.

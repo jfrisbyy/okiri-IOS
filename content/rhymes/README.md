@@ -12,3 +12,5 @@ Each `<target>/<slug>.md` is one reviewed piece for a recited, chanted or sung e
 - **Flags.** Include historical orthography, region, trickster motif and other relevant sensitivities. Keep out frightening, violent, stereotyped or adult themes. Use Okiri's own performance and graphics.
 
 [V-doc] Source of these conventions: `.claude/skills/social-rhyme/SKILL.md` and `docs/okiri-kids-spec.md`. [V] marks a dated, opened primary source or catalogue; [I] marks an editorial classification or unverified candidate. Only a verified source text may appear in the original-text field.
+
+Catalogue kind `riddle` identifies a question/answer piece. The current video type gate has no riddle kind. Keep these as catalogue candidates pending an explicit renderer mapping. A rights decision applies only to the stated territory and use.

@@ -66,6 +66,381 @@
    "sensitivity": [],
    "note_en": "« Ick bün all hier! »: Grimm printed it in Low German, so the famous line is dialect; that is the hook, and the High German gloss is ours (two language reviews).",
    "status": "candidate"
+  },
+  {
+   "id": "bohn-10026",
+   "kind": "proverb",
+   "title": "Uebung macht den Meister.",
+   "title_en": "Practice makes the master.",
+   "author": "Traditional; Henry G. Bohn, compiler",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/51090/pg51090.txt",
+    "edition": "Henry G. Bohn (compiler), A Polyglot of Foreign Proverbs, London, 1857",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at de section, plain-text line 10026"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/de/bohn-10026.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "bohn-10142",
+   "kind": "proverb",
+   "title": "Viele Hände machen bald ein Ende.",
+   "title_en": "Many hands quickly bring a task to an end.",
+   "author": "Traditional; Henry G. Bohn, compiler",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/51090/pg51090.txt",
+    "edition": "Henry G. Bohn (compiler), A Polyglot of Foreign Proverbs, London, 1857",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at de section, plain-text line 10142"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/de/bohn-10142.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "bohn-10427",
+   "kind": "proverb",
+   "title": "Wenig und oft macht zuletzt viel.",
+   "title_en": "A little, often, adds up to much in the end.",
+   "author": "Traditional; Henry G. Bohn, compiler",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/51090/pg51090.txt",
+    "edition": "Henry G. Bohn (compiler), A Polyglot of Foreign Proverbs, London, 1857",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at de section, plain-text line 10427"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/de/bohn-10427.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "bohn-7471",
+   "kind": "proverb",
+   "title": "Anfang und Ende reichen einander die Hände.",
+   "title_en": "Beginning and end reach out their hands to each other.",
+   "author": "Traditional; Henry G. Bohn, compiler",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/51090/pg51090.txt",
+    "edition": "Henry G. Bohn (compiler), A Polyglot of Foreign Proverbs, London, 1857",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at de section, plain-text line 7471"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/de/bohn-7471.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "bohn-7656",
+   "kind": "proverb",
+   "title": "Das Beste ist was man in der Hand hat.",
+   "title_en": "The best thing is what you have in your hand.",
+   "author": "Traditional; Henry G. Bohn, compiler",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/51090/pg51090.txt",
+    "edition": "Henry G. Bohn (compiler), A Polyglot of Foreign Proverbs, London, 1857",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at de section, plain-text line 7656"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/de/bohn-7656.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "bohn-7691",
+   "kind": "proverb",
+   "title": "Das Werk lobt den Meister.",
+   "title_en": "The work praises the master.",
+   "author": "Traditional; Henry G. Bohn, compiler",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/51090/pg51090.txt",
+    "edition": "Henry G. Bohn (compiler), A Polyglot of Foreign Proverbs, London, 1857",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at de section, plain-text line 7691"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/de/bohn-7691.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "bohn-7960",
+   "kind": "proverb",
+   "title": "Die Sonne wirds bringen an den Tag, was unterm Schnee verborgen lag.",
+   "title_en": "The sun will bring to light what lay hidden under the snow.",
+   "author": "Traditional; Henry G. Bohn, compiler",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/51090/pg51090.txt",
+    "edition": "Henry G. Bohn (compiler), A Polyglot of Foreign Proverbs, London, 1857",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at de section, plain-text line 7960"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/de/bohn-7960.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "bohn-8050",
+   "kind": "proverb",
+   "title": "Eine Blume macht keinen Kranz.",
+   "title_en": "One flower does not make a wreath.",
+   "author": "Traditional; Henry G. Bohn, compiler",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/51090/pg51090.txt",
+    "edition": "Henry G. Bohn (compiler), A Polyglot of Foreign Proverbs, London, 1857",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at de section, plain-text line 8050"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/de/bohn-8050.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "bohn-8088",
+   "kind": "proverb",
+   "title": "Eine Hand wäscht die andere.",
+   "title_en": "One hand washes the other.",
+   "author": "Traditional; Henry G. Bohn, compiler",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/51090/pg51090.txt",
+    "edition": "Henry G. Bohn (compiler), A Polyglot of Foreign Proverbs, London, 1857",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at de section, plain-text line 8088"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/de/bohn-8088.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "bohn-8104",
+   "kind": "proverb",
+   "title": "Eine Krähe macht keinen Winter.",
+   "title_en": "One crow does not make a winter.",
+   "author": "Traditional; Henry G. Bohn, compiler",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/51090/pg51090.txt",
+    "edition": "Henry G. Bohn (compiler), A Polyglot of Foreign Proverbs, London, 1857",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at de section, plain-text line 8104"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/de/bohn-8104.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "bohn-8126",
+   "kind": "proverb",
+   "title": "Eine Schwalbe macht keinen Frühling.",
+   "title_en": "One swallow does not make a spring.",
+   "author": "Traditional; Henry G. Bohn, compiler",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/51090/pg51090.txt",
+    "edition": "Henry G. Bohn (compiler), A Polyglot of Foreign Proverbs, London, 1857",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at de section, plain-text line 8126"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/de/bohn-8126.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "bohn-8230",
+   "kind": "proverb",
+   "title": "Ende gut, alles gut.",
+   "title_en": "If the end is good, all is good.",
+   "author": "Traditional; Henry G. Bohn, compiler",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/51090/pg51090.txt",
+    "edition": "Henry G. Bohn (compiler), A Polyglot of Foreign Proverbs, London, 1857",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at de section, plain-text line 8230"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/de/bohn-8230.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "bohn-8606",
+   "kind": "proverb",
+   "title": "Große Bäume geben mehr Schatten als Früchte.",
+   "title_en": "Big trees give more shade than fruit.",
+   "author": "Traditional; Henry G. Bohn, compiler",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/51090/pg51090.txt",
+    "edition": "Henry G. Bohn (compiler), A Polyglot of Foreign Proverbs, London, 1857",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at de section, plain-text line 8606"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/de/bohn-8606.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "bohn-8647",
+   "kind": "proverb",
+   "title": "Guter Anfang ist die halbe Arbeit.",
+   "title_en": "A good beginning is half the work.",
+   "author": "Traditional; Henry G. Bohn, compiler",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/51090/pg51090.txt",
+    "edition": "Henry G. Bohn (compiler), A Polyglot of Foreign Proverbs, London, 1857",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at de section, plain-text line 8647"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/de/bohn-8647.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "bohn-9588",
+   "kind": "proverb",
+   "title": "Ohne Mehl und Wasser ist übel backen.",
+   "title_en": "Without flour and water it is hard to bake.",
+   "author": "Traditional; Henry G. Bohn, compiler",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/51090/pg51090.txt",
+    "edition": "Henry G. Bohn (compiler), A Polyglot of Foreign Proverbs, London, 1857",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at de section, plain-text line 9588"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/de/bohn-9588.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
   }
  ]
 }

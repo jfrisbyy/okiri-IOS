@@ -1,0 +1,409 @@
+{
+ "_doc": "Edition-checked Rhymes & tales texts. See content/rhymes/ for the original, gloss, rights basis, and suitability.",
+ "lang": "am",
+ "items": [
+  {
+   "id": "a-family-helps",
+   "kind": "proverb",
+   "title": "ዘመድ ፡ ቢረዳዳ ፡ ምን ፡ ችጋር ፡ ሊጐዳ ።",
+   "title_en": "A Family Helps",
+   "author": "Traditional; collected in Jacques Faïtlovitch’s 1907 edition",
+   "source": {
+    "url": "https://archive.org/download/proverbesabyssi00fagoog/page/n43.jpg",
+    "edition": "Jacques Faïtlovitch, Proverbes abyssins (1907). Numbered traditional Amharic proverbs in Ethiopic type, accompanied by a contemporary transliteration and French interpretation.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 43, numbered Amharic proverb 20. Source images indexed by unnumbered scan leaf n43. Original Ethiopic word and closing marks retained. Okiri gloss informed by the edition’s transliteration and French exposition."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/am/a-family-helps.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "a-time-to-sow",
+   "kind": "proverb",
+   "title": "በሰለ ፡ እንብላ ፡ ደረሰ ፡ እንዝራ ።",
+   "title_en": "A Time to Sow",
+   "author": "Traditional; collected in Jacques Faïtlovitch’s 1907 edition",
+   "source": {
+    "url": "https://archive.org/download/proverbesabyssi00fagoog/page/n78.jpg",
+    "edition": "Jacques Faïtlovitch, Proverbes abyssins (1907). Numbered traditional Amharic proverbs in Ethiopic type, accompanied by a contemporary transliteration and French interpretation.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 78, numbered Amharic proverb 100. Source images indexed by unnumbered scan leaf n78. Original Ethiopic word and closing marks retained. Okiri gloss informed by the edition’s transliteration and French exposition."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/am/a-time-to-sow.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "eating-fish",
+   "kind": "proverb",
+   "title": "አሳ ፡ መብላት ፡ በብልሃት ።",
+   "title_en": "Eating Fish",
+   "author": "Traditional; collected in Jacques Faïtlovitch’s 1907 edition",
+   "source": {
+    "url": "https://archive.org/download/proverbesabyssi00fagoog/page/n52.jpg",
+    "edition": "Jacques Faïtlovitch, Proverbes abyssins (1907). Numbered traditional Amharic proverbs in Ethiopic type, accompanied by a contemporary transliteration and French interpretation.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 52, numbered Amharic proverb 38. Source images indexed by unnumbered scan leaf n52. Original Ethiopic word and closing marks retained. Okiri gloss informed by the edition’s transliteration and French exposition."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/am/eating-fish.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "fastening-a-wrap",
+   "kind": "proverb",
+   "title": "ሲሮጡ ፡ የታጠቁት ፡ ሲሮጡ ፡ ይፈታል ።",
+   "title_en": "Fastening a Wrap",
+   "author": "Traditional; collected in Jacques Faïtlovitch’s 1907 edition",
+   "source": {
+    "url": "https://archive.org/download/proverbesabyssi00fagoog/page/n50.jpg",
+    "edition": "Jacques Faïtlovitch, Proverbes abyssins (1907). Numbered traditional Amharic proverbs in Ethiopic type, accompanied by a contemporary transliteration and French interpretation.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 50, numbered Amharic proverb 33. Source images indexed by unnumbered scan leaf n50. Original Ethiopic word and closing marks retained. Okiri gloss informed by the edition’s transliteration and French exposition."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/am/fastening-a-wrap.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "from-home-to-market",
+   "kind": "proverb",
+   "title": "የቤት ፡ አመል ፡ ገብያ ፡ ይወጣል ።",
+   "title_en": "From Home to Market",
+   "author": "Traditional; collected in Jacques Faïtlovitch’s 1907 edition",
+   "source": {
+    "url": "https://archive.org/download/proverbesabyssi00fagoog/page/n47.jpg",
+    "edition": "Jacques Faïtlovitch, Proverbes abyssins (1907). Numbered traditional Amharic proverbs in Ethiopic type, accompanied by a contemporary transliteration and French interpretation.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 47, numbered Amharic proverb 28. Source images indexed by unnumbered scan leaf n47. Original Ethiopic word and closing marks retained. Okiri gloss informed by the edition’s transliteration and French exposition."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/am/from-home-to-market.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "making-an-accusation",
+   "kind": "proverb",
+   "title": "ስለ ፡ ከሰሱ ፡ አይፈወሱ ።",
+   "title_en": "Making an Accusation",
+   "author": "Traditional; collected in Jacques Faïtlovitch’s 1907 edition",
+   "source": {
+    "url": "https://archive.org/download/proverbesabyssi00fagoog/page/n73.jpg",
+    "edition": "Jacques Faïtlovitch, Proverbes abyssins (1907). Numbered traditional Amharic proverbs in Ethiopic type, accompanied by a contemporary transliteration and French interpretation.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 73, numbered Amharic proverb 86. Source images indexed by unnumbered scan leaf n73. Original Ethiopic word and closing marks retained. Okiri gloss informed by the edition’s transliteration and French exposition."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/am/making-an-accusation.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "singing-in-waldeba",
+   "kind": "proverb",
+   "title": "አንዳንድ ፡ ጊዜ ፡ በዋልድባም ፡ ይዘፈናል ።",
+   "title_en": "Singing in Waldeba",
+   "author": "Traditional; collected in Jacques Faïtlovitch’s 1907 edition",
+   "source": {
+    "url": "https://archive.org/download/proverbesabyssi00fagoog/page/n57.jpg",
+    "edition": "Jacques Faïtlovitch, Proverbes abyssins (1907). Numbered traditional Amharic proverbs in Ethiopic type, accompanied by a contemporary transliteration and French interpretation.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 57, numbered Amharic proverb 47. Source images indexed by unnumbered scan leaf n57. Original Ethiopic word and closing marks retained. Okiri gloss informed by the edition’s transliteration and French exposition."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "spoken delivery",
+    "historical expression for a sung or danced performance"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/am/singing-in-waldeba.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "speaking-in-turn",
+   "kind": "proverb",
+   "title": "አንዱ ፡ ቢናገር ፡ ሁሉ ፡ ይሰማል ፡",
+   "title_en": "Speaking in Turn",
+   "author": "Traditional; collected in Jacques Faïtlovitch’s 1907 edition",
+   "source": {
+    "url": "https://archive.org/download/proverbesabyssi00fagoog/page/n76.jpg",
+    "edition": "Jacques Faïtlovitch, Proverbes abyssins (1907). Numbered traditional Amharic proverbs in Ethiopic type, accompanied by a contemporary transliteration and French interpretation.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 76, numbered Amharic proverb 94. Source images indexed by unnumbered scan leaf n76. Original Ethiopic word and closing marks retained. Okiri gloss informed by the edition’s transliteration and French exposition."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/am/speaking-in-turn.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "tales-of-a-far-country",
+   "kind": "proverb",
+   "title": "ሩቅ ፡ አገር ፡ ለውሸት ፡ ይመቻል ።",
+   "title_en": "Tales of a Far Country",
+   "author": "Traditional; collected in Jacques Faïtlovitch’s 1907 edition",
+   "source": {
+    "url": "https://archive.org/download/proverbesabyssi00fagoog/page/n54.jpg",
+    "edition": "Jacques Faïtlovitch, Proverbes abyssins (1907). Numbered traditional Amharic proverbs in Ethiopic type, accompanied by a contemporary transliteration and French interpretation.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 54, numbered Amharic proverb 42. Source images indexed by unnumbered scan leaf n54. Original Ethiopic word and closing marks retained. Okiri gloss informed by the edition’s transliteration and French exposition."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/am/tales-of-a-far-country.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-eye-and-the-friend",
+   "kind": "proverb",
+   "title": "ለዓይንና ፡ ለወዳጅ ፡ ጥቂት ፡ ይበቃል ።",
+   "title_en": "The Eye and the Friend",
+   "author": "Traditional; collected in Jacques Faïtlovitch’s 1907 edition",
+   "source": {
+    "url": "https://archive.org/download/proverbesabyssi00fagoog/page/n76.jpg",
+    "edition": "Jacques Faïtlovitch, Proverbes abyssins (1907). Numbered traditional Amharic proverbs in Ethiopic type, accompanied by a contemporary transliteration and French interpretation.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 76, numbered Amharic proverb 95. Source images indexed by unnumbered scan leaf n76. Original Ethiopic word and closing marks retained. Okiri gloss informed by the edition’s transliteration and French exposition."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "spoken delivery",
+    "the source explains the implied hurt"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/am/the-eye-and-the-friend.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-listener-arrives",
+   "kind": "proverb",
+   "title": "ያየ ፡ ቢሄድ ፡ የሰማ ፡ ይመጣል ።",
+   "title_en": "The Listener Arrives",
+   "author": "Traditional; collected in Jacques Faïtlovitch’s 1907 edition",
+   "source": {
+    "url": "https://archive.org/download/proverbesabyssi00fagoog/page/n36.jpg",
+    "edition": "Jacques Faïtlovitch, Proverbes abyssins (1907). Numbered traditional Amharic proverbs in Ethiopic type, accompanied by a contemporary transliteration and French interpretation.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 36, numbered Amharic proverb 9. Source images indexed by unnumbered scan leaf n36. Original Ethiopic word and closing marks retained. Okiri gloss informed by the edition’s transliteration and French exposition."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/am/the-listener-arrives.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-plain-of-fogara",
+   "kind": "proverb",
+   "title": "ላላወቀ ፡ ፎገራ ፡ ዱሩ ፡ ነው ።",
+   "title_en": "The Plain of Fogara",
+   "author": "Traditional; collected in Jacques Faïtlovitch’s 1907 edition",
+   "source": {
+    "url": "https://archive.org/download/proverbesabyssi00fagoog/page/n56.jpg",
+    "edition": "Jacques Faïtlovitch, Proverbes abyssins (1907). Numbered traditional Amharic proverbs in Ethiopic type, accompanied by a contemporary transliteration and French interpretation.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 56, numbered Amharic proverb 45. Source images indexed by unnumbered scan leaf n56. Original Ethiopic word and closing marks retained. Okiri gloss informed by the edition’s transliteration and French exposition."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/am/the-plain-of-fogara.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-written-word",
+   "kind": "proverb",
+   "title": "የተጻፈ ፡ ይወሳል ፡ በቃል ፡ ያለ ፡ ይረሳል ።",
+   "title_en": "The Written Word",
+   "author": "Traditional; collected in Jacques Faïtlovitch’s 1907 edition",
+   "source": {
+    "url": "https://archive.org/download/proverbesabyssi00fagoog/page/n56.jpg",
+    "edition": "Jacques Faïtlovitch, Proverbes abyssins (1907). Numbered traditional Amharic proverbs in Ethiopic type, accompanied by a contemporary transliteration and French interpretation.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 56, numbered Amharic proverb 46. Source images indexed by unnumbered scan leaf n56. Original Ethiopic word and closing marks retained. Okiri gloss informed by the edition’s transliteration and French exposition."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/am/the-written-word.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "truth-and-dawn",
+   "kind": "proverb",
+   "title": "እውነትና ፡ ንጋት ፡ ኢያደረ ፡ ይከሠታል ።",
+   "title_en": "Truth and Dawn",
+   "author": "Traditional; collected in Jacques Faïtlovitch’s 1907 edition",
+   "source": {
+    "url": "https://archive.org/download/proverbesabyssi00fagoog/page/n53.jpg",
+    "edition": "Jacques Faïtlovitch, Proverbes abyssins (1907). Numbered traditional Amharic proverbs in Ethiopic type, accompanied by a contemporary transliteration and French interpretation.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 53, numbered Amharic proverb 40. Source images indexed by unnumbered scan leaf n53. Original Ethiopic word and closing marks retained. Okiri gloss informed by the edition’s transliteration and French exposition."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "spoken delivery",
+    "period typography and spelling"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/am/truth-and-dawn.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "why-we-have-a-neck",
+   "kind": "proverb",
+   "title": "አንገት ፡ ለምን ፡ ተሰራ ፡ አዙሮ ፡ ለማየት ።",
+   "title_en": "Why We Have a Neck",
+   "author": "Traditional; collected in Jacques Faïtlovitch’s 1907 edition",
+   "source": {
+    "url": "https://archive.org/download/proverbesabyssi00fagoog/page/n68.jpg",
+    "edition": "Jacques Faïtlovitch, Proverbes abyssins (1907). Numbered traditional Amharic proverbs in Ethiopic type, accompanied by a contemporary transliteration and French interpretation.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 68, numbered Amharic proverb 72. Source images indexed by unnumbered scan leaf n68. Original Ethiopic word and closing marks retained. Okiri gloss informed by the edition’s transliteration and French exposition."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/am/why-we-have-a-neck.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "words-and-grain",
+   "kind": "proverb",
+   "title": "ነገርን ፡ አዳምጦ ፡ እህልን ፡ አላምጦ ።",
+   "title_en": "Words and Grain",
+   "author": "Traditional; collected in Jacques Faïtlovitch’s 1907 edition",
+   "source": {
+    "url": "https://archive.org/download/proverbesabyssi00fagoog/page/n48.jpg",
+    "edition": "Jacques Faïtlovitch, Proverbes abyssins (1907). Numbered traditional Amharic proverbs in Ethiopic type, accompanied by a contemporary transliteration and French interpretation.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 48, numbered Amharic proverb 29. Source images indexed by unnumbered scan leaf n48. Original Ethiopic word and closing marks retained. Okiri gloss informed by the edition’s transliteration and French exposition."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/am/words-and-grain.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  }
+ ]
+}

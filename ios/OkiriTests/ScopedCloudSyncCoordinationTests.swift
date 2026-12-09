@@ -10,7 +10,7 @@ struct ScopedCloudSyncCoordinationTests {
     private static let registry: [TargetLanguageConfig] = [.french, .synthetic("es")]
 
     private func store(_ defaults: UserDefaults? = nil) -> AppStore {
-        AppStore(persistence: defaults, languageRegistry: Self.registry)
+        AppStore(persistence: defaults, languageRegistry: Self.registry, allowsSyntheticLanguages: true)
     }
 
     private func proof(_ kinds: Set<MasteryEvidenceKind>, day: String, date: Date, in store: AppStore) throws {

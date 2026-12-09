@@ -14,7 +14,7 @@ struct LearnerJourneyTests {
 
     private func store(_ scratch: ScratchDefaults) -> AppStore {
         let store = AppStore(persistence: scratch.defaults,
-                             languageRegistry: [.french, .synthetic("es")])
+                             languageRegistry: [.french, .synthetic("es")], allowsSyntheticLanguages: true)
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = .gmt
         store.calendar = calendar

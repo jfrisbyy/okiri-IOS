@@ -10,7 +10,7 @@ struct LibraryMediaReturnTests {
 
     @Test func eligibleBookmarkRequestsAndUndoRemainIndependentAfterRelaunch() throws {
         let scratch = ScratchDefaults()
-        let store = AppStore(persistence: scratch.defaults, languageRegistry: TargetLanguageConfig.testRuns)
+        let store = AppStore(persistence: scratch.defaults, languageRegistry: TargetLanguageConfig.testRuns, allowsSyntheticLanguages: true)
         let access = store.personalLibraryAccess
         let bookmark = makeBookmark()
         store.savedFeedItems = [bookmark]
@@ -36,7 +36,7 @@ struct LibraryMediaReturnTests {
 
         store.removeSavedClip(id: bookmark.id)
         store.flush()
-        let reopened = AppStore(persistence: scratch.defaults, languageRegistry: TargetLanguageConfig.testRuns)
+        let reopened = AppStore(persistence: scratch.defaults, languageRegistry: TargetLanguageConfig.testRuns, allowsSyntheticLanguages: true)
         #expect(reopened.savedFeedItems.isEmpty)
         #expect(try reopened.pendingLibraryMediaReturns(access: access).isEmpty)
         #expect(try reopened.pendingLibraryMediaReturns(access: reopened.personalLibraryAccess).map(\.id) == [request.id])
@@ -128,7 +128,7 @@ struct LibraryMediaReturnTests {
 
     @Test func feedAcknowledgmentChecksCurrentLibraryContextAndRights() throws {
         let scratch = ScratchDefaults()
-        let store = AppStore(persistence: scratch.defaults, languageRegistry: TargetLanguageConfig.testRuns)
+        let store = AppStore(persistence: scratch.defaults, languageRegistry: TargetLanguageConfig.testRuns, allowsSyntheticLanguages: true)
         let access = store.personalLibraryAccess
         let current = try #require(store.libraryMediaReturnContext)
         store.savedFeedItems = [makeBookmark()]

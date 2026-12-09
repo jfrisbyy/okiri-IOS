@@ -60,7 +60,7 @@ struct QualifiedPlacementFlowTests {
     }
 
     @Test func qualifiedPacksKeepCollidingConceptsAndStaleAnswersWithTheirOriginalVisit() throws {
-        let store = AppStore(persistence: nil, languageRegistry: [.french, .synthetic("es")])
+        let store = AppStore(persistence: nil, languageRegistry: [.french, .synthetic("es")], allowsSyntheticLanguages: true)
         let packs = ["fr": pack(language: "fr", revision: "v1", level: .A2),
                      "es": pack(language: "es", revision: "v1", level: .B1)]
         store.placementInventory = { packs[$0] }

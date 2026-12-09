@@ -290,7 +290,7 @@ struct ReadCaptureTests {
 
     @Test func reviewedSensesSaveSeparatelyAndReopenWithTheirOriginalSchedule() throws {
         let defaults = ScratchDefaults()
-        let store = AppStore(persistence: defaults.defaults, languageRegistry: TargetLanguageConfig.testRuns)
+        let store = AppStore(persistence: defaults.defaults, languageRegistry: TargetLanguageConfig.testRuns, allowsSyntheticLanguages: true)
         store.beginSession(userId: "synthetic-owner")
         let source = try contextualSource(scope: .synthetic)
         store.maySaveContextualSelection = { selection, _ in source.validates(selection) }
@@ -318,7 +318,7 @@ struct ReadCaptureTests {
         #expect(store.capture(first, now: now.addingTimeInterval(600)) == .duplicate(reviewed))
         store.flush()
 
-        let relaunched = AppStore(persistence: defaults.defaults, languageRegistry: TargetLanguageConfig.testRuns)
+        let relaunched = AppStore(persistence: defaults.defaults, languageRegistry: TargetLanguageConfig.testRuns, allowsSyntheticLanguages: true)
         func freshBirdRoute() throws -> LibraryCardReference {
             let matches = relaunched.libraryMatches(query: "grue", access: relaunched.personalLibraryAccess)
             return try #require(matches.first { $0.reference.cardID == bird.id }?.reference)

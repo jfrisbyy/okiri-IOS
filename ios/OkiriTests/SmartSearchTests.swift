@@ -784,7 +784,7 @@ struct SmartSearchModelTests {
     }
 
     @Test func rapidSearchAcrossTargetsRejectsLateResultsAndPriorActions() async throws {
-        let store = AppStore(persistence: nil, languageRegistry: TargetLanguageConfig.testRuns)
+        let store = AppStore(persistence: nil, languageRegistry: TargetLanguageConfig.testRuns, allowsSyntheticLanguages: true)
         let history = SearchHistoryStore(defaults: SS.defaults())
         let sources = DelayedSearchSources()
         var now = SS.now
@@ -851,7 +851,7 @@ struct SmartSearchModelTests {
     @Test func canonicalPersonalTagOpensItsItemAndFollowsThroughRelaunch() async throws {
         let spy = try catalogueSpy()
         let defaults = SS.defaults()
-        let store = AppStore(persistence: defaults, languageRegistry: TargetLanguageConfig.testRuns)
+        let store = AppStore(persistence: defaults, languageRegistry: TargetLanguageConfig.testRuns, allowsSyntheticLanguages: true)
         let model = SmartSearchModel(store: store, sources: spy, historyStore: SearchHistoryStore(defaults: defaults),
                                      tree: try SS.tree())
         model.edit("#e\u{301}COUTE", isComposing: false)
@@ -887,7 +887,7 @@ struct SmartSearchModelTests {
         #expect(await spy.opened == [.topic(id: 1104), .video(id: "aaaaaaaaaaa")])
         #expect(await spy.legacyCalls == 0)
 
-        let relaunched = AppStore(persistence: defaults, languageRegistry: TargetLanguageConfig.testRuns)
+        let relaunched = AppStore(persistence: defaults, languageRegistry: TargetLanguageConfig.testRuns, allowsSyntheticLanguages: true)
         #expect(relaunched.follows.list(language: "fr").followedTopics == [1104])
         #expect(relaunched.follows.list(language: "xx").followedTopics.isEmpty)
         let next = SmartSearchModel(store: relaunched, sources: spy, historyStore: SearchHistoryStore(defaults: defaults),
@@ -954,7 +954,7 @@ struct SmartSearchModelTests {
 
     @Test func lateSourceOpenIsRejectedAfterScopeChangeAndClassCannotStartIt() async throws {
         let spy = try catalogueSpy()
-        let store = AppStore(persistence: nil, languageRegistry: TargetLanguageConfig.testRuns)
+        let store = AppStore(persistence: nil, languageRegistry: TargetLanguageConfig.testRuns, allowsSyntheticLanguages: true)
         var account = SmartSearchModel.Account.guest
         var resource = SmartSearchModel.Resource.personal
         let model = SmartSearchModel(store: store, sources: spy, historyStore: SearchHistoryStore(defaults: nil),

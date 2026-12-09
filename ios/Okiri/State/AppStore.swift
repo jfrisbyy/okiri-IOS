@@ -2676,7 +2676,10 @@ final class AppStore {
         if let identity = result.packIdentity {
             guard identity == (scopedInput?.identity ?? (placementInventory == nil ? bundledPlacementIdentity : nil)) else { return }
         } else {
-            guard placementInventory == nil, bundledPlacementIdentity != nil else { return }
+            // A declared beginner answered nothing, so no pack has to vouch for the
+            // result: any offered target can start at A1 without a placement pack
+            // (Foundation seeding still only reaches the authored language).
+            guard result.isDeclaredBeginner || (placementInventory == nil && bundledPlacementIdentity != nil) else { return }
         }
         guard result.isDeclaredBeginner || result.askedCount > 0 else { return }
         let scopedConceptIDs = scopedInput.map { Set($0.concepts.map(\.id)) }

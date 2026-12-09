@@ -136,7 +136,7 @@ struct ContextualLibraryFlowTests {
     }
 
     @Test func returningToTheSameTargetDoesNotReviveAnOldCapture() throws {
-        let store = AppStore(persistence: nil, languageRegistry: [.french, .synthetic()])
+        let store = AppStore(persistence: nil, languageRegistry: [.french, .synthetic()], allowsSyntheticLanguages: true)
         let original = try source()
         store.maySaveContextualSelection = { selection, _ in original.validates(selection) }
         let access = store.personalLibraryAccess

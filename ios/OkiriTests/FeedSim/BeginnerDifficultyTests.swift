@@ -107,15 +107,18 @@ extension FeedSimulationFast {
     @Test func beginnerSeedOneDifficultyTrace() async throws {
         let sim = await difficultyRun(.beginnerSport, seed: 1)
         reportDifficulty(sim, label: "baseline-seed-1", traceCards: true)
-        #expect(sim.sessions.map { "\($0.flowOutcomes.successes)/\($0.flowOutcomes.total)" } == ["25/36", "19/29", "24/33"])
+        // A recorded trace. Re-recorded after engine phase B (p24 session 5, 9 Dec): the taste
+        // changes (centring at read time, skip weight, attention, exploration) move which cards
+        // are shown. The day-one prediction counts below did not move.
+        #expect(sim.sessions.map { "\($0.flowOutcomes.successes)/\($0.flowOutcomes.total)" } == ["23/36", "22/33", "20/28"])
         let first = try #require(sim.sessions.first?.difficulty)
         #expect(first.scoredVideos == 150)
         #expect(first.trueComfort == 85)
         #expect(first.predictedInTruthWindow == 142)
         #expect(first.predictedComfort == 143)
         let video = sim.sessions.flatMap { $0.difficulty?.displays ?? [] }.filter { $0.record.kind.isVideo }
-        #expect(video.reduce(0) { $0 + $1.failures } == 21)
-        #expect(video.count { ($0.record.reaction?.wordTaps ?? 0) >= Tuning.feedFlowHardWordTaps && $0.failures > 0 } == 19)
+        #expect(video.reduce(0) { $0 + $1.failures } == 19)
+        #expect(video.count { ($0.record.reaction?.wordTaps ?? 0) >= Tuning.feedFlowHardWordTaps && $0.failures > 0 } == 17)
     }
 
     private func difficultyRun(_ archetype: SimArchetype, seed: UInt64,

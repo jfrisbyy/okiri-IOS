@@ -71,6 +71,7 @@ Services/ProfileSummary.swift
 Services/ReadingLevelEstimator.swift
 Services/ScenariosService.swift
 Services/SceneJudge.swift
+Services/ScriptReadingAid.swift
 Services/SelectionLog.swift
 Services/SentenceExtractor.swift
 Services/ShadowingScorer.swift

@@ -105,3 +105,9 @@ store mode stays off live, caption pulls continue; this session changes neither)
   - Not changed: signed-in learners who declined the AI permission still read "… isn't available in this build".
   - Other: review notes §5.2 and §5.3 updated; `ios-screenshots.yml` uploads `Package.resolved` (A18).
   - Hot files touched: `Tuning.swift` (one appended block). No `FeedModel.swift`, no `project.pbxproj` (no new files).
+  - Checks (phase B part 1): Linux harness full run 1881 tests, the only failures were the two new tests (a copy
+    slip and the starter-set assumption above), both fixed; re-run of the touched suites (PoolFeed, FeatureGate,
+    MediaSurface) 87/87; 7 known issues in the engine eval suites as before. `swiftc -parse` clean on the 12 changed
+    view files. Lints clean: import, foundation, language, kids safety, privacy manifest; `sync_feed_fixtures --check`
+    and `union_registries --check` clean. **Not yet proven:** the views in an Xcode build (macOS run 48391195329 on
+    `3bf5355` is queued) and the "Sign in" button on a device. No handover line until the macOS build is green.

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Live class · Okiri Teacher</title>
+  <link rel="stylesheet" href="/teacher/live/style.css">
+  <script type="module" src="/teacher/live/host.mjs"></script>
+</head>
+<body>
+  <header class="mast">
+    <a class="brand" href="/teacher/live"><span class="brand-mark" aria-hidden="true">O</span> Okiri <span>Teacher</span></a>
+    <button id="sign-out" class="quiet" type="button" hidden>Sign out</button>
+  </header>
+  <main>
+    <section id="sign-in-panel" class="login card" aria-labelledby="sign-in-title">
+      <p class="eyebrow">Teacher access</p>
+      <h1 id="sign-in-title">Live class</h1>
+      <p>Sign in with your school account to start or resume a session.</p>
+      <form id="sign-in">
+        <label>Email<input name="email" type="email" autocomplete="username" required></label>
+        <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+        <button type="submit">Sign in</button>
+      </form>
+      <form id="mfa" hidden>
+        <label>Authentication code<input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" required></label>
+        <p>Enter the six-digit code from your authenticator app.</p>
+        <button type="submit">Verify code</button>
+        <button id="cancel-mfa" class="quiet" type="button">Back to sign in</button>
+      </form>
+      <p id="auth-status" class="feedback" role="status"></p>
+    </section>
+
+    <section id="workspace" class="workspace" aria-labelledby="workspace-title" hidden>
+      <div class="workspace-header">
+        <div><p class="eyebrow">Classroom</p><h1 id="workspace-title" tabindex="-1">Live class</h1></div>
+        <div class="class-controls">
+          <label for="class-choice">Class</label>
+          <select id="class-choice"></select>
+          <button id="reload-classes" type="button" class="quiet">Refresh classes</button>
+        </div>
+      </div>
+      <p id="workspace-status" class="feedback" role="status"></p>
+
+      <section id="editor" aria-labelledby="editor-title" hidden>
+        <div class="section-head">
+          <div><h2 id="editor-title">Prepare your session</h2>
+            <p>Arrange a short sequence for this class. You control when each step opens.</p></div>
+          <button id="resume" type="button" hidden>Resume live</button>
+        </div>
+        <form id="plan">
+          <div id="drafts"></div>
+          <div class="add-steps" aria-label="Add a step">
+            <button type="button" class="quiet" data-add="card">Add shared card</button>
+            <button type="button" class="quiet" data-add="poll">Add poll</button>
+            <button type="button" class="quiet" data-add="quiz">Add quiz question</button>
+            <button type="button" class="quiet" data-add="exit">Add exit question</button>
+          </div>
+          <div class="session-settings card">
+            <label>Scoring<select name="scoring"><option value="accuracy">Accuracy only</option><option value="speed">Speed and accuracy</option></select></label>
+            <label>Scoreboard<select name="board"><option value="off">Off</option><option value="teams">Teams</option><option value="individual">Individual top five, where allowed</option></select></label>
+            <button id="start" type="submit">Start live class</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="session" class="session" aria-labelledby="session-title" hidden>
+        <div class="session-main card">
+          <div class="section-head">
+            <div><p id="phase-label" class="eyebrow"></p><h2 id="session-title" tabindex="-1">Current step</h2></div>
+            <p id="connection" class="connection" role="status"></p>
+          </div>
+          <div id="stage" class="stage"></div>
+          <p id="timer" class="timer" aria-label="Time remaining"></p>
+          <div class="actions">
+            <button type="button" data-command="open">Open step</button>
+            <button type="button" data-command="close">Close step</button>
+            <button type="button" data-command="reveal">Reveal results</button>
+            <button type="button" data-command="advance">Next step</button>
+            <button type="button" data-command="end" class="quiet danger">End session</button>
+          </div>
+          <p id="session-feedback" class="feedback" role="status"></p>
+          <button id="new-session" class="quiet" type="button" hidden>Prepare another session</button>
+        </div>
+        <aside class="card projector-tools" aria-labelledby="projector-title">
+          <p class="eyebrow">Second screen</p>
+          <h2 id="projector-title">Projector</h2>
+          <p>Open the presentation on a separate display. Learners keep using the class screen in their app.</p>
+          <button id="pair" type="button" class="quiet">Pair projector</button>
+          <div id="pair-controls" hidden>
+            <a id="open-display" class="button" href="/teacher/live/display" target="_blank" rel="noopener noreferrer">Open projector</a>
+            <label>Display code<input id="display-code" readonly autocomplete="off"></label>
+            <button id="copy" type="button" class="quiet">Copy display code</button>
+            <p class="help">For another device, open <a href="/teacher/live/display" target="_blank" rel="noopener noreferrer">the projector page</a> and paste this code. Pairing again replaces the current code.</p>
+            <p id="expires" class="help"></p>
+          </div>
+          <p id="pair-status" class="feedback" role="status"></p>
+        </aside>
+      </section>
+    </section>
+  </main>
+</body>
+</html>

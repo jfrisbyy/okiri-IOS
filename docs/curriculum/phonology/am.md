@@ -52,8 +52,10 @@ labels; there are no example sentences.
 - /b/ is [β̞] between sonorants when not geminated.
 - /sʼ/ is a fricative ejective but is mostly heard as the affricate [tsʼ].
 - The rhotic is a trill when geminated and a tap otherwise.
-- /ɨ/ and /ə/ are fronted to [ɪ] and [ɛ] after palatal consonants, and retracted and rounded next
-  to labialised consonants and w (examples in the source: ይህ [jɪh] "this", ውስጥ [wʊstʼ] "in").
+- /ɨ/ and /ə/ are generally fronted to [ɪ] and [ɛ] after palatal consonants, and retracted and
+  rounded to [ʊ] and [ɔ] after labialised velar consonants. The article's example table (ይህ [jɪh]
+  "this", ውስጥ [wʊstʼ] "in") is marked unreferenced there, so it is quoted as [V, secondary,
+  unreferenced].
 
 **Not in the source table:**
 - A labialised h (hʷ, the ኈ row) is in the map's `labialised-consonants-am` [I]; whether it is a
@@ -170,7 +172,7 @@ transcript matching can and cannot catch today).
 *A1 · pronunciation*
 - **Target:** the sixth order writes a bare consonant or consonant + ɨ, and the script does not say which; 37.8% of letters [V-doc: map, M]. Map: The most frequent order (37.8% of letters) writes a bare consonant or the consonant plus a short central vowel, and the script does not say which; reading rules plus the romanisation aid [V-doc: map row].
 - **Common errors:** all: adding a vowel to every sixth-order letter (two syllables where speakers say one); hi: applying Devanagari's schwa-deletion habits, which differ [V-doc: map contrast notes (hi); I].
-- **Minimal pairs:** sixth-order letters read with and without ɨ, by word from the reviewed lexicon; ብር bərr 'birr' [V, secondary: WP Allophones table].
+- **Minimal pairs:** sixth-order letters read with and without ɨ, by word from the reviewed lexicon; ብር bərr 'birr' [V, secondary: an unreferenced example in Wikipedia's Amharic phonology section, read 9 Dec 2026].
 - **Scoring:** read-aloud on words with and without the vowel; the romanisation aid shows ɨ only where it is said.
 - **Sources:** Map row [V-doc: `docs/curriculum/am.md`]: Order frequency [V computed: FineWeb-2 sample or Unicode, via map]; Leslau 1995 [I]; map example forms: ን ት ብ ል ም [V computed: FineWeb-2 sample or Unicode, via map]; interim notes block (9 Dec 2026), reviewed in `docs/curriculum/reviews/am.md` [V-doc].
 

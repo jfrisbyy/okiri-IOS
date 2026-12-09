@@ -12,6 +12,11 @@ applied: 23
 rejected: 0
 owner: 1
 open: 0
+evidence_pass: 2026-12-09
+evidence_sources_fetched: 13
+evidence_sources_unreachable: 0
+evidence_tags_upgraded: 15
+evidence_claims_corrected: 0
 ```
 
 **Status.** `docs/languages/STANDARD.md` §2.6. The two reviews and the resolution were run on
@@ -256,3 +261,33 @@ Reviewer C found no blocker or major finding and raised no owner row; the gate c
 (findings A and B, applied, owner) are those of the two original reviews and were left as they
 were, since the suite does not count reviewer C. No disagreement-log row was asked for this check, so
 none was closed. `open` stays 0.
+
+## Evidence pass (sources fetched)
+
+Run 2026-12-09 by the evidence reviewer. No JIPA "Illustrations of the IPA" page for Somali is cited by any of the five files, so none was fetched. The four reference grammars (Saeed 1999 and 1993, Orwin 1995, Zorc and Osman 1993) have no cited online copy and stay [I].
+
+| # | source | URL | result | claims checked | upgraded | corrected |
+|---|---|---|---|---|---|---|
+| 1 | Wikipedia, Somali language (Phonology, Orthography) | https://en.wikipedia.org/wiki/Somali_language | fetched 2026-12-09 (first 100,000 characters; Phonology and Orthography read) | 22-consonant table, allophones (lenition, [ɽ], [χ], kh), vowel analyses (Orwin, Saeed 1982, Gabbard), tone debate, phonotactics, gemination set, 1972 alphabet | 8 | 0 |
+| 2 | Wikipedia, Somali phonology | https://en.wikipedia.org/wiki/Somali_phonology | fetched 2026-12-09 (its tone and phonotactics sections carry a no-sources notice) | one high mora on the final or penultimate mora, singular/plural, epenthetic glottal stop before word-initial vowels, lenition. It says 23 consonants against 22 in "Somali language"; the file keeps 22 | 6 | 0 |
+| 3 | Wikipedia, Somali alphabet | https://en.wikipedia.org/wiki/Somali_alphabet | fetched 2026-12-09 | October 1972, no p, v, z, three digraphs, 21 consonants and five vowels, apostrophe not word-initial, tone not marked. It has no letter-sound table and does not say how long vowels are written | 1 | 0 |
+| 4 | PHOIBLE, Somali | https://phoible.org/languages/soma1255 | fetched 2026-12-09 | lists SPA 127 (52 segments) and UPSID 552 (32 segments); no consonant/vowel split on the page | 0 | 0 |
+| 5 | WALS, Somali | https://wals.info/languoid/lect/wals_code_som | fetched 2026-12-09 (feature table empty in the capture) | no feature values to check | 0 | 0 |
+| 6 | Glottolog, Saeed 1999 | https://glottolog.org/resource/reference/id/14892 | fetched 2026-12-09 | Saeed, *Somali*, John Benjamins 1999, xv + 295 pp., LOALL 10: matches the map's bibliography line | 0 | 0 |
+| 7 | FLEURS dataset card | https://huggingface.co/datasets/google/fleurs/raw/main/README.md | fetched 2026-12-09 (read in full with curl) | `license: cc-by-4.0`; "All datasets are licensed under the ... Creative Commons license (CC-BY)"; "2009 n-way parallel sentences from the FLoRes dev and devtest" | 0 (already [V]) | 0 |
+| 8 | FLoRes README | https://raw.githubusercontent.com/facebookresearch/flores/main/README.md | fetched 2026-12-09 | "FLORES-200: CC-BY-SA 4.0" | 0 (already [V]) | 0 |
+| 9 | CC BY-SA 4.0 legal code | https://creativecommons.org/licenses/by-sa/4.0/legalcode.en | fetched 2026-12-09 | licence elements Attribution and ShareAlike only; no NonCommercial or NoDerivatives term | 0 (already [V]) | 0 |
+| 10 | ODC-By 1.0 | https://opendatacommons.org/licenses/by/1-0/ | fetched 2026-12-09 | notice for a publicly used Produced Work; individual Contents not covered; no share-alike clause for other works | 0 (already [V]) | 0 |
+| 11 | FineWeb-2 dataset card | https://huggingface.co/datasets/HuggingFaceFW/fineweb-2/raw/main/README.md | fetched 2026-12-09 (read with curl) | `license: odc-by`; "released under the Open Data Commons Attribution License (ODC-By) v1.0 ... also subject to CommonCrawl's Terms of Use"; `som_Latn` has test and train splits | 0 (already [V]) | 0 |
+| 12 | Common Crawl Terms of Use | https://commoncrawl.org/terms-of-use | fetched 2026-12-09 | "CC strongly recommends that you obtain the advice of legal counsel before making any use, including commercial use, of the Service and/or the Crawled Content" | 0 (already [V]) | 0 |
+| 13 | Hugging Face API, google/fleurs | https://huggingface.co/api/datasets/google/fleurs | fetched 2026-12-09 | sha 70bb2e84b976b7e960aa89f1c648e09c59f894dd, lastModified 2026-05-15T09:35:34Z; the three `so_so` TSV sha256 values re-computed with curl match the gate's version_pin | 0 (already [V]) | 0 |
+
+Upgrades (15), by file: `so.md` 7 (vowel qualities, c and x as pharyngeals, uvular q with coda [χ], retroflex dh, lenition of b d g, one high mora, c and x write the pharyngeals); `phonology/so.md` 7 (no p v z, one high mora per word on the final or penultimate mora, singular/plural by pitch, glottal onset twice, lenition in `connected-speech-so`, `pitch-accent-so` target); `notes/so.md` 1 (glottal onset). The pitch and glottal-onset upgrades rest on the "Somali phonology" article, whose tone and phonotactics sections cite no source, so the tags name that caveat. Every other claim in those sentences (long vowel counts two, masculine/feminine placement, intervocalic *d* like English *th*, loans adapting p and v, geminates being contrastive) stays [I].
+
+### Corrections and downgrades
+
+No claim was contradicted by a fetched source. No existing [V] tag was downgraded. Two notes with no change to the file: "Somali phonology" says 23 consonants and "Somali language" says 22 (kept: 22, Saeed 1999 as tabulated there); the map's "q varies between a stop and a voiced fricative between vowels" is not supported by the source, which gives only [χ] in coda, so that part stays [I] and is now marked as such.
+
+| # | file | concept or section | before | after | source |
+|---|---|---|---|---|---|
+| — | — | — | — | — | — |

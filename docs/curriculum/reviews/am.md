@@ -12,6 +12,11 @@ applied: 28
 rejected: 1
 owner_rows: 14
 open: 0
+evidence_pass: 2026-12-09
+evidence_sources_fetched: 17
+evidence_sources_unreachable: 2
+evidence_tags_upgraded: 9
+evidence_claims_corrected: 0
 ```
 
 **What was reviewed.** `docs/curriculum/am.md` (the map) and `docs/curriculum/notes/am.md` (the
@@ -356,3 +361,38 @@ from 15 to 14. Nothing is open. Re-run after the edits: `validate.py` OK and
 ## Lead note (9 Dec 2026): FLEURS licence made consistent
 
 Reviewer C for Hausa found that FLEURS transcripts are FLORES-200 sentences, and the FLORES README says "FLORES-200: CC-BY-SA 4.0" (re-read with curl by the lead today [V]). For consistency across languages, `frequency/am.md` now declares `CC-BY-SA-4.0` with `share_alike: yes`. Commercial use is unaffected. Counsel decides which licence governs (owner item, as for ha).
+
+
+## Evidence pass (sources fetched)
+
+| # | source | URL | result | claims checked | upgraded | corrected |
+|---|---|---|---|---|---|---|
+| 1 | Wikipedia, Amharic (phonology, writing system, grammar, references) | https://en.wikipedia.org/wiki/Amharic | fetched 2026-12-09 (two chunks; summary form, tables not verbatim) | consonant and vowel tables, allophones, 34 + 49 script counts, homophone series incl. tsʼ, stress, H&H 1999 pp. 44-51 reference, SOV, dialects | 3 | 0 |
+| 2 | WALS 13A Amharic | https://wals.info/valuesets/13A-amh | fetched: "No tones", cites Hayward and Hayward 1999 | tone | 2 | 0 |
+| 3 | WALS 81A Amharic | https://wals.info/valuesets/81A-amh | fetched: SOV, cites Leslau 1995 | word order (no [I] left to upgrade; map cites Leslau 2000) | 0 | 0 |
+| 4 | WALS language page | https://wals.info/languoid/lect/wals_code_amh | fetched, value table empty | none | 0 | 0 |
+| 5 | PHOIBLE language page | https://phoible.org/languages/amha1245 | fetched: SPA 131 (59 listed), UPSID 219 (37), UZ 2156 (68) | inventories exist | 0 | 0 |
+| 6 | PHOIBLE SPA 131 | https://phoible.org/inventories/view/131 | fetched | hʷ present | 1 | 0 |
+| 7 | PHOIBLE UZ 2156 | https://phoible.org/inventories/view/2156 | fetched (Hayward and Hayward 1992) | geminate list; "almost every consonant geminated" not supported, left [I] | 0 | 0 |
+| 8 | Unicode Ethiopic chart | https://www.unicode.org/Public/18.0.0/charts/PDF/U1200.pdf | fetched (PDF read locally) | XWA U+1288, punctuation U+1361-1368, numerals | 1 | 0 |
+| 9 | CC BY-SA 4.0 legal code | https://creativecommons.org/licenses/by-sa/4.0/legalcode.en | fetched | grant, ShareAlike, commercial use | 0 (already [V]) | 0 |
+| 10 | CC BY 4.0 legal code | https://creativecommons.org/licenses/by/4.0/legalcode.en | fetched | no NC/ND/SA | 0 (already [V]) | 0 |
+| 11 | ODC-By 1.0 | https://opendatacommons.org/licenses/by/1-0/ | fetched | §3.1 commercial use, no share-alike | 0 (already [V]) | 0 |
+| 12 | FLEURS card (raw README) | https://huggingface.co/datasets/google/fleurs/raw/main/README.md | fetched (first 100k chars) | cc-by-4.0, 102 languages, am_et splits | 0 (already [V]) | 0 |
+| 13 | FLORES README | https://github.com/facebookresearch/flores/blob/main/README.md | fetched | "FLORES-200: CC-BY-SA 4.0" | 0 (already [V]) | 0 |
+| 14 | FLoRes-101 abstract | https://arxiv.org/abs/2106.03193 | fetched | 3001 sentences, 101 languages, professional translators; Amharic's membership not in the abstract, so "translated into Amharic" stays [I] | 0 | 0 |
+| 15 | HornMorpho repository | https://github.com/hltdi/HornMorpho | fetched | GPL-3.0, 5.3.6 | 1 | 0 |
+| 16 | GPL-3.0 text | https://www.gnu.org/licenses/gpl-3.0.en.html | fetched | no network-use clause | 1 | 0 |
+| 17 | FLEURS dataset page (HTML) | https://huggingface.co/datasets/google/fleurs | unreachable: only navigation returned (page truncated); raw README used instead | - | 0 | 0 |
+| 18 | JIPA "Amharic" (Hayward and Hayward 1999) | https://www.cambridge.org/core/journals/journal-of-the-international-phonetic-association/article/amharic/ | unreachable: HTTP 404 (and the Handbook is a book, not that journal article) | - | 0 | 0 |
+| 19 | Wikipedia, Gemination | https://en.wikipedia.org/wiki/Gemination | fetched, no Amharic alä/allä mention in the first 100k chars; existing tag naming it left as is | - | 0 | 0 |
+
+Rows 17 and 18 are unreachable (2); the other 17 were fetched (row 4 returned no values).
+The upgrade count is 9 tags (3 + 2 + 1 + 1 + 1 + 1 from rows 1, 2, 6, 8, 15, 16).
+
+### Corrections and downgrades
+
+| # | file | concept or section | before | after | source |
+|---|---|---|---|---|---|
+
+No claim was contradicted by a fetched source.

@@ -44,7 +44,8 @@ Main allophones [V, secondary, same source]: /b d̪ ɡ/ often lenite to [β̞ ð
 (Saeed 1999 p. 8); /ɖ/ is [ɽ] between vowels; /q/ is [χ] in syllable coda. The same article says
 ⟨kh⟩ (Arabic loans) is rarely a velar fricative in practice and is more often merged with /q/
 [V, secondary], so the [x] in the table is the spelling's value, not the usual pronunciation. The interim notes
-also had /q/ as a voiced fricative between vowels in speech [I]. No native /p v z/; loans adapt
+also had /q/ as a voiced fricative between vowels in speech [I]. No native /p v z/ (the
+alphabet omits p, v and z) [V Wikipedia Somali alphabet, en.wikipedia.org/wiki/Somali_alphabet, read 2026-12-09]; loans adapt
 *p* → *b* and *v* → *f* [I].
 
 **Vowels.** Five qualities, each short or long (long written double), with a front/back
@@ -71,11 +72,13 @@ Diphthongs: *ay, aw, ey, ow, oy* [V-doc: so.md].
 
 **Pitch.** Pitch is phonemic; whether Somali is a tone or a pitch-accent language is debated
 (Andrzejewski 1954 tone; Banti 1988 pitch accent) [V, secondary: same article, Tone, read 9 Dec
-2026]. Teaching analysis [I, Sae99; verify]: one high mora within the last two morae of the word
-(a long vowel counts two); for most nouns high on the second-last mora goes with masculine and
-high on the last with feminine; the accent shifts or is lost in phrases (subject case, noun +
-modifier). It separates gender pairs, singular and some plurals, and subject from object forms
-[I]. Not written. **Stress** is not taught separately from pitch *(judgement, map)*.
+2026]. Teaching analysis: one high mora per word, on the final or penultimate mora, the mora (not the
+vowel) being the tone-bearing unit [V Wikipedia Somali phonology, en.wikipedia.org/wiki/Somali_phonology, read 2026-12-09] (the article's Tone section carries a no-sources
+notice); a long vowel counts two; for most nouns high on the second-last mora goes with
+masculine and high on the last with feminine; the accent shifts or is lost in phrases (subject
+case, noun + modifier) [I, Sae99; verify]. It separates singular and plural (the article calls
+this a grammatical distinction) [V Wikipedia Somali phonology, en.wikipedia.org/wiki/Somali_phonology, read 2026-12-09]; gender pairs, some plurals and subject from object forms
+stay [I]. Not written. **Stress** is not taught separately from pitch *(judgement, map)*.
 
 **Syllables.** (C)V(C); no consonant clusters at word edges; two vowels do not meet at a
 syllable boundary, so [j] or [ʔ] is inserted [V, secondary: same article, Phonotactics].
@@ -86,7 +89,8 @@ The official Latin alphabet of October 1972: all English letters except *p, v, z
 *dh, kh, sh*; *c* and *x* for the pharyngeals [V-doc: so.md, secondary reading 8 Dec]. Long
 vowels are written double; tone, pitch and vowel harmony are not written [V-doc: so.md]. The
 apostrophe writes the glottal stop and is never *written* word-initially, but every
-vowel-initial word starts with an unwritten glottal onset [I] (review finding A4).
+vowel-initial word starts with an unwritten glottal onset [V Wikipedia Somali phonology, en.wikipedia.org/wiki/Somali_phonology, read 2026-12-09] (review finding A4; the source
+says an epenthetic [ʔ] is inserted before word-initial vowels).
 
 | Letter(s) | Sound | Learner traps |
 |---|---|---|
@@ -256,7 +260,8 @@ launch).
 ### `glottal-stop-apostrophe`
 - **Target:** presence vs absence of a glottal stop inside and at the end of words, written with an
   apostrophe. It is never *written* word-initially [V-doc: so.md (secondary reading, 8 Dec)];
-  phonetically every vowel-initial word starts with an unwritten glottal onset [I], so the card must
+  phonetically every vowel-initial word starts with an unwritten glottal onset (an epenthetic [ʔ]
+before word-initial vowels) [V Wikipedia Somali phonology, en.wikipedia.org/wiki/Somali_phonology, read 2026-12-09], so the card must
   not teach "no glottal stop at the start". Map row: The apostrophe marks a glottal stop inside or
   at the end of a word; it is never written word-initially, where every vowel-initial word starts
   with an unwritten glottal onset; often left out in chat.
@@ -331,7 +336,7 @@ launch).
   old notes §3 and the map row [V-doc: `docs/curriculum/so.md`].
 
 ### `pitch-accent-so`
-- **Target:** one high mora within the last two morae of the word (a long vowel counts two). For
+- **Target:** one high mora per word, on the final or penultimate mora [V Wikipedia Somali phonology, en.wikipedia.org/wiki/Somali_phonology, read 2026-12-09] (a long vowel counts two [I]). For
   most nouns, high on the second-last mora = masculine, high on the last mora = feminine; the accent
   also marks singular/plural and subject/object, and shifts or is lost in phrases (subject case,
   noun + modifier) [I, Sae99 and Hyman's mora analysis; verify]. Scholars debate tone vs pitch
@@ -396,7 +401,7 @@ launch).
 
 ### `connected-speech-so`
 - **Target:** clitic fusion (*waan*, *buu*, *loo*), vowel merging across word edges, intervocalic
-  lenition of *b, d, g* to fricatives (*d* can sound like English *th* in *the*) [I], shortening in
+  lenition of *b, d, g* to fricatives [V Wikipedia Somali language, en.wikipedia.org/wiki/Somali_language, read 2026-12-09] (*d* can sound like English *th* in *the* [I]), shortening in
   fast speech. Map row: Clitics fusing with markers (waan, buu, loo), vowels merging across word
   edges, the voiced stops b, d, g softening to fricatives between vowels, and the shortened forms of
   fast speech.
@@ -558,6 +563,13 @@ From the interim notes §3 ("ASR and TTS today"), reviewed; nothing here was mea
   https://en.wikipedia.org/w/index.php?title=Somali_language&action=raw, read 9 December 2026
   [V, secondary]; it cites Saeed (1999) pp. 7–10, Orwin (1994) *Aspects of Somali Phonology*,
   Gabbard (2010), Edmondson, Esling and Harris (2004), Andrzejewski (1954), Banti (1988).
+- Wikipedia, "Somali phonology", https://en.wikipedia.org/wiki/Somali_phonology, read 2026-12-09
+  (Tone, glottal onset, lenition; the tone and phonotactics sections carry a no-sources notice);
+  Wikipedia, "Somali language", https://en.wikipedia.org/wiki/Somali_language, read 2026-12-09
+  (Phonology and Orthography, re-read in the evidence pass); Wikipedia, "Somali alphabet",
+  https://en.wikipedia.org/wiki/Somali_alphabet, read 2026-12-09 (no p, v, z; 21 consonants and
+  five vowels; tone not marked). The article gives 22 consonant phonemes where "Somali
+  phonology" says 23; this file keeps 22 (Saeed 1999 via "Somali language").
 - Saeed, J. I. (1999), *Somali*, John Benjamins; Orwin, M. (1995), *Colloquial Somali*; Zorc
   and Osman (1993), *Somali-English Dictionary*: from memory [I].
 - `docs/curriculum/so.md` (pronunciation inventory notes, grading notes, Sources: "Somali

@@ -711,7 +711,7 @@ or [V-doc].
 ### `glottal-stop-apostrophe`
 - **Form:** presence vs absence of a glottal stop inside and at the end of words, written with an
   apostrophe. It is never *written* word-initially [V-doc: so.md (secondary reading, 8 Dec)];
-  phonetically every vowel-initial word starts with an unwritten glottal onset [I], so the card must
+  phonetically every vowel-initial word starts with an unwritten glottal onset [V Wikipedia Somali phonology, en.wikipedia.org/wiki/Somali_phonology, read 2026-12-09], so the card must
   not teach "no glottal stop at the start".
 - **Use:** As the map describes it: The apostrophe marks a glottal stop inside or at the end of a
   word; it is never written word-initially, where every vowel-initial word starts with an unwritten
@@ -3164,6 +3164,8 @@ Read on 9 December 2026:
 - FrequencyWords: https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/so/so_50k.txt [V; HTTP 404]
 - wordfreq README: https://raw.githubusercontent.com/rspeer/wordfreq/master/README.md [V; no Somali]
 - GitHub search, UniversalDependencies organisation, "UD_Somali": https://api.github.com/search/repositories?q=UD_Somali+org:UniversalDependencies [V; 0 results]
+
+- Wikipedia, "Somali phonology": https://en.wikipedia.org/wiki/Somali_phonology [V, read 2026-12-09; glottal onset before word-initial vowels]
 
 From knowledge, not re-read [I]: Saeed (1999) *Somali*; Saeed (1993) *Somali Reference
 Grammar*; Orwin (1995) *Colloquial Somali*; Zorc and Osman (1993) *Somali-English Dictionary*;

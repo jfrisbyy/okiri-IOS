@@ -69,6 +69,8 @@ captions.
 | Leipzig Corpora Collection (Amharic) | Web and news counts | Leipzig crawls | not read | **unknown**: anti-bot page, not circumvented | unverified | Rejected until a manual licence check; never primary |
 | Amharic Wikipedia | Encyclopaedic text | Wikipedia | — | CC BY-SA [V-doc: brief] | [V-doc] | Rejected for ranking (encyclopaedic register) |
 
+**Read for the evidence pass, 2026-12-09 [V]:** CC BY-SA 4.0 legal code (https://creativecommons.org/licenses/by-sa/4.0/legalcode.en: §2(a)(1) grant, §3(b) ShareAlike, only Attribution and ShareAlike elements); CC BY 4.0 legal code (https://creativecommons.org/licenses/by/4.0/legalcode.en: no NC, ND or SA term); ODC-By 1.0 (https://opendatacommons.org/licenses/by/1-0/: §3.1 "These rights explicitly include commercial use", no share-alike); FLEURS raw card (https://huggingface.co/datasets/google/fleurs/raw/main/README.md: `cc-by-4.0`, 102 languages, am_et train 3,163, validation 223, test 516 audio examples); FLORES README (https://github.com/facebookresearch/flores/blob/main/README.md: "FLORES-200: CC-BY-SA 4.0"); FLoRes-101 abstract (https://arxiv.org/abs/2106.03193: 3001 sentences from English Wikipedia, translated by professional translators into 101 languages); HornMorpho (https://github.com/hltdi/HornMorpho: GPL-3.0, version 5.3.6, Amharic, Oromo, Tigrinya, Tigre); GPL-3.0 text (https://www.gnu.org/licenses/gpl-3.0.en.html).
+
 **Why FLEURS as primary** *(judgement)*: it is the only Amharic source read today whose licence
 is in the standard's allowed set and whose text has been counted. Its weaknesses are size (32k
 tokens rank only the top ~300 lemmas reliably) and register: the sentences are FLoRes sentences
@@ -112,7 +114,7 @@ Following `vocabulary-frequency-plan.md` §1.2:
   BY-SA §3(b) (review B3).
 - **Leyu, BDU, African Storybook, Global Storybooks, StoryWeaver (CC BY 4.0):** attribution only;
   a credit in About → Credits if a derived column is ever used publicly.
-- **HornMorpho (GPL-3.0 per the brief):** server only; GPL-3.0 has no network-use clause [I]; its
+- **HornMorpho (GPL-3.0, version 5.3.6, listed on the repository page [V HornMorpho, github.com/hltdi/HornMorpho, read 2026-12-09]):** server only; GPL-3.0 has no network-use clause (section 0: "Mere interaction with a user through a computer network, with no transfer of a copy, is not conveying") [V GPL-3.0 text, gnu.org/licenses/gpl-3.0.en.html, read 2026-12-09]; its
   output (a lemma per form) is data Okiri computes, not HornMorpho code [I]. For counsel.
 - **Pool captions:** Okiri's own counts; no third-party licence on counts [V-doc: brief §2.1].
 - **For counsel** (owner row O5): combining ODC-By and CC BY-SA data in one derived database;

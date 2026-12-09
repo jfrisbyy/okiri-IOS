@@ -58,12 +58,11 @@ labels; there are no example sentences.
   unreferenced].
 
 **Not in the source table:**
-- A labialised h (hʷ, the ኈ row) is in the map's `labialised-consonants-am` [I]; whether it is a
-  separate phoneme in Addis speech is to verify.
+- A labialised h (hʷ, the ኈ row) is in the map's `labialised-consonants-am`; the row exists in Unicode as ETHIOPIC SYLLABLE XWA, U+1288 [V Unicode Ethiopic chart, unicode.org/Public/18.0.0/charts/PDF/U1200.pdf, read 2026-12-09], and PHOIBLE's SPA inventory lists hʷ [V PHOIBLE SPA 131, phoible.org/inventories/view/131, read 2026-12-09]; the Wikipedia table has no hʷ, so whether it is a separate phoneme in Addis speech is to verify [I].
 - **Length:** gemination is contrastive and the script does not write it (አለ alä "he said" /
   allä "there is") [V, secondary: Wikipedia "Gemination", a section marked unreferenced there; V:
   gemination dataset cards, via the map]; that almost every consonant can be geminated is [I].
-- **Tone:** none [I; the Wikipedia article read today describes no tone, which is absence of mention, not a source].
+- **Tone:** none [V WALS 13A no tones, wals.info/valuesets/13A-amh, read 2026-12-09] (WALS cites Hayward and Hayward 1999).
 
 **Hard contrasts by native language** [I, keyed to the map's contrast notes]:
 - **en:** ejectives (said as plain), gemination, ä/ɨ merged into schwa, the feminine palatal
@@ -88,7 +87,7 @@ the map, § Script track; counts [V computed, via map: FineWeb-2 test split, 8 D
   (`script-sixth-order`, `seven-vowels-am`).
 - **Gemination is not written** [V, secondary]; it is learnt by word and shown by the reading aid
   (`script-gemination-unwritten`).
-- **Homophone rows:** ሀ ሐ ኀ ኸ are all /h/, ሰ ሠ /s/, አ ዐ /ʔ/, ጸ ፀ /sʼ/ [V, secondary; ጸ/ፀ I].
+- **Homophone rows:** ሀ ሐ ኀ ኸ are all /h/, ሰ ሠ /s/, አ ዐ /ʔ/, ጸ ፀ /sʼ/ [V, secondary; ጸ/ፀ as one tsʼ written in two series: Wikipedia Amharic, en.wikipedia.org/wiki/Amharic, read 2026-12-09].
   Real text is split between spellings (ሥራ 1,700 against ስራ 1,169; ዓመት 1,877 against አመት 626
   [V computed, via map]); Okiri accepts both silently and never accepts a different row or order
   (map grading note 2).
@@ -110,7 +109,7 @@ the map, § Script track; counts [V computed, via map: FineWeb-2 test split, 8 D
   syllables tend to attract stress" [V, secondary: Wikipedia, "Stress", read 9 Dec 2026]. Okiri
   teaches weak stress and the rhythm geminates give (`word-stress-and-rhythm-am`), not stress
   rules [I].
-- **Tone:** no lexical tone [I].
+- **Tone:** no lexical tone [V WALS 13A no tones, wals.info/valuesets/13A-amh, read 2026-12-09].
 - **Statements and questions:** yes/no questions may keep statement order and differ only by
   final melody, with or without the particle ወይ or the tag አይደል (`question-intonation`,
   `yes-no-questions-and-tags-am`) [I]. The contour is unverified and needs a published phonetic
@@ -448,7 +447,12 @@ transcript matching can and cannot catch today).
 - Wikipedia, *Amharic*, sections "Phonology", "Allophones", "Stress" and "Writing system",
   https://en.wikipedia.org/wiki/Amharic (raw wikitext read 9 December 2026) [V, secondary]; its
   tables cite Hayward, K. and Hayward, R. J. (1999), "Amharic", *Handbook of the International
-  Phonetic Association*, Cambridge University Press, pp. 44–51 (not opened) [I].
+  Phonetic Association*, Cambridge University Press, pp. 44–51 (not opened; the citation itself, with these pages, is in the Wikipedia reference list [V Wikipedia Amharic, en.wikipedia.org/wiki/Amharic, read 2026-12-09]).
+- Evidence pass, read 2026-12-09 [V]: WALS feature 13A, Amharic, https://wals.info/valuesets/13A-amh
+  ("No tones"; cites Hayward and Hayward 1999); WALS 81A, https://wals.info/valuesets/81A-amh (SOV);
+  PHOIBLE Amharic inventories SPA 131, https://phoible.org/inventories/view/131 (136 segments, includes hʷ), and
+  UZ 2156, https://phoible.org/inventories/view/2156 (Hayward and Hayward 1992); Unicode Ethiopic chart,
+  https://www.unicode.org/Public/18.0.0/charts/PDF/U1200.pdf (U+1200–U+137F; XWA U+1288; punctuation U+1361–1368).
 - Gemination dataset cards (wendirad/amharic-gemination, Chapimenge/amharic-gemination-lexicon,
   CC BY 4.0), read 8 Dec 2026 [V-doc: map Sources].
 - Okiri documents [V-doc]: `docs/curriculum/am.md` (map: inventory notes, contrast notes, script

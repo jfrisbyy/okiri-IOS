@@ -100,7 +100,7 @@ lingua franca [V, secondary]. It appears only at C2 for recognition
 **Orthography: the official Latin alphabet of October 1972** [V, secondary: formally introduced
 by the Supreme Revolutionary Council in October 1972]. What it means for Okiri:
 - **Letters.** All the letters of the English alphabet except p, v and z; 21 consonants and five
-  vowels; the digraphs dh, kh and sh [V, secondary]. c and x write the pharyngeals [I].
+  vowels; the digraphs dh, kh and sh [V, secondary]. c and x write the pharyngeals [V Wikipedia Somali language, en.wikipedia.org/wiki/Somali_language, read 2026-12-09].
 - **Long vowels** are written double (aa, ee, ii, oo, uu) [I]. **Tone is not written**, and
   neither are the front and back vowel qualities of vowel harmony [V, secondary].
 - **The glottal stop** is written with an apostrophe and does not occur word-initially
@@ -618,25 +618,26 @@ The full pronunciation and phoneme notes (IPA tables, sound and spelling, prosod
 speech, varieties, one entry per pronunciation concept, speech technology) are in
 `docs/curriculum/phonology/so.md`; the frequency plan is `docs/curriculum/frequency/so.md`.
 
-- **Vowels:** five vowel qualities, each short or long; length is written double and is
+- **Vowels:** five vowel qualities, each short or long [V Wikipedia Somali language, en.wikipedia.org/wiki/Somali_language, read 2026-12-09]; length is written double and is
   contrastive [I]. Each vowel also has a front and a back variant that harmonise across the
   word [V, secondary]; harmony is not written and is not scored (`vowel-harmony-so`).
-- **Pharyngeals:** c (voiced) and x (voiceless) [I]. The most important consonant feedback for
+- **Pharyngeals:** c (voiced, [ʕ]) and x (voiceless, [ħ]) [V Wikipedia Somali language, en.wikipedia.org/wiki/Somali_language, read 2026-12-09]. The most important consonant feedback for
   English, Spanish, Chinese, Portuguese and French speakers, who have neither; Hindi speakers
   also lack them. Learners delete c and replace x with h.
-- **q** is uvular and varies between a stop and a voiced fricative in speech [I]; **kh** is a
+- **q** is uvular and is [χ] in syllable coda [V Wikipedia Somali language, en.wikipedia.org/wiki/Somali_language, read 2026-12-09]; its variation between a stop and a voiced
+  fricative between vowels in speech is [I]; **kh** is a
   velar or uvular fricative in Arabic loans; **g** is always hard.
-- **dh** is retroflex and alternates with **r** between vowels in much of the South [I]
+- **dh** is retroflex (/ɖ/, a flap [ɽ] between vowels) [V Wikipedia Somali language, en.wikipedia.org/wiki/Somali_language, read 2026-12-09] and alternates with **r** between vowels in much of the South [I]
   (`dh-r-variation`). Both are accepted.
 - **The glottal stop** is written (') only inside and at the end of words [V, secondary];
   vowel-initial words begin with an unwritten glottal onset, so word-initial *c* contrasts with
   that onset [I].
-- **b, d, g between vowels** soften to fricatives (roughly [β ð ɣ]); intervocalic *d* can sound
+- **b, d, g between vowels** soften to fricatives (roughly [β ð ɣ]) [V Wikipedia Somali language, en.wikipedia.org/wiki/Somali_language, read 2026-12-09]; intervocalic *d* can sound
   like English *th* in *the* [I] (`connected-speech-so`).
 - **Double consonants** are longer and contrastive [I].
 - **Pitch:** pitch is phonemic; scholars disagree on whether Somali is a pitch-accent or a tone
-  language [V, secondary]. One mora within the last two carries high pitch (a long vowel
-  counts two); for most nouns, high on the second-last mora goes with masculine and high on
+  language [V, secondary]. One mora (the final or penultimate) carries the single high pitch of the word [V Wikipedia Somali phonology, en.wikipedia.org/wiki/Somali_phonology, read 2026-12-09] (a long vowel
+  counts two [I]); for most nouns, high on the second-last mora goes with masculine and high on
   the last with feminine, and phrases shift or remove the accent [I, Sae99; verify]. It can
   distinguish gender pairs, singular and plural, and subject and object forms [I]. The card plays the pitch pattern but does not score it at launch.
 - **No p, v or z** in native words [V, secondary]; English loans with p and v are usually said
@@ -855,6 +856,11 @@ Notes on concepts, not new concepts, keyed by id.
   read for: dialect groups and the Northern basis of the standard; Maay's status; official
   status by country; Arabic (about 20%), Italian (about 300 words) and English loans; focus
   markers; vowel harmony; pitch.
+- **Somali phonology** (Wikipedia, https://en.wikipedia.org/wiki/Somali_phonology), read
+  2026-12-09 in the evidence pass for the single high mora on the final or penultimate mora and
+  the epenthetic glottal stop before word-initial vowels (its tone and phonotactics sections
+  carry a no-sources notice) [V, secondary]; "Somali language" and "Somali alphabet" were
+  re-read the same day.
 - **Somali alphabet** (Wikipedia, https://en.wikipedia.org/wiki/Somali_alphabet)
   [V, secondary], read for: October 1972; no p, v, z; 21 consonants and five vowels; the
   digraphs; the apostrophe; tone not marked; Osmanya and Wadaad's writing.

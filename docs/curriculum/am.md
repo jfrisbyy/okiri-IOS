@@ -139,7 +139,7 @@ northern Shewa (e.g. Menz; the urban Shewa speech of the capital is the model) (
   card]. The sixth order does not say whether a short vowel is pronounced. Both are learnt by
   ear and shown by the reading aid (§ Script track).
 - **Homophone letters.** In Amharic ሀ ሐ ኀ ኸ are all *h*, ሰ ሠ are *s*, አ ዐ are the glottal stop
-  [V, secondary], and ጸ ፀ are the same ejective [I]. Traditional spelling keeps the Ge'ez
+  [V, secondary], and ጸ ፀ are the same ejective [V Wikipedia Amharic, en.wikipedia.org/wiki/Amharic, read 2026-12-09]. Traditional spelling keeps the Ge'ez
   letter; real text is split. Counts in the FineWeb-2 sample [M]: ሥራ 1,700 against ስራ 1,169;
   ዓመት 1,877 against አመት 626; ሕዝብ 1,005 against ህዝብ 947; መንግሥት 1,281 against መንግስት
   1,286; ሀሳብ 339, ሐሳብ 231, ሃሳብ 218; ሦስት 445 against ሶስት 395.

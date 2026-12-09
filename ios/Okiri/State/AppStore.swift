@@ -10,6 +10,12 @@ import Foundation
 import SwiftUI
 import Observation
 
+/// Captured before starting work that may write into the active learner record.
+nonisolated struct LearnerActivation: Hashable, Sendable {
+    let languageCode: String
+    let epoch: UUID
+}
+
 /// Why a persisted blob could not be read at launch. The raw blob is always kept
 /// under "<key>.corrupt" so nothing is lost. A BLOCKING error (learner progress:
 /// gaps, skills, mistakes) also stops every write and push and puts the UI in a
@@ -317,6 +323,7 @@ final class AppStore {
     /// the ACTIVE language's record (under the keys every earlier build used); the other
     /// languages' records wait in `parkedLanguageRecords` (multi-language block below).
     var learnerLanguages = LearnerLanguages(active: TargetLanguageConfig.legacySaveLanguageCode)
+    private var learnerActivationEpoch = UUID()
     /// Every non-active language's record, keyed by code.
     @ObservationIgnored fileprivate var parkedLanguageRecords = LanguageKeyed<LanguageRecord>()
     /// The parked records or the language list changed since the last write.
@@ -2338,6 +2345,7 @@ final class AppStore {
     /// A known-good cloud snapshot supersedes an unreadable local blob, so any
     /// launch-time load error is acknowledged here (the corrupt copy is kept).
     func apply(snapshot: ProgressSnapshot) {
+        invalidateLearnerActivation()
         // store-11-4: the same content refresh as `load()`. A row written by an
         // older build, or by a device that had not saved since its content update,
         // otherwise put the pre-correction headword, example and blank back on
@@ -2407,6 +2415,7 @@ final class AppStore {
     /// deliberate wipe (`resetProgress`) or another learner taking over the device
     /// removes them.
     private func resetAllState(discardCorruptBlobs: Bool) {
+        invalidateLearnerActivation()
         saveTask?.cancel()
         saveTask = nil
         // A background encode of the OLD record must never land after the wipe.
@@ -2503,7 +2512,11 @@ final class AppStore {
             persistence?.set(userId, forKey: lastSignedInUserKey)
             needsAccount = false        // pass 2: the account the guest was asked for now exists
         }
-        guard let previous = lastSignedInUserId, previous != userId else { return false }
+        guard let previous = lastSignedInUserId else {
+            invalidateLearnerActivation()
+            return false
+        }
+        guard previous != userId else { return false }
         // A different learner is taking over the device: nothing of the previous
         // one may linger, the preserved unreadable copies included.
         resetAllState(discardCorruptBlobs: true)
@@ -4735,6 +4748,18 @@ extension AppStore {
     /// The code of the language the app runs on.
     var activeLanguageCode: String { learnerLanguages.active }
 
+    var learnerActivation: LearnerActivation {
+        LearnerActivation(languageCode: activeLanguageCode, epoch: learnerActivationEpoch)
+    }
+
+    func isCurrentActivation(_ origin: LearnerActivation) -> Bool {
+        learnerActivation == origin
+    }
+
+    func invalidateLearnerActivation() {
+        learnerActivationEpoch = UUID()
+    }
+
     /// The config of a language this store may run on, nil when it has none.
     func languageConfig(code: String) -> TargetLanguageConfig? {
         let wanted = code.trimmingCharacters(in: .whitespaces).lowercased()
@@ -4786,6 +4811,7 @@ extension AppStore {
         if wanted == learnerLanguages.active { return true }
         guard loadError == nil, !isLessonInProgress,
               LanguageOffer.isOffered(wanted, registry: languageRegistry) else { return false }
+        invalidateLearnerActivation()
         swapActiveLanguage(to: wanted, now: now)
         // Account state: the language list and the parked record travel with the row.
         save()
@@ -4800,6 +4826,7 @@ extension AppStore {
         if isLearning(code) || !makeLanguageRecord(now: Date()).holdsNoLearnerActivity {
             _ = switchTargetLanguage(to: code)
         } else {
+            invalidateLearnerActivation()
             learnerLanguages.relabelActive(as: code)
             learnerLanguagesDirty = true
         }
@@ -4934,9 +4961,8 @@ extension AppStore {
     /// overwritten) and the row's language becomes active, with whatever this device holds
     /// for it as the base the row's fields land on.
     fileprivate func prepareAccountLanguages(for snapshot: ProgressSnapshot) {
-        let incoming = (snapshot.activeLanguage ?? LanguageOffer.authoredContentLanguageCode)
-            .trimmingCharacters(in: .whitespaces).lowercased()
-        guard !incoming.isEmpty, incoming != learnerLanguages.active else { return }
+        let incoming = GuestRecordMerge.activeCode(snapshot)
+        guard incoming != learnerLanguages.active else { return }
         swapActiveLanguage(to: incoming, now: Date())
     }
 
@@ -4949,7 +4975,7 @@ extension AppStore {
         if let account = snapshot.languages {
             for code in account.languageCodes where code != learnerLanguages.active {
                 guard var record = account[code] else { continue }
-                if record.metricsLog == nil { record.metricsLog = parked[code]?.metricsLog }   // device-only
+                record.metricsLog = parked[code]?.metricsLog   // device-only
                 parked[code] = record
             }
         }

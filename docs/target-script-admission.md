@@ -136,3 +136,63 @@ entries.
   marked, then requires one correct review after commit. Native keyboard choice and actual
   candidate confirmation still need an iOS keyboard pass. The existing S12 workflow remains
   Session 00's coordination surface.
+
+### S06 profile export arrived
+
+At S06 `616c57de14abd604509449abcf9e189d7b3e8e32`, `target.admission` is the importer input
+for measured profile data. The importer emits `targetProfiles` next to the active pack
+array and also offers the `admission-profile` command for one target. This replaces the
+previous proposed registration-field input. The profile export remains available to
+admission consumers even when that target's feed is disabled. The checked-in export
+contains zero targets and zero profiles, and the optional reviewed teaching field and
+the real cue producer remain outstanding.
+
+On disposable combined commit `d248ff0d9d718d61c4880810e0c3f7a18f03a2c9`,
+`bash backend/tools/target-pack/verify.sh` observed HTTP 400 before activation, 200 during
+activation and 400 after withdrawal for each of feed, starter, lesson track and lesson
+pack. The backend CI shim passed 664 tests. Frozen Deno type-checked those handlers and
+the pack and language modules, and passed eight focused span and media projection tests.
+
+The same pack and handler replay passed after S06
+`9678b01a891308c83d1ab239bf9a29a2c7ac92aa` added compatibility for exports with no
+profile array. Combined backend pin `185a8b902be2ead10e7644e1f3b7015109cb433b` also passed
+the frozen Deno handler checks. The standalone Swift 6.2 decoder and app store used the
+S06-generated synthetic Esperanto profile with config
+`1-980fedbed13ad8dc410eec1f58b805ad83bf64de79de2239aab3e2363277bf84` and pack version
+`1`. Its feed is disabled, but its profile still exports. Both picker models blocked the
+target even under test opt-in because the producer omitted IME, grading, layout, and
+review observations. The attempted switch preserved French, and the absent analyser
+selected the neutral fallback.
+
+A second S06-generated profile used pack version `2` and config
+`1-ccfa30a102ce2a41f857dd49ce81b4ead40ed17070d011f2b63e8120ba1b1a42`. Under the
+normal provenance policy both picker models kept this synthetic profile gated. With
+explicit test opt-in, both picker models offered it. The first-launch choice selected
+Esperanto, the signed-in addition entered the root placement route, declared-beginner
+set A1, and returning restored French B1. The decoder replay linked the app objects
+from combined Swift pin `f288242883ef3335ba5723c4d12699f93f177c1d`. The feed stayed gated
+and the analyser stayed neutral in that replay.
+
+### S05 verified checkpoint
+
+Linux Swift 6.2.4 at product pin `036929440c3eccf20dad885c2dd43d4c34b4d80a` passed
+268 Swift Testing cases and four layout XCTest cases. The Russian fixture saved
+`подъём`, accepted `подъе́м` and rejected `подьём`. Language, import, Foundation,
+and privacy manifest lints passed. The standalone backend CI runner passed 655 tests.
+Native focused Deno type checks and three span tests passed.
+
+```sh
+HARNESS_IMAGE=docker.io/library/swift:6.2-noble ios/tools/linuxbuild/run.sh --scratch-path /tmp/okiri-s05-verified --jobs 2 --filter 'AnswerGraderTests|LanguagePlumbing|ReadCaptureTests|TargetAdmissionTests|RemoteConfigTests|StrokeTracingTests|FeedPassTwoTests|PlacementFlowTests|MultiLanguageTests|LessonSessionTests'
+```
+
+S07 `58842de150c37a85f3da07f587c0219b437802d1` supplies a reviewed-caption Watch hook.
+Disposable replay `78dd058c2b1e0a700d512055124332bff1abc4ce` exercised it with the
+S06 media policy and synthetic Korean projection. The hook accepted exact text and the
+Korean target tag. Changed original bytes, another target or item, class scope or an
+absent approved source each blocked that injection. A mismatched cue revision or
+insufficient annotation rights prevented the bridge from supplying a source. The
+host must refresh revisions before passing a track because the raw transcript line
+carries timing and text, and the hook trusts matching host data. Injected captions
+without segmentation currently yield no captions. S07 owns the host connection and
+a display-only fallback. Its French simulator reader test selector is
+`OkiriUITests/ReaderSelectionUITests/testTapAndForwardAndReversePhraseDragOpenTheirGlosses`.

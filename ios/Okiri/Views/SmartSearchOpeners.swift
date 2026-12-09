@@ -80,6 +80,53 @@ struct SmartSearchCatalogueItemView: View {
     }
 }
 
+/// Attach the shared profile presenter to the screen that owns the original tap.
+/// Both search and topic results stay mounted under their profile cover.
+struct SmartSearchSourcePresentation: ViewModifier {
+    let model: SmartSearchModel
+    var parentTopic: SmartSearchCatalogueTarget? = nil
+    let sources: (any SourcePageSources)?
+    @Environment(AppStore.self) private var store
+    @State private var presented: Presentation?
+
+    private struct Presentation {
+        let routeID: UUID
+        let request: SourcePageRequest
+    }
+
+    private var request: Binding<SourcePageRequest?> {
+        Binding(get: { presented?.request }, set: { value in
+            if value == nil, let routeID = presented?.routeID {
+                presented = nil
+                model.dismissCatalogueSource(id: routeID)
+            }
+        })
+    }
+
+    func body(content: Content) -> some View {
+        content
+            .modifier(SourcePagePresentation(request: request, store: store, sources: sources))
+            .onChange(of: model.catalogueSource, initial: true) { _, route in
+                guard let route, route.parentTopic == parentTopic, model.isCurrentCatalogueSource(route) else {
+                    presented = nil
+                    return
+                }
+                let context = SourcePageSearchContext(language: route.context.language, level: route.context.level,
+                                                      nativeCode: route.context.nativeCode, countryCode: route.countryCode,
+                                                      installId: route.installId, isCurrent: { [weak model] in
+                    model?.isCurrentCatalogueSource(route) == true
+                })
+                presented = Presentation(routeID: route.id, request: SourcePageRequest(ref: route.ref, opening: nil,
+                                          origin: .search, revalidate: { [weak model] destination in
+                    guard let model, model.isCurrentCatalogueSource(route) else { return false }
+                    guard route.ref.kind == .news else { return true }
+                    guard case let .article(item) = destination else { return false }
+                    return await model.revalidatePublisherEntry(item, for: route)
+                }, searchContext: context))
+            }
+    }
+}
+
 // MARK: - Web page
 
 /// Loads a web result: the reader when its text can be read, the in-app browser when not.

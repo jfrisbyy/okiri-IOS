@@ -41,21 +41,32 @@ final class SmartSearchModel {
         var id: SmartSearchCatalogueTarget { hit.target }
     }
 
-    enum Account: Equatable {
+    /// A presentation ticket for a source that was revalidated after the learner tapped it.
+    struct CatalogueSource: Identifiable, Equatable, Sendable {
+        let id = UUID()
+        let ref: SourceRef
+        let context: Context
+        let parentTopic: SmartSearchCatalogueTarget?
+        let countryCode: String?
+        let installId: String
+    }
+
+    enum Account: Equatable, Sendable {
         case guest
         case signedIn(String)
         case unavailable
     }
 
     /// Supplied by the host from effective scope. A typed query cannot select a resource.
-    enum Resource: Equatable {
+    enum Resource: Equatable, Sendable {
         case personal
         case classCatalogue(id: String)
         case unavailable
     }
 
-    struct Context: Equatable {
+    struct Context: Equatable, Sendable {
         let language: TargetLanguageConfig
+        let nativeCode: String
         let level: CEFRLevel
         let account: Account
         let recordOwner: String?
@@ -92,6 +103,7 @@ final class SmartSearchModel {
     private(set) var catalogueState: CatalogueState = .idle
     private(set) var catalogueHits: [SmartSearchCatalogueHit] = []
     private(set) var catalogueTopic: CatalogueTopic?
+    private(set) var catalogueSource: CatalogueSource?
     private(set) var catalogueActionUnavailable = false
     /// Recent searches for the current target language, newest first.
     private(set) var recent: [SearchHistoryEntry] = []
@@ -159,7 +171,8 @@ final class SmartSearchModel {
         case .signedIn(let id) where id != owner: return nil
         default: break
         }
-        return Context(language: store.currentTargetLanguage, level: store.learnerLevel,
+        return Context(language: store.currentTargetLanguage, nativeCode: store.currentLanguagePair.native.code,
+                       level: store.learnerLevel,
                        account: actor, recordOwner: owner, resource: resource)
     }
 
@@ -453,7 +466,8 @@ final class SmartSearchModel {
                           in topic: SmartSearchCatalogueTarget? = nil) async -> SmartSearchCatalogueHit? {
         synchronizeContext()
         guard !isClosed, self.generation == generation, phase == .results, !isComposing,
-              let request, request.query == cleanedQuery else { return nil }
+              let request, request.query == cleanedQuery,
+              hit.kind != .source || request.context.resource == .personal else { return nil }
         let offered: [SmartSearchCatalogueHit]
         if let topic {
             guard catalogueTopic?.id == topic else { return nil }
@@ -490,7 +504,69 @@ final class SmartSearchModel {
     func dismissCatalogueTopic() {
         catalogueAction += 1
         catalogueActionUnavailable = false
+        if catalogueSource?.parentTopic != nil { catalogueSource = nil }
         catalogueTopic = nil
+    }
+
+    func canOpenCatalogueSource(_ hit: SmartSearchCatalogueHit) -> Bool {
+        currentContext?.resource == .personal && Self.sourceRef(for: hit) != nil
+    }
+
+    func openCatalogueSource(_ hit: SmartSearchCatalogueHit, generation: Int,
+                             in topic: SmartSearchCatalogueTarget? = nil) async {
+        guard canOpenCatalogueSource(hit) else { return }
+        guard let validated = await resolveCatalogue(hit, generation: generation, in: topic),
+              let request, self.generation == generation, request.context.resource == .personal,
+              accepts(request), !isComposing, let ref = Self.sourceRef(for: validated) else { return }
+        catalogueSource = CatalogueSource(ref: ref, context: request.context, parentTopic: topic,
+                                          countryCode: Locale.current.region?.identifier, installId: request.installId)
+    }
+
+    func isCurrentCatalogueSource(_ source: CatalogueSource) -> Bool {
+        !isClosed && !isComposing && phase == .results && catalogueSource?.id == source.id
+            && request?.query == cleanedQuery && source.context == currentContext
+    }
+
+    /// Source-page eligibility checks its own entry and rendition. The typed catalogue also
+    /// rechecks publisher approval and the original's quality and expiry before reading.
+    func revalidatePublisherEntry(_ item: FeedItem, for source: CatalogueSource) async -> Bool {
+        guard !Task.isCancelled, isCurrentCatalogueSource(source), source.ref.kind == .news,
+              let credit = item.newsCredit, credit.outletId == source.ref.id,
+              UUID(uuidString: credit.storyId) != nil else { return false }
+        let target = SmartSearchCatalogueTarget.publisherItem(id: credit.storyId)
+        let context = source.context
+        let response = await catalogueSources?.catalogueTarget(target, purpose: .open,
+                                                               languageCode: context.language.code,
+                                                               scope: context.catalogueScope, installId: source.installId)
+        guard !Task.isCancelled, isCurrentCatalogueSource(source), let response,
+              Self.matches(response, context: context, queryKind: nil), response.status == .matched else { return false }
+        return response.hits.contains { $0.target == target }
+    }
+
+    func dismissCatalogueSource(id: UUID) {
+        if catalogueSource?.id == id { catalogueSource = nil }
+    }
+
+    private static func sourceRef(for hit: SmartSearchCatalogueHit) -> SourceRef? {
+        guard hit.kind == .source, case let .source(rawKind, id) = hit.target,
+              let kind = SourceRef.Kind(rawValue: rawKind) else { return nil }
+        let name = SmartSearchText.clean(hit.title)
+        guard !name.isEmpty else { return nil }
+        switch kind {
+        case .video:
+            guard FollowList.isValid(kind: .channel, ref: id) else { return nil }
+            return SourceRef(kind: kind, id: id, platform: .youtube, name: name)
+        case .news:
+            guard FollowList.isValid(kind: .outlet, ref: id) else { return nil }
+            return SourceRef(kind: kind, id: id, platform: .news, name: name)
+        case .story:
+            guard id == SourceRef.okiriStoriesRef || id == SourceRef.okiriRef else { return nil }
+            return SourceRef(kind: kind, id: id, platform: .okiri, name: name)
+        case .official:
+            guard FollowList.isValid(kind: .outlet, ref: id),
+                  id == SourceRef.okiriRef || id.hasSuffix(".\(SourceRef.okiriRef)") else { return nil }
+            return SourceRef(kind: kind, id: id, platform: .okiri, name: name)
+        }
     }
 
     func reportCatalogueActionUnavailable(generation: Int) {
@@ -654,6 +730,7 @@ final class SmartSearchModel {
         catalogueState = .idle
         catalogueHits = []
         catalogueTopic = nil
+        catalogueSource = nil
         catalogueOnly = false
         catalogueActionUnavailable = false
         videosDone = false

@@ -64,20 +64,27 @@ enum SmartSearchKindStyle {
 struct SmartSearchView: View {
     let onClosed: () -> Void
     var resource: () -> SmartSearchModel.Resource = { .personal }
+    var searchSources: any SmartSearchSources = LiveSmartSearchSources()
+    var sourcePageSources: (any SourcePageSources)? = nil
+    var historyStore = SearchHistoryStore()
+    var account: (() -> SmartSearchModel.Account)? = nil
     @Environment(AppStore.self) private var store
-    @Environment(AuthManager.self) private var auth
+    @Environment(AuthManager.self) private var auth: AuthManager?
 
     var body: some View {
-        SmartSearchScreen(store: store, account: {
+        SmartSearchScreen(store: store, account: account ?? {
+            guard let auth else { return .unavailable }
             if auth.isLoading || auth.isSigningOut { return .unavailable }
             if let id = auth.user?.id { return .signedIn(id) }
             return .guest
-        }, resource: resource, onClosed: onClosed)
+        }, resource: resource, searchSources: searchSources, sourcePageSources: sourcePageSources,
+                          historyStore: historyStore, onClosed: onClosed)
     }
 }
 
 private struct SmartSearchScreen: View {
     let onClosed: () -> Void
+    let sourcePageSources: (any SourcePageSources)?
 
     @Environment(AppStore.self) private var store
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -98,8 +105,11 @@ private struct SmartSearchScreen: View {
     @State private var catalogueItem: SmartSearchCatalogueItem?
 
     init(store: AppStore, account: @escaping () -> SmartSearchModel.Account,
-         resource: @escaping () -> SmartSearchModel.Resource, onClosed: @escaping () -> Void) {
-        _model = State(initialValue: SmartSearchModel(store: store, account: account, resource: resource))
+         resource: @escaping () -> SmartSearchModel.Resource, searchSources: any SmartSearchSources,
+         sourcePageSources: (any SourcePageSources)?, historyStore: SearchHistoryStore, onClosed: @escaping () -> Void) {
+        _model = State(initialValue: SmartSearchModel(store: store, sources: searchSources,
+                                                      historyStore: historyStore, account: account, resource: resource))
+        self.sourcePageSources = sourcePageSources
         self.onClosed = onClosed
     }
 
@@ -125,7 +135,8 @@ private struct SmartSearchScreen: View {
             catalogueItem = nil
         }
         .sheet(item: Binding(get: { model.catalogueTopic }, set: { if $0 == nil { model.dismissCatalogueTopic() } })) { topic in
-            SmartSearchTopicCatalogueView(topic: topic, model: model, generation: model.generation)
+            SmartSearchTopicCatalogueView(topic: topic, model: model, generation: model.generation,
+                                          sourcePageSources: sourcePageSources)
                 .environment(store)
         }
         .fullScreenCover(item: $catalogueItem) { item in
@@ -134,6 +145,7 @@ private struct SmartSearchScreen: View {
         .modifier(SmartSearchPresentations(store: store, watch: $watch, webPage: $webPage, original: $original,
                                            originalTitle: originalTitle, conceptSheet: $conceptSheet,
                                            wordSheet: $wordSheet))
+        .modifier(SmartSearchSourcePresentation(model: model, sources: sourcePageSources))
     }
 
     private var backdrop: some View {
@@ -253,6 +265,10 @@ private struct SmartSearchScreen: View {
     private func openCatalogue(_ hit: SmartSearchCatalogueHit, generation: Int) {
         fieldFocused = false
         Task { @MainActor in
+            if hit.kind == .source {
+                await model.openCatalogueSource(hit, generation: generation)
+                return
+            }
             guard let validated = await model.resolveCatalogue(hit, generation: generation),
                   validated.kind != .tag else { return }
             guard let item = SmartSearchCatalogueItem(validated, context: model.currentContext) else {
@@ -571,7 +587,8 @@ private struct SmartSearchResultsList: View {
         ScrollView {
             LazyVStack(alignment: .leading, spacing: SearchLayout.rowSpacing) {
                 ForEach(catalogueHits, id: \.target) { hit in
-                    SmartSearchCatalogueRow(hit: hit) { onOpenCatalogue(hit) }
+                    SmartSearchCatalogueRow(hit: hit,
+                                           canOpenSource: model.canOpenCatalogueSource(hit)) { onOpenCatalogue(hit) }
                 }
                 if model.catalogueOnly {
                     SmartSearchCatalogueNotice(state: model.catalogueState)
@@ -587,6 +604,7 @@ private struct SmartSearchResultsList: View {
         }
         .scrollIndicators(.hidden)
         .scrollDismissesKeyboard(.interactively)
+        .accessibilityIdentifier("smart-search-results")
     }
 
     private var catalogueHits: [SmartSearchCatalogueHit] {
@@ -626,7 +644,13 @@ private struct SmartSearchResultsList: View {
 
 private struct SmartSearchCatalogueRow: View {
     let hit: SmartSearchCatalogueHit
+    let canOpenSource: Bool
     let action: () -> Void
+
+    private var accessibilityID: String {
+        if case let .source(kind, id) = hit.target { return "smart-search-source-\(kind):\(id)" }
+        return "smart-search-catalogue-result"
+    }
 
     private var icon: String {
         switch hit.kind {
@@ -652,8 +676,9 @@ private struct SmartSearchCatalogueRow: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .disabled(hit.kind == .source)
-        .accessibilityHint(hit.kind == .source ? "Source profile unavailable"
+        .disabled(hit.kind == .source && !canOpenSource)
+        .accessibilityIdentifier(accessibilityID)
+        .accessibilityHint(hit.kind == .source ? (canOpenSource ? "Opens the source profile" : "Source profile unavailable")
                            : hit.kind == .tag ? "Opens the topic catalogue" : "Opens the result")
     }
 }
@@ -676,6 +701,7 @@ private struct SmartSearchTopicCatalogueView: View {
     let topic: SmartSearchModel.CatalogueTopic
     let model: SmartSearchModel
     let generation: Int
+    let sourcePageSources: (any SourcePageSources)?
     @Environment(AppStore.self) private var store
     @Environment(\.dismiss) private var dismiss
     @State private var item: SmartSearchCatalogueItem?
@@ -686,7 +712,8 @@ private struct SmartSearchTopicCatalogueView: View {
                 LazyVStack(alignment: .leading, spacing: SearchLayout.rowSpacing) {
                     if topic.items.isEmpty { SmartSearchCatalogueNotice(state: .empty) }
                     ForEach(topic.items, id: \.target) { hit in
-                        SmartSearchCatalogueRow(hit: hit) { open(hit) }
+                        SmartSearchCatalogueRow(hit: hit,
+                                               canOpenSource: model.canOpenCatalogueSource(hit)) { open(hit) }
                     }
                     if model.catalogueActionUnavailable {
                         SmartSearchCatalogueNotice(state: .unavailable)
@@ -711,11 +738,16 @@ private struct SmartSearchTopicCatalogueView: View {
         .fullScreenCover(item: $item) { item in
             SmartSearchCatalogueItemView(item: item).environment(store)
         }
+        .modifier(SmartSearchSourcePresentation(model: model, parentTopic: topic.id, sources: sourcePageSources))
         .onAppear { model.didPresentCatalogueTopic(topic, generation: generation) }
     }
 
     private func open(_ hit: SmartSearchCatalogueHit) {
         Task { @MainActor in
+            if hit.kind == .source {
+                await model.openCatalogueSource(hit, generation: generation, in: topic.id)
+                return
+            }
             guard let validated = await model.resolveCatalogue(hit, generation: generation, in: topic.id) else { return }
             guard let item = SmartSearchCatalogueItem(validated, context: model.currentContext) else {
                 model.reportCatalogueActionUnavailable(generation: generation)

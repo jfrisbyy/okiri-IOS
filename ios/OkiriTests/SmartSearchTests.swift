@@ -569,6 +569,9 @@ private actor DelayedSearchSources: SmartSearchSources {
 private actor CatalogueSourcesSpy: SmartSearchSources, SmartSearchTypedSources {
     private let cases: [String: SmartSearchCatalogueResponse]
     private var classBState = "Class B class-only catalogue"
+    private var pauseSourceOpen = false
+    private var pausedSourceOpen: CheckedContinuation<Void, Never>?
+    private var publisherEntryAvailable = true
     private(set) var legacyCalls = 0
     private(set) var searchCalls: [SmartSearchCatalogueScope] = []
     private(set) var opened: [SmartSearchCatalogueTarget] = []
@@ -586,6 +589,33 @@ private actor CatalogueSourcesSpy: SmartSearchSources, SmartSearchTypedSources {
     }
 
     func changeClassBState(to name: String) { classBState = name }
+    func withdrawPublisherEntry() { publisherEntryAvailable = false }
+
+    func delaySourceOpen() { pauseSourceOpen = true }
+
+    func waitForSourceOpen() async -> Bool {
+        for _ in 0..<100 {
+            if pausedSourceOpen != nil { return true }
+            try? await Task.sleep(for: .milliseconds(5))
+        }
+        return false
+    }
+
+    func releaseSourceOpen() {
+        pauseSourceOpen = false
+        pausedSourceOpen?.resume()
+        pausedSourceOpen = nil
+    }
+
+    private var creator: SmartSearchCatalogueHit {
+        SmartSearchCatalogueHit(kind: .source, title: "Fixture Creator",
+                                target: .source(kind: "video", id: "UCabcdefghijklmnopqrstuv"), follow: nil)
+    }
+
+    private var publisherEntry: SmartSearchCatalogueHit {
+        SmartSearchCatalogueHit(kind: .publisherItem, title: "Fixture interview",
+                                target: .publisherItem(id: "74bced75-21a3-4a7c-ba07-f4a27d7c2223"), follow: nil)
+    }
 
     func videos(query: String, languageCode: String, installId: String) async -> [SmartSearchResult] {
         legacyCalls += 1
@@ -606,6 +636,13 @@ private actor CatalogueSourcesSpy: SmartSearchSources, SmartSearchTypedSources {
     func catalogue(query: SmartSearchTypedQuery, languageCode: String, scope: SmartSearchCatalogueScope,
                    installId: String) async -> SmartSearchCatalogueResponse? {
         searchCalls.append(scope)
+        if query == .text("Le Phare catalogue"), languageCode == "fr", scope == .personal {
+            let publishers = cases["French NFC and case"]?.hits.filter {
+                $0.target == .source(kind: "news", id: "le-phare.example")
+            } ?? []
+            return SmartSearchCatalogueResponse(v: 1, language: languageCode, scope: scope, queryKind: .text,
+                                                status: .matched, hits: publishers + [creator])
+        }
         guard query == .hashtag("#écoute") else { return nil }
         switch scope {
         case .personal: return cases[languageCode == "fr" ? "French NFC and case" : "Second target has its own catalogue"]
@@ -619,13 +656,21 @@ private actor CatalogueSourcesSpy: SmartSearchSources, SmartSearchTypedSources {
                          languageCode: String, scope: SmartSearchCatalogueScope,
                          installId: String) async -> SmartSearchCatalogueResponse? {
         if purpose == .open { opened.append(target) }
+        if case .source = target, pauseSourceOpen, purpose == .open {
+            await withCheckedContinuation { pausedSourceOpen = $0 }
+        }
+        if target == publisherEntry.target {
+            return SmartSearchCatalogueResponse(v: 1, language: languageCode, scope: scope, queryKind: nil,
+                                                status: publisherEntryAvailable ? .matched : .empty,
+                                                hits: publisherEntryAvailable ? [publisherEntry] : [])
+        }
         let key = scope == .personal ? "French NFC and case" : classBState
         guard let source = cases[key] else { return nil }
         let hits: [SmartSearchCatalogueHit]
         if case .topic = target {
             hits = source.hits
         } else {
-            hits = source.hits.filter { $0.target == target }
+            hits = (source.hits + [creator]).filter { $0.target == target }
         }
         return SmartSearchCatalogueResponse(v: 1, language: languageCode, scope: scope, queryKind: nil,
                                             status: hits.isEmpty ? source.status : .matched, hits: hits)
@@ -637,7 +682,7 @@ struct SmartSearchModelTests {
     private let guestFrench = SearchHistoryScope(accountID: nil, languageCode: "fr")
 
     private func settle(_ model: SmartSearchModel) async {
-        for _ in 0..<200 where model.phase != .results || model.webState == .loading {
+        for _ in 0..<200 where model.phase != .results || model.webState == .loading || model.catalogueState == .loading {
             try? await Task.sleep(nanoseconds: 10_000_000)
         }
     }
@@ -819,6 +864,85 @@ struct SmartSearchModelTests {
         #expect(await next.resolveCatalogue(reopened, generation: next.generation)?.target == tag.target)
         await next.setFollowing(false, hit: reopened, generation: next.generation)
         #expect(relaunched.follows.list(language: "fr").followedTopics.isEmpty)
+    }
+
+    @Test func typedPublisherAndCreatorTapCreateScopedProfilesAndReturnToSearch() async throws {
+        let spy = try catalogueSpy()
+        let store = AppStore(persistence: nil)
+        let model = SmartSearchModel(store: store, sources: spy, historyStore: SearchHistoryStore(defaults: nil),
+                                     tree: try SS.tree())
+        model.submit("Le Phare catalogue")
+        await settle(model)
+        let hits = model.catalogueHits
+        let generation = model.generation
+        let publisher = try #require(hits.first { $0.target == .source(kind: "news", id: "le-phare.example") })
+        let creator = try #require(hits.first { $0.target == .source(kind: "video", id: "UCabcdefghijklmnopqrstuv") })
+        #expect(model.catalogueSource == nil)
+        #expect(await spy.opened.isEmpty)
+
+        await model.openCatalogueSource(publisher, generation: generation)
+        let outlet = try #require(model.catalogueSource)
+        #expect(outlet.ref.key == "news:le-phare.example")
+        #expect(outlet.ref.platform == .news)
+        #expect(outlet.context.language.code == "fr")
+        #expect(outlet.context.resource == .personal)
+        #expect(model.isCurrentCatalogueSource(outlet))
+        let storyID = "74bced75-21a3-4a7c-ba07-f4a27d7c2223"
+        var article = FeedItem(id: "news:\(storyID):fr:A2", kind: .news, topic: .news, level: .A2,
+                               title: "Fixture interview", source: FeedSource(creator: "Okiri", platform: .okiri, url: nil))
+        article.newsCredit = FeedNewsCredit(storyId: storyID, outletId: outlet.ref.id, outletName: outlet.ref.name,
+                                            originalUrl: "https://le-phare.example/interview", summaryLevel: .A2,
+                                            sourceLanguage: "fr", bucket: "intl")
+        #expect(await model.revalidatePublisherEntry(article, for: outlet))
+        await spy.withdrawPublisherEntry()
+        #expect(!(await model.revalidatePublisherEntry(article, for: outlet)))
+        model.dismissCatalogueSource(id: outlet.id)
+        #expect(!model.isCurrentCatalogueSource(outlet))
+        #expect(!(await model.revalidatePublisherEntry(article, for: outlet)))
+        #expect(model.page?.query == "Le Phare catalogue")
+        #expect(model.catalogueHits == hits)
+        #expect(model.generation == generation)
+
+        await model.openCatalogueSource(creator, generation: generation)
+        let channel = try #require(model.catalogueSource)
+        #expect(channel.ref.key == "video:UCabcdefghijklmnopqrstuv")
+        #expect(channel.ref.platform == .youtube)
+        model.dismissCatalogueSource(id: outlet.id)
+        #expect(model.isCurrentCatalogueSource(channel))
+        #expect(await spy.opened == [publisher.target, .publisherItem(id: storyID),
+                                     .publisherItem(id: storyID), creator.target])
+    }
+
+    @Test func lateSourceOpenIsRejectedAfterScopeChangeAndClassCannotStartIt() async throws {
+        let spy = try catalogueSpy()
+        let store = AppStore(persistence: nil, languageRegistry: TargetLanguageConfig.testRuns)
+        var account = SmartSearchModel.Account.guest
+        var resource = SmartSearchModel.Resource.personal
+        let model = SmartSearchModel(store: store, sources: spy, historyStore: SearchHistoryStore(defaults: nil),
+                                     tree: try SS.tree(), account: { account }, resource: { resource })
+        model.submit("Le Phare catalogue")
+        await settle(model)
+        let publisher = try #require(model.catalogueHits.first { $0.target == .source(kind: "news", id: "le-phare.example") })
+        let generation = model.generation
+        await spy.delaySourceOpen()
+        let opening = Task { await model.openCatalogueSource(publisher, generation: generation) }
+        #expect(await spy.waitForSourceOpen())
+        #expect(store.switchTargetLanguage(to: "xx"))
+        model.synchronizeContext()
+        await spy.releaseSourceOpen()
+        await opening.value
+        #expect(model.catalogueSource == nil)
+
+        #expect(store.switchTargetLanguage(to: "fr"))
+        _ = store.beginSession(userId: "synthetic-source-class")
+        account = .signedIn("synthetic-source-class")
+        resource = .classCatalogue(id: "A")
+        model.submit("#éCOUTE")
+        await settle(model)
+        #expect(!model.canOpenCatalogueSource(publisher))
+        await model.openCatalogueSource(publisher, generation: model.generation)
+        #expect(model.catalogueSource == nil)
+        #expect(await spy.opened == [publisher.target])
     }
 
     @Test func classEmptyTimeoutAndRevokedNeverUseLegacyOrPersonalWrites() async throws {

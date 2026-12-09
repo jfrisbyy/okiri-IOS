@@ -41,12 +41,12 @@ struct SwipeReviewView: View {
     @State private var drag: CGSize = .zero
     @State private var followUp: AssembledLesson? = nil
     @State private var emptyHeadline: String? = nil
-    /// The cards are due now (false for a review ahead of schedule).
-    private let isDue: Bool
+    private let queue: SwipeReviewQueue
+    private var isDue: Bool { queue.isDue }
 
     init(queue: SwipeReviewQueue) {
         _deck = State(initialValue: SwipeReviewDeck(gapIds: queue.gapIds))
-        isDue = queue.isDue
+        self.queue = queue
     }
 
     var body: some View {
@@ -60,6 +60,7 @@ struct SwipeReviewView: View {
             }
         }
         .background(AuraBackground())
+        .onChange(of: store.libraryReviewScope) { _, _ in dismiss() }
         .fullScreenCover(item: $followUp) { lesson in
             LessonView(gaps: lesson.gaps, assembled: lesson)
         }
@@ -105,7 +106,7 @@ struct SwipeReviewView: View {
 
     private func gap(_ id: String?) -> GapItem? {
         guard let id else { return nil }
-        return store.gaps.first { $0.id == id }
+        return store.swipeReviewCard(id, in: queue)
     }
 
     private var stack: some View {
@@ -227,8 +228,11 @@ struct SwipeReviewView: View {
     /// Book the verdict through the existing schedule, then bring the next card up.
     private func commit(_ verdict: SwipeVerdict) {
         guard let id = deck.currentId else { return }
+        guard store.recordSwipeReview(gapId: id, in: queue, verdict: verdict) else {
+            skipMissing()
+            return
+        }
         if verdict == .knewIt { Haptics.success() } else { Haptics.select() }
-        store.recordSwipeReview(gapId: id, verdict: verdict)
         withAnimation(Theme.motion(.spring(response: 0.4, dampingFraction: 0.85), reduceMotion: reduceMotion)) {
             deck.record(verdict)
             drag = .zero
@@ -239,14 +243,16 @@ struct SwipeReviewView: View {
     /// A card no longer in the store is stepped past without booking anything.
     private func skipMissing() {
         guard deck.currentId != nil else { return }
-        deck.record(.again)
+        deck.record(nil)
         flipped = false
         drag = .zero
     }
 
     private func practiceMisses() {
+        let ids = deck.againIds.filter { gap($0) != nil }
+        guard !ids.isEmpty else { return }
         Haptics.select()
-        switch LessonPipeline(store: store).outcome(for: .gapIds(deck.againIds, name: "Missed items")) {
+        switch LessonPipeline(store: store).outcome(for: .gapIds(ids, name: "Missed items")) {
         case .lesson(let lesson): followUp = lesson
         case .empty(let headline): emptyHeadline = headline
         }
@@ -261,7 +267,7 @@ struct SwipeReviewView: View {
                 .padding(.horizontal, Layout.gutter)
             Spacer(minLength: Space.lg)
             VStack(spacing: Space.sm) {
-                if !deck.againIds.isEmpty {
+                if deck.againIds.contains(where: { gap($0) != nil }) {
                     Button(action: practiceMisses) {
                         Label("Practice the misses", systemImage: "play.fill")
                     }
@@ -280,7 +286,7 @@ struct SwipeReviewView: View {
     }
 
     private var summaryCard: some View {
-        let total = deck.count
+        let total = deck.knewCount + deck.againCount
         let knew = deck.knewCount
         return VStack(spacing: Space.lg) {
             ProgressRing(fraction: total > 0 ? Double(knew) / Double(total) : 0, lineWidth: 10,

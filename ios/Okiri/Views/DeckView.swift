@@ -85,6 +85,7 @@ struct DeckView: View {
     /// A concept's "Practice" tapped in its sheet: started once the sheet is gone.
     @State private var pendingConceptPractice: LibraryConcept? = nil
     @State private var swipeReview: SwipeReviewRequest? = nil
+    @State private var showReviewSets = false
     @State private var watchRequest: LibraryWatchRequest? = nil
 
     /// Declare intent only: the store resolves the scope to candidates and the
@@ -121,6 +122,10 @@ struct DeckView: View {
                 ScrollView {
                     VStack(alignment: .leading, spacing: Layout.sectionSpacing) {
                         reviewHero
+                        Button { showReviewSets = true } label: {
+                            Label("Review sets", systemImage: "rectangle.stack")
+                        }
+                        .buttonStyle(GlassCapsuleButtonStyle(fullWidth: true))
                         if !store.visibleGaps.isEmpty { practiceRow }
                         segmentPicker
                         segmentContent
@@ -139,6 +144,10 @@ struct DeckView: View {
             .onChange(of: segment) { _, _ in
                 showAllGaps = false
                 selectedCategory = nil
+            }
+            .sheet(isPresented: $showReviewSets) {
+                LibraryReviewSetsView(scope: store.libraryReviewScope)
+                    .environment(store)
             }
             .modifier(LibraryPresentations(store: store, scopedLesson: $scopedLesson, detailGap: $detailGap,
                                            detailConcept: $detailConcept, swipeReview: $swipeReview,

@@ -388,11 +388,16 @@ final class AppStore {
     private let accountAskedKey = "ff.accountAsked.v1"
     /// Suffix under which an unreadable blob is preserved (never overwritten).
     private let corruptSuffix = ".corrupt"
+    private let libraryReviewSetsKey = "ff.libraryReviewSets.v1"
 
     /// Where state persists. `nil` means in-memory only: nothing is read from or
     /// written to UserDefaults. The headless driver and tests use that so the
     /// REAL engine runs on synthetic gaps/concepts without touching a device.
     private let persistence: UserDefaults?
+
+    /// Local personal memberships only. Card schedules live in the learner's gaps.
+    private(set) var libraryReviewSetsByLanguage = LanguageKeyed<[LibraryReviewSet]>()
+    private(set) var libraryReviewRecordID = UUID()
     /// The content seeded gaps are refreshed against (engine-10-6): on launch, and
     /// whenever a cloud row is applied (store-11-4). The bundled file in the app;
     /// nil (the inline fallback) refreshes nothing. Tests inject a file.
@@ -427,6 +432,15 @@ final class AppStore {
         self.persistence = persistence
         self.languageRegistry = languageRegistry   // task #36
         load()
+    }
+
+    func writeLibraryReviewSets(_ sets: [LibraryReviewSet]) {
+        guard loadError == nil else { return }
+        var updated = libraryReviewSetsByLanguage
+        updated[activeLanguageCode] = sets.isEmpty ? nil : sets
+        guard let data = try? Self.makeEncoder().encode(updated) else { return }
+        persistence?.set(data, forKey: libraryReviewSetsKey)
+        libraryReviewSetsByLanguage = updated
     }
 
     // MARK: - Derived collections
@@ -2083,6 +2097,10 @@ final class AppStore {
 
         // Task #36: which language the live keys hold, before anything reads the active language.
         loadLearnerLanguages(from: defaults, decoder: decoder)
+        if let data = defaults.data(forKey: libraryReviewSetsKey),
+           let sets = try? decoder.decode(LanguageKeyed<[LibraryReviewSet]>.self, from: data) {
+            libraryReviewSetsByLanguage = sets
+        }
         switch decodeArray(GapItem.self, key: gapsKey, defaults: defaults, decoder: decoder) {
         case .absent: gaps = []
         case .decoded(let items):
@@ -2443,6 +2461,9 @@ final class AppStore {
         resetLearnerProfiles()   // FE-17: the profile and Kiri's memory go with the record (the account keeps its copy)
         resetLearnerLanguages()   // task #36: the other languages' records go with the record
         resetFirstOpenRecord()   // wave 5: a new guest record (its id, the account ask)
+        libraryReviewSetsByLanguage = LanguageKeyed()
+        libraryReviewRecordID = UUID()
+        persistence?.removeObject(forKey: libraryReviewSetsKey)
         savedFeedItems = []
         // `languagePair` stays: it is the device's choice, not the learner's record.
         fullLessonPasses = [:]

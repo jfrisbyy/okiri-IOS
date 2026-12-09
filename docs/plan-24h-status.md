@@ -77,3 +77,28 @@ Base hot-file work on `claude/p24-integrate` once "hub ready" is posted below; i
    `collate "C"` in the order-by, drop the needless `security definer`) before deploying it.
 6. **Do not deploy Kids `0044_kids_family.sql`** (or the `kids` function) until the owner chooses where a
    child's data lives (separate project or schema). It is on the tree; it stays undeployed.
+
+## Status lines (continued)
+
+- 9 Dec 20:10 · **R6 is on `claude/p24-integrate` and verified on Linux; `main` waits for the macOS build gate.**
+  Salvage `6f817ae`, s05 script line `96a7efe`, s02 feed line `1cccb38` (merged from `b361927`).
+  - Salvage + script line at `90894fd`: iOS harness 1873 tests in 159 suites passed (7 known issues, all in
+    the EngineEval suites); deno test 885/0, Node shim 884/0, `deno task check` clean, smoke OK, lints clean,
+    fixtures and registries in step, Kids 139/139, web 12/12, HQ smoke 11, 35 pg-checks pass.
+  - With the feed line at `8169528`: iOS harness **1928 tests in 166 suites passed** (the same 7 known issues).
+    Feed-line conflicts: `FeedItem`, `WatchCatalog` (both fields kept) and `FeedModel.compose` (the feed line's
+    return-aware composer; the script-teaching card goes through its `rankedPage` helper). 27 feed-line test
+    set-ups needed `allowsSyntheticLanguages: true`, the script line's admission rule. No product change.
+  - `run_kids_family_check.sh` now applies 0048 and 0050 before `privacy_check.sql` (`b8ffe1b`).
+  - **Sessions 5 (engine phase B, hot files) and 9 (store phase B): you may start now, on
+    `claude/p24-integrate`.** "R6 landed" will be posted when `main` moves.
+- **Xcode-only compile errors found by the macOS builds** (the Linux harness compiles no view; `main` at
+  `efee6db` has the first one, so it does not build in Xcode until the next fast-forward):
+  1. `NativeClassroomStaffVerification.swift`: `error = …` inside `catch` assigned the caught error (hub). `afb67e9`.
+  2. `TalkCallAudio.swift` still declared an `EnvironmentKey` after `427bdd6` removed `import SwiftUI` (session 1's
+     own audit fix; `import_lint.py` does not know `EnvironmentKey`). The key moved to
+     `Views/TalkCallAudioEnvironment.swift`. `0a6affd`.
+  3. `ContextualCaptureText.swift`: "unable to type-check this expression in reasonable time" (script line). The
+     row is split into four builders. `10129dd`.
+  The gate reports one failing file per run and each run waits about ten minutes for a runner.
+- The simulator tests (`native-ui-candidate.yml`) run on `main` only, so the gate does not queue behind them.

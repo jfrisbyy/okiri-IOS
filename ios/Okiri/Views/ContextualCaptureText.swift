@@ -63,8 +63,9 @@ struct ContextualCaptureText: View {
         .onPreferenceChange(ContextualCaptureFrames.self) { value in
             Task { @MainActor in frames = value }
         }
-        .gesture(ReaderPhrasePress(cancelsTouchesInView: true, action: updateSelection),
-                 including: source.reviewedRoute == nil ? .all : .subviews)
+        // A reviewed script handles its own press (ReviewedScriptParagraph), so the phrase press is attached only
+        // to plain text. `ReaderPhrasePress` is a UIGestureRecognizerRepresentable: it has no `including:` mask.
+        .modifier(PlainTextPhrasePress(enabled: source.reviewedRoute == nil, action: updateSelection))
         .onChange(of: source) { _, _ in clearSelection() }
         .onChange(of: source.revisionIdentity) { _, _ in clearSelection() }
     }
@@ -172,6 +173,21 @@ struct ContextualCaptureText: View {
     private func clearGesture() {
         gesture = nil
         candidate = nil
+    }
+}
+
+/// Attaches the reader's hold-and-drag phrase press only when `enabled`.
+private struct PlainTextPhrasePress: ViewModifier {
+    let enabled: Bool
+    let action: (UIGestureRecognizer.State, CGPoint) -> Void
+
+    @ViewBuilder
+    func body(content: Content) -> some View {
+        if enabled {
+            content.gesture(ReaderPhrasePress(cancelsTouchesInView: true, action: action))
+        } else {
+            content
+        }
     }
 }
 

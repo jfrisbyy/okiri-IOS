@@ -239,11 +239,19 @@ function normalizeSummary(value: KidsParentProgressSummary): KidsParentProgressS
 }
 
 export class KidsParentControlsService {
+  #authority: KidsParentAuthority;
+  #store: KidsParentControlsStore;
+  #now: () => number;
+
   constructor(
-    private readonly authority: KidsParentAuthority,
-    private readonly store: KidsParentControlsStore,
-    private readonly now: () => number = Date.now,
-  ) {}
+    authority: KidsParentAuthority,
+    store: KidsParentControlsStore,
+    now: () => number = Date.now,
+  ) {
+    this.#authority = authority;
+    this.#store = store;
+    this.#now = now;
+  }
 
   read(credentials: string, scope: KidsParentScope): Promise<ControlsResult> {
     return this.withGrant<ControlsResult>(credentials, scope, (grant) => ({
@@ -275,7 +283,7 @@ export class KidsParentControlsService {
         effectiveAt: new Date(Math.max(now, utcTimestamp(current.effectiveAt))).toISOString(),
         settings: copySettings({ ...current.settings, ...parsed.changes }),
       };
-      if (!this.store.compareAndSet(authorizedScope, parsed.expectedVersion, next)) {
+      if (!this.#store.compareAndSet(authorizedScope, parsed.expectedVersion, next)) {
         return { ok: false, code: "version_conflict", currentVersion: this.snapshot(grant).version };
       }
       return { ok: true, snapshot: this.snapshot(grant, next), authorityVersion: grant.version };
@@ -284,13 +292,13 @@ export class KidsParentControlsService {
 
   summary(credentials: string, scope: KidsParentScope): Promise<SummaryResult> {
     return this.withGrant<SummaryResult>(credentials, scope, (_grant, _now, authorizedScope) => {
-      const summary = normalizeSummary(this.store.summary(authorizedScope) ?? emptySummary);
+      const summary = normalizeSummary(this.#store.summary(authorizedScope) ?? emptySummary);
       return summary ? { ok: true, summary } : { ok: false, code: "unavailable" };
     });
   }
 
   private snapshot(grant: KidsParentGrant, stored?: KidsParentControlsSnapshot): KidsParentControlsSnapshot {
-    const value = stored ?? this.store.read({
+    const value = stored ?? this.#store.read({
       workspaceId: grant.workspaceId,
       profileId: grant.profileId,
     });
@@ -319,8 +327,8 @@ export class KidsParentControlsService {
     if (!isIdentifier(credentials) || !isScope(scope)) return { ok: false, code: "forbidden" };
     const requestedScope = { workspaceId: scope.workspaceId, profileId: scope.profileId };
     try {
-      const grant = await this.authority.resolve(credentials, requestedScope);
-      const now = this.now();
+      const grant = await this.#authority.resolve(credentials, requestedScope);
+      const now = this.#now();
       if (
         !grant || grant.role !== "parent" || grant.channel !== "kids-home" ||
         grant.status !== "active" || grant.consent !== "granted" ||

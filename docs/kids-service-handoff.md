@@ -126,19 +126,21 @@ than crossing into the next day's budget.
 ## Producer boundaries
 
 - S06 starter lineage supplies stable excerpt IDs and withdrawal records at
-  `9319c0b9ca98123aea48543497c881c2633a2f8e`. A separate Kids approval must
-  supply distribution rights, age suitability, review verdicts, and a
-  Kids-local copy of the approved asset.
+  `9319c0b9ca98123aea48543497c881c2633a2f8e`. Its later target-pack
+  registry at `0177a0d3aa077dd5a495e9d4e1705a06136d688e` carries versioned
+  items, source rights and withdrawal evidence. A separate Kids approval
+  must supply Kids distribution rights, age suitability, review verdicts,
+  and a Kids-local copy of the approved asset.
 - S08 family authorization at `fc2d1a166a35bbfbbfdc666be75d33053341e58b`
   checks the active parent seat and Kids consent. A deployed adapter must
   read the exact child's age band and current, expiring grant generation and
   recheck consent atomically with settings writes and summary reads.
-- S10 at `69dbf1f60a1256b1c43cce1792d93142b6d78b2c` supplies class lifecycle,
-  grade, maturity ceiling, blocked flags, and news controls in the database.
-  The service needs the authoritative class mapping, media and district
-  constraints, and assignment membership. The pinned S08 school view does
-  not bridge to the S10 class rows, and the roster RPC excludes under-13
-  students.
+- S10 at `21717586d4b9dab3c3b91c238e4b14707b3c839f` links S08's roster
+  lifecycle view to active classrooms and supplies grade, maturity, blocked
+  flags, news controls, and assignment logic. The pinned S08 roster RPC
+  excludes under-13 students. A Kids deployment still needs an authoritative
+  school child profile and consent mapping, the full class and district
+  media policy, and verified assignment membership.
 - S12 can call the same gate for Kids discovery and protected opens. The Kids
   handler does not use personal search providers.
 

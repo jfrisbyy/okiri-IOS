@@ -332,6 +332,9 @@ struct FeedRecomposeTests {
     private func model(_ language: TargetLanguageConfig, archetype: SimArchetype = .a2MusicFood)
         -> (FeedModel, SimCandidateSource, AppStore) {
         let store = EngineFixtures.store()
+        // The fixture is an A2 learner (the request context below). An unplaced store
+        // reads A1 since engine audit C6, so the level is set here, not left to the default.
+        store.abilityTheta = Tuning.placementTheta(for: .A2)
         let source = SimCandidateSource(catalogue: SimWorld.catalogue(for: language), mode: .v2Quotas, dayZero: EngineFixtures.now)
         var context = SimRequestContext(day: 1, level: .A2)
         context.domainAffinity = [:]

@@ -14,8 +14,8 @@
 //
 //  The rule here:
 //   • What the engine EXPECTS of a learner on an item depends on where θ sits against
-//     the item's band: `expectedSuccess` is `Tuning.abilityTargetSuccess` (75 %) for a
-//     learner at the centre of the item's band, about 90 % a band above, about 45 % a
+//     the item's band: `expectedSuccess` is `Tuning.abilityTargetSuccess` (65 %) for a
+//     learner at the centre of the item's band, about 87 % a band above, about 38 % a
 //     band below, never under the guess floor.
 //   • An answer moves θ by `step · information · (outcome − expected)`: gain and loss
 //     are symmetric around the expected rate, so a learner who answers a band's items
@@ -106,8 +106,11 @@ nonisolated enum AbilityEstimate {
 // Engine accuracy tuning (audit C4–C5); beside its reader while `Tuning.swift` is a shared hot file.
 nonisolated extension Tuning {
     /// The success rate that MEANS "at this band": what a learner at the centre of a
-    /// band is expected to score on that band's items.
-    static let abilityTargetSuccess: Double = 0.75
+    /// band is expected to score on that band's items. It sits just above the midpoint
+    /// between a learner who holds the band (about 85 % on four-option items) and one a
+    /// band below it (about 40 %), where one answer separates the two best; at 0.75 a
+    /// learner who held their band at 75–80 % drifted down a band.
+    static let abilityTargetSuccess: Double = 0.65
     /// The lowest rate expected of anyone (four-option guessing).
     static let abilityGuessFloor: Double = 0.25
     /// The span above the guess floor: slips keep even a far stronger learner under 95 %.

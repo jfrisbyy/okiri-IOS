@@ -16,7 +16,7 @@ const REPO_DIR = path.resolve(WEB_DIR, "..");
 const COMPANY = path.join(WEB_DIR, "company.json");
 const tmp = (name) => fs.mkdtempSync(path.join(os.tmpdir(), `okiri-web-${name}-`));
 
-const PAGE_FILES = ["index.html", "privacy/index.html", "terms/index.html", "support/index.html", "delete-account/index.html", "404.html"];
+const PAGE_FILES = [...ROUTES.map((route) => `${route.slice(1)}index.html`), "404.html"];
 
 function filledCompany() {
   const raw = JSON.parse(fs.readFileSync(COMPANY, "utf8"));
@@ -36,9 +36,9 @@ function filledCompany() {
 }
 
 /** Every root-relative href/src in the built pages resolves to a file, and every #fragment to an id. */
-function checkLinks(out) {
+function checkLinks(out, pageFiles = PAGE_FILES) {
   const problems = [];
-  const htmlFiles = PAGE_FILES.map((f) => path.join(out, f));
+  const htmlFiles = pageFiles.map((f) => path.join(out, f));
   const idsOf = (file) => new Set([...fs.readFileSync(file, "utf8").matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
   const fileFor = (urlPath) => {
     const clean = decodeURIComponent(urlPath);
@@ -60,6 +60,22 @@ function checkLinks(out) {
   }
   return { problems, count };
 }
+
+test("landing builds publish product pages without legal drafts", () => {
+  const out = tmp("landing");
+  const { pages } = build({ landing: true, out, company: COMPANY, quiet: true });
+  const pageFiles = pages.map((route) => route.endsWith(".html") ? route.slice(1) : `${route.slice(1)}index.html`);
+  assert.deepEqual(checkLinks(out, pageFiles).problems, []);
+  assert.ok(pages.includes("/demo/"));
+  for (const route of ["/privacy/", "/terms/", "/support/", "/delete-account/"]) {
+    assert.ok(!pages.includes(route));
+    assert.ok(!fs.existsSync(path.join(out, route, "index.html")));
+  }
+  const demo = fs.readFileSync(path.join(out, "demo", "index.html"), "utf8");
+  assert.match(demo, /id="spanish-market"/);
+  assert.match(demo, /id="french-cafe"/);
+  assert.doesNotMatch(demo, /<script|\{\{[A-Z_]+\}\}/);
+});
 
 test("draft build: every page exists and every internal link resolves", () => {
   const out = tmp("draft");

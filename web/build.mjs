@@ -10,6 +10,7 @@
 // Cloudflare Pages. See web/README.md.
 
 import fs from "node:fs";
+import { productHomeSections, productNav, productPages } from "./product.mjs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -33,7 +34,8 @@ export const DOC_PAGES = [
     description: "How to delete your Okiri account and data, in the app or by email." },
 ];
 
-export const ROUTES = ["/", ...DOC_PAGES.map((p) => p.route)];
+const PRODUCT_ROUTES = ["/", ...productPages.map((p) => p.route)];
+export const ROUTES = [...PRODUCT_ROUTES, ...DOC_PAGES.map((p) => p.route)];
 
 const PLACEHOLDER = /\{\{([A-Z0-9_]+)\}\}/g;
 
@@ -228,7 +230,7 @@ function localiseLinks(html, siteUrl) {
 // Layout
 
 function layout({ route, title, description, body, draft, noindex = false, landing = false }) {
-  const nav = (landing ? [["mailto:{{SUPPORT_EMAIL}}", "Support"]] : [["/privacy/", "Privacy"], ["/terms/", "Terms"], ["/support/", "Support"]])
+  const nav = productNav
     .map(([href, label]) => `<a href="${href}"${href === route ? ' aria-current="page"' : ""}>${label}</a>`).join("");
   const robots = draft || noindex ? '\n<meta name="robots" content="noindex">' : "";
   const canonical = noindex ? "" : `\n<link rel="canonical" href="{{SITE_URL}}${route}">`;
@@ -250,7 +252,7 @@ function layout({ route, title, description, body, draft, noindex = false, landi
 <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/static/site.css">
 </head>
-<body${route === "/" ? ' class="home-page"' : ""}>
+<body${route === "/" ? ' class="home-page"' : PRODUCT_ROUTES.includes(route) ? ' class="product-page"' : ""}>
 ${draft ? '<div class="draft-banner">Draft preview: highlighted values still need filling in (web/company.json). Not for publishing.</div>\n' : ""}<header class="site-header"><div class="wrap">
 <a class="brand" href="/"><img src="/static/favicon.svg" alt="" width="28" height="28">{{APP_NAME}}</a>
 <nav aria-label="Main">${nav}</nav>
@@ -259,6 +261,7 @@ ${draft ? '<div class="draft-banner">Draft preview: highlighted values still nee
 ${body}
 </div></main>
 <footer class="site-footer"><div class="wrap">
+<nav aria-label="Explore Okiri"><a href="/features/">Features</a><a href="/languages/">Languages</a><a href="/faq/">FAQ</a></nav>
 ${landing ? "" : `<nav aria-label="Legal"><a href="/privacy/">Privacy Policy</a><span aria-hidden="true">·</span><a href="/terms/">Terms of Service</a><span aria-hidden="true">·</span><a href="/support/">Support</a><span aria-hidden="true">·</span><a href="/delete-account/">Delete account</a></nav>`}
 <p class="yt-attr">Developed with <a href="https://www.youtube.com">YouTube</a>. {{APP_NAME}} uses YouTube API Services. YouTube is a trademark of Google LLC.</p>
 <p>© ${new Date().getUTCFullYear()} ${landing ? "{{APP_NAME}}" : "{{LEGAL_NAME}}"} · <a href="mailto:{{SUPPORT_EMAIL}}">{{SUPPORT_EMAIL}}</a></p>
@@ -296,6 +299,7 @@ function homeBody(values, landing) {
 <li><h3>Say it with Kiri</h3><p>Practice out loud with your AI tutor and turn something you recognized into something you can say.</p></li>
 </ol>
 </section>
+${productHomeSections()}
 <p class="doc-meta home-contact">Questions? <a href="mailto:{{SUPPORT_EMAIL}}">{{SUPPORT_EMAIL}}</a>${landing ? "" : ` · <a href="/privacy/">Privacy Policy</a>`}</p>`;
 }
 
@@ -341,6 +345,10 @@ export function build({ draft = false, landing = false, out, company, include = 
   };
 
   finish("/", layout({ route: "/", title: `${values.app_name}: ${values.tagline.replace(/\.$/, "")}`, description: values.pitch, body: homeBody(values, landing), draft, landing }));
+
+  for (const page of productPages) {
+    finish(page.route, layout({ ...page, title: `${page.title} · ${values.app_name}`, draft, landing }));
+  }
 
   for (const p of (landing ? [] : DOC_PAGES)) {
     const md = markdown(fs.readFileSync(path.join(REPO_DIR, p.src), "utf8"));
@@ -403,12 +411,12 @@ export function build({ draft = false, landing = false, out, company, include = 
     ? "User-agent: *\nDisallow: /\n"
     : `User-agent: *\nAllow: /\n\nSitemap: ${site}/sitemap.xml\n${extraSitemap ? `Sitemap: ${site}/${extraSitemap}\n` : ""}`);
   writeFile(path.join(out, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${
-    (landing ? ["/"] : ROUTES).map((r) => `  <url><loc>${esc(site + r)}</loc></url>`).join("\n")}\n</urlset>\n`);
+    (landing ? PRODUCT_ROUTES : ROUTES).map((r) => `  <url><loc>${esc(site + r)}</loc></url>`).join("\n")}\n</urlset>\n`);
 
   // Cloudflare Pages headers. The strict CSP covers our pages; with --include it is scoped to them, so the merged
   // site's own scripts and embeds keep working.
   const csp = "default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
-  const ours = ["/", "/index.html", "/404.html", ...DOC_PAGES.flatMap((p) => [p.route.replace(/\/$/, ""), `${p.route}*`])];
+  const ours = ["/", "/index.html", "/404.html", ...[...productPages, ...DOC_PAGES].flatMap((p) => [p.route.replace(/\/$/, ""), `${p.route}*`])];
   const headers = [
     "/*",
     "  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload",

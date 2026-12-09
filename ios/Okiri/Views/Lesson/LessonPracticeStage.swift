@@ -200,6 +200,7 @@ struct LessonFillColumn: Layout {
 struct LessonQuestionCard: View {
     let model: LessonViewModel
     let question: LessonQuestion
+    @Environment(AppStore.self) private var store
 
     var body: some View {
         VStack(alignment: .leading, spacing: Space.md) {
@@ -238,7 +239,7 @@ struct LessonQuestionCard: View {
 
     private var prompt: some View {
         HStack(alignment: .top, spacing: Space.md) {
-            Text(question.prompt)
+            Text(question.prompt(for: store.currentTargetLanguage))
                 .scaledFont(LessonLayout.prompt, weight: .bold)
                 .tracking(-0.3)
                 .foregroundStyle(Theme.text)

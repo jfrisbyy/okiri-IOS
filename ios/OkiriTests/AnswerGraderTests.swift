@@ -9,6 +9,10 @@
 
 import Foundation
 import Testing
+#if canImport(UIKit)
+import SwiftUI
+import UIKit
+#endif
 @testable import Okiri
 
 @MainActor
@@ -38,6 +42,18 @@ struct AnswerGraderTests {
 
     // MARK: Synthetic script input
 
+    @Test func translationPromptsNameTheActiveTarget() {
+        let card = gap("한글")
+        let question = LessonQuestion(gap: card, kind: .translation, prompt: LessonQuestion.translationPrompt,
+                                      correctAnswer: "한글")
+        let ko = TargetLanguageConfig.synthetic("ko")
+        #expect(question.prompt(for: .french) == "Translate to French:")
+        #expect(question.prompt(for: ko) == "Translate to \(ko.displayName):")
+        var custom = question
+        custom.prompt = "Name the writing system."
+        #expect(custom.prompt(for: ko) == custom.prompt)
+    }
+
     private func typedSession(_ question: LessonQuestion) -> LessonSession {
         let selection = SelectionOutput(request: SelectionRequest(mode: .smart, now: EngineFixtures.now),
                                         targetConceptId: nil, items: [], headline: "test",
@@ -48,6 +64,64 @@ struct AnswerGraderTests {
         session.start(with: [question])
         return session
     }
+
+    #if canImport(UIKit)
+    @Test func lessonStageChecksUIKitMarkedTextBeforeRecordingAReview() async throws {
+        let ko = TargetLanguageConfig.synthetic("ko", capabilities: Set(LanguageReadiness.feedReadyRequirements))
+        let scratch = ScratchDefaults()
+        let store = AppStore(persistence: scratch.defaults, languageRegistry: [.french, ko],
+                             allowsSyntheticLanguages: true)
+        #expect(store.switchTargetLanguage(to: ko.code, now: EngineFixtures.now))
+        var card = gap("한글", en: "Korean writing", ex: "한글 책.", blank: "한글")
+        card.language = ko.code
+        card.exampleTranslation = "A book in the Korean writing system."
+        store.gaps = [card]
+
+        let model = LessonViewModel(gaps: [card], assembled: nil, isCapstone: true)
+        model.begin(store: store)
+        #expect(model.stage == .practice)
+        #expect(model.current?.kind == .fillBlank)
+        let host = UIHostingController(rootView: LessonPracticeStage(model: model, onClose: {})
+            .environment(store))
+        let scene = try #require(UIApplication.shared.connectedScenes
+            .compactMap { $0 as? UIWindowScene }
+            .first { $0.activationState == .foregroundActive })
+        let previous = scene.windows.first(where: \.isKeyWindow)
+        let window = UIWindow(windowScene: scene)
+        window.rootViewController = host
+        window.makeKeyAndVisible()
+        defer {
+            window.isHidden = true
+            previous?.makeKey()
+        }
+        window.layoutIfNeeded()
+        for _ in 0..<40 where model.answerTextField?.isFirstResponder != true {
+            try await Task.sleep(for: .milliseconds(50))
+        }
+        let field = try #require(model.answerTextField)
+        #expect(field.isFirstResponder)
+
+        // Leave a correct committed answer behind the active IME candidate.
+        // Check and Done must both refuse to grade during that composition.
+        field.insertText("한글")
+        let committedRange = try #require(field.textRange(from: field.beginningOfDocument, to: field.endOfDocument))
+        field.selectedTextRange = committedRange
+        let decomposed = "한글"
+        field.setMarkedText(decomposed, selectedRange: NSRange(location: decomposed.utf16.count, length: 0))
+        _ = try #require(field.markedTextRange)
+        model.check(store: store)
+        _ = field.delegate?.textFieldShouldReturn?(field)
+        #expect(model.answeredCount == 0)
+        #expect(store.gaps.first?.reviewCount == 0)
+
+        field.unmarkText()
+        #expect(field.markedTextRange == nil)
+        _ = field.delegate?.textFieldShouldReturn?(field)
+        #expect(model.answeredCount == 1)
+        #expect(model.feedback?.isCorrect == true)
+        #expect(store.gaps.first?.reviewCount == 1)
+    }
+    #endif
 
     @Test func koreanIMEReplayGradesOnlyCommittedText() throws {
         let ko = TargetLanguageConfig.synthetic("ko")

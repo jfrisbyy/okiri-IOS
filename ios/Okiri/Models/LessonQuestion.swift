@@ -96,6 +96,8 @@ nonisolated struct LessonQuestion: Identifiable {
     /// Kept for source compatibility with the existing view (`LessonQuestion.Kind`).
     typealias Kind = QuestionKind
 
+    static let translationPrompt = "Translate to French:"
+
     let id = UUID()
     let gap: GapItem
     let kind: QuestionKind
@@ -134,6 +136,12 @@ nonisolated struct LessonQuestion: Identifiable {
     var scriptExercise: LessonScriptExercise? = nil
 
     var conceptId: String? { gap.conceptId }
+
+    func prompt(for target: TargetLanguageConfig) -> String {
+        guard kind == .translation, prompt == Self.translationPrompt else { return prompt }
+        return "Translate to \(target.displayName):"
+    }
+
     var level: QuestionLevel { kind.level }
     /// The evidence format to record: a probe records as `.probe` whatever it looks like.
     var answerFormat: AnswerFormat { isProbe ? .probe : kind.answerFormat }

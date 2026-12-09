@@ -13,7 +13,7 @@ Replace `<public-key>` with the project's publishable or anonymous key. A standa
 
 1. Open `/teacher/live` and sign in with a teacher account that has a verified TOTP factor and a current class grant.
 2. Select the class and resume its active session, or build a sequence. Enter the approved source ID and revision for a shared card. Use a reviewed source or explicitly approve each quiz and exit question draft. To include an exit ticket, put its three questions at the end.
-3. Start the class, then choose **Pair projector** and **Open projector**. On a separate device, open `/teacher/live/display` on the same deployment and paste only the display code. Re-pairing replaces the earlier code. Ending the session terminates display access.
+3. Start the class, then choose **Pair projector** and **Open projector**. On a separate device, open `/teacher/live/display` on the same deployment and paste only the display code. Re-pairing replaces the earlier code. Use **Disconnect projector** to revoke it without ending the class. Ending the session also terminates display access.
 4. Open, close and reveal each step. The server may require waiting for the answer grace period to end before a reveal. Use **Next step** to continue and **End session** to finish.
 
 Staff tokens stay in the staff tab's memory. The projector receives only its expiring display token. The opener uses a URL fragment, cleared on arrival before the projector requests data. On a separate device the code is entered manually. The display route never signs in as staff. The browser uses a private request-authenticated snapshot stream and switches to two-second polling after two connection failures. A refresh signal hides the old projection until a current scoped snapshot arrives.

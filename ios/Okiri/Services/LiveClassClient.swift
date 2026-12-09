@@ -237,9 +237,10 @@ nonisolated struct LiveClassClient {
         var stepID: String?
         var optionID: String?
         var elapsedMs: Int?
+        var role: LiveClassRole?
 
         private enum CodingKeys: String, CodingKey {
-            case operation, classID, sessionID, expectedSequence, commandID, action, steps, scoring, board, stepID, optionID, elapsedMs
+            case operation, classID, sessionID, expectedSequence, commandID, action, steps, scoring, board, stepID, optionID, elapsedMs, role
         }
 
         func encode(to encoder: Encoder) throws {
@@ -256,18 +257,20 @@ nonisolated struct LiveClassClient {
             try out.encodeIfPresent(stepID, forKey: .stepID)
             try out.encodeIfPresent(optionID, forKey: .optionID)
             try out.encodeIfPresent(elapsedMs, forKey: .elapsedMs)
+            try out.encodeIfPresent(role, forKey: .role)
         }
     }
 
     var session: URLSession = .shared
 
     func classes(accountID: UUID) async throws -> [LiveClassListing] {
-        let result: Directory = try await send(Request(operation: "classes"), accountID: accountID)
+        let result: Directory = try await send(Request(operation: "classes", role: .host), accountID: accountID)
         return result.classes
     }
 
     func snapshot(_ scope: LiveClassScope, sessionID: UUID? = nil) async throws -> LiveClassSnapshot {
-        try await send(Request(operation: "snapshot", classID: scope.classID, sessionID: sessionID), accountID: scope.accountID)
+        try await send(Request(operation: "snapshot", classID: scope.classID, sessionID: sessionID, role: scope.role),
+                       accountID: scope.accountID)
     }
 
     func transition(_ request: Request, scope: LiveClassScope) async throws -> LiveClassSnapshot {
@@ -283,7 +286,7 @@ nonisolated struct LiveClassClient {
                 receive: @Sendable (LiveClassSnapshot) async throws -> Void) async throws {
         #if canImport(Darwin)
         let request = try await makeRequest(Request(operation: "snapshot", classID: scope.classID,
-                                                    sessionID: sessionID), accountID: scope.accountID, streaming: true)
+                                                    sessionID: sessionID, role: scope.role), accountID: scope.accountID, streaming: true)
         let (bytes, response) = try await session.bytes(for: request)
         try Self.check(response)
         guard (response as? HTTPURLResponse)?.value(forHTTPHeaderField: "Content-Type")?

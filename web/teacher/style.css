@@ -82,4 +82,7 @@ label.check input { width: 1.2rem; min-height: 1.2rem; margin: .35rem; }
 .presentation .options li, .presentation .leader-list li { background: #1d3a30; border-color: #527669; font-size: clamp(1.05rem,2.5vw,2rem); min-height: 2.1em; }
 .presentation .leader-list { max-width: 44rem; }
 .presentation .timer { color: #c4ead7; font-size: clamp(1.05rem,2.5vw,2rem); }
-@media (max-width: 43rem) { .session { grid-template-columns: 1fr; } }
+@media (max-width: 43rem) {
+  .session { grid-template-columns: 1fr; }
+  .class-controls { width: 100%; grid-template-columns: minmax(0, 1fr) auto; }
+}

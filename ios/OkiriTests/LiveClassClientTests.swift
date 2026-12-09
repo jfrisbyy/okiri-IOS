@@ -19,6 +19,23 @@ struct LiveClassClientTests {
         #expect(body["expectedSequence"] as? Int == 4)
     }
 
+    @Test func directoryCanAskForStaffOnlyAndDecodeAWithdrawnCard() throws {
+        let request = LiveClassClient.Request(operation: "classes", role: .host)
+        let rawBody = try JSONSerialization.jsonObject(with: JSONEncoder().encode(request))
+        let body = try #require(rawBody as? [String: String])
+        #expect(body == ["operation": "classes", "role": "host"])
+
+        let wire = """
+        {"classID":"\(classID)","sessionID":"\(sessionID)","sequence":6,"phase":"open","role":"student",
+         "targetLanguage":"fr","serverTime":"2026-12-09T09:10:00Z",
+         "step":{"id":"shared","kind":"card","unavailable":true,"showCountdown":false}}
+        """
+        let result = try LiveClassClient.decode(LiveClassSnapshot.self, data: Data(wire.utf8))
+        #expect(result.step?.unavailable == true)
+        #expect(result.step?.prompt == nil)
+        #expect(result.step?.showCountdown == false)
+    }
+
     @Test func snapshotsRecoverAfterGapWithoutSequenceOrTimestampRollback() throws {
         let scope = LiveClassScope(accountID: accountID, classID: classID, target: "fr", role: .student)
         var cursor = LiveClassCursor(scope: scope, sessionID: sessionID)

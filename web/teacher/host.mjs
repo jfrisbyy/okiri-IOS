@@ -29,6 +29,7 @@ let busy = false;
 let pairingGeneration = 0;
 let authGeneration = 0;
 let pairingTimer;
+let pairingBusy = false;
 
 function sessionTokens(response, previous) {
   if (typeof response.access_token !== 'string') throw new Error('invalid_session');
@@ -262,7 +263,7 @@ function addDraft(kind) {
   preview.setAttribute('aria-expanded', 'false');
   const prompt = node('textarea');
   prompt.name = 'prompt';
-  prompt.required = true;
+  prompt.required = kind !== 'card';
   prompt.maxLength = 500;
   const promptLabel = field(step, 'Prompt', prompt).parentElement;
 
@@ -370,11 +371,11 @@ function plannedSteps() {
       return { id: base.id, kind, sourceID: value('sourceID'), sourceRevision: value('sourceRevision'),
         seconds: Number(value('seconds')) };
     }
-    if (!base.prompt || options.some(option => !option.text)) throw new Error('empty_step');
     if (kind === 'card') {
       if (!value('sourceID') || !value('sourceRevision')) throw new Error('empty_card');
       return { ...base, sourceID: value('sourceID'), sourceRevision: value('sourceRevision') };
     }
+    if (!base.prompt || options.some(option => !option.text)) throw new Error('empty_step');
     if (kind === 'poll') return { ...base, seconds: Number(value('seconds')) };
     return { ...base, seconds: Number(value('seconds')), correctOptionID: value('correct'),
       approved: Boolean(step.querySelector('[name=approved]')?.checked) };
@@ -456,17 +457,19 @@ function redraw() {
   else byID('stage').replaceChildren(node('p', 'Loading the current step…'));
   setTimer(snapshot);
   const allowed = { lobby: ['open'], open: ['close'], closed: ['reveal'], revealed: ['advance'] }[phase] ?? [];
+  if (phase === 'closed' && (snapshot?.step?.kind === 'card' || snapshot?.step?.unavailable)) allowed.push('advance');
   for (const button of commandButtons) {
-    button.hidden = button.dataset.command === 'end' ? !phase || phase === 'ended' : !allowed.includes(button.dataset.command);
-    button.disabled = busy;
+    const action = button.dataset.command;
+    button.hidden = ['end', 'revokeDisplay'].includes(action) ? !phase || phase === 'ended' : !allowed.includes(action);
+    button.disabled = busy || (action === 'revokeDisplay' && pairingBusy);
   }
-  byID('pair').disabled = !phase || phase === 'ended';
+  byID('pair').disabled = !phase || phase === 'ended' || pairingBusy || busy;
   byID('new-session').hidden = phase !== 'ended';
 }
 
 for (const button of commandButtons) {
   button.addEventListener('click', async () => {
-    if (!snapshot || busy) return;
+    if (!snapshot || busy || (button.dataset.command === 'revokeDisplay' && pairingBusy)) return;
     const action = button.dataset.command;
     if (action === 'end' && !window.confirm('End the live session and disconnect its projector?')) return;
     const { classID, sessionID: authorizedSession, sequence } = snapshot;
@@ -475,14 +478,21 @@ for (const button of commandButtons) {
     busy = true;
     classChoice.disabled = true;
     for (const command of commandButtons) command.disabled = true;
-    sessionFeedback.textContent = '';
+    byID('pair').disabled = true;
+    const feedback = action === 'revokeDisplay' ? pairStatus : sessionFeedback;
+    feedback.textContent = '';
     try {
       const response = await staff('command', { classID, sessionID: authorizedSession, action,
         expectedSequence: sequence, commandID: commands.get(key) });
-      if (sessionID === authorizedSession) listener?.take(response);
+      if (sessionID !== authorizedSession) return;
+      listener?.take(response);
+      if (action === 'revokeDisplay') {
+        clearPair();
+        pairStatus.textContent = 'Projector disconnected.';
+      }
     } catch (error) {
       if (sessionID !== authorizedSession) return;
-      setMessage(error, sessionFeedback);
+      setMessage(error, feedback);
       if (error.status === 409) {
         try { listener?.take(await staff('snapshot', { classID, sessionID: authorizedSession })); }
         catch { /* stream revalidates the current scope */ }
@@ -490,7 +500,10 @@ for (const button of commandButtons) {
     } finally {
       busy = false;
       classChoice.disabled = false;
-      for (const command of commandButtons) command.disabled = false;
+      for (const command of commandButtons) {
+        command.disabled = command.dataset.command === 'revokeDisplay' && pairingBusy;
+      }
+      byID('pair').disabled = !snapshot || snapshot.phase === 'ended' || pairingBusy;
       if (!button.hidden && sessionID === authorizedSession) button.focus();
       else if (sessionID === authorizedSession) byID('session-title').focus();
     }
@@ -498,12 +511,14 @@ for (const button of commandButtons) {
 }
 
 byID('pair').addEventListener('click', async () => {
-  if (!snapshot || snapshot.phase === 'ended') return;
+  if (!snapshot || snapshot.phase === 'ended' || busy || pairingBusy) return;
   const button = byID('pair');
   const { classID, sessionID: authorizedSession } = snapshot;
   clearPair();
   const generation = pairingGeneration;
+  pairingBusy = true;
   button.disabled = true;
+  document.querySelector('[data-command=revokeDisplay]').disabled = true;
   try {
     const result = await staff('pair', { classID, sessionID: authorizedSession });
     if (generation !== pairingGeneration || sessionID !== authorizedSession || snapshot?.phase === 'ended') return;
@@ -523,7 +538,11 @@ byID('pair').addEventListener('click', async () => {
     }
   } catch (error) {
     if (generation === pairingGeneration) setMessage(error, pairStatus);
-  } finally { button.disabled = !snapshot || snapshot.phase === 'ended'; }
+  } finally {
+    pairingBusy = false;
+    button.disabled = !snapshot || snapshot.phase === 'ended' || busy;
+    document.querySelector('[data-command=revokeDisplay]').disabled = busy;
+  }
 });
 
 byID('copy').addEventListener('click', async () => {
@@ -539,3 +558,6 @@ byID('copy').addEventListener('click', async () => {
 });
 
 window.addEventListener('pagehide', () => listener?.stop());
+window.addEventListener('pageshow', (event) => {
+  if (event.persisted && sessionID) beginSession(sessionID);
+});

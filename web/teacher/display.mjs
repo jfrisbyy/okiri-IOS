@@ -52,7 +52,13 @@ function pair(raw) {
       stage.textContent = 'Updating the presentation…';
       setTimer(null);
     },
-    connection(state) { connection.textContent = state === 'live' ? '' : connectionLabel[state]; },
+    connection(state) {
+      if (state === 'reconnecting') {
+        stage.replaceChildren();
+        setTimer(null);
+      }
+      connection.textContent = state === 'live' ? '' : connectionLabel[state];
+    },
     denied() { reset('This display code is no longer active. Ask the teacher for a new code.'); },
     failed() {
       pairing.hidden = false;
@@ -75,3 +81,6 @@ if (fragment) {
   catch { reset('Enter the display code supplied by the teacher.'); }
 }
 window.addEventListener('pagehide', () => listener?.stop());
+window.addEventListener('pageshow', (event) => {
+  if (event.persisted) reset('Enter the current display code to reconnect.');
+});

@@ -16,7 +16,7 @@ licence_checked: 2026-12-09 [V] (README at the pinned commit "MIT License for co
 commercial_use: yes
 share_alike: yes
 lemmatised: no
-lemmatiser: MorphoBr full-form lexicon (LR-POR, Apache-2.0, [V] README) for candidate lemmas, with ambiguous forms split by shares from spaCy pt_core_news (CC BY-SA 4.0, [V] model card) tagging a subtitle sample; simplemma (MIT code, [V] README) as fallback, restricted to its non-ODbL data sources (CC BY 4.0 Wikinflection/UniMorph) until the owner decides on ODbL (review 2026-12-09)
+lemmatiser: MorphoBr full-form lexicon (LR-POR, Apache-2.0, [V] README) for candidate lemmas, with ambiguous forms split by shares from spaCy pt_core_news (CC BY-SA 4.0, [V] model card) tagging a subtitle sample; simplemma (MIT code, [V] README) as fallback, restricted to its non-ODbL data sources (the README states CC BY 4.0 only for Wikinflection and states no licence for UniMorph, Kaikki, FreeLing or spaCy lookups; corrected in the 2026-12-09 evidence pass) until the owner decides on ODbL (review 2026-12-09)
 version_pin: hermitdave/FrequencyWords commit 525f9b560de45753a5ea01069454e72e9aa541c6 (HEAD on 2026-12-09); pt_br_full.txt 9,882,799 bytes, 848,043 lines, sha256 533b3abaab3b1ea9cec7a150fc8aaf8d428c6f241979cc2224b7ee82f8a369b2
 ```
 
@@ -37,15 +37,31 @@ scratch space as data only (never executed).
 | **FrequencyWords, `pt_full.txt`** (European Portuguese) | Same format, European Portuguese subtitles | OpenSubtitles 2018, `pt` | 770,227 forms; 216,981,711 tokens [V computed] | CC BY-SA 4.0 | [V], downloaded at the same commit (sha256 21ac5ba5…f2a7b91cc7cd0b25d24a8dcea3ecf997277662859b8f2f) | **Companion**: variety flag (§Build, step 6) and the `br-pt-lexical-differences` concept |
 | **MorphoBr** (LR-POR: Alencar, Rademaker, Cuconato) | Full-form morphological lexicon: form → lemma + part of speech + features, including diminutives and verb+clitic forms | Lexicographic | 10,885,906 form–analysis pairs; 83,703 noun, 55,468 adjective and 28,095 verb lemmas [V, README table] | **Apache-2.0** [V, README "License" section and badge] | [V] README | **Lemmatiser** (candidate lemmas) |
 | **spaCy `pt_core_news_sm` 3.7.0** (Explosion) | Contextual tagger and lemmatiser | Trained on UD Portuguese Bosque v2.8 and WikiNER | — | **CC BY-SA 4.0** [V, Hugging Face model card] | [V] model card | **Lemmatiser helper**: splits ambiguous forms by context on a sample (§Build, step 4). Only its output shares are kept |
-| **simplemma** (Adrien Barbaresi) | Dictionary lemmatiser, Portuguese included | Lemmatisation lists (Měchura, ODbL), Wiktionary/Kaikki, FreeLing, spaCy lookups, UniMorph, Wikinflection (CC BY 4.0) | — | Code **MIT**; data per source (ODbL, CC BY 4.0, UD under CC BY/CC BY-SA) [V, README "Credits and licenses"] | [V] README and LICENSE | **Fallback lemmatiser** for forms MorphoBr lacks, **restricted to its non-ODbL sources** pending an owner decision (§Licence obligations) |
-| **UD Portuguese Bosque / PetroGold** | Gold lemmas in context | Bosque: news (Brazil and Portugal) [I]; PetroGold: oil-and-gas texts [I] | — | **CC BY-SA 4.0** [V, both LICENSE.txt files] | [V] | **Cross-check**: lemmatiser accuracy test set (§Checks) |
-| **SUBTLEX-PT-BR** (Tang 2012) | Word-form frequencies, Brazilian subtitles | OpenSubtitles.org | about 61.6M tokens, 136,147 types [I: from a search summary of the OSF wiki, not read myself] | **CC BY-NC-ND 4.0** [V, kevintang.org/code/ "License: CC BY-NC-ND 4.0", read through a fetch tool]; the OSF page could not be read (it rendered empty) | [V] for the licence line | **Cross-check internal only.** NonCommercial and NoDerivatives: never primary, never shipped |
+| **simplemma** (Adrien Barbaresi) | Dictionary lemmatiser, Portuguese included | Lemmatisation lists (Měchura, ODbL), Wiktionary/Kaikki, FreeLing, spaCy lookups, UniMorph, Wikinflection (CC BY 4.0) | — | Code **MIT**; data per source: Měchura lists ODbL, Wikinflection CC BY 4.0, UD-mined correction lists CC BY or CC BY-SA (Latin and Ancient Greek splits CC BY-NC-SA); no licence stated in the README for Kaikki, FreeLing, spaCy lookups or UniMorph, whose terms sit in the repo's `licenses` folder (7 files listed, not read) [V simplemma README, github.com/adbar/simplemma, read 2026-12-09] | [V] README and LICENSE | **Fallback lemmatiser** for forms MorphoBr lacks, **restricted to its non-ODbL sources** pending an owner decision (§Licence obligations) |
+| **UD Portuguese Bosque / PetroGold** | Gold lemmas in context | Bosque: news, from CETEMPúblico (European Portuguese) and CETENFolha (Brazilian Portuguese) [V UD_Portuguese-Bosque, github.com/UniversalDependencies/UD_Portuguese-Bosque, read 2026-12-09]; PetroGold: oil-and-gas texts [I] | — | **CC BY-SA 4.0** [V, both LICENSE.txt files] | [V] | **Cross-check**: lemmatiser accuracy test set (§Checks) |
+| **SUBTLEX-PT-BR** (Tang 2012) | Word-form frequencies, Brazilian subtitles | OpenSubtitles.org | a 61-million-word corpus of conversational Brazilian film subtitles [V kevintang.org/code/, read 2026-12-09]; 61.6M tokens and 136,147 types [I: from a search summary of the OSF wiki, not read myself; the kevintang.org page gives no type count] | **CC BY-NC-ND 4.0** [V, kevintang.org/code/ "License: CC BY-NC-ND 4.0", read through a fetch tool]; the OSF page could not be read (it rendered empty) | [V] for the licence line | **Cross-check internal only.** NonCommercial and NoDerivatives: never primary, never shipped |
 | **Linguateca AC/DC frequency lists** | Form **and lemma** frequency lists, lemmatised in context by the PALAVRAS parser; per corpus and "all corpora from Brazil" (9.3 MB forms, 16.5 MB lemmas) | Mostly written: news (NILC/São Carlos, CHAVE), Corpus Brasileiro, plus small spoken corpora (C-Oral-Brasil) | listed per corpus [V] | **No licence statement on the page** [V, read today]; treat as unknown | [V] page and list sizes; licence unknown | **Cross-check internal only** (lemma ranks for written Brazilian; the lemmatisation reference to compare ours against) |
 | **Leipzig Corpora Collection** (Portuguese, Brazilian web/news) | Word-form lists, 10k to 1M sentences | Web and news | — | CC BY 4.0 **per Wiktionary** [V that Wiktionary says so, `Wiktionary:Frequency_lists/Portuguese` raw page]; not verified at source | The download page is behind an anti-bot (Anubis) challenge [V]; a guessed direct file URL returned 404 [V]. Not got around | **Rejected for now**; candidate written-register companion if the page becomes readable |
 | **wordfreq** (Robyn Speer) | Zipf form frequencies, Portuguese included (no pt/BR split) [V, README language table lists `pt` only] | Mixed (subtitles, web, Twitter, books) | — | Code Apache-2.0, data CC BY-SA 4.0 [V, README] | [V]: README says the data "is unlikely to be updated again" and asks that it not be converted to CSV | **Rejected**: no Brazil/Portugal split, forms only, sunset |
 | **Davies & Preto-Bay, *A Frequency Dictionary of Portuguese*** (Routledge 2008) | Top 5,000 lemmas, Brazil and Portugal mixed | 20M words, written and spoken | 5,000 lemmas [V-doc, map §7] | All rights reserved [V-doc] | [V-doc] | **Cross-check internal only**; never shipped |
 | **Corpus do Português** (Mark Davies) | Brazil/Portugal web and genre corpora | Web, historical | — | Queries free with limits; data sold under licence [I] | [I] | **Cross-check internal only** (spot queries) |
 | **Okiri's own clip pool** | Counts from the Brazilian transcripts the feed processes | YouTube captions | grows | Okiri's own counts (storage terms open, `backend-clip-pool.md` q.4) [V-doc, via the French plan §1.1] | [I] | **Long-term companion** |
+
+**Evidence pass 2026-12-09 (URLs fetched).** FrequencyWords README at the pinned commit, which
+states "MIT License for code. CC-by-sa-4.0 for content." and the `{word}{space}{count}` format:
+https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/README.md ;
+the pinned `pt_br_full.txt` was re-downloaded and its size (9,882,799 bytes), line count
+(848,043), sha256 and token sum (426,260,247) re-computed and match the gate block [V computed].
+Also fetched: https://creativecommons.org/licenses/by-sa/4.0/legalcode.txt ;
+https://opus.nlpl.eu/legacy/OpenSubtitles2018.php ; https://github.com/adbar/simplemma ;
+https://github.com/LR-POR/MorphoBr (Apache License 2.0; 83,703 / 55,468 / 28,095 lemmas;
+10,885,906 pairs, all matching the table) ;
+https://huggingface.co/spacy/pt_core_news_sm (CC BY-SA 4.0, 3.7.0, Bosque v2.8 and WikiNER) ;
+https://github.com/UniversalDependencies/UD_Portuguese-Bosque ;
+https://www.kevintang.org/code/ ; https://github.com/rspeer/wordfreq (single `pt` row, Apache
+code, data CC BY-SA 4.0, "unlikely to be updated again", no CSV conversion). Unreachable:
+https://www.linguateca.pt/ACDC/ and https://www.linguateca.pt/acesso/tokens/ (HTTP 503), so the
+Linguateca row keeps its earlier [V] from the 2026-12-09 author pass, not re-read in this pass.
 
 **Why FrequencyWords pt_br.** It is the only candidate found today that is (a) Brazilian rather
 than mixed with European Portuguese, (b) spoken-like (subtitles), matching the feed, and (c) under
@@ -84,7 +100,7 @@ Adapted Material of the model is doubtful but they end up inside the already CC 
 either way, so no new obligation arises [I].
 
 **simplemma's ODbL data.** simplemma's data come from several sources, some under ODbL-1.0
-(the Měchura lemmatisation lists) [V-doc: the simplemma row of §Sources, read at its README]. ODbL is a share-alike
+(the Měchura lemmatisation lists) [V simplemma README, github.com/adbar/simplemma, read 2026-12-09]. ODbL is a share-alike
 licence for derived databases and is not the same licence as CC BY-SA 4.0; whether lemma
 assignments taken from ODbL lists can sit inside the CC BY-SA rank file (use B) without
 putting it under two incompatible share-alike terms is unresolved [I]. Until the owner

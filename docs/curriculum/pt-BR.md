@@ -54,10 +54,10 @@ the risk of fossilised *portunhol*, the personal infinitive and the future subju
 
 **Reference descriptions used.**
 - **Celpe-Bras**, Brazil's official certificate of proficiency in Portuguese for
-  foreigners (INEP, Ministry of Education). A single integrated, task-based exam certifying
-  four levels: Intermediário, Intermediário Superior, Avançado and Avançado Superior [I,
-  from search summaries of INEP's FAQ and university pages, not read at source; downgraded
-  from [V] in the 2026-12-09 review]. It publishes no grammar
+  foreigners (INEP, Ministry of Education). A single exam with a written and an oral part and integrated tasks, certifying
+  four levels: Intermediário, Intermediário Superior, Avançado and Avançado Superior, with a
+  0.00–5.00 final score and certification from 2.00 (Intermediário) [V Celpe-Bras FAQ,
+  gov.br/inep, read 2026-12-09; the FAQ does not call the tasks "task-based" or mention CEFR]. It publishes no grammar
   inventory, so it informs the communicative targets and the B1–C1 bands only; any
   equivalence with CEFR levels is my estimate, not an official mapping [I].
 - **QuaREPE** (Camões I.P. / Direção-Geral da Educação): the *Quadro de Referência para o
@@ -527,9 +527,9 @@ Two adjustments to consider *(judgement)*:
 |---|---|---|
 | **Davies & Preto-Bay, *A Frequency Dictionary of Portuguese*** (Routledge, 2008) | The top 5,000 lemmas from a 20-million-word corpus of Brazilian and European texts, written and spoken, with English equivalents, an example each and notes on register and variety [I, from search summaries; not read at source] | All rights reserved (commercial book). Internal checking only; do not ship its list or examples. Mixes Brazil and Portugal: variety notes must be used to filter |
 | **Corpus do Português** (Mark Davies; corpusdoportugues.org) | Historical and genre corpora and a much larger web/dialects corpus that separates Brazil and Portugal [I] | Free online queries with limits; downloadable full-text and frequency data are sold under licence [I]. Useful to check Brazilian against European frequency |
-| **SUBTLEX-PT-BR** (Tang 2012) | Word-form frequencies from Brazilian film and TV subtitles, tens of millions of words [I] (verify size and release) | Licence unclear [I]; the subtitle sources' rights are unclear. Closest to the speech the feed serves. Not lemmatised as released [I] |
+| **SUBTLEX-PT-BR** (Tang 2012) | Word-form frequencies from Brazilian film and TV subtitles, 61 million words of conversational Brazilian film subtitles [V Tang SUBTLEX-PT-BR page, kevintang.org/code/, read 2026-12-09] | Licence **CC BY-NC-ND 4.0** [V, same page; corrected from "unclear" in the 2026-12-09 evidence pass]: never primary, never shipped; the subtitle sources' rights are unclear [I]. Closest to the speech the feed serves. Not lemmatised as released [I] |
 | **LexPorBR / Portal Min@s** (Brazilian lexical databases from Brazilian universities) | Lexical frequency and psycholinguistic norms for Brazilian Portuguese [I] (verify names and current hosting) | Licences not checked |
-| **FrequencyWords** (hermitdave on GitHub) | OpenSubtitles word-form lists; a pt_br list is believed to exist [I] (verify) | Content CC BY-SA 4.0, code MIT (per the French map's check); not lemmatised; subtitle rights unclear |
+| **FrequencyWords** (hermitdave on GitHub) | OpenSubtitles word-form lists; `content/2018/pt_br/pt_br_full.txt` exists at a pinned commit: 9,882,799 bytes, 848,043 lines, sha256 as in `frequency/pt-BR.md` [V computed from the downloaded file, 2026-12-09] | Content CC BY-SA 4.0, code MIT [V FrequencyWords README at the pinned commit, raw.githubusercontent.com/hermitdave/FrequencyWords, read 2026-12-09]; not lemmatised [V computed: lines are `form count`]; subtitle rights unclear |
 
 ---
 
@@ -804,10 +804,11 @@ let mutual intelligibility carry the learner *(judgement)*.
 Verified in this session (existence, publisher, dates or level labels only):
 
 - **INEP / Ministério da Educação. Celpe-Bras** (Certificado de Proficiência em Língua
-  Portuguesa para Estrangeiros). Frequently asked questions at gov.br/inep and university
-  pages (UFRGS) [I for the four certified levels, Intermediário to Avançado Superior, the
-  single integrated exam, and the 0–5 scoring with certification from 2.00: from search
-  summaries, not read at source, so downgraded from [V] in the 2026-12-09 review]. The *Documento Base do Exame Celpe-Bras* (INEP, 2020) is the
+  Portuguesa para Estrangeiros). Frequently asked questions at gov.br/inep (read in the 2026-12-09
+  evidence pass) [V for the four certified levels, Intermediário to Avançado Superior, the
+  score bands 0.00–1.99 no certificate, 2.00–2.75, 2.76–3.50, 3.51–4.25, 4.26–5.00, and the
+  rule that the level is set by the lower of the written and oral scores; the exam page also
+  describes one exam with written and oral parts and integrated assessment. University pages (UFRGS) were not read]. The *Documento Base do Exame Celpe-Bras* (INEP, 2020) is the
   descriptor source [I: title and year from memory; not read].
 - **Direção-Geral da Educação / Camões I.P.** *QuaREPE: Quadro de Referência para o
   Ensino Português no Estrangeiro — Documento Orientador* (2011; coordinated by Maria José
@@ -819,6 +820,16 @@ Verified in this session (existence, publisher, dates or level labels only):
   Vocabulary for Learners.* Routledge (released late 2007, copyright 2008) [I: 5,000
   lemmas, 20-million-word corpus of Brazilian and European texts, written and spoken, from
   search summaries with no URL recorded; downgraded from [V] in the 2026-12-09 review].
+
+Fetched in the 2026-12-09 evidence pass (URLs for the [V] tags above):
+
+- Celpe-Bras FAQ: https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/celpe-bras/perguntas-frequentes
+  and exam page: https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/celpe-bras
+- Tang, SUBTLEX-PT-BR page: https://www.kevintang.org/code/
+- FrequencyWords README at the pinned commit:
+  https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/README.md
+- Barbosa & Albano (2004), JIPA: https://www.cambridge.org/core/journals/journal-of-the-international-phonetic-association/article/brazilian-portuguese/8EE69D52AE2D06C1EDA2841EA2E14FEC
+  (DOI 10.1017/S0025100304001756)
 
 From knowledge, not checked in this session [I]:
 

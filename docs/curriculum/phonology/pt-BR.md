@@ -75,9 +75,13 @@ Notes, all [V] unless tagged:
     northwards. The authors note this still awaits instrumental confirmation. The JIPA speaker
     uses the tap. In infinitives, coda /R/ usually drops word-finally unless a vowel follows.
     The retroflex or "caipira" coda r of inland São Paulo, Minas Gerais and the Centre-West is
-    not described in the article [I, Az].
+    not described in the article [I, Az]; Wikipedia describes an approximant [ɹ ~ ɻ] or r-coloured
+    vowel for coda r in parts of São Paulo and neighbouring states, stereotypically the rural
+    "caipira" dialect [V Wikipedia Portuguese phonology, en.wikipedia.org/wiki/Portuguese_phonology, read 2026-12-09].
   - **/S/** is [s] or [z] and assimilates in voicing to the following sound. The postalveolar
-    [ʃ ʒ] coda of Rio de Janeiro is not described in the article [I, Az].
+    [ʃ ʒ] coda of Rio de Janeiro is not described in the article; Wikipedia says that in many
+    dialects including Rio de Janeiro the coda sibilant is postalveolar, and in other Brazilian
+    dialects only before consonants [V Wikipedia Portuguese phonology, en.wikipedia.org/wiki/Portuguese_phonology, read 2026-12-09].
   - **/N/** nasalises the preceding vowel and may surface as a short nasal that takes the place
     of a following non-fricative consonant.
   - **/L/**, a velarised lateral "some generations ago", is becoming a labial-velar approximant
@@ -265,13 +269,13 @@ in `br-accent-recognition` and `regional-accents`):
 |---|---|---|
 | Coda r as tap | São Paulo southwards, more frequent | [V], citing Callou, Moraes & Leite 1996 |
 | Coda r as velar or glottal fricative | Rio de Janeiro northwards, more frequent | [V], same |
-| Coda r as retroflex approximant | inland São Paulo, Minas Gerais, Goiás, Paraná interior ("caipira" r) | [I, Az] |
+| Coda r as retroflex approximant | parts of São Paulo and neighbouring states ("caipira" r) [V Wikipedia Portuguese phonology, en.wikipedia.org/wiki/Portuguese_phonology, read 2026-12-09]; Minas Gerais, Goiás and the Paraná interior named specifically [I, Az] | see left |
 | Strong r as a trill or uvular | parts of the South, older speakers | [I, Az] |
-| Coda s as [ʃ ʒ] | Rio de Janeiro (carioca), parts of the North and Northeast (e.g. Belém, Recife) | [I, Az] (verify regional extent) |
+| Coda s as [ʃ ʒ] | Rio de Janeiro (carioca) and many other dialects [V Wikipedia Portuguese phonology, en.wikipedia.org/wiki/Portuguese_phonology, read 2026-12-09]; Belém and Recife named specifically [I, Az] (verify regional extent) | see left |
 | t and d not affricated before i | parts of the Northeast (e.g. Recife, much of the interior) and of the South | [I, Az] (verify) |
 | Affrication of t and d | "quite common" in São Paulo State, "still more widespread" in Rio de Janeiro and Bahia | [V] |
 | Open pretonic e and o | much of the Northeast | [I, Az] |
-| Velarised coda l | parts of the South, and Portugal | [V] for "some generations ago" in Brazil; [I] for the South |
+| Velarised coda l | the extreme South, mainly along the border dialects (full or velarised l) [V Wikipedia Portuguese phonology, en.wikipedia.org/wiki/Portuguese_phonology, read 2026-12-09]; Portugal [I] | [V] for "some generations ago" in Brazil (JIPA); corrected from "parts of the South" in the 2026-12-09 evidence pass |
 | [j] for lh | some dialects | [V] ("a palatal approximant often substitutes for the palatal lateral") |
 
 **European Portuguese** (recognition from B2, `european-portuguese-listening`) [V unless tagged]:
@@ -601,3 +605,14 @@ speech may perform worse on them [I]. Not measured.
 - Do not let a TTS voice's regional or European features into minimal-pair items.
 - All pronunciation concepts stay display-only until phoneme scoring is calibrated (D8)
   [V-doc `curriculum-map.md` D8; `pronunciation-scoring-design.md`].
+
+---
+
+## Sources (evidence pass, read 2026-12-09)
+
+- Barbosa, P. A. & Albano, E. C. (2004), "Brazilian Portuguese", *Illustrations of the IPA*,
+  JIPA 34(2): 227–232. https://www.cambridge.org/core/journals/journal-of-the-international-phonetic-association/article/brazilian-portuguese/8EE69D52AE2D06C1EDA2841EA2E14FEC
+  (DOI 10.1017/S0025100304001756). The article page was fetched; the PDF was fetched through
+  the Cambridge content service and its text extracted and read in full (6 pages).
+- Wikipedia, "Portuguese phonology": https://en.wikipedia.org/wiki/Portuguese_phonology
+  (first 100,000 characters read; used only for the regional facts tagged above).

@@ -178,7 +178,7 @@ private struct AppHomeScreen: View {
                     Text("Check your current enrollment and try again.")
                 } actions: {
                     Button("Retry") { classRefresh += 1 }
-                    Button("Return to Personal") { classroom = nil }
+                    Button("Return to Personal") { self.classroom = nil }
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .background(Theme.feedPaper.ignoresSafeArea())

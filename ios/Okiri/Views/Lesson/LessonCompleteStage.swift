@@ -9,10 +9,10 @@
 //  lesson" button continue the day (UX-05); the numbers come from
 //  `AppStore.nextLessonOffer`, the words from `HomeCopy` / `LessonCopy`.
 //
-//  Redesign: the score as a `ProgressRing` in a glass card, XP / run / solid as
-//  glass stat tiles, the day and streak card in glass, and the buttons
-//  `LessonCompletionActions` decided on — "Next lesson" leads whenever it is
-//  offered as the lead.
+//  On the kit's paper: the serif headline over a teal score ring, XP / run /
+//  solid as rows between hairlines, the day and streak as a sand note with the
+//  streak in amber, and the buttons `LessonCompletionActions` decided on —
+//  "Next lesson" leads whenever it is offered as the lead.
 //
 //  Pass 2: no hearts and no daily goal. The level moment leads the screen when
 //  there is one (`LessonLevelMoment`): a level-up, a full lesson passed, or what
@@ -38,15 +38,16 @@ struct LessonCompleteStage: View {
     private var ring: CGFloat { min(ringSize, 220) }
 
     private enum Layout {
-        static let ringLine: CGFloat = 12
-        static let tileRadius: CGFloat = 22
+        static let ringLine: CGFloat = 8
+        static let tileRadius: CGFloat = 12
+        static let rowMinHeight: CGFloat = 48
     }
 
     var body: some View {
         if let summary = model.summary {
             content(summary)
         } else {
-            ProgressView().tint(Theme.primary)
+            ProgressView().tint(Theme.kitTeal)
         }
     }
 
@@ -126,8 +127,8 @@ struct LessonCompleteStage: View {
 
     private func note(_ text: String) -> some View {
         Text(text)
-            .scaledFont(14)
-            .foregroundStyle(Theme.textSecondary)
+            .kitSans(14)
+            .foregroundStyle(Theme.kitSoft)
             .multilineTextAlignment(.center)
             .fixedSize(horizontal: false, vertical: true)
     }
@@ -146,31 +147,30 @@ struct LessonCompleteStage: View {
 
     private func scoreCard(_ summary: LessonSummary) -> some View {
         VStack(spacing: Space.lg) {
-            scoreRing(summary)
             Text(title(for: summary))
-                .scaledFont(LessonLayout.title, weight: .bold)
-                .tracking(-0.5)
-                .foregroundStyle(Theme.text)
+                .kitDisplay(LessonLayout.title)
+                .foregroundStyle(Theme.kitInk)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityAddTraits(.isHeader)
+            scoreRing(summary)
         }
         .frame(maxWidth: .infinity)
-        .lessonCard(padding: Space.xl, alignment: .center)
+        .padding(.vertical, Space.md)
     }
 
     private func scoreRing(_ summary: LessonSummary) -> some View {
-        ProgressRing(fraction: Double(summary.accuracyPercent) / 100, lineWidth: Layout.ringLine,
-                     color: Theme.primary) {
+        LessonPaperRing(fraction: Double(summary.accuracyPercent) / 100, lineWidth: Layout.ringLine,
+                        color: Theme.kitTeal) {
             VStack(spacing: 0) {
                 Text("\(summary.accuracyPercent)%")
-                    .font(.system(.largeTitle, design: .rounded, weight: .heavy))
-                    .foregroundStyle(.white)
+                    .font(.system(.largeTitle, design: .serif, weight: .regular))
+                    .foregroundStyle(Theme.kitInk)
                     .lineLimit(1)
                     .minimumScaleFactor(0.6)
                 Text("\(summary.scoredCorrect)/\(summary.scored)")
-                    .scaledFont(15, weight: .semibold)
-                    .foregroundStyle(.white.opacity(0.8))
+                    .kitSans(15, weight: .semibold)
+                    .foregroundStyle(Theme.kitSoft)
                     .lineLimit(1)
                     .minimumScaleFactor(0.6)
             }
@@ -201,47 +201,54 @@ struct LessonCompleteStage: View {
     }
 
     /// XP, the best run and (outside a capstone) the items that went solid, as
-    /// three glass tiles.
+    /// rows between hairlines.
     private func statTiles(_ summary: LessonSummary) -> some View {
         let bonus = finishingBonus(summary)
-        return HStack(alignment: .top, spacing: Space.md) {
-            statTile("star.fill", Theme.warningText, value: "+\(summary.xp + bonus)", label: "XP earned",
+        return VStack(spacing: 0) {
+            KitRule()
+            statTile("star.fill", Theme.kitAmber, value: "+\(summary.xp + bonus)", label: "XP earned",
                      detail: bonus > 0 ? "includes +\(bonus) for finishing" : nil)
-            statTile(LessonCopy.runSymbol, Theme.primaryText, value: "\(summary.bestCombo)",
+            KitRule()
+            statTile(LessonCopy.runSymbol, Theme.kitAmber, value: "\(summary.bestCombo)",
                      label: LessonCopy.bestRunLabel, spoken: LessonCopy.bestRunValue(summary.bestCombo))
+            KitRule()
             if !model.isCapstone {
-                statTile("checkmark.seal.fill", Theme.successText, value: "\(summary.masteredCount)",
+                statTile("checkmark.seal", Theme.kitTeal, value: "\(summary.masteredCount)",
                          label: LessonCopy.solidSummaryLabel)
+                KitRule()
             }
         }
     }
 
     private func statTile(_ icon: String, _ color: Color, value: String, label: String,
                           detail: String? = nil, spoken: String? = nil) -> some View {
-        VStack(alignment: .leading, spacing: 4) {
+        HStack(alignment: .center, spacing: Space.md) {
             Image(systemName: icon)
-                .scaledFont(17, weight: .semibold)
+                .kitSans(16, weight: .semibold)
                 .foregroundStyle(color)
+                .frame(width: 24 * Theme.chromeScale(typeScale))
                 .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 1) {
+                Text(label)
+                    .kitSans(15)
+                    .foregroundStyle(Theme.kitInk)
+                    .fixedSize(horizontal: false, vertical: true)
+                if let detail {
+                    Text(detail)
+                        .kitSans(12)
+                        .foregroundStyle(Theme.kitSoft)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            }
+            Spacer(minLength: Space.sm)
             Text(value)
-                .scaledFont(26, weight: .heavy)
-                .foregroundStyle(Theme.text)
+                .kitDisplay(26)
+                .foregroundStyle(Theme.kitInk)
                 .lineLimit(1)
                 .minimumScaleFactor(0.6)
-            Text(label)
-                .scaledFont(13, weight: .medium)
-                .foregroundStyle(Theme.textSecondary)
-                .fixedSize(horizontal: false, vertical: true)
-            if let detail {
-                Text(detail)
-                    .scaledFont(11)
-                    .foregroundStyle(Theme.textSecondary)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
         }
-        .padding(Space.md)
-        .frame(maxWidth: .infinity, alignment: .topLeading)
-        .glassSurface(in: RoundedRectangle(cornerRadius: Layout.tileRadius, style: .continuous))
+        .padding(.vertical, Space.sm)
+        .frame(maxWidth: .infinity, minHeight: Layout.rowMinHeight, alignment: .leading)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(label)
         .accessibilityValue([spoken ?? value, detail].compactMap { $0 }.joined(separator: ", "))
@@ -252,35 +259,32 @@ struct LessonCompleteStage: View {
     private func dayCard(_ offer: NextLessonOffer) -> some View {
         VStack(alignment: .leading, spacing: Space.sm) {
             HStack(spacing: Space.md) {
-                Image(systemName: "graduationcap.fill")
-                    .foregroundStyle(Theme.secondary)
+                Image(systemName: "graduationcap")
+                    .foregroundStyle(Theme.kitTeal)
                     .frame(width: 28 * Theme.chromeScale(typeScale))
                     .accessibilityHidden(true)
                 Text(dayLine(offer))
-                    .scaledFont(16, weight: .semibold)
-                    .foregroundStyle(Theme.text)
+                    .kitSans(16, weight: .semibold)
+                    .foregroundStyle(Theme.kitInk)
                     .fixedSize(horizontal: false, vertical: true)
                 Spacer(minLength: 0)
             }
             if let streak = LessonCopy.streakLine(offer) {
                 HStack(spacing: Space.md) {
                     Image(systemName: "flame.fill")
-                        .foregroundStyle(Theme.primary)
+                        .foregroundStyle(Theme.kitAmber)
                         .frame(width: 28 * Theme.chromeScale(typeScale))
                         .accessibilityHidden(true)
                         .symbolEffect(.bounce, value: streakBeat)
                     Text(streak)
-                        .scaledFont(17, weight: .bold)
-                        .foregroundStyle(offer.celebrates ? Theme.primaryText : Theme.text)
+                        .kitDisplay(19)
+                        .foregroundStyle(offer.celebrates ? Theme.kitAmberText : Theme.kitInk)
                         .fixedSize(horizontal: false, vertical: true)
                     Spacer(minLength: 0)
                 }
             }
         }
-        .padding(Space.lg)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .glassSurface(in: RoundedRectangle(cornerRadius: LessonLayout.rowRadius, style: .continuous),
-                      tint: offer.celebrates ? Theme.primary.opacity(0.35) : nil)
+        .lessonPanel(fill: Theme.kitSand)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel([dayLine(offer), LessonCopy.streakLine(offer)].compactMap { $0 }.joined(separator: ", "))
         .onAppear {
@@ -296,25 +300,31 @@ struct LessonCompleteStage: View {
     }
 
     private var newBestBadge: some View {
-        GlassPill(tint: Theme.warning.opacity(0.45)) {
-            Image(systemName: "trophy.fill").foregroundStyle(Theme.warningText).accessibilityHidden(true)
-            Text("New personal best!")
+        HStack(spacing: 6) {
+            Image(systemName: "trophy.fill").foregroundStyle(Theme.kitAmber).accessibilityHidden(true)
+            Text("New personal best!").foregroundStyle(Theme.kitAmberText)
         }
+        .kitSans(14, weight: .semibold)
+        .padding(.horizontal, Space.md)
+        .padding(.vertical, Space.sm)
+        .overlay(Capsule().strokeBorder(Theme.kitAmber.opacity(0.5), lineWidth: KitMetrics.rule))
         .accessibilityElement(children: .combine)
     }
 
-    /// The level and any skill released early, as glass rows. The level is the
+    /// The level and any skill released early, as rows between hairlines. The level is the
     /// displayed one (full lessons passed, pass 2); the level card above already
     /// shows it when there is a level moment.
     private func detailRows(_ summary: LessonSummary) -> some View {
         let level = store.certifiedLevel.rawValue
         let released = summary.releasedConceptIds.compactMap { store.concept($0)?.name }
-        return VStack(spacing: Space.sm) {
+        return VStack(spacing: 0) {
             if model.levelMoment == nil {
-                detailRow("chart.line.uptrend.xyaxis", Theme.secondary, "Level", level)
+                detailRow("chart.line.uptrend.xyaxis", Theme.kitTeal, "Level", level)
+                KitRule()
             }
             if !released.isEmpty {
-                detailRow("arrow.right.circle.fill", Theme.secondary, "Moved on early", released.joined(separator: ", "))
+                detailRow("arrow.right.circle", Theme.kitTeal, "Moved on early", released.joined(separator: ", "))
+                KitRule()
             }
         }
     }
@@ -326,16 +336,16 @@ struct LessonCompleteStage: View {
                 .frame(width: 28 * Theme.chromeScale(typeScale))
                 .accessibilityHidden(true)
             Text(label)
-                .scaledFont(15)
-                .foregroundStyle(Theme.textSecondary)
+                .kitSans(15)
+                .foregroundStyle(Theme.kitSoft)
             Spacer()
             Text(value)
-                .scaledFont(17, weight: .bold)
-                .foregroundStyle(Theme.text)
+                .kitDisplay(19)
+                .foregroundStyle(Theme.kitInk)
                 .multilineTextAlignment(.trailing)
         }
-        .padding(Space.lg)
-        .glassSurface(in: RoundedRectangle(cornerRadius: LessonLayout.rowRadius, style: .continuous))
+        .padding(.vertical, Space.sm)
+        .frame(minHeight: Layout.rowMinHeight)
         .accessibilityElement(children: .combine)
     }
 
@@ -350,16 +360,16 @@ struct LessonCompleteStage: View {
         let unlisted = summary.slipped.filter { !listed.contains($0.id) && seen.insert($0.id).inserted }
         return VStack(spacing: Space.md) {
             HStack(spacing: Space.md) {
-                tallyChip("checkmark.circle.fill", Theme.successText, Theme.success, "\(summary.held.count)", "held")
-                tallyChip("xmark.circle.fill", Theme.errorText, Theme.error, "\(summary.slipped.count)", "slipped")
+                tallyChip("checkmark.circle.fill", Theme.kitTeal, Theme.kitMint, "\(summary.held.count)", "held")
+                tallyChip("xmark.circle.fill", Theme.kitAmberText, Theme.kitBlush, "\(summary.slipped.count)", "slipped")
             }
             if !unlisted.isEmpty {
                 VStack(alignment: .leading, spacing: 6) {
-                    LessonSectionLabel(text: "Slipped", color: Theme.errorText)
+                    LessonSectionLabel(text: "Slipped", color: Theme.kitAmberText)
                     ForEach(unlisted) { gap in
                         HStack(spacing: 8) {
-                            Text(gap.frenchWord).scaledFont(16, weight: .semibold).foregroundStyle(Theme.text)
-                            Text("— \(gap.englishTranslation)").scaledFont(14).foregroundStyle(Theme.textSecondary)
+                            Text(gap.frenchWord).kitDisplay(18).foregroundStyle(Theme.kitInk)
+                            Text("— \(gap.englishTranslation)").kitSans(14).foregroundStyle(Theme.kitSoft)
                             Spacer(minLength: 0)
                         }
                         .accessibilityElement(children: .combine)
@@ -372,17 +382,16 @@ struct LessonCompleteStage: View {
 
     private func tallyChip(_ icon: String, _ color: Color, _ tint: Color, _ value: String, _ label: String) -> some View {
         HStack(spacing: Space.sm) {
-            Image(systemName: icon).scaledFont(20).foregroundStyle(color).accessibilityHidden(true)
+            Image(systemName: icon).kitSans(20).foregroundStyle(color).accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 0) {
-                Text(value).scaledFont(20, weight: .heavy).foregroundStyle(Theme.text)
-                Text(label).scaledFont(12).foregroundStyle(Theme.textSecondary)
+                Text(value).kitDisplay(22).foregroundStyle(Theme.kitInk)
+                Text(label).kitSans(12).foregroundStyle(Theme.kitSoft)
             }
         }
         .padding(.horizontal, Space.lg)
         .padding(.vertical, Space.md)
         .frame(maxWidth: .infinity)
-        .glassSurface(in: RoundedRectangle(cornerRadius: Layout.tileRadius, style: .continuous),
-                      tint: tint.opacity(0.3))
+        .background(tint, in: RoundedRectangle(cornerRadius: Layout.tileRadius, style: .continuous))
         .accessibilityElement(children: .combine)
     }
 
@@ -391,8 +400,8 @@ struct LessonCompleteStage: View {
     private func missedCard(_ summary: LessonSummary) -> some View {
         VStack(alignment: .leading, spacing: Space.md) {
             Text(model.isCapstone ? "What slipped, with the answers" : "Missed items")
-                .scaledFont(20, weight: .semibold)
-                .foregroundStyle(Theme.text)
+                .kitDisplay(24)
+                .foregroundStyle(Theme.kitInk)
                 .accessibilityAddTraits(.isHeader)
             LessonMissedList(items: summary.missed)
             // When the same action leads the bottom bar, the card does not offer
@@ -404,35 +413,35 @@ struct LessonCompleteStage: View {
             // A notice the bottom buttons already show is not printed twice.
             if !model.completionActions.practiceNoticeByButtons, let notice = model.followUpNotice {
                 Text(notice)
-                    .scaledFont(14)
-                    .foregroundStyle(Theme.textSecondary)
+                    .kitSans(14)
+                    .foregroundStyle(Theme.kitSoft)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
-        .lessonCard(padding: Space.lg)
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     private var unlockedCard: some View {
         VStack(alignment: .leading, spacing: 6) {
             Label("New skills ready", systemImage: "sparkles")
-                .scaledFont(15, weight: .bold)
-                .foregroundStyle(Theme.successText)
+                .kitSans(15, weight: .semibold)
+                .foregroundStyle(Theme.kitTeal)
             ForEach(model.unlockedConcepts, id: \.self) { name in
                 Text("• \(name)")
-                    .scaledFont(14)
-                    .foregroundStyle(Theme.text.opacity(0.85))
+                    .kitSans(14)
+                    .foregroundStyle(Theme.kitInk)
             }
         }
-        .lessonCard(padding: Space.lg, tint: Theme.success.opacity(0.35))
+        .lessonCard(padding: Space.lg, tint: Theme.kitMint)
         .accessibilityElement(children: .combine)
     }
 }
 
 // MARK: - Level moment (pass 2)
 
-/// The level moment as a glass card: the level ring after the lesson, the
+/// The level moment as a paper card: the teal level ring after the lesson, the
 /// moment's title (a level-up, a full lesson passed, or what passing needs) and
-/// its line. A level-up is tinted orange and leads the screen.
+/// its line. A level-up sits on sand with its title in amber and leads the screen.
 struct LessonLevelCard: View {
     let moment: LessonLevelMoment
     @ScaledMetric(relativeTo: .title) private var ringSize: CGFloat = 64
@@ -447,24 +456,21 @@ struct LessonLevelCard: View {
             ring
             VStack(alignment: .leading, spacing: Space.xs) {
                 Text(moment.title)
-                    .scaledFont(moment.isLevelUp ? 22 : 18, weight: .bold)
-                    .foregroundStyle(Theme.text)
+                    .kitDisplay(moment.isLevelUp ? 24 : 20)
+                    .foregroundStyle(moment.isLevelUp ? Theme.kitAmberText : Theme.kitInk)
                     .fixedSize(horizontal: false, vertical: true)
                 Text(moment.line)
-                    .scaledFont(14)
-                    .foregroundStyle(Theme.textSecondary)
+                    .kitSans(14)
+                    .foregroundStyle(Theme.kitSoft)
                     .fixedSize(horizontal: false, vertical: true)
                 Text(moment.badge.line)
-                    .scaledFont(13, weight: .semibold)
-                    .foregroundStyle(Theme.primaryText)
+                    .kitSans(13, weight: .semibold)
+                    .foregroundStyle(Theme.kitTeal)
                     .fixedSize(horizontal: false, vertical: true)
             }
             Spacer(minLength: 0)
         }
-        .padding(Space.lg)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .glassSurface(in: RoundedRectangle(cornerRadius: LessonLayout.rowRadius, style: .continuous),
-                      tint: moment.isLevelUp ? Theme.primary.opacity(0.45) : Theme.secondary.opacity(0.3))
+        .lessonCard(padding: Space.lg, tint: moment.isLevelUp ? Theme.kitSand : nil)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(moment.spoken)
         .accessibilityAddTraits(moment.isLevelUp ? .isHeader : [])
@@ -472,10 +478,10 @@ struct LessonLevelCard: View {
 
     private var ring: some View {
         let side = min(ringSize, Layout.ringMax)
-        return ProgressRing(fraction: moment.badge.fraction, lineWidth: Layout.ringLine, color: Theme.primary) {
+        return LessonPaperRing(fraction: moment.badge.fraction, lineWidth: Layout.ringLine, color: Theme.kitTeal) {
             Text(moment.badge.badge)
-                .scaledFont(17, weight: .heavy)
-                .foregroundStyle(.white)
+                .kitDisplay(19)
+                .foregroundStyle(Theme.kitInk)
                 .lineLimit(1)
                 .minimumScaleFactor(0.6)
         }

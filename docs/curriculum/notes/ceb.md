@@ -60,56 +60,56 @@ file has one entry per id, in map order.
 - **Sources:** T09 [I]; B&Y71 [I] (map source column). Map row and description: `docs/curriculum/ceb.md` [V-doc]. Statements in this entry not tagged otherwise are [I].
 
 ### `ang-nominative-ceb`
-- **Form:** *ang* before common nouns, *mga* (said *manga*) for plural, *'y* as the spoken clitic of *ang* after a vowel.
+- **Form:** *ang* before common nouns [V Wikipedia Cebuano grammar, en.wikipedia.org/wiki/Cebuano_grammar, read 2026-12-09], *mga* for plural [V Wikipedia Cebuano grammar, en.wikipedia.org/wiki/Cebuano_grammar, read 2026-12-09] (said *manga* [I]), *'y* as the spoken clitic of *ang* after a vowel.
 - **Use:** marks the topic; the topic is definite or specific. Plural is optional when context shows it.
 - **Pitfalls:** en, fr: reading *ang* as "the" and using it everywhere; Tagalog knowers: *ang* is shared but *ng* is not Cebuano.
 - **Teach and prove:** contrast *ang* phrase vs bare predicate noun; recognition of *'y* in audio is needed early because speech uses it constantly. Test: pick the topic in a heard clause; mark plural with *mga*. Mastery: recognition and recall each 8 of 10 correct on two different days, plus one productive use (typed answer, Say it or scene) judged correct. Feed proof: micro lesson for recognition, 2 recall quick checks, 3 Say-it lines and 1 Talk or Text scene naming this concept as a target.
 - **Sources:** KWF 2022 [V]; T09 [I] (map source column). Map row and description: `docs/curriculum/ceb.md` [V-doc]. Attested map forms: *ang* + common noun (label); *mga* + noun (pattern printed in KWF 2022 §13.1) [V]. Statements in this entry not tagged otherwise are [I].
 
 ### `sa-marker-ceb`
-- **Form:** *sa* before common nouns in non-topic roles; with names *kang* (see `personal-markers-si-ni-kang`).
+- **Form:** *sa* before common nouns in non-topic roles [V Wikipedia Cebuano grammar, en.wikipedia.org/wiki/Cebuano_grammar, read 2026-12-09]; with names *kang* [V Wikipedia Cebuano grammar, en.wikipedia.org/wiki/Cebuano_grammar, read 2026-12-09] (see `personal-markers-si-ni-kang`).
 - **Use:** one marker for definite possessor, definite non-topic actor, place, goal and recipient; Tagalog splits these between *ng* and *sa*.
 - **Pitfalls:** Tagalog knowers insert *ng*; en/es/fr learners map *sa* only to "in/at" and miss the possessor and actor uses.
 - **Teach and prove:** introduce place first (highest frequency), then possessor, then actor with object voice at A2. Test with role-sorting (place / owner / doer) on heard phrases. FineWeb-2 web text ranks *sa* first of all forms [V computed: FineWeb-2 test split, `docs/curriculum/frequency/ceb.md` §Checks]. Mastery: recognition and recall each 8 of 10 correct on two different days, plus one productive use (typed answer, Say it or scene) judged correct. Feed proof: micro lesson for recognition, 2 recall quick checks, 3 Say-it lines and 1 Talk or Text scene naming this concept as a target.
 - **Sources:** T09 [I]; W72 [I] (map source column). Map row and description: `docs/curriculum/ceb.md` [V-doc]. Statements in this entry not tagged otherwise are [I].
 
 ### `og-indefinite-marker`
-- **Form:** *og* (KWF spelling; chat *ug*, spoken *'g*); attaches to short pronouns in speech (*kog*, *mog*).
+- **Form:** *og* (the oblique indefinite marker [V Wikipedia Cebuano grammar, en.wikipedia.org/wiki/Cebuano_grammar, read 2026-12-09]; KWF spelling; chat *ug*, spoken *'g*); attaches to short pronouns in speech (*kog*, *mog*).
 - **Use:** non-specific object of an actor-voice verb or of *ganahan*, *gusto*, *naa*/*wala*; the KWF guide prints a *ganahan … og* frame [V-doc: map, KWF 2022 §14.1].
 - **Pitfalls:** everyone: *sa* or *ang* on an indefinite object; Tagalog knowers: *ng* here.
 - **Teach and prove:** pair with `existential-naa-wala` and `pseudo-verbs-ganahan` (want/have + og-noun). Spelling *ug* accepted at A1–A2 (map grading §4). Test: choose *og* vs *sa* vs *ang* for "some X" vs "the X". Mastery: recognition and recall each 8 of 10 correct on two different days, plus one productive use (typed answer, Say it or scene) judged correct. Feed proof: micro lesson for recognition, 2 recall quick checks, 3 Say-it lines and 1 Talk or Text scene naming this concept as a target.
 - **Sources:** KWF 2022 §14 [V]; T09 [I] (map source column). Map row and description: `docs/curriculum/ceb.md` [V-doc]. Attested map forms: *ganahan* + *og* + noun (frame printed in KWF 2022 §14.1) [V]. Statements in this entry not tagged otherwise are [I].
 
 ### `personal-markers-si-ni-kang`
-- **Form:** *si* (topic), *ni* (possessor/actor), *kang* (oblique); plurals *silang* / *sila si* for "X and company".
+- **Form:** *si* (topic), *ni* (possessor/actor), *kang* (oblique) [V Wikipedia Cebuano grammar, en.wikipedia.org/wiki/Cebuano_grammar, read 2026-12-09]; plurals *silang* / *sila si* for "X and company".
 - **Use:** personal names and kin titles used as names take these instead of *ang/sa*.
 - **Pitfalls:** *ang* before a name; *sa* instead of *kang*; Tagalog *kay* for *kang*.
 - **Teach and prove:** taught with introductions and family photos. Test: marker choice for names in three roles; recognition of *sila si* for groups. Mastery: recognition and recall each 8 of 10 correct on two different days, plus one productive use (typed answer, Say it or scene) judged correct. Feed proof: micro lesson for recognition, 2 recall quick checks, 3 Say-it lines and 1 Talk or Text scene naming this concept as a target.
 - **Sources:** B&Y71 [I] (map source column). Map row and description: `docs/curriculum/ceb.md` [V-doc]. Statements in this entry not tagged otherwise are [I].
 
 ### `nominative-pronouns-ceb`
-- **Form:** full *ako, ikaw, siya, kami, kita, kamo, sila*; short *ko, ka, mi, ta, mo*; *siya* has no short form.
+- **Form:** full *ako, ikaw, siya, kami, kita, kamo, sila*; short *ko, ka, mi, ta, mo* [V Wikipedia Cebuano grammar, en.wikipedia.org/wiki/Cebuano_grammar, read 2026-12-09]; *siya* has no short form among the enclitics; Wikipedia's table lists a reduced spoken *sya* as its short form [V Wikipedia Cebuano grammar, en.wikipedia.org/wiki/Cebuano_grammar, read 2026-12-09].
 - **Use:** topic pronouns; full forms start a clause or stand alone, short forms follow the first word. *Siya* is he and she.
 - **Pitfalls:** short form clause-initially; gendered pronoun searches by en/es/fr/pt-BR/hi speakers; confusing short *mo* (you plural) with genitive *mo*.
 - **Teach and prove:** full forms first in answers, short forms with `enclitic-position-ceb`. Recognition note from A1: a known topic is often dropped altogether (zero topic) in speech, so learners must recover it from context; cross-sentence reference is built at B2 (`ellipsis-and-reference-ceb`). Test: choose full vs short by position. Mastery: recognition and recall each 8 of 10 correct on two different days, plus one productive use (typed answer, Say it or scene) judged correct. Feed proof: micro lesson for recognition, 2 recall quick checks, 3 Say-it lines and 1 Talk or Text scene naming this concept as a target.
 - **Sources:** B&Y71 [I]; T09 [I] (map source column). Map row and description: `docs/curriculum/ceb.md` [V-doc]. Statements in this entry not tagged otherwise are [I].
 
 ### `inclusive-exclusive-we-ceb`
-- **Form:** *kita/ta* (with listener), *kami/mi* (without); genitives *nato*, *namo*; *ta* also makes let's.
+- **Form:** *kita/ta* (with listener), *kami/mi* (without) [V Wikipedia Cebuano grammar, en.wikipedia.org/wiki/Cebuano_grammar, read 2026-12-09]; genitives *nato*, *namo* [V Wikipedia Cebuano grammar, en.wikipedia.org/wiki/Cebuano_grammar, read 2026-12-09]; *ta* also makes let's.
 - **Use:** every "we" must choose; choosing *kami* to a listener excludes them socially.
 - **Pitfalls:** en, es, fr, pt-BR and hi have no grammatical inclusive/exclusive split; zh-Hans has inclusive *zánmen* only in northern and colloquial use, so the split is not automatic either; learners default to *kami*.
 - **Teach and prove:** picture scenarios with the listener inside or outside the group; test by choosing the form for a described scene; production with hortative *ta*. Mastery: recognition and recall each 8 of 10 correct on two different days, plus one productive use (typed answer, Say it or scene) judged correct. Feed proof: micro lesson for recognition, 2 recall quick checks, 3 Say-it lines and 1 Talk or Text scene naming this concept as a target.
 - **Sources:** B&Y71 [I] (map source column). Map row and description: `docs/curriculum/ceb.md` [V-doc]. Statements in this entry not tagged otherwise are [I].
 
 ### `genitive-pronouns-ceb`
-- **Form:** *nako (ko), nimo (mo), niya, namo, nato, ninyo, nila*.
+- **Form:** *nako (ko), nimo (mo), niya, namo, nato, ninyo, nila* [V Wikipedia Cebuano grammar, en.wikipedia.org/wiki/Cebuano_grammar, read 2026-12-09].
 - **Use:** possessor after the noun; actor after a non-actor-voice verb (A2).
 - **Pitfalls:** using nominative *ko* where genitive *ko* is meant is invisible (same form), so learners mis-analyse; *nako* vs preposed *akong* choice.
 - **Teach and prove:** possession first, actor role at A2. Test: possessor after noun; recognise *ko* as genitive vs nominative by the verb form later. Mastery: recognition and recall each 8 of 10 correct on two different days, plus one productive use (typed answer, Say it or scene) judged correct. Feed proof: micro lesson for recognition, 2 recall quick checks, 3 Say-it lines and 1 Talk or Text scene naming this concept as a target.
 - **Sources:** B&Y71 [I] (map source column). Map row and description: `docs/curriculum/ceb.md` [V-doc]. Statements in this entry not tagged otherwise are [I].
 
 ### `linker-nga`
-- **Form:** *nga* between modifier and noun in either order; *-ng* after a vowel in speech and in fixed forms; also introduces relative clauses [V-doc: map, KWF 2022 §13.2].
+- **Form:** *nga* between modifier and noun [V Wikipedia Cebuano grammar, en.wikipedia.org/wiki/Cebuano_grammar, read 2026-12-09] in either order [I]; *-ng* after a vowel [V Wikipedia Cebuano grammar, en.wikipedia.org/wiki/Cebuano_grammar, read 2026-12-09] in speech and in fixed forms [I]; also introduces relative clauses [V-doc: map, KWF 2022 §13.2].
 - **Use:** joins adjectives, numbers-with-nouns phrases and clauses to nouns.
 - **Pitfalls:** omitting the linker (en, zh-Hans); Tagalog *na* carried over.
 - **Teach and prove:** start with adjective + noun in both orders; test by inserting the linker and recognising *-ng*. Mastery: recognition and recall each 8 of 10 correct on two different days, plus one productive use (typed answer, Say it or scene) judged correct. Feed proof: micro lesson for recognition, 2 recall quick checks, 3 Say-it lines and 1 Talk or Text scene naming this concept as a target.
@@ -144,14 +144,14 @@ file has one entry per id, in map order.
 - **Sources:** B&Y71 [I] (map source column). Map row and description: `docs/curriculum/ceb.md` [V-doc]. Attested map forms: *kiri*, *kini*, *kana*, *kadto*; *diri*, *dinhi*, *dinha*, *didto* [V, secondary: Wikipedia Cebuano grammar]. Statements in this entry not tagged otherwise are [I].
 
 ### `existential-naa-wala`
-- **Form:** *naa*/*aduna* (+ *-y* before a noun), *wala*/*walay*; *naa* + place for location.
+- **Form:** *naa*/*aduna* (+ *-y* before a noun) [V Wikipedia Cebuano grammar, en.wikipedia.org/wiki/Cebuano_grammar, read 2026-12-09], *wala*/*walay*; *naa* + place for location.
 - **Use:** there is / have / is at; *wala* is also the A1 "no, there isn't".
 - **Pitfalls:** using a verb "have"; *dili* instead of *wala* for absence.
 - **Teach and prove:** shopping and house scenes. Test: answer availability questions with the right word; locate objects with *naa*. Mastery: recognition and recall each 8 of 10 correct on two different days, plus one productive use (typed answer, Say it or scene) judged correct. Feed proof: micro lesson for recognition, 2 recall quick checks, 3 Say-it lines and 1 Talk or Text scene naming this concept as a target.
 - **Sources:** B&Y71 [I] (map source column). Map row and description: `docs/curriculum/ceb.md` [V-doc]. Statements in this entry not tagged otherwise are [I].
 
 ### `negation-dili-wala-ayaw`
-- **Form:** *dili* (predicates, future, unreal), *wala* (existence, completed actions), *ayaw* (prohibition). After *wala*: actor voice takes the not-yet-done form (*mo-*, *mag-*); object voice the dependent *-a*, locative *-i*, conveyance *i-*; a *gi-* form is also attested after *wala* [V, secondary: Wikipedia Cebuano grammar].
+- **Form:** *dili* (predicates, future, unreal), *wala* (existence, completed actions), *ayaw* (prohibition); the page lists *dili*, *wala*, *ayaw* as the negators and says negation words act as verbs [V Wikipedia Cebuano grammar, en.wikipedia.org/wiki/Cebuano_grammar, read 2026-12-09]. After *wala*: actor voice takes the not-yet-done form (*mo-*, *mag-*); object voice the dependent *-a*, locative *-i*, conveyance *i-*; a *gi-* form is also attested after *wala* [V, secondary: Wikipedia Cebuano grammar].
 - **Use:** three negators by meaning; at A1 only the actor-voice half of the *wala* rule is taught and tested (prerequisite `actor-voice-mo-ni-nag`); the non-actor half arrives with `non-actor-imperatives` at A2, which shares the dependent forms.
 - **Pitfalls:** one negator for all (en "not"); keeping *ni-/nag-* after *wala* (heard colloquially, accepted with a flag) [I]; Tagalog *hindi*, *huwag*.
 - **Teach and prove:** contrast pairs by label (dili + adjective; wala + *mo-* verb; ayaw + command). Test: choose the negator; transform an affirmative completed actor-voice action into its negative form. Mastery: recognition and recall each 8 of 10 correct on two different days, plus one productive use (typed answer, Say it or scene) judged correct. Feed proof: micro lesson for recognition, 2 recall quick checks, 3 Say-it lines and 1 Talk or Text scene naming this concept as a target.
@@ -165,7 +165,7 @@ file has one entry per id, in map order.
 - **Sources:** T09 [I] (map source column). Map row and description: `docs/curriculum/ceb.md` [V-doc]. Statements in this entry not tagged otherwise are [I].
 
 ### `actor-voice-mo-ni-nag`
-- **Form:** *mo-* (unreal: future, intended, habitual in some uses), *ni-/mi-* (completed), *nag-* (completed or under way), *mag-* (unreal of *nag-* roots).
+- **Form:** *mo-* (unreal: future, intended, habitual in some uses), *ni-/mi-* (completed), *nag-* (completed or under way), *mag-* (unreal of *nag-* roots); the affix set *mi-/ni-*, *nag-/ga-*, *mag-*, *mo-* and the statement that Cebuano marks aspect, not tense, are in [V Wikipedia Cebuano grammar, en.wikipedia.org/wiki/Cebuano_grammar, read 2026-12-09].
 - **Use:** the actor is the topic; real vs unreal, not tense. Metro Cebu *ni-* vs *mi-* frequency is open (map judgement call 2).
 - **Pitfalls:** reading *mo-* as pure future; tense markers stacked on time words; Tagalog *-um-*/*mag-* forms.
 - **Teach and prove:** teach with time words (yesterday / tomorrow) as anchors; test conjugation of the 30 most frequent roots, then free answers about yesterday and tomorrow. Mastery: recognition and recall each 8 of 10 correct on two different days, plus one productive use (typed answer, Say it or scene) judged correct. Feed proof: micro lesson for recognition, 2 recall quick checks, 3 Say-it lines and 1 Talk or Text scene naming this concept as a target.
@@ -193,7 +193,7 @@ file has one entry per id, in map order.
 - **Sources:** KWF 2022 §12 [V]; B&Y71 [I] (map source column). Map row and description: `docs/curriculum/ceb.md` [V-doc]. Attested map forms: *diin* … *gikan* with *man* (frame printed in KWF 2022 §12.2) [V]; *unsaon*, *giunsa* [I]. Statements in this entry not tagged otherwise are [I].
 
 ### `basic-particles-ceb`
-- **Form:** *na* (already/now), *pa* (still/yet/more), *lang*/*ra* (only, just), *pud*/*sad*/*usab* (also).
+- **Form:** *na* (already/now), *pa* (still/yet/more) [V Wikipedia Cebuano grammar, en.wikipedia.org/wiki/Cebuano_grammar, read 2026-12-09] (na and pa are listed among the enclitics), *lang*/*ra* (only, just), *pud*/*sad*/*usab* (also).
 - **Use:** second-position words that change meaning a lot; *usab* is the formal "also".
 - **Pitfalls:** placing them at the end like English; dropping them, which sounds abrupt.
 - **Teach and prove:** contrast with and without the particle on the same label frame; test recognition of meaning change and placement. Mastery: recognition and recall each 8 of 10 correct on two different days, plus one productive use (typed answer, Say it or scene) judged correct. Feed proof: micro lesson for recognition, 2 recall quick checks, 3 Say-it lines and 1 Talk or Text scene naming this concept as a target.
@@ -207,7 +207,7 @@ file has one entry per id, in map order.
 - **Sources:** B&Y71 [I] (map source column). Map row and description: `docs/curriculum/ceb.md` [V-doc]. Attested map forms: *pag-* + root, *ta* (let's), *dali*, *palihug* [I]; *pag-* command [V, secondary: Wikipedia Cebuano grammar]. Statements in this entry not tagged otherwise are [I].
 
 ### `numeral-ka-counting`
-- **Form:** native numeral + *ka* + noun (no classifiers).
+- **Form:** native numeral + *ka* + noun [V Wikipedia Cebuano grammar, en.wikipedia.org/wiki/Cebuano_grammar, read 2026-12-09] (no classifiers [I]).
 - **Use:** counting people, days, things; prices and clock times use other systems (`three-number-systems-ceb`).
 - **Pitfalls:** omitting *ka*; using Spanish numbers here; zh-Hans learners looking for a classifier.
 - **Teach and prove:** native 1–10 first; test counting pictured items with *ka*. Mastery: recognition and recall each 8 of 10 correct on two different days, plus one productive use (typed answer, Say it or scene) judged correct. Feed proof: micro lesson for recognition, 2 recall quick checks, 3 Say-it lines and 1 Talk or Text scene naming this concept as a target.
@@ -435,21 +435,21 @@ file has one entry per id, in map order.
 48 concepts, in map order.
 
 ### `object-voice-on-gi`
-- **Form:** *-on* (unreal), *gi-* (completed), *gina-* (under way); actor in the genitive (*nako*, *sa*, *ni*).
+- **Form:** *-on* (unreal), *gi-* (completed), *gina-* (under way) [V Wikipedia Cebuano grammar, en.wikipedia.org/wiki/Cebuano_grammar, read 2026-12-09]; actor in the genitive (*nako*, *sa*, *ni*).
 - **Use:** the definite object is the topic; the default way to talk about a specific thing done or to be done.
 - **Pitfalls:** actor voice with a definite object (all); *-in-* from Tagalog; actor left in the nominative.
 - **Teach and prove:** contrast pairs by label: actor-voice + og-object vs object-voice + ang-object. Test: voice choice for definite/indefinite objects; morpheme-level grading (map grading §3). Mastery: recognition and recall each 8 of 10 correct on two different days, plus one productive use (typed answer, Say it or scene) judged correct. Feed proof: micro lesson for recognition, 2 recall quick checks, 3 Say-it lines and 1 Talk or Text scene naming this concept as a target.
 - **Sources:** T09 [I]; BC66 [I] (map source column). Map row and description: `docs/curriculum/ceb.md` [V-doc]. Statements in this entry not tagged otherwise are [I].
 
 ### `locative-voice-an`
-- **Form:** *-an* (unreal), *gi- … -an* (completed).
+- **Form:** *-an* (unreal), *gi- … -an* (completed) [V Wikipedia Cebuano grammar, en.wikipedia.org/wiki/Cebuano_grammar, read 2026-12-09].
 - **Use:** topic is the place, the person affected or the surface (help someone, wash something's surface, visit).
 - **Pitfalls:** using *-on* for every non-actor verb.
 - **Teach and prove:** learn roots by their usual voice ("help" takes *-an*); test root + voice matching. Mastery: recognition and recall each 8 of 10 correct on two different days, plus one productive use (typed answer, Say it or scene) judged correct. Feed proof: micro lesson for recognition, 2 recall quick checks, 3 Say-it lines and 1 Talk or Text scene naming this concept as a target.
 - **Sources:** T09 [I] (map source column). Map row and description: `docs/curriculum/ceb.md` [V-doc]. Statements in this entry not tagged otherwise are [I].
 
 ### `conveyance-voice-i`
-- **Form:** *i-* (unreal), *gi-* (completed, same as object voice).
+- **Form:** *i-* (unreal), *gi-* (completed, same as object voice); *i-* and *gi-* are listed among the instrument-trigger affixes [V Wikipedia Cebuano grammar, en.wikipedia.org/wiki/Cebuano_grammar, read 2026-12-09].
 - **Use:** topic is the thing given, moved, put, cooked or said.
 - **Pitfalls:** *-on* with give/put verbs; confusing completed *gi-* across voices. One affix, three topic roles: thing moved (here), beneficiary (`benefactive-voice-ceb`), instrument (`instrumental-ipang-ceb`); plain instrument *i-* is practised here.
 - **Teach and prove:** give/put/send verbs as a set; test with picture transfers. Mastery: recognition and recall each 8 of 10 correct on two different days, plus one productive use (typed answer, Say it or scene) judged correct. Feed proof: micro lesson for recognition, 2 recall quick checks, 3 Say-it lines and 1 Talk or Text scene naming this concept as a target.
@@ -470,14 +470,14 @@ file has one entry per id, in map order.
 - **Sources:** B&Y71 [I]; frequency (judgement) (map source column). Map row and description: `docs/curriculum/ceb.md` [V-doc]. Attested map forms: *-a*, *-i*, *i-* [V, secondary: Wikipedia Cebuano grammar]. Statements in this entry not tagged otherwise are [I].
 
 ### `potentive-maka-ma`
-- **Form:** actor *maka-* (unreal) / *naka-* (completed); object *ma-* / *na-*.
+- **Form:** actor *maka-* (unreal) / *naka-* (completed); object *ma-* / *na-* [V Wikipedia Cebuano grammar, en.wikipedia.org/wiki/Cebuano_grammar, read 2026-12-09].
 - **Use:** ability, managing to, and involuntary perception (see, hear, understand).
 - **Pitfalls:** plain voice forms with perception verbs; *naka-* read as "was".
 - **Teach and prove:** perception verbs as chunks first; test "could / managed to" contrasts. Mastery: recognition and recall each 8 of 10 correct on two different days, plus one productive use (typed answer, Say it or scene) judged correct. Feed proof: micro lesson for recognition, 2 recall quick checks, 3 Say-it lines and 1 Talk or Text scene naming this concept as a target.
 - **Sources:** T09 [I]; frequency (judgement) (map source column). Map row and description: `docs/curriculum/ceb.md` [V-doc]. Statements in this entry not tagged otherwise are [I].
 
 ### `oblique-pronouns-kanako`
-- **Form:** *kanako, kanimo, kaniya, kanamo, kanato, kaninyo, kanila*.
+- **Form:** *kanako, kanimo, kaniya, kanamo, kanato, kaninyo, kanila* [V Wikipedia Cebuano grammar, en.wikipedia.org/wiki/Cebuano_grammar, read 2026-12-09].
 - **Use:** after *para*, in sa-type roles, emphatic possession.
 - **Pitfalls:** genitive *nako* after *para* (both occur; which is more frequent is open, to be settled by the caption frequency list).
 - **Teach and prove:** with `para-aron-purpose`; test pronoun set choice by role. Mastery: recognition and recall each 8 of 10 correct on two different days, plus one productive use (typed answer, Say it or scene) judged correct. Feed proof: micro lesson for recognition, 2 recall quick checks, 3 Say-it lines and 1 Talk or Text scene naming this concept as a target.
@@ -519,14 +519,14 @@ file has one entry per id, in map order.
 - **Sources:** KWF 2022 §13.2 [V]; T09 [I] (map source column). Map row and description: `docs/curriculum/ceb.md` [V-doc]. Statements in this entry not tagged otherwise are [I].
 
 ### `comparatives-mas-ceb`
-- **Form:** *mas* … *kaysa* / *sa*; superlatives *labing*, *pinaka-*; equality *parehas*, *ingon ka*.
+- **Form:** *mas* [V Wikipedia Cebuano grammar, en.wikipedia.org/wiki/Cebuano_grammar, read 2026-12-09] … *kaysa* / *sa*; superlatives *labing*, *pinaka-* [V Wikipedia Cebuano grammar, en.wikipedia.org/wiki/Cebuano_grammar, read 2026-12-09]; equality *parehas*, *ingon ka*.
 - **Use:** comparisons in shopping and description.
 - **Pitfalls:** missing linker after *labing*; Tagalog *mas … kaysa* needs no correction: *kaysa*, *kay sa* and *kaysa sa* are all accepted in Cebuano [I].
 - **Teach and prove:** compare prices/people; test all three degrees. Mastery: recognition and recall each 8 of 10 correct on two different days, plus one productive use (typed answer, Say it or scene) judged correct. Feed proof: micro lesson for recognition, 2 recall quick checks, 3 Say-it lines and 1 Talk or Text scene naming this concept as a target.
 - **Sources:** B&Y71 [I] (map source column). Map row and description: `docs/curriculum/ceb.md` [V-doc]. Statements in this entry not tagged otherwise are [I].
 
 ### `intensifiers-ceb`
-- **Form:** *kaayo* after the adjective, *grabe*/*sobra* before, English *super/very*, reduplication.
+- **Form:** *kaayo* after the adjective [V Wikipedia Cebuano grammar, en.wikipedia.org/wiki/Cebuano_grammar, read 2026-12-09], *grabe*/*sobra* before, English *super/very*, reduplication.
 - **Use:** degree; *kaayo* (chat *kaau*) is the most frequent.
 - **Pitfalls:** *kaayo* before the adjective.
 - **Teach and prove:** position drills; recognition of chat spellings. Mastery: recognition and recall each 8 of 10 correct on two different days, plus one productive use (typed answer, Say it or scene) judged correct. Feed proof: micro lesson for recognition, 2 recall quick checks, 3 Say-it lines and 1 Talk or Text scene naming this concept as a target.
@@ -796,7 +796,7 @@ file has one entry per id, in map order.
 - **Sources:** T09 [I] (map source column). Map row and description: `docs/curriculum/ceb.md` [V-doc]. Statements in this entry not tagged otherwise are [I].
 
 ### `distributive-mang`
-- **Form:** *mang-*/*nang-* with nasal assimilation (map: *mang-* + *kaon* → *mangaon*).
+- **Form:** *mang-*/*nang-* [V Wikipedia Cebuano grammar, en.wikipedia.org/wiki/Cebuano_grammar, read 2026-12-09] with nasal assimilation [V Wikipedia Cebuano grammar, en.wikipedia.org/wiki/Cebuano_grammar, read 2026-12-09] (map: *mang-* + *kaon* → *mangaon*).
 - **Use:** actions by several people or repeated; includes the everyday "let's eat".
 - **Pitfalls:** not assimilating the nasal.
 - **Teach and prove:** with `nasal-assimilation-ceb`; recognition then production. Mastery: recognition and recall each 8 of 10 correct on two different days, plus one productive use (typed answer, Say it or scene) judged correct. Feed proof: micro lesson for recognition, 2 recall quick checks, 3 Say-it lines and 1 Talk or Text scene naming this concept as a target.

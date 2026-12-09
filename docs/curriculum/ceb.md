@@ -81,13 +81,13 @@ programmes themselves were seen today, `docs/languages/ceb.md` §3]. Two notes o
 the standard:
 - Wikipedia describes the *written* standard as historically based on the Carcar–Dalaguete
   (Sialo) dialect of southern Cebu, and also names "Urban Cebuano" of Metro Cebu
-  [V, secondary]. For teaching purposes Okiri follows Metro Cebu speech and the 2022 KWF
+  [V Wikipedia Cebuano language, en.wikipedia.org/wiki/Cebuano_language, read 2026-12-09]. For teaching purposes Okiri follows Metro Cebu speech and the 2022 KWF
   spelling; the two do not conflict at the level of this map *(judgement)*.
 - **Naming.** Speakers mostly call the language *Bisaya* (also *Binisaya* and
   *Sinugbuanon*); the KWF spells it *Sebwano* in Filipino [V, secondary]. The KWF guide
   defines *Bisaya* as a person of the Visayas and *Binisaya* as the language
   [V: KWF 2022 §11]. Some speakers in Leyte and Mindanao reject "Cebuano" for their own
-  speech [V, secondary]. Okiri says **"Cebuano (Bisaya)"** in the language picker and uses
+  speech [V Wikipedia Cebuano language, en.wikipedia.org/wiki/Cebuano_language, read 2026-12-09] (the page names portions of Leyte, Northern Mindanao, Davao Region, Caraga and Zamboanga Peninsula). Okiri says **"Cebuano (Bisaya)"** in the language picker and uses
   both words in marketing *(judgement; judgement call 9)*.
 
 **Accepted for recognition, not taught for production:**
@@ -252,9 +252,9 @@ for learners who already know Tagalog, whatever their native language.
 | `ang-nominative-ceb` | grammar | Ang marks the noun the sentence is about, usually definite; mga before a noun marks plural; in speech ang often shrinks to 'y after a vowel | *ang* + common noun (label); *mga* + noun (pattern printed in KWF 2022 §13.1) [V] | `predicate-initial-ceb` | KWF 2022 [V]; T09 [I] | |
 | `sa-marker-ceb` | grammar | Sa marks a definite possessor, a definite non-topic actor, and place, direction and recipient: one marker where Tagalog splits ng and sa | noun + *sa* + possessor (order label) [I] | `ang-nominative-ceb` | T09 [I]; W72 [I] | |
 | `og-indefinite-marker` | grammar | Og (often written ug, and shortened to 'g in speech) marks an indefinite or non-specific object after an actor-voice verb or a word like ganahan | *ganahan* + *og* + noun (frame printed in KWF 2022 §14.1) [V] | `sa-marker-ceb`, `actor-voice-mo-ni-nag` | KWF 2022 §14 [V]; T09 [I] | |
-| `personal-markers-si-ni-kang` | grammar | The markers used with personal names: si (topic), ni (possessor or actor), kang (sa-type), and plural forms with sila si | *si*, *ni*, *kang* + personal name (label) [I] | `ang-nominative-ceb`, `sa-marker-ceb` | B&Y71 [I] | |
+| `personal-markers-si-ni-kang` | grammar | The markers used with personal names: si (topic), ni (possessor or actor), kang (sa-type), and plural forms with sila si | *si*, *ni*, *kang* + personal name (label) [V Wikipedia Cebuano grammar, en.wikipedia.org/wiki/Cebuano_grammar, read 2026-12-09] | `ang-nominative-ceb`, `sa-marker-ceb` | B&Y71 [I] | |
 | `nominative-pronouns-ceb` | grammar | Ako (ko), ikaw (ka), siya, kami (mi), kita (ta), kamo (mo), sila: full forms start a sentence and short forms follow the first word; siya for he and she alike | — | `predicate-initial-ceb` | B&Y71 [I]; T09 [I] | |
-| `inclusive-exclusive-we-ceb` | grammar | Two words for we: kita (ta) includes the listener and kami (mi) excludes them, with the matching nato and namo; ta also makes let's | *kita*/*ta*, *kami*/*mi*, *nato*, *namo* [I] | `nominative-pronouns-ceb` | B&Y71 [I] | |
+| `inclusive-exclusive-we-ceb` | grammar | Two words for we: kita (ta) includes the listener and kami (mi) excludes them, with the matching nato and namo; ta also makes let's | *kita*/*ta*, *kami*/*mi*, *nato*, *namo* [V Wikipedia Cebuano grammar, en.wikipedia.org/wiki/Cebuano_grammar, read 2026-12-09] | `nominative-pronouns-ceb` | B&Y71 [I] | |
 | `genitive-pronouns-ceb` | grammar | Nako (ko), nimo (mo), niya, namo, nato, ninyo, nila: possessors after the noun and non-topic actors after the verb | — | `nominative-pronouns-ceb`, `sa-marker-ceb` | B&Y71 [I] | |
 | `linker-nga` | grammar | Nga joins a modifier and a noun in either order and introduces relative clauses; after a vowel it often shortens to -ng | adjective + *nga* + noun, either order (label) [I] | `predicate-initial-ceb` | KWF 2022 §13.2 [V]; T09 [I] | |
 | `preposed-possessives-ceb` | grammar | Akong, imong, iyang, among, atong, inyong, ilang before the noun: the everyday way to say my, your, his or her | *akong* + noun (label) [I] | `genitive-pronouns-ceb`, `linker-nga` | B&Y71 [I]; frequency (judgement) | |
@@ -270,7 +270,7 @@ for learners who already know Tagalog, whatever their native language.
 | `question-words-ceb` | grammar | Unsa, kinsa, kanus-a, ngano, pila, tagpila, unsaon (how, not yet done) and giunsa (how, done), kumusta, and three words for where: asa (going to), diin (done or came from), hain (where something is now); man after the question word in spoken questions, as a chunk | *diin* … *gikan* with *man* (frame printed in KWF 2022 §12.2) [V]; *unsaon*, *giunsa* [I] | `predicate-initial-ceb` | KWF 2022 §12 [V]; B&Y71 [I] | |
 | `basic-particles-ceb` | grammar | The first particles: na (already, now), pa (still, yet, more), lang or ra (only, just) and pud, sad or usab (also) | *na*, *pa*, *lang*, *ra*, *pud* [I] | `enclitic-position-ceb` | B&Y71 [I]; frequency (judgement) | |
 | `imperatives-ceb` | grammar | Commands with the bare root and ka or mo, pag- commands from mag- verbs, let's with ta, dali for come on, and palihug for please | *pag-* + root, *ta* (let's), *dali*, *palihug* [I]; *pag-* command [V, secondary: Wikipedia Cebuano grammar] | `actor-voice-mo-ni-nag`, `inclusive-exclusive-we-ceb` | B&Y71 [I] | |
-| `numeral-ka-counting` | grammar | A native number joins a counted noun with ka (two people, three days); prices and clock times often use other number systems | numeral + *ka* + noun (label) [I] | `numbers-time` | B&Y71 [I] | |
+| `numeral-ka-counting` | grammar | A native number joins a counted noun with ka (two people, three days); prices and clock times often use other number systems | numeral + *ka* + noun (label) [V Wikipedia Cebuano grammar, en.wikipedia.org/wiki/Cebuano_grammar, read 2026-12-09] | `numbers-time` | B&Y71 [I] | |
 | `spatial-nouns-motion-ceb` | grammar | Position words used as nouns after sa and joined with sa or nga (on top of, under, inside, outside, in front of, behind, beside), and the motion words of going, coming and coming from (adto, anhi, gikan, ngadto, padulong) | *ibabaw*, *ilalom*, *sulod*, *gawas*, *atubangan*, *luyo*, *tupad*; *gikan*, *ngadto* [I] | `sa-marker-ceb`, `demonstratives-ceb` | B&Y71 [I]; W72 [I] | |
 | `everyday-vocab` | vocabulary | Core high-frequency words for people, objects and daily life, including the English words natives use for them | — | — | CEFR (shared id); frequency list | |
 | `numbers-time` | vocabulary | Native Cebuano numbers, how to say a price and a date, and telling the time | — | — | CEFR (shared id); [I] | |
@@ -611,7 +611,7 @@ The list is built from real speech:
 
 It is built the way `lingala-frequency.md` built Lingala's, and checked against FineWeb-2
 `ceb_Latn` web text **after** removing bot-generated encyclopaedia text (Cebuano Wikipedia's
-6.1 million articles were almost all created by bots [V, secondary]; see `ceb.md` §2).
+6.1 million articles were mostly created by bots, Lsjbot from December 2012, about 99 % of the first 1.4 million [V Wikipedia Cebuano Wikipedia, en.wikipedia.org/wiki/Cebuano_Wikipedia, read 2026-12-09]; see `ceb.md` §2).
 
 | Level | Receptive target (cumulative lemmas) | Main domains added |
 |---|---|---|
@@ -910,7 +910,7 @@ adding a second Philippine language, and Tagalog speakers moving to Cebu or Dava
   speakers, dialects, the Sialo standard, vowels, stress, naming, Bislish and Davao mixing
   [V, secondary].
 - **Wikipedia, "Cebuano Wikipedia"** (https://en.wikipedia.org/wiki/Cebuano_Wikipedia):
-  6,116,383 articles, nearly all created by bots, Lsjbot from December 2012 [V, secondary].
+  6,116,371 articles on the page read 2026-12-09 (the live counter moves; the earlier figure was 6,116,383); most articles were made by automated programs, "most notably Sverker Johansson's Lsjbot", which began in December 2012, and about 99 % of the 1.4 million articles of end 2015 were bot-made [V Wikipedia Cebuano Wikipedia, en.wikipedia.org/wiki/Cebuano_Wikipedia, read 2026-12-09].
 - **Superbalita Cebu** headlines (https://www.sunstar.com.ph/superbalita-cebu), for the
   *gipadakop* headline form.
 - **Azure Speech language support** (no `ceb-PH` pronunciation assessment):

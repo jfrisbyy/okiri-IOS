@@ -151,14 +151,21 @@ fast path (judgement call 8).
 
 **Reference descriptions.**
 - **HSK 3.0:** *Chinese Proficiency Grading Standards for International Chinese Language
-  Education* (国际中文教育中文水平等级标准, GF 0025-2021), Ministry of Education of the PRC and the
-  Center for Language Education and Cooperation, 2021 [I for the bibliographic details]. Nine
-  levels in three bands. Read today in the `hsk30` dataset [V]:
+  Education* (国际中文教育中文水平等级标准, GF 0025-2021), issued by the Ministry of Education of the PRC and the National Language
+  Commission (published 2021-03-24, in force 2021-07-01), proposed and drafted by the Center for
+  Language Education and Cooperation (教育部中外语言交流合作中心) [V GF 0025-2021 scanned PDF, www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf, read 2026-12-09]. Three stages and nine
+  levels. Read today in the `hsk30` dataset [V]:
   - words, cumulative: 500, 1,272, 2,245, 3,245, 4,316, 5,456 for levels 1–6, and 11,092 with
     levels 7–9 [M];
   - characters: 300 new per level for levels 1–6 (1,800), then 1,200 more for 7–9 (3,000) [M];
   - handwriting: 1,200 characters in three writing bands of 300, 400 and 500 [M];
-  - grammar points per level: 48, 82, 81, 76, 71, 67, and 148 for 7–9 [M].
+  - grammar points per level: 48, 82, 81, 76, 71, 67, and 148 for 7–9 [M]: **corrected 9 Dec 2026
+    against the standard's own table, which gives 48, 81, 81, 76, 71, 67 and 148 (572 in all; level 2
+    cumulative 129) [V GF 0025-2021 scanned PDF, www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf, read 2026-12-09]**. The `hsk30-grammar.csv` dataset holds 573 rows, one more at level 2
+    [V hsk30-grammar.csv, https://github.com/ivankra/hsk30, read 2026-12-09]; the concepts keep the dataset's levels, so the standard and the dataset differ by one
+    level-2 point that this map does not identify.
+  - syllables per level, new/cumulative: 269; 199/468; 140/608; 116/724; 98/822; 86/908; 202/1,110 for 7–9
+    [V GF 0025-2021 scanned PDF, www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf, read 2026-12-09].
 - **No official CEFR alignment** for HSK 3.0 is used here. I map level 1 to A1, levels 2–3 to
   A2 (level 3 partly B1), level 4 to B1, levels 5–6 to B2, and levels 7–9 to C1–C2
   *(judgement)*; teachers' associations in Europe have long argued that HSK levels sit lower on
@@ -282,7 +289,7 @@ every character is met inside a real high-frequency word.
 | `script-pinyin-spelling-rules` | pronunciation | y and w at the start of a syllable, ü written u after j q x y, the short forms iu ui un, the apostrophe between syllables, and which vowel carries the tone mark | yī, wǔ, qù, liù, Xī'ān [I] | `script-pinyin-initials`, `script-pinyin-finals` | Basic rules of Hanyu Pinyin orthography (GB/T 16159) [I] |
 | `script-basic-strokes` | pronunciation | The horizontal, vertical, left-falling, right-falling, dot and rising strokes and the turning and hook strokes built from them; every character is made of these | 一 丨 丿 丶 乙 [I] | `script-how-chinese-writing-works` | Stroke data (brief §E.6) [V]; standard stroke names [I] |
 | `script-stroke-order-rules` | pronunciation | Top before bottom, left before right, horizontal before vertical, outside before inside, close the box last, centre before the sides; mainland stroke order | 十, 口, 国, 小 [I] | `script-basic-strokes` | Make Me a Hanzi follows PRC stroke order [V] |
-| `script-components-and-radicals` | pronunciation | The 50 or so most frequent components, many with a meaning hint (person, mouth, water, hand, speech, grass, heart), and the idea that most characters pair a meaning part with a sound part | 亻 口 氵 扌 讠 艹 忄 [I] | `script-basic-strokes` | Unihan radical-stroke data [I]; Make Me a Hanzi decompositions [I] |
+| `script-components-and-radicals` | pronunciation | The 50 or so most frequent components, many with a meaning hint (person, mouth, water, hand, speech, grass, heart), and the idea that most characters pair a meaning part with a sound part | 亻 口 氵 扌 讠 艹 忄 [I] | `script-basic-strokes` | Unihan radical-stroke data [I]; Make Me a Hanzi decompositions [V Make Me a Hanzi README, https://github.com/skishore/makemeahanzi, read 2026-12-09] |
 | `script-confusable-characters` | pronunciation | Look-alike sets drilled side by side once their members are known: shapes that differ by one stroke, its length or its position | 人/入/八, 大/太/犬, 己/已, 土/士, 日/目/白, 买/卖 [I] | `script-hanzi-core-100` | Confusability sets (judgement) |
 | `script-words-without-spaces` | pronunciation | Reading a line as words, not characters: two-character words, names, numbers with measure words; tap-to-read shows the word boundaries the segmenter found | 我们/学校, 一个/朋友 [I] | `script-hanzi-core-100` | Okiri segmenter (brief §E.1) [I] |
 | `script-punctuation-and-layout` | pronunciation | Full-width punctuation, the hollow full stop, the enumeration comma and the title marks; mainland text runs left to right in rows; vertical text is met later and only for recognition | 。，、？！“”《》 [I] | `script-how-chinese-writing-works` | GB/T 15834 punctuation standard [I] |
@@ -395,7 +402,7 @@ every character is met inside a real high-frequency word.
 | `tone-pairs` | pronunciation | The 20 tone combinations of two-syllable words, practised as units because words are heard that way | 北京, 中国, 学生 [I] | `four-tones`, `third-tone-sandhi` | Duanmu 2007 [I] |
 | `neutral-tone-in-words` | pronunciation | Pairs whose meaning depends on a neutral second syllable, and the common words natives say with a neutral tone | 东西 dōngxi/dōngxī [I] | `neutral-tone` | Duanmu 2007 [I] |
 | `script-polyphonic-characters` | pronunciation | The frequent characters read differently by word, taught word by word, never as lists | 了 le/liǎo, 行 xíng/háng, 长 cháng/zhǎng, 还 hái/huán [I] | `script-reading-fluency` | Okiri polyphone list from pypinyin and g2pW (brief §E.2) [I] |
-| `script-phonetic-series` | pronunciation | Families of characters that share a sound component, as a memory aid and a guess for unknown characters; the hint is often only approximate | 青 清 请 情 晴; 马 妈 吗 骂 [I] | `script-components-and-radicals`, `hanzi-set-a2` | Make Me a Hanzi phonetic hints [I] |
+| `script-phonetic-series` | pronunciation | Families of characters that share a sound component, as a memory aid and a guess for unknown characters; the hint is often only approximate | 青 清 请 情 晴; 马 妈 吗 骂 [I] | `script-components-and-radicals`, `hanzi-set-a2` | Make Me a Hanzi phonetic hints [V Make Me a Hanzi README, https://github.com/skishore/makemeahanzi, read 2026-12-09] |
 | `erhua-recognition` | pronunciation | The r-colouring heard in Beijing and northern speech; a few words with -r are standard (一点儿, 哪儿, 玩儿) and taught with their southern equivalents; heavy erhua is recognised, not taught | 哪儿/哪里, 一点儿 [I] | `four-tones` | HSK3 suffix -儿 G-L3 [V]; usage (judgement) |
 | `sentence-intonation-and-tones` | pronunciation | Tones keep their shape while a whole sentence rises, falls, speeds up or slows down; a rising echo question without 吗; emotion carried by particles and pitch range | statement + rise (no 吗) [I] | `tone-pairs` | Chao 1968 [I]; Xu 1999 on tone and intonation [I] |
 | `everyday-connectors` | phrasing | 然后 (said constantly as a filler too), 所以, 但是, 可是, 而且, 不过 at the start of a sentence | — | `because-although`, `sequence-xian-ranhou` | CEFR (shared id) |
@@ -784,8 +791,8 @@ A short summary. The full notes (IPA inventory with its source, sound and spelli
 connected speech, varieties, one entry per pronunciation concept and the speech-technology
 notes) are in `docs/curriculum/phonology/zh.md` (STANDARD §2.3).
 
-**Syllables.** About 400 toneless syllables and about 1,300 with tones [I]; HSK 3.0 is reported to list 1,110
-syllables across all levels [I]. Every syllable is (initial) + final + tone. Okiri teaches the
+**Syllables.** About 400 toneless syllables and about 1,300 with tones [V Wikipedia "Standard Chinese phonology", https://en.wikipedia.org/wiki/Standard_Chinese_phonology, read 2026-12-09]; HSK 3.0 lists 1,110
+syllables across all levels [V GF 0025-2021 scanned PDF, www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf, read 2026-12-09]. Every syllable is (initial) + final + tone. Okiri teaches the
 syllable inventory through words, never as a chart drill alone.
 
 **Tones** [I]:
@@ -1018,6 +1025,8 @@ and Sino-xenic vocabulary: strong positive transfer for reading, false friends o
   https://www.ugent.be/pp/experimentele-psychologie/en/research/documents/subtlexch
   (`SUBTLEX-CH-CHR`, 5,936 characters, 46,841,097 tokens; coverage computed [M]). The page asks
   researchers to cite the paper; it gives no commercial licence.
+- **GF 0025-2021** (HSK 3.0 standard), the Ministry of Education's scanned PDF (no text layer; cover, foreword and the quantitative table on pages 1-2 read as page images 9 Dec 2026): http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf (page: http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/t20210329_523304.html, unreachable 9 Dec 2026, HTTP 503/timeout).
+- **Lee & Zee (2003)**, "Standard Chinese (Beijing)", JIPA 33(1): 109-112, read 9 Dec 2026: https://doi.org/10.1017/S0025100303001208
 - **Make Me a Hanzi** README and COPYING (PRC stroke order; graphics under the Arphic Public
   License, dictionary under LGPL-3.0+): https://github.com/skishore/makemeahanzi
 - **Azure Speech language support** (zh-CN, zh-TW, zh-CN-sichuan, zh-CN-shandong locales):

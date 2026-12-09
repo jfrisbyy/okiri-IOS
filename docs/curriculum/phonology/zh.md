@@ -1,7 +1,7 @@
 ```gate
 language: zh
 variety: Standard Mandarin (普通话) as spoken in mainland China (map header); Taiwan, Singapore and southern Mandarin recognised from B1, never marked wrong
-inventory_source: Wikipedia, "Standard Chinese phonology" (raw wikitext read 9 Dec 2026), which adapts its tables from Lee & Zee (2003), "Standard Chinese (Beijing)", JIPA Illustrations of the IPA, with Duanmu (2000, 2007) and Lin (2007) [V, secondary; the primaries were not opened]
+inventory_source: Wikipedia, "Standard Chinese phonology" (raw wikitext read 9 Dec 2026), which adapts its tables from Lee & Zee (2003), "Standard Chinese (Beijing)", JIPA Illustrations of the IPA, with Duanmu (2000, 2007) and Lin (2007) [V, secondary; Lee & Zee 2003 opened and read 2026-12-09, Duanmu and Lin not opened]
 pronunciation_concepts: 36
 written_by: session 8 migration agent 2026-12-09, from the interim notes §3 (author and resolver, 9 Dec 2026) and the 36 pronunciation blocks
 ```
@@ -22,7 +22,7 @@ Post-migration check). AI only: no native speaker or phonetician checked this fi
 phonology" (https://en.wikipedia.org/wiki/Standard_Chinese_phonology, raw wikitext read
 9 December 2026), which cites Lee & Zee (2003) in the *Journal of the International Phonetic
 Association* (the Illustration of the IPA for Standard Chinese), Duanmu (2000, 2007) and
-Lin (2007) [V, secondary]. Those primaries were not opened. Everything else is [I] (the writer's
+Lin (2007) [V, secondary]. The Lee & Zee illustration itself was opened and read on 9 December 2026 (four pages, https://doi.org/10.1017/S0025100303001208, PDF from cambridge.org), and is cited as [V Lee & Zee 2003 JIPA 33(1) 109-112, https://doi.org/10.1017/S0025100303001208, read 2026-12-09] where it supports a line; Duanmu and Lin were not opened. Everything else is [I] (the writer's
 knowledge) or [V-doc] (a named Okiri document). No Chinese sentences: syllables, single words
 and labels only.
 
@@ -50,7 +50,10 @@ treat them as allophones; pinyin and teaching treat them as a series of their ow
 Main allophones: unaspirated stops and affricates may be voiced in weak (neutral-tone)
 syllables; h ranges [h ~ x]; r is described as a fricative [ʐ] or an approximant [ɻ]; final -n
 may assimilate in fast speech; the retroflexes are apical (post-alveolar) rather than subapical
-[V, secondary]. Glides [j], [w], [ɥ] are allophones of i, u, ü (pinyin y-, w-, yu-).
+[V, secondary]. Lee & Zee's table classes zh ch sh r as post-alveolar (apical), the r as an approximant, and their Note 1 says
+their Beijing speakers' palatographic data show "no retroflex sounds"; "retroflex" here is the pinyin and teaching label [V Lee & Zee 2003 JIPA 33(1) 109-112, https://doi.org/10.1017/S0025100303001208, read 2026-12-09].
+The same illustration states that [tɕ tɕʰ ɕ] occur only before [i] or [y], [ŋ] only in syllable-final position, [m] only
+syllable-initially, and that voiceless syllable-initial obstruents often become voiced when the rhyme has the neutral tone [V Lee & Zee 2003 JIPA 33(1) 109-112, https://doi.org/10.1017/S0025100303001208, read 2026-12-09]. Glides [j], [w], [ɥ] are allophones of i, u, ü (pinyin y-, w-, yu-).
 
 **Vowels and finals.** Source: the same article's five-vowel analysis after Duanmu (2000) and
 Lin (2007) [V, secondary]; values of e and ian match the reviewed notes (review A11).
@@ -76,6 +79,8 @@ five-level Chao scale.
 | 3 | ǎ | 214 dipping in isolation; low 21 before other tones | the rise is often small in modern speech |
 | 4 | à | 51 high falling | |
 | neutral | a | pitch set by the preceding tone | short, unstressed (weak) syllables |
+
+Lee & Zee describe the four citation tones as high level, mid-to-high rising, mid-to-low-to-mid dipping and high-to-low falling; in compounds the dipping tone becomes rising before another dipping tone and a half-low tone before tones 1, 2, 4 or the neutral tone; any tone may lose its citation form and become neutral, and the neutral tone's pitch depends mainly on the preceding tone [V Lee & Zee 2003 JIPA 33(1) 109-112, https://doi.org/10.1017/S0025100303001208, read 2026-12-09]. The numeric contours above are Wikipedia's Chao values, not Lee & Zee's.
 
 ## Sound and spelling
 
@@ -105,7 +110,7 @@ five-level Chao scale.
 - **Sandhi:** 3 + 3 → 2 + 3, regrouped by phrase in longer runs (`third-tone-sandhi`); 不 bú
   before tone 4; 一 yí before tone 4, yì before tones 1–3, yī when counting, in ordinals and
   finally; both neutral inside A-not-A, V一V and potential complements (`yi-bu-tone-changes`,
-  review A10) [V, secondary for the basic rules; the neutral-tone cases [I]].
+  review A10) [V Wikipedia "Standard Chinese phonology", https://en.wikipedia.org/wiki/Standard_Chinese_phonology, read 2026-12-09] for the basic rules and for the neutral 不 in A-not-A and neutral 一 between reduplicated words; the potential-complement case [I].
 - **Stress and rhythm:** full and weak syllables contrast; many compounds are strong–weak;
   contrastive stress and duration mark emphasis with tones kept (`prosody-and-stress-zh`) [I].
 - **Intonation:** questions are marked by particles (吗, 呢, 吧), question words and A-not-A,
@@ -123,7 +128,7 @@ five-level Chao scale.
 - **Merged syllables** in frequent words (我们 → wǒm, 这样 → zhàng type, 不知道 reduced)
   (`connected-speech-reductions`, recognition only) [I].
 - **Assimilation** of -n and -ng before labials in fast speech [V, secondary].
-- **Third-tone chains** regroup by phrase [I]; **erhua** in northern speech
+- **Third-tone chains** regroup by phrase [V Wikipedia "Standard Chinese phonology", https://en.wikipedia.org/wiki/Standard_Chinese_phonology, read 2026-12-09] ("may depend on word boundaries, stress, and dialectal variations"); **erhua** in northern speech
   (`erhua-recognition`); **啊** takes variants after the preceding sound (呀, 哇, 哪) [V,
   secondary for the variant table].
 
@@ -181,7 +186,7 @@ decision D8).
 - **Common errors:** en: q read as k, x as ks, c as k; pt-BR: x as [ʃ] (close) and q wrong; fr: j as French j; es: j as [x].
 - **Minimal pairs:** zhī/zī/jī (知/资/鸡), chū/cū/qū (出/粗/区), shī/sī/xī (诗/丝/西), bā/pā (八/趴) [I].
 - **Scoring:** listen-and-choose (transcript-free); spoken items scored later by the audio scorer. Transcript matching (owner decision D8) cannot catch tone, aspiration, apical vowels, sandhi or erhua when the recogniser outputs the intended word; it can only catch an error that yields another word the recogniser prefers [V-doc: map § Pronunciation inventory notes].
-- **Sources:** map row (`docs/curriculum/zh.md` [V-doc]), whose source cell reads: Hanyu Pinyin scheme (1958) [I]; HSK3 syllable list, 269 syllables at level 1 [I]; notes entry `docs/curriculum/notes/zh.md` [V-doc]; inventory above (Wikipedia, "Standard Chinese phonology", read 9 Dec 2026 [V, secondary]); the rest from Duanmu (2007) and the writer's knowledge [I].
+- **Sources:** map row (`docs/curriculum/zh.md` [V-doc]), whose source cell reads: Hanyu Pinyin scheme (1958) [I]; HSK3 syllable list, 269 syllables at level 1 [V GF 0025-2021 scanned PDF, www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf, read 2026-12-09]; notes entry `docs/curriculum/notes/zh.md` [V-doc]; inventory above (Wikipedia, "Standard Chinese phonology", read 9 Dec 2026 [V, secondary]); the rest from Duanmu (2007) and the writer's knowledge [I].
 
 ### `script-pinyin-finals`
 *A1 · pronunciation*
@@ -229,7 +234,7 @@ decision D8).
 - **Common errors:** treating every component as meaningful; simplified/traditional component pairs (讠/言) unknown.
 - **Minimal pairs:** Not a sound contrast: component pairs with different meaning hints, 氵/冫 (water/ice), 亻/彳 [I].
 - **Scoring:** component recognition and meaning-hint matching. Transcript matching (owner decision D8) cannot catch tone, aspiration, apical vowels, sandhi or erhua when the recogniser outputs the intended word; it can only catch an error that yields another word the recogniser prefers [V-doc: map § Pronunciation inventory notes].
-- **Sources:** map row (`docs/curriculum/zh.md` [V-doc]), whose source cell reads: Unihan radical-stroke data [I]; Make Me a Hanzi decompositions [I]; notes entry `docs/curriculum/notes/zh.md` [V-doc]; inventory above (Wikipedia, "Standard Chinese phonology", read 9 Dec 2026 [V, secondary]); the rest from Duanmu (2007) and the writer's knowledge [I].
+- **Sources:** map row (`docs/curriculum/zh.md` [V-doc]), whose source cell reads: Unihan radical-stroke data [I]; Make Me a Hanzi decompositions [V Make Me a Hanzi README, https://github.com/skishore/makemeahanzi, read 2026-12-09]; notes entry `docs/curriculum/notes/zh.md` [V-doc]; inventory above (Wikipedia, "Standard Chinese phonology", read 9 Dec 2026 [V, secondary]); the rest from Duanmu (2007) and the writer's knowledge [I].
 
 ### `script-confusable-characters`
 *A1 · pronunciation*
@@ -381,7 +386,7 @@ decision D8).
 - **Common errors:** overgeneralising the hint (tone and initial often differ).
 - **Minimal pairs:** Series members differing by tone or initial: 青 qīng, 请 qǐng, 情 qíng, 精 jīng [I].
 - **Scoring:** recognition and guess items. Transcript matching (owner decision D8) cannot catch tone, aspiration, apical vowels, sandhi or erhua when the recogniser outputs the intended word; it can only catch an error that yields another word the recogniser prefers [V-doc: map § Pronunciation inventory notes].
-- **Sources:** map row (`docs/curriculum/zh.md` [V-doc]), whose source cell reads: Make Me a Hanzi phonetic hints [I]; notes entry `docs/curriculum/notes/zh.md` [V-doc]; inventory above (Wikipedia, "Standard Chinese phonology", read 9 Dec 2026 [V, secondary]); the rest from Duanmu (2007) and the writer's knowledge [I].
+- **Sources:** map row (`docs/curriculum/zh.md` [V-doc]), whose source cell reads: Make Me a Hanzi phonetic hints [V Make Me a Hanzi README, https://github.com/skishore/makemeahanzi, read 2026-12-09]; notes entry `docs/curriculum/notes/zh.md` [V-doc]; inventory above (Wikipedia, "Standard Chinese phonology", read 9 Dec 2026 [V, secondary]); the rest from Duanmu (2007) and the writer's knowledge [I].
 
 ### `erhua-recognition`
 *A2 · pronunciation*

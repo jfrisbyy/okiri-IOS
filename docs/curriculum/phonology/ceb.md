@@ -20,7 +20,7 @@ single citation forms; none is a sentence.
 **Vowels** (source: KWF 2022 §1.1 [V-doc: map, read 8 Dec 2026]; Wikipedia "Cebuano
 language" [V, secondary]; allophone detail [I]). Five vowel letters over a historical
 three-vowel system. In native words [e] and [o] are mostly variants of /i/ and /u/; loans keep
-five distinct vowels. Unstressed vowels stay full: no reduction to schwa.
+five distinct vowels. Unstressed vowels stay full: no reduction to schwa [I]. Wikipedia: five vowel phonemes /a ɛ i o u/ (loan e written ⟨e⟩ is given as /ɛ/ there), three before Spanish contact, ⟨o⟩/⟨u⟩ and ⟨e⟩/⟨i⟩ "can be freely switched", four diphthongs /aj uj aw iw/ [V Wikipedia Cebuano language, en.wikipedia.org/wiki/Cebuano_language, read 2026-12-09].
 
 | | Front | Central | Back |
 |---|---|---|---|
@@ -29,13 +29,14 @@ five distinct vowels. Unstressed vowels stay full: no reduction to schwa.
 | Loans only | /e/ | | /o/ |
 
 **Consonants** (source: map "Pronunciation inventory notes" [V-doc]; the glottal hyphen and
-*ng* as one letter from KWF 2022 §1.1, §6, §7.1 [V-doc: map]; the rest [I]).
+*ng* as one letter from KWF 2022 §1.1, §6, §7.1 [V-doc: map]; the stop, nasal, fricative, tap/lateral and approximant inventory, unaspirated stops, word-initial /ŋ/ and the loan letters c f j q v x z [V Wikipedia Cebuano language, en.wikipedia.org/wiki/Cebuano_language, read 2026-12-09]; the postalveolar affricate /dʒ/ (⟨j, dy⟩, as in *dyip*) is listed as a phoneme by the same page; the rest [I]).
 
 | | Labial | Alveolar | Palatal | Velar | Glottal |
 |---|---|---|---|---|---|
 | Stops (unaspirated) | p b | t d | | k g | ʔ |
 | Nasals | m | n | | ŋ (also word-initial) | |
 | Fricatives | (f v, loans) | s (z, loans) | | | h |
+| Affricate | | | dʒ (⟨j, dy⟩, loans) | | |
 | Tap / lateral | | ɾ, l | | | |
 | Approximants | w | | j (Boholano [dʒ] [V, secondary]) | | |
 
@@ -72,7 +73,7 @@ voice; for affixed forms, the root and where stress moved *(judgement)*.
 
 ## Prosody
 
-- **Word stress:** lexical and contrastive, often penultimate or final; KWF pair *dápit*
+- **Word stress:** lexical and contrastive [V Wikipedia Cebuano language, en.wikipedia.org/wiki/Cebuano_language, read 2026-12-09], penultimate when that syllable is closed, penultimate or final when it is open [V Wikipedia Cebuano language, en.wikipedia.org/wiki/Cebuano_language, read 2026-12-09]; KWF pair *dápit*
   'invite' vs *dapìt* 'place' [V-doc: map, KWF 2022 §9] (`stress-ceb`).
 - **Rhythm:** syllable-timed [I].
 - **Tone:** none [I]; learners from tonal languages must not put pitch on every syllable.

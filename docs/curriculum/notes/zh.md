@@ -36,7 +36,7 @@ at C2.
 
 **What was verified (9 December 2026):**
 - The map validates: 257 concepts, "OK" from `validate.py` [V computed, `docs/curriculum/zh.md`].
-- The HSK 3.0 grammar list (`hsk30-grammar.csv`, 624 rows) and word list (`hsk30.csv`, 11,092
+- The HSK 3.0 grammar list (`hsk30-grammar.csv`, 573 rows; corrected 9 Dec 2026 from 624, which was the file's physical line count: its multi-line fields give 573 records [V hsk30-grammar.csv, https://github.com/ivankra/hsk30, read 2026-12-09], against 572 points in the standard's own table [V GF 0025-2021 scanned PDF, www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf, read 2026-12-09]) and word list (`hsk30.csv`, 11,092
   rows) in the MIT-licensed `hsk30` dataset were downloaded by the author and re-downloaded by
   the resolver; the HSK levels cited in entries were looked up in them [V].
 - The licences and measurements of the frequency sources are in `docs/curriculum/frequency/zh.md`.
@@ -101,7 +101,7 @@ asks them for recall and they cannot be mastered.
 - **Use:** Pinyin is the reading aid on every card and caption until characters are proved, so the initials must be read as Mandarin sounds, not native letter values.
 - **Pitfalls:** en: q read as k, x as ks, c as k; pt-BR: x as [ʃ] (close) and q wrong; fr: j as French j; es: j as [x].
 - **Teach and prove:** sound first, letter second; minimal-pair families by place (j/zh/z, q/ch/c, x/sh/s). Mastery: 9 of 10 in initial-identification items. Profile: S. Scoring today: listen-and-choose (transcript-free); spoken items scored later by the audio scorer.
-- **Sources:** map row (`docs/curriculum/zh.md` [V-doc]), whose source cell reads: Hanyu Pinyin scheme (1958) [I]; HSK3 syllable list, 269 syllables at level 1 [I]; `docs/curriculum/phonology/zh.md` (inventory and concept entry) [V-doc]; sound claims from Duanmu (2007) and the writer's knowledge, not opened [I].
+- **Sources:** map row (`docs/curriculum/zh.md` [V-doc]), whose source cell reads: Hanyu Pinyin scheme (1958) [I]; HSK3 syllable list, 269 syllables at level 1 [V GF 0025-2021 scanned PDF, www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf, read 2026-12-09]; `docs/curriculum/phonology/zh.md` (inventory and concept entry) [V-doc]; sound claims from Duanmu (2007) and the writer's knowledge, not opened [I].
 
 ### `script-pinyin-finals`
 *A1 · pronunciation*
@@ -149,7 +149,7 @@ asks them for recall and they cannot be mastered.
 - **Use:** Components are the memory hooks and the dictionary index; the meaning part narrows a guess, the sound part hints at a reading.
 - **Pitfalls:** treating every component as meaningful; simplified/traditional component pairs (讠/言) unknown.
 - **Teach and prove:** component cards linked to the next batch of characters; tracing one round. Mastery: names the meaning hint of 30 components. Profile: S. Scoring today: component recognition and meaning-hint matching.
-- **Sources:** map row (`docs/curriculum/zh.md` [V-doc]), whose source cell reads: Unihan radical-stroke data [I]; Make Me a Hanzi decompositions [I]; `docs/curriculum/phonology/zh.md` (inventory and concept entry) [V-doc]; sound claims from Duanmu (2007) and the writer's knowledge, not opened [I].
+- **Sources:** map row (`docs/curriculum/zh.md` [V-doc]), whose source cell reads: Unihan radical-stroke data [I]; Make Me a Hanzi decompositions [V Make Me a Hanzi README, https://github.com/skishore/makemeahanzi, read 2026-12-09]; `docs/curriculum/phonology/zh.md` (inventory and concept entry) [V-doc]; sound claims from Duanmu (2007) and the writer's knowledge, not opened [I].
 
 ### `script-first-characters`
 *A1 · vocabulary*
@@ -993,7 +993,7 @@ asks them for recall and they cannot be mastered.
 - **Use:** Sound components give a partial hint for reading unknown characters from A2 on; the hint is approximate.
 - **Pitfalls:** overgeneralising the hint (tone and initial often differ).
 - **Teach and prove:** family cards after the members are known. Mastery: uses series to guess reading in 6 of 10. Profile: S. Scoring today: recognition and guess items.
-- **Sources:** map row (`docs/curriculum/zh.md` [V-doc]), whose source cell reads: Make Me a Hanzi phonetic hints [I]; `docs/curriculum/phonology/zh.md` (inventory and concept entry) [V-doc]; sound claims from Duanmu (2007) and the writer's knowledge, not opened [I].
+- **Sources:** map row (`docs/curriculum/zh.md` [V-doc]), whose source cell reads: Make Me a Hanzi phonetic hints [V Make Me a Hanzi README, https://github.com/skishore/makemeahanzi, read 2026-12-09]; `docs/curriculum/phonology/zh.md` (inventory and concept entry) [V-doc]; sound claims from Duanmu (2007) and the writer's knowledge, not opened [I].
 
 ### `erhua-recognition`
 *A2 · pronunciation*

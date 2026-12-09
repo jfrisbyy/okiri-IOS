@@ -74,7 +74,7 @@ Cebuano [I, not checked]. So Okiri builds its own list.
 | UD Cebuano-GJA | Annotated sentences (Tatoeba, Bunye & Yap, Tanangkingsing) | Treebank | small | CC BY-SA 4.0 [V] | [V] | **cross-check internal**: analyser test set, never shipped or quoted |
 | FrequencyWords 2018 | — | OpenSubtitles | no Cebuano file (HTTP 404) [V] | CC BY-SA 4.0 | [V] | rejected (no data) |
 | Leipzig Corpora Collection | Possibly news/web corpora | — | unknown | unknown (anti-bot page) | not verified | rejected for now (retry, map call 19) |
-| Cebuano Wikipedia | Encyclopaedia text | Mostly Lsjbot stubs (6.1M articles, nearly all bot-made [V, secondary]) | — | CC BY-SA 4.0 | [V, secondary] | rejected (bot text) |
+| Cebuano Wikipedia | Encyclopaedia text | Mostly Lsjbot stubs (about 6.1M articles, 6,116,371 on the page read 2026-12-09; about 99 % of the 1.4M articles of end 2015 bot-made [V Wikipedia Cebuano Wikipedia, en.wikipedia.org/wiki/Cebuano_Wikipedia, read 2026-12-09]) | — | CC BY-SA 4.0 | [V, secondary] | rejected (bot text) |
 | Bible texts, KWF 2022 guide | — | — | — | Bible: various; KWF: all rights reserved [V-doc] | — | rejected (register; KWF for rules only) |
 
 **Why FLEURS, and its limit** *(judgement)*: it is the only Cebuano text in the allowed licence

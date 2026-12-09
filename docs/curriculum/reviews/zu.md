@@ -14,8 +14,8 @@ owner_findings: 1
 owner_rows: 16
 open: 0
 evidence_pass: 2026-12-09
-evidence_sources_fetched: 16
-evidence_sources_unreachable: 4
+evidence_sources_fetched: 18
+evidence_sources_unreachable: 2
 evidence_tags_upgraded: 25
 evidence_claims_corrected: 3
 ```
@@ -408,3 +408,43 @@ check (M2's "it has had no review" is now answered by C1), so none was removed.
 ## Lead note (9 Dec 2026): FLEURS licence made consistent
 
 FLEURS transcripts are FLORES-200 sentences; the FLORES README says "FLORES-200: CC-BY-SA 4.0" (re-read with curl by the lead today [V]). `frequency/zu.md` now declares `CC-BY-SA-4.0` with `share_alike: yes`, as for ha, ceb and am. Commercial use is unaffected. Counsel decides (owner item).
+
+## Evidence pass (sources fetched)
+
+Evidence pass of 2026-12-09 (STANDARD §2.6). Pages were fetched with WebFetch and with `curl` through the session proxy (raw wikitext for Wikipedia, raw files for the licence pages, the Hub API and the SADiLaR search API) and read; a source counts as fetched only if its text was read for a claim. Wikipedia is a secondary source: its phonology tags are written `[V Wikipedia ...]` and the page's own "uncited" banners (Consonants, Phonotactics, Prosody) still apply, so these tags raise the claim above `[I]` but do not make it primary. The grammar facts of `notes/zu.md` rest on Doke and on Poulos and Msimang (1998), neither of which was opened, so no grammar tag was upgraded.
+
+| # | source | URL | result | claims checked | upgraded | corrected |
+|---|---|---|---|---|---|---|
+| 1 | Wikipedia, "Zulu language" (raw wikitext) | https://en.wikipedia.org/wiki/Zulu_language | fetched 2026-12-09 | vowel chart and allophones, the consonant table (every row and spelling), phonotactics, stress, tone, depressors, orthography table, Standard vs Urban Zulu, Northern Ndebele, which sections carry citations | 24 (9 map rows, 8 notes Sources, 7 phonology) | 2, plus 1 downgrade |
+| 2 | PHOIBLE 2.0, Zulu (SPA 147) | https://phoible.org/inventories/view/147 | unreachable: the page's segment table did not render and the text returned was not usable; nothing was tagged from it | 0 | 0 | 0 |
+| 3 | FLEURS dataset card (README) | https://huggingface.co/datasets/google/fleurs/raw/main/README.md | fetched 2026-12-09 | YAML `license: cc-by-4.0`; "licensed under the Creative Commons license (CC-BY)"; `zu_za` listed; the card says FLEURS is built on FLoRes dev and devtest sentences (the gate says FLORES-200; same licence reading, noted not changed) | 0 (already [V]) | 0 |
+| 4 | Hugging Face Hub API, google/fleurs | https://huggingface.co/api/datasets/google/fleurs | fetched 2026-12-09 | sha 70bb2e84b976b7e960aa89f1c648e09c59f894dd, lastModified 2026-05-15, tag `license:cc-by-4.0` | 0 (already [V]) | 0 |
+| 5 | CC BY 4.0 legal code | https://creativecommons.org/licenses/by/4.0/legalcode.en | fetched 2026-12-09 | §2(a)(1) grant wording, §3(a)(1) retention wording, no NonCommercial or ShareAlike term | 0 (already [V]) | 0 |
+| 6 | CC BY-SA 4.0 legal code | https://creativecommons.org/licenses/by-sa/4.0/legalcode.en | fetched 2026-12-09 | page is Attribution-ShareAlike 4.0 International; the gate's `licence_checked` stands | 0 (already [V]) | 0 |
+| 7 | CC BY 2.5 ZA legal code | https://creativecommons.org/licenses/by/2.5/za/legalcode | fetched 2026-12-09 | the Derivative Works and distribution grant wording quoted in `frequency/zu.md`; no "commercial" or "Non" term | 0 (already [V]) | 0 |
+| 8 | SADiLaR search API (NCHLT isiZulu) | https://repo.sadilar.org/server/api/discover/search/objects?query=NCHLT%20isiZulu | fetched 2026-12-09 | licence fields of 20.500.12185/321, 315, 317 (CC BY 2.5 ZA), 275 (CC BY 3.0), 712 (CC BY 4.0, 45921 tokens, issued 2026-03-31), 678 (CC BY 4.0, 45,933 tokens); the record page of 321 | 0 (already [V]) | 0 |
+| 9 | SADiLaR, isiZulu Second Language Learner Speech Corpus | https://repo.sadilar.org/handle/20.500.12185/685 | fetched 2026-12-09 | licence CC-BY-SA; 2,493 teacher and 9,639 learner recordings annotated for phonemic and tonal errors | 0 (the map tag is [V-doc]) | 0 |
+| 10 | FLORES README | https://raw.githubusercontent.com/facebookresearch/flores/main/README.md | fetched 2026-12-09 | "FLORES-200: CC-BY-SA 4.0" | 0 (already [V]) | 0 |
+| 11 | wordfreq README | https://raw.githubusercontent.com/rspeer/wordfreq/master/README.md | fetched 2026-12-09 | no Zulu in the README | 0 (already [V]) | 0 |
+| 12 | FineWeb-2 card | https://huggingface.co/datasets/HuggingFaceFW/fineweb-2/raw/main/README.md | fetched 2026-12-09 | `license: odc-by`, ODC-By 1.0 wording, `zul_Latn` config present | 0 (already [V]) | 0 |
+| 13 | ZulMorph on PyPI | https://pypi.org/pypi/zulmorph/json | fetched 2026-12-09 | version 1.0.5; Apache License 2.0 text and classifier | 0 (already [V]) | 0 |
+| 14 | Leipzig Corpora Collection, Zulu | https://wortschatz.uni-leipzig.de/en/download/Zulu | fetched 2026-12-09: a bot-check page again, no licence readable | the "not cleared, challenge page" status | 0 (already [V]) | 0 |
+| 15 | FrequencyWords, `zu_50k.txt` | https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/zu/zu_50k.txt | unreachable: HTTP 404 (the file says HTTP 429 earlier the same day) | whether a Zulu list exists | 0 | 1 |
+| 16 | Azure Speech language support | https://learn.microsoft.com/en-us/azure/ai-services/speech-service/language-support | fetched 2026-12-09; `zu-ZA` appears in the speech-to-text, text-to-speech and other tables; the pronunciation assessment tab is not in the returned page, so "33 locales, no zu-ZA" could not be re-checked | 1 (not checkable) | 0 | 0 |
+| 17 | Isolezwe and Ilanga home pages | https://www.isolezwe.co.za/ and https://www.ilanganews.co.za/ | fetched 2026-12-09: HTTP 200; Isolezwe title matches the file ("Isolezwe - Amaphephandaba esiZulu Ansukuzonke") | titles only; the headline forms are tagged [V-att] from the 8 December reading and were not re-read | 0 | 0 |
+| 18 | PanSALB Board Notice 464 of 2023 (Government Gazette 49028, 28 July 2023) | https://www.gov.za/sites/default/files/gcis_document/202307/49028bn464.pdf | fetched 2026-12-09 (PDF text) | the notice names isiZulu among eight languages with revised spelling and orthography rules and points to pansalb.org; the rules were not read | 1 (map, July 2023 notice) | 0 |
+
+The DBE CAPS isiZulu Second Additional Language PDF (https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20FET%20_%20SAL%20_%20ISIZULU%20GR%2010-12%20_%20WEB_1F13.pdf) was also fetched (HTTP 200; first pages read: title and disclaimer only). It supports no claim; the map keeps "existence only" in substance.
+
+**Count for the gate block.** Fetched 18 = 16 table rows with a fetched result (rows 1, 3 to 14, 16, 17, 18), plus the second site in row 17 (Ilanga), plus the CAPS PDF. Unreachable 2 = rows 2 (PHOIBLE, content unusable) and 15 (FrequencyWords, 404). Upgraded 25 = 24 from Wikipedia plus 1 from the Gazette notice; corrected 3 = correction rows 1 to 3 (the downgrade D1 is listed separately and not counted in `evidence_claims_corrected`).
+
+### Corrections and downgrades
+
+| # | file | concept or section | before | after | source |
+|---|---|---|---|---|---|
+| 1 | `zu.md`, `notes/zu.md`, `phonology/zu.md` | `clicks-c-q-x`; map click paragraph; phonology click entry | "alveolar q" (map and notes Use), "(post)alveolar q" (notes Form, phonology Target) | "postalveolar q" everywhere; phonology note on the difference updated | Wikipedia "Zulu language": "Postalveolar /!/" in the text, "(-alveolar)" under the Palatal column of the table; concept id unchanged |
+| 2 | `phonology/zu.md` | gate block `inventory_source` | "only the vowel and depressor paragraphs carry citations" | only the vowel paragraph carries a citation (PHOIBLE 2.0); the Depressor paragraph is uncited (log row E1) | raw wikitext of the page, Phonology section: one `<ref>` in the Vowels paragraph |
+| 3 | `frequency/zu.md` | Sources table, FrequencyWords row | "`zu_50k.txt` HTTP 429 on 9 Dec 2026" | adds that the same raw URL returned HTTP 404 when fetched again in the evidence pass, so whether a Zulu list exists is unresolved | raw.githubusercontent.com fetch, 2026-12-09 |
+| D1 (downgrade) | `phonology/zu.md` | Inventory, Vowels | "Five vowels, no reduction [V, secondary]" | "Five vowels [V, secondary]; no vowel reduction [I, not stated on the page]" | the page's Vowels section says five vowels and the /ɛ/ /ɔ/ raising rule, nothing about reduction |
+
+Other observations, not edited: the Wikipedia page says each click articulation covers five consonants "for a total of 18", but its table lists 15 clicks; the files never use the 18. The Tone paragraph on the page cites no source and carries "clarification needed" tags; the tags on it stay `[V, secondary]`, as the phonology Status paragraph already says.

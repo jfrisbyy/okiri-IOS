@@ -174,11 +174,11 @@
         },
         {
           "id": "presente-subjuntivo-forms.p3",
-          "fr": "Ya tengo tu dirección. Espero que me ___ a qué hora llegar.",
-          "ask": "The speaker is addressing tú. Choose the form of decir. «Ya tengo tu dirección. Espero que me ___ a qué hora llegar.»",
+          "fr": "Ya tengo tu dirección. Espero que me ___ a qué hora tengo que llegar.",
+          "ask": "The speaker is addressing tú. Choose the form of decir. «Ya tengo tu dirección. Espero que me ___ a qué hora tengo que llegar.»",
           "en": "digas",
-          "ex": "Ya tengo tu dirección. Espero que me digas a qué hora llegar.",
-          "exEn": "I already have your address. I hope you tell me what time to arrive.",
+          "ex": "Ya tengo tu dirección. Espero que me digas a qué hora tengo que llegar.",
+          "exEn": "I already have your address. I hope you tell me what time I need to arrive.",
           "options": [
             "dices",
             "diga",
@@ -1793,11 +1793,11 @@
         },
         {
           "id": "pluscuamperfecto.9",
-          "fr": "Ayer volvió a mi casa. La última vez había venido en invierno.",
-          "en": "She came to my house again yesterday. The previous time she had come in winter.",
+          "fr": "Ayer volvió a mi casa. Antes de esa visita, solo había venido en invierno.",
+          "en": "She came to my house again yesterday. Before that visit, she had only come in winter.",
           "note": "To look back from one past moment to an earlier action, use había, habías, habíamos or habían with a past participle. Only haber changes with the subject. Ya, todavía no and nunca can make the order of the two events clear.",
-          "ex": "Ayer volvió a mi casa. La última vez había venido en invierno.",
-          "exEn": "She came to my house again yesterday. The previous time she had come in winter.",
+          "ex": "Ayer volvió a mi casa. Antes de esa visita, solo había venido en invierno.",
+          "exEn": "She came to my house again yesterday. Before that visit, she had only come in winter.",
           "blank": "había venido",
           "alts": [],
           "testable": true
@@ -3699,6 +3699,1852 @@
             "leyendo",
             "a leer",
             "de leer"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "future-of-probability",
+      "category": "grammar",
+      "level": "B1",
+      "prerequisites": [
+        "futuro-simple"
+      ],
+      "teaching": {
+        "rule": "A simple future can express a guess about the present. Look for evidence of uncertainty, such as an unseen person or a clock you cannot check. A future form with a clear later date can instead say what will happen then.",
+        "examples": [
+          {
+            "fr": "No contesta nadie ahora. Estarán en el patio, donde no se oye el teléfono.",
+            "en": "Nobody is answering right now. They're probably in the yard, where you can't hear the phone.",
+            "note": "A simple future can express a guess about the present. Look for evidence of uncertainty, such as an unseen person or a clock you cannot check. A future form with a clear later date can instead say what will happen then."
+          },
+          {
+            "fr": "No llevo reloj. Por la luz, serán las seis de la tarde.",
+            "en": "I don't have a watch on. Judging by the light, it's probably six in the evening.",
+            "note": "A simple future can express a guess about the present. Look for evidence of uncertainty, such as an unseen person or a clock you cannot check. A future form with a clear later date can instead say what will happen then."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "La entrevista es mañana. Ana estará en la oficina a las nueve.",
+            "en": "The interview is tomorrow. Ana will be at the office at nine.",
+            "note": "Mañana dates a future event."
+          }
+        ],
+        "commonMistake": "Estará en casa can mean she is probably home right now. A time phrase such as mañana gives the same form a future reference."
+      },
+      "items": [
+        {
+          "id": "future-of-probability.1",
+          "fr": "No contesta nadie ahora. Estarán en el patio, donde no se oye el teléfono.",
+          "en": "Nobody is answering right now. They're probably in the yard, where you can't hear the phone.",
+          "note": "A simple future can express a guess about the present. Look for evidence of uncertainty, such as an unseen person or a clock you cannot check. A future form with a clear later date can instead say what will happen then.",
+          "ex": "No contesta nadie ahora. Estarán en el patio, donde no se oye el teléfono.",
+          "exEn": "Nobody is answering right now. They're probably in the yard, where you can't hear the phone.",
+          "blank": "Estarán",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "future-of-probability.2",
+          "fr": "No llevo reloj. Por la luz, serán las seis de la tarde.",
+          "en": "I don't have a watch on. Judging by the light, it's probably six in the evening.",
+          "note": "A simple future can express a guess about the present. Look for evidence of uncertainty, such as an unseen person or a clock you cannot check. A future form with a clear later date can instead say what will happen then.",
+          "ex": "No llevo reloj. Por la luz, serán las seis de la tarde.",
+          "exEn": "I don't have a watch on. Judging by the light, it's probably six in the evening.",
+          "blank": "serán",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "future-of-probability.3",
+          "fr": "La entrevista es mañana. Ana estará en la oficina a las nueve.",
+          "en": "The interview is tomorrow. Ana will be at the office at nine.",
+          "note": "Mañana dates a future event.",
+          "ex": "La entrevista es mañana. Ana estará en la oficina a las nueve.",
+          "exEn": "The interview is tomorrow. Ana will be at the office at nine.",
+          "blank": "estará",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "future-of-probability.4",
+          "fr": "La caja pesa mucho. ¿Qué tendrá dentro?",
+          "en": "The box weighs a lot. I wonder what it has inside.",
+          "note": "A simple future can express a guess about the present. Look for evidence of uncertainty, such as an unseen person or a clock you cannot check. A future form with a clear later date can instead say what will happen then.",
+          "ex": "La caja pesa mucho. ¿Qué tendrá dentro?",
+          "exEn": "The box weighs a lot. I wonder what it has inside.",
+          "blank": "tendrá",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "future-of-probability.5",
+          "fr": "Oigo música arriba. Será mi hermano, que siempre pone esa canción.",
+          "en": "I hear music upstairs. It's probably my brother, who always plays that song.",
+          "note": "A simple future can express a guess about the present. Look for evidence of uncertainty, such as an unseen person or a clock you cannot check. A future form with a clear later date can instead say what will happen then.",
+          "ex": "Oigo música arriba. Será mi hermano, que siempre pone esa canción.",
+          "exEn": "I hear music upstairs. It's probably my brother, who always plays that song.",
+          "blank": "Será",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "future-of-probability.6",
+          "fr": "Luis no aparece en la foto. Estará detrás de la puerta.",
+          "en": "Luis isn't in the photo. He's probably behind the door.",
+          "note": "A simple future can express a guess about the present. Look for evidence of uncertainty, such as an unseen person or a clock you cannot check. A future form with a clear later date can instead say what will happen then.",
+          "ex": "Luis no aparece en la foto. Estará detrás de la puerta.",
+          "exEn": "Luis isn't in the photo. He's probably behind the door.",
+          "blank": "Estará",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "future-of-probability.7",
+          "fr": "La puerta no se abre. ¿Tendrás tú la otra llave por casualidad?",
+          "en": "The door won't open. Do you happen to have the other key?",
+          "note": "A simple future can express a guess about the present. Look for evidence of uncertainty, such as an unseen person or a clock you cannot check. A future form with a clear later date can instead say what will happen then.",
+          "ex": "La puerta no se abre. ¿Tendrás tú la otra llave por casualidad?",
+          "exEn": "The door won't open. Do you happen to have the other key?",
+          "blank": "Tendrás",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "future-of-probability.8",
+          "fr": "Nadie reconoce la letra del mensaje. ¿Quién será el autor?",
+          "en": "Nobody recognizes the handwriting in the message. I wonder who wrote it.",
+          "note": "A simple future can express a guess about the present. Look for evidence of uncertainty, such as an unseen person or a clock you cannot check. A future form with a clear later date can instead say what will happen then.",
+          "ex": "Nadie reconoce la letra del mensaje. ¿Quién será el autor?",
+          "exEn": "Nobody recognizes the handwriting in the message. I wonder who wrote it.",
+          "blank": "será",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "future-of-probability.9",
+          "fr": "Tienen las luces encendidas a medianoche. Estarán trabajando todavía.",
+          "en": "Their lights are on at midnight. They're probably still working.",
+          "note": "A simple future can express a guess about the present. Look for evidence of uncertainty, such as an unseen person or a clock you cannot check. A future form with a clear later date can instead say what will happen then.",
+          "ex": "Tienen las luces encendidas a medianoche. Estarán trabajando todavía.",
+          "exEn": "Their lights are on at midnight. They're probably still working.",
+          "blank": "Estarán",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "future-of-probability.10",
+          "fr": "No sé cuántas personas hay en la fila. Habrá unas veinte.",
+          "en": "I don't know how many people are in line. There are probably about twenty.",
+          "note": "A simple future can express a guess about the present. Look for evidence of uncertainty, such as an unseen person or a clock you cannot check. A future form with a clear later date can instead say what will happen then.",
+          "ex": "No sé cuántas personas hay en la fila. Habrá unas veinte.",
+          "exEn": "I don't know how many people are in line. There are probably about twenty.",
+          "blank": "Habrá",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "future-of-probability.p1",
+          "fr": "Oigo pasos pero no veo a nadie. Será Ana, que suele venir a esta hora.",
+          "ask": "«Oigo pasos pero no veo a nadie. Será Ana, que suele venir a esta hora.» What does the speaker mean about Ana?",
+          "en": "She is probably there now.",
+          "ex": "Oigo pasos pero no veo a nadie. Será Ana, que suele venir a esta hora.",
+          "exEn": "I hear footsteps but can't see anyone. It's probably Ana, who usually comes at this time.",
+          "options": [
+            "She promised to come next week.",
+            "She definitely left yesterday.",
+            "She never comes at this hour."
+          ]
+        },
+        {
+          "id": "future-of-probability.p2",
+          "fr": "No puedo ver el reloj. ¿Qué hora será ahora?",
+          "ask": "«No puedo ver el reloj. ¿Qué hora será ahora?» Why use the future form in this question?",
+          "en": "To wonder about the present time.",
+          "ex": "No puedo ver el reloj. ¿Qué hora será ahora?",
+          "exEn": "I can't see the clock. I wonder what time it is now.",
+          "options": [
+            "To arrange a meeting tomorrow.",
+            "To remember the departure time.",
+            "To confirm the exact date."
+          ]
+        },
+        {
+          "id": "future-of-probability.p3",
+          "fr": "La puerta está cerrada y nadie responde. Usa una forma de futuro para hacer una suposición: Luis ___ en el jardín.",
+          "ask": "Choose the future form of estar for a present guess. «La puerta está cerrada y nadie responde. Usa una forma de futuro para hacer una suposición: Luis ___ en el jardín.»",
+          "en": "estará",
+          "ex": "La puerta está cerrada y nadie responde. Usa una forma de futuro para hacer una suposición: Luis estará en el jardín.",
+          "exEn": "The door is shut and nobody answers. Use a future form to make a guess: Luis is probably in the garden.",
+          "options": [
+            "estuvo",
+            "estuviera",
+            "estando"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stressed-possessives",
+      "category": "grammar",
+      "level": "B1",
+      "prerequisites": [
+        "possessive-adjectives"
+      ],
+      "teaching": {
+        "rule": "After a noun, after ser or with a definite article, a stressed possessive agrees with the thing owned. Mío, tuyo and suyo can be feminine or plural. When suyo leaves the owner unclear, use de and a name or pronoun to identify the person.",
+        "examples": [
+          {
+            "fr": "No encuentro mi bolsa. ¿Es mía la que está junto a la puerta?",
+            "en": "I can't find my bag. Is the one by the door mine?",
+            "note": "After a noun, after ser or with a definite article, a stressed possessive agrees with the thing owned. Mío, tuyo and suyo can be feminine or plural. When suyo leaves the owner unclear, use de and a name or pronoun to identify the person."
+          },
+          {
+            "fr": "Tu vaso está vacío. El mío todavía tiene agua.",
+            "en": "Your glass is empty. Mine still has water.",
+            "note": "After a noun, after ser or with a definite article, a stressed possessive agrees with the thing owned. Mío, tuyo and suyo can be feminine or plural. When suyo leaves the owner unclear, use de and a name or pronoun to identify the person."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Estas son mis llaves. ¿Dónde están las tuyas?",
+            "en": "These are my keys. Where are yours?",
+            "note": "After a noun, after ser or with a definite article, a stressed possessive agrees with the thing owned. Mío, tuyo and suyo can be feminine or plural. When suyo leaves the owner unclear, use de and a name or pronoun to identify the person."
+          }
+        ],
+        "commonMistake": "Las mías refers to several feminine things belonging to one speaker. The plural ending counts the things rather than their owner."
+      },
+      "items": [
+        {
+          "id": "stressed-possessives.1",
+          "fr": "No encuentro mi bolsa. ¿Es mía la que está junto a la puerta?",
+          "en": "I can't find my bag. Is the one by the door mine?",
+          "note": "After a noun, after ser or with a definite article, a stressed possessive agrees with the thing owned. Mío, tuyo and suyo can be feminine or plural. When suyo leaves the owner unclear, use de and a name or pronoun to identify the person.",
+          "ex": "No encuentro mi bolsa. ¿Es mía la que está junto a la puerta?",
+          "exEn": "I can't find my bag. Is the one by the door mine?",
+          "blank": "mía",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "stressed-possessives.2",
+          "fr": "Tu vaso está vacío. El mío todavía tiene agua.",
+          "en": "Your glass is empty. Mine still has water.",
+          "note": "After a noun, after ser or with a definite article, a stressed possessive agrees with the thing owned. Mío, tuyo and suyo can be feminine or plural. When suyo leaves the owner unclear, use de and a name or pronoun to identify the person.",
+          "ex": "Tu vaso está vacío. El mío todavía tiene agua.",
+          "exEn": "Your glass is empty. Mine still has water.",
+          "blank": "El mío",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "stressed-possessives.3",
+          "fr": "Estas son mis llaves. ¿Dónde están las tuyas?",
+          "en": "These are my keys. Where are yours?",
+          "note": "After a noun, after ser or with a definite article, a stressed possessive agrees with the thing owned. Mío, tuyo and suyo can be feminine or plural. When suyo leaves the owner unclear, use de and a name or pronoun to identify the person.",
+          "ex": "Estas son mis llaves. ¿Dónde están las tuyas?",
+          "exEn": "These are my keys. Where are yours?",
+          "blank": "las tuyas",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "stressed-possessives.4",
+          "fr": "En la reunión conocí a una amiga tuya. Me dijo que estudiaron juntas.",
+          "en": "I met a friend of yours at the meeting. She told me you studied together.",
+          "note": "After a noun, after ser or with a definite article, a stressed possessive agrees with the thing owned. Mío, tuyo and suyo can be feminine or plural. When suyo leaves the owner unclear, use de and a name or pronoun to identify the person.",
+          "ex": "En la reunión conocí a una amiga tuya. Me dijo que estudiaron juntas.",
+          "exEn": "I met a friend of yours at the meeting. She told me you studied together.",
+          "blank": "tuya",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "stressed-possessives.5",
+          "fr": "Los zapatos de Ana están allí. Estos son nuestros, porque los trajimos nosotros.",
+          "en": "Ana's shoes are over there. These are ours because we brought them.",
+          "note": "After a noun, after ser or with a definite article, a stressed possessive agrees with the thing owned. Mío, tuyo and suyo can be feminine or plural. When suyo leaves the owner unclear, use de and a name or pronoun to identify the person.",
+          "ex": "Los zapatos de Ana están allí. Estos son nuestros, porque los trajimos nosotros.",
+          "exEn": "Ana's shoes are over there. These are ours because we brought them.",
+          "blank": "nuestros",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "stressed-possessives.6",
+          "fr": "Tus cartas llegaron ayer. Las mías siguen en el correo.",
+          "en": "Your letters arrived yesterday. Mine are still in the mail.",
+          "note": "After a noun, after ser or with a definite article, a stressed possessive agrees with the thing owned. Mío, tuyo and suyo can be feminine or plural. When suyo leaves the owner unclear, use de and a name or pronoun to identify the person.",
+          "ex": "Tus cartas llegaron ayer. Las mías siguen en el correo.",
+          "exEn": "Your letters arrived yesterday. Mine are still in the mail.",
+          "blank": "Las mías",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "stressed-possessives.7",
+          "fr": "El cuaderno no es del profesor. Es suyo, señora, porque lleva su nombre.",
+          "en": "The notebook isn't the teacher's. It's yours, ma'am, because it has your name on it.",
+          "note": "After a noun, after ser or with a definite article, a stressed possessive agrees with the thing owned. Mío, tuyo and suyo can be feminine or plural. When suyo leaves the owner unclear, use de and a name or pronoun to identify the person.",
+          "ex": "El cuaderno no es del profesor. Es suyo, señora, porque lleva su nombre.",
+          "exEn": "The notebook isn't the teacher's. It's yours, ma'am, because it has your name on it.",
+          "blank": "suyo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "stressed-possessives.8",
+          "fr": "Cada grupo tiene una idea. La nuestra es empezar por una pregunta.",
+          "en": "Each group has an idea. Ours is to start with a question.",
+          "note": "After a noun, after ser or with a definite article, a stressed possessive agrees with the thing owned. Mío, tuyo and suyo can be feminine or plural. When suyo leaves the owner unclear, use de and a name or pronoun to identify the person.",
+          "ex": "Cada grupo tiene una idea. La nuestra es empezar por una pregunta.",
+          "exEn": "Each group has an idea. Ours is to start with a question.",
+          "blank": "La nuestra",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "stressed-possessives.9",
+          "fr": "No es mi número el que aparece. Es el suyo, el de mi hermano.",
+          "en": "The number displayed isn't mine. It's his, my brother's.",
+          "note": "After a noun, after ser or with a definite article, a stressed possessive agrees with the thing owned. Mío, tuyo and suyo can be feminine or plural. When suyo leaves the owner unclear, use de and a name or pronoun to identify the person.",
+          "ex": "No es mi número el que aparece. Es el suyo, el de mi hermano.",
+          "exEn": "The number displayed isn't mine. It's his, my brother's.",
+          "blank": "el suyo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "stressed-possessives.10",
+          "fr": "A Ana le gusta correr. Lo mío es caminar y hablar con la gente.",
+          "en": "Ana likes running. My thing is walking and talking to people.",
+          "note": "After a noun, after ser or with a definite article, a stressed possessive agrees with the thing owned. Mío, tuyo and suyo can be feminine or plural. When suyo leaves the owner unclear, use de and a name or pronoun to identify the person.",
+          "ex": "A Ana le gusta correr. Lo mío es caminar y hablar con la gente.",
+          "exEn": "Ana likes running. My thing is walking and talking to people.",
+          "blank": "Lo mío",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "stressed-possessives.p1",
+          "fr": "Yo traje dos mantas. Estas son ___; las otras las trajo mi hermana.",
+          "ask": "Choose the possessive for the speaker's two blankets. «Yo traje dos mantas. Estas son ___; las otras las trajo mi hermana.»",
+          "en": "mías",
+          "ex": "Yo traje dos mantas. Estas son mías; las otras las trajo mi hermana.",
+          "exEn": "I brought two blankets. These are mine; my sister brought the others.",
+          "options": [
+            "míos",
+            "mío",
+            "mía"
+          ]
+        },
+        {
+          "id": "stressed-possessives.p2",
+          "fr": "Tú elegiste una silla junto al sol. ___ está junto a la ventana.",
+          "ask": "Choose the possessive phrase for the listener's one chair. «Tú elegiste una silla junto al sol. ___ está junto a la ventana.»",
+          "en": "La tuya",
+          "ex": "Tú elegiste una silla junto al sol. La tuya está junto a la ventana.",
+          "exEn": "You chose a seat in the sun. Yours is by the window.",
+          "options": [
+            "El tuyo",
+            "Los tuyos",
+            "Las tuyas"
+          ]
+        },
+        {
+          "id": "stressed-possessives.p3",
+          "fr": "Mi hermano y yo enviamos varias fotos. Las que llevan la fecha son ___.",
+          "ask": "Choose the form for the speakers' photos. «Mi hermano y yo enviamos varias fotos. Las que llevan la fecha son ___.»",
+          "en": "nuestras",
+          "ex": "Mi hermano y yo enviamos varias fotos. Las que llevan la fecha son nuestras.",
+          "exEn": "My brother and I sent several photos. The ones bearing the date are ours.",
+          "options": [
+            "nuestros",
+            "nuestra",
+            "nuestro"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "leismo-recognition",
+      "category": "grammar",
+      "level": "B1",
+      "prerequisites": [
+        "direct-object-pronouns",
+        "indirect-object-pronouns"
+      ],
+      "teaching": {
+        "rule": "In some Spanish from Spain, le can stand for a male person who directly receives the action of a verb such as ver. Look at the whole clause to separate that use from an ordinary indirect object. In the Latin American production model, use lo for that direct object.",
+        "examples": [
+          {
+            "fr": "Busqué a Pedro en la plaza. Cuando le vi, levanté la mano.",
+            "en": "I looked for Pedro in the square. When I saw him, I raised my hand.",
+            "note": "In some Spanish from Spain, le can stand for a male person who directly receives the action of a verb such as ver. Look at the whole clause to separate that use from an ordinary indirect object. In the Latin American production model, use lo for that direct object."
+          },
+          {
+            "fr": "Hablamos de tu padre. Ayer le saludé a la salida del teatro.",
+            "en": "We're talking about your father. Yesterday I greeted him outside the theater.",
+            "note": "In some Spanish from Spain, le can stand for a male person who directly receives the action of a verb such as ver. Look at the whole clause to separate that use from an ordinary indirect object. In the Latin American production model, use lo for that direct object."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Vi a Luis con un paquete. Le di mi dirección para la entrega.",
+            "en": "I saw Luis with a package. I gave him my address for the delivery.",
+            "note": "Le is the recipient of the address here."
+          }
+        ],
+        "commonMistake": "In le di el libro, le names the recipient of a book. In a speaker's le vi a Pedro, Pedro himself was seen. These two roles have different jobs."
+      },
+      "items": [
+        {
+          "id": "leismo-recognition.1",
+          "fr": "Busqué a Pedro en la plaza. Cuando le vi, levanté la mano.",
+          "en": "I looked for Pedro in the square. When I saw him, I raised my hand.",
+          "note": "In some Spanish from Spain, le can stand for a male person who directly receives the action of a verb such as ver. Look at the whole clause to separate that use from an ordinary indirect object. In the Latin American production model, use lo for that direct object.",
+          "ex": "Busqué a Pedro en la plaza. Cuando le vi, levanté la mano.",
+          "exEn": "I looked for Pedro in the square. When I saw him, I raised my hand.",
+          "blank": "le",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "leismo-recognition.2",
+          "fr": "Hablamos de tu padre. Ayer le saludé a la salida del teatro.",
+          "en": "We're talking about your father. Yesterday I greeted him outside the theater.",
+          "note": "In some Spanish from Spain, le can stand for a male person who directly receives the action of a verb such as ver. Look at the whole clause to separate that use from an ordinary indirect object. In the Latin American production model, use lo for that direct object.",
+          "ex": "Hablamos de tu padre. Ayer le saludé a la salida del teatro.",
+          "exEn": "We're talking about your father. Yesterday I greeted him outside the theater.",
+          "blank": "le",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "leismo-recognition.3",
+          "fr": "Vi a Luis con un paquete. Le di mi dirección para la entrega.",
+          "en": "I saw Luis with a package. I gave him my address for the delivery.",
+          "note": "Le is the recipient of the address here.",
+          "ex": "Vi a Luis con un paquete. Le di mi dirección para la entrega.",
+          "exEn": "I saw Luis with a package. I gave him my address for the delivery.",
+          "blank": "Le",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "leismo-recognition.4",
+          "fr": "A mi primo no lo encuentras en casa. Yo le vi esta mañana en el mercado.",
+          "en": "You won't find my cousin at home. I saw him at the market this morning.",
+          "note": "In some Spanish from Spain, le can stand for a male person who directly receives the action of a verb such as ver. Look at the whole clause to separate that use from an ordinary indirect object. In the Latin American production model, use lo for that direct object.",
+          "ex": "A mi primo no lo encuentras en casa. Yo le vi esta mañana en el mercado.",
+          "exEn": "You won't find my cousin at home. I saw him at the market this morning.",
+          "blank": "le",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "leismo-recognition.5",
+          "fr": "Había dos niños y un adulto. Al adulto le reconocí por la gorra.",
+          "en": "There were two children and one adult. I recognized the adult by his cap.",
+          "note": "In some Spanish from Spain, le can stand for a male person who directly receives the action of a verb such as ver. Look at the whole clause to separate that use from an ordinary indirect object. In the Latin American production model, use lo for that direct object.",
+          "ex": "Había dos niños y un adulto. Al adulto le reconocí por la gorra.",
+          "exEn": "There were two children and one adult. I recognized the adult by his cap.",
+          "blank": "le",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "leismo-recognition.6",
+          "fr": "Luis me escribió desde Madrid. Su hermana dice que le visitará el jueves.",
+          "en": "Luis wrote to me from Madrid. His sister says she will visit him on Thursday.",
+          "note": "In some Spanish from Spain, le can stand for a male person who directly receives the action of a verb such as ver. Look at the whole clause to separate that use from an ordinary indirect object. In the Latin American production model, use lo for that direct object.",
+          "ex": "Luis me escribió desde Madrid. Su hermana dice que le visitará el jueves.",
+          "exEn": "Luis wrote to me from Madrid. His sister says she will visit him on Thursday.",
+          "blank": "le",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "leismo-recognition.7",
+          "fr": "El niño estaba leyendo. La maestra le escuchó hasta el final.",
+          "en": "The boy was reading. The teacher listened to him until the end.",
+          "note": "In some Spanish from Spain, le can stand for a male person who directly receives the action of a verb such as ver. Look at the whole clause to separate that use from an ordinary indirect object. In the Latin American production model, use lo for that direct object.",
+          "ex": "El niño estaba leyendo. La maestra le escuchó hasta el final.",
+          "exEn": "The boy was reading. The teacher listened to him until the end.",
+          "blank": "le",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "leismo-recognition.8",
+          "fr": "Su abuelo seguía en la estación. Una amiga le acompañó a casa.",
+          "en": "His grandfather was still at the station. A friend accompanied him home.",
+          "note": "In some Spanish from Spain, le can stand for a male person who directly receives the action of a verb such as ver. Look at the whole clause to separate that use from an ordinary indirect object. In the Latin American production model, use lo for that direct object.",
+          "ex": "Su abuelo seguía en la estación. Una amiga le acompañó a casa.",
+          "exEn": "His grandfather was still at the station. A friend accompanied him home.",
+          "blank": "le",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "leismo-recognition.9",
+          "fr": "Buscaban al director. Al final le encontraron en la oficina.",
+          "en": "They were looking for the director. In the end they found him in the office.",
+          "note": "In some Spanish from Spain, le can stand for a male person who directly receives the action of a verb such as ver. Look at the whole clause to separate that use from an ordinary indirect object. In the Latin American production model, use lo for that direct object.",
+          "ex": "Buscaban al director. Al final le encontraron en la oficina.",
+          "exEn": "They were looking for the director. In the end they found him in the office.",
+          "blank": "le",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "leismo-recognition.10",
+          "fr": "Andrés tenía frío. Una vecina le prestó un abrigo.",
+          "en": "Andrés was cold. A neighbor lent him a coat.",
+          "note": "Le marks who received the coat.",
+          "ex": "Andrés tenía frío. Una vecina le prestó un abrigo.",
+          "exEn": "Andrés was cold. A neighbor lent him a coat.",
+          "blank": "le",
+          "alts": [],
+          "testable": false
+        }
+      ],
+      "probes": [
+        {
+          "id": "leismo-recognition.p1",
+          "fr": "Ayer vi a tu hermano en Madrid. Le saludé desde la puerta.",
+          "ask": "«Ayer vi a tu hermano en Madrid. Le saludé desde la puerta.» Who received the greeting?",
+          "en": "The listener's brother.",
+          "ex": "Ayer vi a tu hermano en Madrid. Le saludé desde la puerta.",
+          "exEn": "I saw your brother in Madrid yesterday. I greeted him from the doorway.",
+          "options": [
+            "The listener.",
+            "The speaker's brother.",
+            "The person who opened the door."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "leismo-recognition.p2",
+          "fr": "Hablamos del abuelo de Luis. Ana dice: «Le vi en el parque».",
+          "ask": "«Hablamos del abuelo de Luis. Ana dice: «Le vi en el parque».» Which expression conveys the same sighting in the taught Latin American model?",
+          "en": "Lo vi en el parque.",
+          "ex": "Hablamos del abuelo de Luis. Ana dice: «Le vi en el parque».",
+          "exEn": "We're talking about Luis's grandfather. Ana says, “I saw him in the park.”",
+          "options": [
+            "Le di el parque.",
+            "Me vio en el parque.",
+            "Te vi en el parque."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "leismo-recognition.p3",
+          "fr": "Juan vino por los libros. Le entregué los dos.",
+          "ask": "«Juan vino por los libros. Le entregué los dos.» What role does le have in the delivery?",
+          "en": "It names the recipient of the books.",
+          "ex": "Juan vino por los libros. Le entregué los dos.",
+          "exEn": "Juan came for the books. I gave him both of them.",
+          "options": [
+            "It stands for the two books.",
+            "It names the person giving the books.",
+            "It names the place of delivery."
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "word-order-and-subject-position",
+      "category": "grammar",
+      "level": "B1",
+      "prerequisites": [
+        "subject-pronoun-dropping",
+        "question-words",
+        "gustar-type-verbs"
+      ],
+      "teaching": {
+        "rule": "A question word often comes before the verb and an explicit subject can follow it. With gustar the thing liked is the grammatical subject. Putting new information after the verb is also common when someone arrives or an event happens. Other orders can shift the focus.",
+        "examples": [
+          {
+            "fr": "Tu hermana siempre compra flores. ¿Qué compró tu hermana esta vez?",
+            "en": "Your sister always buys flowers. What did your sister buy this time?",
+            "note": "A question word often comes before the verb and an explicit subject can follow it. With gustar the thing liked is the grammatical subject. Putting new information after the verb is also common when someone arrives or an event happens. Other orders can shift the focus."
+          },
+          {
+            "fr": "El niño volvió muy contento. ¿Qué vio el niño en el parque?",
+            "en": "The boy came back very happy. What did the boy see in the park?",
+            "note": "A question word often comes before the verb and an explicit subject can follow it. With gustar the thing liked is the grammatical subject. Putting new information after the verb is also common when someone arrives or an event happens. Other orders can shift the focus."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ana tiene dos perros en casa. Le gustan los perros grandes.",
+            "en": "Ana has two dogs at home. She likes big dogs.",
+            "note": "The plural perros controls gustan."
+          }
+        ],
+        "commonMistake": "In ¿Qué compró Ana?, qué asks about the object and Ana did the buying. Word order and the question word help you track their roles."
+      },
+      "items": [
+        {
+          "id": "word-order-and-subject-position.1",
+          "fr": "Tu hermana siempre compra flores. ¿Qué compró tu hermana esta vez?",
+          "en": "Your sister always buys flowers. What did your sister buy this time?",
+          "note": "A question word often comes before the verb and an explicit subject can follow it. With gustar the thing liked is the grammatical subject. Putting new information after the verb is also common when someone arrives or an event happens. Other orders can shift the focus.",
+          "ex": "Tu hermana siempre compra flores. ¿Qué compró tu hermana esta vez?",
+          "exEn": "Your sister always buys flowers. What did your sister buy this time?",
+          "blank": "compró tu hermana",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "word-order-and-subject-position.2",
+          "fr": "El niño volvió muy contento. ¿Qué vio el niño en el parque?",
+          "en": "The boy came back very happy. What did the boy see in the park?",
+          "note": "A question word often comes before the verb and an explicit subject can follow it. With gustar the thing liked is the grammatical subject. Putting new information after the verb is also common when someone arrives or an event happens. Other orders can shift the focus.",
+          "ex": "El niño volvió muy contento. ¿Qué vio el niño en el parque?",
+          "exEn": "The boy came back very happy. What did the boy see in the park?",
+          "blank": "vio el niño",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "word-order-and-subject-position.3",
+          "fr": "Ana tiene dos perros en casa. Le gustan los perros grandes.",
+          "en": "Ana has two dogs at home. She likes big dogs.",
+          "note": "The plural perros controls gustan.",
+          "ex": "Ana tiene dos perros en casa. Le gustan los perros grandes.",
+          "exEn": "Ana has two dogs at home. She likes big dogs.",
+          "blank": "gustan los perros",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "word-order-and-subject-position.4",
+          "fr": "Alguien toca a la puerta. Acaban de llegar tus primos.",
+          "en": "Someone is knocking at the door. Your cousins have just arrived.",
+          "note": "A question word often comes before the verb and an explicit subject can follow it. With gustar the thing liked is the grammatical subject. Putting new information after the verb is also common when someone arrives or an event happens. Other orders can shift the focus.",
+          "ex": "Alguien toca a la puerta. Acaban de llegar tus primos.",
+          "exEn": "Someone is knocking at the door. Your cousins have just arrived.",
+          "blank": "llegar tus primos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "word-order-and-subject-position.5",
+          "fr": "Sabemos lo que pasó en clase. ¿Qué dijo la maestra después?",
+          "en": "We know what happened in class. What did the teacher say afterward?",
+          "note": "A question word often comes before the verb and an explicit subject can follow it. With gustar the thing liked is the grammatical subject. Putting new information after the verb is also common when someone arrives or an event happens. Other orders can shift the focus.",
+          "ex": "Sabemos lo que pasó en clase. ¿Qué dijo la maestra después?",
+          "exEn": "We know what happened in class. What did the teacher say afterward?",
+          "blank": "dijo la maestra",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "word-order-and-subject-position.6",
+          "fr": "Todavía no hay suficientes sillas. Faltan dos para el segundo grupo.",
+          "en": "There still aren't enough chairs. Two are missing for the second group.",
+          "note": "A question word often comes before the verb and an explicit subject can follow it. With gustar the thing liked is the grammatical subject. Putting new information after the verb is also common when someone arrives or an event happens. Other orders can shift the focus.",
+          "ex": "Todavía no hay suficientes sillas. Faltan dos para el segundo grupo.",
+          "exEn": "There still aren't enough chairs. Two are missing for the second group.",
+          "blank": "Faltan dos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "word-order-and-subject-position.7",
+          "fr": "Mi madre oye música desde temprano. Le encantan estas canciones.",
+          "en": "My mother listens to music early in the morning. She loves these songs.",
+          "note": "A question word often comes before the verb and an explicit subject can follow it. With gustar the thing liked is the grammatical subject. Putting new information after the verb is also common when someone arrives or an event happens. Other orders can shift the focus.",
+          "ex": "Mi madre oye música desde temprano. Le encantan estas canciones.",
+          "exEn": "My mother listens to music early in the morning. She loves these songs.",
+          "blank": "encantan estas canciones",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "word-order-and-subject-position.8",
+          "fr": "Ayer todos salieron de prisa. ¿A dónde fueron tus amigos?",
+          "en": "Yesterday everyone went out in a hurry. Where did your friends go?",
+          "note": "A question word often comes before the verb and an explicit subject can follow it. With gustar the thing liked is the grammatical subject. Putting new information after the verb is also common when someone arrives or an event happens. Other orders can shift the focus.",
+          "ex": "Ayer todos salieron de prisa. ¿A dónde fueron tus amigos?",
+          "exEn": "Yesterday everyone went out in a hurry. Where did your friends go?",
+          "blank": "fueron tus amigos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "word-order-and-subject-position.9",
+          "fr": "El día estaba en calma. De pronto apareció una luz en el cielo.",
+          "en": "It was a calm day. Suddenly a light appeared in the sky.",
+          "note": "A question word often comes before the verb and an explicit subject can follow it. With gustar the thing liked is the grammatical subject. Putting new information after the verb is also common when someone arrives or an event happens. Other orders can shift the focus.",
+          "ex": "El día estaba en calma. De pronto apareció una luz en el cielo.",
+          "exEn": "It was a calm day. Suddenly a light appeared in the sky.",
+          "blank": "apareció una luz",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "word-order-and-subject-position.10",
+          "fr": "Tu vecina abre el local cada día. ¿A qué hora llega tu vecina los sábados?",
+          "en": "Your neighbor opens the shop every day. What time does your neighbor arrive on Saturdays?",
+          "note": "A question word often comes before the verb and an explicit subject can follow it. With gustar the thing liked is the grammatical subject. Putting new information after the verb is also common when someone arrives or an event happens. Other orders can shift the focus.",
+          "ex": "Tu vecina abre el local cada día. ¿A qué hora llega tu vecina los sábados?",
+          "exEn": "Your neighbor opens the shop every day. What time does your neighbor arrive on Saturdays?",
+          "blank": "llega tu vecina",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "word-order-and-subject-position.p1",
+          "fr": "Ana sonríe con la carta en la mano. ¿Qué ___ por correo?",
+          "ask": "Choose the verb phrase matching Ana as the explicit subject. «Ana sonríe con la carta en la mano. ¿Qué ___ por correo?»",
+          "en": "recibió Ana",
+          "ex": "Ana sonríe con la carta en la mano. ¿Qué recibió Ana por correo?",
+          "exEn": "Ana smiles with the letter in her hand. What did Ana receive in the mail?",
+          "options": [
+            "recibieron Ana",
+            "recibimos Ana",
+            "recibiste Ana"
+          ]
+        },
+        {
+          "id": "word-order-and-subject-position.p2",
+          "fr": "Luis quiere volver a la feria. Le ___ del parque.",
+          "ask": "Choose agreement and order for the things Luis liked. «Luis quiere volver a la feria. Le ___ del parque.»",
+          "en": "gustaron los juegos",
+          "ex": "Luis quiere volver a la feria. Le gustaron los juegos del parque.",
+          "exEn": "Luis wants to go back to the fair. He liked the games in the park.",
+          "options": [
+            "gustó los juegos",
+            "gustó las juegos",
+            "gustaron el juegos"
+          ]
+        },
+        {
+          "id": "word-order-and-subject-position.p3",
+          "fr": "Esperábamos a alguien, sin saber a quién. «Por fin llegó Marta», dijo Luis.",
+          "ask": "«Esperábamos a alguien, sin saber a quién. «Por fin llegó Marta», dijo Luis.» Which information does the final name supply?",
+          "en": "The identity of the person who arrived.",
+          "ex": "Esperábamos a alguien, sin saber a quién. «Por fin llegó Marta», dijo Luis.",
+          "exEn": "We were expecting someone without knowing who. “Marta finally arrived,” said Luis.",
+          "options": [
+            "The destination of the trip.",
+            "The time Marta left.",
+            "The identity of the speaker."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "adjective-position-meaning",
+      "category": "grammar",
+      "level": "B1",
+      "prerequisites": [
+        "apocope-adjectives"
+      ],
+      "teaching": {
+        "rule": "With certain adjectives, placement changes the usual interpretation. Un gran escritor praises a writer, while un escritor grande can describe physical size. Un viejo amigo can be a longstanding friend. Use the context to interpret position rather than memorizing a rule for every adjective.",
+        "examples": [
+          {
+            "fr": "Conozco a Luis desde niño. Es un viejo amigo de mi familia.",
+            "en": "I've known Luis since childhood. He's a longstanding friend of my family.",
+            "note": "With certain adjectives, placement changes the usual interpretation. Un gran escritor praises a writer, while un escritor grande can describe physical size. Un viejo amigo can be a longstanding friend. Use the context to interpret position rather than memorizing a rule for every adjective."
+          },
+          {
+            "fr": "Ayer conocí a un señor de noventa años. Es un amigo viejo de mi hermana menor.",
+            "en": "Yesterday I met a ninety-year-old man. He is an elderly friend of my younger sister.",
+            "note": "With certain adjectives, placement changes the usual interpretation. Un gran escritor praises a writer, while un escritor grande can describe physical size. Un viejo amigo can be a longstanding friend. Use the context to interpret position rather than memorizing a rule for every adjective."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "El cuento emocionó a todo el público. Ana es una gran escritora.",
+            "en": "The story moved the whole audience. Ana is a great writer.",
+            "note": "With certain adjectives, placement changes the usual interpretation. Un gran escritor praises a writer, while un escritor grande can describe physical size. Un viejo amigo can be a longstanding friend. Use the context to interpret position rather than memorizing a rule for every adjective."
+          }
+        ],
+        "commonMistake": "Una nueva casa can be new to the owner even in an old building. Una casa nueva can describe a newly built house."
+      },
+      "items": [
+        {
+          "id": "adjective-position-meaning.1",
+          "fr": "Conozco a Luis desde niño. Es un viejo amigo de mi familia.",
+          "en": "I've known Luis since childhood. He's a longstanding friend of my family.",
+          "note": "With certain adjectives, placement changes the usual interpretation. Un gran escritor praises a writer, while un escritor grande can describe physical size. Un viejo amigo can be a longstanding friend. Use the context to interpret position rather than memorizing a rule for every adjective.",
+          "ex": "Conozco a Luis desde niño. Es un viejo amigo de mi familia.",
+          "exEn": "I've known Luis since childhood. He's a longstanding friend of my family.",
+          "blank": "viejo amigo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adjective-position-meaning.2",
+          "fr": "Ayer conocí a un señor de noventa años. Es un amigo viejo de mi hermana menor.",
+          "en": "Yesterday I met a ninety-year-old man. He is an elderly friend of my younger sister.",
+          "note": "With certain adjectives, placement changes the usual interpretation. Un gran escritor praises a writer, while un escritor grande can describe physical size. Un viejo amigo can be a longstanding friend. Use the context to interpret position rather than memorizing a rule for every adjective.",
+          "ex": "Ayer conocí a un señor de noventa años. Es un amigo viejo de mi hermana menor.",
+          "exEn": "Yesterday I met a ninety-year-old man. He is an elderly friend of my younger sister.",
+          "blank": "amigo viejo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adjective-position-meaning.3",
+          "fr": "El cuento emocionó a todo el público. Ana es una gran escritora.",
+          "en": "The story moved the whole audience. Ana is a great writer.",
+          "note": "With certain adjectives, placement changes the usual interpretation. Un gran escritor praises a writer, while un escritor grande can describe physical size. Un viejo amigo can be a longstanding friend. Use the context to interpret position rather than memorizing a rule for every adjective.",
+          "ex": "El cuento emocionó a todo el público. Ana es una gran escritora.",
+          "exEn": "The story moved the whole audience. Ana is a great writer.",
+          "blank": "gran escritora",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adjective-position-meaning.4",
+          "fr": "Nadie lo ayudó cuando perdió el tren. El pobre hombre esperó tres horas bajo la lluvia.",
+          "en": "Nobody helped him when he missed the train. The poor fellow waited three hours in the rain.",
+          "note": "With certain adjectives, placement changes the usual interpretation. Un gran escritor praises a writer, while un escritor grande can describe physical size. Un viejo amigo can be a longstanding friend. Use the context to interpret position rather than memorizing a rule for every adjective.",
+          "ex": "Nadie lo ayudó cuando perdió el tren. El pobre hombre esperó tres horas bajo la lluvia.",
+          "exEn": "Nobody helped him when he missed the train. The poor fellow waited three hours in the rain.",
+          "blank": "pobre hombre",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adjective-position-meaning.5",
+          "fr": "No tenía dinero para el viaje. Era un hombre pobre, pero compartió su comida.",
+          "en": "He had no money for the trip. He was a poor man, but he shared his food.",
+          "note": "With certain adjectives, placement changes the usual interpretation. Un gran escritor praises a writer, while un escritor grande can describe physical size. Un viejo amigo can be a longstanding friend. Use the context to interpret position rather than memorizing a rule for every adjective.",
+          "ex": "No tenía dinero para el viaje. Era un hombre pobre, pero compartió su comida.",
+          "exEn": "He had no money for the trip. He was a poor man, but he shared his food.",
+          "blank": "hombre pobre",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adjective-position-meaning.6",
+          "fr": "Nos cambiamos de casa sin salir del barrio. Nuestra nueva casa tiene cien años.",
+          "en": "We moved without leaving the neighborhood. Our new home is a hundred years old.",
+          "note": "With certain adjectives, placement changes the usual interpretation. Un gran escritor praises a writer, while un escritor grande can describe physical size. Un viejo amigo can be a longstanding friend. Use the context to interpret position rather than memorizing a rule for every adjective.",
+          "ex": "Nos cambiamos de casa sin salir del barrio. Nuestra nueva casa tiene cien años.",
+          "exEn": "We moved without leaving the neighborhood. Our new home is a hundred years old.",
+          "blank": "nueva casa",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adjective-position-meaning.7",
+          "fr": "Vi cómo la construyeron el año pasado. Es una casa nueva con ventanas grandes.",
+          "en": "I saw them build it last year. It's a newly built house with big windows.",
+          "note": "With certain adjectives, placement changes the usual interpretation. Un gran escritor praises a writer, while un escritor grande can describe physical size. Un viejo amigo can be a longstanding friend. Use the context to interpret position rather than memorizing a rule for every adjective.",
+          "ex": "Vi cómo la construyeron el año pasado. Es una casa nueva con ventanas grandes.",
+          "exEn": "I saw them build it last year. It's a newly built house with big windows.",
+          "blank": "casa nueva",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adjective-position-meaning.8",
+          "fr": "Yo pedí lo que había pedido Ana. Elegimos el mismo plato.",
+          "en": "I ordered what Ana had ordered. We chose the same dish.",
+          "note": "With certain adjectives, placement changes the usual interpretation. Un gran escritor praises a writer, while un escritor grande can describe physical size. Un viejo amigo can be a longstanding friend. Use the context to interpret position rather than memorizing a rule for every adjective.",
+          "ex": "Yo pedí lo que había pedido Ana. Elegimos el mismo plato.",
+          "exEn": "I ordered what Ana had ordered. We chose the same dish.",
+          "blank": "mismo plato",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adjective-position-meaning.9",
+          "fr": "El director quiso venir en persona. El director mismo nos abrió la puerta.",
+          "en": "The director wanted to come in person. The director himself opened the door for us.",
+          "note": "With certain adjectives, placement changes the usual interpretation. Un gran escritor praises a writer, while un escritor grande can describe physical size. Un viejo amigo can be a longstanding friend. Use the context to interpret position rather than memorizing a rule for every adjective.",
+          "ex": "El director quiso venir en persona. El director mismo nos abrió la puerta.",
+          "exEn": "The director wanted to come in person. The director himself opened the door for us.",
+          "blank": "director mismo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adjective-position-meaning.10",
+          "fr": "Nadie más sabía la respuesta. Laura fue la única persona que levantó la mano.",
+          "en": "Nobody else knew the answer. Laura was the only person who raised her hand.",
+          "note": "With certain adjectives, placement changes the usual interpretation. Un gran escritor praises a writer, while un escritor grande can describe physical size. Un viejo amigo can be a longstanding friend. Use the context to interpret position rather than memorizing a rule for every adjective.",
+          "ex": "Nadie más sabía la respuesta. Laura fue la única persona que levantó la mano.",
+          "exEn": "Nobody else knew the answer. Laura was the only person who raised her hand.",
+          "blank": "única persona",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "adjective-position-meaning.p1",
+          "fr": "Ayer nos mudamos a una vivienda que ya tiene ochenta años. Esta es nuestra nueva casa.",
+          "ask": "«Ayer nos mudamos a una vivienda que ya tiene ochenta años. Esta es nuestra nueva casa.» In context, in what sense is the home new?",
+          "en": "It is new to the people who moved in.",
+          "ex": "Ayer nos mudamos a una vivienda que ya tiene ochenta años. Esta es nuestra nueva casa.",
+          "exEn": "Yesterday we moved into a home that is already eighty years old. This is our new home.",
+          "options": [
+            "It has just been built.",
+            "The whole street was rebuilt yesterday.",
+            "Its age is unknown."
+          ]
+        },
+        {
+          "id": "adjective-position-meaning.p2",
+          "fr": "Todos lo admiran por su trabajo, aunque es bajo de estatura. Dicen que es un gran actor.",
+          "ask": "«Todos lo admiran por su trabajo, aunque es bajo de estatura. Dicen que es un gran actor.» What are they praising?",
+          "en": "His skill as an actor.",
+          "ex": "Todos lo admiran por su trabajo, aunque es bajo de estatura. Dicen que es un gran actor.",
+          "exEn": "Everyone admires his work, although he's short. They say he's a great actor.",
+          "options": [
+            "His height.",
+            "His age.",
+            "His new home."
+          ]
+        },
+        {
+          "id": "adjective-position-meaning.p3",
+          "fr": "Tu vecina y yo vamos al mismo sitio. Compartimos la misma dirección.",
+          "ask": "«Tu vecina y yo vamos al mismo sitio. Compartimos la misma dirección.» What does misma express here?",
+          "en": "The two addresses are identical.",
+          "ex": "Tu vecina y yo vamos al mismo sitio. Compartimos la misma dirección.",
+          "exEn": "Your neighbor and I are heading to the same place. We share the same address.",
+          "options": [
+            "The address belongs to nobody.",
+            "The address was assigned today.",
+            "The neighbor went alone."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "work-and-study-vocab",
+      "category": "vocabulary",
+      "level": "B1",
+      "prerequisites": [
+        "jobs-vocab"
+      ],
+      "teaching": {
+        "rule": "Follow a person from an application to a job, or from enrollment to a qualification. A carrera can be a course of university study. A colegio usually means a school. Employers may request a currículum or a hoja de vida, depending on where the notice comes from.",
+        "examples": [
+          {
+            "fr": "El trabajo me interesa. Mañana tengo una entrevista con la directora.",
+            "en": "I'm interested in the job. Tomorrow I have an interview with the director.",
+            "note": "Follow a person from an application to a job, or from enrollment to a qualification. A carrera can be a course of university study. A colegio usually means a school. Employers may request a currículum or a hoja de vida, depending on where the notice comes from."
+          },
+          {
+            "fr": "Escribí mis estudios y mis trabajos anteriores. Envié mi currículum a la empresa.",
+            "en": "I wrote down my education and previous jobs. I sent my résumé to the company.",
+            "note": "Follow a person from an application to a job, or from enrollment to a qualification. A carrera can be a course of university study. A colegio usually means a school. Employers may request a currículum or a hoja de vida, depending on where the notice comes from."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ya acepté las condiciones. Esta tarde firmo el contrato.",
+            "en": "I've accepted the terms. This afternoon I'm signing the contract.",
+            "note": "Follow a person from an application to a job, or from enrollment to a qualification. A carrera can be a course of university study. A colegio usually means a school. Employers may request a currículum or a hoja de vida, depending on where the notice comes from."
+          }
+        ],
+        "commonMistake": "An interview invites you to speak with the employer. A contrato records the terms after an agreement. Being invited to an interview does not itself mean you have a job."
+      },
+      "items": [
+        {
+          "id": "work-and-study-vocab.1",
+          "fr": "El trabajo me interesa. Mañana tengo una entrevista con la directora.",
+          "en": "I'm interested in the job. Tomorrow I have an interview with the director.",
+          "note": "Follow a person from an application to a job, or from enrollment to a qualification. A carrera can be a course of university study. A colegio usually means a school. Employers may request a currículum or a hoja de vida, depending on where the notice comes from.",
+          "ex": "El trabajo me interesa. Mañana tengo una entrevista con la directora.",
+          "exEn": "I'm interested in the job. Tomorrow I have an interview with the director.",
+          "blank": "entrevista",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "work-and-study-vocab.2",
+          "fr": "Escribí mis estudios y mis trabajos anteriores. Envié mi currículum a la empresa.",
+          "en": "I wrote down my education and previous jobs. I sent my résumé to the company.",
+          "note": "Follow a person from an application to a job, or from enrollment to a qualification. A carrera can be a course of university study. A colegio usually means a school. Employers may request a currículum or a hoja de vida, depending on where the notice comes from.",
+          "ex": "Escribí mis estudios y mis trabajos anteriores. Envié mi currículum a la empresa.",
+          "exEn": "I wrote down my education and previous jobs. I sent my résumé to the company.",
+          "blank": "currículum",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "work-and-study-vocab.3",
+          "fr": "Ya acepté las condiciones. Esta tarde firmo el contrato.",
+          "en": "I've accepted the terms. This afternoon I'm signing the contract.",
+          "note": "Follow a person from an application to a job, or from enrollment to a qualification. A carrera can be a course of university study. A colegio usually means a school. Employers may request a currículum or a hoja de vida, depending on where the notice comes from.",
+          "ex": "Ya acepté las condiciones. Esta tarde firmo el contrato.",
+          "exEn": "I've accepted the terms. This afternoon I'm signing the contract.",
+          "blank": "contrato",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "work-and-study-vocab.4",
+          "fr": "Pregunté cuánto pagan por mes. El sueldo aparece en la oferta.",
+          "en": "I asked how much they pay per month. The salary is in the job posting.",
+          "note": "Follow a person from an application to a job, or from enrollment to a qualification. A carrera can be a course of university study. A colegio usually means a school. Employers may request a currículum or a hoja de vida, depending on where the notice comes from.",
+          "ex": "Pregunté cuánto pagan por mes. El sueldo aparece en la oferta.",
+          "exEn": "I asked how much they pay per month. The salary is in the job posting.",
+          "blank": "sueldo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "work-and-study-vocab.5",
+          "fr": "Nos reunimos donde trabaja mi madre. Su oficina está en el segundo piso.",
+          "en": "We met where my mother works. Her office is on the second floor.",
+          "note": "Follow a person from an application to a job, or from enrollment to a qualification. A carrera can be a course of university study. A colegio usually means a school. Employers may request a currículum or a hoja de vida, depending on where the notice comes from.",
+          "ex": "Nos reunimos donde trabaja mi madre. Su oficina está en el segundo piso.",
+          "exEn": "We met where my mother works. Her office is on the second floor.",
+          "blank": "oficina",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "work-and-study-vocab.6",
+          "fr": "Estudio medicina desde hace dos años. Elegí esta carrera para trabajar en un hospital.",
+          "en": "I've been studying medicine for two years. I chose this degree program so I could work in a hospital.",
+          "note": "Follow a person from an application to a job, or from enrollment to a qualification. A carrera can be a course of university study. A colegio usually means a school. Employers may request a currículum or a hoja de vida, depending on where the notice comes from.",
+          "ex": "Estudio medicina desde hace dos años. Elegí esta carrera para trabajar en un hospital.",
+          "exEn": "I've been studying medicine for two years. I chose this degree program so I could work in a hospital.",
+          "blank": "carrera",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "work-and-study-vocab.7",
+          "fr": "Historia es mi materia favorita. Esta semana estudiamos el pasado del barrio.",
+          "en": "History is my favorite subject. This week we're studying the neighborhood's past.",
+          "note": "Follow a person from an application to a job, or from enrollment to a qualification. A carrera can be a course of university study. A colegio usually means a school. Employers may request a currículum or a hoja de vida, depending on where the notice comes from.",
+          "ex": "Historia es mi materia favorita. Esta semana estudiamos el pasado del barrio.",
+          "exEn": "History is my favorite subject. This week we're studying the neighborhood's past.",
+          "blank": "materia",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "work-and-study-vocab.8",
+          "fr": "El viernes tengo un examen de lengua. Esta noche voy a repasar con Ana.",
+          "en": "I have a language exam on Friday. Tonight I'm going to review with Ana.",
+          "note": "Follow a person from an application to a job, or from enrollment to a qualification. A carrera can be a course of university study. A colegio usually means a school. Employers may request a currículum or a hoja de vida, depending on where the notice comes from.",
+          "ex": "El viernes tengo un examen de lengua. Esta noche voy a repasar con Ana.",
+          "exEn": "I have a language exam on Friday. Tonight I'm going to review with Ana.",
+          "blank": "examen",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "work-and-study-vocab.9",
+          "fr": "Me entregaron el trabajo corregido. Al final de la página estaba mi nota.",
+          "en": "They gave me back my marked work. My grade was at the bottom of the page.",
+          "note": "Follow a person from an application to a job, or from enrollment to a qualification. A carrera can be a course of university study. A colegio usually means a school. Employers may request a currículum or a hoja de vida, depending on where the notice comes from.",
+          "ex": "Me entregaron el trabajo corregido. Al final de la página estaba mi nota.",
+          "exEn": "They gave me back my marked work. My grade was at the bottom of the page.",
+          "blank": "nota",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "work-and-study-vocab.10",
+          "fr": "Ana terminó todos sus estudios. Hoy recibe su título de maestra.",
+          "en": "Ana finished all her studies. Today she's getting her teaching qualification.",
+          "note": "Follow a person from an application to a job, or from enrollment to a qualification. A carrera can be a course of university study. A colegio usually means a school. Employers may request a currículum or a hoja de vida, depending on where the notice comes from.",
+          "ex": "Ana terminó todos sus estudios. Hoy recibe su título de maestra.",
+          "exEn": "Ana finished all her studies. Today she's getting her teaching qualification.",
+          "blank": "título",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "work-and-study-vocab.p1",
+          "fr": "Leí los horarios y el pago antes de firmar. Después guardé una copia del ___.",
+          "ask": "Which document records the agreed terms of a job? «Leí los horarios y el pago antes de firmar. Después guardé una copia del ___.»",
+          "en": "contrato",
+          "ex": "Leí los horarios y el pago antes de firmar. Después guardé una copia del contrato.",
+          "exEn": "I read the hours and pay before signing. Then I kept a copy of the contract.",
+          "options": [
+            "examen",
+            "sueldo",
+            "título"
+          ]
+        },
+        {
+          "id": "work-and-study-vocab.p2",
+          "fr": "La empresa me pide una hoja de vida. Quiere conocer mis estudios y mi experiencia antes de la entrevista.",
+          "ask": "«La empresa me pide una hoja de vida. Quiere conocer mis estudios y mi experiencia antes de la entrevista.» What should the applicant send?",
+          "en": "A résumé describing education and experience.",
+          "ex": "La empresa me pide una hoja de vida. Quiere conocer mis estudios y mi experiencia antes de la entrevista.",
+          "exEn": "The company is asking me for a résumé. It wants to know my education and experience before the interview.",
+          "options": [
+            "A health report.",
+            "A receipt for the interview.",
+            "A signed school timetable."
+          ]
+        },
+        {
+          "id": "work-and-study-vocab.p3",
+          "fr": "Estudio tres materias este año. Cada materia tiene una profesora diferente.",
+          "ask": "«Estudio tres materias este año. Cada materia tiene una profesora diferente.» Which meaning of materia fits here?",
+          "en": "A subject of study.",
+          "ex": "Estudio tres materias este año. Cada materia tiene una profesora diferente.",
+          "exEn": "I'm taking three subjects this year. Each subject has a different teacher.",
+          "options": [
+            "A teacher's salary.",
+            "A job contract.",
+            "A company office."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "technology-internet-vocab",
+      "category": "vocabulary",
+      "level": "B1",
+      "prerequisites": [
+        "everyday-vocab"
+      ],
+      "teaching": {
+        "rule": "Choose the word that identifies the part of a device or the action on a file. Descargar brings a file to your device and subir sends it to an online location. In everyday speech, computadora and celular are common across much of Latin America; ordenador and móvil are familiar in Spain.",
+        "examples": [
+          {
+            "fr": "La pantalla se quedó negra. Todavía oigo la música, pero no veo nada.",
+            "en": "The screen went black. I can still hear the music, but I can't see anything.",
+            "note": "Choose the word that identifies the part of a device or the action on a file. Descargar brings a file to your device and subir sends it to an online location. In everyday speech, computadora and celular are common across much of Latin America; ordenador and móvil are familiar in Spain."
+          },
+          {
+            "fr": "Necesito escribir una carta larga. Para eso prefiero el teclado de mi computadora.",
+            "en": "I need to write a long letter. For that I prefer my computer keyboard.",
+            "note": "Choose the word that identifies the part of a device or the action on a file. Descargar brings a file to your device and subir sends it to an online location. In everyday speech, computadora and celular are common across much of Latin America; ordenador and móvil are familiar in Spain."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "No recuerdo la contraseña. Por eso no puedo entrar en mi cuenta.",
+            "en": "I don't remember the password. That's why I can't sign in to my account.",
+            "note": "Choose the word that identifies the part of a device or the action on a file. Descargar brings a file to your device and subir sends it to an online location. In everyday speech, computadora and celular are common across much of Latin America; ordenador and móvil are familiar in Spain."
+          }
+        ],
+        "commonMistake": "A contraseña lets an authorized person sign in. An enlace opens a location. A message can contain either one, so check what the person is asking you to do."
+      },
+      "items": [
+        {
+          "id": "technology-internet-vocab.1",
+          "fr": "La pantalla se quedó negra. Todavía oigo la música, pero no veo nada.",
+          "en": "The screen went black. I can still hear the music, but I can't see anything.",
+          "note": "Choose the word that identifies the part of a device or the action on a file. Descargar brings a file to your device and subir sends it to an online location. In everyday speech, computadora and celular are common across much of Latin America; ordenador and móvil are familiar in Spain.",
+          "ex": "La pantalla se quedó negra. Todavía oigo la música, pero no veo nada.",
+          "exEn": "The screen went black. I can still hear the music, but I can't see anything.",
+          "blank": "pantalla",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "technology-internet-vocab.2",
+          "fr": "Necesito escribir una carta larga. Para eso prefiero el teclado de mi computadora.",
+          "en": "I need to write a long letter. For that I prefer my computer keyboard.",
+          "note": "Choose the word that identifies the part of a device or the action on a file. Descargar brings a file to your device and subir sends it to an online location. In everyday speech, computadora and celular are common across much of Latin America; ordenador and móvil are familiar in Spain.",
+          "ex": "Necesito escribir una carta larga. Para eso prefiero el teclado de mi computadora.",
+          "exEn": "I need to write a long letter. For that I prefer my computer keyboard.",
+          "blank": "teclado",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "technology-internet-vocab.3",
+          "fr": "No recuerdo la contraseña. Por eso no puedo entrar en mi cuenta.",
+          "en": "I don't remember the password. That's why I can't sign in to my account.",
+          "note": "Choose the word that identifies the part of a device or the action on a file. Descargar brings a file to your device and subir sends it to an online location. In everyday speech, computadora and celular are common across much of Latin America; ordenador and móvil are familiar in Spain.",
+          "ex": "No recuerdo la contraseña. Por eso no puedo entrar en mi cuenta.",
+          "exEn": "I don't remember the password. That's why I can't sign in to my account.",
+          "blank": "contraseña",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "technology-internet-vocab.4",
+          "fr": "Te envié un enlace por correo. Ábrelo para ver el horario.",
+          "en": "I emailed you a link. Open it to see the schedule.",
+          "note": "Choose the word that identifies the part of a device or the action on a file. Descargar brings a file to your device and subir sends it to an online location. In everyday speech, computadora and celular are common across much of Latin America; ordenador and móvil are familiar in Spain.",
+          "ex": "Te envié un enlace por correo. Ábrelo para ver el horario.",
+          "exEn": "I emailed you a link. Open it to see the schedule.",
+          "blank": "enlace",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "technology-internet-vocab.5",
+          "fr": "Busco el archivo con tu foto. ¿En qué carpeta lo guardaste?",
+          "en": "I'm looking for the file with your photo. Which folder did you save it in?",
+          "note": "Choose the word that identifies the part of a device or the action on a file. Descargar brings a file to your device and subir sends it to an online location. In everyday speech, computadora and celular are common across much of Latin America; ordenador and móvil are familiar in Spain.",
+          "ex": "Busco el archivo con tu foto. ¿En qué carpeta lo guardaste?",
+          "exEn": "I'm looking for the file with your photo. Which folder did you save it in?",
+          "blank": "archivo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "technology-internet-vocab.6",
+          "fr": "No tendré internet en el viaje. Voy a descargar el mapa ahora.",
+          "en": "I won't have internet during the trip. I'm going to download the map now.",
+          "note": "Choose the word that identifies the part of a device or the action on a file. Descargar brings a file to your device and subir sends it to an online location. In everyday speech, computadora and celular are common across much of Latin America; ordenador and móvil are familiar in Spain.",
+          "ex": "No tendré internet en el viaje. Voy a descargar el mapa ahora.",
+          "exEn": "I won't have internet during the trip. I'm going to download the map now.",
+          "blank": "descargar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "technology-internet-vocab.7",
+          "fr": "El trabajo ya está en mi computadora. Lo tengo que subir al sitio de la clase.",
+          "en": "The assignment is already on my computer. I need to upload it to the class site.",
+          "note": "Choose the word that identifies the part of a device or the action on a file. Descargar brings a file to your device and subir sends it to an online location. In everyday speech, computadora and celular are common across much of Latin America; ordenador and móvil are familiar in Spain.",
+          "ex": "El trabajo ya está en mi computadora. Lo tengo que subir al sitio de la clase.",
+          "exEn": "The assignment is already on my computer. I need to upload it to the class site.",
+          "blank": "subir",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "technology-internet-vocab.8",
+          "fr": "Uso una aplicación para ver cuándo llega el tren. Me avisa cinco minutos antes.",
+          "en": "I use an app to see when the train will arrive. It alerts me five minutes beforehand.",
+          "note": "Choose the word that identifies the part of a device or the action on a file. Descargar brings a file to your device and subir sends it to an online location. In everyday speech, computadora and celular are common across much of Latin America; ordenador and móvil are familiar in Spain.",
+          "ex": "Uso una aplicación para ver cuándo llega el tren. Me avisa cinco minutos antes.",
+          "exEn": "I use an app to see when the train will arrive. It alerts me five minutes beforehand.",
+          "blank": "aplicación",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "technology-internet-vocab.9",
+          "fr": "Hay dos redes con nombres parecidos. Elige la red que tenga el nombre de la escuela.",
+          "en": "There are two networks with similar names. Choose the network that has the school's name.",
+          "note": "Choose the word that identifies the part of a device or the action on a file. Descargar brings a file to your device and subir sends it to an online location. In everyday speech, computadora and celular are common across much of Latin America; ordenador and móvil are familiar in Spain.",
+          "ex": "Hay dos redes con nombres parecidos. Elige la red que tenga el nombre de la escuela.",
+          "exEn": "There are two networks with similar names. Choose the network that has the school's name.",
+          "blank": "red",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "technology-internet-vocab.10",
+          "fr": "Mi prima en Madrid dice «móvil». En mi casa llamamos celular a ese teléfono.",
+          "en": "My cousin in Madrid says “móvil.” In my family we call that phone a “celular.”",
+          "note": "Choose the word that identifies the part of a device or the action on a file. Descargar brings a file to your device and subir sends it to an online location. In everyday speech, computadora and celular are common across much of Latin America; ordenador and móvil are familiar in Spain.",
+          "ex": "Mi prima en Madrid dice «móvil». En mi casa llamamos celular a ese teléfono.",
+          "exEn": "My cousin in Madrid says “móvil.” In my family we call that phone a “celular.”",
+          "blank": "celular",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "technology-internet-vocab.p1",
+          "fr": "Quiero tener el cuento en mi teléfono antes de salir. Primero necesito ___ desde la página.",
+          "ask": "Choose the action that transfers the story to the device. «Quiero tener el cuento en mi teléfono antes de salir. Primero necesito ___ desde la página.»",
+          "en": "descargarlo",
+          "ex": "Quiero tener el cuento en mi teléfono antes de salir. Primero necesito descargarlo desde la página.",
+          "exEn": "I want the story on my phone before I go. First I need to download it from the page.",
+          "options": [
+            "subirlo",
+            "borrarlo",
+            "imprimirlo"
+          ]
+        },
+        {
+          "id": "technology-internet-vocab.p2",
+          "fr": "Ya escribí la dirección del sitio. Ahora me pide la ___ secreta de mi cuenta.",
+          "ask": "Which word refers to the secret sign-in information? «Ya escribí la dirección del sitio. Ahora me pide la ___ secreta de mi cuenta.»",
+          "en": "contraseña",
+          "ex": "Ya escribí la dirección del sitio. Ahora me pide la contraseña secreta de mi cuenta.",
+          "exEn": "I've typed the site address. Now it's asking for my secret account password.",
+          "options": [
+            "pantalla",
+            "carpeta",
+            "impresora"
+          ]
+        },
+        {
+          "id": "technology-internet-vocab.p3",
+          "fr": "Ana dice que su ordenador no funciona. Quiere escribir el informe en otra computadora.",
+          "ask": "«Ana dice que su ordenador no funciona. Quiere escribir el informe en otra computadora.» What does ordenador refer to here?",
+          "en": "A computer.",
+          "ex": "Ana dice que su ordenador no funciona. Quiere escribir el informe en otra computadora.",
+          "exEn": "Ana says her computer isn't working. She wants to write the report on another computer.",
+          "options": [
+            "A password.",
+            "A printer cartridge.",
+            "The author of the report."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "housing-vocab",
+      "category": "vocabulary",
+      "level": "B1",
+      "prerequisites": [
+        "home-vocab"
+      ],
+      "teaching": {
+        "rule": "Distinguish the person who owns a home from the person who rents it. Identify what a payment covers and describe a repair in practical terms. In Latin America you may hear departamento or apartamento for an apartment; piso is common in Spain.",
+        "examples": [
+          {
+            "fr": "Nos mudamos el próximo mes. Buscamos un departamento con dos habitaciones.",
+            "en": "We're moving next month. We're looking for a two-bedroom apartment.",
+            "note": "Distinguish the person who owns a home from the person who rents it. Identify what a payment covers and describe a repair in practical terms. In Latin America you may hear departamento or apartamento for an apartment; piso is common in Spain."
+          },
+          {
+            "fr": "La casa no está en venta. Solo se puede alquilar por un año.",
+            "en": "The house isn't for sale. It can only be rented for a year.",
+            "note": "Distinguish the person who owns a home from the person who rents it. Identify what a payment covers and describe a repair in practical terms. In Latin America you may hear departamento or apartamento for an apartment; piso is common in Spain."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Cada mes pagamos el alquiler. El agua está incluida en el precio.",
+            "en": "We pay the rent each month. Water is included in the price.",
+            "note": "Distinguish the person who owns a home from the person who rents it. Identify what a payment covers and describe a repair in practical terms. In Latin America you may hear departamento or apartamento for an apartment; piso is common in Spain."
+          }
+        ],
+        "commonMistake": "The monthly alquiler is the rent. A depósito can be a separate amount left as security. Ask what each amount covers when reading an offer."
+      },
+      "items": [
+        {
+          "id": "housing-vocab.1",
+          "fr": "Nos mudamos el próximo mes. Buscamos un departamento con dos habitaciones.",
+          "en": "We're moving next month. We're looking for a two-bedroom apartment.",
+          "note": "Distinguish the person who owns a home from the person who rents it. Identify what a payment covers and describe a repair in practical terms. In Latin America you may hear departamento or apartamento for an apartment; piso is common in Spain.",
+          "ex": "Nos mudamos el próximo mes. Buscamos un departamento con dos habitaciones.",
+          "exEn": "We're moving next month. We're looking for a two-bedroom apartment.",
+          "blank": "departamento",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "housing-vocab.2",
+          "fr": "La casa no está en venta. Solo se puede alquilar por un año.",
+          "en": "The house isn't for sale. It can only be rented for a year.",
+          "note": "Distinguish the person who owns a home from the person who rents it. Identify what a payment covers and describe a repair in practical terms. In Latin America you may hear departamento or apartamento for an apartment; piso is common in Spain.",
+          "ex": "La casa no está en venta. Solo se puede alquilar por un año.",
+          "exEn": "The house isn't for sale. It can only be rented for a year.",
+          "blank": "alquilar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "housing-vocab.3",
+          "fr": "Cada mes pagamos el alquiler. El agua está incluida en el precio.",
+          "en": "We pay the rent each month. Water is included in the price.",
+          "note": "Distinguish the person who owns a home from the person who rents it. Identify what a payment covers and describe a repair in practical terms. In Latin America you may hear departamento or apartamento for an apartment; piso is common in Spain.",
+          "ex": "Cada mes pagamos el alquiler. El agua está incluida en el precio.",
+          "exEn": "We pay the rent each month. Water is included in the price.",
+          "blank": "alquiler",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "housing-vocab.4",
+          "fr": "Antes de entrar dejamos un depósito. Nos lo devolverán si todo está bien al salir.",
+          "en": "Before moving in, we left a deposit. They'll return it if everything is in good condition when we leave.",
+          "note": "Distinguish the person who owns a home from the person who rents it. Identify what a payment covers and describe a repair in practical terms. In Latin America you may hear departamento or apartamento for an apartment; piso is common in Spain.",
+          "ex": "Antes de entrar dejamos un depósito. Nos lo devolverán si todo está bien al salir.",
+          "exEn": "Before moving in, we left a deposit. They'll return it if everything is in good condition when we leave.",
+          "blank": "depósito",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "housing-vocab.5",
+          "fr": "El dueño de la casa vive lejos. Cuando algo se rompe, lo llamamos por teléfono.",
+          "en": "The owner of the house lives far away. When something breaks, we phone him.",
+          "note": "Distinguish the person who owns a home from the person who rents it. Identify what a payment covers and describe a repair in practical terms. In Latin America you may hear departamento or apartamento for an apartment; piso is common in Spain.",
+          "ex": "El dueño de la casa vive lejos. Cuando algo se rompe, lo llamamos por teléfono.",
+          "exEn": "The owner of the house lives far away. When something breaks, we phone him.",
+          "blank": "dueño",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "housing-vocab.6",
+          "fr": "Luis paga por vivir aquí. Es el nuevo inquilino del segundo piso.",
+          "en": "Luis pays to live here. He's the new tenant on the second floor.",
+          "note": "Distinguish the person who owns a home from the person who rents it. Identify what a payment covers and describe a repair in practical terms. In Latin America you may hear departamento or apartamento for an apartment; piso is common in Spain.",
+          "ex": "Luis paga por vivir aquí. Es el nuevo inquilino del segundo piso.",
+          "exEn": "Luis pays to live here. He's the new tenant on the second floor.",
+          "blank": "inquilino",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "housing-vocab.7",
+          "fr": "Los vecinos de al lado nos invitaron a cenar. Así conocimos a otras familias del edificio.",
+          "en": "The neighbors next door invited us to dinner. That's how we met other families in the building.",
+          "note": "Distinguish the person who owns a home from the person who rents it. Identify what a payment covers and describe a repair in practical terms. In Latin America you may hear departamento or apartamento for an apartment; piso is common in Spain.",
+          "ex": "Los vecinos de al lado nos invitaron a cenar. Así conocimos a otras familias del edificio.",
+          "exEn": "The neighbors next door invited us to dinner. That's how we met other families in the building.",
+          "blank": "vecinos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "housing-vocab.8",
+          "fr": "Cada vez que llueve, cae agua del techo. Hay una gotera sobre mi cama.",
+          "en": "Every time it rains, water drips from the ceiling. There's a leak above my bed.",
+          "note": "Distinguish the person who owns a home from the person who rents it. Identify what a payment covers and describe a repair in practical terms. In Latin America you may hear departamento or apartamento for an apartment; piso is common in Spain.",
+          "ex": "Cada vez que llueve, cae agua del techo. Hay una gotera sobre mi cama.",
+          "exEn": "Every time it rains, water drips from the ceiling. There's a leak above my bed.",
+          "blank": "gotera",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "housing-vocab.9",
+          "fr": "No sale agua de la ducha. Un plomero vendrá a revisar la tubería.",
+          "en": "No water comes out of the shower. A plumber will come to check the pipe.",
+          "note": "Distinguish the person who owns a home from the person who rents it. Identify what a payment covers and describe a repair in practical terms. In Latin America you may hear departamento or apartamento for an apartment; piso is common in Spain.",
+          "ex": "No sale agua de la ducha. Un plomero vendrá a revisar la tubería.",
+          "exEn": "No water comes out of the shower. A plumber will come to check the pipe.",
+          "blank": "plomero",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "housing-vocab.10",
+          "fr": "En invierno la casa se enfría mucho. Encendemos la calefacción por la noche.",
+          "en": "The house gets very cold in winter. We turn on the heating at night.",
+          "note": "Distinguish the person who owns a home from the person who rents it. Identify what a payment covers and describe a repair in practical terms. In Latin America you may hear departamento or apartamento for an apartment; piso is common in Spain.",
+          "ex": "En invierno la casa se enfría mucho. Encendemos la calefacción por la noche.",
+          "exEn": "The house gets very cold in winter. We turn on the heating at night.",
+          "blank": "calefacción",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "housing-vocab.p1",
+          "fr": "La persona que vive aquí paga al propietario cada mes. En el contrato aparece como ___.",
+          "ask": "Which role describes the person renting the home? «La persona que vive aquí paga al propietario cada mes. En el contrato aparece como ___.»",
+          "en": "inquilino",
+          "ex": "La persona que vive aquí paga al propietario cada mes. En el contrato aparece como inquilino.",
+          "exEn": "The person living here pays the owner each month. The contract lists him as the tenant.",
+          "options": [
+            "dueño",
+            "plomero",
+            "comprador"
+          ]
+        },
+        {
+          "id": "housing-vocab.p2",
+          "fr": "Pagué una cantidad que recuperaré al dejar la casa en buen estado. Era el ___.",
+          "ask": "Which payment is refundable in this agreement? «Pagué una cantidad que recuperaré al dejar la casa en buen estado. Era el ___.»",
+          "en": "depósito",
+          "ex": "Pagué una cantidad que recuperaré al dejar la casa en buen estado. Era el depósito.",
+          "exEn": "I paid an amount I'll get back if I leave the house in good shape. It was the deposit.",
+          "options": [
+            "salario",
+            "alquiler mensual",
+            "precio de venta"
+          ]
+        },
+        {
+          "id": "housing-vocab.p3",
+          "fr": "La pared se moja cuando llueve. El dueño viene hoy a ver la ___.",
+          "ask": "Which problem best explains the water? «La pared se moja cuando llueve. El dueño viene hoy a ver la ___.»",
+          "en": "gotera",
+          "ex": "La pared se moja cuando llueve. El dueño viene hoy a ver la gotera.",
+          "exEn": "The wall gets wet when it rains. The landlord is coming today to see the leak.",
+          "options": [
+            "calefacción",
+            "mudanza",
+            "llave"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "everyday-admin-vocab",
+      "category": "vocabulary",
+      "level": "B1",
+      "prerequisites": [
+        "numbers-time"
+      ],
+      "teaching": {
+        "rule": "Follow the steps in a routine bank or office visit. A cita reserves a time, a formulario collects information, and a firma confirms a document. Local forms use different terms for identification, so read the label on the particular form before filling it in.",
+        "examples": [
+          {
+            "fr": "No atienden sin cita. Llamé y me dieron una hora para el jueves.",
+            "en": "They don't see people without an appointment. I called and they gave me a time on Thursday.",
+            "note": "Follow the steps in a routine bank or office visit. A cita reserves a time, a formulario collects information, and a firma confirms a document. Local forms use different terms for identification, so read the label on the particular form before filling it in."
+          },
+          {
+            "fr": "Ya hice el trámite para cambiar mi dirección. Solo falta que me llegue la carta.",
+            "en": "I've completed the procedure for changing my address. I just need the letter to arrive.",
+            "note": "Follow the steps in a routine bank or office visit. A cita reserves a time, a formulario collects information, and a firma confirms a document. Local forms use different terms for identification, so read the label on the particular form before filling it in."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "La señora de la ventanilla me pidió el número. Se lo pasé por debajo del vidrio.",
+            "en": "The woman at the counter asked me for the number. I passed it to her under the glass.",
+            "note": "Follow the steps in a routine bank or office visit. A cita reserves a time, a formulario collects information, and a firma confirms a document. Local forms use different terms for identification, so read the label on the particular form before filling it in."
+          }
+        ],
+        "commonMistake": "Giving your name is one step. Firmar means adding your signature, which may still be required after every field is complete."
+      },
+      "items": [
+        {
+          "id": "everyday-admin-vocab.1",
+          "fr": "No atienden sin cita. Llamé y me dieron una hora para el jueves.",
+          "en": "They don't see people without an appointment. I called and they gave me a time on Thursday.",
+          "note": "Follow the steps in a routine bank or office visit. A cita reserves a time, a formulario collects information, and a firma confirms a document. Local forms use different terms for identification, so read the label on the particular form before filling it in.",
+          "ex": "No atienden sin cita. Llamé y me dieron una hora para el jueves.",
+          "exEn": "They don't see people without an appointment. I called and they gave me a time on Thursday.",
+          "blank": "cita",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-admin-vocab.2",
+          "fr": "Ya hice el trámite para cambiar mi dirección. Solo falta que me llegue la carta.",
+          "en": "I've completed the procedure for changing my address. I just need the letter to arrive.",
+          "note": "Follow the steps in a routine bank or office visit. A cita reserves a time, a formulario collects information, and a firma confirms a document. Local forms use different terms for identification, so read the label on the particular form before filling it in.",
+          "ex": "Ya hice el trámite para cambiar mi dirección. Solo falta que me llegue la carta.",
+          "exEn": "I've completed the procedure for changing my address. I just need the letter to arrive.",
+          "blank": "trámite",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-admin-vocab.3",
+          "fr": "La señora de la ventanilla me pidió el número. Se lo pasé por debajo del vidrio.",
+          "en": "The woman at the counter asked me for the number. I passed it to her under the glass.",
+          "note": "Follow the steps in a routine bank or office visit. A cita reserves a time, a formulario collects information, and a firma confirms a document. Local forms use different terms for identification, so read the label on the particular form before filling it in.",
+          "ex": "La señora de la ventanilla me pidió el número. Se lo pasé por debajo del vidrio.",
+          "exEn": "The woman at the counter asked me for the number. I passed it to her under the glass.",
+          "blank": "ventanilla",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-admin-vocab.4",
+          "fr": "Me dieron un formulario en blanco. Escribí mi nombre en la primera casilla.",
+          "en": "They gave me a blank form. I wrote my name in the first box.",
+          "note": "Follow the steps in a routine bank or office visit. A cita reserves a time, a formulario collects information, and a firma confirms a document. Local forms use different terms for identification, so read the label on the particular form before filling it in.",
+          "ex": "Me dieron un formulario en blanco. Escribí mi nombre en la primera casilla.",
+          "exEn": "They gave me a blank form. I wrote my name in the first box.",
+          "blank": "formulario",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-admin-vocab.5",
+          "fr": "Me falta llenar la última parte. Después puedo entregar la solicitud.",
+          "en": "I still need to fill in the last part. Then I can hand in the application.",
+          "note": "Follow the steps in a routine bank or office visit. A cita reserves a time, a formulario collects information, and a firma confirms a document. Local forms use different terms for identification, so read the label on the particular form before filling it in.",
+          "ex": "Me falta llenar la última parte. Después puedo entregar la solicitud.",
+          "exEn": "I still need to fill in the last part. Then I can hand in the application.",
+          "blank": "llenar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-admin-vocab.6",
+          "fr": "Leí todas las condiciones antes de firmar. Quería entender lo que aceptaba.",
+          "en": "I read all the conditions before signing. I wanted to understand what I was agreeing to.",
+          "note": "Follow the steps in a routine bank or office visit. A cita reserves a time, a formulario collects information, and a firma confirms a document. Local forms use different terms for identification, so read the label on the particular form before filling it in.",
+          "ex": "Leí todas las condiciones antes de firmar. Quería entender lo que aceptaba.",
+          "exEn": "I read all the conditions before signing. I wanted to understand what I was agreeing to.",
+          "blank": "firmar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-admin-vocab.7",
+          "fr": "El banco abrió una cuenta a mi nombre. Ahora puedo recibir el pago allí.",
+          "en": "The bank opened an account in my name. Now I can receive the payment there.",
+          "note": "Follow the steps in a routine bank or office visit. A cita reserves a time, a formulario collects information, and a firma confirms a document. Local forms use different terms for identification, so read the label on the particular form before filling it in.",
+          "ex": "El banco abrió una cuenta a mi nombre. Ahora puedo recibir el pago allí.",
+          "exEn": "The bank opened an account in my name. Now I can receive the payment there.",
+          "blank": "cuenta",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-admin-vocab.8",
+          "fr": "El dinero llegó directamente de otro banco. Fue una transferencia de mi hermana.",
+          "en": "The money came directly from another bank. It was a transfer from my sister.",
+          "note": "Follow the steps in a routine bank or office visit. A cita reserves a time, a formulario collects information, and a firma confirms a document. Local forms use different terms for identification, so read the label on the particular form before filling it in.",
+          "ex": "El dinero llegó directamente de otro banco. Fue una transferencia de mi hermana.",
+          "exEn": "The money came directly from another bank. It was a transfer from my sister.",
+          "blank": "transferencia",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-admin-vocab.9",
+          "fr": "Quiero conservar el documento original. ¿Les sirve una fotocopia de las dos caras?",
+          "en": "I want to keep the original document. Will a photocopy of both sides work for you?",
+          "note": "Follow the steps in a routine bank or office visit. A cita reserves a time, a formulario collects information, and a firma confirms a document. Local forms use different terms for identification, so read the label on the particular form before filling it in.",
+          "ex": "Quiero conservar el documento original. ¿Les sirve una fotocopia de las dos caras?",
+          "exEn": "I want to keep the original document. Will a photocopy of both sides work for you?",
+          "blank": "fotocopia",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-admin-vocab.10",
+          "fr": "Ya lleva mi firma. Falta el sello oficial de la oficina.",
+          "en": "It already has my signature. It still needs the office's official stamp.",
+          "note": "Follow the steps in a routine bank or office visit. A cita reserves a time, a formulario collects information, and a firma confirms a document. Local forms use different terms for identification, so read the label on the particular form before filling it in.",
+          "ex": "Ya lleva mi firma. Falta el sello oficial de la oficina.",
+          "exEn": "It already has my signature. It still needs the office's official stamp.",
+          "blank": "sello",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "everyday-admin-vocab.p1",
+          "fr": "La web dice «solicite un turno». Nos pide elegir día y hora para la cita.",
+          "ask": "«La web dice «solicite un turno». Nos pide elegir día y hora para la cita.» What should the visitor do next?",
+          "en": "Choose an appointment time.",
+          "ex": "La web dice «solicite un turno». Nos pide elegir día y hora para la cita.",
+          "exEn": "The website says “request a time slot.” It's asking us to choose the day and time for the appointment.",
+          "options": [
+            "Send a bank transfer.",
+            "Buy an official stamp.",
+            "Photocopy a bank card."
+          ]
+        },
+        {
+          "id": "everyday-admin-vocab.p2",
+          "fr": "Ya revisé el documento y acepto lo escrito. Ahora tengo que ___ al pie de la página.",
+          "ask": "Which action records the visitor's agreement? «Ya revisé el documento y acepto lo escrito. Ahora tengo que ___ al pie de la página.»",
+          "en": "firmar",
+          "ex": "Ya revisé el documento y acepto lo escrito. Ahora tengo que firmar al pie de la página.",
+          "exEn": "I've reviewed the document and accept what's written. Now I need to sign at the bottom of the page.",
+          "options": [
+            "cobrar",
+            "imprimir",
+            "pedir hora"
+          ]
+        },
+        {
+          "id": "everyday-admin-vocab.p3",
+          "fr": "Ana mandó dinero de su cuenta a la mía. El banco confirmó la ___.",
+          "ask": "Choose the banking term described. «Ana mandó dinero de su cuenta a la mía. El banco confirmó la ___.»",
+          "en": "transferencia",
+          "ex": "Ana mandó dinero de su cuenta a la mía. El banco confirmó la transferencia.",
+          "exEn": "Ana sent money from her account to mine. The bank confirmed the transfer.",
+          "options": [
+            "ventanilla",
+            "fotocopia",
+            "cita"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "false-friends",
+      "category": "vocabulary",
+      "level": "B1",
+      "prerequisites": [
+        "everyday-vocab"
+      ],
+      "teaching": {
+        "rule": "Read the complete action before translating a familiar-looking word. For an English speaker asistir a is frequently to attend, actual means current and una carpeta is a folder. False friends depend on the learner's other languages, so the English comparison is named explicitly here.",
+        "examples": [
+          {
+            "fr": "El informe actual tiene la fecha de hoy. El anterior era del mes pasado.",
+            "en": "The current report has today's date. The previous one was from last month.",
+            "note": "Read the complete action before translating a familiar-looking word. For an English speaker asistir a is frequently to attend, actual means current and una carpeta is a folder. False friends depend on the learner's other languages, so the English comparison is named explicitly here."
+          },
+          {
+            "fr": "Anoche pude asistir al concierto. Lo vi desde la segunda fila.",
+            "en": "Last night I was able to attend the concert. I watched it from the second row.",
+            "note": "Read the complete action before translating a familiar-looking word. For an English speaker asistir a is frequently to attend, actual means current and una carpeta is a folder. False friends depend on the learner's other languages, so the English comparison is named explicitly here."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Invitaron a veinte personas y vinieron todas. La reunión fue un éxito.",
+            "en": "They invited twenty people and all of them came. The meeting was a success.",
+            "note": "Read the complete action before translating a familiar-looking word. For an English speaker asistir a is frequently to attend, actual means current and una carpeta is a folder. False friends depend on the learner's other languages, so the English comparison is named explicitly here."
+          }
+        ],
+        "commonMistake": "Estoy embarazada means I am pregnant. For embarrassment a speaker might say me da vergüenza. Similar spelling in English does not settle the Spanish meaning."
+      },
+      "items": [
+        {
+          "id": "false-friends.1",
+          "fr": "El informe actual tiene la fecha de hoy. El anterior era del mes pasado.",
+          "en": "The current report has today's date. The previous one was from last month.",
+          "note": "Read the complete action before translating a familiar-looking word. For an English speaker asistir a is frequently to attend, actual means current and una carpeta is a folder. False friends depend on the learner's other languages, so the English comparison is named explicitly here.",
+          "ex": "El informe actual tiene la fecha de hoy. El anterior era del mes pasado.",
+          "exEn": "The current report has today's date. The previous one was from last month.",
+          "blank": "actual",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "false-friends.2",
+          "fr": "Anoche pude asistir al concierto. Lo vi desde la segunda fila.",
+          "en": "Last night I was able to attend the concert. I watched it from the second row.",
+          "note": "Read the complete action before translating a familiar-looking word. For an English speaker asistir a is frequently to attend, actual means current and una carpeta is a folder. False friends depend on the learner's other languages, so the English comparison is named explicitly here.",
+          "ex": "Anoche pude asistir al concierto. Lo vi desde la segunda fila.",
+          "exEn": "Last night I was able to attend the concert. I watched it from the second row.",
+          "blank": "asistir",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "false-friends.3",
+          "fr": "Invitaron a veinte personas y vinieron todas. La reunión fue un éxito.",
+          "en": "They invited twenty people and all of them came. The meeting was a success.",
+          "note": "Read the complete action before translating a familiar-looking word. For an English speaker asistir a is frequently to attend, actual means current and una carpeta is a folder. False friends depend on the learner's other languages, so the English comparison is named explicitly here.",
+          "ex": "Invitaron a veinte personas y vinieron todas. La reunión fue un éxito.",
+          "exEn": "They invited twenty people and all of them came. The meeting was a success.",
+          "blank": "éxito",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "false-friends.4",
+          "fr": "Guarda los papeles en esta carpeta. Así no se perderán dentro de tu bolsa.",
+          "en": "Put the papers in this folder. That way they won't get lost in your bag.",
+          "note": "Read the complete action before translating a familiar-looking word. For an English speaker asistir a is frequently to attend, actual means current and una carpeta is a folder. False friends depend on the learner's other languages, so the English comparison is named explicitly here.",
+          "ex": "Guarda los papeles en esta carpeta. Así no se perderán dentro de tu bolsa.",
+          "exEn": "Put the papers in this folder. That way they won't get lost in your bag.",
+          "blank": "carpeta",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "false-friends.5",
+          "fr": "Mi hermana está embarazada. Su bebé nacerá en abril.",
+          "en": "My sister is pregnant. Her baby is due in April.",
+          "note": "Read the complete action before translating a familiar-looking word. For an English speaker asistir a is frequently to attend, actual means current and una carpeta is a folder. False friends depend on the learner's other languages, so the English comparison is named explicitly here.",
+          "ex": "Mi hermana está embarazada. Su bebé nacerá en abril.",
+          "exEn": "My sister is pregnant. Her baby is due in April.",
+          "blank": "embarazada",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "false-friends.6",
+          "fr": "Necesito comprar ese libro. Voy a la librería junto al mercado.",
+          "en": "I need to buy that book. I'm going to the bookshop by the market.",
+          "note": "Read the complete action before translating a familiar-looking word. For an English speaker asistir a is frequently to attend, actual means current and una carpeta is a folder. False friends depend on the learner's other languages, so the English comparison is named explicitly here.",
+          "ex": "Necesito comprar ese libro. Voy a la librería junto al mercado.",
+          "exEn": "I need to buy that book. I'm going to the bookshop by the market.",
+          "blank": "librería",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "false-friends.7",
+          "fr": "Ya tenemos el plan. Ahora falta realizar el trabajo que prometimos.",
+          "en": "We already have the plan. Now we need to carry out the work we promised.",
+          "note": "Read the complete action before translating a familiar-looking word. For an English speaker asistir a is frequently to attend, actual means current and una carpeta is a folder. False friends depend on the learner's other languages, so the English comparison is named explicitly here.",
+          "ex": "Ya tenemos el plan. Ahora falta realizar el trabajo que prometimos.",
+          "exEn": "We already have the plan. Now we need to carry out the work we promised.",
+          "blank": "realizar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "false-friends.8",
+          "fr": "Mi hijo es muy sensible a los gritos. Le hablamos con voz tranquila.",
+          "en": "My son is very sensitive to shouting. We speak to him in a calm voice.",
+          "note": "Read the complete action before translating a familiar-looking word. For an English speaker asistir a is frequently to attend, actual means current and una carpeta is a folder. False friends depend on the learner's other languages, so the English comparison is named explicitly here.",
+          "ex": "Mi hijo es muy sensible a los gritos. Le hablamos con voz tranquila.",
+          "exEn": "My son is very sensitive to shouting. We speak to him in a calm voice.",
+          "blank": "sensible",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "false-friends.9",
+          "fr": "Acabo de poner a dormir al niño. Perdón por molestar a esta hora.",
+          "en": "I've just put the child to bed. Sorry to bother you at this hour.",
+          "note": "Read the complete action before translating a familiar-looking word. For an English speaker asistir a is frequently to attend, actual means current and una carpeta is a folder. False friends depend on the learner's other languages, so the English comparison is named explicitly here.",
+          "ex": "Acabo de poner a dormir al niño. Perdón por molestar a esta hora.",
+          "exEn": "I've just put the child to bed. Sorry to bother you at this hour.",
+          "blank": "molestar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "false-friends.10",
+          "fr": "Le pregunté dónde trabaja. Me llevó a su oficina y me enseñó su escritorio.",
+          "en": "I asked where she works. She took me to her office and showed me her desk.",
+          "note": "A pt-BR speaker may associate oficina with a workshop. Here the desk and the visit identify an office.",
+          "ex": "Le pregunté dónde trabaja. Me llevó a su oficina y me enseñó su escritorio.",
+          "exEn": "I asked where she works. She took me to her office and showed me her desk.",
+          "blank": "oficina",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "false-friends.p1",
+          "fr": "El texto compara la ciudad de 1950 con la ciudad actual. Las fotos nuevas se tomaron ayer.",
+          "ask": "«El texto compara la ciudad de 1950 con la ciudad actual. Las fotos nuevas se tomaron ayer.» What does actual mean in this comparison?",
+          "en": "Present-day.",
+          "ex": "El texto compara la ciudad de 1950 con la ciudad actual. Las fotos nuevas se tomaron ayer.",
+          "exEn": "The text compares the city in 1950 with the city today. The new photos were taken yesterday.",
+          "options": [
+            "True rather than imaginary.",
+            "From the distant past.",
+            "Almost finished."
+          ]
+        },
+        {
+          "id": "false-friends.p2",
+          "fr": "La reunión empieza en cinco minutos. Pedro dice que va a asistir como oyente.",
+          "ask": "«La reunión empieza en cinco minutos. Pedro dice que va a asistir como oyente.» What is Pedro planning to do?",
+          "en": "Attend the meeting.",
+          "ex": "La reunión empieza en cinco minutos. Pedro dice que va a asistir como oyente.",
+          "exEn": "The meeting starts in five minutes. Pedro says he's going to attend as a listener.",
+          "options": [
+            "Help organize the room.",
+            "Cancel the meeting.",
+            "Speak on behalf of the group."
+          ]
+        },
+        {
+          "id": "false-friends.p3",
+          "fr": "Quiero ordenar las hojas del curso. Las guardaré dentro de una carpeta.",
+          "ask": "«Quiero ordenar las hojas del curso. Las guardaré dentro de una carpeta.» Which object will hold the sheets?",
+          "en": "A folder.",
+          "ex": "Quiero ordenar las hojas del curso. Las guardaré dentro de una carpeta.",
+          "exEn": "I want to organize the sheets from the course. I'll keep them in a folder.",
+          "options": [
+            "A rug.",
+            "A bookshelf.",
+            "A curtain."
           ]
         }
       ]

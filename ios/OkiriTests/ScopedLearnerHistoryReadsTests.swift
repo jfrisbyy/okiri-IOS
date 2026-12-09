@@ -53,6 +53,25 @@ extension MultiLanguageTests {
         #expect(relaunched.personalConceptHistory(conceptId: "missing", language: "fr", now: inspectionAt) == nil)
     }
 
+    @Test func scopedHistoryUsesAuthoredProofRulesWhileTheTargetIsParked() throws {
+        let scratch = ScratchDefaults()
+        let registry: [TargetLanguageConfig] = [.french, .synthetic("es")]
+        let store = AppStore(persistence: scratch.defaults, languageRegistry: registry)
+        let conceptId = "passe-simple"
+        let start = EngineFixtures.now
+        let secondDay = start.addingTimeInterval(EngineFixtures.day)
+        store.recordConceptAnswer(conceptId: conceptId, correct: true, weight: 10, evidence: [.recognition], now: start)
+        store.recordConceptAnswer(conceptId: conceptId, correct: true, weight: 10, evidence: [.recognition], now: secondDay)
+        let original = try #require(store.personalConceptHistory(conceptId: conceptId, language: "fr", now: secondDay))
+        #expect(original.readiness == .mastered && original.owedProof.isEmpty)
+        #expect(store.switchTargetLanguage(to: "es", now: secondDay))
+
+        let relaunched = AppStore(persistence: scratch.defaults, languageRegistry: registry)
+        #expect(relaunched.activeLanguageCode == "es")
+        #expect(relaunched.personalConceptHistory(conceptId: conceptId, language: "fr", now: secondDay) == original)
+        #expect(relaunched.personalConceptHistory(conceptId: conceptId, language: "es", now: secondDay) == nil)
+    }
+
     @Test func scopedHistoryDoesNotPromoteInferencesOrInventLegacySignalDates() throws {
         let store = AppStore(persistence: nil, languageRegistry: [.french])
         let now = EngineFixtures.now

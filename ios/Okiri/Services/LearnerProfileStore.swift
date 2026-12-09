@@ -176,10 +176,13 @@ extension AppStore {
             targetConcepts = record.concepts ?? []
             targetGaps = record.gaps
         }
-        guard let concept = targetConcepts.first(where: { $0.id == conceptId }),
-              concept.lastQualifyingEvidenceAt != nil || !concept.proof.isEmpty || concept.testedObservations > 0 else {
+        guard let stored = targetConcepts.first(where: { $0.id == conceptId }),
+              stored.lastQualifyingEvidenceAt != nil || !stored.proof.isEmpty || stored.testedObservations > 0 else {
             return nil
         }
+        // Parked rows decode before their authored taxonomy metadata is restored on activation.
+        let concept = code != activeLanguageCode && code == LanguageOffer.authoredContentLanguageCode
+            ? ConceptTaxonomy.refreshed([stored]).first ?? stored : stored
         let dueOnCard = targetGaps.lazy.filter { gap in
             gap.conceptId == conceptId && !gap.isProbe && !gap.needsTranslation
                 && (gap.language ?? TargetLanguageConfig.legacySaveLanguageCode) == code

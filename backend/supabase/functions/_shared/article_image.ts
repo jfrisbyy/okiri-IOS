@@ -144,6 +144,34 @@ export function genericNewsImage(url: string): boolean {
   } catch { return true; }
 }
 
+/** Only use an article's structured photo when the object identifies this very article. */
+function structuredPhoto(html: string, pageUrl: string): string | null {
+  const page = canonicalUrl(pageUrl);
+  for (const script of html.matchAll(/<script\b[^>]*\btype\s*=\s*["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
+    let root;
+    try { root = JSON.parse(script[1]); } catch { continue; }
+    const nodes = Array.isArray(root) ? root : (root?.["@graph"] ?? [root]);
+    if (!Array.isArray(nodes)) continue;
+    for (const node of nodes) {
+      const types = [node?.["@type"]].flat();
+      if (!types.some(t => typeof t === "string" && /(?:NewsArticle|ReportageNewsArticle|Article)$/.test(t))) continue;
+      const identity = node.mainEntityOfPage?.["@id"] ?? node.mainEntityOfPage?.url ??
+        (typeof node.mainEntityOfPage === "string" ? node.mainEntityOfPage : node.url ?? node["@id"]);
+      if (typeof identity !== "string") continue;
+      try { if (canonicalUrl(new URL(identity, pageUrl).href) !== page) continue; } catch { continue; }
+      for (const photo of [node.image].flat()) {
+        const raw = typeof photo === "string" ? photo : photo?.contentUrl ?? photo?.url;
+        if (typeof raw !== "string") continue;
+        try {
+          const url = new URL(raw, pageUrl);
+          if (url.protocol === "https:" && !genericNewsImage(url.href)) return url.href;
+        } catch { continue; }
+      }
+    }
+  }
+  return null;
+}
+
 export function headImage(html: string, pageUrl: string): HeadImage | null {
   const metas = tags(html, "meta");
   const prop = (k: string) => metas.find((t) => (t.property ?? t.name ?? "").toLowerCase() === k)?.content ?? null;
@@ -153,6 +181,8 @@ export function headImage(html: string, pageUrl: string): HeadImage | null {
       if (canonicalUrl(new URL(declaredPage, pageUrl).href) !== canonicalUrl(pageUrl)) return null;
     } catch { return null; }
   }
+  const articlePhoto = structuredPhoto(html, pageUrl);
+  if (articlePhoto) return { url: articlePhoto, width: null, height: null, alt: null };
   const candidates = [prop("og:image:secure_url"), prop("og:image"), prop("og:image:url"), prop("twitter:image"),
     prop("twitter:image:src"), tags(html, "link").find(t => t.rel?.toLowerCase() === "image_src")?.href];
   let url: string | null = null;

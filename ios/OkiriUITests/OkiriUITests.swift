@@ -59,6 +59,20 @@ final class OkiriUITests: XCTestCase {
     }
 
     @MainActor
+    func testGuestOpensLiveWatchCatalogueAndReturns() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-test-watch-catalogue"]
+        app.launch()
+        let firstVideo = app.buttons["watch-catalogue-video"].firstMatch
+        XCTAssertTrue(firstVideo.waitForExistence(timeout: 35), app.debugDescription)
+        firstVideo.tap()
+        let back = app.buttons["Back"].firstMatch
+        XCTAssertTrue(back.waitForExistence(timeout: 15), app.debugDescription)
+        back.tap()
+        XCTAssertTrue(firstVideo.waitForExistence(timeout: 15))
+    }
+
+    @MainActor
     func testLaunchPerformance() throws {
         // This measures how long it takes to launch your application.
         measure(metrics: [XCTApplicationLaunchMetric()]) {

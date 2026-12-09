@@ -23,4 +23,5 @@ jobs:
             -destination "platform=iOS Simulator,id=$device" CODE_SIGNING_ALLOWED=NO \
             -parallel-testing-enabled NO -only-testing:OkiriTests/StoreModeTests \
             -only-testing:OkiriTests/PlaybackAvailabilityTests \
+            -only-testing:OkiriUITests/OkiriUITests/testGuestOpensLiveWatchCatalogueAndReturns \
             -only-testing:OkiriUITests/OkiriUITests/testArticleCanScrollBackToHeadlineFromFooter

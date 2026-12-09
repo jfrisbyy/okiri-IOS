@@ -25,6 +25,8 @@ struct OkiriApp: App {
             if ProcessInfo.processInfo.arguments.contains("-test-article-reader") {
                 NavigationStack { ArticleReaderView(article: Self.readerTestArticle) }
                     .environment(store)
+            } else if ProcessInfo.processInfo.arguments.contains("-test-watch-catalogue") {
+                WatchView(onClose: {}).environment(store)
             } else {
                 root
             }

@@ -350,3 +350,10 @@ Deno.test("a publisher logo and a canonical pointing to a different article cann
   assertEquals(headImage('<meta property="og:image" content="/logo-preview.png">', "https://publisher.test/story"), null);
   assertEquals(headImage('<link rel="canonical" href="/other"><meta property="og:image" content="/press.jpg">', "https://publisher.test/story"), null);
 });
+
+Deno.test("the article's structured photo wins over the outlet preview; related stories do not supply photos", () => {
+  const page = "https://publisher.test/story";
+  const graph = ["other", "story"].map(slug => ({ "@type": "NewsArticle", url: "https://publisher.test/" + slug, image: "/" + slug + ".jpg" }));
+  const head = '<meta property="og:image" content="/logo-preview.png"><script type="application/ld+json">' + JSON.stringify({ "@graph": graph }) + "</script>";
+  assertEquals(headImage(head, page)?.url, "https://publisher.test/story.jpg");
+});

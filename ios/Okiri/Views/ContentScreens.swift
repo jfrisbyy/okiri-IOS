@@ -1110,7 +1110,8 @@ struct GlossSheet: View {
         .translationTask(deviceTranslation) { session in
             do {
                 let result = try await session.translate(term)
-                guard !Task.isCancelled, !result.targetText.isEmpty else { return }
+                guard !Task.isCancelled else { return }
+                guard !result.targetText.isEmpty else { lookup = .failed(.serviceError); return }
                 lookup = .loaded(WordGloss(term: term, translation: result.targetText, explanation: "",
                                            example: "", exampleTranslation: ""))
             } catch {

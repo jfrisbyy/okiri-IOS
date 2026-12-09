@@ -357,9 +357,11 @@ struct WatchView: View {
                     .glassSurface(in: Circle())
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 1) {
-                    Text(section.isCurated ? category.name : "Trending \(category.name)").scaledFont(20, weight: .semibold).foregroundStyle(.white)
-                    Text(section.isCurated ? (videos.isEmpty ? VideoFeedCopy.unavailableLabel : VideoFeedCopy.curatedLabel) : "Popular in France")
-                        .font(.caption).foregroundStyle(Theme.textSecondary)
+                    Text(section.isCurated || category.id == "okiri" ? category.name : "Trending \(category.name)").scaledFont(20, weight: .semibold).foregroundStyle(.white)
+                    if category.id != "okiri" {
+                        Text(section.isCurated ? (videos.isEmpty ? VideoFeedCopy.unavailableLabel : VideoFeedCopy.curatedLabel) : "Popular in France")
+                            .font(.caption).foregroundStyle(Theme.textSecondary)
+                    }
                 }
                 Spacer()
                 if !videos.isEmpty && !section.isCurated {
@@ -406,6 +408,7 @@ struct WatchView: View {
         }
         .buttonStyle(.plain)
         .accessibilityLabel("\(video.title), \(video.channel)\(video.durationLabel.isEmpty ? "" : ", \(video.durationLabel)")")
+        .accessibilityIdentifier("watch-catalogue-video")
         .accessibilityHint("Opens the video")
     }
 

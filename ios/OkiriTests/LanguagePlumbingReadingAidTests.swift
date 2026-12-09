@@ -80,16 +80,44 @@ struct LanguagePlumbingReadingAidTests {
         #expect(frenchAid.presentation(for: "l’école", in: relaunched) == .faded("test reading fr"))
     }
 
-    @Test func missingOrMismatchedAnnotationLeavesTheExactSource() {
+    @Test func authoredExamplePassesItsExactReadingThroughTheFeedBuilder() throws {
         let store = AppStore(persistence: nil, languageRegistry: [.french, .synthetic("ko")], allowsSyntheticLanguages: true)
         #expect(store.switchTargetLanguage(to: "ko", now: now))
-        let lesson = FeedMicroLesson(conceptId: conceptId, conceptName: "Synthetic", rule: "Fixture",
-                                     exampleFrench: koreanSource, exampleEnglish: nil, commonMistake: nil, items: [])
-        #expect(lesson.exampleReadingAid == nil)
-        #expect(lesson.exampleFrench?.utf16.elementsEqual(koreanSource.utf16) == true)
-        let aid = ScriptReadingAid(targetLanguageCode: "ko", conceptId: conceptId, sourceText: koreanSource,
-                                   reading: "hangeul")
-        #expect(aid.presentation(for: "한글", in: store) == .unavailable, "canonical equivalence cannot rebind a reviewed cue")
+        store.concepts.append(EngineFixtures.concept(conceptId, category: .vocabulary))
+        store.gaps = (0..<5).map { EngineFixtures.gap("reading-gap-\($0)", concept: conceptId, category: .vocabulary) }
+
+        var annotation = ["targetLanguageCode": "ko", "conceptId": conceptId,
+                          "sourceText": koreanSource, "reading": "hangeul"]
+        let valid = try authoredLesson(reading: annotation, in: store)
+        let source = try #require(valid.exampleFrench)
+        #expect(source.utf16.elementsEqual(koreanSource.utf16))
+        #expect(valid.exampleReadingAid?.presentation(for: source, in: store) == .shown("hangeul"))
+
+        annotation["sourceText"] = "한글"
+        let stale = try authoredLesson(reading: annotation, in: store)
+        #expect(stale.exampleFrench?.utf16.elementsEqual(koreanSource.utf16) == true)
+        #expect(stale.exampleReadingAid?.presentation(for: source, in: store) == .unavailable,
+                "canonical equivalence cannot rebind an annotation to edited source text")
+
+        for optionalReading in [nil, ["reading": "incomplete annotation"]] {
+            let sourceOnly = try authoredLesson(reading: optionalReading, in: store)
+            #expect(sourceOnly.exampleReadingAid == nil)
+            #expect(sourceOnly.exampleFrench?.utf16.elementsEqual(koreanSource.utf16) == true)
+        }
         #expect(ScriptReadingAidPresentation.unavailable.visibleReading(revealed: true) == nil)
+    }
+
+    private func authoredLesson(reading: [String: String]?, in store: AppStore) throws -> FeedMicroLesson {
+        var example: [String: Any] = ["fr": koreanSource, "en": "Synthetic cue"]
+        example["reviewedReading"] = reading
+        let teaching: [String: Any] = ["rule": "Synthetic rule", "examples": [example]]
+        let skill: [String: Any] = ["id": conceptId, "category": "vocabulary", "teaching": teaching, "items": []]
+        let bytes = try JSONSerialization.data(withJSONObject: ["version": 2, "skills": [skill]])
+        let content = try FoundationContentLoader.decode(bytes)
+        var rng = LessonRandom(seed: 5)
+        let lessons = store.feedMicroLessons(limit: 1, now: now, proving: [conceptId],
+                                            teaching: { FoundationContentLoader.teaching(for: $0, in: content) },
+                                            rng: &rng)
+        return try #require(lessons.first)
     }
 }

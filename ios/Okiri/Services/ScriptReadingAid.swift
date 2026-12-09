@@ -2,7 +2,7 @@ import Foundation
 
 /// One reviewed reading for a whole cue. The content adapter supplies the exact
 /// source text and the concept ID of the reading unit in the target's curriculum.
-nonisolated struct ScriptReadingAid: Hashable, Sendable {
+nonisolated struct ScriptReadingAid: Codable, Hashable, Sendable {
     let targetLanguageCode: String
     let conceptId: String
     let sourceText: String

@@ -294,7 +294,7 @@ nonisolated enum FeedPractice {
         return FeedMicroLesson(conceptId: concept.id, conceptName: concept.name, rule: rule,
                                exampleFrench: example?.fr, exampleEnglish: example?.en,
                                commonMistake: (mistake?.isEmpty ?? true) ? nil : mistake,
-                               items: items)
+                               items: items, exampleReadingAid: example?.reviewedReading)
     }
 
     /// What a missed typed item logs in the mistakes list: what was typed and the answer.

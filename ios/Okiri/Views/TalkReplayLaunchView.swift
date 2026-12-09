@@ -4,7 +4,8 @@ import SwiftUI
 
 /// Opens the ordinary Learn surface with an in-memory account and local Talk provider.
 struct TalkReplayLaunchView: View {
-    @State private var store = AppStore(persistence: nil, languageRegistry: [.french, syntheticSpanish])
+    @State private var store = AppStore(persistence: nil, languageRegistry: [.french, syntheticSpanish],
+                                        allowsSyntheticLanguages: true)
     @State private var replay = TalkCallReplay()
     @State private var selected: FeedItem?
 

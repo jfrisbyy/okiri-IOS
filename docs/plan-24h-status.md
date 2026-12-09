@@ -57,3 +57,7 @@ Base hot-file work on `claude/p24-integrate` once "hub ready" is posted below; i
 - HANDOVER claude/p24-lessons @ c258caa: lesson prompt v2 + reader repairs + rule fixes + concept briefs +
   unknown_concept guard + eval harness and report; checks: node shim 816/816, deno test 817/817, deno task check clean,
   iOS harness as above. Content→concept tagging audit still running; it will follow as a second handover.
+- HANDOVER claude/p24-lessons @ 9129056 (second): the content→concept/level tagging audit
+  (docs/lesson-quality-report-tagging.md) and difficulty v2 (`_shared/difficulty.ts`, `config.ts` difficulty block:
+  version 2 and `sparseSpeechShare`); node shim 819/819, deno task check clean. For session 5 (engine):
+  unrated videos (20% of ready fr) outrank rated ones one band away, both in the SQL pool filter and on the device.

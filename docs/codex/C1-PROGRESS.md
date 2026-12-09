@@ -11,7 +11,7 @@
 - [x] nl — measured 13,400 lemmas and 17,952 form–lemma rows. [Report](../../backend/tools/lexicon/languages/nl/BUILD-REPORT.md)
 - [x] sv — measured 75,702 lemmas and 249,564 form–lemma rows. [Report](../../backend/tools/lexicon/languages/sv/BUILD-REPORT.md)
 - [x] pl — measured 4,556 lemmas and 7,136 form–lemma rows. [Report](../../backend/tools/lexicon/languages/pl/BUILD-REPORT.md)
-- [ ] tr source, grant, mapping, measurement.
+- [x] tr — measured 9,844 lemmas and 30,768 form–lemma rows. [Report](../../backend/tools/lexicon/languages/tr/BUILD-REPORT.md)
 - [ ] id source, grant, mapping, measurement.
 - [ ] ca source, grant, mapping, measurement.
 - [ ] gl source, grant, mapping, measurement.
@@ -57,7 +57,7 @@ Track the supplied roster by unique code (43 non-French plus French). Rank input
 
 ## Next step
 
-Publish checked report for tr.
+Publish checked report for id.
 
 ## Commits
 

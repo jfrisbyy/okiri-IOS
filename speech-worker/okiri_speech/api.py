@@ -64,6 +64,8 @@ def create_app(cfg: Config | None = None, engine: Engine | None = None,
     app = FastAPI(title="Okiri speech worker", version=__version__)
     pool = ThreadPoolExecutor(max_workers=cfg.service.job_workers, thread_name_prefix="caption")
     store_lock = threading.Lock()
+    pending_lock = threading.Lock()
+    pending_captions: set[str] = set()
     state: dict = {"store": store}
 
     def get_store() -> Store:
@@ -120,7 +122,8 @@ def create_app(cfg: Config | None = None, engine: Engine | None = None,
     # ------------------------------------------------------------ captioning
     def run_caption_job(jid: str, data: bytes | None, req: dict) -> None:
         st = get_store()
-        st.update_job(jid, "running")
+        if not st.start_job(jid):
+            return
         try:
             if data is None:
                 data = fetch(req["audio_url"], cfg.service)
@@ -146,6 +149,22 @@ def create_app(cfg: Config | None = None, engine: Engine | None = None,
         except Exception as e:  # recorded on the job; the API stays up
             st.update_job(jid, "failed", error=f"{type(e).__name__}: {e}"[:500])
 
+    def queue_caption_job(jid: str, data: bytes | None, req: dict) -> None:
+        with pending_lock:
+            if jid in pending_captions:
+                return
+            try:
+                future = pool.submit(run_caption_job, jid, data, req)
+            except RuntimeError:
+                raise HTTPException(503, "caption worker unavailable") from None
+            pending_captions.add(jid)
+
+        def release(_future) -> None:
+            with pending_lock:
+                pending_captions.discard(jid)
+
+        future.add_done_callback(release)
+
     def _validate_job(req: dict) -> None:
         check_lang(req["lang"])
         if req.get("store"):
@@ -163,7 +182,7 @@ def create_app(cfg: Config | None = None, engine: Engine | None = None,
         except AudioError as e:
             raise HTTPException(400, str(e)) from None
         jid = get_store().create_job("caption", body.lang, {k: v for k, v in req.items()})
-        pool.submit(run_caption_job, jid, None, req)
+        queue_caption_job(jid, None, req)
         return {"job_id": jid, "status": "queued"}
 
     @app.post("/v1/captions/jobs/upload", status_code=202, dependencies=[Depends(auth)])
@@ -192,9 +211,13 @@ def create_app(cfg: Config | None = None, engine: Engine | None = None,
             except StoreError as e:
                 raise HTTPException(409, str(e)) from None
             if not created:
+                # A preceding worker may have stopped after inserting the queued row.
+                # The upload retry supplies the audio again. SQLite gates execution.
+                if status == "queued":
+                    queue_caption_job(jid, data, req)
                 response.status_code = 200
                 return {"job_id": jid, "status": status}
-        pool.submit(run_caption_job, jid, data, req)
+        queue_caption_job(jid, data, req)
         return {"job_id": jid, "status": "queued"}
 
     @app.get("/v1/captions/jobs/{job_id}", dependencies=[Depends(auth)])

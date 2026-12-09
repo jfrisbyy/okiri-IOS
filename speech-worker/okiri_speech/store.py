@@ -347,6 +347,10 @@ class Store:
             raise StoreError("idempotency key already has another caption request")
         return False, existing["status"]
 
+    def start_job(self, jid: str) -> bool:
+        return self._exec("update jobs set status = 'running', updated_at = ? where id = ? and status = 'queued'",
+                          (time.time(), jid)).rowcount == 1
+
     def update_job(self, jid: str, status: str, result: dict | None = None, error: str | None = None) -> None:
         self._exec("update jobs set status = ?, result = coalesce(?, result), error = ?, updated_at = ? "
                    "where id = ?", (status, json.dumps(result, ensure_ascii=False) if result is not None else None,

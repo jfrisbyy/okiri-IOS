@@ -12,3 +12,14 @@ The first linguistic pass covered the first 30 A1 concepts at 8c48b7c. All six f
 | personal-pronouns-and-drop.3 | Rendered the present contrast as “I am waiting. You go ahead.” |
 
 Independent pedagogy and subsequent language batches are tracked separately.
+
+## Accuracy A, concepts 31–50
+
+[Accuracy review](C2-tr-review-A-26abdc6.md)
+
+| Skill | Resolution |
+|---|---|
+| need-lazim-gerek.9 | Adopted neutral Size yardım lazım mı? and the corresponding English question. |
+| days-months-seasons.8 | Changed the expression to Pazar günleri and explained its habitual meaning. |
+| everyday-vocab.8 | Changed the English gloss to “Is this spot empty?” |
+| family-vocab.7 | Retained the English translation. Its item note already identifies abla as an older sister. |

@@ -47,6 +47,7 @@ Continue the remaining authoring, collect separate accuracy/pedagogy reports for
 - ccb8b1c Resolve full Spanish linguistic review and record independent Dutch and Turkish findings
 - 4ce809a Refresh nine curriculum snapshots and validate custom assessment clozes
 - 26abdc6 Extend Dutch, Turkish and Polish, record Dutch pedagogy review, and simplify Italian examples
+- 96d15f1 Freeze Dutch Foundation, align German pronunciation and extend independent review evidence
 
 ## Current structural inventory
 
@@ -58,8 +59,8 @@ Continue the remaining authoring, collect separate accuracy/pedagogy reports for
 | pt-BR | 40/51 | 0/49 | 400 | 120 |
 | nl | 56/56 | 47/47 | 1030 | 309 |
 | sv | 0/58 | 0/47 | 0 | 0 |
-| pl | 61/61 | 39/46 | 1000 | 300 |
-| tr | 50/65 | 0/47 | 500 | 150 |
+| pl | 61/61 | 46/46 | 1070 | 321 |
+| tr | 60/65 | 0/47 | 600 | 180 |
 | id | 0/55 | 0/46 | 0 | 0 |
 
 The report and individual review files identify the exact stage reached.

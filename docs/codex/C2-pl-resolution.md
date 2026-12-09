@@ -16,3 +16,7 @@
 | Independent A, 8c48b7c | y-vs-i-vowel.2 | Replaced the earlier example with an instruction about a drum, preserving bić and its vowel contrast. |
 | Independent A, 8c48b7c | everyday-spoken-forms.p1 | Surrounded the quoted Polish reply with typographic quotation marks. |
 | Independent A, 8c48b7c | voicing-assimilation.6 | Moved the time limit first: Mam minutę na wpisanie kodu. |
+| Independent A, 26abdc6 | nasal-vowel-variants.p1 | Included wziął in the rendered question and replaced the spelling choices with pronunciation outcomes. |
+| Independent A, 26abdc6 | consonant-clusters.p3 | Rendered szkło in the prompt and offered its four genuinely adjacent written pairs. |
+| Independent A, 26abdc6 | diminutives.8 | Reframed the hand-holding example as Mum holding the child’s little hand. |
+| Independent A, 26abdc6 | comparative-superlative.10 | Replaced bardziej dokładna with bardziej znana to teach a natural analytic comparative. |

@@ -14867,17 +14867,17 @@
         },
         {
           "id": "feelings-vocab.p3",
-          "fr": "Na dat goede nieuws voelde ik me blij.",
+          "fr": "Na dat goede nieuws was ik blij.",
           "en": "happy",
-          "ex": "Na dat goede nieuws voelde ik me blij.",
-          "exEn": "After that good news I felt happy.",
+          "ex": "Na dat goede nieuws was ik blij.",
+          "exEn": "After that good news I was happy.",
           "options": [
             "worried",
             "sad",
             "annoyed"
           ],
           "mode": "recognition",
-          "ask": "Na dat goede nieuws voelde ik me blij. — In this sentence, what does “blij” mean?"
+          "ask": "Na dat goede nieuws was ik blij. — In this sentence, what does “blij” mean?"
         }
       ]
     },
@@ -15080,7 +15080,7 @@
           {
             "fr": "Hij wil de rekening betalen.",
             "en": "He wants to pay the bill.",
-            "note": "The unstressed prefix be- comes before the stressed syllable taal."
+            "note": "The unstressed prefix be- comes before the stressed second syllable, written ta with a long a sound."
           }
         ],
         "contrast": [
@@ -15108,7 +15108,7 @@
           "id": "word-stress.2",
           "fr": "Hij wil de rekening betalen.",
           "en": "He wants to pay the bill.",
-          "note": "The unstressed prefix be- comes before the stressed syllable taal.",
+          "note": "The unstressed prefix be- comes before the stressed second syllable, written ta with a long a sound.",
           "ex": "Hij wil de rekening betalen.",
           "exEn": "He wants to pay the bill.",
           "blank": "betalen",
@@ -15208,12 +15208,12 @@
         {
           "id": "word-stress.p1",
           "fr": "betalen",
-          "en": "taal",
+          "en": "the second syllable, -ta- (long a)",
           "ex": "Hij wil de rekening betalen.",
           "exEn": "He wants to pay the bill.",
           "options": [
-            "be",
-            "the final -en",
+            "the first syllable, be-",
+            "the final syllable, -len",
             "all syllables equally"
           ],
           "mode": "recognition",
@@ -15919,11 +15919,11 @@
         },
         {
           "id": "everyday-connectors.9",
-          "fr": "Met de fiets gaat het sneller omdat de brug open is.",
-          "en": "It is quicker by bicycle because the bridge is open.",
+          "fr": "Met de fiets gaat het sneller omdat de weg korter is.",
+          "en": "It is quicker by bicycle because the route is shorter.",
           "note": "En and maar link comparable parts. Want gives a reason with main-clause order, while omdat and als generally send the finite verb to the end of their subordinate clause. Daarna and dan at the front of a main clause normally come before its finite verb.",
-          "ex": "Met de fiets gaat het sneller omdat de brug open is.",
-          "exEn": "It is quicker by bicycle because the bridge is open.",
+          "ex": "Met de fiets gaat het sneller omdat de weg korter is.",
+          "exEn": "It is quicker by bicycle because the route is shorter.",
           "blank": "omdat",
           "testable": true,
           "alts": []
@@ -16415,10 +16415,10 @@
         },
         {
           "id": "relaying-the-main-point.4",
-          "fr": "De mail zegt dat de les om tien uur begint.",
+          "fr": "In de mail staat dat de les om tien uur begint.",
           "en": "The email says that the class starts at ten.",
           "note": "Pass on the main point of a notice using er staat dat or de omroep zegt dat. Keep the essential time, place, action or change. Dat normally sends the finite verb to the end of the clause it introduces.",
-          "ex": "De mail zegt dat de les om tien uur begint.",
+          "ex": "In de mail staat dat de les om tien uur begint.",
           "exEn": "The email says that the class starts at ten.",
           "blank": "begint",
           "testable": true,
@@ -16510,7 +16510,7 @@
           "id": "relaying-the-main-point.p2",
           "fr": "De les begint vandaag om tien uur.",
           "en": "It starts at ten today.",
-          "ex": "De mail zegt dat de les om tien uur begint.",
+          "ex": "In de mail staat dat de les om tien uur begint.",
           "exEn": "The email says that the class starts at ten.",
           "options": [
             "It starts at eleven today.",
@@ -16876,17 +16876,17 @@
         },
         {
           "id": "telling-what-you-did.p2",
-          "fr": "Daarna zijn we samen ___.",
-          "en": "vertrokken",
-          "ex": "Daarna zijn we samen vertrokken.",
-          "exEn": "Then we left together.",
+          "fr": "Eerst heb ik getekend. Daarna heb ik gebeld. Tot slot heb ik gelezen.",
+          "en": "drew, called, read",
+          "ex": "Eerst heb ik getekend. Daarna heb ik gebeld. Tot slot heb ik gelezen.",
+          "exEn": "First I drew. Then I made a call. Finally I read.",
           "options": [
-            "vertrekt",
-            "vertrekken",
-            "vertrok"
+            "called, drew, read",
+            "read, called, drew",
+            "drew, read, called"
           ],
           "mode": "recognition",
-          "ask": "Complete the Dutch sentence for “Then we left together.”: Daarna zijn we samen ___."
+          "ask": "Eerst heb ik getekend. Daarna heb ik gebeld. Tot slot heb ik gelezen. — In which order did these things happen?"
         },
         {
           "id": "telling-what-you-did.p3",
@@ -18895,17 +18895,17 @@
         },
         {
           "id": "relative-clauses-die-dat.p2",
-          "fr": "De liedjes ___ zij zingt, zijn bekend.",
-          "en": "die",
-          "ex": "De liedjes die zij zingt, zijn bekend.",
-          "exEn": "The songs she sings are well known.",
+          "fr": "Hier staat de tafel ___.",
+          "en": "die mijn zus gisteren kocht",
+          "ex": "Hier staat de tafel die mijn zus gisteren kocht.",
+          "exEn": "Here is the table my sister bought yesterday.",
           "options": [
-            "dat",
-            "wie",
-            "waar"
+            "die kocht mijn zus gisteren",
+            "die mijn zus kocht zij gisteren",
+            "die gisteren kocht zij mijn zus"
           ],
           "mode": "recognition",
-          "ask": "Complete the Dutch sentence for “The songs she sings are well known.”: De liedjes ___ zij zingt, zijn bekend."
+          "ask": "Hier staat de tafel ___. — Which clause completes “Here is the table my sister bought yesterday”?"
         },
         {
           "id": "relative-clauses-die-dat.p3",

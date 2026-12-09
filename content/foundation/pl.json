@@ -13374,10 +13374,10 @@
         },
         {
           "id": "comparative-superlative.10",
-          "fr": "Ta odpowiedź jest bardziej dokładna.",
-          "en": "This answer is more precise.",
-          "ex": "Ta odpowiedź jest bardziej dokładna.",
-          "exEn": "This answer is more precise.",
+          "fr": "Ta droga jest bardziej znana.",
+          "en": "This road is better known.",
+          "ex": "Ta droga jest bardziej znana.",
+          "exEn": "This road is better known.",
           "note": "Bardziej can form an analytic comparative.",
           "blank": "bardziej",
           "alts": [],
@@ -14619,10 +14619,10 @@
         },
         {
           "id": "diminutives.8",
-          "fr": "Dziecko trzyma rączkę mamy.",
-          "en": "The child holds Mum's hand.",
-          "ex": "Dziecko trzyma rączkę mamy.",
-          "exEn": "The child holds Mum's hand.",
+          "fr": "Mama trzyma rączkę dziecka.",
+          "en": "Mum holds the child’s little hand.",
+          "ex": "Mama trzyma rączkę dziecka.",
+          "exEn": "Mum holds the child’s little hand.",
           "note": "Rączka can be an affectionate word for a hand.",
           "blank": "rączkę",
           "alts": [],
@@ -17369,13 +17369,13 @@
       "probes": [
         {
           "id": "nasal-vowel-variants.p1",
-          "ask": "Which written nasal vowel is normally denasalized immediately before ł in the displayed example?",
+          "ask": "What normally happens to written ą before ł in wziął?",
           "fr": "wziął",
-          "en": "ą in wziął",
+          "en": "it loses its nasal quality",
           "options": [
-            "ą in są",
-            "ą in wąs",
-            "ę in zęby"
+            "it is replaced with a full m sound",
+            "it gains a second syllable",
+            "it must be strongly nasalized"
           ],
           "ex": "Wziął mój bilet.",
           "exEn": "He took my ticket.",
@@ -17581,13 +17581,13 @@
         },
         {
           "id": "consonant-clusters.p3",
-          "ask": "Which written group in szkło represents a single consonant?",
+          "ask": "In szkło, which two adjacent letters together represent one consonant sound?",
           "fr": "szkło",
-          "en": "sz",
+          "en": "s and z",
           "options": [
-            "zk",
-            "kł",
-            "ł o"
+            "z and k",
+            "k and ł",
+            "ł and o"
           ],
           "ex": "To jest szkło.",
           "exEn": "That is glass.",
@@ -18138,6 +18138,1273 @@
           ],
           "ex": "Chętnie!",
           "exEn": "Gladly!"
+        }
+      ]
+    },
+    {
+      "id": "online-transactions",
+      "level": "A2",
+      "category": "phrasing",
+      "teaching": {
+        "rule": "In an online order, distinguish creating an account, placing an order, paying for it and receiving confirmation. Zamówienie means order, płatność means payment and dostawa means delivery. A payment failure may still need action.",
+        "examples": [
+          {
+            "fr": "Załóż konto, aby kupić bilet.",
+            "en": "Create an account to buy a ticket.",
+            "note": "Załóż konto creates an account."
+          },
+          {
+            "fr": "Wpisz adres dostawy.",
+            "en": "Enter the delivery address.",
+            "note": "Dostawa is delivery."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Dodaj produkt do koszyka.",
+            "en": "Add the product to your basket.",
+            "note": "Koszyk is the online basket."
+          }
+        ],
+        "commonMistake": "Potwierdź asks you to confirm; anuluj cancels. Check the object of each instruction before choosing a button."
+      },
+      "items": [
+        {
+          "id": "online-transactions.1",
+          "fr": "Załóż konto, aby kupić bilet.",
+          "en": "Create an account to buy a ticket.",
+          "ex": "Załóż konto, aby kupić bilet.",
+          "exEn": "Create an account to buy a ticket.",
+          "note": "Załóż konto creates an account.",
+          "blank": "Załóż",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "online-transactions.2",
+          "fr": "Wpisz adres dostawy.",
+          "en": "Enter the delivery address.",
+          "ex": "Wpisz adres dostawy.",
+          "exEn": "Enter the delivery address.",
+          "note": "Dostawa is delivery.",
+          "blank": "dostawy",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "online-transactions.3",
+          "fr": "Dodaj produkt do koszyka.",
+          "en": "Add the product to your basket.",
+          "ex": "Dodaj produkt do koszyka.",
+          "exEn": "Add the product to your basket.",
+          "note": "Koszyk is the online basket.",
+          "blank": "koszyka",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "online-transactions.4",
+          "fr": "Sprawdź swoje zamówienie.",
+          "en": "Check your order.",
+          "ex": "Sprawdź swoje zamówienie.",
+          "exEn": "Check your order.",
+          "note": "Zamówienie is the order.",
+          "blank": "zamówienie",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "online-transactions.5",
+          "fr": "Wybierz sposób płatności.",
+          "en": "Choose a method of payment.",
+          "ex": "Wybierz sposób płatności.",
+          "exEn": "Choose a method of payment.",
+          "note": "Płatność is payment.",
+          "blank": "płatności",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "online-transactions.6",
+          "fr": "Potwierdź rezerwację pokoju.",
+          "en": "Confirm the room reservation.",
+          "ex": "Potwierdź rezerwację pokoju.",
+          "exEn": "Confirm the room reservation.",
+          "note": "Potwierdź asks you to confirm.",
+          "blank": "Potwierdź",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "online-transactions.7",
+          "fr": "Dostałem potwierdzenie na telefon.",
+          "en": "I received confirmation on my phone.",
+          "ex": "Dostałem potwierdzenie na telefon.",
+          "exEn": "I received confirmation on my phone.",
+          "note": "Potwierdzenie is confirmation.",
+          "blank": "potwierdzenie",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "online-transactions.8",
+          "fr": "Płatność się nie udała.",
+          "en": "The payment failed.",
+          "ex": "Płatność się nie udała.",
+          "exEn": "The payment failed.",
+          "note": "Nie udała się means it did not work.",
+          "blank": "udała",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "online-transactions.9",
+          "fr": "Anuluj rezerwację, jeśli nie przyjedziesz.",
+          "en": "Cancel the booking if you are not coming.",
+          "ex": "Anuluj rezerwację, jeśli nie przyjedziesz.",
+          "exEn": "Cancel the booking if you are not coming.",
+          "note": "Anuluj cancels.",
+          "blank": "Anuluj",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "online-transactions.10",
+          "fr": "Numer zamówienia jest w wiadomości.",
+          "en": "The order number is in the message.",
+          "ex": "Numer zamówienia jest w wiadomości.",
+          "exEn": "The order number is in the message.",
+          "note": "The number identifies the transaction.",
+          "blank": "Numer",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "online-transactions.p1",
+          "ask": "What does Dodaj do koszyka do?",
+          "fr": "Dodaj do koszyka.",
+          "en": "adds an item to the basket",
+          "options": [
+            "pays immediately",
+            "cancels the order",
+            "changes the delivery address"
+          ],
+          "ex": "Dodaj do koszyka.",
+          "exEn": "Add to basket."
+        },
+        {
+          "id": "online-transactions.p2",
+          "ask": "What does Płatność się nie udała report?",
+          "fr": "Płatność się nie udała.",
+          "en": "payment failed",
+          "options": [
+            "payment succeeded",
+            "the parcel arrived",
+            "the price fell"
+          ],
+          "ex": "Płatność się nie udała.",
+          "exEn": "The payment failed."
+        },
+        {
+          "id": "online-transactions.p3",
+          "ask": "Which action confirms a booking?",
+          "fr": "booking",
+          "en": "Potwierdź rezerwację.",
+          "options": [
+            "Anuluj rezerwację.",
+            "Usuń konto.",
+            "Zmień adres."
+          ],
+          "ex": "Potwierdź rezerwację.",
+          "exEn": "Confirm the reservation."
+        }
+      ]
+    },
+    {
+      "id": "relaying-the-main-point",
+      "level": "A2",
+      "category": "phrasing",
+      "teaching": {
+        "rule": "Identify what changed and what the listener needs to do. Pass on the right time, place, action or price. Piszą, że or Na stronie jest napisane, że lets you name the source when relaying a notice.",
+        "examples": [
+          {
+            "fr": "Piszą, że wejście jest od tyłu.",
+            "en": "They write that the entrance is at the back.",
+            "note": "Keep the direction in your message."
+          },
+          {
+            "fr": "Na stronie jest napisane, że kurs jest odwołany.",
+            "en": "The website says the course is cancelled.",
+            "note": "Odwołany means cancelled."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Spotkanie przeniesiono na wtorek.",
+            "en": "The meeting has been moved to Tuesday.",
+            "note": "Tuesday is the new day."
+          }
+        ],
+        "commonMistake": "If the notice changes only the room, keep the original day. The new room is the important part of the message."
+      },
+      "items": [
+        {
+          "id": "relaying-the-main-point.1",
+          "fr": "Piszą, że wejście jest od tyłu.",
+          "en": "They write that the entrance is at the back.",
+          "ex": "Piszą, że wejście jest od tyłu.",
+          "exEn": "They write that the entrance is at the back.",
+          "note": "Keep the direction in your message.",
+          "blank": "tyłu",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relaying-the-main-point.2",
+          "fr": "Na stronie jest napisane, że kurs jest odwołany.",
+          "en": "The website says the course is cancelled.",
+          "ex": "Na stronie jest napisane, że kurs jest odwołany.",
+          "exEn": "The website says the course is cancelled.",
+          "note": "Odwołany means cancelled.",
+          "blank": "odwołany",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relaying-the-main-point.3",
+          "fr": "Spotkanie przeniesiono na wtorek.",
+          "en": "The meeting has been moved to Tuesday.",
+          "ex": "Spotkanie przeniesiono na wtorek.",
+          "exEn": "The meeting has been moved to Tuesday.",
+          "note": "Tuesday is the new day.",
+          "blank": "wtorek",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relaying-the-main-point.4",
+          "fr": "Mamy czekać przy kasie.",
+          "en": "We are to wait by the checkout.",
+          "ex": "Mamy czekać przy kasie.",
+          "exEn": "We are to wait by the checkout.",
+          "note": "Keep the location.",
+          "blank": "kasie",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relaying-the-main-point.5",
+          "fr": "Sklep otworzą dopiero w południe.",
+          "en": "They will not open the shop until noon.",
+          "ex": "Sklep otworzą dopiero w południe.",
+          "exEn": "They will not open the shop until noon.",
+          "note": "Dopiero identifies a later opening.",
+          "blank": "południe",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relaying-the-main-point.6",
+          "fr": "Autobus jedzie dziś inną trasą.",
+          "en": "The bus takes a different route today.",
+          "ex": "Autobus jedzie dziś inną trasą.",
+          "exEn": "The bus takes a different route today.",
+          "note": "Inną trasą reports a changed route.",
+          "blank": "trasą",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relaying-the-main-point.7",
+          "fr": "Kasa jest nieczynna do jutra.",
+          "en": "The ticket office is closed until tomorrow.",
+          "ex": "Kasa jest nieczynna do jutra.",
+          "exEn": "The ticket office is closed until tomorrow.",
+          "note": "Nieczynna reports unavailability.",
+          "blank": "nieczynna",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relaying-the-main-point.8",
+          "fr": "Trzeba wejść przez boczne drzwi.",
+          "en": "You need to enter through the side door.",
+          "ex": "Trzeba wejść przez boczne drzwi.",
+          "exEn": "You need to enter through the side door.",
+          "note": "This gives the requested action.",
+          "blank": "drzwi",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relaying-the-main-point.9",
+          "fr": "Nauczyciel pisze, że lekcja będzie online.",
+          "en": "The teacher writes that the lesson will be online.",
+          "ex": "Nauczyciel pisze, że lekcja będzie online.",
+          "exEn": "The teacher writes that the lesson will be online.",
+          "note": "The venue has changed.",
+          "blank": "online",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relaying-the-main-point.10",
+          "fr": "Cena obejmuje już dostawę.",
+          "en": "The price already includes delivery.",
+          "ex": "Cena obejmuje już dostawę.",
+          "exEn": "The price already includes delivery.",
+          "note": "Delivery is included in the amount.",
+          "blank": "dostawę",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "relaying-the-main-point.p1",
+          "ask": "Relay this notice: „Wejście główne jest zamknięte. Proszę wejść od tyłu.” What should your friend do?",
+          "fr": "Wejście główne jest zamknięte. Proszę wejść od tyłu.",
+          "en": "use the back entrance",
+          "options": [
+            "use the main entrance",
+            "come next week",
+            "wait at the checkout"
+          ],
+          "ex": "Wejdź od tyłu.",
+          "exEn": "Use the back entrance."
+        },
+        {
+          "id": "relaying-the-main-point.p2",
+          "ask": "„Kurs jest w czwartek jak zwykle, ale w sali 4 zamiast 2.” What changed?",
+          "fr": "Kurs jest w czwartek jak zwykle, ale w sali 4 zamiast 2.",
+          "en": "the room",
+          "options": [
+            "the day",
+            "the teacher",
+            "the price"
+          ],
+          "ex": "Kurs jest teraz w sali numer cztery.",
+          "exEn": "The course is now in room four."
+        },
+        {
+          "id": "relaying-the-main-point.p3",
+          "ask": "„Pociąg opóźniony o 20 minut.” What is the message?",
+          "fr": "Pociąg opóźniony o 20 minut.",
+          "en": "the train is twenty minutes late",
+          "options": [
+            "the train was cancelled",
+            "the train is twenty minutes early",
+            "the ticket costs twenty złoty"
+          ],
+          "ex": "Pociąg ma dwadzieścia minut opóźnienia.",
+          "exEn": "The train is twenty minutes late."
+        }
+      ]
+    },
+    {
+      "id": "group-task-language",
+      "level": "A2",
+      "category": "phrasing",
+      "teaching": {
+        "rule": "Invite other opinions, suggest a concrete step, divide the work and check agreement. Co o tym myślicie? asks the others. Zróbmy includes the speaker in a suggestion. Saying Ja przygotuję … offers to take that task yourself.",
+        "examples": [
+          {
+            "fr": "Co o tym myślicie?",
+            "en": "What do you all think about it?",
+            "note": "Myślicie invites several opinions."
+          },
+          {
+            "fr": "Zróbmy najpierw listę.",
+            "en": "Let us make a list first.",
+            "note": "The proposal includes the speaker."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Kto zapisze odpowiedzi?",
+            "en": "Who will write down the answers?",
+            "note": "This asks for a volunteer."
+          }
+        ],
+        "commonMistake": "Zrobię to offers to do something yourself; zróbmy to proposes doing it together."
+      },
+      "items": [
+        {
+          "id": "group-task-language.1",
+          "fr": "Co o tym myślicie?",
+          "en": "What do you all think about it?",
+          "ex": "Co o tym myślicie?",
+          "exEn": "What do you all think about it?",
+          "note": "Myślicie invites several opinions.",
+          "blank": "myślicie",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "group-task-language.2",
+          "fr": "Zróbmy najpierw listę.",
+          "en": "Let us make a list first.",
+          "ex": "Zróbmy najpierw listę.",
+          "exEn": "Let us make a list first.",
+          "note": "The proposal includes the speaker.",
+          "blank": "Zróbmy",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "group-task-language.3",
+          "fr": "Kto zapisze odpowiedzi?",
+          "en": "Who will write down the answers?",
+          "ex": "Kto zapisze odpowiedzi?",
+          "exEn": "Who will write down the answers?",
+          "note": "This asks for a volunteer.",
+          "blank": "zapisze",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "group-task-language.4",
+          "fr": "Ja przygotuję zdjęcia.",
+          "en": "I will prepare the pictures.",
+          "ex": "Ja przygotuję zdjęcia.",
+          "exEn": "I will prepare the pictures.",
+          "note": "The speaker takes a task.",
+          "blank": "przygotuję",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "group-task-language.5",
+          "fr": "Ty możesz sprawdzić tekst.",
+          "en": "You can check the text.",
+          "ex": "Ty możesz sprawdzić tekst.",
+          "exEn": "You can check the text.",
+          "note": "This suggests another person's role.",
+          "blank": "sprawdzić",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "group-task-language.6",
+          "fr": "Czy się zgadzacie?",
+          "en": "Do you all agree?",
+          "ex": "Czy się zgadzacie?",
+          "exEn": "Do you all agree?",
+          "note": "This checks group agreement.",
+          "blank": "zgadzacie",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "group-task-language.7",
+          "fr": "Podzielmy się pracą.",
+          "en": "Let us divide the work.",
+          "ex": "Podzielmy się pracą.",
+          "exEn": "Let us divide the work.",
+          "note": "This proposes dividing the tasks.",
+          "blank": "pracą",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "group-task-language.8",
+          "fr": "Chodźmy razem do sali.",
+          "en": "Let us go to the room together.",
+          "ex": "Chodźmy razem do sali.",
+          "exEn": "Let us go to the room together.",
+          "note": "Chodźmy invites shared movement.",
+          "blank": "Chodźmy",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "group-task-language.9",
+          "fr": "Może zaczniemy od pytań?",
+          "en": "Shall we start with the questions?",
+          "ex": "Może zaczniemy od pytań?",
+          "exEn": "Shall we start with the questions?",
+          "note": "Może makes a suggestion.",
+          "blank": "pytań",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "group-task-language.10",
+          "fr": "Na koniec porównamy wyniki.",
+          "en": "At the end we will compare the results.",
+          "ex": "Na koniec porównamy wyniki.",
+          "exEn": "At the end we will compare the results.",
+          "note": "The final action belongs to the group.",
+          "blank": "porównamy",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "group-task-language.p1",
+          "ask": "Which line invites the group to share opinions?",
+          "fr": "shared task",
+          "en": "Co o tym myślicie?",
+          "options": [
+            "Sam to zrobiłem.",
+            "Już koniec.",
+            "Nie mam czasu."
+          ],
+          "ex": "Co o tym myślicie?",
+          "exEn": "What do you all think about it?"
+        },
+        {
+          "id": "group-task-language.p2",
+          "ask": "Which reply offers to do the writing yourself?",
+          "fr": "division of work",
+          "en": "Ja zapiszę odpowiedzi.",
+          "options": [
+            "Kto zapisze odpowiedzi?",
+            "Czy masz kartkę?",
+            "Poczekajmy na Olę."
+          ],
+          "ex": "Ja zapiszę odpowiedzi.",
+          "exEn": "I will write down the answers."
+        },
+        {
+          "id": "group-task-language.p3",
+          "ask": "Who is included by Zróbmy listę?",
+          "fr": "Zróbmy listę.",
+          "en": "the speaker and others",
+          "options": [
+            "only the listener",
+            "only an absent person",
+            "nobody yet"
+          ],
+          "ex": "Zróbmy listę.",
+          "exEn": "Let us make a list."
+        }
+      ]
+    },
+    {
+      "id": "telling-what-you-did",
+      "level": "A2",
+      "category": "phrasing",
+      "teaching": {
+        "rule": "Tell a short story by ordering events. Establish ongoing background with the imperfective, then describe a bounded event with the perfective. Najpierw, potem and na końcu help a listener follow your sequence.",
+        "examples": [
+          {
+            "fr": "W sobotę rano czytałam w domu.",
+            "en": "On Saturday morning I was reading at home.",
+            "note": "Imperfective reading gives background."
+          },
+          {
+            "fr": "Kiedy czytałam, zadzwonił telefon.",
+            "en": "While I was reading, the phone rang.",
+            "note": "The ringing is a bounded event."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Najpierw kupiliśmy bilety.",
+            "en": "First we bought the tickets.",
+            "note": "Najpierw introduces the first step."
+          }
+        ],
+        "commonMistake": "Do not put every past action into the perfective automatically. Use the imperfective to describe what was already happening."
+      },
+      "items": [
+        {
+          "id": "telling-what-you-did.1",
+          "fr": "W sobotę rano czytałam w domu.",
+          "en": "On Saturday morning I was reading at home.",
+          "ex": "W sobotę rano czytałam w domu.",
+          "exEn": "On Saturday morning I was reading at home.",
+          "note": "Imperfective reading gives background.",
+          "blank": "czytałam",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "telling-what-you-did.2",
+          "fr": "Kiedy czytałam, zadzwonił telefon.",
+          "en": "While I was reading, the phone rang.",
+          "ex": "Kiedy czytałam, zadzwonił telefon.",
+          "exEn": "While I was reading, the phone rang.",
+          "note": "The ringing is a bounded event.",
+          "blank": "zadzwonił",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "telling-what-you-did.3",
+          "fr": "Najpierw kupiliśmy bilety.",
+          "en": "First we bought the tickets.",
+          "ex": "Najpierw kupiliśmy bilety.",
+          "exEn": "First we bought the tickets.",
+          "note": "Najpierw introduces the first step.",
+          "blank": "Najpierw",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "telling-what-you-did.4",
+          "fr": "Potem wsiedliśmy do pociągu.",
+          "en": "Then we got on the train.",
+          "ex": "Potem wsiedliśmy do pociągu.",
+          "exEn": "Then we got on the train.",
+          "note": "Potem advances the story.",
+          "blank": "Potem",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "telling-what-you-did.5",
+          "fr": "Po godzinie dotarliśmy na miejsce.",
+          "en": "An hour later we reached the destination.",
+          "ex": "Po godzinie dotarliśmy na miejsce.",
+          "exEn": "An hour later we reached the destination.",
+          "note": "Dotarliśmy gives the endpoint.",
+          "blank": "dotarliśmy",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "telling-what-you-did.6",
+          "fr": "Całe popołudnie chodziliśmy po mieście.",
+          "en": "We walked around the city all afternoon.",
+          "ex": "Całe popołudnie chodziliśmy po mieście.",
+          "exEn": "We walked around the city all afternoon.",
+          "note": "The activity extended over time.",
+          "blank": "chodziliśmy",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "telling-what-you-did.7",
+          "fr": "Wieczorem zjedliśmy kolację.",
+          "en": "In the evening we ate dinner.",
+          "ex": "Wieczorem zjedliśmy kolację.",
+          "exEn": "In the evening we ate dinner.",
+          "note": "The meal is presented as completed.",
+          "blank": "zjedliśmy",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "telling-what-you-did.8",
+          "fr": "Przed snem wysłałam zdjęcie.",
+          "en": "Before bed I sent a photo.",
+          "ex": "Przed snem wysłałam zdjęcie.",
+          "exEn": "Before bed I sent a photo.",
+          "note": "Wysłałam names a single event.",
+          "blank": "wysłałam",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "telling-what-you-did.9",
+          "fr": "W niedzielę wróciliśmy do domu.",
+          "en": "On Sunday we returned home.",
+          "ex": "W niedzielę wróciliśmy do domu.",
+          "exEn": "On Sunday we returned home.",
+          "note": "The return concludes the trip.",
+          "blank": "wróciliśmy",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "telling-what-you-did.10",
+          "fr": "Na końcu oddaliśmy klucze.",
+          "en": "At the end we handed back the keys.",
+          "ex": "Na końcu oddaliśmy klucze.",
+          "exEn": "At the end we handed back the keys.",
+          "note": "Na końcu marks the last step.",
+          "blank": "oddaliśmy",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "telling-what-you-did.p1",
+          "ask": "Choose the imperfective background while the phone rang, for a woman speaking. Kiedy ___ książkę, zadzwonił telefon.",
+          "fr": "Kiedy ___ książkę, zadzwonił telefon.",
+          "en": "czytałam",
+          "options": [
+            "przeczytałam",
+            "przeczytam",
+            "czytały"
+          ],
+          "ex": "Kiedy czytałam książkę, zadzwonił telefon.",
+          "exEn": "While I was reading a book, the phone rang."
+        },
+        {
+          "id": "telling-what-you-did.p2",
+          "ask": "What happened first in „Najpierw jadłam, potem wyszłam”?",
+          "fr": "Najpierw jadłam, potem wyszłam.",
+          "en": "the speaker ate",
+          "options": [
+            "the speaker left",
+            "the speaker arrived",
+            "the speaker went to bed"
+          ],
+          "ex": "Najpierw jadłam, potem wyszłam.",
+          "exEn": "First I ate, then I went out."
+        },
+        {
+          "id": "telling-what-you-did.p3",
+          "ask": "Which phrase introduces a final event?",
+          "fr": "a short story",
+          "en": "na końcu",
+          "options": [
+            "najpierw",
+            "na początku",
+            "przed wszystkim innym"
+          ],
+          "ex": "Na końcu pożegnaliśmy się.",
+          "exEn": "At the end we said goodbye."
+        }
+      ]
+    },
+    {
+      "id": "polite-requests",
+      "level": "A2",
+      "category": "register",
+      "teaching": {
+        "rule": "To ask an unfamiliar adult for help, get their attention politely and use czy mógłby pan or czy mogłaby pani with an infinitive. Proszę pana and proszę pani call for attention. Chwileczkę can soften a request to wait.",
+        "examples": [
+          {
+            "fr": "Przepraszam, czy mogę przejść?",
+            "en": "Excuse me, may I get past?",
+            "note": "Przepraszam gets attention courteously."
+          },
+          {
+            "fr": "Proszę pana, gdzie jest kasa?",
+            "en": "Excuse me, sir, where is the checkout?",
+            "note": "Proszę pana addresses a man."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Proszę pani, który autobus jedzie do centrum?",
+            "en": "Excuse me, ma'am, which bus goes to the centre?",
+            "note": "Proszę pani addresses a woman."
+          }
+        ],
+        "commonMistake": "Proszę pani calls for attention. Compare proszę panią o pomoc, where panią is the person being asked for help."
+      },
+      "items": [
+        {
+          "id": "polite-requests.1",
+          "fr": "Przepraszam, czy mogę przejść?",
+          "en": "Excuse me, may I get past?",
+          "ex": "Przepraszam, czy mogę przejść?",
+          "exEn": "Excuse me, may I get past?",
+          "note": "Przepraszam gets attention courteously.",
+          "blank": "Przepraszam",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "polite-requests.2",
+          "fr": "Proszę pana, gdzie jest kasa?",
+          "en": "Excuse me, sir, where is the checkout?",
+          "ex": "Proszę pana, gdzie jest kasa?",
+          "exEn": "Excuse me, sir, where is the checkout?",
+          "note": "Proszę pana addresses a man.",
+          "blank": "pana",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "polite-requests.3",
+          "fr": "Proszę pani, który autobus jedzie do centrum?",
+          "en": "Excuse me, ma'am, which bus goes to the centre?",
+          "ex": "Proszę pani, który autobus jedzie do centrum?",
+          "exEn": "Excuse me, ma'am, which bus goes to the centre?",
+          "note": "Proszę pani addresses a woman.",
+          "blank": "pani",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "polite-requests.4",
+          "fr": "Czy mógłby pan otworzyć okno?",
+          "en": "Could you open the window, sir?",
+          "ex": "Czy mógłby pan otworzyć okno?",
+          "exEn": "Could you open the window, sir?",
+          "note": "The request takes an infinitive.",
+          "blank": "otworzyć",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "polite-requests.5",
+          "fr": "Czy mogłaby pani wskazać drogę?",
+          "en": "Could you show me the way, ma'am?",
+          "ex": "Czy mogłaby pani wskazać drogę?",
+          "exEn": "Could you show me the way, ma'am?",
+          "note": "Mogłaby matches pani.",
+          "blank": "wskazać",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "polite-requests.6",
+          "fr": "Proszę o chwileczkę cierpliwości.",
+          "en": "Please bear with me for a moment.",
+          "ex": "Proszę o chwileczkę cierpliwości.",
+          "exEn": "Please bear with me for a moment.",
+          "note": "Chwileczkę softens the request.",
+          "blank": "chwileczkę",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "polite-requests.7",
+          "fr": "Bardzo proszę o pomoc.",
+          "en": "I would be grateful for some help.",
+          "ex": "Bardzo proszę o pomoc.",
+          "exEn": "I would be grateful for some help.",
+          "note": "Proszę o names the request.",
+          "blank": "pomoc",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "polite-requests.8",
+          "fr": "Czy mogę prosić o rachunek?",
+          "en": "May I ask for the bill?",
+          "ex": "Czy mogę prosić o rachunek?",
+          "exEn": "May I ask for the bill?",
+          "note": "The question softens the request.",
+          "blank": "rachunek",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "polite-requests.9",
+          "fr": "Czy zechciałaby pani usiąść?",
+          "en": "Would you care to sit down, ma'am?",
+          "ex": "Czy zechciałaby pani usiąść?",
+          "exEn": "Would you care to sit down, ma'am?",
+          "note": "This is a more formal invitation.",
+          "blank": "usiąść",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "polite-requests.10",
+          "fr": "Dziękuję za poświęcony czas.",
+          "en": "Thank you for your time.",
+          "ex": "Dziękuję za poświęcony czas.",
+          "exEn": "Thank you for your time.",
+          "note": "This closes an exchange politely.",
+          "blank": "poświęcony",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "polite-requests.p1",
+          "ask": "Get a woman's attention politely before asking the way. Proszę ___, gdzie jest dworzec?",
+          "fr": "Proszę ___, gdzie jest dworzec?",
+          "en": "pani",
+          "options": [
+            "pan",
+            "panem",
+            "panią o"
+          ],
+          "ex": "Proszę pani, gdzie jest dworzec?",
+          "exEn": "Excuse me, ma'am, where is the station?"
+        },
+        {
+          "id": "polite-requests.p2",
+          "ask": "Choose a polite request to a male stranger.",
+          "fr": "adult male stranger",
+          "en": "Czy mógłby pan mi pomóc?",
+          "options": [
+            "Pomóż mi natychmiast!",
+            "Czy mogłaby pani mi pomóc?",
+            "Pomóżcie mi!"
+          ],
+          "ex": "Czy mógłby pan mi pomóc?",
+          "exEn": "Could you help me, sir?"
+        },
+        {
+          "id": "polite-requests.p3",
+          "ask": "What does Chwileczkę, proszę ask a customer to do?",
+          "fr": "Chwileczkę, proszę.",
+          "en": "wait for a short moment",
+          "options": [
+            "pay cash",
+            "sign a receipt",
+            "leave the queue"
+          ],
+          "ex": "Chwileczkę, proszę.",
+          "exEn": "One moment, please."
+        }
+      ]
+    },
+    {
+      "id": "informal-messages",
+      "level": "A2",
+      "category": "register",
+      "teaching": {
+        "rule": "In chats, friends may use abbreviations or omit some diacritics. Recognize nwm for nie wiem and pzdr for pozdrawiam. Ordinary complete spelling is useful with someone unfamiliar and when missing diacritics could change the word.",
+        "examples": [
+          {
+            "fr": "Hej, będę za chwilę.",
+            "en": "Hey, I will be there shortly.",
+            "note": "Hej opens a friendly chat."
+          },
+          {
+            "fr": "Spoko, zaczekam na ciebie.",
+            "en": "No worries, I will wait for you.",
+            "note": "Spoko reassures a friend."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "nwm, czy zdążę.",
+            "en": "Dunno if I will make it in time.",
+            "note": "Nwm abbreviates nie wiem in casual messages."
+          }
+        ],
+        "commonMistake": "An abbreviation like pzdr sounds casual. In a first formal email use an appropriate full sign-off."
+      },
+      "items": [
+        {
+          "id": "informal-messages.1",
+          "fr": "Hej, będę za chwilę.",
+          "en": "Hey, I will be there shortly.",
+          "ex": "Hej, będę za chwilę.",
+          "exEn": "Hey, I will be there shortly.",
+          "note": "Hej opens a friendly chat.",
+          "blank": "Hej",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "informal-messages.2",
+          "fr": "Spoko, zaczekam na ciebie.",
+          "en": "No worries, I will wait for you.",
+          "ex": "Spoko, zaczekam na ciebie.",
+          "exEn": "No worries, I will wait for you.",
+          "note": "Spoko reassures a friend.",
+          "blank": "Spoko",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "informal-messages.3",
+          "fr": "nwm, czy zdążę.",
+          "en": "Dunno if I will make it in time.",
+          "ex": "nwm, czy zdążę.",
+          "exEn": "Dunno if I will make it in time.",
+          "note": "Nwm abbreviates nie wiem in casual messages.",
+          "blank": "nwm",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "informal-messages.4",
+          "fr": "Pzdr z wakacji!",
+          "en": "Greetings from my holiday!",
+          "ex": "Pzdr z wakacji!",
+          "exEn": "Greetings from my holiday!",
+          "note": "Pzdr abbreviates pozdrawiam.",
+          "blank": "Pzdr",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "informal-messages.5",
+          "fr": "Daj znać, jak dotrzesz.",
+          "en": "Let me know when you arrive.",
+          "ex": "Daj znać, jak dotrzesz.",
+          "exEn": "Let me know when you arrive.",
+          "note": "Daj znać is a friendly request.",
+          "blank": "znać",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "informal-messages.6",
+          "fr": "Już jadę, do zobaczenia!",
+          "en": "I am on my way, see you!",
+          "ex": "Już jadę, do zobaczenia!",
+          "exEn": "I am on my way, see you!",
+          "note": "A travel update can be brief.",
+          "blank": "jadę",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "informal-messages.7",
+          "fr": "Wpadniesz jutro?",
+          "en": "Will you drop by tomorrow?",
+          "ex": "Wpadniesz jutro?",
+          "exEn": "Will you drop by tomorrow?",
+          "note": "This is an informal invitation.",
+          "blank": "jutro",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "informal-messages.8",
+          "fr": "Sorki, że tak późno.",
+          "en": "Sorry it is so late.",
+          "ex": "Sorki, że tak późno.",
+          "exEn": "Sorry it is so late.",
+          "note": "Sorki is a casual apology.",
+          "blank": "Sorki",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "informal-messages.9",
+          "fr": "Dzięki, jesteś super!",
+          "en": "Thanks, you are great!",
+          "ex": "Dzięki, jesteś super!",
+          "exEn": "Thanks, you are great!",
+          "note": "Super expresses friendly enthusiasm.",
+          "blank": "super",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "informal-messages.10",
+          "fr": "Do jutra, trzymaj się!",
+          "en": "See you tomorrow, take care!",
+          "ex": "Do jutra, trzymaj się!",
+          "exEn": "See you tomorrow, take care!",
+          "note": "Trzymaj się is a familiar sign-off.",
+          "blank": "jutra",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "informal-messages.p1",
+          "ask": "What does nwm usually abbreviate in a casual Polish chat?",
+          "fr": "nwm",
+          "en": "nie wiem",
+          "options": [
+            "na pewno",
+            "nie wolno",
+            "nic nowego"
+          ],
+          "ex": "Nie wiem, czy zdążę.",
+          "exEn": "I do not know if I will make it."
+        },
+        {
+          "id": "informal-messages.p2",
+          "ask": "Which is a friendly abbreviation for pozdrawiam?",
+          "fr": "pozdrawiam",
+          "en": "pzdr",
+          "options": [
+            "nwm",
+            "np.",
+            "itd."
+          ],
+          "ex": "Pzdr z Krakowa!",
+          "exEn": "Greetings from Kraków!"
+        },
+        {
+          "id": "informal-messages.p3",
+          "ask": "A friend texts „Już jadę, będę za pięć minut.” What is the update?",
+          "fr": "Już jadę, będę za pięć minut.",
+          "en": "they will arrive in five minutes",
+          "options": [
+            "they will leave in five days",
+            "they arrived five minutes ago",
+            "they cancelled the visit"
+          ],
+          "ex": "Będę za pięć minut.",
+          "exEn": "I will be there in five minutes."
+        }
+      ]
+    },
+    {
+      "id": "titles-and-address",
+      "level": "A2",
+      "category": "register",
+      "teaching": {
+        "rule": "Match an address to the relationship. First names work between people who use ty. In an established courteous relationship pani Aniu or panie Marku is possible. Professional titles can be used directly, as in panie doktorze or pani profesor.",
+        "examples": [
+          {
+            "fr": "Panie doktorze, mam pytanie.",
+            "en": "Doctor, I have a question, addressing a man.",
+            "note": "Direct address uses panie doktorze."
+          },
+          {
+            "fr": "Pani profesor, czy mogę wejść?",
+            "en": "Professor, may I come in, addressing a woman?",
+            "note": "Pani profesor is an established address."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Panie dyrektorze, zapraszam.",
+            "en": "Director, please come in, addressing a man.",
+            "note": "Dyrektor takes the vocative dyrektorze."
+          }
+        ],
+        "commonMistake": "Knowing a first name does not automatically make bare first-name address appropriate. Distinguish mentioning someone from speaking directly to them."
+      },
+      "items": [
+        {
+          "id": "titles-and-address.1",
+          "fr": "Panie doktorze, mam pytanie.",
+          "en": "Doctor, I have a question, addressing a man.",
+          "ex": "Panie doktorze, mam pytanie.",
+          "exEn": "Doctor, I have a question, addressing a man.",
+          "note": "Direct address uses panie doktorze.",
+          "blank": "Panie",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "titles-and-address.2",
+          "fr": "Pani profesor, czy mogę wejść?",
+          "en": "Professor, may I come in, addressing a woman?",
+          "ex": "Pani profesor, czy mogę wejść?",
+          "exEn": "Professor, may I come in, addressing a woman?",
+          "note": "Pani profesor is an established address.",
+          "blank": "Pani",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "titles-and-address.3",
+          "fr": "Panie dyrektorze, zapraszam.",
+          "en": "Director, please come in, addressing a man.",
+          "ex": "Panie dyrektorze, zapraszam.",
+          "exEn": "Director, please come in, addressing a man.",
+          "note": "Dyrektor takes the vocative dyrektorze.",
+          "blank": "dyrektorze",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "titles-and-address.4",
+          "fr": "Pani Aniu, dziękuję za list.",
+          "en": "Ms Ania, thank you for your letter.",
+          "ex": "Pani Aniu, dziękuję za list.",
+          "exEn": "Ms Ania, thank you for your letter.",
+          "note": "Pani Aniu can be familiar but courteous.",
+          "blank": "Aniu",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "titles-and-address.5",
+          "fr": "Panie Marku, mam dla pana wiadomość.",
+          "en": "Mr Marek, I have a message for you.",
+          "ex": "Panie Marku, mam dla pana wiadomość.",
+          "exEn": "Mr Marek, I have a message for you.",
+          "note": "Marku is the vocative of Marek.",
+          "blank": "Marku",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "titles-and-address.6",
+          "fr": "Rozmawiam z panią Nowak.",
+          "en": "I am speaking with Ms Nowak.",
+          "ex": "Rozmawiam z panią Nowak.",
+          "exEn": "I am speaking with Ms Nowak.",
+          "note": "This feminine consonant-final surname does not change here.",
+          "blank": "Nowak",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "titles-and-address.7",
+          "fr": "Nie ma pana Nowaka.",
+          "en": "Mr Nowak is absent.",
+          "ex": "Nie ma pana Nowaka.",
+          "exEn": "Mr Nowak is absent.",
+          "note": "The masculine surname takes Nowaka.",
+          "blank": "Nowaka",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "titles-and-address.8",
+          "fr": "Czekam na panią Kowalską.",
+          "en": "I am waiting for Ms Kowalska.",
+          "ex": "Czekam na panią Kowalską.",
+          "exEn": "I am waiting for Ms Kowalska.",
+          "note": "The surname in -ska changes with case.",
+          "blank": "Kowalską",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "titles-and-address.9",
+          "fr": "Rozmawiam z panem Kowalskim.",
+          "en": "I am speaking with Mr Kowalski.",
+          "ex": "Rozmawiam z panem Kowalskim.",
+          "exEn": "I am speaking with Mr Kowalski.",
+          "note": "The corresponding masculine surname declines.",
+          "blank": "Kowalskim",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "titles-and-address.10",
+          "fr": "Olu, chodź z nami.",
+          "en": "Ola, come with us.",
+          "ex": "Olu, chodź z nami.",
+          "exEn": "Ola, come with us.",
+          "note": "A bare given name suits a familiar relationship.",
+          "blank": "Olu",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "titles-and-address.p1",
+          "ask": "Politely address a male doctor directly using his title.",
+          "fr": "direct address",
+          "en": "Panie doktorze",
+          "options": [
+            "Pan doktor",
+            "Pana doktora",
+            "Z panem doktorem"
+          ],
+          "ex": "Panie doktorze, czy mogę zapytać?",
+          "exEn": "Doctor, may I ask?"
+        },
+        {
+          "id": "titles-and-address.p2",
+          "ask": "Complete the surname for Ms Nowak after z panią. Rozmawiam z panią ___.",
+          "fr": "Rozmawiam z panią ___.",
+          "en": "Nowak",
+          "options": [
+            "Nowakiem",
+            "Nowaka",
+            "Nowakowi"
+          ],
+          "ex": "Rozmawiam z panią Nowak.",
+          "exEn": "I am speaking with Ms Nowak."
+        },
+        {
+          "id": "titles-and-address.p3",
+          "ask": "You already address Anna politely as pani Aniu. Which is the appropriate direct form?",
+          "fr": "address to Anna",
+          "en": "Pani Aniu, mam pytanie.",
+          "options": [
+            "Pana Aniu, mam pytanie.",
+            "Panie Aniu, mam pytanie.",
+            "Panią Anią, mam pytanie."
+          ],
+          "ex": "Pani Aniu, mam pytanie.",
+          "exEn": "Ms Ania, I have a question."
         }
       ]
     }

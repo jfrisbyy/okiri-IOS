@@ -5824,10 +5824,10 @@
         },
         {
           "id": "need-lazim-gerek.9",
-          "fr": "Sizlere yardım lazım mı?",
-          "en": "Do you all need help?",
-          "ex": "Sizlere yardım lazım mı?",
-          "exEn": "Do you all need help?",
+          "fr": "Size yardım lazım mı?",
+          "en": "Do you need help?",
+          "ex": "Size yardım lazım mı?",
+          "exEn": "Do you need help?",
           "blank": "lazım mı",
           "note": "Mı asks whether help is needed.",
           "testable": true,
@@ -5998,9 +5998,9 @@
         {
           "id": "everyday-vocab.8",
           "fr": "Bu yer boş mu?",
-          "en": "Is this place free?",
+          "en": "Is this spot empty?",
           "ex": "Bu yer boş mu?",
-          "exEn": "Is this place free?",
+          "exEn": "Is this spot empty?",
           "blank": "yer",
           "note": "Yer can mean a place or seat in context.",
           "testable": true,
@@ -8205,12 +8205,12 @@
         },
         {
           "id": "days-months-seasons.8",
-          "fr": "Pazar günü dinleniyorum.",
+          "fr": "Pazar günleri dinleniyorum.",
           "en": "I rest on Sundays.",
-          "ex": "Pazar günü dinleniyorum.",
+          "ex": "Pazar günleri dinleniyorum.",
           "exEn": "I rest on Sundays.",
           "blank": "Pazar",
-          "note": "Pazar günü identifies the day.",
+          "note": "Pazar günleri marks a recurring Sunday habit.",
           "testable": true,
           "alts": []
         },
@@ -9199,6 +9199,1846 @@
           "exEn": "I drank milk.",
           "mode": "recognition",
           "ask": "Which rounded vowel is in this word? süt"
+        }
+      ]
+    },
+    {
+      "id": "soft-g",
+      "level": "A1",
+      "category": "pronunciation",
+      "teaching": {
+        "rule": "Written ğ, called yumuşak ge, usually lengthens a vowel or connects vowels smoothly in standard speech. Its effect depends on the neighboring vowels. Keep it distinct from a hard g.",
+        "examples": [
+          {
+            "fr": "Dağ görünüyor.",
+            "en": "The mountain is visible.",
+            "note": "Final ğ follows a back vowel."
+          },
+          {
+            "fr": "Yağ ekleyin.",
+            "en": "Add oil.",
+            "note": "Yağ also ends in ğ."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Bu doğru değil.",
+            "en": "This is not correct.",
+            "note": "Listen for a smooth transition between the front vowels of değil."
+          }
+        ],
+        "commonMistake": "Write the ğ in dağ even when you mainly hear a long vowel. English hard g is a poor guide to this letter."
+      },
+      "items": [
+        {
+          "id": "soft-g.1",
+          "fr": "Dağ görünüyor.",
+          "en": "The mountain is visible.",
+          "ex": "Dağ görünüyor.",
+          "exEn": "The mountain is visible.",
+          "blank": "Dağ",
+          "note": "Final ğ follows a back vowel.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "soft-g.2",
+          "fr": "Yağ ekleyin.",
+          "en": "Add oil.",
+          "ex": "Yağ ekleyin.",
+          "exEn": "Add oil.",
+          "blank": "Yağ",
+          "note": "Yağ also ends in ğ.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "soft-g.3",
+          "fr": "Bu doğru değil.",
+          "en": "This is not correct.",
+          "ex": "Bu doğru değil.",
+          "exEn": "This is not correct.",
+          "blank": "değil",
+          "note": "Listen for a smooth transition between the front vowels of değil.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "soft-g.4",
+          "fr": "Sağ elimi kullanıyorum.",
+          "en": "I use my right hand.",
+          "ex": "Sağ elimi kullanıyorum.",
+          "exEn": "I use my right hand.",
+          "blank": "Sağ",
+          "note": "Sağ ends in ğ.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "soft-g.5",
+          "fr": "Bugün hava soğuk.",
+          "en": "The weather is cold today.",
+          "ex": "Bugün hava soğuk.",
+          "exEn": "The weather is cold today.",
+          "blank": "soğuk",
+          "note": "Ğ appears between vowels in soğuk.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "soft-g.6",
+          "fr": "Ağacı suladım.",
+          "en": "I watered the tree.",
+          "ex": "Ağacı suladım.",
+          "exEn": "I watered the tree.",
+          "blank": "Ağacı",
+          "note": "Ağacı retains its written ğ.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "soft-g.7",
+          "fr": "Doğru yolu bulduk.",
+          "en": "We found the right road.",
+          "ex": "Doğru yolu bulduk.",
+          "exEn": "We found the right road.",
+          "blank": "Doğru",
+          "note": "Doğru has ğ before r.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "soft-g.8",
+          "fr": "Yoğurt aldık.",
+          "en": "We bought yogurt.",
+          "ex": "Yoğurt aldık.",
+          "exEn": "We bought yogurt.",
+          "blank": "Yoğurt",
+          "note": "Keep the ğ in the spelling.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "soft-g.9",
+          "fr": "Öğle yemeği hazır.",
+          "en": "Lunch is ready.",
+          "ex": "Öğle yemeği hazır.",
+          "exEn": "Lunch is ready.",
+          "blank": "Öğle",
+          "note": "Öğle starts with ö followed by ğ.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "soft-g.10",
+          "fr": "Bu çok ağır.",
+          "en": "This is very heavy.",
+          "ex": "Bu çok ağır.",
+          "exEn": "This is very heavy.",
+          "blank": "ağır",
+          "note": "Ağır has ğ between its written vowels.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "soft-g.p1",
+          "fr": "dağ",
+          "en": "ğ",
+          "options": [
+            "g",
+            "k",
+            "y"
+          ],
+          "ex": "Dağ yüksek.",
+          "exEn": "The mountain is high.",
+          "mode": "recognition",
+          "ask": "Which final letter is written here? dağ"
+        },
+        {
+          "id": "soft-g.p2",
+          "fr": "yoğurt",
+          "en": "A smooth transition between vowels.",
+          "options": [
+            "A hard English g.",
+            "The English sh sound.",
+            "A hard k."
+          ],
+          "ex": "Yoğurt yedim.",
+          "exEn": "I ate yogurt.",
+          "mode": "recognition",
+          "ask": "Which cue describes ğ here? yoğurt"
+        },
+        {
+          "id": "soft-g.p3",
+          "fr": "değil",
+          "en": "ğ",
+          "options": [
+            "g",
+            "c",
+            "ç"
+          ],
+          "ex": "Ben aç değilim.",
+          "exEn": "I am not hungry.",
+          "mode": "recognition",
+          "ask": "Which letter stands between e and i? değil"
+        }
+      ]
+    },
+    {
+      "id": "c-c-s-letters",
+      "level": "A1",
+      "category": "pronunciation",
+      "teaching": {
+        "rule": "Turkish c sounds like the j of English jam, ç like the ch of chat, and ş like the sh of ship. Rarer j sounds like the middle consonant in measure.",
+        "examples": [
+          {
+            "fr": "Cam kırıldı.",
+            "en": "The glass broke.",
+            "note": "Cam begins with the jam sound."
+          },
+          {
+            "fr": "Çam ağacı uzun.",
+            "en": "The pine tree is tall.",
+            "note": "Çam begins with the chat sound."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Şapka nerede?",
+            "en": "Where is the hat?",
+            "note": "Şapka begins with the ship sound."
+          }
+        ],
+        "commonMistake": "Keep c distinct from ç. The difference can change the whole word, as in cam, glass, and çam, pine."
+      },
+      "items": [
+        {
+          "id": "c-c-s-letters.1",
+          "fr": "Cam kırıldı.",
+          "en": "The glass broke.",
+          "ex": "Cam kırıldı.",
+          "exEn": "The glass broke.",
+          "blank": "Cam",
+          "note": "Cam begins with the jam sound.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "c-c-s-letters.2",
+          "fr": "Çam ağacı uzun.",
+          "en": "The pine tree is tall.",
+          "ex": "Çam ağacı uzun.",
+          "exEn": "The pine tree is tall.",
+          "blank": "Çam",
+          "note": "Çam begins with the chat sound.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "c-c-s-letters.3",
+          "fr": "Şapka nerede?",
+          "en": "Where is the hat?",
+          "ex": "Şapka nerede?",
+          "exEn": "Where is the hat?",
+          "blank": "Şapka",
+          "note": "Şapka begins with the ship sound.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "c-c-s-letters.4",
+          "fr": "Ceket yeni.",
+          "en": "The jacket is new.",
+          "ex": "Ceket yeni.",
+          "exEn": "The jacket is new.",
+          "blank": "Ceket",
+          "note": "Ceket starts with c.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "c-c-s-letters.5",
+          "fr": "Çorap giydim.",
+          "en": "I put on a sock.",
+          "ex": "Çorap giydim.",
+          "exEn": "I put on a sock.",
+          "blank": "Çorap",
+          "note": "Çorap starts with ç.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "c-c-s-letters.6",
+          "fr": "Jilet keskin.",
+          "en": "The razor blade is sharp.",
+          "ex": "Jilet keskin.",
+          "exEn": "The razor blade is sharp.",
+          "blank": "Jilet",
+          "note": "J sounds like the middle consonant in measure.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "c-c-s-letters.7",
+          "fr": "Şeker alalım.",
+          "en": "Let's get some sugar.",
+          "ex": "Şeker alalım.",
+          "exEn": "Let's get some sugar.",
+          "blank": "Şeker",
+          "note": "Şeker starts with ş.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "c-c-s-letters.8",
+          "fr": "Çay güzel kokuyor.",
+          "en": "The tea smells good.",
+          "ex": "Çay güzel kokuyor.",
+          "exEn": "The tea smells good.",
+          "blank": "Çay",
+          "note": "Çay starts with ç.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "c-c-s-letters.9",
+          "fr": "Gece sessiz.",
+          "en": "The night is quiet.",
+          "ex": "Gece sessiz.",
+          "exEn": "The night is quiet.",
+          "blank": "Gece",
+          "note": "The c in gece has the jam sound.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "c-c-s-letters.10",
+          "fr": "Taş çok ağır.",
+          "en": "The stone is very heavy.",
+          "ex": "Taş çok ağır.",
+          "exEn": "The stone is very heavy.",
+          "blank": "Taş",
+          "note": "Taş ends with ş.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "c-c-s-letters.p1",
+          "fr": "çam",
+          "en": "pine",
+          "options": [
+            "glass",
+            "stone",
+            "sugar"
+          ],
+          "ex": "Çam burada büyür.",
+          "exEn": "Pine grows here.",
+          "mode": "recognition",
+          "ask": "What does this word name? çam"
+        },
+        {
+          "id": "c-c-s-letters.p2",
+          "fr": "cam",
+          "en": "glass",
+          "options": [
+            "pine",
+            "hat",
+            "tea"
+          ],
+          "ex": "Cam temiz.",
+          "exEn": "The glass is clean.",
+          "mode": "recognition",
+          "ask": "What does the spelling with c name? cam"
+        },
+        {
+          "id": "c-c-s-letters.p3",
+          "fr": "şapka",
+          "en": "sh as in ship",
+          "options": [
+            "ch as in chat",
+            "j as in jam",
+            "k as in kit"
+          ],
+          "ex": "Şapka aldım.",
+          "exEn": "I bought a hat.",
+          "mode": "recognition",
+          "ask": "Which sound starts this word? şapka"
+        }
+      ]
+    },
+    {
+      "id": "word-stress-and-exceptions",
+      "level": "A1",
+      "category": "pronunciation",
+      "teaching": {
+        "rule": "Many regular words have stress on their last syllable. The prominence can move as endings are added. Place names, compounds and certain endings have their own patterns. Listen to examples as complete words.",
+        "examples": [
+          {
+            "fr": "Evler ucuz.",
+            "en": "The houses are cheap.",
+            "note": "The final plural syllable can carry neutral word stress."
+          },
+          {
+            "fr": "Evlerimiz burada.",
+            "en": "Our houses are here.",
+            "note": "In the regular form the final syllable can carry stress."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ankara güzel bir şehir.",
+            "en": "Ankara is a beautiful city.",
+            "note": "The name Ankara has an established nonfinal stress."
+          }
+        ],
+        "commonMistake": "Avoid assuming final stress in every place name or ending. Word stress and emphasis in a sentence are separate."
+      },
+      "items": [
+        {
+          "id": "word-stress-and-exceptions.1",
+          "fr": "Evler ucuz.",
+          "en": "The houses are cheap.",
+          "ex": "Evler ucuz.",
+          "exEn": "The houses are cheap.",
+          "blank": "Evler",
+          "note": "The final plural syllable can carry neutral word stress.",
+          "testable": false,
+          "alts": []
+        },
+        {
+          "id": "word-stress-and-exceptions.2",
+          "fr": "Evlerimiz burada.",
+          "en": "Our houses are here.",
+          "ex": "Evlerimiz burada.",
+          "exEn": "Our houses are here.",
+          "blank": "Evlerimiz",
+          "note": "In the regular form the final syllable can carry stress.",
+          "testable": false,
+          "alts": []
+        },
+        {
+          "id": "word-stress-and-exceptions.3",
+          "fr": "Ankara güzel bir şehir.",
+          "en": "Ankara is a beautiful city.",
+          "ex": "Ankara güzel bir şehir.",
+          "exEn": "Ankara is a beautiful city.",
+          "blank": "Ankara",
+          "note": "The name Ankara has an established nonfinal stress.",
+          "testable": false,
+          "alts": []
+        },
+        {
+          "id": "word-stress-and-exceptions.4",
+          "fr": "Kapılar açık kaldı.",
+          "en": "The doors were left open.",
+          "ex": "Kapılar açık kaldı.",
+          "exEn": "The doors were left open.",
+          "blank": "Kapılar",
+          "note": "Compare the regular plural with kapı.",
+          "testable": false,
+          "alts": []
+        },
+        {
+          "id": "word-stress-and-exceptions.5",
+          "fr": "Kitaplar nerede?",
+          "en": "Where are the books?",
+          "ex": "Kitaplar nerede?",
+          "exEn": "Where are the books?",
+          "blank": "Kitaplar",
+          "note": "The regular plural gains a final syllable.",
+          "testable": false,
+          "alts": []
+        },
+        {
+          "id": "word-stress-and-exceptions.6",
+          "fr": "Odalarımız boş.",
+          "en": "Our rooms are empty.",
+          "ex": "Odalarımız boş.",
+          "exEn": "Our rooms are empty.",
+          "blank": "Odalarımız",
+          "note": "Compare the longer word with oda.",
+          "testable": false,
+          "alts": []
+        },
+        {
+          "id": "word-stress-and-exceptions.7",
+          "fr": "Masalar dolu.",
+          "en": "The tables are full.",
+          "ex": "Masalar dolu.",
+          "exEn": "The tables are full.",
+          "blank": "Masalar",
+          "note": "A regular plural can shift prominence.",
+          "testable": false,
+          "alts": []
+        },
+        {
+          "id": "word-stress-and-exceptions.8",
+          "fr": "Kedilerimiz uyudu.",
+          "en": "Our cats fell asleep.",
+          "ex": "Kedilerimiz uyudu.",
+          "exEn": "Our cats fell asleep.",
+          "blank": "Kedilerimiz",
+          "note": "Compare this longer word with kedi.",
+          "testable": false,
+          "alts": []
+        },
+        {
+          "id": "word-stress-and-exceptions.9",
+          "fr": "Gelme, bugün müsait değilim.",
+          "en": "Do not come, I am busy today.",
+          "ex": "Gelme, bugün müsait değilim.",
+          "exEn": "Do not come, I am busy today.",
+          "blank": "Gelme",
+          "note": "In this command the syllable before -me is prominent.",
+          "testable": false,
+          "alts": []
+        },
+        {
+          "id": "word-stress-and-exceptions.10",
+          "fr": "Bakma, sürpriz olsun.",
+          "en": "Don't look, let it be a surprise.",
+          "ex": "Bakma, sürpriz olsun.",
+          "exEn": "Don't look, let it be a surprise.",
+          "blank": "Bakma",
+          "note": "The negative -ma resists stress.",
+          "testable": false,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "word-stress-and-exceptions.p1",
+          "fr": "gelme!",
+          "en": "gel",
+          "options": [
+            "me",
+            "both equally",
+            "neither syllable"
+          ],
+          "ex": "Gelme, lütfen.",
+          "exEn": "Please don't come.",
+          "mode": "recognition",
+          "ask": "In this negative command, which syllable is prominent? gelme!"
+        },
+        {
+          "id": "word-stress-and-exceptions.p2",
+          "fr": "evler",
+          "en": "ler",
+          "options": [
+            "ev",
+            "neither syllable",
+            "both equally"
+          ],
+          "ex": "Evler küçük.",
+          "exEn": "The houses are small.",
+          "mode": "recognition",
+          "ask": "Which syllable normally carries neutral stress in this regular plural? evler"
+        },
+        {
+          "id": "word-stress-and-exceptions.p3",
+          "fr": "Ankara",
+          "en": "A place name with nonfinal stress.",
+          "options": [
+            "A negative imperative.",
+            "A regular plural.",
+            "A one-syllable verb."
+          ],
+          "ex": "Ankara çok büyük.",
+          "exEn": "Ankara is very large.",
+          "mode": "recognition",
+          "ask": "Which description applies? Ankara"
+        }
+      ]
+    },
+    {
+      "id": "spoken-turkish-reductions",
+      "level": "A1",
+      "category": "pronunciation",
+      "teaching": {
+        "rule": "In quick conversation you may hear bi for bir and hear the r drop from a continuous form, as in geliyo for geliyor. Learn to recognize the written form behind these casual sounds.",
+        "examples": [
+          {
+            "fr": "Bir dakika bekle.",
+            "en": "Wait a minute.",
+            "note": "Bir may sound like bi here."
+          },
+          {
+            "fr": "Ne yapıyorsun şimdi?",
+            "en": "What are you doing now?",
+            "note": "Ne yapıyorsun can sound like napıyosun."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ne yapıyorsunuz?",
+            "en": "What are you doing, politely or to several people?",
+            "note": "Keep the full ending in standard writing."
+          }
+        ],
+        "commonMistake": "Use standard spelling in formal writing. A listening aid such as geliyo describes a possible sound rather than a spelling you must produce."
+      },
+      "items": [
+        {
+          "id": "spoken-turkish-reductions.1",
+          "fr": "Bir dakika bekle.",
+          "en": "Wait a minute.",
+          "ex": "Bir dakika bekle.",
+          "exEn": "Wait a minute.",
+          "blank": "dakika",
+          "note": "Bir may sound like bi here.",
+          "testable": false,
+          "alts": []
+        },
+        {
+          "id": "spoken-turkish-reductions.2",
+          "fr": "Ne yapıyorsun şimdi?",
+          "en": "What are you doing now?",
+          "ex": "Ne yapıyorsun şimdi?",
+          "exEn": "What are you doing now?",
+          "blank": "yapıyorsun",
+          "note": "Ne yapıyorsun can sound like napıyosun.",
+          "testable": false,
+          "alts": []
+        },
+        {
+          "id": "spoken-turkish-reductions.3",
+          "fr": "Ne yapıyorsunuz?",
+          "en": "What are you doing, politely or to several people?",
+          "ex": "Ne yapıyorsunuz?",
+          "exEn": "What are you doing, politely or to several people?",
+          "blank": "yapıyorsunuz",
+          "note": "Keep the full ending in standard writing.",
+          "testable": false,
+          "alts": []
+        },
+        {
+          "id": "spoken-turkish-reductions.4",
+          "fr": "Otobüs geliyor.",
+          "en": "The bus is coming.",
+          "ex": "Otobüs geliyor.",
+          "exEn": "The bus is coming.",
+          "blank": "geliyor",
+          "note": "Geliyo represents a possible casual pronunciation.",
+          "testable": false,
+          "alts": []
+        },
+        {
+          "id": "spoken-turkish-reductions.5",
+          "fr": "Eve gidiyorum.",
+          "en": "I am going home.",
+          "ex": "Eve gidiyorum.",
+          "exEn": "I am going home.",
+          "blank": "gidiyorum",
+          "note": "Gidiyom can represent a casual first-person form.",
+          "testable": false,
+          "alts": []
+        },
+        {
+          "id": "spoken-turkish-reductions.6",
+          "fr": "Beni duyuyor musun?",
+          "en": "Can you hear me?",
+          "ex": "Beni duyuyor musun?",
+          "exEn": "Can you hear me?",
+          "blank": "duyuyor musun",
+          "note": "Quick speech can reduce the r in duyuyor.",
+          "testable": false,
+          "alts": []
+        },
+        {
+          "id": "spoken-turkish-reductions.7",
+          "fr": "Bir şey soracağım.",
+          "en": "I want to ask something.",
+          "ex": "Bir şey soracağım.",
+          "exEn": "I want to ask something.",
+          "blank": "şey",
+          "note": "Bir can sound like bi before şey.",
+          "testable": false,
+          "alts": []
+        },
+        {
+          "id": "spoken-turkish-reductions.8",
+          "fr": "Şimdi geliyorum.",
+          "en": "I am coming now.",
+          "ex": "Şimdi geliyorum.",
+          "exEn": "I am coming now.",
+          "blank": "geliyorum",
+          "note": "The standard ending is -yorum.",
+          "testable": false,
+          "alts": []
+        },
+        {
+          "id": "spoken-turkish-reductions.9",
+          "fr": "Deniz yemek yiyor.",
+          "en": "Deniz is eating.",
+          "ex": "Deniz yemek yiyor.",
+          "exEn": "Deniz is eating.",
+          "blank": "yiyor",
+          "note": "Yiyo can represent the casual sound.",
+          "testable": false,
+          "alts": []
+        },
+        {
+          "id": "spoken-turkish-reductions.10",
+          "fr": "Bir çay alayım.",
+          "en": "I'll have a tea.",
+          "ex": "Bir çay alayım.",
+          "exEn": "I'll have a tea.",
+          "blank": "çay",
+          "note": "The first word can be shortened in speech.",
+          "testable": false,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "spoken-turkish-reductions.p1",
+          "fr": "bi dakika",
+          "en": "bir dakika",
+          "options": [
+            "bin dakika",
+            "beş dakika",
+            "bu dakika"
+          ],
+          "ex": "Bir dakika, geliyorum.",
+          "exEn": "One minute, I am coming.",
+          "mode": "recognition",
+          "ask": "Which standard phrase matches? bi dakika"
+        },
+        {
+          "id": "spoken-turkish-reductions.p2",
+          "fr": "geliyo",
+          "en": "geliyor",
+          "options": [
+            "geldi",
+            "gelecek",
+            "gelmez"
+          ],
+          "ex": "Otobüs geliyor.",
+          "exEn": "The bus is coming.",
+          "mode": "recognition",
+          "ask": "Which standard written form matches? geliyo"
+        },
+        {
+          "id": "spoken-turkish-reductions.p3",
+          "fr": "napıyosun?",
+          "en": "Ne yapıyorsun?",
+          "options": [
+            "Ne yaptılar?",
+            "Nerede oturuyorsun?",
+            "Ne zaman gittin?"
+          ],
+          "ex": "Ne yapıyorsun?",
+          "exEn": "What are you doing?",
+          "mode": "recognition",
+          "ask": "Which standard question matches? napıyosun?"
+        }
+      ]
+    },
+    {
+      "id": "alphabet-and-spelling-aloud",
+      "level": "A1",
+      "category": "pronunciation",
+      "teaching": {
+        "rule": "To spell a name aloud, give the Turkish names of the letters. Many consonant names end in e, including be, ce and de. Distinguish çe from ce and dotless ı from dotted i.",
+        "examples": [
+          {
+            "fr": "Adımı harf harf söyleyeyim.",
+            "en": "Let me spell my name letter by letter.",
+            "note": "Harf harf introduces spelling."
+          },
+          {
+            "fr": "Be, ikinci harf.",
+            "en": "Be is the second letter.",
+            "note": "Be is the name of b."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ce ile başlıyor.",
+            "en": "It starts with the letter c.",
+            "note": "Ce differs from çe."
+          }
+        ],
+        "commonMistake": "Listen for the whole letter name when taking down an address. Ce and çe refer to different letters."
+      },
+      "items": [
+        {
+          "id": "alphabet-and-spelling-aloud.1",
+          "fr": "Adımı harf harf söyleyeyim.",
+          "en": "Let me spell my name letter by letter.",
+          "ex": "Adımı harf harf söyleyeyim.",
+          "exEn": "Let me spell my name letter by letter.",
+          "blank": "Adımı",
+          "note": "Harf harf introduces spelling.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.2",
+          "fr": "Be, ikinci harf.",
+          "en": "Be is the second letter.",
+          "ex": "Be, ikinci harf.",
+          "exEn": "Be is the second letter.",
+          "blank": "Be",
+          "note": "Be is the name of b.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.3",
+          "fr": "Ce ile başlıyor.",
+          "en": "It starts with the letter c.",
+          "ex": "Ce ile başlıyor.",
+          "exEn": "It starts with the letter c.",
+          "blank": "Ce",
+          "note": "Ce differs from çe.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.4",
+          "fr": "Çe dedim.",
+          "en": "I said the letter ç.",
+          "ex": "Çe dedim.",
+          "exEn": "I said the letter ç.",
+          "blank": "Çe",
+          "note": "Çe names ç.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.5",
+          "fr": "De ile bitiyor.",
+          "en": "It ends with the letter d.",
+          "ex": "De ile bitiyor.",
+          "exEn": "It ends with the letter d.",
+          "blank": "De",
+          "note": "De is d.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.6",
+          "fr": "Şe mi dediniz?",
+          "en": "Did you say the letter ş?",
+          "ex": "Şe mi dediniz?",
+          "exEn": "Did you say the letter ş?",
+          "blank": "Şe",
+          "note": "Şe names ş.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.7",
+          "fr": "Nokta koyun.",
+          "en": "Put in a period.",
+          "ex": "Nokta koyun.",
+          "exEn": "Put in a period.",
+          "blank": "Nokta",
+          "note": "Nokta names a dot.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.8",
+          "fr": "Adreste alt çizgi var.",
+          "en": "There is an underscore in the address.",
+          "ex": "Adreste alt çizgi var.",
+          "exEn": "There is an underscore in the address.",
+          "blank": "alt çizgi",
+          "note": "Alt çizgi names the symbol.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.9",
+          "fr": "Burada küçük harf kullanın.",
+          "en": "Use a lowercase letter here.",
+          "ex": "Burada küçük harf kullanın.",
+          "exEn": "Use a lowercase letter here.",
+          "blank": "küçük",
+          "note": "Küçük harf means lowercase letter.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.10",
+          "fr": "Büyük harfle başlıyor.",
+          "en": "It starts with a capital letter.",
+          "ex": "Büyük harfle başlıyor.",
+          "exEn": "It starts with a capital letter.",
+          "blank": "Büyük",
+          "note": "Büyük harf means capital letter.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "alphabet-and-spelling-aloud.p1",
+          "fr": "be",
+          "en": "b",
+          "options": [
+            "d",
+            "p",
+            "v"
+          ],
+          "ex": "Be ile başlıyor.",
+          "exEn": "It starts with b.",
+          "mode": "recognition",
+          "ask": "Which letter name is this? be"
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.p2",
+          "fr": "çe",
+          "en": "ç",
+          "options": [
+            "c",
+            "ş",
+            "j"
+          ],
+          "ex": "Çe ile başlıyor.",
+          "exEn": "It starts with ç.",
+          "mode": "recognition",
+          "ask": "Which letter is being spelled? çe"
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.p3",
+          "fr": "nokta",
+          "en": "period",
+          "options": [
+            "space",
+            "comma",
+            "underscore"
+          ],
+          "ex": "Adreste nokta var.",
+          "exEn": "The address contains a period.",
+          "mode": "recognition",
+          "ask": "Which symbol is named? nokta"
+        }
+      ]
+    },
+    {
+      "id": "question-intonation",
+      "level": "A1",
+      "category": "pronunciation",
+      "teaching": {
+        "rule": "In a neutral yes-or-no question, the syllable before the question particle can carry the pitch peak. A question word such as kim already signals a question. Listen for the whole spoken phrase.",
+        "examples": [
+          {
+            "fr": "Ali mi geldi?",
+            "en": "Was it Ali who came?",
+            "note": "The particle follows the name being checked."
+          },
+          {
+            "fr": "Ali geldi mi?",
+            "en": "Did Ali arrive?",
+            "note": "The question covers the event."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Kim geldi bugün?",
+            "en": "Who came today?",
+            "note": "Kim is the missing person."
+          }
+        ],
+        "commonMistake": "Keep the question particle with its spoken phrase although it is a separate written word. Reading shows the focus pattern, while listening reveals the actual pitch."
+      },
+      "items": [
+        {
+          "id": "question-intonation.1",
+          "fr": "Ali mi geldi?",
+          "en": "Was it Ali who came?",
+          "ex": "Ali mi geldi?",
+          "exEn": "Was it Ali who came?",
+          "blank": "mi",
+          "note": "The particle follows the name being checked.",
+          "testable": false,
+          "alts": []
+        },
+        {
+          "id": "question-intonation.2",
+          "fr": "Ali geldi mi?",
+          "en": "Did Ali arrive?",
+          "ex": "Ali geldi mi?",
+          "exEn": "Did Ali arrive?",
+          "blank": "mi",
+          "note": "The question covers the event.",
+          "testable": false,
+          "alts": []
+        },
+        {
+          "id": "question-intonation.3",
+          "fr": "Kim geldi bugün?",
+          "en": "Who came today?",
+          "ex": "Kim geldi bugün?",
+          "exEn": "Who came today?",
+          "blank": "Kim",
+          "note": "Kim is the missing person.",
+          "testable": false,
+          "alts": []
+        },
+        {
+          "id": "question-intonation.4",
+          "fr": "Kahve mi içtin?",
+          "en": "Was it coffee that you drank?",
+          "ex": "Kahve mi içtin?",
+          "exEn": "Was it coffee that you drank?",
+          "blank": "mi",
+          "note": "Mi follows the drink.",
+          "testable": false,
+          "alts": []
+        },
+        {
+          "id": "question-intonation.5",
+          "fr": "Kahve içtin mi?",
+          "en": "Did you drink coffee?",
+          "ex": "Kahve içtin mi?",
+          "exEn": "Did you drink coffee?",
+          "blank": "mi",
+          "note": "The particle follows the action.",
+          "testable": false,
+          "alts": []
+        },
+        {
+          "id": "question-intonation.6",
+          "fr": "Ne aldın?",
+          "en": "What did you buy?",
+          "ex": "Ne aldın?",
+          "exEn": "What did you buy?",
+          "blank": "Ne",
+          "note": "The question word marks the missing thing.",
+          "testable": false,
+          "alts": []
+        },
+        {
+          "id": "question-intonation.7",
+          "fr": "Bugün mü gidiyorsun?",
+          "en": "Is it today that you are going?",
+          "ex": "Bugün mü gidiyorsun?",
+          "exEn": "Is it today that you are going?",
+          "blank": "mü",
+          "note": "The particle follows the time.",
+          "testable": false,
+          "alts": []
+        },
+        {
+          "id": "question-intonation.8",
+          "fr": "Ders erken mi bitti?",
+          "en": "Did class end early?",
+          "ex": "Ders erken mi bitti?",
+          "exEn": "Did class end early?",
+          "blank": "mi",
+          "note": "Mi singles out erken.",
+          "testable": false,
+          "alts": []
+        },
+        {
+          "id": "question-intonation.9",
+          "fr": "Nereye bakıyorsun?",
+          "en": "Where are you looking?",
+          "ex": "Nereye bakıyorsun?",
+          "exEn": "Where are you looking?",
+          "blank": "Nereye",
+          "note": "The question word includes direction.",
+          "testable": false,
+          "alts": []
+        },
+        {
+          "id": "question-intonation.10",
+          "fr": "Bunu sen mi yazdın?",
+          "en": "Was it you who wrote this?",
+          "ex": "Bunu sen mi yazdın?",
+          "exEn": "Was it you who wrote this?",
+          "blank": "mi",
+          "note": "The particle singles out sen.",
+          "testable": false,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "question-intonation.p1",
+          "fr": "Ece mi geldi?",
+          "en": "Whether it was Ece who came.",
+          "options": [
+            "Whether Ece left.",
+            "Where Ece lives.",
+            "What Ece bought."
+          ],
+          "ex": "Ece mi geldi?",
+          "exEn": "Was it Ece who came?",
+          "mode": "recognition",
+          "ask": "What is the focus? Ece mi geldi?"
+        },
+        {
+          "id": "question-intonation.p2",
+          "fr": "Kim geldi?",
+          "en": "The identity of the person who came.",
+          "options": [
+            "The time of arrival.",
+            "Whether it rained.",
+            "The number of tickets."
+          ],
+          "ex": "Kim geldi?",
+          "exEn": "Who came?",
+          "mode": "recognition",
+          "ask": "Which information is missing? Kim geldi?"
+        },
+        {
+          "id": "question-intonation.p3",
+          "fr": "Dün mü aldın?",
+          "en": "Whether the purchase was yesterday.",
+          "options": [
+            "Where it was bought.",
+            "Its color.",
+            "Its price."
+          ],
+          "ex": "Dün mü aldın?",
+          "exEn": "Was it yesterday that you bought it?",
+          "mode": "recognition",
+          "ask": "What does the particle focus on? Dün mü aldın?"
+        }
+      ]
+    },
+    {
+      "id": "introducing-yourself",
+      "level": "A1",
+      "category": "phrasing",
+      "teaching": {
+        "rule": "Start with your name, then add the information you want to share. Adım introduces the name, a place with -lı or -li gives your origin, and a place with a location ending gives your current home.",
+        "examples": [
+          {
+            "fr": "Adım Zeynep.",
+            "en": "My name is Zeynep.",
+            "note": "Adım literally means my name."
+          },
+          {
+            "fr": "Ankaralıyım.",
+            "en": "I am from Ankara.",
+            "note": "The origin ending comes before the person ending."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Şu anda İzmir'de yaşıyorum.",
+            "en": "I currently live in İzmir.",
+            "note": "İzmir'de gives current residence."
+          }
+        ],
+        "commonMistake": "Where someone comes from and where they live can differ. Ankaralıyım and Ankara'da yaşıyorum answer different questions."
+      },
+      "items": [
+        {
+          "id": "introducing-yourself.1",
+          "fr": "Adım Zeynep.",
+          "en": "My name is Zeynep.",
+          "ex": "Adım Zeynep.",
+          "exEn": "My name is Zeynep.",
+          "blank": "Adım",
+          "note": "Adım literally means my name.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "introducing-yourself.2",
+          "fr": "Ankaralıyım.",
+          "en": "I am from Ankara.",
+          "ex": "Ankaralıyım.",
+          "exEn": "I am from Ankara.",
+          "blank": "Ankaralıyım",
+          "note": "The origin ending comes before the person ending.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "introducing-yourself.3",
+          "fr": "Şu anda İzmir'de yaşıyorum.",
+          "en": "I currently live in İzmir.",
+          "ex": "Şu anda İzmir'de yaşıyorum.",
+          "exEn": "I currently live in İzmir.",
+          "blank": "İzmir'de",
+          "note": "İzmir'de gives current residence.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "introducing-yourself.4",
+          "fr": "Ben öğrenciyim.",
+          "en": "I am a student.",
+          "ex": "Ben öğrenciyim.",
+          "exEn": "I am a student.",
+          "blank": "öğrenciyim",
+          "note": "Attach the person ending to the role.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "introducing-yourself.5",
+          "fr": "Yirmi yaşındayım.",
+          "en": "I am twenty years old.",
+          "ex": "Yirmi yaşındayım.",
+          "exEn": "I am twenty years old.",
+          "blank": "yaşındayım",
+          "note": "Age uses yaşında plus the person ending.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "introducing-yourself.6",
+          "fr": "Memnun oldum, Elif Hanım.",
+          "en": "Nice to meet you, Ms. Elif.",
+          "ex": "Memnun oldum, Elif Hanım.",
+          "exEn": "Nice to meet you, Ms. Elif.",
+          "blank": "Memnun oldum",
+          "note": "This polite formula suits a first meeting.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "introducing-yourself.7",
+          "fr": "Adınız nedir?",
+          "en": "What is your name, politely?",
+          "ex": "Adınız nedir?",
+          "exEn": "What is your name, politely?",
+          "blank": "Adınız",
+          "note": "The possessive ending shows polite address.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "introducing-yourself.8",
+          "fr": "Benim soyadım Yılmaz.",
+          "en": "My surname is Yılmaz.",
+          "ex": "Benim soyadım Yılmaz.",
+          "exEn": "My surname is Yılmaz.",
+          "blank": "soyadım",
+          "note": "Soyadım means my surname.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "introducing-yourself.9",
+          "fr": "Ben Antalyalıyım.",
+          "en": "I come from Antalya.",
+          "ex": "Ben Antalyalıyım.",
+          "exEn": "I come from Antalya.",
+          "blank": "Antalyalıyım",
+          "note": "The origin ending links to the city name.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "introducing-yourself.10",
+          "fr": "Nerelisiniz acaba?",
+          "en": "May I ask where you are from?",
+          "ex": "Nerelisiniz acaba?",
+          "exEn": "May I ask where you are from?",
+          "blank": "Nerelisiniz",
+          "note": "The ending addresses someone politely.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "introducing-yourself.p1",
+          "fr": "Adım Eren.",
+          "en": "My name is Eren.",
+          "options": [
+            "I am from Eren.",
+            "I teach Eren.",
+            "I live near Eren."
+          ],
+          "ex": "Adım Eren.",
+          "exEn": "My name is Eren.",
+          "mode": "recognition",
+          "ask": "What information is given? Adım Eren."
+        },
+        {
+          "id": "introducing-yourself.p2",
+          "fr": "Bursalıyım.",
+          "en": "I come from Bursa.",
+          "options": [
+            "I am visiting Bursa tomorrow.",
+            "I go to school on Monday.",
+            "I am nineteen."
+          ],
+          "ex": "Bursalıyım.",
+          "exEn": "I come from Bursa.",
+          "mode": "recognition",
+          "ask": "What does the speaker tell you? Bursalıyım."
+        },
+        {
+          "id": "introducing-yourself.p3",
+          "fr": "Ankara'da yaşıyorum.",
+          "en": "I live in Ankara.",
+          "options": [
+            "I was born in İzmir.",
+            "I work in a shop.",
+            "I am on holiday."
+          ],
+          "ex": "Ankara'da yaşıyorum.",
+          "exEn": "I live in Ankara.",
+          "mode": "recognition",
+          "ask": "Which detail is given? Ankara'da yaşıyorum."
+        }
+      ]
+    },
+    {
+      "id": "likes-and-dislikes",
+      "level": "A1",
+      "category": "phrasing",
+      "teaching": {
+        "rule": "Use severim for a general preference and sevmem for a general dislike. To talk about enjoying an activity, use a form such as yüzmeyi severim. Hoşuma gidiyor expresses that something appeals to you.",
+        "examples": [
+          {
+            "fr": "Çayı severim.",
+            "en": "I like tea.",
+            "note": "Severim states a general preference."
+          },
+          {
+            "fr": "Kahveyi sevmem.",
+            "en": "I do not like coffee.",
+            "note": "Sevmem states a general dislike."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Yüzmeyi seviyorum.",
+            "en": "I like swimming.",
+            "note": "Yüzmeyi names the activity enjoyed."
+          }
+        ],
+        "commonMistake": "Distinguish a general preference from a request. Kahveyi severim tells someone your taste. Kahve istiyorum orders or asks for coffee."
+      },
+      "items": [
+        {
+          "id": "likes-and-dislikes.1",
+          "fr": "Çayı severim.",
+          "en": "I like tea.",
+          "ex": "Çayı severim.",
+          "exEn": "I like tea.",
+          "blank": "severim",
+          "note": "Severim states a general preference.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "likes-and-dislikes.2",
+          "fr": "Kahveyi sevmem.",
+          "en": "I do not like coffee.",
+          "ex": "Kahveyi sevmem.",
+          "exEn": "I do not like coffee.",
+          "blank": "sevmem",
+          "note": "Sevmem states a general dislike.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "likes-and-dislikes.3",
+          "fr": "Yüzmeyi seviyorum.",
+          "en": "I like swimming.",
+          "ex": "Yüzmeyi seviyorum.",
+          "exEn": "I like swimming.",
+          "blank": "Yüzmeyi",
+          "note": "Yüzmeyi names the activity enjoyed.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "likes-and-dislikes.4",
+          "fr": "Bu şarkı hoşuma gidiyor.",
+          "en": "I like this song.",
+          "ex": "Bu şarkı hoşuma gidiyor.",
+          "exEn": "I like this song.",
+          "blank": "hoşuma gidiyor",
+          "note": "Hoşuma gidiyor describes its appeal.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "likes-and-dislikes.5",
+          "fr": "Okumayı çok seviyor.",
+          "en": "This person really enjoys reading.",
+          "ex": "Okumayı çok seviyor.",
+          "exEn": "This person really enjoys reading.",
+          "blank": "Okumayı",
+          "note": "Okumayı is the activity.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "likes-and-dislikes.6",
+          "fr": "Kardeşim balığı sevmiyor.",
+          "en": "My sibling does not like fish.",
+          "ex": "Kardeşim balığı sevmiyor.",
+          "exEn": "My sibling does not like fish.",
+          "blank": "sevmiyor",
+          "note": "The negative verb marks dislike.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "likes-and-dislikes.7",
+          "fr": "Dans etmek hoşuma gidiyor.",
+          "en": "I enjoy dancing.",
+          "ex": "Dans etmek hoşuma gidiyor.",
+          "exEn": "I enjoy dancing.",
+          "blank": "hoşuma gidiyor",
+          "note": "The activity is what appeals to the speaker.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "likes-and-dislikes.8",
+          "fr": "Sen ne seversin?",
+          "en": "What do you like?",
+          "ex": "Sen ne seversin?",
+          "exEn": "What do you like?",
+          "blank": "seversin",
+          "note": "Seversin asks one listener about taste.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "likes-and-dislikes.9",
+          "fr": "Yürümeyi severiz.",
+          "en": "We like walking.",
+          "ex": "Yürümeyi severiz.",
+          "exEn": "We like walking.",
+          "blank": "Yürümeyi",
+          "note": "The person ending in severiz marks we.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "likes-and-dislikes.10",
+          "fr": "Bu rengi sevmedim.",
+          "en": "I did not like this color.",
+          "ex": "Bu rengi sevmedim.",
+          "exEn": "I did not like this color.",
+          "blank": "sevmedim",
+          "note": "The past form reports a reaction.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "likes-and-dislikes.p1",
+          "fr": "Çikolatayı sevmem.",
+          "en": "I do not like chocolate.",
+          "options": [
+            "I want some chocolate.",
+            "I make chocolate.",
+            "I bought chocolate."
+          ],
+          "ex": "Çikolatayı sevmem.",
+          "exEn": "I do not like chocolate.",
+          "mode": "recognition",
+          "ask": "What is the preference? Çikolatayı sevmem."
+        },
+        {
+          "id": "likes-and-dislikes.p2",
+          "fr": "Yüzmeyi severim.",
+          "en": "I like swimming.",
+          "options": [
+            "I cannot swim.",
+            "I am swimming now.",
+            "I teach swimming."
+          ],
+          "ex": "Yüzmeyi severim.",
+          "exEn": "I like swimming.",
+          "mode": "recognition",
+          "ask": "What does the speaker enjoy? Yüzmeyi severim."
+        },
+        {
+          "id": "likes-and-dislikes.p3",
+          "fr": "Hoşuma gidiyor.",
+          "en": "It appeals to me.",
+          "options": [
+            "I am leaving.",
+            "It is too late.",
+            "I need help."
+          ],
+          "ex": "Bu müzik hoşuma gidiyor.",
+          "exEn": "I like this music.",
+          "mode": "recognition",
+          "ask": "What does this reaction mean? Hoşuma gidiyor."
+        }
+      ]
+    },
+    {
+      "id": "everyday-transactions",
+      "level": "A1",
+      "category": "phrasing",
+      "teaching": {
+        "rule": "At a shop or café, ask whether something is available with var mı, request an item with lütfen, and ask the price with ne kadar. Use hesabı for the bill when you pay.",
+        "examples": [
+          {
+            "fr": "Bir kahve lütfen.",
+            "en": "One coffee, please.",
+            "note": "Lütfen softens the request."
+          },
+          {
+            "fr": "Bir kahve ne kadar?",
+            "en": "How much is a coffee?",
+            "note": "Ne kadar asks for the price."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Hesabı alabilir miyim?",
+            "en": "May I have the bill?",
+            "note": "Hesabı identifies the bill."
+          }
+        ],
+        "commonMistake": "A price question and a request do different jobs. Bir çay lütfen orders tea. Çay ne kadar? asks its price."
+      },
+      "items": [
+        {
+          "id": "everyday-transactions.1",
+          "fr": "Bir kahve lütfen.",
+          "en": "One coffee, please.",
+          "ex": "Bir kahve lütfen.",
+          "exEn": "One coffee, please.",
+          "blank": "lütfen",
+          "note": "Lütfen softens the request.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "everyday-transactions.2",
+          "fr": "Bir kahve ne kadar?",
+          "en": "How much is a coffee?",
+          "ex": "Bir kahve ne kadar?",
+          "exEn": "How much is a coffee?",
+          "blank": "kadar",
+          "note": "Ne kadar asks for the price.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "everyday-transactions.3",
+          "fr": "Hesabı alabilir miyim?",
+          "en": "May I have the bill?",
+          "ex": "Hesabı alabilir miyim?",
+          "exEn": "May I have the bill?",
+          "blank": "Hesabı",
+          "note": "Hesabı identifies the bill.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "everyday-transactions.4",
+          "fr": "Bozuk paranız var mı?",
+          "en": "Do you have change?",
+          "ex": "Bozuk paranız var mı?",
+          "exEn": "Do you have change?",
+          "blank": "var mı",
+          "note": "Var mı asks about availability.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "everyday-transactions.5",
+          "fr": "Kartla ödeyebilir miyim?",
+          "en": "May I pay by card?",
+          "ex": "Kartla ödeyebilir miyim?",
+          "exEn": "May I pay by card?",
+          "blank": "ödeyebilir miyim",
+          "note": "The question asks permission to pay this way.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "everyday-transactions.6",
+          "fr": "Bir poşet alabilir miyim?",
+          "en": "May I have a bag?",
+          "ex": "Bir poşet alabilir miyim?",
+          "exEn": "May I have a bag?",
+          "blank": "poşet",
+          "note": "Poşet names a shopping bag.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "everyday-transactions.7",
+          "fr": "Fiş ister misiniz?",
+          "en": "Would you like a receipt?",
+          "ex": "Fiş ister misiniz?",
+          "exEn": "Would you like a receipt?",
+          "blank": "Fiş",
+          "note": "Fiş is a receipt.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "everyday-transactions.8",
+          "fr": "Üstü kalsın.",
+          "en": "Keep the change.",
+          "ex": "Üstü kalsın.",
+          "exEn": "Keep the change.",
+          "blank": "Üstü",
+          "note": "This fixed expression leaves the change with the other person.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "everyday-transactions.9",
+          "fr": "Bir kilo domates lütfen.",
+          "en": "A kilo of tomatoes, please.",
+          "ex": "Bir kilo domates lütfen.",
+          "exEn": "A kilo of tomatoes, please.",
+          "blank": "lütfen",
+          "note": "The quantity comes before the item.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "everyday-transactions.10",
+          "fr": "Nakit ödüyorum.",
+          "en": "I am paying cash.",
+          "ex": "Nakit ödüyorum.",
+          "exEn": "I am paying cash.",
+          "blank": "Nakit",
+          "note": "Nakit describes payment in cash.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "everyday-transactions.p1",
+          "fr": "Hesap lütfen.",
+          "en": "The bill, please.",
+          "options": [
+            "A table for two.",
+            "Where is the door?",
+            "One coffee, please."
+          ],
+          "ex": "Hesap lütfen.",
+          "exEn": "The bill, please.",
+          "mode": "recognition",
+          "ask": "What is the customer requesting? Hesap lütfen."
+        },
+        {
+          "id": "everyday-transactions.p2",
+          "fr": "Çay var mı?",
+          "en": "Is tea available?",
+          "options": [
+            "How much is the tea?",
+            "May I pay by card?",
+            "Is the tea cold?"
+          ],
+          "ex": "Çay var mı?",
+          "exEn": "Is tea available?",
+          "mode": "recognition",
+          "ask": "What does the customer want to know? Çay var mı?"
+        },
+        {
+          "id": "everyday-transactions.p3",
+          "fr": "Kartla ödedim.",
+          "en": "I paid by card.",
+          "options": [
+            "I paid in cash.",
+            "I lost my ticket.",
+            "I need a bag."
+          ],
+          "ex": "Kartla ödedim.",
+          "exEn": "I paid by card.",
+          "mode": "recognition",
+          "ask": "How did the customer pay? Kartla ödedim."
+        }
+      ]
+    },
+    {
+      "id": "simple-online-posts",
+      "level": "A1",
+      "category": "phrasing",
+      "teaching": {
+        "rule": "Write a short update by combining a finished action with a reaction. On a form, read labels such as ad, soyad and doğum tarihi before entering personal details.",
+        "examples": [
+          {
+            "fr": "Bugün parka gittim.",
+            "en": "I went to the park today.",
+            "note": "A short past-tense update."
+          },
+          {
+            "fr": "Film çok güzeldi.",
+            "en": "The film was very good.",
+            "note": "An adjective in the past expresses a reaction."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Formda soyad yazıyor.",
+            "en": "The form says surname.",
+            "note": "Soyad is the family name."
+          }
+        ],
+        "commonMistake": "Keep a form's given name and family name separate. Ad is the given name and soyad is the family name."
+      },
+      "items": [
+        {
+          "id": "simple-online-posts.1",
+          "fr": "Bugün parka gittim.",
+          "en": "I went to the park today.",
+          "ex": "Bugün parka gittim.",
+          "exEn": "I went to the park today.",
+          "blank": "gittim",
+          "note": "A short past-tense update.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "simple-online-posts.2",
+          "fr": "Film çok güzeldi.",
+          "en": "The film was very good.",
+          "ex": "Film çok güzeldi.",
+          "exEn": "The film was very good.",
+          "blank": "güzeldi",
+          "note": "An adjective in the past expresses a reaction.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "simple-online-posts.3",
+          "fr": "Formda soyad yazıyor.",
+          "en": "The form says surname.",
+          "ex": "Formda soyad yazıyor.",
+          "exEn": "The form says surname.",
+          "blank": "soyad",
+          "note": "Soyad is the family name.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "simple-online-posts.4",
+          "fr": "Yeni bir fotoğraf paylaştım.",
+          "en": "I shared a new photo.",
+          "ex": "Yeni bir fotoğraf paylaştım.",
+          "exEn": "I shared a new photo.",
+          "blank": "paylaştım",
+          "note": "Paylaştım describes a completed post.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "simple-online-posts.5",
+          "fr": "Bu resmi beğendim.",
+          "en": "I liked this picture.",
+          "ex": "Bu resmi beğendim.",
+          "exEn": "I liked this picture.",
+          "blank": "beğendim",
+          "note": "Beğendim is a past reaction.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "simple-online-posts.6",
+          "fr": "Doğum tarihi gerekli.",
+          "en": "Date of birth is required.",
+          "ex": "Doğum tarihi gerekli.",
+          "exEn": "Date of birth is required.",
+          "blank": "Doğum tarihi",
+          "note": "This is a form label.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "simple-online-posts.7",
+          "fr": "Yoruma teşekkürler.",
+          "en": "Thanks for the comment.",
+          "ex": "Yoruma teşekkürler.",
+          "exEn": "Thanks for the comment.",
+          "blank": "teşekkürler",
+          "note": "A brief response works in a thread.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "simple-online-posts.8",
+          "fr": "Bugün çok eğlendik.",
+          "en": "We had a lot of fun today.",
+          "ex": "Bugün çok eğlendik.",
+          "exEn": "We had a lot of fun today.",
+          "blank": "eğlendik",
+          "note": "The ending tells readers who had fun.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "simple-online-posts.9",
+          "fr": "Adınızı buraya yazın.",
+          "en": "Write your given name here.",
+          "ex": "Adınızı buraya yazın.",
+          "exEn": "Write your given name here.",
+          "blank": "Adınızı",
+          "note": "Adınızı names the field.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "simple-online-posts.10",
+          "fr": "Yeni mesajı okudum.",
+          "en": "I read the new message.",
+          "ex": "Yeni mesajı okudum.",
+          "exEn": "I read the new message.",
+          "blank": "okudum",
+          "note": "Okudum reports a finished action.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "simple-online-posts.p1",
+          "fr": "Soyad",
+          "en": "family name",
+          "options": [
+            "given name",
+            "date of birth",
+            "city"
+          ],
+          "ex": "Soyadınızı yazın.",
+          "exEn": "Write your family name.",
+          "mode": "recognition",
+          "ask": "What does this field request? Soyad"
+        },
+        {
+          "id": "simple-online-posts.p2",
+          "fr": "Çok güzeldi!",
+          "en": "It was very good!",
+          "options": [
+            "Where is it?",
+            "It will be late!",
+            "I do not know."
+          ],
+          "ex": "Gezi çok güzeldi!",
+          "exEn": "The trip was very good!",
+          "mode": "recognition",
+          "ask": "What is this reaction? Çok güzeldi!"
+        },
+        {
+          "id": "simple-online-posts.p3",
+          "fr": "Doğum tarihi",
+          "en": "date of birth",
+          "options": [
+            "home address",
+            "family name",
+            "photo"
+          ],
+          "ex": "Doğum tarihi nedir?",
+          "exEn": "What is the date of birth?",
+          "mode": "recognition",
+          "ask": "Which information does the label request? Doğum tarihi"
         }
       ]
     }

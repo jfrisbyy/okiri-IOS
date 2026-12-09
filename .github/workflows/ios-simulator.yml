@@ -4,6 +4,12 @@ on:
     branches: [claude/okiri-ios-handoff-f2gnkx]
     paths: ['ios/**', '.github/workflows/ios-simulator.yml']
   workflow_dispatch:
+    inputs:
+      suite:
+        description: Simulator tests to run
+        type: choice
+        options: [baseline, discovery]
+        default: baseline
 permissions:
   contents: read
 jobs:
@@ -14,14 +20,48 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Build Okiri and run playback and caption tests
+      - name: Verify and check out pinned discovery commit
+        if: github.event_name == 'workflow_dispatch' && inputs.suite == 'discovery'
+        env:
+          DISCOVERY_COMMIT: 4bec30efeb4c3901b11cceaf3a5b4179259e2093
+          DISCOVERY_REF: refs/heads/codex/okiri-20261208/s12
         shell: bash
         run: |
           set -euo pipefail
+          git fetch --no-tags origin "$DISCOVERY_REF"
+          git merge-base --is-ancestor "$DISCOVERY_COMMIT" FETCH_HEAD
+          git checkout --detach "$DISCOVERY_COMMIT"
+          test "$(git rev-parse HEAD)" = "$DISCOVERY_COMMIT"
+      - name: Build Okiri and run selected simulator tests
+        env:
+          TEST_SUITE: ${{ inputs.suite }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          case "${TEST_SUITE:-baseline}" in
+            baseline)
+              tests=(
+                -only-testing:OkiriTests/StoreModeTests
+                -only-testing:OkiriTests/PlaybackAvailabilityTests
+                -only-testing:OkiriUITests/OkiriUITests/testGuestOpensLiveWatchCatalogueAndReturns
+                -only-testing:OkiriUITests/OkiriUITests/testArticleCanScrollBackToHeadlineFromFooter
+              )
+              ;;
+            discovery)
+              tests=(
+                -only-testing:OkiriTests/SmartSearchRankingTests
+                -only-testing:OkiriTests/SmartSearchModelTests
+                -only-testing:OkiriTests/SourcePageTests
+              )
+              ;;
+            *)
+              echo 'Unexpected simulator suite selection' >&2
+              exit 1
+              ;;
+          esac
+          printf 'Product SHA %s\n' "$(git rev-parse HEAD)"
+          printf 'Test filter %s\n' "${tests[@]}"
           device=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; d=json.load(sys.stdin)["devices"]; print(next(x["udid"] for r,group in sorted(d.items(), reverse=True) if ".iOS-" in r for x in group if x["name"].startswith("iPhone")))')
           xcodebuild test -project ios/Okiri.xcodeproj -scheme Okiri \
             -destination "platform=iOS Simulator,id=$device" CODE_SIGNING_ALLOWED=NO \
-            -parallel-testing-enabled NO -only-testing:OkiriTests/StoreModeTests \
-            -only-testing:OkiriTests/PlaybackAvailabilityTests \
-            -only-testing:OkiriUITests/OkiriUITests/testGuestOpensLiveWatchCatalogueAndReturns \
-            -only-testing:OkiriUITests/OkiriUITests/testArticleCanScrollBackToHeadlineFromFooter
+            -parallel-testing-enabled NO "${tests[@]}"

@@ -7,3 +7,7 @@
 | Independent B, b70a76e | yes-no-questions-czy.5 | Replaced past Byłeś with present Pracujesz and changed the translation. |
 | Independent B, b70a76e | instrumental-z.p2 | Changed the context to whom to accompany and contrasted four idiomatic pronoun expressions. |
 | Independent B, b70a76e | Rank/age scope | This is a personal Foundation draft. Neither Kids admission nor complete vocabulary-band qualification follows from structural validation. |
+| Independent A, 7a871bb | motion-verbs-isc-jechac.4/.10 | Changed both translations to going by car without identifying the learner as driver. |
+| Independent A, 7a871bb | numbers-time.10 | Czekam już dziesięć minut now has the natural ongoing translation “I have been waiting for ten minutes.” |
+| Independent A, 7a871bb | everyday-vocab.7 | Replaced the abstract phrase with Mam blisko do pracy, updating the blank, meaning and note. |
+| Independent A, 7a871bb | vocative-in-address.5 | Familiar Piotrze now introduces usiądź tutaj; the surrounding formal panie example remains independently illustrated. |

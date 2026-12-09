@@ -3696,10 +3696,10 @@
         },
         {
           "id": "vocative-in-address.5",
-          "fr": "Piotrze, proszę usiąść.",
-          "en": "Piotr, please sit down.",
-          "ex": "Piotrze, proszę usiąść.",
-          "exEn": "Piotr, please sit down.",
+          "fr": "Piotrze, usiądź tutaj.",
+          "en": "Piotr, sit here.",
+          "ex": "Piotrze, usiądź tutaj.",
+          "exEn": "Piotr, sit here.",
           "note": "Piotr becomes Piotrze in this form of address.",
           "blank": "Piotrze",
           "alts": [],
@@ -4772,9 +4772,9 @@
         {
           "id": "motion-verbs-isc-jechac.4",
           "fr": "Jedziemy autem do domu.",
-          "en": "We are driving home.",
+          "en": "We are going home by car.",
           "ex": "Jedziemy autem do domu.",
-          "exEn": "We are driving home.",
+          "exEn": "We are going home by car.",
           "note": "Jedziemy is the we form for transport.",
           "blank": "Jedziemy",
           "alts": [],
@@ -4838,9 +4838,9 @@
         {
           "id": "motion-verbs-isc-jechac.10",
           "fr": "Jutro pojadę do mamy autem.",
-          "en": "I will drive to Mum's tomorrow.",
+          "en": "I will go to Mum’s by car tomorrow.",
           "ex": "Jutro pojadę do mamy autem.",
-          "exEn": "I will drive to Mum's tomorrow.",
+          "exEn": "I will go to Mum’s by car tomorrow.",
           "note": "Pojadę fits the future trip by car.",
           "blank": "pojadę",
           "alts": [],
@@ -5166,12 +5166,12 @@
         },
         {
           "id": "everyday-vocab.7",
-          "fr": "Moja praca jest blisko.",
-          "en": "My workplace is nearby.",
-          "ex": "Moja praca jest blisko.",
-          "exEn": "My workplace is nearby.",
-          "note": "Praca is feminine.",
-          "blank": "praca",
+          "fr": "Mam blisko do pracy.",
+          "en": "I do not have far to go to work.",
+          "ex": "Mam blisko do pracy.",
+          "exEn": "I do not have far to go to work.",
+          "note": "Praca appears as pracy in do pracy.",
+          "blank": "pracy",
           "alts": [],
           "testable": true
         },
@@ -5380,10 +5380,10 @@
         },
         {
           "id": "numbers-time.10",
-          "fr": "Czekam dziesięć minut.",
-          "en": "I am waiting ten minutes.",
-          "ex": "Czekam dziesięć minut.",
-          "exEn": "I am waiting ten minutes.",
+          "fr": "Czekam już dziesięć minut.",
+          "en": "I have been waiting for ten minutes.",
+          "ex": "Czekam już dziesięć minut.",
+          "exEn": "I have been waiting for ten minutes.",
           "note": "Minutes after ten take minut.",
           "blank": "minut",
           "alts": [],
@@ -9070,6 +9070,2006 @@
           "ex": "Widzę kwiat.",
           "exEn": "I see a flower.",
           "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "alphabet-and-spelling-aloud",
+      "level": "A1",
+      "category": "pronunciation",
+      "teaching": {
+        "rule": "When giving a name or address aloud, name its letters in Polish. Spell out the difference between a plain letter and its marked counterpart. For email, małpa stands for the at sign and kropka for the dot.",
+        "examples": [
+          {
+            "fr": "Jak się pisze Ewa?",
+            "en": "How do you spell Ewa?",
+            "note": "The first letter is E."
+          },
+          {
+            "fr": "Tam jest litera ł.",
+            "en": "There is the letter ł.",
+            "note": "Ł has a stroke."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Na końcu jest ń.",
+            "en": "There is an ń at the end.",
+            "note": "Ń has an acute accent."
+          }
+        ],
+        "commonMistake": "Do not turn every written z into ż. A spoken instruction specifying z with a dot gives ż; an acute accent gives ź."
+      },
+      "items": [
+        {
+          "id": "alphabet-and-spelling-aloud.1",
+          "fr": "Jak się pisze Ewa?",
+          "en": "How do you spell Ewa?",
+          "ex": "Jak się pisze Ewa?",
+          "exEn": "How do you spell Ewa?",
+          "note": "The first letter is E.",
+          "blank": "Ewa",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.2",
+          "fr": "Tam jest litera ł.",
+          "en": "There is the letter ł.",
+          "ex": "Tam jest litera ł.",
+          "exEn": "There is the letter ł.",
+          "note": "Ł has a stroke.",
+          "blank": "ł",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.3",
+          "fr": "Na końcu jest ń.",
+          "en": "There is an ń at the end.",
+          "ex": "Na końcu jest ń.",
+          "exEn": "There is an ń at the end.",
+          "note": "Ń has an acute accent.",
+          "blank": "ń",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.4",
+          "fr": "Napisz ż z kropką.",
+          "en": "Write ż with a dot.",
+          "ex": "Napisz ż z kropką.",
+          "exEn": "Write ż with a dot.",
+          "note": "Distinguish the dot in ż from the accent in ź.",
+          "blank": "ż",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.5",
+          "fr": "Tu jest ź, nie ż.",
+          "en": "This is ź, not ż.",
+          "ex": "Tu jest ź, nie ż.",
+          "exEn": "This is ź, not ż.",
+          "note": "Ź has the acute accent.",
+          "blank": "ź",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.6",
+          "fr": "W słowie góra jest ó.",
+          "en": "The word góra contains ó.",
+          "ex": "W słowie góra jest ó.",
+          "exEn": "The word góra contains ó.",
+          "note": "The accent matters even though ó sounds like u.",
+          "blank": "ó",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.7",
+          "fr": "W adresie jest małpa.",
+          "en": "There is an at sign in the address.",
+          "ex": "W adresie jest małpa.",
+          "exEn": "There is an at sign in the address.",
+          "note": "Małpa conventionally reads @ aloud.",
+          "blank": "małpa",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.8",
+          "fr": "Potem jest kropka.",
+          "en": "Next there is a dot.",
+          "ex": "Potem jest kropka.",
+          "exEn": "Next there is a dot.",
+          "note": "Kropka can stand for the dot in an email address.",
+          "blank": "kropka",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.9",
+          "fr": "Proszę przeliterować nazwisko.",
+          "en": "Please spell out your surname.",
+          "ex": "Proszę przeliterować nazwisko.",
+          "exEn": "Please spell out your surname.",
+          "note": "Przeliterować asks for individual letters.",
+          "blank": "nazwisko",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.10",
+          "fr": "Przez jakie u to piszemy?",
+          "en": "Which u spelling do we use for that?",
+          "ex": "Przez jakie u to piszemy?",
+          "exEn": "Which u spelling do we use for that?",
+          "note": "People may ask which of the homophonous spellings is meant.",
+          "blank": "u",
+          "alts": [],
+          "testable": false
+        }
+      ],
+      "probes": [
+        {
+          "id": "alphabet-and-spelling-aloud.p1",
+          "ask": "When someone gives an email address, what symbol does małpa represent?",
+          "fr": "małpa",
+          "en": "@",
+          "options": [
+            "#",
+            ".",
+            "/"
+          ],
+          "ex": "W adresie jest małpa.",
+          "exEn": "There is an at sign in the address.",
+          "mode": "recognition"
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.p2",
+          "ask": "Which single letter is z with a dot above it?",
+          "fr": "Polish alphabet",
+          "en": "ż",
+          "options": [
+            "ź",
+            "z",
+            "ć"
+          ],
+          "ex": "Wpisz ż.",
+          "exEn": "Type ż.",
+          "mode": "recognition"
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.p3",
+          "ask": "What does Proszę przeliterować nazwisko ask someone to do?",
+          "fr": "Proszę przeliterować nazwisko.",
+          "en": "spell their surname letter by letter",
+          "options": [
+            "give their age",
+            "say where they live",
+            "translate their first name"
+          ],
+          "ex": "Proszę przeliterować nazwisko.",
+          "exEn": "Please spell your surname.",
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "question-intonation",
+      "level": "A1",
+      "category": "pronunciation",
+      "teaching": {
+        "rule": "In a neutral spoken yes/no question without czy, a rise near the end can signal that you are asking. A neutral statement often falls. A question beginning with a question word often ends with a fall; context and speaker attitude can vary these patterns.",
+        "examples": [
+          {
+            "fr": "Wracasz dzisiaj?",
+            "en": "Are you coming back today?",
+            "note": "A final rise can turn these words into a question."
+          },
+          {
+            "fr": "Wracasz dzisiaj.",
+            "en": "You are coming back today.",
+            "note": "A neutral statement typically ends with a fall."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Gdzie jesteś teraz?",
+            "en": "Where are you now?",
+            "note": "Gdzie already identifies a question; a neutral fall is common."
+          }
+        ],
+        "commonMistake": "Do not assume that every question needs a final rise. Compare a neutral Gdzie jesteś? with Jesteś w domu?"
+      },
+      "items": [
+        {
+          "id": "question-intonation.1",
+          "fr": "Wracasz dzisiaj?",
+          "en": "Are you coming back today?",
+          "ex": "Wracasz dzisiaj?",
+          "exEn": "Are you coming back today?",
+          "note": "A final rise can turn these words into a question.",
+          "blank": "Wracasz",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "question-intonation.2",
+          "fr": "Wracasz dzisiaj.",
+          "en": "You are coming back today.",
+          "ex": "Wracasz dzisiaj.",
+          "exEn": "You are coming back today.",
+          "note": "A neutral statement typically ends with a fall.",
+          "blank": "dzisiaj",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "question-intonation.3",
+          "fr": "Gdzie jesteś teraz?",
+          "en": "Where are you now?",
+          "ex": "Gdzie jesteś teraz?",
+          "exEn": "Where are you now?",
+          "note": "Gdzie already identifies a question; a neutral fall is common.",
+          "blank": "Gdzie",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "question-intonation.4",
+          "fr": "Masz czas?",
+          "en": "Do you have time?",
+          "ex": "Masz czas?",
+          "exEn": "Do you have time?",
+          "note": "A rise can signal a yes/no question.",
+          "blank": "czas",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "question-intonation.5",
+          "fr": "On już wyszedł?",
+          "en": "Has he already left?",
+          "ex": "On już wyszedł?",
+          "exEn": "Has he already left?",
+          "note": "The unchanged clause can be asked with a rise.",
+          "blank": "wyszedł",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "question-intonation.6",
+          "fr": "Ania już wie.",
+          "en": "Ania knows already.",
+          "ex": "Ania już wie.",
+          "exEn": "Ania knows already.",
+          "note": "A statement often ends with falling pitch.",
+          "blank": "wie",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "question-intonation.7",
+          "fr": "To ty?",
+          "en": "Is that you?",
+          "ex": "To ty?",
+          "exEn": "Is that you?",
+          "note": "Short questions can depend strongly on the melody.",
+          "blank": "ty",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "question-intonation.8",
+          "fr": "Kiedy zaczynamy?",
+          "en": "When do we start?",
+          "ex": "Kiedy zaczynamy?",
+          "exEn": "When do we start?",
+          "note": "A neutral question with kiedy can end in a fall.",
+          "blank": "Kiedy",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "question-intonation.9",
+          "fr": "Idziecie razem?",
+          "en": "Are you going together?",
+          "ex": "Idziecie razem?",
+          "exEn": "Are you going together?",
+          "note": "A rise can invite a yes or no.",
+          "blank": "razem",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "question-intonation.10",
+          "fr": "Kto czeka?",
+          "en": "Who is waiting?",
+          "ex": "Kto czeka?",
+          "exEn": "Who is waiting?",
+          "note": "The question word asks for a person.",
+          "blank": "czeka",
+          "alts": [],
+          "testable": false
+        }
+      ],
+      "probes": [
+        {
+          "id": "question-intonation.p1",
+          "ask": "Same words, different melody: which ending commonly makes Masz bilet a neutral yes/no question?",
+          "fr": "Masz bilet",
+          "en": "a final rise",
+          "options": [
+            "only a final whisper",
+            "obligatory stress on every word",
+            "a long pause after each consonant"
+          ],
+          "ex": "Masz bilet?",
+          "exEn": "Do you have a ticket?",
+          "mode": "recognition"
+        },
+        {
+          "id": "question-intonation.p2",
+          "ask": "Which can naturally have a neutral falling ending although it is a question?",
+          "fr": "melody",
+          "en": "Gdzie mieszkasz?",
+          "options": [
+            "Mieszkasz tutaj? (neutral yes/no rise)",
+            "Masz czas? (neutral yes/no rise)",
+            "To kot? (neutral yes/no rise)"
+          ],
+          "ex": "Gdzie mieszkasz?",
+          "exEn": "Where do you live?",
+          "mode": "recognition"
+        },
+        {
+          "id": "question-intonation.p3",
+          "ask": "What is the likely meaning when To ty ends with a clear questioning rise?",
+          "fr": "To ty?",
+          "en": "asking whether it is you",
+          "options": [
+            "stating it with certainty",
+            "telling you to leave",
+            "asking when you arrived"
+          ],
+          "ex": "To ty?",
+          "exEn": "Is that you?",
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "typing-polish-diacritics",
+      "level": "A1",
+      "category": "pronunciation",
+      "teaching": {
+        "rule": "Use the Polish keyboard to enter ą, ć, ę, ł, ń, ó, ś, ź and ż. On a touch keyboard with Polish enabled, hold the base letter and select the required variant. In careful writing the mark can distinguish words, even when casual messages leave it out.",
+        "examples": [
+          {
+            "fr": "Wpisz ł jak w słowie łódka.",
+            "en": "Type ł as in the word for boat.",
+            "note": "Choose the stroked l."
+          },
+          {
+            "fr": "Wpisz ą jak w słowie są.",
+            "en": "Type ą as in są.",
+            "note": "Hold a and select ą on a suitable Polish touch keyboard."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Wpisz ś jak w słowie śnieg.",
+            "en": "Type ś as in śnieg.",
+            "note": "Select s with an acute accent."
+          }
+        ],
+        "commonMistake": "Ź and ż are different letters. Look for the acute accent in ź and the dot in ż."
+      },
+      "items": [
+        {
+          "id": "typing-polish-diacritics.1",
+          "fr": "Wpisz ł jak w słowie łódka.",
+          "en": "Type ł as in the word for boat.",
+          "ex": "Wpisz ł jak w słowie łódka.",
+          "exEn": "Type ł as in the word for boat.",
+          "note": "Choose the stroked l.",
+          "blank": "ł",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "typing-polish-diacritics.2",
+          "fr": "Wpisz ą jak w słowie są.",
+          "en": "Type ą as in są.",
+          "ex": "Wpisz ą jak w słowie są.",
+          "exEn": "Type ą as in są.",
+          "note": "Hold a and select ą on a suitable Polish touch keyboard.",
+          "blank": "ą",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "typing-polish-diacritics.3",
+          "fr": "Wpisz ś jak w słowie śnieg.",
+          "en": "Type ś as in śnieg.",
+          "ex": "Wpisz ś jak w słowie śnieg.",
+          "exEn": "Type ś as in śnieg.",
+          "note": "Select s with an acute accent.",
+          "blank": "ś",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "typing-polish-diacritics.4",
+          "fr": "Wpisz ę jak w słowie ręka.",
+          "en": "Type ę as in ręka.",
+          "ex": "Wpisz ę jak w słowie ręka.",
+          "exEn": "Type ę as in ręka.",
+          "note": "Ę carries the mark below e.",
+          "blank": "ę",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "typing-polish-diacritics.5",
+          "fr": "Wpisz ó jak w słowie ból.",
+          "en": "Type ó as in ból.",
+          "ex": "Wpisz ó jak w słowie ból.",
+          "exEn": "Type ó as in ból.",
+          "note": "The acute accent distinguishes the spelling from o.",
+          "blank": "ó",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "typing-polish-diacritics.6",
+          "fr": "Wpisz ć jak w słowie ćma.",
+          "en": "Type ć as in ćma.",
+          "ex": "Wpisz ć jak w słowie ćma.",
+          "exEn": "Type ć as in ćma.",
+          "note": "Choose c with an acute accent.",
+          "blank": "ć",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "typing-polish-diacritics.7",
+          "fr": "Wpisz ń jak w słowie koń.",
+          "en": "Type ń as in koń.",
+          "ex": "Wpisz ń jak w słowie koń.",
+          "exEn": "Type ń as in koń.",
+          "note": "Final ń needs its acute accent.",
+          "blank": "ń",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "typing-polish-diacritics.8",
+          "fr": "Wpisz ź jak w słowie źle.",
+          "en": "Type ź as in źle.",
+          "ex": "Wpisz ź jak w słowie źle.",
+          "exEn": "Type ź as in źle.",
+          "note": "Select z with the acute accent.",
+          "blank": "ź",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "typing-polish-diacritics.9",
+          "fr": "Wpisz ż jak w słowie żaba.",
+          "en": "Type ż as in żaba.",
+          "ex": "Wpisz ż jak w słowie żaba.",
+          "exEn": "Type ż as in żaba.",
+          "note": "Select z with the dot.",
+          "blank": "ż",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "typing-polish-diacritics.10",
+          "fr": "Napisz łaska, nie laska.",
+          "en": "Write łaska, not laska.",
+          "ex": "Napisz łaska, nie laska.",
+          "exEn": "Write łaska, not laska.",
+          "note": "The first letter changes the word.",
+          "blank": "łaska",
+          "alts": [],
+          "testable": false
+        }
+      ],
+      "probes": [
+        {
+          "id": "typing-polish-diacritics.p1",
+          "ask": "Which spelling has the acute diacritic on z in the word for “badly”?",
+          "fr": "badly",
+          "en": "źle",
+          "options": [
+            "żle",
+            "zle",
+            "śle"
+          ],
+          "ex": "Źle się czuję.",
+          "exEn": "I feel unwell.",
+          "mode": "recognition"
+        },
+        {
+          "id": "typing-polish-diacritics.p2",
+          "ask": "Which marked letter should you choose for the initial sound in łódka?",
+          "fr": "łódka",
+          "en": "ł",
+          "options": [
+            "l",
+            "ń",
+            "ś"
+          ],
+          "ex": "To mała łódka.",
+          "exEn": "It is a small boat.",
+          "mode": "recognition"
+        },
+        {
+          "id": "typing-polish-diacritics.p3",
+          "ask": "Which spelling preserves the standard final letter in the word for horse?",
+          "fr": "horse",
+          "en": "koń",
+          "options": [
+            "kon",
+            "kąn",
+            "kón"
+          ],
+          "ex": "Lubię tego konia.",
+          "exEn": "I like this horse.",
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "introducing-yourself",
+      "level": "A1",
+      "category": "phrasing",
+      "teaching": {
+        "rule": "Build a short introduction one fact at a time: give your name, then where you come from or live. With a new adult acquaintance you can ask Jak ma pani na imię? or Jak ma pan na imię? Use Jak masz na imię? with someone you address informally.",
+        "examples": [
+          {
+            "fr": "Mam na imię Ola.",
+            "en": "My first name is Ola.",
+            "note": "Mam na imię introduces a first name."
+          },
+          {
+            "fr": "Nazywam się Jan Nowak.",
+            "en": "My name is Jan Nowak.",
+            "note": "Nazywam się can introduce a full name."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Jestem z Polski.",
+            "en": "I am from Poland.",
+            "note": "Jestem z gives an origin."
+          }
+        ],
+        "commonMistake": "Mam na imię introduces a first name. Use Mieszkam w … for your current home and Jestem z … for your origin."
+      },
+      "items": [
+        {
+          "id": "introducing-yourself.1",
+          "fr": "Mam na imię Ola.",
+          "en": "My first name is Ola.",
+          "ex": "Mam na imię Ola.",
+          "exEn": "My first name is Ola.",
+          "note": "Mam na imię introduces a first name.",
+          "blank": "imię",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "introducing-yourself.2",
+          "fr": "Nazywam się Jan Nowak.",
+          "en": "My name is Jan Nowak.",
+          "ex": "Nazywam się Jan Nowak.",
+          "exEn": "My name is Jan Nowak.",
+          "note": "Nazywam się can introduce a full name.",
+          "blank": "Nazywam",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "introducing-yourself.3",
+          "fr": "Jestem z Polski.",
+          "en": "I am from Poland.",
+          "ex": "Jestem z Polski.",
+          "exEn": "I am from Poland.",
+          "note": "Jestem z gives an origin.",
+          "blank": "Jestem",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "introducing-yourself.4",
+          "fr": "Mieszkam w Warszawie.",
+          "en": "I live in Warsaw.",
+          "ex": "Mieszkam w Warszawie.",
+          "exEn": "I live in Warsaw.",
+          "note": "Mieszkam w gives your current home.",
+          "blank": "Mieszkam",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "introducing-yourself.5",
+          "fr": "Mam dwadzieścia jeden lat.",
+          "en": "I am twenty-one.",
+          "ex": "Mam dwadzieścia jeden lat.",
+          "exEn": "I am twenty-one.",
+          "note": "Give an age with mam.",
+          "blank": "jeden",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "introducing-yourself.6",
+          "fr": "Studiuję w Krakowie.",
+          "en": "I study in Kraków.",
+          "ex": "Studiuję w Krakowie.",
+          "exEn": "I study in Kraków.",
+          "note": "Studiuję describes your studies.",
+          "blank": "Studiuję",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "introducing-yourself.7",
+          "fr": "Pracuję jako kierowca.",
+          "en": "I work as a driver.",
+          "ex": "Pracuję jako kierowca.",
+          "exEn": "I work as a driver.",
+          "note": "Pracuję jako introduces a job title.",
+          "blank": "kierowca",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "introducing-yourself.8",
+          "fr": "Uczę się polskiego.",
+          "en": "I am learning Polish.",
+          "ex": "Uczę się polskiego.",
+          "exEn": "I am learning Polish.",
+          "note": "Uczę się introduces the language studied.",
+          "blank": "polskiego",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "introducing-yourself.9",
+          "fr": "A jak ty masz na imię?",
+          "en": "And what is your first name?",
+          "ex": "A jak ty masz na imię?",
+          "exEn": "And what is your first name?",
+          "note": "Ty addresses a peer or familiar person.",
+          "blank": "ty",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "introducing-yourself.10",
+          "fr": "Jak ma pani na imię?",
+          "en": "What is your first name, ma'am?",
+          "ex": "Jak ma pani na imię?",
+          "exEn": "What is your first name, ma'am?",
+          "note": "Pani makes the question formal.",
+          "blank": "pani",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "introducing-yourself.p1",
+          "ask": "What do you learn if someone says Jestem z Polski?",
+          "fr": "Jestem z Polski.",
+          "en": "their place of origin",
+          "options": [
+            "their age",
+            "their profession",
+            "their first name"
+          ],
+          "ex": "Jestem z Polski.",
+          "exEn": "I am from Poland."
+        },
+        {
+          "id": "introducing-yourself.p2",
+          "ask": "Ask a new adult male acquaintance for his first name politely.",
+          "fr": "formal introduction",
+          "en": "Jak ma pan na imię?",
+          "options": [
+            "Ile masz lat?",
+            "Gdzie mieszkasz?",
+            "Skąd jesteś?"
+          ],
+          "ex": "Jak ma pan na imię?",
+          "exEn": "What is your first name, sir?"
+        },
+        {
+          "id": "introducing-yourself.p3",
+          "ask": "Which phrase introduces your present home?",
+          "fr": "introduction",
+          "en": "Mieszkam w Łodzi.",
+          "options": [
+            "Mam na imię Ola.",
+            "Mam osiemnaście lat.",
+            "Jestem studentką."
+          ],
+          "ex": "Mieszkam w Łodzi.",
+          "exEn": "I live in Łódź."
+        }
+      ]
+    },
+    {
+      "id": "likes-and-dislikes",
+      "level": "A1",
+      "category": "phrasing",
+      "teaching": {
+        "rule": "State a general preference with lubię or nie lubię; add what you like doing with an infinitive. For a particular thing that appeals to you, use podoba mi się. If you ask a friend, change mi to ci.",
+        "examples": [
+          {
+            "fr": "Lubię tańczyć.",
+            "en": "I like dancing.",
+            "note": "Use an infinitive after lubię for an activity."
+          },
+          {
+            "fr": "Nie lubię hałasu.",
+            "en": "I do not like noise.",
+            "note": "Nie lubię takes the genitive here."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Podoba mi się ten pomysł.",
+            "en": "I like this idea.",
+            "note": "A particular idea appeals to the speaker."
+          }
+        ],
+        "commonMistake": "Do not put a noun into the positive object form after nie lubię. Learn the useful pair lubię kawę and nie lubię kawy."
+      },
+      "items": [
+        {
+          "id": "likes-and-dislikes.1",
+          "fr": "Lubię tańczyć.",
+          "en": "I like dancing.",
+          "ex": "Lubię tańczyć.",
+          "exEn": "I like dancing.",
+          "note": "Use an infinitive after lubię for an activity.",
+          "blank": "tańczyć",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "likes-and-dislikes.2",
+          "fr": "Nie lubię hałasu.",
+          "en": "I do not like noise.",
+          "ex": "Nie lubię hałasu.",
+          "exEn": "I do not like noise.",
+          "note": "Nie lubię takes the genitive here.",
+          "blank": "hałasu",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "likes-and-dislikes.3",
+          "fr": "Podoba mi się ten pomysł.",
+          "en": "I like this idea.",
+          "ex": "Podoba mi się ten pomysł.",
+          "exEn": "I like this idea.",
+          "note": "A particular idea appeals to the speaker.",
+          "blank": "pomysł",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "likes-and-dislikes.4",
+          "fr": "Czy lubisz czytać?",
+          "en": "Do you like reading?",
+          "ex": "Czy lubisz czytać?",
+          "exEn": "Do you like reading?",
+          "note": "This asks about a general activity.",
+          "blank": "czytać",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "likes-and-dislikes.5",
+          "fr": "Bardzo lubię kino.",
+          "en": "I really like the cinema.",
+          "ex": "Bardzo lubię kino.",
+          "exEn": "I really like the cinema.",
+          "note": "Bardzo strengthens the general preference.",
+          "blank": "kino",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "likes-and-dislikes.6",
+          "fr": "Wolę herbatę od kawy.",
+          "en": "I prefer tea to coffee.",
+          "ex": "Wolę herbatę od kawy.",
+          "exEn": "I prefer tea to coffee.",
+          "note": "Wolę expresses a choice between things.",
+          "blank": "herbatę",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "likes-and-dislikes.7",
+          "fr": "Podobają mi się te kolory.",
+          "en": "I like these colours.",
+          "ex": "Podobają mi się te kolory.",
+          "exEn": "I like these colours.",
+          "note": "Plural kolory takes podobają.",
+          "blank": "kolory",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "likes-and-dislikes.8",
+          "fr": "Ten kolor mi się nie podoba.",
+          "en": "I do not like this colour.",
+          "ex": "Ten kolor mi się nie podoba.",
+          "exEn": "I do not like this colour.",
+          "note": "Nie podoba mi się rejects this particular thing.",
+          "blank": "podoba",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "likes-and-dislikes.9",
+          "fr": "A co tobie się podoba?",
+          "en": "And what do you like?",
+          "ex": "A co tobie się podoba?",
+          "exEn": "And what do you like?",
+          "note": "Tobie contrasts the other person's preference.",
+          "blank": "tobie",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "likes-and-dislikes.10",
+          "fr": "Też lubię pływać.",
+          "en": "I like swimming too.",
+          "ex": "Też lubię pływać.",
+          "exEn": "I like swimming too.",
+          "note": "Też signals a shared preference.",
+          "blank": "pływać",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "likes-and-dislikes.p1",
+          "ask": "Which statement rejects noise as a general preference?",
+          "fr": "noise",
+          "en": "Nie lubię hałasu.",
+          "options": [
+            "Lubię hałas.",
+            "Słyszę hałas.",
+            "Co to za hałas?"
+          ],
+          "ex": "Nie lubię hałasu.",
+          "exEn": "I do not like noise."
+        },
+        {
+          "id": "likes-and-dislikes.p2",
+          "ask": "You like this particular picture. Which sentence conveys that?",
+          "fr": "one picture",
+          "en": "Podoba mi się to zdjęcie.",
+          "options": [
+            "To nie moje zdjęcie.",
+            "Nie widzę zdjęcia.",
+            "Mam dużo zdjęć."
+          ],
+          "ex": "Podoba mi się to zdjęcie.",
+          "exEn": "I like this picture."
+        },
+        {
+          "id": "likes-and-dislikes.p3",
+          "ask": "Which reply names an activity you enjoy?",
+          "fr": "Co lubisz robić?",
+          "en": "Lubię pływać.",
+          "options": [
+            "Mam rower.",
+            "To moja mama.",
+            "Jest wtorek."
+          ],
+          "ex": "Lubię pływać.",
+          "exEn": "I like swimming."
+        }
+      ]
+    },
+    {
+      "id": "everyday-transactions",
+      "level": "A1",
+      "category": "phrasing",
+      "teaching": {
+        "rule": "For a short purchase, identify the item, check the price and say how you will pay. Poproszę is useful regardless of the speaker’s gender. Chciałbym or chciałabym also express a polite wish.",
+        "examples": [
+          {
+            "fr": "Poproszę jedną kawę.",
+            "en": "One coffee, please.",
+            "note": "Poproszę begins a polite order."
+          },
+          {
+            "fr": "Ile kosztuje ta torba?",
+            "en": "How much does this bag cost?",
+            "note": "Ile kosztuje asks the price."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Czy mogę zapłacić kartą?",
+            "en": "Can I pay by card?",
+            "note": "Kartą names the payment method."
+          }
+        ],
+        "commonMistake": "Czy mogę zapłacić kartą? asks whether card payment is possible. Ile to kosztuje? asks the price."
+      },
+      "items": [
+        {
+          "id": "everyday-transactions.1",
+          "fr": "Poproszę jedną kawę.",
+          "en": "One coffee, please.",
+          "ex": "Poproszę jedną kawę.",
+          "exEn": "One coffee, please.",
+          "note": "Poproszę begins a polite order.",
+          "blank": "Poproszę",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-transactions.2",
+          "fr": "Ile kosztuje ta torba?",
+          "en": "How much does this bag cost?",
+          "ex": "Ile kosztuje ta torba?",
+          "exEn": "How much does this bag cost?",
+          "note": "Ile kosztuje asks the price.",
+          "blank": "Ile",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-transactions.3",
+          "fr": "Czy mogę zapłacić kartą?",
+          "en": "Can I pay by card?",
+          "ex": "Czy mogę zapłacić kartą?",
+          "exEn": "Can I pay by card?",
+          "note": "Kartą names the payment method.",
+          "blank": "kartą",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-transactions.4",
+          "fr": "Zapłacę gotówką.",
+          "en": "I will pay in cash.",
+          "ex": "Zapłacę gotówką.",
+          "exEn": "I will pay in cash.",
+          "note": "Gotówką means in cash.",
+          "blank": "gotówką",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-transactions.5",
+          "fr": "Chciałabym zamówić wodę.",
+          "en": "I would like to order water, says a woman.",
+          "ex": "Chciałabym zamówić wodę.",
+          "exEn": "I would like to order water, says a woman.",
+          "note": "The feminine speaker form is chciałabym.",
+          "blank": "Chciałabym",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-transactions.6",
+          "fr": "Chciałbym kupić bilet.",
+          "en": "I would like to buy a ticket, says a man.",
+          "ex": "Chciałbym kupić bilet.",
+          "exEn": "I would like to buy a ticket, says a man.",
+          "note": "The masculine speaker form is chciałbym.",
+          "blank": "Chciałbym",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-transactions.7",
+          "fr": "Czy ma pan resztę?",
+          "en": "Do you have change, sir?",
+          "ex": "Czy ma pan resztę?",
+          "exEn": "Do you have change, sir?",
+          "note": "Reszta can mean change after paying.",
+          "blank": "resztę",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-transactions.8",
+          "fr": "Czy dostanę paragon?",
+          "en": "Can I get a receipt?",
+          "ex": "Czy dostanę paragon?",
+          "exEn": "Can I get a receipt?",
+          "note": "Paragon is a shop receipt.",
+          "blank": "paragon",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-transactions.9",
+          "fr": "To wszystko, dziękuję.",
+          "en": "That is everything, thank you.",
+          "ex": "To wszystko, dziękuję.",
+          "exEn": "That is everything, thank you.",
+          "note": "This ends the order.",
+          "blank": "wszystko",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-transactions.10",
+          "fr": "Poproszę rachunek.",
+          "en": "The bill, please.",
+          "ex": "Poproszę rachunek.",
+          "exEn": "The bill, please.",
+          "note": "Rachunek requests the bill in a restaurant.",
+          "blank": "rachunek",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "everyday-transactions.p1",
+          "ask": "At the end of a restaurant meal, which phrase asks for the bill?",
+          "fr": "restaurant",
+          "en": "Poproszę rachunek.",
+          "options": [
+            "Poproszę stolik.",
+            "Poproszę wodę.",
+            "Czy jest zupa?"
+          ],
+          "ex": "Poproszę rachunek.",
+          "exEn": "The bill, please."
+        },
+        {
+          "id": "everyday-transactions.p2",
+          "ask": "Which question asks if you can pay by card?",
+          "fr": "shop",
+          "en": "Czy można płacić kartą?",
+          "options": [
+            "Ile to kosztuje?",
+            "Gdzie jest sklep?",
+            "Czy to wszystko?"
+          ],
+          "ex": "Czy można płacić kartą?",
+          "exEn": "Can one pay by card?"
+        },
+        {
+          "id": "everyday-transactions.p3",
+          "ask": "A server asks Co jeszcze? and you want nothing more. What do you say?",
+          "fr": "Co jeszcze?",
+          "en": "To wszystko, dziękuję.",
+          "options": [
+            "Jeszcze jedną kawę.",
+            "Poproszę herbatę.",
+            "I wodę, proszę."
+          ],
+          "ex": "To wszystko, dziękuję.",
+          "exEn": "That is all, thank you."
+        }
+      ]
+    },
+    {
+      "id": "simple-online-posts",
+      "level": "A1",
+      "category": "phrasing",
+      "teaching": {
+        "rule": "A short personal post can say what you did and what you thought of it. In replies, match your message to the post: Też tam byłem or byłam adds a shared experience and Dzięki! thanks someone. Learn common interface labels as well.",
+        "examples": [
+          {
+            "fr": "Dziś byłam w kinie.",
+            "en": "I went to the cinema today, writes a woman.",
+            "note": "Byłam reports her past experience."
+          },
+          {
+            "fr": "Film bardzo mi się podobał.",
+            "en": "I really liked the film.",
+            "note": "Podobał agrees with film."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "To zdjęcie jest z wczoraj.",
+            "en": "This picture is from yesterday.",
+            "note": "Wczoraj locates it in time."
+          }
+        ],
+        "commonMistake": "Dodaj komentarz invites a reply. Udostępnij shares an existing post."
+      },
+      "items": [
+        {
+          "id": "simple-online-posts.1",
+          "fr": "Dziś byłam w kinie.",
+          "en": "I went to the cinema today, writes a woman.",
+          "ex": "Dziś byłam w kinie.",
+          "exEn": "I went to the cinema today, writes a woman.",
+          "note": "Byłam reports her past experience.",
+          "blank": "byłam",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "simple-online-posts.2",
+          "fr": "Film bardzo mi się podobał.",
+          "en": "I really liked the film.",
+          "ex": "Film bardzo mi się podobał.",
+          "exEn": "I really liked the film.",
+          "note": "Podobał agrees with film.",
+          "blank": "podobał",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "simple-online-posts.3",
+          "fr": "To zdjęcie jest z wczoraj.",
+          "en": "This picture is from yesterday.",
+          "ex": "To zdjęcie jest z wczoraj.",
+          "exEn": "This picture is from yesterday.",
+          "note": "Wczoraj locates it in time.",
+          "blank": "wczoraj",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "simple-online-posts.4",
+          "fr": "Też tam byłem!",
+          "en": "I was there too, writes a man.",
+          "ex": "Też tam byłem!",
+          "exEn": "I was there too, writes a man.",
+          "note": "Też connects to the earlier post.",
+          "blank": "byłem",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "simple-online-posts.5",
+          "fr": "Dzięki za zdjęcia!",
+          "en": "Thanks for the pictures!",
+          "ex": "Dzięki za zdjęcia!",
+          "exEn": "Thanks for the pictures!",
+          "note": "Dzięki is a friendly response.",
+          "blank": "Dzięki",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "simple-online-posts.6",
+          "fr": "Jaki ładny widok!",
+          "en": "What a lovely view!",
+          "ex": "Jaki ładny widok!",
+          "exEn": "What a lovely view!",
+          "note": "This reacts to an image.",
+          "blank": "widok",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "simple-online-posts.7",
+          "fr": "Dodaj komentarz.",
+          "en": "Add a comment.",
+          "ex": "Dodaj komentarz.",
+          "exEn": "Add a comment.",
+          "note": "This label opens a reply.",
+          "blank": "komentarz",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "simple-online-posts.8",
+          "fr": "Udostępnij ten post.",
+          "en": "Share this post.",
+          "ex": "Udostępnij ten post.",
+          "exEn": "Share this post.",
+          "note": "Udostępnij asks for sharing.",
+          "blank": "Udostępnij",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "simple-online-posts.9",
+          "fr": "Moje nowe zdjęcie.",
+          "en": "My new photo.",
+          "ex": "Moje nowe zdjęcie.",
+          "exEn": "My new photo.",
+          "note": "A short noun phrase can work as a caption.",
+          "blank": "zdjęcie",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "simple-online-posts.10",
+          "fr": "Pozdrawiam z Krakowa!",
+          "en": "Greetings from Kraków!",
+          "ex": "Pozdrawiam z Krakowa!",
+          "exEn": "Greetings from Kraków!",
+          "note": "Pozdrawiam z introduces a place.",
+          "blank": "Krakowa",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "simple-online-posts.p1",
+          "ask": "A button says Dodaj komentarz. What does it let you do?",
+          "fr": "Dodaj komentarz.",
+          "en": "add a reply",
+          "options": [
+            "delete your account",
+            "change your password",
+            "buy a ticket"
+          ],
+          "ex": "Dodaj komentarz.",
+          "exEn": "Add a comment."
+        },
+        {
+          "id": "simple-online-posts.p2",
+          "ask": "Which phrase thanks someone in a friendly photo thread?",
+          "fr": "photo reply",
+          "en": "Dzięki za zdjęcie!",
+          "options": [
+            "Gdzie jest kino?",
+            "To jutro.",
+            "Dzień dobry pani."
+          ],
+          "ex": "Dzięki za zdjęcie!",
+          "exEn": "Thanks for the photo!"
+        },
+        {
+          "id": "simple-online-posts.p3",
+          "ask": "Which post clearly describes a completed visit yesterday?",
+          "fr": "post",
+          "en": "Wczoraj byłam w parku.",
+          "options": [
+            "Jutro pójdę do parku.",
+            "Teraz idę do parku.",
+            "Gdzie jest park?"
+          ],
+          "ex": "Wczoraj byłam w parku.",
+          "exEn": "I was in the park yesterday."
+        }
+      ]
+    },
+    {
+      "id": "relaying-simple-information",
+      "level": "A1",
+      "category": "phrasing",
+      "teaching": {
+        "rule": "When passing on a notice or message, keep the time, place, amount and person straight. Learn frames such as Na kartce jest napisane … or Anna mówi, że … and repeat the relevant detail accurately.",
+        "examples": [
+          {
+            "fr": "Anna mówi, że wróci o ósmej.",
+            "en": "Anna says she will return at eight.",
+            "note": "Pass on her return time."
+          },
+          {
+            "fr": "Kurs jest w sali pięć.",
+            "en": "The course is in room five.",
+            "note": "Pięć is the room number."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Bilet kosztuje siedem złotych.",
+            "en": "A ticket costs seven złoty.",
+            "note": "The number labels a price."
+          }
+        ],
+        "commonMistake": "Do not change ten złotych into a time or change a departure time into an arrival time. Check what the number labels."
+      },
+      "items": [
+        {
+          "id": "relaying-simple-information.1",
+          "fr": "Anna mówi, że wróci o ósmej.",
+          "en": "Anna says she will return at eight.",
+          "ex": "Anna mówi, że wróci o ósmej.",
+          "exEn": "Anna says she will return at eight.",
+          "note": "Pass on her return time.",
+          "blank": "ósmej",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relaying-simple-information.2",
+          "fr": "Kurs jest w sali pięć.",
+          "en": "The course is in room five.",
+          "ex": "Kurs jest w sali pięć.",
+          "exEn": "The course is in room five.",
+          "note": "Pięć is the room number.",
+          "blank": "pięć",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relaying-simple-information.3",
+          "fr": "Bilet kosztuje siedem złotych.",
+          "en": "A ticket costs seven złoty.",
+          "ex": "Bilet kosztuje siedem złotych.",
+          "exEn": "A ticket costs seven złoty.",
+          "note": "The number labels a price.",
+          "blank": "siedem",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relaying-simple-information.4",
+          "fr": "Pociąg odjeżdża o szóstej.",
+          "en": "The train leaves at six.",
+          "ex": "Pociąg odjeżdża o szóstej.",
+          "exEn": "The train leaves at six.",
+          "note": "Odjeżdża gives the departure time.",
+          "blank": "szóstej",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relaying-simple-information.5",
+          "fr": "Spotkanie jest w piątek.",
+          "en": "The meeting is on Friday.",
+          "ex": "Spotkanie jest w piątek.",
+          "exEn": "The meeting is on Friday.",
+          "note": "Keep the weekday from the message.",
+          "blank": "piątek",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relaying-simple-information.6",
+          "fr": "Pani Ewa czeka przy wejściu.",
+          "en": "Ms Ewa is waiting by the entrance.",
+          "ex": "Pani Ewa czeka przy wejściu.",
+          "exEn": "Ms Ewa is waiting by the entrance.",
+          "note": "The location tells someone where to meet her.",
+          "blank": "wejściu",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relaying-simple-information.7",
+          "fr": "Biblioteka jest otwarta do piątej.",
+          "en": "The library is open until five.",
+          "ex": "Biblioteka jest otwarta do piątej.",
+          "exEn": "The library is open until five.",
+          "note": "Do marks the closing time.",
+          "blank": "piątej",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relaying-simple-information.8",
+          "fr": "Na kartce jest numer dziewięć.",
+          "en": "The number on the paper is nine.",
+          "ex": "Na kartce jest numer dziewięć.",
+          "exEn": "The number on the paper is nine.",
+          "note": "Repeat the written number.",
+          "blank": "dziewięć",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relaying-simple-information.9",
+          "fr": "Marek prosi o telefon.",
+          "en": "Marek asks for a phone call.",
+          "ex": "Marek prosi o telefon.",
+          "exEn": "Marek asks for a phone call.",
+          "note": "Identify the action he requested.",
+          "blank": "telefon",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relaying-simple-information.10",
+          "fr": "Sklep jest dziś zamknięty.",
+          "en": "The shop is closed today.",
+          "ex": "Sklep jest dziś zamknięty.",
+          "exEn": "The shop is closed today.",
+          "note": "This states the current status.",
+          "blank": "zamknięty",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "relaying-simple-information.p1",
+          "ask": "Relay the posted price: Bilet: 8 zł. How much is a ticket?",
+          "fr": "Bilet: 8 zł.",
+          "en": "eight złoty",
+          "options": [
+            "eighteen złoty",
+            "eighty złoty",
+            "seven złoty"
+          ],
+          "ex": "Bilet kosztuje osiem złotych.",
+          "exEn": "The ticket costs eight złoty."
+        },
+        {
+          "id": "relaying-simple-information.p2",
+          "ask": "The notice reads Spotkanie: sala 3. Where do you tell a friend to go?",
+          "fr": "Spotkanie: sala 3.",
+          "en": "room three",
+          "options": [
+            "room thirteen",
+            "room two",
+            "platform three"
+          ],
+          "ex": "Spotkanie jest w sali numer trzy.",
+          "exEn": "The meeting is in room three."
+        },
+        {
+          "id": "relaying-simple-information.p3",
+          "ask": "Anna writes Wracam w sobotę. When is she coming back?",
+          "fr": "Wracam w sobotę.",
+          "en": "Saturday",
+          "options": [
+            "Friday",
+            "Sunday",
+            "Monday"
+          ],
+          "ex": "Anna wraca w sobotę.",
+          "exEn": "Anna is coming back on Saturday."
+        }
+      ]
+    },
+    {
+      "id": "greetings-politeness",
+      "level": "A1",
+      "category": "register",
+      "teaching": {
+        "rule": "Choose a routine greeting for the relationship and time. Dzień dobry is a usual polite daytime greeting; dobry wieczór suits the evening. With friends, cześć and hej are common, and na razie or pa can close a casual exchange.",
+        "examples": [
+          {
+            "fr": "Dzień dobry, pani Anno.",
+            "en": "Good day, Ms Anna.",
+            "note": "A polite daytime greeting."
+          },
+          {
+            "fr": "Dobry wieczór, panie Janie.",
+            "en": "Good evening, Mr Jan.",
+            "note": "A polite evening greeting."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Cześć, Olu!",
+            "en": "Hi, Ola!",
+            "note": "A friendly greeting."
+          }
+        ],
+        "commonMistake": "Dobry wieczór greets someone in the evening. Dobranoc usually wishes someone a good night when parting or going to bed."
+      },
+      "items": [
+        {
+          "id": "greetings-politeness.1",
+          "fr": "Dzień dobry, pani Anno.",
+          "en": "Good day, Ms Anna.",
+          "ex": "Dzień dobry, pani Anno.",
+          "exEn": "Good day, Ms Anna.",
+          "note": "A polite daytime greeting.",
+          "blank": "Dzień dobry",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "greetings-politeness.2",
+          "fr": "Dobry wieczór, panie Janie.",
+          "en": "Good evening, Mr Jan.",
+          "ex": "Dobry wieczór, panie Janie.",
+          "exEn": "Good evening, Mr Jan.",
+          "note": "A polite evening greeting.",
+          "blank": "Dobry wieczór",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "greetings-politeness.3",
+          "fr": "Cześć, Olu!",
+          "en": "Hi, Ola!",
+          "ex": "Cześć, Olu!",
+          "exEn": "Hi, Ola!",
+          "note": "A friendly greeting.",
+          "blank": "Cześć",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "greetings-politeness.4",
+          "fr": "Hej, jak się masz?",
+          "en": "Hey, how are you?",
+          "ex": "Hej, jak się masz?",
+          "exEn": "Hey, how are you?",
+          "note": "Hej is informal.",
+          "blank": "Hej",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "greetings-politeness.5",
+          "fr": "Do widzenia, pani Mario.",
+          "en": "Goodbye, Ms Maria.",
+          "ex": "Do widzenia, pani Mario.",
+          "exEn": "Goodbye, Ms Maria.",
+          "note": "A polite farewell.",
+          "blank": "Do widzenia",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "greetings-politeness.6",
+          "fr": "Na razie, Tomku!",
+          "en": "See you, Tomek!",
+          "ex": "Na razie, Tomku!",
+          "exEn": "See you, Tomek!",
+          "note": "Na razie is a casual farewell.",
+          "blank": "Na razie",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "greetings-politeness.7",
+          "fr": "Pa, do jutra!",
+          "en": "Bye, see you tomorrow!",
+          "ex": "Pa, do jutra!",
+          "exEn": "Bye, see you tomorrow!",
+          "note": "Pa suits familiar people.",
+          "blank": "Pa",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "greetings-politeness.8",
+          "fr": "Dziękuję za herbatę.",
+          "en": "Thank you for the tea.",
+          "ex": "Dziękuję za herbatę.",
+          "exEn": "Thank you for the tea.",
+          "note": "Dziękuję is neutral or polite.",
+          "blank": "Dziękuję",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "greetings-politeness.9",
+          "fr": "Przepraszam, czy tu wolne?",
+          "en": "Excuse me, is this seat free?",
+          "ex": "Przepraszam, czy tu wolne?",
+          "exEn": "Excuse me, is this seat free?",
+          "note": "Przepraszam gets attention politely.",
+          "blank": "Przepraszam",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "greetings-politeness.10",
+          "fr": "Dobranoc, mamo.",
+          "en": "Good night, Mum.",
+          "ex": "Dobranoc, mamo.",
+          "exEn": "Good night, Mum.",
+          "note": "Dobranoc suits bedtime.",
+          "blank": "Dobranoc",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "greetings-politeness.p1",
+          "ask": "You first meet a shopkeeper during the day. Which is the usual polite greeting?",
+          "fr": "first meeting",
+          "en": "Dzień dobry.",
+          "options": [
+            "Dobranoc.",
+            "Pa!",
+            "Do jutra."
+          ],
+          "ex": "Dzień dobry.",
+          "exEn": "Good day."
+        },
+        {
+          "id": "greetings-politeness.p2",
+          "ask": "At bedtime, which expression wishes someone good night?",
+          "fr": "bedtime",
+          "en": "Dobranoc.",
+          "options": [
+            "Dobry wieczór.",
+            "Dzień dobry.",
+            "Dzięki."
+          ],
+          "ex": "Dobranoc.",
+          "exEn": "Good night."
+        },
+        {
+          "id": "greetings-politeness.p3",
+          "ask": "What does Na razie! usually do at the end of a conversation with a friend?",
+          "fr": "Na razie!",
+          "en": "says goodbye for now",
+          "options": [
+            "asks the price",
+            "offers an apology",
+            "introduces a stranger"
+          ],
+          "ex": "Na razie!",
+          "exEn": "See you!"
+        }
+      ]
+    },
+    {
+      "id": "pan-pani-formal",
+      "level": "A1",
+      "category": "register",
+      "teaching": {
+        "rule": "When addressing one adult formally, use pan for a man or pani for a woman, with the third-person singular form. Państwo addresses a group politely and normally takes a third-person plural verb in careful standard usage.",
+        "examples": [
+          {
+            "fr": "Czy pan tu pracuje?",
+            "en": "Do you work here, sir?",
+            "note": "Pan with pracuje addresses a man formally."
+          },
+          {
+            "fr": "Czy pani tu mieszka?",
+            "en": "Do you live here, ma'am?",
+            "note": "Pani with mieszka addresses a woman formally."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Czy państwo mają bilety?",
+            "en": "Do you all have tickets, ladies and gentlemen?",
+            "note": "The formal plural goes with mają."
+          }
+        ],
+        "commonMistake": "Do not pair pan or pani with the ordinary ty ending. Say Czy ma pani czas? rather than Czy masz pani czas?"
+      },
+      "items": [
+        {
+          "id": "pan-pani-formal.1",
+          "fr": "Czy pan tu pracuje?",
+          "en": "Do you work here, sir?",
+          "ex": "Czy pan tu pracuje?",
+          "exEn": "Do you work here, sir?",
+          "note": "Pan with pracuje addresses a man formally.",
+          "blank": "pan",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "pan-pani-formal.2",
+          "fr": "Czy pani tu mieszka?",
+          "en": "Do you live here, ma'am?",
+          "ex": "Czy pani tu mieszka?",
+          "exEn": "Do you live here, ma'am?",
+          "note": "Pani with mieszka addresses a woman formally.",
+          "blank": "pani",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "pan-pani-formal.3",
+          "fr": "Czy państwo mają bilety?",
+          "en": "Do you all have tickets, ladies and gentlemen?",
+          "ex": "Czy państwo mają bilety?",
+          "exEn": "Do you all have tickets, ladies and gentlemen?",
+          "note": "The formal plural goes with mają.",
+          "blank": "państwo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "pan-pani-formal.4",
+          "fr": "Skąd pan jest?",
+          "en": "Where are you from, sir?",
+          "ex": "Skąd pan jest?",
+          "exEn": "Where are you from, sir?",
+          "note": "Pan takes the ordinary third-person jest.",
+          "blank": "pan",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "pan-pani-formal.5",
+          "fr": "Co pani czyta?",
+          "en": "What are you reading, ma'am?",
+          "ex": "Co pani czyta?",
+          "exEn": "What are you reading, ma'am?",
+          "note": "Choose czyta with pani.",
+          "blank": "czyta",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "pan-pani-formal.6",
+          "fr": "Czy pan rozumie?",
+          "en": "Do you understand, sir?",
+          "ex": "Czy pan rozumie?",
+          "exEn": "Do you understand, sir?",
+          "note": "Rozumie is third-person singular.",
+          "blank": "rozumie",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "pan-pani-formal.7",
+          "fr": "Czy państwo czekają?",
+          "en": "Are you all waiting, ladies and gentlemen?",
+          "ex": "Czy państwo czekają?",
+          "exEn": "Are you all waiting, ladies and gentlemen?",
+          "note": "Use the third-person plural.",
+          "blank": "czekają",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "pan-pani-formal.8",
+          "fr": "Czy mogę pani pomóc?",
+          "en": "May I help you, ma'am?",
+          "ex": "Czy mogę pani pomóc?",
+          "exEn": "May I help you, ma'am?",
+          "note": "Mogę is first person because I offer the help.",
+          "blank": "mogę",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "pan-pani-formal.9",
+          "fr": "Czy ma pan rezerwację?",
+          "en": "Do you have a reservation, sir?",
+          "ex": "Czy ma pan rezerwację?",
+          "exEn": "Do you have a reservation, sir?",
+          "note": "Pan signals polite address.",
+          "blank": "pan",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "pan-pani-formal.10",
+          "fr": "Czy pani chce herbatę?",
+          "en": "Would you like tea, ma'am?",
+          "ex": "Czy pani chce herbatę?",
+          "exEn": "Would you like tea, ma'am?",
+          "note": "Chce agrees with pani.",
+          "blank": "chce",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "pan-pani-formal.p1",
+          "ask": "Ask a woman formally if she understands. Czy pani ___?",
+          "fr": "Czy pani ___?",
+          "en": "rozumie",
+          "options": [
+            "rozumiesz",
+            "rozumiecie",
+            "rozumiem"
+          ],
+          "ex": "Czy pani rozumie?",
+          "exEn": "Do you understand, ma'am?"
+        },
+        {
+          "id": "pan-pani-formal.p2",
+          "ask": "Complete a careful formal plural address. Czy państwo ___ czas?",
+          "fr": "Czy państwo ___ czas?",
+          "en": "mają",
+          "options": [
+            "ma",
+            "masz",
+            "mamy"
+          ],
+          "ex": "Czy państwo mają czas?",
+          "exEn": "Do you all have time?"
+        },
+        {
+          "id": "pan-pani-formal.p3",
+          "ask": "Which is addressed to one man politely?",
+          "fr": "polite conversation",
+          "en": "Czy ma pan bilet?",
+          "options": [
+            "Masz bilet?",
+            "Ma pani bilet?",
+            "Macie bilety?"
+          ],
+          "ex": "Czy ma pan bilet?",
+          "exEn": "Do you have a ticket, sir?"
+        }
+      ]
+    },
+    {
+      "id": "everyday-spoken-forms",
+      "level": "A1",
+      "category": "register",
+      "teaching": {
+        "rule": "In friendly conversation, no can mean well, yeah or go on, depending on its position and tone. Dobra often means okay, spoko can reassure, and dzięki means thanks. Recognize them in casual exchanges before choosing a more formal alternative.",
+        "examples": [
+          {
+            "fr": "Dobra, spotkajmy się jutro.",
+            "en": "Okay, let us meet tomorrow.",
+            "note": "Dobra accepts a plan informally."
+          },
+          {
+            "fr": "No tak, masz rację.",
+            "en": "Well yes, you are right.",
+            "note": "No can introduce agreement."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Spoko, mogę poczekać.",
+            "en": "No problem, I can wait.",
+            "note": "Spoko reassures a friend."
+          }
+        ],
+        "commonMistake": "Polish no is not the English negative no. In a straightforward negative answer the Polish word is nie."
+      },
+      "items": [
+        {
+          "id": "everyday-spoken-forms.1",
+          "fr": "Dobra, spotkajmy się jutro.",
+          "en": "Okay, let us meet tomorrow.",
+          "ex": "Dobra, spotkajmy się jutro.",
+          "exEn": "Okay, let us meet tomorrow.",
+          "note": "Dobra accepts a plan informally.",
+          "blank": "Dobra",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-spoken-forms.2",
+          "fr": "No tak, masz rację.",
+          "en": "Well yes, you are right.",
+          "ex": "No tak, masz rację.",
+          "exEn": "Well yes, you are right.",
+          "note": "No can introduce agreement.",
+          "blank": "No",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-spoken-forms.3",
+          "fr": "Spoko, mogę poczekać.",
+          "en": "No problem, I can wait.",
+          "ex": "Spoko, mogę poczekać.",
+          "exEn": "No problem, I can wait.",
+          "note": "Spoko reassures a friend.",
+          "blank": "Spoko",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-spoken-forms.4",
+          "fr": "Dzięki za pomoc!",
+          "en": "Thanks for your help!",
+          "ex": "Dzięki za pomoc!",
+          "exEn": "Thanks for your help!",
+          "note": "Dzięki is informal thanks.",
+          "blank": "Dzięki",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-spoken-forms.5",
+          "fr": "Czemu już idziesz?",
+          "en": "Why are you leaving already?",
+          "ex": "Czemu już idziesz?",
+          "exEn": "Why are you leaving already?",
+          "note": "Czemu commonly asks why.",
+          "blank": "Czemu",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-spoken-forms.6",
+          "fr": "Gdzie jedziesz na weekend?",
+          "en": "Where are you going for the weekend?",
+          "ex": "Gdzie jedziesz na weekend?",
+          "exEn": "Where are you going for the weekend?",
+          "note": "In everyday speech gdzie may ask a destination.",
+          "blank": "Gdzie",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-spoken-forms.7",
+          "fr": "No powiedz, co się stało.",
+          "en": "Come on, tell me what happened.",
+          "ex": "No powiedz, co się stało.",
+          "exEn": "Come on, tell me what happened.",
+          "note": "Here no encourages someone to speak.",
+          "blank": "No",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-spoken-forms.8",
+          "fr": "To spoko pomysł.",
+          "en": "That is a cool idea.",
+          "ex": "To spoko pomysł.",
+          "exEn": "That is a cool idea.",
+          "note": "Spoko can express casual approval.",
+          "blank": "spoko",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-spoken-forms.9",
+          "fr": "Dobra, już idę.",
+          "en": "Okay, I am coming now.",
+          "ex": "Dobra, już idę.",
+          "exEn": "Okay, I am coming now.",
+          "note": "Dobra signals acceptance.",
+          "blank": "Dobra",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-spoken-forms.10",
+          "fr": "Dzięki, do zobaczenia!",
+          "en": "Thanks, see you!",
+          "ex": "Dzięki, do zobaczenia!",
+          "exEn": "Thanks, see you!",
+          "note": "The close is friendly and informal.",
+          "blank": "Dzięki",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "everyday-spoken-forms.p1",
+          "ask": "Two friends agree on a time. What does Dobra, będę o piątej do?",
+          "fr": "Dobra, będę o piątej.",
+          "en": "accepts the arrangement",
+          "options": [
+            "asks for directions",
+            "rejects the meeting",
+            "asks the price"
+          ],
+          "ex": "Dobra, będę o piątej.",
+          "exEn": "Okay, I will be there at five."
+        },
+        {
+          "id": "everyday-spoken-forms.p2",
+          "ask": "In No tak, masz rację, does no introduce rejection or agreement?",
+          "fr": "No tak, masz rację.",
+          "en": "agreement",
+          "options": [
+            "a refusal",
+            "an apology",
+            "a question about time"
+          ],
+          "ex": "No tak, masz rację.",
+          "exEn": "Well yes, you are right."
+        },
+        {
+          "id": "everyday-spoken-forms.p3",
+          "ask": "Which phrase casually reassures a friend that waiting is fine?",
+          "fr": "reassurance",
+          "en": "Spoko, poczekam.",
+          "options": [
+            "Nie zaczekam.",
+            "Czemu idziesz?",
+            "Gdzie jedziesz?"
+          ],
+          "ex": "Spoko, poczekam.",
+          "exEn": "No problem, I will wait."
         }
       ]
     }

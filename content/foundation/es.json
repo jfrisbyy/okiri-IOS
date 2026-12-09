@@ -748,7 +748,7 @@
             "tú",
             "ustedes"
           ],
-          "ask": "Which pronoun names the speaker?"
+          "ask": "Which pronoun names the speaker? «Hablo de mí.»"
         },
         {
           "id": "subject-pronouns.p2",
@@ -1103,7 +1103,7 @@
             "nosotros",
             "ustedes"
           ],
-          "ask": "Who lives nearby?"
+          "ask": "Who lives nearby? «Vivo cerca.»"
         },
         {
           "id": "subject-pronoun-dropping.p2",
@@ -1116,7 +1116,7 @@
             "tú",
             "él"
           ],
-          "ask": "Who arrives at eight?"
+          "ask": "Who arrives at eight? «Llegamos a las ocho.»"
         },
         {
           "id": "subject-pronoun-dropping.p3",
@@ -1129,7 +1129,7 @@
             "one person addressed as usted",
             "the speaker addressing nobody"
           ],
-          "ask": "Who is being addressed?"
+          "ask": "Who is being addressed? «Comes aquí.»"
         }
       ],
       "items": [
@@ -2895,7 +2895,7 @@
             "Le gusta.",
             "Nos gusta."
           ],
-          "ask": "Which sentence means “I don’t like it”?"
+          "ask": "Which sentence means “I don’t like it”? «Este café no es para mí.»"
         },
         {
           "id": "negation-no.p3",
@@ -4130,7 +4130,7 @@
             "un vaso",
             "un bolso"
           ],
-          "ask": "What can open a locked door?"
+          "ask": "What can open a locked door? «La puerta está cerrada.»"
         },
         {
           "id": "everyday-vocab.p2",
@@ -4692,7 +4692,7 @@
             "cold milk",
             "hot coffee"
           ],
-          "ask": "Which drink did the customer order?"
+          "ask": "Which drink did the customer order? «Un jugo de naranja, por favor.»"
         }
       ],
       "items": [
@@ -4847,7 +4847,7 @@
             "el dormitorio",
             "el armario"
           ],
-          "ask": "Which room do you need?"
+          "ask": "Which room do you need? «Quiero preparar la cena.»"
         },
         {
           "id": "home-vocab.p2",
@@ -4860,7 +4860,7 @@
             "la mesa",
             "la ventana"
           ],
-          "ask": "Which piece of furniture is for sleeping?"
+          "ask": "Which piece of furniture is for sleeping? «Tengo sueño.»"
         },
         {
           "id": "home-vocab.p3",
@@ -5386,7 +5386,7 @@
             "faldas",
             "chaquetas"
           ],
-          "ask": "Which item goes on your feet before your shoes?"
+          "ask": "Which item goes on your feet before your shoes? «Primero los pies, después los zapatos.»"
         },
         {
           "id": "clothing-vocab.p2",
@@ -5412,7 +5412,7 @@
             "escribir una carta",
             "abrir una puerta"
           ],
-          "ask": "What is the usual purpose of this item?"
+          "ask": "What is the usual purpose of this item? «Llevo un abrigo.»"
         }
       ],
       "items": [
@@ -5745,7 +5745,7 @@
             "en la panadería",
             "en el parque"
           ],
-          "ask": "Where can the speaker buy the medicine?"
+          "ask": "Where can the speaker buy the medicine? «Necesito comprar medicina.»"
         },
         {
           "id": "places-town-vocab.p2",
@@ -5758,7 +5758,7 @@
             "la estación",
             "la farmacia"
           ],
-          "ask": "Which place sells books?"
+          "ask": "Which place sells books? «Quiero comprar un libro.»"
         },
         {
           "id": "places-town-vocab.p3",
@@ -5771,7 +5771,7 @@
             "en la biblioteca",
             "en el hospital"
           ],
-          "ask": "Where do you normally wait for a city bus?"
+          "ask": "Where do you normally wait for a city bus? «Voy a tomar el autobús.»"
         }
       ],
       "items": [
@@ -6297,7 +6297,7 @@
             "el dos de marzo",
             "el veinte de mayo"
           ],
-          "ask": "How do you say this date in Spanish?"
+          "ask": "How do you say this date in Spanish? «02/05 (día/mes)»"
         },
         {
           "id": "days-months-seasons.p3",
@@ -6669,7 +6669,7 @@
             "leer",
             "abrir"
           ],
-          "ask": "Which infinitive means to close it?"
+          "ask": "Which infinitive means to close it? «La puerta está abierta.»"
         }
       ],
       "items": [
@@ -6824,7 +6824,7 @@
             "i",
             "o"
           ],
-          "ask": "Which vowel occurs twice in this word?"
+          "ask": "Which vowel occurs twice in this word? «casa»"
         },
         {
           "id": "five-vowels.p2",
@@ -6837,7 +6837,7 @@
             "u",
             "e"
           ],
-          "ask": "Which vowel is in the middle of this word?"
+          "ask": "Which vowel is in the middle of this word? «pan»"
         },
         {
           "id": "five-vowels.p3",
@@ -6850,7 +6850,7 @@
             "o por u",
             "p por b"
           ],
-          "ask": "How does the first vowel change from the first word to the second?"
+          "ask": "How does the first vowel change from the first word to the second? «piso / peso»"
         }
       ],
       "items": [
@@ -7005,7 +7005,7 @@
             "l",
             "a"
           ],
-          "ask": "Which letter is normally silent?"
+          "ask": "Which letter is normally silent? «hola»"
         },
         {
           "id": "letter-sound-correspondences.p2",
@@ -7018,7 +7018,7 @@
             "e",
             "o"
           ],
-          "ask": "Which letter is not pronounced here?"
+          "ask": "Which letter is not pronounced here? «queso»"
         },
         {
           "id": "letter-sound-correspondences.p3",
@@ -7031,7 +7031,7 @@
             "mano",
             "pan"
           ],
-          "ask": "Which word contains this letter?"
+          "ask": "Which word contains this letter? «La letra ñ»"
         }
       ],
       "items": [
@@ -7186,7 +7186,7 @@
             "pera",
             "cara"
           ],
-          "ask": "Which spelling here indicates a trill between vowels?"
+          "ask": "Which spelling here indicates a trill between vowels? «Entre dos vocales»"
         },
         {
           "id": "tapped-and-trilled-r.p2",
@@ -7199,7 +7199,7 @@
             "cara",
             "pera"
           ],
-          "ask": "Which word begins with the trill written as one r?"
+          "ask": "Which word begins with the trill written as one r? «Al principio de una palabra»"
         },
         {
           "id": "tapped-and-trilled-r.p3",
@@ -7212,7 +7212,7 @@
             "a silent first letter",
             "an extra syllable in pero"
           ],
-          "ask": "What distinguishes the consonants in these two words?"
+          "ask": "What distinguishes the consonants in these two words? «pero / perro»"
         }
       ],
       "items": [
@@ -7391,7 +7391,7 @@
             "a different vowel in the first syllable",
             "a different number of syllables"
           ],
-          "ask": "In the target variety, what distinguishes these words?"
+          "ask": "In the target variety, what distinguishes these words? «tuvo / tubo»"
         }
       ],
       "items": [
@@ -7546,7 +7546,7 @@
             "the ch sound",
             "the m sound"
           ],
-          "ask": "What sound starts this word in the Latin American teaching model?"
+          "ask": "What sound starts this word in the Latin American teaching model? «cena»"
         },
         {
           "id": "seseo-and-distincion.p2",
@@ -7559,7 +7559,7 @@
             "a plural noun",
             "a silent z"
           ],
-          "ask": "What can it indicate if the z sounds like the th in English thin?"
+          "ask": "What can it indicate if the z sounds like the th in English thin? «azul»"
         },
         {
           "id": "seseo-and-distincion.p3",
@@ -7572,7 +7572,7 @@
             "cosa",
             "cuna"
           ],
-          "ask": "Which word contains soft c before i?"
+          "ask": "Which word contains soft c before i? «c ante i»"
         }
       ],
       "items": [
@@ -7727,7 +7727,7 @@
             "an initial k in llave",
             "an initial m in yo"
           ],
-          "ask": "Under yeísmo, what do the initial consonants share?"
+          "ask": "Under yeísmo, what do the initial consonants share? «yo / llave»"
         },
         {
           "id": "yeismo-variety.p2",
@@ -7740,7 +7740,7 @@
             "jave",
             "chave"
           ],
-          "ask": "Which is the standard spelling of the Spanish word for key?"
+          "ask": "Which is the standard spelling of the Spanish word for key? «Con esto abro la puerta.»"
         },
         {
           "id": "yeismo-variety.p3",
@@ -7753,7 +7753,7 @@
             "key",
             "rain"
           ],
-          "ask": "If a Rioplatense speaker uses a sh-like sound here, what does the word mean?"
+          "ask": "If a Rioplatense speaker uses a sh-like sound here, what does the word mean? «calle»"
         }
       ],
       "items": [
@@ -7908,7 +7908,7 @@
             "papel",
             "paso"
           ],
-          "ask": "Which word means dad?"
+          "ask": "Which word means dad? «Mi padre»"
         },
         {
           "id": "stress-and-written-accent.p2",
@@ -7921,7 +7921,7 @@
             "both equally",
             "neither"
           ],
-          "ask": "Which syllable is stressed?"
+          "ask": "Which syllable is stressed? «café»"
         },
         {
           "id": "stress-and-written-accent.p3",
@@ -7934,7 +7934,7 @@
             "arbol",
             "árból"
           ],
-          "ask": "Which spelling means tree?"
+          "ask": "Which spelling means tree? «Tiene hojas y ramas.»"
         }
       ],
       "items": [
@@ -8089,7 +8089,7 @@
             "!",
             "?"
           ],
-          "ask": "Which sign belongs at the beginning when making this a direct question?"
+          "ask": "Which sign belongs at the beginning when making this a direct question? «Vienes hoy»"
         },
         {
           "id": "inverted-question-exclamation-marks.p2",
@@ -8102,7 +8102,7 @@
             "?",
             "!"
           ],
-          "ask": "Which sign belongs at the beginning when making this an exclamation?"
+          "ask": "Which sign belongs at the beginning when making this an exclamation? «Qué bonito»"
         },
         {
           "id": "inverted-question-exclamation-marks.p3",
@@ -8115,7 +8115,7 @@
             "Qué hora es.",
             "Qué hora es,"
           ],
-          "ask": "Which punctuation asks for the time?"
+          "ask": "Which punctuation asks for the time? «Preguntar la hora»"
         }
       ],
       "items": [
@@ -8270,7 +8270,7 @@
             "eme",
             "ele"
           ],
-          "ask": "What is this letter called?"
+          "ask": "What is this letter called? «ñ»"
         },
         {
           "id": "alphabet-and-spelling-aloud.p2",
@@ -8283,7 +8283,7 @@
             "hache",
             "erre"
           ],
-          "ask": "What is the Spanish name of the @ symbol?"
+          "ask": "What is the Spanish name of the @ symbol? «Una dirección de correo»"
         },
         {
           "id": "alphabet-and-spelling-aloud.p3",
@@ -8296,7 +8296,7 @@
             "ñ",
             "l"
           ],
-          "ask": "Which letter has this name?"
+          "ask": "Which letter has this name? «eme»"
         }
       ],
       "items": [
@@ -8451,7 +8451,7 @@
             "Necesito agua.",
             "Traigo agua."
           ],
-          "ask": "Which option asks a yes-or-no question?"
+          "ask": "Which option asks a yes-or-no question? «Sí o no»"
         },
         {
           "id": "question-intonation.p2",
@@ -8464,7 +8464,7 @@
             "the subject",
             "the word order"
           ],
-          "ask": "What distinguishes these two written utterances?"
+          "ask": "What distinguishes these two written utterances? «Vienes hoy. / ¿Vienes hoy?»"
         },
         {
           "id": "question-intonation.p3",
@@ -8477,7 +8477,7 @@
             "¿Cuándo trabajas?",
             "¿Dónde trabajas?"
           ],
-          "ask": "Which option makes a statement?"
+          "ask": "Which option makes a statement? «Una afirmación»"
         }
       ],
       "items": [
@@ -10424,7 +10424,7 @@
             "Luis me llama hoy.",
             "Hoy llamarás a Luis."
           ],
-          "ask": "Which taught simple form reports the same completed event?"
+          "ask": "Which taught simple form reports the same completed event? «Hoy he llamado a Luis.»"
         },
         {
           "id": "perfecto-vs-indefinido-variety.p3",
@@ -10437,7 +10437,7 @@
             "a childhood habit",
             "a meal here last year"
           ],
-          "ask": "Which event are both speakers reporting?"
+          "ask": "Which event are both speakers reporting? «Hoy comí aquí. / Hoy he comido aquí.»"
         }
       ],
       "items": [
@@ -10972,7 +10972,7 @@
             "Veo de la mesa.",
             "Veo en la mesa."
           ],
-          "ask": "Which sentence says I see the table?"
+          "ask": "Which sentence says I see the table? «Una mesa»"
         }
       ],
       "items": [
@@ -15246,7 +15246,7 @@
             "a sore leg",
             "back pain"
           ],
-          "ask": "Which symptom is this?"
+          "ask": "Which symptom is this? «Tengo tos.»"
         }
       ],
       "items": [
@@ -15401,7 +15401,7 @@
             "vestirse",
             "despertarse"
           ],
-          "ask": "Which action means going to bed?"
+          "ask": "Which action means going to bed? «Mi rutina de noche»"
         },
         {
           "id": "daily-routine-vocab.p2",
@@ -15604,7 +15604,7 @@
             "dibujo",
             "baile"
           ],
-          "ask": "Which word is a sports match?"
+          "ask": "Which word is a sports match? «Vi el partido con Ana.»"
         }
       ],
       "items": [
@@ -15949,7 +15949,7 @@
             "proud",
             "surprised"
           ],
-          "ask": "How does the speaker feel?"
+          "ask": "How does the speaker feel? «Estoy aburrido.»"
         },
         {
           "id": "feelings-vocab.p3",
@@ -16116,7 +16116,7 @@
             "bosque",
             "campo"
           ],
-          "ask": "Which word names flowing water?"
+          "ask": "Which word names flowing water? «Agua que pasa por el pueblo»"
         },
         {
           "id": "nature-and-animals-vocab.p2",
@@ -16129,7 +16129,7 @@
             "a bird",
             "a cow"
           ],
-          "ask": "Which animal is it?"
+          "ask": "Which animal is it? «un caballo»"
         },
         {
           "id": "nature-and-animals-vocab.p3",
@@ -16142,7 +16142,7 @@
             "mar",
             "río"
           ],
-          "ask": "Which place has many trees?"
+          "ask": "Which place has many trees? «Un lugar con muchos árboles»"
         }
       ],
       "items": [
@@ -16466,16 +16466,16 @@
       "probes": [
         {
           "id": "spirant-b-d-g.p1",
-          "fr": "Mira las letras.",
-          "en": "vida",
-          "ex": "La vida cambia.",
-          "exEn": "Life changes.",
+          "fr": "dedo",
+          "en": "the second d, between vowels",
+          "ex": "Me duele el dedo.",
+          "exEn": "My finger hurts.",
           "options": [
-            "dónde",
-            "dos",
-            "desde"
+            "the first d, after the pause",
+            "both are always equally closed",
+            "both are silent"
           ],
-          "ask": "Which written word has d between vowels?"
+          "ask": "After a pause, which d in dedo normally has the less closed pronunciation?"
         },
         {
           "id": "spirant-b-d-g.p2",
@@ -16501,7 +16501,7 @@
             "all b letters become v",
             "g disappears"
           ],
-          "ask": "What happens to the spelling when the consonant sounds softer?"
+          "ask": "What happens to the spelling when the consonant sounds softer? «la vida»"
         }
       ],
       "items": [
@@ -16656,7 +16656,7 @@
             "mi libro",
             "mi casa"
           ],
-          "ask": "Which boundary brings final s next to a vowel?"
+          "ask": "Which boundary brings final s next to a vowel? «Elige la pareja.»"
         },
         {
           "id": "linking-and-synalepha.p2",
@@ -16669,7 +16669,7 @@
             "dos manos",
             "un tren"
           ],
-          "ask": "Which boundary puts two vowels next to each other?"
+          "ask": "Which boundary puts two vowels next to each other? «Elige la pareja.»"
         },
         {
           "id": "linking-and-synalepha.p3",
@@ -16682,7 +16682,7 @@
             "with a hyphen",
             "with an extra written vowel"
           ],
-          "ask": "How are these words written even when they run together?"
+          "ask": "How are these words written even when they run together? «los otros»"
         }
       ],
       "items": [
@@ -16837,7 +16837,7 @@
             "bien",
             "puente"
           ],
-          "ask": "Which spelling shows stressed í breaking up the vowels?"
+          "ask": "Which spelling shows stressed í breaking up the vowels? «Oye la diferencia al practicar.»"
         },
         {
           "id": "diphthongs-and-hiatus.p2",
@@ -16863,7 +16863,7 @@
             "país",
             "día"
           ],
-          "ask": "Which word has one syllable?"
+          "ask": "Which word has one syllable? «Compara estas palabras.»"
         }
       ],
       "items": [
@@ -17196,7 +17196,7 @@
             "Lo siento, estoy fuera.",
             "Ese día tengo que trabajar."
           ],
-          "ask": "Which response accepts the invitation?"
+          "ask": "Which response accepts the invitation? «¿Vienes a cenar el viernes?»"
         },
         {
           "id": "invitations-and-arrangements.p2",
@@ -17221,7 +17221,7 @@
             "Sí, ese mismo día.",
             "Nos vemos el lunes."
           ],
-          "ask": "Which response proposes a different day?"
+          "ask": "Which response proposes a different day? «¿Vamos el lunes?»"
         }
       ],
       "items": [
@@ -17376,7 +17376,7 @@
             "Buscar",
             "Volver"
           ],
-          "ask": "Which button pays for the items?"
+          "ask": "Which button pays for the items? «Finalizar la compra»"
         },
         {
           "id": "online-transactions.p2",
@@ -17389,7 +17389,7 @@
             "first name only",
             "total price"
           ],
-          "ask": "Which detail does the form request?"
+          "ask": "Which detail does the form request? «Introduzca su dirección de envío.»"
         },
         {
           "id": "online-transactions.p3",
@@ -17556,7 +17556,7 @@
             "come next week",
             "leave the building"
           ],
-          "ask": "What should your friend do?"
+          "ask": "What should your friend do? «Por obras, la entrada principal está cerrada. Entre por la puerta de atrás.»"
         },
         {
           "id": "relaying-the-main-point.p2",
@@ -17569,7 +17569,7 @@
             "the teacher",
             "the price"
           ],
-          "ask": "What changed?"
+          "ask": "What changed? «La clase sigue mañana, pero en la sala cuatro en lugar de la dos.»"
         },
         {
           "id": "relaying-the-main-point.p3",
@@ -17582,7 +17582,7 @@
             "close the door",
             "turn off the light"
           ],
-          "ask": "What is the main instruction?"
+          "ask": "What is the main instruction? «Hay agua en el suelo. Por favor, caminen despacio.»"
         }
       ],
       "items": [
@@ -17737,7 +17737,7 @@
             "No hay tiempo.",
             "Lo hago yo."
           ],
-          "ask": "Which line invites the group to give an opinion?"
+          "ask": "Which line invites the group to give an opinion? «Queremos escuchar a todos.»"
         },
         {
           "id": "group-task-language.p2",
@@ -17762,7 +17762,7 @@
             "No tengo la hoja.",
             "¿Qué hora es?"
           ],
-          "ask": "Which line offers to take a role?"
+          "ask": "Which line offers to take a role? «Falta una persona para escribir.»"
         }
       ],
       "items": [
@@ -17929,7 +17929,7 @@
             "Tienen que irse.",
             "Te ayudo mañana."
           ],
-          "ask": "Which asks one stranger for help politely?"
+          "ask": "Which asks one stranger for help politely? «Usted»"
         },
         {
           "id": "polite-requests.p3",
@@ -18096,7 +18096,7 @@
             "por fuera",
             "por eso"
           ],
-          "ask": "What does this shortening mean in a chat?"
+          "ask": "What does this shortening mean in a chat? «porfa»"
         },
         {
           "id": "informal-messages.p2",
@@ -18109,7 +18109,7 @@
             "Estimado señor:",
             "A quien corresponda:"
           ],
-          "ask": "Which is a friendly sign-off?"
+          "ask": "Which is a friendly sign-off? «Mensaje para una amiga»"
         },
         {
           "id": "informal-messages.p3",
@@ -18122,7 +18122,7 @@
             "I'm leaving tomorrow.",
             "I'll wait for ten hours."
           ],
-          "ask": "What is the practical message?"
+          "ask": "What is the practical message? «Voy tarde. Llego en diez minutos.»"
         }
       ],
       "items": [
@@ -18277,7 +18277,7 @@
             "the writer alone",
             "people being mentioned in the third person"
           ],
-          "ask": "Who is being addressed in this message from Spain?",
+          "ask": "Who is being addressed in this message from Spain? «¿Tenéis tiempo?»",
           "mode": "recognition"
         },
         {
@@ -18291,7 +18291,7 @@
             "¿Yo vivo cerca?",
             "¿Él vivirá cerca?"
           ],
-          "ask": "Which Latin American question has the same audience and meaning?",
+          "ask": "Which Latin American question has the same audience and meaning? «¿Vivís cerca?»",
           "mode": "recognition"
         },
         {
@@ -18305,7 +18305,7 @@
             "an unnamed object",
             "one place"
           ],
-          "ask": "What does os refer to here?",
+          "ask": "What does os refer to here? «Os llamo mañana.»",
           "mode": "recognition"
         }
       ],

@@ -1,0 +1,3 @@
+# Brazilian Portuguese findings and changes
+
+The first independent pedagogy review covers the first 20 skills at 416f17f. The adjective agreement question now gives the lemma and noun, leaving the inflection to the learner. The event-location test contrasts é with está in the scheduled event reading, and the permission question contrasts first-person singular modals. The contraction question uses a glass and milk instead of an oven. Every custom question includes the target stimulus in the actual displayed prompt. Other out-of-band items identified by the private frequency screen still require adjudication; a structural pass does not certify the word band.

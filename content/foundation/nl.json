@@ -11020,6 +11020,1846 @@
           "ask": "Complete the Dutch sentence for “He told me that.”: Hij heeft mij dat ___."
         }
       ]
+    },
+    {
+      "id": "adjective-ending-e",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "Before a singular het-word, an adjective normally stays short after een, geen or no article. A definite article, a de-word or a plural normally gives it -e. Follow Dutch vowel and consonant spelling when adding the ending.",
+        "examples": [
+          {
+            "fr": "We zoeken een klein huis.",
+            "en": "We are looking for a small house.",
+            "note": "Before a singular het-word, an adjective normally stays short after een, geen or no article. A definite article, a de-word or a plural normally gives it -e. Follow Dutch vowel and consonant spelling when adding the ending."
+          },
+          {
+            "fr": "Het kleine huis is van mijn tante.",
+            "en": "The small house belongs to my aunt.",
+            "note": "Before a singular het-word, an adjective normally stays short after een, geen or no article. A definite article, a de-word or a plural normally gives it -e. Follow Dutch vowel and consonant spelling when adding the ending."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ze draagt een lange jas.",
+            "en": "She is wearing a long coat.",
+            "note": "Jas is a de-word, so the adjective has -e even after een."
+          }
+        ],
+        "commonMistake": "Do not copy the ending from het kleine huis into een klein huis. An adjective after zijn usually has no ending either."
+      },
+      "items": [
+        {
+          "id": "adjective-ending-e.1",
+          "fr": "We zoeken een klein huis.",
+          "en": "We are looking for a small house.",
+          "note": "Before a singular het-word, an adjective normally stays short after een, geen or no article. A definite article, a de-word or a plural normally gives it -e. Follow Dutch vowel and consonant spelling when adding the ending.",
+          "ex": "We zoeken een klein huis.",
+          "exEn": "We are looking for a small house.",
+          "blank": "klein",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "adjective-ending-e.2",
+          "fr": "Het kleine huis is van mijn tante.",
+          "en": "The small house belongs to my aunt.",
+          "note": "Before a singular het-word, an adjective normally stays short after een, geen or no article. A definite article, a de-word or a plural normally gives it -e. Follow Dutch vowel and consonant spelling when adding the ending.",
+          "ex": "Het kleine huis is van mijn tante.",
+          "exEn": "The small house belongs to my aunt.",
+          "blank": "kleine",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "adjective-ending-e.3",
+          "fr": "Ze draagt een lange jas.",
+          "en": "She is wearing a long coat.",
+          "note": "Jas is a de-word, so the adjective has -e even after een.",
+          "ex": "Ze draagt een lange jas.",
+          "exEn": "She is wearing a long coat.",
+          "blank": "lange",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "adjective-ending-e.4",
+          "fr": "Ik heb geen warm bed nodig.",
+          "en": "I do not need a warm bed.",
+          "note": "Before a singular het-word, an adjective normally stays short after een, geen or no article. A definite article, a de-word or a plural normally gives it -e. Follow Dutch vowel and consonant spelling when adding the ending.",
+          "ex": "Ik heb geen warm bed nodig.",
+          "exEn": "I do not need a warm bed.",
+          "blank": "warm",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "adjective-ending-e.5",
+          "fr": "De grote ramen staan open.",
+          "en": "The large windows are open.",
+          "note": "Before a singular het-word, an adjective normally stays short after een, geen or no article. A definite article, a de-word or a plural normally gives it -e. Follow Dutch vowel and consonant spelling when adding the ending.",
+          "ex": "De grote ramen staan open.",
+          "exEn": "The large windows are open.",
+          "blank": "grote",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "adjective-ending-e.6",
+          "fr": "Hij koopt een wit hemd.",
+          "en": "He buys a white shirt.",
+          "note": "Before a singular het-word, an adjective normally stays short after een, geen or no article. A definite article, a de-word or a plural normally gives it -e. Follow Dutch vowel and consonant spelling when adding the ending.",
+          "ex": "Hij koopt een wit hemd.",
+          "exEn": "He buys a white shirt.",
+          "blank": "wit",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "adjective-ending-e.7",
+          "fr": "Waar liggen de witte handdoeken?",
+          "en": "Where are the white towels?",
+          "note": "Before a singular het-word, an adjective normally stays short after een, geen or no article. A definite article, a de-word or a plural normally gives it -e. Follow Dutch vowel and consonant spelling when adding the ending.",
+          "ex": "Waar liggen de witte handdoeken?",
+          "exEn": "Where are the white towels?",
+          "blank": "witte",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "adjective-ending-e.8",
+          "fr": "Ik drink koud water.",
+          "en": "I drink cold water.",
+          "note": "Before a singular het-word, an adjective normally stays short after een, geen or no article. A definite article, a de-word or a plural normally gives it -e. Follow Dutch vowel and consonant spelling when adding the ending.",
+          "ex": "Ik drink koud water.",
+          "exEn": "I drink cold water.",
+          "blank": "koud",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "adjective-ending-e.9",
+          "fr": "Die stoel is rood.",
+          "en": "That chair is red.",
+          "note": "Before a singular het-word, an adjective normally stays short after een, geen or no article. A definite article, a de-word or a plural normally gives it -e. Follow Dutch vowel and consonant spelling when adding the ending.",
+          "ex": "Die stoel is rood.",
+          "exEn": "That chair is red.",
+          "blank": "rood",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "adjective-ending-e.10",
+          "fr": "Het dikke boek ligt beneden.",
+          "en": "The thick book is downstairs.",
+          "note": "Before a singular het-word, an adjective normally stays short after een, geen or no article. A definite article, a de-word or a plural normally gives it -e. Follow Dutch vowel and consonant spelling when adding the ending.",
+          "ex": "Het dikke boek ligt beneden.",
+          "exEn": "The thick book is downstairs.",
+          "blank": "dikke",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "adjective-ending-e.p1",
+          "fr": "Ik heb geen ___ bed nodig.",
+          "en": "warm",
+          "ex": "Ik heb geen warm bed nodig.",
+          "exEn": "I do not need a warm bed.",
+          "options": [
+            "warme",
+            "warmer",
+            "warmste"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “I do not need a warm bed.”: Ik heb geen ___ bed nodig."
+        },
+        {
+          "id": "adjective-ending-e.p2",
+          "fr": "Waar liggen de ___ handdoeken?",
+          "en": "witte",
+          "ex": "Waar liggen de witte handdoeken?",
+          "exEn": "Where are the white towels?",
+          "options": [
+            "wit",
+            "witter",
+            "witst"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “Where are the white towels?”: Waar liggen de ___ handdoeken?"
+        },
+        {
+          "id": "adjective-ending-e.p3",
+          "fr": "Ze kiest een ___ kussen.",
+          "en": "zacht",
+          "ex": "Ze kiest een zacht kussen.",
+          "exEn": "She chooses a soft cushion.",
+          "options": [
+            "zachte",
+            "zachter",
+            "zachtste"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “She chooses a soft cushion.”: Ze kiest een ___ kussen."
+        }
+      ]
+    },
+    {
+      "id": "comparative-superlative",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "Use -er with dan for a difference and even ... als for equality. After a stem ending in r the comparative often has -der. Learn the irregular series goed, beter, best and graag, liever, liefst. Add an adjective ending when its position requires one.",
+        "examples": [
+          {
+            "fr": "Mijn fiets is sneller dan die van jou.",
+            "en": "My bike is faster than yours.",
+            "note": "Use -er with dan for a difference and even ... als for equality. After a stem ending in r the comparative often has -der. Learn the irregular series goed, beter, best and graag, liever, liefst. Add an adjective ending when its position requires one."
+          },
+          {
+            "fr": "Deze weg is even lang als de andere.",
+            "en": "This road is as long as the other one.",
+            "note": "Use -er with dan for a difference and even ... als for equality. After a stem ending in r the comparative often has -der. Learn the irregular series goed, beter, best and graag, liever, liefst. Add an adjective ending when its position requires one."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ik eet liever fruit dan koek.",
+            "en": "I prefer eating fruit to eating biscuits.",
+            "note": "Graag becomes liever in a comparison of preferences."
+          }
+        ],
+        "commonMistake": "Avoid using English more before an ordinary short comparative. You may hear als after comparatives in conversation. Use dan for a standard unequal comparison."
+      },
+      "items": [
+        {
+          "id": "comparative-superlative.1",
+          "fr": "Mijn fiets is sneller dan die van jou.",
+          "en": "My bike is faster than yours.",
+          "note": "Use -er with dan for a difference and even ... als for equality. After a stem ending in r the comparative often has -der. Learn the irregular series goed, beter, best and graag, liever, liefst. Add an adjective ending when its position requires one.",
+          "ex": "Mijn fiets is sneller dan die van jou.",
+          "exEn": "My bike is faster than yours.",
+          "blank": "sneller",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "comparative-superlative.2",
+          "fr": "Deze weg is even lang als de andere.",
+          "en": "This road is as long as the other one.",
+          "note": "Use -er with dan for a difference and even ... als for equality. After a stem ending in r the comparative often has -der. Learn the irregular series goed, beter, best and graag, liever, liefst. Add an adjective ending when its position requires one.",
+          "ex": "Deze weg is even lang als de andere.",
+          "exEn": "This road is as long as the other one.",
+          "blank": "als",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "comparative-superlative.3",
+          "fr": "Ik eet liever fruit dan koek.",
+          "en": "I prefer eating fruit to eating biscuits.",
+          "note": "Graag becomes liever in a comparison of preferences.",
+          "ex": "Ik eet liever fruit dan koek.",
+          "exEn": "I prefer eating fruit to eating biscuits.",
+          "blank": "liever",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "comparative-superlative.4",
+          "fr": "Hij werkt harder dan vroeger.",
+          "en": "He works harder than before.",
+          "note": "Use -er with dan for a difference and even ... als for equality. After a stem ending in r the comparative often has -der. Learn the irregular series goed, beter, best and graag, liever, liefst. Add an adjective ending when its position requires one.",
+          "ex": "Hij werkt harder dan vroeger.",
+          "exEn": "He works harder than before.",
+          "blank": "harder",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "comparative-superlative.5",
+          "fr": "Van de drie tassen is deze het duurst.",
+          "en": "Of the three bags, this one is the most expensive.",
+          "note": "Use -er with dan for a difference and even ... als for equality. After a stem ending in r the comparative often has -der. Learn the irregular series goed, beter, best and graag, liever, liefst. Add an adjective ending when its position requires one.",
+          "ex": "Van de drie tassen is deze het duurst.",
+          "exEn": "Of the three bags, this one is the most expensive.",
+          "blank": "duurst",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "comparative-superlative.6",
+          "fr": "Je zingt beter dan ik.",
+          "en": "You sing better than I do.",
+          "note": "Use -er with dan for a difference and even ... als for equality. After a stem ending in r the comparative often has -der. Learn the irregular series goed, beter, best and graag, liever, liefst. Add an adjective ending when its position requires one.",
+          "ex": "Je zingt beter dan ik.",
+          "exEn": "You sing better than I do.",
+          "blank": "beter",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "comparative-superlative.7",
+          "fr": "Wie heeft de meeste punten?",
+          "en": "Who has the most points?",
+          "note": "Use -er with dan for a difference and even ... als for equality. After a stem ending in r the comparative often has -der. Learn the irregular series goed, beter, best and graag, liever, liefst. Add an adjective ending when its position requires one.",
+          "ex": "Wie heeft de meeste punten?",
+          "exEn": "Who has the most points?",
+          "blank": "meeste",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "comparative-superlative.8",
+          "fr": "Hier wonen minder mensen dan daar.",
+          "en": "Fewer people live here than there.",
+          "note": "Use -er with dan for a difference and even ... als for equality. After a stem ending in r the comparative often has -der. Learn the irregular series goed, beter, best and graag, liever, liefst. Add an adjective ending when its position requires one.",
+          "ex": "Hier wonen minder mensen dan daar.",
+          "exEn": "Fewer people live here than there.",
+          "blank": "minder",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "comparative-superlative.9",
+          "fr": "Dit is het kleinste raam.",
+          "en": "This is the smallest window.",
+          "note": "Use -er with dan for a difference and even ... als for equality. After a stem ending in r the comparative often has -der. Learn the irregular series goed, beter, best and graag, liever, liefst. Add an adjective ending when its position requires one.",
+          "ex": "Dit is het kleinste raam.",
+          "exEn": "This is the smallest window.",
+          "blank": "kleinste",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "comparative-superlative.10",
+          "fr": "Van alle dagen heb ik zondag het liefst.",
+          "en": "Of all the days, I like Sunday best.",
+          "note": "Use -er with dan for a difference and even ... als for equality. After a stem ending in r the comparative often has -der. Learn the irregular series goed, beter, best and graag, liever, liefst. Add an adjective ending when its position requires one.",
+          "ex": "Van alle dagen heb ik zondag het liefst.",
+          "exEn": "Of all the days, I like Sunday best.",
+          "blank": "liefst",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "comparative-superlative.p1",
+          "fr": "Ik eet ___ fruit dan koek.",
+          "en": "liever",
+          "ex": "Ik eet liever fruit dan koek.",
+          "exEn": "I prefer eating fruit to eating biscuits.",
+          "options": [
+            "graagst",
+            "graag",
+            "liefst"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “I prefer eating fruit to eating biscuits.”: Ik eet ___ fruit dan koek."
+        },
+        {
+          "id": "comparative-superlative.p2",
+          "fr": "Je zingt ___ dan ik.",
+          "en": "beter",
+          "ex": "Je zingt beter dan ik.",
+          "exEn": "You sing better than I do.",
+          "options": [
+            "goed",
+            "beste",
+            "goeder"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “You sing better than I do.”: Je zingt ___ dan ik."
+        },
+        {
+          "id": "comparative-superlative.p3",
+          "fr": "De gele jas is warmer ___ de blauwe.",
+          "en": "dan",
+          "ex": "De gele jas is warmer dan de blauwe.",
+          "exEn": "The yellow coat is warmer than the blue one.",
+          "options": [
+            "van",
+            "zoals",
+            "even"
+          ],
+          "mode": "recognition",
+          "ask": "Which word completes this unequal comparison in standard written Dutch?"
+        }
+      ]
+    },
+    {
+      "id": "object-pronouns",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "An object pronoun can be short and unstressed, such as me, je or ze. The full forms mij and jou carry emphasis. Use ons for us, haar for her and hem for him. For plural people or things, ze is common in everyday speech.",
+        "examples": [
+          {
+            "fr": "De buurvrouw ziet me elke dag.",
+            "en": "The neighbour sees me every day.",
+            "note": "An object pronoun can be short and unstressed, such as me, je or ze. The full forms mij and jou carry emphasis. Use ons for us, haar for her and hem for him. For plural people or things, ze is common in everyday speech."
+          },
+          {
+            "fr": "Ik bel haar morgen terug.",
+            "en": "I will call her back tomorrow.",
+            "note": "An object pronoun can be short and unstressed, such as me, je or ze. The full forms mij and jou carry emphasis. Use ons for us, haar for her and hem for him. For plural people or things, ze is common in everyday speech."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Dit pakje is voor jou, niet voor mij.",
+            "en": "This parcel is for you, not for me.",
+            "note": "The contrast puts stress on the full form jou."
+          }
+        ],
+        "commonMistake": "Do not put an object form into the subject position. After a preposition the full form is often easiest when contrasting two people."
+      },
+      "items": [
+        {
+          "id": "object-pronouns.1",
+          "fr": "De buurvrouw ziet me elke dag.",
+          "en": "The neighbour sees me every day.",
+          "note": "An object pronoun can be short and unstressed, such as me, je or ze. The full forms mij and jou carry emphasis. Use ons for us, haar for her and hem for him. For plural people or things, ze is common in everyday speech.",
+          "ex": "De buurvrouw ziet me elke dag.",
+          "exEn": "The neighbour sees me every day.",
+          "blank": "me",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "object-pronouns.2",
+          "fr": "Ik bel haar morgen terug.",
+          "en": "I will call her back tomorrow.",
+          "note": "An object pronoun can be short and unstressed, such as me, je or ze. The full forms mij and jou carry emphasis. Use ons for us, haar for her and hem for him. For plural people or things, ze is common in everyday speech.",
+          "ex": "Ik bel haar morgen terug.",
+          "exEn": "I will call her back tomorrow.",
+          "blank": "haar",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "object-pronouns.3",
+          "fr": "Dit pakje is voor jou, niet voor mij.",
+          "en": "This parcel is for you, not for me.",
+          "note": "The contrast puts stress on the full form jou.",
+          "ex": "Dit pakje is voor jou, niet voor mij.",
+          "exEn": "This parcel is for you, not for me.",
+          "blank": "jou",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "object-pronouns.4",
+          "fr": "Kun je ons bij de ingang ophalen?",
+          "en": "Can you pick us up at the entrance?",
+          "note": "An object pronoun can be short and unstressed, such as me, je or ze. The full forms mij and jou carry emphasis. Use ons for us, haar for her and hem for him. For plural people or things, ze is common in everyday speech.",
+          "ex": "Kun je ons bij de ingang ophalen?",
+          "exEn": "Can you pick us up at the entrance?",
+          "blank": "ons",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "object-pronouns.5",
+          "fr": "Onze sleutels? Ik heb ze hier.",
+          "en": "Our keys? I have them here.",
+          "note": "An object pronoun can be short and unstressed, such as me, je or ze. The full forms mij and jou carry emphasis. Use ons for us, haar for her and hem for him. For plural people or things, ze is common in everyday speech.",
+          "ex": "Onze sleutels? Ik heb ze hier.",
+          "exEn": "Our keys? I have them here.",
+          "blank": "ze",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "object-pronouns.6",
+          "fr": "We hebben hem bij de bushalte gezien.",
+          "en": "We saw him at the bus stop.",
+          "note": "An object pronoun can be short and unstressed, such as me, je or ze. The full forms mij and jou carry emphasis. Use ons for us, haar for her and hem for him. For plural people or things, ze is common in everyday speech.",
+          "ex": "We hebben hem bij de bushalte gezien.",
+          "exEn": "We saw him at the bus stop.",
+          "blank": "hem",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "object-pronouns.7",
+          "fr": "Ik stuur jullie straks het adres.",
+          "en": "I will send you all the address shortly.",
+          "note": "An object pronoun can be short and unstressed, such as me, je or ze. The full forms mij and jou carry emphasis. Use ons for us, haar for her and hem for him. For plural people or things, ze is common in everyday speech.",
+          "ex": "Ik stuur jullie straks het adres.",
+          "exEn": "I will send you all the address shortly.",
+          "blank": "jullie",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "object-pronouns.8",
+          "fr": "Je kent mij toch beter dan hem?",
+          "en": "Surely you know me better than him?",
+          "note": "An object pronoun can be short and unstressed, such as me, je or ze. The full forms mij and jou carry emphasis. Use ons for us, haar for her and hem for him. For plural people or things, ze is common in everyday speech.",
+          "ex": "Je kent mij toch beter dan hem?",
+          "exEn": "Surely you know me better than him?",
+          "blank": "mij",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "object-pronouns.9",
+          "fr": "De gasten lopen weg en ik volg hen.",
+          "en": "The guests are walking away and I follow them.",
+          "note": "An object pronoun can be short and unstressed, such as me, je or ze. The full forms mij and jou carry emphasis. Use ons for us, haar for her and hem for him. For plural people or things, ze is common in everyday speech.",
+          "ex": "De gasten lopen weg en ik volg hen.",
+          "exEn": "The guests are walking away and I follow them.",
+          "blank": "hen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "object-pronouns.10",
+          "fr": "Ik heb hun een brief geschreven.",
+          "en": "I wrote them a letter.",
+          "note": "An object pronoun can be short and unstressed, such as me, je or ze. The full forms mij and jou carry emphasis. Use ons for us, haar for her and hem for him. For plural people or things, ze is common in everyday speech.",
+          "ex": "Ik heb hun een brief geschreven.",
+          "exEn": "I wrote them a letter.",
+          "blank": "hun",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "object-pronouns.p1",
+          "fr": "Ik bel ___ morgen terug.",
+          "en": "haar",
+          "ex": "Ik bel haar morgen terug.",
+          "exEn": "I will call her back tomorrow.",
+          "options": [
+            "zij",
+            "we",
+            "ons"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “I will call her back tomorrow.”: Ik bel ___ morgen terug."
+        },
+        {
+          "id": "object-pronouns.p2",
+          "fr": "Kun je ___ bij de ingang ophalen?",
+          "en": "ons",
+          "ex": "Kun je ons bij de ingang ophalen?",
+          "exEn": "Can you pick us up at the entrance?",
+          "options": [
+            "wij",
+            "ze",
+            "hem"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “Can you pick us up at the entrance?”: Kun je ___ bij de ingang ophalen?"
+        },
+        {
+          "id": "object-pronouns.p3",
+          "fr": "Je ouders zijn al binnen. Ik heb ze gezien.",
+          "en": "your parents",
+          "ex": "Je ouders zijn al binnen. Ik heb ze gezien.",
+          "exEn": "Your parents are already inside. I saw them.",
+          "options": [
+            "the listener alone",
+            "the speaker alone",
+            "the speaker and the listener"
+          ],
+          "mode": "recognition",
+          "ask": "Who was seen in the second sentence?"
+        }
+      ]
+    },
+    {
+      "id": "reflexive-verbs",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "For actions such as zich wassen, the little pronoun normally refers back to the subject. Use ik met me, jij met je, hij or zij met zich, wij met ons, jullie met je and plural zij met zich. Some Dutch verbs require this pronoun where English uses none.",
+        "examples": [
+          {
+            "fr": "Na het sporten was ik me.",
+            "en": "I wash myself after exercising.",
+            "note": "For actions such as zich wassen, the little pronoun normally refers back to the subject. Use ik met me, jij met je, hij or zij met zich, wij met ons, jullie met je and plural zij met zich. Some Dutch verbs require this pronoun where English uses none."
+          },
+          {
+            "fr": "Voor het feest kleedt zij zich om.",
+            "en": "She changes clothes for the party.",
+            "note": "For actions such as zich wassen, the little pronoun normally refers back to the subject. Use ik met me, jij met je, hij or zij met zich, wij met ons, jullie met je and plural zij met zich. Some Dutch verbs require this pronoun where English uses none."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Jullie moeten je bij de balie melden.",
+            "en": "You all need to report to the desk.",
+            "note": "Reflexive je can refer to the plural subject jullie here."
+          }
+        ],
+        "commonMistake": "In a routine such as ik vergis me, leaving out me changes or breaks the expression. Ask who experiences or performs the action."
+      },
+      "items": [
+        {
+          "id": "reflexive-verbs.1",
+          "fr": "Na het sporten was ik me.",
+          "en": "I wash myself after exercising.",
+          "note": "For actions such as zich wassen, the little pronoun normally refers back to the subject. Use ik met me, jij met je, hij or zij met zich, wij met ons, jullie met je and plural zij met zich. Some Dutch verbs require this pronoun where English uses none.",
+          "ex": "Na het sporten was ik me.",
+          "exEn": "I wash myself after exercising.",
+          "blank": "me",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "reflexive-verbs.2",
+          "fr": "Voor het feest kleedt zij zich om.",
+          "en": "She changes clothes for the party.",
+          "note": "For actions such as zich wassen, the little pronoun normally refers back to the subject. Use ik met me, jij met je, hij or zij met zich, wij met ons, jullie met je and plural zij met zich. Some Dutch verbs require this pronoun where English uses none.",
+          "ex": "Voor het feest kleedt zij zich om.",
+          "exEn": "She changes clothes for the party.",
+          "blank": "zich",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "reflexive-verbs.3",
+          "fr": "Jullie moeten je bij de balie melden.",
+          "en": "You all need to report to the desk.",
+          "note": "Reflexive je can refer to the plural subject jullie here.",
+          "ex": "Jullie moeten je bij de balie melden.",
+          "exEn": "You all need to report to the desk.",
+          "blank": "je",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "reflexive-verbs.4",
+          "fr": "Wij haasten ons naar het perron.",
+          "en": "We hurry to the platform.",
+          "note": "For actions such as zich wassen, the little pronoun normally refers back to the subject. Use ik met me, jij met je, hij or zij met zich, wij met ons, jullie met je and plural zij met zich. Some Dutch verbs require this pronoun where English uses none.",
+          "ex": "Wij haasten ons naar het perron.",
+          "exEn": "We hurry to the platform.",
+          "blank": "ons",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "reflexive-verbs.5",
+          "fr": "Hij vergist zich in de tijd.",
+          "en": "He is mistaken about the time.",
+          "note": "For actions such as zich wassen, the little pronoun normally refers back to the subject. Use ik met me, jij met je, hij or zij met zich, wij met ons, jullie met je and plural zij met zich. Some Dutch verbs require this pronoun where English uses none.",
+          "ex": "Hij vergist zich in de tijd.",
+          "exEn": "He is mistaken about the time.",
+          "blank": "zich",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "reflexive-verbs.6",
+          "fr": "Voel jij je vandaag beter?",
+          "en": "Are you feeling better today?",
+          "note": "For actions such as zich wassen, the little pronoun normally refers back to the subject. Use ik met me, jij met je, hij or zij met zich, wij met ons, jullie met je and plural zij met zich. Some Dutch verbs require this pronoun where English uses none.",
+          "ex": "Voel jij je vandaag beter?",
+          "exEn": "Are you feeling better today?",
+          "blank": "je",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "reflexive-verbs.7",
+          "fr": "Ze verheugen zich op hun vakantie.",
+          "en": "They are looking forward to their holiday.",
+          "note": "For actions such as zich wassen, the little pronoun normally refers back to the subject. Use ik met me, jij met je, hij or zij met zich, wij met ons, jullie met je and plural zij met zich. Some Dutch verbs require this pronoun where English uses none.",
+          "ex": "Ze verheugen zich op hun vakantie.",
+          "exEn": "They are looking forward to their holiday.",
+          "blank": "zich",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "reflexive-verbs.8",
+          "fr": "Bij die foto stel ik me de nieuwe tuin voor.",
+          "en": "Looking at that photo, I picture the new garden.",
+          "note": "For actions such as zich wassen, the little pronoun normally refers back to the subject. Use ik met me, jij met je, hij or zij met zich, wij met ons, jullie met je and plural zij met zich. Some Dutch verbs require this pronoun where English uses none.",
+          "ex": "Bij die foto stel ik me de nieuwe tuin voor.",
+          "exEn": "Looking at that photo, I picture the new garden.",
+          "blank": "me",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "reflexive-verbs.9",
+          "fr": "We schamen ons voor de rommel.",
+          "en": "We are embarrassed by the mess.",
+          "note": "For actions such as zich wassen, the little pronoun normally refers back to the subject. Use ik met me, jij met je, hij or zij met zich, wij met ons, jullie met je and plural zij met zich. Some Dutch verbs require this pronoun where English uses none.",
+          "ex": "We schamen ons voor de rommel.",
+          "exEn": "We are embarrassed by the mess.",
+          "blank": "ons",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "reflexive-verbs.10",
+          "fr": "De hond krabt zich achter zijn oor.",
+          "en": "The dog scratches itself behind its ear.",
+          "note": "For actions such as zich wassen, the little pronoun normally refers back to the subject. Use ik met me, jij met je, hij or zij met zich, wij met ons, jullie met je and plural zij met zich. Some Dutch verbs require this pronoun where English uses none.",
+          "ex": "De hond krabt zich achter zijn oor.",
+          "exEn": "The dog scratches itself behind its ear.",
+          "blank": "zich",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "reflexive-verbs.p1",
+          "fr": "Wij haasten ___ naar het perron.",
+          "en": "ons",
+          "ex": "Wij haasten ons naar het perron.",
+          "exEn": "We hurry to the platform.",
+          "options": [
+            "me",
+            "zich",
+            "je"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “We hurry to the platform.”: Wij haasten ___ naar het perron."
+        },
+        {
+          "id": "reflexive-verbs.p2",
+          "fr": "Hij vergist ___ in de tijd.",
+          "en": "zich",
+          "ex": "Hij vergist zich in de tijd.",
+          "exEn": "He is mistaken about the time.",
+          "options": [
+            "ons",
+            "je",
+            "mij"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “He is mistaken about the time.”: Hij vergist ___ in de tijd."
+        },
+        {
+          "id": "reflexive-verbs.p3",
+          "fr": "De klok gaat snel. Ik moet ___ haasten.",
+          "en": "me",
+          "ex": "De klok gaat snel. Ik moet me haasten.",
+          "exEn": "Time is flying. I must hurry.",
+          "options": [
+            "zich",
+            "ons",
+            "je"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “Time is flying. I must hurry.”: De klok gaat snel. Ik moet ___ haasten."
+        }
+      ]
+    },
+    {
+      "id": "demonstratives-deze-die-dit-dat",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "Point to a de-word or a plural with deze nearby and die farther away. With a singular het-word, choose dit nearby and dat farther away. Use zo'n for an example of a kind and zulke with plural count nouns.",
+        "examples": [
+          {
+            "fr": "Ik neem deze jas hier.",
+            "en": "I will take this coat here.",
+            "note": "Point to a de-word or a plural with deze nearby and die farther away. With a singular het-word, choose dit nearby and dat farther away. Use zo'n for an example of a kind and zulke with plural count nouns."
+          },
+          {
+            "fr": "Wil je dat brood daar boven?",
+            "en": "Do you want that loaf up there?",
+            "note": "Point to a de-word or a plural with deze nearby and die farther away. With a singular het-word, choose dit nearby and dat farther away. Use zo'n for an example of a kind and zulke with plural count nouns."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Passen deze schoenen hier bij mijn jas?",
+            "en": "Do these shoes here go with my coat?",
+            "note": "A plural takes deze even when indicating something close to the speaker."
+          }
+        ],
+        "commonMistake": "A plural takes deze or die even if its singular takes het. Zo'n fiets means a bike like that, which differs from pointing at that particular bike."
+      },
+      "items": [
+        {
+          "id": "demonstratives-deze-die-dit-dat.1",
+          "fr": "Ik neem deze jas hier.",
+          "en": "I will take this coat here.",
+          "note": "Point to a de-word or a plural with deze nearby and die farther away. With a singular het-word, choose dit nearby and dat farther away. Use zo'n for an example of a kind and zulke with plural count nouns.",
+          "ex": "Ik neem deze jas hier.",
+          "exEn": "I will take this coat here.",
+          "blank": "deze",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "demonstratives-deze-die-dit-dat.2",
+          "fr": "Wil je dat brood daar boven?",
+          "en": "Do you want that loaf up there?",
+          "note": "Point to a de-word or a plural with deze nearby and die farther away. With a singular het-word, choose dit nearby and dat farther away. Use zo'n for an example of a kind and zulke with plural count nouns.",
+          "ex": "Wil je dat brood daar boven?",
+          "exEn": "Do you want that loaf up there?",
+          "blank": "dat",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "demonstratives-deze-die-dit-dat.3",
+          "fr": "Passen deze schoenen hier bij mijn jas?",
+          "en": "Do these shoes here go with my coat?",
+          "note": "A plural takes deze even when indicating something close to the speaker.",
+          "ex": "Passen deze schoenen hier bij mijn jas?",
+          "exEn": "Do these shoes here go with my coat?",
+          "blank": "deze",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "demonstratives-deze-die-dit-dat.4",
+          "fr": "Hoeveel kost dit hemd hier?",
+          "en": "How much is this shirt here?",
+          "note": "Point to a de-word or a plural with deze nearby and die farther away. With a singular het-word, choose dit nearby and dat farther away. Use zo'n for an example of a kind and zulke with plural count nouns.",
+          "ex": "Hoeveel kost dit hemd hier?",
+          "exEn": "How much is this shirt here?",
+          "blank": "dit",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "demonstratives-deze-die-dit-dat.5",
+          "fr": "Die winkel daar verkoopt fruit.",
+          "en": "That shop over there sells fruit.",
+          "note": "Point to a de-word or a plural with deze nearby and die farther away. With a singular het-word, choose dit nearby and dat farther away. Use zo'n for an example of a kind and zulke with plural count nouns.",
+          "ex": "Die winkel daar verkoopt fruit.",
+          "exEn": "That shop over there sells fruit.",
+          "blank": "Die",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "demonstratives-deze-die-dit-dat.6",
+          "fr": "Ik zoek zo'n tas met twee vakken.",
+          "en": "I am looking for a bag like that with two compartments.",
+          "note": "Point to a de-word or a plural with deze nearby and die farther away. With a singular het-word, choose dit nearby and dat farther away. Use zo'n for an example of a kind and zulke with plural count nouns.",
+          "ex": "Ik zoek zo'n tas met twee vakken.",
+          "exEn": "I am looking for a bag like that with two compartments.",
+          "blank": "zo'n",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "demonstratives-deze-die-dit-dat.7",
+          "fr": "Verkopen jullie ook zulke glazen?",
+          "en": "Do you also sell glasses like those?",
+          "note": "Point to a de-word or a plural with deze nearby and die farther away. With a singular het-word, choose dit nearby and dat farther away. Use zo'n for an example of a kind and zulke with plural count nouns.",
+          "ex": "Verkopen jullie ook zulke glazen?",
+          "exEn": "Do you also sell glasses like those?",
+          "blank": "zulke",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "demonstratives-deze-die-dit-dat.8",
+          "fr": "Dit boek hier gaat over vogels.",
+          "en": "This book here is about birds.",
+          "note": "Point to a de-word or a plural with deze nearby and die farther away. With a singular het-word, choose dit nearby and dat farther away. Use zo'n for an example of a kind and zulke with plural count nouns.",
+          "ex": "Dit boek hier gaat over vogels.",
+          "exEn": "This book here is about birds.",
+          "blank": "Dit",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "demonstratives-deze-die-dit-dat.9",
+          "fr": "Die huizen aan de overkant zijn nieuw.",
+          "en": "Those houses across the road are new.",
+          "note": "Point to a de-word or a plural with deze nearby and die farther away. With a singular het-word, choose dit nearby and dat farther away. Use zo'n for an example of a kind and zulke with plural count nouns.",
+          "ex": "Die huizen aan de overkant zijn nieuw.",
+          "exEn": "Those houses across the road are new.",
+          "blank": "Die",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "demonstratives-deze-die-dit-dat.10",
+          "fr": "Ik heb nog nooit zulk koud water gevoeld.",
+          "en": "I have never felt such cold water.",
+          "note": "Point to a de-word or a plural with deze nearby and die farther away. With a singular het-word, choose dit nearby and dat farther away. Use zo'n for an example of a kind and zulke with plural count nouns.",
+          "ex": "Ik heb nog nooit zulk koud water gevoeld.",
+          "exEn": "I have never felt such cold water.",
+          "blank": "zulk",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "demonstratives-deze-die-dit-dat.p1",
+          "fr": "Ik neem ___ jas hier.",
+          "en": "deze",
+          "ex": "Ik neem deze jas hier.",
+          "exEn": "I will take this coat here.",
+          "options": [
+            "dit",
+            "dat",
+            "zulke"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “I will take this coat here.”: Ik neem ___ jas hier."
+        },
+        {
+          "id": "demonstratives-deze-die-dit-dat.p2",
+          "fr": "Verkopen jullie ook ___ glazen?",
+          "en": "zulke",
+          "ex": "Verkopen jullie ook zulke glazen?",
+          "exEn": "Do you also sell glasses like those?",
+          "options": [
+            "zo'n",
+            "dit",
+            "zulk"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “Do you also sell glasses like those?”: Verkopen jullie ook ___ glazen?"
+        },
+        {
+          "id": "demonstratives-deze-die-dit-dat.p3",
+          "fr": "Mag ik ___ kleine bord daar bij het raam?",
+          "en": "dat",
+          "ex": "Mag ik dat kleine bord daar bij het raam?",
+          "exEn": "May I have that small plate there by the window?",
+          "options": [
+            "dit",
+            "deze",
+            "die"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “May I have that small plate there by the window?”: Mag ik ___ kleine bord daar bij het raam?"
+        }
+      ]
+    },
+    {
+      "id": "pronoun-reference-by-gender",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "When referring back to a thing, Dutch often uses die for a singular de-word and dat for a singular het-word. Het also refers back to a het-word. In Belgian Dutch regional gender knowledge can support hij or zij for things. Follow the noun and the variety you hear.",
+        "examples": [
+          {
+            "fr": "De lamp? Die staat naast je bed.",
+            "en": "The lamp? It is next to your bed.",
+            "note": "When referring back to a thing, Dutch often uses die for a singular de-word and dat for a singular het-word. Het also refers back to a het-word. In Belgian Dutch regional gender knowledge can support hij or zij for things. Follow the noun and the variety you hear."
+          },
+          {
+            "fr": "Het boek? Dat ligt nog in de auto.",
+            "en": "The book? It is still in the car.",
+            "note": "When referring back to a thing, Dutch often uses die for a singular de-word and dat for a singular het-word. Het also refers back to a het-word. In Belgian Dutch regional gender knowledge can support hij or zij for things. Follow the noun and the variety you hear."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "De glazen? Die staan op het blad.",
+            "en": "The glasses? They are on the tray.",
+            "note": "A plural takes die, even though the singular is het glas."
+          }
+        ],
+        "commonMistake": "Do not assume every thing takes het merely because English calls it “it”. A plural group can take die even if each item is a het-word."
+      },
+      "items": [
+        {
+          "id": "pronoun-reference-by-gender.1",
+          "fr": "De lamp? Die staat naast je bed.",
+          "en": "The lamp? It is next to your bed.",
+          "note": "When referring back to a thing, Dutch often uses die for a singular de-word and dat for a singular het-word. Het also refers back to a het-word. In Belgian Dutch regional gender knowledge can support hij or zij for things. Follow the noun and the variety you hear.",
+          "ex": "De lamp? Die staat naast je bed.",
+          "exEn": "The lamp? It is next to your bed.",
+          "blank": "Die",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "pronoun-reference-by-gender.2",
+          "fr": "Het boek? Dat ligt nog in de auto.",
+          "en": "The book? It is still in the car.",
+          "note": "When referring back to a thing, Dutch often uses die for a singular de-word and dat for a singular het-word. Het also refers back to a het-word. In Belgian Dutch regional gender knowledge can support hij or zij for things. Follow the noun and the variety you hear.",
+          "ex": "Het boek? Dat ligt nog in de auto.",
+          "exEn": "The book? It is still in the car.",
+          "blank": "Dat",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "pronoun-reference-by-gender.3",
+          "fr": "De glazen? Die staan op het blad.",
+          "en": "The glasses? They are on the tray.",
+          "note": "A plural takes die, even though the singular is het glas.",
+          "ex": "De glazen? Die staan op het blad.",
+          "exEn": "The glasses? They are on the tray.",
+          "blank": "Die",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "pronoun-reference-by-gender.4",
+          "fr": "Waar is het brood? Het zit in je tas.",
+          "en": "Where is the bread? It is in your bag.",
+          "note": "When referring back to a thing, Dutch often uses die for a singular de-word and dat for a singular het-word. Het also refers back to a het-word. In Belgian Dutch regional gender knowledge can support hij or zij for things. Follow the noun and the variety you hear.",
+          "ex": "Waar is het brood? Het zit in je tas.",
+          "exEn": "Where is the bread? It is in your bag.",
+          "blank": "Het",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "pronoun-reference-by-gender.5",
+          "fr": "De trein? Die is net vertrokken.",
+          "en": "The train? It just left.",
+          "note": "When referring back to a thing, Dutch often uses die for a singular de-word and dat for a singular het-word. Het also refers back to a het-word. In Belgian Dutch regional gender knowledge can support hij or zij for things. Follow the noun and the variety you hear.",
+          "ex": "De trein? Die is net vertrokken.",
+          "exEn": "The train? It just left.",
+          "blank": "Die",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "pronoun-reference-by-gender.6",
+          "fr": "Het mes? Dat heb ik net afgewassen.",
+          "en": "The knife? I just washed it.",
+          "note": "When referring back to a thing, Dutch often uses die for a singular de-word and dat for a singular het-word. Het also refers back to a het-word. In Belgian Dutch regional gender knowledge can support hij or zij for things. Follow the noun and the variety you hear.",
+          "ex": "Het mes? Dat heb ik net afgewassen.",
+          "exEn": "The knife? I just washed it.",
+          "blank": "Dat",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "pronoun-reference-by-gender.7",
+          "fr": "De foto? Die wil mijn zus graag hebben.",
+          "en": "The photo? My sister would like to have it.",
+          "note": "When referring back to a thing, Dutch often uses die for a singular de-word and dat for a singular het-word. Het also refers back to a het-word. In Belgian Dutch regional gender knowledge can support hij or zij for things. Follow the noun and the variety you hear.",
+          "ex": "De foto? Die wil mijn zus graag hebben.",
+          "exEn": "The photo? My sister would like to have it.",
+          "blank": "Die",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "pronoun-reference-by-gender.8",
+          "fr": "Het kind slaapt nog. Maak het niet wakker.",
+          "en": "The child is still sleeping. Do not wake the child up.",
+          "note": "When referring back to a thing, Dutch often uses die for a singular de-word and dat for a singular het-word. Het also refers back to a het-word. In Belgian Dutch regional gender knowledge can support hij or zij for things. Follow the noun and the variety you hear.",
+          "ex": "Het kind slaapt nog. Maak het niet wakker.",
+          "exEn": "The child is still sleeping. Do not wake the child up.",
+          "blank": "het",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "pronoun-reference-by-gender.9",
+          "fr": "De tafels? Die blijven in het lokaal.",
+          "en": "The tables? They are staying in the classroom.",
+          "note": "When referring back to a thing, Dutch often uses die for a singular de-word and dat for a singular het-word. Het also refers back to a het-word. In Belgian Dutch regional gender knowledge can support hij or zij for things. Follow the noun and the variety you hear.",
+          "ex": "De tafels? Die blijven in het lokaal.",
+          "exEn": "The tables? They are staying in the classroom.",
+          "blank": "Die",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "pronoun-reference-by-gender.10",
+          "fr": "Ons water is koud. Het komt uit de put.",
+          "en": "Our water is cold. It comes from the well.",
+          "note": "When referring back to a thing, Dutch often uses die for a singular de-word and dat for a singular het-word. Het also refers back to a het-word. In Belgian Dutch regional gender knowledge can support hij or zij for things. Follow the noun and the variety you hear.",
+          "ex": "Ons water is koud. Het komt uit de put.",
+          "exEn": "Our water is cold. It comes from the well.",
+          "blank": "Het",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "pronoun-reference-by-gender.p1",
+          "fr": "Het boek? ___ ligt nog in de auto.",
+          "en": "Dat",
+          "ex": "Het boek? Dat ligt nog in de auto.",
+          "exEn": "The book? It is still in the car.",
+          "options": [
+            "Die",
+            "Deze",
+            "Zulke"
+          ],
+          "mode": "recognition",
+          "ask": "Which pointing pronoun refers back to this singular het-word?"
+        },
+        {
+          "id": "pronoun-reference-by-gender.p2",
+          "fr": "De foto? ___ wil mijn zus graag hebben.",
+          "en": "Die",
+          "ex": "De foto? Die wil mijn zus graag hebben.",
+          "exEn": "The photo? My sister would like to have it.",
+          "options": [
+            "Dat",
+            "Het",
+            "Dit"
+          ],
+          "mode": "recognition",
+          "ask": "Which pointing pronoun refers back to the de-word when you mean “that one”?"
+        },
+        {
+          "id": "pronoun-reference-by-gender.p3",
+          "fr": "Mijn horloge? Dat ligt op de plank.",
+          "en": "het horloge",
+          "ex": "Mijn horloge? Dat ligt op de plank.",
+          "exEn": "My watch? It is on the shelf.",
+          "options": [
+            "de plank",
+            "de kast",
+            "het raam"
+          ],
+          "mode": "recognition",
+          "ask": "Which noun does Dat refer back to?"
+        }
+      ]
+    },
+    {
+      "id": "om-te-infinitive",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "Describe a purpose with om plus an infinitive with te. Other verbs, such as proberen and beginnen, can introduce an infinitive with te directly. With a separable verb, te goes between the particle and the verb, as in op te halen.",
+        "examples": [
+          {
+            "fr": "Ik ga naar buiten om frisse lucht te halen.",
+            "en": "I go outside to get some fresh air.",
+            "note": "Describe a purpose with om plus an infinitive with te. Other verbs, such as proberen and beginnen, can introduce an infinitive with te directly. With a separable verb, te goes between the particle and the verb, as in op te halen."
+          },
+          {
+            "fr": "Hij probeert vroeg te slapen.",
+            "en": "He tries to sleep early.",
+            "note": "Describe a purpose with om plus an infinitive with te. Other verbs, such as proberen and beginnen, can introduce an infinitive with te directly. With a separable verb, te goes between the particle and the verb, as in op te halen."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "We gaan naar school om Noor op te halen.",
+            "en": "We are going to school to pick up Noor.",
+            "note": "The particle op comes before te."
+          }
+        ],
+        "commonMistake": "Do not put te before the whole separable infinitive when the parts split. “To pick up” is op te halen in this construction."
+      },
+      "items": [
+        {
+          "id": "om-te-infinitive.1",
+          "fr": "Ik ga naar buiten om frisse lucht te halen.",
+          "en": "I go outside to get some fresh air.",
+          "note": "Describe a purpose with om plus an infinitive with te. Other verbs, such as proberen and beginnen, can introduce an infinitive with te directly. With a separable verb, te goes between the particle and the verb, as in op te halen.",
+          "ex": "Ik ga naar buiten om frisse lucht te halen.",
+          "exEn": "I go outside to get some fresh air.",
+          "blank": "om",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "om-te-infinitive.2",
+          "fr": "Hij probeert vroeg te slapen.",
+          "en": "He tries to sleep early.",
+          "note": "Describe a purpose with om plus an infinitive with te. Other verbs, such as proberen and beginnen, can introduce an infinitive with te directly. With a separable verb, te goes between the particle and the verb, as in op te halen.",
+          "ex": "Hij probeert vroeg te slapen.",
+          "exEn": "He tries to sleep early.",
+          "blank": "te",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "om-te-infinitive.3",
+          "fr": "We gaan naar school om Noor op te halen.",
+          "en": "We are going to school to pick up Noor.",
+          "note": "The particle op comes before te.",
+          "ex": "We gaan naar school om Noor op te halen.",
+          "exEn": "We are going to school to pick up Noor.",
+          "blank": "op te halen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "om-te-infinitive.4",
+          "fr": "Ik vergeet soms de deur te sluiten.",
+          "en": "I sometimes forget to close the door.",
+          "note": "Describe a purpose with om plus an infinitive with te. Other verbs, such as proberen and beginnen, can introduce an infinitive with te directly. With a separable verb, te goes between the particle and the verb, as in op te halen.",
+          "ex": "Ik vergeet soms de deur te sluiten.",
+          "exEn": "I sometimes forget to close the door.",
+          "blank": "te sluiten",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "om-te-infinitive.5",
+          "fr": "Ze begint zacht te zingen.",
+          "en": "She starts singing softly.",
+          "note": "Describe a purpose with om plus an infinitive with te. Other verbs, such as proberen and beginnen, can introduce an infinitive with te directly. With a separable verb, te goes between the particle and the verb, as in op te halen.",
+          "ex": "Ze begint zacht te zingen.",
+          "exEn": "She starts singing softly.",
+          "blank": "te zingen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "om-te-infinitive.6",
+          "fr": "We sparen om een fiets te kopen.",
+          "en": "We are saving to buy a bike.",
+          "note": "Describe a purpose with om plus an infinitive with te. Other verbs, such as proberen and beginnen, can introduce an infinitive with te directly. With a separable verb, te goes between the particle and the verb, as in op te halen.",
+          "ex": "We sparen om een fiets te kopen.",
+          "exEn": "We are saving to buy a bike.",
+          "blank": "te kopen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "om-te-infinitive.7",
+          "fr": "Ik bel je om iets af te spreken.",
+          "en": "I am calling to arrange something with you.",
+          "note": "Describe a purpose with om plus an infinitive with te. Other verbs, such as proberen and beginnen, can introduce an infinitive with te directly. With a separable verb, te goes between the particle and the verb, as in op te halen.",
+          "ex": "Ik bel je om iets af te spreken.",
+          "exEn": "I am calling to arrange something with you.",
+          "blank": "af te spreken",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "om-te-infinitive.8",
+          "fr": "Hij stopt om een kaart te lezen.",
+          "en": "He stops to read a map.",
+          "note": "Describe a purpose with om plus an infinitive with te. Other verbs, such as proberen and beginnen, can introduce an infinitive with te directly. With a separable verb, te goes between the particle and the verb, as in op te halen.",
+          "ex": "Hij stopt om een kaart te lezen.",
+          "exEn": "He stops to read a map.",
+          "blank": "te lezen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "om-te-infinitive.9",
+          "fr": "Ik probeer mijn naam duidelijk te schrijven.",
+          "en": "I try to write my name clearly.",
+          "note": "Describe a purpose with om plus an infinitive with te. Other verbs, such as proberen and beginnen, can introduce an infinitive with te directly. With a separable verb, te goes between the particle and the verb, as in op te halen.",
+          "ex": "Ik probeer mijn naam duidelijk te schrijven.",
+          "exEn": "I try to write my name clearly.",
+          "blank": "te schrijven",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "om-te-infinitive.10",
+          "fr": "Zij staat op om het raam te openen.",
+          "en": "She gets up to open the window.",
+          "note": "Describe a purpose with om plus an infinitive with te. Other verbs, such as proberen and beginnen, can introduce an infinitive with te directly. With a separable verb, te goes between the particle and the verb, as in op te halen.",
+          "ex": "Zij staat op om het raam te openen.",
+          "exEn": "She gets up to open the window.",
+          "blank": "te openen",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "om-te-infinitive.p1",
+          "fr": "We gaan naar school om Noor ___.",
+          "en": "op te halen",
+          "ex": "We gaan naar school om Noor op te halen.",
+          "exEn": "We are going to school to pick up Noor.",
+          "options": [
+            "te ophalen",
+            "op haalt",
+            "haalt op"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “We are going to school to pick up Noor.”: We gaan naar school om Noor ___."
+        },
+        {
+          "id": "om-te-infinitive.p2",
+          "fr": "Ik bel je om iets ___.",
+          "en": "af te spreken",
+          "ex": "Ik bel je om iets af te spreken.",
+          "exEn": "I am calling to arrange something with you.",
+          "options": [
+            "te afspreken",
+            "af spreekt",
+            "spreekt af"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “I am calling to arrange something with you.”: Ik bel je om iets ___."
+        },
+        {
+          "id": "om-te-infinitive.p3",
+          "fr": "We blijven binnen om warm ___.",
+          "en": "te blijven",
+          "ex": "We blijven binnen om warm te blijven.",
+          "exEn": "We stay indoors to keep warm.",
+          "options": [
+            "blijft",
+            "gebleven",
+            "om blijft"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “We stay indoors to keep warm.”: We blijven binnen om warm ___."
+        }
+      ]
+    },
+    {
+      "id": "aan-het-progressive",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "Use a form of zijn with aan het and an infinitive for an activity happening now. A posture verb can add how the activity happens, as in zit te lezen or staat te wachten. The simple present can also describe ongoing action.",
+        "examples": [
+          {
+            "fr": "Wat doe je? Ik ben aan het koken.",
+            "en": "What are you doing? I am cooking.",
+            "note": "Use a form of zijn with aan het and an infinitive for an activity happening now. A posture verb can add how the activity happens, as in zit te lezen or staat te wachten. The simple present can also describe ongoing action."
+          },
+          {
+            "fr": "De kinderen zijn aan het tekenen.",
+            "en": "The children are drawing.",
+            "note": "Use a form of zijn with aan het and an infinitive for an activity happening now. A posture verb can add how the activity happens, as in zit te lezen or staat te wachten. The simple present can also describe ongoing action."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Hij zit te lezen op het balkon.",
+            "en": "He is sitting and reading on the balcony.",
+            "note": "The posture verb zitten takes te before the second verb."
+          }
+        ],
+        "commonMistake": "After aan het, keep the infinitive. Do not copy the English -ing pattern by using a past participle."
+      },
+      "items": [
+        {
+          "id": "aan-het-progressive.1",
+          "fr": "Wat doe je? Ik ben aan het koken.",
+          "en": "What are you doing? I am cooking.",
+          "note": "Use a form of zijn with aan het and an infinitive for an activity happening now. A posture verb can add how the activity happens, as in zit te lezen or staat te wachten. The simple present can also describe ongoing action.",
+          "ex": "Wat doe je? Ik ben aan het koken.",
+          "exEn": "What are you doing? I am cooking.",
+          "blank": "aan het",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "aan-het-progressive.2",
+          "fr": "De kinderen zijn aan het tekenen.",
+          "en": "The children are drawing.",
+          "note": "Use a form of zijn with aan het and an infinitive for an activity happening now. A posture verb can add how the activity happens, as in zit te lezen or staat te wachten. The simple present can also describe ongoing action.",
+          "ex": "De kinderen zijn aan het tekenen.",
+          "exEn": "The children are drawing.",
+          "blank": "tekenen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "aan-het-progressive.3",
+          "fr": "Hij zit te lezen op het balkon.",
+          "en": "He is sitting and reading on the balcony.",
+          "note": "The posture verb zitten takes te before the second verb.",
+          "ex": "Hij zit te lezen op het balkon.",
+          "exEn": "He is sitting and reading on the balcony.",
+          "blank": "te",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "aan-het-progressive.4",
+          "fr": "De kat ligt te slapen op de bank.",
+          "en": "The cat is lying asleep on the sofa.",
+          "note": "Use a form of zijn with aan het and an infinitive for an activity happening now. A posture verb can add how the activity happens, as in zit te lezen or staat te wachten. The simple present can also describe ongoing action.",
+          "ex": "De kat ligt te slapen op de bank.",
+          "exEn": "The cat is lying asleep on the sofa.",
+          "blank": "slapen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "aan-het-progressive.5",
+          "fr": "Ik sta te wachten op de tram.",
+          "en": "I am standing waiting for the tram.",
+          "note": "Use a form of zijn with aan het and an infinitive for an activity happening now. A posture verb can add how the activity happens, as in zit te lezen or staat te wachten. The simple present can also describe ongoing action.",
+          "ex": "Ik sta te wachten op de tram.",
+          "exEn": "I am standing waiting for the tram.",
+          "blank": "wachten",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "aan-het-progressive.6",
+          "fr": "Ze is aan het bellen met haar vader.",
+          "en": "She is talking to her father on the phone.",
+          "note": "Use a form of zijn with aan het and an infinitive for an activity happening now. A posture verb can add how the activity happens, as in zit te lezen or staat te wachten. The simple present can also describe ongoing action.",
+          "ex": "Ze is aan het bellen met haar vader.",
+          "exEn": "She is talking to her father on the phone.",
+          "blank": "bellen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "aan-het-progressive.7",
+          "fr": "We zijn aan het inpakken voor de reis.",
+          "en": "We are packing for the trip.",
+          "note": "Use a form of zijn with aan het and an infinitive for an activity happening now. A posture verb can add how the activity happens, as in zit te lezen or staat te wachten. The simple present can also describe ongoing action.",
+          "ex": "We zijn aan het inpakken voor de reis.",
+          "exEn": "We are packing for the trip.",
+          "blank": "inpakken",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "aan-het-progressive.8",
+          "fr": "De buren zijn aan het verhuizen.",
+          "en": "The neighbours are moving house.",
+          "note": "Use a form of zijn with aan het and an infinitive for an activity happening now. A posture verb can add how the activity happens, as in zit te lezen or staat te wachten. The simple present can also describe ongoing action.",
+          "ex": "De buren zijn aan het verhuizen.",
+          "exEn": "The neighbours are moving house.",
+          "blank": "verhuizen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "aan-het-progressive.9",
+          "fr": "Ik ben niet aan het werken; ik lees de krant.",
+          "en": "I am not working; I am reading the newspaper.",
+          "note": "Use a form of zijn with aan het and an infinitive for an activity happening now. A posture verb can add how the activity happens, as in zit te lezen or staat te wachten. The simple present can also describe ongoing action.",
+          "ex": "Ik ben niet aan het werken; ik lees de krant.",
+          "exEn": "I am not working; I am reading the newspaper.",
+          "blank": "werken",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "aan-het-progressive.10",
+          "fr": "Jullie zitten te praten in de keuken.",
+          "en": "You are sitting chatting in the kitchen.",
+          "note": "Use a form of zijn with aan het and an infinitive for an activity happening now. A posture verb can add how the activity happens, as in zit te lezen or staat te wachten. The simple present can also describe ongoing action.",
+          "ex": "Jullie zitten te praten in de keuken.",
+          "exEn": "You are sitting chatting in the kitchen.",
+          "blank": "praten",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "aan-het-progressive.p1",
+          "fr": "De kinderen zijn aan het ___.",
+          "en": "tekenen",
+          "ex": "De kinderen zijn aan het tekenen.",
+          "exEn": "The children are drawing.",
+          "options": [
+            "tekent",
+            "getekend",
+            "teken"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “The children are drawing.”: De kinderen zijn aan het ___."
+        },
+        {
+          "id": "aan-het-progressive.p2",
+          "fr": "Hij zit ___ lezen op het balkon.",
+          "en": "te",
+          "ex": "Hij zit te lezen op het balkon.",
+          "exEn": "He is sitting and reading on the balcony.",
+          "options": [
+            "het",
+            "om",
+            "naar"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “He is sitting and reading on the balcony.”: Hij zit ___ lezen op het balkon."
+        },
+        {
+          "id": "aan-het-progressive.p3",
+          "fr": "Oma is aan het ___.",
+          "en": "naaien",
+          "ex": "Oma is aan het naaien.",
+          "exEn": "Grandma is sewing.",
+          "options": [
+            "naait",
+            "genaaid",
+            "naai"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “Grandma is sewing.”: Oma is aan het ___."
+        }
+      ]
+    },
+    {
+      "id": "er-basic-uses",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "Unstressed er can refer to a known place. After a number it can stand in for a countable noun already mentioned, as in ik heb er twee. At the start of a sentence er can also introduce the existence of a new person or thing.",
+        "examples": [
+          {
+            "fr": "Mijn oom woont in Gent. Hij werkt er ook.",
+            "en": "My uncle lives in Ghent. He works there too.",
+            "note": "Unstressed er can refer to a known place. After a number it can stand in for a countable noun already mentioned, as in ik heb er twee. At the start of a sentence er can also introduce the existence of a new person or thing."
+          },
+          {
+            "fr": "Wil je appels? Ik heb er vier.",
+            "en": "Would you like apples? I have four of them.",
+            "note": "Unstressed er can refer to a known place. After a number it can stand in for a countable noun already mentioned, as in ik heb er twee. At the start of a sentence er can also introduce the existence of a new person or thing."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Er ligt een sleutel op de stoep.",
+            "en": "There is a key lying on the pavement.",
+            "note": "This er introduces a new object."
+          }
+        ],
+        "commonMistake": "Do not translate every er as a stressed “over there”. In hoeveel heb je er, it represents the things being counted."
+      },
+      "items": [
+        {
+          "id": "er-basic-uses.1",
+          "fr": "Mijn oom woont in Gent. Hij werkt er ook.",
+          "en": "My uncle lives in Ghent. He works there too.",
+          "note": "Unstressed er can refer to a known place. After a number it can stand in for a countable noun already mentioned, as in ik heb er twee. At the start of a sentence er can also introduce the existence of a new person or thing.",
+          "ex": "Mijn oom woont in Gent. Hij werkt er ook.",
+          "exEn": "My uncle lives in Ghent. He works there too.",
+          "blank": "er",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "er-basic-uses.2",
+          "fr": "Wil je appels? Ik heb er vier.",
+          "en": "Would you like apples? I have four of them.",
+          "note": "Unstressed er can refer to a known place. After a number it can stand in for a countable noun already mentioned, as in ik heb er twee. At the start of a sentence er can also introduce the existence of a new person or thing.",
+          "ex": "Wil je appels? Ik heb er vier.",
+          "exEn": "Would you like apples? I have four of them.",
+          "blank": "er",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "er-basic-uses.3",
+          "fr": "Er ligt een sleutel op de stoep.",
+          "en": "There is a key lying on the pavement.",
+          "note": "This er introduces a new object.",
+          "ex": "Er ligt een sleutel op de stoep.",
+          "exEn": "There is a key lying on the pavement.",
+          "blank": "Er",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "er-basic-uses.4",
+          "fr": "Ik ken die winkel. Ik kom er vaak.",
+          "en": "I know that shop. I go there often.",
+          "note": "Unstressed er can refer to a known place. After a number it can stand in for a countable noun already mentioned, as in ik heb er twee. At the start of a sentence er can also introduce the existence of a new person or thing.",
+          "ex": "Ik ken die winkel. Ik kom er vaak.",
+          "exEn": "I know that shop. I go there often.",
+          "blank": "er",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "er-basic-uses.5",
+          "fr": "Hoeveel pennen heb je? Ik heb er één.",
+          "en": "How many pens do you have? I have one.",
+          "note": "Unstressed er can refer to a known place. After a number it can stand in for a countable noun already mentioned, as in ik heb er twee. At the start of a sentence er can also introduce the existence of a new person or thing.",
+          "ex": "Hoeveel pennen heb je? Ik heb er één.",
+          "exEn": "How many pens do you have? I have one.",
+          "blank": "er",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "er-basic-uses.6",
+          "fr": "De zaal is open; er zijn nog stoelen vrij.",
+          "en": "The hall is open; there are still seats available.",
+          "note": "Unstressed er can refer to a known place. After a number it can stand in for a countable noun already mentioned, as in ik heb er twee. At the start of a sentence er can also introduce the existence of a new person or thing.",
+          "ex": "De zaal is open; er zijn nog stoelen vrij.",
+          "exEn": "The hall is open; there are still seats available.",
+          "blank": "er",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "er-basic-uses.7",
+          "fr": "Wij gaan naar dat meer. Kun je er zwemmen?",
+          "en": "We are going to that lake. Can you swim there?",
+          "note": "Unstressed er can refer to a known place. After a number it can stand in for a countable noun already mentioned, as in ik heb er twee. At the start of a sentence er can also introduce the existence of a new person or thing.",
+          "ex": "Wij gaan naar dat meer. Kun je er zwemmen?",
+          "exEn": "We are going to that lake. Can you swim there?",
+          "blank": "er",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "er-basic-uses.8",
+          "fr": "Mijn zus verzamelt kaarten en heeft er twintig.",
+          "en": "My sister collects cards and has twenty of them.",
+          "note": "Unstressed er can refer to a known place. After a number it can stand in for a countable noun already mentioned, as in ik heb er twee. At the start of a sentence er can also introduce the existence of a new person or thing.",
+          "ex": "Mijn zus verzamelt kaarten en heeft er twintig.",
+          "exEn": "My sister collects cards and has twenty of them.",
+          "blank": "er",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "er-basic-uses.9",
+          "fr": "Er loopt iemand door de gang.",
+          "en": "Someone is walking along the corridor.",
+          "note": "Unstressed er can refer to a known place. After a number it can stand in for a countable noun already mentioned, as in ik heb er twee. At the start of a sentence er can also introduce the existence of a new person or thing.",
+          "ex": "Er loopt iemand door de gang.",
+          "exEn": "Someone is walking along the corridor.",
+          "blank": "Er",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "er-basic-uses.10",
+          "fr": "Is de markt leuk? We zijn er gisteren geweest.",
+          "en": "Is the market nice? We went there yesterday.",
+          "note": "Unstressed er can refer to a known place. After a number it can stand in for a countable noun already mentioned, as in ik heb er twee. At the start of a sentence er can also introduce the existence of a new person or thing.",
+          "ex": "Is de markt leuk? We zijn er gisteren geweest.",
+          "exEn": "Is the market nice? We went there yesterday.",
+          "blank": "er",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "er-basic-uses.p1",
+          "fr": "Wil je appels? Ik heb er vier.",
+          "en": "apples",
+          "ex": "Wil je appels? Ik heb er vier.",
+          "exEn": "Would you like apples? I have four of them.",
+          "options": [
+            "the place where they were bought",
+            "the price",
+            "the person being addressed"
+          ],
+          "mode": "recognition",
+          "ask": "What does er stand for in the reply?"
+        },
+        {
+          "id": "er-basic-uses.p2",
+          "fr": "Ik ken die winkel. Ik kom er vaak.",
+          "en": "to that shop",
+          "ex": "Ik ken die winkel. Ik kom er vaak.",
+          "exEn": "I know that shop. I go there often.",
+          "options": [
+            "to the speaker's house",
+            "to work",
+            "to an unspecified town"
+          ],
+          "mode": "recognition",
+          "ask": "Where does the speaker often go?"
+        },
+        {
+          "id": "er-basic-uses.p3",
+          "fr": "Ze koopt geen broodjes meer; ze heeft er genoeg.",
+          "en": "bread rolls",
+          "ex": "Ze koopt geen broodjes meer; ze heeft er genoeg.",
+          "exEn": "She does not buy any more rolls; she has enough of them.",
+          "options": [
+            "shops",
+            "coins",
+            "shopping bags"
+          ],
+          "mode": "recognition",
+          "ask": "What is she saying she already has enough of?"
+        }
+      ]
+    },
+    {
+      "id": "zullen-offers-and-future",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "Use zal ik for an offer and zullen we for a shared suggestion. With a statement, zullen can promise or predict something. Context also allows a present-tense verb with a future time such as morgen.",
+        "examples": [
+          {
+            "fr": "Zal ik de deur voor je openen?",
+            "en": "Shall I open the door for you?",
+            "note": "Use zal ik for an offer and zullen we for a shared suggestion. With a statement, zullen can promise or predict something. Context also allows a present-tense verb with a future time such as morgen."
+          },
+          {
+            "fr": "Zullen we samen naar huis fietsen?",
+            "en": "Shall we cycle home together?",
+            "note": "Use zal ik for an offer and zullen we for a shared suggestion. With a statement, zullen can promise or predict something. Context also allows a present-tense verb with a future time such as morgen."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ik zal je vanavond bellen, echt waar.",
+            "en": "I will call you tonight, I promise.",
+            "note": "Here the speaker commits to an action."
+          }
+        ],
+        "commonMistake": "Do not interpret every sentence with zal as a promise. The question Zal ik helpen? is an offer that invites a response."
+      },
+      "items": [
+        {
+          "id": "zullen-offers-and-future.1",
+          "fr": "Zal ik de deur voor je openen?",
+          "en": "Shall I open the door for you?",
+          "note": "Use zal ik for an offer and zullen we for a shared suggestion. With a statement, zullen can promise or predict something. Context also allows a present-tense verb with a future time such as morgen.",
+          "ex": "Zal ik de deur voor je openen?",
+          "exEn": "Shall I open the door for you?",
+          "blank": "Zal",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "zullen-offers-and-future.2",
+          "fr": "Zullen we samen naar huis fietsen?",
+          "en": "Shall we cycle home together?",
+          "note": "Use zal ik for an offer and zullen we for a shared suggestion. With a statement, zullen can promise or predict something. Context also allows a present-tense verb with a future time such as morgen.",
+          "ex": "Zullen we samen naar huis fietsen?",
+          "exEn": "Shall we cycle home together?",
+          "blank": "Zullen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "zullen-offers-and-future.3",
+          "fr": "Ik zal je vanavond bellen, echt waar.",
+          "en": "I will call you tonight, I promise.",
+          "note": "Here the speaker commits to an action.",
+          "ex": "Ik zal je vanavond bellen, echt waar.",
+          "exEn": "I will call you tonight, I promise.",
+          "blank": "zal",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "zullen-offers-and-future.4",
+          "fr": "Het zal vannacht wel vriezen.",
+          "en": "It will probably freeze tonight.",
+          "note": "Use zal ik for an offer and zullen we for a shared suggestion. With a statement, zullen can promise or predict something. Context also allows a present-tense verb with a future time such as morgen.",
+          "ex": "Het zal vannacht wel vriezen.",
+          "exEn": "It will probably freeze tonight.",
+          "blank": "zal",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "zullen-offers-and-future.5",
+          "fr": "Zal ik je jas even vasthouden?",
+          "en": "Shall I hold your coat for a moment?",
+          "note": "Use zal ik for an offer and zullen we for a shared suggestion. With a statement, zullen can promise or predict something. Context also allows a present-tense verb with a future time such as morgen.",
+          "ex": "Zal ik je jas even vasthouden?",
+          "exEn": "Shall I hold your coat for a moment?",
+          "blank": "Zal",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "zullen-offers-and-future.6",
+          "fr": "We zullen voorzichtig zijn.",
+          "en": "We will be careful.",
+          "note": "Use zal ik for an offer and zullen we for a shared suggestion. With a statement, zullen can promise or predict something. Context also allows a present-tense verb with a future time such as morgen.",
+          "ex": "We zullen voorzichtig zijn.",
+          "exEn": "We will be careful.",
+          "blank": "zullen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "zullen-offers-and-future.7",
+          "fr": "Zullen we de trein van negen uur nemen?",
+          "en": "Shall we take the nine o'clock train?",
+          "note": "Use zal ik for an offer and zullen we for a shared suggestion. With a statement, zullen can promise or predict something. Context also allows a present-tense verb with a future time such as morgen.",
+          "ex": "Zullen we de trein van negen uur nemen?",
+          "exEn": "Shall we take the nine o'clock train?",
+          "blank": "Zullen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "zullen-offers-and-future.8",
+          "fr": "Dat zal de post zijn.",
+          "en": "That is probably the mail.",
+          "note": "Use zal ik for an offer and zullen we for a shared suggestion. With a statement, zullen can promise or predict something. Context also allows a present-tense verb with a future time such as morgen.",
+          "ex": "Dat zal de post zijn.",
+          "exEn": "That is probably the mail.",
+          "blank": "zal",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "zullen-offers-and-future.9",
+          "fr": "Ik zal de sleutel terugbrengen.",
+          "en": "I will return the key.",
+          "note": "Use zal ik for an offer and zullen we for a shared suggestion. With a statement, zullen can promise or predict something. Context also allows a present-tense verb with a future time such as morgen.",
+          "ex": "Ik zal de sleutel terugbrengen.",
+          "exEn": "I will return the key.",
+          "blank": "zal",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "zullen-offers-and-future.10",
+          "fr": "Wie zal de wedstrijd winnen?",
+          "en": "Who will win the match?",
+          "note": "Use zal ik for an offer and zullen we for a shared suggestion. With a statement, zullen can promise or predict something. Context also allows a present-tense verb with a future time such as morgen.",
+          "ex": "Wie zal de wedstrijd winnen?",
+          "exEn": "Who will win the match?",
+          "blank": "zal",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "zullen-offers-and-future.p1",
+          "fr": "Zal ik de deur voor je openen?",
+          "en": "offering to open the door",
+          "ex": "Zal ik de deur voor je openen?",
+          "exEn": "Shall I open the door for you?",
+          "options": [
+            "ordering someone to close the door",
+            "asking who locked the door",
+            "describing a habit"
+          ],
+          "mode": "recognition",
+          "ask": "What is the speaker doing?"
+        },
+        {
+          "id": "zullen-offers-and-future.p2",
+          "fr": "Het zal vannacht wel vriezen.",
+          "en": "a prediction about the weather",
+          "ex": "Het zal vannacht wel vriezen.",
+          "exEn": "It will probably freeze tonight.",
+          "options": [
+            "an invitation to go outside",
+            "a promise to make ice",
+            "a report about yesterday"
+          ],
+          "mode": "recognition",
+          "ask": "What is being expressed?"
+        },
+        {
+          "id": "zullen-offers-and-future.p3",
+          "fr": "Zullen we de tafel bij het raam kiezen?",
+          "en": "Ja, laten we daar gaan zitten.",
+          "ex": "Zullen we de tafel bij het raam kiezen?",
+          "exEn": "Shall we choose the table by the window?",
+          "options": [
+            "Nee, liever bij de deur.",
+            "Nee, ik wil buiten zitten.",
+            "Zullen we eerst buiten kijken?"
+          ],
+          "mode": "recognition",
+          "ask": "Which response accepts this suggestion?"
+        }
+      ]
     }
   ]
 }

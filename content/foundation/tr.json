@@ -154,7 +154,7 @@
           "ex": "Teyzem geldi. O evde.",
           "exEn": "My aunt has arrived. She is at home.",
           "mode": "recognition",
-          "ask": "Choose the pronoun for my aunt."
+          "ask": "Choose the pronoun for my aunt. Teyzem geldi. ___ evde."
         },
         {
           "id": "no-gender-and-o.p2",
@@ -168,7 +168,7 @@
           "ex": "Amcam hasta. O yatıyor.",
           "exEn": "My uncle is ill. He is lying down.",
           "mode": "recognition",
-          "ask": "Which pronoun refers to my uncle?"
+          "ask": "Which pronoun refers to my uncle? Amcam hasta. ___ yatıyor."
         },
         {
           "id": "no-gender-and-o.p3",
@@ -182,7 +182,7 @@
           "ex": "Kardeşlerim mutlu. Onlar burada.",
           "exEn": "My siblings are happy. They are here.",
           "mode": "recognition",
-          "ask": "Which pronoun refers to all my siblings?"
+          "ask": "Which pronoun refers to all my siblings? Kardeşlerim mutlu. ___ burada."
         }
       ]
     },
@@ -338,7 +338,7 @@
           "ex": "Mavi bir kalem aldım.",
           "exEn": "I bought a blue pen.",
           "mode": "recognition",
-          "ask": "Choose the usual noun phrase for a blue pen."
+          "ask": "Choose the usual noun phrase for a blue pen. ___ aldım."
         },
         {
           "id": "no-definite-article-bir.p2",
@@ -352,7 +352,7 @@
           "ex": "Boş bir oda var.",
           "exEn": "There is an empty room.",
           "mode": "recognition",
-          "ask": "Which phrase introduces an empty room?"
+          "ask": "Which phrase introduces an empty room? ___ var."
         },
         {
           "id": "no-definite-article-bir.p3",
@@ -366,7 +366,7 @@
           "ex": "Otobüs burada.",
           "exEn": "The bus is here.",
           "mode": "recognition",
-          "ask": "You are waiting for a known bus. What does this sentence mean?"
+          "ask": "You are waiting for a known bus. What does this sentence mean? Otobüs burada."
         }
       ]
     },
@@ -522,7 +522,7 @@
           "ex": "Yürüyoruz.",
           "exEn": "We are walking.",
           "mode": "recognition",
-          "ask": "Who is walking?"
+          "ask": "Who is walking? Yürüyoruz."
         },
         {
           "id": "personal-pronouns-and-drop.p2",
@@ -536,7 +536,7 @@
           "ex": "Eve geliyorum.",
           "exEn": "I am coming home.",
           "mode": "recognition",
-          "ask": "Who is coming home?"
+          "ask": "Who is coming home? Eve geliyorum."
         },
         {
           "id": "personal-pronouns-and-drop.p3",
@@ -550,7 +550,7 @@
           "ex": "Çalışıyorsun.",
           "exEn": "You are working.",
           "mode": "recognition",
-          "ask": "Who is working?"
+          "ask": "Who is working? Çalışıyorsun."
         }
       ]
     },
@@ -706,7 +706,7 @@
           "ex": "Bu köprüler yeni.",
           "exEn": "These bridges are new.",
           "mode": "recognition",
-          "ask": "Choose the plural of köprü."
+          "ask": "Choose the plural of köprü. Köprü + çoğul: ___."
         },
         {
           "id": "e-type-vowel-harmony.p2",
@@ -720,7 +720,7 @@
           "ex": "Okullar bugün açık.",
           "exEn": "The schools are open today.",
           "mode": "recognition",
-          "ask": "Choose the plural of okul."
+          "ask": "Choose the plural of okul. Okul + çoğul: ___."
         },
         {
           "id": "e-type-vowel-harmony.p3",
@@ -734,7 +734,7 @@
           "ex": "Şehirler çok farklı.",
           "exEn": "The cities are very different.",
           "mode": "recognition",
-          "ask": "Choose the plural of şehir."
+          "ask": "Choose the plural of şehir. Şehir + çoğul: ___."
         }
       ]
     },
@@ -890,7 +890,7 @@
           "ex": "Sesim çok kısık.",
           "exEn": "My voice is very hoarse.",
           "mode": "recognition",
-          "ask": "Which word means my voice?"
+          "ask": "Which word means my voice? Ses + ben: benim ___."
         },
         {
           "id": "i-type-vowel-harmony.p2",
@@ -904,7 +904,7 @@
           "ex": "Yolum uzun.",
           "exEn": "I have a long way to go.",
           "mode": "recognition",
-          "ask": "Which word means my road?"
+          "ask": "Which word means my road? Yol + ben: benim ___."
         },
         {
           "id": "i-type-vowel-harmony.p3",
@@ -918,7 +918,7 @@
           "ex": "Gülüm açtı.",
           "exEn": "My rose bloomed.",
           "mode": "recognition",
-          "ask": "Choose the form for my rose as the subject."
+          "ask": "Choose the form for my rose as the subject. Gül + ben: benim ___."
         }
       ]
     },
@@ -1074,7 +1074,7 @@
           "ex": "Yurtta kalıyorum.",
           "exEn": "I am staying in a dormitory.",
           "mode": "recognition",
-          "ask": "Choose the form meaning in the dormitory."
+          "ask": "Choose the form meaning in the dormitory. Yurt + yer: ___."
         },
         {
           "id": "suffix-consonant-alternation.p2",
@@ -1088,7 +1088,7 @@
           "ex": "Markette sıra var.",
           "exEn": "There is a line at the market.",
           "mode": "recognition",
-          "ask": "Choose the form meaning at the market."
+          "ask": "Choose the form meaning at the market. Market + yer: ___."
         },
         {
           "id": "suffix-consonant-alternation.p3",
@@ -1102,7 +1102,7 @@
           "ex": "Okulda ders var.",
           "exEn": "There is class at school.",
           "mode": "recognition",
-          "ask": "Choose the form meaning at school."
+          "ask": "Choose the form meaning at school. Okul + yer: ___."
         }
       ]
     },
@@ -1258,7 +1258,7 @@
           "ex": "Masayı aldım.",
           "exEn": "I took the table.",
           "mode": "recognition",
-          "ask": "Choose the direct object meaning the table."
+          "ask": "Choose the direct object meaning the table. Sandalyeyi değil, ___ aldım. (masa)"
         },
         {
           "id": "buffer-consonants.p2",
@@ -1272,7 +1272,7 @@
           "ex": "Ece'nin annesi burada.",
           "exEn": "Ece's mother is here.",
           "mode": "recognition",
-          "ask": "Choose the form for Ece's mother."
+          "ask": "Choose the form for Ece's mother. Ece'nin ___ burada. (anne)"
         },
         {
           "id": "buffer-consonants.p3",
@@ -1286,7 +1286,7 @@
           "ex": "Can kendi arabasına bindi.",
           "exEn": "Can got into his own car.",
           "mode": "recognition",
-          "ask": "Which form gives the destination after bindi?"
+          "ask": "Which form gives the destination after bindi? Can kendi ___ bindi. (araba)"
         }
       ]
     },
@@ -1408,12 +1408,12 @@
         },
         {
           "id": "consonant-softening.9",
-          "fr": "Kağıdı katladım.",
+          "fr": "Kâğıdı katladım.",
           "en": "I folded the paper.",
-          "ex": "Kağıdı katladım.",
+          "ex": "Kâğıdı katladım.",
           "exEn": "I folded the paper.",
-          "blank": "Kağıdı",
-          "note": "Kağıt changes t to d before -ı.",
+          "blank": "Kâğıdı",
+          "note": "Kâğıt changes t to d before -ı.",
           "testable": true,
           "alts": []
         },
@@ -1442,7 +1442,7 @@
           "ex": "Kuşun kanadı küçük.",
           "exEn": "The bird's wing is small.",
           "mode": "recognition",
-          "ask": "Choose the form for its wing."
+          "ask": "Choose the form for its wing. Kanat + ı: ___."
         },
         {
           "id": "consonant-softening.p2",
@@ -1456,7 +1456,7 @@
           "ex": "Ağzım kuru.",
           "exEn": "My mouth is dry.",
           "mode": "recognition",
-          "ask": "Choose the form for my mouth."
+          "ask": "Choose the form for my mouth. Ağız + ım: ___."
         },
         {
           "id": "consonant-softening.p3",
@@ -1470,7 +1470,7 @@
           "ex": "Rengi çok koyu.",
           "exEn": "Its color is very dark.",
           "mode": "recognition",
-          "ask": "Choose the form for its color."
+          "ask": "Choose the form for its color. Renk + i: ___."
         }
       ]
     },
@@ -1626,7 +1626,7 @@
           "ex": "Ben mutluyum.",
           "exEn": "I am happy.",
           "mode": "recognition",
-          "ask": "Choose the ending for I."
+          "ask": "Choose the ending for I. Ben ___. (mutlu)"
         },
         {
           "id": "personal-endings-copula.p2",
@@ -1640,7 +1640,7 @@
           "ex": "Biz yorgunuz.",
           "exEn": "We are tired.",
           "mode": "recognition",
-          "ask": "Choose the ending for we."
+          "ask": "Choose the ending for we. Biz ___. (yorgun)"
         },
         {
           "id": "personal-endings-copula.p3",
@@ -1654,7 +1654,7 @@
           "ex": "Siz hazırsınız.",
           "exEn": "You are ready.",
           "mode": "recognition",
-          "ask": "Choose the form for polite or plural you."
+          "ask": "Choose the form for polite or plural you. Siz ___. (hazır)"
         }
       ]
     },
@@ -1810,7 +1810,7 @@
           "ex": "Altı çocuk var.",
           "exEn": "There are six children.",
           "mode": "recognition",
-          "ask": "Choose the noun after six."
+          "ask": "Choose the noun after six. Altı ___ var. (çocuk)"
         },
         {
           "id": "plural-lar-ler.p2",
@@ -1824,7 +1824,7 @@
           "ex": "Çok sayıda sandalye var.",
           "exEn": "There are many chairs.",
           "mode": "recognition",
-          "ask": "Which form follows çok sayıda?"
+          "ask": "Which form follows çok sayıda? Bir sandalye, çok sayıda ___."
         },
         {
           "id": "plural-lar-ler.p3",
@@ -1838,7 +1838,1847 @@
           "ex": "Köpekler burada.",
           "exEn": "The dogs are here.",
           "mode": "recognition",
-          "ask": "Choose the ordinary plural noun."
+          "ask": "Choose the ordinary plural noun. Bir köpek. Şimdi ___ burada."
+        }
+      ]
+    },
+    {
+      "id": "var-and-yok",
+      "level": "A1",
+      "category": "grammar",
+      "teaching": {
+        "rule": "To say something exists or is available, put var after it. Use yok for absence. Add mı or mu to ask about availability. You can name the place at the start.",
+        "examples": [
+          {
+            "fr": "Masada su var.",
+            "en": "There is water on the table.",
+            "note": "Var introduces something present."
+          },
+          {
+            "fr": "Evde ekmek yok.",
+            "en": "There is no bread at home.",
+            "note": "Yok says the bread is absent."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Burada yer var mı?",
+            "en": "Is there room here?",
+            "note": "Mı turns var into a question."
+          }
+        ],
+        "commonMistake": "When you mean there is no bread, say Ekmek yok. Use değil to deny a description, such as Bu ekmek değil."
+      },
+      "items": [
+        {
+          "id": "var-and-yok.1",
+          "fr": "Masada su var.",
+          "en": "There is water on the table.",
+          "ex": "Masada su var.",
+          "exEn": "There is water on the table.",
+          "blank": "var",
+          "note": "Var introduces something present.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "var-and-yok.2",
+          "fr": "Evde ekmek yok.",
+          "en": "There is no bread at home.",
+          "ex": "Evde ekmek yok.",
+          "exEn": "There is no bread at home.",
+          "blank": "yok",
+          "note": "Yok says the bread is absent.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "var-and-yok.3",
+          "fr": "Burada yer var mı?",
+          "en": "Is there room here?",
+          "ex": "Burada yer var mı?",
+          "exEn": "Is there room here?",
+          "blank": "var mı",
+          "note": "Mı turns var into a question.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "var-and-yok.4",
+          "fr": "Cebimde para yok.",
+          "en": "There is no money in my pocket.",
+          "ex": "Cebimde para yok.",
+          "exEn": "There is no money in my pocket.",
+          "blank": "yok",
+          "note": "The place comes before the absent item.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "var-and-yok.5",
+          "fr": "Markette süt var.",
+          "en": "There is milk at the market.",
+          "ex": "Markette süt var.",
+          "exEn": "There is milk at the market.",
+          "blank": "var",
+          "note": "Var states that milk is available.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "var-and-yok.6",
+          "fr": "Bugün ders yok.",
+          "en": "There is no class today.",
+          "ex": "Bugün ders yok.",
+          "exEn": "There is no class today.",
+          "blank": "yok",
+          "note": "Yok can apply to a scheduled activity.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "var-and-yok.7",
+          "fr": "Yakında bir park var.",
+          "en": "There is a park nearby.",
+          "ex": "Yakında bir park var.",
+          "exEn": "There is a park nearby.",
+          "blank": "var",
+          "note": "Bir park introduces the place.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "var-and-yok.8",
+          "fr": "Başka soru var mı?",
+          "en": "Are there any other questions?",
+          "ex": "Başka soru var mı?",
+          "exEn": "Are there any other questions?",
+          "blank": "var mı",
+          "note": "Var mı asks whether something remains.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "var-and-yok.9",
+          "fr": "Buzdolabında peynir yok.",
+          "en": "There is no cheese in the fridge.",
+          "ex": "Buzdolabında peynir yok.",
+          "exEn": "There is no cheese in the fridge.",
+          "blank": "yok",
+          "note": "Peynir comes before yok.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "var-and-yok.10",
+          "fr": "Boş sandalye var mı?",
+          "en": "Is there a free chair?",
+          "ex": "Boş sandalye var mı?",
+          "exEn": "Is there a free chair?",
+          "blank": "var mı",
+          "note": "The question is about availability.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "var-and-yok.p1",
+          "fr": "Üzgünüm, çay kalmadı. Çay ___.",
+          "en": "yok",
+          "options": [
+            "var",
+            "mi",
+            "kim"
+          ],
+          "ex": "Çay yok.",
+          "exEn": "There is no tea.",
+          "mode": "recognition",
+          "ask": "Choose the word for absence. Üzgünüm, çay kalmadı. Çay ___."
+        },
+        {
+          "id": "var-and-yok.p2",
+          "fr": "Masada bir tabak görüyorum. Masada tabak ___.",
+          "en": "var",
+          "options": [
+            "yok",
+            "kim",
+            "nerede"
+          ],
+          "ex": "Masada tabak var.",
+          "exEn": "There is a plate on the table.",
+          "mode": "recognition",
+          "ask": "Choose the word for presence. Masada bir tabak görüyorum. Masada tabak ___."
+        },
+        {
+          "id": "var-and-yok.p3",
+          "fr": "Burada tuvalet var mı?",
+          "en": "Is there a toilet here?",
+          "options": [
+            "The toilet is closed.",
+            "There is no toilet here.",
+            "The toilet is clean."
+          ],
+          "ex": "Burada tuvalet var mı?",
+          "exEn": "Is there a toilet here?",
+          "mode": "recognition",
+          "ask": "What is the speaker asking? Burada tuvalet var mı?"
+        }
+      ]
+    },
+    {
+      "id": "possessive-suffixes",
+      "level": "A1",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Attach a possessive ending to the thing owned. With ev you get evim, my house, evin, your house, and evi, his or her house. A possessive ending can identify the owner on its own.",
+        "examples": [
+          {
+            "fr": "Çantam nerede?",
+            "en": "Where is my bag?",
+            "note": "After vowel-final çanta, -m marks my."
+          },
+          {
+            "fr": "Kalemin düştü.",
+            "en": "Your pen fell.",
+            "note": "-in marks one listener as the owner."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Evi büyük.",
+            "en": "His house is large.",
+            "note": "-i can mark a third-person owner."
+          }
+        ],
+        "commonMistake": "The owner determines the person ending. The vowels of the ending come from the possessed word, as in evim and kolum."
+      },
+      "items": [
+        {
+          "id": "possessive-suffixes.1",
+          "fr": "Çantam nerede?",
+          "en": "Where is my bag?",
+          "ex": "Çantam nerede?",
+          "exEn": "Where is my bag?",
+          "blank": "Çantam",
+          "note": "After vowel-final çanta, -m marks my.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "possessive-suffixes.2",
+          "fr": "Kalemin düştü.",
+          "en": "Your pen fell.",
+          "ex": "Kalemin düştü.",
+          "exEn": "Your pen fell.",
+          "blank": "Kalemin",
+          "note": "-in marks one listener as the owner.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "possessive-suffixes.3",
+          "fr": "Evi büyük.",
+          "en": "His house is large.",
+          "ex": "Evi büyük.",
+          "exEn": "His house is large.",
+          "blank": "Evi",
+          "note": "-i can mark a third-person owner.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "possessive-suffixes.4",
+          "fr": "Odamız küçük.",
+          "en": "Our room is small.",
+          "ex": "Odamız küçük.",
+          "exEn": "Our room is small.",
+          "blank": "Odamız",
+          "note": "-mız after oda marks our.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "possessive-suffixes.5",
+          "fr": "İsminiz nedir?",
+          "en": "What is your name?",
+          "ex": "İsminiz nedir?",
+          "exEn": "What is your name?",
+          "blank": "İsminiz",
+          "note": "The polite possessive ending identifies the listener.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "possessive-suffixes.6",
+          "fr": "Anahtarım kayıp.",
+          "en": "My key is missing.",
+          "ex": "Anahtarım kayıp.",
+          "exEn": "My key is missing.",
+          "blank": "Anahtarım",
+          "note": "-ım marks the speaker as owner.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "possessive-suffixes.7",
+          "fr": "Baban burada mı?",
+          "en": "Is your father here?",
+          "ex": "Baban burada mı?",
+          "exEn": "Is your father here?",
+          "blank": "Baban",
+          "note": "Baba takes just -n for your.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "possessive-suffixes.8",
+          "fr": "Annemiz iyi.",
+          "en": "Our mother is well.",
+          "ex": "Annemiz iyi.",
+          "exEn": "Our mother is well.",
+          "blank": "Annemiz",
+          "note": "Anne takes -miz for our.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "possessive-suffixes.9",
+          "fr": "Kapınız açık.",
+          "en": "Your door is open.",
+          "ex": "Kapınız açık.",
+          "exEn": "Your door is open.",
+          "blank": "Kapınız",
+          "note": "-nız addresses someone politely or several people.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "possessive-suffixes.10",
+          "fr": "Arabaları burada.",
+          "en": "Their car is here.",
+          "ex": "Arabaları burada.",
+          "exEn": "Their car is here.",
+          "blank": "Arabaları",
+          "note": "In a context about several owners, arabaları can mean their car.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "possessive-suffixes.p1",
+          "fr": "Benim ___ kayboldu. (bilet)",
+          "en": "biletim",
+          "options": [
+            "biletin",
+            "biletiniz",
+            "bileti"
+          ],
+          "ex": "Benim biletim kayboldu.",
+          "exEn": "My ticket got lost.",
+          "mode": "recognition",
+          "ask": "Choose my ticket. Benim ___ kayboldu. (bilet)"
+        },
+        {
+          "id": "possessive-suffixes.p2",
+          "fr": "Bizim ___ hazır. (yemek)",
+          "en": "yemeğimiz",
+          "options": [
+            "yemeğim",
+            "yemeğin",
+            "yemeğiniz"
+          ],
+          "ex": "Bizim yemeğimiz hazır.",
+          "exEn": "Our meal is ready.",
+          "mode": "recognition",
+          "ask": "Choose our meal. Bizim ___ hazır. (yemek)"
+        },
+        {
+          "id": "possessive-suffixes.p3",
+          "fr": "Senin ___ güzel. (ses)",
+          "en": "sesin",
+          "options": [
+            "sesim",
+            "sesimiz",
+            "sesiniz"
+          ],
+          "ex": "Senin sesin güzel.",
+          "exEn": "Your voice is beautiful.",
+          "mode": "recognition",
+          "ask": "Choose the form for one familiar listener. Senin ___ güzel. (ses)"
+        }
+      ]
+    },
+    {
+      "id": "genitive-possessive-construction",
+      "level": "A1",
+      "category": "grammar",
+      "teaching": {
+        "rule": "In a phrase about a particular owner, mark both sides. The owner takes a genitive ending and the thing owned takes a possessive ending, as in Ece'nin evi. Benim and senin are useful whole forms.",
+        "examples": [
+          {
+            "fr": "Ece'nin evi yakın.",
+            "en": "Ece's house is nearby.",
+            "note": "Ece'nin is the owner and evi is the thing owned."
+          },
+          {
+            "fr": "Annemin çantası ağır.",
+            "en": "My mother's bag is heavy.",
+            "note": "The bag takes -sı to link it to my mother."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Benim adım Ada.",
+            "en": "My name is Ada.",
+            "note": "Benim agrees with the first-person ending in adım."
+          }
+        ],
+        "commonMistake": "When the owner's name is present, keep the ending on the thing too. Ali'nin kitabı needs both -nin and -ı."
+      },
+      "items": [
+        {
+          "id": "genitive-possessive-construction.1",
+          "fr": "Ece'nin evi yakın.",
+          "en": "Ece's house is nearby.",
+          "ex": "Ece'nin evi yakın.",
+          "exEn": "Ece's house is nearby.",
+          "blank": "Ece'nin evi",
+          "note": "Ece'nin is the owner and evi is the thing owned.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "genitive-possessive-construction.2",
+          "fr": "Annemin çantası ağır.",
+          "en": "My mother's bag is heavy.",
+          "ex": "Annemin çantası ağır.",
+          "exEn": "My mother's bag is heavy.",
+          "blank": "Annemin çantası",
+          "note": "The bag takes -sı to link it to my mother.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "genitive-possessive-construction.3",
+          "fr": "Benim adım Ada.",
+          "en": "My name is Ada.",
+          "ex": "Benim adım Ada.",
+          "exEn": "My name is Ada.",
+          "blank": "Benim adım",
+          "note": "Benim agrees with the first-person ending in adım.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "genitive-possessive-construction.4",
+          "fr": "Ali'nin kitabı masada.",
+          "en": "Ali's book is on the table.",
+          "ex": "Ali'nin kitabı masada.",
+          "exEn": "Ali's book is on the table.",
+          "blank": "Ali'nin kitabı",
+          "note": "Kitabı belongs with the genitive Ali'nin.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "genitive-possessive-construction.5",
+          "fr": "Evin kapısı beyaz.",
+          "en": "The door of the house is white.",
+          "ex": "Evin kapısı beyaz.",
+          "exEn": "The door of the house is white.",
+          "blank": "Evin kapısı",
+          "note": "The owner can be a thing, here ev.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "genitive-possessive-construction.6",
+          "fr": "Senin odan çok güzel.",
+          "en": "Your room is lovely.",
+          "ex": "Senin odan çok güzel.",
+          "exEn": "Your room is lovely.",
+          "blank": "Senin odan",
+          "note": "Senin matches the second-person ending -n.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "genitive-possessive-construction.7",
+          "fr": "Okulun bahçesi büyük.",
+          "en": "The school's garden is large.",
+          "ex": "Okulun bahçesi büyük.",
+          "exEn": "The school's garden is large.",
+          "blank": "Okulun bahçesi",
+          "note": "Okulun identifies which garden.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "genitive-possessive-construction.8",
+          "fr": "Babamın telefonu çalıyor.",
+          "en": "My father's phone is ringing.",
+          "ex": "Babamın telefonu çalıyor.",
+          "exEn": "My father's phone is ringing.",
+          "blank": "Babamın telefonu",
+          "note": "Babamın is followed by telefonu.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "genitive-possessive-construction.9",
+          "fr": "Kedinin suyu temiz.",
+          "en": "The cat's water is clean.",
+          "ex": "Kedinin suyu temiz.",
+          "exEn": "The cat's water is clean.",
+          "blank": "Kedinin suyu",
+          "note": "The paired forms are kedinin and suyu.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "genitive-possessive-construction.10",
+          "fr": "Bizim evimiz küçük.",
+          "en": "Our house is small.",
+          "ex": "Bizim evimiz küçük.",
+          "exEn": "Our house is small.",
+          "blank": "Bizim evimiz",
+          "note": "Bizim is paired with evimiz.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "genitive-possessive-construction.p1",
+          "fr": "Deniz'in ___ yeni. (araba)",
+          "en": "arabası",
+          "options": [
+            "araba",
+            "arabam",
+            "araban"
+          ],
+          "ex": "Deniz'in arabası yeni.",
+          "exEn": "Deniz's car is new.",
+          "mode": "recognition",
+          "ask": "Which form completes the possessive phrase? Deniz'in ___ yeni. (araba)"
+        },
+        {
+          "id": "genitive-possessive-construction.p2",
+          "fr": "___ adı Can. (çocuk)",
+          "en": "Çocuğun",
+          "options": [
+            "Çocuğa",
+            "Çocuklar",
+            "Çocuktan"
+          ],
+          "ex": "Çocuğun adı Can.",
+          "exEn": "The child's name is Can.",
+          "mode": "recognition",
+          "ask": "Choose the owner form meaning the child's. ___ adı Can. (çocuk)"
+        },
+        {
+          "id": "genitive-possessive-construction.p3",
+          "fr": "Senin ___ burada. (bilet)",
+          "en": "biletin",
+          "options": [
+            "biletim",
+            "biletimiz",
+            "bilet"
+          ],
+          "ex": "Senin biletin burada.",
+          "exEn": "Your ticket is here.",
+          "mode": "recognition",
+          "ask": "Choose your ticket. Senin ___ burada. (bilet)"
+        }
+      ]
+    },
+    {
+      "id": "noun-compounds-si",
+      "level": "A1",
+      "category": "grammar",
+      "teaching": {
+        "rule": "To name a kind of thing, Turkish often pairs two nouns. The first stays bare and the second takes -(s)ı or a harmonic variant, as in elma suyu, apple juice. Learn these names as units.",
+        "examples": [
+          {
+            "fr": "Otobüs durağı yakın.",
+            "en": "The bus stop is nearby.",
+            "note": "Durak becomes durağı in this compound."
+          },
+          {
+            "fr": "Türk kahvesi istiyorum.",
+            "en": "I would like Turkish coffee.",
+            "note": "The second noun is kahvesi."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Okul bahçesi geniş.",
+            "en": "The schoolyard is spacious.",
+            "note": "Bare okul describes the kind of garden."
+          }
+        ],
+        "commonMistake": "A kind of thing and a particular owner's thing take different forms. Okul bahçesi names a school garden. Okulun bahçesi identifies one school's garden."
+      },
+      "items": [
+        {
+          "id": "noun-compounds-si.1",
+          "fr": "Otobüs durağı yakın.",
+          "en": "The bus stop is nearby.",
+          "ex": "Otobüs durağı yakın.",
+          "exEn": "The bus stop is nearby.",
+          "blank": "Otobüs durağı",
+          "note": "Durak becomes durağı in this compound.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "noun-compounds-si.2",
+          "fr": "Türk kahvesi istiyorum.",
+          "en": "I would like Turkish coffee.",
+          "ex": "Türk kahvesi istiyorum.",
+          "exEn": "I would like Turkish coffee.",
+          "blank": "Türk kahvesi",
+          "note": "The second noun is kahvesi.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "noun-compounds-si.3",
+          "fr": "Okul bahçesi geniş.",
+          "en": "The schoolyard is spacious.",
+          "ex": "Okul bahçesi geniş.",
+          "exEn": "The schoolyard is spacious.",
+          "blank": "Okul bahçesi",
+          "note": "Bare okul describes the kind of garden.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "noun-compounds-si.4",
+          "fr": "Elma suyu soğuk.",
+          "en": "The apple juice is cold.",
+          "ex": "Elma suyu soğuk.",
+          "exEn": "The apple juice is cold.",
+          "blank": "Elma suyu",
+          "note": "Su has the special compound form suyu.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "noun-compounds-si.5",
+          "fr": "Yemek masası burada.",
+          "en": "The dining table is here.",
+          "ex": "Yemek masası burada.",
+          "exEn": "The dining table is here.",
+          "blank": "Yemek masası",
+          "note": "Masa takes -sı.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "noun-compounds-si.6",
+          "fr": "Tren bileti aldım.",
+          "en": "I bought a train ticket.",
+          "ex": "Tren bileti aldım.",
+          "exEn": "I bought a train ticket.",
+          "blank": "Tren bileti",
+          "note": "Bilet takes -i.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "noun-compounds-si.7",
+          "fr": "Spor salonu açık.",
+          "en": "The gym is open.",
+          "ex": "Spor salonu açık.",
+          "exEn": "The gym is open.",
+          "blank": "Spor salonu",
+          "note": "Salon takes -u.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "noun-compounds-si.8",
+          "fr": "Çay bardağı kırıldı.",
+          "en": "The tea glass broke.",
+          "ex": "Çay bardağı kırıldı.",
+          "exEn": "The tea glass broke.",
+          "blank": "Çay bardağı",
+          "note": "Bardak takes the form bardağı.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "noun-compounds-si.9",
+          "fr": "Ekmek bıçağı nerede?",
+          "en": "Where is the bread knife?",
+          "ex": "Ekmek bıçağı nerede?",
+          "exEn": "Where is the bread knife?",
+          "blank": "Ekmek bıçağı",
+          "note": "Bıçak takes the form bıçağı.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "noun-compounds-si.10",
+          "fr": "Telefon numarası değişti.",
+          "en": "The phone number has changed.",
+          "ex": "Telefon numarası değişti.",
+          "exEn": "The phone number has changed.",
+          "blank": "Telefon numarası",
+          "note": "Numara takes -sı.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "noun-compounds-si.p1",
+          "fr": "Otobüs ___ aldık. (bilet)",
+          "en": "bileti",
+          "options": [
+            "bilete",
+            "biletten",
+            "biletle"
+          ],
+          "ex": "Otobüs bileti aldık.",
+          "exEn": "We bought a bus ticket.",
+          "mode": "recognition",
+          "ask": "Complete the name of a kind of ticket. Otobüs ___ aldık. (bilet)"
+        },
+        {
+          "id": "noun-compounds-si.p2",
+          "fr": "Portakal ___ var. (su)",
+          "en": "suyu",
+          "options": [
+            "suda",
+            "suya",
+            "suyla"
+          ],
+          "ex": "Portakal suyu var.",
+          "exEn": "There is orange juice.",
+          "mode": "recognition",
+          "ask": "Complete the drink name. Portakal ___ var. (su)"
+        },
+        {
+          "id": "noun-compounds-si.p3",
+          "fr": "Yatak ___ üst katta. (oda)",
+          "en": "odası",
+          "options": [
+            "odada",
+            "odalar",
+            "odaya"
+          ],
+          "ex": "Yatak odası üst katta.",
+          "exEn": "The bedroom is upstairs.",
+          "mode": "recognition",
+          "ask": "Choose the second noun in the compound. Yatak ___ üst katta. (oda)"
+        }
+      ]
+    },
+    {
+      "id": "having-benim-var",
+      "level": "A1",
+      "category": "grammar",
+      "teaching": {
+        "rule": "To say you have something, use a possessed noun with var. Use yok to say you do not have it. The ending names the owner, so benim or senin can be left out unless you want emphasis.",
+        "examples": [
+          {
+            "fr": "Bir kardeşim var.",
+            "en": "I have one sibling.",
+            "note": "Kardeşim marks the speaker as owner."
+          },
+          {
+            "fr": "Arabam yok.",
+            "en": "I do not have a car.",
+            "note": "My car plus yok expresses lack of a car."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Zamanın var mı?",
+            "en": "Do you have time?",
+            "note": "The ending identifies one person you know."
+          }
+        ],
+        "commonMistake": "Keep the possessive ending when the owner is a person. Arabam var means I have a car. Araba var only says a car is available."
+      },
+      "items": [
+        {
+          "id": "having-benim-var.1",
+          "fr": "Bir kardeşim var.",
+          "en": "I have one sibling.",
+          "ex": "Bir kardeşim var.",
+          "exEn": "I have one sibling.",
+          "blank": "kardeşim",
+          "note": "Kardeşim marks the speaker as owner.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "having-benim-var.2",
+          "fr": "Arabam yok.",
+          "en": "I do not have a car.",
+          "ex": "Arabam yok.",
+          "exEn": "I do not have a car.",
+          "blank": "Arabam",
+          "note": "My car plus yok expresses lack of a car.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "having-benim-var.3",
+          "fr": "Zamanın var mı?",
+          "en": "Do you have time?",
+          "ex": "Zamanın var mı?",
+          "exEn": "Do you have time?",
+          "blank": "Zamanın",
+          "note": "The ending identifies one person you know.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "having-benim-var.4",
+          "fr": "İki kedimiz var.",
+          "en": "We have two cats.",
+          "ex": "İki kedimiz var.",
+          "exEn": "We have two cats.",
+          "blank": "kedimiz",
+          "note": "The noun is singular after iki, with the ending for our.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "having-benim-var.5",
+          "fr": "Biletiniz var mı?",
+          "en": "Do you have a ticket?",
+          "ex": "Biletiniz var mı?",
+          "exEn": "Do you have a ticket?",
+          "blank": "Biletiniz",
+          "note": "Biletiniz is appropriate for polite you.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "having-benim-var.6",
+          "fr": "Kalemim yok.",
+          "en": "I do not have a pen.",
+          "ex": "Kalemim yok.",
+          "exEn": "I do not have a pen.",
+          "blank": "Kalemim",
+          "note": "-im marks the speaker.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "having-benim-var.7",
+          "fr": "Ece'nin bir oğlu var.",
+          "en": "Ece has a son.",
+          "ex": "Ece'nin bir oğlu var.",
+          "exEn": "Ece has a son.",
+          "blank": "oğlu",
+          "note": "Oğlu links the son to Ece.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "having-benim-var.8",
+          "fr": "Sorunuz var mı?",
+          "en": "Do you have a question?",
+          "ex": "Sorunuz var mı?",
+          "exEn": "Do you have a question?",
+          "blank": "Sorunuz",
+          "note": "This politely asks a listener or group.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "having-benim-var.9",
+          "fr": "Vaktimiz yok.",
+          "en": "We do not have time.",
+          "ex": "Vaktimiz yok.",
+          "exEn": "We do not have time.",
+          "blank": "Vaktimiz",
+          "note": "Vakit becomes vaktimiz before the ending.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "having-benim-var.10",
+          "fr": "Benim iki çantam var.",
+          "en": "I have two bags.",
+          "ex": "Benim iki çantam var.",
+          "exEn": "I have two bags.",
+          "blank": "çantam",
+          "note": "Benim emphasizes that these bags belong to me.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "having-benim-var.p1",
+          "fr": "Benim ___ var. (anahtar)",
+          "en": "anahtarım",
+          "options": [
+            "anahtarın",
+            "anahtarınız",
+            "anahtarı"
+          ],
+          "ex": "Benim anahtarım var.",
+          "exEn": "I have a key.",
+          "mode": "recognition",
+          "ask": "Pick the form for my key. Benim ___ var. (anahtar)"
+        },
+        {
+          "id": "having-benim-var.p2",
+          "fr": "Bizim paramız ___.",
+          "en": "yok",
+          "options": [
+            "kim",
+            "nerede",
+            "ne"
+          ],
+          "ex": "Bizim paramız yok.",
+          "exEn": "We have no money.",
+          "mode": "recognition",
+          "ask": "Complete the sentence to say we have no money. Bizim paramız ___."
+        },
+        {
+          "id": "having-benim-var.p3",
+          "fr": "Araban var mı?",
+          "en": "Do you have a car?",
+          "options": [
+            "Can you drive?",
+            "Where is your car?",
+            "Is your car blue?"
+          ],
+          "ex": "Araban var mı?",
+          "exEn": "Do you have a car?",
+          "mode": "recognition",
+          "ask": "What is the speaker asking? Araban var mı?"
+        }
+      ]
+    },
+    {
+      "id": "present-continuous-iyor",
+      "level": "A1",
+      "category": "grammar",
+      "teaching": {
+        "rule": "For an action happening now or around now, add -(ı)yor and the person ending. Look at the stem in bakıyorum and geliyorum. With a stem ending in a or e, the final vowel often narrows, as in bekliyor.",
+        "examples": [
+          {
+            "fr": "Şimdi seni dinliyorum.",
+            "en": "I am listening to you now.",
+            "note": "Dinle- narrows before -yor."
+          },
+          {
+            "fr": "Eve geliyoruz.",
+            "en": "We are coming home.",
+            "note": "-uz after geliyor marks we."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Durakta bekliyor.",
+            "en": "She is waiting at the stop.",
+            "note": "Bekle- becomes bekli- before -yor."
+          }
+        ],
+        "commonMistake": "Keep yor in every form. The vowel before it can change, and the person ending follows it."
+      },
+      "items": [
+        {
+          "id": "present-continuous-iyor.1",
+          "fr": "Şimdi seni dinliyorum.",
+          "en": "I am listening to you now.",
+          "ex": "Şimdi seni dinliyorum.",
+          "exEn": "I am listening to you now.",
+          "blank": "dinliyorum",
+          "note": "Dinle- narrows before -yor.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "present-continuous-iyor.2",
+          "fr": "Eve geliyoruz.",
+          "en": "We are coming home.",
+          "ex": "Eve geliyoruz.",
+          "exEn": "We are coming home.",
+          "blank": "geliyoruz",
+          "note": "-uz after geliyor marks we.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "present-continuous-iyor.3",
+          "fr": "Durakta bekliyor.",
+          "en": "She is waiting at the stop.",
+          "ex": "Durakta bekliyor.",
+          "exEn": "She is waiting at the stop.",
+          "blank": "bekliyor",
+          "note": "Bekle- becomes bekli- before -yor.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "present-continuous-iyor.4",
+          "fr": "Kapıyı açıyorum.",
+          "en": "I am opening the door.",
+          "ex": "Kapıyı açıyorum.",
+          "exEn": "I am opening the door.",
+          "blank": "açıyorum",
+          "note": "Aç- takes -ıyor.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "present-continuous-iyor.5",
+          "fr": "Çocuklar top oynuyor.",
+          "en": "The children are playing ball.",
+          "ex": "Çocuklar top oynuyor.",
+          "exEn": "The children are playing ball.",
+          "blank": "oynuyor",
+          "note": "Oyna- narrows to oynu-.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "present-continuous-iyor.6",
+          "fr": "Ne yapıyorsun?",
+          "en": "What are you doing?",
+          "ex": "Ne yapıyorsun?",
+          "exEn": "What are you doing?",
+          "blank": "yapıyorsun",
+          "note": "The ending -sun identifies the listener.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "present-continuous-iyor.7",
+          "fr": "Arkadaşım kitap okuyor.",
+          "en": "My friend is reading a book.",
+          "ex": "Arkadaşım kitap okuyor.",
+          "exEn": "My friend is reading a book.",
+          "blank": "okuyor",
+          "note": "Vowel-final oku- takes -yor.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "present-continuous-iyor.8",
+          "fr": "Su içiyorum.",
+          "en": "I am drinking water.",
+          "ex": "Su içiyorum.",
+          "exEn": "I am drinking water.",
+          "blank": "içiyorum",
+          "note": "İç- takes -iyor.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "present-continuous-iyor.9",
+          "fr": "Birlikte çalışıyoruz.",
+          "en": "We are working together.",
+          "ex": "Birlikte çalışıyoruz.",
+          "exEn": "We are working together.",
+          "blank": "çalışıyoruz",
+          "note": "The final ending identifies we.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "present-continuous-iyor.10",
+          "fr": "Kardeşim uyuyor.",
+          "en": "My sibling is sleeping.",
+          "ex": "Kardeşim uyuyor.",
+          "exEn": "My sibling is sleeping.",
+          "blank": "uyuyor",
+          "note": "Uyu- keeps its final vowel before -yor.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "present-continuous-iyor.p1",
+          "fr": "Ben şimdi bir mektup ___. (yazmak)",
+          "en": "yazıyorum",
+          "options": [
+            "yazıyorsun",
+            "yazıyoruz",
+            "yazıyorlar"
+          ],
+          "ex": "Ben şimdi bir mektup yazıyorum.",
+          "exEn": "I am writing a letter now.",
+          "mode": "recognition",
+          "ask": "Choose the form for I. Ben şimdi bir mektup ___. (yazmak)"
+        },
+        {
+          "id": "present-continuous-iyor.p2",
+          "fr": "Biz seni ___. (beklemek)",
+          "en": "bekliyoruz",
+          "options": [
+            "bekliyorum",
+            "bekliyorsun",
+            "bekliyor"
+          ],
+          "ex": "Biz seni bekliyoruz.",
+          "exEn": "We are waiting for you.",
+          "mode": "recognition",
+          "ask": "Choose the form for we. Biz seni ___. (beklemek)"
+        },
+        {
+          "id": "present-continuous-iyor.p3",
+          "fr": "Sen şu anda nereye ___? (gitmek)",
+          "en": "gidiyorsun",
+          "options": [
+            "gidiyorum",
+            "gidiyoruz",
+            "gidiyorlar"
+          ],
+          "ex": "Sen şu anda nereye gidiyorsun?",
+          "exEn": "Where are you going right now?",
+          "mode": "recognition",
+          "ask": "Choose the form for one familiar listener. Sen şu anda nereye ___? (gitmek)"
+        }
+      ]
+    },
+    {
+      "id": "verb-negation-and-degil",
+      "level": "A1",
+      "category": "grammar",
+      "teaching": {
+        "rule": "To negate an action, put the negative ending into the verb. In the continuous tense you see forms such as gelmiyorum. To negate a noun or adjective, use değil and attach the person ending to it.",
+        "examples": [
+          {
+            "fr": "Bugün çalışmıyorum.",
+            "en": "I am not working today.",
+            "note": "The negative is inside the verb."
+          },
+          {
+            "fr": "Ben doktor değilim.",
+            "en": "I am not a doctor.",
+            "note": "Değil takes the first-person ending."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Yemek sıcak değil.",
+            "en": "The food is not hot.",
+            "note": "Değil comes after the adjective."
+          }
+        ],
+        "commonMistake": "Contrast Öğrenci değilim, I am not a student, with Okumuyorum, I am not reading. Değil does not replace the negative ending inside a simple verb."
+      },
+      "items": [
+        {
+          "id": "verb-negation-and-degil.1",
+          "fr": "Bugün çalışmıyorum.",
+          "en": "I am not working today.",
+          "ex": "Bugün çalışmıyorum.",
+          "exEn": "I am not working today.",
+          "blank": "çalışmıyorum",
+          "note": "The negative is inside the verb.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "verb-negation-and-degil.2",
+          "fr": "Ben doktor değilim.",
+          "en": "I am not a doctor.",
+          "ex": "Ben doktor değilim.",
+          "exEn": "I am not a doctor.",
+          "blank": "değilim",
+          "note": "Değil takes the first-person ending.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "verb-negation-and-degil.3",
+          "fr": "Yemek sıcak değil.",
+          "en": "The food is not hot.",
+          "ex": "Yemek sıcak değil.",
+          "exEn": "The food is not hot.",
+          "blank": "değil",
+          "note": "Değil comes after the adjective.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "verb-negation-and-degil.4",
+          "fr": "Seni duymuyorum.",
+          "en": "I cannot hear you.",
+          "ex": "Seni duymuyorum.",
+          "exEn": "I cannot hear you.",
+          "blank": "duymuyorum",
+          "note": "The negative continuous of duymak is duymuyorum.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "verb-negation-and-degil.5",
+          "fr": "Biz yorgun değiliz.",
+          "en": "We are not tired.",
+          "ex": "Biz yorgun değiliz.",
+          "exEn": "We are not tired.",
+          "blank": "değiliz",
+          "note": "-iz marks we.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "verb-negation-and-degil.6",
+          "fr": "Şimdi gitmiyoruz.",
+          "en": "We are not going now.",
+          "ex": "Şimdi gitmiyoruz.",
+          "exEn": "We are not going now.",
+          "blank": "gitmiyoruz",
+          "note": "The negative comes before -yor.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "verb-negation-and-degil.7",
+          "fr": "Bu benim çantam değil.",
+          "en": "This is not my bag.",
+          "ex": "Bu benim çantam değil.",
+          "exEn": "This is not my bag.",
+          "blank": "değil",
+          "note": "Değil negates a noun phrase.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "verb-negation-and-degil.8",
+          "fr": "O kahve içmiyor.",
+          "en": "She is not drinking coffee.",
+          "ex": "O kahve içmiyor.",
+          "exEn": "She is not drinking coffee.",
+          "blank": "içmiyor",
+          "note": "The negative continuous form ends in -miyor.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "verb-negation-and-degil.9",
+          "fr": "Sen yalnız değilsin.",
+          "en": "You are not alone.",
+          "ex": "Sen yalnız değilsin.",
+          "exEn": "You are not alone.",
+          "blank": "değilsin",
+          "note": "A familiar listener takes -sin.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "verb-negation-and-degil.10",
+          "fr": "Çocuk ağlamıyor.",
+          "en": "The child is not crying.",
+          "ex": "Çocuk ağlamıyor.",
+          "exEn": "The child is not crying.",
+          "blank": "ağlamıyor",
+          "note": "The -mı- appears before -yor.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "verb-negation-and-degil.p1",
+          "fr": "Ben öğrenci ___.",
+          "en": "değilim",
+          "options": [
+            "değilsin",
+            "değiliz",
+            "değilsiniz"
+          ],
+          "ex": "Ben öğrenci değilim.",
+          "exEn": "I am not a student.",
+          "mode": "recognition",
+          "ask": "Choose the negative for I. Ben öğrenci ___."
+        },
+        {
+          "id": "verb-negation-and-degil.p2",
+          "fr": "Biz bugün ___. (gelmek, olumsuz)",
+          "en": "gelmiyoruz",
+          "options": [
+            "geliyorum",
+            "geliyorsunuz",
+            "geliyorlar"
+          ],
+          "ex": "Biz bugün gelmiyoruz.",
+          "exEn": "We are not coming today.",
+          "mode": "recognition",
+          "ask": "Choose the negative continuous form for we. Biz bugün ___. (gelmek, olumsuz)"
+        },
+        {
+          "id": "verb-negation-and-degil.p3",
+          "fr": "Hava soğuk ___.",
+          "en": "değil",
+          "options": [
+            "değilim",
+            "değiliz",
+            "değilsiniz"
+          ],
+          "ex": "Hava soğuk değil.",
+          "exEn": "The weather is not cold.",
+          "mode": "recognition",
+          "ask": "Negate the description of the weather. Hava soğuk ___."
+        }
+      ]
+    },
+    {
+      "id": "question-particle-mi",
+      "level": "A1",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Yes-or-no questions use mı, mi, mu or mü in a separate word after the part you are asking about. In questions such as Geliyor musun?, the person ending is attached to that question word.",
+        "examples": [
+          {
+            "fr": "Hazır mısın?",
+            "en": "Are you ready?",
+            "note": "Mı follows the dotless ı in hazır and takes -sın."
+          },
+          {
+            "fr": "Öğrenci misiniz?",
+            "en": "Are you a student?",
+            "note": "Mi follows öğrenci and carries the polite ending."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Kahve mi istiyorsun?",
+            "en": "Is it coffee that you want?",
+            "note": "The particle follows the choice being questioned."
+          }
+        ],
+        "commonMistake": "Write the question particle separately from the preceding word. Pick its vowel from the last vowel of that word."
+      },
+      "items": [
+        {
+          "id": "question-particle-mi.1",
+          "fr": "Hazır mısın?",
+          "en": "Are you ready?",
+          "ex": "Hazır mısın?",
+          "exEn": "Are you ready?",
+          "blank": "mısın",
+          "note": "Mı follows the dotless ı in hazır and takes -sın.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "question-particle-mi.2",
+          "fr": "Öğrenci misiniz?",
+          "en": "Are you a student?",
+          "ex": "Öğrenci misiniz?",
+          "exEn": "Are you a student?",
+          "blank": "misiniz",
+          "note": "Mi follows öğrenci and carries the polite ending.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "question-particle-mi.3",
+          "fr": "Kahve mi istiyorsun?",
+          "en": "Is it coffee that you want?",
+          "ex": "Kahve mi istiyorsun?",
+          "exEn": "Is it coffee that you want?",
+          "blank": "mi",
+          "note": "The particle follows the choice being questioned.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "question-particle-mi.4",
+          "fr": "Bugün ders var mı?",
+          "en": "Is there class today?",
+          "ex": "Bugün ders var mı?",
+          "exEn": "Is there class today?",
+          "blank": "mı",
+          "note": "The particle follows var.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "question-particle-mi.5",
+          "fr": "Yol uzun mu?",
+          "en": "Is the journey long?",
+          "ex": "Yol uzun mu?",
+          "exEn": "Is the journey long?",
+          "blank": "mu",
+          "note": "The last u in uzun selects mu.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "question-particle-mi.6",
+          "fr": "Çay sıcak mı?",
+          "en": "Is the tea hot?",
+          "ex": "Çay sıcak mı?",
+          "exEn": "Is the tea hot?",
+          "blank": "mı",
+          "note": "The a in sıcak gives mı.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "question-particle-mi.7",
+          "fr": "Beni görüyor musun?",
+          "en": "Can you see me?",
+          "ex": "Beni görüyor musun?",
+          "exEn": "Can you see me?",
+          "blank": "musun",
+          "note": "The last vowel of görüyor is o.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "question-particle-mi.8",
+          "fr": "Bu senin mi?",
+          "en": "Is this yours?",
+          "ex": "Bu senin mi?",
+          "exEn": "Is this yours?",
+          "blank": "mi",
+          "note": "Mi follows the final i in senin.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "question-particle-mi.9",
+          "fr": "Ev büyük mü?",
+          "en": "Is the house big?",
+          "ex": "Ev büyük mü?",
+          "exEn": "Is the house big?",
+          "blank": "mü",
+          "note": "The last ü in büyük selects mü.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "question-particle-mi.10",
+          "fr": "Onlar geliyor mu?",
+          "en": "Are they coming?",
+          "ex": "Onlar geliyor mu?",
+          "exEn": "Are they coming?",
+          "blank": "mu",
+          "note": "Geliyor ends with the vowel o before r.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "question-particle-mi.p1",
+          "fr": "İyi ___?",
+          "en": "misin",
+          "options": [
+            "mısın",
+            "musun",
+            "müsün"
+          ],
+          "ex": "İyi misin?",
+          "exEn": "Are you well?",
+          "mode": "recognition",
+          "ask": "Choose the question form for one familiar listener. İyi ___?"
+        },
+        {
+          "id": "question-particle-mi.p2",
+          "fr": "Çorba tuzlu ___?",
+          "en": "mu",
+          "options": [
+            "mı",
+            "mi",
+            "mü"
+          ],
+          "ex": "Çorba tuzlu mu?",
+          "exEn": "Is the soup salty?",
+          "mode": "recognition",
+          "ask": "Choose the particle after tuzlu. Çorba tuzlu ___?"
+        },
+        {
+          "id": "question-particle-mi.p3",
+          "fr": "Dün ___ geldin?",
+          "en": "mü",
+          "options": [
+            "mı",
+            "mi",
+            "mu"
+          ],
+          "ex": "Dün mü geldin?",
+          "exEn": "Was it yesterday that you arrived?",
+          "mode": "recognition",
+          "ask": "Choose the question particle immediately after dün. Dün ___ geldin?"
+        }
+      ]
+    },
+    {
+      "id": "question-words",
+      "level": "A1",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Choose a question word for the missing information. Kim asks who and ne asks what. Nerede asks where something is, nereye asks where someone is going, and nereden asks where they are coming from.",
+        "examples": [
+          {
+            "fr": "Kim geldi?",
+            "en": "Who came?",
+            "note": "Kim asks for a person."
+          },
+          {
+            "fr": "Ne istiyorsun?",
+            "en": "What do you want?",
+            "note": "Ne asks for the missing thing."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Nerede oturuyorsun?",
+            "en": "Where do you live?",
+            "note": "Nerede asks about a location."
+          }
+        ],
+        "commonMistake": "Do not add mı to an ordinary question that already contains a question word. Use kaç with countable things and ne kadar for an amount or price."
+      },
+      "items": [
+        {
+          "id": "question-words.1",
+          "fr": "Kim geldi?",
+          "en": "Who came?",
+          "ex": "Kim geldi?",
+          "exEn": "Who came?",
+          "blank": "Kim",
+          "note": "Kim asks for a person.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "question-words.2",
+          "fr": "Ne istiyorsun?",
+          "en": "What do you want?",
+          "ex": "Ne istiyorsun?",
+          "exEn": "What do you want?",
+          "blank": "Ne",
+          "note": "Ne asks for the missing thing.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "question-words.3",
+          "fr": "Nerede oturuyorsun?",
+          "en": "Where do you live?",
+          "ex": "Nerede oturuyorsun?",
+          "exEn": "Where do you live?",
+          "blank": "Nerede",
+          "note": "Nerede asks about a location.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "question-words.4",
+          "fr": "Nereye gidiyoruz?",
+          "en": "Where are we going?",
+          "ex": "Nereye gidiyoruz?",
+          "exEn": "Where are we going?",
+          "blank": "Nereye",
+          "note": "Nereye asks for a destination.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "question-words.5",
+          "fr": "Nereden geliyorsun?",
+          "en": "Where are you coming from?",
+          "ex": "Nereden geliyorsun?",
+          "exEn": "Where are you coming from?",
+          "blank": "Nereden",
+          "note": "Nereden asks for a starting point.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "question-words.6",
+          "fr": "Kaç kardeşin var?",
+          "en": "How many siblings do you have?",
+          "ex": "Kaç kardeşin var?",
+          "exEn": "How many siblings do you have?",
+          "blank": "Kaç",
+          "note": "Kaç asks for a count.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "question-words.7",
+          "fr": "Ders ne zaman başlıyor?",
+          "en": "When does class start?",
+          "ex": "Ders ne zaman başlıyor?",
+          "exEn": "When does class start?",
+          "blank": "ne zaman",
+          "note": "Ne zaman asks about time.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "question-words.8",
+          "fr": "Hangi otobüse bineceğiz?",
+          "en": "Which bus will we take?",
+          "ex": "Hangi otobüse bineceğiz?",
+          "exEn": "Which bus will we take?",
+          "blank": "Hangi",
+          "note": "Hangi asks which one.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "question-words.9",
+          "fr": "Bu ne kadar?",
+          "en": "How much is this?",
+          "ex": "Bu ne kadar?",
+          "exEn": "How much is this?",
+          "blank": "ne kadar",
+          "note": "Ne kadar asks for a price here.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "question-words.10",
+          "fr": "Neden buradasın?",
+          "en": "Why are you here?",
+          "ex": "Neden buradasın?",
+          "exEn": "Why are you here?",
+          "blank": "Neden",
+          "note": "Neden asks for a reason.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "question-words.p1",
+          "fr": "___ gidiyorsun? Eve gidiyorum.",
+          "en": "Nereye",
+          "options": [
+            "Nerede",
+            "Nereden",
+            "Kaç"
+          ],
+          "ex": "Nereye gidiyorsun?",
+          "exEn": "Where are you going?",
+          "mode": "recognition",
+          "ask": "Choose the question word for a destination. ___ gidiyorsun? Eve gidiyorum."
+        },
+        {
+          "id": "question-words.p2",
+          "fr": "___ geldi? Ayşe geldi.",
+          "en": "Kim",
+          "options": [
+            "Kaç",
+            "Nereye",
+            "Nasıl"
+          ],
+          "ex": "Kim geldi? Ayşe geldi.",
+          "exEn": "Who came? Ayşe did.",
+          "mode": "recognition",
+          "ask": "Choose the question word for a person. ___ geldi? Ayşe geldi."
+        },
+        {
+          "id": "question-words.p3",
+          "fr": "___ yaşıyorsun? Ankara'da yaşıyorum.",
+          "en": "Nerede",
+          "options": [
+            "Nereye",
+            "Nereden",
+            "Ne zaman"
+          ],
+          "ex": "Nerede yaşıyorsun?",
+          "exEn": "Where do you live?",
+          "mode": "recognition",
+          "ask": "Choose the question word for a location. ___ yaşıyorsun? Ankara'da yaşıyorum."
+        }
+      ]
+    },
+    {
+      "id": "sov-word-order",
+      "level": "A1",
+      "category": "grammar",
+      "teaching": {
+        "rule": "A neutral statement often puts the subject first and the verb last. Put the object before the verb. The position just before the verb is especially useful for the information that answers a question.",
+        "examples": [
+          {
+            "fr": "Ali çay içiyor.",
+            "en": "Ali is drinking tea.",
+            "note": "Çay is the object immediately before içiyor."
+          },
+          {
+            "fr": "Ece kitap okuyor.",
+            "en": "Ece is reading a book.",
+            "note": "The verb okuyor closes the statement."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Bugün okula ben gidiyorum.",
+            "en": "I am the one going to school today.",
+            "note": "Ben immediately before the verb emphasizes who is going."
+          }
+        ],
+        "commonMistake": "When answering Ne içiyorsun?, put the drink close to the verb. Turkish allows other orders, but those can shift emphasis."
+      },
+      "items": [
+        {
+          "id": "sov-word-order.1",
+          "fr": "Ali çay içiyor.",
+          "en": "Ali is drinking tea.",
+          "ex": "Ali çay içiyor.",
+          "exEn": "Ali is drinking tea.",
+          "blank": "çay",
+          "note": "Çay is the object immediately before içiyor.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "sov-word-order.2",
+          "fr": "Ece kitap okuyor.",
+          "en": "Ece is reading a book.",
+          "ex": "Ece kitap okuyor.",
+          "exEn": "Ece is reading a book.",
+          "blank": "kitap",
+          "note": "The verb okuyor closes the statement.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "sov-word-order.3",
+          "fr": "Bugün okula ben gidiyorum.",
+          "en": "I am the one going to school today.",
+          "ex": "Bugün okula ben gidiyorum.",
+          "exEn": "I am the one going to school today.",
+          "blank": "ben",
+          "note": "Ben immediately before the verb emphasizes who is going.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "sov-word-order.4",
+          "fr": "Annem çorba yapıyor.",
+          "en": "My mother is making soup.",
+          "ex": "Annem çorba yapıyor.",
+          "exEn": "My mother is making soup.",
+          "blank": "çorba",
+          "note": "Çorba answers what she is making.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "sov-word-order.5",
+          "fr": "Çocuk kapıyı açtı.",
+          "en": "The child opened the door.",
+          "ex": "Çocuk kapıyı açtı.",
+          "exEn": "The child opened the door.",
+          "blank": "kapıyı",
+          "note": "The object comes before açtı.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "sov-word-order.6",
+          "fr": "Deniz resim çiziyor.",
+          "en": "Deniz is drawing a picture.",
+          "ex": "Deniz resim çiziyor.",
+          "exEn": "Deniz is drawing a picture.",
+          "blank": "resim",
+          "note": "Resim is the thing being drawn.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "sov-word-order.7",
+          "fr": "Biz süt içiyoruz.",
+          "en": "We are drinking milk.",
+          "ex": "Biz süt içiyoruz.",
+          "exEn": "We are drinking milk.",
+          "blank": "süt",
+          "note": "Süt immediately precedes the verb.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "sov-word-order.8",
+          "fr": "Babam gazete okuyor.",
+          "en": "My father is reading a newspaper.",
+          "ex": "Babam gazete okuyor.",
+          "exEn": "My father is reading a newspaper.",
+          "blank": "gazete",
+          "note": "Gazete answers what he is reading.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "sov-word-order.9",
+          "fr": "Bu kitabı Ece aldı.",
+          "en": "It was Ece who bought this book.",
+          "ex": "Bu kitabı Ece aldı.",
+          "exEn": "It was Ece who bought this book.",
+          "blank": "Ece",
+          "note": "Ece is emphasized just before aldı.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "sov-word-order.10",
+          "fr": "Kedi suyu içti.",
+          "en": "The cat drank the water.",
+          "ex": "Kedi suyu içti.",
+          "exEn": "The cat drank the water.",
+          "blank": "suyu",
+          "note": "Suyu is the object of içti.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "sov-word-order.p1",
+          "fr": "Ayşe ekmek aldı.",
+          "en": "Ayşe bought bread.",
+          "options": [
+            "Bread bought Ayşe.",
+            "Ayşe is bread.",
+            "Ayşe sold bread."
+          ],
+          "ex": "Ayşe ekmek aldı.",
+          "exEn": "Ayşe bought bread.",
+          "mode": "recognition",
+          "ask": "What does this ordinary subject–object–verb sentence say? Ayşe ekmek aldı."
+        },
+        {
+          "id": "sov-word-order.p2",
+          "fr": "Kim geldi? Bugün buraya ___ geldi.",
+          "en": "Ali",
+          "options": [
+            "Ali'yi",
+            "Ali'ye",
+            "Ali'den"
+          ],
+          "ex": "Bugün buraya Ali geldi.",
+          "exEn": "It was Ali who came here today.",
+          "mode": "recognition",
+          "ask": "Fill in the focused subject. Kim geldi? Bugün buraya ___ geldi."
+        },
+        {
+          "id": "sov-word-order.p3",
+          "fr": "Can ne yedi? Can ___ yedi.",
+          "en": "elma",
+          "options": [
+            "evde",
+            "dün",
+            "hızla"
+          ],
+          "ex": "Can elma yedi.",
+          "exEn": "Can ate an apple.",
+          "mode": "recognition",
+          "ask": "Choose the missing object that answers what. Can ne yedi? Can ___ yedi."
         }
       ]
     }

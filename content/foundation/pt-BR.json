@@ -1441,8 +1441,8 @@
           "ask": "Choose the form identifying an event's scheduled location. «A festa ___ na minha casa.»",
           "en": "é",
           "options": [
+            "está",
             "sou",
-            "estão",
             "somos"
           ],
           "ex": "A festa é na minha casa.",
@@ -2329,16 +2329,16 @@
         },
         {
           "id": "contractions-de-em-with-articles.p2",
-          "fr": "O pão está ___ forno.",
-          "ask": "Combine em with o. «O pão está ___ forno.»",
+          "fr": "O leite está ___ copo.",
+          "ask": "Combine em with o. «O leite está ___ copo.»",
           "en": "no",
           "options": [
             "do",
             "da",
             "na"
           ],
-          "ex": "O pão está no forno.",
-          "exEn": "The bread is in the oven."
+          "ex": "O leite está no copo.",
+          "exEn": "The milk is in the glass."
         },
         {
           "id": "contractions-de-em-with-articles.p3",
@@ -2860,7 +2860,7 @@
         {
           "id": "adjective-agreement-pt.p1",
           "fr": "Estas flores são ___.",
-          "ask": "Match bonitas to the noun. «Estas flores são ___.»",
+          "ask": "Choose the form of bonito that agrees with flores. «Estas flores são ___.»",
           "en": "bonitas",
           "options": [
             "bonito",
@@ -3613,12 +3613,1822 @@
           "ask": "Choose the form for permission. «Eu ___ entrar? (may)»",
           "en": "posso",
           "options": [
-            "queremos",
-            "precisa",
-            "sabem"
+            "quero",
+            "preciso",
+            "costumo"
           ],
           "ex": "Eu posso entrar?",
           "exEn": "May I come in?"
+        }
+      ]
+    },
+    {
+      "id": "countries-and-place-names",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "Some place names usually take an article: o Brasil, a França. Combine em or de with that article. Most cities and Portugal have no article. Nationality adjectives agree with the person.",
+        "examples": [
+          {
+            "fr": "Ela mora no Brasil.",
+            "en": "She lives in Brazil.",
+            "note": "Some place names usually take an article: o Brasil, a França. Combine em or de with that article. Most cities and Portugal have no article. Nationality adjectives agree with the person."
+          },
+          {
+            "fr": "Ele vem da França.",
+            "en": "He comes from France.",
+            "note": "Some place names usually take an article: o Brasil, a França. Combine em or de with that article. Most cities and Portugal have no article. Nationality adjectives agree with the person."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Estamos em Portugal.",
+            "en": "We're in Portugal.",
+            "note": "Some place names usually take an article: o Brasil, a França. Combine em or de with that article. Most cities and Portugal have no article. Nationality adjectives agree with the person."
+          }
+        ],
+        "commonMistake": "Learn a place with its article. Use de Portugal and do Brasil, even though English uses from for both."
+      },
+      "items": [
+        {
+          "id": "countries-and-place-names.1",
+          "fr": "Ela mora no Brasil.",
+          "en": "She lives in Brazil.",
+          "note": "Some place names usually take an article: o Brasil, a França. Combine em or de with that article. Most cities and Portugal have no article. Nationality adjectives agree with the person.",
+          "ex": "Ela mora no Brasil.",
+          "exEn": "She lives in Brazil.",
+          "blank": "no",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "countries-and-place-names.2",
+          "fr": "Ele vem da França.",
+          "en": "He comes from France.",
+          "note": "Some place names usually take an article: o Brasil, a França. Combine em or de with that article. Most cities and Portugal have no article. Nationality adjectives agree with the person.",
+          "ex": "Ele vem da França.",
+          "exEn": "He comes from France.",
+          "blank": "da",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "countries-and-place-names.3",
+          "fr": "Estamos em Portugal.",
+          "en": "We're in Portugal.",
+          "note": "Some place names usually take an article: o Brasil, a França. Combine em or de with that article. Most cities and Portugal have no article. Nationality adjectives agree with the person.",
+          "ex": "Estamos em Portugal.",
+          "exEn": "We're in Portugal.",
+          "blank": "em",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "countries-and-place-names.4",
+          "fr": "Minha irmã é de Salvador.",
+          "en": "My sister is from Salvador.",
+          "note": "Some place names usually take an article: o Brasil, a França. Combine em or de with that article. Most cities and Portugal have no article. Nationality adjectives agree with the person.",
+          "ex": "Minha irmã é de Salvador.",
+          "exEn": "My sister is from Salvador.",
+          "blank": "de",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "countries-and-place-names.5",
+          "fr": "Vou ao Rio de Janeiro.",
+          "en": "I'm going to Rio de Janeiro.",
+          "note": "Some place names usually take an article: o Brasil, a França. Combine em or de with that article. Most cities and Portugal have no article. Nationality adjectives agree with the person.",
+          "ex": "Vou ao Rio de Janeiro.",
+          "exEn": "I'm going to Rio de Janeiro.",
+          "blank": "ao",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "countries-and-place-names.6",
+          "fr": "Minha tia mora na Bahia.",
+          "en": "My aunt lives in Bahia.",
+          "note": "Some place names usually take an article: o Brasil, a França. Combine em or de with that article. Most cities and Portugal have no article. Nationality adjectives agree with the person.",
+          "ex": "Minha tia mora na Bahia.",
+          "exEn": "My aunt lives in Bahia.",
+          "blank": "na",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "countries-and-place-names.7",
+          "fr": "As alunas são brasileiras.",
+          "en": "The students are Brazilian women.",
+          "note": "Some place names usually take an article: o Brasil, a França. Combine em or de with that article. Most cities and Portugal have no article. Nationality adjectives agree with the person.",
+          "ex": "As alunas são brasileiras.",
+          "exEn": "The students are Brazilian women.",
+          "blank": "brasileiras",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "countries-and-place-names.8",
+          "fr": "Os amigos são portugueses.",
+          "en": "The friends are Portuguese men.",
+          "note": "Some place names usually take an article: o Brasil, a França. Combine em or de with that article. Most cities and Portugal have no article. Nationality adjectives agree with the person.",
+          "ex": "Os amigos são portugueses.",
+          "exEn": "The friends are Portuguese men.",
+          "blank": "portugueses",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "countries-and-place-names.9",
+          "fr": "A médica é francesa.",
+          "en": "The doctor is a French woman.",
+          "note": "Some place names usually take an article: o Brasil, a França. Combine em or de with that article. Most cities and Portugal have no article. Nationality adjectives agree with the person.",
+          "ex": "A médica é francesa.",
+          "exEn": "The doctor is a French woman.",
+          "blank": "francesa",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "countries-and-place-names.10",
+          "fr": "Eles voltaram do Canadá.",
+          "en": "They came back from Canada.",
+          "note": "Some place names usually take an article: o Brasil, a França. Combine em or de with that article. Most cities and Portugal have no article. Nationality adjectives agree with the person.",
+          "ex": "Eles voltaram do Canadá.",
+          "exEn": "They came back from Canada.",
+          "blank": "do",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "countries-and-place-names.p1",
+          "fr": "A escola fica ___ Brasil.",
+          "ask": "Choose the ordinary form for being in Brazil. «A escola fica ___ Brasil.»",
+          "en": "no",
+          "options": [
+            "na",
+            "em",
+            "nos"
+          ],
+          "ex": "Minha irmã trabalha no Brasil.",
+          "exEn": "My sister works in Brazil."
+        },
+        {
+          "id": "countries-and-place-names.p2",
+          "fr": "Portugal",
+          "ask": "Which phrase means from Portugal?",
+          "en": "de Portugal",
+          "options": [
+            "do Portugal",
+            "da Portugal",
+            "no Portugal"
+          ],
+          "ex": "O artista veio de Portugal.",
+          "exEn": "The artist came from Portugal."
+        },
+        {
+          "id": "countries-and-place-names.p3",
+          "fr": "As meninas são ___.",
+          "ask": "Choose the matching nationality adjective. «As meninas são ___.»",
+          "en": "canadenses",
+          "options": [
+            "canadense",
+            "francês",
+            "português"
+          ],
+          "ex": "Minhas vizinhas são canadenses.",
+          "exEn": "My neighbors are Canadian women."
+        }
+      ]
+    },
+    {
+      "id": "everyday-vocab",
+      "category": "vocabulary",
+      "level": "A1",
+      "teaching": {
+        "rule": "Learn short expressions with the situation in which a speaker uses them. Com licença asks for room or attention, obrigado thanks someone, and de nada answers thanks.",
+        "examples": [
+          {
+            "fr": "Com licença, posso passar?",
+            "en": "Excuse me, can I get by?",
+            "note": "Learn short expressions with the situation in which a speaker uses them. Com licença asks for room or attention, obrigado thanks someone, and de nada answers thanks."
+          },
+          {
+            "fr": "De nada, Ana.",
+            "en": "You're welcome, Ana.",
+            "note": "Learn short expressions with the situation in which a speaker uses them. Com licença asks for room or attention, obrigado thanks someone, and de nada answers thanks."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Desculpa pelo atraso.",
+            "en": "Sorry I'm late.",
+            "note": "Learn short expressions with the situation in which a speaker uses them. Com licença asks for room or attention, obrigado thanks someone, and de nada answers thanks."
+          }
+        ],
+        "commonMistake": "Desculpa is an apology. When moving past someone in a queue, com licença is the usual opening."
+      },
+      "items": [
+        {
+          "id": "everyday-vocab.1",
+          "fr": "Com licença, posso passar?",
+          "en": "Excuse me, can I get by?",
+          "note": "Learn short expressions with the situation in which a speaker uses them. Com licença asks for room or attention, obrigado thanks someone, and de nada answers thanks.",
+          "ex": "Com licença, posso passar?",
+          "exEn": "Excuse me, can I get by?",
+          "blank": "Com licença",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-vocab.2",
+          "fr": "De nada, Ana.",
+          "en": "You're welcome, Ana.",
+          "note": "Learn short expressions with the situation in which a speaker uses them. Com licença asks for room or attention, obrigado thanks someone, and de nada answers thanks.",
+          "ex": "De nada, Ana.",
+          "exEn": "You're welcome, Ana.",
+          "blank": "De nada",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-vocab.3",
+          "fr": "Desculpa pelo atraso.",
+          "en": "Sorry I'm late.",
+          "note": "Learn short expressions with the situation in which a speaker uses them. Com licença asks for room or attention, obrigado thanks someone, and de nada answers thanks.",
+          "ex": "Desculpa pelo atraso.",
+          "exEn": "Sorry I'm late.",
+          "blank": "Desculpa",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-vocab.4",
+          "fr": "Minha chave sumiu.",
+          "en": "My key disappeared.",
+          "note": "Learn short expressions with the situation in which a speaker uses them. Com licença asks for room or attention, obrigado thanks someone, and de nada answers thanks.",
+          "ex": "Minha chave sumiu.",
+          "exEn": "My key disappeared.",
+          "blank": "chave",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-vocab.5",
+          "fr": "A porta da frente está aberta.",
+          "en": "The front door is open.",
+          "note": "Learn short expressions with the situation in which a speaker uses them. Com licença asks for room or attention, obrigado thanks someone, and de nada answers thanks.",
+          "ex": "A porta da frente está aberta.",
+          "exEn": "The front door is open.",
+          "blank": "porta",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-vocab.6",
+          "fr": "Seu celular tocou.",
+          "en": "Your phone rang.",
+          "note": "Learn short expressions with the situation in which a speaker uses them. Com licença asks for room or attention, obrigado thanks someone, and de nada answers thanks.",
+          "ex": "Seu celular tocou.",
+          "exEn": "Your phone rang.",
+          "blank": "celular",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-vocab.7",
+          "fr": "Tem gente na sala.",
+          "en": "There are people in the room.",
+          "note": "Learn short expressions with the situation in which a speaker uses them. Com licença asks for room or attention, obrigado thanks someone, and de nada answers thanks.",
+          "ex": "Tem gente na sala.",
+          "exEn": "There are people in the room.",
+          "blank": "gente",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-vocab.8",
+          "fr": "Minha bolsa ficou aqui.",
+          "en": "My bag stayed here.",
+          "note": "Learn short expressions with the situation in which a speaker uses them. Com licença asks for room or attention, obrigado thanks someone, and de nada answers thanks.",
+          "ex": "Minha bolsa ficou aqui.",
+          "exEn": "My bag stayed here.",
+          "blank": "bolsa",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-vocab.9",
+          "fr": "Agora posso falar.",
+          "en": "I can talk now.",
+          "note": "Learn short expressions with the situation in which a speaker uses them. Com licença asks for room or attention, obrigado thanks someone, and de nada answers thanks.",
+          "ex": "Agora posso falar.",
+          "exEn": "I can talk now.",
+          "blank": "Agora",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-vocab.10",
+          "fr": "Até amanhã, Paulo.",
+          "en": "See you tomorrow, Paulo.",
+          "note": "Learn short expressions with the situation in which a speaker uses them. Com licença asks for room or attention, obrigado thanks someone, and de nada answers thanks.",
+          "ex": "Até amanhã, Paulo.",
+          "exEn": "See you tomorrow, Paulo.",
+          "blank": "amanhã",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "everyday-vocab.p1",
+          "fr": "A fila está cheia.",
+          "ask": "Which phrase asks to get past someone? «A fila está cheia.»",
+          "en": "Com licença.",
+          "options": [
+            "De nada.",
+            "Até amanhã.",
+            "Boa noite."
+          ],
+          "ex": "Com licença, a saída é ali?",
+          "exEn": "Excuse me, is the exit over there?"
+        },
+        {
+          "id": "everyday-vocab.p2",
+          "fr": "O celular tocou na mochila.",
+          "ask": "Which object rang? «O celular tocou na mochila.»",
+          "en": "the phone",
+          "options": [
+            "the key",
+            "the door",
+            "the bag"
+          ],
+          "ex": "O celular tocou duas vezes.",
+          "exEn": "The phone rang twice."
+        },
+        {
+          "id": "everyday-vocab.p3",
+          "fr": "Até amanhã no café!",
+          "ask": "When will the friends meet? «Até amanhã no café!»",
+          "en": "tomorrow",
+          "options": [
+            "today",
+            "now",
+            "tonight"
+          ],
+          "ex": "A gente se vê amanhã.",
+          "exEn": "We'll see each other tomorrow."
+        }
+      ]
+    },
+    {
+      "id": "numbers-time",
+      "category": "vocabulary",
+      "level": "A1",
+      "teaching": {
+        "rule": "Use um or uma, dois or duas and masculine or feminine hundreds to match the noun. Clock times use uma hora and duas horas. Use primeiro for the first of the month. Ordinals agree too.",
+        "examples": [
+          {
+            "fr": "São duas horas.",
+            "en": "It's two o'clock.",
+            "note": "Use um or uma, dois or duas and masculine or feminine hundreds to match the noun. Clock times use uma hora and duas horas. Use primeiro for the first of the month. Ordinals agree too."
+          },
+          {
+            "fr": "É uma hora.",
+            "en": "It's one o'clock.",
+            "note": "Use um or uma, dois or duas and masculine or feminine hundreds to match the noun. Clock times use uma hora and duas horas. Use primeiro for the first of the month. Ordinals agree too."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "São duzentas páginas.",
+            "en": "There are two hundred pages.",
+            "note": "Use um or uma, dois or duas and masculine or feminine hundreds to match the noun. Clock times use uma hora and duas horas. Use primeiro for the first of the month. Ordinals agree too."
+          }
+        ],
+        "commonMistake": "A price of R$ 12,50 is doze reais e cinquenta centavos. The comma marks the centavos, and 18h is six in the evening."
+      },
+      "items": [
+        {
+          "id": "numbers-time.1",
+          "fr": "São duas horas.",
+          "en": "It's two o'clock.",
+          "note": "Use um or uma, dois or duas and masculine or feminine hundreds to match the noun. Clock times use uma hora and duas horas. Use primeiro for the first of the month. Ordinals agree too.",
+          "ex": "São duas horas.",
+          "exEn": "It's two o'clock.",
+          "blank": "duas",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "numbers-time.2",
+          "fr": "É uma hora.",
+          "en": "It's one o'clock.",
+          "note": "Use um or uma, dois or duas and masculine or feminine hundreds to match the noun. Clock times use uma hora and duas horas. Use primeiro for the first of the month. Ordinals agree too.",
+          "ex": "É uma hora.",
+          "exEn": "It's one o'clock.",
+          "blank": "uma",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "numbers-time.3",
+          "fr": "São duzentas páginas.",
+          "en": "There are two hundred pages.",
+          "note": "Use um or uma, dois or duas and masculine or feminine hundreds to match the noun. Clock times use uma hora and duas horas. Use primeiro for the first of the month. Ordinals agree too.",
+          "ex": "São duzentas páginas.",
+          "exEn": "There are two hundred pages.",
+          "blank": "duzentas",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "numbers-time.4",
+          "fr": "São dois ingressos.",
+          "en": "There are two tickets.",
+          "note": "Use um or uma, dois or duas and masculine or feminine hundreds to match the noun. Clock times use uma hora and duas horas. Use primeiro for the first of the month. Ordinals agree too.",
+          "ex": "São dois ingressos.",
+          "exEn": "There are two tickets.",
+          "blank": "dois",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "numbers-time.5",
+          "fr": "Custa mil reais.",
+          "en": "It costs one thousand reais.",
+          "note": "Use um or uma, dois or duas and masculine or feminine hundreds to match the noun. Clock times use uma hora and duas horas. Use primeiro for the first of the month. Ordinals agree too.",
+          "ex": "Custa mil reais.",
+          "exEn": "It costs one thousand reais.",
+          "blank": "mil",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "numbers-time.6",
+          "fr": "Hoje é primeiro de maio.",
+          "en": "Today is May first.",
+          "note": "Use um or uma, dois or duas and masculine or feminine hundreds to match the noun. Clock times use uma hora and duas horas. Use primeiro for the first of the month. Ordinals agree too.",
+          "ex": "Hoje é primeiro de maio.",
+          "exEn": "Today is May first.",
+          "blank": "primeiro",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "numbers-time.7",
+          "fr": "O filme começa às dezoito horas.",
+          "en": "The film starts at six p.m.",
+          "note": "Use um or uma, dois or duas and masculine or feminine hundreds to match the noun. Clock times use uma hora and duas horas. Use primeiro for the first of the month. Ordinals agree too.",
+          "ex": "O filme começa às dezoito horas.",
+          "exEn": "The film starts at six p.m.",
+          "blank": "dezoito",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "numbers-time.8",
+          "fr": "Ela chegou em terceiro lugar.",
+          "en": "She came in third place.",
+          "note": "Use um or uma, dois or duas and masculine or feminine hundreds to match the noun. Clock times use uma hora and duas horas. Use primeiro for the first of the month. Ordinals agree too.",
+          "ex": "Ela chegou em terceiro lugar.",
+          "exEn": "She came in third place.",
+          "blank": "terceiro",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "numbers-time.9",
+          "fr": "Moro no décimo andar.",
+          "en": "I live on the tenth floor.",
+          "note": "Use um or uma, dois or duas and masculine or feminine hundreds to match the noun. Clock times use uma hora and duas horas. Use primeiro for the first of the month. Ordinals agree too.",
+          "ex": "Moro no décimo andar.",
+          "exEn": "I live on the tenth floor.",
+          "blank": "décimo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "numbers-time.10",
+          "fr": "É a primeira porta.",
+          "en": "It's the first door.",
+          "note": "Use um or uma, dois or duas and masculine or feminine hundreds to match the noun. Clock times use uma hora and duas horas. Use primeiro for the first of the month. Ordinals agree too.",
+          "ex": "É a primeira porta.",
+          "exEn": "It's the first door.",
+          "blank": "primeira",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "numbers-time.p1",
+          "fr": "R$ 3,50",
+          "ask": "Read the price in reais. «R$ 3,50»",
+          "en": "três reais e cinquenta centavos",
+          "options": [
+            "trinta e cinco reais",
+            "três reais e cinco centavos",
+            "trezentos e cinquenta reais"
+          ],
+          "ex": "O suco custa três reais e cinquenta centavos.",
+          "exEn": "The juice costs three reais and fifty centavos."
+        },
+        {
+          "id": "numbers-time.p2",
+          "fr": "2ª sala",
+          "ask": "Choose the feminine ordinal. «2ª sala»",
+          "en": "segunda sala",
+          "options": [
+            "segundo andar",
+            "primeira sala",
+            "décima sala"
+          ],
+          "ex": "A prova é na segunda sala.",
+          "exEn": "The exam is in the second room."
+        },
+        {
+          "id": "numbers-time.p3",
+          "fr": "19h",
+          "ask": "What time is shown? «19h»",
+          "en": "seven in the evening",
+          "options": [
+            "nine in the evening",
+            "seven in the morning",
+            "nine in the morning"
+          ],
+          "ex": "Chego às dezenove horas.",
+          "exEn": "I arrive at seven p.m."
+        }
+      ]
+    },
+    {
+      "id": "family-vocab",
+      "category": "vocabulary",
+      "level": "A1",
+      "teaching": {
+        "rule": "Pai and mãe mean father and mother. Pais can include both parents. Avó means grandmother and avô grandfather; avós can refer to a mixed pair. Use irmã and irmão for sister and brother.",
+        "examples": [
+          {
+            "fr": "Minha mãe chegou.",
+            "en": "My mother arrived.",
+            "note": "Pai and mãe mean father and mother. Pais can include both parents. Avó means grandmother and avô grandfather; avós can refer to a mixed pair. Use irmã and irmão for sister and brother."
+          },
+          {
+            "fr": "Meu pai cozinha.",
+            "en": "My father cooks.",
+            "note": "Pai and mãe mean father and mother. Pais can include both parents. Avó means grandmother and avô grandfather; avós can refer to a mixed pair. Use irmã and irmão for sister and brother."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Meus pais moram aqui.",
+            "en": "My parents live here.",
+            "note": "Pai and mãe mean father and mother. Pais can include both parents. Avó means grandmother and avô grandfather; avós can refer to a mixed pair. Use irmã and irmão for sister and brother."
+          }
+        ],
+        "commonMistake": "Pais and país are different words. Meus pais means my parents. Meu país means my country."
+      },
+      "items": [
+        {
+          "id": "family-vocab.1",
+          "fr": "Minha mãe chegou.",
+          "en": "My mother arrived.",
+          "note": "Pai and mãe mean father and mother. Pais can include both parents. Avó means grandmother and avô grandfather; avós can refer to a mixed pair. Use irmã and irmão for sister and brother.",
+          "ex": "Minha mãe chegou.",
+          "exEn": "My mother arrived.",
+          "blank": "mãe",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "family-vocab.2",
+          "fr": "Meu pai cozinha.",
+          "en": "My father cooks.",
+          "note": "Pai and mãe mean father and mother. Pais can include both parents. Avó means grandmother and avô grandfather; avós can refer to a mixed pair. Use irmã and irmão for sister and brother.",
+          "ex": "Meu pai cozinha.",
+          "exEn": "My father cooks.",
+          "blank": "pai",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "family-vocab.3",
+          "fr": "Meus pais moram aqui.",
+          "en": "My parents live here.",
+          "note": "Pai and mãe mean father and mother. Pais can include both parents. Avó means grandmother and avô grandfather; avós can refer to a mixed pair. Use irmã and irmão for sister and brother.",
+          "ex": "Meus pais moram aqui.",
+          "exEn": "My parents live here.",
+          "blank": "pais",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "family-vocab.4",
+          "fr": "Minha avó conta histórias.",
+          "en": "My grandmother tells stories.",
+          "note": "Pai and mãe mean father and mother. Pais can include both parents. Avó means grandmother and avô grandfather; avós can refer to a mixed pair. Use irmã and irmão for sister and brother.",
+          "ex": "Minha avó conta histórias.",
+          "exEn": "My grandmother tells stories.",
+          "blank": "avó",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "family-vocab.5",
+          "fr": "Meu avô tem uma horta.",
+          "en": "My grandfather has a vegetable garden.",
+          "note": "Pai and mãe mean father and mother. Pais can include both parents. Avó means grandmother and avô grandfather; avós can refer to a mixed pair. Use irmã and irmão for sister and brother.",
+          "ex": "Meu avô tem uma horta.",
+          "exEn": "My grandfather has a vegetable garden.",
+          "blank": "avô",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "family-vocab.6",
+          "fr": "Meus avós vieram juntos.",
+          "en": "My grandparents came together.",
+          "note": "Pai and mãe mean father and mother. Pais can include both parents. Avó means grandmother and avô grandfather; avós can refer to a mixed pair. Use irmã and irmão for sister and brother.",
+          "ex": "Meus avós vieram juntos.",
+          "exEn": "My grandparents came together.",
+          "blank": "avós",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "family-vocab.7",
+          "fr": "Tenho uma irmã.",
+          "en": "I have a sister.",
+          "note": "Pai and mãe mean father and mother. Pais can include both parents. Avó means grandmother and avô grandfather; avós can refer to a mixed pair. Use irmã and irmão for sister and brother.",
+          "ex": "Tenho uma irmã.",
+          "exEn": "I have a sister.",
+          "blank": "irmã",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "family-vocab.8",
+          "fr": "Meu irmão é mais novo.",
+          "en": "My brother is younger.",
+          "note": "Pai and mãe mean father and mother. Pais can include both parents. Avó means grandmother and avô grandfather; avós can refer to a mixed pair. Use irmã and irmão for sister and brother.",
+          "ex": "Meu irmão é mais novo.",
+          "exEn": "My brother is younger.",
+          "blank": "irmão",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "family-vocab.9",
+          "fr": "Minha tia trabalha perto.",
+          "en": "My aunt works nearby.",
+          "note": "Pai and mãe mean father and mother. Pais can include both parents. Avó means grandmother and avô grandfather; avós can refer to a mixed pair. Use irmã and irmão for sister and brother.",
+          "ex": "Minha tia trabalha perto.",
+          "exEn": "My aunt works nearby.",
+          "blank": "tia",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "family-vocab.10",
+          "fr": "Meu primo joga bola.",
+          "en": "My cousin plays ball.",
+          "note": "Pai and mãe mean father and mother. Pais can include both parents. Avó means grandmother and avô grandfather; avós can refer to a mixed pair. Use irmã and irmão for sister and brother.",
+          "ex": "Meu primo joga bola.",
+          "exEn": "My cousin plays ball.",
+          "blank": "primo",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "family-vocab.p1",
+          "fr": "Meus pais viajaram.",
+          "ask": "Who traveled? «Meus pais viajaram.»",
+          "en": "my parents",
+          "options": [
+            "my grandparents",
+            "my cousins",
+            "my siblings"
+          ],
+          "ex": "Meus pais voltam hoje.",
+          "exEn": "My parents come back today."
+        },
+        {
+          "id": "family-vocab.p2",
+          "fr": "o pai da minha mãe",
+          "ask": "Which word means grandfather? «o pai da minha mãe»",
+          "en": "avô",
+          "options": [
+            "avó",
+            "tio",
+            "primo"
+          ],
+          "ex": "O avô da Ana vem jantar.",
+          "exEn": "Ana's grandfather is coming to dinner."
+        },
+        {
+          "id": "family-vocab.p3",
+          "fr": "A filha da minha tia estuda aqui.",
+          "ask": "Which relative did João mention? «A filha da minha tia estuda aqui.»",
+          "en": "his cousin",
+          "options": [
+            "his mother",
+            "his grandmother",
+            "his sister"
+          ],
+          "ex": "Minha prima estuda no centro.",
+          "exEn": "My cousin studies downtown."
+        }
+      ]
+    },
+    {
+      "id": "food-drink-vocab",
+      "category": "vocabulary",
+      "level": "A1",
+      "teaching": {
+        "rule": "Recognize meal and menu words as a set: pão at the padaria, suco at the lanchonete, and a price per quilo at a self-service restaurant. Café can mean the drink; café da manhã is breakfast.",
+        "examples": [
+          {
+            "fr": "Quero um pão de queijo.",
+            "en": "I'd like a cheese roll.",
+            "note": "Recognize meal and menu words as a set: pão at the padaria, suco at the lanchonete, and a price per quilo at a self-service restaurant. Café can mean the drink; café da manhã is breakfast."
+          },
+          {
+            "fr": "O suco é de laranja.",
+            "en": "The juice is orange juice.",
+            "note": "Recognize meal and menu words as a set: pão at the padaria, suco at the lanchonete, and a price per quilo at a self-service restaurant. Café can mean the drink; café da manhã is breakfast."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "O preço é por quilo.",
+            "en": "The price is per kilogram.",
+            "note": "Recognize meal and menu words as a set: pão at the padaria, suco at the lanchonete, and a price per quilo at a self-service restaurant. Café can mean the drink; café da manhã is breakfast."
+          }
+        ],
+        "commonMistake": "A restaurant sign por quilo means you pay by weight. It does not mean each customer receives one kilogram."
+      },
+      "items": [
+        {
+          "id": "food-drink-vocab.1",
+          "fr": "Quero um pão de queijo.",
+          "en": "I'd like a cheese roll.",
+          "note": "Recognize meal and menu words as a set: pão at the padaria, suco at the lanchonete, and a price per quilo at a self-service restaurant. Café can mean the drink; café da manhã is breakfast.",
+          "ex": "Quero um pão de queijo.",
+          "exEn": "I'd like a cheese roll.",
+          "blank": "pão",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "food-drink-vocab.2",
+          "fr": "O suco é de laranja.",
+          "en": "The juice is orange juice.",
+          "note": "Recognize meal and menu words as a set: pão at the padaria, suco at the lanchonete, and a price per quilo at a self-service restaurant. Café can mean the drink; café da manhã is breakfast.",
+          "ex": "O suco é de laranja.",
+          "exEn": "The juice is orange juice.",
+          "blank": "suco",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "food-drink-vocab.3",
+          "fr": "O preço é por quilo.",
+          "en": "The price is per kilogram.",
+          "note": "Recognize meal and menu words as a set: pão at the padaria, suco at the lanchonete, and a price per quilo at a self-service restaurant. Café can mean the drink; café da manhã is breakfast.",
+          "ex": "O preço é por quilo.",
+          "exEn": "The price is per kilogram.",
+          "blank": "quilo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "food-drink-vocab.4",
+          "fr": "O feijão está pronto.",
+          "en": "The beans are ready.",
+          "note": "Recognize meal and menu words as a set: pão at the padaria, suco at the lanchonete, and a price per quilo at a self-service restaurant. Café can mean the drink; café da manhã is breakfast.",
+          "ex": "O feijão está pronto.",
+          "exEn": "The beans are ready.",
+          "blank": "feijão",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "food-drink-vocab.5",
+          "fr": "Sirva o arroz primeiro.",
+          "en": "Serve the rice first.",
+          "note": "Recognize meal and menu words as a set: pão at the padaria, suco at the lanchonete, and a price per quilo at a self-service restaurant. Café can mean the drink; café da manhã is breakfast.",
+          "ex": "Sirva o arroz primeiro.",
+          "exEn": "Serve the rice first.",
+          "blank": "arroz",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "food-drink-vocab.6",
+          "fr": "Uma água sem gás, por favor.",
+          "en": "One still water, please.",
+          "note": "Recognize meal and menu words as a set: pão at the padaria, suco at the lanchonete, and a price per quilo at a self-service restaurant. Café can mean the drink; café da manhã is breakfast.",
+          "ex": "Uma água sem gás, por favor.",
+          "exEn": "One still water, please.",
+          "blank": "água",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "food-drink-vocab.7",
+          "fr": "Vou tomar café sem açúcar.",
+          "en": "I'll have coffee without sugar.",
+          "note": "Recognize meal and menu words as a set: pão at the padaria, suco at the lanchonete, and a price per quilo at a self-service restaurant. Café can mean the drink; café da manhã is breakfast.",
+          "ex": "Vou tomar café sem açúcar.",
+          "exEn": "I'll have coffee without sugar.",
+          "blank": "café",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "food-drink-vocab.8",
+          "fr": "O almoço é ao meio-dia.",
+          "en": "Lunch is at noon.",
+          "note": "Recognize meal and menu words as a set: pão at the padaria, suco at the lanchonete, and a price per quilo at a self-service restaurant. Café can mean the drink; café da manhã is breakfast.",
+          "ex": "O almoço é ao meio-dia.",
+          "exEn": "Lunch is at noon.",
+          "blank": "almoço",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "food-drink-vocab.9",
+          "fr": "O jantar está na mesa.",
+          "en": "Dinner is on the table.",
+          "note": "Recognize meal and menu words as a set: pão at the padaria, suco at the lanchonete, and a price per quilo at a self-service restaurant. Café can mean the drink; café da manhã is breakfast.",
+          "ex": "O jantar está na mesa.",
+          "exEn": "Dinner is on the table.",
+          "blank": "jantar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "food-drink-vocab.10",
+          "fr": "No café da manhã, como fruta.",
+          "en": "I eat fruit at breakfast.",
+          "note": "Recognize meal and menu words as a set: pão at the padaria, suco at the lanchonete, and a price per quilo at a self-service restaurant. Café can mean the drink; café da manhã is breakfast.",
+          "ex": "No café da manhã, como fruta.",
+          "exEn": "I eat fruit at breakfast.",
+          "blank": "café da manhã",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "food-drink-vocab.p1",
+          "fr": "Café da manhã até as dez.",
+          "ask": "Which meal does the notice advertise? «Café da manhã até as dez.»",
+          "en": "breakfast",
+          "options": [
+            "lunch",
+            "afternoon snack",
+            "dinner"
+          ],
+          "ex": "O café da manhã já começou.",
+          "exEn": "Breakfast has already started."
+        },
+        {
+          "id": "food-drink-vocab.p2",
+          "fr": "Restaurante por quilo.",
+          "ask": "How is this meal priced? «Restaurante por quilo.»",
+          "en": "by weight",
+          "options": [
+            "by table",
+            "by time",
+            "by person"
+          ],
+          "ex": "Aqui a comida é vendida por quilo.",
+          "exEn": "Here food is sold by weight."
+        },
+        {
+          "id": "food-drink-vocab.p3",
+          "fr": "Bebidas da lanchonete",
+          "ask": "Which drink is squeezed from fruit? «Bebidas da lanchonete»",
+          "en": "suco de laranja",
+          "options": [
+            "café com leite",
+            "água com gás",
+            "chá de erva-doce"
+          ],
+          "ex": "Pedi suco de laranja sem gelo.",
+          "exEn": "I ordered orange juice without ice."
+        }
+      ]
+    },
+    {
+      "id": "home-vocab",
+      "category": "vocabulary",
+      "level": "A1",
+      "teaching": {
+        "rule": "Use room names to locate household objects. Cozinha is the kitchen, quarto the bedroom, and sala often the living room. Apartamento is an apartment. A two-bedroom flat has dois quartos.",
+        "examples": [
+          {
+            "fr": "O sofá fica na sala.",
+            "en": "The sofa is in the living room.",
+            "note": "Use room names to locate household objects. Cozinha is the kitchen, quarto the bedroom, and sala often the living room. Apartamento is an apartment. A two-bedroom flat has dois quartos."
+          },
+          {
+            "fr": "O fogão fica na cozinha.",
+            "en": "The stove is in the kitchen.",
+            "note": "Use room names to locate household objects. Cozinha is the kitchen, quarto the bedroom, and sala often the living room. Apartamento is an apartment. A two-bedroom flat has dois quartos."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "O bebê dorme no quarto.",
+            "en": "The baby sleeps in the bedroom.",
+            "note": "Use room names to locate household objects. Cozinha is the kitchen, quarto the bedroom, and sala often the living room. Apartamento is an apartment. A two-bedroom flat has dois quartos."
+          }
+        ],
+        "commonMistake": "Quarto on a property listing counts bedrooms. Sala refers to a different living space."
+      },
+      "items": [
+        {
+          "id": "home-vocab.1",
+          "fr": "O sofá fica na sala.",
+          "en": "The sofa is in the living room.",
+          "note": "Use room names to locate household objects. Cozinha is the kitchen, quarto the bedroom, and sala often the living room. Apartamento is an apartment. A two-bedroom flat has dois quartos.",
+          "ex": "O sofá fica na sala.",
+          "exEn": "The sofa is in the living room.",
+          "blank": "sala",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "home-vocab.2",
+          "fr": "O fogão fica na cozinha.",
+          "en": "The stove is in the kitchen.",
+          "note": "Use room names to locate household objects. Cozinha is the kitchen, quarto the bedroom, and sala often the living room. Apartamento is an apartment. A two-bedroom flat has dois quartos.",
+          "ex": "O fogão fica na cozinha.",
+          "exEn": "The stove is in the kitchen.",
+          "blank": "cozinha",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "home-vocab.3",
+          "fr": "O bebê dorme no quarto.",
+          "en": "The baby sleeps in the bedroom.",
+          "note": "Use room names to locate household objects. Cozinha is the kitchen, quarto the bedroom, and sala often the living room. Apartamento is an apartment. A two-bedroom flat has dois quartos.",
+          "ex": "O bebê dorme no quarto.",
+          "exEn": "The baby sleeps in the bedroom.",
+          "blank": "quarto",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "home-vocab.4",
+          "fr": "O banheiro fica no fim do corredor.",
+          "en": "The bathroom is at the end of the hall.",
+          "note": "Use room names to locate household objects. Cozinha is the kitchen, quarto the bedroom, and sala often the living room. Apartamento is an apartment. A two-bedroom flat has dois quartos.",
+          "ex": "O banheiro fica no fim do corredor.",
+          "exEn": "The bathroom is at the end of the hall.",
+          "blank": "banheiro",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "home-vocab.5",
+          "fr": "Arrumei a cama.",
+          "en": "I made the bed.",
+          "note": "Use room names to locate household objects. Cozinha is the kitchen, quarto the bedroom, and sala often the living room. Apartamento is an apartment. A two-bedroom flat has dois quartos.",
+          "ex": "Arrumei a cama.",
+          "exEn": "I made the bed.",
+          "blank": "cama",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "home-vocab.6",
+          "fr": "Abra a janela.",
+          "en": "Open the window.",
+          "note": "Use room names to locate household objects. Cozinha is the kitchen, quarto the bedroom, and sala often the living room. Apartamento is an apartment. A two-bedroom flat has dois quartos.",
+          "ex": "Abra a janela.",
+          "exEn": "Open the window.",
+          "blank": "janela",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "home-vocab.7",
+          "fr": "A mesa tem quatro lugares.",
+          "en": "The table seats four.",
+          "note": "Use room names to locate household objects. Cozinha is the kitchen, quarto the bedroom, and sala often the living room. Apartamento is an apartment. A two-bedroom flat has dois quartos.",
+          "ex": "A mesa tem quatro lugares.",
+          "exEn": "The table seats four.",
+          "blank": "mesa",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "home-vocab.8",
+          "fr": "Puxe uma cadeira.",
+          "en": "Pull up a chair.",
+          "note": "Use room names to locate household objects. Cozinha is the kitchen, quarto the bedroom, and sala often the living room. Apartamento is an apartment. A two-bedroom flat has dois quartos.",
+          "ex": "Puxe uma cadeira.",
+          "exEn": "Pull up a chair.",
+          "blank": "cadeira",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "home-vocab.9",
+          "fr": "Guarde o leite na geladeira.",
+          "en": "Put the milk in the fridge.",
+          "note": "Use room names to locate household objects. Cozinha is the kitchen, quarto the bedroom, and sala often the living room. Apartamento is an apartment. A two-bedroom flat has dois quartos.",
+          "ex": "Guarde o leite na geladeira.",
+          "exEn": "Put the milk in the fridge.",
+          "blank": "geladeira",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "home-vocab.10",
+          "fr": "A louça está na pia.",
+          "en": "The dishes are in the sink.",
+          "note": "Use room names to locate household objects. Cozinha is the kitchen, quarto the bedroom, and sala often the living room. Apartamento is an apartment. A two-bedroom flat has dois quartos.",
+          "ex": "A louça está na pia.",
+          "exEn": "The dishes are in the sink.",
+          "blank": "pia",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "home-vocab.p1",
+          "fr": "Apartamento com três quartos e sala.",
+          "ask": "How many bedrooms does this ad list? «Apartamento com três quartos e sala.»",
+          "en": "three",
+          "options": [
+            "one",
+            "two",
+            "four"
+          ],
+          "ex": "O anúncio diz que há três quartos.",
+          "exEn": "The listing says there are three bedrooms."
+        },
+        {
+          "id": "home-vocab.p2",
+          "fr": "Onde guardo o leite?",
+          "ask": "Which appliance keeps milk cold? «Onde guardo o leite?»",
+          "en": "geladeira",
+          "options": [
+            "fogão",
+            "forno",
+            "chuveiro"
+          ],
+          "ex": "A manteiga está na geladeira.",
+          "exEn": "The butter is in the refrigerator."
+        },
+        {
+          "id": "home-vocab.p3",
+          "fr": "Fechei a janela do quarto.",
+          "ask": "Which object did the speaker close? «Fechei a janela do quarto.»",
+          "en": "the bedroom window",
+          "options": [
+            "the kitchen door",
+            "the bathroom tap",
+            "the living-room closet"
+          ],
+          "ex": "A janela do quarto não abre.",
+          "exEn": "The bedroom window won't open."
+        }
+      ]
+    },
+    {
+      "id": "colors-vocab",
+      "category": "vocabulary",
+      "level": "A1",
+      "teaching": {
+        "rule": "Many color adjectives agree in number and, where possible, gender: uma bolsa preta, sapatos pretos. Azul has the same singular for both genders. Color labels made from nouns, such as laranja, often stay unchanged.",
+        "examples": [
+          {
+            "fr": "Comprei uma caneta preta.",
+            "en": "I bought a black pen.",
+            "note": "Many color adjectives agree in number and, where possible, gender: uma bolsa preta, sapatos pretos. Azul has the same singular for both genders. Color labels made from nouns, such as laranja, often stay unchanged."
+          },
+          {
+            "fr": "Meus sapatos são pretos.",
+            "en": "My shoes are black.",
+            "note": "Many color adjectives agree in number and, where possible, gender: uma bolsa preta, sapatos pretos. Azul has the same singular for both genders. Color labels made from nouns, such as laranja, often stay unchanged."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "A blusa é azul.",
+            "en": "The blouse is blue.",
+            "note": "Many color adjectives agree in number and, where possible, gender: uma bolsa preta, sapatos pretos. Azul has the same singular for both genders. Color labels made from nouns, such as laranja, often stay unchanged."
+          }
+        ],
+        "commonMistake": "Match verde to plural verdes. Do not expect a separate feminine form verda."
+      },
+      "items": [
+        {
+          "id": "colors-vocab.1",
+          "fr": "Comprei uma caneta preta.",
+          "en": "I bought a black pen.",
+          "note": "Many color adjectives agree in number and, where possible, gender: uma bolsa preta, sapatos pretos. Azul has the same singular for both genders. Color labels made from nouns, such as laranja, often stay unchanged.",
+          "ex": "Comprei uma caneta preta.",
+          "exEn": "I bought a black pen.",
+          "blank": "preta",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "colors-vocab.2",
+          "fr": "Meus sapatos são pretos.",
+          "en": "My shoes are black.",
+          "note": "Many color adjectives agree in number and, where possible, gender: uma bolsa preta, sapatos pretos. Azul has the same singular for both genders. Color labels made from nouns, such as laranja, often stay unchanged.",
+          "ex": "Meus sapatos são pretos.",
+          "exEn": "My shoes are black.",
+          "blank": "pretos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "colors-vocab.3",
+          "fr": "A blusa é azul.",
+          "en": "The blouse is blue.",
+          "note": "Many color adjectives agree in number and, where possible, gender: uma bolsa preta, sapatos pretos. Azul has the same singular for both genders. Color labels made from nouns, such as laranja, often stay unchanged.",
+          "ex": "A blusa é azul.",
+          "exEn": "The blouse is blue.",
+          "blank": "azul",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "colors-vocab.4",
+          "fr": "As paredes são azuis.",
+          "en": "The walls are blue.",
+          "note": "Many color adjectives agree in number and, where possible, gender: uma bolsa preta, sapatos pretos. Azul has the same singular for both genders. Color labels made from nouns, such as laranja, often stay unchanged.",
+          "ex": "As paredes são azuis.",
+          "exEn": "The walls are blue.",
+          "blank": "azuis",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "colors-vocab.5",
+          "fr": "As folhas estão verdes.",
+          "en": "The leaves are green.",
+          "note": "Many color adjectives agree in number and, where possible, gender: uma bolsa preta, sapatos pretos. Azul has the same singular for both genders. Color labels made from nouns, such as laranja, often stay unchanged.",
+          "ex": "As folhas estão verdes.",
+          "exEn": "The leaves are green.",
+          "blank": "verdes",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "colors-vocab.6",
+          "fr": "Quero a camisa branca.",
+          "en": "I want the white shirt.",
+          "note": "Many color adjectives agree in number and, where possible, gender: uma bolsa preta, sapatos pretos. Azul has the same singular for both genders. Color labels made from nouns, such as laranja, often stay unchanged.",
+          "ex": "Quero a camisa branca.",
+          "exEn": "I want the white shirt.",
+          "blank": "branca",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "colors-vocab.7",
+          "fr": "Os copos são vermelhos.",
+          "en": "The cups are red.",
+          "note": "Many color adjectives agree in number and, where possible, gender: uma bolsa preta, sapatos pretos. Azul has the same singular for both genders. Color labels made from nouns, such as laranja, often stay unchanged.",
+          "ex": "Os copos são vermelhos.",
+          "exEn": "The cups are red.",
+          "blank": "vermelhos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "colors-vocab.8",
+          "fr": "A saia era amarela.",
+          "en": "The skirt was yellow.",
+          "note": "Many color adjectives agree in number and, where possible, gender: uma bolsa preta, sapatos pretos. Azul has the same singular for both genders. Color labels made from nouns, such as laranja, often stay unchanged.",
+          "ex": "A saia era amarela.",
+          "exEn": "The skirt was yellow.",
+          "blank": "amarela",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "colors-vocab.9",
+          "fr": "Escolhi duas bolsas laranja.",
+          "en": "I chose two orange bags.",
+          "note": "Many color adjectives agree in number and, where possible, gender: uma bolsa preta, sapatos pretos. Azul has the same singular for both genders. Color labels made from nouns, such as laranja, often stay unchanged.",
+          "ex": "Escolhi duas bolsas laranja.",
+          "exEn": "I chose two orange bags.",
+          "blank": "laranja",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "colors-vocab.10",
+          "fr": "A porta é cinza.",
+          "en": "The door is gray.",
+          "note": "Many color adjectives agree in number and, where possible, gender: uma bolsa preta, sapatos pretos. Azul has the same singular for both genders. Color labels made from nouns, such as laranja, often stay unchanged.",
+          "ex": "A porta é cinza.",
+          "exEn": "The door is gray.",
+          "blank": "cinza",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "colors-vocab.p1",
+          "fr": "dois casacos ___",
+          "ask": "Which plural adjective means blue? «dois casacos ___»",
+          "en": "azuis",
+          "options": [
+            "azul",
+            "verdes",
+            "pretos"
+          ],
+          "ex": "Os dois lenços são azuis.",
+          "exEn": "Both scarves are blue."
+        },
+        {
+          "id": "colors-vocab.p2",
+          "fr": "Minha bicicleta é vermelha.",
+          "ask": "What color is the bicycle? «Minha bicicleta é vermelha.»",
+          "en": "red",
+          "options": [
+            "yellow",
+            "blue",
+            "white"
+          ],
+          "ex": "A bicicleta vermelha é da Lia.",
+          "exEn": "The red bike is Lia's."
+        },
+        {
+          "id": "colors-vocab.p3",
+          "fr": "duas saias ___",
+          "ask": "Choose the adjective for two white skirts. «duas saias ___»",
+          "en": "brancas",
+          "options": [
+            "brancos",
+            "branca",
+            "branco"
+          ],
+          "ex": "Ela trouxe duas saias brancas.",
+          "exEn": "She brought two white skirts."
+        }
+      ]
+    },
+    {
+      "id": "body-vocab",
+      "category": "vocabulary",
+      "level": "A1",
+      "teaching": {
+        "rule": "Use the definite article with a part of the body when the owner is clear. To say something hurts, use meu braço dói or estou com dor no braço. Plural body parts take doem.",
+        "examples": [
+          {
+            "fr": "Minha cabeça dói.",
+            "en": "My head hurts.",
+            "note": "Use the definite article with a part of the body when the owner is clear. To say something hurts, use meu braço dói or estou com dor no braço. Plural body parts take doem."
+          },
+          {
+            "fr": "Estou com dor no braço.",
+            "en": "My arm hurts.",
+            "note": "Use the definite article with a part of the body when the owner is clear. To say something hurts, use meu braço dói or estou com dor no braço. Plural body parts take doem."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Meus pés doem.",
+            "en": "My feet hurt.",
+            "note": "Use the definite article with a part of the body when the owner is clear. To say something hurts, use meu braço dói or estou com dor no braço. Plural body parts take doem."
+          }
+        ],
+        "commonMistake": "Dói describes one painful part. If both feet hurt, say meus pés doem."
+      },
+      "items": [
+        {
+          "id": "body-vocab.1",
+          "fr": "Minha cabeça dói.",
+          "en": "My head hurts.",
+          "note": "Use the definite article with a part of the body when the owner is clear. To say something hurts, use meu braço dói or estou com dor no braço. Plural body parts take doem.",
+          "ex": "Minha cabeça dói.",
+          "exEn": "My head hurts.",
+          "blank": "cabeça",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "body-vocab.2",
+          "fr": "Estou com dor no braço.",
+          "en": "My arm hurts.",
+          "note": "Use the definite article with a part of the body when the owner is clear. To say something hurts, use meu braço dói or estou com dor no braço. Plural body parts take doem.",
+          "ex": "Estou com dor no braço.",
+          "exEn": "My arm hurts.",
+          "blank": "braço",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "body-vocab.3",
+          "fr": "Meus pés doem.",
+          "en": "My feet hurt.",
+          "note": "Use the definite article with a part of the body when the owner is clear. To say something hurts, use meu braço dói or estou com dor no braço. Plural body parts take doem.",
+          "ex": "Meus pés doem.",
+          "exEn": "My feet hurt.",
+          "blank": "pés",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "body-vocab.4",
+          "fr": "Abra a boca.",
+          "en": "Open your mouth.",
+          "note": "Use the definite article with a part of the body when the owner is clear. To say something hurts, use meu braço dói or estou com dor no braço. Plural body parts take doem.",
+          "ex": "Abra a boca.",
+          "exEn": "Open your mouth.",
+          "blank": "boca",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "body-vocab.5",
+          "fr": "Lavei a mão direita.",
+          "en": "I washed my right hand.",
+          "note": "Use the definite article with a part of the body when the owner is clear. To say something hurts, use meu braço dói or estou com dor no braço. Plural body parts take doem.",
+          "ex": "Lavei a mão direita.",
+          "exEn": "I washed my right hand.",
+          "blank": "mão",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "body-vocab.6",
+          "fr": "Machuquei o joelho.",
+          "en": "I hurt my knee.",
+          "note": "Use the definite article with a part of the body when the owner is clear. To say something hurts, use meu braço dói or estou com dor no braço. Plural body parts take doem.",
+          "ex": "Machuquei o joelho.",
+          "exEn": "I hurt my knee.",
+          "blank": "joelho",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "body-vocab.7",
+          "fr": "Minha barriga dói.",
+          "en": "My stomach hurts.",
+          "note": "Use the definite article with a part of the body when the owner is clear. To say something hurts, use meu braço dói or estou com dor no braço. Plural body parts take doem.",
+          "ex": "Minha barriga dói.",
+          "exEn": "My stomach hurts.",
+          "blank": "barriga",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "body-vocab.8",
+          "fr": "Feche os olhos.",
+          "en": "Close your eyes.",
+          "note": "Use the definite article with a part of the body when the owner is clear. To say something hurts, use meu braço dói or estou com dor no braço. Plural body parts take doem.",
+          "ex": "Feche os olhos.",
+          "exEn": "Close your eyes.",
+          "blank": "olhos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "body-vocab.9",
+          "fr": "Ela cortou o dedo.",
+          "en": "She cut her finger.",
+          "note": "Use the definite article with a part of the body when the owner is clear. To say something hurts, use meu braço dói or estou com dor no braço. Plural body parts take doem.",
+          "ex": "Ela cortou o dedo.",
+          "exEn": "She cut her finger.",
+          "blank": "dedo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "body-vocab.10",
+          "fr": "Meu nariz está entupido.",
+          "en": "My nose is blocked.",
+          "note": "Use the definite article with a part of the body when the owner is clear. To say something hurts, use meu braço dói or estou com dor no braço. Plural body parts take doem.",
+          "ex": "Meu nariz está entupido.",
+          "exEn": "My nose is blocked.",
+          "blank": "nariz",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "body-vocab.p1",
+          "fr": "Estou com dor no joelho esquerdo.",
+          "ask": "Where does the speaker feel pain? «Estou com dor no joelho esquerdo.»",
+          "en": "the left knee",
+          "options": [
+            "the right knee",
+            "the left arm",
+            "the right arm"
+          ],
+          "ex": "Hoje meu joelho esquerdo dói.",
+          "exEn": "Today my left knee hurts."
+        },
+        {
+          "id": "body-vocab.p2",
+          "fr": "partes do corpo",
+          "ask": "Which part is used to smell? «partes do corpo»",
+          "en": "nariz",
+          "options": [
+            "orelha",
+            "mão",
+            "pé"
+          ],
+          "ex": "O nariz do menino está frio.",
+          "exEn": "The boy's nose is cold."
+        },
+        {
+          "id": "body-vocab.p3",
+          "fr": "Minhas pernas ___.",
+          "ask": "Choose the plural verb for hurt. «Minhas pernas ___.»",
+          "en": "doem",
+          "options": [
+            "dói",
+            "dó",
+            "doeu"
+          ],
+          "ex": "Depois da corrida, minhas pernas doem.",
+          "exEn": "After the run, my legs hurt."
+        }
+      ]
+    },
+    {
+      "id": "clothing-vocab",
+      "category": "vocabulary",
+      "level": "A1",
+      "teaching": {
+        "rule": "Learn clothes with their articles and the actions used in a shop. Experimentar roupa means try a garment on; vestir is to put it on or wear it, and calçar applies to shoes.",
+        "examples": [
+          {
+            "fr": "Posso experimentar a camisa?",
+            "en": "Can I try the shirt on?",
+            "note": "Learn clothes with their articles and the actions used in a shop. Experimentar roupa means try a garment on; vestir is to put it on or wear it, and calçar applies to shoes."
+          },
+          {
+            "fr": "Quero um tamanho menor.",
+            "en": "I'd like a smaller size.",
+            "note": "Learn clothes with their articles and the actions used in a shop. Experimentar roupa means try a garment on; vestir is to put it on or wear it, and calçar applies to shoes."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Vou calçar as botas.",
+            "en": "I'm going to put on my boots.",
+            "note": "Learn clothes with their articles and the actions used in a shop. Experimentar roupa means try a garment on; vestir is to put it on or wear it, and calçar applies to shoes."
+          }
+        ],
+        "commonMistake": "Tamanho is size. Ask Tem um tamanho maior? when you want a bigger version of the same garment."
+      },
+      "items": [
+        {
+          "id": "clothing-vocab.1",
+          "fr": "Posso experimentar a camisa?",
+          "en": "Can I try the shirt on?",
+          "note": "Learn clothes with their articles and the actions used in a shop. Experimentar roupa means try a garment on; vestir is to put it on or wear it, and calçar applies to shoes.",
+          "ex": "Posso experimentar a camisa?",
+          "exEn": "Can I try the shirt on?",
+          "blank": "experimentar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "clothing-vocab.2",
+          "fr": "Quero um tamanho menor.",
+          "en": "I'd like a smaller size.",
+          "note": "Learn clothes with their articles and the actions used in a shop. Experimentar roupa means try a garment on; vestir is to put it on or wear it, and calçar applies to shoes.",
+          "ex": "Quero um tamanho menor.",
+          "exEn": "I'd like a smaller size.",
+          "blank": "tamanho",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "clothing-vocab.3",
+          "fr": "Vou calçar as botas.",
+          "en": "I'm going to put on my boots.",
+          "note": "Learn clothes with their articles and the actions used in a shop. Experimentar roupa means try a garment on; vestir is to put it on or wear it, and calçar applies to shoes.",
+          "ex": "Vou calçar as botas.",
+          "exEn": "I'm going to put on my boots.",
+          "blank": "calçar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "clothing-vocab.4",
+          "fr": "Comprei uma calça jeans.",
+          "en": "I bought a pair of jeans.",
+          "note": "Learn clothes with their articles and the actions used in a shop. Experimentar roupa means try a garment on; vestir is to put it on or wear it, and calçar applies to shoes.",
+          "ex": "Comprei uma calça jeans.",
+          "exEn": "I bought a pair of jeans.",
+          "blank": "calça",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "clothing-vocab.5",
+          "fr": "A camiseta rasgou.",
+          "en": "The T-shirt tore.",
+          "note": "Learn clothes with their articles and the actions used in a shop. Experimentar roupa means try a garment on; vestir is to put it on or wear it, and calçar applies to shoes.",
+          "ex": "A camiseta rasgou.",
+          "exEn": "The T-shirt tore.",
+          "blank": "camiseta",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "clothing-vocab.6",
+          "fr": "O vestido tem bolsos.",
+          "en": "The dress has pockets.",
+          "note": "Learn clothes with their articles and the actions used in a shop. Experimentar roupa means try a garment on; vestir is to put it on or wear it, and calçar applies to shoes.",
+          "ex": "O vestido tem bolsos.",
+          "exEn": "The dress has pockets.",
+          "blank": "vestido",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "clothing-vocab.7",
+          "fr": "A saia é comprida.",
+          "en": "The skirt is long.",
+          "note": "Learn clothes with their articles and the actions used in a shop. Experimentar roupa means try a garment on; vestir is to put it on or wear it, and calçar applies to shoes.",
+          "ex": "A saia é comprida.",
+          "exEn": "The skirt is long.",
+          "blank": "saia",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "clothing-vocab.8",
+          "fr": "Preciso de meias limpas.",
+          "en": "I need clean socks.",
+          "note": "Learn clothes with their articles and the actions used in a shop. Experimentar roupa means try a garment on; vestir is to put it on or wear it, and calçar applies to shoes.",
+          "ex": "Preciso de meias limpas.",
+          "exEn": "I need clean socks.",
+          "blank": "meias",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "clothing-vocab.9",
+          "fr": "Cadê meu casaco?",
+          "en": "Where's my coat?",
+          "note": "Learn clothes with their articles and the actions used in a shop. Experimentar roupa means try a garment on; vestir is to put it on or wear it, and calçar applies to shoes.",
+          "ex": "Cadê meu casaco?",
+          "exEn": "Where's my coat?",
+          "blank": "casaco",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "clothing-vocab.10",
+          "fr": "Os sapatos estão apertados.",
+          "en": "The shoes are tight.",
+          "note": "Learn clothes with their articles and the actions used in a shop. Experimentar roupa means try a garment on; vestir is to put it on or wear it, and calçar applies to shoes.",
+          "ex": "Os sapatos estão apertados.",
+          "exEn": "The shoes are tight.",
+          "blank": "sapatos",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "clothing-vocab.p1",
+          "fr": "Quero experimentar esse vestido.",
+          "ask": "What does the shopper want to do? «Quero experimentar esse vestido.»",
+          "en": "try on the dress",
+          "options": [
+            "exchange the dress",
+            "wash the dress",
+            "shorten the dress"
+          ],
+          "ex": "Ela foi experimentar um vestido.",
+          "exEn": "She went to try on a dress."
+        },
+        {
+          "id": "clothing-vocab.p2",
+          "fr": "roupas e acessórios",
+          "ask": "Which item goes on the feet? «roupas e acessórios»",
+          "en": "meias",
+          "options": [
+            "luvas",
+            "bonés",
+            "cintos"
+          ],
+          "ex": "Levei três pares de meias.",
+          "exEn": "I took three pairs of socks."
+        },
+        {
+          "id": "clothing-vocab.p3",
+          "fr": "Tem esse modelo num tamanho maior?",
+          "ask": "What change is requested? «Tem esse modelo num tamanho maior?»",
+          "en": "a larger size",
+          "options": [
+            "a smaller size",
+            "a darker color",
+            "a different fabric"
+          ],
+          "ex": "Preciso de um tamanho maior.",
+          "exEn": "I need a larger size."
+        }
+      ]
+    },
+    {
+      "id": "weather-vocab",
+      "category": "vocabulary",
+      "level": "A1",
+      "teaching": {
+        "rule": "For weather, combine impersonal expressions such as faz calor or chove with descriptions such as está nublado. Brazilian forecasts normally give degrees Celsius. Está chovendo means it is raining now.",
+        "examples": [
+          {
+            "fr": "Hoje faz calor.",
+            "en": "It's hot today.",
+            "note": "For weather, combine impersonal expressions such as faz calor or chove with descriptions such as está nublado. Brazilian forecasts normally give degrees Celsius. Está chovendo means it is raining now."
+          },
+          {
+            "fr": "O céu está nublado.",
+            "en": "The sky is cloudy.",
+            "note": "For weather, combine impersonal expressions such as faz calor or chove with descriptions such as está nublado. Brazilian forecasts normally give degrees Celsius. Está chovendo means it is raining now."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Está chovendo agora.",
+            "en": "It's raining now.",
+            "note": "For weather, combine impersonal expressions such as faz calor or chove with descriptions such as está nublado. Brazilian forecasts normally give degrees Celsius. Está chovendo means it is raining now."
+          }
+        ],
+        "commonMistake": "Do not supply a weather subject equivalent to English it. Está frio is already a complete sentence."
+      },
+      "items": [
+        {
+          "id": "weather-vocab.1",
+          "fr": "Hoje faz calor.",
+          "en": "It's hot today.",
+          "note": "For weather, combine impersonal expressions such as faz calor or chove with descriptions such as está nublado. Brazilian forecasts normally give degrees Celsius. Está chovendo means it is raining now.",
+          "ex": "Hoje faz calor.",
+          "exEn": "It's hot today.",
+          "blank": "faz",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "weather-vocab.2",
+          "fr": "O céu está nublado.",
+          "en": "The sky is cloudy.",
+          "note": "For weather, combine impersonal expressions such as faz calor or chove with descriptions such as está nublado. Brazilian forecasts normally give degrees Celsius. Está chovendo means it is raining now.",
+          "ex": "O céu está nublado.",
+          "exEn": "The sky is cloudy.",
+          "blank": "nublado",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "weather-vocab.3",
+          "fr": "Está chovendo agora.",
+          "en": "It's raining now.",
+          "note": "For weather, combine impersonal expressions such as faz calor or chove with descriptions such as está nublado. Brazilian forecasts normally give degrees Celsius. Está chovendo means it is raining now.",
+          "ex": "Está chovendo agora.",
+          "exEn": "It's raining now.",
+          "blank": "chovendo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "weather-vocab.4",
+          "fr": "Chove muito no verão.",
+          "en": "It rains a lot in the summer.",
+          "note": "For weather, combine impersonal expressions such as faz calor or chove with descriptions such as está nublado. Brazilian forecasts normally give degrees Celsius. Está chovendo means it is raining now.",
+          "ex": "Chove muito no verão.",
+          "exEn": "It rains a lot in the summer.",
+          "blank": "Chove",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "weather-vocab.5",
+          "fr": "Está frio de manhã.",
+          "en": "It's cold in the morning.",
+          "note": "For weather, combine impersonal expressions such as faz calor or chove with descriptions such as está nublado. Brazilian forecasts normally give degrees Celsius. Está chovendo means it is raining now.",
+          "ex": "Está frio de manhã.",
+          "exEn": "It's cold in the morning.",
+          "blank": "frio",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "weather-vocab.6",
+          "fr": "Amanhã vai fazer sol.",
+          "en": "It'll be sunny tomorrow.",
+          "note": "For weather, combine impersonal expressions such as faz calor or chove with descriptions such as está nublado. Brazilian forecasts normally give degrees Celsius. Está chovendo means it is raining now.",
+          "ex": "Amanhã vai fazer sol.",
+          "exEn": "It'll be sunny tomorrow.",
+          "blank": "sol",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "weather-vocab.7",
+          "fr": "O vento está forte.",
+          "en": "The wind is strong.",
+          "note": "For weather, combine impersonal expressions such as faz calor or chove with descriptions such as está nublado. Brazilian forecasts normally give degrees Celsius. Está chovendo means it is raining now.",
+          "ex": "O vento está forte.",
+          "exEn": "The wind is strong.",
+          "blank": "vento",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "weather-vocab.8",
+          "fr": "A temperatura chegou a vinte graus.",
+          "en": "The temperature reached twenty degrees.",
+          "note": "For weather, combine impersonal expressions such as faz calor or chove with descriptions such as está nublado. Brazilian forecasts normally give degrees Celsius. Está chovendo means it is raining now.",
+          "ex": "A temperatura chegou a vinte graus.",
+          "exEn": "The temperature reached twenty degrees.",
+          "blank": "graus",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "weather-vocab.9",
+          "fr": "Caiu uma chuva rápida.",
+          "en": "There was a brief shower.",
+          "note": "For weather, combine impersonal expressions such as faz calor or chove with descriptions such as está nublado. Brazilian forecasts normally give degrees Celsius. Está chovendo means it is raining now.",
+          "ex": "Caiu uma chuva rápida.",
+          "exEn": "There was a brief shower.",
+          "blank": "chuva",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "weather-vocab.10",
+          "fr": "O tempo está seco.",
+          "en": "The weather is dry.",
+          "note": "For weather, combine impersonal expressions such as faz calor or chove with descriptions such as está nublado. Brazilian forecasts normally give degrees Celsius. Está chovendo means it is raining now.",
+          "ex": "O tempo está seco.",
+          "exEn": "The weather is dry.",
+          "blank": "seco",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "weather-vocab.p1",
+          "fr": "Está chovendo no centro.",
+          "ask": "What is happening right now? «Está chovendo no centro.»",
+          "en": "It's raining downtown.",
+          "options": [
+            "It rained yesterday.",
+            "It will rain tonight.",
+            "It is sunny downtown."
+          ],
+          "ex": "Olha, está chovendo na praça.",
+          "exEn": "Look, it's raining in the square."
+        },
+        {
+          "id": "weather-vocab.p2",
+          "fr": "Máxima de 28 °C.",
+          "ask": "What temperature does this Brazilian forecast give? «Máxima de 28 °C.»",
+          "en": "twenty-eight degrees Celsius",
+          "options": [
+            "eighteen degrees Celsius",
+            "twenty-eight degrees Fahrenheit",
+            "eight degrees Celsius"
+          ],
+          "ex": "A previsão indica vinte e oito graus.",
+          "exEn": "The forecast indicates twenty-eight degrees."
+        },
+        {
+          "id": "weather-vocab.p3",
+          "fr": "Olhe para o céu.",
+          "ask": "Which phrase reports cloudy skies? «Olhe para o céu.»",
+          "en": "Está nublado.",
+          "options": [
+            "Está chovendo.",
+            "Faz muito frio.",
+            "O vento parou."
+          ],
+          "ex": "De manhã, o céu estava nublado.",
+          "exEn": "The sky was cloudy in the morning."
         }
       ]
     }

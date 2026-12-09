@@ -14129,6 +14129,1662 @@
           "ask": "For “I haven't read the email yet.” choose the missing Italian: Non ho ___ letto la mail."
         }
       ]
+    },
+    {
+      "id": "shopping-money-vocab",
+      "level": "A2",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "At a shop, distinguish the price on a label, the amount you hand over, the change you receive and the receipt. When asking for food by weight, put di between the measure and the food.",
+        "examples": [
+          {
+            "fr": "Può darmi lo scontrino, per favore?",
+            "en": "Could you give me the receipt, please?",
+            "note": "The customer asks for proof of purchase."
+          },
+          {
+            "fr": "Ho pagato dieci euro e aspetto il resto.",
+            "en": "I paid ten euros and I'm waiting for my change.",
+            "note": "Resto is the money handed back."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "C’è uno sconto su questo cappotto?",
+            "en": "Is there a discount on this coat?",
+            "note": "The reduction lowers the price."
+          }
+        ],
+        "commonMistake": "Il resto is change returned after payment. Uno sconto is a price reduction before you pay."
+      },
+      "items": [
+        {
+          "id": "shopping-money-vocab.1",
+          "fr": "Può darmi lo scontrino, per favore?",
+          "en": "Could you give me the receipt, please?",
+          "note": "The customer asks for proof of purchase.",
+          "ex": "Può darmi lo scontrino, per favore?",
+          "exEn": "Could you give me the receipt, please?",
+          "blank": "lo scontrino",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "shopping-money-vocab.2",
+          "fr": "Ho pagato dieci euro e aspetto il resto.",
+          "en": "I paid ten euros and I'm waiting for my change.",
+          "note": "Resto is the money handed back.",
+          "ex": "Ho pagato dieci euro e aspetto il resto.",
+          "exEn": "I paid ten euros and I'm waiting for my change.",
+          "blank": "il resto",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "shopping-money-vocab.3",
+          "fr": "C’è uno sconto su questo cappotto?",
+          "en": "Is there a discount on this coat?",
+          "note": "The reduction lowers the price.",
+          "ex": "C’è uno sconto su questo cappotto?",
+          "exEn": "Is there a discount on this coat?",
+          "blank": "uno sconto",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "shopping-money-vocab.4",
+          "fr": "Pago in contanti, se va bene.",
+          "en": "I'll pay in cash, if that's okay.",
+          "note": "In contanti means using cash.",
+          "ex": "Pago in contanti, se va bene.",
+          "exEn": "I'll pay in cash, if that's okay.",
+          "blank": "in contanti",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "shopping-money-vocab.5",
+          "fr": "Posso pagare con la carta anche qui?",
+          "en": "Can I pay by card here too?",
+          "note": "Con introduces the means of payment.",
+          "ex": "Posso pagare con la carta anche qui?",
+          "exEn": "Can I pay by card here too?",
+          "blank": "con la carta",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "shopping-money-vocab.6",
+          "fr": "Vorrei mezzo chilo di pomodori.",
+          "en": "I'd like half a kilo of tomatoes.",
+          "note": "Chilo is the unit of weight.",
+          "ex": "Vorrei mezzo chilo di pomodori.",
+          "exEn": "I'd like half a kilo of tomatoes.",
+          "blank": "chilo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "shopping-money-vocab.7",
+          "fr": "Il prezzo è scritto sull’etichetta.",
+          "en": "The price is written on the label.",
+          "note": "The label is attached to the product.",
+          "ex": "Il prezzo è scritto sull’etichetta.",
+          "exEn": "The price is written on the label.",
+          "blank": "sull’etichetta",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "shopping-money-vocab.8",
+          "fr": "Si paga alla cassa in fondo.",
+          "en": "You pay at the till at the back.",
+          "note": "Cassa is the place to pay.",
+          "ex": "Si paga alla cassa in fondo.",
+          "exEn": "You pay at the till at the back.",
+          "blank": "alla cassa",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "shopping-money-vocab.9",
+          "fr": "Non ho monete da un euro.",
+          "en": "I don't have any one-euro coins.",
+          "note": "Monete are coins.",
+          "ex": "Non ho monete da un euro.",
+          "exEn": "I don't have any one-euro coins.",
+          "blank": "monete",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "shopping-money-vocab.10",
+          "fr": "Questa banconota vale venti euro.",
+          "en": "This banknote is worth twenty euros.",
+          "note": "A banconota is paper money.",
+          "ex": "Questa banconota vale venti euro.",
+          "exEn": "This banknote is worth twenty euros.",
+          "blank": "banconota",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "shopping-money-vocab.p1",
+          "fr": "Può darmi ___, per favore?",
+          "en": "lo scontrino",
+          "ex": "Può darmi lo scontrino, per favore?",
+          "exEn": "Could you give me the receipt, please?",
+          "options": [
+            "il resto",
+            "lo sconto",
+            "il sacchetto"
+          ],
+          "mode": "recognition",
+          "ask": "For “Could you give me the receipt, please?” choose the missing Italian: Può darmi ___, per favore?"
+        },
+        {
+          "id": "shopping-money-vocab.p2",
+          "fr": "Ho pagato dieci euro e aspetto ___.",
+          "en": "il resto",
+          "ex": "Ho pagato dieci euro e aspetto il resto.",
+          "exEn": "I paid ten euros and I'm waiting for my change.",
+          "options": [
+            "lo scontrino",
+            "lo scaffale",
+            "il carrello"
+          ],
+          "mode": "recognition",
+          "ask": "For “I paid ten euros and I'm waiting for my change.” choose the missing Italian: Ho pagato dieci euro e aspetto ___."
+        },
+        {
+          "id": "shopping-money-vocab.p3",
+          "fr": "Pago ___, se va bene.",
+          "en": "in contanti",
+          "ex": "Pago in contanti, se va bene.",
+          "exEn": "I'll pay in cash, if that's okay.",
+          "options": [
+            "a rate",
+            "con la carta",
+            "con un buono"
+          ],
+          "mode": "recognition",
+          "ask": "For “I'll pay in cash, if that's okay.” choose the missing Italian: Pago ___, se va bene."
+        }
+      ]
+    },
+    {
+      "id": "travel-transport-vocab",
+      "level": "A2",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "Use the departure board to find a train's destination, time, platform or delay. In a hotel, distinguish booking a room from checking out. Validate a ticket when the posted rules for that ticket require it.",
+        "examples": [
+          {
+            "fr": "Il treno parte dal binario sei.",
+            "en": "The train leaves from platform six.",
+            "note": "A numbered binario locates the departure."
+          },
+          {
+            "fr": "Il nostro vagone è in fondo al treno.",
+            "en": "Our carriage is at the end of the train.",
+            "note": "A vagone is part of the train."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "L’autobus arriva con dieci minuti di ritardo.",
+            "en": "The bus is ten minutes late.",
+            "note": "A ritardo is a delay."
+          }
+        ],
+        "commonMistake": "Il binario identifies the rail track or departure platform. Il vagone is a carriage on the train."
+      },
+      "items": [
+        {
+          "id": "travel-transport-vocab.1",
+          "fr": "Il treno parte dal binario sei.",
+          "en": "The train leaves from platform six.",
+          "note": "A numbered binario locates the departure.",
+          "ex": "Il treno parte dal binario sei.",
+          "exEn": "The train leaves from platform six.",
+          "blank": "binario",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "travel-transport-vocab.2",
+          "fr": "Il nostro vagone è in fondo al treno.",
+          "en": "Our carriage is at the end of the train.",
+          "note": "A vagone is part of the train.",
+          "ex": "Il nostro vagone è in fondo al treno.",
+          "exEn": "Our carriage is at the end of the train.",
+          "blank": "vagone",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "travel-transport-vocab.3",
+          "fr": "L’autobus arriva con dieci minuti di ritardo.",
+          "en": "The bus is ten minutes late.",
+          "note": "A ritardo is a delay.",
+          "ex": "L’autobus arriva con dieci minuti di ritardo.",
+          "exEn": "The bus is ten minutes late.",
+          "blank": "ritardo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "travel-transport-vocab.4",
+          "fr": "La prossima fermata è la stazione.",
+          "en": "The next stop is the station.",
+          "note": "A fermata is where the service stops.",
+          "ex": "La prossima fermata è la stazione.",
+          "exEn": "The next stop is the station.",
+          "blank": "fermata",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "travel-transport-vocab.5",
+          "fr": "Per arrivare a casa devo cambiare treno.",
+          "en": "To get home I have to change trains.",
+          "note": "Cambiare means transferring here.",
+          "ex": "Per arrivare a casa devo cambiare treno.",
+          "exEn": "To get home I have to change trains.",
+          "blank": "cambiare",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "travel-transport-vocab.6",
+          "fr": "Guardo l’ora sul tabellone delle partenze.",
+          "en": "I check the time on the departures board.",
+          "note": "Tabellone identifies the display.",
+          "ex": "Guardo l’ora sul tabellone delle partenze.",
+          "exEn": "I check the time on the departures board.",
+          "blank": "tabellone",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "travel-transport-vocab.7",
+          "fr": "C’è un avviso: bisogna convalidare questo biglietto.",
+          "en": "There's a notice saying this ticket has to be validated.",
+          "note": "Follow the instruction for this ticket.",
+          "ex": "C’è un avviso: bisogna convalidare questo biglietto.",
+          "exEn": "There's a notice saying this ticket has to be validated.",
+          "blank": "convalidare",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "travel-transport-vocab.8",
+          "fr": "Ho una prenotazione per due notti.",
+          "en": "I have a booking for two nights.",
+          "note": "Prenotazione is the booking.",
+          "ex": "Ho una prenotazione per due notti.",
+          "exEn": "I have a booking for two nights.",
+          "blank": "prenotazione",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "travel-transport-vocab.9",
+          "fr": "A che ora devo lasciare la camera?",
+          "en": "What time must I check out of the room?",
+          "note": "Leaving the room describes check-out here.",
+          "ex": "A che ora devo lasciare la camera?",
+          "exEn": "What time must I check out of the room?",
+          "blank": "lasciare la camera",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "travel-transport-vocab.10",
+          "fr": "Dove si ritira il bagaglio?",
+          "en": "Where do you collect the luggage?",
+          "note": "Bagaglio is the luggage being collected.",
+          "ex": "Dove si ritira il bagaglio?",
+          "exEn": "Where do you collect the luggage?",
+          "blank": "bagaglio",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "travel-transport-vocab.p1",
+          "fr": "Il treno parte dal ___ sei.",
+          "en": "binario",
+          "ex": "Il treno parte dal binario sei.",
+          "exEn": "The train leaves from platform six.",
+          "options": [
+            "vagone",
+            "biglietto",
+            "viaggio"
+          ],
+          "mode": "recognition",
+          "ask": "For “The train leaves from platform six.” choose the missing Italian: Il treno parte dal ___ sei."
+        },
+        {
+          "id": "travel-transport-vocab.p2",
+          "fr": "La prossima ___ è la stazione.",
+          "en": "fermata",
+          "ex": "La prossima fermata è la stazione.",
+          "exEn": "The next stop is the station.",
+          "options": [
+            "partenza",
+            "valigia",
+            "camera"
+          ],
+          "mode": "recognition",
+          "ask": "For “The next stop is the station.” choose the missing Italian: La prossima ___ è la stazione."
+        },
+        {
+          "id": "travel-transport-vocab.p3",
+          "fr": "Ho una ___ per due notti.",
+          "en": "prenotazione",
+          "ex": "Ho una prenotazione per due notti.",
+          "exEn": "I have a booking for two nights.",
+          "options": [
+            "fermata",
+            "valigia",
+            "coincidenza"
+          ],
+          "mode": "recognition",
+          "ask": "For “I have a booking for two nights.” choose the missing Italian: Ho una ___ per due notti."
+        }
+      ]
+    },
+    {
+      "id": "health-vocab",
+      "level": "A2",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "Describe a symptom with ho, as in ho la febbre, or use mi fa male with a singular body part and mi fanno male with a plural. In a pharmacy, tell the pharmacist what you feel and ask a clear question.",
+        "examples": [
+          {
+            "fr": "Oggi ho la febbre e resto a casa.",
+            "en": "I have a fever today and I'm staying home.",
+            "note": "Use avere for a fever."
+          },
+          {
+            "fr": "Da ieri mi fa male la gola.",
+            "en": "My throat has hurt since yesterday.",
+            "note": "Gola is singular."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Dopo il viaggio mi fanno male le spalle.",
+            "en": "After the journey my shoulders hurt.",
+            "note": "Spalle is plural."
+          }
+        ],
+        "commonMistake": "Match fa or fanno to what hurts. Mi fa male la testa but mi fanno male le spalle."
+      },
+      "items": [
+        {
+          "id": "health-vocab.1",
+          "fr": "Oggi ho la febbre e resto a casa.",
+          "en": "I have a fever today and I'm staying home.",
+          "note": "Use avere for a fever.",
+          "ex": "Oggi ho la febbre e resto a casa.",
+          "exEn": "I have a fever today and I'm staying home.",
+          "blank": "ho la febbre",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "health-vocab.2",
+          "fr": "Da ieri mi fa male la gola.",
+          "en": "My throat has hurt since yesterday.",
+          "note": "Gola is singular.",
+          "ex": "Da ieri mi fa male la gola.",
+          "exEn": "My throat has hurt since yesterday.",
+          "blank": "mi fa male",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "health-vocab.3",
+          "fr": "Dopo il viaggio mi fanno male le spalle.",
+          "en": "After the journey my shoulders hurt.",
+          "note": "Spalle is plural.",
+          "ex": "Dopo il viaggio mi fanno male le spalle.",
+          "exEn": "After the journey my shoulders hurt.",
+          "blank": "mi fanno male",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "health-vocab.4",
+          "fr": "Vorrei parlare con il farmacista di turno.",
+          "en": "I'd like to speak with the pharmacist on duty.",
+          "note": "Farmacista names the professional.",
+          "ex": "Vorrei parlare con il farmacista di turno.",
+          "exEn": "I'd like to speak with the pharmacist on duty.",
+          "blank": "il farmacista",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "health-vocab.5",
+          "fr": "Ho la tosse da due giorni.",
+          "en": "I've had a cough for two days.",
+          "note": "A cough is la tosse.",
+          "ex": "Ho la tosse da due giorni.",
+          "exEn": "I've had a cough for two days.",
+          "blank": "la tosse",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "health-vocab.6",
+          "fr": "Dov’è la farmacia più vicina?",
+          "en": "Where's the nearest pharmacy?",
+          "note": "Farmacia is the place.",
+          "ex": "Dov’è la farmacia più vicina?",
+          "exEn": "Where's the nearest pharmacy?",
+          "blank": "farmacia",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "health-vocab.7",
+          "fr": "Vorrei prendere un appuntamento con la dottoressa.",
+          "en": "I'd like to make an appointment with the doctor.",
+          "note": "Prendere un appuntamento is the booking action.",
+          "ex": "Vorrei prendere un appuntamento con la dottoressa.",
+          "exEn": "I'd like to make an appointment with the doctor.",
+          "blank": "un appuntamento",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "health-vocab.8",
+          "fr": "Questa mattina mi gira la testa.",
+          "en": "I feel dizzy this morning.",
+          "note": "This expression describes dizziness.",
+          "ex": "Questa mattina mi gira la testa.",
+          "exEn": "I feel dizzy this morning.",
+          "blank": "mi gira la testa",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "health-vocab.9",
+          "fr": "Ho un brutto raffreddore.",
+          "en": "I have a bad cold.",
+          "note": "Raffreddore names the illness.",
+          "ex": "Ho un brutto raffreddore.",
+          "exEn": "I have a bad cold.",
+          "blank": "raffreddore",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "health-vocab.10",
+          "fr": "È necessaria la ricetta per questo farmaco?",
+          "en": "Is a prescription needed for this medicine?",
+          "note": "In this context ricetta means prescription.",
+          "ex": "È necessaria la ricetta per questo farmaco?",
+          "exEn": "Is a prescription needed for this medicine?",
+          "blank": "la ricetta",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "health-vocab.p1",
+          "fr": "Da ieri ___ la gola.",
+          "en": "mi fa male",
+          "ex": "Da ieri mi fa male la gola.",
+          "exEn": "My throat has hurt since yesterday.",
+          "options": [
+            "mi fanno male",
+            "fanno male a noi",
+            "gli fanno male"
+          ],
+          "mode": "recognition",
+          "ask": "For “My throat has hurt since yesterday.” choose the missing Italian: Da ieri ___ la gola."
+        },
+        {
+          "id": "health-vocab.p2",
+          "fr": "Dopo il viaggio ___ le spalle.",
+          "en": "mi fanno male",
+          "ex": "Dopo il viaggio mi fanno male le spalle.",
+          "exEn": "After the journey my shoulders hurt.",
+          "options": [
+            "mi fa male",
+            "ti fa male",
+            "ci fa male"
+          ],
+          "mode": "recognition",
+          "ask": "For “After the journey my shoulders hurt.” choose the missing Italian: Dopo il viaggio ___ le spalle."
+        },
+        {
+          "id": "health-vocab.p3",
+          "fr": "È necessaria ___ per questo farmaco?",
+          "en": "la ricetta",
+          "ex": "È necessaria la ricetta per questo farmaco?",
+          "exEn": "Is a prescription needed for this medicine?",
+          "options": [
+            "la fermata",
+            "la carta geografica",
+            "la camera"
+          ],
+          "mode": "recognition",
+          "ask": "For “Is a prescription needed for this medicine?” choose the missing Italian: È necessaria ___ per questo farmaco?"
+        }
+      ]
+    },
+    {
+      "id": "daily-routine-vocab",
+      "level": "A2",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "Describe your routine by putting actions in time order. Use la mattina for a usual time, stamattina for this morning, and prima di or dopo to connect daily activities.",
+        "examples": [
+          {
+            "fr": "La sveglia suona alle sette e dieci.",
+            "en": "The alarm goes off at ten past seven.",
+            "note": "The noun sveglia is the alarm."
+          },
+          {
+            "fr": "Dopo cinque minuti mi alzo dal letto.",
+            "en": "After five minutes I get out of bed.",
+            "note": "You can already be awake before getting up."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Sono sveglia ma resto a letto ancora un po’.",
+            "en": "I'm awake but I stay in bed a little longer.",
+            "note": "Being awake need not mean getting up."
+          }
+        ],
+        "commonMistake": "Fare colazione is the usual expression for having breakfast. Distinguish svegliarsi, waking up, from alzarsi, getting out of bed."
+      },
+      "items": [
+        {
+          "id": "daily-routine-vocab.1",
+          "fr": "La sveglia suona alle sette e dieci.",
+          "en": "The alarm goes off at ten past seven.",
+          "note": "The noun sveglia is the alarm.",
+          "ex": "La sveglia suona alle sette e dieci.",
+          "exEn": "The alarm goes off at ten past seven.",
+          "blank": "sveglia",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "daily-routine-vocab.2",
+          "fr": "Dopo cinque minuti mi alzo dal letto.",
+          "en": "After five minutes I get out of bed.",
+          "note": "You can already be awake before getting up.",
+          "ex": "Dopo cinque minuti mi alzo dal letto.",
+          "exEn": "After five minutes I get out of bed.",
+          "blank": "mi alzo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "daily-routine-vocab.3",
+          "fr": "Sono sveglia ma resto a letto ancora un po’.",
+          "en": "I'm awake but I stay in bed a little longer.",
+          "note": "Being awake need not mean getting up.",
+          "ex": "Sono sveglia ma resto a letto ancora un po’.",
+          "exEn": "I'm awake but I stay in bed a little longer.",
+          "blank": "resto a letto",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "daily-routine-vocab.4",
+          "fr": "Prima di uscire faccio colazione con Sara.",
+          "en": "Before going out I have breakfast with Sara.",
+          "note": "Use fare with colazione.",
+          "ex": "Prima di uscire faccio colazione con Sara.",
+          "exEn": "Before going out I have breakfast with Sara.",
+          "blank": "faccio colazione",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "daily-routine-vocab.5",
+          "fr": "Alle otto esco di casa per andare al lavoro.",
+          "en": "At eight I leave the house to go to work.",
+          "note": "Uscire di casa is leaving home.",
+          "ex": "Alle otto esco di casa per andare al lavoro.",
+          "exEn": "At eight I leave the house to go to work.",
+          "blank": "esco di casa",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "daily-routine-vocab.6",
+          "fr": "A mezzogiorno facciamo una pausa.",
+          "en": "At noon we take a break.",
+          "note": "Mezzogiorno is midday.",
+          "ex": "A mezzogiorno facciamo una pausa.",
+          "exEn": "At noon we take a break.",
+          "blank": "mezzogiorno",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "daily-routine-vocab.7",
+          "fr": "Nel pomeriggio passo a prendere i bambini.",
+          "en": "In the afternoon I go and pick up the children.",
+          "note": "Pomeriggio follows the midday meal.",
+          "ex": "Nel pomeriggio passo a prendere i bambini.",
+          "exEn": "In the afternoon I go and pick up the children.",
+          "blank": "pomeriggio",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "daily-routine-vocab.8",
+          "fr": "Dopo cena lavo i piatti con mio fratello.",
+          "en": "After dinner I wash the dishes with my brother.",
+          "note": "Lavare i piatti is a household task.",
+          "ex": "Dopo cena lavo i piatti con mio fratello.",
+          "exEn": "After dinner I wash the dishes with my brother.",
+          "blank": "lavo i piatti",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "daily-routine-vocab.9",
+          "fr": "Prima di dormire mi lavo i denti.",
+          "en": "Before going to sleep I brush my teeth.",
+          "note": "Use the definite article with the teeth here.",
+          "ex": "Prima di dormire mi lavo i denti.",
+          "exEn": "Before going to sleep I brush my teeth.",
+          "blank": "mi lavo i denti",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "daily-routine-vocab.10",
+          "fr": "Verso le undici vado a letto.",
+          "en": "Around eleven I go to bed.",
+          "note": "Andare a letto ends the day.",
+          "ex": "Verso le undici vado a letto.",
+          "exEn": "Around eleven I go to bed.",
+          "blank": "vado a letto",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "daily-routine-vocab.p1",
+          "fr": "La ___ suona alle sette e dieci.",
+          "en": "sveglia",
+          "ex": "La sveglia suona alle sette e dieci.",
+          "exEn": "The alarm goes off at ten past seven.",
+          "options": [
+            "doccia",
+            "porta",
+            "borsa"
+          ],
+          "mode": "recognition",
+          "ask": "For “The alarm goes off at ten past seven.” choose the missing Italian: La ___ suona alle sette e dieci."
+        },
+        {
+          "id": "daily-routine-vocab.p2",
+          "fr": "Prima di uscire ___ con Sara.",
+          "en": "faccio colazione",
+          "ex": "Prima di uscire faccio colazione con Sara.",
+          "exEn": "Before going out I have breakfast with Sara.",
+          "options": [
+            "faccio tardi",
+            "faccio una passeggiata",
+            "prendo sonno"
+          ],
+          "mode": "recognition",
+          "ask": "For “Before going out I have breakfast with Sara.” choose the missing Italian: Prima di uscire ___ con Sara."
+        },
+        {
+          "id": "daily-routine-vocab.p3",
+          "fr": "A ___ facciamo una pausa.",
+          "en": "mezzogiorno",
+          "ex": "A mezzogiorno facciamo una pausa.",
+          "exEn": "At noon we take a break.",
+          "options": [
+            "mezzanotte",
+            "sera",
+            "giorno dopo"
+          ],
+          "mode": "recognition",
+          "ask": "For “At noon we take a break.” choose the missing Italian: A ___ facciamo una pausa."
+        }
+      ]
+    },
+    {
+      "id": "leisure-sports-vocab",
+      "level": "A2",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "Use giocare a for many games, suonare for a musical instrument, and fare for activities such as nuoto or yoga. Learn the verb with the activity so you can invite someone to join you.",
+        "examples": [
+          {
+            "fr": "Il venerdì giochiamo a carte con gli amici.",
+            "en": "On Fridays we play cards with our friends.",
+            "note": "Giocare takes a before carte."
+          },
+          {
+            "fr": "Mia figlia suona il piano dopo cena.",
+            "en": "My daughter plays the piano after dinner.",
+            "note": "Suonare takes the instrument as its object."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Mio fratello fa nuoto il martedì.",
+            "en": "My brother goes swimming on Tuesdays.",
+            "note": "Fare is natural with an organized activity."
+          }
+        ],
+        "commonMistake": "Do not use a single Italian verb for every meaning of English play. Compare giocare a carte with suonare il piano."
+      },
+      "items": [
+        {
+          "id": "leisure-sports-vocab.1",
+          "fr": "Il venerdì giochiamo a carte con gli amici.",
+          "en": "On Fridays we play cards with our friends.",
+          "note": "Giocare takes a before carte.",
+          "ex": "Il venerdì giochiamo a carte con gli amici.",
+          "exEn": "On Fridays we play cards with our friends.",
+          "blank": "giochiamo a carte",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "leisure-sports-vocab.2",
+          "fr": "Mia figlia suona il piano dopo cena.",
+          "en": "My daughter plays the piano after dinner.",
+          "note": "Suonare takes the instrument as its object.",
+          "ex": "Mia figlia suona il piano dopo cena.",
+          "exEn": "My daughter plays the piano after dinner.",
+          "blank": "suona il piano",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "leisure-sports-vocab.3",
+          "fr": "Mio fratello fa nuoto il martedì.",
+          "en": "My brother goes swimming on Tuesdays.",
+          "note": "Fare is natural with an organized activity.",
+          "ex": "Mio fratello fa nuoto il martedì.",
+          "exEn": "My brother goes swimming on Tuesdays.",
+          "blank": "fa nuoto",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "leisure-sports-vocab.4",
+          "fr": "Ti piace andare in bici lungo il fiume?",
+          "en": "Do you like cycling along the river?",
+          "note": "Andare in bici describes the activity.",
+          "ex": "Ti piace andare in bici lungo il fiume?",
+          "exEn": "Do you like cycling along the river?",
+          "blank": "andare in bici",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "leisure-sports-vocab.5",
+          "fr": "Domenica facciamo una passeggiata in collina.",
+          "en": "On Sunday we're taking a walk in the hills.",
+          "note": "Fare una passeggiata means taking a walk.",
+          "ex": "Domenica facciamo una passeggiata in collina.",
+          "exEn": "On Sunday we're taking a walk in the hills.",
+          "blank": "facciamo una passeggiata",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "leisure-sports-vocab.6",
+          "fr": "Paolo gioca a calcio con i vicini.",
+          "en": "Paolo plays football with the neighbours.",
+          "note": "A calcio names the game.",
+          "ex": "Paolo gioca a calcio con i vicini.",
+          "exEn": "Paolo plays football with the neighbours.",
+          "blank": "gioca a calcio",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "leisure-sports-vocab.7",
+          "fr": "La sera ascolto musica sul divano.",
+          "en": "In the evening I listen to music on the sofa.",
+          "note": "Ascoltare has a direct object.",
+          "ex": "La sera ascolto musica sul divano.",
+          "exEn": "In the evening I listen to music on the sofa.",
+          "blank": "ascolto musica",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "leisure-sports-vocab.8",
+          "fr": "Sara vuole ballare con noi.",
+          "en": "Sara wants to dance with us.",
+          "note": "Ballare is the activity itself.",
+          "ex": "Sara vuole ballare con noi.",
+          "exEn": "Sara wants to dance with us.",
+          "blank": "ballare",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "leisure-sports-vocab.9",
+          "fr": "Sabato andiamo a vedere una partita allo stadio.",
+          "en": "On Saturday we're going to watch a match at the stadium.",
+          "note": "Partita is a game or match being played.",
+          "ex": "Sabato andiamo a vedere una partita allo stadio.",
+          "exEn": "On Saturday we're going to watch a match at the stadium.",
+          "blank": "una partita",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "leisure-sports-vocab.10",
+          "fr": "Hai voglia di fare yoga in giardino?",
+          "en": "Do you feel like doing yoga in the garden?",
+          "note": "Use fare with yoga.",
+          "ex": "Hai voglia di fare yoga in giardino?",
+          "exEn": "Do you feel like doing yoga in the garden?",
+          "blank": "fare yoga",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "leisure-sports-vocab.p1",
+          "fr": "Il venerdì ___ con gli amici.",
+          "en": "giochiamo a carte",
+          "ex": "Il venerdì giochiamo a carte con gli amici.",
+          "exEn": "On Fridays we play cards with our friends.",
+          "options": [
+            "suoniamo il piano",
+            "giochiamo a calcio",
+            "andiamo in bici"
+          ],
+          "mode": "recognition",
+          "ask": "For “On Fridays we play cards with our friends.” choose the missing Italian: Il venerdì ___ con gli amici."
+        },
+        {
+          "id": "leisure-sports-vocab.p2",
+          "fr": "Mia figlia ___ dopo cena.",
+          "en": "suona il piano",
+          "ex": "Mia figlia suona il piano dopo cena.",
+          "exEn": "My daughter plays the piano after dinner.",
+          "options": [
+            "gioca a tennis",
+            "guarda il piano",
+            "ascolta il coro"
+          ],
+          "mode": "recognition",
+          "ask": "For “My daughter plays the piano after dinner.” choose the missing Italian: Mia figlia ___ dopo cena."
+        },
+        {
+          "id": "leisure-sports-vocab.p3",
+          "fr": "Sabato andiamo a vedere ___ allo stadio.",
+          "en": "una partita",
+          "ex": "Sabato andiamo a vedere una partita allo stadio.",
+          "exEn": "On Saturday we're going to watch a match at the stadium.",
+          "options": [
+            "una lezione",
+            "una passeggiata",
+            "una mostra"
+          ],
+          "mode": "recognition",
+          "ask": "For “On Saturday we're going to watch a match at the stadium.” choose the missing Italian: Sabato andiamo a vedere ___ allo stadio."
+        }
+      ]
+    },
+    {
+      "id": "describing-people",
+      "level": "A2",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "Use essere with descriptions of build or character and avere with hair and eyes. Let an adjective agree with the word it describes. Someone's appearance and their behaviour need different clues.",
+        "examples": [
+          {
+            "fr": "Leo ha gli occhi verdi come sua madre.",
+            "en": "Leo has green eyes like his mother.",
+            "note": "Verdi agrees with occhi."
+          },
+          {
+            "fr": "Sara ha i capelli corti da un mese.",
+            "en": "Sara has had short hair for a month.",
+            "note": "Corti agrees with capelli."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "La nostra guida è molto paziente con i bambini.",
+            "en": "Our guide is very patient with children.",
+            "note": "Paziente describes character."
+          }
+        ],
+        "commonMistake": "In ha gli occhi verdi, verdi describes the eyes, not the person. It stays plural even for one person."
+      },
+      "items": [
+        {
+          "id": "describing-people.1",
+          "fr": "Leo ha gli occhi verdi come sua madre.",
+          "en": "Leo has green eyes like his mother.",
+          "note": "Verdi agrees with occhi.",
+          "ex": "Leo ha gli occhi verdi come sua madre.",
+          "exEn": "Leo has green eyes like his mother.",
+          "blank": "gli occhi verdi",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "describing-people.2",
+          "fr": "Sara ha i capelli corti da un mese.",
+          "en": "Sara has had short hair for a month.",
+          "note": "Corti agrees with capelli.",
+          "ex": "Sara ha i capelli corti da un mese.",
+          "exEn": "Sara has had short hair for a month.",
+          "blank": "i capelli corti",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "describing-people.3",
+          "fr": "La nostra guida è molto paziente con i bambini.",
+          "en": "Our guide is very patient with children.",
+          "note": "Paziente describes character.",
+          "ex": "La nostra guida è molto paziente con i bambini.",
+          "exEn": "Our guide is very patient with children.",
+          "blank": "paziente",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "describing-people.4",
+          "fr": "Mio cugino porta la barba da anni.",
+          "en": "My cousin has had a beard for years.",
+          "note": "Portare la barba means wearing a beard.",
+          "ex": "Mio cugino porta la barba da anni.",
+          "exEn": "My cousin has had a beard for years.",
+          "blank": "la barba",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "describing-people.5",
+          "fr": "Mia sorella è più alta di me.",
+          "en": "My sister is taller than me.",
+          "note": "Alta agrees with sorella.",
+          "ex": "Mia sorella è più alta di me.",
+          "exEn": "My sister is taller than me.",
+          "blank": "alta",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "describing-people.6",
+          "fr": "Per leggere, Luca porta gli occhiali.",
+          "en": "Luca wears glasses to read.",
+          "note": "Occhiali is plural in this expression.",
+          "ex": "Per leggere, Luca porta gli occhiali.",
+          "exEn": "Luca wears glasses to read.",
+          "blank": "gli occhiali",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "describing-people.7",
+          "fr": "Anna è gentile con i nuovi vicini.",
+          "en": "Anna is kind to the new neighbours.",
+          "note": "Gentile describes behaviour.",
+          "ex": "Anna è gentile con i nuovi vicini.",
+          "exEn": "Anna is kind to the new neighbours.",
+          "blank": "gentile",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "describing-people.8",
+          "fr": "Il ragazzo con i capelli ricci è mio figlio.",
+          "en": "The boy with curly hair is my son.",
+          "note": "Ricci means curly.",
+          "ex": "Il ragazzo con i capelli ricci è mio figlio.",
+          "exEn": "The boy with curly hair is my son.",
+          "blank": "i capelli ricci",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "describing-people.9",
+          "fr": "Lia è timida quando incontra persone nuove.",
+          "en": "Lia is shy when she meets new people.",
+          "note": "Timida describes how Lia feels around people.",
+          "ex": "Lia è timida quando incontra persone nuove.",
+          "exEn": "Lia is shy when she meets new people.",
+          "blank": "timida",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "describing-people.10",
+          "fr": "Il nonno è allegro anche quando piove.",
+          "en": "Grandpa is cheerful even when it rains.",
+          "note": "Allegro describes his mood or disposition.",
+          "ex": "Il nonno è allegro anche quando piove.",
+          "exEn": "Grandpa is cheerful even when it rains.",
+          "blank": "allegro",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "describing-people.p1",
+          "fr": "Leo ha ___ come sua madre.",
+          "en": "gli occhi verdi",
+          "ex": "Leo ha gli occhi verdi come sua madre.",
+          "exEn": "Leo has green eyes like his mother.",
+          "options": [
+            "i capelli verdi",
+            "gli occhi neri",
+            "gli occhi azzurri"
+          ],
+          "mode": "recognition",
+          "ask": "For “Leo has green eyes like his mother.” choose the missing Italian: Leo ha ___ come sua madre."
+        },
+        {
+          "id": "describing-people.p2",
+          "fr": "La nostra guida è molto ___ con i bambini.",
+          "en": "paziente",
+          "ex": "La nostra guida è molto paziente con i bambini.",
+          "exEn": "Our guide is very patient with children.",
+          "options": [
+            "alta",
+            "bionda",
+            "riccia"
+          ],
+          "mode": "recognition",
+          "ask": "For “Our guide is very patient with children.” choose the missing Italian: La nostra guida è molto ___ con i bambini."
+        },
+        {
+          "id": "describing-people.p3",
+          "fr": "Il ragazzo con ___ è mio figlio.",
+          "en": "i capelli ricci",
+          "ex": "Il ragazzo con i capelli ricci è mio figlio.",
+          "exEn": "The boy with curly hair is my son.",
+          "options": [
+            "i capelli lisci",
+            "gli occhi chiari",
+            "la barba corta"
+          ],
+          "mode": "recognition",
+          "ask": "For “The boy with curly hair is my son.” choose the missing Italian: Il ragazzo con ___ è mio figlio."
+        }
+      ]
+    },
+    {
+      "id": "feelings-vocab",
+      "level": "A2",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "Use essere for a state such as essere felice, stare with bene or male, and sentirsi to describe how you feel. Match adjectives used with essere or sentirsi to the person.",
+        "examples": [
+          {
+            "fr": "Dopo la pausa sto meglio.",
+            "en": "I feel better after the break.",
+            "note": "Stare combines with the adverb meglio."
+          },
+          {
+            "fr": "Anna è contenta del risultato.",
+            "en": "Anna is happy with the result.",
+            "note": "Contenta agrees with Anna."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Oggi mi sento stanca dopo il viaggio, dice Lia.",
+            "en": "I feel tired after the trip today, says Lia.",
+            "note": "Stanca describes the female speaker."
+          }
+        ],
+        "commonMistake": "Say sto bene for “I feel well.” Say sono contenta when a woman says she is happy about something."
+      },
+      "items": [
+        {
+          "id": "feelings-vocab.1",
+          "fr": "Dopo la pausa sto meglio.",
+          "en": "I feel better after the break.",
+          "note": "Stare combines with the adverb meglio.",
+          "ex": "Dopo la pausa sto meglio.",
+          "exEn": "I feel better after the break.",
+          "blank": "sto meglio",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "feelings-vocab.2",
+          "fr": "Anna è contenta del risultato.",
+          "en": "Anna is happy with the result.",
+          "note": "Contenta agrees with Anna.",
+          "ex": "Anna è contenta del risultato.",
+          "exEn": "Anna is happy with the result.",
+          "blank": "contenta",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "feelings-vocab.3",
+          "fr": "Oggi mi sento stanca dopo il viaggio, dice Lia.",
+          "en": "I feel tired after the trip today, says Lia.",
+          "note": "Stanca describes the female speaker.",
+          "ex": "Oggi mi sento stanca dopo il viaggio, dice Lia.",
+          "exEn": "I feel tired after the trip today, says Lia.",
+          "blank": "stanca",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "feelings-vocab.4",
+          "fr": "Siamo preoccupati per il cane.",
+          "en": "We're worried about the dog.",
+          "note": "Preoccupati describes a group here.",
+          "ex": "Siamo preoccupati per il cane.",
+          "exEn": "We're worried about the dog.",
+          "blank": "preoccupati",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "feelings-vocab.5",
+          "fr": "Leo è triste perché l’amico parte.",
+          "en": "Leo is sad because his friend is leaving.",
+          "note": "Triste has the same singular form for either gender.",
+          "ex": "Leo è triste perché l’amico parte.",
+          "exEn": "Leo is sad because his friend is leaving.",
+          "blank": "triste",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "feelings-vocab.6",
+          "fr": "Mi sento tranquillo quando parlo con te, dice Leo.",
+          "en": "I feel calm when I talk to you, says Leo.",
+          "note": "Tranquillo describes Leo.",
+          "ex": "Mi sento tranquillo quando parlo con te, dice Leo.",
+          "exEn": "I feel calm when I talk to you, says Leo.",
+          "blank": "tranquillo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "feelings-vocab.7",
+          "fr": "Ho paura del buio.",
+          "en": "I'm afraid of the dark.",
+          "note": "Use avere for this feeling.",
+          "ex": "Ho paura del buio.",
+          "exEn": "I'm afraid of the dark.",
+          "blank": "paura",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "feelings-vocab.8",
+          "fr": "Che sollievo trovare le chiavi!",
+          "en": "What a relief to find the keys!",
+          "note": "Sollievo expresses relief.",
+          "ex": "Che sollievo trovare le chiavi!",
+          "exEn": "What a relief to find the keys!",
+          "blank": "sollievo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "feelings-vocab.9",
+          "fr": "Sara è arrabbiata per il ritardo.",
+          "en": "Sara is angry about the delay.",
+          "note": "An adjective after essere names her emotion.",
+          "ex": "Sara è arrabbiata per il ritardo.",
+          "exEn": "Sara is angry about the delay.",
+          "blank": "arrabbiata",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "feelings-vocab.10",
+          "fr": "Come ti senti dopo la corsa?",
+          "en": "How are you feeling after the run?",
+          "note": "Sentirsi asks for the person's state.",
+          "ex": "Come ti senti dopo la corsa?",
+          "exEn": "How are you feeling after the run?",
+          "blank": "ti senti",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "feelings-vocab.p1",
+          "fr": "Dopo la pausa ___.",
+          "en": "sto meglio",
+          "ex": "Dopo la pausa sto meglio.",
+          "exEn": "I feel better after the break.",
+          "options": [
+            "sto peggio",
+            "mi arrabbio",
+            "ho paura"
+          ],
+          "mode": "recognition",
+          "ask": "For “I feel better after the break.” choose the missing Italian: Dopo la pausa ___."
+        },
+        {
+          "id": "feelings-vocab.p2",
+          "fr": "Anna è ___ del risultato.",
+          "en": "contenta",
+          "ex": "Anna è contenta del risultato.",
+          "exEn": "Anna is happy with the result.",
+          "options": [
+            "triste",
+            "stanca",
+            "preoccupata"
+          ],
+          "mode": "recognition",
+          "ask": "For “Anna is happy with the result.” choose the missing Italian: Anna è ___ del risultato."
+        },
+        {
+          "id": "feelings-vocab.p3",
+          "fr": "Ho ___ del buio.",
+          "en": "paura",
+          "ex": "Ho paura del buio.",
+          "exEn": "I'm afraid of the dark.",
+          "options": [
+            "sete",
+            "fretta",
+            "sonno"
+          ],
+          "mode": "recognition",
+          "ask": "For “I'm afraid of the dark.” choose the missing Italian: Ho ___ del buio."
+        }
+      ]
+    },
+    {
+      "id": "nature-and-animals-vocab",
+      "level": "A2",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "Name a place in the landscape and identify what you see there. Use nel or nella for being within an area, and vicino a for being near a landmark. A tree and a forest describe different scales.",
+        "examples": [
+          {
+            "fr": "Sotto l’albero c’è una panchina.",
+            "en": "There's a bench under the tree.",
+            "note": "A single tree can provide shade."
+          },
+          {
+            "fr": "Nel bosco abbiamo visto una volpe.",
+            "en": "We saw a fox in the woods.",
+            "note": "Bosco means an area with trees."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Il sentiero segue il fiume fino al paese.",
+            "en": "The path follows the river to the village.",
+            "note": "The river flows along the route."
+          }
+        ],
+        "commonMistake": "Un albero is one tree. Un bosco is an area covered with trees."
+      },
+      "items": [
+        {
+          "id": "nature-and-animals-vocab.1",
+          "fr": "Sotto l’albero c’è una panchina.",
+          "en": "There's a bench under the tree.",
+          "note": "A single tree can provide shade.",
+          "ex": "Sotto l’albero c’è una panchina.",
+          "exEn": "There's a bench under the tree.",
+          "blank": "l’albero",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "nature-and-animals-vocab.2",
+          "fr": "Nel bosco abbiamo visto una volpe.",
+          "en": "We saw a fox in the woods.",
+          "note": "Bosco means an area with trees.",
+          "ex": "Nel bosco abbiamo visto una volpe.",
+          "exEn": "We saw a fox in the woods.",
+          "blank": "bosco",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "nature-and-animals-vocab.3",
+          "fr": "Il sentiero segue il fiume fino al paese.",
+          "en": "The path follows the river to the village.",
+          "note": "The river flows along the route.",
+          "ex": "Il sentiero segue il fiume fino al paese.",
+          "exEn": "The path follows the river to the village.",
+          "blank": "il fiume",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "nature-and-animals-vocab.4",
+          "fr": "Ci fermiamo sulla riva del lago.",
+          "en": "We're stopping on the shore of the lake.",
+          "note": "Lago is a lake.",
+          "ex": "Ci fermiamo sulla riva del lago.",
+          "exEn": "We're stopping on the shore of the lake.",
+          "blank": "lago",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "nature-and-animals-vocab.5",
+          "fr": "La casa si trova in campagna.",
+          "en": "The house is in the countryside.",
+          "note": "In campagna describes a rural setting.",
+          "ex": "La casa si trova in campagna.",
+          "exEn": "The house is in the countryside.",
+          "blank": "campagna",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "nature-and-animals-vocab.6",
+          "fr": "Dalla finestra vediamo la montagna.",
+          "en": "We can see the mountain from the window.",
+          "note": "Montagna is a mountain.",
+          "ex": "Dalla finestra vediamo la montagna.",
+          "exEn": "We can see the mountain from the window.",
+          "blank": "montagna",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "nature-and-animals-vocab.7",
+          "fr": "Questa foglia è caduta ieri.",
+          "en": "This leaf fell yesterday.",
+          "note": "Foglia is one leaf.",
+          "ex": "Questa foglia è caduta ieri.",
+          "exEn": "This leaf fell yesterday.",
+          "blank": "foglia",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "nature-and-animals-vocab.8",
+          "fr": "Due uccelli cantano sul tetto.",
+          "en": "Two birds are singing on the roof.",
+          "note": "Uccelli are birds.",
+          "ex": "Due uccelli cantano sul tetto.",
+          "exEn": "Two birds are singing on the roof.",
+          "blank": "uccelli",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "nature-and-animals-vocab.9",
+          "fr": "Il cavallo corre nel campo.",
+          "en": "The horse is running in the field.",
+          "note": "Cavallo identifies the animal.",
+          "ex": "Il cavallo corre nel campo.",
+          "exEn": "The horse is running in the field.",
+          "blank": "cavallo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "nature-and-animals-vocab.10",
+          "fr": "Una mucca beve vicino alla strada.",
+          "en": "A cow is drinking near the road.",
+          "note": "Mucca is a cow.",
+          "ex": "Una mucca beve vicino alla strada.",
+          "exEn": "A cow is drinking near the road.",
+          "blank": "mucca",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "nature-and-animals-vocab.p1",
+          "fr": "Nel ___ abbiamo visto una volpe.",
+          "en": "bosco",
+          "ex": "Nel bosco abbiamo visto una volpe.",
+          "exEn": "We saw a fox in the woods.",
+          "options": [
+            "lago",
+            "fiume",
+            "campo sportivo"
+          ],
+          "mode": "recognition",
+          "ask": "For “We saw a fox in the woods.” choose the missing Italian: Nel ___ abbiamo visto una volpe."
+        },
+        {
+          "id": "nature-and-animals-vocab.p2",
+          "fr": "Questa ___ è caduta ieri.",
+          "en": "foglia",
+          "ex": "Questa foglia è caduta ieri.",
+          "exEn": "This leaf fell yesterday.",
+          "options": [
+            "terra",
+            "casa",
+            "pecora"
+          ],
+          "mode": "recognition",
+          "ask": "For “This leaf fell yesterday.” choose the missing Italian: Questa ___ è caduta ieri."
+        },
+        {
+          "id": "nature-and-animals-vocab.p3",
+          "fr": "Il ___ corre nel campo.",
+          "en": "cavallo",
+          "ex": "Il cavallo corre nel campo.",
+          "exEn": "The horse is running in the field.",
+          "options": [
+            "gatto",
+            "cane",
+            "coniglio"
+          ],
+          "mode": "recognition",
+          "ask": "For “The horse is running in the field.” choose the missing Italian: Il ___ corre nel campo."
+        }
+      ]
+    },
+    {
+      "id": "sapere-vs-conoscere",
+      "level": "A2",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "Use sapere for knowing a fact, an answer or how to do something. Use conoscere for familiarity with a person or place. Distinguish knowing how to do something from being able or allowed to do it now.",
+        "examples": [
+          {
+            "fr": "Non so quando chiude la posta.",
+            "en": "I don't know when the post office closes.",
+            "note": "Sapere introduces a fact in a clause."
+          },
+          {
+            "fr": "Tu conosci il nuovo vicino?",
+            "en": "Do you know the new neighbour?",
+            "note": "Conoscere expresses familiarity with a person."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Sara sa guidare il trattore.",
+            "en": "Sara knows how to drive the tractor.",
+            "note": "Sapere plus infinitive is a learned skill."
+          }
+        ],
+        "commonMistake": "So nuotare means I know how to swim. Posso nuotare qui? asks whether swimming is possible or allowed here."
+      },
+      "items": [
+        {
+          "id": "sapere-vs-conoscere.1",
+          "fr": "Non so quando chiude la posta.",
+          "en": "I don't know when the post office closes.",
+          "note": "Sapere introduces a fact in a clause.",
+          "ex": "Non so quando chiude la posta.",
+          "exEn": "I don't know when the post office closes.",
+          "blank": "so",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "sapere-vs-conoscere.2",
+          "fr": "Tu conosci il nuovo vicino?",
+          "en": "Do you know the new neighbour?",
+          "note": "Conoscere expresses familiarity with a person.",
+          "ex": "Tu conosci il nuovo vicino?",
+          "exEn": "Do you know the new neighbour?",
+          "blank": "conosci",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "sapere-vs-conoscere.3",
+          "fr": "Sara sa guidare il trattore.",
+          "en": "Sara knows how to drive the tractor.",
+          "note": "Sapere plus infinitive is a learned skill.",
+          "ex": "Sara sa guidare il trattore.",
+          "exEn": "Sara knows how to drive the tractor.",
+          "blank": "sa",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "sapere-vs-conoscere.4",
+          "fr": "Oggi non posso guidare: non ho la patente con me.",
+          "en": "I can't drive today: I don't have my licence with me.",
+          "note": "The problem is present circumstances.",
+          "ex": "Oggi non posso guidare: non ho la patente con me.",
+          "exEn": "I can't drive today: I don't have my licence with me.",
+          "blank": "posso",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "sapere-vs-conoscere.5",
+          "fr": "Noi conosciamo bene questo quartiere.",
+          "en": "We know this neighbourhood well.",
+          "note": "Conoscere fits familiarity with a place.",
+          "ex": "Noi conosciamo bene questo quartiere.",
+          "exEn": "We know this neighbourhood well.",
+          "blank": "conosciamo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "sapere-vs-conoscere.6",
+          "fr": "Voi sapete dov’è l’ingresso?",
+          "en": "Do you all know where the entrance is?",
+          "note": "Sapere introduces information.",
+          "ex": "Voi sapete dov’è l’ingresso?",
+          "exEn": "Do you all know where the entrance is?",
+          "blank": "sapete",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "sapere-vs-conoscere.7",
+          "fr": "Leo non conosce ancora i miei amici.",
+          "en": "Leo doesn't know my friends yet.",
+          "note": "People are the object of conoscere.",
+          "ex": "Leo non conosce ancora i miei amici.",
+          "exEn": "Leo doesn't know my friends yet.",
+          "blank": "conosce",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "sapere-vs-conoscere.8",
+          "fr": "Ho conosciuto Marta in treno.",
+          "en": "I met Marta on the train.",
+          "note": "In this past context conoscere means meeting someone.",
+          "ex": "Ho conosciuto Marta in treno.",
+          "exEn": "I met Marta on the train.",
+          "blank": "conosciuto",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "sapere-vs-conoscere.9",
+          "fr": "Loro non sanno fare il pane.",
+          "en": "They don't know how to make bread.",
+          "note": "The subject lacks the skill.",
+          "ex": "Loro non sanno fare il pane.",
+          "exEn": "They don't know how to make bread.",
+          "blank": "sanno",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "sapere-vs-conoscere.10",
+          "fr": "Adesso so la risposta alla domanda.",
+          "en": "Now I know the answer to the question.",
+          "note": "Knowing an answer takes sapere.",
+          "ex": "Adesso so la risposta alla domanda.",
+          "exEn": "Now I know the answer to the question.",
+          "blank": "so",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "sapere-vs-conoscere.p1",
+          "fr": "Tu ___ il nuovo vicino?",
+          "en": "conosci",
+          "ex": "Tu conosci il nuovo vicino?",
+          "exEn": "Do you know the new neighbour?",
+          "options": [
+            "sai",
+            "puoi",
+            "vuoi"
+          ],
+          "mode": "recognition",
+          "ask": "For “Do you know the new neighbour?” choose the missing Italian: Tu ___ il nuovo vicino?"
+        },
+        {
+          "id": "sapere-vs-conoscere.p2",
+          "fr": "Sara ___ guidare il trattore.",
+          "en": "sa",
+          "ex": "Sara sa guidare il trattore.",
+          "exEn": "Sara knows how to drive the tractor.",
+          "options": [
+            "conosce",
+            "è",
+            "ha"
+          ],
+          "mode": "recognition",
+          "ask": "For “Sara knows how to drive the tractor.” choose the missing Italian: Sara ___ guidare il trattore."
+        },
+        {
+          "id": "sapere-vs-conoscere.p3",
+          "fr": "Noi ___ bene questo quartiere.",
+          "en": "conosciamo",
+          "ex": "Noi conosciamo bene questo quartiere.",
+          "exEn": "We know this neighbourhood well.",
+          "options": [
+            "sappiamo",
+            "possiamo",
+            "dobbiamo"
+          ],
+          "mode": "recognition",
+          "ask": "For “We know this neighbourhood well.” choose the missing Italian: Noi ___ bene questo quartiere."
+        }
+      ]
     }
   ]
 }

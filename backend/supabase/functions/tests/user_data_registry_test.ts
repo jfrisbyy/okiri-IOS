@@ -37,6 +37,7 @@ interface Column {
   type: string;
   authFk: boolean;
   authDeleteCascade?: boolean;
+  authDeleteSetNull?: boolean;
 }
 
 function sqlFiles(dir: URL): { name: string; text: string }[] {
@@ -107,6 +108,7 @@ export function learnerColumns(file: string, sql: string): Column[] {
       file, table, column: name.replace(/"/g, "").toLowerCase(), type: type.toLowerCase(),
       authFk: /references auth\.users/i.test(def),
       authDeleteCascade: /references auth\.users\s*\([^)]*\) on delete cascade/i.test(def),
+      authDeleteSetNull: /references auth\.users\s*\([^)]*\) on delete set null/i.test(def),
     });
     }
   }
@@ -118,11 +120,19 @@ export function learnerColumns(file: string, sql: string): Column[] {
   return cols.filter((c) => c.authFk || LEARNER_NAME.test(c.column));
 }
 
+// Account deletion drops these school links through the declared auth foreign keys.
+const SCHOOL_DISCUSSION_CASCADES = new Set([
+  "school.discussion_posts.author_id",
+  "school.discussion_reactions.author_id",
+  "school.discussion_reports.reporter_id",
+  "school.discussion_blocks.blocker_id",
+  "school.discussion_blocks.blocked_id",
+]);
+
 function covered(c: Column): boolean {
-  // School discussion author links use a verified auth FK cascade when account deletion removes the login.
-  if (c.column === "author_id" && ["school.discussion_posts", "school.discussion_reactions"].includes(c.table)) {
-    return c.authDeleteCascade === true;
-  }
+  const schoolColumn = `${c.table}.${c.column}`;
+  if (SCHOOL_DISCUSSION_CASCADES.has(schoolColumn)) return c.authDeleteCascade === true;
+  if (schoolColumn === "school.discussion_moderation_audit.actor_id") return c.authDeleteSetNull === true;
   if (EXPLICIT.includes(`${c.table}.${c.column}`)) return true;
   return c.column === "user_id" && c.type === "uuid";
 }

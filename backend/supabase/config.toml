@@ -157,3 +157,7 @@ verify_jwt = false
 # Classroom discussion verifies the signed-in caller in code and resolves live class grants in SQL.
 [functions.class-discussion]
 verify_jwt = false
+
+# Classroom moderation verifies member sessions and scopes retention calls to the scheduler secret.
+[functions.class-moderation]
+verify_jwt = false

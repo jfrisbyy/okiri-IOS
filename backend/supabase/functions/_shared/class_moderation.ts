@@ -247,10 +247,17 @@ export function createClassModeration(deps: ClassModerationDeps) {
           const scan = await scanClassModeration(deps.scanner, row);
           missingChecks = scan.missingChecks;
           if (scan.outcome !== "clear") {
+            const reason = scan.outcome === "blocked"
+              ? "check_rejected"
+              : row.reason === "reported"
+              ? "reported"
+              : missingChecks.length
+              ? "check_unavailable"
+              : "check_uncertain";
             await tx.put({
               ...row,
               state: scan.outcome === "blocked" ? "removed" : "held",
-              reason: scan.outcome === "blocked" ? "check_rejected" : missingChecks.length ? "check_unavailable" : "check_uncertain",
+              reason,
               missingChecks,
             });
             if (scan.outcome === "blocked") await writeAudit(tx, row, "remove", "check_rejected", now.toISOString());

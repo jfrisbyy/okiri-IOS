@@ -1,4 +1,6 @@
 // A classroom discussion request runs entirely inside an authenticated class transaction.
+import { type ClassModerationCheck, classModerationDecision, type ClassModerationScan } from "./class_moderation_scan.ts";
+
 export type DiscussionRole = "teacher" | "student";
 export type DiscussionMediaKind = "photo" | "video";
 export type DiscussionPostKind = "announcement" | "prompt" | "post" | "reply" | "share";
@@ -48,6 +50,15 @@ export interface DiscussionPost extends DiscussionContent {
   locked: boolean;
   createdAt: string;
   publishedAt: string | null;
+  moderationReason?:
+    | ReturnType<typeof classModerationDecision>["reason"]
+    | "reported"
+    | "staff_approved"
+    | "staff_removed"
+    | "author_deleted"
+    | "retention_expired"
+    | null;
+  missingChecks?: ClassModerationCheck[];
 }
 
 export interface DiscussionReaction {
@@ -68,11 +79,14 @@ export interface DiscussionTransaction {
   policy: DiscussionPolicy;
   /** Trusted organization or lifecycle restrictions, independent of teacher settings. */
   limits?: DiscussionLimits;
+  blockedAuthorIds?: ReadonlySet<string>;
   memberRole(accountId: string, grantId: string): Promise<DiscussionRole | null>;
   getPost(postId: string): Promise<DiscussionPost | null>;
   listPosts(): Promise<DiscussionPost[]>;
   savePost(post: DiscussionPost): Promise<void>;
   savePolicy(policy: DiscussionPolicy): Promise<void>;
+  /** Check the current media grant inside the same verified class transaction as the post. */
+  mediaAllowed?(post: Readonly<DiscussionPost>): Promise<boolean>;
   /** Upsert by (class, post, author); null removes an existing reaction. */
   saveReaction?(reaction: DiscussionReaction): Promise<void>;
 }
@@ -88,7 +102,7 @@ export interface ClassDiscussionDeps {
   withClass<T>(accountId: string, classId: string, run: (tx: DiscussionTransaction) => Promise<T>): Promise<T | null>;
   now(): Date;
   newId(): string;
-  scan(post: Readonly<DiscussionPost>): Promise<"clear" | "uncertain" | "blocked">;
+  scan(post: Readonly<DiscussionPost>): Promise<ClassModerationScan>;
   /** Check current authorization for an opaque media reference, bound to class, account and media kind. */
   mediaAllowed?(post: Readonly<DiscussionPost>): Promise<boolean>;
   /** Check that a shared item is available in this class. */
@@ -116,6 +130,8 @@ const POST_KINDS = ["announcement", "prompt", "post", "reply", "share"] as const
 const REACTIONS = ["like", "celebrate", "thanks"] as const;
 const POSTING_MODES = ["off", "approval", "direct"] as const;
 const CLOSED_READ_MODES = ["none", "teachers", "members"] as const;
+
+type DiscussionControls = Pick<DiscussionTransaction, "policy" | "limits">;
 
 function respond(body: object, status = 200): Response {
   return new Response(JSON.stringify({ v: 1, ...body }), {
@@ -263,11 +279,11 @@ async function readRequest(req: Request): Promise<DiscussionRequest | Response> 
   }
 }
 
-function closed(tx: DiscussionTransaction): boolean {
+function closed(tx: DiscussionControls): boolean {
   return tx.policy.closed || tx.limits?.closed === true;
 }
 
-function studentPosting(tx: DiscussionTransaction): DiscussionPolicy["studentPosting"] {
+function studentPosting(tx: DiscussionControls): DiscussionPolicy["studentPosting"] {
   return POSTING_MODES[
     Math.min(POSTING_MODES.indexOf(tx.policy.studentPosting), POSTING_MODES.indexOf(tx.limits?.studentPosting ?? "direct"))
   ];
@@ -284,13 +300,19 @@ async function getPost(tx: DiscussionTransaction, postId: string): Promise<Discu
   return post?.orgId === tx.orgId && post.classId === tx.classId && post.id === postId ? post : null;
 }
 
-async function parentOf(tx: DiscussionTransaction, post: DiscussionContent): Promise<DiscussionPost | null> {
-  if (!post.parentId) return null;
-  const parent = await getPost(tx, post.parentId);
-  return parent?.state === "published" && parent.parentId === null && parent.threadId === parent.id ? parent : null;
+function blocked(tx: DiscussionTransaction, post: DiscussionPost): boolean {
+  return tx.blockedAuthorIds?.has(post.authorId) === true;
 }
 
-function writingError(tx: DiscussionTransaction, role: DiscussionRole, now: Date): Response | null {
+async function parentOf(tx: DiscussionTransaction, post: DiscussionContent, review = false): Promise<DiscussionPost | null> {
+  if (!post.parentId) return null;
+  const parent = await getPost(tx, post.parentId);
+  return parent?.state === "published" && parent.parentId === null && parent.threadId === parent.id && (review || !blocked(tx, parent))
+    ? parent
+    : null;
+}
+
+function writingError(tx: DiscussionControls, role: DiscussionRole, now: Date): Response | null {
   if (closed(tx)) return fail("class_closed", 403);
   if (role === "student" && studentPosting(tx) === "off") return fail("student_posting_off", 403);
   if (!Number.isFinite(now.getTime())) return fail("discussion_unavailable", 503);
@@ -303,8 +325,8 @@ function writingError(tx: DiscussionTransaction, role: DiscussionRole, now: Date
   return null;
 }
 
-function contributionError(
-  tx: DiscussionTransaction,
+export function discussionContributionError(
+  tx: DiscussionControls,
   post: DiscussionContent,
   role: DiscussionRole,
   now: Date,
@@ -328,18 +350,27 @@ function contributionError(
   return null;
 }
 
-async function referencesError(deps: ClassDiscussionDeps, post: DiscussionPost): Promise<Response | null> {
-  if (post.media && await deps.mediaAllowed?.(post) !== true) return fail("media_unavailable", 403);
+function mediaAllowed(tx: DiscussionTransaction, deps: ClassDiscussionDeps, post: DiscussionPost): Promise<boolean> | undefined {
+  return tx.mediaAllowed ? tx.mediaAllowed(post) : deps.mediaAllowed?.(post);
+}
+
+async function referencesError(tx: DiscussionTransaction, deps: ClassDiscussionDeps, post: DiscussionPost): Promise<Response | null> {
+  if (post.media && await mediaAllowed(tx, deps, post) !== true) return fail("media_unavailable", 403);
   if (post.itemId && await deps.itemAllowed?.(post) !== true) return fail("item_unavailable", 403);
   return null;
 }
 
-async function visiblePost(deps: ClassDiscussionDeps, post: DiscussionPost): Promise<Omit<DiscussionPost, "grantId">> {
+async function visiblePost(
+  tx: DiscussionTransaction,
+  deps: ClassDiscussionDeps,
+  post: DiscussionPost,
+  reviewing = false,
+): Promise<Omit<DiscussionPost, "grantId">> {
   // Keep school records intact when an upload or item grant is subsequently withdrawn.
-  const media = post.media && await deps.mediaAllowed?.(post) === true ? post.media : null;
+  const media = post.media && await mediaAllowed(tx, deps, post) === true ? post.media : null;
   const itemId = post.itemId && await deps.itemAllowed?.(post) === true ? post.itemId : null;
-  const { grantId: _grantId, ...visible } = post;
-  return { ...visible, media, itemId };
+  const { grantId: _grantId, moderationReason, missingChecks, ...visible } = post;
+  return { ...visible, media, itemId, ...(reviewing ? { moderationReason, missingChecks } : {}) };
 }
 
 async function compose(
@@ -350,7 +381,7 @@ async function compose(
   const { kind, text, media, itemId, parentId } = request;
   const parent = await parentOf(tx, request);
   const now = deps.now();
-  const error = contributionError(tx, request, tx.role, now, parent);
+  const error = discussionContributionError(tx, request, tx.role, now, parent);
   if (error) return error;
   const id = deps.newId();
   const post: DiscussionPost = {
@@ -371,13 +402,15 @@ async function compose(
     locked: false,
     createdAt: now.toISOString(),
     publishedAt: null,
+    moderationReason: null,
+    missingChecks: [],
   };
-  const referenceError = await referencesError(deps, post);
+  const referenceError = await referencesError(tx, deps, post);
   if (referenceError) return referenceError;
-  const updatedError = contributionError(tx, post, tx.role, deps.now(), parent);
+  const updatedError = discussionContributionError(tx, post, tx.role, deps.now(), parent);
   if (updatedError) return updatedError;
   await tx.savePost(post);
-  return respond({ post }, 201);
+  return respond({ post: await visiblePost(tx, deps, post) }, 201);
 }
 
 async function advance(
@@ -390,44 +423,56 @@ async function advance(
   if (!canRead(tx)) return fail("class_closed", 403);
   const post = await getPost(tx, review ? request.postId : request.draftId);
   if (!post || (!review && (post.authorId !== tx.accountId || post.grantId !== tx.grantId))) return fail("post_not_found", 404);
-  if (post.language !== tx.language) return fail("stale_class_language", 409);
+  if (review && post.moderationReason === "reported") return fail("moderation_review_required", 409);
   if (post.state === "rejected") return fail("moderation_blocked", 422);
   if (post.state === "published" || (!review && post.state === "held")) {
-    return respond({ post: await visiblePost(deps, post) }, post.state === "held" ? 202 : 200);
+    if (post.state === "published" && (blocked(tx, post) || (post.parentId && !await parentOf(tx, post)))) {
+      return fail("post_not_found", 404);
+    }
+    return respond({ post: await visiblePost(tx, deps, post, post.moderationReason !== "reported") }, post.state === "held" ? 202 : 200);
   }
+  if (post.language !== tx.language) return fail("stale_class_language", 409);
   if (review && post.state !== "held") return fail("post_not_held", 409);
 
   const currentAuthorRole = review ? await tx.memberRole(post.authorId, post.grantId) : tx.role;
   if (!currentAuthorRole) return fail("author_not_member", 403);
   // A promotion does not lift student controls from a contribution drafted as a student.
   const authorRole = currentAuthorRole === "student" ? currentAuthorRole : post.authorRole;
-  const parent = await parentOf(tx, post);
-  const error = contributionError(tx, post, authorRole, deps.now(), parent);
+  const parent = await parentOf(tx, post, review);
+  const error = discussionContributionError(tx, post, authorRole, deps.now(), parent);
   if (error) return error;
   if (post.threadId !== (parent?.id ?? post.id)) return fail("thread_not_found", 404);
-  const referenceError = await referencesError(deps, post);
+  const referenceError = await referencesError(tx, deps, post);
   if (referenceError) return referenceError;
 
-  let verdict: Awaited<ReturnType<ClassDiscussionDeps["scan"]>>;
+  let verdict: ClassModerationScan;
   try {
     verdict = await deps.scan(post);
   } catch {
-    verdict = "uncertain";
+    verdict = { outcome: "uncertain", missingChecks: [] };
   }
-  const currentReferenceError = await referencesError(deps, post);
+  const currentReferenceError = await referencesError(tx, deps, post);
   if (currentReferenceError) return currentReferenceError;
   const now = deps.now();
-  const updatedError = contributionError(tx, post, authorRole, now, parent);
+  const updatedError = discussionContributionError(tx, post, authorRole, now, parent);
   if (updatedError) return updatedError;
 
-  if (verdict === "blocked") {
-    await tx.savePost({ ...post, state: "rejected" });
+  const mode = review || authorRole === "teacher" || studentPosting(tx) === "direct" ? "direct" : "approval";
+  const { state, reason: moderationReason, missingChecks } = classModerationDecision(mode, verdict);
+  if (state === "removed") {
+    await tx.savePost({ ...post, state: "rejected", moderationReason, missingChecks });
     return fail("moderation_blocked", 422);
   }
-  const publish = verdict === "clear" && (review || authorRole === "teacher" || studentPosting(tx) === "direct");
-  const updated: DiscussionPost = { ...post, state: publish ? "published" : "held", publishedAt: publish ? now.toISOString() : null };
+  const publish = state === "live";
+  const updated: DiscussionPost = {
+    ...post,
+    state: publish ? "published" : "held",
+    publishedAt: publish ? now.toISOString() : post.publishedAt,
+    moderationReason,
+    missingChecks,
+  };
   await tx.savePost(updated);
-  return respond({ post: await visiblePost(deps, updated) }, publish ? 200 : 202);
+  return respond({ post: await visiblePost(tx, deps, updated, true) }, publish ? 200 : 202);
 }
 
 async function run(tx: DiscussionTransaction, request: DiscussionRequest, deps: ClassDiscussionDeps): Promise<Response> {
@@ -447,9 +492,20 @@ async function run(tx: DiscussionTransaction, request: DiscussionRequest, deps: 
     case "queue": {
       if (!canRead(tx)) return fail("class_closed", 403);
       if (request.action === "queue" && tx.role !== "teacher") return fail("teacher_required", 403);
-      const state = request.action === "queue" ? "held" : "published";
-      const posts = (await tx.listPosts()).filter((post) => post.orgId === tx.orgId && post.classId === tx.classId && post.state === state);
-      return respond({ language: tx.language, posts: await Promise.all(posts.map((post) => visiblePost(deps, post))) });
+      const reviewing = request.action === "queue";
+      const state = reviewing ? "held" : "published";
+      const scoped = (await tx.listPosts()).filter((post) =>
+        post.orgId === tx.orgId && post.classId === tx.classId && post.state === state
+      );
+      const roots = new Set(
+        scoped.filter((post) => post.parentId === null && post.threadId === post.id && !blocked(tx, post)).map((post) => post.id),
+      );
+      const posts = reviewing
+        ? scoped
+        : scoped.filter((post) =>
+          !blocked(tx, post) && (post.parentId === null ? roots.has(post.id) : post.threadId === post.parentId && roots.has(post.parentId))
+        );
+      return respond({ language: tx.language, posts: await Promise.all(posts.map((post) => visiblePost(tx, deps, post, reviewing))) });
     }
     case "lock": {
       if (!canRead(tx)) return fail("class_closed", 403);
@@ -458,13 +514,13 @@ async function run(tx: DiscussionTransaction, request: DiscussionRequest, deps: 
       if (!post || post.state !== "published" || post.parentId || post.threadId !== post.id) return fail("thread_not_found", 404);
       const updated = { ...post, locked: request.locked };
       await tx.savePost(updated);
-      return respond({ post: await visiblePost(deps, updated) });
+      return respond({ post: await visiblePost(tx, deps, updated) });
     }
     case "react": {
       const error = writingError(tx, tx.role, deps.now());
       if (error) return error;
       const post = await getPost(tx, request.postId);
-      if (!post || post.state !== "published") return fail("post_not_found", 404);
+      if (!post || post.state !== "published" || blocked(tx, post)) return fail("post_not_found", 404);
       const parent = await parentOf(tx, post);
       if (post.parentId && !parent) return fail("thread_not_found", 404);
       if (post.locked || parent?.locked) return fail("thread_locked", 403);

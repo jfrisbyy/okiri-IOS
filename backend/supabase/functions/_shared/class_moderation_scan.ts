@@ -22,25 +22,39 @@ export interface ClassModerationScan {
   missingChecks: ClassModerationCheck[];
 }
 
+function requiredChecks({ text, media }: ClassModerationInput): [ClassModerationCheck, string][] {
+  const checks: [ClassModerationCheck, string][] = [];
+  if (text?.trim()) checks.push(["text", text]);
+  if (media?.kind === "photo" || media?.kind === "video") checks.push([media.kind, media.id]);
+  if (media?.kind === "video" || media?.kind === "voice") checks.push(["speech", media.id]);
+  return checks;
+}
+
+export function requiredClassModerationChecks(input: ClassModerationInput): ClassModerationCheck[] {
+  return requiredChecks(input).map(([check]) => check);
+}
+
 export async function scanClassModeration(
   scanner: FirstPartyClassScanner | undefined,
-  { classId, text, media }: ClassModerationInput,
+  input: ClassModerationInput,
 ): Promise<ClassModerationScan> {
-  const checks: Array<[ClassModerationCheck, () => Promise<ClassModerationOutcome> | undefined]> = [];
-  if (text?.trim()) checks.push(["text", () => scanner?.checkText?.(classId, text)]);
-  if (media?.kind === "photo") checks.push(["photo", () => scanner?.checkPhoto?.(classId, media.id)]);
-  if (media?.kind === "video") checks.push(["video", () => scanner?.checkVideo?.(classId, media.id)]);
-  if (media?.kind === "video" || media?.kind === "voice") {
-    checks.push(["speech", () => scanner?.checkSpeech?.(classId, media.id)]);
-  }
+  const { classId } = input;
+  const checks = {
+    text: (value: string) => scanner?.checkText?.(classId, value),
+    photo: (value: string) => scanner?.checkPhoto?.(classId, value),
+    video: (value: string) => scanner?.checkVideo?.(classId, value),
+    speech: (value: string) => scanner?.checkSpeech?.(classId, value),
+  };
 
-  const results = await Promise.all(checks.map(async ([check, run]) => {
-    try {
-      return { check, result: await run() };
-    } catch {
-      return { check, result: undefined };
-    }
-  }));
+  const results = await Promise.all(
+    requiredChecks(input).map(async ([check, value]) => {
+      try {
+        return { check, result: await checks[check](value) };
+      } catch {
+        return { check, result: undefined };
+      }
+    }),
+  );
   const missingChecks: ClassModerationCheck[] = [];
   let outcome: ClassModerationOutcome = "clear";
   for (const { check, result } of results) {

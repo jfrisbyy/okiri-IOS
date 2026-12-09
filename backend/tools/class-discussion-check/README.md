@@ -2,7 +2,7 @@
 
 The checked-in Edge entry is `backend/supabase/functions/class-discussion/index.ts`. The journey runs the same endpoint factory on a loopback HTTP server with a scanner fixture. It signs into local Supabase Auth as synthetic accounts, completes staff TOTP, and checks the persisted row and live S08/S10 grant decisions in Supabase PostgreSQL.
 
-Use a disposable Supabase project with TOTP enrollment and verification enabled. Load base migrations 0002, 0003, 0004 and 0007, then 0048 and 0050 from S08 at `9da8c1013c56924472624c730baf1d53ef3f6421`, 0049 and 0051 from S10 at `d523601280b60b8c9bb154289070fa0d3fbabb21`, and 0052 from this branch. Apply the migrations in numeric order. Migration 0052 is a review candidate.
+Use a disposable Supabase project with TOTP enrollment and verification enabled. Load base migrations 0002, 0003, 0004 and 0007, then 0048 and 0050 from S08 at `9da8c1013c56924472624c730baf1d53ef3f6421`, 0049 and 0051 from S10 at `2b90014c76dad17fa475a896204446a895cdbfc1`, and this branch’s discussion and moderation migrations. Apply the migrations in numeric order in the disposable project.
 
 Set `SUPABASE_URL`, `SUPABASE_DB_URL`, `SUPABASE_SERVICE_ROLE_KEY` and `OKIRI_LOCAL_ANON_KEY` from this local project. Use `127.0.0.1` for both URLs. The runner creates random synthetic users and class records and removes them on completion.
 
@@ -15,10 +15,10 @@ deno run --config=deno.json --frozen \
   ../../tools/class-discussion-check/journey.ts
 ```
 
-When using a running disposable Supabase CLI project, the wrapper reads its local configuration and passes the credentials directly to the journey process.
+When using a running disposable Supabase CLI project, the wrapper reads its local configuration and passes the credentials directly to the journey process. With `--check-entry`, it also runs the checked-in default entry in a separate loopback Deno process. The absence-of-scanner case uses that entry, and the positive case uses the same runtime with a synthetic scanner.
 
 ```sh
-python3 backend/tools/class-discussion-check/run_journey.py /path/to/local/project
+python3 backend/tools/class-discussion-check/run_journey.py /path/to/local/project --check-entry
 ```
 
 ## Authenticated client sequence

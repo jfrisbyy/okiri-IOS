@@ -7,6 +7,7 @@ import {
   type DiscussionTransaction,
   handleClassDiscussion,
 } from "../_shared/class_discussion.ts";
+import type { ClassMediaSchoolProcessor } from "../_shared/class_media.ts";
 import { type FirstPartyClassScanner, scanClassModeration } from "../_shared/class_moderation_scan.ts";
 import { adminClient, callerUserId, json, requireSecret } from "../_shared/runtime.ts";
 
@@ -18,6 +19,17 @@ interface Grant {
   target_language: string;
   role: string;
   valid_until: Date;
+}
+
+type ClassMediaApproval = Pick<ClassMediaSchoolProcessor, "check">;
+
+interface DiscussionOptions {
+  scanner?: FirstPartyClassScanner;
+  allowDirect?: boolean;
+  media?: {
+    school: ClassMediaApproval;
+    approvedReference(tx: Transaction, post: Readonly<DiscussionPost>, school: ClassMediaApproval): Promise<boolean>;
+  };
 }
 
 function uuid(s: string): boolean {
@@ -72,7 +84,8 @@ function savePost(tx: Transaction, post: DiscussionPost) {
     on conflict (id) do update
       set payload = school.discussion_posts.payload ||
         jsonb_build_object('state', excluded.payload->'state', 'locked', excluded.payload->'locked',
-                           'publishedAt', excluded.payload->'publishedAt')
+                           'publishedAt', excluded.payload->'publishedAt',
+                           'moderationReason', excluded.payload->'moderationReason', 'missingChecks', excluded.payload->'missingChecks')
       where school.discussion_posts.class_id = excluded.class_id
         and school.discussion_posts.org_id = excluded.org_id
         and school.discussion_posts.author_id = excluded.author_id
@@ -86,13 +99,20 @@ function discussionTx(
   tx: Transaction,
   scope: { accountId: string; classId: string; orgId: string; grantId: string; language: string; role: DiscussionRole },
   policy: DiscussionPolicy,
-  allowDirect: boolean,
+  blockedAuthorIds: ReadonlySet<string>,
+  options: DiscussionOptions,
 ): DiscussionTransaction {
   const { classId, orgId, accountId } = scope;
+  const { media, scanner } = options;
   return {
     ...scope,
     policy,
-    limits: { allowedMedia: { text: true, photo: false, video: false }, studentPosting: allowDirect ? "direct" : "approval" },
+    blockedAuthorIds,
+    limits: {
+      allowedMedia: { text: true, photo: !!(media && scanner?.checkPhoto), video: !!(media && scanner?.checkVideo && scanner.checkSpeech) },
+      studentPosting: options.allowDirect ? "direct" : "approval",
+    },
+    mediaAllowed: (post) => media ? media.approvedReference(tx, post, media.school) : Promise.resolve(false),
     async memberRole(memberId, grantId) {
       if (memberId === accountId) return grantId === scope.grantId ? scope.role : null;
       if (!uuid(memberId)) return null;
@@ -126,7 +146,9 @@ function discussionTx(
       `;
     },
     async saveReaction(reaction) {
-      if (reaction.classId !== classId || reaction.authorId !== accountId) throw new Error("Reaction origin changed");
+      if (reaction.orgId !== orgId || reaction.classId !== classId || reaction.authorId !== accountId) {
+        throw new Error("Reaction origin changed");
+      }
       if (reaction.reaction === null) {
         await tx`delete from school.discussion_reactions where class_id = ${classId} and post_id = ${reaction.postId}
           and author_id = ${accountId}`;
@@ -139,7 +161,7 @@ function discussionTx(
   };
 }
 
-export function createDiscussionEndpoint(options: { scanner?: FirstPartyClassScanner; allowDirect?: boolean } = {}) {
+export function createDiscussionEndpoint(options: DiscussionOptions = {}) {
   let sql: postgres.Sql | undefined;
 
   return async (req: Request): Promise<Response> => {
@@ -154,7 +176,7 @@ export function createDiscussionEndpoint(options: { scanner?: FirstPartyClassSca
         },
         now: () => new Date(),
         newId: () => crypto.randomUUID(),
-        scan: async (post) => (await scanClassModeration(options.scanner, post)).outcome,
+        scan: (post) => scanClassModeration(options.scanner, post),
         async withClass(accountId, classId, run) {
           if (!uuid(accountId) || !uuid(classId)) return null;
           sql ??= postgres(requireSecret("SUPABASE_DB_URL"), {
@@ -177,11 +199,15 @@ export function createDiscussionEndpoint(options: { scanner?: FirstPartyClassSca
               const [settings] = await tx<{ policy: DiscussionPolicy }[]>`
                 select policy from school.discussion_settings where class_id = ${classId}
               `;
+              const blocks = await tx<{ blocked_id: string }[]>`
+                select blocked_id from school.discussion_blocks where class_id = ${classId} and blocker_id = ${accountId}
+              `;
               const result = await run(discussionTx(
                 tx,
                 { accountId, classId, role: currentRole, orgId: grant.org_id, grantId: grant.grant_id, language: grant.target_language },
                 { ...DEFAULT_DISCUSSION_POLICY, ...settings?.policy },
-                options.allowDirect === true,
+                new Set(blocks.map((block) => block.blocked_id)),
+                options,
               ));
               if (Date.now() >= grant.valid_until.getTime()) throw new Error("Discussion grant expired");
               return result;

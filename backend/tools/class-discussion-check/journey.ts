@@ -1,7 +1,7 @@
 import postgres from "npm:postgres@3.4.7";
 import { createClient } from "npm:@supabase/supabase-js@2.49.4";
 import { createDiscussionEndpoint } from "../../supabase/functions/class-discussion/runtime.ts";
-import { deepStrictEqual, equal } from "node:assert/strict";
+import { deepStrictEqual, equal, rejects } from "node:assert/strict";
 
 function localEnv(name: string): string {
   const value = Deno.env.get(name);
@@ -13,6 +13,19 @@ function localEnv(name: string): string {
 
 const url = localEnv("SUPABASE_URL");
 const dbUrl = localEnv("SUPABASE_DB_URL");
+const defaultEndpoint = Deno.env.get("OKIRI_DISCUSSION_DEFAULT_URL");
+if (defaultEndpoint) {
+  const parsed = new URL(defaultEndpoint);
+  if (
+    parsed.protocol !== "http:" || parsed.hostname !== "127.0.0.1" ||
+    parsed.username || parsed.password || parsed.search || parsed.hash ||
+    parsed.pathname !== "/functions/v1/class-discussion"
+  ) {
+    throw new Error(
+      "OKIRI_DISCUSSION_DEFAULT_URL must point to a disposable loopback class discussion route",
+    );
+  }
+}
 const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const anonKey = Deno.env.get("OKIRI_LOCAL_ANON_KEY")!;
 const newClient = (key: string) =>
@@ -145,10 +158,13 @@ try {
     { hostname: "127.0.0.1", port: 0, onListen() {} },
     endpoint,
   );
+  const defaultServer = defaultEndpoint ? null : Deno.serve(
+    { hostname: "127.0.0.1", port: 0, onListen() {} },
+    createDiscussionEndpoint(),
+  );
   try {
-    const target =
-      `http://127.0.0.1:${server.addr.port}/functions/v1/class-discussion`;
-    const request = async (
+    const requestAt = (target: string) =>
+    async (
       token: string | null,
       classId: string,
       action: string,
@@ -158,6 +174,7 @@ try {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
+          apikey: anonKey,
           ...(token ? { Authorization: `Bearer ${token}` } : {}),
         },
         body: JSON.stringify({ v: 1, classId, action, ...fields }),
@@ -165,6 +182,12 @@ try {
       equal(response.headers.get("cache-control"), "no-store");
       return { status: response.status, body: await response.json() };
     };
+    const loopback = (port: number) =>
+      `http://127.0.0.1:${port}/functions/v1/class-discussion`;
+    const request = requestAt(loopback(server.addr.port));
+    const withoutScanner = requestAt(
+      defaultEndpoint ?? loopback(defaultServer!.addr.port),
+    );
     equal((await request(null, classA, "list")).status, 401);
     equal((await request(teacher.baseToken, classA, "list")).status, 404);
     equal(
@@ -229,6 +252,106 @@ try {
       rows: 1,
     });
 
+    const pending = await withoutScanner(aStudent.token, classA, "compose", {
+      kind: "reply",
+      text: reply,
+      parentId: promptId,
+    });
+    equal(pending.status, 201);
+    equal(pending.body.post.grantId, undefined);
+    const pendingId = pending.body.post.id;
+    const submitPending = () =>
+      withoutScanner(aStudent.token, classA, "submit", { draftId: pendingId });
+    const controls = (policy: Record<string, unknown>) =>
+      withoutScanner(teacher.token, classA, "controls", { policy });
+    equal((await controls({ studentPosting: "off" })).status, 200);
+    equal((await submitPending()).body.error, "student_posting_off");
+    equal((await controls({ studentPosting: "direct" })).status, 200);
+    equal(
+      (await withoutScanner(teacher.token, classA, "lock", {
+        postId: promptId,
+        locked: true,
+      })).status,
+      200,
+    );
+    equal((await submitPending()).body.error, "thread_locked");
+    equal(
+      (await withoutScanner(teacher.token, classA, "lock", {
+        postId: promptId,
+        locked: false,
+      })).status,
+      200,
+    );
+    const held = await submitPending();
+    equal(held.status, 202);
+    equal(held.body.post.state, "held");
+    equal(held.body.post.moderationReason, "check_unavailable");
+    deepStrictEqual(held.body.post.missingChecks, ["text"]);
+    deepStrictEqual(await submitPending(), held);
+
+    const queue = await withoutScanner(teacher.token, classA, "queue");
+    equal(queue.status, 200);
+    deepStrictEqual(queue.body.posts.map((post: { id: string }) => post.id), [
+      pendingId,
+    ]);
+    equal((await withoutScanner(aStudent.token, classA, "queue")).status, 403);
+    equal((await withoutScanner(bStudent.token, classA, "queue")).status, 404);
+    const review = await withoutScanner(teacher.token, classA, "publish", {
+      postId: pendingId,
+    });
+    equal(review.status, 202);
+    equal(review.body.post.moderationReason, "check_unavailable");
+    const hidden = await withoutScanner(aStudent.token, classA, "list");
+    deepStrictEqual(
+      hidden.body.posts.map((post: { id: string }) => post.id).sort(),
+      [promptId, replyId].sort(),
+    );
+    const [heldRow] =
+      await sql`select author_id, org_id, class_id, thread_id, payload->>'state' as state,
+      payload->>'moderationReason' as reason from school.discussion_posts where id = ${pendingId}`;
+    deepStrictEqual({ ...heldRow }, {
+      author_id: aStudent.id,
+      org_id: org,
+      class_id: classA,
+      thread_id: promptId,
+      state: "held",
+      reason: "check_unavailable",
+    });
+    const cleared = await request(teacher.token, classA, "publish", {
+      postId: pendingId,
+    });
+    equal(cleared.status, 200);
+    equal(cleared.body.post.id, pendingId);
+    equal(cleared.body.post.authorId, aStudent.id);
+    const visible = await withoutScanner(aStudent.token, classA, "list");
+    deepStrictEqual(
+      visible.body.posts.map((post: { id: string }) => post.id).sort(),
+      [promptId, replyId, pendingId].sort(),
+    );
+    equal(
+      visible.body.posts.find((post: { id: string }) => post.id === pendingId)
+        .moderationReason,
+      undefined,
+    );
+
+    await rejects(async () => {
+      await sql`update public.classrooms set target_language = 'xx' where id = ${classA}`;
+    }, { code: "23514", message: "Classroom identity is immutable" });
+    equal(
+      (await withoutScanner(aStudent.token, classA, "list")).body.language,
+      "fr",
+    );
+    equal(
+      (await withoutScanner(aStudent.token, classB, "list")).body.language,
+      "xx",
+    );
+    equal(
+      (await withoutScanner(aStudent.token, classA, "submit", {
+        draftId: replyId,
+      })).body.post.language,
+      "fr",
+    );
+
     await sql`update school.class_memberships set revoked_at = now() where class_id = ${classA} and actor_id = ${aStudent.id}`;
     equal((await request(aStudent.token, classA, "list")).status, 404);
     equal(
@@ -256,10 +379,10 @@ try {
     equal(remaining.count, 0);
 
     console.log(
-      "Class discussion journey passed: MFA, Class A prompt/reply/list, cross-class refusal, one persisted reply on retry, revocation and reissue, private table, account cleanup.",
+      "Class discussion journey passed: MFA, Class A prompt/reply/list, cross-class refusal, off and lock refusals, persisted no-scanner hold, teacher review cannot clear a missing scan, synthetic scanner review clears the same reply, distinct immutable class languages, revocation and reissue, private table, account cleanup.",
     );
   } finally {
-    await server.shutdown();
+    await Promise.all([server.shutdown(), defaultServer?.shutdown()]);
   }
 } finally {
   await sql`delete from school.class_memberships where class_id in (${classA}, ${classB})`;

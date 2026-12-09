@@ -26,6 +26,7 @@ function fixture() {
   const posts = new Map<string, DiscussionPost>();
   const reactions = new Map<string, DiscussionReaction>();
   const limits = new Map<string, DiscussionLimits>();
+  const blocks = new Map<string, Set<string>>();
   const media = new Map([
     ["clip", { classId: "A", authorId: "student-ab", kind: "video", revoked: false }],
     ["picture", { classId: "A", authorId: "student-ab", kind: "photo", revoked: false }],
@@ -52,6 +53,7 @@ function fixture() {
         language: room.language,
         policy: room.policy,
         limits: limits.get(classId),
+        blockedAuthorIds: blocks.get(`${classId}/${accountId}`),
         memberRole: (id, grantId) => Promise.resolve(id === grantId ? room.roles.get(id) ?? null : null),
         getPost: (id) => {
           const post = posts.get(id);
@@ -77,7 +79,10 @@ function fixture() {
     },
     now: () => new Date(time),
     newId: () => `post-${++lastId}`,
-    scan: () => verdict === "failure" ? Promise.reject(new Error("synthetic scanner outage")) : Promise.resolve(verdict),
+    scan: () =>
+      verdict === "failure"
+        ? Promise.reject(new Error("synthetic scanner outage"))
+        : Promise.resolve({ outcome: verdict, missingChecks: [] }),
     mediaAllowed: (post) => {
       const ref = post.media && media.get(post.media.id);
       return Promise.resolve(
@@ -122,6 +127,7 @@ function fixture() {
     posts,
     reactions,
     limits,
+    blocks,
     classes,
     media,
     setTime: (value: string) => time = value,
@@ -317,4 +323,27 @@ Deno.test("class discussion enforces organization scope and server limits indepe
   await f.call("teacher-a", "A", "controls", { policy: { closed: false, closedRead: "members" } });
   assertEquals((await f.call("teacher-a", "A", "list")).body.error, "class_closed");
   assertEquals((await f.call("student-ab", "B", "list")).body.language, "es");
+});
+
+Deno.test("class discussion hides blocked and held threads and leaves reported review to moderation", async () => {
+  const f = fixture();
+  const prompt = await f.prompt();
+  const reply = await f.call("student-ab", "A", "compose", { kind: "reply", parentId: prompt.id, text: "À Nice." });
+  const replyId = reply.body.post!.id;
+  assertEquals((await f.call("student-ab", "A", "submit", { draftId: replyId })).status, 200);
+
+  f.blocks.set("A/student-a", new Set(["student-ab"]));
+  assertEquals((await f.call("student-a", "A", "list")).body.posts?.map((post) => post.id), [prompt.id]);
+  assertEquals((await f.call("student-a", "A", "react", { postId: replyId, reaction: "like" })).status, 404);
+  f.blocks.set("A/student-a", new Set(["teacher-a"]));
+  assertEquals((await f.call("student-a", "A", "list")).body.posts, []);
+  assertEquals((await f.call("student-a", "A", "react", { postId: replyId, reaction: "like" })).status, 404);
+  assertEquals((await f.call("student-ab", "A", "list")).body.posts?.map((post) => post.id), [prompt.id, replyId]);
+
+  f.posts.set(prompt.id, { ...prompt, state: "held", moderationReason: "reported" });
+  assertEquals((await f.call("student-ab", "A", "list")).body.posts, []);
+  assertEquals((await f.call("student-ab", "A", "submit", { draftId: replyId })).status, 404);
+  assertEquals((await f.call("teacher-a", "A", "queue")).body.posts?.[0].moderationReason, "reported");
+  assertEquals((await f.call("teacher-a", "A", "publish", { postId: prompt.id })).body.error, "moderation_review_required");
+  assertEquals(f.posts.get(prompt.id)?.state, "held");
 });

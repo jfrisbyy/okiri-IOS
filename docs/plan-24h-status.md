@@ -146,3 +146,5 @@ Base hot-file work on `claude/p24-integrate` once "hub ready" is posted below; i
   fixes (`claude/p24-engine`, WIP), store phase B (`claude/p24-store`, in progress). **Session 9:** your branch has
   its own fix for `ContextualCaptureText` (`4c2fed7`, `ca9a426`); `main` now has `10129dd` and `9aef3a1` for the same
   two errors. Take the integrated version when you merge.
+
+HANDOVER claude/p24-codex-qa @ e50cdde7: Q3 quality check complete — lessons 9/9 languages (nl full read, 1 real error) and rhymes 43/43 targets (hi full read: 4 word-level + 6 nasal-mark restorations; ko full read: 1 error; pcm has no dossiers). Results in docs/codex/Q3-REPORT.md, every fix in docs/codex/Q3-corrections.md for F8; no content files edited. Checks run: seeded 10% samples read by this session, every sampled rhyme re-fetched from its cited source and compared against the page.

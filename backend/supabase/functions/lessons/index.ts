@@ -39,6 +39,12 @@ import { SupabaseOutcomeVotes } from "../_shared/lesson_store.ts";
 import { SupabaseEntitlements } from "../_shared/originals_store.ts";
 import { effectiveTier } from "../_shared/entitlements.ts";
 import { trackPage } from "../_shared/core_packs.ts";
+import { packedStarterConcepts } from "../_shared/target_pack.ts";
+
+function isLessonTarget(language: string): boolean {
+  const concepts = packedStarterConcepts(language);
+  return concepts === undefined ? isTargetLanguage(language) : concepts !== null;
+}
 
 function answer(outcome: GetOutcome, requestId: string): Response {
   const v = CONFIG.lessonLibrary.contractVersion;
@@ -72,13 +78,20 @@ Deno.serve(async (req) => {
   } catch {
     return json({ error: "body must be JSON" }, 400);
   }
-  const parsed = parseRequest(body, isTargetLanguage, isNativeLanguage);
+  const parsed = parseRequest(body, isLessonTarget, isNativeLanguage);
   if (!parsed.ok) return json({ error: parsed.error }, 400);
+  const r = parsed.value;
+  if (r.op === "get" && r.need.conceptId !== null) {
+    const { language, conceptId } = r.need;
+    const concepts = packedStarterConcepts(language);
+    if (concepts && !concepts.some(({ id }) => id === conceptId)) {
+      return json({ error: "concept is outside the active target pack" }, 400);
+    }
+  }
 
   const db = adminClient();
   const now = () => new Date();
   const deps = libraryDeps(db, now);
-  const r = parsed.value;
   if (r.op === "track") {
     const page = deps.corePacks ? await trackPage(deps.corePacks, r.language, r.band, r.after, r.limit) : { packs: [], next: null };
     return json({ v: CONFIG.lessonLibrary.contractVersion, language: r.language, band: r.band, packs: page.packs, next: page.next });

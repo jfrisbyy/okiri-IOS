@@ -20,3 +20,25 @@ for byte). The merge first broke two engine simulations, both fixed in the engin
   asked (engine-4-1, reserved review slots).
 
 `flagged-for-human.json` lists the items the reviewers want a native speaker to check.
+
+## Importing an active target pack
+
+Export the active pack store, then stage the requested language and variety into an existing output directory.
+
+```sh
+python3 backend/tools/target-pack/import_pack.py export /path/to/store.sqlite /path/to/active.json
+python3 ios/tools/content-staging/import_foundation_pack.py /path/to/active.json eo standard /path/to/staging
+```
+
+The exporter reports field coverage, approved review counts, and unresolved references. A successful
+export writes `FoundationContent.<language>.<variety>.json`. The bundle loader reads this name and
+the matching target embedded in the file. For runtime use, package the result in
+`ios/Okiri/Resources` and use it with the active target's taxonomy and placement route. The
+unqualified resource remains the French curriculum.
+
+The active pack's probe options include the answer. The Foundation resource stores that answer
+once and carries the other options as distractors. Foundation items keep their stable IDs and
+accepted alternatives from `alts`. List every prerequisite in the pack's active concept references.
+
+For isolated replays, both commands accept `--allow-synthetic`. The normal bundle reader skips
+synthetic files. A test can use `FoundationContentLoader.load(from:target:allowSynthetic:)`.

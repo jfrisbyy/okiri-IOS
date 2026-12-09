@@ -221,6 +221,9 @@ struct ContentView: View {
             store.cloud = nil
             if auth.didSignOutExplicitly {
                 cloud.setUser(nil)
+                if let owner = store.lastSignedInUserId {
+                    FeedSelectionScope(accountID: owner, target: store.activeLanguageCode).invalidateOwner()
+                }
                 store.clearForSignOut()
                 PrivacyStore.shared.clearPersonal()   // AS-2: consents are the person's, not the device's
             } else {

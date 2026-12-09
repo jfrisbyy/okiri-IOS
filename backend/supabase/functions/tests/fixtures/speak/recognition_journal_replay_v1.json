@@ -1,0 +1,112 @@
+{
+  "v": 1,
+  "targetLanguage": "fr",
+  "nativeLanguage": "en",
+  "syntheticLearnerId": "synthetic-journal-learner",
+  "stream": {
+    "sessionId": "synthetic-journal-v1",
+    "streamId": "synthetic-fr-journal-stream-1",
+    "generation": 1
+  },
+  "streamOffset": 4.0,
+  "unknownLanguageTag": "de",
+  "steps": [
+    {
+      "packet": "partial",
+      "packetSequence": 1,
+      "segmentId": "sentence-1",
+      "emittedRevision": 1,
+      "visibleText": "Je réserve",
+      "lastWordState": "volatile"
+    },
+    {
+      "packet": "revised",
+      "packetSequence": 3,
+      "segmentId": "sentence-1",
+      "emittedRevision": 2,
+      "visibleText": "Je voudrais",
+      "lastWordState": "volatile"
+    },
+    {
+      "packet": "partial",
+      "packetSequence": 2,
+      "segmentId": "sentence-1",
+      "visibleText": "Je voudrais",
+      "lastWordState": "volatile"
+    },
+    {
+      "packet": "final",
+      "packetSequence": 4,
+      "segmentId": "sentence-1",
+      "emittedRevision": 3,
+      "visibleText": "Je voudrais ein café.",
+      "lastWordState": "final"
+    },
+    {
+      "packet": "final",
+      "packetSequence": 5,
+      "segmentId": "sentence-1",
+      "visibleText": "Je voudrais ein café.",
+      "lastWordState": "final"
+    },
+    {
+      "packet": "nextPartial",
+      "packetSequence": 6,
+      "segmentId": "sentence-2",
+      "emittedRevision": 1,
+      "visibleText": "Je voudrais ein café. Merci",
+      "lastWordState": "volatile",
+      "nextAnalysisText": "Je voudrais ein café."
+    },
+    {
+      "packet": "nextFinal",
+      "packetSequence": 7,
+      "segmentId": "sentence-2",
+      "emittedRevision": 2,
+      "visibleText": "Je voudrais ein café. Merci.",
+      "lastWordState": "final"
+    }
+  ],
+  "packets": {
+    "partial": {
+      "type": "Results",
+      "is_final": false,
+      "channel": { "alternatives": [{ "words": [
+        { "word": "je", "punctuated_word": "Je", "start": 0.0, "end": 0.25, "confidence": 0.97, "language": "fr" },
+        { "word": "réserve", "start": 0.25, "end": 0.75, "confidence": 0.95, "language": "fr" }
+      ] }] }
+    },
+    "revised": {
+      "type": "Results",
+      "is_final": false,
+      "channel": { "alternatives": [{ "words": [
+        { "word": "je", "punctuated_word": "Je", "start": 0.0, "end": 0.25, "confidence": 0.97, "language": "fr" },
+        { "word": "voudrais", "start": 0.25, "end": 0.75, "confidence": 0.96, "language": "fr" }
+      ] }] }
+    },
+    "final": {
+      "type": "Results",
+      "is_final": true,
+      "channel": { "alternatives": [{ "words": [
+        { "word": "je", "punctuated_word": "Je", "start": 0.0, "end": 0.25, "confidence": 0.97, "language": "fr" },
+        { "word": "voudrais", "start": 0.25, "end": 0.75, "confidence": 0.96, "language": "fr" },
+        { "word": "ein", "start": 0.75, "end": 1.0, "confidence": 0.98, "language": "de" },
+        { "word": "café", "punctuated_word": "café.", "start": 1.0, "end": 1.5, "confidence": 0.96, "language": "fr" }
+      ] }] }
+    },
+    "nextPartial": {
+      "type": "Results",
+      "is_final": false,
+      "channel": { "alternatives": [{ "words": [
+        { "word": "merci", "punctuated_word": "Merci", "start": 2.0, "end": 2.5, "confidence": 0.97, "language": "fr" }
+      ] }] }
+    },
+    "nextFinal": {
+      "type": "Results",
+      "is_final": true,
+      "channel": { "alternatives": [{ "words": [
+        { "word": "merci", "punctuated_word": "Merci.", "start": 2.0, "end": 2.5, "confidence": 0.97, "language": "fr" }
+      ] }] }
+    }
+  }
+}

@@ -336,6 +336,7 @@ struct LearnView: View {
         .buttonStyle(.plain)
         .pressable()
         .accessibilityLabel("\(module.title), \(subtitle)")
+        .accessibilityIdentifier("learn-module-\(module.id)")
         .accessibilityAddTraits(.isButton)
     }
 

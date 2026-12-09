@@ -48,8 +48,9 @@ enum Theme {
     nonisolated static let errorText = Color(named: "Theme.errorText")
 }
 
-// MARK: - Supabase (supabase-swift): the two PostgREST chains in CloudSync.swift
-//   .from(t).upsert(row, onConflict:).select(cols).single().execute().value
+// MARK: - Supabase (supabase-swift): the PostgREST chains in CloudSync.swift
+//   .from(t).upsert(row, onConflict:, ignoreDuplicates:).select(cols).execute().value
+//   .from(t).update(row).eq(col, value:).select(cols).execute().value
 //   .from(t).select(cols).eq(col, value:).limit(n).execute().value
 // plus SupabaseClient(supabaseURL:supabaseKey:options:) and the one auth option
 // SupabaseManager.swift sets (SupabaseClientOptions(auth: .init(emitLocalSessionAsInitialSession:))).
@@ -84,7 +85,11 @@ nonisolated struct SupabaseClientOptions: Sendable {
 
 nonisolated struct PostgrestQueryBuilder: Sendable {
     func select(_ columns: String = "*") -> PostgrestFilterBuilder { PostgrestFilterBuilder() }
-    func upsert<T: Encodable & Sendable>(_ values: T, onConflict: String? = nil) -> PostgrestFilterBuilder {
+    func upsert<T: Encodable & Sendable>(_ values: T, onConflict: String? = nil,
+                                         ignoreDuplicates: Bool = false) throws -> PostgrestFilterBuilder {
+        PostgrestFilterBuilder()
+    }
+    func update<T: Encodable & Sendable>(_ values: T) throws -> PostgrestFilterBuilder {
         PostgrestFilterBuilder()
     }
 }

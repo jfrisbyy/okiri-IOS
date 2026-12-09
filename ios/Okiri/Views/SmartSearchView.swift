@@ -25,6 +25,7 @@
 import Foundation
 import Observation
 import SwiftUI
+import UIKit
 
 /// Drawing values for the screen (design tokens, not engine constants).
 private enum SearchLayout {
@@ -62,15 +63,28 @@ enum SmartSearchKindStyle {
 /// The whole screen. `onClosed` runs once the closing animation has finished.
 struct SmartSearchView: View {
     let onClosed: () -> Void
+    var resource: () -> SmartSearchModel.Resource = { .personal }
+    var searchSources: any SmartSearchSources = LiveSmartSearchSources()
+    var sourcePageSources: (any SourcePageSources)? = nil
+    var historyStore = SearchHistoryStore()
+    var account: (() -> SmartSearchModel.Account)? = nil
     @Environment(AppStore.self) private var store
+    @Environment(AuthManager.self) private var auth: AuthManager?
 
     var body: some View {
-        SmartSearchScreen(store: store, onClosed: onClosed)
+        SmartSearchScreen(store: store, account: account ?? {
+            guard let auth else { return .unavailable }
+            if auth.isLoading || auth.isSigningOut { return .unavailable }
+            if let id = auth.user?.id { return .signedIn(id) }
+            return .guest
+        }, resource: resource, searchSources: searchSources, sourcePageSources: sourcePageSources,
+                          historyStore: historyStore, onClosed: onClosed)
     }
 }
 
 private struct SmartSearchScreen: View {
     let onClosed: () -> Void
+    let sourcePageSources: (any SourcePageSources)?
 
     @Environment(AppStore.self) private var store
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -79,7 +93,8 @@ private struct SmartSearchScreen: View {
     @State private var expanded = false
     /// The page has faded in.
     @State private var shown = false
-    @FocusState private var fieldFocused: Bool
+    @State private var closing = false
+    @State private var fieldFocused = false
 
     @State private var watch: SmartSearchWatchRequest? = nil
     @State private var webPage: SmartSearchWebRequest? = nil
@@ -87,9 +102,14 @@ private struct SmartSearchScreen: View {
     @State private var originalTitle = ""
     @State private var conceptSheet: SmartSearchConceptRequest? = nil
     @State private var wordSheet: SmartSearchSaveRequest? = nil
+    @State private var catalogueItem: SmartSearchCatalogueItem?
 
-    init(store: AppStore, onClosed: @escaping () -> Void) {
-        _model = State(initialValue: SmartSearchModel(store: store))
+    init(store: AppStore, account: @escaping () -> SmartSearchModel.Account,
+         resource: @escaping () -> SmartSearchModel.Resource, searchSources: any SmartSearchSources,
+         sourcePageSources: (any SourcePageSources)?, historyStore: SearchHistoryStore, onClosed: @escaping () -> Void) {
+        _model = State(initialValue: SmartSearchModel(store: store, sources: searchSources,
+                                                      historyStore: historyStore, account: account, resource: resource))
+        self.sourcePageSources = sourcePageSources
         self.onClosed = onClosed
     }
 
@@ -105,9 +125,27 @@ private struct SmartSearchScreen: View {
             .padding(.top, Space.xs)
         }
         .onAppear(perform: appear)
+        .onChange(of: model.currentContext) {
+            model.synchronizeContext()
+            watch = nil
+            webPage = nil
+            original = nil
+            conceptSheet = nil
+            wordSheet = nil
+            catalogueItem = nil
+        }
+        .sheet(item: Binding(get: { model.catalogueTopic }, set: { if $0 == nil { model.dismissCatalogueTopic() } })) { topic in
+            SmartSearchTopicCatalogueView(topic: topic, model: model, generation: model.generation,
+                                          sourcePageSources: sourcePageSources)
+                .environment(store)
+        }
+        .fullScreenCover(item: $catalogueItem) { item in
+            SmartSearchCatalogueItemView(item: item).environment(store)
+        }
         .modifier(SmartSearchPresentations(store: store, watch: $watch, webPage: $webPage, original: $original,
                                            originalTitle: originalTitle, conceptSheet: $conceptSheet,
                                            wordSheet: $wordSheet))
+        .modifier(SmartSearchSourcePresentation(model: model, sources: sourcePageSources))
     }
 
     private var backdrop: some View {
@@ -120,21 +158,29 @@ private struct SmartSearchScreen: View {
     private var content: some View {
         switch model.phase {
         case .history:
-            SmartSearchHistoryList(model: model, onPick: { query in
-                fieldFocused = false
-                model.submit(query)
-            })
+            if model.scopedSearchUnavailable {
+                SmartSearchCatalogueNotice(state: .forbidden).padding(.horizontal, Space.lg)
+            } else if model.currentContext?.resource == .personal {
+                let generation = model.generation
+                SmartSearchHistoryList(model: model, generation: generation, onPick: { entry in
+                    if model.pickHistory(entry, generation: generation) { fieldFocused = false }
+                })
+            }
         case .loading:
             ScrollView { SmartSearchShimmer().padding(.horizontal, Space.lg) }
                 .scrollIndicators(.hidden)
         case .results:
-            SmartSearchResultsList(model: model, onOpen: openRow(_:), onOpenSource: openSource(_:))
+            let generation = model.generation
+            SmartSearchResultsList(model: model, onOpen: { openRow($0, generation: generation) },
+                                   onOpenSource: { openSource($0, generation: generation) },
+                                   onOpenCatalogue: { openCatalogue($0, generation: generation) })
         }
     }
 
     // MARK: Open and close
 
     private func appear() {
+        guard !expanded, !closing else { return }
         // Reduce Motion: no width animation; the field is simply there and the page cross-fades.
         if reduceMotion {
             expanded = true
@@ -144,11 +190,13 @@ private struct SmartSearchScreen: View {
         withAnimation(.easeOut(duration: Tuning.smartSearchExpandSeconds)) { shown = true }
         Task { @MainActor in
             try? await Task.sleep(nanoseconds: UInt64(Tuning.smartSearchExpandSeconds * 1_000_000_000))
-            fieldFocused = true
+            if !closing, model.phase == .history { fieldFocused = true }
         }
     }
 
     private func close() {
+        guard !closing else { return }
+        closing = true
         fieldFocused = false
         model.close()
         if !reduceMotion {
@@ -163,10 +211,11 @@ private struct SmartSearchScreen: View {
 
     // MARK: Rows
 
-    private func openRow(_ row: SmartSearchResult) {
+    private func openRow(_ row: SmartSearchResult, generation: Int) {
+        guard model.beginOpen(row, generation: generation) else { return }
         Haptics.tap()
         fieldFocused = false
-        model.didOpen(row)
+        let onOpened = { model.didOpen(row, generation: generation) }
         switch row.target {
         case .video(let v):
             watch = SmartSearchWatchRequest(video: YTVideo(videoId: v.videoId, title: v.title, channel: v.channel,
@@ -174,36 +223,64 @@ private struct SmartSearchScreen: View {
                                                            views: 0),
                                             startAt: v.clipStart)
         case .web(let url, let site):
-            webPage = SmartSearchWebRequest(url: url, site: site, title: row.title)
+            guard Self.httpsURL(url) else { return }
+            webPage = SmartSearchWebRequest(url: url, site: site, title: row.title, onOpened: onOpened)
         case .original(let id, let url, let outlet):
             originalTitle = row.title
-            original = SmartSearchOriginalRequest(originalId: id, url: url, outlet: outlet)
+            original = SmartSearchOriginalRequest(originalId: id, url: url, outlet: outlet, onOpened: onOpened)
         case .lesson(let conceptId):
+            guard store.libraryConcepts.contains(where: { $0.id == conceptId }) else { return }
             conceptSheet = SmartSearchConceptRequest(conceptId: conceptId)
+            onOpened()
         case .libraryWord(let word):
+            guard store.gaps.contains(where: { $0.frenchWord == word && LibraryCatalog.hasMet($0) }) else { return }
             wordSheet = SmartSearchSaveRequest(word: word)
+            onOpened()
         case .savedClip(let id):
-            openSavedClip(id: id, title: row.title)
+            openSavedClip(id: id, title: row.title, onOpened: onOpened)
         }
     }
 
     /// A saved clip opens as the Profile grid opens it (`SavedClipDestination`).
-    private func openSavedClip(id: String, title: String) {
+    private func openSavedClip(id: String, title: String, onOpened: @escaping () -> Void) {
         guard let clip = store.savedFeedItems.first(where: { $0.id == id }) else { return }
         switch SavedClipDestination.of(clip) {
         case .video(let video, let startAt):
             watch = SmartSearchWatchRequest(video: video, startAt: startAt)
         case .link(let url):
             webPage = SmartSearchWebRequest(url: url.absoluteString, site: SmartSearchText.site(of: url.absoluteString) ?? "",
-                                            title: title)
+                                            title: title, onOpened: onOpened)
         case .unavailable:
             break
         }
     }
 
-    private func openSource(_ source: SmartSearchSource) {
+    private func openSource(_ source: SmartSearchSource, generation: Int) {
+        guard model.canOpen(source, generation: generation), Self.httpsURL(source.url) else { return }
         Haptics.tap()
         webPage = SmartSearchWebRequest(url: source.url, site: source.site, title: source.title)
+    }
+
+    private func openCatalogue(_ hit: SmartSearchCatalogueHit, generation: Int) {
+        fieldFocused = false
+        Task { @MainActor in
+            if hit.kind == .source {
+                await model.openCatalogueSource(hit, generation: generation)
+                return
+            }
+            guard let validated = await model.resolveCatalogue(hit, generation: generation),
+                  validated.kind != .tag else { return }
+            guard let item = SmartSearchCatalogueItem(validated, context: model.currentContext) else {
+                model.reportCatalogueActionUnavailable(generation: generation)
+                return
+            }
+            catalogueItem = item
+        }
+    }
+
+    private static func httpsURL(_ raw: String) -> Bool {
+        guard let url = URL(string: raw) else { return false }
+        return url.scheme?.lowercased() == "https" && url.host != nil
     }
 }
 
@@ -260,7 +337,7 @@ private struct SmartSearchPresentations: ViewModifier {
 private struct SmartSearchTopRow: View {
     @Bindable var model: SmartSearchModel
     let expanded: Bool
-    var fieldFocused: FocusState<Bool>.Binding
+    @Binding var fieldFocused: Bool
     let onCancel: () -> Void
 
     var body: some View {
@@ -285,7 +362,7 @@ private struct SmartSearchTopRow: View {
                 .foregroundStyle(.white)
                 .accessibilityHidden(true)
             if expanded {
-                SmartSearchTextField(model: model, fieldFocused: fieldFocused)
+                SmartSearchTextField(model: model, fieldFocused: $fieldFocused)
                     .transition(.opacity)
             }
         }
@@ -298,25 +375,19 @@ private struct SmartSearchTopRow: View {
 
 private struct SmartSearchTextField: View {
     @Bindable var model: SmartSearchModel
-    var fieldFocused: FocusState<Bool>.Binding
+    @Binding var fieldFocused: Bool
 
     var body: some View {
         HStack(spacing: Space.xs) {
-            TextField("Words, phrases, grammar or topics", text: $model.text)
-                .scaledFont(17)
-                .foregroundStyle(Theme.text)
-                .tint(Theme.primary)
-                .submitLabel(.search)
-                .autocorrectionDisabled()
-                .textInputAutocapitalization(.never)
-                .focused(fieldFocused)
-                .onSubmit { model.submit() }
-                .accessibilityLabel("Search")
+            SmartSearchDraftField(text: model.text, focused: $fieldFocused,
+                                  onEdit: { model.edit($0, isComposing: $1) },
+                                  onSubmit: {
+                                      if model.submit() { fieldFocused = false }
+                                  })
             if !model.text.isEmpty {
                 Button {
-                    model.text = ""
-                    model.showHistory()
-                    fieldFocused.wrappedValue = true
+                    model.edit("", isComposing: false)
+                    fieldFocused = true
                 } label: {
                     Image(systemName: "xmark.circle.fill")
                         .foregroundStyle(Theme.textMuted)
@@ -329,11 +400,88 @@ private struct SmartSearchTextField: View {
     }
 }
 
+/// UIKit exposes marked text so an IME candidate never becomes a network search.
+private struct SmartSearchDraftField: UIViewRepresentable {
+    let text: String
+    @Binding var focused: Bool
+    let onEdit: (String, Bool) -> Void
+    let onSubmit: () -> Void
+
+    func makeCoordinator() -> Coordinator { Coordinator(self) }
+
+    func makeUIView(context: Context) -> UITextField {
+        let field = UITextField()
+        field.delegate = context.coordinator
+        field.addTarget(context.coordinator, action: #selector(Coordinator.changed(_:)), for: .editingChanged)
+        field.placeholder = "Words, phrases, grammar or topics"
+        field.accessibilityLabel = "Search"
+        field.font = .preferredFont(forTextStyle: .body)
+        field.adjustsFontForContentSizeCategory = true
+        field.textColor = UIColor(Theme.text)
+        field.tintColor = UIColor(Theme.primary)
+        field.returnKeyType = .search
+        field.autocorrectionType = .no
+        field.autocapitalizationType = .none
+        field.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
+        return field
+    }
+
+    func updateUIView(_ field: UITextField, context: Context) {
+        let coordinator = context.coordinator
+        coordinator.parent = self
+        if field.text != text, field.markedTextRange == nil || text.isEmpty {
+            coordinator.updating = true
+            field.unmarkText()
+            field.text = text
+            coordinator.lastEdit = (text, false)
+            coordinator.updating = false
+        }
+        if focused != field.isFirstResponder {
+            DispatchQueue.main.async { [weak field, weak coordinator] in
+                guard let field, field.window != nil, let coordinator else { return }
+                if coordinator.parent.focused, !field.isFirstResponder {
+                    field.becomeFirstResponder()
+                } else if !coordinator.parent.focused, field.isFirstResponder {
+                    field.resignFirstResponder()
+                }
+            }
+        }
+    }
+
+    final class Coordinator: NSObject, UITextFieldDelegate {
+        var parent: SmartSearchDraftField
+        var lastEdit = ("", false)
+        var updating = false
+
+        init(_ parent: SmartSearchDraftField) {
+            self.parent = parent
+        }
+
+        @objc func changed(_ field: UITextField) {
+            let edit = (field.text ?? "", field.markedTextRange != nil)
+            guard !updating, edit != lastEdit else { return }
+            lastEdit = edit
+            parent.onEdit(edit.0, edit.1)
+        }
+
+        func textFieldDidChangeSelection(_ textField: UITextField) { changed(textField) }
+        func textFieldDidBeginEditing(_ textField: UITextField) { parent.focused = true }
+        func textFieldDidEndEditing(_ textField: UITextField) { parent.focused = false }
+
+        func textFieldShouldReturn(_ textField: UITextField) -> Bool {
+            changed(textField)
+            if textField.markedTextRange == nil { parent.onSubmit() }
+            return false
+        }
+    }
+}
+
 // MARK: - Recent searches
 
 private struct SmartSearchHistoryList: View {
     let model: SmartSearchModel
-    let onPick: (String) -> Void
+    let generation: Int
+    let onPick: (SearchHistoryEntry) -> Void
 
     var body: some View {
         ScrollView {
@@ -343,7 +491,7 @@ private struct SmartSearchHistoryList: View {
                 } else {
                     header
                     ForEach(model.recent) { entry in
-                        SmartSearchHistoryRow(entry: entry, onPick: { onPick(entry.query) },
+                        SmartSearchHistoryRow(entry: entry, onPick: { onPick(entry) },
                                               onRemove: { model.removeHistory(entry) })
                     }
                 }
@@ -368,7 +516,7 @@ private struct SmartSearchHistoryList: View {
             Spacer(minLength: 0)
             Button("Clear") {
                 Haptics.tap()
-                model.clearHistory()
+                model.clearHistory(generation: generation)
             }
             .scaledFont(15, weight: .semibold)
             .foregroundStyle(Theme.primaryText)
@@ -434,28 +582,52 @@ private struct SmartSearchResultsList: View {
     let model: SmartSearchModel
     let onOpen: (SmartSearchResult) -> Void
     let onOpenSource: (SmartSearchSource) -> Void
+    let onOpenCatalogue: (SmartSearchCatalogueHit) -> Void
 
     var body: some View {
         ScrollView {
             LazyVStack(alignment: .leading, spacing: SearchLayout.rowSpacing) {
-                if let answer = model.topAnswer {
-                    SmartSearchTopAnswerView(answer: answer, page: model.page, onOpen: onOpen, onOpenSource: onOpenSource)
-                        .modifier(SmartSearchAppear(index: 0))
+                ForEach(catalogueHits, id: \.target) { hit in
+                    SmartSearchCatalogueRow(hit: hit,
+                                           canOpenSource: model.canOpenCatalogueSource(hit)) { onOpenCatalogue(hit) }
                 }
-                if let best = model.page?.bestMatch {
-                    SmartSearchBestMatch(row: best) { onOpen(best) }
-                        .modifier(SmartSearchAppear(index: 1))
+                if model.catalogueOnly {
+                    SmartSearchCatalogueNotice(state: model.catalogueState)
+                } else {
+                    legacyResults
                 }
-                SmartSearchListHeader(model: model)
-                rows
-                SmartSearchWebFooter(state: model.webState)
-                if isEmpty { SmartSearchNoResults() }
+                if model.catalogueActionUnavailable {
+                    SmartSearchCatalogueNotice(state: .unavailable)
+                }
             }
             .padding(.horizontal, Space.lg)
             .padding(.bottom, Space.xxl)
         }
         .scrollIndicators(.hidden)
         .scrollDismissesKeyboard(.interactively)
+        .accessibilityIdentifier("smart-search-results")
+    }
+
+    private var catalogueHits: [SmartSearchCatalogueHit] {
+        if model.catalogueOnly { return model.catalogueHits }
+        guard model.page?.filter == nil else { return [] }
+        return model.catalogueHits.filter { $0.kind == .source || $0.kind == .tag }
+    }
+
+    @ViewBuilder
+    private var legacyResults: some View {
+        if let answer = model.topAnswer {
+            SmartSearchTopAnswerView(answer: answer, page: model.page, onOpen: onOpen, onOpenSource: onOpenSource)
+                .modifier(SmartSearchAppear(index: 0))
+        }
+        if let best = model.page?.bestMatch {
+            SmartSearchBestMatch(row: best) { onOpen(best) }
+                .modifier(SmartSearchAppear(index: 1))
+        }
+        SmartSearchListHeader(model: model)
+        rows
+        SmartSearchWebFooter(state: model.webState)
+        if isEmpty && catalogueHits.isEmpty { SmartSearchNoResults() }
     }
 
     private var rows: some View {
@@ -468,6 +640,122 @@ private struct SmartSearchResultsList: View {
 
     private var isEmpty: Bool {
         model.topAnswer == nil && (model.page?.ranked.isEmpty ?? true) && model.webState != .loading
+    }
+}
+
+private struct SmartSearchCatalogueRow: View {
+    let hit: SmartSearchCatalogueHit
+    let canOpenSource: Bool
+    let action: () -> Void
+
+    private var accessibilityID: String {
+        if case let .source(kind, id) = hit.target { return "smart-search-source-\(kind):\(id)" }
+        return "smart-search-catalogue-result"
+    }
+
+    private var icon: String {
+        switch hit.kind {
+        case .tag: "number"
+        case .video: "play.rectangle"
+        case .publisherItem: "newspaper"
+        case .story: "book"
+        case .source: "person.crop.square"
+        }
+    }
+
+    var body: some View {
+        Button(action: action) {
+            HStack(spacing: Space.md) {
+                Image(systemName: icon).accessibilityHidden(true)
+                Text(hit.title).multilineTextAlignment(.leading)
+                Spacer()
+                Image(systemName: "chevron.right").accessibilityHidden(true)
+            }
+            .scaledFont(16, weight: .semibold)
+            .foregroundStyle(Theme.text)
+            .frame(minHeight: Theme.minimumHitTarget)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .disabled(hit.kind == .source && !canOpenSource)
+        .accessibilityIdentifier(accessibilityID)
+        .accessibilityHint(hit.kind == .source ? (canOpenSource ? "Opens the source profile" : "Source profile unavailable")
+                           : hit.kind == .tag ? "Opens the topic catalogue" : "Opens the result")
+    }
+}
+
+private struct SmartSearchCatalogueNotice: View {
+    let state: SmartSearchModel.CatalogueState
+
+    var body: some View {
+        switch state {
+        case .empty: Text("Nothing found in this catalogue.")
+        case .unsupported: Text("This search is unavailable in the catalogue.")
+        case .unavailable: Text("The catalogue couldn’t load right now.")
+        case .forbidden: Text("The catalogue is unavailable for this account.")
+        case .idle, .loading, .ready: EmptyView()
+        }
+    }
+}
+
+private struct SmartSearchTopicCatalogueView: View {
+    let topic: SmartSearchModel.CatalogueTopic
+    let model: SmartSearchModel
+    let generation: Int
+    let sourcePageSources: (any SourcePageSources)?
+    @Environment(AppStore.self) private var store
+    @Environment(\.dismiss) private var dismiss
+    @State private var item: SmartSearchCatalogueItem?
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                LazyVStack(alignment: .leading, spacing: SearchLayout.rowSpacing) {
+                    if topic.items.isEmpty { SmartSearchCatalogueNotice(state: .empty) }
+                    ForEach(topic.items, id: \.target) { hit in
+                        SmartSearchCatalogueRow(hit: hit,
+                                               canOpenSource: model.canOpenCatalogueSource(hit)) { open(hit) }
+                    }
+                    if model.catalogueActionUnavailable {
+                        SmartSearchCatalogueNotice(state: .unavailable)
+                    }
+                }
+                .padding(Space.lg)
+            }
+            .background(AuraBackground())
+            .navigationTitle(topic.hit.title)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) { Button("Close") { dismiss() } }
+                if model.canFollow(topic.hit, generation: generation) {
+                    ToolbarItem(placement: .primaryAction) {
+                        let following = model.isFollowing(topic.hit, generation: generation)
+                        Button(following ? "Unfollow" : "Follow") {
+                            Task { await model.setFollowing(!following, hit: topic.hit, generation: generation) }
+                        }
+                    }
+                }
+            }
+        }
+        .fullScreenCover(item: $item) { item in
+            SmartSearchCatalogueItemView(item: item).environment(store)
+        }
+        .modifier(SmartSearchSourcePresentation(model: model, parentTopic: topic.id, sources: sourcePageSources))
+        .onAppear { model.didPresentCatalogueTopic(topic, generation: generation) }
+    }
+
+    private func open(_ hit: SmartSearchCatalogueHit) {
+        Task { @MainActor in
+            if hit.kind == .source {
+                await model.openCatalogueSource(hit, generation: generation, in: topic.id)
+                return
+            }
+            guard let validated = await model.resolveCatalogue(hit, generation: generation, in: topic.id) else { return }
+            guard let item = SmartSearchCatalogueItem(validated, context: model.currentContext) else {
+                model.reportCatalogueActionUnavailable(generation: generation)
+                return
+            }
+            self.item = item
+        }
     }
 }
 

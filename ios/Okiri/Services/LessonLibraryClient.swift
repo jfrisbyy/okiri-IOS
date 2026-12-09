@@ -62,36 +62,42 @@ nonisolated struct SupabaseLessonLibraryTransport: LessonLibraryTransport {
 
 // MARK: - Ready comprehension checks
 
-/// Comprehension-check cards ready for the feed, keyed by content card and level.
+/// Comprehension-check cards ready for the feed, keyed by target, native language, card and level.
 /// Read synchronously from any context (the feed's check source is a plain
 /// `@Sendable` closure), written by the client on the main actor.
 nonisolated final class LibraryCheckShelf: @unchecked Sendable {
+    private struct Key: Hashable {
+        let targetLanguage: String
+        let nativeLanguage: String
+        let contentId: String
+        let level: CEFRLevel
+    }
+
     private let lock = NSLock()
-    private var cards: [String: FeedItem] = [:]
-    private var order: [String] = []
+    private var cards: [Key: FeedItem] = [:]
+    private var order: [Key] = []
     private let capacity: Int
 
     init(capacity: Int = Tuning.lessonLibraryCheckCacheSize) {
         self.capacity = max(1, capacity)
     }
 
-    static func key(contentId: String, level: CEFRLevel) -> String { "\(contentId)|\(level.rawValue)" }
-
-    func put(_ card: FeedItem, contentId: String, level: CEFRLevel) {
-        let k = Self.key(contentId: contentId, level: level)
+    func put(_ card: FeedItem, contentId: String, level: CEFRLevel, targetLanguage: String, nativeLanguage: String) {
+        let key = Key(targetLanguage: targetLanguage, nativeLanguage: nativeLanguage, contentId: contentId, level: level)
         lock.lock()
         defer { lock.unlock() }
-        if cards[k] == nil { order.append(k) }
-        cards[k] = card
+        if cards[key] == nil { order.append(key) }
+        cards[key] = card
         while order.count > capacity {
             cards[order.removeFirst()] = nil
         }
     }
 
-    func card(contentId: String, level: CEFRLevel) -> FeedItem? {
+    func card(contentId: String, level: CEFRLevel, targetLanguage: String, nativeLanguage: String) -> FeedItem? {
+        let key = Key(targetLanguage: targetLanguage, nativeLanguage: nativeLanguage, contentId: contentId, level: level)
         lock.lock()
         defer { lock.unlock() }
-        return cards[Self.key(contentId: contentId, level: level)]
+        return cards[key]
     }
 
     var count: Int {
@@ -111,10 +117,11 @@ final class LessonLibraryClient {
     var nativeLanguageCode: String
     /// "guest" | "free" | "paid" as the app believes it (a hint; the server verifies).
     var entitlement: String?
-    private var cache: [String: LibraryItem] = [:]
-    private var cacheOrder: [String] = []
-    /// Library items served this session, newest first (the request's `seenItemIds`).
-    private(set) var seenItemIds: [String] = []
+    private var cache: [LibraryNeed: LibraryItem] = [:]
+    private var cacheOrder: [LibraryNeed] = []
+    private var seenItemsByLanguage: [String: [String]] = [:]
+    /// Library items served for the active language, newest first.
+    var seenItemIds: [String] { seenItemsByLanguage[store.activeLanguageCode] ?? [] }
     /// Comprehension checks ready for the feed.
     let checks = LibraryCheckShelf()
     /// The last failure status, for diagnostics (nil after a success).
@@ -134,32 +141,35 @@ final class LessonLibraryClient {
     /// like any lesson item's. Nil when nothing came back.
     func fetch(_ need: LibraryNeed, learner: LibraryLearnerContext, now: Date = Date(),
                requestId: UUID = UUID()) async -> LibraryItem? {
-        let key = LessonLibraryRequests.key(need)
-        if let hit = cache[key] { return hit }
+        guard need.language == store.activeLanguageCode else { return nil }
+        if let hit = cache[need] { return hit }
         let request = LibraryGetRequest(requestId: requestId.uuidString.lowercased(), entitlement: entitlement,
                                         need: need, learner: learner)
         let result = await transport.get(request)
+        guard need.language == store.activeLanguageCode else { return nil }
         guard case .response(let reply) = result, reply.v == LessonLibraryContract.version,
               let item = reply.item, item.language == need.language, item.type == need.type,
+              item.nativeLanguage == nil || item.nativeLanguage == need.nativeLanguage,
               item.status != .retired else {
             lastFailure = result
             return nil
         }
         lastFailure = nil
         store.adoptLibraryGaps(for: item, now: now)
-        remember(item, key: key)
+        remember(item, key: need)
         return item
     }
 
-    private func remember(_ item: LibraryItem, key: String) {
+    private func remember(_ item: LibraryItem, key: LibraryNeed) {
         if cache[key] == nil { cacheOrder.append(key) }
         cache[key] = item
         while cacheOrder.count > max(1, Tuning.lessonLibraryCacheSize) {
             cache[cacheOrder.removeFirst()] = nil
         }
-        seenItemIds.removeAll { $0 == item.id }
-        seenItemIds.insert(item.id, at: 0)
-        if seenItemIds.count > Tuning.lessonLibraryMaxSeenIds { seenItemIds.removeLast(seenItemIds.count - Tuning.lessonLibraryMaxSeenIds) }
+        var seen = seenItemsByLanguage[item.language] ?? []
+        seen.removeAll { $0 == item.id }
+        seen.insert(item.id, at: 0)
+        seenItemsByLanguage[item.language] = Array(seen.prefix(Tuning.lessonLibraryMaxSeenIds))
     }
 
     /// Asks for a content card's comprehension check at `level` and keeps it ready for
@@ -168,22 +178,29 @@ final class LessonLibraryClient {
     @discardableResult
     func prepareComprehensionCheck(for content: FeedItem, level: CEFRLevel, language: FeedLanguage,
                                    learner: LibraryLearnerContext, now: Date = Date()) async -> FeedItem? {
-        if let ready = checks.card(contentId: content.id, level: level) { return ready }
+        guard language.code == store.activeLanguageCode else { return nil }
+        let native = nativeLanguageCode
+        if let ready = checks.card(contentId: content.id, level: level, targetLanguage: language.code, nativeLanguage: native) {
+            return ready
+        }
         guard let source = LessonLibraryRequests.comprehensionSource(for: content) else { return nil }
-        let need = LessonLibraryRequests.need(.comprehensionCheck, language: language, nativeLanguageCode: nativeLanguageCode,
+        let need = LessonLibraryRequests.need(.comprehensionCheck, language: language, nativeLanguageCode: native,
                                               level: level, source: source)
         guard let item = await fetch(need, learner: learner, now: now),
               let check = LessonLibraryCards.comprehensionCheck(from: item) else { return nil }
         let concept = item.questions.first(where: { $0.role == .word })?.conceptId
         let card = LessonLibraryCards.comprehensionCard(check, contentItemId: content.id, conceptId: concept, language: language)
-        checks.put(card, contentId: content.id, level: level)
+        checks.put(card, contentId: content.id, level: level, targetLanguage: language.code, nativeLanguage: native)
         return card
     }
 
     /// The feed's synchronous check source over the ready checks.
-    nonisolated func comprehensionCheckSource() -> FeedComprehensionCheckSource {
+    func comprehensionCheckSource(targetLanguage: String) -> FeedComprehensionCheckSource {
         let shelf = checks
-        return FeedComprehensionCheckSource { item, level in shelf.card(contentId: item.id, level: level) }
+        let native = nativeLanguageCode
+        return FeedComprehensionCheckSource { item, level in
+            shelf.card(contentId: item.id, level: level, targetLanguage: targetLanguage, nativeLanguage: native)
+        }
     }
 
     /// Reports how a served item went (completion, accuracy, close-enough answers, a

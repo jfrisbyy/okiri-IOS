@@ -56,6 +56,11 @@ struct AIConsentSheet: View {
                 .foregroundStyle(Theme.textSecondary)
                 .multilineTextAlignment(.leading)
                 .fixedSize(horizontal: false, vertical: true)
+            Text(AIConsentCopy.journalProcessing + " " + AIConsentCopy.journalStorage)
+                .scaledFont(15)
+                .foregroundStyle(Theme.textSecondary)
+                .multilineTextAlignment(.leading)
+                .fixedSize(horizontal: false, vertical: true)
             if let privacy = LegalLinks.link(.privacy) {
                 Button(AIConsentCopy.learnMore) {
                     Haptics.select()

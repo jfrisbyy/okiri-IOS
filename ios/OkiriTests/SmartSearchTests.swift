@@ -122,6 +122,17 @@ struct SmartSearchIntentTests {
 // MARK: - Ranking and merging
 
 struct SmartSearchRankingTests {
+    @Test func catalogueRanksCanonicalTagsThenExactSourcesAndKeepsDistinctIdentities() {
+        let tag = SmartSearchCatalogueHit(kind: .tag, title: "Topic", target: .topic(id: 1104), follow: nil)
+        let video = SmartSearchCatalogueHit(kind: .video, title: "Le Phare", target: .video(id: "aaaaaaaaaaa"), follow: nil)
+        let publisher = SmartSearchCatalogueHit(kind: .source, title: "Le Phare",
+                                                target: .source(kind: "news", id: "le-phare.example"), follow: nil)
+        let series = SmartSearchCatalogueHit(kind: .source, title: "Le Phare",
+                                             target: .source(kind: "story", id: "stories.okiri.app"), follow: nil)
+        let result = SmartSearchRanking.catalogue([video, publisher, series, publisher, tag], query: "LE PHARE")
+        #expect(result == [tag, publisher, series, video])
+    }
+
     @Test func textMatchFoldsCaseAndAccentsAndRewardsTheWholePhrase() {
         let full = SmartSearchRanking.textMatch(title: "Topic Alpha: the guide", query: "topic alpha")
         let partial = SmartSearchRanking.textMatch(title: "Topic beta", query: "topic alpha")
@@ -445,10 +456,39 @@ struct SearchHistoryTests {
         let store = SearchHistoryStore(defaults: SS.defaults())
         store.update { $0.record(query: "one", languageCode: "zz", now: SS.now); $0.addTopics([12], now: SS.now) }
         #expect(store.load().entries.map(\.query) == ["one"])
-        #expect(store.activeTopicIds(now: SS.now) == [12])
+        #expect(store.activeTopicIds(now: SS.now).isEmpty)
         let none = SearchHistoryStore(defaults: nil)
         none.update { $0.record(query: "one", languageCode: "zz", now: SS.now) }
         #expect(none.load().entries.isEmpty)
+    }
+
+    @Test func personalPartitionsSeparateGuestAccountAndTarget() {
+        let defaults = SS.defaults()
+        let store = SearchHistoryStore(defaults: defaults)
+        let personal = SearchHistoryScope(accountID: "synthetic-user", languageCode: "fr")
+        let guest = SearchHistoryScope(accountID: nil, languageCode: "fr")
+        let otherTarget = SearchHistoryScope(accountID: "synthetic-user", languageCode: "es")
+        let otherAccount = SearchHistoryScope(accountID: "other-user", languageCode: "fr")
+        store.update { $0.record(query: "old unowned query", languageCode: "fr", now: SS.now) }
+        store.scoped(to: personal).update {
+            $0.record(query: "reviewed alias", languageCode: "fr", now: SS.now)
+            $0.addTopics([1104], now: SS.now)
+        }
+        let reopened = SearchHistoryStore(defaults: defaults)
+        #expect(reopened.scoped(to: personal).load().entries.map(\.query) == ["reviewed alias"])
+        #expect(reopened.activeTopicIds(for: personal, now: SS.now) == [1104])
+        for scope in [guest, otherTarget, otherAccount] {
+            #expect(reopened.scoped(to: scope).load().entries.isEmpty)
+            #expect(reopened.activeTopicIds(for: scope, now: SS.now).isEmpty)
+        }
+    }
+
+    @Test func recentExactTagsKeepAccentDistinctions() {
+        var history = SearchHistory()
+        history.record(query: "#éCOUTE", languageCode: "fr", now: SS.now)
+        history.record(query: "#ecoute", languageCode: "fr", now: SS.now)
+        history.record(query: "#e\u{301}coute", languageCode: "fr", now: SS.now)
+        #expect(history.recent(languageCode: "fr").count == 2)
     }
 }
 
@@ -501,12 +541,181 @@ private struct StubSources: SmartSearchSources {
     func originals(topicIds: [Int]) async -> [SmartSearchResult] { newsRows }
 }
 
+private actor DelayedSearchSources: SmartSearchSources {
+    private var videoCalls: [String: CheckedContinuation<[SmartSearchResult], Never>] = [:]
+
+    func videos(query: String, languageCode: String, installId: String) async -> [SmartSearchResult] {
+        await withCheckedContinuation { videoCalls["\(languageCode):\(query)"] = $0 }
+    }
+
+    func web(query: String, languageCode: String, level: CEFRLevel, answer: Bool,
+             installId: String) async -> SmartSearchWebOutcome { .results([], answer: nil) }
+
+    func originals(topicIds: [Int]) async -> [SmartSearchResult] { [] }
+
+    func waitForVideo(_ key: String) async -> Bool {
+        for _ in 0..<100 {
+            if videoCalls[key] != nil { return true }
+            try? await Task.sleep(for: .milliseconds(5))
+        }
+        return false
+    }
+
+    func releaseVideo(_ key: String, row: SmartSearchResult) {
+        videoCalls.removeValue(forKey: key)?.resume(returning: [row])
+    }
+}
+
+private actor CatalogueSourcesSpy: SmartSearchSources, SmartSearchTypedSources {
+    private let cases: [String: SmartSearchCatalogueResponse]
+    private var classBState = "Class B class-only catalogue"
+    private var pauseSourceOpen = false
+    private var pausedSourceOpen: CheckedContinuation<Void, Never>?
+    private var holdClassBPage = false
+    private var heldClassBPage: CheckedContinuation<Void, Never>?
+    private var publisherEntryAvailable = true
+    private(set) var legacyCalls = 0
+    private(set) var searchCalls: [SmartSearchCatalogueScope] = []
+    private(set) var opened: [SmartSearchCatalogueTarget] = []
+
+    init(fixture: Data) throws {
+        let root = try #require(JSONSerialization.jsonObject(with: fixture) as? [String: Any])
+        let entries = try #require(root["cases"] as? [[String: Any]])
+        var decoded: [String: SmartSearchCatalogueResponse] = [:]
+        for entry in entries {
+            guard let name = entry["name"] as? String, let response = entry["response"] else { continue }
+            let data = try JSONSerialization.data(withJSONObject: response)
+            decoded[name] = try JSONDecoder().decode(SmartSearchCatalogueResponse.self, from: data)
+        }
+        cases = decoded
+    }
+
+    func changeClassBState(to name: String) { classBState = name }
+    func withdrawPublisherEntry() { publisherEntryAvailable = false }
+
+    func delayClassBPage() { holdClassBPage = true }
+
+    func waitForClassBPage() async throws -> Bool {
+        let deadline = ContinuousClock.now.advanced(by: .seconds(5))
+        while heldClassBPage == nil, ContinuousClock.now < deadline {
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        return heldClassBPage != nil
+    }
+
+    func releaseClassBPage() {
+        holdClassBPage = false
+        heldClassBPage?.resume()
+        heldClassBPage = nil
+    }
+
+    func delaySourceOpen() { pauseSourceOpen = true }
+
+    func waitForSourceOpen() async -> Bool {
+        for _ in 0..<100 {
+            if pausedSourceOpen != nil { return true }
+            try? await Task.sleep(for: .milliseconds(5))
+        }
+        return false
+    }
+
+    func releaseSourceOpen() {
+        pauseSourceOpen = false
+        pausedSourceOpen?.resume()
+        pausedSourceOpen = nil
+    }
+
+    private var creator: SmartSearchCatalogueHit {
+        SmartSearchCatalogueHit(kind: .source, title: "Fixture Creator",
+                                target: .source(kind: "video", id: "UCabcdefghijklmnopqrstuv"), follow: nil)
+    }
+
+    private var publisherEntry: SmartSearchCatalogueHit {
+        SmartSearchCatalogueHit(kind: .publisherItem, title: "Fixture interview",
+                                target: .publisherItem(id: "74bced75-21a3-4a7c-ba07-f4a27d7c2223"), follow: nil)
+    }
+
+    func videos(query: String, languageCode: String, installId: String) async -> [SmartSearchResult] {
+        legacyCalls += 1
+        return []
+    }
+
+    func web(query: String, languageCode: String, level: CEFRLevel, answer: Bool,
+             installId: String) async -> SmartSearchWebOutcome {
+        legacyCalls += 1
+        return .unavailable(.service)
+    }
+
+    func originals(topicIds: [Int]) async -> [SmartSearchResult] {
+        legacyCalls += 1
+        return []
+    }
+
+    func catalogue(query: SmartSearchTypedQuery, languageCode: String, scope: SmartSearchCatalogueScope,
+                   installId: String) async -> SmartSearchCatalogueResponse? {
+        searchCalls.append(scope)
+        if query == .text("Le Phare catalogue"), languageCode == "fr", scope == .personal {
+            let publishers = cases["French NFC and case"]?.hits.filter {
+                $0.target == .source(kind: "news", id: "le-phare.example")
+            } ?? []
+            return SmartSearchCatalogueResponse(v: 1, language: languageCode, scope: scope, queryKind: .text,
+                                                status: .matched, hits: publishers + [creator])
+        }
+        guard query == .hashtag("#écoute") else { return nil }
+        switch scope {
+        case .personal: return cases[languageCode == "fr" ? "French NFC and case" : "Second target has its own catalogue"]
+        case .class("A"): return cases["Class A empty"]
+        case .class("B"):
+            let response = cases[classBState]
+            if holdClassBPage {
+                await withCheckedContinuation { heldClassBPage = $0 }
+            }
+            return response
+        default: return nil
+        }
+    }
+
+    func catalogueTarget(_ target: SmartSearchCatalogueTarget, purpose: SmartSearchCataloguePurpose,
+                         languageCode: String, scope: SmartSearchCatalogueScope,
+                         installId: String) async -> SmartSearchCatalogueResponse? {
+        if purpose == .open { opened.append(target) }
+        if case .source = target, pauseSourceOpen, purpose == .open {
+            await withCheckedContinuation { pausedSourceOpen = $0 }
+        }
+        if target == publisherEntry.target {
+            return SmartSearchCatalogueResponse(v: 1, language: languageCode, scope: scope, queryKind: nil,
+                                                status: publisherEntryAvailable ? .matched : .empty,
+                                                hits: publisherEntryAvailable ? [publisherEntry] : [])
+        }
+        let key = scope == .personal ? "French NFC and case" : classBState
+        guard let source = cases[key] else { return nil }
+        let hits: [SmartSearchCatalogueHit]
+        if case .topic = target {
+            hits = source.hits
+        } else {
+            hits = (source.hits + [creator]).filter { $0.target == target }
+        }
+        return SmartSearchCatalogueResponse(v: 1, language: languageCode, scope: scope, queryKind: nil,
+                                            status: hits.isEmpty ? source.status : .matched, hits: hits)
+    }
+}
+
 @MainActor
 struct SmartSearchModelTests {
+    private let guestFrench = SearchHistoryScope(accountID: nil, languageCode: "fr")
+
     private func settle(_ model: SmartSearchModel) async {
-        for _ in 0..<200 where model.phase != .results || model.webState == .loading {
+        for _ in 0..<200 where model.phase != .results || model.webState == .loading || model.catalogueState == .loading {
             try? await Task.sleep(nanoseconds: 10_000_000)
         }
+    }
+
+    private func catalogueSpy() throws -> CatalogueSourcesSpy {
+        let name = "typed_catalogue_v1.json"
+        let checkout = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
+        let fixture = checkout.appendingPathComponent("Fixtures").appendingPathComponent(name)
+        if let data = try? Data(contentsOf: fixture) { return try CatalogueSourcesSpy(fixture: data) }
+        return try CatalogueSourcesSpy(fixture: Data(contentsOf: URL(fileURLWithPath: "Fixtures/\(name)")))
     }
 
     @Test func aTopicSearchShowsEverySourceOnOnePageAndRaisesTheTopicInForYou() async throws {
@@ -530,10 +739,12 @@ struct SmartSearchModelTests {
         #expect(Set(model.page?.ranked.map(\.kind) ?? []) == [.video, .web, .news])
         #expect(model.recent.first?.query == "basketball")
 
-        if let news = model.page?.ranked.first(where: { $0.kind == .news }) { model.didOpen(news) }
+        if let news = model.page?.ranked.first(where: { $0.kind == .news }) {
+            model.didOpen(news, generation: model.generation)
+        }
         model.close()
         #expect(store.feedTaste.affinity(for: .sports) > before)
-        #expect(history.activeTopicIds().contains(1203))
+        #expect(history.activeTopicIds(for: guestFrench).contains(1203))
     }
 
     @Test func aTranslationSearchStartsItsCardBeforeAnyNetworkSourceAndAWebFailureIsQuiet() async throws {
@@ -556,17 +767,323 @@ struct SmartSearchModelTests {
         model.submit("basketball")
         await settle(model)
         model.close()
-        #expect(!history.activeTopicIds().isEmpty)
+        #expect(!history.activeTopicIds(for: guestFrench).isEmpty)
         model.clearHistory()
         #expect(model.recent.isEmpty)
-        #expect(history.activeTopicIds().isEmpty)
+        #expect(history.activeTopicIds(for: guestFrench).isEmpty)
     }
 
     @Test func aTooShortQueryDoesNothing() throws {
         let model = SmartSearchModel(store: AppStore(persistence: nil), sources: StubSources(),
                                      historyStore: SearchHistoryStore(defaults: SS.defaults()), tree: try SS.tree())
-        model.submit(" a ")
+        model.edit(" a ", isComposing: false)
+        #expect(!model.submit())
+        #expect(model.text == " a ")
         #expect(model.phase == .history)
         #expect(model.recent.isEmpty)
+    }
+
+    @Test func rapidSearchAcrossTargetsRejectsLateResultsAndPriorActions() async throws {
+        let store = AppStore(persistence: nil, languageRegistry: TargetLanguageConfig.testRuns)
+        let history = SearchHistoryStore(defaults: SS.defaults())
+        let sources = DelayedSearchSources()
+        var now = SS.now
+        let model = SmartSearchModel(store: store, sources: sources, historyStore: history,
+                                     tree: try SS.tree(), clock: { now })
+        let stale = SS.video("stale", title: "Old target", fallback: .sports)
+        let current = SS.video("current", title: "Current target", fallback: .music)
+        let firstKey = "\(store.currentTargetLanguage.code):first search"
+        model.submit("first search")
+        let oldGeneration = model.generation
+        #expect(await sources.waitForVideo(firstKey))
+
+        try #require(store.switchTargetLanguage(to: "xx", now: now))
+        model.submit("second search")
+        #expect(await sources.waitForVideo("xx:second search"))
+        now = now.addingTimeInterval(1)
+        await sources.releaseVideo("xx:second search", row: current)
+        await settle(model)
+        await sources.releaseVideo(firstKey, row: stale)
+        for _ in 0..<10 { await Task.yield() }
+
+        #expect(model.phase == .results)
+        #expect(model.page?.ranked.map(\.id) == [current.id])
+        #expect(model.recent.map(\.query) == ["second search"])
+        #expect(model.canOpen(current, generation: model.generation))
+        #expect(!model.canOpen(stale, generation: model.generation))
+        #expect(!model.canOpen(current, generation: oldGeneration))
+        model.close()
+        #expect(store.feedTaste.affinity(for: .sports) == 0)
+        #expect(!model.canOpen(current, generation: model.generation))
+    }
+
+    @Test func accountSwitchAndCloseDiscardUnfinishedSearches() async throws {
+        let store = AppStore(persistence: nil)
+        let history = SearchHistoryStore(defaults: SS.defaults())
+        let sources = DelayedSearchSources()
+        var account = SmartSearchModel.Account.guest
+        let tree = try SS.tree()
+        let model = SmartSearchModel(store: store, sources: sources, historyStore: history,
+                                     tree: tree, account: { account }, clock: { SS.now })
+        let row = SS.video("late", title: "Late response", fallback: .sports)
+        let initialKey = "\(store.currentTargetLanguage.code):guest query"
+        model.submit("guest query")
+        #expect(await sources.waitForVideo(initialKey))
+
+        account = .signedIn("synthetic-account")
+        model.synchronizeContext()
+        #expect(model.currentContext == nil, "record has not bound to the new account")
+        #expect(model.page == nil)
+        _ = store.beginSession(userId: "synthetic-account")
+        let nextKey = "\(store.currentTargetLanguage.code):signed in query"
+        model.submit("signed in query")
+        #expect(await sources.waitForVideo(nextKey))
+        model.close()
+        await sources.releaseVideo(initialKey, row: row)
+        await sources.releaseVideo(nextKey, row: row)
+        for _ in 0..<10 { await Task.yield() }
+
+        #expect(model.page == nil)
+        #expect(history.activeTopicIds(for: guestFrench, now: SS.now).isEmpty)
+        #expect(store.feedTaste.affinity(for: .sports) == 0)
+    }
+
+    @Test func canonicalPersonalTagOpensItsItemAndFollowsThroughRelaunch() async throws {
+        let spy = try catalogueSpy()
+        let defaults = SS.defaults()
+        let store = AppStore(persistence: defaults, languageRegistry: TargetLanguageConfig.testRuns)
+        let model = SmartSearchModel(store: store, sources: spy, historyStore: SearchHistoryStore(defaults: defaults),
+                                     tree: try SS.tree())
+        model.edit("#e\u{301}COUTE", isComposing: false)
+        #expect(model.submit())
+        let submittedGeneration = model.generation
+        #expect(model.submit())
+        #expect(model.generation == submittedGeneration)
+        await settle(model)
+        let tag = try #require(model.catalogueHits.first)
+        #expect(tag.target == .topic(id: 1104))
+        #expect(tag.follow?.ref == "1104")
+        let generation = model.generation
+        let results = model.catalogueHits
+        #expect(await model.resolveCatalogue(tag, generation: generation)?.target == tag.target)
+        let topic = try #require(model.catalogueTopic)
+        let item = try #require(topic.items.first(where: { $0.kind == .video }))
+        #expect(await model.resolveCatalogue(item, generation: generation, in: topic.id)?.target == .video(id: "aaaaaaaaaaa"))
+        #expect(model.catalogueTopic == topic)
+        #expect(model.catalogueHits == results)
+        #expect(model.generation == generation)
+        await model.setFollowing(true, hit: topic.hit, generation: generation)
+        await model.setFollowing(true, hit: topic.hit, generation: generation)
+        let follows = store.telemetry.pendingEvents.filter { $0.name == "follow" }
+        #expect(follows.count == 1)
+        #expect(follows.first?.properties["ref"] == .string("1104"))
+        #expect(follows.first?.properties["targetLanguage"] == .string("fr"))
+        #expect(follows.first?.properties["surface"] == .string("search"))
+        #expect(model.isFollowing(tag, generation: generation))
+        model.dismissCatalogueTopic()
+        #expect(model.catalogueHits == results)
+        #expect(model.page?.query == "#e\u{301}COUTE")
+        #expect(await spy.searchCalls == [.personal])
+        #expect(await spy.opened == [.topic(id: 1104), .video(id: "aaaaaaaaaaa")])
+        #expect(await spy.legacyCalls == 0)
+
+        let relaunched = AppStore(persistence: defaults, languageRegistry: TargetLanguageConfig.testRuns)
+        #expect(relaunched.follows.list(language: "fr").followedTopics == [1104])
+        #expect(relaunched.follows.list(language: "xx").followedTopics.isEmpty)
+        let next = SmartSearchModel(store: relaunched, sources: spy, historyStore: SearchHistoryStore(defaults: defaults),
+                                    tree: try SS.tree())
+        next.submit("#ÉCOUTE")
+        await settle(next)
+        let reopened = try #require(next.catalogueHits.first)
+        #expect(await next.resolveCatalogue(reopened, generation: next.generation)?.target == tag.target)
+        await next.setFollowing(false, hit: reopened, generation: next.generation)
+        await next.setFollowing(false, hit: reopened, generation: next.generation)
+        let unfollows = relaunched.telemetry.pendingEvents.filter { $0.name == "unfollow" }
+        #expect(unfollows.count == 1)
+        #expect(unfollows.first?.properties["ref"] == .string("1104"))
+        #expect(unfollows.first?.properties["targetLanguage"] == .string("fr"))
+        #expect(relaunched.follows.list(language: "fr").followedTopics.isEmpty)
+    }
+
+    @Test func typedPublisherAndCreatorTapCreateScopedProfilesAndReturnToSearch() async throws {
+        let spy = try catalogueSpy()
+        let store = AppStore(persistence: nil)
+        let model = SmartSearchModel(store: store, sources: spy, historyStore: SearchHistoryStore(defaults: nil),
+                                     tree: try SS.tree())
+        model.submit("Le Phare catalogue")
+        await settle(model)
+        let hits = model.catalogueHits
+        let generation = model.generation
+        let publisher = try #require(hits.first { $0.target == .source(kind: "news", id: "le-phare.example") })
+        let creator = try #require(hits.first { $0.target == .source(kind: "video", id: "UCabcdefghijklmnopqrstuv") })
+        #expect(model.catalogueSource == nil)
+        #expect(await spy.opened.isEmpty)
+
+        await model.openCatalogueSource(publisher, generation: generation)
+        let outlet = try #require(model.catalogueSource)
+        #expect(outlet.ref.key == "news:le-phare.example")
+        #expect(outlet.ref.platform == .news)
+        #expect(outlet.context.language.code == "fr")
+        #expect(outlet.context.resource == .personal)
+        #expect(model.isCurrentCatalogueSource(outlet))
+        let storyID = "74bced75-21a3-4a7c-ba07-f4a27d7c2223"
+        var article = FeedItem(id: "news:\(storyID):fr:A2", kind: .news, topic: .news, level: .A2,
+                               title: "Fixture interview", source: FeedSource(creator: "Okiri", platform: .okiri, url: nil))
+        article.newsCredit = FeedNewsCredit(storyId: storyID, outletId: outlet.ref.id, outletName: outlet.ref.name,
+                                            originalUrl: "https://le-phare.example/interview", summaryLevel: .A2,
+                                            sourceLanguage: "fr", bucket: "intl")
+        #expect(await model.revalidatePublisherEntry(article, for: outlet))
+        await spy.withdrawPublisherEntry()
+        #expect(!(await model.revalidatePublisherEntry(article, for: outlet)))
+        model.dismissCatalogueSource(id: outlet.id)
+        #expect(!model.isCurrentCatalogueSource(outlet))
+        #expect(!(await model.revalidatePublisherEntry(article, for: outlet)))
+        #expect(model.page?.query == "Le Phare catalogue")
+        #expect(model.catalogueHits == hits)
+        #expect(model.generation == generation)
+
+        await model.openCatalogueSource(creator, generation: generation)
+        let channel = try #require(model.catalogueSource)
+        #expect(channel.ref.key == "video:UCabcdefghijklmnopqrstuv")
+        #expect(channel.ref.platform == .youtube)
+        model.dismissCatalogueSource(id: outlet.id)
+        #expect(model.isCurrentCatalogueSource(channel))
+        #expect(await spy.opened == [publisher.target, .publisherItem(id: storyID),
+                                     .publisherItem(id: storyID), creator.target])
+    }
+
+    @Test func lateSourceOpenIsRejectedAfterScopeChangeAndClassCannotStartIt() async throws {
+        let spy = try catalogueSpy()
+        let store = AppStore(persistence: nil, languageRegistry: TargetLanguageConfig.testRuns)
+        var account = SmartSearchModel.Account.guest
+        var resource = SmartSearchModel.Resource.personal
+        let model = SmartSearchModel(store: store, sources: spy, historyStore: SearchHistoryStore(defaults: nil),
+                                     tree: try SS.tree(), account: { account }, resource: { resource })
+        model.submit("Le Phare catalogue")
+        await settle(model)
+        let publisher = try #require(model.catalogueHits.first { $0.target == .source(kind: "news", id: "le-phare.example") })
+        let generation = model.generation
+        await spy.delaySourceOpen()
+        let opening = Task { await model.openCatalogueSource(publisher, generation: generation) }
+        #expect(await spy.waitForSourceOpen())
+        #expect(store.switchTargetLanguage(to: "xx"))
+        model.synchronizeContext()
+        await spy.releaseSourceOpen()
+        await opening.value
+        #expect(model.catalogueSource == nil)
+
+        #expect(store.switchTargetLanguage(to: "fr"))
+        _ = store.beginSession(userId: "synthetic-source-class")
+        account = .signedIn("synthetic-source-class")
+        resource = .classCatalogue(id: "A")
+        model.submit("#éCOUTE")
+        await settle(model)
+        #expect(!model.canOpenCatalogueSource(publisher))
+        await model.openCatalogueSource(publisher, generation: model.generation)
+        #expect(model.catalogueSource == nil)
+        #expect(await spy.opened == [publisher.target])
+    }
+
+    @Test func classEmptyTimeoutAndRevokedNeverUseLegacyOrPersonalWrites() async throws {
+        let spy = try catalogueSpy()
+        let store = AppStore(persistence: nil)
+        _ = store.beginSession(userId: "synthetic-member")
+        let history = SearchHistoryStore(defaults: SS.defaults())
+        var resource = SmartSearchModel.Resource.classCatalogue(id: "A")
+        let model = SmartSearchModel(store: store, sources: spy, historyStore: history, tree: try SS.tree(),
+                                     account: { .signedIn("synthetic-member") }, resource: { resource })
+        model.submit("#éCOUTE")
+        await settle(model)
+        #expect(model.catalogueState == .empty)
+        #expect(model.recent.isEmpty)
+
+        await spy.changeClassBState(to: "Class B timeout")
+        resource = .classCatalogue(id: "B")
+        model.submit("#éCOUTE")
+        await settle(model)
+        #expect(model.catalogueState == .unavailable)
+        #expect(model.catalogueHits.isEmpty)
+
+        await spy.changeClassBState(to: "Class B class-only catalogue")
+        model.submit("#éCOUTE")
+        await settle(model)
+        let tag = try #require(model.catalogueHits.first)
+        #expect(!model.canFollow(tag, generation: model.generation))
+        await model.setFollowing(true, hit: tag, generation: model.generation)
+        #expect(model.topAnswer == nil)
+        #expect(await model.resolveCatalogue(tag, generation: model.generation)?.target == .topic(id: 1104))
+        let topic = try #require(model.catalogueTopic)
+        let item = try #require(topic.items.first)
+        await spy.changeClassBState(to: "Class B membership revoked")
+        #expect(await model.resolveCatalogue(item, generation: model.generation, purpose: .preview, in: topic.id) == nil)
+        #expect(model.catalogueState == .forbidden)
+        #expect(model.catalogueTopic == nil)
+        #expect(model.catalogueHits.isEmpty)
+        #expect(await model.resolveCatalogue(item, generation: model.generation, in: topic.id) == nil)
+        model.close()
+        #expect(await spy.legacyCalls == 0)
+        #expect(await spy.searchCalls == [.class(id: "A"), .class(id: "B"), .class(id: "B")])
+        #expect(store.follows.list(language: "fr").followedTopics.isEmpty)
+        let scope = SearchHistoryScope(accountID: "synthetic-member", languageCode: "fr")
+        #expect(history.scoped(to: scope).load().entries.isEmpty)
+        #expect(history.activeTopicIds(for: scope).isEmpty)
+    }
+
+    @Test func composingAndDebouncedDraftsDoNotCreateHistoryOrFeedback() async throws {
+        let spy = try catalogueSpy()
+        let store = AppStore(persistence: nil)
+        let history = SearchHistoryStore(defaults: SS.defaults())
+        var feedback: [SearchTaste.Feedback] = []
+        let model = SmartSearchModel(store: store, sources: spy, historyStore: history, tree: try SS.tree(),
+                                     receiveFeedback: { feedback.append($0); return true })
+        model.edit("#éCOUTE", isComposing: true)
+        #expect(!model.submit())
+        #expect(model.text == "#éCOUTE")
+        try await Task.sleep(for: .milliseconds(350))
+        #expect(await spy.searchCalls.isEmpty)
+        #expect(model.recent.isEmpty)
+
+        model.edit("#écoute", isComposing: false)
+        #expect(await spy.searchCalls.isEmpty)
+        for _ in 0..<100 where model.catalogueState != .ready {
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        await settle(model)
+        let tag = try #require(model.catalogueHits.first)
+        #expect(await model.resolveCatalogue(tag, generation: model.generation) != nil)
+        let topic = try #require(model.catalogueTopic)
+        model.didPresentCatalogueTopic(topic, generation: model.generation)
+        model.close()
+        #expect(await spy.searchCalls == [.personal])
+        #expect(feedback.isEmpty)
+        #expect(history.scoped(to: guestFrench).load().entries.isEmpty)
+    }
+
+    @Test func revokedClassDropsAnOutstandingPageAndRejectsSubmission() async throws {
+        let spy = try catalogueSpy()
+        let store = AppStore(persistence: nil)
+        _ = store.beginSession(userId: "synthetic-member")
+        let history = SearchHistoryStore(defaults: SS.defaults())
+        var resource = SmartSearchModel.Resource.classCatalogue(id: "B")
+        let model = SmartSearchModel(store: store, sources: spy, historyStore: history, tree: try SS.tree(),
+                                     account: { .signedIn("synthetic-member") }, resource: { resource })
+        await spy.delayClassBPage()
+        defer { Task { await spy.releaseClassBPage() } }
+        try #require(model.submit("#éCOUTE"))
+        try #require(try await spy.waitForClassBPage())
+
+        resource = .unavailable
+        model.synchronizeContext()
+        model.edit("#éCOUTE", isComposing: false)
+        #expect(!model.submit())
+        await spy.releaseClassBPage()
+        for _ in 0..<10 { await Task.yield() }
+
+        #expect(model.scopedSearchUnavailable)
+        #expect(model.catalogueHits.isEmpty)
+        #expect(model.catalogueTopic == nil)
+        #expect(model.recent.isEmpty)
+        #expect(await spy.searchCalls == [.class(id: "B")])
+        #expect(await spy.legacyCalls == 0)
     }
 }

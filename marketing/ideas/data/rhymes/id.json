@@ -97,6 +97,30 @@
    "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/id/sugar-and-ants.md. B1 is a provisional reading estimate.",
    "status": "candidate",
    "text_checked": true
+  },
+  {
+   "id": "slow-and-safe",
+   "kind": "proverb",
+   "title": "Biar lambat asal selamat.",
+   "title_en": "Slow and safe",
+   "author": "Traditional Indonesian saying; recorded in the US Defense Language Institute course",
+   "source": {
+    "url": "https://archive.org/download/ERIC_ED024955/page/n1193.jpg",
+    "edition": "US Defense Language Institute, Indonesian Basic Course (1966), Lesson 97. ERIC ED024955.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Lesson 97, printed p. 28, drill 19. The teaching underline under asal is typographical emphasis. The wording also appears in the Indonesian proverb register, Peribahasa Indonesia ([genre comparison](https://id.wikiquote.org/wiki/Peribahasa_Indonesia))"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Historical course spelling; retain the printed form"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/id/slow-and-safe.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
   }
  ]
 }

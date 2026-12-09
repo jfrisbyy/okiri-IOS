@@ -55,8 +55,8 @@ has zero target packs and zero target profiles. The shipped iOS registry
 at the S05 base has French only. The eight targets have no approved
 production pack or device-qualified entry. S05 has dormant script profiles
 and grading rules for synthetic tests. Speak configuration has live-tagged
-entries for Russian, Hindi, and Japanese. These are pronunciation-scoring
-settings and do not supply lexical readings or contextual analysis.
+entries for Russian, Hindi, and Japanese. These settings serve the
+pronunciation-scoring pipeline.
 
 | Target | Reader and Watch | Lesson and reading | Native acceptance still needed |
 | --- | --- | --- | --- |
@@ -77,6 +77,43 @@ contains a source selection entry through Reader and Watch. Simulator run
 type error. This branch starts from S05, whose Foundation loader lacks
 the failing resource path. Native glyph placement, visual drag, and
 keyboard behavior require simulator or device evidence.
+
+## Verification commands
+
+The tested implementation and fixture commit is
+`c1aaf9dc6e4c04bd866942137de6766ba2613c57`. Swift 6.2 on Linux passed
+124 Swift Testing cases across five selected suites and four XCTest layout
+cases. Node 24 passed all 660 backend cases. Deno 2.9.6 passed the five
+reviewed lesson cases and type-checked both Edge entry points. A loopback
+`POST /lessons` returned HTTP 200 `inactive_pack` with the complete fixture
+key and HTTP 400 `invalid_reviewed_script_ref` with an incomplete key.
+The isolated Python and SQLite importer activated both synthetic packs,
+rejected malformed ranges and a production export, then blocked rollback
+after activating their withdrawals. Swift frontend parsing covered the
+changed UI source. Native SDK type checking and device interaction are open.
+
+```sh
+node --experimental-strip-types --no-warnings backend/tools/node-test-shim/run.mjs backend/supabase/functions/tests
+HARNESS_IMAGE=swift:6.2-noble ios/tools/linuxbuild/run.sh --jobs 4 --filter 'AnswerGraderTests|ScriptSelectionJourneyTests|ReviewedScriptMediaLocatorTests|SourceTextSpanTests|LanguagePlumbingLayoutTests|ReadCaptureTests'
+python3 ios/tools/script_bidi_fixture.py
+```
+
+The Swift fixtures pass the bounds reached by each direction into the shared
+selection and Library save path, reopen the saved card and compare the stored
+source and selection as UTF-8. The synthetic cues are `私は食べました`,
+`我喜欢中文`, and `é😀 مرحبا 123 ABC عالم`. ICU 76 independently reorders
+the mixed-direction fixture and recovers the same `عالم` in both sweep
+directions. The expanded fixture's ICU span is UTF-16 `[19,23)`.
+
+The remaining acceptance run needs Claude's reviewed Korean and Russian
+source, boundaries, optional glosses, readings and answer variants, each
+cleared for the intended distribution. The first-party catalogue producer
+needs to project the explicit source links to Reader and Watch. After those
+inputs are available, the iOS runner can open the linked item from each
+surface, select both ways, compare saved bytes, re-open the lesson, commit an
+approved alternate and a wrong answer, cancel a marked composition, and
+withdraw the cue while the surfaces are open. Japanese, Chinese and Arabic
+also need controlled native fixtures to observe the visual drag itself.
 
 ## Inputs
 

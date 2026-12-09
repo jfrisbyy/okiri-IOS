@@ -35,7 +35,8 @@ to the socially marked forms, and adjusted five prerequisite lists. One concept 
 (207 counted for level-up).
 
 **Evidence tags.**
-- **[V]** checked today (8 December 2026) against a source named in Sources.
+- **[V]** checked against a source named in the text or in Sources, on 8 December 2026 or, where
+  the tag says so, 9 December 2026 (resolution pass).
 - **[I]** from my own knowledge, not checked here.
 - *(judgement)* marks a placement or design decision that is mine.
 - **Every Hungarian example form in this file is [I]** and needs native verification. Forms are
@@ -316,7 +317,7 @@ Can-dos: `cando.a2.*` (`can-do.md` §1, A2).
 | `telling-what-you-did` | phrasing | A short series of past events about the weekend, a trip or work, with simple time words | `past-tense-full`, `everyday-connectors` | CEFR |
 | `polite-requests` | register | Requests with the conditional, legyen szíves and lenne szíves, kérem and kérlek | `conditional-polite`, `te-vs-on-and-maga` | CEFR; [I] |
 | `informal-messages` | register | Short chats in written colloquial Hungarian, with its short forms, emoji habits and abbreviations | `spoken-hungarian-reductions`, `simple-online-posts` | CEFR; [I] |
-| `tetszik-address` | register | tetszik plus an infinitive as the respectful way children and younger adults address older people (tetszik + an infinitive such as lenni); heard constantly, produced with older people | `te-vs-on-and-maga`, `infinitive-after-verbs` | KON [I]; register id *(judgement)* |
+| `tetszik-address` | register | tetszik plus an infinitive as the respectful way children and younger adults address older people (with lenni and similar infinitives); heard constantly, produced with older people | `te-vs-on-and-maga`, `infinitive-after-verbs` | KON [I]; register id *(judgement)* |
 | `object-pronouns-engem-teged` | grammar | engem, téged, őt, minket, titeket, őket; a first- or second-person object takes the indefinite conjugation and a third-person one the definite; őt and őket are usually left out because the definite ending already shows them | `definite-conjugation`, `lak-lek-form`, `accusative-t` | RO [I]; KK [I] |
 | `reflexive-suffix-verbs` | grammar | Everyday verbs that are reflexive or middle by their suffix, not by a pronoun (mosakodik, öltözik, fésülködik, borotválkozik), mostly -ik verbs; where Spanish, French and Portuguese use a reflexive pronoun | `present-indefinite-conjugation` | RO [I]; KK [I] |
 | `manner-adverbs-an-en` | grammar | Adverbs of manner from adjectives with -n, -an/-en and -ul/-ül (szépen, gyorsan, rosszul), and the irregular jól | `vowel-harmony-suffix-choice`, `common-adjectives` | RO [I] |
@@ -983,7 +984,7 @@ group-task-language | Group task language | phrasing | A2 | conditional-polite, 
 telling-what-you-did | Telling what you did | phrasing | A2 | past-tense-full, everyday-connectors | cando.a2.speaking, cando.a2.listening | A short series of past events about the weekend, a trip or work, with simple time words
 polite-requests | Polite requests | register | A2 | conditional-polite, te-vs-on-and-maga | cando.a2.interaction | Requests with the conditional, legyen szíves and lenne szíves, kérem and kérlek
 informal-messages | Informal messages | register | A2 | spoken-hungarian-reductions, simple-online-posts | cando.a2.writing, cando.a2.online | Short chats in written colloquial Hungarian, with its short forms, emoji habits and abbreviations
-tetszik-address | The tetszik form | register | A2 | te-vs-on-and-maga, infinitive-after-verbs | cando.a2.interaction, cando.a2.listening | tetszik plus an infinitive as the respectful way children and younger adults address older people (tetszik + an infinitive such as lenni); heard constantly, produced with older people
+tetszik-address | The tetszik form | register | A2 | te-vs-on-and-maga, infinitive-after-verbs | cando.a2.interaction, cando.a2.listening | tetszik plus an infinitive as the respectful way children and younger adults address older people (with lenni and similar infinitives); heard constantly, produced with older people
 object-pronouns-engem-teged | Object pronouns | grammar | A2 | definite-conjugation, lak-lek-form, accusative-t | cando.a2.grammar, cando.a2.speaking | engem, téged, őt, minket, titeket, őket; a first- or second-person object takes the indefinite conjugation and a third-person one the definite; őt and őket are usually left out because the definite ending already shows them
 reflexive-suffix-verbs | Reflexive and middle verbs by suffix | grammar | A2 | present-indefinite-conjugation | cando.a2.grammar, cando.a2.speaking | Everyday verbs that are reflexive or middle by their suffix, not by a pronoun (mosakodik, öltözik, fésülködik, borotválkozik), mostly -ik verbs; where Spanish, French and Portuguese use a reflexive pronoun
 manner-adverbs-an-en | Adverbs of manner | grammar | A2 | vowel-harmony-suffix-choice, common-adjectives | cando.a2.grammar | Adverbs of manner from adjectives with -n, -an/-en and -ul/-ül (szépen, gyorsan, rosszul), and the irregular jól

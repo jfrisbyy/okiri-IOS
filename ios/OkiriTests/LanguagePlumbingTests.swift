@@ -370,6 +370,24 @@ struct LanguagePlumbingTests {
         #expect(store.allFeedTastes["fr"] == FeedTaste())
     }
 
+    @Test func aDeviceWipeRemovesPersonalInterestCopies() throws {
+        let scratch = ScratchDefaults()
+        let es = TargetLanguageConfig.synthetic("es", capabilities: Set(LanguageReadiness.feedReadyRequirements))
+        let tree = try FeedTopicTreeTests.shippedTree()
+        let store = AppStore(persistence: scratch.defaults, languageRegistry: [.french, es])
+        store.beginSession(userId: "wiped-learner")
+        let french = store.feedTasteScope(targetLanguageCode: "fr")
+        store.setDeclaredFeedInterests([.sports], in: french, tree: tree)
+        try #require(store.switchTargetLanguage(to: "es", now: now))
+        #expect(store.declaredFeedInterestSeed(in: store.feedTasteScope(targetLanguageCode: "es")) == [.sports])
+
+        store.clearForSignOut()
+        let relaunched = AppStore(persistence: scratch.defaults, languageRegistry: [.french, es])
+        relaunched.beginSession(userId: "wiped-learner")
+        #expect(relaunched.currentTargetLanguage == es)
+        #expect(relaunched.declaredFeedInterestSeed(in: relaunched.feedTasteScope(targetLanguageCode: "es")).isEmpty)
+    }
+
     @Test func qualifiedEventKeysAreIndependentAcrossLearnersWithBoundedTimes() throws {
         let store = AppStore(persistence: nil)
         let tree = try FeedTopicTreeTests.shippedTree()

@@ -2449,6 +2449,7 @@ final class AppStore {
         journeyStartedAt = nil
         feedTaste = FeedTaste()
         otherLanguageFeedTastes = LanguageKeyed()
+        clearDeclaredFeedInterestsForOutgoingRecord()
         resetVocabularyModels()   // FE-6: a learner's words go with their record
         resetSpeakEvidenceLedgers()   // wave 2 speaking: the speaking ledger goes with the record
         resetFollows()   // FE-22: the follow list goes with the record (the account keeps its copy)
@@ -4363,7 +4364,7 @@ extension AppStore {
 
     private func declaredFeedInterests(for learnerID: String) -> DeclaredFeedInterests {
         if let cached = declaredFeedInterestsCache[learnerID] { return cached }
-        let stored = persistence?.data(forKey: "ff.declaredFeedInterests.v1.\(learnerID)")
+        let stored = persistence?.data(forKey: declaredFeedInterestsKey(learnerID))
             .flatMap { try? JSONDecoder().decode(DeclaredFeedInterests.self, from: $0) }
         let interests = stored ?? DeclaredFeedInterests()
         declaredFeedInterestsCache[learnerID] = interests
@@ -4376,7 +4377,20 @@ extension AppStore {
         change(&interests)
         declaredFeedInterestsCache[learnerID] = interests
         if let data = try? JSONEncoder().encode(interests) {
-            persistence?.set(data, forKey: "ff.declaredFeedInterests.v1.\(learnerID)")
+            persistence?.set(data, forKey: declaredFeedInterestsKey(learnerID))
+        }
+    }
+
+    private func declaredFeedInterestsKey(_ learnerID: String) -> String {
+        "ff.declaredFeedInterests.v1.\(learnerID)"
+    }
+
+    private func clearDeclaredFeedInterestsForOutgoingRecord() {
+        let account = lastSignedInUserId.map { "account:\($0)" }
+        let guest = (guestRecordIdCache ?? persistence?.string(forKey: Self.guestRecordIdKey)).map { "guest:\($0)" }
+        for learnerID in [account, guest].compactMap({ $0 }) {
+            declaredFeedInterestsCache[learnerID] = nil
+            persistence?.removeObject(forKey: declaredFeedInterestsKey(learnerID))
         }
     }
 

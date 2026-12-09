@@ -6,6 +6,22 @@ decision that **Lingala is in the first launch group** (wave A, `redesign-pass3-
 replaces the A1–B1 draft in `lingala-pilot.md` §2 as the source of truth. That draft stays as the
 record of how the map started.
 
+**Revision (9 Dec 2026, session 8).** A completeness check against
+`docs/curriculum/notes/README.md` §5 (checklist G1–G30, P1–P6, V1–V4, R1–R4, S1–S3) added **11
+concepts** (207 → 218). No id was renamed, removed or re-levelled.
+- A1: `locative-relational-nouns` (G15), `yes-no-answers-and-tags` (G10), `clothing-vocab`
+  (V1), `alphabet-and-spelling-aloud` (P5, S1–S3).
+- A2: `quantifiers-and-distributives` (G14), `superlative-and-equality` (G13),
+  `duration-frequency-and-since` (G16).
+- B1: `reference-tracking-yango` (G28), `false-friends` (V1).
+- B2: `science-environment-vocab` (V1), `verb-noun-collocations` (V1, V3).
+- Re-described: `everyday-connectors` now names "or" (G17).
+- The Implementation list was already in ```` ```concepts ```` blocks and passed
+  `validate.py`; §13's stale mention of Swift lines is corrected. The teaching notes for every
+  concept are in `docs/curriculum/notes/ln.md`. The §2.3 evidence table and §7 still count the
+  207 concepts of 8 December; the 11 additions rest on the frequency counts and judgement named
+  in their rows.
+
 **What this is.** For each CEFR level: what a learner can do (with Kinshasa settings), the
 concepts that level needs, and for each concept its id, category, description,
 prerequisites and source. Then the vocabulary targets, the pronunciation inventory for the
@@ -50,8 +66,8 @@ graph, and the Implementation list.
 
 ## 0. Summary
 
-**207 concepts:** 43 at A1, 41 at A2, 35 at B1, 41 at B2, 29 at C1
-and 18 at C2. All five `GapCategory` values and the `Concept` schema are used unchanged.
+**218 concepts** (207 before the session-8 revision): 47 at A1, 44 at A2, 37 at B1, 43 at
+B2, 29 at C1 and 18 at C2. All five `GapCategory` values and the `Concept` schema are used unchanged.
 
 **A1–B1 refined, not rewritten.** The pilot draft's 108 concepts are all kept except one,
 which is split. The refinement, from sources read for this map (§2.2):
@@ -154,7 +170,7 @@ uses that other variety (APiCS F315). The grader accepts both forms wherever the
 
 **Ids.**
 - Kebab-case, unique within `ln`, permanent once content uses them.
-- 75 ids are shared with the French map because the communicative target is identical
+- 80 ids are shared with the French map because the communicative target is identical
   (the list is in the Implementation list, companion change 6). A shared id can sit at a
   different level, with different prerequisites, in each language. Stores are keyed by
   language (`LanguageKeyed`), so a shared id never mixes two languages' evidence.
@@ -272,13 +288,13 @@ summarises the levels, so the map can be read on its own. Settings are adapted t
 
 | | A1 | A2 | B1 | B2 | C1 | C2 | Total |
 |---|---|---|---|---|---|---|---|
-| **Concepts** | **43** | **41** | **35** | **41** | **29** | **18** | **207** |
-| Grammar | 18 | 20 | 15 | 13 | 5 | 2 | 73 |
-| Vocabulary | 12 | 8 | 6 | 6 | 5 | 2 | 39 |
-| Pronunciation | 5 | 3 | 1 | 3 | 2 | 1 | 15 |
-| Phrasing | 5 | 6 | 10 | 15 | 11 | 8 | 55 |
+| **Concepts** | **47** | **44** | **37** | **43** | **29** | **18** | **218** |
+| Grammar | 20 | 23 | 16 | 13 | 5 | 2 | 79 |
+| Vocabulary | 13 | 8 | 7 | 7 | 5 | 2 | 42 |
+| Pronunciation | 6 | 3 | 1 | 3 | 2 | 1 | 16 |
+| Phrasing | 5 | 6 | 10 | 16 | 11 | 8 | 56 |
 | Register | 3 | 4 | 3 | 4 | 6 | 5 | 25 |
-| **Counted for level-up** (pronunciation excluded, D8) | 38 | 38 | 34 | 38 | 27 | 17 | 192 |
+| **Counted for level-up** (pronunciation excluded, D8) | 41 | 41 | 36 | 40 | 27 | 17 | 202 |
 
 | | A1 | A2 | B1 | B2 | C1 | C2 |
 |---|---|---|---|---|---|---|
@@ -369,10 +385,10 @@ The split adds `verb-doubling-focus` at B2, not B1.
 - understands prices and times, said in French or Lingala;
 - passes on a price, time or place.
 
-**Concepts (43)**
-- Grammar (18): `noun-classes-and-plurals`, `subject-markers`, `independent-pronouns`, `infinitive-ko`, `copula-to-be`, `having-and-there-is`, `present-perfect-i`, `progressive-be-ko`, `future-ko`, `negation-te`, `questions-lingala`, `connective-ya`, `possessive-na-pronoun`, `demonstratives-lingala`, `adjectives-after-noun`, `preposition-na`, `no-articles-specific-reference`, `imperative-lingala`.
-- Vocabulary (12): `everyday-vocab`, `numbers-time`, `family-vocab`, `food-drink-vocab`, `home-vocab`, `body-vocab`, `colors-vocab`, `market-money-vocab`, `places-transport-vocab`, `days-and-time-words`, `common-verbs`, `quality-words`.
-- Pronunciation (5): `two-level-tones`, `lexical-tone-pairs`, `vowels-and-open-syllables`, `prenasalised-consonants`, `question-intonation`.
+**Concepts (47)**
+- Grammar (20): `noun-classes-and-plurals`, `subject-markers`, `independent-pronouns`, `infinitive-ko`, `copula-to-be`, `having-and-there-is`, `present-perfect-i`, `progressive-be-ko`, `future-ko`, `negation-te`, `questions-lingala`, `connective-ya`, `possessive-na-pronoun`, `demonstratives-lingala`, `adjectives-after-noun`, `preposition-na`, `no-articles-specific-reference`, `imperative-lingala`, `locative-relational-nouns`, `yes-no-answers-and-tags`.
+- Vocabulary (13): `everyday-vocab`, `numbers-time`, `family-vocab`, `food-drink-vocab`, `home-vocab`, `body-vocab`, `colors-vocab`, `market-money-vocab`, `places-transport-vocab`, `days-and-time-words`, `common-verbs`, `quality-words`, `clothing-vocab`.
+- Pronunciation (6): `two-level-tones`, `lexical-tone-pairs`, `vowels-and-open-syllables`, `prenasalised-consonants`, `question-intonation`, `alphabet-and-spelling-aloud`.
 - Phrasing (5): `introducing-yourself`, `likes-wants-needs`, `everyday-transactions`, `simple-online-posts`, `relaying-simple-information`.
 - Register (3): `greetings-politeness`, `respectful-address`, `french-in-lingala-awareness`.
 
@@ -396,6 +412,8 @@ The split adds `verb-doubling-focus` at B2, not B1.
 | `preposition-na` | grammar | The all-purpose *na*: "with", "and" between nouns (never between clauses), "at/in/to/from" and "by" (the agent). It is optional after verbs of motion. There is no separate "into" or "out of": the verb carries the direction. | — | M20 ch. 5; APiCS F70–72, F79–83; ex. 60-97–102, 60-110–120 |
 | `no-articles-specific-reference` | grammar | There are no articles. "One" and "other" after a noun mark "a certain"; context supplies definiteness. | `noun-classes-and-plurals` | APiCS F9, F10, F28 (comment); ex. 60-30, 60-31 |
 | `imperative-lingala` | grammar | Telling someone to do something: the bare imperative, the plural form, and softening it. | `subject-markers` | APiCS ex. 60-76; FSI; plural and softening (judgement) |
+| `locative-relational-nouns` | grammar | Location with relational nouns + ya (inside, on top of, under, in front of, behind, beside) after na, and the place adverbs here, there and over there. There are no locative noun classes in Kinshasa Lingala. | `connective-ya`, `preposition-na` | Added 9 Dec 2026 (session 8). Relational nouns kati, likoló, nsé, liboso, sima, pembeni and adverbs awa, wana, kuna: ranks 15, 37, 451, 22, 188, 260, 27, 17, 70 in balanced v2 [V computed, `ios/tools/frequency/ln/data/balanced_v2_top1000_forms.tsv`]; no locative classes (judgement, [I]) |
+| `yes-no-answers-and-tags` | grammar | Answering yes/no questions (the yes words, té as "no"), echo questions, and the tag té? ("isn't it?") at the end of a statement. | `questions-lingala`, `negation-te` | Added 9 Dec 2026 (session 8). (judgement, [I]): the yes words are absent from the top 1,000 of balanced v2 because no corpus there is conversation [V computed] |
 | `everyday-vocab` | vocabulary | Core words for daily life, people and things. | — | CEFR |
 | `numbers-time` | vocabulary | Lingala numbers, which follow the noun, and the French numbers Kinshasa speakers use for prices, times, dates and phone numbers. | — | APiCS F6; ex. 60-7, 60-47; French numbers (judgement; to be measured on the "French in Kinshasa speech" list) |
 | `family-vocab` | vocabulary | Family and extended-kin terms, including those also used as respectful titles. | — | CEFR; titles (judgement) |
@@ -408,11 +426,13 @@ The split adds `verb-doubling-focus` at B2, not B1.
 | `days-and-time-words` | vocabulary | Days, parts of the day and time words. One word serves for both "yesterday" and "tomorrow", and the verb's tense tells which. | `numbers-time` | (judgement): widely taught, but not found in a source read here, and not attestable in the WAXAL sample, whose picture descriptions carry no time reference |
 | `common-verbs` | vocabulary | The most frequent verbs, learnt in the infinitive. Some cover two English or French meanings (one verb for "hear" and "smell"). | `infinitive-ko` | CEFR; APiCS F115; ex. 60-165; frequency list (lingala-pilot §3.2) |
 | `quality-words` | vocabulary | The small set of true adjectives, and the frequent words used to describe people and things. | `adjectives-after-noun` | APiCS F40; (judgement) |
+| `clothing-vocab` | vocabulary | Clothes, cloth (the pagne) and shoes; many items are French loans with the ba- plural. | — | Added 9 Dec 2026 (session 8): shared id (`can-do.md` §2). WAXAL head is rich in clothing words and French clothing loans [V-doc `lingala-frequency.md` §3.1] |
 | `two-level-tones` | pronunciation | Lingala has a high and a low tone, used for both word meaning and grammar. Falling and rising tones are combinations of the two and never contrast with them. Everyday writing does not mark tone, so it is learnt by ear. | — | APiCS F120; M20 ch. 2 |
 | `lexical-tone-pairs` | pronunciation | Hearing and saying words that differ only in tone, starting from the attested pairs. | `two-level-tones` | APiCS F120; ex. 60-171–175 (the pairs to use); M20 ch. 2 |
 | `vowels-and-open-syllables` | pronunciation | Five pure vowels in Kinshasa Lingala, with no nasal vowels, no schwa and no long vowels. Syllables are consonant + vowel units, with no final consonants and no clusters. | — | APiCS F118, F119, F121–123, F252–259, F274–291 |
 | `prenasalised-consonants` | pronunciation | The prenasalised *mb*, *nd*, *ng* and (less often) *nz*, each one sound at the start of a syllable. | `vowels-and-open-syllables` | APiCS F118, F129, F231, F232, F235, F243 |
 | `question-intonation` | pronunciation | The melody that turns a statement into a yes/no question, since there is no question particle. | `questions-lingala`, `two-level-tones` | APiCS F103; ex. 60-148 |
+| `alphabet-and-spelling-aloud` | pronunciation | How Lingala is spelt: letters and sounds, no tone marks in everyday writing (accents and ɛ, ɔ in dictionaries and courses), common spelling variants, and spelling a name or address aloud. | `vowels-and-open-syllables` | Added 9 Dec 2026 (session 8): shared id (`can-do.md` §2), widened to the orthography (checklist S1–S3). Spelling variation: `lingala-frequency.md` §1.2, §7 [V-doc]; letter names said aloud (judgement) |
 | `introducing-yourself` | phrasing | Name, origin, where you live, family and the languages you speak. | `subject-markers`, `copula-to-be`, `possessive-na-pronoun`, `greetings-politeness` | CEFR (as French D3) |
 | `likes-wants-needs` | phrasing | Saying what you like, want and need. One frequent verb covers "like" and "want" (and "love"); "want to" takes the infinitive. | `infinitive-ko`, `present-perfect-i` | APiCS F67, F97; ex. 60-94, 60-139; "love" and "need" (judgement) |
 | `everyday-transactions` | phrasing | Buying at the market or a shop, paying, and taking a taxi. | `market-money-vocab`, `questions-lingala` | CEFR; (judgement) |
@@ -432,8 +452,8 @@ The split adds `verb-doubling-focus` at B2, not B1.
 - follows a slow cooking clip or vlog with French insertions;
 - passes on the main point of a short announcement, including one heard in French.
 
-**Concepts (41)**
-- Grammar (20): `past-aki`, `habitual-aka`, `past-progressive`, `subjunctive-hortative`, `prohibitive`, `objects-after-the-verb`, `supplementary-ba-plural`, `associative-plural-ba`, `relative-clauses-lingala`, `comparison-surpass`, `ability-and-obligation`, `reflexive-mi`, `applicative-el`, `causative-is`, `reciprocal-an`, `indefinites-and-negation`, `ordinals-and-dates`, `french-nouns-in-lingala`, `degree-words`, `inclusory-conjunction`.
+**Concepts (44)**
+- Grammar (23): `past-aki`, `habitual-aka`, `past-progressive`, `subjunctive-hortative`, `prohibitive`, `objects-after-the-verb`, `supplementary-ba-plural`, `associative-plural-ba`, `relative-clauses-lingala`, `comparison-surpass`, `ability-and-obligation`, `reflexive-mi`, `applicative-el`, `causative-is`, `reciprocal-an`, `indefinites-and-negation`, `ordinals-and-dates`, `french-nouns-in-lingala`, `degree-words`, `inclusory-conjunction`, `quantifiers-and-distributives`, `superlative-and-equality`, `duration-frequency-and-since`.
 - Vocabulary (8): `health-vocab`, `daily-routine-vocab`, `travel-directions-vocab`, `describing-people`, `feelings-vocab`, `leisure-music-sport-vocab`, `jobs-vocab`, `weather-nature-vocab`.
 - Pronunciation (3): `grammatical-tone`, `french-sounds-in-loanwords`, `open-and-close-e-o`.
 - Phrasing (6): `everyday-connectors`, `invitations-and-arrangements`, `bargaining`, `mobile-money-and-online-transactions`, `relaying-the-main-point`, `group-task-language`.
@@ -461,6 +481,9 @@ The split adds `verb-doubling-focus` at B2, not B1.
 | `french-nouns-in-lingala` | grammar | French nouns inside Lingala: the *ba-* plural, Lingala modifiers after them, and their pronunciation. | `supplementary-ba-plural`, `french-in-lingala-awareness` | M20 ch. 10; Bok88; WAXAL sample [M] |
 | `degree-words` | grammar | Degree words follow the adjective, except *mwâ* ("a bit"), which comes before it. In speech *mwâ* also comes before nouns, meaning "a little, a small". | `adjectives-after-noun` | APiCS F8; ex. 60-9, 60-10; *mwâ* before nouns: WAXAL sample [M] |
 | `inclusory-conjunction` | grammar | Joining a pronoun and a noun: a plural pronoun + *na* + the other person ("we with Marie" for "Marie and I"), alongside the plain pronoun-and-noun pattern. | `independent-pronouns`, `preposition-na` | APiCS F20; ex. 60-28, 60-29 |
+| `quantifiers-and-distributives` | grammar | Quantity words after the noun (all, many/much, few/a little, other/some) and the repeated numeral for "one by one", "each" and distribution. | `numbers-time`, `adjectives-after-noun` | Added 9 Dec 2026 (session 8). nyonso, mingi, moke, mosusu: ranks 49, 26, 93, 34 in balanced v2 [V computed]; distributive repetition (judgement, [I]) |
+| `superlative-and-equality` | grammar | The superlative as "surpass all" (or "surpass everyone"), and equality and likeness with lokola ("like, as") and "the same". | `comparison-surpass` | Added 9 Dec 2026 (session 8). lokola rank 75 in balanced v2 [V computed]; superlative with "surpass" extends APiCS F42 (judgement) |
+| `duration-frequency-and-since` | grammar | Counting times with mbala ("once", "often"), how long something lasts, "since" and "from … until"; French time phrases in speech. | `days-and-time-words`, `preposition-na` | Added 9 Dec 2026 (session 8). mbala rank 77, banda rank 320 in balanced v2 [V computed]; the rest (judgement) |
 | `health-vocab` | vocabulary | Illness, the doctor and the pharmacy. | `body-vocab` | CEFR |
 | `daily-routine-vocab` | vocabulary | The day's routine and household tasks. | `common-verbs` | CEFR |
 | `travel-directions-vocab` | vocabulary | Travel in and out of town, directions and landmarks. | `places-transport-vocab` | CEFR |
@@ -472,7 +495,7 @@ The split adds `verb-doubling-focus` at B2, not B1.
 | `grammatical-tone` | pronunciation | Hearing and keeping apart forms that differ only by tone, starting with the subjunctive against the *-í* form. | `two-level-tones`, `subjunctive-hortative` | APiCS F120; ex. 60-173; M20 ch. 2 |
 | `french-sounds-in-loanwords` | pronunciation | Sounds found only in loans and names (the trilled or French *r*, *sh*, *zh*), and the social meaning of a more French-like pronunciation. | `vowels-and-open-syllables` | APiCS F125, F183, F195, F196, F333 |
 | `open-and-close-e-o` | pronunciation | Kinshasa Lingala has five vowels; north-western and formal Lingala, and dictionaries, add open *ɛ* and *ɔ*. Recognising both systems, and the Kinshasa tendency to raise close *o* towards *u*. | `vowels-and-open-syllables` | APiCS F121, F253, F254, F258, F259, F327 |
-| `everyday-connectors` | phrasing | "And", "but", "because", "so", "then" and "when". Clauses are joined by juxtaposition or *pé*, never by *na*. The French *mais* and *donc* are frequent in speech. | `negation-te`, `preposition-na` | M20 ch. 8; APiCS F72; ex. 60-102, 60-103; French connectors: WAXAL sample [M] |
+| `everyday-connectors` | phrasing | "And", "or", "but", "because", "so", "then" and "when". Clauses are joined by juxtaposition or *pé*, never by *na*. The French *mais* and *donc* are frequent in speech. | `negation-te`, `preposition-na` | M20 ch. 8; APiCS F72; ex. 60-102, 60-103; French connectors: WAXAL sample [M] |
 | `invitations-and-arrangements` | phrasing | Suggesting, accepting, declining, and fixing a time and place. | `subjunctive-hortative`, `future-ko`, `days-and-time-words` | CEFR |
 | `bargaining` | phrasing | Haggling at the market: offers, counter-offers, and closing the deal politely. | `everyday-transactions`, `comparison-surpass` | (judgement) |
 | `mobile-money-and-online-transactions` | phrasing | Paying, transferring and ordering by phone or online. | `everyday-transactions` | CEFR (as French D9); (judgement) |
@@ -492,9 +515,9 @@ The split adds `verb-doubling-focus` at B2, not B1.
 - recognises the news and church register;
 - acts as an informal go-between, Lingala ↔ French.
 
-**Concepts (35)**
-- Grammar (15): `passive-am`, `agentless-neuter`, `impersonal-they`, `reversive-ol`, `combined-extensions`, `focus-nde`, `additive-focus-pe`, `if-clauses`, `that-clauses-and-reported-speech`, `time-and-purpose-clauses`, `imminence-and-volition`, `noun-derivation-and-class-shifts`, `french-verbs-in-lingala`, `iconic-reduplication`, `experiencer-constructions`.
-- Vocabulary (6): `work-and-study-vocab`, `technology-phone-vocab`, `news-and-public-life-vocab`, `music-and-lyrics-vocab`, `church-and-religion-vocab`, `housing-and-admin-vocab`.
+**Concepts (37)**
+- Grammar (16): `passive-am`, `agentless-neuter`, `impersonal-they`, `reversive-ol`, `combined-extensions`, `focus-nde`, `additive-focus-pe`, `if-clauses`, `that-clauses-and-reported-speech`, `time-and-purpose-clauses`, `imminence-and-volition`, `noun-derivation-and-class-shifts`, `french-verbs-in-lingala`, `iconic-reduplication`, `experiencer-constructions`, `reference-tracking-yango`.
+- Vocabulary (7): `work-and-study-vocab`, `technology-phone-vocab`, `news-and-public-life-vocab`, `music-and-lyrics-vocab`, `church-and-religion-vocab`, `housing-and-admin-vocab`, `false-friends`.
 - Pronunciation (1): `tone-in-connected-speech`.
 - Phrasing (10): `expressing-opinion`, `sequencing-a-story`, `cause-and-consequence`, `complaints-and-problems`, `hopes-plans-ambitions`, `online-comments-and-replies`, `summarising-a-short-text`, `checking-understanding`, `informal-go-between`, `spoken-fillers`.
 - Register (3): `formal-register`, `spoken-vs-written-lingala`, `code-switching-norms`.
@@ -516,12 +539,14 @@ The split adds `verb-doubling-focus` at B2, not B1.
 | `french-verbs-in-lingala` | grammar | French verbs inside Lingala verb frames: which tense and aspect forms carry them, and how. | `french-nouns-in-lingala`, `past-aki` | M20 ch. 10; Bok88; APiCS F334 |
 | `iconic-reduplication` | grammar | Repeating a word or root for intensity or repetition ("be very drunk"); reduplication has only these iconic uses. | `common-verbs` | APiCS F26; ex. 60-39 |
 | `experiencer-constructions` | grammar | Who is the subject of feelings and pain: "I like X" or "X pleases me" (a causative); "I feel pain in the head" or "the head hurts me". | `causative-is`, `health-vocab`, `likes-wants-needs` | APiCS F66–68; ex. 60-91–95 |
+| `reference-tracking-yango` | grammar | yango for "it, that one, the one just mentioned", and in fixed links for "that is why"; keeping track of who and what across sentences with pronouns, demonstratives and repetition. | `independent-pronouns`, `demonstratives-lingala` | Added 9 Dec 2026 (session 8). yango rank 7 in balanced v2 [V computed]; its discourse uses (judgement, [I]) |
 | `work-and-study-vocab` | vocabulary | Work, school and university. | `jobs-vocab` | CEFR |
 | `technology-phone-vocab` | vocabulary | Phones, the internet and social media, much of it French. | — | CEFR; (judgement) |
 | `news-and-public-life-vocab` | vocabulary | Politics, society and events as named in news broadcasts. | `formal-register` | CEFR; APiCS F315 |
 | `music-and-lyrics-vocab` | vocabulary | The vocabulary of rumba and gospel songs. | `leisure-music-sport-vocab` | (judgement) |
 | `church-and-religion-vocab` | vocabulary | Church vocabulary, for recognition: much public and broadcast Lingala is religious. | — | lingala-pilot §5.1 [M] (religious share of web text); (judgement) |
 | `housing-and-admin-vocab` | vocabulary | Renting, services, offices and simple forms. | `home-vocab` | CEFR |
+| `false-friends` | vocabulary | French words used in Kinshasa Lingala with a shifted or narrower meaning, keyed by native language (French natives first). Only meanings attested in Okiri's captions are taught. | `french-nouns-in-lingala` | Added 9 Dec 2026 (session 8): shared id (`can-do.md` §2). Content gated by attestation (§12) (judgement) |
 | `tone-in-connected-speech` | pronunciation | How tones spread and stay stable across words in fast speech. | `grammatical-tone` | M20 ch. 2 (tone spreading and stability) |
 | `expressing-opinion` | phrasing | Giving and asking for opinions, agreeing and disagreeing. | `that-clauses-and-reported-speech` | CEFR |
 | `sequencing-a-story` | phrasing | Telling events in order, with time links. | `past-aki`, `time-and-purpose-clauses` | CEFR |
@@ -547,11 +572,11 @@ The split adds `verb-doubling-focus` at B2, not B1.
 - recognises proverbs when they are used;
 - passes on official or medical information from French in Lingala a listener can follow.
 
-**Concepts (41)**
+**Concepts (43)**
 - Grammar (13): `verb-doubling-focus`, `clefts-and-highlighters`, `topic-fronting`, `advanced-relative-clauses`, `counterfactual-conditions`, `reported-questions-and-commands`, `extension-stacking`, `aspect-choice-present`, `past-distinctions`, `unmarked-verb-form`, `aspectual-auxiliaries`, `infinitives-as-nouns`, `formal-morphology-recognition`.
-- Vocabulary (6): `news-and-media-vocab`, `society-politics-vocab`, `business-and-economy-vocab`, `word-building`, `lexicalised-extensions`, `arts-culture-vocab`.
+- Vocabulary (7): `news-and-media-vocab`, `society-politics-vocab`, `business-and-economy-vocab`, `word-building`, `lexicalised-extensions`, `arts-culture-vocab`, `science-environment-vocab`.
 - Pronunciation (3): `spoken-reductions`, `emphatic-prosody`, `variety-pronunciation`.
-- Phrasing (15): `argument-connectors`, `structuring-an-argument`, `hedging-and-nuance`, `polite-disagreement`, `concession-and-opposition`, `narrating-with-tense-shifts`, `reformulating`, `following-news-broadcasts`, `call-in-and-talk-show-talk`, `everyday-idioms`, `proverbs-recognition`, `relaying-detailed-arguments`, `facilitating-a-discussion`, `online-collaboration`, `french-to-lingala-mediation`.
+- Phrasing (16): `argument-connectors`, `structuring-an-argument`, `hedging-and-nuance`, `polite-disagreement`, `concession-and-opposition`, `narrating-with-tense-shifts`, `reformulating`, `following-news-broadcasts`, `call-in-and-talk-show-talk`, `everyday-idioms`, `proverbs-recognition`, `relaying-detailed-arguments`, `facilitating-a-discussion`, `online-collaboration`, `french-to-lingala-mediation`, `verb-noun-collocations`.
 - Register (4): `broadcast-and-church-register`, `kinshasa-street-register`, `code-switching-in-practice`, `respect-and-indirectness`.
 
 | Id | Category | What it covers | Prerequisites | Source |
@@ -575,6 +600,7 @@ The split adds `verb-doubling-focus` at B2, not B1.
 | `word-building` | vocabulary | Class prefixes as a word-building system (abstract, agent, place and manner nouns, the diminutive *mwâ*), and guessing a new word from root + prefix. | `noun-derivation-and-class-shifts` | M20 ch. 3; APiCS F8; WAXAL sample [M] |
 | `lexicalised-extensions` | vocabulary | Extended verbs whose meaning has drifted from the base, learnt as lemmas linked to it. | `combined-extensions` | WAXAL sample [M] (lexicalised causatives among the most frequent verbs); lingala-pilot §3.2 (lemma decision); the meanings (judgement) |
 | `arts-culture-vocab` | vocabulary | Rumba and gospel, theatre, dance, fashion and the *sape*, film and TV. | `music-and-lyrics-vocab` | (judgement) |
+| `science-environment-vocab` | vocabulary | Public-health campaigns, the river and forest, floods and erosion, climate and basic science as discussed in Lingala media; mostly French terms in a Lingala frame. | `news-and-public-life-vocab`, `weather-nature-vocab` | Added 9 Dec 2026 (session 8): shared id (`can-do.md` §2). News skew of the radio list [V-doc `lingala-frequency.md` §8.5]; contents (judgement) |
 | `spoken-reductions` | pronunciation | Fast Kinshasa speech: contractions, dropped syllables and vowels merging across words, as heard in talk shows and theatre. | `tone-in-connected-speech`, `spoken-contractions` | WAXAL sample [M] (contractions); the rest (judgement) |
 | `emphatic-prosody` | pronunciation | Stress and pitch for emphasis and contrast (as in verb-doubling focus) while keeping lexical tones distinct. | `tone-in-connected-speech` | APiCS ex. 60-151 (comment: stress marks contrast); the interaction with tone (judgement) |
 | `variety-pronunciation` | pronunciation | Hearing Brazzaville, north-western and formal pronunciations: seven vowels, less raising of close *o*, and the more French-like phonology of educated speakers. | `open-and-close-e-o` | APiCS F327, F330, F333 |
@@ -593,6 +619,7 @@ The split adds `verb-doubling-focus` at B2, not B1.
 | `facilitating-a-discussion` | phrasing | Inviting reactions, asking people to expand, building on their ideas and keeping a disagreement civil. | `checking-understanding`, `polite-disagreement` | CEFR (as French D9) |
 | `online-collaboration` | phrasing | Coordinating a group task in a chat thread: linking to others' contributions and sorting out misunderstandings. | `online-comments-and-replies`, `polite-disagreement` | CEFR (as French D9) |
 | `french-to-lingala-mediation` | phrasing | Passing on official, medical or administrative information heard or read in French, in Lingala a listener can follow: an everyday Kinshasa go-between task. | `informal-go-between`, `news-and-media-vocab` | APiCS F321, F322 (comment: switching to Lingala to ensure comprehension); (judgement) |
+| `verb-noun-collocations` | phrasing | Fixed verb + noun pairs built on a few light verbs (hit, do, take, give, eat), learnt as units, where English and French use a different verb. | `common-verbs`, `lexicalised-extensions` | Added 9 Dec 2026 (session 8): shared id (`can-do.md` §2), checklist V3. Which pairs: attested items only (§12) (judgement) |
 | `broadcast-and-church-register` | register | Understanding formal Lingala in news, sermons and announcements (full forms, concord, Bible-derived vocabulary, careful pronunciation) and how it differs from street Lingala. | `formal-register`, `church-and-religion-vocab` | APiCS F315, F328; WAXAL sample [M] (full against short forms); lingala-pilot §5.1 |
 | `kinshasa-street-register` | register | Following fast, informal Kinshasa talk: dense French insertion, contractions, nicknames and the commonest slang words. | `spoken-contractions`, `code-switching-norms` | APiCS F333–335; WAXAL sample [M]; slang (judgement) |
 | `code-switching-in-practice` | register | When French insertion is unmarked (numbers, times, technical, school and work topics, discourse words) and when it is marked: whole French clauses with an elder in an informal setting, or in a rural or church setting, can sound distant or showy. | `code-switching-norms` | M&B94; M&B98; Bok88; APiCS F333–335; the specific settings (judgement) |
@@ -967,7 +994,13 @@ This map adds:
 
 **What it reads.** This file, in two independent renderings:
 - the per-level concept tables in §6;
-- the Swift lines in the Implementation list.
+- the Implementation list (written as Swift lines when this section was first run; it has
+  since been converted to ```` ```concepts ```` rows, and the Swift text is superseded).
+
+**Current check (9 December 2026, session 8).** The repository's own validator,
+`python3 docs/curriculum/validate.py docs/curriculum/ln.md`, reads the ```` ```concepts ````
+blocks and the level-section bullets. It reports 218 concepts and OK after the session-8
+additions. The scratchpad script and the result below are the 8 December record.
 
 **What it checks:**
 - ids are kebab-case and unique;
@@ -1054,7 +1087,7 @@ The `ln` concept list, one block per level in the `can-do.md` §4 format
 one-to-one onto `Concept(id:name:category:cefrLevel:prerequisites:description:)`; the can-do
 ids are the extra field the per-language bundle needs.
 
-**Where it goes.** All 207 concepts are new. Lingala has no taxonomy in the tree, so
+**Where it goes.** All 218 concepts are new (207 from 8 December, 11 added 9 December). Lingala has no taxonomy in the tree, so
 there are no level changes, renames or removals to apply. The lines belong in Lingala's
 concept bundle, loaded by language code (`language-expansion.md` §4.4), **not** in the French
 `ConceptTaxonomy.swift` array. Until a bundle format exists, a `LingalaConceptTaxonomy` enum
@@ -1063,15 +1096,15 @@ helper. Descriptions drop the Markdown italics used in the tables.
 
 | | A1 | A2 | B1 | B2 | C1 | C2 | Total |
 |---|---|---|---|---|---|---|---|
-| **Concepts** | **43** | **41** | **35** | **41** | **29** | **18** | **207** |
-| Grammar | 18 | 20 | 15 | 13 | 5 | 2 | 73 |
-| Vocabulary | 12 | 8 | 6 | 6 | 5 | 2 | 39 |
-| Pronunciation | 5 | 3 | 1 | 3 | 2 | 1 | 15 |
-| Phrasing | 5 | 6 | 10 | 15 | 11 | 8 | 55 |
+| **Concepts** | **47** | **44** | **37** | **43** | **29** | **18** | **218** |
+| Grammar | 20 | 23 | 16 | 13 | 5 | 2 | 79 |
+| Vocabulary | 13 | 8 | 7 | 7 | 5 | 2 | 42 |
+| Pronunciation | 6 | 3 | 1 | 3 | 2 | 1 | 16 |
+| Phrasing | 5 | 6 | 10 | 16 | 11 | 8 | 56 |
 | Register | 3 | 4 | 3 | 4 | 6 | 5 | 25 |
-| **Counted for level-up** (pronunciation excluded, D8) | 38 | 38 | 34 | 38 | 27 | 17 | 192 |
+| **Counted for level-up** (pronunciation excluded, D8) | 41 | 41 | 36 | 40 | 27 | 17 | 202 |
 
-### A1 (43 concepts)
+### A1 (47 concepts)
 
 ```concepts
 noun-classes-and-plurals | Noun classes & plurals | grammar | A1 | - | cando.a1.grammar | Nouns belong to classes marked by a prefix, and each class pairs a singular prefix with a plural one (mo-/ba-, mo-/mi-, li-/ma-, lo-/ma-, e-/bi- and others). The plural prefixes are ba-, mi-, ma- and bi-. Class 9/10 nouns have no singular/plural distinction.
@@ -1092,6 +1125,8 @@ adjectives-after-noun | Adjectives | grammar | A1 | noun-classes-and-plurals | c
 preposition-na | The preposition na | grammar | A1 | - | cando.a1.grammar | The all-purpose na: "with", "and" between nouns (never between clauses), "at/in/to/from" and "by" (the agent). It is optional after verbs of motion. There is no separate "into" or "out of": the verb carries the direction.
 no-articles-specific-reference | No articles | grammar | A1 | noun-classes-and-plurals | cando.a1.grammar | There are no articles. "One" and "other" after a noun mark "a certain"; context supplies definiteness.
 imperative-lingala | Imperative | grammar | A1 | subject-markers | cando.a1.grammar | Telling someone to do something: the bare imperative, the plural form, and softening it.
+locative-relational-nouns | Where things are: inside, on, under | grammar | A1 | connective-ya, preposition-na | cando.a1.grammar, cando.a1.speaking | Location with relational nouns + ya (inside, on top of, under, in front of, behind, beside) after na, and the place adverbs here, there and over there. There are no locative noun classes in Kinshasa Lingala.
+yes-no-answers-and-tags | Yes, no & tag questions | grammar | A1 | questions-lingala, negation-te | cando.a1.interaction, cando.a1.grammar | Answering yes/no questions (the yes words, té as "no"), echo questions, and the tag té? ("isn't it?") at the end of a statement.
 everyday-vocab | Everyday vocabulary | vocabulary | A1 | - | cando.a1.vocabulary, cando.a1.listening | Core words for daily life, people and things.
 numbers-time | Numbers & time | vocabulary | A1 | - | cando.a1.vocabulary, cando.a1.listening, cando.a1.mediation | Lingala numbers, which follow the noun, and the French numbers Kinshasa speakers use for prices, times, dates and phone numbers.
 family-vocab | Family | vocabulary | A1 | - | cando.a1.speaking, cando.a1.vocabulary | Family and extended-kin terms, including those also used as respectful titles.
@@ -1104,11 +1139,13 @@ places-transport-vocab | Places & transport | vocabulary | A1 | - | cando.a1.voc
 days-and-time-words | Days & time words | vocabulary | A1 | numbers-time | cando.a1.vocabulary | Days, parts of the day and time words. One word serves for both "yesterday" and "tomorrow", and the verb's tense tells which.
 common-verbs | Common verbs | vocabulary | A1 | infinitive-ko | cando.a1.vocabulary | The most frequent verbs, learnt in the infinitive. Some cover two English or French meanings (one verb for "hear" and "smell").
 quality-words | Describing words | vocabulary | A1 | adjectives-after-noun | cando.a1.vocabulary | The small set of true adjectives, and the frequent words used to describe people and things.
+clothing-vocab | Clothes | vocabulary | A1 | - | cando.a1.vocabulary | Clothes, cloth (the pagne) and shoes; many items are French loans with the ba- plural.
 two-level-tones | High & low tone | pronunciation | A1 | - | cando.a1.phonology, cando.a1.listening | Lingala has a high and a low tone, used for both word meaning and grammar. Falling and rising tones are combinations of the two and never contrast with them. Everyday writing does not mark tone, so it is learnt by ear.
 lexical-tone-pairs | Words that differ by tone | pronunciation | A1 | two-level-tones | cando.a1.phonology | Hearing and saying words that differ only in tone, starting from the attested pairs.
 vowels-and-open-syllables | Vowels & open syllables | pronunciation | A1 | - | cando.a1.phonology | Five pure vowels in Kinshasa Lingala, with no nasal vowels, no schwa and no long vowels. Syllables are consonant + vowel units, with no final consonants and no clusters.
 prenasalised-consonants | mb, nd, ng, nz | pronunciation | A1 | vowels-and-open-syllables | cando.a1.phonology | The prenasalised mb, nd, ng and (less often) nz, each one sound at the start of a syllable.
 question-intonation | Question intonation | pronunciation | A1 | questions-lingala, two-level-tones | cando.a1.phonology, cando.a1.interaction | The melody that turns a statement into a yes/no question, since there is no question particle.
+alphabet-and-spelling-aloud | Letters, spelling & reading aloud | pronunciation | A1 | vowels-and-open-syllables | cando.a1.phonology, cando.a1.reading, cando.a1.writing | How Lingala is spelt: letters and sounds, no tone marks in everyday writing (accents and ɛ, ɔ in dictionaries and courses), common spelling variants, and spelling a name or address aloud.
 introducing-yourself | Introducing yourself | phrasing | A1 | subject-markers, copula-to-be, possessive-na-pronoun, greetings-politeness | cando.a1.speaking, cando.a1.interaction | Name, origin, where you live, family and the languages you speak.
 likes-wants-needs | Likes, wants & needs | phrasing | A1 | infinitive-ko, present-perfect-i | cando.a1.speaking, cando.a1.interaction | Saying what you like, want and need. One frequent verb covers "like" and "want" (and "love"); "want to" takes the infinitive.
 everyday-transactions | Everyday transactions | phrasing | A1 | market-money-vocab, questions-lingala | cando.a1.interaction, cando.a1.listening | Buying at the market or a shop, paying, and taking a taxi.
@@ -1119,7 +1156,7 @@ respectful-address | Respectful address | register | A1 | greetings-politeness, 
 french-in-lingala-awareness | French inside Lingala | register | A1 | - | cando.a1.listening, cando.a1.interaction | Recognising that French words, numbers and phrases inside Lingala speech are normal in Kinshasa, and that their share varies with the speaker and setting.
 ```
 
-### A2 (41 concepts)
+### A2 (44 concepts)
 
 ```concepts
 past-aki | Past (-ákí) | grammar | A2 | present-perfect-i | cando.a2.grammar | The past form -ákí for completed events, as against -í, which puts the present result in the foreground. Extensions sit between the root and the past marker. Finer past distinctions are left to B2.
@@ -1142,6 +1179,9 @@ ordinals-and-dates | Ordinals & dates | grammar | A2 | connective-ya, numbers-ti
 french-nouns-in-lingala | French nouns in Lingala | grammar | A2 | supplementary-ba-plural, french-in-lingala-awareness | cando.a2.grammar | French nouns inside Lingala: the ba- plural, Lingala modifiers after them, and their pronunciation.
 degree-words | Very, too, a bit | grammar | A2 | adjectives-after-noun | cando.a2.grammar, cando.a2.speaking | Degree words follow the adjective, except mwâ ("a bit"), which comes before it. In speech mwâ also comes before nouns, meaning "a little, a small".
 inclusory-conjunction | "Marie and I" as "we with Marie" | grammar | A2 | independent-pronouns, preposition-na | cando.a2.grammar | Joining a pronoun and a noun: a plural pronoun + na + the other person ("we with Marie" for "Marie and I"), alongside the plain pronoun-and-noun pattern.
+quantifiers-and-distributives | All, many, some, each | grammar | A2 | numbers-time, adjectives-after-noun | cando.a2.grammar | Quantity words after the noun (all, many/much, few/a little, other/some) and the repeated numeral for "one by one", "each" and distribution.
+superlative-and-equality | The most, as … as | grammar | A2 | comparison-surpass | cando.a2.grammar | The superlative as "surpass all" (or "surpass everyone"), and equality and likeness with lokola ("like, as") and "the same".
+duration-frequency-and-since | How often, how long, since | grammar | A2 | days-and-time-words, preposition-na | cando.a2.grammar, cando.a2.speaking | Counting times with mbala ("once", "often"), how long something lasts, "since" and "from … until"; French time phrases in speech.
 health-vocab | Health | vocabulary | A2 | body-vocab | cando.a2.vocabulary | Illness, the doctor and the pharmacy.
 daily-routine-vocab | Daily routine | vocabulary | A2 | common-verbs | cando.a2.vocabulary, cando.a2.speaking | The day's routine and household tasks.
 travel-directions-vocab | Travel & directions | vocabulary | A2 | places-transport-vocab | cando.a2.vocabulary | Travel in and out of town, directions and landmarks.
@@ -1153,7 +1193,7 @@ weather-nature-vocab | Weather & nature | vocabulary | A2 | - | cando.a2.vocabul
 grammatical-tone | Tone that carries grammar | pronunciation | A2 | two-level-tones, subjunctive-hortative | cando.a2.phonology | Hearing and keeping apart forms that differ only by tone, starting with the subjunctive against the -í form.
 french-sounds-in-loanwords | French sounds in loanwords | pronunciation | A2 | vowels-and-open-syllables | cando.a2.phonology | Sounds found only in loans and names (the trilled or French r, sh, zh), and the social meaning of a more French-like pronunciation.
 open-and-close-e-o | Open & close e and o | pronunciation | A2 | vowels-and-open-syllables | cando.a2.phonology | Kinshasa Lingala has five vowels; north-western and formal Lingala, and dictionaries, add open ɛ and ɔ. Recognising both systems, and the Kinshasa tendency to raise close o towards u.
-everyday-connectors | Everyday connectors | phrasing | A2 | negation-te, preposition-na | cando.a2.writing, cando.a2.speaking | "And", "but", "because", "so", "then" and "when". Clauses are joined by juxtaposition or pé, never by na. The French mais and donc are frequent in speech.
+everyday-connectors | Everyday connectors | phrasing | A2 | negation-te, preposition-na | cando.a2.writing, cando.a2.speaking | "And", "or", "but", "because", "so", "then" and "when". Clauses are joined by juxtaposition or pé, never by na. The French mais and donc are frequent in speech.
 invitations-and-arrangements | Invitations & arrangements | phrasing | A2 | subjunctive-hortative, future-ko, days-and-time-words | cando.a2.interaction, cando.a2.online | Suggesting, accepting, declining, and fixing a time and place.
 bargaining | Bargaining | phrasing | A2 | everyday-transactions, comparison-surpass | cando.a2.interaction | Haggling at the market: offers, counter-offers, and closing the deal politely.
 mobile-money-and-online-transactions | Mobile money & online orders | phrasing | A2 | everyday-transactions | cando.a2.online | Paying, transferring and ordering by phone or online.
@@ -1165,7 +1205,7 @@ spoken-contractions | Contractions of everyday speech | register | A2 | copula-t
 vocatives-clicks-and-interjections | Calling, clicks & interjections | register | A2 | greetings-politeness | cando.a2.interaction | Calling someone with the optional vocative particle after the name; the dental click (disapproval, "no") and the bilabial click (to get attention).
 ```
 
-### B1 (35 concepts)
+### B1 (37 concepts)
 
 ```concepts
 passive-am | Passive (-am-) | grammar | B1 | applicative-el, preposition-na | cando.b1.grammar | The passive extension -am-, with the agent introduced by na. Some passives are everyday words ("be born").
@@ -1183,12 +1223,14 @@ noun-derivation-and-class-shifts | Nouns from verbs; class shifts | grammar | B1
 french-verbs-in-lingala | French verbs in Lingala | grammar | B1 | french-nouns-in-lingala, past-aki | cando.b1.grammar | French verbs inside Lingala verb frames: which tense and aspect forms carry them, and how.
 iconic-reduplication | Repeating for intensity | grammar | B1 | common-verbs | cando.b1.grammar | Repeating a word or root for intensity or repetition ("be very drunk"); reduplication has only these iconic uses.
 experiencer-constructions | Liking & hurting: who is the subject | grammar | B1 | causative-is, health-vocab, likes-wants-needs | cando.b1.grammar | Who is the subject of feelings and pain: "I like X" or "X pleases me" (a causative); "I feel pain in the head" or "the head hurts me".
+reference-tracking-yango | Pointing back with yango | grammar | B1 | independent-pronouns, demonstratives-lingala | cando.b1.grammar, cando.b1.writing | yango for "it, that one, the one just mentioned", and in fixed links for "that is why"; keeping track of who and what across sentences with pronouns, demonstratives and repetition.
 work-and-study-vocab | Work & study | vocabulary | B1 | jobs-vocab | cando.b1.vocabulary | Work, school and university.
 technology-phone-vocab | Phones & the internet | vocabulary | B1 | - | cando.b1.vocabulary | Phones, the internet and social media, much of it French.
 news-and-public-life-vocab | News & public life | vocabulary | B1 | formal-register | cando.b1.vocabulary, cando.b1.listening | Politics, society and events as named in news broadcasts.
 music-and-lyrics-vocab | Music & lyrics | vocabulary | B1 | leisure-music-sport-vocab | cando.b1.vocabulary, cando.b1.listening | The vocabulary of rumba and gospel songs.
 church-and-religion-vocab | Church & religion | vocabulary | B1 | - | cando.b1.vocabulary, cando.b1.listening | Church vocabulary, for recognition: much public and broadcast Lingala is religious.
 housing-and-admin-vocab | Housing & admin | vocabulary | B1 | home-vocab | cando.b1.vocabulary | Renting, services, offices and simple forms.
+false-friends | False friends from French | vocabulary | B1 | french-nouns-in-lingala | cando.b1.vocabulary | French words used in Kinshasa Lingala with a shifted or narrower meaning, keyed by native language (French natives first). Only meanings attested in Okiri's captions are taught.
 tone-in-connected-speech | Tone in connected speech | pronunciation | B1 | grammatical-tone | cando.b1.phonology | How tones spread and stay stable across words in fast speech.
 expressing-opinion | Giving opinions | phrasing | B1 | that-clauses-and-reported-speech | cando.b1.speaking, cando.b1.online | Giving and asking for opinions, agreeing and disagreeing.
 sequencing-a-story | Telling events in order | phrasing | B1 | past-aki, time-and-purpose-clauses | cando.b1.speaking, cando.b1.writing | Telling events in order, with time links.
@@ -1205,7 +1247,7 @@ spoken-vs-written-lingala | Spoken & written Lingala | register | B1 | informal-
 code-switching-norms | French in Lingala: the basic norms | register | B1 | french-verbs-in-lingala | cando.b1.interaction, cando.b1.listening | When mixing French in is natural, when it is marked, and how it signals social position and closeness.
 ```
 
-### B2 (41 concepts)
+### B2 (43 concepts)
 
 ```concepts
 verb-doubling-focus | Focus by repeating the verb | grammar | B2 | focus-nde, infinitive-ko | cando.b2.grammar | Contrastive focus on the action: the verb repeated as an infinitive ("she LENT it, she didn't GIVE it"). Not possible in time clauses.
@@ -1227,6 +1269,7 @@ business-and-economy-vocab | Business & economy | vocabulary | B2 | market-money
 word-building | Word building with class prefixes | vocabulary | B2 | noun-derivation-and-class-shifts | cando.b2.vocabulary | Class prefixes as a word-building system (abstract, agent, place and manner nouns, the diminutive mwâ), and guessing a new word from root + prefix.
 lexicalised-extensions | Extended verbs as words of their own | vocabulary | B2 | combined-extensions | cando.b2.vocabulary | Extended verbs whose meaning has drifted from the base, learnt as lemmas linked to it.
 arts-culture-vocab | Arts & culture | vocabulary | B2 | music-and-lyrics-vocab | cando.b2.vocabulary | Rumba and gospel, theatre, dance, fashion and the sape, film and TV.
+science-environment-vocab | Health campaigns, science & environment | vocabulary | B2 | news-and-public-life-vocab, weather-nature-vocab | cando.b2.vocabulary, cando.b2.reading | Public-health campaigns, the river and forest, floods and erosion, climate and basic science as discussed in Lingala media; mostly French terms in a Lingala frame.
 spoken-reductions | Fast-speech reductions | pronunciation | B2 | tone-in-connected-speech, spoken-contractions | cando.b2.phonology | Fast Kinshasa speech: contractions, dropped syllables and vowels merging across words, as heard in talk shows and theatre.
 emphatic-prosody | Emphasis on top of tone | pronunciation | B2 | tone-in-connected-speech | cando.b2.phonology | Stress and pitch for emphasis and contrast (as in verb-doubling focus) while keeping lexical tones distinct.
 variety-pronunciation | Other varieties' pronunciation | pronunciation | B2 | open-and-close-e-o | cando.b2.phonology | Hearing Brazzaville, north-western and formal pronunciations: seven vowels, less raising of close o, and the more French-like phonology of educated speakers.
@@ -1245,6 +1288,7 @@ relaying-detailed-arguments | Relaying a text's arguments | phrasing | B2 | summ
 facilitating-a-discussion | Facilitating a discussion | phrasing | B2 | checking-understanding, polite-disagreement | cando.b2.mediation, cando.b2.interaction | Inviting reactions, asking people to expand, building on their ideas and keeping a disagreement civil.
 online-collaboration | Collaborating online | phrasing | B2 | online-comments-and-replies, polite-disagreement | cando.b2.online | Coordinating a group task in a chat thread: linking to others' contributions and sorting out misunderstandings.
 french-to-lingala-mediation | French information, passed on in Lingala | phrasing | B2 | informal-go-between, news-and-media-vocab | cando.b2.mediation | Passing on official, medical or administrative information heard or read in French, in Lingala a listener can follow: an everyday Kinshasa go-between task.
+verb-noun-collocations | Verb + noun collocations | phrasing | B2 | common-verbs, lexicalised-extensions | cando.b2.vocabulary, cando.b2.speaking | Fixed verb + noun pairs built on a few light verbs (hit, do, take, give, eat), learnt as units, where English and French use a different verb.
 broadcast-and-church-register | Broadcast & church Lingala | register | B2 | formal-register, church-and-religion-vocab | cando.b2.listening, cando.b2.reading | Understanding formal Lingala in news, sermons and announcements (full forms, concord, Bible-derived vocabulary, careful pronunciation) and how it differs from street Lingala.
 kinshasa-street-register | Kinshasa street Lingala | register | B2 | spoken-contractions, code-switching-norms | cando.b2.listening, cando.b2.interaction | Following fast, informal Kinshasa talk: dense French insertion, contractions, nicknames and the commonest slang words.
 code-switching-in-practice | When French is natural, when it is not | register | B2 | code-switching-norms | cando.b2.interaction | When French insertion is unmarked (numbers, times, technical, school and work topics, discourse words) and when it is marked: whole French clauses with an elder in an informal setting, or in a rural or church setting, can sound distant or showy.
@@ -1320,13 +1364,13 @@ code-switching-native-control | French insertion like a Kinshasa speaker | regis
 
    They are the same checks as §13's script. Add a frozen-ids list once content uses the ids.
 3. **Base concepts.** Lingala needs its own reading-unlock set, the equivalent of
-   `baseConceptIds`. Proposed: the 18 A1 grammar concepts, the 12 A1 vocabulary concepts
+   `baseConceptIds`. Proposed: the 20 A1 grammar concepts, the 13 A1 vocabulary concepts
    and `greetings-politeness`. Pronunciation is excluded, as in French.
 4. **Matchers.** Each grammar concept needs a morpheme-level `SceneTarget` matcher
    (`lingala-pilot.md` §8.2). The two recognition-only grammar concepts (§12) need none.
 5. **Recognition-only exemption.** Decide how the mastery rule treats `past-distinctions` and
    `formal-morphology-recognition` (§12, item 1).
-6. **Shared ids.** 75 ids are shared with the French map: `allusion-and-wordplay`, `argument-connectors`, `arts-culture-vocab`, `body-vocab`, `building-consensus`, `business-and-economy-vocab`, `cause-and-consequence`, `checking-understanding`, `colors-vocab`, `common-verbs`, `complaints-and-problems`, `concession-and-opposition`, `connotation-and-nuance`, `cross-cultural-mediation`, `daily-routine-vocab`, `debate-and-persuasion`, `describing-people`, `everyday-connectors`, `everyday-transactions`, `everyday-vocab`, `explaining-cultural-references`, `explaining-how-a-text-works`, `expressing-opinion`, `expressive-intonation`, `facilitating-a-discussion`, `family-vocab`, `feelings-vocab`, `fine-modification`, `food-drink-vocab`, `formal-register`, `genre-conventions`, `greetings-politeness`, `group-task-language`, `health-vocab`, `hedging-and-nuance`, `home-vocab`, `hopes-plans-ambitions`, `informal-go-between`, `informal-messages`, `institutional-and-diplomatic-register`, `introducing-yourself`, `invitations-and-arrangements`, `jobs-vocab`, `managing-online-friction`, `news-and-media-vocab`, `numbers-time`, `online-collaboration`, `online-comments-and-replies`, `online-tone-and-register`, `polite-disagreement`, `polite-requests`, `prosody-for-precision`, `question-intonation`, `reformulating`, `register-switching`, `relaying-detailed-arguments`, `relaying-simple-information`, `relaying-the-main-point`, `self-repair-and-restructuring`, `sequencing-a-story`, `simple-online-posts`, `social-meaning-of-variation`, `society-politics-vocab`, `spoken-fillers`, `spoken-reductions`, `steering-a-discussion`, `strong-language-awareness`, `structuring-an-argument`, `summarising-a-short-text`, `synonym-precision`, `synthesis-of-sources`, `word-building`, `wordplay-and-humour`, `work-and-study-vocab`, `written-cohesion`. Confirm that
+6. **Shared ids.** 80 ids are shared with the French map (75, plus `alphabet-and-spelling-aloud`, `clothing-vocab`, `false-friends`, `science-environment-vocab` and `verb-noun-collocations` added 9 December): `allusion-and-wordplay`, `argument-connectors`, `arts-culture-vocab`, `body-vocab`, `building-consensus`, `business-and-economy-vocab`, `cause-and-consequence`, `checking-understanding`, `colors-vocab`, `common-verbs`, `complaints-and-problems`, `concession-and-opposition`, `connotation-and-nuance`, `cross-cultural-mediation`, `daily-routine-vocab`, `debate-and-persuasion`, `describing-people`, `everyday-connectors`, `everyday-transactions`, `everyday-vocab`, `explaining-cultural-references`, `explaining-how-a-text-works`, `expressing-opinion`, `expressive-intonation`, `facilitating-a-discussion`, `family-vocab`, `feelings-vocab`, `fine-modification`, `food-drink-vocab`, `formal-register`, `genre-conventions`, `greetings-politeness`, `group-task-language`, `health-vocab`, `hedging-and-nuance`, `home-vocab`, `hopes-plans-ambitions`, `informal-go-between`, `informal-messages`, `institutional-and-diplomatic-register`, `introducing-yourself`, `invitations-and-arrangements`, `jobs-vocab`, `managing-online-friction`, `news-and-media-vocab`, `numbers-time`, `online-collaboration`, `online-comments-and-replies`, `online-tone-and-register`, `polite-disagreement`, `polite-requests`, `prosody-for-precision`, `question-intonation`, `reformulating`, `register-switching`, `relaying-detailed-arguments`, `relaying-simple-information`, `relaying-the-main-point`, `self-repair-and-restructuring`, `sequencing-a-story`, `simple-online-posts`, `social-meaning-of-variation`, `society-politics-vocab`, `spoken-fillers`, `spoken-reductions`, `steering-a-discussion`, `strong-language-awareness`, `structuring-an-argument`, `summarising-a-short-text`, `synonym-precision`, `synthesis-of-sources`, `word-building`, `wordplay-and-humour`, `work-and-study-vocab`, `written-cohesion`. Confirm that
    every store reading concept ids is keyed by language before both maps load on one device
    (FE-21).
 7. **Validator.** Run §13's script, or its Swift equivalent, whenever this file changes.

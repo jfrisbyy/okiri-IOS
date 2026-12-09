@@ -320,6 +320,10 @@ chat *(judgement)*. `diminutives` sits at A2 because they are among the most fre
 forms in everyday speech (*chvilku*, *pivko*) [I]. `titles-and-address` is a register id because
 academic and professional titles are used in address far more than in English-speaking
 countries [I].
+Added on 9 December 2026 *(judgement)*: `imperative-full-and-at`, because A2 instructions and
+suggestions need imperatives beyond the A1 chunks; `adverbs-from-adjectives`, which A2
+descriptions and comparisons need; `consonant-and-vowel-alternations`, because the full
+singular cases cannot be produced without the stem changes; and `holidays-and-customs-vocab`.
 
 ### B1: Threshold
 
@@ -385,6 +389,9 @@ Can-dos: `cando.b1.*` (`can-do.md` §1, B1).
 **Placement.** B1 completes the case system for writing (`plural-declension-full`), the
 conditional and *aby*, and the passive. `i-y-spelling` is B1 because writing at this level
 needs it and the plural and past-tense endings depend on it; the finer norm points are C2.
+Added on 9 December 2026 *(judgement)*: `two-way-prepositions`, `time-clauses-nez-dokud`,
+`reflexive-sebe-and-reciprocals`, `causation-nechat-dat` and `impersonal-modal-predicates`,
+each closing a checklist gap (G15, G18, G3/G22, G22, G12).
 
 ### B2: Vantage
 

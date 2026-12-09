@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Classroom staff · Okiri</title>
+<link rel="stylesheet" href="./styles.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<header><a href="./" aria-label="Okiri Classroom Staff">Okiri <span>Classroom</span></a><button id="logout" hidden>Sign out</button></header>
+<main>
+  <p id="status" role="status" aria-live="polite"></p>
+  <section id="auth" class="entry">
+    <h1>Staff sign-in</h1>
+    <form id="login">
+      <label>School email<input name="email" type="email" autocomplete="username" required></label>
+      <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+      <button class="primary">Sign in</button>
+    </form>
+    <form id="mfa" hidden>
+      <label>Authenticator code<input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" required></label>
+      <button class="primary">Verify</button>
+    </form>
+  </section>
+  <section id="workspace" hidden>
+    <div class="workspace-heading">
+      <div><h1>Your classes</h1><p>Posts and messages are visible to authorized school staff.</p></div>
+      <label>Class<select id="classes"></select></label>
+    </div>
+    <div id="class-area" hidden>
+      <nav aria-label="Classroom tools">
+        <button data-view="discussion" aria-current="page">Discussion</button>
+        <button data-view="review">Review queue</button>
+        <button data-view="settings">Controls</button>
+        <button data-view="social">Polls and messages</button>
+        <button data-view="exports">Exports</button>
+      </nav>
+      <section id="discussion" class="pane">
+        <form id="compose" class="surface">
+          <h2>New class post</h2>
+          <label>Post type<select name="kind"><option value="prompt">Discussion prompt</option><option value="announcement">Announcement</option></select></label>
+          <label>Post text<textarea name="text" rows="3" required></textarea></label>
+          <label>Photo or recorded video<input name="media" type="file" accept="image/png,video/mp4"></label>
+          <label>Media description<input name="description" maxlength="240"></label>
+          <div class="actions"><button class="primary">Submit</button><button type="button" id="cancel-upload" hidden>Pause upload</button><button type="button" id="discard-upload" hidden>Discard draft attachment</button></div>
+        </form>
+        <div class="actions"><button id="refresh-posts" type="button">Refresh posts</button></div>
+        <div id="posts"></div>
+        <button id="more" hidden>Load earlier posts</button>
+      </section>
+      <section id="review" class="pane" hidden><h2>Review queue</h2><div id="review-list"></div></section>
+      <section id="settings" class="pane" hidden>
+        <form class="surface" id="controls">
+          <h2>Class contribution controls</h2>
+          <label>Student posting<select name="studentPosting"><option value="off">Off</option><option value="approval">With approval</option><option value="direct">Direct</option></select></label>
+          <div class="checks">
+            <label><input type="checkbox" name="text">Text</label>
+            <label><input type="checkbox" name="photo">Photos</label>
+            <label><input type="checkbox" name="video">Recorded video</label>
+            <label><input type="checkbox" name="comments">Replies</label>
+            <label><input type="checkbox" name="studentsMayStart">Student-created posts</label>
+            <label><input type="checkbox" name="closed">Close posting</label>
+          </div>
+          <div class="checks">
+            <label><input type="checkbox" name="hideRepliesUntilResponse">Hide prompt replies until a student responds</label>
+            <label><input type="checkbox" name="showStudentReactionCounts">Show reaction totals on student posts</label>
+          </div>
+          <label>Slow mode (seconds)<input name="slowModeSeconds" type="number" value="0" min="0" max="86400"></label>
+          <label>Closed class visibility<select name="closedRead"><option value="members">Class members</option><option value="teachers">Staff only</option><option value="none">Hidden</option></select></label>
+          <button class="primary">Save controls</button>
+        </form>
+      </section>
+      <section id="social" class="pane" hidden>
+        <form class="surface" id="social-controls">
+          <h2>School-visible messages and shares</h2>
+          <label><input type="checkbox" name="messaging">Teacher-student messaging</label>
+          <label>Shares<select name="sharesMode"><option value="off">Off</option><option value="staff">Teacher-visible</option><option value="class">Class-visible</option></select></label>
+          <button class="primary">Save</button>
+        </form>
+        <form class="surface" id="poll">
+          <h2>New poll</h2>
+          <label>Question<input name="question" required></label>
+          <div class="pair"><label>Option 1<input name="option" required></label><label>Option 2<input name="option" required></label><label>Option 3<input name="option"></label><label>Option 4<input name="option"></label></div>
+          <label>Poll closes at<input name="closesAt" type="datetime-local" required></label>
+          <button class="primary">Open poll</button>
+          <div id="polls"></div>
+        </form>
+        <form class="surface" id="message">
+          <h2>Start a conversation</h2>
+          <label>Student<select name="student" required></select></label>
+          <label>Message<textarea name="text" required></textarea></label>
+          <button class="primary">Send</button>
+        </form>
+        <div id="threads"></div>
+      </section>
+      <section id="exports" class="pane" hidden>
+        <form id="export" class="surface">
+          <h2>Class records</h2>
+          <label>Export<select name="format"><option value="progress_csv">Progress CSV</option><option value="discussion_zip">School-admin discussion metadata</option></select></label>
+          <label>Incident ID (optional)<input name="incident"></label>
+          <div class="pair"><label>From<input name="from" type="date" required></label><label>Through<input name="through" type="date" required></label></div>
+          <button class="primary">Generate and download</button>
+        </form>
+      </section>
+    </div>
+  </section>
+</main>
+</body>
+</html>

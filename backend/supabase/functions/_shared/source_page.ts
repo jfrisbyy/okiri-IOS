@@ -66,6 +66,7 @@ export interface SourcePageRequest {
   country: string | null;
   /** "more on scroll": fetch the next uploads page (channels only). */
   more: boolean;
+  paging?: { cursor: string | null; scope: "public" | "personal" };
 }
 
 export type Parsed<T> = { ok: true; value: T } | { ok: false; error: string };
@@ -100,11 +101,20 @@ export function parseSourcePageRequest(
   const native = NATIVE.test(nativeRaw) && nativeRaw !== language.value.code ? nativeRaw : null;
   const countryRaw = (params.get("country") ?? "").trim().toUpperCase();
   const more = params.get("more") === "1" || params.get("more") === "true";
+  const version = params.get("pageVersion");
+  const cursor = params.get("cursor");
+  if ((version !== null && version !== "1" && version !== "2") || (version !== "2" && cursor !== null)) {
+    return { ok: false, error: "cursor requires pageVersion=2" };
+  }
+  if (version === "2" && more) return { ok: false, error: "pageVersion=2 uses cursor" };
+  const scope = params.get("scope") ?? "public";
+  if (scope !== "public" && scope !== "personal") return { ok: false, error: "scope unavailable" };
   return {
     ok: true,
     value: {
       kind, id, language: language.value.code, level: levelRaw as CefrBand, native,
       country: COUNTRY.test(countryRaw) ? countryRaw : null, more: more && kind === "video",
+      ...(version === "2" ? { paging: { cursor, scope } } : {}),
     },
   };
 }
@@ -220,8 +230,9 @@ const thumbFor = (id: string) => `https://img.youtube.com/vi/${id}/mqdefault.jpg
 export function poolEpisode(row: SourceVideoRow, item: FeedV2Item | null): SourceEpisode {
   const isShort = row.kind === "short";
   const moments: SourceMoment[] = [];
-  if (!isShort && row.clip_start !== null && row.clip_end !== null && row.clip_end > row.clip_start && row.clip_start >= 0) {
-    moments.push({ start: row.clip_start, end: Math.min(row.clip_end, row.duration_seconds), level: row.estimated_band });
+  if (!isShort && row.clip_start !== null && row.clip_end !== null && row.clip_start >= 0) {
+    const end = Math.min(row.clip_end, row.duration_seconds);
+    if (end > row.clip_start) moments.push({ start: row.clip_start, end, level: row.estimated_band });
   }
   const reverse = row.pool_role === "reverse";
   return {
@@ -320,7 +331,19 @@ const time = (iso: string | null) => (iso ? Date.parse(iso) || 0 : 0);
 /** Pool episodes and admitted uploads, one per video (the pool's wins), newest first. */
 export function mergeEpisodes(pool: readonly SourceEpisode[], uploads: readonly SourceEpisode[]): SourceEpisode[] {
   const byId = new Map<string, SourceEpisode>();
-  for (const e of pool) byId.set(e.videoId, e);
+  for (const e of pool) {
+    const existing = byId.get(e.videoId);
+    if (!existing) {
+      byId.set(e.videoId, e);
+      continue;
+    }
+    const moments = new Map(existing.moments.map((m) => [`${m.start}:${m.end}`, m]));
+    for (const moment of e.moments) {
+      const key = `${moment.start}:${moment.end}`;
+      if (!moments.has(key)) moments.set(key, moment);
+    }
+    byId.set(e.videoId, { ...existing, moments: [...moments.values()].sort((a, b) => a.start - b.start || a.end - b.end) });
+  }
   for (const e of uploads) if (!byId.has(e.videoId)) byId.set(e.videoId, e);
   return [...byId.values()].sort((a, b) => time(b.publishedAt) - time(a.publishedAt) || a.videoId.localeCompare(b.videoId));
 }
@@ -413,6 +436,10 @@ export interface CachedProfile {
   pictureUrl: string | null;
   subscriberCount: number | null;
   description: string | null;
+  /** Cumulative upload offsets at provider page boundaries, within this cache revision. */
+  uploadPageEnds?: number[];
+  /** Old entries carried by a legacy refresh, without fresh provider metadata. */
+  staleUploadIds?: string[];
 }
 
 /** One `source_pages` row (YouTube channels only). `uploads` are the raw items the checks read, newest first. */
@@ -551,7 +578,14 @@ export interface SourcePageResponse {
   uploads: "fresh" | "stale" | "unavailable" | "none";
   /** More uploads can be fetched ("more on scroll"). */
   more: boolean;
+  pagination?: SourcePagination;
+  followHandle?: { kind: "channel" | "outlet"; ref: string };
 }
+
+export type SourcePagination =
+  | { state: "more"; cursor: string }
+  | { state: "end" }
+  | { state: "unavailable"; cursor?: string };
 
 /** Assembles the page: sections and layout from the content, the level range from every levelled item. */
 export function buildPage(

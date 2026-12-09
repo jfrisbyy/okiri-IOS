@@ -3,8 +3,11 @@
 // source_page_store.ts; the rules are in source_page.ts.
 //
 //   GET  /source?kind=video|news|story|official&id=&lang=&level=&native=&country=&more=1
+//        Add pageVersion=2 and use cursor instead of more for a scoped continuation.
 //        → 200 SourcePageResponse · 400 bad request · 404 {status:"no_page"} (a rejected channel, or
 //          nothing checked to show) · 429 {status:"rate_limited"} · 503 {status:"unavailable"}
+//   GET  /source?...&pageVersion=2&entryId=episode:<id>|article:<id>[&start=&end=]
+//        → 200 {status:"available"} · 404 {status:"unavailable"}; no provider fetch or catalogue writes.
 //   POST /source {action:"play", videoId, channelId, language}   (the first play of a page video)
 //        → 200 {status:"in_pool"|"added"} · 400 · 422 {status:"refused", reason} · 429 · 503
 //
@@ -21,18 +24,21 @@ import { newsItemV2, toFeedItemV2 } from "./feed_v2_select.ts";
 import type { NewsCandidateRow, PoolCandidateRow } from "./feed_v2_select.ts";
 import { discoverItemV2 } from "./first_open.ts";
 import type { DiscoverCandidateRow } from "./first_open.ts";
+import { refProblem } from "./follows.ts";
 import { officialItemV2 } from "./official_accounts.ts";
 import type { OfficialCandidateRow } from "./official_accounts.ts";
 import { consumeWindows, installIdFrom, installSubject, ipSubject, windows } from "./anon_limits.ts";
 import type { AnonLimiter, Window } from "./anon_limits.ts";
 import { clientIp } from "./anon_limits.ts";
 import {
-  buildPage, fetchPlan, judgeUpload, mergeEpisodes, mergeUploads, pageItem, parsePlayRequest, parseSourcePageRequest,
+  buildPage, fetchPlan, isFresh, judgeUpload, mergeEpisodes, mergeUploads, pageItem, parsePlayRequest, parseSourcePageRequest,
   playDecision, poolEpisode, profileFrom, uploadContext, uploadEpisode,
 } from "./source_page.ts";
 import type {
-  CachedProfile, SourceEpisode, SourcePageCacheRow, SourcePageConfig, SourcePageRequest, SourcePageResponse, SourceVideoRow,
+  SourceEpisode, SourcePageCacheRow, SourcePageConfig, SourcePageRequest, SourcePageResponse, SourcePagination, SourceProfile, SourceVideoRow,
 } from "./source_page.ts";
+import { readSourceCursor, sourceCursorContext, writeSourceCursor } from "./source_page_cursor.ts";
+import type { SourcePagePosition } from "./source_page_cursor.ts";
 import type { TopicTree } from "./topics.ts";
 import type { VideoRow, YTVideoItem } from "./types.ts";
 
@@ -56,7 +62,7 @@ export interface SourcePageDeps {
   // Reads (each throws when the read fails).
   channel(id: string): Promise<ChannelInfo | null>;
   /** The channel's pool videos in the language (and reverse videos with ready subtitles in it), `source_videos`. */
-  poolVideos(p: Record<string, unknown>): Promise<SourceVideoRow[]>;
+  poolVideos(p: Record<string, unknown>): Promise<SourceVideoRow[] | { rows: SourceVideoRow[]; hitLimit: boolean }>;
   /** Of `ids`, those rejected by the pool or reported unplayable (`source_upload_exclusions`). */
   exclusions(ids: string[], country: string | null): Promise<Set<string>>;
   /** An outlet's stories with their level version (`source_news_items`). */
@@ -71,6 +77,8 @@ export interface SourcePageDeps {
   cached(channelId: string): Promise<SourcePageCacheRow | null>;
   /** Upserts the row and counts the open; never throws (a failed write costs only the cache). */
   store(row: SourcePageCacheRow): Promise<void>;
+  /** Compare and replace the provider frontier without overwriting a concurrent append. */
+  advanceCache?(prior: SourcePageCacheRow, row: SourcePageCacheRow): Promise<SourcePageCacheRow | null>;
   // YouTube (null when no key is configured: pages are served from the pool and the cache).
   youtube: {
     channel(id: string): Promise<YTOutcome<unknown | null>>;
@@ -83,6 +91,8 @@ export interface SourcePageDeps {
   consumeDaily(kind: string, cap: number): Promise<boolean>;
   limiter: AnonLimiter;
   ipSalt: string;
+  cursorKey?(): Promise<CryptoKey>;
+  viewer?(req: Request): Promise<string | null>;
   // First play.
   /** Whether the video is in the pool (any state). Throws when the read fails. */
   inPool(videoId: string): Promise<boolean>;
@@ -142,17 +152,53 @@ async function allowed(
 /** The `source` function: GET a page, POST a first play. */
 export async function handleSourcePage(req: Request, deps: SourcePageDeps): Promise<Response> {
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
+  const params = new URL(req.url).searchParams;
+  if (classScopeRequested(req, params)) return reply({ status: "unavailable" }, 403);
   if (req.method === "GET") return await getPage(req, deps);
   if (req.method === "POST") return await postPlay(req, deps);
   return reply({ error: "method not allowed" }, 405);
 }
 
+function classScopeRequested(req: Request, params: URLSearchParams): boolean {
+  return params.getAll("scope").some((scope) => scope !== "public" && scope !== "personal") ||
+    ["classId", "class_id", "class"].some((key) => params.has(key)) || req.headers.has("x-okiri-class-id");
+}
+
+interface PagingContext {
+  position: SourcePagePosition | null;
+  next(position: SourcePagePosition): Promise<SourcePagination>;
+  unavailable: SourcePagination;
+}
+
 // MARK: - GET
 
+interface EntryRequest {
+  kind: "episode" | "article";
+  id: string;
+  moment?: { start: number; end: number };
+}
+
+function parseEntryRequest(params: URLSearchParams, request: SourcePageRequest): EntryRequest | null {
+  const entry = /^(episode|article):([A-Za-z0-9._:-]{1,180})$/.exec(params.get("entryId") ?? "");
+  if (!request.paging || request.paging.cursor !== null || !entry) return null;
+  const [, rawKind, id] = entry;
+  const kind = rawKind === "episode" ? "episode" : "article";
+  const start = params.get("start");
+  const end = params.get("end");
+  if (start === null && end === null) return { kind, id };
+  if (kind !== "episode" || start === null || end === null || start.trim() === "" || end.trim() === "") return null;
+  const bounds = { start: Number(start), end: Number(end) };
+  if (!Number.isFinite(bounds.start) || !Number.isFinite(bounds.end) || bounds.start < 0 || bounds.end <= bounds.start) return null;
+  return { kind, id, moment: bounds };
+}
+
 async function getPage(req: Request, deps: SourcePageDeps): Promise<Response> {
-  const parsed = parseSourcePageRequest(new URL(req.url).searchParams, deps.cfg, officialRefs());
+  const params = new URL(req.url).searchParams;
+  const parsed = parseSourcePageRequest(params, deps.cfg, officialRefs());
   if (!parsed.ok) return reply({ error: parsed.error }, 400);
   const request = parsed.value;
+  const entry = params.has("entryId") ? parseEntryRequest(params, request) : undefined;
+  if (entry === null) return reply({ error: "invalid entryId or moment bounds" }, 400);
   const now = deps.now();
   const p = deps.page;
   const who = await subjects(req, deps.ipSalt);
@@ -164,25 +210,88 @@ async function getPage(req: Request, deps: SourcePageDeps): Promise<Response> {
   if (!open.ok) return reply({ status: open.status === 429 ? "rate_limited" : "unavailable" }, open.status, { "retry-after": String(open.retryAfter) });
 
   try {
+    let paging: PagingContext | undefined;
+    if (request.paging) {
+      const key = await deps.cursorKey?.();
+      if (!key) return reply({ status: "unavailable" }, 503);
+      const actor = await deps.viewer?.(req);
+      const viewer = actor ? `user:${actor}` : who.install ?? "public";
+      const context = sourceCursorContext(request, request.paging.scope, viewer);
+      const token = request.paging.cursor;
+      const position = token === null ? null : await readSourceCursor(key, context, now, token);
+      if (token !== null && !position) return reply({ status: "invalid_cursor" }, 400);
+      paging = {
+        position,
+        next: async (next) => ({ state: "more", cursor: await writeSourceCursor(key, context, now, next) }),
+        unavailable: token === null ? { state: "unavailable" } : { state: "unavailable", cursor: token },
+      };
+    }
     let page: SourcePageResponse | null;
     switch (request.kind) {
       case "video":
-        page = await channelPage(req, request, deps, who, now);
+        page = await channelPage(request, deps, who, now, paging, entry);
         break;
       case "news":
-        page = await outletPage(request, deps);
+        page = await outletPage(request, deps, entry ? undefined : paging, !!entry);
         break;
       case "story":
       case "official":
-        page = await officialPage(request, deps);
+        page = await officialPage(request, deps, entry ? undefined : paging, !!entry);
         break;
     }
+    if (entry) {
+      const bounds = entry.moment;
+      const episode = entry.kind === "episode" ? page?.episodes.find((item) => item.videoId === entry.id) : undefined;
+      const available = entry.kind === "article" ? page?.articles.some((item) => item.id === entry.id) :
+        episode && (!bounds || episode.moments.some((moment) => moment.start === bounds.start && moment.end === bounds.end));
+      return available ? reply({ status: "available" }) : reply({ status: "unavailable" }, 404);
+    }
     if (!page) return reply({ status: "no_page" }, 404);
+    if (paging) {
+      const followKind = request.kind === "video" ? "channel" : "outlet";
+      if (!refProblem(followKind, request.id, deps.tree)) page.followHandle = { kind: followKind, ref: request.id };
+      return reply(page);
+    }
     return reply(page, 200, { "cache-control": "private, max-age=60" });
   } catch (e) {
     console.error(`source: page failed: ${e instanceof Error ? e.message : String(e)}`);
     return reply({ status: "unavailable" }, 503);
   }
+}
+
+interface CatalogueEntry {
+  id: string;
+  publishedAt: string | null;
+}
+
+function catalogueOrder(a: CatalogueEntry, b: CatalogueEntry): number {
+  const date = (entry: CatalogueEntry) => entry.publishedAt === null ? -Infinity : Date.parse(entry.publishedAt);
+  const left = date(a);
+  const right = date(b);
+  return (left === right ? 0 : right - left) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+}
+
+function catalogueWindow<T extends CatalogueEntry>(entries: T[], paging: PagingContext, size: number): T[] {
+  const after = paging.position;
+  const unique = new Map(entries.map((entry) => [entry.id, entry]));
+  return [...unique.values()].filter((entry) => after?.kind !== "catalogue" ||
+    (entry.id !== after.id && catalogueOrder(entry, after) > 0)).sort(catalogueOrder).slice(0, size + 1);
+}
+
+async function pageCatalogue(
+  request: SourcePageRequest, page: SourcePageResponse, paging: PagingContext, cfg: SourcePageConfig, complete: boolean,
+): Promise<SourcePageResponse> {
+  const items = catalogueWindow([
+    ...page.episodes.map((episode) => ({ id: `episode:${episode.videoId}`, publishedAt: episode.publishedAt, episode, article: undefined })),
+    ...page.articles.map((article) => ({ id: `article:${article.id}`, publishedAt: article.publishedAt, episode: undefined, article })),
+  ], paging, cfg.latestCount);
+  const last = items[cfg.latestCount - 1];
+  const pagination = items.length > cfg.latestCount
+    ? await paging.next({ kind: "catalogue", id: last.id, publishedAt: last.publishedAt })
+    : complete ? { state: "end" } as const : paging.unavailable;
+  const shown = items.slice(0, cfg.latestCount);
+  return { ...buildPage(request, page.profile, shown.flatMap((i) => i.episode ? [i.episode] : []),
+    shown.flatMap((i) => i.article ? [i.article] : []), page.uploads, pagination.state === "more", cfg), pagination };
 }
 
 /** The pool row as `toFeedItemV2` reads it (no lex or engagement on a page: they are the feed's). */
@@ -204,23 +313,43 @@ function poolEpisodes(rows: readonly SourceVideoRow[], request: SourcePageReques
 }
 
 async function channelPage(
-  req: Request, request: SourcePageRequest, deps: SourcePageDeps, who: { install: string | null; ip: string | null }, now: Date,
+  request: SourcePageRequest, deps: SourcePageDeps, who: { install: string | null; ip: string | null }, now: Date, paging?: PagingContext,
+  entry?: EntryRequest,
 ): Promise<SourcePageResponse | null> {
   const p = deps.page;
+  if (entry?.kind === "article") return null;
   const channel = await deps.channel(request.id);
   // "Rejected" means blocked by the owner: no page.
   if (channel?.status === "rejected") return null;
-  const poolRows = await deps.poolVideos({
+  const poolRead = await deps.poolVideos({
     channelId: request.id, language: request.language, native: request.native, country: request.country,
     limit: p.maxPoolVideos, unplayableMinInstalls: deps.cfg.availability.reportMinInstalls,
     unplayableDays: deps.cfg.availability.reportWindowDays, unplayableGlobalCodes: [...deps.cfg.availability.globalCodes],
     unplayableCountryCodes: [...deps.cfg.availability.countryCodes], metadataDays: deps.cfg.feedV2.metadataMaxAgeDays,
     variants: request.level === "A1" || request.level === "A2" ? ["simple", "natural"] : ["natural", "simple"],
+    strictRegion: !!paging,
   });
+  const poolRows = Array.isArray(poolRead) ? poolRead : poolRead.rows;
+  const hitPoolLimit = Array.isArray(poolRead) ? poolRows.length >= p.maxPoolVideos : poolRead.hitLimit;
   const pool = poolEpisodes(poolRows, request, deps);
 
+  if (entry) {
+    const poolMatch = mergeEpisodes(pool, []).find((episode) => episode.videoId === entry.id);
+    if (poolMatch) return buildPage(request, channelProfile(null, channel, poolRows), [poolMatch], [], "none", false, p);
+    if (entry.moment) return null;
+    const cache = await deps.cached(request.id);
+    if (!cache || !isFresh(cache, now, p.cacheHours) || cache.profile.staleUploadIds?.includes(entry.id)) return null;
+    const upload = cache.uploads.find((item) => item.id === entry.id);
+    if (!upload) return null;
+    const ctx = uploadContext(request.language, request.id, channel?.status ?? null, channel?.language ?? null, deps.cfg, now);
+    const result = judgeUpload(upload, ctx, request.country, await deps.exclusions([entry.id], request.country));
+    return result.ok && catalogueRegionAllows(request, result.row)
+      ? buildPage(request, channelProfile(cache, channel, poolRows), [uploadEpisode(result.row)], [], "none", false, p)
+      : null;
+  }
   // On demand: the uploads list (cached 24 h, refreshed on open when stale, more on scroll).
   let cache = await deps.cached(request.id);
+  if (paging) return await pagedChannel(request, deps, who, now, paging, channel, poolRows, pool, hitPoolLimit, cache);
   let uploadsState: SourcePageResponse["uploads"] = cache ? "stale" : "unavailable";
   const plan = fetchPlan(cache, request.more, now, p);
   if (plan.kind === "none") {
@@ -248,20 +377,98 @@ async function channelPage(
   // Every source gets a page, but only checked content shows: nothing checked → no page.
   if (episodes.length === 0 && !channel) return null;
 
-  const profile: CachedProfile = cache?.profile ?? { title: null, pictureUrl: null, subscriberCount: null, description: null };
-  const name = profile.title ?? channel?.title ?? poolRows.find((r) => r.channel_title)?.channel_title ?? "";
   const more = !!cache?.next_page_token && (cache?.uploads.length ?? 0) < p.maxCachedUploads;
-  return buildPage(request, {
-    name, pictureUrl: profile.pictureUrl, platform: "youtube",
-    followerCount: profile.subscriberCount ?? channel?.subscriber_count ?? null,
-    description: profile.description ?? channel?.description?.slice(0, 300) ?? null,
-  }, episodes, [], uploadsState, more, p);
+  return buildPage(request, channelProfile(cache, channel, poolRows), episodes, [], uploadsState, more, p);
+}
+
+function catalogueRegionAllows(request: SourcePageRequest, row: { region_allowed: string[] | null; region_blocked: string[] | null }): boolean {
+  return request.country !== null || (row.region_allowed === null && !row.region_blocked?.length);
+}
+
+function channelProfile(cache: SourcePageCacheRow | null, channel: ChannelInfo | null, poolRows: SourceVideoRow[]): Omit<SourceProfile, "covers" | "levelRange"> {
+  const profile = cache?.profile;
+  return {
+    name: profile?.title ?? channel?.title ?? poolRows.find((r) => r.channel_title)?.channel_title ?? "",
+    pictureUrl: profile?.pictureUrl ?? null, platform: "youtube",
+    followerCount: profile?.subscriberCount ?? channel?.subscriber_count ?? null,
+    description: profile?.description ?? channel?.description?.slice(0, 300) ?? null,
+  };
+}
+
+async function pagedChannel(
+  request: SourcePageRequest, deps: SourcePageDeps, who: { install: string | null; ip: string | null }, now: Date,
+  paging: PagingContext, channel: ChannelInfo | null, poolRows: SourceVideoRow[], pool: SourceEpisode[], hitPoolLimit: boolean,
+  cache: SourcePageCacheRow | null,
+): Promise<SourcePageResponse | null> {
+  const cfg = deps.page;
+  const position = paging.position?.kind === "uploads" ? paging.position : null;
+  const entries = position ? [] : catalogueWindow(mergeEpisodes(pool, []).map((episode) => ({
+    id: episode.videoId, publishedAt: episode.publishedAt, episode,
+  })), paging, cfg.latestCount);
+  const episodes = entries.slice(0, cfg.latestCount).map((entry) => entry.episode);
+  let uploads: SourcePageResponse["uploads"] = isFresh(cache, now, cfg.cacheHours) ? "fresh" : cache ? "stale" : "unavailable";
+  const response = (pagination: SourcePagination) => ({
+    ...buildPage(request, channelProfile(cache, channel, poolRows), episodes, [], uploads, pagination.state === "more", cfg),
+    pagination,
+  });
+  if (entries.length > cfg.latestCount) {
+    const { id, publishedAt } = entries[cfg.latestCount - 1];
+    return response(await paging.next({ kind: "catalogue", id, publishedAt }));
+  }
+  if (position && (position.revision !== cache?.fetched_at || uploads !== "fresh")) {
+    // The caller has to reopen when this cache revision has been replaced or expired.
+    return response({ state: "unavailable" });
+  }
+  let offset = position?.offset ?? 0;
+  const canFetch = deps.youtube && who.install !== null;
+  const continuing = position !== null && offset >= (cache?.uploads.length ?? 0);
+  const plan = fetchPlan(cache, continuing, now, cfg);
+  const needsFetch = plan.kind !== "none";
+  if (needsFetch && canFetch) {
+    const fetched = await fetchUploads(request.id, cache, plan, deps, who, now, true);
+    if (fetched) {
+      cache = fetched;
+      if (position && position.revision !== cache.fetched_at) return response({ state: "unavailable" });
+      uploads = "fresh";
+    } else {
+      return response(paging.unavailable);
+    }
+  } else if (needsFetch) {
+    if (!channel && pool.length === 0 && !cache) return null;
+    return response(paging.unavailable);
+  }
+  if (!cache?.fetched_at) return response(paging.unavailable);
+
+  const end = cache.profile.uploadPageEnds?.find((boundary) => boundary > offset) ?? cache.uploads.length;
+  const candidates = cache.uploads.slice(offset, end);
+  const excluded = candidates.length > 0 ? await deps.exclusions(candidates.flatMap((item) => item.id ? [item.id] : []), request.country) : new Set<string>();
+  const ctx = uploadContext(request.language, request.id, channel?.status ?? null, channel?.language ?? null, deps.cfg, now);
+  const poolIds = new Set(pool.map((episode) => episode.videoId));
+  const seen = new Set(cache.uploads.slice(0, offset).map((item) => item.id));
+  for (const item of candidates) {
+    if (episodes.length >= cfg.latestCount) break;
+    offset++;
+    if (seen.has(item.id)) continue;
+    seen.add(item.id);
+    if (!item.id || poolIds.has(item.id) || cache.profile.staleUploadIds?.includes(item.id)) continue;
+    const result = judgeUpload(item, ctx, request.country, excluded);
+    if (!result.ok) continue;
+    if (!catalogueRegionAllows(request, result.row)) continue;
+    episodes.push(uploadEpisode(result.row));
+  }
+  const cachedContinuation = offset < cache.uploads.length;
+  const providerContinuation = cache.next_page_token && cache.uploads.length < cfg.maxCachedUploads;
+  if (cachedContinuation || (providerContinuation && canFetch)) {
+    return response(await paging.next({ kind: "uploads", revision: cache.fetched_at, offset }));
+  }
+  const incomplete = Boolean(cache.next_page_token) || hitPoolLimit;
+  return response(incomplete ? paging.unavailable : { state: "end" });
 }
 
 /** Fetches the uploads (refresh or next page) inside the caps and the reserve; null when it could not. */
 async function fetchUploads(
   channelId: string, cache: SourcePageCacheRow | null, plan: Exclude<ReturnType<typeof fetchPlan>, { kind: "none" }>,
-  deps: SourcePageDeps, who: { install: string | null; ip: string | null }, now: Date,
+  deps: SourcePageDeps, who: { install: string | null; ip: string | null }, now: Date, strictRefresh = false,
 ): Promise<SourcePageCacheRow | null> {
   const p = deps.page;
   const yt = deps.youtube!;
@@ -298,37 +505,54 @@ async function fetchUploads(
     const byId = new Map(details.value.filter((v) => typeof v.id === "string").map((v) => [v.id!, v]));
     items = list.value.ids.map((id) => byId.get(id)).filter((v): v is YTVideoItem => !!v);
   }
+  const append = plan.kind === "more" && cache !== null;
+  const uploads = mergeUploads(items, strictRefresh && !append ? [] : cache?.uploads ?? [], append, p.maxCachedUploads);
+  const previousEnds = append ? cache.profile.uploadPageEnds ?? [cache.uploads.length] : [];
+  const freshIds = new Set(items.map((item) => item.id));
+  const staleUploadIds = append ? cache.profile.staleUploadIds : uploads.flatMap((item) => item.id && !freshIds.has(item.id) ? [item.id] : []);
   const row: SourcePageCacheRow = {
     kind: "video",
     source_id: channelId,
-    profile: profile ?? { title: null, pictureUrl: null, subscriberCount: null, description: null },
-    uploads: mergeUploads(items, cache?.uploads ?? [], plan.kind === "more", p.maxCachedUploads),
+    profile: {
+      ...(profile ?? { title: null, pictureUrl: null, subscriberCount: null, description: null }),
+      uploadPageEnds: [...new Set([...previousEnds, uploads.length])], staleUploadIds,
+    },
+    uploads,
     next_page_token: list.value.next,
     fetched_at: plan.kind === "more" && cache?.fetched_at ? cache.fetched_at : now.toISOString(),
   };
+  if (append && uploads.length === cache.uploads.length && list.value.next === cache.next_page_token) return null;
+  if (append && deps.advanceCache) return await deps.advanceCache(cache, row);
   await deps.store(row);
   return row;
 }
 
-async function outletPage(request: SourcePageRequest, deps: SourcePageDeps): Promise<SourcePageResponse | null> {
-  const rows = await deps.newsItems({ outletId: request.id, language: request.language, level: request.level, limit: deps.page.maxArticles });
+async function outletPage(
+  request: SourcePageRequest, deps: SourcePageDeps, paging?: PagingContext, lookup = false,
+): Promise<SourcePageResponse | null> {
+  const limit = request.paging ? 100 : deps.page.maxArticles;
+  const rows = await deps.newsItems({ outletId: request.id, language: request.language, level: request.level, limit });
   const articles = rows
     .map((r) => pageItem(newsItemV2(deps.tree, r, 1, request.language, request.level, deps.cfg.stats, deps.cfg.feedV2), r.source_score))
     .filter((i): i is FeedV2Item => i !== null);
   const missing = rows.filter((r) => !r.version_headline).map((r) => r.original_id).slice(0, deps.cfg.levelVersions.maxQueuePerRequest);
-  if (missing.length > 0) await deps.queueVersions(request.language, request.level, missing);
+  if (!lookup && missing.length > 0) await deps.queueVersions(request.language, request.level, missing);
   const name = rows.find((r) => r.outlet_name)?.outlet_name?.trim() ?? "";
   if (rows.length === 0 || name === "") return null;
-  return buildPage(request, { name, pictureUrl: null, platform: "news", followerCount: null, description: null },
+  const page = buildPage(request, { name, pictureUrl: null, platform: "news", followerCount: null, description: null },
     [], articles, "none", false, deps.page);
+  return paging ? await pageCatalogue(request, page, paging, deps.page, rows.length < limit && missing.length === 0) : page;
 }
 
-async function officialPage(request: SourcePageRequest, deps: SourcePageDeps): Promise<SourcePageResponse | null> {
+async function officialPage(
+  request: SourcePageRequest, deps: SourcePageDeps, paging?: PagingContext, lookup = false,
+): Promise<SourcePageResponse | null> {
   const account = accountOf(request.id);
   if (!account) return null;
+  const limit = request.paging ? 200 : deps.page.maxOfficialItems;
   const officialRows = await deps.officialItems({
     language: request.language, levels: ["A1", "A2", "B1", "B2", "C1", "C2"], kinds: ["short", "clip"], accounts: [account],
-    followed: [], rights: [...OFFICIAL_CONFIG.inAppRightsTiers], exclude: [], userId: null, seenDays: 0, limit: deps.page.maxOfficialItems,
+    followed: [], rights: [...OFFICIAL_CONFIG.inAppRightsTiers], exclude: [], userId: null, seenDays: 0, limit,
   });
   const episodes: SourceEpisode[] = officialRows.flatMap((r) => {
     const item = pageItem(officialItemV2(deps.tree, r, 1, request.language));
@@ -343,19 +567,23 @@ async function officialPage(request: SourcePageRequest, deps: SourcePageDeps): P
   // Okiri's own pieces: discover (okiri.app) or stories (stories.okiri.app) at the learner's level.
   const pieceKind = account === "okiri" ? "discover" : account === "stories" ? "story" : null;
   let articles: FeedV2Item[] = [];
+  let complete = officialRows.length < limit;
   if (pieceKind) {
+    const pieceLimit = request.paging ? 200 : deps.page.maxArticles;
     const rows = await deps.discoverItems({
       language: request.language, level: request.level, kinds: [pieceKind], userId: null, exclude: [], interestTopics: [],
-      blockedTopics: [], seenDays: 0, seed: 0, limit: deps.page.maxArticles,
+      blockedTopics: [], seenDays: 0, seed: 0, limit: pieceLimit,
     });
     articles = rows.map((r) => pageItem(discoverItemV2(deps.tree, r, 1, request.language, request.level, deps.cfg.stats), r.source_score))
       .filter((i): i is FeedV2Item => i !== null);
     const missing = rows.filter((r) => !r.version_headline).map((r) => r.original_id).slice(0, deps.cfg.levelVersions.maxQueuePerRequest);
-    if (missing.length > 0) await deps.queueVersions(request.language, request.level, missing);
+    complete = complete && rows.length < pieceLimit && missing.length === 0;
+    if (!lookup && missing.length > 0) await deps.queueVersions(request.language, request.level, missing);
   }
   const name = OFFICIAL_CONFIG.accounts[account]?.name ?? "Okiri";
-  return buildPage(request, { name, pictureUrl: null, platform: "okiri", followerCount: null, description: null },
+  const page = buildPage(request, { name, pictureUrl: null, platform: "okiri", followerCount: null, description: null },
     mergeEpisodes(episodes, []), articles, "none", false, deps.page);
+  return paging ? await pageCatalogue(request, page, paging, deps.page, complete) : page;
 }
 
 // MARK: - POST (first play)
@@ -368,6 +596,10 @@ async function postPlay(req: Request, deps: SourcePageDeps): Promise<Response> {
     body = await req.json();
   } catch {
     return reply({ error: "body must be JSON" }, 400);
+  }
+  if (body && typeof body === "object" && ("classId" in body || "class_id" in body || "class" in body ||
+    ("scope" in body && body.scope !== "public" && body.scope !== "personal"))) {
+    return reply({ status: "unavailable" }, 403);
   }
   const parsed = parsePlayRequest(body, deps.cfg);
   if (!parsed.ok) return reply({ error: parsed.error }, 400);

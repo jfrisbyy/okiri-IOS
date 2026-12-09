@@ -117,7 +117,7 @@ separate languages, though learners will notice close words.
 
 **Orthography: the isiZulu spelling and orthography rules of the isiZulu National Language Body
 under PanSALB.** PanSALB published revised rules for isiZulu and other official languages in a
-July 2023 board notice [V: Government Gazette notice]; a 2021 guide edited by A. M. Maphumulo
+July 2023 board notice [V Government Gazette 49028 (28 July 2023), Board Notice 464 of 2023, gov.za, read 2026-12-09: it lists isiZulu among the eight languages whose rules were revised and says the rules are on pansalb.org]; a 2021 guide edited by A. M. Maphumulo
 revises the 2008 edition [V: publisher's listing]. The text of the rules was not read in this
 pass [I]. What it means for Okiri:
 - **Conjunctive writing:** concords, object markers and tense markers are written as one word with
@@ -795,13 +795,13 @@ row of `docs/curriculum/reviews/zu.md`):**
   Ansukuzonke") and **Ilanga** (https://www.ilanganews.co.za/) home-page headlines, for attested
   forms.
 - **PanSALB** board notice on revised spelling and orthography rules (July 2023):
-  https://www.gov.za/sites/default/files/gcis_document/202307/49028bn464.pdf (existence and scope
-  from search; text not read).
+  https://www.gov.za/sites/default/files/gcis_document/202307/49028bn464.pdf (read 2026-12-09: Board Notice 464 of 2023, Government Gazette 49028 of 28 July 2023, one page; it names
+  isiZulu among the languages with revised rules; the rules themselves, on pansalb.org, were not read).
 - **isiZulu Standardisation, Spelling Rules and Orthography** (2021), ed. A. M. Maphumulo, UKZN
   Press, publisher's listing (search result).
 - **CAPS** isiZulu FAL and SAL Grades 10–12 (DBE):
   https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20FET%20_%20SAL%20_%20ISIZULU%20GR%2010-12%20_%20WEB_1F13.pdf
-  (existence only).
+  (fetched 2026-12-09: the isiZulu Second Additional Language document, Grades 10-12; its content was not used).
 - **Azure Speech language support** (pronunciation assessment: 33 locales, no `zu-ZA`):
   https://learn.microsoft.com/en-us/azure/ai-services/speech-service/language-support
 - **isiZulu Second Language Learner Speech Corpus** (Indiana University, 2024; CC BY-SA 4.0):

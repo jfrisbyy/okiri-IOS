@@ -13,6 +13,11 @@ rejected: 0
 owner_findings: 1
 owner_rows: 16
 open: 0
+evidence_pass: 2026-12-09
+evidence_sources_fetched: 16
+evidence_sources_unreachable: 4
+evidence_tags_upgraded: 25
+evidence_claims_corrected: 3
 ```
 
 **What was reviewed.** `docs/curriculum/zu.md` (the map, 215 concepts after the author's 18
@@ -149,6 +154,7 @@ verify", calls 13–28).
 | O14 | What counts as a productive use for grammar (D7) | — | — | FE-21 owner defines whether a tile-order headline item is productive | Owner definition | owner |
 | O15 | bh phonation and Hindi bh (D9) | — | — | Check with the isiZulu Second Language Learner Speech Corpus audio | Not measured | owner |
 | M1 | Frequency primary licence under the standard (migration) | — | — | NCHLT's CC BY 2.5 ZA allows commercial use with attribution and has no ND term but is not in `STANDARD.md` §2.4's allowed set; FLEURS `zu_za` (CC BY 4.0, re-read 9 Dec 2026) is now the primary for the core and NCHLT a companion, pending the owner: add `cc-by-2.5` (ported) to the allowed set, accept NCHLT as a companion, or wait for the pool | The suite's licence rule; no source was dropped | owner |
+| E1 | Which Wikipedia phonology paragraphs carry citations (reviewer C, M5) | (n/a) | Reviewer C: "only the vowel paragraph [18] and the depressor paragraph carry citations" | Corrected to: only the vowel paragraph carries a citation (PHOIBLE 2.0, inventory 147); the Depressor consonants paragraph, under Prosody, has none. `phonology/zu.md` gate block fixed. | The raw wikitext of https://en.wikipedia.org/wiki/Zulu_language read 2026-12-09 has exactly one `<ref>` between the Phonology heading and Phonological processes, in the Vowels paragraph; the Depressor paragraph sits under the uncited Prosody banner. Nothing taught depends on it. | resolved |
 
 ---
 

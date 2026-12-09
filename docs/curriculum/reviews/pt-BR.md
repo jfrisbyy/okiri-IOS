@@ -15,6 +15,7 @@ evidence_sources_fetched: 14
 evidence_sources_unreachable: 2
 evidence_tags_upgraded: 11
 evidence_claims_corrected: 3
+q2_check: 5 sampled, 0 errors, upgrades stand
 ```
 
 Two independent AI reviewer passes (STANDARD.md §2.6) over the four pt-BR files: the map
@@ -148,3 +149,15 @@ listed (7 files) but not read.
 No existing [V] tag was downgraded: every [V] claim checked against a fetched source held.
 Eleven tags were upgraded (map 4, frequency 3, phonology 4); the two regional rows of the
 phonology table were upgraded only for the part the source states.
+
+## Q2 spot-check (Fable 5.1, 2026-12-09)
+
+**Q2: 5 sampled, 0 errors, upgrades stand.** Claims upgraded by the evidence pass were listed by diff of the four content files between `9c2a7075` and the branch head (17 new `[V]`/`[V-att]` tags, duplicates on one line counted separately); sample = `random.Random("Q2-pt-BR-2026-12-09").sample`, at least 10 % and at least 5. Each cited source was re-fetched by the checker itself with curl (WebFetch was not available in the session); PDFs were read with pdftotext or rendered to images; Wikipedia pages as raw wikitext. Error = the fetched text does not state the tagged claim or the cited section. Gate: at most 5 % errors.
+
+| # | file:line | tag (short) | result | what the source says |
+|---|---|---|---|---|
+| 0 | `pt-BR.md:530` | [V Tang SUBTLEX-PT-BR page, kevintang.org/code/, read 2026-1… | hold | kevintang.org/code: 61-million-word corpus of conversational Brazilian film subtitles |
+| 1 | `pt-BR.md:530` | [V, same page; corrected from "unclear" in the 2026-12-09 ev… | hold | same page: License CC BY-NC-ND 4.0 |
+| 4 | `pt-BR.md:532` | [V computed: lines are `form count`]… | hold | pt_br_full.txt re-downloaded: `form count` lines, 848,043 lines |
+| 8 | `phonology/pt-BR.md:272` | [V Wikipedia Portuguese phonology, en.wikipedia.org/wiki/Por… | hold | Portuguese phonology raw: [ɹ ~ ɻ] in São Paulo, Mato Grosso do Sul, southern Goiás, bordering Minas Gerais |
+| 11 | `frequency/pt-BR.md:40` | [V simplemma README, github.com/adbar/simplemma, read 2026-1… | hold | simplemma README: Měchura ODbL, Wikinflection CC BY 4.0, UD CC BY/BY-SA, grc/la CC BY-NC-SA; no licence for Kaikki, FreeLing, spaCy, UniMorph |

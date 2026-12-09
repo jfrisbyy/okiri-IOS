@@ -9,7 +9,7 @@ import { CONFIG } from "../_shared/config.ts";
 import { lexProblems } from "../_shared/feed_v2_contract.ts";
 import {
   bandEdgesProblems, bandForLemmaRank, commonBandCeiling, InMemoryLexicon, isRareBand, LEXICON_FLAGS, LEXICON_POS, normaliseForm,
-  wireLexFromRow,
+  normaliseWritten, wireLexFromRow,
 } from "../_shared/lexicon.ts";
 import { LexiconCache, lexiconReady } from "../_shared/lexicon_store.ts";
 import { languageRuns, XX } from "./support/synthetic_language.ts";
@@ -85,6 +85,35 @@ Deno.test("an in-memory lexicon sorts readings by share and normalises forms", (
   assertEquals(lex.readings("zz").length, 2, "a repeated reading is kept once");
   lex.markMissing(["nope"]);
   assert(lex.knows("nope") && lex.readings("nope").length === 0);
+});
+
+Deno.test("ligatures fold as the build tool stores them (œ → oe, æ → ae); the written form keeps them (audit D2)", () => {
+  assertEquals(normaliseForm("Cœur"), "coeur");
+  assertEquals(normaliseForm("ŒUF"), "oeuf");
+  assertEquals(normaliseForm("Æther"), "aether");
+  assertEquals(normaliseForm("aa‑bb"), "aa-bb", "non-breaking hyphen → -");
+  assertEquals(normaliseForm("aa‐bb"), "aa-bb", "Unicode hyphen → -");
+  assertEquals(normaliseWritten("Cœur"), "cœur", "the written form keeps the ligature (form map keys match what the learner sees)");
+  const lex = new InMemoryLexicon([{ form: "coeur", lemma_id: 7, share: 1, pos: "NOUN", band: 2, syllables: 1 }]);
+  assertEquals(lex.readings("cœur").map((r) => r.lemmaId), [7]);
+  assertEquals(lex.readings("CŒUR").map((r) => r.lemmaId), [7]);
+  assertEquals(lex.readings("coeur").map((r) => r.lemmaId), [7]);
+  // The build tool folds the same way (ios/tools/build_frequency_resource.py norm; its own test checks the cases above).
+  assert(/def norm\(s: str\) -> str:[\s\S]*?\.lower\(\)\s*\n\s*return s\.replace\("œ", "oe"\)\.replace\("æ", "ae"\)/.test(BUILD_TOOL));
+});
+
+Deno.test("the lexicon cache asks the database for the stored spelling of a ligature form", async () => {
+  const asked: string[] = [];
+  const db = {
+    rpc(_name: string, args: Record<string, unknown>) {
+      asked.push(...(args.p_forms as string[]));
+      return Promise.resolve({ data: [{ form: "coeur", lemma_id: 7, share: 1, pos: "NOUN", band: 2, syllables: 1 }], error: null });
+    },
+  };
+  const cache = new LexiconCache(db, "fr", 10);
+  await cache.ensure(["cœur", "Cœur", "coeur"]);
+  assertEquals(asked, ["coeur"]);
+  assertEquals(cache.readings("cœur").map((r) => r.lemmaId), [7]);
 });
 
 Deno.test("the lexicon cache fetches each form once, in batches, and remembers misses", async () => {

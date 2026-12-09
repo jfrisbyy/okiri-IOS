@@ -8,15 +8,22 @@
 //
 // Pipeline (vocabulary plan §2.1, build plan FE-5):
 //   1. tokens — whitespace split, edge punctuation stripped, letter case and
-//      sentence position kept, apostrophes normalised, clitics split off by
-//      the plug-in, digits classed as numbers;
-//   2. readings — a hyphen compound the lexicon lists stays whole, any other
-//      is split at its hyphens (the plug-in's joiners dropped);
+//      sentence position kept, apostrophes and Unicode hyphens normalised,
+//      clitics split off by the plug-in, digits classed as numbers; the
+//      plug-in's title abbreviations ("x." before a name) do not end a sentence;
+//   2. readings — an elided form the lexicon lists whole ("x'y") is put back
+//      together; a hyphen compound the lexicon lists stays whole, any other
+//      is split at its hyphens (the plug-in's joiners dropped); lookups use
+//      the lexicon key (`normaliseForm`: ligatures folded as the build tool does);
 //   3. names — a capitalised word inside a sentence (not after . ! ? …) is a
 //      name when it has no reading or only a rare one (CONFIG.lexicon.nameMinBand);
+//      a capitalised word right after a title abbreviation is always a name;
 //   4. choice — the reading with the largest share of the form, except that
 //      after a determiner a noun/adjective reading and after a pronoun a
 //      verb reading wins when it carries ≥ preferenceMinShare of the top share;
+//      after a pronoun, a form with an object-clitic reading (objectCliticPos)
+//      directly before a form with a verb reading is that clitic, and the verb
+//      preference carries over to the next form ("subject + object + verb");
 //   5. profile — for the PLAYED window (clips), the whole Short or an article:
 //      unique lemma ids with token counts and bands, the form map (form → the
 //      lemma it resolved to most often), band shares, words and syllables per
@@ -26,7 +33,7 @@ import { LEX_BAND_MAX } from "./feed_v2_contract.ts";
 import type { FeedLexProfile } from "./feed_v2_contract.ts";
 import type { LanguagePlugin, LexicalRules } from "./lang/plugin.ts";
 import { NEUTRAL_LEXICAL_RULES } from "./lang/plugin.ts";
-import { isRareBand, normaliseForm } from "./lexicon.ts";
+import { isRareBand, normaliseForm, normaliseWritten } from "./lexicon.ts";
 import type { FormReading, LexiconView } from "./lexicon.ts";
 import type { TranscriptSegment } from "./types.ts";
 
@@ -40,6 +47,8 @@ export interface LemmatiseConfig {
   nominalPos: readonly string[];
   verbalContextPos: readonly string[];
   verbalPos: readonly string[];
+  /** Parts of speech of an object clitic: after a pronoun and before a verb, such a reading wins (rule 4). */
+  objectCliticPos: readonly string[];
   spsMinKnownShare: number;
 }
 
@@ -53,6 +62,14 @@ export interface TextToken {
   kind: "word" | "number";
   /** First token of a sentence (start of text, or after . ! ? …). */
   sentenceInitial: boolean;
+  /**
+   * On the first piece of a word the plug-in split at its clitics ("d'accord" → "d'", "accord"):
+   * the whole word and how many pieces follow from here (this one included). The lemmatiser
+   * puts the pieces back together when the lexicon lists the whole form (rule 2).
+   */
+  elided?: { form: string; surface: string; pieces: number };
+  /** Right after a title abbreviation of the plug-in ("x. Name"): a capitalised word here is a name (rule 3). */
+  afterTitle?: boolean;
 }
 
 /** One resolved token. */
@@ -80,28 +97,42 @@ export function lexicalRules(plugin: LanguagePlugin): LexicalRules {
  */
 export function textTokens(texts: readonly string[], rules: LexicalRules): TextToken[] {
   const out: TextToken[] = [];
+  const titles = rules.titleAbbreviations ?? [];
   let atSentenceStart = true;
+  let afterTitle = false;
   for (const text of texts) {
     for (const raw of text.split(/\s+/u)) {
       if (raw === "") continue;
       const stripped = raw.replace(EDGE, "");
-      const endsSentence = SENTENCE_END.test(raw);
+      // A capitalised title abbreviation ("x." before a name) is not the end of a sentence.
+      const isTitle = stripped !== "" && UPPER_START.test(stripped) && titles.includes(normaliseWritten(stripped)) &&
+        /^[^\p{L}\p{N}]*[\p{L}]+\.?$/u.test(raw);
+      const endsSentence = !isTitle && SENTENCE_END.test(raw);
       if (stripped !== "" && HAS_WORD.test(stripped)) {
-        const lower = normaliseForm(stripped);
+        const lower = normaliseWritten(stripped);
+        const title = afterTitle ? { afterTitle: true } : {};
         if (!HAS_LETTER.test(lower)) {
-          out.push({ form: lower, surface: stripped, kind: "number", sentenceInitial: atSentenceStart });
+          out.push({ form: lower, surface: stripped, kind: "number", sentenceInitial: atSentenceStart, ...title });
         } else {
           // Clitic pieces concatenate back to the token, so the written span of each is a slice.
           const pieces = rules.splitClitics(lower);
-          let offset = 0;
+          const kept = pieces.filter((p) => p !== "").length;
+          let offset = 0, first = true;
           pieces.forEach((piece, i) => {
             const surface = stripped.slice(offset, offset + piece.length);
             offset += piece.length;
             if (piece === "") return;
-            out.push({ form: piece, surface, kind: "word", sentenceInitial: atSentenceStart && i === 0 });
+            const token: TextToken = { form: piece, surface, kind: "word", sentenceInitial: atSentenceStart && i === 0 };
+            if (first) {
+              if (kept > 1) token.elided = { form: lower, surface: stripped, pieces: kept };
+              if (afterTitle) token.afterTitle = true;
+            }
+            first = false;
+            out.push(token);
           });
         }
         atSentenceStart = false;
+        afterTitle = isTitle;
       }
       if (endsSentence) atSentenceStart = true;
     }
@@ -109,13 +140,14 @@ export function textTokens(texts: readonly string[], rules: LexicalRules): TextT
   return out;
 }
 
-/** Every distinct form a lexicon lookup needs for these tokens: whole forms and hyphen parts. */
+/** Every distinct lexicon key a lookup needs for these tokens: whole forms, whole elided forms and hyphen parts. */
 export function lookupForms(tokens: readonly TextToken[], rules: LexicalRules): string[] {
   const forms = new Set<string>();
   for (const t of tokens) {
     if (t.kind !== "word") continue;
-    forms.add(t.form);
-    if (t.form.includes("-")) for (const part of hyphenParts(t.form, rules)) forms.add(part);
+    forms.add(normaliseForm(t.form));
+    if (t.elided) forms.add(normaliseForm(t.elided.form));
+    if (t.form.includes("-")) for (const part of hyphenParts(t.form, rules)) forms.add(normaliseForm(part));
   }
   return [...forms];
 }
@@ -124,20 +156,40 @@ function hyphenParts(form: string, rules: LexicalRules): string[] {
   return form.split("-").filter((p) => p !== "" && !rules.hyphenJoiners.includes(p));
 }
 
-/** Splits word tokens the lexicon does not list whole at their hyphens (rule 2). */
+/** Puts back together the clitic pieces of a word whose whole form the lexicon lists ("d'accord"; rule 2). */
+export function joinListedElisions(tokens: readonly TextToken[], lexicon: LexiconView): TextToken[] {
+  const out: TextToken[] = [];
+  for (let i = 0; i < tokens.length; i++) {
+    const t = tokens[i];
+    const e = t.elided;
+    if (e && e.pieces > 1 && i + e.pieces <= tokens.length && lexicon.readings(e.form).length > 0) {
+      const joined: TextToken = { form: e.form, surface: e.surface, kind: "word", sentenceInitial: t.sentenceInitial };
+      if (t.afterTitle) joined.afterTitle = true;
+      out.push(joined);
+      i += e.pieces - 1;
+      continue;
+    }
+    out.push(t);
+  }
+  return out;
+}
+
+/** Splits word tokens the lexicon does not list whole at their hyphens, after joining listed elisions (rule 2). */
 export function expandCompounds(tokens: readonly TextToken[], lexicon: LexiconView, rules: LexicalRules): TextToken[] {
   const out: TextToken[] = [];
-  for (const t of tokens) {
+  for (const t of joinListedElisions(tokens, lexicon)) {
     if (t.kind !== "word" || !t.form.includes("-") || lexicon.readings(t.form).length > 0) {
       out.push(t);
       continue;
     }
     // Surfaces follow the parts in order (case of each part's own first letter).
-    const surfaces = t.surface.split(/-/u);
+    const surfaces = t.surface.split(/[-‐‑]/u);
     const forms = t.form.split("-");
     forms.forEach((part, i) => {
       if (part === "" || rules.hyphenJoiners.includes(part) || !HAS_WORD.test(part)) return;
-      out.push({ form: part, surface: surfaces[i] ?? part, kind: HAS_LETTER.test(part) ? "word" : "number", sentenceInitial: t.sentenceInitial && i === 0 });
+      const piece: TextToken = { form: part, surface: surfaces[i] ?? part, kind: HAS_LETTER.test(part) ? "word" : "number", sentenceInitial: t.sentenceInitial && i === 0 };
+      if (t.afterTitle && i === 0) piece.afterTitle = true;
+      out.push(piece);
     });
   }
   return out;
@@ -166,17 +218,53 @@ export function chooseReading(
   return best ?? top;
 }
 
+/**
+ * The object-clitic reading of a form (rule 4), or null: after a pronoun (verbalContextPos), a form
+ * whose chosen reading is not already verbal, that has an `objectCliticPos` reading carrying
+ * ≥ preferenceMinShare of its top share, and that comes directly before a form with such a verb
+ * reading, is the clitic ("on le fait": le is the object, fait the verb).
+ */
+export function objectCliticReading(
+  readings: readonly FormReading[],
+  chosen: FormReading | null,
+  previousPos: string | null,
+  nextReadings: readonly FormReading[],
+  rules: LexicalRules,
+  cfg: LemmatiseConfig,
+): FormReading | null {
+  if (!rules.contextPreference || previousPos === null || !cfg.verbalContextPos.includes(previousPos)) return null;
+  if (!chosen || cfg.verbalPos.includes(chosen.pos) || cfg.objectCliticPos.includes(chosen.pos)) return null;
+  const shareFloor = (rs: readonly FormReading[]) => Math.max(...rs.map((r) => r.share)) * cfg.preferenceMinShare;
+  if (nextReadings.length === 0) return null;
+  const nextFloor = shareFloor(nextReadings);
+  if (!nextReadings.some((r) => cfg.verbalPos.includes(r.pos) && r.share >= nextFloor)) return null;
+  const floor = shareFloor(readings);
+  let best: FormReading | null = null;
+  for (const r of readings) {
+    if (!cfg.objectCliticPos.includes(r.pos) || r.share < floor) continue;
+    if (!best || r.share > best.share || (r.share === best.share && r.lemmaId < best.lemmaId)) best = r;
+  }
+  return best;
+}
+
 /** Resolves tokens to lemmas, names, numbers and out-of-lexicon words (rules 2–4). */
 export function resolveTokens(tokens: readonly TextToken[], lexicon: LexiconView, rules: LexicalRules, cfg: LemmatiseConfig): ResolvedToken[] {
   const out: ResolvedToken[] = [];
   let previousPos: string | null = null;
-  for (const t of expandCompounds(tokens, lexicon, rules)) {
+  const expanded = expandCompounds(tokens, lexicon, rules);
+  for (let i = 0; i < expanded.length; i++) {
+    const t = expanded[i];
     if (t.kind === "number") {
       out.push({ form: t.form, kind: "number" });
       previousPos = null;
       continue;
     }
     const readings = lexicon.readings(t.form);
+    if (rules.hasCase && t.afterTitle && UPPER_START.test(t.surface)) {
+      out.push({ form: t.form, kind: "name" });
+      previousPos = null;
+      continue;
+    }
     const capitalisedInside = rules.hasCase && !t.sentenceInitial && UPPER_START.test(t.surface);
     if (capitalisedInside) {
       const commonest = readings.reduce((m, r) => Math.min(m, r.band), Number.POSITIVE_INFINITY);
@@ -186,7 +274,11 @@ export function resolveTokens(tokens: readonly TextToken[], lexicon: LexiconView
         continue;
       }
     }
-    const reading = chooseReading(readings, previousPos, rules, cfg);
+    const chosen: FormReading | null = chooseReading(readings, previousPos, rules, cfg);
+    const next = expanded[i + 1];
+    const nextReadings = next && next.kind === "word" ? lexicon.readings(next.form) : [];
+    // An object clitic reads as a pronoun, so the verb preference carries over to the next form.
+    const reading: FormReading | null = objectCliticReading(readings, chosen, previousPos, nextReadings, rules, cfg) ?? chosen;
     if (!reading) {
       out.push({ form: t.form, kind: "oov" });
       previousPos = null;

@@ -241,7 +241,7 @@ item-accuracy targets for content authors, not the rule.
 - **Form:** *Scope:* nuclear and extended family, kin terms used as address (links to `titles-and-kin-address`). *Size:* ~40 lemmas. *Entry data:* form, address use, SV variant. *Frequency band:* A1 band, ranks 1–1,000 of the folded list (`frequency/kea.md`, Targets and bands); band lemmas no theme claims go to `everyday-vocab` (review B7).
 - **Use:** *Map row:* Family and extended kin, and kin words used as respectful address.
 - **Pitfalls:** No pitfall specific to this field was recorded by the author or the two reviewers. Traps that apply to every Kriolu word field: Portuguese-cognate forms that differ in shape or meaning (`false-friends`), the optional Portuguese-leaning feminine *-a* (accepted, never required) and Portuguese-style spellings in typed answers (folded by the grader, `typing-alupec-accents`) [I].
-- **Teach and prove:** family-tree labelling; introducing family, with plural possessive *nhas* + noun for 'my children, my parents' [V AP30 ex 30-213] (see `possessive-adjectives-kea`). Content on forms tagged [I] in the map waits for review (*mai*). *Mastery evidence:* per lemma pack, recognition (meaning pick, listening) and typed recall of the form on 2 different days; no productive use required; feed: proving cards serve both.
+- **Teach and prove:** family-tree labelling; introducing family, with plural possessive *nhas* + noun for 'my children, my parents' [V AP30 ex 30-213] (see `possessive-adjectives-kea`). Content on forms tagged [I] in the map waits for review; *mai* is attested in AP30 ex 30-16 and 30-190 [V-att APiCS AP30 examples.csv, https://raw.githubusercontent.com/cldf-datasets/apics/master/cldf/examples.csv, read 2026-12-09]. *Mastery evidence:* per lemma pack, recognition (meaning pick, listening) and typed recall of the form on 2 different days; no productive use required; feed: proving cards serve both.
 - **Sources:** *Map row source:* CEFR; [I] [V-doc `docs/curriculum/kea.md`, A1 table]. *Tags carried in this entry:* [I]; [V AP30 ex 30-213].
 
 ### `food-drink-vocab`
@@ -345,7 +345,7 @@ item-accuracy targets for content authors, not the rule.
 ### `tx-dj-x-j-sounds`
 - **Form:** *Contrast:* *tx* vs *x*, *dj* vs *j*; *nh* and *lh* [V-doc AP30 F125, F128].
 - **Use:** *Map row:* The ALUPEC letters for the sounds of church (tx), judge (dj), shoe (x), measure (j), the palatal nasal (nh) and palatal l (lh).
-- **Pitfalls:** *Notes:* es lacks *x/j*; pt has *x/j* but not *tx/dj* as phonemes; read letters, not Portuguese spelling habits. *Contrast:* es (map contrast notes): `tx-dj-x-j-sounds`: the *x* and *j* sounds (as in English *shoe*, *measure*) are new. *Hard for (by native language, from the interim pronunciation notes, [I]):* es: *x* [ʃ] and *j* [ʒ]; *z* [z]; open vs closed mid vowels; nasal vowels; zh-Hans: voiced stops *b d g*; [ʒ]; codas *l, r, s*; open vs closed mid vowels; prenasals; hi: [z] and [ʒ] (Hindi has open and closed *e/o*, so that contrast should transfer [I; reviewer C]); nasal vowels transfer well; pt-BR: Kriolu final *-u, -i* are full vowels in Santiago; *t, d* before *i* stay [t d] (no Brazilian [tʃ dʒ]), while *tx, dj* are the affricates; *x* is always [ʃ]; Portuguese spelling habits (*c, ç, qu, h*, and *lh* where Santiago has *dj*, as in *fidju* [V AP30 ex 30-213]; *lh* itself is an ALUPEC letter); fr: *u* [u] vs French [y]; tx and dj; stress is lexical and often next-to-last (vowel-final words), unlike French phrase-final stress; nasal vowels close but not identical.
+- **Pitfalls:** *Notes:* es lacks *x/j*; pt has *x/j* but not *tx/dj* as phonemes; read letters, not Portuguese spelling habits. *Contrast:* es (map contrast notes): `tx-dj-x-j-sounds`: the *x* and *j* sounds (as in English *shoe*, *measure*) are new. *Hard for (by native language, from the interim pronunciation notes, [I]):* es: *x* [ʃ] and *j* [ʒ]; *z* [z]; open vs closed mid vowels; nasal vowels; zh-Hans: voiced stops *b d g*; [ʒ]; codas *l, r, s*; open vs closed mid vowels; prenasals; hi: [z] and [ʒ] (Hindi has open and closed *e/o*, so that contrast should transfer [I; reviewer C]); nasal vowels transfer well; pt-BR: Kriolu final *-u, -i* are full vowels in Santiago; *t, d* before *i* stay [t d] (no Brazilian [tʃ dʒ]), while *tx, dj* are palatal plosives [c ɟ] in AP30's analysis of Santiago and affricates only in São Vicente [V APiCS AP30 F139, F140, F145, F146, AP32 F139, F140, apics-online.info/contributions/30 and /32, read 2026-12-09]; *x* is always [ʃ]; Portuguese spelling habits (*c, ç, qu, h*, and *lh* where Santiago has *dj*, as in *fidju* [V AP30 ex 30-213]; *lh* itself is an ALUPEC letter); fr: *u* [u] vs French [y]; tx and dj; stress is lexical and often next-to-last (vowel-final words), unlike French phrase-final stress; nasal vowels close but not identical.
 - **Teach and prove:** *Scoring:* transcript-only now. *Pairs:* affricate vs fricative at the same place [I]. *Mastery evidence:* outside level-up (D8): practice only. Say it writes no proof (`FeedProving`), so nothing is certified until phoneme scoring exists; listening discrimination items may be served as practice.
 - **Sources:** *Map row source:* AP30 F125, F128 [V]; letter values [V W, secondary] [V-doc `docs/curriculum/kea.md`, A1 table]. *Tags carried in this entry:* [V-doc AP30 F125, F128]; [I].
 
@@ -359,7 +359,7 @@ item-accuracy targets for content authors, not the rule.
 ### `alupec-spelling`
 - **Form:** *Contrast:* one letter per sound; *k, s, z, x, j, tx, dj, nh, lh*; no *h, c, ç, qu* [V-doc map decision 2, W secondary].
 - **Use:** *Map row:* The official alphabet: one letter per sound, k for the k sound, s and z, x and j, tx and dj, nh and lh, no h, no c, ç or qu; stress accents where the dictionary marks them; Okiri's display spelling.
-- **Pitfalls:** No pitfall specific to this point was recorded in the interim block; the per-native-language hard contrasts are in `docs/curriculum/phonology/kea.md` (Concept notes) [I]. *Hard for (by native language, from the interim pronunciation notes, [I]):* pt-BR: Kriolu final *-u, -i* are full vowels in Santiago; *t, d* before *i* stay [t d] (no Brazilian [tʃ dʒ]), while *tx, dj* are the affricates; *x* is always [ʃ]; Portuguese spelling habits (*c, ç, qu, h*, and *lh* where Santiago has *dj*, as in *fidju* [V AP30 ex 30-213]; *lh* itself is an ALUPEC letter).
+- **Pitfalls:** No pitfall specific to this point was recorded in the interim block; the per-native-language hard contrasts are in `docs/curriculum/phonology/kea.md` (Concept notes) [I]. *Hard for (by native language, from the interim pronunciation notes, [I]):* pt-BR: Kriolu final *-u, -i* are full vowels in Santiago; *t, d* before *i* stay [t d] (no Brazilian [tʃ dʒ]), while *tx, dj* are palatal plosives [c ɟ] in AP30's analysis of Santiago and affricates only in São Vicente [V APiCS AP30 F139, F140, F145, F146, AP32 F139, F140, apics-online.info/contributions/30 and /32, read 2026-12-09]; *x* is always [ʃ]; Portuguese spelling habits (*c, ç, qu, h*, and *lh* where Santiago has *dj*, as in *fidju* [V AP30 ex 30-213]; *lh* itself is an ALUPEC letter).
 - **Teach and prove:** *Scoring:* spelling items accept accented and unaccented ALUPEC and Portuguese-style variants through the normalisation table (`frequency/kea.md`). sound-to-letter mapping card; dictation of single words. Mastery: 90% of A1 words read aloud recognisably (transcript check). *Mastery evidence:* outside level-up (D8): practice only. Say it writes no proof (`FeedProving`), so nothing is certified until phoneme scoring exists; listening discrimination items may be served as practice.
 - **Sources:** *Map row source:* ALUPEC (Decree-Law 8/2009) [V W, secondary]; rules [I] [V-doc `docs/curriculum/kea.md`, A1 table]. *Tags carried in this entry:* [V-doc map decision 2, W secondary]; [I].
 
@@ -527,11 +527,11 @@ item-accuracy targets for content authors, not the rule.
 - **Sources:** *Map row source:* AP30 F79, F80, F81 [V] [V-doc `docs/curriculum/kea.md`, A2 table]. *Tags carried in this entry:* [V-doc AP30 F79–F81].
 
 ### `time-clauses-kea`
-- **Form:** *kántu, óra ki, inkuántu, antis di, dipôs di* [V-doc AP30; *óra ki* I].
+- **Form:** *kántu, óra ki, inkuántu, antis di, dipôs di* [V-doc AP30; *óra ki* [V-att APiCS AP30 examples.csv ex 30-200, https://raw.githubusercontent.com/cldf-datasets/apics/master/cldf/examples.csv, read 2026-12-09]].
 - **Use:** when, while, before, after.
 - **Pitfalls:** pt: *quando* spelling (accepted); all: wrong TAM inside the clause.
 - **Teach and prove:** sequencing routines and stories; mastery 70%. *Mastery evidence:* recognition (pick the form or reading in a caption or gap) and typed recall (fill-blank on an authored item) on 2 different days, plus one productive use (a typed answer or correct use in a Talk/Text scene judged by `SceneJudge`); feed: proving cards for recognition and recall, a Talk/Text scene for the productive use.
-- **Sources:** *Map row source:* AP30 examples [V]; óra ki [I] [V-doc `docs/curriculum/kea.md`, A2 table]. *Tags carried in this entry:* [V-doc AP30; *óra ki* I].
+- **Sources:** *Map row source:* AP30 examples [V]; *óra ki* [V-att APiCS AP30 ex 30-200, read 2026-12-09] [V-doc `docs/curriculum/kea.md`, A2 table]. *Tags carried in this entry:* [V-doc AP30; *óra ki* V-att ex 30-200].
 
 ### `quantifiers-kea`
 - **Form:** *txeu, tudu, algun, kada, poku* [V computed, FLEURS counts today; V-doc AP30 ex 30-48, 30-106].
@@ -788,14 +788,14 @@ item-accuracy targets for content authors, not the rule.
 - **Sources:** *Map row source:* AP30 F11 [V] [V-doc `docs/curriculum/kea.md`, B1 table]. *Tags carried in this entry:* [V-doc AP30 F11].
 
 ### `necessity-and-possibility-kea`
-- **Form:** *meste, ten ki, debe, talvês* + bare verb [*ten ki* V-doc; others I; verify] *(added 9 Dec 2026)*.
+- **Form:** *meste, ten ki, debe, talvês* + bare verb [*ten ki* V-doc; *debe* [V-att APiCS AP30 examples.csv ex 30-163, https://raw.githubusercontent.com/cldf-datasets/apics/master/cldf/examples.csv, read 2026-12-09], where AP30 translates it 'must be'; *meste, talvês* I; verify] *(added 9 Dec 2026)*.
 - **Use:** need, obligation, advice, possibility; *debe* is Portuguese-leaning.
 - **Pitfalls:** pt: *precisar de* calque; en: "must" vs "have to" distinction imported.
 - **Teach and prove:** advice and problem-solving tasks; mastery 75%; content waits for verified forms. *Mastery evidence:* recognition (pick the form or reading in a caption or gap) and typed recall (fill-blank on an authored item) on 2 different days, plus one productive use (a typed answer or correct use in a Talk/Text scene judged by `SceneJudge`); feed: proving cards for recognition and recall, a Talk/Text scene for the productive use. *Blocked:* no authored items until the verification task (`reviews/kea.md` log row O1; map judgement call 17), so the concept is out of level certification until then.
 - **Sources:** *Map row source:* [I] [V-doc `docs/curriculum/kea.md`, B1 table].
 
 ### `causatives-and-labile-verbs-kea`
-- **Form:** *faze* + verb (make), *dexa* + verb (let) [I; verify]; verbs used with and without an object *(added 9 Dec 2026)*.
+- **Form:** *faze* + verb (make) [I; verify], *dexa* + verb (let) [V-att APiCS AP30 examples.csv ex 30-40, 30-48, https://raw.githubusercontent.com/cldf-datasets/apics/master/cldf/examples.csv, read 2026-12-09]; verbs used with and without an object *(added 9 Dec 2026)*.
 - **Use:** causing and allowing; "the door opened" vs "I opened the door" with one verb [I].
 - **Pitfalls:** pt: reflexive *se* (flagged as Portuguese-leaning *(judgement)*); en: "get someone to".
 - **Teach and prove:** recognition in stories; production of make and let. Mastery 70%. *Mastery evidence:* recognition (pick the form or reading in a caption or gap) and typed recall (fill-blank on an authored item) on 2 different days, plus one productive use (a typed answer or correct use in a Talk/Text scene judged by `SceneJudge`); feed: proving cards for recognition and recall, a Talk/Text scene for the productive use. *Blocked:* no authored items until the verification task (`reviews/kea.md` log row O1; map judgement call 17), so the concept is out of level certification until then.
@@ -853,7 +853,7 @@ item-accuracy targets for content authors, not the rule.
 ### `final-vowels-and-rhythm`
 - **Form:** *Contrast:* Santiago keeps unstressed final vowels; northern varieties drop them [V-doc AP30, AP32].
 - **Use:** *Map row:* Santiago speech keeps unstressed final vowels and has its own rhythm, against the vowel-dropping northern varieties.
-- **Pitfalls:** No pitfall specific to this point was recorded in the interim block; the per-native-language hard contrasts are in `docs/curriculum/phonology/kea.md` (Concept notes) [I]. *Hard for (by native language, from the interim pronunciation notes, [I]):* pt-BR: Kriolu final *-u, -i* are full vowels in Santiago; *t, d* before *i* stay [t d] (no Brazilian [tʃ dʒ]), while *tx, dj* are the affricates; *x* is always [ʃ]; Portuguese spelling habits (*c, ç, qu, h*, and *lh* where Santiago has *dj*, as in *fidju* [V AP30 ex 30-213]; *lh* itself is an ALUPEC letter).
+- **Pitfalls:** No pitfall specific to this point was recorded in the interim block; the per-native-language hard contrasts are in `docs/curriculum/phonology/kea.md` (Concept notes) [I]. *Hard for (by native language, from the interim pronunciation notes, [I]):* pt-BR: Kriolu final *-u, -i* are full vowels in Santiago; *t, d* before *i* stay [t d] (no Brazilian [tʃ dʒ]), while *tx, dj* are palatal plosives [c ɟ] in AP30's analysis of Santiago and affricates only in São Vicente [V APiCS AP30 F139, F140, F145, F146, AP32 F139, F140, apics-online.info/contributions/30 and /32, read 2026-12-09]; *x* is always [ʃ]; Portuguese spelling habits (*c, ç, qu, h*, and *lh* where Santiago has *dj*, as in *fidju* [V AP30 ex 30-213]; *lh* itself is an ALUPEC letter).
 - **Teach and prove:** *Scoring:* listening identification of variety; no production scoring. paired clips Santiago vs São Vicente. *Mastery evidence:* outside level-up (D8): practice only. Say it writes no proof (`FeedProving`), so nothing is certified until phoneme scoring exists; listening discrimination items may be served as practice.
 - **Sources:** *Map row source:* AP30, AP32 [V]; rhythm [I] [V-doc `docs/curriculum/kea.md`, B1 table]. *Tags carried in this entry:* [V-doc AP30, AP32]; [I].
 
@@ -1444,6 +1444,10 @@ Read today (9 December 2026):
 - APiCS CLDF licence: https://raw.githubusercontent.com/cldf-datasets/apics/master/LICENSE [V]
 - Leipzig Corpora Collection API corpus list: https://api.wortschatz-leipzig.de/ws/corpora/availableCorpora [V; no `kea`]
 - GitHub repository search, UniversalDependencies organisation, "UD_Cape" [V; none]
+
+Read in the evidence pass (9 December 2026):
+- APiCS Online structure dataset 30 (segment chart): https://apics-online.info/contributions/30 [V]
+- APiCS Online structure dataset 32 (segment chart): https://apics-online.info/contributions/32 [V]
 
 Read today by the resolver (9 December 2026):
 - APiCS CLDF feature values: https://raw.githubusercontent.com/cldf-datasets/apics/master/cldf/values.csv [V; AP30 F17, F19, F22, F37, F43, F59, F95, F107, F110, F123]

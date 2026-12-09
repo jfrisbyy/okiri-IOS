@@ -59,7 +59,8 @@ December 2026 from files listed at the source; [V-doc] from another Okiri docume
 | Lang 2002 dictionary (L02), Lang et al. 2012 grammar (L12) | Lemma forms by hand, if licensed | print and OPUS | n/a | copyright [I] | [I] | rejected for ranking; form checks only if licensed |
 | Leipzig Corpora Collection | none for `kea` | | | | [V] (no `kea` among the 104 corpora its API lists) | rejected (not available) |
 | Universal Dependencies | none for `kea` | | | | [V] (no matching repository) | rejected (not available) |
-| wordfreq, FrequencyWords (OpenSubtitles) | none for `kea` | | | | [I] | rejected (not available) |
+| wordfreq | none for `kea` | | | | [V wordfreq README "Sources and supported languages", https://raw.githubusercontent.com/rspeer/wordfreq/master/README.md, read 2026-12-09: `kea` is not in its supported-language table] | rejected (not available) |
+| FrequencyWords (OpenSubtitles) | none for `kea` | | | | [I] (https://github.com/hermitdave/FrequencyWords was unreachable on 2026-12-09, HTTP 403 from the agent proxy) | rejected (not available) |
 | Wikipedia, Common Voice | none for `kea` | | | | [V-doc `docs/languages/kea.md` §2] | rejected (not available) |
 | jw.org and Bible text | removed from ranking | | 505 jw.org documents in FineWeb-2 train | | [V computed] | rejected (genre; excluded) |
 

@@ -14,6 +14,11 @@ rejected: 0
 owner: 4
 blockers: 0
 open: 0
+evidence_pass: 2026-12-09
+evidence_sources_fetched: 17
+evidence_sources_unreachable: 2
+evidence_tags_upgraded: 2
+evidence_claims_corrected: 1
 ```
 
 **Status:** file 5 of 5 of the jam curriculum (`docs/languages/STANDARD.md` §2.6). Two
@@ -297,3 +302,52 @@ Both reviewers and the resolver are AI; no native speaker checked this work.
 8. ~~`adverbs-jam` added in the migration without a reviewer pass~~: checked by reviewer C after the migration (log row 12, resolved); its manner-adverb slot and no-ending claim join the [I] forms of item 5.
 9. No native, community or teacher review exists: Rastafari items, greeting norms, the grader's
    English-leniency test set and the pronunciation target set stay AI-checked only.
+
+---
+
+## Evidence pass (sources fetched)
+
+Run 2026-12-09 by an evidence reviewer (Claude, AI). Every claim in the five files that a fetched
+source covers was checked; existing `[V]` tags on those sources were re-checked and none was
+contradicted (none downgraded). The APiCS CLDF tables were fetched as files with curl through the
+agent proxy (WebFetch could not read 4 MB CSVs); the other sources with WebFetch.
+
+| # | source | URL | result | claims checked | upgraded | corrected |
+|---|---|---|---|---|---|---|
+| 1 | APiCS Online, Jamaican (contribution 8) | https://apics-online.info/contributions/8 | fetched 2026-12-09 | consonant inventory, speakers, Cassidy-JLU official system, names | 0 | 0 |
+| 2 | APiCS CLDF export (parameters, codes, values, examples) | https://github.com/cldf-datasets/apics | fetched 2026-12-09 (raw.githubusercontent.com cldf/*.csv) | F62, F118-F130, segment features 252-307, F8-F111, F311-F335 | 1 | 1 |
+| 3 | Wikipedia, Cassidy/JLU orthography | https://en.wikipedia.org/wiki/Cassidy/JLU_orthography | fetched 2026-12-09 | letter table, diphthong letters ie uo ai ou, -hn nasal rule, h by local speech | 0 | 0 |
+| 4 | Wikipedia, Jamaican Patois | https://en.wikipedia.org/wiki/Jamaican_Patois | fetched 2026-12-09 (twice) | JLU 2002, Bible 2012, continuum, fi, no/kiaan/neva, iihn; rhoticity and b-glide not mentioned | 0 | 0 |
+| 5 | CC BY-SA 4.0 legal code | https://creativecommons.org/licenses/by-sa/4.0/legalcode.en | fetched 2026-12-09 | 2(a)(1), 2(a)(5)(C), 3(a), 3(b), 1 (Share), 4, no NC term | 0 | 0 |
+| 6 | ODC-By 1.0 | https://opendatacommons.org/licenses/by/1-0/ | fetched 2026-12-09 | 3.1 commercial use, 4.2, 4.4, network interaction not conveying | 0 | 0 |
+| 7 | jamwiki dump index 20261201 | https://dumps.wikimedia.org/jamwiki/20261201/ | fetched 2026-12-09 | pages-articles.xml.bz2 listed at 934 KB (pin 957,333 bytes is consistent); page states no licence | 0 | 0 |
+| 8 | jam.wikipedia.org main page | https://jam.wikipedia.org/wiki/Main_Page | fetched 2026-12-09 | footer links CC BY-SA at creativecommons.org/licenses/by-sa/4.0/; 1,721 articles (site statistic) | 0 | 0 |
+| 9 | FineWeb-2 dataset card | https://huggingface.co/datasets/HuggingFaceFW/fineweb-2/raw/main/README.md | fetched 2026-12-09, only first 100,000 of 328,860 characters read: metadata says `license: odc-by`; no `jam_Latn` row seen | licence field only | 0 | 0 |
+| 10 | Common Crawl terms of use | https://commoncrawl.org/terms-of-use | fetched 2026-12-09 | no express commercial prohibition | 0 | 0 |
+| 11 | Storybooks Jamaica | https://global-asp.github.io/storybooks-jamaica/ | fetched 2026-12-09 | 40 stories, footer links CC BY 4.0; per-story BY-NC not visible on the landing page | 0 | 0 |
+| 12 | wordfreq README | https://github.com/rspeer/wordfreq | fetched 2026-12-09 | no `jam` among supported codes | 1 | 0 |
+| 13 | FrequencyWords | https://github.com/hermitdave/FrequencyWords | fetched 2026-12-09; page lists no language codes (content: CC-by-sa-4.0) | absence of `jam` not confirmable | 0 | 0 |
+| 14 | Leipzig corpora API | https://api.wortschatz-leipzig.de/ws/corpora/availableCorpora | fetched 2026-12-09 | 104 corpora, none `jam` | 0 | 0 |
+| 15 | UD repository search | https://api.github.com/search/repositories?q=org:UniversalDependencies+Jamaican | fetched 2026-12-09 | total_count 0 | 0 | 0 |
+| 16 | ElevenLabs models | https://elevenlabs.io/docs/overview/models | fetched 2026-12-09 | Jamaican Creole listed for Eleven v4 and v4 Turbo only | 0 | 0 |
+| 17 | MMS-1b-all model card | https://huggingface.co/facebook/mms-1b-all | fetched 2026-12-09 | CC-BY-NC 4.0; `jam` supported | 0 | 0 |
+| 18 | Jamaican Language Unit (UWI Mona) | https://www.mona.uwi.edu/jlu/ and https://www.mona.uwi.edu/dllp/jlu/ | unreachable: HTTP 404 on both | none | 0 | 0 |
+| 19 | Printed references (Cassidy & Le Page 1967, Bailey 1966, Patrick 1999, Durrleman-Tame 2008, JLU 2009) | none (no URL) | unreachable: books, not fetched | none | 0 | 0 |
+
+Totals: 17 fetched, 2 unreachable (rows 18-19); rows 13 and 9 were fetched but only partly cover
+the claim. The files hold about 430 `[I]` tags; the remainder are forms, senses, norms and
+literature that none of these sources states, and were left `[I]`.
+
+### Corrections and downgrades
+
+| # | file | concept or section | before | after | source |
+|---|---|---|---|---|---|
+| 1 | `phonology/jam.md` | Inventory, Vowels | "APiCS has no diphthong features, so their IPA values are not given here [I]" | APiCS has diphthong features (parameters 295-307) but codes none of them for Jamaican; tagged [V] | APiCS CLDF `parameters.csv`, `values.csv` (language 8), read 2026-12-09 |
+
+Upgrades (not corrections): `docs/curriculum/jam.md` G3 "no pro-drop in finite clauses" now
+`[V]` on AP8 F62 "Obligatory pronoun words"; `frequency/jam.md` source table, wordfreq has no
+`jam` list now `[V]` (FrequencyWords stays `[I]`). `notes/jam.md` open question 7 now records that
+Wikipedia, re-read today, says nothing on rhoticity or the *b*-glide (both stay `[I]`). Note for
+the owner: the Wikipedia "Jamaican Patois" palatalisation example is *guard*, not the *can't*,
+*girl*, *cart* classes the files tag `[V 8 Dec, W]`; not changed, since the article does describe
+palatalisation.

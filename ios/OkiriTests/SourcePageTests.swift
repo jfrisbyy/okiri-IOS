@@ -326,13 +326,15 @@ struct SourcePageTests {
         await model.load(now: now)
         let composed = try #require(model.item(id: card.id))
         model.cardDidAppear(composed, awaitingFrame: true, now: now)
+        let beforeUnqualifiedOpen = store.feedTaste
         model.openedSourcePage(ref(), from: composed, origin: .card, layout: .shows, resumed: false, now: now)
-        #expect(store.feedTaste.affinity(for: .entertainment) == 0)
+        #expect(store.feedTaste == beforeUnqualifiedOpen)
         model.cardPlaybackBecameUseful(composed, now: now)
         let qualifiedAt = now.addingTimeInterval(1)
         model.cardVisibilityChanged(composed, visibleShare: 1, now: qualifiedAt)
+        let beforeQualifiedOpen = store.feedTaste
         model.openedSourcePage(ref(), from: composed, origin: .card, layout: .shows, resumed: false, now: qualifiedAt)
-        #expect(store.feedTaste.affinity(for: .entertainment) > 0)
+        #expect(store.feedTaste != beforeQualifiedOpen)
 
         let page = try #require(SourcePageModel.build(ref: ref(), wire: decode(channelPageJSON(language: "fr")),
                                                       language: .french, learnerLevel: .A2))

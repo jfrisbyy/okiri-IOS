@@ -54,6 +54,8 @@ The Kids target has **no package dependencies** (the lint checks the project fil
 | `KidsMastery.swift` | Per-word evidence → state (new / seen / practising / proven). Proven = correct recognition AND correct recall on ≥ 2 distinct days. Due ordering for the composer |
 | `AdventureComposer.swift` | Deterministic (profile + day seed) Today's adventure: band recipe, words due first, new words capped, a rhyme, a sleep ending. No taste ranking |
 | `KidsGames.swift` | Pure round builders/state machines: listen-and-tap rounds, memory-match deck, sentence blocks, teach-the-fox, sing-along drop-outs, home hunt prompts |
+| `KidsColouring.swift` | Colouring pages (4–9, practice): our own pages, region → pack word, which pages a pack/band can play, palette from the pack's colour words; drawing is in `Views/Games/ColouringView.swift` |
+| `KidsSimonSays.swift` | Simon says (4–9, practice): rounds from the pack's optional `commands`, else body words in the pack; no lives, no timer, a wrong tap is a giggle |
 | `KidsSpeechMatcher.swift` | Lenient closed-set match of an on-device transcript to the expected answer(s); never a score |
 | `KidsSession.swift` | Session state machine: start → steps → sleep; time used; limit / quiet hours → sleep; extra play |
 | `KidsTimeLimits.swift` | Parent controls: daily minutes by band, quiet hours, extra play, mic, guided talk, bedtime |

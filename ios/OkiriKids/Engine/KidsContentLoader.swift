@@ -12,10 +12,12 @@
 //    from a cited page, so they also need its URL;
 //  - no empty text: words, rhyme lines, sentences, fox lines;
 //  - band fit: a rhyme's key words exist; sentences are 7+;
-//  - sentence blocks rebuild the sentence exactly (whitespace aside).
+//  - sentence blocks rebuild the sentence exactly (whitespace aside);
+//  - Simon says commands (optional): unique ids, text, a source, words that exist in the pack, and a
+//    band where Simon says plays (4–6 or 7–9).
 //
 //  `warnings` lists what is safe but worth fixing in the content build: a key word whose band is
-//  older than its rhyme's. It never blocks a pack, because `fitting(_:)` already drops such a word
+//  older than its rhyme's (or than its command's). It never blocks a pack, because `fitting(_:)` already drops such a word
 //  for a younger child (that child's sing-along simply has no drop-out on it).
 //
 
@@ -34,6 +36,9 @@ nonisolated enum KidsContentIssue: Hashable, Sendable {
     case keyWordTooOld(rhymeId: String, wordId: String)
     case sentenceTooYoung(id: String)
     case blocksDoNotRebuild(id: String)
+    case unknownCommandWord(commandId: String, wordId: String)
+    case commandBandNotPlayable(id: String)
+    case commandWordTooOld(commandId: String, wordId: String)
 }
 
 nonisolated enum KidsContentError: Error, Hashable, Sendable {
@@ -74,6 +79,7 @@ nonisolated enum KidsContentLoader {
         // Unique ids across the whole pack.
         var seen = Set<String>()
         let allIds = pack.words.map(\.id) + pack.rhymes.map(\.id) + pack.sentences.map(\.id) + pack.foxLines.map(\.id)
+            + pack.commands.map(\.id)
         for id in allIds where !seen.insert(id).inserted {
             issues.append(.duplicateId(id))
         }
@@ -109,18 +115,36 @@ nonisolated enum KidsContentLoader {
         for f in pack.foxLines where isBlank(f.text) {
             issues.append(.emptyText(id: f.id))
         }
+
+        for c in pack.commands {
+            if isBlank(c.target) || isBlank(c.english) { issues.append(.emptyText(id: c.id)) }
+            if !hasSource(c.source) { issues.append(.missingSource(id: c.id)) }
+            if !KidsTuning.allowedActivities(c.minBand).contains(.simonSays) {
+                issues.append(.commandBandNotPlayable(id: c.id))
+            }
+            for w in c.words where wordsById[w] == nil {
+                issues.append(.unknownCommandWord(commandId: c.id, wordId: w))
+            }
+        }
         return issues
     }
 
     /// Non-blocking notes for the content build (see the header).
     static func warnings(_ pack: KidsContentPack) -> [KidsContentIssue] {
         let wordsById = Dictionary(pack.words.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
-        return pack.rhymes.flatMap { r in
+        let rhymes = pack.rhymes.flatMap { r in
             r.keyWords.compactMap { k -> KidsContentIssue? in
                 guard let w = wordsById[k], w.minBand > r.minBand else { return nil }
                 return .keyWordTooOld(rhymeId: r.id, wordId: k)
             }
         }
+        let commands = pack.commands.flatMap { c in
+            c.words.compactMap { k -> KidsContentIssue? in
+                guard let w = wordsById[k], w.minBand > c.minBand else { return nil }
+                return .commandWordTooOld(commandId: c.id, wordId: k)
+            }
+        }
+        return rhymes + commands
     }
 
     /// The blocks, joined, are the sentence (whitespace is ignored: French puts spaces before "?").
@@ -145,9 +169,10 @@ nonisolated extension KidsContentPack {
     func rhyme(id: String) -> KidsRhyme? { rhymes.first { $0.id == id } }
     func sentence(id: String) -> KidsSentence? { sentences.first { $0.id == id } }
     func foxLine(id: String) -> KidsFoxLine? { foxLines.first { $0.id == id } }
+    func command(id: String) -> KidsCommand? { commands.first { $0.id == id } }
 
-    /// Only what suits a child in `band` (`minBand <= band`), in pack order. Rhymes keep only the
-    /// key words that remain.
+    /// Only what suits a child in `band` (`minBand <= band`), in pack order. Rhymes and commands keep
+    /// only the words that remain.
     func fitting(_ band: KidsAgeBand) -> KidsContentPack {
         var p = self
         p.words = words.filter { $0.minBand <= band }
@@ -158,6 +183,11 @@ nonisolated extension KidsContentPack {
             return r
         }
         p.sentences = sentences.filter { $0.minBand <= band }
+        p.commands = commands.filter { $0.minBand <= band }.map { c in
+            var c = c
+            c.words = c.words.filter { kept.contains($0) }
+            return c
+        }
         return p
     }
 }

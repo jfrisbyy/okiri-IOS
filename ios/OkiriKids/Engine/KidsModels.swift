@@ -103,6 +103,36 @@ nonisolated struct KidsContentPack: Codable, Sendable {
     var rhymes: [KidsRhyme]
     var sentences: [KidsSentence]
     var foxLines: [KidsFoxLine]
+    /// Simon says commands (optional in the JSON; a pack without them decodes to []).
+    var commands: [KidsCommand] = []
+}
+
+/// A Simon says command ("Touch your nose."), copied from checked content like a sentence. The fox
+/// says `target` with its own audio; `words` are pack word ids it acts on (their pictures are shown).
+nonisolated struct KidsCommand: Codable, Hashable, Identifiable, Sendable {
+    var id: String              // e.g. "fr.command.touche-ton-nez"
+    var target: String          // verbatim from the checked source
+    var english: String
+    var minBand: KidsAgeBand
+    var words: [String]         // KidsWord ids (e.g. the body part)
+    var audio: String?
+    var source: KidsSource
+}
+
+nonisolated extension KidsContentPack {
+    /// Decodes `commands` with a default of [] so packs built before Simon says still load.
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        schemaVersion = try c.decode(Int.self, forKey: .schemaVersion)
+        language = try c.decode(String.self, forKey: .language)
+        languageName = try c.decode(String.self, forKey: .languageName)
+        packVersion = try c.decode(String.self, forKey: .packVersion)
+        words = try c.decode([KidsWord].self, forKey: .words)
+        rhymes = try c.decode([KidsRhyme].self, forKey: .rhymes)
+        sentences = try c.decode([KidsSentence].self, forKey: .sentences)
+        foxLines = try c.decode([KidsFoxLine].self, forKey: .foxLines)
+        commands = try c.decodeIfPresent([KidsCommand].self, forKey: .commands) ?? []
+    }
 }
 
 // MARK: - Profiles
@@ -124,7 +154,7 @@ nonisolated enum KidsAvatars {
 
 // MARK: - Activities
 
-/// The mini games and players (spec §5.5). v1 ships the first eight.
+/// The mini games and players (spec §5.5). v1 ships the first eight; colouring and Simon says follow.
 nonisolated enum KidsActivityKind: String, Codable, CaseIterable, Sendable {
     case listenAndTap       // hear a word, tap its picture (2–4)
     case memoryMatch        // flip pairs: picture ↔ word / sound
@@ -134,12 +164,14 @@ nonisolated enum KidsActivityKind: String, Codable, CaseIterable, Sendable {
     case listenAndRepeat    // hear it, say it (on-device, lenient); tap fallback
     case homeHunt           // "find something red!" → "Found it!" (no camera)
     case story              // a short tale read aloud with highlighted lines
+    case colouring          // colour a page; each part and colour is named aloud (4–9, practice)
+    case simonSays          // the fox says an action; the child does it and taps "Done!" (4–9, practice)
 
     /// Practice-only games never count as proof (spec §5.5).
     var isProof: Bool {
         switch self {
         case .listenAndTap, .memoryMatch, .teachTheFox, .sentenceBlocks, .listenAndRepeat: return true
-        case .singAlong, .homeHunt, .story: return false
+        case .singAlong, .homeHunt, .story, .colouring, .simonSays: return false
         }
     }
 }
@@ -151,6 +183,8 @@ nonisolated struct AdventureStep: Codable, Hashable, Identifiable, Sendable {
     var wordIds: [String]       // the words this step practises (may be empty for a story)
     var rhymeId: String?
     var sentenceId: String?
+    var pageId: String? = nil           // colouring: the page (KidsColouring.pages)
+    var commandIds: [String]? = nil     // Simon says: pack commands (nil/empty → body-word rounds)
 }
 
 /// Today's adventure (spec §5.4): a finished path of 6–10 steps, then the fox sleeps.

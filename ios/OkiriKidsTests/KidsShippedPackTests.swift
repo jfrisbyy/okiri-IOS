@@ -69,6 +69,11 @@ struct KidsShippedPackTests {
                         case .homeHunt:
                             let w = try #require(KidsGames.words(of: step, in: pack).first)
                             #expect(KidsGames.homeHunt(word: w) != nil)
+                        case .colouring:
+                            let game = try #require(KidsColouring.game(step: step, pack: pack, band: band))
+                            #expect(game.palette.count >= KidsTuning.colouringMinPalette)
+                        case .simonSays:
+                            #expect(!KidsGames.simonSaysRounds(step: step, pack: pack, band: band, seed: seed).isEmpty)
                         }
                         session.completeCurrentStep(at: KidsFixtures.now, calendar: cal)
                     }

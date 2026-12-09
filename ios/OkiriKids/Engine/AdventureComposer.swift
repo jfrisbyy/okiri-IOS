@@ -14,6 +14,8 @@
 //    of the fitting words when short. No taste ranking anywhere.
 //  - One rhyme: a sing-along step whenever the pack has a song/rhyme fitting the band.
 //  - A step the pack can't fill (no tale, sentence, colour word) falls back (KidsTuning.fallback).
+//  - The practice slot (KidsTuning.practiceSlot) rotates by day through home hunt, Simon says and
+//    colouring (KidsTuning.practiceRotation); colouring and Simon says fall back to home hunt.
 //
 //  Also home to the engine's seeded randomness (`KidsSeed`, `SplitMix64`), shared by the games and
 //  the parental gate. Never `hashValue` (it changes every launch) and never the system generator
@@ -95,10 +97,18 @@ nonisolated enum AdventureComposer {
         let colours = content.words.filter { $0.category == KidsTuning.homeHuntCategory }
         let colourWord = colours.first { w in words.contains(where: { $0.id == w.id }) }
             ?? (colours.isEmpty ? nil : colours[Int(rng.next() % UInt64(colours.count))])
+        // Colouring and Simon says (drawn after the draws above, so those never change).
+        let pages = KidsColouring.playablePages(pack: content, band: band)
+        let page = pages.isEmpty ? nil : pages[Int(rng.next() % UInt64(pages.count))]
+        let paletteSeed = rng.next()
+        let palette = page.map { KidsColouring.palette(for: $0, pack: content, band: band, seed: paletteSeed) } ?? []
+        let simon = KidsGames.simonSaysPlan(pack: content, band: band, rng: &rng)
+        let todaysPractice = practiceGame(day: day)
 
         // 1. The recipe, with parent controls applied.
         var kinds = KidsTuning.recipe(band).map { kind -> KidsActivityKind in
-            (kind == .listenAndRepeat && !controls.microphoneAllowed) ? KidsTuning.micOffReplacement(band) : kind
+            if kind == KidsTuning.practiceSlot { return todaysPractice }
+            return (kind == .listenAndRepeat && !controls.microphoneAllowed) ? KidsTuning.micOffReplacement(band) : kind
         }
         // 2. Fill each slot, falling back where the pack has nothing for it.
         var steps: [AdventureStep] = []
@@ -109,7 +119,9 @@ nonisolated enum AdventureComposer {
             var kind = kinds[index]
             for _ in 0..<4 {     // fallbacks never chain more than a few times
                 if canFill(kind, band: band, controls: controls, words: words, song: usedSong ? nil : song, tale: tale,
-                           sentencesLeft: sentences.count - sentenceCursor, colourWord: colourWord) { break }
+                           sentencesLeft: sentences.count - sentenceCursor, colourWord: colourWord,
+                           hasPage: page != nil && palette.count >= KidsTuning.colouringMinPalette,
+                           hasSimon: !simon.isEmpty) { break }
                 kind = KidsTuning.fallback(for: kind)
             }
             kinds[index] = kind
@@ -134,6 +146,13 @@ nonisolated enum AdventureComposer {
                 sentenceCursor += 1
             case .homeHunt:
                 step.wordIds = colourWord.map { [$0.id] } ?? []
+            case .colouring:
+                step.pageId = page?.id
+                let objects = page.flatMap { KidsColouring.objectWords($0, pack: content, band: band) } ?? []
+                step.wordIds = palette.map(\.id) + objects.map(\.id)
+            case .simonSays:
+                step.commandIds = simon.commandIds.isEmpty ? nil : simon.commandIds
+                step.wordIds = simon.wordIds
             }
             steps.append(step)
         }
@@ -158,7 +177,8 @@ nonisolated enum AdventureComposer {
     }
 
     private static func canFill(_ kind: KidsActivityKind, band: KidsAgeBand, controls: KidsControls, words: [KidsWord],
-                                song: KidsRhyme?, tale: KidsRhyme?, sentencesLeft: Int, colourWord: KidsWord?) -> Bool {
+                                song: KidsRhyme?, tale: KidsRhyme?, sentencesLeft: Int, colourWord: KidsWord?,
+                                hasPage: Bool, hasSimon: Bool) -> Bool {
         guard KidsTuning.allowedActivities(band).contains(kind) else { return false }
         switch kind {
         case .listenAndTap, .teachTheFox: return !words.isEmpty
@@ -168,7 +188,31 @@ nonisolated enum AdventureComposer {
         case .story: return tale != nil
         case .sentenceBlocks: return sentencesLeft > 0
         case .homeHunt: return colourWord != nil
+        case .colouring: return hasPage
+        case .simonSays: return hasSimon
         }
+    }
+
+    /// The game the practice slot becomes on `day` ("yyyy-MM-dd"): KidsTuning.practiceRotation in
+    /// turn by the day's number, the same for everyone on that day. An unreadable day gets the first.
+    static func practiceGame(day: String) -> KidsActivityKind {
+        let rotation = KidsTuning.practiceRotation
+        guard !rotation.isEmpty else { return KidsTuning.practiceSlot }
+        let n = dayNumber(day) ?? 0
+        return rotation[((n % rotation.count) + rotation.count) % rotation.count]
+    }
+
+    /// Days since 1970-01-01 for a "yyyy-MM-dd" key (proleptic Gregorian, no calendar or time zone).
+    static func dayNumber(_ day: String) -> Int? {
+        let parts = day.split(separator: "-").map { Int($0) }
+        guard parts.count == 3, let year = parts[0], let m = parts[1], let d = parts[2],
+              (1...12).contains(m), (1...31).contains(d) else { return nil }
+        let y = m <= 2 ? year - 1 : year
+        let era = (y >= 0 ? y : y - 399) / 400
+        let yoe = y - era * 400
+        let doy = (153 * ((m + 9) % 12) + 2) / 5 + d - 1
+        let doe = yoe * 365 + yoe / 4 - yoe / 100 + doy
+        return era * 146_097 + doe - 719_468
     }
 
     /// The next `count` words, wrapping round the adventure's word list.

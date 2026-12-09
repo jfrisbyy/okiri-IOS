@@ -1,9 +1,20 @@
 {
+  "commands": [],
   "foxLines": [
+    {
+      "audio": null,
+      "id": "colouring.done",
+      "text": "What a beautiful picture! You made it."
+    },
     {
       "audio": null,
       "id": "hello.1",
       "text": "Hello, friend! Ready for today's adventure?"
+    },
+    {
+      "audio": null,
+      "id": "intro.colouring",
+      "text": "Let's colour a picture! Pick a colour, then tap a part."
     },
     {
       "audio": null,
@@ -29,6 +40,11 @@
       "audio": null,
       "id": "intro.sentenceBlocks",
       "text": "Let's build a sentence, one block at a time."
+    },
+    {
+      "audio": null,
+      "id": "intro.simonSays",
+      "text": "Let's play Simon says! Listen, then show me with your body."
     },
     {
       "audio": null,
@@ -79,6 +95,21 @@
       "audio": null,
       "id": "praise.7",
       "text": "You found it! Well done."
+    },
+    {
+      "audio": null,
+      "id": "simon.giggle",
+      "text": "Hee hee! So wiggly! Here comes the next one."
+    },
+    {
+      "audio": null,
+      "id": "simon.says",
+      "text": "Simon says…"
+    },
+    {
+      "audio": null,
+      "id": "simon.which",
+      "text": "Which one did you touch?"
     },
     {
       "audio": null,

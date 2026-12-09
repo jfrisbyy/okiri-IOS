@@ -320,10 +320,14 @@ export class FamilyConsent {
     request: Omit<DeviceGateScope, "action"> & { action: string },
     credential: { kind: "code" | "qr"; value: string },
     gateProofId: string,
+    expectedParentUserId?: string,
   ) {
     const { profileId, workspaceId, deviceId, action } = request;
     return this.decide(profileId, async (tx) => {
       if (action !== KIDS_FAMILY_DEVICE_ACTION || !deviceId) return deny("invalid_device_link");
+      if (expectedParentUserId !== undefined && kidsFamily(tx.state, workspaceId)?.parentUserId !== expectedParentUserId) {
+        return deny("scope_not_found");
+      }
       const missing = familyDenial(tx.state, workspaceId, this.deps.allowSyntheticConfirmation);
       if (missing) return deny(missing);
       const now = this.deps.now().getTime();
@@ -363,20 +367,34 @@ export class FamilyConsent {
 
   /** Returns the current Kids-home authorization generation for a verified parent and exact profile. */
   parentGrant(profileId: string, workspaceId: string, parentUserId: string) {
+    return this.homeGrant(profileId, workspaceId, { parentUserId });
+  }
+
+  /** A verified device gets Kids-home authority only for the linked profile. */
+  deviceGrant(profileId: string, workspaceId: string, deviceId: string) {
+    return this.homeGrant(profileId, workspaceId, { deviceId });
+  }
+
+  private homeGrant(profileId: string, workspaceId: string, actor: { parentUserId: string } | { deviceId: string }) {
     return this.deps.store.transact(profileId, ({ state }) => {
-      if (kidsFamily(state, workspaceId)?.parentUserId !== parentUserId) return null;
+      const family = kidsFamily(state, workspaceId);
+      if (!family || ("parentUserId" in actor && family.parentUserId !== actor.parentUserId)) return null;
       const { kidsAgeBand } = state;
       if (!kidsAgeBand || (kidsAgeBand === "13-17") !== (state.ageTier === "teen")) return null;
       const allowSynthetic = this.deps.allowSyntheticConfirmation;
       if (familyDenial(state, workspaceId, allowSynthetic)) return null;
-      const device = state.devices.find((binding) => binding.workspaceId === workspaceId);
+      const device = state.devices.find((binding) =>
+        binding.workspaceId === workspaceId && (!("deviceId" in actor) || binding.deviceId === actor.deviceId)
+      );
       if (!device) return null;
       const teen = currentReceipt(state, "teen_acceptance", workspaceId, state.learnerUserId);
-      const parent = currentReceipt(state, "parental_consent", workspaceId, parentUserId, allowSynthetic);
+      const parent = currentReceipt(state, "parental_consent", workspaceId, family.parentUserId, allowSynthetic);
       const effectiveAt = [device.linkedAt, teen?.grantedAt ?? "", parent?.grantedAt ?? ""].sort().at(-1)!;
       return {
         profileId,
         workspaceId,
+        learnerUserId: state.learnerUserId,
+        parentUserId: family.parentUserId,
         ageBand: kidsAgeBand,
         version: JSON.stringify([device.bindingId, teen?.id, parent?.id, kidsAgeBand]),
         effectiveAt,

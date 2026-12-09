@@ -6,6 +6,8 @@ export interface FamilyConsentHttpDeps {
   consent: FamilyConsent;
   // Verify account or pre-link device credentials. Never take actor IDs from a request body.
   authenticate(req: Request): Promise<Actor | null>;
+  // Read the current Main pointer for this exact scope. A removing or retired seat returns null.
+  activeChildSeat(scope: { profileId: string; workspaceId: string }): Promise<{ parentUserId: string } | null>;
 }
 
 function response(status: number, value: unknown): Response {
@@ -55,13 +57,19 @@ export async function handleFamilyConsent(req: Request, deps: FamilyConsentHttpD
         (credentialKind !== "code" && credentialKind !== "qr") ||
         (credentialKind === "code" && !/^\d{6}$/.test(credentialValue))
       ) return error(400, "invalid_request");
-      return decision(
-        await deps.consent.redeemDeviceLink(
-          { profileId, workspaceId, deviceId: actor.deviceId, action: deviceAction },
-          { kind: credentialKind, value: credentialValue },
-          proofId,
-        ),
+      const scope = { profileId, workspaceId };
+      const seat = await deps.activeChildSeat(scope);
+      if (!seat) return error(403, "scope_not_found");
+      const result = await deps.consent.redeemDeviceLink(
+        { ...scope, deviceId: actor.deviceId, action: deviceAction },
+        { kind: credentialKind, value: credentialValue },
+        proofId,
+        seat.parentUserId,
       );
+      if (result.ok && (await deps.activeChildSeat(scope))?.parentUserId !== seat.parentUserId) {
+        return error(403, "scope_not_found");
+      }
+      return decision(result);
     }
 
     if (actor.kind !== "user") return error(403, "user_required");
@@ -78,8 +86,15 @@ export async function handleFamilyConsent(req: Request, deps: FamilyConsentHttpD
       case "authorize_school":
         if (typeof noticeVersion !== "number") return error(400, "invalid_request");
         return decision(await deps.consent.authorizeSchool(profileId, workspaceId, user, noticeVersion));
-      case "issue_device_link":
-        return decision(await deps.consent.issueDeviceLink(profileId, workspaceId, user));
+      case "issue_device_link": {
+        const scope = { profileId, workspaceId };
+        if ((await deps.activeChildSeat(scope))?.parentUserId !== user) return error(403, "scope_not_found");
+        const result = await deps.consent.issueDeviceLink(profileId, workspaceId, user);
+        if (result.ok && (await deps.activeChildSeat(scope))?.parentUserId !== user) {
+          return error(403, "scope_not_found");
+        }
+        return decision(result);
+      }
       case "withdraw_teen_visibility":
         return decision(await deps.consent.withdrawTeenVisibility(profileId, workspaceId, user));
       case "withdraw_school":

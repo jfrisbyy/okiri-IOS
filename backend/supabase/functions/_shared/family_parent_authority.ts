@@ -21,7 +21,11 @@ export function familyParentAuthority(deps: ParentAuthorityDeps) {
       const grant = await deps.consent.parentGrant(scope.profileId, scope.workspaceId, session.userId);
       if (!grant || !await deps.hasActiveChildSeat(session.userId, scope)) return null;
       return {
-        ...grant,
+        workspaceId: grant.workspaceId,
+        profileId: grant.profileId,
+        ageBand: grant.ageBand,
+        version: grant.version,
+        effectiveAt: grant.effectiveAt,
         actorId: session.userId,
         role: "parent" as const,
         channel: "kids-home" as const,

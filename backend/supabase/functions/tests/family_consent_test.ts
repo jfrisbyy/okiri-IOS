@@ -365,6 +365,9 @@ Deno.test("family consent HTTP journey verifies the teen, parent and device sepa
   const consent = world.service(true);
   const users = new Map([["parent-session", PARENT], ["teen-session", TEEN], ["school-session", OFFICIAL]]);
   const deviceId = "verified-device";
+  let mainParentId: string | null = null;
+  const activeChildSeat: FamilyConsentHttpDeps["activeChildSeat"] = ({ profileId, workspaceId }) =>
+    Promise.resolve(profileId === PROFILE && workspaceId === FAMILY && mainParentId ? { parentUserId: mainParentId } : null);
   const authenticate: FamilyConsentHttpDeps["authenticate"] = (req) => {
     const credential = req.headers.get("authorization") ?? "";
     const userId = users.get(credential);
@@ -379,7 +382,7 @@ Deno.test("family consent HTTP journey verifies the teen, parent and device sepa
         headers: { authorization },
         body: JSON.stringify({ v: 1, action, profileId: PROFILE, workspaceId, ...payload }),
       }),
-      { authenticate, consent },
+      { authenticate, consent, activeChildSeat },
     );
     assertEquals(result.headers.get("cache-control"), "no-store");
     return { status: result.status, body: await result.json() };
@@ -406,7 +409,7 @@ Deno.test("family consent HTTP journey verifies the teen, parent and device sepa
     200,
   );
   assertEquals(await consent.hasFamilyConsent(PROFILE, FAMILY, PARENT), false);
-  assertEquals((await request("parent-session", "issue_device_link")).body.error, "parental_consent_required");
+  assertEquals((await request("parent-session", "issue_device_link")).body.error, "scope_not_found");
   assertEquals(
     (await request("parent-session", "confirm_parent", {
       noticeVersion: NOTICE.parental_consent,
@@ -418,6 +421,8 @@ Deno.test("family consent HTTP journey verifies the teen, parent and device sepa
   assertEquals(await consent.hasFamilyConsent(PROFILE, SCHOOL, PARENT), false);
   assertEquals(await consent.hasFamilyConsent(PROFILE, FAMILY, OFFICIAL), false);
 
+  assertEquals((await request("parent-session", "issue_device_link")).body.error, "scope_not_found");
+  mainParentId = PARENT;
   const issued = await request("parent-session", "issue_device_link");
   assertEquals(issued.status, 200);
   const payload = {
@@ -429,12 +434,30 @@ Deno.test("family consent HTTP journey verifies the teen, parent and device sepa
   };
   assertEquals((await request("parent-session", "redeem_device_link", payload)).body.error, "device_required");
   assertEquals((await request("device-session", "redeem_device_link", payload)).body.error, "parental_gate_required");
+  assertEquals(await consent.deviceGrant(PROFILE, FAMILY, deviceId), null);
+  mainParentId = OFFICIAL;
+  assertEquals(
+    (await request("device-session", "redeem_device_link", { ...payload, proofId: world.gateProof(deviceId) })).body.error,
+    "scope_not_found",
+  );
+  mainParentId = null;
+  assertEquals(
+    (await request("device-session", "redeem_device_link", { ...payload, proofId: world.gateProof(deviceId) })).body.error,
+    "scope_not_found",
+  );
+  assertEquals((await request("parent-session", "issue_device_link")).body.error, "scope_not_found");
+  assertEquals(await consent.hasFamilyConsent(PROFILE, FAMILY, PARENT), true);
+  mainParentId = PARENT;
   const linked = await request("device-session", "redeem_device_link", { ...payload, proofId: world.gateProof(deviceId) });
   assertEquals(linked.status, 200);
   assertEquals(linked.body.result.deviceId, deviceId);
+  assertEquals((await consent.deviceGrant(PROFILE, FAMILY, deviceId))?.learnerUserId, TEEN);
+  assertEquals(await consent.deviceGrant(PROFILE, FAMILY, "body-only-device"), null);
+  assertEquals(await consent.deviceGrant(PROFILE, SCHOOL, deviceId), null);
   assertEquals((await request("school-session", "authorize_school", { noticeVersion: NOTICE.school_authorization }, SCHOOL)).status, 200);
   assertEquals((await request("parent-session", "withdraw_teen_visibility")).status, 403);
   assertEquals((await request("teen-session", "withdraw_teen_visibility")).status, 200);
+  assertEquals(await consent.deviceGrant(PROFILE, FAMILY, deviceId), null);
   assertEquals(await consent.hasFamilyConsent(PROFILE, FAMILY, PARENT), false);
   assertEquals(await consent.grants(PROFILE), { profileId: PROFILE, ageTier: "teen", family: null, school: [{ workspaceId: SCHOOL }] });
 });

@@ -24,6 +24,9 @@ merging, keep both files' lines (this section is Kids-only). Newest line last. T
 - ~22:15 · Parent area (58e1882) and child screens (84795a5). Lint 0 problems; swiftc -parse clean. The
   real Xcode compile runs in `.github/workflows/kids-build.yml` (macos-26, on pushes to this branch).
 
+- ~22:50 · Xcode build green on macos-26: OkiriKids compiles, 102/102 tests on the simulator, Okiri still
+  builds. HANDOVER below.
+
 ## HANDOVER claude/p24-kids: Okiri Kids v1 (session 10)
 
 **What it is.** A second iOS app target, `OkiriKids`, in `ios/Okiri.xcodeproj`, plus its test target,
@@ -54,8 +57,10 @@ a Linux harness, a safety lint, a French content pack, and a Kids-only backend (
 warnings. `python3 -I ios/tools/kids_safety_lint.py --self-test` ok. `swiftc -parse` on every Kids file.
 `KidsAppModel` type-checked on Linux against the engine. Backend: 717/0 Deno tests; pg-check
 `run_kids_family_check.sh` (0035 chain + 0044 twice, deletion/privacy checks, RLS on all 10 kids tables,
-handler against real Postgres). **Not yet verified:** the SwiftUI compile in Xcode — see the
-`Okiri Kids build` workflow run on this branch; fix-ups follow if it fails.
+handler against real Postgres). **Xcode (macos-26, run 48362324929 on 84795a5):** OkiriKids
+builds with no Kids warnings, OkiriKidsTests 102/102 pass on the iOS simulator (TEST SUCCEEDED), and the
+18+ Okiri scheme still builds (BUILD SUCCEEDED) with the new targets in the shared project file. Not
+tested: on a real device, the microphone path with a child's voice, VoiceOver.
 
 **Safety, enforced.** `ios/tools/kids_safety_lint.py` (runs first in the Kids harness and the workflow):
 import allowlist, no vendor names (ElevenLabs, OpenRouter, Google, YouTube, analytics, ads…), first-party

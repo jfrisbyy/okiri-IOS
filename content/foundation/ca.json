@@ -9064,6 +9064,908 @@
           "exEn": "Can I pay with my card?"
         }
       ]
+    },
+    {
+      "id": "simple-online-posts",
+      "category": "phrasing",
+      "level": "A1",
+      "teaching": {
+        "rule": "Use a short complete sentence to share what you are doing or what you liked. In an online form, nom and cognom ask for different parts of a name. A comment can be a reaction or a question for the person who posted.",
+        "commonMistake": "Put the family name under cognom. Typing the same first name in both fields does not supply a surname.",
+        "examples": [
+          {
+            "fr": "Avui som al poble.",
+            "en": "We're in the village today.",
+            "note": "Use a short complete sentence to share what you are doing or what you liked. In an online form, nom and cognom ask for different parts of a name. A comment can be a reaction or a question for the person who posted."
+          },
+          {
+            "fr": "M’agrada aquesta foto.",
+            "en": "I like this photo.",
+            "note": "Use a short complete sentence to share what you are doing or what you liked. In an online form, nom and cognom ask for different parts of a name. A comment can be a reaction or a question for the person who posted."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "El meu cognom és Puig.",
+            "en": "My family name is Puig.",
+            "note": "Use a short complete sentence to share what you are doing or what you liked. In an online form, nom and cognom ask for different parts of a name. A comment can be a reaction or a question for the person who posted."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "simple-online-posts.1",
+          "fr": "Avui som al poble.",
+          "en": "We're in the village today.",
+          "ex": "Avui som al poble.",
+          "exEn": "We're in the village today.",
+          "blank": "Avui",
+          "alts": [],
+          "testable": true,
+          "note": "Use a short complete sentence to share what you are doing or what you liked. In an online form, nom and cognom ask for different parts of a name. A comment can be a reaction or a question for the person who posted."
+        },
+        {
+          "id": "simple-online-posts.2",
+          "fr": "M’agrada aquesta foto.",
+          "en": "I like this photo.",
+          "ex": "M’agrada aquesta foto.",
+          "exEn": "I like this photo.",
+          "blank": "M’agrada",
+          "alts": [],
+          "testable": true,
+          "note": "Use a short complete sentence to share what you are doing or what you liked. In an online form, nom and cognom ask for different parts of a name. A comment can be a reaction or a question for the person who posted."
+        },
+        {
+          "id": "simple-online-posts.3",
+          "fr": "El meu cognom és Puig.",
+          "en": "My family name is Puig.",
+          "ex": "El meu cognom és Puig.",
+          "exEn": "My family name is Puig.",
+          "blank": "cognom",
+          "alts": [],
+          "testable": true,
+          "note": "Use a short complete sentence to share what you are doing or what you liked. In an online form, nom and cognom ask for different parts of a name. A comment can be a reaction or a question for the person who posted."
+        },
+        {
+          "id": "simple-online-posts.4",
+          "fr": "Escriu el teu nom aquí.",
+          "en": "Write your first name here.",
+          "ex": "Escriu el teu nom aquí.",
+          "exEn": "Write your first name here.",
+          "blank": "nom",
+          "alts": [],
+          "testable": true,
+          "note": "Use a short complete sentence to share what you are doing or what you liked. In an online form, nom and cognom ask for different parts of a name. A comment can be a reaction or a question for the person who posted."
+        },
+        {
+          "id": "simple-online-posts.5",
+          "fr": "Bon partit avui!",
+          "en": "Good game today!",
+          "ex": "Bon partit avui!",
+          "exEn": "Good game today!",
+          "blank": "Bon partit",
+          "alts": [],
+          "testable": true,
+          "note": "Use a short complete sentence to share what you are doing or what you liked. In an online form, nom and cognom ask for different parts of a name. A comment can be a reaction or a question for the person who posted."
+        },
+        {
+          "id": "simple-online-posts.6",
+          "fr": "Gràcies per la foto.",
+          "en": "Thanks for the photo.",
+          "ex": "Gràcies per la foto.",
+          "exEn": "Thanks for the photo.",
+          "blank": "Gràcies",
+          "alts": [],
+          "testable": true,
+          "note": "Use a short complete sentence to share what you are doing or what you liked. In an online form, nom and cognom ask for different parts of a name. A comment can be a reaction or a question for the person who posted."
+        },
+        {
+          "id": "simple-online-posts.7",
+          "fr": "Quin dia veniu?",
+          "en": "What day are you all coming?",
+          "ex": "Quin dia veniu?",
+          "exEn": "What day are you all coming?",
+          "blank": "Quin dia",
+          "alts": [],
+          "testable": true,
+          "note": "Use a short complete sentence to share what you are doing or what you liked. In an online form, nom and cognom ask for different parts of a name. A comment can be a reaction or a question for the person who posted."
+        },
+        {
+          "id": "simple-online-posts.8",
+          "fr": "El meu correu és nou.",
+          "en": "My email address is new.",
+          "ex": "El meu correu és nou.",
+          "exEn": "My email address is new.",
+          "blank": "correu",
+          "alts": [],
+          "testable": true,
+          "note": "Use a short complete sentence to share what you are doing or what you liked. In an online form, nom and cognom ask for different parts of a name. A comment can be a reaction or a question for the person who posted."
+        },
+        {
+          "id": "simple-online-posts.9",
+          "fr": "Afegeixo un comentari.",
+          "en": "I'm adding a comment.",
+          "ex": "Afegeixo un comentari.",
+          "exEn": "I'm adding a comment.",
+          "blank": "comentari",
+          "alts": [],
+          "testable": true,
+          "note": "Use a short complete sentence to share what you are doing or what you liked. In an online form, nom and cognom ask for different parts of a name. A comment can be a reaction or a question for the person who posted."
+        },
+        {
+          "id": "simple-online-posts.10",
+          "fr": "La data és incorrecta.",
+          "en": "The date is incorrect.",
+          "ex": "La data és incorrecta.",
+          "exEn": "The date is incorrect.",
+          "blank": "data",
+          "alts": [],
+          "testable": true,
+          "note": "Use a short complete sentence to share what you are doing or what you liked. In an online form, nom and cognom ask for different parts of a name. A comment can be a reaction or a question for the person who posted."
+        }
+      ],
+      "probes": [
+        {
+          "id": "simple-online-posts.p1",
+          "fr": "Nom: Marta. Cognom: Rius.",
+          "en": "Rius",
+          "options": [
+            "Marta",
+            "Nom",
+            "Cognom"
+          ],
+          "ex": "El cognom de la Marta és Rius.",
+          "exEn": "Marta's surname is Rius.",
+          "ask": "The form reads «Nom: Marta. Cognom: Rius.» Which is the family name?"
+        },
+        {
+          "id": "simple-online-posts.p2",
+          "fr": "Gràcies per les fotos!",
+          "en": "Thanks for the photos!",
+          "options": [
+            "What time is the train?",
+            "Please remove my name.",
+            "Let's order two coffees."
+          ],
+          "ex": "Gràcies per les fotos del poble!",
+          "exEn": "Thanks for the photos of the village!"
+        },
+        {
+          "id": "simple-online-posts.p3",
+          "fr": "Correu electrònic",
+          "en": "email address",
+          "options": [
+            "year of birth",
+            "family name",
+            "home province"
+          ],
+          "ex": "Escriu el correu electrònic al formulari.",
+          "exEn": "Write the email address on the form.",
+          "ask": "Which information belongs in a field marked «Correu electrònic»?"
+        }
+      ]
+    },
+    {
+      "id": "relaying-simple-information",
+      "category": "phrasing",
+      "level": "A1",
+      "teaching": {
+        "rule": "When you pass on a short notice, preserve the particular detail the listener needs. A price, opening time or meeting place can change the meaning of a message. Diu que introduces another person's information.",
+        "commonMistake": "Reread the number and its unit before answering. Les deu names an hour; deu euros gives a price.",
+        "examples": [
+          {
+            "fr": "Diu que obren a les vuit.",
+            "en": "She says they open at eight.",
+            "note": "Keep the precise hour when relaying the notice."
+          },
+          {
+            "fr": "El tren surt a les sis.",
+            "en": "The train leaves at six.",
+            "note": "This is a departure time."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "L’entrada costa tres euros.",
+            "en": "Admission costs three euros.",
+            "note": "An amount with euros states the price."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "relaying-simple-information.1",
+          "fr": "Diu que obren a les vuit.",
+          "en": "She says they open at eight.",
+          "ex": "Diu que obren a les vuit.",
+          "exEn": "She says they open at eight.",
+          "blank": "les vuit",
+          "alts": [],
+          "testable": true,
+          "note": "Keep the precise hour when relaying the notice."
+        },
+        {
+          "id": "relaying-simple-information.2",
+          "fr": "El tren surt a les sis.",
+          "en": "The train leaves at six.",
+          "ex": "El tren surt a les sis.",
+          "exEn": "The train leaves at six.",
+          "blank": "les sis",
+          "alts": [],
+          "testable": true,
+          "note": "This is a departure time."
+        },
+        {
+          "id": "relaying-simple-information.3",
+          "fr": "L’entrada costa tres euros.",
+          "en": "Admission costs three euros.",
+          "ex": "L’entrada costa tres euros.",
+          "exEn": "Admission costs three euros.",
+          "blank": "tres euros",
+          "alts": [],
+          "testable": true,
+          "note": "An amount with euros states the price."
+        },
+        {
+          "id": "relaying-simple-information.4",
+          "fr": "La mestra es diu Núria.",
+          "en": "The teacher's name is Núria.",
+          "ex": "La mestra es diu Núria.",
+          "exEn": "The teacher's name is Núria.",
+          "blank": "Núria",
+          "alts": [],
+          "testable": true,
+          "note": "When you pass on a short notice, preserve the particular detail the listener needs. A price, opening time or meeting place can change the meaning of a message. Diu que introduces another person's information."
+        },
+        {
+          "id": "relaying-simple-information.5",
+          "fr": "Ens trobem al pont.",
+          "en": "We're meeting at the bridge.",
+          "ex": "Ens trobem al pont.",
+          "exEn": "We're meeting at the bridge.",
+          "blank": "al pont",
+          "alts": [],
+          "testable": true,
+          "note": "When you pass on a short notice, preserve the particular detail the listener needs. A price, opening time or meeting place can change the meaning of a message. Diu que introduces another person's information."
+        },
+        {
+          "id": "relaying-simple-information.6",
+          "fr": "L’autobús arriba dilluns.",
+          "en": "The bus arrives on Monday.",
+          "ex": "L’autobús arriba dilluns.",
+          "exEn": "The bus arrives on Monday.",
+          "blank": "dilluns",
+          "alts": [],
+          "testable": true,
+          "note": "When you pass on a short notice, preserve the particular detail the listener needs. A price, opening time or meeting place can change the meaning of a message. Diu que introduces another person's information."
+        },
+        {
+          "id": "relaying-simple-information.7",
+          "fr": "La classe és a la sala dos.",
+          "en": "The class is in room two.",
+          "ex": "La classe és a la sala dos.",
+          "exEn": "The class is in room two.",
+          "blank": "dos",
+          "alts": [],
+          "testable": true,
+          "note": "When you pass on a short notice, preserve the particular detail the listener needs. A price, opening time or meeting place can change the meaning of a message. Diu que introduces another person's information."
+        },
+        {
+          "id": "relaying-simple-information.8",
+          "fr": "Avui el mercat és tancat.",
+          "en": "The market is closed today.",
+          "ex": "Avui el mercat és tancat.",
+          "exEn": "The market is closed today.",
+          "blank": "tancat",
+          "alts": [],
+          "testable": true,
+          "note": "When you pass on a short notice, preserve the particular detail the listener needs. A price, opening time or meeting place can change the meaning of a message. Diu que introduces another person's information."
+        },
+        {
+          "id": "relaying-simple-information.9",
+          "fr": "La visita comença a la porta.",
+          "en": "The visit starts at the door.",
+          "ex": "La visita comença a la porta.",
+          "exEn": "The visit starts at the door.",
+          "blank": "a la porta",
+          "alts": [],
+          "testable": true,
+          "note": "When you pass on a short notice, preserve the particular detail the listener needs. A price, opening time or meeting place can change the meaning of a message. Diu que introduces another person's information."
+        },
+        {
+          "id": "relaying-simple-information.10",
+          "fr": "Porta dos llibres, si us plau.",
+          "en": "Bring two books, please.",
+          "ex": "Porta dos llibres, si us plau.",
+          "exEn": "Bring two books, please.",
+          "blank": "dos",
+          "alts": [],
+          "testable": true,
+          "note": "When you pass on a short notice, preserve the particular detail the listener needs. A price, opening time or meeting place can change the meaning of a message. Diu que introduces another person's information."
+        }
+      ],
+      "probes": [
+        {
+          "id": "relaying-simple-information.p1",
+          "fr": "Música: dissabte, 17 h.",
+          "en": "Dissabte a les cinc de la tarda.",
+          "options": [
+            "Divendres a les cinc.",
+            "Dissabte a les set del matí.",
+            "Diumenge a les cinc."
+          ],
+          "ex": "La música comença dissabte a les cinc de la tarda.",
+          "exEn": "The music starts at five on Saturday afternoon.",
+          "ask": "Pass on the time on this notice: «Música: dissabte, 17 h.»"
+        },
+        {
+          "id": "relaying-simple-information.p2",
+          "fr": "Entrada: 4 €.",
+          "en": "Quatre euros.",
+          "options": [
+            "Dos euros.",
+            "Catorze euros.",
+            "Quatre entrades."
+          ],
+          "ex": "Cada entrada costa quatre euros.",
+          "exEn": "Each ticket costs four euros.",
+          "ask": "What is the cost on the notice «Entrada: 4 €»?"
+        },
+        {
+          "id": "relaying-simple-information.p3",
+          "fr": "Ens veiem a la biblioteca.",
+          "en": "At the library.",
+          "options": [
+            "At the bank.",
+            "At the bakery.",
+            "At the bus stop."
+          ],
+          "ex": "La Marta diu que ens veiem a la biblioteca.",
+          "exEn": "Marta says we are meeting at the library.",
+          "ask": "Tell your friend the location in «Ens veiem a la biblioteca»."
+        }
+      ]
+    },
+    {
+      "id": "keeping-it-in-catalan",
+      "category": "phrasing",
+      "level": "A1",
+      "teaching": {
+        "rule": "If someone changes languages, a brief request can keep the conversation in Catalan. Name the language you want, then ask for slower speech or a repetition if needed. Asking for repetition can be more precise than asking someone to translate.",
+        "commonMistake": "A request to repeat something and a request to change languages have different outcomes. Say what you need.",
+        "examples": [
+          {
+            "fr": "Podem parlar en català?",
+            "en": "Can we speak in Catalan?",
+            "note": "If someone changes languages, a brief request can keep the conversation in Catalan. Name the language you want, then ask for slower speech or a repetition if needed. Asking for repetition can be more precise than asking someone to translate."
+          },
+          {
+            "fr": "Més a poc a poc, si us plau.",
+            "en": "More slowly, please.",
+            "note": "If someone changes languages, a brief request can keep the conversation in Catalan. Name the language you want, then ask for slower speech or a repetition if needed. Asking for repetition can be more precise than asking someone to translate."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ho pots repetir?",
+            "en": "Can you repeat that?",
+            "note": "If someone changes languages, a brief request can keep the conversation in Catalan. Name the language you want, then ask for slower speech or a repetition if needed. Asking for repetition can be more precise than asking someone to translate."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "keeping-it-in-catalan.1",
+          "fr": "Podem parlar en català?",
+          "en": "Can we speak in Catalan?",
+          "ex": "Podem parlar en català?",
+          "exEn": "Can we speak in Catalan?",
+          "blank": "en català",
+          "alts": [],
+          "testable": true,
+          "note": "If someone changes languages, a brief request can keep the conversation in Catalan. Name the language you want, then ask for slower speech or a repetition if needed. Asking for repetition can be more precise than asking someone to translate."
+        },
+        {
+          "id": "keeping-it-in-catalan.2",
+          "fr": "Més a poc a poc, si us plau.",
+          "en": "More slowly, please.",
+          "ex": "Més a poc a poc, si us plau.",
+          "exEn": "More slowly, please.",
+          "blank": "a poc a poc",
+          "alts": [],
+          "testable": true,
+          "note": "If someone changes languages, a brief request can keep the conversation in Catalan. Name the language you want, then ask for slower speech or a repetition if needed. Asking for repetition can be more precise than asking someone to translate."
+        },
+        {
+          "id": "keeping-it-in-catalan.3",
+          "fr": "Ho pots repetir?",
+          "en": "Can you repeat that?",
+          "ex": "Ho pots repetir?",
+          "exEn": "Can you repeat that?",
+          "blank": "repetir",
+          "alts": [],
+          "testable": true,
+          "note": "If someone changes languages, a brief request can keep the conversation in Catalan. Name the language you want, then ask for slower speech or a repetition if needed. Asking for repetition can be more precise than asking someone to translate."
+        },
+        {
+          "id": "keeping-it-in-catalan.4",
+          "fr": "Prefereixo continuar en català.",
+          "en": "I prefer to continue in Catalan.",
+          "ex": "Prefereixo continuar en català.",
+          "exEn": "I prefer to continue in Catalan.",
+          "blank": "en català",
+          "alts": [],
+          "testable": true,
+          "note": "If someone changes languages, a brief request can keep the conversation in Catalan. Name the language you want, then ask for slower speech or a repetition if needed. Asking for repetition can be more precise than asking someone to translate."
+        },
+        {
+          "id": "keeping-it-in-catalan.5",
+          "fr": "Encara estic aprenent català.",
+          "en": "I'm still learning Catalan.",
+          "ex": "Encara estic aprenent català.",
+          "exEn": "I'm still learning Catalan.",
+          "blank": "català",
+          "alts": [],
+          "testable": true,
+          "note": "If someone changes languages, a brief request can keep the conversation in Catalan. Name the language you want, then ask for slower speech or a repetition if needed. Asking for repetition can be more precise than asking someone to translate."
+        },
+        {
+          "id": "keeping-it-in-catalan.6",
+          "fr": "No ho he entès.",
+          "en": "I didn't understand that.",
+          "ex": "No ho he entès.",
+          "exEn": "I didn't understand that.",
+          "blank": "entès",
+          "alts": [],
+          "testable": true,
+          "note": "If someone changes languages, a brief request can keep the conversation in Catalan. Name the language you want, then ask for slower speech or a repetition if needed. Asking for repetition can be more precise than asking someone to translate."
+        },
+        {
+          "id": "keeping-it-in-catalan.7",
+          "fr": "Com es diu això en català?",
+          "en": "How do you say that in Catalan?",
+          "ex": "Com es diu això en català?",
+          "exEn": "How do you say that in Catalan?",
+          "blank": "en català",
+          "alts": [],
+          "testable": true,
+          "note": "If someone changes languages, a brief request can keep the conversation in Catalan. Name the language you want, then ask for slower speech or a repetition if needed. Asking for repetition can be more precise than asking someone to translate."
+        },
+        {
+          "id": "keeping-it-in-catalan.8",
+          "fr": "Pots tornar a dir el nom?",
+          "en": "Can you say the name again?",
+          "ex": "Pots tornar a dir el nom?",
+          "exEn": "Can you say the name again?",
+          "blank": "tornar a dir",
+          "alts": [],
+          "testable": true,
+          "note": "If someone changes languages, a brief request can keep the conversation in Catalan. Name the language you want, then ask for slower speech or a repetition if needed. Asking for repetition can be more precise than asking someone to translate."
+        },
+        {
+          "id": "keeping-it-in-catalan.9",
+          "fr": "Sí, t’entenc si parles a poc a poc.",
+          "en": "Yes, I can understand you if you speak slowly.",
+          "ex": "Sí, t’entenc si parles a poc a poc.",
+          "exEn": "Yes, I can understand you if you speak slowly.",
+          "blank": "a poc a poc",
+          "alts": [],
+          "testable": true,
+          "note": "If someone changes languages, a brief request can keep the conversation in Catalan. Name the language you want, then ask for slower speech or a repetition if needed. Asking for repetition can be more precise than asking someone to translate."
+        },
+        {
+          "id": "keeping-it-in-catalan.10",
+          "fr": "Em pots escriure la paraula?",
+          "en": "Can you write the word for me?",
+          "ex": "Em pots escriure la paraula?",
+          "exEn": "Can you write the word for me?",
+          "blank": "escriure",
+          "alts": [],
+          "testable": true,
+          "note": "If someone changes languages, a brief request can keep the conversation in Catalan. Name the language you want, then ask for slower speech or a repetition if needed. Asking for repetition can be more precise than asking someone to translate."
+        }
+      ],
+      "probes": [
+        {
+          "id": "keeping-it-in-catalan.p1",
+          "fr": "M’ho pots repetir en català?",
+          "en": "Repeat it in Catalan.",
+          "options": [
+            "Translate it into English.",
+            "Say it faster.",
+            "End the conversation."
+          ],
+          "ex": "Pots repetir la pregunta en català?",
+          "exEn": "Can you repeat the question in Catalan?",
+          "ask": "What is requested in «M’ho pots repetir en català?»?"
+        },
+        {
+          "id": "keeping-it-in-catalan.p2",
+          "fr": "Parla més a poc a poc, si us plau.",
+          "en": "Speak more slowly, please.",
+          "options": [
+            "Write it in English.",
+            "Speak louder, please.",
+            "Come back tomorrow."
+          ],
+          "ex": "Pots parlar més a poc a poc?",
+          "exEn": "Can you speak more slowly?"
+        },
+        {
+          "id": "keeping-it-in-catalan.p3",
+          "fr": "Algú passa a l’anglès.",
+          "en": "Podem continuar en català?",
+          "options": [
+            "Quina hora és?",
+            "Quant costa?",
+            "Ens veiem dilluns."
+          ],
+          "ex": "M’agradaria continuar en català.",
+          "exEn": "I'd like to continue in Catalan.",
+          "ask": "Someone switches to English. Which reply asks to continue in Catalan?"
+        }
+      ]
+    },
+    {
+      "id": "greetings-politeness",
+      "category": "register",
+      "level": "A1",
+      "teaching": {
+        "rule": "Bon dia greets someone earlier in the day. Later use bona tarda or bon vespre according to local usage. Bona nit also works when saying good night. Gràcies, perdó and si us plau express thanks, apology and courtesy.",
+        "commonMistake": "Local greeting customs vary. A verbal greeting is enough; a handshake or kisses depend on people and context.",
+        "examples": [
+          {
+            "fr": "Bon dia, Núria.",
+            "en": "Good morning, Núria.",
+            "note": "Bon dia greets someone earlier in the day. Later use bona tarda or bon vespre according to local usage. Bona nit also works when saying good night. Gràcies, perdó and si us plau express thanks, apology and courtesy."
+          },
+          {
+            "fr": "Bona tarda, Pere.",
+            "en": "Good afternoon, Pere.",
+            "note": "Bon dia greets someone earlier in the day. Later use bona tarda or bon vespre according to local usage. Bona nit also works when saying good night. Gràcies, perdó and si us plau express thanks, apology and courtesy."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Bona nit i fins demà.",
+            "en": "Good night and see you tomorrow.",
+            "note": "Bon dia greets someone earlier in the day. Later use bona tarda or bon vespre according to local usage. Bona nit also works when saying good night. Gràcies, perdó and si us plau express thanks, apology and courtesy."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "greetings-politeness.1",
+          "fr": "Bon dia, Núria.",
+          "en": "Good morning, Núria.",
+          "ex": "Bon dia, Núria.",
+          "exEn": "Good morning, Núria.",
+          "blank": "Bon dia",
+          "alts": [],
+          "testable": true,
+          "note": "Bon dia greets someone earlier in the day. Later use bona tarda or bon vespre according to local usage. Bona nit also works when saying good night. Gràcies, perdó and si us plau express thanks, apology and courtesy."
+        },
+        {
+          "id": "greetings-politeness.2",
+          "fr": "Bona tarda, Pere.",
+          "en": "Good afternoon, Pere.",
+          "ex": "Bona tarda, Pere.",
+          "exEn": "Good afternoon, Pere.",
+          "blank": "Bona tarda",
+          "alts": [],
+          "testable": true,
+          "note": "Bon dia greets someone earlier in the day. Later use bona tarda or bon vespre according to local usage. Bona nit also works when saying good night. Gràcies, perdó and si us plau express thanks, apology and courtesy."
+        },
+        {
+          "id": "greetings-politeness.3",
+          "fr": "Bona nit i fins demà.",
+          "en": "Good night and see you tomorrow.",
+          "ex": "Bona nit i fins demà.",
+          "exEn": "Good night and see you tomorrow.",
+          "blank": "Bona nit",
+          "alts": [],
+          "testable": true,
+          "note": "Bon dia greets someone earlier in the day. Later use bona tarda or bon vespre according to local usage. Bona nit also works when saying good night. Gràcies, perdó and si us plau express thanks, apology and courtesy."
+        },
+        {
+          "id": "greetings-politeness.4",
+          "fr": "Bon vespre a tothom.",
+          "en": "Good evening, everyone.",
+          "ex": "Bon vespre a tothom.",
+          "exEn": "Good evening, everyone.",
+          "blank": "Bon vespre",
+          "alts": [],
+          "testable": true,
+          "note": "Bon dia greets someone earlier in the day. Later use bona tarda or bon vespre according to local usage. Bona nit also works when saying good night. Gràcies, perdó and si us plau express thanks, apology and courtesy."
+        },
+        {
+          "id": "greetings-politeness.5",
+          "fr": "Gràcies per l’ajuda.",
+          "en": "Thanks for the help.",
+          "ex": "Gràcies per l’ajuda.",
+          "exEn": "Thanks for the help.",
+          "blank": "Gràcies",
+          "alts": [],
+          "testable": true,
+          "note": "Bon dia greets someone earlier in the day. Later use bona tarda or bon vespre according to local usage. Bona nit also works when saying good night. Gràcies, perdó and si us plau express thanks, apology and courtesy."
+        },
+        {
+          "id": "greetings-politeness.6",
+          "fr": "Perdó, puc passar?",
+          "en": "Excuse me, can I get through?",
+          "ex": "Perdó, puc passar?",
+          "exEn": "Excuse me, can I get through?",
+          "blank": "Perdó",
+          "alts": [],
+          "testable": true,
+          "note": "Bon dia greets someone earlier in the day. Later use bona tarda or bon vespre according to local usage. Bona nit also works when saying good night. Gràcies, perdó and si us plau express thanks, apology and courtesy."
+        },
+        {
+          "id": "greetings-politeness.7",
+          "fr": "Si us plau, tanca la porta.",
+          "en": "Please close the door.",
+          "ex": "Si us plau, tanca la porta.",
+          "exEn": "Please close the door.",
+          "blank": "Si us plau",
+          "alts": [],
+          "testable": true,
+          "note": "Bon dia greets someone earlier in the day. Later use bona tarda or bon vespre according to local usage. Bona nit also works when saying good night. Gràcies, perdó and si us plau express thanks, apology and courtesy."
+        },
+        {
+          "id": "greetings-politeness.8",
+          "fr": "Adeu, Marta!",
+          "en": "Bye, Marta!",
+          "ex": "Adeu, Marta!",
+          "exEn": "Bye, Marta!",
+          "blank": "Adeu",
+          "alts": [
+            "Adéu"
+          ],
+          "testable": true,
+          "note": "The older spelling Adéu is recognizable."
+        },
+        {
+          "id": "greetings-politeness.9",
+          "fr": "Fins després, Anna.",
+          "en": "See you later, Anna.",
+          "ex": "Fins després, Anna.",
+          "exEn": "See you later, Anna.",
+          "blank": "Fins després",
+          "alts": [],
+          "testable": true,
+          "note": "Bon dia greets someone earlier in the day. Later use bona tarda or bon vespre according to local usage. Bona nit also works when saying good night. Gràcies, perdó and si us plau express thanks, apology and courtesy."
+        },
+        {
+          "id": "greetings-politeness.10",
+          "fr": "Hola, com va tot?",
+          "en": "Hello, how's everything?",
+          "ex": "Hola, com va tot?",
+          "exEn": "Hello, how's everything?",
+          "blank": "Hola",
+          "alts": [],
+          "testable": true,
+          "note": "Bon dia greets someone earlier in the day. Later use bona tarda or bon vespre according to local usage. Bona nit also works when saying good night. Gràcies, perdó and si us plau express thanks, apology and courtesy."
+        }
+      ],
+      "probes": [
+        {
+          "id": "greetings-politeness.p1",
+          "fr": "Algú t’ajuda.",
+          "en": "Moltes gràcies.",
+          "options": [
+            "Bon vespre.",
+            "Fins ara.",
+            "Bona nit."
+          ],
+          "ex": "Moltes gràcies per ajudar-me.",
+          "exEn": "Thank you very much for helping me.",
+          "ask": "Someone helps you. Which reply expresses thanks?"
+        },
+        {
+          "id": "greetings-politeness.p2",
+          "fr": "Fins ara!",
+          "en": "See you soon!",
+          "options": [
+            "The time is wrong.",
+            "Please sit down.",
+            "It is very late."
+          ],
+          "ex": "Me’n vaig. Fins ara!",
+          "exEn": "I'm leaving. See you soon!"
+        },
+        {
+          "id": "greetings-politeness.p3",
+          "fr": "Perdó.",
+          "en": "Sorry.",
+          "options": [
+            "Goodbye.",
+            "Good evening.",
+            "Tomorrow."
+          ],
+          "ex": "Perdó per arribar tard.",
+          "exEn": "Sorry for arriving late.",
+          "ask": "Which expression is closest to «Perdó» after you arrive late?"
+        }
+      ]
+    },
+    {
+      "id": "tu-voste-vosaltres",
+      "category": "register",
+      "level": "A1",
+      "teaching": {
+        "rule": "Tu addresses one familiar person and normally takes a second-person singular verb. Vostè uses the third-person singular when addressing someone respectfully. Vosaltres takes second-person plural. Recognize vós in traditional or formal address.",
+        "commonMistake": "Vostè és aquí addresses one person directly; it need not mean “he” or “she”. The form follows vostè.",
+        "examples": [
+          {
+            "fr": "Tu vius a prop.",
+            "en": "You live nearby, speaking to one friend.",
+            "note": "Tu addresses one familiar person and normally takes a second-person singular verb. Vostè uses the third-person singular when addressing someone respectfully. Vosaltres takes second-person plural. Recognize vós in traditional or formal address."
+          },
+          {
+            "fr": "Vostè viu a Girona.",
+            "en": "You live in Girona, in formal address.",
+            "note": "Tu addresses one familiar person and normally takes a second-person singular verb. Vostè uses the third-person singular when addressing someone respectfully. Vosaltres takes second-person plural. Recognize vós in traditional or formal address."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Vosaltres viviu aquí.",
+            "en": "You all live here.",
+            "note": "Tu addresses one familiar person and normally takes a second-person singular verb. Vostè uses the third-person singular when addressing someone respectfully. Vosaltres takes second-person plural. Recognize vós in traditional or formal address."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "tu-voste-vosaltres.1",
+          "fr": "Tu vius a prop.",
+          "en": "You live nearby, speaking to one friend.",
+          "ex": "Tu vius a prop.",
+          "exEn": "You live nearby, speaking to one friend.",
+          "blank": "vius",
+          "alts": [],
+          "testable": true,
+          "note": "Tu addresses one familiar person and normally takes a second-person singular verb. Vostè uses the third-person singular when addressing someone respectfully. Vosaltres takes second-person plural. Recognize vós in traditional or formal address."
+        },
+        {
+          "id": "tu-voste-vosaltres.2",
+          "fr": "Vostè viu a Girona.",
+          "en": "You live in Girona, in formal address.",
+          "ex": "Vostè viu a Girona.",
+          "exEn": "You live in Girona, in formal address.",
+          "blank": "viu",
+          "alts": [],
+          "testable": true,
+          "note": "Tu addresses one familiar person and normally takes a second-person singular verb. Vostè uses the third-person singular when addressing someone respectfully. Vosaltres takes second-person plural. Recognize vós in traditional or formal address."
+        },
+        {
+          "id": "tu-voste-vosaltres.3",
+          "fr": "Vosaltres viviu aquí.",
+          "en": "You all live here.",
+          "ex": "Vosaltres viviu aquí.",
+          "exEn": "You all live here.",
+          "blank": "viviu",
+          "alts": [],
+          "testable": true,
+          "note": "Tu addresses one familiar person and normally takes a second-person singular verb. Vostè uses the third-person singular when addressing someone respectfully. Vosaltres takes second-person plural. Recognize vós in traditional or formal address."
+        },
+        {
+          "id": "tu-voste-vosaltres.4",
+          "fr": "Vol un cafè, senyora?",
+          "en": "Would you like a coffee, madam?",
+          "ex": "Vol un cafè, senyora?",
+          "exEn": "Would you like a coffee, madam?",
+          "blank": "Vol",
+          "alts": [],
+          "testable": true,
+          "note": "Tu addresses one familiar person and normally takes a second-person singular verb. Vostè uses the third-person singular when addressing someone respectfully. Vosaltres takes second-person plural. Recognize vós in traditional or formal address."
+        },
+        {
+          "id": "tu-voste-vosaltres.5",
+          "fr": "Vols venir, Pau?",
+          "en": "Do you want to come, Pau?",
+          "ex": "Vols venir, Pau?",
+          "exEn": "Do you want to come, Pau?",
+          "blank": "Vols",
+          "alts": [],
+          "testable": true,
+          "note": "Tu addresses one familiar person and normally takes a second-person singular verb. Vostè uses the third-person singular when addressing someone respectfully. Vosaltres takes second-person plural. Recognize vós in traditional or formal address."
+        },
+        {
+          "id": "tu-voste-vosaltres.6",
+          "fr": "Voleu seure, amics?",
+          "en": "Would you like to sit down, friends?",
+          "ex": "Voleu seure, amics?",
+          "exEn": "Would you like to sit down, friends?",
+          "blank": "Voleu",
+          "alts": [],
+          "testable": true,
+          "note": "Tu addresses one familiar person and normally takes a second-person singular verb. Vostè uses the third-person singular when addressing someone respectfully. Vosaltres takes second-person plural. Recognize vós in traditional or formal address."
+        },
+        {
+          "id": "tu-voste-vosaltres.7",
+          "fr": "Té el llibre, senyor?",
+          "en": "Do you have the book, sir?",
+          "ex": "Té el llibre, senyor?",
+          "exEn": "Do you have the book, sir?",
+          "blank": "Té",
+          "alts": [],
+          "testable": true,
+          "note": "Tu addresses one familiar person and normally takes a second-person singular verb. Vostè uses the third-person singular when addressing someone respectfully. Vosaltres takes second-person plural. Recognize vós in traditional or formal address."
+        },
+        {
+          "id": "tu-voste-vosaltres.8",
+          "fr": "Vosaltres teniu temps.",
+          "en": "You all have time.",
+          "ex": "Vosaltres teniu temps.",
+          "exEn": "You all have time.",
+          "blank": "teniu",
+          "alts": [],
+          "testable": true,
+          "note": "Tu addresses one familiar person and normally takes a second-person singular verb. Vostè uses the third-person singular when addressing someone respectfully. Vosaltres takes second-person plural. Recognize vós in traditional or formal address."
+        },
+        {
+          "id": "tu-voste-vosaltres.9",
+          "fr": "Vostès poden entrar.",
+          "en": "You may come in, addressing several people formally.",
+          "ex": "Vostès poden entrar.",
+          "exEn": "You may come in, addressing several people formally.",
+          "blank": "poden",
+          "alts": [],
+          "testable": true,
+          "note": "Tu addresses one familiar person and normally takes a second-person singular verb. Vostè uses the third-person singular when addressing someone respectfully. Vosaltres takes second-person plural. Recognize vós in traditional or formal address."
+        },
+        {
+          "id": "tu-voste-vosaltres.10",
+          "fr": "Vós teniu la paraula.",
+          "en": "You have the floor, in traditional respectful address.",
+          "ex": "Vós teniu la paraula.",
+          "exEn": "You have the floor, in traditional respectful address.",
+          "blank": "Vós",
+          "alts": [],
+          "testable": false,
+          "note": "Tu addresses one familiar person and normally takes a second-person singular verb. Vostè uses the third-person singular when addressing someone respectfully. Vosaltres takes second-person plural. Recognize vós in traditional or formal address."
+        }
+      ],
+      "probes": [
+        {
+          "id": "tu-voste-vosaltres.p1",
+          "fr": "Vostè ___ el meu germà? (conèixer)",
+          "en": "coneix",
+          "options": [
+            "coneixes",
+            "coneixeu",
+            "conec"
+          ],
+          "ex": "Vostè coneix el meu germà gran?",
+          "exEn": "Do you know my elder brother, in formal singular address?"
+        },
+        {
+          "id": "tu-voste-vosaltres.p2",
+          "fr": "Vosaltres ___ a casa? (sopar)",
+          "en": "sopeu",
+          "options": [
+            "sopes",
+            "sopa",
+            "sopo"
+          ],
+          "ex": "Vosaltres sopeu a casa avui?",
+          "exEn": "Are you all having dinner at home today?"
+        },
+        {
+          "id": "tu-voste-vosaltres.p3",
+          "fr": "Tu i jo som amics.",
+          "en": "One familiar listener is addressed with tu.",
+          "options": [
+            "Several listeners are addressed with vostès.",
+            "Nobody is being addressed.",
+            "One formal listener is addressed with vostè."
+          ],
+          "ex": "Tu i jo parlem sovint.",
+          "exEn": "You and I talk often.",
+          "ask": "How is the listener addressed in «Tu i jo som amics»?"
+        }
+      ]
     }
   ]
 }

@@ -14,9 +14,11 @@ on:
       - '.github/workflows/native-kit-screenshots.yml'
 permissions:
   contents: read
+# One run at a time; a newer push waits for the run in flight instead of cancelling it (macOS runners are
+# scarce, and a cancelled run loses its place in the queue). Only the newest waiting run is kept.
 concurrency:
   group: native-kit-screenshots-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   screenshots:
     runs-on: macos-26

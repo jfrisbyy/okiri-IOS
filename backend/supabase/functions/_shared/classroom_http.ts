@@ -19,8 +19,11 @@ type ErrorCode = "invalid_input" | "forbidden" | "unavailable" | "conflict";
 const errorStatus: Record<ErrorCode, number> = { invalid_input: 400, forbidden: 403, unavailable: 404, conflict: 409 };
 
 export class ClassroomRequestError extends Error {
-  constructor(readonly code: ErrorCode) {
+  readonly code: ErrorCode;
+
+  constructor(code: ErrorCode) {
     super(code);
+    this.code = code;
   }
 }
 

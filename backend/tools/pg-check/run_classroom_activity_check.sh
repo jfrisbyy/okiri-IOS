@@ -4,7 +4,7 @@
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 BACKEND="$(cd "$HERE/../.." && pwd)"
-ROSTER_REF=fc2d1a166a35bbfbbfdc666be75d33053341e58b
+ROSTER_REF="${1:-9da8c1013c56924472624c730baf1d53ef3f6421}"
 NAME="okiri-classroom-activity-$$"
 RESULTS="$(mktemp -d)"
 trap 'docker rm -f "$NAME" >/dev/null 2>&1 || true; rm -rf -- "$RESULTS"' EXIT
@@ -30,6 +30,7 @@ upstream backend/migrations/0048_school_organizations.sql
 sql < "$BACKEND/migrations/0049_classrooms.sql"
 upstream backend/migrations/0050_school_roster.sql
 sql < "$BACKEND/migrations/0051_classroom_assignments_activity.sql"
+sql < "$HERE/classroom_assignment_check.sql"
 
 A=10000000-0000-4000-8000-0000000000a1
 B=10000000-0000-4000-8000-0000000000b1

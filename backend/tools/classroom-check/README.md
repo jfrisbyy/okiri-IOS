@@ -48,3 +48,14 @@ deno run --check --allow-net=127.0.0.1 --allow-run=python3 backend/tools/classro
 ```
 
 The cases exercise class creation, a prerequisite-aware group assignment, French class policies, concurrent activity and a later retry, dashboard and dataset row parity, role denials, and archive. This harness uses a fixture clock and in-memory adapters. The pinned lifecycle and roster check above exercises the real database grant resolver separately.
+
+## PostgreSQL activity and progress checks
+
+Fetch the S08 branch as above. Each check reads the pinned 0048 and 0050 migrations from Git and applies S10 0049 and 0051 in a disposable database.
+
+```sh
+bash backend/tools/pg-check/run_classroom_activity_check.sh
+bash backend/tools/pg-check/run_classroom_progress_check.sh
+```
+
+The activity check covers roster-authorized group assignment writes, concurrent credit, a PostgreSQL restart and replay with the original first grade, and policy and grant denial. The progress check covers the shared persisted rollups and S08's authenticated staff read/export audit. The date-filtered service and S11's CSV job can use the ordered typed dataset in `_shared/classroom_progress.ts` with a verified session and committed audit.

@@ -19,6 +19,7 @@ const REPO_DIR = path.resolve(WEB_DIR, "..");
 /** Values the owner must fill in before a production build. */
 export const REQUIRED_KEYS = [
   "legal_name", "entity_description", "mailing_address", "support_email", "privacy_email", "governing_law", "effective_date",
+  "newsletter_provider",
 ];
 
 /** The pages rendered from Markdown: route, source, nav title, description. */
@@ -26,9 +27,9 @@ export const DOC_PAGES = [
   { route: "/privacy/", src: "docs/legal/privacy-policy.md", nav: "Privacy", toc: true,
     description: "What the Okiri app and website collect, why, who we share it with, and your choices." },
   { route: "/terms/", src: "docs/legal/terms.md", nav: "Terms", toc: true,
-    description: "The terms for using the Okiri app and website, including subscriptions and YouTube." },
+    description: "The terms for using the Okiri app and website, including AI features and YouTube." },
   { route: "/support/", src: "web/content/support.md", nav: "Support",
-    description: "Get help with Okiri: contact, common questions, cancelling a subscription and deleting your account." },
+    description: "Get help with Okiri: contact, common questions and deleting your account." },
   { route: "/delete-account/", src: "web/content/delete-account.md",
     description: "How to delete your Okiri account and data, in the app or by email." },
 ];

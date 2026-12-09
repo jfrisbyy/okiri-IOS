@@ -1,0 +1,45 @@
+# Okiri (18+) submission checklist
+
+The "done when" of plan-24h session 5 (store): every row green except the owner-only ones. Status as of the date
+on each row. Sheet with the exact App Store Connect text: `docs/launch-kit/okiri-18-submission.md`.
+Legend: ✅ done · 🟡 done on `claude/p24-store`, waiting to land/deploy · ⏳ in progress · 🔒 owner-only · ⛔ blocked.
+
+## Agent rows
+
+| # | Item | Status | Evidence / next step |
+|---|---|---|---|
+| A1 | Age 18+ in the kit, terms and privacy policy | 🟡 9 Dec | `docs/legal/terms.md` §1, `privacy-policy.md` short version and §13, kit revision note |
+| A2 | 18+ statement in the app at every account entry | 🟡 9 Dec | `LegalLinks.ageStatement` in the agreement line on the first screen, sign-in screen and account ask (`AccountPromptSheet`); test in `PrivacyConsentTests` |
+| A3 | Privacy policy: Perplexity web search, Rork caption fallback, newsletter vendor, speech transcripts, training consent, no subscriptions | 🟡 9 Dec | `docs/legal/privacy-policy.md` §3.5–3.7, §3.9, §3.12, §5, §6, §8 |
+| A4 | Server enforces training consent (not the client's flag) | 🟡 9 Dec | `_shared/speak_transcribe.ts` checks `user_consents`; tests in `speak_transcribe_test.ts`. Deploy: session 4 |
+| A5 | Speech worker deletes transcripts after delivery and prunes jobs within 24 h | ⏳ | `speech-worker/okiri_speech/`. Deploy: owner/worker host |
+| A6 | App privacy labels match the real flows and the manifest | 🟡 9 Dec | `docs/launch-kit/app-privacy-labels.md`; `privacy_manifest_lint.py` 0 problems |
+| A7 | Terms and site make no subscription claims (all-open launch) | 🟡 9 Dec | `terms.md` §5, `web/content/support.md`, `delete-account.md`, `web/build.mjs` |
+| A8 | Metadata with no subscription/trial claims, only ready languages | 🟡 9 Dec | Submission sheet §1–2 |
+| A9 | Age-rating answers (18+ override) | 🟡 9 Dec | Submission sheet §3 |
+| A10 | Review notes and demo path without email login (guest + SIWA) | 🟡 9 Dec | Submission sheet §5 |
+| A11 | No "Okiri Beta / thank you for testing" copy | 🟡 9 Dec | `PaywallPolicy.planLine`, `EntitlementPlan.displayName` read "Okiri" |
+| A12 | Screenshot pipeline (6.9" iPhone, light + dark) | ⏳ | `.github/workflows/ios-screenshots.yml`, `OkiriUITests/AppStoreScreenshotTests.swift` |
+| A13 | Binary secret scan tool | 🟡 9 Dec | `ios/tools/ipa_secret_scan.py` (self-test passes; flags the leaked `expo/dist` keys) |
+| A14 | Guests get a sign-in call to action, not "not available in this build" (Talk, Speak, Kiri, scenes, glosses, caption translate) | ⛔ Phase B | Waits for "R6 landed" (hot files) |
+| A15 | Guest feed fallback: retry feed v2, then a bundled starter set | ⛔ Phase B | Waits for "R6 landed" |
+| A16 | Screenshots captured from the integrated main | ⛔ Phase B | Run A12 on main after R6 |
+| A17 | Declared Age Range check (age assurance) | later | Not needed for an 18+ statement; recommended for Texas/Utah rules. Touches AppStore.swift |
+| A18 | Commit `Package.resolved` (pin supabase-swift) | later | Needs an Xcode resolve; `ios/.gitignore` excludes it today |
+
+## Owner-only rows
+
+| # | Item | Status |
+|---|---|---|
+| O1 | Rotate the leaked OpenRouter, Perplexity and ElevenLabs keys; make the repo private; approve removing `expo/dist/` | 🔒 |
+| O2 | Apple Developer enrolment and the team ID | 🔒 |
+| O3 | Final bundle ID for Okiri (cannot change after the first upload) | 🔒 |
+| O4 | Fill `web/company.json` (now also `newsletter_provider`) so `/privacy`, `/terms`, `/support`, `/delete-account` go live (session 4/web deploy) | 🔒 |
+| O5 | Unset every paid-provider key in the Rork env (keep only the Supabase URL and anon key), then run A13 on the release IPA | 🔒 |
+| O6 | Fund OpenRouter after rotating, so Kiri, scenes and glosses work during review | 🔒 |
+| O7 | D6: iPhone only (set `TARGETED_DEVICE_FAMILY = 1`) or keep iPad (needs iPad screenshots) | 🔒 |
+| O8 | D7: guest + Sign in with Apple (default, already written) or a hidden review login | 🔒 |
+| O9 | Store mode for the reviewed build: stays off by owner decision; flip it in Okiri HQ if the review should match the YouTube quota application | 🔒 |
+| O10 | Create the App Store Connect record, paste the sheet, answer the questionnaire, add contact details, upload, submit | 🔒 |
+| O11 | Confirm `EXPO_PUBLIC_RORK_API_BASE_URL` is unset in release; if so, delete the Rork caption fallback and its policy lines | 🔒 |
+| O12 | Lawyer skim of the policy and terms; the MMS CC-BY-NC licence question for the speech worker | 🔒 |

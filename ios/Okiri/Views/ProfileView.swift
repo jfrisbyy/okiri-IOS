@@ -531,7 +531,7 @@ struct ProfileView: View {
     private var accountSection: some View {
         VStack(alignment: .leading, spacing: Space.md) {
             SectionHeader(title: "Account")
-            PlanStatusRow()   // MZ-7: the plan ("Okiri Beta" in the beta build)
+            PlanStatusRow()   // MZ-7: the plan ("Okiri" in the all-open launch build)
             if store.isGuest {
                 guestAccountButton
             } else {

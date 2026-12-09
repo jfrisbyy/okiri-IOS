@@ -43,7 +43,7 @@ nonisolated enum EntitlementPlan: String, Codable, CaseIterable, Hashable, Senda
         case .max: return "Okiri Max"
         case .family: return "Okiri Family"
         case .lite: return "Okiri Plus Lite"
-        case .beta: return "Okiri Beta"
+        case .beta: return "Okiri"   // the all-open launch plan; no "beta" copy in the store build (Guideline 2.2)
         case .owner: return "Okiri Team"
         }
     }

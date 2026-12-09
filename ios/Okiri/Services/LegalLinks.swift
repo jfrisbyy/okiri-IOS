@@ -43,16 +43,20 @@ nonisolated enum LegalLinks {
         return LegalLink(kind: kind, title: title, subtitle: subtitle, url: url)
     }
 
+    /// Okiri is 18+ (owner rule; under-18s use Okiri Kids). Shown on the first screen, the sign-in screen and the
+    /// account ask, so every way into an account states it (App Store age rating 18+).
+    static let ageStatement = "Okiri is for adults 18 and over."
+
     /// The first screen's agreement line as Markdown (SwiftUI `Text` renders the links). Choosing a
     /// language is the "continue" it names; `PrivacyStore.acceptLegal()` records it.
     static var agreementMarkdown: String {
-        "By continuing you agree to Okiri's [Terms](\(Tuning.legalTermsURL)) and [Privacy Policy](\(Tuning.legalPrivacyPolicyURL)). "
+        "\(ageStatement) By continuing you confirm you're 18 or older and agree to Okiri's [Terms](\(Tuning.legalTermsURL)) and [Privacy Policy](\(Tuning.legalPrivacyPolicyURL)). "
             + "Okiri uses YouTube API Services: see [YouTube's Terms](\(Tuning.legalYouTubeTermsURL)) "
             + "and [Google's Privacy Policy](\(Tuning.legalGooglePrivacyURL))."
     }
 
     /// The same line without links, for VoiceOver.
-    static let agreementSpoken = "By continuing you agree to Okiri's Terms and Privacy Policy. Okiri uses YouTube API Services, under YouTube's Terms and Google's Privacy Policy."
+    static let agreementSpoken = "\(ageStatement) By continuing you confirm you're 18 or older and agree to Okiri's Terms and Privacy Policy. Okiri uses YouTube API Services, under YouTube's Terms and Google's Privacy Policy."
 
     /// The version row: "Version 1.2 (34)", or a plain fallback when the bundle names none.
     static func versionLine(info: [String: Any]? = Bundle.main.infoDictionary) -> String {

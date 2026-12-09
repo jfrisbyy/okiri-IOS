@@ -5,7 +5,7 @@ code. It follows the structure in `can-do.md` §3 and is the Slovak bundle that
 `launch-languages.md` §3.1 calls for. Slovak is a full launch language with no beta label (owner,
 8 December 2026, `redesign-pass3-notes.md`, "The full launch list"). The readiness brief is
 `docs/languages/sk.md`. Claude drafted this map from reference grammars and general knowledge; no
-native speaker or Slovak linguist has reviewed it yet.
+native speaker or Slovak linguist has reviewed it, and none is assumed or promised (AI-only review).
 
 **Revision (9 Dec 2026, session 8).** A completeness pass against the checklist in
 `docs/curriculum/notes/README.md` §5 (G1–G30, P1–P6, V1–V4, R1–R4, S1–S3); the item-by-item table
@@ -29,6 +29,21 @@ Twenty-three concepts added (204 to 227; 182 to 204 counted for level-up):
 - A2 grows from 39 to 52 concepts, mostly grammar the old A2 rows assumed without naming (the model
   nouns, stem changes, two-way prepositions); the notes file gives the teaching order *(judgement)*.
 
+**Revision (9 Dec 2026, session 8, resolver).** Two independent AI reviews (`docs/curriculum/reviews/sk.md`)
+were resolved; no id renamed or removed, nothing re-levelled.
+- Added A1 vocabulary `telling-the-time` (G16; A3): 228 concepts, 205 counted (A1 60, 49 counted).
+- Re-described: `i-y-spelling` (ambivalent consonants b, m, p, r, s, v, z; l removed; A1),
+  `adjective-agreement` and `plural-and-virile-forms` (the hard/soft consonant basis of the endings, A1),
+  `soft-consonants` (native exceptions, A2), `numbers-time`, `time-expressions` (A3), `body-vocab` (A4),
+  `present-conjugation-types` (A5), `dialect-pronunciation` (A7), `adverbial-participles` and
+  `literary-and-archaic-forms` (-vši recognition only, A8), `numeral-groups` (A9),
+  `letters-and-diacritics` and `typing-slovak-diacritics` (A12), `names-and-surnames`,
+  `introducing-yourself`, `titles-and-address` (nominative -ová earlier, B3).
+- Prerequisites: `stem-alternations-and-mobile-vowels` now depends on `accusative-singular` and
+  `genitive-case` (not `noun-declension-patterns`) and is a prerequisite of `plural-and-virile-forms`;
+  `time-expressions` gains `telling-the-time` (B3, A3).
+- Recognition-only concepts declared (below, B1).
+
 **Variety and orthography.**
 - **Taught (produced and graded):** Standard Slovak (*spisovná slovenčina*), the language of
   national TV and radio, schools and the press, built on central Slovak dialects [I], in its real
@@ -50,8 +65,18 @@ Twenty-three concepts added (204 to 227; 182 to 204 counted for level-up):
   Czech words are frequent in Slovak speech but are not standard Slovak. Okiri teaches Slovak forms,
   recognises Czech from B1 (`czech-in-slovak-life`), and never treats either language as a variant of
   the other *(judgement)*.
-- **Recognition only:** adverbial participles in conversation (B2 for reading and writing),
-  literary forms (C2), regional morphology and vocabulary (B2–C1), dialect stress (C1).
+- **Recognition only:** adverbial participles in conversation (B2 for reading and writing; the
+  past form in *-vši* for recognition only), literary forms (C2), regional morphology and
+  vocabulary (B2–C1), dialect stress (C1).
+- **Recognition-only concepts** (`productive == false`, mastered on recognition evidence alone;
+  added on review, B1): `everyday-slang-and-loans`, `czech-in-slovak-life`,
+  `regional-lexical-variation`, `colloquial-lexicon`, `strong-language-awareness`,
+  `dialect-awareness`, `language-contact`, `literary-and-archaic-forms`, `rare-and-literary-lexicon`,
+  and the pronunciation concepts `high-frequency-spoken-forms` (A1 part), `dialect-pronunciation`,
+  `regional-accents`. Partly recognition-only, with a productive part that is graded:
+  `adverbial-participles` (*-úc*/*-iac* produced in formal writing; *-vši* recognition) and
+  `attitude-particles` (*predsa*, *veď*, *hádam* produced; *vari*, *azda*, *sotva*, *-že* recognition).
+  Each row's description ends with "recognition only" where the whole concept is.
 
 **Frequency-first and real usage** *(judgement)*:
 1. vocabulary order comes from spoken sources first (§3);
@@ -77,14 +102,15 @@ Brazilian Portuguese (pt-BR), French (fr). Contrast notes are in §5.
 
 **Evidence tags.** [V] means checked on 8 December 2026 with the source named. [I] means my
 knowledge, unchecked. *(judgement)* marks a placement or policy of mine. Example forms are kept to
-labels and function words, as `can-do.md` §3 requires; **every Slovak form in this file is [I]** and
-needs native verification.
+labels and function words, as `can-do.md` §3 requires; **every Slovak form in this file is [I]**:
+unverified by any native speaker, checked only by AI review (`reviews/sk.md`), with no native check
+planned.
 
 **How the map was built.** Backwards from each can-do in `can-do.md` §1: what Slovak needs to do it
 (three genders with masculine animacy, six cases, aspect pairs, short words in second place, the
 l-participle past, vowel length and the rhythmic law, the soft consonants), then the order of
 Slovak-as-a-foreign-language courses as I know them, then the difficulties per native language as
-contrast notes. The map has 227 concepts after the 9 December revision (204 before): grammar 91, vocabulary 45, pronunciation 23, phrasing 49, register 19; 204 count for level-up. All 103 shared ids of `can-do.md` §2 are used; the rest are
+contrast notes. The map has 228 concepts after the 9 December revisions (204 before): grammar 91, vocabulary 46, pronunciation 23, phrasing 49, register 19; 205 count for level-up. All 103 shared ids of `can-do.md` §2 are used; the rest are
 Slovak-specific. The Czech map (`cs.md`) was written in the same round; the two share the Slavic
 skeleton, but Slovak has no everyday vocative, no Common Czech layer and its own sound system, so no
 concept is copied across.
@@ -96,12 +122,12 @@ concept is copied across.
 | | A1 | A2 | B1 | B2 | C1 | C2 | Total |
 |---|---|---|---|---|---|---|---|
 | Grammar | 25 | 30 | 23 | 7 | 3 | 3 | 91 |
-| Vocabulary | 16 | 10 | 6 | 7 | 4 | 2 | 45 |
+| Vocabulary | 17 | 10 | 6 | 7 | 4 | 2 | 46 |
 | Pronunciation | 11 | 3 | 3 | 2 | 2 | 2 | 23 |
 | Phrasing | 5 | 6 | 11 | 11 | 9 | 7 | 49 |
 | Register | 2 | 3 | 3 | 2 | 6 | 3 | 19 |
-| **All concepts** | 59 | 52 | 46 | 29 | 24 | 17 | 227 |
-| **Counted for level-up** (pronunciation excluded, D8) | 48 | 49 | 43 | 27 | 22 | 15 | 204 |
+| **All concepts** | 60 | 52 | 46 | 29 | 24 | 17 | 228 |
+| **Counted for level-up** (pronunciation excluded, D8) | 49 | 49 | 43 | 27 | 22 | 15 | 205 |
 
 | | A1 | A2 | B1 | B2 | C1 | C2 |
 |---|---|---|---|---|---|---|
@@ -117,7 +143,8 @@ weight moves to register and regional speech.
 
 **Feed media.** Same thresholds as `curriculum-map.md` §10 with Slovak specifics *(judgement)*:
 standard speech at A1–B1; regional colloquial speech from B2 with Slovak subtitles, tagged west,
-centre or east; Czech-language media only from C1 and always labelled Czech, never as Slovak. Slovak
+centre or east; clips with strong language are kept out of A1–B1 feeds and, from B2, carry a
+strength label (`everyday-slang-and-loans`; `strong-language-awareness` teaches the scale at C1); Czech-language media only from C1 and always labelled Czech, never as Slovak. Slovak
 fairy tales and children's audio channels give clear A2 listening [V for channels, brief §3]; no
 officially labelled Slovak Peppa Pig channel appeared in today's search, unlike Czech and Croatian ones
 [V, brief §3].
@@ -134,9 +161,9 @@ themselves are unchanged.
 
 Can-dos: `cando.a1.*` (`can-do.md` §1, A1).
 
-**Concepts (59)**
+**Concepts (60)**
 - Grammar (25): `noun-gender-and-animacy`, `no-articles`, `personal-pronouns-and-drop`, `byt-present`, `present-conjugation-types`, `mat-and-nemat`, `negation-ne`, `yes-no-questions`, `question-words`, `clitic-second-position`, `accusative-singular`, `locative-place`, `motion-to-places`, `genitive-in-chunks`, `instrumental-with`, `adjective-agreement`, `possessives`, `demonstratives`, `modals-and-infinitive`, `liking-mat-rad-pacit-sa`, `reflexive-sa-si`, `past-tense-l-participle`, `future-and-perfective`, `imperative-basic`, `conjunctions-a-ale-alebo`.
-- Vocabulary (16): `everyday-vocab`, `numbers-time`, `numbers-and-noun-forms`, `family-vocab`, `food-drink-vocab`, `home-vocab`, `colors-vocab`, `body-vocab`, `clothing-vocab`, `weather-vocab`, `places-town-vocab`, `directions-vocab`, `jobs-vocab`, `days-months-seasons`, `common-adjectives`, `common-verbs`.
+- Vocabulary (17): `everyday-vocab`, `numbers-time`, `numbers-and-noun-forms`, `telling-the-time`, `family-vocab`, `food-drink-vocab`, `home-vocab`, `colors-vocab`, `body-vocab`, `clothing-vocab`, `weather-vocab`, `places-town-vocab`, `directions-vocab`, `jobs-vocab`, `days-months-seasons`, `common-adjectives`, `common-verbs`.
 - Pronunciation (11): `letters-and-diacritics`, `vowel-length`, `rhythmic-law`, `soft-consonants`, `diphthongs-and-a-umlaut`, `syllabic-r-l`, `first-syllable-stress`, `high-frequency-spoken-forms`, `alphabet-and-spelling-aloud`, `question-intonation`, `typing-slovak-diacritics`.
 - Phrasing (5): `introducing-yourself`, `likes-and-dislikes`, `everyday-transactions`, `simple-online-posts`, `relaying-simple-information`.
 - Register (2): `greetings-politeness`, `tykanie-and-vykanie`.
@@ -147,7 +174,7 @@ Can-dos: `cando.a1.*` (`can-do.md` §1, A1).
 | `no-articles` | grammar | Slovak has no articles: definiteness comes from context, word order and demonstratives; learners stop looking for them | — | MSJ [I] |
 | `personal-pronouns-and-drop` | grammar | ja, ty, on, ona, ono, my, vy, oni, ony; the verb ending shows the subject, so pronouns are used only for contrast or emphasis | — | MSJ [I] |
 | `byt-present` | grammar | som, si, je, sme, ste, sú, and the negative nie som, nie je written apart; one verb for identity, origin, job, place and state | `personal-pronouns-and-drop` | MSJ [I]; PSP [I] |
-| `present-conjugation-types` | grammar | Endings in -ám, -ím, -em and -iem, with -ú or -ia in the third person plural and the stem learnt per verb from its first person | `personal-pronouns-and-drop` | MSJ [I]; Slovake.eu A1 [I] |
+| `present-conjugation-types` | grammar | Endings in -ám, -ím, -em and -iem (-am, -im after a long syllable by the rhythmic law), third person plural -ajú, -ia, -ú or -u, -ejú, -ujú, the stem learnt per verb from its first person, and the frequent irregular presents (idem, jem, viem, chcem) as chunks | `personal-pronouns-and-drop` | MSJ [I]; Slovake.eu A1 [I] |
 | `mat-and-nemat` | grammar | Having and not having (mám, nemám), máte for asking what a shop has, and nie je and nemáme for there is none | `present-conjugation-types` | MSJ [I]; spoken-usage note [I] |
 | `negation-ne` | grammar | ne- written together with the verb (neviem, nemám), nie je and nie som apart, and double negation with nikto and nič | `present-conjugation-types`, `byt-present` | PSP [I] |
 | `yes-no-questions` | grammar | Questions by intonation alone, with no inversion needed; short answers áno, hej, nie and the very frequent no | `byt-present` | MSJ [I]; spoken-usage note [I] |
@@ -158,7 +185,7 @@ Can-dos: `cando.a1.*` (`can-do.md` §1, A1).
 | `motion-to-places` | grammar | Going to a town or into a building with do plus the genitive, to an event or open place with na plus the accusative, and k plus dative to a person | `locative-place`, `accusative-singular` | MSJ [I] |
 | `genitive-in-chunks` | grammar | Genitive singular after quantities (a cup of coffee), do, z, od, bez and u (at someone's place), learnt as chunks before the full case | `noun-gender-and-animacy` | MSJ [I]; chunk-first *(judgement)* |
 | `instrumental-with` | grammar | s or so with the instrumental for company and the bare instrumental for transport (by bus, by train) | `noun-gender-and-animacy` | MSJ [I]; PSP (s and so) [I] |
-| `adjective-agreement` | grammar | Adjectives come before the noun and agree with it; the hard (-ý, -á, -é) and soft (-í, -ia, -ie) types, and short endings after a long syllable (krásny, not a double long) | `noun-gender-and-animacy`, `accusative-singular` | MSJ [I]; PSP (rhythmic law) [I] |
+| `adjective-agreement` | grammar | Adjectives come before the noun and agree with it; the hard (-ý, -á, -é) and soft (-í, -ia, -ie) types, chosen by the last consonant of the stem (hard d, t, n, l, g, h, ch, k take y; soft consonants take i), and short endings after a long syllable (krásny, not a double long) | `noun-gender-and-animacy`, `accusative-singular` | MSJ [I]; PSP (rhythmic law) [I] |
 | `possessives` | grammar | môj, tvoj, jeho, jej, náš, váš, ich: the first, second and plural ones agree like adjectives, jeho, jej and ich never change | `adjective-agreement` | MSJ [I] |
 | `demonstratives` | grammar | ten, tá, to and the emphatic tento and tamten; to je for this is | `adjective-agreement` | MSJ [I]; spoken-usage note [I] |
 | `modals-and-infinitive` | grammar | chcieť, môcť, musieť, smieť and vedieť plus infinitive; vedieť for knowing how and môcť for being allowed or able | `present-conjugation-types` | MSJ [I] |
@@ -169,13 +196,14 @@ Can-dos: `cando.a1.*` (`can-do.md` §1, A1).
 | `imperative-basic` | grammar | Singular and plural commands of frequent verbs (come, give, wait, look), and nech sa páči when handing something over | `present-conjugation-types` | MSJ [I]; spoken-usage note [I] |
 | `conjunctions-a-ale-alebo` | grammar | Joining words and clauses with and, but and or | — | MSJ [I] |
 | `everyday-vocab` | vocabulary | The most frequent words of everyday speech, ranked from spoken sources (§3), each noun learnt with its gender | `noun-gender-and-animacy` | frequency list (§3); CEFR |
-| `numbers-time` | vocabulary | Numbers, prices in euro and cents (Slovakia's currency since 2009), the 24-hour clock and phone numbers | — | CEFR; currency [I] |
+| `numbers-time` | vocabulary | Numbers, prices in euro and cents (Slovakia's currency since 2009), the 24-hour clock as read in timetables, and phone numbers; telling the time in conversation is telling-the-time | — | CEFR; currency [I] |
 | `numbers-and-noun-forms` | vocabulary | jeden agreeing like an adjective, dva or dve by gender, the nominative plural after two to four and the genitive plural after five, learnt in price chunks (two euros, five euros) | `numbers-time` | MSJ [I]; chunk-first *(judgement)* |
+| `telling-the-time` | vocabulary | hodina, hodiny and hodín after one, two to four and five and up, with je or sú (the counted-noun rule); o plus the locative of the feminine ordinal (o piatej) for at a time; the conversational half and quarter hours counted forward to the next hour (pol plus the genitive ordinal, štvrť na, trištvrte na) beside the 24-hour form of timetables; asking the time with koľko; all as chunks at A1 | `numbers-and-noun-forms`, `locative-place` | CEFR; MSJ [I]; added on review (A3) |
 | `family-vocab` | vocabulary | Family members and partners, with the everyday mama, mamka, oco, ocino forms | `noun-gender-and-animacy` | CEFR; spoken-usage note [I] |
 | `food-drink-vocab` | vocabulary | Foods, drinks and meals on menus and shop signs, with everyday Slovak dishes | `noun-gender-and-animacy` | CEFR |
 | `home-vocab` | vocabulary | Rooms, furniture and household objects, with their genders | `noun-gender-and-animacy` | CEFR |
 | `colors-vocab` | vocabulary | Colour words with their agreeing endings | `adjective-agreement` | CEFR |
-| `body-vocab` | vocabulary | Parts of the body, with the irregular plurals of eye, ear and hand | `noun-gender-and-animacy` | CEFR; MSJ [I] |
+| `body-vocab` | vocabulary | Parts of the body, with the irregular plurals of eye and ear (oči, uši) | `noun-gender-and-animacy` | CEFR; MSJ [I] |
 | `clothing-vocab` | vocabulary | Everyday clothes, sizes and colours when shopping | `noun-gender-and-animacy` | CEFR |
 | `weather-vocab` | vocabulary | Weather words and impersonal weather sentences | — | CEFR |
 | `places-town-vocab` | vocabulary | Shops, services, stations and places in town as written on signs | `noun-gender-and-animacy` | CEFR |
@@ -184,18 +212,18 @@ Can-dos: `cando.a1.*` (`can-do.md` §1, A1).
 | `days-months-seasons` | vocabulary | Days and months written in lower case, v with days, and dates with an ordinal and a full stop | `numbers-time` | PSP [I] |
 | `common-adjectives` | vocabulary | The most frequent adjectives with their agreeing forms | `adjective-agreement` | frequency list (§3) |
 | `common-verbs` | vocabulary | The most frequent verbs in speech, each with its present pattern and l-participle | `present-conjugation-types` | frequency list (§3) |
-| `letters-and-diacritics` | pronunciation | The 46 letters and digraphs, including á, ä, č, ď, dz, dž, é, ch, í, ĺ, ľ, ň, ó, ô, ŕ, š, ť, ú, ý, ž: the acute (dĺžeň) for length, the háček (mäkčeň) for softness | — | PSP [I] |
+| `letters-and-diacritics` | pronunciation | The 46 letters and digraphs, including á, ä, č, ď, dz, dž, é, ch, í, ĺ, ľ, ň, ó, ô, ŕ, š, ť, ú, ý, ž: the acute (dĺžeň) for length, the mäkčeň for softness (printed as an apostrophe-like stroke on ď, ť, ľ and Ľ), the dve bodky on ä and the vokáň on ô | — | PSP [I] |
 | `vowel-length` | pronunciation | Length is written with the acute and can change meaning; it is independent of stress | `letters-and-diacritics` | PSP [I]; Kráľ [I] |
 | `rhythmic-law` | pronunciation | Two long syllables normally do not follow each other inside a word, so an ending is shortened after a long syllable, with listed exceptions | `vowel-length` | PSP [I] |
-| `soft-consonants` | pronunciation | ď, ť, ň, ľ, and d, t, n, l said soft before e and i in native words without a written háček (exceptions in loans); ľ is said as plain l by many western speakers, accepted | `letters-and-diacritics` | PSP [I]; Kráľ [I]; spoken-usage note [I] |
+| `soft-consonants` | pronunciation | ď, ť, ň, ľ, and d, t, n, l said soft before e and i in native words without a written háček, except a short native list (ten, tento, jeden, teda, vtedy), the adjective endings -é, -ého, -ému, and many loans; ľ is said as plain l by many western speakers, accepted | `letters-and-diacritics` | PSP [I]; Kráľ [I]; spoken-usage note [I] |
 | `diphthongs-and-a-umlaut` | pronunciation | The four diphthongs (ô said uo) and ä, said as e by most speakers and as a more open vowel in careful speech; both accepted | `vowel-length` | PSP [I]; Kráľ [I] |
 | `syllabic-r-l` | pronunciation | r and l as the vowel of a syllable (vlk, krk, prst), and their long forms ŕ and ĺ in a few words | `letters-and-diacritics` | Kráľ [I] |
 | `first-syllable-stress` | pronunciation | The main stress falls on the first syllable of the word, or on a one-syllable preposition before it | — | Kráľ [I] |
 | `high-frequency-spoken-forms` | pronunciation | The forms natives use all the time: hej and no for yes, jj in chat, čau and ahoj, vďaka, dobre, the swallowed sounds of fast speech, recognised from day one | `byt-present`, `yes-no-questions` | spoken-usage note [I]; spoken corpus check (§3) *(judgement)* |
 | `alphabet-and-spelling-aloud` | pronunciation | Letter names including the letters with diacritics, and the symbols needed for an email address | `letters-and-diacritics` | PSP [I]; CEFR |
 | `question-intonation` | pronunciation | Intonation alone turns a statement into a yes/no question | `yes-no-questions` | Kráľ (prosody) [I] |
-| `typing-slovak-diacritics` | pronunciation | Typing á, ä, č, ď, é, í, ĺ, ľ, ň, ó, ô, ŕ, š, ť, ú, ý and ž on phone and computer keyboards (long-press, the Slovak layout, dead keys for the acute and the háček), and why text without diacritics is read but never written | `letters-and-diacritics` | PSP [I]; input note *(judgement)* |
-| `introducing-yourself` | phrasing | Name (with the fixed chunk for my name is), where you are from, where you live, age, job and languages, and asking the same of others | `byt-present`, `reflexive-sa-si`, `greetings-politeness` | CEFR (shared id); Slovake.eu A1 [I] |
+| `typing-slovak-diacritics` | pronunciation | Typing á, ä, č, ď, é, í, ĺ, ľ, ň, ó, ô, ŕ, š, ť, ú, ý and ž on phone and computer keyboards (long-press, the Slovak layout, dead keys for the acute and the háček), the stroke on ď, ť, ľ typed as a mäkčeň and never as an apostrophe, and why text without diacritics is read but never written | `letters-and-diacritics` | PSP [I]; input note *(judgement)* |
+| `introducing-yourself` | phrasing | Name (with the fixed chunk for my name is, and women's surnames in -ová in the nominative), where you are from, where you live, age, job and languages, and asking the same of others | `byt-present`, `reflexive-sa-si`, `greetings-politeness` | CEFR (shared id); Slovake.eu A1 [I] |
 | `likes-and-dislikes` | phrasing | Saying what you like, love or dislike, and agreeing with aj ja and ani ja | `liking-mat-rad-pacit-sa` | CEFR (shared id) |
 | `everyday-transactions` | phrasing | Ordering, asking prices and paying, with the formulas natives use (prosím si, nech sa páči, zaplatím) | `numbers-and-noun-forms`, `modals-and-infinitive`, `tykanie-and-vykanie` | CEFR (shared id); spoken-usage note [I] |
 | `simple-online-posts` | phrasing | A short post about what you did or liked, a reaction to a post, and an online form (meno, priezvisko, rodné číslo field labels) | `introducing-yourself`, `past-tense-l-participle` | CEFR (shared id) |
@@ -236,7 +264,7 @@ Can-dos: `cando.a2.*` (`can-do.md` §1, A2).
 | `dative-experiencer` | grammar | Feelings and states with a dative (I am cold, I am sorry, I am fine, I am bored) | `dative-case`, `clitic-second-position` | MSJ [I]; spoken-usage note [I] |
 | `locative-instrumental-full` | grammar | Singular and plural forms; o plus locative for about, po for after and along, and medzi, nad, pod, pred, za with the instrumental | `locative-place`, `instrumental-with` | MSJ [I] |
 | `pronoun-case-forms` | grammar | Long and short forms (mňa and ma, mne and mi, jeho, ho and neho), when each is used, and the n- forms after prepositions | `dative-case`, `genitive-case` | MSJ [I] |
-| `plural-and-virile-forms` | grammar | Nominative plurals, and the separate plural for groups of men or mixed groups (dobrí chlapi) against all other nouns (dobré ženy, dobré mestá) | `noun-gender-and-animacy`, `adjective-agreement` | MSJ [I] |
+| `plural-and-virile-forms` | grammar | Nominative plurals, and the separate plural for groups of men or mixed groups (dobrí chlapi) against all other nouns (dobré ženy, dobré mestá); the men's -i against the other -y in spelling, and the consonant changes k to c, h to z, ch to s before the men's -i | `noun-gender-and-animacy`, `adjective-agreement`, `stem-alternations-and-mobile-vowels` | MSJ [I] |
 | `adjective-declension` | grammar | Adjective endings in all cases, hard and soft, and the possessive adjectives in -ov and -in (otcov, mamin) | `adjective-agreement`, `genitive-case`, `dative-case` | MSJ [I] |
 | `comparative-superlative` | grammar | Comparatives in -ší and -ejší, the irregulars (lepší, horší, väčší, menší), naj- for the superlative, ako or než for than, and equality with taký ... ako, rovnako ... ako and rovnaký ako | `adjective-agreement` | MSJ [I] |
 | `numerals-and-case` | grammar | The full rule behind the price chunks, dvaja, traja and štyria for men, and the verb agreement after numbers | `numbers-and-noun-forms`, `genitive-case` | MSJ [I] |
@@ -245,11 +273,11 @@ Can-dos: `cando.a2.*` (`can-do.md` §1, A2).
 | `subordinators` | grammar | Linking clauses with that, because (lebo and pretože), when, if and while, with a comma before each | `conjunctions-a-ale-alebo` | MSJ [I]; PSP (comma) [I] |
 | `reflexive-svoj` | grammar | svoj for possession by the subject of the clause in any person | `possessives` | MSJ [I] |
 | `imperative-full` | grammar | First person plural commands (let's go), and negative commands, usually with the imperfective verb | `imperative-basic`, `verbal-aspect-pairs` | MSJ [I] |
-| `time-expressions` | grammar | pred with the instrumental for ago, o with the accusative for in (time), za for within, od ... do, cez and počas, duration in the accusative (celý deň), and frequency words (často, vždy, nikdy, každý deň, raz za týždeň) | `genitive-case` | MSJ [I] |
+| `time-expressions` | grammar | pred with the instrumental for ago, o with the accusative for in (time) against o with the locative ordinal for clock time (telling-the-time), za for within, od ... do, cez and počas, duration in the accusative (celý deň), and frequency words (často, vždy, nikdy, každý deň, raz za týždeň) | `genitive-case`, `telling-the-time` | MSJ [I] |
 | `prefixed-motion-verbs` | grammar | ísť and chodiť, and the prefixed family (prísť, odísť, vojsť, vyjsť, prejsť) with their present forms | `verbal-aspect-pairs`, `motion-to-places` | MSJ [I] |
 | `noun-declension-patterns` | grammar | The declension patterns taught through model nouns (chlap, hrdina, dub, stroj; žena, ulica, dlaň, kosť; mesto, srdce, vysvedčenie, dievča), and how to choose a noun's pattern from its gender, animacy and ending | `genitive-case`, `dative-case`, `locative-instrumental-full` | MSJ [I]; PSP [I] |
-| `stem-alternations-and-mobile-vowels` | grammar | Vowels that drop or appear in declension (pes and psa, deň and dňa), the lengthened genitive plural (žien, miest, matiek), and consonant changes before endings (k to c, h to z, ch to s in the plural for men; k to č in verb stems) | `noun-declension-patterns` | MSJ [I]; PSP [I] |
-| `names-and-surnames` | grammar | First names and surnames in every case, women's surnames in -ová and adjectival surnames in -ský and -ská, and family names in the plural (Novákovci) | `noun-declension-patterns` | MSJ [I]; PSP [I] |
+| `stem-alternations-and-mobile-vowels` | grammar | Vowels that drop or appear in declension (pes and psa, deň and dňa), the lengthened genitive plural (žien, miest, matiek), and consonant changes before endings (k to c, h to z, ch to s in the plural for men; k to č in verb stems); taught early in A2 for recognition, as the A1 accusative and genitive chunks already show them | `accusative-singular`, `genitive-case` | MSJ [I]; PSP [I] |
+| `names-and-surnames` | grammar | First names and surnames in the oblique cases, women's surnames in -ová and adjectival surnames in -ský and -ská declined, and family names in the plural (Novákovci); the nominative -ová form is met earlier in introductions and address | `noun-declension-patterns` | MSJ [I]; PSP [I] |
 | `reflexive-pronoun-seba-and-reciprocals` | grammar | The full reflexive pronoun (seba, sebe, sebou) after prepositions and for emphasis, beside the short sa and si; reciprocal meaning with sa and navzájom or jeden druhého | `reflexive-sa-si`, `pronoun-case-forms` | MSJ [I] |
 | `tag-questions` | grammar | Checking and seeking agreement with však?, nie?, že? and či nie? at the end of a statement, and recognising či at the start of a direct question in speech | `yes-no-questions` | MSJ [I]; spoken-usage note [I] |
 | `should-mal-by-and-treba` | grammar | mal by (should) agreeing with the subject, treba and netreba with an infinitive, potrebovať, and dá sa for it can be done | `conditional-polite`, `modals-and-infinitive` | MSJ [I]; spoken-usage note [I] |
@@ -279,7 +307,7 @@ Can-dos: `cando.a2.*` (`can-do.md` §1, A2).
 | `everyday-particles` | phrasing | no, však, teda, fakt, proste, veď and akože: what each does in a conversation, as heard in every clip | `greetings-politeness` | spoken-usage note [I]; frequency-first *(judgement)* |
 | `polite-requests` | register | prosím, mohli by ste, chcel by som and the softening that makes a request polite | `conditional-polite`, `tykanie-and-vykanie` | CEFR (shared id) |
 | `informal-messages` | register | How chats open and close, the abbreviations (jj, nn, dik), and texting without diacritics, read but not produced | `greetings-politeness`, `tykanie-and-vykanie` | CEFR (shared id); spoken-usage note [I] |
-| `titles-and-address` | register | pán and pani with a surname or a title (pán doktor, pani učiteľka), academic titles on letters and doors, and first names with vy at work | `tykanie-and-vykanie` | cultural note [I] |
+| `titles-and-address` | register | pán and pani with a surname (including women's surnames in -ová, nominative) or a title (pán doktor, pani učiteľka), academic titles on letters and doors, and first names with vy at work | `tykanie-and-vykanie` | cultural note [I] |
 
 **Placement.**
 - **Aspect at A2** (`verbal-aspect-pairs`, `aspect-in-tenses`), as Slovak-as-a-foreign-language
@@ -315,8 +343,8 @@ Can-dos: `cando.b1.*` (`can-do.md` §1, B1).
 | `word-order-and-emphasis` | grammar | Free word order for topic and new information, with the short words still second | `clitic-second-position` | MSJ [I] |
 | `verb-government` | grammar | Verbs whose objects take the genitive, dative or instrumental, and verbs with fixed prepositions (wait for, be afraid of, deal with) | `dative-case`, `genitive-case` | MSJ [I] |
 | `ordinals-and-dates` | grammar | Ordinal numbers, dates in the genitive (the first of January), and the full stop after an ordinal written in figures | `numerals-and-case`, `days-months-seasons` | PSP [I] |
-| `i-y-spelling` | grammar | Spelling i or y after b, m, p, r, s, v, z and l, which sound the same: the listed words and their families, and the endings that depend on gender | `letters-and-diacritics`, `plural-and-virile-forms` | PSP [I] |
-| `numeral-groups` | grammar | The forms for groups of men (dvaja, piati), the genitive after five men (piati or päť mužov), and the collective dvoje and troje for children and pairs | `numerals-and-case` | MSJ [I] |
+| `i-y-spelling` | grammar | Spelling i or y after the ambivalent consonants b, m, p, r, s, v, z (and f in loans), which sound the same: the listed words (vybrané slová) and their families; the hard, soft and ambivalent consonant groups behind the endings are taught earlier with adjective-agreement and plural-and-virile-forms | `letters-and-diacritics`, `plural-and-virile-forms` | PSP [I] |
+| `numeral-groups` | grammar | The forms for groups of men (dvaja, piati), the genitive after five men (piati or päť mužov), and the generic numerals dvoje and troje for plural-only nouns and sets (children are counted with dve and tri) | `numerals-and-case` | MSJ [I] |
 | `secondary-imperfectives` | grammar | Turning a prefixed perfective back into an imperfective with -ovať, -ávať, -ievať or -ať (prepísať and prepisovať), and the aspect triplets this creates | `prefixed-verbs-meaning` | MSJ [I] |
 | `determinate-motion-verbs` | grammar | The pairs for one trip in one direction against repeated or round trips (niesť and nosiť, viesť and vodiť, viezť and voziť, letieť and lietať, bežať and behať), and their prefixed forms | `prefixed-motion-verbs` | MSJ [I] |
 | `nech-and-wishes` | grammar | nech with the present for third-person commands and permission (let him, let it), set wishes with nech, and kiež and kiežby for wishes | `imperative-full`, `conditional-polite` | MSJ [I] |
@@ -330,7 +358,7 @@ Can-dos: `cando.b1.*` (`can-do.md` §1, B1).
 | `housing-vocab` | vocabulary | Renting, neighbours, repairs and utilities | `home-vocab` | CEFR (shared id) |
 | `everyday-admin-vocab` | vocabulary | Banks, forms, the birth number, appointments, health insurance and official letters | `numbers-time` | CEFR (shared id) |
 | `false-friends` | vocabulary | Words that look like the learner's own but mean something else, keyed by native language (§5) | `everyday-vocab` | CEFR (shared id) |
-| `everyday-slang-and-loans` | vocabulary | English, German and Hungarian loans in speech, Czech words heard every day, and the mild slang of young speakers, all for recognition | `everyday-vocab` | spoken-usage note [I] |
+| `everyday-slang-and-loans` | vocabulary | English, German and Hungarian loans in speech, Czech words heard every day, and the mild slang of young speakers, all for recognition; recognition only | `everyday-vocab` | spoken-usage note [I] |
 | `intonation-patterns` | pronunciation | Statements, questions, lists and contrast | `question-intonation` | Kráľ (prosody) [I] |
 | `connected-speech-reductions` | pronunciation | Dropped and merged sounds of fast conversation | `high-frequency-spoken-forms` | spoken-usage note [I] |
 | `assimilation-across-words` | pronunciation | Voicing carried across word boundaries and the linking that makes phrases sound like one word | `consonant-clusters-and-voicing` | Kráľ [I] |
@@ -347,12 +375,13 @@ Can-dos: `cando.b1.*` (`can-do.md` §1, B1).
 | `informal-go-between` | phrasing | Relaying what one person says to another in an informal situation | `indirect-speech-and-ci` | CEFR (shared id) |
 | `formal-register` | register | vy throughout, formal openings and closings (Vážený pán, S pozdravom), and the conditional of courtesy | `tykanie-and-vykanie`, `conditional-polite` | CEFR (shared id); PSP [I] |
 | `spoken-vs-standard` | register | What is standard and what is colloquial or regional in what learners hear, when each is fine, and why writing keeps to the standard | `high-frequency-spoken-forms` | spoken-usage note [I]; JÚĽŠ norm [I] |
-| `czech-in-slovak-life` | register | Most Slovaks understand Czech and hear it daily in film, TV, music and online; recognising common Czech words and forms, and knowing that Czech-influenced words (bohemisms) are frequent in speech but avoided in standard writing | `everyday-slang-and-loans` | sociolinguistic note [I]; *(judgement)* |
+| `czech-in-slovak-life` | register | Most Slovaks understand Czech and hear it daily in film, TV, music and online; recognising common Czech words and forms, and knowing that Czech-influenced words (bohemisms) are frequent in speech but avoided in standard writing; recognition only | `everyday-slang-and-loans` | sociolinguistic note [I]; *(judgement)* |
 
 **Placement.**
-- **`i-y-spelling` at B1.** The listed words (*vybrané slová*) are a famous difficulty for Slovak
-  schoolchildren too; learners meet it when they start writing connected text *(judgement)*.
-- **`numeral-groups`** at B1 because *dvaja* and *dvoje* are frequent in news and talk [I].
+- **`i-y-spelling` at B1.** The listed words (*vybrané slová*) after the ambivalent consonants are a
+  famous difficulty for Slovak schoolchildren too; learners meet them when they start writing
+  connected text *(judgement)*. The hard/soft rule behind endings comes earlier (A1–A2).
+- **`numeral-groups`** at B1 because *dvaja* and the generic *dvoje* are frequent in news and talk [I].
 - **`czech-in-slovak-life`** at B1 because Czech content reaches Slovak feeds early; it is recognition
   and orientation, not a second language *(judgement)*.
 
@@ -369,7 +398,7 @@ Can-dos: `cando.b2.*` (`can-do.md` §1, B2).
 
 | Id | Category | What it covers | Prerequisites | Source |
 |---|---|---|---|---|
-| `adverbial-participles` | grammar | The present form in -úc, -iac and the past form in -vši, mainly in writing and news | `present-conjugation-types`, `past-tense-full` | MSJ [I] |
+| `adverbial-participles` | grammar | The present form in -úc, -iac for reading and formal writing (rare in conversation); the past form in -vši for recognition only, as it is practically obsolete | `present-conjugation-types`, `past-tense-full` | MSJ [I] |
 | `adjectival-participles` | grammar | Active participles in -úci and -iaci and passive ones in -ný and -tý used as adjectives in news and official texts | `passive-participles` | MSJ [I] |
 | `past-conditional` | grammar | Unreal past conditions and regrets (if I had known, I would have come), and the simple conditional used for the past in speech | `conditional-full` | MSJ [I]; spoken-usage note [I] |
 | `concessive-clauses` | grammar | hoci, aj keď, napriek tomu, že and i keď | `subordinators` | MSJ [I] |
@@ -382,7 +411,7 @@ Can-dos: `cando.b2.*` (`can-do.md` §1, B2).
 | `science-environment-vocab` | vocabulary | Climate, energy, forests and research | `nature-and-animals-vocab` | CEFR (shared id) |
 | `arts-culture-vocab` | vocabulary | Film, literature, music and theatre, and talking about a work | `leisure-sports-vocab` | CEFR (shared id) |
 | `word-building` | vocabulary | Suffixes and prefixes for nouns, adjectives and verbs, and word families | `prefixed-verbs-meaning` | CEFR (shared id); MSJ [I] |
-| `regional-lexical-variation` | vocabulary | Everyday words that differ between west, centre and east, for recognition | `everyday-slang-and-loans` | spoken-usage note [I] |
+| `regional-lexical-variation` | vocabulary | Everyday words that differ between west, centre and east, for recognition; recognition only | `everyday-slang-and-loans` | spoken-usage note [I] |
 | `emphatic-stress-and-focus` | pronunciation | Moving the melody and adding stress to mark contrast and focus | `intonation-patterns` | Kráľ [I] |
 | `reading-aloud-standard` | pronunciation | The careful pronunciation of news reading: ľ, ä, length and stress as the norm describes | `soft-consonants`, `rhythmic-law` | Kráľ [I] |
 | `argument-connectors` | phrasing | Connectors for adding, contrasting, concluding and giving examples | `cause-and-consequence` | CEFR (shared id) |
@@ -422,9 +451,9 @@ Can-dos: `cando.c1.*` (`can-do.md` §1, C1).
 | `academic-lexicon` | vocabulary | Hedges, reporting verbs and abstract nouns of academic and specialised texts | `word-building` | CEFR (shared id) |
 | `proverbs-and-references` | vocabulary | Common sayings and shared cultural references, with where they are used | `idioms` | CEFR (shared id) |
 | `synonym-precision` | vocabulary | Choosing between near-synonyms by meaning, register and collocation | `word-building` | CEFR (shared id) |
-| `colloquial-lexicon` | vocabulary | Colloquial words of city and youth speech, for recognition, with the ones that are rude | `everyday-slang-and-loans` | spoken-usage note [I] |
+| `colloquial-lexicon` | vocabulary | Colloquial words of city and youth speech, for recognition, with the ones that are rude; recognition only | `everyday-slang-and-loans` | spoken-usage note [I] |
 | `expressive-intonation` | pronunciation | Intonation for surprise, irony, insistence and politeness | `emphatic-stress-and-focus` | CEFR (shared id) |
-| `dialect-pronunciation` | pronunciation | Recognising western, central and eastern speech, including the stress on the second-to-last syllable in eastern dialects and the missing soft l in the west | `first-syllable-stress`, `soft-consonants` | dialectology [I] |
+| `dialect-pronunciation` | pronunciation | Recognising western, central and eastern speech: eastern penultimate stress and no vowel length; western speech without ľ, ä, ô or the rhythmic law; central speech closest to the standard; recognition only | `first-syllable-stress`, `soft-consonants` | dialectology [I] |
 | `debate-and-persuasion` | phrasing | Persuading, rebutting and holding the floor | `structuring-an-argument`, `polite-disagreement` | CEFR (shared id) |
 | `explaining-cultural-references` | phrasing | Explaining a reference, custom or allusion to someone outside the culture | `proverbs-and-references` | CEFR (shared id) |
 | `idiomatic-fluency` | phrasing | Using idioms naturally and following them at speed | `idioms` | CEFR (shared id) |
@@ -436,10 +465,10 @@ Can-dos: `cando.c1.*` (`can-do.md` §1, C1).
 | `written-cohesion` | phrasing | Linking paragraphs and keeping reference clear in long texts | `structuring-an-argument` | CEFR (shared id) |
 | `register-switching` | register | Moving between standard, colloquial and regional speech as a situation changes | `spoken-vs-standard`, `formal-register` | CEFR (shared id) |
 | `online-tone-and-register` | register | Adapting tone and register in comments, chats and posts | `online-comments-and-replies` | CEFR (shared id) |
-| `strong-language-awareness` | register | Recognising swearing, its strength and where it is acceptable; never produced by Okiri content | `colloquial-lexicon` | CEFR (shared id) |
+| `strong-language-awareness` | register | Recognising swearing, its strength and where it is acceptable; never produced by Okiri content; recognition only | `colloquial-lexicon` | CEFR (shared id) |
 | `literary-and-journalistic-register` | register | The styles of literature, columns and long-form journalism | `media-register` | CEFR (shared id) |
-| `dialect-awareness` | register | Western, central and eastern Slovak, where each is spoken, and their place in song, comedy and everyday life | `dialect-pronunciation` | dialectology [I] |
-| `language-contact` | register | Hungarian in the south, Romani, Rusyn and Ukrainian in the east, and bilingual signs; how Slovak speech in these regions sounds, described respectfully | `czech-in-slovak-life` | sociolinguistic note [I]; *(judgement)* |
+| `dialect-awareness` | register | Western, central and eastern Slovak, where each is spoken, and their place in song, comedy and everyday life; recognition only | `dialect-pronunciation` | dialectology [I] |
+| `language-contact` | register | Hungarian in the south, Romani, Rusyn and Ukrainian in the east, and bilingual signs; how Slovak speech in these regions sounds, described respectfully; recognition only | `czech-in-slovak-life` | sociolinguistic note [I]; *(judgement)* |
 
 **Placement.**
 - **`dialect-pronunciation` and `dialect-awareness`** at C1, including eastern stress on the
@@ -461,11 +490,11 @@ Can-dos: `cando.c2.*` (`can-do.md` §1, C2).
 
 | Id | Category | What it covers | Prerequisites | Source |
 |---|---|---|---|---|
-| `literary-and-archaic-forms` | grammar | Older forms and word order in classic literature, folk texts and liturgy | `adverbial-participles` | MSJ [I] |
+| `literary-and-archaic-forms` | grammar | Older forms and word order in classic literature, folk texts and liturgy, including the past adverbial participle in -vši; recognition only | `adverbial-participles` | MSJ [I] |
 | `stylistic-word-order` | grammar | Word order and short-word placement as style in literature, journalism and speeches | `word-order-and-emphasis` | MSJ [I] |
 | `orthography-and-norm-points` | grammar | Commas, capitals, the exceptions to the rhythmic law and other points where careful writers check the rules | `i-y-spelling`, `rhythmic-law` | PSP [I] |
 | `connotation-and-nuance` | vocabulary | Connotation and nuance in word choice | `synonym-precision` | CEFR (shared id) |
-| `rare-and-literary-lexicon` | vocabulary | Rare, literary and archaic words | `academic-lexicon` | CEFR (shared id) |
+| `rare-and-literary-lexicon` | vocabulary | Rare, literary and archaic words; recognition only | `academic-lexicon` | CEFR (shared id) |
 | `prosody-for-precision` | pronunciation | Using prosody so that finer points of meaning are clear | `expressive-intonation` | CEFR (shared id) |
 | `regional-accents` | pronunciation | Following any regional accent at speed | `dialect-pronunciation` | CEFR (shared id) |
 | `allusion-and-wordplay` | phrasing | Allusion to literature, songs and film in speech and writing | `wordplay-and-humour` | CEFR (shared id) |
@@ -566,7 +595,9 @@ Notes on concepts, not new concepts. All are [I].
 - Cases and free word order transfer conceptually; vowel length is familiar from Hindi.
 - Three genders and animacy are new.
 - Aspect is a familiar idea from Hindi perfective and habitual forms.
-- Soft *ť* and *ď* are close to Hindi palatal stops; retroflex habits must be avoided for *t* and *d*.
+- *ť* and *ď* are palatal stops with no affrication: do not substitute Hindi च and ज (affricates),
+  which sound like Slovak *č* and *dž*; dental *t* and *d* transfer well, and retroflex habits must be
+  avoided for *t* and *d*.
 
 ### Brazilian Portuguese (pt-BR)
 - Pronoun dropping transfers; vowel reduction and nasal vowels must be unlearnt.
@@ -585,9 +616,9 @@ Notes on concepts, not new concepts. All are [I].
 ## 6. Judgement calls to verify
 
 In rough order of impact:
-1. **Spoken-forms-first policy.** Check with native reviewers from Bratislava, central Slovakia and
-   Košice that the spoken forms and particles are what learners should hear and may say, and that
-   accepting *l* for *ľ* and *e* for *ä* in speech is right.
+1. **Spoken-forms-first policy.** Check against Kráľ and tagged clips from Bratislava, central
+   Slovakia and Košice (AI review, no native reviewer) that the spoken forms and particles are what
+   learners should hear and may say, and that accepting *l* for *ľ* and *e* for *ä* in speech is right.
 2. **The Czech policy.** Confirm that recognising Czech from B1 (`czech-in-slovak-life`), tagging
    bohemisms as non-standard but frequent, and labelling Czech media as Czech is acceptable to Slovak
    users and teachers.
@@ -596,10 +627,14 @@ In rough order of impact:
    at A2.
 4. **Norm sources.** Confirm the current editions of PSP, KSSJ and Kráľ, and whether JÚĽŠ has newer
    recommendations on commas and the rhythmic-law exceptions.
-5. **`i-y-spelling` at B1.** Confirm that learners do not need it earlier for A2 writing.
-6. **Eastern stress and the dialect concepts.** Check the descriptions with a dialectologist.
+5. **`i-y-spelling` at B1.** Resolved on review (A1): the hard/soft consonant rule behind endings is
+   now taught with `adjective-agreement` (A1) and `plural-and-virile-forms` (A2); only the listed
+   words stay at B1.
+6. **Eastern stress and the dialect concepts.** Check the descriptions against a published Slovak
+   dialectology (Štolc's atlas or a handbook), read by AI; no dialectologist is assumed.
 7. **`language-contact`.** Review the wording on the Hungarian minority and the Roma, Rusyn and
-   Ukrainian communities with native reviewers from those communities so that it is respectful.
+   Ukrainian communities against those communities' own published style guidance, read by AI, so
+   that it is respectful.
 8. **Vocabulary numbers.** No open official word list per level is known; confirm.
 9. **SNK licence.** The corpus is free for research after registration [V]; ask JÚĽŠ for commercial
    terms before using its frequency lists in a product.
@@ -638,14 +673,14 @@ prerequisites, can-do ids, description). Validated with
 `python3 docs/curriculum/validate.py docs/curriculum/sk.md`. The bundle is loaded by language code
 (`lingala-pilot.md` §2.1).
 
-### A1 (59 concepts)
+### A1 (60 concepts)
 
 ```concepts
 noun-gender-and-animacy | Three genders and animacy | grammar | A1 | - | cando.a1.grammar, cando.a1.vocabulary | Masculine (mostly a consonant), feminine (mostly -a) and neuter (-o, -e, -ie, -a); masculine nouns are animate or inanimate, which changes the object form and the plural
 no-articles | No articles | grammar | A1 | - | cando.a1.grammar, cando.a1.reading | Slovak has no articles: definiteness comes from context, word order and demonstratives; learners stop looking for them
 personal-pronouns-and-drop | Subject pronouns and dropping them | grammar | A1 | - | cando.a1.grammar, cando.a1.speaking | ja, ty, on, ona, ono, my, vy, oni, ony; the verb ending shows the subject, so pronouns are used only for contrast or emphasis
 byt-present | byť (to be) | grammar | A1 | personal-pronouns-and-drop | cando.a1.grammar, cando.a1.speaking | som, si, je, sme, ste, sú, and the negative nie som, nie je written apart; one verb for identity, origin, job, place and state
-present-conjugation-types | Present tense: the main patterns | grammar | A1 | personal-pronouns-and-drop | cando.a1.grammar, cando.a1.speaking | Endings in -ám, -ím, -em and -iem, with -ú or -ia in the third person plural and the stem learnt per verb from its first person
+present-conjugation-types | Present tense: the main patterns | grammar | A1 | personal-pronouns-and-drop | cando.a1.grammar, cando.a1.speaking | Endings in -ám, -ím, -em and -iem (-am, -im after a long syllable by the rhythmic law), third person plural -ajú, -ia, -ú or -u, -ejú, -ujú, the stem learnt per verb from its first person, and the frequent irregular presents (idem, jem, viem, chcem) as chunks
 mat-and-nemat | mať and nemať | grammar | A1 | present-conjugation-types | cando.a1.grammar, cando.a1.interaction | Having and not having (mám, nemám), máte for asking what a shop has, and nie je and nemáme for there is none
 negation-ne | Negation | grammar | A1 | present-conjugation-types, byt-present | cando.a1.grammar | ne- written together with the verb (neviem, nemám), nie je and nie som apart, and double negation with nikto and nič
 yes-no-questions | Yes/no questions | grammar | A1 | byt-present | cando.a1.interaction, cando.a1.grammar | Questions by intonation alone, with no inversion needed; short answers áno, hej, nie and the very frequent no
@@ -656,7 +691,7 @@ locative-place | Where something is: v and na | grammar | A1 | noun-gender-and-a
 motion-to-places | Where to: do and na | grammar | A1 | locative-place, accusative-singular | cando.a1.grammar, cando.a1.interaction | Going to a town or into a building with do plus the genitive, to an event or open place with na plus the accusative, and k plus dative to a person
 genitive-in-chunks | The genitive in everyday chunks | grammar | A1 | noun-gender-and-animacy | cando.a1.grammar, cando.a1.listening | Genitive singular after quantities (a cup of coffee), do, z, od, bez and u (at someone's place), learnt as chunks before the full case
 instrumental-with | With: s and the instrumental | grammar | A1 | noun-gender-and-animacy | cando.a1.grammar | s or so with the instrumental for company and the bare instrumental for transport (by bus, by train)
-adjective-agreement | Adjective agreement | grammar | A1 | noun-gender-and-animacy, accusative-singular | cando.a1.grammar | Adjectives come before the noun and agree with it; the hard (-ý, -á, -é) and soft (-í, -ia, -ie) types, and short endings after a long syllable (krásny, not a double long)
+adjective-agreement | Adjective agreement | grammar | A1 | noun-gender-and-animacy, accusative-singular | cando.a1.grammar | Adjectives come before the noun and agree with it; the hard (-ý, -á, -é) and soft (-í, -ia, -ie) types, chosen by the last consonant of the stem (hard d, t, n, l, g, h, ch, k take y; soft consonants take i), and short endings after a long syllable (krásny, not a double long)
 possessives | Possessives | grammar | A1 | adjective-agreement | cando.a1.speaking, cando.a1.grammar | môj, tvoj, jeho, jej, náš, váš, ich: the first, second and plural ones agree like adjectives, jeho, jej and ich never change
 demonstratives | This and that | grammar | A1 | adjective-agreement | cando.a1.speaking, cando.a1.grammar | ten, tá, to and the emphatic tento and tamten; to je for this is
 modals-and-infinitive | Wanting, being able and needing | grammar | A1 | present-conjugation-types | cando.a1.grammar, cando.a1.interaction | chcieť, môcť, musieť, smieť and vedieť plus infinitive; vedieť for knowing how and môcť for being allowed or able
@@ -667,13 +702,14 @@ future-and-perfective | The future | grammar | A1 | modals-and-infinitive | cand
 imperative-basic | Basic commands and offers | grammar | A1 | present-conjugation-types | cando.a1.interaction, cando.a1.listening | Singular and plural commands of frequent verbs (come, give, wait, look), and nech sa páči when handing something over
 conjunctions-a-ale-alebo | a, ale, alebo | grammar | A1 | - | cando.a1.writing, cando.a1.grammar | Joining words and clauses with and, but and or
 everyday-vocab | Everyday words | vocabulary | A1 | noun-gender-and-animacy | cando.a1.vocabulary, cando.a1.listening | The most frequent words of everyday speech, ranked from spoken sources (§3), each noun learnt with its gender
-numbers-time | Numbers, prices and time | vocabulary | A1 | - | cando.a1.listening, cando.a1.mediation | Numbers, prices in euro and cents (Slovakia's currency since 2009), the 24-hour clock and phone numbers
+numbers-time | Numbers, prices and time | vocabulary | A1 | - | cando.a1.listening, cando.a1.mediation | Numbers, prices in euro and cents (Slovakia's currency since 2009), the 24-hour clock as read in timetables, and phone numbers; telling the time in conversation is telling-the-time
 numbers-and-noun-forms | Numbers with nouns | vocabulary | A1 | numbers-time | cando.a1.vocabulary, cando.a1.listening | jeden agreeing like an adjective, dva or dve by gender, the nominative plural after two to four and the genitive plural after five, learnt in price chunks (two euros, five euros)
+telling-the-time | Telling the time | vocabulary | A1 | numbers-and-noun-forms, locative-place | cando.a1.listening, cando.a1.interaction | hodina, hodiny and hodín after one, two to four and five and up, with je or sú (the counted-noun rule); o plus the locative of the feminine ordinal (o piatej) for at a time; the conversational half and quarter hours counted forward to the next hour (pol plus the genitive ordinal, štvrť na, trištvrte na) beside the 24-hour form of timetables; asking the time with koľko; all as chunks at A1
 family-vocab | Family | vocabulary | A1 | noun-gender-and-animacy | cando.a1.speaking, cando.a1.vocabulary | Family members and partners, with the everyday mama, mamka, oco, ocino forms
 food-drink-vocab | Food and drink | vocabulary | A1 | noun-gender-and-animacy | cando.a1.vocabulary, cando.a1.reading | Foods, drinks and meals on menus and shop signs, with everyday Slovak dishes
 home-vocab | Home | vocabulary | A1 | noun-gender-and-animacy | cando.a1.vocabulary, cando.a1.speaking | Rooms, furniture and household objects, with their genders
 colors-vocab | Colours | vocabulary | A1 | adjective-agreement | cando.a1.vocabulary | Colour words with their agreeing endings
-body-vocab | Body | vocabulary | A1 | noun-gender-and-animacy | cando.a1.vocabulary | Parts of the body, with the irregular plurals of eye, ear and hand
+body-vocab | Body | vocabulary | A1 | noun-gender-and-animacy | cando.a1.vocabulary | Parts of the body, with the irregular plurals of eye and ear (oči, uši)
 clothing-vocab | Clothes | vocabulary | A1 | noun-gender-and-animacy | cando.a1.vocabulary | Everyday clothes, sizes and colours when shopping
 weather-vocab | Weather | vocabulary | A1 | - | cando.a1.vocabulary, cando.a1.online | Weather words and impersonal weather sentences
 places-town-vocab | Places in town | vocabulary | A1 | noun-gender-and-animacy | cando.a1.vocabulary, cando.a1.reading | Shops, services, stations and places in town as written on signs
@@ -682,18 +718,18 @@ jobs-vocab | Jobs | vocabulary | A1 | noun-gender-and-animacy | cando.a1.speakin
 days-months-seasons | Days, months and seasons | vocabulary | A1 | numbers-time | cando.a1.vocabulary, cando.a1.writing | Days and months written in lower case, v with days, and dates with an ordinal and a full stop
 common-adjectives | Common adjectives | vocabulary | A1 | adjective-agreement | cando.a1.vocabulary, cando.a1.speaking | The most frequent adjectives with their agreeing forms
 common-verbs | Common verbs | vocabulary | A1 | present-conjugation-types | cando.a1.vocabulary | The most frequent verbs in speech, each with its present pattern and l-participle
-letters-and-diacritics | Letters and diacritics | pronunciation | A1 | - | cando.a1.reading, cando.a1.writing | The 46 letters and digraphs, including á, ä, č, ď, dz, dž, é, ch, í, ĺ, ľ, ň, ó, ô, ŕ, š, ť, ú, ý, ž: the acute (dĺžeň) for length, the háček (mäkčeň) for softness
+letters-and-diacritics | Letters and diacritics | pronunciation | A1 | - | cando.a1.reading, cando.a1.writing | The 46 letters and digraphs, including á, ä, č, ď, dz, dž, é, ch, í, ĺ, ľ, ň, ó, ô, ŕ, š, ť, ú, ý, ž: the acute (dĺžeň) for length, the mäkčeň for softness (printed as an apostrophe-like stroke on ď, ť, ľ and Ľ), the dve bodky on ä and the vokáň on ô
 vowel-length | Long and short vowels | pronunciation | A1 | letters-and-diacritics | cando.a1.phonology, cando.a1.listening | Length is written with the acute and can change meaning; it is independent of stress
 rhythmic-law | The rhythmic law | pronunciation | A1 | vowel-length | cando.a1.phonology, cando.a1.writing | Two long syllables normally do not follow each other inside a word, so an ending is shortened after a long syllable, with listed exceptions
-soft-consonants | Soft consonants ď, ť, ň, ľ | pronunciation | A1 | letters-and-diacritics | cando.a1.phonology, cando.a1.reading | ď, ť, ň, ľ, and d, t, n, l said soft before e and i in native words without a written háček (exceptions in loans); ľ is said as plain l by many western speakers, accepted
+soft-consonants | Soft consonants ď, ť, ň, ľ | pronunciation | A1 | letters-and-diacritics | cando.a1.phonology, cando.a1.reading | ď, ť, ň, ľ, and d, t, n, l said soft before e and i in native words without a written háček, except a short native list (ten, tento, jeden, teda, vtedy), the adjective endings -é, -ého, -ému, and many loans; ľ is said as plain l by many western speakers, accepted
 diphthongs-and-a-umlaut | ia, ie, iu, ô and ä | pronunciation | A1 | vowel-length | cando.a1.phonology | The four diphthongs (ô said uo) and ä, said as e by most speakers and as a more open vowel in careful speech; both accepted
 syllabic-r-l | Syllabic r and l | pronunciation | A1 | letters-and-diacritics | cando.a1.phonology | r and l as the vowel of a syllable (vlk, krk, prst), and their long forms ŕ and ĺ in a few words
 first-syllable-stress | Stress on the first syllable | pronunciation | A1 | - | cando.a1.phonology | The main stress falls on the first syllable of the word, or on a one-syllable preposition before it
 high-frequency-spoken-forms | How the commonest words are said | pronunciation | A1 | byt-present, yes-no-questions | cando.a1.listening, cando.a1.phonology | The forms natives use all the time: hej and no for yes, jj in chat, čau and ahoj, vďaka, dobre, the swallowed sounds of fast speech, recognised from day one
 alphabet-and-spelling-aloud | Spelling aloud | pronunciation | A1 | letters-and-diacritics | cando.a1.writing, cando.a1.phonology | Letter names including the letters with diacritics, and the symbols needed for an email address
 question-intonation | Question intonation | pronunciation | A1 | yes-no-questions | cando.a1.phonology, cando.a1.interaction | Intonation alone turns a statement into a yes/no question
-typing-slovak-diacritics | Typing Slovak letters | pronunciation | A1 | letters-and-diacritics | cando.a1.writing, cando.a1.online | Typing á, ä, č, ď, é, í, ĺ, ľ, ň, ó, ô, ŕ, š, ť, ú, ý and ž on phone and computer keyboards (long-press, the Slovak layout, dead keys for the acute and the háček), and why text without diacritics is read but never written
-introducing-yourself | Introducing yourself | phrasing | A1 | byt-present, reflexive-sa-si, greetings-politeness | cando.a1.speaking, cando.a1.interaction | Name (with the fixed chunk for my name is), where you are from, where you live, age, job and languages, and asking the same of others
+typing-slovak-diacritics | Typing Slovak letters | pronunciation | A1 | letters-and-diacritics | cando.a1.writing, cando.a1.online | Typing á, ä, č, ď, é, í, ĺ, ľ, ň, ó, ô, ŕ, š, ť, ú, ý and ž on phone and computer keyboards (long-press, the Slovak layout, dead keys for the acute and the háček), the stroke on ď, ť, ľ typed as a mäkčeň and never as an apostrophe, and why text without diacritics is read but never written
+introducing-yourself | Introducing yourself | phrasing | A1 | byt-present, reflexive-sa-si, greetings-politeness | cando.a1.speaking, cando.a1.interaction | Name (with the fixed chunk for my name is, and women's surnames in -ová in the nominative), where you are from, where you live, age, job and languages, and asking the same of others
 likes-and-dislikes | Likes and dislikes | phrasing | A1 | liking-mat-rad-pacit-sa | cando.a1.speaking, cando.a1.online | Saying what you like, love or dislike, and agreeing with aj ja and ani ja
 everyday-transactions | Shops, cafés and markets | phrasing | A1 | numbers-and-noun-forms, modals-and-infinitive, tykanie-and-vykanie | cando.a1.interaction, cando.a1.listening | Ordering, asking prices and paying, with the formulas natives use (prosím si, nech sa páči, zaplatím)
 simple-online-posts | Simple posts and online forms | phrasing | A1 | introducing-yourself, past-tense-l-participle | cando.a1.online, cando.a1.writing | A short post about what you did or liked, a reaction to a post, and an online form (meno, priezvisko, rodné číslo field labels)
@@ -713,7 +749,7 @@ dative-case | The dative | grammar | A2 | accusative-singular | cando.a2.grammar
 dative-experiencer | How I feel: the dative | grammar | A2 | dative-case, clitic-second-position | cando.a2.speaking, cando.a2.grammar | Feelings and states with a dative (I am cold, I am sorry, I am fine, I am bored)
 locative-instrumental-full | Locative and instrumental in full | grammar | A2 | locative-place, instrumental-with | cando.a2.grammar | Singular and plural forms; o plus locative for about, po for after and along, and medzi, nad, pod, pred, za with the instrumental
 pronoun-case-forms | Pronouns in every case | grammar | A2 | dative-case, genitive-case | cando.a2.grammar, cando.a2.speaking | Long and short forms (mňa and ma, mne and mi, jeho, ho and neho), when each is used, and the n- forms after prepositions
-plural-and-virile-forms | Plurals and the plural for men | grammar | A2 | noun-gender-and-animacy, adjective-agreement | cando.a2.grammar | Nominative plurals, and the separate plural for groups of men or mixed groups (dobrí chlapi) against all other nouns (dobré ženy, dobré mestá)
+plural-and-virile-forms | Plurals and the plural for men | grammar | A2 | noun-gender-and-animacy, adjective-agreement, stem-alternations-and-mobile-vowels | cando.a2.grammar | Nominative plurals, and the separate plural for groups of men or mixed groups (dobrí chlapi) against all other nouns (dobré ženy, dobré mestá); the men's -i against the other -y in spelling, and the consonant changes k to c, h to z, ch to s before the men's -i
 adjective-declension | Adjectives in every case | grammar | A2 | adjective-agreement, genitive-case, dative-case | cando.a2.grammar, cando.a2.writing | Adjective endings in all cases, hard and soft, and the possessive adjectives in -ov and -in (otcov, mamin)
 comparative-superlative | Comparing | grammar | A2 | adjective-agreement | cando.a2.grammar, cando.a2.speaking | Comparatives in -ší and -ejší, the irregulars (lepší, horší, väčší, menší), naj- for the superlative, ako or než for than, and equality with taký ... ako, rovnako ... ako and rovnaký ako
 numerals-and-case | Numbers and case | grammar | A2 | numbers-and-noun-forms, genitive-case | cando.a2.grammar, cando.a2.listening | The full rule behind the price chunks, dvaja, traja and štyria for men, and the verb agreement after numbers
@@ -722,11 +758,11 @@ relative-ktory-co | ktorý and čo in relative clauses | grammar | A2 | adjectiv
 subordinators | že, lebo, keď, ak, kým | grammar | A2 | conjunctions-a-ale-alebo | cando.a2.writing, cando.a2.grammar | Linking clauses with that, because (lebo and pretože), when, if and while, with a comma before each
 reflexive-svoj | svoj | grammar | A2 | possessives | cando.a2.grammar | svoj for possession by the subject of the clause in any person
 imperative-full | Commands in full | grammar | A2 | imperative-basic, verbal-aspect-pairs | cando.a2.interaction, cando.a2.grammar | First person plural commands (let's go), and negative commands, usually with the imperfective verb
-time-expressions | Time expressions | grammar | A2 | genitive-case | cando.a2.grammar, cando.a2.speaking | pred with the instrumental for ago, o with the accusative for in (time), za for within, od ... do, cez and počas, duration in the accusative (celý deň), and frequency words (často, vždy, nikdy, každý deň, raz za týždeň)
+time-expressions | Time expressions | grammar | A2 | genitive-case, telling-the-time | cando.a2.grammar, cando.a2.speaking | pred with the instrumental for ago, o with the accusative for in (time) against o with the locative ordinal for clock time (telling-the-time), za for within, od ... do, cez and počas, duration in the accusative (celý deň), and frequency words (často, vždy, nikdy, každý deň, raz za týždeň)
 prefixed-motion-verbs | Coming, going in and going out | grammar | A2 | verbal-aspect-pairs, motion-to-places | cando.a2.grammar, cando.a2.vocabulary | ísť and chodiť, and the prefixed family (prísť, odísť, vojsť, vyjsť, prejsť) with their present forms
 noun-declension-patterns | The model nouns | grammar | A2 | genitive-case, dative-case, locative-instrumental-full | cando.a2.grammar, cando.a2.writing | The declension patterns taught through model nouns (chlap, hrdina, dub, stroj; žena, ulica, dlaň, kosť; mesto, srdce, vysvedčenie, dievča), and how to choose a noun's pattern from its gender, animacy and ending
-stem-alternations-and-mobile-vowels | Changing stems | grammar | A2 | noun-declension-patterns | cando.a2.grammar, cando.a2.vocabulary | Vowels that drop or appear in declension (pes and psa, deň and dňa), the lengthened genitive plural (žien, miest, matiek), and consonant changes before endings (k to c, h to z, ch to s in the plural for men; k to č in verb stems)
-names-and-surnames | Names and surnames | grammar | A2 | noun-declension-patterns | cando.a2.grammar, cando.a2.interaction | First names and surnames in every case, women's surnames in -ová and adjectival surnames in -ský and -ská, and family names in the plural (Novákovci)
+stem-alternations-and-mobile-vowels | Changing stems | grammar | A2 | accusative-singular, genitive-case | cando.a2.grammar, cando.a2.vocabulary | Vowels that drop or appear in declension (pes and psa, deň and dňa), the lengthened genitive plural (žien, miest, matiek), and consonant changes before endings (k to c, h to z, ch to s in the plural for men; k to č in verb stems); taught early in A2 for recognition, as the A1 accusative and genitive chunks already show them
+names-and-surnames | Names and surnames | grammar | A2 | noun-declension-patterns | cando.a2.grammar, cando.a2.interaction | First names and surnames in the oblique cases, women's surnames in -ová and adjectival surnames in -ský and -ská declined, and family names in the plural (Novákovci); the nominative -ová form is met earlier in introductions and address
 reflexive-pronoun-seba-and-reciprocals | seba, sebe, sebou; each other | grammar | A2 | reflexive-sa-si, pronoun-case-forms | cando.a2.grammar | The full reflexive pronoun (seba, sebe, sebou) after prepositions and for emphasis, beside the short sa and si; reciprocal meaning with sa and navzájom or jeden druhého
 tag-questions | Tag questions | grammar | A2 | yes-no-questions | cando.a2.interaction, cando.a2.listening | Checking and seeking agreement with však?, nie?, že? and či nie? at the end of a statement, and recognising či at the start of a direct question in speech
 should-mal-by-and-treba | Should and need | grammar | A2 | conditional-polite, modals-and-infinitive | cando.a2.grammar, cando.a2.speaking | mal by (should) agreeing with the subject, treba and netreba with an infinitive, potrebovať, and dá sa for it can be done
@@ -756,7 +792,7 @@ group-task-language | Language for a shared task | phrasing | A2 | invitations-a
 everyday-particles | The small words of speech | phrasing | A2 | greetings-politeness | cando.a2.listening, cando.a2.interaction | no, však, teda, fakt, proste, veď and akože: what each does in a conversation, as heard in every clip
 polite-requests | Polite requests | register | A2 | conditional-polite, tykanie-and-vykanie | cando.a2.interaction | prosím, mohli by ste, chcel by som and the softening that makes a request polite
 informal-messages | Informal messages | register | A2 | greetings-politeness, tykanie-and-vykanie | cando.a2.online, cando.a2.writing | How chats open and close, the abbreviations (jj, nn, dik), and texting without diacritics, read but not produced
-titles-and-address | Titles and address | register | A2 | tykanie-and-vykanie | cando.a2.interaction, cando.a2.writing | pán and pani with a surname or a title (pán doktor, pani učiteľka), academic titles on letters and doors, and first names with vy at work
+titles-and-address | Titles and address | register | A2 | tykanie-and-vykanie | cando.a2.interaction, cando.a2.writing | pán and pani with a surname (including women's surnames in -ová, nominative) or a title (pán doktor, pani učiteľka), academic titles on letters and doors, and first names with vy at work
 ```
 
 ### B1 (46 concepts)
@@ -775,8 +811,8 @@ relative-ktory-cases | ktorý in every case, and čí | grammar | B1 | relative-
 word-order-and-emphasis | Word order and emphasis | grammar | B1 | clitic-second-position | cando.b1.grammar, cando.b1.speaking | Free word order for topic and new information, with the short words still second
 verb-government | Which case a verb takes | grammar | B1 | dative-case, genitive-case | cando.b1.grammar | Verbs whose objects take the genitive, dative or instrumental, and verbs with fixed prepositions (wait for, be afraid of, deal with)
 ordinals-and-dates | Ordinals and dates | grammar | B1 | numerals-and-case, days-months-seasons | cando.b1.reading, cando.b1.writing | Ordinal numbers, dates in the genitive (the first of January), and the full stop after an ordinal written in figures
-i-y-spelling | i or y: the vybrané slová | grammar | B1 | letters-and-diacritics, plural-and-virile-forms | cando.b1.writing | Spelling i or y after b, m, p, r, s, v, z and l, which sound the same: the listed words and their families, and the endings that depend on gender
-numeral-groups | Numbers for people and pairs | grammar | B1 | numerals-and-case | cando.b1.grammar, cando.b1.listening | The forms for groups of men (dvaja, piati), the genitive after five men (piati or päť mužov), and the collective dvoje and troje for children and pairs
+i-y-spelling | i or y: the vybrané slová | grammar | B1 | letters-and-diacritics, plural-and-virile-forms | cando.b1.writing | Spelling i or y after the ambivalent consonants b, m, p, r, s, v, z (and f in loans), which sound the same: the listed words (vybrané slová) and their families; the hard, soft and ambivalent consonant groups behind the endings are taught earlier with adjective-agreement and plural-and-virile-forms
+numeral-groups | Numbers for people and pairs | grammar | B1 | numerals-and-case | cando.b1.grammar, cando.b1.listening | The forms for groups of men (dvaja, piati), the genitive after five men (piati or päť mužov), and the generic numerals dvoje and troje for plural-only nouns and sets (children are counted with dve and tri)
 secondary-imperfectives | Prefixed verbs made imperfective | grammar | B1 | prefixed-verbs-meaning | cando.b1.grammar, cando.b1.vocabulary | Turning a prefixed perfective back into an imperfective with -ovať, -ávať, -ievať or -ať (prepísať and prepisovať), and the aspect triplets this creates
 determinate-motion-verbs | Carrying, driving, flying, running | grammar | B1 | prefixed-motion-verbs | cando.b1.grammar, cando.b1.speaking | The pairs for one trip in one direction against repeated or round trips (niesť and nosiť, viesť and vodiť, viezť and voziť, letieť and lietať, bežať and behať), and their prefixed forms
 nech-and-wishes | nech, kiež and wishes | grammar | B1 | imperative-full, conditional-polite | cando.b1.grammar, cando.b1.speaking | nech with the present for third-person commands and permission (let him, let it), set wishes with nech, and kiež and kiežby for wishes
@@ -790,7 +826,7 @@ technology-internet-vocab | Technology and the internet | vocabulary | B1 | ever
 housing-vocab | Housing | vocabulary | B1 | home-vocab | cando.b1.vocabulary | Renting, neighbours, repairs and utilities
 everyday-admin-vocab | Everyday admin | vocabulary | B1 | numbers-time | cando.b1.vocabulary, cando.b1.reading | Banks, forms, the birth number, appointments, health insurance and official letters
 false-friends | False friends | vocabulary | B1 | everyday-vocab | cando.b1.vocabulary | Words that look like the learner's own but mean something else, keyed by native language (§5)
-everyday-slang-and-loans | Loanwords and everyday slang | vocabulary | B1 | everyday-vocab | cando.b1.vocabulary, cando.b1.listening | English, German and Hungarian loans in speech, Czech words heard every day, and the mild slang of young speakers, all for recognition
+everyday-slang-and-loans | Loanwords and everyday slang | vocabulary | B1 | everyday-vocab | cando.b1.vocabulary, cando.b1.listening | English, German and Hungarian loans in speech, Czech words heard every day, and the mild slang of young speakers, all for recognition; recognition only
 intonation-patterns | Intonation patterns | pronunciation | B1 | question-intonation | cando.b1.phonology | Statements, questions, lists and contrast
 connected-speech-reductions | Connected speech | pronunciation | B1 | high-frequency-spoken-forms | cando.b1.listening | Dropped and merged sounds of fast conversation
 assimilation-across-words | Linking across words | pronunciation | B1 | consonant-clusters-and-voicing | cando.b1.phonology, cando.b1.listening | Voicing carried across word boundaries and the linking that makes phrases sound like one word
@@ -807,13 +843,13 @@ checking-understanding | Checking understanding | phrasing | B1 | question-words
 informal-go-between | Relaying informally | phrasing | B1 | indirect-speech-and-ci | cando.b1.mediation | Relaying what one person says to another in an informal situation
 formal-register | Formal register | register | B1 | tykanie-and-vykanie, conditional-polite | cando.b1.writing, cando.b1.interaction | vy throughout, formal openings and closings (Vážený pán, S pozdravom), and the conditional of courtesy
 spoken-vs-standard | Standard Slovak and everyday speech | register | B1 | high-frequency-spoken-forms | cando.b1.listening, cando.b1.reading | What is standard and what is colloquial or regional in what learners hear, when each is fine, and why writing keeps to the standard
-czech-in-slovak-life | Czech in Slovak life | register | B1 | everyday-slang-and-loans | cando.b1.listening, cando.b1.mediation | Most Slovaks understand Czech and hear it daily in film, TV, music and online; recognising common Czech words and forms, and knowing that Czech-influenced words (bohemisms) are frequent in speech but avoided in standard writing
+czech-in-slovak-life | Czech in Slovak life | register | B1 | everyday-slang-and-loans | cando.b1.listening, cando.b1.mediation | Most Slovaks understand Czech and hear it daily in film, TV, music and online; recognising common Czech words and forms, and knowing that Czech-influenced words (bohemisms) are frequent in speech but avoided in standard writing; recognition only
 ```
 
 ### B2 (29 concepts)
 
 ```concepts
-adverbial-participles | Adverbial participles | grammar | B2 | present-conjugation-types, past-tense-full | cando.b2.reading, cando.b2.writing | The present form in -úc, -iac and the past form in -vši, mainly in writing and news
+adverbial-participles | Adverbial participles | grammar | B2 | present-conjugation-types, past-tense-full | cando.b2.reading, cando.b2.writing | The present form in -úc, -iac for reading and formal writing (rare in conversation); the past form in -vši for recognition only, as it is practically obsolete
 adjectival-participles | Participles as adjectives | grammar | B2 | passive-participles | cando.b2.reading, cando.b2.grammar | Active participles in -úci and -iaci and passive ones in -ný and -tý used as adjectives in news and official texts
 past-conditional | The past conditional | grammar | B2 | conditional-full | cando.b2.grammar, cando.b2.speaking | Unreal past conditions and regrets (if I had known, I would have come), and the simple conditional used for the past in speech
 concessive-clauses | Concession | grammar | B2 | subordinators | cando.b2.grammar, cando.b2.writing | hoci, aj keď, napriek tomu, že and i keď
@@ -826,7 +862,7 @@ business-and-economy-vocab | Business and economy | vocabulary | B2 | work-and-s
 science-environment-vocab | Science and environment | vocabulary | B2 | nature-and-animals-vocab | cando.b2.vocabulary | Climate, energy, forests and research
 arts-culture-vocab | Arts and culture | vocabulary | B2 | leisure-sports-vocab | cando.b2.vocabulary | Film, literature, music and theatre, and talking about a work
 word-building | Word building | vocabulary | B2 | prefixed-verbs-meaning | cando.b2.vocabulary | Suffixes and prefixes for nouns, adjectives and verbs, and word families
-regional-lexical-variation | Regional words | vocabulary | B2 | everyday-slang-and-loans | cando.b2.vocabulary, cando.b2.listening | Everyday words that differ between west, centre and east, for recognition
+regional-lexical-variation | Regional words | vocabulary | B2 | everyday-slang-and-loans | cando.b2.vocabulary, cando.b2.listening | Everyday words that differ between west, centre and east, for recognition; recognition only
 emphatic-stress-and-focus | Emphasis | pronunciation | B2 | intonation-patterns | cando.b2.phonology | Moving the melody and adding stress to mark contrast and focus
 reading-aloud-standard | Reading aloud in the standard | pronunciation | B2 | soft-consonants, rhythmic-law | cando.b2.phonology, cando.b2.speaking | The careful pronunciation of news reading: ľ, ä, length and stress as the norm describes
 argument-connectors | Argument connectors | phrasing | B2 | cause-and-consequence | cando.b2.writing, cando.b2.speaking | Connectors for adding, contrasting, concluding and giving examples
@@ -853,9 +889,9 @@ numeral-declension | Numbers in every case | grammar | C1 | numeral-groups | can
 academic-lexicon | Academic vocabulary | vocabulary | C1 | word-building | cando.c1.vocabulary, cando.c1.reading | Hedges, reporting verbs and abstract nouns of academic and specialised texts
 proverbs-and-references | Proverbs and references | vocabulary | C1 | idioms | cando.c1.vocabulary | Common sayings and shared cultural references, with where they are used
 synonym-precision | Choosing between near-synonyms | vocabulary | C1 | word-building | cando.c1.vocabulary | Choosing between near-synonyms by meaning, register and collocation
-colloquial-lexicon | Colloquial vocabulary | vocabulary | C1 | everyday-slang-and-loans | cando.c1.vocabulary, cando.c1.listening | Colloquial words of city and youth speech, for recognition, with the ones that are rude
+colloquial-lexicon | Colloquial vocabulary | vocabulary | C1 | everyday-slang-and-loans | cando.c1.vocabulary, cando.c1.listening | Colloquial words of city and youth speech, for recognition, with the ones that are rude; recognition only
 expressive-intonation | Expressive intonation | pronunciation | C1 | emphatic-stress-and-focus | cando.c1.phonology | Intonation for surprise, irony, insistence and politeness
-dialect-pronunciation | Hearing the dialects | pronunciation | C1 | first-syllable-stress, soft-consonants | cando.c1.listening | Recognising western, central and eastern speech, including the stress on the second-to-last syllable in eastern dialects and the missing soft l in the west
+dialect-pronunciation | Hearing the dialects | pronunciation | C1 | first-syllable-stress, soft-consonants | cando.c1.listening | Recognising western, central and eastern speech: eastern penultimate stress and no vowel length; western speech without ľ, ä, ô or the rhythmic law; central speech closest to the standard; recognition only
 debate-and-persuasion | Debate and persuasion | phrasing | C1 | structuring-an-argument, polite-disagreement | cando.c1.speaking, cando.c1.interaction | Persuading, rebutting and holding the floor
 explaining-cultural-references | Explaining cultural references | phrasing | C1 | proverbs-and-references | cando.c1.mediation | Explaining a reference, custom or allusion to someone outside the culture
 idiomatic-fluency | Idiomatic fluency | phrasing | C1 | idioms | cando.c1.interaction | Using idioms naturally and following them at speed
@@ -867,20 +903,20 @@ wordplay-and-humour | Wordplay and humour | phrasing | C1 | idiomatic-fluency | 
 written-cohesion | Written cohesion | phrasing | C1 | structuring-an-argument | cando.c1.writing | Linking paragraphs and keeping reference clear in long texts
 register-switching | Register switching | register | C1 | spoken-vs-standard, formal-register | cando.c1.interaction, cando.c1.online | Moving between standard, colloquial and regional speech as a situation changes
 online-tone-and-register | Online tone | register | C1 | online-comments-and-replies | cando.c1.online | Adapting tone and register in comments, chats and posts
-strong-language-awareness | Strong language | register | C1 | colloquial-lexicon | cando.c1.listening | Recognising swearing, its strength and where it is acceptable; never produced by Okiri content
+strong-language-awareness | Strong language | register | C1 | colloquial-lexicon | cando.c1.listening | Recognising swearing, its strength and where it is acceptable; never produced by Okiri content; recognition only
 literary-and-journalistic-register | Literary and journalistic register | register | C1 | media-register | cando.c1.reading | The styles of literature, columns and long-form journalism
-dialect-awareness | The dialect regions | register | C1 | dialect-pronunciation | cando.c1.listening, cando.c1.mediation | Western, central and eastern Slovak, where each is spoken, and their place in song, comedy and everyday life
-language-contact | Languages of Slovakia | register | C1 | czech-in-slovak-life | cando.c1.mediation, cando.c1.listening | Hungarian in the south, Romani, Rusyn and Ukrainian in the east, and bilingual signs; how Slovak speech in these regions sounds, described respectfully
+dialect-awareness | The dialect regions | register | C1 | dialect-pronunciation | cando.c1.listening, cando.c1.mediation | Western, central and eastern Slovak, where each is spoken, and their place in song, comedy and everyday life; recognition only
+language-contact | Languages of Slovakia | register | C1 | czech-in-slovak-life | cando.c1.mediation, cando.c1.listening | Hungarian in the south, Romani, Rusyn and Ukrainian in the east, and bilingual signs; how Slovak speech in these regions sounds, described respectfully; recognition only
 ```
 
 ### C2 (17 concepts)
 
 ```concepts
-literary-and-archaic-forms | Literary and archaic forms | grammar | C2 | adverbial-participles | cando.c2.reading | Older forms and word order in classic literature, folk texts and liturgy
+literary-and-archaic-forms | Literary and archaic forms | grammar | C2 | adverbial-participles | cando.c2.reading | Older forms and word order in classic literature, folk texts and liturgy, including the past adverbial participle in -vši; recognition only
 stylistic-word-order | Stylistic word order | grammar | C2 | word-order-and-emphasis | cando.c2.writing, cando.c2.grammar | Word order and short-word placement as style in literature, journalism and speeches
 orthography-and-norm-points | Norm points | grammar | C2 | i-y-spelling, rhythmic-law | cando.c2.grammar, cando.c2.writing | Commas, capitals, the exceptions to the rhythmic law and other points where careful writers check the rules
 connotation-and-nuance | Connotation | vocabulary | C2 | synonym-precision | cando.c2.vocabulary | Connotation and nuance in word choice
-rare-and-literary-lexicon | Rare and literary words | vocabulary | C2 | academic-lexicon | cando.c2.vocabulary, cando.c2.reading | Rare, literary and archaic words
+rare-and-literary-lexicon | Rare and literary words | vocabulary | C2 | academic-lexicon | cando.c2.vocabulary, cando.c2.reading | Rare, literary and archaic words; recognition only
 prosody-for-precision | Prosody for precision | pronunciation | C2 | expressive-intonation | cando.c2.phonology | Using prosody so that finer points of meaning are clear
 regional-accents | Regional accents | pronunciation | C2 | dialect-pronunciation | cando.c2.listening | Following any regional accent at speed
 allusion-and-wordplay | Allusion and wordplay | phrasing | C2 | wordplay-and-humour | cando.c2.listening, cando.c2.reading | Allusion to literature, songs and film in speech and writing

@@ -2,15 +2,20 @@
 
 **Status:** author draft for session 8 (languages B) of the 24-hour push, 9 December 2026.
 AI-written; no native-speaker review is assumed or promised. Two independent AI reviewer
-passes and their resolution go in `docs/curriculum/reviews/zu.md` (not written yet).
+passes and their resolution are in `docs/curriculum/reviews/zu.md`. **Resolver revision (9 Dec
+2026):** both reviews applied as logged there (forms corrected in about 25 blocks, the feed path
+and mastery evidence brought in line with `MasteryRule`, `exclusive-ka-not-yet` moved to B1, the
+frequency plan given an African Storybook low-band companion, a residual-lemma rule and a full
+credit string).
 
 **Variety taught** (from the map, `docs/curriculum/zu.md` header): standard isiZulu, the
 written standard of schools (CAPS), Isolezwe, Ilanga, SABC Izindaba and Ukhozi FM, spelled by
 the PanSALB isiZulu spelling and orthography rules (revised 2023). Urban Durban and Gauteng
 isiZulu with English mixing, and English numbers, prices and clock times in speech, are
 accepted in grading and labelled. Iscamtho, youth slang, hlonipha avoidance vocabulary and
-regional accents (including Zimbabwean Ndebele) are recognition only. isiXhosa and
-isiNdebele are separate languages and are not taught.
+regional accents are recognition only. Zimbabwean (Northern) Ndebele is recognised at C2 as a
+closely related, largely mutually intelligible separate language, not as an isiZulu accent.
+isiXhosa and isiNdebele (South African and Zimbabwean) are not taught.
 
 **What was verified today (9 December 2026).**
 - The map passes `validate.py` after this session's eighteen additions: **215 concepts, 197
@@ -63,8 +68,8 @@ to the map today (map header, "Revision (9 Dec 2026, session 8)").
 | G5 | Present | `present-tense-ya-long-form` | The long/short (disjoint/conjoint) alternation is the isiZulu-specific load |
 | G6 | Past / perfective | `recent-past-ile`, `remote-past-a`, `negative-past-and-future`, `narrative-consecutive-zu` | |
 | G7 | Future | `future-zo`, `remote-future-yo`, `negative-past-and-future` | |
-| G8 | Aspect | `aspect-sa-se`, `past-continuous-be`, `compound-tenses-intro-zu`, `exclusive-ka-not-yet`, `fine-mood-and-aspect-choice-zu`, added: `auxiliary-deficient-verbs-zu` | Habitual and repetitive meaning is carried by deficient verbs (-vame, -hlale, -phinde), which were missing |
-| G9 | Negation | `negation-present-a-i`, `negative-past-and-future`, `negative-relative-and-participial`, `negative-moods-full`, `exclusive-ka-not-yet`, added: `negative-indefinites-zu` | Nobody, nothing and never (the augmentless noun after a negative, lutho, neze) were missing |
+| G8 | Aspect | `aspect-sa-se`, `past-continuous-be`, `compound-tenses-intro-zu`, `exclusive-ka-not-yet` (B1 since 9 Dec), `negative-past-and-future` (-kaze 'never, ever'), `fine-mood-and-aspect-choice-zu`, added: `auxiliary-deficient-verbs-zu` | Habitual and repetitive meaning is carried by deficient verbs (-vame, -hlale, -phinde), which were missing |
+| G9 | Negation | `negation-present-a-i`, `negative-past-and-future` (incl. -zange, -kaze, 'not yet' chunk), `negative-relative-and-participial`, `negative-moods-full`, `exclusive-ka-not-yet`, added: `negative-indefinites-zu` | Nobody, nothing and never (the augmentless noun after a negative, lutho, neze) were missing |
 | G10 | Questions | `yes-no-questions-zu`, `question-words-zu`, `question-intonation` | Tags na, yini, angithi in `yes-no-questions-zu`; indirect questions with ukuthi in `reported-speech-zu` |
 | G11 | Imperatives, hortatives | `imperative-zu`, `subjunctive-zu` (masi-), `polite-requests`, `negative-moods-full`, added: `prohibitions-musa-zu` | "Don't" existed only at B2; added at A2 |
 | G12 | Modality | `potential-nga` (can, may, ability with -azi), `obligation-kufanele`, `infinitive-uku` (want, like), `conditional-uma-ngabe` | Desire through -funa and -fisa (`hopes-plans-ambitions`) |
@@ -74,9 +79,9 @@ to the map today (map header, "Revision (9 Dec 2026, session 8)").
 | G16 | Time | `numbers-time`, `days-months-seasons`, `time-clauses-uma-lapho`, `sequencing-a-story`, added: `duration-and-frequency-zu` | Frequency and duration (njalo, ka- + numeral, kusukela) were missing |
 | G17 | Coordination | `conjunctions-na-futhi-kodwa`, `everyday-connectors` | |
 | G18 | Adverbial clauses | `time-clauses-uma-lapho`, `participial-mood-zu`, `purpose-and-result-zu`, `concessive-clauses-zu`, `cause-and-consequence` | |
-| G19 | Relatives | `relative-stems-zu`, `relative-clauses-zu`, `negative-relative-and-participial`, added: `oblique-and-possessive-relatives-zu` | Object, locative and possessor (whose) relatives with resumptive concords were missing |
+| G19 | Relatives | `relative-stems-zu`, `relative-clauses-zu` (incl. relative + na- 'who has'), `negative-relative-and-participial`, added: `oblique-and-possessive-relatives-zu` | Object, locative and possessor (whose) relatives with resumptive concords were missing |
 | G20 | Complements, reported speech | `reported-speech-zu`, `subjunctive-zu` (complement after -funa ukuthi) | -thi as quotative and ukuthi as complementiser |
-| G21 | Conditionals | `conditional-uma-ngabe`, `fine-mood-and-aspect-choice-zu` | Counterfactuals via ngabe + potential and compound forms |
+| G21 | Conditionals | `conditional-uma-ngabe`, `fine-mood-and-aspect-choice-zu` | Real: uma / uma ngabe + participial. Counterfactual: ukube in the if-clause, ngabe + compound past or potential in the main clause (resolver fix: ukube was missing). ngabe alone = perhaps |
 | G22 | Voice, valency | `passive-w`, `passive-agent-ngu`, `applicative-el`, `causative-is`, `reciprocal-an`, `stative-ek`, `extension-stacking`, `verb-extension-families`, added: `reversive-and-other-extensions-zu` | Reversive -ulul- was missing |
 | G23 | Mood | `subjunctive-zu`, `participial-mood-zu`, `potential-nga`, `negative-moods-full` | No grammatical evidential; hearsay through kuthiwa (`passive-w`) and kusho (`reported-speech-zu`) |
 | G24 | Non-finite forms | `infinitive-uku`, `participial-mood-zu`, added: `auxiliary-deficient-verbs-zu` | No serial verbs as such; deficient verbs plus a participial or subjunctive complement fill that role |
@@ -122,7 +127,8 @@ to the map today (map header, "Revision (9 Dec 2026, session 8)").
 |---|---|---|
 | S1 | Orthography | `alphabet-and-spelling-aloud`, added: `word-division-and-spelling-zu`. Latin script with no diacritics; tone and vowel length are not written; conjunctive word division, capitals inside words and hyphens before loans are the conventions to teach. No script track needed |
 | S2 | Typing and input | `word-division-and-spelling-zu`: any Latin keyboard; no special characters. The grader must not fold click letters (c, q, x) into other letters |
-| S3 | Reading aids and fading | N/A for script aids in running text: there are no marks to fade. Two isiZulu aids: (1) **morpheme segmentation** of long conjunctive words (concord, tense, stem, extension and final vowel coloured), faded by B1; (2) **tone marks on pronunciation cards only** (acute for high on a citation form, as dictionaries do), never in running text *(judgement)* |
+| S3 | Reading aids and fading | N/A for script aids in running text: there are no marks to fade. Two isiZulu aids: (1) **morpheme segmentation** of long conjunctive words (concord, tense, stem, extension and final vowel coloured), faded per learner when
+`word-division-and-spelling-zu` is mastered (not at a fixed level); (2) **tone marks on pronunciation cards only** (acute for high on a citation form, as dictionaries do), never in running text *(judgement)* |
 
 ### Language-specific concepts beyond the checklist
 
@@ -149,11 +155,38 @@ to the map today (map header, "Revision (9 Dec 2026, session 8)").
 **Concept count:** 215 ids in the map; 215 blocks in §2 [V computed, checked by script after
 writing].
 
+### Feed path and mastery evidence (resolver addition, 9 Dec 2026)
+
+`MasteryRule` (`ios/Okiri/Services/MasteryRule.swift` [V-doc code]) accepts three evidence kinds:
+recognition, recall and productive use, on at least two days. A productive concept needs
+recognition and recall; a grammar concept also needs one productive use
+(`Tuning.masteryRequiresProductiveUse`). Recognition-only concepts (map §5.1) need recognition
+only. Every "Mastery" line in §2 names evidence of these kinds; self-assessment and imitation are
+practice, never evidence.
+
+**Feed path (what counts outside lessons):**
+
+| Category | Feed evidence that counts | Kind |
+|---|---|---|
+| vocabulary | tap on a caption word resolved to its lemma, then answered gloss check; clip comprehension multiple choice on a taught lemma | recognition |
+| vocabulary | caption retype or Say-it of a taught word | recall |
+| grammar | tap on a **segmented** concord, tense marker, extension or locative affix plus the follow-up check | recognition |
+| grammar | Say-it or retype of a feed line containing the form | recall |
+| phrasing, register | clip comprehension of the situation (who, how polite, which frame) | recognition |
+| pronunciation | listening discrimination built from a clip | recognition (outside level-up, D8) |
+
+**Dependency (open item, owner: the ZulMorph wrapper of `docs/languages/zu.md` §2.2):** until
+ZulMorph segments captions into morphemes, a tap on a long conjunctive word cannot be attributed
+to a concord or affix, so **grammar concepts earn evidence on the lesson path only**; vocabulary
+concepts may earn feed recognition through lemma lookup once the lemma table exists. Pre-teaching
+from clip band shares uses the same lemma table.
+
 ---
 
 ## §2 Grammar and usage notes, per concept
 
 Every block is [I] unless tagged. Native languages served: en, es, zh-Hans, hi, pt-BR, fr.
+Mastery lines use the evidence kinds above; "rec" = recognition, "recall", "prod" = productive use.
 
 ### A1
 
@@ -164,7 +197,7 @@ Every block is [I] unless tagged. Native languages served: en, es, zh-Hans, hi, 
 - **Teach and test:** two pairs at a time with colour per class; sort-by-prefix, singular-to-plural recall, listening for the prefix. Mastery: correct plural for 80% of taught nouns without a hint.
 
 #### `augment-and-vocative-zu` · A1 · grammar
-- **Form:** initial vowel a-, i-, u- before the class prefix; dropped in the vocative, after first-position demonstratives in some uses, and after negatives (A2 `negative-indefinites-zu`).
+- **Form:** initial vowel a-, i-, u- before the class prefix; dropped in the vocative, on a noun that follows a first-position (preposed) demonstrative, and after negatives (A2 `negative-indefinites-zu`); kept when the demonstrative follows the noun.
 - **Meaning and use:** citation forms keep it; calling someone drops it (the kin terms of address are the A1 case).
 - **Typical errors:** all: keeping the vowel when calling someone; dropping it in subject position.
 - **Teach and test:** pairs of citation and vocative for kin terms; choose-the-form items in a greeting frame. Mastery: vocative forms correct in role-play greetings.
@@ -176,7 +209,7 @@ Every block is [I] unless tagged. Native languages served: en, es, zh-Hans, hi, 
 - **Teach and test:** contrastive turn pairs (me versus you) as listening; one-word answers. Mastery: pronoun used only for contrast or after na- in short exchanges.
 
 #### `subject-concords-zu` · A1 · grammar
-- **Form:** ngi-, u- (you), u- (he/she, class 1), si-, ni-, ba-; class 1 becomes a- in participial and subjunctive forms.
+- **Form:** ngi-, u- (you), u- (he/she, class 1), si-, ni-, ba-; class 1 is a- in the subjunctive, e- in the participial, and ka- after the negative a- (aka-).
 - **Meaning and use:** every finite verb starts with one; the two u- forms differ in tone only (§3).
 - **Typical errors:** en, zh-Hans: leaving the verb bare; all: using ba- for any plural noun subject regardless of class.
 - **Teach and test:** person drills with one stem; listening for who acts. Mastery: right concord for the six persons in free writing.
@@ -185,13 +218,13 @@ Every block is [I] unless tagged. Native languages served: en, es, zh-Hans, hi, 
 - **Form:** disjoint SC + -ya- + stem when the verb is phrase-final; conjoint SC + stem when an object, adverb or complement follows.
 - **Meaning and use:** the same present tense; -ya- signals that nothing new follows the verb (information structure, see `subject-inversion-and-topic-zu`). Never in the negative.
 - **Typical errors:** all: -ya- before an object (soft error), or dropping it at sentence end; es, fr: reading -ya- as a separate tense.
-- **Teach and test:** paired chunks (verb alone, verb plus object); choose long or short in gap fills. Mastery: 85% correct choice in short productive items; graded by its own matcher rule (map §5.3).
+- **Teach and test:** paired chunks (verb alone, verb plus object); choose long or short in gap fills. Mastery (form-level, resolver change): rec of SC + -ya- on a phrase-final verb and of SC + stem in the taught verb + object chunks, recall of both on two days, one prod use of a taught chunk. The free conjoint/disjoint choice is soft-graded here (map §5.3) and evidenced at B1 `subject-inversion-and-topic-zu`.
 
 #### `copulative-ngu-yi` · A1 · grammar
-- **Form:** ngu- before nouns in u-, o- and a-; yi- before nouns in i-; the noun's initial vowel merges or drops.
+- **Form:** ngu- before u- nouns (augment dropped); ng- before a- and o- nouns (vowel kept: class 2 and 2a); yi- before i- nouns. Pronoun copulatives as labels: yimi, nguwe, nguye, yithi, yini (you pl.; homograph of 'what'), yibo.
 - **Meaning and use:** identifying (it is, he is, this is a...); no separate verb in the present.
 - **Typical errors:** en, es, fr, pt-BR, hi: looking for a "to be" word; all: ngu- before i- nouns.
-- **Teach and test:** naming tasks from pictures; choose ngu-/yi-. Mastery: correct copulative prefix on unseen nouns of the four A1 classes.
+- **Teach and test:** naming tasks from pictures; choose ngu-/ng-/yi-; pronoun copulatives as answers to ngubani. Mastery: rec + recall of the right prefix on unseen nouns of the four A1 classes; prod use in an introduction.
 
 #### `negation-present-a-i` · A1 · grammar
 - **Form:** a- + SC (angi-, awu-, aka-, asi-, ani-, aba-) + stem with final -i; class concords follow the same pattern (aku-, ali-, azi-).
@@ -218,15 +251,15 @@ Every block is [I] unless tagged. Native languages served: en, es, zh-Hans, hi, 
 - **Teach and test:** answer-matching, attach-the-enclitic items, information-gap tasks. Mastery: correct question form for who, what, where, when, how much.
 
 #### `possessive-pronouns-zu` · A1 · grammar
-- **Form:** possessive concord of the possessed noun + -mi, -kho, -khe, -ithu, -inu, -bo (wami, bami, lami, sami, zami, yami); kin short forms.
+- **Form:** possessive concord of the possessed noun + -mi, -kho, -khe, -ithu, -inu, -bo (wami, bami, lami, sami, zami, yami). Kin nouns have special possessed forms (labels): umame, ubaba (my/our mother, father), unyoko, uyihlo (your), unina, uyise (his/her), also ubabakho, umamakho; the regular possessive is common in everyday speech too.
 - **Meaning and use:** agreement with the thing possessed, not the owner.
-- **Typical errors:** fr, es, pt-BR: agreeing with the owner; all: one invariant form.
+- **Typical errors:** fr, es, pt-BR: agreeing with the owner; all: one invariant form; using unyoko and uyihlo casually (unyoko also underlies strong insults, `strong-language-awareness`).
 - **Teach and test:** family and object labelling, class-matching items. Mastery: correct concord on the A1 classes in introductions.
 
 #### `demonstratives-zu` · A1 · grammar
 - **Form:** first position lo, laba, le, leli, la, lesi, lezi, lolu, lobu, lokhu; second position (lowo, labo, lezo, lokho...) for recognition.
-- **Meaning and use:** pointing and anaphora; the noun follows with its initial vowel.
-- **Typical errors:** all: one form for all classes; zh-Hans: placing a measure-like word.
+- **Meaning and use:** pointing and anaphora. Placed before the noun, the demonstrative takes the noun **without** its initial vowel (lo + augmentless noun); placed after the noun, the noun keeps it [I: Doke; PM98] (verify with attested text).
+- **Typical errors:** all: one form for all classes; keeping the noun's initial vowel after a preposed demonstrative (en, es, fr, pt-BR, hi, zh-Hans alike: no parallel); zh-Hans: placing a measure-like word.
 - **Teach and test:** point-and-say; match demonstrative to noun. Mastery: first position correct for the A1 classes.
 
 #### `adjectives-concord-intro` · A1 · grammar
@@ -242,7 +275,7 @@ Every block is [I] unless tagged. Native languages served: en, es, zh-Hans, hi, 
 - **Teach and test:** possessions and family size; coalescence drills by vowel. Mastery: correct coalesced form on unseen nouns.
 
 #### `locative-e-ini` · A1 · grammar
-- **Form:** e- (or o- for u-nouns) + stem + -ini, with -o > -weni, -u > -wini and palatalisation (-mb- > -nj-, -ph- > -sh-, -b- > -tsh-, -m- > -ny-); some nouns take e- only.
+- **Form:** e- + stem + -ini for most nouns including um(u)- (classes 1/3) and ubu- nouns; o- for class 11 u(lu)- nouns and a few others (learn as chunks); with -o > -weni, -u > -wini and palatalisation (-mb- > -nj-, -ph- > -sh-, -b- > -tsh-, -m- > -ny-); some nouns take e- only.
 - **Meaning and use:** one form covers at, in, to and from; the verb gives direction.
 - **Typical errors:** all: adding a preposition word; skipping palatalisation; en, fr: separate forms for to and from.
 - **Teach and test:** place nouns first as chunks, then rules by final vowel; listening for location. Mastery: correct locative for regular nouns, chunks for the irregular ones.
@@ -254,16 +287,16 @@ Every block is [I] unless tagged. Native languages served: en, es, zh-Hans, hi, 
 - **Teach and test:** weekend-plan tasks; transformation from present. Mastery: -zo- used correctly for plans in short writing.
 
 #### `recent-past-ile` · A1 · grammar
-- **Form:** disjoint -ile (phrase-final), conjoint -e (followed); some stems contract (-fikile/-fike).
-- **Meaning and use:** today's events, completed states (I'm tired, I've arrived).
+- **Form:** disjoint -ile (phrase-final), conjoint -e (followed). Contracted perfects (labels): -hlala > -hlezi, -lala > -lele, -khathala > -khathele, -ma > -mi.
+- **Meaning and use:** today's events; on stative verbs the perfect expresses a **present state** (tired, sitting, standing, asleep), the trap `feelings-vocab` flags.
 - **Typical errors:** all: -ile before an object; en: expecting a separate auxiliary.
 - **Teach and test:** "what did you do today" tasks; long/short choice. Mastery: correct alternation in 80% of items.
 
 #### `imperative-zu` · A1 · grammar
-- **Form:** bare stem (sg), stem + -ni (pl), yi- before monosyllabic and vowel-initial stems; softeners ake and the ngicela frame.
+- **Form:** bare stem (sg), stem + -ni (pl); yi- before monosyllabic stems, y- before vowel-initial stems; OC + stem + -e when an object concord is present; woza/wozani for 'come' (yiza heard as a variant, recognition); softeners ake and the ngicela frame.
 - **Meaning and use:** direct commands are fine among equals and to children; elders get requests (`polite-requests`).
-- **Typical errors:** all: bare commands to elders; missing yi- on -za and -dla.
-- **Teach and test:** classroom and direction instructions; plural for groups. Mastery: correct sg/pl and yi- forms; softener used with elders in role-play.
+- **Typical errors:** all: bare commands to elders; missing yi- on -dla; yi- instead of y- on vowel stems; final -a kept after an object concord.
+- **Teach and test:** classroom and direction instructions; plural for groups. Mastery: rec + recall of sg/pl, yi-/y- and OC + -e forms; prod: softener used with an elder in role-play.
 
 #### `infinitive-uku` · A1 · grammar
 - **Form:** uku- + stem + -a; ukw- before a vowel-initial stem; class 15 noun.
@@ -275,12 +308,12 @@ Every block is [I] unless tagged. Native languages served: en, es, zh-Hans, hi, 
 - **Form:** fixed chunks with -m-, -ku-, -ngi- before the stem (love, know, help).
 - **Meaning and use:** the high-frequency social chunks before the system (A2).
 - **Typical errors:** all: putting the object concord after the verb; en: free pronoun as object.
-- **Teach and test:** chunk recognition and recall only. Mastery: recognises and produces the taught chunks.
+- **Teach and test:** chunk recognition and recall; note that the imperative chunk with an OC ends in -e (`imperative-zu`). Mastery: rec + recall of the taught chunks; prod use of one in a scene.
 
 #### `numbers-with-nouns-zu` · A1 · grammar
-- **Form:** -nye, -bili, -thathu, -ne, -hlanu with the adjective concord (ababili, ezimbili); English numbers accepted.
+- **Form:** 'one' with a noun is -dwa (oyedwa, eyodwa) or the bare prefix + -nye (munye, inye); counting 'one' is kunye; -bili, -thathu, -ne, -hlanu take the adjective concord (ababili, ezimbili); English numbers accepted.
 - **Meaning and use:** counting people and things; prices and times mostly in English in speech [I] (map judgement call 3).
-- **Typical errors:** all: invariant numbers; nasal assimilation in class 10.
+- **Typical errors:** all: invariant numbers; nasal assimilation in class 10; using omunye (another, `quantifiers-onke-nye`) for 'one'.
 - **Teach and test:** count-and-say with pictures; English allowed for prices. Mastery: agreeing 1–5 for the A1 classes.
 
 #### `conjunctions-na-futhi-kodwa` · A1 · grammar
@@ -290,7 +323,7 @@ Every block is [I] unless tagged. Native languages served: en, es, zh-Hans, hi, 
 - **Teach and test:** sentence-joining items with these labels. Mastery: correct choice of na- vs futhi.
 
 #### `descriptive-copulative-zu` · A1 · grammar
-- **Form:** predicative concord + adjective stem (without the attributive initial vowel); SC + relative stem; SC + se- + locative (ngise-, use-, buse-).
+- **Form:** A1: predicative concord + the eight adjective stems, and SC + se- + locative (ngise-, use-, buse-). Relative-stem predicates (colours, -mnandi) are taught as whole chunks and analysed at A2 `relative-stems-zu`.
 - **Meaning and use:** saying what something is like and where someone is; the A1 complement to `copulative-ngu-yi`.
 - **Typical errors:** all: using the attributive form (with initial vowel) predicatively; using ngu- for description; dropping se-.
 - **Teach and test:** picture description and "where are you" items; contrast attributive vs predicative. Mastery: correct predicative form for two adjective stems and the se- locative.
@@ -299,7 +332,7 @@ Every block is [I] unless tagged. Native languages served: en, es, zh-Hans, hi, 
 - **Scope:** the top ~300 lemmas of the frequency plan (§4) that are not owned by a themed id, with function words pinned (futhi, kodwa, uma, lapho, ukuthi, manje, kakhulu).
 - **Size target:** ~300 lemmas within the A1 band (ranks 1–1,000, §4.6).
 - **Each entry carries:** lemma (stem + class pair for nouns, root for verbs), citation form, tone pattern (audio, not marked), origin tag (Bantu, English, Afrikaans), register flag.
-- **Teach and test:** spaced recall from audio and image; morpheme-aware tap glosses. Mastery: recognition of 90% in context.
+- **Teach and test:** spaced recall from audio and image; morpheme-aware tap glosses. Mastery: rec of 90% in context and recall of 80% from audio or image, on two days.
 
 #### `numbers-time` · A1 · vocabulary
 - **Scope:** isiZulu 1–10, ngo- with times and days, isikhathi; English clock times and prices as heard.
@@ -308,7 +341,7 @@ Every block is [I] unless tagged. Native languages served: en, es, zh-Hans, hi, 
 - **Teach and test:** listening for numbers in both languages; prices at a spaza. Mastery: understands prices and times said either way.
 
 #### `family-vocab` · A1 · vocabulary
-- **Scope:** umama, ubaba, ugogo, umkhulu, ingane, abazali, umfowethu, udadewethu, umfana, intombazane, kin plurals in 2a (o-).
+- **Scope:** umama, ubaba, ugogo, umkhulu, ingane, abazali, umfowethu, udadewethu, umfana, intombazane, kin plurals in 2a (o-); the special kin possessives umame, unyoko, uyihlo, unina, uyise as citation forms.
 - **Size target:** ~30. **Each entry carries:** class 1a/2a marking, possessive short forms, address use (vocative) link to `kin-and-respect-address-zu`.
 - **Typical trap:** en: brother/sister terms depend on the speaker's sex in some forms [I] (verify).
 - **Teach and test:** family-tree tasks. Mastery: describes own family with correct plurals.
@@ -327,7 +360,7 @@ Every block is [I] unless tagged. Native languages served: en, es, zh-Hans, hi, 
 - **Scope:** -mhlophe, -mnyama, -bomvu, -luhlaza (blue/green, one stem), -phuzi; whole forms first.
 - **Size target:** ~10 stems. **Each entry carries:** stem, relative concord pattern, the blue/green note.
 - **Typical errors:** en, fr, es, pt-BR, hi, zh-Hans: expecting separate blue and green words; using the adjective concord.
-- **Teach and test:** colour-object matching, then relative concord at A2. Mastery: recognises stems and whole forms.
+- **Teach and test:** colour-object matching, then relative concord at A2. Mastery: rec of the stems and whole forms, recall of 8 of 10 whole forms from an image.
 
 #### `body-vocab` · A1 · vocabulary
 - **Scope:** ikhanda, isandla, unyawo, amehlo, and pain with -buhlungu.
@@ -342,7 +375,7 @@ Every block is [I] unless tagged. Native languages served: en, es, zh-Hans, hi, 
 #### `weather-vocab` · A1 · vocabulary
 - **Scope:** rain (-na with class 5 subject), sun, cold, heat, wind; weather as a greeting topic.
 - **Size target:** ~20. **Each entry carries:** verb vs noun use, class.
-- **Teach and test:** weather icons to word; listening to a forecast clip. Mastery: understands basic forecasts.
+- **Teach and test:** weather icons to word; listening to a forecast clip. Mastery: rec 80% on forecast items, recall 80% of the ~20 items from icons.
 
 #### `places-town-vocab` · A1 · vocabulary
 - **Scope:** idolobha, isikole, isitolo, the taxi rank, umtholampilo (clinic) [I], isonto (church).
@@ -397,13 +430,13 @@ Every block is [I] unless tagged. Native languages served: en, es, zh-Hans, hi, 
 - **Contrast:** stress and length on the penultimate syllable; shifts with suffixes (-ni, -ile, -yo).
 - **Scoring:** not scored at launch; modelled in audio.
 - **Families by label:** stem vs stem + suffix; syllabic m counted (A2 `syllabic-nasals-and-prenasalised-zu`).
-- **Teach and test:** clap-the-stress; imitate. Mastery: imitation judged by self-comparison only.
+- **Teach and test:** clap-the-stress; imitation as practice only (no evidence). Mastery: 80% on 'which syllable is long' listening discrimination.
 
 #### `clicks-c-q-x` · A1 · pronunciation
 - **Contrast:** dental c, (post)alveolar q, lateral x; and click vs k/t substitution.
 - **Scoring:** transcript-only: the recogniser decides whether the click word was heard; generous at A1 (right click place). Phoneme scoring later (§3).
 - **Families by label:** c vs q vs x in otherwise similar stems; click vs no click.
-- **Teach and test:** articulation videos, then three-way discrimination, then imitation. Mastery: 80% discrimination, intelligible production of each click.
+- **Teach and test:** articulation videos, then three-way discrimination, then imitation. Mastery: 80% three-way discrimination. Production is reported ('recogniser heard the target word') but not required.
 
 #### `lateral-fricatives-hl-dl` · A1 · pronunciation
 - **Contrast:** voiceless hl vs voiced dl vs l, sh, s.
@@ -455,7 +488,7 @@ Every block is [I] unless tagged. Native languages served: en, es, zh-Hans, hi, 
 
 #### `kin-and-respect-address-zu` · A1 · register
 - **Situation:** addressing strangers and elders.
-- **Frame by label:** baba, mama, gogo, mkhulu, bhuti, sisi, mfana, ntombazane (vocatives without the initial vowel).
+- **Frame by label:** baba, mama, gogo, mkhulu, bhuti, sisi, mfana, ntombazane (vocatives without the initial vowel; citation form intombazane, variant intombazana).
 - **Register boundary:** never an elder's first name; bhuti and sisi for peers slightly older.
 - **Teach and test:** choose-the-address from age pictures; mastery: right term in 90% of items.
 
@@ -480,7 +513,7 @@ Every block is [I] unless tagged. Native languages served: en, es, zh-Hans, hi, 
 - **Teach and test:** concord-chain building, error spotting in short labelled phrases. Mastery: 85% agreement across a three-word chain in writing.
 
 #### `object-concords-zu` · A2 · grammar
-- **Form:** -ngi-, -ku-, -m(u)-, -si-, -ni-, -ba- and class forms (-wu-, -yi-, -li-, -wa-, -si-, -zi-, -lu-, -bu-, -ku-) before the stem; with an OC the present takes the long form.
+- **Form:** -ngi-, -ku-, -m(u)-, -si-, -ni-, -ba- and class forms (-wu-, -yi-, -li-, -wa-, -si-, -zi-, -lu-, -bu-, -ku-) before the stem. The OC does not itself trigger -ya-: the usual rule holds (phrase-final verb or dislocated object → long form; adverb or new material after the verb → short form).
 - **Meaning and use:** marks a known or topical object; with a postposed noun it doubles the object (see `subject-inversion-and-topic-zu`).
 - **Typical errors:** all: free pronoun after the verb; wrong class OC; en, fr: object after the verb only.
 - **Teach and test:** replace-the-object items; listening for the OC. Mastery: correct OC for persons and five classes.
@@ -492,10 +525,10 @@ Every block is [I] unless tagged. Native languages served: en, es, zh-Hans, hi, 
 - **Teach and test:** today vs yesterday sorting; narrative retell with labels. Mastery: correct tense choice by time reference.
 
 #### `negative-past-and-future` · A2 · grammar
-- **Form:** a- + SC + stem + -anga (recent); a- + SC + -a- + stem + -anga (remote); a- + SC + -zuku- + stem (future); ngeke/angeke + subjunctive.
-- **Meaning and use:** didn't, won't, will never.
+- **Form:** a- + SC + stem + -anga (recent); a- + SC + -a- + stem + -anga (remote); a- + SC + -zuku- + stem (future); ngeke/angeke + subjunctive; emphatic past a- + SC + -zange + subjunctive; 'never (before)' a- + SC + -kaze + subjunctive; 'not yet' (a- + SC + -ka- + stem + -i) as a recognised chunk, analysed at B1 `exclusive-ka-not-yet`.
+- **Meaning and use:** didn't, won't, will never; -zange is very common in speech and narrative for 'did not (at all)'; -kaze for 'never, not ever'.
 - **Typical errors:** all: -ile kept in the negative; -zo- in the negative future.
-- **Teach and test:** transformation chains. Mastery: correct negative of the three tenses.
+- **Teach and test:** transformation chains; -zange and -kaze as chunks first. Mastery: rec + recall of the negative of the three tenses; prod use of one -zange or -kaze form; 'not yet' chunk rec only.
 
 #### `possessive-concord-of` · A2 · grammar
 - **Form:** concord of the possessed (wa-, ba-, ya-, la-, a-, sa-, za-, lwa-, ba-, kwa-) + possessor with coalescence; ka- before class 1a possessors.
@@ -546,10 +579,10 @@ Every block is [I] unless tagged. Native languages served: en, es, zh-Hans, hi, 
 - **Teach and test:** compare-two-pictures. Mastery: correct comparative frame with three stems.
 
 #### `time-clauses-uma-lapho` · A2 · grammar
-- **Form:** uma and lapho + participial verb (SC e-, be- for class 2, etc.).
+- **Form:** uma and lapho + participial verb, taught as chunks for 1sg, 2sg and class 1 (e-); the subjunctive prerequisite in the map is ordering only (the subjunctive is **not** used here).
 - **Meaning and use:** when and if; taught as patterns before `participial-mood-zu`.
 - **Typical errors:** all: indicative instead of participial; uma with subjunctive.
-- **Teach and test:** routine tasks with "when". Mastery: correct participial concord for persons.
+- **Teach and test:** routine tasks with "when". Mastery (A2, resolver change): rec + recall of uma/lapho with the participial chunks for 1sg, 2sg and class 1; one prod use. The full participial concord set is mastery evidence for B1 `participial-mood-zu`.
 
 #### `obligation-kufanele` · A2 · grammar
 - **Form:** kufanele, kumele, kumelwe + subjunctive (or uku-).
@@ -600,7 +633,7 @@ Every block is [I] unless tagged. Native languages served: en, es, zh-Hans, hi, 
 - **Teach and test:** reading numbers in notices; ordinals for floors and dates. Mastery: reads numbers to 100 and ordinals 1–10.
 
 #### `locative-adverbs-kwa-zu` · A2 · grammar
-- **Form:** phezu, ngaphansi, eduze, phakathi, ngaphandle, phambi, emva, ngaphakathi + kwa- + noun (coalesced) or ki- + pronoun.
+- **Form:** phezu, ngaphansi, eduze, phakathi, ngaphandle, phambi, emva, ngaphakathi + kwa- + noun (coalesced), or + the possessive pronoun for a pronoun object (the kwa- + -khe, -mi type).
 - **Meaning and use:** spatial and temporal relations; ngaphandle also "without", emva also "after".
 - **Typical errors:** all: no kwa-; en, fr, es: one-word preposition calque.
 - **Teach and test:** where-is-it pictures. Mastery: six relations correct.
@@ -621,7 +654,7 @@ Every block is [I] unless tagged. Native languages served: en, es, zh-Hans, hi, 
 - **Form:** conjunctive word division (concords, markers, locatives, possessives joined); capital inside a word after a prefix; hyphen before vowel-initial loans, capitals and numerals (PanSALB rules, text not read [V-doc map]).
 - **Meaning and use:** reading long words; writing formally; typing on any keyboard.
 - **Typical errors:** all: writing concords apart (disjunctive habit from Sotho or English); capitalising the prefix; zh-Hans: spacing by morpheme.
-- **Teach and test:** segment-the-word and join-the-morphemes tasks; flagged not failed below B2 (map §5.2). Mastery: formal items written conjunctively from B1.
+- **Teach and test:** segment-the-word and join-the-morphemes tasks; flagged not failed below B2 (map §5.2). Mastery (A2, resolver change): rec 80% on segment-the-word for unseen words of the taught classes, recall of concord + stem joined in typed items, one prod use in a typed message. The B1 rule 'formal items written conjunctively' is a grading rule, not this concept's mastery. The S3 segmentation aid fades for a learner when this concept is mastered. A1 reading of conjunctive words is carried by `alphabet-and-spelling-aloud` plus the always-on segmentation aid.
 
 #### `shopping-money-vocab` · A2 · vocabulary
 - **Scope:** imali, change, price, rand and cents, spaza, market, supermarket terms; much English in speech.
@@ -656,7 +689,7 @@ Every block is [I] unless tagged. Native languages served: en, es, zh-Hans, hi, 
 #### `feelings-vocab` · A2 · vocabulary
 - **Scope:** -jabula, -dabuka, -khathala, -thukuthela, -saba; -zizwa frame.
 - **Size target:** ~25. **Each entry carries:** verb (stative recent past for states).
-- **Typical trap:** states use the recent past (I am tired = completed state) [I].
+- **Typical trap:** states use the recent past, often a contracted perfect (-khathele, -hlezi: present state) [I]; see `recent-past-ile`.
 - **Teach and test:** emoji-to-word. Mastery: correct tense for states.
 
 #### `nature-and-animals-vocab` · A2 · vocabulary
@@ -667,13 +700,13 @@ Every block is [I] unless tagged. Native languages served: en, es, zh-Hans, hi, 
 #### `loanword-adaptation-zu` · A2 · vocabulary
 - **Scope:** class assignment of English and Afrikaans loans, vowel insertion into clusters, hyphen rule.
 - **Size target:** pattern concept, ~30 model loans. **Each entry carries:** source word, origin tag, class.
-- **Teach and test:** guess-the-loan from audio; adapt an English word. Mastery: recognises adapted loans in headlines.
+- **Teach and test:** guess-the-loan from audio; adapt an English word. Mastery: rec of adapted loans in headlines (80%), recall: give the class prefix and form for 10 model loans.
 
 #### `implosive-b-vs-bh` · A2 · pronunciation
-- **Contrast:** implosive b vs plain (depressor) bh.
+- **Contrast:** implosive b vs depressor bh (slack or breathy-voiced stop that lowers the following tone).
 - **Scoring:** transcript-only.
 - **Families by label:** b/bh in stems from the frequency list.
-- **Teach and test:** hi: romanised bh is breathy, not this; discrimination then imitation. Mastery: 75% discrimination.
+- **Teach and test:** hi: Hindi bh is a closer start than English b but not identical (verify with learner-corpus audio); en: English b is neither; discrimination then imitation. Mastery: 75% discrimination.
 
 #### `click-variants-zu` · A2 · pronunciation
 - **Contrast:** plain (c, q, x), aspirated (ch, qh, xh), voiced (gc, gq, gx), nasal (nc, nq, nx), and the voiced nasal series (ngc, ngq, ngx).
@@ -685,13 +718,13 @@ Every block is [I] unless tagged. Native languages served: en, es, zh-Hans, hi, 
 - **Contrast:** high vs low tone, unwritten; depressor consonants lower following tones.
 - **Scoring:** listening only, outside level-up (D8).
 - **Families by label:** the two u- subject concords; tone-only pairs (to be collected with audio).
-- **Teach and test:** zh-Hans: reassure but warn tone is grammatical too; listening discrimination. Mastery: hears the 2sg/class 1 contrast in context.
+- **Teach and test:** zh-Hans: reassure but warn tone is grammatical too and shifts in context (high-tone shift, depressors, §3.1); listening discrimination. Mastery: hears the 2sg/class 1 contrast in context (80%).
 
 #### `syllabic-nasals-and-prenasalised-zu` · A2 · pronunciation
 - **Contrast:** syllabic m in um- before polysyllabic stems; prenasalised mb, nd, ng, nk, nj, ny word-initially.
 - **Scoring:** transcript-only.
 - **Families by label:** um- + consonant vs umu- + consonant.
-- **Teach and test:** en, es, fr, pt-BR: epenthetic vowel or dropped nasal; count syllables, imitate. Mastery: intelligible um- words.
+- **Teach and test:** en, es, fr, pt-BR: epenthetic vowel or dropped nasal; count syllables, imitate (practice). Mastery: 80% on 'how many syllables' listening items; production reported, not required.
 
 #### `everyday-connectors` · A2 · phrasing
 - **Situation:** joining simple sentences in speech and messages.
@@ -750,13 +783,13 @@ Every block is [I] unless tagged. Native languages served: en, es, zh-Hans, hi, 
 ### B1
 
 #### `participial-mood-zu` · B1 · grammar
-- **Form:** participial SC: class 1 and 3 e-, class 2 be-, class 6 e-, others unchanged; negative -nga-...-i; used after uma, lapho, njengoba, -bona, and in while-clauses.
+- **Form:** participial SC: class 1 e-, class 2 be-, class 6 e- (the -a of a-, ba-, a- becomes -e); class 3 keeps u-; other classes and persons unchanged; negative -nga-...-i; used after uma, lapho, njengoba, -bona, and in while-clauses.
 - **Meaning and use:** subordinate situation (while, when, as); also complements of perception verbs.
 - **Typical errors:** all: indicative u- and a- forms in subordinate clauses; fr, es: subjunctive by analogy.
 - **Teach and test:** link to the A2 patterns, then name the mood; transformation main-to-subordinate. Mastery: correct participial for persons and class 1/2.
 
 #### `relative-clauses-zu` · B1 · grammar
-- **Form:** relative concord + verb, suffix -yo when clause-final (disjoint); subject relatives first.
+- **Form:** relative concord + verb, suffix -yo when clause-final (disjoint); subject relatives first; relative concord + coalesced na- for 'who/which has' (labels: one of the most frequent relative types in speech and news).
 - **Meaning and use:** the person who, the things that; object relatives in `oblique-and-possessive-relatives-zu` (B2).
 - **Typical errors:** all: separate relative pronoun; missing -yo or adding it before an object.
 - **Teach and test:** combine-two-clauses tasks with labels. Mastery: subject relatives for persons and four classes.
@@ -768,13 +801,13 @@ Every block is [I] unless tagged. Native languages served: en, es, zh-Hans, hi, 
 - **Teach and test:** "what were you doing" tasks. Mastery: correct forms for persons.
 
 #### `conditional-uma-ngabe` · B1 · grammar
-- **Form:** uma, uma ngabe + participial (real); ngabe + past/potential compounds (unreal).
+- **Form:** real: uma or uma ngabe + participial. Counterfactual: ukube in the if-clause; ngabe + compound past or potential in the main clause. ngabe alone = perhaps, I wonder (hedging).
 - **Meaning and use:** real and hypothetical conditions; counterfactual refined at C2.
-- **Typical errors:** all: future in the if-clause; en: would-word calque.
-- **Teach and test:** if-then matching. Mastery: real conditions produced; unreal recognised.
+- **Typical errors:** all: future in the if-clause; building the counterfactual on ngabe alone without ukube; en: would-word calque.
+- **Teach and test:** if-then matching. Mastery: rec + recall of real conditions and prod use of one; ukube … ngabe counterfactual rec + recall (prod refined at C2).
 
 #### `causative-is` · B1 · grammar
-- **Form:** -is- (-isa), with some irregular causatives (-sebenzisa use, -fundisa teach).
+- **Form:** -is- (-isa); many causatives are lexicalised (regular in form, own meaning: -sebenzisa use, -fundisa teach).
 - **Meaning and use:** make, let, help do; many causatives are separate dictionary words.
 - **Typical errors:** all: "make" as a separate verb; over-applying to lexicalised stems.
 - **Teach and test:** base vs causative pairs. Mastery: recognises and forms ten pairs.
@@ -789,7 +822,7 @@ Every block is [I] unless tagged. Native languages served: en, es, zh-Hans, hi, 
 - **Form:** -ek- (-eka); kwenzeka, kudingeka [V-att].
 - **Meaning and use:** happen, be possible, be needed, get done (agentless).
 - **Typical errors:** all: confusing with the passive; adding an agent.
-- **Teach and test:** passive vs stative contrast. Mastery: chooses correctly in 80% of items.
+- **Teach and test:** passive vs stative contrast. Mastery: rec 80% passive vs stative choice; recall: form the -ek- stative of a taught root in a gap fill; one prod use.
 
 #### `reported-speech-zu` · B1 · grammar
 - **Form:** -thi (say, think) as quotative; ukuthi (that); kusho (according to); question complements with ukuthi.
@@ -802,6 +835,12 @@ Every block is [I] unless tagged. Native languages served: en, es, zh-Hans, hi, 
 - **Meaning and use:** still, no longer, already, by now.
 - **Typical errors:** all: confusing -sa- and se-; adding a separate adverb.
 - **Teach and test:** before-and-after pictures. Mastery: correct choice of still/already/no longer.
+
+#### `exclusive-ka-not-yet` · B1 · grammar
+- **Form:** a- + SC + -ka- + stem + -i; participial e- + -ka-. Re-levelled B2 → B1 by the resolver (9 Dec); the chunk is recognised from A2 (`negative-past-and-future`).
+- **Meaning and use:** not yet; pairs with se- (already) and -sa- (still); constant in everyday exchanges.
+- **Typical errors:** all: -sa- for not yet; en, fr, es, pt-BR: a past negative plus a separate 'yet' word; final -a kept.
+- **Teach and test:** yet/already/still triads. Mastery: rec 80% choice; recall of the form for persons; one prod use.
 
 #### `copulative-tenses-zu` · B1 · grammar
 - **Form:** future kuzoba + noun, past bekungu-/bekuyi-, negative akusiye, akuyona, akuyiwo.
@@ -816,7 +855,7 @@ Every block is [I] unless tagged. Native languages served: en, es, zh-Hans, hi, 
 - **Teach and test:** cause-purpose sorting. Mastery: correct mood and connector.
 
 #### `superlative-zu` · B1 · grammar
-- **Form:** comparative + kunazo zonke / kunabo bonke (than all), kakhulu with relatives.
+- **Form:** comparative + kuna- + class pronoun + -onke (than all, agreeing with the compared class; label), kakhulu with relatives.
 - **Meaning and use:** the most, the best.
 - **Typical errors:** all: missing class agreement in the "all" phrase.
 - **Teach and test:** rank-the-items. Mastery: correct agreement in the superlative frame.
@@ -834,7 +873,7 @@ Every block is [I] unless tagged. Native languages served: en, es, zh-Hans, hi, 
 - **Teach and test:** recognition first, then the two common forms. Mastery: produces "was going to" and "had done".
 
 #### `auxiliary-deficient-verbs-zu` · B1 · grammar
-- **Form:** -vame, -hlale, -phinde, -buye, -cishe, -sheshe, -ze, -vele, -ke + participial, subjunctive or infinitive complement (each verb its own pattern).
+- **Form:** -vame, -hlale, -phinde, -buye, -cishe, -sheshe, -ze, -vele + participial, subjunctive or infinitive complement (each verb its own pattern); the negative experiential -kaze and emphatic -zange are taught in A2 `negative-past-and-future` (the earlier '-ke (ever)' entry was a slip for -kaze).
 - **Meaning and use:** habit (usually, always), repetition (again), near-miss (nearly), sequence (until, eventually); isiZulu's way to express many adverb meanings.
 - **Typical errors:** all: using a free adverb word; wrong complement mood.
 - **Teach and test:** one auxiliary at a time with its complement; meaning-matching. Mastery: five auxiliaries used with correct complements.
@@ -843,25 +882,25 @@ Every block is [I] unless tagged. Native languages served: en, es, zh-Hans, hi, 
 - **Form:** impersonal ku- + verb + postposed subject (no subject agreement with it); OC + verb + postposed object; conjoint form for new information.
 - **Meaning and use:** introducing new subjects, focusing, topicalising known objects; frequent in news and stories.
 - **Typical errors:** all: agreeing the verb with a postposed subject; en, fr: rigid SVO.
-- **Teach and test:** reading headlines and story openings; choose word order for new vs known. Mastery: recognises inversion in news; produces OC doubling.
+- **Teach and test:** reading headlines and story openings; choose word order for new vs known. Mastery: rec of inversion in news; recall of the conjoint/disjoint choice at 85% (moved here from A1 `present-tense-ya-long-form`); prod OC doubling.
 
 #### `reduplication-zu` · B1 · grammar
 - **Form:** stem doubling (verb, adjective, ideophone); stress on the penultimate of the whole.
 - **Meaning and use:** doing a bit, here and there, repeatedly; intensity.
 - **Typical errors:** all: doubling the prefix too; reading as emphasis only.
-- **Teach and test:** meaning-guessing from known stems. Mastery: recognises and forms reduplicated verbs.
+- **Teach and test:** meaning-guessing from known stems. Mastery: rec of meaning, recall: form the reduplicated stem of 5 taught verbs; one prod use.
 
 #### `diminutive-and-feminine-suffixes-zu` · B1 · grammar
-- **Form:** -ana, -anyana with palatalisation (-mb- > -nj-, -ph- > -sh-); -kazi (female, big, important).
+- **Form:** -ana, -anyana with palatalisation (-mb- > -nj-, -ph- > -sh-); -kazi (female, big, important); citation intombazane (variant intombazana).
 - **Meaning and use:** size, affection, contempt; lexicalised diminutives.
 - **Typical errors:** all: no sound change; -kazi read only as "female".
 - **Teach and test:** form and meaning pairs. Mastery: forms diminutives of regular nouns.
 
 #### `discourse-particles-zu` · B1 · grammar
-- **Form:** -ke (enclitic), phela, nje, impela, -bo, -ze, angithi, yebo-ke.
+- **Form:** -ke (enclitic), phela, nje, impela, -bo, angithi, yebo-ke. (-ze removed by the resolver: it is the deficient verb 'until, eventually', `auxiliary-deficient-verbs-zu`.)
 - **Meaning and use:** stance, softening, emphasis, agreement-seeking; heavy in radio talk and conversation.
 - **Typical errors:** all: overuse; wrong placement of enclitics.
-- **Teach and test:** clip-based recognition, then one particle at a time in dialogues. Mastery: interprets particles in clips; uses -ke and nje naturally.
+- **Teach and test:** clip-based recognition, then one particle at a time in dialogues. Mastery: rec 80% particle-meaning in clips; recall of -ke and nje in gap fills; one prod use in a Talk or Text scene.
 
 #### `work-and-study-vocab` · B1 · vocabulary
 - **Scope:** workplace, school, university, applications (abafundi [V-att]).
@@ -871,7 +910,7 @@ Every block is [I] unless tagged. Native languages served: en, es, zh-Hans, hi, 
 #### `technology-internet-vocab` · B1 · vocabulary
 - **Scope:** phone, data, apps, social media; English loans plus coined isiZulu terms (recognised).
 - **Size target:** ~40. **Each entry carries:** loan vs coinage tag.
-- **Teach and test:** app-setting tasks. Mastery: understands tech messages.
+- **Teach and test:** app-setting tasks. Mastery: rec 80% on tech-message items; recall 80% of the ~40 items (English loan or isiZulu term accepted).
 
 #### `housing-vocab` · B1 · vocabulary
 - **Scope:** renting, township and suburb housing, water and electricity problems.
@@ -891,7 +930,7 @@ Every block is [I] unless tagged. Native languages served: en, es, zh-Hans, hi, 
 #### `ideophones-zu` · B1 · vocabulary
 - **Scope:** sound-symbolic words with -thi or -enza; manner, silence, suddenness, colour intensity (examples attested only, map judgement call 2).
 - **Size target:** ~30. **Each entry carries:** governing verb, meaning field, audio (prosody matters).
-- **Teach and test:** clip-based recognition from storytelling and radio. Mastery: understands 20 in context.
+- **Teach and test:** clip-based recognition from storytelling and radio. Mastery: rec of 20 in context; recall of 10 with their governing verb from a meaning cue.
 
 #### `verb-extension-families` · B1 · vocabulary
 - **Scope:** one root with its extensions and deverbative nouns.
@@ -902,7 +941,7 @@ Every block is [I] unless tagged. Native languages served: en, es, zh-Hans, hi, 
 - **Contrast:** lexical tone-only pairs and the subject-concord tone contrast.
 - **Scoring:** listening only, outside level-up.
 - **Families by label:** pairs to be collected from reference audio (not invented).
-- **Teach and test:** discrimination with audio. Mastery: 70% discrimination.
+- **Teach and test:** discrimination with audio; note that high-tone shift (a high surfacing earlier, often on the antepenult) and depressor consonants change how a pair sounds in context [I, verify with reference audio]. Mastery: 70% discrimination.
 
 #### `connected-speech-zu` · B1 · pronunciation
 - **Contrast:** coalescence and elision across morphemes and words; dropped -ya- and initial vowels in fast speech.
@@ -996,8 +1035,8 @@ Every block is [I] unless tagged. Native languages served: en, es, zh-Hans, hi, 
 
 #### `euphemisms-and-taboo-topics-zu` · B1 · register
 - **Situation:** death, illness, body, sex; talk before elders.
-- **Frame by label:** -dlula emhlabeni (pass away) as a label, -khothama only for the king [V-att: Ilanga form ekhotheme].
-- **Register boundary:** direct words are rude before elders; the royal verb is never used for ordinary people.
+- **Frame by label:** -dlula emhlabeni (pass away) as a label; -khothama for the death of the king and royal or senior traditional leaders [V-att: Ilanga form ekhotheme], never for ordinary people.
+- **Register boundary:** direct words are rude before elders; the royal verb is never used for ordinary people (see B2 `traditional-authority-register`).
 - **Teach and test:** pick the respectful form; mastery: 90% correct register choice.
 
 ### B2
@@ -1018,19 +1057,13 @@ Every block is [I] unless tagged. Native languages served: en, es, zh-Hans, hi, 
 - **Form:** fixed order of stacked extensions (-isis-, -el-, -an-, -is-, -ek-, -w-), e.g. applicative + reciprocal, causative + passive.
 - **Meaning and use:** precise valency changes; common in formal text.
 - **Typical errors:** all: wrong order; dropping one extension.
-- **Teach and test:** parse-the-stem tasks. Mastery: parses three-extension forms.
+- **Teach and test:** parse-the-stem tasks. Mastery: rec: parses three-extension forms (80%); recall: build a two-extension stem in the right order; one prod use.
 
 #### `remote-future-yo` · B2 · grammar
 - **Form:** SC + -yo- + stem; negative a- + SC + -yuku-.
 - **Meaning and use:** remote or less certain future; less frequent than -zo- in speech (verify with the caption corpus).
 - **Typical errors:** all: -yo- in the relative suffix sense.
 - **Teach and test:** recognition in formal and older speech. Mastery: recognises and forms.
-
-#### `exclusive-ka-not-yet` · B2 · grammar
-- **Form:** a- + SC + -ka- + stem + -i; participial e- + -ka-.
-- **Meaning and use:** not yet; pairs with se- (already).
-- **Typical errors:** all: -sa- for not yet.
-- **Teach and test:** yet/already pairs. Mastery: correct choice.
 
 #### `concessive-clauses-zu` · B2 · grammar
 - **Form:** nakuba, noma, ngisho noma + participial.
@@ -1039,10 +1072,10 @@ Every block is [I] unless tagged. Native languages served: en, es, zh-Hans, hi, 
 - **Teach and test:** concession in argument texts. Mastery: produces two concessive patterns.
 
 #### `headline-syntax-zu` · B2 · grammar
-- **Form:** verb-first headlines, impersonal ku- and passives, postposed subjects, conjoint recent past without -ile [V-att headlines].
+- **Form:** verb-first headlines; impersonal ku- + conjoint recent past (-e, passive -we) with a postposed subject (Kuboshwe, Kuqashwe type); disjoint perfect (-ile, passive -iwe) when the verb agrees with a dislocated subject (Ligwetshiwe type) [V-att headlines; analysis I]. See `subject-inversion-and-topic-zu`.
 - **Meaning and use:** reading Isolezwe and Ilanga.
 - **Typical errors:** all: reading the first noun as subject.
-- **Teach and test:** headline-to-gist items with real headlines (attested only). Mastery: correct gist for 80% of headlines.
+- **Teach and test:** headline-to-gist items with real headlines (attested only). Mastery: rec: correct gist for 80% of headlines; recall: order tiles (verb, ku-, subject) into headline order; prod: rewrite a gloss as a verb-first headline label in a Text scene.
 
 #### `oblique-and-possessive-relatives-zu` · B2 · grammar
 - **Form:** relative concord of the subject + OC agreeing with the head (object relatives); lapho or locative relatives; possessive relatives with a possessive pronoun agreeing with the head.
@@ -1054,32 +1087,32 @@ Every block is [I] unless tagged. Native languages served: en, es, zh-Hans, hi, 
 - **Form:** reversive -ulul-/-ul-, intensive -isis-, perfective -elel-, positional -am-.
 - **Meaning and use:** undo, do thoroughly, completely; mostly lexicalised.
 - **Typical errors:** all: reading reversives as base verbs.
-- **Teach and test:** family guessing. Mastery: recognises reversives.
+- **Teach and test:** family guessing. Mastery: rec of reversives and intensives (80%); recall: form the reversive of 3 taught stems in a gap fill; one prod use.
 
 #### `news-and-media-vocab` · B2 · vocabulary
 - **Scope:** courts, police, municipalities, SABC and newspaper words (enkantolo, isidumbu [V-att]).
 - **Size target:** ~120. **Each entry carries:** class, formal register tag.
-- **Teach and test:** headline reading. Mastery: understands news vocabulary.
+- **Teach and test:** headline reading. Mastery: recall 80% of the 120 items from headline gloss cards, plus clip gist multiple choice (rec) at 80%.
 
 #### `society-politics-vocab` · B2 · vocabulary
 - **Scope:** elections, parties, service delivery, protest (abavoti, ababhikishi [V-att]).
 - **Size target:** ~100. **Each entry carries:** class, acronym hyphenation.
-- **Teach and test:** news clips. Mastery: follows political news.
+- **Teach and test:** news clips. Mastery: rec 80% on clip gist items; recall 80% of the 100 items from gloss cards.
 
 #### `business-and-economy-vocab` · B2 · vocabulary
 - **Scope:** prices, taxes, unemployment, business.
 - **Size target:** ~80. **Each entry carries:** English alternate.
-- **Teach and test:** economy items. Mastery: discusses prices and jobs.
+- **Teach and test:** economy items. Mastery: recall 80% of the 80 items; rec 80% on a price/jobs clip.
 
 #### `science-environment-vocab` · B2 · vocabulary
 - **Scope:** drought, floods, climate, health science.
 - **Size target:** ~80. **Each entry carries:** coined vs loan tag.
-- **Teach and test:** weather and health news. Mastery: follows reports.
+- **Teach and test:** weather and health news. Mastery: rec 80% on report gist items; recall 80% of the 80 items.
 
 #### `arts-culture-vocab` · B2 · vocabulary
 - **Scope:** maskandi, isicathamiya, gqom, amapiano; drama, literature.
 - **Size target:** ~70. **Each entry carries:** genre tags, loan flags.
-- **Teach and test:** music and TV clips. Mastery: discusses culture.
+- **Teach and test:** music and TV clips. Mastery: recall 80% of the 70 items plus one prod use in a Text scene.
 
 #### `word-building` · B2 · vocabulary
 - **Scope:** agentive um-...-i, instrumental isi-...-o, abstract ubu-, infinitive nouns, compounds.
@@ -1154,7 +1187,7 @@ Every block is [I] unless tagged. Native languages served: en, es, zh-Hans, hi, 
 
 #### `verb-noun-collocations` · B2 · phrasing
 - **Situation:** natural phrasing.
-- **Frame by label:** -thatha + isinqumo, other pairs from the frequency corpus only.
+- **Frame by label:** -thatha + isinqumo (a label pair; attest in the corpus before content uses it), other pairs from the frequency corpus only.
 - **Register boundary:** some formal.
 - **Teach and test:** collocation matching; mastery: 80%.
 
@@ -1184,6 +1217,12 @@ Every block is [I] unless tagged. Native languages served: en, es, zh-Hans, hi, 
 
 ### C1
 
+**Mastery for C1–C2 phrasing and register blocks (resolver rule, 9 Dec):** where a block below
+says "mastery: <outcome>", the evidence is rec 80% on a clip or text item about the frame,
+recall of the frame's labels in a gap fill, and (productive concepts) one prod use in a Talk or
+Text scene judged by the rubric judge at its pass threshold. Recognition-only concepts (map §5.1)
+need the rec item only.
+
 #### `narrative-consecutive-zu` · C1 · grammar
 - **Form:** chains of remote-past and consecutive forms in storytelling (verify the consecutive forms against Poulos and Msimang).
 - **Meaning and use:** izinganekwane and oral narrative.
@@ -1199,7 +1238,7 @@ Every block is [I] unless tagged. Native languages served: en, es, zh-Hans, hi, 
 #### `academic-lexicon` · C1 · vocabulary
 - **Scope:** university and government terminology; when English is used instead.
 - **Size target:** ~300. **Each entry carries:** domain, English alternate.
-- **Teach and test:** academic reading. Mastery: understands terminology.
+- **Teach and test:** academic reading. Mastery: rec 80% on term-to-definition matching; recall 70% of the 300 items (isiZulu term or the accepted English one).
 
 #### `proverbs-and-references` · C1 · vocabulary
 - **Scope:** izaga and izisho attested in captions or cited sources.
@@ -1214,7 +1253,7 @@ Every block is [I] unless tagged. Native languages served: en, es, zh-Hans, hi, 
 #### `ceremony-and-custom-vocab-zu` · C1 · vocabulary
 - **Scope:** weddings, ilobolo, umemulo, funerals, amadlozi.
 - **Size target:** ~80. **Each entry carries:** cultural note, sensitivity flag.
-- **Teach and test:** culture texts. Mastery: explains customs respectfully.
+- **Teach and test:** culture texts. Mastery: recall 80% of the 80 items; one prod use explaining a custom in a Text scene (rubric-judged).
 
 #### `expressive-intonation` · C1 · pronunciation
 - **Contrast:** irony, surprise, storytelling, praise contours.
@@ -1290,7 +1329,7 @@ Every block is [I] unless tagged. Native languages served: en, es, zh-Hans, hi, 
 
 #### `strong-language-awareness` · C1 · register
 - **Situation:** insults and taboo words in media.
-- **Frame by label:** recognition only; no production items.
+- **Frame by label:** recognition only; no production items. Includes insults built on the kin possessive unyoko (your mother), which are far stronger than any English gloss.
 - **Register boundary:** some words far stronger than their English gloss.
 - **Teach and test:** severity rating; mastery: recognition.
 
@@ -1323,20 +1362,20 @@ Every block is [I] unless tagged. Native languages served: en, es, zh-Hans, hi, 
 #### `izibongo-and-poetic-language` · C2 · grammar
 - **Form:** parallelism, praise names, archaic forms in izibongo, isicathamiya and maskandi lyrics.
 - **Meaning and use:** recognition only; needs the recognition-only exemption for grammar (map §5.1).
-- **Typical errors:** all: literal reading.
-- **Teach and test:** analysis of attested public-domain texts. Mastery: explains devices.
+- **Typical errors:** all: literal reading; en, fr: expecting rhyme rather than parallelism.
+- **Teach and test:** analysis of attested public-domain texts. Mastery: rec 80% on device-identification items (parallelism, praise name, archaic form) on two days.
 
 #### `archaic-and-literary-forms-zu` · C2 · grammar
 - **Form:** older disjunctive spellings, archaic tenses (Doke-era, Bible).
 - **Meaning and use:** recognition only.
 - **Typical errors:** all: mistaking old spelling for errors.
-- **Teach and test:** reading older texts (Callaway 1868 [V-doc]). Mastery: comprehension.
+- **Teach and test:** reading older texts (Callaway 1868 [V-doc]). Mastery: rec 80% on modern-equivalent matching for the listed older spellings and forms.
 
 #### `fine-mood-and-aspect-choice-zu` · C2 · grammar
-- **Form:** near-equivalent TAM and mood choices (e.g. -zo- vs -yo-, -ile vs remote past, participial vs indicative).
-- **Meaning and use:** precision.
-- **Typical errors:** all: defaulting to one form.
-- **Teach and test:** choose-the-nuance. Mastery: 80%.
+- **Form:** near-equivalent TAM and mood choices (e.g. -zo- vs -yo-, -ile vs remote past, participial vs indicative, ukube … ngabe counterfactuals with compound forms).
+- **Meaning and use:** precise distinctions of time distance, certainty and backgrounding in narrative, argument and formal writing.
+- **Typical errors:** all: defaulting to one form; en, fr, es, pt-BR: mapping isiZulu past distance onto their own past tenses; zh-Hans, hi: leaving time to adverbs.
+- **Teach and test:** choose-the-nuance items, then rewriting. Mastery: rec 80% choose-the-nuance; recall: transform 10 forms on cue; one prod use in a Text scene.
 
 #### `connotation-and-nuance` · C2 · vocabulary
 - **Scope:** shades of meaning and social overtones.
@@ -1346,16 +1385,16 @@ Every block is [I] unless tagged. Native languages served: en, es, zh-Hans, hi, 
 #### `rare-and-literary-lexicon` · C2 · vocabulary
 - **Scope:** literary and deep isiZulu vocabulary.
 - **Size target:** ranks above ~7,000 (§4.6). **Each entry carries:** source.
-- **Teach and test:** literary reading. Mastery: comprehension.
+- **Teach and test:** literary reading. Mastery (recognition-only, map §5.1 since 9 Dec): rec 80% on gloss matching of listed items in attested texts.
 
 #### `prosody-for-precision` · C2 · pronunciation
 - **Contrast:** full tone, length and intonation control.
 - **Scoring:** not scored at launch.
 - **Families by label:** tone-sensitive pairs.
-- **Teach and test:** imitation with feedback later. Mastery: self-assessed.
+- **Teach and test:** imitation with feedback later (practice, no evidence). Mastery: 80% on contour matching (which reading carries which meaning) in listening items.
 
 #### `regional-accents` · C2 · pronunciation
-- **Contrast:** northern and southern KZN, Gauteng, Zimbabwean Ndebele.
+- **Contrast:** northern and southern KZN and Gauteng isiZulu; recognising Zimbabwean (Northern) Ndebele as a related separate language.
 - **Scoring:** recognition only.
 - **Families by label:** accent features.
 - **Teach and test:** label-the-clip. Mastery: 70%.
@@ -1437,13 +1476,17 @@ base [V-doc `zu.md`].
   q 4.6%, x 1.1% [V computed §4.4]: clicks are frequent enough to matter from A1.
 - **Laterals:** voiceless hl and voiced dl fricatives (5.3% and 2.9% of NCHLT tokens contain
   them [V computed]), plus l.
-- **Stops:** plain (often ejective) p, t, k vs aspirated ph, th, kh; implosive b vs plain
-  depressor bh; voiced d, g; k may be voiced in some words.
+- **Stops:** plain (often ejective) p, t, k vs aspirated ph, th, kh; implosive b vs depressor
+  (slack or breathy-voiced) bh; voiced d, g; k may be voiced in some words.
 - **Fricatives and affricates:** f, v, s, z, sh, h, hh (voiced h, depressor), j, tsh.
 - **Nasals:** m, n, ny, ng (velar, before g/k), syllabic m in um-; prenasalised clusters.
 - **Tone:** two level tones (high and low) with falling contours; not written. Lexical and
   grammatical functions (2sg u- vs class 1 u- concord). **Depressor consonants** (bh, d, g,
-  v, z, hh, j, dl, gc, gq, gx and voiced nasal clicks) lower following high tones.
+  v, z, hh, j, dl, gc, gq, gx and voiced nasal clicks) lower following high tones and can block or
+  shift a high tone. **High-tone shift:** a high tone often surfaces to the left of where it is
+  underlyingly, commonly on the antepenultimate syllable, so a word's pitch shape changes with
+  suffixes and context [I, verify with reference audio]. Tone-only pairs and the 2sg/class 1
+  concord contrast must be heard in context, not only in isolation.
 - **Stress and length:** penultimate stress with vowel lengthening, phrase-final strongest.
 - **Syllables:** open (C)V, nasal + consonant onsets; syllabic m.
 
@@ -1454,7 +1497,7 @@ base [V-doc `zu.md`].
 | en | clicks, hl/dl, unaspirated p/t/k, implosive b, five full vowels, tone | none for clicks; South African English speakers hear isiZulu daily |
 | es | clicks, hl/dl, aspirated ph/th/kh, tone | five vowels; unaspirated stops |
 | zh-Hans | clicks, laterals, pinyin c/q/x mapping, implosive b | tone concept; aspiration contrast |
-| hi | clicks, hl/dl, Hindi bh is breathy not plain, tone | aspiration contrast; retroflex vs dental awareness helps with c vs q |
+| hi | clicks, hl/dl, tone; Hindi bh is a closer start than English b for depressor bh but not identical | aspiration contrast; retroflex vs dental awareness helps with c vs q |
 | pt-BR | clicks, hl/dl, vowel reduction and nasal vowels to suppress, tone | unaspirated stops |
 | fr | clicks, hl/dl, final stress to move, final vowels to keep, tone | unaspirated stops |
 
@@ -1465,8 +1508,9 @@ base [V-doc `zu.md`].
   listening-only.
 - **Phrase-final lengthening** marks the end of the phonological phrase and interacts with the
   conjoint/disjoint verb forms.
-- **Questions:** untagged yes/no questions rely on intonation (contour to confirm with
-  reference audio, map call 7); tags na, yini, angithi are more reliable for learners.
+- **Questions:** untagged yes/no questions rely on intonation. Working hypothesis [I, verify
+  with reference audio, map call 7]: the penultimate lengthening is reduced or suspended and the
+  pitch register is raised. Tags na, yini, angithi are more reliable for learners.
 - **Emphasis and emotion:** pitch range and lengthening over the lexical tones; ideophones
   have their own expressive prosody.
 
@@ -1496,7 +1540,8 @@ base [V-doc `zu.md`].
 
 ### 3.6 What the pronunciation card must show
 
-1. The word in standard spelling, segmented by morpheme (fading by B1).
+1. The word in standard spelling, segmented by morpheme (fading per learner once
+   `word-division-and-spelling-zu` is mastered).
 2. Reference audio at natural and slow speed.
 3. Click and lateral letters highlighted with place-of-articulation icons.
 4. Penultimate syllable marked (length), syllabic m marked.
@@ -1537,9 +1582,12 @@ base [V-doc `zu.md`].
 - **Reading** *(judgement, not legal advice)*: commercial use is allowed with attribution. A
   lemma rank table derived from the corpus is a Derivative Work (or uncopyrightable facts),
   which Okiri may license as it likes, with credit. Okiri must not ship the corpus text
-  itself under any terms other than CC BY 2.5 ZA. The underlying documents are South African
-  government publications; the corpus licence is the licence that applies to Okiri's use
-  (lawyer check in §5).
+  itself under any terms other than CC BY 2.5 ZA. The underlying documents are mostly South
+  African government documents plus about 20% of the files from the PulaImvula farming magazine
+  (about 112k words; 190 of 926 source files, counted by Reviewer B today [V computed by the
+  reviewer, `reviews/zu.md` B8]); the README says only "government domain". The corpus licence
+  is the licence that applies to Okiri's use (lawyer check in §5, now including third-party
+  magazine content).
 - **Verdict: cleared for commercial use with attribution.**
 - **Why it is primary despite its domain:** it is the only isiZulu text resource found today
   that is (a) licence-clear at the source, (b) large enough (1.47M tokens [V computed]), and
@@ -1554,6 +1602,7 @@ base [V-doc `zu.md`].
 | Resource | Licence (status) | Role |
 |---|---|---|
 | Okiri pool transcripts (YouTube captions of feed clips, second-recogniser checked) | Okiri's own counts; storage terms open (`vocabulary-frequency-plan.md` §1.3) [V-doc] | **Spoken re-weighting**, the long-term main ranking signal per `languages/zu.md` §2.1; needs ≥ 1.5–2M running words [V-doc] |
+| **African Storybook isiZulu** (CC BY 4.0 items only) | Per item: 405 books, 163 approved CC BY 4.0 + 129 unapproved CC BY; 31 + 9 CC BY-NC refused; 73 with no licence string excluded until hand-checked [V-doc `content-sources/by-language/african-creole.md` §12.1, rated P1 for A1–B1] | **A1–B2 low-band companion** (added by the resolver): narrative, child-directed text far closer to A1–B1 needs than government text; CC BY 4.0 adds attribution only, so it may enter the shipped table |
 | Ukhozi FM and SABC Izindaba transcribed by Okiri | Counting only; audio rights stay with SABC [V-doc] | Second spoken signal; standard register |
 | FLEURS `zu_za` transcripts | CC BY 4.0 [V, dataset card `license: cc-by-4.0`] | Read-speech cross-check (30,221 running words [V-doc]); attribution only |
 | FineWeb-2 `zul_Latn` | ODC-By 1.0 plus Common Crawl Terms of Use [V, dataset card] | Written web comparison, spelling-variant table, analyser lexicon; **never ship its text**; a shipped derived table must be conveyed under ODC-By (`notes/sw.md` §4.7 pattern) |
@@ -1649,6 +1698,27 @@ level") mapped to lemma rank bands as in `vocabulary-frequency-plan.md` §3.7:
 | C1 | ~7,000+ | 5,001–7,000 |
 | C2 | ~10,000+ | 7,001–10,000 |
 
+**Who owns each band (resolver addition, B5).** Themed vocabulary concepts own only part of
+each band (size targets in §2, summed):
+
+| Level | Band size | Themed concepts own (≈) | Residual (≈) | Residual is carried by |
+|---|---|---|---|---|
+| A1 | 1,000 | ~750 (`everyday-vocab` 300 + 14 themed ids ~450) | ~250 | `everyday-vocab` (extended to the whole residual) |
+| A2 | 1,000 | ~310 | ~690 | feed pre-teaching + VocabularyModel |
+| B1 | 1,000 | ~370 | ~630 | feed pre-teaching + VocabularyModel |
+| B2 | 2,000 | ~490 | ~1,510 | feed pre-teaching + VocabularyModel |
+| C1–C2 | 5,000 | ~600 + `rare-and-literary-lexicon` | rest | feed pre-teaching + VocabularyModel |
+
+**Residual rule:** residual lemmas are not concepts. They are taught as feed pre-teaching from
+clip band shares and tracked per lemma by `VocabularyModel` (FE-6; held per language in `State/AppStore.swift`,
+proven words read through `Models/ComprehensionContract.swift` [V-doc code, grep]), with the same evidence kinds (tap + check =
+rec; retype or Say-it = recall). They do not gate concept mastery or level-up; the level's
+themed concepts do. Each themed concept's size target fits inside its band.
+
+**Freeze criterion (resolver addition, B7):** no A1–A2 band is frozen on NCHLT alone. It needs
+NCHLT + FLEURS + African Storybook (CC BY items) merged with the domain correction of §4.5, and
+is re-ranked when the pool transcripts reach the 1.5–2M-word target.
+
 Coverage at each band is unknown until ZulMorph lemmatisation is run; the LemmaList cross-check
 already shows that ~2,100 lemmas account for over half of all tokens [V computed], so the
 A1–A2 bands are plausible. Survival vocabulary (greetings, kin address, taxi and spaza words,
@@ -1658,9 +1728,13 @@ held back from A1–A2 unless the spoken sources confirm them.
 ### 4.7 The share-alike consequence
 
 - **CC BY 2.5 ZA is not share-alike.** A derived rank table is a Derivative Work that Okiri
-  may license on its own terms, with credit to "South African Department of Arts and Culture
-  & Centre for Text Technology (CTexT, North-West University, South Africa)" and a link to the
-  licence, in About → Credits and in the table file's header.
+  may license on its own terms, with the full credit §4(b) of the legal code asks for (title,
+  licensor URI, a credit identifying use in a Derivative Work, prominence equal to other data
+  credits), in About → Credits and in the table file's header:
+  "Lemma ranks derived from NCHLT Clean isiZulu Text Corpus v2.0, South African Department of
+  Arts and Culture & Centre for Text Technology (CTexT, North-West University),
+  https://hdl.handle.net/20.500.12185/321, licensed CC BY 2.5 ZA
+  (https://creativecommons.org/licenses/by/2.5/za/)".
 - **Shipping the table (case B of `vocabulary-frequency-plan.md` §1.2)** needs attribution
   only; no obligation to release it, though publishing it openly is harmless. The DRM clause
   in §4 applies to the Work (the corpus), which Okiri does not ship.
@@ -1668,8 +1742,8 @@ held back from A1–A2 unless the spoken sources confirm them.
   attribution as good practice.
 - **Companions change this if merged:** FineWeb-2 counts merged into a shipped table make it
   an ODC-By derivative database (convey under ODC-By, `notes/sw.md` §4.7); Wikipedia counts
-  would make it CC BY-SA. **Rule:** the shipped table is built from NCHLT + FLEURS + Okiri's
-  own transcript counts only; FineWeb-2 and MADLAD stay server-side checks *(judgement)*.
+  would make it CC BY-SA. **Rule:** the shipped table is built from NCHLT + FLEURS + African
+  Storybook CC BY 4.0 items (per-item credit list) + Okiri's own transcript counts only; FineWeb-2 and MADLAD stay server-side checks *(judgement)*.
 - **Lemmatiser data:** NCHLT LemmaList (CC BY 2.5 ZA) and the gold corpora (CC BY 4.0) need
   attribution if any derived lookup ships; ZulMorph (Apache 2.0) needs its licence and NOTICE
   retained if bundled; server-side use needs neither in the app.
@@ -1682,11 +1756,14 @@ held back from A1–A2 unless the spoken sources confirm them.
    of `descriptive-copulative-zu`, the deficient-verb list in `auxiliary-deficient-verbs-zu`,
    and the A2 placement of `prohibitions-musa-zu` (the B2 `negative-moods-full` description
    still says "negative imperative"; it now covers the rest of the system).
-2. **`docs/curriculum/README.md` index row for zu** still reads 52/39/37/29/23/17 = 197; it
-   should read 53/48/43/31/23/17 = 215. Not edited here (outside this session's files).
-3. **Lawyer check:** CC BY 2.5 ZA on a corpus of South African government documents: does any
-   separate state-copyright condition apply to a derived lemma table? (Reading today: the
-   corpus licence governs.)
+2. **`docs/curriculum/README.md` index row for zu** still reads 52/39/37/29/23/17 = 197. After
+   the resolver's re-level it should read **53 | 48 | 44 | 30 | 23 | 17 | 215**. Owner of the fix:
+   the session that owns `docs/curriculum/README.md` (session 7 / index maintainer); this
+   session may not edit it.
+3. **Lawyer check:** CC BY 2.5 ZA on a corpus of mostly South African government documents and
+   about 20% PulaImvula farming-magazine files: does any separate state-copyright or third-party
+   condition apply to a derived lemma table? (Reading today: the corpus licence governs; risk for
+   a table of counts is low.)
 4. **foma licence:** ZulMorph depends on foma; its licence was not opened today. Check before
    bundling; server-side use is unaffected by copyleft in any case.
 5. **Domain balance:** decide the weight of NCHLT (government) against pool transcripts and
@@ -1696,7 +1773,13 @@ held back from A1–A2 unless the spoken sources confirm them.
 7. **Tone on cards:** confirm a source for citation-form tone (Doke and Vilakazi is all rights
    reserved; consult, do not copy) or derive from reference audio.
 8. **Recognition-only grammar exemption** (`izibongo-and-poetic-language`,
-   `archaic-and-literary-forms-zu`) as in the map §5.1.
+   `archaic-and-literary-forms-zu`) as in the map §5.1. `rare-and-literary-lexicon` joined the
+   recognition-only list on 9 December (vocabulary; no exemption needed). The other concepts
+   Reviewer B listed were given recall and productive evidence instead.
+10. **ZulMorph wrapper** (owner: `docs/languages/zu.md` §2.2): until it segments captions, grammar
+    concepts earn evidence on the lesson path only (§1, "Feed path").
+11. **African Storybook isiZulu:** hand-check the 73 books with no licence string before any
+    enters the count.
 9. Carried from the map's judgement calls: day names, ideophone examples, negative forms
    marked (verify), English numbers tolerance, the hyphen rule text, hlonipha avoidance
    currency, `question-intonation` contour, heritage placement.

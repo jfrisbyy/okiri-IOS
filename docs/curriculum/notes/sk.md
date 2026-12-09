@@ -5,13 +5,18 @@
 reviewed it, and none is assumed or promised. Two independent AI reviewer passes follow in
 `docs/curriculum/reviews/sk.md` (resolver's file, not this one).
 
+**Resolver pass (9 December 2026, session 8).** Both AI reviews were resolved into this file and
+the map: one concept added (`telling-the-time`, 228 in all), recognition-only concepts declared, an
+evidence convention added at the head of §2, and the blocks named in `reviews/sk.md` rewritten.
+Every change is listed in the resolution table there.
+
 **Variety taught:** Standard Slovak (*spisovná slovenčina*) in its real spoken form, to the norm of
 the Ľudovít Štúr Institute of Linguistics (JÚĽŠ SAV); accepted spoken variants (*l* for *ľ*, *e* for
 *ä*) are not marked wrong in speech; Czech is recognised from B1 and never taught as Slovak [V-doc:
 `docs/curriculum/sk.md`, "Variety and orthography"].
 
 **What was verified today (9 December 2026).**
-- The map `docs/curriculum/sk.md` after this session's revision: 227 concepts (204 counted for
+- The map `docs/curriculum/sk.md` after this session's revisions (author, then resolver): 228 concepts (205 counted for
   level-up), `validate.py` OK; all 103 shared ids of `can-do.md` §2 present [V computed: `python3
   docs/curriculum/validate.py docs/curriculum/sk.md`, and an id-by-id check against `can-do.md` §2].
 - FrequencyWords: the repository `README.md` ("MIT License for code. CC-by-sa-4.0 for content.") and
@@ -52,14 +57,14 @@ Checklist from `notes/README.md` §5. "Added" marks a concept added to the map i
 | G6 | Past | `past-tense-l-participle`, `past-tense-full`, `aspect-in-tenses` | One past tense; the pluperfect is literary (`literary-and-archaic-forms`) |
 | G7 | Future | `future-and-perfective`, `aspect-in-tenses` | *budem* plus imperfective; perfective present |
 | G8 | Aspect | `verbal-aspect-pairs`, `aspect-in-tenses`, `aspect-in-narrative`, `iterative-verbs`, added: `secondary-imperfectives`, `determinate-motion-verbs` | No perfect tense (N/A); resultative states with *mať* plus passive participle noted under `passive-participles` |
-| G9 | Negation | `negation-ne`, `indefinite-negative-pronouns`, `genitive-case` (genitive after negation in set phrases) | Negative concord |
+| G9 | Negation | `negation-ne`, `indefinite-negative-pronouns`, `genitive-case` (genitive after negation: set phrases only, recognition) | Negative concord |
 | G10 | Questions | `yes-no-questions`, `question-words`, `question-intonation`, `indirect-speech-and-ci`, added: `tag-questions` | Tags *však?*, *nie?*, *že?* were not named |
 | G11 | Imperatives, hortatives | `imperative-basic`, `imperative-full`, added: `nech-and-wishes` | Third-person *nech* was missing |
 | G12 | Modality | `modals-and-infinitive`, `conditional-polite`, `conditional-full`, added: `should-mal-by-and-treba`, `epistemic-modality-and-vraj` | *mal by*, *treba*, *dá sa* and epistemic *musí byť* had no home |
 | G13 | Comparison | `comparative-superlative` (re-described: equality), added: `adverbs-from-adjectives` | Adverb formation and adverb comparatives were missing |
 | G14 | Quantity | `numbers-time`, `numbers-and-noun-forms`, `numerals-and-case`, `numeral-groups`, `ordinals-and-dates`, `numeral-declension`, added: `quantifiers-and-genitive` | No classifiers (N/A) |
 | G15 | Space, motion | `locative-place`, `motion-to-places`, `locative-instrumental-full`, `prefixed-motion-verbs`, `directions-vocab`, added: `location-vs-direction`, `determinate-motion-verbs` | Two-way prepositions (accusative against locative or instrumental) were implicit only |
-| G16 | Time | `numbers-time`, `days-months-seasons`, `time-expressions` (re-described: duration, frequency), `ordinals-and-dates` | |
+| G16 | Time | `numbers-time`, `days-months-seasons`, `time-expressions` (re-described: duration, frequency; *o* + accusative against *o* + locative ordinal), `ordinals-and-dates`, added on review: `telling-the-time` | Clock time (*pol*, *štvrť na*, *trištvrte na*, *o* + locative ordinal) had no home (review A3) |
 | G17 | Coordination | `conjunctions-a-ale-alebo`, `everyday-connectors` | |
 | G18 | Adverbial clauses | `subordinators`, `aby-clauses`, `concessive-clauses`, `cause-and-consequence`, added: `time-clauses` | *kým*, *až*, *odkedy*, *len čo* were missing |
 | G19 | Relative clauses | `relative-ktory-co`, `relative-ktory-cases`, added: `correlatives-ten-kto-to-co` | *ten, kto* and *to, čo* had no home |
@@ -70,7 +75,7 @@ Checklist from `notes/README.md` §5. "Added" marks a concept added to the map i
 | G24 | Non-finite forms | `modals-and-infinitive`, `passive-participles`, `verbal-nouns`, `adverbial-participles`, `adjectival-participles` | No serial verbs (N/A) |
 | G25 | Information structure | `clitic-second-position`, `word-order-and-emphasis`, `clitic-cluster-order`, `colloquial-syntax`, `stylistic-word-order`, added: `focus-particles` | Focus words and their scope were missing |
 | G26 | Word formation | `prefixed-verbs-meaning`, `verbal-nouns`, `iterative-verbs`, `word-building`, `adjective-declension` (possessive adjectives), added: `diminutives`, `stem-alternations-and-mobile-vowels` | No productive reduplication (N/A) |
-| G27 | Discourse particles | `high-frequency-spoken-forms`, `everyday-particles`, `spoken-fillers`, added: `focus-particles`, `attitude-particles` | *predsa*, *hádam*, *azda*, emphatic *-že* were missing |
+| G27 | Discourse particles | `everyday-particles`, `spoken-fillers`, added: `focus-particles`, `attitude-particles`; also `high-frequency-spoken-forms` (pronunciation, not counted for level-up; the productive coverage is the other four) | *predsa*, *hádam*, *azda*, emphatic *-že* were missing |
 | G28 | Ellipsis, cohesion | `personal-pronouns-and-drop`, `written-cohesion`, `complex-sentence-architecture`, `colloquial-syntax` | |
 | G29 | Honorifics, politeness | `tykanie-and-vykanie`, `titles-and-address`, `polite-requests`, `formal-register`, `conditional-polite` | Grammaticalised as plural *vy* with plural verb agreement; archaic third-person address only for recognition (`literary-and-archaic-forms`) |
 | G30 | Literary, archaic | `literary-and-archaic-forms`, `literary-and-journalistic-register`, `rare-and-literary-lexicon` | Recognition only |
@@ -110,7 +115,7 @@ Checklist from `notes/README.md` §5. "Added" marks a concept added to the map i
 |---|---|---|
 | S1 | Orthography | `letters-and-diacritics`, `rhythmic-law`, `i-y-spelling`, `orthography-and-norm-points`, added: `capitals-and-commas`, `spelling-s-z-and-voicing`; Latin script, no script track |
 | S2 | Typing and input | added: `typing-slovak-diacritics` |
-| S3 | Reading aids and fading | N/A as a concept: spelling is close to phonemic and stress is fixed. Two optional aids (a length highlight on long vowels and a softness hint on *de, te, ne, le* in native words) fade by B1 (§3) *(judgement)* |
+| S3 | Reading aids and fading | Covered by policy (§3 aids, faded by B1); no concept id. Spelling is close to phonemic and stress is fixed. Two optional aids (a length highlight on long vowels and a softness hint on *de, te, ne, le, di, ti, ni, li* in native words outside the exception list) *(judgement)* |
 
 ### Language-specific needs beyond the checklist
 
@@ -133,9 +138,32 @@ Checklist from `notes/README.md` §5. "Added" marks a concept added to the map i
 
 ## §2 Grammar and usage notes, per concept
 
-227 blocks, one per concept id, by level then category, in map order. "Mastery" means the
+228 blocks, one per concept id, by level then category, in map order. "Mastery" means the
 evidence the mastery engine counts; recognition-only concepts say so. Contrast labels by native
 language: en, es, zh-Hans, hi, pt-BR, fr.
+
+**Evidence convention** (added on review, B2; applies to every block) [V-doc:
+`ios/Okiri/Services/MasteryRule.swift`, `missingProof`]. The engine counts three kinds of evidence:
+**recognition**, **recall** and, for grammar and phrasing, one **productive use**, on at least
+`Tuning.masteryProofMinDays` distinct days; a recognition-only concept (`productive == false`, map
+header list) needs recognition on those days only. The short words in the "Mastery" lines map onto
+it as follows:
+- **Recognition** = a multiple-choice or true/false item, a sort or tile choice, or a feed card that
+  asks what a tapped form means or does in a real clip (lesson path and feed path both count).
+- **Recall** = a fill-blank or translation item typed by the learner on a form or word not shown on
+  the same screen (an unseen noun, verb or frame slot).
+- **One productive use** = a typed or spoken reply in a scene or Text task in which the target form
+  or frame appears, correct, and is credited by the scene's grader (scene target for A1–B1, the AI
+  rubric for B2–C2). "Production", "uses", "in role-play", "in writing" in a block mean this.
+- **Pronunciation** concepts are proven by discrimination and choice items (recognition) and
+  transcript-checked recall; Say it and read-aloud give feedback and prove nothing on their own;
+  they never count for level-up (D8).
+- **Vocabulary** blocks: recognition in a clip or card, then typed recall in context; themed sets
+  are mastered per lemma through spaced recall, and the concept on the share of its pinned lemmas
+  recalled. Every vocabulary entry at every level carries the base fields lemma, gender and
+  animacy for nouns, aspect partner for verbs and long-vowel marking (B5); a block's "Each entry
+  carries" line lists only what it adds.
+- **Percentages** in a block are content-QA targets, never the mastery threshold.
 
 ### A1
 
@@ -164,10 +192,10 @@ language: en, es, zh-Hans, hi, pt-BR, fr.
 - **Teach and test:** paradigm in tiles, then the negative as a separate card. Mastery: correct forms in typed and spoken answers, including the separated negative.
 
 #### `present-conjugation-types` · A1 · grammar
-- **Form:** first-person endings *-ám, -ím, -em, -iem*; third plural *-ajú, -ia, -ú, -ujú* [I]; the stem is learnt from the first person singular.
+- **Form:** first-person endings *-ám, -ím, -em, -iem*, shortened to *-am, -im* after a long stem syllable (rhythmic law); third plural *-ajú, -ia, -ú/-u, -ejú, -ujú* (*-ia* is a listed exception to the rhythmic law) [I]; the stem is learnt from the first person singular. Frequent irregular presents as chunks: *som* (`byt-present`), *idem*, *jem*, *viem*, *chcem* [I].
 - **Meaning and use:** covers present and, with perfective verbs, future meaning (`future-and-perfective`).
-- **Typical errors:** guessing the class from the infinitive; rhythmic-law shortening missed (*-ajú* against *-ú*); es and pt-BR learners mix up the plural endings.
-- **Teach and test:** learn each verb as infinitive + first person + third plural; pattern-sort drills, then productive gap fills. Mastery: correct endings on frequent verbs of all four types.
+- **Typical errors:** guessing the class from the infinitive; long *-ám*/*-ím* kept after a long stem syllable (rhythmic law); *viem* and *idem* regularised from the infinitive; es and pt-BR learners mix up the plural endings.
+- **Teach and test:** learn each verb as infinitive + first person + third plural; the four irregulars as chunks before the patterns; pattern-sort drills (recognition), then fill-blank on unseen verbs of a known type (recall) and a scene reply (productive). Mastery: correct endings on frequent verbs of all four types and the four irregulars.
 
 #### `mat-and-nemat` · A1 · grammar
 - **Form:** *mám, máš, má, máme, máte, majú*; negative with *ne-* attached (*nemám*).
@@ -200,10 +228,10 @@ language: en, es, zh-Hans, hi, pt-BR, fr.
 - **Teach and test:** fixed frames first (name, liking), then tile-ordering with a slot marker. Mastery: correct position in tile builds and typed answers with a fronted element.
 
 #### `accusative-singular` · A1 · grammar
-- **Form:** feminine *-a* to *-u*, soft feminine unchanged; inanimate masculine and neuter unchanged; animate masculine *-a*.
+- **Form:** feminine *-a* to *-u*, soft feminine unchanged; inanimate masculine and neuter unchanged; animate masculine *-a*, with a mobile vowel dropping in frequent nouns (the *pes/psa*, *otec/otca* type, `stem-alternations-and-mobile-vowels`).
 - **Meaning and use:** direct objects and many prepositions of direction (`motion-to-places`).
-- **Typical errors:** everyone: forgetting animacy (*vidím brat* type); zh-Hans and en: no ending at all.
-- **Teach and test:** visible ending first (feminine), then animate masculine contrast. Mastery: correct object form on unseen nouns.
+- **Typical errors:** everyone: an animate masculine object left without *-a*; keeping the mobile vowel (the *pesa* type); zh-Hans and en: no ending at all.
+- **Teach and test:** visible ending first (feminine), then the animate masculine contrast; a few mobile-vowel nouns (dog, father, a frequent name type) pinned as chunks at A1, the rule at A2. Mastery: correct object form on unseen nouns without a mobile vowel, plus the pinned chunks.
 
 #### `locative-place` · A1 · grammar
 - **Form:** *v* or *na* plus locative endings (*-e, -i, -u*); fixed *na* places (post office, station, market, square).
@@ -230,10 +258,10 @@ language: en, es, zh-Hans, hi, pt-BR, fr.
 - **Teach and test:** two chunk families (with whom; by what). Mastery: correct ending on taught nouns.
 
 #### `adjective-agreement` · A1 · grammar
-- **Form:** hard *-ý, -á, -é*, soft *-í, -ia, -ie*; short *-y, -a, -e* after a long syllable (rhythmic law).
+- **Form:** hard *-ý, -á, -é*, soft *-í, -ia, -ie*; short *-y, -a, -e* after a long syllable (rhythmic law). The type follows the stem's last consonant: hard *d, t, n, l, g, h, ch, k* take *y*; soft consonants take *i*; ambivalent *b, m, p, r, s, v, z* take the adjective's own type (review A1) [I].
 - **Meaning and use:** adjective before the noun, agreeing in gender, number and case.
-- **Typical errors:** es, pt-BR, fr: adjective after the noun; everyone: long ending after a long stem.
-- **Teach and test:** agreement tiles with gender colours; rhythmic-law spotting. Mastery: correct nominative and accusative agreement in production.
+- **Typical errors:** es, pt-BR, fr: adjective after the noun; everyone: long ending after a long stem; *-í* written after a hard stem.
+- **Teach and test:** agreement tiles with gender colours; hard/soft stem sort; rhythmic-law spotting. Mastery: correct nominative and accusative agreement in a typed reply.
 
 #### `possessives` · A1 · grammar
 - **Form:** *môj, tvoj, náš, váš* inflect like adjectives; *jeho, jej, ich* never change.
@@ -275,7 +303,7 @@ language: en, es, zh-Hans, hi, pt-BR, fr.
 - **Form:** *budem, budeš, bude, budeme, budete, budú*; *budem* plus imperfective infinitive; perfective present for future.
 - **Meaning and use:** *byť* itself has its own future; motion verbs often use *pôjdem* type forms [I].
 - **Typical errors:** *budem* with a perfective verb; reading perfective present as present.
-- **Teach and test:** A1 uses frequent pairs only; full aspect choice is A2. Mastery: talks about tomorrow with both patterns.
+- **Teach and test:** A1 uses a pinned, reviewed set of about ten frequent perfective verbs taught as chunks (the buy, do, see, call, come type), with *budem* + imperfective; mastery is scored only on that set, and open aspect choice is first graded in `verbal-aspect-pairs` (A2) (review B10). Mastery: talks about tomorrow with both patterns, on the pinned set.
 
 #### `imperative-basic` · A1 · grammar
 - **Form:** singular and plural (*-0/-i* and *-te*) of frequent verbs; *nech sa páči* as a fixed offer.
@@ -296,16 +324,23 @@ language: en, es, zh-Hans, hi, pt-BR, fr.
 - **Teach and test:** tap-to-learn in clips and spaced recall. Mastery: recognition in audio and recall in typing.
 
 #### `numbers-time` · A1 · vocabulary
-- **Scope:** 0–1,000, euro and cent, 24-hour clock, phone numbers in pairs.
+- **Scope:** 0–1,000, euro and cent, the 24-hour clock as read in timetables, phone numbers in pairs; conversational clock time is `telling-the-time`.
 - **Frequency band:** pinned; numbers are hand-listed, not ranked.
 - **Each entry carries:** long vowels (*dvanásť*), the *-násť* and *-desiat* families.
-- **Teach and test:** listening first (prices, times), then typing. Mastery: correct numbers from audio at natural speed.
+- **Teach and test:** listening first (prices, times), then typing. Mastery: correct numbers from audio at natural speed (recognition), then typed (recall).
 
 #### `numbers-and-noun-forms` · A1 · vocabulary
 - **Scope:** *jeden/jedna/jedno*, *dva/dve*, two-to-four plus nominative plural, five and up plus genitive plural, in price chunks.
 - **Frequency band:** pinned chunks.
 - **Each entry carries:** noun gender and the three forms (one, two-to-four, five).
 - **Teach and test:** price and age chunks; the full rule waits for `numerals-and-case`. Mastery: correct euro forms.
+
+#### `telling-the-time` · A1 · vocabulary
+- **Scope:** *hodina*, *hodiny*, *hodín* after one, two to four, five and up, with *je* or *sú*; *o* + locative of the feminine ordinal for "at"; *pol* + genitive ordinal of the **next** hour, *štvrť na*, *trištvrte na* (counted forward); the 24-hour form of timetables beside it; asking with *koľko* (added on review, A3) [I].
+- **Frequency band:** pinned chunks for the hours 1–12 and the half and quarter frames.
+- **Each entry carries:** the feminine ordinal in the locative and genitive (*piatej* type), the counted-noun form of *hodina*.
+- **Typical errors:** en, es, fr, pt-BR: reading *pol* + next hour as half past the next hour (an hour late); *o* + accusative (in) for clock time; *hodiny* after five.
+- **Teach and test:** clock-face recognition with audio first; then typed recall of the time from a clock; a scene reply arranging a meeting time (productive). Mastery: correct clock time from audio and in a typed reply, including the forward-counted halves.
 
 #### `family-vocab` · A1 · vocabulary
 - **Scope:** ~30 words incl. partners and in-laws basics; colloquial *mama, mamka, oco, ocino*.
@@ -332,10 +367,10 @@ language: en, es, zh-Hans, hi, pt-BR, fr.
 - **Teach and test:** agreement with clothing and objects. Mastery: correct agreement.
 
 #### `body-vocab` · A1 · vocabulary
-- **Scope:** ~30 parts; irregular dual-like plurals *oči, uši, ruky* type [I].
+- **Scope:** ~30 parts; the irregular plurals *oči* and *uši* (eye, ear); hand has the regular plural [I].
 - **Frequency band:** top 3,000.
-- **Each entry carries:** gender and irregular plural.
-- **Teach and test:** pictures, then `health-vocab` frames. Mastery: names parts and plural forms.
+- **Each entry carries:** gender and any irregular plural.
+- **Teach and test:** pictures, then `health-vocab` frames. Mastery: names parts (recall) and the two irregular plurals.
 
 #### `clothing-vocab` · A1 · vocabulary
 - **Scope:** ~30 items, sizes.
@@ -386,7 +421,7 @@ language: en, es, zh-Hans, hi, pt-BR, fr.
 - **Teach and test:** verb cards with three forms. Mastery: present and past forms in production.
 
 #### `letters-and-diacritics` · A1 · pronunciation
-- **Contrast:** acute (*dĺžeň*) marks length; háček (*mäkčeň*) marks softness or the hushing sounds; *ä* and *ô* have their own marks.
+- **Contrast:** acute (*dĺžeň*) marks length; the *mäkčeň* marks softness or the hushing sounds and is printed as an apostrophe-like stroke on *ď, ť, ľ* and *Ľ* (not an apostrophe); *ä* has the *dve bodky* and *ô* the *vokáň*.
 - **Scoring:** transcript-only today: a word with a wrong diacritic that changes the word is wrong; otherwise feedback.
 - **Families:** plain against acute vowel; plain against háček consonant (*s/š, c/č, z/ž, d/ď*).
 - **Teach and test:** letter cards with audio; dictation of single words. Mastery: reads and writes all diacritic letters.
@@ -398,16 +433,16 @@ language: en, es, zh-Hans, hi, pt-BR, fr.
 - **Teach and test:** clap-length listening, then minimal-pair choice. Mastery: hears length in endings.
 
 #### `rhythmic-law` · A1 · pronunciation
-- **Contrast:** no two long syllables in a row inside a word; endings shorten after a long syllable; listed exceptions (some *-ia*, *-iu* forms, some nouns) [I].
+- **Contrast:** no two long syllables in a row inside a word; endings shorten after a long syllable; listed exceptions (third plural *-ia*, some *-iu* forms, some nouns) [I].
 - **Scoring:** spelling-based in writing; feedback only in speech.
-- **Families:** adjective endings after long stems; verb third plural *-ia* against *-ú*.
-- **Teach and test:** spot-the-long-syllable drills. Mastery: correct short endings in typed answers.
+- **Families:** adjective endings after long stems; verb first person *-am*/*-im* after a long syllable; *-ia* as an exception.
+- **Teach and test:** spot-the-long-syllable drills (recognition), typed endings on unseen long-stem words (recall). Mastery: correct short endings in typed answers.
 
 #### `soft-consonants` · A1 · pronunciation
-- **Contrast:** *ď ť ň ľ* against *d t n l*; *de, te, ne, le, di, ti, ni, li* soft in native words, hard in many loans.
+- **Contrast:** *ď ť ň ľ* against *d t n l*; *de, te, ne, le, di, ti, ni, li* soft in native words, except a short native list (*ten*, *tento*, *jeden*, *teda*, *vtedy*) and the adjective endings *-é, -ého, -ému*, which are hard, and many loans [I; to verify in Kráľ].
 - **Scoring:** *ď ť ň* scored later by phoneme scorer; *ľ* against *l* never scored (western plain *l* accepted).
-- **Families:** soft against hard before *e* and *i*; native against loan.
-- **Teach and test:** reading rule with a loanword exception list. Mastery: reads native words with softness.
+- **Families:** soft against hard before *e* and *i*; native rule against the native exception list and loans.
+- **Teach and test:** reading rule with a native exception list plus loans; the softness reading aid never marks the exceptions (§3). Mastery: chooses soft or hard reading of native words and exceptions (recognition) and reads them with softness (feedback).
 
 #### `diphthongs-and-a-umlaut` · A1 · pronunciation
 - **Contrast:** *ia, ie, iu, ô* as rising diphthongs; *ä* as open vowel or as *e*.
@@ -446,14 +481,14 @@ language: en, es, zh-Hans, hi, pt-BR, fr.
 - **Teach and test:** listening choice. Mastery: hears and produces the rise.
 
 #### `typing-slovak-diacritics` · A1 · pronunciation
-- **Contrast:** typing with marks against without; acute and háček dead keys; long-press on phones.
+- **Contrast:** typing with marks against without; acute and háček dead keys; long-press on phones; the stroke on *ď, ť, ľ* is the *mäkčeň*, never a typed apostrophe.
 - **Scoring:** typed answers without marks get a prompt; accepted only where the mark does not change the word (`docs/languages/sk.md` §1) [V-doc].
 - **Families:** the 17 marked letters.
 - **Teach and test:** an onboarding keyboard tip and a key row in answer fields. Mastery: types marked letters unprompted by A2.
 
 #### `introducing-yourself` · A1 · phrasing
 - **Situation:** first meetings, class, online profiles.
-- **Frame by label:** *volám sa* chunk, *som z*, *bývam v*, age with *mám ... rokov*, *hovorím*.
+- **Frame by label:** *volám sa* chunk, *som z*, *bývam v*, age with *mám ... rokov*, *hovorím*; women's surnames in *-ová* in the nominative as part of a name (oblique forms later, `names-and-surnames`).
 - **Register boundary:** *ty* among young people, *vy* with adults; *Teší ma* as the polite closing [I].
 - **Teach and test:** guided self-introduction; mastery is a spoken and written introduction.
 
@@ -544,10 +579,10 @@ language: en, es, zh-Hans, hi, pt-BR, fr.
 - **Teach and test:** two-column cards (neutral, stressed). Mastery: correct short form placement and *n-* forms.
 
 #### `plural-and-virile-forms` · A2 · grammar
-- **Form:** plural for men (*-i, -ia, -ovia* on nouns; *-í* on adjectives; *-li* on participles is common to all) against the other plural (*-y, -e, -á* on adjectives).
+- **Form:** plural for men (*-i, -ia, -ovia* on nouns; *-í* on adjectives; *-li* on participles is common to all) against the other plural (*-y, -e, -á* on adjectives); the consonant changes *k* to *c*, *h* to *z*, *ch* to *s* before the men's *-i* (`stem-alternations-and-mobile-vowels`); the men's *-i* against the others' *-y* is also the first *i*/*y* spelling rule learners need.
 - **Meaning and use:** groups with at least one man take the men's forms.
-- **Typical errors:** men's adjective ending on all plurals; *-ovia* overgeneralised.
-- **Teach and test:** group pictures with mixed gender; sort tasks. Mastery: correct adjective and noun plural for people.
+- **Typical errors:** men's adjective ending on all plurals; *-ovia* overgeneralised; no consonant change before *-i*; *-y* written for men.
+- **Teach and test:** group pictures with mixed gender; sort tasks; typed plurals of unseen men's nouns with a consonant change. Mastery: correct adjective and noun plural for people, spelled right.
 
 #### `adjective-declension` · A2 · grammar
 - **Form:** hard and soft adjective endings in six cases; possessive adjectives in *-ov* and *-in*.
@@ -598,9 +633,9 @@ language: en, es, zh-Hans, hi, pt-BR, fr.
 - **Teach and test:** sign and instruction reading. Mastery: correct aspect in negative commands.
 
 #### `time-expressions` · A2 · grammar
-- **Form:** *pred* + instrumental (ago), *o* + accusative (in), *za* (within), *od ... do*, *cez*, *počas*; duration in the accusative; frequency words *často, vždy, nikdy, každý deň* (re-described today).
+- **Form:** *pred* + instrumental (ago), *o* + accusative (in) against *o* + locative ordinal (at, clock time; `telling-the-time`), *za* (within), *od ... do*, *cez*, *počas*; duration in the accusative; frequency words *často, vždy, nikdy, každý deň* (re-described by the author; the *o* contrast added on review, A3).
 - **Meaning and use:** when, how long, how often.
-- **Typical errors:** *o* against *za*; *pred* + genitive.
+- **Typical errors:** *o* against *za*; *pred* + genitive; *o* + accusative for clock time.
 - **Teach and test:** time-line items. Mastery: correct preposition and case.
 
 #### `prefixed-motion-verbs` · A2 · grammar
@@ -617,12 +652,12 @@ language: en, es, zh-Hans, hi, pt-BR, fr.
 
 #### `stem-alternations-and-mobile-vowels` · A2 · grammar
 - **Form:** mobile vowels (*-e-*, *-o-*, *-ie-* appearing or dropping); lengthening in the genitive plural; consonant changes *k* to *c*, *h* to *z*, *ch* to *s* in the plural for men; *k* to *č*, *h* to *ž* in verb stems.
-- **Meaning and use:** explains forms learners otherwise meet as irregular.
+- **Meaning and use:** explains forms learners otherwise meet as irregular; already visible in the A1 accusative and genitive chunks.
 - **Typical errors:** keeping the mobile vowel in all forms; no consonant change in men's plurals.
-- **Teach and test:** recognition first (link form to dictionary form), production on frequent nouns. Mastery: recovers the lemma from an altered form in tap-to-learn.
+- **Teach and test:** early in A2, after `accusative-singular` and `genitive-case` (review B3), before `plural-and-virile-forms`; recognition first (link form to dictionary form), production on frequent nouns. Mastery: recovers the lemma from an altered form (recognition) and types the oblique form of a frequent noun (recall).
 
 #### `names-and-surnames` · A2 · grammar
-- **Form:** first names decline as common nouns; women's surnames in *-ová* and adjectival *-ská* decline as adjectives; family plural in *-ovci*.
+- **Form:** first names decline as common nouns; women's surnames in *-ová* and adjectival *-ská* decline as adjectives in the oblique cases (the nominative is met earlier in `introducing-yourself` and `titles-and-address`); family plural in *-ovci*.
 - **Meaning and use:** addressing, introducing, reading news about people; foreign women's names often get *-ová* in the press [I].
 - **Typical errors:** leaving names undeclined; dropping *-ová* or treating it as optional.
 - **Teach and test:** name cards in several cases; reading tasks with news names. Mastery: correct case forms of names in typed answers.
@@ -787,7 +822,7 @@ language: en, es, zh-Hans, hi, pt-BR, fr.
 - **Situation:** conversation tone.
 - **Frame by label:** *no, však, teda, fakt, proste, veď, akože*.
 - **Register boundary:** *akože* and *proste* colloquial; avoid in formal writing.
-- **Teach and test:** clip listening with function labels; *no*, *teda*, *proste* rank in the top 100 spoken lemmas [V computed, SNK s-hovor-6.0: *no* 10, *teda* 52, *proste* 89]. Mastery: recognises functions; uses *no* and *však* naturally.
+- **Teach and test:** clip listening with function labels; *no*, *teda*, *proste* are frequent in the cleared list (FrequencyWords `sk_full` form ranks *no* 45, *teda* 204, *proste* 348 [V computed, §4; re-computed by Reviewer B]); the SNK spoken lemma ranks (*no* 10, *teda* 52, *proste* 89) are a reference note only, not a teaching source (review B7). Mastery: recognises functions; uses *no* and *však* in a scene reply.
 
 #### `polite-requests` · A2 · register
 - **Situation:** asking strangers and staff.
@@ -803,7 +838,7 @@ language: en, es, zh-Hans, hi, pt-BR, fr.
 
 #### `titles-and-address` · A2 · register
 - **Situation:** addressing people at work and in letters.
-- **Frame by label:** *pán*, *pani* + surname or title; academic titles.
+- **Frame by label:** *pán*, *pani* + surname (women's *-ová* surnames in the nominative) or title; academic titles.
 - **Register boundary:** titles expected in formal letters and at universities [I].
 - **Teach and test:** address-choice items. Mastery: correct address in a formal email.
 
@@ -888,16 +923,16 @@ language: en, es, zh-Hans, hi, pt-BR, fr.
 - **Teach and test:** date reading and writing. Mastery: correct spoken and written dates.
 
 #### `i-y-spelling` · B1 · grammar
-- **Form:** *i/í* against *y/ý* after *b, m, p, r, s, v, z, l*; the listed words (*vybrané slová*) and their families; endings by gender.
-- **Meaning and use:** written correctness; no sound difference.
-- **Typical errors:** spelling by guess; the men's plural *-i* against others' *-y*.
-- **Teach and test:** word-family lists, dictation. Mastery: correct spelling in writing tasks.
+- **Form:** *i/í* against *y/ý* after the ambivalent consonants *b, m, p, r, s, v, z* (and *f* in loans): the listed words (*vybrané slová*) and their families (review A1: *l* removed; it is a hard consonant in Slovak) [I].
+- **Meaning and use:** written correctness; no sound difference after the ambivalent consonants (after *d, t, n, l*, *i* marks a soft and *y* a hard consonant, `soft-consonants`).
+- **Typical errors:** spelling by guess; the Czech consonant set carried over.
+- **Teach and test:** the hard/soft rule for endings is already known (A1–A2); here word-family lists, then dictation (recall). Mastery: correct spelling of the listed words in typed writing tasks.
 
 #### `numeral-groups` · B1 · grammar
-- **Form:** *dvaja, traja, štyria*; *piati* or *päť* + genitive for men; collective *dvoje, troje*.
-- **Meaning and use:** counting men and paired or plural-only nouns.
-- **Typical errors:** *dva* with men; collectives unknown.
-- **Teach and test:** counting-people tasks. Mastery: correct forms for men.
+- **Form:** *dvaja, traja, štyria*; *piati* or *päť* + genitive for men; generic numerals *dvoje, troje* (*druhové číslovky*).
+- **Meaning and use:** counting men; *dvoje, troje* for plural-only nouns and for sets or kinds; children are counted with *dve*, *tri* (review A9) [I].
+- **Typical errors:** *dva* with men; generic numerals with ordinary nouns such as children.
+- **Teach and test:** counting-people tasks; plural-only noun items. Mastery: correct forms for men in typed replies; generic numerals by recognition.
 
 #### `secondary-imperfectives` · B1 · grammar
 - **Form:** prefixed perfective + *-ovať, -ávať, -ievať, -ať* to make a new imperfective (*prepísať* to *prepisovať* type).
@@ -981,7 +1016,7 @@ language: en, es, zh-Hans, hi, pt-BR, fr.
 - **Scope:** recognition of English, German and Hungarian loans, frequent Czech words, mild youth slang.
 - **Frequency band:** as heard in the pool captions.
 - **Each entry carries:** origin tag (incl. Czech), register.
-- **Teach and test:** clip recognition. Mastery: recognition only.
+- **Teach and test:** clip recognition. Feed rule (review B8): clips with strong language are kept out of A1–B1 feeds; from B2 they carry a strength label (mild, strong, taboo) taken from `strong-language-awareness`'s scale. Mastery: recognition only.
 
 #### `intonation-patterns` · B1 · pronunciation
 - **Contrast:** statement, question, list and contrast contours.
@@ -1088,10 +1123,10 @@ language: en, es, zh-Hans, hi, pt-BR, fr.
 ### B2
 
 #### `adverbial-participles` · B2 · grammar
-- **Form:** present *-úc, -iac* (*-uc, -ac* after a long syllable); past *-vši*.
-- **Meaning and use:** written and news style; rare in conversation (recognition first, production in writing).
-- **Typical errors:** using them in speech; wrong subject (dangling).
-- **Teach and test:** rewrite into a *keď* clause and back. Mastery: recognition in reading; correct use in formal writing.
+- **Form:** present *-úc, -iac* (*-uc, -ac* after a long syllable); past *-vši* for recognition only (practically obsolete, `literary-and-archaic-forms`) (review A8) [I].
+- **Meaning and use:** written and news style; rare in conversation.
+- **Typical errors:** using them in speech; wrong subject (dangling); producing *-vši* forms.
+- **Teach and test:** rewrite a *keď* clause into an *-úc*/*-iac* form and back. Mastery: recognition in reading; the productive part is *-úc*/*-iac* in a formal written reply (AI rubric).
 
 #### `adjectival-participles` · B2 · grammar
 - **Form:** active *-úci, -iaci*; passive *-ný, -tý* used attributively.
@@ -1118,9 +1153,9 @@ language: en, es, zh-Hans, hi, pt-BR, fr.
 - **Teach and test:** denominalisation tasks. Mastery: paraphrases a nominal text with verbs.
 
 #### `clitic-cluster-order` · B2 · grammar
-- **Form:** order by label: auxiliary *som/si/sme/ste* or *by*, then *sa/si*, then dative, then accusative short pronouns [I].
+- **Form:** order by label: *by*, then the auxiliary *som/si/sme/ste*, then *sa/si*, then the dative, then the accusative short pronoun [I]; the same order as Czech (review A6).
 - **Meaning and use:** any clause with several short words.
-- **Typical errors:** dative and accusative swapped; *sa* before the auxiliary.
+- **Typical errors:** dative and accusative swapped; *sa* before the auxiliary; the auxiliary before *by*.
 - **Teach and test:** tile-ordering with three short words. Mastery: correct order in production.
 
 #### `iterative-verbs` · B2 · grammar
@@ -1131,8 +1166,8 @@ language: en, es, zh-Hans, hi, pt-BR, fr.
 
 #### `news-and-media-vocab` · B2 · vocabulary
 - **Scope:** ~150 words of news and headlines.
-- **Frequency band:** ranks 3,001–5,000 skewed to the written list.
-- **Each entry carries:** register tag, collocations.
+- **Frequency band:** FrequencyWords bands 3,001–5,000 plus can-do pins from news headlines; no cleared written-register list exists today (SNK prim-11.0 is research-only, §4) (review B4).
+- **Each entry carries:** base fields plus register tag and collocations.
 - **Teach and test:** headline reading. Mastery: follows a news item.
 
 #### `society-politics-vocab` · B2 · vocabulary
@@ -1144,19 +1179,19 @@ language: en, es, zh-Hans, hi, pt-BR, fr.
 #### `business-and-economy-vocab` · B2 · vocabulary
 - **Scope:** ~120 words: companies, car industry, markets.
 - **Frequency band:** 3,001–8,000.
-- **Each entry carries:** collocations.
+- **Each entry carries:** base fields (lemma, gender and animacy, aspect partner, length) plus collocations.
 - **Teach and test:** business news. Mastery: discusses economic topics.
 
 #### `science-environment-vocab` · B2 · vocabulary
 - **Scope:** ~120 words: climate, energy, forests, research.
 - **Frequency band:** 3,001–8,000.
-- **Each entry carries:** international-word note.
+- **Each entry carries:** base fields plus an international-word note.
 - **Teach and test:** explainer clips. Mastery: summarises a science item.
 
 #### `arts-culture-vocab` · B2 · vocabulary
 - **Scope:** ~100 words: film, literature, music, theatre.
 - **Frequency band:** 3,001–8,000.
-- **Each entry carries:** evaluative collocations.
+- **Each entry carries:** base fields plus evaluative collocations.
 - **Teach and test:** review reading. Mastery: talks about a work.
 
 #### `word-building` · B2 · vocabulary
@@ -1178,7 +1213,7 @@ language: en, es, zh-Hans, hi, pt-BR, fr.
 - **Teach and test:** "which word is stressed" items. Mastery: hears focus.
 
 #### `reading-aloud-standard` · B2 · pronunciation
-- **Contrast:** careful news-reading norm: *ľ*, open *ä*, length, initial stress.
+- **Contrast:** careful news-reading norm: *ľ*, open *ä*, length, initial stress, and the soft *de, te, ne, le* with its native exceptions (*ten*, *jeden*, adjective *-é, -ého, -ému*) read hard.
 - **Scoring:** length and stress later by phoneme scorer; *ľ*, *ä* feedback only.
 - **Families:** norm against everyday variants.
 - **Teach and test:** reading a short news text. Mastery: clear standard reading.
@@ -1209,9 +1244,9 @@ language: en, es, zh-Hans, hi, pt-BR, fr.
 
 #### `online-collaboration` · B2 · phrasing
 - **Situation:** shared documents and threads.
-- **Frame by label:** linking to others' posts, handling misunderstanding.
-- **Register boundary:** online neutral.
-- **Teach and test:** thread tasks. Mastery: constructive contributions.
+- **Frame by label:** by citation form: *súhlasiť s* + instrumental, *doplniť*, *nadviazať na* (referring to another post), clarification with *myslieť tým* and *rozumieť*, proposals with *navrhnúť* and the polite conditional (`conditional-polite`) [I].
+- **Register boundary:** online neutral; *vy* to groups, *ty* in informal threads.
+- **Teach and test:** feed card: label the function of a reply in a real thread (recognition); fill-blank on the frames (recall); a Text task adding a constructive reply to a thread, graded by the AI rubric for a reference to another post and a proposal (productive). Mastery: that reply, on two days.
 
 #### `polite-disagreement` · B2 · phrasing
 - **Situation:** disagreeing without offence.
@@ -1233,13 +1268,13 @@ language: en, es, zh-Hans, hi, pt-BR, fr.
 
 #### `structuring-an-argument` · B2 · phrasing
 - **Situation:** for-and-against texts.
-- **Frame by label:** introduction, development, conclusion connectors.
-- **Register boundary:** written.
-- **Teach and test:** essay. Mastery: clear structure.
+- **Frame by label:** connector labels: openers (*v prvom rade*, *na jednej strane* / *na druhej strane*), adding (*okrem toho*, *navyše*), contrast (*avšak*, *naopak*), concluding (*na záver*, *celkovo*, *vyplývať z*) [I].
+- **Register boundary:** written; *avšak* and *vyplývať z* are formal.
+- **Teach and test:** ordering scrambled paragraph openers (recognition); connector fill-blank (recall); a short for-and-against Text task graded by the AI rubric for three moves and correct connectors (productive). Mastery: that text.
 
 #### `verb-noun-collocations` · B2 · phrasing
 - **Situation:** choosing the verb for a noun.
-- **Frame by label:** *urobiť rozhodnutie* against *rozhodnúť sa*, *venovať pozornosť* type pairs by label.
+- **Frame by label:** *prijať rozhodnutie* (not the calque *urobiť rozhodnutie*), *rozhodnúť sa*, *venovať pozornosť* type pairs by label (review A11) [I].
 - **Register boundary:** neutral.
 - **Teach and test:** collocation choice. Mastery: natural collocations.
 
@@ -1247,7 +1282,7 @@ language: en, es, zh-Hans, hi, pt-BR, fr.
 - **Situation:** attitude in conversation.
 - **Frame by label:** *predsa, hádam, azda, vari, snáď, sotva*, emphatic *-že*.
 - **Register boundary:** *vari* and *-že* more regional or old-fashioned [I].
-- **Teach and test:** clip listening with attitude labels. Mastery: recognition; productive use of *predsa* and *hádam*.
+- **Teach and test:** clip listening with attitude labels (recognition). Mastery: recognition for all; the productive part is *predsa*, *veď* and *hádam* in a scene reply; *vari*, *azda*, *sotva* and *-že* are recognition only.
 
 #### `professional-writing-register` · B2 · register
 - **Situation:** emails, reports, letters.
@@ -1283,8 +1318,8 @@ language: en, es, zh-Hans, hi, pt-BR, fr.
 
 #### `academic-lexicon` · C1 · vocabulary
 - **Scope:** hedges, reporting verbs, abstract nouns.
-- **Frequency band:** 5,001–8,000, written list.
-- **Each entry carries:** register, collocations.
+- **Frequency band:** FrequencyWords bands 5,001–8,000 plus can-do pins (hedges, reporting verbs); no cleared written list exists today, and SNK prim-11.0 is research-only (§4, review B4).
+- **Each entry carries:** base fields plus register and collocations.
 - **Teach and test:** academic reading. Mastery: uses them in writing.
 
 #### `proverbs-and-references` · C1 · vocabulary
@@ -1296,8 +1331,8 @@ language: en, es, zh-Hans, hi, pt-BR, fr.
 #### `synonym-precision` · C1 · vocabulary
 - **Scope:** near-synonym sets.
 - **Frequency band:** 5,001–12,000.
-- **Each entry carries:** register and collocation differences.
-- **Teach and test:** choice items. Mastery: precise choice.
+- **Each entry carries:** base fields plus register and collocation differences.
+- **Teach and test:** choice items between two near-synonyms in a real sentence context from captions (recognition); typed choice with a reason label (recall); a rewrite task in which the AI rubric checks the chosen synonym fits register and collocation (productive). Mastery: that rewrite.
 
 #### `colloquial-lexicon` · C1 · vocabulary
 - **Scope:** city and youth colloquial words; rude ones flagged.
@@ -1312,10 +1347,10 @@ language: en, es, zh-Hans, hi, pt-BR, fr.
 - **Teach and test:** emotion identification. Mastery: identifies attitude.
 
 #### `dialect-pronunciation` · C1 · pronunciation
-- **Contrast:** eastern penultimate stress, western loss of *ľ*, central features.
+- **Contrast:** eastern penultimate stress and no phonemic vowel length (and none of the standard diphthongs); western speech without *ľ*, *ä*, *ô* or the rhythmic law; central speech closest to the standard (review A7) [I].
 - **Scoring:** recognition only; never scored.
 - **Families:** region labels.
-- **Teach and test:** region-identification from real tagged clips only. Mastery: recognition.
+- **Teach and test:** region-identification from real tagged clips only; a note that eastern speech sounds "short" because it has no length. Mastery: recognition only.
 
 #### `debate-and-persuasion` · C1 · phrasing
 - **Situation:** debates.
@@ -1331,9 +1366,9 @@ language: en, es, zh-Hans, hi, pt-BR, fr.
 
 #### `idiomatic-fluency` · C1 · phrasing
 - **Situation:** idioms at speed.
-- **Frame by label:** reviewed idiom lists.
+- **Frame by label:** reviewed idiom lists by label (only idioms seen in at least two tagged pool clips), each with register and a literal gloss.
 - **Register boundary:** mark colloquial.
-- **Teach and test:** listening at speed. Mastery: understands and uses.
+- **Teach and test:** feed card: meaning of an idiom in a real clip (recognition); idiom completion (recall); one idiom used appropriately in a scene reply, graded by the AI rubric (productive). Mastery: recognition at speed plus that one use.
 
 #### `irony-and-understatement` · C1 · phrasing
 - **Situation:** comedy and comment.
@@ -1343,9 +1378,9 @@ language: en, es, zh-Hans, hi, pt-BR, fr.
 
 #### `steering-a-discussion` · C1 · phrasing
 - **Situation:** chairing.
-- **Frame by label:** open questions, summarising frames.
-- **Register boundary:** formal.
-- **Teach and test:** chairing tasks. Mastery: steers a discussion.
+- **Frame by label:** by citation form: opening with *začať* and *téma*, turn-giving with *pán*/*pani* + surname and *myslieť si o*, summarising with *zhrnúť*, closing with *na záver* [I].
+- **Register boundary:** formal *vy*.
+- **Teach and test:** labelling chair moves in a recorded debate clip (recognition); frame recall; a multi-turn scene as chair, graded by the AI rubric for opening, two turn-gives, a summary and a close (productive). Mastery: that scene.
 
 #### `storytelling-and-anecdote` · C1 · phrasing
 - **Situation:** anecdotes.
@@ -1399,7 +1434,7 @@ language: en, es, zh-Hans, hi, pt-BR, fr.
 - **Situation:** dialects in song, comedy, life.
 - **Frame by label:** west, centre, east.
 - **Register boundary:** respectful description.
-- **Teach and test:** region knowledge items. Mastery: recognition.
+- **Teach and test:** region knowledge items. Mastery: recognition only.
 
 #### `language-contact` · C1 · register
 - **Situation:** Hungarian south, Romani, Rusyn, Ukrainian in the east, bilingual signs.
@@ -1410,7 +1445,7 @@ language: en, es, zh-Hans, hi, pt-BR, fr.
 ### C2
 
 #### `literary-and-archaic-forms` · C2 · grammar
-- **Form:** older word order, pluperfect *bol* + participle, archaic third-person address, folk and liturgical forms.
+- **Form:** older word order, pluperfect *bol* + participle, the past adverbial participle in *-vši* (review A8), archaic third-person address, folk and liturgical forms.
 - **Meaning and use:** classic literature and folk texts (recognition only).
 - **Typical errors:** reading archaic forms as errors.
 - **Teach and test:** annotated public-domain passages (Dobšinský etc.). Mastery: recognition only.
@@ -1437,7 +1472,7 @@ language: en, es, zh-Hans, hi, pt-BR, fr.
 - **Scope:** rare, literary, archaic words.
 - **Frequency band:** beyond 12,000.
 - **Each entry carries:** era and style tag.
-- **Teach and test:** reading. Mastery: recognition.
+- **Teach and test:** reading. Mastery: recognition only.
 
 #### `prosody-for-precision` · C2 · pronunciation
 - **Contrast:** fine prosodic distinctions.
@@ -1449,7 +1484,7 @@ language: en, es, zh-Hans, hi, pt-BR, fr.
 - **Contrast:** any regional accent at speed.
 - **Scoring:** recognition only.
 - **Families:** region labels.
-- **Teach and test:** real tagged clips. Mastery: understands regional speech.
+- **Teach and test:** real tagged clips. Mastery: recognition only (understands regional speech).
 
 #### `allusion-and-wordplay` · C2 · phrasing
 - **Situation:** allusion to literature, songs, film.
@@ -1465,15 +1500,15 @@ language: en, es, zh-Hans, hi, pt-BR, fr.
 
 #### `explaining-how-a-text-works` · C2 · phrasing
 - **Situation:** analysing slant and irony.
-- **Frame by label:** analytic vocabulary.
+- **Frame by label:** analytic verbs and nouns by citation form (*naznačovať*, *zdôrazňovať*, *irónia*, *podtext*, *zaujatosť*), hedges (*zdať sa*, *možno*) [I].
 - **Register boundary:** written.
-- **Teach and test:** text analysis. Mastery: clear analysis.
+- **Teach and test:** choose the device a passage uses (recognition); fill-blank on analytic frames (recall); a short written analysis of a real text, graded by the AI rubric for naming a device, quoting it and stating its effect (productive). Mastery: that analysis.
 
 #### `fine-modification` · C2 · phrasing
 - **Situation:** shades of degree and certainty.
-- **Frame by label:** degree adverbs, particles.
-- **Register boundary:** neutral.
-- **Teach and test:** scale items. Mastery: precise modification.
+- **Frame by label:** degree adverbs (*celkom*, *dosť*, *pomerne*, *mierne*, *úplne*), certainty markers (*určite*, *asi*, *pravdepodobne*, *sotva*), softeners (*trochu*, *akosi*) [I].
+- **Register boundary:** neutral; *akosi* colloquial.
+- **Teach and test:** order markers on a scale (recognition); choose the marker that fits a stated degree (recall); a spoken or written reply in which the AI rubric checks that two claims are modified to the asked degree (productive). Mastery: that reply.
 
 #### `genre-conventions` · C2 · phrasing
 - **Situation:** reports, reviews, official letters.
@@ -1483,15 +1518,15 @@ language: en, es, zh-Hans, hi, pt-BR, fr.
 
 #### `managing-online-friction` · C2 · phrasing
 - **Situation:** online conflict.
-- **Frame by label:** de-escalation frames.
-- **Register boundary:** tactful.
-- **Teach and test:** thread tasks. Mastery: tactful handling.
+- **Frame by label:** de-escalation by citation form (*chápať*, *vyjadriť sa*, *vrátiť sa k*), boundary setting with *nesúhlasiť* + *ale*, moving to private messages [I].
+- **Register boundary:** tactful; *vy* with strangers.
+- **Teach and test:** rate replies in a real thread as escalating or calming (recognition); frame recall; a Text task answering a hostile comment, graded by the AI rubric for acknowledgement, a boundary and no insult (productive). Mastery: that reply.
 
 #### `self-repair-and-restructuring` · C2 · phrasing
 - **Situation:** smooth restructuring.
-- **Frame by label:** repair markers.
+- **Frame by label:** repair markers (*teda*, *čiže*, *alebo skôr*, *lepšie povedané*, *vlastne*) [I].
 - **Register boundary:** spoken.
-- **Teach and test:** live speaking. Mastery: unnoticed repairs.
+- **Teach and test:** spot repairs in real clips (recognition); marker recall; a spoken scene in which the AI rubric credits a repair with a marker after a change of plan (productive). Mastery: that scene.
 
 #### `social-meaning-of-variation` · C2 · register
 - **Situation:** what forms signal.
@@ -1517,8 +1552,9 @@ language: en, es, zh-Hans, hi, pt-BR, fr.
 
 **Inventory** [I unless marked; reference: Kráľ, *Pravidlá slovenskej výslovnosti*, named in the map,
 not opened today].
-- **Vowels:** short *a, ä, e, i/y, o, u* and long *á, é, í/ý, ó, ú*; *i* and *y* sound the same
-  (spelling only, `i-y-spelling`). *ä* is an open front vowel in careful speech and *e* for most
+- **Vowels:** short *a, ä, e, i/y, o, u* and long *á, é, í/ý, ó, ú*; *i* and *y* are the same vowel
+  (after *b, m, p, r, s, v, z* the choice is spelling only, `i-y-spelling`; after *d, t, n, l* it
+  marks a soft or hard consonant). *ä* is an open front vowel in careful speech and *e* for most
   speakers; both accepted. **Diphthongs:** *ia, ie, iu, ô* (rising, said as one syllable; *ô* as
   *uo*). Long diphthongs count as long syllables for the rhythmic law.
 - **Syllabic sonorants:** *r, l* and long *ŕ, ĺ* as syllable nuclei.
@@ -1530,7 +1566,8 @@ not opened today].
   law (`rhythmic-law`), with listed exceptions.
 - **Stress:** fixed on the first syllable of the word or of a preposition + word unit; no lexical
   tone, no pitch accent: P2 is stress plus length. Eastern dialects stress the penultimate syllable
-  (recognition only, `dialect-pronunciation`).
+  and have no phonemic length; western dialects lack the rhythmic law, *ä* and *ô* (recognition
+  only, `dialect-pronunciation`) [I].
 
 **Hard contrasts per native language** (feed the pronunciation card and the map's §5 contrast
 notes) [I]:
@@ -1540,7 +1577,7 @@ notes) [I]:
 | en | phonemic length independent of stress (English lengthens stressed vowels); unaspirated *p t k*; *ť ď ň*; syllabic *r l*; trilled or tapped *r*; *ch*; initial stress on cognates | *š ž č* close to English *sh*, *zh*, *ch* |
 | es | length; voiced fricatives *z ž*; *h* against *ch* (Spanish *j* is close to *ch*); *š* against *s*; clusters (epenthetic *e* before *s*-clusters) | *ň* = *ñ*; trilled *r*; five-vowel clarity; pro-drop |
 | zh-Hans | voiced against voiceless obstruents; clusters and syllabic *r l*; final consonants; length must not be mapped to tone; pitch must not mark words | aspiration control is learnable; *š/č* partially map to *sh/ch* |
-| hi | dental *t d* (not retroflex); *ť ď* close to palatal stops; *v* glide; stress | length is familiar; voiced aspiration control |
+| hi | dental *t d* (not retroflex); *ť ď* are palatal stops with no affrication: do not substitute च/ज (affricates), which sound like Slovak *č*, *dž*; *v* glide; stress | length is familiar; dental *t d* transfer well; voiced aspiration control |
 | pt-BR | final vowel reduction and raising; nasal vowels must be unlearnt; *t d* palatalised before *i* in Brazil (heard as *ť ď* or *č dž*) | *nh* ≈ *ň*, *lh* ≈ *ľ* |
 | fr | final stress habit; uvular *r*; *h* and *ch*; length | *š ž* = French *ch*, *j*; *ň* = *gn* |
 
@@ -1554,15 +1591,18 @@ next word and assimilate; reductions of frequent words in fast speech (`connecte
 stress (`emphatic-stress-and-focus`); attitude contours (`expressive-intonation`).
 
 **Script–sound mapping (P5):** close to one-to-one from spelling to sound except (a) *i/y* and
-*í/ý* sound alike, (b) *ä* has two accepted realisations, (c) soft *de, te, ne, le, di, ti, ni, li*
-in native words have no háček but are soft, while many loans keep them hard, (d) voicing
+*í/ý* sound alike, except after *d, t, n, l*, where *i* marks a soft consonant and *y* a hard one
+(`soft-consonants`), (b) *ä* has two accepted realisations, (c) soft *de, te, ne, le, di, ti, ni, li*
+in native words have no háček but are soft, except a short native list (*ten*, *tento*, *jeden*,
+*teda*, *vtedy*) and the adjective endings *-é, -ého, -ému*, while many loans keep them hard, (d) voicing
 assimilation and final devoicing are not written (`spelling-s-z-and-voicing`), (e) *v* has a glide
 realisation. Reading aloud is learnable at A1; writing needs B1 spelling concepts.
 
 **Reading aids (S3) and fading** *(judgement)*: Slovak needs no script aid. Two optional aids:
 (1) a length highlight on long vowels and long syllabic *ŕ ĺ* (helps `vowel-length` and the
 rhythmic law), on by default at A1, off by default at A2, removed at B1; (2) a softness dot under
-*d, t, n, l* before *e, i* in native words, A1 only. Neither ever appears in typed-answer grading.
+*d, t, n, l* before *e, i* in native words, A1 only, never on the native exceptions (*ten*,
+*tento*, *jeden*, *teda*, *vtedy*, adjective *-é, -ého, -ému*) or on loans. Neither ever appears in typed-answer grading.
 
 **ASR and TTS.** Slovak is well served [V-doc: `docs/languages/sk.md` §0]: ElevenLabs Scribe puts
 `slk` in its ≤ 5% WER bucket; Deepgram Nova-3 lists `sk`; Omnilingual ASR `slk_Latn` CER 4.5 on
@@ -1578,7 +1618,7 @@ ElevenLabs) for models; ElevenLabs library voices labelled `sk-eastern` and `sk-
 production model; prefer real tagged clips for regional speech.
 
 **What the pronunciation card must show:** the letter(s) and sound; a length bar for long vowels;
-the softness rule and its loanword exceptions; a "said as" note for *v*, *ä*, *ľ* and devoicing;
+the softness rule with its native exception list and loans; a "said as" note for *v*, *ä*, *ľ* and devoicing;
 a stress mark on the first syllable (on the preposition when one precedes); a regional note where
 it applies; and a minimal-pair family label taken from a reviewed list, never generated.
 
@@ -1604,8 +1644,9 @@ lemmatised by Okiri with Stanza (Apache 2.0) using a model trained on UD_Slovak-
 - **Spoken particles are visible:** *hej* ranks 48, *no* 45, *teda* 204, *proste* 348, *veď* 328,
   *akože* 1,287, *čau* 706, *jj* 10,001 [V computed]; chat abbreviations are under-represented, as
   expected from subtitles.
-- **Why it is primary** *(judgement)*: it is the only sizeable Slovak list whose licence was read at
-  the source today and allows commercial use; subtitles are the closest open proxy for the speech
+- **Why it is primary** *(judgement)*: it is the only sizeable, current, subtitle-based Slovak list
+  whose licence was read at the source today and allows commercial use (wordfreq, also read today,
+  is CC BY-SA too but is no longer updated and gives forms only); subtitles are the closest open proxy for the speech
   the feed carries (as Lexique was chosen for French, `vocabulary-frequency-plan.md` §1.3); the
   Polish and Croatian notes use the same source, so one pipeline serves all three.
 - **Its weaknesses:** word forms, not lemmas; mostly translated English-language films, so it
@@ -1613,6 +1654,14 @@ lemmatised by Okiri with Stanza (Apache 2.0) using a model trained on UD_Slovak-
   against *eur* 10,176; *FBI* 1,163; the address *pane* 123; *meniny* 56,697; *halušky* 80,506
   [V computed]. Hand pins (`numbers-time`, `holidays-and-customs-vocab`, `everyday-admin-vocab`)
   correct this by can-do, not by rank. The raw subtitles behind it carry no formal licence (§5).
+- **Departure from the plan, stated** (review B6): `vocabulary-frequency-plan.md` §1.3 item 6 says
+  not to use raw FrequencyWords (forms only, uncleaned) [V-doc]. Here it is not used raw: the Stanza
+  lemmatisation, the Czech filter and the normalisation below are the cleaning, and no lemmatised,
+  cleaned Slovak list comparable to Lexique exists under a commercial licence. The brief
+  (`docs/languages/sk.md` §2.1) puts pool captions and OpenSubtitles counts server-side and never
+  shown to learners [V-doc]; FrequencyWords is the **interim** primary until Okiri's own pool
+  captions reach about 2 million running words, after which the pool counts lead and FrequencyWords
+  becomes a check. That role order is an owner decision (§5 item 14).
 
 **Spoken calibration (not cleared for product use): SNK spoken corpus lemma list,
 `s-hovor-6.0-lemma_frequency.txt`.** The SNK frequency-list page offers lemma and word-form lists for
@@ -1687,6 +1736,15 @@ above) *(judgement)*:
 | C1 | 5,001–8,000+ | ~8,000+ | 84.0% | 94.7% |
 | C2 | 8,001–12,000+ | ~12,000+ | 86.7% | 96.2% |
 
+**How the bands are delivered** (review B4) *(judgement)*: concepts own only part of each band
+(`everyday-vocab` about 300 lemmas at A1; the themed sets about 460 at A2, 250 at B1, 610 at B2,
+and unsized sets at C1–C2). The rest of each band is taught by the frequency stream, not by
+concepts: feed tap-to-learn and per-lemma spaced recall, in rank order after the steps above. It
+counts toward the learner's receptive lemma estimate (the map's cumulative targets), **not** toward
+level-up, which counts concepts only (D8). No cleared written-register list exists today, so
+written-skewed sets (`news-and-media-vocab`, `academic-lexicon`) use FrequencyWords bands plus
+can-do pins.
+
 Form coverage is a floor: one Slovak lemma has many forms, so lemma coverage at the same count is
 much higher, as the SNK spoken column shows. The Okiri lemma curve is computed after the Stanza step,
 not estimated here. Can-do-driven items (holidays, admin, regional words) are placed by can-do, not
@@ -1697,8 +1755,13 @@ by rank, and tagged so they do not distort the coverage audit.
 apply. 1. The Adapter's License You apply must be a Creative Commons license with the same License
 Elements, this version or later, or a BY-SA Compatible License."):
 - **Server-side ranking only** (Supabase `word_frequency`; clients receive "teach next" and per-clip
-  band shares): nothing is shared, so share-alike does not trigger; attribution as good practice.
-- **A lemma-rank table bundled in the app:** that file, and only that file, is released under CC
+  band shares): the list is used, not distributed, so share-alike does not trigger; attribution as
+  good practice. Confidence is High for copyright but only **Medium** for the database right if
+  clients eventually receive ranks for thousands of lemmas through per-clip payloads
+  ("insubstantial portions add up") [V-doc: `vocabulary-frequency-plan.md` §1.2 row A]; so clients
+  get band shares only, or the payloads are treated as the bundled case below (review B6).
+- **A lemma-rank table bundled in the app** (this differs from the brief's server-only plan and
+  needs the owner decision in §5 item 1): that file, and only that file, is released under CC
   BY-SA 4.0, credited to FrequencyWords (Hermit Dave) and OpenSubtitles 2018 via OPUS, and to
   UD_Slovak-SNK for the lemmatiser model, marked as modified (lemmatised, normalised, Czech-filtered,
   re-ranked), and published DRM-free at a public URL.
@@ -1724,7 +1787,7 @@ Elements, this version or later, or a BY-SA Compatible License."):
    terms in a browser and record them.
 6. **Counting rule** for aspect pairs, iteratives, diminutives and feminine job titles in the
    learner's lemma count: one item or two. Owner decision.
-7. **A2 load:** A2 now has 52 concepts (49 counted), against 59 at A1 and 46 at B1. If the reviewers
+7. **A2 load:** A2 now has 52 concepts (49 counted), against 60 at A1 (after `telling-the-time`) and 46 at B1. If the reviewers
    judge A2 too heavy, candidates to move to B1 with a re-level note are `capitals-and-commas`,
    `names-and-surnames` (oblique forms only) and `stem-alternations-and-mobile-vowels` (production
    part) *(judgement)*.
@@ -1732,16 +1795,25 @@ Elements, this version or later, or a BY-SA Compatible License."):
    at A2 (some courses at B1), `nech-and-wishes` and `causative-dat-nechat` at B1, and
    `attitude-particles` at B2. The placements have not been tested against Slovake.eu's level
    contents or the Comenius University certificate, which no one has read in full [V-doc: map §6].
-9. **Clitic cluster order** in `clitic-cluster-order` is stated as [I]; a reviewer should check it
-   against a reference grammar, as the order of *sa/si* relative to the auxiliary differs from Czech.
+9. **Clitic cluster order** (closed on review, A6): *by*, then the auxiliary, then *sa/si*, then
+   dative, then accusative; the same order as Czech. Still [I]: no reference grammar was opened.
 10. **Voicing across word boundaries** (`assimilation-across-words`) is described as voicing before
     vowels and sonorants [I]; confirm in Kráľ before it reaches the pronunciation card.
 11. **`typing-slovak-diacritics` category:** placed under pronunciation (excluded from level-up), as
     pl and hr did; the shared standard (session 7) should settle one category.
-12. **The index `docs/curriculum/README.md`** still lists sk at 204 concepts (58/39/38/28/24/17); it
-    is outside this session's files, so the integrator updates it to 227 (59/52/46/29/24/17).
+12. **The index `docs/curriculum/README.md`** still lists sk at 204 concepts (58/39/38/28/24/17) and
+    says "sk has none" recognition-only concepts; it is outside this session's files, so the
+    integrator updates it to 228 (60/52/46/29/24/17) and adds the sk recognition-only list from the
+    map header.
 13. **No native-speaker review exists or is planned** for this pass; every Slovak label here is [I].
     Unresolved reviewer items go to the disagreement log in `reviews/sk.md`.
+14. **Frequency role order** (review B6): FrequencyWords as the interim primary until pool captions
+    reach about 2 million words, against the brief's pool-captions-first order. Owner decision.
+15. **Softness exceptions and the dialect features** (review A2, A7): the native exception list
+    (*ten*, *tento*, *jeden*, *teda*, *vtedy*, adjective *-é, -ého, -ému*) and the eastern/western
+    features are [I]; verify in Kráľ and a Slovak dialectology before the pronunciation card ships.
+16. **Recognition-only flag:** the `productive == false` list in the map header has to reach the
+    bundle loader (integrator); until then those concepts cannot be mastered (review B1).
 
 ---
 

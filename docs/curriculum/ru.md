@@ -23,6 +23,22 @@ re-levelled** (228 → 245):
 Also corrected: the FrequencyWords licence (content CC BY-SA 4.0, code MIT, per its README read
 today), in §3 and §7.
 
+**Resolution (9 Dec 2026, session 8, resolver; `reviews/ru.md`).** Two AI reviews resolved; no
+id renamed, removed or re-levelled; still 245 concepts. Re-described: `numbers-with-nouns`
+(compound numerals), `devoicing-and-assimilation` (sonorants and в do not trigger voicing), the
+Е-softening exceptions in `script-letters-familiar`, `script-vowel-letter-pairs` (which now also
+introduces Ю, Ё, Ы, Э), `script-signs-and-rare-letters` (display name and description),
+`script-loanwords-and-names`, `technology-internet-vocab`, `spelling-pronunciation-exceptions`,
+`vowel-reduction`, `hard-and-soft-consonants`, `noun-gender-by-ending`, `prepositional-location`,
+`reflexive-sya-verbs`, `short-adjective-chunks`, `question-intonation`, `active-participles`,
+`verbal-adverbs`, `past-tense-by-gender`, `introducing-yourself`, `script-yo-and-stress-marks`
+(ё never fades). Marked recognition only: `script-cyrillic-overview`, `everyday-spoken-forms`,
+`older-and-church-slavonic-forms`. Prerequisites added: `numbers-with-nouns` and `jobs-vocab` to
+`introducing-yourself`; `accusative-objects` to `everyday-transactions`;
+`script-letters-new-frequent` to `zero-copula-and-eto`, `personal-pronouns` and
+`conjunctions-i-a-no`. TRKI source cells for aspect, both futures, the instrumental and
+uni/multi motion now say the A2 placement is a judgement (judgement calls 12 and 13 added).
+
 **Variety and orthography.**
 - **Taught (produced and graded):** Standard Russian (the literary norm, *литературная норма*)
   in its real spoken use, with the standard Moscow-based pronunciation of the orthoepic
@@ -37,8 +53,8 @@ today), in §3 and §7.
   C1; `social-meaning-of-variation`, C2).
 - **Orthography:** the current rules (*Правила русской орфографии и пунктуации*, the 2006
   academic reference edited by Lopatin) [I]. Ordinary text writes *ё* as *е* and never marks
-  stress; Okiri's learner text prints *ё* and stress marks as reading aids that fade
-  (`script-yo-and-stress-marks`). The grader accepts *е* for *ё*.
+  stress; Okiri's learner text always prints *ё*, and prints stress marks as a reading aid that
+  fades (`script-yo-and-stress-marks`). The grader accepts *е* for *ё*.
 - **Script:** Cyrillic. A **script track** of 12 concepts (ids `script-…`) sits inside A1,
   because `validate.py` accepts only A1–C2 levels; it is the Pre-A1 stage in all but name.
 
@@ -137,16 +153,16 @@ Can-dos: `cando.a1.*` (`can-do.md` §1, A1).
 
 | Id | Category | What it covers | Prerequisites | Source |
 |---|---|---|---|---|
-| `zero-copula-and-eto` | grammar | The present of быть is not said; это for "this is" and "these are"; есть only for existence and emphasis | — | RG80 [I]; TRKI A1 [I] |
-| `noun-gender-by-ending` | grammar | Masculine in a consonant or й, feminine in -а or -я, neuter in -о or -е; -ь nouns learnt one by one; nouns for men in -а are masculine | `script-vowel-letter-pairs` | RG80 [I]; TRKI A1 [I] |
-| `personal-pronouns` | grammar | я, ты, он, она, оно, мы, вы, они; он and она also stand for things by their gender | — | TRKI A1 [I] |
+| `zero-copula-and-eto` | grammar | The present of быть is not said; это for "this is" and "these are"; есть only for existence and emphasis | `script-letters-new-frequent` | RG80 [I]; TRKI A1 [I] |
+| `noun-gender-by-ending` | grammar | Masculine in a consonant or й, feminine in -а or -я, neuter in -о, -е or -ё; -ь nouns learnt one by one; nouns for men in -а are masculine; the few -мя nouns (name, time) are neuter, learnt as chunks | `script-vowel-letter-pairs` | RG80 [I]; TRKI A1 [I] |
+| `personal-pronouns` | grammar | я, ты, он, она, оно, мы, вы, они; он and она also stand for things by their gender | `script-letters-new-frequent` | TRKI A1 [I] |
 | `present-tense-conjugations` | grammar | First conjugation (-ешь) and second (-ишь), the most frequent verbs of each, the infinitive in -ть; one present for both simple and progressive meanings | `personal-pronouns` | RG80 [I]; TRKI A1 [I] |
 | `irregular-frequent-verbs` | grammar | хотеть, мочь, есть, жить, давать, идти, ехать learnt as forms, with their stress | `present-tense-conjugations` | ZAL [I]; FW [V computed: хочу and могу in the top 75 forms] |
 | `want-can-need` | grammar | хочу and могу with an infinitive; мне надо and мне нужно as dative chunks before the dative is taught | `irregular-frequent-verbs` | TRKI A1 [I]; chunk-first *(judgement)* |
 | `nravitsya-construction` | grammar | Liking with the person in the dative and the thing liked as subject; the dative pronouns as chunks; люблю for strong liking and for activities | `personal-pronouns` | TRKI A1 [I] |
 | `possession-u-menya-est` | grammar | Having expressed as "at me there is", with у and the pronoun forms меня, тебя, него, неё as chunks; есть dropped when the thing, not its existence, matters | `personal-pronouns` | RG80 [I]; TRKI A1 [I] |
 | `genitive-after-net-and-u` | grammar | у plus genitive for "at someone's" and "have", нет plus genitive for absence; singular endings -а/-я and -ы/-и | `possession-u-menya-est`, `noun-gender-by-ending` | TRKI A1 [I] |
-| `prepositional-location` | grammar | в and на with -е for where; which places take на (work, street, events); stressed -у locatives as chunks | `noun-gender-by-ending` | RG80 [I]; TRKI A1 [I] |
+| `prepositional-location` | grammar | в and на with -е for where (-и for feminine nouns in -ь and for nouns in -ия, -ие); which places take на (work, street, events); stressed -у locatives as chunks | `noun-gender-by-ending` | RG80 [I]; TRKI A1 [I] |
 | `accusative-objects` | grammar | Feminine -у/-ю; inanimate masculine and neuter unchanged; в and на with the accusative for where to; animate masculine at A2 | `noun-gender-by-ending` | TRKI A1 [I] |
 | `possessives-moy-tvoy` | grammar | мой, твой, наш, ваш agree with the thing owned; его, её, их never change | `noun-gender-by-ending` | TRKI A1 [I] |
 | `adjective-agreement-nominative` | grammar | -ый/-ой/-ий, -ая, -ое, -ые; stressed -ой; the spelling rule after к, г, х and the hushing letters | `noun-gender-by-ending` | RG80 [I] |
@@ -154,11 +170,11 @@ Can-dos: `cando.a1.*` (`can-do.md` §1, A1).
 | `demonstratives-etot-tot` | grammar | этот, эта, это, эти agreeing with the noun, kept apart from the invariable это of "this is" | `adjective-agreement-nominative`, `zero-copula-and-eto` | RG80 [I] |
 | `negation-ne-and-net` | grammar | не before the word it negates; нет as "no" and as "there isn't"; double negatives (никто не, ничего не) as chunks | `present-tense-conjugations` | RG80 [I]; TRKI A1 [I] |
 | `questions-and-question-words` | grammar | кто, что, где, куда, откуда, когда, как, почему, сколько; yes/no questions keep statement word order and rely on intonation | `personal-pronouns` | TRKI A1 [I] |
-| `past-tense-by-gender` | grammar | -л, -ла, -ло, -ли agree with the subject's gender and number, not person, so a woman says я была; был, была, были | `present-tense-conjugations` | RG80 [I]; TRKI A1 [I] |
+| `past-tense-by-gender` | grammar | -л, -ла, -ло, -ли agree with the subject's gender and number, not person, so the feminine -ла goes with я when a woman speaks; был, была, были; the frequent perfective past forms (said, understood, bought, went) met as chunks, aspect named at A2 | `present-tense-conjugations` | RG80 [I]; TRKI A1 [I] |
 | `verbs-of-going-basic` | grammar | On foot versus by vehicle, in the present and as "let's go" chunks; the habitual pair and round trips wait for A2 | `irregular-frequent-verbs` | TRKI A1 [I] |
-| `numbers-with-nouns` | grammar | 1 with the nominative, 2–4 with the genitive singular, 5 and up with the genitive plural, as chunks with рубль, год, час and минута; сколько стоит | `genitive-after-net-and-u` | RG80 [I]; TRKI A1 [I] |
+| `numbers-with-nouns` | grammar | 1, and compounds ending in 1 except 11, with the nominative singular; 2–4, and compounds ending in 2–4 except 12–14, with the genitive singular; 5–20, the tens and the rest with the genitive plural; as chunks with рубль, год, час and минута; сколько стоит | `genitive-after-net-and-u` | RG80 [I]; TRKI A1 [I] |
 | `imperative-chunks` | grammar | дайте, скажите, покажите, извините, подождите and their ты forms as fixed requests; the full imperative at A2 | `present-tense-conjugations` | TRKI A1 [I]; chunk-first *(judgement)* |
-| `conjunctions-i-a-no` | grammar | и to add, а to contrast or shift the topic (often where English has "and" or "while"), но for "but" | — | RG80 [I] |
+| `conjunctions-i-a-no` | grammar | и to add, а to contrast or shift the topic (often where English has "and" or "while"), но for "but" | `script-letters-new-frequent` | RG80 [I] |
 | `everyday-vocab` | vocabulary | Core words for people, things and daily life, each noun with its gender and each word with its stress | `noun-gender-by-ending` | TRKI A1 lexical minimum [I]; FW [V list exists] |
 | `numbers-time` | vocabulary | Numbers, prices in roubles and other currencies, phone numbers, the 24-hour clock and spoken clock times; ordinals for dates at A2 | `numbers-with-nouns` | TRKI A1 [I] |
 | `family-vocab` | vocabulary | Family members, the everyday forms of mum, dad, grandma and grandad, marital status and ages | `noun-gender-by-ending` | CEFR |
@@ -174,24 +190,24 @@ Can-dos: `cando.a1.*` (`can-do.md` §1, A1).
 | `days-months-seasons` | vocabulary | Days, months and seasons, in lower case; в with days and months as chunks | `script-capitals-and-punctuation` | CEFR |
 | `common-adjectives` | vocabulary | Frequent adjectives in agreeing long forms | `adjective-agreement-nominative` | FW [V list exists] |
 | `common-verbs` | vocabulary | The most frequent verbs, each with its conjugation and stress, imperfective first | `present-tense-conjugations` | FW [V list exists] |
-| `hard-and-soft-consonants` | pronunciation | Most consonants come in plain and palatalised pairs that tell words apart; ж, ш, ц always hard, ч, щ, й always soft | `script-vowel-letter-pairs` | Avanesov [I] |
+| `hard-and-soft-consonants` | pronunciation | Most consonants come in velarised (hard) and palatalised (soft) pairs that tell words apart, audibly in the dark hard л versus soft ль; ж, ш, ц always hard, ч, щ, й always soft | `script-vowel-letter-pairs` | Avanesov [I] |
 | `mobile-word-stress` | pronunciation | Stress can fall on any syllable and can move between a word's forms; each word is learnt with its stress, shown by stress marks at first | — | ZAL [I] |
-| `vowel-reduction` | pronunciation | Unstressed о sounds like а; unstressed е and я sound like и after soft consonants; spelling does not change, so stress decides the sound | `mobile-word-stress` | Avanesov [I] |
+| `vowel-reduction` | pronunciation | Unstressed о and а merge (akanye: a-like just before the stress, a weak schwa elsewhere); before the stress, after soft consonants, е and я move towards и (ikanye); after ж, ш, ц unstressed е and а move towards ы; in unstressed endings я and а are a weak schwa; spelling does not change, so stress decides the sound | `mobile-word-stress` | Avanesov [I] |
 | `the-y-vowel` | pronunciation | A central unrounded vowel; ы versus и signals a hard versus a soft consonant before it | `script-signs-and-rare-letters` | Avanesov [I] |
-| `devoicing-and-assimilation` | pronunciation | Voiced consonants devoice at the end of a word and before voiceless ones; voiceless ones voice before voiced ones (not before в) | — | Avanesov [I] |
+| `devoicing-and-assimilation` | pronunciation | Voiced obstruents devoice at the end of a word and before voiceless obstruents; voiceless obstruents voice only before the voiced obstruents б, г, д, ж, з, never before в or the sonorants м, н, л, р, й | — | Avanesov [I] |
 | `hushing-sounds` | pronunciation | Hard ш and ж, long soft щ, soft ч and hard ц | `script-hushing-letters` | Avanesov [I] |
 | `rolled-r` | pronunciation | Tapped or trilled r, hard and soft; a clear tap is accepted, and an English or French r is feedback, not a fail | — | Avanesov [I] |
 | `alphabet-and-spelling-aloud` | pronunciation | Russian letter names, spelling a name or address aloud, and Latin letters said the Russian way in emails and brands | `script-signs-and-rare-letters` | CEFR |
-| `question-intonation` | pronunciation | A yes/no question has the words of a statement; a sharp rise on the questioned word (IK-3) is the only marker; question-word questions fall (IK-2) | `questions-and-question-words` | Bryzgunova [I] |
-| `introducing-yourself` | phrasing | Name with меня зовут, origin, city, age with the dative, job and languages, asking the same back | `zero-copula-and-eto`, `questions-and-question-words`, `greetings-politeness`, `ty-vs-vy` | CEFR; TRKI A1 [I] |
+| `question-intonation` | pronunciation | A yes/no question without a particle has the words of a statement, and a sharp rise on the questioned word (IK-3) is its only marker; ли, разве and tags come later; question-word questions fall (IK-2) | `questions-and-question-words` | Bryzgunova [I] |
+| `introducing-yourself` | phrasing | Name with меня зовут, origin, city, age with the dative, job and languages, asking the same back; each case frame is a fixed chunk at A1 | `zero-copula-and-eto`, `questions-and-question-words`, `greetings-politeness`, `ty-vs-vy`, `numbers-with-nouns`, `jobs-vocab` | CEFR; TRKI A1 [I] |
 | `likes-and-dislikes` | phrasing | Saying what you like and dislike with нравится, люблю and не очень | `nravitsya-construction` | CEFR |
-| `everyday-transactions` | phrasing | Ordering, asking prices, buying and paying in a shop, café or kiosk, with дайте and можно | `numbers-with-nouns`, `want-can-need`, `imperative-chunks` | CEFR |
+| `everyday-transactions` | phrasing | Ordering, asking prices, buying and paying in a shop, café or kiosk, with дайте and можно | `numbers-with-nouns`, `want-can-need`, `imperative-chunks`, `accusative-objects` | CEFR |
 | `simple-online-posts` | phrasing | Short posts about what you did or liked, reacting to posts, and the field labels of forms (name, surname, patronymic, date of birth) | `past-tense-by-gender`, `likes-and-dislikes`, `script-typing-cyrillic` | CEFR |
 | `relaying-simple-information` | phrasing | Passing on a name, number, price, time or place from a sign, message or another person | `numbers-time`, `prepositional-location` | CEFR |
 | `short-reactions` | phrasing | The tiny words natives use constantly: agreement and listening sounds, давай as "OK" and "bye", ладно, понятно, ну | — | FW [V computed: да, нет, ну, ладно, давай in the top 110 forms]; *(judgement)* |
 | `greetings-politeness` | register | Greetings by formality and time of day, привет and пока, thanks and simple apologies, and the clipped spoken hello heard everywhere | — | CEFR |
 | `ty-vs-vy` | register | вы for one person you don't know, an older person or at work, and for more than one person; ты for friends, family, children; the move to ты is offered, not assumed | `personal-pronouns` | RG80 [I] |
-| `everyday-spoken-forms` | register | Reduced spoken forms heard from the first clip (now, hello, what, thousand, at all): recognised at A1, used in chat from A2; the written form is always shown beside them | `greetings-politeness` | Avanesov [I]; frequency-first *(judgement)* |
+| `everyday-spoken-forms` | register | Reduced spoken forms heard from the first clip (now, hello, what, thousand, at all), always shown beside the written form; accepted in chat from A2, except the marked colloquial "what" (recognition); recognition only | `greetings-politeness` | Avanesov [I]; frequency-first *(judgement)* |
 
 **Placement.** Four choices are mine *(judgement)*:
 - **Cases as chunks at A1.** `possession-u-menya-est`, `genitive-after-net-and-u`,
@@ -199,11 +215,14 @@ Can-dos: `cando.a1.*` (`can-do.md` §1, A1).
   units; the dative and instrumental paradigms are A2. TRKI's Elementary level, as I understand
   it, already expects the prepositional for place and some genitive [I] (verify).
 - **The past tense is A1** (`past-tense-by-gender`), because `cando.a1.online` needs posts about
-  what the learner did, and the Russian past is easy to form. Aspect waits for A2.
+  what the learner did, and the Russian past is easy to form. Aspect is named at A2; until then
+  the frequent perfective past forms are chunks. TRKI Elementary, as I know it [I], already has
+  aspect, both futures, с + instrumental and идти/ходить at A1; the later placement is mine
+  (judgement call 12).
 - **Spoken forms from A1, for recognition** (`everyday-spoken-forms`, `short-reactions`): the
   feed is real video, and these forms are among the most frequent the learner hears.
-- **`question-intonation` matters more than in most languages:** intonation is the only marker
-  of a yes/no question.
+- **`question-intonation` matters more than in most languages:** in an everyday yes/no question
+  without a particle (ли, разве) or a tag, intonation is the only marker.
 
 #### Script track (Pre-A1 / A1)
 
@@ -213,18 +232,18 @@ Can-dos: `cando.a1.*` (`can-do.md` §1, A1).
 
 | Id | Category | What it covers | Prerequisites | Source |
 |---|---|---|---|---|
-| `script-cyrillic-overview` | grammar | 33 letters in upper and lower case, read left to right; one letter is mostly one sound, so decoding is learnable in days; sound first, then shape; which letters are traced | — | Lopatin rules [I]; track design *(judgement)* |
-| `script-letters-familiar` | grammar | The six frequent letters whose print shapes and sounds are close to Latin; Е says ye at the start of a word and after a vowel, e after a consonant (which it softens) | `script-cyrillic-overview` | FW letter frequency [V computed]; *(judgement)* |
+| `script-cyrillic-overview` | grammar | 33 letters in upper and lower case, read left to right; one letter is mostly one sound, so decoding is learnable in days; sound first, then shape; which letters are traced; recognition only | — | Lopatin rules [I]; track design *(judgement)* |
+| `script-letters-familiar` | grammar | The six frequent letters whose print shapes and sounds are close to Latin; Е says ye at the start of a word and after a vowel, e after a consonant (which it usually softens); after ж, ш, ц the consonant stays hard, and in many loanwords the consonant before е stays hard (learnt per word, shown on tap) | `script-cyrillic-overview` | FW letter frequency [V computed]; *(judgement)* |
 | `script-letters-false-friends` | grammar | Frequent letters that look Latin but sound different (n, s, v, r, u, kh); the main confusability set, traced and drilled in contrast pairs | `script-letters-familiar` | FW [V computed]; *(judgement)* |
 | `script-letters-new-frequent` | grammar | The frequent letters with new shapes, in frequency order; И versus Й (short i), and the print variants of Д and Л | `script-letters-false-friends` | FW [V computed] |
-| `script-vowel-letter-pairs` | grammar | The second letter of each pair marks a soft consonant before it, or adds a y-sound at the start of a word and after a vowel; the key to reading Russian aloud | `script-letters-new-frequent` | Avanesov [I]; RG80 [I] |
+| `script-vowel-letter-pairs` | grammar | The second letter of each pair marks a soft consonant before it, or adds a y-sound at the start of a word and after a vowel; the key to reading Russian aloud. This concept introduces the shapes and sounds of Ю, Ё, Ы and Э as members of their pairs. Exceptions: е after ж, ш, ц is read with a hard consonant, and in many loans the consonant before е stays hard | `script-letters-new-frequent` | Avanesov [I]; RG80 [I] |
 | `script-hushing-letters` | grammar | The hushing and affricate letters, their confusable shapes (Ш and Щ, Ц and Щ by their tails), and the spelling rules after them (и, а, у written after ж, ш, ч, щ) | `script-letters-new-frequent` | Lopatin [I] |
-| `script-signs-and-rare-letters` | grammar | The soft sign (softens the consonant before it), the rare hard sign (separates), Ы as its own vowel letter, Э at the start of words and in loans, Ф mostly in loans | `script-vowel-letter-pairs` | FW [V computed]; RG80 [I] |
-| `script-yo-and-stress-marks` | grammar | Ordinary Russian text writes ё as е and never marks stress; Okiri's learner text prints ё and stress marks, which fade with mastery (script-track policy below) | `script-vowel-letter-pairs` | Lopatin [I]; FW: 1.1% of subtitle tokens contain ё [V computed] |
+| `script-signs-and-rare-letters` | grammar | Signs and less frequent letters: the soft sign Ь (softens the consonant before it; frequent, about 2.3% of letters), the rare hard sign Ъ (separates), Ф mostly in loans, and Ы (frequent, about 2.1%) and Э (word-initial and in loans) in use after their introduction in the vowel pairs | `script-vowel-letter-pairs` | FW [V computed]; RG80 [I] |
+| `script-yo-and-stress-marks` | grammar | Ordinary Russian text writes ё as е and never marks stress; Okiri's learner text always prints ё, and prints stress marks that fade with mastery (script-track policy below) | `script-vowel-letter-pairs` | Lopatin [I]; FW: 1.1% of subtitle tokens contain ё [V computed] |
 | `script-italic-and-handwritten-forms` | grammar | Recognising italic print and handwriting where shapes change (italic т looks like m, и like u, д like g, п like n), as on signs, menus, cards and captions; recognition only | `script-signs-and-rare-letters` | *(judgement)* |
 | `script-capitals-and-punctuation` | grammar | Days, months, nationalities and languages in lower case; polite Вы capitalised in letters to one person; guillemets for quotes; a dash between two nouns where English has "is" | `script-cyrillic-overview` | Lopatin [I] |
 | `script-typing-cyrillic` | grammar | The standard Russian keyboard and a phonetic layout, autocorrect, typing е for ё, and why romanised typing is accepted only as a bridge | `script-signs-and-rare-letters` | *(judgement)* |
-| `script-loanwords-and-names` | vocabulary | Sound-first decoding of international words, city names, brands and menu items: the fastest early wins in reading | `script-letters-new-frequent` | *(judgement)* |
+| `script-loanwords-and-names` | vocabulary | Sound-first decoding of international words, city names, brands and menu items: the fastest early wins in reading; each entry carries its stress and a flag where the consonant before е stays hard | `script-letters-new-frequent` | *(judgement)* |
 
 **Order and grouping.** Letters are grouped by **frequency** (from FrequencyWords counts:
 о 11.3%, е 8.7%, а 7.9%, т 7.7%, н 6.5%, и 5.8%, с 4.9% … ф 0.1%, ъ under 0.05% of letters
@@ -280,23 +299,23 @@ Can-dos: `cando.a2.*` (`can-do.md` §1, A2).
 
 | Id | Category | What it covers | Prerequisites | Source |
 |---|---|---|---|---|
-| `aspect-pairs-intro` | grammar | Process, repetition and "did you ever" with the imperfective; one completed result with the perfective; verbs learnt in pairs from now on | `past-tense-by-gender`, `common-verbs` | RG80 [I]; TRKI A2 [I] |
-| `perfective-future` | grammar | The perfective present form as a future of one result; буду plus imperfective infinitive for process and plans | `aspect-pairs-intro` | RG80 [I] |
+| `aspect-pairs-intro` | grammar | Process, repetition and "did you ever" with the imperfective; one completed result with the perfective; verbs learnt in pairs from now on | `past-tense-by-gender`, `common-verbs` | RG80 [I]; A2 is *(judgement)*, later than the TRKI Elementary standard, which as I know it starts aspect at A1 [I] (judgement call 12) |
+| `perfective-future` | grammar | The perfective present form as a future of one result; буду plus imperfective infinitive for process and plans | `aspect-pairs-intro` | RG80 [I]; A2 is *(judgement)*, later than TRKI Elementary [I] (judgement call 12) |
 | `genitive-uses` | grammar | Possession and "of" after a noun; из, от, с, до, после, без, для and у with the genitive | `genitive-after-net-and-u` | TRKI A2 [I] |
 | `genitive-plural` | grammar | -ов/-ев, the zero ending with inserted vowels, -ей; after много, мало, несколько, сколько and numbers from 5 | `genitive-uses`, `numbers-with-nouns` | ZAL [I]; TRKI A2 [I] |
 | `dative-case` | grammar | Indirect objects, к plus dative for going to a person, по plus dative (by phone, along the street), age with the dative | `nravitsya-construction`, `want-can-need` | TRKI A2 [I] |
-| `instrumental-case` | grammar | с for "with", roles after работать, быть and стать, transport without a preposition, заниматься with sport and work | `accusative-objects` | TRKI A2 [I] |
+| `instrumental-case` | grammar | с for "with", roles after работать, быть and стать, transport without a preposition, заниматься with sport and work | `accusative-objects` | A2 is *(judgement)*; TRKI Elementary already has с + instrumental for "with someone" [I] (judgement call 12) |
 | `accusative-animate` | grammar | Animate masculine nouns and all animate plurals take genitive forms in the accusative | `accusative-objects`, `genitive-uses` | RG80 [I] |
 | `prepositional-full` | grammar | Plural -ах/-ях, the -ии ending, о plus prepositional for "about" | `prepositional-location` | TRKI A2 [I] |
 | `pronouns-all-cases` | grammar | The full case forms of the personal pronouns and the н- forms after prepositions | `dative-case`, `instrumental-case` | TRKI A2 [I] |
 | `adjective-endings-common-cases` | grammar | Adjectives and possessives in the accusative and prepositional, before the full table at B1 | `adjective-agreement-nominative`, `accusative-animate`, `prepositional-full` | split *(judgement)* |
-| `reflexive-sya-verbs` | grammar | Reflexive and reciprocal -ся/-сь, and frequent verbs that only exist with -ся (fear, laugh, study, meet) | `present-tense-conjugations` | RG80 [I] |
-| `motion-verbs-uni-multi` | grammar | идти/ходить, ехать/ездить and a few more pairs: one trip in progress versus habits and round trips in the past | `verbs-of-going-basic`, `aspect-pairs-intro` | TRKI A2 [I] |
+| `reflexive-sya-verbs` | grammar | Reflexive and reciprocal -ся/-сь; verbs that only exist with -ся (fear, laugh, smile) and pairs where -ся changes the meaning (study/teach, meet/meet with) | `present-tense-conjugations` | RG80 [I] |
+| `motion-verbs-uni-multi` | grammar | идти/ходить, ехать/ездить and a few more pairs: one trip in progress versus habits and round trips in the past | `verbs-of-going-basic`, `aspect-pairs-intro` | A2 is *(judgement)*, later than TRKI Elementary [I] (judgement call 12) |
 | `po-motion-verbs` | grammar | Perfective motion verbs with по- for setting off and for plans; the "let's go" forms | `motion-verbs-uni-multi` | TRKI A2 [I] |
 | `full-imperative` | grammar | -й, -и, -ь forms; давай and давайте plus perfective for "let's" | `imperative-chunks`, `aspect-pairs-intro` | RG80 [I] |
 | `consonant-alternations` | grammar | Alternations in the first person or throughout (с–ш, д–ж, б–бл), and -овать verbs with -у- in the present | `present-tense-conjugations` | ZAL [I] |
 | `comparatives` | grammar | -ее, the frequent irregular comparatives, чем, and самый | `adjective-agreement-nominative` | TRKI A2 [I] |
-| `short-adjective-chunks` | grammar | рад, должен, готов, занят, прав, нужен, согласен agreeing with the subject | `adjective-agreement-nominative` | TRKI A2 [I] |
+| `short-adjective-chunks` | grammar | рад, должен, готов, занят, прав, нужен, согласен agreeing with the subject; нужен agrees with the thing needed while the person is in the dative (like нравится), in contrast with надо/нужно + infinitive | `adjective-agreement-nominative` | TRKI A2 [I] |
 | `time-expressions` | grammar | в with the accusative for days and clock times, в with the prepositional for months, через and назад, parts of the day as adverbs | `numbers-with-nouns`, `prepositional-full`, `genitive-uses` | TRKI A2 [I] |
 | `dates-and-ordinals` | grammar | Ordinal numbers, dates with the genitive month, years with в and the prepositional | `genitive-uses`, `adjective-agreement-nominative` | TRKI A2 [I] |
 | `svoy-reflexive-possessive` | grammar | The reflexive possessive for something the subject owns, and the meaning change when его is used instead | `possessives-moy-tvoy` | RG80 [I] |
@@ -320,7 +339,7 @@ Can-dos: `cando.a2.*` (`can-do.md` §1, A2).
 | `everyday-diminutives` | vocabulary | The small and friendly forms heard all day in shops and families (a minute, tea, a bag), what they signal, and that they are not baby talk | `noun-gender-by-ending` | RG80 word formation [I]; frequency-first *(judgement)* |
 | `confusable-verb-sets` | vocabulary | Sets learners confuse, each with its government: учить, учиться, изучать, заниматься (study); знать, уметь, мочь (know, can); говорить, сказать, разговаривать (say, talk); спрашивать and просить (ask) | `common-verbs`, `reflexive-sya-verbs` | TRKI A2 [I]; contrast notes |
 | `consonant-clusters` | pronunciation | Long initial and final clusters said without inserted vowels; silent letters in a few frequent clusters | `devoicing-and-assimilation` | Avanesov [I] |
-| `spelling-pronunciation-exceptions` | pronunciation | г said as в in -ого/-его, что and конечно with ш, сегодня; other frequent words not said as spelt | `vowel-reduction` | Avanesov [I] |
+| `spelling-pronunciation-exceptions` | pronunciation | г said as в in -ого/-его and сегодня; что and the -чн- words (конечно and a short list) with ш; -тся/-ться as one long ц; сч, зч, жч as long щ; silent letters in -лнц-, -рдц-, -вств-, -стн-; long consonants at prefix joins and in double letters; loanwords with a hard consonant before е | `vowel-reduction` | Avanesov [I] |
 | `intonation-constructions` | pronunciation | Statement fall (IK-1), question-word fall (IK-2), yes/no rise (IK-3) and the "and what about…?" rise (IK-4) | `question-intonation` | Bryzgunova [I] |
 | `everyday-connectors` | phrasing | и, а, но, потому что, поэтому, тоже, ещё and потом to join simple sentences | `basic-subordination` | CEFR |
 | `invitations-and-arrangements` | phrasing | Inviting with давай, accepting, declining with a reason, suggesting a time and place | `full-imperative`, `perfective-future`, `time-expressions` | CEFR |
@@ -377,7 +396,7 @@ Can-dos: `cando.b1.*` (`can-do.md` §1, B1).
 | `superlative-and-equality` | grammar | такой же… как and так же… как for equality; the comparative with a genitive instead of чем; на with the accusative for the difference; всё and как можно with a comparative; the bookish superlative in -ейший/-айший and наи- for recognition | `comparatives`, `adjective-declension-full` | RG80 [I] |
 | `correlative-conjunctions` | grammar | или… или, либо… либо, ни… ни (with не on the verb), не только… но и, как… так и, то… то, and зато for "but on the other hand" | `everyday-connectors`, `negative-pronouns` | RG80 [I] |
 | `work-and-study-vocab` | vocabulary | Jobs, workplaces, applications, schools and universities, exams and grades | `jobs-vocab` | CEFR |
-| `technology-internet-vocab` | vocabulary | Devices, apps, messengers and online services, with the English loans and their Russian gender | `everyday-vocab` | CEFR |
+| `technology-internet-vocab` | vocabulary | Devices, apps, messengers and online services, with the English loans, their Russian gender and a flag where the consonant before е stays hard | `everyday-vocab` | CEFR |
 | `housing-vocab` | vocabulary | Renting, flats, buildings, utilities and neighbours | `home-vocab` | CEFR |
 | `everyday-admin-vocab` | vocabulary | Documents, registration, banks, forms and official letters | `everyday-vocab` | CEFR |
 | `false-friends` | vocabulary | Words that look like words in the learner's language but differ in meaning, keyed by native language | `everyday-vocab` | CEFR; contrast notes |
@@ -420,9 +439,9 @@ Can-dos: `cando.b2.*` (`can-do.md` §1, B2).
 
 | Id | Category | What it covers | Prerequisites | Source |
 |---|---|---|---|---|
-| `active-participles` | grammar | -ущий/-ющий and -вший forms as compact relative clauses in news and writing; recognised first, then used | `relative-kotoryy`, `aspect-in-context` | RG80 [I] |
+| `active-participles` | grammar | -ущий/-ющий, -ащий/-ящий and -вший/-ший forms as compact relative clauses in news and writing; recognised first, then used | `relative-kotoryy`, `aspect-in-context` | RG80 [I] |
 | `passive-participles` | grammar | -емый/-имый and -нный/-тый forms, and short passive participles for results on signs and in news | `active-participles`, `short-form-adjectives` | RG80 [I] |
-| `verbal-adverbs` | grammar | -я/-а for simultaneous and -в/-вши for prior actions, and the same-subject rule | `aspect-in-context` | RG80 [I] |
+| `verbal-adverbs` | grammar | Imperfective -я/-а for simultaneous actions; perfective -в/-вши/-ши, and -я on some prefixed verbs (the "having come/entered" type), for prior actions; the same-subject rule | `aspect-in-context` | RG80 [I] |
 | `three-passives` | grammar | -ся verbs, short participles and the subjectless third-person plural, and when each is natural | `sya-passive`, `passive-participles` | RG80 [I] |
 | `aspect-nuances` | grammar | The general-factual imperfective, the annulled result, and aspect with modal words | `aspect-in-context` | RG80 [I] |
 | `impersonal-infinitive-sentences` | grammar | Dative plus infinitive for "what am I to do", не plus infinitive for impossibility, impersonal verbs of state and accident | `impersonal-states`, `aspect-in-context` | RG80 [I] |
@@ -522,7 +541,7 @@ Can-dos: `cando.c2.*` (`can-do.md` §1, C2).
 
 | Id | Category | What it covers | Prerequisites | Source |
 |---|---|---|---|---|
-| `older-and-church-slavonic-forms` | grammar | Recognising older forms in literature, religious and fixed expressions, and the pre-1918 spelling in old books and retro branding | `participial-phrases-in-writing` | Lopatin [I] |
+| `older-and-church-slavonic-forms` | grammar | Recognising older forms in literature, religious and fixed expressions, and the pre-1918 spelling in old books and retro branding; recognition only | `participial-phrases-in-writing` | Lopatin [I] |
 | `stylistic-word-order` | grammar | Marked orders for rhythm and emphasis across long sentences | `emphatic-word-order`, `aspect-stylistics` | RG80 [I] |
 | `orthography-and-norm-variants` | grammar | Norms and disputed points of spelling and stress, ё in careful text, and the dictionaries that settle them | `punctuation-complex-sentences` | Lopatin [I] |
 | `connotation-and-nuance` | vocabulary | The connotations of near-synonyms, including historically loaded words | `synonym-precision` | CEFR |
@@ -589,9 +608,12 @@ transcripts that keep spoken forms (brief §2), not from subtitles alone.
 
 ## 4. Pronunciation inventory notes (for the pronunciation card)
 
-**Vowels.** Five stressed vowel phonemes plus ы as the back counterpart of и [I]
+**Vowels.** Five stressed vowel phonemes (i, e, a, o, u); ы is the variant of и after hard
+consonants (a phoneme in the St Petersburg school), a close central unrounded vowel [I]
 (`the-y-vowel`). **Reduction** (`vowel-reduction`) is the main listening and reading issue:
-unstressed о and а merge, unstressed е and я merge towards и after soft consonants. Because
+unstressed о and а merge, in two degrees (a-like just before the stress, schwa elsewhere);
+before the stress, unstressed е and я move towards и after soft consonants and towards ы after
+ж, ш, ц; unstressed endings have a weak schwa. Because
 spelling ignores this, stress (`mobile-word-stress`) controls both listening and speaking.
 
 **Consonants.**
@@ -713,7 +735,10 @@ In rough order of impact:
    in Russia meet handwriting at work and school).
 5. **Participles and verbal adverbs receptive at B2, productive at C1.**
 6. **Spoken forms:** which reduced forms are accepted in typed chat answers from A2, and the
-   policy on frequent mild slang.
+   policy on frequent mild slang. The standard pronunciation of что with ш is taught for
+   production (`spelling-pronunciation-exceptions`); the colloquial чё-type form is recognition
+   only, marked informal and regionally and socially coloured, and not accepted in neutral chat
+   (review A16).
 7. **National varieties:** how Russian as used in Kazakhstan, Belarus, Ukraine, the Baltics and
    Israel is labelled in content. The map treats them all as Russian and never as errors.
 8. **Stress-mark generation accuracy** (the brief's engine section): wrong stress marks teach
@@ -722,6 +747,17 @@ In rough order of impact:
 10. **Frequency-list licences** for the RNC and subtitle-based lists.
 11. **Script-concept category across non-Latin maps:** `grammar` here so script mastery counts
     for level-up; `pronunciation` in `ko.md`. Pick one convention for all seven non-Latin maps.
+12. **Later than TRKI Elementary for aspect, both futures, с + instrumental and uni/multi motion**
+    (review A4). As I know it [I], the TRKI Elementary (A1) standard already includes basic
+    aspect in the past and future, both futures, с + instrumental for "with someone" and the
+    идти/ходить, ехать/ездить pairs. The map keeps them at A2 *(judgement)*: A1 already carries
+    the script track and the case chunks, and the A1 past meets perfectives only as chunks.
+    Check against the published Elementary standard; if adopted, re-level with a note.
+13. **Participle recognition at B2, later than TRKI First (B1)** (review A5). As I know it [I],
+    TRKI-1 expects recognition of participles, short passive participles and verbal adverbs in
+    reading. The map keeps `active-participles`, `passive-participles` and `verbal-adverbs` at B2
+    *(judgement, frequency first)*; the short past passive of signs (the "closed" type) is
+    recognised at B1 inside `short-form-adjectives`.
 
 ---
 
@@ -767,28 +803,28 @@ The bundle is loaded by language code (`lingala-pilot.md` §2.1).
 ### A1 (67 concepts)
 
 ```concepts
-script-cyrillic-overview | How Cyrillic works | grammar | A1 | - | cando.a1.reading | 33 letters in upper and lower case, read left to right; one letter is mostly one sound, so decoding is learnable in days; sound first, then shape; which letters are traced
-script-letters-familiar | Letters that match: А, О, Е, Т, К, М | grammar | A1 | script-cyrillic-overview | cando.a1.reading | The six frequent letters whose print shapes and sounds are close to Latin; Е says ye at the start of a word and after a vowel, e after a consonant (which it softens)
+script-cyrillic-overview | How Cyrillic works | grammar | A1 | - | cando.a1.reading | 33 letters in upper and lower case, read left to right; one letter is mostly one sound, so decoding is learnable in days; sound first, then shape; which letters are traced; recognition only
+script-letters-familiar | Letters that match: А, О, Е, Т, К, М | grammar | A1 | script-cyrillic-overview | cando.a1.reading | The six frequent letters whose print shapes and sounds are close to Latin; Е says ye at the start of a word and after a vowel, e after a consonant (which it usually softens); after ж, ш, ц the consonant stays hard, and in many loanwords the consonant before е stays hard (learnt per word, shown on tap)
 script-letters-false-friends | False friends: Н, С, В, Р, У, Х | grammar | A1 | script-letters-familiar | cando.a1.reading | Frequent letters that look Latin but sound different (n, s, v, r, u, kh); the main confusability set, traced and drilled in contrast pairs
 script-letters-new-frequent | New shapes: И, Л, Д, П, Я, Б, З, Г, Й | grammar | A1 | script-letters-false-friends | cando.a1.reading | The frequent letters with new shapes, in frequency order; И versus Й (short i), and the print variants of Д and Л
-script-vowel-letter-pairs | Vowel letter pairs: А/Я, У/Ю, Э/Е, О/Ё, Ы/И | grammar | A1 | script-letters-new-frequent | cando.a1.reading, cando.a1.phonology | The second letter of each pair marks a soft consonant before it, or adds a y-sound at the start of a word and after a vowel; the key to reading Russian aloud
+script-vowel-letter-pairs | Vowel letter pairs: А/Я, У/Ю, Э/Е, О/Ё, Ы/И | grammar | A1 | script-letters-new-frequent | cando.a1.reading, cando.a1.phonology | The second letter of each pair marks a soft consonant before it, or adds a y-sound at the start of a word and after a vowel; the key to reading Russian aloud. This concept introduces the shapes and sounds of Ю, Ё, Ы and Э as members of their pairs. Exceptions: е after ж, ш, ц is read with a hard consonant, and in many loans the consonant before е stays hard
 script-hushing-letters | Ж, Ш, Щ, Ч, Ц | grammar | A1 | script-letters-new-frequent | cando.a1.reading | The hushing and affricate letters, their confusable shapes (Ш and Щ, Ц and Щ by their tails), and the spelling rules after them (и, а, у written after ж, ш, ч, щ)
-script-signs-and-rare-letters | Ь, Ъ, Ы, Э, Ф, Ю | grammar | A1 | script-vowel-letter-pairs | cando.a1.reading | The soft sign (softens the consonant before it), the rare hard sign (separates), Ы as its own vowel letter, Э at the start of words and in loans, Ф mostly in loans
-script-yo-and-stress-marks | ё written as е; stress marks | grammar | A1 | script-vowel-letter-pairs | cando.a1.reading | Ordinary Russian text writes ё as е and never marks stress; Okiri's learner text prints ё and stress marks, which fade with mastery (script-track policy below)
+script-signs-and-rare-letters | Signs and less frequent letters: Ь, Ъ, Ф; Ы and Э in use | grammar | A1 | script-vowel-letter-pairs | cando.a1.reading | Signs and less frequent letters: the soft sign Ь (softens the consonant before it; frequent, about 2.3% of letters), the rare hard sign Ъ (separates), Ф mostly in loans, and Ы (frequent, about 2.1%) and Э (word-initial and in loans) in use after their introduction in the vowel pairs
+script-yo-and-stress-marks | ё written as е; stress marks | grammar | A1 | script-vowel-letter-pairs | cando.a1.reading | Ordinary Russian text writes ё as е and never marks stress; Okiri's learner text always prints ё, and prints stress marks that fade with mastery (script-track policy below)
 script-italic-and-handwritten-forms | Italic and handwritten letter shapes | grammar | A1 | script-signs-and-rare-letters | cando.a1.reading | Recognising italic print and handwriting where shapes change (italic т looks like m, и like u, д like g, п like n), as on signs, menus, cards and captions; recognition only
 script-capitals-and-punctuation | Capitals and punctuation | grammar | A1 | script-cyrillic-overview | cando.a1.writing | Days, months, nationalities and languages in lower case; polite Вы capitalised in letters to one person; guillemets for quotes; a dash between two nouns where English has "is"
 script-typing-cyrillic | Typing in Cyrillic | grammar | A1 | script-signs-and-rare-letters | cando.a1.writing, cando.a1.online | The standard Russian keyboard and a phonetic layout, autocorrect, typing е for ё, and why romanised typing is accepted only as a bridge
-script-loanwords-and-names | Reading loanwords, brands and names | vocabulary | A1 | script-letters-new-frequent | cando.a1.reading, cando.a1.vocabulary | Sound-first decoding of international words, city names, brands and menu items: the fastest early wins in reading
-zero-copula-and-eto | No "to be" in the present; это | grammar | A1 | - | cando.a1.grammar, cando.a1.speaking | The present of быть is not said; это for "this is" and "these are"; есть only for existence and emphasis
-noun-gender-by-ending | Noun gender by ending | grammar | A1 | script-vowel-letter-pairs | cando.a1.grammar, cando.a1.vocabulary | Masculine in a consonant or й, feminine in -а or -я, neuter in -о or -е; -ь nouns learnt one by one; nouns for men in -а are masculine
-personal-pronouns | Personal pronouns | grammar | A1 | - | cando.a1.grammar, cando.a1.speaking | я, ты, он, она, оно, мы, вы, они; он and она also stand for things by their gender
+script-loanwords-and-names | Reading loanwords, brands and names | vocabulary | A1 | script-letters-new-frequent | cando.a1.reading, cando.a1.vocabulary | Sound-first decoding of international words, city names, brands and menu items: the fastest early wins in reading; each entry carries its stress and a flag where the consonant before е stays hard
+zero-copula-and-eto | No "to be" in the present; это | grammar | A1 | script-letters-new-frequent | cando.a1.grammar, cando.a1.speaking | The present of быть is not said; это for "this is" and "these are"; есть only for existence and emphasis
+noun-gender-by-ending | Noun gender by ending | grammar | A1 | script-vowel-letter-pairs | cando.a1.grammar, cando.a1.vocabulary | Masculine in a consonant or й, feminine in -а or -я, neuter in -о, -е or -ё; -ь nouns learnt one by one; nouns for men in -а are masculine; the few -мя nouns (name, time) are neuter, learnt as chunks
+personal-pronouns | Personal pronouns | grammar | A1 | script-letters-new-frequent | cando.a1.grammar, cando.a1.speaking | я, ты, он, она, оно, мы, вы, они; он and она also stand for things by their gender
 present-tense-conjugations | Present tense: the two conjugations | grammar | A1 | personal-pronouns | cando.a1.grammar, cando.a1.speaking | First conjugation (-ешь) and second (-ишь), the most frequent verbs of each, the infinitive in -ть; one present for both simple and progressive meanings
 irregular-frequent-verbs | The most frequent irregular verbs | grammar | A1 | present-tense-conjugations | cando.a1.grammar | хотеть, мочь, есть, жить, давать, идти, ехать learnt as forms, with their stress
 want-can-need | Wanting, being able, needing | grammar | A1 | irregular-frequent-verbs | cando.a1.grammar, cando.a1.interaction | хочу and могу with an infinitive; мне надо and мне нужно as dative chunks before the dative is taught
 nravitsya-construction | мне нравится and люблю | grammar | A1 | personal-pronouns | cando.a1.speaking | Liking with the person in the dative and the thing liked as subject; the dative pronouns as chunks; люблю for strong liking and for activities
 possession-u-menya-est | у меня есть | grammar | A1 | personal-pronouns | cando.a1.speaking, cando.a1.grammar | Having expressed as "at me there is", with у and the pronoun forms меня, тебя, него, неё as chunks; есть dropped when the thing, not its existence, matters
 genitive-after-net-and-u | Genitive with нет and у | grammar | A1 | possession-u-menya-est, noun-gender-by-ending | cando.a1.grammar | у plus genitive for "at someone's" and "have", нет plus genitive for absence; singular endings -а/-я and -ы/-и
-prepositional-location | Prepositional case for place | grammar | A1 | noun-gender-by-ending | cando.a1.grammar, cando.a1.mediation | в and на with -е for where; which places take на (work, street, events); stressed -у locatives as chunks
+prepositional-location | Prepositional case for place | grammar | A1 | noun-gender-by-ending | cando.a1.grammar, cando.a1.mediation | в and на with -е for where (-и for feminine nouns in -ь and for nouns in -ия, -ие); which places take на (work, street, events); stressed -у locatives as chunks
 accusative-objects | Accusative for objects and destinations | grammar | A1 | noun-gender-by-ending | cando.a1.grammar | Feminine -у/-ю; inanimate masculine and neuter unchanged; в and на with the accusative for where to; animate masculine at A2
 possessives-moy-tvoy | Possessives | grammar | A1 | noun-gender-by-ending | cando.a1.speaking, cando.a1.grammar | мой, твой, наш, ваш agree with the thing owned; его, её, их never change
 adjective-agreement-nominative | Adjective agreement in the nominative | grammar | A1 | noun-gender-by-ending | cando.a1.grammar, cando.a1.writing | -ый/-ой/-ий, -ая, -ое, -ые; stressed -ой; the spelling rule after к, г, х and the hushing letters
@@ -796,11 +832,11 @@ nominative-plural | Nominative plural | grammar | A1 | noun-gender-by-ending, sc
 demonstratives-etot-tot | этот and тот | grammar | A1 | adjective-agreement-nominative, zero-copula-and-eto | cando.a1.grammar | этот, эта, это, эти agreeing with the noun, kept apart from the invariable это of "this is"
 negation-ne-and-net | Negation: не and нет | grammar | A1 | present-tense-conjugations | cando.a1.grammar, cando.a1.interaction | не before the word it negates; нет as "no" and as "there isn't"; double negatives (никто не, ничего не) as chunks
 questions-and-question-words | Questions and question words | grammar | A1 | personal-pronouns | cando.a1.interaction, cando.a1.grammar | кто, что, где, куда, откуда, когда, как, почему, сколько; yes/no questions keep statement word order and rely on intonation
-past-tense-by-gender | Past tense | grammar | A1 | present-tense-conjugations | cando.a1.speaking, cando.a1.online | -л, -ла, -ло, -ли agree with the subject's gender and number, not person, so a woman says я была; был, была, были
+past-tense-by-gender | Past tense | grammar | A1 | present-tense-conjugations | cando.a1.speaking, cando.a1.online | -л, -ла, -ло, -ли agree with the subject's gender and number, not person, so the feminine -ла goes with я when a woman speaks; был, была, были; the frequent perfective past forms (said, understood, bought, went) met as chunks, aspect named at A2
 verbs-of-going-basic | Going now: идти and ехать | grammar | A1 | irregular-frequent-verbs | cando.a1.speaking, cando.a1.interaction | On foot versus by vehicle, in the present and as "let's go" chunks; the habitual pair and round trips wait for A2
-numbers-with-nouns | Numbers with nouns | grammar | A1 | genitive-after-net-and-u | cando.a1.listening, cando.a1.mediation | 1 with the nominative, 2–4 with the genitive singular, 5 and up with the genitive plural, as chunks with рубль, год, час and минута; сколько стоит
+numbers-with-nouns | Numbers with nouns | grammar | A1 | genitive-after-net-and-u | cando.a1.listening, cando.a1.mediation | 1, and compounds ending in 1 except 11, with the nominative singular; 2–4, and compounds ending in 2–4 except 12–14, with the genitive singular; 5–20, the tens and the rest with the genitive plural; as chunks with рубль, год, час and минута; сколько стоит
 imperative-chunks | Polite imperative chunks | grammar | A1 | present-tense-conjugations | cando.a1.listening, cando.a1.interaction | дайте, скажите, покажите, извините, подождите and their ты forms as fixed requests; the full imperative at A2
-conjunctions-i-a-no | и, а and но | grammar | A1 | - | cando.a1.writing | и to add, а to contrast or shift the topic (often where English has "and" or "while"), но for "but"
+conjunctions-i-a-no | и, а and но | grammar | A1 | script-letters-new-frequent | cando.a1.writing | и to add, а to contrast or shift the topic (often where English has "and" or "while"), но for "but"
 everyday-vocab | Everyday words | vocabulary | A1 | noun-gender-by-ending | cando.a1.vocabulary, cando.a1.listening | Core words for people, things and daily life, each noun with its gender and each word with its stress
 numbers-time | Numbers, prices and time | vocabulary | A1 | numbers-with-nouns | cando.a1.listening, cando.a1.mediation | Numbers, prices in roubles and other currencies, phone numbers, the 24-hour clock and spoken clock times; ordinals for dates at A2
 family-vocab | Family | vocabulary | A1 | noun-gender-by-ending | cando.a1.speaking, cando.a1.vocabulary | Family members, the everyday forms of mum, dad, grandma and grandad, marital status and ages
@@ -816,24 +852,24 @@ jobs-vocab | Jobs | vocabulary | A1 | noun-gender-by-ending | cando.a1.speaking,
 days-months-seasons | Days, months and seasons | vocabulary | A1 | script-capitals-and-punctuation | cando.a1.vocabulary, cando.a1.writing | Days, months and seasons, in lower case; в with days and months as chunks
 common-adjectives | Common adjectives | vocabulary | A1 | adjective-agreement-nominative | cando.a1.vocabulary, cando.a1.speaking | Frequent adjectives in agreeing long forms
 common-verbs | Common verbs | vocabulary | A1 | present-tense-conjugations | cando.a1.vocabulary | The most frequent verbs, each with its conjugation and stress, imperfective first
-hard-and-soft-consonants | Hard and soft consonants | pronunciation | A1 | script-vowel-letter-pairs | cando.a1.phonology, cando.a1.listening | Most consonants come in plain and palatalised pairs that tell words apart; ж, ш, ц always hard, ч, щ, й always soft
+hard-and-soft-consonants | Hard and soft consonants | pronunciation | A1 | script-vowel-letter-pairs | cando.a1.phonology, cando.a1.listening | Most consonants come in velarised (hard) and palatalised (soft) pairs that tell words apart, audibly in the dark hard л versus soft ль; ж, ш, ц always hard, ч, щ, й always soft
 mobile-word-stress | Free and mobile stress | pronunciation | A1 | - | cando.a1.phonology | Stress can fall on any syllable and can move between a word's forms; each word is learnt with its stress, shown by stress marks at first
-vowel-reduction | Vowel reduction (akanye, ikanye) | pronunciation | A1 | mobile-word-stress | cando.a1.phonology, cando.a1.listening | Unstressed о sounds like а; unstressed е and я sound like и after soft consonants; spelling does not change, so stress decides the sound
+vowel-reduction | Vowel reduction (akanye, ikanye) | pronunciation | A1 | mobile-word-stress | cando.a1.phonology, cando.a1.listening | Unstressed о and а merge (akanye: a-like just before the stress, a weak schwa elsewhere); before the stress, after soft consonants, е and я move towards и (ikanye); after ж, ш, ц unstressed е and а move towards ы; in unstressed endings я and а are a weak schwa; spelling does not change, so stress decides the sound
 the-y-vowel | The vowel ы | pronunciation | A1 | script-signs-and-rare-letters | cando.a1.phonology | A central unrounded vowel; ы versus и signals a hard versus a soft consonant before it
-devoicing-and-assimilation | Final devoicing and voicing assimilation | pronunciation | A1 | - | cando.a1.phonology | Voiced consonants devoice at the end of a word and before voiceless ones; voiceless ones voice before voiced ones (not before в)
+devoicing-and-assimilation | Final devoicing and voicing assimilation | pronunciation | A1 | - | cando.a1.phonology | Voiced obstruents devoice at the end of a word and before voiceless obstruents; voiceless obstruents voice only before the voiced obstruents б, г, д, ж, з, never before в or the sonorants м, н, л, р, й
 hushing-sounds | Hushing sounds and ц | pronunciation | A1 | script-hushing-letters | cando.a1.phonology | Hard ш and ж, long soft щ, soft ч and hard ц
 rolled-r | The Russian r | pronunciation | A1 | - | cando.a1.phonology | Tapped or trilled r, hard and soft; a clear tap is accepted, and an English or French r is feedback, not a fail
 alphabet-and-spelling-aloud | Spelling aloud | pronunciation | A1 | script-signs-and-rare-letters | cando.a1.writing, cando.a1.phonology | Russian letter names, spelling a name or address aloud, and Latin letters said the Russian way in emails and brands
-question-intonation | Question intonation | pronunciation | A1 | questions-and-question-words | cando.a1.phonology, cando.a1.interaction | A yes/no question has the words of a statement; a sharp rise on the questioned word (IK-3) is the only marker; question-word questions fall (IK-2)
-introducing-yourself | Introducing yourself | phrasing | A1 | zero-copula-and-eto, questions-and-question-words, greetings-politeness, ty-vs-vy | cando.a1.speaking, cando.a1.interaction | Name with меня зовут, origin, city, age with the dative, job and languages, asking the same back
+question-intonation | Question intonation | pronunciation | A1 | questions-and-question-words | cando.a1.phonology, cando.a1.interaction | A yes/no question without a particle has the words of a statement, and a sharp rise on the questioned word (IK-3) is its only marker; ли, разве and tags come later; question-word questions fall (IK-2)
+introducing-yourself | Introducing yourself | phrasing | A1 | zero-copula-and-eto, questions-and-question-words, greetings-politeness, ty-vs-vy, numbers-with-nouns, jobs-vocab | cando.a1.speaking, cando.a1.interaction | Name with меня зовут, origin, city, age with the dative, job and languages, asking the same back; each case frame is a fixed chunk at A1
 likes-and-dislikes | Likes and dislikes | phrasing | A1 | nravitsya-construction | cando.a1.speaking, cando.a1.online | Saying what you like and dislike with нравится, люблю and не очень
-everyday-transactions | Shops, cafés and kiosks | phrasing | A1 | numbers-with-nouns, want-can-need, imperative-chunks | cando.a1.interaction, cando.a1.listening | Ordering, asking prices, buying and paying in a shop, café or kiosk, with дайте and можно
+everyday-transactions | Shops, cafés and kiosks | phrasing | A1 | numbers-with-nouns, want-can-need, imperative-chunks, accusative-objects | cando.a1.interaction, cando.a1.listening | Ordering, asking prices, buying and paying in a shop, café or kiosk, with дайте and можно
 simple-online-posts | Simple posts and online forms | phrasing | A1 | past-tense-by-gender, likes-and-dislikes, script-typing-cyrillic | cando.a1.online, cando.a1.writing | Short posts about what you did or liked, reacting to posts, and the field labels of forms (name, surname, patronymic, date of birth)
 relaying-simple-information | Passing on simple information | phrasing | A1 | numbers-time, prepositional-location | cando.a1.mediation, cando.a1.reading | Passing on a name, number, price, time or place from a sign, message or another person
 short-reactions | Short reactions and backchannels | phrasing | A1 | - | cando.a1.interaction, cando.a1.listening | The tiny words natives use constantly: agreement and listening sounds, давай as "OK" and "bye", ладно, понятно, ну
 greetings-politeness | Greetings and politeness | register | A1 | - | cando.a1.interaction, cando.a1.listening | Greetings by formality and time of day, привет and пока, thanks and simple apologies, and the clipped spoken hello heard everywhere
 ty-vs-vy | ты versus вы | register | A1 | personal-pronouns | cando.a1.interaction, cando.a1.grammar | вы for one person you don't know, an older person or at work, and for more than one person; ты for friends, family, children; the move to ты is offered, not assumed
-everyday-spoken-forms | Everyday spoken forms (recognition) | register | A1 | greetings-politeness | cando.a1.listening | Reduced spoken forms heard from the first clip (now, hello, what, thousand, at all): recognised at A1, used in chat from A2; the written form is always shown beside them
+everyday-spoken-forms | Everyday spoken forms (recognition) | register | A1 | greetings-politeness | cando.a1.listening | Reduced spoken forms heard from the first clip (now, hello, what, thousand, at all), always shown beside the written form; accepted in chat from A2, except the marked colloquial "what" (recognition); recognition only
 ```
 
 ### A2 (52 concepts)
@@ -849,13 +885,13 @@ accusative-animate | The animate accusative | grammar | A2 | accusative-objects,
 prepositional-full | Prepositional: plurals and о | grammar | A2 | prepositional-location | cando.a2.grammar | Plural -ах/-ях, the -ии ending, о plus prepositional for "about"
 pronouns-all-cases | Pronouns in all cases | grammar | A2 | dative-case, instrumental-case | cando.a2.grammar | The full case forms of the personal pronouns and the н- forms after prepositions
 adjective-endings-common-cases | Adjective endings in the common cases | grammar | A2 | adjective-agreement-nominative, accusative-animate, prepositional-full | cando.a2.grammar | Adjectives and possessives in the accusative and prepositional, before the full table at B1
-reflexive-sya-verbs | -ся verbs | grammar | A2 | present-tense-conjugations | cando.a2.grammar, cando.a2.speaking | Reflexive and reciprocal -ся/-сь, and frequent verbs that only exist with -ся (fear, laugh, study, meet)
+reflexive-sya-verbs | -ся verbs | grammar | A2 | present-tense-conjugations | cando.a2.grammar, cando.a2.speaking | Reflexive and reciprocal -ся/-сь; verbs that only exist with -ся (fear, laugh, smile) and pairs where -ся changes the meaning (study/teach, meet/meet with)
 motion-verbs-uni-multi | Motion verbs: one way versus round trips | grammar | A2 | verbs-of-going-basic, aspect-pairs-intro | cando.a2.speaking, cando.a2.grammar | идти/ходить, ехать/ездить and a few more pairs: one trip in progress versus habits and round trips in the past
 po-motion-verbs | Setting off: пойти, поехать | grammar | A2 | motion-verbs-uni-multi | cando.a2.interaction | Perfective motion verbs with по- for setting off and for plans; the "let's go" forms
 full-imperative | The imperative | grammar | A2 | imperative-chunks, aspect-pairs-intro | cando.a2.interaction | -й, -и, -ь forms; давай and давайте plus perfective for "let's"
 consonant-alternations | Stem alternations in verbs | grammar | A2 | present-tense-conjugations | cando.a2.grammar | Alternations in the first person or throughout (с–ш, д–ж, б–бл), and -овать verbs with -у- in the present
 comparatives | Comparatives and superlatives | grammar | A2 | adjective-agreement-nominative | cando.a2.grammar | -ее, the frequent irregular comparatives, чем, and самый
-short-adjective-chunks | Short adjectives as chunks | grammar | A2 | adjective-agreement-nominative | cando.a2.speaking | рад, должен, готов, занят, прав, нужен, согласен agreeing with the subject
+short-adjective-chunks | Short adjectives as chunks | grammar | A2 | adjective-agreement-nominative | cando.a2.speaking | рад, должен, готов, занят, прав, нужен, согласен agreeing with the subject; нужен agrees with the thing needed while the person is in the dative (like нравится), in contrast with надо/нужно + infinitive
 time-expressions | Time expressions with cases | grammar | A2 | numbers-with-nouns, prepositional-full, genitive-uses | cando.a2.grammar, cando.a2.listening | в with the accusative for days and clock times, в with the prepositional for months, через and назад, parts of the day as adverbs
 dates-and-ordinals | Dates and ordinals | grammar | A2 | genitive-uses, adjective-agreement-nominative | cando.a2.writing | Ordinal numbers, dates with the genitive month, years with в and the prepositional
 svoy-reflexive-possessive | свой | grammar | A2 | possessives-moy-tvoy | cando.a2.grammar | The reflexive possessive for something the subject owns, and the meaning change when его is used instead
@@ -879,7 +915,7 @@ nature-and-animals-vocab | Nature and animals | vocabulary | A2 | nominative-plu
 everyday-diminutives | Everyday diminutives | vocabulary | A2 | noun-gender-by-ending | cando.a2.vocabulary, cando.a2.listening | The small and friendly forms heard all day in shops and families (a minute, tea, a bag), what they signal, and that they are not baby talk
 confusable-verb-sets | Verbs that split one English verb | vocabulary | A2 | common-verbs, reflexive-sya-verbs | cando.a2.vocabulary, cando.a2.speaking | Sets learners confuse, each with its government: учить, учиться, изучать, заниматься (study); знать, уметь, мочь (know, can); говорить, сказать, разговаривать (say, talk); спрашивать and просить (ask)
 consonant-clusters | Consonant clusters | pronunciation | A2 | devoicing-and-assimilation | cando.a2.phonology | Long initial and final clusters said without inserted vowels; silent letters in a few frequent clusters
-spelling-pronunciation-exceptions | Spelling exceptions in frequent words | pronunciation | A2 | vowel-reduction | cando.a2.phonology, cando.a2.reading | г said as в in -ого/-его, что and конечно with ш, сегодня; other frequent words not said as spelt
+spelling-pronunciation-exceptions | Spelling exceptions in frequent words | pronunciation | A2 | vowel-reduction | cando.a2.phonology, cando.a2.reading | г said as в in -ого/-его and сегодня; что and the -чн- words (конечно and a short list) with ш; -тся/-ться as one long ц; сч, зч, жч as long щ; silent letters in -лнц-, -рдц-, -вств-, -стн-; long consonants at prefix joins and in double letters; loanwords with a hard consonant before е
 intonation-constructions | The basic intonation patterns | pronunciation | A2 | question-intonation | cando.a2.phonology, cando.a2.listening | Statement fall (IK-1), question-word fall (IK-2), yes/no rise (IK-3) and the "and what about…?" rise (IK-4)
 everyday-connectors | Everyday connectors | phrasing | A2 | basic-subordination | cando.a2.writing, cando.a2.speaking | и, а, но, потому что, поэтому, тоже, ещё and потом to join simple sentences
 invitations-and-arrangements | Invitations and arrangements | phrasing | A2 | full-imperative, perfective-future, time-expressions | cando.a2.interaction, cando.a2.online | Inviting with давай, accepting, declining with a reason, suggesting a time and place
@@ -919,7 +955,7 @@ modal-words-certainty | Parenthetical words of certainty | grammar | B1 | want-c
 superlative-and-equality | Superlatives, equality and degree | grammar | B1 | comparatives, adjective-declension-full | cando.b1.grammar | такой же… как and так же… как for equality; the comparative with a genitive instead of чем; на with the accusative for the difference; всё and как можно with a comparative; the bookish superlative in -ейший/-айший and наи- for recognition
 correlative-conjunctions | Paired conjunctions | grammar | B1 | everyday-connectors, negative-pronouns | cando.b1.writing, cando.b1.speaking | или… или, либо… либо, ни… ни (with не on the verb), не только… но и, как… так и, то… то, and зато for "but on the other hand"
 work-and-study-vocab | Work and study | vocabulary | B1 | jobs-vocab | cando.b1.vocabulary, cando.b1.speaking | Jobs, workplaces, applications, schools and universities, exams and grades
-technology-internet-vocab | Technology and the internet | vocabulary | B1 | everyday-vocab | cando.b1.vocabulary, cando.b1.online | Devices, apps, messengers and online services, with the English loans and their Russian gender
+technology-internet-vocab | Technology and the internet | vocabulary | B1 | everyday-vocab | cando.b1.vocabulary, cando.b1.online | Devices, apps, messengers and online services, with the English loans, their Russian gender and a flag where the consonant before е stays hard
 housing-vocab | Housing | vocabulary | B1 | home-vocab | cando.b1.vocabulary, cando.b1.reading | Renting, flats, buildings, utilities and neighbours
 everyday-admin-vocab | Everyday admin | vocabulary | B1 | everyday-vocab | cando.b1.vocabulary, cando.b1.reading | Documents, registration, banks, forms and official letters
 false-friends | False friends | vocabulary | B1 | everyday-vocab | cando.b1.vocabulary | Words that look like words in the learner's language but differ in meaning, keyed by native language
@@ -947,9 +983,9 @@ spoken-vs-written-russian | Spoken versus written Russian | register | B1 | ever
 ### B2 (36 concepts)
 
 ```concepts
-active-participles | Active participles | grammar | B2 | relative-kotoryy, aspect-in-context | cando.b2.reading, cando.b2.grammar | -ущий/-ющий and -вший forms as compact relative clauses in news and writing; recognised first, then used
+active-participles | Active participles | grammar | B2 | relative-kotoryy, aspect-in-context | cando.b2.reading, cando.b2.grammar | -ущий/-ющий, -ащий/-ящий and -вший/-ший forms as compact relative clauses in news and writing; recognised first, then used
 passive-participles | Passive participles and the short passive | grammar | B2 | active-participles, short-form-adjectives | cando.b2.grammar | -емый/-имый and -нный/-тый forms, and short passive participles for results on signs and in news
-verbal-adverbs | Verbal adverbs | grammar | B2 | aspect-in-context | cando.b2.grammar, cando.b2.writing | -я/-а for simultaneous and -в/-вши for prior actions, and the same-subject rule
+verbal-adverbs | Verbal adverbs | grammar | B2 | aspect-in-context | cando.b2.grammar, cando.b2.writing | Imperfective -я/-а for simultaneous actions; perfective -в/-вши/-ши, and -я on some prefixed verbs (the "having come/entered" type), for prior actions; the same-subject rule
 three-passives | The three ways to say a passive | grammar | B2 | sya-passive, passive-participles | cando.b2.grammar | -ся verbs, short participles and the subjectless third-person plural, and when each is natural
 aspect-nuances | Aspect nuances | grammar | B2 | aspect-in-context | cando.b2.grammar | The general-factual imperfective, the annulled result, and aspect with modal words
 impersonal-infinitive-sentences | Impersonal and infinitive sentences | grammar | B2 | impersonal-states, aspect-in-context | cando.b2.grammar | Dative plus infinitive for "what am I to do", не plus infinitive for impossibility, impersonal verbs of state and accident
@@ -1020,7 +1056,7 @@ mixed-speech-and-code-switching | Mixed speech and code-switching (recognition) 
 ### C2 (17 concepts)
 
 ```concepts
-older-and-church-slavonic-forms | Older, Church Slavonic and pre-1918 forms | grammar | C2 | participial-phrases-in-writing | cando.c2.reading | Recognising older forms in literature, religious and fixed expressions, and the pre-1918 spelling in old books and retro branding
+older-and-church-slavonic-forms | Older, Church Slavonic and pre-1918 forms | grammar | C2 | participial-phrases-in-writing | cando.c2.reading | Recognising older forms in literature, religious and fixed expressions, and the pre-1918 spelling in old books and retro branding; recognition only
 stylistic-word-order | Stylistic word order | grammar | C2 | emphatic-word-order, aspect-stylistics | cando.c2.writing, cando.c2.grammar | Marked orders for rhythm and emphasis across long sentences
 orthography-and-norm-variants | Spelling norms and variants | grammar | C2 | punctuation-complex-sentences | cando.c2.writing | Norms and disputed points of spelling and stress, ё in careful text, and the dictionaries that settle them
 connotation-and-nuance | Connotation and nuance | vocabulary | C2 | synonym-precision | cando.c2.vocabulary | The connotations of near-synonyms, including historically loaded words

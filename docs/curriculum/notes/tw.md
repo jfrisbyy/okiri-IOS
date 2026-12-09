@@ -3,7 +3,15 @@
 **Status:** author draft for session 8 (languages B), 9 December 2026. Written by Claude to the
 standard in `docs/curriculum/notes/README.md`. **AI only:** no native speaker or Akan linguist
 has reviewed the map or these notes, and none is assumed or promised. Two independent AI
-reviewer passes follow in `docs/curriculum/reviews/tw.md` (resolver's file, not yet written).
+reviewer passes follow in `docs/curriculum/reviews/tw.md`, with the resolver's decisions.
+
+**Resolver revision (9 Dec 2026, session 8).** The resolver applied the accepted findings of
+both AI reviewers (A1–A16, B1–B14; decisions in `docs/curriculum/reviews/tw.md`). Map: 2
+concepts added (`noun-possession-associative` A1, `past-state-na` A2), `grammatical-tone`
+re-levelled B1 → A2, several descriptions corrected; **205 concepts**, `validate.py` OK. Notes:
+one block per id (205), corrected [V] claims (MasakhaPOS, ranks), D6 mastery convention,
+vocabulary size targets, AI-only wording throughout. Every Twi analysis the resolver added is
+[I].
 
 **Variety taught (from the map):** Asante Twi as spoken in Kumasi and in Twi media, written in
 the 1978 Unified Akan Orthography with the Asante spellings native writers use today (final -ɛ
@@ -22,14 +30,21 @@ with English words is taught as real usage: accepted, never required
   normalisation; coverage, look-alike characters, Fante markers and English words [V computed];
 - the WAXAL `aka_asr` train split (six parquet shards), downloaded and counted the same way for
   the rank bands in §4.5 [V computed; figures in §4.5];
-- the MasakhaPOS README (POS data "CC-BY-4.0-NC", code Apache 2.0; Twi is not among its
-  annotated languages by the README's own text) [V];
+- the MasakhaPOS README (POS data "CC-BY-4.0-NC", code Apache 2.0) [V]. *Correction by the
+  resolver:* the README has no language list, so it cannot show whether Twi is covered; the
+  repository does have a Twi split, `data/twi/train.txt` (HTTP 200, 24,242 lines of token/UPOS
+  pairs), opened by the resolver on 9 Dec 2026 [V];
 - the Common Voice 17.0 Hugging Face record: "Effective October 2025, Mozilla Common Voice
   datasets are now exclusively available through Mozilla Data Collective" [V].
 
 **Evidence tags** as in the standard: [V] opened today (URL in §6); [V computed] counted today
 from a named file; [V-doc] from another Okiri document (named); [I] my own knowledge, unchecked;
-*(judgement)* a placement or policy choice. **Every grammar, usage, tone and error claim in §2
+*(judgement)* a placement or policy choice. **[V-att X via map]**: the spelling is attested
+per the map's [V-att] tag (WAX = WAXAL `twi_tts` test transcripts, not the `aka_asr` corpus
+counted here; AKN = akannews.com; FW2 = FineWeb-2 `twi_Latn`); the gloss is [I]. Source codes
+AGY (Agyekum 2006, 2010), OBENG (Obeng 2003), YANK95 (Yankah 1995), OSAM, DOL88, FSI63 and
+the others are the map's reference codes; full references in §6 and the map's Sources.
+**Every grammar, usage, tone and error claim in §2
 and §3 is [I]** unless tagged otherwise: the reference grammars (Christaller, Dolphyne,
 Schachter and Fromkin, Osam, Boadi, Saah, Agyekum, Obeng, Yankah, the FSI *Twi Basic Course*)
 were not opened in this pass. Twi forms below are morphemes, particles, function words, single
@@ -39,7 +54,8 @@ citation forms and fixed greeting formulas, used as labels; **there are no examp
 **Map revision made in this pass:** 8 concepts added, 1 re-levelled, 5 re-described, invented
 example sentences removed from the map's example cells, none renamed or removed; the map now
 has **203 concepts** (was 195) and passes `validate.py`
-[V computed: `python3 docs/curriculum/validate.py docs/curriculum/tw.md`, 9 Dec 2026].
+[V computed: `python3 docs/curriculum/validate.py docs/curriculum/tw.md`, 9 Dec 2026]. After
+the resolver pass: **205 concepts** (53/46/38/29/23/16), `validate.py` OK [V computed].
 
 ---
 
@@ -51,18 +67,18 @@ Checklist from `notes/README.md` §5. "Added" marks a concept added to the map i
 
 | # | Area | Covered by | Notes |
 |---|---|---|---|
-| G1 | Identity, description, existence, location | `copula-ye`, `copula-wo-location-having`, `copula-de-names`, `equative-ne`, `locative-postpositions`, added: `posture-verbs-location` | Twi splits "be" four ways (*yɛ*, *wɔ*, *de*, *ne*) and often locates with a posture verb (*gyina*, *si*, *te*, *hyɛ*), which are among the 30 most frequent words in the WAXAL Akan test transcripts [V computed]. Existence is *wɔ* with *hɔ*, inside `copula-wo-location-having`. |
-| G2 | Nominal marking | `noun-plural-prefixes`, `definite-no-indefinite-bi`, `adjectives-after-noun`, `adjective-plural-agreement`, `counting-people-forms` | No grammatical gender, no case, no live noun-class agreement; the old Niger-Congo class prefixes survive only as plural prefix pairs [I]. No classifiers; people have their own counting forms. Definiteness by *no*, specificity by *bi*. |
-| G3 | Pronouns, pro-drop | `subject-pronoun-prefixes`, `independent-pronouns`, `object-pronouns`, `possessive-pronouns`, `possessive-dea`, `demonstratives-yi-saa`, `reflexive-ho` (re-described: reciprocal), `indefinite-pronouns-tw` (added) | Subject is a verb prefix, so a full pronoun is emphatic; inanimate third-person objects are usually dropped [I]. |
+| G1 | Identity, description, existence, location | `copula-ye`, `copula-wo-location-having`, `copula-de-names`, `equative-ne`, `locative-postpositions`, added: `posture-verbs-location` | Twi splits "be" four ways (*yɛ*, *wɔ*, *de*, *ne*) and often locates with a posture verb [I]. *gyina*, *si*, *te* and *hyɛ* are top-30 word forms in the WAXAL Akan test transcripts [V computed]; senses are not disambiguated (*te* is also "hear" and the *te sɛ* of comparison) and the corpus is picture description, which inflates location talk. Existence is *wɔ* with *hɔ*, inside `copula-wo-location-having`. |
+| G2 | Nominal marking | `noun-plural-prefixes`, `definite-no-indefinite-bi`, `adjectives-after-noun`, `adjective-plural-agreement`, `counting-people-forms`, added (resolver): `noun-possession-associative` | No grammatical gender, no case, no live noun-class agreement; the old Niger-Congo class prefixes survive only as plural prefix pairs [I]. No classifiers; people have their own counting forms. Definiteness by *no*, specificity by *bi*. |
+| G3 | Pronouns, pro-drop | `subject-pronoun-prefixes`, `independent-pronouns`, `object-pronouns`, `possessive-pronouns`, `possessive-dea`, `demonstratives-yi-saa`, `reflexive-ho` (re-described: reciprocal), `indefinite-pronouns-tw` (added), `noun-possession-associative` (added by the resolver: possession between two nouns) | Subject is a verb prefix, so a full pronoun is emphatic; inanimate third-person objects are usually dropped, and *ɛno* (not *ɔno*) stands for a thing [I]. |
 | G4 | Verb agreement, person marking | `subject-pronoun-prefixes`, `vowel-harmony-atr` | One prefix per person; no number agreement beyond it. |
 | G5 | Present / non-past | `habitual-present`, `progressive-re` | The bare verb is habitual or stative, not "now". |
-| G6 | Past / perfective | `past-completive`, `perfect-a`, `past-and-perfect-negation` | |
+| G6 | Past / perfective | `past-completive`, `perfect-a`, `past-and-perfect-negation`, added (resolver): `past-state-na` | The past of states and of the progressive is clause-initial *na* [I]. |
 | G7 | Future, intention | `future-be`, `future-negative`, `immediate-future-rebe` | |
-| G8 | Aspect | `progressive-re`, `perfect-a`, `habitual-present`, `aspect-choice-in-narrative`, `consecutive-clauses`, `posture-verbs-location` (added; stative perfects) | Twi is aspect-prominent; the map treats it as the core of A1–B2. |
+| G8 | Aspect | `progressive-re`, `perfect-a`, `habitual-present`, `aspect-choice-in-narrative`, `consecutive-clauses`, `posture-verbs-location` (added; stative perfects), `past-state-na` (added by the resolver; past progressive and past habitual) | Twi is aspect-prominent; the map treats it as the core of A1–B2. |
 | G9 | Negation | `negation-nasal-prefix`, `past-and-perfect-negation`, `future-negative`, `negation-in-serial-verbs`, added: `indefinite-pronouns-tw` | Negative pronouns (nobody, nothing, never: *obiara*, *hwee*, *da* with a negated verb) had no concept. |
 | G10 | Questions | `yes-no-questions`, `question-words-tw`, `question-intonation`, `focus-na` (question word plus *na*), `sentence-final-particles-tw` (added; *anaa* as a tag) | |
 | G11 | Imperatives, requests, hortatives | `imperatives-tw`, `optative-subjunctive`, `polite-requests`, `causative-ma` (added) | Let's is *ma yɛn-*; third-person wishes are the optative. |
-| G12 | Modality | `modals-tumi-ese-se`, `pe-want-se`, `optative-subjunctive`, `hedging-and-nuance` (*ebia*), `counterfactual-anka` | Permission is *tumi* or a *ma* construction; desire is *pɛ*. |
+| G12 | Modality | `modals-tumi-ese-se`, `pe-want-se`, `optative-subjunctive`, `hedging-and-nuance` (*ebia*), `counterfactual-anka` | Permission is *tumi* or a *ma* construction; desire is *pɛ*; need and necessity *hia*, *ɛhia sɛ*; learned ability *nim* (resolver, added to `modals-tumi-ese-se`) [I]. |
 | G13 | Comparison | `comparative-sen` (re-described: equality with *te sɛ*) | Equality had no home. |
 | G14 | Quantity | `numbers-time`, `big-numbers-and-years` (re-described: ordinals), `counting-people-forms`, `quantifiers-tw` (re-levelled B1 → A2), `indefinite-pronouns-tw` (added) | |
 | G15 | Space, motion, direction | `locative-postpositions`, `directions-vocab`, `itive-ventive-prefixes`, `serial-verbs-basic`, added: `posture-verbs-location`, `from-until-fi-kosi` | Source and limit (*fi*/*firi* … *kɔsi*) had no concept. |
@@ -88,7 +104,7 @@ Checklist from `notes/README.md` §5. "Added" marks a concept added to the map i
 |---|---|---|---|
 | P1 | Segments, hard contrasts | `open-vowels-e-o`, `digraph-consonants`, `syllabic-nasals`, `vowel-harmony-atr`, `palatalisation-and-labialisation`, `nasalised-vowels` | |
 | P2 | Tone | `two-level-tones`, `grammatical-tone`, `downstep-and-sentence-melody`, `prosody-for-precision` | Tone is never written; taught and tested by ear only. |
-| P3 | Connected speech | `contractions-in-fast-speech`, `syllabic-nasals` (nasal assimilation), `vowel-harmony-atr` | |
+| P3 | Connected speech | `contractions-in-fast-speech`, `syllabic-nasals` (nasal assimilation), `vowel-harmony-atr` | `vowel-harmony-atr` counts here only for prefix–root harmony across the morpheme boundary; it is not a between-word process. |
 | P4 | Intonation | `question-intonation`, `expressive-intonation`, `downstep-and-sentence-melody` | |
 | P5 | Script–sound mapping | `alphabet-and-spelling-aloud`, `open-vowels-e-o`, `digraph-consonants` | Spelling hides tone, ATR and some nasality. |
 | P6 | Regional accents | `regional-accents`, `fante-and-bono-recognition`, `akuapem-variant-recognition` | Recognition only. |
@@ -102,12 +118,14 @@ Checklist from `notes/README.md` §5. "Added" marks a concept added to the map i
 | R4 | Strong language, taboo | `strong-language-awareness`, `verbal-taboos-and-euphemism`, `left-hand-etiquette` | Recognition only for insults. |
 | S1 | Orthography | `alphabet-and-spelling-aloud`, `open-vowels-e-o`, the map's spelling policy (Asante -ɛ forms, Unicode normalisation) | Latin script; no `script-` track needed. |
 | S2 | Typing and input | `alphabet-and-spelling-aloud` (typing ɛ and ɔ), `informal-messages` (chat stand-ins *3*, plain e/o) | Typing is inside an existing concept; no separate id *(judgement)*. Grader normalises look-alikes (§3.6). |
-| S3 | Reading aids and fading | Policy, not a concept: no tone marks in running text; the pronunciation card shows a pitch line from A1 [V-doc: map, pronunciation inventory notes] | Fading of the pitch line is an open question (§5). |
+| S3 | Reading aids and fading | N/A as a concept: tone is never written; the pitch-line aid lives on the pronunciation card from A1 [V-doc: map, pronunciation inventory notes] | Fading of the pitch line is an owner decision (§5 item 6). |
 
 ### Twi-specific concepts beyond the checklist
 
 - **Split copula and location:** `copula-ye`, `copula-wo-location-having`, `copula-de-names`,
-  `equative-ne`, `posture-verbs-location`, `locative-postpositions` (body-part place nouns).
+  `equative-ne`, `posture-verbs-location`, `locative-postpositions` (body-part place nouns),
+  `past-state-na` (past of states).
+- **Noun + noun possession:** `noun-possession-associative`.
 - **Prefix-built verb word:** `subject-pronoun-prefixes`, `progressive-re`, `future-be`,
   `perfect-a`, `immediate-future-rebe`, `itive-ventive-prefixes`, `negation-nasal-prefix`,
   `optative-subjunctive`, `vowel-harmony-atr`.
@@ -133,9 +151,48 @@ Checklist from `notes/README.md` §5. "Added" marks a concept added to the map i
 ## §2 Grammar and usage notes, per concept
 
 Order: level, then category (grammar, vocabulary, pronunciation, phrasing, register), then map
-order. Mastery evidence, unless a block says otherwise: correct recognition in listening and
-reading items, plus at least one correct productive use (typed or spoken) in a fresh context.
-Recognition-only concepts say so. Tone is never tested by typing. Native-language error notes
+order. Recognition-only concepts say so. Tone is never tested by typing.
+
+**Mastery evidence (the D6 rule, `docs/curriculum-map.md` §8, applies to every block unless it
+says otherwise; resolver, 9 Dec 2026).** Recognition on day 1 and recall on a later day,
+without repeating the same item; for grammar, **two independent productive routes** (typed,
+Say it, scene). "Teach and test" lines name the item types; this convention says how they
+count, on both paths:
+- **Lesson path:** micro-lesson items (recognition); typed recall in a fill-blank or tile item
+  on a later day (recall); for grammar a typed production item plus either a Say-it line or a
+  scene turn (productive).
+- **Feed path:** ≥ 3 micro-lesson items (recognition); ≥ 2 concept-tagged recall quick checks
+  on a later day (for grammar, choosing or typing the target form, e.g. the right copula among
+  *yɛ*, *wɔ*, *de*, *ne*); ≥ 3 Say-it lines accepted on ASR word match; ≥ 1 Talk or Text scene
+  whose target is the concept, with a "correct use" check.
+- **Tone-only contrasts** (wo-/wɔ- before advanced-root verbs, optative against negative): the
+  productive route is choosing or typing the form in a context where only one reading fits;
+  ASR word match never decides them.
+- **Phrasing and register, B1 and up:** the scene check names the frame (e.g. greet → title →
+  mission for `visiting-and-hospitality`); the activity names in the blocks ("calm a thread",
+  "steer a discussion") are scene prompts, scored by the AI rubric below.
+- **C1–C2 open tasks:** an AI judge scores against a stated rubric (task done; target frame or
+  formula used; register right for the addressee; Twi intelligible by ASR word match; no
+  invented proverb or idiom). Pass is all five on two separate tasks *(judgement)*; the judge's
+  output is logged for review, and no native rating is assumed.
+- **Pronunciation:** discrimination and choice items are the evidence; Say-it feedback is
+  advisory (map "Proving content" 2 and 7).
+
+**Vocabulary entries (every vocabulary block):** each entry carries the Asante citation form,
+the Akuapem variant where one exists, the plural, a pitch line (audio), and an English-loan
+flag; verbs add the past form and serial uses. **Size targets** *(judgement; planning numbers,
+resolver, 9 Dec 2026)* divide the map's cumulative lemma targets among the vocabulary
+concepts; the rest of each band comes from the frequency stream (§4.5, tap-to-learn and
+per-lemma review) and counts toward the receptive estimate, not toward level-up.
+
+| Level | Concept: lemma target (band: R = frequency-ranked from WAXAL, P = domain-pinned list) | Concepts | Stream | Cumulative |
+|---|---|---|---|---|
+| A1 | everyday 300 R; numbers-time 60 R; family 30 P; food-drink 50 P; home 40 R; colors 15 R; body 40 R; places-town 40 P; directions 20 P; jobs 30 P; days-months-seasons 25 P; common-adjectives 40 R; common-verbs 80 R; counting-people 10 P; akan-day-names 14 P | ~794 | ~100 pinned function words and formulas | ~900 |
+| A2 | shopping-money 60 P; big-numbers 30 P; travel-transport 60 P; health 60 P; daily-routine 50 R; leisure-sports 60 P; describing-people 50 R; feelings 30 P; nature-animals 80 R; clothing 40 R; weather 30 P | ~550 | ~350 (ranks 901–1,800) | ~1,800 |
+| B1 | work-study 150; technology 60; housing 60; everyday-admin 60; ideophones 60; abusua 40; life-events 60 (all P) | ~490 | ~510 | ~2,800 |
+| B2 | news-media 200; society-politics 200; business 150; science-environment 150; arts-culture 150; word-building 150; chieftaincy 100 (all P) | ~1,100 | ~600 | ~4,500 |
+| C1 | academic 400; proverbs-and-references 150 phrase entries; synonym-precision 200; youth-slang 150 (recognition) (all P) | ~900 | ~1,100 | ~6,500 |
+| C2 | connotation-and-nuance 300; rare-and-literary 500 (all P) | ~800 | ~1,700 | ~9,000 | Native-language error notes
 use the codes en, es, zh-Hans, hi, pt-BR, fr; "heritage" means Ghanaian-heritage learners, the
 core audience [V-doc: map].
 
@@ -156,18 +213,23 @@ core audience [V-doc: map].
   vowel of the prefix follows the root by `vowel-harmony-atr`.
 - **Meaning and use:** obligatory person marking; one third-person form for he and she, *ɛ-*
   for inanimate it. Second singular *wo-* and third plural *wɔ-* differ by vowel quality
-  (and tone), a listening trap.
+  (and tone), a listening trap. Before advanced-root verbs, third plural *wɔ-* is written
+  *wo-*, the same as second singular; the two then differ by tone only (`grammatical-tone`).
+  Grading accepts either reading where context does not decide.
 - **Typical errors:** en, fr, es, pt-BR: look for a he/she split; everyone: confuses *wo-* and
   *wɔ-* in listening; writing the prefix as a separate word is accepted (spelling tolerance).
-- **Teach and test:** prefix + one high-frequency verb grid; audio discrimination *wo-* versus
-  *wɔ-*; production by choosing the prefix for a pictured person.
+- **Teach and test:** prefix + one high-frequency verb grid; production by choosing the prefix
+  for a pictured person. At A1 the *wo-*/*wɔ-* split is tested by meaning (pictured referent),
+  not by ear; audio discrimination waits for `vowel-harmony-atr` and `grammatical-tone` (A2).
 
 #### `independent-pronouns` · A1 · grammar
-- **Form:** *me*, *wo*, *ɔno*, *yɛn*, *mo*, *wɔn* [V-doc: map].
+- **Form:** *me*, *wo*, *ɔno*, *yɛn*, *mo*, *wɔn* [V-doc: map]; *ɛno* (it, that one) for a
+  thing [I].
 - **Meaning and use:** standing alone (one-word answers), after *ne* (and, with), before
-  *deɛ* or *na* for contrast and focus; using one before a prefixed verb adds emphasis.
+  *deɛ* or *na* for contrast and focus; using one before a prefixed verb adds emphasis. *ɔno*
+  is for people (often animals); for things *ɛno*, or nothing [I].
 - **Typical errors:** en, es: add the free pronoun to every clause, which sounds insistent;
-  heritage: fine.
+  everyone: uses *ɔno* for things; heritage: fine.
 - **Teach and test:** "who? me" answers first, then contrast with *deɛ* at B1; test with
   short answers and with the free-versus-prefix choice.
 
@@ -190,6 +252,16 @@ core audience [V-doc: map].
 - **Teach and test:** family photos and "my/your" items; recognition of contracted forms in
   audio; apostrophe forms ' and ’ both accepted.
 
+#### `noun-possession-associative` · A1 · grammar
+- **Form:** possessor noun + possessed noun, no linker; the possessed noun's tone may change
+  [I] (added by the resolver, 9 Dec 2026). The same order builds compounds and the place
+  words (noun + *so*, *mu*, *anim*).
+- **Meaning and use:** "Kofi's house", "the teacher's child"; family, home and names from the
+  first lesson.
+- **Typical errors:** en: looks for *'s*; es, fr, pt-BR: put the possessed noun first with a
+  "de/of" word; hi: looks for a *kā*-type linker; zh-Hans: looks for 的.
+- **Teach and test:** whose-is-it pictures; order tiles of two nouns; the tone change is heard,
+  not graded. Mastery: correct order in typed recall and in one scene turn.
 #### `copula-ye` · A1 · grammar
 - **Form:** *yɛ*, negative *nyɛ*; with a prefix (*ɛyɛ*).
 - **Meaning and use:** identity and class membership, and qualities with some adjectives;
@@ -234,10 +306,13 @@ core audience [V-doc: map].
   noun phrase; production in short descriptions.
 
 #### `demonstratives-yi-saa` · A1 · grammar
-- **Form:** *yi*/*eyi* (this) after the noun; *saa* (that, such); *ha* (here), *hɔ* (there).
+- **Form:** *yi*/*eyi* (this) after the noun; *no* after the noun also as "that" when
+  pointing; *ɛno* (that one) alone; *saa* (so, such, like that; *saa* … *no*, that very …);
+  *ha* (here), *hɔ* (there) [I].
 - **Meaning and use:** pointing in shops and directions; *hɔ* is extremely frequent as "there"
   and in *wɔ hɔ*.
-- **Typical errors:** en, es, fr: put the demonstrative before the noun.
+- **Typical errors:** en, es, fr: put the demonstrative before the noun; everyone: uses noun
+  + *saa* for "that X" (resolver correction: *saa* is not the plain distal).
 - **Teach and test:** point-and-name items; *ha*/*hɔ* listening; production in buying tasks.
 
 #### `noun-plural-prefixes` · A1 · grammar
@@ -283,19 +358,23 @@ core audience [V-doc: map].
 
 #### `negation-nasal-prefix` · A1 · grammar
 - **Form:** homorganic nasal *n-*/*m-* before the root, after the subject prefix.
-- **Meaning and use:** negates the habitual and imperative; other aspects negate differently
-  (`past-and-perfect-negation`, `future-negative`).
+- **Meaning and use:** alone it negates the habitual and the imperative; with *re-* it negates
+  the progressive and the future (`future-negative`), with *a-* the past
+  (`past-and-perfect-negation`) [I].
 - **Typical errors:** everyone: drops the nasal in speech (it is a short syllabic nasal) and so
   says the positive; en: adds a separate "not" word.
 - **Teach and test:** audio minimal pairs positive/negative; production with typed *m*/*n*
   choice (assimilation rule: *m* before labials).
 
 #### `imperatives-tw` · A1 · grammar
-- **Form:** bare verb; negative *n-* + verb; *ma yɛn-* for let's; plural *mo-* [I].
+- **Form:** bare verb; negative *n-* + verb; *ma yɛn-* for let's, as an unanalysed chunk (its
+  analysis is `causative-ma`, B1); plural *mo-* [I].
 - **Meaning and use:** commands are softened with *mepa wo kyɛw* to elders
   (`polite-requests`); bare commands to elders are rude.
 - **Typical errors:** en: assumes "please" alone is enough; heritage: fine.
-- **Teach and test:** classroom and kitchen commands; role-play with an elder flag.
+- **Teach and test:** positive commands first (bare verb, needs only `habitual-present`), then
+  negative commands as a second step once `negation-nasal-prefix` is in; role-play with an
+  elder flag.
 
 #### `question-words-tw` · A1 · grammar
 - **Form:** *ɛdeɛn*/*dɛn*, *hwan*, *ɛhe*, *daben*, *adɛn nti*, *sɛn*, *ahe*, *bɛn*; often
@@ -308,15 +387,18 @@ core audience [V-doc: map].
 #### `yes-no-questions` · A1 · grammar
 - **Form:** statement order with question intonation, optional final *anaa*; answers *aane*,
   *daabi*.
-- **Meaning and use:** *anaa* is rare in the WAXAL picture-description data (8 tokens in
-  51,815) [V computed], so intonation carries most questions in speech.
-- **Typical errors:** fr, es: inversion; zh-Hans: looks for a 吗-type particle and over-uses
-  *anaa*.
+- **Meaning and use:** *anaa*: 8 tokens in 51,815 in the WAXAL Akan test transcripts
+  [V computed]; the corpus is monologue picture description with almost no questions, so this
+  does not measure question marking. How questions are marked is [I]: statement order, often
+  a lengthened final vowel on a low or falling pitch (`question-intonation`).
+- **Typical errors:** fr, es: inversion; en, es, fr, pt-BR: a final rise; zh-Hans: looks for a
+  吗-type particle and over-uses *anaa*.
 - **Teach and test:** statement versus question audio; answer with *aane*/*daabi*.
 
 #### `locative-postpositions` · A1 · grammar
-- **Form:** *wɔ* + noun + place noun: *so*, *mu*, *ase*, *akyi*, *anim*, *ho*, *nkyɛn*; all
-  are among the 40 most frequent forms in WAXAL Akan [V computed].
+- **Form:** *wɔ* + noun + place noun: *so*, *mu*, *ase*, *akyi*, *anim*, *ho*, *nkyɛn*; in the
+  WAXAL Akan test split *so*, *mu*, *ho*, *hɔ*, *akyi*, *anim* and *nkyɛn* rank in the top 40,
+  *ase* 78 [V computed; ranks recomputed by the resolver].
 - **Meaning and use:** body-part nouns as relational nouns (front = face, back = back).
 - **Typical errors:** en, es, fr, pt-BR: put the place word before the noun; hi: easy
   (postpositions).
@@ -349,7 +431,8 @@ core audience [V-doc: map].
 
 #### `family-vocab` · A1 · vocabulary
 - **Scope:** *maame*, *papa*/*agya*, *nua*, *ba*, *nana*, spouse words.
-- **Frequency band:** *maame* and *papa* are top-60 forms [V computed].
+- **Frequency band:** *maame* rank 33 and *papa* rank 72 in the WAXAL Akan test split
+  [V computed; corrected by the resolver].
 - **Entry data:** note that *nua* covers sibling and cousin (`abusua-and-kinship`).
 - **Teach and test:** family-tree items; heritage learners usually know these passively.
 
@@ -437,8 +520,9 @@ core audience [V-doc: map].
 - **Teach and test:** dictation of names and places; keyboard setup screen for ɛ/ɔ.
 
 #### `two-level-tones` · A1 · pronunciation
-- **Contrast:** high versus low on each syllable, including syllabic nasals; lexical minimal
-  pairs exist but tone is never written.
+- **Contrast:** high versus low on each syllable, including syllabic nasals, and downstep (a
+  high stepped down after a low), which the A1 pitch line already draws; lexical minimal pairs
+  exist but tone is never written.
 - **Scoring:** listening only; spoken tone feedback advisory (no validated scorer).
 - **Teach and test:** pitch-line cards; same/different and odd-one-out audio items.
 
@@ -456,20 +540,27 @@ core audience [V-doc: map].
 - **Teach and test:** count the syllables; positive/negative pairs.
 
 #### `question-intonation` · A1 · pronunciation
-- **Contrast:** final pitch pattern of a yes/no question laid over word tones [I].
+- **Contrast:** yes/no questions are typically marked by a sentence-final low or falling pitch
+  with lengthening of the final vowel (sometimes analysed as a low-toned question morpheme),
+  not a global or final rise [I; to check against DOL88 and Kügler's Akan intonation work].
+- **Typical errors:** en, es, fr, pt-BR: a final rise.
 - **Scoring:** listening only.
-- **Teach and test:** statement versus question audio; production advisory.
+- **Teach and test:** statement versus question audio; production advisory. The reference
+  voice's question audio is checked by the two AI reviewers against the description before any
+  question-intonation item ships.
 
 #### `introducing-yourself` · A1 · phrasing
 - **Situation:** meeting a relative, a classmate or an elder.
-- **Frame by label:** name with *din* + *de*, day name, origin with *firi*, residence with
-  *te* or *wɔ*, job with *yɛ*.
+- **Frame by label:** name with *din* + *de*, day name, origin with *firi* and residence with
+  *te* or *wɔ* as unanalysed chunks (analysed at A2 in `from-until-fi-kosi` and
+  `posture-verbs-location`), job with *yɛ*.
 - **Register boundary:** to elders, greet first and use a title; no bare first names.
 - **Teach and test:** guided self-introduction; mastery: all four slots correct.
 
 #### `likes-and-dislikes` · A1 · phrasing
 - **Situation:** food, music, football.
-- **Frame by label:** *pɛ*, *ɛyɛ me dɛ* (attested chunk), negative with the nasal.
+- **Frame by label:** *pɛ*, *ɛyɛ me dɛ* (chunk; spelling [V-att WAX via map], gloss [I]),
+  negative with the nasal.
 - **Register boundary:** neutral.
 - **Teach and test:** picture preference items; free production.
 
@@ -480,10 +571,14 @@ core audience [V-doc: map].
 - **Teach and test:** simulated stall with prices in cedis.
 
 #### `simple-online-posts` · A1 · phrasing
-- **Situation:** greeting and congratulating in comments.
-- **Frame by label:** greeting formulas, *ayekoo*-type praise (B1), emoji norms.
+- **Situation:** greeting and commenting; saying what one did and liked.
+- **Frame by label:** greeting formulas, emoji norms; two or three high-frequency past forms
+  (root + the past length, e.g. the past of *kɔ*, *di*, *hunu*) as copied chunks for "what I
+  did", recognition and copy only, analysed at A2 in `past-completive`; *ɛyɛ me dɛ* for "I
+  liked" (resolver, 9 Dec 2026). *Ayekoo* (B1) appears only as a recognised chunk.
 - **Register boundary:** chat spellings accepted when reading and writing (`informal-messages`).
-- **Teach and test:** write a three-word comment; recognise chat spellings.
+- **Teach and test:** write a three-word comment; recognise chat spellings; copy a past chunk
+  into a "what I did" comment.
 
 #### `relaying-simple-information` · A1 · phrasing
 - **Situation:** passing on a name, price, time or place to someone else.
@@ -539,19 +634,35 @@ core audience [V-doc: map].
 - **Teach and test:** "already/just" contexts; state pictures; production contrasted with the
   past.
 
+#### `past-state-na` · A2 · grammar
+- **Form:** clause-initial *na* + a present, stative or progressive clause (*na* + *wɔ*, *na*
+  + *re-* verb) [I] (added by the resolver, 9 Dec 2026).
+- **Meaning and use:** "was doing", "was at", "had", "used to"; the only productive past for
+  stative verbs like *wɔ* and *te*, and constant in narrative.
+- **Typical errors:** everyone: reads clause-initial *na* as "and"; en, es, fr: put the past
+  suffix on *wɔ*. Three *na* to tell apart: "and" between clauses (`conjunctions-tw`), focus
+  after a fronted word (`focus-na`), and past-time *na* at the start of a clause with no
+  fronted word.
+- **Teach and test:** then-and-now picture pairs; a three-way *na* sorting task from text.
+  Mastery: typed recall of *na* + progressive for "was doing" and one scene turn.
 #### `past-and-perfect-negation` · A2 · grammar
-- **Form:** nasal prefix plus vowel and tone changes; the negative past and negative perfect
-  are close in form [I] (map judgement call 1).
+- **Form:** negative past: subject + *a-* + nasal + root, no past suffix (*ma-n-kɔ* type);
+  negative perfect: subject + nasal + root + the completive vowel (Asante *-eɛ* when
+  clause-final). The *a-* and the suffix swap places relative to the positive forms (positive
+  past = suffix, positive perfect = *a-*) [I] (map judgement call 1; resolver, 9 Dec 2026).
 - **Meaning and use:** "didn't" and "haven't".
-- **Typical errors:** everyone: negates the positive past form directly; listening confusion
-  between the two negatives.
+- **Typical errors:** everyone: negates the positive past form directly (nasal + root + past
+  length); puts *a-* on the negative perfect by analogy with the positive perfect; listening
+  confusion between the two negatives.
 - **Teach and test:** audio-led; recognition before production; graded at prefix level
   (map "Aspect grading").
 
 #### `future-negative` · A2 · grammar
 - **Form:** *re-* + nasal + root (not *bɛ-* + nasal) [I].
-- **Meaning and use:** "will not".
-- **Typical errors:** everyone: builds *bɛ-* + negative by analogy.
+- **Meaning and use:** "will not" and also "is not doing": the same form is the negative of the
+  progressive; context and time words tell them apart [I].
+- **Typical errors:** everyone: builds *bɛ-* + negative by analogy; reads every *re-N-* form as
+  future and misses present-progressive negatives.
 - **Teach and test:** positive/negative future pairs; production in refusals.
 
 #### `immediate-future-rebe` · A2 · grammar
@@ -561,10 +672,12 @@ core audience [V-doc: map].
 - **Teach and test:** timeline items; listening for the double prefix.
 
 #### `serial-verbs-basic` · A2 · grammar
-- **Form:** verb + verb with one subject; aspect and negation shown on the first or on every
-  verb by rule (`negation-in-serial-verbs`) [I]; *fa … bra* (bring) type.
+- **Form:** verb + verb with one subject; *fa … bra* (bring) type. After a past first verb
+  every verb carries the past; after a future (*bɛ-*) or progressive (*re-*) first verb the
+  later verbs take the consecutive prefix *a-* [I]; negation by rule (`negation-in-serial-verbs`).
 - **Meaning and use:** does the work of prepositions and of many compound English verbs.
-- **Typical errors:** en, es, fr, pt-BR, hi: look for a preposition; zh-Hans: transfers well.
+- **Typical errors:** en, es, fr, pt-BR, hi: look for a preposition; everyone: puts *bɛ-* on
+  every verb, or drops *a-* on the second verb after *bɛ-*/*re-*; zh-Hans: transfers well.
 - **Teach and test:** serial chunks as vocabulary items first; then slot substitution;
   mastery: producing *fa* + *bra*/*kɔ* serials in fresh contexts.
 
@@ -601,8 +714,10 @@ core audience [V-doc: map].
 - **Teach and test:** say/think frames; production with a full clause.
 
 #### `modals-tumi-ese-se` · A2 · grammar
-- **Form:** *tumi* + verb; impersonal *ɛsɛ sɛ* + clause; *ɛnsɛ sɛ*.
-- **Meaning and use:** ability, possibility, permission (*tumi*); obligation (*ɛsɛ sɛ*).
+- **Form:** *tumi* + verb; *nim* + verb (know how to); impersonal *ɛsɛ sɛ* + clause; *ɛnsɛ
+  sɛ*; *hia* (need) and *ɛhia sɛ* (it is necessary that) [I] (resolver, 9 Dec 2026).
+- **Meaning and use:** ability, possibility, permission (*tumi*); learned skill (*nim*);
+  obligation (*ɛsɛ sɛ*); need and necessity (*hia*, *ɛhia sɛ*).
 - **Typical errors:** en: uses *tumi* for "must"; es, fr: put the subject before *ɛsɛ*.
 - **Teach and test:** rules-and-ability items; production in advice.
 
@@ -641,9 +756,13 @@ core audience [V-doc: map].
 #### `posture-verbs-location` · A2 · grammar
 - **Form:** *gyina* (stand), *si* (be placed, stand of things), *te* (sit, live), *da* (lie),
   *hyɛ* (be inside, wear) with aspect prefixes, plus a place noun; reduplicated *sisi*,
-  *gyinagyina* for many [V computed: all in WAXAL top 100].
-- **Meaning and use:** added 9 Dec 2026; native descriptions of scenes prefer these to *wɔ*.
-- **Typical errors:** everyone: uses *wɔ* only, which is correct but unnatural.
+  *gyinagyina* for many. Word-form counts: *gyina*, *si*, *te*, *hyɛ* are top-30 word forms
+  in the WAXAL Akan test transcripts [V computed]; senses are not disambiguated (*te* also
+  "hear" and *te sɛ*; *si* also "build"; *hyɛ* also "wear", "order", "start"), and the corpus
+  is picture description, which inflates location talk.
+- **Meaning and use:** added 9 Dec 2026. *wɔ* is the neutral form; a posture verb is the more
+  specific and often more natural choice for physical position [I].
+- **Typical errors:** everyone: uses *wɔ* only, which is correct but less specific.
 - **Teach and test:** scene descriptions; choose the posture verb for a pictured object.
 
 #### `indefinite-pronouns-tw` · A2 · grammar
@@ -702,8 +821,9 @@ core audience [V-doc: map].
 - **Teach and test:** describe a pictured person.
 
 #### `feelings-vocab` · A2 · vocabulary
-- **Scope:** body-part feeling expressions as fixed chunks (*ani agye*, *bo afu*, *werɛ ahow*),
-  taught as attested units.
+- **Scope:** body-part feeling expressions as fixed chunks: *ani agye* (spelling attested as
+  *n'ani agye* [V-att WAX via map]); *bo afu* and *werɛ ahow* [I], pending attestation in
+  Okiri's captions or a cited source before they ship.
 - **Teach and test:** emotion pictures → chunk; perfect aspect in the chunk noticed.
 
 #### `nature-and-animals-vocab` · A2 · vocabulary
@@ -733,6 +853,15 @@ core audience [V-doc: map].
 - **Contrast:** *mɛ-* from *me-bɛ-*; *m'*, *w'*, *n'*; vowel loss across word boundaries.
 - **Scoring:** listening; written contractions accepted with either apostrophe.
 - **Teach and test:** full-versus-fast audio pairs.
+
+#### `grammatical-tone` · A2 · pronunciation
+- **Contrast:** forms differing only in tone: some aspect and negative forms, the optative
+  against the negative, the third plural *wɔ-*/*wo-* against second singular *wo-* before
+  advanced-root verbs [I]. Re-levelled B1 → A2 by the resolver (9 Dec 2026): A2
+  `past-and-perfect-negation` now depends on it.
+- **Scoring:** listening only.
+- **Teach and test:** minimal-pair families by label (negative versus optative; habitual
+  versus past where length is short; *wo-* you versus *wo-* they).
 
 #### `everyday-connectors` · A2 · phrasing
 - **Situation:** short narratives and messages.
@@ -775,7 +904,8 @@ core audience [V-doc: map].
 - **Frame by label:** chat spellings (*3* for ɛ; plain e/o), English mixing.
 - **Register boundary:** read and write either way; Okiri never writes chat spellings itself.
 - **Teach and test:** decode chat-spelled messages (*3*-spellings occur in WAXAL transcripts
-  too: 86 tokens in train [V computed]).
+  too: 88 tokens in train [V computed, recount by reviewer B; counts drift by ±2 with the
+  tokeniser]).
 
 #### `left-hand-etiquette` · A2 · register
 - **Situation:** giving, receiving, pointing, waving.
@@ -831,11 +961,16 @@ core audience [V-doc: map].
 - **Teach and test:** relay an elder's words to a relative.
 
 #### `consecutive-clauses` · B1 · grammar
-- **Form:** *na* + verb in a consecutive form after a past [I] (*na ɔyii ne nsa* [V-att WAX
-  via map]).
-- **Meaning and use:** narrative chaining.
-- **Typical errors:** everyone: repeats full past marking on every verb.
-- **Teach and test:** retell a four-picture story.
+- **Form:** in a series or chain whose first verb is future, progressive or another non-past
+  form, the following verbs take the consecutive prefix *a-* (the *bɛ-* … *a-* and *re-* …
+  *a-* patterns); after a past first verb each verb carries the past [I]; *na* links story
+  clauses (*na ɔyii ne nsa* [V-att WAX via map]). Corrected by the resolver (9 Dec 2026).
+- **Meaning and use:** narrative chaining and plans ("will go and eat").
+- **Typical errors:** everyone: drops *a-* on the second verb after *bɛ-*/*re-*; puts *bɛ-* on
+  every verb; drops the past on later verbs after a past first verb.
+- **Teach and test:** retell a four-picture story (past chain) and describe a plan (future
+  chain). Mastery: *a-* typed on the second verb of a future chain in recall, and one scene
+  turn.
 
 #### `negation-in-serial-verbs` · B1 · grammar
 - **Form:** negation on each verb of the series, or on the first only, by construction [I].
@@ -856,12 +991,18 @@ core audience [V-doc: map].
 - **Typical errors:** everyone: hears it as a negative (same nasal) [I]; tone tells them
   apart.
 - **Teach and test:** blessing formulas recognition; contrast with negative by audio.
+  Productive evidence does not depend on tone: the learner chooses or types the *n-* form in a
+  blessing or "let him" frame where only the optative reading fits (a Text scene or typed
+  context). If the owner rejects that, the concept joins the recognition-only exemption
+  request (§5).
 
 #### `causative-ma` · B1 · grammar
 - **Form:** *ma* + causee + optative verb (added 9 Dec 2026).
 - **Meaning and use:** make, let, cause; told apart from benefactive *ma* after a verb.
 - **Typical errors:** everyone: confuses the two *ma*; en: uses a bare verb after *ma*.
-- **Teach and test:** "make him go / let her eat" pictures; sorting the two *ma*.
+- **Teach and test:** "make him go / let her eat" pictures; sorting the two *ma*. Productive
+  evidence: *ma* + causee + verb typed in a context where only the causative fits (word order
+  decides, not tone).
 
 #### `purpose-clauses-tw` · B1 · grammar
 - **Form:** *sɛdeɛ* + future/optative; *ama*; ventive/itive prefixes (added 9 Dec 2026).
@@ -870,8 +1011,9 @@ core audience [V-doc: map].
 - **Teach and test:** reasons for actions; production in plans.
 
 #### `verbal-nouns-tw` · B1 · grammar
-- **Form:** *a-*/*n-* prefix + root, sometimes doubled or suffixed (*adwuma*, *adesua*
-  [V-att WAX via map]) (added 9 Dec 2026).
+- **Form:** *a-*/*n-* prefix + root, sometimes doubled or suffixed (*adesua* [V-att WAX via
+  map]; *adidi* [I]) (added 9 Dec 2026). *adwuma* is not a transparent derivation in current
+  use and is listed under `work-and-study-vocab` only (resolver).
 - **Meaning and use:** the act or result; fills the infinitive's role.
 - **Typical errors:** en, es, fr: look for an infinitive.
 - **Teach and test:** match verb to verbal noun; recognition first.
@@ -913,16 +1055,11 @@ core audience [V-doc: map].
 - **Scope:** *ayie*, *aware*, naming ceremony; what is said at each.
 - **Teach and test:** funeral-announcement listening.
 
-#### `grammatical-tone` · B1 · pronunciation
-- **Contrast:** forms differing only in tone: some aspect and negative forms, the optative,
-  second versus third person prefixes [I].
-- **Scoring:** listening only.
-- **Teach and test:** minimal-pair families by label (negative versus optative; habitual
-  versus past where length is short).
-
 #### `nasalised-vowels` · B1 · pronunciation
 - **Contrast:** oral versus nasal vowels, often unwritten.
-- **Scoring:** transcript-only; perception items.
+- **Scoring:** transcript-only; perception items. Production route: Say-it lines with
+  word-level intelligibility feedback, advisory; `cando.b1.phonology` is evidenced receptively
+  in tw (map "Proving content" 7).
 - **Teach and test:** same/different audio.
 
 #### `spoken-fillers` · B1 · phrasing
@@ -1097,7 +1234,8 @@ core audience [V-doc: map].
 
 #### `downstep-and-sentence-melody` · B2 · pronunciation
 - **Contrast:** successive highs step down after a low; sentence-level pitch lowering.
-- **Scoring:** listening; production advisory.
+- **Scoring:** listening; production advisory (Say-it with an AI-judged prosody note, not
+  evidence); `cando.b2.phonology` evidenced receptively (map "Proving content" 7).
 - **Teach and test:** pitch-line comparison of phrase pairs.
 
 #### `argument-connectors` · B2 · phrasing
@@ -1165,7 +1303,8 @@ core audience [V-doc: map].
 - **Frame by label:** introducing formulas; gist; *ɛbɛ*.
 - **Register boundary:** **recognition only** at B2.
 - **Teach and test:** proverb-to-gist matching; proverbs from Rattray's *Ashanti Proverbs*
-  (1916) after native review [V-doc: content-sources african-creole §7].
+  (1916) in modernised spelling after two independent AI reviewer passes, with unresolved
+  items logged [V-doc: content-sources african-creole §7].
 
 #### `following-radio-call-ins` · B2 · phrasing
 - **Situation:** Twi talk radio.
@@ -1196,9 +1335,10 @@ core audience [V-doc: map].
 #### `narrative-consecutive-chains` · C1 · grammar
 - **Form:** long consecutive chains; opening and closing formulas of anansesɛm.
 - **Meaning and use:** storytelling.
-- **Typical errors:** everyone: over-marks each verb.
-- **Teach and test:** retell an Ananse tale from Rattray (1930) in modern spelling, after
-  native review.
+- **Typical errors:** everyone: drops the consecutive *a-* after a future or progressive
+  opener; breaks the chain into separate sentences (understandable).
+- **Teach and test:** retell an Ananse tale from Rattray (1930) in modernised spelling, after
+  two independent AI reviewer passes with unresolved items logged.
 
 #### `biblical-and-literary-forms-recognition` · C1 · grammar
 - **Form:** Akuapem-based Bible and literary forms (*Onyankopɔn* [V-att FW2 via map]).
@@ -1225,7 +1365,8 @@ core audience [V-doc: map].
 
 #### `expressive-intonation` · C1 · pronunciation
 - **Contrast:** pitch range, lengthening, ideophone delivery.
-- **Scoring:** advisory.
+- **Scoring:** listening items are the evidence; Say-it delivery gets an advisory AI prosody
+  note; `cando.c1.phonology` evidenced receptively (map "Proving content" 7).
 - **Teach and test:** imitate storytelling delivery.
 
 #### `debate-and-persuasion` · C1 · phrasing
@@ -1343,7 +1484,9 @@ core audience [V-doc: map].
 
 #### `prosody-for-precision` · C2 · pronunciation
 - **Contrast:** full tone and melody control.
-- **Scoring:** advisory until a scorer is validated.
+- **Scoring:** no attainable production evidence today; evidenced by listening items
+  (choose the reading a melody gives), with advisory Say-it feedback; owner decision in §5
+  (map "Proving content" 7).
 - **Teach and test:** precision delivery tasks.
 
 #### `regional-accents` · C2 · pronunciation
@@ -1451,8 +1594,10 @@ All [I] unless tagged; sources DOL88 and SCHFR68 as named in the map, not opened
 ### 3.4 Connected speech and intonation
 - Contractions *mɛ-* (from *me-bɛ-*), *m'*, *w'*, *n'*; vowel elision across word boundaries;
   nasal assimilation across morphemes (`contractions-in-fast-speech`).
-- Yes/no questions are marked by a final pitch pattern when *anaa* is absent
-  (`question-intonation`); *anaa* had 8 tokens in 51,815 in WAXAL Akan test [V computed].
+- Yes/no questions are typically marked by a sentence-final low or falling pitch with
+  lengthening of the final vowel, not a rise [I; check DOL88 and Kügler] (`question-intonation`).
+  *anaa* had 8 tokens in 51,815 in WAXAL Akan test [V computed], but that monologue corpus has
+  almost no questions, so the count says nothing about question marking.
 - Expressive lengthening and ideophone delivery (`expressive-intonation`).
 
 ### 3.5 Hard contrasts per native language
@@ -1460,8 +1605,8 @@ All [I] unless tagged; sources DOL88 and SCHFR68 as named in the map, not opened
 |---|---|---|
 | en | tone; *ɛ/e*, *ɔ/o* as letters; syllabic nasals; *tw/dw/hw* | open vowels exist in English words |
 | es | *ɛ/ɔ* (one e, one o); tone; nasal vowels | syllable timing |
-| zh-Hans | level (not contour) tones with downstep; syllabic nasals before consonants; *tw/dw/hw* | tone as a concept |
-| hi | tone; *ɛ/ɔ* spelling; ATR | nasal vowels, aspirate awareness |
+| zh-Hans | two level tones underlyingly (falls and rises arise on long vowels and HL/LH sequences) with downstep, no lexical contours like Mandarin's; syllabic nasals before consonants; *tw/dw/hw* | tone as a concept |
+| hi | tone; *ɛ/ɔ* spelling; ATR | nasal vowels; postpositions |
 | pt-BR | tone | *é/ê*, *ó/ô* map onto *ɛ/e*, *ɔ/o*; nasal vowels |
 | fr | tone; *tw/dw/hw* | *ɛ/e*, *ɔ/o*; nasal vowels |
 | heritage | production of tone-only grammatical contrasts | perception is usually strong |
@@ -1473,16 +1618,18 @@ All [I] unless tagged; sources DOL88 and SCHFR68 as named in the map, not opened
   WAXAL Akan transcripts: ℇ U+2107 (11 in test, 67 in train) and Ↄ U+2183 (18 in test, 82 in
   train) for Ɛ and Ɔ, ↄ U+2184 (1 in test), and ’ U+2019 in contractions (80 in test, 651 in
   train) [V computed]; Greek ε, ᴐ and ɜ were measured in FineWeb-2 and akannews.com
-  [V-doc: map]. Chat *3* for ɛ: 86 tokens in WAXAL train [V computed].
+  [V-doc: map]. Chat *3* for ɛ: 88 tokens in WAXAL train [V computed; reviewer B's recount,
+  86 in the author's; tokeniser-dependent].
 
 ### 3.7 What ASR and TTS can do today, and what the card shows
 - No commercial Twi TTS in ElevenLabs; Gemini lists Akan; WAXAL `twi_tts` (CC-BY-4.0) can train
   an own voice; no vendor pronunciation scorer; open ASR via Omnilingual `aka_Latn` and MMS
   [V-doc: `docs/languages/tw.md` §0, §4].
 - ASR transcripts carry no tone, so speaking items are scored on segments and words only;
-  tone feedback is advisory until a native-rated test set exists *(judgement)*.
-- **The pronunciation card shows:** the word in Asante spelling, audio (native voice when
-  available), a pitch line (high/low dots with downstep), the ɛ/ɔ highlight, the Akuapem
+  tone feedback is permanently advisory unless the owner commissions a rated test set (§5)
+  *(judgement)*.
+- **The pronunciation card shows:** the word in Asante spelling, audio (a WAXAL
+  `twi_tts`-trained or vendor voice), a pitch line (high/low dots with downstep), the ɛ/ɔ highlight, the Akuapem
   variant, and for prefixed forms the morpheme split. Never accent marks on letters.
 
 ---
@@ -1527,25 +1674,33 @@ All [I] unless tagged; sources DOL88 and SCHFR68 as named in the map, not opened
    [V, opened today]. The upstream of WAXAL Akan; use for de-duplicated extra transcripts.
 2. **WAXAL `twi_tts`** (CC-BY-4.0 per the same card [V]): read, Asante-spelled sentences; a
    spelling reference, not a ranking source (scripted text).
-3. **Okiri pool transcripts** (own ASR on allowlisted Kumawood, comedy, radio; native-corrected
-   sample): the long-term primary for B1 and up; counts only, never redistributed
+3. **Okiri pool transcripts** (own ASR on allowlisted Kumawood, comedy, radio; an
+   AI-reviewer-corrected sample): the long-term primary for B1 and up; counts only, never redistributed
    [V-doc: `docs/languages/tw.md` §2.1].
 4. **Common Voice `tw`** (CC0 [V-doc]); its Hugging Face record says datasets moved to Mozilla
-   Data Collective from October 2025 [V]; the Collective's terms were not read today.
+   Data Collective from October 2025 [V]; the Collective's terms were not read today, so it is
+   **used only after the MDC terms are read**.
+6. **African Storybook, Asante Twi** (79 books; CC BY 4.0 per book for most of the
+   collection, per-book licence checked before use) [V-doc: `content-sources/by-language/african-creole.md`
+   §0]: a licence-clear written comparison source for A1–A2 coverage, never for ranking
+   alone (resolver, 9 Dec 2026).
 5. **FineWeb-2 `twi_Latn`** (ODC-By 1.0 plus Common Crawl terms [V-doc]): written comparison
    and spelling variants only, never ranking.
 - **Excluded:** BibleTTS (CC BY-SA 4.0, Bible register) and Twi Wikipedia (CC BY-SA) from the
-  ranking table, so that share-alike never reaches it; MasakhaPOS (POS data "CC-BY-4.0-NC"
-  [V], and no Twi by its README) as a tagger source.
+  ranking table, so that share-alike never reaches it. **MasakhaPOS** has a Twi split
+  (`data/twi/`, opened by the resolver 9 Dec 2026 [V]), but the POS data is CC-BY-4.0-NC [V],
+  so it is excluded for a paid app; it may serve only as an internal evaluation set for the
+  prefix analyser if the owner accepts the NC risk, or after a commercial permission request
+  to Masakhane (§5 item 11).
 
 ### 4.3 Lemmatiser and segmenter
-- **No open Twi lemmatiser or POS tagger was found that is licence-clear** [I; MasakhaPOS
-  checked today, above]. Okiri builds its own rule-based prefix analyser
+- **No open Twi lemmatiser or POS tagger was found that is licence-clear** [I]. MasakhaPOS
+  has Twi POS data but under CC-BY-4.0-NC [V, above]. Okiri builds its own rule-based prefix analyser
   (`docs/languages/tw.md` §2.2): Okiri-owned code, no third-party licence. It strips subject
   prefixes, aspect prefixes (*re-*, *bɛ-*/*mɛ-*, *a-*/*wa-*, *rebɛ-*, *kɔ-*), nasal negation
   with assimilation, the past length and Asante *-ɛ*, and noun plural prefixes and *-foɔ* as a
-  separate pass; checked on 500 hand-analysed forms by an AI reviewer pair until a native
-  checker exists (open question 3).
+  separate pass; checked on 500 hand-analysed forms by an AI reviewer pair; no native
+  checker is assumed (open question 3).
 - **Segmenter:** whitespace and punctuation after normalisation; apostrophe contractions split
   into possessive + noun (*w'* → *wo*); serial-verb combinations counted as phrase entries in
   a second pass.
@@ -1575,11 +1730,14 @@ stripping) [V computed]: 280,097 tokens, 11,356 types, 3,757 types with frequenc
 2,541 with frequency ≥ 5. Coverage of running tokens by the top N forms: 100 → 64.7%,
 500 → 84.6%, 900 → 89.5%, 1,800 → 93.7%, 2,800 → 95.7%, 4,500 → 97.3%. (Unfiltered: 348,601
 tokens, 14,905 types; top 1,000 → 88.2%. Test split alone: 51,815 tokens, top 1,000 → 89.7%.)
+Ranks quoted in §2 refer to the **test** split unless a block says otherwise. Type and token
+counts depend on the tokeniser and drift by ±2 between runs (reviewer B recounted 4,712 test
+types and 348,602 train tokens) [V computed].
 
 | Level | Cumulative lemma target (map) | Ranked from | Reliability |
 |---|---|---|---|
 | A1 | ~900 | WAXAL ranks 1–900 (after prefix stripping) + pinned hand lists | Good for function words and core nouns; domain-corrected |
-| A2 | ~1,800 | WAXAL ranks 901–1,800 + UGSpeechData + Common Voice text | Usable: ranks ≤ ~2,500 forms have frequency ≥ 5 |
+| A2 | ~1,800 | WAXAL ranks 901–1,800 + UGSpeechData; Common Voice text only after the MDC terms are read; African Storybook Asante Twi as a written check | Usable: ranks ≤ ~2,500 forms have frequency ≥ 5 |
 | B1 | ~2,800 | WAXAL tail + pool transcripts | Weak until pool transcripts reach ~1M tokens |
 | B2 | ~4,500 | Pool and radio transcripts | Not rankable from WAXAL; themed lists from concept domains meanwhile *(judgement)* |
 | C1 | ~6,500+ | Pool, radio, news text (akannews) | As B2 |
@@ -1593,7 +1751,15 @@ tokens, 14,905 types; top 1,000 → 88.2%. Test split alone: 51,815 tokens, top 
   technological measures that stop recipients exercising the licence on that file; publishing
   the same file DRM-free at a public URL is the cheap safeguard the plan already recommends.
   The table may carry any licence that does not prevent recipients from complying with
-  CC BY 4.0 (§3(b) as quoted above).
+  CC BY 4.0 (§3(a)(4), the Adapter's License clause quoted above; corrected by the resolver).
+- **Attribution line** for any shipped derivative: "Contains data derived from WAXAL v2.0.0
+  (Google Research; Akan ASR provided by the University of Ghana),
+  https://huggingface.co/datasets/google/WaxalNLP at revision
+  5f4d8ca24f2b9d168b2ee545f1febaaff4b40580, licensed CC BY 4.0
+  (https://creativecommons.org/licenses/by/4.0/). Modified by Okiri: normalised, filtered,
+  lemmatised and re-ranked." Cite the card's requested reference (bibtex `waxal2026`,
+  arXiv:2602.02734) in the credits [V: card read by reviewer B; revision hash from the
+  Hugging Face API, read by the resolver 9 Dec 2026, lastModified 2026-09-01].
 - **Server-only use** (case A) requires nothing beyond good-practice attribution.
 - **Keep the table free of share-alike inputs:** no BibleTTS, Wikipedia or CC BY-SA WAXAL
   languages in the Twi ranking. If any is added, the bundled table falls under CC BY-SA 4.0
@@ -1609,8 +1775,8 @@ tokens, 14,905 types; top 1,000 → 88.2%. Test split alone: 51,815 tokens, top 
    University of Ghana for a one-line confirmation, and a lawyer to note it (the plan's §1.5
    list).
 2. **Counts in the index.** `docs/curriculum/README.md` still lists tw as 52/39/36/29/23/16
-   (195). This pass may not touch that file; the resolver or index owner should update it to
-   52/44/39/29/23/16 (203).
+   (195). This session may not touch that file; the index owner should update it to
+   53/46/38/29/23/16 (205) after the resolver pass.
 3. **Prefix analyser validation** without native speakers: two AI reviewers on 500 forms is the
    stated substitute; disagreements logged, not hidden.
 4. **Fante filter quality:** the marker heuristic is crude (some markers, such as *do*, are
@@ -1618,7 +1784,8 @@ tokens, 14,905 types; top 1,000 → 88.2%. Test split alone: 51,815 tokens, top 
    would be better.
 5. **Recognition-only grammar exemption** for `akuapem-variant-recognition` and
    `biblical-and-literary-forms-recognition` (map "Proving content" 1), same request as ln and
-   tl.
+   tl; `optative-subjunctive` and `causative-ma` join it only if the owner rejects the
+   tone-free productive route (frame choice in context).
 6. **Pitch-line fading:** whether the card's pitch line fades at B1 or stays (S3).
 7. **Every [I] form and analysis**, above all the negative past, perfect and future, the
    consecutive forms, posture-verb aspect choice, the causative *ma* + optative, and the
@@ -1627,7 +1794,19 @@ tokens, 14,905 types; top 1,000 → 88.2%. Test split alone: 51,815 tokens, top 
 8. **Picture-task bias** in the primary list: how hard to down-weight colour and posture words
    before the pool transcripts exist *(judgement)*.
 9. **Quantifiers re-levelled to A2**: confirm no A2 content assumes otherwise.
-10. **Mozilla Data Collective terms** for Common Voice `tw` were not read.
+10. **Mozilla Data Collective terms** for Common Voice `tw` were not read; Common Voice stays
+    out of the ranking until they are.
+11. **MasakhaPOS Twi split** (CC-BY-4.0-NC): owner decision on internal-evaluation use, or a
+    commercial permission request to Masakhane.
+12. **Phonology can-dos B1–C2** are evidenced receptively in tw (map "Proving content" 7). Owner
+    decision: accept, or commission a rated tone test set so a scorer can be validated. With no
+    native rater in this project, tone feedback is otherwise permanently advisory.
+13. **Resolver additions to verify** against Osam (2004), Dolphyne (1988), Kügler's Akan
+    intonation work and the FSI course when an AI reviewer can open them: the consecutive *a-*
+    rule, the negative past and perfect shapes, *re-N-* as negative progressive, past-time
+    *na*, the associative possessive and its tone change, the question melody, *saa*, *ɛno*.
+14. **Per-block mastery frames:** the D6 convention in §2 covers every block; concrete
+    per-block frames (which copula, which frame per scene) are written with the content.
 
 ---
 
@@ -1644,7 +1823,10 @@ tokens, 14,905 types; top 1,000 → 88.2%. Test split alone: 51,815 tokens, top 
 - UGSpeechData landing page via https://doi.org/10.57760/sciencedb.22298 (Science Data Bank;
   licence metadata CC BY 4.0) [V].
 - MasakhaPOS README: https://raw.githubusercontent.com/masakhane-io/masakhane-pos/main/README.md
-  [V].
+  [V]; Twi split https://raw.githubusercontent.com/masakhane-io/masakhane-pos/main/data/twi/train.txt
+  [V, opened by the resolver].
+- Hugging Face API record for WAXAL (revision hash, gated=False):
+  https://huggingface.co/api/datasets/google/WaxalNLP [V, opened by the resolver].
 - Common Voice 17.0 Hugging Face record:
   https://huggingface.co/api/datasets/mozilla-foundation/common_voice_17_0 [V].
 
@@ -1656,6 +1838,7 @@ attested forms from WAX, AKN and FW2); `docs/curriculum/can-do.md`; `docs/curric
 
 **From knowledge, not opened [I]:** Christaller (1875, 1881/1933); Dolphyne (1988);
 Schachter and Fromkin (1968); Osam (1994, 2004); Boadi (2005); Saah (1994); Agyekum (2006,
-2010); Obeng (2003); Yankah (1995); Forson (1979); Redden, Owusu et al., *Twi Basic Course*
+2010) (AGY); Obeng (2003) (OBENG); Yankah (1995) (YANK95); Forson (1979); Kügler on Akan
+intonation (cited by reviewer A); Redden, Owusu et al., *Twi Basic Course*
 (FSI 1963); the 1978 Unified Akan Orthography; Rattray, *Ashanti Proverbs* (1916) and
 *Akan-Ashanti Folk-tales* (1930). Full references are in the map's Sources section.

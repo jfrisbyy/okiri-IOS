@@ -32,10 +32,38 @@ no native speaker or Akan linguist has reviewed this revision either, and none i
   [V-att] chunks are kept: they are quoted, not invented.
 - No id renamed or removed. Counts: 195 → 203 concepts; level-up count 180 → 188; grammar
   58 → 66.
+- **Correction (resolver, 9 Dec 2026):** the bullet above overstated the clean-up. Composed
+  [I] strings were still left in example cells (*me bo afu*, *wɔ pon no so*, *me nua*,
+  *me dea*, *Misusu sɛ …*, and inflected verbs punctuated as sentences). The resolver pass
+  below replaced them with labels and morpheme splits.
 - **[V computed]** in the new rows means counted on 9 December 2026 from the
   `transcription` column of WAXAL `aka_asr` test (`data/ASR/aka/aka-test-00000.parquet`,
   1,522 utterances, 33 speakers, 51,815 tokens after normalisation; method in `notes/tw.md`
   §4). The glosses and analyses are still [I].
+
+**Resolver revision (9 Dec 2026, session 8).** Applies the findings of two independent AI
+reviewers (`docs/curriculum/reviews/tw.md`). AI only: no native speaker or Akan linguist
+checked this either. All Twi analyses added here are [I].
+- **Added (2):** A1 `noun-possession-associative` (possessor noun + possessed noun, no
+  linker); A2 `past-state-na` (clause-initial *na* puts a stative or progressive clause in the
+  past).
+- **Re-levelled (1):** `grammatical-tone` B1 → A2, because A2 negation and A1 prefix
+  listening depend on it; it is now a prerequisite of `past-and-perfect-negation`.
+- **Re-described:** `consecutive-clauses` (the consecutive prefix *a-* follows a future or
+  progressive first verb; after a past every verb carries the past), `serial-verbs-basic`
+  (the same rule at A2), `past-and-perfect-negation` (*a-* + nasal for the negative past;
+  nasal + completive vowel for the negative perfect), `future-negative` (*re-* + nasal is
+  also the negative progressive), `negation-nasal-prefix`, `question-intonation` and
+  `yes-no-questions` (final lengthening on a low or falling pitch, not a rise),
+  `independent-pronouns` (*ɛno* for things), `demonstratives-yi-saa` (*saa* is "so, such"),
+  `two-level-tones` (downstep), `syllabic-nasals` (place of articulation),
+  `modals-tumi-ese-se` (*hia*, *nim*), `verbal-nouns-tw`, `posture-verbs-location` (evidence
+  wording), `simple-online-posts` and `introducing-yourself` (chunks before analysis).
+- **Prerequisites added:** `syllabic-nasals` → `negation-nasal-prefix`; `grammatical-tone` →
+  `past-and-perfect-negation`. `past-completive` now also serves `cando.a2.online`.
+- **Example cells:** the remaining composed [I] strings became labels and morpheme splits.
+- No id renamed or removed. Counts: 203 → 205 concepts; level-up count 188 → 190; grammar
+  66 → 68.
 
 **Launch level.** The owner decided on 8 December 2026 that Twi launches at full launch level,
 with no beta label and content as immersive as French or Spanish. Nothing in this map is
@@ -50,7 +78,9 @@ no pronunciation scorer anywhere), see `docs/languages/tw.md`.
   FineWeb-2 `twi_Latn` (FW2). The **gloss and the grammatical analysis are still [I]**.
 - **[I]** from my own knowledge, not checked here.
 - *(judgement)* marks a placement or design decision that is mine.
-- **Every other Twi example form in this file is [I]** and needs native verification. The forms
+- **Every other Twi example form in this file is [I]**: unchecked against a source. It is
+  checked by two independent AI reviewer passes against the references below when they can be
+  opened, with unresolved points logged in `docs/curriculum/reviews/tw.md`. The forms
   are kept minimal: single words, prefixes and two- or three-word chunks. No invented dialogue
   is presented as authoritative. In line with `can-do.md` §3, prefixes, particles and function
   words appear as labels.
@@ -166,13 +196,13 @@ of [I]. The ordering rests on:
 
 | | A1 | A2 | B1 | B2 | C1 | C2 | Total |
 |---|---|---|---|---|---|---|---|
-| Grammar | 22 | 21 | 14 | 6 | 2 | 1 | 66 |
+| Grammar | 23 | 22 | 14 | 6 | 2 | 1 | 68 |
 | Vocabulary | 15 | 11 | 7 | 7 | 4 | 2 | 46 |
-| Pronunciation | 6 | 3 | 2 | 1 | 1 | 2 | 15 |
+| Pronunciation | 6 | 4 | 1 | 1 | 1 | 2 | 15 |
 | Phrasing | 5 | 5 | 12 | 12 | 10 | 7 | 51 |
 | Register | 4 | 4 | 4 | 3 | 6 | 4 | 25 |
-| **All concepts** | 52 | 44 | 39 | 29 | 23 | 16 | 203 |
-| **Counted for level-up** (excluding pronunciation, D8) | 46 | 41 | 37 | 28 | 22 | 14 | 188 |
+| **All concepts** | 53 | 46 | 38 | 29 | 23 | 16 | 205 |
+| **Counted for level-up** (excluding pronunciation, D8) | 47 | 42 | 37 | 28 | 22 | 14 | 190 |
 
 | | A1 | A2 | B1 | B2 | C1 | C2 |
 |---|---|---|---|---|---|---|
@@ -180,7 +210,7 @@ of [I]. The ordering rests on:
 | **Receptive vocabulary target, cumulative lemmas** (planning numbers, not measured) | ~900 | ~1,800 | ~2,800 | ~4,500 | ~6,500+ | ~9,000+ |
 | **Feed media the learner can follow** | Learner-directed Twi, children's songs (Akan Tree TV, Kasa Kasa TV), slow cooking videos with strong visuals | Cooking, simple interviews, highlife and gospel with lyrics, short comedy clips | Talk shows, slow radio, Kumawood scenes, interviews | Twi TV and radio news (Adom, UTV, Kessben), call-in shows, full films | Fast comedy skits, drill and hiplife lyrics, panel debates, sermons | Anything: Fante and Bono radio, ceremonies, proverb-dense oratory |
 
-**Total:** 203 concepts (195 before the 9 December 2026 revision). Grammar is front-loaded: A1–B1 carry the prefixes, copulas,
+**Total:** 205 concepts (195 before the 9 December 2026 revision, 203 after the author pass). Grammar is front-loaded: A1–B1 carry the prefixes, copulas,
 aspect, negation, serial verbs, focus and relatives; B2 and up lean on register, proverbs and
 phrasing, as in the Haitian Creole, Swahili and Tagalog maps *(judgement)*.
 
@@ -199,7 +229,8 @@ phrasing, as in the Haitian Creole, Swahili and Tagalog maps *(judgement)*.
   `proverbs-recognition`, `proverbs-in-use`, `royal-and-ceremonial-oratory`; added 9 December
   2026: `posture-verbs-location`, `indefinite-pronouns-tw`, `from-until-fi-kosi`,
   `frequency-and-duration-tw`, `causative-ma`, `purpose-clauses-tw`, `verbal-nouns-tw`,
-  `sentence-final-particles-tw`.
+  `sentence-final-particles-tw`; added by the resolver the same day: `noun-possession-associative`,
+  `past-state-na`.
 
 ---
 
@@ -213,7 +244,7 @@ phrasing, as in the Haitian Creole, Swahili and Tagalog maps *(judgement)*.
 Kumasi, a family visit in London or the Bronx; prices in cedis; addressing strangers and
 elders by title.
 
-- Grammar (22): `svo-word-order`, `subject-pronoun-prefixes`, `independent-pronouns`, `object-pronouns`, `possessive-pronouns`, `copula-ye`, `copula-wo-location-having`, `copula-de-names`, `equative-ne`, `definite-no-indefinite-bi`, `demonstratives-yi-saa`, `noun-plural-prefixes`, `adjectives-after-noun`, `habitual-present`, `progressive-re`, `future-be`, `negation-nasal-prefix`, `imperatives-tw`, `question-words-tw`, `yes-no-questions`, `locative-postpositions`, `pe-want-se`.
+- Grammar (23): `svo-word-order`, `subject-pronoun-prefixes`, `independent-pronouns`, `object-pronouns`, `possessive-pronouns`, `noun-possession-associative`, `copula-ye`, `copula-wo-location-having`, `copula-de-names`, `equative-ne`, `definite-no-indefinite-bi`, `demonstratives-yi-saa`, `noun-plural-prefixes`, `adjectives-after-noun`, `habitual-present`, `progressive-re`, `future-be`, `negation-nasal-prefix`, `imperatives-tw`, `question-words-tw`, `yes-no-questions`, `locative-postpositions`, `pe-want-se`.
 - Vocabulary (15): `everyday-vocab`, `numbers-time`, `family-vocab`, `food-drink-vocab`, `home-vocab`, `colors-vocab`, `body-vocab`, `places-town-vocab`, `directions-vocab`, `jobs-vocab`, `days-months-seasons`, `common-adjectives`, `common-verbs`, `counting-people-forms`, `akan-day-names`.
 - Pronunciation (6): `open-vowels-e-o`, `alphabet-and-spelling-aloud`, `two-level-tones`, `digraph-consonants`, `syllabic-nasals`, `question-intonation`.
 - Phrasing (5): `introducing-yourself`, `likes-and-dislikes`, `everyday-transactions`, `simple-online-posts`, `relaying-simple-information`.
@@ -223,29 +254,30 @@ elders by title.
 |---|---|---|---|---|---|
 | `svo-word-order` | grammar | The basic order is subject, verb, object, with the subject pronoun written as a prefix on the verb; there are no noun classes or case endings | *me-* + verb + object (labels); *nsuo* [V-att WAX] | — | FSI63 [I]; OSAM [I] |
 | `subject-pronoun-prefixes` | grammar | me-, wo-, ɔ-/o-, ɛ-/e-, yɛ-/ye-, mo-, wɔ-/wo- prefixed to the verb; one form for he and she; ɛ- for it | *mekɔ*, *wokɔ*, *ɔkɔ*, *yɛkɔ* [I] | `svo-word-order` | FSI63 [I]; DOL88 [I] |
-| `independent-pronouns` | grammar | me, wo, ɔno, yɛn, mo, wɔn standing alone, in answers and for emphasis; ɔno covers he, she and (for things) it | *me*, *ɔno*, *wɔn* [I] | `subject-pronoun-prefixes` | FSI63 [I] |
+| `independent-pronouns` | grammar | me, wo, ɔno, yɛn, mo, wɔn standing alone, in answers and for emphasis; ɔno for he or she; ɛno for a thing (it, that one) | *me*, *ɔno*, *wɔn*, *ɛno* [I] | `subject-pronoun-prefixes` | FSI63 [I] |
 | `object-pronouns` | grammar | Object pronouns after the verb (me, wo, no, yɛn, mo, wɔn); no for him or her; a thing already mentioned is often left out | *no* (him, her) [I] | `subject-pronoun-prefixes` | FSI63 [I]; OSAM [I] |
-| `possessive-pronouns` | grammar | me, wo, ne, yɛn, mo, wɔn before the noun; contracted to m', w', n' before a vowel | *me maame*, *w'anim* [V-att WAX], *n'ani* [V-att WAX] | `independent-pronouns` | FSI63 [I] |
+| `possessive-pronouns` | grammar | me, wo, ne, yɛn, mo, wɔn before the noun; contracted to m', w', n' before a vowel | *me*, *ne* (labels); *w'anim* [V-att WAX], *n'ani* [V-att WAX] | `independent-pronouns` | FSI63 [I] |
+| `noun-possession-associative` | grammar | Possessor noun before the possessed noun with no linking word; the possessed noun's tone may change; the same order builds compounds and the place words | possessor noun + possessed noun (labels) [I] | `possessive-pronouns`, `adjectives-after-noun` | FSI63 [I]; DOL88 [I]; added by the resolver, 9 Dec 2026 |
 | `copula-ye` | grammar | Yɛ for who or what someone is and for qualities; negative nyɛ | *yɛ*, *nyɛ* [I]; *Ɛnyɛ* [V-att WAX] | `svo-word-order` | FSI63 [I]; BOA05 [I] |
 | `copula-wo-location-having` | grammar | Wɔ for being somewhere and for having; the negative of both is nni | *wɔ*, *nni* [I]; *nni mu* [V-att WAX] | `copula-ye` | FSI63 [I]; BOA05 [I] |
-| `copula-de-names` | grammar | De after din (name) to say what someone is called; the impersonal wɔfrɛ me for I am called | *Me din de …* [I]; *no de Ama* [V-att WAX] | `copula-ye` | FSI63 [I] |
+| `copula-de-names` | grammar | De after din (name) to say what someone is called; the impersonal wɔfrɛ me for I am called | *din* + *de* (frame label) [I]; *no de Ama* [V-att WAX] | `copula-ye` | FSI63 [I] |
 | `equative-ne` | grammar | Ne to identify (this is my brother, that is the money): an equative copula distinct from the conjunction ne | *Ɛno ne sika* [V-att WAX] | `copula-ye` | BOA05 [I] |
 | `definite-no-indefinite-bi` | grammar | No after the noun phrase for a known thing; bi for a certain or some; no is also the object pronoun, so position tells them apart | *Gyata no* [V-att WAX], *Berɛ bi* [V-att WAX] | `svo-word-order` | FSI63 [I]; OSAM [I] |
-| `demonstratives-yi-saa` | grammar | Yi or eyi (this) after the noun; saa (that, such); ha (here) and hɔ (there) | *nnawɔtwe yi* [V-att WAX], *wɔ hɔ* [V-att WAX] | `definite-no-indefinite-bi` | FSI63 [I] |
+| `demonstratives-yi-saa` | grammar | Yi or eyi (this) after the noun; no after the noun also serves as that when pointing; ɛno (that one) standing alone; saa (so, such, like that; saa … no, that very …); ha (here) and hɔ (there) | *nnawɔtwe yi* [V-att WAX], *wɔ hɔ* [V-att WAX] | `definite-no-indefinite-bi` | FSI63 [I] |
 | `noun-plural-prefixes` | grammar | Plurals by prefix change (o-/ɔ- to a-, nasal n-/m-) and -foɔ for groups of people; many nouns do not change | *abofra/mmofra*, *onipa* / *nnipa* [V-att WAX], *Ghanafoɔ* [V-att WAX] | `definite-no-indefinite-bi` | CHR [I]; DOL88 [I] |
 | `adjectives-after-noun` | grammar | Adjectives and numbers follow the noun, before no or yi: noun, adjective, number, determiner | *dua kɛseɛ* [V-att WAX] | `definite-no-indefinite-bi` | FSI63 [I]; BOA05 [I] |
 | `habitual-present` | grammar | The unmarked verb for habits, states and general truths; it is not a progressive | *mekɔ* [I] | `subject-pronoun-prefixes` | OSAM [I]; DOL88 [I] |
-| `progressive-re` | grammar | Re- between the subject prefix and the verb for an action in progress | *Merekɔ.* [I]; *ɛredi* [V-att WAX] | `habitual-present` | OSAM [I] |
-| `future-be` | grammar | Bɛ- for the future; me- plus bɛ- contracts to mɛ- in speech and writing | *Mɛba.* [I]; *ɔbɛboa* [V-att WAX] | `habitual-present` | OSAM [I]; FSI63 [I] |
-| `negation-nasal-prefix` | grammar | A nasal prefix that matches the following consonant (n-, m-) negates the verb | *Mempɛ.* [I]; *nkɔ afuom* [V-att WAX] | `habitual-present` | DOL88 [I]; OSAM [I] |
-| `imperatives-tw` | grammar | The bare verb for a command, n- for a negative command, ma yɛn- for let's | *bra*, *kɔ*, *ma yɛn-* [I] | `negation-nasal-prefix` | FSI63 [I] |
+| `progressive-re` | grammar | Re- between the subject prefix and the verb for an action in progress | *me-re-kɔ* [I]; *ɛredi* [V-att WAX] | `habitual-present` | OSAM [I] |
+| `future-be` | grammar | Bɛ- for the future; me- plus bɛ- contracts to mɛ- in speech and writing | *mɛ-ba* [I]; *ɔbɛboa* [V-att WAX] | `habitual-present` | OSAM [I]; FSI63 [I] |
+| `negation-nasal-prefix` | grammar | A nasal prefix that matches the following consonant (n-, m-) negates the verb: alone for the habitual and the imperative; with re- for the progressive and future, with a- for the past | *me-m-pɛ* [I]; *nkɔ afuom* [V-att WAX] | `habitual-present`, `syllabic-nasals` | DOL88 [I]; OSAM [I] |
+| `imperatives-tw` | grammar | The bare verb for a command, n- for a negative command, ma yɛn- for let's (a fixed chunk here; its analysis is `causative-ma` at B1) | *bra*, *kɔ*, *ma yɛn-* [I] | `negation-nasal-prefix` | FSI63 [I] |
 | `question-words-tw` | grammar | Ɛdeɛn or dɛn (what), hwan (who), ɛhe (where), daben (when), adɛn nti (why), sɛn (how), ahe (how much), bɛn (which); often followed by na | *Adɛn nti* [V-att WAX], *hwan* [V-att WAX], *ahe* [I] | `svo-word-order` | FSI63 [I]; SAAH [I] |
-| `yes-no-questions` | grammar | Yes/no questions by intonation, optionally with final anaa; answers aane and daabi | *aane*, *daabi* [I] | `svo-word-order` | FSI63 [I]; DOL88 [I] |
-| `locative-postpositions` | grammar | Place is expressed with wɔ and a body-part or place noun after the noun: on, in, under, behind, in front of, about, beside | *ne nkyɛn* [V-att WAX], *wɔ pon no so* [I] | `copula-wo-location-having` | BOA05 [I]; OSAM [I] |
+| `yes-no-questions` | grammar | Yes/no questions by statement order with a question ending (often a lengthened final vowel on a low or falling pitch, not a rise), optionally with final anaa; answers aane and daabi | *aane*, *daabi* [I] | `svo-word-order` | FSI63 [I]; DOL88 [I] |
+| `locative-postpositions` | grammar | Place is expressed with wɔ and a body-part or place noun after the noun: on, in, under, behind, in front of, about, beside | *ne nkyɛn* [V-att WAX], *wɔ* … *so* (label) [I] | `copula-wo-location-having` | BOA05 [I]; OSAM [I] |
 | `pe-want-se` | grammar | Pɛ with a noun, or with sɛ and a clause, for want to | *Sɛ wopɛ sɛ wokɔ* [V-att WAX] | `habitual-present` | FSI63 [I] |
 | `everyday-vocab` | vocabulary | Core high-frequency words for people, objects and daily life from the spoken frequency list, including the English words Ghanaians use inside Twi | — | — | frequency list; CEFR |
 | `numbers-time` | vocabulary | Numbers 1 to 100, telling the time with nnɔn, prices; English numbers are common in fast speech and are accepted | *mmienu* [V-att WAX], *nnum* [V-att WAX], *nnɔn nnum* [V-att WAX] | `everyday-vocab` | FSI63 [I]; WAX |
-| `family-vocab` | vocabulary | Maame, papa or agya, nua (sibling, also cousin), ba, nana; the full matrilineal kin system comes at B1 | *me nua* [I] | `everyday-vocab` | FSI63 [I] |
+| `family-vocab` | vocabulary | Maame, papa or agya, nua (sibling, also cousin), ba, nana; the full matrilineal kin system comes at B1 | *nua* [I] | `everyday-vocab` | FSI63 [I] |
 | `food-drink-vocab` | vocabulary | Ghanaian staples and drinks: fufu, banku, kenkey, ampesi, nkwan (soup), nsuo; dishes are usually named in Twi even in English | *nkwan* [V-att WAX], *nsuo* [V-att WAX] | `everyday-vocab` | frequency list; (judgement) |
 | `home-vocab` | vocabulary | Fie (home), dan (room, house), compound house words, kitchen and yard | *fie*, *dan* [I] | `everyday-vocab` | FSI63 [I] |
 | `colors-vocab` | vocabulary | The three core colour words (tuntum, fitaa, kɔkɔɔ), colours named after things, and English colour words in everyday use | *fitaa* [V-att WAX] | `everyday-vocab` | DOL88 [I]; (judgement) |
@@ -260,14 +292,14 @@ elders by title.
 | `akan-day-names` | vocabulary | Every Akan has a day name for the weekday of birth (male and female forms: Kwadwo/Adwoa, Kofi/Afua, Kwame/Ama …); a common first question and a source of identity | *Ama* [V-att WAX] (Saturday, female), *Kofi*, *Afua* [I] | `days-months-seasons` | WAX; AGY [I] |
 | `open-vowels-e-o` | pronunciation | a e ɛ i o ɔ u: ɛ and ɔ are separate letters with separate sounds, and swapping them changes words | *kɔ* vs *ko* [I] | — | UAO78 [I]; DOL88 [I] |
 | `alphabet-and-spelling-aloud` | pronunciation | The Akan alphabet with ɛ and ɔ, how letters are named, and typing ɛ and ɔ on a phone keyboard | — | `open-vowels-e-o` | UAO78 [I] |
-| `two-level-tones` | pronunciation | Twi has high and low tones that distinguish words; spelling does not mark them, so tone is learnt by ear | — | `open-vowels-e-o` | DOL88 [I]; SCHFR68 [I] |
+| `two-level-tones` | pronunciation | Twi has high and low tones, and a high can be stepped down (downstep); tone distinguishes words, is not written and is learnt by ear | — | `open-vowels-e-o` | DOL88 [I]; SCHFR68 [I] |
 | `digraph-consonants` | pronunciation | Two-letter spellings for single sounds; tw, dw and hw sound close to ch, j and sh said with rounded lips | *Twi*, *dwom* 'song' [I] | `open-vowels-e-o` | DOL88 [I] |
-| `syllabic-nasals` | pronunciation | M and n can be whole syllables with their own tone (negation, plurals); they take the place of the following consonant | *mmienu*, *nnum* [I] | `two-level-tones` | DOL88 [I] |
-| `question-intonation` | pronunciation | The pitch pattern that marks a yes/no question when anaa is left out, layered over word tones | — | `yes-no-questions`, `two-level-tones` | DOL88 [I]; (judgement) |
-| `introducing-yourself` | phrasing | Name, day name, where you are from and live, what you do | *Me din de …* [I] | `copula-de-names`, `copula-ye`, `akan-day-names` | CEFR |
+| `syllabic-nasals` | pronunciation | M and n can be whole syllables with their own tone (negation, plurals); they take the place of articulation of the following consonant (m before p/b, n before t/d, ŋ before k/g) | *mmienu*, *nnum* [I] | `two-level-tones` | DOL88 [I] |
+| `question-intonation` | pronunciation | Yes/no questions are often marked at the end by a lengthened final vowel on a low or falling pitch, not a rising one, layered over word tones; anaa is optional | — | `yes-no-questions`, `two-level-tones` | DOL88 [I]; (judgement) |
+| `introducing-yourself` | phrasing | Name, day name, where you are from and live, what you do; origin and residence as fixed chunks before `from-until-fi-kosi` and `posture-verbs-location` | *din* + *de* (frame label) [I] | `copula-de-names`, `copula-ye`, `akan-day-names` | CEFR |
 | `likes-and-dislikes` | phrasing | Saying what you like with pɛ and ɛyɛ me dɛ, and what you do not | *ɛyɛ me dɛ* [V-att WAX] | `pe-want-se`, `negation-nasal-prefix` | CEFR; WAX |
 | `everyday-transactions` | phrasing | Asking the price, buying at a stall, small change, saying it is too much | *ahe* [I] | `question-words-tw`, `numbers-time` | CEFR; (judgement) |
-| `simple-online-posts` | phrasing | Short greetings and comments in Twi as Ghanaians write them online, with ɛ and ɔ or their chat stand-ins | — | `habitual-present`, `alphabet-and-spelling-aloud` | CEFR |
+| `simple-online-posts` | phrasing | Short greetings and comments in Twi as Ghanaians write them online, with ɛ and ɔ or their chat stand-ins; what they did and liked through two or three copied past chunks before the past is taught at A2 | — | `habitual-present`, `alphabet-and-spelling-aloud` | CEFR |
 | `relaying-simple-information` | phrasing | Passing on a simple fact heard or read, and inviting someone to speak | — | `numbers-time`, `demonstratives-yi-saa` | CEFR |
 | `greetings-politeness` | register | Wo ho te sɛn and its answers, medaase, mepa wo kyɛw, akwaaba, leave-taking; greeting before any request | *Wo ho te sɛn? Me ho yɛ.* *Medaase.* [I] | — | FSI63 [I]; AGY [I] |
 | `time-of-day-greetings` | register | Morning, afternoon and evening greetings, answered with yaa plus a word chosen by the age and sex of the greeter (agya, ɛna, nua) | *Maakye!* *Yaa ɛna.* [I] | `greetings-politeness` | FSI63 [I]; AGY [I] |
@@ -283,14 +315,20 @@ elders by title.
 - `akan-day-names` and `counting-people-forms` are A1 vocabulary because both turn up in the
   first exchanges (what day were you born, how many children) [I].
 - The past waits for A2, as in course order [I]; heritage learners will already recognise it.
+  The "what they did" half of `cando.a1.online` is met at A1 by two or three high-frequency
+  past forms taught as copied chunks inside `simple-online-posts` (recognition and copy, not
+  analysed); `past-completive` also serves `cando.a2.online` *(judgement; resolver, 9 Dec
+  2026)*.
+- `noun-possession-associative` (added by the resolver) is A1 because family, home and names
+  need possession between two nouns from the first lesson [I].
 
 ### A2: Waystage
 
 **Can do:** `cando.a2.*` in `can-do.md` §1.
 
-- Grammar (21): `past-completive`, `perfect-a`, `past-and-perfect-negation`, `future-negative`, `immediate-future-rebe`, `serial-verbs-basic`, `benefactive-ma`, `instrumental-de`, `comparative-sen`, `conjunctions-tw`, `complementiser-se`, `modals-tumi-ese-se`, `impersonal-wo-passive`, `itive-ventive-prefixes`, `possessive-dea`, `reflexive-ho`, `quantifiers-tw`, `posture-verbs-location`, `indefinite-pronouns-tw`, `from-until-fi-kosi`, `frequency-and-duration-tw`.
+- Grammar (22): `past-completive`, `perfect-a`, `past-state-na`, `past-and-perfect-negation`, `future-negative`, `immediate-future-rebe`, `serial-verbs-basic`, `benefactive-ma`, `instrumental-de`, `comparative-sen`, `conjunctions-tw`, `complementiser-se`, `modals-tumi-ese-se`, `impersonal-wo-passive`, `itive-ventive-prefixes`, `possessive-dea`, `reflexive-ho`, `quantifiers-tw`, `posture-verbs-location`, `indefinite-pronouns-tw`, `from-until-fi-kosi`, `frequency-and-duration-tw`.
 - Vocabulary (11): `shopping-money-vocab`, `big-numbers-and-years`, `travel-transport-vocab`, `health-vocab`, `daily-routine-vocab`, `leisure-sports-vocab`, `describing-people`, `feelings-vocab`, `nature-and-animals-vocab`, `clothing-vocab`, `weather-vocab`.
-- Pronunciation (3): `vowel-harmony-atr`, `palatalisation-and-labialisation`, `contractions-in-fast-speech`.
+- Pronunciation (4): `vowel-harmony-atr`, `palatalisation-and-labialisation`, `contractions-in-fast-speech`, `grammatical-tone`.
 - Phrasing (5): `everyday-connectors`, `invitations-and-arrangements`, `online-transactions`, `relaying-the-main-point`, `group-task-language`.
 - Register (4): `polite-requests`, `informal-messages`, `left-hand-etiquette`, `visiting-and-hospitality`.
 
@@ -298,22 +336,23 @@ elders by title.
 |---|---|---|---|---|---|
 | `past-completive` | grammar | The past by a lengthened final vowel, and in Asante a final -ɛ/-eɛ when the verb ends the clause | *kɔɔ* [V-att WAX], *kaeɛ* [V-att WAX], *kɔeɛ* [V-att WAX] | `habitual-present` | OSAM [I]; DOL88 [I] |
 | `perfect-a` | grammar | A- before the verb for a completed action that matters now; 3rd person singular wa- | *wadi* [V-att WAX], *agye din* [V-att WAX] | `past-completive` | OSAM [I] |
-| `past-and-perfect-negation` | grammar | How the past and perfect are negated (the nasal prefix with vowel and tone changes); taught with audio | *Mankɔ.* 'I didn't go' [I] | `past-completive`, `perfect-a`, `negation-nasal-prefix` | OSAM [I]; DOL88 [I] |
-| `future-negative` | grammar | The negative future uses re- with the nasal prefix, not bɛ- | *Merenkɔ.* [I] | `future-be`, `negation-nasal-prefix`, `progressive-re` | OSAM [I] |
+| `past-state-na` | grammar | Na at the start of a clause with a present, stative or progressive verb places it in the past: was doing, was at, had, used to; told apart from na (and) and focus na | *na* + clause (label) [I] | `progressive-re`, `copula-wo-location-having` | OSAM [I]; BOA05 [I]; added by the resolver, 9 Dec 2026 |
+| `past-and-perfect-negation` | grammar | Negative past: a- + nasal + root, with no past suffix. Negative perfect: nasal + root + the completive vowel (Asante -eɛ when clause-final). The a- and the suffix swap places relative to the positive forms; taught with audio | *ma-n-kɔ* 'I didn't go' [I]; *a-*, *N-*, *-eɛ* (labels) [I] | `past-completive`, `perfect-a`, `negation-nasal-prefix`, `grammatical-tone` | OSAM [I]; DOL88 [I] |
+| `future-negative` | grammar | Re- + nasal: the negative of both the progressive and the future (is not / will not), told apart by context and time words; never bɛ- + nasal | *me-re-n-kɔ* [I] | `future-be`, `negation-nasal-prefix`, `progressive-re` | OSAM [I] |
 | `immediate-future-rebe` | grammar | Rebɛ- for an action about to happen or intended | *ɔrebɛkyere* [V-att WAX] | `progressive-re`, `future-be` | OSAM [I] |
-| `serial-verbs-basic` | grammar | Two or more verbs in a row with one subject do the work of prepositions and compound verbs (take-come = bring) | *fa … bra* [I]; *fa w'ani kyerɛ* [V-att WAX] | `habitual-present`, `past-completive` | OSAM [I]; BOA05 [I] |
+| `serial-verbs-basic` | grammar | Two or more verbs in a row with one subject do the work of prepositions and compound verbs (take-come = bring); after a future or progressive first verb the later verbs take the consecutive prefix a-, after a past each verb carries the past | *fa … bra* [I]; *fa w'ani kyerɛ* [V-att WAX] | `habitual-present`, `past-completive` | OSAM [I]; BOA05 [I] |
 | `benefactive-ma` | grammar | Ma (give) after the main verb for doing something for someone | *ma* [I] | `serial-verbs-basic` | OSAM [I] |
 | `instrumental-de` | grammar | De (take) before the main verb for an instrument or for the thing moved | *de ne nsa* [V-att WAX] | `serial-verbs-basic` | OSAM [I]; BOA05 [I] |
 | `comparative-sen` | grammar | X is bigger than Y with sen (exceed) or kyɛn; the superlative with sen biara; equality and likeness (as … as, like) with sɛ and te sɛ | *ɛkyɛn* [V-att WAX]; *sen biara*, *te sɛ* [I] | `adjectives-after-noun`, `copula-ye` | FSI63 [I]; BOA05 [I] |
 | `conjunctions-tw` | grammar | Ne (and, with) joins nouns; na joins clauses; nso (also, and too); nanso (but), anaa (or), enti (so) | *nso* [V computed: WAXAL, rank 5]; *nanso* [V-att WAX], *anaa* [V-att WAX], *enti* [V-att WAX] | `svo-word-order` | FSI63 [I]; WAX |
 | `complementiser-se` | grammar | Sɛ after saying, knowing, thinking and wanting | *kaa sɛ* [V-att WAX], *kyerɛ sɛ* [V-att WAX] | `pe-want-se` | BOA05 [I] |
-| `modals-tumi-ese-se` | grammar | Tumi for can and be able; ɛsɛ sɛ for must and should; ɛnsɛ sɛ for must not | *Ɛsɛ sɛ* [V-att WAX], *ɛbɛtumi* [V-att WAX] | `complementiser-se` | FSI63 [I] |
+| `modals-tumi-ese-se` | grammar | Tumi for can and be able; nim for know how to; ɛsɛ sɛ for must and should; ɛnsɛ sɛ for must not; hia and ɛhia sɛ for need and it is necessary | *Ɛsɛ sɛ* [V-att WAX], *ɛbɛtumi* [V-att WAX] | `complementiser-se` | FSI63 [I] |
 | `impersonal-wo-passive` | grammar | Twi has no passive form; wɔ- (they) does the job: they called me = I was called | *Wɔwoo me Dwoada* [V-att WAX] | `past-completive`, `object-pronouns` | BOA05 [I] |
 | `itive-ventive-prefixes` | grammar | Prefixes for going somewhere or coming here to do something | *kɔhwɛ* 'go and see' [I]; *akɔto* [V-att WAX] | `serial-verbs-basic` | OSAM [I] |
-| `possessive-dea` | grammar | Dea or deɛ after a possessor for mine, yours, Kofi's | *me dea* [I] | `possessive-pronouns` | FSI63 [I] |
+| `possessive-dea` | grammar | Dea or deɛ after a possessor for mine, yours, Kofi's | *dea*, *deɛ* [I] | `possessive-pronouns` | FSI63 [I] |
 | `reflexive-ho` | grammar | Possessive plus ho for myself, himself; the same ho is in wo ho te sɛn; each other with the plural possessive plus ho, often repeated | *ne ho* [V-att WAX] | `possessive-pronouns`, `object-pronouns` | CHR [I]; FSI63 [I] |
 | `quantifiers-tw` | grammar | Nyinaa, biara, pii, kakra, bi and their order after the noun | *nyinaa* [V-att WAX], *biara* [V-att WAX], *pii* [V-att WAX], *kakra* [V-att WAX] | `definite-no-indefinite-bi` | FSI63 [I]; WAX; re-levelled from B1, 9 Dec 2026 |
-| `posture-verbs-location` | grammar | Where people and things are is often said with a posture or state verb (sit, stand, lie, be placed, be inside) rather than wɔ, usually in the perfect or progressive, followed by a place word | *gyina*, *si*, *te*, *hyɛ* [V computed: WAXAL `aka_asr` test, top 30]; *da* [I] | `copula-wo-location-having`, `locative-postpositions`, `perfect-a` | OSAM [I]; WAXAL (counted) |
+| `posture-verbs-location` | grammar | Where people and things are is often said with a posture or state verb (sit, stand, lie, be placed, be inside), usually in the perfect or progressive, followed by a place word; wɔ is the neutral form, the posture verb the more specific one for physical position [I] | *gyina*, *si*, *te*, *hyɛ* [V computed: top-30 word forms in the WAXAL `aka_asr` test transcripts; senses not disambiguated, and the picture-description corpus inflates location talk]; *da* [I] | `copula-wo-location-having`, `locative-postpositions`, `perfect-a` | OSAM [I]; WAXAL (counted) |
 | `indefinite-pronouns-tw` | grammar | Obi (someone), biribi (something), baabi (somewhere) and their biara forms (anyone, anything, anywhere, every); with a negated verb they mean nobody, nothing, nowhere; hwee (nothing at all) and da (never) need the negative verb | *obi*, *biara* [V computed: WAXAL]; *biribi*, *baabi*, *hwee* [I] | `negation-nasal-prefix`, `quantifiers-tw` | FSI63 [I]; CHR [I] |
 | `from-until-fi-kosi` | grammar | Source and limit with serial verbs: fi or firi (leave, come from) before the starting point and kɔsi (reach) before the end point, for place and for time | *firi*, *fi* [V computed: WAXAL]; *kɔsi* [I] | `serial-verbs-basic`, `locative-postpositions` | OSAM [I]; BOA05 [I] |
 | `frequency-and-duration-tw` | grammar | How often (da biara, ɛtɔ da, mprɛ plus a number) and how long (a number of days, weeks or years with kyɛ or di), with the time adverbs for today, yesterday and tomorrow | *kyɛ* [V computed: WAXAL]; *mprɛ*, *nnɛ*, *ɔkyena* [I] | `numbers-time`, `quantifiers-tw` | FSI63 [I] |
@@ -324,13 +363,14 @@ elders by title.
 | `daily-routine-vocab` | vocabulary | Waking, bathing, eating, work, school, going to bed | — | `common-verbs` | CEFR |
 | `leisure-sports-vocab` | vocabulary | Football (Black Stars, Asante Kotoko), music, church activities, funerals and festivals as social life | *Asamoa Gyan* [V-att WAX] | `common-verbs` | (judgement) |
 | `describing-people` | vocabulary | Appearance and character words; tenten (tall), tia (short), personality words | *tenten* [I]; *atenten* [V-att WAX] (plural) | `common-adjectives` | frequency list |
-| `feelings-vocab` | vocabulary | Feelings are said with body parts: ani agye (eyes got: be happy), bo afu (chest swelled: be angry), werɛ ahow (be sad) | *n'ani agye* [V-att WAX]; *me bo afu* [I] | `body-vocab` | AGY [I]; WAX |
+| `feelings-vocab` | vocabulary | Feelings are said with body parts: ani agye (eyes got: be happy), bo afu (chest swelled: be angry), werɛ ahow (be sad) | *n'ani agye* [V-att WAX]; *bo* + *a-* + *fu* (chunk label) [I] | `body-vocab` | AGY [I]; WAX |
 | `nature-and-animals-vocab` | vocabulary | Animals of the folktales and the farm, trees, rivers, forest | *Gyata* [V-att WAX], *aboa* [V-att WAX] | `everyday-vocab` | WAX |
 | `clothing-vocab` | vocabulary | Clothes, cloth (ntoma), kente, and the verbs for wearing | *atade* [V-att WAX] | `everyday-vocab` | (judgement) |
 | `weather-vocab` | vocabulary | Sun, rain, heat, cold and wind as said on radio and in conversation | *nsuo bɛtotɔ* [V-att WAX], *ewiem* [V-att WAX] | `days-months-seasons` | WAX |
 | `vowel-harmony-atr` | pronunciation | Prefix vowels change with the root vowel (o-/ɔ-, e-/ɛ-, ye-/yɛ-); hearing it helps spelling and recognition | *ɔkɔ* vs *odi* [I] | `open-vowels-e-o`, `subject-pronoun-prefixes` | DOL88 [I]; SCHFR68 [I] |
 | `palatalisation-and-labialisation` | pronunciation | k, g, h before front vowels and the rounded tw, dw, hw; Asante pronunciation of them | — | `digraph-consonants` | DOL88 [I] |
 | `contractions-in-fast-speech` | pronunciation | mɛ- from me-bɛ-, m'/w'/n' before vowels, dropped vowels between words in fast speech | *mɛkɔ* [I]; *w'anim* [V-att WAX] | `future-be`, `possessive-pronouns` | DOL88 [I] |
+| `grammatical-tone` | pronunciation | Forms that differ only by tone, such as some aspect and negative forms, the optative against the negative, and the 3rd person plural against the 2nd singular prefix; learnt from audio | — | `two-level-tones`, `past-completive` | DOL88 [I]; OSAM [I]; re-levelled from B1, 9 Dec 2026 |
 | `everyday-connectors` | phrasing | Na, afei (then), enti, nanso and ɛfiri sɛ to join simple sentences | *afei* [V-att WAX], *ɛfiri sɛ* [V-att WAX] | `conjunctions-tw` | CEFR; WAX |
 | `invitations-and-arrangements` | phrasing | Inviting, accepting, declining politely, fixing a time and place | *ma yɛn-* [I] | `imperatives-tw`, `future-be` | CEFR |
 | `online-transactions` | phrasing | Mobile money (MoMo) and ordering online, where Twi and English mix | *MoMo* [I] | `shopping-money-vocab` | CEFR; (judgement) |
@@ -345,13 +385,17 @@ elders by title.
 - **Serial verbs at A2.** They replace prepositions (for, with, to), so A2 transactions cannot
   be done without `serial-verbs-basic`, `benefactive-ma` and `instrumental-de`. The longer
   series waits for B2 *(judgement)*.
-- **Negative past and perfect** (`past-and-perfect-negation`) need audio: the forms differ in
-  vowel and tone from the positive ones [I]. Judgement call 1.
+- **Negative past and perfect** (`past-and-perfect-negation`) need audio: the negative past
+  takes *a-* + nasal and the negative perfect nasal + completive vowel, and tone also changes
+  [I]. Judgement call 1. `grammatical-tone` is re-levelled here from B1 (resolver, 9 Dec 2026)
+  so that the tone contrasts these forms depend on are taught first.
+- `past-state-na` (added by the resolver) is A2 because the past of states (was at, had) and
+  the past progressive have no other productive form, and narrative uses it constantly [I].
 - `informal-messages` is A2 so that learners can read the comments under the videos they
   watch.
 - **Added 9 December 2026:** `posture-verbs-location` because describing where things are is
-  an A2 task and the posture verbs, not *wɔ*, dominate described scenes in the WAXAL Akan
-  transcripts [V computed]; `indefinite-pronouns-tw`, `from-until-fi-kosi` and
+  an A2 task and *gyina*, *si*, *te* and *hyɛ* are top-30 word forms in the WAXAL Akan test
+  transcripts [V computed; senses not disambiguated, picture-description corpus]; `indefinite-pronouns-tw`, `from-until-fi-kosi` and
   `frequency-and-duration-tw` because the checklist items G9, G15 and G16 had no concept;
   `quantifiers-tw` re-levelled here from B1 *(judgement)*.
 
@@ -361,7 +405,7 @@ elders by title.
 
 - Grammar (14): `relative-clauses-a-no`, `focus-na`, `topic-dee`, `conditionals-se-a`, `counterfactual-anka`, `reported-speech-se`, `consecutive-clauses`, `negation-in-serial-verbs`, `adverbial-clauses`, `optative-subjunctive`, `causative-ma`, `purpose-clauses-tw`, `verbal-nouns-tw`, `sentence-final-particles-tw`.
 - Vocabulary (7): `work-and-study-vocab`, `technology-internet-vocab`, `housing-vocab`, `everyday-admin-vocab`, `ideophones-and-intensifiers`, `abusua-and-kinship`, `life-events-vocab`.
-- Pronunciation (2): `grammatical-tone`, `nasalised-vowels`.
+- Pronunciation (1): `nasalised-vowels`.
 - Phrasing (12): `spoken-fillers`, `idioms`, `sequencing-a-story`, `expressing-opinion`, `cause-and-consequence`, `complaints-and-problems`, `hopes-plans-ambitions`, `online-comments-and-replies`, `summarising-a-short-text`, `checking-understanding`, `informal-go-between`, `market-bargaining`.
 - Register (4): `formal-register`, `code-switching-register`, `condolence-and-congratulation`, `religious-expressions-in-speech`.
 
@@ -373,13 +417,13 @@ elders by title.
 | `conditionals-se-a` | grammar | Sɛ at the start and a at the end of the condition, for if and whenever | *Sɛ wopɛ sɛ wokɔ* [V-att WAX] | `complementiser-se` | BOA05 [I]; WAX |
 | `counterfactual-anka` | grammar | Anka for what would happen or would have happened | *anka* [I] | `conditionals-se-a` | OSAM [I] |
 | `reported-speech-se` | grammar | Reporting statements and questions with ka sɛ and bisa sɛ, with pronoun shifts | *kaa sɛ* [V-att WAX] | `complementiser-se` | BOA05 [I] |
-| `consecutive-clauses` | grammar | Chaining events with na and the consecutive forms that follow a past verb in storytelling | *na ɔyii ne nsa* [V-att WAX] | `serial-verbs-basic`, `past-completive` | OSAM [I] |
+| `consecutive-clauses` | grammar | In a verb series or chain whose first verb is future, progressive or another non-past form, the following verbs take the consecutive prefix a-; after a past first verb, each verb carries the past; na links the clauses of a story | *na ɔyii ne nsa* [V-att WAX] | `serial-verbs-basic`, `past-completive` | OSAM [I] |
 | `negation-in-serial-verbs` | grammar | In a negative serial construction the negation shows on more than one verb | — | `serial-verbs-basic`, `negation-nasal-prefix` | OSAM [I] |
 | `adverbial-clauses` | grammar | Berɛ a (when), ɛfiri sɛ and ɛsiane sɛ (because), ansa na (before), … akyi (after) | *ɛsiane sɛ* [V-att WAX], *ɛfiri sɛ* [V-att WAX] | `conditionals-se-a` | BOA05 [I]; WAX |
-| `optative-subjunctive` | grammar | The n- form for wishes, third-person commands and blessings | *Ɔmmra.* [I] | `imperatives-tw` | OSAM [I] |
+| `optative-subjunctive` | grammar | The n- form for wishes, third-person commands and blessings | *ɔ-m-mra* [I] | `imperatives-tw` | OSAM [I] |
 | `causative-ma` | grammar | Ma before a person and a verb in its n- (optative) form for make, let or cause someone to do something; told apart from benefactive ma after the main verb | *ma* [I] | `benefactive-ma`, `optative-subjunctive` | OSAM [I]; BOA05 [I] |
 | `purpose-clauses-tw` | grammar | Purpose with sɛdeɛ (so that) plus a future or optative verb, with ama (so that, literally it gives) and with the go-and and come-and prefixes; result with enti and ama | *sɛdeɛ*, *ama* [I] | `causative-ma`, `complementiser-se` | BOA05 [I]; (judgement) |
-| `verbal-nouns-tw` | grammar | Nouns from verbs and verb phrases with an a- or n- prefix, sometimes with doubling or a suffix, for the act or result of doing (work, learning, eating); they fill the role an infinitive has in English | *adwuma*, *adesua* [V-att WAX]; *adidi* [I] | `noun-plural-prefixes`, `serial-verbs-basic` | CHR [I]; DOL88 [I] |
+| `verbal-nouns-tw` | grammar | Nouns from verbs and verb phrases with an a- or n- prefix, sometimes with doubling or a suffix, for the act or result of doing (learning, eating); they fill the role an infinitive has in English | *adesua* [V-att WAX]; *adidi* [I] | `noun-plural-prefixes`, `serial-verbs-basic` | CHR [I]; DOL88 [I] |
 | `sentence-final-particles-tw` | grammar | Clause-final particles that soften, urge or show attitude (o, oo, ɛ, anaa as a tag), told apart from the a that closes conditions and relatives; wɔse (they say) for hearsay; much of the meaning is in tone and length | *anaa* [V-att WAX]; *o*, *oo*, *wɔse* [I] | `yes-no-questions`, `conjunctions-tw` | SAAH [I]; (judgement) |
 | `work-and-study-vocab` | vocabulary | Work, trading, farming and school words; much office vocabulary is English | *adwuma* [V-att WAX], *adesua* [V-att WAX] | `jobs-vocab` | frequency list |
 | `technology-internet-vocab` | vocabulary | Mostly English words inside Twi grammar (phone, data, WhatsApp), with the few Twi terms in use | *intanɛt* [V-att AKN] | `twi-english-everyday-mixing` | AKN; (judgement) |
@@ -388,12 +432,11 @@ elders by title.
 | `ideophones-and-intensifiers` | vocabulary | Paa, koraa, yie, dodo and sound-symbolic words that intensify one adjective or verb each | *koraa* [V-att WAX], *yie* [V-att WAX], *dennennen* [V-att WAX] | `common-adjectives` | DOL88 [I]; WAX |
 | `abusua-and-kinship` | vocabulary | Abusua (matrilineal clan), wofa (mother's brother), nua for siblings and cousins, and why my sister may be a cousin | *abusua* [V-att WAX] | `family-vocab` | AGY [I]; (judgement) |
 | `life-events-vocab` | vocabulary | Ayie (funeral), aware (marriage), abadinto (naming), and what is said at each | *ayie* [I] | `abusua-and-kinship` | AGY [I] |
-| `grammatical-tone` | pronunciation | Forms that differ only by tone, such as some aspect and negative forms and the 3rd person subject; learnt from audio | — | `two-level-tones`, `past-completive` | DOL88 [I]; OSAM [I] |
 | `nasalised-vowels` | pronunciation | Vowels said through the nose, often not shown in spelling, which can change the word | — | `open-vowels-e-o` | DOL88 [I] |
 | `spoken-fillers` | phrasing | Fillers and backchannels heard in conversation and radio (ɛhɛ, saa?, na …, wate?) | *wate?* 'do you understand?' [I] | `conjunctions-tw` | frequency list; (judgement) |
 | `idioms` | phrasing | Everyday idioms built on ani, bo, tirim, ano and other body parts; only attested idioms are taught | *n'ani agye* [V-att WAX] | `feelings-vocab` | AGY [I] |
 | `sequencing-a-story` | phrasing | Telling a story or film plot in order with afei, na, ɛno akyi | *afei* [V-att WAX] | `consecutive-clauses`, `adverbial-clauses` | CEFR |
-| `expressing-opinion` | phrasing | Me deɛ, misusu sɛ, ɛyɛ me sɛ: giving and asking opinions with reasons | *Misusu sɛ …* [I] | `complementiser-se` | CEFR |
+| `expressing-opinion` | phrasing | Me deɛ, misusu sɛ, ɛyɛ me sɛ: giving and asking opinions with reasons | *susu* + *sɛ* (frame label) [I] | `complementiser-se` | CEFR |
 | `cause-and-consequence` | phrasing | Ɛfiri sɛ, ɛsiane sɛ, enti, ɛno nti for reasons and results | *ɛno nti* [V-att WAX] | `adverbial-clauses` | CEFR; WAX |
 | `complaints-and-problems` | phrasing | Explaining a problem to a trotro mate, a seller or a landlord without causing offence | — | `polite-requests`, `past-completive` | CEFR; (judgement) |
 | `hopes-plans-ambitions` | phrasing | Plans and hopes, with Nyame pɛ a (God willing) as a natural add-on | *Sɛ Nyame pɛ a* [I] | `future-be`, `pe-want-se` | CEFR |
@@ -583,8 +626,8 @@ All [I] unless marked; sources DOL88 and SCHFR68, not read in this pass.
   (`contractions-in-fast-speech`).
 - **What the card scores at launch** (see `docs/languages/tw.md` §4): segment accuracy and
   the ɛ/e and ɔ/o contrasts by forced alignment; tone by pitch-contour comparison with a
-  reference, shown as feedback but not scored until a native-rated test set exists
-  *(judgement)*.
+  reference, shown as feedback only. With no native rater available, tone feedback stays
+  advisory unless the owner commissions a rated test set *(judgement)*.
 
 ---
 
@@ -595,7 +638,7 @@ Contrast notes are notes on concepts, not new concepts. All [I].
 ### English (en), including Ghanaian-heritage learners
 
 - **Tone** (`two-level-tones`) is the biggest new thing; English stress habits flatten Twi
-  tones.
+  tones, and English speakers put a final rise on yes/no questions (`question-intonation`).
 - **ɛ and ɔ** (`open-vowels-e-o`) exist in English vowels (bet, thought) but not as letters.
 - **No he/she distinction** (`subject-pronoun-prefixes`): one form for both; English speakers
   overuse names to compensate.
@@ -618,8 +661,9 @@ Contrast notes are notes on concepts, not new concepts. All [I].
 
 ### Chinese, Simplified (zh-Hans)
 
-- **Tone** is familiar, but Twi tones are level (high, low, downstep), not contours, and carry
-  grammar as well as meaning (`grammatical-tone`).
+- **Tone** is familiar, but Twi has two level tones underlyingly, with falls and rises arising
+  on long vowels and high-low or low-high sequences, plus downstep; there are no lexical
+  contour tones like Mandarin's. Tone carries grammar as well as meaning (`grammatical-tone`).
 - **Serial verbs** are familiar from Mandarin (the *de* instrument pattern resembles 把/用, and
   *ma* resembles 给): a fast route through `serial-verbs-basic`.
 - **Aspect without tense** is familiar.
@@ -668,6 +712,10 @@ Contrast notes are notes on concepts, not new concepts. All [I].
 2. **Tone is proved by listening only.** Tone concepts (`two-level-tones`, `grammatical-tone`,
    `downstep-and-sentence-melody`) are proved by audio discrimination items. They are never
    tested by typing, and speaking feedback on tone is advisory until the scorer is validated.
+   Grammar whose forms differ only in tone (`optative-subjunctive`, `causative-ma`, the wo-/wɔ-
+   prefixes) is proved productively by choosing or typing the form in a context where only
+   one reading fits (a blessing frame, a "let him" frame, a pictured referent), never by
+   pronunciation.
 3. **Spelling tolerance at every level:**
    - Akuapem spellings are accepted.
    - Chat stand-ins (3 for ɛ, plain e and o) are accepted in chat-style answers; Okiri flags
@@ -683,6 +731,14 @@ Contrast notes are notes on concepts, not new concepts. All [I].
    from a wrong subject.
 6. **Attestation for idiom, proverb and slang.** Following `ln.md` §12, these items use only
    expressions attested in Okiri's captions or a cited source, never invented ones.
+7. **Phonology can-dos B1–C2 are evidenced receptively in tw** *(owner decision requested;
+   resolver, 9 Dec 2026)*. `cando.b1.phonology` to `cando.c2.phonology` describe production
+   (intelligibility, sentence stress and melody, full prosody). In tw the concepts that serve
+   them (`nasalised-vowels`, `downstep-and-sentence-melody`, `expressive-intonation`,
+   `prosody-for-precision`) can be scored only by listening items today: ASR transcripts carry
+   no tone and there is no tone scorer. Say-it lines are given segment-level intelligibility
+   feedback and an AI-judged prosody note marked advisory; neither counts as mastery evidence.
+   The validator's coverage check does not show this gap.
 
 ---
 
@@ -690,8 +746,10 @@ Contrast notes are notes on concepts, not new concepts. All [I].
 
 1. **Every form tagged [I]**, starting with the aspect system: the past and its Asante final
    -ɛ, the perfect, and especially the negative past, perfect and future
-   (`past-and-perfect-negation`, `future-negative`). Check with a native Asante teacher and
-   against FSI63 and OSAM.
+   (`past-and-perfect-negation`, `future-negative`), the consecutive *a-*, clause-initial
+   past *na* and the question melody. To be checked by the AI reviewer passes against FSI63,
+   OSAM, DOL88 and Kügler's Akan intonation work once those can be opened; no native check is
+   available.
 2. **Okiri's own spelling policy:** Asante forms with final -ɛ (*deɛ*, *berɛ*, *-foɔ*), as in
    the WAXAL and akannews texts, or the school-textbook standard. Ask the Bureau of Ghana
    Languages or a university Akan department (`docs/languages/tw.md` §6).
@@ -779,29 +837,30 @@ One fenced `concepts` block per level, in the seven-field format of `can-do.md` 
 are the Twi bundle loaded by language code (`tw`); they are not appended to the French
 `ConceptTaxonomy.swift`.
 
-### A1 (52 concepts)
+### A1 (53 concepts)
 
 ```concepts
 svo-word-order | Subject-verb-object order | grammar | A1 | - | cando.a1.grammar, cando.a1.speaking | The basic order is subject, verb, object, with the subject pronoun written as a prefix on the verb; there are no noun classes or case endings
 subject-pronoun-prefixes | Subject prefixes | grammar | A1 | svo-word-order | cando.a1.grammar | me-, wo-, ɔ-/o-, ɛ-/e-, yɛ-/ye-, mo-, wɔ-/wo- prefixed to the verb; one form for he and she; ɛ- for it
-independent-pronouns | Independent pronouns | grammar | A1 | subject-pronoun-prefixes | cando.a1.grammar, cando.a1.speaking | me, wo, ɔno, yɛn, mo, wɔn standing alone, in answers and for emphasis; ɔno covers he, she and (for things) it
+independent-pronouns | Independent pronouns | grammar | A1 | subject-pronoun-prefixes | cando.a1.grammar, cando.a1.speaking | me, wo, ɔno, yɛn, mo, wɔn standing alone, in answers and for emphasis; ɔno for he or she; ɛno for a thing (it, that one)
 object-pronouns | Object pronouns | grammar | A1 | subject-pronoun-prefixes | cando.a1.grammar | Object pronouns after the verb (me, wo, no, yɛn, mo, wɔn); no for him or her; a thing already mentioned is often left out
 possessive-pronouns | Possessives before the noun | grammar | A1 | independent-pronouns | cando.a1.grammar, cando.a1.writing | me, wo, ne, yɛn, mo, wɔn before the noun; contracted to m', w', n' before a vowel
+noun-possession-associative | Kofi's house: noun + noun possession | grammar | A1 | possessive-pronouns, adjectives-after-noun | cando.a1.grammar, cando.a1.vocabulary | Possessor noun before the possessed noun with no linking word; the possessed noun's tone may change; the same order builds compounds and the place words
 copula-ye | Yɛ (be: identity and quality) | grammar | A1 | svo-word-order | cando.a1.grammar, cando.a1.speaking | Yɛ for who or what someone is and for qualities; negative nyɛ
 copula-wo-location-having | Wɔ (be at, have) and nni | grammar | A1 | copula-ye | cando.a1.grammar, cando.a1.interaction | Wɔ for being somewhere and for having; the negative of both is nni
 copula-de-names | De (be called) | grammar | A1 | copula-ye | cando.a1.grammar, cando.a1.speaking | De after din (name) to say what someone is called; the impersonal wɔfrɛ me for I am called
 equative-ne | Ne (it is X) | grammar | A1 | copula-ye | cando.a1.grammar | Ne to identify (this is my brother, that is the money): an equative copula distinct from the conjunction ne
 definite-no-indefinite-bi | No (the) and bi (a certain) | grammar | A1 | svo-word-order | cando.a1.grammar, cando.a1.reading | No after the noun phrase for a known thing; bi for a certain or some; no is also the object pronoun, so position tells them apart
-demonstratives-yi-saa | Yi, saa, ha, hɔ | grammar | A1 | definite-no-indefinite-bi | cando.a1.grammar, cando.a1.mediation | Yi or eyi (this) after the noun; saa (that, such); ha (here) and hɔ (there)
+demonstratives-yi-saa | Yi, saa, ha, hɔ | grammar | A1 | definite-no-indefinite-bi | cando.a1.grammar, cando.a1.mediation | Yi or eyi (this) after the noun; no after the noun also serves as that when pointing; ɛno (that one) standing alone; saa (so, such, like that; saa … no, that very …); ha (here) and hɔ (there)
 noun-plural-prefixes | Noun plurals | grammar | A1 | definite-no-indefinite-bi | cando.a1.grammar, cando.a1.vocabulary | Plurals by prefix change (o-/ɔ- to a-, nasal n-/m-) and -foɔ for groups of people; many nouns do not change
 adjectives-after-noun | Adjectives and numbers after the noun | grammar | A1 | definite-no-indefinite-bi | cando.a1.grammar | Adjectives and numbers follow the noun, before no or yi: noun, adjective, number, determiner
 habitual-present | Bare verb (habitual and general present) | grammar | A1 | subject-pronoun-prefixes | cando.a1.grammar, cando.a1.speaking | The unmarked verb for habits, states and general truths; it is not a progressive
 progressive-re | Re- (ongoing action) | grammar | A1 | habitual-present | cando.a1.grammar | Re- between the subject prefix and the verb for an action in progress
 future-be | Bɛ- (future) | grammar | A1 | habitual-present | cando.a1.grammar | Bɛ- for the future; me- plus bɛ- contracts to mɛ- in speech and writing
-negation-nasal-prefix | Negation with n-/m- | grammar | A1 | habitual-present | cando.a1.grammar, cando.a1.interaction | A nasal prefix that matches the following consonant (n-, m-) negates the verb
-imperatives-tw | Commands and let's | grammar | A1 | negation-nasal-prefix | cando.a1.grammar, cando.a1.interaction | The bare verb for a command, n- for a negative command, ma yɛn- for let's
+negation-nasal-prefix | Negation with n-/m- | grammar | A1 | habitual-present, syllabic-nasals | cando.a1.grammar, cando.a1.interaction | A nasal prefix that matches the following consonant (n-, m-) negates the verb: alone for the habitual and the imperative; with re- for the progressive and future, with a- for the past
+imperatives-tw | Commands and let's | grammar | A1 | negation-nasal-prefix | cando.a1.grammar, cando.a1.interaction | The bare verb for a command, n- for a negative command, ma yɛn- for let's (a fixed chunk here; its analysis is causative-ma at B1)
 question-words-tw | Question words | grammar | A1 | svo-word-order | cando.a1.grammar, cando.a1.interaction | Ɛdeɛn or dɛn (what), hwan (who), ɛhe (where), daben (when), adɛn nti (why), sɛn (how), ahe (how much), bɛn (which); often followed by na
-yes-no-questions | Yes/no questions | grammar | A1 | svo-word-order | cando.a1.grammar, cando.a1.interaction | Yes/no questions by intonation, optionally with final anaa; answers aane and daabi
+yes-no-questions | Yes/no questions | grammar | A1 | svo-word-order | cando.a1.grammar, cando.a1.interaction | Yes/no questions by statement order with a question ending (often a lengthened final vowel on a low or falling pitch, not a rise), optionally with final anaa; answers aane and daabi
 locative-postpositions | Wɔ … so, mu, ase, akyi, anim, ho, nkyɛn | grammar | A1 | copula-wo-location-having | cando.a1.grammar, cando.a1.mediation | Place is expressed with wɔ and a body-part or place noun after the noun: on, in, under, behind, in front of, about, beside
 pe-want-se | Pɛ (want) and pɛ sɛ | grammar | A1 | habitual-present | cando.a1.grammar, cando.a1.speaking | Pɛ with a noun, or with sɛ and a clause, for want to
 everyday-vocab | Everyday words | vocabulary | A1 | - | cando.a1.vocabulary | Core high-frequency words for people, objects and daily life from the spoken frequency list, including the English words Ghanaians use inside Twi
@@ -821,14 +880,14 @@ counting-people-forms | Counting people | vocabulary | A1 | numbers-time | cando
 akan-day-names | Akan day names | vocabulary | A1 | days-months-seasons | cando.a1.vocabulary, cando.a1.speaking | Every Akan has a day name for the weekday of birth (male and female forms: Kwadwo/Adwoa, Kofi/Afua, Kwame/Ama …); a common first question and a source of identity
 open-vowels-e-o | The seven written vowels, with ɛ and ɔ | pronunciation | A1 | - | cando.a1.phonology, cando.a1.reading | a e ɛ i o ɔ u: ɛ and ɔ are separate letters with separate sounds, and swapping them changes words
 alphabet-and-spelling-aloud | Alphabet and spelling aloud | pronunciation | A1 | open-vowels-e-o | cando.a1.phonology, cando.a1.writing | The Akan alphabet with ɛ and ɔ, how letters are named, and typing ɛ and ɔ on a phone keyboard
-two-level-tones | High and low tone | pronunciation | A1 | open-vowels-e-o | cando.a1.phonology, cando.a1.listening | Twi has high and low tones that distinguish words; spelling does not mark them, so tone is learnt by ear
+two-level-tones | High and low tone | pronunciation | A1 | open-vowels-e-o | cando.a1.phonology, cando.a1.listening | Twi has high and low tones, and a high can be stepped down (downstep); tone distinguishes words, is not written and is learnt by ear
 digraph-consonants | Ky, gy, hy, tw, dw, kw, hw, nw, ny | pronunciation | A1 | open-vowels-e-o | cando.a1.phonology | Two-letter spellings for single sounds; tw, dw and hw sound close to ch, j and sh said with rounded lips
-syllabic-nasals | Syllabic nasals | pronunciation | A1 | two-level-tones | cando.a1.phonology | M and n can be whole syllables with their own tone (negation, plurals); they take the place of the following consonant
-question-intonation | Question melody | pronunciation | A1 | yes-no-questions, two-level-tones | cando.a1.phonology, cando.a1.interaction | The pitch pattern that marks a yes/no question when anaa is left out, layered over word tones
-introducing-yourself | Introducing yourself | phrasing | A1 | copula-de-names, copula-ye, akan-day-names | cando.a1.speaking, cando.a1.interaction | Name, day name, where you are from and live, what you do
+syllabic-nasals | Syllabic nasals | pronunciation | A1 | two-level-tones | cando.a1.phonology | M and n can be whole syllables with their own tone (negation, plurals); they take the place of articulation of the following consonant (m before p/b, n before t/d, ŋ before k/g)
+question-intonation | Question melody | pronunciation | A1 | yes-no-questions, two-level-tones | cando.a1.phonology, cando.a1.interaction | Yes/no questions are often marked at the end by a lengthened final vowel on a low or falling pitch, not a rising one, layered over word tones; anaa is optional
+introducing-yourself | Introducing yourself | phrasing | A1 | copula-de-names, copula-ye, akan-day-names | cando.a1.speaking, cando.a1.interaction | Name, day name, where you are from and live, what you do; origin and residence as fixed chunks before from-until-fi-kosi and posture-verbs-location
 likes-and-dislikes | Likes and dislikes | phrasing | A1 | pe-want-se, negation-nasal-prefix | cando.a1.speaking | Saying what you like with pɛ and ɛyɛ me dɛ, and what you do not
 everyday-transactions | Buying and asking prices | phrasing | A1 | question-words-tw, numbers-time | cando.a1.interaction, cando.a1.listening | Asking the price, buying at a stall, small change, saying it is too much
-simple-online-posts | Simple online posts | phrasing | A1 | habitual-present, alphabet-and-spelling-aloud | cando.a1.online, cando.a1.writing | Short greetings and comments in Twi as Ghanaians write them online, with ɛ and ɔ or their chat stand-ins
+simple-online-posts | Simple online posts | phrasing | A1 | habitual-present, alphabet-and-spelling-aloud | cando.a1.online, cando.a1.writing | Short greetings and comments in Twi as Ghanaians write them online, with ɛ and ɔ or their chat stand-ins; what they did and liked through two or three copied past chunks before the past is taught at A2
 relaying-simple-information | Passing on a name, price, time or place | phrasing | A1 | numbers-time, demonstratives-yi-saa | cando.a1.mediation | Passing on a simple fact heard or read, and inviting someone to speak
 greetings-politeness | Greetings, thanks, please | register | A1 | - | cando.a1.interaction, cando.a1.listening | Wo ho te sɛn and its answers, medaase, mepa wo kyɛw, akwaaba, leave-taking; greeting before any request
 time-of-day-greetings | Maakye, maaha, maadwo and their answers | register | A1 | greetings-politeness | cando.a1.interaction | Morning, afternoon and evening greetings, answered with yaa plus a word chosen by the age and sex of the greeter (agya, ɛna, nua)
@@ -836,27 +895,28 @@ respect-titles-and-elders | Titles of respect | register | A1 | greetings-polite
 twi-english-everyday-mixing | Twi with English words | register | A1 | everyday-vocab | cando.a1.listening, cando.a1.online | English words inside Twi sentences are normal everyday speech (numbers, phones, school, work); the learner is never required to mix and pure Twi is never wrong
 ```
 
-### A2 (44 concepts)
+### A2 (46 concepts)
 
 ```concepts
-past-completive | Past (completive) | grammar | A2 | habitual-present | cando.a2.grammar, cando.a2.speaking | The past by a lengthened final vowel, and in Asante a final -ɛ/-eɛ when the verb ends the clause
+past-completive | Past (completive) | grammar | A2 | habitual-present | cando.a2.grammar, cando.a2.speaking, cando.a2.online | The past by a lengthened final vowel, and in Asante a final -ɛ/-eɛ when the verb ends the clause
 perfect-a | Perfect a- (have done) | grammar | A2 | past-completive | cando.a2.grammar | A- before the verb for a completed action that matters now; 3rd person singular wa-
-past-and-perfect-negation | Negative past and perfect | grammar | A2 | past-completive, perfect-a, negation-nasal-prefix | cando.a2.grammar | How the past and perfect are negated (the nasal prefix with vowel and tone changes); taught with audio
-future-negative | Won't (re- plus n-) | grammar | A2 | future-be, negation-nasal-prefix, progressive-re | cando.a2.grammar | The negative future uses re- with the nasal prefix, not bɛ-
+past-state-na | Na for was and used to | grammar | A2 | progressive-re, copula-wo-location-having | cando.a2.grammar, cando.a2.speaking | Na at the start of a clause with a present, stative or progressive verb places it in the past: was doing, was at, had, used to; told apart from na (and) and focus na
+past-and-perfect-negation | Negative past and perfect | grammar | A2 | past-completive, perfect-a, negation-nasal-prefix, grammatical-tone | cando.a2.grammar | Negative past: a- + nasal + root, with no past suffix. Negative perfect: nasal + root + the completive vowel (Asante -eɛ when clause-final). The a- and the suffix swap places relative to the positive forms; taught with audio
+future-negative | Won't (re- plus n-) | grammar | A2 | future-be, negation-nasal-prefix, progressive-re | cando.a2.grammar | Re- + nasal: the negative of both the progressive and the future (is not / will not), told apart by context and time words; never bɛ- + nasal
 immediate-future-rebe | Rebɛ- (about to, going to) | grammar | A2 | progressive-re, future-be | cando.a2.grammar | Rebɛ- for an action about to happen or intended
-serial-verbs-basic | Serial verbs | grammar | A2 | habitual-present, past-completive | cando.a2.grammar, cando.a2.speaking | Two or more verbs in a row with one subject do the work of prepositions and compound verbs (take-come = bring)
+serial-verbs-basic | Serial verbs | grammar | A2 | habitual-present, past-completive | cando.a2.grammar, cando.a2.speaking | Two or more verbs in a row with one subject do the work of prepositions and compound verbs (take-come = bring); after a future or progressive first verb the later verbs take the consecutive prefix a-, after a past each verb carries the past
 benefactive-ma | Ma (for someone) | grammar | A2 | serial-verbs-basic | cando.a2.grammar, cando.a2.interaction | Ma (give) after the main verb for doing something for someone
 instrumental-de | De (with, using) | grammar | A2 | serial-verbs-basic | cando.a2.grammar | De (take) before the main verb for an instrument or for the thing moved
 comparative-sen | Comparison with sen and kyɛn | grammar | A2 | adjectives-after-noun, copula-ye | cando.a2.grammar, cando.a2.speaking | X is bigger than Y with sen (exceed) or kyɛn; the superlative with sen biara; equality and likeness (as … as, like) with sɛ and te sɛ
 conjunctions-tw | Na, ne, nanso, anaa, enti | grammar | A2 | svo-word-order | cando.a2.grammar, cando.a2.writing | Ne (and, with) joins nouns; na joins clauses; nso (also, and too); nanso (but), anaa (or), enti (so)
 complementiser-se | Sɛ (that) | grammar | A2 | pe-want-se | cando.a2.grammar | Sɛ after saying, knowing, thinking and wanting
-modals-tumi-ese-se | Tumi (can) and ɛsɛ sɛ (must) | grammar | A2 | complementiser-se | cando.a2.grammar, cando.a2.interaction | Tumi for can and be able; ɛsɛ sɛ for must and should; ɛnsɛ sɛ for must not
+modals-tumi-ese-se | Tumi (can) and ɛsɛ sɛ (must) | grammar | A2 | complementiser-se | cando.a2.grammar, cando.a2.interaction | Tumi for can and be able; nim for know how to; ɛsɛ sɛ for must and should; ɛnsɛ sɛ for must not; hia and ɛhia sɛ for need and it is necessary
 impersonal-wo-passive | Wɔ- (they) for the passive | grammar | A2 | past-completive, object-pronouns | cando.a2.grammar, cando.a2.reading | Twi has no passive form; wɔ- (they) does the job: they called me = I was called
 itive-ventive-prefixes | Kɔ- and bɛ- (go and, come and) | grammar | A2 | serial-verbs-basic | cando.a2.grammar | Prefixes for going somewhere or coming here to do something
 possessive-dea | Dea (the one of, mine) | grammar | A2 | possessive-pronouns | cando.a2.grammar | Dea or deɛ after a possessor for mine, yours, Kofi's
 reflexive-ho | Ho (self) | grammar | A2 | possessive-pronouns, object-pronouns | cando.a2.grammar | Possessive plus ho for myself, himself; the same ho is in wo ho te sɛn; each other with the plural possessive plus ho, often repeated
 quantifiers-tw | All, every, many, a little | grammar | A2 | definite-no-indefinite-bi | cando.a2.grammar, cando.a2.vocabulary | Nyinaa, biara, pii, kakra, bi and their order after the noun
-posture-verbs-location | Posture verbs for location (gyina, si, te, da, hyɛ) | grammar | A2 | copula-wo-location-having, locative-postpositions, perfect-a | cando.a2.grammar, cando.a2.speaking | Where people and things are is often said with a posture or state verb (sit, stand, lie, be placed, be inside) rather than wɔ, usually in the perfect or progressive, followed by a place word
+posture-verbs-location | Posture verbs for location (gyina, si, te, da, hyɛ) | grammar | A2 | copula-wo-location-having, locative-postpositions, perfect-a | cando.a2.grammar, cando.a2.speaking | Where people and things are is often said with a posture or state verb (sit, stand, lie, be placed, be inside), usually in the perfect or progressive, followed by a place word; wɔ is the neutral form, the posture verb the more specific one for physical position
 indefinite-pronouns-tw | Someone, something, nobody, nothing | grammar | A2 | negation-nasal-prefix, quantifiers-tw | cando.a2.grammar, cando.a2.interaction | Obi (someone), biribi (something), baabi (somewhere) and their biara forms (anyone, anything, anywhere, every); with a negated verb they mean nobody, nothing, nowhere; hwee (nothing at all) and da (never) need the negative verb
 from-until-fi-kosi | From … to: fi (firi) and kɔsi | grammar | A2 | serial-verbs-basic, locative-postpositions | cando.a2.grammar, cando.a2.listening | Source and limit with serial verbs: fi or firi (leave, come from) before the starting point and kɔsi (reach) before the end point, for place and for time
 frequency-and-duration-tw | How often and how long | grammar | A2 | numbers-time, quantifiers-tw | cando.a2.grammar, cando.a2.speaking | How often (da biara, ɛtɔ da, mprɛ plus a number) and how long (a number of days, weeks or years with kyɛ or di), with the time adverbs for today, yesterday and tomorrow
@@ -874,6 +934,7 @@ weather-vocab | Weather | vocabulary | A2 | days-months-seasons | cando.a2.vocab
 vowel-harmony-atr | Vowel harmony | pronunciation | A2 | open-vowels-e-o, subject-pronoun-prefixes | cando.a2.phonology | Prefix vowels change with the root vowel (o-/ɔ-, e-/ɛ-, ye-/yɛ-); hearing it helps spelling and recognition
 palatalisation-and-labialisation | Palatal and rounded consonants | pronunciation | A2 | digraph-consonants | cando.a2.phonology | k, g, h before front vowels and the rounded tw, dw, hw; Asante pronunciation of them
 contractions-in-fast-speech | Contractions and elision | pronunciation | A2 | future-be, possessive-pronouns | cando.a2.phonology, cando.a2.listening | mɛ- from me-bɛ-, m'/w'/n' before vowels, dropped vowels between words in fast speech
+grammatical-tone | Grammatical tone | pronunciation | A2 | two-level-tones, past-completive | cando.a2.phonology | Forms that differ only by tone, such as some aspect and negative forms, the optative against the negative, and the 3rd person plural against the 2nd singular prefix; learnt from audio
 everyday-connectors | Everyday connectors | phrasing | A2 | conjunctions-tw | cando.a2.writing, cando.a2.speaking | Na, afei (then), enti, nanso and ɛfiri sɛ to join simple sentences
 invitations-and-arrangements | Invitations and arrangements | phrasing | A2 | imperatives-tw, future-be | cando.a2.interaction, cando.a2.online | Inviting, accepting, declining politely, fixing a time and place
 online-transactions | Online transactions | phrasing | A2 | shopping-money-vocab | cando.a2.online | Mobile money (MoMo) and ordering online, where Twi and English mix
@@ -885,7 +946,7 @@ left-hand-etiquette | The left hand | register | A2 | respect-titles-and-elders 
 visiting-and-hospitality | Visiting: agoo, akwaaba, water | register | A2 | greetings-politeness | cando.a2.interaction, cando.a2.listening | Calling agoo at the door (answer: amee), being welcomed, being offered water, stating your mission after greetings
 ```
 
-### B1 (39 concepts)
+### B1 (38 concepts)
 
 ```concepts
 relative-clauses-a-no | Relative clauses with a … no | grammar | B1 | conjunctions-tw, definite-no-indefinite-bi | cando.b1.grammar, cando.b1.reading | The relative marker a after the noun and no closing the clause, with a pronoun left in place where needed
@@ -894,13 +955,13 @@ topic-dee | Deɛ (as for) | grammar | B1 | focus-na | cando.b1.grammar | Deɛ af
 conditionals-se-a | If and when: sɛ … a | grammar | B1 | complementiser-se | cando.b1.grammar, cando.b1.speaking | Sɛ at the start and a at the end of the condition, for if and whenever
 counterfactual-anka | Anka (would, would have) | grammar | B1 | conditionals-se-a | cando.b1.grammar | Anka for what would happen or would have happened
 reported-speech-se | Reported speech | grammar | B1 | complementiser-se | cando.b1.grammar, cando.b1.mediation | Reporting statements and questions with ka sɛ and bisa sɛ, with pronoun shifts
-consecutive-clauses | Narrative chains | grammar | B1 | serial-verbs-basic, past-completive | cando.b1.grammar, cando.b1.speaking | Chaining events with na and the consecutive forms that follow a past verb in storytelling
+consecutive-clauses | Narrative chains | grammar | B1 | serial-verbs-basic, past-completive | cando.b1.grammar, cando.b1.speaking | In a verb series or chain whose first verb is future, progressive or another non-past form, the following verbs take the consecutive prefix a-; after a past first verb, each verb carries the past; na links the clauses of a story
 negation-in-serial-verbs | Negating a verb series | grammar | B1 | serial-verbs-basic, negation-nasal-prefix | cando.b1.grammar | In a negative serial construction the negation shows on more than one verb
 adverbial-clauses | When, because, before, after | grammar | B1 | conditionals-se-a | cando.b1.grammar, cando.b1.writing | Berɛ a (when), ɛfiri sɛ and ɛsiane sɛ (because), ansa na (before), … akyi (after)
 optative-subjunctive | Let him, may it | grammar | B1 | imperatives-tw | cando.b1.grammar | The n- form for wishes, third-person commands and blessings
 causative-ma | Ma (make, let someone do) | grammar | B1 | benefactive-ma, optative-subjunctive | cando.b1.grammar, cando.b1.interaction | Ma before a person and a verb in its n- (optative) form for make, let or cause someone to do something; told apart from benefactive ma after the main verb
 purpose-clauses-tw | So that, in order to | grammar | B1 | causative-ma, complementiser-se | cando.b1.grammar, cando.b1.writing | Purpose with sɛdeɛ (so that) plus a future or optative verb, with ama (so that, literally it gives) and with the go-and and come-and prefixes; result with enti and ama
-verbal-nouns-tw | Verbal nouns | grammar | B1 | noun-plural-prefixes, serial-verbs-basic | cando.b1.grammar, cando.b1.reading | Nouns from verbs and verb phrases with an a- or n- prefix, sometimes with doubling or a suffix, for the act or result of doing (work, learning, eating); they fill the role an infinitive has in English
+verbal-nouns-tw | Verbal nouns | grammar | B1 | noun-plural-prefixes, serial-verbs-basic | cando.b1.grammar, cando.b1.reading | Nouns from verbs and verb phrases with an a- or n- prefix, sometimes with doubling or a suffix, for the act or result of doing (learning, eating); they fill the role an infinitive has in English
 sentence-final-particles-tw | Sentence-final particles and wɔse | grammar | B1 | yes-no-questions, conjunctions-tw | cando.b1.grammar, cando.b1.listening | Clause-final particles that soften, urge or show attitude (o, oo, ɛ, anaa as a tag), told apart from the a that closes conditions and relatives; wɔse (they say) for hearsay; much of the meaning is in tone and length
 work-and-study-vocab | Work and study | vocabulary | B1 | jobs-vocab | cando.b1.vocabulary | Work, trading, farming and school words; much office vocabulary is English
 technology-internet-vocab | Technology and internet | vocabulary | B1 | twi-english-everyday-mixing | cando.b1.vocabulary, cando.b1.online | Mostly English words inside Twi grammar (phone, data, WhatsApp), with the few Twi terms in use
@@ -909,7 +970,6 @@ everyday-admin-vocab | Everyday admin | vocabulary | B1 | work-and-study-vocab |
 ideophones-and-intensifiers | Ideophones and intensifiers | vocabulary | B1 | common-adjectives | cando.b1.vocabulary, cando.b1.speaking | Paa, koraa, yie, dodo and sound-symbolic words that intensify one adjective or verb each
 abusua-and-kinship | Abusua: the matrilineal family | vocabulary | B1 | family-vocab | cando.b1.vocabulary, cando.b1.reading | Abusua (matrilineal clan), wofa (mother's brother), nua for siblings and cousins, and why my sister may be a cousin
 life-events-vocab | Funerals, weddings, naming | vocabulary | B1 | abusua-and-kinship | cando.b1.vocabulary, cando.b1.listening | Ayie (funeral), aware (marriage), abadinto (naming), and what is said at each
-grammatical-tone | Grammatical tone | pronunciation | B1 | two-level-tones, past-completive | cando.b1.phonology | Forms that differ only by tone, such as some aspect and negative forms and the 3rd person subject; learnt from audio
 nasalised-vowels | Nasal vowels | pronunciation | B1 | open-vowels-e-o | cando.b1.phonology | Vowels said through the nose, often not shown in spelling, which can change the word
 spoken-fillers | Spoken fillers | phrasing | B1 | conjunctions-tw | cando.b1.interaction, cando.b1.listening | Fillers and backchannels heard in conversation and radio (ɛhɛ, saa?, na …, wate?)
 idioms | Body-part idioms | phrasing | B1 | feelings-vocab | cando.b1.vocabulary, cando.b1.listening | Everyday idioms built on ani, bo, tirim, ano and other body parts; only attested idioms are taught

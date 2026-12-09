@@ -3,7 +3,9 @@
 **Status:** author draft, session 8 (languages B), 9 December 2026. AI only: no native speaker
 or Filipino linguist has reviewed these notes, and none is assumed or promised. Two
 independent AI reviewer passes are the next step (`docs/curriculum/reviews/tl.md`, the
-resolver's job).
+resolver's job). **Resolved (9 Dec 2026):** both AI reviews are done and resolved; the
+resolver's changes to this file and the map are listed in `docs/curriculum/reviews/tl.md` §3.
+No native speaker checked any of it.
 
 **Variety taught** (from the map, `docs/curriculum/tl.md` header): Manila Tagalog-based
 Filipino as spoken, spelled to the KWF rules (*Ortograpiyang Pambansa*, *Manwal sa Masinop na
@@ -14,7 +16,8 @@ youth slang are recognition only.
 
 **What was verified today (9 December 2026):**
 - the map validates after this session's additions (`python3 docs/curriculum/validate.py
-  docs/curriculum/tl.md`: 215 concepts, OK) [V computed];
+  docs/curriculum/tl.md`: 215 concepts after the author's pass, 217 after the resolver's, OK)
+  [V computed];
 - every shared id of `can-do.md` §2 is present in the map's implementation list
   [V computed];
 - the licences of the frequency candidates, at the source: FineWeb-2 dataset card and the
@@ -34,8 +37,8 @@ otherwise is [I]**: the forms come from the map, whose forms are [I] unless the 
 markers, particles, affixes, function words, citation forms and stress labels (`can-do.md`
 §3).
 
-**Counts.** The map has **215** concepts (A1 55, A2 51, B1 43, B2 28, C1 22, C2 16) and §2
-has **215** notes blocks, one per id, in map order (level, then grammar, vocabulary,
+**Counts.** The map has **217** concepts (A1 55, A2 53, B1 43, B2 28, C1 22, C2 16) and §2
+has **217** notes blocks, one per id, in map order (level, then grammar, vocabulary,
 pronunciation, phrasing, register, as the implementation list orders them).
 
 ---
@@ -49,21 +52,21 @@ on 9 December 2026 (see the map's Revision note).
 
 | # | Area | Covered by | Note |
 |---|---|---|---|
-| G1 | Identity, description, existence, location | `predicate-first-order`, `existential-may-wala`, `sa-marker` (*nasa*), `ma-adjectives`, `ang-clefts` | No copula; *nasa* locates; *may/mayroon/wala* for existence and having |
+| G1 | Identity, description, existence, location | `predicate-first-order`, `existential-may-wala`, `sa-marker` (*nasa*), `demonstratives-tl` (*nandito* series), `ma-adjectives`, `ang-clefts`, added by the resolver: `stative-naka` | No copula; *nasa* locates; *may/mayroon/wala* for existence and having |
 | G2 | Nominal marking | `ang-topic-marker`, `ng-marker`, `sa-marker`, `personal-name-markers`, added: `quantifiers-tl` | No gender, noun class, case inflection or classifiers [I]; plural *mga*; definiteness shown by *ang* vs *ng* and by focus |
-| G3 | Pronouns, possessives, demonstratives, reflexives, pro-drop | `ang-pronouns`, `ng-pronouns`, `sa-pronouns`, `inclusive-exclusive-we`, `demonstratives-tl`, `clitic-pronoun-position`, added: `reflexive-sarili`; zero pronouns in added `ellipsis-and-reference-tl` | |
+| G3 | Pronouns, possessives, demonstratives, reflexives, pro-drop | `ang-pronouns`, `ng-pronouns`, `sa-pronouns`, `inclusive-exclusive-we`, `demonstratives-tl`, `clitic-pronoun-position`, added: `reflexive-sarili`, `manner-demonstratives-tl` (resolver); *kita* portmanteau in `ng-pronouns`; zero pronouns in added `ellipsis-and-reference-tl` | |
 | G4 | Verb agreement and person marking | N/A as agreement: Tagalog verbs do not agree in person or number [I]. Person is carried by the pronoun sets and their position (`ang-pronouns`, `ng-pronouns`, `clitic-pronoun-position`) | |
 | G5 | Present / non-past | `um-verbs-aspect`, `mag-verbs-aspect` (ongoing/habitual form) | Aspect, not tense |
 | G6 | Past / perfective | `um-verbs-aspect`, `mag-verbs-aspect`, `in-object-focus`, `past-time-reference`, `recent-perfective-ka` | |
 | G7 | Future / intention | `um-verbs-aspect` (contemplated form), `future-plans` | |
 | G8 | Aspect | `um-verbs-aspect`, `mag-verbs-aspect`, `recent-perfective-ka`, `past-narrative-aspect`, `aspect-nuance`, `repetitive-actions`, `pa-na-nuances` | Completed, ongoing/habitual, contemplated, recent-perfective |
 | G9 | Negation, negative pronouns, scope | `negation-hindi-huwag`, `existential-may-wala`, `pa-na-nuances`, added: `negative-indefinites-tl` | |
-| G10 | Questions | `yes-no-questions-ba`, `question-words-tl`, `tag-questions-diba`, `question-intonation` | |
+| G10 | Questions | `yes-no-questions-ba`, `question-words-tl` (incl. *kanino*, *gaano* + *ka-*), `tag-questions-diba`, `question-intonation` | |
 | G11 | Imperatives, requests, prohibitions, hortatives | `imperatives-tl`, `paki-requests`, `negation-hindi-huwag` (*huwag*), `polite-requests`, `inclusive-exclusive-we` (*tayo* for let's) | |
 | G12 | Modality | `pseudo-verbs-gusto`, `abilitative-maka`, `sana-optative`, added: `epistemic-baka-siguro` | |
 | G13 | Comparison | `comparatives-mas` | |
 | G14 | Quantity | `numbers-time`, `three-number-systems`, `ordinal-distributive-numbers`, added: `quantifiers-tl` | Numeral + linker, no measure words [I] |
-| G15 | Spatial relations, motion | `sa-marker`, `demonstratives-tl`, `directions-vocab`, added: `spatial-nouns-motion-tl` | |
+| G15 | Spatial relations, motion | `sa-marker`, `demonstratives-tl` (*dito*, *nandito* series), `directions-vocab`, added: `spatial-nouns-motion-tl`, `manner-demonstratives-tl` (resolver) | |
 | G16 | Time expressions | `numbers-time`, `days-months-seasons`, `past-time-reference`, `future-plans`, `kapag-when`, added: `time-frequency-tl`, `time-clauses-tl` | |
 | G17 | Coordination | `everyday-connectors` | |
 | G18 | Adverbial subordination | `kapag-when`, `para-purpose`, `kung-conditionals`, `cause-and-consequence`, `concession-and-opposition`, `formal-connectors`, `pag-gerund`, added: `time-clauses-tl` | |
@@ -74,7 +77,7 @@ on 9 December 2026 (see the map's Revision note).
 | G23 | Mood, evidentials | `sana-optative`, `reported-speech-daw` (hearsay *daw/raw*), `counterfactuals`, `abilitative-maka`, `involuntary-na` | |
 | G24 | Non-finite forms | `pseudo-verbs-gusto` (infinitive after *gusto* etc.), `pag-gerund`, `para-purpose`, `time-clauses-tl` (*bago* + infinitive) | No serial verb constructions in the West African sense [I] |
 | G25 | Information structure | `predicate-first-order`, `ay-inversion`, `ang-clefts`, `nominalised-predicates`, `focus-selection` | |
-| G26 | Word formation | `word-building`, `pag-gerund`, `stacked-affixes`, `creative-affixation`, `english-words-tagalog-grammar`, `nakaka-adjectives`, added: `reduplication-tl` | |
+| G26 | Word formation | `word-building`, `pag-gerund`, `stacked-affixes`, `creative-affixation`, `english-words-tagalog-grammar`, `nakaka-adjectives` (spoken and formal reduplication), added: `reduplication-tl`, `stative-naka` (resolver) | |
 | G27 | Discourse and final particles | `basic-particles`, `discourse-particles`, `tag-questions-diba`, `pa-na-nuances`, `enclitic-order`, `spoken-fillers`, added: `interjections-tl` | |
 | G28 | Ellipsis, cohesion, reference | added: `ellipsis-and-reference-tl`; `written-cohesion` (C1 phrasing) | |
 | G29 | Honorific and politeness morphology | `po-opo-respect` (the clitics *po/ho*, plural *kayo/ninyo/sila* to one person), `kinship-address-terms`, `polite-requests`, `social-maki` (*makiki-*) | Grammaticalised as clitics and pronoun choice, not verb morphology |
@@ -99,7 +102,7 @@ on 9 December 2026 (see the map's Revision note).
 | R3 | Varieties, code-switching | `taglish-everyday-register`, `taglish-register-choice`, `taglish-social-varieties`, `register-switching`, `social-meaning-of-variation`, `english-words-tagalog-grammar` |
 | R4 | Strong language | `strong-language-awareness` (recognition only) |
 | S1 | Orthography | `spelling-ng-mga`, `stress-and-accent-marks`, `nang-vs-ng`, `d-r-alternation`, added: `hyphen-and-loan-spelling` |
-| S2 | Typing and input | N/A as a concept: Latin script on a standard keyboard; accent marks are optional and Okiri writes without them [V-doc: map, KWF via Wikipedia]; *ñ* appears in names and some loans and the grader accepts *n* for it *(judgement)*; chat spellings handled by the grader's tolerance (map, "Proving content" §4) |
+| S2 | Typing and input | No separate concept; covered by grader normalisation (§4.4): straight and curly apostrophes both accepted in contractions (*'di*, *'yan*, *'yung*, *'wag*; the iOS keyboard turns ' into ’), hyphen forms (*mag-aral*, *nag-text*) accepted with or without the hyphen in chat items and taught in `hyphen-and-loan-spelling`, *n* for *ñ*, accent marks never required [V-doc: map, KWF via Wikipedia] *(judgement)* |
 | S3 | Reading aids and fading | `stress-and-accent-marks`: stress and glottal marks appear only on the pronunciation card, never in running text, so there is nothing to fade *(judgement)* |
 
 ### Tagalog-specific concepts beyond the checklist
@@ -114,7 +117,10 @@ on 9 December 2026 (see the map's Revision note).
   `involuntary-na`, `ma-perception-verbs`, `ma-intransitive-verbs`.
 - **Second-position clitics and their order:** `clitic-pronoun-position`, `enclitic-order`.
 - **The linker *na/-ng*:** `linker-na-ng`, `relative-linker-clauses`, `nang-vs-ng`.
-- **Inclusive/exclusive *we* and the dual *kita*:** `inclusive-exclusive-we`.
+- **Inclusive/exclusive *we*:** `inclusive-exclusive-we` (dual *kita* recognition only);
+  **portmanteau *kita*** (*ko* + *ka*): `ng-pronouns`.
+- **Stative *naka-* and the manner demonstratives:** `stative-naka`, `manner-demonstratives-tl`
+  (added by the resolver).
 - **Pseudo-verbs:** `pseudo-verbs-gusto`.
 - **Exclamatives and affective adjectives:** `ang-exclamatives`, `nakaka-adjectives`,
   `intensifiers-tl`.
@@ -133,6 +139,25 @@ on 9 December 2026 (see the map's Revision note).
 ---
 
 ## §2 Grammar and usage notes, per concept
+
+**Default mastery and evidence rule** (resolver, 9 Dec 2026, review B4; applies to every block
+unless the block says otherwise) *(judgement)*:
+- **Threshold.** A block's mastery line must be met on two separate days. Where a block names
+  no number, the default is 8 of 10 items correct across the item types it names.
+- **Item types.** Only the types the app has: multiple choice, typed fill-blank, transform, tile
+  ordering, listening choice, and LLM-rubric writing items. "Rated X" (precise, natural,
+  appropriate, effective, cohesive) means a score at the block's level on that criterion of
+  the shared CEFR-band rubric (range, accuracy, coherence, register, task, mediation), scored
+  by the AI judge, with no error that changes meaning. No human rater is assumed.
+- **Speaking.** Tagalog has no live learner recogniser routed yet (§3). Until one is, a spoken
+  task is done as typed turns, and a timed task becomes a typed text of similar length (about
+  100 words per spoken minute). Say-it items count only once a recogniser is routed.
+- **Feed path.** A correct comprehension check on a feed clip that contains the concept's
+  listed forms, or a tap-to-learn on one of them followed by a correct recall at the next
+  review, counts as one recognition item. Feed evidence alone can complete a recognition-only
+  concept; a productive concept also needs at least one productive item. Feed-captured gaps
+  are never prerequisite-blocked, so this is the main path for heritage learners.
+- **Recognition-only concepts:** 8 of 10 comprehension items; no production is asked.
 
 ### A1
 
@@ -173,16 +198,16 @@ on 9 December 2026 (see the map's Revision note).
 - **Teach and test:** full forms in short answers, *ka* in frames after the predicate. Test position choice (*ka* vs *ikaw*) and pronoun recognition in fast speech. Mastery: correct form in both positions.
 
 #### `inclusive-exclusive-we` · A1 · grammar
-- **Form:** *tayo* / *natin* / *atin* (with the listener) vs *kami* / *namin* / *amin* (without); dual *kita* (recognition).
+- **Form:** *tayo* / *natin* / *atin* (with the listener) vs *kami* / *namin* / *amin* (without). *kita* as the dual "you and I" is rare and recognition only; the frequent *kita* is the *ko* + *ka* portmanteau (`ng-pronouns`).
 - **Meaning and use:** every "we" chooses; *kami* to a listener excludes them socially; *tayo* is also the hortative "let's".
 - **Typical errors:** all six native languages lack the split; learners default to *kami*. zh-Hans speakers may know the 咱们/我们 split, a positive transfer [I].
 - **Teach and test:** picture scenes with the listener inside or outside the group. Choose the form; produce it in *let's* invitations. Mastery: 8 of 10 scene choices.
 
 #### `ng-pronouns` · A1 · grammar
-- **Form:** *ko, mo, niya, namin, natin, ninyo/niyo, nila*.
-- **Meaning and use:** possessor after the noun; non-topic actor after an object-focus verb (A2) and after pseudo-verbs (*gusto ko*).
-- **Typical errors:** using *ako* where *ko* is needed after *gusto*; placing *ko* before the noun; *niyo* vs *ninyo* register (both accepted, *niyo* spoken).
-- **Teach and test:** possession first; *gusto* + *ko/mo* as a chunk; actor role later. Item types: replace a name with a pronoun; choose *ako* vs *ko*. Mastery: possession and *gusto* frames without error.
+- **Form:** *ko, mo, niya, namin, natin, ninyo/niyo, nila*. Portmanteau *kita* = *ko* (I, actor) + *ka* (you, topic): *ko ka* never occurs; *ko* + *kayo* stays two words [I; S&O72].
+- **Meaning and use:** possessor after the noun; non-topic actor after an object-focus verb (A2) and after *gusto*-type pseudo-verbs. *kita* is among the most frequent clitics in speech (loving, helping, seeing, waiting for "you" with an "I" actor) and is met first as a chunk.
+- **Typical errors:** using *ako* where *ko* is needed after *gusto*; placing *ko* before the noun; *ko ka* for *kita*; *niyo* vs *ninyo* register (both accepted, *niyo* spoken).
+- **Teach and test:** possession first; *gusto* + *ko/mo* as a chunk; *kita* as a chunk at A1, productive once `in-object-focus` (A2) is known; actor role later. Item types: replace a name with a pronoun; choose *ako* vs *ko*; choose *kita* vs *ko kayo*. Mastery: 8 of 10 possession, *gusto* and *kita* frames without error.
 
 #### `sa-pronouns` · A1 · grammar
 - **Form:** *akin, iyo, kaniya/kanya, amin, atin, inyo, kanila*; before a noun with the linker (*aking*, *iyong*).
@@ -209,10 +234,10 @@ on 9 December 2026 (see the map's Revision note).
 - **Teach and test:** chunk first from feed clips; contrast *ang* + root (exclamation) with *ang* + *ma-* adjective + noun. Item types: react to a picture; recognise in audio. Mastery: five spontaneous exclamations in reaction tasks.
 
 #### `demonstratives-tl` · A1 · grammar
-- **Form:** *ito / iyan / iyon* (topic), *nito / niyan / niyon* (*ng*), *dito / diyan / doon* (*sa*, place); spoken *'to, 'yan, 'yun*; *heto, ayan, ayun* (here it is) for recognition.
-- **Meaning and use:** three-way distance: near speaker, near listener, far from both.
-- **Typical errors:** en, es, fr: two-way system assumed, *iyan* vs *iyon* misused; chat forms not recognised.
-- **Teach and test:** pointing games with speaker and listener positions. Item types: choose the form for a scene; recognise contractions in audio. Mastery: correct distance choice in 8 of 10.
+- **Form:** *ito / iyan / iyon* (topic), *nito / niyan / niyon* (*ng*), *dito / diyan / doon* (*sa*, place); spoken *'to, 'yan, 'yun*; locative-existential *nandito / nandiyan / nandoon* (formal *narito / nariyan / naroon*) for "is here / there"; *heto, ayan, ayun* (here it is) for recognition. Manner series *ganito* etc. in `manner-demonstratives-tl` (A2).
+- **Meaning and use:** three-way distance: near speaker, near listener, far from both. The *nandito* series answers *nasaan* for people and things where *nasa* + noun does not fit pronouns and deixis.
+- **Typical errors:** en, es, fr: two-way system assumed, *iyan* vs *iyon* misused; *dito* for "is here" (needs *nandito*); chat forms not recognised.
+- **Teach and test:** pointing games with speaker and listener positions; where-is answers. Item types: choose the form for a scene; recognise contractions in audio. Mastery: correct distance choice in 8 of 10, and 8 of 10 *nandito*-series answers.
 
 #### `existential-may-wala` · A1 · grammar
 - **Form:** *may* directly before a noun or verb; *mayroon*/*meron* with the linker or before a clitic; *wala* + linker for absence.
@@ -233,7 +258,7 @@ on 9 December 2026 (see the map's Revision note).
 - **Teach and test:** chunk the commonest negative and question frames first, then generalise. Item types: tile ordering; error spotting; spoken production after *hindi*. Mastery: correct position in five frame types.
 
 #### `um-verbs-aspect` · A1 · grammar
-- **Form:** infix *-um-* after the first consonant; four forms: infinitive/command (*-um-*), completed (*-um-*), ongoing (*-um-* + CV reduplication), contemplated (CV reduplication, no *-um-*).
+- **Form:** infix *-um-* after the first consonant; prefix *um-* on vowel-initial roots [I; S&O72]; four forms: infinitive/command (*-um-*), completed (*-um-*), ongoing (*-um-* + CV reduplication), contemplated (CV reduplication, no *-um-*).
 - **Meaning and use:** actor focus with intransitive and many transitive verbs; aspect (begun or not, finished or not), not tense.
 - **Typical errors:** everyone: reading contemplated as "future" and ongoing as "present" only; zh-Hans and en: infix placement; reduplicating the wrong syllable.
 - **Teach and test:** a timeline grid (begun? finished?) before tense words; form drills on five roots. Item types: choose the form for a time phrase; build forms from a root. Mastery: four forms of new roots, and the right form for a context.
@@ -245,10 +270,10 @@ on 9 December 2026 (see the map's Revision note).
 - **Teach and test:** same aspect grid as `um-verbs-aspect`, then mixed sets. Mastery: correct four forms and the right affix for the core roots.
 
 #### `pseudo-verbs-gusto` · A1 · grammar
-- **Form:** *gusto, ayaw, kailangan, puwede/pwede, dapat* (+ *ibig*, *nais* formal) + *ng*-actor + infinitive or noun; linker when the actor is absent.
+- **Form:** two sets [I; S&O72]. *gusto, ayaw, kailangan* (formal *ibig*, *nais*) + *ng*-actor + infinitive or noun (linker on the actor pronoun before an infinitive). *puwede/pwede* (formal *maaari*) and *dapat*: the actor takes the form the next verb's focus requires, the *ang*-form + linker before an actor-focus infinitive and the *ng*-form before an object-focus one (from A2). Linker on the pseudo-verb when no actor is expressed.
 - **Meaning and use:** want, not want, need, can/may, should. They do not inflect for aspect.
-- **Typical errors:** *ako* for *ko* (`ng-pronouns`); inflecting the following verb for aspect; English-order *I want* calques.
-- **Teach and test:** chunk *gusto ko* / *ayaw ko* first; then with infinitives. Item types: complete want/need frames; respond to offers. Mastery: five pseudo-verbs with correct actor form.
+- **Typical errors:** the wrong actor set for the pseudo-verb, both ways: *ako* after *gusto* (en, es, fr, pt-BR) and *ko* after *puwede*/*dapat* with an actor-focus verb (over-generalising the *gusto* rule); inflecting the following verb for aspect; English-order *I want* calques.
+- **Teach and test:** chunk *gusto ko* / *ayaw ko* + noun first (needs only `ng-pronouns`); then *puwede* / *dapat* + *ang*-pronoun; infinitives after `um-verbs-aspect`, at first as chunks of the commonest roots. Item types: complete want/need/can frames; choose *ako* vs *ko* by pseudo-verb; respond to offers. Mastery: 8 of 10 frames with the right actor set, both sets tested.
 
 #### `yes-no-questions-ba` · A1 · grammar
 - **Form:** rising intonation; optional clitic *ba* in second position; answers *oo*, *opo* (respect), *hindi*.
@@ -257,10 +282,10 @@ on 9 December 2026 (see the map's Revision note).
 - **Teach and test:** pair with `question-intonation` and `po-opo-respect`. Item types: insert *ba*; choose the answer word by addressee. Mastery: forms questions with and without *ba* correctly.
 
 #### `question-words-tl` · A1 · grammar
-- **Form:** *ano, sino, saan, kailan, bakit, paano, ilan, magkano, alin, nasaan*; often followed by *ang* (cleft) and attracting clitics.
-- **Meaning and use:** *saan* (where, events and directions) vs *nasaan* (where is X); *ilan* (how many) vs *magkano* (how much money).
-- **Typical errors:** *saan* for *nasaan*; *ilan* for prices; English-final placement.
-- **Teach and test:** question-word sorting by answer type; information-gap tasks. Mastery: right word for ten answer types.
+- **Form:** *ano, sino, kanino, saan, kailan, bakit, paano, ilan, magkano, alin, nasaan*; *gaano* + *ka-* + adjective root (how big, long, far; the same *ka-* degree base as *kasing-* in `comparatives-mas`); often followed by *ang* (cleft) and attracting clitics.
+- **Meaning and use:** *saan* (where, events and directions) vs *nasaan* (where is X); *ilan* (how many) vs *magkano* (how much money); *kanino* (whose, to/for whom) is the *sa*-form of *sino* (`sa-pronouns`, `personal-name-markers`); *gaano* frames degree and duration questions (`time-frequency-tl`): recognised at A1, produced at A2.
+- **Typical errors:** *saan* for *nasaan*; *ilan* for prices; *sino* for *kanino*; *gaano* + *ma-* adjective instead of *ka-* + root; English-final placement.
+- **Teach and test:** question-word sorting by answer type; information-gap tasks. Mastery: right word for 10 of 10 answer types (8 of 10 at first attempt), *gaano* frames from A2.
 
 #### `basic-particles` · A1 · grammar
 - **Form:** clitics *na* (already, now), *pa* (still, yet, more), *lang* (only, just), *din*/*rin* (also).
@@ -269,16 +294,16 @@ on 9 December 2026 (see the map's Revision note).
 - **Teach and test:** chunks from clips first, then contrast pairs. Item types: choose the particle for a context; place it. Mastery: correct choice and position in short answers.
 
 #### `paki-requests` · A1 · grammar
-- **Form:** *paki-* + verb root (object-focus logic: the thing requested is the topic); often with *po*.
-- **Meaning and use:** the everyday "please do"; with *po* to elders and staff.
-- **Typical errors:** adding *paki-* to an inflected verb; using *please* alone with elders.
-- **Teach and test:** chunk the commonest roots (repeat, pass, open); then free roots. Mastery: three requests in a service role-play.
+- **Form:** *paki-* + verb root (object-focus logic: the thing requested is the topic) for "please do (for me)"; *pa-* + root for "let me have / may I get" (the *pabili*, *pahingi*, *pahiram* types); both often with *po* [I].
+- **Meaning and use:** *paki-*: the addressee does it; *pa-*: the speaker receives or gets to do it (buying, asking for, borrowing). The two highest-frequency service frames at A1.
+- **Typical errors:** adding *paki-* to an inflected verb; *paki-* where *pa-* is meant (asking someone to buy instead of to sell to you); using *please* alone with elders.
+- **Teach and test:** chunk the commonest roots for each (repeat, pass, open; buy, ask for, borrow), then contrast pairs; needs only `predicate-first-order`. Mastery: 8 of 10 *paki-*/*pa-* choices and three requests in a service role-play (typed until a recogniser is routed).
 
 #### `imperatives-tl` · A1 · grammar
-- **Form:** infinitive (*-um-*, *mag-*, *-in*) + *ka/kayo*; *tayo* for let's; *tara* (come on).
+- **Form:** actor-focus infinitive (*-um-*, *mag-*, *ma-*) + *ka/kayo*; *tayo* for let's; *tara* (come on). From A2 (`in-object-focus`): object- or locative-focus infinitive (*-in*, *i-*, *-an*) + *mo/ninyo*, the addressee being the actor in the *ng*-form [I; S&O72].
 - **Meaning and use:** direct commands are softened with *na*, *naman*, *po* and *paki-*.
-- **Typical errors:** completed form used as command; bare commands to elders.
-- **Teach and test:** pair with `polite-requests` (A2). Item types: turn an infinitive into a command; choose softeners by addressee. Mastery: commands and let's-suggestions in a game task.
+- **Typical errors:** completed form used as command; bare commands to elders; from A2, *ka* with an *-in* imperative (which then reads as "you will be V-ed").
+- **Teach and test:** pair with `polite-requests` (A2). Item types: turn an infinitive into a command; choose softeners by addressee; from A2, choose *ka* vs *mo* by the verb's focus. Mastery: 8 of 10 commands and let's-suggestions in a game task; at A2, 8 of 10 *ka*/*mo* choices.
 
 #### `everyday-vocab` · A1 · vocabulary
 - **Scope:** core people, objects and daily-life words not covered by a themed id, plus the English nouns natives actually use (counted as English spans, not Tagalog lemmas).
@@ -368,31 +393,32 @@ on 9 December 2026 (see the map's Revision note).
 - **Contrast:** five vowel letters over a historical three-vowel system (/i~e/, /u~o/ variants in native words); no schwa reduction.
 - **Typical errors:** en and pt-BR: reducing unstressed vowels; pt-BR palatalising *t/d* before *i*.
 - **Scoring:** transcript-only today (vowel quality is not scorable); phoneme scoring later (§3).
-- **Teach and test:** listen-and-repeat with reference audio; minimal sets by label (full vowel vs reduced). Outside level-up (D8).
+- **Teach and test:** listen-and-repeat with reference audio; minimal sets by label (full vowel vs reduced). Outside level-up (D8). Mastery (outside level-up, D8): 8 of 10 listening discriminations by label; production is scored only once the forced-alignment route exists (§3).
 
 #### `glottal-stop` · A1 · pronunciation
 - **Contrast:** /ʔ/ vs none, word-finally, before written initial vowels and between vowels; unwritten in ordinary spelling.
 - **Typical errors:** everyone drops it, esp. es, fr, pt-BR.
 - **Scoring:** inferable from a transcript only where a minimal pair yields another word; otherwise forced alignment later.
-- **Teach and test:** minimal-pair families (glottal-final vs open-final) by label on the pronunciation card. Recognition before production.
+- **Phrase position:** a word-final glottal stop is normally lost phrase-medially, including before the linker *-ng* (the glottal-final noun + *-ng* type), so final-glottal pairs are audible mainly phrase-finally or in isolation [I].
+- **Teach and test:** minimal-pair families (glottal-final vs open-final) by label on the pronunciation card, presented in isolation or phrase-finally only. Recognition before production. Mastery (outside level-up, D8): 8 of 10 listening discriminations.
 
 #### `ng-velar-nasal` · A1 · pronunciation
 - **Contrast:** /ŋ/ in all positions, including word-initial, vs /n/ and /ng/ (n + g).
 - **Typical errors:** en, es, fr, pt-BR, hi: inserting a vowel or a /g/, or replacing with /n/ initially.
 - **Scoring:** transcript-level only when the recogniser returns a different word.
-- **Teach and test:** start from word-final /ŋ/ (known to en speakers), move it to initial position. Minimal pairs /ŋ/ vs /n/ by label.
+- **Teach and test:** start from word-final /ŋ/ (known to en speakers), move it to initial position. Minimal pairs /ŋ/ vs /n/ by label. Mastery (outside level-up, D8): 8 of 10 listening discriminations by label; production is scored only once the forced-alignment route exists (§3).
 
 #### `stress-and-accent-marks` · A1 · pronunciation
 - **Contrast:** penultimate vs final stress and presence of a final glottal stop: the four dictionary classes (*malumay*, *mabilis*, *malumi*, *maragsa*).
 - **Typical errors:** fr: phrase-final stress; zh-Hans: pitch on each syllable; all: ignoring stress in pairs.
 - **Scoring:** wrong stress inferable only via a different lexicon word; otherwise later.
-- **Teach and test:** the card shows stress and glottal marks from the lexicon; running text never does. Recognition of stress pairs by label; the marks themselves are recognition only.
+- **Teach and test:** the card shows stress and glottal marks from the lexicon; running text never does. Recognition of stress pairs by label; the marks themselves are recognition only. Mastery (outside level-up, D8): 8 of 10 listening discriminations by label; production is scored only once the forced-alignment route exists (§3).
 
 #### `tapped-r-and-plain-stops` · A1 · pronunciation
 - **Contrast:** tap /ɾ/ vs English approximant; unaspirated /p t k/ vs aspirated.
 - **Typical errors:** en: aspiration and approximant r; zh-Hans: aspirated stops and r; es and hi transfer well.
 - **Scoring:** not scorable from a transcript.
-- **Teach and test:** reference audio comparison; listening discrimination. Outside level-up.
+- **Teach and test:** reference audio comparison; listening discrimination. Outside level-up. Mastery (outside level-up, D8): 8 of 10 listening discriminations by label; production is scored only once the forced-alignment route exists (§3).
 
 #### `spelling-ng-mga` · A1 · pronunciation
 - **Contrast:** written *ng* read *nang*; *mga* read *manga*; the 28-letter alphabet with *ñ* and *ng* [V-doc: map, KWF via Wikipedia].
@@ -410,7 +436,7 @@ on 9 December 2026 (see the map's Revision note).
 - **Contrast:** final rise for yes/no questions without *ba* vs falling statement.
 - **Typical errors:** fr and en mostly fine; zh-Hans: tone-like pitch; heritage learners usually fine.
 - **Scoring:** not from a transcript; later from pitch tracking.
-- **Teach and test:** listening (question or statement?), then imitation. Recognition is the mastery evidence at A1.
+- **Teach and test:** listening (question or statement?), then imitation. Recognition is the mastery evidence at A1. Mastery (outside level-up, D8): 8 of 10 listening discriminations by label; production is scored only once the forced-alignment route exists (§3).
 
 #### `introducing-yourself` · A1 · phrasing
 - **Situation:** name, age, origin, residence, job, and whether one is Filipino-American or learning for family.
@@ -452,7 +478,7 @@ on 9 December 2026 (see the map's Revision note).
 - **Situation:** speaking to anyone older, in authority, or a stranger in service contexts.
 - **Frame by label:** clitic *po* (and *ho*, less formal) in second position; *opo* (yes, respectful); *kayo/ninyo* and *sila/nila* for one person as extra respect.
 - **Register boundary:** omitting *po* with elders is rude; overusing it with peers sounds distant or ironic.
-- **Teach and test:** addressee-switch drills; spoken role-play scored on *po* presence and position. Mastery: *po* in 90% of eligible turns. Heritage learners: production focus.
+- **Teach and test:** addressee-switch drills; role-play (typed until a tl recogniser is routed, §3) scored on *po* presence and position. Mastery: *po* in 90% of eligible turns over at least 10 turns. Heritage learners: production focus.
 
 #### `kinship-address-terms` · A1 · register
 - **Situation:** addressing family and strangers by kin titles.
@@ -464,12 +490,12 @@ on 9 December 2026 (see the map's Revision note).
 - **Situation:** everyday Manila speech mixes English words into Tagalog clauses.
 - **Frame by label:** Tagalog frame (markers, clitics, particles) + English nouns natives use.
 - **Register boundary:** pure Tagalog is never wrong; English never required (map, Taglish rules).
-- **Teach and test:** recognition of English spans in clips; grader accepts native-like insertions. No production mastery required at A1.
+- **Teach and test:** recognition of English spans in clips; grader accepts native-like insertions. No production mastery required at A1. Mastery: 8 of 10 English spans identified in clips; any native-like insertion or pure-Tagalog answer accepted in other items.
 
 ### A2
 
 #### `in-object-focus` · A2 · grammar
-- **Form:** suffix *-in* (*-hin* after a vowel) for infinitive; infix *-in-* for completed; *-in-* + CV reduplication for ongoing; CV reduplication + *-in* for contemplated; actor in the *ng* form, object as *ang* topic.
+- **Form:** suffix *-in* (*-hin* after vowel-final roots without a final glottal stop; glottal-final roots take *-in*) for infinitive; infix *-in-* for completed (prefix *in-* on vowel-initial roots, often *ni-* on *l*/*y*/*w*-initial roots) [I; S&O72]; *-in-* + CV reduplication for ongoing; CV reduplication + *-in* for contemplated; actor in the *ng* form, object as *ang* topic.
 - **Meaning and use:** the object (usually definite) is the topic. Natives use object focus very often for definite objects.
 - **Typical errors:** en, es, fr, pt-BR: avoiding it and over-using actor focus; building a passive; *ako* instead of *ko* for the actor; *-in-* + *-in* stacked on completed forms.
 - **Teach and test:** aspect grid again with the *-in* paradigm; then role mapping (doer *ng*, thing *ang*). Item types: transform actor-focus with a definite object; pick the topic. Mastery: four forms of new roots and correct role marking.
@@ -481,7 +507,7 @@ on 9 December 2026 (see the map's Revision note).
 - **Teach and test:** learn the affix with the root (lexical); sort roots by object-focus affix. Mastery: right affix and form for ten common roots.
 
 #### `an-locative-focus` · A2 · grammar
-- **Form:** suffix *-an* (*-han* after a vowel) with the *-in-* infix in completed/ongoing forms.
+- **Form:** suffix *-an* (*-han* after vowel-final roots without a final glottal stop; glottal-final roots take *-an*) with the *-in-* infix in completed/ongoing forms (*in-*/*ni-* before vowel-initial and *l*/*y*/*w* roots, as in `in-object-focus`) [I].
 - **Meaning and use:** topic is the place, the person affected or the surface (go to, help, pay, wash).
 - **Typical errors:** *sa* phrase kept after making it the topic; *-in* for *-an* roots.
 - **Teach and test:** contrast *-in* / *i-* / *-an* on one root where all three exist [I]; sort tasks. Mastery: picks the affix for 8 of 10 roots.
@@ -505,10 +531,10 @@ on 9 December 2026 (see the map's Revision note).
 - **Teach and test:** aspect grid for a small set; distinguish from adjectives by the aspect forms. Mastery: four forms of five roots.
 
 #### `nakaka-adjectives` · A2 · grammar
-- **Form:** *nakaka-* (also *nakakà-*/*naka-* in casual speech) + root.
-- **Meaning and use:** "making one laugh, annoyed, embarrassed, tired"; constant in vlogs and comments [I].
-- **Typical errors:** reading as abilitative (*can*) only; using *naka-* (state) instead.
-- **Teach and test:** reaction tasks to clips; contrast *nakaka-* vs *ma-* adjective of the same root. Mastery: five reactions with *nakaka-*.
+- **Form:** two reduplication patterns, both accepted [I; S&O72]. Everyday speech: *naka-* + *ka-* + root (the prefix's last syllable repeated: the *nakakatawa* type). Standard written Filipino (news, school, KWF): *naka-* + first CV of the root + root (the *nakatatawa* type).
+- **Meaning and use:** "making one laugh, annoyed, embarrassed, tired"; constant in vlogs and comments [I]. Learners meet the formal type in news text from B1 (`formal-register`).
+- **Typical errors:** reading it as abilitative (*can*) only; confusing it with stative *naka-* (`stative-naka`); marking the formal type wrong or "correcting" the spoken one.
+- **Teach and test:** reaction tasks to clips; contrast *nakaka-* vs *ma-* adjective of the same root; recognise both reduplication types. Grader and analyser keep both types in their variant tables (§4.3, §4.4). Mastery: five reactions with *nakaka-* (8 of 10 items).
 
 #### `recent-perfective-ka` · A2 · grammar
 - **Form:** *ka-* + CV reduplication + root, usually with *lang* and a *ng*-actor; no topic.
@@ -518,7 +544,7 @@ on 9 December 2026 (see the map's Revision note).
 
 #### `past-time-reference` · A2 · grammar
 - **Form:** completed forms + *kahapon, kanina, noong* + time noun; ongoing forms + *dati*/*noon* for past habits.
-- **Meaning and use:** narrating past events and habits.
+- **Meaning and use:** narrating past events and habits. The have-you-ever experience question (completed abilitative *naka-*/*nakapag-* + *na*) is taught here as an A2 chunk; the pattern is `abilitative-maka` (B1) (review A15).
 - **Typical errors:** completed form for past habits; *noon* vs *noong* (with following noun).
 - **Teach and test:** weekend-story prompts; timeline matching. Mastery: short past narrative with correct aspect.
 
@@ -553,10 +579,10 @@ on 9 December 2026 (see the map's Revision note).
 - **Teach and test:** rate-it tasks with register cues. Mastery: three intensifiers used in the right register.
 
 #### `enclitic-order` · A2 · grammar
-- **Form:** after the first word: one-syllable pronouns before particles; then *na/pa*, then *ba*, *daw*, *din*, *lang*, *naman*, *po* in a fixed relative order [I; S&O72, K93].
+- **Form:** after the first word [I; S&O72 ch. 6, to be checked against the text]: one-syllable pronouns (*ko*, *mo*, *ka*, and *kita*) first; then *na*/*pa*; then *po*/*ho*; then the other particles (*din/rin*, *lang*, *ba*, *daw*, *naman* …); two-syllable pronouns (*siya*, *kami*, *tayo*, *kayo*, *sila*, *namin*, *nila* …) normally after the particles. The inner order of the rarer particles is **unverified** and not tested as fixed.
 - **Meaning and use:** governs every clause with two or more clitics.
-- **Typical errors:** particles before pronouns; *po* in the wrong slot.
-- **Teach and test:** tile ordering with the most frequent pairs first. Mastery: correct order in pairs and triples.
+- **Typical errors:** putting all pronouns before particles; *po* last instead of early (before *ba*); *ba* before *din* or *lang*.
+- **Teach and test:** tile ordering with the most frequent pairs first (*na po*, *na ba*, *po ba*, *rin ba*, *lang ba*). Tile items must test the one-syllable vs two-syllable pronoun split. Mastery: 8 of 10 pairs and triples ordered correctly, drawn only from the verified slots.
 
 #### `pa-na-nuances` · A2 · grammar
 - **Form:** *hindi na* (not anymore), *hindi pa* (not yet), *wala na*, *meron pa*, *pa* (more), *na* (now).
@@ -594,35 +620,47 @@ on 9 December 2026 (see the map's Revision note).
 - **Typical errors:** en, es, fr: overusing *ay* because it looks like a copula.
 - **Teach and test:** reading signs and headlines; convert between orders. Mastery (A2): recognition; production is checked at B1.
 
-#### `reflexive-sarili` · A2 · grammar (added 9 Dec 2026)
-- **Form:** *sarili* + *ng*-pronoun or possessive (*sarili ko*-type); *sarili* + linker as "own"; *mag-isa* (alone).
+#### `reflexive-sarili` · A2 · grammar
+- **Form:** *sarili* + *ng*-pronoun or possessive (*sarili ko*-type); *sarili* + linker as "own"; *mag-isa* (alone). (Added 9 Dec 2026.)
 - **Meaning and use:** reflexive objects, emphatic self, own; *mag-isa* for by oneself.
 - **Typical errors:** en: plain pronoun for reflexive; es/fr: reflexive clitic logic transferred to verbs.
 - **Teach and test:** self-care and "by myself" tasks. Mastery: reflexive and "own" uses in context.
 
-#### `negative-indefinites-tl` · A2 · grammar (added 9 Dec 2026)
-- **Form:** *wala* + linker + noun or indefinite; *wala … kahit isa*; *hindi … kailanman*; formal *sinuman*, *anuman* (recognition).
+#### `negative-indefinites-tl` · A2 · grammar
+- **Form:** *wala* + linker + noun or indefinite; *wala … kahit isa*; *hindi … kailanman*; formal *sinuman*, *anuman* (recognition). (Added 9 Dec 2026.)
 - **Meaning and use:** nobody, nothing, never, nowhere; Tagalog builds these with *wala* and *kahit* rather than single negative pronouns [I].
 - **Typical errors:** *hindi* + question word as negative pronoun; es/fr double-negation transferred wrongly.
 - **Teach and test:** after `existential-may-wala`; answer-negatively tasks. Mastery: four negative-indefinite meanings.
 
-#### `quantifiers-tl` · A2 · grammar (added 9 Dec 2026)
-- **Form:** *lahat, marami, kaunti, ilan, iba, bawat, kalahati* + linker; numeral + linker + noun; *mga* + number for "about".
+#### `quantifiers-tl` · A2 · grammar
+- **Form:** *lahat, marami, kaunti, ilan, iba, bawat, kalahati* + linker; numeral + linker + noun; *mga* + number for "about". (Added 9 Dec 2026.)
 - **Meaning and use:** quantity without classifiers or measure words; *bawat* + noun for each.
 - **Typical errors:** zh-Hans: inserting a measure word; missing linker; *mga* misread as plural before numbers.
 - **Teach and test:** shopping and counting tasks. Mastery: six quantifiers with linker.
 
-#### `spatial-nouns-motion-tl` · A2 · grammar (added 9 Dec 2026)
-- **Form:** *sa* + relational noun (*loob, labas, ilalim, ibabaw, tabi, harap, likod*) + *ng*/*ni*; *galing (sa)*, *mula sa* (source); *papunta (sa)*, *hanggang* (goal); motion verbs with *-um-*.
+#### `spatial-nouns-motion-tl` · A2 · grammar
+- **Form:** *sa* + relational noun (*loob, labas, ilalim, ibabaw, tabi, harap, likod*) + *ng*/*ni*; *galing (sa)*, *mula sa* (source); *papunta (sa)*, *hanggang* (goal); motion verbs with *-um-*. (Added 9 Dec 2026.)
 - **Meaning and use:** precise position, source and goal.
 - **Typical errors:** en, es, fr: preposition-only thinking, dropping the *ng* after the relational noun; *galing* vs *mula* register.
 - **Teach and test:** picture positions; route narratives. Mastery: position and source/goal in a description task.
 
-#### `time-frequency-tl` · A2 · grammar (added 9 Dec 2026)
-- **Form:** *tuwing* + time noun; *araw-araw*; *lagi/palagi*, *madalas*, *minsan*, *bihira*; *hindi … kailanman*; *mula … hanggang*; duration phrases.
+#### `time-frequency-tl` · A2 · grammar
+- **Form:** *tuwing* + time noun; *araw-araw*; *lagi/palagi*, *madalas*, *minsan*, *bihira*; *hindi … kailanman*; *mula … hanggang*; duration phrases. (Added 9 Dec 2026.)
 - **Meaning and use:** routines, frequency, durations and spans.
 - **Typical errors:** *minsan* (sometimes / once) ambiguity; placing frequency adverbs English-style after the verb with clitics in the wrong slot.
 - **Teach and test:** routine descriptions; schedule reading. Mastery: frequency and span in a routine task.
+
+#### `stative-naka` · A2 · grammar
+- **Form:** *naka-* + root, no aspect inflection (the *nakaupo*, *nakahiga*, *nakatira* types); with clothing roots, "wearing" (added by the resolver, 9 Dec 2026, review A5) [I; S&O72].
+- **Meaning and use:** a resulting state or bodily position: seated, lying down, standing, wearing, living at. Very frequent in descriptions and where-is answers; *nakatira sa* is already an A1 chunk in `introducing-yourself`.
+- **Typical errors:** inflecting it for aspect; reading it as the completed abilitative *naka-* (managed to, `abilitative-maka`, B1) or as *nakaka-* (`nakaka-adjectives`); en, es, fr, pt-BR: a "be" word or a participle calque.
+- **Teach and test:** picture descriptions of positions and clothing; then a three-way sort: stative *naka-* vs *nakaka-* vs (from B1) abilitative *naka-*. Mastery: 8 of 10 descriptions with the right form, and 8 of 10 in the sort.
+
+#### `manner-demonstratives-tl` · A2 · grammar
+- **Form:** *ganito* / *ganyan* / *ganoon* (spoken *ganun*), the manner and likeness series matching the three-way distance of `demonstratives-tl`; with the linker before a noun (*ganitong* + noun) for "this kind of" (added by the resolver, 9 Dec 2026, review A6) [I; S&O72].
+- **Meaning and use:** "like this / like that" as manner adverbs (showing how something is done) and "such" before a noun. *ganun* is also a filler (`spoken-fillers`, B1); this concept teaches the content use.
+- **Typical errors:** *ito*/*iyan* where the manner series is needed; dropping the linker before a noun; the wrong distance member.
+- **Teach and test:** show-how tasks with gestures in clips; choose the series member by distance; recognise *ganun* as filler vs manner. Mastery: 8 of 10 choices, and the linker before a noun in 4 of 5 items.
 
 #### `ordinal-distributive-numbers` · A2 · grammar
 - **Form:** *ika-* + native numeral (ordinal), *una* (first); distributive *tig-*; *isa-isa*.
@@ -658,7 +696,7 @@ on 9 December 2026 (see the map's Revision note).
 - **Scope:** basketball, videoke, malling, games, music, series; many English spans.
 - **Size and band:** ~50 Tagalog items plus English spans (not counted).
 - **Entry data:** English span flag.
-- **Teach and test:** hobbies interview. Mastery: discusses hobbies for one minute.
+- **Teach and test:** hobbies interview. Mastery: a typed hobbies exchange of six or more turns using 10 items correctly (spoken once a tl recogniser is routed).
 
 #### `describing-people` · A2 · vocabulary
 - **Scope:** appearance and character, including colloquial descriptors.
@@ -670,19 +708,19 @@ on 9 December 2026 (see the map's Revision note).
 - **Scope:** emotions including those English splits differently (*hiya*, *tampo*, *kilig*, *inis*, *lungkot*).
 - **Size and band:** ~50 items.
 - **Entry data:** gloss with usage note for untranslatables.
-- **Teach and test:** match feelings to scenes. Mastery: uses five untranslatable feeling words appropriately in recognition tasks.
-
-#### `nature-and-animals-vocab` · A2 · vocabulary
-- **Scope:** animals, sea and islands, mountains, rice fields, typhoons.
-- **Size and band:** ~60 items.
-- **Entry data:** native vs Spanish/English term.
-- **Teach and test:** picture tasks; travel vlogs. Mastery: names 30 items.
+- **Teach and test:** match feelings to scenes. Mastery: 8 of 10 scene-matching items on the untranslatable feelings, and five of them used correctly in typed reactions.
 
 #### `weather-vocab` · A2 · vocabulary
 - **Scope:** heat, rain, humidity, typhoon signals (*signal no.*), floods (*baha*).
 - **Size and band:** ~30 items; moved from A1 (map).
 - **Entry data:** English terms in forecasts.
 - **Teach and test:** weather report listening. Mastery: understands a forecast.
+
+#### `nature-and-animals-vocab` · A2 · vocabulary
+- **Scope:** animals, sea and islands, mountains, rice fields, typhoons.
+- **Size and band:** ~60 items.
+- **Entry data:** native vs Spanish/English term.
+- **Teach and test:** picture tasks; travel vlogs. Mastery: names 30 items.
 
 #### `clothing-vocab` · A2 · vocabulary
 - **Scope:** clothes and accessories (mostly loans), *barong*, Filipiniana.
@@ -696,14 +734,14 @@ on 9 December 2026 (see the map's Revision note).
 - **Entry data:** Spanish etymon, meaning shift flag.
 - **Teach and test:** es and pt-BR learners: recognise-and-respell tasks; others: pattern awareness. Mastery: reads and spells 20 loans.
 
-#### `religion-and-fiesta-vocab-tl` · A2 · vocabulary (added 9 Dec 2026)
-- **Scope:** church and Mass, patron saints, town fiesta, Simbang Gabi, Noche Buena, Undas, Holy Week; Islam and other faiths named respectfully.
+#### `religion-and-fiesta-vocab-tl` · A2 · vocabulary
+- **Scope:** church and Mass, patron saints, town fiesta, Simbang Gabi, Noche Buena, Undas, Holy Week; Islam and other faiths named respectfully. (Added 9 Dec 2026.)
 - **Size and band:** ~40 items; Spanish loans dominate.
 - **Entry data:** loan origin, faith context, sensitivity flag (`docs/languages/tl.md` §6 [V-doc]).
 - **Teach and test:** calendar and festival clips; neutral, non-devotional framing *(judgement)*. Mastery: recognises the main festivals and terms.
 
-#### `interjections-tl` · A2 · vocabulary (added 9 Dec 2026)
-- **Scope:** reaction words *naku, aray, hay, ay, uy, grabe, sayang, sige*.
+#### `interjections-tl` · A2 · vocabulary
+- **Scope:** reaction words *naku, aray, hay, ay, uy, grabe, sayang, sige*. (Added 9 Dec 2026.)
 - **Size and band:** ~20 items; high spoken frequency [I, check on captions].
 - **Entry data:** what it signals (surprise, pain, regret, agreement), strength, register.
 - **Teach and test:** match interjection to clip moment; use in chat replies. Mastery: picks the fitting reaction in 8 of 10.
@@ -721,14 +759,14 @@ on 9 December 2026 (see the map's Revision note).
 - **Teach and test:** listening first; register sort. Mastery: recognition at speed; production only in informal tasks.
 
 #### `affix-sound-changes` · A2 · pronunciation
-- **Contrast:** *o* → *u* before a suffix, stress shift, inserted *h* or *n*, vowel deletion (syncope) under suffixation.
+- **Contrast:** *o* → *u* before a suffix, stress shift, inserted *h* or *n* (*-hin*/*-han* only after vowel-final roots with no final glottal stop), vowel deletion (syncope) under suffixation; *-um-* and *-in-* become prefixes *um-*/*in-* on vowel-initial roots and *-in-* is often *ni-* before *l*/*y*/*w* [I]. The affix analyser (§4.3) uses the same conditions.
 - **Typical errors:** keeping the root unchanged; wrong stress.
 - **Scoring:** spelling in writing; stress later.
 - **Teach and test:** build suffixed forms from roots with the card showing stress. Mastery: ten correct suffixed spellings.
 
-#### `hyphen-and-loan-spelling` · A2 · pronunciation (added 9 Dec 2026)
-- **Contrast:** hyphen after a consonant-final prefix before a vowel-initial root (marks the glottal stop), before English or proper-noun roots, and in full reduplication; respelled vs kept loans [V-doc: map, KWF loan rules, secondary]; hyphen rules [I].
-- **Typical errors:** writing prefix + vowel root as one word; hyphenating CV reduplication.
+#### `hyphen-and-loan-spelling` · A2 · pronunciation
+- **Contrast:** hyphen after a consonant-final prefix before a vowel-initial root (marks the glottal stop), before English or proper-noun roots, and in full reduplication; respelled vs kept loans [V-doc: map, KWF loan rules, secondary]; hyphen rules [I]. (Added 9 Dec 2026.)
+- **Typical errors:** writing prefix + vowel root as one word; hyphenating CV reduplication of native roots (CV reduplication of English roots is hyphenated, as in `english-words-tagalog-grammar`).
 - **Scoring:** spelling items in writing tasks; tolerated in chat.
 - **Teach and test:** sort-and-spell tasks. Mastery: correct hyphenation in ten forms.
 
@@ -758,13 +796,13 @@ on 9 December 2026 (see the map's Revision note).
 
 #### `group-task-language` · A2 · phrasing
 - **Situation:** simple shared tasks.
-- **Frame by label:** *ano sa tingin mo*, *tayo*, *sige*, *game*.
+- **Frame by label:** a what-do-you-think question with *tingin*, *tayo*, *sige*, *game*.
 - **Register boundary:** *tayo* inclusiveness matters.
 - **Teach and test:** collaborative planning tasks. Mastery: suggests, asks and agrees.
 
 #### `polite-requests` · A2 · register
 - **Situation:** requests to elders, staff and strangers.
-- **Frame by label:** *paki-*, *puwede po ba*, *sana*, *naman*, *makiki-* (B1).
+- **Frame by label:** *paki-*, *puwede po ba*, *sana*, *naman*, *makiki-* service requests (pass through, use, borrow) as A2 chunks, the pattern at B1 (`social-maki`, review A15).
 - **Register boundary:** imperatives without softeners are rude to elders.
 - **Teach and test:** addressee-switch request tasks. Mastery: softened requests in three settings.
 
@@ -783,9 +821,9 @@ on 9 December 2026 (see the map's Revision note).
 - **Teach and test:** retell a clip keeping one participant as topic; error correction in connected text. Mastery: appropriate focus in a 150-word narrative.
 
 #### `abilitative-maka` · B1 · grammar
-- **Form:** *maka-* / *naka-* (actor), *makapag-* / *nakapag-* (for *mag-* roots); *ma-* / *na-* object-focus abilitative; *nakaka-* ongoing.
+- **Form:** *maka-* / *naka-* (actor), *makapag-* / *nakapag-* (for *mag-* roots); *ma-* / *na-* object-focus abilitative. Ongoing and contemplated forms reduplicate in two ways, both accepted: spoken, the prefix syllable (*nakakapunta*, *makakapagluto* types); formal written, the root's first syllable (*nakapupunta*, *makapagluluto* types) [I; S&O72]. The completed *naka-*/*nakapag-* + *na* experience question (have you ever …) is taught as an A2 chunk (map, A2 placement).
 - **Meaning and use:** being able to, managing to, getting to do.
-- **Typical errors:** *puwede* everywhere; confusing *naka-* abilitative with *naka-* stative.
+- **Typical errors:** *puwede* everywhere; confusing *naka-* abilitative with stative *naka-* (`stative-naka`, A2).
 - **Teach and test:** "did you manage to" dialogues. Mastery: five abilitative forms in context.
 
 #### `involuntary-na` · B1 · grammar
@@ -807,10 +845,10 @@ on 9 December 2026 (see the map's Revision note).
 - **Teach and test:** contrast *paki-* (you do it) with *makiki-* (let me). Mastery: right choice in five requests.
 
 #### `reciprocal-mag-an` · B1 · grammar
-- **Form:** *mag-* … *-an* (with reduplication for ongoing) for reciprocity; *magka-* for mutual relations (*magkapatid*-type).
+- **Form:** *mag-* … *-an* (with reduplication for ongoing) for reciprocity (the help-each-other and write-to-each-other types); *magka-* for mutual relations (*magkapatid*-type). Some verbs are lexically reciprocal with plain *mag-* and no *-an* (the *usap* type) [I].
 - **Meaning and use:** doing something to each other; being in a relation with each other.
-- **Typical errors:** using *sila* + plain verb for reciprocity.
-- **Teach and test:** relationship descriptions. Mastery: reciprocal and relational forms.
+- **Typical errors:** using *sila* + plain verb for reciprocity; adding *-an* to lexical reciprocals.
+- **Teach and test:** relationship descriptions. Mastery: 8 of 10 reciprocal and relational forms.
 
 #### `pag-gerund` · B1 · grammar
 - **Form:** *pag-* + root (for *-um-* roots), *pag-* + CV + root (for *mag-* roots), *pagka-* forms.
@@ -819,7 +857,7 @@ on 9 December 2026 (see the map's Revision note).
 - **Teach and test:** hobby and rule statements. Mastery: action nouns in three roles.
 
 #### `nang-vs-ng` · B1 · grammar
-- **Form:** *nang* (when, so that, manner, too much, between repeated verbs) vs marker *ng*; same sound [V-doc: map, KWF via Wikipedia].
+- **Form:** *nang* (past "when", = *noong*; "so that", = *upang*/*para*; manner adverbs; between repeated verbs, as in `repetitive-actions`; *na* + linker) vs marker *ng*; same sound [V-doc: map, KWF via Wikipedia, for the spelling distinction; the function list is I].
 - **Meaning and use:** spelling rule; natives often confuse them [I].
 - **Typical errors:** everyone, including heritage learners.
 - **Teach and test:** sort-by-function tasks; accepted as *ng* at A1–A2, flagged from B1 (map grading). Mastery: 90% correct spelling in writing.
@@ -878,26 +916,26 @@ on 9 December 2026 (see the map's Revision note).
 - **Typical errors:** omission (sounds blunt); misplacement; overuse of *talaga*.
 - **Teach and test:** particle-insertion tasks with context cues; listening for attitude. Mastery: appropriate particle in five contexts.
 
-#### `epistemic-baka-siguro` · B1 · grammar (added 9 Dec 2026)
-- **Form:** *baka*, *siguro*, *malamang*, *sigurado*, *tiyak*, formal *maaari*; *baka* + contemplated for warnings.
+#### `epistemic-baka-siguro` · B1 · grammar
+- **Form:** *baka*, *siguro*, *malamang*, *sigurado*, *tiyak*, formal *maaari*; *baka* + contemplated for warnings. (Added 9 Dec 2026.)
 - **Meaning and use:** degrees of likelihood; *baka* also "lest". Strength ordering is [I] and needs the reviewers' check.
 - **Typical errors:** *baka* as certain; *siguro* as "sure" (false friend with Spanish *seguro*, es/pt-BR).
 - **Teach and test:** likelihood scales; prediction tasks. Mastery: four levels of certainty.
 
-#### `time-clauses-tl` · B1 · grammar (added 9 Dec 2026)
-- **Form:** *bago* + infinitive; *habang*; *pagkatapos* (+ *ng* + noun or clause); *hanggang*; *noong* / *nang* (past when); *pag-* + root (upon).
+#### `time-clauses-tl` · B1 · grammar
+- **Form:** *bago* + infinitive; *habang*; *pagkatapos* (+ *ng* + noun or clause); *hanggang*; *noong* / *nang* (past when); *pag-* + root (upon). (Added 9 Dec 2026.)
 - **Meaning and use:** sequencing events inside one sentence.
 - **Typical errors:** aspect on the verb after *bago*; *kapag* for past "when".
 - **Teach and test:** sequence tasks with picture strips. Mastery: five time clause types.
 
-#### `complement-clauses-tl` · B1 · grammar (added 9 Dec 2026)
-- **Form:** verb of knowing/saying/thinking + *na* (complementiser) + clause; *kung* + clause (whether); question word + clause (indirect wh-).
+#### `complement-clauses-tl` · B1 · grammar
+- **Form:** verb of knowing/saying/thinking + *na* (complementiser) + clause; *kung* + clause (whether); question word + clause (indirect wh-). (Added 9 Dec 2026.)
 - **Meaning and use:** reporting thoughts, knowledge and questions.
 - **Typical errors:** omitting *na*; direct-question order in indirect questions.
 - **Teach and test:** "I think / I don't know if" tasks. Mastery: three complement types.
 
-#### `reduplication-tl` · B1 · grammar (added 9 Dec 2026)
-- **Form:** full root reduplication (every, one by one), root reduplication + *-an* (pretend, toy), reduplicated colours and adjectives (somewhat), intensity reduplication.
+#### `reduplication-tl` · B1 · grammar
+- **Form:** full root reduplication (every, one by one), root reduplication + *-an* (pretend, toy), reduplicated colours and adjectives (somewhat), intensity reduplication. (Added 9 Dec 2026.)
 - **Meaning and use:** productive word formation distinct from aspect CV reduplication.
 - **Typical errors:** confusing CV (aspect) with full reduplication; hyphen omission.
 - **Teach and test:** meaning-matching for reduplicated forms; build one per pattern. Mastery: four patterns recognised, two produced.
@@ -948,7 +986,7 @@ on 9 December 2026 (see the map's Revision note).
 - **Contrast:** melodies of statements, lists, questions, and final *eh*, *ha*, *'no*.
 - **Typical errors:** flat delivery; English list intonation.
 - **Scoring:** not scorable from transcripts.
-- **Teach and test:** imitation with reference audio; attitude-identification in listening.
+- **Teach and test:** imitation with reference audio; attitude-identification in listening. Mastery (outside level-up, D8): 8 of 10 listening discriminations by label; production is scored only once the forced-alignment route exists (§3).
 
 #### `spoken-fillers` · B1 · phrasing
 - **Situation:** real Taglish speech.
@@ -1006,7 +1044,7 @@ on 9 December 2026 (see the map's Revision note).
 
 #### `checking-understanding` · B1 · phrasing
 - **Situation:** asking for repetition and clarification.
-- **Frame by label:** *ano ulit*, *ibig mong sabihin*, *tama ba*.
+- **Frame by label:** a what-again request with *ulit*; an in-other-words check with *ibig sabihin*; a right? check with *tama* + *ba*.
 - **Register boundary:** *po* with elders.
 - **Teach and test:** clarification in noisy-audio tasks. Mastery: uses three strategies.
 
@@ -1018,13 +1056,13 @@ on 9 December 2026 (see the map's Revision note).
 
 #### `formal-register` · B1 · register
 - **Situation:** news, school, church, government.
-- **Frame by label:** *ay* order, fewer English words, formal connectors, full forms (no contractions).
-- **Register boundary:** formal Filipino vs everyday Taglish.
-- **Teach and test:** rewrite casual text formally. Mastery: a formal paragraph.
+- **Frame by label:** *ay* order, fewer English words, formal connectors, full forms (no contractions), and the formal reduplication after multi-syllable prefixes (root's first syllable repeated: the *nakatatawa*, *makapagluluto* types, against spoken *nakakatawa*, *makakapagluto*).
+- **Register boundary:** formal Filipino vs everyday Taglish; the grader accepts both reduplication types everywhere and expects the formal type only in formal-writing items.
+- **Teach and test:** rewrite casual text formally. Mastery: a formal paragraph (~120 words) rated B1 on the register criterion of the rubric (§2 default rule), with formal reduplication in at least two forms.
 
 #### `indirect-refusals-hiya` · B1 · register
 - **Situation:** declining without saying no; reading such answers.
-- **Frame by label:** non-committal answers by label (*titingnan ko*, *sige*, *try ko*).
+- **Frame by label:** non-committal answers by label (a we-will-see reply, *sige*, a Taglish try reply).
 - **Register boundary:** a direct *hindi* to a request can embarrass both sides.
 - **Teach and test:** interpret responses; decline politely. Mastery: reads and produces indirect refusals.
 
@@ -1046,7 +1084,7 @@ on 9 December 2026 (see the map's Revision note).
 - **Form:** *ipang-* (instrument as topic), *ika-* (cause as topic).
 - **Meaning and use:** written and formal; rarely produced in speech. **Recognition only.**
 - **Typical errors:** misreading the topic as the object.
-- **Teach and test:** reading comprehension; multiple choice on who/what did what. Needs the FE-21 recognition-only exemption (map).
+- **Teach and test:** reading comprehension; multiple choice on who/what did what. Needs the FE-21 recognition-only exemption (map). Mastery: 8 of 10 comprehension items (recognition only; feed clips count, §2 default rule).
 
 #### `stacked-affixes` · B2 · grammar
 - **Form:** combined affixes read from the outside in (*makapagpa-*, *ipinapa-*, *pinaki-*).
@@ -1084,8 +1122,8 @@ on 9 December 2026 (see the map's Revision note).
 - **Typical errors:** tense mapping.
 - **Teach and test:** contrastive pairs by label. Mastery: correct nuance in 8 of 10.
 
-#### `ellipsis-and-reference-tl` · B2 · grammar (added 9 Dec 2026)
-- **Form:** zero topic or actor when known; demonstratives and their *ng*/*sa* forms (*nito*, *doon*) for back-reference.
+#### `ellipsis-and-reference-tl` · B2 · grammar
+- **Form:** zero topic or actor when known; demonstratives and their *ng*/*sa* forms (*nito*, *doon*) for back-reference. (Added 9 Dec 2026.)
 - **Meaning and use:** cohesion across clauses when focus changes.
 - **Typical errors:** repeating full nouns (en); losing track of who acted after a focus change.
 - **Teach and test:** reference-tracking questions on texts; write a linked paragraph. Mastery: unambiguous reference in a 200-word text.
@@ -1127,10 +1165,10 @@ on 9 December 2026 (see the map's Revision note).
 - **Teach and test:** derive and interpret new forms. Mastery: 80% on unseen derivations.
 
 #### `connected-speech-reductions` · B2 · pronunciation
-- **Contrast:** dropped vowels, merged particles, clipped pronouns in fast speech.
+- **Contrast:** dropped vowels, merged particles, clipped pronouns in fast speech; stress and intonation that still mark contrast and focus at speed (`cando.b2.phonology`).
 - **Typical errors:** failure to parse fast speech.
 - **Scoring:** listening comprehension only.
-- **Teach and test:** slow-to-fast listening ladders.
+- **Teach and test:** slow-to-fast listening ladders. Mastery (outside level-up, D8): 8 of 10 listening discriminations by label; production is scored only once the forced-alignment route exists (§3).
 
 #### `argument-connectors` · B2 · phrasing
 - **Situation:** structured argument.
@@ -1164,7 +1202,7 @@ on 9 December 2026 (see the map's Revision note).
 
 #### `polite-disagreement` · B2 · phrasing
 - **Situation:** disagreeing without loss of face.
-- **Frame by label:** hedges + *pero*, *sa tingin ko lang*.
+- **Frame by label:** hedges + *pero*; *sa tingin* + *ng*-pronoun + *lang* (label).
 - **Register boundary:** never direct contradiction of elders.
 - **Teach and test:** disagreement role-plays. Mastery: disagrees without offence.
 
@@ -1207,10 +1245,10 @@ on 9 December 2026 (see the map's Revision note).
 ### C1
 
 #### `deep-affixation-recognition` · C1 · grammar
-- **Form:** literary and formal affixes (*pakiki-*, *mapag-*, *ipinang-*, *maki-* … *-in*).
+- **Form:** literary and formal affixes, for example *magsi-* / *magsipag-* (plural actors), *ipinang-*, and rare stacked combinations [I]. (*pakiki-* and *mapag-* are not here: they are everyday and taught earlier in `social-maki`, `cultural-values-vocab` and `word-building`.)
 - **Meaning and use:** literature and formal prose. **Recognition only.**
 - **Typical errors:** misparse.
-- **Teach and test:** reading comprehension; decomposition MCQ. FE-21 exemption needed.
+- **Teach and test:** reading comprehension; decomposition MCQ. FE-21 exemption needed. Mastery: 8 of 10 decomposition or comprehension items (recognition only).
 
 #### `creative-affixation` · C1 · grammar
 - **Form:** *pa-* (pretending), *nag-* + English, *ma-* + English adjectives.
@@ -1246,25 +1284,25 @@ on 9 December 2026 (see the map's Revision note).
 - **Scope:** syllable-reversal slang, swardspeak, online slang.
 - **Size and band:** attested only; dates fast.
 - **Entry data:** date attested, source.
-- **Teach and test:** **recognition only**, never graded as production.
+- **Teach and test:** **recognition only**, never graded as production. Mastery: 8 of 10 comprehension items (recognition only; feed clips count, §2 default rule).
 
 #### `deep-tagalog-lexicon` · C1 · vocabulary
 - **Scope:** purist coinages natives recognise but rarely say.
 - **Size and band:** ~100 items.
 - **Entry data:** everyday equivalent.
-- **Teach and test:** **recognition only**; reading tasks.
+- **Teach and test:** **recognition only**; reading tasks. Mastery: 8 of 10 comprehension items (recognition only; feed clips count, §2 default rule).
 
 #### `expressive-intonation` · C1 · pronunciation
 - **Contrast:** sarcasm, teasing, surprise, emphasis melodies.
 - **Typical errors:** missed sarcasm.
 - **Scoring:** listening-based only.
-- **Teach and test:** attitude identification; imitation.
+- **Teach and test:** attitude identification; imitation. Mastery (outside level-up, D8): 8 of 10 listening discriminations by label; production is scored only once the forced-alignment route exists (§3).
 
 #### `debate-and-persuasion` · C1 · phrasing
 - **Situation:** arguing a case formally and in Taglish.
 - **Frame by label:** argument connectors, hedges, rhetorical questions.
 - **Register boundary:** face-saving still expected.
-- **Teach and test:** debate tasks. Mastery: persuasive 3-minute talk.
+- **Teach and test:** debate tasks. Mastery: a typed argued case of ~300 words (spoken once a recogniser is routed) rated C1 on the rubric's coherence, range and register criteria (§2 default rule).
 
 #### `explaining-cultural-references` · C1 · phrasing
 - **Situation:** explaining Filipino references to outsiders and vice versa.
@@ -1294,7 +1332,7 @@ on 9 December 2026 (see the map's Revision note).
 - **Situation:** *kuwento*: long, digressive, funny stories.
 - **Frame by label:** narrative aspect, particles, fillers.
 - **Register boundary:** informal.
-- **Teach and test:** tell an anecdote. Mastery: engaging 3-minute story.
+- **Teach and test:** tell an anecdote. Mastery: a typed anecdote of ~350 words rated C1 for coherence and range, and 8 of 10 comprehension items on *kuwento* clips from the feed.
 
 #### `synthesis-of-sources` · C1 · phrasing
 - **Situation:** combining Filipino and English sources.
@@ -1330,7 +1368,7 @@ on 9 December 2026 (see the map's Revision note).
 - **Situation:** swearing and insults.
 - **Frame by label:** strength scale by label; no examples in content beyond attested clips.
 - **Register boundary:** **recognition only**; learners should not use.
-- **Teach and test:** strength rating in listening.
+- **Teach and test:** strength rating in listening. Mastery: 8 of 10 comprehension items (recognition only; feed clips count, §2 default rule).
 
 #### `literary-and-journalistic-register` · C1 · register
 - **Situation:** broadsheet, tabloid, broadcast, literary prose and poetry.
@@ -1344,13 +1382,13 @@ on 9 December 2026 (see the map's Revision note).
 - **Form:** Batangas, Bulacan, Quezon, Marinduque forms and particles.
 - **Meaning and use:** **recognition only.**
 - **Typical errors:** mistaking regional particles for errors.
-- **Teach and test:** regional clip comprehension. FE-21 exemption needed.
+- **Teach and test:** regional clip comprehension. FE-21 exemption needed. Mastery: 8 of 10 comprehension items (recognition only; feed clips count, §2 default rule).
 
 #### `archaic-literary-forms` · C2 · grammar
 - **Form:** older literature, songs, prayers; pre-1987 spelling (*c*, *qu*, *manga*).
 - **Meaning and use:** **recognition only**; Gutenberg read shelf (`asian.md` §9 [V-doc]).
 - **Typical errors:** misreading old spelling.
-- **Teach and test:** read-along with modern-spelling versions. FE-21 exemption needed.
+- **Teach and test:** read-along with modern-spelling versions. FE-21 exemption needed. Mastery: 8 of 10 comprehension items (recognition only; feed clips count, §2 default rule).
 
 #### `connotation-and-nuance` · C2 · vocabulary
 - **Scope:** what native, Spanish or English word choice signals.
@@ -1368,13 +1406,13 @@ on 9 December 2026 (see the map's Revision note).
 - **Contrast:** full control of stress, glottal stops and melody.
 - **Typical errors:** residual stress and glottal errors.
 - **Scoring:** later phoneme scoring.
-- **Teach and test:** reference-audio comparison.
+- **Teach and test:** reference-audio comparison. Mastery (outside level-up, D8): 8 of 10 listening discriminations by label; production is scored only once the forced-alignment route exists (§3).
 
 #### `regional-accents` · C2 · pronunciation
 - **Contrast:** provincial Tagalog and Tagalog of Cebuano, Ilocano and other first-language speakers.
 - **Typical errors:** comprehension loss.
 - **Scoring:** listening only. **Recognition only.**
-- **Teach and test:** accent-identification and comprehension.
+- **Teach and test:** accent-identification and comprehension. Mastery: 8 of 10 comprehension items (recognition only; feed clips count, §2 default rule).
 
 #### `allusion-and-wordplay` · C2 · phrasing
 - **Situation:** layered allusions to songs, films, politics, religion.
@@ -1398,7 +1436,7 @@ on 9 December 2026 (see the map's Revision note).
 - **Situation:** precise qualification.
 - **Frame by label:** particles, adverbs, aspect.
 - **Register boundary:** all registers.
-- **Teach and test:** nuance rewriting. Mastery: rated precise.
+- **Teach and test:** nuance rewriting. Mastery: 8 of 10 nuance-rewrite items judged correct by the rubric, with particles, aspect, focus and clitic order intact (also proves `cando.c2.grammar`).
 
 #### `genre-conventions` · C2 · phrasing
 - **Situation:** columns, speeches, reviews, letters.
@@ -1416,7 +1454,7 @@ on 9 December 2026 (see the map's Revision note).
 - **Situation:** smooth mid-sentence repair.
 - **Frame by label:** fillers and restarts.
 - **Register boundary:** natural.
-- **Teach and test:** spontaneous speech rating. Mastery: smooth repairs.
+- **Teach and test:** spontaneous speech rating. Mastery: in 5 typed or spoken turns with an injected mid-turn change of plan, the learner restructures with a repair marker and keeps focus, markers and clitic order correct (C2 grammatical control, `cando.c2.grammar`).
 
 #### `social-meaning-of-variation` · C2 · register
 - **Situation:** what Taglish, conyo, provincial and deep Tagalog signal.
@@ -1434,7 +1472,7 @@ on 9 December 2026 (see the map's Revision note).
 - **Situation:** mediating between the Philippines, the diaspora and outsiders.
 - **Frame by label:** explanatory and bridging frames.
 - **Register boundary:** sensitivity to heritage identity.
-- **Teach and test:** mediation scenarios. Mastery: effective mediation.
+- **Teach and test:** mediation scenarios. Mastery: two mediation scenarios rated C2 on the rubric's mediation criterion (content accurate, register suited to both sides).
 
 ---
 
@@ -1452,6 +1490,8 @@ on 9 December 2026 (see the map's Revision note).
   `hyphen-and-loan-spelling`). *d* ~ *r* alternation between vowels (`d-r-alternation`).
 - **Length:** stress is realised largely as vowel length on the stressed syllable [I]; not a
   separate phonemic contrast for teaching.
+- **Final glottal stop in phrases:** normally lost phrase-medially, including before the
+  linker *-ng*, so final-glottal pairs are tested in isolation or phrase-finally only [I].
 - **Stress and final glottal stop:** lexical and contrastive; dictionary classes *malumay*,
   *mabilis*, *malumi*, *maragsa* combine penultimate/final stress with presence/absence of a
   final glottal stop; the accent marks that show them are optional and Okiri does not write
@@ -1587,6 +1627,18 @@ blend weight moving towards speech as the pool grows. Spoken-only items the web 
 (`backend-clip-pool.md`, as cited in `vocabulary-frequency-plan.md` §1.1 [V-doc]). Owner
 decision in §5.
 
+**Conflicts recorded by the resolver (9 Dec 2026, review B5)** [V-doc]: (1)
+`docs/languages/STANDARD.md` (line 176) allows only CC0-1.0, CC-BY-4.0, CC-BY-SA-4.0,
+ODbL-1.0, PDDL-1.0, MIT, Apache-2.0, public-domain and okiri-own as `primary_licence`;
+ODC-By-1.0 is not on the list, so this plan fails that gate on migration unless the standard
+adds ODC-By-1.0 (attribution only, commercial use allowed, no share-alike, so the addition is
+defensible) or the primary is named as `okiri-own` (the caption counts) with filtered
+FineWeb-2 as the interim base. (2) The brief `docs/languages/tl.md` §2.1 row 5 says FineWeb-2
+is "Never the ranking source". (3) The map's "Vocabulary targets per level" still describes a
+speech-built list checked against FineWeb-2; it now carries a pointer to this section and the
+open decision. **Until the owner decides, the map and brief stand**, and filtered FineWeb-2 is
+used only as a proposed interim base.
+
 ### 4.2 Fallback and companions
 
 - **FLEURS `fil_ph`** (`google/fleurs`): card YAML `license: cc-by-4.0` and "All datasets are
@@ -1594,6 +1646,9 @@ decision in §5.
   https://huggingface.co/datasets/google/fleurs]. About 1,700 unique sentence ids, 3,266
   utterances, ~14.5 h [V-doc: `docs/languages/tl.md` §2.1]. Read speech of translated
   sentences: a comparison set and ASR test set, too small to rank beyond the top ~1,000.
+  FLEURS transcripts are read translations of FLoRes sentences, and FLoRes-101/200 is CC BY-SA
+  4.0 to the resolver's knowledge [I, not checked today]. Until the FLoRes licence is read at
+  the source, FLEURS counts stay server-side and never enter a shipped file (review B6).
 - **Okiri pool captions and radio transcripts:** the re-ranking sources (brief §2.1 rows 1
   and 3).
 - **If FineWeb-2 became unusable:** FLEURS + pool captions only, with the top 1,000 frozen from
@@ -1679,10 +1734,23 @@ subdomain and religious documents, before the spam filter]). Form coverage on
 filtered web text is ~66% at 1,000 forms and ~82% at 5,000 [V computed]; root-level coverage
 will be higher; the speech-side curve must be measured on captions.
 
+**Held at their map level whatever their web rank** (resolver, review B7) *(judgement)*:
+written-register items that filtered FineWeb-2 over-ranks are kept out of the A1–A2 bands
+until caption re-ranking starts (~2M caption words): the `formal-connectors` set (*upang*,
+*sapagkat*, *subalit*, *ngunit*, *bagaman* …), *ay* as a production target (`ay-inversion` is
+recognition at A2), formal reduplication types (`nakaka-adjectives`, `formal-register`) as
+production targets, and `deep-tagalog-lexicon` items. Alternatively the FineWeb weight is
+capped for ranks 1–2,000 until the caption threshold is met.
+
 ### 4.6 Share-alike consequence (`vocabulary-frequency-plan.md` §1.2 reasoning [V-doc])
 
 - **FineWeb-2 (ODC-By 1.0) and FLEURS (CC BY 4.0): no share-alike.** A server-only rank table
-  is a Produced Work used internally; nothing must be released. If a derived rank table ships
+  is a Produced Work used internally; nothing must be released. But frequency-ordered word
+  lists and per-clip bands shown to learners arguably Publicly Use a Produced Work (ODC-By
+  §4.3), so **About → Credits carries the notice in every case**, whether or not a table
+  ships: "Contains information from FineWeb-2, which is made available under the ODC
+  Attribution License", linked to the dataset card and to
+  https://opendatacommons.org/licenses/by/1-0/ (review B6). If a derived rank table ships
   in the app, it is a Derivative Database being conveyed: ship it under ODC-By with the licence
   URI, keep the FineWeb-2 notice, and add an About → Credits notice of the §4.3 kind,
   "Contains information from FineWeb-2 which is made available under the ODC Attribution
@@ -1704,7 +1772,10 @@ will be higher; the speech-side curve must be measured on captions.
 
 1. **Owner decision: primary frequency source.** This plan makes filtered FineWeb-2 `fil_Latn`
    the licence-clear base and pool captions plus radio the re-rankers, against the brief's
-   "never the ranking source" for FineWeb-2. Accept, or keep FineWeb-2 out of ranks and wait
+   "never the ranking source" for FineWeb-2 and against `docs/languages/STANDARD.md`'s list of
+   allowed primary licences, which lacks ODC-By-1.0 (§4.1, conflicts). Either add ODC-By-1.0
+   to STANDARD.md (session 7 or the owner) or name `okiri-own` captions as primary with
+   FineWeb-2 as interim base. Accept, or keep FineWeb-2 out of ranks and wait
    for ≥2M words of captions (which also waits on the transcript-storage terms review).
 2. **Lawyer:** does Common Crawl's "respect the copyrights … of third parties" clause bear on
    word counts derived from crawled pages (expected: no, counts are facts)? Is a shipped
@@ -1723,18 +1794,32 @@ will be higher; the speech-side curve must be measured on captions.
    *mula* register), `hyphen-and-loan-spelling` (the hyphen rules, not read at KWF today) need
    the AI reviewers' checks against Schachter & Otanes 1972 and the KWF manual; no native
    check exists.
-6. **Map example column:** 23 sentence-like examples were replaced with labels today; short
-   two-word labels remain (*sa loob ng*, *para sa*, *puwede po ba*). The resolver should decide
-   whether these count as invented text under `can-do.md` §3.
+6. **Map example column (resolved 9 Dec 2026):** the resolver ruled that a fixed formula or
+   frame of up to three words with no clause built by the writer (*sa loob ng*, *para sa*,
+   *puwede po ba*, *para po*, *bayad po*, *mano po*, *utang na loob*, *bahala na*, *sa tingin
+   ko*) is a label, a citation form of a fixed expression; anything with a verb and its own
+   arguments, or with sentence punctuation, is invented text and was replaced by a label
+   (`docs/curriculum/reviews/tl.md`, disagreement log).
 7. **`docs/curriculum/README.md`** still shows tl at 202 concepts (55/43/39/27/22/16); it is
-   not in this session's file set, so the index owner should update it to 215
-   (55/51/43/28/22/16).
+   not in this session's file set, so the index owner should update it to 217
+   (55/53/43/28/22/16).
 8. **`interjections-tl` category:** filed as vocabulary (it counts for level-up); if the
    owner prefers phrasing, it is a category change only, no rename.
 9. **Carried from the map:** judgement calls 1–11 (placements, the Taglish acceptance list,
    recognition-only list and the FE-21 exemption for `instrumental-ipang`,
    `deep-affixation-recognition`, `regional-tagalog-recognition`, `archaic-literary-forms`,
    heritage placement, naming, KWF date, pronunciation scoring route).
+10. **Recognition-only flag in data (review B3):** the tl bundle needs a per-row
+    recognition-only flag that FE-21 can act on; the words "recognition only" in a
+    description are not read by `ConceptTaxonomy` (whose `recognitionOnlyIds` holds two French
+    ids). Four grammar ids need it: `instrumental-ipang`, `deep-affixation-recognition`,
+    `regional-tagalog-recognition`, `archaic-literary-forms`.
+11. **FLoRes licence:** read it at the source before FLEURS counts enter any shipped file
+    (§4.2).
+12. **Unverified forms after review:** the inner order of the rarer clitic particles
+    (`enclitic-order`), the *ni-* allomorph of *-in-*, the *nang* function list, the
+    *magsi-* literary set and the stative *naka-* range are [I]; reading S&O72 ch. 5–6 would
+    settle most of them.
 
 ---
 

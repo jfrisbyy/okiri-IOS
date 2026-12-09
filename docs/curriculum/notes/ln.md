@@ -3,10 +3,15 @@
 **Status:** author draft for session 8 (languages B) of the 24-hour push, 9 December 2026.
 AI-written. No native-speaker review is assumed or promised: none exists for this work, and the
 map's own header records the owner decision that there are no native or volunteer reviewers.
-Two independent AI reviewer passes and their resolution belong in
-`docs/curriculum/reviews/ln.md` (not written yet). Written in the interim format of
+Two independent AI reviewer passes and their resolution are in
+`docs/curriculum/reviews/ln.md` (resolver pass, 9 December 2026: 20 findings, all applied in
+full or in part; see that file for what changed and what stays open). Written in the interim format of
 `docs/curriculum/notes/README.md`, which was marked superseded by `docs/languages/STANDARD.md`
 during this session; migration to that standard is a separate step (§5, item 1).
+
+**Levels:** no Lingala CEFR or exam inventory exists. Placements follow the CEFR can-dos,
+the balanced v2 frequency ranks and judgement; Bokamba & Bokamba 2004 (NALRC, *Tósolola na
+Lingála*) is the nearest functional syllabus and was named but not read [V-doc map §2.3].
 
 **Variety taught** (from the map, `docs/curriculum/ln.md` §1): everyday Kinshasa
 (south-western) Lingala, five vowels, reduced noun-class concord, *-ko-* for the future only,
@@ -28,6 +33,10 @@ as normal Kinshasa speech with explicit norms (map §8).
   `facebook/omnilingual-asr-corpus` card, the CC BY-SA 4.0 legal code and the ODC-By 1.0
   licence text.
 - FrequencyWords has no Lingala list today (`content/2018/ln/ln_50k.txt` returns 404) [V].
+- At the resolver pass, APiCS examples 60-173 and 60-135 were re-read at the source
+  (https://apics-online.info/sentences/60-173, …/60-135) [V]: 60-173 gives the subjunctive
+  ná-li-a against na-li-á (-í form, glossed PRS.PRF), and 60-135 glosses the complementiser
+  as short *te*.
   GitHub rate-limited the other requests (HTTP 429), so the Omnilingual ASR GitHub LICENSE
   file itself was not read; its licence is taken from the Hugging Face model card [V].
 - Ranks of individual forms in Okiri's balanced v2 Lingala list were read today from
@@ -69,7 +78,7 @@ the map today (map header, "Revision (9 Dec 2026, session 8)").
 | G9 | Negation | `negation-te`, `prohibitive`, `indefinites-and-negation` | One clause-final té; scope after the object |
 | G10 | Questions | `questions-lingala`, `question-intonation`, `reported-questions-and-commands`, added: `yes-no-answers-and-tags` | Answers and tags were missing |
 | G11 | Imperatives, hortatives | `imperative-lingala`, `subjunctive-hortative`, `prohibitive`, `polite-requests` | "let's" = subjunctive |
-| G12 | Modality | `ability-and-obligation`, `likes-wants-needs`, `imminence-and-volition`, `modality-nuance`, `hedging-and-nuance` | Permission through the circumstantial "can" verb |
+| G12 | Modality | `ability-and-obligation`, `likes-wants-needs`, `imminence-and-volition`, `modality-nuance`, `hedging-and-nuance` | Permission through the circumstantial "can" verb (named in the `ability-and-obligation` row since the resolver pass) |
 | G13 | Comparison | `comparison-surpass`, added: `superlative-and-equality` | Superlative and equality were implicit only |
 | G14 | Quantity | `numbers-time`, `ordinals-and-dates`, `degree-words`, added: `quantifiers-and-distributives` | No classifiers; "all, many, few, other, each" were missing |
 | G15 | Space, motion | `preposition-na`, `travel-directions-vocab`, `places-transport-vocab`, added: `locative-relational-nouns` | Direction is in the motion verb; place in relational nouns + ya |
@@ -85,7 +94,7 @@ the map today (map header, "Revision (9 Dec 2026, session 8)").
 | G25 | Information structure | `focus-nde`, `additive-focus-pe`, `verb-doubling-focus`, `clefts-and-highlighters`, `topic-fronting`, `information-structure-control` | |
 | G26 | Word formation | `noun-derivation-and-class-shifts`, `word-building`, `iconic-reduplication`, `lexicalised-extensions`, `reversive-ol` | |
 | G27 | Discourse particles | `spoken-fillers`, `vocatives-clicks-and-interjections`, `additive-focus-pe` | Restrictive kaka ("only") sits in `spoken-fillers` (rank 69 in balanced v2 [V computed]) |
-| G28 | Cohesion, reference | added: `reference-tracking-yango`, `written-cohesion`, `clause-chaining`, `demonstratives-lingala` | yango is rank 7 in balanced v2 [V computed]; it had no concept |
+| G28 | Cohesion, reference | added: `reference-tracking-yango`, `written-cohesion`, `clause-chaining`, `demonstratives-lingala` | yango is rank 7 in balanced v2 [V computed]. It is recognised from A1 as the inanimate free pronoun (`independent-pronouns`); its discourse uses are B1 |
 | G29 | Honorific morphology | N/A as morphology: no polite pronoun or honorific verb form (APiCS F18 [V-doc map]). Respect is lexical and pragmatic: `respectful-address`, `polite-requests`, `respect-and-indirectness`, `public-speaking-and-ceremony` | |
 | G30 | Literary, archaic, formal-written | `formal-register`, `formal-morphology-recognition`, `archaic-and-religious-lexicon`, `headline-and-announcement-style`, `broadcast-and-church-register` | Older missionary orthography is a note in `archaic-and-religious-lexicon` *(judgement)* |
 
@@ -116,7 +125,7 @@ the map today (map header, "Revision (9 Dec 2026, session 8)").
 | R1 | Address and politeness | `greetings-politeness`, `respectful-address`, `polite-requests`, `vocatives-clicks-and-interjections`, `respect-and-indirectness` |
 | R2 | Spoken vs written, online | `spoken-contractions`, `informal-messages`, `spoken-vs-written-lingala`, `online-tone-and-register`, `written-cohesion` |
 | R3 | Varieties, code-switching | `french-in-lingala-awareness`, `code-switching-norms`, `code-switching-in-practice`, `code-switching-as-strategy`, `code-switching-native-control`, `variety-pronunciation`, `lingala-varieties-lexicon`, `mediating-between-varieties`, `kinshasa-street-register`, `youth-language-awareness` |
-| R4 | Strong language, taboo | `strong-language-awareness` (C1); a "words to avoid" note is carried earlier in `kinshasa-street-register` and `informal-messages` *(judgement)* |
+| R4 | Strong language, taboo | `strong-language-awareness` (C1); a "words to avoid" note is carried from A2 in `informal-messages` (with the A2 feed policy) and at B2 in `kinshasa-street-register` *(judgement)* |
 
 ### Script and orthography (S)
 
@@ -124,7 +133,7 @@ the map today (map header, "Revision (9 Dec 2026, session 8)").
 |---|---|---|
 | S1 | Orthography | added: `alphabet-and-spelling-aloud` (letters, ɛ/ɔ, optional accents, variants); `spoken-vs-written-lingala` (B1) |
 | S2 | Typing and input | `alphabet-and-spelling-aloud`, `informal-messages`: learners type without tone marks and with e/o; the grader folds ɛ→e, ɔ→o and strips accents (`lingala-pilot.md` §8.1 [V-doc]) |
-| S3 | Reading aids and fading | `alphabet-and-spelling-aloud`: tone-marked forms (acute for high) shown as an audio-linked reading aid at A1–A2, faded at B1 when `tone-in-connected-speech` starts *(judgement)* |
+| S3 | Reading aids and fading | `alphabet-and-spelling-aloud` (the map row names the aid and its fade since the resolver pass): tone-marked forms (acute for high) shown as an audio-linked reading aid at A1–A2, faded from the start of B1 (a level trigger, not a pronunciation concept) *(judgement)* |
 
 ### Language-specific concepts beyond the checklist
 
@@ -156,6 +165,47 @@ the map today (map header, "Revision (9 Dec 2026, session 8)").
 
 218 blocks, one per concept id, in implementation-list order (level, then category).
 
+**Mastery and evidence (added at the resolver pass).** Every "Mastery" clause below is written
+against the rule the app enforces (`ios/Okiri/Services/MasteryRule.swift` [V-doc]): correct
+answers on **two different days**, with **both recognition and recall**, and for a grammar
+concept **one productive use** (a typed answer or correct use in a Talk/Text scene). Say it is
+practice and proves nothing. A concept on the recognition-only list (map §12 item 1, carried
+to the bundle's `recognitionOnlyIds`) is mastered on recognition alone, on two days; a
+recognition-only **grammar** concept also needs the FE-21 exemption. A block's own threshold
+(for example "8 of 10") is added to its profile; it never replaces it.
+
+**Default profile.** Every block uses the profile of its category: G for grammar, V for
+vocabulary, P for pronunciation, F for phrasing and register at A1–B1, O for phrasing and
+register at B2–C2, and R for the 15 recognition-only ids of map §12, whatever its category.
+A block that names a profile says so. Where a block's Mastery clause names only understanding
+("follows", "understands", "recognised"), that is its listening or reading threshold; the
+profile's recall item, and for grammar its productive item, still apply.
+
+| Profile | Used for | Lesson path evidence | Feed evidence today |
+|---|---|---|---|
+| G | grammar | recognition: choose-the-form; recall: typed gap fill; productive: typed answer in a frame that forces the form, or a scene target matched at morpheme level (`lingala-pilot.md` §8.2) | recognition by micro-lesson MCQ; recall and productive through concept-tagged quick checks that reuse the authored typed items (`curriculum-map.md` §2 gap 3, §3 status) |
+| V | vocabulary | recognition: audio or picture choice; recall: typed form from gloss or picture; per lemma through the vocabulary model | the same, per lemma |
+| P | pronunciation | audio choice (two recordings, pick one) for recognition; recall where a typed spelling can carry it; tone never typed | **lesson only** until audio-choice quick checks exist; not counted for level-up (D8) |
+| F | phrasing, register (A1–B1) | recognition: pick the fitting turn; recall: typed turn or frame; scene target forms for the situation | recognition and recall as for G; scene targets wait for Talk/Text cards |
+| O | phrasing, register and production tasks (B2–C2) | F, plus one open task scored on its machine-checkable parts (below) on two days | **lesson only** until the mediation format (g) and scene cards exist |
+| R | recognition-only ids (map §12) | recognition on two days, from attested audio or text | micro-lesson MCQ; audio items lesson only |
+
+**Profile O, the open-task check.** A pass needs all of: (1) the required target forms,
+found by morpheme matchers; (2) the task's structural moves (for example claim, reason,
+concession, close), each tagged by the checker; (3) every Lingala word form attested in the
+§12 attestation lists, with no unattested proverb, idiom or slang; (4) the length or time
+limit. Any AI judge checks only structure and target forms, **never Lingala naturalness or
+quality**: no C1/C2-quality judgement exists without a native judge (map §12 item 3;
+`lingala-pilot.md` §5.3). Items keep the experimental label; the label is not evidence.
+
+**Item types and the feed.** Audio-choice items (tone, clicks, contractions, question
+intonation, yes/no exchanges, "statement or question?") have no feed format today, nor do
+free responses (B2–C2 mediation and open tasks). The concepts that today can be proved **on
+the lesson path only** are: the 16 pronunciation concepts; `yes-no-answers-and-tags`,
+`spoken-contractions`, `vocatives-clicks-and-interjections` (audio); and every B2–C2 concept
+on profile O. This list is an engine dependency: audio-choice quick checks, the mediation
+format (g) and Talk/Text scene cards (`curriculum-map.md` §3 item 0).
+
 ### A1
 
 #### `noun-classes-and-plurals` · A1 · grammar
@@ -171,10 +221,10 @@ the map today (map header, "Revision (9 Dec 2026, session 8)").
 - **Teach and test:** persons with one form (-í) first; transformation drills (change the subject), "who did it" listening. Mastery: correct prefix, including animate/inanimate, in short free answers.
 
 #### `independent-pronouns` · A1 · grammar
-- **Form:** six free pronouns with an animate/inanimate split in the third person; short forms of "I" and "it" in fast speech [V-doc map, WAXAL count].
+- **Form:** one free pronoun for each of the six persons, plus the inanimate third-person *yango* (rank 7 in balanced v2 [V computed]); the third person thus splits animate and inanimate. Short forms of "I" and "it" in fast speech [V-doc map, WAXAL count].
 - **Meaning and use:** emphasis, contrast, one-word answers, after na, and as objects. No polite "you": the plural is only rarely used for one person (APiCS F18 [V-doc map]).
 - **Typical errors:** fr, es, pt-BR: using the plural as a polite singular (vous/usted logic); all: using the animate third person for objects.
-- **Teach and test:** contrastive "me / you" chunks, answers to "who?"; recognise the short forms by ear before producing them. Mastery: pronouns used where emphatic or after na, not as default subjects.
+- **Teach and test:** contrastive "me / you" chunks, answers to "who?"; recognise the short forms by ear before producing them; *yango* recognised as "it, that" from A1 (its discourse uses are B1, `reference-tracking-yango`). Mastery: pronouns used where emphatic or after na, not as default subjects.
 
 #### `infinitive-ko` · A1 · grammar
 - **Form:** ko- + root + final vowel; written joined or apart in informal text [V-doc `lingala-frequency.md` §1.3].
@@ -195,7 +245,7 @@ the map today (map header, "Revision (9 Dec 2026, session 8)").
 - **Teach and test:** chunk "be with" with family and objects; contrast with location ("be at"). Mastery: possession and existence produced without a dummy subject.
 
 #### `present-perfect-i` · A1 · grammar
-- **Form:** high-tone -í ending after the subject prefix and root (Brisard & Meeuwis 2009, via APiCS F51 [V-doc map]).
+- **Form:** high-tone -í ending after the subject prefix and root (Brisard & Meeuwis 2009, via APiCS F51 [V-doc map]). After a vowel-final root it surfaces as a high final -á: na-li-á, ex. 60-173 [V, re-read today], so with those roots it is spelt like the subjunctive and the unmarked form.
 - **Meaning and use:** on state verbs the present state ("know", "be afraid", "be tired"); on action verbs a past action whose result holds now. The central everyday form.
 - **Typical errors:** en: reading it as "have done" only; fr: mapping it to the *passé composé*; es, pt-BR: using it for every past.
 - **Teach and test:** state verbs first, as present-tense chunks; then action verbs with a visible result; contrast with -ákí at A2. Mastery: chooses -í for current states in free answers.
@@ -207,9 +257,9 @@ the map today (map header, "Revision (9 Dec 2026, session 8)").
 - **Teach and test:** -zo- forms in listening first; production of either form accepted. Mastery: identifies -zo- in fast audio; describes what someone is doing.
 
 #### `future-ko` · A1 · grammar
-- **Form:** -ko- between subject prefix and root, the only tense marker before the root in Kinshasa Lingala [V-doc map, APiCS F43].
+- **Form:** -ko- between subject prefix and root, the only tense marker before the root in Kinshasa Lingala [V-doc map, APiCS F43]. The contracted progressive -zo- (an aspect form, from "be" + ko-) also sits in that slot.
 - **Meaning and use:** future plans and predictions. In formal Lingala -ko- also marks the present (B1 recognition, `formal-register`).
-- **Typical errors:** all: confusing -ko- with the infinitive ko-; fr, es: using "go + infinitive" calques.
+- **Typical errors:** all: confusing -ko- with the infinitive ko-; all: mishearing -zo- and -ko- in fast speech (same slot, one consonant apart); fr, es: using "go + infinitive" calques.
 - **Teach and test:** contrast -zo- (now) and -ko- (later) in listening; plans for tomorrow. Mastery: correct future in short plans; the two ko's told apart.
 
 #### `negation-te` · A1 · grammar
@@ -251,7 +301,7 @@ the map today (map header, "Revision (9 Dec 2026, session 8)").
 #### `preposition-na` · A1 · grammar
 - **Form:** one preposition na for with, and (between nouns only), at/in/to/from, by (agent); optional after motion verbs [V-doc map]. Rank 2 in balanced v2 [V computed].
 - **Meaning and use:** the all-purpose link; direction comes from the verb, not the preposition.
-- **Typical errors:** en, fr, es, pt-BR: joining clauses with na; all: looking for separate into/out of.
+- **Typical errors:** en, fr, es, pt-BR: joining clauses with na; all: looking for separate into/out of; reading: in unmarked informal text the 1sg subject prefix na- is often written detached, so it looks like the preposition na; it is resolved by position (directly before a verb root) [I].
 - **Teach and test:** meaning-from-context tasks (with / at / and); a "never between clauses" contrast item. Mastery: na used for its noun-level functions, not clause linking.
 
 #### `no-articles-specific-reference` · A1 · grammar
@@ -273,18 +323,18 @@ the map today (map header, "Revision (9 Dec 2026, session 8)").
 - **Teach and test:** picture-location tasks (WAXAL-style descriptions are exactly this); listen-and-place. Mastery: produces the three-part pattern for five positions.
 
 #### `yes-no-answers-and-tags` · A1 · grammar
-- **Form:** the yes words (iyo and ee, [I]; neither is in the top 1,000 of balanced v2, because no source there is conversation [V computed]), té as "no", echo questions, and té? as a tag [I]. Added today.
+- **Form:** the yes words (iyo and ee, [I]); in balanced v2 ee is rank 831 (perhaps as an interjection; its meaning there is unverified) and iyo is absent from the top 1,000 [V computed, corrected at the resolver pass]; té as "no", echo questions, and té? as a tag [I]. Added today.
 - **Meaning and use:** answering and confirming; the tag invites agreement. Whether a negative question is answered by polarity or by agreement is unverified (§5).
 - **Typical errors:** zh-Hans: answering by repeating the verb only; en: overusing the tag; all: confusing té the negator with the tag in listening.
-- **Teach and test:** audio exchanges only, from captions; recognition before production. Mastery: answers yes/no questions and recognises the tag. Items use attested exchanges only.
+- **Teach and test:** audio exchanges only, from attested sources; recognition before production. Interim attested sources until conversational captions are counted: the FSI *Lingala Basic Course* dialogues (US government work, public domain in the US [I], by analogy with FSI Swahili in `african-creole.md` §2.2 [V-doc]) and the CC BY 4.0 African Storybook Lingala books (`african-creole.md` §2.2 [V-doc]). Mastery: answers yes/no questions (typed recall of the answer word in a frame) and recognises the tag. Lesson path only today (audio). Not in the reading-unlock base set until items exist (map §13 companion item 3).
 
 ### A1 vocabulary
 
 #### `everyday-vocab` · A1 · vocabulary
 - **Scope:** core nouns and function words of daily life: people, things, here/there, all/some.
-- **Size and band:** about 300 lemmas from balanced v2 ranks 1–500, stem-grouped (§4.6).
+- **Size and band:** about 300 lemmas from ranks 1–500 of the radio-free ranking (§4.2), stem-grouped (§4.6). Frequent function words in this band whose grammar comes later (yango 7, ete 18, ndé 28, soki 35, kaka 69 [V computed]) are glossed as chunks here; their grammar is proved in their own concepts.
 - **Entry data:** class pair (nouns), tone pattern from audio (not typed), French-loan flag, variant spellings (pe/mpe, o/u).
-- **Teach and test:** frequency order within the concept; listening recognition first, recall second. Mastery: 90% recognition of the band in audio.
+- **Teach and test:** frequency order within the concept; listening recognition first, recall second. Mastery: profile V per lemma; the concept is mastered at 90% recognition and 70% typed recall over a sample of the band, on two days *(judgement on the thresholds)*.
 
 #### `numbers-time` · A1 · vocabulary
 - **Scope:** Lingala numerals (after the noun) and the French numbers Kinshasa speakers use for prices, times, dates and phone numbers [V-doc map].
@@ -335,14 +385,14 @@ the map today (map header, "Revision (9 Dec 2026, session 8)").
 - **Teach and test:** taxi scenes; map tasks with `locative-relational-nouns`. Mastery: names destinations and asks the way.
 
 #### `days-and-time-words` · A1 · vocabulary
-- **Scope:** days, parts of the day, time words; one word for both "yesterday" and "tomorrow", tense decides (map: *(judgement)*, not in any source read).
+- **Scope:** days, parts of the day, time words; lobí for both "yesterday" and "tomorrow", the tense decides, and lelo "today" [I; lelo rank 100 in balanced v2, V computed]. The stemmer groups the form lobi under the verb "say" (rank 196), so its rank is not usable [V computed].
 - **Size and band:** about 25 items; days often said in French [I].
 - **Entry data:** Lingala and French forms, the yesterday/tomorrow note.
 - **Teach and test:** schedule tasks; the yesterday/tomorrow item paired with -ákí vs -ko-. Mastery: says when something happened or will happen.
 
 #### `common-verbs` · A1 · vocabulary
 - **Scope:** the most frequent verbs, in the infinitive; polysemous ones (hear/smell) [V-doc map].
-- **Size and band:** about 80 verbs from balanced v2 stems (§4.6).
+- **Size and band:** about 80 verbs from the radio-free ranking's stems (§4.2, §4.6).
 - **Entry data:** infinitive, tone of root [I], extensions listed as linked lemmas.
 - **Teach and test:** verb + -í and -zo- chunks; picture actions. Mastery: recognises the top 80 verbs in audio and produces 50.
 
@@ -354,7 +404,7 @@ the map today (map header, "Revision (9 Dec 2026, session 8)").
 
 #### `clothing-vocab` · A1 · vocabulary
 - **Scope:** clothes, cloth (the pagne), shoes, colours of clothing; many items are French loans with ba- (robe 170, pantalon 111, chemise 93 in the spoken build) [V-doc `lingala-frequency.md` §3.1]. Added today.
-- **Size and band:** about 25 items; over-ranked in WAXAL (picture prompts), so order by balanced v2.
+- **Size and band:** about 25 items; over-ranked in WAXAL (picture prompts), so order by the radio-free ranking with its prompt-skew flags (§4.2).
 - **Entry data:** native vs loan, ba- plural, the elamba (cloth, clothes) family (rank 549) [V computed].
 - **Teach and test:** dress-the-person pictures; links to `arts-culture-vocab` (sape) at B2. Mastery: describes what someone is wearing.
 
@@ -364,7 +414,7 @@ the map today (map header, "Revision (9 Dec 2026, session 8)").
 - **Contrast:** high vs low on every syllable; falls and rises are H+L and L+H on one syllable, never a third level (APiCS F120 [V-doc map]).
 - **Scoring:** transcript-only today: tone cannot be scored, because ASR output and everyday spelling carry no tone. Pitch-contour view against native audio, no score (map §10.2).
 - **Minimal-pair families:** two-syllable patterns HH, HL, LH, LL first.
-- **Teach and test:** hear-and-choose (two recordings), contour imitation. Mastery: 80% on two-way tone discrimination items.
+- **Teach and test:** hear-and-choose (two recordings), contour imitation. Mastery: 80% on two-way tone discrimination items, on two days (profile P). **Release gate:** it is a prerequisite of `subjunctive-hortative` and `question-intonation`, so 40 concepts wait on it (A1 2, A2 5, B1 5, B2 9, C1 10, C2 9; Reviewer B4, re-computed at the resolver pass from the implementation list [V computed]). No ln A2 content ships until this concept has native-audio items on the lesson path; relaxing the edge is an owner decision (§5).
 
 #### `lexical-tone-pairs` · A1 · pronunciation
 - **Contrast:** words that differ only in tone, from the attested pairs (APiCS ex. 60-171–175 [V-doc map]).
@@ -388,12 +438,12 @@ the map today (map header, "Revision (9 Dec 2026, session 8)").
 - **Contrast:** statement vs yes/no question by melody alone (APiCS F103 [V-doc map]).
 - **Scoring:** recognition items; production judged by ASR punctuation is unreliable, so no score *(judgement)*.
 - **Minimal-pair families:** same clause as statement and question (from captions, attested only).
-- **Teach and test:** "statement or question?" listening. Mastery: 80% on recognition.
+- **Teach and test:** "statement or question?" listening. Mastery: 80% on recognition, two days (profile P); lesson path only today.
 
 #### `alphabet-and-spelling-aloud` · A1 · pronunciation
-- **Contrast:** letter-to-sound mapping (one letter, one sound except mb/nd/ng/nz and ny), tone marks absent in everyday writing, ɛ/ɔ and accents in dictionaries and courses, spelling variants (pe/mpe, o/u, ndaku/ndako) [V-doc `lingala-frequency.md` §1.3, §7]. Added today.
+- **Contrast:** letter-to-sound mapping (one letter, one sound except mb/nd/ng/nz and ny), tone marks absent in everyday writing, ɛ/ɔ and accents in dictionaries and courses, spelling variants (pe/mpe, o/u, ndaku/ndako) [V-doc `lingala-frequency.md` §1.3, §7]; the detached 1sg prefix na- against the preposition na in unmarked informal text, resolved by position before a verb root [I]. Added today.
 - **Scoring:** typed answers normalised (accents stripped, ɛ→e, ɔ→o) as `lingala-pilot.md` §8.1 [V-doc]; spelling-aloud items scored on the letter sequence.
-- **Reading aid:** tone-marked forms (acute = high) shown with audio at A1–A2, faded at B1 *(judgement)*. Letter names said aloud are commonly French in Kinshasa [I].
+- **Reading aid:** tone-marked forms (acute = high) shown with audio at A1–A2, faded from the start of B1 (a level trigger, named in the map row) *(judgement)*. Letter names said aloud are commonly French in Kinshasa [I].
 - **Teach and test:** read-aloud of known words, dictation of names and addresses. Mastery: spells a name and an address aloud; reads unmarked text aloud at word level.
 
 ### A1 phrasing
@@ -402,7 +452,7 @@ the map today (map header, "Revision (9 Dec 2026, session 8)").
 - **Situation:** meeting someone: name, origin, where you live, family, languages.
 - **Frame by label:** greeting → name with "be" or "call" → origin with na → family with `possessive-na-pronoun`.
 - **Register boundary:** add a kin title to an older person (`respectful-address`).
-- **Teach and test:** scripted dialogue from attested captions, then personalised. Mastery: a 5-line self-introduction understood by a cooperative listener.
+- **Teach and test:** scripted dialogue from attested captions, then personalised. Mastery: profile F; in a scene, a self-introduction that hits the target forms (name, origin with na, one family item with the na + pronoun possessive) on two days.
 
 #### `likes-wants-needs` · A1 · phrasing
 - **Situation:** saying what you like, want and need; one verb covers like, want and love (APiCS F67 [V-doc map]).
@@ -413,14 +463,14 @@ the map today (map header, "Revision (9 Dec 2026, session 8)").
 #### `everyday-transactions` · A1 · phrasing
 - **Situation:** market, shop, taxi: asking a price, paying, giving a destination.
 - **Frame by label:** greeting → "how much" question → number (often French) → thanks.
-- **Register boundary:** greet before asking; a kin title to the seller [I].
-- **Teach and test:** role-play with caption audio. Mastery: completes a purchase with help.
+- **Register boundary:** greet before asking; a kin title to the seller [I] (hence the `respectful-address` prerequisite added at the resolver pass).
+- **Teach and test:** role-play with attested audio: Okiri captions once counted; until then the FSI *Lingala Basic Course* dialogues and African Storybook Lingala (see `yes-no-answers-and-tags`). Mastery: profile F; scene targets greeting, the "how much" question and a number, on two days.
 
 #### `simple-online-posts` · A1 · phrasing
 - **Situation:** a short post, greeting or reaction in a group chat; a simple form.
 - **Frame by label:** greeting + one statement; emoji and French reactions are normal.
 - **Register boundary:** spelling is free; no tone marks expected.
-- **Teach and test:** write a greeting post; fill a form. Mastery: a two-line post the reader understands.
+- **Teach and test:** write a greeting post; fill a form. Mastery: profile F; a two-line post containing a greeting and one statement with a correct subject prefix (matcher-checked), on two days.
 
 #### `relaying-simple-information` · A1 · phrasing
 - **Situation:** passing on a price, time, name or place from a sign or a person, often heard in French.
@@ -469,10 +519,10 @@ the map today (map header, "Revision (9 Dec 2026, session 8)").
 - **Teach and test:** background/foreground in picture stories. Mastery: one background clause in a short story.
 
 #### `subjunctive-hortative` · A2 · grammar
-- **Form:** final -a with a high tone on the subject prefix (APiCS ex. 60-140 [V-doc map]); same spelling as other forms.
+- **Form:** final -a with a high tone on the subject prefix (APiCS ex. 60-140 [V-doc map]; ex. 60-173 ná-li-a [V, re-read today]); same spelling as the unmarked form, and, with vowel-final roots, as the -í form.
 - **Meaning and use:** let's, so that, wishes, soft commands, "want someone to".
 - **Typical errors:** all: not hearing it (tone only); fr, es, pt-BR: looking for conjunction triggers.
-- **Teach and test:** audio-only recognition first; production judged on context, not spelling. Mastery: uses "let's" and "so that" appropriately; recognises the tone in audio.
+- **Teach and test:** audio-only recognition first. Typed answers cannot check the tone (the grader strips tone marks, `lingala-pilot.md` §8.1 [V-doc]), so productive evidence comes from context-forced frames ("let's", "so that", "want someone to") where only the subjunctive's spelling fits against -ko-, -í (consonant-final roots) or the infinitive; the tone itself is proved in `grammatical-tone` (audio). Mastery: profile G with those frames.
 
 #### `prohibitive` · A2 · grammar
 - **Form:** infinitive + té [V-doc map].
@@ -511,8 +561,8 @@ the map today (map header, "Revision (9 Dec 2026, session 8)").
 - **Teach and test:** compare-two-pictures. Mastery: comparative sentences with both patterns recognised.
 
 #### `ability-and-obligation` · A2 · grammar
-- **Form:** two "can" verbs (circumstantial, also "may"; know-how); "must" with impersonal "it is necessary" + subjunctive; French faut in speech [V-doc map].
-- **Meaning and use:** ability, permission, obligation.
+- **Form:** two "can" verbs (circumstantial, also "may" and permission; know-how); "must" with impersonal "it is necessary" + subjunctive; French faut in speech [V-doc map].
+- **Meaning and use:** ability, permission, obligation. The "must" frame is taught as a chunk here; no `subjunctive-hortative` prerequisite was added, so as not to lengthen the tone chain (reviews D3).
 - **Typical errors:** en, fr: one "can" for both; all: infinitive instead of subjunctive after "must".
 - **Teach and test:** can/know-how contrasts; rules. Mastery: right "can" verb in context.
 
@@ -523,13 +573,13 @@ the map today (map header, "Revision (9 Dec 2026, session 8)").
 - **Teach and test:** grooming verbs. Mastery: reflexive on five verbs.
 
 #### `applicative-el` · A2 · grammar
-- **Form:** -el- extension (vowel harmony variants by root vowel [I]).
+- **Form:** -el- extension. In Kinshasa spelling the extensions show one shape; dictionaries and formal (seven-vowel) text show harmony variants with ɛ/ɔ after open-vowel roots (-ɛl-/-el- type). The grader folds ɛ→e and ɔ→o, so the variants are recognition only [I; to check against Meeuwis 2020 ch. 6, §5].
 - **Meaning and use:** for/to someone, at a place, for a purpose.
 - **Typical errors:** en, fr: adding a preposition instead of the extension.
 - **Teach and test:** verb pairs base/applicative with pictures. Mastery: recognises and forms applicatives of taught verbs.
 
 #### `causative-is` · A2 · grammar
-- **Form:** -is- extension; many lexicalised causatives [V-doc map].
+- **Form:** -is- extension; many lexicalised causatives [V-doc map]. Harmony variants with ɛ/ɔ in dictionaries and formal text, recognition only, as in `applicative-el` [I].
 - **Meaning and use:** make or let someone do; drifted meanings learnt as words.
 - **Typical errors:** fr: faire + infinitive calque; all: over-generalising to lexicalised verbs.
 - **Teach and test:** base/causative pairs. Mastery: forms causatives of taught verbs.
@@ -641,10 +691,10 @@ the map today (map header, "Revision (9 Dec 2026, session 8)").
 ### A2 pronunciation
 
 #### `grammatical-tone` · A2 · pronunciation
-- **Contrast:** forms differing only by tone: subjunctive vs -í; complementiser vs negator (written alike) [V-doc map §10.2].
+- **Contrast:** (1) subjunctive vs the unmarked verb form: same spelling, subject-prefix tone only (the unmarked form is B2, `unmarked-verb-form`; recognition here) [V-doc map]; (2) subjunctive vs the -í form of vowel-final roots: the prefix tone and the final tone both differ (ná-li-a vs na-li-á, ex. 60-173 [V, re-read today]); with consonant-final roots the two are spelt differently, so they are not a tone pair; (3) complementiser te vs negator té (te, ex. 60-135 [V]) [V-doc map §10.2].
 - **Scoring:** audio choice only; the scene judge never scores tone (`lingala-pilot.md` §8.2 [V-doc]).
-- **Minimal-pair families:** subject-prefix high vs low.
-- **Teach and test:** "which meaning?" listening. Mastery: 75% on subjunctive vs -í.
+- **Minimal-pair families:** prefix-tone-only (subjunctive / unmarked); prefix-and-final-tone (subjunctive / -í on vowel-final roots); te / té.
+- **Teach and test:** "which meaning?" listening on attested pairs. Mastery: 75% over the three attested families, on two days (profile P); this carries the subjunctive's audio evidence.
 
 #### `french-sounds-in-loanwords` · A2 · pronunciation
 - **Contrast:** r (trilled or uvular), sh, zh in loans and names; adapted vs French-like pronunciation (APiCS F333 [V-doc map]).
@@ -707,8 +757,8 @@ the map today (map header, "Revision (9 Dec 2026, session 8)").
 #### `informal-messages` · A2 · register
 - **Situation:** texting: spelling variation, abbreviations, French mixed in.
 - **Frame by label:** no tone marks; variant spellings accepted.
-- **Register boundary:** chat spelling is not used in formal writing.
-- **Teach and test:** read real-style messages (attested only); write a reply. Mastery: replies understandably.
+- **Register boundary:** chat spelling is not used in formal writing. **Words to avoid:** a short note on the strong words learners will meet in chats and in rumba and street-talk feed clips from A2, for recognition and avoidance only (attested items, never taught for use); the A2 feed policy carries the same note *(judgement)*.
+- **Teach and test:** read real-style messages (attested only); write a reply. Mastery: profile F; a reply that answers the message's question with a correct subject prefix and té placement (matcher-checked), on two days.
 
 #### `spoken-contractions` · A2 · register
 - **Situation:** the short copula, -zo-, short pronouns, short "and/also" (735 vs 46) and "because" (52 vs 7) in the map's sample [V-doc map].
@@ -720,7 +770,7 @@ the map today (map header, "Revision (9 Dec 2026, session 8)").
 - **Situation:** calling someone (optional vocative particle after the name); dental click for disapproval, bilabial click for attention (APiCS F108 [V-doc map]).
 - **Frame by label:** audio only.
 - **Register boundary:** the dental click can be rude to elders [I].
-- **Teach and test:** recognise the meaning of each click in audio. Mastery: recognition.
+- **Teach and test:** recognise the meaning of each click in audio. Mastery: profile R (recognition only, map §12 since the resolver pass); lesson path only (audio).
 
 ### B1
 
@@ -743,7 +793,7 @@ the map today (map header, "Revision (9 Dec 2026, session 8)").
 - **Teach and test:** rewrite passives as "they" forms. Mastery: uses "they" for unknown agents.
 
 #### `reversive-ol` · B1 · grammar
-- **Form:** -ol- pairs learnt lexically (open/close and similar; 11 tokens of a reversive "open" in the map's sample [V-doc map]).
+- **Form:** -ol- pairs learnt lexically (open/close and similar; 11 tokens of a reversive "open" in the map's sample [V-doc map]); -ɔl- spellings in dictionaries and formal text, recognition only (`applicative-el`) [I].
 - **Meaning and use:** undoing an action; not productive.
 - **Typical errors:** all: over-generalising -ol- to new verbs.
 - **Teach and test:** pair cards. Mastery: knows the taught pairs.
@@ -773,9 +823,9 @@ the map today (map header, "Revision (9 Dec 2026, session 8)").
 - **Teach and test:** plan-with-conditions tasks. Mastery: real conditions produced; hypothetical recognised.
 
 #### `that-clauses-and-reported-speech` · B1 · grammar
-- **Form:** complementiser ete (rank 18 [V computed]) or none; direct quotation common; no backshift [V-doc map]. The complementiser and té differ by tone, not spelling [V-doc map §10.2].
+- **Form:** complementiser in a short form te (APiCS ex. 60-135 [V, re-read today]) and a full form ete (rank 18 [V computed]), or none; direct quotation common; no backshift [V-doc map]. Only the short te is homographic with the negator té, and the two differ by tone, not spelling (map §10.2, `grammatical-tone`); unaccented te is rank 8 in balanced v2 and pools both [V computed].
 - **Meaning and use:** reporting speech, thought, knowledge; "seem" via "think".
-- **Typical errors:** en, fr: backshifting tenses; all: reading the complementiser as té in unmarked text.
+- **Typical errors:** en, fr: backshifting tenses; all: reading the short complementiser te as the negator in unmarked text (a clause-initial te after a verb of saying is "that"; a clause-final té is "not") *(judgement)*.
 - **Teach and test:** report-what-she-said tasks. Mastery: reports a statement without backshift.
 
 #### `time-and-purpose-clauses` · B1 · grammar
@@ -788,25 +838,25 @@ the map today (map header, "Revision (9 Dec 2026, session 8)").
 - **Form:** constructions for "about to", "nearly", overlapping with "want" (Meeuwis 1997, not read [V-doc map]).
 - **Meaning and use:** something is on the point of happening.
 - **Typical errors:** all: reading "want" literally for inanimate subjects.
-- **Teach and test:** recognition from captions. Mastery: understands imminence readings in context.
+- **Teach and test:** recognition from captions, then choose-and-type the construction in "about to" frames. Mastery: profile G; recognition of imminence readings plus typed recall and one productive use in a frame where only "about to" fits.
 
 #### `noun-derivation-and-class-shifts` · B1 · grammar
 - **Form:** class prefixes deriving agent, abstract and instrument nouns from verbs; class shifts that change meaning [V-doc map].
 - **Meaning and use:** vocabulary expansion; abstract nouns of news.
 - **Typical errors:** all: wrong prefix for the derived type.
-- **Teach and test:** verb → noun derivation with known roots. Mastery: guesses meaning of derived nouns.
+- **Teach and test:** verb → noun derivation with known roots. Mastery: profile G; recognition (meaning of derived nouns), typed recall of the derived noun from a known verb, and one productive use, all only for derived forms attested in the frequency list or captions.
 
 #### `french-verbs-in-lingala` · B1 · grammar
 - **Form:** French verbs inside Lingala verb frames (Lingala prefixes and tense/aspect) [V-doc map].
 - **Meaning and use:** technical and modern actions.
 - **Typical errors:** fr: conjugating in French; en: English verbs substituted.
-- **Teach and test:** recognition then production with attested verbs only. Mastery: recognises French verbs in Lingala frames.
+- **Teach and test:** recognition then production with attested verbs only. Mastery: profile G; recognises French verbs in Lingala frames and types one attested French verb with the right Lingala prefix and tense in a frame.
 
 #### `iconic-reduplication` · B1 · grammar
 - **Form:** repeated word or root for intensity or repetition; only iconic uses (APiCS [V-doc map]).
 - **Meaning and use:** emphasis, repetition.
 - **Typical errors:** all: reduplicating for plural.
-- **Teach and test:** recognition with attested items. Mastery: interprets reduplicated forms.
+- **Teach and test:** recognition with attested items, then typed recall. Mastery: profile G; interprets reduplicated forms, and types an attested reduplicated form in an intensity or repetition frame (never for plural).
 
 #### `experiencer-constructions` · B1 · grammar
 - **Form:** "I like X" or "X pleases me" (causative); "I feel pain in the head" or "the head hurts me" (APiCS F66–68 [V-doc map]).
@@ -815,10 +865,10 @@ the map today (map header, "Revision (9 Dec 2026, session 8)").
 - **Teach and test:** doctor and preference tasks with both patterns. Mastery: both patterns recognised; one produced.
 
 #### `reference-tracking-yango` · B1 · grammar
-- **Form:** yango (rank 7 in balanced v2 [V computed]) for "it, that one, the aforementioned"; fixed links meaning "that is why" with wana (rank 17) [I]. Added today.
+- **Form:** the discourse uses of yango (rank 7 in balanced v2 [V computed]), the inanimate free pronoun already recognised from A1 (`independent-pronouns`): anaphora across sentences ("that one, the aforementioned"), and the fixed links for "that is why", yango wana (wana rank 17) and yango ndé [I]. Added today; re-described at the resolver pass.
 - **Meaning and use:** pointing back across sentences; the backbone of cohesion in speech and news.
 - **Typical errors:** en, fr: repeating the full noun or using a subject pronoun where yango is expected; all: reading yango as a person.
-- **Teach and test:** "what does yango refer to?" items on attested passages; summary tasks. Mastery: resolves yango correctly in 8 of 10 passages.
+- **Teach and test:** "what does yango refer to?" items on attested passages; summary tasks. Mastery: profile G; resolves yango correctly in 8 of 10 passages, plus typed recall and one productive use of a "that is why" link in a cause-result frame.
 
 ### B1 vocabulary
 
@@ -868,9 +918,9 @@ the map today (map header, "Revision (9 Dec 2026, session 8)").
 
 #### `tone-in-connected-speech` · B1 · pronunciation
 - **Contrast:** tone spreading and stability across words (Meeuwis 2020 ch. 2 topic only [V-doc map]).
-- **Scoring:** none; phrase imitation with contour view.
+- **Scoring:** audio choice on attested phrase pairs (pick the phrase you heard, or "same or different tone?"); shadowing with contour view is practice, not scored.
 - **Minimal-pair families:** phrase pairs from captions.
-- **Teach and test:** shadowing of attested phrases. Mastery: self-assessed contour match; not scored *(judgement)*.
+- **Teach and test:** shadowing of attested phrases, then audio discrimination. Mastery: 75% on phrase-pair discrimination, on two days (profile P); carries cando.b1.phonology's scored evidence.
 
 ### B1 phrasing
 
@@ -996,7 +1046,7 @@ the map today (map header, "Revision (9 Dec 2026, session 8)").
 - **Form:** applicative + passive, causative + applicative, reciprocal + applicative, causative + passive; attested orders only [V-doc map].
 - **Meaning and use:** beneficiary as subject, and other complex valency.
 - **Typical errors:** all: unattested orders.
-- **Teach and test:** decompose-the-verb tasks. Mastery: analyses stacked verbs in news text.
+- **Teach and test:** decompose-the-verb tasks, then build-the-verb. Mastery: profile G; analyses stacked verbs in news text, types the stacked form of a taught verb from its parts, and uses one attested stacked form in a frame (only attested orders and forms).
 
 #### `aspect-choice-present` · B2 · grammar
 - **Form:** -í vs -aka vs progressive for present reference [V-doc map].
@@ -1014,7 +1064,7 @@ the map today (map header, "Revision (9 Dec 2026, session 8)").
 - **Form:** no tense marker; signals an unconditional future (APiCS [V-doc map]).
 - **Meaning and use:** certainty, promises.
 - **Typical errors:** all: confusing it with the subjunctive (tone) or the -ko- future.
-- **Teach and test:** audio discrimination. Mastery: interprets the bare form correctly.
+- **Teach and test:** audio discrimination. Mastery: profile R. Recognition only (map §12 since the resolver pass): it is spelt like the subjunctive, so a typed answer cannot show it was meant; as a grammar id it needs the FE-21 exemption.
 
 #### `aspectual-auxiliaries` · B2 · grammar
 - **Form:** begin, finish, keep on + infinitive; still and already; nanu (rank 371 [V computed]) [V-doc map].
@@ -1038,7 +1088,7 @@ the map today (map header, "Revision (9 Dec 2026, session 8)").
 
 #### `news-and-media-vocab` · B2 · vocabulary
 - **Scope:** bulletin vocabulary: politics, security, health campaigns, economy, sport results.
-- **Size and band:** about 150 items from the radio and web columns of balanced v2 [V-doc `lingala-frequency.md` §8.5].
+- **Size and band:** about 150 items from the web and FLEURS columns (radio-free, §4.2) until the radio is re-transcribed with a commercially licensed model; news-skew flags from `lingala-frequency.md` §8.5 [V-doc].
 - **Entry data:** news-skew flag, French loan flag.
 - **Teach and test:** bulletin comprehension. Mastery: follows a bulletin item.
 
@@ -1074,7 +1124,7 @@ the map today (map header, "Revision (9 Dec 2026, session 8)").
 
 #### `science-environment-vocab` · B2 · vocabulary
 - **Scope:** public-health campaigns, river and forest, floods and erosion, climate, basic science; mostly French in a Lingala frame. Added today.
-- **Size and band:** about 60 items; from the news-skew part of balanced v2 [V-doc `lingala-frequency.md` §8.5].
+- **Size and band:** about 60 items from the news-skew forms of the web and FLEURS columns (radio-free, §4.2) [V-doc `lingala-frequency.md` §8.5 for the flags].
 - **Entry data:** loan flag; Lingala coinages only where attested.
 - **Teach and test:** health-campaign and environment news items. Mastery: follows a health-campaign announcement.
 
@@ -1090,7 +1140,7 @@ the map today (map header, "Revision (9 Dec 2026, session 8)").
 - **Contrast:** stress and pitch for emphasis while keeping lexical tones (APiCS ex. 60-151 comment [V-doc map]).
 - **Scoring:** none automated; imitation with contour view.
 - **Minimal-pair families:** neutral vs emphatic versions.
-- **Teach and test:** shadowing. Mastery: self-assessed; not scored.
+- **Teach and test:** shadowing. Mastery: 75% on attested emphatic-against-neutral audio pairs, on two days (profile P); shadowing is practice, self-assessed.
 
 #### `variety-pronunciation` · B2 · pronunciation
 - **Contrast:** Brazzaville, north-western and formal pronunciations: seven vowels, less o-raising, French-like phonology.
@@ -1228,7 +1278,7 @@ the map today (map header, "Revision (9 Dec 2026, session 8)").
 - **Form:** the full TAM set across long narrative: foreground/background, flashback, vivid present.
 - **Meaning and use:** storytelling and reports.
 - **Typical errors:** all: drifting time frame; en, fr: present for vividness overused.
-- **Teach and test:** long retelling, judged by two AI reviewers against a rubric. Mastery: consistent aspect over 2 minutes. Experimental label (map §12).
+- **Teach and test:** long retelling, checked on its machine-checkable parts (profile O). Mastery: profile O with the target forms -ákí, -aka, -í and the progressive each used and matched by morpheme matchers in a 2-minute retelling; no AI judgement of naturalness. Experimental label (map §12).
 
 #### `information-structure-control` · C1 · grammar
 - **Form:** word order, topic, focus, verb doubling combined.
@@ -1260,7 +1310,7 @@ the map today (map header, "Revision (9 Dec 2026, session 8)").
 - **Scope:** ideophones and expressive adverbs for sound, manner, intensity. No source read [V-doc map §0].
 - **Size and band:** attested items only; size open.
 - **Entry data:** register, typical verb, audio.
-- **Teach and test:** recognition from captions. Mastery: recognition.
+- **Teach and test:** recognition from captions. Mastery: profile R (recognition only, map §12 since the resolver pass).
 
 #### `kinshasa-slang-lexicon` · C1 · vocabulary
 - **Scope:** street and youth slang; sources (French, English, other languages, inversion); dates fast. Recognition, sparing use.
@@ -1272,7 +1322,7 @@ the map today (map header, "Revision (9 Dec 2026, session 8)").
 - **Scope:** lexical differences between Kinshasa, Brazzaville and north-western Lingala.
 - **Size and band:** attested pairs only.
 - **Entry data:** variety tags.
-- **Teach and test:** "which variety?" items. Mastery: recognition.
+- **Teach and test:** "which variety?" items. Mastery: profile R (recognition only, map §12 since the resolver pass).
 
 #### `synonym-precision` · C1 · vocabulary
 - **Scope:** near-synonyms and Lingala/French doublets.
@@ -1318,13 +1368,13 @@ the map today (map header, "Revision (9 Dec 2026, session 8)").
 - **Situation:** telling a tale the Kinshasa way: openings, closings, participation, voices.
 - **Frame by label:** formulas (attested only; none recorded yet [V-doc `african-creole.md` §2.2a]).
 - **Register boundary:** none.
-- **Teach and test:** retelling with a rubric. Mastery: experimental label.
+- **Teach and test:** retelling of an attested tale. Mastery: profile O; structural moves (an opening formula, a narrative past, the audience-response turn and a closing formula, each only in its attested form) found by the checker, on two days. The experimental label stays; it is not evidence.
 
 #### `debate-and-persuasion` · C1 · phrasing
 - **Situation:** arguing at length, rebutting, persuading.
 - **Frame by label:** structure + concession + rebuttal.
 - **Register boundary:** respect norms persist.
-- **Teach and test:** debate simulation. Mastery: rubric pass by two AI judges.
+- **Teach and test:** debate simulation. Mastery: profile O (claim, reason, concession, rebuttal moves; target connectors matched); AI judges check structure and target forms only, never Lingala quality.
 
 #### `wordplay-and-humour` · C1 · phrasing
 - **Situation:** teasing, banter, puns, théâtre populaire comedy.
@@ -1336,31 +1386,31 @@ the map today (map header, "Revision (9 Dec 2026, session 8)").
 - **Situation:** discussing news: summary, fact vs opinion, comparing Lingala and French outlets.
 - **Frame by label:** reported speech + evaluation.
 - **Register boundary:** partisan sources labelled.
-- **Teach and test:** compare two reports. Mastery: rubric pass.
+- **Teach and test:** compare two reports. Mastery: profile O.
 
 #### `public-speaking-and-ceremony` · C1 · phrasing
 - **Situation:** weddings, mourning, church and community meetings.
 - **Frame by label:** address → opening → thanks → closing.
 - **Register boundary:** formal concord expected in some settings.
-- **Teach and test:** prepared speech. Mastery: rubric pass.
+- **Teach and test:** prepared speech. Mastery: profile O.
 
 #### `written-cohesion` · C1 · phrasing
 - **Situation:** writing a longer Lingala text that hangs together with consistent spelling.
 - **Frame by label:** yango reference, connectors, paragraphing.
 - **Register boundary:** few written models exist [V-doc map].
-- **Teach and test:** 200-word text. Mastery: rubric pass.
+- **Teach and test:** 200-word text. Mastery: profile O.
 
 #### `synthesis-of-sources` · C1 · phrasing
 - **Situation:** combining Lingala and French sources into one Lingala account.
 - **Frame by label:** attribution + synthesis.
 - **Register boundary:** none.
-- **Teach and test:** two-source summary. Mastery: rubric pass.
+- **Teach and test:** two-source summary. Mastery: profile O.
 
 #### `steering-a-discussion` · C1 · phrasing
 - **Situation:** weighing viewpoints, summarising, steering to a conclusion.
 - **Frame by label:** summary → proposal.
 - **Register boundary:** deference.
-- **Teach and test:** group simulation. Mastery: rubric pass.
+- **Teach and test:** group simulation. Mastery: profile O.
 
 #### `explaining-cultural-references` · C1 · phrasing
 - **Situation:** explaining a proverb, song reference or custom to an outsider.
@@ -1374,7 +1424,7 @@ the map today (map header, "Revision (9 Dec 2026, session 8)").
 - **Situation:** moving between street, neutral and formal Lingala in one conversation.
 - **Frame by label:** marker sets per register.
 - **Register boundary:** map §8.
-- **Teach and test:** audience-change role-play. Mastery: rubric pass.
+- **Teach and test:** audience-change role-play. Mastery: profile O.
 
 #### `youth-language-awareness` · C1 · register
 - **Situation:** Indoubil, Langila, Yabacrâne: origins, users, processes. Recognition only; sources recalled, not read [V-doc map §14].
@@ -1412,13 +1462,13 @@ the map today (map header, "Revision (9 Dec 2026, session 8)").
 - **Form:** consistent street and formal concord, switched deliberately.
 - **Meaning and use:** native-like register control.
 - **Typical errors:** all: accidental mixing.
-- **Teach and test:** paired tasks in both registers. Mastery: experimental label; no native judgement exists (map §12, item 3).
+- **Teach and test:** paired tasks in both registers. Mastery: profile O; in the formal task the formal concord and the formal -ko- present appear where the matcher expects them, and in the Kinshasa task they do not, on two days. No native judgement exists (map §12, item 3); the experimental label stays and is not evidence.
 
 #### `headline-and-announcement-style` · C2 · grammar
 - **Form:** compressed, noun-heavy style.
 - **Meaning and use:** headlines, captions, announcements.
 - **Typical errors:** all: full clauses where nominal style is expected.
-- **Teach and test:** write-the-headline. Mastery: rubric pass.
+- **Teach and test:** write-the-headline. Mastery: profile O.
 
 ### C2 vocabulary
 
@@ -1438,9 +1488,9 @@ the map today (map header, "Revision (9 Dec 2026, session 8)").
 
 #### `prosody-for-precision` · C2 · pronunciation
 - **Contrast:** tone, pitch and rhythm together for fine meaning.
-- **Scoring:** none automated.
-- **Minimal-pair families:** none.
-- **Teach and test:** shadowing of expert speakers. Mastery: self-assessed.
+- **Scoring:** audio choice on attested pairs of the same words said with different prosody (which meaning was meant?); shadowing is practice only.
+- **Minimal-pair families:** attested prosodic pairs from captions (focus placement, emphatic vs neutral).
+- **Teach and test:** shadowing of expert speakers, then audio discrimination. Mastery: 75% on attested prosodic pairs, on two days (profile P); carries cando.c2.phonology's scored evidence.
 
 ### C2 phrasing
 
@@ -1448,49 +1498,49 @@ the map today (map header, "Revision (9 Dec 2026, session 8)").
 - **Situation:** twisted proverbs, allusions to songs, sermons, politics.
 - **Frame by label:** none fixed; attested only.
 - **Register boundary:** none.
-- **Teach and test:** explain-the-allusion. Mastery: rubric pass.
+- **Teach and test:** explain-the-allusion. Mastery: profile O.
 
 #### `fine-modification` · C2 · phrasing
 - **Situation:** degree, limitation, modal nuance to pin down claims.
 - **Frame by label:** hedges + degree words.
 - **Register boundary:** none.
-- **Teach and test:** refine-the-claim. Mastery: rubric pass.
+- **Teach and test:** refine-the-claim. Mastery: profile O.
 
 #### `self-repair-and-restructuring` · C2 · phrasing
 - **Situation:** backtracking and rebuilding a sentence smoothly.
 - **Frame by label:** repair markers.
 - **Register boundary:** none.
-- **Teach and test:** spontaneous speaking with interruptions. Mastery: rubric pass.
+- **Teach and test:** spontaneous speaking with interruptions. Mastery: profile O.
 
 #### `genre-conventions` · C2 · phrasing
 - **Situation:** sermon, bulletin, mourning speech, song dedication, theatre scene.
 - **Frame by label:** genre templates.
 - **Register boundary:** sacred genres handled respectfully.
-- **Teach and test:** produce a non-professional genre. Mastery: rubric pass.
+- **Teach and test:** produce a non-professional genre. Mastery: profile O.
 
 #### `writing-for-broadcast` · C2 · phrasing
 - **Situation:** news item, announcement or communiqué in broadcast Lingala.
 - **Frame by label:** bulletin template; formal concord expected.
 - **Register boundary:** formal grader mode (map §12).
-- **Teach and test:** write a 100-word item. Mastery: rubric pass.
+- **Teach and test:** write a 100-word item. Mastery: profile O.
 
 #### `explaining-how-a-text-works` · C2 · phrasing
 - **Situation:** slant, register, understatement and irony in a report, sermon or speech.
 - **Frame by label:** analysis frame.
 - **Register boundary:** none.
-- **Teach and test:** text analysis. Mastery: rubric pass.
+- **Teach and test:** text analysis. Mastery: profile O.
 
 #### `building-consensus` · C2 · phrasing
 - **Situation:** guiding complex discussion to agreement.
 - **Frame by label:** linking and weighing contributions.
 - **Register boundary:** deference.
-- **Teach and test:** group simulation. Mastery: rubric pass.
+- **Teach and test:** group simulation. Mastery: profile O.
 
 #### `managing-online-friction` · C2 · phrasing
 - **Situation:** defusing misunderstandings and emotional reactions online.
 - **Frame by label:** de-escalation moves.
 - **Register boundary:** none.
-- **Teach and test:** thread simulation. Mastery: rubric pass.
+- **Teach and test:** thread simulation. Mastery: profile O.
 
 ### C2 register
 
@@ -1498,31 +1548,31 @@ the map today (map header, "Revision (9 Dec 2026, session 8)").
 - **Situation:** what French share, contractions, vowel quality and slang signal (APiCS F333 [V-doc map]).
 - **Frame by label:** variable × meaning grid.
 - **Register boundary:** none.
-- **Teach and test:** speaker-profile analysis. Mastery: rubric pass.
+- **Teach and test:** speaker-profile analysis. Mastery: profile O.
 
 #### `institutional-and-diplomatic-register` · C2 · register
 - **Situation:** official statements, communiqués, formal addresses, euphemism.
 - **Frame by label:** institutional formulas.
 - **Register boundary:** formal concord.
-- **Teach and test:** draft a communiqué. Mastery: rubric pass.
+- **Teach and test:** draft a communiqué. Mastery: profile O.
 
 #### `cross-cultural-mediation` · C2 · register
 - **Situation:** mediating between Lingala speakers and another community.
 - **Frame by label:** cultural explanation + reformulation.
 - **Register boundary:** none.
-- **Teach and test:** mediation simulation. Mastery: rubric pass.
+- **Teach and test:** mediation simulation. Mastery: profile O.
 
 #### `mediating-between-varieties` · C2 · register
 - **Situation:** between Kinshasa, Brazzaville, north-western and formal written Lingala.
 - **Frame by label:** variety correspondences.
 - **Register boundary:** none.
-- **Teach and test:** variety-to-variety relay. Mastery: rubric pass.
+- **Teach and test:** variety-to-variety relay. Mastery: profile O.
 
 #### `code-switching-native-control` · C2 · register
 - **Situation:** matching French amount and kind to listener and setting; knowing when not to switch.
 - **Frame by label:** map §8.
 - **Register boundary:** none.
-- **Teach and test:** scenario production judged against map §8. Mastery: rubric pass; experimental label.
+- **Teach and test:** scenario production judged against map §8. Mastery: profile O; experimental label (not evidence).
 
 ---
 
@@ -1567,7 +1617,9 @@ are undocumented in sources read.
 **Script–sound mapping.** Latin alphabet; everyday writing has no tone marks; dictionaries and
 courses use acute (high), sometimes circumflex and caron for contours, and *ɛ, ɔ*. Spelling is
 not standardised: *pe/mpe*, *eza/ezali*, *ndaku/ndako*, joined or separated *ko*,
-detached prefixes [V-doc `lingala-frequency.md` §1.2, §7]. One letter = one sound, except the
+detached prefixes [V-doc `lingala-frequency.md` §1.2, §7]. A detached 1sg prefix *na-* looks
+like the preposition *na* (rank 2); position before a verb root tells them apart [I]
+(`alphabet-and-spelling-aloud`, `preposition-na`). One letter = one sound, except the
 prenasalised digraphs and *ny*.
 
 **What ASR and TTS can and cannot do.**
@@ -1627,7 +1679,7 @@ adapted and the French-like pronunciation, labelled "both accepted".
 | FLEURS `ln_cd` (`google/fleurs`) | `license: - cc-by-4.0` [V, card metadata] | Read-speech companion (43,690 words); attribution only |
 | FineWeb-2 `lin_Latn` (`HuggingFaceFW/fineweb-2`) | "released under the **Open Data Commons Attribution License (ODC-By) v1.0** … also subject to CommonCrawl's Terms of Use" [V, card]; ODC-By §3 "These rights explicitly include commercial use" [V, licence text] | Web comparison (4.36M words after filtering religion and French [V-doc `lingala-frequency.md` §5.2]); news, Wikipedia and lyric skew. Never ship or show its text |
 | CSRC Lingala radio audio (`BantuLanguagesInitiative/CSRC`) | "The original dataset is distributed under Creative Commons Attribution 4.0 International (CC BY 4.0). This repackaged release is also distributed under CC BY 4.0" [V, card] | Radio column of balanced v2 |
-| MMS `facebook/mms-1b-all` (the model that transcribed the radio) | `license: cc-by-nc-4.0`; "**License:** CC-BY-NC 4.0 license" [V, model card] | **Blocks commercial use of today's radio transcripts.** `lingala-frequency.md` §8.2 already says they are "for pre-commercial research use" [V-doc] |
+| MMS `facebook/mms-1b-all` (the model that transcribed the radio) | `license: cc-by-nc-4.0`; "**License:** CC-BY-NC 4.0 license" [V, model card] | **Treated as blocking commercial use of today's radio transcripts** *(conservative judgement: whether a model-weights NC licence binds the model's outputs is uncertain)*. `lingala-frequency.md` §8.2 already says they are "for pre-commercial research use" [V-doc] |
 | Omnilingual ASR `facebook/omniASR-CTC-1B` | `license: apache-2.0`; "Apache-2.0 (for the model and code), CC-BY-4.0 for the `facebook/omnilingual-asr-corpus` dataset" [V, model card]. The GitHub LICENSE file was not read (HTTP 429) | **What would clear the radio column:** re-transcribe the CSRC sample with it. Lingala support and WER not checked today |
 | Lexique 4.15 | CC BY-SA 4.0 [V-doc `vocabulary-frequency-plan.md` §1.1] | Only to tag French loans; already share-alike, so it adds no new obligation |
 | FrequencyWords | No Lingala list (`content/2018/ln/ln_50k.txt` 404) [V] | None |
@@ -1635,7 +1687,8 @@ adapted and the French-like pronunciation, labelled "both accepted".
 | Okiri captions of feed clips | Okiri's own counts; transcript storage terms open [V-doc `vocabulary-frequency-plan.md` §1.1] | The long-term primary for conversation |
 
 **The commercial ranking today.** Balanced v2 (`lingala-frequency.md` §8.5) mixes in the
-MMS radio column, so **as built it is not commercially clear**. Until the radio is
+MMS radio column, so **as built it is treated as not commercially clear** *(conservative
+judgement, see the MMS row)*. Until the radio is
 re-transcribed with a commercially licensed model, the ranking used for the shipped
 curriculum drops the radio column: WAXAL 0.30, web 0.20, FLEURS 0.15 (renormalised), with
 the same 4× cap. Computed today within the balanced v2 top-1,000 candidate set, that
@@ -1644,6 +1697,15 @@ radio-free ranking shares **379 of its top 500** and **117 of its top 150** with
 `lingala-frequency.md` §2]. No top-1,000 form depends on radio alone [V computed]. The
 radio-free list is more picture-skewed, so keep the `prompt-skew` flags and delay those words
 (`lingala-frequency.md` §6, item 3).
+
+**Caveat (resolver pass, Reviewer B5).** That re-weighting was done inside the balanced v2
+top-1,000 file, whose members were chosen by radio-weighted scores, so it is a re-ordering of
+v2's candidates, not a true radio-free list. Reviewer B reproduced the 117/150 and 379/500
+overlaps. The shipped list must be **rebuilt from the full per-source form counts**
+(`ios/tools/frequency/ln/build_ln_frequency.py` with the radio input left out); the raw
+per-source counts are not in the repository, so this was not done today (§5). Until then,
+every vocabulary block below orders by "the radio-free ranking (§4.2)", meaning this rebuild,
+and the v2 ranks quoted in §1 and §2 are evidence of frequency only, not the shipped order.
 
 **Fallback** if WAXAL's terms change: FLEURS (CC BY) + FineWeb-2 (ODC-By) + CSRC
 re-transcribed with Omnilingual ASR (CC BY audio, Apache-2.0 model): all non-share-alike, but
@@ -1654,6 +1716,9 @@ news- and read-speech-heavy.
 - **Segmenter:** `ios/tools/frequency/ln/lntext.py`, Okiri's own tokeniser (lower-casing,
   tone marks stripped, ɛ→e and ɔ→o folded, hyphens and apostrophes split, digits counted
   apart) [V-doc `lingala-frequency.md` §1.2]. Okiri-owned code; no third-party licence.
+- **Segmenter caveat:** a detached 1sg prefix *na-* in informal text is counted as the
+  preposition *na* by the tokeniser; the build should re-attach *na* directly before a known
+  verb root (or flag the merge) before ranks are trusted for *na* [I] (Reviewer A5).
 - **Lemmatiser:** Okiri's conservative stemmer in `build_ln_frequency.py`: subject prefix +
   optional tense marker + known root + ending, verbs known from a seed list or an attested
   infinitive; regular noun-class pairs grouped; the supplementary ba- plural grouped;
@@ -1699,14 +1764,28 @@ Cumulative receptive targets from the map §9 (planning numbers, *(judgement)*),
 | C2 | ~7,500+ | 6,001+ | **No** |
 
 The French-in-Kinshasa layer (~150 / 300 / 500 / 800 / 1,200 / open) is counted separately
-(map §9). Survival items (greetings, prices, kin terms, market words) are taught at their
+(map §9).
+
+**Who owns the rest of each band (resolver pass, Reviewer B6).** The vocabulary concepts'
+"Size and band" lines add up to about 700 lemmas at A1, about 1,000 by A2, about 1,350 by B1
+and about 1,900 by B2 [V computed from the Size lines; `numbers-time` counted as about 30,
+*(judgement)*], against the targets of ~1,000 / 2,000 / 3,000 / 4,500. The concepts are the
+themed core. The remainder of each band is owned by the **core-words track**
+(`lingala-frequency.md` §6 [V-doc]): those lemmas are met in the feed and lessons, proved per
+lemma (recognition and recall on two days) through the vocabulary model, and counted toward
+the level's lemma target in the level-up rule's "proven high-frequency words" part, which
+uses bands up to B2 only (map §9). They are not tied to a concept id and do not gate concept
+mastery. The V2 row of §1 is covered on that basis, not by the concepts alone. Survival items (greetings, prices, kin terms, market words) are taught at their
 concept's level whatever their rank, because no corpus contains conversation. The level-up
 rule's "proven high-frequency words" uses bands up to B2 only (map §9).
 
 ### 4.7 The share-alike consequence
 
 - **Server-side use** (ranks in Supabase `word_frequency`, clients get "teach next" lists):
-  nothing is shared, so share-alike is not triggered; attribute WAXAL (Digital Umuganda /
+  nothing is shared, so share-alike is not triggered (High confidence for copyright; only
+  **Medium** for the database right if clients come to receive ranks for thousands of lemmas
+  through per-clip payloads, "insubstantial portions add up", `vocabulary-frequency-plan.md`
+  §1.2 case A [V-doc]; keep per-clip payloads to band shares, not ranks); attribute WAXAL (Digital Umuganda /
   AfriVoice, Google), FLEURS and FineWeb-2 in About → Credits as good practice
   (`vocabulary-frequency-plan.md` §1.2, case A [V-doc]). This is the current design: "the
   word-rank list stays off the app" [V-doc `lingala-frequency.md` header].
@@ -1717,8 +1796,9 @@ rule's "proven high-frequency words" uses bands up to B2 only (map §9).
 - **Okiri's lessons, glosses and code** are not derived from WAXAL text and stay proprietary.
   **Never show WAXAL or FineWeb-2 sentences in the app** (also the no-invented-text rule's
   mirror: attested text is used to check, not shipped, unless its licence allows it).
-- **The radio column** carries a NonCommercial restriction through MMS until re-transcribed
-  (§4.2). Its counts must not reach the shipped curriculum.
+- **The radio column** is treated as carrying a NonCommercial restriction through MMS until
+  re-transcribed (§4.2; a conservative judgement, since whether the model licence binds its
+  outputs is uncertain). Its counts must not reach the shipped curriculum.
 
 ---
 
@@ -1746,6 +1826,22 @@ rule's "proven high-frequency words" uses bands up to B2 only (map §9).
    are the only route. Market and kin vocabulary ranks are placeholders.
 9. **Attested-only content** for idioms, proverbs, slang, collocations and false friends: the
    attestation gate (map §12, item 2) must exist before any item in these concepts ships.
+10. **(Resolver pass) Tone chain.** `two-level-tones` gates 40 concepts (A1–C2) through
+    `subjunctive-hortative` and `question-intonation`. Either tone-audio items are a release
+    gate for ln A2 (the position taken in §2), or the owner relaxes those edges (a prerequisite
+    removal, outside the add-only rule of this session). Owner decision.
+11. **(Resolver pass) Recognition-only list.** Map §12 now lists 15 ids; the bundle's
+    `recognitionOnlyIds` must carry them, and FE-21 must exempt the three grammar ids
+    (`past-distinctions`, `formal-morphology-recognition`, `unmarked-verb-form`).
+12. **(Resolver pass) True radio-free ranking.** Rebuild from the full per-source counts with
+    the radio input left out (§4.2 caveat); then re-check the vocabulary bands.
+13. **(Resolver pass) Extension harmony.** Check the ɛ/ɔ harmony variants of -el-, -is-, -ol-
+    in formal and dictionary spelling against Meeuwis 2020 ch. 6 (`applicative-el`).
+14. **(Resolver pass) Engine dependencies for the feed:** audio-choice quick checks and the
+    mediation format (g); until they exist, the concepts listed in the §2 preamble are proved
+    on the lesson path only.
+15. **(Resolver pass) yango "that is why" links, lobí/lelo and the te/ete split** rest on [I]
+    and APiCS; no reference grammar was opened. Meeuwis 2020 would settle them.
 
 ---
 
@@ -1770,6 +1866,9 @@ rule's "proven high-frequency words" uses bands up to B2 only (map §9).
 - FrequencyWords: `https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/ln/ln_50k.txt`
   → 404. GitHub LICENSE and README requests for FrequencyWords and omnilingual-asr → 429
   (not read).
+
+- APiCS Online examples 60-173 and 60-135 (resolver pass):
+  https://apics-online.info/sentences/60-173, https://apics-online.info/sentences/60-135.
 
 **Computed today [V computed]:**
 - `python3 docs/curriculum/validate.py docs/curriculum/ln.md` → 218 concepts, OK.

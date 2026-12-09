@@ -1,6 +1,8 @@
 # Polish (pl): teaching notes, completeness check and frequency plan
 
-**Status:** author draft, session 8 (languages B), 9 December 2026. Written to the standard in
+**Status:** author draft, session 8 (languages B), 9 December 2026, revised by the resolver the
+same day after two independent AI reviews (`docs/curriculum/reviews/pl.md`); the resolution note
+in the map header lists what changed. Written to the standard in
 `docs/curriculum/notes/README.md`. AI-drafted only: no native speaker or Polish linguist has
 reviewed it, and none is assumed or promised. Two independent AI reviewer passes follow in
 `docs/curriculum/reviews/pl.md` (resolver's file, not this one).
@@ -41,7 +43,7 @@ Checklist from `notes/README.md` §5. "Added" marks a concept added to the map i
 | # | Area | Covered by | Note |
 |---|---|---|---|
 | G1 | Identity, existence, location | `byc-present`, `to-jest-and-instrumental-chunks`, `locative-basic` | Existence and its negation (*jest*, *są*; *nie* with *ma*, *było*, *będzie* and the genitive) inside `byc-present` and `genitive-of-negation` |
-| G2 | Nominal marking | `noun-gender-and-endings`, `no-articles`, `case-system-intro`, `nominative-plural-basic`, `accusative-singular`, `genitive-case`, `dative-case`, `locative-case-full`, `instrumental-case-full`, `vocative-in-address`, `virile-plural`, `plural-cases-basic`, `plural-declension-full`, `irregular-and-mixed-nouns`, `adjective-declension-singular` | Seven cases, three singular genders plus masculine animacy, virile versus non-virile plural; no articles |
+| G2 | Nominal marking | `noun-gender-and-endings`, `no-articles`, `case-system-intro`, `nominative-plural-basic`, `accusative-singular`, `genitive-case`, `dative-case`, `locative-case-full`, `instrumental-case-full`, `vocative-in-address`, `virile-plural`, `plural-cases-basic`, `plural-declension-full`, `irregular-and-mixed-nouns`, `adjective-declension-singular`, `verb-government` | Seven cases, three singular genders plus masculine animacy, virile versus non-virile plural; no articles; the partitive genitive is named in `genitive-case` and `verb-government` |
 | G3 | Pronouns, pro-drop | `personal-pronouns-and-drop`, `possessives-moj-twoj`, `demonstratives-ten-ta-to`, `pronoun-case-forms`, `reflexive-swoj`, `indefinite-and-negative-pronouns`, added: `reflexive-siebie-and-reciprocals` | The reflexive pronoun *siebie* in its cases was missing |
 | G4 | Verb agreement | `present-conjugation-types`, `past-tense-gender`, `virile-plural` | Gender in the past and conditional |
 | G5 | Present | `present-conjugation-types` | |
@@ -52,10 +54,10 @@ Checklist from `notes/README.md` §5. "Added" marks a concept added to the map i
 | G10 | Questions | `yes-no-questions-czy`, `question-words`, `question-intonation` | Tag questions *prawda?* and *nie?* added to the description of `yes-no-questions-czy` |
 | G11 | Imperatives, hortatives | `imperative-basic`, `aspect-in-narrative-and-commands`, added: `imperative-full-and-niech` | Imperative formation and *niech* were only chunks before |
 | G12 | Modality | `modal-verbs`, `conditional-polite`, `conditional-full`, added: `powinien-should` | *powinien* (should) is a defective, gender-inflected modal with no home before |
-| G13 | Comparison | `comparative-superlative`, added: `adverbs-from-adjectives` | Adverb formation and adverb comparatives were missing; equality (*tak*, *jak*; *taki sam*) in `comparative-superlative` notes |
-| G14 | Quantity | `numbers-time`, `genitive-after-quantities`, `numerals-and-case`, `ordinals-and-dates`, `numeral-declension` | Neuter singular verb with numeral subjects of five and more added to `numerals-and-case` |
-| G15 | Space, motion | `locative-basic`, `motion-to-places`, `motion-verbs-isc-jechac`, `motion-verbs-determinate`, `prefixed-verbs-meaning`, added: `two-way-prepositions` | Location against direction with *nad*, *pod*, *przed*, *za*, *między* was implicit only |
-| G16 | Time | `numbers-time`, `days-months-seasons`, `time-expressions`, `ordinals-and-dates` | |
+| G13 | Comparison | `comparative-superlative`, added: `adverbs-from-adjectives` | Adverb formation and adverb comparatives were missing; equality (*tak*, *jak*; *taki sam*) in `comparative-superlative` notes; the comparative correlative *im* … *tym* in `correlative-structures` (B2), recognised from A2 |
+| G14 | Quantity | `numbers-time`, `genitive-after-quantities`, `numerals-and-case`, `ordinals-and-dates`, `numeral-declension` | Neuter singular verb with numeral subjects of five and more added to `numerals-and-case`; the compound-numeral rule (22–24 against 12–14 and 21) stated there; `ordinals-and-dates` re-levelled to A2 |
+| G15 | Space, motion | `locative-basic`, `motion-to-places`, `motion-verbs-isc-jechac`, `motion-verbs-determinate`, `prefixed-verbs-meaning`, added: `two-way-prepositions` | Location against direction with *nad*, *pod*, *przed*, *za*, *między* was implicit only; the posture and placement verb pairs (*stać*/*stawiać*, *leżeć*/*kłaść*, *wisieć*/*wieszać*) are part of `two-way-prepositions` |
+| G16 | Time | `numbers-time`, `days-months-seasons`, `time-expressions`, `ordinals-and-dates`, `time-clauses-zanim-dopoki` | A date chunk at A1 in `days-months-seasons`; ordinals as a system at A2 |
 | G17 | Coordination | `conjunctions-i-a-ale`, `everyday-connectors` | |
 | G18 | Adverbial clauses | `subordinators-basic`, `zeby-clauses`, `connector-adverbs`, `conditional-past-and-concession`, added: `time-clauses-zanim-dopoki` | *zanim*, *dopóki nie*, *odkąd*, *aż* were missing |
 | G19 | Relative clauses | `relative-ktory`, `correlative-structures`, `colloquial-syntax` | Spoken relative *co* recognised |
@@ -131,8 +133,37 @@ Checklist from `notes/README.md` §5. "Added" marks a concept added to the map i
 
 ## §2 Grammar and usage notes, per concept
 
-225 blocks, one per concept id, by level then category, in map order. "Mastery" means the
-evidence the mastery engine counts; recognition-only concepts say so.
+225 blocks, one per concept id, by level then category, in map order. Recognition-only
+concepts say so.
+
+**Mastery evidence in engine terms (resolver, 9 Dec 2026).** Mastery is decided by one rule,
+`MasteryRule` [V-doc: `ios/Okiri/Services/MasteryRule.swift`, header]: the engine's estimate at
+the earn line (about 85%), correct answers on at least two days, both **recognition** (picking:
+multiple choice, true/false, match) and **recall** (producing: typed fill-blank or translation, or
+arranged tiles), and for a **grammar** concept one **productive use** (a typed answer, or correct
+use in a Talk or Text scene judged by `SceneJudge`). A recognition-only concept (`productive ==
+false`) is mastered on recognition alone, on two days. Say it is practice and proves nothing
+[V-doc: `ios/Okiri/Services/FeedProving.swift`, header]. The feed proves concepts through the
+same evidence (typed-recall cards, MC recognition, Talk and Text scenes), so a learner who only
+scrolls can master every concept below. The shorthand in the "Mastery" lines maps onto that rule
+as follows; **any percentage in a block is a content-QA target for the item set, not the mastery
+threshold**:
+
+| Shorthand in a block | Engine evidence | Feed card |
+|---|---|---|
+| recognition, discrimination, AXB, comprehension, listening item | recognition (MC or true/false; AXB is MC with three audio options) | MC recognition card |
+| recall, dictation, transformation, derivation, tiles | recall (fill-blank, translation or tiles; dictation is typed fill-blank) | typed-recall card |
+| production, free answers, "used in", role-play, rubric | productive use: a typed answer (tiles or fill-blank at A1, free typing from A2), or a Talk or Text scene judged against the block's frame | Talk or Text scene |
+| SRS (vocabulary) | per-lemma cards supply recognition (MC) and recall (typed); the concept counts as mastered when its scope's core items reach the rule | tap-to-learn, then MC and typed cards |
+| transcript match, read-aloud (pronunciation) | feedback only: Say it proves nothing; pronunciation concepts are proven by discrimination (recognition) items and are excluded from level-up (D8) | Say it (practice), MC discrimination |
+
+So every grammar block below is proven by: recognition of the form in MC; recall of the form in a
+fill-blank or tiles item; one productive use in a typed answer or a scene using the block's
+frame. Vocabulary, phrasing and register blocks need recognition and recall (no productive use
+is required by the rule; phrasing blocks use scenes for recall where the frame is a reply).
+
+**Native-language contrasts.** The map's "Contrast notes per native language" are keyed to the
+same ids and apply to the blocks below even where a block names no native language.
 
 ### A1
 
@@ -146,7 +177,7 @@ evidence the mastery engine counts; recognition-only concepts say so.
 - **Form:** none; *ten*, *ta*, *to* and *jeden* are not articles.
 - **Meaning and use:** definiteness comes from context and word order (known first, new last).
 - **Typical errors:** en, es, fr, pt-BR, hi (via English): overusing *ten* for "the" and *jeden* for "a".
-- **Teach and test:** one short contrast card; error-spotting items with surplus *ten*. Mastery: no surplus demonstratives in five free-writing items.
+- **Teach and test:** one short contrast card; error-spotting items with surplus *ten* (recognition); tile-built noun phrases with no surplus *ten* (recall); a typed answer at A2 (productive). Mastery: per the rule; QA target no surplus demonstratives in five tile or fill-blank items.
 
 #### `personal-pronouns-and-drop` · A1 · grammar
 - **Form:** *ja*, *ty*, *on*, *ona*, *ono*, *my*, *wy*, *oni*, *one*.
@@ -179,7 +210,7 @@ evidence the mastery engine counts; recognition-only concepts say so.
 - **Teach and test:** contrast with English single negation; production with two negatives. Mastery: concord kept in 5 of 5 items.
 
 #### `case-system-intro` · A1 · grammar
-- **Form:** case names with their question words: *kto/co*, *kogo/czego*, *komu/czemu*, *kogo/co*, *kim/czym*, *kim/czym* (after prepositions), vocative.
+- **Form:** case names with their question words: nominative *kto/co*, genitive *kogo/czego*, dative *komu/czemu*, accusative *kogo/co*, instrumental *(z) kim/czym*, locative *o kim/o czym*, vocative.
 - **Meaning and use:** orientation only: endings mark role; prepositions and verbs choose the case.
 - **Typical errors:** learners try to memorise tables first and stall.
 - **Teach and test:** one card and a map of the chunks to come; no test beyond a recognition check that the ending changes meaning. Mastery: none counted on its own *(judgement)*; it unlocks the chunk concepts.
@@ -194,7 +225,7 @@ evidence the mastery engine counts; recognition-only concepts say so.
 - **Form:** feminine *-a* → *-ę*; masculine animate gains *-a*; masculine inanimate and neuter unchanged; adjectives *-ą* (f).
 - **Meaning and use:** direct objects of *mieć*, *lubić*, *chcieć*, *kupić*, *widzieć*.
 - **Typical errors:** en, zh-Hans, fr: no change; all: animate *-a* forgotten for people and pets.
-- **Teach and test:** stem plus ending tiles; contrast pairs animate and inanimate. Mastery: correct object form in 85% of free answers.
+- **Teach and test:** stem plus ending tiles; contrast pairs animate and inanimate. Mastery: per the rule, with recall and the productive use in tile or fill-blank items at A1 (free typing from A2).
 
 #### `genitive-of-negation` · A1 · grammar
 - **Form:** negated verb + genitive object (*-a*, *-u*, *-y*, *-i*); *nie* with *ma* + genitive.
@@ -239,16 +270,16 @@ evidence the mastery engine counts; recognition-only concepts say so.
 - **Teach and test:** place cards list *w* or *na* with the location form; no paradigm yet. Mastery: 10 high-frequency place chunks recalled.
 
 #### `motion-to-places` · A1 · grammar
-- **Form:** *do* + genitive; *na* + accusative; *do* for people's places is *u*/*do* contrast later.
+- **Form:** *do* + genitive; *na* + accusative; for people, *u* + genitive for at someone's place and *do* + genitive for going to a person (contrast taught at A2).
 - **Meaning and use:** direction pairs with `locative-basic`: places that take *na* for location take *na* for direction.
 - **Typical errors:** all: locative after motion verbs; en: *do* read as "do".
 - **Teach and test:** paired cards (where / where to); listening for the difference. Mastery: correct pair for 8 of 10 places.
 
 #### `genitive-after-quantities` · A1 · grammar
-- **Form:** *ile*, *dużo*, *mało*, *trochę*, *pięć* and above + genitive (plural or singular mass).
+- **Form:** *ile*, *dużo*, *mało*, *trochę* + genitive; numbers: 1 agrees (*złoty*); a number whose last digit is 2–4, except 12–14, takes the nominative plural (*złote*: 2–4, 22–24, 32–34, 102…); every other number from 5 up, including 12–14 and compounds ending in 1 (21, 31), takes the genitive plural (*złotych*).
 - **Meaning and use:** prices, shopping, counting people.
-- **Typical errors:** all: nominative plural after five; *złote* versus *złotych* confused.
-- **Teach and test:** price chunks with *złoty* forms; listening at the checkout. Mastery: correct currency form for 1, 2–4, 5+.
+- **Typical errors:** all: nominative plural after five; *złote* versus *złotych* confused; teens (12–14) treated like 2–4; 22–24 treated like 5+; 21 treated like 1.
+- **Teach and test:** price chunks with *złoty* forms; listening at the checkout. Mastery: per the rule; items cover 1, 2–4, 5–21 (incl. 12–14) and 22–24.
 
 #### `instrumental-z` · A1 · grammar
 - **Form:** *z*/*ze* + instrumental (*-em*, *-ą*); *ze* before some clusters and in *ze* with *mną*.
@@ -275,13 +306,13 @@ evidence the mastery engine counts; recognition-only concepts say so.
 - **Teach and test:** picture tasks splitting the three; recognition then production. Mastery: right verb for 4 of 5 situations.
 
 #### `reflexive-sie` · A1 · grammar
-- **Form:** *się*, a clitic; never first in the clause; prefers second position.
+- **Form:** *się*, a clitic; never first in the clause; usually next to its verb, before or after it; clause-final after the verb is normal (the *nazywać się* type in short answers). It is not a strict second-position clitic.
 - **Meaning and use:** inherent reflexives (*nazywać się*, *uczyć się*), true reflexives, and later impersonal and reciprocal uses.
-- **Typical errors:** en: omitting it; all: putting it at the very end or first.
+- **Typical errors:** en: omitting it; all: *się* put first in the clause, or separated far from its verb in a short clause.
 - **Teach and test:** verbs learnt with *się* as part of the citation; placement tiles. Mastery: *się* present and well placed in 4 of 5.
 
 #### `past-tense-gender` · A1 · grammar
-- **Form:** *-łem*, *-łam*, *-łeś*, *-łaś*, *-ł*, *-ła*, *-ło*; stem *-a-* → *-e-* in some 1sg/2sg (*-ałem*/*-ełem* types).
+- **Form:** *-łem*, *-łam*, *-łeś*, *-łaś*, *-ł*, *-ła*, *-ło*; stem alternations: *-a-* → *-e-* only before the virile *-li* (*miał*, *mieli*; *chciał*, *chcieli*), *ą*/*ę* in *-ął*/*-ęła* verbs (*wziął*, *wzięła*), *ó*/*o* in the masculine singular (*mógł*, *mogła*); see `virile-plural`.
 - **Meaning and use:** one past tense; the speaker's gender shows in the first person, the listener's in the second.
 - **Typical errors:** all: the masculine as default for female learners; en: forgetting the person ending.
 - **Teach and test:** the learner's own gender from onboarding; listening for the addressee's gender. Mastery: own-gender forms 90% right.
@@ -311,10 +342,10 @@ evidence the mastery engine counts; recognition-only concepts say so.
 - **Teach and test:** tap-to-learn in clips; recall with gender. Mastery: per-lemma SRS.
 
 #### `numbers-time` · A1 · vocabulary
-- **Scope:** 0–1,000, *dwa*/*dwie*, *złoty* with its three forms, age with *lat*, clock times with ordinals.
-- **Entry data:** each numeral with its case behaviour (1, 2–4, 5+).
-- **Typical errors:** cardinal for clock times; *lata* for ages above four.
-- **Teach and test:** dictation of prices and times; listening at speed. Mastery: 90% on dictation.
+- **Scope:** 0–1,000, *dwa*/*dwie*, *złoty* with its three forms, age with *lat*, clock times as fixed chunks (*o* + ordinal, taught as a system in `ordinals-and-dates`, A2).
+- **Entry data:** each numeral with its case behaviour (1; last digit 2–4 except 12–14; everything else from 5).
+- **Typical errors:** cardinal for clock times; *lata* for ages from 5 to 21 and for 25–31 (*lat*), but *lata* for 22–24.
+- **Teach and test:** dictation of prices and times (typed recall); listening at speed (recognition). Mastery: per the rule; QA target 90% on dictation.
 
 #### `family-vocab` · A1 · vocabulary
 - **Scope:** close and extended family (~30 lemmas) plus affectionate forms *mama*, *tata*, *babcia*, *dziadek*, *ciocia*, *wujek*.
@@ -365,10 +396,10 @@ evidence the mastery engine counts; recognition-only concepts say so.
 - **Teach and test:** sign reading items. Mastery: SRS.
 
 #### `directions-vocab` · A1 · vocabulary
-- **Scope:** *prosto*, *w lewo*, *w prawo*, *obok*, *naprzeciwko*, *za*, *przed* (~20 items).
-- **Entry data:** case governed by each preposition.
-- **Typical errors:** *na lewo* and *w lewo* thought to differ.
-- **Teach and test:** map tasks. Mastery: follows a 3-step route by audio.
+- **Scope:** *prosto*, *w lewo*, *w prawo*, *na lewo*, *na prawo*, *obok*, *naprzeciwko* (~20 items), as fixed chunks; *za* and *przed* with location or direction are taught in `two-way-prepositions` (B1), and the cases behind *obok* at A2 (`genitive-case`).
+- **Entry data:** the chunk as a unit; case named but not drilled at A1.
+- **Typical errors:** treating *w lewo* and *na lewo* as fully interchangeable: *w lewo* is the usual turning direction; *na lewo* also gives the side or location (on the left).
+- **Teach and test:** map tasks; recognition and recall of the chunks only. Mastery: per the rule; QA target a 3-step route followed by audio.
 
 #### `jobs-vocab` · A1 · vocabulary
 - **Scope:** ~40 jobs with established feminine forms.
@@ -377,10 +408,10 @@ evidence the mastery engine counts; recognition-only concepts say so.
 - **Teach and test:** onboarding job; matching. Mastery: own job in correct gender and case.
 
 #### `days-months-seasons` · A1 · vocabulary
-- **Scope:** 7 days, 12 months (Slavic names), 4 seasons; lower case.
-- **Entry data:** gender, *w*/*we* + accusative for days, *w* + locative for months.
-- **Typical errors:** capitals (en, fr); Latin month names.
-- **Teach and test:** calendar items. Mastery: dictation of dates (ordinals at B1).
+- **Scope:** 7 days, 12 months (Slavic names), 4 seasons; lower case; a date as a fixed chunk (day ordinal in *-ego* + month in the genitive, the *stycznia* type) for the learner's birthday and today.
+- **Entry data:** gender, *w*/*we* + accusative for days (`accusative-singular`), *w* + locative for months, the genitive month form.
+- **Typical errors:** capitals (en, fr); Latin month names; nominative month in a date.
+- **Teach and test:** calendar items (recognition); typing one's own birth date chunk (recall). Mastery: per the rule on days, months and the two date chunks; date dictation in general is proven in `ordinals-and-dates` (A2).
 
 #### `common-adjectives` · A1 · vocabulary
 - **Scope:** ~80 frequent adjectives, including colloquial *fajny*.
@@ -396,25 +427,25 @@ evidence the mastery engine counts; recognition-only concepts say so.
 
 #### `letter-sound-correspondence` · A1 · pronunciation
 - **Contrast:** digraphs *cz*, *sz*, *rz*, *ch*, *dz*, *dż*, *dź*; *ó* = *u*; *rz* = *ż* (after voiceless: [ʂ]); *ł* = [w]; *w* = [v]; *h* = *ch* = [x].
-- **Scoring:** transcript-only today; reading-aloud of word lists checked by ASR transcript match.
+- **Scoring:** proven by recognition (hear a word, choose its spelling; see a spelling, choose its audio); read-aloud with ASR transcript is feedback only (§3).
 - **Minimal-pair families:** *ł* vs *l*; *w* vs *ł* read by English speakers.
-- **Teach and test:** letter-to-sound cards with audio; read-aloud of 30 words. Mastery: 90% transcript match.
+- **Teach and test:** letter-to-sound cards with audio; read-aloud of 30 words as practice. Mastery: QA target 90% on sound-to-spelling choice items.
 
 #### `sibilant-series` · A1 · pronunciation
 - **Contrast:** dental *s z c dz*, retroflex *sz ż/rz cz dż*, alveolo-palatal *ś ź ć dź*.
-- **Scoring:** transcript match of minimal pairs; phoneme scoring later (§3).
+- **Scoring:** discrimination items (AXB, minimal-pair choice) prove it; production is feedback only until phoneme scoring exists (§3).
 - **Minimal-pair families:** dental vs retroflex vs alveolo-palatal for each of the four manners.
-- **Teach and test:** discrimination first (AXB), then production. Mastery: 85% discrimination, 75% production by transcript.
+- **Teach and test:** discrimination first (AXB), then production practice. Mastery: QA target 85% discrimination.
 
 #### `soft-consonants-and-i` · A1 · pronunciation
 - **Contrast:** softness spelled by acute (*ś*, *ć*, *ń*, *ź*, *dź*) before consonants and word-finally, by *i* before vowels (*si*, *ci*, *ni*, *zi*, *dzi*); *ki*, *gi* palatalised.
-- **Scoring:** transcript match.
+- **Scoring:** reading-choice and discrimination items; transcript feedback only (§3).
 - **Minimal-pair families:** *n* vs *ń*; *s* vs *ś* before vowels.
 - **Teach and test:** reading items where *i* is not a vowel. Mastery: correct reading of *i* as softness in 9 of 10.
 
 #### `y-vs-i-vowel` · A1 · pronunciation
 - **Contrast:** *y* [ɨ] versus *i* [i].
-- **Scoring:** transcript match; ASR often hears the difference through spelling.
+- **Scoring:** discrimination items; transcript feedback only, since ASR often "hears" the difference through spelling (§3).
 - **Minimal-pair families:** *y*/*i* after hard versus soft consonants.
 - **Teach and test:** discrimination, then minimal-pair reading. Mastery: 80% discrimination.
 
@@ -428,7 +459,7 @@ evidence the mastery engine counts; recognition-only concepts say so.
 - **Contrast:** stress on the second-last syllable, shifting with suffixes.
 - **Scoring:** feedback only today; stress detection later.
 - **Minimal-pair families:** none lexical; stress-shift pairs (singular vs case form).
-- **Teach and test:** clap-and-say; stress marks on early cards. Mastery: self-check plus teacher-model comparison.
+- **Teach and test:** clap-and-say; stress marks on early cards. Mastery: QA target 85% on "which syllable is stressed" choice items; comparison against the TTS model line is feedback only, not counted.
 
 #### `voicing-assimilation` · A1 · pronunciation
 - **Contrast:** final devoicing; regressive voicing in clusters; progressive devoicing of *w* and *rz* after voiceless consonants.
@@ -438,9 +469,9 @@ evidence the mastery engine counts; recognition-only concepts say so.
 
 #### `alphabet-and-spelling-aloud` · A1 · pronunciation
 - **Contrast:** letter names including the diacritic letters; spelling an email (*małpa* for @, *kropka* for .).
-- **Scoring:** transcript match.
+- **Scoring:** recognition (hear a spelled-out sequence, choose the written form); spelling aloud is practice, transcript feedback only.
 - **Minimal-pair families:** *ż* vs *ź* names.
-- **Teach and test:** spell own name and email aloud. Mastery: spelled correctly once.
+- **Teach and test:** spell own name and email aloud (practice); dictation of spelled-out names (typed recall). Mastery: per the rule on the choice and dictation items.
 
 #### `question-intonation` · A1 · pronunciation
 - **Contrast:** rise on yes/no questions without *czy*; fall on wh-questions.
@@ -475,8 +506,8 @@ evidence the mastery engine counts; recognition-only concepts say so.
 #### `simple-online-posts` · A1 · phrasing
 - **Situation:** short posts, reactions, simple forms.
 - **Frame:** past tense with gender; form labels (*imię*, *nazwisko*, *data urodzenia*).
-- **Register boundary:** informal; diacritics optional per `informal-messages`.
-- **Teach and test:** write a 2-line post; fill a form. Mastery: post understood by AI rater.
+- **Register boundary:** informal; a post without diacritics is accepted with a note when the restoration is unambiguous; form fields are graded with diacritics (`typing-polish-diacritics`, A1).
+- **Teach and test:** write a 2-line post in a Text scene; fill a form (typed recall). Mastery: per the rule; the scene judge checks the post is understandable and in the learner's gender.
 
 #### `relaying-simple-information` · A1 · phrasing
 - **Situation:** passing on a time, price or place.
@@ -501,7 +532,7 @@ evidence the mastery engine counts; recognition-only concepts say so.
 - **Situation:** everything heard in clips.
 - **Frame:** *no*, *dobra*, *spoko*, *dzięki*, *czemu*, *gdzie* for direction, final *ę* as *e*.
 - **Register boundary:** accepted in informal tasks; flagged (not wrong) in formal ones from B1.
-- **Teach and test:** listening first; production accepted. Mastery: recognition in clips.
+- **Teach and test:** listening first (recognition: what *no* or *dobra* does in a clip); recall by choosing and typing the fitting particle as a reply in an informal chat item. Mastery: per the rule (recognition and recall; not grammar, so no productive use required).
 
 ### A2
 
@@ -514,19 +545,19 @@ evidence the mastery engine counts; recognition-only concepts say so.
 #### `future-tense` · A2 · grammar
 - **Form:** *będę* + imperfective infinitive or *-ł* form; perfective present form = future.
 - **Meaning and use:** both compound variants are standard; perfective future for one result.
-- **Typical errors:** all: *będę* + perfective; en: present of perfective read as present.
+- **Typical errors:** all: *będę* + perfective; en: present of perfective read as present; es, pt-BR, fr: a synthetic future sought for imperfectives.
 - **Teach and test:** plan items with aspect choice. Mastery: 80% correct.
 
 #### `genitive-case` · A2 · grammar
 - **Form:** sg *-a*/*-u* (masc., lexical), *-y*/*-i* (fem.), *-a* (neut.).
 - **Meaning and use:** possession, after *do*, *z* (from), *od*, *u*, *bez*, *dla*, *obok*, after negation and quantities.
-- **Typical errors:** all: *-a* vs *-u* for masculine inanimates (learn per noun).
+- **Typical errors:** all: *-a* vs *-u* for masculine inanimates (learn per noun); en, zh-Hans: possession by word order (*Anna dom*); es, pt-BR, fr: *de* calqued as *od*.
 - **Teach and test:** endings with every new masculine noun; preposition sorting. Mastery: 80% correct endings.
 
 #### `dative-case` · A2 · grammar
 - **Form:** sg *-owi* (masc.; *-u* for a few: *bratu*, *ojcu*), *-e*/*-i*/*-y* (fem.) with alternation, *-u* (neut.).
 - **Meaning and use:** recipient, beneficiary, experiencer; after *dzięki*, *wbrew*, *ku*, *przeciw*.
-- **Typical errors:** all: accusative for recipient.
+- **Typical errors:** all: accusative for recipient; en: *to* calqued as *do*; hi: *ko* maps well to the dative (positive).
 - **Teach and test:** give and help frames. Mastery: 75% correct.
 
 #### `locative-case-full` · A2 · grammar
@@ -544,7 +575,7 @@ evidence the mastery engine counts; recognition-only concepts say so.
 #### `instrumental-case-full` · A2 · grammar
 - **Form:** sg *-em* (masc., neut.), *-ą* (fem.).
 - **Meaning and use:** with, means of transport, after *być*/*zostać*, after *przed*, *za*, *nad*, *pod*, *między* (location).
-- **Typical errors:** nominative after *być* with nouns.
+- **Typical errors:** nominative after *być* with nouns; en, es, fr, pt-BR: *by* or *en*/*em* calqued with *z* or *w* for transport (instead of bare instrumental).
 - **Teach and test:** transport and job items. Mastery: 85%.
 
 #### `pronoun-case-forms` · A2 · grammar
@@ -574,13 +605,13 @@ evidence the mastery engine counts; recognition-only concepts say so.
 #### `motion-verbs-determinate` · A2 · grammar
 - **Form:** *iść*/*chodzić*, *jechać*/*jeździć*, *lecieć*/*latać*, *nieść*/*nosić*; prefixes *przy-*, *wy-*, *w-*, *po-*, *od-*, *do-*, *prze-*, *z-*.
 - **Meaning and use:** one-way now versus habitual or round trips; prefixed forms form aspect pairs with *-chodzić*.
-- **Typical errors:** *iść* for habitual going.
+- **Typical errors:** *iść* for habitual going; en, es, fr, pt-BR: one verb for go, so the determinate/indeterminate split is new; zh-Hans: a partial bridge in *qù*/*zǒu* versus *zuò chē*.
 - **Teach and test:** timeline pictures; prefix-meaning matching. Mastery: 75%.
 
 #### `comparative-superlative` · A2 · grammar
 - **Form:** *-szy*, *-ejszy*; *naj-*; *bardziej*, *najbardziej*; suppletive *lepszy*, *gorszy*, *większy*, *mniejszy*; *niż*, *od* + genitive; equality *tak*… *jak*, *taki sam*.
 - **Meaning and use:** synthetic for short adjectives, analytic for long or participial ones.
-- **Typical errors:** double comparatives; *od* without the genitive.
+- **Typical errors:** double comparatives; *od* without the genitive; en: *more* + long adjective over-used with short ones; es, pt-BR, fr: analytic *bardziej* for everything.
 - **Teach and test:** comparison of products and places. Mastery: 80%.
 
 #### `dative-experiencer` · A2 · grammar
@@ -590,8 +621,8 @@ evidence the mastery engine counts; recognition-only concepts say so.
 - **Teach and test:** feelings cards. Mastery: 4 of 5 states expressed.
 
 #### `subordinators-basic` · A2 · grammar
-- **Form:** *że*, *bo*, *ponieważ*, *kiedy*, *gdy*, *jak*, *jeśli*, *jeżeli*; comma before them.
-- **Meaning and use:** *bo* is casual and never first; *ponieważ* is written and may lead.
+- **Form:** *że*, *bo*, *ponieważ*, *kiedy*, *gdy*, *jak*, *jeśli*, *jeżeli*; comma before them; *żeby*/*aby* + infinitive for purpose with the same subject, as a chunk (*żeby* ranks 77 in the subtitle list [V computed]).
+- **Meaning and use:** *bo* is casual and never first; *ponieważ* is written and may lead; *żeby* with a different subject waits for `zeby-clauses` (B1).
 - **Typical errors:** *bo* at sentence start; missing comma.
 - **Teach and test:** clause-joining items. Mastery: 80% with comma.
 
@@ -602,9 +633,9 @@ evidence the mastery engine counts; recognition-only concepts say so.
 - **Teach and test:** request role-plays. Mastery: 3 polite requests in own gender.
 
 #### `numerals-and-case` · A2 · grammar
-- **Form:** 1 agrees; 2–4 + nominative plural; 5+ + genitive plural and a neuter singular verb when subject; *dwa*/*dwie*/*dwaj*/*dwóch*.
+- **Form:** 1 agrees; a number whose last digit is 2–4, except 12–14, + nominative plural (2–4, 22–24, 32–34…); every other number from 5 up, including 12–14 and compounds ending in 1 (21, 31…), + genitive plural, with a neuter singular verb when the numeral is the subject; *dwa*/*dwie*/*dwaj*/*dwóch*.
 - **Meaning and use:** counting people and things; ages; prices.
-- **Typical errors:** plural verb with 5+ subjects; *dwa* with feminine nouns.
+- **Typical errors:** plural verb with 5+ subjects; *dwa* with feminine nouns; 12–14 treated like 2–4 and 22–24 like 5+; en, es, pt-BR, fr: number agreement copied from the native language (plural verb after every number above one).
 - **Teach and test:** counting pictures of groups. Mastery: 75%.
 
 #### `time-expressions` · A2 · grammar
@@ -616,14 +647,14 @@ evidence the mastery engine counts; recognition-only concepts say so.
 #### `relative-ktory` · A2 · grammar
 - **Form:** *który*, *która*, *które*, *którzy* in all cases; spoken *co*.
 - **Meaning and use:** gender and number from the head noun, case from the relative clause.
-- **Typical errors:** case copied from the head noun.
+- **Typical errors:** case copied from the head noun; en: relative left out (*the man I saw*); zh-Hans: relative clause placed before the noun.
 - **Teach and test:** sentence-combining tiles (learner's own words). Mastery: 75%.
 
 #### `diminutives` · A2 · grammar
 - **Form:** *-ek*, *-ik*, *-ka*, *-ko*, *-eczek*, *-eczka*, *-uś*, *-unia*; name diminutives.
 - **Meaning and use:** smallness, affection, politeness softening; extremely frequent in service speech.
 - **Typical errors:** reading diminutives as different words; overusing them with strangers in formal settings.
-- **Teach and test:** pair with base words; recognition first. Mastery: recognition 85%.
+- **Teach and test:** pair with base words; recognition first, then forming the diminutive of known bases (*kawa* → *kawka* type) in fill-blank (recall) and in a typed answer or café scene (productive). Mastery: per the rule; productive items use only transparent, frequent bases.
 
 #### `imperative-full-and-niech` · A2 · grammar
 - **Form:** 2sg from the 3sg present stem: zero, *-j*, *-ij*/*-yj*; 1pl *-my*; 2pl *-cie*; *niech* + 3rd person; *oby* recognised.
@@ -633,7 +664,7 @@ evidence the mastery engine counts; recognition-only concepts say so.
 
 #### `powinien-should` · A2 · grammar
 - **Form:** *powinienem*, *powinnam*, *powinieneś*, *powinnaś*, *powinien*, *powinna*, *powinno*, *powinni*, *powinny*; *powinno się*.
-- **Meaning and use:** advice and expectation; past with *był* recognised. Frequent (*powinieneś* and *powinienem* in the top 700 forms [V computed: FrequencyWords `pl_full`, ranks 464, 563, 648 for three forms]).
+- **Meaning and use:** advice and expectation; past with *był* recognised. Frequent (four forms in the top 700 [V computed: FrequencyWords `pl_full`, recounted by the resolver 9 Dec 2026: *powinieneś* 412, *powinienem* 464, *powinien* 563, *powinnam* 648]).
 - **Typical errors:** treated as a regular verb (*powinię*); gender ignored.
 - **Teach and test:** advice tasks in own gender. Mastery: 4 of 5.
 
@@ -642,6 +673,12 @@ evidence the mastery engine counts; recognition-only concepts say so.
 - **Meaning and use:** manner; also predicative states (`dative-experiencer`).
 - **Typical errors:** adjective used as adverb; *-o* vs *-ie* chosen wrongly.
 - **Teach and test:** describe how things are done. Mastery: 75%.
+
+#### `ordinals-and-dates` · A2 · grammar
+- **Form:** ordinals as adjectives (*pierwszy*, *drugi*, *trzeci*, *piąty* …); dates as day ordinal in the genitive + month in the genitive; clock times with *o* + ordinal locative; years read with ordinals (recognised at A2, produced from B1); collective numerals *dwoje*, *troje*; *oba*, *obie*, *obaj*.
+- **Meaning and use:** dates, times, children and mixed pairs. Re-levelled from B1 on 9 Dec 2026 *(judgement)*: dates are A1–A2 survival content in the certificate tradition [I]; A1 keeps only the date chunk of `days-months-seasons`.
+- **Typical errors:** cardinals in dates; nominative month; collective numerals ignored for children; en, es, pt-BR, fr: cardinal day numbers transferred from the native language.
+- **Teach and test:** date and time dictation (typed recall); calendar choice items (recognition); a booking scene giving a date (productive). Mastery: per the rule.
 
 #### `shopping-money-vocab` · A2 · vocabulary
 - **Scope:** ~60 lemmas: quantities, packaging, offers, *BLIK*, card, change.
@@ -692,25 +729,25 @@ evidence the mastery engine counts; recognition-only concepts say so.
 - **Teach and test:** picture description. Mastery: SRS.
 
 #### `holidays-and-customs-vocab` · A2 · vocabulary
-- **Scope:** ~40 lemmas: *Wigilia*, *opłatek*, *pasterka*, *Wielkanoc*, *święconka*, *Wszystkich Świętych*, *znicz*, *imieniny*, *Andrzejki*, *tłusty czwartek*, *pączek*.
+- **Scope:** ~40 lemmas: *Wigilia*, *opłatek*, *pasterka*, *Wielkanoc*, *święconka*, *Wszystkich Świętych*, *znicz*, *imieniny*, *andrzejki*, *tłusty czwartek*, *pączek*.
 - **Entry data:** capitalisation, gender, the occasion and its expected behaviour (what a guest brings, what is said).
-- **Typical errors:** birthday greetings for name days; lower case for feast names.
+- **Typical errors:** birthday greetings for name days; capitalisation: feast and holy-day names take capitals (*Wigilia*, *Wielkanoc*, *Boże Narodzenie*, *Wszystkich Świętych*), while customs, celebrations and objects are lower case (*imieniny*, *andrzejki*, *tłusty czwartek*, *opłatek*, *pasterka*, *święconka*) [I; check against PWN and the 2026 RJP rules, open in `reviews/pl.md`].
 - **Teach and test:** placed by can-do, not frequency: *wigilię* ranks about 17,000 and *imieniny* about 120,000 in the subtitle list [V computed]. Mastery: SRS plus one situational item per feast.
 
 #### `nasal-vowel-variants` · A2 · pronunciation
 - **Contrast:** *ę*/*ą* before stops (*en*/*on* with *m*, *n*, *ń*, [ŋ]), before *l*/*ł* (denasalised), final *ą* nasal, final *ę* oral.
 - **Scoring:** feedback only.
-- **Minimal-pair families:** final *-ą* vs *-a* (3pl vs 3sg in some verbs; fem. accusative vs nominative).
+- **Minimal-pair families:** final *-ą* vs *-a*: feminine instrumental or accusative against the nominative (adjective and noun endings).
 - **Teach and test:** listening to grammar-bearing *-ą*. Mastery: 85% discrimination of final *-ą*.
 
 #### `consonant-clusters` · A2 · pronunciation
 - **Contrast:** initial clusters of up to four consonants without epenthesis.
-- **Scoring:** transcript match.
+- **Scoring:** feedback only (transcript shows dropped or inserted syllables); proven by syllable-count choice items.
 - **Minimal-pair families:** none; cluster-length ladders.
-- **Teach and test:** build-up drills. Mastery: transcript match 80%.
+- **Teach and test:** build-up drills (practice). Mastery: QA target 80% on syllable-count items.
 
 #### `stress-exceptions-and-variation` · A2 · pronunciation
-- **Contrast:** antepenultimate in careful *-liśmy*/*-liście*, *-by-* forms and some Greek/Latin loans; everyday penultimate accepted.
+- **Contrast:** careful norm: antepenultimate in past *-liśmy*/*-liście*, in the conditional singular and 3pl (*-łbym*, *-łbyś*, *-łby*, *-liby*) and in *-yka*/*-ika* loans; fourth from the end in the conditional *-libyśmy*/*-libyście*; everyday penultimate accepted throughout.
 - **Scoring:** both accepted.
 - **Minimal-pair families:** none.
 - **Teach and test:** recognition in news speech. Mastery: recognition only *(judgement)*.
@@ -761,7 +798,7 @@ evidence the mastery engine counts; recognition-only concepts say so.
 - **Situation:** chats.
 - **Frame:** abbreviations (*nwm*, *pzdr*, *xD*), no diacritics, *hej*.
 - **Register boundary:** never in formal emails.
-- **Teach and test:** read real-style chats (written by Okiri, not quoted). Mastery: comprehension.
+- **Teach and test:** read real-style chats written by Okiri, not quoted (recognition); expand an abbreviation and choose the register (recall); write a short chat message in a Text scene (it serves `cando.a2.writing` and `cando.a2.online`). Mastery: per the rule.
 
 #### `titles-and-address` · A2 · register
 - **Situation:** work, university, medicine.
@@ -772,9 +809,9 @@ evidence the mastery engine counts; recognition-only concepts say so.
 ### B1
 
 #### `conditional-full` · B1 · grammar
-- **Form:** *-ł-* form + *-bym*, *-byś*, *-by*, *-byśmy*, *-byście*; mobile *by* attaching to *że*, *gdy*, *jak*; past conditional (*byłby* + *-ł*) recognised.
+- **Form:** *-ł-* form + *-bym*, *-byś*, *-by*, *-byśmy*, *-byście*; past conditional (*byłby* + *-ł*) recognised. Two cases kept apart: (1) the conjunctions *żeby*, *aby*, *gdyby*, *jakby*, always written as one word and taking the person endings (*gdybym*, *żebyś*); (2) the mobile conditional *by* after other words (pronouns, adverbs, and conjunctions such as *czy*), which carries the person ending in speech and is written apart under the 2026 rules.
 - **Meaning and use:** hypotheticals, wishes, politeness.
-- **Typical errors:** stress put on *-by-* forms wrongly; gender omitted; *by* written attached after conjunctions where the 2026 rules write it apart [V-doc: map, RJP-2026].
+- **Typical errors:** stress put on *-by-* forms wrongly (careful norm in `stress-exceptions-and-variation`); gender omitted; *gdy by* or *że by* written for the conjunctions *gdyby* and *żeby*; *by* written attached after conjunctions such as *czy*, where the 2026 rules write it apart [V-doc: map, RJP-2026; the RJP rule number is not yet cited, open]; en, fr: *would* rendered by a future form.
 - **Teach and test:** all persons in own gender; *by* placement tiles. Mastery: 80%.
 
 #### `if-clauses-jesli-gdyby` · B1 · grammar
@@ -792,25 +829,25 @@ evidence the mastery engine counts; recognition-only concepts say so.
 #### `plural-declension-full` · B1 · grammar
 - **Form:** genitive plural *-ów*, *-i*/*-y*, zero with vowel insertion (*-ek* type); virile accusative = genitive.
 - **Meaning and use:** writing and numbers 5+.
-- **Typical errors:** *-ów* overused for feminines; zero ending missed.
+- **Typical errors:** *-ów* overused for feminines; zero ending missed; en, zh-Hans: the virile accusative left in the nominative (`virile-plural`).
 - **Teach and test:** noun-type sorting; dictionary look-up habit. Mastery: 70% on unseen nouns.
 
 #### `passive-and-impersonal` · B1 · grammar
-- **Form:** *być*/*zostać* + passive participle; *-no*/*-to* impersonal; impersonal *się* + 3sg.
+- **Form:** *-no*/*-to* impersonal; impersonal *się* + 3sg (also on signs); *być*/*zostać* + passive participle **recognised only here**.
 - **Meaning and use:** *-no*/*-to* and *się* are far more frequent than *zostać* passives in everyday text [I].
-- **Typical errors:** en: *zostać* passive everywhere; agreement errors in the participle.
-- **Teach and test:** recognition in notices; transformation items. Mastery: recognition 85%, production 70%.
+- **Typical errors:** en: *zostać* passive everywhere; a subject added to *-no*/*-to*; plural verb with impersonal *się*.
+- **Teach and test:** recognition of all three in notices (including *zostać* passives); recall and the productive use only on *-no*/*-to* and impersonal *się* (transformation items, a typed notice). Productive *być*/*zostać* passives are proven in `passive-participles`, which teaches the participle. Mastery: per the rule.
 
 #### `passive-participles` · B1 · grammar
-- **Form:** *-ny*, *-ony*, *-ty* with alternations; short neuter forms on signs.
+- **Form:** *-ny*, *-ony*, *-ty* with alternations; short neuter forms on signs; *być*/*zostać* + participle as the passive, with agreement.
 - **Meaning and use:** passive voice, adjectives, notices.
-- **Typical errors:** *-ony* vs *-ny* stem choice.
-- **Teach and test:** sign reading; derivation. Mastery: 70%.
+- **Typical errors:** *-ony* vs *-ny* stem choice; participle not agreeing with the subject; en: *zostać* passive where *-no*/*-to* is idiomatic.
+- **Teach and test:** sign reading (recognition); derivation (recall); a typed *zostać* passive in a report-style item (productive). Mastery: per the rule.
 
 #### `aspect-in-narrative-and-commands` · B1 · grammar
 - **Form:** imperfective imperative under negation; perfective for one-off requests; imperfective for invitations.
 - **Meaning and use:** narrative background vs events; politeness of the imperfective imperative.
-- **Typical errors:** negated perfective imperative (a warning, not a prohibition).
+- **Typical errors:** negated perfective imperative (a warning, not a prohibition); en: aspect chosen by English tense; es, pt-BR, fr: imperfect/preterite mapping used for commands, where it does not apply.
 - **Teach and test:** narrative tagging; command choice. Mastery: 80%.
 
 #### `prefixed-verbs-meaning` · B1 · grammar
@@ -837,12 +874,6 @@ evidence the mastery engine counts; recognition-only concepts say so.
 - **Typical errors:** stem formed from the infinitive.
 - **Teach and test:** derivation items. Mastery: 70%.
 
-#### `ordinals-and-dates` · B1 · grammar
-- **Form:** ordinals as adjectives; dates in the genitive; years read as ordinals; collective numerals *dwoje*, *troje*; *oba*, *obie*, *obaj*.
-- **Meaning and use:** dates, children and mixed pairs.
-- **Typical errors:** cardinals in dates; collective numerals ignored for children.
-- **Teach and test:** date dictation. Mastery: 80%.
-
 #### `connector-adverbs` · B1 · grammar
 - **Form:** *więc*, *dlatego*, *jednak*, *zatem*, *mimo to*, *przecież*.
 - **Meaning and use:** *przecież* marks shared knowledge, often with mild reproach.
@@ -858,13 +889,13 @@ evidence the mastery engine counts; recognition-only concepts say so.
 #### `reflexive-swoj` · B1 · grammar
 - **Form:** *swój* (agrees like *mój*).
 - **Meaning and use:** subject-oriented possession, obligatory in standard speech in most contexts.
-- **Typical errors:** *jego* where *swój* is needed (changes meaning).
+- **Typical errors:** *jego* where *swój* is needed (changes meaning); en, fr, es, pt-BR: no subject-oriented possessive in the native language, so *mój*/*jego* used throughout; hi: *apnā* is a close bridge (positive).
 - **Teach and test:** ambiguity pictures. Mastery: 75%.
 
 #### `verb-government` · B1 · grammar
-- **Form:** verbs + case or preposition (*czekać na*, *pytać o*, *bać się* + genitive, *szukać* + genitive, *interesować się* + instrumental).
-- **Meaning and use:** learnt as units on each verb card.
-- **Typical errors:** accusative by default.
+- **Form:** verbs + case or preposition (*czekać na*, *pytać o*, *bać się* + genitive, *szukać* + genitive, *interesować się* + instrumental); the partitive genitive after perfective verbs of taking and consuming (*napić się* + genitive; *kupić*, *nalać* + genitive of a mass noun, some of).
+- **Meaning and use:** learnt as units on each verb card; the partitive genitive means "some of" against the accusative "the whole".
+- **Typical errors:** accusative by default; en, es, fr, pt-BR: the native preposition calqued (*czekać dla*); fr: the partitive article sought.
 - **Teach and test:** verb cards show government. Mastery: 70%.
 
 #### `mobile-person-endings-recognition` · B1 · grammar
@@ -880,10 +911,10 @@ evidence the mastery engine counts; recognition-only concepts say so.
 - **Teach and test:** word-family items; graded as spelling. Mastery: 80% on dictations.
 
 #### `two-way-prepositions` · B1 · grammar
-- **Form:** *w*, *na* + locative (location) or accusative (direction); *nad*, *pod*, *przed*, *za*, *między* + instrumental (location) or accusative (direction); *z*, *od*, *spod*, *zza* + genitive (from).
-- **Meaning and use:** where vs where to vs where from triads.
-- **Typical errors:** location case after motion verbs.
-- **Teach and test:** triad cards; picture-motion items. Mastery: 75%.
+- **Form:** location *w*/*na* + locative; direction *do* + genitive (w-places) or *na* + accusative (na-places), with *w* + accusative only in fixed chunks (*w prawo*, *w góry*, *w drogę*); *nad*, *pod*, *przed*, *za*, *między* + instrumental (location) or accusative (direction); source *z*, *od*, *spod*, *zza* + genitive. Posture and placement pairs: *stać*/*stawiać*, *leżeć*/*kłaść*, *wisieć*/*wieszać* (location verb + locative or instrumental; placement verb + accusative of direction).
+- **Meaning and use:** where vs where to vs where from triads; cross-reference `motion-to-places`.
+- **Typical errors:** location case after motion verbs; *w* + accusative produced for going into a shop (the norm is *do* + genitive); *leżeć* used for "put down"; en, es, fr, pt-BR: *in*, *en*, *em* calqued as *w* for direction.
+- **Teach and test:** triad cards; picture-motion items; posture and placement pairs with pictures. Mastery: per the rule.
 
 #### `time-clauses-zanim-dopoki` · B1 · grammar
 - **Form:** *zanim*, *dopóki* (with *nie* meaning "until"), *odkąd*, *aż*, *jak tylko*, *gdy*.
@@ -937,7 +968,7 @@ evidence the mastery engine counts; recognition-only concepts say so.
 - **Scope:** ~50 items (*spoko*, *luz*, *serio*, *ogarnąć*, *masakra*, *beka*).
 - **Entry data:** register tag, age tag, date checked (slang ages fast).
 - **Typical errors:** slang in formal tasks.
-- **Teach and test:** recognition in vlogs; use in informal chat. Mastery: recognition.
+- **Teach and test:** recognition in vlogs; recall by typing the slang word for a gloss in an informal chat item. Mastery: per the rule.
 
 #### `connected-speech-reductions` · B1 · pronunciation
 - **Contrast:** reduced *jest*, *w ogóle*, cluster simplification (*-ść* + consonant), *trzy* as *czy* in fast speech [I].
@@ -1053,7 +1084,7 @@ evidence the mastery engine counts; recognition-only concepts say so.
 - **Form:** *-no*/*-to*, *zostać* passive, verbal nouns, genitive chains.
 - **Meaning and use:** news, reports, official text.
 - **Typical errors:** over-nominalised learner prose; genitive chain endings.
-- **Teach and test:** unpacking nominal sentences; rewriting verbal to nominal. Mastery: comprehension 80%.
+- **Teach and test:** unpacking nominal sentences (recognition); rewriting a verbal clause in the *-no*/*-to* or nominal form in fill-blank (recall); a typed report sentence in nominal style (productive). Mastery: per the rule.
 
 #### `active-participles` · B2 · grammar
 - **Form:** adjectival *-ący*; adverbial *-ąc*; *-wszy*/*-łszy* recognised.
@@ -1086,16 +1117,16 @@ evidence the mastery engine counts; recognition-only concepts say so.
 - **Teach and test:** targeted SRS. Mastery: 85%.
 
 #### `correlative-structures` · B2 · grammar
-- **Form:** *to*, *co*; *ten*, *kto*; *tam*, *gdzie*; *tak*, *żeby*; *tyle*, *ile*; *to*… *że* with case on *to*.
+- **Form:** *to*, *co*; *ten*, *kto*; *tam*, *gdzie*; *tak*, *żeby*; *tyle*, *ile*; *to*… *że* with case on *to*; comparative correlative *im* … *tym* + comparatives.
 - **Meaning and use:** complement clauses after prepositions need *to* in the right case.
-- **Typical errors:** omitted correlative after prepositions.
+- **Typical errors:** omitted correlative after prepositions; en: *the more … the more* rendered word for word instead of *im* … *tym*.
 - **Teach and test:** sentence-combining. Mastery: 70%.
 
 #### `iterative-verbs-and-aspect-nuance` · B2 · grammar
 - **Form:** *bywać*, *-ywać* iteratives (*czytywać* recognised); colloquial resultative *mieć* + passive participle recognised.
 - **Meaning and use:** habitual and stylistic aspect choices.
-- **Typical errors:** iteratives produced where plain imperfective suffices.
-- **Teach and test:** recognition. Mastery: 70%.
+- **Typical errors:** iteratives produced where plain imperfective suffices; en: *used to* rendered by an iterative every time.
+- **Teach and test:** recognition of the rarer iteratives and the *mieć* resultative; recall and productive use on *bywać* and on the aspect choices in fill-blank and a typed answer. Mastery: per the rule (the rarer iteratives are never asked for in production).
 
 #### `reported-speech-podobno` · B2 · grammar
 - **Form:** *podobno*, *ponoć*, *rzekomo*, *jakoby*; reporting verbs (*twierdzić*, *zapewniać*, *zarzucać*).
@@ -1105,8 +1136,8 @@ evidence the mastery engine counts; recognition-only concepts say so.
 
 #### `sie-and-clitic-placement` · B2 · grammar
 - **Form:** clitic cluster order (dative before accusative pronoun; *się* placement relative to *nie* and short pronouns).
-- **Meaning and use:** long sentences sound natural when clitics stay early.
-- **Typical errors:** clitics stranded at the end.
+- **Meaning and use:** clitics normally sit next to their verb; in long sentences they sound natural near the start of the clause. Clause-final *się* after its verb is normal and never an error.
+- **Typical errors:** in long sentences, a clitic left far from its verb at the end (a style point, flagged with a note, not marked wrong); dative and accusative short pronouns in the wrong order.
 - **Teach and test:** reorder tiles. Mastery: 70%.
 
 #### `numeral-declension` · B2 · grammar
@@ -1158,10 +1189,10 @@ evidence the mastery engine counts; recognition-only concepts say so.
 - **Teach and test:** regional clip listening. Mastery: comprehension.
 
 #### `reading-aloud-standard` · B2 · pronunciation
-- **Contrast:** careful nasal vowels, numerals, *-liśmy* stress.
-- **Scoring:** transcript match plus feedback.
+- **Contrast:** careful nasal vowels, numerals, careful stress of *-liśmy* and the conditional (fourth from the end in *-libyśmy*).
+- **Scoring:** feedback only (transcript plus notes); proven by choice items on careful stress and nasal realisation (§3).
 - **Minimal-pair families:** none.
-- **Teach and test:** read a news paragraph. Mastery: 90% transcript match.
+- **Teach and test:** read a news paragraph (practice). Mastery: QA target 85% on careful-norm choice items.
 
 #### `argument-connectors` · B2 · phrasing
 - **Situation:** argued text.
@@ -1233,7 +1264,7 @@ evidence the mastery engine counts; recognition-only concepts say so.
 - **Situation:** vlogs, podcasts.
 - **Frame:** particles, reductions, slang.
 - **Register boundary:** answering in kind among peers only.
-- **Teach and test:** clip comprehension. Mastery: 75%.
+- **Teach and test:** clip comprehension (recognition); replying in kind in an informal Talk or Text scene (recall). Mastery: per the rule.
 
 #### `media-register` · B2 · register
 - **Situation:** broadcasters and portals.
@@ -1245,7 +1276,7 @@ evidence the mastery engine counts; recognition-only concepts say so.
 - **Situation:** naming women's roles.
 - **Frame:** *pani* + masculine title vs feminine derivatives (*-ka*, *-yni*, *-ini*).
 - **Register boundary:** every choice valid; Okiri explains what each signals.
-- **Teach and test:** recognition and choice with reason. Mastery: comprehension.
+- **Teach and test:** recognition of each form and what it signals; recall by typing the form a given speaker or outlet uses in context (both kinds accepted where the context allows either). Mastery: per the rule.
 
 ### C1
 
@@ -1259,7 +1290,7 @@ evidence the mastery engine counts; recognition-only concepts say so.
 - **Form:** relative *co* with resumptive pronoun; left dislocation with *to*; fragments.
 - **Meaning and use:** real conversation; never marked wrong in speech.
 - **Typical errors:** learners judge it as error.
-- **Teach and test:** recognition in clips. Mastery: comprehension.
+- **Teach and test:** recognition in clips; recall by restoring a colloquial frame in fill-blank; productive use of a topic-first frame or relative *co* in an informal Talk scene (accepted, never required in formal tasks). Mastery: per the rule.
 
 #### `adverbial-participles-in-writing` · C1 · grammar
 - **Form:** *-ąc*, *-wszy* phrases with shared subject.
@@ -1289,7 +1320,7 @@ evidence the mastery engine counts; recognition-only concepts say so.
 - **Scope:** ~150 items (*kasa*, *hajs*, *gadać*, *kumpel*, *wkurzać się*).
 - **Entry data:** register tag, age tag, offensiveness.
 - **Typical errors:** used with *pan*/*pani*.
-- **Teach and test:** recognition first. Mastery: comprehension.
+- **Teach and test:** recognition first; recall by typing the colloquial word for a gloss in an informal context (offensive items are never asked for in recall). Mastery: per the rule.
 
 #### `expressive-intonation` · C1 · pronunciation
 - **Contrast:** irony, emphasis, surprise contours.
@@ -1372,8 +1403,8 @@ evidence the mastery engine counts; recognition-only concepts say so.
 #### `strong-language-awareness` · C1 · register
 - **Situation:** film and casual speech.
 - **Frame:** strength scale of common swear words and euphemisms (named by label in the item bank, not here).
-- **Register boundary:** **recognition only**; never taught for use.
-- **Teach and test:** strength-rating items. Mastery: comprehension.
+- **Register boundary:** **recognition only** (declared in the map description; `productive` false); never taught for use.
+- **Teach and test:** strength-rating items. Mastery: recognition on two days.
 
 #### `literary-and-journalistic-register` · C1 · register
 - **Situation:** reading literature and quality press.
@@ -1384,8 +1415,8 @@ evidence the mastery engine counts; recognition-only concepts say so.
 #### `regions-and-regional-languages` · C1 · register
 - **Situation:** regional identity.
 - **Frame:** Kashubian (regional language in law [I]), Silesian status debate, highland speech, borderland Polish.
-- **Register boundary:** recognition, respectful framing; never graded as wrong Polish.
-- **Teach and test:** culture cards; tagged clips. Mastery: comprehension.
+- **Register boundary:** **recognition only** (declared in the map description); respectful framing; never graded as wrong Polish.
+- **Teach and test:** culture cards; tagged clips. Mastery: recognition on two days.
 
 #### `official-polish` · C1 · register
 - **Situation:** letters from ZUS, tax office, municipality.
@@ -1510,9 +1541,11 @@ evidence the mastery engine counts; recognition-only concepts say so.
   cz dż*; alveolo-palatal *ś ź ć dź ń*; palatalised *ki gi* and soft labials before *i*; *j*; *ł*
   [w]; *l*; *r* (tap, trill in emphasis); *k g ch/h* [x]. Voiced obstruents devoice word-finally
   and before voiceless consonants; *w* and *rz* devoice after voiceless consonants.
-- **Stress:** fixed penultimate, shifting with suffixes; careful antepenultimate in *-liśmy*,
-  *-liście*, conditional *-byśmy* forms and some loans (`stress-exceptions-and-variation`). No
-  tone, no pitch accent: P2 is stress only.
+- **Stress:** fixed penultimate, shifting with suffixes. Careful norm: antepenultimate in past
+  *-liśmy*/*-liście*, in the conditional singular and 3pl (*-łbym*, *-łbyś*, *-łby*, *-liby*) and
+  in *-yka*/*-ika* loans; fourth from the end in the conditional *-libyśmy*/*-libyście*; everyday
+  penultimate accepted throughout (`stress-exceptions-and-variation`). No tone, no pitch accent:
+  P2 is stress only.
 
 **Hard contrasts per native language** (feed the pronunciation card and the contrast notes of the
 map) [I]:
@@ -1552,7 +1585,12 @@ at B1.
 transcript: word identity, the sibilant series where they change words, *y*/*i*, missing or
 inserted syllables in clusters. What it **cannot**: nasal-vowel realisation (several correct
 variants), stress placement, voicing assimilation, *r* quality and intonation. These stay
-feedback-only until phoneme scoring exists. ASR normalises spoken forms (*e* for final *ę*) into
+feedback-only until phoneme scoring exists. **How pronunciation concepts are proven** (resolver,
+9 Dec 2026): by discrimination and choice items (AXB, minimal-pair choice, sound-to-spelling,
+stress-position choice), which are recognition evidence under `MasteryRule`. Production through
+Say it or read-aloud is practice with transcript feedback only and proves nothing [V-doc:
+`ios/Okiri/Services/FeedProving.swift`]; a transcript match also mostly measures the recogniser's
+spelling bias, not the contrast. Pronunciation concepts are excluded from level-up (D8). ASR normalises spoken forms (*e* for final *ę*) into
 standard spelling, so the grader must not penalise them. TTS: use a neutral standard voice;
 never synthesise regional or dialect speech as a model (real tagged clips only).
 
@@ -1575,10 +1613,21 @@ lemmatised by Okiri with Morfeusz 2.**
   237,307,833 tokens** [V computed], matching the map's figures of 8 December. Format: one
   lower-case form and its count per line. The README names the source as the OPUS
   OpenSubtitles 2018 corpus.
-- **Why it is primary** *(judgement)*: it is the largest Polish list with a licence that allows
-  commercial use; subtitles are the closest open proxy for the speech the feed carries (as
-  Lexique was chosen for French in `vocabulary-frequency-plan.md` §1.3); and it is the same list
-  the map already used for its A1 evidence.
+- **Why it is primary for now** *(judgement)*: it is the largest Polish list with a licence that
+  allows commercial use; subtitles are the closest open proxy for the speech the feed carries;
+  and it is the same list the map already used for its A1 evidence.
+- **Reconciliation with the brief and the plan** (resolver, 9 Dec 2026). This deviates from two
+  Okiri documents, and says so: `docs/languages/pl.md` §2.1 ranks Okiri pool captions first and
+  FrequencyWords sixth, as a word-form check, and `vocabulary-frequency-plan.md` §1.3(6) says not
+  to use "raw FrequencyWords (forms only, uncleaned)" [V-doc]. (Lexique, chosen for French, is a
+  lemmatised, cleaned list, so it is not a precedent for raw FrequencyWords.) The deviation is
+  limited: (a) FrequencyWords is the **interim** primary only, for the lemma table built before
+  the pool captions reach the brief's target of at least 2M running words; then the roles swap
+  as in the brief, pool captions primary and FrequencyWords a check. (b) What is used is not the
+  raw list: Morfeusz 2 lemmatisation, NKJP 1M proportions for ambiguous forms and the
+  normalisation below supply the lemmas and the cleaning that the plan's objection is about.
+  (c) The brief's rule stands: **subtitle ranks never decide a placement alone**; can-do-driven
+  items are placed by can-do. The choice is logged as an owner decision (§5, item 13).
 - **Its weaknesses:** word forms, not lemmas; mostly translated English-language films [V-doc:
   `docs/languages/pl.md` §2.1 caveat], so it overstates some words and understates Polish
   realia (*wigilię* ranks about 17,000 and *imieniny* about 120,000 [V computed]); the raw
@@ -1650,7 +1699,15 @@ above) *(judgement)*:
 | C2 | 8,001–12,000+ | ~12,000+ | 12,000 forms: 84.9% |
 
 Form coverage is shown only as a floor: one Polish lemma has many forms, so lemma coverage at
-the same count is much higher. The lemma curve is computed after the Morfeusz step, not
+the same count is much higher.
+
+**How the bands relate to the vocabulary concepts** *(judgement)*: the themed vocabulary
+concepts name only part of each band (A1 scopes about 950 lemmas, A2 about 450 more, B1 about
+420, B2 about 660, C1 about 730; reviewer B's count). The rest of each band is taught through
+the frequency stream: tap-to-learn in the feed and per-lemma SRS, in rank order within the
+learner's band. That stream counts toward the receptive lemma target (the known-lemma estimate
+shown to the learner), **not** toward level-up, which counts concepts only; a vocabulary concept
+is mastered on its own named scope. The lemma curve is computed after the Morfeusz step, not
 estimated here. Can-do-driven items (holidays, admin, regional words) are placed by can-do, not
 by rank, and are tagged so they do not distort the coverage audit.
 
@@ -1660,6 +1717,11 @@ apply must be a Creative Commons license with the same License Elements, this ve
 or a BY-SA Compatible License."):
 - **Server-side ranking only** (Supabase `word_frequency`, clients get "teach next" and per-clip
   band shares): nothing is shared, so share-alike does not trigger; attribution as good practice.
+  This is safe for copyright, but `vocabulary-frequency-plan.md` §1.2 rates the database-right
+  side only Medium: if clients come to receive per-lemma ranks for large parts of the list
+  through per-clip payloads, insubstantial portions can add up to a substantial one (CC BY-SA 4.0
+  §4(b)). Then treat it as the bundled case below, or keep payloads to band shares only
+  [V-doc: `vocabulary-frequency-plan.md` §1.2, row A].
 - **A lemma-rank table bundled in the app:** that file, and only that file, is released under CC
   BY-SA 4.0, credited to FrequencyWords (Hermit Dave) and OpenSubtitles 2018 via OPUS, marked as
   modified (lemmatised, normalised, re-ranked), and published DRM-free at a public URL. NKJP 1M
@@ -1685,14 +1747,18 @@ or a BY-SA Compatible License."):
    terms in a browser and record them.
 6. **Concraft-pl or another tagger model licence** if context tagging of Okiri's own captions is
    added later (code BSD-style [V-doc: `docs/languages/pl.md` S18]; model terms unread).
-7. **New concepts placed by AI judgement only** (nine, map header): especially `powinien-should`
-   at A2 (some programmes put it at A1) and `two-way-prepositions` at B1 (some at A2). The
-   reviewers should test these against PRG and the certificate requirements, which no one has
-   read in full [V-doc: map].
+7. **New concepts and one re-level placed by AI judgement only** (map header): especially
+   `powinien-should` at A2 (some programmes put it at A1), `two-way-prepositions` at B1 (some at
+   A2) and `ordinals-and-dates`, re-levelled from B1 to A2 by the resolver. Neither AI reviewer
+   could test these against PRG and the certificate requirements, which no one has read [I].
 8. **Accepting *tą* for *tę*** in speech-like tasks (`demonstratives-ten-ta-to`) and the status of
    *Witam* in emails (`formal-register`): stated as [I]; check against PWN *Poradnia*.
-9. **FE-21 exemption** for the recognition-only concepts (`mobile-person-endings-recognition`,
-   `literary-forms-recognition`), already asked in the map.
+9. **FE-21 exemption** for the recognition-only grammar concepts
+   (`mobile-person-endings-recognition`, `literary-forms-recognition`), already asked in the map.
+   The other recognition-only concepts (`strong-language-awareness`,
+   `regions-and-regional-languages` and four pronunciation concepts, listed in the map's grading
+   notes) are not grammar and need only the `productive` flag set to false; the index
+   `docs/curriculum/README.md` should list them for pl.
 10. **`typing-polish-diacritics` category:** placed under pronunciation (excluded from level-up)
     as Amharic's `script-keyboard-input` is; Greek put its typing concept under grammar. The
     shared standard (session 7) should settle one category.
@@ -1700,6 +1766,15 @@ or a BY-SA Compatible License."):
     outside this session's files, so the integrator updates it to 225 (61/44/46/33/24/17).
 12. **No native-speaker review exists or is planned** for this pass; every Polish label here is
     [I]. The AI reviewers' unresolved items go to the disagreement log in `reviews/pl.md`.
+13. **Frequency source order** (§4 reconciliation): FrequencyWords lemmatised through Morfeusz as
+    the interim primary, against the brief's pool-captions-first order and
+    `vocabulary-frequency-plan.md` §1.3(6). Owner decision: accept the interim order, or wait for
+    pool-caption counts before building the lemma table.
+14. **Capitalisation of feast and custom names** (`holidays-and-customs-vocab`) and the exact RJP
+    2026 rule for *by* after conjunctions (`conditional-full`): check PWN and the RJP rule text
+    and cite the item numbers.
+15. **Per-block item specifications.** The §2 evidence convention maps every mastery line onto
+    `MasteryRule`; the exact productive frame per grammar block is written with the content.
 
 ---
 
@@ -1727,8 +1802,12 @@ Okiri documents [V-doc]:
 - `docs/content-sources/by-language/slavic-greek-turkish.md` (Polish section)
 - `docs/vocabulary-frequency-plan.md` §1 (licence reasoning, share-alike)
 - `ios/Okiri/Models/ConceptTaxonomy.swift` (skimmed: concepts load as
-  `Concept(id:name:category:cefrLevel:prerequisites:description:)`; per-language maps load as
-  bundles by code, not appended to the French array)
+  `Concept(id:name:category:cefrLevel:prerequisites:description:)`, with `productive` set from
+  `recognitionOnlyIds`; the file holds the French taxonomy only today). That per-language maps
+  load as bundles by code comes from the map's implementation-list note and `lingala-pilot.md`
+  §2.1 [V-doc], not from the Swift file.
+- `ios/Okiri/Services/MasteryRule.swift`, `ios/Okiri/Services/FeedProving.swift` (headers) and
+  `ios/Okiri/Models/Models.swift` (`QuestionType`), for the §2 evidence convention
 
 Reference descriptions named but not opened today [I]: Sadowska (2012); Swan; Dukiewicz and
 Sawicka; Wierzchowska; Madelska and Witaszek-Samborska; PRG programmes; PSO certificate

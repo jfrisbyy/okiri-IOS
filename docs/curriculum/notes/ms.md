@@ -5,6 +5,17 @@ review exists for this work and none is assumed or promised; two independent AI 
 stand in (`docs/curriculum/reviews/ms.md`, written by the resolver). Format:
 `docs/curriculum/notes/README.md`.
 
+**Resolver revision (9 Dec 2026, session 8).** The two AI reviews are in
+`docs/curriculum/reviews/ms.md`; accepted fixes are applied here and in the map. Both reviewers
+were AI; no native speaker checked this file. Main changes: `h-sound` corrected (h kept between
+like vowels); *sangat* after the adjective no longer an error; spoken plural pronouns, *beliau*,
+*baginda*, subject drop at A1, *tak payah*, *si*/*Sang*, *ber-...-an*, colloquial *ada* plus
+verb added to existing blocks; Malaysian *setengah*, *selamat tengah hari*, decimal point and
+*puluhan* type stated; the Indonesian "too much" *ke-...-an* moved to recognition; meN-
+exceptions and object-focus aspect position added; default mastery and feed-path evidence rules
+added to the §2 intro; 30 thin B2–C2 phrasing and register blocks expanded with checkable
+mastery; recognition-only ids listed in §1; frequency §4.1 and §4.6 corrected.
+
 **Variety taught** (from the map, `docs/curriculum/ms.md`): Standard Malaysian Malay (*Bahasa
 Melayu*), educated Kuala Lumpur and national-broadcast usage, Johor-Riau based pronunciation
 with a weak final *-a*, the 1972 common Roman spelling as codified by Dewan Bahasa dan Pustaka
@@ -41,7 +52,7 @@ concepts were added and one was re-levelled (map header, "Revision (9 Dec 2026, 
 |---|---|---|---|
 | G1 | Identity, existence, location | `zero-copula`, `ada-existential`, `adjective-predicates`, `formal-copulas` (B2) | Zero copula in speech; *adalah*/*ialah* produced from B2 |
 | G2 | Nominal marking | `no-plural-and-doubling`, `numeral-classifiers`, added: `classifiers-and-measure-words` (A2), `demonstratives-ini-itu`, `nya-functions` (definiteness), `quantifiers` | No gender, case or articles; classifiers and *-nya*/*itu* carry what articles do elsewhere |
-| G3 | Pronouns, pro-drop | `personal-pronouns`, `kami-vs-kita`, `possession-and-nya`, `demonstratives-ini-itu`, added: `place-and-manner-demonstratives` (A1), `sendiri-and-diri` (reflexive), `pronoun-clitics-ku-mu`, `ellipsis-in-speech` (pro-drop) | Pronoun avoidance is handled in `address-terms` |
+| G3 | Pronouns, pro-drop | `personal-pronouns` (incl. pro-drop, recognition A1, production accepted; spoken plurals; *beliau*), `kami-vs-kita`, `possession-and-nya`, `demonstratives-ini-itu`, added: `place-and-manner-demonstratives` (A1), `sendiri-and-diri` (reflexive), `pronoun-clitics-ku-mu`, `ellipsis-in-speech` (multi-element ellipsis, C1) | Pronoun avoidance is handled in `address-terms`. Pro-drop moved to A1 under `personal-pronouns` (resolver, reviews A10/B1) |
 | G4 | Verb agreement | `no-verb-inflection` | N/A as morphology: Malay verbs never agree; the concept teaches the absence |
 | G5 | Present / non-past | `no-verb-inflection`, `time-words-not-tense` | |
 | G6 | Past / perfective | `time-words-not-tense`, `belum-pernah-masih`, `telling-what-you-did` | *dah/sudah*, *tadi*, *pernah* |
@@ -53,7 +64,7 @@ concepts were added and one was re-levelled (map header, "Revision (9 Dec 2026, 
 | G12 | Modality | `modal-words-nak-boleh-kena`, `guessing-and-advice-words`, `hedging-adverbs` | |
 | G13 | Comparison | `comparatives`, `ter-prefix`, `se-prefix-uses` | |
 | G14 | Quantity | `numbers-time`, `numeral-classifiers`, added: `classifiers-and-measure-words`, `ordinals-and-fractions` (A2), `quantifiers`, `large-numbers-and-figures` | |
-| G15 | Space, motion, direction | `basic-prepositions-di-ke-dari`, added: `location-nouns`, `place-and-manner-demonstratives` (A1), `prepositions-pada-kepada-daripada` (A2), `directions-vocab` | Motion verbs (*pergi*, *datang*, *balik*, *naik*, *turun*, *masuk*, *keluar*) taught inside `location-nouns` and `common-verbs` |
+| G15 | Space, motion, direction | `basic-prepositions-di-ke-dari`, added: `location-nouns`, `place-and-manner-demonstratives` (A1), `prepositions-pada-kepada-daripada` (A2), `directions-vocab` | Motion verbs (*pergi*, *datang*, *balik*, *naik*, *turun*, *masuk*, *keluar*) taught inside `location-nouns` (named in its map description) and `common-verbs` |
 | G16 | Time, sequence, duration, frequency | `numbers-time`, `days-months-seasons`, `conjunctions-and-sequence`, `time-clauses`, added: `frequency-and-duration-words` | |
 | G17 | Coordination | `conjunctions-and-sequence`, `everyday-connectors` | |
 | G18 | Adverbial subordination | `kalau-and-bila`, `purpose-untuk-and-nak`, `time-clauses`, `concession-and-condition`, `formal-clause-linking`, `cause-and-consequence` | |
@@ -61,12 +72,12 @@ concepts were added and one was re-levelled (map header, "Revision (9 Dec 2026, 
 | G20 | Complements, reported speech, indirect questions | `reporting-kata-and-bahawa`, added: `indirect-questions-sama-ada` (B1) | |
 | G21 | Conditionals | `kalau-and-bila`, `concession-and-condition`, added: `hypothetical-and-counterfactual` (B2) | No verb change; unreal meaning from conjunctions and *dah*, *tentu* |
 | G22 | Voice and valency | `di-passive`, `object-focus`, `kena-passive`, `ter-prefix`, `suffix-kan` (causative, benefactive), `suffix-i` (applicative, locative), `memper-verbs` (causative), `ber-prefix` (middle), `reciprocal-and-rhyming-doubles`, `choosing-the-voice` | The voice system is the core of B1 |
-| G23 | Mood, evidentials | `guessing-and-advice-words`, `hedging-adverbs` (*kononnya*, hearsay), `hopes-plans-ambitions` (*semoga* optative) | N/A as verb morphology: Malay has no subjunctive or evidential inflection |
+| G23 | Mood, evidentials | `guessing-and-advice-words`, `hedging-adverbs` (*kononnya*, hearsay), `hopes-plans-ambitions` (*semoga* optative, named in its map description) | N/A as verb morphology: Malay has no subjunctive or evidential inflection |
 | G24 | Non-finite forms, serial verbs | `verb-chains` (re-levelled to A2), `purpose-untuk-and-nak`, `nominal-style`, `pe-an-and-per-an-nouns` | No infinitives or participles; bare verbs serve as nouns |
 | G25 | Information structure | `object-focus`, `choosing-the-voice`, `nya-exclamations-and-topics`, `written-focus-particles`, `contrastive-emphasis`, added: `yang-clefts-and-fronting` (B1) | |
 | G26 | Word formation | all affix concepts, `doubling-for-meaning`, `reciprocal-and-rhyming-doubles`, `root-word-families`, `stacked-affixes`, `word-building`, added: `compound-words` (B1), `loan-affixes` (B2) | |
 | G27 | Discourse and final particles | `particle-lah-basics`, `discourse-particles`, `juga-and-pun`, `written-focus-particles`, added: `interjections-and-reactions` (A2) | |
-| G28 | Ellipsis, cohesion | `ellipsis-in-speech`, `written-cohesion`, `nya-functions` | Formal reference words (*tersebut*, *berkenaan*) in `written-cohesion` |
+| G28 | Ellipsis, cohesion | `ellipsis-in-speech`, `written-cohesion`, `nya-functions` | Formal reference words (*tersebut*, *berkenaan*) in `written-cohesion` (named in its map description) |
 | G29 | Honorific morphology | `address-terms`, `honorifics-in-the-news`, `royal-language` | Not morphological in Malay: lexical honorifics and titles only |
 | G30 | Literary and archaic (recognition) | `pronoun-clitics-ku-mu`, `classical-sentence-markers`, `legal-and-official-formulas`, `classical-malay-reading`, `jawi-script-recognition` | |
 
@@ -85,7 +96,7 @@ concepts were added and one was re-levelled (map header, "Revision (9 Dec 2026, 
 
 | # | Covered by | Notes |
 |---|---|---|
-| V1 Shared ids | All 103 shared ids of `can-do.md` §2 | [V computed: unchanged from the 8 December map; validator coverage OK] |
+| V1 Shared ids | All 103 shared ids of `can-do.md` §2 | [V computed: can-do.md §2 ids vs map ids, 103/103, resolver re-check 9 Dec 2026] |
 | V2 Lemma targets | Map §3: ~1,000 / 2,000 / 3,000 / 5,000 / 8,000+ / 12,000+ | Counting rules (root plus affix) in map §3; bands in §4 below |
 | V3 Word formation, collocation | `root-word-families`, `word-building`, `verb-noun-collocations`, `compound-words`, `loan-affixes` | |
 | V4 Culture-bound | `family-vocab`, `address-terms`, `food-drink-vocab`, `everyday-religious-formulas`, added: `festivals-and-religion-vocab` (A2), `birth-order-kin-titles` (B1), `proverbs-and-references` | |
@@ -121,6 +132,18 @@ Not applicable: tone, noun classes, gender, case, evidential morphology, ideopho
 grammatical class (expressive words are handled in `interjections-and-reactions` and
 `colloquial-malaysian-malay`).
 
+### Recognition-only ids
+
+Map descriptions end "recognition only" (the `ln.md` §12 convention), so the app sets
+`productive = false` and `MasteryRule` takes recognition and comprehension evidence only:
+- grammar (need the FE-21 owner's exemption from the "one productive use" rule):
+  `pronoun-clitics-ku-mu`, `classical-sentence-markers`, `classical-malay-reading`;
+- pronunciation (not counted for level-up, D8): `connected-speech-reductions`,
+  `dialect-phonology-recognition`, `regional-accents`;
+- register: `strong-language-awareness`, `royal-language`, `jawi-script-recognition`.
+Deliberately productive (explicit criterion in the block instead): `verbs-as-whole-words`
+(either form produced), `honorifics-in-the-news` (*beliau* produced in a formal report).
+
 ---
 
 ## §2 Grammar and usage notes, per concept
@@ -128,6 +151,23 @@ grammatical class (expressive words are handled in `interjections-and-reactions`
 Grouped by level, then category, in map order. 218 blocks, one per concept id. "Mastery
 evidence" is what the app should see before marking a concept known; it never includes
 pronunciation for level-up (D8).
+
+**Default mastery rule** *(judgement)*, applying to every block unless the block states
+otherwise: ≥80% correct over ≥10 scored items spread across ≥2 sessions on different days, with
+at least one production item for productive concepts. Where a block names an AI-judge rubric,
+the judge is an AI model (no native rater), scores each named dimension 0–4, and a pass is ≥3 on
+each named dimension in two tasks on different days.
+
+**Feed path and lesson path** *(judgement)*:
+- **Feed evidence** (word taps that resolve correctly, in-clip comprehension items, tap-to-expand
+  on a form the concept owns) counts toward **recognition credit** for any concept.
+- **Recognition-only concepts** (§1 list) can be mastered from feed evidence alone.
+- **Productive concepts** (all others) need at least one lesson-path production item (typed or
+  spoken answer, role-play turn, transformation) on top of recognition credit; feed evidence
+  alone never completes them.
+- The clip-side item for each concept is the concept's own forms or frame as listed in its
+  block: a tap on a listed form, or a comprehension item whose answer turns on it. Blocks name a
+  feed item explicitly only where it differs from this.
 
 ### A1
 
@@ -150,16 +190,16 @@ pronunciation for level-up (D8).
 - **Teach and test:** tiles, then free typing; error-tagged feedback that names the order; mastery = 90% correct order in free production over two sessions *(judgement)*.
 
 #### `personal-pronouns` · A1 · grammar
-- **Form:** *saya*, *aku*, *awak*, *kamu*, *anda*, *dia*, *ia* (non-human, written), *kami*, *kita*, *mereka*; one form for subject, object and owner [I].
-- **Meaning and use:** *saya* is the safe default; *aku* only between intimates; second-person pronouns are avoided in polite speech (`address-terms`); *dia* is he or she.
-- **Typical errors:** en learners use *kamu* or *awak* to strangers; Indonesian-trained learners use *kamu* neutrally (`malaysia-indonesia-differences`).
-- **Teach and test:** chunk *saya* first; teach the second person together with titles; mastery = correct first-person choice and no bare second-person pronoun to an older stranger in role-play.
+- **Form:** *saya*, *aku*, *awak*, *kamu*, *anda*, *dia*, *ia* (written third person; in current Malaysian usage mostly for things and events, also for people in formal or older writing; recognition), *kami*, *kita*, *mereka*; one form for subject, object and owner [I]. Spoken plurals *korang* (from *kamu orang*), *kitorang*/*kitaorang* (*kita orang*), *diorang*/*dorang* (*dia orang*): recognition from A1, production accepted from A2 [I]. *beliau*, the respectful third person of news and polite speech: recognition from A2, produced in formal tasks from B1 (`honorifics-in-the-news`) [I].
+- **Meaning and use:** *saya* is the safe default; *aku* only between intimates; second-person pronouns are avoided in polite speech (`address-terms`); *dia* is he or she. Subjects (and often objects) that context makes clear are routinely left out from the first everyday exchanges: recognised from A1, production with the subject dropped accepted [I]. `ellipsis-in-speech` (C1) keeps the harder multi-element drops of fast talk.
+- **Typical errors:** en learners use *kamu* or *awak* to strangers; Indonesian-trained learners use *kamu* neutrally (`malaysia-indonesia-differences`); learners use *dia* for a respected person in a formal report where *beliau* is expected (B1 on).
+- **Teach and test:** chunk *saya* first; teach the second person together with titles; the spoken plurals and subject drop as listening items with tap-to-expand. Mastery = correct first-person choice and no bare second-person pronoun to an older stranger in role-play; recognition of *korang*/*kitorang*/*diorang* and of a dropped subject in clip items.
 
 #### `kami-vs-kita` · A1 · grammar
-- **Form:** *kami* (we, not you) and *kita* (we, including you) [I].
-- **Meaning and use:** clusivity; in casual Malaysian speech *kita* is often used loosely, so both are accepted where the listener's inclusion is unclear [I] *(judgement)*.
-- **Typical errors:** every launch native language lacks the distinction; learners default to *kita*.
-- **Teach and test:** picture items showing who is included; mastery = correct choice where inclusion is clear.
+- **Form:** *kami* (we, not you) and *kita* (we, including you); spoken exclusive *kitorang* [I].
+- **Meaning and use:** clusivity. In casual Malaysian speech exclusive "we" is very often *kitorang*, with *kami* the careful or written form, and *kita* is also used loosely; so *kami* is taught for clarity, and *kita* and *kitorang* are accepted where the listener's inclusion is unclear [I] *(judgement)*.
+- **Typical errors:** en, es, fr, pt-BR and hi lack the distinction and learners default to *kita*; zh-Hans speakers who use 咱们 against 我们 have a ready model (positive transfer), though many southern speakers use 我们 for both [I].
+- **Teach and test:** picture items showing who is included; listening items with *kitorang*; mastery = correct choice where inclusion is clear.
 
 #### `zero-copula` · A1 · grammar
 - **Form:** subject followed directly by a noun, adjective or place phrase; *adalah*, *ialah* are recognition only until B2 [I].
@@ -169,8 +209,8 @@ pronunciation for level-up (D8).
 
 #### `ada-existential` · A1 · grammar
 - **Form:** *ada* (there is, have, be present); *tak ada*, *tiada* for absence [I].
-- **Meaning and use:** existence, possession and presence in one word; also asking whether a shop has something.
-- **Typical errors:** learners use *ada* as a copula before adjectives; en learners use *mempunyai* (formal "possess") in speech.
+- **Meaning and use:** existence, possession and presence in one word; also asking whether a shop has something. Colloquial *ada* plus verb (emphatic or affirming that something did happen) is frequent in Malaysian speech: recognition only at this level [I].
+- **Typical errors:** learners use *ada* as a copula before adjectives; en learners use *mempunyai* (formal "possess") in speech; reading colloquial *ada* plus verb as existence.
 - **Teach and test:** shop and room scenarios; contrast *ada* with zero copula; mastery = correct existential and possessive use in transactions.
 
 #### `negation-tak-and-bukan` · A1 · grammar
@@ -222,10 +262,10 @@ pronunciation for level-up (D8).
 - **Teach and test:** family-tree items; mastery = correct order with nouns and with *-nya*.
 
 #### `modal-words-nak-boleh-kena` · A1 · grammar
-- **Form:** *nak* (*hendak*, *mahu*), *boleh*, *kena*, *perlu*, *mesti*, *harus* (recognition) [I].
-- **Meaning and use:** want, can or may, must; *kena* is the everyday obligation word in Malaysia [I].
-- **Typical errors:** Indonesian *bisa* for can; *harus* used as the default must (Indonesian habit).
-- **Teach and test:** request and permission role-plays; mastery = correct modal for the intent.
+- **Form:** *nak* (*hendak*, *mahu*), *boleh*, *kena*, *perlu*, *mesti*, *harus* (recognition); *tak payah* and *tak perlu* for "no need" [I].
+- **Meaning and use:** want, can or may, must, no need; *kena* is the everyday obligation word in Malaysia, and *tak payah* its everyday negative counterpart [I]. Adversative *kena* plus verb (fined, scolded: `kena-passive`, B1) is met in A1–A2 clips; it is flagged for recognition here so the two *kena* are told apart when first heard.
+- **Typical errors:** Indonesian *bisa* for can; *harus* used as the default must (Indonesian habit); reading adversative *kena* as "must"; *tak boleh* (not allowed) where *tak payah* (no need) is meant.
+- **Teach and test:** request and permission role-plays; one recognition item pair (modal vs adversative *kena*); mastery = correct modal for the intent.
 
 #### `imperatives-and-jom` · A1 · grammar
 - **Form:** bare verb; *tolong*, *jangan*, *jom*, *mari*, *sila*; softener *-lah* [I].
@@ -249,13 +289,13 @@ pronunciation for level-up (D8).
 - **Form:** frequent verbs learnt as wholes, with and without *meN-* [I].
 - **Meaning and use:** speech often drops *meN-*; both forms accepted.
 - **Typical errors:** learners strip prefixes from intransitive *ber-* verbs, where the bare form is wrong or changes meaning.
-- **Teach and test:** word cards show both forms; mastery = understood in both forms in listening.
+- **Teach and test:** word cards show both forms; mastery = understood in both forms in listening and the verb produced in either form in a short speaking or writing task (productive; not recognition only).
 
 #### `adjective-predicates` · A1 · grammar
 - **Form:** subject plus adjective; intensifiers *sangat*, *betul*, *sikit*, *tak berapa* [I].
-- **Meaning and use:** description with no copula; *sangat* before, *betul* after the adjective.
-- **Typical errors:** copula insertion; *sangat* placed after the adjective.
-- **Teach and test:** describing pictures; mastery = correct order of intensifiers.
+- **Meaning and use:** description with no copula. *sangat* before or after the adjective (after is commoner in everyday speech); *betul* and *sikit* after; *tak berapa* before [I] (TD lists *sangat* among intensifiers that take either position).
+- **Typical errors:** copula insertion; stacking *sangat* with *paling* or *ter-*; *sangat* with an action verb (it intensifies adjectives and a small set of feeling verbs of the *suka* type) [I].
+- **Teach and test:** describing pictures; mastery = intensifiers in an accepted position (both *sangat* orders accepted).
 
 #### `yang-the-one` · A1 · grammar
 - **Form:** *yang* plus adjective as a pick-out phrase [I].
@@ -284,8 +324,8 @@ pronunciation for level-up (D8).
 #### `numbers-time` · A1 · vocabulary
 - **Scope:** *satu* to *sepuluh*, *belas*, *puluh*, *ratus*, *ribu*; *se-* forms; ringgit and sen; *pukul*, *setengah*, *suku*; dates.
 - **Size target:** ~60 items; rank band 1–1,000.
-- **Each entry carries:** spoken short forms in prices (heard in markets) as recognition [I].
-- **Teach and test:** dictation of prices and times; mastery = correct listening transcription and spoken production of prices.
+- **Each entry carries:** spoken short forms in prices (heard in markets) as recognition [I]; for clock time, the Malaysian order (*pukul* + hour + *setengah* = half past that hour) and the Indonesian contrast (*setengah* before the next hour = half past the hour before), flagged on the card so Indonesian material is not misread [I].
+- **Teach and test:** dictation of prices and times; mastery = correct listening transcription and spoken production of prices and half-hours.
 
 #### `family-vocab` · A1 · vocabulary
 - **Scope:** parents, children, siblings with relative age (*abang*, *kakak*, *adik*), grandparents; extended kin in `birth-order-kin-titles`.
@@ -331,7 +371,7 @@ pronunciation for level-up (D8).
 
 #### `directions-vocab` · A1 · vocabulary
 - **Scope:** *kiri*, *kanan*, *terus*, *belok*, *dekat*, *jauh*, *simpang*, *lampu isyarat*. **Size:** ~25; band 1–2,000.
-- **Each entry carries:** use inside imperative frames.
+- **Each entry carries:** use inside imperative frames, with `location-nouns` and the place words of `place-and-manner-demonstratives` (now prerequisites).
 - **Teach and test:** map listening tasks; mastery = following and giving a three-step route.
 
 #### `jobs-vocab` · A1 · vocabulary
@@ -367,10 +407,10 @@ pronunciation for level-up (D8).
 - **Card:** shows the Malaysian realisation with the alternative noted.
 
 #### `final-k-glottal-stop` · A1 · pronunciation
-- **Contrast:** final *k* in native words is a glottal stop; final *p*, *t* unreleased [I].
+- **Contrast:** *k* at the end of a syllable in native and older loan words is a glottal stop: word-final, and also inside a word before another consonant (the *rakyat*, *maklum* type); some recent English loans keep a *k*; final *p*, *t* unreleased [I]. Apostrophe spellings for a glottal stop (the *Dato'* type) are read the same way.
 - **Scoring:** phoneme scoring later (released vs glottal); transcript-only now.
-- **Typical errors:** en, fr, es release the stop; zh-Hans learners drop it entirely.
-- **Minimal-pair family:** final glottal stop vs open syllable.
+- **Typical errors:** en, fr, es release the stop, word-finally and medially; zh-Hans learners drop it entirely.
+- **Minimal-pair family:** final glottal stop vs open syllable; medial glottal stop before a consonant vs released *k*.
 
 #### `digraphs-ng-ny-sy` · A1 · pronunciation
 - **Contrast:** *ng* and *ny* as single consonants, also word-initially; *ng* vs *ngg*; *sy*, *kh*, *gh* in loans [I].
@@ -409,10 +449,10 @@ pronunciation for level-up (D8).
 - **Teach:** contrast audio with en aspirated versions; feedback on request.
 
 #### `h-sound` · A1 · pronunciation
-- **Contrast:** *h* pronounced word-finally and between unlike vowels; frequently dropped between vowels in fast speech [I].
-- **Scoring:** transcript-only; dropped *h* accepted.
-- **Typical errors:** fr, es, pt-BR learners drop final and initial *h* everywhere (map §5, fr).
-- **Teach:** listening contrast of final *-h* vs open syllable.
+- **Contrast:** *h* is pronounced word-finally and between like vowels (the *mahal*, *bahasa* type), where it is what keeps two like vowels apart, against the glottal break of `vowel-sequences` (the *maaf* type). Between unlike vowels (the *tahu*, *lihat* type) and word-initially (the *hitam*, *hutan* type) it is often weak or dropped in everyday speech, which is accepted [I].
+- **Scoring:** transcript-only; dropped *h* in the weak positions accepted; a missing *h* between like vowels gets feedback only.
+- **Typical errors:** fr, es, pt-BR learners drop *h* everywhere, including the stable positions (map §5, fr).
+- **Minimal-pair family:** *h* between like vowels vs glottal break (the *mahal* vs *maaf* type); final *-h* vs open syllable. Linked to `vowel-sequences`.
 
 #### `introducing-yourself` · A1 · phrasing
 - **Situation:** first meetings, classes, forms.
@@ -446,29 +486,29 @@ pronunciation for level-up (D8).
 
 #### `greetings-politeness` · A1 · register
 - **Situation:** daily greetings and thanks.
-- **Frame:** *selamat* plus time of day, *apa khabar*, *hai*, *terima kasih*, *sama-sama*, *maaf*, *minta maaf*; *Assalamualaikum* and its reply recognised (use guidance in `everyday-religious-formulas`).
-- **Register boundary:** *selamat pagi* etc. are formal-neutral; friends use *hai* or a name.
+- **Frame:** *selamat pagi*, *selamat tengah hari* (midday), *selamat petang* (afternoon to dusk), *selamat malam*; *selamat siang* flagged as Indonesian, not used in Malaysia [I]; *apa khabar*, *hai*, *terima kasih*, *sama-sama*, *maaf*, *minta maaf*; *Assalamualaikum* and its reply recognised (use guidance in `everyday-religious-formulas`).
+- **Register boundary:** the *selamat* forms are formal-neutral; friends use *hai* or a name.
 - **Mastery:** correct greeting choice for time and listener.
 
 #### `address-terms` · A1 · register
 - **Situation:** addressing anyone without "you".
-- **Frame:** names and titles (*abang*, *kakak*, *adik*, *pak cik*, *mak cik*, *encik*, *puan*, *cik*), *awak* and *anda* sparingly, *aku/kau* between intimates only [I].
-- **Register boundary:** *anda* is for adverts and impersonal writing [I]; *kamu* to an elder is rude.
+- **Frame:** names and titles (*abang*, *kakak*, *adik*, *pak cik*, *mak cik*, *encik*, *puan*, *cik*), *awak* and *anda* sparingly, *aku/kau* between intimates only [I]. Recognition: *si* before a name (familiar or slightly mocking) and *Sang* in folk tales (the Sang Kancil type) [I].
+- **Register boundary:** *anda* is for adverts and impersonal writing [I]; *kamu* to an elder is rude; *si* never to a stranger.
 - **Mastery:** role-plays with elders, peers and service staff without a register error. Non-Malay communities' address terms (*auntie*, *uncle* in English) are accepted *(judgement)*.
 
 #### `spoken-and-written-pairs` · A1 · register
 - **Situation:** every exchange; reading vs speaking.
 - **Frame:** *tak/tidak*, *nak/hendak*, *dah/sudah*, *kat/di*, *je/sahaja*, *macam mana/bagaimana* as linked pairs.
 - **Register boundary:** say the spoken one; read and write both; never mark either wrong.
-- **Mastery:** recognising both forms in listening and reading; producing the spoken form in speaking tasks. Note: the FrequencyWords subtitle list ranks *tak* (9) close to *tidak* (12) but *kat* (517) and *je* (908) far below *di* (8) and *saja* (58) [V computed, §4], because subtitles are written; the pool-caption counts should settle the spoken ratio.
+- **Mastery:** recognising both forms in listening and reading; producing either form in speaking tasks, with preference for the spoken form given as feedback only, never as a pass condition. Subtitle ranks [V computed, §4.1]: *tak* 9 vs *tidak* 12, *dah* 42 vs *sudah* 45 (near equal), *nak* 35 vs *hendak* 1,051, *kat* 517 vs *di* 8, *je* 908 vs *sahaja* 295; the pool-caption counts should settle the spoken ratio.
 
 ### A2
 
 #### `men-prefix` · A2 · grammar
-- **Form:** *meN-* with allomorphs *me-*, *mem-*, *men-*, *meng-*, *meny-*, *menge-*; root-initial *p*, *t*, *k*, *s* drop (nasal replacement); *menge-* before one-syllable roots [I].
+- **Form:** *meN-* with allomorphs *me-*, *mem-*, *men-*, *meng-*, *meny-*, *menge-*; root-initial *p*, *t*, *k*, *s* drop (nasal replacement); *menge-* before one-syllable roots [I]. Exceptions: roots that begin with a consonant cluster and many loan roots keep the consonant (the *memproses*, *mengkritik* type); a short list of irregulars (the *mempunyai* type) is learnt whole [I].
 - **Meaning and use:** active transitive (and some intransitive) verbs; dropped in much speech on frequent verbs, required in formal writing.
-- **Typical errors:** wrong allomorph; keeping the root's initial *p*/*t*/*k*/*s*; stripping the root wrongly for dictionary lookup (all native languages).
-- **Teach and test:** rule table by root-initial sound, then dictionary-lookup tasks (prefixed form to root and back); mastery = correct form for unseen roots in each sound class and correct root recovery.
+- **Typical errors:** wrong allomorph; keeping the root's initial *p*/*t*/*k*/*s* on native roots; dropping it on cluster and loan roots by over-applying the rule; stripping the root wrongly for dictionary lookup (all native languages).
+- **Teach and test:** rule table by root-initial sound, then the exceptions, then dictionary-lookup tasks (prefixed form to root and back); the grader takes the correct form from the analyser lexicon (§4.3), never from the rule; mastery = correct form for unseen roots in each sound class and correct root recovery.
 
 #### `ber-prefix` · A2 · grammar
 - **Form:** *ber-*, *be-*, *bel-* [I].
@@ -477,10 +517,10 @@ pronunciation for level-up (D8).
 - **Teach and test:** noun-to-verb pairs; mastery = correct *ber-* vs *meN-* choice for known roots.
 
 #### `di-passive` · A2 · grammar
-- **Form:** *di-* plus root, optional *oleh* plus agent; third-person or unstated agent [I].
+- **Form:** *di-* plus root, optional *oleh* plus agent; third-person or unstated agent [I]. *di-*...*-nya* for a third-person agent already known (frequent in writing); *dia* plus bare verb (object-focus shape with a third-person pronoun) also occurs in speech [I].
 - **Meaning and use:** very frequent on signs, notices and news, also in speech; keeps the patient as topic.
-- **Typical errors:** en and fr learners avoid it; learners use *di-* with first- or second-person agents (that is `object-focus`).
-- **Teach and test:** sign and notice reading first, then transformation tasks; mastery = understanding notices and producing *di-* with third-person agents.
+- **Typical errors:** en and fr learners avoid it; learners use *di-* with first- or second-person agents (that is `object-focus`); reading the *-nya* of *di-*...*-nya* as a possessor.
+- **Teach and test:** sign and notice reading first, then transformation tasks; mastery = understanding notices and producing *di-* with third-person agents; *di-*...*-nya* recognised.
 
 #### `di-joined-or-apart` · A2 · grammar
 - **Form:** prefix *di-* joined; preposition *di* written apart [I].
@@ -513,7 +553,7 @@ pronunciation for level-up (D8).
 - **Teach and test:** combining tasks; mastery = correct subject and object relatives.
 
 #### `comparatives` · A2 · grammar
-- **Form:** *lebih* ... *daripada* (spoken *dari*), *kurang*, *paling*, *ter-*, *sama* ... *dengan*, *se-* [I].
+- **Form:** *lebih* ... *daripada* (spoken *dari*), *kurang*, *paling*, *ter-*, *sama* ... *dengan*, *se-* in its commonest frames [I]. Requires `ter-prefix`; `se-prefix-uses` (B1) extends *se-*.
 - **Meaning and use:** comparison without adjective change.
 - **Typical errors:** *daripada* vs *dari*: speech uses *dari*, accepted; *paling* plus *ter-* stacked.
 - **Teach and test:** price and size comparisons; mastery = correct comparative and superlative frames.
@@ -630,7 +670,7 @@ pronunciation for level-up (D8).
 #### `describing-people` · A2 · vocabulary
 - **Scope:** appearance and character. **Size:** ~60; band 1,001–3,000.
 - **Each entry carries:** politeness flag for body-related words (weight, skin) *(judgement)*.
-- **Teach and test:** describing a person; mastery = comparison-based description.
+- **Teach and test:** describing a person (prerequisites now include `adjective-predicates` and `common-adjectives`); mastery = comparison-based description.
 
 #### `feelings-vocab` · A2 · vocabulary
 - **Scope:** moods and feelings, *ter-* states, spoken *rasa*, *hati* compounds. **Size:** ~50; band 1,001–3,000.
@@ -645,7 +685,7 @@ pronunciation for level-up (D8).
 #### `festivals-and-religion-vocab` · A2 · vocabulary
 - **Scope:** festivals and religious life of all communities: Hari Raya, *puasa*, *buka puasa*, Tahun Baru Cina, Deepavali, Krismas, Gawai, Kaamatan, *kenduri*, *rumah terbuka*, *duit raya*, *angpau*. **Size:** ~50; band 1,001–3,000 (pinned by hand, §4).
 - **Each entry carries:** community, respectful-use note; no jokes about faith (brief §6).
-- **Teach and test:** open-house scenario; mastery = recognition plus a correct festive greeting. Reviewers from more than one community must check wording (map §6.7).
+- **Teach and test:** open-house scenario; mastery = recognition plus a correct festive greeting. Wording was checked by two independent AI reviewers only; how non-Muslim learners use the formulas stays an open item (§5), not a human-review requirement.
 
 #### `two-e-sounds` · A2 · pronunciation
 - **Contrast:** schwa vs *é* in otherwise identical spellings [I].
@@ -666,10 +706,10 @@ pronunciation for level-up (D8).
 - **Card:** Malay-spelled loan with audio.
 
 #### `vowel-sequences` · A2 · pronunciation
-- **Contrast:** like vowels separated by a glottal break; unlike vowels joined by a glide [I].
+- **Contrast:** like vowels separated by a glottal break (the *maaf* type); unlike vowels joined by a glide [I]. Against *h* between like vowels (the *mahal* type, `h-sound`), which is said.
 - **Scoring:** not scored; feedback only.
-- **Typical errors:** merging like vowels into one long vowel (all).
-- **Minimal-pair family:** sequence vs single vowel.
+- **Typical errors:** merging like vowels into one long vowel (all); putting an *h* where the break is, or dropping the *h* of the *mahal* type.
+- **Minimal-pair family:** sequence vs single vowel; glottal break vs *h* between like vowels.
 
 #### `old-spellings-and-names` · A2 · pronunciation
 - **Contrast:** names and places keep pre-1972 or English-based spellings (*ch* for the sound now written *c*, *sh* for *sy*, *oo* for *u*), and Chinese and Indian names follow their own romanisations [I].
@@ -727,7 +767,7 @@ pronunciation for level-up (D8).
 
 #### `informal-messages` · A2 · register
 - **Situation:** chat with friends.
-- **Frame:** chat spellings (*x*, *nk*, *dh*, *sy*, *je*, *2* for doubling), emoji, English words.
+- **Frame:** chat spellings (*x*, *nk*, *dh*, *sy*, *je*, *korg*, *diorg*, *2* for doubling), emoji, English words; the spoken plurals *korang*, *kitorang*, *diorang* as they appear in chat.
 - **Register boundary:** never in formal tasks; standard form shown beside any chat form.
 - **Mastery:** reading chat messages; writing one casual message.
 
@@ -739,7 +779,7 @@ pronunciation for level-up (D8).
 
 #### `malaysia-indonesia-differences` · A2 · register
 - **Situation:** online material in both standards.
-- **Frame:** high-frequency differing words and false friends; Indonesian pronoun use of *kamu*.
+- **Frame:** high-frequency differing words and false friends; Indonesian pronoun use of *kamu*; clock time (Malaysian *pukul* + hour + *setengah* vs Indonesian *setengah* + next hour); greetings (*selamat siang* Indonesian); decimal comma in Indonesian figures; the Indonesian colloquial "too much" reading of *ke-...-an* [I].
 - **Register boundary:** Malaysian forms produced; Indonesian forms recognised; never ranked one above the other.
 - **Mastery:** choosing the Malaysian word in production; noticing Indonesian items in reading. The subtitle list shows some Indonesian leakage (*karena*, *bahwa*, *bisa* present at lower ranks than their Malaysian counterparts [V computed]).
 
@@ -759,8 +799,8 @@ pronunciation for level-up (D8).
 
 #### `ke-an-nouns` · B1 · grammar
 - **Form:** *ke-...-an* [I].
-- **Meaning and use:** abstract nouns from adjectives and verbs; adversative "affected by" verbs (caught by rain, left behind); excessive with some adjectives in speech [I].
-- **Typical errors:** reading adversative *ke-...-an* as a noun; Indonesian colloquial *ke-* accidental use (see id map) heard online.
+- **Meaning and use:** abstract nouns from adjectives and verbs (including the "grandeur" type from adjectives); adversative "affected by" forms (caught by rain, left behind; the *kepanasan*, *kesejukan* type is fine in Malaysian Malay) [I].
+- **Typical errors:** reading adversative *ke-...-an* as a noun; using *ke-...-an* for "too much" (the too-big type), which is Indonesian colloquial and recognised only via `malaysia-indonesia-differences`; Malaysian Malay says "too" with *terlalu* or *sangat* [I].
 - **Teach and test:** sort noun vs adversative; mastery = correct reading of both.
 
 #### `pe-an-and-per-an-nouns` · B1 · grammar
@@ -770,10 +810,10 @@ pronunciation for level-up (D8).
 - **Teach and test:** verb-to-noun families; mastery = correct pairing for known roots.
 
 #### `object-focus` · B1 · grammar
-- **Form:** object first, then first- or second-person agent pronoun (or a kin title), then bare verb, no *di-* [I] (TD, MM).
+- **Form:** object first, then first- or second-person agent pronoun (or a kin title), then bare verb, no *di-* [I] (TD, MM). Aspect and modal words (*sudah*, *akan*, *belum*, *boleh*) go before the pronoun agent, not between pronoun and verb: aspect or modal word, then pronoun, then bare verb [I] (TD).
 - **Meaning and use:** the passive for non-third-person agents; frequent in writing and requests, avoidable in speech until B1 *(judgement)*.
-- **Typical errors:** *di-* with *saya*; keeping *meN-* on the verb; separating the pronoun from the verb with an adverb.
-- **Teach and test:** transformation tasks; mastery = correct object-focus clauses with first- and second-person agents.
+- **Typical errors:** *di-* with *saya*; keeping *meN-* on the verb; putting an aspect word or adverb between the pronoun and the verb.
+- **Teach and test:** transformation tasks; mastery = correct object-focus clauses with first- and second-person agents, including the aspect-word position.
 
 #### `kena-passive` · B1 · grammar
 - **Form:** *kena* plus verb (bare or *di-*) [I].
@@ -800,10 +840,10 @@ pronunciation for level-up (D8).
 - **Teach and test:** argument tasks; mastery = correct concession in writing.
 
 #### `reciprocal-and-rhyming-doubles` · B1 · grammar
-- **Form:** affixed reciprocal doubles, rhyming doubles, partial doubles (prefix of the base) [I].
-- **Meaning and use:** each other; "all sorts of"; lexical partial doubles in nature words.
-- **Typical errors:** splitting the affix wrongly.
-- **Teach and test:** recognition first; mastery = understanding in reading.
+- **Form:** affixed reciprocal doubles; *ber-...-an* for reciprocal or simultaneous action (the *bersalaman*, *berpelukan* type); rhyming doubles; partial doubles (prefix of the base) [I].
+- **Meaning and use:** each other; doing together; "all sorts of"; lexical partial doubles in nature words.
+- **Typical errors:** splitting the affix wrongly; reading *ber-...-an* as a noun in *-an*.
+- **Teach and test:** recognition first; mastery = understanding in reading, plus one productive reciprocal form in a description task.
 
 #### `quantifiers` · B1 · grammar
 - **Form:** *semua*, *setiap*, *tiap-tiap*, *beberapa*, *sebahagian*, *segala*, *para* [I].
@@ -875,7 +915,7 @@ pronunciation for level-up (D8).
 
 #### `false-friends` · B1 · vocabulary
 - **Scope:** words resembling words in the learner's language with different meaning, keyed by native language (en loans that shifted; Indonesian–Malay pairs for id-literate learners). **Size:** ~30 per native language.
-- **Each entry carries:** native-language key; verified pair only (map §5 says lists are built with reviewers; here, two AI reviewers).
+- **Each entry carries:** native-language key; verified pair only (map §5: each pair checked by two independent AI reviewers; unresolved pairs logged).
 - **Teach and test:** contrast cards; mastery = correct meaning choice.
 
 #### `root-word-families` · B1 · vocabulary
@@ -890,7 +930,7 @@ pronunciation for level-up (D8).
 - **Teach and test:** family stories; mastery = recognition plus correct address of an in-law in role-play.
 
 #### `connected-speech-reductions` · B1 · pronunciation
-- **Contrast:** contracted spoken forms (*camtu*, *takpe*, *pastu*, *pe* for *apa*) [I].
+- **Contrast:** contracted spoken forms beyond the A1 spoken pairs: *takpe*, *pastu*, *pe* for *apa*, *mende* [I]. *camni*, *camtu* (`place-and-manner-demonstratives`) and *je* (`spoken-and-written-pairs`) are A1 prerequisites, not new here.
 - **Scoring:** recognition only; full or contracted production accepted.
 - **Teach:** listening with tap-to-expand.
 - **Card:** contracted form with the full form label.
@@ -944,10 +984,10 @@ pronunciation for level-up (D8).
 - **Mastery:** complaint role-play resolved politely.
 
 #### `hopes-plans-ambitions` · B1 · phrasing
-- **Situation:** future plans.
-- **Frame:** *harap*, *nak*, *cadang*, *impian*, *semoga* (wishing).
-- **Register boundary:** none.
-- **Mastery:** describing plans with conditions.
+- **Situation:** future plans and wishes.
+- **Frame:** *harap*, *nak*, *cadang*, *impian*; *semoga* and *moga-moga* for wishing (the optative of G23), as in greetings cards and farewells [I].
+- **Register boundary:** *semoga* is neutral to formal; *harap* everywhere.
+- **Mastery:** describing plans with conditions, and one wish with *semoga* in a message task.
 
 #### `online-comments-and-replies` · B1 · phrasing
 - **Situation:** commenting and replying.
@@ -986,10 +1026,10 @@ pronunciation for level-up (D8).
 - **Mastery:** following mixed clips; not inserting English in formal tasks.
 
 #### `honorifics-in-the-news` · B1 · register
-- **Situation:** news reports.
-- **Frame:** *Datuk*, *Dato' Seri*, *Tan Sri*, *Tun*, *Yang Berhormat*, *Tuanku*.
-- **Register boundary:** recognition; titles are used in full in formal contexts.
-- **Mastery:** identifying title rank and holder type in news.
+- **Situation:** news reports and formal talk about respected people.
+- **Frame:** *Datuk*, *Dato' Seri*, *Tan Sri*, *Tun*, *Yang Berhormat*, *Tuanku* (recognition); *beliau* for a respected third person: a minister, teacher or elder (production in formal tasks) [I].
+- **Register boundary:** titles used in full in formal contexts; *beliau* never for oneself or for the listener, and *dia* is the neutral alternative in casual speech.
+- **Mastery:** identifying title rank and holder type in news (recognition); *beliau* used correctly in one short formal report about a named respected person (production).
 
 ### B2
 
@@ -1030,10 +1070,10 @@ pronunciation for level-up (D8).
 - **Teach and test:** rewrite tasks keeping the topic first; mastery = appropriate voice choice in a report.
 
 #### `large-numbers-and-figures` · B2 · grammar
-- **Form:** *ribu*, *juta*, *bilion*, *peratus*, *perpuluhan*; decimal comma vs point conventions [I] (verify DBP and media practice).
-- **Meaning and use:** news figures read aloud.
-- **Typical errors:** misreading the decimal separator.
-- **Teach and test:** news-figure dictation; mastery = correct listening and reading of figures.
+- **Form:** *ribu*, *juta*, *bilion*, *peratus*, *perpuluhan* (read as "point"); approximatives *puluhan*, *ratusan*, *ribuan*, *jutaan* (and *berjuta-juta*) for tens, hundreds, thousands, millions of [I]. Malaysia writes a decimal point and a thousands comma (prices of the RM2.50 type); Indonesian sources reverse this (recognition) [I].
+- **Meaning and use:** news figures read aloud; the approximatives in almost every report of crowds, cases and losses.
+- **Typical errors:** misreading the decimal separator in Indonesian material; reading *ribuan* as an exact thousand.
+- **Teach and test:** news-figure dictation; mastery = correct listening and reading of figures and approximatives. DBP confirmation of news practice stays in §5 as a check, not an open rule.
 
 #### `hedging-adverbs` · B2 · grammar
 - **Form:** *barangkali*, *kemungkinan besar*, *seakan-akan*, *kononnya* [I].
@@ -1096,44 +1136,64 @@ pronunciation for level-up (D8).
 - **Card:** broadcast vs casual audio.
 
 #### `argument-connectors` · B2 · phrasing
-- **Situation:** argued speech and essays. **Frame:** *selain itu*, *namun*, *walau bagaimanapun*, *kesimpulannya*.
-- **Register boundary:** formal. **Mastery:** argued essay with connectors.
+- **Situation:** argued speech and essays.
+- **Frame:** *selain itu*, *tambahan pula*, *namun*, *walau bagaimanapun*, *sebaliknya*, *oleh itu*, *kesimpulannya*.
+- **Register boundary:** formal; *tapi* and *pastu* are spoken and marked as register slips in essays.
+- **Mastery:** an argued essay of ≥200 words using connectors of at least four functions (adding, contrasting, conceding, concluding); AI judge scores coherence and register ≥3 of 4.
 
 #### `concession-and-opposition` · B2 · phrasing
-- **Situation:** conceding and countering. **Frame:** *memang*, *namun*, *sebaliknya*.
-- **Register boundary:** soft concession first is the norm [I]. **Mastery:** balanced argument.
+- **Situation:** conceding a point, then countering it.
+- **Frame:** *memang* ... *namun*, *walaupun begitu*, *sebaliknya*, *bukan* ... *tetapi*.
+- **Register boundary:** soft concession before the counter is the Malaysian norm [I]; a bare counter sounds abrupt.
+- **Mastery:** a balanced argument (≥150 words or 3 spoken turns) with one concession and one counter; AI judge scores coherence and politeness ≥3 of 4.
 
 #### `facilitating-a-discussion` · B2 · phrasing
-- **Situation:** group discussion. **Frame:** inviting views with titles, building on others.
-- **Register boundary:** seniority shapes turn order [I]. **Mastery:** facilitation simulation.
+- **Situation:** a small group discussion the learner runs.
+- **Frame:** inviting views with titles and names, *apa pendapat*-type question frames, building on what someone said.
+- **Register boundary:** seniority shapes turn order; invite elders first [I].
+- **Mastery:** a facilitation simulation with three AI participants over ≥6 turns: every participant invited at least once and one contribution built on; AI judge scores interaction and register ≥3 of 4.
 
 #### `hedging-and-nuance` · B2 · phrasing
-- **Situation:** softening claims. **Frame:** modal words, hedging adverbs, *kot*.
-- **Register boundary:** *kot* casual. **Mastery:** hedged opinion.
+- **Situation:** softening a claim.
+- **Frame:** modal words (*mungkin*, *agaknya*), hedging adverbs (`hedging-adverbs`), *rasanya*, casual *kot*.
+- **Register boundary:** *kot* is casual only; formal hedges are *barangkali* and *kemungkinan besar*.
+- **Mastery:** one hedged opinion in speech and one in writing (each ≥3 sentences), with a hedge matched to the register; AI judge scores register and accuracy ≥3 of 4.
 
 #### `online-collaboration` · B2 · phrasing
-- **Situation:** online group work. **Frame:** linking to others' posts, clarifying.
-- **Register boundary:** semi-formal. **Mastery:** collaboration thread.
+- **Situation:** a group project in a chat or shared document.
+- **Frame:** linking to others' posts (referring back by name), asking for clarification, proposing a next step, closing a misunderstanding.
+- **Register boundary:** semi-formal; *awak* and *korang* only if the group uses them; no chat spellings in shared documents.
+- **Mastery:** a simulated collaboration thread with two AI members over ≥5 posts: links to a previous post twice and resolves one planted misunderstanding; AI judge scores interaction and register ≥3 of 4.
 
 #### `polite-disagreement` · B2 · phrasing
-- **Situation:** disagreeing without loss of face. **Frame:** agree-then-qualify, *mungkin*, titles.
-- **Register boundary:** direct contradiction of elders avoided [I]. **Mastery:** disagreement role-play rated polite.
+- **Situation:** disagreeing without loss of face, face to face and in comment threads.
+- **Frame:** agree-then-qualify frames, *mungkin*, *rasanya*, titles, *maaf* before a correction.
+- **Register boundary:** direct contradiction of elders is avoided [I]; online the same softening holds in public threads.
+- **Mastery:** a disagreement role-play (≥4 turns) and one public comment reply; AI judge rates both polite and clear ≥3 of 4 (serves `cando.b2.online`).
 
 #### `reformulating` · B2 · phrasing
-- **Situation:** clarifying. **Frame:** *maksud* (meaning) frames, *dengan kata lain*.
-- **Register boundary:** none. **Mastery:** reformulation task.
+- **Situation:** clarifying what you or someone else meant.
+- **Frame:** *maksud* frames, *dengan kata lain*, *iaitu*, *atau lebih tepat*.
+- **Register boundary:** none beyond matching formality.
+- **Mastery:** a reformulation task: three given statements restated two ways each without meaning loss; AI judge scores accuracy ≥3 of 4 on ≥5 of 6.
 
 #### `relaying-detailed-arguments` · B2 · phrasing
-- **Situation:** passing on complex arguments. **Frame:** reporting verbs, nominal style.
-- **Register boundary:** written mediation formal. **Mastery:** accurate relay of a two-sided text.
+- **Situation:** passing on a complex argument to someone who did not read or hear it.
+- **Frame:** reporting verbs (*menyatakan*, *menegaskan*, *mendakwa*), nominal style, *menurut*.
+- **Register boundary:** written mediation is formal; spoken relay may be neutral.
+- **Mastery:** an accurate relay (≥150 words) of a two-sided text: both sides and their main reasons present, no added opinion; AI judge scores mediation and accuracy ≥3 of 4.
 
 #### `structuring-an-argument` · B2 · phrasing
-- **Situation:** speeches, essays. **Frame:** introduce, develop, conclude.
-- **Register boundary:** formal. **Mastery:** structured talk.
+- **Situation:** a short speech or essay.
+- **Frame:** opening (*pertama*, *pada pendapat*), development (*seterusnya*, *di samping itu*), closing (*kesimpulannya*).
+- **Register boundary:** formal; the speech version opens with greetings by title (`genre-conventions` extends this at C2).
+- **Mastery:** a structured talk of ≥2 minutes or an essay of ≥250 words with clear opening, two developed points and a conclusion; AI judge scores structure and coherence ≥3 of 4.
 
 #### `verb-noun-collocations` · B2 · phrasing
-- **Situation:** formal writing. **Frame:** fixed verb–noun pairs (making decisions, taking action).
-- **Register boundary:** formal. **Mastery:** correct collocations in a report; list built from the written profile (§4).
+- **Situation:** formal writing and reports.
+- **Frame:** fixed verb–noun pairs of the *membuat keputusan*, *mengambil tindakan*, *memberi perhatian* type.
+- **Register boundary:** formal; spoken equivalents (*buat*, *ambil*) accepted in speech only.
+- **Mastery:** a report of ≥150 words with ≥5 correct collocations from the written profile (§4); ≥80% of attempted collocations correct.
 
 #### `professional-writing-register` · B2 · register
 - **Situation:** reports, minutes, work emails.
@@ -1165,13 +1225,13 @@ pronunciation for level-up (D8).
 - **Form:** *dengan ini*, *hendaklah*, *tertakluk kepada* [I].
 - **Meaning and use:** notices, contracts, laws.
 - **Typical errors:** reading *hendaklah* as wanting.
-- **Teach and test:** notice and contract reading; mastery = correct obligation reading.
+- **Teach and test:** notice and contract reading; mastery = correct obligation reading, plus productive *hendaklah* and *dengan ini* in one formal notice of ≥80 words scored by the AI judge for accuracy of affixation and voice (serves `cando.c1.grammar`).
 
 #### `ellipsis-in-speech` · C1 · grammar
-- **Form:** dropped subjects, objects, affixes [I].
-- **Meaning and use:** fast conversation; pro-drop is pervasive in speech.
-- **Typical errors:** misidentifying the dropped referent.
-- **Teach and test:** "who did what" listening tasks; mastery = correct recovery.
+- **Form:** dropped objects, affixes and several elements at once in fast conversation [I]. Simple subject drop is A1 recognition (`personal-pronouns`).
+- **Meaning and use:** fast conversation; pro-drop is pervasive in speech, and at C1 the learner must track referents across many turns with several elements missing.
+- **Typical errors:** misidentifying the dropped referent; over-filling pronouns in own speech so it sounds stilted.
+- **Teach and test:** "who did what" listening tasks; mastery = correct recovery on ≥80% of items over two clips, plus natural ellipsis in one extended role-play scored by the AI judge for accuracy (serves `cando.c1.grammar`).
 
 #### `academic-lexicon` · C1 · vocabulary
 - **Scope:** university and specialist vocabulary; DBP terminology. **Size:** ~600; band 5,001–8,000.
@@ -1207,40 +1267,58 @@ pronunciation for level-up (D8).
 - **Card:** feature label with an audio sample.
 
 #### `debate-and-persuasion` · C1 · phrasing
-- **Situation:** debate. **Frame:** rebuttal and floor-holding frames.
-- **Register boundary:** formal; 3R topics excluded from practice. **Mastery:** debate simulation.
+- **Situation:** a structured debate or persuasive talk.
+- **Frame:** rebuttal frames built on *tidak bersetuju* and *hujah* (by label), concession-then-rebut, floor-holding fillers.
+- **Register boundary:** formal; 3R topics (race, religion, royalty) excluded from practice.
+- **Mastery:** a debate simulation with an AI opponent over ≥6 turns: two rebuttals and one held turn; AI judge scores argument, interaction and register ≥3 of 4.
 
 #### `explaining-cultural-references` · C1 · phrasing
-- **Situation:** explaining customs. **Frame:** festivals, open houses, adat.
-- **Register boundary:** respect for all communities. **Mastery:** explanation task.
+- **Situation:** explaining a custom or reference to an outsider.
+- **Frame:** festivals, open houses, *adat*, *kenduri*; explaining-by-comparison frames.
+- **Register boundary:** respect for all communities; never ranking practices.
+- **Mastery:** an explanation task (≥150 words or 2 minutes) of one custom for a named outsider audience; AI judge scores accuracy and mediation ≥3 of 4.
 
 #### `idiomatic-fluency` · C1 · phrasing
-- **Situation:** natural speech. **Frame:** idioms and colloquial phrases.
-- **Register boundary:** match to listener. **Mastery:** natural use rated by the AI judge.
+- **Situation:** natural conversation.
+- **Frame:** high-frequency idioms (`idioms`) and colloquial phrases (`colloquial-malaysian-malay`).
+- **Register boundary:** match the listener: idioms with peers, fewer with officials.
+- **Mastery:** three idioms or colloquial phrases used appropriately in a ≥6-turn role-play; AI judge scores naturalness and register ≥3 of 4.
 
 #### `irony-and-understatement` · C1 · phrasing
-- **Situation:** comedy, social media. **Frame:** intonation plus particles.
-- **Register boundary:** never about faith or royalty. **Mastery:** recognising irony in clips.
+- **Situation:** comedy clips and social media.
+- **Frame:** intonation plus particles (*kan*, *la*), understatement frames.
+- **Register boundary:** never about faith or royalty in practice items.
+- **Mastery:** recognition: ≥80% correct on irony-vs-literal items over two clips; production: one ironic reply in a casual thread rated recognisable by the AI judge.
 
 #### `steering-a-discussion` · C1 · phrasing
-- **Situation:** chairing. **Frame:** open questions, summaries.
-- **Register boundary:** formal. **Mastery:** chairing simulation.
+- **Situation:** chairing a meeting or panel.
+- **Frame:** open questions, interim summaries (*setakat ini*), redirecting (*kembali kepada*).
+- **Register boundary:** formal; seniority respected when cutting in.
+- **Mastery:** a chairing simulation with three AI participants over ≥8 turns: two summaries and one redirect; AI judge scores interaction and register ≥3 of 4.
 
 #### `storytelling-and-anecdote` · C1 · phrasing
-- **Situation:** telling a story with effect. **Frame:** timing, *-nya* exclamations.
-- **Register boundary:** none. **Mastery:** story rated for effect.
+- **Situation:** telling a story with effect.
+- **Frame:** timing, *-nya* exclamations (`nya-exclamations-and-topics`), time clauses, direct speech frames.
+- **Register boundary:** none beyond the audience.
+- **Mastery:** a story of ≥2 minutes; AI judge scores coherence and effect ≥3 of 4 and sequence accuracy ≥3 of 4.
 
 #### `synthesis-of-sources` · C1 · phrasing
-- **Situation:** combining sources. **Frame:** reporting and comparing frames.
-- **Register boundary:** formal. **Mastery:** synthesis text; balanced outlets (brief §3.3).
+- **Situation:** combining several sources into one account.
+- **Frame:** *menurut*, *manakala*, *sebaliknya*, *kedua-dua sumber*.
+- **Register boundary:** formal; balanced outlets (brief §3.3).
+- **Mastery:** a synthesis text of ≥250 words from three sources: each source attributed and one contrast drawn; AI judge scores accuracy and mediation ≥3 of 4.
 
 #### `wordplay-and-humour` · C1 · phrasing
-- **Situation:** comedy, puns, *loghat* jokes. **Frame:** recognition of puns and dialect humour.
-- **Register boundary:** regional speech is never the butt of the joke in Okiri content (brief §6). **Mastery:** explaining a joke.
+- **Situation:** comedy, puns and *loghat* jokes.
+- **Frame:** recognising puns, double meanings and dialect humour.
+- **Register boundary:** regional speech is never the butt of the joke in Okiri content (brief §6).
+- **Mastery:** explaining two jokes in the learner's own words; AI judge scores the explanation accurate ≥3 of 4 on both.
 
 #### `written-cohesion` · C1 · phrasing
-- **Situation:** long texts. **Frame:** reference words *tersebut*, *berkenaan*, *demikian*; connectors.
-- **Register boundary:** formal. **Mastery:** cohesive long text.
+- **Situation:** long texts: reports, essays, feature articles.
+- **Frame:** reference words *tersebut*, *berkenaan*, *demikian*, *hal ini*, the topic *-nya*; paragraph connectors *selain itu*, *oleh itu*, *dengan itu*.
+- **Register boundary:** formal; *tersebut* and *berkenaan* are written-register and sound stiff in speech.
+- **Mastery:** one text of ≥300 words; AI judge scores cohesion and reference accuracy (each ≥3 of 4) with no ambiguous reference; two such texts on different days.
 
 #### `register-switching` · C1 · register
 - **Situation:** moving between formal, neutral and colloquial within one exchange.
@@ -1248,8 +1326,10 @@ pronunciation for level-up (D8).
 - **Register boundary:** the core skill. **Mastery:** register-shift role-play.
 
 #### `online-tone-and-register` · C1 · register
-- **Situation:** online writing. **Frame:** tone markers, mixing, emoji.
-- **Register boundary:** platform norms. **Mastery:** adapted posts for two audiences.
+- **Situation:** posts and replies for different audiences.
+- **Frame:** tone markers, particles, mixing with English, emoji, formal vs casual openings.
+- **Register boundary:** platform norms: a company page vs a friends' group.
+- **Mastery:** two versions of one post (≥60 words each) for two named audiences; AI judge scores register fit ≥3 of 4 on both.
 
 #### `strong-language-awareness` · C1 · register
 - **Situation:** recognising rude and offensive words and their strength.
@@ -1257,14 +1337,16 @@ pronunciation for level-up (D8).
 - **Register boundary:** never produced. **Mastery:** strength ranking in recognition.
 
 #### `literary-and-journalistic-register` · C1 · register
-- **Situation:** literature and journalism. **Frame:** nominal style, literary clitics.
-- **Register boundary:** recognition and analysis. **Mastery:** register identification.
+- **Situation:** literature and journalism.
+- **Frame:** nominal style, literary clitics (`pronoun-clitics-ku-mu`), journalistic reporting verbs.
+- **Register boundary:** recognition and analysis; production only in `genre-conventions`.
+- **Mastery:** register identification: ≥80% correct on passage-labelling items (literary, news, feature, opinion) over two sessions.
 
 #### `royal-language` · C1 · register
 - **Situation:** news and ceremonies about the rulers.
-- **Frame:** *bahasa istana* verbs and nouns (*santap*, *beradu*, *mangkat*, *bersemayam*, *titah*) [I].
-- **Register boundary:** recognition; neutral and respectful; no satire (brief §6).
-- **Mastery:** correct reading in royal news.
+- **Frame:** *bahasa istana* verbs and nouns (*santap*, *beradu*, *mangkat*, *bersemayam*, *titah*) and the pronoun *baginda* for a ruler (also used of the Prophet) [I].
+- **Register boundary:** recognition only; neutral and respectful; no satire (brief §6).
+- **Mastery:** correct reading in royal news: ≥80% on comprehension items over two royal news clips.
 
 #### `jawi-script-recognition` · C1 · register
 - **Situation:** signs, religious texts, Brunei material.
@@ -1276,9 +1358,9 @@ pronunciation for level-up (D8).
 
 #### `classical-malay-reading` · C2 · grammar
 - **Form:** hikayat and court-chronicle syntax and vocabulary [I].
-- **Meaning and use:** reading excerpts with support (public-domain texts, content-sources §7).
+- **Meaning and use:** reading excerpts with support (public-domain texts, content-sources §7). Recognition only (FE-21 exemption).
 - **Typical errors:** modern readings of archaic words.
-- **Teach and test:** glossed excerpts; mastery = gist and key details.
+- **Teach and test:** glossed excerpts; mastery = gist and key details (≥80% over two excerpts).
 
 #### `stylistic-choice` · C2 · grammar
 - **Form:** voice, affix and order choices [I].
@@ -1309,40 +1391,58 @@ pronunciation for level-up (D8).
 - **Card:** accent labels, never caricature.
 
 #### `allusion-and-wordplay` · C2 · phrasing
-- **Situation:** allusions to pantun, films, songs. **Frame:** recognition and explanation.
-- **Register boundary:** none. **Mastery:** explaining an allusion.
+- **Situation:** allusions to pantun, films, songs and proverbs.
+- **Frame:** recognising and explaining an allusion.
+- **Register boundary:** none.
+- **Mastery:** explaining two allusions in clips or texts; AI judge scores accuracy ≥3 of 4 on both.
 
 #### `building-consensus` · C2 · phrasing
-- **Situation:** reaching agreement (*musyawarah*). **Frame:** summarising, proposing compromise.
-- **Register boundary:** formal. **Mastery:** consensus simulation.
+- **Situation:** reaching agreement in a group (*musyawarah*).
+- **Frame:** summarising positions, proposing a compromise, checking agreement.
+- **Register boundary:** formal; no participant shamed; elders consulted first [I].
+- **Mastery:** a consensus simulation with three AI participants holding different positions over ≥8 turns, ending in a stated compromise; AI judge scores mediation and interaction ≥3 of 4.
 
 #### `explaining-how-a-text-works` · C2 · phrasing
-- **Situation:** analysing slant and register. **Frame:** analysis language.
-- **Register boundary:** formal. **Mastery:** text analysis.
+- **Situation:** analysing slant, register and irony in a text.
+- **Frame:** analysis language: *nada*, *laras*, *sindiran*, *berat sebelah*.
+- **Register boundary:** formal; neutral, no political verdicts.
+- **Mastery:** a text analysis of ≥250 words naming two features of slant or register with evidence; AI judge scores accuracy and mediation ≥3 of 4.
 
 #### `fine-modification` · C2 · phrasing
-- **Situation:** precise qualification. **Frame:** hedges, quantifiers, adverbs.
-- **Register boundary:** none. **Mastery:** precise statements.
+- **Situation:** precise qualification of a claim in speech.
+- **Frame:** hedges, quantifiers (*sebahagian besar*, *hampir semua*), degree adverbs, restrictive *hanya*/*cuma*.
+- **Register boundary:** none beyond formality.
+- **Mastery:** a spoken explanation of ≥2 minutes in which ≥4 claims are qualified precisely; AI judge scores precision and range ≥3 of 4 (serves `cando.c2.speaking`, with `self-repair-and-restructuring`).
 
 #### `genre-conventions` · C2 · phrasing
-- **Situation:** speeches, reviews, letters. **Frame:** genre openings and closings, including the formal speech opening that lists dignitaries by title [I].
-- **Register boundary:** genre-specific. **Mastery:** genre-appropriate texts.
+- **Situation:** speeches, reviews, formal letters.
+- **Frame:** genre openings and closings, including the formal speech opening that lists dignitaries by title [I].
+- **Register boundary:** genre-specific.
+- **Mastery:** two texts in different genres (≥200 words each) with correct opening and closing conventions; AI judge scores genre fit ≥3 of 4.
 
 #### `managing-online-friction` · C2 · phrasing
-- **Situation:** heated threads. **Frame:** de-escalation.
-- **Register boundary:** 3R excluded from practice. **Mastery:** de-escalation thread.
+- **Situation:** a heated thread.
+- **Frame:** de-escalation: acknowledging, apologising for misunderstanding, moving to a private channel.
+- **Register boundary:** 3R excluded from practice.
+- **Mastery:** a simulated heated thread over ≥4 replies: tension reduced without conceding facts; AI judge scores tact and clarity ≥3 of 4.
 
 #### `self-repair-and-restructuring` · C2 · phrasing
-- **Situation:** smooth repair. **Frame:** restarts, reformulation.
-- **Register boundary:** none. **Mastery:** fluent repair in speaking.
+- **Situation:** repair while speaking.
+- **Frame:** restarts, *maksud* frames, *atau lebih tepat*, restructuring around a missing word.
+- **Register boundary:** none.
+- **Mastery:** a ≥3-minute spoken task with ≥2 smooth repairs; AI judge scores fluency and precision ≥3 of 4 (serves `cando.c2.speaking` with `fine-modification`).
 
 #### `social-meaning-of-variation` · C2 · register
-- **Situation:** what dialect, mixing and standard signal. **Frame:** analysis.
-- **Register boundary:** no ranking of varieties. **Mastery:** explanation task.
+- **Situation:** what dialect, mixing and the standard signal.
+- **Frame:** analysis of who uses which form, where and why.
+- **Register boundary:** no ranking of varieties or communities.
+- **Mastery:** an explanation task (≥200 words) on two clips with different varieties; AI judge scores accuracy and neutrality ≥3 of 4.
 
 #### `institutional-and-diplomatic-register` · C2 · register
-- **Situation:** institutions, ceremonies, diplomacy. **Frame:** formal openings, titles, royal language.
-- **Register boundary:** formal. **Mastery:** ceremonial text.
+- **Situation:** institutions, ceremonies, diplomacy.
+- **Frame:** formal openings, titles in full, royal language (`royal-language`), *dengan hormatnya*-type letter frames.
+- **Register boundary:** formal; every title in its correct form.
+- **Mastery:** one ceremonial text (speech opening or official letter, ≥200 words) with titles in correct form; AI judge scores register ≥3 of 4 with no title error.
 
 #### `cross-cultural-mediation` · C2 · register
 - **Situation:** mediating between Malaysia's communities and between Malaysia and Indonesia.
@@ -1374,8 +1474,8 @@ pronunciation for level-up (D8).
   reduction familiar.
 - **fr:** *h* pronounced; tapped *r*; word-initial *ng*; phrase-final prominence positive.
 
-**Connected speech:** spoken contractions (`connected-speech-reductions`), dropped *h* between
-vowels (`h-sound`), dropped *meN-* (`verbs-as-whole-words`), reduced final diphthongs, glides
+**Connected speech:** spoken contractions (`connected-speech-reductions`), weak or dropped *h*
+between unlike vowels and word-initially, while *h* between like vowels stays (`h-sound`), dropped *meN-* (`verbs-as-whole-words`), reduced final diphthongs, glides
 between unlike vowels (`vowel-sequences`). All recognition first; production accepted either way.
 
 **Intonation:** final rise for yes/no questions without a question word (`question-intonation`);
@@ -1423,13 +1523,22 @@ audio where the spoken and written forms differ; no IPA by default *(judgement)*
 - **Variety check [V computed]:** Malaysian forms dominate: *kerana* rank 88 vs Indonesian
   *karena* 584; *bahawa* 154 vs *bahwa* 714; *boleh* 19 vs *bisa* 231; *kereta* 185 vs *mobil*
   2,101; *pejabat* 595 vs *kantor* 4,468; *nggak* 4,856. Leakage is real but small.
-- **Register check [V computed]:** subtitles are written translations, so spoken forms are
-  under-counted: *tak* 9 vs *tidak* 12 is plausible, but *kat* 517 (vs *di* 8), *je* 908 and
-  *nak* 35 vs *mahu* 63 suggest a written bias; and *aku* (3), *kau* (6), *awak* (5) are
-  over-ranked by film dialogue. Ranks for pronouns, particles and spoken forms are therefore
+- **Register check [V computed, resolver re-run 9 Dec 2026 on `ms_full.txt`]:** subtitles are
+  written translations, so some spoken forms are under-counted: *kat* 517 vs *di* 8 and *je* 908
+  vs *sahaja* 295 (and *saja* 58) suggest a written bias; but *tak* 9 vs *tidak* 12, *dah* 42 vs
+  *sudah* 45 and *nak* 35 vs *hendak* 1,051 do not (*mahu*, 63, is a separate neutral verb, not
+  *nak*'s written pair). The spoken plurals are low (*korang* 1,129, *diorang* 3,662,
+  *kitorang* 8,183), as are *beliau* 276 and *baginda* 5,184; *aku* (3), *kau* (6), *awak* (5)
+  are over-ranked by film dialogue. Ranks for pronouns, particles and spoken forms are therefore
   **pinned by hand** (4.5) rather than taken from the list *(judgement)*.
-- **Why this source** *(judgement)*: it is the only Malay list whose licence was confirmed at the
-  source today; it is spoken-like (dialogue), large enough (11M tokens) for 12,000 ranks, and
+- **Status:** the **interim** primary ranking source. The readiness brief (`docs/languages/ms.md`
+  §2.1) makes pool captions primary once they reach ≥2M running words and lists OpenSubtitles as
+  a down-weighted volume source; FrequencyWords holds the primary slot only until then (map §3
+  "Interim"). The brief itself is outside this session's files and still needs the same note
+  (§5).
+- **Why this source** *(judgement)*: it is the only lemma-scale Malay list whose licence was
+  confirmed at the source today (wordfreq's CC BY-SA was confirmed too, but it is frozen and
+  used only as a cross-check); it is spoken-like (dialogue), large enough (11M tokens) for 12,000 ranks, and
   its licence is the same as the one already analysed for French
   (`vocabulary-frequency-plan.md` §1.2).
 
@@ -1495,11 +1604,11 @@ audio where the spoken and written forms differ; no IPA by default *(judgement)*
 
 | Level | Cumulative lemmas | Rank band (after 4.4) | Hand-pinned regardless of rank |
 |---|---|---|---|
-| A1 | ~1,000 | 1–1,000 | numbers and classifiers, pronouns and address titles, spoken forms and particles (*lah*, *kan*, *pun*, *je*, *kot*, *ke*), greetings and religious formulas, days and months |
-| A2 | ~2,000 | 1,001–2,000 | festival words (`festivals-and-religion-vocab`), measure words, transport and money words |
+| A1 | ~1,000 | 1–1,000 | numbers and classifiers, pronouns and address titles (incl. spoken plurals *korang*, *kitorang*, *diorang*, recognition), spoken forms and particles (*lah*, *kan*, *pun*, *je*, *kot*, *ke*, *tak payah*), greetings and religious formulas, days and months |
+| A2 | ~2,000 | 1,001–2,000 | festival words (`festivals-and-religion-vocab`), measure words, transport and money words, *beliau* (recognition) |
 | B1 | ~3,000 | 2,001–3,000 | kin titles (`birth-order-kin-titles`), admin words |
 | B2 | ~5,000 | 3,001–5,000 | news and institution words, checked against a written profile once one is cleared |
-| C1 | ~8,000+ | 5,001–8,000 | royal language, legal formulas, *peribahasa* |
+| C1 | ~8,000+ | 5,001–8,000 | royal language (incl. *baginda*), legal formulas, *peribahasa* |
 | C2 | ~12,000+ | 8,001–12,000+ | literary and classical items |
 
 These are planning numbers, not research findings (map §3). Form coverage above (78.4% at 1,000
@@ -1510,7 +1619,11 @@ forms) is for word forms; lemma coverage after merging will be higher for the sa
 Following `vocabulary-frequency-plan.md` §1.2 (CC BY-SA 4.0 analysis, verified there for
 Lexique; the same licence applies here):
 - **Server-only use** (Supabase `word_frequency`, ranks used to order teaching): nothing is
-  shared, so share-alike is not triggered; attribution kept as good practice.
+  shared, so share-alike is not triggered; attribution kept as good practice. Confidence, as in
+  `vocabulary-frequency-plan.md` §1.2: **high** for copyright, **medium** for the EU *sui
+  generis* database right if clients eventually receive ranks for thousands of lemmas through
+  per-clip payloads ("insubstantial portions add up"). Keep per-clip payloads to band labels,
+  not ranks, until the lawyer question below is answered.
 - **A rank table bundled in the app** (lemma, rank, band, form-to-lemma map): that file, and only
   that file, is released under CC BY-SA 4.0, crediting Hermit Dave's FrequencyWords and
   OpenSubtitles/OPUS (link to opensubtitles.org; cite Lison and Tiedemann 2016), saying it was
@@ -1529,7 +1642,7 @@ Lexique; the same licence applies here):
 ## §5 Open questions and owner decisions
 
 1. **No human review.** Every form, rule and placement here is AI-authored [I]; the reviews file
-   will add two independent AI passes. Nothing here has been checked by a Malay speaker, and no
+   holds two independent AI passes. Nothing here has been checked by a Malay speaker, and no
    such check is promised.
 2. **Spoken-form ratio:** the subtitle list under-counts spoken forms (4.1). Decide whether the
    A1 spoken-first policy waits for pool-caption counts or proceeds on the hand pins.
@@ -1538,9 +1651,12 @@ Lexique; the same licence applies here):
 4. **Leipzig:** not cleared today (bot check, 404s). Needed for the written profile at B2+.
 5. **New concepts' rules to verify against DBP sources:** `compound-words` (the joined list),
    `prepositions-pada-kepada-daripada` (the strict written rule), `written-focus-particles`
-   (joined *pun* list), `large-numbers-and-figures` (decimal separator), the non-standard status
-   of relative *di mana* (`yang-relative-clauses`).
-6. **`verb-chains` re-level B2 → A2:** confirm with the course-order check in map §6.3.
+   (joined *pun* list), the non-standard status of relative *di mana* (`yang-relative-clauses`).
+   `large-numbers-and-figures`: the decimal point is now stated (reviews A8); DBP and news
+   practice is a confirmation check only.
+6. **`verb-chains` re-level B2 → A2**, and the placements of `di-passive` (A2), `object-focus`
+   (B1), `kena-passive` (B1) and `formal-copulas` (B2): check against the BIPA 1–7 standard and
+   the *Bahasa Melayu Komunikasi* syllabi named in map §6.3; neither was read today.
 7. **`interjections-and-reactions`:** which reaction words are community-marked and whether
    learners should produce them (recognition first for now).
 8. **`festivals-and-religion-vocab` and `everyday-religious-formulas`:** guidance for non-Muslim
@@ -1551,6 +1667,13 @@ Lexique; the same licence applies here):
 10. **id.md alignment:** `id.md` shares ids with this map; the 19 additions here have no
     Indonesian counterparts yet (several would fit Indonesian too: `location-nouns`,
     `indefinites-and-negative-scope`, `compound-words`, `loan-affixes`).
+11. **Brief not reconciled:** `docs/languages/ms.md` §2.1 still lists OpenSubtitles as a
+    down-weighted volume source and §2.2 step 2 still asks for a native reviewer for the pair
+    table. Both need the brief's owner (outside this session's files): label FrequencyWords as
+    the interim primary source and replace the native-review step with two AI reviewers plus a
+    logged open item.
+12. **Adversative `kena-passive` at B1:** kept at B1 with recognition flagged at A1 in
+    `modal-words-nak-boleh-kena`; re-levelling to A2 is open (reviews A15).
 
 ---
 

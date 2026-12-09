@@ -31,6 +31,30 @@ No id was renamed or removed. **25 concepts added** (201 → 226):
   morphemes, endings, function words or citation forms only (`can-do.md` §3). Every form
   remains [I]. All new rows are [I], and their levels are *(judgement)*.
 
+**Resolver revision (9 Dec 2026, session 8).** Two AI reviewers checked the map and notes;
+the resolution is in `docs/curriculum/reviews/hi.md`. No id renamed, removed or re-levelled;
+still 226 concepts.
+- **Re-described** (map row and implementation line): `script-nasal-marks` (the standard
+  dot for nasal vowels with above-headline vowel signs, CHD §3.6.2.5 read today),
+  `script-schwa-deletion` (final a kept after some clusters and in monosyllables),
+  `oblique-case` (invariant -आ kin and Sanskrit-derived nouns), `script-varga-grid`,
+  `script-common-conjuncts` and `script-matras` (letters whose Hindi value differs from the
+  grid; breathy sonorants; ृ as a tenth sign), `future-ga` (all endings),
+  `copula-hona-present` (scope of the dropped है), `ergative-edge-cases` (three groups),
+  `pronouns-hi` (हम for I is regional), `hinglish-everyday-register` (one spoken base with
+  Urdu), `indefinites-koi-kuch` and `ne-vaala-agent` (earlier chunk or recognition notes),
+  `past-intransitive` and `simple-online-posts` (मैंने + fixed perfectives as A1 chunks; form
+  filling), `relaying-simple-information` (inviting others to contribute), `everyday-vocab`
+  (और, लेकिन, या), `present-habitual` (frequency words; negative with or without the
+  auxiliary), `family-vocab` (oblique-invariant kin terms).
+- **Prerequisites added:** `directions-vocab` ← `imperatives-three-levels`,
+  `possessive-ka-ke-ki`; `reported-speech-ki` ← `ergative-ne`; `comparison-se-zyada` ←
+  `core-postpositions-hi`; `participles-hua-te-hue` ← `past-intransitive`;
+  `script-confusable-letters` and `script-nuqta-letters` ← `script-varga-grid`.
+- **Recognition-only list** extended to match the notes; a grading rule for negated present
+  tenses added; the CHD title corrected to *evam*; four free noun phrases in "Example forms"
+  replaced by labels.
+
 **Launch level.** The owner decided on 8 December 2026 that every launch language ships at
 full launch level, with no beta label; Hindi is in the second non-Latin group, with Greek
 (`redesign-pass3-notes.md`, "Non-Latin languages added"). Hindi is also one of Okiri's six
@@ -43,8 +67,10 @@ the product. The speech stack and engine work are in `docs/languages/hi.md`.
 - **[I]** from my own knowledge, not checked here.
 - *(judgement)* marks a placement or design decision that is mine.
 - **Every Hindi example form in this file is [I]** and needs verification. Forms are kept
-  minimal: single words, postpositions, endings and two- or three-word chunks; there are no
-  invented example dialogues.
+  minimal: single words, postpositions, endings, labels and fixed formulae; there are no
+  invented example dialogues. Fixed formulae and compound postpositions (सत श्री अकाल, है ना,
+  के बारे में, पता नहीं) count as citation forms; free noun phrases were replaced by labels on
+  9 Dec 2026.
 
 ---
 
@@ -56,7 +82,9 @@ national TV, Bollywood dialogue and most Hindi YouTube creators [I]. Okiri teach
 natives produce:
 - spoken ये and वो for both numbers (`demonstratives-hi`);
 - हम used for I in some regions and registers, recognised (`pronouns-hi`);
-- है dropped after नहीं in casual speech (`copula-hona-present`);
+- the auxiliary है/हैं often dropped after नहीं in negated present tenses (`present-habitual`,
+  `negation-nahin-na-mat`; both forms accepted), and the copula only in fixed chunks such as
+  पता नहीं (`copula-hona-present`);
 - -के for -कर (`conjunctive-kar`), पर for लेकिन (`everyday-connectors`).
 
 **Vocabulary from every layer is normal Hindi.** Everyday Hindi draws on inherited words,
@@ -75,13 +103,17 @@ register choice (`register-doublets`, B1). No layer is presented as foreign or i
   (`literary-hindi-recognition`).
 
 **Orthography: Devanagari in the Central Hindi Directorate standard.** The Directorate
-(केंद्रीय हिंदी निदेशालय) publishes *Devanagari lipi tatha Hindi vartani ka manakikaran*
+(केंद्रीय हिंदी निदेशालय) publishes *Devanagari lipi evam Hindi vartani ka manakikaran*
 (standardisation of the Devanagari script and Hindi spelling), revised edition 2024, free on
-chd.education.gov.in [V, secondary]. What it means for Okiri [I]:
+chd.education.gov.in [V: title page and §3.6.2 read 9 Dec 2026 by the resolver; the rest not
+read in full]. What it means for Okiri [I]:
 - **Nasals:** the Directorate allows the anusvara dot for a nasal consonant before a
   consonant (हिंदी, not हिन्दी); Okiri writes the dot and accepts the half-letter spelling.
   Chandrabindu is written where the standard requires it (हाँ), and the dot alone (हां) is
-  accepted in answers, because print and chat use it widely.
+  accepted in answers, because print and chat use it widely. Where a vowel sign rises above
+  the headline, the standard itself writes the dot for a nasal vowel (में, हैं, नहीं), "to save
+  space" (CHD §3.6.2.5 (ख) [V, read 9 Dec 2026]); a chandrabindu there is flagged as
+  non-standard but not failed.
 - **Nuqta:** Okiri writes ज़ and फ़ in words where careful speakers say them and accepts answers
   without the dot (`script-nuqta-letters`); ड़ and ढ़ are required, because they are native
   sounds.
@@ -133,6 +165,12 @@ school syllabi are for native speakers. The ordering rests on:
   *International Journal of the Sociology of Language* 16, on Hindi-English mixing [I].
 - **CHD standard:** the Central Hindi Directorate spelling standard above [V, secondary].
 - **US university Hindi programmes** and the ACTFL guidelines, for the A1–B1 order [I].
+- **Learner-curriculum references to check per band** (named by reviewer A, none opened yet,
+  all [I]): the Kendriya Hindi Sansthan (Agra) foreign-learner course levels for A1–B1; the US
+  Hindi-Urdu Flagship and STARTALK Hindi curricula for A1–B2. Until one is opened, every
+  placement is one AI judgement checked by two AI reviewers. `indefinites-koi-kuch` (A1
+  chunks) and `ne-vaala-agent` (about-to recognised from A2) carry recognition notes instead
+  of a re-level.
 - **CEFR:** the shared communicative ids of `can-do.md` §2.
 
 ---
@@ -199,19 +237,19 @@ high-frequency words.
 
 | Id | Category | What it covers | Example forms | Prerequisites | Source |
 |---|---|---|---|---|---|
-| `sov-and-postpositions` | grammar | The verb comes last and relation words follow the noun (postpositions), the reverse of English prepositions | घर में [I] | — | McGregor [I]; Snell & Weightman [I] |
+| `sov-and-postpositions` | grammar | The verb comes last and relation words follow the noun (postpositions), the reverse of English prepositions | में, पर, को after the noun [I] | — | McGregor [I]; Snell & Weightman [I] |
 | `noun-gender-hi` | grammar | Every noun is masculine or feminine; masculine -आ nouns and feminine -ई nouns as the guide, with frequent exceptions | लड़का, लड़की [I] | — | McGregor [I] |
 | `plurals-direct` | grammar | Direct-case plurals: -आ to -ए, feminine -एँ and -इयाँ, and nouns that do not change | लड़के, किताबें [I] | `noun-gender-hi` | McGregor [I] |
-| `oblique-case` | grammar | A noun before a postposition changes form: masculine -आ to -ए, plurals to -ओं; taught first with the most frequent nouns | लड़के को, घरों में [I] | `plurals-direct`, `sov-and-postpositions` | McGregor [I]; Snell & Weightman [I] |
-| `pronouns-hi` | grammar | मैं, हम (often used for I in speech), तू, तुम, आप, यह/ये, वह/वो, and their oblique and object forms (मुझे, तुम्हें, उसे) | मुझे, उसे [I] | `sov-and-postpositions` | McGregor [I] |
-| `copula-hona-present` | grammar | The present forms हूँ, है, हो, हैं, and है dropped after नहीं in casual speech | हूँ, है, हो, हैं [I] | `pronouns-hi` | McGregor [I] |
-| `possessive-ka-ke-ki` | grammar | The possessive postposition agrees with the thing owned, as do मेरा, तुम्हारा, आपका and their forms | मेरा घर, मेरी किताब [I] | `noun-gender-hi`, `oblique-case` | McGregor [I] |
+| `oblique-case` | grammar | A noun before a postposition changes form: masculine -आ to -ए (except kinship and Sanskrit-derived -आ nouns such as पिता, चाचा, which do not change in the singular), plurals to -ओं; taught first with the most frequent nouns | -ए + को, -ओं + में (labels) [I] | `plurals-direct`, `sov-and-postpositions` | McGregor [I]; Snell & Weightman [I] |
+| `pronouns-hi` | grammar | मैं, हम (we; also I in some regions and styles, recognised), तू, तुम, आप, यह/ये, वह/वो, and their oblique and object forms (मुझे, तुम्हें, उसे) | मुझे, उसे [I] | `sov-and-postpositions` | McGregor [I] |
+| `copula-hona-present` | grammar | The present forms हूँ, है, हो, हैं; in negated present tenses the auxiliary है/हैं is often dropped after नहीं, and the copula itself only in fixed chunks (पता नहीं) | हूँ, है, हो, हैं [I] | `pronouns-hi` | McGregor [I] |
+| `possessive-ka-ke-ki` | grammar | The possessive postposition agrees with the thing owned, as do मेरा, तुम्हारा, आपका and their forms | मेरा, मेरी, का/के/की [I] | `noun-gender-hi`, `oblique-case` | McGregor [I] |
 | `adjective-agreement-hi` | grammar | Adjectives ending in -आ agree in gender, number and case; other adjectives do not change | अच्छा/अच्छी, सुंदर [I] | `noun-gender-hi` | McGregor [I] |
 | `demonstratives-hi` | grammar | यह/ये and वह/वो (the spoken forms ये and वो for both numbers), इस/उस before postpositions, यहाँ and वहाँ | ये, वो, इस, उस [I] | `pronouns-hi` | McGregor [I] |
-| `present-habitual` | grammar | Verb stem + -ता/-ती/-ते + होना for what you usually do; the participle agrees with the subject | -ता, -ती, -ते [I] | `copula-hona-present`, `adjective-agreement-hi` | McGregor [I]; Snell & Weightman [I] |
+| `present-habitual` | grammar | Verb stem + -ता/-ती/-ते + होना for what you usually do; the participle agrees with the subject; frequency words हमेशा, अक्सर, कभी-कभी, रोज़; in the negative the auxiliary may be kept or dropped | -ता, -ती, -ते [I] | `copula-hona-present`, `adjective-agreement-hi` | McGregor [I]; Snell & Weightman [I] |
 | `present-progressive` | grammar | Stem + रहा/रही/रहे + होना for what is happening now | रहा, रही, रहे [I] | `present-habitual` | McGregor [I] |
-| `future-ga` | grammar | The future endings -ऊँगा, -एगा, -एँगे with gender agreement | -ऊँगा, -एगा, -एँगे [I] | `present-habitual` | McGregor [I] |
-| `past-intransitive` | grammar | The perfective of intransitive verbs agreeing with the subject (गया, आया, हुआ); the ने construction waits for A2 | गया, गई, आया, आई [I] | `present-habitual` | McGregor [I]; placement (judgement) |
+| `future-ga` | grammar | The future: subjunctive ending + -गा/-गे/-गी (-ऊँगा, -एगा, -ओगे, -एँगे; feminine -ऊँगी … -एँगी); irregular होगा, लूँगा, दूँगा | -ऊँगा, -ओगे, -एँगी [I] | `present-habitual` | McGregor [I] |
+| `past-intransitive` | grammar | The perfective of intransitive verbs agreeing with the subject (गया, आया, हुआ); the ने construction waits for A2, but first-person मैंने with a handful of fixed perfectives is taught as an A1 chunk | गया, गई, आया, आई [I] | `present-habitual` | McGregor [I]; placement (judgement) |
 | `negation-nahin-na-mat` | grammar | नहीं for statements, मत for don't, न in the subjunctive and in tags | नहीं, मत, न [I] | `present-habitual` | McGregor [I] |
 | `yes-no-questions-kya` | grammar | Statement order with क्या at the start, or no marker at all with a rising tone | क्या [I] | `copula-hona-present` | McGregor [I] |
 | `question-words-hi` | grammar | क्या, कौन, कहाँ, कब, क्यों, कैसे, कितना (agreeing) and कौन-सा, placed before the verb rather than at the front | कितना, कितने, कितनी [I] | `yes-no-questions-kya` | McGregor [I] |
@@ -223,10 +261,10 @@ high-frequency words.
 | `copula-past-tha` | grammar | The past copula था, थी, थे, थीं agreeing in gender and number, for was, were and there was; it is also the past auxiliary of the later past tenses | था, थी, थे, थीं [I] | `copula-hona-present` | McGregor [I] |
 | `core-postpositions-hi` | grammar | The simple postpositions में (in), पर (on, at; spoken पे), से (from, with, by, than), तक (up to, until) and को (to, for, and the object marker), each after the oblique form | में, पर, से, तक, को [I] | `oblique-case` | McGregor [I]; Snell & Weightman [I] |
 | `skills-with-aana` | grammar | Knowing how to do something or knowing a language takes the person with को and the verb आना agreeing with the skill, against सकना for being able on one occasion | आना, आता, आती [I] | `dative-subjects-mujhe` | McGregor [I] |
-| `everyday-vocab` | vocabulary | Core high-frequency words for people, objects and daily life, including the English words natives use | — | — | CEFR; frequency list (§ Vocabulary targets) |
+| `everyday-vocab` | vocabulary | Core high-frequency words for people, objects and daily life, including the English words natives use, and the connectors और, लेकिन and या | — | — | CEFR; frequency list (§ Vocabulary targets) |
 | `numbers-1-to-100` | vocabulary | Hindi numbers are irregular to 100 and each must be learnt; in everyday city speech English numbers are common for prices, times and phone numbers, and both are accepted | पच्चीस, उनतालीस [I] | — | McGregor [I] |
-| `numbers-time` | vocabulary | Prices in rupees, telling the time with बजे, साढ़े, सवा and पौने, and dates | साढ़े तीन बजे [I] | `numbers-1-to-100` | McGregor [I] |
-| `family-vocab` | vocabulary | Family words, which distinguish mother's and father's side and age (चाचा, मामा, दादी, नानी) | मामा, चाचा [I] | — | McGregor [I] |
+| `numbers-time` | vocabulary | Prices in rupees, telling the time with बजे, साढ़े, सवा and पौने, and dates | साढ़े, सवा, पौने, बजे [I] | `numbers-1-to-100` | McGregor [I] |
+| `family-vocab` | vocabulary | Family words, which distinguish mother's and father's side and age (चाचा, मामा, दादी, नानी); -आ kin terms do not change in the oblique singular | मामा, चाचा [I] | — | McGregor [I] |
 | `food-drink-vocab` | vocabulary | Common foods, drinks and meals, including vegetarian defaults | रोटी, दाल, चाय [I] | — | CEFR (shared id) |
 | `home-vocab` | vocabulary | Rooms, furniture and everyday objects | कमरा, घर [I] | — | CEFR (shared id) |
 | `colors-vocab` | vocabulary | Colour words and their agreement | लाल, नीला/नीली [I] | `adjective-agreement-hi` | CEFR (shared id) |
@@ -234,22 +272,22 @@ high-frequency words.
 | `clothing-vocab` | vocabulary | Everyday clothes, Indian and Western | कुर्ता, कमीज़ [I] | — | CEFR (shared id) |
 | `weather-vocab` | vocabulary | Heat, rain, cold and the monsoon | गर्मी, बारिश [I] | — | CEFR (shared id) |
 | `places-town-vocab` | vocabulary | The market, shop, station, hospital, temple and other public places | बाज़ार, दुकान [I] | — | CEFR (shared id) |
-| `directions-vocab` | vocabulary | Left, right, straight, near and far with compound postpositions | बाएँ, सीधे, के पास [I] | `places-town-vocab`, `sov-and-postpositions` | CEFR (shared id) |
+| `directions-vocab` | vocabulary | Left, right, straight, near and far with compound postpositions | बाएँ, सीधे, के पास [I] | `places-town-vocab`, `sov-and-postpositions`, `imperatives-three-levels`, `possessive-ka-ke-ki` | CEFR (shared id) |
 | `jobs-vocab` | vocabulary | Common jobs, many said in English | डॉक्टर, टीचर, दुकानदार [I] | — | CEFR (shared id) |
 | `days-months-seasons` | vocabulary | Days of the week, the Gregorian months used in daily life, and the Indian seasons | सोमवार [I] | `numbers-time` | CEFR (shared id) |
 | `common-adjectives` | vocabulary | Frequent describing words and their opposites | बड़ा, छोटा [I] | `adjective-agreement-hi` | CEFR; frequency list |
 | `common-verbs` | vocabulary | The most frequent verbs, learnt as infinitives | करना, होना, जाना [I] | `present-habitual` | CEFR; frequency list |
 | `script-devanagari-basics` | pronunciation | Devanagari is written left to right under a headline (shirorekha); each consonant letter carries an inherent a, vowel signs change it, there are no capital letters, and the danda (।) ends a sentence | क = ka, कि = ki [I] | — | CHD standard [V, secondary]; Snell & Weightman [I] |
 | `script-vowel-letters` | pronunciation | The vowel letters used at the start of a syllable, taught in short and long pairs; ऋ recognised only | अ आ इ ई उ ऊ ए ऐ ओ औ [I] | `script-devanagari-basics` | CHD standard [V, secondary] |
-| `script-matras` | pronunciation | The vowel signs that attach to a consonant above, below, before or after it; ि is written before the consonant but said after it | का कि की कु कू के कै को कौ [I] | `script-vowel-letters` | CHD standard [V, secondary]; Snell & Weightman [I] |
+| `script-matras` | pronunciation | The vowel signs that attach to a consonant above, below, before or after it; ि is written before the consonant but said after it; ृ (said ri) is a tenth, less frequent sign, taught for recognition | का कि की कु कू के कै को कौ [I] | `script-vowel-letters` | CHD standard [V, secondary]; Snell & Weightman [I] |
 | `script-consonants-core` | pronunciation | The most frequent consonants first (क र न म ह स त ल ज प ब य व द ग), then the rest; each learnt with a real word | क र न म ह स [I] | `script-devanagari-basics` | Letter frequency (judgement); CHD standard [V, secondary] |
-| `script-varga-grid` | pronunciation | The traditional grid that orders consonants by place of articulation and by voicing and aspiration; it maps the sound system onto the letters | क ख ग घ ङ / च छ ज झ ञ [I] | `script-consonants-core` | CHD standard [V, secondary] |
-| `script-confusable-letters` | pronunciation | Look-alike letters (घ/ध, ब/व, म/भ, प/ष/य, ख read as र+व, ड/ड़) and sound-alike sets (dental against retroflex, aspirated against plain, short against long vowels) in minimal pairs | घ/ध, ख/रव [I] | `script-consonants-core`, `script-matras` | Confusability sets (judgement) |
-| `script-schwa-deletion` | pronunciation | The inherent a is not said at the end of a word and drops in the middle of many words, so spelling shows more syllables than speech | कमल [kamal], समझना [samajhnā] [I] | `script-matras` | Ohala 1983 [I]; McGregor [I] |
-| `script-nasal-marks` | pronunciation | The dot (anusvara) for a nasal consonant or nasal vowel and the moon-dot (chandrabindu) for a nasal vowel; everyday print often uses the dot for both | हिंदी, हाँ / हां [I] | `script-matras` | CHD standard [V, secondary] |
-| `script-common-conjuncts` | pronunciation | Consonant clusters written with half forms and joined shapes, and the virama; only the most frequent clusters at A1 | क्या, स्त, प्र, त्र, क्ष, ज्ञ [I] | `script-consonants-core`, `script-schwa-deletion` | CHD standard [V, secondary] |
+| `script-varga-grid` | pronunciation | The traditional grid that orders consonants by place of articulation and by voicing and aspiration; it maps most of the sound system onto the letters, but some Hindi values differ from the grid (ष is said like श, ण often like न, ङ and ञ only before a stop of their row) | क ख ग घ ङ / च छ ज झ ञ [I] | `script-consonants-core` | CHD standard [V, secondary] |
+| `script-confusable-letters` | pronunciation | Look-alike letters (घ/ध, ब/व, म/भ, प/ष/य, ख read as र+व, ड/ड़) and sound-alike sets (dental against retroflex, aspirated against plain, short against long vowels) in minimal pairs | घ/ध, ख/रव [I] | `script-consonants-core`, `script-matras`, `script-varga-grid` | Confusability sets (judgement) |
+| `script-schwa-deletion` | pronunciation | The inherent a is usually not said at the end of a word (it is kept after some final clusters such as -त्र and -क्य, and in monosyllables) and drops in the middle of many words, so spelling shows more syllables than speech | कमल [kamal], समझना [samajhnā] [I] | `script-matras` | Ohala 1983 [I]; McGregor [I] |
+| `script-nasal-marks` | pronunciation | The dot (anusvara) for a nasal consonant before a consonant and for a nasal vowel whose vowel sign rises above the headline (में, हैं); the moon-dot (chandrabindu) for other nasal vowels (हाँ); much print also uses the dot where chandrabindu is standard | हिंदी, हाँ / हां [I] | `script-matras` | CHD standard [V, secondary] |
+| `script-common-conjuncts` | pronunciation | Consonant clusters written with half forms and joined shapes, and the virama; only the most frequent clusters at A1, including क्ष (said kʃ) and ज्ञ (said gy), and म्ह, न्ह, ल्ह, each read as one breathy sound | क्या, स्त, प्र, त्र, क्ष, ज्ञ [I] | `script-consonants-core`, `script-schwa-deletion` | CHD standard [V, secondary] |
 | `script-r-forms` | pronunciation | R before a consonant as a hook on top (reph), r after a consonant as a stroke below (rakar), and the special shapes of रु and रू | धर्म, प्रेम, रुपया [I] | `script-common-conjuncts` | CHD standard [V, secondary] |
-| `script-nuqta-letters` | pronunciation | The flaps ड़ and ढ़ (native and frequent), and the dotted letters for sounds from Persian, Arabic and English (क़ ख़ ग़ ज़ फ़), which many speakers and writers do not distinguish | पढ़ना, ज़रूर / जरूर [I] | `script-consonants-core` | CHD standard [V, secondary] |
+| `script-nuqta-letters` | pronunciation | The flaps ड़ and ढ़ (native and frequent), and the dotted letters for sounds from Persian, Arabic and English (क़ ख़ ग़ ज़ फ़), which many speakers and writers do not distinguish | पढ़ना, ज़रूर / जरूर [I] | `script-consonants-core`, `script-varga-grid` | CHD standard [V, secondary] |
 | `script-handwriting-strokes` | pronunciation | Stroke order and direction for the letters and matras, with the headline drawn last; practised by finger tracing | — | `script-consonants-core`, `script-matras` | School primers [I] |
 | `script-keyboard-input` | pronunciation | Typing Devanagari with a phonetic transliteration keyboard or the Devanagari keyboard; romanised typing accepted where natives use it | — | `script-matras` | iOS Hindi keyboards [I] |
 | `script-reading-fluency` | pronunciation | Decoding words, signs, menus and captions at speed without the romanisation layer; the checkpoint where reading aids switch off by default | — | `script-confusable-letters`, `script-schwa-deletion`, `script-common-conjuncts` | Okiri script gate (judgement) |
@@ -263,12 +301,12 @@ high-frequency words.
 | `introducing-yourself` | phrasing | Name, where you are from, what you do, and the set questions people ask early (family, marriage, where you live) | — | `copula-hona-present`, `greetings-politeness` | CEFR (shared id) |
 | `likes-and-dislikes` | phrasing | पसंद होना and अच्छा लगना with मुझे, and agreeing with भी | — | `dative-subjects-mujhe` | CEFR (shared id) |
 | `everyday-transactions` | phrasing | Buying at a shop or market, bargaining politely, asking the price, paying by UPI or cash | — | `numbers-time`, `question-words-hi`, `imperatives-three-levels` | CEFR (shared id) |
-| `simple-online-posts` | phrasing | A short post or comment about what you did or liked, in Devanagari or the romanised Hindi people actually type | — | `past-intransitive`, `likes-and-dislikes` | CEFR (shared id) |
-| `relaying-simple-information` | phrasing | Passing on a time, price, platform or name from a sign, an announcement or another person | — | `numbers-time`, `having-ke-paas` | CEFR (shared id) |
+| `simple-online-posts` | phrasing | A short post or comment about what you did or liked, in Devanagari or the romanised Hindi people actually type, with मैंने + a few fixed perfectives as chunks; filling the name, city and contact fields of a very simple online form | — | `past-intransitive`, `likes-and-dislikes` | CEFR (shared id) |
+| `relaying-simple-information` | phrasing | Passing on a time, price, platform or name from a sign, an announcement or another person, and inviting others to add something with short आप + -इए or क्या frames | — | `numbers-time`, `having-ke-paas` | CEFR (shared id) |
 | `greetings-politeness` | register | नमस्ते and the greetings people use by community and region, thanks and apologies (often in English), and the joined-hands gesture | नमस्ते, धन्यवाद, शुक्रिया [I] | — | McGregor [I]; cultural notes |
 | `tu-tum-aap` | register | आप for strangers, elders and respect; तुम for friends and equals; तू for intimates and children, rude elsewhere; the learner uses आप by default | — | `pronouns-hi`, `greetings-politeness` | McGregor [I] |
 | `ji-and-respect-markers` | register | जी after names and titles, हाँ जी and जी हाँ, and plural agreement for one respected person | शर्मा जी, हाँ जी [I] | `tu-tum-aap` | McGregor [I] |
-| `hinglish-everyday-register` | register | Everyday urban speech mixes English words into Hindi sentences; the learner may use the English words natives use, and pure Hindi is never wrong | — | `sov-and-postpositions` | Kachru 1978 [I]; spoken-corpus frequency (judgement) |
+| `hinglish-everyday-register` | register | Everyday urban speech mixes English words into Hindi sentences; the learner may use the English words natives use, and pure Hindi is never wrong; Hindi and Urdu share one spoken base, so everyday Perso-Arabic words are ordinary Hindi | — | `sov-and-postpositions` | Kachru 1978 [I]; spoken-corpus frequency (judgement) |
 | `kinship-address-terms` | register | Addressing shopkeepers, drivers and strangers with kin terms (भैया, दीदी, अंकल, आंटी, बेटा for a child) or a title with जी; which fit by age and gender, and why a bare name sounds rude | भैया, दीदी, अंकल, आंटी [I] | `greetings-politeness`, `family-vocab` | Cultural notes [I] |
 
 **Placement.**
@@ -279,7 +317,9 @@ high-frequency words.
   and A1 cannot complete until `script-reading-fluency` is proved.
 - **Past of going and coming at A1, ने at A2.** "What I did" is an A1 can-do; the intransitive
   perfective (गया, आया) is simple, the ne construction is not (`past-intransitive`,
-  `ergative-ne`) *(judgement)*.
+  `ergative-ne`) *(judgement)*. Because most "what I did" posts use transitive verbs, first-person
+  मैंने with five to eight fixed perfectives is an unanalysed A1 chunk in `past-intransitive` and
+  `simple-online-posts`; ने is analysed at A2 (resolver, 9 Dec 2026).
 - **मुझे constructions at A1** (`dative-subjects-mujhe`): liking, needing and knowing are all
   dative in Hindi, and they are among the most frequent A1 sentences [I].
 - **Numbers to 100 at A1,** with English numbers accepted, because both are real usage.
@@ -311,7 +351,7 @@ high-frequency words.
 | `subjunctive-basic` | grammar | Forms like चलें and करूँ for suggestions, permission questions and wishes | -ऊँ, -ए, -एँ [I] | `future-ga` | McGregor [I] |
 | `conjunctive-kar` | grammar | Linking a first action to a second; -के is the spoken form | -कर, -के [I] | `present-habitual` | McGregor [I] |
 | `compound-postpositions` | grammar | के बाद, से पहले, के लिए, के साथ, के बारे में, की तरह, के बिना and similar | के बाद, से पहले, के लिए [I] | `possessive-ka-ke-ki` | McGregor [I] |
-| `comparison-se-zyada` | grammar | से (ज़्यादा) for comparison and सबसे for the most | से, से ज़्यादा, सबसे [I] | `adjective-agreement-hi`, `sov-and-postpositions` | McGregor [I] |
+| `comparison-se-zyada` | grammar | से (ज़्यादा) for comparison and सबसे for the most | से, से ज़्यादा, सबसे [I] | `adjective-agreement-hi`, `sov-and-postpositions`, `core-postpositions-hi` | McGregor [I] |
 | `relative-jo-vo-basic` | grammar | The correlative pattern जो … वो, and जो after the noun in speech | जो … वो [I] | `demonstratives-hi` | McGregor [I] |
 | `reflexive-apna` | grammar | अपना replaces मेरा, तुम्हारा and उसका when the owner is the subject | अपना, अपनी, अपने [I] | `possessive-ka-ke-ki` | McGregor [I] |
 | `lagna-constructions` | grammar | लगना with मुझे for I think, भूख लगना and डर लगना for feelings, and लगना for how long something takes | लगना [I] | `dative-subjects-mujhe` | McGregor [I] |
@@ -319,7 +359,7 @@ high-frequency words.
 | `time-clauses-jab-tab` | grammar | Correlative time clauses, and जब with the spoken तो | जब … तब, जब … तो [I] | `relative-jo-vo-basic` | McGregor [I] |
 | `oblique-infinitive-purpose` | grammar | The oblique infinitive for purpose and with जाना and आना | -ने + जाना, आना [I] | `compound-postpositions` | McGregor [I] |
 | `differential-object-ko` | grammar | Human and definite objects take को, indefinite and inanimate ones usually do not; Hindi has no articles, so को and एक do part of their work | को, एक [I] | `core-postpositions-hi`, `oblique-case` | McGregor [I]; Kachru 2006 [I] |
-| `indefinites-koi-kuch` | grammar | The indefinites कोई, कुछ, कहीं and कभी, with नहीं for nobody, nothing, nowhere and never; किसी before postpositions; कोई before a number for about | कोई, कुछ, कहीं, कभी, किसी [I] | `negation-nahin-na-mat`, `question-words-hi` | McGregor [I] |
+| `indefinites-koi-kuch` | grammar | The indefinites कोई, कुछ, कहीं and कभी, with नहीं for nobody, nothing, nowhere and never; किसी before postpositions; कोई before a number for about; कुछ and कोई are met earlier as A1 chunks | कोई, कुछ, कहीं, कभी, किसी [I] | `negation-nahin-na-mat`, `question-words-hi` | McGregor [I] |
 | `inceptive-ne-lagna` | grammar | The oblique infinitive + लगना for beginning to do something, in every tense, and how it differs from शुरू करना | -ने लगना [I] | `oblique-infinitive-purpose` | McGregor [I] |
 | `duration-se-and-tak` | grammar | Duration and time since with से and the present for a state still going on (where English uses have been), तक for until and by, and frequency with बार and हर | से, तक, बार, हर [I] | `core-postpositions-hi`, `present-progressive` | McGregor [I] |
 | `reduplication-and-echo-words` | grammar | Reduplication for distribution, repetition and intensity (धीरे-धीरे, अलग-अलग, कौन-कौन) and echo words with व- for and the like; very frequent in speech | धीरे-धीरे, अलग-अलग, कौन-कौन [I] | `common-adjectives`, `question-words-hi` | Abbi 1992 [I]; McGregor [I] |
@@ -373,14 +413,14 @@ can-dos on routine, past experiences and shopping *(judgement)*.
 | `conditionals-agar-to` | grammar | अगर … तो with the future, subjunctive or past for real and likely conditions | अगर … तो [I] | `subjunctive-basic`, `future-ga` | McGregor [I] |
 | `presumptive-hoga` | grammar | The future of होना for guesses about now and the past; frequent in speech | होगा, होगी, होंगे [I] | `future-ga` | McGregor [I] |
 | `passive-jana` | grammar | Perfective + जाना for the passive, common in notices, news and formal speech; inability passives recognised | perfective + जाना [I] | `ergative-ne` | McGregor [I] |
-| `participles-hua-te-hue` | grammar | Adjectival participles with हुआ and adverbial -ते हुए and -ते ही | हुआ, -ते हुए, -ते ही [I] | `relative-jo-vo-basic` | McGregor [I] |
+| `participles-hua-te-hue` | grammar | Adjectival participles with हुआ and adverbial -ते हुए and -ते ही | हुआ, -ते हुए, -ते ही [I] | `relative-jo-vo-basic`, `past-intransitive` | McGregor [I] |
 | `causatives` | grammar | Verb pairs and triples for doing and getting done | बनना/बनाना/बनवाना [I] | `present-habitual` | McGregor [I] |
-| `reported-speech-ki` | grammar | कहना कि with the original tense kept, and the colloquial direct quotation | कहना कि [I] | `relative-jo-vo-basic` | McGregor [I] |
+| `reported-speech-ki` | grammar | कहना कि with the original tense kept, and the colloquial direct quotation | कहना कि [I] | `relative-jo-vo-basic`, `ergative-ne` | McGregor [I] |
 | `compound-verb-choice` | grammar | What जाना, लेना, देना, डालना, उठना and बैठना add; when the compound is not used (negatives, some questions) | — | `compound-verbs-intro` | McGregor [I] |
 | `continuative-and-repetitive` | grammar | Continuation and gradual change | -ते रहना [I] | `present-habitual` | McGregor [I] |
-| `ergative-edge-cases` | grammar | Verbs that take ने unexpectedly or not (लाना, बोलना, समझना), and spoken variation | — | `ergative-ne` | McGregor [I] |
+| `ergative-edge-cases` | grammar | The ने exceptions in three groups: never ने (लाना); optional or variable (समझना, बोलना, भूलना); intransitive bodily-action verbs that take ने (छींकना, खाँसना, थूकना; नहाना optional); and spoken variation | — | `ergative-ne` | McGregor [I] |
 | `indirect-questions-and-ki` | grammar | पता होना कि, मालूम होना कि and कि after verbs of thinking | — | `reported-speech-ki` | McGregor [I] |
-| `ne-vaala-agent` | grammar | The agent and about-to forms: the one who, about to | -ने वाला [I] | `oblique-infinitive-purpose` | McGregor [I] |
+| `ne-vaala-agent` | grammar | The agent and about-to forms: the one who, about to; the about-to use is recognised from A2 in frequent chunks | -ने वाला [I] | `oblique-infinitive-purpose` | McGregor [I] |
 | `vocative-case-hi` | grammar | The forms for calling and addressing people (masculine -ए, plural -ओ without the nasal) heard in speeches, songs and calls to children; recognised first, then produced | -ए, -ओ [I] | `oblique-case`, `ji-and-respect-markers` | McGregor [I] |
 | `reflexive-khud-and-reciprocal` | grammar | खुद and अपने आप for oneself and by oneself, आपस में and एक-दूसरे for each other, and the emphatic uses of अपना | खुद, अपने आप, आपस में, एक-दूसरे [I] | `reflexive-apna` | McGregor [I] |
 | `manage-to-paana` | grammar | Verb stem + पाना for managing or not managing to do something, mostly in the negative, never with ने, against सकना | पाना [I] | `ability-sakna`, `ergative-ne` | McGregor [I] |
@@ -629,6 +669,10 @@ usually monophthongs in standard Hindi [I].
 - **Dental against retroflex** (`dental-and-retroflex`); retroflex flaps ड़ ढ़
   (`retroflex-flaps`).
 - **Nasals, r (a tap or trill), l, v (often [ʋ] or [w]), y, s, sh, h (often breathy).**
+- **Breathy sonorants** [mʱ nʱ lʱ rʱ ɽʱ], written म्ह, न्ह, ल्ह and so on, in A1 forms such as
+  तुम्हें, उन्हें, तुम्हारा (`script-common-conjuncts`, `aspiration-and-voicing`).
+- **Letters whose Hindi value differs from the grid:** ष said like श; ज्ञ said gy; क्ष said
+  kʃ; ऋ and ृ said ri; ण often said n; ङ and ञ only before a stop of their row.
 - **Loan sounds** ज़ फ़ and others, merged with ज and फ by many speakers (`loanword-sounds`).
 
 **Schwa deletion** is the biggest reading-pronunciation gap: written inherent vowels that are
@@ -706,19 +750,24 @@ Notes on concepts, keyed by id. All are [I].
 1. **Recognition-only concepts:** `hinglish-social-varieties`, `urdu-poetic-register`,
    `strong-language-awareness`, `regional-hindi-recognition`, `regional-accents`,
    `literary-hindi-recognition`, `hindi-urdu-continuum`, `script-rare-signs`,
-   `script-devanagari-numerals`. One is grammar (`literary-hindi-recognition`) and needs the
+   `script-devanagari-numerals`, and (added 9 Dec 2026, to match the notes)
+   `standard-and-regional-sounds`, `loanword-sounds`, `rare-and-literary-lexicon`.
+   `proverbs-and-references` stays productive (C1 idiomatic use). One is grammar (`literary-hindi-recognition`) and needs the
    recognition-only exemption, as `ln.md` §12.
 2. **Hinglish grading.** Accept any answer where the Hindi frame is right and the English words
    are ones natives use, and any pure-Hindi answer. Flag, don't fail, heavy English where the
    item asks for formal register (B1+). Never require an English insertion.
 3. **Address grading.** आप is always accepted; तुम where the task sets a peer relationship;
    तू only where the task sets intimacy, and flagged elsewhere with the social reason.
-4. **Agreement grading.** Gender and ने agreement errors are grammar errors from their level;
+4. **Negated present tenses.** नहीं + participle and नहीं + participle + auxiliary are both
+   correct; never mark either wrong. The auxiliary-less form is the common spoken one.
+5. **Agreement grading.** Gender and ने agreement errors are grammar errors from their level;
    the grader shows which noun the verb should agree with.
-5. **Spelling tolerance.** Nuqta never required except ड़ ढ़; anusvara for chandrabindu
-   accepted; standard variant spellings accepted; romanised answers accepted in chat tasks and
+6. **Spelling tolerance.** Nuqta never required except ड़ ढ़; anusvara for chandrabindu
+   accepted; chandrabindu with an above-headline vowel sign (the reverse) flagged as
+   non-standard, not failed; standard variant spellings accepted; romanised answers accepted in chat tasks and
    converted for feedback.
-6. **Attestation for slang and idiom,** as `ln.md` §12: only expressions attested in Okiri's
+7. **Attestation for slang and idiom,** as `ln.md` §12: only expressions attested in Okiri's
    captions or a cited source.
 
 ---
@@ -748,6 +797,9 @@ Notes on concepts, keyed by id. All are [I].
 - **Central Hindi Directorate,** *Devanagari lipi evam Hindi vartani ka manakikaran*, revised
   edition 2024: https://chd.education.gov.in/sites/default/files/devanagarilipiandhindivartanikamankikaran.pdf
   (found by search; site returned HTTP 200 today) [V, secondary: content not read in full].
+  **Re-opened 9 December 2026 by the resolver:** the PDF downloaded (HTTP 200, 15.2 MB); the
+  title page reads देवनागरी लिपि एवं हिंदी वर्तनी का मानकीकरण, संशोधित संस्करण 2024, and §3.6.2
+  (anusvara and chandrabindu) was read [V].
 
 **From knowledge, not checked [I]:** McGregor, R. S., *Outline of Hindi Grammar* (OUP);
 Snell, R. & Weightman, S., *Complete Hindi*; Kachru, Y. (2006) *Hindi* (John Benjamins); Ohala,
@@ -774,15 +826,15 @@ are the Hindi bundle loaded by language code.
 ```concepts
 script-devanagari-basics | How Devanagari works | pronunciation | A1 | - | cando.a1.reading, cando.a1.writing, cando.a1.phonology | Devanagari is written left to right under a headline (shirorekha); each consonant letter carries an inherent a, vowel signs change it, there are no capital letters, and the danda (।) ends a sentence
 script-vowel-letters | Independent vowel letters | pronunciation | A1 | script-devanagari-basics | cando.a1.reading, cando.a1.phonology | The vowel letters used at the start of a syllable, taught in short and long pairs; ऋ recognised only
-script-matras | Vowel signs (matras) | pronunciation | A1 | script-vowel-letters | cando.a1.reading, cando.a1.phonology | The vowel signs that attach to a consonant above, below, before or after it; ि is written before the consonant but said after it
+script-matras | Vowel signs (matras) | pronunciation | A1 | script-vowel-letters | cando.a1.reading, cando.a1.phonology | The vowel signs that attach to a consonant above, below, before or after it; ि is written before the consonant but said after it; ृ (said ri) is a tenth, less frequent sign, taught for recognition
 script-consonants-core | The core consonants by frequency | pronunciation | A1 | script-devanagari-basics | cando.a1.reading, cando.a1.phonology | The most frequent consonants first (क र न म ह स त ल ज प ब य व द ग), then the rest; each learnt with a real word
-script-varga-grid | The consonant grid | pronunciation | A1 | script-consonants-core | cando.a1.reading, cando.a1.phonology | The traditional grid that orders consonants by place of articulation and by voicing and aspiration; it maps the sound system onto the letters
-script-confusable-letters | Letters that look or sound alike | pronunciation | A1 | script-consonants-core, script-matras | cando.a1.reading, cando.a1.listening, cando.a1.phonology | Look-alike letters (घ/ध, ब/व, म/भ, प/ष/य, ख read as र+व, ड/ड़) and sound-alike sets (dental against retroflex, aspirated against plain, short against long vowels) in minimal pairs
-script-schwa-deletion | The silent inherent a | pronunciation | A1 | script-matras | cando.a1.reading, cando.a1.listening, cando.a1.phonology | The inherent a is not said at the end of a word and drops in the middle of many words, so spelling shows more syllables than speech
-script-nasal-marks | Nasal marks: anusvara and chandrabindu | pronunciation | A1 | script-matras | cando.a1.reading, cando.a1.phonology | The dot (anusvara) for a nasal consonant or nasal vowel and the moon-dot (chandrabindu) for a nasal vowel; everyday print often uses the dot for both
-script-common-conjuncts | Half letters and common conjuncts | pronunciation | A1 | script-consonants-core, script-schwa-deletion | cando.a1.reading | Consonant clusters written with half forms and joined shapes, and the virama; only the most frequent clusters at A1
+script-varga-grid | The consonant grid | pronunciation | A1 | script-consonants-core | cando.a1.reading, cando.a1.phonology | The traditional grid that orders consonants by place of articulation and by voicing and aspiration; it maps most of the sound system onto the letters, but some Hindi values differ from the grid (ष is said like श, ण often like न, ङ and ञ only before a stop of their row)
+script-confusable-letters | Letters that look or sound alike | pronunciation | A1 | script-consonants-core, script-matras, script-varga-grid | cando.a1.reading, cando.a1.listening, cando.a1.phonology | Look-alike letters (घ/ध, ब/व, म/भ, प/ष/य, ख read as र+व, ड/ड़) and sound-alike sets (dental against retroflex, aspirated against plain, short against long vowels) in minimal pairs
+script-schwa-deletion | The silent inherent a | pronunciation | A1 | script-matras | cando.a1.reading, cando.a1.listening, cando.a1.phonology | The inherent a is usually not said at the end of a word (it is kept after some final clusters such as -त्र and -क्य, and in monosyllables) and drops in the middle of many words, so spelling shows more syllables than speech
+script-nasal-marks | Nasal marks: anusvara and chandrabindu | pronunciation | A1 | script-matras | cando.a1.reading, cando.a1.phonology | The dot (anusvara) for a nasal consonant before a consonant and for a nasal vowel whose vowel sign rises above the headline (में, हैं); the moon-dot (chandrabindu) for other nasal vowels (हाँ); much print also uses the dot where chandrabindu is standard
+script-common-conjuncts | Half letters and common conjuncts | pronunciation | A1 | script-consonants-core, script-schwa-deletion | cando.a1.reading | Consonant clusters written with half forms and joined shapes, and the virama; only the most frequent clusters at A1, including क्ष (said kʃ) and ज्ञ (said gy), and म्ह, न्ह, ल्ह, each read as one breathy sound
 script-r-forms | The forms of r | pronunciation | A1 | script-common-conjuncts | cando.a1.reading | R before a consonant as a hook on top (reph), r after a consonant as a stroke below (rakar), and the special shapes of रु and रू
-script-nuqta-letters | Dotted letters | pronunciation | A1 | script-consonants-core | cando.a1.reading, cando.a1.phonology | The flaps ड़ and ढ़ (native and frequent), and the dotted letters for sounds from Persian, Arabic and English (क़ ख़ ग़ ज़ फ़), which many speakers and writers do not distinguish
+script-nuqta-letters | Dotted letters | pronunciation | A1 | script-consonants-core, script-varga-grid | cando.a1.reading, cando.a1.phonology | The flaps ड़ and ढ़ (native and frequent), and the dotted letters for sounds from Persian, Arabic and English (क़ ख़ ग़ ज़ फ़), which many speakers and writers do not distinguish
 script-handwriting-strokes | Writing the letters | pronunciation | A1 | script-consonants-core, script-matras | cando.a1.writing | Stroke order and direction for the letters and matras, with the headline drawn last; practised by finger tracing
 script-keyboard-input | Typing Hindi | pronunciation | A1 | script-matras | cando.a1.writing, cando.a1.online | Typing Devanagari with a phonetic transliteration keyboard or the Devanagari keyboard; romanised typing accepted where natives use it
 script-reading-fluency | Reading without romanisation | pronunciation | A1 | script-confusable-letters, script-schwa-deletion, script-common-conjuncts | cando.a1.reading, cando.a1.mediation | Decoding words, signs, menus and captions at speed without the romanisation layer; the checkpoint where reading aids switch off by default
@@ -795,16 +847,16 @@ question-intonation | Questions by intonation | pronunciation | A1 | yes-no-ques
 sov-and-postpositions | Verb-final order and postpositions | grammar | A1 | - | cando.a1.grammar | The verb comes last and relation words follow the noun (postpositions), the reverse of English prepositions
 noun-gender-hi | Noun gender | grammar | A1 | - | cando.a1.grammar | Every noun is masculine or feminine; masculine -आ nouns and feminine -ई nouns as the guide, with frequent exceptions
 plurals-direct | Plurals | grammar | A1 | noun-gender-hi | cando.a1.grammar | Direct-case plurals: -आ to -ए, feminine -एँ and -इयाँ, and nouns that do not change
-oblique-case | The oblique case before postpositions | grammar | A1 | plurals-direct, sov-and-postpositions | cando.a1.grammar | A noun before a postposition changes form: masculine -आ to -ए, plurals to -ओं; taught first with the most frequent nouns
-pronouns-hi | Pronouns | grammar | A1 | sov-and-postpositions | cando.a1.grammar | मैं, हम (often used for I in speech), तू, तुम, आप, यह/ये, वह/वो, and their oblique and object forms (मुझे, तुम्हें, उसे)
-copula-hona-present | Is and are: होना | grammar | A1 | pronouns-hi | cando.a1.grammar, cando.a1.speaking | The present forms हूँ, है, हो, हैं, and है dropped after नहीं in casual speech
+oblique-case | The oblique case before postpositions | grammar | A1 | plurals-direct, sov-and-postpositions | cando.a1.grammar | A noun before a postposition changes form: masculine -आ to -ए (except kinship and Sanskrit-derived -आ nouns such as पिता, चाचा, which do not change in the singular), plurals to -ओं; taught first with the most frequent nouns
+pronouns-hi | Pronouns | grammar | A1 | sov-and-postpositions | cando.a1.grammar | मैं, हम (we; also I in some regions and styles, recognised), तू, तुम, आप, यह/ये, वह/वो, and their oblique and object forms (मुझे, तुम्हें, उसे)
+copula-hona-present | Is and are: होना | grammar | A1 | pronouns-hi | cando.a1.grammar, cando.a1.speaking | The present forms हूँ, है, हो, हैं; in negated present tenses the auxiliary है/हैं is often dropped after नहीं, and the copula itself only in fixed chunks (पता नहीं)
 possessive-ka-ke-ki | Possession: का, के, की | grammar | A1 | noun-gender-hi, oblique-case | cando.a1.grammar | The possessive postposition agrees with the thing owned, as do मेरा, तुम्हारा, आपका and their forms
 adjective-agreement-hi | Adjective agreement | grammar | A1 | noun-gender-hi | cando.a1.grammar | Adjectives ending in -आ agree in gender, number and case; other adjectives do not change
 demonstratives-hi | This and that | grammar | A1 | pronouns-hi | cando.a1.grammar | यह/ये and वह/वो (the spoken forms ये and वो for both numbers), इस/उस before postpositions, यहाँ and वहाँ
-present-habitual | The present habitual | grammar | A1 | copula-hona-present, adjective-agreement-hi | cando.a1.grammar, cando.a1.speaking | Verb stem + -ता/-ती/-ते + होना for what you usually do; the participle agrees with the subject
+present-habitual | The present habitual | grammar | A1 | copula-hona-present, adjective-agreement-hi | cando.a1.grammar, cando.a1.speaking | Verb stem + -ता/-ती/-ते + होना for what you usually do; the participle agrees with the subject; frequency words हमेशा, अक्सर, कभी-कभी, रोज़; in the negative the auxiliary may be kept or dropped
 present-progressive | The present progressive | grammar | A1 | present-habitual | cando.a1.grammar | Stem + रहा/रही/रहे + होना for what is happening now
-future-ga | The future | grammar | A1 | present-habitual | cando.a1.grammar, cando.a1.speaking | The future endings -ऊँगा, -एगा, -एँगे with gender agreement
-past-intransitive | The simple past of going and coming | grammar | A1 | present-habitual | cando.a1.grammar, cando.a1.speaking, cando.a1.online | The perfective of intransitive verbs agreeing with the subject (गया, आया, हुआ); the ने construction waits for A2
+future-ga | The future | grammar | A1 | present-habitual | cando.a1.grammar, cando.a1.speaking | The future: subjunctive ending + -गा/-गे/-गी (-ऊँगा, -एगा, -ओगे, -एँगे; feminine -ऊँगी … -एँगी); irregular होगा, लूँगा, दूँगा
+past-intransitive | The simple past of going and coming | grammar | A1 | present-habitual | cando.a1.grammar, cando.a1.speaking, cando.a1.online | The perfective of intransitive verbs agreeing with the subject (गया, आया, हुआ); the ने construction waits for A2, but first-person मैंने with a handful of fixed perfectives is taught as an A1 chunk
 negation-nahin-na-mat | Not: नहीं, न and मत | grammar | A1 | present-habitual | cando.a1.grammar | नहीं for statements, मत for don't, न in the subjunctive and in tags
 yes-no-questions-kya | Yes/no questions with क्या | grammar | A1 | copula-hona-present | cando.a1.grammar, cando.a1.interaction | Statement order with क्या at the start, or no marker at all with a rising tone
 question-words-hi | Question words | grammar | A1 | yes-no-questions-kya | cando.a1.grammar, cando.a1.interaction | क्या, कौन, कहाँ, कब, क्यों, कैसे, कितना (agreeing) and कौन-सा, placed before the verb rather than at the front
@@ -813,10 +865,10 @@ having-ke-paas | Having: के पास, का and को | grammar | A1 | po
 imperatives-three-levels | Commands at three levels | grammar | A1 | pronouns-hi | cando.a1.grammar, cando.a1.interaction | The command forms that match तू, तुम and आप (जा, जाओ, जाइए), the polite -इएगा recognised, and the infinitive used as a softer or later instruction recognised
 ability-sakna | Can: सकना | grammar | A1 | present-habitual | cando.a1.grammar | Verb stem + सकना for ability and permission
 infinitive-want-chahna | Wanting to do: -ना चाहना | grammar | A1 | present-habitual | cando.a1.grammar, cando.a1.speaking | The infinitive with चाहना for wanting to do something
-everyday-vocab | Everyday words | vocabulary | A1 | - | cando.a1.vocabulary | Core high-frequency words for people, objects and daily life, including the English words natives use
+everyday-vocab | Everyday words | vocabulary | A1 | - | cando.a1.vocabulary | Core high-frequency words for people, objects and daily life, including the English words natives use, and the connectors और, लेकिन and या
 numbers-1-to-100 | Numbers 1 to 100 | vocabulary | A1 | - | cando.a1.vocabulary, cando.a1.listening | Hindi numbers are irregular to 100 and each must be learnt; in everyday city speech English numbers are common for prices, times and phone numbers, and both are accepted
 numbers-time | Prices and time | vocabulary | A1 | numbers-1-to-100 | cando.a1.vocabulary, cando.a1.listening, cando.a1.mediation | Prices in rupees, telling the time with बजे, साढ़े, सवा and पौने, and dates
-family-vocab | Family | vocabulary | A1 | - | cando.a1.vocabulary | Family words, which distinguish mother's and father's side and age (चाचा, मामा, दादी, नानी)
+family-vocab | Family | vocabulary | A1 | - | cando.a1.vocabulary | Family words, which distinguish mother's and father's side and age (चाचा, मामा, दादी, नानी); -आ kin terms do not change in the oblique singular
 food-drink-vocab | Food and drink | vocabulary | A1 | - | cando.a1.vocabulary | Common foods, drinks and meals, including vegetarian defaults
 home-vocab | Home | vocabulary | A1 | - | cando.a1.vocabulary | Rooms, furniture and everyday objects
 colors-vocab | Colours | vocabulary | A1 | adjective-agreement-hi | cando.a1.vocabulary | Colour words and their agreement
@@ -824,7 +876,7 @@ body-vocab | The body | vocabulary | A1 | - | cando.a1.vocabulary | Body parts, 
 clothing-vocab | Clothes | vocabulary | A1 | - | cando.a1.vocabulary | Everyday clothes, Indian and Western
 weather-vocab | Weather | vocabulary | A1 | - | cando.a1.vocabulary | Heat, rain, cold and the monsoon
 places-town-vocab | Places in town | vocabulary | A1 | - | cando.a1.vocabulary | The market, shop, station, hospital, temple and other public places
-directions-vocab | Directions | vocabulary | A1 | places-town-vocab, sov-and-postpositions | cando.a1.vocabulary | Left, right, straight, near and far with compound postpositions
+directions-vocab | Directions | vocabulary | A1 | places-town-vocab, sov-and-postpositions, imperatives-three-levels, possessive-ka-ke-ki | cando.a1.vocabulary | Left, right, straight, near and far with compound postpositions
 jobs-vocab | Jobs | vocabulary | A1 | - | cando.a1.vocabulary | Common jobs, many said in English
 days-months-seasons | Days, months and seasons | vocabulary | A1 | numbers-time | cando.a1.vocabulary | Days of the week, the Gregorian months used in daily life, and the Indian seasons
 common-adjectives | Common adjectives | vocabulary | A1 | adjective-agreement-hi | cando.a1.vocabulary | Frequent describing words and their opposites
@@ -832,12 +884,12 @@ common-verbs | Common verbs | vocabulary | A1 | present-habitual | cando.a1.voca
 introducing-yourself | Introducing yourself | phrasing | A1 | copula-hona-present, greetings-politeness | cando.a1.speaking, cando.a1.interaction | Name, where you are from, what you do, and the set questions people ask early (family, marriage, where you live)
 likes-and-dislikes | Likes and dislikes | phrasing | A1 | dative-subjects-mujhe | cando.a1.speaking, cando.a1.online | पसंद होना and अच्छा लगना with मुझे, and agreeing with भी
 everyday-transactions | Everyday transactions | phrasing | A1 | numbers-time, question-words-hi, imperatives-three-levels | cando.a1.interaction, cando.a1.listening | Buying at a shop or market, bargaining politely, asking the price, paying by UPI or cash
-simple-online-posts | Simple online posts | phrasing | A1 | past-intransitive, likes-and-dislikes | cando.a1.online, cando.a1.writing | A short post or comment about what you did or liked, in Devanagari or the romanised Hindi people actually type
-relaying-simple-information | Passing on simple information | phrasing | A1 | numbers-time, having-ke-paas | cando.a1.mediation | Passing on a time, price, platform or name from a sign, an announcement or another person
+simple-online-posts | Simple online posts | phrasing | A1 | past-intransitive, likes-and-dislikes | cando.a1.online, cando.a1.writing | A short post or comment about what you did or liked, in Devanagari or the romanised Hindi people actually type, with मैंने + a few fixed perfectives as chunks; filling the name, city and contact fields of a very simple online form
+relaying-simple-information | Passing on simple information | phrasing | A1 | numbers-time, having-ke-paas | cando.a1.mediation | Passing on a time, price, platform or name from a sign, an announcement or another person, and inviting others to add something with short आप + -इए or क्या frames
 greetings-politeness | Greetings and politeness | register | A1 | - | cando.a1.interaction, cando.a1.speaking | नमस्ते and the greetings people use by community and region, thanks and apologies (often in English), and the joined-hands gesture
 tu-tum-aap | Three ways to say you | register | A1 | pronouns-hi, greetings-politeness | cando.a1.interaction | आप for strangers, elders and respect; तुम for friends and equals; तू for intimates and children, rude elsewhere; the learner uses आप by default
 ji-and-respect-markers | जी and other respect markers | register | A1 | tu-tum-aap | cando.a1.interaction, cando.a1.listening | जी after names and titles, हाँ जी and जी हाँ, and plural agreement for one respected person
-hinglish-everyday-register | Hinglish is normal | register | A1 | sov-and-postpositions | cando.a1.listening, cando.a1.vocabulary | Everyday urban speech mixes English words into Hindi sentences; the learner may use the English words natives use, and pure Hindi is never wrong
+hinglish-everyday-register | Hinglish is normal | register | A1 | sov-and-postpositions | cando.a1.listening, cando.a1.vocabulary | Everyday urban speech mixes English words into Hindi sentences; the learner may use the English words natives use, and pure Hindi is never wrong; Hindi and Urdu share one spoken base, so everyday Perso-Arabic words are ordinary Hindi
 copula-past-tha | The past of होना: था | grammar | A1 | copula-hona-present | cando.a1.grammar, cando.a1.speaking | The past copula था, थी, थे, थीं agreeing in gender and number, for was, were and there was; it is also the past auxiliary of the later past tenses
 core-postpositions-hi | The core postpositions | grammar | A1 | oblique-case | cando.a1.grammar, cando.a1.reading | The simple postpositions में (in), पर (on, at; spoken पे), से (from, with, by, than), तक (up to, until) and को (to, for, and the object marker), each after the oblique form
 skills-with-aana | Knowing a skill: आना | grammar | A1 | dative-subjects-mujhe | cando.a1.grammar, cando.a1.speaking | Knowing how to do something or knowing a language takes the person with को and the verb आना agreeing with the skill, against सकना for being able on one occasion
@@ -863,7 +915,7 @@ obligation-hai-padna-chahiye | Must, have to, should | grammar | A2 | dative-sub
 subjunctive-basic | The subjunctive | grammar | A2 | future-ga | cando.a2.grammar, cando.a2.interaction | Forms like चलें and करूँ for suggestions, permission questions and wishes
 conjunctive-kar | Having done: -कर / -के | grammar | A2 | present-habitual | cando.a2.grammar, cando.a2.writing | Linking a first action to a second; -के is the spoken form
 compound-postpositions | Compound postpositions | grammar | A2 | possessive-ka-ke-ki | cando.a2.grammar | के बाद, से पहले, के लिए, के साथ, के बारे में, की तरह, के बिना and similar
-comparison-se-zyada | Comparing | grammar | A2 | adjective-agreement-hi, sov-and-postpositions | cando.a2.grammar | से (ज़्यादा) for comparison and सबसे for the most
+comparison-se-zyada | Comparing | grammar | A2 | adjective-agreement-hi, sov-and-postpositions, core-postpositions-hi | cando.a2.grammar | से (ज़्यादा) for comparison and सबसे for the most
 relative-jo-vo-basic | Relative clauses with जो | grammar | A2 | demonstratives-hi | cando.a2.grammar, cando.a2.reading | The correlative pattern जो … वो, and जो after the noun in speech
 reflexive-apna | Own: अपना | grammar | A2 | possessive-ka-ke-ki | cando.a2.grammar | अपना replaces मेरा, तुम्हारा and उसका when the owner is the subject
 lagna-constructions | It seems, I feel: लगना | grammar | A2 | dative-subjects-mujhe | cando.a2.grammar, cando.a2.speaking | लगना with मुझे for I think, भूख लगना and डर लगना for feelings, and लगना for how long something takes
@@ -887,7 +939,7 @@ group-task-language | Language for group tasks | phrasing | A2 | subjunctive-bas
 polite-requests | Polite requests | register | A2 | imperatives-three-levels, subjunctive-basic | cando.a2.interaction | ज़रा, कृपया (formal), -इएगा and question-form requests
 informal-messages | Informal messages | register | A2 | hinglish-everyday-register | cando.a2.online, cando.a2.writing | Messaging as people really do it: much of it in romanised Hindi with English, with free spellings, abbreviations and emoji; read and written, with Devanagari shown alongside
 differential-object-ko | को on objects | grammar | A2 | core-postpositions-hi, oblique-case | cando.a2.grammar, cando.a2.writing | Human and definite objects take को, indefinite and inanimate ones usually do not; Hindi has no articles, so को and एक do part of their work
-indefinites-koi-kuch | Someone, something, nobody | grammar | A2 | negation-nahin-na-mat, question-words-hi | cando.a2.grammar, cando.a2.speaking | The indefinites कोई, कुछ, कहीं and कभी, with नहीं for nobody, nothing, nowhere and never; किसी before postpositions; कोई before a number for about
+indefinites-koi-kuch | Someone, something, nobody | grammar | A2 | negation-nahin-na-mat, question-words-hi | cando.a2.grammar, cando.a2.speaking | The indefinites कोई, कुछ, कहीं and कभी, with नहीं for nobody, nothing, nowhere and never; किसी before postpositions; कोई before a number for about; कुछ and कोई are met earlier as A1 chunks
 inceptive-ne-lagna | Starting to: -ने लगना | grammar | A2 | oblique-infinitive-purpose | cando.a2.grammar, cando.a2.speaking | The oblique infinitive + लगना for beginning to do something, in every tense, and how it differs from शुरू करना
 duration-se-and-tak | For, since and until | grammar | A2 | core-postpositions-hi, present-progressive | cando.a2.grammar, cando.a2.speaking | Duration and time since with से and the present for a state still going on (where English uses have been), तक for until and by, and frequency with बार and हर
 reduplication-and-echo-words | Doubled words and echo words | grammar | A2 | common-adjectives, question-words-hi | cando.a2.grammar, cando.a2.listening | Reduplication for distribution, repetition and intensity (धीरे-धीरे, अलग-अलग, कौन-कौन) and echo words with व- for and the like; very frequent in speech
@@ -905,14 +957,14 @@ vowel-reduction-fast-speech | Fast-speech vowels | pronunciation | B1 | connecte
 conditionals-agar-to | If … then | grammar | B1 | subjunctive-basic, future-ga | cando.b1.grammar, cando.b1.speaking | अगर … तो with the future, subjunctive or past for real and likely conditions
 presumptive-hoga | Must be, probably is: होगा | grammar | B1 | future-ga | cando.b1.grammar, cando.b1.listening | The future of होना for guesses about now and the past; frequent in speech
 passive-jana | The passive | grammar | B1 | ergative-ne | cando.b1.grammar, cando.b1.reading | Perfective + जाना for the passive, common in notices, news and formal speech; inability passives recognised
-participles-hua-te-hue | Participles | grammar | B1 | relative-jo-vo-basic | cando.b1.grammar, cando.b1.reading | Adjectival participles with हुआ and adverbial -ते हुए and -ते ही
+participles-hua-te-hue | Participles | grammar | B1 | relative-jo-vo-basic, past-intransitive | cando.b1.grammar, cando.b1.reading | Adjectival participles with हुआ and adverbial -ते हुए and -ते ही
 causatives | Causative verbs | grammar | B1 | present-habitual | cando.b1.grammar | Verb pairs and triples for doing and getting done
-reported-speech-ki | Reported speech with कि | grammar | B1 | relative-jo-vo-basic | cando.b1.grammar, cando.b1.mediation | कहना कि with the original tense kept, and the colloquial direct quotation
+reported-speech-ki | Reported speech with कि | grammar | B1 | relative-jo-vo-basic, ergative-ne | cando.b1.grammar, cando.b1.mediation | कहना कि with the original tense kept, and the colloquial direct quotation
 compound-verb-choice | Choosing the compound verb | grammar | B1 | compound-verbs-intro | cando.b1.grammar | What जाना, लेना, देना, डालना, उठना and बैठना add; when the compound is not used (negatives, some questions)
 continuative-and-repetitive | Keep doing: -ता रहना, -ता जाना | grammar | B1 | present-habitual | cando.b1.grammar | Continuation and gradual change
-ergative-edge-cases | ने: the tricky cases | grammar | B1 | ergative-ne | cando.b1.grammar | Verbs that take ने unexpectedly or not (लाना, बोलना, समझना), and spoken variation
+ergative-edge-cases | ने: the tricky cases | grammar | B1 | ergative-ne | cando.b1.grammar | The ने exceptions in three groups: never ने (लाना); optional or variable (समझना, बोलना, भूलना); intransitive bodily-action verbs that take ने (छींकना, खाँसना, थूकना; नहाना optional); and spoken variation
 indirect-questions-and-ki | Indirect questions and कि clauses | grammar | B1 | reported-speech-ki | cando.b1.grammar, cando.b1.writing | पता होना कि, मालूम होना कि and कि after verbs of thinking
-ne-vaala-agent | -ने वाला | grammar | B1 | oblique-infinitive-purpose | cando.b1.grammar | The agent and about-to forms: the one who, about to
+ne-vaala-agent | -ने वाला | grammar | B1 | oblique-infinitive-purpose | cando.b1.grammar | The agent and about-to forms: the one who, about to; the about-to use is recognised from A2 in frequent chunks
 work-and-study-vocab | Work and study | vocabulary | B1 | - | cando.b1.vocabulary | Office life, exams, college and coaching
 technology-internet-vocab | Technology and the internet | vocabulary | B1 | - | cando.b1.vocabulary | Apps, phones and online services, mostly English words in Hindi grammar
 housing-vocab | Housing | vocabulary | B1 | - | cando.b1.vocabulary | Renting, landlords, flats and societies

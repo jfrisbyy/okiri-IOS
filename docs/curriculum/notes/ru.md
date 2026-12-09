@@ -1,13 +1,13 @@
 # Russian (ru): teaching notes, completeness check and frequency plan
 
-**Status:** author draft, session 8 (languages B) of the 24-hour push, 9 December 2026. AI
-only: no native-speaker review has happened or is promised; two independent AI reviewers will
-stand in (`reviews/ru.md`, written by the resolver). Documents only; no code changes.
+**Status:** author draft, session 8 (languages B) of the 24-hour push, 9 December 2026, then
+resolved the same day against two independent AI reviews (`reviews/ru.md`). AI only: no
+native-speaker review has happened or is promised. Documents only; no code changes.
 
 **Variety taught** (from `ru.md`): Standard Russian (the literary norm) as really spoken, with
 the Moscow-based orthoepic pronunciation; Russian of other countries and regions accepted and
 recognised, never marked as error. Cyrillic, current orthography (Lopatin 2006); learner text
-prints ё and stress marks as fading aids; the grader folds ё to е.
+always prints ё (it never fades) and prints stress marks as a fading aid; the grader folds ё to е.
 
 **What was verified today (9 Dec 2026)** [V]:
 - FrequencyWords README and LICENSE (content licence, code licence), and the `ru_50k` list
@@ -46,7 +46,7 @@ order).
 | G8 | Aspect | `aspect-pairs-intro`, `aspect-in-context`, `aspect-nuances`, `aspect-stylistics`, `imperative-politeness-by-aspect`, `duration-and-frequency` | Habitual and general-factual through the imperfective |
 | G9 | Negation | `negation-ne-and-net`, `negative-pronouns`, `genitive-of-negation-and-partitive`, `correlative-conjunctions` (ни… ни) | |
 | G10 | Questions | `questions-and-question-words`, `question-intonation`, `intonation-constructions`, `reported-speech` (ли), `discourse-particles` (разве, неужели) | Tag forms taught inside `questions-and-question-words` |
-| G11 | Imperatives, hortatives | `imperative-chunks`, `full-imperative`, `imperative-politeness-by-aspect`, `aspect-in-context` (negated imperative), added: `pust-and-optative` | давай/давайте hortative in `full-imperative` |
+| G11 | Imperatives, hortatives | `imperative-chunks`, `full-imperative` (default aspect rule, A2), `aspect-in-context` (negated imperative, B1), `imperative-politeness-by-aspect` (pragmatic nuance, B2), added: `pust-and-optative` | давай/давайте hortative in `full-imperative` |
 | G12 | Modality | `want-can-need`, `short-adjective-chunks` (должен), `impersonal-states` (можно, нельзя), `impersonal-infinitive-sentences`, `confusable-verb-sets` (мочь/уметь), added: `modal-words-certainty` | |
 | G13 | Comparison | `comparatives`, added: `superlative-and-equality` | |
 | G14 | Quantity | `numbers-with-nouns`, `numbers-time`, `numerals-in-cases`, `numerals-full`, `genitive-plural`, added: `quantifiers-ves-kazhdyy` | No classifiers |
@@ -109,6 +109,10 @@ order).
 - **A separate vocative concept:** the colloquial truncated vocative is covered inside
   `addressing-strangers` and `names-and-patronymics` *(judgement)*.
 - **Pro-drop as its own concept:** too small; inside `personal-pronouns`.
+- **Recognition-only concepts** (map descriptions end "recognition only"): `script-cyrillic-overview`,
+  `script-italic-and-handwritten-forms`, `everyday-spoken-forms`, `cursive-handwriting-recognition`,
+  `older-and-church-slavonic-forms`, plus the recognition-only pronunciation blocks. The grammar
+  and register ones need the FE-21 exemption (`ConceptTaxonomy.recognitionOnlyIds`); see §5.
 - **Re-levels:** none. `numbers-time` keeps the half-past and to-the-hour clock system, which
   is hard; the notes split it (digital time A1, spoken clock system recognised A1, produced A2)
   *(judgement)* rather than re-levelling.
@@ -120,6 +124,44 @@ order).
 Native-language codes: en, es, zh-Hans (zh), hi, pt-BR (pt), fr. "Mastery evidence" means
 what the app logs before the concept counts as mastered (mastery model, D8).
 
+**Default mastery rule (every block; review B1)** [V-doc: `curriculum-map.md` §8, D6,
+MasteryRule]: correct answers on **two different days**, covering **recognition and recall**,
+plus, for grammar, phrasing and register concepts that are not recognition only, **one
+productive use** (typed, Say-it or scene). A block's own "Mastery:" line is an **extra
+condition on top of this rule**, never a replacement; a percentage in a block is the extra
+threshold. Recognition-only concepts need recognition on two days. Both paths can meet it:
+- **Lesson path:** the item types named in the block (tiles, taps, dictation, typed answers).
+- **Feed path:** a concept-tagged recall quick check after a clip (the block's target form by
+  label as the answer), a Say-it line built on the block's frame or form, and, once Talk/Text
+  scenes exist, a scene target that requires the frame. Until scenes are built, the feed path
+  proves recognition and recall only, and the productive use comes from a typed or Say-it item.
+
+**Script before typing (review B6).** The A1 grammar roots now require
+`script-letters-new-frequent`. Until `script-typing-cyrillic` is mastered, every typed item in
+an A1 grammar block is replaced by tiles, audio choice or a Say-it line; "free typing" in a
+mastery line applies after that.
+
+**Rubric R (B2–C2 phrasing and register; review B3).** Where a block says "rubric R", the D7
+check is: (1) the frames named by label in the block's Form or Frame line are present (pattern
+match on the lemmatised answer; at least the number the block names, default two); (2) an LLM
+check judges the register fit and the function or stance in the Situation line, with pass,
+borderline or fail and a reason; (3) no error is flagged in the concept's own target forms.
+Proving item: on the lesson path, a source text plus free response (the mediation format of
+step 0g); on the feed path, a scene target. Two passes on different days. **Formats not built
+yet** (Talk/Text scenes, AI-group discussion, negotiation, spontaneous dialogue) are named where
+a block wants them; until they exist, only the lesson-path free response can prove the concept
+(§5, item 11).
+
+**Vocabulary concepts (review B7).** Each vocabulary block gives a **lemma target and a rank
+band** (§4.5). Concept mastery: 80% of the concept's lemmas recalled on two different days
+(recognition first, then recall), from the per-lemma spaced-review model; tapped-word recall
+checks in the feed count. Topic lemmas outside the band are flagged off-band. Topic-set sums
+per level against the new lemmas each level adds: A1 about 860 of ~1,000; A2 about 670 of
+~1,000; B1 about 650 of ~1,000; B2 about 1,360 of ~2,000; C1 about 950 of ~3,000; C2 about 800
+of ~4,000 *(judgement)*. The rest of each band comes from the grammar and phrasing items and
+from the feed's frequency queue, which teaches band items outside any topic concept; from C1
+this open queue carries most of the target, by design.
+
 ### A1
 
 #### Script track
@@ -128,13 +170,13 @@ what the app logs before the concept counts as mastered (mastery model, D8).
 - **Form:** 33 letters, upper and lower case; 10 vowel letters, 21 consonant letters, 2 signs (ь, ъ) [I].
 - **Meaning and use:** sets expectations: an alphabet, mostly one letter per sound, decodable in days; the hard part is stress and reduction, not letters.
 - **Typical errors:** zh learners expect a syllabary or meaning-bearing units; hi learners look for vowel signs attached to consonants.
-- **Teach and test:** one orientation card, sound first; mastery evidence is completing the first letter group, not this card. Recognition only.
+- **Teach and test:** one orientation card, sound first, then recognition items of its own (letter or sign? vowel letter or consonant letter? how many letters in this word?) on two different days. Recognition only (map marked; FE-21 exemption requested, §5).
 
 #### `script-letters-familiar` · A1 · grammar
 - **Form:** А, О, Е, Т, К, М (upper and lower; lower т and м are small capitals in print).
-- **Meaning and use:** the first wins: shapes and sounds close to Latin; Е is ye word-initially and after vowels and softens a preceding consonant.
-- **Typical errors:** reading Е as English e without the softening; lower-case т and к hand-written like Latin.
-- **Teach and test:** tap-to-hear, letter tiles to build known loanwords; tracing in print. Mastery: about 90% recent accuracy on letter-to-sound and sound-to-letter taps.
+- **Meaning and use:** the first wins: shapes and sounds close to Latin; Е is ye word-initially and after vowels and usually softens a preceding consonant. Exceptions: after ж, ш, ц the consonant stays hard, and in many loanwords (the café, hotel, model, internet type) the consonant before е stays hard, learnt per word and shown on tap.
+- **Typical errors:** reading Е as English e without the softening; softening the consonant in hard-е loans; lower-case т and к hand-written like Latin.
+- **Teach and test:** tap-to-hear, letter tiles to build known loanwords; tracing in print. Mastery: the default rule, plus about 90% recent accuracy on letter-to-sound and sound-to-letter taps (the romanisation fade threshold).
 
 #### `script-letters-false-friends` · A1 · grammar
 - **Form:** Н (n), С (s), В (v), Р (r), У (u), Х (kh).
@@ -149,7 +191,7 @@ what the app logs before the concept counts as mastered (mastery model, D8).
 - **Teach and test:** sound first, then shape, then a loanword; letter tiles; tracing. Mastery: group accuracy ≥ 90% (fade rule for romanisation).
 
 #### `script-vowel-letter-pairs` · A1 · grammar
-- **Form:** а/я, у/ю, э/е, о/ё, ы/и: the second of each pair marks a soft consonant before it, or a y-glide word-initially and after a vowel or sign.
+- **Form:** а/я, у/ю, э/е, о/ё, ы/и: the second of each pair marks a soft consonant before it, or a y-glide word-initially and after a vowel or sign. This concept introduces the shapes and sounds of Ю, Ё, Ы and Э. Exceptions: е after ж, ш, ц is read with a hard consonant; in many loans the consonant before е stays hard (per word, on tap).
 - **Meaning and use:** the key reading rule; it carries the hard/soft contrast that `hard-and-soft-consonants` sounds out.
 - **Typical errors:** reading я as "ya" after a consonant (instead of soft consonant + a); ignoring the softening altogether (all native languages).
 - **Teach and test:** minimal-pair listening by label (hard versus soft consonant before a, u, o); read-aloud of known loans; scoring is transcript-only today. Mastery: correct pair choice in dictation tiles.
@@ -161,7 +203,7 @@ what the app logs before the concept counts as mastered (mastery model, D8).
 - **Teach and test:** shape contrast drills, tracing the tails, spelling-rule tiles. Mastery: tile accuracy on the rule plus shape recognition.
 
 #### `script-signs-and-rare-letters` · A1 · grammar
-- **Form:** ь (soft sign), ъ (hard sign), Ы, Э, Ф, Ю.
+- **Form:** ь (soft sign), ъ (hard sign), Ф; Ы and Э in use (introduced in `script-vowel-letter-pairs`). Ь (2.3% of letters) and Ы (2.1%) are more frequent than Б, З or Г [V computed, FW `ru_50k`, today], so "rare" applies only to Ъ, Ф and Э.
 - **Meaning and use:** ь softens the consonant before it (and marks infinitives in -ть, many feminine nouns); ъ separates prefix from a vowel letter (rare); э in loans and pronouns.
 - **Typical errors:** reading ь as a vowel; Ы read as two letters; Ь/Б confusion.
 - **Teach and test:** contrast pairs with and without ь (by label), reading loans with Ф and Э. Mastery: tile and tap accuracy.
@@ -170,7 +212,7 @@ what the app logs before the concept counts as mastered (mastery model, D8).
 - **Form:** ё (always stressed) often printed as е; the acute accent (U+0301) on the stressed vowel in learner text only.
 - **Meaning and use:** explains why real text differs from learner text; ё appears in about 1.1% of subtitle tokens [V computed, FW]; some е/ё pairs differ in meaning (все/всё).
 - **Typical errors:** thinking stress marks are part of normal spelling and typing them; reading е for ё in authentic text.
-- **Teach and test:** show the same word with and without aids; the fade rule (per word, at mastery) in `ru.md`. Grader folds ё → е and strips accents (brief §E.3). Recognition only.
+- **Teach and test:** show the same word with and without aids; the fade rule in `ru.md`: stress marks fade per word at mastery, ё never fades in learner text. Grader folds ё → е and strips accents (brief §E.3). Productive item (review B2): type a known word from audio with no stress mark (е or ё both accepted), and read a stress-marked word aloud as a Say-it line. Not recognition only.
 
 #### `script-italic-and-handwritten-forms` · A1 · grammar
 - **Form:** italic т (looks like m), и (u), п (n), д (g), and the cursive-like italic г.
@@ -196,10 +238,10 @@ what the app logs before the concept counts as mastered (mastery model, D8).
 - **Form:** no present-tense form of быть; это as invariable "this is/these are"; есть only for existence/emphasis; the dash in writing between two nouns.
 - **Meaning and use:** identity and description in the present; past and future do use быть (был, будет).
 - **Typical errors:** en, es, pt, fr, hi insert a "to be" (often есть); zh positive transfer for adjectives.
-- **Teach and test:** chunk first (это + noun), contrast with the past; tile tasks that tempt an inserted есть. Mastery: no inserted copula in productive tasks.
+- **Teach and test:** chunk first (это + noun), contrast with the past; tile tasks that tempt an inserted есть. Needs `script-letters-new-frequent`; tiles and Say-it until typing is mastered. Mastery: no inserted copula in productive tasks.
 
 #### `noun-gender-by-ending` · A1 · grammar
-- **Form:** masculine in a consonant or -й; feminine -а/-я; neuter -о/-е; -ь nouns either masculine or feminine (learnt per word); male nouns in -а (папа) masculine.
+- **Form:** masculine in a consonant or -й; feminine -а/-я; neuter -о/-е/-ё; -ь nouns either masculine or feminine (learnt per word); male nouns in -а (папа) masculine; the few -мя nouns (имя, время) neuter, learnt as chunks.
 - **Meaning and use:** gender drives every agreement (adjectives, past tense, pronouns он/она for things).
 - **Typical errors:** es, pt, fr transfer their own gender for cognates; en, zh, hi(for things) ignore gender; -ь nouns guessed.
 - **Teach and test:** every noun card carries gender (colour code); sort-by-gender tasks; mastery is agreement accuracy in later tasks, not sorting alone.
@@ -220,7 +262,7 @@ what the app logs before the concept counts as mastered (mastery model, D8).
 - **Form:** хотеть (mixed conjugation), мочь (г/ж), есть (eat, irregular), жить (жив-), давать (да-ю), идти, ехать (еду).
 - **Meaning and use:** these are among the most frequent forms (хочу, могу in the top 75 forms [V computed, FW, map]).
 - **Typical errors:** regularising (all learners); confusing есть "eat" and есть "there is".
-- **Teach and test:** forms as chunks, then paradigm; recall tasks. Mastery: recall of all six forms per verb.
+- **Teach and test:** forms as chunks, then paradigm; recall tasks. Mastery: the default rule, plus recall of all six present forms per verb, with the productive use in a typed or Say-it item.
 
 #### `want-can-need` · A1 · grammar
 - **Form:** хочу/могу + infinitive; мне надо, мне нужно + infinitive (dative chunks).
@@ -247,7 +289,7 @@ what the app logs before the concept counts as mastered (mastery model, D8).
 - **Teach and test:** ending tiles; contrast есть/нет pairs. Mastery: ending accuracy on new nouns.
 
 #### `prepositional-location` · A1 · grammar
-- **Form:** в/на + -е; -ии for -ия/-ие nouns; the stressed locative -у́ of some masculine nouns, learnt per noun as chunks.
+- **Form:** в/на + -е; -и for feminine nouns in -ь; -ии for -ия/-ие nouns; the stressed locative -у́ of some masculine nouns, learnt per noun as chunks.
 - **Meaning and use:** where; на for open spaces, events, work, street, some institutions (learnt per noun).
 - **Typical errors:** в/на choice by English logic; nominative after the preposition.
 - **Teach and test:** picture-based where tasks; на-nouns as a list. Mastery: correct preposition plus ending on known places.
@@ -285,18 +327,18 @@ what the app logs before the concept counts as mastered (mastery model, D8).
 #### `negation-ne-and-net` · A1 · grammar
 - **Form:** не before the negated word; нет as "no" and "there isn't"; никто не / ничего не as chunks (negative concord).
 - **Meaning and use:** basic negation and absence.
-- **Typical errors:** en, zh, pt reject double negation; не placed before the verb when another word is negated.
+- **Typical errors:** en (and zh) learners avoid negative concord, while es, pt and fr have concord (positive transfer); не placed before the verb when another word is negated.
 - **Teach and test:** answer-with-нет tasks; concord chunks. Mastery: correct concord in production.
 
 #### `questions-and-question-words` · A1 · grammar
 - **Form:** кто, что, где, куда, откуда, когда, как, почему, сколько; yes/no questions keep statement order; tag forms да? and правда? recognised.
-- **Meaning and use:** asking; intonation alone marks yes/no questions (`question-intonation`).
+- **Meaning and use:** asking; in an everyday yes/no question without a particle or tag, intonation alone marks it (`question-intonation`).
 - **Typical errors:** en invert word order or add a question particle; где/куда confusion.
 - **Teach and test:** match question word to answer; audio-only question/statement discrimination. Mastery: correct question word in production.
 
 #### `past-tense-by-gender` · A1 · grammar
 - **Form:** -л, -ла, -ло, -ли; был, была, было, были; agreement in gender and number, not person.
-- **Meaning and use:** the past of both aspects; a speaker agrees with their own gender (grader rule, brief §E.3.8).
+- **Meaning and use:** the past of both aspects; a speaker agrees with their own gender (grader rule, brief §E.3.8). The frequent perfective past forms (said, understood, bought, went) are met as chunks here; aspect is named at A2 (`aspect-pairs-intro`; map judgement call 12).
 - **Typical errors:** person endings carried over from the present; men's form used by women (all).
 - **Teach and test:** gender-by-subject tiles; optional onboarding gender. Mastery: correct gender with я/ты.
 
@@ -328,96 +370,112 @@ what the app logs before the concept counts as mastered (mastery model, D8).
 
 #### `script-loanwords-and-names` · A1 · vocabulary
 - **Scope:** international words, city and country names, brands, menu items read sound-first; about 150 items *(judgement)*.
-- **Each entry carries:** stress mark, gender, the source word for the learner's language (by native language).
+- **Size and band (review B7):** about 150 items; rank band off-band reading set (names and international words; not counted toward the A1 lemma target) (§4.5). Mastery: 80% of the set recalled on two different days.
+- **Each entry carries:** stress mark, gender, the source word for the learner's language (by native language), and a flag where the consonant before е stays hard.
 - **Typical errors:** reading by English spelling; stress copied from English (Russian stress of loans often differs).
 - **Teach and test:** decode-then-match (audio to word); timed reading; mastery: decoding accuracy on unseen loans.
 
 #### `everyday-vocab` · A1 · vocabulary
 - **Scope:** core lemmas for people, things, daily life; part of the ~1,000 receptive A1 target (`ru.md` §3), rank band 1–1,000 (§4).
+- **Size and band (review B7):** about 200 lemmas; rank band 1–1,000 (§4.5). Mastery: 80% of the set recalled on two different days.
 - **Each entry carries:** stress (and stress shifts in its paradigm when they occur), gender for nouns, aspect partner for verbs (A2+), and the ё spelling.
 - **Typical errors:** stress on the wrong syllable (all); gender guessed from the learner's language (es, pt, fr).
-- **Teach and test:** frequency order with hand-pinned function words first; recall and listening; mastery per lemma via the spaced-review model.
+- **Teach and test:** frequency order with hand-pinned function words first; recall and listening; mastery: 80% of the set's lemmas recalled on two different days (per-lemma spaced-review evidence; feed tapped-word checks count).
 
 #### `numbers-time` · A1 · vocabulary
 - **Scope:** 0–1,000,000, prices, phone numbers (said in pairs and triples), the 24-hour clock; the spoken "half past / to the hour" system recognised at A1, produced at A2 *(judgement)*.
+- **Size and band (review B7):** about 60 lemmas; rank band 1–1,000 (numerals and time words are pinned) (§4.5). Mastery: 80% of the set recalled on two different days.
 - **Each entry carries:** stress, and the noun-form rule (`numbers-with-nouns`).
 - **Typical errors:** -надцать/-дцать confusion in listening; 40 and 90 irregular; phone numbers read digit by digit.
-- **Teach and test:** dictation of prices and times from audio; mastery: ≥ 90% numeric dictation at natural speed.
+- **Teach and test:** dictation of prices and times from audio; mastery: the default rule, plus ≥ 90% numeric dictation at natural speed (feed: price and time quick checks after clips).
 
 #### `family-vocab` · A1 · vocabulary
 - **Scope:** core family words and the everyday forms for mum, dad, grandma, grandad; marital status (different words for a man and a woman being married) [I].
+- **Size and band (review B7):** about 40 lemmas; rank band 1–1,000, a few off-band in-law terms flagged (§4.5). Mastery: 80% of the set recalled on two different days.
 - **Each entry carries:** gender, stress, the register of the everyday form.
 - **Typical errors:** one word for "married" for both sexes (all).
 - **Teach and test:** family-tree tasks; mastery: recall plus the gender-correct marital form.
 
 #### `food-drink-vocab` · A1 · vocabulary
 - **Scope:** foods, drinks, meals as on menus and labels, dishes shared across the Russian-speaking world (not one country's).
+- **Size and band (review B7):** about 80 lemmas; rank band 1–1,000, menu items off-band (§4.5). Mastery: 80% of the set recalled on two different days.
 - **Each entry carries:** gender, stress, count/mass status (partitive later), indeclinable loans flagged.
 - **Typical errors:** count nouns used as mass (and back); indeclinable кофе treated as neuter (accepted in speech, flagged gently) [I].
 - **Teach and test:** menu reading, ordering tasks; mastery: recall in the transaction tasks.
 
 #### `home-vocab` · A1 · vocabulary
 - **Scope:** rooms, furniture, household objects; flats as the default home.
+- **Size and band (review B7):** about 50 lemmas; rank band 1–1,000 (§4.5). Mastery: 80% of the set recalled on two different days.
 - **Each entry carries:** gender, stress, the в/на choice where a room or place takes на.
 - **Typical errors:** в/на choice by English logic.
 - **Teach and test:** picture labelling, where-is tasks; mastery: recall plus correct location case.
 
 #### `colors-vocab` · A1 · vocabulary
 - **Scope:** basic colours as agreeing adjectives; light blue and dark blue as two basic words [I].
+- **Size and band (review B7):** about 15 lemmas; rank band 1–1,000 (shades off-band) (§4.5). Mastery: 80% of the set recalled on two different days.
 - **Each entry carries:** adjective type (hard/soft: синий is soft), stress.
 - **Typical errors:** one word for blue (all); hard endings on soft adjectives.
 - **Teach and test:** colour–object agreement tiles; mastery: agreement and the two blues.
 
 #### `body-vocab` · A1 · vocabulary
 - **Scope:** parts of the body; the ache chunk (у меня болит/болят).
+- **Size and band (review B7):** about 30 lemmas; rank band 1–1,000 (§4.5). Mastery: 80% of the set recalled on two different days.
 - **Each entry carries:** gender, irregular plurals (eye, ear, shoulder pairs), stress.
 - **Typical errors:** possessive instead of the у-frame for pain (en, es).
 - **Teach and test:** point-and-name, symptom chunks; mastery: recall plus болит/болят agreement.
 
 #### `clothing-vocab` · A1 · vocabulary
 - **Scope:** everyday clothes and sizes; plural-only items flagged (trousers, glasses).
+- **Size and band (review B7):** about 30 lemmas; rank band 1–1,000, partly off-band (§4.5). Mastery: 80% of the set recalled on two different days.
 - **Each entry carries:** gender, plural-only flag, the two verbs of wearing (носить habit, быть в) by label.
 - **Typical errors:** singular for plural-only nouns.
 - **Teach and test:** shopping tasks; mastery: recall and number.
 
 #### `weather-vocab` · A1 · vocabulary
 - **Scope:** weather nouns and the impersonal weather adverbs (cold, warm), temperatures below zero (минус).
+- **Size and band (review B7):** about 20 lemmas; rank band 1–1,000 (§4.5). Mastery: 80% of the set recalled on two different days.
 - **Each entry carries:** stress; weather adjectives versus adverbs.
 - **Typical errors:** a dummy subject ("it") inserted (en, fr).
 - **Teach and test:** forecast listening, post-writing; mastery: impersonal frame used without a subject.
 
 #### `places-town-vocab` · A1 · vocabulary
 - **Scope:** shops, services, metro, places as named on signs.
+- **Size and band (review B7):** about 50 lemmas; rank band 1–1,000 (§4.5). Mastery: 80% of the set recalled on two different days.
 - **Each entry carries:** gender, stress, в or на, abbreviations seen on signs.
 - **Typical errors:** в/на choice; reading sign abbreviations.
 - **Teach and test:** sign reading, where-is tasks; mastery: recognition on photographed signs plus в/на.
 
 #### `directions-vocab` · A1 · vocabulary
 - **Scope:** left, right, straight on, across, near, turn; inside imperative instructions.
+- **Size and band (review B7):** about 25 lemmas; rank band 1–1,000 (§4.5). Mastery: 80% of the set recalled on two different days.
 - **Each entry carries:** stress; the adverb/preposition distinction.
 - **Typical errors:** направо/налево versus справа/слева (direction versus position) confused [I].
 - **Teach and test:** map listening tasks; mastery: following spoken directions.
 
 #### `jobs-vocab` · A1 · vocabulary
 - **Scope:** job titles; masculine titles used for women (врач, директор) and the colloquial feminine forms, by register; работать + instrumental as a chunk.
+- **Size and band (review B7):** about 30 lemmas; rank band 1–1,000, partly off-band (§4.5). Mastery: 80% of the set recalled on two different days.
 - **Each entry carries:** gender, whether a feminine form exists and its register [I].
 - **Typical errors:** inventing a feminine with -а; nominative after работать.
 - **Teach and test:** introduce-yourself tasks; mastery: chunk with instrumental.
 
 #### `days-months-seasons` · A1 · vocabulary
 - **Scope:** days, months, seasons, lower case; в + accusative days, в + prepositional months as chunks; seasons as instrumental adverbs (зимой) [I].
+- **Size and band (review B7):** about 30 lemmas; rank band pinned (closed sets) (§4.5). Mastery: 80% of the set recalled on two different days.
 - **Each entry carries:** stress (month stress shifts in oblique cases), gender.
 - **Typical errors:** capitals (en); в + season noun instead of the adverb.
 - **Teach and test:** calendar tasks; mastery: typed dates and days in lower case with chunks.
 
 #### `common-adjectives` · A1 · vocabulary
 - **Scope:** the most frequent adjectives (rank-driven), long forms.
+- **Size and band (review B7):** about 80 lemmas; rank band 1–1,000 (§4.5). Mastery: 80% of the set recalled on two different days.
 - **Each entry carries:** stress, hard/soft type, antonym pair, short form if frequent (later).
 - **Typical errors:** soft-type endings wrong; adverb versus adjective (хорошо/хороший).
 - **Teach and test:** antonym pairs, agreement tiles; mastery: recall plus agreement.
 
 #### `common-verbs` · A1 · vocabulary
 - **Scope:** most frequent verbs, imperfective first; conjugation class and stress pattern per verb.
+- **Size and band (review B7):** about 120 lemmas; rank band 1–1,000 (aspect partners linked) (§4.5). Mastery: 80% of the set recalled on two different days.
 - **Each entry carries:** 1st/2nd conjugation, я and ты forms, stress pattern, aspect partner (shown from A2).
 - **Typical errors:** wrong conjugation class; stress on wrong syllable in ты form.
 - **Teach and test:** paradigm cards by the ты form; mastery: recall of я, ты, они forms.
@@ -425,8 +483,8 @@ what the app logs before the concept counts as mastered (mastery model, D8).
 #### Pronunciation
 
 #### `hard-and-soft-consonants` · A1 · pronunciation
-- **Contrast:** plain versus palatalised consonants for most pairs (t/tʲ, l/lʲ, n/nʲ…); ж, ш, ц always hard; ч, щ, й always soft [I].
-- **Scoring:** transcript-only today (did ASR hear the intended word); phoneme scoring later. Minimal-pair families by label: hard versus soft final consonant (word with and without ь); hard versus soft before а/я.
+- **Contrast:** velarised (hard) versus palatalised (soft) consonants for most pairs (t/tʲ, l/lʲ, n/nʲ…); ж, ш, ц always hard; ч, щ, й always soft [I]. Named target: the dark, velarised hard л versus soft ль; es, fr, pt and hi learners use a clear l for both.
+- **Scoring:** transcript-only today (did ASR hear the intended word); phoneme scoring later. Minimal-pair families by label: hard versus soft final consonant (word with and without ь); hard versus soft before а/я; hard л versus soft ль.
 - **Typical errors:** en, es, fr, pt produce no palatalisation or add a full y-glide; hi has no palatalisation contrast.
 - **Teach and test:** listening discrimination first (pairs), then imitation; mastery is listening accuracy (pronunciation excluded from level-up, D8).
 
@@ -437,19 +495,19 @@ what the app logs before the concept counts as mastered (mastery model, D8).
 - **Teach and test:** tap-to-hear, stress-mark tasks (mark the stressed vowel); mastery: stress-marking accuracy on known words.
 
 #### `vowel-reduction` · A1 · pronunciation
-- **Contrast:** unstressed о and а merge (akanye); unstressed е, я after soft consonants towards и (ikanye) [I].
+- **Contrast:** unstressed о and а merge (akanye), in two degrees: a-like just before the stress, a weak schwa elsewhere; before the stress, after soft consonants, е and я move towards и (ikanye); after ж, ш, ц unstressed е and а move towards ы; in unstressed endings я and а are a weak schwa, not и [I].
 - **Scoring:** transcript-only; unreduced о is an accent marker, rarely an intelligibility problem.
 - **Typical errors:** es, fr, hi read every о as о (spelling pronunciation); pt positive transfer.
 - **Teach and test:** listen-and-spell (which letter?) tasks, linking to stress; mastery: listening-spelling accuracy.
 
 #### `the-y-vowel` · A1 · pronunciation
-- **Contrast:** ы (central/back unrounded) versus и; ы follows hard consonants.
+- **Contrast:** ы (close central unrounded) versus и; ы follows hard consonants.
 - **Scoring:** minimal pairs by label (hard consonant + ы versus soft + и); transcript-only.
 - **Typical errors:** all native languages substitute и or a diphthong.
 - **Teach and test:** discrimination then imitation; mastery: listening discrimination ≥ 90%.
 
 #### `devoicing-and-assimilation` · A1 · pronunciation
-- **Contrast:** final devoicing (b→p, d→t, z→s, v→f, g→k, zh→sh); regressive voicing assimilation in clusters; в does not trigger voicing [I].
+- **Contrast:** final devoicing (b→p, d→t, z→s, v→f, g→k, zh→sh); regressive assimilation in obstruent clusters: voiced obstruents devoice before voiceless ones, and voiceless obstruents voice only before б, г, д, ж, з; в (which itself devoices) and the sonorants м, н, л, р, й never trigger voicing [I].
 - **Scoring:** transcript-only; spelling-pronunciation cases flagged.
 - **Typical errors:** en, fr voice final consonants; spelling-based voicing.
 - **Teach and test:** "spelt X, said Y" listening tasks; mastery: dictation accuracy on devoiced words.
@@ -462,8 +520,8 @@ what the app logs before the concept counts as mastered (mastery model, D8).
 
 #### `rolled-r` · A1 · pronunciation
 - **Contrast:** tap/trill р and soft рʲ.
-- **Scoring:** a clear tap is accepted; an approximant (en) or uvular (fr) r is feedback, not a fail.
-- **Typical errors:** en approximant; fr, pt-BR uvular; es positive transfer.
+- **Scoring:** a clear tap is accepted; an approximant (en), a uvular (fr) or a velar or glottal fricative (pt-BR strong r) is feedback, not a fail.
+- **Typical errors:** en approximant; fr uvular; pt-BR: the intervocalic tap transfers (positive), but the strong r (velar or glottal fricative) must not be used for р; es positive transfer.
 - **Teach and test:** imitation with slowed audio; not gated.
 
 #### `alphabet-and-spelling-aloud` · A1 · pronunciation
@@ -473,7 +531,7 @@ what the app logs before the concept counts as mastered (mastery model, D8).
 - **Teach and test:** dictation of spelled names and emails; mastery: dictation accuracy.
 
 #### `question-intonation` · A1 · pronunciation
-- **Contrast:** yes/no question (IK-3: sharp rise on the questioned word, then fall) versus statement (IK-1); question-word questions fall (IK-2) [I].
+- **Contrast:** yes/no question (IK-3: sharp rise on the questioned word, then fall) versus statement (IK-1); in a yes/no question without ли, разве or a tag, this rise is the only marker; question-word questions fall (IK-2) [I].
 - **Scoring:** not scored automatically; listening discrimination scored.
 - **Typical errors:** en, fr, pt final rise instead of a rise on the focus word; zh hearing pitch as tone.
 - **Teach and test:** audio-only: question or statement? then imitation; mastery: discrimination accuracy.
@@ -484,7 +542,7 @@ what the app logs before the concept counts as mastered (mastery model, D8).
 - **Situation:** first meetings, online profiles, class.
 - **Frame by label:** the "they call me" name chunk (accusative pronoun + зовут), origin with из + genitive, age with the dative, job with работать + instrumental, languages with говорить по- + adverb.
 - **Register boundary:** вы by default with adults met formally; name plus patronymic recognised.
-- **Teach and test:** role-play with the AI partner; mastery: all five frames used correctly in one exchange.
+- **Teach and test:** each case frame is a fixed chunk at A1 (prerequisites now include `numbers-with-nouns` and `jobs-vocab`). Typed or Say-it items per frame on the lesson path; a scene with the AI partner once scenes exist. Mastery: each of the five frames produced at least once (typed or Say-it) across two days.
 
 #### `likes-and-dislikes` · A1 · phrasing
 - **Situation:** small talk, posts, preferences.
@@ -496,7 +554,7 @@ what the app logs before the concept counts as mastered (mastery model, D8).
 - **Situation:** shop, café, kiosk, market.
 - **Frame by label:** дайте + accusative; можно + noun/infinitive; сколько стоит/стоят; numbers with nouns.
 - **Register boundary:** вы and пожалуйста; brisk service style is normal, not rude [I].
-- **Teach and test:** listening to prices, role-play ordering; mastery: completed transaction tasks.
+- **Teach and test:** listening to prices, ordering items (дайте + accusative now has `accusative-objects` as a prerequisite); a role-play scene once built. Mastery: the default rule, with the productive use being an order with дайте or можно plus a correct number + noun chunk.
 
 #### `simple-online-posts` · A1 · phrasing
 - **Situation:** short posts, reactions, form fields (name, surname, patronymic, date of birth).
@@ -533,8 +591,8 @@ what the app logs before the concept counts as mastered (mastery model, D8).
 #### `everyday-spoken-forms` · A1 · register
 - **Situation:** hearing reduced forms (now, hello, what, thousand, at all) in clips.
 - **Frame by label:** each reduced form shown with its written form beside it; accepted in chat from A2.
-- **Register boundary:** never in formal writing; the reduced form of "what" is common in all speech [I].
-- **Teach and test:** recognition only at A1 (match reduced to written); mastery: recognition accuracy.
+- **Register boundary:** never in formal writing. Two things are kept apart: the standard pronunciation of что with ш is used by everyone (taught in `spelling-pronunciation-exceptions`); the colloquial чё-type form is marked informal and regionally and socially coloured, recognition only and not accepted in neutral chat [I].
+- **Teach and test:** recognition only (map marked; FE-21 exemption requested, §5): match reduced audio to the written form on two days. Chat acceptance from A2 belongs to `informal-messages`.
 
 ### A2
 
@@ -602,7 +660,7 @@ what the app logs before the concept counts as mastered (mastery model, D8).
 
 #### `reflexive-sya-verbs` · A2 · grammar
 - **Form:** -ся after consonants, -сь after vowels; reflexive, reciprocal, and -ся-only verbs.
-- **Meaning and use:** routine verbs, emotions, studying, meeting.
+- **Meaning and use:** routine verbs and emotions; verbs that exist only with -ся (бояться, смеяться, улыбаться); pairs where -ся changes the meaning (учить/учиться, встречать/встречаться).
 - **Typical errors:** -ся dropped (changes meaning); -ся added to transitive verbs with an object.
 - **Teach and test:** pairs with and without -ся by label; mastery: correct -ся choice.
 
@@ -621,8 +679,9 @@ what the app logs before the concept counts as mastered (mastery model, D8).
 #### `full-imperative` · A2 · grammar
 - **Form:** from the present stem: -й, -и, -ь; -те for вы; давай/давайте + perfective future or infinitive.
 - **Meaning and use:** commands, instructions, suggestions.
-- **Typical errors:** wrong stem; stress shifts; aspect choice in imperatives (later concept).
-- **Teach and test:** form drills from the они form; mastery: production on new verbs.
+- **Typical errors:** wrong stem; stress shifts; wrong aspect.
+- **Default aspect rule (review B5):** a one-off request takes the perfective; a negated imperative usually takes the imperfective (не + perfective is a warning: "mind you don't"); invitations, impatience and politeness nuances wait for `imperative-politeness-by-aspect` (B2).
+- **Teach and test:** form drills from the они form; aspect-choice tiles for one-off versus negated requests. Mastery: production on new verbs with the default aspect.
 
 #### `consonant-alternations` · A2 · grammar
 - **Form:** с–ш, з–ж, т–ч, д–ж, ст–щ, б–бл, п–пл, в–вл, м–мл in the я form or throughout; -овать → -у- in the present.
@@ -638,8 +697,8 @@ what the app logs before the concept counts as mastered (mastery model, D8).
 
 #### `short-adjective-chunks` · A2 · grammar
 - **Form:** рад, должен, готов, занят, прав, нужен, согласен with -а, -о, -ы.
-- **Meaning and use:** predicative states; agreement with the subject (and the speaker's gender).
-- **Typical errors:** long forms used predicatively for these words; masculine for women speakers.
+- **Meaning and use:** predicative states; agreement with the subject (and the speaker's gender for рад, должен, готов, занят, прав, согласен). нужен is different: it agrees with the thing needed, and the person is in the dative (like нравится); contrast with надо/нужно + infinitive.
+- **Typical errors:** long forms used predicatively for these words; masculine for women speakers; нужен made to agree with the person (all).
 - **Teach and test:** agreement tiles by subject; mastery: correct gender/number.
 
 #### `time-expressions` · A2 · grammar
@@ -718,60 +777,70 @@ what the app logs before the concept counts as mastered (mastery model, D8).
 
 #### `shopping-money-vocab` · A2 · vocabulary
 - **Scope:** shops, packaging and quantities (genitive after them), prices, card payment, receipts; band to 2,000.
+- **Size and band (review B7):** about 80 lemmas; rank band 1,001–2,000 (§4.5). Mastery: 80% of the set recalled on two different days.
 - **Each entry carries:** gender, stress, quantity frames.
 - **Typical errors:** nominative after packaging words.
 - **Teach and test:** shopping-list and receipt reading; mastery: recall plus genitive after quantities.
 
 #### `travel-transport-vocab` · A2 · vocabulary
 - **Scope:** tickets, metro, trains, buses, taxis, stops, transfers, announcements.
+- **Size and band (review B7):** about 90 lemmas; rank band 1,001–2,000 (§4.5). Mastery: 80% of the set recalled on two different days.
 - **Each entry carries:** stress, на + transport for "by", motion-verb pairing.
 - **Typical errors:** на versus в with transport; announcement listening speed.
 - **Teach and test:** announcement listening, journey planning; mastery: listening accuracy.
 
 #### `health-vocab` · A2 · vocabulary
 - **Scope:** illness, symptoms, doctors, pharmacy.
+- **Size and band (review B7):** about 70 lemmas; rank band 1,001–2,000, symptoms partly off-band (§4.5). Mastery: 80% of the set recalled on two different days.
 - **Each entry carries:** stress, the у-frame for symptoms, impersonal states.
 - **Typical errors:** possessive pain frame.
 - **Teach and test:** pharmacy role-play; mastery: describing symptoms.
 
 #### `daily-routine-vocab` · A2 · vocabulary
 - **Scope:** daily routine verbs, many with -ся, with aspect partners.
+- **Size and band (review B7):** about 70 lemmas; rank band 1,001–2,000 (§4.5). Mastery: 80% of the set recalled on two different days.
 - **Each entry carries:** aspect partner, -ся flag, stress.
 - **Typical errors:** -ся dropped; aspect in routines (imperfective for habits).
 - **Teach and test:** describe-your-day tasks; mastery: imperfective for routine.
 
 #### `leisure-sports-vocab` · A2 · vocabulary
 - **Scope:** hobbies, sport, going out; заниматься + instrumental, играть в + accusative (games), играть на + prepositional (instruments).
+- **Size and band (review B7):** about 80 lemmas; rank band 1,001–2,000 (§4.5). Mastery: 80% of the set recalled on two different days.
 - **Each entry carries:** government frame per verb.
 - **Typical errors:** в/на with играть.
 - **Teach and test:** hobby talk; mastery: correct frames.
 
 #### `describing-people` · A2 · vocabulary
 - **Scope:** appearance and character; у + genitive + feature frame; с + instrumental for features.
+- **Size and band (review B7):** about 70 lemmas; rank band 1,001–2,000 (§4.5). Mastery: 80% of the set recalled on two different days.
 - **Each entry carries:** stress, short form where frequent.
 - **Typical errors:** possessive verb for features.
 - **Teach and test:** picture description; mastery: frames used correctly.
 
 #### `feelings-vocab` · A2 · vocabulary
 - **Scope:** feelings and moods, dative + adverb frames, -ся verbs of emotion.
+- **Size and band (review B7):** about 60 lemmas; rank band 1,001–2,000 (§4.5). Mastery: 80% of the set recalled on two different days.
 - **Each entry carries:** frame (dative adverb, -ся verb, short adjective).
 - **Typical errors:** nominative experiencer.
 - **Teach and test:** emotion reaction tasks; mastery: correct frame.
 
 #### `nature-and-animals-vocab` · A2 · vocabulary
 - **Scope:** landscape, plants, animals, seasonal weather.
+- **Size and band (review B7):** about 80 lemmas; rank band 1,001–2,000, partly off-band (§4.5). Mastery: 80% of the set recalled on two different days.
 - **Each entry carries:** gender, irregular plurals, animacy (affects accusative).
 - **Typical errors:** animacy for animals forgotten.
 - **Teach and test:** picture and clip vocabulary; mastery: recall.
 
 #### `everyday-diminutives` · A2 · vocabulary
 - **Scope:** frequent diminutives (-ик, -чик, -ок, -очка, -ечка, -ка) heard in shops and families; what they signal (friendliness, softening), not just size.
+- **Size and band (review B7):** about 40 lemmas; rank band 1–2,000 (diminutives of known bases) (§4.5). Mastery: 80% of the set recalled on two different days.
 - **Each entry carries:** base noun link, gender (unchanged), stress (often shifts).
 - **Typical errors:** reading them as baby talk; producing them in formal contexts.
 - **Teach and test:** recognition first; mastery: recognition plus appropriate use in informal role-play.
 
 #### `confusable-verb-sets` · A2 · vocabulary
 - **Scope:** учить (+ accusative/dative), учиться (+ dative, or where), изучать (+ accusative, in depth), заниматься (+ instrumental, do homework/sport); знать, уметь, мочь; говорить/сказать/разговаривать; спрашивать/просить.
+- **Size and band (review B7):** about 30 lemmas; rank band 1–2,000 (about 12 sets, counted as lemmas) (§4.5). Mastery: 80% of the set recalled on two different days.
 - **Each entry carries:** government, aspect partner, stress.
 - **Typical errors:** en "study", "know", "can", "ask" each collapse two or more Russian verbs; es saber/poder helps with уметь/мочь (positive).
 - **Teach and test:** contrast sets with situation cues; mastery: ≥ 85% correct choice in mixed tasks.
@@ -779,13 +848,13 @@ what the app logs before the concept counts as mastered (mastery model, D8).
 #### Pronunciation
 
 #### `consonant-clusters` · A2 · pronunciation
-- **Contrast:** long initial and final clusters without epenthetic vowels; silent consonants in a few frequent clusters (-вств-, -стн-, -здн- type) [I].
+- **Contrast:** long initial and final clusters without epenthetic vowels; silent consonants in a few frequent clusters (-вств-, -стн-, -здн-, -лнц-, -рдц- type); сч, зч, жч read as long щ; -тся/-ться as one long ц; long consonants at prefix joins and in double letters (long in careful speech) [I].
 - **Scoring:** transcript-only; an inserted vowel that changes the word fails ASR.
 - **Typical errors:** zh, hi, es, pt insert vowels; en usually fine.
 - **Teach and test:** build-up drills (from the end of the cluster); not gated.
 
 #### `spelling-pronunciation-exceptions` · A2 · pronunciation
-- **Contrast:** г said as в in -ого/-его; ч as ш in что, конечно; сегодня; other frequent words not said as spelt.
+- **Contrast:** г said as в in -ого/-его and сегодня; ч as ш in что and the -чн- list (конечно and a short set of others); -тся/-ться as one long ц; сч, зч, жч as long щ; silent letters in -лнц-, -рдц-; loanwords with a hard consonant before е (flagged per word) [I].
 - **Scoring:** transcript-only; reading-aloud tasks.
 - **Typical errors:** spelling pronunciation (all).
 - **Teach and test:** "spelt X, said Y" cards; mastery: reading-aloud accuracy on the list.
@@ -824,9 +893,9 @@ what the app logs before the concept counts as mastered (mastery model, D8).
 
 #### `group-task-language` · A2 · phrasing
 - **Situation:** dividing a simple task.
-- **Frame by label:** давай(те), как ты думаешь, я согласен/согласна.
+- **Frame by label:** давай(те); думать in a ты/вы question; the short forms согласен/согласна.
 - **Register boundary:** ты/вы in groups.
-- **Teach and test:** AI-group tasks; mastery: suggestion, agreement and division in one task.
+- **Teach and test:** AI-group tasks once built (§5 item 11); until then a typed suggestion and a typed agreement frame. Mastery: the default rule, with the productive use being one suggestion and one agreement frame.
 
 #### `telling-what-you-did` · A2 · phrasing
 - **Situation:** weekend, trip, work.
@@ -865,10 +934,10 @@ what the app logs before the concept counts as mastered (mastery model, D8).
 #### Grammar
 
 #### `aspect-in-context` · B1 · grammar
-- **Form:** imperfective infinitive after начать, кончить, продолжать, нравится (activity), and in negated advice (не надо + imperfective); perfective after успеть, забыть (to do once) [I].
+- **Form:** imperfective infinitive after начать, кончить, продолжать, нравится (activity), and in negated advice (не надо + imperfective); perfective after успеть, забыть (to do once); the negated imperative: не + imperfective imperative for "don't", не + perfective imperative only as a warning ("mind you don't") [I].
 - **Meaning and use:** aspect forced by the governing word or by negation.
 - **Typical errors:** perfective after начать (all); perfective in negative advice (sounds like "it's impossible").
-- **Teach and test:** governing-word sets; mastery: forced-aspect accuracy ≥ 90%.
+- **Teach and test:** governing-word sets; negated-imperative pairs by label. Mastery: the default rule, plus forced-aspect accuracy ≥ 90%.
 
 #### `prefixed-motion-verbs` · B1 · grammar
 - **Form:** при-, у-, в-, вы-, пере-, под-, от-, до-, за-, об- + unidirectional stem (perfective) / multidirectional stem (imperfective); matched prepositions (в-/в, вы-/из, под-/к, от-/от, до-/до).
@@ -914,7 +983,7 @@ what the app logs before the concept counts as mastered (mastery model, D8).
 
 #### `short-form-adjectives` · B1 · grammar
 - **Form:** short forms (-, -а, -о, -ы), stress shifts; meaning differences (temporary/relative versus inherent).
-- **Meaning and use:** predicates, especially with too/enough meanings.
+- **Meaning and use:** predicates, especially with too/enough meanings. Recognition of the short past passive on signs and notices (the "closed" type) starts here (map judgement call 13), before `passive-participles` at B2.
 - **Typical errors:** long form predicatively where short is needed; stress.
 - **Teach and test:** contrast pairs by label; mastery: correct form in predicates.
 
@@ -1000,42 +1069,49 @@ what the app logs before the concept counts as mastered (mastery model, D8).
 
 #### `work-and-study-vocab` · B1 · vocabulary
 - **Scope:** jobs, workplaces, applications, schools, universities, exams and grades (the 5-point grade scale) [I]; band 2,001–3,000.
+- **Size and band (review B7):** about 150 lemmas; rank band 2,001–3,000 (§4.5). Mastery: 80% of the set recalled on two different days.
 - **Each entry carries:** stress, government, aspect partner.
 - **Typical errors:** confusable study verbs (`confusable-verb-sets`).
 - **Teach and test:** CV and school talk; mastery: recall in context.
 
 #### `technology-internet-vocab` · B1 · vocabulary
 - **Scope:** devices, apps, messengers, online services; English loans with their Russian gender and declension.
-- **Each entry carries:** gender assigned to the loan, stress (often differs from English), colloquial short forms.
+- **Size and band (review B7):** about 100 lemmas; rank band 2,001–3,000, loans partly off-band (§4.5). Mastery: 80% of the set recalled on two different days.
+- **Each entry carries:** gender assigned to the loan, stress (often differs from English), colloquial short forms, and a flag where the consonant before е stays hard.
 - **Typical errors:** English stress; not declining declinable loans.
 - **Teach and test:** app-interface reading; mastery: recall plus correct gender.
 
 #### `housing-vocab` · B1 · vocabulary
 - **Scope:** renting, flats, buildings, utilities, neighbours.
+- **Size and band (review B7):** about 80 lemmas; rank band 2,001–3,000 (§4.5). Mastery: 80% of the set recalled on two different days.
 - **Each entry carries:** stress, abbreviations in rental ads.
 - **Typical errors:** room counting conventions [I].
 - **Teach and test:** rental-ad reading (authentic images); mastery: extraction accuracy.
 
 #### `everyday-admin-vocab` · B1 · vocabulary
 - **Scope:** documents, registration, banks, forms, official letters.
+- **Size and band (review B7):** about 80 lemmas; rank band 2,001–3,000 (§4.5). Mastery: 80% of the set recalled on two different days.
 - **Each entry carries:** stress, abbreviations, formal synonyms.
 - **Typical errors:** formal/neutral synonyms mixed.
 - **Teach and test:** form filling; mastery: correct field completion.
 
 #### `false-friends` · B1 · vocabulary
 - **Scope:** look-alikes keyed by native language (en, es, pt, fr mostly; loans from French and English).
+- **Size and band (review B7):** about 60 lemmas; rank band 1–3,000 (pairs chosen by learner-language risk) (§4.5). Mastery: 80% of the set recalled on two different days.
 - **Each entry carries:** the native-language look-alike and the real meaning.
 - **Typical errors:** meaning by look-alike.
 - **Teach and test:** per-native-language sets; mastery: meaning-choice accuracy.
 
 #### `prefix-verb-families` · B1 · vocabulary
 - **Scope:** recurring prefix meanings across families (по-, при-, у-, вы-, пере-, за-, раз-, до-, про-).
+- **Size and band (review B7):** about 120 lemmas; rank band 1–3,000 (prefixed verbs of frequent bases) (§4.5). Mastery: 80% of the set recalled on two different days.
 - **Each entry carries:** base verb, prefix meaning, resulting aspect, secondary imperfective.
 - **Typical errors:** assuming prefixation never changes meaning.
 - **Teach and test:** guess-the-meaning tasks; mastery: guessing accuracy on unseen verbs.
 
 #### `culture-bound-realia` · B1 · vocabulary
 - **Scope:** in-law terms (separate words for each in-law relation) [I]; holidays (New Year as the main family holiday) and customs; dacha, banya; Soviet and post-Soviet realia; religious calendar words; presented across the Russian-speaking world, not one state.
+- **Size and band (review B7):** about 60 lemmas; rank band 2,001–3,000, mostly off-band (§4.5). Mastery: 80% of the set recalled on two different days.
 - **Each entry carries:** a short cultural gloss written neutrally, region tags where usage differs.
 - **Typical errors:** one word for all in-laws (all); politically loaded realia glossed with a slant.
 - **Teach and test:** recognition first, explanation tasks for mediation; mastery: recognition plus a correct gloss. Sensitive-topic review per brief §6.
@@ -1055,7 +1131,7 @@ what the app logs before the concept counts as mastered (mastery model, D8).
 - **Teach and test:** match reduced audio to the written form; mastery: recognition accuracy.
 
 #### `prepositions-and-clitics-in-speech` · B1 · pronunciation
-- **Contrast:** preposition + word as one phonetic word; voicing assimilation across the join (в, с, к); во, со, ко before some clusters; stress shifting onto the preposition (на́-, за́-, по́- in set pairs) or onto не (with был, было, были) [I].
+- **Contrast:** preposition + word as one phonetic word; voicing assimilation across the join (в, с, к), triggered only by a voiced obstruent, never by a sonorant or в; во, со, ко before some clusters; stress shifting onto the preposition (на́-, за́-, по́- in set pairs) or onto не (with был, было, были) [I].
 - **Scoring:** transcript-only; listening segmentation tasks.
 - **Typical errors:** pausing after prepositions; stress kept on the noun in set pairs; не stressed never.
 - **Teach and test:** segmentation listening (where are the word breaks?), imitation; not gated.
@@ -1064,7 +1140,7 @@ what the app logs before the concept counts as mastered (mastery model, D8).
 
 #### `discourse-particles` · B1 · phrasing
 - **Situation:** attitude in spoken turns.
-- **Frame by label:** же (insistence, "after all"), ведь (shared knowledge), вот (presenting), ну (hesitation, urging), -то (contrastive topic), ли (question), разве (surprised doubt).
+- **Frame by label:** же (insistence, "after all"), ведь (shared knowledge), вот (presenting), ну (hesitation, urging), -то (contrastive topic), ли (question), разве (surprised doubt), неужели (surprised disbelief).
 - **Register boundary:** mostly spoken; overuse sounds pushy.
 - **Teach and test:** recognition in clips with attitude choice; mastery: correct attitude identification, then use in chat.
 
@@ -1165,7 +1241,7 @@ what the app logs before the concept counts as mastered (mastery model, D8).
 - **Teach and test:** sign and headline reading; mastery: recognition plus short-form production.
 
 #### `verbal-adverbs` · B2 · grammar
-- **Form:** imperfective -я/-а (simultaneous); perfective -в/-вши/-ши (prior).
+- **Form:** imperfective -я/-а (simultaneous); perfective -в/-вши/-ши, and -я on some prefixed verbs (the "having come/entered" type) (prior).
 - **Meaning and use:** written narration and instructions; same-subject rule.
 - **Typical errors:** dangling verbal adverbs (different subject) (all).
 - **Teach and test:** recognition then transform tasks; mastery: same-subject rule respected.
@@ -1240,42 +1316,49 @@ what the app logs before the concept counts as mastered (mastery model, D8).
 
 #### `news-and-media-vocab` · B2 · vocabulary
 - **Scope:** press, broadcast and online media; band 3,001–5,000.
+- **Size and band (review B7):** about 250 lemmas; rank band 3,001–5,000 (§4.5). Mastery: 80% of the set recalled on two different days.
 - **Each entry carries:** stress, register, collocations.
 - **Typical errors:** loanword stress.
 - **Teach and test:** headline reading; mastery: recall in context.
 
 #### `society-politics-vocab` · B2 · vocabulary
 - **Scope:** institutions, elections, law, social questions in neutral wording; editorial policy of the brief §6 applies (no state framing as fact).
+- **Size and band (review B7):** about 250 lemmas; rank band 3,001–5,000 (§4.5). Mastery: 80% of the set recalled on two different days.
 - **Each entry carries:** neutral gloss, register, region tags where terms differ by country.
 - **Typical errors:** loaded synonyms used as neutral.
 - **Teach and test:** news-text reading; mastery: neutral-term choice.
 
 #### `business-and-economy-vocab` · B2 · vocabulary
 - **Scope:** companies, labour market, finance, trade.
+- **Size and band (review B7):** about 200 lemmas; rank band 3,001–5,000 (§4.5). Mastery: 80% of the set recalled on two different days.
 - **Each entry carries:** stress, abbreviations, loan status.
 - **Typical errors:** anglicism versus native-term register.
 - **Teach and test:** business news; mastery: recall.
 
 #### `science-environment-vocab` · B2 · vocabulary
 - **Scope:** climate, energy, health research, technology.
+- **Size and band (review B7):** about 200 lemmas; rank band 3,001–5,000 (§4.5). Mastery: 80% of the set recalled on two different days.
 - **Each entry carries:** international-root links, stress.
 - **Typical errors:** stress by international pattern.
 - **Teach and test:** popular-science clips; mastery: recall.
 
 #### `arts-culture-vocab` · B2 · vocabulary
 - **Scope:** literature, film, music, theatre, ballet, reviews.
+- **Size and band (review B7):** about 200 lemmas; rank band 3,001–5,000 (§4.5). Mastery: 80% of the set recalled on two different days.
 - **Each entry carries:** stress, review-genre collocations.
 - **Typical errors:** register of evaluative words.
 - **Teach and test:** review reading; mastery: recall.
 
 #### `word-building` · B2 · vocabulary
 - **Scope:** roots, prefixes and suffixes (agent -тель, -ник; abstract -ость, -ство; adjective -ный, -ский).
+- **Size and band (review B7):** about 200 lemmas; rank band 3,001–5,000 (derived members of known families) (§4.5). Mastery: 80% of the set recalled on two different days.
 - **Each entry carries:** root family links.
 - **Typical errors:** over-generalised suffixes.
 - **Teach and test:** word-family maps; mastery: inference on unseen words.
 
 #### `acronyms-and-stump-compounds` · B2 · vocabulary
 - **Scope:** initialisms read as letters or as words; their gender (by head noun or by form) and whether they decline; clipped compounds (гос-, спец-, -ком type).
+- **Size and band (review B7):** about 60 lemmas; rank band 3,001–5,000, mostly off-band (§4.5). Mastery: 80% of the set recalled on two different days.
 - **Each entry carries:** expansion, reading (letters or word), gender, declension flag.
 - **Typical errors:** reading letter-names wrongly; gender by form instead of head noun.
 - **Teach and test:** news reading with tap-to-expand; mastery: expansion and reading accuracy.
@@ -1312,7 +1395,7 @@ what the app logs before the concept counts as mastered (mastery model, D8).
 - **Situation:** group discussion.
 - **Frame by label:** inviting views (а + question word as a turn opener), building on others, summarising.
 - **Register boundary:** вы in mixed groups.
-- **Teach and test:** AI-group discussion; mastery: facilitation moves present.
+- **Teach and test:** AI-group discussion (not built; §5 item 11); mastery: rubric R, with the facilitation moves as the required frames.
 
 #### `hedging-and-nuance` · B2 · phrasing
 - **Situation:** softening claims.
@@ -1330,7 +1413,7 @@ what the app logs before the concept counts as mastered (mastery model, D8).
 - **Situation:** disagreeing.
 - **Frame by label:** не + согласен/согласна; a verb of saying softened with бы; не совсем as a softener.
 - **Register boundary:** direct disagreement among equals is often normal, not rude [I]; softer with superiors.
-- **Teach and test:** disagreement role-play; mastery: disagreement without rudeness flags.
+- **Teach and test:** disagreement role-play (scene, not built; §5 item 11); mastery: rubric R, with no rudeness flag from the LLM check.
 
 #### `reformulating` · B2 · phrasing
 - **Situation:** clarifying and correcting oneself.
@@ -1420,24 +1503,28 @@ what the app logs before the concept counts as mastered (mastery model, D8).
 
 #### `academic-lexicon` · C1 · vocabulary
 - **Scope:** general academic vocabulary, many Church Slavonic and international roots; band 5,001–8,000.
+- **Size and band (review B7):** about 400 lemmas; rank band 5,001–8,000 (§4.5). Mastery: 80% of the set recalled on two different days.
 - **Each entry carries:** register, root family, stress.
 - **Typical errors:** register mixing.
 - **Teach and test:** lecture and essay reading; mastery: recall in context.
 
 #### `proverbs-and-references` · C1 · vocabulary
 - **Scope:** proverbs and the quotations from films, cartoons and literature that people allude to; shared across the Russian-speaking world.
+- **Size and band (review B7):** about 150 lemmas; rank band off-band (fixed expressions, counted as units) (§4.5). Mastery: 80% of the set recalled on two different days.
 - **Each entry carries:** literal gloss, meaning, source, register.
 - **Typical errors:** literal reading.
 - **Teach and test:** recognise-and-explain tasks; mastery: correct meaning.
 
 #### `synonym-precision` · C1 · vocabulary
 - **Scope:** near-synonyms by meaning, register and collocation.
+- **Size and band (review B7):** about 200 lemmas; rank band 5,001–8,000 (§4.5). Mastery: 80% of the set recalled on two different days.
 - **Each entry carries:** contrast notes, collocates.
 - **Typical errors:** register mismatch.
 - **Teach and test:** best-word choice; mastery: accuracy.
 
 #### `slang-and-youth-lexicon` · C1 · vocabulary
 - **Scope:** current informal words from vlogs, music and chats, with age, region and expected lifespan.
+- **Size and band (review B7):** about 200 lemmas; rank band off-band (subtitles under-count slang; spoken counts from pool transcripts) (§4.5). Mastery: 80% of the set recalled on two different days.
 - **Each entry carries:** date seen, region tag, register, stability flag; reviewed yearly.
 - **Typical errors:** using dated slang; anglicism slang in formal contexts.
 - **Teach and test:** recognition first; mastery: recognition accuracy.
@@ -1462,7 +1549,7 @@ what the app logs before the concept counts as mastered (mastery model, D8).
 - **Situation:** arguing at length.
 - **Frame by label:** anticipating objections, rhetorical questions, concessive frames.
 - **Register boundary:** formal or semi-formal.
-- **Teach and test:** debate tasks; mastery: rubric-based.
+- **Teach and test:** debate tasks; mastery: rubric R (§2 preamble): the Form or Frame labels above, register and stance by the LLM check, two passes on different days.
 
 #### `explaining-cultural-references` · C1 · phrasing
 - **Situation:** explaining references to outsiders.
@@ -1474,7 +1561,7 @@ what the app logs before the concept counts as mastered (mastery model, D8).
 - **Situation:** natural conversation.
 - **Frame by label:** idioms, particles, fixed expressions used without searching.
 - **Register boundary:** per idiom.
-- **Teach and test:** spontaneous dialogue; mastery: rubric.
+- **Teach and test:** spontaneous dialogue; mastery: rubric R (§2 preamble): the Form or Frame labels above, register and stance by the LLM check, two passes on different days.
 
 #### `irony-and-understatement` · C1 · phrasing
 - **Situation:** humour and deadpan.
@@ -1486,13 +1573,13 @@ what the app logs before the concept counts as mastered (mastery model, D8).
 - **Situation:** guiding a group.
 - **Frame by label:** open questions, summarising, weighing viewpoints.
 - **Register boundary:** вы in mixed groups.
-- **Teach and test:** AI-group discussion; mastery: rubric.
+- **Teach and test:** AI-group discussion; mastery: rubric R (§2 preamble): the Form or Frame labels above, register and stance by the LLM check, two passes on different days.
 
 #### `storytelling-and-anecdote` · C1 · phrasing
 - **Situation:** telling a story or anekdot.
 - **Frame by label:** historic present, timing, the punchline.
 - **Register boundary:** anekdot themes can be offensive; content filter.
-- **Teach and test:** retelling tasks; mastery: rubric.
+- **Teach and test:** retelling tasks; mastery: rubric R (§2 preamble): the Form or Frame labels above, register and stance by the LLM check, two passes on different days.
 
 #### `synthesis-of-sources` · C1 · phrasing
 - **Situation:** combining sources.
@@ -1510,7 +1597,7 @@ what the app logs before the concept counts as mastered (mastery model, D8).
 - **Situation:** long texts.
 - **Frame by label:** reference words (данный, этот, последний, вышеупомянутый), connectors, word order.
 - **Register boundary:** formal writing.
-- **Teach and test:** cohesion-repair tasks; mastery: rubric.
+- **Teach and test:** cohesion-repair tasks; mastery: rubric R (§2 preamble): the Form or Frame labels above, register and stance by the LLM check, two passes on different days.
 
 #### Register
 
@@ -1518,7 +1605,7 @@ what the app logs before the concept counts as mastered (mastery model, D8).
 - **Situation:** moving between formal, neutral, colloquial.
 - **Frame by label:** lexical and syntactic markers of each register.
 - **Register boundary:** the skill itself.
-- **Teach and test:** rewrite-in-register tasks; mastery: rubric.
+- **Teach and test:** rewrite-in-register tasks; mastery: rubric R (§2 preamble): the Form or Frame labels above, register and stance by the LLM check, two passes on different days.
 
 #### `online-tone-and-register` · C1 · register
 - **Situation:** platform and audience.
@@ -1564,7 +1651,7 @@ what the app logs before the concept counts as mastered (mastery model, D8).
 - **Form:** marked orders for rhythm and emphasis across long sentences; adjective postposition in style.
 - **Meaning and use:** literary and rhetorical effect.
 - **Typical errors:** unintended emphasis.
-- **Teach and test:** analysis and rewriting; mastery: rubric.
+- **Teach and test:** analysis and rewriting; mastery: rubric R (§2 preamble): the Form or Frame labels above, register and stance by the LLM check, two passes on different days.
 
 #### `orthography-and-norm-variants` · C2 · grammar
 - **Form:** disputed spelling and stress points; ё in careful text; the dictionaries that settle them (Lopatin, orthoepic dictionaries).
@@ -1576,12 +1663,14 @@ what the app logs before the concept counts as mastered (mastery model, D8).
 
 #### `connotation-and-nuance` · C2 · vocabulary
 - **Scope:** connotations of near-synonyms, historically loaded words; band 8,001–12,000+.
+- **Size and band (review B7):** about 300 lemmas; rank band 8,001–12,000+ (§4.5). Mastery: 80% of the set recalled on two different days.
 - **Each entry carries:** connotation note, period and region tags.
 - **Typical errors:** neutral reading of loaded words.
 - **Teach and test:** connotation choice; mastery: accuracy.
 
 #### `rare-and-literary-lexicon` · C2 · vocabulary
 - **Scope:** rare, literary and dated words in literature and essays.
+- **Size and band (review B7):** about 500 lemmas; rank band 8,001–12,000+, mostly off-band (§4.5). Mastery: 80% of the set recalled on two different days.
 - **Each entry carries:** register, period tag.
 - **Typical errors:** using dated words as neutral.
 - **Teach and test:** reading support; mastery: recognition.
@@ -1606,43 +1695,43 @@ what the app logs before the concept counts as mastered (mastery model, D8).
 - **Situation:** sophisticated wordplay and allusion.
 - **Frame by label:** allusions to literature, film, songs; puns.
 - **Register boundary:** audience-dependent.
-- **Teach and test:** explain-and-produce tasks; mastery: rubric.
+- **Teach and test:** explain-and-produce tasks; mastery: rubric R (§2 preamble): the Form or Frame labels above, register and stance by the LLM check, two passes on different days.
 
 #### `building-consensus` · C2 · phrasing
 - **Situation:** complex discussions.
 - **Frame by label:** summarising positions, proposing compromise.
 - **Register boundary:** formal or semi-formal.
-- **Teach and test:** AI-group negotiation; mastery: rubric.
+- **Teach and test:** AI-group negotiation; mastery: rubric R (§2 preamble): the Form or Frame labels above, register and stance by the LLM check, two passes on different days.
 
 #### `explaining-how-a-text-works` · C2 · phrasing
 - **Situation:** analysing slant and irony.
 - **Frame by label:** analysis vocabulary, attribution.
 - **Register boundary:** formal.
-- **Teach and test:** text analysis; mastery: rubric.
+- **Teach and test:** text analysis; mastery: rubric R (§2 preamble): the Form or Frame labels above, register and stance by the LLM check, two passes on different days.
 
 #### `fine-modification` · C2 · phrasing
 - **Situation:** shading meaning.
 - **Frame by label:** particles, degree words, modifiers.
 - **Register boundary:** per item.
-- **Teach and test:** paraphrase-with-nuance tasks; mastery: rubric.
+- **Teach and test:** paraphrase-with-nuance tasks; mastery: rubric R (§2 preamble): the Form or Frame labels above, register and stance by the LLM check, two passes on different days.
 
 #### `genre-conventions` · C2 · phrasing
 - **Situation:** reports, reviews, essays, complex letters.
 - **Frame by label:** structure and formulas per genre.
 - **Register boundary:** per genre.
-- **Teach and test:** genre writing; mastery: rubric.
+- **Teach and test:** genre writing; mastery: rubric R (§2 preamble): the Form or Frame labels above, register and stance by the LLM check, two passes on different days.
 
 #### `managing-online-friction` · C2 · phrasing
 - **Situation:** defusing online conflict.
 - **Frame by label:** de-escalation frames, acknowledgement, reframing.
 - **Register boundary:** platform norms.
-- **Teach and test:** scenario replies; mastery: rubric.
+- **Teach and test:** scenario replies; mastery: rubric R (§2 preamble): the Form or Frame labels above, register and stance by the LLM check, two passes on different days.
 
 #### `self-repair-and-restructuring` · C2 · phrasing
 - **Situation:** restructuring mid-utterance.
 - **Frame by label:** вернее, точнее, то есть; restarts.
 - **Register boundary:** spoken.
-- **Teach and test:** spontaneous speech tasks; mastery: rubric.
+- **Teach and test:** spontaneous speech tasks; mastery: rubric R (§2 preamble): the Form or Frame labels above, register and stance by the LLM check, two passes on different days.
 
 #### Register
 
@@ -1650,19 +1739,19 @@ what the app logs before the concept counts as mastered (mastery model, D8).
 - **Situation:** what regional, social, generational and national variation signals.
 - **Frame by label:** descriptive notes on variants.
 - **Register boundary:** never ranks speakers; politically sensitive topics (language status in neighbouring states) handled per brief §6.
-- **Teach and test:** discussion and mediation tasks; mastery: rubric.
+- **Teach and test:** discussion and mediation tasks; mastery: rubric R (§2 preamble): the Form or Frame labels above, register and stance by the LLM check, two passes on different days.
 
 #### `institutional-and-diplomatic-register` · C2 · register
 - **Situation:** institutions, diplomacy, formal public speech.
 - **Frame by label:** formulaic openings, hedged positions, nominal style.
 - **Register boundary:** formal only.
-- **Teach and test:** speech and communiqué analysis; mastery: rubric.
+- **Teach and test:** speech and communiqué analysis; mastery: rubric R (§2 preamble): the Form or Frame labels above, register and stance by the LLM check, two passes on different days.
 
 #### `cross-cultural-mediation` · C2 · register
 - **Situation:** mediating between Russian-speaking and other communities.
 - **Frame by label:** directness, smiling norms, hospitality, formality differences.
 - **Register boundary:** no stereotypes; differences framed as tendencies [I].
-- **Teach and test:** mediation scenarios; mastery: rubric.
+- **Teach and test:** mediation scenarios; mastery: rubric R (§2 preamble): the Form or Frame labels above, register and stance by the LLM check, two passes on different days.
 
 ---
 
@@ -1671,13 +1760,19 @@ what the app logs before the concept counts as mastered (mastery model, D8).
 **Inventory** [I; Avanesov tradition]:
 - **Vowels:** five stressed vowel phonemes (i, e, a, o, u); ы is treated by the Moscow school
   as an allophone of /i/ after hard consonants and by the St Petersburg school as a phoneme.
-  For teaching it is a separate target (`the-y-vowel`) either way. No phonemic length.
-- **Unstressed vowels:** two degrees of reduction. Unstressed о/а merge (akanye); after soft
-  consonants unstressed е/я move towards и (ikanye). Spelling does not show this, so **stress
+  For teaching it is a separate target (`the-y-vowel`) either way; phonetically a close central
+  unrounded vowel. No phonemic vowel length; long consonants occur at morpheme boundaries and in
+  double letters.
+- **Unstressed vowels:** two degrees of reduction. Unstressed о/а merge (akanye: a-like just
+  before the stress, a weak schwa elsewhere); before the stress, after soft consonants,
+  unstressed е/я move towards и (ikanye); after ж, ш, ц, unstressed е/а move towards ы; in
+  unstressed endings я/а are a weak schwa. Spelling does not show this, so **stress
   controls the sound** (`vowel-reduction`).
 - **Consonants:** about 34–36 phonemes; most come in **hard/soft (plain/palatalised) pairs**;
   ж, ш, ц always hard; ч, щ (long soft), й always soft; velars soften only before front vowels
-  in native words. Voicing pairs with final devoicing and regressive assimilation.
+  in native words. Hard consonants are velarised, most audibly the dark hard л. Voicing pairs
+  with final devoicing and regressive assimilation, triggered only by voiced obstruents (never by
+  в or the sonorants).
 - **Stress:** free and mobile; no tone, no pitch accent. Stress is lexical and morphological
   (paradigm patterns, `stress-patterns-in-paradigms`) and distinguishes homographs.
 
@@ -1688,7 +1783,7 @@ what the app logs before the concept counts as mastered (mastery model, D8).
 | es | reduction (reads every о as о), ы, ш/щ, clusters | trilled r, five vowels |
 | zh-Hans | clusters (vowel insertion), final consonants, voicing, stress heard as tone | pinyin sh and r give a start on ш and ж (partial) |
 | hi | palatalisation, ы, clusters at word edges | dental т/д, retroflex-like ш |
-| pt-BR | ы, hard/soft beyond t/d, rolled r (uvular in many accents) | reduction, palatalised t/d before i |
+| pt-BR | ы, hard/soft beyond t/d, the strong r (velar or glottal fricative) used for р | reduction, palatalised t/d before i, the intervocalic tap |
 | fr | stress (fixed final in French), hard/soft, rolled r | ш/ж (French ch, j), tu/vous habits for register |
 
 **Connected speech:** voicing assimilation across word boundaries, prepositions and не as
@@ -1696,11 +1791,14 @@ proclitics (`prepositions-and-clitics-in-speech`), cluster simplification, fast-
 reductions (`fast-speech-forms`).
 
 **Intonation:** Bryzgunova's seven constructions; IK-1 to IK-4 taught at A1–A2, IK-5 to IK-7
-at C1. Yes/no questions are marked only by IK-3 on the focus word (`question-intonation`).
+at C1. An everyday yes/no question without ли, разве or a tag is marked only by IK-3 on the focus
+word (`question-intonation`).
 
 **Script–sound mapping:** near one-to-one for consonants (with the softening rule carried by
-the following vowel letter or ь); vowels depend on stress. The frequent exceptions
-(`spelling-pronunciation-exceptions`) are a short closed list.
+the following vowel letter or ь, except after ж, ш, ц and in hard-е loans); vowels depend on
+stress. The frequent exceptions (`spelling-pronunciation-exceptions`) are a short list: г as в
+in -ого/-его, ч as ш in что and the -чн- set, -тся/-ться, сч/зч/жч, silent letters, and the
+hard-е loans.
 
 **What ASR and TTS can and cannot do** [I unless tagged]:
 - ASR: Russian is high-resource; Whisper-class and MMS-class recognisers transcribe it well;
@@ -1745,7 +1843,13 @@ reduced forms (`ru.md` §3: the clipped "now" at form rank 6,935 [V computed, ma
 spoken-form normaliser and Okiri's own transcripts fix the latter.
 
 **Computed today from `ru_50k.txt`** [V computed, lemmatised with pymorphy3 top parse, ё folded
-to е, non-Cyrillic tokens excluded]:
+to е, non-Cyrillic tokens excluded]. Token filter: a form counts if it is all Cyrillic letters
+(with internal hyphens allowed); the denominator is all 144,780,175 tokens of the file,
+including the 0.40% non-Cyrillic ones. Reviewer B's independent rerun (top parse, ё folded,
+Cyrillic and hyphen tokens only, denominator not stated) gave 18,635 lemmas and
+56.6/75.4/82.3/88.6/91.8/95.3/97.6/99.0% at the same cut-offs; the difference comes from the
+token filter and the denominator and changes no band. The counting script was a scratch file
+and is not in the repository (§5, item 3):
 - 50,000 forms, 144,780,175 tokens; forms containing ё are 1.14% of tokens; non-Cyrillic
   tokens 0.40%.
 - 19,072 lemmas after lemmatisation.
@@ -1818,10 +1922,14 @@ their level first, then add low-frequency topic words the can-do needs, flagged 
 ### 4.6 Share-alike consequence (per `vocabulary-frequency-plan.md` §1.2 [V-doc])
 
 - **Server-only ranks** (Supabase `word_frequency`, clients get "teach these next"): nothing to
-  release; attribution kept as good practice.
+  release; attribution kept as good practice. **Caveat (medium confidence,
+  `vocabulary-frequency-plan.md` §1.2 [V-doc]):** insubstantial portions can add up. The server
+  sends lemma segments with every caption line (`non-latin-foundation.md` §5.3 [V-doc]); if
+  those payloads also carry ranks or bands, a client could rebuild a substantial part of the
+  table. Send no rank or band per segment, or treat the payload as the bundled case.
 - **A rank-and-lemma table bundled in the app:** that file, and only that file, is released
   under **CC BY-SA 4.0**, with credit to FrequencyWords (Hermit Dave) and OpenSubtitles
-  (Lison & Tiedemann 2016), the version, a statement that it was modified (lemmatised,
+  (Lison, Tiedemann & Kouylekov 2018, OpenSubtitles2018 [I]), the version, a statement that it was modified (lemmatised,
   normalised, re-ranked), and a link to the licence; the same file published DRM-free at a
   public URL; an About → Credits entry. If OpenCorpora proves to be CC BY-SA, add its credit to
   the same file.
@@ -1840,8 +1948,10 @@ their level first, then add low-frequency topic words the can-do needs, flagged 
 3. **`ru_full.txt`:** rerun §4.1 on the full list; replace the coverage figures.
 4. **Brief and index drift (not my files):** `docs/languages/ru.md` §2.1 calls FrequencyWords
    "Repository MIT"; its README says content is CC BY-SA 4.0 (fixed in `ru.md` today). The
-   curriculum index (`README.md`) says 13 script-track concepts and 228 concepts for ru; the
-   map has 12 script concepts and now 245. Owner of those files to update.
+   curriculum index (`README.md`) still says 228 concepts for ru (now 245). Its "13
+   script-track concepts" is not drift: it follows `non-latin-foundation.md` §2.1, which counts
+   the 12 `script-` concepts plus `alphabet-and-spelling-aloud` (review B10). Owner of those
+   files to update the count.
 5. **кофе gender:** accept neuter with a note (current notes) or mark as error in formal tasks?
 6. **Address nouns for strangers** (`addressing-strangers`): which are taught for production
    versus recognition; politeness varies by age and region and AI review cannot settle it.
@@ -1853,6 +1963,26 @@ their level first, then add low-frequency topic words the can-do needs, flagged 
    reviewers check against references they can open; nothing is native-checked.
 10. **Script concept category** (grammar here, pronunciation in `ko.md`): unchanged; one
     convention for all non-Latin maps is still an owner decision (`ru.md` judgement call 11).
+11. **Formats not built block feed-path mastery** for the rubric-R blocks (B2–C2) and for the
+    scene parts of A1–B1 phrasing: Talk/Text scenes, AI-group discussion, negotiation and
+    spontaneous dialogue (`curriculum-map.md` §2, gap 3). Until they exist, those concepts are
+    proved only by the lesson-path free response (review B3).
+12. **Recognition-only list and the reading gate (not my files):** the map now marks
+    `script-cyrillic-overview`, `everyday-spoken-forms` and `older-and-church-slavonic-forms`
+    recognition only. The curriculum index (`README.md`, ru line), the FE-21 exemption request
+    and `ConceptTaxonomy.recognitionOnlyIds` need them added; `non-latin-foundation.md` test A4
+    must exclude `script-cyrillic-overview` as well as `script-italic-and-handwritten-forms`
+    (its own §2.4 rule already says "not marked recognition-only"). `script-yo-and-stress-marks`
+    now has a productive item and stays in the gate (review B2).
+13. **FrequencyWords as primary, against brief §2.1** *(judgement)*: the brief ranks
+    FrequencyWords "Check only" and makes pool captions and Scribe transcripts the primary
+    sources. These notes use FrequencyWords as the licence-cleared bootstrap primary until pool
+    and Scribe counts exist, then demote it to a cross-check (review B10).
+14. **Migration to `docs/languages/STANDARD.md`** (gate block, per-entry Sources line with a tag)
+    is not done; this file is in the interim `notes/README.md` format (review B13).
+15. **Participle recognition and aspect placement against TRKI** (map judgement calls 12 and
+    13): both are deliberate departures recorded as [I]; check against the published TRKI
+    Elementary and First standards.
 
 ---
 
@@ -1871,6 +2001,9 @@ Read today (9 December 2026) [V]:
 
 Computed today [V computed]: lemma counts and coverage in §4.1, from the FrequencyWords file
 above with pymorphy3 2.0.6.
+Resolver, same day [V computed]: letter shares from the same `ru_50k.txt` (re-downloaded),
+weighted by form counts, 651,934,644 letters: ь 2.32%, ы 2.08%, б 1.95%, з 1.59%, г 1.52%,
+э 0.77%, ю 0.69%, ё 0.25%, ф 0.15%, ъ 0.02% (used for the `script-signs-and-rare-letters` fix).
 
 Okiri documents [V-doc]: `docs/curriculum/ru.md`; `docs/curriculum/can-do.md`;
 `docs/curriculum/notes/README.md`; `docs/curriculum/README.md`; `docs/languages/ru.md`
@@ -1881,4 +2014,4 @@ Okiri documents [V-doc]: `docs/curriculum/ru.md`; `docs/curriculum/can-do.md`;
 Reference works, not opened today [I]: Shvedova (ed.) *Русская грамматика* (1980); Zaliznyak,
 *Грамматический словарь русского языка*; Avanesov, *Русское литературное произношение*;
 Bryzgunova, *Звуки и интонация русской речи*; Lopatin (ed.) *Правила русской орфографии и
-пунктуации* (2006); TRKI lexical minimums (Zlatoust); Lison & Tiedemann (2016), OpenSubtitles2016.
+пунктуации* (2006); TRKI lexical minimums (Zlatoust); Lison, Tiedemann & Kouylekov (2018), OpenSubtitles2018 (the source of the 2018 lists).

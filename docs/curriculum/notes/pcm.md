@@ -1,6 +1,6 @@
 # Nigerian Pidgin (pcm, Naijá): teaching notes, completeness check and frequency plan
 
-**Status:** author draft, session 8 (languages B), 9 December 2026. AI-written; **no native
+**Status:** author draft, revised by the resolver after two AI reviews, session 8 (languages B), 9 December 2026. AI-written; **no native
 speaker has reviewed it, and none is assumed or promised.** Two independent AI reviewer passes
 follow in `docs/curriculum/reviews/pcm.md` (resolver's job). Format: `notes/README.md` §3.
 
@@ -13,9 +13,14 @@ English-leaning form accepted in production.
 - The map was re-read in full and re-validated with `validate.py` after this session's
   additions (187 concepts, OK) [V computed].
 - UD_Naija-NSC: `LICENSE.txt` and `README.md` fetched from the GitHub repository; the train and
-  dev `.conllu` files downloaded and counted (the test file was refused with HTTP 429, so the
-  counts below cover train + dev: 8,268 sentences, 91,083 words in the `text_orthographic`
-  tier) [V computed]. Every count in this file tagged [V computed UD] comes from that run.
+  dev `.conllu` files downloaded and counted (the test file was refused with HTTP 429 at first, so
+  the counts below cover train + dev: 8,268 sentences, 91,083 words in the `text_orthographic`
+  tier) [V computed]. Every count in this file tagged [V computed UD] comes from that run, or from
+  the UPOS/deprel columns of the same two files where a part of speech is named.
+- **Resolver pass (same day):** the test split was downloaded on a second try (HTTP 200) and
+  `LICENSE.txt` and `README.md` re-fetched. The full treebank (9,240 sentences, 101,090
+  orthographic words) reproduces the map's [M UD] figures, and the five rows added today were
+  recounted on it in the map. This file keeps its train + dev counts, labelled as such.
 - FineWeb-2 dataset card (`license: odc-by`) and the Nigerian Pidgin ASR 1.0 card
   (`license: cc-by-4.0`) fetched on Hugging Face [V].
 - Common Voice language statistics API: `pcm` 16 h recorded, 13 h validated, 60 speakers,
@@ -61,7 +66,7 @@ map today (revision note in the map header).
 | G17 | Coordination | `everyday-connectors` | |
 | G18 | Adverbial subordination | `time-clauses-wen`, `make-subjunctive` (purpose), `cause-and-consequence`, `concession-and-opposition`, `if-clauses-pcm` | |
 | G19 | Relative clauses | `relative-clauses-wey` | |
-| G20 | Complements, reported speech | `complement-sey`, `reported-speech-pcm` | Indirect questions with *if* inside `reported-speech-pcm` |
+| G20 | Complements, reported speech | `complement-sey` (A2 since the resolver pass), `reported-speech-pcm` | Indirect questions with *if* inside `reported-speech-pcm` |
 | G21 | Conditionals | `if-clauses-pcm`, `irrealis-for-conditional` | |
 | G22 | Voice and valency | `passive-dem-impersonal`, `causative-make`, `serial-verbs-pcm` (*give* for the receiver), `reflexive-self-body` (reciprocal) | No passive or applicative morphology (N/A) |
 | G23 | Mood, evidentials | `make-subjunctive`, `irrealis-for-conditional` | No grammatical evidential (N/A); hearsay *dem sey* is lexical, taught in `reported-speech-pcm` |
@@ -71,26 +76,26 @@ map today (revision note in the map header).
 | G27 | Discourse particles | `sentence-particles-o-sha`, `stance-particles-nuance`, `spoken-fillers`, `interjections-and-clicks-pcm` | |
 | G28 | Ellipsis, cohesion, reference | `written-cohesion`, `topic-and-dislocation-pcm`, **added: `reference-and-ellipsis-pcm`** | |
 | G29 | Honorifics | `respect-and-address-terms`, `greetings-politeness`, `polite-requests` | Not grammaticalised: pronouns carry no politeness [V-doc AP17 F18 in map] |
-| G30 | Literary, archaic, formal written | `religious-register-pcm`, `literary-and-journalistic-register`, `rare-and-literary-lexicon`, `deep-naija-recognition` | No separate literary grammar; the Pidgin Bible and SNO prose are the written registers |
+| G30 | Literary, archaic, formal written | `religious-register-pcm`, `literary-and-journalistic-register`, `rare-and-literary-lexicon`, `deep-naija-recognition` | No separate literary grammar [I]; the Pidgin Bible and SNO prose are the written registers, and each register concept carries one recognition item on their grammar |
 
 ### Pronunciation, vocabulary, register, script
 
 | # | Covered by | Note |
 |---|---|---|
-| P1 | `vowel-system-pcm`, `th-stopping-pcm`, `final-consonants-pcm`, `labial-velars-kp-gb` | Palatal nasal *ny* handled in `vowel-system-pcm` notes and §3 |
+| P1 | `vowel-system-pcm`, `th-stopping-pcm`, `final-consonants-pcm`, `labial-velars-kp-gb` | `labial-velars-kp-gb` re-described to cover the consonants English lacks (*ny*, prenasalised sounds) |
 | P2 | `tone-and-pitch-pcm`, `stress-and-rhythm-pcm` | Two tones per APiCS; pitch-accent analysis noted |
 | P3 | `connected-speech-pcm`, `fast-speech-reductions-pcm` | |
 | P4 | `question-intonation`, `expressive-intonation`, `prosody-for-precision` | |
 | P5 | `everyday-spelling-pcm`, `sno-spelling-layer`, `alphabet-and-spelling-aloud` | |
 | P6 | `continuum-pronunciation-pcm`, `regional-variety-recognition`, `regional-accents` | |
 | V1 | All shared ids of `can-do.md` §2 at their default levels | None left out |
-| V2 | Map summary table (~1,000 / 2,000 / 3,000 / 4,500 / 6,500+ / 9,000+) | Rank bands in §4 |
+| V2 | Map summary table (~1,000 / 2,000 / 3,000 / 4,500 / 6,500+ / 9,000+) | Rank bands in §4. The topic concepts carry only part of each band; the rest is taught and counted through the vocabulary model and the feed, not as concepts (§4, "Words beyond the topic concepts") |
 | V3 | `word-building`, `reduplication-pcm`, `verb-noun-collocations`, `serial-verbs-pcm` | |
 | V4 | `family-vocab`, `respect-and-address-terms`, `food-drink-vocab`, `religious-register-pcm`, **added: `culture-and-ceremony-vocab-pcm`** | |
 | R1 | `greetings-politeness`, `respect-and-address-terms`, `polite-requests` | |
 | R2 | `informal-messages`, `online-comments-and-replies`, `everyday-spelling-pcm`, `formal-register` | |
 | R3 | `naija-and-english`, `continuum-shifting-pcm`, `local-language-insertions`, `code-switching-for-effect`, `register-switching`, `regional-variety-recognition` | |
-| R4 | `strong-language-awareness`, `interjections-and-clicks-pcm`, `yabis-and-banter` | Shared default C1 kept; B1 interjections carry early warnings *(judgement)* |
+| R4 | `strong-language-awareness`, `interjections-and-clicks-pcm`, `yabis-and-banter` | Shared default C1 kept, now flagged "Recognition only."; B1 interjections carry early warnings and the A2 feed a content-strength label on skits *(judgement)* |
 | S1 | `everyday-spelling-pcm`, `sno-spelling-layer` | Latin script; no script track |
 | S2 | `everyday-spelling-pcm` | Everyday spelling needs no special characters; SNO's optional acute accent by long-press. No separate concept needed *(judgement)* |
 | S3 | `sno-spelling-layer` | The SNO tone-accent caption toggle is the reading aid; fading rule in its block |
@@ -121,34 +126,61 @@ classifiers, honorific morphology, evidential morphology, script track.
 [V computed UD] are from the train + dev run described in the header; counts tagged [V-doc map]
 are the map's full-treebank [M] counts.
 
+**Mastery evidence (applies to every block; `MasteryRule.swift`, `curriculum-map.md` §2).** A
+concept is mastered when the estimate reaches the earn line (about 85%) and the learner has correct
+graded answers on **two different days**, covering **recognition** (picking the right answer) and
+**recall** (typing or arranging the form), plus, for a **grammar** concept, **one productive use**:
+a typed answer or correct use in a Talk/Text scene judged by `SceneJudge`. A concept flagged
+"Recognition only." in the map is mastered on recognition alone, on two days. No block sets its own
+percentage; where a block names an item type, it says which of these three it supplies. By
+category, unless a block says otherwise:
+- **Grammar:** recognition = a clip-line choice; recall = a typed slot fill or card arrangement with
+  the form; productive = a typed answer or a Text-scene target that needs the form.
+- **Vocabulary:** recognition = picture or clip choice; recall = typing the word (everyday spelling,
+  every variant accepted).
+- **Phrasing and register:** recognition = choosing the fitting frame for a situation; recall and
+  the proof turn = a Text-scene target judged by `SceneJudge`.
+- **Pronunciation:** practice only, outside level-up (D8); never a proof route.
+
+**Feed path.** The For you feed proves mastery only through concept-tagged graded items booked via
+`AppStore.recordConceptAnswer`: grammar by a tagged recall quick check on a clip line plus a
+Text-scene target for the productive use; vocabulary by tagged recognition and recall quick checks;
+phrasing and register by a scene target; recognition-only concepts by tagged clip recognition checks
+on two days. Watching never counts, and **Say it attempts are practice: they prove nothing**.
+
+**Speech is not a proof route for pcm at launch.** No live pcm recogniser is built and ElevenLabs
+Agents do not accept pcm ([V-doc `docs/languages/pcm.md` §4]). Every block whose task is spoken also
+has a typed Text-scene route, which is the proof; speaking becomes a proof route only after the
+chunked recogniser passes its 50-attempt check.
+
 ### A1
 
 #### `no-inflection-pcm` · A1 · grammar
 - **Form:** one invariant form per verb and noun; tense, aspect and mood as separate preverbal words (*dey, go, don, bin*); plural optional.
 - **Meaning and use:** the frame for everything else: the learner stops looking for endings and starts listening for the word before the verb.
 - **Typical errors:** es, pt-BR, fr, hi natives add person or tense endings or English *-ed/-s* by analogy; English *-s, -ing, -ed* in English-leaning speech is accepted, not an error [V-doc map decision 1].
-- **Teach and test:** taught as an orientation card, then proven through the marker concepts; recognition item: spot the time word or marker that carries tense in a clip line.
+- **Teach and test:** taught as an orientation card; recognition: spot the time word or marker that carries tense in a clip line; recall and productive use (its own items, not credited from other concepts): type a marker-only frame for an English prompt with no English ending (SUBJ + *go* + VERB, not VERB + *-ed*), on two days.
 
 #### `pronouns-pcm` · A1 · grammar
-- **Form:** *I/a, mi, you/yu, im, e, we/wi, una, dem*; subject, object and emphatic forms differ mainly by tone [V-doc AP17 F13, F17]; *una* 233, *dem* 810 [V computed UD].
+- **Form:** *I/a, me* (object; *mi* in SNO and APiCS), *you/yu, im, e, we, una, dem*, and *de* "they" as a subject before a marker or verb; subject, object and emphatic forms differ mainly by tone [V-doc AP17 F13, F17]; *una* 233, *dem* 810, *me* 867 (*mi* 2), *de* 1,104 of which 1,076 are subjects (UPOS PRON, deprel nsubj) [V computed UD].
 - **Meaning and use:** one third-person form for he, she and it; *una* is plural "you" and the everyday form, not polite or rude; *e* also serves as the dummy subject for weather and "there is".
 - **Typical errors:** en learners use *im* for objects only or avoid *e*; es/pt-BR/hi/fr expect a gender split; zh-Hans transfers well (one spoken third person).
-- **Teach and test:** chunk first (subject + *dey*); recognition of *a* for *I* in fast speech; productive: choose the pronoun in a slot; mastery = correct *una* vs *you* across three items.
+- **Teach and test:** chunk first (subject + *dey*); recognition of *a* for *I* and of *de* for "they" in fast speech; recall: choose the pronoun in a slot; productive: a typed answer with *una* or *dem/de* as subject.
 
 #### `object-clitic-am` · A1 · grammar
 - **Form:** *am* after the verb for a third-person object (him, her, it) [V-doc AP17 F59]; 1,235 [V computed UD], rank 12.
 - **Meaning and use:** the everyday third-person object; the coda of the verb resurfaces before it (§3).
 - **Typical errors:** en hear "I am" and misparse; learners drop it and leave the verb bare; es/pt-BR/fr try to place it before the verb like their clitics.
-- **Teach and test:** contrast with *mi, you, dem* objects; listening item: who/what is *am* in a clip; productive: VERB + *am* slot; mastery = recognises *am* at normal speed in 4 of 5 lines.
+- **Teach and test:** contrast with *me, you, dem* objects; recognition: who/what is *am* in a clip; recall and productive: type VERB + *am* in a slot.
 
 #### `bare-verb-reading-pcm` · A1 · grammar
 - **Form:** no marker: action verb = completed past, state verb (*like, know, want, sabi*) = present [V-doc AP17 F51].
 - **Meaning and use:** the factative default; context and time words settle the reading.
 - **Typical errors:** en read an unmarked action verb as present (central error, map contrast notes); zh-Hans transfers well.
-- **Teach and test:** sort clip lines by "already happened" vs "true now"; then contrast with *dey* + VERB; mastery = correct reading in mixed action/state sets.
+- **Teach and test:** recognition: sort clip lines by "already happened" vs "true now"; then contrast with *dey* + VERB; recall: type the bare verb (no marker, no *-ed*) for an English past prompt; productive: a Text-scene turn telling what happened yesterday with bare verbs.
 
 #### `possessive-before-noun-pcm` · A1 · grammar
-- **Form:** possessor + noun: *my, im, una, dem* or a name before the possessed noun; NAME + *im* + NOUN also occurs [V-doc AP17 F37, F38].
+- **Form:** possessor + noun: *my, your, im* (or *his/her*), *our* (*awa* in SNO), *una, dem* or a name before the possessed noun; NAME + *im* + NOUN also occurs [V-doc AP17 F37, F38]; *my* 757, *your* 504, *our* 207 as possessors [V computed UD]; English-leaning *his, her, their* accepted.
 - **Meaning and use:** all possession, kin and body parts; *my* 757 [V computed UD].
 - **Typical errors:** fr/es/pt-BR put the possessor after (*de*-constructions); hi transfers order; en use *'s*, which is accepted from English-leaning speakers.
 - **Teach and test:** with `family-vocab`; recognition of the NAME + *im* + NOUN pattern; productive: build possessive phrase from two cards.
@@ -157,7 +189,7 @@ are the map's full-treebank [M] counts.
 - **Form:** *di* "the", *one* "a, one", both before the noun and both optional [V-doc AP17 F28–F30]; *di* 2,504, *one* 801 [V computed UD].
 - **Meaning and use:** a bare noun can be definite, indefinite, singular, plural or generic; *di* marks known referents.
 - **Typical errors:** hi and zh-Hans learners omit them (fine); en, es, fr over-use *di* where a bare noun is natural; nobody is marked wrong for either.
-- **Teach and test:** recognition first (spelling *di* vs English *the*); accept bare or marked nouns in production; no mastery gate beyond recognition plus one productive use.
+- **Teach and test:** recognition first (spelling *di* vs English *the*); accept bare or marked nouns in production; recall: type *di* or *one* in a slot where English needs an article; productive: one typed noun phrase in a Text-scene turn.
 
 #### `plural-dem-pcm` · A1 · grammar
 - **Form:** NOUN + *dem* for plural when it matters; English *-s* accepted [V-doc AP17 F22, F23].
@@ -168,23 +200,23 @@ are the map's full-treebank [M] counts.
 #### `stative-verbs-as-adjectives` · A1 · grammar
 - **Form:** SUBJ + quality word with no copula; quality words take markers like verbs (*don*, *go*, *dey*) [V-doc AP17 F3, F74].
 - **Meaning and use:** describing people, food and things; *dey* + quality reads "becoming".
-- **Typical errors:** en/es/fr/pt-BR insert *be* or *na*; zh-Hans and hi (with dropped copula) transfer well.
-- **Teach and test:** taught with `copula-na-be` and `locative-dey` as the three "is" (map placement note); sorting item: which slot takes nothing.
+- **Typical errors:** en/es/fr/pt-BR and hi (Hindi predicate adjectives need *hai*) insert *be* or *na*; zh-Hans transfers well (bare predicate adjectives).
+- **Teach and test:** taught with `copula-na-be` and `locative-dey` as the three "is" (map placement note); recognition: which slot takes nothing; recall: type SUBJ + QUALITY with no copula; productive: describe a pictured dish or person in a Text-scene turn.
 
 #### `copula-na-be` · A1 · grammar
 - **Form:** *na* and *be* between subject and noun; *no be* negative; sentence-initial *na* as "it's" [V-doc AP17 F73]; *na* 1,839, *be* 985 [V computed UD].
 - **Meaning and use:** identity, names, jobs, what something is; *na* is also the focus marker later (`focus-na-cleft`).
 - **Typical errors:** learners use *be* or *na* before quality words; en natives translate every "is" as *be*.
-- **Teach and test:** three-way "is" sort (noun / quality / place); productive: name + job with *na*; mastery = the three-way sort at 80%.
+- **Teach and test:** three-way "is" sort (noun / quality / place) as recognition; recall and productive: type name + job with *na*.
 
 #### `locative-dey` · A1 · grammar
 - **Form:** SUBJ + *dey* + place; *dey* alone for "being well, existing" [V-doc AP17 F75]; same spelling as progressive, tone differs (low-tone progressive in AP17 notation).
 - **Meaning and use:** where someone is, "I'm fine", existence.
 - **Typical errors:** learners use *na* before places; es/pt-BR natives expect a separate locative verb (*estar*) and do well once mapped.
-- **Teach and test:** after `copula-na-be`; listening: place vs action reading of *dey*; no tone production is scored.
+- **Teach and test:** after `copula-na-be`; recognition: place vs action reading of *dey* in clips; recall: type SUBJ + *dey* + PLACE for a "where is" prompt; productive: say where you are in a Text-scene turn; no tone production is scored.
 
 #### `negation-no-pcm` · A1 · grammar
-- **Form:** *no* before the verb or marker; *no be* negates *na* [V-doc AP17 F100]; 1,644 [V computed UD].
+- **Form:** *no* before the verb or marker in nearly every negative; the irrealis *for* comes before *no* (`irrealis-for-conditional`) [V-doc AP17 F44 comment]; *no be* negates *na* [V-doc AP17 F100]; 1,644 [V computed UD].
 - **Meaning and use:** the single negator; no auxiliary support.
 - **Typical errors:** en insert *don't* (English-leaning, accepted in recognition, flagged as avoidance in production per decision 3); fr/es/pt-BR transfer *no/não/ne* well.
 - **Teach and test:** negate a slot frame; recognition of *no* + marker order (A2 builds on it).
@@ -193,7 +225,7 @@ are the map's full-treebank [M] counts.
 - **Form:** *dey* + VERB for ongoing and habitual action; *dey* + state for becoming [V-doc AP17 F46–F48].
 - **Meaning and use:** the most frequent form in speech (3,608 for *dey* overall [V computed UD]); covers "is doing" and "usually does".
 - **Typical errors:** en over-use it as a plain present for states; learners confuse it with locative *dey*.
-- **Teach and test:** contrast with bare verb (past) in pairs; listening: now/usually/already; mastery = correct reading in 4 of 5 mixed items.
+- **Teach and test:** contrast with bare verb (past) in pairs; recognition: now/usually/already in clips; recall: type *dey* + VERB for an "is doing" prompt; productive: a Text-scene turn about what you are doing.
 
 #### `future-go` · A1 · grammar
 - **Form:** *go* + VERB; *go dey* "will be doing"; *no go* "won't" [V-doc AP17 F43, F44].
@@ -202,7 +234,7 @@ are the map's full-treebank [M] counts.
 - **Teach and test:** distinguish marker from motion verb in clips; productive: plan with *go*.
 
 #### `questions-pcm` · A1 · grammar
-- **Form:** rising intonation; initial *abi*, *shebi*; question words first: *wetin* (393 [V computed UD]), *who, where, when, how, why, how much*, *which*.
+- **Form:** rising intonation; *abi*, *shebi* before the statement, or *abi* as a tag after it (UD *abi*: 10 sentence-initial, 30 medial, 8 final [V computed UD]); question words first: *wetin* (393 [V computed UD]), *who, where, when, how, why, how much*, *which*.
 - **Meaning and use:** everyday questions; *abi/shebi* seek agreement; *wetin* is the identity word of Naija questions.
 - **Typical errors:** en invert or add *do*; hi and zh-Hans keep question words in place (in-situ), so the fronting rule needs practice.
 - **Teach and test:** chunked questions first (*wetin* + noun); listening for the rise (with `question-intonation`); productive: ask price, place, name.
@@ -235,13 +267,13 @@ are the map's full-treebank [M] counts.
 - **Scope:** core nouns, verbs and function words of daily life; the Naija-only layer front-loaded (*pikin* 108, *sabi* 53, *wahala* 45, *oga* 70 [V computed UD]).
 - **Size and band:** ~400 lemmas of the A1 ~1,000 band (§4), ranks 1–1,000 of the spoken list.
 - **Each entry carries:** display spelling, SNO spelling, variants, origin tag (en / pt / yo / ig / ha / other), tone pattern only where contrastive, English gloss.
-- **Teach and test:** English-cognate words get recognition-only drills; Naija-only words get recall and production; receptive and productive mastery tracked apart (map vocabulary section).
+- **Teach and test:** English-cognate words get recognition drills; Naija-only words get recall and production; the concept is proven on its Naija-only layer (recognition and recall on two days); receptive and productive word counts tracked apart (map vocabulary section).
 
 #### `numbers-time` · A1 · vocabulary
 - **Scope:** English-derived numerals, naira and kobo, clock times, dates; ordinals with *number* + numeral and English ordinals [V-doc AP17 F35].
 - **Size and band:** ~60 items; all within ranks 1–2,000.
 - **Each entry carries:** display and SNO spelling, how prices are said aloud in markets (thousands shorthand to verify [I]).
-- **Teach and test:** listening to prices and times in clips; productive: say a price and a time; mastery = 5 of 5 prices transcribed.
+- **Teach and test:** listening to prices and times in clips (recognition); recall: type a heard price; productive: say or type a price and a time.
 
 #### `family-vocab` · A1 · vocabulary
 - **Scope:** parents, children, siblings, extended kin; *mama, papa, pikin, brother, sister*, also used for non-relatives.
@@ -268,7 +300,7 @@ are the map's full-treebank [M] counts.
 - **Teach and test:** colour + no-copula slot; recognition only for the green/blue note.
 
 #### `body-vocab` · A1 · vocabulary
-- **Scope:** body parts; *hand* covers hand and arm, *leg* covers leg and foot [V-doc AP17 F112, F113]; body part as subject of pain.
+- **Scope:** body parts; *hand* covers hand and arm [V-doc AP17 F112]; finger and toe are separate words (*to* "toe" in acrolectal speech) [V AP17 F113 comment]; *leg* for leg and foot [I] (verify); body part as subject of pain.
 - **Size and band:** ~30 items.
 - **Each entry carries:** the wider range where it differs from English; `false-friends` link.
 - **Teach and test:** point-to-picture items with the wide ranges; productive with `health-vocab` at A2.
@@ -322,7 +354,7 @@ are the map's full-treebank [M] counts.
 - **Teach and test:** recall for the Naija-only verbs; productive use in marker frames.
 
 #### `vowel-system-pcm` · A1 · pronunciation
-- **Contrast:** seven oral vowels written with five letters; open vs closed *e* and *o*; full vowels, no schwa [V-doc W, SNO, AP17 F121, F123]. Palatal nasal *ny* introduced here as a sound note.
+- **Contrast:** seven oral vowels written with five letters; open vs closed *e* and *o*; full vowels, no schwa [V-doc W, SNO, AP17 F121, F123]. The consonant notes (palatal nasal *ny*, prenasalised sounds, *h*) now sit in `labial-velars-kp-gb`.
 - **Scoring:** transcript-only today (no phonetic score); later alignment-based gross vowel identity (§3).
 - **Minimal-pair families:** open/closed *e*; open/closed *o*; English schwa words said with full vowels.
 - **Teach and test:** listen-and-repeat; recognition: pick the vowel heard; outside level-up (D8).
@@ -340,13 +372,13 @@ are the map's full-treebank [M] counts.
 - **Teach and test:** listening: hear the verb before *am*; teaches recognition of the same word in two shapes.
 
 #### `labial-velars-kp-gb` · A1 · pronunciation
-- **Contrast:** double-closure *kp* and *gb* vs plain *k, p, g, b* [V-doc SNO digraphs].
+- **Contrast:** double-closure *kp* and *gb* vs plain *k, p, g, b* [V-doc SNO digraphs]; also the other consonants English lacks: palatal nasal *ny* [V-doc AP17 F128] and prenasalised sounds in African-origin words [V-doc AP17 F129]; *h* is present [V-doc AP17 F130] (map re-described 9 Dec 2026).
 - **Scoring:** later alignment check of *kp/gb* vs *k/b* (§3); none today.
 - **Minimal-pair families:** *kp* vs *k*; *gb* vs *b*, in loans and ideophones.
 - **Teach and test:** articulation video; recognition in frequent words (*kpai*); hi and zh-Hans have no labial-velars, en neither.
 
 #### `everyday-spelling-pcm` · A1 · pronunciation
-- **Contrast:** BBC-style everyday spelling (*dey, wey, wetin*) as display; variants *sey/say*, *dey/de*, *wan/wanna* all accepted [V-doc BBC].
+- **Contrast:** BBC-style everyday spelling (*dey, wey, wetin*) as display; variants *sey/say/se* (complementiser), *make/meh*, *wan/wanna* all accepted [V-doc BBC]; *de* is NOT a variant of *dey* in a subject slot: in UD it is the subject pronoun "they" (1,076 of 1,104 nsubj [V computed UD]), so the normaliser folds *de* into *dey* only in a marker or verb slot.
 - **Scoring:** grader normalisation table (map decision 2); never a spelling penalty for a common variant.
 - **Families:** English-spelled vs Naija-spelled cognates (*people/pipo*).
 - **Teach and test:** reading captions; matching variants; typing needs no special characters (S2).
@@ -371,38 +403,38 @@ are the map's full-treebank [M] counts.
 
 #### `introducing-yourself` · A1 · phrasing
 - **Situation:** name, age, origin, where you stay, work, family links to Nigeria.
-- **Frame by label:** *name* + *na* + NAME; SUBJ + *dey stay* + *for* + PLACE; SUBJ + *be* + JOB.
+- **Frame by label:** *name* + *na* + NAME; SUBJ + *dey stay* + *for* + PLACE, taught as a fixed chunk before `progressive-habitual-dey` and `preposition-for-pcm` are analysed; SUBJ + *be* + JOB.
 - **Register boundary:** peer-level; to elders add greeting and title first (`greetings-politeness`).
-- **Teach and test:** guided self-introduction; mastery = 4 facts in one spoken turn graded by the lenient grader.
+- **Teach and test:** guided self-introduction; proof route: a typed Text-scene turn with four facts, judged by SceneJudge; speaking it is practice until the chunked pcm recogniser passes its 50-attempt check (`docs/languages/pcm.md` §4).
 
 #### `likes-and-dislikes` · A1 · phrasing
 - **Situation:** food, music, people, places.
 - **Frame by label:** SUBJ + *like* + THING; THING + *dey sweet* + PERSON (experiencer as object) [V-doc AP17 F67].
 - **Register boundary:** neutral; strong dislike words wait for B1.
-- **Teach and test:** recognise the reversed experiencer frame; produce two likes and one dislike.
+- **Teach and test:** recognise the reversed experiencer frame (THING + *dey sweet* + PERSON, a chunk at A1; prerequisite `progressive-habitual-dey` added); recall: pick and type the frame; productive: two likes and one dislike in a Text scene.
 
 #### `everyday-transactions` · A1 · phrasing
 - **Situation:** market stall, shop, bus, keke, okada; asking price, mild bargaining.
-- **Frame by label:** *how much* + NOUN; *abeg* + request; *make* + price counter-offer (verify bargaining routines [I]).
+- **Frame by label:** *how much* + NOUN; *abeg* + request; *make* + price as a fixed counter-offer chunk (A2 `make-subjunctive` analyses it; bargaining routines [I], verify).
 - **Register boundary:** buyer–seller banter is normal; keep *abeg* polite.
-- **Teach and test:** role-play with Kiri as seller; mastery = completed purchase with price confirmed.
+- **Teach and test:** role-play with Kiri as seller as a typed Text scene (SceneJudge target: a price agreed and confirmed); voice is optional practice until the pcm recogniser is built.
 
 #### `simple-online-posts` · A1 · phrasing
 - **Situation:** a greeting, reaction or short post in a group chat or comment thread.
-- **Frame by label:** greeting + particle *o*; reaction interjections (B1 formalises).
+- **Frame by label:** greeting + particle *o*, used as a fixed chunk at A1 (`sentence-particles-o-sha` analyses *o* at A2); reaction interjections (B1 formalises).
 - **Register boundary:** forms and official fields stay in English.
 - **Teach and test:** write a two-line post in everyday spelling; grader accepts variants.
 
 #### `relaying-simple-information` · A1 · phrasing
 - **Situation:** pass on a name, price, time or place from an English sign or another person.
-- **Frame by label:** *e sey* + information; *dem sey* + information.
+- **Frame by label:** *e sey* + information; *dem sey* + information, both taught as fixed lexical chunks at A1 (recall accepts the chunk); *sey* itself is analysed in `complement-sey` (A2).
 - **Register boundary:** informal relay between peers.
-- **Teach and test:** read an English sign, say it in Naija; mastery = all key facts kept.
+- **Teach and test:** read an English sign, type the relay in Naija (Text-scene target: all key facts kept).
 
 #### `greetings-politeness` · A1 · register
 - **Situation:** time-of-day greetings, greeting elders, *how far*, *how body*, thanks, sorry, leave-taking; *o* warms [V-doc AP17 F107].
-- **Frame by label:** greeting + *o*; greeting + title (*sir, ma*: *ma* 40 [V computed UD]).
-- **Register boundary:** *how far* is peer-level and not for elders *(judgement, verify)*; greeting elders first is expected [I].
+- **Frame by label:** greeting + *o* (a fixed chunk at A1; *o* is analysed at A2); greeting + title (*sir, ma*: *ma* 40 [V computed UD]).
+- **Register boundary:** *how far* is peer-level and not for elders *(judgement)*, to check against Deuber 2005 and BBC News Pidgin usage, otherwise stays [I]; greeting elders first is expected [I].
 - **Teach and test:** pick the right greeting for a pictured person; produce greeting + title.
 
 #### `naija-and-english` · A1 · register
@@ -417,7 +449,7 @@ are the map's full-treebank [M] counts.
 - **Form:** *don* + VERB/state; *don dey* "has started doing" [V-doc AP17 F43, F52]; *don* 743 [V computed UD].
 - **Meaning and use:** completed action or newly reached state ("already", "has become").
 - **Typical errors:** en read *don* as "done" only and miss the new-state reading; zh-Hans map it well to 了.
-- **Teach and test:** contrast bare verb vs *don* + VERB; listening: finished vs ongoing.
+- **Teach and test:** contrast bare verb vs *don* + VERB; recognition: finished vs ongoing in clips; recall: type *don* + VERB for an "already" prompt; productive: rewrite a clip line with *don* in a typed answer.
 
 #### `anterior-bin` · A2 · grammar
 - **Form:** *bin* (also *been*) before verb or state [V-doc AP17 F45, F49]; rare: 85 [V computed UD].
@@ -435,10 +467,10 @@ are the map's full-treebank [M] counts.
 - **Form:** *never/neva* replacing *no* + *don*; *never* 63 [V computed UD].
 - **Meaning and use:** "haven't yet, didn't", not only "never ever".
 - **Typical errors:** the central en misreading; every group misreads it through English.
-- **Teach and test:** explicit contrast card; listening: "not yet" vs "never" items; mastery = 4 of 5 correct readings.
+- **Teach and test:** explicit contrast card; recognition: "not yet" vs "never" items; recall: type *never* + VERB for "haven't yet"; productive: rewrite a clip line with *no* + *don* as *never* in a typed answer.
 
 #### `negation-with-markers-pcm` · A2 · grammar
-- **Form:** *no dey, no go, no bin*; *no* before the marker [V-doc AP17 F50].
+- **Form:** *no dey, no go, no bin*; *no* before these markers, but after the irrealis *for* (*for* + *no* + *bin* + *dey*) [V-doc AP17 F50; V AP17 F44 comment, ex 17-73].
 - **Meaning and use:** negating ongoing, habitual, future and past.
 - **Typical errors:** marker before *no*; en insert *don't/won't*.
 - **Teach and test:** negate given marker frames; listening for *no* + marker.
@@ -474,13 +506,13 @@ are the map's full-treebank [M] counts.
 - **Teach and test:** recognition of *body* as reflexive; productive *self*.
 
 #### `comparative-pass` · A2 · grammar
-- **Form:** QUALITY + *pass* + STANDARD; *pass all* for superlative; *like*, *reach*, *the same* for equality; *no reach* "not as much as" (verify [I]) [V-doc AP17 F41, F42]; *pass* 96 [V computed UD].
+- **Form:** QUALITY + *pass* + STANDARD; *pass all* for superlative; *like*, *reach*, *the same* for equality; *no reach* "not as much as" (verify [I]); *too*, *too much* for excess [V-doc AP17 F41, F42]; *pass* 96 [V computed UD]. "*pass* alone for too much" was removed (no source).
 - **Meaning and use:** comparing people, prices, places.
-- **Typical errors:** en and es insert *more* (accepted as English-leaning); zh-Hans transfer 比-less order differently.
-- **Teach and test:** compare two pictured items; mastery = comparative + superlative correct.
+- **Typical errors:** en and es insert *more* (accepted as English-leaning); zh-Hans: the standard follows the adjective after *pass*, the reverse of Mandarin A 比 B ADJ (Cantonese 過 has the Naija order) [I].
+- **Teach and test:** compare two pictured items (recognition); recall: type QUALITY + *pass* + STANDARD; productive: a comparative and a superlative in a Text-scene turn.
 
 #### `serial-verbs-pcm` · A2 · grammar
-- **Form:** VERB + (OBJ) + VERB with one subject: *carry come, carry go*; *give* second for the receiver [V-doc AP17 F84, F86].
+- **Form:** VERB + (OBJ) + VERB with one subject: *carry come, carry go*; *give* second for the receiver [V-doc AP17 F84, F86]; *follow* + PERSON + VERB for "with, along with" (comitative) [V AP17 F70 comment].
 - **Meaning and use:** direction, purpose, benefactive.
 - **Typical errors:** es/fr/pt-BR/en insert *and* or *to*; zh-Hans transfer well.
 - **Teach and test:** picture: bring vs take away; productive chain with *carry*.
@@ -489,10 +521,10 @@ are the map's full-treebank [M] counts.
 - **Form:** *must* + VERB; *suppose* + VERB; *no suppose* (readings [I], verify).
 - **Meaning and use:** obligation and expectation; *suppose* 68 [V computed UD].
 - **Typical errors:** en read *suppose* as "assume".
-- **Teach and test:** rule cards (should / must); recognition before production.
+- **Teach and test:** rule cards (should / must) for recognition; recall: type *must* or *suppose* in a slot; productive: a typed advice turn. Readings to check against Faraclas 1996 and UD deprel counts; [I] until then.
 
 #### `make-subjunctive` · A2 · grammar
-- **Form:** *make* + CLAUSE after *wan, tell, beg*; purpose *make* [V-doc AP17 F97, F98]; *make* 701 [V computed UD].
+- **Form:** *make* + CLAUSE after *wan, tell, beg*; purpose *make* [V-doc AP17 F97, F98]; *make* 701, and UD's *meh* 185 (AUX 136, SCONJ 37) is the same word [V computed UD].
 - **Meaning and use:** wishes about others, indirect commands, purpose.
 - **Typical errors:** en and fr map *make* to "cause"; es/pt-BR/fr subjunctive natives transfer the idea.
 - **Teach and test:** transform a command into "tell X *make*..."; listening: purpose vs causative.
@@ -505,21 +537,27 @@ are the map's full-treebank [M] counts.
 
 #### `quantifiers-pcm` · A2 · grammar
 - **Form:** *all, some, plenty, many, every, each, everybody, nobody, half, small*, *how many, how much*; *all* 341, *some* 219, *everybody* 102, *plenty* 69, *many* 64 [V computed UD].
-- **Meaning and use:** amounts in shopping, families and stories; *small* "a little" (positions of *plenty* and *small* to verify [I]).
+- **Meaning and use:** amounts in shopping, families and stories; *plenty* is also a state verb after the subject ("be plenty") [V AP17 F23 comment], which UD supports (*plenty* as clause head, deprel root, 15 of 69 [V computed UD]); *small* "a little" (position [I], verify).
 - **Typical errors:** en and fr add *of* constructions; zh-Hans add classifiers (none exist).
-- **Teach and test:** quantity pictures; *how many* vs *how much*; added 9 Dec 2026 (G14).
+- **Teach and test:** quantity pictures (recognition); *how many* vs *how much*; recall: type the quantifier in a slot; productive: a Text-scene shopping turn with *how many* or *plenty*; added 9 Dec 2026 (G14).
 
 #### `place-words-on-top-pcm` · A2 · grammar
 - **Form:** *on top, under, front, back, side, inside, middle, near*, after *for* or alone; *on top* 74, *inside* 292, *back* 136, *side* 50 [V computed UD].
 - **Meaning and use:** exact location with *dey*; word order of place word and noun varies (verify [I]).
 - **Typical errors:** learners stack English prepositions; hi natives expect postpositions.
-- **Teach and test:** where-is-it picture items; added 9 Dec 2026 (G15).
+- **Teach and test:** where-is-it picture items (recognition); recall: type *for* + place word for a pictured object; productive: give a location in a Text-scene directions task; added 9 Dec 2026 (G15).
 
 #### `time-words-and-duration-pcm` · A2 · grammar
 - **Form:** *now, now now, today, tomorrow, yesterday, before, since, till, sometimes, always*, *don tay*; *now now* 26, *since* 44, *till* 35, *don tay* 5 [V computed UD].
 - **Meaning and use:** *now now* = right away (reduplication), *don tay* = it has been long; readings [I] (verify).
 - **Typical errors:** *now now* read as "just now"; *before* read only as a conjunction.
-- **Teach and test:** timeline cards; listening for duration; added 9 Dec 2026 (G16).
+- **Teach and test:** timeline cards (recognition); listening for duration; recall: type the time word for a timeline gap; productive: a Text-scene turn on how long something took (*don tay* or *since*); added 9 Dec 2026 (G16).
+
+#### `complement-sey` · A2 · grammar
+- **Form:** VERB + *sey* + CLAUSE after *say, tell, know, think, hear, want*; optional after *know, think* [V-doc AP17 F95, F96]; *sey* 1,595 tokens, all SCONJ (mark 982, discourse or quotative 250) [V computed UD]. The verb *say* (630, all VERB) is a different word and is not evidence for the complementiser; *say* and *se* are still accepted for *sey* in learner writing.
+- **Meaning and use:** reporting, believing, hearing; the quotative *dem sey* "they say, it is said". Re-levelled from B1 on 9 December 2026 (frequency; the A1–A2 relay frames use it).
+- **Typical errors:** read as the verb "say"; en insert *that*; all spelling variants accepted.
+- **Teach and test:** chunk first (*dem sey*, *e sey*, met at A1), then analysed after *tell* and *think*; recognition: *sey* as "that" in clips; recall: type *sey* in a slot after *tell* or *think*; productive: report a thought in a typed Text-scene turn.
 
 #### `sentence-particles-o-sha` · A2 · grammar
 - **Form:** *o* (657), *sha* (62), *sef* (156), *abi* (48), *shebi* (8), *ehen* (98) [V computed UD].
@@ -582,14 +620,14 @@ are the map's full-treebank [M] counts.
 - **Teach and test:** listening discrimination first; imitation with pitch trace; never blocks level-up.
 
 #### `stress-and-rhythm-pcm` · A2 · pronunciation
-- **Contrast:** full unstressed vowels give an even rhythm; phrasal stress + tone give contours [V-doc AP17 F120 comment].
+- **Contrast:** full unstressed vowels give an even rhythm; most English-origin items carry one underlying tone that phrasal stress turns into a contour (stressed H becomes HL, stressed L becomes LH), while African-origin items are tone-specified on every syllable and do not shift; a rare downstepped high also occurs [V AP17 F120 comment]. This is why tone is scored only on taught minimal pairs.
 - **Scoring:** none automatic today; shadowing feedback is qualitative.
 - **Families:** English-stress cognates vs Naija rhythm.
 - **Teach and test:** shadowing short clip lines.
 
 #### `everyday-connectors` · A2 · phrasing
 - **Situation:** joining simple sentences.
-- **Frame by label:** *and, but, or, because, so, den, also*; *so* 1,087, *because* 332 [V computed UD].
+- **Frame by label:** *and, but, or, because, so, den, also*; *abi* also as "or" (UD tags 24 of 48 *abi* as CCONJ cc [V computed UD]; reading [I], verify); *so* 1,087, *because* 332 [V computed UD].
 - **Register boundary:** neutral.
 - **Teach and test:** join two clauses; listening for *so* as filler vs result.
 
@@ -597,7 +635,7 @@ are the map's full-treebank [M] counts.
 - **Situation:** invite, accept, decline, fix time and place.
 - **Frame by label:** *go* + VERB with a final rise; *make we* + VERB; refusals with *no fit* + VERB + reason.
 - **Register boundary:** declining elders needs a softer route (verify [I]).
-- **Teach and test:** chat role-play; mastery = arrangement fixed with time and place.
+- **Teach and test:** chat role-play as a typed Text scene (SceneJudge target: arrangement fixed with time and place).
 
 #### `online-transactions` · A2 · phrasing
 - **Situation:** ordering and paying online, transfers.
@@ -607,9 +645,9 @@ are the map's full-treebank [M] counts.
 
 #### `relaying-the-main-point` · A2 · phrasing
 - **Situation:** pass on the gist of an English notice, a voice note or an announcement.
-- **Frame by label:** *dem sey* + gist; *wetin* + reporting verb as the lead-in.
+- **Frame by label:** *dem sey* + gist (prerequisite `complement-sey`, now A2); *wetin* + reporting verb as the lead-in.
 - **Register boundary:** informal.
-- **Teach and test:** mediation item graded on key points kept.
+- **Teach and test:** mediation item: type the gist (Text-scene target: key points kept).
 
 #### `group-task-language` · A2 · phrasing
 - **Situation:** a simple shared task.
@@ -633,14 +671,14 @@ are the map's full-treebank [M] counts.
 - **Situation:** addressing bosses, elders, strangers and peers.
 - **Frame by label:** *oga, madam, sir, aunty, uncle, mama, baba, bros, sisi*; *madam* 19 [V computed UD].
 - **Register boundary:** respect from titles, kin terms and greeting form, not pronouns [V-doc AP17 F18]; hi natives drop the *aap* reflex.
-- **Teach and test:** pick the address term per picture; mastery = no bare name to an elder.
+- **Teach and test:** pick the address term per picture (recognition); recall: type the term for a pictured person; productive: address an elder in a Text scene (SceneJudge target: no bare name to an elder).
 
 ### B1
 
 #### `relative-clauses-wey` · B1 · grammar
-- **Form:** NOUN + *wey* + CLAUSE, often with a resumptive pronoun [V-doc AP17 F92–F94]; *wey* 1,359 [V computed UD].
+- **Form:** NOUN + *wey* + CLAUSE, followed either directly by the verb or marker or by a resumptive pronoun; both are accepted and neither is marked [V AP17 F92: resumptive 90% in the Port Harcourt lect, ex 17-157 and 17-158]; *wey* 1,359; next token PRON 645 vs AUX/VERB 541 [V computed UD] (not every PRON is resumptive).
 - **Meaning and use:** who, which, that for all nouns.
-- **Typical errors:** en and fr insert *who/qui*; learners drop the resumptive (accepted).
+- **Typical errors:** en and fr insert *who/qui*; learners think the gap is wrong or that the resumptive pronoun is an error (both are accepted).
 - **Teach and test:** combine two clauses; listening: what *wey* refers to.
 
 #### `focus-na-cleft` · B1 · grammar
@@ -648,12 +686,6 @@ are the map's full-treebank [M] counts.
 - **Meaning and use:** contrast and emphasis; "that's the one / that's how".
 - **Typical errors:** learners confuse focus *na* with copula *na*; fr natives map to *c'est … qui* well.
 - **Teach and test:** answer "who did it" with focus; listening for the focused element.
-
-#### `complement-sey` · B1 · grammar
-- **Form:** VERB + *sey/say/se* + CLAUSE; optional after *know, think* [V-doc AP17 F95, F96]; *sey* 1,583, *say* 642 [V computed UD].
-- **Meaning and use:** reporting, believing, hearing.
-- **Typical errors:** read as the verb "say"; all variants accepted.
-- **Teach and test:** report a thought; listening for *sey* as "that".
 
 #### `reported-speech-pcm` · B1 · grammar
 - **Form:** *sey* for statements, *if* for yes/no questions, *make* for commands; hearsay *dem sey*.
@@ -665,7 +697,7 @@ are the map's full-treebank [M] counts.
 - **Form:** *for* + VERB, often *for* + *bin*/*don* [V-doc AP17 F44 comment, ex 17-65, 17-73].
 - **Meaning and use:** "would have, should have" (everyday readings to verify [I]).
 - **Typical errors:** read as preposition *for*.
-- **Teach and test:** regret and missed-chance clips; recognition before production.
+- **Teach and test:** regret and missed-chance clips (recognition first); recall: type *for* + VERB for a "should have" prompt; productive: one typed regret turn in a Text scene.
 
 #### `if-clauses-pcm` · B1 · grammar
 - **Form:** *if* / *if to say* + CLAUSE, result with *go* or *for*; *if* 630 [V computed UD].
@@ -677,7 +709,7 @@ are the map's full-treebank [M] counts.
 - **Form:** *make* + PERSON + VERB; *wetin make* "why" (readings [I], verify).
 - **Meaning and use:** causing, letting.
 - **Typical errors:** confused with `make-subjunctive`.
-- **Teach and test:** contrast pair cards (cause vs wish).
+- **Teach and test:** contrast pair cards (cause vs wish) for recognition; recall: type *make* + PERSON + VERB; productive: one typed "it made me ..." turn. Readings to check against Faraclas 1996; [I] until then.
 
 #### `passive-dem-impersonal` · B1 · grammar
 - **Form:** impersonal *dem* + VERB + *am*; patient as subject with a plain verb [V-doc AP17 F90].
@@ -689,19 +721,19 @@ are the map's full-treebank [M] counts.
 - **Form:** doubled word for intensity, plurality, distribution, new word class [V-doc AP17 F26, F34]; *small small* 31 [V computed UD].
 - **Meaning and use:** "gradually", "each", "very".
 - **Typical errors:** zh-Hans/hi natives transfer well; en read it as baby talk.
-- **Teach and test:** match doubled form to meaning; recognition of distributive numerals.
+- **Teach and test:** match doubled form to meaning (recognition); recall: type the doubled form for a "little by little" prompt; productive: one distributive or intensive use in a typed answer.
 
 #### `take-instrument-chains` · B1 · grammar
-- **Form:** *take* + OBJ + VERB for instrument or moved object; *with* alternative [V-doc AP17 F69, F70, F85]; *take* 316 [V computed UD].
+- **Form:** *take* + OBJ + VERB for instrument or moved object; *with* alternative; *follow* + PERSON + VERB is the comitative counterpart [V-doc AP17 F69, F85; V AP17 F70 comment]; *take* 316 [V computed UD].
 - **Meaning and use:** "with" and "bring/put X" chains.
 - **Typical errors:** zh-Hans 把/用 transfer well; en insert *with* (accepted).
 - **Teach and test:** describe a cooking sequence with *take* chains.
 
 #### `naim-sequencing` · B1 · grammar
 - **Form:** *naim*, *den* in narrative; *naim* 139 [V computed UD].
-- **Meaning and use:** turning point, "and that's when" (function [I], verify).
+- **Meaning and use:** turning point, "and that's when" (function [I]; check against published descriptions and UD deprels).
 - **Typical errors:** read as "name".
-- **Teach and test:** story clips: mark the turning point.
+- **Teach and test:** story clips: mark the turning point (recognition); recall: type *naim* at the turning point of a gapped story; productive: a typed three-event retelling with *naim*. Function [I], to check against Faraclas 1996 and UD.
 
 #### `work-and-study-vocab` · B1 · vocabulary
 - **Scope:** work, school, WAEC, JAMB, hustle, business.
@@ -761,7 +793,7 @@ are the map's full-treebank [M] counts.
 - **Situation:** holding the floor.
 - **Frame by label:** *ehn* (289), *as in* (42), *you know* (147), *abi*, *so* [V computed UD].
 - **Register boundary:** informal speech; fewer in news.
-- **Teach and test:** spot fillers; use one naturally in a recorded turn.
+- **Teach and test:** spot fillers (recognition); recall: pick the filler that fits a pause; productive: one filler in a typed Text-scene turn (a recorded turn is practice only until the pcm recogniser is built).
 
 #### `idioms` · B1 · phrasing
 - **Situation:** everyday idioms from real clips only.
@@ -773,7 +805,7 @@ are the map's full-treebank [M] counts.
 - **Situation:** telling events in order.
 - **Frame by label:** *con*, *den*, *afta*, *naim*.
 - **Register boundary:** neutral.
-- **Teach and test:** retell a skit's plot; mastery = 5 events in order with sequencers.
+- **Teach and test:** retell a skit's plot as a typed Text scene (SceneJudge target: the events in order with sequencers).
 
 #### `expressing-opinion` · B1 · phrasing
 - **Situation:** give and ask opinions.
@@ -795,7 +827,7 @@ are the map's full-treebank [M] counts.
 
 #### `hopes-plans-ambitions` · B1 · phrasing
 - **Situation:** plans and wishes, hustle and japa talk (japa usage verify [I]).
-- **Frame by label:** *wan* + VERB; *go* + VERB; *for* + VERB.
+- **Frame by label:** *wan* + VERB; *go* + VERB (*for* + VERB means "would/should have" and is not a plans frame). Prerequisites now `future-go`, `modals-wan-fit`.
 - **Register boundary:** neutral; emigration talk can be sensitive.
 - **Teach and test:** talk about next year's plans.
 
@@ -824,9 +856,9 @@ are the map's full-treebank [M] counts.
 - **Teach and test:** three-way scenario with Kiri.
 
 #### `interjections-and-clicks-pcm` · B1 · phrasing
-- **Situation:** reactions: *na wa, chai, haba, kai, ehen, A'a*, the teeth-suck [V-doc AP17 F108].
+- **Situation:** reactions: *na wa, chai, haba, kai, ehen, A'a*, an alveolar click meaning "no" [V AP17 F108, ex 17-189], the teeth-suck for disapproval [V-doc AP17 F108].
 - **Frame by label:** interjection alone or + *o*.
-- **Register boundary:** the teeth-suck and some interjections are rude to elders [I]; early R4 warning here.
+- **Register boundary:** the teeth-suck and some interjections are rude to elders [I]; early R4 warning here, and the A2 feed carries a content-strength label on skits.
 - **Teach and test:** match interjection to emotion; recognition of rudeness.
 
 #### `formal-register` · B1 · register
@@ -845,7 +877,7 @@ are the map's full-treebank [M] counts.
 - **Situation:** Warri/Sapele, Port Harcourt, Lagos, Eastern, Northern Naija.
 - **Frame by label:** distinctive markers per region as labels (verify each [I]).
 - **Register boundary:** all accepted in production.
-- **Teach and test:** guess-the-region listening; recognition only.
+- **Teach and test:** guess-the-region listening on two days. Recognition only (flag now in the map).
 
 #### `local-language-insertions` · B1 · register
 - **Situation:** Yoruba, Igbo, Hausa words inside Naija (*oya* 25, *wahala* 45, *jare* 2 [V computed UD]).
@@ -871,10 +903,10 @@ are the map's full-treebank [M] counts.
 - **Form:** TOPIC + resumptive pronoun + CLAUSE (left), CLAUSE + TOPIC (right) [V-doc AP17 F17; UD macrosyntax marks dislocation].
 - **Meaning and use:** spoken argument and contrast.
 - **Typical errors:** fr natives transfer well; others treat it as a repetition error.
-- **Teach and test:** identify topic in argument clips.
+- **Teach and test:** identify the topic in argument clips (recognition); recall: reorder cards into TOPIC + PRONOUN + CLAUSE; productive: one typed argument turn with a fronted topic.
 
 #### `deep-naija-recognition` · B2 · grammar
-- **Form:** deep Delta forms: realis *kom*, completive *kpakpa*, *taya*, ideophone-rich speech [V-doc AP17]. Recognition only.
+- **Form:** deep Delta forms: the completives *kpakpa* and *taya* (with *finish*) [V AP17 F100 comment], ideophone-rich speech, deeper sound forms. Not *kom*: AP17's *ko̱m* is the mainstream *con* of `sequential-con` [V AP17 F44, F52, ex 17-87]; its inchoative reading belongs to `aspect-nuance-pcm`. Recognition only.
 - **Meaning and use:** Delta comedy and storytelling.
 - **Typical errors:** learners treat deep forms as errors or slang.
 - **Teach and test:** recognition items only; needs FE-21 exemption from "one productive use" [V-doc README].
@@ -883,7 +915,7 @@ are the map's full-treebank [M] counts.
 - **Form:** resumptive *e*/*am*, *dat one*, *di one* + *wey*, *na so*, *so*, short answers, *too* vs *also*; *dat one* 134, *too* 137, *also* 32 [V computed UD].
 - **Meaning and use:** tracking referents across turns (functions [I], verify).
 - **Typical errors:** over-explicit noun repetition; misreading *dat one* as a demonstrative only.
-- **Teach and test:** "who/what is meant" items over three-turn clips; added 9 Dec 2026 (G28).
+- **Teach and test:** "who/what is meant" items over three-turn clips (recognition); recall: choose *dat one* / *di one* + *wey* / *na so* for a gap; productive: a typed reply that refers back without repeating the noun; added 9 Dec 2026 (G28).
 
 #### `news-and-media-vocab` · B2 · vocabulary
 - **Scope:** news words as BBC Pidgin and Wazobia FM use them.
@@ -991,7 +1023,7 @@ are the map's full-treebank [M] counts.
 - **Situation:** opening, developing, closing.
 - **Frame by label:** sequence words + focus *na*.
 - **Register boundary:** speech and comment register.
-- **Teach and test:** 1-minute spoken argument.
+- **Teach and test:** a typed argument (opening, two points, close) as a Text-scene target judged by SceneJudge; a spoken version is practice until the recogniser is built.
 
 #### `verb-noun-collocations` · B2 · phrasing
 - **Situation:** frequent pairings with *take, make, carry, give, put*.
@@ -1023,13 +1055,13 @@ are the map's full-treebank [M] counts.
 - **Form:** inchoative *dey*/*don*, aspect inside verb chains, factative default [V-doc AP17 F51–F53].
 - **Meaning and use:** fine aspect control in narration.
 - **Typical errors:** over-marking where the bare verb is natural.
-- **Teach and test:** choose bare vs marked in narrative gaps.
+- **Teach and test:** choose bare vs marked in narrative gaps (recognition); recall: type the right marker (or none) in a gap; productive: a typed narrative paragraph with inchoative *don* and *dey* (serves `cando.c1.grammar`).
 
 #### `stance-particles-nuance` · C1 · grammar
 - **Form:** *o, sha, ba, kwa, naw, sef, abi*; vocative *o* [V-doc AP17 F104, F107].
 - **Meaning and use:** fine attitude distinctions.
 - **Typical errors:** mismatched stance (insistence where warmth was meant).
-- **Teach and test:** stance-matching with clip audio.
+- **Teach and test:** stance-matching with clip audio (recognition); recall: type the particle that gives the stated stance; productive: a Text-scene turn whose target is a stated stance (warmth vs insistence) (serves `cando.c1.grammar`).
 
 #### `academic-lexicon` · C1 · vocabulary
 - **Scope:** academic and technical Naija (Naija Wikipedia, NLA writing).
@@ -1065,13 +1097,13 @@ are the map's full-treebank [M] counts.
 - **Contrast:** melody overriding word pitch and length.
 - **Scoring:** none; listening only.
 - **Families:** spoken vs sung lines (lyrics count-only, copyright).
-- **Teach and test:** song-card comprehension.
+- **Teach and test:** song-card comprehension on two days. Recognition only (flag now in the map).
 
 #### `debate-and-persuasion` · C1 · phrasing
 - **Situation:** persuading at length.
 - **Frame by label:** focus, concession, rhetorical *abi*.
 - **Register boundary:** heated debate norms (verify [I]).
-- **Teach and test:** debate turn with Kiri.
+- **Teach and test:** a typed debate turn with Kiri in a Text scene (SceneJudge target: a claim, a concession, a rebuttal); live voice is practice until the recogniser is built.
 
 #### `explaining-cultural-references` · C1 · phrasing
 - **Situation:** explaining Nigerian references to outsiders without caricature.
@@ -1101,7 +1133,7 @@ are the map's full-treebank [M] counts.
 - **Situation:** telling a story the Naija way.
 - **Frame by label:** *con*, *naim*, ideophones, audience particles.
 - **Register boundary:** informal performance.
-- **Teach and test:** recorded anecdote, rated on sequencers and particles.
+- **Teach and test:** a typed anecdote in a Text scene, judged on sequencers (*con*, *naim*) and particles; a recorded version is practice only.
 
 #### `synthesis-of-sources` · C1 · phrasing
 - **Situation:** combining sources.
@@ -1143,19 +1175,19 @@ are the map's full-treebank [M] counts.
 - **Situation:** insults and swearing in skits and lyrics; recognised, never taught for use.
 - **Frame by label:** none shown beyond content-filter policy.
 - **Register boundary:** age-rated.
-- **Teach and test:** strength-rating items; recognition only in practice.
+- **Teach and test:** strength-rating items on two days; nothing is ever produced. Recognition only (flag now in the map).
 
 #### `literary-and-journalistic-register` · C1 · register
 - **Situation:** BBC Pidgin features, poetry, fiction (Sozaboy [I]), Nollywood scripts.
 - **Frame by label:** none.
 - **Register boundary:** written registers.
-- **Teach and test:** read short licensed extracts.
+- **Teach and test:** read short licensed extracts; one recognition item on written-register grammar (SNO prose spellings and English-leaning sentence structure) [I] (G30).
 
 #### `religious-register-pcm` · C1 · register
 - **Situation:** sermons, prayers, the Pidgin Bible; *God* 289 [V computed UD].
 - **Frame by label:** religious formulae by label (verify [I]).
 - **Register boundary:** respectful; never parodied.
-- **Teach and test:** sermon clip comprehension; Bible text excluded from ranking (§4).
+- **Teach and test:** sermon clip comprehension; one recognition item on the grammar of the Pidgin Bible register (formulaic openings, English-leaning connectors) [I] (G30); Bible text excluded from ranking (§4).
 
 ### C2
 
@@ -1163,7 +1195,7 @@ are the map's full-treebank [M] counts.
 - **Form:** deliberate deep Delta forms.
 - **Meaning and use:** storytelling, closeness, effect, with control.
 - **Typical errors:** mixing deep forms inconsistently.
-- **Teach and test:** controlled retelling in a deep style, rated by rubric.
+- **Teach and test:** controlled retelling in a deep style as a typed Text scene. An AI rubric rating of deep forms is NOT mastery evidence yet: no rated reference data exist (open item). `cando.c2.grammar` is now also served by `self-repair-and-restructuring`, so C2 grammar does not depend on this concept.
 
 #### `connotation-and-nuance` · C2 · vocabulary
 - **Scope:** social and emotional weight of words.
@@ -1187,7 +1219,7 @@ are the map's full-treebank [M] counts.
 - **Contrast:** all regional and diaspora accents; Cameroonian and Ghanaian Pidgin for recognition.
 - **Scoring:** recognition only.
 - **Families:** region-identification sets.
-- **Teach and test:** listening only.
+- **Teach and test:** listening only, on two days. Recognition only (flag now in the map).
 
 #### `allusion-and-wordplay` · C2 · phrasing
 - **Situation:** allusions to lyrics, skits, catch-phrases.
@@ -1264,15 +1296,18 @@ are the map's full-treebank [M] counts.
 - **Vowels:** seven oral vowels (*i, e, ɛ, a, ɔ, o, u*), written with five letters in both everyday
   spelling and SNO; no schwa; nasal vowels are minor allophones only [V-doc AP17 F121–F123].
   Length is not contrastive [I].
-- **Consonants:** English-like stops, fricatives and nasals minus the interdentals [V-doc AP17
+- **Consonants** (taught in `labial-velars-kp-gb`, `th-stopping-pcm`): English-like stops, fricatives and nasals minus the interdentals [V-doc AP17
   F127]; labial-velars *kp*, *gb* [V-doc SNO]; palatal nasal *ny* as a major allophone [V-doc AP17
   F128]; prenasalised segments in African-origin words [V-doc AP17 F129]; *h* present [V-doc AP17
   F130]; *ch*, *sh*, *zh* digraphs in SNO.
 - **Syllables and codas:** codas partly or fully deleted in most environments, resurfacing before
   vowels, *am* and *o* [V-doc AP17 F119].
-- **Tone:** two lexical tones, used lexically and grammatically, with contours from tone plus
-  phrasal stress; African-origin words tone-specified on every syllable [V-doc AP17 F120]; a
-  pitch-accent analysis also exists [V-doc W]. Most writing marks no tone; SNO marks contrastive
+- **Tone:** two lexical tones, used lexically and grammatically, plus a rare, mostly
+  post-lexical downstepped high [V AP17 F120 comment]. Most lexical items (in practice the
+  English-origin ones) have a single underlying tone that interacts with phrasal stress: a
+  stressed H becomes HL and a stressed L becomes LH. African-origin items are tone-specified on
+  every syllable and do not shift [V AP17 F120 comment]. This is why tone is scored only on taught
+  minimal pairs. A pitch-accent analysis also exists [V-doc W]. Most writing marks no tone; SNO marks contrastive
   high tone only.
 
 **Hard contrasts by native language** *(judgement, from the map's contrast notes)*:
@@ -1300,7 +1335,7 @@ tone. The pronunciation card shows the SNO line and, on taught minimal pairs onl
 tone.
 
 **ASR and TTS** [V-doc `docs/languages/pcm.md` §4; I]: MMS and Omnilingual have `pcm`; output
-spelling varies (Bible-domain text, no tone marks) and must pass the normaliser. No native-rated
+spelling varies (Bible-domain text, no tone marks) and must pass the normaliser. No rated
 pronunciation data exist, so: transcript-level feedback only today; with forced alignment later,
 gross vowel identity, *kp/gb* vs *k/b*, and coda presence (never an error); F0 checks only on
 taught tone pairs and the question rise. TTS voices for Naija are limited; no tone control can be
@@ -1353,7 +1388,9 @@ Naija [V-doc]; Leipzig could not be checked (anti-bot page today).
 **Lemmatiser / segmenter.** Naija has no inflection, so lemmatisation is spelling normalisation
 plus a few English-leaning folds. Segmenter: Okiri's own regex word tokeniser on the
 `text_orthographic` tier (lowercase, letters and apostrophes; the same rule used for the counts
-above), Okiri code, no third-party licence. Lemma reference: the UD `LEMMA` column (automatic,
+above; a multi-word count such as *now now* or *on top* is the number of adjacent token pairs
+in that stream, so prosodic marks of the `text` tier never split or join a pair), Okiri code, no
+third-party licence. Lemma reference: the UD `LEMMA` column (automatic,
 per the README [V]), used to seed the fold table, which is a derived work and therefore inside the
 CC BY-SA boundary if shipped. A Stanza `pcm` model trained on this treebank may exist (code
 Apache 2.0) [I]; not needed and not recommended, because its model weights would raise their own
@@ -1361,11 +1398,14 @@ licence question.
 
 **Normalisation rules** *(judgement, extends `docs/languages/pcm.md` §2)*:
 1. Lowercase; strip SNO acute accents for the count key (keep them in the display table).
-2. One key per spelling variant: *sey/say/se*, *dey/de* (kept apart until a native-rated check:
-   UD has *dey* 3,608 and *de* 1,107 [V computed], possibly different functions [I]), *wey/we*
-   (only where the relative is meant), *wetin/wetyn*, *pipo/people/pipul*, *afta/after*,
-   *wen/when*, *con/kon/come* (only for the sequential marker, POS-checked), *make/mek/meh*
-   (*meh* 185 [V computed] is UD's spelling of purpose *make* [I], verify).
+2. One key per spelling variant, decided by part of speech where a form has two jobs: *sey/se*
+   for the complementiser (SCONJ), with *say* counted as the verb lemma (UD *say* 630, all VERB;
+   *sey* 1,595, all SCONJ [V computed]); *dey* for the marker and verb, with *de* in a marker or
+   verb slot folded in, but *de* in a subject slot counted as the pronoun "they" (UD *de* 1,104:
+   PRON 1,104, nsubj 1,076 [V computed]); *wey/we* (only where the relative is meant),
+   *wetin/wetyn*, *pipo/people/pipul*, *afta/after*, *wen/when*, *con/kon/come* (only for the
+   sequential marker, AUX), *make/mek/meh* for the AUX and SCONJ uses (*meh* 185: AUX 136, SCONJ 37
+   [V computed]).
 3. English-leaning inflections fold to the base (*-s*, *-ing*, *-ed*) but are counted as variants.
 4. Tag tokens `en` (English-only), `yo`/`ig`/`ha` (insertions) but keep them.
 5. Interjections and fillers (*ehn*, *eh*) ranked separately, not in the lemma bands.
@@ -1376,10 +1416,23 @@ licence question.
 |---|---|---|---|
 | A1 | ~1,000 | 1–1,000 | UD (covers 93.9% of lemma tokens) |
 | A2 | ~2,000 | 1,001–2,000 | UD, checked against clip pool |
-| B1 | ~3,000 | 2,001–3,000 | UD tail + FineWeb-2 (non-Bible) |
-| B2 | ~4,500 | 3,001–4,500 | FineWeb-2 + clip pool |
-| C1 | ~6,500+ | 4,501–6,500 | FineWeb-2 + clip pool + Naija Wikipedia |
-| C2 | ~9,000+ | 6,501–9,000 | same, low confidence |
+| B1 | ~3,000 | 2,001–3,000 | FineWeb-2 (de-Bibled, de-spammed) + clip pool; UD as a spoken cross-check only |
+| B2 | ~4,500 | 3,001–4,500 | FineWeb-2 + clip pool; low confidence |
+| C1 | ~6,500+ | 4,501–6,500 | FineWeb-2 + clip pool + Naija Wikipedia; low confidence |
+| C2 | ~9,000+ | 6,501–9,000 | same; low confidence |
+
+Ranks above about 2,000 cannot come from UD: in 91k words with 3,816 lemma types, ranks
+2,001–3,000 are counts of one or two. **Splice rule:** every source is first mapped to the same
+normalised key (rules below), counts become per-million rates per source, and the merged rate is a
+weighted mean with spoken sources (UD, clip pool) weighted at least as high as written ones
+(FineWeb-2, Wikipedia) *(judgement)*; FineWeb-2's SNO-like spellings (*pipul*, *chenj*) fold through
+the same table.
+
+**Words beyond the topic concepts.** The vocabulary concepts carry roughly 930 lemmas at A1 and
+about 330, 330 and 530 more at A2, B1 and B2 (their size lines). The rest of each band (roughly 700
+at A2, 700 at B1 and 1,000 at B2 and more above) is not a concept: it is taught and counted through
+the vocabulary model and the feed's word cards and quick checks, ordered by rank band. Those words
+count toward the receptive targets, never toward concept mastery *(judgement)*.
 
 English-cognate lemmas count toward receptive targets but are tracked separately from the
 Naija-only layer, which is front-loaded regardless of rank (map vocabulary section).
@@ -1387,8 +1440,15 @@ Naija-only layer, which is front-loaded regardless of rank (map vocabulary secti
 **Share-alike consequence** (`vocabulary-frequency-plan.md` §1.2 [V-doc]): a rank used only on the
 server to order teaching triggers nothing. A rank/lemma table derived from UD **bundled in the
 app** is Adapted Material and must be released as a separate file under CC BY-SA 4.0, with credit
-to the NaijaSynCor project (Caron et al.), a licence link, a "modified" notice, and ideally the same
-file published DRM-free. Okiri's glosses, lessons, code and the clip-pool counts stay outside the
+to the NaijaSynCor project naming the README's contributors (Caron, Bernard; Strickland, Emmett;
+Courtin, Marine; Gerdes, Kim; Guillaume, Bruno; Kahane, Sylvain; Ajede, Chika Kennedy; Onwuegbuzia,
+Emeka; Tella, Samson [V README]), a licence link and a "modified" notice. CC BY-SA 4.0 forbids
+effective technological measures on the shared material (§2(a)(5)(C), §3(b)) [V-doc
+`vocabulary-frequency-plan.md` §1.2], so a DRM-free public copy of the table (a TSV) is required,
+not optional, and is the agreed mitigation for the bundled-in-app case. **Database-right caveat:**
+NaijaSynCor is a French ANR project, so the EU sui generis database right may apply; per-clip rank
+payloads sent to the app can add up to a substantial part of the database even if the table stays
+on the server (§1.2 gives this "medium" confidence). Okiri's glosses, lessons, code and the clip-pool counts stay outside the
 boundary if kept in separate files. FineWeb-2-derived ranks carry ODC-By attribution only.
 
 **If UD were withdrawn or the licence questioned:** FineWeb-2 (ODC-By) plus Okiri's clip-pool
@@ -1400,22 +1460,30 @@ audio would remove all third-party terms.
 ## §5 Open questions and owner decisions
 
 1. **README index row.** `docs/curriculum/README.md` still lists pcm as 48 | 34 | 35 | 26 | 23 | 16 |
-   182; after today it is 48 | 37 | 36 | 27 | 23 | 16 | 187. Session 8 may not edit that file;
+   182; after the resolver pass it is 48 | 38 | 35 | 27 | 23 | 16 | 187. Session 8 may not edit that file;
    the resolver or session 7 should update it.
 2. **New concepts' readings** (`quantifiers-pcm`, `place-words-on-top-pcm`,
    `time-words-and-duration-pcm`, `reference-and-ellipsis-pcm`, the equality forms in
    `comparative-pass`): counts are [V computed], readings and word orders are [I].
-3. **`dey` vs `de`** in UD: different functions or transcriber variation? Decides one count key or
-   two.
-4. **`meh`** in UD (185): purpose *make* or something else.
+3. **`dey` vs `de`**: closed by the resolver. *de* is the subject pronoun "they" (PRON, 1,076 of
+   1,104 nsubj [V computed UD]); two keys, decided by slot (§4 rule 2; map `pronouns-pcm`).
+4. **`meh`**: closed. It is UD's spelling of *make* (AUX 136, SCONJ 37 [V computed UD]); folded.
 5. **Habitual *kin*** reported for some varieties [I]: 0 tokens in UD train + dev [V computed];
    leave out unless a source confirms it.
 6. **`strong-language-awareness` at C1** while skits expose learners from A2: keep, with warnings
    in `interjections-and-clicks-pcm` (B1), or add an earlier awareness concept.
 7. **Common Voice licence** to re-check at the Mozilla Data Collective.
-8. **UD test split** (refused with HTTP 429 today) to be added to the count for the full figure.
+8. **UD test split**: closed. Downloaded on the second try; the map's new rows now carry
+   full-treebank counts.
 9. **Map judgement calls 1–13** (map §"Judgement calls to verify") remain open; no native speaker
-   is available, so each needs a published source or stays [I].
+   is available, so each needs a published source (Faraclas 1996, Deuber 2005, the BBC News Pidgin
+   style guide) or a corpus test, or stays [I].
+11. **Feed and Text-scene items** named in the blocks (typed slot fills, scene targets) must be
+    built for every grammar concept before its level can be certified (§2 preamble).
+12. **AI rubric for deep forms:** no rated reference data exist, so `deep-naija-production` has no
+    proof route beyond a typed scene; whether it should count for level-up is an owner decision.
+13. **Readings still [I]:** *abi* as "or", *leg* for leg and foot, the equality forms and *no
+    reach* in `comparative-pass`, the position of *small*, place-word order, *don tay*, *now now*.
 10. **FE-21 exemption** for the recognition-only grammar concept `deep-naija-recognition`.
 
 ---
@@ -1423,8 +1491,16 @@ audio would remove all third-party terms.
 ## §6 Sources
 
 - UD_Naija-NSC: https://github.com/UniversalDependencies/UD_Naija-NSC; `LICENSE.txt` and
-  `README.md` fetched via raw.githubusercontent.com on 9 December 2026 [V]; `pcm_nsc-ud-train.conllu`
-  and `pcm_nsc-ud-dev.conllu` downloaded and counted the same day [V computed].
+  `README.md` fetched via raw.githubusercontent.com on 9 December 2026 [V] (re-fetched by the
+  resolver, HTTP 200, same wording); `pcm_nsc-ud-train.conllu` and `pcm_nsc-ud-dev.conllu`
+  downloaded and counted the same day [V computed]; `pcm_nsc-ud-test.conllu` downloaded by the
+  resolver (HTTP 200) [V computed].
+- APiCS CLDF export (`values.csv`, `parameters.csv`, `codes.csv`, `examples.csv`):
+  https://raw.githubusercontent.com/cldf-datasets/apics/master/cldf/, fetched by Reviewer A on
+  9 December 2026; the resolver re-read the same files from the session copy that day [V]: F23, F41, F42, F44, F52, F70, F92, F100, F103, F108, F112, F113,
+  F120; examples 17-8, 17-9, 17-73, 17-75, 17-78, 17-87, 17-99, 17-101, 17-103 to 17-106, 17-157,
+  17-158, 17-184, 17-189, 17-260.
+- `ios/Okiri/Services/MasteryRule.swift` (header comment, the mastery rule) [V-doc].
 - FineWeb-2 dataset card: https://huggingface.co/datasets/HuggingFaceFW/fineweb-2 (README fetched
   9 December 2026) [V].
 - Nigerian Pidgin ASR 1.0 dataset card:

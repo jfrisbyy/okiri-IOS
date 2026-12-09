@@ -28,6 +28,27 @@ no native speaker or Hausa linguist has reviewed this revision either.
 - **Re-levelled:** none. No id renamed or removed.
 - Counts: 197 → 210 concepts; level-up count 178 → 190; grammar 63 → 75, pronunciation
   19 → 20.
+- **Resolver revision (9 Dec 2026, session 8)** after two AI reviews
+  (`docs/curriculum/reviews/ha.md`); AI only:
+  - **Re-levelled (1):** `statives-ha` B1 → A2 (location talk needs the statives early). Counts
+    now 53/47/38/31/24/17 (level-up 46/42/36/29/22/15, total 190).
+  - **Re-described:** `allative-za-ha` (short object-type pronoun), `negation-ba-ba` and
+    `have-da` (no final *ba* with the negative continuous), `potential-aspect-ha` (full set; tone
+    not length; recognition only), `possessive-pronouns-ha` (two suffix series),
+    `continuous-aspect` and `verbal-nouns-ha` (A1 verbal nouns learnt as words; B1 system),
+    `noun-gender-ha`, `f-and-p-variation`, `two-r-sounds-ha`, `alphabet-and-spelling-aloud`
+    (glottal stop, reading aloud), `typing-hooked-letters-ha`, `tone-and-length-in-grammar`,
+    `pluractional-verbs`, `common-adjectives`, `numbers-with-nouns-ha`, `yes-no-questions-ha`,
+    `question-intonation`, `ejectives-k-ts`, `implosives-b-d`, `discourse-particles-ha`,
+    `likes-and-dislikes`, `imperative-ha`, `relaying-the-main-point`, `question-words-ha`,
+    `fine-aspect-mood-choice-ha`, `subjunctive-ha`, `reference-tracking-long-text-ha`.
+  - **Recognition only (5 more):** `potential-aspect-ha`, `islamic-everyday-formulas-ha`,
+    `standard-hausa-awareness`, `kunya-and-indirectness`, `respect-and-court-register-ha`.
+  - **Prerequisites added:** `object-pronouns-ha` → `allative-za-ha`; `common-verbs` →
+    `continuous-aspect`; `discourse-particles-ha` → `spoken-fillers`, `hedging-and-nuance`,
+    `irony-and-understatement`; `potential-aspect-ha` → `fine-aspect-mood-choice-ha`;
+    `subjunctive-ha` → `polite-requests`; `tone-and-length-in-grammar` → `subjunctive-ha`,
+    `wordplay-and-humour`. None removed; no id renamed or deleted.
 - **[V computed: FineWeb-2 top 60]** in the new rows means the form is among the 60 most
   frequent word forms of the FineWeb-2 `hau_Latn` test split (5,579 documents, 2,420,415
   tokens), counted on 9 December 2026 (method in `notes/ha.md` §4). The glosses are still [I].
@@ -194,13 +215,13 @@ ordering rests on:
 
 | | A1 | A2 | B1 | B2 | C1 | C2 | Total |
 |---|---|---|---|---|---|---|---|
-| Grammar | 22 | 23 | 16 | 8 | 3 | 3 | 75 |
+| Grammar | 22 | 24 | 15 | 8 | 3 | 3 | 75 |
 | Vocabulary | 15 | 9 | 7 | 7 | 5 | 2 | 45 |
 | Pronunciation | 7 | 5 | 2 | 2 | 2 | 2 | 20 |
 | Phrasing | 5 | 5 | 11 | 10 | 9 | 7 | 47 |
 | Register | 4 | 4 | 3 | 4 | 5 | 3 | 23 |
-| **All concepts** | 53 | 46 | 39 | 31 | 24 | 17 | 210 |
-| **Counted for level-up** (excluding pronunciation, D8) | 46 | 41 | 37 | 29 | 22 | 15 | 190 |
+| **All concepts** | 53 | 47 | 38 | 31 | 24 | 17 | 210 |
+| **Counted for level-up** (excluding pronunciation, D8) | 46 | 42 | 36 | 29 | 22 | 15 | 190 |
 
 | | A1 | A2 | B1 | B2 | C1 | C2 |
 |---|---|---|---|---|---|---|
@@ -254,28 +275,28 @@ intonation, often with a tag *ko* [I] (judgement call 7).
 
 | Id | Category | What it covers | Example forms | Prerequisites | Source |
 |---|---|---|---|---|---|
-| `noun-gender-ha` | grammar | Every singular noun is masculine or feminine; most nouns ending in -a are feminine and most others masculine, with exceptions learnt per noun; plurals have no gender | *mace* 'woman', *namiji* 'man' [I] | — | Wiki [V, secondary]; New00 [I] |
+| `noun-gender-ha` | grammar | Every singular noun is masculine or feminine; nearly all feminine singular nouns end in -a, but many masculine nouns do too (ruwa, nama), so gender is learnt per noun; nouns for males are masculine and nouns for females feminine whatever their ending (mace); plurals have no gender | *mace* 'woman', *namiji* 'man' [I] | — | Wiki [V, secondary]; New00 [I] |
 | `independent-pronouns-ha` | grammar | ni, kai, ke, shi, ita, mu, ku, su used alone, after prepositions and for emphasis; you is kai to a man and ke to a woman | *shi*, *ita*, *su* [V-att: FLEURS]; *kai*, *ke* [I] | — | Jag01 [I] |
 | `person-aspect-complex` | grammar | Every verb is preceded by a short pronoun that fuses person, gender and aspect (the person-aspect complex); a full subject noun does not replace it; this slot carries the meaning other languages put in tenses | *ya*, *ta*, *sun* [V-att: FLEURS] | `independent-pronouns-ha` | Wiki [V, secondary]; Jag01 [I] |
 | `completive-aspect` | grammar | The completive pronouns (na, ka, kin, ya, ta, mun, kun, sun, an) for completed events and reached states; the form for posts and messages about what you did | *sun*, *ya*, *an* [V-att: FLEURS]; *Tinubu ya gana da* [V-att: BBC Hausa] | `person-aspect-complex` | Jag01 [I]; New00 [I] |
-| `continuous-aspect` | grammar | ina, kana, kina, yana, tana, muna, kuna, suna and ana before a verbal noun, noun or stative for ongoing and habitual actions | *yana*, *tana*, *suna* [V-att: FLEURS] | `person-aspect-complex` | Jag01 [I] |
+| `continuous-aspect` | grammar | ina, kana, kina, yana, tana, muna, kuna, suna and ana before a verbal noun, noun or stative for ongoing and habitual actions; at A1 each verb's verbal noun is learnt with the verb as a word (common-verbs), and the formation patterns come at B1 (verbal-nouns-ha) | *yana*, *tana*, *suna* [V-att: FLEURS] | `person-aspect-complex`, `common-verbs` | Jag01 [I] |
 | `future-za` | grammar | The future pronouns (zan, za ka, za ki, zai, za ta, za mu, za ku, za su, za a) before the verb for plans and predictions | *zai*, *za* [V-att: FLEURS]; *zai tafi* [V-att: BBC Hausa] | `person-aspect-complex` | Jag01 [I] |
-| `negation-ba-ba` | grammar | The two-part negative ba ... ba around most statements, the fused completive negatives (ban, bai, ba ta ... ba), the negative continuous (ba ya, ba sa) and a'a for no | *bai*, *ban* [V-att: FLEURS]; *ba ta shirya ... ba* [V-att: DW Hausa]; *ba sa* [V-att: BBC Hausa] | `completive-aspect`, `continuous-aspect` | Jag01 [I] |
+| `negation-ba-ba` | grammar | The two-part negative ba ... ba around most statements, the fused completive negatives (ban, bai, ba ta ... ba), the negative continuous set (ba na, ba ka, ba kya, ba ya, ba ta, ba ma, ba kwa, ba sa, ba a), which takes no final ba, and a'a for no | *bai*, *ban* [V-att: FLEURS]; *ba ta shirya ... ba* [V-att: DW Hausa]; *ba sa* [V-att: BBC Hausa] | `completive-aspect`, `continuous-aspect` | Jag01 [I] |
 | `stabiliser-ne-ce` | grammar | The sentence-final stabiliser ne (masculine and plural) or ce (feminine) for identifying and describing; its tone is opposite to the syllable before it (verify) | *ne*, *ce* [V-att: FLEURS] | `noun-gender-ha` | New00 [I] |
 | `existential-akwai-babu` | grammar | akwai (there is, there are) and babu (there is not), alone or with a noun; babu is also the short answer for none | *akwai*, *babu* [V-att: FLEURS] | — | Jag01 [I] |
-| `have-da` | grammar | Possession uses the continuous pronoun plus da (with): I have is literally I am with; the negative is ba ... da | *yana da* [V-att: FLEURS] | `continuous-aspect` | Jag01 [I] |
-| `yes-no-questions-ha` | grammar | Yes-no questions keep statement word order and are marked by intonation, often with ko as a tag; the answers are i (yes) and a'a (no) | *ko* [V-att: FLEURS]; *i*, *a'a* [I] | — | Wiki [V, secondary]; [I] |
-| `question-words-ha` | grammar | me (what), wa (who), ina (where), yaushe (when), yaya (how), nawa (how much), wane, wace and waɗanne (which) usually come first, often with ne or ce | *Me ke*, *Nawa ne*, *Waɗanne* [V-att: BBC Hausa]; *yaushe* [V-att: FLEURS] | `stabiliser-ne-ce` | Jag01 [I] |
+| `have-da` | grammar | Possession uses the continuous pronoun plus da (with): I have is literally I am with; the negative is ba plus the short pronoun plus da (ba ni da, ba shi da) with no final ba, and a negative-continuous variant also occurs (verify) | *yana da* [V-att: FLEURS] | `continuous-aspect` | Jag01 [I] |
+| `yes-no-questions-ha` | grammar | Yes-no questions keep statement word order and are marked by intonation, often with ko as a tag or at the start; the answers are i (yes) and a'a (no) | *ko* [V-att: FLEURS]; *i*, *a'a* [I] | — | Wiki [V, secondary]; [I] |
+| `question-words-ha` | grammar | me (what), wa (who), ina (where), yaushe (when), yaya (how), nawa (how much), wane, wace and waɗanne (which) usually come first, often with ne or ce; questions about the past are learnt as whole chunks at A1, and the relative-aspect rule after question words comes at A2 (relative-completive) | *Me ke*, *Nawa ne*, *Waɗanne* [V-att: BBC Hausa]; *yaushe* [V-att: FLEURS] | `stabiliser-ne-ce` | Jag01 [I] |
 | `genitive-linker` | grammar | The possessed thing comes first and is linked to the possessor by na (masculine and plural) or ta (feminine), usually shortened to -n or -r on the first noun, as in programme, place and institution names | *jirgin ruwa* [V-att: FLEURS]; *Shirin Safe* [V-att: BBC Hausa] | `noun-gender-ha` | Jag01 [I]; New00 [I] |
-| `possessive-pronouns-ha` | grammar | Possessive pronouns attached through the linker (-na, -ka, -ki, -sa or -shi, -ta, -mu, -ku, -su) for my name, my family, my home, and the independent possessives (nawa, naka, tawa: mine, yours) that agree with the thing owned | *sunana* 'my name' [I] (verify) | `genitive-linker` | Jag01 [I] |
+| `possessive-pronouns-ha` | grammar | Possessive suffixes in two series chosen by the gender of the thing owned: after masculine and plural nouns -na, -nka, -nki, -nsa, -nta, -nmu, -nku, -nsu; after feminine nouns -ta, -rka, -rki, -rsa, -rta, -rmu, -rku, -rsu (1sg -ta after a feminine noun looks like 3sg feminine -ta); the suffix agrees with the owner and the linker with the thing owned; and the independent possessives (nawa, naka, tawa: mine, yours) that agree with the thing owned (verify the series) | *sunana* 'my name' [I] (verify) | `genitive-linker` | Jag01 [I] |
 | `demonstratives-ha` | grammar | wannan (this), waɗannan (these), wancan and waccan (that), and the short nan and can after a linked noun | *wannan*, *waɗannan*, *wancan* [V-att: FLEURS] | `noun-gender-ha` | Jag01 [I] |
 | `adjectives-and-agreement-ha` | grammar | Adjectives agree in gender and number and stand before the noun with the linker or after it; many qualities are said with mai (having) or masu (plural) plus a noun | *mai*, *masu*, *manya* [V-att: FLEURS] | `noun-gender-ha`, `genitive-linker` | New00 [I] |
-| `numbers-with-nouns-ha` | grammar | The number follows the noun, the noun often stays singular after a number, and guda (unit) is used when counting; ordinals are the linker plus a number (na biyu, ta biyu) | *guda* [V-att: FLEURS]; *mutane biyu* [I] | — | Jag01 [I] |
+| `numbers-with-nouns-ha` | grammar | The number follows the noun, the noun often stays singular after a number, and guda (unit) is used when counting; ordinals are the linker plus a number (na biyu, ta biyu), and first is na farko or ta farko | *guda* [V-att: FLEURS]; *mutane biyu* [I] | — | Jag01 [I] |
 | `basic-prepositions-ha` | grammar | The most frequent prepositions: a (at, in), cikin (inside), daga (from), zuwa (to), kan (on), wajen (at, towards) and da (with) | *a cikin*, *daga*, *zuwa*, *wajen* [V-att: FLEURS] | — | Jag01 [I] |
-| `imperative-ha` | grammar | Commands to one person with the bare verb in its command tone pattern, the softer subjunctive form with ka or ki, and kada or kar for don't | *Saurari* 'listen' [V-att: BBC Hausa]; *Kada ku* [V-att: FLEURS] | `person-aspect-complex` | Jag01 [I] |
+| `imperative-ha` | grammar | Commands to one person with the bare verb in its command tone pattern and kada or kar for don't; the softer subjunctive form with ka or ki is recognised as a chunk at A1 and produced from A2 (subjunctive-ha, polite-requests) | *Saurari* 'listen' [V-att: BBC Hausa]; *Kada ku* [V-att: FLEURS] | `person-aspect-complex` | Jag01 [I] |
 | `da-and-kuma` | grammar | da joins nouns (and, with), kuma joins clauses and adds also, amma is but and ko is or | *da*, *kuma*, *amma*, *ko* [V-att: FLEURS] | — | Jag01 [I] |
 | `location-with-continuous-ha` | grammar | The continuous pronoun with a place word says where someone or something is (the be-at of other languages), and akwai with a place for what is there; the relative ke form after ina (where) in questions | *yana*, *tana* [V-att: FLEURS]; the place frame itself [I] | `continuous-aspect` | Jag01 [I] (verify) |
-| `typing-hooked-letters-ha` | grammar | Typing ɓ ɗ ƙ and 'y on a phone: the Hausa keyboard, the one-tap letter strip in the answer field, the b' d' k' fallback, and why plain letters are accepted in chat but flagged in formal items from B1 | *ɓ*, *ɗ*, *ƙ*, *'y*, *ƴ* [V, secondary] | `alphabet-and-spelling-aloud` | `docs/languages/ha.md` §2.3 [V-doc] |
+| `typing-hooked-letters-ha` | grammar | Typing ɓ ɗ ƙ and 'y on a phone: the Hausa keyboard, the one-tap letter strip in the answer field, the b' d' k' fallback, the same apostrophe serving both 'y and the glottal stop (a'a), and why plain letters are accepted in chat but flagged in formal items from B1 | *ɓ*, *ɗ*, *ƙ*, *'y*, *ƴ* [V, secondary] | `alphabet-and-spelling-aloud` | `docs/languages/ha.md` §2.3 [V-doc] |
 | `everyday-vocab` | vocabulary | Core high-frequency words for people, objects and daily life, each noun learnt with its gender and plural | *mutane*, *gida*, *ruwa* [V-att: FLEURS] | — | CEFR; frequency list |
 | `numbers-time` | vocabulary | Hausa numbers into the thousands, prices in naira, phone numbers and clock times, and the English numbers many speakers use for prices and times | *biyu*, *uku*, *goma*, *dubu* [V-att: FLEURS] | — | CEFR; [I] |
 | `family-vocab` | vocabulary | Close and extended family, with separate words for older and younger siblings and for the relatives of each parent | *uwa*, *uba*, *ƙane*, *ƙanwa*, *yaya* [I] | — | CEFR; [I] |
@@ -289,24 +310,24 @@ intonation, often with a tag *ko* [I] (judgement call 7).
 | `directions-vocab` | vocabulary | Left, right, straight on, near and far, and the place words for in front of, behind and next to | *dama*, *hagu* [I] | `basic-prepositions-ha` | CEFR |
 | `jobs-vocab` | vocabulary | Naming jobs, with masculine and feminine forms and the agent pattern ma- | *malami* [I] | `noun-gender-ha` | CEFR |
 | `days-months-seasons` | vocabulary | The Arabic-origin day names, Gregorian and Islamic months, and the seasons of the Sahel year (rainy, hot dry, cold harmattan) | *yau*, *gobe*, *jiya* [V-att: FLEURS]; *damina*, *rani*, *hunturu* [I] | `numbers-time` | CEFR; [I] (verify presentation) |
-| `common-adjectives` | vocabulary | The most frequent qualities (big, small, good, new, old, many), as adjectives or as mai plus a noun | *kyau*, *babba*, *ƙarami* [V-att: FLEURS] | `adjectives-and-agreement-ha` | CEFR; frequency list |
+| `common-adjectives` | vocabulary | The most frequent qualities (big, small, good, new, old, many), as adjectives or as mai plus an abstract noun | *babba*, *ƙarami* [V-att: FLEURS]; *kyau* (a noun, goodness, used with mai or da) [V-att: FLEURS] | `adjectives-and-agreement-ha` | CEFR; frequency list |
 | `common-verbs` | vocabulary | The most frequent verbs, each learnt with its verbal noun (the form used in the continuous) | *yi*, *zama* [V-att: FLEURS] | `person-aspect-complex` | CEFR; frequency list |
 | `five-vowels-and-length-ha` | pronunciation | Five vowels, each short or long; length changes meaning but is not written, so it is learnt from audio and from the sound line on word cards | *daga* 'from' and 'battle' [V, secondary] | — | Wiki [V, secondary] |
 | `tone-awareness-ha` | pronunciation | High, low and falling tone are part of every word and are not written; recognised from audio and the sound line, modelled by Kiri, never scored at launch | *dàgà* / *dáːgáː* [V, secondary] | `five-vowels-and-length-ha` | Wiki [V, secondary] |
-| `implosives-b-d` | pronunciation | ɓ and ɗ are implosive (made by lowering the larynx) and contrast with b and d; often written without the hook online, so learners must hear them | *ɓullo*, *ɗaya* [V-att: FLEURS] | `five-vowels-and-length-ha` | Wiki [V, secondary]; New00 [I] |
-| `ejectives-k-ts` | pronunciation | ƙ and ts are ejectives (a popping release with the glottis closed) and contrast with k and s; ƙ is the most frequent hooked letter in text | *ƙasa*, *tsaye* [V-att: FLEURS] | `five-vowels-and-length-ha` | New00 [I] |
+| `implosives-b-d` | pronunciation | ɓ and ɗ are implosive (made by lowering the larynx) and contrast with b and d; often written without the hook online, so learners must hear them; pinned plain/hooked pairs such as da/ɗa and dan/ɗan are tested in listening | *ɓullo*, *ɗaya* [V-att: FLEURS] | `five-vowels-and-length-ha` | Wiki [V, secondary]; New00 [I] |
+| `ejectives-k-ts` | pronunciation | ƙ and ts are ejectives (a popping release with the glottis closed) and contrast with k and s; ƙ is the most frequent hooked letter in text; pinned plain/hooked pairs such as kasa/ƙasa and kafa/ƙafa are tested in listening | *ƙasa*, *tsaye* [V-att: FLEURS] | `five-vowels-and-length-ha` | New00 [I] |
 | `glottalised-y` | pronunciation | The glottalised y, written 'y (Nigeria) or ƴ (Niger), in a small set of frequent words such as the plural of children and members | *'yan* [V-att: FLEURS]; *ƴan* [V-att: BBC Hausa] | `five-vowels-and-length-ha` | Wiki [V, secondary] |
-| `alphabet-and-spelling-aloud` | pronunciation | The Boko alphabet with the hooked letters ɓ ɗ ƙ and 'y, the digraphs sh, ts, fy, gw, kw, ky, and spelling a name aloud | — | `five-vowels-and-length-ha` | Wiki [V, secondary] |
-| `question-intonation` | pronunciation | Yes-no questions are marked by intonation: the usual downward drift is suspended and the end is raised (verify the exact pattern with a native reviewer) | — | `tone-awareness-ha` | New00 [I] (verify) |
+| `alphabet-and-spelling-aloud` | pronunciation | The Boko alphabet with the hooked letters ɓ ɗ ƙ and 'y, the digraphs sh, ts, fy, gw, kw, ky, the apostrophe for the glottal stop inside words (as in a'a, the word for no; unwritten at the start of a word), spelling a name aloud, and reading short written text aloud letter by letter | — | `five-vowels-and-length-ha` | Wiki [V, secondary] |
+| `question-intonation` | pronunciation | Yes-no questions are marked by intonation: downdrift is suspended, a final high tone is raised, and a final low-tone syllable is said with a falling contour, so the end sounds high-falling rather than rising (verify) | — | `tone-awareness-ha` | New00 [I] (verify) |
 | `introducing-yourself` | phrasing | Name, where you are from and live, your work and the languages you speak | *sunana ...* [I] | `stabiliser-ne-ce`, `possessive-pronouns-ha`, `greetings-politeness` | CEFR |
-| `likes-and-dislikes` | phrasing | Saying what you like, love, want or do not like with so and the continuous | *son* [V-att: FLEURS] | `continuous-aspect`, `negation-ba-ba` | CEFR |
+| `likes-and-dislikes` | phrasing | Saying what you like, love, want or do not like with so and the continuous, taught as fixed chunks at A1 (the so grammar is want-so, A2) | *son* [V-att: FLEURS] | `continuous-aspect`, `negation-ba-ba` | CEFR |
 | `everyday-transactions` | phrasing | Buying at the market or a shop, asking the price (nawa) and bargaining politely, and taking a keke napep, taxi or bus | *Nawa ne* [V-att: BBC Hausa] | `numbers-time`, `question-words-ha`, `demonstratives-ha` | CEFR; [I] |
 | `simple-online-posts` | phrasing | Short posts and reactions about what you did and liked, greetings in a family group chat, and a simple form with personal details | — | `completive-aspect`, `likes-and-dislikes` | CEFR |
 | `relaying-simple-information` | phrasing | Passing on a name, price, place or time from a sign or another person | — | `numbers-time` | CEFR |
 | `greetings-politeness` | register | The long greeting exchange by time of day, questions after health, family and work with their expected positive replies, thanks and leave-taking; a greeting comes before any request | *sannu*, *lafiya* [V-att: FLEURS]; *ina kwana*, *na gode* [I] | — | Jag01 [I]; [I] |
-| `islamic-everyday-formulas-ha` | register | The salaam greeting and its reply, God willing and praise be to God woven into everyday speech; understood by all, used by many, never required | *In sha Allahu* [I] | `greetings-politeness` | [I] |
+| `islamic-everyday-formulas-ha` | register | The salaam greeting and its reply, God willing and praise be to God woven into everyday speech; understood by all, used by many, never required **Recognition only.** | *In sha Allahu* [I] | `greetings-politeness` | [I] |
 | `kin-and-address-terms-ha` | register | Respect is shown with titles and kin terms (Malam, Malama, Alhaji, Hajiya, Baba, Inna) and with the plural you to elders (verify how common) | *Malam*, *Hajiya* [I] | `family-vocab`, `greetings-politeness` | Jag01 [I]; [I] |
-| `standard-hausa-awareness` | register | Okiri teaches Standard (Kano-based) Hausa as heard on BBC Hausa and northern radio; Niger and western forms are accepted and labelled; hooked letters are often dropped in real writing | — | — | Wiki [V, secondary] |
+| `standard-hausa-awareness` | register | Okiri teaches Standard (Kano-based) Hausa as heard on BBC Hausa and northern radio; Niger and western forms are accepted and labelled; hooked letters are often dropped in real writing **Recognition only.** | — | — | Wiki [V, secondary] |
 
 **Placement.**
 - **The person-aspect complex starts on day one** *(judgement)*. Every verb needs its pronoun
@@ -325,8 +346,8 @@ intonation, often with a tag *ko* [I] (judgement call 7).
 
 **Can do:** `cando.a2.*` in `can-do.md` §1. **Setting:** bank transfers and POS agents, motor parks and buses, the clinic and pharmacy, Sallah and family occasions, group chats.
 
-**Concepts (46)**
-- Grammar (23): `relative-completive`, `relative-continuous-ke`, `subjunctive-ha`, `habitual-kan`, `impersonal-an-ake`, `object-pronouns-ha`, `indirect-object-ma`, `noun-plurals-ha`, `definite-reference-n-r`, `focus-fronting-ne-ce`, `relative-clauses-wanda`, `aspect-not-tense-ha`, `comparison-fi`, `can-must-modals-ha`, `want-so`, `negative-subjunctive-kada`, `reflexive-kai`, `verb-grades-intro`, `indefinite-pronouns-ha`, `allative-za-ha`, `time-frequency-duration-ha`, `person-nouns-dan-ba-ha`, `sai-multifunction-ha`
+**Concepts (47)**
+- Grammar (24): `relative-completive`, `relative-continuous-ke`, `subjunctive-ha`, `habitual-kan`, `impersonal-an-ake`, `object-pronouns-ha`, `indirect-object-ma`, `noun-plurals-ha`, `definite-reference-n-r`, `focus-fronting-ne-ce`, `relative-clauses-wanda`, `aspect-not-tense-ha`, `comparison-fi`, `can-must-modals-ha`, `want-so`, `negative-subjunctive-kada`, `reflexive-kai`, `verb-grades-intro`, `indefinite-pronouns-ha`, `allative-za-ha`, `time-frequency-duration-ha`, `person-nouns-dan-ba-ha`, `sai-multifunction-ha`, `statives-ha`
 - Vocabulary (9): `shopping-money-vocab`, `travel-transport-vocab`, `health-vocab`, `daily-routine-vocab`, `leisure-sports-vocab`, `describing-people`, `feelings-vocab`, `nature-and-animals-vocab`, `loanword-layers-ha`
 - Pronunciation (5): `tone-and-length-in-grammar`, `two-r-sounds-ha`, `diphthongs-ai-au`, `f-and-p-variation`, `palatalised-labialised-consonants-ha`
 - Phrasing (5): `everyday-connectors`, `invitations-and-arrangements`, `online-transactions`, `relaying-the-main-point`, `group-task-language`
@@ -336,7 +357,7 @@ intonation, often with a tag *ko* [I] (judgement call 7).
 |---|---|---|---|---|---|
 | `relative-completive` | grammar | After question words, focus, relatives and in time clauses the completive switches to the relative set (na, ka, kika, ya, ta, muka, kuka, suka, aka) | *suka*, *aka* [V-att: FLEURS] | `completive-aspect`, `question-words-ha` | Jag01 [I] |
 | `relative-continuous-ke` | grammar | In the same contexts the continuous uses ke (or nake, yake, take, suke), as in the very frequent da ke (which is, that are) | *da ke*, *suke* [V-att: FLEURS]; *Me ke* [V-att: BBC Hausa] | `continuous-aspect`, `question-words-ha` | Jag01 [I] |
-| `subjunctive-ha` | grammar | The subjunctive pronouns after verbs of wanting, asking and permitting, in let's, and after ya kamata (should) | *ya kamata a* [V-att: FLEURS] | `person-aspect-complex` | Jag01 [I] |
+| `subjunctive-ha` | grammar | The subjunctive pronouns after verbs of wanting, asking and permitting, in let's, after ya kamata (should), and for the second verb after a motion verb in the future or a command (go and buy) | *ya kamata a* [V-att: FLEURS] | `person-aspect-complex`, `tone-and-length-in-grammar` | Jag01 [I] |
 | `habitual-kan` | grammar | The habitual pronouns (nakan, yakan, sukan) for what usually happens; check how often speech uses them instead of the continuous (verify) | — | `person-aspect-complex` | Jag01 [I] (verify) |
 | `impersonal-an-ake` | grammar | The fourth-person impersonal (an, ana, aka, ake, za a, a) is how Hausa says something is or was done; very frequent on signs and in news | *an*, *ana*, *aka*, *ake*, *ana kiran* [V-att: FLEURS] | `completive-aspect`, `continuous-aspect` | Jag01 [I] |
 | `object-pronouns-ha` | grammar | Direct object pronouns after the verb (ni, ka, ki, shi, ta, mu, ku, su); the verb's final vowel and tone change with the verb grade | *shi*, *su* [I] | `person-aspect-complex` | Jag01 [I] |
@@ -353,10 +374,11 @@ intonation, often with a tag *ko* [I] (judgement call 7).
 | `reflexive-kai` | grammar | The reflexive and emphatic built on kai (head) with possessive suffixes, and juna (each other) | *kansa*, *kanta* [V-att: FLEURS]; *ita kanta* [V-att: FLEURS] | `possessive-pronouns-ha` | Jag01 [I] |
 | `verb-grades-intro` | grammar | Verbs fall into grades marked by final vowel and tone; learners meet them first as families whose shape changes before an object | — | `common-verbs` | Wiki [V, secondary: seven grades]; New00 [I] |
 | `indefinite-pronouns-ha` | grammar | wani, wata and waɗansu (some, a certain), kowa (everyone), komai (everything), ko'ina (everywhere), kowane and kowace (every), duk (all), and the negatives with ba ... ba or babu (nobody, nothing, nowhere) | *wani*, *wasu*, *duk* [V computed: FineWeb-2 top 60]; *kowa*, *komai* [I] | `negation-ba-ba`, `question-words-ha` | New00 [I] |
-| `allative-za-ha` | grammar | The allative (za plus an independent pronoun, then a place) for where someone is heading, as in the everyday where-are-you-going question; distinct from the future pronoun set | *za* [V-att: FLEURS]; the za + independent pronoun frame [I] | `future-za`, `independent-pronouns-ha` | New00 [I] (verify) |
+| `allative-za-ha` | grammar | The allative: za plus the short object-type pronoun (ni, ka, ki, shi, ta, mu, ku, su), then a place, for where someone is heading, as in the everyday where-are-you-going question; spelled like the future set (za ka) and told apart from it by tone (verify) | *za* [V-att: FLEURS]; the za + short pronoun frame [I] (verify) | `future-za`, `independent-pronouns-ha`, `object-pronouns-ha` | New00 [I] (verify) |
 | `time-frequency-duration-ha` | grammar | sau (times) with a number, kullum (every day), tun (since), har (until), the duration frame with shekara, wata and kwana, and ke nan (that makes) | *har* [V computed: FineWeb-2 top 60]; *tun*, *sau*, *kullum* [I] | `numbers-with-nouns-ha`, `basic-prepositions-ha` | Jag01 [I] |
 | `person-nouns-dan-ba-ha` | grammar | ɗan (masculine), 'yar (feminine) and 'yan (plural) before a noun for members, natives, small things and many fixed people-words; Ba-…-e, Ba-…-iya and …-awa for people of a place or group | *'yan* [V-att: FLEURS; V computed: FineWeb-2]; *ɗan*, *'yan sanda* [I] | `genitive-linker`, `noun-gender-ha` | New00 [I] |
 | `sai-multifunction-ha` | grammar | The very frequent sai in its main uses: then (in stories), only or except, until (in leave-taking formulas), and must with the subjunctive; learnt by frame, not as one meaning | *sai* [V computed: FineWeb-2 top 60] | `subjunctive-ha`, `da-and-kuma` | Jag01 [I] |
+| `statives-ha` | grammar | Stative forms for positions and resulting states used with the continuous pronoun (is seated, is standing, is lying); re-levelled from B1 to A2 because location talk needs zaune, tsaye and kwance early (met as words in location-with-continuous-ha at A1) | *zaune*, *tsaye*, *kwance* [V-att: FLEURS] | `continuous-aspect` | Jag01 [I] |
 | `shopping-money-vocab` | vocabulary | Market quantities, change, bargaining phrases, bank transfers and POS agents, the normal ways to pay | *kasuwa* [V-att: FLEURS] | `numbers-time` | CEFR; [I] |
 | `travel-transport-vocab` | vocabulary | Buses, motorbikes, keke napep, taxis, motor parks, flights, tickets and fares | *mota*, *hanya* [V-att: FLEURS] | `directions-vocab` | CEFR |
 | `health-vocab` | vocabulary | Illness, pain, the pharmacy, the clinic and common remedies | *asibiti* [V-att: FLEURS] | `body-vocab` | CEFR |
@@ -366,17 +388,17 @@ intonation, often with a tag *ko* [I] (judgement call 7).
 | `feelings-vocab` | vocabulary | Emotions and states, many expressed with ji (feel) or with statives | — | — | CEFR |
 | `nature-and-animals-vocab` | vocabulary | Animals, farming, crops, trees and landscape of the savanna and Sahel | — | — | CEFR; [I] |
 | `loanword-layers-ha` | vocabulary | How loans are adapted and given a gender: the Arabic layer of religion, law and learning, the English layer in Nigeria and the French layer in Niger | *jami'a* [V-att: FLEURS]; *gwamnati* [V-att: Aminiya] | `noun-gender-ha` | New00 [I] |
-| `tone-and-length-in-grammar` | pronunciation | Hearing grammatical pairs that spelling hides: completive against subjunctive pronouns, the imperative pattern, linker against definite -n; recognition first, not scored | — | `tone-awareness-ha` | Jag01 [I] (verify the pairs) |
-| `two-r-sounds-ha` | pronunciation | Hausa has a flapped and a rolled r that the spelling does not separate; learners recognise both, either is accepted **Recognition only.** | — | `alphabet-and-spelling-aloud` | New00 [I] |
+| `tone-and-length-in-grammar` | pronunciation | Hearing grammatical pairs that spelling hides: general against relative completive (na, ka, ya, ta: long against short), completive against subjunctive, completive against potential (tone, not length), future against allative, linker against definite -n, and the imperative tone pattern; recognition first, not scored | — | `tone-awareness-ha` | Jag01 [I] (verify the pairs) |
+| `two-r-sounds-ha` | pronunciation | Hausa has a retroflex flap (the common r of native words) and an apical tap or trill that the spelling does not separate; learners recognise both, either is accepted **Recognition only.** | — | `alphabet-and-spelling-aloud` | New00 [I] |
 | `diphthongs-ai-au` | pronunciation | The diphthongs ai and au and how they are often said closer to ei and ou in Standard Hausa (verify) | — | `five-vowels-and-length-ha` | New00 [I] (verify) |
-| `f-and-p-variation` | pronunciation | Some dialects say p or h where Standard Hausa has f, and loans vary between f and p (verify the distribution); heard in the feed and accepted **Recognition only.** | — | `alphabet-and-spelling-aloud` | New00 [I] (verify) |
+| `f-and-p-variation` | pronunciation | Standard f is often [ɸ] and sometimes [p]; western dialects keep f where Standard Hausa has h in some words (the word for four); loans vary between f and p (verify the distribution); heard in the feed and accepted **Recognition only.** | — | `alphabet-and-spelling-aloud` | New00 [I] (verify) |
 | `palatalised-labialised-consonants-ha` | pronunciation | The digraph consonants fy, gy, ky, ƙy, gw, kw, ƙw; the s→sh, t→c, z→j and d→j changes before front vowels that learners meet in plurals and verb forms; and double consonants, which are pronounced long | *fy*, *gw*, *kw*, *ƙw*, *ky* [V-doc: map pronunciation notes] | `alphabet-and-spelling-aloud` | New00 [I] (verify) |
 | `everyday-connectors` | phrasing | and, but, then, after that, because and so to join simple sentences | *sai*, *saboda*, *bayan* [V-att: FLEURS] | `da-and-kuma` | CEFR |
 | `invitations-and-arrangements` | phrasing | Inviting, suggesting, accepting and declining, and fixing a time and place | — | `subjunctive-ha`, `numbers-time` | CEFR |
 | `online-transactions` | phrasing | Paying by transfer, topping up airtime and data, ordering and confirming a delivery | — | `shopping-money-vocab` | CEFR; [I] |
-| `relaying-the-main-point` | phrasing | Passing on the main point of a short notice, voice note or announcement | — | `everyday-connectors` | CEFR |
+| `relaying-the-main-point` | phrasing | Passing on the main point of a short notice, voice note or announcement; the reporting verb ce is used here as a fixed chunk, and taught as a system in reported-speech-ce (B1) | — | `everyday-connectors` | CEFR |
 | `group-task-language` | phrasing | Suggesting, asking what others think and dividing a simple task | — | `subjunctive-ha` | CEFR |
-| `polite-requests` | register | Requests with don Allah (please), with the subjunctive instead of the bare command, and softened with titles and greetings first | *don Allah* [I] | `indirect-object-ma`, `imperative-ha` | Jag01 [I]; [I] |
+| `polite-requests` | register | Requests with don Allah (please), with the subjunctive instead of the bare command, and softened with titles and greetings first | *don Allah* [I] | `indirect-object-ma`, `imperative-ha`, `subjunctive-ha` | Jag01 [I]; [I] |
 | `informal-messages` | register | Chat and voice-note style: short greetings, hooked letters written plain (k for ƙ), words run together or split, English words; recognised, and accepted in chat-style answers | *koda yake* / *ko da yake* [M: FLEURS] | `greetings-politeness` | [M]; [I] |
 | `occasion-and-condolence-formulas-ha` | register | Condolences, wishes for Sallah and Ramadan, congratulations on a wedding or a birth, and the replies each expects | *Allah ya jiƙan sa* [I] (verify) | `islamic-everyday-formulas-ha` | [I] |
 | `english-mixing-ha` | register | Urban speakers in Nigeria mix English words into Hausa sentences (and Pidgin further south); Okiri accepts the English words natives use and never requires them | — | `loanword-layers-ha` | [I] |
@@ -396,8 +418,8 @@ intonation, often with a tag *ko* [I] (judgement call 7).
 
 **Can do:** `cando.b1.*` in `can-do.md` §1. **Setting:** renting, offices and forms, radio news (BBC Hausa, VOA Hausa, Freedom Radio), the emirate and local government, relaying between a Hausa-speaking elder and an English-speaking visitor.
 
-**Concepts (39)**
-- Grammar (16): `relative-place-time-manner`, `complement-cewa`, `reported-speech-ce`, `conditional-idan-in`, `time-clauses-ha`, `purpose-don-domin`, `verb-grades-full`, `verbal-nouns-ha`, `statives-ha`, `pluractional-verbs`, `negation-full-ha`, `information-structure-ha`, `potential-aspect-ha`, `aspectual-auxiliaries-ha`, `indirect-questions-ha`, `discourse-particles-ha`
+**Concepts (38)**
+- Grammar (15): `relative-place-time-manner`, `complement-cewa`, `reported-speech-ce`, `conditional-idan-in`, `time-clauses-ha`, `purpose-don-domin`, `verb-grades-full`, `verbal-nouns-ha`, `pluractional-verbs`, `negation-full-ha`, `information-structure-ha`, `potential-aspect-ha`, `aspectual-auxiliaries-ha`, `indirect-questions-ha`, `discourse-particles-ha`
 - Vocabulary (7): `work-and-study-vocab`, `technology-internet-vocab`, `housing-vocab`, `everyday-admin-vocab`, `false-friends`, `ideophones-and-intensifiers`, `titles-and-emirate-vocab`
 - Pronunciation (2): `connected-speech-ha`, `dialect-accent-recognition-ha`
 - Phrasing (11): `spoken-fillers`, `idioms`, `sequencing-a-story`, `expressing-opinion`, `cause-and-consequence`, `complaints-and-problems`, `hopes-plans-ambitions`, `online-comments-and-replies`, `summarising-a-short-text`, `checking-understanding`, `informal-go-between`
@@ -412,15 +434,14 @@ intonation, often with a tag *ko* [I] (judgement call 7).
 | `time-clauses-ha` | grammar | Time clauses with bayan, kafin, lokacin da, yayin da and tun, with the relative aspect where required | *yayin da*, *kafin*, *tun* [V-att: FLEURS] | `relative-completive` | Jag01 [I] |
 | `purpose-don-domin` | grammar | Purpose with don or domin plus the subjunctive or a verbal noun, and saboda for because | *domin*, *don*, *saboda* [V-att: FLEURS] | `subjunctive-ha` | Jag01 [I] |
 | `verb-grades-full` | grammar | The main grades and their meanings: causative (-ar, -da), ventive towards the speaker (-o), totality (-e), and undergoing an action (-u), with their verbal nouns | *ɓullo*, *sayarwa* [V-att: FLEURS] (verify grade analysis) | `verb-grades-intro`, `object-pronouns-ha` | Wiki [V, secondary]; New00 [I] |
-| `verbal-nouns-ha` | grammar | The verbal nouns (yi becomes yin, -wa and irregular forms) used in the continuous, after prepositions and as subjects | *yin*, *ɗaukar* [V-att: FLEURS] | `continuous-aspect`, `verb-grades-intro` | Jag01 [I] |
-| `statives-ha` | grammar | Stative forms for positions and resulting states used with the continuous pronoun (is seated, is standing, is lying) | *zaune*, *tsaye*, *kwance* [V-att: FLEURS] | `continuous-aspect` | Jag01 [I] |
-| `pluractional-verbs` | grammar | Partial reduplication of verbs for repeated actions or many objects, and reduplicated nouns for widespread events | *kashe-kashe* [V-att: BBC Hausa] | `verb-grades-intro` | New00 [I] |
+| `verbal-nouns-ha` | grammar | The verbal-noun formation system (yi becomes yin, -wa, -arwa and irregular forms), the linked forms before objects, and verbal nouns after prepositions and as subjects; the frequent verbal nouns themselves are learnt word by word from A1 on common-verbs cards | *yin*, *ɗaukar* [V-att: FLEURS] | `continuous-aspect`, `verb-grades-intro` | Jag01 [I] |
+| `pluractional-verbs` | grammar | Partial reduplication of verbs for repeated actions or many objects (the first consonant-vowel-consonant copied, often with a doubled consonant), and reduplicated nouns for widespread events; the example shows the noun pattern | *kashe-kashe* (noun pattern) [V-att: BBC Hausa] | `verb-grades-intro` | New00 [I] |
 | `negation-full-ha` | grammar | Negatives of the future, of focus and relative clauses, the impersonal negative, and babu with nouns and verbal nouns | *ba za* [V-att: FLEURS] | `negation-ba-ba`, `negative-subjunctive-kada`, `existential-akwai-babu` | Jag01 [I] |
 | `information-structure-ha` | grammar | Choosing neutral order or focus fronting, and the general or relative aspect it requires, by what is new; the wrong choice sounds foreign even when understood | — | `focus-fronting-ne-ce` | Jag01 [I] |
-| `potential-aspect-ha` | grammar | The potential pronouns (naa, kaa, yaa, taa and the rest, with long vowels) for likely or indefinite future and in proverbs and promises; recognised before produced; written like other sets, so heard rather than read | — (the forms differ from other sets only in length and tone) | `future-za`, `subjunctive-ha` | New00 [I] (verify) |
+| `potential-aspect-ha` | grammar | The potential pronouns (na, ka, kya, ya, ta, ma, kwa, sa, a, all with a long vowel and falling tone (verify)) for likely or indefinite future and in proverbs and promises; the singular forms are spelled like the completive and told apart by tone, not length, while kya, ma, kwa and sa are distinct in writing (sa is also the negative-continuous sa); production comes in fine-aspect-mood-choice-ha (C2) **Recognition only.** | — (singular forms spelled like the completive; *kya*, *ma*, *kwa*, *sa* distinct in writing) [I] (verify) | `future-za`, `subjunctive-ha` | New00 [I] (verify) |
 | `aspectual-auxiliaries-ha` | grammar | Verbs that add aspect before another verb or verbal noun: riga (already), taɓa (ever), fara (begin), gama (finish), ci gaba da (continue), dinga or ringa (keep on), kusa (nearly) | *fara*, *ci gaba da* [I] | `verbal-nouns-ha`, `completive-aspect` | Jag01 [I] |
 | `indirect-questions-ha` | grammar | Embedded questions after know, ask and see: ko for whether, question words with the relative aspect for who, what and where, without question intonation | *ko* [V computed: FineWeb-2 top 60] | `complement-cewa`, `question-words-ha` | Jag01 [I] |
-| `discourse-particles-ha` | grammar | The small particles that carry stance: dai (anyway, at least), fa (insistence), kuwa (as for, indeed), ma (even, also), kam (as for), ai (well, surely), ashe (so it turns out), and wai (reportedly), the hearsay marker; recognised at B1, used at B2 | *dai* [V computed: FineWeb-2 top 60]; *fa*, *kuwa*, *wai* [I] | `focus-fronting-ne-ce`, `yes-no-questions-ha` | New00 [I] |
+| `discourse-particles-ha` | grammar | The small particles that carry stance: dai (anyway, at least), fa (insistence), kuwa (as for, indeed), ma (even, also), kam (as for), ai (well, surely), ashe (so it turns out), and wai (reportedly), the hearsay marker; dai, fa and to are recognised and used at B1, the rest recognised at B1 and used in hedging-and-nuance (B2) and irony-and-understatement (C1) | *dai* [V computed: FineWeb-2 top 60]; *fa*, *kuwa*, *wai* [I] | `focus-fronting-ne-ce`, `yes-no-questions-ha` | New00 [I] |
 | `work-and-study-vocab` | vocabulary | Workplace, school, Islamic school, university and exam words | *makaranta*, *jami'a* [V-att: FLEURS] | `jobs-vocab` | CEFR |
 | `technology-internet-vocab` | vocabulary | Phones, apps and the internet: Hausa coinages next to the English words most people use | *manhaja* 'app' [V-att: BBC Hausa] | `loanword-layers-ha` | CEFR; [I] |
 | `housing-vocab` | vocabulary | Renting, compounds and flats, rent, electricity, water and neighbours | — | `home-vocab` | CEFR |
@@ -430,7 +451,7 @@ intonation, often with a tag *ko* [I] (judgement call 7).
 | `titles-and-emirate-vocab` | vocabulary | Traditional titles (Sarki, Waziri, Galadima, Hakimi, Mai Gari), Islamic titles and the vocabulary of the emirates that runs through news and drama | *Sarki*, *sarakuna* [V-att: FLEURS]; *Sarkin Musulmi* [V-att: Aminiya] | `kin-and-address-terms-ha` | [I] |
 | `connected-speech-ha` | pronunciation | How pronouns fuse with aspect markers and words run together in fast speech, and why spellings like zasu and za su both appear | *zasu* [M: FLEURS] | `tone-awareness-ha` | [M]; [I] |
 | `dialect-accent-recognition-ha` | pronunciation | Recognising Kano, Katsina, Sokoto, Zaria and Niger accents and Hausa spoken as a second language in the feed **Recognition only.** | — | `standard-hausa-awareness` | Wiki [V, secondary]; [I] |
-| `spoken-fillers` | phrasing | The frequent discourse markers used to hold the floor, soften and stall | — | — | [I]; CEFR |
+| `spoken-fillers` | phrasing | The frequent discourse markers used to hold the floor, soften and stall | — | `discourse-particles-ha` | [I]; CEFR |
 | `idioms` | phrasing | Frequent fixed expressions taken from attested captions only | — | `everyday-vocab` | CEFR; [I] |
 | `sequencing-a-story` | phrasing | Telling a story or film plot with the completive, sai (then), time clauses and the relative aspect | — | `relative-completive`, `time-clauses-ha` | CEFR |
 | `expressing-opinion` | phrasing | I think, in my view, I agree, with brief reasons | — | `complement-cewa` | CEFR |
@@ -442,7 +463,7 @@ intonation, often with a tag *ko* [I] (judgement call 7).
 | `checking-understanding` | phrasing | Repeating back, asking do you mean and confirming details | — | `yes-no-questions-ha` | CEFR |
 | `informal-go-between` | phrasing | Relaying what is said between two people, for example a Hausa-speaking elder and an English-speaking visitor | — | `reported-speech-ce` | CEFR; [I] |
 | `formal-register` | register | The register of news, offices and public speech: titles, Arabic-origin formal words and full forms | — | `kin-and-address-terms-ha` | [I] |
-| `kunya-and-indirectness` | register | Kunya (modesty, restraint): avoiding names of some relatives, indirect refusals, not saying no bluntly, and reading indirect answers (verify the details with reviewers) | *kunya* [I] | `polite-requests` | [I] |
+| `kunya-and-indirectness` | register | Kunya (modesty, restraint): avoiding names of some relatives, indirect refusals, not saying no bluntly, and reading indirect answers (verify the details with reviewers) **Recognition only.** | *kunya* [I] | `polite-requests` | [I] |
 | `formal-letter-conventions-ha` | register | Opening and closing formulas of formal letters and messages (applications, requests, complaints) | — | `formal-register` | [I] |
 
 **Placement.**
@@ -485,7 +506,7 @@ intonation, often with a tag *ko* [I] (judgement call 7).
 | `argument-connectors` | phrasing | Moreover, however, on the other hand, in addition, consequently | — | `cause-and-consequence` | CEFR |
 | `concession-and-opposition` | phrasing | Although, even if, despite, whereas | — | `concessive-ko-da-yake` | CEFR |
 | `facilitating-a-discussion` | phrasing | Inviting reactions and building on others' ideas | — | `expressing-opinion` | CEFR |
-| `hedging-and-nuance` | phrasing | Softening claims with perhaps, it seems, as far as I know | — | `expressing-opinion` | CEFR |
+| `hedging-and-nuance` | phrasing | Softening claims with perhaps, it seems, as far as I know | — | `expressing-opinion`, `discourse-particles-ha` | CEFR |
 | `online-collaboration` | phrasing | Working with several people online, linking contributions and handling misunderstandings | — | `online-comments-and-replies` | CEFR |
 | `polite-disagreement` | phrasing | Disagreeing without loss of face, especially with elders and people of rank | — | `kunya-and-indirectness` | CEFR; [I] |
 | `reformulating` | phrasing | Saying the same thing another way when not understood | — | `checking-understanding` | CEFR |
@@ -495,7 +516,7 @@ intonation, often with a tag *ko* [I] (judgement call 7).
 | `professional-writing-register` | register | Reports, proposals and formal emails in Hausa | — | `formal-letter-conventions-ha` | CEFR |
 | `dialect-lexical-differences-ha` | register | Everyday words that differ between Kano, western Hausa and Niger (including French loans in Niger), accepted and labelled | — | `dialect-accent-recognition-ha` | Wiki [V, secondary]; [I] |
 | `code-switching-awareness-ha` | register | Where English mixing is normal (urban talk, tech, some radio) and where it is not (news, sermons, formal speech) | — | `english-mixing-ha` | [I] |
-| `respect-and-court-register-ha` | register | The deferential register used to emirs, elders and superiors (formulaic wishes of long life, praise epithets) as heard in drama and news | *ranka ya daɗe* [I] (verify) | `titles-and-emirate-vocab`, `formal-register` | [I] |
+| `respect-and-court-register-ha` | register | The deferential register used to emirs, elders and superiors (formulaic wishes of long life, praise epithets) as heard in drama and news **Recognition only.** | *ranka ya daɗe* [I] (verify) | `titles-and-emirate-vocab`, `formal-register` | [I] |
 
 **Placement.**
 - **`headline-news-style-ha` is B2**: headlines compress the completive, the impersonal, *Yadda*
@@ -517,7 +538,7 @@ intonation, often with a tag *ko* [I] (judgement call 7).
 
 | Id | Category | What it covers | Example forms | Prerequisites | Source |
 |---|---|---|---|---|---|
-| `reference-tracking-long-text-ha` | grammar | Keeping reference clear over long sentences with -n/-r, demonstratives and pronouns instead of repeated nouns | — | `definite-reference-n-r`, `relatives-with-resumptives` | [I] |
+| `reference-tracking-long-text-ha` | grammar | Keeping reference clear over long sentences with -n/-r, demonstratives and pronouns instead of repeated nouns, and leaving out what the context supplies (ellipsis of repeated nouns, verbs and independent pronouns) | — | `definite-reference-n-r`, `relatives-with-resumptives` | [I] |
 | `literary-word-order-ha` | grammar | Fronting, inversion and the freer order of literary prose, song and formal oratory | — | `topic-and-word-order-ha` | [I] |
 | `formal-verbal-noun-style` | grammar | Verbal nouns and impersonal forms in official statements, reports and academic writing | — | `formal-impersonal-ha`, `verbal-nouns-ha` | [I] |
 | `academic-lexicon` | vocabulary | The vocabulary of academic and specialised writing in Hausa | — | `word-building` | CEFR; [I] |
@@ -530,11 +551,11 @@ intonation, often with a tag *ko* [I] (judgement call 7).
 | `debate-and-persuasion` | phrasing | Persuading and countering at length | — | `structuring-an-argument` | CEFR |
 | `explaining-cultural-references` | phrasing | Explaining proverbs, songs, religious and historical references and customs to outsiders | — | `proverbs-and-references` | CEFR |
 | `idiomatic-fluency` | phrasing | Fluent use of idioms and fixed expressions in conversation | — | `idioms` | CEFR |
-| `irony-and-understatement` | phrasing | Recognising and using irony, indirect criticism and understatement | — | `hedging-and-nuance` | CEFR |
+| `irony-and-understatement` | phrasing | Recognising and using irony, indirect criticism and understatement | — | `hedging-and-nuance`, `discourse-particles-ha` | CEFR |
 | `steering-a-discussion` | phrasing | Guiding a group with open questions, summarising and weighing views | — | `facilitating-a-discussion` | CEFR |
 | `storytelling-and-anecdote` | phrasing | Oral storytelling (tatsuniya) conventions and anecdotes | *tatsuniya* [I] | `sequencing-a-story` | CEFR; [I] |
 | `synthesis-of-sources` | phrasing | Combining long, complex sources into one account | — | `relaying-detailed-arguments` | CEFR |
-| `wordplay-and-humour` | phrasing | Puns, double meanings and comic registers in Kannywood comedy and conversation | — | — | CEFR |
+| `wordplay-and-humour` | phrasing | Puns, double meanings and comic registers in Kannywood comedy and conversation | — | `tone-and-length-in-grammar` | CEFR |
 | `written-cohesion` | phrasing | Linking long written text with connectors, reference and paragraphing | — | `argument-connectors` | CEFR |
 | `register-switching` | register | Moving between formal, everyday and mixed Hausa as the situation changes | — | `formal-register`, `code-switching-awareness-ha` | CEFR; [I] |
 | `online-tone-and-register` | register | Adapting tone and register to online audiences and platforms | — | `online-collaboration` | CEFR |
@@ -561,7 +582,7 @@ religious register are recognition only.
 |---|---|---|---|---|---|
 | `praise-epithet-and-verse-recognition` | grammar | How praise epithets, song and written verse bend word order and word forms; recognition and analysis only **Recognition only.** | — | `literary-word-order-ha`, `song-and-praise-genres-vocab` | [I] |
 | `ajami-and-older-texts-recognition` | grammar | Recognising that Hausa has been written in Arabic script (Ajami) for centuries and reading older Boko spellings and archaic forms; the script itself is not taught **Recognition only.** | — | `literary-word-order-ha` | Wiki [V, secondary] |
-| `fine-aspect-mood-choice-ha` | grammar | Choosing among the aspects, moods and focus constructions to convey exact stance and emphasis, even under pressure, including the rare rhetorical aspect (recognition) | — | `counterfactual-da`, `information-structure-ha` | [I] |
+| `fine-aspect-mood-choice-ha` | grammar | Choosing among the aspects, moods and focus constructions to convey exact stance and emphasis, even under pressure, including producing the potential and recognising the rare rhetorical aspect | — | `counterfactual-da`, `information-structure-ha`, `potential-aspect-ha` | [I] |
 | `connotation-and-nuance` | vocabulary | Connotation and social meaning of near-synonyms and loans | — | `synonym-precision` | CEFR |
 | `rare-and-literary-lexicon` | vocabulary | Literary, archaic, courtly and poetic vocabulary | — | `academic-lexicon` | CEFR |
 | `prosody-for-precision` | pronunciation | Using pitch, length and timing so finer points of meaning are clear | — | `expressive-intonation` | CEFR |
@@ -623,8 +644,9 @@ normalisation and then checked by hand for the top 2,000.
 - **Hooked consonants:** ɓ and ɗ implosive, ƙ ejective, 'y glottalised; ts is also an ejective
   [I]. These are the most important consonant feedback for all six native languages, none of
   which has them. Learners replace them with plain b, d, k, s, y, which changes words.
-- **Two r sounds** (flap and roll) not separated in spelling [I]; both accepted.
-- **f, p and h** vary by dialect [I]; all accepted.
+- **Two r sounds** (a retroflex flap and an apical tap or trill) not separated in spelling [I]; both accepted.
+- **f, p and h:** Standard f is often [ɸ] and sometimes [p]; western dialects keep f where Standard has h in some words [I]; all accepted.
+- **Glottal stop:** phonemic; written with an apostrophe inside words (*a'a*), unwritten at the start of a word [I].
 - **Palatalised and labialised consonants** (*ky*, *gy*, *kw*, *gw*, *ƙw*) [I].
 - **Stress** is not a separate system from tone for teaching purposes *(judgement)*.
 
@@ -661,7 +683,7 @@ Notes on concepts, not new concepts, keyed by id.
 - `noun-gender-ha`: gender is familiar, but Hausa noun genders rarely match Spanish ones.
 - `person-aspect-complex`: Spanish speakers expect the verb ending to carry person and time;
   in Hausa the pronoun before the verb does.
-- `two-r-sounds-ha`: the Spanish tap and trill transfer directly, an advantage.
+- `two-r-sounds-ha`: Spanish speakers produce the apical tap or trill easily; the retroflex flap is new.
 - `ejectives-k-ts`, `implosives-b-d`: new sounds.
 
 ### Chinese, Simplified (zh-Hans)
@@ -717,8 +739,13 @@ Notes on concepts, not new concepts, keyed by id.
    - `praise-epithet-and-verse-recognition`
    - `ajami-and-older-texts-recognition`
    - `regional-accents`
+   - `potential-aspect-ha` (added by the resolver, 9 Dec 2026)
+   - `islamic-everyday-formulas-ha` (added by the resolver)
+   - `standard-hausa-awareness` (added by the resolver)
+   - `kunya-and-indirectness` (added by the resolver)
+   - `respect-and-court-register-ha` (added by the resolver)
 
-   Two of them are grammar (`praise-epithet-and-verse-recognition`, `ajami-and-older-texts-recognition`), and the mastery rule
+   Three of them are grammar (`praise-epithet-and-verse-recognition`, `ajami-and-older-texts-recognition`, `potential-aspect-ha`), and the mastery rule
    wants one productive use for grammar. They need the same recognition-only exemption that
    `ln.md` §12 asks the FE-21 owner for.
 2. **Spelling tolerance.**
@@ -731,6 +758,10 @@ Notes on concepts, not new concepts, keyed by id.
      them.
    - **Real confusions stay errors:** s for ts, h for f outside the dialect rule, and a
      different word.
+   - **Hook minimal pairs** (pinned in `ejectives-k-ts` and `implosives-b-d`: *kasa*/*ƙasa*,
+     *kafa*/*ƙafa*, *da*/*ɗa*, *dan*/*ɗan* [I]): in chat-style items a plain spelling is accepted
+     for a hooked target only when the plain spelling is not itself the other word of a pinned
+     pair in that slot; these pairs are tested in listening items.
 3. **Aspect grading.** Grammar items on the pronoun sets need matchers at the pronoun level:
    - the person and gender (*ya* against *ta*);
    - the set (general against relative completive, continuous against relative continuous,
@@ -779,8 +810,9 @@ Notes on concepts, not new concepts, keyed by id.
 5. **Hooks in Okiri's own text:** Okiri writes them always. Confirm that learners who see plain
    spellings in the feed (DW Hausa, chat) are not confused; the tap card shows both.
 6. **The grading tolerance for plain letters** (accepted in chat, flagged in formal items from
-   B1): confirm that no frequent minimal pair makes this dangerous (*ƙasa* and *kasa*, for
-   example, may be different words; verify).
+   B1): AI reviewer A confirmed from memory [I] that frequent plain/hooked pairs exist
+   (*kasa*/*ƙasa*, *kafa*/*ƙafa*, *da*/*ɗa*, *dan*/*ɗan*); grading note 2 now carries a pinned-pair
+   rule. Still to check at a dictionary page.
 7. **`question-intonation` kept at A1:** confirm the intonation pattern and how often the *ko*
    tag is used in speech.
 8. **The recognition-only list:** confirm which items natives do not produce, especially
@@ -854,25 +886,25 @@ are the Hausa bundle loaded by language code (`ha`); they are not appended to th
 ### A1 (53 concepts)
 
 ```concepts
-noun-gender-ha | Masculine and feminine nouns | grammar | A1 | - | cando.a1.grammar, cando.a1.vocabulary | Every singular noun is masculine or feminine; most nouns ending in -a are feminine and most others masculine, with exceptions learnt per noun; plurals have no gender
+noun-gender-ha | Masculine and feminine nouns | grammar | A1 | - | cando.a1.grammar, cando.a1.vocabulary | Every singular noun is masculine or feminine; nearly all feminine singular nouns end in -a, but many masculine nouns do too (ruwa, nama), so gender is learnt per noun; nouns for males are masculine and nouns for females feminine whatever their ending (mace); plurals have no gender
 independent-pronouns-ha | Independent pronouns | grammar | A1 | - | cando.a1.grammar, cando.a1.speaking | ni, kai, ke, shi, ita, mu, ku, su used alone, after prepositions and for emphasis; you is kai to a man and ke to a woman
 person-aspect-complex | The pronoun before every verb | grammar | A1 | independent-pronouns-ha | cando.a1.grammar | Every verb is preceded by a short pronoun that fuses person, gender and aspect (the person-aspect complex); a full subject noun does not replace it; this slot carries the meaning other languages put in tenses
 completive-aspect | Completive: what happened | grammar | A1 | person-aspect-complex | cando.a1.grammar, cando.a1.online | The completive pronouns (na, ka, kin, ya, ta, mun, kun, sun, an) for completed events and reached states; the form for posts and messages about what you did
-continuous-aspect | Continuous: what is going on | grammar | A1 | person-aspect-complex | cando.a1.grammar, cando.a1.speaking | ina, kana, kina, yana, tana, muna, kuna, suna and ana before a verbal noun, noun or stative for ongoing and habitual actions
+continuous-aspect | Continuous: what is going on | grammar | A1 | person-aspect-complex, common-verbs | cando.a1.grammar, cando.a1.speaking | ina, kana, kina, yana, tana, muna, kuna, suna and ana before a verbal noun, noun or stative for ongoing and habitual actions; at A1 each verb's verbal noun is learnt with the verb as a word (common-verbs), and the formation patterns come at B1 (verbal-nouns-ha)
 future-za | Future with za | grammar | A1 | person-aspect-complex | cando.a1.grammar | The future pronouns (zan, za ka, za ki, zai, za ta, za mu, za ku, za su, za a) before the verb for plans and predictions
-negation-ba-ba | Negation with ba ... ba | grammar | A1 | completive-aspect, continuous-aspect | cando.a1.grammar | The two-part negative ba ... ba around most statements, the fused completive negatives (ban, bai, ba ta ... ba), the negative continuous (ba ya, ba sa) and a'a for no
+negation-ba-ba | Negation with ba ... ba | grammar | A1 | completive-aspect, continuous-aspect | cando.a1.grammar | The two-part negative ba ... ba around most statements, the fused completive negatives (ban, bai, ba ta ... ba), the negative continuous set (ba na, ba ka, ba kya, ba ya, ba ta, ba ma, ba kwa, ba sa, ba a), which takes no final ba, and a'a for no
 stabiliser-ne-ce | ne and ce: it is | grammar | A1 | noun-gender-ha | cando.a1.grammar, cando.a1.speaking | The sentence-final stabiliser ne (masculine and plural) or ce (feminine) for identifying and describing; its tone is opposite to the syllable before it (verify)
 existential-akwai-babu | There is: akwai and babu | grammar | A1 | - | cando.a1.grammar | akwai (there is, there are) and babu (there is not), alone or with a noun; babu is also the short answer for none
-have-da | Have: being with | grammar | A1 | continuous-aspect | cando.a1.grammar, cando.a1.speaking | Possession uses the continuous pronoun plus da (with): I have is literally I am with; the negative is ba ... da
-yes-no-questions-ha | Yes-no questions | grammar | A1 | - | cando.a1.grammar, cando.a1.interaction | Yes-no questions keep statement word order and are marked by intonation, often with ko as a tag; the answers are i (yes) and a'a (no)
-question-words-ha | Question words | grammar | A1 | stabiliser-ne-ce | cando.a1.grammar, cando.a1.interaction | me (what), wa (who), ina (where), yaushe (when), yaya (how), nawa (how much), wane, wace and waɗanne (which) usually come first, often with ne or ce
+have-da | Have: being with | grammar | A1 | continuous-aspect | cando.a1.grammar, cando.a1.speaking | Possession uses the continuous pronoun plus da (with): I have is literally I am with; the negative is ba plus the short pronoun plus da (ba ni da, ba shi da) with no final ba, and a negative-continuous variant also occurs (verify)
+yes-no-questions-ha | Yes-no questions | grammar | A1 | - | cando.a1.grammar, cando.a1.interaction | Yes-no questions keep statement word order and are marked by intonation, often with ko as a tag or at the start; the answers are i (yes) and a'a (no)
+question-words-ha | Question words | grammar | A1 | stabiliser-ne-ce | cando.a1.grammar, cando.a1.interaction | me (what), wa (who), ina (where), yaushe (when), yaya (how), nawa (how much), wane, wace and waɗanne (which) usually come first, often with ne or ce; questions about the past are learnt as whole chunks at A1, and the relative-aspect rule after question words comes at A2 (relative-completive)
 genitive-linker | Of: na, ta and the -n, -r suffix | grammar | A1 | noun-gender-ha | cando.a1.grammar, cando.a1.reading | The possessed thing comes first and is linked to the possessor by na (masculine and plural) or ta (feminine), usually shortened to -n or -r on the first noun, as in programme, place and institution names
-possessive-pronouns-ha | My, your, his: possessive suffixes | grammar | A1 | genitive-linker | cando.a1.grammar, cando.a1.writing | Possessive pronouns attached through the linker (-na, -ka, -ki, -sa or -shi, -ta, -mu, -ku, -su) for my name, my family, my home, and the independent possessives (nawa, naka, tawa: mine, yours) that agree with the thing owned
+possessive-pronouns-ha | My, your, his: possessive suffixes | grammar | A1 | genitive-linker | cando.a1.grammar, cando.a1.writing | Possessive suffixes in two series chosen by the gender of the thing owned: after masculine and plural nouns -na, -nka, -nki, -nsa, -nta, -nmu, -nku, -nsu; after feminine nouns -ta, -rka, -rki, -rsa, -rta, -rmu, -rku, -rsu (1sg -ta after a feminine noun looks like 3sg feminine -ta); the suffix agrees with the owner and the linker with the thing owned; and the independent possessives (nawa, naka, tawa: mine, yours) that agree with the thing owned (verify the series)
 demonstratives-ha | This and that | grammar | A1 | noun-gender-ha | cando.a1.grammar | wannan (this), waɗannan (these), wancan and waccan (that), and the short nan and can after a linked noun
 adjectives-and-agreement-ha | Adjectives | grammar | A1 | noun-gender-ha, genitive-linker | cando.a1.grammar | Adjectives agree in gender and number and stand before the noun with the linker or after it; many qualities are said with mai (having) or masu (plural) plus a noun
-numbers-with-nouns-ha | Counting things | grammar | A1 | - | cando.a1.grammar | The number follows the noun, the noun often stays singular after a number, and guda (unit) is used when counting; ordinals are the linker plus a number (na biyu, ta biyu)
+numbers-with-nouns-ha | Counting things | grammar | A1 | - | cando.a1.grammar | The number follows the noun, the noun often stays singular after a number, and guda (unit) is used when counting; ordinals are the linker plus a number (na biyu, ta biyu), and first is na farko or ta farko
 basic-prepositions-ha | a, cikin, daga, zuwa | grammar | A1 | - | cando.a1.grammar | The most frequent prepositions: a (at, in), cikin (inside), daga (from), zuwa (to), kan (on), wajen (at, towards) and da (with)
-imperative-ha | Commands | grammar | A1 | person-aspect-complex | cando.a1.grammar, cando.a1.interaction | Commands to one person with the bare verb in its command tone pattern, the softer subjunctive form with ka or ki, and kada or kar for don't
+imperative-ha | Commands | grammar | A1 | person-aspect-complex | cando.a1.grammar, cando.a1.interaction | Commands to one person with the bare verb in its command tone pattern and kada or kar for don't; the softer subjunctive form with ka or ki is recognised as a chunk at A1 and produced from A2 (subjunctive-ha, polite-requests)
 da-and-kuma | And, but, or | grammar | A1 | - | cando.a1.grammar, cando.a1.writing | da joins nouns (and, with), kuma joins clauses and adds also, amma is but and ko is or
 everyday-vocab | Everyday words | vocabulary | A1 | - | cando.a1.vocabulary, cando.a1.reading | Core high-frequency words for people, objects and daily life, each noun learnt with its gender and plural
 numbers-time | Numbers and time | vocabulary | A1 | - | cando.a1.vocabulary, cando.a1.listening | Hausa numbers into the thousands, prices in naira, phone numbers and clock times, and the English numbers many speakers use for prices and times
@@ -887,34 +919,34 @@ places-town-vocab | Places in town | vocabulary | A1 | - | cando.a1.vocabulary, 
 directions-vocab | Directions | vocabulary | A1 | basic-prepositions-ha | cando.a1.vocabulary, cando.a1.interaction | Left, right, straight on, near and far, and the place words for in front of, behind and next to
 jobs-vocab | Jobs | vocabulary | A1 | noun-gender-ha | cando.a1.vocabulary | Naming jobs, with masculine and feminine forms and the agent pattern ma-
 days-months-seasons | Days, months and seasons | vocabulary | A1 | numbers-time | cando.a1.vocabulary | The Arabic-origin day names, Gregorian and Islamic months, and the seasons of the Sahel year (rainy, hot dry, cold harmattan)
-common-adjectives | Common adjectives | vocabulary | A1 | adjectives-and-agreement-ha | cando.a1.vocabulary | The most frequent qualities (big, small, good, new, old, many), as adjectives or as mai plus a noun
+common-adjectives | Common adjectives | vocabulary | A1 | adjectives-and-agreement-ha | cando.a1.vocabulary | The most frequent qualities (big, small, good, new, old, many), as adjectives or as mai plus an abstract noun
 common-verbs | Common verbs | vocabulary | A1 | person-aspect-complex | cando.a1.vocabulary | The most frequent verbs, each learnt with its verbal noun (the form used in the continuous)
 five-vowels-and-length-ha | Five vowels, short and long | pronunciation | A1 | - | cando.a1.phonology, cando.a1.listening | Five vowels, each short or long; length changes meaning but is not written, so it is learnt from audio and from the sound line on word cards
 tone-awareness-ha | Three tones you hear but do not see | pronunciation | A1 | five-vowels-and-length-ha | cando.a1.phonology, cando.a1.listening | High, low and falling tone are part of every word and are not written; recognised from audio and the sound line, modelled by Kiri, never scored at launch
-implosives-b-d | The hooked letters ɓ and ɗ | pronunciation | A1 | five-vowels-and-length-ha | cando.a1.phonology | ɓ and ɗ are implosive (made by lowering the larynx) and contrast with b and d; often written without the hook online, so learners must hear them
-ejectives-k-ts | Ejectives ƙ and ts | pronunciation | A1 | five-vowels-and-length-ha | cando.a1.phonology | ƙ and ts are ejectives (a popping release with the glottis closed) and contrast with k and s; ƙ is the most frequent hooked letter in text
+implosives-b-d | The hooked letters ɓ and ɗ | pronunciation | A1 | five-vowels-and-length-ha | cando.a1.phonology | ɓ and ɗ are implosive (made by lowering the larynx) and contrast with b and d; often written without the hook online, so learners must hear them; pinned plain/hooked pairs such as da/ɗa and dan/ɗan are tested in listening
+ejectives-k-ts | Ejectives ƙ and ts | pronunciation | A1 | five-vowels-and-length-ha | cando.a1.phonology | ƙ and ts are ejectives (a popping release with the glottis closed) and contrast with k and s; ƙ is the most frequent hooked letter in text; pinned plain/hooked pairs such as kasa/ƙasa and kafa/ƙafa are tested in listening
 glottalised-y | The glottalised 'y | pronunciation | A1 | five-vowels-and-length-ha | cando.a1.phonology | The glottalised y, written 'y (Nigeria) or ƴ (Niger), in a small set of frequent words such as the plural of children and members
-alphabet-and-spelling-aloud | Alphabet and spelling aloud | pronunciation | A1 | five-vowels-and-length-ha | cando.a1.phonology, cando.a1.writing | The Boko alphabet with the hooked letters ɓ ɗ ƙ and 'y, the digraphs sh, ts, fy, gw, kw, ky, and spelling a name aloud
-question-intonation | Question intonation | pronunciation | A1 | tone-awareness-ha | cando.a1.phonology, cando.a1.interaction | Yes-no questions are marked by intonation: the usual downward drift is suspended and the end is raised (verify the exact pattern with a native reviewer)
+alphabet-and-spelling-aloud | Alphabet and spelling aloud | pronunciation | A1 | five-vowels-and-length-ha | cando.a1.phonology, cando.a1.writing | The Boko alphabet with the hooked letters ɓ ɗ ƙ and 'y, the digraphs sh, ts, fy, gw, kw, ky, the apostrophe for the glottal stop inside words (as in a'a, the word for no; unwritten at the start of a word), spelling a name aloud, and reading short written text aloud letter by letter
+question-intonation | Question intonation | pronunciation | A1 | tone-awareness-ha | cando.a1.phonology, cando.a1.interaction | Yes-no questions are marked by intonation: downdrift is suspended, a final high tone is raised, and a final low-tone syllable is said with a falling contour, so the end sounds high-falling rather than rising (verify)
 introducing-yourself | Introducing yourself | phrasing | A1 | stabiliser-ne-ce, possessive-pronouns-ha, greetings-politeness | cando.a1.speaking, cando.a1.interaction | Name, where you are from and live, your work and the languages you speak
-likes-and-dislikes | Likes and dislikes | phrasing | A1 | continuous-aspect, negation-ba-ba | cando.a1.speaking, cando.a1.writing | Saying what you like, love, want or do not like with so and the continuous
+likes-and-dislikes | Likes and dislikes | phrasing | A1 | continuous-aspect, negation-ba-ba | cando.a1.speaking, cando.a1.writing | Saying what you like, love, want or do not like with so and the continuous, taught as fixed chunks at A1 (the so grammar is want-so, A2)
 everyday-transactions | Everyday transactions | phrasing | A1 | numbers-time, question-words-ha, demonstratives-ha | cando.a1.interaction, cando.a1.listening | Buying at the market or a shop, asking the price (nawa) and bargaining politely, and taking a keke napep, taxi or bus
 simple-online-posts | Simple online posts | phrasing | A1 | completive-aspect, likes-and-dislikes | cando.a1.online, cando.a1.writing | Short posts and reactions about what you did and liked, greetings in a family group chat, and a simple form with personal details
 relaying-simple-information | Relaying simple information | phrasing | A1 | numbers-time | cando.a1.mediation | Passing on a name, price, place or time from a sign or another person
 greetings-politeness | Greetings and politeness | register | A1 | - | cando.a1.interaction, cando.a1.speaking | The long greeting exchange by time of day, questions after health, family and work with their expected positive replies, thanks and leave-taking; a greeting comes before any request
-islamic-everyday-formulas-ha | Everyday religious formulas | register | A1 | greetings-politeness | cando.a1.interaction, cando.a1.listening | The salaam greeting and its reply, God willing and praise be to God woven into everyday speech; understood by all, used by many, never required
+islamic-everyday-formulas-ha | Everyday religious formulas | register | A1 | greetings-politeness | cando.a1.interaction, cando.a1.listening | The salaam greeting and its reply, God willing and praise be to God woven into everyday speech; understood by all, used by many, never required; recognition only
 kin-and-address-terms-ha | Address terms and titles | register | A1 | family-vocab, greetings-politeness | cando.a1.interaction, cando.a1.vocabulary | Respect is shown with titles and kin terms (Malam, Malama, Alhaji, Hajiya, Baba, Inna) and with the plural you to elders (verify how common)
-standard-hausa-awareness | Standard Hausa and its neighbours | register | A1 | - | cando.a1.listening | Okiri teaches Standard (Kano-based) Hausa as heard on BBC Hausa and northern radio; Niger and western forms are accepted and labelled; hooked letters are often dropped in real writing
+standard-hausa-awareness | Standard Hausa and its neighbours | register | A1 | - | cando.a1.listening | Okiri teaches Standard (Kano-based) Hausa as heard on BBC Hausa and northern radio; Niger and western forms are accepted and labelled; hooked letters are often dropped in real writing; recognition only
 location-with-continuous-ha | Where things are: the continuous for location | grammar | A1 | continuous-aspect | cando.a1.grammar, cando.a1.speaking | The continuous pronoun with a place word says where someone or something is (the be-at of other languages), and akwai with a place for what is there; the relative ke form after ina (where) in questions
-typing-hooked-letters-ha | Typing the hooked letters | grammar | A1 | alphabet-and-spelling-aloud | cando.a1.writing, cando.a1.online | Typing ɓ ɗ ƙ and 'y on a phone: the Hausa keyboard, the one-tap letter strip in the answer field, the b' d' k' fallback, and why plain letters are accepted in chat but flagged in formal items from B1
+typing-hooked-letters-ha | Typing the hooked letters | grammar | A1 | alphabet-and-spelling-aloud | cando.a1.writing, cando.a1.online | Typing ɓ ɗ ƙ and 'y on a phone: the Hausa keyboard, the one-tap letter strip in the answer field, the b' d' k' fallback, the same apostrophe serving both 'y and the glottal stop (a'a), and why plain letters are accepted in chat but flagged in formal items from B1
 ```
 
-### A2 (46 concepts)
+### A2 (47 concepts)
 
 ```concepts
 relative-completive | Relative completive: suka, ya, aka | grammar | A2 | completive-aspect, question-words-ha | cando.a2.grammar, cando.a2.speaking | After question words, focus, relatives and in time clauses the completive switches to the relative set (na, ka, kika, ya, ta, muka, kuka, suka, aka)
 relative-continuous-ke | Relative continuous: ke | grammar | A2 | continuous-aspect, question-words-ha | cando.a2.grammar, cando.a2.listening | In the same contexts the continuous uses ke (or nake, yake, take, suke), as in the very frequent da ke (which is, that are)
-subjunctive-ha | Subjunctive | grammar | A2 | person-aspect-complex | cando.a2.grammar, cando.a2.interaction | The subjunctive pronouns after verbs of wanting, asking and permitting, in let's, and after ya kamata (should)
+subjunctive-ha | Subjunctive | grammar | A2 | person-aspect-complex, tone-and-length-in-grammar | cando.a2.grammar, cando.a2.interaction | The subjunctive pronouns after verbs of wanting, asking and permitting, in let's, after ya kamata (should), and for the second verb after a motion verb in the future or a command (go and buy)
 habitual-kan | Habitual: what usually happens | grammar | A2 | person-aspect-complex | cando.a2.grammar | The habitual pronouns (nakan, yakan, sukan) for what usually happens; check how often speech uses them instead of the continuous (verify)
 impersonal-an-ake | The impersonal: an, ana, aka, ake | grammar | A2 | completive-aspect, continuous-aspect | cando.a2.grammar, cando.a2.reading | The fourth-person impersonal (an, ana, aka, ake, za a, a) is how Hausa says something is or was done; very frequent on signs and in news
 object-pronouns-ha | Object pronouns | grammar | A2 | person-aspect-complex | cando.a2.grammar | Direct object pronouns after the verb (ni, ka, ki, shi, ta, mu, ku, su); the verb's final vowel and tone change with the verb grade
@@ -939,28 +971,29 @@ describing-people | Describing people | vocabulary | A2 | common-adjectives | ca
 feelings-vocab | Feelings | vocabulary | A2 | - | cando.a2.vocabulary | Emotions and states, many expressed with ji (feel) or with statives
 nature-and-animals-vocab | Nature and animals | vocabulary | A2 | - | cando.a2.vocabulary | Animals, farming, crops, trees and landscape of the savanna and Sahel
 loanword-layers-ha | Loanword layers | vocabulary | A2 | noun-gender-ha | cando.a2.vocabulary, cando.a2.reading | How loans are adapted and given a gender: the Arabic layer of religion, law and learning, the English layer in Nigeria and the French layer in Niger
-tone-and-length-in-grammar | Tone and length that carry grammar | pronunciation | A2 | tone-awareness-ha | cando.a2.phonology, cando.a2.listening | Hearing grammatical pairs that spelling hides: completive against subjunctive pronouns, the imperative pattern, linker against definite -n; recognition first, not scored
-two-r-sounds-ha | Two r sounds | pronunciation | A2 | alphabet-and-spelling-aloud | cando.a2.phonology | Hausa has a flapped and a rolled r that the spelling does not separate; learners recognise both, either is accepted; recognition only
+tone-and-length-in-grammar | Tone and length that carry grammar | pronunciation | A2 | tone-awareness-ha | cando.a2.phonology, cando.a2.listening | Hearing grammatical pairs that spelling hides: general against relative completive (na, ka, ya, ta: long against short), completive against subjunctive, completive against potential (tone, not length), future against allative, linker against definite -n, and the imperative tone pattern; recognition first, not scored
+two-r-sounds-ha | Two r sounds | pronunciation | A2 | alphabet-and-spelling-aloud | cando.a2.phonology | Hausa has a retroflex flap (the common r of native words) and an apical tap or trill that the spelling does not separate; learners recognise both, either is accepted; recognition only
 diphthongs-ai-au | ai and au | pronunciation | A2 | five-vowels-and-length-ha | cando.a2.phonology | The diphthongs ai and au and how they are often said closer to ei and ou in Standard Hausa (verify)
-f-and-p-variation | f, p and h across dialects | pronunciation | A2 | alphabet-and-spelling-aloud | cando.a2.phonology, cando.a2.listening | Some dialects say p or h where Standard Hausa has f, and loans vary between f and p (verify the distribution); heard in the feed and accepted; recognition only
+f-and-p-variation | f, p and h across dialects | pronunciation | A2 | alphabet-and-spelling-aloud | cando.a2.phonology, cando.a2.listening | Standard f is often [ɸ] and sometimes [p]; western dialects keep f where Standard Hausa has h in some words (the word for four); loans vary between f and p (verify the distribution); heard in the feed and accepted; recognition only
 everyday-connectors | Everyday connectors | phrasing | A2 | da-and-kuma | cando.a2.writing, cando.a2.speaking | and, but, then, after that, because and so to join simple sentences
 invitations-and-arrangements | Invitations and arrangements | phrasing | A2 | subjunctive-ha, numbers-time | cando.a2.interaction, cando.a2.online | Inviting, suggesting, accepting and declining, and fixing a time and place
 online-transactions | Online transactions | phrasing | A2 | shopping-money-vocab | cando.a2.online | Paying by transfer, topping up airtime and data, ordering and confirming a delivery
-relaying-the-main-point | Relaying the main point | phrasing | A2 | everyday-connectors | cando.a2.mediation | Passing on the main point of a short notice, voice note or announcement
+relaying-the-main-point | Relaying the main point | phrasing | A2 | everyday-connectors | cando.a2.mediation | Passing on the main point of a short notice, voice note or announcement; the reporting verb ce is used here as a fixed chunk, and taught as a system in reported-speech-ce (B1)
 group-task-language | Group task language | phrasing | A2 | subjunctive-ha | cando.a2.mediation, cando.a2.online | Suggesting, asking what others think and dividing a simple task
-polite-requests | Polite requests | register | A2 | indirect-object-ma, imperative-ha | cando.a2.interaction | Requests with don Allah (please), with the subjunctive instead of the bare command, and softened with titles and greetings first
+polite-requests | Polite requests | register | A2 | indirect-object-ma, imperative-ha, subjunctive-ha | cando.a2.interaction | Requests with don Allah (please), with the subjunctive instead of the bare command, and softened with titles and greetings first
 informal-messages | Informal messages and spelling | register | A2 | greetings-politeness | cando.a2.writing, cando.a2.online | Chat and voice-note style: short greetings, hooked letters written plain (k for ƙ), words run together or split, English words; recognised, and accepted in chat-style answers
 occasion-and-condolence-formulas-ha | Occasion and condolence formulas | register | A2 | islamic-everyday-formulas-ha | cando.a2.interaction, cando.a2.writing | Condolences, wishes for Sallah and Ramadan, congratulations on a wedding or a birth, and the replies each expects
 english-mixing-ha | English and Pidgin in Hausa speech | register | A2 | loanword-layers-ha | cando.a2.listening, cando.a2.speaking | Urban speakers in Nigeria mix English words into Hausa sentences (and Pidgin further south); Okiri accepts the English words natives use and never requires them
 indefinite-pronouns-ha | Someone, everyone, nobody | grammar | A2 | negation-ba-ba, question-words-ha | cando.a2.grammar, cando.a2.speaking | wani, wata and waɗansu (some, a certain), kowa (everyone), komai (everything), ko'ina (everywhere), kowane and kowace (every), duk (all), and the negatives with ba ... ba or babu (nobody, nothing, nowhere)
-allative-za-ha | Going to: za with a place | grammar | A2 | future-za, independent-pronouns-ha | cando.a2.grammar, cando.a2.interaction | The allative (za plus an independent pronoun, then a place) for where someone is heading, as in the everyday where-are-you-going question; distinct from the future pronoun set
+allative-za-ha | Going to: za with a place | grammar | A2 | future-za, independent-pronouns-ha, object-pronouns-ha | cando.a2.grammar, cando.a2.interaction | The allative: za plus the short object-type pronoun (ni, ka, ki, shi, ta, mu, ku, su), then a place, for where someone is heading, as in the everyday where-are-you-going question; spelled like the future set (za ka) and told apart from it by tone (verify)
 time-frequency-duration-ha | How often and how long | grammar | A2 | numbers-with-nouns-ha, basic-prepositions-ha | cando.a2.grammar, cando.a2.speaking | sau (times) with a number, kullum (every day), tun (since), har (until), the duration frame with shekara, wata and kwana, and ke nan (that makes)
 person-nouns-dan-ba-ha | People words: ɗan, 'yar, 'yan and Ba-…-e | grammar | A2 | genitive-linker, noun-gender-ha | cando.a2.grammar, cando.a2.vocabulary | ɗan (masculine), 'yar (feminine) and 'yan (plural) before a noun for members, natives, small things and many fixed people-words; Ba-…-e, Ba-…-iya and …-awa for people of a place or group
 sai-multifunction-ha | sai: then, only, until, must | grammar | A2 | subjunctive-ha, da-and-kuma | cando.a2.grammar, cando.a2.listening | The very frequent sai in its main uses: then (in stories), only or except, until (in leave-taking formulas), and must with the subjunctive; learnt by frame, not as one meaning
+statives-ha | States: zaune, tsaye | grammar | A2 | continuous-aspect | cando.a2.grammar, cando.a2.speaking | Stative forms for positions and resulting states used with the continuous pronoun (is seated, is standing, is lying); re-levelled from B1 to A2 because location talk needs zaune, tsaye and kwance early (met as words in location-with-continuous-ha at A1)
 palatalised-labialised-consonants-ha | Palatal and rounded consonants, double consonants | pronunciation | A2 | alphabet-and-spelling-aloud | cando.a2.phonology | The digraph consonants fy, gy, ky, ƙy, gw, kw, ƙw; the s→sh, t→c, z→j and d→j changes before front vowels that learners meet in plurals and verb forms; and double consonants, which are pronounced long
 ```
 
-### B1 (39 concepts)
+### B1 (38 concepts)
 
 ```concepts
 relative-place-time-manner | Where, when, how: inda, lokacin da, yadda | grammar | B1 | relative-clauses-wanda | cando.b1.grammar, cando.b1.reading | Relative clauses of place, time and manner with inda, lokacin da and yadda, including yadda as the how-it-happened frame of news
@@ -970,9 +1003,8 @@ conditional-idan-in | If: idan and in | grammar | B1 | completive-aspect, subjun
 time-clauses-ha | When, before, after, while | grammar | B1 | relative-completive | cando.b1.grammar, cando.b1.speaking | Time clauses with bayan, kafin, lokacin da, yayin da and tun, with the relative aspect where required
 purpose-don-domin | So that: don and domin | grammar | B1 | subjunctive-ha | cando.b1.grammar | Purpose with don or domin plus the subjunctive or a verbal noun, and saboda for because
 verb-grades-full | The verb grades and what they mean | grammar | B1 | verb-grades-intro, object-pronouns-ha | cando.b1.grammar | The main grades and their meanings: causative (-ar, -da), ventive towards the speaker (-o), totality (-e), and undergoing an action (-u), with their verbal nouns
-verbal-nouns-ha | Verbal nouns | grammar | B1 | continuous-aspect, verb-grades-intro | cando.b1.grammar | The verbal nouns (yi becomes yin, -wa and irregular forms) used in the continuous, after prepositions and as subjects
-statives-ha | States: zaune, tsaye | grammar | B1 | continuous-aspect | cando.b1.grammar, cando.b1.speaking | Stative forms for positions and resulting states used with the continuous pronoun (is seated, is standing, is lying)
-pluractional-verbs | Repeated actions: pluractionals | grammar | B1 | verb-grades-intro | cando.b1.grammar, cando.b1.listening | Partial reduplication of verbs for repeated actions or many objects, and reduplicated nouns for widespread events
+verbal-nouns-ha | Verbal nouns | grammar | B1 | continuous-aspect, verb-grades-intro | cando.b1.grammar | The verbal-noun formation system (yi becomes yin, -wa, -arwa and irregular forms), the linked forms before objects, and verbal nouns after prepositions and as subjects; the frequent verbal nouns themselves are learnt word by word from A1 on common-verbs cards
+pluractional-verbs | Repeated actions: pluractionals | grammar | B1 | verb-grades-intro | cando.b1.grammar, cando.b1.listening | Partial reduplication of verbs for repeated actions or many objects (the first consonant-vowel-consonant copied, often with a doubled consonant), and reduplicated nouns for widespread events; the example shows the noun pattern
 negation-full-ha | The full negative system | grammar | B1 | negation-ba-ba, negative-subjunctive-kada, existential-akwai-babu | cando.b1.grammar | Negatives of the future, of focus and relative clauses, the impersonal negative, and babu with nouns and verbal nouns
 information-structure-ha | Neutral or focus: choosing | grammar | B1 | focus-fronting-ne-ce | cando.b1.grammar, cando.b1.speaking | Choosing neutral order or focus fronting, and the general or relative aspect it requires, by what is new; the wrong choice sounds foreign even when understood
 work-and-study-vocab | Work and study | vocabulary | B1 | jobs-vocab | cando.b1.vocabulary | Workplace, school, Islamic school, university and exam words
@@ -984,7 +1016,7 @@ ideophones-and-intensifiers | Ideophones and intensifiers | vocabulary | B1 | co
 titles-and-emirate-vocab | Titles and the emirate system | vocabulary | B1 | kin-and-address-terms-ha | cando.b1.vocabulary, cando.b1.reading | Traditional titles (Sarki, Waziri, Galadima, Hakimi, Mai Gari), Islamic titles and the vocabulary of the emirates that runs through news and drama
 connected-speech-ha | Connected speech | pronunciation | B1 | tone-awareness-ha | cando.b1.phonology, cando.b1.listening | How pronouns fuse with aspect markers and words run together in fast speech, and why spellings like zasu and za su both appear
 dialect-accent-recognition-ha | Hearing other Hausa accents | pronunciation | B1 | standard-hausa-awareness | cando.b1.listening, cando.b1.phonology | Recognising Kano, Katsina, Sokoto, Zaria and Niger accents and Hausa spoken as a second language in the feed; recognition only
-spoken-fillers | Spoken fillers | phrasing | B1 | - | cando.b1.interaction, cando.b1.listening | The frequent discourse markers used to hold the floor, soften and stall
+spoken-fillers | Spoken fillers | phrasing | B1 | discourse-particles-ha | cando.b1.interaction, cando.b1.listening | The frequent discourse markers used to hold the floor, soften and stall
 idioms | Idioms | phrasing | B1 | everyday-vocab | cando.b1.vocabulary, cando.b1.listening | Frequent fixed expressions taken from attested captions only
 sequencing-a-story | Sequencing a story | phrasing | B1 | relative-completive, time-clauses-ha | cando.b1.speaking, cando.b1.writing | Telling a story or film plot with the completive, sai (then), time clauses and the relative aspect
 expressing-opinion | Expressing an opinion | phrasing | B1 | complement-cewa | cando.b1.speaking, cando.b1.online | I think, in my view, I agree, with brief reasons
@@ -996,12 +1028,12 @@ summarising-a-short-text | Summarising a short text | phrasing | B1 | reported-s
 checking-understanding | Checking understanding | phrasing | B1 | yes-no-questions-ha | cando.b1.interaction, cando.b1.mediation | Repeating back, asking do you mean and confirming details
 informal-go-between | Informal go-between | phrasing | B1 | reported-speech-ce | cando.b1.mediation | Relaying what is said between two people, for example a Hausa-speaking elder and an English-speaking visitor
 formal-register | Formal register | register | B1 | kin-and-address-terms-ha | cando.b1.listening, cando.b1.writing | The register of news, offices and public speech: titles, Arabic-origin formal words and full forms
-kunya-and-indirectness | Modesty and indirectness (kunya) | register | B1 | polite-requests | cando.b1.interaction | Kunya (modesty, restraint): avoiding names of some relatives, indirect refusals, not saying no bluntly, and reading indirect answers (verify the details with reviewers)
+kunya-and-indirectness | Modesty and indirectness (kunya) | register | B1 | polite-requests | cando.b1.interaction | Kunya (modesty, restraint): avoiding names of some relatives, indirect refusals, not saying no bluntly, and reading indirect answers (verify the details with reviewers); recognition only
 formal-letter-conventions-ha | Formal letters and messages | register | B1 | formal-register | cando.b1.writing | Opening and closing formulas of formal letters and messages (applications, requests, complaints)
-potential-aspect-ha | The potential (may well, will surely) | grammar | B1 | future-za, subjunctive-ha | cando.b1.grammar, cando.b1.listening | The potential pronouns (naa, kaa, yaa, taa and the rest, with long vowels) for likely or indefinite future and in proverbs and promises; recognised before produced; written like other sets, so heard rather than read
+potential-aspect-ha | The potential (may well, will surely) | grammar | B1 | future-za, subjunctive-ha | cando.b1.grammar, cando.b1.listening | The potential pronouns (na, ka, kya, ya, ta, ma, kwa, sa, a, all with a long vowel and falling tone (verify)) for likely or indefinite future and in proverbs and promises; the singular forms are spelled like the completive and told apart by tone, not length, while kya, ma, kwa and sa are distinct in writing (sa is also the negative-continuous sa); production comes in fine-aspect-mood-choice-ha (C2); recognition only
 aspectual-auxiliaries-ha | Already, ever, keep on: aspect verbs | grammar | B1 | verbal-nouns-ha, completive-aspect | cando.b1.grammar, cando.b1.speaking | Verbs that add aspect before another verb or verbal noun: riga (already), taɓa (ever), fara (begin), gama (finish), ci gaba da (continue), dinga or ringa (keep on), kusa (nearly)
 indirect-questions-ha | Indirect questions: whether, who, what | grammar | B1 | complement-cewa, question-words-ha | cando.b1.grammar, cando.b1.mediation | Embedded questions after know, ask and see: ko for whether, question words with the relative aspect for who, what and where, without question intonation
-discourse-particles-ha | Particles: dai, fa, kuwa, ma, kam, ai, wai | grammar | B1 | focus-fronting-ne-ce, yes-no-questions-ha | cando.b1.grammar, cando.b1.interaction | The small particles that carry stance: dai (anyway, at least), fa (insistence), kuwa (as for, indeed), ma (even, also), kam (as for), ai (well, surely), ashe (so it turns out), and wai (reportedly), the hearsay marker; recognised at B1, used at B2
+discourse-particles-ha | Particles: dai, fa, kuwa, ma, kam, ai, wai | grammar | B1 | focus-fronting-ne-ce, yes-no-questions-ha | cando.b1.grammar, cando.b1.interaction | The small particles that carry stance: dai (anyway, at least), fa (insistence), kuwa (as for, indeed), ma (even, also), kam (as for), ai (well, surely), ashe (so it turns out), and wai (reportedly), the hearsay marker; dai, fa and to are recognised and used at B1, the rest recognised at B1 and used in hedging-and-nuance (B2) and irony-and-understatement (C1)
 ```
 
 ### B2 (31 concepts)
@@ -1026,7 +1058,7 @@ downdrift-and-tone-in-speech | Tone in running speech | pronunciation | B2 | ton
 argument-connectors | Argument connectors | phrasing | B2 | cause-and-consequence | cando.b2.writing, cando.b2.speaking | Moreover, however, on the other hand, in addition, consequently
 concession-and-opposition | Concession and opposition | phrasing | B2 | concessive-ko-da-yake | cando.b2.speaking, cando.b2.writing | Although, even if, despite, whereas
 facilitating-a-discussion | Facilitating a discussion | phrasing | B2 | expressing-opinion | cando.b2.mediation, cando.b2.interaction | Inviting reactions and building on others' ideas
-hedging-and-nuance | Hedging and nuance | phrasing | B2 | expressing-opinion | cando.b2.speaking | Softening claims with perhaps, it seems, as far as I know
+hedging-and-nuance | Hedging and nuance | phrasing | B2 | expressing-opinion, discourse-particles-ha | cando.b2.speaking | Softening claims with perhaps, it seems, as far as I know
 online-collaboration | Online collaboration | phrasing | B2 | online-comments-and-replies | cando.b2.online | Working with several people online, linking contributions and handling misunderstandings
 polite-disagreement | Polite disagreement | phrasing | B2 | kunya-and-indirectness | cando.b2.interaction, cando.b2.online | Disagreeing without loss of face, especially with elders and people of rank
 reformulating | Reformulating | phrasing | B2 | checking-understanding | cando.b2.interaction, cando.b2.mediation | Saying the same thing another way when not understood
@@ -1036,14 +1068,14 @@ verb-noun-collocations | Verb-noun collocations | phrasing | B2 | verbal-nouns-h
 professional-writing-register | Professional writing register | register | B2 | formal-letter-conventions-ha | cando.b2.writing | Reports, proposals and formal emails in Hausa
 dialect-lexical-differences-ha | Words that differ by region | register | B2 | dialect-accent-recognition-ha | cando.b2.listening, cando.b2.vocabulary | Everyday words that differ between Kano, western Hausa and Niger (including French loans in Niger), accepted and labelled
 code-switching-awareness-ha | When mixing fits | register | B2 | english-mixing-ha | cando.b2.interaction, cando.b2.listening | Where English mixing is normal (urban talk, tech, some radio) and where it is not (news, sermons, formal speech)
-respect-and-court-register-ha | Respect and court register | register | B2 | titles-and-emirate-vocab, formal-register | cando.b2.interaction, cando.b2.listening | The deferential register used to emirs, elders and superiors (formulaic wishes of long life, praise epithets) as heard in drama and news
+respect-and-court-register-ha | Respect and court register | register | B2 | titles-and-emirate-vocab, formal-register | cando.b2.interaction, cando.b2.listening | The deferential register used to emirs, elders and superiors (formulaic wishes of long life, praise epithets) as heard in drama and news; recognition only
 adjectival-participles-ha | Participles: cooked, written, broken | grammar | B2 | verb-grades-full, adjectives-and-agreement-ha | cando.b2.grammar, cando.b2.reading | Adjectival participles built from verbs (masculine -aCCe, feminine -aCCiya, plural -aCCu) for resulting states, agreeing like adjectives; common in descriptions, signs and recipes
 ```
 
 ### C1 (24 concepts)
 
 ```concepts
-reference-tracking-long-text-ha | Reference in long texts | grammar | C1 | definite-reference-n-r, relatives-with-resumptives | cando.c1.grammar, cando.c1.writing | Keeping reference clear over long sentences with -n/-r, demonstratives and pronouns instead of repeated nouns
+reference-tracking-long-text-ha | Reference in long texts | grammar | C1 | definite-reference-n-r, relatives-with-resumptives | cando.c1.grammar, cando.c1.writing | Keeping reference clear over long sentences with -n/-r, demonstratives and pronouns instead of repeated nouns, and leaving out what the context supplies (ellipsis of repeated nouns, verbs and independent pronouns)
 literary-word-order-ha | Literary word order | grammar | C1 | topic-and-word-order-ha | cando.c1.grammar, cando.c1.reading | Fronting, inversion and the freer order of literary prose, song and formal oratory
 formal-verbal-noun-style | Formal nominal style | grammar | C1 | formal-impersonal-ha, verbal-nouns-ha | cando.c1.grammar, cando.c1.writing | Verbal nouns and impersonal forms in official statements, reports and academic writing
 academic-lexicon | Academic lexicon | vocabulary | C1 | word-building | cando.c1.vocabulary, cando.c1.reading | The vocabulary of academic and specialised writing in Hausa
@@ -1056,11 +1088,11 @@ fast-colloquial-speech-ha | Fast colloquial speech | pronunciation | C1 | downdr
 debate-and-persuasion | Debate and persuasion | phrasing | C1 | structuring-an-argument | cando.c1.speaking, cando.c1.interaction | Persuading and countering at length
 explaining-cultural-references | Explaining cultural references | phrasing | C1 | proverbs-and-references | cando.c1.mediation, cando.c1.online | Explaining proverbs, songs, religious and historical references and customs to outsiders
 idiomatic-fluency | Idiomatic fluency | phrasing | C1 | idioms | cando.c1.interaction | Fluent use of idioms and fixed expressions in conversation
-irony-and-understatement | Irony and understatement | phrasing | C1 | hedging-and-nuance | cando.c1.listening, cando.c1.online | Recognising and using irony, indirect criticism and understatement
+irony-and-understatement | Irony and understatement | phrasing | C1 | hedging-and-nuance, discourse-particles-ha | cando.c1.listening, cando.c1.online | Recognising and using irony, indirect criticism and understatement
 steering-a-discussion | Steering a discussion | phrasing | C1 | facilitating-a-discussion | cando.c1.mediation | Guiding a group with open questions, summarising and weighing views
 storytelling-and-anecdote | Storytelling and anecdote | phrasing | C1 | sequencing-a-story | cando.c1.speaking | Oral storytelling (tatsuniya) conventions and anecdotes
 synthesis-of-sources | Synthesis of sources | phrasing | C1 | relaying-detailed-arguments | cando.c1.mediation, cando.c1.reading | Combining long, complex sources into one account
-wordplay-and-humour | Wordplay and humour | phrasing | C1 | - | cando.c1.listening, cando.c1.interaction | Puns, double meanings and comic registers in Kannywood comedy and conversation
+wordplay-and-humour | Wordplay and humour | phrasing | C1 | tone-and-length-in-grammar | cando.c1.listening, cando.c1.interaction | Puns, double meanings and comic registers in Kannywood comedy and conversation
 written-cohesion | Written cohesion | phrasing | C1 | argument-connectors | cando.c1.writing | Linking long written text with connectors, reference and paragraphing
 register-switching | Register switching | register | C1 | formal-register, code-switching-awareness-ha | cando.c1.speaking, cando.c1.interaction | Moving between formal, everyday and mixed Hausa as the situation changes
 online-tone-and-register | Online tone and register | register | C1 | online-collaboration | cando.c1.online | Adapting tone and register to online audiences and platforms
@@ -1074,7 +1106,7 @@ religious-register-recognition-ha | Religious register | register | C1 | islamic
 ```concepts
 praise-epithet-and-verse-recognition | Praise epithets and verse | grammar | C2 | literary-word-order-ha, song-and-praise-genres-vocab | cando.c2.grammar, cando.c2.reading | How praise epithets, song and written verse bend word order and word forms; recognition and analysis only; recognition only
 ajami-and-older-texts-recognition | Ajami and older texts | grammar | C2 | literary-word-order-ha | cando.c2.grammar, cando.c2.reading | Recognising that Hausa has been written in Arabic script (Ajami) for centuries and reading older Boko spellings and archaic forms; the script itself is not taught; recognition only
-fine-aspect-mood-choice-ha | Fine aspect and mood choice | grammar | C2 | counterfactual-da, information-structure-ha | cando.c2.grammar, cando.c2.speaking | Choosing among the aspects, moods and focus constructions to convey exact stance and emphasis, even under pressure, including the rare rhetorical aspect (recognition)
+fine-aspect-mood-choice-ha | Fine aspect and mood choice | grammar | C2 | counterfactual-da, information-structure-ha, potential-aspect-ha | cando.c2.grammar, cando.c2.speaking | Choosing among the aspects, moods and focus constructions to convey exact stance and emphasis, even under pressure, including producing the potential and recognising the rare rhetorical aspect
 connotation-and-nuance | Connotation and nuance | vocabulary | C2 | synonym-precision | cando.c2.vocabulary, cando.c2.reading | Connotation and social meaning of near-synonyms and loans
 rare-and-literary-lexicon | Rare and literary lexicon | vocabulary | C2 | academic-lexicon | cando.c2.vocabulary, cando.c2.reading | Literary, archaic, courtly and poetic vocabulary
 prosody-for-precision | Prosody for precision | pronunciation | C2 | expressive-intonation | cando.c2.phonology | Using pitch, length and timing so finer points of meaning are clear

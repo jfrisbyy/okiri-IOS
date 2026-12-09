@@ -17,11 +17,31 @@ names the superlative and equality (G13). **Re-levelled:** none. No id renamed o
 rows carry [V computed] counts from the UD_Naija-NSC train and dev files, re-downloaded and counted
 on 9 December 2026 (91,083 orthographic words). Total 182 → 187.
 
+**Revision (9 Dec 2026, session 8 resolver, after two AI reviews; `reviews/pcm.md`).**
+**Re-levelled (1):** `complement-sey` B1 → A2 (*sey* is among the ten most frequent spoken forms and
+the A1–A2 relay frames already use it; prerequisite `anterior-bin` dropped). **Re-described (about 35):**
+every Naija clause in the "What it covers" column and the implementation list was replaced by a slot
+frame (SUBJ + *dey* + PLACE) or by a citation of the APiCS example by number; `pronouns-pcm` adds subject
+*de* "they" and *me*; `possessive-before-noun-pcm` adds *your*, *our*; `questions-pcm` adds tag *abi*;
+`negation-no-pcm` and `negation-with-markers-pcm` give the *for* + *no* order; `relative-clauses-wey`
+teaches the gap and the resumptive pronoun as equals; `deep-naija-recognition` no longer lists *kom*,
+which is the mainstream *con*; `serial-verbs-pcm` and `take-instrument-chains` add comitative *follow*;
+`comparative-pass` drops the unsourced "*pass* alone for 'too much'"; `body-vocab`, `everyday-spelling-pcm`,
+`interjections-and-clicks-pcm`, `everyday-connectors`, `make-subjunctive`, `quantifiers-pcm` corrected.
+**Recognition-only flag added (4):** `regional-variety-recognition`, `strong-language-awareness`,
+`sung-and-chanted-naija`, `regional-accents`. **Prerequisites changed (6):** `complement-sey` (none),
+`if-clauses-pcm` (`future-go`), `hopes-plans-ambitions` (`future-go`, `modals-wan-fit`), `weather-vocab`
+(none), `likes-and-dislikes` (+ `progressive-habitual-dey`), `relaying-the-main-point` (+ `complement-sey`).
+**Can-dos:** `self-repair-and-restructuring` also serves `cando.c2.grammar`, `building-consensus` also
+serves `cando.c2.interaction`. The five rows added earlier today were recounted on the full treebank
+(train, dev and test; the test split downloaded on the second try) and are now tagged [M UD] like the
+rest of the map. No id renamed or removed. Totals: A2 38, B1 35, total 187.
+
 It is drafted by Claude from reference descriptions, a spoken corpus and general knowledge.
 **It has not been reviewed by a Nigerian speaker or linguist**, and I am not a Naija speaker.
 Every Naija-specific claim is tied to a source in its row or marked *(judgement)*; every example
 form is tagged [V] (checked against a cited source today), [M] (counted today in a cited corpus)
-or [I] (needs native verification).
+or [I] (unverified: needs a published source or a corpus check).
 
 **What this map is not.**
 - **Not a translation of the French, English or Patwa maps.** It was worked backwards from the
@@ -58,7 +78,9 @@ forms of the spoken corpus; *bin* is rarer (87 tokens) because the bare verb alr
 - **Recognition only** (heard, explained and quizzed, never required): `deep-naija-recognition`,
   `afrobeats-and-street-lexicon`, `lagos-street-slang`. Following the Lingala, Swahili and Patwa
   convention, each ends its description with "Recognition only." so the mastery rule and the
-  proving-card planner can read the flag (`ln.md` §12). Tone is taught for listening and imitation
+  proving-card planner can read the flag (`ln.md` §12). Since 9 December 2026 also
+  `regional-variety-recognition`, `strong-language-awareness` (so nobody is ever asked to produce an
+  insult), `sung-and-chanted-naija` and `regional-accents`. Tone is taught for listening and imitation
   but scored only coarsely (`tone-and-pitch-pcm`).
 
 **2. Spelling: BBC News Pidgin-style everyday spelling shown, the NLA orthography as the sound
@@ -73,8 +95,7 @@ layer, both accepted.**
   an acute accent on high tone only where meaning needs it (*bába* "barber" vs *baba* "father")
   [V SNO guide]. It follows the 2009 NLA conference [V, search summary of the IFRA page]. Shown on the
   pronunciation card, as a caption toggle, and under every taught word.
-- **Grader:** accepts BBC-style spelling, every common variant (*sey/say/se*, *dey/de*, *make/mek*,
-  *wan/wanna*, *pipo/people/pipul*, *dem/dey* where unambiguous), SNO, and plain English spelling of
+- **Grader:** accepts BBC-style spelling, every common variant (*sey/say/se* for the complementiser, *make/mek/meh*, *wan/wanna*, *pipo/people/pipul*, *dem/de* for subject "they"), SNO, and plain English spelling of
   English-derived words, through one normalisation table of the same shape as Patwa's. The table
   defines equivalence, not a norm.
 - **ASR output varies by model** (MMS and Omnilingual were trained largely on Bible-domain text;
@@ -92,7 +113,7 @@ learner is avoiding (*no* avoided for "don't", *dey* avoided for "-ing") *(judge
 **4. Frequency first, from real speech.** Vocabulary order comes from a spoken frequency list
 (`docs/languages/pcm.md` §2). A first count is already possible: the UD Naija-NSC treebank of the
 NaijaSynCor project is 9,240 transcribed spoken sentences (monologues and dialogues recorded in
-Nigerian cities), 101,088 words in its orthographic tier, CC BY-SA 4.0 [M UD]. Its head is *dey, I,
+Nigerian cities), 101,088 words in its orthographic tier, CC BY-SA 4.0 [M UD]. Its head (*de* in it is the subject pronoun "they", not a spelling of *dey*: 1,193 of its 1,226 tokens are subjects [M UD]) is *dey, I,
 go, di, you, na, no, for, sey, e, wey, we, am, de, so, con, be, dat* [M UD]: exactly the A1–A2
 grammar concepts. Its top 100 forms cover 66.8% of running words, the top 500 cover 86.8% and the top
 1,000 cover 92.5% [M UD], almost the same curve as Lingala's (66.4%, 84.2%, 88.9%,
@@ -147,13 +168,13 @@ design decision of mine.
 | | A1 | A2 | B1 | B2 | C1 | C2 |
 |---|---|---|---|---|---|---|
 | **In one line** | Greets, introduces self, buys at a market and takes a keke with help; reads BBC-style captions | Talks about the past, habits and plans with *bin*, *don*, *never*, *con* and *go*; handles routine exchanges | Independent on familiar topics; follows BBC Pidgin video and skits at moderate speed; moves along the continuum | Follows fast skits, call-ins and most lyrics; argues and focuses with *na* | Practical fluency: proverbs, banter, particles, sung Naija, church register | Understands everything, including deep Delta speech; mediates between regions, the diaspora and outsiders |
-| **Concepts** | 48 | 37 | 36 | 27 | 23 | 16 |
-| Grammar | 18 | 19 | 11 | 5 | 2 | 1 |
+| **Concepts** | 48 | 38 | 35 | 27 | 23 | 16 |
+| Grammar | 18 | 20 | 10 | 5 | 2 | 1 |
 | Vocabulary | 15 | 8 | 7 | 8 | 4 | 2 |
 | Pronunciation | 8 | 2 | 2 | 1 | 2 | 2 |
 | Phrasing | 5 | 5 | 12 | 10 | 10 | 7 |
 | Register | 2 | 3 | 4 | 3 | 5 | 4 |
-| **Counted for level-up** (pronunciation excluded, D8) | 40 | 35 | 34 | 26 | 21 | 14 |
+| **Counted for level-up** (pronunciation excluded, D8) | 40 | 36 | 33 | 26 | 21 | 14 |
 | **Receptive vocabulary target, cumulative lemmas** (planning numbers, not measured) | ~1,000 | ~2,000 | ~3,000 | ~4,500 | ~6,500+ | ~9,000+ |
 | **Feed media** | Learner channels, BBC Pidgin explainers, children's stories, song hooks with captions | Family and food vlogs, simple vox pops, skits with captions | BBC Pidgin video, Wazobia FM call-ins, podcasts, skits | Interviews, fast skits, Afrobeats and street-pop lyrics, political speech | Stand-up, sermons, Fela, satire | Anything: Delta storytelling, dense lyric wordplay, overlapping argument |
 
@@ -187,20 +208,20 @@ between Nigeria and the diaspora; prices in naira.
 | Id | Category | What it covers | Forms (everyday / APiCS phonemic) | Prerequisites | Source |
 |---|---|---|---|---|---|
 | `no-inflection-pcm` | grammar | Verbs take no person or tense endings and nouns no gender or case; time, aspect and mood are separate words before the verb, and plural is optional | — | — | AP17 F40, F54, F58 [V] |
-| `pronouns-pcm` | grammar | I (unstressed a), mi, yu, im or e, wi, una (plural you), dem; one third-person form for he, she and it; subject, object and emphatic forms differ mainly by tone, not spelling | *I/a, mi, you/yu, im, e, we/wi, una, dem* [M UD: una 247, dem 869; e 1,579] / *à, mí, yù, ìm, ì, wì, dè̱m* [V AP17 ex 17-19, 17-63, 17-97] | — | AP17 F13, F17 [V]; UD [M] |
-| `object-clitic-am` | grammar | am attached to the verb for a third-person object (see am, do am, buy am); one of the most frequent words in speech and the first thing an English ear misses | *am* [M UD 1,346] / *-am* [V AP17 ex 17-92] | `pronouns-pcm` | AP17 F59, ex 17-92 [V]; UD [M] |
+| `pronouns-pcm` | grammar | I (unstressed a), me (object; mi in SNO), you, im or e, we, una (plural you), dem, and de for they as a subject before a marker or verb; one third-person form for he, she and it; subject, object and emphatic forms differ mainly by tone, not spelling | *I/a, me, you/yu, im, e, we, una, dem, de* [M UD: una 247, dem 869; e 1,579; me 958, mi 2; de 1,226, of which 1,193 subject (UPOS PRON, nsubj)] / *à, mí, yù, ìm, ì, wì, dè̱m* [V AP17 ex 17-19, 17-63, 17-97] | — | AP17 F13, F17 [V]; UD [M] |
+| `object-clitic-am` | grammar | am attached to the verb for a third-person object (VERB + am); one of the most frequent words in speech and the first thing an English ear misses | *am* [M UD 1,346] / *-am* [V AP17 ex 17-92] | `pronouns-pcm` | AP17 F59, ex 17-92 [V]; UD [M] |
 | `bare-verb-reading-pcm` | grammar | With no marker an action verb reads as completed past and a state verb (like, know, want, be tasty) as present; time words settle the rest | — | `no-inflection-pcm` | AP17 F51, ex 17-75, 17-76 [V] |
-| `possessive-before-noun-pcm` | grammar | The possessor goes first: my, im, una, dem or a name directly before the thing owned; a name may also take im before the noun (the woman im car) | *my, im, una, dem* [I] / *mà hand; dì wuman ìm mòto* [V AP17 ex 17-57, 17-2] | `pronouns-pcm` | AP17 F37, F38 [V] |
+| `possessive-before-noun-pcm` | grammar | The possessor goes first: my, your, im (or his, her), our (awa in SNO), una, dem or a name directly before the thing owned; a name may also take im before the noun (NAME + im + NOUN); English-leaning his, her and their are accepted | *my, your, our, im, una, dem* [M UD nmod:poss tokens: your 559, our 237] / *mà hand; dì wuman ìm mòto* [V AP17 ex 17-57, 17-2] | `pronouns-pcm` | AP17 F37, F38 [V] |
 | `determiners-di-one` | grammar | di (the) and one (a, one) before the noun, both optional; a bare noun can be singular, plural, definite or generic | *di, one* [M UD: di 2,776, one 881; V BBC 'di'] / *dì, wo̱n* [V AP17 ex 17-45, 17-47] | `no-inflection-pcm` | AP17 F28, F29, F30 [V] |
-| `plural-dem-pcm` | grammar | Plural is usually unmarked; dem after a noun marks it when it matters, the same word as they; English plural -s is common and accepted | *di pikin dem* [I] / *got dè̱m* [V AP17 ex 17-31] | `determiners-di-one`, `pronouns-pcm` | AP17 F22, F23, F25 [V] |
-| `stative-verbs-as-adjectives` | grammar | Words like sweet, big, small and fine follow the subject directly with no be, and take the same markers as verbs (the soup sweet) | *sweet, big, small* [I] / *Dì sup swit wé̱l wé̱l* [V AP17 ex 17-9] | `pronouns-pcm` | AP17 F3, F74, ex 17-120 [V] |
+| `plural-dem-pcm` | grammar | Plural is usually unmarked; dem after a noun marks it when it matters, the same word as they; English plural -s is common and accepted | NOUN + *dem* (frame) / *got dè̱m* [V AP17 ex 17-31] | `determiners-di-one`, `pronouns-pcm` | AP17 F22, F23, F25 [V] |
+| `stative-verbs-as-adjectives` | grammar | Words like sweet, big, small and fine follow the subject directly with no be, and take the same markers as verbs (SUBJ + QUALITY, no be) | *sweet, big, small* [I] / *Dì sup swit wé̱l wé̱l* [V AP17 ex 17-9] | `pronouns-pcm` | AP17 F3, F74, ex 17-120 [V] |
 | `copula-na-be` | grammar | na and be link a subject to a noun (a name, a job, what something is); na is also the everyday 'it's' at the start of a sentence; no be is the negative | *na, be, no be* [M UD: na 2,042, no be 231] / *nà, bì* [V AP17 ex 17-118, 17-119] | `stative-verbs-as-adjectives` | AP17 F73, F76 [V] |
-| `locative-dey` | grammar | dey for where someone or something is (I dey house), for being well (I dey) and for existing; the same spelling as the progressive, told apart by position and tone | *dey* [V BBC; M UD 4,064] / *de* (locative), *dè* (progressive) [V AP17 ex 17-122, 17-214] | `copula-na-be` | AP17 F75, F76, ex 17-214 [V] |
-| `negation-no-pcm` | grammar | no before the verb or marker for every negative statement (I no know); no be negates na; one negator, no do-support | *no* [M UD 1,843] / *no* [V AP17 ex 17-172] | `pronouns-pcm` | AP17 F100, F101 [V] |
+| `locative-dey` | grammar | dey for where someone or something is (SUBJ + dey + PLACE), for being well (SUBJ + dey alone) and for existing; the same spelling as the progressive, told apart by position and tone | *dey* [V BBC; M UD 4,064] / *de* (locative), *dè* (progressive) [V AP17 ex 17-122, 17-214] | `copula-na-be` | AP17 F75, F76, ex 17-214 [V] |
+| `negation-no-pcm` | grammar | no before the verb or marker for nearly every negative statement (SUBJ + no + VERB); the irrealis for comes before no; no be negates na; one negator, no do-support | *no* [M UD 1,843] / *no* [V AP17 ex 17-172] | `pronouns-pcm` | AP17 F100, F101 [V] |
 | `progressive-habitual-dey` | grammar | dey before the verb for an action in progress and for habits; with a state verb it means becoming | *dey go, dey do* [M UD dey go 139] / *À dè wo̱sh plet* [V AP17 ex 17-70] | `bare-verb-reading-pcm` | AP17 F46, F47, F48, F52 [V] |
 | `future-go` | grammar | go before the verb for what will happen or is intended; go dey for will be doing; no go for will not | *go, go dey, no go* [M UD: go dey 190, no go 237] / *gò* [V AP17 ex 17-25] | `progressive-habitual-dey` | AP17 F43, F44, ex 17-96 [V] |
-| `questions-pcm` | grammar | Yes/no questions by rising intonation alone or with abi or shebi in front; question words usually first: wetin (what), who, where, when, how, why, how much | *wetin, abi, shebi* [M UD: wetin 430, abi 55, shebi 8; V BBC wetin] / *àbì, shèbí* [V AP17 ex 17-179, 17-233] | `no-inflection-pcm` | AP17 F12, F19, F103 [V] |
-| `have-get` | grammar | get for possession (I get car), e get for 'there is', no get for 'have not' and 'there is no' | *get, e get* [M UD e get 125] / *ge̱t, Ì ge̱t* [V AP17 ex 17-126, 17-98] | `pronouns-pcm`, `negation-no-pcm` | AP17 F64, F77, F78 [V] |
+| `questions-pcm` | grammar | Yes/no questions by rising intonation alone, with abi or shebi before the statement, or with abi as a tag after it; question words usually first: wetin (what), who, where, when, how, why, how much | *wetin, abi, shebi* [M UD: wetin 430, abi 55 (10 sentence-initial, 35 medial, 10 final), shebi 8; V BBC wetin] / *àbì, shèbí* [V AP17 ex 17-179, 17-233] | `no-inflection-pcm` | AP17 F12, F19, F103 [V] |
+| `have-get` | grammar | get for possession (SUBJ + get + NOUN), e get for 'there is', no get for 'have not' and 'there is no' | *get, e get* [M UD e get 125] / *ge̱t, Ì ge̱t* [V AP17 ex 17-126, 17-98] | `pronouns-pcm`, `negation-no-pcm` | AP17 F64, F77, F78 [V] |
 | `modals-wan-fit` | grammar | wan before a verb for want to or be about to; fit for can, be able and may; no fit for cannot | *wan, fit, no fit* [M UD: wan 382, fit 391] / *fit* [V AP17 ex 17-80] | `no-inflection-pcm` | AP17 F55, F97 [V]; UD [M] |
 | `imperative-make-we` | grammar | The bare verb as a command, no plus verb for don't, make we for let's, softened with abeg (please); used to follow and pass on simple instructions | *make we, abeg* [M UD: make we 55, abeg 42] / *No go tawn; Mek yù go tawn* [V AP17 ex 17-82, 17-83] | `no-inflection-pcm`, `negation-no-pcm` | AP17 F56 [V] |
 | `preposition-for-pcm` | grammar | for covers in, at, on and to (for house, for road, for Lagos); with, from and inside add precision; going to a place often needs no preposition | *for, from, with/wit, inside* [M UD: for 1,799, inside 304] / *fò̱r, frò̱m, wìt, insayd* [V AP17 ex 17-5, 17-132] | `no-inflection-pcm` | AP17 F4, F79, F80, F81 [V] |
@@ -210,9 +231,9 @@ between Nigeria and the diaspora; prices in naira.
 | `food-drink-vocab` | vocabulary | Everyday Nigerian food and drink, the buka and the market; chop as eat and as food; tea for any hot drink | *chop, soup* [M UD: 126, 91] / *gàri, dòdó, àkàrá, ti* [V AP17 ex 17-224, 17-221, 17-218, 17-244] | — | CEFR; AP17 lexicon [V] |
 | `home-vocab` | vocabulary | The house, the compound, rooms and everyday objects; NEPA or light for electricity supply (verify current usage) | — | — | CEFR; [I] (verify) |
 | `colors-vocab` | vocabulary | The basic colour words, used like state verbs; green can cover blue for some speakers | *grin, blu* [V AP17 ex 17-200, 17-201] | — | CEFR; AP17 F116 [V] |
-| `body-vocab` | vocabulary | Body parts and saying where it hurts; hand covers hand and arm, leg covers leg and foot; the body part as the subject of pain | *hand, leg* [V AP17 ex 17-193, 17-195] | — | CEFR; AP17 F112, F113, F66 [V] |
+| `body-vocab` | vocabulary | Body parts and saying where it hurts; hand covers hand and arm; finger and toe are separate words; leg is said to cover leg and foot (to verify); the body part as the subject of pain | *hand, finga* [V AP17 ex 17-193, 17-195] | — | CEFR; AP17 F112 (hand/arm identity), F113 (finger/toe differentiated), F66 [V]; leg/foot [I] (verify) |
 | `clothing-vocab` | vocabulary | Clothes, shoes, native wear and wrappers | — | — | CEFR; [I] |
-| `weather-vocab` | vocabulary | Sun, heat, rain and harmattan; rain is said to fall (rain dey fall) | *Ren dè fò̱dó̱n* [V AP17 ex 17-99] | `days-months-seasons` | CEFR; AP17 F65 [V] |
+| `weather-vocab` | vocabulary | Sun, heat, rain and harmattan; rain is said to fall (rain + dey + fall) | *Ren dè fò̱dó̱n* [V AP17 ex 17-99] | — | CEFR; AP17 F65 [V] |
 | `places-town-vocab` | vocabulary | Market, junction, bus stop, park, church, mosque, school, hospital, office | — | — | CEFR; [I] |
 | `directions-vocab` | vocabulary | Asking and giving simple directions with go, come, reach, enter, turn and junction landmarks | *reach, enter* [M UD: 134, 141] | `preposition-for-pcm` | CEFR; AP17 F79, F84 [V] |
 | `jobs-vocab` | vocabulary | Naming common jobs and trades with na or be; oga for boss | *oga* [M UD 77] | `copula-na-be` | CEFR |
@@ -222,17 +243,17 @@ between Nigeria and the diaspora; prices in naira.
 | `vowel-system-pcm` | pronunciation | Seven oral vowels with open and closed e and o written alike; full vowels in every syllable and no English schwa | — | — | W [V, secondary]; SNO guide [V]; AP17 F121, F123 [V] |
 | `th-stopping-pcm` | pronunciation | No th sounds: English th corresponds to t and d (ting, dat, dis, dem); English th is heard in English-leaning speech and is never marked wrong | *dis, dat, ting* [M UD: 919, 990, 251] | `vowel-system-pcm` | AP17 F127 [V] |
 | `final-consonants-pcm` | pronunciation | Final consonants are partly or fully dropped in most positions and come back before a vowel and before am or o; the grader accepts both | — | `vowel-system-pcm` | AP17 F119 [V] |
-| `labial-velars-kp-gb` | pronunciation | The double-closure sounds kp and gb from Nigerian languages, in frequent words and in many ideophones | *kpai, gbege* [V BBC kpai; M UD gbege 5] / *kpákpá, kpàtàkpátá* [V AP17 ex 17-260, 17-220] | `vowel-system-pcm` | SNO guide (kp, gb digraphs) [V] |
-| `everyday-spelling-pcm` | pronunciation | The English-based spelling of BBC News Pidgin, captions and chat: Okiri's display default; spellings vary (sey/say, dey/de, wan/wanna) and every common variant is accepted | *dey, wey, wetin, pipo, afta, govment* [V BBC headlines today] | `vowel-system-pcm` | BBC [V]; UD README (English-based spelling of lexical words) [V] |
+| `labial-velars-kp-gb` | pronunciation | The double-closure sounds kp and gb from Nigerian languages, in frequent words and in many ideophones, with the other consonants English lacks: the palatal nasal ny and prenasalised sounds in African-origin words | *kpai, gbege* [V BBC kpai; M UD gbege 5] / *kpákpá, kpàtàkpátá* [V AP17 ex 17-260, 17-220] | `vowel-system-pcm` | SNO guide (kp, gb digraphs) [V] |
+| `everyday-spelling-pcm` | pronunciation | The English-based spelling of BBC News Pidgin, captions and chat: Okiri's display default; spellings vary (sey/say/se for the complementiser, make/meh, wan/wanna) and every common variant is accepted; de is kept apart from dey, because in speech transcripts de is the subject pronoun they | *dey, wey, wetin, pipo, afta, govment* [V BBC headlines today] | `vowel-system-pcm` | BBC [V]; UD README (English-based spelling of lexical words) [V] |
 | `sno-spelling-layer` | pronunciation | The NLA's Standard Naijá Orthography (23 letters, digraphs ch gb kp sh zh, acute accent on high tone only where meaning needs it) shown as a pronunciation layer; accepted, never required | *bába vs baba* [V SNO guide] | `everyday-spelling-pcm` | SNO guide [V] |
 | `alphabet-and-spelling-aloud` | pronunciation | English letter names in a Nigerian accent to spell a name, a street or a phone number aloud | — | `everyday-spelling-pcm` | CEFR; [I] |
 | `question-intonation` | pronunciation | The final rise that alone, or after abi, turns a statement into a yes/no question | — | `questions-pcm` | AP17 F103 [V] |
 | `introducing-yourself` | phrasing | Name, age, where you come from, where you dey stay, what you do, and family links to Nigeria | — | `copula-na-be`, `pronouns-pcm`, `greetings-politeness` | CEFR (as French D3) |
-| `likes-and-dislikes` | phrasing | Saying what you like or cannot stand, including the construction where the thing 'sweets' the person (mango dey sweet me) | *Màngo dè swit mì* [V AP17 ex 17-103] | `negation-no-pcm`, `pronouns-pcm` | CEFR; AP17 F67 [V] |
+| `likes-and-dislikes` | phrasing | Saying what you like or cannot stand, including the construction where the thing 'sweets' the person (THING + dey + sweet + PERSON) | *Màngo dè swit mì* [V AP17 ex 17-103] | `negation-no-pcm`, `pronouns-pcm`, `progressive-habitual-dey` | CEFR; AP17 F67 [V] |
 | `everyday-transactions` | phrasing | Buying at a market stall or shop, asking how much, bargaining a little, and taking a bus, keke or okada | — | `numbers-time`, `questions-pcm`, `modals-wan-fit` | CEFR; [I] |
 | `simple-online-posts` | phrasing | A short post, greeting or reaction in a comment thread or group chat in everyday spelling; forms are in English | — | `introducing-yourself`, `likes-and-dislikes` | CEFR (as French D9) |
-| `relaying-simple-information` | phrasing | Passing on a name, time, price or place from a sign (in English) or another person, in Naija | — | `numbers-time`, `imperative-make-we` | CEFR (as French D9) |
-| `greetings-politeness` | register | Greeting by time of day and greeting elders with respect, the peer greetings how far and how body, thanks, sorry and leave-taking; o softens and warms a greeting | *how far, how body* [M UD how far 8] / *haw bò̱di* [V AP17 ex 17-187] | — | AP17 F107 [V]; norms [I] (verify with Nigerian reviewers) |
+| `relaying-simple-information` | phrasing | Passing on a name, time, price or place from a sign (in English) or another person, in Naija; the reporting chunk dem sey is learned here whole, before sey is taught | — | `numbers-time`, `imperative-make-we` | CEFR (as French D9) |
+| `greetings-politeness` | register | Greeting by time of day and greeting elders with respect, the peer greetings how far and how body, thanks, sorry and leave-taking; o softens and warms a greeting | *how far, how body* [M UD how far 8] / *haw bò̱di* [V AP17 ex 17-187] | — | AP17 F107 [V]; norms [I] (verify against Deuber 2005 and BBC News Pidgin usage; stays [I] until then) |
 | `naija-and-english` | register | Naija is a full language spoken across Nigeria, a first language for millions and a second for most; English is the official language of school, government and most writing; speakers move between them | — | — | AP17 language description [V]; W [V] |
 
 **Placement.** *(judgement)* Naija's core grammar is front-loaded because every first exchange needs it,
@@ -248,7 +269,7 @@ never required. Pronunciation is 8 of 48 and stays outside level-up (D8).
 
 Can-do statements: `can-do.md` §1, A2 (`cando.a2.*`).
 
-- Grammar (19): `completive-don`, `anterior-bin`, `marker-combinations-pcm`, `negative-completive-never`, `negation-with-markers-pcm`, `negative-concord-pcm`, `sequential-con`, `emphatic-possessive-own`, `demonstratives-dis-dat`, `reflexive-self-body`, `comparative-pass`, `serial-verbs-pcm`, `obligation-must-suppose`, `make-subjunctive`, `time-clauses-wen`, `sentence-particles-o-sha`, `quantifiers-pcm`, `place-words-on-top-pcm`, `time-words-and-duration-pcm`.
+- Grammar (20): `completive-don`, `anterior-bin`, `marker-combinations-pcm`, `negative-completive-never`, `negation-with-markers-pcm`, `negative-concord-pcm`, `sequential-con`, `emphatic-possessive-own`, `demonstratives-dis-dat`, `reflexive-self-body`, `comparative-pass`, `serial-verbs-pcm`, `obligation-must-suppose`, `make-subjunctive`, `time-clauses-wen`, `sentence-particles-o-sha`, `quantifiers-pcm`, `place-words-on-top-pcm`, `time-words-and-duration-pcm`, `complement-sey`.
 - Vocabulary (8): `shopping-money-vocab`, `travel-transport-vocab`, `health-vocab`, `daily-routine-vocab`, `leisure-sports-vocab`, `describing-people`, `feelings-vocab`, `nature-and-animals-vocab`.
 - Pronunciation (2): `tone-and-pitch-pcm`, `stress-and-rhythm-pcm`.
 - Phrasing (5): `everyday-connectors`, `invitations-and-arrangements`, `online-transactions`, `relaying-the-main-point`, `group-task-language`.
@@ -256,40 +277,41 @@ Can-do statements: `can-do.md` §1, A2 (`cando.a2.*`).
 
 | Id | Category | What it covers | Forms (everyday / APiCS phonemic) | Prerequisites | Source |
 |---|---|---|---|---|---|
-| `completive-don` | grammar | don before the verb for something completed or a new state reached (e don happen, I don tire); don dey for has started doing | *don, don dey* [M UD: don 813, don dey 119] / *do̱n* [V AP17 ex 17-72, 17-78] | `bare-verb-reading-pcm` | AP17 F43, F52 [V] |
+| `completive-don` | grammar | don before the verb for something completed or a new state reached (SUBJ + don + VERB or QUALITY); don dey for has started doing | *don, don dey* [M UD: don 813, don dey 119] / *do̱n* [V AP17 ex 17-72, 17-78] | `bare-verb-reading-pcm` | AP17 F43, F52 [V] |
 | `anterior-bin` | grammar | bin (also been) before a verb or state for the past, especially a past before another past or a state that no longer holds | *bin* [M UD 87] / *bin* [V AP17 ex 17-8, 17-66] | `bare-verb-reading-pcm` | AP17 F45, F49 [V] |
 | `marker-combinations-pcm` | grammar | bin dey (was doing), go dey (will be doing), don dey (has started doing), bin don (had done); markers keep a fixed order before the verb | *bin dey, go dey, don dey* [M UD: 25, 190, 119] / *À bìn dè wósh plét* [V AP17 ex 17-215] | `anterior-bin`, `progressive-habitual-dey`, `future-go`, `completive-don` | AP17 F44, ex 17-65, 17-67 [V] |
 | `negative-completive-never` | grammar | never (spelled never or neva) replaces no + don: it means haven't yet or didn't, not only 'never'; the classic misreading for English speakers | *never, neva* [M UD never 73] / *ne̱va* [V AP17 ex 17-173] | `negation-no-pcm`, `completive-don` | AP17 F100, ex 17-72, 17-173 [V] |
-| `negation-with-markers-pcm` | grammar | no dey (isn't doing, doesn't usually), no go (won't), no bin (didn't, wasn't); no comes before the marker | *no dey, no go* [M UD: 260, 237] / *Ìm no dè go tawn* [V AP17 ex 17-86] | `negation-no-pcm`, `progressive-habitual-dey`, `future-go` | AP17 F50 [V] |
-| `negative-concord-pcm` | grammar | Negative words (nobody, nothing, anybody) keep no on the verb (I no see anybody); this is the grammar, not an error | *Nobo̱di si mì; À no si e̱nibo̱di* [V AP17 ex 17-176, 17-175] | `negation-with-markers-pcm` | AP17 F102 [V] |
+| `negation-with-markers-pcm` | grammar | no dey (isn't doing, doesn't usually), no go (won't), no bin (didn't, wasn't); no comes before dey, go and bin, but after the irrealis for (for + no + bin + dey) | *no dey, no go* [M UD: 260, 237] / *Ìm no dè go tawn* [V AP17 ex 17-86] | `negation-no-pcm`, `progressive-habitual-dey`, `future-go` | AP17 F50 [V] |
+| `negative-concord-pcm` | grammar | Negative words (nobody, nothing, anybody) keep no on the verb (SUBJ + no + VERB + anybody); this is the grammar, not an error | *Nobo̱di si mì; À no si e̱nibo̱di* [V AP17 ex 17-176, 17-175] | `negation-with-markers-pcm` | AP17 F102 [V] |
 | `sequential-con` | grammar | con (also kon, come) before a verb moves a story on: then, and so, ended up; one of the most frequent words in spoken narrative | *con* [M UD 1,135] / *ko̱m* (realis) [V AP17 ex 17-87, 17-78] | `bare-verb-reading-pcm` | UD [M]; AP17 F44, F52 [V] |
-| `emphatic-possessive-own` | grammar | my own, im own, una own for mine, his, yours; also for contrast (my own na dis) | *own* [M UD 162] / *ìm on* [V AP17 ex 17-59] | `possessive-before-noun-pcm` | AP17 F39 [V] |
+| `emphatic-possessive-own` | grammar | my own, im own, una own for mine, his, yours; also for contrast (my own + na + THING) | *own* [M UD 162] / *ìm on* [V AP17 ex 17-59] | `possessive-before-noun-pcm` | AP17 F39 [V] |
 | `demonstratives-dis-dat` | grammar | dis and dat before the noun for this and that (also these and those); dis one and dat one as pronouns | *dis, dat, dis one* [M UD: 919, 990] / *diswo̱n, datwo̱n* [V AP17 ex 17-50, 17-53] | `determiners-di-one` | AP17 F31, F32, F33 [V] |
 | `reflexive-self-body` | grammar | Possessive plus self or body for reflexives (im self, im body), sef after a word for emphasis (even, -self), and each other | *sef* [M UD 165] / *ìm-sé̱f, ìm bò̱di, ìchó̱da* [V AP17 ex 17-151, 17-152, 17-154] | `pronouns-pcm`, `possessive-before-noun-pcm` | AP17 F87, F88, F89 [V] |
-| `comparative-pass` | grammar | pass after the describing word for 'more than' (I big pass you); pass all or pass everybody for the most; like, reach and the same for equality, and no reach for 'not as much as' (verify); pass alone for 'too much' | *pass* [M UD 110] / *À big pas yù* [V AP17 ex 17-62] | `stative-verbs-as-adjectives` | AP17 F41, F42 [V] |
-| `serial-verbs-pcm` | grammar | Two or more verbs with one subject: carry come (bring), carry go (take away), go buy, give in second place for the receiver | *carry come, carry go* [M UD: 7, 6] / *Ìm kari nayf ko̱m* [V AP17 ex 17-145] | `no-inflection-pcm` | AP17 F84, F86 [V] |
+| `comparative-pass` | grammar | pass after the describing word for 'more than' (QUALITY + pass + STANDARD); pass all or pass everybody for the most; like, reach and the same for equality, and no reach for 'not as much as' (verify); too and too much for excess | *pass* [M UD 110], *too much* [M UD 20] / *À big pas yù* [V AP17 ex 17-62] | `stative-verbs-as-adjectives` | AP17 F41, F42 [V]; equality forms [I] (verify); 'pass' alone for 'too much' removed 9 Dec 2026 (no source) |
+| `serial-verbs-pcm` | grammar | Two or more verbs with one subject: carry come (bring), carry go (take away), go buy, give in second place for the receiver, and follow + PERSON + VERB for 'with, along with' | *carry come, carry go* [M UD: 7, 6] / *Ìm kari nayf ko̱m* [V AP17 ex 17-145]; *follow* [M UD 95] | `no-inflection-pcm` | AP17 F84, F86, F70 (follow comitative) [V] |
 | `obligation-must-suppose` | grammar | must for have to and suppose for should or be expected to; no suppose for shouldn't | *must, suppose* [M UD: 53, 72] | `modals-wan-fit` | UD [M]; [I] (verify suppose readings) |
-| `make-subjunctive` | grammar | make before a clause for wishes, purpose and indirect commands (I wan make you come; tell am make e come) | *make* [M UD 756] / *À want se mek dè̱m go tawn* [V AP17 ex 17-171] | `imperative-make-we` | AP17 F97, F98, ex 17-83 [V] |
+| `make-subjunctive` | grammar | make (meh in some transcripts) before a clause for wishes, purpose and indirect commands (wan + make + CLAUSE; tell + PERSON + make + CLAUSE) | *make* [M UD 757; *meh* 191, AUX or SCONJ in 179] / *À want se mek dè̱m go tawn* [V AP17 ex 17-171] | `imperative-make-we` | AP17 F97, F98, ex 17-83 [V] |
 | `time-clauses-wen` | grammar | when/wen, afta, before, till and since to join clauses about time | *afta* [V BBC]; *when* [M UD 328] | `anterior-bin` | [I] |
 | `sentence-particles-o-sha` | grammar | Particles that carry warmth, insistence or doubt: o for emphasis and warmth, sha for 'anyway, though', sef for 'even', abi and shebi for 'right?', ehen for 'yes, go on' | *o, sha, sef, ehen* [M UD: 711, 72, 165, 118] / *o, shà, bà, kwà* [V AP17 F107, F104 comments] | `questions-pcm` | AP17 F104, F107 [V]; UD [M] |
-| `quantifiers-pcm` | grammar | How much and how many: all, plenty, some, many, every, each, everybody, nobody, half, small (a little), how many and how much; added 9 Dec 2026 | *all, some, everybody, plenty, many* [V computed UD train+dev: 341, 219, 102, 69, 64] | `determiners-di-one`, `numbers-time` | UD [V computed]; positions of plenty and small [I] (verify) |
-| `place-words-on-top-pcm` | grammar | Exact location with place words (on top, under, front, back, side, inside, middle, near), after for or on their own, with dey for where things are; added 9 Dec 2026 | *on top, inside, back, side* [V computed UD: 74, 292, 136, 50] | `preposition-for-pcm`, `locative-dey` | UD [V computed]; AP17 F79–F81 [V-doc rows above]; word order [I] (verify) |
-| `time-words-and-duration-pcm` | grammar | When, how long and how often: now, now now (right away), today, tomorrow, yesterday, before (earlier, formerly), since, till, sometimes, always, and don tay (it has been a long time); added 9 Dec 2026 | *now now, since, till, don tay* [V computed UD: 26, 44, 35, 5] | `numbers-time`, `completive-don` | UD [V computed]; readings [I] (verify) |
+| `quantifiers-pcm` | grammar | How much and how many: all, plenty, some, many, every, each, everybody, nobody, half, small (a little), how many and how much; plenty also works as a state verb after the subject (SUBJ + plenty); added 9 Dec 2026 | *all, some, everybody, plenty, many* [M UD: 367, 244, 109, 71, 81] | `determiners-di-one`, `numbers-time` | UD [M]; plenty as 'be plenty' AP17 F23 [V]; position of small [I] (verify) |
+| `place-words-on-top-pcm` | grammar | Exact location with place words (on top, under, front, back, side, inside, middle, near), after for or on their own, with dey for where things are; added 9 Dec 2026 | *on top, inside, back, side* [M UD: 79, 304, 151, 54] | `preposition-for-pcm`, `locative-dey` | UD [M]; AP17 F79–F81 [V-doc rows above]; word order [I] (verify) |
+| `time-words-and-duration-pcm` | grammar | When, how long and how often: now, now now (right away), today, tomorrow, yesterday, before (earlier, formerly), since, till, sometimes, always, and don tay (it has been a long time); added 9 Dec 2026 | *now now, since, till, don tay* [M UD: 28, 45, 38, 5] | `numbers-time`, `completive-don` | UD [M]; readings [I] (verify) |
+| `complement-sey` | grammar | sey after say, tell, know, think, hear and want to introduce a clause, first learned as a chunk after say and tell; optional after know and think; the verb say and the complementiser sey are spelled apart in transcripts, and say or se for sey is accepted in learner writing; re-levelled from B1 on 9 Dec 2026 | *sey* [M UD 1,711, all SCONJ: mark 1,067, discourse or quotative 258] / *se* [V AP17 ex 17-165, 17-167] | — | AP17 F95, F96, F98 [V]; UD [M] |
 | `shopping-money-vocab` | vocabulary | Markets, prices in naira, change, transfers and POS, phone credit and data | — | `numbers-time` | CEFR; [I] |
 | `travel-transport-vocab` | vocabulary | Danfo, keke, okada, park, go-slow (traffic jam), travelling between cities and to the village | — | `directions-vocab` | CEFR; [I] (verify terms per city) |
-| `health-vocab` | vocabulary | Symptoms, the clinic, chemist and hospital; the body part as the subject (my head dey pain me) | *(Mà) he̱d dè pen mì* [V AP17 ex 17-101] | `body-vocab` | CEFR; AP17 F66 [V] |
+| `health-vocab` | vocabulary | Symptoms, the clinic, chemist and hospital; the body part as the subject (BODY PART + dey + pain + PERSON) | *(Mà) he̱d dè pen mì* [V AP17 ex 17-101] | `body-vocab` | CEFR; AP17 F66 [V] |
 | `daily-routine-vocab` | vocabulary | Daily activities, chores, work and the order of the day | — | `common-verbs` | CEFR |
 | `leisure-sports-vocab` | vocabulary | Football and the Super Eagles, music, owambe parties, church and community events | — | — | CEFR; [I] |
 | `describing-people` | vocabulary | Appearance and character, including Naija words for attitude, cleverness and cunning | *yabas, jìbìtí, kòni* [V AP17 ex 17-242, 17-246, 17-258] | `common-adjectives` | CEFR; AP17 lexicon [V] |
-| `feelings-vocab` | vocabulary | Emotions and states; fear as subject or the experiencer as subject (fear dey do me; I dey fear) | *Fyar dè du mì; À dè yar* [V AP17 ex 17-105, 17-104] | — | CEFR; AP17 F68 [V] |
+| `feelings-vocab` | vocabulary | Emotions and states; the feeling as subject (fear + dey + do + PERSON) or the experiencer as subject (PERSON + dey + fear) | *Fyar dè du mì; À dè yar* [V AP17 ex 17-105, 17-104] | — | CEFR; AP17 F68 [V] |
 | `nature-and-animals-vocab` | vocabulary | Farms, rivers, bush and animals; man and woman before an animal for male and female | *man got, wuman got* [V AP17 ex 17-202, 17-203] | — | CEFR; AP17 F117 [V] |
 | `tone-and-pitch-pcm` | pronunciation | Words carry a high or low pitch that can change meaning (sister vs nurse, the two dey) and mark pronoun emphasis; heard and imitated, scored only coarsely | *sista vs sìsta; de vs dè* [V AP17 ex 17-213, 17-214] | `vowel-system-pcm` | AP17 F120 [V]; W (two tones, contested) [V] |
 | `stress-and-rhythm-pcm` | pronunciation | Full vowels in unstressed syllables give an even rhythm; phrasal stress interacts with tone to give falling and rising contours | — | `vowel-system-pcm` | AP17 F120 comment [V] |
-| `everyday-connectors` | phrasing | and, but, or, because, so, den (then) and also, to join simple sentences | *so, because* [M UD: 1,186, 385] | — | CEFR |
+| `everyday-connectors` | phrasing | and, but, or (also abi), because, so, den (then) and also, to join simple sentences | *so, because* [M UD: 1,186, 385]; *abi* as 'or' [M UD: 25 of 55 tagged CCONJ cc] | — | CEFR; abi 'or' reading [I] (verify) |
 | `invitations-and-arrangements` | phrasing | Inviting, accepting, declining and fixing a time and place | — | `future-go`, `modals-wan-fit` | CEFR |
 | `online-transactions` | phrasing | Ordering and paying online and by transfer; forms and receipts are in English | — | `shopping-money-vocab` | CEFR; [I] |
-| `relaying-the-main-point` | phrasing | Passing on the main point of a short notice (usually in English), voice note or announcement, in Naija | — | `everyday-connectors` | CEFR |
-| `group-task-language` | phrasing | Asking what others think and making suggestions in a simple shared task (make we, wetin you think) | — | `modals-wan-fit` | CEFR |
+| `relaying-the-main-point` | phrasing | Passing on the main point of a short notice (usually in English), voice note or announcement, in Naija | — | `everyday-connectors`, `complement-sey` | CEFR |
+| `group-task-language` | phrasing | Asking what others think and making suggestions in a simple shared task (make we + VERB; wetin + you + think) | — | `modals-wan-fit` | CEFR |
 | `polite-requests` | register | Asking politely with abeg, please, you fit, and asking permission; abeg is polite among equals but is still not deference to an elder | *abeg* [M UD 42] | `modals-wan-fit`, `greetings-politeness` | [I] (verify) |
 | `informal-messages` | register | Chat and social-media Naija: free spelling, abbreviations, mixing with English and emoji conventions | — | `everyday-connectors`, `everyday-spelling-pcm` | [I] |
 | `respect-and-address-terms` | register | oga, madam, sir, aunty, uncle, mama, baba, bros and sisi; pronouns carry no politeness, so respect comes from titles, kin words and greeting form | *oga* [M UD 77]; *àgbà* [V AP17 ex 17-261] | `greetings-politeness`, `family-vocab` | AP17 F18 [V]; titles [I] |
@@ -302,8 +324,11 @@ learner hears. `sentence-particles-o-sha` is also A2: *o* alone is in the top 40
 carries tone of voice that a learner must read from the first skit. `tone-and-pitch-pcm` is placed
 here for listening, with coarse scoring only (pronunciation notes below).
 The three A2 grammar concepts added on 9 December 2026 (`quantifiers-pcm`, `place-words-on-top-pcm`,
-`time-words-and-duration-pcm`) fill checklist gaps G14–G16: *all* (341), *on top* (74) and *now now*
-(26) are frequent in the spoken corpus [V computed UD], and A2 stories and directions need them.
+`time-words-and-duration-pcm`) fill checklist gaps G14–G16: *all* (367), *on top* (79) and *now now*
+(28) are frequent in the spoken corpus [M UD], and A2 stories and directions need them.
+`complement-sey` moved here from B1 on 9 December 2026: *sey* (1,711 tokens, all complementiser or
+quotative [M UD]) is among the ten most frequent spoken forms, and the A1 relay chunk *dem sey* is
+analysed here. Full reported speech stays at B1.
 
 ### B1: Threshold
 
@@ -311,7 +336,7 @@ Can-do statements: `can-do.md` §1, B1 (`cando.b1.*`). **Setting adaptation:** a
 a comment thread under a skit, a family gathering with relatives from different states and from
 abroad.
 
-- Grammar (11): `relative-clauses-wey`, `focus-na-cleft`, `complement-sey`, `reported-speech-pcm`, `irrealis-for-conditional`, `if-clauses-pcm`, `causative-make`, `passive-dem-impersonal`, `reduplication-pcm`, `take-instrument-chains`, `naim-sequencing`.
+- Grammar (10): `relative-clauses-wey`, `focus-na-cleft`, `reported-speech-pcm`, `irrealis-for-conditional`, `if-clauses-pcm`, `causative-make`, `passive-dem-impersonal`, `reduplication-pcm`, `take-instrument-chains`, `naim-sequencing`.
 - Vocabulary (7): `work-and-study-vocab`, `technology-internet-vocab`, `housing-vocab`, `everyday-admin-vocab`, `false-friends`, `word-origins-pcm`, `culture-and-ceremony-vocab-pcm`.
 - Pronunciation (2): `connected-speech-pcm`, `continuum-pronunciation-pcm`.
 - Phrasing (12): `spoken-fillers`, `idioms`, `sequencing-a-story`, `expressing-opinion`, `cause-and-consequence`, `complaints-and-problems`, `hopes-plans-ambitions`, `online-comments-and-replies`, `summarising-a-short-text`, `checking-understanding`, `informal-go-between`, `interjections-and-clicks-pcm`.
@@ -319,16 +344,15 @@ abroad.
 
 | Id | Category | What it covers | Forms (everyday / APiCS phonemic) | Prerequisites | Source |
 |---|---|---|---|---|---|
-| `relative-clauses-wey` | grammar | wey after the noun for who, which and that, usually with a pronoun repeated inside the clause (di man wey im chop) | *wey* [V BBC; M UD 1,501] / *we̱* [V AP17 ex 17-8, 17-159] | `determiners-di-one` | AP17 F92, F93, F94 [V] |
+| `relative-clauses-wey` | grammar | wey after the noun for who, which and that, followed either directly by the verb or marker or by a resumptive pronoun (deeper and Port Harcourt speech); both are accepted (NOUN + wey + VERB; NOUN + wey + PRONOUN + VERB) | *wey* [V BBC; M UD 1,501; next token PRON 709, AUX or VERB 589] / *we̱* [V AP17 ex 17-157 (resumptive), 17-158 (gap)] | `determiners-di-one` | AP17 F92 (resumptive 90%, gap 10% in the Port Harcourt lect), F93, F94 [V] |
 | `focus-na-cleft` | grammar | na before a word or phrase to put it in focus (it's X who, it's X that); na im (naim) for 'that's the one, that's when'; na so for 'that's how it is' | *na im/naim, na so* [M UD: na im 279, naim 147, na so 202] / *Nà mà fada we̱ byud dì haws* [V AP17 ex 17-180] | `copula-na-be`, `relative-clauses-wey` | AP17 F104 [V]; UD [M] |
-| `complement-sey` | grammar | sey (also say, se) after tell, know, think, hear and want to introduce a clause; optional after know and think | *sey, say* [M UD: sey 1,698, say 720] / *se* [V AP17 ex 17-165, 17-167] | `anterior-bin` | AP17 F95, F96, F98 [V] |
 | `reported-speech-pcm` | grammar | Reporting statements with sey, questions with if, and commands with make; markers chosen from the speaker's viewpoint | — | `complement-sey` | AP17 F95, F98 [V]; backshift [I] (verify) |
-| `irrealis-for-conditional` | grammar | for before the verb (often with bin) for what would or should have happened (I for go; I for don go) | *for* [I as modal] / *À fò̱ no bin dè go* [V AP17 ex 17-73, 17-65] | `marker-combinations-pcm` | AP17 F44 comment, ex 17-65, 17-73 [V] |
-| `if-clauses-pcm` | grammar | Real and unreal conditions with if and if to say, with for in the result clause of an unreal condition | *if, if to say* [M UD: if 720, if to 7] | `irrealis-for-conditional` | UD [M]; rule [I] (verify) |
+| `irrealis-for-conditional` | grammar | for before the verb (often with bin or don) for what would or should have happened (SUBJ + for + VERB; SUBJ + for + don + VERB); for comes before no | *for* [I as modal] / *À fò̱ no bin dè go* [V AP17 ex 17-73, 17-65] | `marker-combinations-pcm` | AP17 F44 comment, ex 17-65, 17-73 [V] |
+| `if-clauses-pcm` | grammar | Real and unreal conditions with if and if to say, with for in the result clause of an unreal condition | *if, if to say* [M UD: if 720, if to 7] | `future-go` | UD [M]; rule [I] (verify) |
 | `causative-make` | grammar | make plus a person plus a verb for causing or letting; wetin make for why | *wetin make* [M UD 6] | `make-subjunctive` | [I] (verify) |
-| `passive-dem-impersonal` | grammar | No passive form: impersonal dem (dem arrest am, 'he was arrested') and the patient as subject with a plain verb | *Dem kpai...* [V BBC headline] | `pronouns-pcm` | AP17 F90 (no passive construction) [V] |
+| `passive-dem-impersonal` | grammar | No passive form: impersonal dem as subject (dem + VERB + am for 'he or she was ...') and the patient as subject with a plain verb | *Dem kpai...* [V BBC headline] | `pronouns-pcm` | AP17 F90 (no passive construction) [V] |
 | `reduplication-pcm` | grammar | Repeating a word for intensity, plurality, distribution or a new word class (small small, quick quick, tre tre 'three each', waka waka) | *small small* [M UD 42] / *got got; tre tre pìkín* [V AP17 ex 17-34, 17-54] | `common-adjectives` | AP17 F26, F34 [V] |
-| `take-instrument-chains` | grammar | take plus an object before the main verb for the instrument or the moved thing (take knife cut am); with as the alternative | *À tek nayf ko̱t nyam* [V AP17 ex 17-106] | `serial-verbs-pcm` | AP17 F69, F70, F85 [V] |
+| `take-instrument-chains` | grammar | take plus an object before the main verb for the instrument or the moved thing (take + TOOL + VERB + OBJECT); with as the alternative; follow + PERSON + VERB is the 'together with' chain | *À tek nayf ko̱t nyam* [V AP17 ex 17-106] | `serial-verbs-pcm` | AP17 F69, F70 (take instrumental vs follow comitative), F85 [V] |
 | `naim-sequencing` | grammar | naim (from na im) and den to sequence events and mark the turning point of a story, alongside con | *naim, den* [M UD: 147, 184] | `focus-na-cleft`, `sequential-con` | UD [M]; function [I] (verify) |
 | `work-and-study-vocab` | vocabulary | Work, school, WAEC and JAMB exams, hustle and business | — | `jobs-vocab` | CEFR; [I] |
 | `technology-internet-vocab` | vocabulary | Phones, data, network, apps, posting and going viral | — | — | CEFR |
@@ -336,28 +360,28 @@ abroad.
 | `everyday-admin-vocab` | vocabulary | Offices, IDs, forms and banks, all in English; talking about them in Naija | — | — | CEFR |
 | `false-friends` | vocabulary | English-looking words with Naija meanings or ranges (hand and leg, hear for any sense, carry, tea, sister for nurse) | *hyar* [V AP17 F115, ex 17-198] | `everyday-vocab` | CEFR; AP17 F112, F115 [V]; others [I] (verify) |
 | `word-origins-pcm` | vocabulary | English as the main source, Portuguese (pikin, sabi), and Yoruba, Igbo, Hausa, Edo and Efik words; what they say about history and trade | *pìkín, sàbi* [V AP17 F109, F110] | `everyday-vocab` | AP17 F109, F110, contributing languages [V] |
-| `culture-and-ceremony-vocab-pcm` | vocabulary | Culture-bound words of Nigerian life: naming ceremonies, traditional and church weddings, burials, parties and party cloth, church and mosque, the village and hometown, and the titles that go with them; added 9 Dec 2026 | *church, village* [V computed UD: 48, 30] | `family-vocab`, `respect-and-address-terms` | CEFR; terms such as owambe and aso-ebi [I] (verify) |
+| `culture-and-ceremony-vocab-pcm` | vocabulary | Culture-bound words of Nigerian life: naming ceremonies, traditional and church weddings, burials, parties and party cloth, church and mosque, the village and hometown, and the titles that go with them; added 9 Dec 2026 | *church, village* [M UD: 49, 30] | `family-vocab`, `respect-and-address-terms` | CEFR; terms such as owambe and aso-ebi [I] (verify) |
 | `connected-speech-pcm` | pronunciation | How pronouns, markers and particles shorten and fuse at normal speed (a for I, e for im, naim), and how everyday spelling writes them | — | `stress-and-rhythm-pcm`, `final-consonants-pcm` | AP17 F17, F119 [V]; [I] |
 | `continuum-pronunciation-pcm` | pronunciation | The same word said the Naija way and the English-leaning way (vowels, th, final consonants); hearing both and choosing the Naija one | — | `vowel-system-pcm`, `th-stopping-pcm` | AP17 language description [V]; [I] |
 | `spoken-fillers` | phrasing | Fillers and tags of everyday talk (ehn, as in, you know, abi, so) | *ehn, as in* [M UD: 362, 43] | — | CEFR; UD [M] |
 | `idioms` | phrasing | Frequent everyday idioms and set phrases, taught from real clips, never invented | — | — | CEFR; [I] |
 | `sequencing-a-story` | phrasing | Telling events in order with con, den, afta and naim | — | `anterior-bin`, `time-clauses-wen`, `sequential-con` | CEFR |
-| `expressing-opinion` | phrasing | Giving and asking for opinions (I tink sey, wetin you tink) | *tink* [M UD 36] | `complement-sey` | CEFR |
+| `expressing-opinion` | phrasing | Giving and asking for opinions (tink + sey + CLAUSE; wetin + you + tink) | *tink* [M UD 36] | `complement-sey` | CEFR |
 | `cause-and-consequence` | phrasing | because, so, na why, dat na why | — | `everyday-connectors` | CEFR |
 | `complaints-and-problems` | phrasing | Explaining a wahala and complaining firmly but politely | *wahala* [V BBC; M UD 48] | `polite-requests` | CEFR |
-| `hopes-plans-ambitions` | phrasing | Plans, wishes and ambitions, including hustle and japa talk (verify japa usage) | — | `future-go`, `irrealis-for-conditional` | CEFR; [I] |
+| `hopes-plans-ambitions` | phrasing | Plans, wishes and ambitions, including hustle and japa talk (verify japa usage) | — | `future-go`, `modals-wan-fit` | CEFR; [I] |
 | `online-comments-and-replies` | phrasing | Comment-thread Naija: reacting, agreeing, disagreeing and joking | — | `informal-messages` | CEFR; [I] |
 | `summarising-a-short-text` | phrasing | Retelling a short English news item or post in Naija, as BBC News Pidgin does | — | `relaying-the-main-point` | CEFR |
-| `checking-understanding` | phrasing | Checking and confirming (abi?, you get?, wetin you talk?) and asking someone to repeat | — | `questions-pcm` | CEFR |
+| `checking-understanding` | phrasing | Checking and confirming (abi as a tag; short check-backs built on get and talk) and asking someone to repeat | — | `questions-pcm` | CEFR |
 | `informal-go-between` | phrasing | Relaying between a Naija speaker and someone who speaks only English or another language | — | `relaying-the-main-point` | CEFR |
-| `interjections-and-clicks-pcm` | phrasing | na wa, chai, haba, kai, ehen, A'a, and the teeth-sucking click for disapproval; when they are friendly and when rude | *Nà wa o!, Chay!, Kay!, Ehen!, A'a!* [V AP17 ex 17-268, 17-227, 17-223, 17-250, 17-225] | — | AP17 F108 [V] |
+| `interjections-and-clicks-pcm` | phrasing | na wa, chai, haba, kai, ehen, A'a, an alveolar click meaning no, and the teeth-sucking click for disapproval; when they are friendly and when rude; skits in the feed from A2 on use them, so the A2 feed carries a content-strength label | *Nà wa o!, Chay!, Kay!, Ehen!, A'a!* [V AP17 ex 17-268, 17-227, 17-223, 17-250, 17-225]; alveolar click 'no' [V AP17 ex 17-189] | — | AP17 F108 [V] |
 | `formal-register` | register | Formal situations mostly switch to Nigerian English; formal Naija exists in BBC News Pidgin, Wazobia FM news, public-health campaigns and the Pidgin Bible | — | `naija-and-english` | BBC [V]; W [V]; [I] |
 | `continuum-shifting-pcm` | register | Natural switching between Naija and Nigerian English inside a conversation, and what each switch signals; English is never a mistake | — | `naija-and-english` | W (acrolect and decreolisation) [V]; [I] |
-| `regional-variety-recognition` | register | Warri and Sapele (the deepest), Port Harcourt, Lagos (Yoruba-coloured), Onitsha and the East (Igbo-coloured), and Northern Naija; all are accepted in production | — | `continuum-pronunciation-pcm` | W (dialects) [V]; AP17 language description [V] |
+| `regional-variety-recognition` | register | Warri and Sapele (the deepest), Port Harcourt, Lagos (Yoruba-coloured), Onitsha and the East (Igbo-coloured), and Northern Naija; all are accepted in production. Recognition only. | — | `continuum-pronunciation-pcm` | W (dialects) [V]; AP17 language description [V] |
 | `local-language-insertions` | register | Words and phrases from Nigerian languages used inside Naija (oya, abi, jare, wahala, nna, wetin dey); recognised everywhere, produced where a native would | *oya, wahala* [M UD: 31, 48] | `naija-and-english` | UD [M]; origins [I] (verify each) |
 
-**Placement.** *(judgement)* B1 adds clause-building: *wey* relatives, *na* focus and *naim*, *sey*
-complements, *for* conditionals and the instrument chain with *take*. `focus-na-cleft` is B1 rather
+**Placement.** *(judgement)* B1 adds clause-building: *wey* relatives, *na* focus and *naim*, reported
+speech (built on A2 *sey*), *for* conditionals and the instrument chain with *take*. `focus-na-cleft` is B1 rather
 than B2 because *na im* (279) and *na so* (202) are frequent spoken chunks [M UD]; the verb-copy cleft
 waits for B2. The continuum and Nigerian-language insertions are named here so that learners stop
 treating English or Yoruba words as "mistakes" in clips.
@@ -376,11 +400,11 @@ broadcasts in it [I].
 
 | Id | Category | What it covers | Forms (everyday / APiCS phonemic) | Prerequisites | Source |
 |---|---|---|---|---|---|
-| `predicate-cleft-pcm` | grammar | A verb fronted after na with a copy left in the clause, for emphasis on the action (na waka I waka) | *Nà wàka we̱ à wàka* [V AP17 ex 17-184] | `focus-na-cleft` | AP17 F105 [V] |
+| `predicate-cleft-pcm` | grammar | A verb fronted after na with a copy left in the clause, for emphasis on the action (na + VERB + wey + SUBJ + VERB) | *Nà wàka we̱ à wàka* [V AP17 ex 17-184] | `focus-na-cleft` | AP17 F105 [V] |
 | `full-marker-system-pcm` | grammar | All marker combinations and their readings, including for + bin + don + dey chains and completive finish after the verb | *finish* [M UD 98] / *À gò do̱n ko̱m cho̱p dì nyam finish* [V AP17 ex 17-64] | `marker-combinations-pcm`, `irrealis-for-conditional`, `negative-completive-never` | AP17 F44, F49, ex 17-64, 17-65 [V] |
-| `topic-and-dislocation-pcm` | grammar | Putting a topic first and picking it up with a pronoun (as for me, I...), very frequent in spoken argument | *Mi à sàbi yù* [V AP17 ex 17-19] | `focus-na-cleft` | AP17 F17 [V]; UD macrosyntax (dislocation marked) [V] |
-| `deep-naija-recognition` | grammar | Forms of first-language Naija from Warri, Sapele and Port Harcourt (realis kom, completive kpakpa and taya, ideophone-rich speech) heard in Delta comedy and storytelling. Recognition only. | *ko̱m, kpákpá* [V AP17 ex 17-262, 17-260] | `full-marker-system-pcm` | AP17 language description, F44 [V] |
-| `reference-and-ellipsis-pcm` | grammar | Keeping track of people and things across sentences: resumptive e and am, dat one and di one wey for 'the one', na so and so as pro-forms, short answers without the verb, and too versus also; added 9 Dec 2026 | *dat one, na so, too, di one* [V computed UD: 134, 183, 137, 47] | `topic-and-dislocation-pcm`, `demonstratives-dis-dat` | UD [V computed]; functions [I] (verify) |
+| `topic-and-dislocation-pcm` | grammar | Putting a topic first and picking it up with a pronoun (TOPIC + PRONOUN + CLAUSE), very frequent in spoken argument | *Mi à sàbi yù* [V AP17 ex 17-19] | `focus-na-cleft` | AP17 F17 [V]; UD macrosyntax (dislocation marked) [V] |
+| `deep-naija-recognition` | grammar | Forms of first-language Naija from Warri, Sapele and Port Harcourt (the completives kpakpa and taya, ideophone-rich speech, deeper sound forms; kom/con itself is the mainstream marker of sequential-con) heard in Delta comedy and storytelling. Recognition only. | *kpákpá* [V AP17 ex 17-260]; completives *finish, taya, kpákpá* [V AP17 F100] | `full-marker-system-pcm` | AP17 language description, F100 [V]; kom = con [V AP17 F44, F52, ex 17-87] |
+| `reference-and-ellipsis-pcm` | grammar | Keeping track of people and things across sentences: resumptive e and am, dat one and di one wey for 'the one', na so and so as pro-forms, short answers without the verb, and too versus also; added 9 Dec 2026 | *dat one, na so, too, di one* [M UD: 150, 202, 146, 53] | `topic-and-dislocation-pcm`, `demonstratives-dis-dat` | UD [M]; functions [I] (verify) |
 | `news-and-media-vocab` | vocabulary | News words as used by BBC News Pidgin and Wazobia FM | *govment* [V BBC] | — | BBC [V]; CEFR |
 | `society-politics-vocab` | vocabulary | Elections, states and zones, parties, security and community | — | — | CEFR; BBC [V] |
 | `business-and-economy-vocab` | vocabulary | Prices, fuel, exchange rate, salaries, small business and the hustle economy | — | — | CEFR; [I] |
@@ -430,7 +454,7 @@ Can-do statements: `can-do.md` §1, C1 (`cando.c1.*`).
 | `synonym-precision` | vocabulary | Choosing between near-synonyms (talk, yarn, tok; know, sabi) | *talk, yarn* [M UD: 362, 86] | — | CEFR |
 | `lagos-street-slang` | vocabulary | Fast-changing slang of Lagos streets, skits and social media; attested forms only. Recognition only. | — | `afrobeats-and-street-lexicon` | [I] |
 | `expressive-intonation` | pronunciation | Pitch and stress for emphasis, irony and emotion, layered on lexical pitch | — | `tone-and-pitch-pcm` | CEFR; AP17 F120 [V] |
-| `sung-and-chanted-naija` | pronunciation | Following Naija in Afrobeats, Fela's Afrobeat and street-pop, where melody reshapes word pitch and length | — | `fast-speech-reductions-pcm` | [I] |
+| `sung-and-chanted-naija` | pronunciation | Following Naija in Afrobeats, Fela's Afrobeat and street-pop, where melody reshapes word pitch and length. Recognition only. | — | `fast-speech-reductions-pcm` | [I] |
 | `debate-and-persuasion` | phrasing | Persuading and debating at length | — | `structuring-an-argument` | CEFR |
 | `explaining-cultural-references` | phrasing | Explaining Nigerian references to outsiders without caricature | — | — | CEFR |
 | `idiomatic-fluency` | phrasing | Idioms used naturally in real time | — | `idioms` | CEFR |
@@ -443,7 +467,7 @@ Can-do statements: `can-do.md` §1, C1 (`cando.c1.*`).
 | `yabis-and-banter` | phrasing | Teasing, roasting and verbal sparring (yabis): recognising play against real insult, and responding in kind | — | `interjections-and-clicks-pcm` | [I] (verify term and norms) |
 | `register-switching` | register | Moving smoothly between Naija, Nigerian English and local-language insertions to suit the listener | — | `code-switching-for-effect` | CEFR |
 | `online-tone-and-register` | register | Tone in comments and chats, where Naija signals warmth, humour or anger | — | `online-collaboration` | CEFR |
-| `strong-language-awareness` | register | The strength and social weight of insults and swear words in skits and lyrics; recognised, never taught for use | — | — | CEFR; [I] |
+| `strong-language-awareness` | register | The strength and social weight of insults and swear words in skits and lyrics; recognised, never taught for use. Recognition only. | — | — | CEFR; [I] |
 | `literary-and-journalistic-register` | register | Naija in BBC News Pidgin features, poetry, fiction (from Ken Saro-Wiwa's Sozaboy on) and Nollywood scripts | — | — | BBC [V]; Sozaboy [I] |
 | `religious-register-pcm` | register | Sermons, prayers and the Pidgin Bible: a large, distinctive register heard in many clips | *pidginbible.com* [M FW2: 166 documents] | `formal-register` | FW2 [M]; [I] |
 
@@ -469,14 +493,14 @@ Can-do statements: `can-do.md` §1, C2 (`cando.c2.*`).
 | `connotation-and-nuance` | vocabulary | The social and emotional weight of words | — | `synonym-precision` | CEFR |
 | `rare-and-literary-lexicon` | vocabulary | Older and literary words, Fela's lyrics, Sozaboy and Delta storytelling | — | `literary-and-journalistic-register` | CEFR; [I] |
 | `prosody-for-precision` | pronunciation | Fine control of pitch and rhythm for meaning | — | `expressive-intonation` | CEFR |
-| `regional-accents` | pronunciation | Every regional and diaspora accent at full speed, including Cameroonian and Ghanaian Pidgin for recognition | — | `regional-variety-recognition` | CEFR; AP languages 16, 18 [V exist] |
+| `regional-accents` | pronunciation | Every regional and diaspora accent at full speed, including Cameroonian and Ghanaian Pidgin for recognition. Recognition only. | — | `regional-variety-recognition` | CEFR; AP languages 16, 18 [V exist] |
 | `allusion-and-wordplay` | phrasing | Lyrics, skits, sayings and political catch-phrases alluded to in passing | — | `wordplay-and-humour` | CEFR |
 | `building-consensus` | phrasing | Guiding a group to agreement | — | `steering-a-discussion` | CEFR |
 | `explaining-how-a-text-works` | phrasing | Slant, register and irony in a text, skit or lyric | — | — | CEFR |
 | `fine-modification` | phrasing | Precise shades of meaning | — | `hedging-and-nuance` | CEFR |
 | `genre-conventions` | phrasing | Conventions of song, skit, sermon, news and column | — | — | CEFR |
 | `managing-online-friction` | phrasing | Handling hostility and misunderstanding online | — | `online-tone-and-register` | CEFR |
-| `self-repair-and-restructuring` | phrasing | Restructuring smoothly around a difficulty | — | `reformulating` | CEFR |
+| `self-repair-and-restructuring` | phrasing | Restructuring smoothly around a difficulty while keeping full control of markers, clefts and reference | — | `reformulating` | CEFR |
 | `social-meaning-of-variation` | register | What deep, middle and English-like speech, and regional colour, say about the speaker | — | `register-switching` | CEFR; W [V] |
 | `institutional-and-diplomatic-register` | register | Institutional language, mostly English, and its Naija equivalents in public communication | — | `professional-writing-register` | CEFR |
 | `cross-cultural-mediation` | register | Mediating between Nigerians of different regions and languages, the diaspora and outsiders | — | `explaining-cultural-references` | CEFR |
@@ -534,7 +558,7 @@ are planning numbers *(judgement)*.
   or MMS `pcm`, `docs/languages/pcm.md` §4): gross vowel identity, *kp*/*gb* against *k*/*b*, *th*
   produced where Naija has *t*/*d* (a marker of English-leaning speech, **shown, never scored as an
   error**), and coda deletion (never an error). **Pitch:** an F0 contour check on taught minimal pairs and
-  on the final rise of `question-intonation` only; no general tone score until native-rated data exist.
+  on the final rise of `question-intonation` only; no general tone score until rated tone data exist.
   As for Patwa, the card scores against a **set of accepted realisations** (Naija, regional, English-like)
   and shows which one the learner produced *(judgement)*. Pronunciation concepts stay outside level-up
   (D8).
@@ -547,7 +571,7 @@ Notes on concepts, not new concepts; keyed to ids.
 
 ### en (English), including heritage learners — central
 
-- `bare-verb-reading-pcm`: an unmarked action verb is past (*I go market* = I went); English speakers
+- `bare-verb-reading-pcm`: an unmarked action verb is past (SUBJ + VERB with no marker = "went"; AP17 ex 17-75); English speakers
   read it as present.
 - `negative-completive-never`: *never* means "haven't yet, didn't", not only "never"; the most
   frequent misreading *(judgement)*.
@@ -609,7 +633,7 @@ Notes on concepts, not new concepts; keyed to ids.
 ## Judgement calls to verify
 
 1. **Variety choice.** Teaching mainstream urban Naija (BBC/Wazobia register) rather than APiCS's Port
-   Harcourt first-language lect *(judgement)*. Check with Nigerian reviewers whether *bin* or *been*, *sey*
+   Harcourt first-language lect *(judgement)*. Open, stays [I]: settle from BBC News Pidgin usage and the UD counts whether *bin* or *been*, *sey*
    or *say*, and *con* or *come* are the better display forms.
 2. **Display spelling.** Following BBC News Pidgin house style; check whether learners and creators prefer
    it to the transcript conventions (UD) or SNO. Every everyday form not tagged [V BBC] or [M UD] is [I].
@@ -617,14 +641,15 @@ Notes on concepts, not new concepts; keyed to ids.
    learners can absorb them that early.
 4. **`irrealis-for-conditional`:** the everyday readings of *for* + verb (would, should have) and how far
    learners should produce it (verify against AP17 F44 and Faraclas 1996).
-5. **`obligation-must-suppose`, `causative-make`, `naim-sequencing`:** readings are [I]; verify with
-   native speakers and Faraclas 1996.
+5. **`obligation-must-suppose`, `causative-make`, `naim-sequencing`:** readings are [I]; verify against
+   Faraclas 1996 and Deuber 2005, and by UD deprel counts; until then they stay [I].
 6. **Tone.** How much tone to teach, given APiCS's two-tone analysis and the pitch-accent alternative [V W];
    whether the minimal pairs chosen are the most useful ones.
 7. **`food-drink-vocab`, `home-vocab`, `travel-transport-vocab`, `false-friends`:** current senses of
    *tea*, *light*/*NEPA*, *go-slow*, *carry* (verify).
-8. **Grader leniency on English and Nigerian-language insertions** (decision 3): needs a native-rated test
-   set.
+8. **Grader leniency on English and Nigerian-language insertions** (decision 3): needs a test set of
+   attested UD and BBC lines with English and Nigerian-language spans, checked against published
+   descriptions (Deuber 2005); AI-rated only, so it stays open.
 9. **Slang and lyric vocabulary** (`afrobeats-and-street-lexicon`, `lagos-street-slang`): attested forms
    only; which words are shown, with what warning, at what age rating.
 10. **Heritage path.** Whether heritage learners need a separate entry path (level check, speaking-confidence
@@ -677,20 +702,20 @@ Naija-specific. This map is a per-language bundle loaded by language code `pcm`,
 
 ```concepts
 no-inflection-pcm | Words that do not change form | grammar | A1 | - | cando.a1.grammar, cando.a1.speaking | Verbs take no person or tense endings and nouns no gender or case; time, aspect and mood are separate words before the verb, and plural is optional
-pronouns-pcm | Personal pronouns | grammar | A1 | - | cando.a1.grammar, cando.a1.speaking, cando.a1.interaction | I (unstressed a), mi, yu, im or e, wi, una (plural you), dem; one third-person form for he, she and it; subject, object and emphatic forms differ mainly by tone, not spelling
-object-clitic-am | am for him, her and it after a verb | grammar | A1 | pronouns-pcm | cando.a1.grammar, cando.a1.listening | am attached to the verb for a third-person object (see am, do am, buy am); one of the most frequent words in speech and the first thing an English ear misses
+pronouns-pcm | Personal pronouns | grammar | A1 | - | cando.a1.grammar, cando.a1.speaking, cando.a1.interaction | I (unstressed a), me (object; mi in SNO), you, im or e, we, una (plural you), dem, and de for they as a subject before a marker or verb; one third-person form for he, she and it; subject, object and emphatic forms differ mainly by tone, not spelling
+object-clitic-am | am for him, her and it after a verb | grammar | A1 | pronouns-pcm | cando.a1.grammar, cando.a1.listening | am attached to the verb for a third-person object (VERB + am); one of the most frequent words in speech and the first thing an English ear misses
 bare-verb-reading-pcm | The bare verb: present or past by verb type | grammar | A1 | no-inflection-pcm | cando.a1.grammar, cando.a1.listening | With no marker an action verb reads as completed past and a state verb (like, know, want, be tasty) as present; time words settle the rest
-possessive-before-noun-pcm | Possession by a word in front | grammar | A1 | pronouns-pcm | cando.a1.grammar, cando.a1.speaking, cando.a1.writing | The possessor goes first: my, im, una, dem or a name directly before the thing owned; a name may also take im before the noun (the woman im car)
+possessive-before-noun-pcm | Possession by a word in front | grammar | A1 | pronouns-pcm | cando.a1.grammar, cando.a1.speaking, cando.a1.writing | The possessor goes first: my, your, im (or his, her), our (awa in SNO), una, dem or a name directly before the thing owned; a name may also take im before the noun (NAME + im + NOUN); English-leaning his, her and their are accepted
 determiners-di-one | di for the and one for a | grammar | A1 | no-inflection-pcm | cando.a1.grammar, cando.a1.reading | di (the) and one (a, one) before the noun, both optional; a bare noun can be singular, plural, definite or generic
 plural-dem-pcm | Plural with dem, when needed | grammar | A1 | determiners-di-one, pronouns-pcm | cando.a1.grammar, cando.a1.reading | Plural is usually unmarked; dem after a noun marks it when it matters, the same word as they; English plural -s is common and accepted
-stative-verbs-as-adjectives | Describing words act like verbs | grammar | A1 | pronouns-pcm | cando.a1.grammar, cando.a1.speaking | Words like sweet, big, small and fine follow the subject directly with no be, and take the same markers as verbs (the soup sweet)
+stative-verbs-as-adjectives | Describing words act like verbs | grammar | A1 | pronouns-pcm | cando.a1.grammar, cando.a1.speaking | Words like sweet, big, small and fine follow the subject directly with no be, and take the same markers as verbs (SUBJ + QUALITY, no be)
 copula-na-be | na and be for 'is' before a noun | grammar | A1 | stative-verbs-as-adjectives | cando.a1.grammar, cando.a1.speaking, cando.a1.writing | na and be link a subject to a noun (a name, a job, what something is); na is also the everyday 'it's' at the start of a sentence; no be is the negative
-locative-dey | dey for being somewhere and existing | grammar | A1 | copula-na-be | cando.a1.grammar, cando.a1.speaking | dey for where someone or something is (I dey house), for being well (I dey) and for existing; the same spelling as the progressive, told apart by position and tone
-negation-no-pcm | Negation with no | grammar | A1 | pronouns-pcm | cando.a1.grammar, cando.a1.speaking, cando.a1.interaction | no before the verb or marker for every negative statement (I no know); no be negates na; one negator, no do-support
+locative-dey | dey for being somewhere and existing | grammar | A1 | copula-na-be | cando.a1.grammar, cando.a1.speaking | dey for where someone or something is (SUBJ + dey + PLACE), for being well (SUBJ + dey alone) and for existing; the same spelling as the progressive, told apart by position and tone
+negation-no-pcm | Negation with no | grammar | A1 | pronouns-pcm | cando.a1.grammar, cando.a1.speaking, cando.a1.interaction | no before the verb or marker for nearly every negative statement (SUBJ + no + VERB); the irrealis for comes before no; no be negates na; one negator, no do-support
 progressive-habitual-dey | dey before a verb: doing now or usually | grammar | A1 | bare-verb-reading-pcm | cando.a1.grammar, cando.a1.speaking | dey before the verb for an action in progress and for habits; with a state verb it means becoming
 future-go | go before a verb for the future | grammar | A1 | progressive-habitual-dey | cando.a1.grammar, cando.a1.speaking | go before the verb for what will happen or is intended; go dey for will be doing; no go for will not
-questions-pcm | Questions | grammar | A1 | no-inflection-pcm | cando.a1.grammar, cando.a1.interaction | Yes/no questions by rising intonation alone or with abi or shebi in front; question words usually first: wetin (what), who, where, when, how, why, how much
-have-get | get for 'have' and 'there is' | grammar | A1 | pronouns-pcm, negation-no-pcm | cando.a1.grammar, cando.a1.speaking | get for possession (I get car), e get for 'there is', no get for 'have not' and 'there is no'
+questions-pcm | Questions | grammar | A1 | no-inflection-pcm | cando.a1.grammar, cando.a1.interaction | Yes/no questions by rising intonation alone, with abi or shebi before the statement, or with abi as a tag after it; question words usually first: wetin (what), who, where, when, how, why, how much
+have-get | get for 'have' and 'there is' | grammar | A1 | pronouns-pcm, negation-no-pcm | cando.a1.grammar, cando.a1.speaking | get for possession (SUBJ + get + NOUN), e get for 'there is', no get for 'have not' and 'there is no'
 modals-wan-fit | wan (want) and fit (can) | grammar | A1 | no-inflection-pcm | cando.a1.grammar, cando.a1.interaction | wan before a verb for want to or be about to; fit for can, be able and may; no fit for cannot
 imperative-make-we | Commands, 'don't' and 'let's' | grammar | A1 | no-inflection-pcm, negation-no-pcm | cando.a1.grammar, cando.a1.listening, cando.a1.mediation | The bare verb as a command, no plus verb for don't, make we for let's, softened with abeg (please); used to follow and pass on simple instructions
 preposition-for-pcm | for as the all-purpose preposition | grammar | A1 | no-inflection-pcm | cando.a1.grammar, cando.a1.speaking | for covers in, at, on and to (for house, for road, for Lagos); with, from and inside add precision; going to a place often needs no preposition
@@ -700,9 +725,9 @@ family-vocab | Family | vocabulary | A1 | - | cando.a1.vocabulary, cando.a1.spea
 food-drink-vocab | Food and drink | vocabulary | A1 | - | cando.a1.vocabulary, cando.a1.reading | Everyday Nigerian food and drink, the buka and the market; chop as eat and as food; tea for any hot drink
 home-vocab | Home | vocabulary | A1 | - | cando.a1.vocabulary, cando.a1.speaking | The house, the compound, rooms and everyday objects; NEPA or light for electricity supply (verify current usage)
 colors-vocab | Colours | vocabulary | A1 | - | cando.a1.vocabulary | The basic colour words, used like state verbs; green can cover blue for some speakers
-body-vocab | The body | vocabulary | A1 | - | cando.a1.vocabulary | Body parts and saying where it hurts; hand covers hand and arm, leg covers leg and foot; the body part as the subject of pain
+body-vocab | The body | vocabulary | A1 | - | cando.a1.vocabulary | Body parts and saying where it hurts; hand covers hand and arm; finger and toe are separate words; leg is said to cover leg and foot (to verify); the body part as the subject of pain
 clothing-vocab | Clothes | vocabulary | A1 | - | cando.a1.vocabulary | Clothes, shoes, native wear and wrappers
-weather-vocab | Weather | vocabulary | A1 | days-months-seasons | cando.a1.vocabulary, cando.a1.listening | Sun, heat, rain and harmattan; rain is said to fall (rain dey fall)
+weather-vocab | Weather | vocabulary | A1 | - | cando.a1.vocabulary, cando.a1.listening | Sun, heat, rain and harmattan; rain is said to fall (rain + dey + fall)
 places-town-vocab | Places in town | vocabulary | A1 | - | cando.a1.vocabulary, cando.a1.reading | Market, junction, bus stop, park, church, mosque, school, hospital, office
 directions-vocab | Directions | vocabulary | A1 | preposition-for-pcm | cando.a1.vocabulary, cando.a1.listening | Asking and giving simple directions with go, come, reach, enter, turn and junction landmarks
 jobs-vocab | Jobs | vocabulary | A1 | copula-na-be | cando.a1.vocabulary, cando.a1.speaking | Naming common jobs and trades with na or be; oga for boss
@@ -712,75 +737,75 @@ common-verbs | Common verbs | vocabulary | A1 | no-inflection-pcm | cando.a1.voc
 vowel-system-pcm | Vowels: seven sounds, five letters | pronunciation | A1 | - | cando.a1.phonology | Seven oral vowels with open and closed e and o written alike; full vowels in every syllable and no English schwa
 th-stopping-pcm | th as t and d | pronunciation | A1 | vowel-system-pcm | cando.a1.phonology | No th sounds: English th corresponds to t and d (ting, dat, dis, dem); English th is heard in English-leaning speech and is never marked wrong
 final-consonants-pcm | Final consonants in fast speech | pronunciation | A1 | vowel-system-pcm | cando.a1.phonology, cando.a1.listening | Final consonants are partly or fully dropped in most positions and come back before a vowel and before am or o; the grader accepts both
-labial-velars-kp-gb | kp and gb | pronunciation | A1 | vowel-system-pcm | cando.a1.phonology | The double-closure sounds kp and gb from Nigerian languages, in frequent words and in many ideophones
-everyday-spelling-pcm | Everyday spelling (BBC Pidgin style) | pronunciation | A1 | vowel-system-pcm | cando.a1.reading, cando.a1.writing, cando.a1.phonology | The English-based spelling of BBC News Pidgin, captions and chat: Okiri's display default; spellings vary (sey/say, dey/de, wan/wanna) and every common variant is accepted
+labial-velars-kp-gb | kp and gb | pronunciation | A1 | vowel-system-pcm | cando.a1.phonology | The double-closure sounds kp and gb from Nigerian languages, in frequent words and in many ideophones, with the other consonants English lacks: the palatal nasal ny and prenasalised sounds in African-origin words
+everyday-spelling-pcm | Everyday spelling (BBC Pidgin style) | pronunciation | A1 | vowel-system-pcm | cando.a1.reading, cando.a1.writing, cando.a1.phonology | The English-based spelling of BBC News Pidgin, captions and chat: Okiri's display default; spellings vary (sey/say/se for the complementiser, make/meh, wan/wanna) and every common variant is accepted; de is kept apart from dey, because in speech transcripts de is the subject pronoun they
 sno-spelling-layer | Standard Naijá Orthography as a sound guide | pronunciation | A1 | everyday-spelling-pcm | cando.a1.phonology, cando.a1.reading | The NLA's Standard Naijá Orthography (23 letters, digraphs ch gb kp sh zh, acute accent on high tone only where meaning needs it) shown as a pronunciation layer; accepted, never required
 alphabet-and-spelling-aloud | Spelling aloud | pronunciation | A1 | everyday-spelling-pcm | cando.a1.phonology, cando.a1.writing | English letter names in a Nigerian accent to spell a name, a street or a phone number aloud
 question-intonation | Question intonation | pronunciation | A1 | questions-pcm | cando.a1.phonology, cando.a1.interaction | The final rise that alone, or after abi, turns a statement into a yes/no question
 introducing-yourself | Introducing yourself | phrasing | A1 | copula-na-be, pronouns-pcm, greetings-politeness | cando.a1.speaking, cando.a1.interaction, cando.a1.writing | Name, age, where you come from, where you dey stay, what you do, and family links to Nigeria
-likes-and-dislikes | Likes and dislikes | phrasing | A1 | negation-no-pcm, pronouns-pcm | cando.a1.speaking, cando.a1.online | Saying what you like or cannot stand, including the construction where the thing 'sweets' the person (mango dey sweet me)
+likes-and-dislikes | Likes and dislikes | phrasing | A1 | negation-no-pcm, pronouns-pcm, progressive-habitual-dey | cando.a1.speaking, cando.a1.online | Saying what you like or cannot stand, including the construction where the thing 'sweets' the person (THING + dey + sweet + PERSON)
 everyday-transactions | Everyday transactions | phrasing | A1 | numbers-time, questions-pcm, modals-wan-fit | cando.a1.interaction, cando.a1.listening | Buying at a market stall or shop, asking how much, bargaining a little, and taking a bus, keke or okada
 simple-online-posts | Simple posts and online forms | phrasing | A1 | introducing-yourself, likes-and-dislikes | cando.a1.online, cando.a1.writing | A short post, greeting or reaction in a comment thread or group chat in everyday spelling; forms are in English
-relaying-simple-information | Passing on simple information | phrasing | A1 | numbers-time, imperative-make-we | cando.a1.mediation, cando.a1.listening | Passing on a name, time, price or place from a sign (in English) or another person, in Naija
+relaying-simple-information | Passing on simple information | phrasing | A1 | numbers-time, imperative-make-we | cando.a1.mediation, cando.a1.listening | Passing on a name, time, price or place from a sign (in English) or another person, in Naija; the reporting chunk dem sey is learned here whole, before sey is taught
 greetings-politeness | Greetings and politeness | register | A1 | - | cando.a1.interaction, cando.a1.listening, cando.a1.speaking | Greeting by time of day and greeting elders with respect, the peer greetings how far and how body, thanks, sorry and leave-taking; o softens and warms a greeting
 naija-and-english | Naija and English | register | A1 | - | cando.a1.listening, cando.a1.reading | Naija is a full language spoken across Nigeria, a first language for millions and a second for most; English is the official language of school, government and most writing; speakers move between them
 ```
 
-### A2 (37 concepts)
+### A2 (38 concepts)
 
 ```concepts
-completive-don | don for 'already, has done' | grammar | A2 | bare-verb-reading-pcm | cando.a2.grammar, cando.a2.speaking | don before the verb for something completed or a new state reached (e don happen, I don tire); don dey for has started doing
+completive-don | don for 'already, has done' | grammar | A2 | bare-verb-reading-pcm | cando.a2.grammar, cando.a2.speaking | don before the verb for something completed or a new state reached (SUBJ + don + VERB or QUALITY); don dey for has started doing
 anterior-bin | bin for the past | grammar | A2 | bare-verb-reading-pcm | cando.a2.grammar, cando.a2.speaking | bin (also been) before a verb or state for the past, especially a past before another past or a state that no longer holds
 marker-combinations-pcm | Combining markers | grammar | A2 | anterior-bin, progressive-habitual-dey, future-go, completive-don | cando.a2.grammar, cando.a2.speaking | bin dey (was doing), go dey (will be doing), don dey (has started doing), bin don (had done); markers keep a fixed order before the verb
 negative-completive-never | never for 'didn't, haven't yet' | grammar | A2 | negation-no-pcm, completive-don | cando.a2.grammar, cando.a2.listening | never (spelled never or neva) replaces no + don: it means haven't yet or didn't, not only 'never'; the classic misreading for English speakers
-negation-with-markers-pcm | Negation with the markers | grammar | A2 | negation-no-pcm, progressive-habitual-dey, future-go | cando.a2.grammar, cando.a2.speaking | no dey (isn't doing, doesn't usually), no go (won't), no bin (didn't, wasn't); no comes before the marker
-negative-concord-pcm | Negative words keep no | grammar | A2 | negation-with-markers-pcm | cando.a2.grammar, cando.a2.speaking | Negative words (nobody, nothing, anybody) keep no on the verb (I no see anybody); this is the grammar, not an error
+negation-with-markers-pcm | Negation with the markers | grammar | A2 | negation-no-pcm, progressive-habitual-dey, future-go | cando.a2.grammar, cando.a2.speaking | no dey (isn't doing, doesn't usually), no go (won't), no bin (didn't, wasn't); no comes before dey, go and bin, but after the irrealis for (for + no + bin + dey)
+negative-concord-pcm | Negative words keep no | grammar | A2 | negation-with-markers-pcm | cando.a2.grammar, cando.a2.speaking | Negative words (nobody, nothing, anybody) keep no on the verb (SUBJ + no + VERB + anybody); this is the grammar, not an error
 sequential-con | con: 'and then, so' | grammar | A2 | bare-verb-reading-pcm | cando.a2.grammar, cando.a2.speaking, cando.a2.listening | con (also kon, come) before a verb moves a story on: then, and so, ended up; one of the most frequent words in spoken narrative
-emphatic-possessive-own | own for 'mine, yours' | grammar | A2 | possessive-before-noun-pcm | cando.a2.grammar, cando.a2.speaking | my own, im own, una own for mine, his, yours; also for contrast (my own na dis)
+emphatic-possessive-own | own for 'mine, yours' | grammar | A2 | possessive-before-noun-pcm | cando.a2.grammar, cando.a2.speaking | my own, im own, una own for mine, his, yours; also for contrast (my own + na + THING)
 demonstratives-dis-dat | dis and dat | grammar | A2 | determiners-di-one | cando.a2.grammar, cando.a2.speaking | dis and dat before the noun for this and that (also these and those); dis one and dat one as pronouns
 reflexive-self-body | Myself, yourself: self and body | grammar | A2 | pronouns-pcm, possessive-before-noun-pcm | cando.a2.grammar, cando.a2.speaking | Possessive plus self or body for reflexives (im self, im body), sef after a word for emphasis (even, -self), and each other
-comparative-pass | Comparing with pass | grammar | A2 | stative-verbs-as-adjectives | cando.a2.grammar, cando.a2.speaking | pass after the describing word for 'more than' (I big pass you); pass all or pass everybody for the most; like, reach and the same for equality, and no reach for 'not as much as'; pass alone for 'too much'
-serial-verbs-pcm | Verbs in a row | grammar | A2 | no-inflection-pcm | cando.a2.grammar, cando.a2.speaking | Two or more verbs with one subject: carry come (bring), carry go (take away), go buy, give in second place for the receiver
+comparative-pass | Comparing with pass | grammar | A2 | stative-verbs-as-adjectives | cando.a2.grammar, cando.a2.speaking | pass after the describing word for 'more than' (QUALITY + pass + STANDARD); pass all or pass everybody for the most; like, reach and the same for equality, and no reach for 'not as much as'; too and too much for excess
+serial-verbs-pcm | Verbs in a row | grammar | A2 | no-inflection-pcm | cando.a2.grammar, cando.a2.speaking | Two or more verbs with one subject: carry come (bring), carry go (take away), go buy, give in second place for the receiver, and follow + PERSON + VERB for 'with, along with'
 obligation-must-suppose | must and suppose | grammar | A2 | modals-wan-fit | cando.a2.grammar, cando.a2.interaction | must for have to and suppose for should or be expected to; no suppose for shouldn't
-make-subjunctive | make for 'so that, let' | grammar | A2 | imperative-make-we | cando.a2.grammar, cando.a2.speaking | make before a clause for wishes, purpose and indirect commands (I wan make you come; tell am make e come)
+make-subjunctive | make for 'so that, let' | grammar | A2 | imperative-make-we | cando.a2.grammar, cando.a2.speaking | make (meh in some transcripts) before a clause for wishes, purpose and indirect commands (wan + make + CLAUSE; tell + PERSON + make + CLAUSE)
 time-clauses-wen | Time clauses | grammar | A2 | anterior-bin | cando.a2.grammar, cando.a2.writing | when/wen, afta, before, till and since to join clauses about time
-quantifiers-pcm | Quantifiers: all, plenty, some | grammar | A2 | determiners-di-one, numbers-time | cando.a2.grammar, cando.a2.speaking | How much and how many: all, plenty, some, many, every, each, everybody, nobody, half, small (a little), how many and how much
+quantifiers-pcm | Quantifiers: all, plenty, some | grammar | A2 | determiners-di-one, numbers-time | cando.a2.grammar, cando.a2.speaking | How much and how many: all, plenty, some, many, every, each, everybody, nobody, half, small (a little), how many and how much; plenty also works as a state verb after the subject (SUBJ + plenty)
 place-words-on-top-pcm | Place words: on top, under, inside | grammar | A2 | preposition-for-pcm, locative-dey | cando.a2.grammar, cando.a2.speaking | Exact location with place words (on top, under, front, back, side, inside, middle, near), after for or on their own, with dey for where things are
 time-words-and-duration-pcm | Time words: now now, since, don tay | grammar | A2 | numbers-time, completive-don | cando.a2.grammar, cando.a2.listening | When, how long and how often: now, now now (right away), today, tomorrow, yesterday, before (earlier, formerly), since, till, sometimes, always, and don tay (it has been a long time)
+complement-sey | sey (say) for 'that' | grammar | A2 | - | cando.a2.grammar, cando.a2.speaking | sey after say, tell, know, think, hear and want to introduce a clause, first learned as a chunk after say and tell; optional after know and think; the verb say and the complementiser sey are spelled apart in transcripts, and say or se for sey is accepted in learner writing
 sentence-particles-o-sha | o, sha, sef, abi: sentence particles | grammar | A2 | questions-pcm | cando.a2.grammar, cando.a2.interaction | Particles that carry warmth, insistence or doubt: o for emphasis and warmth, sha for 'anyway, though', sef for 'even', abi and shebi for 'right?', ehen for 'yes, go on'
 shopping-money-vocab | Shopping and money | vocabulary | A2 | numbers-time | cando.a2.vocabulary | Markets, prices in naira, change, transfers and POS, phone credit and data
 travel-transport-vocab | Travel and transport | vocabulary | A2 | directions-vocab | cando.a2.vocabulary | Danfo, keke, okada, park, go-slow (traffic jam), travelling between cities and to the village
-health-vocab | Health | vocabulary | A2 | body-vocab | cando.a2.vocabulary | Symptoms, the clinic, chemist and hospital; the body part as the subject (my head dey pain me)
+health-vocab | Health | vocabulary | A2 | body-vocab | cando.a2.vocabulary | Symptoms, the clinic, chemist and hospital; the body part as the subject (BODY PART + dey + pain + PERSON)
 daily-routine-vocab | Daily routine | vocabulary | A2 | common-verbs | cando.a2.vocabulary | Daily activities, chores, work and the order of the day
 leisure-sports-vocab | Leisure and sport | vocabulary | A2 | - | cando.a2.vocabulary | Football and the Super Eagles, music, owambe parties, church and community events
 describing-people | Describing people | vocabulary | A2 | common-adjectives | cando.a2.vocabulary | Appearance and character, including Naija words for attitude, cleverness and cunning
-feelings-vocab | Feelings | vocabulary | A2 | - | cando.a2.vocabulary | Emotions and states; fear as subject or the experiencer as subject (fear dey do me; I dey fear)
+feelings-vocab | Feelings | vocabulary | A2 | - | cando.a2.vocabulary | Emotions and states; the feeling as subject (fear + dey + do + PERSON) or the experiencer as subject (PERSON + dey + fear)
 nature-and-animals-vocab | Nature and animals | vocabulary | A2 | - | cando.a2.vocabulary | Farms, rivers, bush and animals; man and woman before an animal for male and female
 tone-and-pitch-pcm | High and low pitch on words | pronunciation | A2 | vowel-system-pcm | cando.a2.phonology, cando.a2.listening | Words carry a high or low pitch that can change meaning (sister vs nurse, the two dey) and mark pronoun emphasis; heard and imitated, scored only coarsely
 stress-and-rhythm-pcm | Rhythm and phrasal stress | pronunciation | A2 | vowel-system-pcm | cando.a2.phonology | Full vowels in unstressed syllables give an even rhythm; phrasal stress interacts with tone to give falling and rising contours
-everyday-connectors | Everyday connectors | phrasing | A2 | - | cando.a2.writing, cando.a2.speaking | and, but, or, because, so, den (then) and also, to join simple sentences
+everyday-connectors | Everyday connectors | phrasing | A2 | - | cando.a2.writing, cando.a2.speaking | and, but, or (also abi), because, so, den (then) and also, to join simple sentences
 invitations-and-arrangements | Invitations and arrangements | phrasing | A2 | future-go, modals-wan-fit | cando.a2.interaction | Inviting, accepting, declining and fixing a time and place
 online-transactions | Online transactions | phrasing | A2 | shopping-money-vocab | cando.a2.online | Ordering and paying online and by transfer; forms and receipts are in English
-relaying-the-main-point | Relaying the main point | phrasing | A2 | everyday-connectors | cando.a2.mediation, cando.a2.listening | Passing on the main point of a short notice (usually in English), voice note or announcement, in Naija
-group-task-language | Group task language | phrasing | A2 | modals-wan-fit | cando.a2.mediation, cando.a2.online | Asking what others think and making suggestions in a simple shared task (make we, wetin you think)
+relaying-the-main-point | Relaying the main point | phrasing | A2 | everyday-connectors, complement-sey | cando.a2.mediation, cando.a2.listening | Passing on the main point of a short notice (usually in English), voice note or announcement, in Naija
+group-task-language | Group task language | phrasing | A2 | modals-wan-fit | cando.a2.mediation, cando.a2.online | Asking what others think and making suggestions in a simple shared task (make we + VERB; wetin + you + think)
 polite-requests | Polite requests | register | A2 | modals-wan-fit, greetings-politeness | cando.a2.interaction | Asking politely with abeg, please, you fit, and asking permission; abeg is polite among equals but is still not deference to an elder
 informal-messages | Informal messages | register | A2 | everyday-connectors, everyday-spelling-pcm | cando.a2.writing, cando.a2.online, cando.a2.reading | Chat and social-media Naija: free spelling, abbreviations, mixing with English and emoji conventions
 respect-and-address-terms | Respect and address terms | register | A2 | greetings-politeness, family-vocab | cando.a2.interaction, cando.a2.speaking | oga, madam, sir, aunty, uncle, mama, baba, bros and sisi; pronouns carry no politeness, so respect comes from titles, kin words and greeting form
 ```
 
-### B1 (36 concepts)
+### B1 (35 concepts)
 
 ```concepts
-relative-clauses-wey | Relative clauses with wey | grammar | B1 | determiners-di-one | cando.b1.grammar, cando.b1.writing | wey after the noun for who, which and that, usually with a pronoun repeated inside the clause (di man wey im chop)
+relative-clauses-wey | Relative clauses with wey | grammar | B1 | determiners-di-one | cando.b1.grammar, cando.b1.writing | wey after the noun for who, which and that, followed either directly by the verb or marker or by a resumptive pronoun (deeper and Port Harcourt speech); both are accepted (NOUN + wey + VERB; NOUN + wey + PRONOUN + VERB)
 focus-na-cleft | Focus with na | grammar | B1 | copula-na-be, relative-clauses-wey | cando.b1.grammar, cando.b1.speaking | na before a word or phrase to put it in focus (it's X who, it's X that); na im (naim) for 'that's the one, that's when'; na so for 'that's how it is'
-complement-sey | sey (say) for 'that' | grammar | B1 | anterior-bin | cando.b1.grammar, cando.b1.speaking | sey (also say, se) after tell, know, think, hear and want to introduce a clause; optional after know and think
 reported-speech-pcm | Reporting what was said | grammar | B1 | complement-sey | cando.b1.grammar, cando.b1.mediation | Reporting statements with sey, questions with if, and commands with make; markers chosen from the speaker's viewpoint
-irrealis-for-conditional | for + verb: 'would, should have' | grammar | B1 | marker-combinations-pcm | cando.b1.grammar, cando.b1.speaking | for before the verb (often with bin) for what would or should have happened (I for go; I for don go)
-if-clauses-pcm | If-clauses | grammar | B1 | irrealis-for-conditional | cando.b1.grammar, cando.b1.writing | Real and unreal conditions with if and if to say, with for in the result clause of an unreal condition
+irrealis-for-conditional | for + verb: 'would, should have' | grammar | B1 | marker-combinations-pcm | cando.b1.grammar, cando.b1.speaking | for before the verb (often with bin or don) for what would or should have happened (SUBJ + for + VERB; SUBJ + for + don + VERB); for comes before no
+if-clauses-pcm | If-clauses | grammar | B1 | future-go | cando.b1.grammar, cando.b1.writing | Real and unreal conditions with if and if to say, with for in the result clause of an unreal condition
 causative-make | make for causing | grammar | B1 | make-subjunctive | cando.b1.grammar, cando.b1.speaking | make plus a person plus a verb for causing or letting; wetin make for why
-passive-dem-impersonal | Passive meaning with dem | grammar | B1 | pronouns-pcm | cando.b1.grammar, cando.b1.reading | No passive form: impersonal dem (dem arrest am, 'he was arrested') and the patient as subject with a plain verb
+passive-dem-impersonal | Passive meaning with dem | grammar | B1 | pronouns-pcm | cando.b1.grammar, cando.b1.reading | No passive form: impersonal dem as subject (dem + VERB + am for 'he or she was ...') and the patient as subject with a plain verb
 reduplication-pcm | Doubling words | grammar | B1 | common-adjectives | cando.b1.grammar, cando.b1.listening | Repeating a word for intensity, plurality, distribution or a new word class (small small, quick quick, tre tre 'three each', waka waka)
-take-instrument-chains | take ... verb for 'with' | grammar | B1 | serial-verbs-pcm | cando.b1.grammar, cando.b1.speaking | take plus an object before the main verb for the instrument or the moved thing (take knife cut am); with as the alternative
+take-instrument-chains | take ... verb for 'with' | grammar | B1 | serial-verbs-pcm | cando.b1.grammar, cando.b1.speaking | take plus an object before the main verb for the instrument or the moved thing (take + TOOL + VERB + OBJECT); with as the alternative; follow + PERSON + VERB is the 'together with' chain
 naim-sequencing | naim and den in narrative | grammar | B1 | focus-na-cleft, sequential-con | cando.b1.grammar, cando.b1.speaking | naim (from na im) and den to sequence events and mark the turning point of a story, alongside con
 work-and-study-vocab | Work and study | vocabulary | B1 | jobs-vocab | cando.b1.vocabulary | Work, school, WAEC and JAMB exams, hustle and business
 technology-internet-vocab | Technology and the internet | vocabulary | B1 | - | cando.b1.vocabulary | Phones, data, network, apps, posting and going viral
@@ -794,28 +819,28 @@ continuum-pronunciation-pcm | Naija and English-like pronunciation | pronunciati
 spoken-fillers | Spoken fillers | phrasing | B1 | - | cando.b1.interaction, cando.b1.speaking | Fillers and tags of everyday talk (ehn, as in, you know, abi, so)
 idioms | Idioms | phrasing | B1 | - | cando.b1.vocabulary, cando.b1.listening | Frequent everyday idioms and set phrases, taught from real clips, never invented
 sequencing-a-story | Telling a story in order | phrasing | B1 | anterior-bin, time-clauses-wen, sequential-con | cando.b1.speaking, cando.b1.writing | Telling events in order with con, den, afta and naim
-expressing-opinion | Expressing an opinion | phrasing | B1 | complement-sey | cando.b1.speaking, cando.b1.interaction | Giving and asking for opinions (I tink sey, wetin you tink)
+expressing-opinion | Expressing an opinion | phrasing | B1 | complement-sey | cando.b1.speaking, cando.b1.interaction | Giving and asking for opinions (tink + sey + CLAUSE; wetin + you + tink)
 cause-and-consequence | Cause and consequence | phrasing | B1 | everyday-connectors | cando.b1.speaking, cando.b1.writing | because, so, na why, dat na why
 complaints-and-problems | Complaints and problems | phrasing | B1 | polite-requests | cando.b1.interaction | Explaining a wahala and complaining firmly but politely
-hopes-plans-ambitions | Hopes, plans and ambitions | phrasing | B1 | future-go, irrealis-for-conditional | cando.b1.speaking | Plans, wishes and ambitions, including hustle and japa talk (verify japa usage)
+hopes-plans-ambitions | Hopes, plans and ambitions | phrasing | B1 | future-go, modals-wan-fit | cando.b1.speaking | Plans, wishes and ambitions, including hustle and japa talk (verify japa usage)
 online-comments-and-replies | Online comments and replies | phrasing | B1 | informal-messages | cando.b1.online, cando.b1.writing | Comment-thread Naija: reacting, agreeing, disagreeing and joking
 summarising-a-short-text | Summarising a short text | phrasing | B1 | relaying-the-main-point | cando.b1.mediation, cando.b1.reading | Retelling a short English news item or post in Naija, as BBC News Pidgin does
-checking-understanding | Checking understanding | phrasing | B1 | questions-pcm | cando.b1.interaction, cando.b1.online | Checking and confirming (abi?, you get?, wetin you talk?) and asking someone to repeat
+checking-understanding | Checking understanding | phrasing | B1 | questions-pcm | cando.b1.interaction, cando.b1.online | Checking and confirming (abi as a tag; short check-backs built on get and talk) and asking someone to repeat
 informal-go-between | Informal go-between | phrasing | B1 | relaying-the-main-point | cando.b1.mediation | Relaying between a Naija speaker and someone who speaks only English or another language
-interjections-and-clicks-pcm | Interjections and clicks | phrasing | B1 | - | cando.b1.listening, cando.b1.interaction | na wa, chai, haba, kai, ehen, A'a, and the teeth-sucking click for disapproval; when they are friendly and when rude
+interjections-and-clicks-pcm | Interjections and clicks | phrasing | B1 | - | cando.b1.listening, cando.b1.interaction | na wa, chai, haba, kai, ehen, A'a, an alveolar click meaning no, and the teeth-sucking click for disapproval; when they are friendly and when rude; skits in the feed from A2 on use them, so the A2 feed carries a content-strength label
 formal-register | Formal register | register | B1 | naija-and-english | cando.b1.writing, cando.b1.interaction | Formal situations mostly switch to Nigerian English; formal Naija exists in BBC News Pidgin, Wazobia FM news, public-health campaigns and the Pidgin Bible
 continuum-shifting-pcm | Moving between Naija and English | register | B1 | naija-and-english | cando.b1.interaction, cando.b1.listening | Natural switching between Naija and Nigerian English inside a conversation, and what each switch signals; English is never a mistake
-regional-variety-recognition | Regional varieties | register | B1 | continuum-pronunciation-pcm | cando.b1.listening | Warri and Sapele (the deepest), Port Harcourt, Lagos (Yoruba-coloured), Onitsha and the East (Igbo-coloured), and Northern Naija; all are accepted in production
+regional-variety-recognition | Regional varieties | register | B1 | continuum-pronunciation-pcm | cando.b1.listening | Warri and Sapele (the deepest), Port Harcourt, Lagos (Yoruba-coloured), Onitsha and the East (Igbo-coloured), and Northern Naija; all are accepted in production. Recognition only.
 local-language-insertions | Yoruba, Igbo and Hausa inside Naija | register | B1 | naija-and-english | cando.b1.listening, cando.b1.vocabulary | Words and phrases from Nigerian languages used inside Naija (oya, abi, jare, wahala, nna, wetin dey); recognised everywhere, produced where a native would
 ```
 
 ### B2 (27 concepts)
 
 ```concepts
-predicate-cleft-pcm | Verb focus with na | grammar | B2 | focus-na-cleft | cando.b2.grammar, cando.b2.speaking | A verb fronted after na with a copy left in the clause, for emphasis on the action (na waka I waka)
+predicate-cleft-pcm | Verb focus with na | grammar | B2 | focus-na-cleft | cando.b2.grammar, cando.b2.speaking | A verb fronted after na with a copy left in the clause, for emphasis on the action (na + VERB + wey + SUBJ + VERB)
 full-marker-system-pcm | The full marker system | grammar | B2 | marker-combinations-pcm, irrealis-for-conditional, negative-completive-never | cando.b2.grammar, cando.b2.listening | All marker combinations and their readings, including for + bin + don + dey chains and completive finish after the verb
-topic-and-dislocation-pcm | Topic first | grammar | B2 | focus-na-cleft | cando.b2.grammar, cando.b2.speaking | Putting a topic first and picking it up with a pronoun (as for me, I...), very frequent in spoken argument
-deep-naija-recognition | Deep Naija forms | grammar | B2 | full-marker-system-pcm | cando.b2.grammar, cando.b2.listening | Forms of first-language Naija from Warri, Sapele and Port Harcourt (realis kom, completive kpakpa and taya, ideophone-rich speech) heard in Delta comedy and storytelling. Recognition only.
+topic-and-dislocation-pcm | Topic first | grammar | B2 | focus-na-cleft | cando.b2.grammar, cando.b2.speaking | Putting a topic first and picking it up with a pronoun (TOPIC + PRONOUN + CLAUSE), very frequent in spoken argument
+deep-naija-recognition | Deep Naija forms | grammar | B2 | full-marker-system-pcm | cando.b2.grammar, cando.b2.listening | Forms of first-language Naija from Warri, Sapele and Port Harcourt (the completives kpakpa and taya, ideophone-rich speech, deeper sound forms; kom/con itself is the mainstream marker of sequential-con) heard in Delta comedy and storytelling. Recognition only.
 reference-and-ellipsis-pcm | Reference and ellipsis across sentences | grammar | B2 | topic-and-dislocation-pcm, demonstratives-dis-dat | cando.b2.grammar, cando.b2.listening | Keeping track of people and things across sentences: resumptive e and am, dat one and di one wey for 'the one', na so and so as pro-forms, short answers without the verb, and too versus also
 news-and-media-vocab | News and media | vocabulary | B2 | - | cando.b2.vocabulary, cando.b2.listening | News words as used by BBC News Pidgin and Wazobia FM
 society-politics-vocab | Society and politics | vocabulary | B2 | - | cando.b2.vocabulary | Elections, states and zones, parties, security and community
@@ -851,7 +876,7 @@ proverbs-and-references | Proverbs and references | vocabulary | C1 | idioms | c
 synonym-precision | Synonym precision | vocabulary | C1 | - | cando.c1.vocabulary | Choosing between near-synonyms (talk, yarn, tok; know, sabi)
 lagos-street-slang | Street and youth slang | vocabulary | C1 | afrobeats-and-street-lexicon | cando.c1.vocabulary, cando.c1.listening | Fast-changing slang of Lagos streets, skits and social media; attested forms only. Recognition only.
 expressive-intonation | Expressive intonation | pronunciation | C1 | tone-and-pitch-pcm | cando.c1.phonology | Pitch and stress for emphasis, irony and emotion, layered on lexical pitch
-sung-and-chanted-naija | Naija in song | pronunciation | C1 | fast-speech-reductions-pcm | cando.c1.phonology, cando.c1.listening | Following Naija in Afrobeats, Fela's Afrobeat and street-pop, where melody reshapes word pitch and length
+sung-and-chanted-naija | Naija in song | pronunciation | C1 | fast-speech-reductions-pcm | cando.c1.phonology, cando.c1.listening | Following Naija in Afrobeats, Fela's Afrobeat and street-pop, where melody reshapes word pitch and length. Recognition only.
 debate-and-persuasion | Debate and persuasion | phrasing | C1 | structuring-an-argument | cando.c1.speaking | Persuading and debating at length
 explaining-cultural-references | Explaining cultural references | phrasing | C1 | - | cando.c1.mediation | Explaining Nigerian references to outsiders without caricature
 idiomatic-fluency | Idiomatic fluency | phrasing | C1 | idioms | cando.c1.interaction | Idioms used naturally in real time
@@ -864,7 +889,7 @@ written-cohesion | Written cohesion | phrasing | C1 | - | cando.c1.writing | Lin
 yabis-and-banter | Yabis and banter | phrasing | C1 | interjections-and-clicks-pcm | cando.c1.interaction, cando.c1.listening | Teasing, roasting and verbal sparring (yabis): recognising play against real insult, and responding in kind
 register-switching | Register switching | register | C1 | code-switching-for-effect | cando.c1.interaction | Moving smoothly between Naija, Nigerian English and local-language insertions to suit the listener
 online-tone-and-register | Online tone and register | register | C1 | online-collaboration | cando.c1.online | Tone in comments and chats, where Naija signals warmth, humour or anger
-strong-language-awareness | Strong language awareness | register | C1 | - | cando.c1.listening | The strength and social weight of insults and swear words in skits and lyrics; recognised, never taught for use
+strong-language-awareness | Strong language awareness | register | C1 | - | cando.c1.listening | The strength and social weight of insults and swear words in skits and lyrics; recognised, never taught for use. Recognition only.
 literary-and-journalistic-register | Literary and journalistic register | register | C1 | - | cando.c1.reading | Naija in BBC News Pidgin features, poetry, fiction (from Ken Saro-Wiwa's Sozaboy on) and Nollywood scripts
 religious-register-pcm | Naija in church and mosque | register | C1 | formal-register | cando.c1.listening, cando.c1.reading | Sermons, prayers and the Pidgin Bible: a large, distinctive register heard in many clips
 ```
@@ -876,14 +901,14 @@ deep-naija-production | Using deep Naija by choice | grammar | C2 | deep-naija-r
 connotation-and-nuance | Connotation and nuance | vocabulary | C2 | synonym-precision | cando.c2.vocabulary | The social and emotional weight of words
 rare-and-literary-lexicon | Rare and literary lexicon | vocabulary | C2 | literary-and-journalistic-register | cando.c2.vocabulary, cando.c2.reading | Older and literary words, Fela's lyrics, Sozaboy and Delta storytelling
 prosody-for-precision | Prosody for precision | pronunciation | C2 | expressive-intonation | cando.c2.phonology | Fine control of pitch and rhythm for meaning
-regional-accents | Regional accents | pronunciation | C2 | regional-variety-recognition | cando.c2.phonology, cando.c2.listening | Every regional and diaspora accent at full speed, including Cameroonian and Ghanaian Pidgin for recognition
+regional-accents | Regional accents | pronunciation | C2 | regional-variety-recognition | cando.c2.phonology, cando.c2.listening | Every regional and diaspora accent at full speed, including Cameroonian and Ghanaian Pidgin for recognition. Recognition only.
 allusion-and-wordplay | Allusion and wordplay | phrasing | C2 | wordplay-and-humour | cando.c2.listening | Lyrics, skits, sayings and political catch-phrases alluded to in passing
-building-consensus | Building consensus | phrasing | C2 | steering-a-discussion | cando.c2.mediation | Guiding a group to agreement
+building-consensus | Building consensus | phrasing | C2 | steering-a-discussion | cando.c2.mediation, cando.c2.interaction | Guiding a group to agreement
 explaining-how-a-text-works | Explaining how a text works | phrasing | C2 | - | cando.c2.mediation, cando.c2.reading | Slant, register and irony in a text, skit or lyric
 fine-modification | Fine modification | phrasing | C2 | hedging-and-nuance | cando.c2.speaking | Precise shades of meaning
 genre-conventions | Genre conventions | phrasing | C2 | - | cando.c2.writing | Conventions of song, skit, sermon, news and column
 managing-online-friction | Managing online friction | phrasing | C2 | online-tone-and-register | cando.c2.online | Handling hostility and misunderstanding online
-self-repair-and-restructuring | Self-repair and restructuring | phrasing | C2 | reformulating | cando.c2.interaction | Restructuring smoothly around a difficulty
+self-repair-and-restructuring | Self-repair and restructuring | phrasing | C2 | reformulating | cando.c2.interaction, cando.c2.grammar | Restructuring smoothly around a difficulty while keeping full control of markers, clefts and reference
 social-meaning-of-variation | Social meaning of variation | register | C2 | register-switching | cando.c2.mediation | What deep, middle and English-like speech, and regional colour, say about the speaker
 institutional-and-diplomatic-register | Institutional register | register | C2 | professional-writing-register | cando.c2.writing | Institutional language, mostly English, and its Naija equivalents in public communication
 cross-cultural-mediation | Cross-cultural mediation | register | C2 | explaining-cultural-references | cando.c2.mediation, cando.c2.online | Mediating between Nigerians of different regions and languages, the diaspora and outsiders

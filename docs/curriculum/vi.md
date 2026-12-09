@@ -28,6 +28,40 @@ AI only: no native-speaker review is assumed or promised. No id was renamed or d
 - **Re-levelled:** none.
 - Counts: 200 to 216 concepts (177 to 191 counted for level-up).
 
+**Resolver revision (9 Dec 2026, session 8)**, after two independent AI reviews
+(`docs/curriculum/reviews/vi.md`). AI only; no native speaker checked any of it. No id was
+renamed or deleted.
+- **Added (4):** A1 grammar `con-as-for-topic-switch` (contrastive *còn*, and *cũng* as the
+  "me too" reply chunk); A2 grammar `only-chi-thoi` (*chỉ ... thôi*), `means-bang-and-about-ve`
+  (*bằng* for means, *về* for about); A2 pronunciation `question-intonation` (the shared id:
+  raised register and final lengthening on particle-less and echo questions, recognition and
+  feedback only). The map now uses all 103 shared ids.
+- **Re-levelled (1):** `epistemic-hedges` B2 to B1 (*chắc*, *hình như*, *có lẽ*, *có vẻ* are
+  everyday speech; can-do ids moved to B1). `hedging-and-nuance` stays at B2.
+- **Re-described:** `question-words` (*bao giờ*, *vì sao*), `yes-no-questions` (*có phải (là)
+  ... không*), `modal-verbs` (*biết* plus a verb for learned skills), `location-nouns` (*bên* and
+  *phía* compounds; *gần* moved to `directions-vocab`), `days-months-seasons` (*tháng tư*,
+  *tháng giêng*, *tháng chạp*), `numbers-time` (Northern *nhăm*), `choosing-the-pronoun-pair`
+  (*tớ*/*cậu*), `imperatives-and-invitations` (hortative *nào*, *cấm* on signs),
+  `still-no-longer-about-to` (*định*), `centring-diphthongs` (*yê*, *ya*, onset *qu*/*gi*),
+  `reduplication-patterns` (tone-register harmony), `extended-kinship-and-in-laws` (Northern
+  *bác*/*cô*/*dì*/*cậu* system, Southern variants, *thím*, *mợ*, *dượng*),
+  `southern-speech-in-media` (*tui*), `typing-telex-and-vni` (mark picker at A1),
+  §4 *hỏi* (low falling in Hanoi).
+- **Prerequisites changed:** `numbers-time` now has none and `classifiers-basic` needs
+  `numbers-time` (the edge ran backwards); `introducing-yourself` needs only
+  `personal-reference-kinship`, `copula-la` and `greetings-politeness` (the rest is taught as
+  chunks); `greetings-politeness` and `everyday-transactions` gain `personal-reference-kinship`;
+  `topic-thi` gains `con-as-for-topic-switch`. Pronunciation prerequisites with no scored route
+  to mastery were removed from counted concepts: `northern-southern-vocabulary` (was
+  `southern-sounds-recognition`), `southern-speech-in-media` and `ellipsis-in-speech` (were
+  `connected-speech-reductions`), `wordplay-and-humour` (was `hoi-vs-nga`).
+- **Can-do ids:** `register-switching` and `written-cohesion` now also serve
+  `cando.c1.grammar`, so a productive C1 concept tests grammatical accuracy.
+- **Corrected:** the FrequencyWords licence (content CC BY-SA 4.0, code MIT), header and §7; the
+  §3 source-role wording now matches the notes.
+- Counts: 216 to 220 concepts (191 to 194 counted for level-up).
+
 **Launch level.** The owner decided on 8 December 2026 that every launch language ships at full
 launch level, with no beta label. Nothing in this map is labelled beta. Routing, sources, the
 segmenter and the grading rules are in `docs/languages/vi.md`.
@@ -89,8 +123,10 @@ Brazilian Portuguese (pt-BR), French (fr). Contrast notes are in §5.
 - **QD:** the Ministry of Education's 2018 spelling decision for textbooks [V, secondary], and
   its tone-placement rule (mark on the main vowel), which I have only from a secondary page
   [V, secondary; contradictory example on that page].
-- **FW:** HermitDave FrequencyWords `vi_50k`, built from OpenSubtitles (MIT code; subtitle rights
-  unclear) [V licence and counts computed, 8 December 2026].
+- **FW:** HermitDave FrequencyWords `vi_50k`, built from OpenSubtitles: content CC BY-SA 4.0,
+  code MIT [V 9 Dec 2026, README "License" section: "MIT License for code. CC-by-sa-4.0 for
+  content."]; counts computed 8 December 2026. *(Corrected 9 December: the 8 December wording
+  "MIT code; subtitle rights unclear" named only the code licence.)*
 - **LL §3.4:** the Wave C notes in `launch-languages.md` (`six-tones`, `tone-and-vowel-diacritics`,
   `classifiers`, `kinship-pronouns`, `aspect-particles`, `copula-la`, `question-particles`,
   `northern-southern-variety`) [V-doc]. This map splits or renames several of them; the ids here
@@ -109,11 +145,12 @@ Brazilian Portuguese (pt-BR), French (fr). Contrast notes are in §5.
 
 **How the map was built.** Backwards from each can-do in `can-do.md` §1: what Vietnamese needs to
 do it, then a teaching order from the grammars, then the difficulties per native language as
-contrast notes. The map has 216 concepts (200 before the 9 December revision): grammar 75, vocabulary 44,
-pronunciation 25, phrasing 51, register 21; 191 count for level-up. 102 of the 103 shared ids of `can-do.md` §2 are used;
-`question-intonation` is left out because Vietnamese marks questions with particles and the
-pitch of a question is constrained by the tones of its syllables [I]; the intonation that does
-exist is `final-particle-intonation` (B1).
+contrast notes. The map has 220 concepts (200 before the 9 December revisions): grammar 78, vocabulary 44,
+pronunciation 26, phrasing 51, register 21; 194 count for level-up. All 103 shared ids of
+`can-do.md` §2 are used. `question-intonation` (A2) was added by the resolver: Vietnamese marks
+most questions with particles, but particle-less and echo questions are marked by a raised pitch
+register and lengthening on the final syllable, layered over the lexical tones [I]; it is taught
+for recognition and feedback, and the attitude intonation is `final-particle-intonation` (B1).
 
 ---
 
@@ -121,13 +158,13 @@ exist is `final-particle-intonation` (B1).
 
 | | A1 | A2 | B1 | B2 | C1 | C2 | Total |
 |---|---|---|---|---|---|---|---|
-| Grammar | 23 | 22 | 16 | 9 | 3 | 2 | 75 |
+| Grammar | 24 | 24 | 17 | 8 | 3 | 2 | 78 |
 | Vocabulary | 15 | 9 | 8 | 6 | 4 | 2 | 44 |
-| Pronunciation | 11 | 6 | 2 | 2 | 2 | 2 | 25 |
+| Pronunciation | 11 | 7 | 2 | 2 | 2 | 2 | 26 |
 | Phrasing | 5 | 8 | 12 | 10 | 9 | 7 | 51 |
 | Register | 3 | 4 | 3 | 3 | 5 | 3 | 21 |
-| **All concepts** | 57 | 49 | 41 | 30 | 23 | 16 | 216 |
-| **Counted for level-up** (pronunciation excluded, D8) | 46 | 43 | 39 | 28 | 21 | 14 | 191 |
+| **All concepts** | 58 | 52 | 42 | 29 | 23 | 16 | 220 |
+| **Counted for level-up** (pronunciation excluded, D8) | 47 | 45 | 40 | 27 | 21 | 14 | 194 |
 
 | | A1 | A2 | B1 | B2 | C1 | C2 |
 |---|---|---|---|---|---|---|
@@ -137,7 +174,7 @@ exist is `final-particle-intonation` (B1).
 
 **Why the shape differs from the European maps.** Vietnamese has no inflection, so the A1 grammar
 count is not about endings: it is about word order (noun first), function words, classifiers,
-kinship pronouns and particles. The weight at A1 is **pronunciation**: ten concepts, more than any
+kinship pronouns and particles. The weight at A1 is **pronunciation**: eleven concepts (ten sound concepts plus typing), more than any
 Latin-script map in this folder, because the tones, the twelve vowel letters and the Hanoi
 consonant mergers are needed to say or read a single word [I]. Pronunciation does not count for
 level-up (D8), so the tone concepts are taught from the first lesson and practised everywhere, but
@@ -163,8 +200,8 @@ a café, Tết visits, a rented room in an alley); the can-dos themselves are un
 
 Can-dos: `cando.a1.*` (`can-do.md` §1, A1).
 
-**Concepts (57)**
-- Grammar (23): `no-inflection`, `svo-word-order`, `head-first-noun-phrase`, `copula-la`, `adjective-predicates`, `negation-khong`, `yes-no-questions`, `question-words`, `roi-and-chua`, `personal-reference-kinship`, `plural-cac-nhung`, `classifiers-basic`, `demonstratives`, `possession-cua`, `time-words-not-tense`, `aspect-da-dang-se`, `co-have-and-there-is`, `modal-verbs`, `imperatives-and-invitations`, `location-o-and-motion-verbs`, `sentence-final-particles-basic`, `plural-and-third-person-pronouns`, `location-nouns`.
+**Concepts (58)**
+- Grammar (24): `no-inflection`, `svo-word-order`, `head-first-noun-phrase`, `copula-la`, `adjective-predicates`, `negation-khong`, `yes-no-questions`, `question-words`, `roi-and-chua`, `personal-reference-kinship`, `plural-cac-nhung`, `classifiers-basic`, `demonstratives`, `possession-cua`, `time-words-not-tense`, `aspect-da-dang-se`, `co-have-and-there-is`, `modal-verbs`, `imperatives-and-invitations`, `location-o-and-motion-verbs`, `sentence-final-particles-basic`, `plural-and-third-person-pronouns`, `location-nouns`, `con-as-for-topic-switch`.
 - Vocabulary (15): `everyday-vocab`, `numbers-time`, `family-vocab`, `food-drink-vocab`, `home-vocab`, `colors-vocab`, `body-vocab`, `clothing-vocab`, `weather-vocab`, `places-town-vocab`, `directions-vocab`, `jobs-vocab`, `days-months-seasons`, `common-adjectives`, `common-verbs`.
 - Pronunciation (11): `six-tones`, `tone-marks`, `vowel-letters`, `syllable-structure`, `d-and-dd`, `initial-consonant-spellings`, `hanoi-initial-mergers`, `final-consonants`, `alphabet-and-spelling-aloud`, `syllable-timed-rhythm`, `typing-telex-and-vni`.
 - Phrasing (5): `introducing-yourself`, `likes-and-dislikes`, `everyday-transactions`, `simple-online-posts`, `relaying-simple-information`.
@@ -178,23 +215,23 @@ Can-dos: `cando.a1.*` (`can-do.md` §1, A1).
 | `copula-la` | grammar | là links a subject to a noun (name, job, nationality); it is not used before an adjective; không phải là negates it | `svo-word-order` | TH [I] |
 | `adjective-predicates` | grammar | Adjectives follow the subject directly with no là, with rất before them or lắm and quá after them | `svo-word-order` | TH [I] |
 | `negation-khong` | grammar | không before a verb or adjective; không phải before a noun or to correct someone | `copula-la`, `adjective-predicates` | TH [I] |
-| `yes-no-questions` | grammar | có ... không and a final không; the tags phải không and đúng không to check a guess; answers with có or không or by repeating the verb, and vâng or dạ for yes to an older person | `negation-khong` | TH [I]; usage [I] |
-| `question-words` | grammar | gì, ai, đâu, nào, mấy, bao nhiêu, tại sao, khi nào and thế nào (Northern) or sao (Southern); the word sits where the answer would go | `yes-no-questions` | TH [I] |
+| `yes-no-questions` | grammar | có ... không and a final không; có phải (là) ... không and the tag phải không for là sentences, answered phải or không phải; the tag đúng không to check a guess; answers with có or không or by repeating the verb, and vâng or dạ for yes to an older person | `negation-khong` | TH [I]; usage [I] |
+| `question-words` | grammar | gì, ai, đâu, nào, mấy, bao nhiêu, tại sao and vì sao, bao giờ (Northern, frequent) and khi nào (both regions), and thế nào (Northern) or sao (Southern); the word sits where the answer would go, and bao giờ or khi nào at the start asks about the future, at the end about the past | `yes-no-questions` | TH [I] |
 | `roi-and-chua` | grammar | Questions ending in chưa answered with rồi or chưa, as in the everyday have-you-eaten-yet greeting | `yes-no-questions` | Usage [I] |
 | `personal-reference-kinship` | grammar | tôi, mình and bạn, and the kinship words anh, chị, em, cô, chú, bác, ông, bà and cháu used for both I and you, the pair set by age and relation | — | TH [I]; usage [I] |
 | `plural-cac-nhung` | grammar | Nouns do not change for plural; các (all of a known set) and những (a set of) before the noun, and numbers or nhiều for quantity | `head-first-noun-phrase` | TH [I] |
-| `classifiers-basic` | grammar | Number, classifier, noun; con for animals, cái for most objects, chiếc, người; speech often drops the classifier, which is accepted where natives drop it | `plural-cac-nhung` | TH [I]; usage (verify) |
+| `classifiers-basic` | grammar | Number, classifier, noun; con for animals, cái for most objects, chiếc, người; speech often drops the classifier, which is accepted where natives drop it | `plural-cac-nhung`, `numbers-time` | TH [I]; usage (verify) |
 | `demonstratives` | grammar | này, đó (đấy in Northern speech), kia and ấy at the end of the noun phrase, and đây and đó alone for this and that | `head-first-noun-phrase` | TH [I] |
 | `possession-cua` | grammar | The owner after the thing owned, with của, which is usually left out for family members and close belongings | `head-first-noun-phrase`, `personal-reference-kinship` | TH [I] |
 | `time-words-not-tense` | grammar | hôm qua, hôm nay, ngày mai, bây giờ, lúc nãy: time comes from context and time words, never from the verb | `no-inflection` | TH [I] |
 | `aspect-da-dang-se` | grammar | đã (done or past), đang (in progress) and sẽ (future) before the verb, used when the time is not already clear; they are optional, not a tense system | `time-words-not-tense` | TH [I]; NDH [I] |
 | `co-have-and-there-is` | grammar | có for having and for existence, không có for none, and có as the yes word | `svo-word-order` | TH [I] |
-| `modal-verbs` | grammar | Want, need, must and can before the verb, and được after the verb for being able or allowed | `svo-word-order` | TH [I] |
-| `imperatives-and-invitations` | grammar | A bare verb with đi to urge, đừng for don't, hãy on signs and in writing, mời to invite or offer, and cho plus a pronoun for asking for things | `personal-reference-kinship` | TH [I]; usage [I] |
+| `modal-verbs` | grammar | Want, need, must and can before the verb, biết plus a verb for a learned skill, and được after the verb for being able or allowed | `svo-word-order` | TH [I] |
+| `imperatives-and-invitations` | grammar | A bare verb with đi to urge, nào for let's, đừng for don't and cấm on signs, hãy on signs and in writing, mời to invite or offer, and cho plus a pronoun for asking for things | `personal-reference-kinship` | TH [I]; usage [I] |
 | `location-o-and-motion-verbs` | grammar | ở for at and to live in; đi, đến or tới, về, ra and vào take the place straight after them with no preposition | `svo-word-order` | TH [I] |
 | `sentence-final-particles-basic` | grammar | nhé (Northern) or nha (Southern) to soften a suggestion, à to check a surprise, ạ for respect; learnt in fixed uses first | `imperatives-and-invitations` | Usage [I]; NDH [I] |
 | `everyday-vocab` | vocabulary | Core high-frequency words in the order of the spoken frequency list; two-syllable words are learnt and counted as one word | — | Frequency list (brief §2) |
-| `numbers-time` | vocabulary | Numbers with mươi, trăm, nghìn (ngàn in the South) and triệu, the changed forms mốt, tư and lăm in compounds; prices in đồng and the spoken k; giờ, phút, rưỡi and kém | `classifiers-basic` | TH [I]; usage (verify) |
+| `numbers-time` | vocabulary | Numbers with mươi, trăm, nghìn (ngàn in the South) and triệu, the changed forms mốt, tư and lăm (Northern nhăm accepted) in compounds; prices in đồng and the spoken k; giờ, phút, rưỡi and kém | — | TH [I]; usage (verify) |
 | `family-vocab` | vocabulary | Family words, which are also the pronouns; older and younger siblings; father's-side and mother's-side relatives have different words (which ones at A1 is a judgement) | `personal-reference-kinship` | TH [I] |
 | `food-drink-vocab` | vocabulary | Dishes, drinks and street-food words as on a menu board, with Northern and Southern names where they differ | — | CEFR; setting |
 | `home-vocab` | vocabulary | Rooms, furniture and household objects | — | CEFR |
@@ -203,9 +240,9 @@ Can-dos: `cando.a1.*` (`can-do.md` §1, A1).
 | `clothing-vocab` | vocabulary | Everyday clothes, with áo dài by name | — | CEFR |
 | `weather-vocab` | vocabulary | Heat, cold, rain and humidity; four seasons in the North and a wet and a dry season in the South | — | CEFR; setting |
 | `places-town-vocab` | vocabulary | Market, shop, pagoda, school, hospital and bus stop, as on signs | — | CEFR |
-| `directions-vocab` | vocabulary | Left, right, straight on, turn, near and far inside instructions, for example to a motorbike-taxi driver | `location-o-and-motion-verbs`, `imperatives-and-invitations` | CEFR; setting |
+| `directions-vocab` | vocabulary | Left, right, straight on, turn, and gần and xa for near and far, inside instructions, for example to a motorbike-taxi driver | `location-o-and-motion-verbs`, `imperatives-and-invitations` | CEFR; setting |
 | `jobs-vocab` | vocabulary | Common jobs, said with là | `copula-la` | CEFR |
-| `days-months-seasons` | vocabulary | thứ plus a number for weekdays and chủ nhật for Sunday, tháng plus a number for months, dates day-month-year; lunar-calendar words for Tết recognised | `numbers-time` | TH [I] |
+| `days-months-seasons` | vocabulary | thứ plus a number for weekdays and chủ nhật for Sunday, tháng plus a number for months, with tư for four in thứ tư and tháng tư; dates day-month-year; lunar tháng giêng and tháng chạp and the other Tết words recognised | `numbers-time` | TH [I] |
 | `common-adjectives` | vocabulary | Frequent describing words and their opposites | `adjective-predicates` | Frequency list |
 | `common-verbs` | vocabulary | The most frequent verbs from the spoken list | `svo-word-order` | Frequency list |
 | `six-tones` | pronunciation | ngang, huyền, sắc, hỏi, ngã and nặng in Hanoi speech (pitch, contour and voice quality); a different tone is a different word, so each word is learnt with its tone from day one | — | KB [I]; TH [I] |
@@ -218,17 +255,18 @@ Can-dos: `cando.a1.*` (`can-do.md` §1, A1).
 | `final-consonants` | pronunciation | Final p, t, c and ch are unreleased, and those syllables take only sắc or nặng; Hanoi final -nh and -ch; lip closure in final -ng and -c after o, ô and u | `syllable-structure` | KB [I]; TH [I] |
 | `alphabet-and-spelling-aloud` | pronunciation | The 29 letters, and spelling a name aloud with its vowel and tone marks; letter names and the sound-based names used in schools both exist (native check) | `vowel-letters`, `tone-marks` | [I] (verify) |
 | `syllable-timed-rhythm` | pronunciation | Every syllable is full and keeps its tone; there is no English-style weak vowel, though fast speech shortens grammar words | `six-tones` | KB [I] |
-| `introducing-yourself` | phrasing | Name, age (often asked, to choose the pronoun pair), where you are from, where you live, job and languages, and asking others the same | `personal-reference-kinship`, `copula-la`, `question-words`, `greetings-politeness`, `choosing-the-pronoun-pair` | CEFR (as French D3) |
+| `introducing-yourself` | phrasing | Name, age (often asked, to choose the pronoun pair), where you are from, where you live, job and languages, and asking others the same | `personal-reference-kinship`, `copula-la`, `greetings-politeness` | CEFR (as French D3) |
 | `likes-and-dislikes` | phrasing | thích, không thích and ghét, and ngon for food | `adjective-predicates`, `negation-khong` | CEFR (as French D3) |
-| `everyday-transactions` | phrasing | Ordering, asking prices with bao nhiêu, bargaining politely in a market, paying, and asking to take food away | `numbers-time`, `modal-verbs`, `classifiers-basic` | CEFR; setting |
+| `everyday-transactions` | phrasing | Ordering, asking prices with bao nhiêu, bargaining politely in a market, paying, and asking to take food away | `numbers-time`, `modal-verbs`, `classifiers-basic`, `personal-reference-kinship` | CEFR; setting |
 | `simple-online-posts` | phrasing | Short posts about what you did or liked, reactions, and form fields (full name in family-middle-given order, date of birth, address) | `introducing-yourself`, `likes-and-dislikes`, `aspect-da-dang-se` | CEFR (as French D9) |
 | `relaying-simple-information` | phrasing | Passing on a name, number, price, time or place from a sign, notice or person | `numbers-time`, `location-o-and-motion-verbs` | CEFR (as French D9) |
-| `greetings-politeness` | register | xin chào, and chào plus a kinship word; cảm ơn, xin lỗi and không có gì; the have-you-eaten greeting recognised as a greeting | — | Usage [I] |
-| `choosing-the-pronoun-pair` | register | anh and em, chị and em, cô and cháu by age; tôi and bạn as safe defaults with peers; tao and mày only between close friends and rude otherwise | `personal-reference-kinship` | Usage [I]; NDH [I] |
+| `greetings-politeness` | register | xin chào, and chào plus a kinship word; cảm ơn, xin lỗi and không có gì; the have-you-eaten greeting recognised as a greeting | `personal-reference-kinship` | Usage [I] |
+| `choosing-the-pronoun-pair` | register | anh and em, chị and em, cô and cháu by age; tôi and bạn as safe defaults with peers; mình and bạn, and Northern tớ and cậu, between young friends; tao and mày only between close friends and rude otherwise | `personal-reference-kinship` | Usage [I]; NDH [I] |
 | `respect-markers-a-da-vang` | register | ạ at the end of a sentence to an older person, dạ and vâng for yes (dạ in both North and South), thưa in formal address | `greetings-politeness`, `sentence-final-particles-basic` | Usage [I] |
 | `plural-and-third-person-pronouns` | grammar | chúng tôi (we, not you) and chúng ta (we, including you), chúng mình, các plus a kinship word for you all, họ for they, a kinship word plus ấy for he or she, and nó for children, animals and things (rude for an adult) | `personal-reference-kinship`, `demonstratives` | TH [I]; usage [I] |
-| `location-nouns` | grammar | trên, dưới, trong, ngoài, trước, sau, bên cạnh, giữa and gần before the place noun, after ở or a motion verb, for on, under, in, outside, in front of, behind, beside, between and near | `location-o-and-motion-verbs`, `head-first-noun-phrase` | TH [I] |
-| `typing-telex-and-vni` | pronunciation | Typing the vowel marks, đ and the five tone marks with the Telex or VNI input method; tone tiles first, free typing from A2 | `tone-marks`, `vowel-letters` | Brief §2.3 [V-doc] |
+| `location-nouns` | grammar | trên, dưới, trong, ngoài, trước, sau, bên cạnh and giữa before the place noun, after ở or a motion verb, for on, under, in, outside, in front of, behind, beside and between, and the bên- and phía- compounds (bên trong, phía trước); near and far are in directions-vocab | `location-o-and-motion-verbs`, `head-first-noun-phrase` | TH [I] |
+| `con-as-for-topic-switch` | grammar | còn plus a noun or pronoun to switch the topic (and you?, as for ...), còn ... thì for contrast, and cũng as the me-too reply in the greeting exchange | `personal-reference-kinship`, `greetings-politeness` | TH [I]; usage [I] |
+| `typing-telex-and-vni` | pronunciation | Typing the vowel marks, đ and the five tone marks with the Telex or VNI input method; at A1 every typed item on both paths offers a mark picker, and free Telex or VNI typing is practised from A2 | `tone-marks`, `vowel-letters` | Brief §2.3 [V-doc] |
 
 **Placement.** Everything here is needed for the A1 can-dos. Five choices are mine *(judgement)*:
 - **Tones from day one, marks always on.** `six-tones` and `tone-marks` open the course, and every
@@ -249,10 +287,10 @@ Can-dos: `cando.a1.*` (`can-do.md` §1, A1).
 
 Can-dos: `cando.a2.*` (`can-do.md` §1, A2).
 
-**Concepts (49)**
-- Grammar (22): `classifiers-extended`, `just-vua-moi`, `completion-xong-het`, `experience-and-frequency`, `comparatives`, `connectors-basic`, `or-questions-hay`, `because-vi-nen`, `if-neu-thi`, `when-khi-luc`, `serial-verbs-and-directionals`, `passive-duoc-bi`, `cho-uses`, `purpose-de`, `degree-words`, `cung-and-deu`, `reduplicatives-intro`, `still-no-longer-about-to`, `duration-bao-lau`, `advice-and-obligation-nen-phai`, `ordinals-and-fractions`, `measure-words-and-containers`.
+**Concepts (52)**
+- Grammar (24): `classifiers-extended`, `just-vua-moi`, `completion-xong-het`, `experience-and-frequency`, `comparatives`, `connectors-basic`, `or-questions-hay`, `because-vi-nen`, `if-neu-thi`, `when-khi-luc`, `serial-verbs-and-directionals`, `passive-duoc-bi`, `cho-uses`, `purpose-de`, `degree-words`, `cung-and-deu`, `reduplicatives-intro`, `still-no-longer-about-to`, `duration-bao-lau`, `advice-and-obligation-nen-phai`, `ordinals-and-fractions`, `measure-words-and-containers`, `only-chi-thoi`, `means-bang-and-about-ve`.
 - Vocabulary (9): `shopping-money-vocab`, `travel-transport-vocab`, `health-vocab`, `daily-routine-vocab`, `leisure-sports-vocab`, `describing-people`, `feelings-vocab`, `nature-and-animals-vocab`, `tet-festivals-and-customs-vocab`.
-- Pronunciation (6): `hoi-vs-nga`, `short-vowels-a-breve-circumflex`, `centring-diphthongs`, `southern-sounds-recognition`, `tones-in-fast-speech`, `tone-combinations`.
+- Pronunciation (7): `hoi-vs-nga`, `short-vowels-a-breve-circumflex`, `centring-diphthongs`, `southern-sounds-recognition`, `tones-in-fast-speech`, `tone-combinations`, `question-intonation`.
 - Phrasing (8): `everyday-connectors`, `invitations-and-arrangements`, `online-transactions`, `relaying-the-main-point`, `group-task-language`, `telling-what-you-did`, `wishes-and-congratulations`, `interjections-and-backchannels`.
 - Register (4): `polite-requests`, `informal-messages`, `northern-southern-vocabulary`, `calling-people-oi`.
 
@@ -285,7 +323,7 @@ Can-dos: `cando.a2.*` (`can-do.md` §1, A2).
 | `nature-and-animals-vocab` | vocabulary | Rivers, rice fields, mountains, the sea, plants and animals with their classifiers | `classifiers-extended` | CEFR |
 | `hoi-vs-nga` | pronunciation | The two tones learners confuse most; distinct in Hanoi (ngã with a break in the voice), merged in Southern speech, where speakers also mix them in spelling; both are graded in writing | `six-tones` | KB [I] |
 | `short-vowels-a-breve-circumflex` | pronunciation | ă and â as short partners of a and ơ, and how vowel length interacts with the final consonant | `vowel-letters` | KB [I] |
-| `centring-diphthongs` | pronunciation | One sound with two spellings, depending on whether a final follows, and where the tone mark goes on each | `vowel-letters`, `tone-marks` | QD [V, secondary]; TH [I] |
+| `centring-diphthongs` | pronunciation | One sound with two spellings, depending on whether a final follows (iê is written yê at the start of a syllable and after the glide u, and ia as ya after the glide u), and where the tone mark goes on each; after qu and gi the u and i belong to the onset, so the mark goes on the next vowel | `vowel-letters`, `tone-marks` | QD [V, secondary]; TH [I] |
 | `southern-sounds-recognition` | pronunciation | Five tones, v and d as y-like sounds, merged finals after some vowels; understood from A2, accepted in production, never required | `hanoi-initial-mergers`, `hoi-vs-nga` | KB [I]; usage (verify) |
 | `tones-in-fast-speech` | pronunciation | Tones in connected speech, shortened grammar words, and pitch on question particles within their own tones | `six-tones` | KB [I] |
 | `everyday-connectors` | phrasing | Joining sentences with và, nhưng, vì, nên and sau đó | `connectors-basic`, `because-vi-nen` | CEFR |
@@ -296,14 +334,17 @@ Can-dos: `cando.a2.*` (`can-do.md` §1, A2).
 | `telling-what-you-did` | phrasing | A short series of past events with đã, rồi, xong and sau đó | `completion-xong-het`, `experience-and-frequency`, `connectors-basic` | CEFR |
 | `polite-requests` | register | làm ơn, cho ... với, nhờ, được không, and softening with nhé and ạ | `respect-markers-a-da-vang`, `cho-uses` | Usage [I] |
 | `informal-messages` | register | Chat abbreviations and typing without marks, read but not produced in graded writing; emoji and stickers | `choosing-the-pronoun-pair` | Usage [I] |
-| `northern-southern-vocabulary` | register | The frequent pairs (bowl, spoon, pork, corn, fruit, ill, yes); Northern produced, both accepted | `food-drink-vocab`, `southern-sounds-recognition` | Usage [I]; NDH [I] |
+| `northern-southern-vocabulary` | register | The frequent pairs (bowl, spoon, pork, corn, fruit, ill, yes); Northern produced, both accepted | `food-drink-vocab` | Usage [I]; NDH [I] |
 | `calling-people-oi` | register | ơi after a kinship word to call someone (a server, a stall holder, a friend), and kinship words for strangers in shops | `choosing-the-pronoun-pair` | Usage [I] |
-| `still-no-longer-about-to` | grammar | vẫn and còn for still, vẫn còn together, nữa for more or again, không ... nữa for no longer, and sắp for about to | `aspect-da-dang-se`, `roi-and-chua` | TH [I] |
+| `still-no-longer-about-to` | grammar | vẫn and còn for still, vẫn còn together, nữa for more or again, không ... nữa for no longer, sắp for about to, and định for intend to | `aspect-da-dang-se`, `roi-and-chua` | TH [I] |
 | `duration-bao-lau` | grammar | bao lâu for how long, a length of time after the verb, được for time so far, mất for time taken, and từ ... đến for from ... to | `numbers-time`, `time-words-not-tense` | TH [I] |
 | `advice-and-obligation-nen-phai` | grammar | nên and không nên for advice, phải and cần phải for obligation, and không cần and không phải for no need | `modal-verbs` | TH [I] |
 | `ordinals-and-fractions` | grammar | thứ plus a number for ordinals, with thứ nhất and thứ tư as the special forms; lần thứ for the nth time; nửa, rưỡi and phần for halves and parts | `numbers-time` | TH [I]; usage (verify) |
 | `measure-words-and-containers` | grammar | Weights, lengths and containers between the number and the noun, as classifiers are: cân (ký in the South), lạng, chai, cốc (ly in the South), bát (chén in the South), đĩa, gói and hộp | `classifiers-basic`, `numbers-time` | Usage [I] |
 | `tet-festivals-and-customs-vocab` | vocabulary | Tết and the lunar new year, the mid-autumn festival, death anniversaries, lucky money, the ancestors' altar, pagodas and temples, as met in greetings, ads and family talk | `days-months-seasons`, `family-vocab` | CEFR; setting |
+| `only-chi-thoi` | grammar | chỉ before the verb or number for only, final thôi for that's all, chỉ ... thôi together, and the contrast with mới for only then | `numbers-time`, `svo-word-order` | TH [I]; usage [I] |
+| `means-bang-and-about-ve` | grammar | bằng for means, instrument, material and language (by bus, with chopsticks, made of wood, in Vietnamese), kept apart from equality bằng, and về for about after verbs of talking and knowing | `location-o-and-motion-verbs` | TH [I] |
+| `question-intonation` | pronunciation | Particle-less and echo questions marked by a raised pitch register and lengthening on the final syllable, with the tones kept; recognition and feedback only | `six-tones`, `yes-no-questions` | Đỗ, Trần and Boulakia 1998 [I]; Hạ 2012 [I] |
 | `tone-combinations` | pronunciation | The six tones in combination across two-syllable words, drilled as pairs so each tone holds its shape next to another | `six-tones`, `syllable-structure` | KB [I]; teaching practice [I] |
 | `wishes-and-congratulations` | phrasing | chúc and chúc mừng with the right kinship word for Tết, birthdays, weddings, exams, new jobs and recovery, in person and in messages | `tet-festivals-and-customs-vocab`, `choosing-the-pronoun-pair` | Usage [I] |
 | `interjections-and-backchannels` | phrasing | ừ, ờ, dạ, ôi, ồ, trời ơi and the short surprised and agreeing replies: which show you are listening, and which are too casual for an older person | `sentence-final-particles-basic`, `respect-markers-a-da-vang` | Usage [I] |
@@ -321,8 +362,8 @@ pairs and the Southern merger need their own concept once the learner listens to
 
 Can-dos: `cando.b1.*` (`can-do.md` §1, B1).
 
-**Concepts (41)**
-- Grammar (16): `topic-thi`, `relative-clauses-ma`, `reported-speech`, `concession-tuy-nhung`, `cang-cang`, `quantifiers-moi-moi-tung`, `reciprocal-and-reflexive`, `causatives`, `result-complements`, `negation-extended`, `question-particles-extended`, `indefinite-question-words`, `time-clauses`, `emphasis-chinh-ngay-ca`, `indirect-questions`, `reduplication-patterns`.
+**Concepts (42)**
+- Grammar (17): `topic-thi`, `relative-clauses-ma`, `reported-speech`, `concession-tuy-nhung`, `cang-cang`, `quantifiers-moi-moi-tung`, `reciprocal-and-reflexive`, `causatives`, `result-complements`, `negation-extended`, `question-particles-extended`, `indefinite-question-words`, `time-clauses`, `emphasis-chinh-ngay-ca`, `indirect-questions`, `reduplication-patterns`, `epistemic-hedges`.
 - Vocabulary (8): `work-and-study-vocab`, `technology-internet-vocab`, `housing-vocab`, `everyday-admin-vocab`, `false-friends`, `sino-vietnamese-roots`, `loanwords`, `extended-kinship-and-in-laws`.
 - Pronunciation (2): `final-particle-intonation`, `connected-speech-reductions`.
 - Phrasing (12): `discourse-particles`, `spoken-fillers`, `idioms`, `sequencing-a-story`, `expressing-opinion`, `cause-and-consequence`, `complaints-and-problems`, `hopes-plans-ambitions`, `online-comments-and-replies`, `summarising-a-short-text`, `checking-understanding`, `informal-go-between`.
@@ -330,7 +371,7 @@ Can-dos: `cando.b1.*` (`can-do.md` §1, B1).
 
 | Id | Category | What it covers | Prerequisites | Source |
 |---|---|---|---|---|
-| `topic-thi` | grammar | thì after a topic or time phrase to set the frame or a contrast; very frequent in speech | `if-neu-thi` | TH [I]; NDH [I] |
+| `topic-thi` | grammar | thì after a topic or time phrase to set the frame or a contrast; very frequent in speech | `if-neu-thi`, `con-as-for-topic-switch` | TH [I]; NDH [I] |
 | `relative-clauses-ma` | grammar | Clauses after the noun, joined directly or with mà | `head-first-noun-phrase`, `connectors-basic` | TH [I] |
 | `reported-speech` | grammar | nói, bảo and hỏi with rằng, là or nothing; no change of time or tense | `connectors-basic` | TH [I] |
 | `concession-tuy-nhung` | grammar | tuy, mặc dù and dù paired with nhưng, and dù sao for anyway | `because-vi-nen` | TH [I] |
@@ -369,8 +410,9 @@ Can-dos: `cando.b1.*` (`can-do.md` §1, B1).
 | `code-switching-with-english` | register | When young urban speakers mix English into Vietnamese and when they do not; recognising mixed speech without treating it as wrong | `informal-messages` | Usage [I] |
 | `respect-vocabulary` | register | Respectful words for elders and at ceremonies (xin phép, kính, cụ), and the face-saving way to refuse | `respect-markers-a-da-vang` | Usage [I] |
 | `indirect-questions` | grammar | Questions inside sentences: không biết ... không, hỏi ... có ... không, xem ... không, liệu, and question words kept in place after biết and hỏi | `reported-speech`, `yes-no-questions` | TH [I] |
-| `reduplication-patterns` | grammar | How full and partial doubled words are built, softening and intensifying patterns, tone matching between the two halves, and sound-and-shape words recognised | `reduplicatives-intro` | TH [I]; NDH [I] |
-| `extended-kinship-and-in-laws` | vocabulary | Father's-side and mother's-side words (nội and ngoại; chú, bác and cô; cậu and dì), in-laws, and birth-order names (cả in the North; Hai, Ba in the South) | `family-vocab`, `choosing-the-pronoun-pair` | TH [I]; usage (verify) |
+| `reduplication-patterns` | grammar | How full and partial doubled words are built, softening and intensifying patterns, tone-register harmony between the two halves (both from ngang, sắc, hỏi or both from huyền, ngã, nặng), and sound-and-shape words recognised | `reduplicatives-intro` | TH [I]; NDH [I] |
+| `epistemic-hedges` | grammar | có lẽ, hình như, chắc, có vẻ and dường như; nghe nói and nghe đâu for hearsay | `modal-verbs` | TH [I]; re-levelled from B2 *(judgement)* |
+| `extended-kinship-and-in-laws` | vocabulary | nội and ngoại for the two sides; in Northern usage bác for a parent's older sibling on either side, chú and cô for the father's younger brother and sister, cậu for the mother's (younger) brother and dì for her younger sister, with the Southern system accepted; thím, mợ and dượng for relatives by marriage; in-laws; and birth-order names (cả in the North; Hai, Ba in the South) | `family-vocab`, `choosing-the-pronoun-pair` | TH [I]; usage (verify) |
 
 **Placement.** B1 adds the topic marker *thì*, relative clauses with *mà*, reported speech, result
 words and the full set of particles. `topic-thi` is B1 rather than A2 *(judgement)*: it is very
@@ -378,14 +420,16 @@ frequent in speech, but learners can say everything at A2 without it [I]. `disco
 gets its own phrasing concept, as German modal particles and Malay *kan* and *pun* do, because the
 particles carry attitude in almost every spoken turn [I]. `sino-vietnamese-roots` starts at B1:
 recognising Sino-Vietnamese syllables as meaning units is what makes news vocabulary (B2)
-learnable. `connected-speech-reductions` is recognition only.
+learnable. `connected-speech-reductions` is recognition only. `epistemic-hedges` was moved here
+from B2 by the resolver (9 December): *chắc*, *hình như* and *có lẽ* are everyday conversation
+words *(judgement)*; `hedging-and-nuance` keeps the B2 softening of claims.
 
 ### B2: Vantage
 
 Can-dos: `cando.b2.*` (`can-do.md` §1, B2).
 
-**Concepts (30)**
-- Grammar (9): `nominalisers`, `passive-agent-do-boi`, `formal-clause-linking`, `epistemic-hedges`, `large-numbers-and-figures`, `long-noun-phrases`, `cleft-and-emphasis`, `headline-grammar`, `counterfactuals-gia-ma-le-ra`.
+**Concepts (29)**
+- Grammar (8): `nominalisers`, `passive-agent-do-boi`, `formal-clause-linking`, `large-numbers-and-figures`, `long-noun-phrases`, `cleft-and-emphasis`, `headline-grammar`, `counterfactuals-gia-ma-le-ra`.
 - Vocabulary (6): `news-and-media-vocab`, `society-politics-vocab`, `business-and-economy-vocab`, `science-environment-vocab`, `arts-culture-vocab`, `word-building`.
 - Pronunciation (2): `contrastive-emphasis`, `broadcast-pronunciation`.
 - Phrasing (10): `argument-connectors`, `concession-and-opposition`, `facilitating-a-discussion`, `hedging-and-nuance`, `online-collaboration`, `polite-disagreement`, `reformulating`, `relaying-detailed-arguments`, `structuring-an-argument`, `verb-noun-collocations`.
@@ -396,7 +440,6 @@ Can-dos: `cando.b2.*` (`can-do.md` §1, B2).
 | `nominalisers` | grammar | sự, việc, cuộc, nỗi, niềm and tính for nouns of action, event, feeling and quality | `sino-vietnamese-roots` | TH [I]; NDH [I] |
 | `passive-agent-do-boi` | grammar | The doer with do and bởi, and neutral được in news and reports | `passive-duoc-bi` | TH [I] |
 | `formal-clause-linking` | grammar | tuy nhiên, do đó, vì vậy, ngoài ra, bên cạnh đó, nhằm and nhờ | `concession-tuy-nhung`, `time-clauses` | TH [I] |
-| `epistemic-hedges` | grammar | có lẽ, hình như, chắc, có vẻ and dường như; nghe nói and nghe đâu for hearsay | `modal-verbs` | TH [I] |
 | `large-numbers-and-figures` | grammar | triệu, tỷ and nghìn tỷ, phần trăm, a comma for the decimal point and dots between thousands, as read in the news | `numbers-time` | Usage (verify) |
 | `long-noun-phrases` | grammar | Reading the long noun phrases of news and reports from the head noun outwards | `relative-clauses-ma`, `nominalisers` | TH [I] |
 | `cleft-and-emphasis` | grammar | chính ... là and là ... mà for focus, and sarcastic emphatic patterns recognised | `emphasis-chinh-ngay-ca`, `topic-thi` | TH [I] |
@@ -421,7 +464,7 @@ Can-dos: `cando.b2.*` (`can-do.md` §1, B2).
 | `verb-noun-collocations` | phrasing | Fixed verb and noun pairs of formal Vietnamese | `nominalisers` | CEFR |
 | `professional-writing-register` | register | Reports, minutes and work emails in formal Vietnamese | `formal-register`, `nominalisers` | CEFR |
 | `colloquial-and-youth-speech` | register | Youth and street words, mixed English and online slang, and when they fit | `informal-messages`, `discourse-particles` | Usage [I] |
-| `southern-speech-in-media` | register | Saigon speech in films, vlogs and comedy: vocabulary, particles and pronouns, followed at normal speed | `northern-southern-vocabulary`, `connected-speech-reductions` | Usage [I] |
+| `southern-speech-in-media` | register | Saigon speech in films, vlogs and comedy: vocabulary, particles and pronouns (tui for tôi), followed at normal speed | `northern-southern-vocabulary` | Usage [I] |
 | `counterfactuals-gia-ma-le-ra` | grammar | giá mà and giá như for if only, nếu ... thì đã for what would have happened, lẽ ra and đáng lẽ for should have, and suýt for nearly | `if-neu-thi`, `hopes-plans-ambitions` | TH [I]; usage [I] |
 
 **Placement.** B2 is formal and written Vietnamese: nominalisers, the written passive, formal
@@ -445,7 +488,7 @@ Can-dos: `cando.c1.*` (`can-do.md` §1, C1).
 |---|---|---|---|---|
 | `literary-particles-recognition` | grammar | The particles of literature, songs and speeches (chăng, ư, há and others); recognition only | `negation-extended`, `question-particles-extended` | NDH [I] |
 | `legal-and-administrative-formulas` | grammar | The formulas of notices, contracts and regulations | `nominalisers`, `formal-register` | Usage [I] |
-| `ellipsis-in-speech` | grammar | Dropped subjects, objects and pronouns in fast conversation, and how context fills them in | `connected-speech-reductions`, `discourse-particles` | Usage [I] |
+| `ellipsis-in-speech` | grammar | Dropped subjects, objects and pronouns in fast conversation, and how context fills them in | `discourse-particles` | Usage [I] |
 | `academic-lexicon` | vocabulary | The Sino-Vietnamese vocabulary of university and specialist texts | `word-building` | CEFR |
 | `proverbs-and-references` | vocabulary | Proverbs, folk verse and lines of classic poetry quoted in speech and writing | `idioms` | NDH [I] |
 | `synonym-precision` | vocabulary | Choosing between Sino-Vietnamese and native near-synonyms by register and tone | `word-building` | NDH [I] |
@@ -459,7 +502,7 @@ Can-dos: `cando.c1.*` (`can-do.md` §1, C1).
 | `steering-a-discussion` | phrasing | Guiding a group with open questions, summarising and weighing viewpoints | `facilitating-a-discussion` | CEFR |
 | `storytelling-and-anecdote` | phrasing | Telling a story with pace, suspense and a point | `sequencing-a-story` | CEFR |
 | `synthesis-of-sources` | phrasing | Combining several sources into one account | `relaying-detailed-arguments` | CEFR |
-| `wordplay-and-humour` | phrasing | Puns on tones and near-homophones, and syllable-swapping wordplay recognised | `idioms`, `hoi-vs-nga` | NDH [I]; usage [I] |
+| `wordplay-and-humour` | phrasing | Puns on tones and near-homophones, and syllable-swapping wordplay recognised | `idioms` | NDH [I]; usage [I] |
 | `written-cohesion` | phrasing | Cohesion devices for long, well-structured texts | `argument-connectors` | CEFR |
 | `register-switching` | register | Moving between formal, neutral and colloquial Vietnamese as the situation changes | `formal-register`, `colloquial-and-youth-speech` | CEFR |
 | `online-tone-and-register` | register | Adapting tone and register in online exchanges on complex issues | `online-collaboration` | CEFR |
@@ -541,8 +584,10 @@ planning numbers, not research findings.**
   established loans spelt the Vietnamese way are Vietnamese words.
 
 **Frequency resources.** The source table, licences and build order are in `docs/languages/vi.md`
-§2. In short: Vietnamese speech transcripts first (pool captions, Scribe transcripts of radio and
-podcasts), subtitles second, web and news text third, never the ranking source.
+§2, and in `docs/curriculum/notes/vi.md` §4. Source roles, one wording for both files
+(9 December): FrequencyWords is the only licence-cleared list; it is syllable-level and sets
+syllable order; word-level ranks come from segmented pool captions and OPUS text once counted.
+Web and news text are never the ranking source.
 
 ---
 
@@ -550,12 +595,15 @@ podcasts), subtitles second, web and news text third, never the ranking source.
 
 **Tones** (`six-tones`, `tone-marks`, `hoi-vs-nga`, `tones-in-fast-speech`) [I unless marked]:
 - **Hanoi, six tones:** *ngang* (level, no mark), *huyền* (low falling, grave), *sắc* (high
-  rising, acute), *hỏi* (dipping, hook above), *ngã* (rising with a break in the voice, tilde),
+  rising, acute), *hỏi* (in Hanoi mainly low falling, with a final rise mostly in careful or
+  isolated speech; hook above; the scorer accepts both shapes), *ngã* (rising with a break in the voice, tilde),
   *nặng* (low, short, with a tight or creaky ending, dot below) [I; KB].
 - **Voice quality matters,** not only pitch: *ngã* and *nặng* are partly marked by glottalisation
   in Hanoi speech [I; KB]. A scorer that uses pitch alone will misjudge them.
-- **Southern:** *hỏi* and *ngã* are one tone, and *nặng* is not glottalised [I]. Accepted in
-  production; never a target.
+- **Southern:** *hỏi* and *ngã* are one tone, realised as a dipping or rising contour, and *nặng*
+  is not glottalised [I]. Accepted in production; never a target.
+- **Questions without a particle** (`question-intonation`): a raised pitch register and
+  lengthening on the final syllable, over the tones [I]; recognition and feedback only.
 - **Syllables ending in p, t, c or ch** take only *sắc* or *nặng* (`final-consonants`) [I].
 
 **Vowels** (`vowel-letters`, `short-vowels-a-breve-circumflex`, `centring-diphthongs`):
@@ -708,7 +756,9 @@ In rough order of impact:
 11. **What the scorer can do with tones** (§4): pitch plus voice quality versus characters only.
 12. **Vocabulary counting rules** (§3), especially transparent compounds and Northern–Southern
     pairs.
-13. **Every example form** (all [I]) by a native reviewer.
+13. **Every example form** (all [I]). No native reviewer is available for this work and none is
+    promised (AI only); the items above are settled by AI review, corpus evidence and owner
+    decision (`docs/curriculum/reviews/vi.md`).
 
 ---
 
@@ -726,8 +776,9 @@ In rough order of impact:
   such as *bác sĩ* and *tỉ lệ*
   (https://hoatieu.vn/phap-luat/chuan-chinh-ta-tieng-viet-trong-sgk-moi-nhu-the-nao-4479)
   [V, secondary; its own example is inconsistent].
-- **FW:** HermitDave, FrequencyWords, `content/2018/vi/vi_50k.txt`, MIT licence
-  (https://github.com/hermitdave/FrequencyWords). Counts computed on 8 December 2026: 50,000
+- **FW:** HermitDave, FrequencyWords, `content/2018/vi/vi_50k.txt`; content CC BY-SA 4.0, code
+  MIT (https://github.com/hermitdave/FrequencyWords; README "License" section re-read
+  9 December 2026 [V]; corrected from "MIT licence"). Counts computed on 8 December 2026: 50,000
   entries, 2,645 of them not in Unicode NFC (1.35% of tokens), tone-placement pairs as quoted in
   the header [V computed].
 - **Unicode:** Python `unicodedata` (Unicode 14.0) for the decompositions of *ế*, *ặ*, *ờ*, *ữ*
@@ -751,7 +802,7 @@ level, prerequisites, can-do ids, description). Validated with
 `python3 docs/curriculum/validate.py docs/curriculum/vi.md`. The bundle is loaded by language
 code (`lingala-pilot.md` §2.1); it is not appended to the French `ConceptTaxonomy.swift`.
 
-### A1 (57 concepts)
+### A1 (58 concepts)
 
 ```concepts
 no-inflection | Words never change form | grammar | A1 | - | cando.a1.grammar, cando.a1.speaking | No endings for person, number, tense, gender or case; meaning comes from word order, function words and context
@@ -760,23 +811,23 @@ head-first-noun-phrase | Noun first, describer after | grammar | A1 | - | cando.
 copula-la | là between two nouns | grammar | A1 | svo-word-order | cando.a1.grammar, cando.a1.speaking | là links a subject to a noun (name, job, nationality); it is not used before an adjective; không phải là negates it
 adjective-predicates | Adjectives work like verbs | grammar | A1 | svo-word-order | cando.a1.speaking, cando.a1.writing | Adjectives follow the subject directly with no là, with rất before them or lắm and quá after them
 negation-khong | Negation with không | grammar | A1 | copula-la, adjective-predicates | cando.a1.grammar, cando.a1.interaction | không before a verb or adjective; không phải before a noun or to correct someone
-yes-no-questions | Yes/no questions with có ... không | grammar | A1 | negation-khong | cando.a1.interaction, cando.a1.grammar | có ... không and a final không; the tags phải không and đúng không to check a guess; answers with có or không or by repeating the verb, and vâng or dạ for yes to an older person
-question-words | Question words stay in place | grammar | A1 | yes-no-questions | cando.a1.interaction, cando.a1.listening | gì, ai, đâu, nào, mấy, bao nhiêu, tại sao, khi nào and thế nào (Northern) or sao (Southern); the word sits where the answer would go
+yes-no-questions | Yes/no questions with có ... không | grammar | A1 | negation-khong | cando.a1.interaction, cando.a1.grammar | có ... không and a final không; có phải (là) ... không and the tag phải không for là sentences, answered phải or không phải; the tag đúng không to check a guess; answers with có or không or by repeating the verb, and vâng or dạ for yes to an older person
+question-words | Question words stay in place | grammar | A1 | yes-no-questions | cando.a1.interaction, cando.a1.listening | gì, ai, đâu, nào, mấy, bao nhiêu, tại sao and vì sao, bao giờ (Northern, frequent) and khi nào (both regions), and thế nào (Northern) or sao (Southern); the word sits where the answer would go, and bao giờ or khi nào at the start asks about the future, at the end about the past
 roi-and-chua | rồi and chưa: already and not yet | grammar | A1 | yes-no-questions | cando.a1.interaction, cando.a1.speaking | Questions ending in chưa answered with rồi or chưa, as in the everyday have-you-eaten-yet greeting
 personal-reference-kinship | Kinship words as I and you | grammar | A1 | - | cando.a1.grammar, cando.a1.speaking | tôi, mình and bạn, and the kinship words anh, chị, em, cô, chú, bác, ông, bà and cháu used for both I and you, the pair set by age and relation
 plural-cac-nhung | Plural with các and những | grammar | A1 | head-first-noun-phrase | cando.a1.grammar, cando.a1.reading | Nouns do not change for plural; các (all of a known set) and những (a set of) before the noun, and numbers or nhiều for quantity
-classifiers-basic | Counting words: con, cái, chiếc | grammar | A1 | plural-cac-nhung | cando.a1.grammar, cando.a1.vocabulary | Number, classifier, noun; con for animals, cái for most objects, chiếc, người; speech often drops the classifier, which is accepted where natives drop it
+classifiers-basic | Counting words: con, cái, chiếc | grammar | A1 | plural-cac-nhung, numbers-time | cando.a1.grammar, cando.a1.vocabulary | Number, classifier, noun; con for animals, cái for most objects, chiếc, người; speech often drops the classifier, which is accepted where natives drop it
 demonstratives | này, đó, kia and ấy | grammar | A1 | head-first-noun-phrase | cando.a1.grammar, cando.a1.interaction | này, đó (đấy in Northern speech), kia and ấy at the end of the noun phrase, and đây and đó alone for this and that
 possession-cua | Possession with của | grammar | A1 | head-first-noun-phrase, personal-reference-kinship | cando.a1.grammar, cando.a1.speaking | The owner after the thing owned, with của, which is usually left out for family members and close belongings
 time-words-not-tense | Time words instead of tense | grammar | A1 | no-inflection | cando.a1.grammar, cando.a1.speaking | hôm qua, hôm nay, ngày mai, bây giờ, lúc nãy: time comes from context and time words, never from the verb
 aspect-da-dang-se | đã, đang and sẽ | grammar | A1 | time-words-not-tense | cando.a1.grammar, cando.a1.listening | đã (done or past), đang (in progress) and sẽ (future) before the verb, used when the time is not already clear; they are optional, not a tense system
 co-have-and-there-is | có for have and there is | grammar | A1 | svo-word-order | cando.a1.speaking, cando.a1.reading | có for having and for existence, không có for none, and có as the yes word
-modal-verbs | muốn, cần, phải, có thể and được | grammar | A1 | svo-word-order | cando.a1.interaction, cando.a1.speaking | Want, need, must and can before the verb, and được after the verb for being able or allowed
-imperatives-and-invitations | Instructions, đừng and mời | grammar | A1 | personal-reference-kinship | cando.a1.listening, cando.a1.interaction | A bare verb with đi to urge, đừng for don't, hãy on signs and in writing, mời to invite or offer, and cho plus a pronoun for asking for things
+modal-verbs | muốn, cần, phải, có thể and được | grammar | A1 | svo-word-order | cando.a1.interaction, cando.a1.speaking | Want, need, must and can before the verb, biết plus a verb for a learned skill, and được after the verb for being able or allowed
+imperatives-and-invitations | Instructions, đừng and mời | grammar | A1 | personal-reference-kinship | cando.a1.listening, cando.a1.interaction | A bare verb with đi to urge, nào for let's, đừng for don't and cấm on signs, hãy on signs and in writing, mời to invite or offer, and cho plus a pronoun for asking for things
 location-o-and-motion-verbs | ở, đi, đến and về | grammar | A1 | svo-word-order | cando.a1.grammar, cando.a1.mediation | ở for at and to live in; đi, đến or tới, về, ra and vào take the place straight after them with no preposition
 sentence-final-particles-basic | Ending particles: nhé, à and ạ | grammar | A1 | imperatives-and-invitations | cando.a1.speaking, cando.a1.interaction | nhé (Northern) or nha (Southern) to soften a suggestion, à to check a surprise, ạ for respect; learnt in fixed uses first
 everyday-vocab | Everyday words | vocabulary | A1 | - | cando.a1.vocabulary, cando.a1.listening | Core high-frequency words in the order of the spoken frequency list; two-syllable words are learnt and counted as one word
-numbers-time | Numbers, prices and time | vocabulary | A1 | classifiers-basic | cando.a1.listening, cando.a1.mediation | Numbers with mươi, trăm, nghìn (ngàn in the South) and triệu, the changed forms mốt, tư and lăm in compounds; prices in đồng and the spoken k; giờ, phút, rưỡi and kém
+numbers-time | Numbers, prices and time | vocabulary | A1 | - | cando.a1.listening, cando.a1.mediation | Numbers with mươi, trăm, nghìn (ngàn in the South) and triệu, the changed forms mốt, tư and lăm (Northern nhăm accepted) in compounds; prices in đồng and the spoken k; giờ, phút, rưỡi and kém
 family-vocab | Family | vocabulary | A1 | personal-reference-kinship | cando.a1.speaking, cando.a1.vocabulary | Family words, which are also the pronouns; older and younger siblings; father's-side and mother's-side relatives have different words (which ones at A1 is a judgement)
 food-drink-vocab | Food and drink | vocabulary | A1 | - | cando.a1.vocabulary, cando.a1.reading | Dishes, drinks and street-food words as on a menu board, with Northern and Southern names where they differ
 home-vocab | Home | vocabulary | A1 | - | cando.a1.vocabulary | Rooms, furniture and household objects
@@ -785,9 +836,9 @@ body-vocab | Body | vocabulary | A1 | - | cando.a1.vocabulary | Parts of the bod
 clothing-vocab | Clothes | vocabulary | A1 | - | cando.a1.vocabulary | Everyday clothes, with áo dài by name
 weather-vocab | Weather | vocabulary | A1 | - | cando.a1.vocabulary, cando.a1.online | Heat, cold, rain and humidity; four seasons in the North and a wet and a dry season in the South
 places-town-vocab | Places in town | vocabulary | A1 | - | cando.a1.vocabulary, cando.a1.reading | Market, shop, pagoda, school, hospital and bus stop, as on signs
-directions-vocab | Directions | vocabulary | A1 | location-o-and-motion-verbs, imperatives-and-invitations | cando.a1.listening, cando.a1.vocabulary | Left, right, straight on, turn, near and far inside instructions, for example to a motorbike-taxi driver
+directions-vocab | Directions | vocabulary | A1 | location-o-and-motion-verbs, imperatives-and-invitations | cando.a1.listening, cando.a1.vocabulary | Left, right, straight on, turn, and gần and xa for near and far, inside instructions, for example to a motorbike-taxi driver
 jobs-vocab | Jobs | vocabulary | A1 | copula-la | cando.a1.speaking, cando.a1.vocabulary | Common jobs, said with là
-days-months-seasons | Days, months and seasons | vocabulary | A1 | numbers-time | cando.a1.vocabulary, cando.a1.writing | thứ plus a number for weekdays and chủ nhật for Sunday, tháng plus a number for months, dates day-month-year; lunar-calendar words for Tết recognised
+days-months-seasons | Days, months and seasons | vocabulary | A1 | numbers-time | cando.a1.vocabulary, cando.a1.writing | thứ plus a number for weekdays and chủ nhật for Sunday, tháng plus a number for months, with tư for four in thứ tư and tháng tư; dates day-month-year; lunar tháng giêng and tháng chạp and the other Tết words recognised
 common-adjectives | Common adjectives | vocabulary | A1 | adjective-predicates | cando.a1.vocabulary, cando.a1.speaking | Frequent describing words and their opposites
 common-verbs | Common verbs | vocabulary | A1 | svo-word-order | cando.a1.vocabulary | The most frequent verbs from the spoken list
 six-tones | The six tones | pronunciation | A1 | - | cando.a1.phonology, cando.a1.listening | ngang, huyền, sắc, hỏi, ngã and nặng in Hanoi speech (pitch, contour and voice quality); a different tone is a different word, so each word is learnt with its tone from day one
@@ -800,20 +851,21 @@ hanoi-initial-mergers | Hanoi mergers: d, gi, r; s, x; ch, tr | pronunciation | 
 final-consonants | Unreleased finals | pronunciation | A1 | syllable-structure | cando.a1.phonology, cando.a1.listening | Final p, t, c and ch are unreleased, and those syllables take only sắc or nặng; Hanoi final -nh and -ch; lip closure in final -ng and -c after o, ô and u
 alphabet-and-spelling-aloud | Spelling aloud | pronunciation | A1 | vowel-letters, tone-marks | cando.a1.writing, cando.a1.phonology | The 29 letters, and spelling a name aloud with its vowel and tone marks; letter names and the sound-based names used in schools both exist (native check)
 syllable-timed-rhythm | Even, syllable-timed rhythm | pronunciation | A1 | six-tones | cando.a1.phonology | Every syllable is full and keeps its tone; there is no English-style weak vowel, though fast speech shortens grammar words
-introducing-yourself | Introducing yourself | phrasing | A1 | personal-reference-kinship, copula-la, question-words, greetings-politeness, choosing-the-pronoun-pair | cando.a1.speaking, cando.a1.interaction | Name, age (often asked, to choose the pronoun pair), where you are from, where you live, job and languages, and asking others the same
+introducing-yourself | Introducing yourself | phrasing | A1 | personal-reference-kinship, copula-la, greetings-politeness | cando.a1.speaking, cando.a1.interaction | Name, age (often asked, to choose the pronoun pair), where you are from, where you live, job and languages, and asking others the same
 likes-and-dislikes | Likes and dislikes | phrasing | A1 | adjective-predicates, negation-khong | cando.a1.speaking, cando.a1.online | thích, không thích and ghét, and ngon for food
-everyday-transactions | At the market, the stall and the shop | phrasing | A1 | numbers-time, modal-verbs, classifiers-basic | cando.a1.interaction, cando.a1.listening | Ordering, asking prices with bao nhiêu, bargaining politely in a market, paying, and asking to take food away
+everyday-transactions | At the market, the stall and the shop | phrasing | A1 | numbers-time, modal-verbs, classifiers-basic, personal-reference-kinship | cando.a1.interaction, cando.a1.listening | Ordering, asking prices with bao nhiêu, bargaining politely in a market, paying, and asking to take food away
 simple-online-posts | Simple posts and online forms | phrasing | A1 | introducing-yourself, likes-and-dislikes, aspect-da-dang-se | cando.a1.online, cando.a1.writing | Short posts about what you did or liked, reactions, and form fields (full name in family-middle-given order, date of birth, address)
 relaying-simple-information | Passing on simple information | phrasing | A1 | numbers-time, location-o-and-motion-verbs | cando.a1.mediation, cando.a1.reading | Passing on a name, number, price, time or place from a sign, notice or person
-greetings-politeness | Greetings and politeness | register | A1 | - | cando.a1.interaction, cando.a1.listening | xin chào, and chào plus a kinship word; cảm ơn, xin lỗi and không có gì; the have-you-eaten greeting recognised as a greeting
-choosing-the-pronoun-pair | Choosing the pronoun pair | register | A1 | personal-reference-kinship | cando.a1.interaction, cando.a1.writing | anh and em, chị and em, cô and cháu by age; tôi and bạn as safe defaults with peers; tao and mày only between close friends and rude otherwise
+greetings-politeness | Greetings and politeness | register | A1 | personal-reference-kinship | cando.a1.interaction, cando.a1.listening | xin chào, and chào plus a kinship word; cảm ơn, xin lỗi and không có gì; the have-you-eaten greeting recognised as a greeting
+choosing-the-pronoun-pair | Choosing the pronoun pair | register | A1 | personal-reference-kinship | cando.a1.interaction, cando.a1.writing | anh and em, chị and em, cô and cháu by age; tôi and bạn as safe defaults with peers; mình and bạn, and Northern tớ and cậu, between young friends; tao and mày only between close friends and rude otherwise
 respect-markers-a-da-vang | Respect: ạ, dạ, vâng and thưa | register | A1 | greetings-politeness, sentence-final-particles-basic | cando.a1.interaction, cando.a1.speaking | ạ at the end of a sentence to an older person, dạ and vâng for yes (dạ in both North and South), thưa in formal address
 plural-and-third-person-pronouns | We, they, he and she | grammar | A1 | personal-reference-kinship, demonstratives | cando.a1.grammar, cando.a1.speaking | chúng tôi (we, not you) and chúng ta (we, including you), chúng mình, các plus a kinship word for you all, họ for they, a kinship word plus ấy for he or she, and nó for children, animals and things (rude for an adult)
-location-nouns | Place words: trên, dưới, trong | grammar | A1 | location-o-and-motion-verbs, head-first-noun-phrase | cando.a1.grammar, cando.a1.listening | trên, dưới, trong, ngoài, trước, sau, bên cạnh, giữa and gần before the place noun, after ở or a motion verb, for on, under, in, outside, in front of, behind, beside, between and near
-typing-telex-and-vni | Typing Vietnamese: Telex and VNI | pronunciation | A1 | tone-marks, vowel-letters | cando.a1.writing, cando.a1.online | Typing the vowel marks, đ and the five tone marks with the Telex or VNI input method; tone tiles first, free typing from A2
+location-nouns | Place words: trên, dưới, trong | grammar | A1 | location-o-and-motion-verbs, head-first-noun-phrase | cando.a1.grammar, cando.a1.listening | trên, dưới, trong, ngoài, trước, sau, bên cạnh and giữa before the place noun, after ở or a motion verb, for on, under, in, outside, in front of, behind, beside and between, and the bên- and phía- compounds (bên trong, phía trước); near and far are in directions-vocab
+con-as-for-topic-switch | And you? Switching topic with còn | grammar | A1 | personal-reference-kinship, greetings-politeness | cando.a1.interaction, cando.a1.grammar | còn plus a noun or pronoun to switch the topic (and you?, as for ...), còn ... thì for contrast, and cũng as the me-too reply in the greeting exchange
+typing-telex-and-vni | Typing Vietnamese: Telex and VNI | pronunciation | A1 | tone-marks, vowel-letters | cando.a1.writing, cando.a1.online | Typing the vowel marks, đ and the five tone marks with the Telex or VNI input method; at A1 every typed item on both paths offers a mark picker, and free Telex or VNI typing is practised from A2
 ```
 
-### A2 (49 concepts)
+### A2 (52 concepts)
 
 ```concepts
 classifiers-extended | More classifiers | grammar | A2 | classifiers-basic | cando.a2.grammar, cando.a2.vocabulary | quyển (Northern) or cuốn (Southern), tờ, bức, quả (Northern) or trái (Southern), đôi, bộ, cây, căn and ngôi; a classifier alone as the one (cái này, con kia)
@@ -843,7 +895,7 @@ feelings-vocab | Feelings | vocabulary | A2 | adjective-predicates | cando.a2.vo
 nature-and-animals-vocab | Nature and animals | vocabulary | A2 | classifiers-extended | cando.a2.vocabulary, cando.a2.reading | Rivers, rice fields, mountains, the sea, plants and animals with their classifiers
 hoi-vs-nga | hỏi and ngã | pronunciation | A2 | six-tones | cando.a2.phonology, cando.a2.listening | The two tones learners confuse most; distinct in Hanoi (ngã with a break in the voice), merged in Southern speech, where speakers also mix them in spelling; both are graded in writing
 short-vowels-a-breve-circumflex | Short ă and â | pronunciation | A2 | vowel-letters | cando.a2.phonology | ă and â as short partners of a and ơ, and how vowel length interacts with the final consonant
-centring-diphthongs | ia/iê, ua/uô and ưa/ươ | pronunciation | A2 | vowel-letters, tone-marks | cando.a2.phonology, cando.a2.reading | One sound with two spellings, depending on whether a final follows, and where the tone mark goes on each
+centring-diphthongs | ia/iê, ua/uô and ưa/ươ | pronunciation | A2 | vowel-letters, tone-marks | cando.a2.phonology, cando.a2.reading | One sound with two spellings, depending on whether a final follows (iê is written yê at the start of a syllable and after the glide u, and ia as ya after the glide u), and where the tone mark goes on each; after qu and gi the u and i belong to the onset, so the mark goes on the next vowel
 southern-sounds-recognition | Southern speech in listening | pronunciation | A2 | hanoi-initial-mergers, hoi-vs-nga | cando.a2.listening, cando.a2.phonology | Five tones, v and d as y-like sounds, merged finals after some vowels; understood from A2, accepted in production, never required
 tones-in-fast-speech | Tones in fast speech | pronunciation | A2 | six-tones | cando.a2.listening, cando.a2.phonology | Tones in connected speech, shortened grammar words, and pitch on question particles within their own tones
 everyday-connectors | Joining simple sentences | phrasing | A2 | connectors-basic, because-vi-nen | cando.a2.writing, cando.a2.speaking | Joining sentences with và, nhưng, vì, nên and sau đó
@@ -854,23 +906,26 @@ group-task-language | Working on a task together | phrasing | A2 | invitations-a
 telling-what-you-did | Telling what you did | phrasing | A2 | completion-xong-het, experience-and-frequency, connectors-basic | cando.a2.speaking, cando.a2.writing | A short series of past events with đã, rồi, xong and sau đó
 polite-requests | Polite requests | register | A2 | respect-markers-a-da-vang, cho-uses | cando.a2.interaction, cando.a2.writing | làm ơn, cho ... với, nhờ, được không, and softening with nhé and ạ
 informal-messages | Informal messages and chat | register | A2 | choosing-the-pronoun-pair | cando.a2.online, cando.a2.writing | Chat abbreviations and typing without marks, read but not produced in graded writing; emoji and stickers
-northern-southern-vocabulary | Northern and Southern words | register | A2 | food-drink-vocab, southern-sounds-recognition | cando.a2.vocabulary, cando.a2.listening | The frequent pairs (bowl, spoon, pork, corn, fruit, ill, yes); Northern produced, both accepted
+northern-southern-vocabulary | Northern and Southern words | register | A2 | food-drink-vocab | cando.a2.vocabulary, cando.a2.listening | The frequent pairs (bowl, spoon, pork, corn, fruit, ill, yes); Northern produced, both accepted
 calling-people-oi | Calling people with ơi | register | A2 | choosing-the-pronoun-pair | cando.a2.interaction | ơi after a kinship word to call someone (a server, a stall holder, a friend), and kinship words for strangers in shops
-still-no-longer-about-to | Still, no longer and about to | grammar | A2 | aspect-da-dang-se, roi-and-chua | cando.a2.grammar, cando.a2.speaking | vẫn and còn for still, vẫn còn together, nữa for more or again, không ... nữa for no longer, and sắp for about to
+still-no-longer-about-to | Still, no longer and about to | grammar | A2 | aspect-da-dang-se, roi-and-chua | cando.a2.grammar, cando.a2.speaking | vẫn and còn for still, vẫn còn together, nữa for more or again, không ... nữa for no longer, sắp for about to, and định for intend to
 duration-bao-lau | How long: bao lâu | grammar | A2 | numbers-time, time-words-not-tense | cando.a2.grammar, cando.a2.interaction | bao lâu for how long, a length of time after the verb, được for time so far, mất for time taken, and từ ... đến for from ... to
 advice-and-obligation-nen-phai | Should and must: nên and phải | grammar | A2 | modal-verbs | cando.a2.grammar, cando.a2.interaction | nên and không nên for advice, phải and cần phải for obligation, and không cần and không phải for no need
 ordinals-and-fractions | Ordinals and fractions | grammar | A2 | numbers-time | cando.a2.grammar, cando.a2.vocabulary | thứ plus a number for ordinals, with thứ nhất and thứ tư as the special forms; lần thứ for the nth time; nửa, rưỡi and phần for halves and parts
 measure-words-and-containers | Measures and containers | grammar | A2 | classifiers-basic, numbers-time | cando.a2.grammar, cando.a2.interaction | Weights, lengths and containers between the number and the noun, as classifiers are: cân (ký in the South), lạng, chai, cốc (ly in the South), bát (chén in the South), đĩa, gói and hộp
 tet-festivals-and-customs-vocab | Tết, festivals and customs | vocabulary | A2 | days-months-seasons, family-vocab | cando.a2.vocabulary, cando.a2.reading | Tết and the lunar new year, the mid-autumn festival, death anniversaries, lucky money, the ancestors' altar, pagodas and temples, as met in greetings, ads and family talk
+only-chi-thoi | Only: chỉ ... thôi | grammar | A2 | numbers-time, svo-word-order | cando.a2.grammar, cando.a2.interaction | chỉ before the verb or number for only, final thôi for that's all, chỉ ... thôi together, and the contrast with mới for only then
+means-bang-and-about-ve | By, with and about: bằng and về | grammar | A2 | location-o-and-motion-verbs | cando.a2.grammar, cando.a2.speaking | bằng for means, instrument, material and language (by bus, with chopsticks, made of wood, in Vietnamese), kept apart from equality bằng, and về for about after verbs of talking and knowing
+question-intonation | Questions without a particle | pronunciation | A2 | six-tones, yes-no-questions | cando.a2.phonology, cando.a2.listening | Particle-less and echo questions marked by a raised pitch register and lengthening on the final syllable, with the tones kept; recognition and feedback only
 tone-combinations | Tone pairs in two-syllable words | pronunciation | A2 | six-tones, syllable-structure | cando.a2.phonology, cando.a2.listening | The six tones in combination across two-syllable words, drilled as pairs so each tone holds its shape next to another
 wishes-and-congratulations | Wishes and congratulations | phrasing | A2 | tet-festivals-and-customs-vocab, choosing-the-pronoun-pair | cando.a2.interaction, cando.a2.online | chúc and chúc mừng with the right kinship word for Tết, birthdays, weddings, exams, new jobs and recovery, in person and in messages
 interjections-and-backchannels | Reactions and listening sounds | phrasing | A2 | sentence-final-particles-basic, respect-markers-a-da-vang | cando.a2.interaction, cando.a2.listening | ừ, ờ, dạ, ôi, ồ, trời ơi and the short surprised and agreeing replies: which show you are listening, and which are too casual for an older person
 ```
 
-### B1 (41 concepts)
+### B1 (42 concepts)
 
 ```concepts
-topic-thi | Topic and frame with thì | grammar | B1 | if-neu-thi | cando.b1.grammar, cando.b1.speaking | thì after a topic or time phrase to set the frame or a contrast; very frequent in speech
+topic-thi | Topic and frame with thì | grammar | B1 | if-neu-thi, con-as-for-topic-switch | cando.b1.grammar, cando.b1.speaking | thì after a topic or time phrase to set the frame or a contrast; very frequent in speech
 relative-clauses-ma | Relative clauses with mà | grammar | B1 | head-first-noun-phrase, connectors-basic | cando.b1.grammar, cando.b1.writing | Clauses after the noun, joined directly or with mà
 reported-speech | Reporting what people said | grammar | B1 | connectors-basic | cando.b1.grammar, cando.b1.mediation | nói, bảo and hỏi with rằng, là or nothing; no change of time or tense
 concession-tuy-nhung | Although: tuy ... nhưng | grammar | B1 | because-vi-nen | cando.b1.grammar, cando.b1.speaking | tuy, mặc dù and dù paired with nhưng, and dù sao for anyway
@@ -909,17 +964,17 @@ formal-register | Formal register | register | B1 | respect-markers-a-da-vang, p
 code-switching-with-english | Mixing in English | register | B1 | informal-messages | cando.b1.listening, cando.b1.online | When young urban speakers mix English into Vietnamese and when they do not; recognising mixed speech without treating it as wrong
 respect-vocabulary | Words of respect | register | B1 | respect-markers-a-da-vang | cando.b1.interaction, cando.b1.listening | Respectful words for elders and at ceremonies (xin phép, kính, cụ), and the face-saving way to refuse
 indirect-questions | Indirect questions | grammar | B1 | reported-speech, yes-no-questions | cando.b1.grammar, cando.b1.mediation | Questions inside sentences: không biết ... không, hỏi ... có ... không, xem ... không, liệu, and question words kept in place after biết and hỏi
-reduplication-patterns | Reduplication patterns | grammar | B1 | reduplicatives-intro | cando.b1.vocabulary, cando.b1.reading | How full and partial doubled words are built, softening and intensifying patterns, tone matching between the two halves, and sound-and-shape words recognised
-extended-kinship-and-in-laws | Wider family and in-laws | vocabulary | B1 | family-vocab, choosing-the-pronoun-pair | cando.b1.vocabulary, cando.b1.interaction | Father's-side and mother's-side words (nội and ngoại; chú, bác and cô; cậu and dì), in-laws, and birth-order names (cả in the North; Hai, Ba in the South)
+reduplication-patterns | Reduplication patterns | grammar | B1 | reduplicatives-intro | cando.b1.vocabulary, cando.b1.reading | How full and partial doubled words are built, softening and intensifying patterns, tone-register harmony between the two halves (both from ngang, sắc, hỏi or both from huyền, ngã, nặng), and sound-and-shape words recognised
+epistemic-hedges | Maybe, seemingly and probably | grammar | B1 | modal-verbs | cando.b1.grammar, cando.b1.speaking | có lẽ, hình như, chắc, có vẻ and dường như; nghe nói and nghe đâu for hearsay
+extended-kinship-and-in-laws | Wider family and in-laws | vocabulary | B1 | family-vocab, choosing-the-pronoun-pair | cando.b1.vocabulary, cando.b1.interaction | nội and ngoại for the two sides; in Northern usage bác for a parent's older sibling on either side, chú and cô for the father's younger brother and sister, cậu for the mother's (younger) brother and dì for her younger sister, with the Southern system accepted; thím, mợ and dượng for relatives by marriage; in-laws; and birth-order names (cả in the North; Hai, Ba in the South)
 ```
 
-### B2 (30 concepts)
+### B2 (29 concepts)
 
 ```concepts
 nominalisers | Turning words into nouns | grammar | B2 | sino-vietnamese-roots | cando.b2.grammar, cando.b2.reading | sự, việc, cuộc, nỗi, niềm and tính for nouns of action, event, feeling and quality
 passive-agent-do-boi | Written passives with do and bởi | grammar | B2 | passive-duoc-bi | cando.b2.grammar, cando.b2.reading | The doer with do and bởi, and neutral được in news and reports
 formal-clause-linking | Formal linking | grammar | B2 | concession-tuy-nhung, time-clauses | cando.b2.grammar, cando.b2.writing | tuy nhiên, do đó, vì vậy, ngoài ra, bên cạnh đó, nhằm and nhờ
-epistemic-hedges | Maybe, seemingly and probably | grammar | B2 | modal-verbs | cando.b2.grammar, cando.b2.speaking | có lẽ, hình như, chắc, có vẻ and dường như; nghe nói and nghe đâu for hearsay
 large-numbers-and-figures | Large numbers and figures | grammar | B2 | numbers-time | cando.b2.listening, cando.b2.reading | triệu, tỷ and nghìn tỷ, phần trăm, a comma for the decimal point and dots between thousands, as read in the news
 long-noun-phrases | Long noun phrases | grammar | B2 | relative-clauses-ma, nominalisers | cando.b2.reading, cando.b2.grammar | Reading the long noun phrases of news and reports from the head noun outwards
 cleft-and-emphasis | Clefts and emphasis | grammar | B2 | emphasis-chinh-ngay-ca, topic-thi | cando.b2.grammar, cando.b2.speaking | chính ... là and là ... mà for focus, and sarcastic emphatic patterns recognised
@@ -944,7 +999,7 @@ structuring-an-argument | Structuring an argument | phrasing | B2 | argument-con
 verb-noun-collocations | Verb and noun collocations | phrasing | B2 | nominalisers | cando.b2.vocabulary, cando.b2.writing | Fixed verb and noun pairs of formal Vietnamese
 professional-writing-register | Professional writing | register | B2 | formal-register, nominalisers | cando.b2.writing | Reports, minutes and work emails in formal Vietnamese
 colloquial-and-youth-speech | Colloquial and youth speech | register | B2 | informal-messages, discourse-particles | cando.b2.listening, cando.b2.online | Youth and street words, mixed English and online slang, and when they fit
-southern-speech-in-media | Southern speech in films and vlogs | register | B2 | northern-southern-vocabulary, connected-speech-reductions | cando.b2.listening | Saigon speech in films, vlogs and comedy: vocabulary, particles and pronouns, followed at normal speed
+southern-speech-in-media | Southern speech in films and vlogs | register | B2 | northern-southern-vocabulary | cando.b2.listening | Saigon speech in films, vlogs and comedy: vocabulary, particles and pronouns (tui for tôi), followed at normal speed
 counterfactuals-gia-ma-le-ra | Wishes and what should have been | grammar | B2 | if-neu-thi, hopes-plans-ambitions | cando.b2.grammar, cando.b2.speaking | giá mà and giá như for if only, nếu ... thì đã for what would have happened, lẽ ra and đáng lẽ for should have, and suýt for nearly
 ```
 
@@ -953,7 +1008,7 @@ counterfactuals-gia-ma-le-ra | Wishes and what should have been | grammar | B2 |
 ```concepts
 literary-particles-recognition | Literary particles | grammar | C1 | negation-extended, question-particles-extended | cando.c1.reading, cando.c1.listening | The particles of literature, songs and speeches (chăng, ư, há and others); recognition only
 legal-and-administrative-formulas | Legal and administrative formulas | grammar | C1 | nominalisers, formal-register | cando.c1.reading, cando.c1.writing, cando.c1.grammar | The formulas of notices, contracts and regulations
-ellipsis-in-speech | Ellipsis in speech | grammar | C1 | connected-speech-reductions, discourse-particles | cando.c1.listening, cando.c1.interaction, cando.c1.grammar | Dropped subjects, objects and pronouns in fast conversation, and how context fills them in
+ellipsis-in-speech | Ellipsis in speech | grammar | C1 | discourse-particles | cando.c1.listening, cando.c1.interaction, cando.c1.grammar | Dropped subjects, objects and pronouns in fast conversation, and how context fills them in
 academic-lexicon | Academic vocabulary | vocabulary | C1 | word-building | cando.c1.vocabulary, cando.c1.reading | The Sino-Vietnamese vocabulary of university and specialist texts
 proverbs-and-references | Proverbs and references | vocabulary | C1 | idioms | cando.c1.vocabulary, cando.c1.mediation | Proverbs, folk verse and lines of classic poetry quoted in speech and writing
 synonym-precision | Synonym precision | vocabulary | C1 | word-building | cando.c1.vocabulary, cando.c1.writing | Choosing between Sino-Vietnamese and native near-synonyms by register and tone
@@ -967,9 +1022,9 @@ irony-and-understatement | Irony and understatement | phrasing | C1 | cleft-and-
 steering-a-discussion | Steering a discussion | phrasing | C1 | facilitating-a-discussion | cando.c1.mediation | Guiding a group with open questions, summarising and weighing viewpoints
 storytelling-and-anecdote | Storytelling and anecdote | phrasing | C1 | sequencing-a-story | cando.c1.speaking | Telling a story with pace, suspense and a point
 synthesis-of-sources | Synthesis of sources | phrasing | C1 | relaying-detailed-arguments | cando.c1.mediation, cando.c1.writing | Combining several sources into one account
-wordplay-and-humour | Wordplay and humour | phrasing | C1 | idioms, hoi-vs-nga | cando.c1.listening, cando.c1.vocabulary | Puns on tones and near-homophones, and syllable-swapping wordplay recognised
-written-cohesion | Written cohesion | phrasing | C1 | argument-connectors | cando.c1.writing | Cohesion devices for long, well-structured texts
-register-switching | Register switching | register | C1 | formal-register, colloquial-and-youth-speech | cando.c1.interaction, cando.c1.speaking | Moving between formal, neutral and colloquial Vietnamese as the situation changes
+wordplay-and-humour | Wordplay and humour | phrasing | C1 | idioms | cando.c1.listening, cando.c1.vocabulary | Puns on tones and near-homophones, and syllable-swapping wordplay recognised
+written-cohesion | Written cohesion | phrasing | C1 | argument-connectors | cando.c1.writing, cando.c1.grammar | Cohesion devices for long, well-structured texts
+register-switching | Register switching | register | C1 | formal-register, colloquial-and-youth-speech | cando.c1.interaction, cando.c1.speaking, cando.c1.grammar | Moving between formal, neutral and colloquial Vietnamese as the situation changes
 online-tone-and-register | Online tone and register | register | C1 | online-collaboration | cando.c1.online | Adapting tone and register in online exchanges on complex issues
 strong-language-awareness | Strong language awareness | register | C1 | colloquial-and-youth-speech | cando.c1.listening, cando.c1.vocabulary | Recognising swearing and insults and their force; never produced in graded work
 literary-and-journalistic-register | Literary and journalistic register | register | C1 | news-and-media-vocab | cando.c1.reading, cando.c1.writing | The style of literature, essays and the press

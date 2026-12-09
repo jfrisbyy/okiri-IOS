@@ -31,6 +31,13 @@ sentences (`can-do.md` §3).
 renamed; the map now has **210 concepts** (was 197) and passes `validate.py`
 [V computed: `python3 docs/curriculum/validate.py docs/curriculum/ha.md`, 9 Dec 2026].
 
+**Resolver revision (9 Dec 2026, session 8):** after two independent AI reviews
+(`docs/curriculum/reviews/ha.md`), `statives-ha` was re-levelled B1 → A2 (counts now
+53/47/38/31/24/17, 210 concepts, 190 for level-up), about 30 concepts were re-described, five
+were added to the recognition-only list, eight prerequisites were added, and the mastery
+evidence in §2 was restated in `MasteryRule` terms. No id renamed or deleted. `validate.py`
+reports OK [V computed, 9 Dec 2026]. AI only: no native speaker checked any of this.
+
 ---
 
 ## §1 Completeness check
@@ -48,7 +55,7 @@ Checklist from `notes/README.md` §5. "Added" marks a concept added to the map i
 | G5 | Present / non-past | `continuous-aspect`, `habitual-kan`, `aspect-not-tense-ha` | |
 | G6 | Past / perfective | `completive-aspect`, `relative-completive` | |
 | G7 | Future | `future-za`, added: `potential-aspect-ha`, `allative-za-ha` | The potential was the one general TAM set missing from the map. |
-| G8 | Aspect | `continuous-aspect`, `habitual-kan`, `statives-ha`, `pluractional-verbs`, added: `aspectual-auxiliaries-ha` | Perfect-like "already", "ever", "keep on" come from auxiliary verbs; added. |
+| G8 | Aspect | `continuous-aspect`, `habitual-kan`, `statives-ha` (re-levelled to A2), `pluractional-verbs`, added: `aspectual-auxiliaries-ha` | Perfect-like "already", "ever", "keep on" come from auxiliary verbs; added. |
 | G9 | Negation | `negation-ba-ba`, `negation-full-ha`, `negative-subjunctive-kada`, added: `indefinite-pronouns-ha` | Negative pronouns (nobody, nothing) were missing; now in `indefinite-pronouns-ha`. |
 | G10 | Questions | `yes-no-questions-ha`, `question-words-ha`, `question-intonation`, `focus-fronting-ne-ce` | Tag *ko* inside `yes-no-questions-ha`. |
 | G11 | Imperatives, hortatives | `imperative-ha`, `subjunctive-ha`, `negative-subjunctive-kada`, `polite-requests` | |
@@ -64,11 +71,11 @@ Checklist from `notes/README.md` §5. "Added" marks a concept added to the map i
 | G21 | Conditionals | `conditional-idan-in`, `counterfactual-da` | |
 | G22 | Voice and valency | `impersonal-an-ake`, `formal-impersonal-ha`, `verb-grades-full` (causative, grade 7), `reflexive-kai` (*juna*) | No true passive; the impersonal and grade 7 do the work. |
 | G23 | Mood, evidentials | `subjunctive-ha`, `negative-subjunctive-kada`, `discourse-particles-ha` (added; *wai* hearsay) | No grammatical evidential system; *wai* is a reportative particle. |
-| G24 | Non-finite forms | `verbal-nouns-ha`, `statives-ha`, added: `adjectival-participles-ha` | No infinitive; verbal nouns fill that role. Serial verbs: N/A as a system [I]; motion verbs plus subjunctive are covered in `subjunctive-ha`. |
+| G24 | Non-finite forms | `verbal-nouns-ha`, `statives-ha`, added: `adjectival-participles-ha` | No infinitive; verbal nouns fill that role (learnt as words from A1, as a system at B1). Serial verbs: N/A as a system [I]; the motion verb + subjunctive frame (go and buy) is now in the `subjunctive-ha` row and block. |
 | G25 | Information structure | `focus-fronting-ne-ce`, `information-structure-ha`, `topic-and-word-order-ha`, `literary-word-order-ha` | Central to Hausa: focus changes the aspect set. |
 | G26 | Word formation | `word-building`, `reduplication-ha`, `pluractional-verbs`, `verb-grades-full`, added: `person-nouns-dan-ba-ha` | *ɗan*/*'yar*/*'yan* compounds and ethnonyms were missing. |
 | G27 | Discourse particles | added: `discourse-particles-ha`; `spoken-fillers` | |
-| G28 | Ellipsis, cohesion | `reference-tracking-long-text-ha`, `written-cohesion`, `definite-reference-n-r` | |
+| G28 | Ellipsis, cohesion | `reference-tracking-long-text-ha` (re-described: ellipsis), `written-cohesion`, `definite-reference-n-r` | Ellipsis of repeated nouns, verbs and independent pronouns is taught in `reference-tracking-long-text-ha`. |
 | G29 | Honorific morphology | N/A as morphology; respect is lexical and pragmatic: `kin-and-address-terms-ha`, `respect-and-court-register-ha`, `kunya-and-indirectness` | Plural *ku* to elders is (verify) in the map. |
 | G30 | Literary, archaic grammar | `praise-epithet-and-verse-recognition`, `ajami-and-older-texts-recognition`, `literary-word-order-ha`, `fine-aspect-mood-choice-ha` (re-described: rhetorical aspect) | |
 
@@ -76,11 +83,11 @@ Checklist from `notes/README.md` §5. "Added" marks a concept added to the map i
 
 | # | Area | Covered by | Notes |
 |---|---|---|---|
-| P1 | Segments, hard contrasts | `five-vowels-and-length-ha`, `implosives-b-d`, `ejectives-k-ts`, `glottalised-y`, `two-r-sounds-ha`, `diphthongs-ai-au`, added: `palatalised-labialised-consonants-ha` | Rounded and palatal consonants and gemination had no concept. |
+| P1 | Segments, hard contrasts | `five-vowels-and-length-ha`, `implosives-b-d`, `ejectives-k-ts`, `glottalised-y`, `two-r-sounds-ha`, `diphthongs-ai-au`, `alphabet-and-spelling-aloud` (glottal stop), added: `palatalised-labialised-consonants-ha` | Rounded and palatal consonants and gemination had no concept. The glottal stop is now named in `alphabet-and-spelling-aloud`. |
 | P2 | Tone, length | `tone-awareness-ha`, `five-vowels-and-length-ha`, `tone-and-length-in-grammar`, `downdrift-and-tone-in-speech` | |
 | P3 | Connected speech | `connected-speech-ha`, `fast-colloquial-speech-ha` | |
 | P4 | Intonation | `question-intonation`, `focus-prosody-ha`, `expressive-intonation`, `prosody-for-precision` | |
-| P5 | Script–sound mapping | `alphabet-and-spelling-aloud`, `tone-and-length-in-grammar` | Spelling hides tone and length; the sound line is the bridge. |
+| P5 | Script–sound mapping, reading aloud | `alphabet-and-spelling-aloud` (now includes reading short text aloud), `tone-and-length-in-grammar` | Spelling hides tone and length; the sound line is the bridge. Reading aloud is transcript-scored. |
 | P6 | Regional accents | `dialect-accent-recognition-ha`, `regional-accents`, `f-and-p-variation` | |
 | V1 | Shared vocabulary ids | All 103 shared ids of `can-do.md` §2 at default levels [V-doc: map] | |
 | V2 | Lemma targets | Map "Vocabulary targets per level": ~1,000 / 2,000 / 3,000 / 5,000 / 7,000+ / 10,000+ | Planning numbers; §4 below gives rank bands. |
@@ -92,7 +99,7 @@ Checklist from `notes/README.md` §5. "Added" marks a concept added to the map i
 | R4 | Strong language | `strong-language-awareness` | Recognition only. |
 | S1 | Orthography | `alphabet-and-spelling-aloud`, `informal-messages` (plain spellings), map policy on hooks and word division | Latin script; no `script-` track needed. |
 | S2 | Typing and input | added: `typing-hooked-letters-ha` | Filed as grammar, as `el.md` files `script-typing-greek` *(judgement)*. |
-| S3 | Reading aids and fading | Policy, not a concept: the sound line (tone and length marks on cards) from A1, switchable off from B1 [V-doc: map]; taught through `tone-awareness-ha` and `tone-and-length-in-grammar` | Fading schedule is an open question (§5). |
+| S3 | Reading aids and fading | N/A as a separate concept: the only reading aid is the card-level sound line, which is not a skill to master but a display setting (from A1, switchable off from B1 [V-doc: map]); its use is taught inside `tone-awareness-ha` and `tone-and-length-in-grammar` | Fading rule is a policy reference (map "How tone and vowel length are taught"); the default schedule is an open question (§5). |
 
 ### Hausa-specific concepts beyond the checklist
 
@@ -119,21 +126,46 @@ Checklist from `notes/README.md` §5. "Added" marks a concept added to the map i
 ## §2 Grammar and usage notes, per concept
 
 Order: level, then category (grammar, vocabulary, pronunciation, phrasing, register), then map
-order. Mastery evidence, unless a block says otherwise: correct recognition in listening and
-reading items, plus at least one correct productive use (typed or spoken) in a fresh context.
-Recognition-only concepts say so.
+order.
+
+**Mastery evidence** (resolver revision, 9 Dec 2026, in the terms of
+`ios/Okiri/Services/MasteryRule.swift` [V-doc]). Unless a block says otherwise, a concept is
+mastered when its estimate reaches the earn line (`Tuning.masteryEarnThreshold`) with correct
+recognition and correct recall on at least two different days; a grammar concept also needs one
+productive use, either a typed answer or a SceneJudge-passed Talk/Text use (spoken practice
+proves nothing). Recognition-only concepts (map grading note 1, `Concept.productive == false`)
+are mastered on recognition alone, on two days. Lessons and the For you feed both book evidence
+through `AppStore.recordConceptAnswer`. Default evidence where a block names none:
+- **Grammar.** Lesson: cloze or transformation items (recognition, recall) and one typed
+  completion or SceneJudge-passed Text use. Feed: tap-card recall and clip multiple-choice on
+  the form.
+- **Vocabulary.** Lesson: picture or gloss recognition, then typed recall. Feed: tap-card recall
+  on clip words.
+- **Phrasing and register.** Lesson: choose the frame for a situation (recognition), then type
+  it in a guided reply (recall), with a SceneJudge rubric scoring frame and register. Feed: clip
+  comprehension multiple-choice on what the frame does.
+- **Pronunciation** (not counted for level-up, D8): listening discrimination; production scored
+  only where §3 says so.
+
+Conversation, fluency or discussion "ratings" are practice and prove nothing. **Vocabulary
+default:** every "Each entry carries" list includes the sound line, filled only from a verified
+marked source; a topic block with no size target aims at 40–80 lemmas at A1–A2 and 60–120 from
+B1, inside its level's rank band *(judgement)*. **Pronunciation default:** a block with no
+"Minimal-pair families" line has none and is taught by word and phrase.
 
 ### A1
 
 #### `noun-gender-ha` · A1 · grammar
-- **Form:** masculine and feminine in the singular; most nouns in final -a feminine, with
-  exceptions; plurals genderless; feminine derivation with -iya, -uwa, -a [I].
+- **Form:** masculine and feminine in the singular; nearly all feminine singular nouns end in -a,
+  but many masculine nouns do too (*ruwa*, *nama*, *wata*); nouns for males are masculine and
+  for females feminine whatever the ending (*mace*); plurals genderless; feminine derivation
+  with -iya, -uwa, -a [I] (verify).
 - **Meaning and use:** gender drives every agreement the learner produces: *ya*/*ta*, *ne*/*ce*,
-  *na*/*ta*, *wannan* forms; male-referent nouns in -a stay masculine.
+  *na*/*ta*, *wannan* forms.
 - **Typical errors:** en, zh-Hans: ignore agreement; es, pt-BR, fr, hi: transfer their own
-  noun's gender (assignments rarely match).
+  noun's gender; all: treating final -a as proof of feminine.
 - **Teach and test:** teach through agreement, not a noun-ending rule; every noun card carries
-  gender; test by choosing *ya*/*ta* or *ne*/*ce* for a pictured noun, then a free answer.
+  gender; test by choosing *ya*/*ta* or *ne*/*ce* for a pictured noun, then a typed answer.
 
 #### `independent-pronouns-ha` · A1 · grammar
 - **Form:** *ni, kai, ke, shi, ita, mu, ku, su* [V-doc: map].
@@ -146,7 +178,7 @@ Recognition-only concepts say so.
 
 #### `person-aspect-complex` · A1 · grammar
 - **Form:** a pronoun slot before every verb fusing person, gender and aspect; with a noun
-  subject the slot stays [V, secondary: Wikipedia via map].
+  subject the slot stays [V-doc: `docs/curriculum/ha.md`, Wikipedia V secondary 8 Dec].
 - **Meaning and use:** the core of every clause; aspect, not tense, is chosen here.
 - **Typical errors:** en, es, pt-BR, fr: omitting the slot after a noun subject or marking the
   verb instead; zh-Hans: treating the pronoun as optional.
@@ -155,23 +187,26 @@ Recognition-only concepts say so.
 
 #### `completive-aspect` · A1 · grammar
 - **Form:** *na, ka, kin, ya, ta, mun, kun, sun, an* [V-doc: map]; 3sg forms attested
-  [V-att in map].
+  [V-doc: map, V-att FLEURS and BBC Hausa].
 - **Meaning and use:** completed events and reached states (understanding, knowing, tiredness);
   news and posts about what happened.
 - **Typical errors:** en: using it for "I know" type states is correct but feels odd, so
-  learners pick the continuous; all: confusing with subjunctive *ya*/*ta*, identical in spelling.
-- **Teach and test:** contrast with the continuous on timeline visuals; listening items separate
-  completive from subjunctive (`tone-and-length-in-grammar`).
+  learners pick the continuous; all: later confusing it with the subjunctive, which is spelled
+  the same for several persons (taught at A2).
+- **Teach and test:** contrast with the continuous on timeline visuals; typed completion of a
+  "what did you do" post. The completive/subjunctive listening contrast belongs to
+  `tone-and-length-in-grammar` (A2), not to A1 mastery.
 
 #### `continuous-aspect` · A1 · grammar
 - **Form:** *ina, kana, kina, yana, tana, muna, kuna, suna, ana* plus a verbal noun, noun or
   stative [V-doc: map].
 - **Meaning and use:** ongoing and habitual action; also location (`location-with-continuous-ha`)
   and possession with *da* (`have-da`).
-- **Typical errors:** all: putting the plain verb after it instead of the verbal noun
-  (`verbal-nouns-ha`); confusing 1sg *ina* with the question word *ina* (where).
-- **Teach and test:** learn the 20 most frequent verbs with their verbal noun from day one;
-  cloze on the verbal noun; describe a picture.
+- **Typical errors:** all: putting the plain verb after it instead of the verbal noun;
+  confusing 1sg *ina* with the question word *ina* (where).
+- **Teach and test:** at A1 the verbal noun is learnt **as a word** with each verb on
+  `common-verbs` cards (now a prerequisite); the formation patterns are `verbal-nouns-ha` (B1).
+  Cloze on the verbal noun of a known verb; describe a picture.
 
 #### `future-za` · A1 · grammar
 - **Form:** *zan, za ka, za ki, zai, za ta, za mu, za ku, za su, za a*; written joined or split
@@ -183,13 +218,16 @@ Recognition-only concepts say so.
   plan message.
 
 #### `negation-ba-ba` · A1 · grammar
-- **Form:** discontinuous *ba … ba*; fused completive negatives *ban*, *bai*; negative continuous
-  with *ba* plus a special pronoun set; *a'a* for no [V-doc: map; I].
-- **Meaning and use:** the second *ba* closes the negated stretch, usually at clause end.
-- **Typical errors:** en, zh-Hans, hi: omitting the final *ba*; fr: helped by *ne … pas*;
-  all: using the plain continuous pronoun in negation.
+- **Form:** discontinuous *ba … ba*; fused completive negatives *ban*, *bai*; the negative
+  continuous set *ba na, ba ka, ba kya, ba ya, ba ta, ba ma, ba kwa, ba sa, ba a* (2f, 1pl, 2pl
+  spelled differently from the positive set) [I] (verify); *a'a* for no.
+- **Meaning and use:** the second *ba* closes the negated stretch, usually at clause end, **except
+  after the negative continuous and in negative "have", which take no final *ba*** [I].
+- **Typical errors:** en, zh-Hans, hi: omitting the final *ba* where it is needed; all: adding a
+  final *ba* after the negative continuous; using the plain continuous pronoun in negation.
 - **Teach and test:** fr contrast as a hook; recognition of where the second *ba* falls; typed
-  negative answers.
+  negative answers. Grader rule: a final *ba* after the negative continuous is an error; its
+  absence there is not.
 
 #### `stabiliser-ne-ce` · A1 · grammar
 - **Form:** *ne* (masculine, plural), *ce* (feminine), clause-final or after a focused phrase;
@@ -208,29 +246,33 @@ Recognition-only concepts say so.
 - **Teach and test:** market role-play with stock pictures; recognition then free answer.
 
 #### `have-da` · A1 · grammar
-- **Form:** continuous pronoun + *da* ("be with"); negative with the negative continuous + *da*
-  [V-doc: map].
+- **Form:** continuous pronoun + *da* ("be with"); negative *ba* + short pronoun + *da* (*ba ni
+  da*, *ba shi da*) with no final *ba*; a negative-continuous variant also occurs (verify) [I].
 - **Meaning and use:** possession, family, age-like expressions; no verb "have".
 - **Typical errors:** all six have a "have" verb or a dative construction (hi): learners look
-  for a verb.
-- **Teach and test:** chunk first, then substitution; family-description task as evidence.
+  for a verb; all: adding a final *ba* to the negative.
+- **Teach and test:** chunk first, then substitution; typed family description; both negative
+  variants accepted.
 
 #### `yes-no-questions-ha` · A1 · grammar
-- **Form:** statement order, question intonation, optional tag *ko*; answers *i*, *a'a*
-  [V-doc: map].
+- **Form:** statement order, question intonation, *ko* as a tag or at the start; answers *i*,
+  *a'a* [V-doc: map; I].
 - **Meaning and use:** everyday checks and offers.
 - **Typical errors:** fr, es, pt-BR: inversion; en: adding a do-like word; zh-Hans: looking for a
   final particle (only *ko* fits, and not always).
-- **Teach and test:** listening item: statement or question; speaking item scored on transcript
-  only.
+- **Teach and test:** listening item: statement or question; typed question with *ko*; speaking
+  is practice only.
 
 #### `question-words-ha` · A1 · grammar
 - **Form:** *me, wa, ina, yaushe, yaya, nawa, wane/wace/waɗanne*; usually fronted, with *ne*/*ce*
-  and the relative aspect after them [V-doc: map].
-- **Meaning and use:** information questions; triggers the relative sets (A2).
+  [V-doc: map]. Questions about the past use the relative aspect, but at A1 they are learnt as
+  whole chunks.
+- **Meaning and use:** information questions; the set-switch rule after question words is A2
+  (`relative-completive`).
 - **Typical errors:** zh-Hans, hi: leaving the word in place (in-situ); all: *ina* where versus
   1sg *ina*.
-- **Teach and test:** chunked questions first; set-switch after question words saved for A2.
+- **Teach and test:** chunked questions; typed question-word choice; no A1 item tests the
+  relative set.
 
 #### `genitive-linker` · A1 · grammar
 - **Form:** possessed + *na*/*ta* + possessor, usually shortened to -n (masculine, plural) or -r
@@ -241,13 +283,17 @@ Recognition-only concepts say so.
 - **Teach and test:** reading signs and programme titles; build-a-phrase items.
 
 #### `possessive-pronouns-ha` · A1 · grammar
-- **Form:** linker + suffix: -na, -ka, -ki, -sa/-shi, -ta, -mu, -ku, -su; independent
-  possessives *nawa, naka, tawa* (re-described today) [I].
-- **Meaning and use:** my name, my family; "mine" answers. Note *nawa* is also "how much",
+- **Form:** two series by the gender of the thing owned [I] (verify): after masculine and plural
+  nouns -na, -nka, -nki, -nsa, -nta, -nmu, -nku, -nsu; after feminine nouns -ta, -rka, -rki,
+  -rsa, -rta, -rmu, -rku, -rsu. Independent possessives *nawa, naka, tawa* (re-described today).
+- **Meaning and use:** my name, my family; "mine" answers. 1sg -ta (after a feminine noun) and
+  3sg feminine -ta look alike: a listening and reading contrast. *nawa* is also "how much",
   separated by context and tone [I] (verify).
-- **Typical errors:** all: wrong linker gender; es, fr: agreeing with the owner.
-- **Teach and test:** introduction chunk, then family tree items; the independent forms in
-  "whose is it" games.
+- **Typical errors:** the linker agrees with the thing owned (fr, hi transfer helps), the suffix
+  with the owner (en his/her helps); the error is mixing the two, or building 1sg on the -r-
+  series.
+- **Teach and test:** introduction chunk, then family-tree items; typed possessive completions;
+  the independent forms in "whose is it" games.
 
 #### `demonstratives-ha` · A1 · grammar
 - **Form:** *wannan, waɗannan, wancan, waccan*; short *nan*, *can* after a linked noun
@@ -265,11 +311,12 @@ Recognition-only concepts say so.
 - **Teach and test:** both orders in recognition, the after-noun order in production first.
 
 #### `numbers-with-nouns-ha` · A1 · grammar
-- **Form:** noun + number; noun often singular; *guda*; ordinals with linker + number
-  (re-described today) [I].
+- **Form:** noun + number; noun often singular; *guda*; ordinals with linker + number, and
+  "first" with *farko* (*na farko*, *ta farko*) (re-described today) [I].
 - **Meaning and use:** counting, prices, dates; English numbers common in prices
   [V-doc: map].
-- **Typical errors:** all: number-first order; plural noun after the number.
+- **Typical errors:** all: number-first order; plural noun after the number; building "first"
+  from the numeral for one.
 - **Teach and test:** market quantities; dictation of prices in both Hausa and English numbers.
 
 #### `basic-prepositions-ha` · A1 · grammar
@@ -281,13 +328,13 @@ Recognition-only concepts say so.
 - **Teach and test:** picture-placement items; directions role-play.
 
 #### `imperative-ha` · A1 · grammar
-- **Form:** bare verb with the command tone pattern; softer subjunctive with *ka*/*ki*;
-  *kada*/*kar* for don't [V-doc: map].
+- **Form:** bare verb with the command tone pattern; *kada*/*kar* for don't; the softer
+  subjunctive form with *ka*/*ki* recognised as a chunk [V-doc: map].
 - **Meaning and use:** instructions; bare commands sound abrupt to elders (`polite-requests`).
-- **Typical errors:** all: using bare commands to elders; ignoring addressee gender in the
-  subjunctive form.
-- **Teach and test:** the subjunctive form taught as the polite default; tone of the bare form
-  heard only.
+- **Typical errors:** all: using bare commands to elders; ignoring addressee gender.
+- **Teach and test:** A1 mastery evidence is the bare imperative and *kada* in typed items; the
+  polite subjunctive request is recognised at A1 and produced from A2 (`subjunctive-ha`,
+  `polite-requests`); tone of the bare form heard only.
 
 #### `da-and-kuma` · A1 · grammar
 - **Form:** *da* (and, with: nouns), *kuma* (and, also: clauses), *amma*, *ko* [V-doc: map];
@@ -305,13 +352,15 @@ Recognition-only concepts say so.
 
 #### `typing-hooked-letters-ha` · A1 · grammar (added)
 - **Form:** ɓ ɗ ƙ 'y (ƴ in Niger); b' d' k' fallback; iOS Hausa keyboard and the answer-field
-  strip [V-doc: `docs/languages/ha.md` §2.3].
+  strip [V-doc: `docs/languages/ha.md` §2.3]. The same apostrophe serves 'y and the glottal stop
+  inside words (*a'a*, *jami'a*) [I].
 - **Meaning and use:** writing names and messages; plain letters are what most web text uses
   (§3) but Okiri models hooks.
 - **Typical errors:** all: typing plain letters by default; using a curly apostrophe that a
-  tokeniser splits.
-- **Teach and test:** one keyboard tutorial; typed items accept plain letters in chat style and
-  flag them in formal items from B1 (map grading note 2). Not a phonology test.
+  tokeniser splits; dropping the glottal-stop apostrophe.
+- **Teach and test:** one keyboard tutorial; typed items accept plain letters in chat style
+  except for the pinned hook pairs, and flag them in formal items from B1 (map grading note 2).
+  Not a phonology test.
 
 #### `everyday-vocab` · A1 · vocabulary
 - **Scope:** core people, objects and actions; about 300 of the A1 ~1,000-lemma band
@@ -344,8 +393,9 @@ Recognition-only concepts say so.
 
 #### `home-vocab` · A1 · vocabulary
 - **Scope:** house, compound, rooms, furniture, objects.
+- **Size target:** ~60 lemmas *(judgement)*.
 - **Band:** A1.
-- **Each entry carries:** gender, plural.
+- **Each entry carries:** gender, plural, sound line (verified source only).
 - **Teach and test:** room pictures; compound layout as cultural note.
 
 #### `colors-vocab` · A1 · vocabulary
@@ -363,14 +413,16 @@ Recognition-only concepts say so.
 
 #### `clothing-vocab` · A1 · vocabulary
 - **Scope:** everyday and regional garments [V-doc: map].
+- **Size target:** ~50 lemmas *(judgement)*.
 - **Band:** A1–A2.
-- **Each entry carries:** gender, plural; who wears it (cultural note).
+- **Each entry carries:** gender, plural; who wears it (cultural note), sound line (verified source only).
 - **Teach and test:** picture items; describing an outfit.
 
 #### `weather-vocab` · A1 · vocabulary
 - **Scope:** heat, rain, dust, harmattan cold.
+- **Size target:** ~40 lemmas *(judgement)*.
 - **Band:** A1.
-- **Each entry carries:** gender; the season it belongs to.
+- **Each entry carries:** gender; the season it belongs to, sound line (verified source only).
 - **Teach and test:** weather-forecast listening clip.
 
 #### `places-town-vocab` · A1 · vocabulary
@@ -399,9 +451,11 @@ Recognition-only concepts say so.
 - **Teach and test:** calendar items; arranging a meeting.
 
 #### `common-adjectives` · A1 · vocabulary
-- **Scope:** big, small, good, new, old, many; with *mai* alternatives.
-- **Band:** A1.
-- **Each entry carries:** masculine, feminine, plural forms.
+- **Scope:** big, small, good, new, old, many; with *mai* alternatives; *kyau* is an abstract
+  noun (goodness) used with *mai* or *da*, not an adjective [I].
+- **Band:** A1; size target ~25 lemmas *(judgement)*.
+- **Each entry carries:** masculine, feminine, plural forms (or "noun" for *kyau*-type words),
+  sound line (verified source only).
 - **Teach and test:** description items with agreement.
 
 #### `common-verbs` · A1 · vocabulary
@@ -420,7 +474,7 @@ Recognition-only concepts say so.
 - **Teach and test:** listening discrimination; sound line on cards.
 
 #### `tone-awareness-ha` · A1 · pronunciation
-- **Contrast:** high, low, falling; lexical and grammatical; unwritten [V, secondary via map].
+- **Contrast:** high, low, falling; lexical and grammatical; unwritten [V-doc: `docs/curriculum/ha.md`, Wikipedia V secondary 8 Dec].
 - **Scoring:** never scored at launch; pitch contour shown beside the learner's.
 - **Minimal-pair families:** tone-only homographs (the map's *daga* pair); tone of *ne*/*ce*.
 - **Teach and test:** odd-one-out listening; zh-Hans learners warned tone is also grammatical.
@@ -428,13 +482,17 @@ Recognition-only concepts say so.
 #### `implosives-b-d` · A1 · pronunciation
 - **Contrast:** ɓ, ɗ against b, d.
 - **Scoring:** scored (the alignment model writes ɓ ɗ as separate letters; map).
-- **Minimal-pair families:** word-initial ɓ/b and ɗ/d pairs from the verified lexicon.
+- **Minimal-pair families:** pinned plain/hooked pairs *da*/*ɗa* (and, with / son) and
+  *dan*/*ɗan* [I] (verify at a dictionary page); further word-initial pairs from the verified
+  lexicon.
 - **Teach and test:** hi learners: ɗ is not retroflex; mirror and audio; listening first.
 
 #### `ejectives-k-ts` · A1 · pronunciation
 - **Contrast:** ƙ against k; ts against s.
 - **Scoring:** scored as for implosives.
-- **Minimal-pair families:** ƙ/k pairs (the map flags a possible *ƙasa*/*kasa* pair, verify).
+- **Minimal-pair families:** pinned plain/hooked pairs *kasa*/*ƙasa* (fail / land) and
+  *kafa*/*ƙafa* (establish / foot) [I: AI reviewer A, confirmed by the resolver from memory;
+  verify at a dictionary page]; these drive the grading rule in map note 2.
 - **Teach and test:** all six lack ejectives; listening, then production with feedback.
 
 #### `glottalised-y` · A1 · pronunciation
@@ -444,28 +502,38 @@ Recognition-only concepts say so.
 - **Teach and test:** spelling items accept 'y, ’y, ƴ (map).
 
 #### `alphabet-and-spelling-aloud` · A1 · pronunciation
-- **Contrast:** Boko letters and digraphs (sh, ts, fy, gw, kw, ky); letter names.
+- **Contrast:** Boko letters and digraphs (sh, ts, fy, gw, kw, ky); letter names; the apostrophe
+  for the glottal stop inside words (*a'a*), unwritten at word start [I].
 - **Scoring:** transcript-only.
-- **Teach and test:** spell a name aloud; zh-Hans: pinyin letter values mislead (c, ts).
+- **Minimal-pair families:** none as pairs; letter-sound items (hooked against plain letters).
+- **Teach and test:** spell a name aloud; read short written text aloud letter by letter
+  (P5 reading aloud; transcript-scored); zh-Hans: pinyin letter values mislead (c, ts).
 
 #### `question-intonation` · A1 · pronunciation
-- **Contrast:** statement against yes-no question; downdrift suspended, raised end (verify)
-  [V-doc: map].
+- **Contrast:** statement against yes-no question: downdrift suspended, a final high tone
+  raised, and a final low-tone syllable said with a falling contour, so the end sounds
+  high-falling rather than rising [I: Newman 2000 from memory] (verify) [V-doc: map].
 - **Scoring:** transcript-only; question mark in the transcript is not evidence.
-- **Teach and test:** listening: question or statement; imitation with contour display.
+- **Minimal-pair families:** statement/question pairs of the same words, by final tone (high or
+  low).
+- **Teach and test:** listening: question or statement; imitation with a contour display that
+  models the raised high or the falling low, never a generic rise.
 
 #### `introducing-yourself` · A1 · phrasing
 - **Situation:** first meeting after greetings.
-- **Frame by label:** name with *ne*/*ce* or *suna* (name) plus a possessive suffix (verify), origin with
-  *daga*, job, languages.
+- **Frame by label:** name with *ne*/*ce* or *suna* (name) plus a possessive suffix (verify),
+  origin with *daga*, job, languages.
 - **Register boundary:** greet first; titles for elders.
-- **Teach and test:** guided introduction; mastery is an unprompted spoken introduction.
+- **Teach and test:** guided introduction. Lesson evidence: typed introduction scored by a
+  SceneJudge rubric (name, origin, job; frame and register). Feed evidence: clip multiple-choice
+  on who someone is and where they are from.
 
 #### `likes-and-dislikes` · A1 · phrasing
 - **Situation:** food, music, sport preferences.
-- **Frame by label:** continuous + *so*; negative continuous + *so*.
+- **Frame by label:** continuous + *so* as **fixed chunks** at A1 (positive and negative); the
+  *so*/*son* grammar is `want-so` (A2).
 - **Register boundary:** neutral.
-- **Teach and test:** preference survey items; short post.
+- **Teach and test:** preference survey items with the chunks; short typed post.
 
 #### `everyday-transactions` · A1 · phrasing
 - **Situation:** market, shop, keke napep, taxi.
@@ -499,7 +567,9 @@ Recognition-only concepts say so.
 - **Frame by label:** Arabic-origin formulas as fixed chunks.
 - **Register boundary:** understood by all, used by many; never required; respectful handling;
   Christian Hausa speakers use other formulas [I].
-- **Teach and test:** recognition first; productive use optional.
+- **Recognition only** (added to the map's list by the resolver): mastered on recognition on two
+  days; learners may use the formulas, but no item asks for them. Feed evidence: clip
+  multiple-choice on what a formula means.
 
 #### `kin-and-address-terms-ha` · A1 · register
 - **Situation:** addressing people by title or kin term.
@@ -512,13 +582,15 @@ Recognition-only concepts say so.
 - **Situation:** meeting variation from the first feed clip.
 - **Frame by label:** Kano standard taught; Niger and western forms labelled; plain spellings.
 - **Register boundary:** no variety is wrong; the standard is the production model.
-- **Teach and test:** awareness card; recognition item only.
+- **Recognition only** (added to the map's list by the resolver): awareness card, then
+  multiple-choice on labelled clips and plain/hooked spellings.
 
 ### A2
 
 #### `relative-completive` · A2 · grammar
 - **Form:** *na, ka, kika, ya, ta, muka, kuka, suka, aka* [V-doc: map]; *suka*, *aka* attested
-  [V-att in map]; *suka* in the top 60 forms [V computed].
+  [V-doc: map, V-att FLEURS]; *suka* in the top 60 forms [V computed]. 1sg, 2sg m and 3sg are
+  spelled like the general completive and differ by vowel length (short here) [I] (verify).
 - **Meaning and use:** replaces the general completive after question words, focus, relatives
   and in time clauses ("when he came").
 - **Typical errors:** all six: keeping *sun*/*an* after a question word or focus; the error
@@ -539,11 +611,12 @@ Recognition-only concepts say so.
 - **Form:** *in, ka, ki, ya, ta, mu, ku, su, a*; spelled like several completive forms, separated
   by tone and length (verify) [I].
 - **Meaning and use:** after want, ask, permit; hortative let's; after *ya kamata*; polite
-  commands; purpose.
+  commands; purpose; the second verb after a motion verb in the future or a command (go and
+  buy) [I].
 - **Typical errors:** es, fr, pt-BR: expect subjunctive only after "that"; en: uses an infinitive
-  frame.
+  frame; all: completive on the second verb after a future motion verb.
 - **Teach and test:** trigger lists; listening completive/subjunctive pairs
-  (`tone-and-length-in-grammar`); written items accept the shared spelling.
+  (`tone-and-length-in-grammar`, now a prerequisite); written items accept the shared spelling.
 
 #### `habitual-kan` · A2 · grammar
 - **Form:** *nakan, kakan, kikan, yakan, takan, mukan, kukan, sukan, akan* [I].
@@ -551,8 +624,9 @@ Recognition-only concepts say so.
   unverified (map: verify).
 - **Typical errors:** confusion with the preposition *kan* (on), a homograph (*kan* is in the top
   40 forms, mostly as the preposition, [V computed] count only, analysis [I]).
-- **Teach and test:** recognition first; production accepted with the continuous as an
-  alternative.
+- **Teach and test:** recognition first. Productive evidence at A2: one typed habitual form in a
+  routine-description completion (the item names the habitual; elsewhere the continuous is also
+  accepted for meaning).
 
 #### `impersonal-an-ake` · A2 · grammar
 - **Form:** *an, ana, aka, ake, za a, a* [V-doc: map]; *an*, *aka*, *za* in the top 40 forms
@@ -576,7 +650,7 @@ Recognition-only concepts say so.
 - **Teach and test:** request frames (`polite-requests`); recognition of the full set.
 
 #### `noun-plurals-ha` · A2 · grammar
-- **Form:** about 20 plural classes [V, secondary via map]: suffixes, reduplication, internal
+- **Form:** about 20 plural classes [V-doc: `docs/curriculum/ha.md`, Wikipedia V secondary 8 Dec]: suffixes, reduplication, internal
   change.
 - **Meaning and use:** each noun's plural is learnt; high-frequency irregulars first.
 - **Typical errors:** all: adding one suffix to every noun; using the plural after numbers.
@@ -589,8 +663,9 @@ Recognition-only concepts say so.
 - **Meaning and use:** stories and news; "the X (we mentioned)".
 - **Typical errors:** es, fr, pt-BR: over-using it like an article on every noun; en: never
   using it.
-- **Teach and test:** recognition in short texts; production not required before C1
-  (`reference-tracking-long-text-ha`).
+- **Teach and test:** recognition in short texts. Productive evidence at A2: a typed cloze adding
+  -n/-r to a noun that the text has already mentioned (spelling only; tone not tested). Use over
+  long texts is `reference-tracking-long-text-ha` (C1).
 
 #### `focus-fronting-ne-ce` · A2 · grammar
 - **Form:** focused phrase first, optional *ne*/*ce*, relative aspect in the rest [V-doc: map].
@@ -661,11 +736,14 @@ Recognition-only concepts say so.
   marker in stories.
 
 #### `allative-za-ha` · A2 · grammar (added)
-- **Form:** *za* + independent pronoun + place (verify) [I]; distinct from the future pronoun set.
+- **Form:** *za* + short object-type pronoun (*ni, ka, ki, shi, ta, mu, ku, su*) + place; spelled
+  like the future set (*za ka*) and told apart from it by tone [I: Newman 2000, Jaggar 2001 from
+  memory, AI reviewer A and resolver] (verify).
 - **Meaning and use:** where someone is heading; the everyday where-are-you-going exchange.
-- **Typical errors:** all: using the future set plus *je*/*tafi*, which is understood but not
-  idiomatic in the greeting exchange (verify).
-- **Teach and test:** greeting chunk first; recognition beside `future-za`.
+- **Typical errors:** all: using the independent pronoun (*kai*) after *za*; using the future set
+  plus *je*/*tafi*, which is understood but not idiomatic in the greeting exchange (verify).
+- **Teach and test:** greeting chunk first; recognition beside `future-za`; typed answer naming a
+  destination; the future/allative pair is listening-only (`tone-and-length-in-grammar`).
 
 #### `time-frequency-duration-ha` · A2 · grammar (added)
 - **Form:** *sau* + number, *kullum*, *tun*, *har*, duration nouns *shekara*, *wata*, *kwana*,
@@ -690,6 +768,15 @@ Recognition-only concepts say so.
 - **Typical errors:** all: one gloss for every use.
 - **Teach and test:** taught by frame; multiple-choice meaning-in-context; mastery is correct
   interpretation in four frames plus one productive "then" in a story.
+
+#### `statives-ha` · A2 · grammar (re-levelled from B1)
+- **Form:** -e stative forms with continuous pronoun (seated, standing, lying) [V-doc: map];
+  *zaune*, *tsaye*, *kwance* met as words in A1 location talk.
+- **Meaning and use:** positions and resulting states.
+- **Typical errors:** es, pt-BR: *estar* + participle transfer helpful; en: progressive "sitting"
+  translated with the verbal noun.
+- **Teach and test:** picture description of postures; typed completion with the stative.
+  Re-levelled from B1 to A2 by the resolver (review finding A5).
 
 #### `shopping-money-vocab` · A2 · vocabulary
 - **Scope:** quantities, change, bargaining, transfers, POS agents.
@@ -748,26 +835,35 @@ Recognition-only concepts say so.
 - **Teach and test:** sort-by-origin items; recognition only for French loans.
 
 #### `tone-and-length-in-grammar` · A2 · pronunciation
-- **Contrast:** completive/subjunctive pronouns, potential/completive, imperative pattern, linker
-  versus definite -n.
+- **Contrast:** general/relative completive (1sg, 2sg m, 3sg: long against short),
+  completive/subjunctive, completive/potential (tone, not length), future/allative, linker
+  versus definite -n, and the imperative tone pattern [I] (verify each pair).
 - **Scoring:** not scored; listening discrimination only.
-- **Minimal-pair families:** pronoun-set pairs by person (3sg masculine, 3sg feminine, 1pl …).
-- **Teach and test:** paired audio from the same speaker; mastery is 80% discrimination
-  *(judgement)*.
+- **Minimal-pair families:** one family per contrast above, by person (3sg masculine, 3sg
+  feminine, 1sg …), always from the same speaker.
+- **Teach and test:** paired audio; mastery per MasteryRule (earn line, recognition on two
+  days); the grader's "tests the distinction by listening" (map note 3) uses these families.
 
 #### `two-r-sounds-ha` · A2 · pronunciation
-- **Contrast:** flap (retroflex) against rolled r [I].
+- **Contrast:** retroflex flap (the common r of native words) against apical tap or trill [I:
+  Newman 2000 from memory].
 - **Scoring:** recognition only; either accepted.
-- **Teach and test:** es, pt-BR advantage; listening sort.
+- **Minimal-pair families:** few; taught by word.
+- **Teach and test:** es, pt-BR speakers produce the apical r easily, the flap is new; listening
+  sort.
 
 #### `diphthongs-ai-au` · A2 · pronunciation
 - **Contrast:** *ai*, *au* and their monophthong-like Standard realisations (verify).
 - **Scoring:** transcript-only.
+- **Minimal-pair families:** none as pairs; taught by word.
 - **Teach and test:** listening; fr, es speakers over-articulate the diphthong.
 
 #### `f-and-p-variation` · A2 · pronunciation
-- **Contrast:** f realised as bilabial [ɸ], or p or h in some dialects [I].
+- **Contrast:** Standard f often [ɸ], sometimes [p] (free or social variation); western dialects
+  keep f where Standard has h in some words (the word for four); loans vary between f and p
+  [I] (verify).
 - **Scoring:** recognition only; all accepted.
+- **Minimal-pair families:** none; dialect pairs by word.
 - **Teach and test:** dialect-labelled clips.
 
 #### `palatalised-labialised-consonants-ha` · A2 · pronunciation (added)
@@ -800,9 +896,11 @@ Recognition-only concepts say so.
 
 #### `relaying-the-main-point` · A2 · phrasing
 - **Situation:** voice notes, announcements.
-- **Frame by label:** *ce* reporting, connectors.
+- **Frame by label:** the reporting verb *ce* as a **fixed chunk** after the speaker; connectors.
+  The reported-speech system is `reported-speech-ce` (B1).
 - **Register boundary:** neutral.
-- **Teach and test:** listen and summarise in one line.
+- **Teach and test:** listen and summarise in one line; typed summary scored by a SceneJudge
+  rubric (main point present).
 
 #### `group-task-language` · A2 · phrasing
 - **Situation:** dividing a simple task in a group chat.
@@ -812,9 +910,11 @@ Recognition-only concepts say so.
 
 #### `polite-requests` · A2 · register
 - **Situation:** asking favours, ordering, asking directions.
-- **Frame by label:** *don Allah* (please), subjunctive request, titles, greeting first.
+- **Frame by label:** *don Allah* (please), subjunctive request (`subjunctive-ha`, now a
+  prerequisite), titles, greeting first.
 - **Register boundary:** bare imperatives to elders or strangers are rude.
-- **Teach and test:** rewrite a bare command politely; mastery is unprompted polite request.
+- **Teach and test:** rewrite a bare command politely; typed polite request scored by SceneJudge
+  for frame and register.
 
 #### `informal-messages` · A2 · register
 - **Situation:** chat, voice notes.
@@ -890,20 +990,18 @@ Recognition-only concepts say so.
   of grades never taught as labels to learners *(judgement)*.
 
 #### `verbal-nouns-ha` · B1 · grammar
-- **Form:** -wa, -arwa, irregular verbal nouns; linked forms before objects [V-doc: map].
+- **Form:** the formation system: -wa, -arwa, irregular verbal nouns; linked forms before objects
+  [V-doc: map].
 - **Meaning and use:** after the continuous, after prepositions, as subjects.
 - **Typical errors:** all: plain verb after the continuous; wrong verbal noun guessed by rule.
-- **Teach and test:** verbal noun on every verb card since A1; recall drill.
-
-#### `statives-ha` · B1 · grammar
-- **Form:** -e stative forms with continuous pronoun (seated, standing, lying) [V-doc: map].
-- **Meaning and use:** positions and resulting states.
-- **Typical errors:** es, pt-BR: *estar* + participle transfer helpful; en: progressive "sitting"
-  translated with the verbal noun.
-- **Teach and test:** picture description of postures.
+- **Teach and test:** the frequent verbal nouns are learnt word by word from A1 on
+  `common-verbs` cards; B1 teaches the patterns and the linked forms; predict-the-pattern items
+  for new verbs.
 
 #### `pluractional-verbs` · B1 · grammar
-- **Form:** partial reduplication of the verb stem [V-doc: map].
+- **Form:** verbs: partial reduplication, the first consonant-vowel-consonant copied, often with a
+  doubled consonant [I]; reduplicated nouns for widespread events (the map's *kashe-kashe* shows
+  the noun pattern) [V-doc: map].
 - **Meaning and use:** repeated actions, many objects or participants.
 - **Typical errors:** reading them as unknown verbs.
 - **Teach and test:** recognition first; produce for 10 frequent verbs.
@@ -922,12 +1020,15 @@ Recognition-only concepts say so.
 - **Teach and test:** choose the natural answer to a context question.
 
 #### `potential-aspect-ha` · B1 · grammar (added)
-- **Form:** potential pronouns with long vowels (*naa, kaa, yaa, taa*, …) [I] (verify); spelled
-  like other sets in Boko.
+- **Form:** *na, ka, kya, ya, ta, ma, kwa, sa, a*, all long with falling tone [I: Newman 2000
+  from memory] (verify). The singular forms are spelled like the completive and differ by tone,
+  not length; *kya*, *ma*, *kwa* and *sa* are distinct in writing (*sa* is also the
+  negative-continuous *sa*).
 - **Meaning and use:** likely or indefinite future, assurances, proverbs [I].
-- **Typical errors:** all: hearing it as the completive; production rare.
-- **Teach and test:** recognition only at B1 via listening pairs; production accepted, never
-  required before C1.
+- **Typical errors:** all: hearing it as the completive; reading *sa* as the negative continuous.
+- **Recognition only** (map list, resolver): mastered on recognition on two days, by listening
+  pairs and reading the distinct plural forms. Production belongs to
+  `fine-aspect-mood-choice-ha` (C2, which now has this as a prerequisite).
 
 #### `aspectual-auxiliaries-ha` · B1 · grammar (added)
 - **Form:** *riga, taɓa, fara, gama, ci gaba da, dinga/ringa, kusa* + verbal noun or verb [I].
@@ -948,8 +1049,11 @@ Recognition-only concepts say so.
   [V computed].
 - **Meaning and use:** stance, insistence, contrast, surprise; *wai* marks hearsay.
 - **Typical errors:** over-use once learnt; ignoring *wai* and reporting hearsay as fact.
-- **Teach and test:** recognition at B1 with clip context; production at B2 in chat;
-  attested-caption examples only.
+- **Teach and test:** recognition of all with clip context (feed: clip multiple-choice on the
+  particle's force). Productive evidence at B1: *dai*, *fa* or *to* in a typed chat reply passed
+  by SceneJudge. The others are produced in `hedging-and-nuance` (B2, *wai*) and
+  `irony-and-understatement` (C1, *fa*, *dai*), which now list this concept as a prerequisite.
+  Attested-caption examples only.
 
 #### `work-and-study-vocab` · B1 · vocabulary
 - **Scope:** workplace, school, Islamic school, university, exams.
@@ -982,11 +1086,13 @@ Recognition-only concepts say so.
 - **Teach and test:** contrast cards; only verified items.
 
 #### `ideophones-and-intensifiers` · B1 · vocabulary
-- **Scope:** adjective-specific ideophones and general intensifiers (*sosai*) [V-doc: map].
-- **Band:** recognition from B1; many are rare individually.
+- **Scope:** adjective-specific ideophones and general intensifiers (*sosai*) [V-doc: map];
+  size target ~10 intensifiers and ~30 ideophones *(judgement)*.
+- **Band:** pinned; many ideophones are rare individually.
 - **Each entry carries:** the word it collocates with; sound line essential (tone and length are
-  part of their effect).
-- **Teach and test:** attested items only; match ideophone to adjective.
+  part of their effect), from a verified source only.
+- **Teach and test:** recall (typed) required for *sosai* and the commonest intensifiers;
+  ideophones are recognised (match ideophone to adjective). Attested items only.
 
 #### `titles-and-emirate-vocab` · B1 · vocabulary
 - **Scope:** *Sarki, Waziri, Galadima, Hakimi, Mai Gari*, Islamic titles [V-doc: map].
@@ -998,18 +1104,22 @@ Recognition-only concepts say so.
 - **Contrast:** pronoun + aspect fusion, word run-together, final vowel shortening in fast
   speech [I].
 - **Scoring:** transcript-only.
+- **Minimal-pair families:** none as word pairs; taught by phrase and clip.
 - **Teach and test:** slow/normal speed pairs; dictation with tolerance for joined spellings.
 
 #### `dialect-accent-recognition-ha` · B1 · pronunciation
 - **Contrast:** Kano, Katsina, Sokoto, Zaria, Niger, L2 Hausa.
 - **Scoring:** recognition only.
+- **Minimal-pair families:** none as word pairs; taught by phrase and clip.
 - **Teach and test:** labelled clips; "which region?" is not tested, understanding is.
 
 #### `spoken-fillers` · B1 · phrasing
 - **Situation:** holding the floor, softening, stalling.
-- **Frame by label:** *to, wato, ai, dai* and similar (attested captions only).
+- **Frame by label:** *to, wato, ai, dai* and similar (attested captions only); builds on
+  `discourse-particles-ha` (now a prerequisite).
 - **Register boundary:** informal speech; sparse in news.
-- **Teach and test:** recognition in clips; light production in speaking tasks.
+- **Teach and test:** recognition in clips; recall by choosing and typing the filler in a guided
+  chat turn.
 
 #### `idioms` · B1 · phrasing
 - **Situation:** everyday fixed expressions.
@@ -1021,7 +1131,9 @@ Recognition-only concepts say so.
 - **Situation:** telling an event or plot.
 - **Frame by label:** completive, *sai* (then), time clauses, relative aspect.
 - **Register boundary:** neutral.
-- **Teach and test:** picture-story retell; mastery is a 6-event spoken story.
+- **Teach and test:** picture-story retell. Lesson evidence: a typed six-event story scored by a
+  SceneJudge rubric (order markers, completive and relative aspect). Feed evidence: clip
+  multiple-choice on event order.
 
 #### `expressing-opinion` · B1 · phrasing
 - **Situation:** giving and supporting a view.
@@ -1081,7 +1193,8 @@ Recognition-only concepts say so.
 - **Situation:** modesty and restraint in family and public life.
 - **Frame by label:** name avoidance for some relatives, indirect refusals (verify details).
 - **Register boundary:** learners recognise indirect "no"; not asked to perform avoidance.
-- **Teach and test:** interpret indirect answers in clips.
+- **Recognition only** (added to the map's list by the resolver): mastered by interpreting
+  indirect answers in clips (multiple-choice), on two days.
 
 #### `formal-letter-conventions-ha` · B1 · register
 - **Situation:** applications, requests, complaints.
@@ -1191,11 +1304,13 @@ Recognition-only concepts say so.
 #### `focus-prosody-ha` · B2 · pronunciation
 - **Contrast:** pitch on focused phrase; list and continuation melodies [V-doc: map].
 - **Scoring:** not scored; contour display.
+- **Minimal-pair families:** none as word pairs; taught by phrase and clip.
 - **Teach and test:** listening: which word is focused.
 
 #### `downdrift-and-tone-in-speech` · B2 · pronunciation
 - **Contrast:** downdrift across a phrase; grammatical tone/length at normal speed.
 - **Scoring:** not scored.
+- **Minimal-pair families:** none as word pairs; taught by phrase and clip.
 - **Teach and test:** normal-speed discrimination of pronoun sets.
 
 #### `argument-connectors` · B2 · phrasing
@@ -1218,9 +1333,11 @@ Recognition-only concepts say so.
 
 #### `hedging-and-nuance` · B2 · phrasing
 - **Situation:** softening claims.
-- **Frame by label:** perhaps, it seems; *wai* hearsay; *kila*/*watakila* type adverbs (verify).
+- **Frame by label:** perhaps, it seems; *wai* hearsay (from `discourse-particles-ha`, now a
+  prerequisite); *kila*/*watakila* type adverbs (verify).
 - **Register boundary:** hedging is expected with elders.
-- **Teach and test:** rewrite a blunt claim.
+- **Teach and test:** rewrite a blunt claim; typed rewrite scored by SceneJudge for hedge and
+  register.
 
 #### `online-collaboration` · B2 · phrasing
 - **Situation:** group work online.
@@ -1281,16 +1398,20 @@ Recognition-only concepts say so.
 - **Situation:** addressing emirs, elders, superiors.
 - **Frame by label:** long-life wish formulas, praise epithets (attested only; the map flags its
   example for verification).
-- **Register boundary:** recognition and limited use; not parodied.
-- **Teach and test:** recognition in drama and news.
+- **Register boundary:** recognised, not parodied; learners may use the formulas.
+- **Recognition only** (added to the map's list by the resolver): recognition in drama and news
+  clips on two days.
 
 ### C1
 
 #### `reference-tracking-long-text-ha` · C1 · grammar
-- **Form:** -n/-r, demonstratives, pronouns across sentences [V-doc: map].
-- **Meaning and use:** clarity in long texts.
-- **Typical errors:** repeating full nouns; ambiguous *shi*/*ta*.
-- **Teach and test:** edit a paragraph for reference.
+- **Form:** -n/-r, demonstratives, pronouns across sentences; ellipsis of repeated nouns, verbs
+  and independent pronouns where context supplies them [V-doc: map; I].
+- **Meaning and use:** clarity and cohesion in long texts (G28).
+- **Typical errors:** repeating full nouns; ambiguous *shi*/*ta*; leaving out what the reader
+  cannot recover.
+- **Teach and test:** edit a paragraph for reference and ellipsis (typed); feed: clip
+  multiple-choice on who or what a pronoun refers to.
 
 #### `literary-word-order-ha` · C1 · grammar
 - **Form:** fronting, inversion in prose, song, oratory [V-doc: map].
@@ -1337,18 +1458,21 @@ Recognition-only concepts say so.
 #### `expressive-intonation` · C1 · pronunciation
 - **Contrast:** surprise, irony, doubt, emphasis; expressive lengthening.
 - **Scoring:** not scored.
+- **Minimal-pair families:** none as word pairs; taught by phrase and clip.
 - **Teach and test:** identify attitude in clips.
 
 #### `fast-colloquial-speech-ha` · C1 · pronunciation
 - **Contrast:** fast, overlapping speech in drama and talk radio.
 - **Scoring:** comprehension only.
+- **Minimal-pair families:** none as word pairs; taught by phrase and clip.
 - **Teach and test:** gist and detail questions at full speed.
 
 #### `debate-and-persuasion` · C1 · phrasing
 - **Situation:** persuading and countering.
 - **Frame by label:** argument connectors, hedges, rhetorical questions.
 - **Register boundary:** respect for seniority.
-- **Teach and test:** debate task.
+- **Teach and test:** typed argument turns in a Talk/Text scene scored by a SceneJudge rubric
+  (claim, counter, connector, register); feed: clip multiple-choice on a speaker's position.
 
 #### `explaining-cultural-references` · C1 · phrasing
 - **Situation:** explaining proverbs, songs, customs to outsiders.
@@ -1360,13 +1484,16 @@ Recognition-only concepts say so.
 - **Situation:** fluent conversation with idioms.
 - **Frame by label:** attested idioms.
 - **Register boundary:** informal to neutral.
-- **Teach and test:** conversation rating.
+- **Teach and test:** SceneJudge criterion "an attested idiom used in a fitting slot" in a
+  Text scene; feed: tap-card recall of idioms met in clips.
 
 #### `irony-and-understatement` · C1 · phrasing
 - **Situation:** indirect criticism.
-- **Frame by label:** understatement, particles (*fa*, *dai*).
+- **Frame by label:** understatement, particles (*fa*, *dai*, from `discourse-particles-ha`, now
+  a prerequisite).
 - **Register boundary:** easily misread; recognition first.
-- **Teach and test:** interpret clips.
+- **Teach and test:** interpret clips (multiple-choice); recall by typing the softened version
+  of a blunt line, scored by SceneJudge.
 
 #### `steering-a-discussion` · C1 · phrasing
 - **Situation:** guiding a group.
@@ -1389,9 +1516,11 @@ Recognition-only concepts say so.
 
 #### `wordplay-and-humour` · C1 · phrasing
 - **Situation:** Kannywood comedy, conversation.
-- **Frame by label:** puns often depend on tone/length homographs.
+- **Frame by label:** puns often depend on tone/length homographs (`tone-and-length-in-grammar`,
+  now a prerequisite).
 - **Register boundary:** some humour is ethnic or religious; recognition only for those.
-- **Teach and test:** explain a joke.
+- **Teach and test:** explain a joke (multiple-choice on the double meaning); recall by choosing
+  the word that makes the pun.
 
 #### `written-cohesion` · C1 · phrasing
 - **Situation:** long written texts.
@@ -1446,10 +1575,12 @@ Recognition-only concepts say so.
   [V-doc: content sources §9].
 
 #### `fine-aspect-mood-choice-ha` · C2 · grammar
-- **Form:** all TAM sets, focus, the rhetorical aspect (recognition; re-described today) [I].
+- **Form:** all TAM sets, focus, the potential (produced here; recognised from B1) and the
+  rhetorical aspect (recognition) [I].
 - **Meaning and use:** exact stance and emphasis.
 - **Typical errors:** near-native slips under pressure.
-- **Teach and test:** contrast sets in nuanced contexts; production under time pressure.
+- **Teach and test:** contrast sets in nuanced contexts; typed production of the potential in an
+  assurance or proverb slot; production under time pressure in Text scenes.
 
 #### `connotation-and-nuance` · C2 · vocabulary
 - **Scope:** social meaning of near-synonyms and loans.
@@ -1466,11 +1597,13 @@ Recognition-only concepts say so.
 #### `prosody-for-precision` · C2 · pronunciation
 - **Contrast:** pitch, length, timing for fine meaning.
 - **Scoring:** not scored.
+- **Minimal-pair families:** none as word pairs; taught by phrase and clip.
 - **Teach and test:** contrastive readings.
 
 #### `regional-accents` · C2 · pronunciation
 - **Contrast:** Kano, Sokoto, Katsina, Zaria, Bauchi, Niger, Ghana zongo, L2.
 - **Scoring:** recognition only.
+- **Minimal-pair families:** none as word pairs; taught by phrase and clip.
 - **Teach and test:** comprehension across accents.
 
 #### `allusion-and-wordplay` · C2 · phrasing
@@ -1483,7 +1616,8 @@ Recognition-only concepts say so.
 - **Situation:** complex group decisions.
 - **Frame by label:** summarising, proposing, conceding.
 - **Register boundary:** seniority norms.
-- **Teach and test:** consensus task.
+- **Teach and test:** multi-party Text scene; SceneJudge rubric scores summary, proposal and
+  concession turns; feed: clip multiple-choice on what was agreed.
 
 #### `explaining-how-a-text-works` · C2 · phrasing
 - **Situation:** slant, register, irony of a text.
@@ -1501,7 +1635,8 @@ Recognition-only concepts say so.
 - **Situation:** reviews, reports, speeches, sermons, lyrics.
 - **Frame by label:** genre markers.
 - **Register boundary:** genre-specific.
-- **Teach and test:** write in a genre.
+- **Teach and test:** typed short text in a named genre scored by a SceneJudge rubric (genre
+  markers present); feed: clip multiple-choice on the genre.
 
 #### `managing-online-friction` · C2 · phrasing
 - **Situation:** calming conflict online.
@@ -1513,13 +1648,15 @@ Recognition-only concepts say so.
 - **Situation:** restructuring around a difficulty.
 - **Frame by label:** *wato*, paraphrase.
 - **Register boundary:** all.
-- **Teach and test:** fluency rating.
+- **Teach and test:** SceneJudge criterion "a repair or paraphrase that keeps the meaning" in a
+  Text scene; feed: clip multiple-choice on what a speaker's repair changed.
 
 #### `social-meaning-of-variation` · C2 · register
 - **Situation:** what accents, mixing, Arabic-heavy speech and slang signal.
 - **Frame by label:** variation awareness.
 - **Register boundary:** no stereotyping in content.
-- **Teach and test:** discussion items.
+- **Teach and test:** clip multiple-choice on what a variety or mix signals in context; typed
+  register choice for a stated audience, scored by SceneJudge.
 
 #### `institutional-and-diplomatic-register` · C2 · register
 - **Situation:** legislative, legal, diplomatic Hausa.
@@ -1540,8 +1677,9 @@ Recognition-only concepts say so.
 All claims [I] unless tagged; the map's "Pronunciation inventory notes" are the base [V-doc].
 
 **Consonants.** Plain stops b d g k (and kw, ky, gw, gy), c and j (palato-alveolar), f (often
-bilabial [ɸ]; p or h in some dialects), s z sh, t, h, m n, l, r (two: a retroflex flap and a
-rolled r), w y. Glottalic set: implosives ɓ ɗ, ejective ƙ (with ƙw, ƙy), ts (ejective,
+bilabial [ɸ], sometimes [p]; western dialects keep f where Standard has h in some words), s z
+sh, t, h, m n, l, r (two: a retroflex flap and an apical tap or trill), w y, and a phonemic
+glottal stop, written with an apostrophe inside words (*a'a*) and unwritten at word start. Glottalic set: implosives ɓ ɗ, ejective ƙ (with ƙw, ƙy), ts (ejective,
 described as [sʼ] or [tsʼ]), glottalised 'y. Palatalisation alternations (s/sh, t/c, z/j, d/j)
 appear before front vowels in plurals, feminines and grade forms. Geminates are contrastive
 and written double (verify).
@@ -1550,8 +1688,9 @@ and written double (verify).
 length carries grammar (pronoun sets, verb grades). Diphthongs ai, au.
 
 **Tone.** High, low, falling (high-low on one syllable); no rising tone in the standard. Lexical
-and grammatical. Downdrift lowers successive highs after a low; a yes-no question suspends it
-and raises the end (verify). The stabiliser *ne*/*ce* has polar tone (opposite to the previous
+and grammatical. Downdrift lowers successive highs after a low; a yes-no question suspends it,
+raises a final high tone and gives a final low-tone syllable a falling contour, so the end
+sounds high-falling, not rising (verify) [I: Newman 2000 from memory]. The stabiliser *ne*/*ce* has polar tone (opposite to the previous
 syllable). **None of this is written in Boko.**
 
 **Hard contrasts per native language.**
@@ -1559,7 +1698,7 @@ syllable). **None of this is written in Boko.**
 | Native | Hardest | Advantage |
 |---|---|---|
 | en | ejectives, implosives, length, tone, flap r | — |
-| es | ejectives, implosives, length, tone | five vowels; tap/trill r |
+| es | ejectives, implosives, length, tone, the retroflex flap | five vowels; the apical tap/trill r |
 | zh-Hans | glottalic consonants, length, grammatical tone; voiced stops | tone awareness |
 | hi | ejectives; ɗ is not retroflex ड; length is familiar but distribution differs | vowel length; breathy/voiced series |
 | pt-BR | vowel reduction and nasal vowels to suppress; glottalics; tone | — |
@@ -1578,19 +1717,23 @@ in **83.5%** of their tokens when families whose plain form is three letters or 
 excluded (221,637 plain against 43,650 hooked), and 90.6% if those short families are
 included; the latter is inflated by homographs such as *da*/*ɗa* [V computed]. Examples:
 *kasar* 6,542 against *ƙasar* 659; *dan* 4,844 against *ɗan* 1,170 [V computed]. Web text is
-therefore worse than FLEURS (56.5% plain, map [M]) and needs the hook restorer before counting.
+therefore worse than FLEURS (56.5% plain [V-doc: map, counted 8 Dec]) and needs the hook restorer before counting.
 
 **ASR and TTS.**
-- ASR: Omnilingual `hau_Latn` writes ɓ ɗ ƙ as separate letters (map [M]); it is the planned
+- ASR: Omnilingual `hau_Latn` writes ɓ ɗ ƙ as separate letters [V-doc: map, counted 8 Dec]; it is the planned
   alignment model; transcripts of plain-spelled captions need restoration.
 - TTS: send standard spelling with hooks; never sound-line marks unless the vendor documents
   them (`docs/languages/ha.md` §2.3 [V-doc]).
 - Neither recognises tone reliably; tone is never scored at launch; length is scored softly on
   authored pairs only (map).
 
+**Segmenter note.** The apostrophe serves both 'y and the glottal stop (*a'a*, *jami'a*); the
+segmenter keeps it as a letter in both cases (§4.3).
+
 **The pronunciation card must show:** standard spelling with hooks; the sound line (grave for
 low, circumflex for falling, macron for long) only for forms from a verified marked source; the
-target pitch contour beside the learner's; a hooked-consonant feedback line (ɓ ɗ ƙ ts 'y)
+target pitch contour beside the learner's (for questions, a raised final high or a falling final
+low, never a generic rise); a hooked-consonant feedback line (ɓ ɗ ƙ ts 'y)
 for all six native languages; a dialect label on any non-Kano reference audio.
 
 ---
@@ -1627,7 +1770,7 @@ for all six native languages; a dialect label on any non-Kano reference audio.
   counts, never the text: no sentence from FineWeb-2 is stored in content or shown to learners.
 - **Why this one** *(judgement)*: it is the largest Hausa corpus whose licence is permissive,
   commercial and verified at the source today; FLEURS (CC BY 4.0) is too small for ranks past
-  ~2,000 (48,365 tokens, map [M]); Leipzig could not be verified; Wiktionary is share-alike and
+  ~2,000 (48,365 tokens [V-doc: map, counted 8 Dec]); Leipzig could not be verified; Wiktionary is share-alike and
   not a frequency source.
 - **Measured today on the test split** [V computed, `python3 -I` over the parquet, NFC,
   lower-cased, letter-run tokens keeping internal apostrophes]: 5,579 documents, 2,420,415
@@ -1644,7 +1787,7 @@ for all six native languages; a dialect label on any non-Kano reference audio.
 
 | Source | Licence status today | Role |
 |---|---|---|
-| FLEURS `ha_ng` transcripts | **CC BY 4.0**, verified: dataset card `license: - cc-by-4.0` and "All datasets are licensed under the Creative Commons license (CC-BY)" [V: https://huggingface.co/datasets/google/fleurs] | Spoken-style cross-check and the A1–A2 sanity list; fallback primary for the top 1,000 if FineWeb-2 is refused by counsel |
+| FLEURS `ha_ng` transcripts | **CC BY 4.0**, verified: dataset card `license: - cc-by-4.0` and "All datasets are licensed under the Creative Commons license (CC-BY)" [V: https://huggingface.co/datasets/google/fleurs] | Spoken-style cross-check and the A1–A2 eligibility filter (§4.5). Too small (48k tokens) to rank 1,000 lemmas: if FineWeb-2 is refused by counsel it can rank only the top ~300, and the rest waits for the pool or Common Voice |
 | Common Voice `ha` | Hugging Face card says datasets are "now exclusively available through Mozilla Data Collective" from October 2025 [V]; licence on the Data Collective **not re-checked today**; brief says CC0 [V-doc] | Sentence counts once the licence is re-checked at the Data Collective |
 | Okiri pool and radio transcripts | Okiri's own counts; storing transcripts needs the terms review in `backend-clip-pool.md` [V-doc via vocabulary plan] | Long-term primary (spoken) |
 | Leipzig Corpora Collection (Hausa) | **Not verified**: download and usage pages returned an anti-bot challenge; not circumvented | Optional cross-check after a manual licence check |
@@ -1685,8 +1828,8 @@ Cumulative lemma targets from the map (planning numbers, not measured):
 
 | Level | Cumulative lemmas | Rank band from the §4.1 list | Adjustments |
 |---|---|---|---|
-| A1 | ~1,000 | 1–1,000 | Pinned: pronoun-aspect forms, particles, greetings, numbers, days, kin and address terms; news-only items (*jiha*, *shugaba* type) capped to recognition until B1 *(judgement)* |
-| A2 | ~2,000 | 1,001–2,000 | FLEURS and pool counts re-weight spoken items upward |
+| A1 | ~1,000 | 1–1,000 | Pinned: pronoun-aspect forms, particles, greetings, numbers, days, kin and address terms. **News filter** *(judgement)*: a FineWeb-2 lemma enters the A1 or A2 band only if it also occurs in FLEURS or Common Voice sentences, or in the first pool batch at ≥ 20 per million words; otherwise it is deferred to B2 news vocabulary (`news-and-media-vocab`) and its slot goes to the next eligible rank |
+| A2 | ~2,000 | 1,001–2,000 | Same news filter; FLEURS and pool counts re-weight spoken items upward |
 | B1 | ~3,000 | 2,001–3,000 | |
 | B2 | ~5,000 | 3,001–5,000 | News and politics items placed here for depth |
 | C1 | ~7,000+ | 5,001–7,000 | Proverbs, song and praise items are item-based, not rank-based |
@@ -1702,7 +1845,9 @@ verified marked source.
   Database Okiri *publicly conveys* go out "only under the terms of this License". So:
   - **Server-only ranks** (Supabase `word_frequency`, clients receive "teach next" lists or
     per-clip band shares): not conveying, by the licence's own definition ("interaction with a
-    user through a computer network"); no obligation beyond good-practice credit.
+    user through a computer network"), so no conveying obligation; **but** the §4.3 notice is
+    still required once a Produced Work (frequency-ordered lessons, teach-next lists) is
+    publicly used: add it to About → Credits (next bullet).
   - **A rank table bundled in the app**: a Derivative Database publicly conveyed; ship that file
     under ODC-By 1.0 with the licence URI and the FineWeb-2 credit, and keep Okiri's glosses in
     a separate file keyed by lemma, as `vocabulary-frequency-plan.md` §1.2 does for Lexique.
@@ -1713,7 +1858,12 @@ verified marked source.
   share-alike (CC BY-SA 4.0) and must stay separate from the rank and gloss files; server-only
   use triggers nothing (vocabulary plan §1.2 reasoning).
 - **Common Crawl terms:** respect third-party copyright in the crawled text: Okiri keeps counts
-  only, never sentences, and does not redistribute the corpus.
+  only, never sentences, and does not redistribute the corpus. ODC-By licenses the database
+  (its §2.2/§2.4 distinction), not the copyright in the crawled pages, which is why Okiri keeps
+  counts only.
+- **The hook restorer** the counts depend on is a tool trained on Hausa Wikipedia (CC BY-SA,
+  brief §2.1). Its outputs (restored spellings that are then counted) are not an adaptation of
+  Wikipedia text, so the rank file carries no share-alike *(inferred; for counsel)*.
 - For counsel: whether ODC-By §4.2a reaches per-clip rank payloads, and whether the Common Crawl
   terms add anything for a counts-only use (open question 2).
 
@@ -1727,13 +1877,16 @@ verified marked source.
 2. **Counsel:** ODC-By §4.2a for a bundled rank table and per-clip payloads; the Common Crawl
    terms for counts-only commercial use; the Common Voice licence at Mozilla Data Collective.
 3. **Verified marked lexicon for the sound line.** Only ~236 of the top 1,000 FLEURS forms have
-   Wiktionary tone/length marks (map [M]). No native speaker is available for this work; the
+   Wiktionary tone/length marks [V-doc: map, counted 8 Dec]. No native speaker is available for this work; the
    map's paid-linguist option is an owner decision, not a promise. Until then, forms without a
    verified source get audio only.
 4. **Unverified grammar claims flagged (verify) above:** polar tone of *ne*/*ce*; the allative
-   frame; the potential set's forms and frequency; the habitual's frequency; the
-   completive/subjunctive tone-length distinction; geminates; participle patterns; question
-   intonation. Each needs a second source (Newman 2000 or Jaggar 2001 read at the page, not from
+   frame (now *za* + short object-type pronoun, per AI reviewer A); the potential set's forms
+   (now the full set with falling tone) and frequency; the habitual's frequency; the
+   completive/subjunctive tone-length distinction; the general/relative completive length pairs;
+   the negative continuous set and negative "have" (no final *ba*); the two possessive suffix
+   series; geminates; participle patterns; question intonation (raised high, falling low); the
+   f/h dialect direction; the hook minimal pairs (*kasa*/*ƙasa*, *kafa*/*ƙafa*). Each needs a second source (Newman 2000 or Jaggar 2001 read at the page, not from
    memory) before content is written on it.
 5. **Sound-line fading (S3):** the map lets learners switch it off from B1; should Okiri fade it
    automatically (e.g. hidden by default from B2) *(judgement)*?
@@ -1743,8 +1896,14 @@ verified marked source.
    prefer pronunciation (outside level-up).
 8. **The curriculum README round-4 table** (`docs/curriculum/README.md`) still shows ha at 197
    (51/40/35/30/24/17); this pass was limited to `ha.md` and `notes/ha.md`, so the index needs
-   the new counts (53/46/39/31/24/17, 210) from whoever owns it.
-9. **News-register skew** of FineWeb-2: confirm the A1 cap on news-only lemmas.
+   the new counts (53/47/38/31/24/17, 210, after the resolver's re-level of `statives-ha`) from
+   whoever owns it.
+9. **News-register skew** of FineWeb-2: confirm the news filter in §4.5 (eligibility through
+   FLEURS, Common Voice or the first pool batch at ≥ 20 per million; threshold *(judgement)*).
+10. **FE-21 recognition-only exemption** (resolver): three grammar concepts now need it
+   (`praise-epithet-and-verse-recognition`, `ajami-and-older-texts-recognition`,
+   `potential-aspect-ha`), and `ConceptTaxonomy.recognitionOnlyIds` must list all 14 ids of the
+   map's grading note 1 when Hausa is wired.
 
 ---
 

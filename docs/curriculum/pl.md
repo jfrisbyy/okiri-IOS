@@ -21,6 +21,22 @@ tag questions *prawda?* and *nie?* (G10), and `numerals-and-case` names the neut
 with numeral subjects of five and more. Totals move from 216 to 225 concepts (203 counted for
 level-up). Still AI-drafted only; no native speaker has reviewed it, and none is promised.
 
+**Resolution (9 Dec 2026, session 8 resolver).** Two independent AI reviews
+(`docs/curriculum/reviews/pl.md`) were resolved here. One re-level: `ordinals-and-dates` moves
+from B1 to A2 (dates are A1–A2 survival content; A1 keeps a date chunk in `days-months-seasons`).
+Nothing renamed or deleted. Corrected: the numeral rule (numbers ending in 2–4 except 12–14 take
+the nominative plural; 5–21, 12–14 and compounds ending in 1 take the genitive), the careful
+stress of the conditional (fourth from the end in *-libyśmy*), the placement of *się*
+(clause-final after the verb is normal), nasal vowels before velars, the virile *-y*, *w* plus the
+object form (fixed chunks only), and the *ź* key. Clause-level Polish examples were replaced by
+labels. `passive-and-impersonal` now proves the impersonal forms and only recognises the *zostać*
+passive, which `passive-participles` produces. Recognition only is declared for
+`strong-language-awareness`, `regions-and-regional-languages` and four regional or fast-speech
+pronunciation concepts. Prerequisites added: `accusative-singular` for `days-months-seasons`,
+`present-conjugation-types` for `pan-pani-formal`; `comparative-superlative` removed from
+`adverbs-from-adjectives`. Promises of native, teacher or community review were removed. Totals
+are unchanged at 225 concepts (203 for level-up); per level now 61/45/45/33/24/17.
+
 **Launch level.** The owner decided on 8 December 2026 that every launch language ships at
 full launch level, with no beta label (`redesign-pass3-notes.md`, "The full launch list").
 Nothing in this map is labelled beta. Routing, sources and the build checklist are in
@@ -32,9 +48,11 @@ Nothing in this map is labelled beta. Routing, sources and the build checklist a
 - **[V-doc]** taken from another Okiri document (the file is named).
 - **[I]** from my own knowledge, not checked here.
 - *(judgement)* marks a placement or design decision that is mine.
-- **Every Polish example form in this file is [I]** and needs native verification. Forms are
-  kept minimal: single words, endings and two- or three-word chunks, used as labels, in line
-  with `can-do.md` §3. Where a form is less certain it is named in "Judgement calls to verify".
+- **Every Polish example form in this file is [I].** No native speaker checks them; the two AI
+  reviewers check them against the reference descriptions, PWN and RJP, and what they cannot
+  settle is logged as open in `docs/curriculum/reviews/pl.md`. Forms are kept minimal: single
+  words, endings and noun or preposition chunks, used as labels, never clauses, in line with
+  `can-do.md` §3. Where a form is less certain it is named in "Judgement calls to verify".
 
 ---
 
@@ -48,9 +66,10 @@ constructions, so one grammar is taught and the spoken layer is added to it from
 
 **The frequency-first rules** *(judgement)*:
 1. **Case forms as chunks before tables.** The forms a learner needs in the first week come as
-   fixed chunks: *nie mam czasu* (genitive of negation), *w domu*, *w pracy*, *w Polsce*
-   (locative), *do domu*, *na pocztę* (direction), *z kolegą*, *ze mną* (instrumental), *jestem
-   studentem* (instrumental after *być*), *pięć złotych* (genitive after numbers), *panie
+   fixed chunks: *nie* with *mieć* or *ma* and the genitive (genitive of negation), *w domu*,
+   *w pracy*, *w Polsce* (locative), *do domu*, *na pocztę* (direction), *z kolegą*, *ze mną*
+   (instrumental), *być* with the instrumental of a job noun, *pięć złotych* (genitive after
+   numbers), *panie
    Tomaszu*, *mamo* (vocative). `case-system-intro` explains why endings change; the full
    singular paradigms come at A2 and the plural paradigms at B1.
 2. **Spoken forms natives produce are taught from A1.** In the open OpenSubtitles frequency list
@@ -58,15 +77,16 @@ constructions, so one grammar is taught and the spoken layer is added to it from
    it) [V computed]: *proszę* ranks 53, *pan* 45, *pani* 73, *panie* (the vocative of *pan*) 118,
    *chcę* 71, *żeby* 77, *dobra* 89, *dzięki* 113, *czemu* 147, *mamo* 283, *tato* 301,
    *chciałbym* 351, *spoko* 1,267. These support *pan*/*pani* address, the vocative,
-   *chciałbym* as a polite chunk and *żeby* clauses earlier than a grammar-first order would put
-   them. `everyday-spoken-forms` (A1) carries *no*, *dobra*, *spoko*, *dzięki*, *czemu* and the
+   *chciałbym* as a polite chunk and the same-subject *żeby* plus infinitive as an A2 chunk
+   (`subordinators-basic`), earlier than a grammar-first order would put it; *żeby* clauses with a
+   different subject stay at B1. `everyday-spoken-forms` (A1) carries *no*, *dobra*, *spoko*, *dzięki*, *czemu* and the
    everyday *e* for final *ę*.
 3. **Everyday pronunciation is the target, not a fault.** Final *ę* said as *e* (*idę*, *się*)
    and the spoken *gdzie* for *where to* are accepted from A1 [I]. Careful-norm forms (the
    antepenultimate stress of *byliśmy*, *dokąd*) are taught for recognition and accepted, never
    required.
 4. **Recognition only:** the moved person endings of casual speech (`mobile-person-endings-recognition`,
-   B1: *gdzieś był* for *gdzie byłeś*), the *-wszy* participle (inside `active-participles`, B2),
+   B1: the ending *-ś* moved onto *gdzie*), the *-wszy* participle (inside `active-participles`, B2),
    the pluperfect and older literary forms (`literary-forms-recognition`, C2), swearing
    (`strong-language-awareness`, C1) and dialects and regional languages
    (`regions-and-regional-languages`, C1).
@@ -95,12 +115,12 @@ when the restoration is unambiguous *(judgement)* (`docs/languages/pl.md` §2.3)
 
 **Reference descriptions used.**
 - **PSO:** the state certificate examinations in Polish as a foreign language, levels A1–C2 for
-  adults [V, via search result: certyfikatpolski.pl], whose requirements are set in the annex to
-  the regulation of 26 February 2016 (Dz.U. 2016 poz. 405) [V, via search result]; contents not
-  read. Placements attributed to PSO are from my knowledge of the certificate tradition [I].
+  adults [I: existence seen in a search snippet for certyfikatpolski.pl, not opened], whose
+  requirements are set in the annex to the regulation of 26 February 2016 (Dz.U. 2016 poz. 405)
+  [I: search snippet only]; contents not read. Placements attributed to PSO are from my knowledge of the certificate tradition [I].
 - **PRG:** Janowska, Lipińska, Rabiej, Seretny, Turek (eds.), *Programy nauczania języka
-  polskiego jako obcego. Poziomy A1–C2* (Kraków; 2011 or 2016, sources disagree) [V exists, via
-  search results; contents not read]. The first check for every placement.
+  polskiego jako obcego. Poziomy A1–C2* (Kraków; 2011 or 2016, sources disagree) [I: existence
+  seen in search snippets; contents not read]. The first check for every placement.
 - **SAD:** Sadowska, *Polish: A Comprehensive Grammar* (Routledge, 2012) [I]; with Swan, *A
   Grammar of Contemporary Polish* [I].
 - **DUN:** Dukiewicz and Sawicka, *Fonetyka i fonologia* (Gramatyka współczesnego języka
@@ -131,13 +151,13 @@ excluded from level-up (owner decision D8 in `curriculum-map.md`).
 
 | | A1 | A2 | B1 | B2 | C1 | C2 | Total |
 |---|---|---|---|---|---|---|---|
-| Grammar | 28 | 23 | 22 | 11 | 3 | 3 | 90 |
+| Grammar | 28 | 24 | 21 | 11 | 3 | 3 | 90 |
 | Vocabulary | 15 | 9 | 6 | 6 | 4 | 2 | 42 |
 | Pronunciation | 10 | 3 | 3 | 2 | 2 | 2 | 22 |
 | Phrasing | 5 | 6 | 12 | 10 | 9 | 7 | 49 |
 | Register | 3 | 3 | 3 | 4 | 6 | 3 | 22 |
-| **All concepts** | 61 | 44 | 46 | 33 | 24 | 17 | 225 |
-| **Counted for level-up** (excluding pronunciation, D8) | 51 | 41 | 43 | 31 | 22 | 15 | 203 |
+| **All concepts** | 61 | 45 | 45 | 33 | 24 | 17 | 225 |
+| **Counted for level-up** (excluding pronunciation, D8) | 51 | 42 | 42 | 31 | 22 | 15 | 203 |
 
 | | A1 | A2 | B1 | B2 | C1 | C2 |
 |---|---|---|---|---|---|---|
@@ -147,7 +167,8 @@ excluded from level-up (owner decision D8 in `curriculum-map.md`).
 
 **Total:** 225 concepts (grammar 90, vocabulary 42,
 pronunciation 22, phrasing 49, register 22);
-203 count for level-up (revision of 9 December 2026: nine added). Of the ids, 103 are the shared ids of `can-do.md` §2 (all of them) and
+203 count for level-up (revision of 9 December 2026: nine added; resolution of the same day:
+`ordinals-and-dates` re-levelled from B1 to A2). Of the ids, 103 are the shared ids of `can-do.md` §2 (all of them) and
 the rest are Polish-specific. Nothing is authored yet.
 
 **Why the shape differs.** Polish front-loads case morphology as Czech and German do: A1
@@ -192,13 +213,13 @@ Can-dos: `cando.a1.*` (`can-do.md` §1, A1).
 | `no-articles` | grammar | Polish has no articles; word order and ten, ta, to do some of the work of the | `noun-gender-and-endings` | SAD [I] |
 | `personal-pronouns-and-drop` | grammar | ja, ty, on, ona, ono, my, wy, oni, one; the verb ending already shows the person, so pronouns appear only for emphasis | `noun-gender-and-endings` | PSO A1 [I] |
 | `byc-present` | grammar | jestem, jesteś, jest, jesteśmy, jesteście, są; nie ma for there is not, as a chunk | `personal-pronouns-and-drop` | PSO A1 [I] |
-| `to-jest-and-instrumental-chunks` | grammar | to jest with the basic form for pointing (to jest Ania) and być with the instrumental for jobs and roles (jestem studentem, jestem nauczycielką), learnt as chunks before the instrumental is taught | `byc-present` | PSO A1 [I]; chunk-first placement *(judgement)* |
+| `to-jest-and-instrumental-chunks` | grammar | to jest with the basic form for pointing, and być with the instrumental of a job or role noun (-em, -ą), learnt as chunks before the instrumental is taught | `byc-present` | PSO A1 [I]; chunk-first placement *(judgement)* |
 | `present-conjugation-types` | grammar | The -m, -sz type (mam, czytam), the -ę, -isz or -ysz type (mówię, robię) and the -ę, -esz type (piszę, idę, pracuję), each learnt from its first- and second-person forms | `byc-present` | PSO A1 [I]; SAD [I] |
 | `negation-nie-and-double` | grammar | nie before the verb, written apart from it, and double negation with nikt, nic, nigdy, nigdzie | `present-conjugation-types` | PSO A1 [I] |
 | `case-system-intro` | grammar | Why endings change, which question each case answers (kto, co, kogo, czego, komu, z kim, o czym), and the promise that chunks come before tables | `noun-gender-and-endings` | launch-languages.md §3 (planning id) [V-doc]; *(judgement)* |
 | `nominative-plural-basic` | grammar | The frequent non-personal plural endings (-y, -i, -e, -a) and the irregular ludzie and dzieci; the plural for groups of men comes at A2 | `noun-gender-and-endings` | PSO A1 [I] |
-| `accusative-singular` | grammar | Direct objects: -a becomes -ę for feminines, masculine people and animals take -a (mam brata), things and neuters do not change; after mieć, lubić, chcieć, kupić | `case-system-intro` | PSO A1 [I]; SAD [I] |
-| `genitive-of-negation` | grammar | A negated verb takes its object in the genitive, met first as chunks (nie mam czasu, nie ma problemu, nie ma go) | `negation-nie-and-double`, `accusative-singular` | PSO A1 [I]; chunk-first placement *(judgement)* |
+| `accusative-singular` | grammar | Direct objects: -a becomes -ę for feminines, masculine people and animals take -a (brat, brata), things and neuters do not change; after mieć, lubić, chcieć, kupić | `case-system-intro` | PSO A1 [I]; SAD [I] |
+| `genitive-of-negation` | grammar | A negated verb takes its object in the genitive, met first as chunks: nie with mieć, and nie ma for there is not, with a genitive noun or go | `negation-nie-and-double`, `accusative-singular` | PSO A1 [I]; chunk-first placement *(judgement)* |
 | `adjective-agreement-basic` | grammar | -y or -i, -a and -e in the basic and object forms of the singular (dobry, dobra, dobre; dobrą kawę) | `accusative-singular` | PSO A1 [I] |
 | `possessives-moj-twoj` | grammar | mój, twój, jego, jej, nasz, wasz, ich in the basic and object forms | `adjective-agreement-basic` | PSO A1 [I] |
 | `demonstratives-ten-ta-to` | grammar | ten, ta, to for this, that and often the; tamten for that one; to jest for this is | `no-articles` | SAD [I] |
@@ -206,48 +227,48 @@ Can-dos: `cando.a1.*` (`can-do.md` §1, A1).
 | `question-words` | grammar | co, kto, gdzie, skąd, dokąd (often gdzie in speech), kiedy, jak, ile, dlaczego and the spoken czemu, który, jaki, czyj | `yes-no-questions-czy` | PSO A1 [I] |
 | `locative-basic` | grammar | w or na with the locative for where something is, learnt as chunks (w domu, w pracy, w Polsce, na poczcie, na uczelni), and which places take na | `case-system-intro` | PSO A1 [I]; chunk-first placement *(judgement)* |
 | `motion-to-places` | grammar | do with the genitive and na with the object form for going somewhere, as chunks (do domu, do pracy, na pocztę) | `locative-basic` | PSO A1 [I]; chunk-first placement *(judgement)* |
-| `genitive-after-quantities` | grammar | ile, dużo, mało, trochę and numbers from five with the genitive, as chunks (pięć złotych, dużo ludzi) before the genitive is taught | `nominative-plural-basic`, `case-system-intro` | PSO A1 [I] |
+| `genitive-after-quantities` | grammar | ile, dużo, mało, trochę and numbers from five with the genitive, as chunks (pięć złotych, dużo ludzi); 22 to 24 and the like keep the plural (the złote type) before the genitive is taught | `nominative-plural-basic`, `case-system-intro` | PSO A1 [I] |
 | `instrumental-z` | grammar | z with the instrumental for with (z kolegą, z mlekiem) and the frequent ze mną and z tobą | `case-system-intro` | PSO A1 [I] |
 | `vocative-in-address` | grammar | The vocative in the address forms heard daily (panie Tomaszu, pani Aniu, mamo, Kasiu); the basic form of a first name in casual address accepted | `case-system-intro` | PSO A1 [I]; OpenSubtitles ranks [V computed] |
 | `modal-verbs` | grammar | chcieć, móc, musieć, mieć for be supposed to, and the impersonal trzeba and można, with the infinitive | `present-conjugation-types` | PSO A1 [I] |
 | `lubic-and-podobac-sie` | grammar | lubić for liking, podobać się with mi for liking how something looks, smakować for food | `modal-verbs` | PSO A1 [I] |
-| `reflexive-sie` | grammar | Verbs with się (nazywać się, uczyć się, podobać się) and where się sits, usually early and never first in the clause | `present-conjugation-types` | SAD [I] |
+| `reflexive-sie` | grammar | Verbs with się (nazywać się, uczyć się, podobać się) and where się sits: never first, usually next to its verb, before or after it; clause-final after the verb is normal | `present-conjugation-types` | SAD [I] |
 | `past-tense-gender` | grammar | -łem, -łam, -łeś, -łaś, -ł, -ła, -ło: the speaker's gender shows in the first and second person (byłem, byłam) | `byc-present` | launch-languages.md §3 (planning id) [V-doc]; PSO A1 [I] |
 | `imperative-basic` | grammar | The imperatives of service and instructions (chodź, zobacz, poczekaj), proszę with an infinitive, and niech pan or niech pani for polite commands | `present-conjugation-types` | PSO A1 [I] |
 | `motion-verbs-isc-jechac` | grammar | iść on foot and jechać by vehicle, with the future pójdę and pojadę | `present-conjugation-types` | PSO A1 [I]; SAD [I] |
 | `conjunctions-i-a-ale` | grammar | Joining with i, a, ale, albo and lub; a as the light contrast (a ty?); też and także for also | — | PSO A1 [I] |
 | `everyday-vocab` | vocabulary | Core words for people, things and daily life, each with its gender | `noun-gender-and-endings` | Frequency list |
-| `numbers-time` | vocabulary | Numbers, dwa and dwie, złoty, złote and złotych, mam ... lat for age, and clock times as chunks (o piątej) | `genitive-after-quantities` | PSO A1 [I] |
+| `numbers-time` | vocabulary | Numbers, dwa and dwie, złoty, złote and złotych, mieć ... lat for age, and clock times as chunks (o with the ordinal: o piątej), the ordinal taught at A2 | `genitive-after-quantities` | PSO A1 [I] |
 | `family-vocab` | vocabulary | Family members, with the affectionate forms families use (mama, tata, babcia, dziadek) | `possessives-moj-twoj` | CEFR |
 | `food-drink-vocab` | vocabulary | Foods, drinks and meals as on menus and shopping lists | `accusative-singular` | CEFR |
 | `home-vocab` | vocabulary | Rooms, furniture and household objects | `locative-basic` | CEFR |
 | `colors-vocab` | vocabulary | Basic colours as agreeing adjectives | `adjective-agreement-basic` | CEFR |
 | `body-vocab` | vocabulary | Parts of the body, with the irregular plurals ręce, oczy, uszy | `noun-gender-and-endings` | CEFR; [I] |
 | `clothing-vocab` | vocabulary | Everyday clothes, sizes and colours when shopping | `accusative-singular` | CEFR |
-| `weather-vocab` | vocabulary | Weather words and sentences without a subject (pada, jest zimno, jest ciepło) | — | CEFR; [I] |
+| `weather-vocab` | vocabulary | Weather words and sentences without a subject (pada; zimno and ciepło as predicative adverbs) | — | CEFR; [I] |
 | `places-town-vocab` | vocabulary | Shops, services and places as named on signs, with w or na | `locative-basic` | CEFR |
-| `directions-vocab` | vocabulary | Left, right, straight on and position words inside instructions | `imperative-basic` | CEFR |
+| `directions-vocab` | vocabulary | w lewo, w prawo and prosto for turning and going on (na lewo also for the side something is on), and obok and naprzeciwko as fixed chunks inside instructions; their cases come at A2, and za and przed for location or direction in two-way-prepositions | `imperative-basic` | CEFR |
 | `jobs-vocab` | vocabulary | Job titles with their long-established feminine forms (nauczyciel and nauczycielka) | `noun-gender-and-endings`, `to-jest-and-instrumental-chunks` | CEFR; [I] |
-| `days-months-seasons` | vocabulary | Days, months and seasons, written lower case, w and we with days (we wtorek), and the Slavic month names (styczeń, luty) | `locative-basic` | CEFR; [I] |
+| `days-months-seasons` | vocabulary | Days, months and seasons, written lower case, w and we with the object form for days (we wtorek), the Slavic month names (styczeń, luty), and a date as a fixed chunk (day ordinal in -ego, month in the genitive, the stycznia type) for a birthday and today; ordinals as a system at A2 | `locative-basic`, `accusative-singular` | CEFR; [I] |
 | `common-adjectives` | vocabulary | Frequent adjectives, including fajny | `adjective-agreement-basic` | CEFR |
 | `common-verbs` | vocabulary | The most frequent verbs with their type and aspect partner marked | `present-conjugation-types` | Frequency list |
 | `letter-sound-correspondence` | pronunciation | Spelling matches sound: cz, sz, rz, ch, dz, dż; ó said like u, rz like ż, h like ch; ł said like English w and w like v | — | DUN [I]; PWN [I] |
 | `sibilant-series` | pronunciation | s, sz, ś; z, ż, ź; c, cz, ć; dz, dż, dź: three places of articulation that change words, practised as minimal pairs | `letter-sound-correspondence` | launch-languages.md §3 (planning id) [V-doc]; DUN [I] |
 | `soft-consonants-and-i` | pronunciation | The soft consonants written with an accent before a consonant or at the end, and with a following i before a vowel (ś in coś, si in siostra) | `sibilant-series` | DUN [I] |
 | `y-vs-i-vowel` | pronunciation | y as a vowel of its own, distinct from i (być and bić) | `letter-sound-correspondence` | DUN [I] |
-| `nasal-vowels` | pronunciation | ą and ę as nasal vowels before s, sz, w and similar, as a vowel plus n or m before stops (ręka, kąt), and the ę at the end of a word said as e in everyday speech (idę, się) | `letter-sound-correspondence` | DUN [I]; MAD [I] |
+| `nasal-vowels` | pronunciation | ą and ę as nasal vowels before s, sz, w and similar, as a vowel plus a nasal consonant at the place of the following stop or affricate (m, n, ń or ŋ: ręka, kąt), denasalised before l and ł, and the ę at the end of a word said as e in everyday speech (idę, się) | `letter-sound-correspondence` | DUN [I]; MAD [I] |
 | `penultimate-stress` | pronunciation | Main stress on the second-last syllable, moving when an ending adds a syllable; the careful exceptions are left for A2 | — | DUN [I] |
 | `voicing-assimilation` | pronunciation | Voiced consonants said voiceless at the end of a word and before voiceless ones, and w and rz said voiceless after a voiceless consonant (twój, przy) | `letter-sound-correspondence` | DUN [I] |
 | `alphabet-and-spelling-aloud` | pronunciation | Letter names, the letters with diacritics (ą, ć, ę, ł, ń, ó, ś, ź, ż) spoken, and the symbols needed to spell an email address | `letter-sound-correspondence` | CEFR; [I] |
 | `question-intonation` | pronunciation | A rise at the end of yes/no questions without czy, and a fall in question-word questions | `yes-no-questions-czy`, `penultimate-stress` | DUN [I] |
-| `typing-polish-diacritics` | pronunciation | Typing ą ć ę ł ń ó ś ź ż on the iOS Polish keyboard (long press) and the Polish programmer's layout (right Alt plus the base letter), and when chat without diacritics is accepted | `letter-sound-correspondence`, `alphabet-and-spelling-aloud` | `docs/languages/pl.md` §2.3 [V-doc]; [I]; added 9 Dec 2026 |
+| `typing-polish-diacritics` | pronunciation | Typing ą ć ę ł ń ó ś ź ż on the iOS Polish keyboard (long press) and the Polish programmer's layout (right Alt plus the base letter; ź on right Alt + x), and when chat without diacritics is accepted | `letter-sound-correspondence`, `alphabet-and-spelling-aloud` | `docs/languages/pl.md` §2.3 [V-doc]; [I]; added 9 Dec 2026 |
 | `introducing-yourself` | phrasing | Name, origin, where you live, age, job and languages, and asking the same of others with ty or with pan and pani | `byc-present`, `question-words`, `greetings-politeness`, `pan-pani-formal` | CEFR (as French D3) |
 | `likes-and-dislikes` | phrasing | Saying what you like and dislike with lubić, podobać się and nie lubić | `lubic-and-podobac-sie` | CEFR (as French D3) |
 | `everyday-transactions` | phrasing | Ordering, asking prices, buying and paying, with poproszę, chciałbym or chciałabym as a chunk, and proszę in its several uses | `numbers-time`, `modal-verbs`, `accusative-singular` | CEFR |
 | `simple-online-posts` | phrasing | Short posts about what you did or liked, reacting to posts, and the field labels of Polish forms (imię, nazwisko, data urodzenia) | `introducing-yourself`, `likes-and-dislikes`, `past-tense-gender` | CEFR (as French D9) |
 | `relaying-simple-information` | phrasing | Passing on a name, number, price, time or place from a sign, notice or another person | `numbers-time`, `locative-basic` | CEFR (as French D9) |
 | `greetings-politeness` | register | dzień dobry until evening, dobry wieczór, cześć and hej, do widzenia, na razie and pa, dziękuję and dzięki, proszę, przepraszam | — | CEFR; [I] |
-| `pan-pani-formal` | register | pan, pani and państwo with third-person verbs to strangers, older people and at work (czy pan mówi po angielsku?); ty with friends, family and children; who offers ty first | `personal-pronouns-and-drop` | launch-languages.md §3 (planning id) [V-doc]; PSO A1 [I] |
+| `pan-pani-formal` | register | pan, pani and państwo with third-person verbs to strangers, older people and at work (pan or pani with a 3sg verb); ty with friends, family and children; who offers ty first | `personal-pronouns-and-drop`, `present-conjugation-types` | launch-languages.md §3 (planning id) [V-doc]; PSO A1 [I] |
 | `everyday-spoken-forms` | register | The spoken forms in almost every clip: no and dobra, spoko, dzięki, czemu, gdzie for where to, and the everyday e for final ę; heard from the first week and accepted in casual tasks | `greetings-politeness` | OpenSubtitles ranks [V computed]; [I] |
 
 **Placement.** Six choices are mine *(judgement)*:
@@ -256,13 +277,13 @@ Can-dos: `cando.a1.*` (`can-do.md` §1, A1).
   frequent preposition-plus-case and verb-plus-case chunks before any paradigm, as `de.md` and
   `cs.md` do. `case-system-intro` is a short orientation, not a table.
 - **The genitive of negation at A1** (`genitive-of-negation`): *nie mam* and *nie ma* are among
-  the most frequent chunks in speech [I], and a learner who says *nie mam czas* is understood but
-  sounds wrong in the first conversation.
-- **The instrumental after *być* at A1**: introducing yourself needs *jestem studentem* or
-  *jestem nauczycielką*; it is taught as a chunk, and `instrumental-case-full` (A2) explains it.
+  the most frequent chunks in speech [I], and a learner who keeps the object form after *nie* is
+  understood but sounds wrong in the first conversation.
+- **The instrumental after *być* at A1**: introducing yourself needs *być* with the instrumental
+  of a job noun (*-em*, *-ą*); it is taught as a chunk, and `instrumental-case-full` (A2) explains it.
 - **The vocative at A1** (`vocative-in-address`): *panie* alone ranks 118 in the subtitle list
   [V computed], and address to *pan* with a first name uses it daily. Casual address with the
-  basic form of a first name (*Kasia, chodź!*) is common [I] and accepted.
+  basic form of a first name (*Kasia* for *Kasiu*) is common [I] and accepted.
 - **`pan-pani-formal` at A1**, with third-person verbs: it is the default to any adult stranger,
   so it cannot wait for a formal-register concept.
 - **The past tense with gender at A1** (`past-tense-gender`), for `cando.a1.online`; the
@@ -273,8 +294,8 @@ Can-dos: `cando.a1.*` (`can-do.md` §1, A1).
 
 Can-dos: `cando.a2.*` (`can-do.md` §1, A2).
 
-**Concepts (44)**
-- Grammar (23): `aspect-pairs`, `future-tense`, `genitive-case`, `dative-case`, `locative-case-full`, `consonant-alternations`, `instrumental-case-full`, `pronoun-case-forms`, `virile-plural`, `plural-cases-basic`, `adjective-declension-singular`, `motion-verbs-determinate`, `comparative-superlative`, `dative-experiencer`, `subordinators-basic`, `conditional-polite`, `numerals-and-case`, `time-expressions`, `relative-ktory`, `diminutives`, `imperative-full-and-niech`, `powinien-should`, `adverbs-from-adjectives`.
+**Concepts (45)**
+- Grammar (24): `aspect-pairs`, `future-tense`, `genitive-case`, `dative-case`, `locative-case-full`, `consonant-alternations`, `instrumental-case-full`, `pronoun-case-forms`, `virile-plural`, `plural-cases-basic`, `adjective-declension-singular`, `motion-verbs-determinate`, `comparative-superlative`, `dative-experiencer`, `subordinators-basic`, `conditional-polite`, `numerals-and-case`, `time-expressions`, `relative-ktory`, `diminutives`, `imperative-full-and-niech`, `powinien-should`, `adverbs-from-adjectives`, `ordinals-and-dates`.
 - Vocabulary (9): `shopping-money-vocab`, `travel-transport-vocab`, `health-vocab`, `daily-routine-vocab`, `leisure-sports-vocab`, `describing-people`, `feelings-vocab`, `nature-and-animals-vocab`, `holidays-and-customs-vocab`.
 - Pronunciation (3): `nasal-vowel-variants`, `consonant-clusters`, `stress-exceptions-and-variation`.
 - Phrasing (6): `everyday-connectors`, `invitations-and-arrangements`, `online-transactions`, `relaying-the-main-point`, `group-task-language`, `telling-what-you-did`.
@@ -290,24 +311,25 @@ Can-dos: `cando.a2.*` (`can-do.md` §1, A2).
 | `consonant-alternations` | grammar | The stem changes that come with the -e ending and elsewhere: r and rz, t and ci, k and c, ł and l, a and e, o and ó (siostra and siostrze, ręka and ręce, Kraków and w Krakowie, miasto and w mieście) | `locative-case-full` | SAD [I]; DUN [I] |
 | `instrumental-case-full` | grammar | Singular instrumental -em and -ą after z, przed, za, nad, pod, między, for means (jechać autobusem) and after być | `instrumental-z`, `to-jest-and-instrumental-chunks` | PSO A2 [I] |
 | `pronoun-case-forms` | grammar | Short and long forms (mi and mnie, cię and ciebie, go and jego, mu and jemu) and the n- after prepositions (z nim, do niej, dla niego) | `reflexive-sie`, `dative-case` | PSO A2 [I]; SAD [I] |
-| `virile-plural` | grammar | The masculine personal plural: oni and one, byli and były, adjectives in -i with a stem change (dobrzy, mili), nouns in -i, -y or -owie (studenci, Polacy, panowie) | `nominative-plural-basic`, `past-tense-gender`, `adjective-agreement-basic` | PSO A2 [I]; SAD [I] |
+| `virile-plural` | grammar | The masculine personal plural: oni and one, byli and były, adjectives in -i or -y with a stem change (mili, dobrzy, polscy), nouns in -i, -y or -owie (studenci, Polacy, panowie) | `nominative-plural-basic`, `past-tense-gender`, `adjective-agreement-basic` | PSO A2 [I]; SAD [I] |
 | `plural-cases-basic` | grammar | Plural location, with and for forms in frequent chunks (w sklepach, z dziećmi, dla dzieci) | `nominative-plural-basic` | PSO A2 [I] |
 | `adjective-declension-singular` | grammar | Adjective endings in every singular case, including the surnames in -ski and -ska that decline like adjectives | `adjective-agreement-basic`, `genitive-case` | PSO A2 [I] |
 | `motion-verbs-determinate` | grammar | iść and chodzić, jechać and jeździć, lecieć and latać; prefixed motion verbs (przyjść, wyjść, wejść, pojechać) | `motion-verbs-isc-jechac`, `aspect-pairs` | PSO A2 [I]; SAD [I] |
 | `comparative-superlative` | grammar | -szy and -ejszy, naj- for the superlative, niż and od for than, bardziej and najbardziej, and lepszy, gorszy, większy, mniejszy | `adjective-declension-singular` | PSO A2 [I] |
-| `dative-experiencer` | grammar | Feelings and states with a dative person: jest mi zimno, jest mi przykro, chce mi się, podoba mi się, smakuje mi | `dative-case`, `pronoun-case-forms` | PSO A2 [I] |
-| `subordinators-basic` | grammar | że, bo, ponieważ, kiedy, gdy, jak, jeśli and jeżeli, with the comma before them | `conjunctions-i-a-ale` | PSO A2 [I]; PWN [I] |
+| `dative-experiencer` | grammar | Feelings and states with a dative person: a dative pronoun with a predicative adverb (mi with zimno or przykro), chcieć się, podobać się and smakować | `dative-case`, `pronoun-case-forms` | PSO A2 [I] |
+| `subordinators-basic` | grammar | że, bo, ponieważ, kiedy, gdy, jak, jeśli and jeżeli, with the comma before them, and żeby or aby with an infinitive for purpose with the same subject, as a chunk | `conjunctions-i-a-ale` | PSO A2 [I]; PWN [I] |
 | `conditional-polite` | grammar | chciałbym or chciałabym, mógłby pan, czy mogłaby pani as polite units before the full conditional at B1 | `modal-verbs`, `past-tense-gender` | PSO A2 [I]; OpenSubtitles ranks [V computed] |
-| `numerals-and-case` | grammar | One agrees; two to four take the plural; five and up take the genitive, with a neuter singular verb when the numeral is the subject; dwa, dwie and dwaj or dwóch for men; ages with lat; prices | `genitive-case`, `virile-plural` | PSO A2 [I] |
+| `numerals-and-case` | grammar | One agrees; numbers ending in two to four, except 12 to 14, take the nominative plural; every other number from five up, including 12 to 14 and compounds ending in one, takes the genitive plural, with a neuter singular verb when the numeral is the subject; dwa, dwie and dwaj or dwóch for men; ages with lat; prices | `genitive-case`, `virile-plural` | PSO A2 [I] |
 | `time-expressions` | grammar | w poniedziałek, w weekend, o piątej, za godzinę, tydzień temu, od ... do, przez dwa dni, and the case behind each | `locative-case-full` | PSO A2 [I] |
 | `relative-ktory` | grammar | który agreeing with its noun in gender and number, with its case from its own clause; the spoken co as a relative recognised | `subordinators-basic` | PSO A2 [I]; [I] |
-| `diminutives` | grammar | -ek, -ka, -ko, -eczek and -eczka, frequent in speech for small things, affection and politeness (chwileczkę, kawka, piwko), and the everyday first names (Kasia, Tomek) | `noun-gender-and-endings` | SAD [I] |
+| `diminutives` | grammar | -ek, -ka, -ko, -eczek and -eczka, frequent in speech for small things, affection and politeness (chwileczkę, kawka, piwko), and the everyday first names (Kasia, Tomek); recognised, and formed from known bases | `noun-gender-and-endings` | SAD [I] |
 | `imperative-full-and-niech` | grammar | Forming the imperative from the present stem (no ending, -j, -ij), the first-person plural for let's and the second-person plural; niech with the third person for polite commands and wishes; oby for wishes recognised | `imperative-basic`, `aspect-pairs` | PSO A2 [I]; SAD [I]; added 9 Dec 2026 |
 | `powinien-should` | grammar | powinienem, powinnam, powinien, powinna, powinni: should, with gender endings like the past tense; the impersonal powinno się; the past with był recognised | `modal-verbs`, `past-tense-gender` | PSO A2 [I]; OpenSubtitles ranks [V computed 9 Dec 2026]; added 9 Dec 2026 |
-| `adverbs-from-adjectives` | grammar | Adverbs in -o and in -e or -ie from adjectives, with the stem changes (szybko, dobrze, źle), their comparatives in -ej and the irregular lepiej and gorzej, and the predicative adverbs of states | `adjective-agreement-basic`, `comparative-superlative` | PSO A2 [I]; SAD [I]; added 9 Dec 2026 |
+| `adverbs-from-adjectives` | grammar | Adverbs in -o and in -e or -ie from adjectives, with the stem changes (szybko, dobrze, źle), their comparatives in -ej and the irregular lepiej and gorzej, and the predicative adverbs of states | `adjective-agreement-basic` | PSO A2 [I]; SAD [I]; added 9 Dec 2026 |
+| `ordinals-and-dates` | grammar | Ordinals as a system and in dates (ósmego grudnia), który for asking the date, years read with ordinals (recognised), oba, obie and obaj, and the collective numerals with children and mixed groups (dwoje dzieci); re-levelled from B1 on 9 Dec 2026 | `numerals-and-case` | PSO A2 [I]; re-levelled from B1 on 9 Dec 2026 *(judgement)* |
 | `shopping-money-vocab` | vocabulary | Shops, quantities, prices, offers and paying by card or phone | `everyday-transactions` | CEFR |
 | `travel-transport-vocab` | vocabulary | Tickets, apps, platforms, delays and announcements | `motion-verbs-determinate` | CEFR |
-| `health-vocab` | vocabulary | Illness and pain (boli mnie, źle się czuję), the doctor and the pharmacy | `body-vocab`, `dative-experiencer` | CEFR; [I] |
+| `health-vocab` | vocabulary | Illness and pain (boleć with the person in the object form; czuć się), the doctor and the pharmacy | `body-vocab`, `dative-experiencer` | CEFR; [I] |
 | `daily-routine-vocab` | vocabulary | The day's routine verbs, many with się | `reflexive-sie` | CEFR |
 | `leisure-sports-vocab` | vocabulary | Hobbies, sports, football and volleyball, the allotment and going out | `likes-and-dislikes` | CEFR; [I] |
 | `describing-people` | vocabulary | Appearance and character | `adjective-declension-singular` | CEFR |
@@ -316,11 +338,11 @@ Can-dos: `cando.a2.*` (`can-do.md` §1, A2).
 | `holidays-and-customs-vocab` | vocabulary | Wigilia and its customs, Easter, All Saints' Day, imieniny and the name-day wish, and what is expected of a guest at each | `days-months-seasons`, `food-drink-vocab` | CEFR; [I]; added 9 Dec 2026 |
 | `nasal-vowel-variants` | pronunciation | How ą and ę sound before each kind of consonant, the final ą kept nasal (idą), and the everyday e for final ę accepted everywhere | `nasal-vowels` | DUN [I]; MAD [I] |
 | `consonant-clusters` | pronunciation | Long clusters (wszystko, pstrąg, chrząszcz) said without inserted vowels | `sibilant-series`, `voicing-assimilation` | DUN [I] |
-| `stress-exceptions-and-variation` | pronunciation | The careful antepenultimate stress of -liśmy and -liście forms and some loans (matematyka, uniwersytet), and the everyday second-last stress; both accepted | `penultimate-stress` | DUN [I]; PWN [I] |
+| `stress-exceptions-and-variation` | pronunciation | The careful stress: antepenultimate in past -liśmy and -liście, in the conditional singular and 3pl (-łbym, -łbyś, -łby, -liby) and in -yka and -ika loans (matematyka); fourth from the end in the conditional -libyśmy and -libyście; the everyday second-last stress accepted throughout | `penultimate-stress` | DUN [I]; PWN [I] |
 | `everyday-connectors` | phrasing | i, a, ale, bo, więc, potem and później to join simple sentences | `subordinators-basic` | CEFR |
-| `invitations-and-arrangements` | phrasing | Inviting, accepting, declining with a reason, suggesting a time and place, with masz ochotę na and może pójdziemy | `conditional-polite`, `time-expressions` | CEFR; [I] |
+| `invitations-and-arrangements` | phrasing | Inviting, accepting, declining with a reason, suggesting a time and place, with mieć ochotę na and może with a first-person plural future | `conditional-polite`, `time-expressions` | CEFR; [I] |
 | `online-transactions` | phrasing | Booking, ordering and registering online, and the confirmation messages | `simple-online-posts`, `everyday-transactions` | CEFR (as French D9) |
-| `relaying-the-main-point` | phrasing | Passing on the main point of a short notice, message or announcement with pisze, że | `relaying-simple-information`, `subordinators-basic` | CEFR (as French D9) |
+| `relaying-the-main-point` | phrasing | Passing on the main point of a short notice, message or announcement with pisać, że | `relaying-simple-information`, `subordinators-basic` | CEFR (as French D9) |
 | `group-task-language` | phrasing | Asking what others think, suggesting with zróbmy, chodźmy and może, agreeing and dividing up a simple task | `conditional-polite`, `imperative-basic` | CEFR (as French D9) |
 | `telling-what-you-did` | phrasing | A short series of past events about the weekend, a trip or work, with the right aspect for each event | `past-tense-gender`, `aspect-pairs`, `everyday-connectors` | CEFR |
 | `polite-requests` | register | Requests with the conditional and pan or pani, czy mógłby pan, proszę pana or pani, and the softening chwileczkę | `conditional-polite`, `pan-pani-formal` | CEFR; [I] |
@@ -340,8 +362,8 @@ first name, surname or title is used far more than in English-speaking countries
 
 Can-dos: `cando.b1.*` (`can-do.md` §1, B1).
 
-**Concepts (46)**
-- Grammar (22): `conditional-full`, `if-clauses-jesli-gdyby`, `zeby-clauses`, `plural-declension-full`, `passive-and-impersonal`, `passive-participles`, `aspect-in-narrative-and-commands`, `prefixed-verbs-meaning`, `indefinite-and-negative-pronouns`, `indirect-speech-and-questions`, `verbal-nouns-nie`, `ordinals-and-dates`, `connector-adverbs`, `word-order-and-emphasis`, `reflexive-swoj`, `verb-government`, `mobile-person-endings-recognition`, `spelling-o-u-rz-z-ch-h`, `two-way-prepositions`, `time-clauses-zanim-dopoki`, `reflexive-siebie-and-reciprocals`, `causation-kazac-pozwolic`.
+**Concepts (45)**
+- Grammar (21): `conditional-full`, `if-clauses-jesli-gdyby`, `zeby-clauses`, `plural-declension-full`, `passive-and-impersonal`, `passive-participles`, `aspect-in-narrative-and-commands`, `prefixed-verbs-meaning`, `indefinite-and-negative-pronouns`, `indirect-speech-and-questions`, `verbal-nouns-nie`, `connector-adverbs`, `word-order-and-emphasis`, `reflexive-swoj`, `verb-government`, `mobile-person-endings-recognition`, `spelling-o-u-rz-z-ch-h`, `two-way-prepositions`, `time-clauses-zanim-dopoki`, `reflexive-siebie-and-reciprocals`, `causation-kazac-pozwolic`.
 - Vocabulary (6): `work-and-study-vocab`, `technology-internet-vocab`, `housing-vocab`, `everyday-admin-vocab`, `false-friends`, `everyday-slang-and-loans`.
 - Pronunciation (3): `connected-speech-reductions`, `intonation-patterns`, `assimilation-across-words`.
 - Phrasing (12): `discourse-particles`, `spoken-fillers`, `idioms`, `sequencing-a-story`, `expressing-opinion`, `cause-and-consequence`, `complaints-and-problems`, `hopes-plans-ambitions`, `online-comments-and-replies`, `summarising-a-short-text`, `checking-understanding`, `informal-go-between`.
@@ -351,23 +373,22 @@ Can-dos: `cando.b1.*` (`can-do.md` §1, B1).
 |---|---|---|---|---|
 | `conditional-full` | grammar | -bym, -byś, -by, -byśmy, -byście with the -ł form in all persons, the by that can move to an earlier word in speech, and the past conditional recognised | `conditional-polite` | PSO B1 [I]; SAD [I] |
 | `if-clauses-jesli-gdyby` | grammar | jeśli, jeżeli and the spoken jak for real conditions; gdyby with its person forms (gdybym, gdybyś) for unreal ones | `conditional-full`, `subordinators-basic` | PSO B1 [I] |
-| `zeby-clauses` | grammar | żeby and aby with person forms for purpose, wishes and requests (chcę, żebyś przyszedł) | `conditional-full` | PSO B1 [I]; OpenSubtitles ranks [V computed] |
+| `zeby-clauses` | grammar | żeby and aby with person forms for purpose, wishes and requests (żeby with the -ł form and a person ending, as żebyś, for a different subject) | `conditional-full` | PSO B1 [I]; OpenSubtitles ranks [V computed] |
 | `plural-declension-full` | grammar | All plural case endings of nouns and adjectives in writing: the genitive plural in -ów, -i, -y or no ending, and the object form of men's plurals that looks like the genitive | `plural-cases-basic`, `virile-plural`, `adjective-declension-singular` | PSO B1 [I] |
-| `passive-and-impersonal` | grammar | być or zostać with the passive participle (został zbudowany), the impersonal -no and -to (zrobiono, powiedziano) and the impersonal się (mówi się, tu się nie pali) | `reflexive-sie`, `past-tense-gender` | PSO B1 [I]; SAD [I] |
-| `passive-participles` | grammar | -ny, -ony and -ty participles and the short forms of signs and notices (zamknięte, otwarte, zajęte) | `passive-and-impersonal` | PSO B1 [I] |
-| `aspect-in-narrative-and-commands` | grammar | Aspect choice in past narratives, the imperfective in negative commands (nie rób tego) and the perfective in one-off requests | `aspect-pairs`, `imperative-basic` | PSO B1 [I]; SAD [I] |
+| `passive-and-impersonal` | grammar | The impersonal -no and -to forms (zrobiono, powiedziano) and the impersonal się with a 3sg verb, also on signs, produced; być or zostać with a passive participle recognised here and produced in passive-participles | `reflexive-sie`, `past-tense-gender` | PSO B1 [I]; SAD [I] |
+| `passive-participles` | grammar | -ny, -ony and -ty participles, the short forms of signs and notices (zamknięte, otwarte, zajęte), and the być or zostać passive built from them | `passive-and-impersonal` | PSO B1 [I] |
+| `aspect-in-narrative-and-commands` | grammar | Aspect choice in past narratives, the imperfective in negative commands (nie with an imperfective imperative) and the perfective in one-off requests | `aspect-pairs`, `imperative-basic` | PSO B1 [I]; SAD [I] |
 | `prefixed-verbs-meaning` | grammar | How prefixes change meaning as well as aspect (pisać, napisać, podpisać, przepisać, zapisać) | `aspect-pairs` | SAD [I] |
 | `indefinite-and-negative-pronouns` | grammar | ktoś, coś, gdzieś, kiedyś, jakiś, ktokolwiek, cokolwiek, byle, nikt, nic | `negation-nie-and-double` | PSO B1 [I] |
 | `indirect-speech-and-questions` | grammar | The original tense kept in reported speech, że for statements and czy for reported yes/no questions | `subordinators-basic` | PSO B1 [I] |
 | `verbal-nouns-nie` | grammar | -nie and -cie nouns from verbs (czytanie, gotowanie, picie) | `passive-participles` | SAD [I] |
-| `ordinals-and-dates` | grammar | Ordinals in dates (ósmego grudnia), który dzisiaj, oba, obie and obaj, and the collective numerals with children and mixed groups (dwoje dzieci) | `numerals-and-case` | PSO B1 [I] |
 | `connector-adverbs` | grammar | więc, dlatego, jednak, zatem, mimo to, and przecież for what both speakers already know | `subordinators-basic` | PSO B1 [I]; [I] |
 | `word-order-and-emphasis` | grammar | Known information first and new information last, and the marked orders of speech | `reflexive-sie` | SAD [I] |
 | `reflexive-swoj` | grammar | swój for the subject's own, where jego or jej would mean someone else's | `possessives-moj-twoj` | PSO B1 [I] |
-| `verb-government` | grammar | Verbs with a fixed case or preposition (czekać na, pytać o, bać się, szukać, potrzebować, interesować się, zależeć na), learnt as units | `dative-case`, `genitive-case`, `instrumental-case-full` | PSO B1 [I] |
-| `mobile-person-endings-recognition` | grammar | The past-tense person ending moved onto an earlier word in casual speech (gdzieś był for gdzie byłeś, cośmy zrobili), recognition only | `past-tense-gender` | SAD [I]; [I] |
+| `verb-government` | grammar | Verbs with a fixed case or preposition (czekać na, pytać o, bać się, szukać, potrzebować, interesować się, zależeć na), learnt as units, and the partitive genitive after perfective verbs of taking and consuming (napić się, kupić with a mass noun) | `dative-case`, `genitive-case`, `instrumental-case-full` | PSO B1 [I] |
+| `mobile-person-endings-recognition` | grammar | The past-tense person ending moved onto an earlier word in casual speech (-ś or -śmy on gdzie, co or że, so that gdzieś can mean where you), recognition only | `past-tense-gender` | SAD [I]; [I] |
 | `spelling-o-u-rz-z-ch-h` | grammar | Choosing ó or u, rz or ż, ch or h from word families (stół and stoły, morze and morski) and the core lists | `letter-sound-correspondence`, `consonant-alternations` | PWN [I]; RJP [I] |
-| `two-way-prepositions` | grammar | Location against direction: w and na with the locative or the object form; nad, pod, przed, za and między with the instrumental or the object form; z, od and spod for from, with the genitive | `locative-case-full`, `instrumental-case-full`, `motion-verbs-determinate` | PSO B1 [I]; SAD [I]; added 9 Dec 2026 |
+| `two-way-prepositions` | grammar | Location, direction and source: w or na with the locative for where; do with the genitive (w-places) or na with the object form (na-places) for where to, w with the object form only in fixed chunks (w prawo, w góry); nad, pod, przed, za and między with the instrumental for where and the object form for where to; z, od, spod and zza with the genitive for where from; the posture and placement pairs stać and stawiać, leżeć and kłaść, wisieć and wieszać | `locative-case-full`, `instrumental-case-full`, `motion-verbs-determinate` | PSO B1 [I]; SAD [I]; added 9 Dec 2026 |
 | `time-clauses-zanim-dopoki` | grammar | zanim, dopóki with its nie, odkąd, aż, jak tylko and gdy, with the aspect each usually takes | `subordinators-basic`, `aspect-pairs` | PSO B1 [I]; SAD [I]; added 9 Dec 2026 |
 | `reflexive-siebie-and-reciprocals` | grammar | The reflexive pronoun in every case (siebie, sobie, sobą), się for each other, and siebie nawzajem and jeden drugiego for an explicit reciprocal | `reflexive-sie`, `pronoun-case-forms` | SAD [I]; added 9 Dec 2026 |
 | `causation-kazac-pozwolic` | grammar | Getting someone to act: kazać and pozwolić with a dative person and an infinitive, dać with an infinitive for let, and zmusić with the object form and do | `dative-case`, `modal-verbs` | SAD [I]; added 9 Dec 2026 |
@@ -377,20 +398,20 @@ Can-dos: `cando.b1.*` (`can-do.md` §1, B1).
 | `everyday-admin-vocab` | vocabulary | Offices, forms, registration and the PESEL number as word fields | `polite-requests` | CEFR; [I] |
 | `false-friends` | vocabulary | Words that mislead, keyed by native language (contrast notes) | `everyday-vocab` | CEFR |
 | `everyday-slang-and-loans` | vocabulary | spoko, luz, serio, ogarnąć, masakra, beka and other colloquial words heard in vlogs | `informal-messages` | OpenSubtitles ranks [V computed]; [I] |
-| `connected-speech-reductions` | pronunciation | The reductions of fast speech (jest said without t, w ogóle shortened, clusters simplified), recognised and never required | `nasal-vowel-variants`, `consonant-clusters` | DUN [I] |
+| `connected-speech-reductions` | pronunciation | The reductions of fast speech (jest said without t, w ogóle shortened, clusters simplified), never required; recognition only | `nasal-vowel-variants`, `consonant-clusters` | DUN [I] |
 | `intonation-patterns` | pronunciation | Falling statements, rising questions, lists, and the melodies of surprise and politeness | `question-intonation` | DUN [I] |
 | `assimilation-across-words` | pronunciation | Voicing across word boundaries and with one-letter prepositions (w kraju said with f, z domu) | `voicing-assimilation` | DUN [I] |
 | `discourse-particles` | phrasing | no, przecież, chyba, właśnie, jakby, w sumie, czyli, weź and dobra as they shape everyday talk | `everyday-connectors` | [I]; OpenSubtitles ranks [V computed] |
 | `spoken-fillers` | phrasing | yyy, no, wiesz, znaczy and jakby to hold the floor while thinking | `discourse-particles` | CEFR; [I] |
 | `idioms` | phrasing | Frequent idioms of everyday speech | `everyday-vocab` | CEFR |
 | `sequencing-a-story` | phrasing | Telling a story or a film plot in order with najpierw, potem, w końcu | `telling-what-you-did`, `connector-adverbs` | CEFR |
-| `expressing-opinion` | phrasing | myślę, że, moim zdaniem, wydaje mi się, że, and asking for others' views | `subordinators-basic` | CEFR |
+| `expressing-opinion` | phrasing | myśleć, że; moim zdaniem; wydawać się with a dative and że; and asking for others' views | `subordinators-basic` | CEFR |
 | `cause-and-consequence` | phrasing | Giving reasons and results with bo, ponieważ, dlatego, więc and przez to | `connector-adverbs` | CEFR |
 | `complaints-and-problems` | phrasing | Explaining a problem and complaining politely in a shop, office or flat | `polite-requests` | CEFR |
-| `hopes-plans-ambitions` | phrasing | Talking about plans and hopes with the future, the conditional and mam nadzieję, że | `conditional-full`, `future-tense` | CEFR |
+| `hopes-plans-ambitions` | phrasing | Talking about plans and hopes with the future, the conditional and mieć nadzieję, że | `conditional-full`, `future-tense` | CEFR |
 | `online-comments-and-replies` | phrasing | Commenting and replying on social media and forums | `informal-messages` | CEFR |
 | `summarising-a-short-text` | phrasing | Passing on the main information of a clear text | `relaying-the-main-point` | CEFR |
-| `checking-understanding` | phrasing | Repeating back, asking czy dobrze rozumiem, że and confirming details | `indirect-speech-and-questions` | CEFR |
+| `checking-understanding` | phrasing | Repeating back, asking with rozumieć, że in a czy question, and confirming details | `indirect-speech-and-questions` | CEFR |
 | `informal-go-between` | phrasing | Relaying the main sense of what is said between people informally | `checking-understanding` | CEFR |
 | `formal-register` | register | Formal letters and emails: Szanowni Państwo, Szanowna Pani, Z poważaniem, and Pozdrawiam for the semi-formal | `pan-pani-formal`, `polite-requests` | CEFR; [I] |
 | `spoken-vs-written-polish` | register | What differs between everyday speech and the written standard (particles, reductions, co as a relative, colloquial words) and why writing keeps the standard | `everyday-spoken-forms`, `informal-messages` | [I] |
@@ -400,8 +421,8 @@ Can-dos: `cando.b1.*` (`can-do.md` §1, B1).
 conditional and *żeby*, and the passive with the impersonal *-no* and *-to* forms, which are far
 more frequent in Polish news and notices than a literal passive [I]. `spelling-o-u-rz-z-ch-h` is
 B1 because writing at this level needs it and word families make it learnable; the finer norm
-points are C2. `mobile-person-endings-recognition` is recognition only: natives say *gdzieś był*
-in casual speech, but a learner's *gdzie byłeś* is never marked wrong.
+points are C2. `mobile-person-endings-recognition` is recognition only: natives move the person
+ending onto *gdzie* or *co* in casual speech, but a learner's standard form is never marked wrong.
 
 ### B2: Vantage
 
@@ -419,13 +440,13 @@ Can-dos: `cando.b2.*` (`can-do.md` §1, B2).
 | `passive-and-nominal-style` | grammar | The written passive, the -no and -to forms and nominalisations in news and reports | `passive-participles`, `verbal-nouns-nie` | SAD [I] |
 | `active-participles` | grammar | -ący adjectival participles (pracujący, rosnący), the -ąc adverbial participle (idąc, mówiąc), and the -wszy form recognised (zrobiwszy) | `passive-participles` | PSO B2 [I]; SAD [I] |
 | `conditional-past-and-concession` | grammar | The conditional for past regret, and chociaż, choć, mimo że, nawet jeśli and aczkolwiek | `conditional-full` | PSO B2 [I] |
-| `prefix-figurative-meanings` | grammar | Prefixed verbs with figurative meanings, and the się combinations for doing enough or too much (najeść się, wyspać się, rozpłakać się) | `prefixed-verbs-meaning` | SAD [I] |
+| `prefix-figurative-meanings` | grammar | Prefixed verbs with figurative meanings, and the się combinations for doing enough (najeść się, wyspać się) and for bursting into an action (rozpłakać się) | `prefixed-verbs-meaning` | SAD [I] |
 | `word-formation` | grammar | Productive suffixes and prefixes (-ość, -anie, -ciel, -nik, -ski, -owy, nie-) and the augmentative -isko | `verbal-nouns-nie` | SAD [I] |
 | `irregular-and-mixed-nouns` | grammar | Irregular paradigms (człowiek and ludzie, rok and lata, ręka and ręce, oko and oczy, dziecko and dzieci, przyjaciel), masculine nouns in -a, and loans in -um that do not change in the singular | `plural-declension-full` | PSO B2 [I] |
-| `correlative-structures` | grammar | Correlative pairs (to, co; ten, kto; tam, gdzie; tak, żeby; tyle, ile) | `indirect-speech-and-questions` | SAD [I] |
+| `correlative-structures` | grammar | Correlative pairs (to, co; ten, kto; tam, gdzie; tak, żeby; tyle, ile; im ... tym with comparatives) | `indirect-speech-and-questions` | SAD [I] |
 | `iterative-verbs-and-aspect-nuance` | grammar | Habitual verbs (bywać, and the rarer czytywać recognised) and finer choices of aspect | `aspect-in-narrative-and-commands` | SAD [I] |
 | `reported-speech-podobno` | grammar | podobno and ponoć for it is said, rzekomo and jakoby for distance, and reporting verbs that show the speaker's stance | `indirect-speech-and-questions` | SAD [I]; [I] |
-| `sie-and-clitic-placement` | grammar | The placement of się and short pronouns in longer sentences and their order together (mi się, go nie) | `word-order-and-emphasis`, `pronoun-case-forms` | SAD [I] |
+| `sie-and-clitic-placement` | grammar | The placement of się and short pronouns in longer sentences and their order together (mi się, go nie); drifting far from the verb in a long sentence is a style point, not an error | `word-order-and-emphasis`, `pronoun-case-forms` | SAD [I] |
 | `numeral-declension` | grammar | Numbers in all cases (dwóch, trzem, pięcioma, stu, tysiąca), as written and read aloud, and the simplifications of speech | `ordinals-and-dates`, `plural-declension-full` | PSO B2 [I] |
 | `news-and-media-vocab` | vocabulary | The vocabulary of news, broadcasting and the press | `everyday-admin-vocab` | CEFR |
 | `society-politics-vocab` | vocabulary | Government, the Sejm and Senate, elections, regions and public debate | `news-and-media-vocab` | CEFR; [I] |
@@ -433,15 +454,15 @@ Can-dos: `cando.b2.*` (`can-do.md` §1, B2).
 | `science-environment-vocab` | vocabulary | Science, climate and the environment | `nature-and-animals-vocab` | CEFR |
 | `arts-culture-vocab` | vocabulary | Literature, film, music, theatre and games | `leisure-sports-vocab` | CEFR |
 | `word-building` | vocabulary | Growing vocabulary from roots, prefixes and suffixes, and guessing unknown words | `word-formation` | CEFR |
-| `regional-standard-pronunciation` | pronunciation | The Kraków and Poznań voicing across words (brat ojca, tak jest said with voiced consonants) beside the Warsaw voiceless pattern, and regional melodies; recognised and never marked wrong | `assimilation-across-words`, `intonation-patterns` | DUN [I]; MAD [I] |
-| `reading-aloud-standard` | pronunciation | The careful pronunciation of news reading and formal speech: nasal vowels, numbers and the -liśmy stress | `nasal-vowel-variants`, `stress-exceptions-and-variation` | DUN [I] |
-| `argument-connectors` | phrasing | po pierwsze, poza tym, co więcej, niemniej, w związku z tym, z tego wynika | `connector-adverbs` | CEFR |
+| `regional-standard-pronunciation` | pronunciation | The Kraków and Poznań voicing across words (brat ojca said with a voiced final t) beside the Warsaw voiceless pattern, and regional melodies; never marked wrong; recognition only | `assimilation-across-words`, `intonation-patterns` | DUN [I]; MAD [I] |
+| `reading-aloud-standard` | pronunciation | The careful pronunciation of news reading and formal speech: nasal vowels, numbers and the careful stress of -liśmy and conditional forms | `nasal-vowel-variants`, `stress-exceptions-and-variation` | DUN [I] |
+| `argument-connectors` | phrasing | po pierwsze, poza tym, co więcej, niemniej, w związku z tym, wynikać z | `connector-adverbs` | CEFR |
 | `concession-and-opposition` | phrasing | Conceding a point and opposing it | `conditional-past-and-concession` | CEFR |
 | `facilitating-a-discussion` | phrasing | Inviting reactions, developing others' ideas and keeping a discussion moving | `checking-understanding` | CEFR |
 | `hedging-and-nuance` | phrasing | chyba, raczej, prawdopodobnie, do pewnego stopnia and the conditional to soften claims | `indirect-politeness` | CEFR |
 | `online-collaboration` | phrasing | Working with several people online, linking contributions and handling disagreement | `online-comments-and-replies` | CEFR |
 | `polite-disagreement` | phrasing | Disagreeing politely and defending a view | `expressing-opinion` | CEFR |
-| `reformulating` | phrasing | czyli, to znaczy, innymi słowy, chodzi mi o to, że | `spoken-fillers` | CEFR |
+| `reformulating` | phrasing | czyli, to znaczy, innymi słowy, chodzić o to, że | `spoken-fillers` | CEFR |
 | `relaying-detailed-arguments` | phrasing | Passing on detailed information and arguments from complex texts | `summarising-a-short-text`, `reported-speech-podobno` | CEFR |
 | `structuring-an-argument` | phrasing | Laying out an argument with its advantages and disadvantages | `argument-connectors` | CEFR |
 | `verb-noun-collocations` | phrasing | Fixed verb-noun pairs (podjąć decyzję, zadać pytanie, wziąć pod uwagę, zwrócić uwagę) | `passive-and-nominal-style` | CEFR |
@@ -469,14 +490,14 @@ Can-dos: `cando.c1.*` (`can-do.md` §1, C1).
 | Id | Category | What it covers | Prerequisites | Source |
 |---|---|---|---|---|
 | `complex-sentence-architecture` | grammar | Long sentences with several correlatives, participial phrases and embedded clauses, written and read | `correlative-structures`, `passive-and-nominal-style` | SAD [I] |
-| `colloquial-syntax` | grammar | The syntax of real conversation: co as an all-purpose relative, a topic named first and picked up again (ta Kaśka, to ona ...), broken-off sentences | `everyday-colloquial-polish` | [I] |
+| `colloquial-syntax` | grammar | The syntax of real conversation: co as an all-purpose relative, a topic named first and picked up again with to or a pronoun, broken-off sentences | `everyday-colloquial-polish` | [I] |
 | `adverbial-participles-in-writing` | grammar | Adverbial participle phrases used in writing, with the rule that they share the subject of the main clause | `active-participles` | PWN [I] |
 | `academic-lexicon` | vocabulary | Academic and abstract vocabulary | `word-building` | CEFR |
 | `proverbs-and-references` | vocabulary | Proverbs, sayings and shared cultural references, including film and cabaret quotations | `idioms` | CEFR; [I] |
 | `synonym-precision` | vocabulary | Choosing between near-synonyms | `word-building` | CEFR |
 | `colloquial-lexicon` | vocabulary | Slang and colloquial words (kasa, hajs, gadać, kumpel, wkurzać się) and their register | `everyday-colloquial-polish` | [I] |
 | `expressive-intonation` | pronunciation | Intonation for irony, surprise, emphasis and attitude | `intonation-patterns` | CEFR |
-| `dialect-pronunciation` | pronunciation | Recognising the main regional pronunciations, including Silesian, Podhale highland and Masovian speech and Kashubian-influenced Polish | `regional-standard-pronunciation` | MAD [I] |
+| `dialect-pronunciation` | pronunciation | Recognising the main regional pronunciations, including Silesian, Podhale highland and Masovian speech and Kashubian-influenced Polish; recognition only | `regional-standard-pronunciation` | MAD [I] |
 | `debate-and-persuasion` | phrasing | Persuading and debating complex subjects | `structuring-an-argument` | CEFR |
 | `explaining-cultural-references` | phrasing | Explaining cultural references and managing ambiguity | `proverbs-and-references` | CEFR |
 | `idiomatic-fluency` | phrasing | Using idiom naturally and spontaneously | `idioms`, `colloquial-lexicon` | CEFR |
@@ -488,9 +509,9 @@ Can-dos: `cando.c1.*` (`can-do.md` §1, C1).
 | `written-cohesion` | phrasing | Linking a long text with reference words, connectors and word order | `argument-connectors`, `sie-and-clitic-placement` | CEFR |
 | `register-switching` | register | Moving between formal, neutral and colloquial Polish as the situation changes, including between pan or pani and ty | `formal-register`, `everyday-colloquial-polish` | CEFR |
 | `online-tone-and-register` | register | Adapting tone and register to platform and audience online | `informal-messages`, `formal-register` | CEFR |
-| `strong-language-awareness` | register | Recognising swearing, very frequent in casual speech and film, including its use as a filler, and how strong each word is; recognition, never taught for use | `colloquial-lexicon` | CEFR; OpenSubtitles ranks [V computed] |
+| `strong-language-awareness` | register | Recognising swearing, very frequent in casual speech and film, including its use as a filler, and how strong each word is; never taught for use; recognition only | `colloquial-lexicon` | CEFR; OpenSubtitles ranks [V computed] |
 | `literary-and-journalistic-register` | register | The conventions of literary prose and of quality journalism | `active-participles`, `media-register` | CEFR |
-| `regions-and-regional-languages` | register | The main dialect areas, Kashubian as a regional language with its own standard, Silesian and the debate over its status, highland speech, and the Polish of Lithuania, Ukraine and the diaspora; recognition, without production | `dialect-pronunciation` | [I] |
+| `regions-and-regional-languages` | register | The main dialect areas, Kashubian as a regional language with its own standard, Silesian and the debate over its status, highland speech, and the Polish of Lithuania, Ukraine and the diaspora; recognition only | `dialect-pronunciation` | [I] |
 | `official-polish` | register | Reading letters and decisions from offices (tax, social insurance, registration) and explaining them in plain Polish | `everyday-admin-vocab`, `passive-and-nominal-style` | [I] |
 
 **Placement.** C1 adds three Polish grammar ids (complex written sentences, the syntax of real
@@ -519,7 +540,7 @@ Can-dos: `cando.c2.*` (`can-do.md` §1, C2).
 | `connotation-and-nuance` | vocabulary | The connotations of near-synonyms, including historically loaded words | `synonym-precision` | CEFR |
 | `rare-and-literary-lexicon` | vocabulary | Rare, literary and dated words met in literature and essays | `academic-lexicon` | CEFR |
 | `prosody-for-precision` | pronunciation | Full control of stress, melody and the nasal vowels for fine distinctions of meaning | `expressive-intonation` | CEFR |
-| `regional-accents` | pronunciation | Following regional speech at natural speed | `dialect-pronunciation` | CEFR |
+| `regional-accents` | pronunciation | Following regional speech at natural speed; recognition only | `dialect-pronunciation` | CEFR |
 | `allusion-and-wordplay` | phrasing | Understanding and making allusions and sophisticated wordplay | `wordplay-and-humour`, `proverbs-and-references` | CEFR |
 | `building-consensus` | phrasing | Guiding discussion of complex topics towards agreement | `steering-a-discussion` | CEFR |
 | `explaining-how-a-text-works` | phrasing | Explaining how a text presents facts and arguments, including slant and irony | `synthesis-of-sources`, `irony-and-understatement` | CEFR |
@@ -543,11 +564,11 @@ look up, including the 2026 rules *(judgement)*.
 
 | Level | Source | Size | Status |
 |---|---|---|---|
-| A1–C2 | PRG programmes and the state certificate requirements | topic and word lists | [V exists]; contents not read |
-| spoken | SpokesBiz and the Spokes conversational corpora (PELCRA, University of Łódź) | over 650 h for SpokesBiz; the wider Spokes collection about 1,024 h and 8.5M words, as reported by CLARIN-PL | [V, via search results]; the open Hugging Face release is **CC BY-NC-ND 4.0** [V] |
+| A1–C2 | PRG programmes and the state certificate requirements | topic and word lists | [I: existence from search snippets]; contents not read |
+| spoken | SpokesBiz and the Spokes conversational corpora (PELCRA, University of Łódź) | over 650 h for SpokesBiz; the wider Spokes collection about 1,024 h and 8.5M words, as reported by CLARIN-PL | [I: search snippets]; the open Hugging Face release is **CC BY-NC-ND 4.0** [V] |
 | all | National Corpus of Polish (NKJP): about 1.5 billion words [V]; manually annotated 1M-word subcorpus **CC BY** [V] | written, spoken and web | counts from the 1M subcorpus usable commercially with attribution |
 | all | KWJP frequency lists (IPI PAN), from the balanced Corpus of Contemporary Polish; fiction, factual and news; by lemma and by word form [V] | not stated | licence not stated on the page [V]; ask |
-| subtitles | SUBTLEX-PL (Mandera et al., 2015): word and lemma frequencies, contextual diversity [V, via search result] | not checked | "freely available for research purposes" per the paper [V, via search result]; commercial terms unknown |
+| subtitles | SUBTLEX-PL (Mandera et al., 2015): word and lemma frequencies, contextual diversity [I: search snippet] | not checked | "freely available for research purposes" per the paper [I: search snippet]; commercial terms unknown |
 | subtitles | FrequencyWords 2018 `pl` (OpenSubtitles) | 237.3M tokens, 1,491,400 types [V computed] | **CC BY-SA 4.0** content, MIT code [V] |
 
 **Okiri targets.** The same receptive targets as French (D5): about 1,000, 2,000, 3,000, 5,000,
@@ -691,36 +712,43 @@ Notes on concepts, not new concepts. All are [I].
   diacritics restored and accepted with a note when unambiguous; *ó*/*u*, *rz*/*ż* and *ch*/*h*
   graded as spelling, not meaning; both the 2026 and the earlier spellings accepted for the
   changed rules (`docs/languages/pl.md` §2.3).
-- **Recognition-only concepts** (`mobile-person-endings-recognition`, `literary-forms-recognition`,
-  and the recognition-only parts of `active-participles`, `strong-language-awareness` and
-  `regions-and-regional-languages`) are proven by listening and reading items only.
-  `mobile-person-endings-recognition` and `literary-forms-recognition` need the FE-21 owner's
-  exemption from the "one productive use" mastery rule, as `ln.md` asks.
+- **Recognition-only concepts** (description ends "recognition only", `ln.md` §12; the
+  `productive` flag is false): `mobile-person-endings-recognition`, `literary-forms-recognition`,
+  `strong-language-awareness`, `regions-and-regional-languages`, and the pronunciation concepts
+  `connected-speech-reductions`, `regional-standard-pronunciation`, `dialect-pronunciation` and
+  `regional-accents`. They are proven by listening and reading items only. The two grammar ones
+  need the FE-21 owner's exemption from the "one productive use" mastery rule, as `ln.md` asks.
+  Recognition-only parts of productive concepts (the *-wszy* form in `active-participles`, the
+  *zostać* passive in `passive-and-impersonal`) are not separate concepts.
 
 ---
 
 ## Judgement calls to verify
 
 In rough order of impact:
-1. **Every example form is [I].** A native reviewer checks the forms named in descriptions before
-   content is authored, in particular: the vocative examples (*pani Aniu* beside *pani Anno*), the
+1. **Every example form is [I].** No native speaker is available or promised. The two AI
+   reviewers check the forms named in descriptions against PWN, RJP and the reference
+   descriptions before content is authored, and unsettled forms are logged as open in
+   `docs/curriculum/reviews/pl.md`, in particular: the vocative examples (*pani Aniu* beside *pani Anno*), the
    chat abbreviations (*nwm*, *pzdr*), the slang list in `everyday-slang-and-loans` and
    `colloquial-lexicon` (some words date fast), the clock chunks, and the feminine titles named in
    `feminine-titles-and-forms`.
 2. **Cases as chunks at A1 and full singular paradigms at A2.** Compare with PRG and the A1–A2
    certificate requirements; some programmes teach the accusative and locative paradigms in A1.
-3. **The genitive of negation and the instrumental after *być* at A1.** Confirm with teachers of
-   Polish as a foreign language that the chunk approach works before the paradigms.
+3. **The genitive of negation and the instrumental after *być* at A1.** Check against PRG and
+   the A1 certificate requirements that the chunk approach is compatible with them, and watch
+   A1 error rates once content is live.
 4. **The plural for groups with men at A2.** Some courses put it at late A1 because *oni* and
    *one* appear at once; others leave the noun endings to B1.
-5. **Accepting final *ę* as *e* everywhere**, and both stress patterns for *-liśmy*: confirm with
-   the PWN guidance and teachers that this matches the educated norm.
+5. **Accepting final *ę* as *e* everywhere**, and both stress patterns for *-liśmy*: check
+   against the PWN *Poradnia* guidance that this matches the educated norm.
 6. **Accepting the pre-2026 spellings** for the changed rules, and for how long.
 7. **Accepting chat answers without diacritics** in informal tasks.
 8. **Vocabulary counting** for aspect pairs, diminutives and feminine forms.
 9. **Regional framing:** Kashubian, Silesian, highland and borderland Polish in
-   `regions-and-regional-languages`, reviewed by speakers from those communities; the Silesian
-   status wording in particular.
+   `regions-and-regional-languages`, checked by the AI reviewers against the current legal status
+   (the act on national and ethnic minorities and regional language) and published positions of
+   those communities; the Silesian status wording in particular.
 10. **Frequency-list licences:** NKJP 1M is CC BY [V]; Spokes and SpokesBiz are CC BY-NC-ND in the
     open release [V]; SUBTLEX-PL and the KWJP lists need commercial terms confirmed.
 11. **The OpenSubtitles ranks** used as evidence for A1 placement come from mostly translated
@@ -734,13 +762,13 @@ In rough order of impact:
 - Council of Europe (2020). *Common European Framework of Reference for Languages: Companion
   volume*. (Via `can-do.md`.)
 - Certificate examinations in Polish as a foreign language, levels A1–C2 for adults:
-  https://certyfikatpolski.pl/en/certification-scheme/ (HTTP 403 to the script today; levels
-  confirmed via search results) [V, via search result]; requirements in the regulation of the
-  Minister of Science and Higher Education of 26 February 2016, Dz.U. 2016 poz. 405:
-  https://eli.gov.pl/eli/DU/2016/405/ogl/pol/pdf [V exists, via search result]
+  https://certyfikatpolski.pl/en/certification-scheme/ (HTTP 403 to the script; levels seen in
+  search snippets only) [I]; requirements in the regulation of the Minister of Science and Higher
+  Education of 26 February 2016, Dz.U. 2016 poz. 405:
+  https://eli.gov.pl/eli/DU/2016/405/ogl/pol/pdf [I: search snippet only, not opened]
 - Janowska, I., Lipińska, E., Rabiej, A., Seretny, A., & Turek, P. (eds.). *Programy nauczania
   języka polskiego jako obcego. Poziomy A1–C2*. Kraków: Księgarnia Akademicka (2011, or 2016 per
-  other bibliographies). [V exists, via search results]
+  other bibliographies). [I: search snippets only, not opened]
 - Sadowska, I. (2012). *Polish: A Comprehensive Grammar*. Routledge. [I]
 - Swan, O. E. *A Grammar of Contemporary Polish*. Slavica. [I]
 - Dukiewicz, L., & Sawicka, I. *Fonetyka i fonologia* (Gramatyka współczesnego języka polskiego).
@@ -749,8 +777,8 @@ In rough order of impact:
   Pomeranian Voivodeship Office):
   https://www.gov.pl/web/uw-pomorski/od-1-stycznia-2026-r---ortografia-i-interpunkcja-po-nowemu
   [V, read 8 December 2026]; ministry summary
-  https://www.gov.pl/web/nauka/nowe-zasady-pisowni--prostsza-bardziej-spojna-ortografia [V exists,
-  via search result]; RJP https://rjp.pan.pl [V responds]
+  https://www.gov.pl/web/nauka/nowe-zasady-pisowni--prostsza-bardziej-spojna-ortografia [I: search
+  snippet only, not opened]; RJP https://rjp.pan.pl [V responds]
 - PWN *Poradnia językowa*: https://sjp.pwn.pl/poradnia [V responds]
 - FrequencyWords (H. Dave), `content/2018/pl/pl_full.txt`, CC BY-SA 4.0 content, MIT code:
   https://github.com/hermitdave/FrequencyWords [V, downloaded and counted 8 December 2026]
@@ -758,10 +786,10 @@ In rough order of impact:
   https://clip.ipipan.waw.pl/NationalCorpusOfPolish [V, read 8 December 2026]
 - KWJP frequency lists: https://kwjp.pl/lists/doc/about/en [V, read 8 December 2026]
 - Mandera, P., Keuleers, E., Wodniecka, Z., & Brysbaert, M. (2015). SUBTLEX-PL: subtitle-based
-  word frequency estimates for Polish. *Behavior Research Methods* 47(2), 471–483. [V exists, via
-  search result]
+  word frequency estimates for Polish. *Behavior Research Methods* 47(2), 471–483. [I: search snippet
+  only, not opened]
 - SpokesBiz and Spokes (PELCRA): https://wiki.clarin-pl.eu/en/nlpapplications/list/spokesbiz
-  [V sizes, via search results]; open release
+  [I: sizes from search snippets]; open release
   https://huggingface.co/datasets/pelcra/pl-asr-pelcra-for-bigos (CC BY-NC-ND 4.0) [V, read
   8 December 2026]
 - Morfeusz 2 licence (two-clause BSD, program and SGJP inflection data):
@@ -790,13 +818,13 @@ noun-gender-and-endings | Gender from the ending | grammar | A1 | - | cando.a1.g
 no-articles | No articles | grammar | A1 | noun-gender-and-endings | cando.a1.grammar | Polish has no articles; word order and ten, ta, to do some of the work of the
 personal-pronouns-and-drop | Pronouns and pronoun drop | grammar | A1 | noun-gender-and-endings | cando.a1.grammar, cando.a1.speaking | ja, ty, on, ona, ono, my, wy, oni, one; the verb ending already shows the person, so pronouns appear only for emphasis
 byc-present | być | grammar | A1 | personal-pronouns-and-drop | cando.a1.grammar, cando.a1.speaking | jestem, jesteś, jest, jesteśmy, jesteście, są; nie ma for there is not, as a chunk
-to-jest-and-instrumental-chunks | to jest and jestem studentem | grammar | A1 | byc-present | cando.a1.grammar, cando.a1.speaking | to jest with the basic form for pointing (to jest Ania) and być with the instrumental for jobs and roles (jestem studentem, jestem nauczycielką), learnt as chunks before the instrumental is taught
+to-jest-and-instrumental-chunks | to jest and być + instrumental | grammar | A1 | byc-present | cando.a1.grammar, cando.a1.speaking | to jest with the basic form for pointing, and być with the instrumental of a job or role noun (-em, -ą), learnt as chunks before the instrumental is taught
 present-conjugation-types | Present-tense verb types | grammar | A1 | byc-present | cando.a1.grammar | The -m, -sz type (mam, czytam), the -ę, -isz or -ysz type (mówię, robię) and the -ę, -esz type (piszę, idę, pracuję), each learnt from its first- and second-person forms
 negation-nie-and-double | Negation | grammar | A1 | present-conjugation-types | cando.a1.grammar, cando.a1.interaction | nie before the verb, written apart from it, and double negation with nikt, nic, nigdy, nigdzie
 case-system-intro | The seven cases | grammar | A1 | noun-gender-and-endings | cando.a1.grammar | Why endings change, which question each case answers (kto, co, kogo, czego, komu, z kim, o czym), and the promise that chunks come before tables
 nominative-plural-basic | Plural in the basic form | grammar | A1 | noun-gender-and-endings | cando.a1.grammar | The frequent non-personal plural endings (-y, -i, -e, -a) and the irregular ludzie and dzieci; the plural for groups of men comes at A2
-accusative-singular | The object form | grammar | A1 | case-system-intro | cando.a1.grammar | Direct objects: -a becomes -ę for feminines, masculine people and animals take -a (mam brata), things and neuters do not change; after mieć, lubić, chcieć, kupić
-genitive-of-negation | Nie mam czasu | grammar | A1 | negation-nie-and-double, accusative-singular | cando.a1.grammar, cando.a1.interaction | A negated verb takes its object in the genitive, met first as chunks (nie mam czasu, nie ma problemu, nie ma go)
+accusative-singular | The object form | grammar | A1 | case-system-intro | cando.a1.grammar | Direct objects: -a becomes -ę for feminines, masculine people and animals take -a (brat, brata), things and neuters do not change; after mieć, lubić, chcieć, kupić
+genitive-of-negation | Genitive after nie | grammar | A1 | negation-nie-and-double, accusative-singular | cando.a1.grammar, cando.a1.interaction | A negated verb takes its object in the genitive, met first as chunks: nie with mieć, and nie ma for there is not, with a genitive noun or go
 adjective-agreement-basic | Adjective agreement | grammar | A1 | accusative-singular | cando.a1.grammar | -y or -i, -a and -e in the basic and object forms of the singular (dobry, dobra, dobre; dobrą kawę)
 possessives-moj-twoj | My, your, his, her | grammar | A1 | adjective-agreement-basic | cando.a1.grammar | mój, twój, jego, jej, nasz, wasz, ich in the basic and object forms
 demonstratives-ten-ta-to | ten, ta, to | grammar | A1 | no-articles | cando.a1.grammar | ten, ta, to for this, that and often the; tamten for that one; to jest for this is
@@ -804,52 +832,52 @@ yes-no-questions-czy | Yes/no questions | grammar | A1 | present-conjugation-typ
 question-words | Question words | grammar | A1 | yes-no-questions-czy | cando.a1.interaction | co, kto, gdzie, skąd, dokąd (often gdzie in speech), kiedy, jak, ile, dlaczego and the spoken czemu, który, jaki, czyj
 locative-basic | Where: w and na | grammar | A1 | case-system-intro | cando.a1.grammar, cando.a1.speaking | w or na with the locative for where something is, learnt as chunks (w domu, w pracy, w Polsce, na poczcie, na uczelni), and which places take na
 motion-to-places | Going to places | grammar | A1 | locative-basic | cando.a1.grammar | do with the genitive and na with the object form for going somewhere, as chunks (do domu, do pracy, na pocztę)
-genitive-after-quantities | Quantities and the genitive | grammar | A1 | nominative-plural-basic, case-system-intro | cando.a1.grammar | ile, dużo, mało, trochę and numbers from five with the genitive, as chunks (pięć złotych, dużo ludzi) before the genitive is taught
+genitive-after-quantities | Quantities and the genitive | grammar | A1 | nominative-plural-basic, case-system-intro | cando.a1.grammar | ile, dużo, mało, trochę and numbers from five with the genitive, as chunks (pięć złotych, dużo ludzi); 22 to 24 and the like keep the plural (the złote type) before the genitive is taught
 instrumental-z | With: z | grammar | A1 | case-system-intro | cando.a1.grammar | z with the instrumental for with (z kolegą, z mlekiem) and the frequent ze mną and z tobą
 vocative-in-address | Addressing people | grammar | A1 | case-system-intro | cando.a1.grammar, cando.a1.interaction | The vocative in the address forms heard daily (panie Tomaszu, pani Aniu, mamo, Kasiu); the basic form of a first name in casual address accepted
 modal-verbs | Modal verbs | grammar | A1 | present-conjugation-types | cando.a1.grammar | chcieć, móc, musieć, mieć for be supposed to, and the impersonal trzeba and można, with the infinitive
 lubic-and-podobac-sie | Liking | grammar | A1 | modal-verbs | cando.a1.grammar, cando.a1.speaking | lubić for liking, podobać się with mi for liking how something looks, smakować for food
-reflexive-sie | się | grammar | A1 | present-conjugation-types | cando.a1.grammar | Verbs with się (nazywać się, uczyć się, podobać się) and where się sits, usually early and never first in the clause
+reflexive-sie | się | grammar | A1 | present-conjugation-types | cando.a1.grammar | Verbs with się (nazywać się, uczyć się, podobać się) and where się sits: never first, usually next to its verb, before or after it; clause-final after the verb is normal
 past-tense-gender | Past tense and gender | grammar | A1 | byc-present | cando.a1.grammar, cando.a1.speaking | -łem, -łam, -łeś, -łaś, -ł, -ła, -ło: the speaker's gender shows in the first and second person (byłem, byłam)
 imperative-basic | Imperative | grammar | A1 | present-conjugation-types | cando.a1.grammar, cando.a1.listening | The imperatives of service and instructions (chodź, zobacz, poczekaj), proszę with an infinitive, and niech pan or niech pani for polite commands
 motion-verbs-isc-jechac | iść and jechać | grammar | A1 | present-conjugation-types | cando.a1.grammar | iść on foot and jechać by vehicle, with the future pójdę and pojadę
 conjunctions-i-a-ale | i, a, ale, albo, też | grammar | A1 | - | cando.a1.grammar, cando.a1.writing | Joining with i, a, ale, albo and lub; a as the light contrast (a ty?); też and także for also
 everyday-vocab | Everyday words | vocabulary | A1 | noun-gender-and-endings | cando.a1.vocabulary | Core words for people, things and daily life, each with its gender
-numbers-time | Numbers and time | vocabulary | A1 | genitive-after-quantities | cando.a1.vocabulary, cando.a1.listening | Numbers, dwa and dwie, złoty, złote and złotych, mam ... lat for age, and clock times as chunks (o piątej)
+numbers-time | Numbers and time | vocabulary | A1 | genitive-after-quantities | cando.a1.vocabulary, cando.a1.listening | Numbers, dwa and dwie, złoty, złote and złotych, mieć ... lat for age, and clock times as chunks (o with the ordinal: o piątej), the ordinal taught at A2
 family-vocab | Family | vocabulary | A1 | possessives-moj-twoj | cando.a1.vocabulary | Family members, with the affectionate forms families use (mama, tata, babcia, dziadek)
 food-drink-vocab | Food and drink | vocabulary | A1 | accusative-singular | cando.a1.vocabulary | Foods, drinks and meals as on menus and shopping lists
 home-vocab | Home | vocabulary | A1 | locative-basic | cando.a1.vocabulary | Rooms, furniture and household objects
 colors-vocab | Colours | vocabulary | A1 | adjective-agreement-basic | cando.a1.vocabulary | Basic colours as agreeing adjectives
 body-vocab | Body | vocabulary | A1 | noun-gender-and-endings | cando.a1.vocabulary | Parts of the body, with the irregular plurals ręce, oczy, uszy
 clothing-vocab | Clothes | vocabulary | A1 | accusative-singular | cando.a1.vocabulary | Everyday clothes, sizes and colours when shopping
-weather-vocab | Weather | vocabulary | A1 | - | cando.a1.vocabulary | Weather words and sentences without a subject (pada, jest zimno, jest ciepło)
+weather-vocab | Weather | vocabulary | A1 | - | cando.a1.vocabulary | Weather words and sentences without a subject (pada; zimno and ciepło as predicative adverbs)
 places-town-vocab | Places in town | vocabulary | A1 | locative-basic | cando.a1.vocabulary, cando.a1.reading | Shops, services and places as named on signs, with w or na
-directions-vocab | Directions | vocabulary | A1 | imperative-basic | cando.a1.vocabulary, cando.a1.listening | Left, right, straight on and position words inside instructions
+directions-vocab | Directions | vocabulary | A1 | imperative-basic | cando.a1.vocabulary, cando.a1.listening | w lewo, w prawo and prosto for turning and going on (na lewo also for the side something is on), and obok and naprzeciwko as fixed chunks inside instructions; their cases come at A2, and za and przed for location or direction in two-way-prepositions
 jobs-vocab | Jobs | vocabulary | A1 | noun-gender-and-endings, to-jest-and-instrumental-chunks | cando.a1.vocabulary | Job titles with their long-established feminine forms (nauczyciel and nauczycielka)
-days-months-seasons | Days, months, seasons | vocabulary | A1 | locative-basic | cando.a1.vocabulary | Days, months and seasons, written lower case, w and we with days (we wtorek), and the Slavic month names (styczeń, luty)
+days-months-seasons | Days, months, seasons | vocabulary | A1 | locative-basic, accusative-singular | cando.a1.vocabulary | Days, months and seasons, written lower case, w and we with the object form for days (we wtorek), the Slavic month names (styczeń, luty), and a date as a fixed chunk (day ordinal in -ego, month in the genitive, the stycznia type) for a birthday and today; ordinals as a system at A2
 common-adjectives | Common adjectives | vocabulary | A1 | adjective-agreement-basic | cando.a1.vocabulary | Frequent adjectives, including fajny
 common-verbs | Common verbs | vocabulary | A1 | present-conjugation-types | cando.a1.vocabulary | The most frequent verbs with their type and aspect partner marked
 letter-sound-correspondence | Spelling and sound | pronunciation | A1 | - | cando.a1.phonology, cando.a1.reading | Spelling matches sound: cz, sz, rz, ch, dz, dż; ó said like u, rz like ż, h like ch; ł said like English w and w like v
 sibilant-series | The three hissing series | pronunciation | A1 | letter-sound-correspondence | cando.a1.phonology | s, sz, ś; z, ż, ź; c, cz, ć; dz, dż, dź: three places of articulation that change words, practised as minimal pairs
 soft-consonants-and-i | ś, ć, ń, ź, dź and si, ci, ni | pronunciation | A1 | sibilant-series | cando.a1.phonology, cando.a1.reading | The soft consonants written with an accent before a consonant or at the end, and with a following i before a vowel (ś in coś, si in siostra)
 y-vs-i-vowel | y and i | pronunciation | A1 | letter-sound-correspondence | cando.a1.phonology | y as a vowel of its own, distinct from i (być and bić)
-nasal-vowels | ą and ę | pronunciation | A1 | letter-sound-correspondence | cando.a1.phonology | ą and ę as nasal vowels before s, sz, w and similar, as a vowel plus n or m before stops (ręka, kąt), and the ę at the end of a word said as e in everyday speech (idę, się)
+nasal-vowels | ą and ę | pronunciation | A1 | letter-sound-correspondence | cando.a1.phonology | ą and ę as nasal vowels before s, sz, w and similar, as a vowel plus a nasal consonant at the place of the following stop or affricate (m, n, ń or ŋ: ręka, kąt), denasalised before l and ł, and the ę at the end of a word said as e in everyday speech (idę, się)
 penultimate-stress | Stress on the second-last syllable | pronunciation | A1 | - | cando.a1.phonology | Main stress on the second-last syllable, moving when an ending adds a syllable; the careful exceptions are left for A2
 voicing-assimilation | Voicing and final devoicing | pronunciation | A1 | letter-sound-correspondence | cando.a1.phonology | Voiced consonants said voiceless at the end of a word and before voiceless ones, and w and rz said voiceless after a voiceless consonant (twój, przy)
 alphabet-and-spelling-aloud | Alphabet and spelling aloud | pronunciation | A1 | letter-sound-correspondence | cando.a1.phonology, cando.a1.writing | Letter names, the letters with diacritics (ą, ć, ę, ł, ń, ó, ś, ź, ż) spoken, and the symbols needed to spell an email address
 question-intonation | Question intonation | pronunciation | A1 | yes-no-questions-czy, penultimate-stress | cando.a1.phonology, cando.a1.interaction | A rise at the end of yes/no questions without czy, and a fall in question-word questions
-typing-polish-diacritics | Typing Polish letters | pronunciation | A1 | letter-sound-correspondence, alphabet-and-spelling-aloud | cando.a1.writing, cando.a1.online | Typing ą ć ę ł ń ó ś ź ż on the iOS Polish keyboard (long press) and the Polish programmer's layout (right Alt plus the base letter), and when chat without diacritics is accepted
+typing-polish-diacritics | Typing Polish letters | pronunciation | A1 | letter-sound-correspondence, alphabet-and-spelling-aloud | cando.a1.writing, cando.a1.online | Typing ą ć ę ł ń ó ś ź ż on the iOS Polish keyboard (long press) and the Polish programmer's layout (right Alt plus the base letter; ź on right Alt + x), and when chat without diacritics is accepted
 introducing-yourself | Introducing yourself | phrasing | A1 | byc-present, question-words, greetings-politeness, pan-pani-formal | cando.a1.speaking, cando.a1.interaction | Name, origin, where you live, age, job and languages, and asking the same of others with ty or with pan and pani
 likes-and-dislikes | Likes and dislikes | phrasing | A1 | lubic-and-podobac-sie | cando.a1.speaking | Saying what you like and dislike with lubić, podobać się and nie lubić
 everyday-transactions | Everyday transactions | phrasing | A1 | numbers-time, modal-verbs, accusative-singular | cando.a1.interaction, cando.a1.listening | Ordering, asking prices, buying and paying, with poproszę, chciałbym or chciałabym as a chunk, and proszę in its several uses
 simple-online-posts | Simple online posts | phrasing | A1 | introducing-yourself, likes-and-dislikes, past-tense-gender | cando.a1.online, cando.a1.writing | Short posts about what you did or liked, reacting to posts, and the field labels of Polish forms (imię, nazwisko, data urodzenia)
 relaying-simple-information | Relaying simple information | phrasing | A1 | numbers-time, locative-basic | cando.a1.mediation, cando.a1.reading | Passing on a name, number, price, time or place from a sign, notice or another person
 greetings-politeness | Greetings and politeness | register | A1 | - | cando.a1.interaction | dzień dobry until evening, dobry wieczór, cześć and hej, do widzenia, na razie and pa, dziękuję and dzięki, proszę, przepraszam
-pan-pani-formal | Pan, pani and państwo | register | A1 | personal-pronouns-and-drop | cando.a1.interaction, cando.a1.grammar | pan, pani and państwo with third-person verbs to strangers, older people and at work (czy pan mówi po angielsku?); ty with friends, family and children; who offers ty first
+pan-pani-formal | Pan, pani and państwo | register | A1 | personal-pronouns-and-drop, present-conjugation-types | cando.a1.interaction, cando.a1.grammar | pan, pani and państwo with third-person verbs to strangers, older people and at work (pan or pani with a 3sg verb); ty with friends, family and children; who offers ty first
 everyday-spoken-forms | The Polish you hear | register | A1 | greetings-politeness | cando.a1.listening, cando.a1.interaction | The spoken forms in almost every clip: no and dobra, spoko, dzięki, czemu, gdzie for where to, and the everyday e for final ę; heard from the first week and accepted in casual tasks
 ```
 
-### A2 (44 concepts)
+### A2 (45 concepts)
 
 ```concepts
 aspect-pairs | Aspect pairs | grammar | A2 | past-tense-gender | cando.a2.grammar | Imperfective for process and repetition, perfective for one completed result; pairs made with a prefix (robić, zrobić), a suffix change (kupować, kupić) or another stem (brać, wziąć; mówić, powiedzieć)
@@ -860,24 +888,25 @@ locative-case-full | The locative | grammar | A2 | locative-basic | cando.a2.gra
 consonant-alternations | Stem changes before -e | grammar | A2 | locative-case-full | cando.a2.grammar | The stem changes that come with the -e ending and elsewhere: r and rz, t and ci, k and c, ł and l, a and e, o and ó (siostra and siostrze, ręka and ręce, Kraków and w Krakowie, miasto and w mieście)
 instrumental-case-full | The instrumental | grammar | A2 | instrumental-z, to-jest-and-instrumental-chunks | cando.a2.grammar | Singular instrumental -em and -ą after z, przed, za, nad, pod, między, for means (jechać autobusem) and after być
 pronoun-case-forms | Pronouns in all cases | grammar | A2 | reflexive-sie, dative-case | cando.a2.grammar | Short and long forms (mi and mnie, cię and ciebie, go and jego, mu and jemu) and the n- after prepositions (z nim, do niej, dla niego)
-virile-plural | Plural for groups with men | grammar | A2 | nominative-plural-basic, past-tense-gender, adjective-agreement-basic | cando.a2.grammar | The masculine personal plural: oni and one, byli and były, adjectives in -i with a stem change (dobrzy, mili), nouns in -i, -y or -owie (studenci, Polacy, panowie)
+virile-plural | Plural for groups with men | grammar | A2 | nominative-plural-basic, past-tense-gender, adjective-agreement-basic | cando.a2.grammar | The masculine personal plural: oni and one, byli and były, adjectives in -i or -y with a stem change (mili, dobrzy, polscy), nouns in -i, -y or -owie (studenci, Polacy, panowie)
 plural-cases-basic | Plural cases in chunks | grammar | A2 | nominative-plural-basic | cando.a2.grammar | Plural location, with and for forms in frequent chunks (w sklepach, z dziećmi, dla dzieci)
 adjective-declension-singular | Adjectives in all singular cases | grammar | A2 | adjective-agreement-basic, genitive-case | cando.a2.grammar | Adjective endings in every singular case, including the surnames in -ski and -ska that decline like adjectives
 motion-verbs-determinate | One-way and habitual motion | grammar | A2 | motion-verbs-isc-jechac, aspect-pairs | cando.a2.grammar | iść and chodzić, jechać and jeździć, lecieć and latać; prefixed motion verbs (przyjść, wyjść, wejść, pojechać)
 comparative-superlative | Comparison | grammar | A2 | adjective-declension-singular | cando.a2.grammar | -szy and -ejszy, naj- for the superlative, niż and od for than, bardziej and najbardziej, and lepszy, gorszy, większy, mniejszy
-dative-experiencer | jest mi zimno | grammar | A2 | dative-case, pronoun-case-forms | cando.a2.grammar, cando.a2.speaking | Feelings and states with a dative person: jest mi zimno, jest mi przykro, chce mi się, podoba mi się, smakuje mi
-subordinators-basic | że, bo, kiedy, jeśli | grammar | A2 | conjunctions-i-a-ale | cando.a2.grammar, cando.a2.writing | że, bo, ponieważ, kiedy, gdy, jak, jeśli and jeżeli, with the comma before them
+dative-experiencer | Dative for feelings | grammar | A2 | dative-case, pronoun-case-forms | cando.a2.grammar, cando.a2.speaking | Feelings and states with a dative person: a dative pronoun with a predicative adverb (mi with zimno or przykro), chcieć się, podobać się and smakować
+subordinators-basic | że, bo, kiedy, jeśli | grammar | A2 | conjunctions-i-a-ale | cando.a2.grammar, cando.a2.writing | że, bo, ponieważ, kiedy, gdy, jak, jeśli and jeżeli, with the comma before them, and żeby or aby with an infinitive for purpose with the same subject, as a chunk
 conditional-polite | Polite conditional | grammar | A2 | modal-verbs, past-tense-gender | cando.a2.grammar, cando.a2.interaction | chciałbym or chciałabym, mógłby pan, czy mogłaby pani as polite units before the full conditional at B1
-numerals-and-case | Numbers and case | grammar | A2 | genitive-case, virile-plural | cando.a2.grammar | One agrees; two to four take the plural; five and up take the genitive, with a neuter singular verb when the numeral is the subject; dwa, dwie and dwaj or dwóch for men; ages with lat; prices
+numerals-and-case | Numbers and case | grammar | A2 | genitive-case, virile-plural | cando.a2.grammar | One agrees; numbers ending in two to four, except 12 to 14, take the nominative plural; every other number from five up, including 12 to 14 and compounds ending in one, takes the genitive plural, with a neuter singular verb when the numeral is the subject; dwa, dwie and dwaj or dwóch for men; ages with lat; prices
 time-expressions | Time expressions | grammar | A2 | locative-case-full | cando.a2.grammar | w poniedziałek, w weekend, o piątej, za godzinę, tydzień temu, od ... do, przez dwa dni, and the case behind each
 relative-ktory | który | grammar | A2 | subordinators-basic | cando.a2.grammar | który agreeing with its noun in gender and number, with its case from its own clause; the spoken co as a relative recognised
-diminutives | Diminutives | grammar | A2 | noun-gender-and-endings | cando.a2.grammar, cando.a2.vocabulary | -ek, -ka, -ko, -eczek and -eczka, frequent in speech for small things, affection and politeness (chwileczkę, kawka, piwko), and the everyday first names (Kasia, Tomek)
+diminutives | Diminutives | grammar | A2 | noun-gender-and-endings | cando.a2.grammar, cando.a2.vocabulary | -ek, -ka, -ko, -eczek and -eczka, frequent in speech for small things, affection and politeness (chwileczkę, kawka, piwko), and the everyday first names (Kasia, Tomek); recognised, and formed from known bases
 imperative-full-and-niech | The imperative and niech | grammar | A2 | imperative-basic, aspect-pairs | cando.a2.grammar, cando.a2.interaction | Forming the imperative from the present stem (no ending, -j, -ij), the first-person plural for let's and the second-person plural; niech with the third person for polite commands and wishes; oby for wishes recognised
 powinien-should | Should: powinien | grammar | A2 | modal-verbs, past-tense-gender | cando.a2.grammar, cando.a2.speaking | powinienem, powinnam, powinien, powinna, powinni: should, with gender endings like the past tense; the impersonal powinno się; the past with był recognised
-adverbs-from-adjectives | Adverbs from adjectives | grammar | A2 | adjective-agreement-basic, comparative-superlative | cando.a2.grammar | Adverbs in -o and in -e or -ie from adjectives, with the stem changes (szybko, dobrze, źle), their comparatives in -ej and the irregular lepiej and gorzej, and the predicative adverbs of states
+adverbs-from-adjectives | Adverbs from adjectives | grammar | A2 | adjective-agreement-basic | cando.a2.grammar | Adverbs in -o and in -e or -ie from adjectives, with the stem changes (szybko, dobrze, źle), their comparatives in -ej and the irregular lepiej and gorzej, and the predicative adverbs of states
+ordinals-and-dates | Ordinals and dates | grammar | A2 | numerals-and-case | cando.a2.grammar | Ordinals as a system and in dates (ósmego grudnia), który for asking the date, years read with ordinals (recognised), oba, obie and obaj, and the collective numerals with children and mixed groups (dwoje dzieci); re-levelled from B1 on 9 Dec 2026
 shopping-money-vocab | Shopping and money | vocabulary | A2 | everyday-transactions | cando.a2.vocabulary | Shops, quantities, prices, offers and paying by card or phone
 travel-transport-vocab | Travel and transport | vocabulary | A2 | motion-verbs-determinate | cando.a2.vocabulary, cando.a2.listening | Tickets, apps, platforms, delays and announcements
-health-vocab | Health | vocabulary | A2 | body-vocab, dative-experiencer | cando.a2.vocabulary | Illness and pain (boli mnie, źle się czuję), the doctor and the pharmacy
+health-vocab | Health | vocabulary | A2 | body-vocab, dative-experiencer | cando.a2.vocabulary | Illness and pain (boleć with the person in the object form; czuć się), the doctor and the pharmacy
 daily-routine-vocab | Daily routine | vocabulary | A2 | reflexive-sie | cando.a2.vocabulary | The day's routine verbs, many with się
 leisure-sports-vocab | Leisure and sports | vocabulary | A2 | likes-and-dislikes | cando.a2.vocabulary | Hobbies, sports, football and volleyball, the allotment and going out
 describing-people | Describing people | vocabulary | A2 | adjective-declension-singular | cando.a2.vocabulary | Appearance and character
@@ -886,11 +915,11 @@ nature-and-animals-vocab | Nature and animals | vocabulary | A2 | locative-case-
 holidays-and-customs-vocab | Holidays and customs | vocabulary | A2 | days-months-seasons, food-drink-vocab | cando.a2.vocabulary, cando.a2.interaction | Wigilia and its customs, Easter, All Saints' Day, imieniny and the name-day wish, and what is expected of a guest at each
 nasal-vowel-variants | ą and ę in detail | pronunciation | A2 | nasal-vowels | cando.a2.phonology | How ą and ę sound before each kind of consonant, the final ą kept nasal (idą), and the everyday e for final ę accepted everywhere
 consonant-clusters | Consonant clusters | pronunciation | A2 | sibilant-series, voicing-assimilation | cando.a2.phonology | Long clusters (wszystko, pstrąg, chrząszcz) said without inserted vowels
-stress-exceptions-and-variation | Stress exceptions | pronunciation | A2 | penultimate-stress | cando.a2.phonology, cando.a2.listening | The careful antepenultimate stress of -liśmy and -liście forms and some loans (matematyka, uniwersytet), and the everyday second-last stress; both accepted
+stress-exceptions-and-variation | Stress exceptions | pronunciation | A2 | penultimate-stress | cando.a2.phonology, cando.a2.listening | The careful stress: antepenultimate in past -liśmy and -liście, in the conditional singular and 3pl (-łbym, -łbyś, -łby, -liby) and in -yka and -ika loans (matematyka); fourth from the end in the conditional -libyśmy and -libyście; the everyday second-last stress accepted throughout
 everyday-connectors | Everyday connectors | phrasing | A2 | subordinators-basic | cando.a2.writing, cando.a2.speaking | i, a, ale, bo, więc, potem and później to join simple sentences
-invitations-and-arrangements | Invitations and arrangements | phrasing | A2 | conditional-polite, time-expressions | cando.a2.interaction | Inviting, accepting, declining with a reason, suggesting a time and place, with masz ochotę na and może pójdziemy
+invitations-and-arrangements | Invitations and arrangements | phrasing | A2 | conditional-polite, time-expressions | cando.a2.interaction | Inviting, accepting, declining with a reason, suggesting a time and place, with mieć ochotę na and może with a first-person plural future
 online-transactions | Online transactions | phrasing | A2 | simple-online-posts, everyday-transactions | cando.a2.online | Booking, ordering and registering online, and the confirmation messages
-relaying-the-main-point | Relaying the main point | phrasing | A2 | relaying-simple-information, subordinators-basic | cando.a2.mediation, cando.a2.reading | Passing on the main point of a short notice, message or announcement with pisze, że
+relaying-the-main-point | Relaying the main point | phrasing | A2 | relaying-simple-information, subordinators-basic | cando.a2.mediation, cando.a2.reading | Passing on the main point of a short notice, message or announcement with pisać, że
 group-task-language | Group task language | phrasing | A2 | conditional-polite, imperative-basic | cando.a2.mediation, cando.a2.online | Asking what others think, suggesting with zróbmy, chodźmy and może, agreeing and dividing up a simple task
 telling-what-you-did | Telling what you did | phrasing | A2 | past-tense-gender, aspect-pairs, everyday-connectors | cando.a2.speaking, cando.a2.listening | A short series of past events about the weekend, a trip or work, with the right aspect for each event
 polite-requests | Polite requests | register | A2 | conditional-polite, pan-pani-formal | cando.a2.interaction | Requests with the conditional and pan or pani, czy mógłby pan, proszę pana or pani, and the softening chwileczkę
@@ -898,28 +927,27 @@ informal-messages | Informal messages | register | A2 | everyday-spoken-forms, s
 titles-and-address | Titles and names in address | register | A2 | vocative-in-address, pan-pani-formal | cando.a2.interaction, cando.a2.reading | pan and pani with a first name, surname or title (pani Aniu, panie doktorze, pani profesor), surnames that do or do not decline (pani Nowak, pana Nowaka), and when first names alone are fine
 ```
 
-### B1 (46 concepts)
+### B1 (45 concepts)
 
 ```concepts
 conditional-full | The conditional | grammar | B1 | conditional-polite | cando.b1.grammar | -bym, -byś, -by, -byśmy, -byście with the -ł form in all persons, the by that can move to an earlier word in speech, and the past conditional recognised
 if-clauses-jesli-gdyby | Real and unreal conditions | grammar | B1 | conditional-full, subordinators-basic | cando.b1.grammar, cando.b1.speaking | jeśli, jeżeli and the spoken jak for real conditions; gdyby with its person forms (gdybym, gdybyś) for unreal ones
-zeby-clauses | żeby clauses | grammar | B1 | conditional-full | cando.b1.grammar | żeby and aby with person forms for purpose, wishes and requests (chcę, żebyś przyszedł)
+zeby-clauses | żeby clauses | grammar | B1 | conditional-full | cando.b1.grammar | żeby and aby with person forms for purpose, wishes and requests (żeby with the -ł form and a person ending, as żebyś, for a different subject)
 plural-declension-full | All plural cases | grammar | B1 | plural-cases-basic, virile-plural, adjective-declension-singular | cando.b1.grammar, cando.b1.writing | All plural case endings of nouns and adjectives in writing: the genitive plural in -ów, -i, -y or no ending, and the object form of men's plurals that looks like the genitive
-passive-and-impersonal | Passive and impersonal forms | grammar | B1 | reflexive-sie, past-tense-gender | cando.b1.grammar, cando.b1.reading | być or zostać with the passive participle (został zbudowany), the impersonal -no and -to (zrobiono, powiedziano) and the impersonal się (mówi się, tu się nie pali)
-passive-participles | Passive participles | grammar | B1 | passive-and-impersonal | cando.b1.grammar | -ny, -ony and -ty participles and the short forms of signs and notices (zamknięte, otwarte, zajęte)
-aspect-in-narrative-and-commands | Aspect in stories and commands | grammar | B1 | aspect-pairs, imperative-basic | cando.b1.grammar, cando.b1.speaking | Aspect choice in past narratives, the imperfective in negative commands (nie rób tego) and the perfective in one-off requests
+passive-and-impersonal | Passive and impersonal forms | grammar | B1 | reflexive-sie, past-tense-gender | cando.b1.grammar, cando.b1.reading | The impersonal -no and -to forms (zrobiono, powiedziano) and the impersonal się with a 3sg verb, also on signs, produced; być or zostać with a passive participle recognised here and produced in passive-participles
+passive-participles | Passive participles | grammar | B1 | passive-and-impersonal | cando.b1.grammar | -ny, -ony and -ty participles, the short forms of signs and notices (zamknięte, otwarte, zajęte), and the być or zostać passive built from them
+aspect-in-narrative-and-commands | Aspect in stories and commands | grammar | B1 | aspect-pairs, imperative-basic | cando.b1.grammar, cando.b1.speaking | Aspect choice in past narratives, the imperfective in negative commands (nie with an imperfective imperative) and the perfective in one-off requests
 prefixed-verbs-meaning | Prefixes and meaning | grammar | B1 | aspect-pairs | cando.b1.grammar, cando.b1.vocabulary | How prefixes change meaning as well as aspect (pisać, napisać, podpisać, przepisać, zapisać)
 indefinite-and-negative-pronouns | Indefinite pronouns | grammar | B1 | negation-nie-and-double | cando.b1.grammar | ktoś, coś, gdzieś, kiedyś, jakiś, ktokolwiek, cokolwiek, byle, nikt, nic
 indirect-speech-and-questions | Indirect speech | grammar | B1 | subordinators-basic | cando.b1.grammar, cando.b1.mediation | The original tense kept in reported speech, że for statements and czy for reported yes/no questions
 verbal-nouns-nie | Verbal nouns | grammar | B1 | passive-participles | cando.b1.grammar | -nie and -cie nouns from verbs (czytanie, gotowanie, picie)
-ordinals-and-dates | Ordinals and dates | grammar | B1 | numerals-and-case | cando.b1.grammar | Ordinals in dates (ósmego grudnia), który dzisiaj, oba, obie and obaj, and the collective numerals with children and mixed groups (dwoje dzieci)
 connector-adverbs | Connecting adverbs | grammar | B1 | subordinators-basic | cando.b1.grammar, cando.b1.writing | więc, dlatego, jednak, zatem, mimo to, and przecież for what both speakers already know
 word-order-and-emphasis | Word order and emphasis | grammar | B1 | reflexive-sie | cando.b1.grammar, cando.b1.speaking | Known information first and new information last, and the marked orders of speech
 reflexive-swoj | swój | grammar | B1 | possessives-moj-twoj | cando.b1.grammar | swój for the subject's own, where jego or jej would mean someone else's
-verb-government | Verbs and their cases | grammar | B1 | dative-case, genitive-case, instrumental-case-full | cando.b1.grammar | Verbs with a fixed case or preposition (czekać na, pytać o, bać się, szukać, potrzebować, interesować się, zależeć na), learnt as units
-mobile-person-endings-recognition | gdzieś był | grammar | B1 | past-tense-gender | cando.b1.listening | The past-tense person ending moved onto an earlier word in casual speech (gdzieś był for gdzie byłeś, cośmy zrobili), recognition only
+verb-government | Verbs and their cases | grammar | B1 | dative-case, genitive-case, instrumental-case-full | cando.b1.grammar | Verbs with a fixed case or preposition (czekać na, pytać o, bać się, szukać, potrzebować, interesować się, zależeć na), learnt as units, and the partitive genitive after perfective verbs of taking and consuming (napić się, kupić with a mass noun)
+mobile-person-endings-recognition | Moved person endings | grammar | B1 | past-tense-gender | cando.b1.listening | The past-tense person ending moved onto an earlier word in casual speech (-ś or -śmy on gdzie, co or że, so that gdzieś can mean where you), recognition only
 spelling-o-u-rz-z-ch-h | ó or u, rz or ż, ch or h | grammar | B1 | letter-sound-correspondence, consonant-alternations | cando.b1.writing | Choosing ó or u, rz or ż, ch or h from word families (stół and stoły, morze and morski) and the core lists
-two-way-prepositions | Location or direction | grammar | B1 | locative-case-full, instrumental-case-full, motion-verbs-determinate | cando.b1.grammar | Location against direction: w and na with the locative or the object form; nad, pod, przed, za and między with the instrumental or the object form; z, od and spod for from, with the genitive
+two-way-prepositions | Location or direction | grammar | B1 | locative-case-full, instrumental-case-full, motion-verbs-determinate | cando.b1.grammar | Location, direction and source: w or na with the locative for where; do with the genitive (w-places) or na with the object form (na-places) for where to, w with the object form only in fixed chunks (w prawo, w góry); nad, pod, przed, za and między with the instrumental for where and the object form for where to; z, od, spod and zza with the genitive for where from; the posture and placement pairs stać and stawiać, leżeć and kłaść, wisieć and wieszać
 time-clauses-zanim-dopoki | Time clauses | grammar | B1 | subordinators-basic, aspect-pairs | cando.b1.grammar, cando.b1.writing | zanim, dopóki with its nie, odkąd, aż, jak tylko and gdy, with the aspect each usually takes
 reflexive-siebie-and-reciprocals | siebie and each other | grammar | B1 | reflexive-sie, pronoun-case-forms | cando.b1.grammar | The reflexive pronoun in every case (siebie, sobie, sobą), się for each other, and siebie nawzajem and jeden drugiego for an explicit reciprocal
 causation-kazac-pozwolic | Making and letting | grammar | B1 | dative-case, modal-verbs | cando.b1.grammar | Getting someone to act: kazać and pozwolić with a dative person and an infinitive, dać with an infinitive for let, and zmusić with the object form and do
@@ -929,20 +957,20 @@ housing-vocab | Housing | vocabulary | B1 | home-vocab | cando.b1.vocabulary | R
 everyday-admin-vocab | Everyday admin | vocabulary | B1 | polite-requests | cando.b1.vocabulary, cando.b1.reading | Offices, forms, registration and the PESEL number as word fields
 false-friends | False friends | vocabulary | B1 | everyday-vocab | cando.b1.vocabulary | Words that mislead, keyed by native language (contrast notes)
 everyday-slang-and-loans | Everyday slang and loans | vocabulary | B1 | informal-messages | cando.b1.vocabulary, cando.b1.listening | spoko, luz, serio, ogarnąć, masakra, beka and other colloquial words heard in vlogs
-connected-speech-reductions | Fast-speech reductions | pronunciation | B1 | nasal-vowel-variants, consonant-clusters | cando.b1.listening, cando.b1.phonology | The reductions of fast speech (jest said without t, w ogóle shortened, clusters simplified), recognised and never required
+connected-speech-reductions | Fast-speech reductions | pronunciation | B1 | nasal-vowel-variants, consonant-clusters | cando.b1.listening, cando.b1.phonology | The reductions of fast speech (jest said without t, w ogóle shortened, clusters simplified), never required; recognition only
 intonation-patterns | Intonation patterns | pronunciation | B1 | question-intonation | cando.b1.phonology | Falling statements, rising questions, lists, and the melodies of surprise and politeness
 assimilation-across-words | Voicing across words | pronunciation | B1 | voicing-assimilation | cando.b1.phonology | Voicing across word boundaries and with one-letter prepositions (w kraju said with f, z domu)
 discourse-particles | Discourse particles | phrasing | B1 | everyday-connectors | cando.b1.listening, cando.b1.interaction | no, przecież, chyba, właśnie, jakby, w sumie, czyli, weź and dobra as they shape everyday talk
 spoken-fillers | Spoken fillers | phrasing | B1 | discourse-particles | cando.b1.interaction | yyy, no, wiesz, znaczy and jakby to hold the floor while thinking
 idioms | Idioms | phrasing | B1 | everyday-vocab | cando.b1.vocabulary | Frequent idioms of everyday speech
 sequencing-a-story | Sequencing a story | phrasing | B1 | telling-what-you-did, connector-adverbs | cando.b1.speaking | Telling a story or a film plot in order with najpierw, potem, w końcu
-expressing-opinion | Expressing an opinion | phrasing | B1 | subordinators-basic | cando.b1.speaking, cando.b1.online | myślę, że, moim zdaniem, wydaje mi się, że, and asking for others' views
+expressing-opinion | Expressing an opinion | phrasing | B1 | subordinators-basic | cando.b1.speaking, cando.b1.online | myśleć, że; moim zdaniem; wydawać się with a dative and że; and asking for others' views
 cause-and-consequence | Cause and consequence | phrasing | B1 | connector-adverbs | cando.b1.speaking, cando.b1.writing | Giving reasons and results with bo, ponieważ, dlatego, więc and przez to
 complaints-and-problems | Complaints and problems | phrasing | B1 | polite-requests | cando.b1.interaction | Explaining a problem and complaining politely in a shop, office or flat
-hopes-plans-ambitions | Hopes, plans and ambitions | phrasing | B1 | conditional-full, future-tense | cando.b1.speaking | Talking about plans and hopes with the future, the conditional and mam nadzieję, że
+hopes-plans-ambitions | Hopes, plans and ambitions | phrasing | B1 | conditional-full, future-tense | cando.b1.speaking | Talking about plans and hopes with the future, the conditional and mieć nadzieję, że
 online-comments-and-replies | Online comments and replies | phrasing | B1 | informal-messages | cando.b1.online | Commenting and replying on social media and forums
 summarising-a-short-text | Summarising a short text | phrasing | B1 | relaying-the-main-point | cando.b1.mediation, cando.b1.reading | Passing on the main information of a clear text
-checking-understanding | Checking understanding | phrasing | B1 | indirect-speech-and-questions | cando.b1.interaction, cando.b1.mediation | Repeating back, asking czy dobrze rozumiem, że and confirming details
+checking-understanding | Checking understanding | phrasing | B1 | indirect-speech-and-questions | cando.b1.interaction, cando.b1.mediation | Repeating back, asking with rozumieć, że in a czy question, and confirming details
 informal-go-between | Informal go-between | phrasing | B1 | checking-understanding | cando.b1.mediation | Relaying the main sense of what is said between people informally
 formal-register | Formal register | register | B1 | pan-pani-formal, polite-requests | cando.b1.writing, cando.b1.interaction | Formal letters and emails: Szanowni Państwo, Szanowna Pani, Z poważaniem, and Pozdrawiam for the semi-formal
 spoken-vs-written-polish | Spoken and written Polish | register | B1 | everyday-spoken-forms, informal-messages | cando.b1.listening, cando.b1.writing | What differs between everyday speech and the written standard (particles, reductions, co as a relative, colloquial words) and why writing keeps the standard
@@ -955,13 +983,13 @@ indirect-politeness | Indirect politeness | register | B1 | conditional-full, po
 passive-and-nominal-style | Passive and nominal style | grammar | B2 | passive-participles, verbal-nouns-nie | cando.b2.reading, cando.b2.writing | The written passive, the -no and -to forms and nominalisations in news and reports
 active-participles | Active participles | grammar | B2 | passive-participles | cando.b2.reading, cando.b2.grammar | -ący adjectival participles (pracujący, rosnący), the -ąc adverbial participle (idąc, mówiąc), and the -wszy form recognised (zrobiwszy)
 conditional-past-and-concession | Past conditional and concession | grammar | B2 | conditional-full | cando.b2.grammar, cando.b2.writing | The conditional for past regret, and chociaż, choć, mimo że, nawet jeśli and aczkolwiek
-prefix-figurative-meanings | Figurative prefix meanings | grammar | B2 | prefixed-verbs-meaning | cando.b2.grammar, cando.b2.vocabulary | Prefixed verbs with figurative meanings, and the się combinations for doing enough or too much (najeść się, wyspać się, rozpłakać się)
+prefix-figurative-meanings | Figurative prefix meanings | grammar | B2 | prefixed-verbs-meaning | cando.b2.grammar, cando.b2.vocabulary | Prefixed verbs with figurative meanings, and the się combinations for doing enough (najeść się, wyspać się) and for bursting into an action (rozpłakać się)
 word-formation | Word formation | grammar | B2 | verbal-nouns-nie | cando.b2.vocabulary, cando.b2.grammar | Productive suffixes and prefixes (-ość, -anie, -ciel, -nik, -ski, -owy, nie-) and the augmentative -isko
 irregular-and-mixed-nouns | Irregular and mixed nouns | grammar | B2 | plural-declension-full | cando.b2.grammar | Irregular paradigms (człowiek and ludzie, rok and lata, ręka and ręce, oko and oczy, dziecko and dzieci, przyjaciel), masculine nouns in -a, and loans in -um that do not change in the singular
-correlative-structures | to, co; ten, kto | grammar | B2 | indirect-speech-and-questions | cando.b2.grammar, cando.b2.writing | Correlative pairs (to, co; ten, kto; tam, gdzie; tak, żeby; tyle, ile)
+correlative-structures | to, co; ten, kto | grammar | B2 | indirect-speech-and-questions | cando.b2.grammar, cando.b2.writing | Correlative pairs (to, co; ten, kto; tam, gdzie; tak, żeby; tyle, ile; im ... tym with comparatives)
 iterative-verbs-and-aspect-nuance | Iteratives and aspect nuance | grammar | B2 | aspect-in-narrative-and-commands | cando.b2.grammar | Habitual verbs (bywać, and the rarer czytywać recognised) and finer choices of aspect
 reported-speech-podobno | podobno and reporting | grammar | B2 | indirect-speech-and-questions | cando.b2.mediation, cando.b2.grammar | podobno and ponoć for it is said, rzekomo and jakoby for distance, and reporting verbs that show the speaker's stance
-sie-and-clitic-placement | Where się and short pronouns go | grammar | B2 | word-order-and-emphasis, pronoun-case-forms | cando.b2.grammar | The placement of się and short pronouns in longer sentences and their order together (mi się, go nie)
+sie-and-clitic-placement | Where się and short pronouns go | grammar | B2 | word-order-and-emphasis, pronoun-case-forms | cando.b2.grammar | The placement of się and short pronouns in longer sentences and their order together (mi się, go nie); drifting far from the verb in a long sentence is a style point, not an error
 numeral-declension | Declining numbers | grammar | B2 | ordinals-and-dates, plural-declension-full | cando.b2.grammar, cando.b2.writing | Numbers in all cases (dwóch, trzem, pięcioma, stu, tysiąca), as written and read aloud, and the simplifications of speech
 news-and-media-vocab | News and media | vocabulary | B2 | everyday-admin-vocab | cando.b2.vocabulary, cando.b2.listening | The vocabulary of news, broadcasting and the press
 society-politics-vocab | Society and politics | vocabulary | B2 | news-and-media-vocab | cando.b2.vocabulary | Government, the Sejm and Senate, elections, regions and public debate
@@ -969,15 +997,15 @@ business-and-economy-vocab | Business and economy | vocabulary | B2 | work-and-s
 science-environment-vocab | Science and environment | vocabulary | B2 | nature-and-animals-vocab | cando.b2.vocabulary | Science, climate and the environment
 arts-culture-vocab | Arts and culture | vocabulary | B2 | leisure-sports-vocab | cando.b2.vocabulary | Literature, film, music, theatre and games
 word-building | Word building | vocabulary | B2 | word-formation | cando.b2.vocabulary | Growing vocabulary from roots, prefixes and suffixes, and guessing unknown words
-regional-standard-pronunciation | Regional standard speech | pronunciation | B2 | assimilation-across-words, intonation-patterns | cando.b2.listening, cando.b2.phonology | The Kraków and Poznań voicing across words (brat ojca, tak jest said with voiced consonants) beside the Warsaw voiceless pattern, and regional melodies; recognised and never marked wrong
-reading-aloud-standard | Reading aloud | pronunciation | B2 | nasal-vowel-variants, stress-exceptions-and-variation | cando.b2.phonology, cando.b2.speaking | The careful pronunciation of news reading and formal speech: nasal vowels, numbers and the -liśmy stress
-argument-connectors | Argument connectors | phrasing | B2 | connector-adverbs | cando.b2.writing, cando.b2.speaking | po pierwsze, poza tym, co więcej, niemniej, w związku z tym, z tego wynika
+regional-standard-pronunciation | Regional standard speech | pronunciation | B2 | assimilation-across-words, intonation-patterns | cando.b2.listening, cando.b2.phonology | The Kraków and Poznań voicing across words (brat ojca said with a voiced final t) beside the Warsaw voiceless pattern, and regional melodies; never marked wrong; recognition only
+reading-aloud-standard | Reading aloud | pronunciation | B2 | nasal-vowel-variants, stress-exceptions-and-variation | cando.b2.phonology, cando.b2.speaking | The careful pronunciation of news reading and formal speech: nasal vowels, numbers and the careful stress of -liśmy and conditional forms
+argument-connectors | Argument connectors | phrasing | B2 | connector-adverbs | cando.b2.writing, cando.b2.speaking | po pierwsze, poza tym, co więcej, niemniej, w związku z tym, wynikać z
 concession-and-opposition | Concession and opposition | phrasing | B2 | conditional-past-and-concession | cando.b2.writing, cando.b2.interaction | Conceding a point and opposing it
 facilitating-a-discussion | Facilitating a discussion | phrasing | B2 | checking-understanding | cando.b2.mediation, cando.b2.interaction | Inviting reactions, developing others' ideas and keeping a discussion moving
 hedging-and-nuance | Hedging and nuance | phrasing | B2 | indirect-politeness | cando.b2.speaking, cando.b2.interaction | chyba, raczej, prawdopodobnie, do pewnego stopnia and the conditional to soften claims
 online-collaboration | Online collaboration | phrasing | B2 | online-comments-and-replies | cando.b2.online | Working with several people online, linking contributions and handling disagreement
 polite-disagreement | Polite disagreement | phrasing | B2 | expressing-opinion | cando.b2.interaction | Disagreeing politely and defending a view
-reformulating | Reformulating | phrasing | B2 | spoken-fillers | cando.b2.interaction, cando.b2.speaking | czyli, to znaczy, innymi słowy, chodzi mi o to, że
+reformulating | Reformulating | phrasing | B2 | spoken-fillers | cando.b2.interaction, cando.b2.speaking | czyli, to znaczy, innymi słowy, chodzić o to, że
 relaying-detailed-arguments | Relaying detailed arguments | phrasing | B2 | summarising-a-short-text, reported-speech-podobno | cando.b2.mediation | Passing on detailed information and arguments from complex texts
 structuring-an-argument | Structuring an argument | phrasing | B2 | argument-connectors | cando.b2.writing, cando.b2.speaking | Laying out an argument with its advantages and disadvantages
 verb-noun-collocations | Verb-noun collocations | phrasing | B2 | passive-and-nominal-style | cando.b2.vocabulary, cando.b2.writing | Fixed verb-noun pairs (podjąć decyzję, zadać pytanie, wziąć pod uwagę, zwrócić uwagę)
@@ -991,14 +1019,14 @@ feminine-titles-and-forms | Feminine job titles | register | B2 | jobs-vocab, ti
 
 ```concepts
 complex-sentence-architecture | Complex sentences | grammar | C1 | correlative-structures, passive-and-nominal-style | cando.c1.writing, cando.c1.grammar | Long sentences with several correlatives, participial phrases and embedded clauses, written and read
-colloquial-syntax | Colloquial syntax | grammar | C1 | everyday-colloquial-polish | cando.c1.listening, cando.c1.grammar | The syntax of real conversation: co as an all-purpose relative, a topic named first and picked up again (ta Kaśka, to ona ...), broken-off sentences
+colloquial-syntax | Colloquial syntax | grammar | C1 | everyday-colloquial-polish | cando.c1.listening, cando.c1.grammar | The syntax of real conversation: co as an all-purpose relative, a topic named first and picked up again with to or a pronoun, broken-off sentences
 adverbial-participles-in-writing | -ąc and -wszy in writing | grammar | C1 | active-participles | cando.c1.writing, cando.c1.reading | Adverbial participle phrases used in writing, with the rule that they share the subject of the main clause
 academic-lexicon | Academic lexicon | vocabulary | C1 | word-building | cando.c1.vocabulary, cando.c1.reading | Academic and abstract vocabulary
 proverbs-and-references | Proverbs and references | vocabulary | C1 | idioms | cando.c1.vocabulary | Proverbs, sayings and shared cultural references, including film and cabaret quotations
 synonym-precision | Synonym precision | vocabulary | C1 | word-building | cando.c1.vocabulary | Choosing between near-synonyms
 colloquial-lexicon | Colloquial lexicon | vocabulary | C1 | everyday-colloquial-polish | cando.c1.vocabulary, cando.c1.listening | Slang and colloquial words (kasa, hajs, gadać, kumpel, wkurzać się) and their register
 expressive-intonation | Expressive intonation | pronunciation | C1 | intonation-patterns | cando.c1.phonology | Intonation for irony, surprise, emphasis and attitude
-dialect-pronunciation | Dialect pronunciation | pronunciation | C1 | regional-standard-pronunciation | cando.c1.listening, cando.c1.phonology | Recognising the main regional pronunciations, including Silesian, Podhale highland and Masovian speech and Kashubian-influenced Polish
+dialect-pronunciation | Dialect pronunciation | pronunciation | C1 | regional-standard-pronunciation | cando.c1.listening, cando.c1.phonology | Recognising the main regional pronunciations, including Silesian, Podhale highland and Masovian speech and Kashubian-influenced Polish; recognition only
 debate-and-persuasion | Debate and persuasion | phrasing | C1 | structuring-an-argument | cando.c1.speaking, cando.c1.interaction | Persuading and debating complex subjects
 explaining-cultural-references | Explaining cultural references | phrasing | C1 | proverbs-and-references | cando.c1.mediation | Explaining cultural references and managing ambiguity
 idiomatic-fluency | Idiomatic fluency | phrasing | C1 | idioms, colloquial-lexicon | cando.c1.interaction | Using idiom naturally and spontaneously
@@ -1010,9 +1038,9 @@ wordplay-and-humour | Wordplay and humour | phrasing | C1 | idioms, diminutives 
 written-cohesion | Written cohesion | phrasing | C1 | argument-connectors, sie-and-clitic-placement | cando.c1.writing | Linking a long text with reference words, connectors and word order
 register-switching | Register switching | register | C1 | formal-register, everyday-colloquial-polish | cando.c1.speaking, cando.c1.interaction | Moving between formal, neutral and colloquial Polish as the situation changes, including between pan or pani and ty
 online-tone-and-register | Online tone and register | register | C1 | informal-messages, formal-register | cando.c1.online | Adapting tone and register to platform and audience online
-strong-language-awareness | Strong language | register | C1 | colloquial-lexicon | cando.c1.vocabulary, cando.c1.listening | Recognising swearing, very frequent in casual speech and film, including its use as a filler, and how strong each word is; recognition, never taught for use
+strong-language-awareness | Strong language | register | C1 | colloquial-lexicon | cando.c1.vocabulary, cando.c1.listening | Recognising swearing, very frequent in casual speech and film, including its use as a filler, and how strong each word is; never taught for use; recognition only
 literary-and-journalistic-register | Literary and journalistic register | register | C1 | active-participles, media-register | cando.c1.reading | The conventions of literary prose and of quality journalism
-regions-and-regional-languages | Regions and regional languages | register | C1 | dialect-pronunciation | cando.c1.listening, cando.c1.mediation | The main dialect areas, Kashubian as a regional language with its own standard, Silesian and the debate over its status, highland speech, and the Polish of Lithuania, Ukraine and the diaspora; recognition, without production
+regions-and-regional-languages | Regions and regional languages | register | C1 | dialect-pronunciation | cando.c1.listening, cando.c1.mediation | The main dialect areas, Kashubian as a regional language with its own standard, Silesian and the debate over its status, highland speech, and the Polish of Lithuania, Ukraine and the diaspora; recognition only
 official-polish | Official Polish | register | C1 | everyday-admin-vocab, passive-and-nominal-style | cando.c1.reading, cando.c1.mediation | Reading letters and decisions from offices (tax, social insurance, registration) and explaining them in plain Polish
 ```
 
@@ -1025,7 +1053,7 @@ orthography-and-norm-points | Spelling norms | grammar | C2 | spelling-o-u-rz-z-
 connotation-and-nuance | Connotation and nuance | vocabulary | C2 | synonym-precision | cando.c2.vocabulary | The connotations of near-synonyms, including historically loaded words
 rare-and-literary-lexicon | Rare and literary words | vocabulary | C2 | academic-lexicon | cando.c2.vocabulary, cando.c2.reading | Rare, literary and dated words met in literature and essays
 prosody-for-precision | Prosody for precision | pronunciation | C2 | expressive-intonation | cando.c2.phonology, cando.c2.speaking | Full control of stress, melody and the nasal vowels for fine distinctions of meaning
-regional-accents | Regional accents | pronunciation | C2 | dialect-pronunciation | cando.c2.listening, cando.c2.phonology | Following regional speech at natural speed
+regional-accents | Regional accents | pronunciation | C2 | dialect-pronunciation | cando.c2.listening, cando.c2.phonology | Following regional speech at natural speed; recognition only
 allusion-and-wordplay | Allusion and wordplay | phrasing | C2 | wordplay-and-humour, proverbs-and-references | cando.c2.reading, cando.c2.interaction | Understanding and making allusions and sophisticated wordplay
 building-consensus | Building consensus | phrasing | C2 | steering-a-discussion | cando.c2.mediation | Guiding discussion of complex topics towards agreement
 explaining-how-a-text-works | Explaining how a text works | phrasing | C2 | synthesis-of-sources, irony-and-understatement | cando.c2.mediation | Explaining how a text presents facts and arguments, including slant and irony

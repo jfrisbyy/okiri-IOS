@@ -32,7 +32,7 @@ Counts are reviewer observations by recorded severity, including repaired observ
 | sv | 0 | 1 | 3 | 1 | 3 | 3 | 4 | [C2-sv-resolution.md](C2-sv-resolution.md) |
 | pl | 0 | 0 | 6 | 10 | 8 | 2 | 6 | [C2-pl-resolution.md](C2-pl-resolution.md) |
 | tr | 0 | 0 | 11 | 14 | 7 | 5 | 12 | [C2-tr-resolution.md](C2-tr-resolution.md) |
-| id | 0 | 0 | 6 | 9 | 8 | 0 | 7 | [C2-id-resolution.md](C2-id-resolution.md) |
+| id | 0 | 0 | 7 | 14 | 8 | 1 | 8 | [C2-id-resolution.md](C2-id-resolution.md) |
 
 ## Unwritten concepts
 

@@ -207,8 +207,8 @@
         ],
         "contrast": [
           {
-            "fr": "Pagi ini Rani membantu ibu.",
-            "en": "This morning Rani helps Mum.",
+            "fr": "Pagi ini Rani membantu ibunya.",
+            "en": "This morning Rani helps her mother.",
             "note": "The time can come first."
           }
         ]
@@ -238,11 +238,11 @@
         },
         {
           "id": "svo-word-order.3",
-          "fr": "Pagi ini Rani membantu ibu.",
-          "en": "This morning Rani helps Mum.",
+          "fr": "Pagi ini Rani membantu ibunya.",
+          "en": "This morning Rani helps her mother.",
           "note": "The time can come first.",
-          "ex": "Pagi ini Rani membantu ibu.",
-          "exEn": "This morning Rani helps Mum.",
+          "ex": "Pagi ini Rani membantu ibunya.",
+          "exEn": "This morning Rani helps her mother.",
           "blank": "Rani",
           "alts": [],
           "testable": true
@@ -909,7 +909,7 @@
         {
           "id": "kami-vs-kita.p3",
           "fr": "Pilih jawaban.",
-          "en": "yes, as the other resident",
+          "en": "yes, the listener is one of the two included in our",
           "ask": "In Ini rumah kita berdua, does the speaker include the listener?",
           "ex": "Ini rumah kita berdua.",
           "exEn": "It's the home of the two of us.",
@@ -1570,10 +1570,10 @@
         },
         {
           "id": "time-words-not-tense.7",
-          "fr": "Tadi saya lihat ayah di jalan.",
+          "fr": "Tadi saya lihat Ayah di jalan.",
           "en": "I saw Dad on the road earlier.",
           "note": "Tadi refers to an earlier time.",
-          "ex": "Tadi saya lihat ayah di jalan.",
+          "ex": "Tadi saya lihat Ayah di jalan.",
           "exEn": "I saw Dad on the road earlier.",
           "blank": "Tadi",
           "alts": [],
@@ -3215,10 +3215,10 @@
         },
         {
           "id": "basic-prepositions-di-ke-dari.6",
-          "fr": "Bunga ini untuk nenek.",
+          "fr": "Bunga ini untuk Nenek.",
           "en": "These flowers are for Grandma.",
           "note": "Untuk gives the recipient.",
-          "ex": "Bunga ini untuk nenek.",
+          "ex": "Bunga ini untuk Nenek.",
           "exEn": "These flowers are for Grandma.",
           "blank": "untuk",
           "alts": [],
@@ -3400,10 +3400,10 @@
         {
           "id": "particle-ya-and-tags.6",
           "fr": "Terima kasih, ya.",
-          "en": "Thanks, okay?",
+          "en": "Thanks!",
           "note": "Ya adds conversational warmth.",
           "ex": "Terima kasih, ya.",
-          "exEn": "Thanks, okay?",
+          "exEn": "Thanks!",
           "blank": "ya",
           "alts": [],
           "testable": true
@@ -3872,7 +3872,7 @@
       "category": "grammar",
       "teaching": {
         "rule": "Use yang with a description to pick out one member of a group. Once the shopkeeper knows the thing you mean, yang merah can mean the red one. Add ini or itu to point out a particular choice.",
-        "commonMistake": "Which one takes yang mana. Yang merah asks for the red one, while merah on its own just names a colour.",
+        "commonMistake": "Which one takes yang mana. Yang merah identifies the red one and can request it in a shop, while merah on its own just names a colour.",
         "examples": [
           {
             "fr": "Saya cari yang kecil.",
@@ -4009,7 +4009,7 @@
         {
           "id": "yang-the-one.p1",
           "fr": "Pilih jawaban.",
-          "en": "Yang hitam, tolong.",
+          "en": "Saya mau yang hitam, Bu.",
           "ask": "Two bags are on the counter. Ask for the black one.",
           "ex": "Saya pilih yang hitam.",
           "exEn": "I choose the black one.",
@@ -4492,12 +4492,12 @@
         },
         {
           "id": "family-vocab.5",
-          "fr": "Kami makan bersama kakek.",
+          "fr": "Kami makan bersama Kakek.",
           "en": "We ate with Grandpa.",
           "note": "Kakek means “grandfather” here.",
-          "ex": "Kami makan bersama kakek.",
+          "ex": "Kami makan bersama Kakek.",
           "exEn": "We ate with Grandpa.",
-          "blank": "kakek",
+          "blank": "Kakek",
           "alts": [],
           "testable": true
         },
@@ -5228,12 +5228,12 @@
         },
         {
           "id": "body-vocab.5",
-          "fr": "Dia menunjuk hidung sendiri.",
+          "fr": "Dia menunjuk hidungnya sendiri.",
           "en": "He points at his own nose.",
-          "note": "Hidung means “nose” here.",
-          "ex": "Dia menunjuk hidung sendiri.",
+          "note": "Hidungnya means “nose” here.",
+          "ex": "Dia menunjuk hidungnya sendiri.",
           "exEn": "He points at his own nose.",
-          "blank": "hidung",
+          "blank": "hidungnya",
           "alts": [],
           "testable": true
         },
@@ -5311,14 +5311,14 @@
         {
           "id": "body-vocab.p2",
           "fr": "Dia menunjuk ___ sendiri.",
-          "en": "hidung",
+          "en": "hidungnya",
           "ask": "Complete the Indonesian for “He points at his own nose.”: Dia menunjuk ___ sendiri.",
-          "ex": "Dia menunjuk hidung sendiri.",
+          "ex": "Dia menunjuk hidungnya sendiri.",
           "exEn": "He points at his own nose.",
           "options": [
-            "telinga",
-            "gigi",
-            "bahu"
+            "telinganya",
+            "giginya",
+            "bahunya"
           ],
           "mode": "recognition"
         },
@@ -5727,7 +5727,7 @@
         ],
         "contrast": [
           {
-            "fr": "Saya periksa ke puskesmas.",
+            "fr": "Saya mau periksa di puskesmas.",
             "en": "I'm going for a checkup at the community health centre.",
             "note": "Puskesmas names the health centre."
           }
@@ -5758,10 +5758,10 @@
         },
         {
           "id": "places-town-vocab.3",
-          "fr": "Saya periksa ke puskesmas.",
+          "fr": "Saya mau periksa di puskesmas.",
           "en": "I'm going for a checkup at the community health centre.",
           "note": "Puskesmas names the health centre.",
-          "ex": "Saya periksa ke puskesmas.",
+          "ex": "Saya mau periksa di puskesmas.",
           "exEn": "I'm going for a checkup at the community health centre.",
           "blank": "puskesmas",
           "alts": [],
@@ -5866,7 +5866,7 @@
           "en": "Puskesmas",
           "ask": "Which sign points to a community health centre?",
           "ex": "Puskesmas ada di depan pasar.",
-          "exEn": "The community health centre is opposite the market.",
+          "exEn": "The community health centre is in front of the market.",
           "options": [
             "Stasiun",
             "Pos keamanan",
@@ -7631,11 +7631,11 @@
         },
         {
           "id": "r-sound.6",
-          "fr": "Ayah membuka layar ponselnya.",
-          "en": "Dad opens his phone screen.",
+          "fr": "Ayah membersihkan layar ponselnya.",
+          "en": "Dad cleans his phone screen.",
           "note": "Layar has initial l and final r.",
-          "ex": "Ayah membuka layar ponselnya.",
-          "exEn": "Dad opens his phone screen.",
+          "ex": "Ayah membersihkan layar ponselnya.",
+          "exEn": "Dad cleans his phone screen.",
           "blank": "layar",
           "alts": [],
           "testable": true
@@ -8584,11 +8584,11 @@
         },
         {
           "id": "likes-and-dislikes.9",
-          "fr": "Yang paling saya suka berenang.",
-          "en": "What I like most is swimming.",
+          "fr": "Saya paling suka berenang.",
+          "en": "I like swimming best.",
           "note": "The activity is named directly.",
-          "ex": "Yang paling saya suka berenang.",
-          "exEn": "What I like most is swimming.",
+          "ex": "Saya paling suka berenang.",
+          "exEn": "I like swimming best.",
           "blank": "berenang",
           "alts": [],
           "testable": true
@@ -10654,7 +10654,7 @@
           "options": [
             "Rina memasak nasi.",
             "Rina makan nasi.",
-            "Nasi membeli Rina."
+            "Sayur dimasak Rina."
           ],
           "mode": "recognition"
         },
@@ -10737,10 +10737,10 @@
         },
         {
           "id": "di-joined-or-apart.4",
-          "fr": "Jaketnya tinggal di rumah.",
+          "fr": "Jaketnya tertinggal di rumah.",
           "en": "The jacket was left at home.",
           "note": "Rumah names a place.",
-          "ex": "Jaketnya tinggal di rumah.",
+          "ex": "Jaketnya tertinggal di rumah.",
           "exEn": "The jacket was left at home.",
           "blank": "di rumah",
           "alts": [],
@@ -10868,7 +10868,7 @@
         "examples": [
           {
             "fr": "Tolong ambilkan Ibu kacamata.",
-            "en": "Please fetch Mum her glasses.",
+            "en": "Please fetch a pair of glasses for Mum.",
             "note": "Ibu benefits from the action."
           },
           {
@@ -10889,10 +10889,10 @@
         {
           "id": "suffix-kan.1",
           "fr": "Tolong ambilkan Ibu kacamata.",
-          "en": "Please fetch Mum her glasses.",
+          "en": "Please fetch a pair of glasses for Mum.",
           "note": "Ibu benefits from the action.",
           "ex": "Tolong ambilkan Ibu kacamata.",
-          "exEn": "Please fetch Mum her glasses.",
+          "exEn": "Please fetch a pair of glasses for Mum.",
           "blank": "ambilkan",
           "alts": [],
           "testable": true
@@ -11002,13 +11002,13 @@
           "id": "suffix-kan.p1",
           "fr": "Pilih jawaban.",
           "en": "Rani",
-          "ask": "In Tolong belikan Rani roti, who receives the benefit?",
-          "ex": "Tolong belikan Rani roti.",
-          "exEn": "Please buy Rani some bread.",
+          "ask": "In Dina membelikan Rani roti, who is the bread for?",
+          "ex": "Dina membelikan Rani roti.",
+          "exEn": "Dina buys Rani some bread.",
           "options": [
-            "the bread",
-            "the shop door",
-            "the shopping bag"
+            "Dina",
+            "both Dina and the seller",
+            "only the person selling it"
           ],
           "mode": "recognition"
         },
@@ -11077,7 +11077,7 @@
           "note": "Terbuka describes the current state.",
           "ex": "Pintu kamarnya terbuka.",
           "exEn": "The door of the room is open.",
-          "blank": "Pintu",
+          "blank": "terbuka",
           "alts": [],
           "testable": true
         },
@@ -12335,7 +12335,7 @@
       "level": "A2",
       "category": "grammar",
       "teaching": {
-        "rule": "A repeated form can express manner, a distributed meaning or a lexical word whose meaning you learn as a whole. Pelan-pelan means slowly, each in masing-masing distributes, and kupu-kupu names a butterfly. Notice the hyphen in standard writing.",
+        "rule": "A repeated form can express manner, a distributed meaning or a lexical word whose meaning you learn as a whole. Pelan-pelan means slowly, masing-masing means each and assigns a share to every person, and kupu-kupu names a butterfly. Notice the hyphen in standard writing.",
         "commonMistake": "Do not interpret every doubled form as a plural. One butterfly is still seekor kupu-kupu.",
         "examples": [
           {
@@ -12704,7 +12704,7 @@
       "category": "grammar",
       "teaching": {
         "rule": "Untuk can introduce a purpose or a recipient. Supaya, agar or conversational biar can introduce an intended result, often followed by a person and a verb. Ask whether the speaker is saying who receives something or what they hope will happen.",
-        "commonMistake": "Compare air untuk Rani, water for Rani, with bicara pelan supaya Rani bisa dengar, speak slowly so Rani can hear.",
+        "commonMistake": "Compare air untuk Rani, water for Rani, with bicara lebih keras supaya Rani bisa dengar, speak louder so Rani can hear.",
         "examples": [
           {
             "fr": "Saya ke pasar untuk membeli beras.",
@@ -12956,10 +12956,10 @@
         },
         {
           "id": "pe-and-an-nouns.5",
-          "fr": "Kami mencicipi masakan ibu.",
+          "fr": "Kami mencicipi masakan Ibu.",
           "en": "We taste Mum's cooking.",
           "note": "Masakan is prepared food.",
-          "ex": "Kami mencicipi masakan ibu.",
+          "ex": "Kami mencicipi masakan Ibu.",
           "exEn": "We taste Mum's cooking.",
           "blank": "masakan",
           "alts": [],
@@ -12967,10 +12967,10 @@
         },
         {
           "id": "pe-and-an-nouns.6",
-          "fr": "Pembeli itu menunggu uang kembali.",
+          "fr": "Pembeli itu menunggu uang kembalian.",
           "en": "The buyer is waiting for change.",
           "note": "Beli gives pembeli.",
-          "ex": "Pembeli itu menunggu uang kembali.",
+          "ex": "Pembeli itu menunggu uang kembalian.",
           "exEn": "The buyer is waiting for change.",
           "blank": "Pembeli",
           "alts": [],
@@ -13445,7 +13445,7 @@
           {
             "fr": "Kami menunggu kereta di peron dua.",
             "en": "We're waiting for the train on platform two.",
-            "note": "Peron is the railway platform."
+            "note": "Kereta is the train; peron is the platform."
           },
           {
             "fr": "Saya pesan ojek lewat aplikasi.",
@@ -13466,7 +13466,7 @@
           "id": "travel-transport-vocab.1",
           "fr": "Kami menunggu kereta di peron dua.",
           "en": "We're waiting for the train on platform two.",
-          "note": "Peron is the railway platform.",
+          "note": "Kereta is the train; peron is the platform.",
           "ex": "Kami menunggu kereta di peron dua.",
           "exEn": "We're waiting for the train on platform two.",
           "blank": "kereta",

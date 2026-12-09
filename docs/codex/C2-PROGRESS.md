@@ -61,6 +61,7 @@ Continue active Indonesian, Turkish and Swedish authoring; complete fresh accura
 - d4d0c83 Advance Swedish and Indonesian batches and publish final Turkish and Portuguese review evidence
 - 9842b65 Extend Indonesian and attach independent Swedish A and B assessments
 - 97c6ae4 Publish final Turkish review fixes, advance Swedish and reconcile severity counts
+- 2f0ad3c Record Swedish level-fit findings and independent Indonesian A1 accuracy coverage
 
 ## Current structural inventory
 

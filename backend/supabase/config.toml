@@ -211,3 +211,7 @@ verify_jwt = false
 # devices with their own paired token (X-Kids-Device); the gateway's JWT check would refuse the device calls.
 [functions.kids]
 verify_jwt = false
+
+# Family V1 (s08). Fails closed (503) until the Main and Kids stores are wired; the handler checks the adult itself.
+[functions.family]
+verify_jwt = false

@@ -2835,3 +2835,90 @@ nonisolated extension Tuning {
     /// The premium voice (premium Kiri).
     static let ttsRemoteFeaturePremium: String = "tts_premium"
 }
+
+// MARK: - Continuous placement (`ContinuousPlacementEstimate`, `ContinuousPlacementStore`). The working estimate learned
+// from everyday graded activity and the starting point it commits. Edit only inside this block.
+
+nonisolated extension Tuning {
+    // The estimator's prior and drift (`ContinuousPlacementEstimate`).
+    /// The band whose placement θ is every skill's prior mean before any evidence.
+    static let continuousPlacementPriorLevel: CEFRLevel = .A1
+    /// Prior standard deviation of each skill's ability, θ units.
+    static let continuousPlacementPriorSD: Double = 1.5
+    /// Prior correlation between any two skills' abilities.
+    static let continuousPlacementPriorCorrelation: Double = 0.6
+    /// Variance each skill's ability gains per elapsed UTC day without evidence.
+    static let continuousPlacementVariancePerDay: Double = 0.004
+    /// Smallest posterior variance one answer can leave (keeps the update numerically stable).
+    static let continuousPlacementVarianceMinimum: Double = 1e-9
+    /// Days after which the starting point is committed whatever the evidence.
+    static let continuousPlacementCalibrationDays: Double = 7
+    /// Survival probability grammar and vocabulary must both reach at a band's cut for the conservative band.
+    static let continuousPlacementFloorProbability: Double = 0.7
+    /// Probability of the modal band needed to commit the starting point before the deadline.
+    static let continuousPlacementCommitProbability: Double = 0.75
+    /// Simpson slices integrating the bivariate normal over correlation (Plackett's identity); must be even.
+    static let continuousPlacementJointSurvivalSlices: Int = 24
+    /// Largest absolute correlation the joint survival integrates to (keeps the density finite).
+    static let continuousPlacementCorrelationClamp: Double = 0.999
+
+    // Items and the evidence each outcome is worth (`ContinuousPlacementItem`, `ContinuousPlacementOutcome`).
+    /// IRT discrimination an item has when its pack names none.
+    static let continuousPlacementDefaultDiscrimination: Double = 1
+    /// IRT guessing floor an item has when its pack names none.
+    static let continuousPlacementDefaultGuess: Double = 0
+    /// Highest IRT discrimination a usable item may carry.
+    static let continuousPlacementMaxDiscrimination: Double = 4
+    /// Weight of an unassisted graded answer on a calibrated practice or probe item.
+    static let continuousPlacementCalibratedWeight: Double = 1
+    /// Weight of an unassisted graded answer on an uncalibrated practice or probe item.
+    static let continuousPlacementUncalibratedWeight: Double = 0.5
+    /// Weight of an unassisted graded answer in a scene.
+    static let continuousPlacementSceneWeight: Double = 0.5
+    /// Weight of a graded speaking sample.
+    static let continuousPlacementSpeakingSampleWeight: Double = 0.3
+    /// Weight of a "too hard" / "fine" tap on a reading or listening item.
+    static let continuousPlacementDifficultyFeedbackWeight: Double = 0.2
+    /// Weight of a word tap on a vocabulary item (read as a miss).
+    static let continuousPlacementWordTapWeight: Double = 0.1
+    /// Weight of a fast comfort-mode skip of a reading or listening item (read as a miss).
+    static let continuousPlacementFastSkipWeight: Double = 0.05
+    /// A skip counts as fast below this many seconds on the card.
+    static let continuousPlacementFastSkipMaxSeconds: Double = 3
+    /// Fast skips count only in the learner's sessions 1 through this.
+    static let continuousPlacementFastSkipMaxSession: Int = 3
+    /// Most word taps per stimulus that count as evidence.
+    static let continuousPlacementWordTapsPerStimulus: Int = 3
+    /// Most graded answers per skill and stimulus that count as evidence.
+    static let continuousPlacementGradedPerStimulus: Int = 2
+    /// Weight multiplier on a repeat graded answer for the same skill and stimulus.
+    static let continuousPlacementRepeatGradedFactor: Double = 0.7
+    /// Seconds after presentation within which an outcome is still accepted.
+    static let continuousPlacementRecordWindowSeconds: Double = 1_800
+
+    // Probe pacing and choice (`ContinuousPlacementPace`, `ContinuousPlacementStore.nextProbe`).
+    /// Cards since the last probe before another may appear while the starting point is calibrating.
+    static let continuousPlacementProbeSpacingCalibrating: Int = 4
+    /// Cards since the last probe before another may appear once the starting point is committed.
+    static let continuousPlacementProbeSpacingCommitted: Int = 12
+    /// Highest share of learning slots that may be probes while calibrating.
+    static let continuousPlacementProbeShareCalibrating: Double = 0.5
+    /// Highest share of learning slots that may be probes once committed.
+    static let continuousPlacementProbeShareCommitted: Double = 0.2
+    /// Lowest share of cards that must stay media cards when a probe is added.
+    static let continuousPlacementMinMediaShare: Double = 0.7
+    /// Once committed, a skill is probed only while its standard error exceeds this.
+    static let continuousPlacementProbeMinStandardError: Double = 0.65
+    /// Predicted success range a probe must fall in (neither a giveaway nor a wall).
+    static let continuousPlacementProbeSuccessRange: ClosedRange<Double> = 0.65...0.85
+    /// Information-gain boost for grammar and vocabulary probes while calibrating (they set the starting floor).
+    static let continuousPlacementFloorSkillProbeBoost: Double = 1.25
+
+    // Retention anchors (`ContinuousPlacementRetention`).
+    /// Days after proof at which a retention check may be scheduled.
+    static let continuousPlacementRetentionDays: Set<Int> = [7, 30, 90]
+    /// Earliest a retention check is due, as a fraction of its scheduled delay.
+    static let continuousPlacementRetentionEarlyFactor: Double = 0.8
+    /// Latest a retention check is due, as a fraction of its scheduled delay.
+    static let continuousPlacementRetentionLateFactor: Double = 1.2
+}

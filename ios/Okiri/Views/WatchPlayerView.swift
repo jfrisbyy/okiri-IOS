@@ -1208,7 +1208,17 @@ struct WordCaptureSheet: View {
     var reviewedGloss: ReviewedCaptureGloss? = nil
 
     @Environment(AppStore.self) private var store
-    @State private var lookup: LookupState = .loading
+    @State private var legacyLookup: LookupState = .loading
+
+    private var currentReviewedGloss: ReviewedCaptureGloss? {
+        guard let selection else { return nil }
+        return store.reviewedContextualGloss(for: selection, access: captureAccess, reviewed: reviewedGloss)
+    }
+
+    private var lookup: LookupState {
+        guard selection != nil else { return legacyLookup }
+        return currentReviewedGloss.map { .loaded($0.gloss) } ?? .failed(.notConfigured)
+    }
     @State private var attempt = 0
     @State private var path: [WordRoute] = []
 
@@ -1230,7 +1240,7 @@ struct WordCaptureSheet: View {
             case .loaded(let gloss):
                 return CaptureBuilder.contextualDraft(selection: selection, access: captureAccess,
                     sourceType: .listening, sourceTab: TranscriptCapture.sourceTab,
-                    lookup: .gloss(gloss), reviewed: reviewedGloss)
+                    lookup: .gloss(gloss), reviewed: currentReviewedGloss)
             case .failed(let failure):
                 return CaptureBuilder.contextualDraft(selection: selection, access: captureAccess,
                     sourceType: .listening, sourceTab: TranscriptCapture.sourceTab, lookup: .unavailable(failure))
@@ -1310,7 +1320,7 @@ struct WordCaptureSheet: View {
                     GlossRichDetail(gloss: g, accent: accent, onTermTap: selection == nil ? { term in
                         path.append(WordRoute(term: term, context: ""))
                     } : nil)
-                    if let selection, let reviewedGloss, reviewedGloss.attests(selection) {
+                    if let reviewedGloss = currentReviewedGloss {
                         if !reviewedGloss.sense.examples.isEmpty {
                             DisclosureGroup("Reviewed examples") {
                                 ForEach(reviewedGloss.sense.examples, id: \.id) { example in
@@ -1339,17 +1349,10 @@ struct WordCaptureSheet: View {
         // Closing the sheet silences whatever it was speaking (talkmedia-3-4).
         .onDisappear { NaturalVoice.shared.stop() }
         .task(id: attempt) {
-            lookup = .loading
-            if let selection {
-                if let reviewedGloss, reviewedGloss.attests(selection) {
-                    lookup = .loaded(reviewedGloss.gloss)
-                } else {
-                    lookup = .failed(.notConfigured)
-                }
-                return
-            }
+            guard selection == nil else { return }
+            legacyLookup = .loading
             let result = await TranslationService.lookup(term: word, context: context)
-            lookup = LookupState(result)
+            legacyLookup = LookupState(result)
             // The service is reachable: resolve captures saved offline while here (EM-4).
             if result.gloss != nil {
                 await store.resolvePendingTranslations(using: TranslationService.lookup(term:context:))

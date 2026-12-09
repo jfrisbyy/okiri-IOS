@@ -14,9 +14,9 @@ struct ContextualCaptureText: View {
     let onSelection: (ContextualCaptureSelection) -> Void
 
     @State private var frames: [ContextualCaptureSource.Token: CGRect] = [:]
-    @State private var anchor: ContextualCaptureSource.Token?
+    @State private var gesture: ContextualCaptureGesture?
     @State private var candidate: ContextualCaptureSelection?
-    @State private var accessibleAnchor: ContextualCaptureSource.Token?
+    @State private var accessibleGesture: ContextualCaptureGesture?
 
     var body: some View {
         LazyVStack(alignment: .leading, spacing: 8) {
@@ -67,10 +67,8 @@ struct ContextualCaptureText: View {
             Task { @MainActor in frames = value }
         }
         .gesture(ReaderPhrasePress(cancelsTouchesInView: true, action: updateSelection))
-        .onChange(of: source) { _, _ in
-            clearGesture()
-            accessibleAnchor = nil
-        }
+        .onChange(of: source) { _, _ in clearSelection() }
+        .onChange(of: source.revisionIdentity) { _, _ in clearSelection() }
     }
 
     private func tokenButton(_ text: String, cue: ContextualCaptureSource.Cue, index: Int) -> some View {
@@ -83,7 +81,7 @@ struct ContextualCaptureText: View {
         } label: {
             Text(text)
                 .font(font)
-                .background(highlighted || token == accessibleAnchor ? Theme.primary.opacity(0.35) : Color.clear)
+                .background(highlighted || token == accessibleGesture?.anchor ? Theme.primary.opacity(0.35) : Color.clear)
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -94,9 +92,11 @@ struct ContextualCaptureText: View {
             }
         }
         .accessibilityHint("Looks up this word. Use actions to select a phrase.")
-        .accessibilityAction(named: Text("Start phrase here")) { accessibleAnchor = token }
+        .accessibilityAction(named: Text("Start phrase here")) { accessibleGesture = ContextualCaptureGesture(source: source, anchor: token) }
         .accessibilityAction(named: Text("End phrase here")) {
-            if let accessibleAnchor { finish(from: accessibleAnchor, through: token) }
+            let selection = accessibleGesture?.select(through: token, current: source)
+            accessibleGesture = nil
+            if let selection { onSelection(selection) }
         }
     }
 
@@ -105,13 +105,11 @@ struct ContextualCaptureText: View {
         switch state {
         case .began:
             guard let hit else { return }
-            anchor = hit
+            gesture = ContextualCaptureGesture(source: source, anchor: hit)
             candidate = source.select(from: hit, through: hit)
             onHold?()
         case .changed, .ended:
-            if let anchor, let hit, let selection = source.select(from: anchor, through: hit) {
-                candidate = selection
-            }
+            if let hit { candidate = gesture?.select(through: hit, current: source) }
             if state == .ended {
                 let selection = candidate
                 clearGesture()
@@ -126,12 +124,17 @@ struct ContextualCaptureText: View {
 
     private func finish(from anchor: ContextualCaptureSource.Token, through focus: ContextualCaptureSource.Token) {
         guard let selection = source.select(from: anchor, through: focus) else { return }
-        accessibleAnchor = nil
+        accessibleGesture = nil
         onSelection(selection)
     }
 
+    private func clearSelection() {
+        clearGesture()
+        accessibleGesture = nil
+    }
+
     private func clearGesture() {
-        anchor = nil
+        gesture = nil
         candidate = nil
     }
 }

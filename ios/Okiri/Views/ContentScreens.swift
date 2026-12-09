@@ -306,6 +306,7 @@ struct WordReader: View {
         .onChange(of: text) { _, _ in clearSelection() }
         .onChange(of: store.currentTargetLanguage.code) { _, _ in clearSelection() }
         .onChange(of: selectableReading) { _, _ in clearSelection() }
+        .onChange(of: selectableReading?.revisionIdentity) { _, _ in clearSelection() }
         .sheet(item: $target) { t in glossSheet(t) }
         .fullScreenCover(item: $zoomed) { image in ArticleImageViewer(image: image) }
     }
@@ -1122,7 +1123,17 @@ struct GlossSheet: View {
     var reviewedGloss: ReviewedCaptureGloss? = nil
 
     @State private var deviceTranslation: TranslationSession.Configuration?
-    @State private var lookup: LookupState = .loading
+    @State private var legacyLookup: LookupState = .loading
+
+    private var currentReviewedGloss: ReviewedCaptureGloss? {
+        guard let selection else { return nil }
+        return store.reviewedContextualGloss(for: selection, access: captureAccess, reviewed: reviewedGloss)
+    }
+
+    private var lookup: LookupState {
+        guard selection != nil else { return legacyLookup }
+        return currentReviewedGloss.map { .loaded($0.gloss) } ?? .failed(.notConfigured)
+    }
     @State private var attempt = 0
     @State private var note = ""
     @State private var path: [WordRoute] = []
@@ -1155,7 +1166,7 @@ struct GlossSheet: View {
             case .failed(let reason): result = .unavailable(reason)
             }
             return CaptureBuilder.contextualDraft(selection: selection, access: captureAccess,
-                sourceType: .reading, sourceTab: sourceTab, lookup: result, reviewed: reviewedGloss,
+                sourceType: .reading, sourceTab: sourceTab, lookup: result, reviewed: currentReviewedGloss,
                 sourceLevel: sourceLevel, note: note)
         }
         switch lookup {
@@ -1197,11 +1208,11 @@ struct GlossSheet: View {
             do {
                 let result = try await session.translate(term)
                 guard !Task.isCancelled else { return }
-                guard !result.targetText.isEmpty else { lookup = .failed(.serviceError); return }
-                lookup = .loaded(WordGloss(term: term, translation: result.targetText, explanation: "",
+                guard !result.targetText.isEmpty else { legacyLookup = .failed(.serviceError); return }
+                legacyLookup = .loaded(WordGloss(term: term, translation: result.targetText, explanation: "",
                                            example: "", exampleTranslation: ""))
             } catch {
-                if !Task.isCancelled { lookup = .failed(.serviceError) }
+                if !Task.isCancelled { legacyLookup = .failed(.serviceError) }
             }
         }
     }
@@ -1219,7 +1230,7 @@ struct GlossSheet: View {
                     PhoneticLine(text: g.pronunciation)
                 }
             }
-            SpeakButton(text: term, size: 38)
+            if selection == nil { SpeakButton(text: term, size: 38) }
             Spacer()
         }
     }
@@ -1231,8 +1242,8 @@ struct GlossSheet: View {
                 Text(g.translation).font(.headline).foregroundStyle(Theme.text)
                     .fixedSize(horizontal: false, vertical: true)
             }
-            GlossRichDetail(gloss: g, accent: Theme.primary, onTermTap: { path.append(WordRoute(term: $0, context: "")) })
-            if let selection, let reviewedGloss, reviewedGloss.attests(selection),
+            GlossRichDetail(gloss: g, accent: Theme.primary, onTermTap: selection == nil ? { path.append(WordRoute(term: $0, context: "")) } : nil)
+            if let reviewedGloss = currentReviewedGloss,
                !reviewedGloss.sense.examples.isEmpty {
                 DisclosureGroup("Reviewed examples") {
                     ForEach(reviewedGloss.sense.examples, id: \.id) { example in
@@ -1314,15 +1325,8 @@ struct GlossSheet: View {
     }
 
     private func loadGloss() async {
-        lookup = .loading
-        if let selection {
-            if let reviewedGloss, reviewedGloss.attests(selection) {
-                lookup = .loaded(reviewedGloss.gloss)
-            } else {
-                lookup = .failed(.notConfigured)
-            }
-            return
-        }
+        guard selection == nil else { return }
+        legacyLookup = .loading
         let source = store.activeLanguageCode
         let target = store.currentLanguagePair.native.code
         let result: GlossLookup
@@ -1341,7 +1345,7 @@ struct GlossSheet: View {
             }
             return
         }
-        lookup = LookupState(result)
+        legacyLookup = LookupState(result)
         // A successful lookup proves the service is reachable: fill in any
         // captures that were saved offline (E4).
         if case .gloss = result, !store.pendingTranslations.isEmpty {

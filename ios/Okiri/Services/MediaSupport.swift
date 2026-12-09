@@ -359,6 +359,12 @@ nonisolated struct ContextualCaptureSource: Hashable, Sendable {
         self.allowsCrossCueSelection = allowsCrossCueSelection
     }
 
+    func exactlyMatches(_ other: Self) -> Bool {
+        self == other && refreshStrings.elementsEqual(other.refreshStrings) { $0.utf8.elementsEqual($1.utf8) }
+    }
+
+    var revisionIdentity: [[UInt8]] { refreshStrings.map { Array($0.utf8) } }
+
     fileprivate var refreshStrings: [String] {
         var identifiers = [itemID, targetLanguageCode, attributionID, sourcePageRef?.id].compactMap { $0 }
         if case .classroom(let id) = scope { identifiers.append(id) }
@@ -408,6 +414,17 @@ nonisolated struct ContextualCaptureSource: Hashable, Sendable {
 }
 
 // MARK: - Capturing a word from a transcript
+
+/// Binds an in-flight phrase to the source that was visible at its start.
+nonisolated struct ContextualCaptureGesture {
+    let source: ContextualCaptureSource
+    let anchor: ContextualCaptureSource.Token
+
+    func select(through focus: ContextualCaptureSource.Token, current: ContextualCaptureSource) -> ContextualCaptureSelection? {
+        guard source.exactlyMatches(current) else { return nil }
+        return current.select(from: anchor, through: focus)
+    }
+}
 
 /// A current caption clearance from the host. Annotation rights and reviewed
 /// segmentation are separate, so this track is display-only.

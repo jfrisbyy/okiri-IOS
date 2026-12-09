@@ -67,7 +67,7 @@ nonisolated enum DayKey {
 final class AppStore {
     /// Installed by a host with current source revisions, rights and workspace
     /// authority. The pinned app has no approved contextual producer yet.
-    @ObservationIgnored var maySaveContextualSelection: ((ContextualCaptureSelection, LibraryAccess) -> Bool)?
+    var maySaveContextualSelection: ((ContextualCaptureSelection, LibraryAccess) -> Bool)?
     /// Resolves current source identity and return rights for the active personal Library.
     var libraryMediaReturnPolicy: ((String, MediaReturnCue?, LibraryAccess) -> MediaReturnTarget?)?
     var gaps: [GapItem] = []
@@ -3477,6 +3477,13 @@ extension AppStore {
               selection.targetLanguageCode == activeLanguageCode else { return false }
         if case .classroom = selection.scope, access.ownerID == nil { return false }
         return maySaveContextualSelection?(selection, access) == true
+    }
+
+    func reviewedContextualGloss(for selection: ContextualCaptureSelection, access: LibraryAccess?,
+                                 reviewed: ReviewedCaptureGloss?) -> ReviewedCaptureGloss? {
+        guard let access, canSaveContextualSelection(selection, access: access),
+              let reviewed, reviewed.attests(selection) else { return nil }
+        return reviewed
     }
 
     func isCaptureSaved(_ draft: CaptureDraft) -> Bool {

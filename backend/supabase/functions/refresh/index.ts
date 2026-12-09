@@ -24,6 +24,7 @@
 
 import { allowance, QuotaBudget, quotaDay } from "../_shared/quota.ts";
 import { adminClient, config, deadline, finishRun, preflight, recordSpend, requireSecret, runScheduled, spentToday, startRun } from "../_shared/runtime.ts";
+import { errorMessage } from "../_shared/run_log.ts";
 import type { Db } from "../_shared/runtime.ts";
 import { batches, channelRow, channelsByIds, refreshColumns, stillAllowed, videosByIds } from "../_shared/youtube.ts";
 import type { YouTubeClient } from "../_shared/youtube.ts";
@@ -48,8 +49,9 @@ async function refresh(lang: LanguageConfig, opts: { backfillRegions: boolean } 
   const nowIso = now.toISOString();
   const day = quotaDay(now, cfg.quota.resetTimeZone);
   const timeLeft = deadline(cfg.refresh.runTimeBudgetMs);
-  const runId = await startRun(db, "refresh");
   const budget = new QuotaBudget(allowance("refresh", await spentToday(db, day, "youtube"), cfg.quota));
+  // Opened after the ledger read, so a failing read never leaves a run row open (R3).
+  const runId = await startRun(db, "refresh");
   const stats: Record<string, number | boolean> = {
     videosChecked: 0, videosRefreshed: 0, videosDeleted: 0, channelRejectedDeleted: 0, hardLimitDeleted: 0,
     channelsRefreshed: 0, channelsGone: 0, rejectedPurged: 0, searchUsagePurged: 0, stoppedByQuota: false,
@@ -57,6 +59,7 @@ async function refresh(lang: LanguageConfig, opts: { backfillRegions: boolean } 
   };
   let calls = 0;
   let stopped = false;
+  let failed: string | null = null;
 
   try {
     // 1. Videos.
@@ -158,10 +161,13 @@ async function refresh(lang: LanguageConfig, opts: { backfillRegions: boolean } 
     const usageBefore = new Date(now.getTime() - cfg.refresh.searchUsageRetentionDays * DAY_MS).toISOString().slice(0, 10);
     const { count: usage } = await db.from("search_usage").delete({ count: "exact" }).lt("day", usageBefore);
     stats.searchUsagePurged = usage ?? 0;
+  } catch (e) {
+    failed = errorMessage(e); // R3: a run that throws closes its row as 'error', the message in stats.
+    throw e;
   } finally {
     stats.stoppedByQuota = stopped;
     await recordSpend(db, day, "youtube", budget.tally(), { refresh: calls });
-    await finishRun(db, runId, stopped ? "partial" : "ok", stats);
+    await finishRun(db, runId, failed !== null ? "error" : stopped ? "partial" : "ok", failed !== null ? { ...stats, error: failed } : stats);
   }
   return stats;
 }

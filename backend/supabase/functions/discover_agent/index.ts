@@ -17,6 +17,7 @@ import { runDiscover } from "../_shared/discover_agent.ts";
 import { SupabaseJudgeLog, SupabaseOriginals } from "../_shared/originals_store.ts";
 import { meteredLlm, researchClient, stockProviders } from "../_shared/originals_runtime.ts";
 import { SearchModelResearch } from "../_shared/research.ts";
+import { closingRun } from "../_shared/run_log.ts";
 
 Deno.serve((req) =>
   runScheduled(req, "discover_agent", async () => {
@@ -25,12 +26,14 @@ Deno.serve((req) =>
     const now = () => new Date();
     const store = new SupabaseOriginals(db);
     const runId = dry ? null : await startRun(db, "discover_agent");
-    const { llm, caps } = meteredLlm(db, now);
-    // Research calls are metered too (they are the dearest calls).
-    const research: SearchModelResearch = researchClient(llm);
-    const judgeLog = dry ? undefined : new SupabaseJudgeLog(db);
-    const stats = await runDiscover({ store, research, llm, stock: stockProviders(store, now), resolveImages: verifiedCommonsImages, caps, now, random: Math.random, dry, judgeLog });
-    await finishRun(db, runId, stats.stopped ? "partial" : "ok", { ...stats });
+    // R3: a run that throws still closes its row (status 'error', the message in stats).
+    const stats = await closingRun((status, s) => finishRun(db, runId, status, s), () => {
+      const { llm, caps } = meteredLlm(db, now);
+      // Research calls are metered too (they are the dearest calls).
+      const research: SearchModelResearch = researchClient(llm);
+      const judgeLog = dry ? undefined : new SupabaseJudgeLog(db);
+      return runDiscover({ store, research, llm, stock: stockProviders(store, now), resolveImages: verifiedCommonsImages, caps, now, random: Math.random, dry, judgeLog });
+    }, (s) => s.stopped ? "partial" : "ok");
     return { ...stats, dry };
   })
 );

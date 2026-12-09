@@ -11,6 +11,7 @@
 // proxy_runtime.ts wires the real dependencies (service-role client, rpc, Deno.env, fetch).
 
 import { CONFIG } from "./config.ts";
+import { fetchWithKeys, keyChain } from "./reliability.ts"; // reliability layer: primary + standby keys
 import { quotaDay, utcDay } from "./quota.ts";
 import {
   decide, guardedContent, guardMessages, latestLearnerMessage, moderationSystemPrompt, moderationUserMessage, parseGuard,
@@ -279,8 +280,8 @@ export async function handleLlm(req: Request, deps: ProxyDeps): Promise<Response
   if (limited) return limited;
   const over = await budget(deps, "llm_calls", 1, capFrom(deps, CONFIG.security.proxyCapSecrets.llmGlobalCalls, c.globalDaily));
   if (over) return over;
-  const key = deps.secret("OPENROUTER_API_KEY")?.trim();
-  if (!key) return notConfigured("OPENROUTER_API_KEY");
+  const keys = keyChain((n) => deps.secret(n), "OPENROUTER_API_KEY");
+  if (!keys.length) return notConfigured("OPENROUTER_API_KEY");
   const clientMessages = v.value.messages as { role: string; content: string }[];
   const day = utcDay(deps.now());
   const reserved = proxyLlmReservation(clientMessages, v.value.max_tokens as number, v.guard !== null);
@@ -290,11 +291,13 @@ export async function handleLlm(req: Request, deps: ProxyDeps): Promise<Response
   // `usage.include` asks OpenRouter for the call's real cost, which is what the ledger books (M2).
   // Privacy policy §6: routed only to providers that neither keep nor train on the prompt (never client-set).
   const payload = withPrivacyRouting({ ...v.value, messages, usage: { include: true } }, openRouterProvider((n) => deps.secret(n)));
-  const res = await upstream(deps, c.url, {
+  const body = JSON.stringify(payload);
+  // Reliability layer: the standby key (OPENROUTER_API_KEY_STANDBY) answers when the primary is refused or down.
+  const { res, key } = await fetchWithKeys("openrouter", keys, (k) => upstream(deps, c.url, {
     method: "POST",
-    headers: { authorization: `Bearer ${key}`, "content-type": "application/json" },
-    body: JSON.stringify(payload),
-  }, c.timeoutMs);
+    headers: { authorization: `Bearer ${k}`, "content-type": "application/json" },
+    body,
+  }, c.timeoutMs), { source: "llm-proxy", now: () => deps.now().getTime() });
   if (!res) return fail(504, "upstream unavailable"); // a timed-out call may still be billed: the reservation stands
   if (!res.ok) {
     await settleLlmSpend(deps, day, -(reserved.main + reserved.moderation), 0, 0); // a refused call is not billed
@@ -412,13 +415,14 @@ export async function handleTts(req: Request, deps: ProxyDeps): Promise<Response
   const globalChars = capFrom(deps, CONFIG.security.proxyCapSecrets.ttsGlobalChars, c.globalDailyChars);
   const over = await budgets(deps, [[`tts_chars:${who.userId}`, chars, c.userDailyChars], ["tts_chars", chars, globalChars]]);
   if (over) return over;
-  const key = deps.secret("ELEVENLABS_API_KEY")?.trim();
-  if (!key) return notConfigured("ELEVENLABS_API_KEY");
-  const res = await upstream(deps, `${c.baseUrl}/${v.voice}`, {
+  const keys = keyChain((n) => deps.secret(n), "ELEVENLABS_API_KEY");
+  if (!keys.length) return notConfigured("ELEVENLABS_API_KEY");
+  const body = JSON.stringify(v.value);
+  const { res } = await fetchWithKeys("elevenlabs", keys, (k) => upstream(deps, `${c.baseUrl}/${v.voice}`, {
     method: "POST",
-    headers: { "xi-api-key": key, "content-type": "application/json", accept: "audio/mpeg" },
-    body: JSON.stringify(v.value),
-  }, c.timeoutMs);
+    headers: { "xi-api-key": k, "content-type": "application/json", accept: "audio/mpeg" },
+    body,
+  }, c.timeoutMs), { source: "tts-proxy", now: () => deps.now().getTime() });
   if (!res) return fail(504, "upstream unavailable");
   if (!res.ok) return fail(mapStatus(res.status), "upstream error");
   const audio = await res.arrayBuffer();
@@ -454,13 +458,14 @@ export async function handleStt(req: Request, deps: ProxyDeps): Promise<Response
     [`stt_bytes:${who.userId}`, file.size, c.userDailyBytes], ["stt_calls", 1, c.globalDailyCalls], ["stt_bytes", file.size, c.globalDailyBytes],
   ]);
   if (over) return over;
-  const key = deps.secret("ELEVENLABS_API_KEY")?.trim();
-  if (!key) return notConfigured("ELEVENLABS_API_KEY");
+  const keys = keyChain((n) => deps.secret(n), "ELEVENLABS_API_KEY");
+  if (!keys.length) return notConfigured("ELEVENLABS_API_KEY");
   const out = new FormData();
   out.set("model_id", c.model); // the client never chooses the model
   if (language) out.set("language_code", language);
   out.set("file", file, "speech.m4a");
-  const res = await upstream(deps, c.url, { method: "POST", headers: { "xi-api-key": key }, body: out }, c.timeoutMs);
+  const { res } = await fetchWithKeys("elevenlabs", keys, (k) => upstream(deps, c.url, { method: "POST", headers: { "xi-api-key": k }, body: out }, c.timeoutMs),
+    { source: "stt-proxy", now: () => deps.now().getTime() });
   if (!res) return fail(504, "upstream unavailable");
   if (!res.ok) return fail(mapStatus(res.status), "upstream error");
   try {

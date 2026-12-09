@@ -15,14 +15,15 @@ import Foundation
 import Testing
 @testable import Okiri
 
-/// A language whose A1 word target is tiny, so a handful of proven words can pass it.
+/// A language whose A1 word target is tiny, so a handful of proven words can pass it. Band 1 ends AT the
+/// target (engine audit B16: a band straddling the target is prorated), so its proven words count whole.
 private func smallTarget(_ base: TargetLanguageConfig, a1: Int = 10) -> TargetLanguageConfig {
     TargetLanguageConfig(
         code: base.code, displayName: base.displayName, allowedVarieties: base.allowedVarieties, regionCode: base.regionCode,
         relevanceLanguage: base.relevanceLanguage, regionName: base.regionName, chartCategoryIds: base.chartCategoryIds,
         shortsQueries: base.shortsQueries, newsCategories: base.newsCategories, newsQueries: base.newsQueries,
         newsApiLanguage: base.newsApiLanguage, asrLocale: base.asrLocale, ttsLocale: base.ttsLocale,
-        tokenizerId: base.tokenizerId, bandEdges: base.bandEdges, vocabularyTargets: [.A1: a1, .A2: a1 * 2],
+        tokenizerId: base.tokenizerId, bandEdges: [a1] + base.bandEdges.dropFirst(), vocabularyTargets: [.A1: a1, .A2: a1 * 2],
         supportByLevel: base.supportByLevel, coverageWindows: base.coverageWindows, capabilities: base.capabilities)
 }
 
@@ -36,9 +37,19 @@ struct VocabularyLevelUpTests {
     @Test func provenWordsCountWhenTheirBandStartsInsideTheTarget() {
         let edges = [500, 1_000, 2_000]
         #expect(LevelProgress.provenWithin(target: 1_000, provenPerBand: [7, 5, 3, 0, 0, 0, 0, 0], bandEdges: edges) == 12)
-        #expect(LevelProgress.provenWithin(target: 400, provenPerBand: [7, 5, 3, 0, 0, 0, 0, 0], bandEdges: edges) == 7)
-        #expect(LevelProgress.provenWithin(target: 1_001, provenPerBand: [7, 5, 3, 0, 0, 0, 0, 0], bandEdges: edges) == 15)
+        #expect(LevelProgress.provenWithin(target: 400, provenPerBand: [7, 5, 3, 0, 0, 0, 0, 0], bandEdges: edges) == 5)
+        #expect(LevelProgress.provenWithin(target: 1_001, provenPerBand: [7, 5, 3, 0, 0, 0, 0, 0], bandEdges: edges) == 12)
         #expect(LevelProgress.provenWithin(target: 0, provenPerBand: [7], bandEdges: edges) == 0)
+    }
+
+    /// Engine audit B16: the band that straddles the target counts only its share at or below it.
+    @Test func straddlingBandIsProratedByRank() {
+        let edges = [500, 1_000, 2_000]
+        let proven = [0, 0, 10, 4, 0, 0, 0, 0]
+        #expect(LevelProgress.provenWithin(target: 1_500, provenPerBand: proven, bandEdges: edges) == 5)
+        #expect(LevelProgress.provenWithin(target: 2_000, provenPerBand: proven, bandEdges: edges) == 10)
+        #expect(LevelProgress.provenWithin(target: 1_000, provenPerBand: proven, bandEdges: edges) == 0)
+        #expect(LevelProgress.provenWithin(target: 5_000, provenPerBand: proven, bandEdges: edges) == 14)
     }
 
     @Test(arguments: TargetLanguageConfig.testRuns)

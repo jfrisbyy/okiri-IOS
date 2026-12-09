@@ -1155,6 +1155,20 @@ struct ReadCaptureTests {
         #expect(ReadingShelf.availableDifficulties(in: []).isEmpty)
     }
 
+    /// Engine audit C14: a French elision is one word, so five elisions add nothing to words per sentence.
+    @Test func readabilityCountsElisionsAsOneWord() {
+        let elided = "L'homme dit qu'il a mangé. J'ai vu l'eau sur l'île. Elle sait qu'on part."
+        let plain = "Lhomme dit quil a mangé. Jai vu leau sur lile. Elle sait quon part."
+        let a = ReadingLevelEstimator.readingWords(in: elided)
+        let b = ReadingLevelEstimator.readingWords(in: plain)
+        #expect(a.count == b.count)
+        #expect(ReadingLevelEstimator.readingWords(in: "L'homme et aujourd'hui, j'ai") == ["homme", "et", "aujourdhui", "ai"])
+        // Words per sentence is unchanged by how the elisions are written, so the band is too.
+        #expect(ReadingLevelEstimator.estimate(elided) == ReadingLevelEstimator.estimate(plain))
+        // The extractor itself still splits at the apostrophe for its other callers.
+        #expect(SentenceExtractor.tokens(in: "l'homme") == ["l", "homme"])
+    }
+
     @Test func readabilityEstimateTracksSentenceLength() {
         let simple = "Je vais au café. Il fait beau. J'aime le pain. Marie est là. Nous parlons."
         #expect(ReadingShelf.rank(ReadingLevelEstimator.estimate(simple)) <= ReadingShelf.rank(.A2))

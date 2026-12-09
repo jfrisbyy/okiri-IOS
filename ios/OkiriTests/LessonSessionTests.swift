@@ -356,6 +356,30 @@ struct LessonSessionTests {
         #expect(s.summary.scoredCorrect == 1 && s.summary.missed.isEmpty)
     }
 
+    /// Engine audit B4: an accent-only typed answer on a grammar gap is accepted but books no
+    /// independent proof; on a vocabulary gap it still does.
+    @Test(arguments: [GapCategory.grammar, GapCategory.vocabulary])
+    func accentOnlyAnswerBooksProofOnlyOutsideGrammar(_ category: GapCategory) throws {
+        var g = gap("parle", concept: "c", reviewCount: 6, consecutiveCorrect: Tuning.productionEvidenceFloor, category: category)
+        g.frenchWord = "parlé"
+        g.exampleSentence = "j'ai parlé avec lui"
+        var s = session(for: lesson([g, gap("g2"), gap("g3")]))
+        let q = try #require(s.current)
+        #expect(q.gap.id == "parle" && (q.kind == .translation || q.kind == .fillBlank))
+        let submitted = s.submit(.typed(AnswerGrader.fold(q.correctAnswer)))
+        let out = try #require(submitted)
+        let e = try #require(out.evidence.first)
+        #expect(out.correct && out.firstTry && e.grade == .hard, "still shown and scored as accepted")
+        let independent = category != .grammar
+        #expect(e.firstTry == independent)
+
+        let store = EngineFixtures.store(concepts: [EngineFixtures.concept("c", category: category)], gaps: [g])
+        store.recordGradedAnswer(gapId: e.gapId, grade: e.grade ?? .hard, format: e.format, conceptWeight: e.conceptWeight,
+                                 isCheckIn: e.isCheckIn, now: now, firstTry: e.firstTry)
+        let proof = try #require(store.concept("c")).proof
+        #expect(proof.has(.recall) == independent && proof.has(.productive) == independent)
+    }
+
     @Test func storeRecordsAGradedAnswerAtTheGivenGrade() {
         let hard = EngineFixtures.store(concepts: [], gaps: [gap("g", concept: nil)])
         hard.recordGradedAnswer(gapId: "g", grade: .hard, format: .translation, now: now)

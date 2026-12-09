@@ -307,7 +307,11 @@ nonisolated struct FeedScorer: Sendable {
     /// τ is already in the context's window. Never shown to the learner as a score.
     static func zone(coverage c: Double, context: ComprehensionContext, language: FeedLanguage) -> ComprehensionZone {
         let reference = Comprehensibility.window(for: .target, config: language)
-        let shift = max(0, reference.plateauLow - context.window.plateauLow) * max(0, Tuning.feedZoneSupportShiftShare)
+        // Engine audit C9: the gap is positive for a lower-support window and equals τ on the
+        // target-only tier. A negative τ (a learner who wants easier items) must tighten both
+        // thresholds there too, so a negative gap is kept, but only as far as τ explains it.
+        let gap = reference.plateauLow - context.window.plateauLow
+        let shift = (gap >= 0 ? gap : max(gap, min(0, context.tolerance))) * max(0, Tuning.feedZoneSupportShiftShare)
         if c >= Tuning.feedZoneComfortCoverage - shift { return .comfort }
         if c >= Tuning.feedZoneStretchCoverage - shift { return .stretch }
         return .harder

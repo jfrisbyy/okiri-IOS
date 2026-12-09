@@ -12,8 +12,8 @@ rejected: 0
 owner: 1
 open: 0
 evidence_pass: 2026-12-09
-evidence_sources_fetched: 14
-evidence_sources_unreachable: 6
+evidence_sources_fetched: 11
+evidence_sources_unreachable: 5
 evidence_tags_upgraded: 32
 evidence_claims_corrected: 1
 ```
@@ -134,7 +134,7 @@ Evidence pass of 2026-12-09 under `docs/languages/STANDARD.md` §2.6. Every upgr
 | S15 | Kotus open data and licensing | https://kotus.fi/en/corpora_and_other_material/about_the_corpora_and_other_material/open_data_and_licensing | unreachable: HTTP 404 (Kotus "page not found") | claim "CC BY 4.0" stays [I] | 0 | 0 |
 | S16 | Kotus Parole licence record | http://urn.fi/urn:nbn:fi:lb-20140730146 | unreachable: HTTP 403 | licence stays unverified | 0 | 0 |
 
-Counts: 14 sources read (S1 to S11, S10 and S11 each cover several pages, counted as 4 and 4 fetches; distinct fetched hosts and pages are 9 + 8), 6 unreachable (S12 to S16, with kaino.kotus.fi counted with S12 and the Leipzig bot-wall pages from the earlier read not retried). The YKI levels, the licence text of the frequency plan's primary source and its README were all read and match the gate block; `licence_checked` is unchanged (2026-12-09 [V]). The English Wikipedia articles are secondary sources for Iivonen & Harnud (2005) and Suomi et al. (2008); the primary texts were not read.
+Counts: 11 source rows fetched (S10 and S11 each group several pages that were all read), 5 unreachable (S12 to S16; the VISK host kaino.kotus.fi is counted with S12). The YKI levels, the licence text of the frequency plan's primary source and its README were read and match the gate block; `licence_checked` is unchanged (2026-12-09 [V]). The English Wikipedia articles are secondary sources for Iivonen & Harnud (2005) and Suomi et al. (2008); the primary texts were not read.
 
 ### Corrections and downgrades
 

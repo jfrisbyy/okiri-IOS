@@ -220,6 +220,153 @@ nonisolated enum TranscriptCopy {
     static let retryTranslation = "Try again"
 }
 
+// MARK: - Contextual source selection
+
+nonisolated enum ContextualCaptureScope: Codable, Hashable, Sendable {
+    case personal
+    case classroom(id: String)
+    case synthetic
+
+    fileprivate var isValid: Bool {
+        if case .classroom(let id) = self { return !id.isEmpty }
+        return true
+    }
+}
+
+/// The original publisher's revision and logical grapheme range travel with each cue.
+/// Ranges are half-open offsets into the unmodified source text.
+nonisolated struct ContextualCaptureSpan: Codable, Hashable, Sendable {
+    let cueID: String
+    let revision: String
+    let sourceText: String
+    let range: Range<Int>
+    let timestamp: Double?
+
+    var selectedText: String? {
+        guard !cueID.isEmpty, !revision.isEmpty,
+              timestamp.map({ $0.isFinite && $0 >= 0 }) ?? true,
+              range.lowerBound >= 0, !range.isEmpty,
+              let start = sourceText.index(sourceText.startIndex, offsetBy: range.lowerBound,
+                                           limitedBy: sourceText.endIndex),
+              let end = sourceText.index(start, offsetBy: range.count, limitedBy: sourceText.endIndex)
+        else { return nil }
+        return String(sourceText[start..<end])
+    }
+}
+
+/// Selection provenance contains no learner-authored text. Personal save permission
+/// remains the responsibility of the current policy at the point of capture.
+nonisolated struct ContextualCaptureSelection: Codable, Hashable, Sendable {
+    let scope: ContextualCaptureScope
+    let targetLanguageCode: String
+    let itemID: String
+    let attributionID: String?
+    let spans: [ContextualCaptureSpan]
+
+    var isValid: Bool {
+        scope.isValid && !targetLanguageCode.isEmpty && !itemID.isEmpty
+            && !spans.isEmpty && Set(spans.map(\.cueID)).count == spans.count
+            && spans.allSatisfy { $0.selectedText?.contains(where: { $0.isLetter }) == true }
+    }
+
+    var surfaceForm: String {
+        spans.compactMap(\.selectedText).joined(separator: " ")
+    }
+}
+
+/// A source supplied by the host once the content and caption policy allow selection.
+/// The ranges come from the source's segmentation, including for scripts without spaces.
+nonisolated struct ContextualCaptureSource: Hashable, Sendable {
+    struct Cue: Hashable, Sendable, Identifiable {
+        let id: String
+        let revision: String
+        let text: String
+        let timestamp: Double?
+        let tokenRanges: [Range<Int>]
+
+        func span(_ range: Range<Int>) -> ContextualCaptureSpan {
+            ContextualCaptureSpan(cueID: id, revision: revision, sourceText: text,
+                                  range: range, timestamp: timestamp)
+        }
+    }
+
+    struct Token: Hashable, Sendable {
+        let cueID: String
+        let index: Int
+    }
+
+    let scope: ContextualCaptureScope
+    let targetLanguageCode: String
+    let itemID: String
+    let attributionID: String?
+    let cues: [Cue]
+    let allowsCrossCueSelection: Bool
+
+    init?(scope: ContextualCaptureScope, targetLanguageCode: String, itemID: String,
+          attributionID: String?, cues: [Cue], allowsCrossCueSelection: Bool) {
+        guard scope.isValid, !targetLanguageCode.isEmpty, !itemID.isEmpty,
+              !cues.isEmpty, Set(cues.map(\.id)).count == cues.count else { return nil }
+        for cue in cues {
+            guard !cue.tokenRanges.isEmpty else { return nil }
+            var end = 0
+            for range in cue.tokenRanges {
+                guard range.lowerBound >= end,
+                      let text = cue.span(range).selectedText,
+                      text.contains(where: { $0.isLetter }) else { return nil }
+                end = range.upperBound
+            }
+        }
+        self.scope = scope
+        self.targetLanguageCode = targetLanguageCode
+        self.itemID = itemID
+        self.attributionID = attributionID
+        self.cues = cues
+        self.allowsCrossCueSelection = allowsCrossCueSelection
+    }
+
+    /// Normalizes reverse drags into the original cue and text order.
+    func select(from anchor: Token, through focus: Token) -> ContextualCaptureSelection? {
+        guard let a = cues.firstIndex(where: { $0.id == anchor.cueID }),
+              let b = cues.firstIndex(where: { $0.id == focus.cueID }),
+              cues[a].tokenRanges.indices.contains(anchor.index),
+              cues[b].tokenRanges.indices.contains(focus.index),
+              a == b || allowsCrossCueSelection else { return nil }
+        let forward = a < b || (a == b && anchor.index <= focus.index)
+        let first = forward ? anchor : focus
+        let last = forward ? focus : anchor
+        var spans: [ContextualCaptureSpan] = []
+        var tokenCount = 0
+        for i in min(a, b)...max(a, b) {
+            let cue = cues[i]
+            let start = cue.id == first.cueID ? first.index : 0
+            let end = cue.id == last.cueID ? last.index : cue.tokenRanges.count - 1
+            tokenCount += end - start + 1
+            guard tokenCount <= Tuning.maxCaptureWords else { return nil }
+            let range = cue.tokenRanges[start].lowerBound..<cue.tokenRanges[end].upperBound
+            spans.append(cue.span(range))
+        }
+        return ContextualCaptureSelection(scope: scope, targetLanguageCode: targetLanguageCode,
+                                          itemID: itemID, attributionID: attributionID, spans: spans)
+    }
+
+    /// Replaying both endpoints enforces current scope, revision, ordering and
+    /// segmentation. Byte comparison also catches canonically equivalent edits.
+    func validates(_ selection: ContextualCaptureSelection) -> Bool {
+        guard selection.isValid,
+              let first = selection.spans.first, let last = selection.spans.last,
+              let a = cues.first(where: { $0.id == first.cueID })?
+                  .tokenRanges.firstIndex(where: { $0.lowerBound == first.range.lowerBound }),
+              let b = cues.first(where: { $0.id == last.cueID })?
+                  .tokenRanges.firstIndex(where: { $0.upperBound == last.range.upperBound }),
+              let current = select(from: Token(cueID: first.cueID, index: a),
+                                   through: Token(cueID: last.cueID, index: b)),
+              current == selection else { return false }
+        return zip(current.spans, selection.spans).allSatisfy {
+            $0.sourceText.utf8.elementsEqual($1.sourceText.utf8)
+        }
+    }
+}
+
 // MARK: - Capturing a word from a transcript
 
 /// How a word tapped in a Watch transcript becomes a deck card.
@@ -235,6 +382,22 @@ nonisolated enum TranscriptCopy {
 nonisolated enum TranscriptCapture {
     /// The surface stamped on the capture (`OriginalContext.sourceTab`).
     static let sourceTab = "watch"
+
+    /// Binds approved cue data to the actual text on the Watch surface. Provider
+    /// translations and changed captions cannot inherit the original ranges.
+    static func matchingSource(_ source: ContextualCaptureSource, itemID: String,
+                               targetLanguageCode: String, segments: [TranscriptSegment],
+                               origin: TranscriptOrigin) -> ContextualCaptureSource? {
+        guard origin.isNativeFrench, source.itemID == itemID,
+              source.targetLanguageCode == targetLanguageCode,
+              source.cues.count == segments.count,
+              zip(source.cues, segments).allSatisfy({ cue, segment in
+                  cue.id == segment.id && cue.timestamp == segment.start
+                      && segment.language == .target(code: targetLanguageCode)
+                      && cue.text.utf8.elementsEqual(segment.text.utf8)
+              }) else { return nil }
+        return source
+    }
 
     /// The words of a transcript line as the panel lays them out, one tap target each.
     static func tokens(of line: String) -> [String] {

@@ -279,6 +279,59 @@ struct LibraryTests {
         #expect(store.swipeReviewQueue(setID: set.id, now: now).gapIds == ["shared"])
     }
 
+    @Test func classOriginCardCanBeReviewedInPersonalSetsOnly() throws {
+        let store = EngineFixtures.store(concepts: [], gaps: [])
+        store.beginSession(userId: "synthetic-learner")
+        let classA = ContextualCaptureScope.classroom(id: "synthetic-class-a")
+        let classB = ContextualCaptureScope.classroom(id: "synthetic-class-b")
+        store.maySaveContextualSelection = { selection, access in
+            selection.scope == classA && access.scope == classA
+        }
+        let cue = ContextualCaptureSpan(cueID: "synthetic-cue", revision: "r1",
+                                        sourceText: "Le banc est vert.", range: 3..<7, timestamp: 1)
+        let gloss = WordGloss(term: "banc", translation: "bench", explanation: "",
+                              example: "", exampleTranslation: "")
+        let sense = ReviewedSense(inventoryID: "synthetic-inventory", senseID: "synthetic-seat", examples: [])
+        func draft(scope: ContextualCaptureScope) throws -> CaptureDraft {
+            let selection = ContextualCaptureSelection(scope: scope, targetLanguageCode: "fr",
+                itemID: "synthetic-item", attributionID: "synthetic-source", spans: [cue])
+            return try #require(CaptureBuilder.contextualDraft(selection: selection,
+                access: store.libraryAccess(in: scope), sourceType: .listening, sourceTab: "watch",
+                lookup: .gloss(gloss), reviewed: ReviewedCaptureGloss(selection: selection, gloss: gloss, sense: sense)))
+        }
+
+        guard case .saved(let card) = store.capture(try draft(scope: classA), now: now) else {
+            Issue.record("The fixture-authorized class capture should save to the personal Library")
+            return
+        }
+        guard case .rejected = store.capture(try draft(scope: classB), now: now) else {
+            Issue.record("Overlapping source identities must not grant the second class access")
+            return
+        }
+        #expect(card.contextualSelection?.scope == classA)
+        let set = try #require(store.createLibraryReviewSet(named: "Private", scope: store.libraryReviewScope))
+        let personal = store.personalLibraryAccess
+        store.setLibraryReviewMembership(cardID: card.id, in: set.id, included: true, access: personal)
+        let queue = store.swipeReviewQueue(setID: set.id, access: personal, now: now)
+        #expect(queue.isDue && queue.gapIds == [card.id])
+
+        for scope in [classA, classB] {
+            let classroom = store.libraryAccess(in: scope)
+            #expect(store.libraryReviewSet(set.id, access: classroom) == nil)
+            #expect(store.swipeReviewQueue(setID: set.id, access: classroom, now: now).isEmpty)
+            #expect(store.swipeReviewCard(card.id, in: queue, access: classroom) == nil)
+            #expect(!store.recordSwipeReview(gapId: card.id, in: queue, verdict: .again, access: classroom, now: now))
+            store.setLibraryReviewMembership(cardID: card.id, in: set.id, included: false, access: classroom)
+            store.renameLibraryReviewSet(set.id, to: "Classroom", access: classroom)
+            store.deleteLibraryReviewSet(set.id, access: classroom)
+        }
+        #expect(store.libraryReviewSet(set.id)?.cardIDs == [card.id])
+        #expect(store.libraryReviewSet(set.id)?.name == "Private")
+        #expect(store.swipeReviewCard(card.id, in: queue, access: personal)?.reviewCount == 0)
+        #expect(store.recordSwipeReview(gapId: card.id, in: queue, verdict: .knewIt, access: personal, now: now))
+        #expect(store.swipeReviewCard(card.id, in: queue, access: personal)?.reviewCount == 1)
+    }
+
     // MARK: The lesson's level moment
 
     private func badge(_ level: CEFRLevel, passed: Int, total: Int) -> LevelRingBadge {

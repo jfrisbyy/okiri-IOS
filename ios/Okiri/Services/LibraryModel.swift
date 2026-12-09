@@ -334,34 +334,43 @@ extension AppStore {
         return gaps.filter { isInActiveLibrary($0) && LibraryCatalog.hasMet($0) }
     }
 
-    func libraryReviewSet(_ id: UUID) -> LibraryReviewSet? {
-        libraryReviewSets.first { $0.id == id }
+    func libraryReviewSet(_ id: UUID, access: LibraryAccess? = nil) -> LibraryReviewSet? {
+        guard canAccessLibraryReview(access) else { return nil }
+        return libraryReviewSets.first { $0.id == id }
+    }
+
+    private func canAccessLibraryReview(_ access: LibraryAccess?) -> Bool {
+        (access ?? personalLibraryAccess) == personalLibraryAccess
     }
 
     @discardableResult
-    func createLibraryReviewSet(named name: String, scope: LibraryReviewScope) -> LibraryReviewSet? {
+    func createLibraryReviewSet(named name: String, scope: LibraryReviewScope,
+                                access: LibraryAccess? = nil) -> LibraryReviewSet? {
         let title = name.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !title.isEmpty, scope == libraryReviewScope, loadError == nil else { return nil }
+        guard !title.isEmpty, scope == libraryReviewScope, loadError == nil,
+              canAccessLibraryReview(access) else { return nil }
         let set = LibraryReviewSet(id: UUID(), name: title)
         writeLibraryReviewSets(libraryReviewSets + [set])
         return set
     }
 
-    func renameLibraryReviewSet(_ id: UUID, to name: String) {
+    func renameLibraryReviewSet(_ id: UUID, to name: String, access: LibraryAccess? = nil) {
         let title = name.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !title.isEmpty else { return }
+        guard !title.isEmpty, canAccessLibraryReview(access) else { return }
         updateLibraryReviewSet(id) { $0.name = title }
     }
 
-    func deleteLibraryReviewSet(_ id: UUID) {
-        guard libraryReviewSet(id) != nil else { return }
+    func deleteLibraryReviewSet(_ id: UUID, access: LibraryAccess? = nil) {
+        guard libraryReviewSet(id, access: access) != nil else { return }
         writeLibraryReviewSets(libraryReviewSets.filter { $0.id != id })
     }
 
-    func setLibraryReviewMembership(cardID: String, in setID: UUID, included: Bool) {
-        if included {
-            guard let card = gaps.first(where: { $0.id == cardID }),
-                  isInActiveLibrary(card), LibraryCatalog.hasMet(card) else { return }
+    func setLibraryReviewMembership(cardID: String, in setID: UUID, included: Bool,
+                                    access: LibraryAccess? = nil) {
+        let caller = access ?? personalLibraryAccess
+        guard canAccessLibraryReview(caller) else { return }
+        if included, openLibraryCard(LibraryCardReference(cardID: cardID, access: caller), access: caller) == nil {
+            return
         }
         updateLibraryReviewSet(setID) { set in
             if included {
@@ -494,8 +503,11 @@ extension AppStore {
     /// The swipe review's cards right now (`SwipeReviewRules.queue`). Foundation
     /// cards of a concept still waiting on its prerequisites are left out, as
     /// `dueNow` leaves them out.
-    func swipeReviewQueue(setID: UUID? = nil, now: Date = Date(),
+    func swipeReviewQueue(setID: UUID? = nil, access: LibraryAccess? = nil, now: Date = Date(),
                           limit: Int = Tuning.swipeReviewSessionSize) -> SwipeReviewQueue {
+        guard canAccessLibraryReview(access) else {
+            return SwipeReviewQueue(gapIds: [], isDue: false)
+        }
         let blocked = prerequisiteBlockedConceptIds
         let members = setID.flatMap { libraryReviewSet($0)?.cardIDs }
         let includes: (GapItem) -> Bool = { card in
@@ -509,10 +521,11 @@ extension AppStore {
         return queue
     }
 
-    func swipeReviewCard(_ gapID: String, in queue: SwipeReviewQueue) -> GapItem? {
+    func swipeReviewCard(_ gapID: String, in queue: SwipeReviewQueue, access: LibraryAccess? = nil) -> GapItem? {
+        let caller = access ?? personalLibraryAccess
         guard loadError == nil, queue.scope == libraryReviewScope, queue.gapIds.contains(gapID),
-              let card = gaps.first(where: { $0.id == gapID }),
-              isInActiveLibrary(card), SwipeReviewRules.isReviewable(card) else { return nil }
+              let card = openLibraryCard(LibraryCardReference(cardID: gapID, access: caller), access: caller),
+              SwipeReviewRules.isReviewable(card) else { return nil }
         if let setID = queue.setID, libraryReviewSet(setID)?.cardIDs.contains(gapID) != true {
             return nil
         }
@@ -521,8 +534,8 @@ extension AppStore {
 
     @discardableResult
     func recordSwipeReview(gapId: String, in queue: SwipeReviewQueue, verdict: SwipeVerdict,
-                           now: Date = Date()) -> Bool {
-        guard swipeReviewCard(gapId, in: queue) != nil else { return false }
+                           access: LibraryAccess? = nil, now: Date = Date()) -> Bool {
+        guard swipeReviewCard(gapId, in: queue, access: access) != nil else { return false }
         recordSwipeReview(gapId: gapId, verdict: verdict, now: now)
         return true
     }

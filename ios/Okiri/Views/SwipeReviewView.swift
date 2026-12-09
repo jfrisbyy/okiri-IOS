@@ -334,7 +334,9 @@ private struct SwipeCardFace: View {
             HStack {
                 Pill(text: gap.category.label, color: .white.opacity(0.9))
                 Spacer(minLength: 0)
-                SpeakButton(text: gap.frenchWord, size: 40)
+                if gap.contextualSelection == nil {
+                    SpeakButton(text: gap.frenchWord, size: 40)
+                }
             }
             Spacer(minLength: Space.md)
             Text(gap.frenchWord)

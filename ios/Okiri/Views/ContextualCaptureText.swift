@@ -1,0 +1,145 @@
+import Foundation
+import SwiftUI
+import UIKit
+
+/// Word and phrase selection for a host's approved text. Mount this in the
+/// learner's text panel, separate from the playback and scrub controls.
+struct ContextualCaptureText: View {
+    let source: ContextualCaptureSource
+    let font: Font
+    let foreground: Color
+    var activeCueID: String? = nil
+    var onSeek: ((ContextualCaptureSource.Cue) -> Void)? = nil
+    var onHold: (() -> Void)? = nil
+    let onSelection: (ContextualCaptureSelection) -> Void
+
+    @State private var frames: [ContextualCaptureSource.Token: CGRect] = [:]
+    @State private var anchor: ContextualCaptureSource.Token?
+    @State private var candidate: ContextualCaptureSelection?
+    @State private var accessibleAnchor: ContextualCaptureSource.Token?
+
+    var body: some View {
+        LazyVStack(alignment: .leading, spacing: 8) {
+            Text(source.allowsCrossCueSelection
+                 ? "Tap a word or hold and drag across lines"
+                 : "Tap a word or hold and drag within a line")
+                .font(.caption)
+                .foregroundStyle(foreground.opacity(0.8))
+
+            ForEach(source.cues) { cue in
+                HStack(alignment: .top, spacing: 10) {
+                    if let onSeek, let timestamp = cue.timestamp, timestamp < Double(Int.max) {
+                        Button { onSeek(cue) } label: {
+                            Text(Duration.seconds(timestamp).formatted(.time(pattern: .minuteSecond)))
+                                .font(.caption.monospacedDigit())
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel("Play from \(Duration.seconds(timestamp).formatted(.time(pattern: .minuteSecond)))")
+                    }
+                    FlowLayout(spacing: 0, lineSpacing: 6) {
+                        ForEach(cue.tokenRanges.indices, id: \.self) { index in
+                            let range = cue.tokenRanges[index]
+                            let previousEnd = index == 0 ? 0 : cue.tokenRanges[index - 1].upperBound
+                            if previousEnd < range.lowerBound,
+                               let gap = cue.span(previousEnd..<range.lowerBound).selectedText {
+                                Text(gap).font(font)
+                            }
+                            if let text = cue.span(range).selectedText {
+                                tokenButton(text, cue: cue, index: index)
+                            }
+                        }
+                        if let end = cue.tokenRanges.last?.upperBound, end < cue.text.count,
+                           let trailing = cue.span(end..<cue.text.count).selectedText {
+                            Text(trailing).font(font)
+                        }
+                    }
+                    .foregroundStyle(foreground)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                }
+                .padding(.vertical, 5)
+                .background(cue.id == activeCueID ? Theme.primary.opacity(0.12) : Color.clear,
+                            in: RoundedRectangle(cornerRadius: 5))
+                .id(cue.id)
+            }
+        }
+        .coordinateSpace(.named("contextual-capture-text"))
+        .onPreferenceChange(ContextualCaptureFrames.self) { value in
+            Task { @MainActor in frames = value }
+        }
+        .gesture(ReaderPhrasePress(cancelsTouchesInView: true, action: updateSelection))
+        .onChange(of: source) { _, _ in
+            clearGesture()
+            accessibleAnchor = nil
+        }
+    }
+
+    private func tokenButton(_ text: String, cue: ContextualCaptureSource.Cue, index: Int) -> some View {
+        let token = ContextualCaptureSource.Token(cueID: cue.id, index: index)
+        let highlighted = candidate?.spans.contains {
+            $0.cueID == cue.id && $0.range.contains(cue.tokenRanges[index].lowerBound)
+        } ?? false
+        return Button {
+            finish(from: token, through: token)
+        } label: {
+            Text(text)
+                .font(font)
+                .background(highlighted || token == accessibleAnchor ? Theme.primary.opacity(0.35) : Color.clear)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .background {
+            GeometryReader { geometry in
+                Color.clear.preference(key: ContextualCaptureFrames.self,
+                                       value: [token: geometry.frame(in: .named("contextual-capture-text"))])
+            }
+        }
+        .accessibilityHint("Looks up this word. Use actions to select a phrase.")
+        .accessibilityAction(named: Text("Start phrase here")) { accessibleAnchor = token }
+        .accessibilityAction(named: Text("End phrase here")) {
+            if let accessibleAnchor { finish(from: accessibleAnchor, through: token) }
+        }
+    }
+
+    private func updateSelection(_ state: UIGestureRecognizer.State, _ point: CGPoint) {
+        let hit = frames.first(where: { $0.value.contains(point) })?.key
+        switch state {
+        case .began:
+            guard let hit else { return }
+            anchor = hit
+            candidate = source.select(from: hit, through: hit)
+            onHold?()
+        case .changed, .ended:
+            if let anchor, let hit, let selection = source.select(from: anchor, through: hit) {
+                candidate = selection
+            }
+            if state == .ended {
+                let selection = candidate
+                clearGesture()
+                if let selection, source.validates(selection) { onSelection(selection) }
+            }
+        case .cancelled, .failed:
+            clearGesture()
+        default:
+            break
+        }
+    }
+
+    private func finish(from anchor: ContextualCaptureSource.Token, through focus: ContextualCaptureSource.Token) {
+        guard let selection = source.select(from: anchor, through: focus) else { return }
+        accessibleAnchor = nil
+        onSelection(selection)
+    }
+
+    private func clearGesture() {
+        anchor = nil
+        candidate = nil
+    }
+}
+
+private struct ContextualCaptureFrames: PreferenceKey {
+    static let defaultValue: [ContextualCaptureSource.Token: CGRect] = [:]
+    static func reduce(value: inout [ContextualCaptureSource.Token: CGRect],
+                       nextValue: () -> [ContextualCaptureSource.Token: CGRect]) {
+        value.merge(nextValue()) { _, new in new }
+    }
+}

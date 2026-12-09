@@ -79,7 +79,7 @@ struct DeckView: View {
     /// The selector's headline when a tapped entry point had nothing to offer.
     @State private var emptyHeadline: String? = nil
     /// The word whose detail sheet is open.
-    @State private var detailGap: GapItem? = nil
+    @State private var detailGap: LibraryWordDetailRequest? = nil
     /// The concept whose detail sheet is open.
     @State private var detailConcept: LibraryConcept? = nil
     /// A concept's "Practice" tapped in its sheet: started once the sheet is gone.
@@ -390,7 +390,7 @@ struct DeckView: View {
                     ForEach(shownGaps) { gap in
                         WordTile(gap: gap) {
                             Haptics.tap()
-                            detailGap = gap
+                            openWordDetail(gap)
                         }
                     }
                 }
@@ -449,12 +449,19 @@ struct DeckView: View {
             .stroke(Theme.border, lineWidth: 0.5))
     }
 
+    private func openWordDetail(_ gap: GapItem) {
+        let access = store.personalLibraryAccess
+        let reference = LibraryCardReference(cardID: gap.id, access: access)
+        guard store.openLibraryCard(reference, access: access) != nil else { return }
+        detailGap = LibraryWordDetailRequest(reference: reference)
+    }
+
     private func masteredList(_ mastered: [GapItem]) -> some View {
         VStack(spacing: 0) {
             ForEach(mastered) { gap in
                 Button {
                     Haptics.tap()
-                    detailGap = gap
+                    openWordDetail(gap)
                 } label: {
                     masteredRow(gap)
                 }
@@ -489,10 +496,16 @@ struct DeckView: View {
 
 /// Every sheet, cover and alert the Library raises, kept out of the body so the
 /// screen type-checks quickly.
+private struct LibraryWordDetailRequest: Identifiable {
+    let reference: LibraryCardReference
+
+    var id: String { reference.cardID }
+}
+
 private struct LibraryPresentations: ViewModifier {
     let store: AppStore
     @Binding var scopedLesson: AssembledLesson?
-    @Binding var detailGap: GapItem?
+    @Binding var detailGap: LibraryWordDetailRequest?
     @Binding var detailConcept: LibraryConcept?
     @Binding var swipeReview: SwipeReviewRequest?
     @Binding var watchRequest: LibraryWatchRequest?
@@ -514,8 +527,8 @@ private struct LibraryPresentations: ViewModifier {
                 WatchPlayerView(video: request.video, startAt: request.startAt)
                     .environment(store)
             }
-            .sheet(item: $detailGap) { gap in
-                WordDetailSheet(gap: gap)
+            .sheet(item: $detailGap) { request in
+                WordDetailSheet(reference: request.reference)
                     .environment(store)
             }
             .sheet(item: $detailConcept, onDismiss: onConceptSheetDismissed) { concept in
@@ -1134,19 +1147,34 @@ private struct WordTile: View {
 /// One saved word in full: the word large with its audio, the meaning, where it
 /// came from, the example, the strength dashes and the memory detail.
 private struct WordDetailSheet: View {
-    let gap: GapItem
+    let reference: LibraryCardReference
+    @Environment(AppStore.self) private var store
+
+    var body: some View {
+        if let word = store.openLibraryCard(reference, access: store.personalLibraryAccess) {
+            WordDetail(word: word)
+        } else {
+            ContentUnavailableView("Card unavailable", systemImage: "rectangle.slash")
+        }
+    }
+}
+
+private struct WordDetail: View {
+    let word: GapItem
     @Environment(AppStore.self) private var store
     @Environment(\.dismiss) private var dismiss
-
-    /// The live word (a pending meaning can arrive while the sheet is open).
-    private var word: GapItem { store.gaps.first { $0.id == gap.id } ?? gap }
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Space.xl) {
                 topRow
                 headword
-                if !word.exampleSentence.isEmpty { example }
+                if let examples = word.reviewedSense?.examples, !examples.isEmpty {
+                    reviewedExamples(examples)
+                } else if word.contextualSelection == nil, !word.exampleSentence.isEmpty {
+                    example
+                }
+                if let selection = word.contextualSelection { sourceRevisions(selection) }
                 strengthRow
                 GapDetailPanel(gap: word)
             }
@@ -1177,7 +1205,9 @@ private struct WordDetailSheet: View {
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityAddTraits(.isHeader)
                 Spacer(minLength: 0)
-                SpeakButton(text: word.frenchWord, size: 44, surface: .packWord)
+                if word.contextualSelection == nil {
+                    SpeakButton(text: word.frenchWord, size: 44, surface: .packWord)
+                }
             }
             if word.needsTranslation || word.englishTranslation.isEmpty {
                 Pill(text: "Translation pending", color: Theme.warning)
@@ -1229,5 +1259,34 @@ private struct WordDetailSheet: View {
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Strength")
         .accessibilityValue(strength.spoken)
+    }
+
+    private func sourceRevisions(_ selection: ContextualCaptureSelection) -> some View {
+        VStack(alignment: .leading, spacing: Space.sm) {
+            let revisions = Set(selection.spans.map(\.revision)).sorted()
+            if !revisions.isEmpty {
+                Text(revisions.count == 1 ? "Source revision \(revisions[0])"
+                    : "Source revisions \(revisions.joined(separator: ", "))")
+                    .scaledFont(13)
+                    .foregroundStyle(Theme.textMuted)
+            }
+        }
+    }
+
+    private func reviewedExamples(_ examples: [ReviewedSense.Example]) -> some View {
+        DisclosureGroup("Reviewed examples") {
+            VStack(alignment: .leading, spacing: Space.md) {
+                ForEach(examples, id: \.id) { example in
+                    VStack(alignment: .leading, spacing: Space.xs) {
+                        Text(example.text).foregroundStyle(Theme.text)
+                        if !example.translation.isEmpty {
+                            Text(example.translation).foregroundStyle(Theme.textSecondary)
+                        }
+                    }
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.top, Space.sm)
+        }
     }
 }

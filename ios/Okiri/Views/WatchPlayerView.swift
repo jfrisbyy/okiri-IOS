@@ -33,6 +33,9 @@ private enum PlayerLayout {
 
 struct WatchPlayerView: View {
     let video: YTVideo
+    private let contextualSource: ContextualCaptureSource?
+    private let contextualItemID: String?
+    private let contextualGloss: ((ContextualCaptureSelection) -> ReviewedCaptureGloss?)?
     /// "Next video" on the unavailable state (docs/unavailable-videos.md): the caller moves
     /// on (the feed closes Watch and goes to the next card). Nil: the button closes Watch.
     var onNextVideo: (() -> Void)? = nil
@@ -73,8 +76,16 @@ struct WatchPlayerView: View {
 
     /// `startAt`: seconds into the video it opens at (the For You feed's "Full
     /// episode" opens where the clip ended); nil starts at the beginning.
-    init(video: YTVideo, startAt: Double? = nil, onNextVideo: (() -> Void)? = nil) {
+    /// A trusted host binds the canonical item to its playback asset. Multiple
+    /// feed items can share a single YouTube video ID.
+    init(video: YTVideo, startAt: Double? = nil, contextualSource: ContextualCaptureSource? = nil,
+         contextualItemID: String? = nil,
+         contextualGloss: ((ContextualCaptureSelection) -> ReviewedCaptureGloss?)? = nil,
+         onNextVideo: (() -> Void)? = nil) {
         self.video = video
+        self.contextualSource = contextualSource
+        self.contextualItemID = contextualItemID
+        self.contextualGloss = contextualGloss
         self.onNextVideo = onNextVideo
         _controller = State(initialValue: YouTubePlayerController(videoId: video.videoId, startAt: startAt))
     }
@@ -87,6 +98,8 @@ struct WatchPlayerView: View {
         /// needs it: a card may only quote the video's OWN French as the
         /// sentence the word was met in (talkmedia-7-1).
         let origin: TranscriptOrigin
+        var selection: ContextualCaptureSelection? = nil
+        var captureAccess: LibraryAccess? = nil
     }
 
     /// The transcript panel's explicit states.
@@ -116,6 +129,14 @@ struct WatchPlayerView: View {
 
     private var segments: [TranscriptSegment] { transcript.segments }
 
+    private var selectableTranscript: ContextualCaptureSource? {
+        guard let contextualSource, let contextualItemID, contextualSource.scope == .personal,
+              controller.isReady, controller.failure == nil else { return nil }
+        return TranscriptCapture.matchingSource(contextualSource, itemID: contextualItemID,
+                                               targetLanguageCode: store.currentTargetLanguage.code,
+                                               segments: segments, origin: transcript.origin)
+    }
+
     private var activeSegment: TranscriptSegment? {
         guard activeIndex >= 0, activeIndex < segments.count else { return nil }
         return segments[activeIndex]
@@ -140,6 +161,11 @@ struct WatchPlayerView: View {
         .background { Theme.background.ignoresSafeArea() }
         .ignoresSafeArea(edges: .bottom)
         .task(id: attempt) { await loadTranscript() }
+        .onChange(of: selectableTranscript) { _, current in
+            if let selection = selectedWord?.selection, current?.validates(selection) != true {
+                selectedWord = nil
+            }
+        }
         .task(id: translationAttempt) { await translateRemainingLines() }
         // A word or example spoken from the capture sheet lives on the shared
         // natural voice, not on the video player, so leaving Watch has to
@@ -156,6 +182,7 @@ struct WatchPlayerView: View {
                 controller: controller,
                 title: video.title,
                 activeSegment: activeSegment,
+                lookupEnabled: contextualSource == nil,
                 origin: transcript.origin,
                 savedKeys: savedKeys,
                 speedIndex: $speedIndex,
@@ -171,7 +198,10 @@ struct WatchPlayerView: View {
                 context: sel.context,
                 origin: sel.origin,
                 accent: Theme.primary,
-                onSaved: { outcome in noteSaved(outcome) }
+                onSaved: { outcome in noteSaved(outcome) },
+                selection: sel.selection,
+                captureAccess: sel.captureAccess,
+                reviewedGloss: sel.selection.flatMap { contextualGloss?($0) }
             )
             .environment(store)
             .presentationDetents([.medium, .large])
@@ -219,7 +249,7 @@ struct WatchPlayerView: View {
                         text: seg.text,
                         savedKeys: savedKeys,
                         fontSize: 15,
-                        lookupEnabled: seg.allowsWordLookup,
+                        lookupEnabled: contextualSource == nil && seg.allowsWordLookup,
                         onWordTap: { word in openWord(word, context: seg.text) }
                     )
                     .padding(.horizontal, 12)
@@ -314,9 +344,25 @@ struct WatchPlayerView: View {
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: 6) {
                     transcriptHeader
-                    ForEach(Array(segments.enumerated()), id: \.element.id) { idx, seg in
-                        segmentRow(seg, index: idx, savedKeys: keys)
-                            .id(idx)
+                    if let source = selectableTranscript {
+                        ContextualCaptureText(
+                            source: source,
+                            font: .body,
+                            foreground: .white,
+                            activeCueID: activeSegment?.id,
+                            onSeek: { cue in
+                                if let index = segments.firstIndex(where: { $0.id == cue.id }) {
+                                    jumpTo(segments[index], index: index)
+                                }
+                            },
+                            onHold: { if controller.isPlaying { controller.pause() } },
+                            onSelection: openSelection
+                        )
+                    } else {
+                        ForEach(Array(segments.enumerated()), id: \.element.id) { idx, seg in
+                            segmentRow(seg, index: idx, savedKeys: keys)
+                                .id(idx)
+                        }
                     }
                 }
                 .padding(.horizontal, 16).padding(.top, 12).padding(.bottom, 60)
@@ -328,14 +374,22 @@ struct WatchPlayerView: View {
             .onChange(of: activeIndex) { _, newIndex in
                 guard !userScrolling, newIndex >= 0 else { return }
                 withAnimation(Theme.motion(.easeInOut(duration: 0.35), reduceMotion: reduceMotion)) {
-                    proxy.scrollTo(newIndex, anchor: .center)
+                    scrollToCue(newIndex, with: proxy)
                 }
             }
             .onChange(of: showFollowPill) { _, show in
                 if !show, activeIndex >= 0 {
-                    withAnimation(Theme.motion(.easeInOut(duration: 0.35), reduceMotion: reduceMotion)) { proxy.scrollTo(activeIndex, anchor: .center) }
+                    withAnimation(Theme.motion(.easeInOut(duration: 0.35), reduceMotion: reduceMotion)) { scrollToCue(activeIndex, with: proxy) }
                 }
             }
+        }
+    }
+
+    private func scrollToCue(_ index: Int, with proxy: ScrollViewProxy) {
+        if selectableTranscript != nil, segments.indices.contains(index) {
+            proxy.scrollTo(segments[index].id, anchor: .center)
+        } else {
+            proxy.scrollTo(index, anchor: .center)
         }
     }
 
@@ -346,13 +400,15 @@ struct WatchPlayerView: View {
                 Image(systemName: "text.alignleft").font(.footnote.weight(.semibold)).foregroundStyle(Theme.primary).accessibilityHidden(true)
                 Text("Transcript").scaledFont(20, weight: .semibold).foregroundStyle(.white)
                 Spacer()
-                HStack(spacing: 4) {
-                    Image(systemName: "hand.tap.fill").font(.caption2).accessibilityHidden(true)
-                    Text(coverage.isFrench ? TranscriptCopy.tapHint : TranscriptCopy.frenchOnlyTapHint).font(.caption2.weight(.medium))
+                if contextualSource == nil {
+                    HStack(spacing: 4) {
+                        Image(systemName: "hand.tap.fill").font(.caption2).accessibilityHidden(true)
+                        Text(coverage.isFrench ? TranscriptCopy.tapHint : TranscriptCopy.frenchOnlyTapHint).font(.caption2.weight(.medium))
+                    }
+                    .foregroundStyle(.white.opacity(0.75))
+                    .padding(.horizontal, 10).padding(.vertical, 6)
+                    .glassSurface(in: Capsule())
                 }
-                .foregroundStyle(.white.opacity(0.75))
-                .padding(.horizontal, 10).padding(.vertical, 6)
-                .glassSurface(in: Capsule())
             }
             if let footnote = TranscriptCopy.coverageFootnote(coverage) {
                 coverageFootnote(footnote, coverage: coverage)
@@ -427,7 +483,7 @@ struct WatchPlayerView: View {
                 text: seg.text,
                 isActive: isActive,
                 savedKeys: savedKeys,
-                lookupEnabled: seg.allowsWordLookup,
+                lookupEnabled: contextualSource == nil && seg.allowsWordLookup,
                 onWordTap: { word in openWord(word, context: seg.text) }
             )
         }
@@ -637,6 +693,16 @@ struct WatchPlayerView: View {
         cancelFollowPill()
     }
 
+    private func openSelection(_ selection: ContextualCaptureSelection) {
+        guard selectableTranscript?.validates(selection) == true else { return }
+        if controller.isPlaying { controller.pause() }
+        Haptics.select()
+        selectedWord = SelectedWord(word: selection.surfaceForm,
+                                    context: selection.spans.map(\.sourceText).joined(separator: " "),
+                                    origin: transcript.origin, selection: selection,
+                                    captureAccess: store.libraryAccess(in: selection.scope))
+    }
+
     private func openWord(_ raw: String, context: String) {
         let clean = raw.trimmingCharacters(in: CharacterSet(charactersIn: ".,;:!?\"'()«»…-"))
             .trimmingCharacters(in: .whitespaces)
@@ -701,6 +767,7 @@ private struct FullscreenPlayerView: View {
     let controller: YouTubePlayerController
     let title: String
     let activeSegmentValue: TranscriptSegment?
+    let lookupEnabled: Bool
     /// Provenance of the transcript on screen, carried into every capture made
     /// from the floating subtitle (talkmedia-7-1).
     let origin: TranscriptOrigin
@@ -720,6 +787,7 @@ private struct FullscreenPlayerView: View {
         controller: YouTubePlayerController,
         title: String,
         activeSegment: TranscriptSegment?,
+        lookupEnabled: Bool,
         origin: TranscriptOrigin,
         savedKeys: Set<String>,
         speedIndex: Binding<Int>,
@@ -730,6 +798,7 @@ private struct FullscreenPlayerView: View {
         self.controller = controller
         self.title = title
         self.activeSegmentValue = activeSegment
+        self.lookupEnabled = lookupEnabled
         self.origin = origin
         self.savedKeys = savedKeys
         self._speedIndex = speedIndex
@@ -766,7 +835,7 @@ private struct FullscreenPlayerView: View {
                         text: seg.text,
                         savedKeys: savedKeys,
                         fontSize: 20,
-                        lookupEnabled: seg.allowsWordLookup,
+                        lookupEnabled: lookupEnabled && seg.allowsWordLookup,
                         onWordTap: { word in openWord(word, context: seg.text) }
                     )
                     .padding(.horizontal, 40)
@@ -1109,6 +1178,9 @@ struct WordCaptureSheet: View {
     let origin: TranscriptOrigin
     let accent: Color
     let onSaved: (CaptureOutcome) -> Void
+    var selection: ContextualCaptureSelection? = nil
+    var captureAccess: LibraryAccess? = nil
+    var reviewedGloss: ReviewedCaptureGloss? = nil
 
     @Environment(AppStore.self) private var store
     @State private var lookup: LookupState = .loading
@@ -1119,12 +1191,26 @@ struct WordCaptureSheet: View {
     /// with the same meaning: "eau" is the deck's "l'eau" — the read-10-5 rule,
     /// which Watch never applied (talkmedia-11-1, read-11-5).
     private var alreadySaved: Bool {
-        store.hasGap(forWord: word)
+        if selection != nil { return draft.map { store.isCaptureSaved($0) } ?? false }
+        return store.hasGap(forWord: word)
             || TranscriptCapture.isAlreadySaved(word, gloss: lookup.gloss,
                                                 savedMeanings: store.savedHeadwordMeanings())
     }
 
     private var draft: CaptureDraft? {
+        if let selection {
+            guard let captureAccess, store.canSaveContextualSelection(selection, access: captureAccess) else { return nil }
+            switch lookup {
+            case .loading: return nil
+            case .loaded(let gloss):
+                return CaptureBuilder.contextualDraft(selection: selection, access: captureAccess,
+                    sourceType: .listening, sourceTab: TranscriptCapture.sourceTab,
+                    lookup: .gloss(gloss), reviewed: reviewedGloss)
+            case .failed(let failure):
+                return CaptureBuilder.contextualDraft(selection: selection, access: captureAccess,
+                    sourceType: .listening, sourceTab: TranscriptCapture.sourceTab, lookup: .unavailable(failure))
+            }
+        }
         switch lookup {
         case .loading:
             return nil
@@ -1134,6 +1220,9 @@ struct WordCaptureSheet: View {
             return TranscriptCapture.draft(word: word, context: context, origin: origin)
         }
     }
+
+    private var displayedWord: String { selection?.surfaceForm ?? word }
+    private var displayedContext: String { selection?.spans.map(\.sourceText).joined(separator: "\n") ?? context }
 
     var body: some View {
         NavigationStack(path: $path) {
@@ -1155,29 +1244,31 @@ struct WordCaptureSheet: View {
             VStack(alignment: .leading, spacing: 18) {
                 HStack(alignment: .center, spacing: 12) {
                     VStack(alignment: .leading, spacing: 3) {
-                        Text(word).scaledSerifDisplay(26, weight: .bold).foregroundStyle(Theme.text)
+                        Text(displayedWord).scaledSerifDisplay(26, weight: .bold).foregroundStyle(Theme.text)
                         if case .loaded(let g) = lookup {
                             if !g.pronunciation.isEmpty { PhoneticLine(text: g.pronunciation) }
                             Text(g.translation).font(.subheadline.weight(.medium)).foregroundStyle(Theme.readableOnTint(accent))
                         }
                     }
                     Spacer()
-                    HStack(spacing: 8) {
-                        GlassCircleButton(systemImage: "tortoise.fill", accessibilityLabel: "Listen slowly") {
-                            Haptics.tap(); NaturalVoice.shared.speak(word, rate: Tuning.slowVoiceRate, surface: .wordTap)
-                        }
-                        GlassCircleButton(systemImage: "speaker.wave.2.fill", accessibilityLabel: "Listen", size: 48,
-                                          tint: accent) {
-                            Haptics.tap(); NaturalVoice.shared.speak(word, surface: .wordTap)
+                    if selection == nil {
+                        HStack(spacing: 8) {
+                            GlassCircleButton(systemImage: "tortoise.fill", accessibilityLabel: "Listen slowly") {
+                                Haptics.tap(); NaturalVoice.shared.speak(word, rate: Tuning.slowVoiceRate, surface: .wordTap)
+                            }
+                            GlassCircleButton(systemImage: "speaker.wave.2.fill", accessibilityLabel: "Listen", size: 48,
+                                              tint: accent) {
+                                Haptics.tap(); NaturalVoice.shared.speak(word, surface: .wordTap)
+                            }
                         }
                     }
                 }
 
-                if !context.isEmpty {
+                if !displayedContext.isEmpty {
                     VStack(alignment: .leading, spacing: 4) {
-                        Text(context).font(.footnote).foregroundStyle(Theme.textSecondary)
+                        Text(displayedContext).font(.footnote).foregroundStyle(Theme.textSecondary)
                             .fixedSize(horizontal: false, vertical: true)
-                            .accessibilityLabel("In the transcript: \(context)")
+                            .accessibilityLabel("In the transcript: \(displayedContext)")
                         // The line is machine-translated French: say so here too,
                         // because the card will not quote it (talkmedia-7-1).
                         if let provenance = TranscriptCopy.originFootnote(origin) {
@@ -1191,10 +1282,26 @@ struct WordCaptureSheet: View {
                 case .loading:
                     LookupLoadingView(accent: accent)
                 case .loaded(let g):
-                    GlossRichDetail(gloss: g, accent: accent, onTermTap: { path.append(WordRoute(term: $0, context: "")) })
-                    if !g.example.isEmpty { exampleBlock(g) }
+                    GlossRichDetail(gloss: g, accent: accent, onTermTap: selection == nil ? { term in
+                        path.append(WordRoute(term: term, context: ""))
+                    } : nil)
+                    if let selection, let reviewedGloss, reviewedGloss.attests(selection) {
+                        if !reviewedGloss.sense.examples.isEmpty {
+                            DisclosureGroup("Reviewed examples") {
+                                ForEach(reviewedGloss.sense.examples, id: \.id) { example in
+                                    exampleBlock(example.text, translation: example.translation)
+                                }
+                            }
+                        }
+                    } else if selection == nil, !g.example.isEmpty {
+                        exampleBlock(g.example, translation: g.exampleTranslation)
+                    }
                 case .failed(let failure):
-                    LookupUnavailableView(failure: failure, accent: accent, onRetry: { attempt += 1 })
+                    if selection != nil {
+                        Text("A reviewed meaning is unavailable.").font(.footnote).foregroundStyle(Theme.textSecondary)
+                    } else {
+                        LookupUnavailableView(failure: failure, accent: accent, onRetry: { attempt += 1 })
+                    }
                 }
 
                 SaveToDeckButton(draft: draft, accent: accent, alreadySaved: alreadySaved, isBusy: lookup == .loading,
@@ -1208,6 +1315,14 @@ struct WordCaptureSheet: View {
         .onDisappear { NaturalVoice.shared.stop() }
         .task(id: attempt) {
             lookup = .loading
+            if let selection {
+                if let reviewedGloss, reviewedGloss.attests(selection) {
+                    lookup = .loaded(reviewedGloss.gloss)
+                } else {
+                    lookup = .failed(.notConfigured)
+                }
+                return
+            }
             let result = await TranslationService.lookup(term: word, context: context)
             lookup = LookupState(result)
             // The service is reachable: resolve captures saved offline while here (EM-4).
@@ -1217,27 +1332,29 @@ struct WordCaptureSheet: View {
         }
     }
 
-    private func exampleBlock(_ g: WordGloss) -> some View {
+    private func exampleBlock(_ text: String, translation: String) -> some View {
         VStack(alignment: .leading, spacing: 6) {
-            HStack(spacing: 8) {
-                Text("Example").font(.caption2.weight(.bold)).foregroundStyle(Theme.textSecondary)
-                Button { Haptics.tap(); NaturalVoice.shared.speak(g.example, surface: .learningCard) } label: {
-                    Image(systemName: "speaker.wave.2").font(.footnote).foregroundStyle(accent)
-                        .frame(minWidth: 44, minHeight: 44)
+            if selection == nil {
+                HStack(spacing: 8) {
+                    Text("Example").font(.caption2.weight(.bold)).foregroundStyle(Theme.textSecondary)
+                    Button { Haptics.tap(); NaturalVoice.shared.speak(text, surface: .learningCard) } label: {
+                        Image(systemName: "speaker.wave.2").font(.footnote).foregroundStyle(accent)
+                            .frame(minWidth: 44, minHeight: 44)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("Listen to the example")
+                    Button { Haptics.tap(); NaturalVoice.shared.speak(text, rate: Tuning.slowVoiceRate, surface: .learningCard) } label: {
+                        Image(systemName: "tortoise.fill").font(.caption).foregroundStyle(accent.opacity(0.8))
+                            .frame(minWidth: 44, minHeight: 44)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("Listen to the example slowly")
                 }
-                .buttonStyle(.plain)
-                .accessibilityLabel("Listen to the example")
-                Button { Haptics.tap(); NaturalVoice.shared.speak(g.example, rate: Tuning.slowVoiceRate, surface: .learningCard) } label: {
-                    Image(systemName: "tortoise.fill").font(.caption).foregroundStyle(accent.opacity(0.8))
-                        .frame(minWidth: 44, minHeight: 44)
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel("Listen to the example slowly")
             }
-            Text(g.example).font(.subheadline.weight(.semibold)).foregroundStyle(Theme.text)
+            Text(text).font(.subheadline.weight(.semibold)).foregroundStyle(Theme.text)
                 .fixedSize(horizontal: false, vertical: true)
-            if !g.exampleTranslation.isEmpty {
-                Text(g.exampleTranslation).font(.footnote).foregroundStyle(Theme.textSecondary)
+            if !translation.isEmpty {
+                Text(translation).font(.footnote).foregroundStyle(Theme.textSecondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }

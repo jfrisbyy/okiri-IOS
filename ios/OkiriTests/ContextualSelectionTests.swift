@@ -1,0 +1,84 @@
+import Foundation
+import Testing
+@testable import Okiri
+
+struct ContextualSelectionTests {
+    private let first = ContextualCaptureSource.Cue(id: "synthetic-a", revision: "r1",
+        text: "La grue", timestamp: 1, tokenRanges: [0..<2, 3..<7])
+    private let second = ContextualCaptureSource.Cue(id: "synthetic-b", revision: "r1",
+        text: "observe la grue.", timestamp: 2, tokenRanges: [0..<7, 8..<10, 11..<15])
+
+    private func source(_ cues: [ContextualCaptureSource.Cue]? = nil, language: String = "fr",
+                        crossCue: Bool = true) throws -> ContextualCaptureSource {
+        try #require(ContextualCaptureSource(scope: .synthetic, targetLanguageCode: language,
+                     itemID: "synthetic-item", attributionID: "synthetic-attribution",
+                     cues: cues ?? [first, second], allowsCrossCueSelection: crossCue))
+    }
+
+    @Test func sameTapAndBidirectionalDragKeepOrderedCueRanges() throws {
+        let track = try source()
+        let a = ContextualCaptureSource.Token(cueID: first.id, index: 1)
+        let b = ContextualCaptureSource.Token(cueID: second.id, index: 0)
+        let tap = try #require(track.select(from: a, through: a))
+        #expect(tap.surfaceForm == "grue")
+        #expect(tap.spans.first?.range == 3..<7)
+        let drag = try #require(track.select(from: a, through: b))
+        #expect(drag == track.select(from: b, through: a))
+        #expect(drag.surfaceForm == "grue observe")
+        #expect(drag.spans.map(\.cueID) == [first.id, second.id])
+        #expect(drag.spans.map(\.revision) == ["r1", "r1"])
+        #expect(drag.spans.map(\.sourceText) == ["La grue", "observe la grue."])
+        #expect(drag.spans.map(\.range) == [3..<7, 0..<7])
+        #expect(drag.spans.map(\.timestamp) == [1, 2])
+        #expect(drag.attributionID == "synthetic-attribution")
+        #expect(track.validates(drag))
+        #expect(try source(crossCue: false).select(from: a, through: b) == nil)
+    }
+
+    @Test func graphemeRangesPreservePunctuationAndSegmentTextWithoutSpaces() throws {
+        let cue = ContextualCaptureSource.Cue(id: "synthetic-ja", revision: "r1",
+            text: "👩🏽‍🚀猫、鳥。", timestamp: nil, tokenRanges: [1..<2, 3..<4])
+        let track = try source([cue], language: "ja")
+        let a = ContextualCaptureSource.Token(cueID: cue.id, index: 0)
+        let b = ContextualCaptureSource.Token(cueID: cue.id, index: 1)
+        let tap = try #require(track.select(from: b, through: b))
+        #expect(tap.surfaceForm == "鳥")
+        let drag = try #require(track.select(from: b, through: a))
+        #expect(drag.surfaceForm == "猫、鳥")
+        #expect(drag.spans.first?.range == 1..<4)
+        let data = try JSONEncoder().encode(drag)
+        let restored = try JSONDecoder().decode(ContextualCaptureSelection.self, from: data)
+        #expect(restored.spans.first?.sourceText == cue.text)
+        #expect(track.validates(restored))
+    }
+
+    @Test func revisedOrInvalidRangesRequireFreshSelection() throws {
+        let track = try source()
+        let a = ContextualCaptureSource.Token(cueID: first.id, index: 1)
+        let tap = try #require(track.select(from: a, through: a))
+        let updated = ContextualCaptureSource.Cue(id: first.id, revision: "r2",
+            text: first.text, timestamp: 1, tokenRanges: first.tokenRanges)
+        #expect(try !source([updated, second]).validates(tap))
+        let malformed = ContextualCaptureSpan(cueID: first.id, revision: "r1",
+            sourceText: first.text, range: 2..<100, timestamp: 1)
+        #expect(malformed.selectedText == nil)
+        let unspecified = ContextualCaptureSource.Token(cueID: second.id, index: 9)
+        #expect(track.select(from: a, through: unspecified) == nil)
+    }
+
+    @Test func transcriptAdapterRequiresTheExactNativeTargetCue() throws {
+        let track = try source()
+        let current = [
+            TranscriptSegment(id: first.id, text: first.text, start: 1, duration: 1),
+            TranscriptSegment(id: second.id, text: second.text, start: 2, duration: 1)
+        ]
+        #expect(TranscriptCapture.matchingSource(track, itemID: "synthetic-item",
+            targetLanguageCode: "fr", segments: current, origin: .nativeFrench) == track)
+        #expect(TranscriptCapture.matchingSource(track, itemID: "synthetic-item",
+            targetLanguageCode: "fr", segments: current, origin: .providerTranslated) == nil)
+        #expect(TranscriptCapture.matchingSource(track, itemID: "other-item",
+            targetLanguageCode: "fr", segments: current, origin: .nativeFrench) == nil)
+        #expect(TranscriptCapture.matchingSource(track, itemID: "synthetic-item",
+            targetLanguageCode: "fr", segments: [current[0], current[1].tagged(.english)], origin: .nativeFrench) == nil)
+    }
+}

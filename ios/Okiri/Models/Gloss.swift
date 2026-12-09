@@ -117,6 +117,59 @@ nonisolated enum TranslationOutcome: Hashable {
     }
 }
 
+// MARK: - Reviewed content and private Library routes
+
+nonisolated struct ReviewedSense: Codable, Hashable, Sendable {
+    nonisolated struct Example: Codable, Hashable, Sendable {
+        let id: String
+        let text: String
+        let translation: String
+    }
+
+    /// A stable reviewed inventory and sense identifier. A cue or a generated
+    /// translation alone does not identify a sense.
+    let inventoryID: String
+    let senseID: String
+    let examples: [Example]
+}
+
+/// The reviewed producer binds a gloss to the exact original selection that
+/// supports it. Translation service output never constructs this type.
+nonisolated struct ReviewedCaptureGloss: Hashable {
+    let selection: ContextualCaptureSelection
+    let gloss: WordGloss
+    let sense: ReviewedSense
+
+    func attests(_ selected: ContextualCaptureSelection) -> Bool {
+        selected.isValid && selected == selection && gloss.isUsable
+            && !sense.inventoryID.isEmpty && !sense.senseID.isEmpty
+            && zip(selected.spans, selection.spans).allSatisfy { current, reviewed in
+                current.sourceText.utf8.elementsEqual(reviewed.sourceText.utf8)
+            }
+    }
+}
+
+nonisolated struct LibraryAccess: Codable, Hashable, Sendable {
+    let ownerID: String?
+    let guestRecordID: String?
+    let targetLanguageCode: String
+    let scope: ContextualCaptureScope
+}
+
+nonisolated struct LibraryCardReference: Codable, Hashable, Sendable {
+    let cardID: String
+    let access: LibraryAccess
+}
+
+/// Local search projection. The exact reference is resolved again when opened.
+nonisolated struct LibraryCardMatch: Identifiable, Hashable, Sendable {
+    var id: LibraryCardReference { reference }
+    let reference: LibraryCardReference
+    let surfaceForm: String
+    let meaning: String
+    let isMastered: Bool
+}
+
 // MARK: - Capture draft
 
 /// Everything a capture card knows about a word before it becomes a gap. The
@@ -169,6 +222,10 @@ nonisolated struct CaptureDraft: Hashable, Identifiable {
     /// set this: the card then names both tenses rather than the tense that
     /// happened to be open first (read-4-2).
     var mergeIntoExisting: Bool = false
+
+    var contextualSelection: ContextualCaptureSelection? = nil
+    var captureAccess: LibraryAccess? = nil
+    var reviewedGloss: ReviewedCaptureGloss? = nil
 
     var id: String { "\(sourceTab)|\(frenchWord.lowercased())" }
 

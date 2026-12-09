@@ -19,10 +19,11 @@ The package-specific progress path and base take precedence over the repeated ge
 
 ## Next step
 
-Author Catalan A2 skills 66–75 and resolve independent A1/A2 findings.
+Author Catalan skills 76–85 in ten distinct grammar and everyday vocabulary scenes.
 
 ## Commit log
 
+- d7f9835f Teach Catalan past narration and weak pronouns
 - 0df189a0 Complete the Catalan A1 mapped teaching inventory
 - 79673902 Add Catalan pronunciation distinctions and transactional dialogue
 - 4c068d47 Teach Catalan everyday scenes and adjudicate first lexical groups

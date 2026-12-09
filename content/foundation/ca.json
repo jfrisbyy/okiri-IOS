@@ -11748,6 +11748,1796 @@
           "exEn": "Júlia now gets herself dressed."
         }
       ]
+    },
+    {
+      "id": "imperative",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "Instructions change with the addressee: parla to one friend, parli to a single person addressed as vostè, parleu to vosaltres. Positive commands take following pronouns, as in obre-la.",
+        "commonMistake": "Many negative commands use a different form. Compare vine! with no vinguis! when speaking to one friend.",
+        "examples": [
+          {
+            "fr": "Vine amb mi, Anna.",
+            "en": "Come with me, Anna.",
+            "note": "Vine is the familiar singular command of venir."
+          },
+          {
+            "fr": "Passi, senyora.",
+            "en": "Come in, madam.",
+            "note": "Passi uses respectful singular address."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Passeu, amics.",
+            "en": "Come in, friends.",
+            "note": "The invitation now addresses several friends."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "imperative.1",
+          "fr": "Vine amb mi, Anna.",
+          "en": "Come with me, Anna.",
+          "ex": "Vine amb mi, Anna.",
+          "exEn": "Come with me, Anna.",
+          "blank": "Vine",
+          "alts": [],
+          "testable": true,
+          "note": "Vine is the familiar singular command of venir."
+        },
+        {
+          "id": "imperative.2",
+          "fr": "Passi, senyora.",
+          "en": "Come in, madam.",
+          "ex": "Passi, senyora.",
+          "exEn": "Come in, madam.",
+          "blank": "Passi",
+          "alts": [],
+          "testable": true,
+          "note": "Passi uses respectful singular address."
+        },
+        {
+          "id": "imperative.3",
+          "fr": "Passeu, amics.",
+          "en": "Come in, friends.",
+          "ex": "Passeu, amics.",
+          "exEn": "Come in, friends.",
+          "blank": "Passeu",
+          "alts": [],
+          "testable": true,
+          "note": "The invitation now addresses several friends."
+        },
+        {
+          "id": "imperative.4",
+          "fr": "Fes el llit, Pau.",
+          "en": "Make your bed, Pau.",
+          "ex": "Fes el llit, Pau.",
+          "exEn": "Make your bed, Pau.",
+          "blank": "Fes",
+          "alts": [],
+          "testable": true,
+          "note": "Instructions change with the addressee: parla to one friend, parli to a single person addressed as vostè, parleu to vosaltres. Positive commands take following pronouns, as in obre-la."
+        },
+        {
+          "id": "imperative.5",
+          "fr": "Digui el seu nom, si us plau.",
+          "en": "Say your name, please, in formal address.",
+          "ex": "Digui el seu nom, si us plau.",
+          "exEn": "Say your name, please, in formal address.",
+          "blank": "Digui",
+          "alts": [],
+          "testable": true,
+          "note": "Instructions change with the addressee: parla to one friend, parli to a single person addressed as vostè, parleu to vosaltres. Positive commands take following pronouns, as in obre-la."
+        },
+        {
+          "id": "imperative.6",
+          "fr": "Seu aquí al meu costat.",
+          "en": "Sit here next to me.",
+          "ex": "Seu aquí al meu costat.",
+          "exEn": "Sit here next to me.",
+          "blank": "Seu",
+          "alts": [],
+          "testable": true,
+          "note": "Instructions change with the addressee: parla to one friend, parli to a single person addressed as vostè, parleu to vosaltres. Positive commands take following pronouns, as in obre-la."
+        },
+        {
+          "id": "imperative.7",
+          "fr": "Agafeu els llibres.",
+          "en": "Pick up the books, all of you.",
+          "ex": "Agafeu els llibres.",
+          "exEn": "Pick up the books, all of you.",
+          "blank": "Agafeu",
+          "alts": [],
+          "testable": true,
+          "note": "Instructions change with the addressee: parla to one friend, parli to a single person addressed as vostè, parleu to vosaltres. Positive commands take following pronouns, as in obre-la."
+        },
+        {
+          "id": "imperative.8",
+          "fr": "No vinguis tard, Joan.",
+          "en": "Don't come late, Joan.",
+          "ex": "No vinguis tard, Joan.",
+          "exEn": "Don't come late, Joan.",
+          "blank": "vinguis",
+          "alts": [],
+          "testable": true,
+          "note": "Instructions change with the addressee: parla to one friend, parli to a single person addressed as vostè, parleu to vosaltres. Positive commands take following pronouns, as in obre-la."
+        },
+        {
+          "id": "imperative.9",
+          "fr": "Mira-la abans de marxar.",
+          "en": "Look at it before leaving.",
+          "ex": "Mira-la abans de marxar.",
+          "exEn": "Look at it before leaving.",
+          "blank": "Mira-la",
+          "alts": [],
+          "testable": true,
+          "note": "Instructions change with the addressee: parla to one friend, parli to a single person addressed as vostè, parleu to vosaltres. Positive commands take following pronouns, as in obre-la."
+        },
+        {
+          "id": "imperative.10",
+          "fr": "Obriu les finestres, nois.",
+          "en": "Open the windows, boys.",
+          "ex": "Obriu les finestres, nois.",
+          "exEn": "Open the windows, boys.",
+          "blank": "Obriu",
+          "alts": [],
+          "testable": true,
+          "note": "Instructions change with the addressee: parla to one friend, parli to a single person addressed as vostè, parleu to vosaltres. Positive commands take following pronouns, as in obre-la."
+        }
+      ],
+      "probes": [
+        {
+          "id": "imperative.p1",
+          "fr": "Pau, ___ el que penses. (dir, positive command)",
+          "en": "digues",
+          "options": [
+            "digui",
+            "dieu",
+            "diem"
+          ],
+          "ex": "Pau, digues el que penses ara.",
+          "exEn": "Pau, say what you think now."
+        },
+        {
+          "id": "imperative.p2",
+          "fr": "Senyor, ___ aquí. (esperar, vostè)",
+          "en": "esperi",
+          "options": [
+            "espera",
+            "espereu",
+            "esperem"
+          ],
+          "ex": "Senyor, esperi aquí un moment.",
+          "exEn": "Sir, please wait here a moment."
+        },
+        {
+          "id": "imperative.p3",
+          "fr": "És la porta. Tanca-la.",
+          "en": "Close it.",
+          "options": [
+            "Don't close it.",
+            "They closed it.",
+            "You closed it yesterday."
+          ],
+          "ex": "La porta del carrer és oberta. Tanca-la.",
+          "exEn": "The street door is open. Close it."
+        }
+      ]
+    },
+    {
+      "id": "obligation-haver-de-caldre",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "Use haver de plus an infinitive for someone's obligation. For general necessity use cal or s’ha de with an infinitive. In casual conversation tenir que also turns up. Recognize that register and use haver de in a standard written instruction.",
+        "commonMistake": "He d’anar expresses an obligation. He anat expresses a completed action. Keep de or d’ when an infinitive follows haver.",
+        "examples": [
+          {
+            "fr": "He de portar el passaport.",
+            "en": "I have to bring my passport.",
+            "note": "The obligation belongs to the speaker."
+          },
+          {
+            "fr": "Cal portar aigua.",
+            "en": "It is necessary to bring water.",
+            "note": "Cal leaves the person unspecified."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "S’ha de pagar a la caixa.",
+            "en": "You have to pay at the till.",
+            "note": "This is a general instruction to customers."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "obligation-haver-de-caldre.1",
+          "fr": "He de portar el passaport.",
+          "en": "I have to bring my passport.",
+          "ex": "He de portar el passaport.",
+          "exEn": "I have to bring my passport.",
+          "blank": "He de",
+          "alts": [],
+          "testable": true,
+          "note": "The obligation belongs to the speaker."
+        },
+        {
+          "id": "obligation-haver-de-caldre.2",
+          "fr": "Cal portar aigua.",
+          "en": "It is necessary to bring water.",
+          "ex": "Cal portar aigua.",
+          "exEn": "It is necessary to bring water.",
+          "blank": "Cal",
+          "alts": [],
+          "testable": true,
+          "note": "Cal leaves the person unspecified."
+        },
+        {
+          "id": "obligation-haver-de-caldre.3",
+          "fr": "S’ha de pagar a la caixa.",
+          "en": "You have to pay at the till.",
+          "ex": "S’ha de pagar a la caixa.",
+          "exEn": "You have to pay at the till.",
+          "blank": "S’ha de",
+          "alts": [],
+          "testable": true,
+          "note": "This is a general instruction to customers."
+        },
+        {
+          "id": "obligation-haver-de-caldre.4",
+          "fr": "Demà hem d’obrir aviat.",
+          "en": "Tomorrow we have to open early.",
+          "ex": "Demà hem d’obrir aviat.",
+          "exEn": "Tomorrow we have to open early.",
+          "blank": "hem d’obrir",
+          "alts": [],
+          "testable": true,
+          "note": "Use haver de plus an infinitive for someone's obligation. For general necessity use cal or s’ha de with an infinitive. In casual conversation tenir que also turns up. Recognize that register and use haver de in a standard written instruction."
+        },
+        {
+          "id": "obligation-haver-de-caldre.5",
+          "fr": "Has de signar aquí.",
+          "en": "You have to sign here.",
+          "ex": "Has de signar aquí.",
+          "exEn": "You have to sign here.",
+          "blank": "Has de",
+          "alts": [],
+          "testable": true,
+          "note": "Use haver de plus an infinitive for someone's obligation. For general necessity use cal or s’ha de with an infinitive. In casual conversation tenir que also turns up. Recognize that register and use haver de in a standard written instruction."
+        },
+        {
+          "id": "obligation-haver-de-caldre.6",
+          "fr": "Els nens han de dormir més.",
+          "en": "The children have to sleep more.",
+          "ex": "Els nens han de dormir més.",
+          "exEn": "The children have to sleep more.",
+          "blank": "han de",
+          "alts": [],
+          "testable": true,
+          "note": "Use haver de plus an infinitive for someone's obligation. For general necessity use cal or s’ha de with an infinitive. In casual conversation tenir que also turns up. Recognize that register and use haver de in a standard written instruction."
+        },
+        {
+          "id": "obligation-haver-de-caldre.7",
+          "fr": "A casa no cal cridar.",
+          "en": "There's no need to shout at home.",
+          "ex": "A casa no cal cridar.",
+          "exEn": "There's no need to shout at home.",
+          "blank": "cal",
+          "alts": [],
+          "testable": true,
+          "note": "Use haver de plus an infinitive for someone's obligation. For general necessity use cal or s’ha de with an infinitive. In casual conversation tenir que also turns up. Recognize that register and use haver de in a standard written instruction."
+        },
+        {
+          "id": "obligation-haver-de-caldre.8",
+          "fr": "Heu de fer cua.",
+          "en": "You all have to queue.",
+          "ex": "Heu de fer cua.",
+          "exEn": "You all have to queue.",
+          "blank": "Heu de",
+          "alts": [],
+          "testable": true,
+          "note": "Use haver de plus an infinitive for someone's obligation. For general necessity use cal or s’ha de with an infinitive. In casual conversation tenir que also turns up. Recognize that register and use haver de in a standard written instruction."
+        },
+        {
+          "id": "obligation-haver-de-caldre.9",
+          "fr": "Cal tancar la porta a la nit.",
+          "en": "The door needs to be closed at night.",
+          "ex": "Cal tancar la porta a la nit.",
+          "exEn": "The door needs to be closed at night.",
+          "blank": "Cal",
+          "alts": [],
+          "testable": true,
+          "note": "Use haver de plus an infinitive for someone's obligation. For general necessity use cal or s’ha de with an infinitive. In casual conversation tenir que also turns up. Recognize that register and use haver de in a standard written instruction."
+        },
+        {
+          "id": "obligation-haver-de-caldre.10",
+          "fr": "La Marta ha d’anar al banc.",
+          "en": "Marta has to go to the bank.",
+          "ex": "La Marta ha d’anar al banc.",
+          "exEn": "Marta has to go to the bank.",
+          "blank": "ha d’anar",
+          "alts": [],
+          "testable": true,
+          "note": "Use haver de plus an infinitive for someone's obligation. For general necessity use cal or s’ha de with an infinitive. In casual conversation tenir que also turns up. Recognize that register and use haver de in a standard written instruction."
+        }
+      ],
+      "probes": [
+        {
+          "id": "obligation-haver-de-caldre.p1",
+          "fr": "Nosaltres ___ sortir a les vuit. (personal obligation)",
+          "en": "hem de",
+          "options": [
+            "heu de",
+            "han de",
+            "he de"
+          ],
+          "ex": "Demà hem de sortir a les vuit en punt.",
+          "exEn": "Tomorrow we have to leave at eight sharp."
+        },
+        {
+          "id": "obligation-haver-de-caldre.p2",
+          "fr": "No cal venir demà.",
+          "en": "Coming tomorrow is unnecessary.",
+          "options": [
+            "You are forbidden to come tomorrow.",
+            "You already came yesterday.",
+            "You must arrive tomorrow."
+          ],
+          "ex": "No cal venir demà si ja has acabat.",
+          "exEn": "There's no need to come tomorrow if you've already finished."
+        },
+        {
+          "id": "obligation-haver-de-caldre.p3",
+          "fr": "Tenim que marxar.",
+          "en": "Hem de marxar.",
+          "options": [
+            "Hem marxat.",
+            "Vam marxar.",
+            "Podem marxar."
+          ],
+          "ex": "Hem de marxar abans de les sis.",
+          "exEn": "We have to leave before six.",
+          "ask": "Which standard equivalent keeps the obligation in the casual «Tenim que marxar»?"
+        }
+      ]
+    },
+    {
+      "id": "comparatives-superlatives",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "Use més or menys plus an adjective and que to compare. Tan ... com expresses equal degree with an adjective; tant ... com can compare amounts. Millor and pitjor express better and worse. The ending -íssim adds intensity.",
+        "commonMistake": "In tan alt com, tan has no final t. Before a noun, the amount word can agree, as in tantes cadires com.",
+        "examples": [
+          {
+            "fr": "La porta és més alta que la finestra.",
+            "en": "The door is taller than the window.",
+            "note": "Més ... que marks the greater degree."
+          },
+          {
+            "fr": "La meva bossa és tan gran com la teva.",
+            "en": "My bag is as large as yours.",
+            "note": "Tan ... com compares two equal sizes."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Tenim tantes cadires com persones.",
+            "en": "We have as many chairs as people.",
+            "note": "Tantes agrees with the feminine plural noun."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "comparatives-superlatives.1",
+          "fr": "La porta és més alta que la finestra.",
+          "en": "The door is taller than the window.",
+          "ex": "La porta és més alta que la finestra.",
+          "exEn": "The door is taller than the window.",
+          "blank": "més alta que",
+          "alts": [],
+          "testable": true,
+          "note": "Més ... que marks the greater degree."
+        },
+        {
+          "id": "comparatives-superlatives.2",
+          "fr": "La meva bossa és tan gran com la teva.",
+          "en": "My bag is as large as yours.",
+          "ex": "La meva bossa és tan gran com la teva.",
+          "exEn": "My bag is as large as yours.",
+          "blank": "tan gran com",
+          "alts": [],
+          "testable": true,
+          "note": "Tan ... com compares two equal sizes."
+        },
+        {
+          "id": "comparatives-superlatives.3",
+          "fr": "Tenim tantes cadires com persones.",
+          "en": "We have as many chairs as people.",
+          "ex": "Tenim tantes cadires com persones.",
+          "exEn": "We have as many chairs as people.",
+          "blank": "tantes",
+          "alts": [],
+          "testable": true,
+          "note": "Tantes agrees with the feminine plural noun."
+        },
+        {
+          "id": "comparatives-superlatives.4",
+          "fr": "Aquest camí és menys llarg que l’altre.",
+          "en": "This path is shorter than the other one.",
+          "ex": "Aquest camí és menys llarg que l’altre.",
+          "exEn": "This path is shorter than the other one.",
+          "blank": "menys llarg que",
+          "alts": [],
+          "testable": true,
+          "note": "Use més or menys plus an adjective and que to compare. Tan ... com expresses equal degree with an adjective; tant ... com can compare amounts. Millor and pitjor express better and worse. The ending -íssim adds intensity."
+        },
+        {
+          "id": "comparatives-superlatives.5",
+          "fr": "Aquest resultat és millor.",
+          "en": "This result is better.",
+          "ex": "Aquest resultat és millor.",
+          "exEn": "This result is better.",
+          "blank": "millor",
+          "alts": [],
+          "testable": true,
+          "note": "Use més or menys plus an adjective and que to compare. Tan ... com expresses equal degree with an adjective; tant ... com can compare amounts. Millor and pitjor express better and worse. The ending -íssim adds intensity."
+        },
+        {
+          "id": "comparatives-superlatives.6",
+          "fr": "Avui el temps és pitjor.",
+          "en": "The weather is worse today.",
+          "ex": "Avui el temps és pitjor.",
+          "exEn": "The weather is worse today.",
+          "blank": "pitjor",
+          "alts": [],
+          "testable": true,
+          "note": "Use més or menys plus an adjective and que to compare. Tan ... com expresses equal degree with an adjective; tant ... com can compare amounts. Millor and pitjor express better and worse. The ending -íssim adds intensity."
+        },
+        {
+          "id": "comparatives-superlatives.7",
+          "fr": "És el més petit de tots.",
+          "en": "He is the smallest of them all.",
+          "ex": "És el més petit de tots.",
+          "exEn": "He is the smallest of them all.",
+          "blank": "el més petit",
+          "alts": [],
+          "testable": true,
+          "note": "Use més or menys plus an adjective and que to compare. Tan ... com expresses equal degree with an adjective; tant ... com can compare amounts. Millor and pitjor express better and worse. The ending -íssim adds intensity."
+        },
+        {
+          "id": "comparatives-superlatives.8",
+          "fr": "Quina casa més bonica! És boniquíssima.",
+          "en": "What a lovely house! It's extremely pretty.",
+          "ex": "Quina casa més bonica! És boniquíssima.",
+          "exEn": "What a lovely house! It's extremely pretty.",
+          "blank": "boniquíssima",
+          "alts": [],
+          "testable": true,
+          "note": "Use més or menys plus an adjective and que to compare. Tan ... com expresses equal degree with an adjective; tant ... com can compare amounts. Millor and pitjor express better and worse. The ending -íssim adds intensity."
+        },
+        {
+          "id": "comparatives-superlatives.9",
+          "fr": "Hi ha tant pa com ahir.",
+          "en": "There is as much bread as yesterday.",
+          "ex": "Hi ha tant pa com ahir.",
+          "exEn": "There is as much bread as yesterday.",
+          "blank": "tant",
+          "alts": [],
+          "testable": true,
+          "note": "Use més or menys plus an adjective and que to compare. Tan ... com expresses equal degree with an adjective; tant ... com can compare amounts. Millor and pitjor express better and worse. The ending -íssim adds intensity."
+        },
+        {
+          "id": "comparatives-superlatives.10",
+          "fr": "Aquesta és la més barata del carrer.",
+          "en": "This one's the cheapest on the street.",
+          "ex": "Aquesta és la més barata del carrer.",
+          "exEn": "This one's the cheapest on the street.",
+          "blank": "la més barata",
+          "alts": [],
+          "testable": true,
+          "note": "Use més or menys plus an adjective and que to compare. Tan ... com expresses equal degree with an adjective; tant ... com can compare amounts. Millor and pitjor express better and worse. The ending -íssim adds intensity."
+        }
+      ],
+      "probes": [
+        {
+          "id": "comparatives-superlatives.p1",
+          "fr": "La tassa és ___ petita com el got.",
+          "en": "tan",
+          "options": [
+            "tant",
+            "tantes",
+            "més"
+          ],
+          "ex": "La tassa blanca és tan petita com el got blau.",
+          "exEn": "The white cup is as small as the blue glass."
+        },
+        {
+          "id": "comparatives-superlatives.p2",
+          "fr": "Aquesta prova és més fàcil ___ l’altra.",
+          "en": "que",
+          "options": [
+            "com",
+            "de la",
+            "tan"
+          ],
+          "ex": "La prova d’avui és més fàcil que la de dilluns.",
+          "exEn": "Today's test is easier than Monday's."
+        },
+        {
+          "id": "comparatives-superlatives.p3",
+          "fr": "La sopa és boníssima.",
+          "en": "The soup is very good.",
+          "options": [
+            "The soup is the cheapest.",
+            "The soup is equally good.",
+            "The soup is a little worse."
+          ],
+          "ex": "Tasta la sopa de la mare. És boníssima.",
+          "exEn": "Taste Mum's soup. It's very good."
+        }
+      ]
+    },
+    {
+      "id": "molt-gaire-massa",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "Molt expresses a large amount or degree. In the Central reference, no ... gaire means not much or not very. Massa means too much, while bastant signals a fairly large or sufficient amount. Gaire and bastant may have plural forms.",
+        "commonMistake": "Massa is usually unchanged before a plural noun. No gaire is different from gens: a small amount can remain.",
+        "examples": [
+          {
+            "fr": "Hi ha molt pa a casa.",
+            "en": "There's a lot of bread at home.",
+            "note": "Molt describes the size of the amount."
+          },
+          {
+            "fr": "No tinc gaire gana.",
+            "en": "I'm not very hungry.",
+            "note": "No ... gaire allows that I may feel a little hungry."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Hi ha massa gent aquí.",
+            "en": "There are too many people here.",
+            "note": "Massa judges the amount excessive."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "molt-gaire-massa.1",
+          "fr": "Hi ha molt pa a casa.",
+          "en": "There's a lot of bread at home.",
+          "ex": "Hi ha molt pa a casa.",
+          "exEn": "There's a lot of bread at home.",
+          "blank": "molt",
+          "alts": [],
+          "testable": true,
+          "note": "Molt describes the size of the amount."
+        },
+        {
+          "id": "molt-gaire-massa.2",
+          "fr": "No tinc gaire gana.",
+          "en": "I'm not very hungry.",
+          "ex": "No tinc gaire gana.",
+          "exEn": "I'm not very hungry.",
+          "blank": "gaire",
+          "alts": [],
+          "testable": true,
+          "note": "No ... gaire allows that I may feel a little hungry."
+        },
+        {
+          "id": "molt-gaire-massa.3",
+          "fr": "Hi ha massa gent aquí.",
+          "en": "There are too many people here.",
+          "ex": "Hi ha massa gent aquí.",
+          "exEn": "There are too many people here.",
+          "blank": "massa",
+          "alts": [],
+          "testable": true,
+          "note": "Massa judges the amount excessive."
+        },
+        {
+          "id": "molt-gaire-massa.4",
+          "fr": "Tens gaires fotos del viatge?",
+          "en": "Do you have many photos of the trip?",
+          "ex": "Tens gaires fotos del viatge?",
+          "exEn": "Do you have many photos of the trip?",
+          "blank": "gaires",
+          "alts": [],
+          "testable": true,
+          "note": "Molt expresses a large amount or degree. In the Central reference, no ... gaire means not much or not very. Massa means too much, while bastant signals a fairly large or sufficient amount. Gaire and bastant may have plural forms."
+        },
+        {
+          "id": "molt-gaire-massa.5",
+          "fr": "El tren passa molt sovint.",
+          "en": "The train runs very often.",
+          "ex": "El tren passa molt sovint.",
+          "exEn": "The train runs very often.",
+          "blank": "molt",
+          "alts": [],
+          "testable": true,
+          "note": "Molt expresses a large amount or degree. In the Central reference, no ... gaire means not much or not very. Massa means too much, while bastant signals a fairly large or sufficient amount. Gaire and bastant may have plural forms."
+        },
+        {
+          "id": "molt-gaire-massa.6",
+          "fr": "No hem comprat gaires coses.",
+          "en": "We haven't bought many things.",
+          "ex": "No hem comprat gaires coses.",
+          "exEn": "We haven't bought many things.",
+          "blank": "gaires",
+          "alts": [],
+          "testable": true,
+          "note": "Molt expresses a large amount or degree. In the Central reference, no ... gaire means not much or not very. Massa means too much, while bastant signals a fairly large or sufficient amount. Gaire and bastant may have plural forms."
+        },
+        {
+          "id": "molt-gaire-massa.7",
+          "fr": "Fa bastant fred al carrer.",
+          "en": "It's fairly cold outside.",
+          "ex": "Fa bastant fred al carrer.",
+          "exEn": "It's fairly cold outside.",
+          "blank": "bastant",
+          "alts": [],
+          "testable": true,
+          "note": "Molt expresses a large amount or degree. In the Central reference, no ... gaire means not much or not very. Massa means too much, while bastant signals a fairly large or sufficient amount. Gaire and bastant may have plural forms."
+        },
+        {
+          "id": "molt-gaire-massa.8",
+          "fr": "M’has posat massa arròs.",
+          "en": "You've given me too much rice.",
+          "ex": "M’has posat massa arròs.",
+          "exEn": "You've given me too much rice.",
+          "blank": "massa",
+          "alts": [],
+          "testable": true,
+          "note": "Molt expresses a large amount or degree. In the Central reference, no ... gaire means not much or not very. Massa means too much, while bastant signals a fairly large or sufficient amount. Gaire and bastant may have plural forms."
+        },
+        {
+          "id": "molt-gaire-massa.9",
+          "fr": "Aquest matí tinc molta feina.",
+          "en": "I've got a lot of work this morning.",
+          "ex": "Aquest matí tinc molta feina.",
+          "exEn": "I've got a lot of work this morning.",
+          "blank": "molta",
+          "alts": [],
+          "testable": true,
+          "note": "Molt expresses a large amount or degree. In the Central reference, no ... gaire means not much or not very. Massa means too much, while bastant signals a fairly large or sufficient amount. Gaire and bastant may have plural forms."
+        },
+        {
+          "id": "molt-gaire-massa.10",
+          "fr": "No està gaire lluny.",
+          "en": "It's not very far.",
+          "ex": "No està gaire lluny.",
+          "exEn": "It's not very far.",
+          "blank": "gaire",
+          "alts": [],
+          "testable": true,
+          "note": "Molt expresses a large amount or degree. In the Central reference, no ... gaire means not much or not very. Massa means too much, while bastant signals a fairly large or sufficient amount. Gaire and bastant may have plural forms."
+        }
+      ],
+      "probes": [
+        {
+          "id": "molt-gaire-massa.p1",
+          "fr": "«No llegeixo gaire.»",
+          "en": "I don't read much.",
+          "options": [
+            "I read too much.",
+            "I never read a word.",
+            "I read quite a lot."
+          ],
+          "ex": "No llegeixo gaire entre setmana.",
+          "exEn": "I don't read much during the week."
+        },
+        {
+          "id": "molt-gaire-massa.p2",
+          "fr": "«Són ___ grans per a mi.» (too big)",
+          "en": "massa",
+          "options": [
+            "gaire",
+            "més",
+            "tan"
+          ],
+          "ex": "Aquestes sabates són massa grans per a mi.",
+          "exEn": "These shoes are too big for me."
+        },
+        {
+          "id": "molt-gaire-massa.p3",
+          "fr": "«Hi ha bastant espai.»",
+          "en": "There's a fair amount of space.",
+          "options": [
+            "There's too little space to enter.",
+            "There's no space at all.",
+            "There's twice as much space as before."
+          ],
+          "ex": "En aquesta sala hi ha bastant espai.",
+          "exEn": "There's a fair amount of space in this room."
+        }
+      ]
+    },
+    {
+      "id": "acabar-de-and-soler",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "Acabar de followed by an infinitive locates an event just before the reference moment. Soler plus an infinitive describes what normally happens. Both verbs change with the subject.",
+        "commonMistake": "Acabo de llegir can mean I have just read, while solo llegir means I usually read. Keep de after acabar in this recent-past construction.",
+        "examples": [
+          {
+            "fr": "Acabo de sortir de casa.",
+            "en": "I've just left home.",
+            "note": "The departure has just happened."
+          },
+          {
+            "fr": "Solem dinar a la una.",
+            "en": "We usually eat lunch at one.",
+            "note": "The timetable is habitual."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Acabem de veure en Joan.",
+            "en": "We've just seen Joan.",
+            "note": "The subject is nosaltres and the sighting is recent."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "acabar-de-and-soler.1",
+          "fr": "Acabo de sortir de casa.",
+          "en": "I've just left home.",
+          "ex": "Acabo de sortir de casa.",
+          "exEn": "I've just left home.",
+          "blank": "Acabo de",
+          "alts": [],
+          "testable": true,
+          "note": "The departure has just happened."
+        },
+        {
+          "id": "acabar-de-and-soler.2",
+          "fr": "Solem dinar a la una.",
+          "en": "We usually eat lunch at one.",
+          "ex": "Solem dinar a la una.",
+          "exEn": "We usually eat lunch at one.",
+          "blank": "Solem",
+          "alts": [],
+          "testable": true,
+          "note": "The timetable is habitual."
+        },
+        {
+          "id": "acabar-de-and-soler.3",
+          "fr": "Acabem de veure en Joan.",
+          "en": "We've just seen Joan.",
+          "ex": "Acabem de veure en Joan.",
+          "exEn": "We've just seen Joan.",
+          "blank": "Acabem de",
+          "alts": [],
+          "testable": true,
+          "note": "The subject is nosaltres and the sighting is recent."
+        },
+        {
+          "id": "acabar-de-and-soler.4",
+          "fr": "La mare sol anar al mercat.",
+          "en": "Mum usually goes to the market.",
+          "ex": "La mare sol anar al mercat.",
+          "exEn": "Mum usually goes to the market.",
+          "blank": "sol",
+          "alts": [],
+          "testable": true,
+          "note": "Acabar de followed by an infinitive locates an event just before the reference moment. Soler plus an infinitive describes what normally happens. Both verbs change with the subject."
+        },
+        {
+          "id": "acabar-de-and-soler.5",
+          "fr": "Acabes de perdre el tren?",
+          "en": "Have you just missed the train?",
+          "ex": "Acabes de perdre el tren?",
+          "exEn": "Have you just missed the train?",
+          "blank": "Acabes de",
+          "alts": [],
+          "testable": true,
+          "note": "Acabar de followed by an infinitive locates an event just before the reference moment. Soler plus an infinitive describes what normally happens. Both verbs change with the subject."
+        },
+        {
+          "id": "acabar-de-and-soler.6",
+          "fr": "Els avis solen venir diumenge.",
+          "en": "The grandparents usually come on Sundays.",
+          "ex": "Els avis solen venir diumenge.",
+          "exEn": "The grandparents usually come on Sundays.",
+          "blank": "solen",
+          "alts": [],
+          "testable": true,
+          "note": "Acabar de followed by an infinitive locates an event just before the reference moment. Soler plus an infinitive describes what normally happens. Both verbs change with the subject."
+        },
+        {
+          "id": "acabar-de-and-soler.7",
+          "fr": "Acabo de rebre el missatge.",
+          "en": "I've just received the message.",
+          "ex": "Acabo de rebre el missatge.",
+          "exEn": "I've just received the message.",
+          "blank": "Acabo de",
+          "alts": [],
+          "testable": true,
+          "note": "Acabar de followed by an infinitive locates an event just before the reference moment. Soler plus an infinitive describes what normally happens. Both verbs change with the subject."
+        },
+        {
+          "id": "acabar-de-and-soler.8",
+          "fr": "Solia viure sol.",
+          "en": "He used to live alone.",
+          "ex": "Solia viure sol.",
+          "exEn": "He used to live alone.",
+          "blank": "Solia",
+          "alts": [],
+          "testable": true,
+          "note": "Acabar de followed by an infinitive locates an event just before the reference moment. Soler plus an infinitive describes what normally happens. Both verbs change with the subject."
+        },
+        {
+          "id": "acabar-de-and-soler.9",
+          "fr": "Les noies acaben de tornar.",
+          "en": "The girls have just returned.",
+          "ex": "Les noies acaben de tornar.",
+          "exEn": "The girls have just returned.",
+          "blank": "acaben de",
+          "alts": [],
+          "testable": true,
+          "note": "Acabar de followed by an infinitive locates an event just before the reference moment. Soler plus an infinitive describes what normally happens. Both verbs change with the subject."
+        },
+        {
+          "id": "acabar-de-and-soler.10",
+          "fr": "Sols llegir al vespre?",
+          "en": "Do you usually read in the evening?",
+          "ex": "Sols llegir al vespre?",
+          "exEn": "Do you usually read in the evening?",
+          "blank": "Sols",
+          "alts": [],
+          "testable": true,
+          "note": "Acabar de followed by an infinitive locates an event just before the reference moment. Soler plus an infinitive describes what normally happens. Both verbs change with the subject."
+        }
+      ],
+      "probes": [
+        {
+          "id": "acabar-de-and-soler.p1",
+          "fr": "Normalment, els meus amics ___ caminar fins a casa. (soler)",
+          "en": "solen",
+          "options": [
+            "sol",
+            "solíem",
+            "acaben de"
+          ],
+          "ex": "Els meus amics solen caminar fins a casa després de classe.",
+          "exEn": "My friends usually walk home after class."
+        },
+        {
+          "id": "acabar-de-and-soler.p2",
+          "fr": "Acaba de començar la pel·lícula.",
+          "en": "The film has just started.",
+          "options": [
+            "The film usually starts late.",
+            "The film will start tomorrow.",
+            "The film is almost over."
+          ],
+          "ex": "La pel·lícula de la tarda acaba de començar.",
+          "exEn": "The afternoon film has just started."
+        },
+        {
+          "id": "acabar-de-and-soler.p3",
+          "fr": "Ara mateix acabem ___ pagar.",
+          "en": "de",
+          "options": [
+            "a",
+            "amb",
+            "per"
+          ],
+          "ex": "Ara mateix acabem de pagar el dinar.",
+          "exEn": "We've just paid for lunch."
+        }
+      ]
+    },
+    {
+      "id": "duration-fa-que",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "Fa tres dies can place an event three days ago. Fa tres dies que ... and des de fa tres dies can describe a situation continuing for three days. Des de introduces a starting point, such as des de dilluns.",
+        "commonMistake": "Distinguish a point in time from a length of time. Des de 2020 gives a starting year; des de fa dos anys gives a duration.",
+        "examples": [
+          {
+            "fr": "Vaig arribar fa dos dies.",
+            "en": "I arrived two days ago.",
+            "note": "The arrival was one event two days in the past."
+          },
+          {
+            "fr": "Fa dos dies que soc aquí.",
+            "en": "I've been here for two days.",
+            "note": "The stay continues now."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Treballo aquí des de dilluns.",
+            "en": "I've worked here since Monday.",
+            "note": "Dilluns is a starting point."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "duration-fa-que.1",
+          "fr": "Vaig arribar fa dos dies.",
+          "en": "I arrived two days ago.",
+          "ex": "Vaig arribar fa dos dies.",
+          "exEn": "I arrived two days ago.",
+          "blank": "fa",
+          "alts": [],
+          "testable": true,
+          "note": "The arrival was one event two days in the past."
+        },
+        {
+          "id": "duration-fa-que.2",
+          "fr": "Fa dos dies que soc aquí.",
+          "en": "I've been here for two days.",
+          "ex": "Fa dos dies que soc aquí.",
+          "exEn": "I've been here for two days.",
+          "blank": "Fa dos dies que",
+          "alts": [],
+          "testable": true,
+          "note": "The stay continues now."
+        },
+        {
+          "id": "duration-fa-que.3",
+          "fr": "Treballo aquí des de dilluns.",
+          "en": "I've worked here since Monday.",
+          "ex": "Treballo aquí des de dilluns.",
+          "exEn": "I've worked here since Monday.",
+          "blank": "des de",
+          "alts": [],
+          "testable": true,
+          "note": "Dilluns is a starting point."
+        },
+        {
+          "id": "duration-fa-que.4",
+          "fr": "Ens coneixem des de fa anys.",
+          "en": "We've known each other for years.",
+          "ex": "Ens coneixem des de fa anys.",
+          "exEn": "We've known each other for years.",
+          "blank": "des de fa",
+          "alts": [],
+          "testable": true,
+          "note": "Fa tres dies can place an event three days ago. Fa tres dies que ... and des de fa tres dies can describe a situation continuing for three days. Des de introduces a starting point, such as des de dilluns."
+        },
+        {
+          "id": "duration-fa-que.5",
+          "fr": "Fa un mes que estudio català.",
+          "en": "I've been studying Catalan for a month.",
+          "ex": "Fa un mes que estudio català.",
+          "exEn": "I've been studying Catalan for a month.",
+          "blank": "Fa un mes que",
+          "alts": [],
+          "testable": true,
+          "note": "Fa tres dies can place an event three days ago. Fa tres dies que ... and des de fa tres dies can describe a situation continuing for three days. Des de introduces a starting point, such as des de dilluns."
+        },
+        {
+          "id": "duration-fa-que.6",
+          "fr": "Van marxar fa una hora.",
+          "en": "They left an hour ago.",
+          "ex": "Van marxar fa una hora.",
+          "exEn": "They left an hour ago.",
+          "blank": "fa",
+          "alts": [],
+          "testable": true,
+          "note": "Fa tres dies can place an event three days ago. Fa tres dies que ... and des de fa tres dies can describe a situation continuing for three days. Des de introduces a starting point, such as des de dilluns."
+        },
+        {
+          "id": "duration-fa-que.7",
+          "fr": "Visc al poble des del maig.",
+          "en": "I've lived in the village since May.",
+          "ex": "Visc al poble des del maig.",
+          "exEn": "I've lived in the village since May.",
+          "blank": "des del",
+          "alts": [],
+          "testable": true,
+          "note": "Fa tres dies can place an event three days ago. Fa tres dies que ... and des de fa tres dies can describe a situation continuing for three days. Des de introduces a starting point, such as des de dilluns."
+        },
+        {
+          "id": "duration-fa-que.8",
+          "fr": "Quant de temps fa que esperes?",
+          "en": "How long have you been waiting?",
+          "ex": "Quant de temps fa que esperes?",
+          "exEn": "How long have you been waiting?",
+          "blank": "fa que",
+          "alts": [],
+          "testable": true,
+          "note": "Fa tres dies can place an event three days ago. Fa tres dies que ... and des de fa tres dies can describe a situation continuing for three days. Des de introduces a starting point, such as des de dilluns."
+        },
+        {
+          "id": "duration-fa-que.9",
+          "fr": "No el veig des de l’estiu.",
+          "en": "I haven't seen him since the summer.",
+          "ex": "No el veig des de l’estiu.",
+          "exEn": "I haven't seen him since the summer.",
+          "blank": "des de",
+          "alts": [],
+          "testable": true,
+          "note": "Fa tres dies can place an event three days ago. Fa tres dies que ... and des de fa tres dies can describe a situation continuing for three days. Des de introduces a starting point, such as des de dilluns."
+        },
+        {
+          "id": "duration-fa-que.10",
+          "fr": "Fa poc que som amics.",
+          "en": "We've only been friends for a short time.",
+          "ex": "Fa poc que som amics.",
+          "exEn": "We've only been friends for a short time.",
+          "blank": "Fa poc que",
+          "alts": [],
+          "testable": true,
+          "note": "Fa tres dies can place an event three days ago. Fa tres dies que ... and des de fa tres dies can describe a situation continuing for three days. Des de introduces a starting point, such as des de dilluns."
+        }
+      ],
+      "probes": [
+        {
+          "id": "duration-fa-que.p1",
+          "fr": "Va començar la classe ___ deu minuts. (ago)",
+          "en": "fa",
+          "options": [
+            "des de",
+            "que",
+            "fins"
+          ],
+          "ex": "La classe d’avui va començar fa deu minuts.",
+          "exEn": "Today's class began ten minutes ago."
+        },
+        {
+          "id": "duration-fa-que.p2",
+          "fr": "«Fa una setmana que dormo aquí.»",
+          "en": "I've been sleeping here for a week.",
+          "options": [
+            "I slept here for one night a week ago.",
+            "I plan to sleep here next week.",
+            "I sleep here once a week."
+          ],
+          "ex": "Fa una setmana que dormo a casa dels avis.",
+          "exEn": "I've been sleeping at my grandparents' house for a week."
+        },
+        {
+          "id": "duration-fa-que.p3",
+          "fr": "«Visc aquí ___ gener.» (since January)",
+          "en": "des del",
+          "options": [
+            "fa un",
+            "des de fa",
+            "fa que"
+          ],
+          "ex": "Visc en aquest carrer des del gener.",
+          "exEn": "I've lived on this street since January."
+        }
+      ]
+    },
+    {
+      "id": "indefinites-res-ningu-mai-cap",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "After a negated verb, res, ningú, mai and cap can mean nothing, nobody, never and no ... respectively. In questions, cap or res can ask about any at all. Gens measures degree or uncountable quantity.",
+        "commonMistake": "In No veig ningú, no and ningú work together. Compare cap llibre for countable books with gens de pa for an amount of bread.",
+        "examples": [
+          {
+            "fr": "No veig ningú al carrer.",
+            "en": "I see nobody in the street.",
+            "note": "The missing participant is a person."
+          },
+          {
+            "fr": "No he menjat res avui.",
+            "en": "I haven't eaten anything today.",
+            "note": "Res refers to a thing or amount, rather than a person."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "No tinc cap germà.",
+            "en": "I don't have any brothers.",
+            "note": "Cap introduces the singular count noun."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "indefinites-res-ningu-mai-cap.1",
+          "fr": "No veig ningú al carrer.",
+          "en": "I see nobody in the street.",
+          "ex": "No veig ningú al carrer.",
+          "exEn": "I see nobody in the street.",
+          "blank": "ningú",
+          "alts": [],
+          "testable": true,
+          "note": "The missing participant is a person."
+        },
+        {
+          "id": "indefinites-res-ningu-mai-cap.2",
+          "fr": "No he menjat res avui.",
+          "en": "I haven't eaten anything today.",
+          "ex": "No he menjat res avui.",
+          "exEn": "I haven't eaten anything today.",
+          "blank": "res",
+          "alts": [],
+          "testable": true,
+          "note": "Res refers to a thing or amount, rather than a person."
+        },
+        {
+          "id": "indefinites-res-ningu-mai-cap.3",
+          "fr": "No tinc cap germà.",
+          "en": "I don't have any brothers.",
+          "ex": "No tinc cap germà.",
+          "exEn": "I don't have any brothers.",
+          "blank": "cap",
+          "alts": [],
+          "testable": true,
+          "note": "Cap introduces the singular count noun."
+        },
+        {
+          "id": "indefinites-res-ningu-mai-cap.4",
+          "fr": "No queda gens de llet.",
+          "en": "There's no milk left at all.",
+          "ex": "No queda gens de llet.",
+          "exEn": "There's no milk left at all.",
+          "blank": "gens de",
+          "alts": [],
+          "testable": true,
+          "note": "After a negated verb, res, ningú, mai and cap can mean nothing, nobody, never and no ... respectively. In questions, cap or res can ask about any at all. Gens measures degree or uncountable quantity."
+        },
+        {
+          "id": "indefinites-res-ningu-mai-cap.5",
+          "fr": "No hi vaig mai sol.",
+          "en": "I never go there alone.",
+          "ex": "No hi vaig mai sol.",
+          "exEn": "I never go there alone.",
+          "blank": "mai",
+          "alts": [],
+          "testable": true,
+          "note": "After a negated verb, res, ningú, mai and cap can mean nothing, nobody, never and no ... respectively. In questions, cap or res can ask about any at all. Gens measures degree or uncountable quantity."
+        },
+        {
+          "id": "indefinites-res-ningu-mai-cap.6",
+          "fr": "Vols res més?",
+          "en": "Would you like anything else?",
+          "ex": "Vols res més?",
+          "exEn": "Would you like anything else?",
+          "blank": "res",
+          "alts": [],
+          "testable": true,
+          "note": "After a negated verb, res, ningú, mai and cap can mean nothing, nobody, never and no ... respectively. In questions, cap or res can ask about any at all. Gens measures degree or uncountable quantity."
+        },
+        {
+          "id": "indefinites-res-ningu-mai-cap.7",
+          "fr": "Teniu cap pregunta?",
+          "en": "Do you have any questions?",
+          "ex": "Teniu cap pregunta?",
+          "exEn": "Do you have any questions?",
+          "blank": "cap",
+          "alts": [],
+          "testable": true,
+          "note": "After a negated verb, res, ningú, mai and cap can mean nothing, nobody, never and no ... respectively. In questions, cap or res can ask about any at all. Gens measures degree or uncountable quantity."
+        },
+        {
+          "id": "indefinites-res-ningu-mai-cap.8",
+          "fr": "No em fa gens de por.",
+          "en": "It doesn't frighten me at all.",
+          "ex": "No em fa gens de por.",
+          "exEn": "It doesn't frighten me at all.",
+          "blank": "gens de",
+          "alts": [],
+          "testable": true,
+          "note": "After a negated verb, res, ningú, mai and cap can mean nothing, nobody, never and no ... respectively. In questions, cap or res can ask about any at all. Gens measures degree or uncountable quantity."
+        },
+        {
+          "id": "indefinites-res-ningu-mai-cap.9",
+          "fr": "No ha trucat ningú.",
+          "en": "Nobody has called.",
+          "ex": "No ha trucat ningú.",
+          "exEn": "Nobody has called.",
+          "blank": "ningú",
+          "alts": [],
+          "testable": true,
+          "note": "After a negated verb, res, ningú, mai and cap can mean nothing, nobody, never and no ... respectively. In questions, cap or res can ask about any at all. Gens measures degree or uncountable quantity."
+        },
+        {
+          "id": "indefinites-res-ningu-mai-cap.10",
+          "fr": "No tenim cap entrada per avui.",
+          "en": "We don't have any tickets for today.",
+          "ex": "No tenim cap entrada per avui.",
+          "exEn": "We don't have any tickets for today.",
+          "blank": "cap",
+          "alts": [],
+          "testable": true,
+          "note": "After a negated verb, res, ningú, mai and cap can mean nothing, nobody, never and no ... respectively. In questions, cap or res can ask about any at all. Gens measures degree or uncountable quantity."
+        }
+      ],
+      "probes": [
+        {
+          "id": "indefinites-res-ningu-mai-cap.p1",
+          "fr": "No conec ___ en aquest poble. (anyone)",
+          "en": "ningú",
+          "options": [
+            "res",
+            "mai",
+            "cap casa"
+          ],
+          "ex": "No conec ningú en aquest poble petit.",
+          "exEn": "I don't know anyone in this small village."
+        },
+        {
+          "id": "indefinites-res-ningu-mai-cap.p2",
+          "fr": "«Tens cap idea?»",
+          "en": "Do you have any idea?",
+          "options": [
+            "Do you have no head?",
+            "Do you have every idea?",
+            "Is nobody thinking?"
+          ],
+          "ex": "Tens cap idea per a la festa?",
+          "exEn": "Do you have any idea for the party?"
+        },
+        {
+          "id": "indefinites-res-ningu-mai-cap.p3",
+          "fr": "No ens queda ___ d’aigua. (none at all)",
+          "en": "gens",
+          "options": [
+            "ningú",
+            "mai",
+            "cap"
+          ],
+          "ex": "A la gerra no ens queda gens d’aigua.",
+          "exEn": "There's no water left at all in the jug."
+        }
+      ]
+    },
+    {
+      "id": "per-and-per-a",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "Per can express cause, route or means, as in per por, per la plaça or per correu. Per a can mark the intended recipient or purpose. Central speech often uses per where other varieties distinguish per a.",
+        "commonMistake": "With a noun naming the recipient, recognize both per and per a according to variety. With a route such as per Girona, the meaning is through or via.",
+        "examples": [
+          {
+            "fr": "Passem per Girona.",
+            "en": "We're passing through Girona.",
+            "note": "The town is on the route."
+          },
+          {
+            "fr": "T’envio el llibre per correu.",
+            "en": "I'm sending you the book by post.",
+            "note": "The post is the means."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Aquest regal és per a tu.",
+            "en": "This present is for you.",
+            "note": "The recipient is tu."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "per-and-per-a.1",
+          "fr": "Passem per Girona.",
+          "en": "We're passing through Girona.",
+          "ex": "Passem per Girona.",
+          "exEn": "We're passing through Girona.",
+          "blank": "per",
+          "alts": [],
+          "testable": true,
+          "note": "The town is on the route."
+        },
+        {
+          "id": "per-and-per-a.2",
+          "fr": "T’envio el llibre per correu.",
+          "en": "I'm sending you the book by post.",
+          "ex": "T’envio el llibre per correu.",
+          "exEn": "I'm sending you the book by post.",
+          "blank": "per",
+          "alts": [],
+          "testable": true,
+          "note": "The post is the means."
+        },
+        {
+          "id": "per-and-per-a.3",
+          "fr": "Aquest regal és per a tu.",
+          "en": "This present is for you.",
+          "ex": "Aquest regal és per a tu.",
+          "exEn": "This present is for you.",
+          "blank": "per a",
+          "alts": [
+            "per"
+          ],
+          "testable": true,
+          "note": "The recipient is tu."
+        },
+        {
+          "id": "per-and-per-a.4",
+          "fr": "Ho faig per por.",
+          "en": "I do it out of fear.",
+          "ex": "Ho faig per por.",
+          "exEn": "I do it out of fear.",
+          "blank": "per",
+          "alts": [],
+          "testable": true,
+          "note": "Per can express cause, route or means, as in per por, per la plaça or per correu. Per a can mark the intended recipient or purpose. Central speech often uses per where other varieties distinguish per a."
+        },
+        {
+          "id": "per-and-per-a.5",
+          "fr": "La cadira és per a la mestra.",
+          "en": "The chair is for the teacher.",
+          "ex": "La cadira és per a la mestra.",
+          "exEn": "The chair is for the teacher.",
+          "blank": "per a",
+          "alts": [
+            "per"
+          ],
+          "testable": true,
+          "note": "Standard distinction before the intended recipient."
+        },
+        {
+          "id": "per-and-per-a.6",
+          "fr": "Hem entrat per la porta gran.",
+          "en": "We came in through the large door.",
+          "ex": "Hem entrat per la porta gran.",
+          "exEn": "We came in through the large door.",
+          "blank": "per",
+          "alts": [],
+          "testable": true,
+          "note": "Per can express cause, route or means, as in per por, per la plaça or per correu. Per a can mark the intended recipient or purpose. Central speech often uses per where other varieties distinguish per a."
+        },
+        {
+          "id": "per-and-per-a.7",
+          "fr": "Porto una tassa per a cadascú.",
+          "en": "I am bringing a cup for each person.",
+          "ex": "Porto una tassa per a cadascú.",
+          "exEn": "I am bringing a cup for each person.",
+          "blank": "per a",
+          "alts": [
+            "per"
+          ],
+          "testable": true,
+          "note": "Each person will receive one."
+        },
+        {
+          "id": "per-and-per-a.8",
+          "fr": "Gràcies per la visita.",
+          "en": "Thanks for the visit.",
+          "ex": "Gràcies per la visita.",
+          "exEn": "Thanks for the visit.",
+          "blank": "per",
+          "alts": [],
+          "testable": true,
+          "note": "Per can express cause, route or means, as in per por, per la plaça or per correu. Per a can mark the intended recipient or purpose. Central speech often uses per where other varieties distinguish per a."
+        },
+        {
+          "id": "per-and-per-a.9",
+          "fr": "Aquest paper és per a notes.",
+          "en": "This paper is for notes.",
+          "ex": "Aquest paper és per a notes.",
+          "exEn": "This paper is for notes.",
+          "blank": "per a",
+          "alts": [
+            "per"
+          ],
+          "testable": true,
+          "note": "This is the intended use of the paper."
+        },
+        {
+          "id": "per-and-per-a.10",
+          "fr": "Ho he sabut per la ràdio.",
+          "en": "I heard it on the radio.",
+          "ex": "Ho he sabut per la ràdio.",
+          "exEn": "I heard it on the radio.",
+          "blank": "per",
+          "alts": [],
+          "testable": true,
+          "note": "Per can express cause, route or means, as in per por, per la plaça or per correu. Per a can mark the intended recipient or purpose. Central speech often uses per where other varieties distinguish per a."
+        }
+      ],
+      "probes": [
+        {
+          "id": "per-and-per-a.p1",
+          "fr": "«El tren passa per Vic.»",
+          "en": "Vic is on the route.",
+          "options": [
+            "Vic is the recipient of a gift.",
+            "Vic is the reason for a delay.",
+            "Vic owns the train."
+          ],
+          "ex": "El tren cap al poble passa per Vic.",
+          "exEn": "The train to the village goes via Vic."
+        },
+        {
+          "id": "per-and-per-a.p2",
+          "fr": "«Hem fet sopa per a l’àvia.»",
+          "en": "Grandma is the intended recipient.",
+          "options": [
+            "Grandma is a stop on the route.",
+            "Grandma cooked all the soup.",
+            "Grandma supplied the recipe."
+          ],
+          "ex": "Hem fet una sopa calenta per a l’àvia.",
+          "exEn": "We've made some hot soup for Grandma."
+        },
+        {
+          "id": "per-and-per-a.p3",
+          "fr": "«L’envio per carta.»",
+          "en": "The letter is the means of sending it.",
+          "options": [
+            "Someone called Carta will receive it.",
+            "The item comes from a letter.",
+            "Someone refused to post the letter."
+          ],
+          "ex": "T’envio la resposta per carta.",
+          "exEn": "I'm sending you the answer by letter."
+        }
+      ]
+    },
+    {
+      "id": "relative-que-on",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "Use unstressed que to attach a description to a noun when that noun supplies a subject or object. On links to a place. The accented interrogative què asks what and does a different job.",
+        "commonMistake": "In the relative la noia que canta, the connector que has no accent. Use què in the direct question Què canta?",
+        "examples": [
+          {
+            "fr": "La noia que canta és amiga meva.",
+            "en": "The girl who is singing is my friend.",
+            "note": "The girl is the subject of canta."
+          },
+          {
+            "fr": "El llibre que llegeixo és nou.",
+            "en": "The book I'm reading is new.",
+            "note": "The book is the object of llegeixo."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "La casa on visc és petita.",
+            "en": "The house where I live is small.",
+            "note": "The house supplies the location."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "relative-que-on.1",
+          "fr": "La noia que canta és amiga meva.",
+          "en": "The girl who is singing is my friend.",
+          "ex": "La noia que canta és amiga meva.",
+          "exEn": "The girl who is singing is my friend.",
+          "blank": "que",
+          "alts": [],
+          "testable": true,
+          "note": "The girl is the subject of canta."
+        },
+        {
+          "id": "relative-que-on.2",
+          "fr": "El llibre que llegeixo és nou.",
+          "en": "The book I'm reading is new.",
+          "ex": "El llibre que llegeixo és nou.",
+          "exEn": "The book I'm reading is new.",
+          "blank": "que",
+          "alts": [],
+          "testable": true,
+          "note": "The book is the object of llegeixo."
+        },
+        {
+          "id": "relative-que-on.3",
+          "fr": "La casa on visc és petita.",
+          "en": "The house where I live is small.",
+          "ex": "La casa on visc és petita.",
+          "exEn": "The house where I live is small.",
+          "blank": "on",
+          "alts": [],
+          "testable": true,
+          "note": "The house supplies the location."
+        },
+        {
+          "id": "relative-que-on.4",
+          "fr": "Conec el carrer on treballes.",
+          "en": "I know the street where you work.",
+          "ex": "Conec el carrer on treballes.",
+          "exEn": "I know the street where you work.",
+          "blank": "on",
+          "alts": [],
+          "testable": true,
+          "note": "Use unstressed que to attach a description to a noun when that noun supplies a subject or object. On links to a place. The accented interrogative què asks what and does a different job."
+        },
+        {
+          "id": "relative-que-on.5",
+          "fr": "El pa que has fet és bo.",
+          "en": "The bread you've made is good.",
+          "ex": "El pa que has fet és bo.",
+          "exEn": "The bread you've made is good.",
+          "blank": "que",
+          "alts": [],
+          "testable": true,
+          "note": "Use unstressed que to attach a description to a noun when that noun supplies a subject or object. On links to a place. The accented interrogative què asks what and does a different job."
+        },
+        {
+          "id": "relative-que-on.6",
+          "fr": "És aquí on ens vam conèixer.",
+          "en": "This is where we met.",
+          "ex": "És aquí on ens vam conèixer.",
+          "exEn": "This is where we met.",
+          "blank": "on",
+          "alts": [],
+          "testable": true,
+          "note": "Use unstressed que to attach a description to a noun when that noun supplies a subject or object. On links to a place. The accented interrogative què asks what and does a different job."
+        },
+        {
+          "id": "relative-que-on.7",
+          "fr": "Els nens que juguen són els veïns.",
+          "en": "The children who are playing are the neighbours.",
+          "ex": "Els nens que juguen són els veïns.",
+          "exEn": "The children who are playing are the neighbours.",
+          "blank": "que",
+          "alts": [],
+          "testable": true,
+          "note": "Use unstressed que to attach a description to a noun when that noun supplies a subject or object. On links to a place. The accented interrogative què asks what and does a different job."
+        },
+        {
+          "id": "relative-que-on.8",
+          "fr": "La foto que tinc és de maig.",
+          "en": "The photo I have is from May.",
+          "ex": "La foto que tinc és de maig.",
+          "exEn": "The photo I have is from May.",
+          "blank": "que",
+          "alts": [],
+          "testable": true,
+          "note": "Use unstressed que to attach a description to a noun when that noun supplies a subject or object. On links to a place. The accented interrogative què asks what and does a different job."
+        },
+        {
+          "id": "relative-que-on.9",
+          "fr": "El poble on va néixer és lluny.",
+          "en": "The village where she was born is far away.",
+          "ex": "El poble on va néixer és lluny.",
+          "exEn": "The village where she was born is far away.",
+          "blank": "on",
+          "alts": [],
+          "testable": true,
+          "note": "Use unstressed que to attach a description to a noun when that noun supplies a subject or object. On links to a place. The accented interrogative què asks what and does a different job."
+        },
+        {
+          "id": "relative-que-on.10",
+          "fr": "La cançó que escoltes és antiga.",
+          "en": "The song you're listening to is old.",
+          "ex": "La cançó que escoltes és antiga.",
+          "exEn": "The song you're listening to is old.",
+          "blank": "que",
+          "alts": [],
+          "testable": true,
+          "note": "Use unstressed que to attach a description to a noun when that noun supplies a subject or object. On links to a place. The accented interrogative què asks what and does a different job."
+        }
+      ],
+      "probes": [
+        {
+          "id": "relative-que-on.p1",
+          "fr": "La sala ___ fem classe és gran. (where)",
+          "en": "on",
+          "options": [
+            "què",
+            "qui",
+            "quan"
+          ],
+          "ex": "La sala on fem classe té dues finestres.",
+          "exEn": "The room where we have class has two windows."
+        },
+        {
+          "id": "relative-que-on.p2",
+          "fr": "La dona ___ parla és la meva mare.",
+          "en": "que",
+          "options": [
+            "què",
+            "on",
+            "quan"
+          ],
+          "ex": "La dona que parla amb el mestre és la meva mare.",
+          "exEn": "The woman speaking with the teacher is my mother."
+        },
+        {
+          "id": "relative-que-on.p3",
+          "fr": "«Què compres? El peix que necessito.»",
+          "en": "The first asks what; the second links to peix.",
+          "options": [
+            "Both ask where.",
+            "Both refer to a place.",
+            "The first is a relative and the second asks when."
+          ],
+          "ex": "Què tries? El llibre que m’agrada.",
+          "exEn": "What are you choosing? The book I like."
+        }
+      ]
+    },
+    {
+      "id": "adverbs-ment",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "Many manner adverbs add -ment to the feminine singular adjective, as in lenta → lentament and ràpida → ràpidament. When the adjective has the same form for both genders, keep that base, as in fàcilment.",
+        "commonMistake": "A written accent in the base generally stays in the adverb. Ràpida gives ràpidament, with the accent on à.",
+        "examples": [
+          {
+            "fr": "La mare parla lentament.",
+            "en": "Mum speaks slowly.",
+            "note": "Lenta supplies the feminine base before -ment."
+          },
+          {
+            "fr": "Ha contestat ràpidament.",
+            "en": "She answered quickly.",
+            "note": "Keep the accent of ràpida."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ho pots fer fàcilment.",
+            "en": "You can do it easily.",
+            "note": "Fàcil has one form for masculine and feminine."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "adverbs-ment.1",
+          "fr": "La mare parla lentament.",
+          "en": "Mum speaks slowly.",
+          "ex": "La mare parla lentament.",
+          "exEn": "Mum speaks slowly.",
+          "blank": "lentament",
+          "alts": [],
+          "testable": true,
+          "note": "Lenta supplies the feminine base before -ment."
+        },
+        {
+          "id": "adverbs-ment.2",
+          "fr": "Ha contestat ràpidament.",
+          "en": "She answered quickly.",
+          "ex": "Ha contestat ràpidament.",
+          "exEn": "She answered quickly.",
+          "blank": "ràpidament",
+          "alts": [],
+          "testable": true,
+          "note": "Keep the accent of ràpida."
+        },
+        {
+          "id": "adverbs-ment.3",
+          "fr": "Ho pots fer fàcilment.",
+          "en": "You can do it easily.",
+          "ex": "Ho pots fer fàcilment.",
+          "exEn": "You can do it easily.",
+          "blank": "fàcilment",
+          "alts": [],
+          "testable": true,
+          "note": "Fàcil has one form for masculine and feminine."
+        },
+        {
+          "id": "adverbs-ment.4",
+          "fr": "Explica-ho clarament, si us plau.",
+          "en": "Explain it clearly, please.",
+          "ex": "Explica-ho clarament, si us plau.",
+          "exEn": "Explain it clearly, please.",
+          "blank": "clarament",
+          "alts": [],
+          "testable": true,
+          "note": "Many manner adverbs add -ment to the feminine singular adjective, as in lenta → lentament and ràpida → ràpidament. When the adjective has the same form for both genders, keep that base, as in fàcilment."
+        },
+        {
+          "id": "adverbs-ment.5",
+          "fr": "Normalment vaig a peu.",
+          "en": "I normally walk.",
+          "ex": "Normalment vaig a peu.",
+          "exEn": "I normally walk.",
+          "blank": "Normalment",
+          "alts": [],
+          "testable": true,
+          "note": "Many manner adverbs add -ment to the feminine singular adjective, as in lenta → lentament and ràpida → ràpidament. When the adjective has the same form for both genders, keep that base, as in fàcilment."
+        },
+        {
+          "id": "adverbs-ment.6",
+          "fr": "Ens hem mirat directament.",
+          "en": "We looked directly at each other.",
+          "ex": "Ens hem mirat directament.",
+          "exEn": "We looked directly at each other.",
+          "blank": "directament",
+          "alts": [],
+          "testable": true,
+          "note": "Many manner adverbs add -ment to the feminine singular adjective, as in lenta → lentament and ràpida → ràpidament. When the adjective has the same form for both genders, keep that base, as in fàcilment."
+        },
+        {
+          "id": "adverbs-ment.7",
+          "fr": "Escolta atentament la pregunta.",
+          "en": "Listen carefully to the question.",
+          "ex": "Escolta atentament la pregunta.",
+          "exEn": "Listen carefully to the question.",
+          "blank": "atentament",
+          "alts": [],
+          "testable": true,
+          "note": "Many manner adverbs add -ment to the feminine singular adjective, as in lenta → lentament and ràpida → ràpidament. When the adjective has the same form for both genders, keep that base, as in fàcilment."
+        },
+        {
+          "id": "adverbs-ment.8",
+          "fr": "Últimament dormo més.",
+          "en": "Lately I've been sleeping more.",
+          "ex": "Últimament dormo més.",
+          "exEn": "Lately I've been sleeping more.",
+          "blank": "Últimament",
+          "alts": [],
+          "testable": true,
+          "note": "Many manner adverbs add -ment to the feminine singular adjective, as in lenta → lentament and ràpida → ràpidament. When the adjective has the same form for both genders, keep that base, as in fàcilment."
+        },
+        {
+          "id": "adverbs-ment.9",
+          "fr": "Segurament arribarà demà.",
+          "en": "She will probably arrive tomorrow.",
+          "ex": "Segurament arribarà demà.",
+          "exEn": "She will probably arrive tomorrow.",
+          "blank": "Segurament",
+          "alts": [],
+          "testable": true,
+          "note": "Many manner adverbs add -ment to the feminine singular adjective, as in lenta → lentament and ràpida → ràpidament. When the adjective has the same form for both genders, keep that base, as in fàcilment."
+        },
+        {
+          "id": "adverbs-ment.10",
+          "fr": "Pots entrar lliurement.",
+          "en": "You can enter freely.",
+          "ex": "Pots entrar lliurement.",
+          "exEn": "You can enter freely.",
+          "blank": "lliurement",
+          "alts": [],
+          "testable": true,
+          "note": "Many manner adverbs add -ment to the feminine singular adjective, as in lenta → lentament and ràpida → ràpidament. When the adjective has the same form for both genders, keep that base, as in fàcilment."
+        }
+      ],
+      "probes": [
+        {
+          "id": "adverbs-ment.p1",
+          "fr": "«Amb calma, de manera lenta.» Quina forma correspon a lenta?",
+          "en": "lentament",
+          "options": [
+            "lentment",
+            "lentimenta",
+            "lentíssima"
+          ],
+          "ex": "Baixa les escales lentament.",
+          "exEn": "Walk down the stairs slowly.",
+          "ask": "Which adverb means slowly, from «lenta»?"
+        },
+        {
+          "id": "adverbs-ment.p2",
+          "fr": "Forma l’adverbi de «ràpida»: Va arribar ___.",
+          "en": "ràpidament",
+          "options": [
+            "ràpidment",
+            "rapidment",
+            "rapidíssima"
+          ],
+          "ex": "Va arribar ràpidament al lloc de trobada.",
+          "exEn": "She arrived quickly at the meeting point."
+        },
+        {
+          "id": "adverbs-ment.p3",
+          "fr": "«Fàcilment»",
+          "en": "easily",
+          "options": [
+            "slowly",
+            "recently",
+            "safely"
+          ],
+          "ex": "He trobat la casa fàcilment.",
+          "exEn": "I found the house easily."
+        }
+      ]
     }
   ]
 }

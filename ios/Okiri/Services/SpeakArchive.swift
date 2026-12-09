@@ -21,6 +21,7 @@ nonisolated struct SpeakArchiveEntry: Codable, Hashable, Sendable {
     var analysis: SpeakAnalysis?
     var recording: Recording?
     var starred = false
+    var analysisEvidence: SpeakAnalysisEvidence? = nil
 }
 
 /// A client that supports owner-scoped idempotent writes and terminal deletions.
@@ -62,7 +63,7 @@ actor SpeakArchive {
     /// A repeated finish returns the original close without replacing its transcript or recording.
     @discardableResult
     func finish(key: SpeakArchiveKey, generation: Int, session: SpeakSession, recordingURL: URL?,
-                analysisPending: Bool) throws -> SpeakArchiveEntry {
+                analysisPending: Bool, analysisEvidence: SpeakAnalysisEvidence? = nil) throws -> SpeakArchiveEntry {
         guard valid(key),
               session.id == key.sessionID, session.language == key.language,
               session.activity == .journal, session.endedAt != nil else { throw ArchiveError.invalidScope }
@@ -76,7 +77,7 @@ actor SpeakArchive {
         let state: SpeakRecapState = quality.lowQuality ? .lowQuality : (analysisPending ? .shell : .analysisFailed)
         let entry = SpeakArchiveEntry(key: key, generation: generation, session: session,
                                       recap: SpeakArchiveRecap.make(session: session, state: state),
-                                      recording: recordingURL == nil ? nil : .original)
+                                      recording: recordingURL == nil ? nil : .original, analysisEvidence: analysisEvidence)
         let folder = directory(key)
         try prepare(folder)
         let original = audioURL(key, .original)
@@ -120,14 +121,16 @@ actor SpeakArchive {
     /// transcript used for validation is always the one persisted at close.
     @discardableResult
     func applyAnalysis(key: SpeakArchiveKey, generation: Int, analysis: SpeakAnalysis,
-                       knownConceptIDs: Set<String> = [], sentMatchIDs: Set<String> = [],
+                       knownConceptIDs: Set<String>? = nil, sentMatchIDs: Set<String>? = nil,
                        concepts: [String: SpeakConceptInfo] = [:],
                        allowsIncomplete: Bool = false) throws -> SpeakArchiveEntry? {
         guard analysis.sessionId == key.sessionID, analysis.v == SpeakSession.contractVersion,
               var record = try read(key), var entry = record.entry, entry.generation == generation,
               entry.recap.state == .shell || (allowsIncomplete && entry.recap.state == .analysisFailed) else { return nil }
+        let evidence = entry.analysisEvidence ?? .empty
         let validated = SpeakAnalysisParser.validated(analysis, session: entry.session,
-                                                      knownConceptIds: knownConceptIDs, sentMatchIds: sentMatchIDs)
+                                                      knownConceptIds: knownConceptIDs ?? evidence.conceptIDs,
+                                                      sentMatchIds: sentMatchIDs ?? evidence.matchIDs)
         entry.analysis = validated
         entry.recap = SpeakArchiveRecap.make(session: entry.session, state: .full, analysis: validated,
                                              concepts: concepts, lateBridges: entry.recap.everything.filter { $0.kind == .bridge })
@@ -147,8 +150,9 @@ actor SpeakArchive {
               !entry.session.words.isEmpty else { return nil }
         analyzing.insert(key)
         defer { analyzing.remove(key) }
+        let evidence = entry.analysisEvidence ?? .empty
         guard let analysis = await SpeakAnalysisClient.analyze(session: entry.session, accountID: accountID,
-                                                               isAuthorized: isAuthorized),
+                                                               evidence: evidence, isAuthorized: isAuthorized),
               await isAuthorized(), !Task.isCancelled else { return nil }
         return try applyAnalysis(key: key, generation: generation, analysis: analysis, allowsIncomplete: true)
     }

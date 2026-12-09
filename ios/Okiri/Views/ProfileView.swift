@@ -470,6 +470,7 @@ struct ProfileView: View {
                     let context = store.speakJournalContext
                     speakArchive = SpeakArchiveSelection(ownerID: context.ownerID, language: context.targetLanguage)
                 }
+                .accessibilityIdentifier("speak-journal-archive")
                 rowDivider
                 settingsRow(icon: "sparkles.rectangle.stack", tint: Theme.primary,
                             title: "Feed preferences", subtitle: "Card types, level, follows and what it learned",

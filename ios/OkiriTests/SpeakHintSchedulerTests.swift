@@ -81,6 +81,30 @@ struct SpeakHintSchedulerTests {
         #expect(scheduler.displayLatencies.isEmpty)
     }
 
+    @Test func oneRetryReusesTheScopedRequestAndCoalescesDuplicateSubmissions() async throws {
+        let harness = Harness(date: start.addingTimeInterval(2))
+        let scheduler = makeScheduler(harness)
+        defer { harness.releasePending() }
+
+        submit(scheduler, harness, revision: 1)
+        try await until { harness.calls.count == 1 }
+        let original = try #require(harness.calls.first)
+        #expect(original.sessionId == scope.sessionId)
+        #expect(original.generation == scope.generation)
+        #expect(original.range == span.range)
+        #expect(original.revision == 1)
+        submit(scheduler, harness, revision: 1)
+        harness.failNextRetryably()
+        try await until { harness.calls.count == 2 }
+        #expect(harness.calls.last == original)
+        submit(scheduler, harness, revision: 1)
+        harness.completeNext()
+        try await until { harness.deliveries.count == 1 }
+        #expect(harness.calls.count == 2)
+        #expect(harness.deliveries[0].0.range == span.range)
+        #expect(harness.deliveries[0].1 == .live)
+    }
+
     @Test func rechecksAuthorizationAfterTransportAndBeforeAcknowledgingDisplay() async throws {
         let harness = Harness(date: start.addingTimeInterval(2))
         let scheduler = makeScheduler(harness)
@@ -129,13 +153,13 @@ struct SpeakHintSchedulerTests {
         var authorized = true
         var calls: [BridgeRequest] = []
         var deliveries: [(SpeakHintResult, SpeakHintDestination)] = []
-        var pending: [CheckedContinuation<BridgeResponse, Never>] = []
+        var pending: [CheckedContinuation<BridgeResponse, any Error>] = []
 
         init(date: Date) { self.date = date }
 
-        func request(_ body: BridgeRequest) async -> BridgeResponse {
+        func request(_ body: BridgeRequest) async throws -> BridgeResponse {
             calls.append(body)
-            return await withCheckedContinuation { pending.append($0) }
+            return try await withCheckedThrowingContinuation { pending.append($0) }
         }
 
         func completeNext() {
@@ -143,6 +167,10 @@ struct SpeakHintSchedulerTests {
                 BridgeCandidate(replaceBefore: 1, fragment: "à la boutique", lex: SpeakLex(lemmaIds: [99], bands: [6])),
                 BridgeCandidate(replaceBefore: 1, fragment: "à la quincaillerie", lex: SpeakLex(lemmaIds: [42], bands: [7])),
             ]))
+        }
+
+        func failNextRetryably() {
+            pending.removeFirst().resume(throwing: SpeakAssistClient.Failure.status(503))
         }
 
         func releasePending() {

@@ -48,6 +48,12 @@ nonisolated struct SpeakJournalHint: Hashable, Identifiable {
     let text: String
 }
 
+/// Session-relative receipt for the view that acknowledged an on-screen hint.
+nonisolated struct SpeakJournalDisplayReceipt: Hashable, Sendable {
+    let shownAt: TimeInterval
+    let spanEndToDisplay: TimeInterval
+}
+
 /// Injected at the same request boundary as the device transport for transcript replays.
 @MainActor
 struct SpeakJournalAssist {
@@ -106,6 +112,31 @@ extension AppStore {
             trainingConsent: consent.trainingConsent
         )
     }
+
+    /// Match IDs are meaningful only alongside the original transcript and the
+    /// exact set of authored concepts from the personal target at close.
+    func speakJournalAnalysisEvidence(for session: SpeakSession, now: Date) -> SpeakAnalysisEvidence {
+        let matches = speakMatches(for: session, now: now)
+        let conceptIDs = Set(matches.map(\.conceptId))
+        let refs = concepts.filter { conceptIDs.contains($0.id) }.map {
+            SpeakAnalysisRequest.ConceptRef(id: $0.id, name: $0.name, cat: $0.category.rawValue)
+        }
+        let request = SpeakAnalysisClient.request(for: session, evidence: SpeakAnalysisEvidence(concepts: refs, matches: matches))
+        return SpeakAnalysisEvidence(concepts: request.concepts, matches: request.matches)
+    }
+
+    func recordJournalEvidence(_ entry: SpeakArchiveEntry, authorizedBy original: SpeakJournalContext,
+                               current: SpeakJournalContext) {
+        guard original.processingConsent != nil, current.hasSameAuthorization(as: original),
+              entry.key.ownerID == original.ownerID, entry.key.language == original.targetLanguage else { return }
+        let session = entry.session
+        let evidence = SpeakJournalEvidenceOrigin(ownerID: entry.key.ownerID, sessionID: entry.key.sessionID,
+                                                  generation: entry.generation, targetLanguage: entry.key.language,
+                                                  nativeLanguage: original.nativeLanguage, startedAt: session.startedAt)
+        _ = SpeakJournalEvidenceAdapter.recordClosed(session: session, origin: evidence, currentOwnerID: current.ownerID,
+                                                     store: self, analysis: entry.analysis,
+                                                     sentMatches: entry.analysisEvidence?.matches)
+    }
 }
 
 @MainActor
@@ -126,6 +157,7 @@ final class SpeakJournal {
     @ObservationIgnored private let assist: SpeakJournalAssist
     @ObservationIgnored private let archive: SpeakArchive
     @ObservationIgnored private let now: () -> Date
+    @ObservationIgnored private let localLanguageID: () -> JournalLanguageID?
     @ObservationIgnored private var authorization: (() -> Bool)?
     @ObservationIgnored private var fallbackRecording: URL?
     @ObservationIgnored private var plan: SpeakTranscriptPlan?
@@ -146,10 +178,12 @@ final class SpeakJournal {
     @ObservationIgnored private var endedAt: Date?
     @ObservationIgnored private var savedEntry = false
 
-    init(assist: SpeakJournalAssist? = nil, archive: SpeakArchive = .shared, now: @escaping () -> Date = Date.init) {
+    init(assist: SpeakJournalAssist? = nil, archive: SpeakArchive = .shared, now: @escaping () -> Date = Date.init,
+         localLanguageID: @escaping () -> JournalLanguageID? = { JournalLanguageID.bundled }) {
         self.assist = assist ?? .device
         self.archive = archive
         self.now = now
+        self.localLanguageID = localLanguageID
     }
 
     func begin(context: SpeakJournalContext, prompt: SpeakingPrompt?, now: Date = Date()) -> SpeakJournalScope? {
@@ -264,6 +298,7 @@ final class SpeakJournal {
         for (range, previous) in offered where eligible[range] != previous {
             scheduler.supersede(overlapping: range, withRevision: hintRevision)
             offered.removeValue(forKey: range)
+            lateBridges.removeAll { $0.range == range }
             if activeHint?.range == range {
                 activeHint = nil
                 liveHint = nil
@@ -292,6 +327,10 @@ final class SpeakJournal {
             activeHint = result
             liveHint = SpeakJournalHint(id: hintID, text: result.display.fragment)
         case .recap:
+            if activeHint == result {
+                activeHint = nil
+                liveHint = nil
+            }
             guard savedEntry else {
                 lateBridges.append(result)
                 return
@@ -303,10 +342,13 @@ final class SpeakJournal {
         }
     }
 
-    func markHintDisplayed(_ hint: SpeakJournalHint) {
-        guard liveHint == hint, let activeHint,
-              let shown = scheduler?.didDisplay(activeHint, at: now()) else { return }
+    @discardableResult
+    func markHintDisplayed(_ hint: SpeakJournalHint) -> SpeakJournalDisplayReceipt? {
+        guard liveHint == hint, let activeHint else { return nil }
+        let displayedAt = now()
+        guard let shown = scheduler?.didDisplay(activeHint, at: displayedAt) else { return nil }
         shownBridges.append(shown)
+        return SpeakJournalDisplayReceipt(shownAt: shown.shownAt, spanEndToDisplay: displayedAt.timeIntervalSince(activeHint.spanEndedAt))
     }
 
     func beginFinish(_ origin: SpeakJournalScope) -> Bool {
@@ -386,8 +428,16 @@ final class SpeakJournal {
         }
         guard !Task.isCancelled, settle(origin, context: currentContext()) else { return false }
         for task in detectionTasks.values { task.cancel() }
+        let localNative: Set<Int>
+        if JournalLanguageID.supports(target: origin.context.targetLanguage, native: origin.context.nativeLanguage),
+           let languageID = localLanguageID() {
+            localNative = languageID.nativeIndices(words: final.words, sentences: final.sentences,
+                                                   answered: detector?.answeredRanges ?? [])
+        } else {
+            localNative = []
+        }
         let spans = CodeSwitchSegmenter.segment(words: final.words, options: segmentOptions(origin: origin, ended: true),
-                                               detected: detector?.known ?? [])
+                                               detected: detector?.known ?? [], localNativeIndices: localNative)
         let start = recordedAt ?? origin.startedAt
         let end = endedAt ?? now()
         let session = SpeakSession(id: origin.sessionID, language: origin.context.targetLanguage,
@@ -401,9 +451,10 @@ final class SpeakJournal {
         let canAnalyze = store != nil && origin.context.accountID != nil
             && (session.audioSeconds ?? 0) >= Tuning.speakMinSecondsForRecap
             && session.words.filter { $0.state == .final }.count >= Tuning.speakMinTargetWordsForRecap
+        let evidence = canAnalyze ? store?.speakJournalAnalysisEvidence(for: session, now: end) : nil
         do {
             let entry = try await archive.finish(key: origin.archiveKey, generation: origin.generation, session: session,
-                                                 recordingURL: recording, analysisPending: canAnalyze)
+                                                 recordingURL: recording, analysisPending: canAnalyze, analysisEvidence: evidence)
             if scope == origin {
                 savedEntry = true
                 recap = entry.recap
@@ -412,8 +463,11 @@ final class SpeakJournal {
                 for hint in buffered where permitsEvents(from: origin) { await saveLateHint(hint, origin: origin) }
             }
             if let store {
-                recordEvidence(entry.session, analysis: nil, origin: origin, store: store)
-                if entry.recap.state == .shell { analyze(entry, origin: origin, store: store) }
+                if entry.recap.state == .shell {
+                    analyze(entry, origin: origin, store: store)
+                } else {
+                    store.recordJournalEvidence(entry, authorizedBy: origin.context, current: currentContext())
+                }
             }
             #if os(iOS)
             try? await archive.thin(ownerID: origin.context.ownerID, language: origin.context.targetLanguage,
@@ -453,23 +507,17 @@ final class SpeakJournal {
             if let updated = try? await archive.retryAnalysis(key: entry.key, generation: entry.generation,
                                                                accountID: account, isAuthorized: authorized) {
                 if self?.permitsEvents(from: origin) == true { self?.recap = updated.recap }
-                if let store { self?.recordEvidence(updated.session, analysis: updated.analysis, origin: origin, store: store) }
+                if let store {
+                    store.recordJournalEvidence(updated, authorizedBy: origin.context, current: store.speakJournalContext)
+                }
             } else if await authorized(),
-                      let updated = try? await archive.markAnalysisIncomplete(key: entry.key, generation: entry.generation),
-                      self?.permitsEvents(from: origin) == true {
-                self?.recap = updated.recap
+                      let updated = try? await archive.markAnalysisIncomplete(key: entry.key, generation: entry.generation) {
+                if self?.permitsEvents(from: origin) == true { self?.recap = updated.recap }
+                if let store {
+                    store.recordJournalEvidence(updated, authorizedBy: origin.context, current: store.speakJournalContext)
+                }
             }
         }
-    }
-
-    private func recordEvidence(_ session: SpeakSession, analysis: SpeakAnalysis?, origin: SpeakJournalScope, store: AppStore) {
-        let current = store.speakJournalContext
-        guard current.hasSameAuthorization(as: origin.context) else { return }
-        let evidence = SpeakJournalEvidenceOrigin(ownerID: origin.context.ownerID, sessionID: origin.sessionID,
-                                                  generation: origin.generation, targetLanguage: origin.context.targetLanguage,
-                                                  nativeLanguage: origin.context.nativeLanguage, startedAt: session.startedAt)
-        _ = SpeakJournalEvidenceAdapter.recordClosed(session: session, origin: evidence, currentOwnerID: current.ownerID,
-                                                     store: store, analysis: analysis)
     }
 
     func cancel() {

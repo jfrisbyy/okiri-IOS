@@ -82,6 +82,10 @@ struct PrivacyLegalView: View {
                     .foregroundStyle(Theme.textSecondary)
                     .fixedSize(horizontal: false, vertical: true)
                 Divider()
+                Text(AIConsentCopy.journalStorage)
+                    .scaledFont(13)
+                    .foregroundStyle(Theme.textSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
                 Button("Delete all journal recordings", role: .destructive) {
                     recordingDeletionOwner = store.speakJournalContext.ownerID
                 }

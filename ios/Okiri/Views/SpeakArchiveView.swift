@@ -1,11 +1,24 @@
 import AVFoundation
+import Foundation
 import SwiftUI
+
+private struct SpeakArchiveEnvironmentKey: EnvironmentKey {
+    static let defaultValue = SpeakArchive.shared
+}
+
+extension EnvironmentValues {
+    var speakArchive: SpeakArchive {
+        get { self[SpeakArchiveEnvironmentKey.self] }
+        set { self[SpeakArchiveEnvironmentKey.self] = newValue }
+    }
+}
 
 /// An archive opened from a personal profile for its active target.
 struct SpeakArchiveView: View {
     let ownerID: String
     let language: String
     @Environment(AppStore.self) private var store
+    @Environment(\.speakArchive) private var archive
     @Environment(\.dismiss) private var dismiss
     @State private var entries: [SpeakArchiveEntry]?
     @State private var failure = false
@@ -20,7 +33,9 @@ struct SpeakArchiveView: View {
             List {
                 if mayRead, let entries {
                     if entries.isEmpty {
-                        Text("Finished speaking journals appear here.").foregroundStyle(.secondary)
+                        Text("Finished speaking journals appear here.")
+                            .foregroundStyle(.secondary)
+                            .accessibilityIdentifier("speak-archive-empty")
                     }
                     ForEach(entries, id: \.key) { entry in
                         NavigationLink(value: entry.key) {
@@ -32,6 +47,7 @@ struct SpeakArchiveView: View {
                                 Text(summary(for: entry)).font(.subheadline).foregroundStyle(.secondary)
                             }
                         }
+                        .accessibilityIdentifier("speak-archive-entry")
                         .swipeActions(allowsFullSwipe: false) {
                             Button("Delete", role: .destructive) { Task { await delete(entry.key) } }
                         }
@@ -52,7 +68,7 @@ struct SpeakArchiveView: View {
             .task {
                 await refresh()
                 guard mayRead, !Task.isCancelled else { return }
-                try? await SpeakArchive.shared.thin(ownerID: ownerID, language: language) { source, destination, seconds in
+                try? await archive.thin(ownerID: ownerID, language: language) { source, destination, seconds in
                     try await SpeakJournalRecording.highlight(source: source, destination: destination, seconds: seconds)
                 }
                 await refresh()
@@ -76,7 +92,7 @@ struct SpeakArchiveView: View {
     private func refresh() async {
         guard mayRead else { return }
         do {
-            let snapshot = try await SpeakArchive.shared.entries(ownerID: ownerID, language: language)
+            let snapshot = try await archive.entries(ownerID: ownerID, language: language)
             if mayRead { entries = snapshot }
         } catch {
             failure = true
@@ -86,7 +102,7 @@ struct SpeakArchiveView: View {
     private func delete(_ key: SpeakArchiveKey) async {
         guard mayRead else { return }
         do {
-            try await SpeakArchive.shared.delete(key: key)
+            try await archive.delete(key: key)
             await refresh()
         } catch {
             failure = true
@@ -97,6 +113,7 @@ struct SpeakArchiveView: View {
 private struct SpeakArchiveDetail: View {
     let key: SpeakArchiveKey
     @Environment(AppStore.self) private var store
+    @Environment(\.speakArchive) private var archive
     @State private var entry: SpeakArchiveEntry?
     @State private var player: AVAudioPlayer?
     @State private var playbackTask: Task<Void, Never>?
@@ -144,7 +161,9 @@ private struct SpeakArchiveDetail: View {
                 }
                 if !entry.session.words.isEmpty {
                     Section("Transcript") {
-                        Text(entry.session.words.map(\.text).joined(separator: " ")).textSelection(.enabled)
+                        Text(entry.session.words.map(\.text).joined(separator: " "))
+                            .textSelection(.enabled)
+                            .accessibilityIdentifier("speak-archive-transcript")
                     }
                 }
             }
@@ -163,7 +182,7 @@ private struct SpeakArchiveDetail: View {
     private func refresh() async {
         guard mayRead else { return }
         do {
-            let saved = try await SpeakArchive.shared.entry(for: key)
+            let saved = try await archive.entry(for: key)
             if mayRead { entry = saved }
         } catch {
             self.error = "Couldn’t open this journal."
@@ -184,7 +203,7 @@ private struct SpeakArchiveDetail: View {
         error = nil
         defer { retrying = false }
         do {
-            let updated = try await SpeakArchive.shared.retryAnalysis(key: key, generation: entry.generation,
+            let updated = try await archive.retryAnalysis(key: key, generation: entry.generation,
                                                                      accountID: accountID) { [store] in
                 await MainActor.run {
                     let current = store.speakJournalContext
@@ -192,6 +211,9 @@ private struct SpeakArchiveDetail: View {
                 }
             }
             guard mayRead else { return }
+            if let updated {
+                store.recordJournalEvidence(updated, authorizedBy: pinned, current: store.speakJournalContext)
+            }
             await refresh()
             if updated == nil, self.entry?.recap.state != .full { error = "Couldn’t finish this recap. Try again later." }
         } catch {
@@ -202,7 +224,7 @@ private struct SpeakArchiveDetail: View {
     private func star(_ starred: Bool) async {
         guard mayRead else { return }
         do {
-            try await SpeakArchive.shared.setStarred(starred, key: key)
+            try await archive.setStarred(starred, key: key)
             await refresh()
         } catch SpeakArchive.ArchiveError.starLimit {
             error = "You can star up to \(SpeakArchiveRetention.maximumStars) journals."
@@ -218,7 +240,7 @@ private struct SpeakArchiveDetail: View {
         }
         guard mayRead else { return }
         do {
-            guard let url = try await SpeakArchive.shared.recordingURL(for: key), mayRead, !Task.isCancelled else { return }
+            guard let url = try await archive.recordingURL(for: key), mayRead, !Task.isCancelled else { return }
             let next = try AVAudioPlayer(contentsOf: url)
             guard next.play() else { throw PlaybackError.unavailable }
             player = next

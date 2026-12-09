@@ -153,6 +153,63 @@ nonisolated struct TranscriptLanguageID: Hashable, Sendable {
     func isTargetForm(_ word: String) -> Bool { target.contains(LanguageIDText.form(word)) }
 }
 
+/// A close-time fallback for the one pair with bilingual examples shipped in the
+/// app. Exact forms from this curriculum have limited lexical coverage.
+nonisolated struct JournalLanguageID: Sendable {
+    static let bundled = FoundationContentLoader.file.map(Self.init(content:))
+
+    private let englishForms: Set<String>
+
+    init(content: FoundationContentFile) {
+        let items = content.skills.flatMap(\.items).filter { $0.isTestable && $0.verifiedBlank != nil && !$0.exEn.isEmpty }
+        let french = Set(items.flatMap { Self.tokens(in: $0.ex).map(LanguageIDText.form) })
+        var occurrences: [String: Int] = [:]
+        for sentence in Set(items.map(\.exEn)) {
+            for form in Set(Self.tokens(in: sentence).compactMap(Self.lowercaseForm)) {
+                occurrences[form, default: 0] += 1
+            }
+        }
+        englishForms = Set(occurrences.filter { $0.value >= 2 }.map(\.key)).subtracting(french)
+    }
+
+    static func supports(target: String, native: String) -> Bool {
+        let pair = LanguagePair.englishToFrench
+        return SpeakRouting.normalised(target) == pair.target.code && SpeakRouting.normalised(native) == pair.native.code
+    }
+
+    /// Require corroborating adjacent English forms in the same settled sentence.
+    func nativeIndices(words: [SpokenWord], sentences: [SpeakWordRange], answered: [SpeakWordRange]) -> Set<Int> {
+        let quoted = CodeSwitchSegmenter.quotedIndices(words)
+        let covered = Set(answered.flatMap(\.indices))
+        let hits = Set(words.indices.filter { index in
+            let word = words[index]
+            guard word.state == .final, word.sourceLanguage == nil, !covered.contains(index), !quoted.contains(index),
+                  word.confidence.map({ $0 >= Tuning.speakMinWordConfidence }) ?? true,
+                  let form = Self.lowercaseForm(word.text) else { return false }
+            return englishForms.contains(form)
+        })
+        var native: Set<Int> = []
+        for sentence in sentences where sentence.first >= 0 && sentence.last < words.count {
+            for index in sentence.first..<sentence.last where hits.contains(index) && hits.contains(index + 1) {
+                if let last = words[index].text.last, ".!?…".contains(last) { continue }
+                native.insert(words[index].index)
+                native.insert(words[index + 1].index)
+            }
+        }
+        return native
+    }
+
+    private static func tokens(in sentence: String) -> [String] {
+        sentence.split { !$0.isLetter && $0 != "'" && $0 != "’" && $0 != "-" }.map(String.init)
+    }
+
+    private static func lowercaseForm(_ token: String) -> String? {
+        guard token.first(where: \.isLetter)?.isLowercase == true else { return nil }
+        let form = LanguageIDText.form(token)
+        return form.count >= Tuning.speakLidMinLetters ? form : nil
+    }
+}
+
 // MARK: - LLM span detection (an interface)
 
 /// Marks the learner's own-language spans in a transcript or typed text with a
@@ -272,6 +329,7 @@ nonisolated struct IncrementalSpanDetection: Sendable {
         let request: SpanDetectionRequest
         let words: [SpokenWord]
         var spans: [DetectedSpan]?
+        var answered = false
 
         func matches(_ current: [SpokenWord]) -> Bool {
             guard let range = request.range, range.last < current.count else { return false }
@@ -292,6 +350,7 @@ nonisolated struct IncrementalSpanDetection: Sendable {
 
     var known: [DetectedSpan] { batches.flatMap { $0.spans ?? [] } }
     var sentThrough: Int { batches.last?.request.range.map { $0.last + 1 } ?? 0 }
+    var answeredRanges: [SpeakWordRange] { batches.filter(\.answered).compactMap(\.request.range) }
 
     init(sessionId: String, language: String, nativeLanguage: String, generation: Int,
          sourceLanguages: Set<String> = []) {
@@ -334,7 +393,9 @@ nonisolated struct IncrementalSpanDetection: Sendable {
                          words: [SpokenWord]) -> Bool {
         guard active, let index = batches.firstIndex(where: { $0.request == request && $0.spans == nil }),
               batches[index].matches(words), let response, SpanDetectionParser.matches(response, request: request) else { return false }
-        batches[index].spans = SpanDetectionParser.valid(response, words: words, request: request)
+        let spans = SpanDetectionParser.valid(response, words: words, request: request)
+        batches[index].spans = spans
+        batches[index].answered = spans.count == response.spans.count
         return true
     }
 
@@ -413,7 +474,7 @@ nonisolated enum CodeSwitchSegmenter {
 
     /// Preserve explicit quotations as transcript text without proposing a bridge
     /// for the quotation. Apostrophes within a word (for example l'école) are lexical.
-    private static func quotedIndices(_ words: [SpokenWord]) -> Set<Int> {
+    fileprivate static func quotedIndices(_ words: [SpokenWord]) -> Set<Int> {
         let delimiters: [Character: Character] = ["«": "»", "“": "”", "‘": "’", "\"": "\"", "'": "'"]
         let trailingPunctuation = CharacterSet(charactersIn: ".,!?;:…)]}")
         var closing: Character?
@@ -437,7 +498,7 @@ nonisolated enum CodeSwitchSegmenter {
 
     /// Each word's language before the run rules.
     static func labels(words: [SpokenWord], options: Options, languageID: TranscriptLanguageID?,
-                       detected: [DetectedSpan] = []) -> [WordLabel] {
+                       detected: [DetectedSpan] = [], localNativeIndices: Set<Int> = []) -> [WordLabel] {
         let quoted = quotedIndices(words)
         var out = words.map { word -> WordLabel in
             if inheritsLabel(word, options: options) {
@@ -449,6 +510,9 @@ nonisolated enum CodeSwitchSegmenter {
             }
             if options.tagsAreEvidence, word.lang != .unsure {
                 return WordLabel(language: Language(tag: word.lang), source: .recogniser)
+            }
+            if localNativeIndices.contains(word.index) {
+                return WordLabel(language: Language(tag: .native), source: .languageID)
             }
             if let lid = languageID?.label(word.text), lid != .unsure {
                 return WordLabel(language: Language(tag: lid), source: .languageID)
@@ -469,9 +533,10 @@ nonisolated enum CodeSwitchSegmenter {
 
     /// The runs of a transcript (§1.5).
     static func segment(words: [SpokenWord], options: Options, languageID: TranscriptLanguageID? = nil,
-                        detected: [DetectedSpan] = []) -> [CodeSwitchSpan] {
+                        detected: [DetectedSpan] = [], localNativeIndices: Set<Int> = []) -> [CodeSwitchSpan] {
         guard !words.isEmpty else { return [] }
-        let decided = labels(words: words, options: options, languageID: languageID, detected: detected)
+        let decided = labels(words: words, options: options, languageID: languageID, detected: detected,
+                             localNativeIndices: localNativeIndices)
 
         // Rule 5 and 2: fillers, names and symbols take the label of the run around them.
         var tags: [Language] = Array(repeating: .unsure, count: words.count)

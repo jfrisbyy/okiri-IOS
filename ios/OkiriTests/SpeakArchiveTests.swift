@@ -74,6 +74,38 @@ import Testing
         #expect(try await SpeakArchive(root: root).entry(for: key) == nil)
     }
 
+    @Test func analysisRetryUsesOnlyTheOriginalFinalMatchSnapshot() async throws {
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let key = SpeakArchiveKey(ownerID: "learner-a", language: "fr", sessionID: "synthetic-matches")
+        var original = session(id: key.sessionID)
+        original.words.append(SpokenWord(index: 2, text: "merci", start: 6, end: 7, confidence: 0.9,
+                                         lang: .target, state: .unfinalised))
+        original.sentences = [SpeakWordRange(0, 1), SpeakWordRange(2, 2)]
+        let allowed = SpeakMatch(m: "m-final", sentence: 0, conceptId: "c-a", form: "je", range: SpeakWordRange(0, 0))
+        let tail = SpeakMatch(m: "m-tail", sentence: 1, conceptId: "c-a", form: "merci", range: SpeakWordRange(2, 2))
+        let unknown = SpeakMatch(m: "m-unknown", sentence: 0, conceptId: "c-other", form: "je", range: SpeakWordRange(0, 0))
+        let concepts = [SpeakAnalysisRequest.ConceptRef(id: "c-a", name: "Personal pronoun", cat: "grammar")]
+        let request = SpeakAnalysisClient.request(for: original, evidence: .init(concepts: concepts, matches: [allowed, allowed, tail, unknown]))
+        #expect(request.words.map(\.i) == [0, 1])
+        #expect(request.matches == [allowed])
+
+        let saved = SpeakAnalysisEvidence(concepts: request.concepts, matches: request.matches)
+        let archive = SpeakArchive(root: directory)
+        try await archive.finish(key: key, generation: 3, session: original, recordingURL: nil,
+                                 analysisPending: true, analysisEvidence: saved)
+        let relaunched = SpeakArchive(root: directory)
+        let restored = try #require(await relaunched.entry(for: key))
+        #expect(restored.analysisEvidence == saved)
+        let providerAnswer = SpeakAnalysis(sessionId: key.sessionID, uses: [
+            SpeakUse(m: allowed.m, verdict: .correct),
+            SpeakUse(m: tail.m, verdict: .incorrect),
+            SpeakUse(m: unknown.m, verdict: .correct)
+        ])
+        let analyzed = try #require(await relaunched.applyAnalysis(key: key, generation: 3, analysis: providerAnswer))
+        #expect(analyzed.analysis?.uses.map(\.m) == [allowed.m])
+    }
+
     @Test func retentionKeepsFirstRecentWeeklyMonthlyAndStarred() {
         let calendar = Calendar(identifier: .iso8601)
         let now = Date(timeIntervalSince1970: 1_798_408_800)

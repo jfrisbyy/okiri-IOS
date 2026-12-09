@@ -16,6 +16,7 @@ evidence_sources_fetched: 22
 evidence_sources_unreachable: 4
 evidence_tags_upgraded: 17
 evidence_claims_corrected: 5
+q2_check: 5 sampled, 0 errors, upgrades stand
 ```
 
 Two independent AI reviews of the four English curriculum files (`docs/curriculum/en.md`,
@@ -182,3 +183,15 @@ held. Claims that still rest on Wells (1982), Cruttenden (2014), Roach (2009), C
 | E5 | notes | `contrastive-and-emphatic-stress` Use | "The Lingua Franca Core counts nuclear stress placement as essential for intelligibility" [I] | split: "contrastive stress is present" among core features [V]; placement on the nuclear syllable and "essential" stay [I] | Lingua Franca Core (Wikipedia) |
 
 No existing [V] tag was downgraded to [I]: every [V] tag citing a source that was fetched (S1, S2, S3, the licence texts, the NGSL, BNC, SUBTLEX-US, wordfreq, spaCy, LemmInflect, simplemma, UD EWT and AWL pages) was re-read and held, apart from the wording corrections E4.
+
+## Q2 spot-check (Fable 5.1, 2026-12-09)
+
+**Q2: 5 sampled, 0 errors, upgrades stand.** Claims upgraded by the evidence pass were listed by diff of the four content files between `9c2a7075` and the branch head (18 new `[V]`/`[V-att]` tags, duplicates on one line counted separately); sample = `random.Random("Q2-en-2026-12-09").sample`, at least 10 % and at least 5. Each cited source was re-fetched by the checker itself with curl (WebFetch was not available in the session); PDFs were read with pdftotext or rendered to images; Wikipedia pages as raw wikitext. Error = the fetched text does not state the tagged claim or the cited section. Gate: at most 5 % errors.
+
+| # | file:line | tag (short) | result | what the source says |
+|---|---|---|---|---|
+| 5 | `notes/en.md:711` | [V Wikipedia "Lingua Franca Core" (secondary, citing Jenkins… | hold | Lingua Franca Core raw: 'Pre-fortis clipping is present' |
+| 7 | `notes/en.md:1343` | [V Wikipedia "Lingua Franca Core" (secondary, citing Jenkins… | hold | raw: 'Contrastive stress is present' |
+| 9 | `phonology/en.md:114` | [V Wikipedia "English phonology" (secondary), en.wikipedia.o… | hold | English phonology raw: /æ/ in American speech tenser and more closed 'such as before a nasal consonant' |
+| 10 | `phonology/en.md:115` | [V Wikipedia "English phonology" (secondary), en.wikipedia.o… | hold | raw: General American /ɑ/ (LOT and PALM) |
+| 15 | `phonology/en.md:504` | [V Wikipedia "Lingua Franca Core" (secondary, citing Jenkins… | hold | as [5] |

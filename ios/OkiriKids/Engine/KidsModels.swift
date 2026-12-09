@@ -175,3 +175,19 @@ nonisolated struct KidsEvidence: Codable, Hashable, Sendable {
     var day: String             // "yyyy-MM-dd"
     var activity: KidsActivityKind
 }
+
+// MARK: - Band order (added by the engine)
+
+/// Bands are ordered youngest → oldest, so "fits this child" reads `item.minBand <= child.band`.
+nonisolated extension KidsAgeBand: Comparable {
+    /// 0 for 4–6, 1 for 7–9, 2 for 10–12.
+    var rank: Int {
+        switch self {
+        case .early: return 0
+        case .middle: return 1
+        case .older: return 2
+        }
+    }
+
+    static func < (lhs: KidsAgeBand, rhs: KidsAgeBand) -> Bool { lhs.rank < rhs.rank }
+}

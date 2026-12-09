@@ -1,0 +1,383 @@
+{
+ "_doc": "Edition-checked Rhymes & tales texts. See content/rhymes/ for the original, gloss, rights basis, and suitability.",
+ "lang": "fi",
+ "items": [
+  {
+   "id": "a-rooster-for-my-pay",
+   "kind": "nursery_rhyme",
+   "title": "Palvelin minä rikasta miestä",
+   "title_en": "A rooster for my pay",
+   "author": "Traditional; collected by Elias Lönnrot",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/7078/pg7078.txt",
+    "edition": "Elias Lönnrot (collector), Kanteletar, Book I, children’s songs (part IV); first book published 1840, digitized transcription Project Gutenberg 7078",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Song 237, “Palvelin minä rikasta miestä.”, verse lines 1–4 of the Gutenberg transcription; this is a labelled selection for spoken recitation"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Finnish verse",
+    "spoken delivery"
+   ],
+   "note_en": "Nursery rhyme. Read the exact text and literal gloss in content/rhymes/fi/a-rooster-for-my-pay.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "chips-for-the-sauna",
+   "kind": "nursery_rhyme",
+   "title": "Kolkkaa kotaa",
+   "title_en": "Wood chips for the sauna",
+   "author": "Traditional; collected by Elias Lönnrot",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/7078/pg7078.txt",
+    "edition": "Elias Lönnrot (collector), Kanteletar, Book I, children’s songs (part IV); first book published 1840, digitized transcription Project Gutenberg 7078",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Song 212, “Kolkkaa kotaa.”, verse lines 5–10 of the Gutenberg transcription; this is a labelled selection for spoken recitation"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Finnish verse",
+    "spoken delivery",
+    "religious reference to baptism"
+   ],
+   "note_en": "Nursery rhyme. Read the exact text and literal gloss in content/rhymes/fi/chips-for-the-sauna.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "ellis-porridge",
+   "kind": "nursery_rhyme",
+   "title": "Ellin velli",
+   "title_en": "Elli’s porridge",
+   "author": "Traditional; collected by Elias Lönnrot",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/7078/pg7078.txt",
+    "edition": "Elias Lönnrot (collector), Kanteletar, Book I, children’s songs (part IV); first book published 1840, digitized transcription Project Gutenberg 7078",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Song 224, “Ellin velli.”, verse lines 1–7 of the Gutenberg transcription; this is a labelled selection for spoken recitation"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Finnish verse",
+    "spoken delivery"
+   ],
+   "note_en": "Nursery rhyme. Read the exact text and literal gloss in content/rhymes/fi/ellis-porridge.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "father-and-brother-travel",
+   "kind": "nursery_rhyme",
+   "title": "Tuomisia",
+   "title_en": "Father and brother travel",
+   "author": "Traditional; collected by Elias Lönnrot",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/7078/pg7078.txt",
+    "edition": "Elias Lönnrot (collector), Kanteletar, Book I, children’s songs (part IV); first book published 1840, digitized transcription Project Gutenberg 7078",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Song 225, “Tuomisia.”, verse lines 1–4 of the Gutenberg transcription; this is a labelled selection for spoken recitation"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Finnish verse",
+    "spoken delivery"
+   ],
+   "note_en": "Nursery rhyme. Read the exact text and literal gloss in content/rhymes/fi/father-and-brother-travel.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "house-pond-and-boat",
+   "kind": "nursery_rhyme",
+   "title": "Kirkon teko",
+   "title_en": "House, pond and boat",
+   "author": "Traditional; collected by Elias Lönnrot",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/7078/pg7078.txt",
+    "edition": "Elias Lönnrot (collector), Kanteletar, Book I, children’s songs (part IV); first book published 1840, digitized transcription Project Gutenberg 7078",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Song 215, “Kirkon teko.”, verse lines 1–8 of the Gutenberg transcription; this is a labelled selection for spoken recitation"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Finnish verse",
+    "spoken delivery"
+   ],
+   "note_en": "Nursery rhyme. Read the exact text and literal gloss in content/rhymes/fi/house-pond-and-boat.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "riding-the-crane",
+   "kind": "nursery_rhyme",
+   "title": "Läkkilään lähtö",
+   "title_en": "Riding the crane",
+   "author": "Traditional; collected by Elias Lönnrot",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/7078/pg7078.txt",
+    "edition": "Elias Lönnrot (collector), Kanteletar, Book I, children’s songs (part IV); first book published 1840, digitized transcription Project Gutenberg 7078",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Song 208, “Läkkilään lähtö.”, verse lines 13–17 of the Gutenberg transcription; this is a labelled selection for spoken recitation"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Finnish verse",
+    "spoken delivery"
+   ],
+   "note_en": "Nursery rhyme. Read the exact text and literal gloss in content/rhymes/fi/riding-the-crane.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-finchs-field",
+   "kind": "nursery_rhyme",
+   "title": "Kenen tämä pelto?",
+   "title_en": "The finch’s field",
+   "author": "Traditional; collected by Elias Lönnrot",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/7078/pg7078.txt",
+    "edition": "Elias Lönnrot (collector), Kanteletar, Book I, children’s songs (part IV); first book published 1840, digitized transcription Project Gutenberg 7078",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Song 213, “Kenen tämä pelto?”, verse lines 1–6 of the Gutenberg transcription; this is a labelled selection for spoken recitation"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Finnish verse",
+    "spoken delivery",
+    "mentions an axe"
+   ],
+   "note_en": "Nursery rhyme. Read the exact text and literal gloss in content/rhymes/fi/the-finchs-field.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-pig-goes-for-berries",
+   "kind": "nursery_rhyme",
+   "title": "Hus sika metsään!",
+   "title_en": "The pig goes for berries",
+   "author": "Traditional; collected by Elias Lönnrot",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/7078/pg7078.txt",
+    "edition": "Elias Lönnrot (collector), Kanteletar, Book I, children’s songs (part IV); first book published 1840, digitized transcription Project Gutenberg 7078",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Song 232, “Hus sika metsään!”, verse lines 1–9 of the Gutenberg transcription; this is a labelled selection for spoken recitation"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Finnish verse",
+    "spoken delivery"
+   ],
+   "note_en": "Nursery rhyme. Read the exact text and literal gloss in content/rhymes/fi/the-pig-goes-for-berries.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-sheep-and-the-mower",
+   "kind": "nursery_rhyme",
+   "title": "Anto ja saanti",
+   "title_en": "The sheep and the mower",
+   "author": "Traditional; collected by Elias Lönnrot",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/7078/pg7078.txt",
+    "edition": "Elias Lönnrot (collector), Kanteletar, Book I, children’s songs (part IV); first book published 1840, digitized transcription Project Gutenberg 7078",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Song 207, “Anto ja saanti.”, verse lines 17–20 of the Gutenberg transcription; this is a labelled selection for spoken recitation"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Finnish verse",
+    "spoken delivery"
+   ],
+   "note_en": "Nursery rhyme. Read the exact text and literal gloss in content/rhymes/fi/the-sheep-and-the-mower.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-smith-makes-scythes",
+   "kind": "nursery_rhyme",
+   "title": "Takoi seppä viikatteita",
+   "title_en": "The smith makes scythes",
+   "author": "Traditional; collected by Elias Lönnrot",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/7078/pg7078.txt",
+    "edition": "Elias Lönnrot (collector), Kanteletar, Book I, children’s songs (part IV); first book published 1840, digitized transcription Project Gutenberg 7078",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Song 211, “Takoi seppä viikatteita.”, verse lines 1–8 of the Gutenberg transcription; this is a labelled selection for spoken recitation"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Finnish verse",
+    "spoken delivery"
+   ],
+   "note_en": "Nursery rhyme. Read the exact text and literal gloss in content/rhymes/fi/the-smith-makes-scythes.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-speckled-egg",
+   "kind": "nursery_rhyme",
+   "title": "Oli ennen ukko, akka",
+   "title_en": "The speckled egg",
+   "author": "Traditional; collected by Elias Lönnrot",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/7078/pg7078.txt",
+    "edition": "Elias Lönnrot (collector), Kanteletar, Book I, children’s songs (part IV); first book published 1840, digitized transcription Project Gutenberg 7078",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Song 222, “Oli ennen ukko, akka.”, verse lines 1–6 of the Gutenberg transcription; this is a labelled selection for spoken recitation"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Finnish verse",
+    "spoken delivery"
+   ],
+   "note_en": "Nursery rhyme. Read the exact text and literal gloss in content/rhymes/fi/the-speckled-egg.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-yellow-egg",
+   "kind": "nursery_rhyme",
+   "title": "Tule ämmä Tuuterista!",
+   "title_en": "The yellow egg",
+   "author": "Traditional; collected by Elias Lönnrot",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/7078/pg7078.txt",
+    "edition": "Elias Lönnrot (collector), Kanteletar, Book I, children’s songs (part IV); first book published 1840, digitized transcription Project Gutenberg 7078",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Song 226, “Tule ämmä Tuuterista!”, verse lines 3–6 of the Gutenberg transcription; this is a labelled selection for spoken recitation"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Finnish verse",
+    "spoken delivery"
+   ],
+   "note_en": "Nursery rhyme. Read the exact text and literal gloss in content/rhymes/fi/the-yellow-egg.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "voices-at-prokkos",
+   "kind": "nursery_rhyme",
+   "title": "Prokko tiellä propatinna",
+   "title_en": "Voices at Prokko’s",
+   "author": "Traditional; collected by Elias Lönnrot",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/7078/pg7078.txt",
+    "edition": "Elias Lönnrot (collector), Kanteletar, Book I, children’s songs (part IV); first book published 1840, digitized transcription Project Gutenberg 7078",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Song 209, “Prokko tiellä propatinna.”, verse lines 6–12 of the Gutenberg transcription; this is a labelled selection for spoken recitation"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Finnish verse",
+    "spoken delivery"
+   ],
+   "note_en": "Nursery rhyme. Read the exact text and literal gloss in content/rhymes/fi/voices-at-prokkos.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "who-ate-the-summer-butter",
+   "kind": "nursery_rhyme",
+   "title": "Ken söi kesävoin?",
+   "title_en": "Who ate the summer butter?",
+   "author": "Traditional; collected by Elias Lönnrot",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/7078/pg7078.txt",
+    "edition": "Elias Lönnrot (collector), Kanteletar, Book I, children’s songs (part IV); first book published 1840, digitized transcription Project Gutenberg 7078",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Song 214, “Ken söi kesävoin?”, verse lines 1–6 of the Gutenberg transcription; this is a labelled selection for spoken recitation"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Finnish verse",
+    "spoken delivery"
+   ],
+   "note_en": "Nursery rhyme. Read the exact text and literal gloss in content/rhymes/fi/who-ate-the-summer-butter.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "who-knows-tero",
+   "kind": "nursery_rhyme",
+   "title": "Ken Teron tietää?",
+   "title_en": "Who knows Tero?",
+   "author": "Traditional; collected by Elias Lönnrot",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/7078/pg7078.txt",
+    "edition": "Elias Lönnrot (collector), Kanteletar, Book I, children’s songs (part IV); first book published 1840, digitized transcription Project Gutenberg 7078",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Song 220, “Ken Teron tietää?”, verse lines 1–6 of the Gutenberg transcription; this is a labelled selection for spoken recitation"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Finnish verse",
+    "spoken delivery"
+   ],
+   "note_en": "Nursery rhyme. Read the exact text and literal gloss in content/rhymes/fi/who-knows-tero.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  }
+ ]
+}

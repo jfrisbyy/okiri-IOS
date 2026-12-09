@@ -1,0 +1,434 @@
+{
+ "_doc": "Edition-checked Rhymes & tales texts. See content/rhymes/ for the original, gloss, rights basis, and suitability.",
+ "lang": "gl",
+ "items": [
+  {
+   "id": "a-sailor-of-fresh-and-salt-water",
+   "kind": "song",
+   "title": "Mariñeiro d’agua dulce",
+   "title_en": "A Sailor of Fresh and Salt Water",
+   "author": "Collected by José Pérez Ballesteros; see the specified historical text",
+   "source": {
+    "url": "https://archive.org/download/cancioneropopula02prez/page/154.jpg",
+    "edition": "José Pérez Ballesteros, Cancionero popular gallego y en particular de la provincia de La Coruña, vol. II (Madrid, Est. Tip. de Ricardo Fé, 1886).",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 154, Geográficas no. 31, complete numbered text. Transcribed from the print, preserving historical spelling. Layout spacing, type emphasis and editorial note markers are omitted."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historic orthography",
+    "spoken delivery"
+   ],
+   "note_en": "Folk song. Read the exact text and literal gloss in content/rhymes/gl/a-sailor-of-fresh-and-salt-water.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "come-and-eat-the-porridge",
+   "kind": "song",
+   "title": "Chama tua nai por ti",
+   "title_en": "Come and Eat the Porridge",
+   "author": "Collected by José Pérez Ballesteros; see the specified historical text",
+   "source": {
+    "url": "https://archive.org/download/cancioneropopula02prez/page/86.jpg",
+    "edition": "José Pérez Ballesteros, Cancionero popular gallego y en particular de la provincia de La Coruña, vol. II (Madrid, Est. Tip. de Ricardo Fé, 1886).",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 86, Comida no. 5, complete numbered text. Transcribed from the print, preserving historical spelling. Layout spacing, type emphasis and editorial note markers are omitted."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historic orthography",
+    "spoken delivery"
+   ],
+   "note_en": "Folk song. Read the exact text and literal gloss in content/rhymes/gl/come-and-eat-the-porridge.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "four-streets-of-lugo",
+   "kind": "song",
+   "title": "Catro calles tenche Lugo",
+   "title_en": "Four Streets of Lugo",
+   "author": "Collected by José Pérez Ballesteros; see the specified historical text",
+   "source": {
+    "url": "https://archive.org/download/cancioneropopula02prez/page/150.jpg",
+    "edition": "José Pérez Ballesteros, Cancionero popular gallego y en particular de la provincia de La Coruña, vol. II (Madrid, Est. Tip. de Ricardo Fé, 1886).",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 150, Geográficas no. 18, complete numbered text. Transcribed from the print, preserving historical spelling. Layout spacing, type emphasis and editorial note markers are omitted."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historic orthography",
+    "spoken delivery",
+    "traditional religious language"
+   ],
+   "note_en": "Folk song. Read the exact text and literal gloss in content/rhymes/gl/four-streets-of-lugo.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "little-tickles",
+   "kind": "nursery_rhyme",
+   "title": "Cocheguiñas",
+   "title_en": "Little Tickles",
+   "author": "Collected by José Pérez Ballesteros; see the specified historical text",
+   "source": {
+    "url": "https://archive.org/download/cancioneropopula02prez/page/185.jpg",
+    "edition": "José Pérez Ballesteros, Cancionero popular gallego y en particular de la provincia de La Coruña, vol. II (Madrid, Est. Tip. de Ricardo Fé, 1886).",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 185 and 186, Infantiles no. 2, complete numbered text. Transcribed from the print, preserving historical spelling. Layout spacing, type emphasis and editorial note markers are omitted. Second leaf: [scan](https://archive.org/download/cancioneropopula02prez/page/186.jpg). Evidence digest covers both full images in the stated page order."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historic orthography",
+    "spoken delivery",
+    "circle game; spoken words only"
+   ],
+   "note_en": "Nursery rhyme. Read the exact text and literal gloss in content/rhymes/gl/little-tickles.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "monday-and-tuesday",
+   "kind": "song",
+   "title": "Hoxe e luns, mañán é martes",
+   "title_en": "Monday and Tuesday",
+   "author": "Collected by José Pérez Ballesteros; see the specified historical text",
+   "source": {
+    "url": "https://archive.org/download/cancioneropopula02prez/page/137.jpg",
+    "edition": "José Pérez Ballesteros, Cancionero popular gallego y en particular de la provincia de La Coruña, vol. II (Madrid, Est. Tip. de Ricardo Fé, 1886).",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 137, Días de la semana no. 3, complete numbered text. Transcribed from the print, preserving historical spelling. Layout spacing, type emphasis and editorial note markers are omitted."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historic orthography",
+    "spoken delivery"
+   ],
+   "note_en": "Folk song. Read the exact text and literal gloss in content/rhymes/gl/monday-and-tuesday.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "ribbons-on-a-hat",
+   "kind": "song",
+   "title": "Antoniño, si te foras",
+   "title_en": "Ribbons on a Hat",
+   "author": "Collected by José Pérez Ballesteros; see the specified historical text",
+   "source": {
+    "url": "https://archive.org/download/cancioneropopula02prez/page/148.jpg",
+    "edition": "José Pérez Ballesteros, Cancionero popular gallego y en particular de la provincia de La Coruña, vol. II (Madrid, Est. Tip. de Ricardo Fé, 1886).",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 148, Geográficas no. 8, complete numbered text. Transcribed from the print, preserving historical spelling. Layout spacing, type emphasis and editorial note markers are omitted."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historic orthography",
+    "spoken delivery"
+   ],
+   "note_en": "Folk song. Read the exact text and literal gloss in content/rhymes/gl/ribbons-on-a-hat.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "shade-in-cambre",
+   "kind": "song",
+   "title": "Esta aldeíña de Cambre",
+   "title_en": "Shade in Cambre",
+   "author": "Collected by José Pérez Ballesteros; see the specified historical text",
+   "source": {
+    "url": "https://archive.org/download/cancioneropopula02prez/page/152.jpg",
+    "edition": "José Pérez Ballesteros, Cancionero popular gallego y en particular de la provincia de La Coruña, vol. II (Madrid, Est. Tip. de Ricardo Fé, 1886).",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 152, Geográficas no. 24, complete numbered text. Transcribed from the print, preserving historical spelling. Layout spacing, type emphasis and editorial note markers are omitted."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historic orthography",
+    "spoken delivery"
+   ],
+   "note_en": "Folk song. Read the exact text and literal gloss in content/rhymes/gl/shade-in-cambre.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "singers-under-the-stars",
+   "kind": "song",
+   "title": "As muchachiñas d’o Burgo",
+   "title_en": "Singers Under the Stars",
+   "author": "Collected by José Pérez Ballesteros; see the specified historical text",
+   "source": {
+    "url": "https://archive.org/download/cancioneropopula02prez/page/149.jpg",
+    "edition": "José Pérez Ballesteros, Cancionero popular gallego y en particular de la provincia de La Coruña, vol. II (Madrid, Est. Tip. de Ricardo Fé, 1886).",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 149, Geográficas no. 12, complete numbered text. Transcribed from the print, preserving historical spelling. Layout spacing, type emphasis and editorial note markers are omitted."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historic orthography",
+    "spoken delivery"
+   ],
+   "note_en": "Folk song. Read the exact text and literal gloss in content/rhymes/gl/singers-under-the-stars.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "something-to-go-with-bread",
+   "kind": "song",
+   "title": "O compango Diól-o dé",
+   "title_en": "Something to Go with Bread",
+   "author": "Collected by José Pérez Ballesteros; see the specified historical text",
+   "source": {
+    "url": "https://archive.org/download/cancioneropopula02prez/page/87.jpg",
+    "edition": "José Pérez Ballesteros, Cancionero popular gallego y en particular de la provincia de La Coruña, vol. II (Madrid, Est. Tip. de Ricardo Fé, 1886).",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 87, Comida no. 7, complete numbered text. Transcribed from the print, preserving historical spelling. Layout spacing, type emphasis and editorial note markers are omitted."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historic orthography",
+    "spoken delivery",
+    "traditional religious language"
+   ],
+   "note_en": "Folk song. Read the exact text and literal gloss in content/rhymes/gl/something-to-go-with-bread.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-bird-and-the-curdled-milk",
+   "kind": "nursery_rhyme",
+   "title": "Bexato, bexato",
+   "title_en": "The Bird and the Curdled Milk",
+   "author": "Collected by José Pérez Ballesteros; see the specified historical text",
+   "source": {
+    "url": "https://archive.org/download/cancioneropopula02prez/page/185.jpg",
+    "edition": "José Pérez Ballesteros, Cancionero popular gallego y en particular de la provincia de La Coruña, vol. II (Madrid, Est. Tip. de Ricardo Fé, 1886).",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 185, Infantiles no. 1, complete numbered text. Transcribed from the print, preserving historical spelling. Layout spacing, type emphasis and editorial note markers are omitted."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historic orthography",
+    "spoken delivery"
+   ],
+   "note_en": "Nursery rhyme. Read the exact text and literal gloss in content/rhymes/gl/the-bird-and-the-curdled-milk.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-boatmen-and-the-wind",
+   "kind": "song",
+   "title": "Barqueiros de Vilanova",
+   "title_en": "The Boatmen and the Wind",
+   "author": "Collected by José Pérez Ballesteros; see the specified historical text",
+   "source": {
+    "url": "https://archive.org/download/cancioneropopula02prez/page/216.jpg",
+    "edition": "José Pérez Ballesteros, Cancionero popular gallego y en particular de la provincia de La Coruña, vol. II (Madrid, Est. Tip. de Ricardo Fé, 1886).",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 216, Oficios no. 6, complete numbered text. Transcribed from the print, preserving historical spelling. Layout spacing, type emphasis and editorial note markers are omitted."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historic orthography",
+    "spoken delivery"
+   ],
+   "note_en": "Folk song. Read the exact text and literal gloss in content/rhymes/gl/the-boatmen-and-the-wind.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-hopping-dance",
+   "kind": "song",
+   "title": "Os d’o baile bailan ben",
+   "title_en": "The Hopping Dance",
+   "author": "Collected by José Pérez Ballesteros; see the specified historical text",
+   "source": {
+    "url": "https://archive.org/download/cancioneropopula02prez/page/157.jpg",
+    "edition": "José Pérez Ballesteros, Cancionero popular gallego y en particular de la provincia de La Coruña, vol. II (Madrid, Est. Tip. de Ricardo Fé, 1886).",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 157, Geográficas no. 43, complete numbered text. Transcribed from the print, preserving historical spelling. Layout spacing, type emphasis and editorial note markers are omitted."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historic orthography",
+    "spoken delivery"
+   ],
+   "note_en": "Folk song. Read the exact text and literal gloss in content/rhymes/gl/the-hopping-dance.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-rain-falls-softly",
+   "kind": "song",
+   "title": "Cómo chove miudiño",
+   "title_en": "The Rain Falls Softly",
+   "author": "Collected by José Pérez Ballesteros; see the specified historical text",
+   "source": {
+    "url": "https://archive.org/download/cancioneropopula02prez/page/150.jpg",
+    "edition": "José Pérez Ballesteros, Cancionero popular gallego y en particular de la provincia de La Coruña, vol. II (Madrid, Est. Tip. de Ricardo Fé, 1886).",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 150 and 151, Geográficas no. 19, complete numbered text. Transcribed from the print, preserving historical spelling. Layout spacing, type emphasis and editorial note markers are omitted. Second leaf: [scan](https://archive.org/download/cancioneropopula02prez/page/151.jpg). Evidence digest covers both full images in the stated page order."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historic orthography",
+    "spoken delivery"
+   ],
+   "note_en": "Folk song. Read the exact text and literal gloss in content/rhymes/gl/the-rain-falls-softly.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-ring-in-the-apple",
+   "kind": "song",
+   "title": "A calle de Sarandones",
+   "title_en": "The Ring in the Apple",
+   "author": "Collected by José Pérez Ballesteros; see the specified historical text",
+   "source": {
+    "url": "https://archive.org/download/cancioneropopula02prez/page/147.jpg",
+    "edition": "José Pérez Ballesteros, Cancionero popular gallego y en particular de la provincia de La Coruña, vol. II (Madrid, Est. Tip. de Ricardo Fé, 1886).",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 147, Geográficas no. 4, complete numbered text. Transcribed from the print, preserving historical spelling. Layout spacing, type emphasis and editorial note markers are omitted."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historic orthography",
+    "spoken delivery"
+   ],
+   "note_en": "Folk song. Read the exact text and literal gloss in content/rhymes/gl/the-ring-in-the-apple.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-stonemasons-set-off",
+   "kind": "song",
+   "title": "Os canteiros vanse, vanse",
+   "title_en": "The Stonemasons Set Off",
+   "author": "Collected by José Pérez Ballesteros; see the specified historical text",
+   "source": {
+    "url": "https://archive.org/download/cancioneropopula02prez/page/217.jpg",
+    "edition": "José Pérez Ballesteros, Cancionero popular gallego y en particular de la provincia de La Coruña, vol. II (Madrid, Est. Tip. de Ricardo Fé, 1886).",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 217, Oficios no. 11, complete numbered text. Transcribed from the print, preserving historical spelling. Layout spacing, type emphasis and editorial note markers are omitted."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historic orthography",
+    "spoken delivery"
+   ],
+   "note_en": "Folk song. Read the exact text and literal gloss in content/rhymes/gl/the-stonemasons-set-off.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-way-through-senra",
+   "kind": "song",
+   "title": "Esta aldea de Senra",
+   "title_en": "The Way through Senra",
+   "author": "Collected by José Pérez Ballesteros; see the specified historical text",
+   "source": {
+    "url": "https://archive.org/download/cancioneropopula02prez/page/152.jpg",
+    "edition": "José Pérez Ballesteros, Cancionero popular gallego y en particular de la provincia de La Coruña, vol. II (Madrid, Est. Tip. de Ricardo Fé, 1886).",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 152, Geográficas no. 25, complete numbered text. Transcribed from the print, preserving historical spelling. Layout spacing, type emphasis and editorial note markers are omitted."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historic orthography",
+    "spoken delivery"
+   ],
+   "note_en": "Folk song. Read the exact text and literal gloss in content/rhymes/gl/the-way-through-senra.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "xan-and-the-animals",
+   "kind": "nursery_rhyme",
+   "title": "Xan d’Outeiro tèn un can",
+   "title_en": "Xan and the Animals",
+   "author": "Collected by José Pérez Ballesteros; see the specified historical text",
+   "source": {
+    "url": "https://archive.org/download/cancioneropopula02prez/page/187.jpg",
+    "edition": "José Pérez Ballesteros, Cancionero popular gallego y en particular de la provincia de La Coruña, vol. II (Madrid, Est. Tip. de Ricardo Fé, 1886).",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 187 and 188, Infantiles no. 6, complete numbered text. Transcribed from the print, preserving historical spelling. Layout spacing, type emphasis and editorial note markers are omitted. Second leaf: [scan](https://archive.org/download/cancioneropopula02prez/page/188.jpg). Evidence digest covers both full images in the stated page order."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historic orthography",
+    "spoken delivery"
+   ],
+   "note_en": "Nursery rhyme. Read the exact text and literal gloss in content/rhymes/gl/xan-and-the-animals.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  }
+ ]
+}

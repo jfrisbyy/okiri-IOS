@@ -1,0 +1,456 @@
+{
+ "_doc": "Edition-checked Rhymes & tales texts. See content/rhymes/ for the original, gloss, rights basis, and suitability.",
+ "lang": "el",
+ "items": [
+  {
+   "id": "cloudy-water",
+   "kind": "proverb",
+   "title": "Ἂν δὲ θολώσῃ, δὲν λαγαρίζει",
+   "title_en": "Cloudy water",
+   "author": "Traditional; collected by I. Venizelos, identified by the title page as a lawyer",
+   "source": {
+    "url": "https://archive.org/download/paroimiaidmdeis00venigoog/page/n27.jpg",
+    "edition": "I. Venizelos, Παροιμίαι δημώδεις συλλεγεῖσαι καὶ ἑρμηνευθεῖσαι, second edition, Hermoupolis, 1867. Oxford copy; first edition Athens, 1846.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 14, numbered saying 169, separate from the collector’s following notes."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Historical demotic Greek in polytonic spelling",
+    "Traditional metaphor or observation"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/el/cloudy-water.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "donkey-and-driver",
+   "kind": "proverb",
+   "title": "Ἄλλα λογαριάζει ὁ γάδαρος κὶ ἄλλα ὁ γαϊδουρολάτης",
+   "title_en": "Donkey and driver",
+   "author": "Traditional; collected by I. Venizelos, identified by the title page as a lawyer",
+   "source": {
+    "url": "https://archive.org/download/paroimiaidmdeis00venigoog/page/n19.jpg",
+    "edition": "I. Venizelos, Παροιμίαι δημώδεις συλλεγεῖσαι καὶ ἑρμηνευθεῖσαι, second edition, Hermoupolis, 1867. Oxford copy; first edition Athens, 1846.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 6, numbered saying 62, separate from the collector’s following notes."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Historical demotic Greek in polytonic spelling",
+    "Traditional metaphor or observation"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/el/donkey-and-driver.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "drizzle",
+   "kind": "proverb",
+   "title": "Ἂν δὲν ἔβρεξε, ψυχάλισε",
+   "title_en": "Drizzle",
+   "author": "Traditional; collected by I. Venizelos, identified by the title page as a lawyer",
+   "source": {
+    "url": "https://archive.org/download/paroimiaidmdeis00venigoog/page/n26.jpg",
+    "edition": "I. Venizelos, Παροιμίαι δημώδεις συλλεγεῖσαι καὶ ἑρμηνευθεῖσαι, second edition, Hermoupolis, 1867. Oxford copy; first edition Athens, 1846.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 13, numbered saying 162, separate from the collector’s following notes."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Historical demotic Greek in polytonic spelling",
+    "Traditional metaphor or observation"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/el/drizzle.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "eagle-and-flies",
+   "kind": "proverb",
+   "title": "Ἀετὸς μυῖγες δὲν πιάνει",
+   "title_en": "Eagle and flies",
+   "author": "Traditional; collected by I. Venizelos, identified by the title page as a lawyer",
+   "source": {
+    "url": "https://archive.org/download/paroimiaidmdeis00venigoog/page/n16.jpg",
+    "edition": "I. Venizelos, Παροιμίαι δημώδεις συλλεγεῖσαι καὶ ἑρμηνευθεῖσαι, second edition, Hermoupolis, 1867. Oxford copy; first edition Athens, 1846.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 3, numbered saying 30, separate from the collector’s following notes."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Historical demotic Greek in polytonic spelling",
+    "Traditional metaphor or observation"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/el/eagle-and-flies.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "empty-sack",
+   "kind": "proverb",
+   "title": "Ἄδειο σακκὶ δὲν στέκει",
+   "title_en": "Empty sack",
+   "author": "Traditional; collected by I. Venizelos, identified by the title page as a lawyer",
+   "source": {
+    "url": "https://archive.org/download/paroimiaidmdeis00venigoog/page/n16.jpg",
+    "edition": "I. Venizelos, Παροιμίαι δημώδεις συλλεγεῖσαι καὶ ἑρμηνευθεῖσαι, second edition, Hermoupolis, 1867. Oxford copy; first edition Athens, 1846.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 3, numbered saying 25, separate from the collector’s following notes."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Historical demotic Greek in polytonic spelling",
+    "Traditional metaphor or observation"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/el/empty-sack.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "first-steps",
+   "kind": "proverb",
+   "title": "Ἄμαθος βρακὶ ἐφόρει, κάθε πάτημα τὸ θώρει",
+   "title_en": "First steps",
+   "author": "Traditional; collected by I. Venizelos, identified by the title page as a lawyer",
+   "source": {
+    "url": "https://archive.org/download/paroimiaidmdeis00venigoog/page/n24.jpg",
+    "edition": "I. Venizelos, Παροιμίαι δημώδεις συλλεγεῖσαι καὶ ἑρμηνευθεῖσαι, second edition, Hermoupolis, 1867. Oxford copy; first edition Athens, 1846.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 11, numbered saying 132, separate from the collector’s following notes."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Historical demotic Greek in polytonic spelling",
+    "Traditional metaphor or observation"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/el/first-steps.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "friends-and-faults",
+   "kind": "proverb",
+   "title": "Ἀγάπα τον τὸν φίλον σου μὲ τὸ ἐλάττωμά του",
+   "title_en": "Friends and faults",
+   "author": "Traditional; collected by I. Venizelos, identified by the title page as a lawyer",
+   "source": {
+    "url": "https://archive.org/download/paroimiaidmdeis00venigoog/page/n14.jpg",
+    "edition": "I. Venizelos, Παροιμίαι δημώδεις συλλεγεῖσαι καὶ ἑρμηνευθεῖσαι, second edition, Hermoupolis, 1867. Oxford copy; first edition Athens, 1846.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 1, numbered saying 9, separate from the collector’s following notes."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Historical demotic Greek in polytonic spelling",
+    "Traditional metaphor or observation"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/el/friends-and-faults.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "headless-speech",
+   "kind": "proverb",
+   "title": "Ἀκέφαλος λόγος",
+   "title_en": "Headless speech",
+   "author": "Traditional; collected by I. Venizelos, identified by the title page as a lawyer",
+   "source": {
+    "url": "https://archive.org/download/paroimiaidmdeis00venigoog/page/n17.jpg",
+    "edition": "I. Venizelos, Παροιμίαι δημώδεις συλλεγεῖσαι καὶ ἑρμηνευθεῖσαι, second edition, Hermoupolis, 1867. Oxford copy; first edition Athens, 1846.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 4, numbered saying 39, separate from the collector’s following notes."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Historical demotic Greek in polytonic spelling",
+    "Traditional metaphor or observation"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/el/headless-speech.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "just-the-beginning",
+   "kind": "proverb",
+   "title": "Ἄκρη εἶδες παιδί μου",
+   "title_en": "Just the beginning",
+   "author": "Traditional; collected by I. Venizelos, identified by the title page as a lawyer",
+   "source": {
+    "url": "https://archive.org/download/paroimiaidmdeis00venigoog/page/n18.jpg",
+    "edition": "I. Venizelos, Παροιμίαι δημώδεις συλλεγεῖσαι καὶ ἑρμηνευθεῖσαι, second edition, Hermoupolis, 1867. Oxford copy; first edition Athens, 1846.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 5, numbered saying 51, separate from the collector’s following notes."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Historical demotic Greek in polytonic spelling",
+    "Traditional metaphor or observation"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/el/just-the-beginning.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "lightning-and-thunder",
+   "kind": "proverb",
+   "title": "Ἂν δὲν ἀστράψῃ δὲ βροντᾷ",
+   "title_en": "Lightning and thunder",
+   "author": "Traditional; collected by I. Venizelos, identified by the title page as a lawyer",
+   "source": {
+    "url": "https://archive.org/download/paroimiaidmdeis00venigoog/page/n26.jpg",
+    "edition": "I. Venizelos, Παροιμίαι δημώδεις συλλεγεῖσαι καὶ ἑρμηνευθεῖσαι, second edition, Hermoupolis, 1867. Oxford copy; first edition Athens, 1846.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 13, numbered saying 159, separate from the collector’s following notes."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Historical demotic Greek in polytonic spelling",
+    "Traditional metaphor or observation"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/el/lightning-and-thunder.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "listen-first",
+   "kind": "proverb",
+   "title": "Ἄκουε πολλὰ καὶ λέγε λίγα",
+   "title_en": "Listen first",
+   "author": "Traditional; collected by I. Venizelos, identified by the title page as a lawyer",
+   "source": {
+    "url": "https://archive.org/download/paroimiaidmdeis00venigoog/page/n18.jpg",
+    "edition": "I. Venizelos, Παροιμίαι δημώδεις συλλεγεῖσαι καὶ ἑρμηνευθεῖσαι, second edition, Hermoupolis, 1867. Oxford copy; first edition Athens, 1846.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 5, numbered saying 45, separate from the collector’s following notes."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Historical demotic Greek in polytonic spelling",
+    "Traditional metaphor or observation"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/el/listen-first.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "someone-elses-figs",
+   "kind": "proverb",
+   "title": "Ἄλλος ἔφαγε τὰ σῦκα, κὶ ἄλλος τὰ πληρώνει",
+   "title_en": "Someone elses figs",
+   "author": "Traditional; collected by I. Venizelos, identified by the title page as a lawyer",
+   "source": {
+    "url": "https://archive.org/download/paroimiaidmdeis00venigoog/page/n22.jpg",
+    "edition": "I. Venizelos, Παροιμίαι δημώδεις συλλεγεῖσαι καὶ ἑρμηνευθεῖσαι, second edition, Hermoupolis, 1867. Oxford copy; first edition Athens, 1846.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 9, numbered saying 104, separate from the collector’s following notes."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Historical demotic Greek in polytonic spelling",
+    "Traditional metaphor or observation"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/el/someone-elses-figs.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "spilled-water",
+   "kind": "proverb",
+   "title": "Ἄδικα χύνεται τὸ νερό",
+   "title_en": "Spilled water",
+   "author": "Traditional; collected by I. Venizelos, identified by the title page as a lawyer",
+   "source": {
+    "url": "https://archive.org/download/paroimiaidmdeis00venigoog/page/n16.jpg",
+    "edition": "I. Venizelos, Παροιμίαι δημώδεις συλλεγεῖσαι καὶ ἑρμηνευθεῖσαι, second edition, Hermoupolis, 1867. Oxford copy; first edition Athens, 1846.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 3, numbered saying 28, separate from the collector’s following notes."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Historical demotic Greek in polytonic spelling",
+    "Traditional metaphor or observation"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/el/spilled-water.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "summer-and-winter",
+   "kind": "proverb",
+   "title": "Ἀγκάθι τοῦ καλοκαιριοῦ, μαρούλι τοῦ χειμῶνος",
+   "title_en": "Summer and winter",
+   "author": "Traditional; collected by I. Venizelos, identified by the title page as a lawyer",
+   "source": {
+    "url": "https://archive.org/download/paroimiaidmdeis00venigoog/page/n15.jpg",
+    "edition": "I. Venizelos, Παροιμίαι δημώδεις συλλεγεῖσαι καὶ ἑρμηνευθεῖσαι, second edition, Hermoupolis, 1867. Oxford copy; first edition Athens, 1846.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 2, numbered saying 14, separate from the collector’s following notes."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Historical demotic Greek in polytonic spelling",
+    "Traditional metaphor or observation"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/el/summer-and-winter.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-garment",
+   "kind": "proverb",
+   "title": "Ἄλλος κάμνει τὸ φόρεμα, κὶ ἄλλος τὸ φορεῖ",
+   "title_en": "The garment",
+   "author": "Traditional; collected by I. Venizelos, identified by the title page as a lawyer",
+   "source": {
+    "url": "https://archive.org/download/paroimiaidmdeis00venigoog/page/n22.jpg",
+    "edition": "I. Venizelos, Παροιμίαι δημώδεις συλλεγεῖσαι καὶ ἑρμηνευθεῖσαι, second edition, Hermoupolis, 1867. Oxford copy; first edition Athens, 1846.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 9, numbered saying 110, separate from the collector’s following notes."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Historical demotic Greek in polytonic spelling",
+    "Traditional metaphor or observation"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/el/the-garment.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "two-weathers",
+   "kind": "proverb",
+   "title": "Ἂν δὲ μαλώσουν δυὸ καιροὶ, δὲ βρέχει",
+   "title_en": "Two weathers",
+   "author": "Traditional; collected by I. Venizelos, identified by the title page as a lawyer",
+   "source": {
+    "url": "https://archive.org/download/paroimiaidmdeis00venigoog/page/n27.jpg",
+    "edition": "I. Venizelos, Παροιμίαι δημώδεις συλλεγεῖσαι καὶ ἑρμηνευθεῖσαι, second edition, Hermoupolis, 1867. Oxford copy; first edition Athens, 1846.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 14, numbered saying 170, separate from the collector’s following notes."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Historical demotic Greek in polytonic spelling",
+    "Traditional metaphor or observation"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/el/two-weathers.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "white-hair",
+   "kind": "proverb",
+   "title": "Αἱ ἄσπραις τρίχες δὲν κάμνουσιν τὴν γνῶσι",
+   "title_en": "White hair",
+   "author": "Traditional; collected by I. Venizelos, identified by the title page as a lawyer",
+   "source": {
+    "url": "https://archive.org/download/paroimiaidmdeis00venigoog/page/n17.jpg",
+    "edition": "I. Venizelos, Παροιμίαι δημώδεις συλλεγεῖσαι καὶ ἑρμηνευθεῖσαι, second edition, Hermoupolis, 1867. Oxford copy; first edition Athens, 1846.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 4, numbered saying 32, separate from the collector’s following notes."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Historical demotic Greek in polytonic spelling",
+    "Traditional metaphor or observation"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/el/white-hair.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "words-and-sights",
+   "kind": "proverb",
+   "title": "Ἄλλα τὰ λεγόμενα κὶ ἄλλα τὰ βλεπόμενα",
+   "title_en": "Words and sights",
+   "author": "Traditional; collected by I. Venizelos, identified by the title page as a lawyer",
+   "source": {
+    "url": "https://archive.org/download/paroimiaidmdeis00venigoog/page/n19.jpg",
+    "edition": "I. Venizelos, Παροιμίαι δημώδεις συλλεγεῖσαι καὶ ἑρμηνευθεῖσαι, second edition, Hermoupolis, 1867. Oxford copy; first edition Athens, 1846.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 6, numbered saying 69, separate from the collector’s following notes."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Historical demotic Greek in polytonic spelling",
+    "Traditional metaphor or observation"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/el/words-and-sights.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  }
+ ]
+}

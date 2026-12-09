@@ -1,0 +1,364 @@
+{
+ "_doc": "Edition-checked Rhymes & tales texts. See content/rhymes/ for the original, gloss, rights basis, and suitability.",
+ "lang": "en",
+ "items": [
+  {
+   "id": "a-sieve",
+   "kind": "riddle",
+   "title": "A Sieve",
+   "title_en": "A Sieve",
+   "author": "Traditional; collected in the cited edition",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/10607/pg10607.txt",
+    "edition": "The Real Mother Goose, 1916. Traditional nursery texts; illustrations credited to Blanche Fisher Wright. Text only.",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at A SIEVE; Gutenberg UTF-8 text heading at line 2594; incipit: A riddle, a riddle, as I suppose,"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "riddle"
+   ],
+   "note_en": "Riddle. Read the exact text and literal gloss in content/rhymes/en/a-sieve.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "a-walnut",
+   "kind": "riddle",
+   "title": "A Walnut",
+   "title_en": "A Walnut",
+   "author": "Traditional; collected in the cited edition",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/10607/pg10607.txt",
+    "edition": "The Real Mother Goose, 1916. Traditional nursery texts; illustrations credited to Blanche Fisher Wright. Text only.",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at A WALNUT; Gutenberg UTF-8 text heading at line 2512; incipit: As soft as silk, as white as milk,"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "riddle"
+   ],
+   "note_en": "Riddle. Read the exact text and literal gloss in content/rhymes/en/a-walnut.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "daffodils",
+   "kind": "nursery_rhyme",
+   "title": "Daffodils",
+   "title_en": "Daffodils",
+   "author": "Traditional; collected in the cited edition",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/10607/pg10607.txt",
+    "edition": "The Real Mother Goose, 1916. Traditional nursery texts; illustrations credited to Blanche Fisher Wright. Text only.",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at DAFFODILS; Gutenberg UTF-8 text heading at line 1771; incipit: Daffy-down-dilly has come to town"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [],
+   "note_en": "Nursery rhyme. Read the exact text and literal gloss in content/rhymes/en/daffodils.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "lengthening-days",
+   "kind": "nursery_rhyme",
+   "title": "Lengthening Days",
+   "title_en": "Lengthening Days",
+   "author": "Traditional; collected in the cited edition",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/10607/pg10607.txt",
+    "edition": "The Real Mother Goose, 1916. Traditional nursery texts; illustrations credited to Blanche Fisher Wright. Text only.",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at LENGTHENING DAYS; Gutenberg UTF-8 text heading at line 1486; incipit: As the days grow longer"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [],
+   "note_en": "Nursery rhyme. Read the exact text and literal gloss in content/rhymes/en/lengthening-days.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "my-kitten",
+   "kind": "nursery_rhyme",
+   "title": "My Kitten",
+   "title_en": "My Kitten",
+   "author": "Traditional; collected in the cited edition",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/10607/pg10607.txt",
+    "edition": "The Real Mother Goose, 1916. Traditional nursery texts; illustrations credited to Blanche Fisher Wright. Text only.",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at MY KITTEN; Gutenberg UTF-8 text heading at line 1937; incipit: Hey, my kitten, my kitten,"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [],
+   "note_en": "Nursery rhyme. Read the exact text and literal gloss in content/rhymes/en/my-kitten.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "rain",
+   "kind": "nursery_rhyme",
+   "title": "Rain",
+   "title_en": "Rain",
+   "author": "Traditional; collected in the cited edition",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/10607/pg10607.txt",
+    "edition": "The Real Mother Goose, 1916. Traditional nursery texts; illustrations credited to Blanche Fisher Wright. Text only.",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at RAIN; Gutenberg UTF-8 text heading at line 719; incipit: Rain, rain, go away,"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [],
+   "note_en": "Nursery rhyme. Read the exact text and literal gloss in content/rhymes/en/rain.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-black-hen",
+   "kind": "nursery_rhyme",
+   "title": "The Black Hen",
+   "title_en": "The Black Hen",
+   "author": "Traditional; collected in the cited edition",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/10607/pg10607.txt",
+    "edition": "The Real Mother Goose, 1916. Traditional nursery texts; illustrations credited to Blanche Fisher Wright. Text only.",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at THE BLACK HEN; Gutenberg UTF-8 text heading at line 1492; incipit: Hickety, pickety, my black hen,"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [],
+   "note_en": "Nursery rhyme. Read the exact text and literal gloss in content/rhymes/en/the-black-hen.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-cat-and-the-fiddle",
+   "kind": "nursery_rhyme",
+   "title": "The Cat And The Fiddle",
+   "title_en": "The Cat And The Fiddle",
+   "author": "Traditional; collected in the cited edition",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/10607/pg10607.txt",
+    "edition": "The Real Mother Goose, 1916. Traditional nursery texts; illustrations credited to Blanche Fisher Wright. Text only.",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at THE CAT AND THE FIDDLE; Gutenberg UTF-8 text heading at line 2116; incipit: Hey, diddle, diddle!"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [],
+   "note_en": "Nursery rhyme. Read the exact text and literal gloss in content/rhymes/en/the-cat-and-the-fiddle.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-clock",
+   "kind": "nursery_rhyme",
+   "title": "The Clock",
+   "title_en": "The Clock",
+   "author": "Traditional; collected in the cited edition",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/10607/pg10607.txt",
+    "edition": "The Real Mother Goose, 1916. Traditional nursery texts; illustrations credited to Blanche Fisher Wright. Text only.",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at THE CLOCK; Gutenberg UTF-8 text heading at line 726; incipit: There's a neat little clock,--"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [],
+   "note_en": "Nursery rhyme. Read the exact text and literal gloss in content/rhymes/en/the-clock.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-lost-shoe",
+   "kind": "nursery_rhyme",
+   "title": "The Lost Shoe",
+   "title_en": "The Lost Shoe",
+   "author": "Traditional; collected in the cited edition",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/10607/pg10607.txt",
+    "edition": "The Real Mother Goose, 1916. Traditional nursery texts; illustrations credited to Blanche Fisher Wright. Text only.",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at THE LOST SHOE; Gutenberg UTF-8 text heading at line 3937; incipit: Doodle doodle doo,"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [],
+   "note_en": "Nursery rhyme. Read the exact text and literal gloss in content/rhymes/en/the-lost-shoe.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-mist",
+   "kind": "riddle",
+   "title": "The Mist",
+   "title_en": "The Mist",
+   "author": "Traditional; collected in the cited edition",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/10607/pg10607.txt",
+    "edition": "The Real Mother Goose, 1916. Traditional nursery texts; illustrations credited to Blanche Fisher Wright. Text only.",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at THE MIST; Gutenberg UTF-8 text heading at line 1500; incipit: A hill full, a hole full,"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "riddle"
+   ],
+   "note_en": "Riddle. Read the exact text and literal gloss in content/rhymes/en/the-mist.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-mouse-and-the-clock",
+   "kind": "nursery_rhyme",
+   "title": "The Mouse And The Clock",
+   "title_en": "The Mouse And The Clock",
+   "author": "Traditional; collected in the cited edition",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/10607/pg10607.txt",
+    "edition": "The Real Mother Goose, 1916. Traditional nursery texts; illustrations credited to Blanche Fisher Wright. Text only.",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at THE MOUSE AND THE CLOCK; Gutenberg UTF-8 text heading at line 4113; incipit: Hickory, dickory, dock!"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [],
+   "note_en": "Nursery rhyme. Read the exact text and literal gloss in content/rhymes/en/the-mouse-and-the-clock.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "to-market",
+   "kind": "nursery_rhyme",
+   "title": "To Market",
+   "title_en": "To Market",
+   "author": "Traditional; collected in the cited edition",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/10607/pg10607.txt",
+    "edition": "The Real Mother Goose, 1916. Traditional nursery texts; illustrations credited to Blanche Fisher Wright. Text only.",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at TO MARKET; Gutenberg UTF-8 text heading at line 969; incipit: To market, to market, to buy a fat pig."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [],
+   "note_en": "Nursery rhyme. Read the exact text and literal gloss in content/rhymes/en/to-market.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "two-birds",
+   "kind": "nursery_rhyme",
+   "title": "Two Birds",
+   "title_en": "Two Birds",
+   "author": "Traditional; collected in the cited edition",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/10607/pg10607.txt",
+    "edition": "The Real Mother Goose, 1916. Traditional nursery texts; illustrations credited to Blanche Fisher Wright. Text only.",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at TWO BIRDS; Gutenberg UTF-8 text heading at line 1045; incipit: There were two birds sat on a stone,"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [],
+   "note_en": "Nursery rhyme. Read the exact text and literal gloss in content/rhymes/en/two-birds.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "two-pigeons",
+   "kind": "nursery_rhyme",
+   "title": "Two Pigeons",
+   "title_en": "Two Pigeons",
+   "author": "Traditional; collected in the cited edition",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/10607/pg10607.txt",
+    "edition": "The Real Mother Goose, 1916. Traditional nursery texts; illustrations credited to Blanche Fisher Wright. Text only.",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at TWO PIGEONS; Gutenberg UTF-8 text heading at line 1991; incipit: I had two pigeons bright and gay,"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [],
+   "note_en": "Nursery rhyme. Read the exact text and literal gloss in content/rhymes/en/two-pigeons.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "winter",
+   "kind": "nursery_rhyme",
+   "title": "Winter",
+   "title_en": "Winter",
+   "author": "Traditional; collected in the cited edition",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/10607/pg10607.txt",
+    "edition": "The Real Mother Goose, 1916. Traditional nursery texts; illustrations credited to Blanche Fisher Wright. Text only.",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at WINTER; Gutenberg UTF-8 text heading at line 739; incipit: Cold and raw the north wind doth blow,"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [],
+   "note_en": "Nursery rhyme. Read the exact text and literal gloss in content/rhymes/en/winter.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  }
+ ]
+}

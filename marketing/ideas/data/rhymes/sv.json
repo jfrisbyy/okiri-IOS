@@ -1,0 +1,366 @@
+{
+ "_doc": "Edition-checked Rhymes & tales texts. See content/rhymes/ for the original, gloss, rights basis, and suitability.",
+ "lang": "sv",
+ "items": [
+  {
+   "id": "ordsprak-11-16",
+   "kind": "proverb",
+   "title": "Dagen kommer väl, om också inte tuppen gal.",
+   "title_en": "Day comes even if the rooster does not crow.",
+   "author": "Traditional; unnamed 1865 collection",
+   "source": {
+    "url": "https://runeberg.org/dsordspr/0017.html",
+    "edition": "Den svenska ordspråksboken innehållande 3160 ordspråk, Stockholm, 1865",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 11. Project Runeberg scan 0017. Publication and the absence of a named author are corroborated by the Swedish national catalogue."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Swedish spelling"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/sv/ordsprak-11-16.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "ordsprak-11-2",
+   "kind": "proverb",
+   "title": "Bättre två gånger fråga, än fara en gång vill.",
+   "title_en": "Better to ask twice than to lose your way once.",
+   "author": "Traditional; unnamed 1865 collection",
+   "source": {
+    "url": "https://runeberg.org/dsordspr/0017.html",
+    "edition": "Den svenska ordspråksboken innehållande 3160 ordspråk, Stockholm, 1865",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 11. Project Runeberg scan 0017. Publication and the absence of a named author are corroborated by the Swedish national catalogue."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Swedish spelling"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/sv/ordsprak-11-2.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "ordsprak-11-3",
+   "kind": "proverb",
+   "title": "Bättre två gånger mätet, än en gång förgätet.",
+   "title_en": "Better measured twice than forgotten once.",
+   "author": "Traditional; unnamed 1865 collection",
+   "source": {
+    "url": "https://runeberg.org/dsordspr/0017.html",
+    "edition": "Den svenska ordspråksboken innehållande 3160 ordspråk, Stockholm, 1865",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 11. Project Runeberg scan 0017. Publication and the absence of a named author are corroborated by the Swedish national catalogue."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Swedish spelling"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/sv/ordsprak-11-3.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "ordsprak-11-8",
+   "kind": "proverb",
+   "title": "Bättre vända om i tid, än att gå vilse.",
+   "title_en": "Better to turn back in time than to lose your way.",
+   "author": "Traditional; unnamed 1865 collection",
+   "source": {
+    "url": "https://runeberg.org/dsordspr/0017.html",
+    "edition": "Den svenska ordspråksboken innehållande 3160 ordspråk, Stockholm, 1865",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 11. Project Runeberg scan 0017. Publication and the absence of a named author are corroborated by the Swedish national catalogue."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Swedish spelling"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/sv/ordsprak-11-8.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "ordsprak-31-11",
+   "kind": "proverb",
+   "title": "En klar morgon gör ofta en mulen dag.",
+   "title_en": "A clear morning often makes a cloudy day.",
+   "author": "Traditional; unnamed 1865 collection",
+   "source": {
+    "url": "https://runeberg.org/dsordspr/0037.html",
+    "edition": "Den svenska ordspråksboken innehållande 3160 ordspråk, Stockholm, 1865",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 31. Project Runeberg scan 0037. Publication and the absence of a named author are corroborated by the Swedish national catalogue."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Swedish spelling"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/sv/ordsprak-31-11.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "ordsprak-31-16",
+   "kind": "proverb",
+   "title": "En liten kan göra mycket, medan en stor vänder sig.",
+   "title_en": "A little one can do a lot while a big one is turning around.",
+   "author": "Traditional; unnamed 1865 collection",
+   "source": {
+    "url": "https://runeberg.org/dsordspr/0037.html",
+    "edition": "Den svenska ordspråksboken innehållande 3160 ordspråk, Stockholm, 1865",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 31. Project Runeberg scan 0037. Publication and the absence of a named author are corroborated by the Swedish national catalogue."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Swedish spelling"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/sv/ordsprak-31-16.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "ordsprak-31-22",
+   "kind": "proverb",
+   "title": "En sjudande gryta stillas med litet kallt vatten.",
+   "title_en": "A boiling pot is quieted with a little cold water.",
+   "author": "Traditional; unnamed 1865 collection",
+   "source": {
+    "url": "https://runeberg.org/dsordspr/0037.html",
+    "edition": "Den svenska ordspråksboken innehållande 3160 ordspråk, Stockholm, 1865",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 31. Project Runeberg scan 0037. Publication and the absence of a named author are corroborated by the Swedish national catalogue."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Swedish spelling"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/sv/ordsprak-31-22.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "ordsprak-35-1",
+   "kind": "proverb",
+   "title": "Frukten brås på stammen.",
+   "title_en": "The fruit takes after the trunk.",
+   "author": "Traditional; unnamed 1865 collection",
+   "source": {
+    "url": "https://runeberg.org/dsordspr/0041.html",
+    "edition": "Den svenska ordspråksboken innehållande 3160 ordspråk, Stockholm, 1865",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 35. Project Runeberg scan 0041. Publication and the absence of a named author are corroborated by the Swedish national catalogue."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Swedish spelling"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/sv/ordsprak-35-1.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "ordsprak-35-21",
+   "kind": "proverb",
+   "title": "Fågeln flyger aldrig så högt, att han ju icke söker sin föda på marken.",
+   "title_en": "The bird never flies so high that it does not seek its food on the ground.",
+   "author": "Traditional; unnamed 1865 collection",
+   "source": {
+    "url": "https://runeberg.org/dsordspr/0041.html",
+    "edition": "Den svenska ordspråksboken innehållande 3160 ordspråk, Stockholm, 1865",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 35. Project Runeberg scan 0041. Publication and the absence of a named author are corroborated by the Swedish national catalogue."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Swedish spelling"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/sv/ordsprak-35-21.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "ordsprak-35-3",
+   "kind": "proverb",
+   "title": "Fråga och lära gör mångens ära.",
+   "title_en": "Asking and learning bring many people credit.",
+   "author": "Traditional; unnamed 1865 collection",
+   "source": {
+    "url": "https://runeberg.org/dsordspr/0041.html",
+    "edition": "Den svenska ordspråksboken innehållande 3160 ordspråk, Stockholm, 1865",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 35. Project Runeberg scan 0041. Publication and the absence of a named author are corroborated by the Swedish national catalogue."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Swedish spelling"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/sv/ordsprak-35-3.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "ordsprak-35-4",
+   "kind": "proverb",
+   "title": "Frågan är fri.",
+   "title_en": "It is free to ask.",
+   "author": "Traditional; unnamed 1865 collection",
+   "source": {
+    "url": "https://runeberg.org/dsordspr/0041.html",
+    "edition": "Den svenska ordspråksboken innehållande 3160 ordspråk, Stockholm, 1865",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 35. Project Runeberg scan 0041. Publication and the absence of a named author are corroborated by the Swedish national catalogue."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Swedish spelling"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/sv/ordsprak-35-4.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "ordsprak-39-16",
+   "kind": "proverb",
+   "title": "Godt lag gör kort dag.",
+   "title_en": "Good company makes a short day.",
+   "author": "Traditional; unnamed 1865 collection",
+   "source": {
+    "url": "https://runeberg.org/dsordspr/0045.html",
+    "edition": "Den svenska ordspråksboken innehållande 3160 ordspråk, Stockholm, 1865",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 39. Project Runeberg scan 0045. Publication and the absence of a named author are corroborated by the Swedish national catalogue."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Swedish spelling"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/sv/ordsprak-39-16.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "ordsprak-39-26",
+   "kind": "proverb",
+   "title": "Grunda bäckar göra mycket buller af sig.",
+   "title_en": "Shallow streams make a great deal of noise.",
+   "author": "Traditional; unnamed 1865 collection",
+   "source": {
+    "url": "https://runeberg.org/dsordspr/0045.html",
+    "edition": "Den svenska ordspråksboken innehållande 3160 ordspråk, Stockholm, 1865",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 39. Project Runeberg scan 0045. Publication and the absence of a named author are corroborated by the Swedish national catalogue."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Swedish spelling"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/sv/ordsprak-39-26.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "ordsprak-39-4",
+   "kind": "proverb",
+   "title": "Goda verktyg göra arbetet lätt.",
+   "title_en": "Good tools make the work easy.",
+   "author": "Traditional; unnamed 1865 collection",
+   "source": {
+    "url": "https://runeberg.org/dsordspr/0045.html",
+    "edition": "Den svenska ordspråksboken innehållande 3160 ordspråk, Stockholm, 1865",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 39. Project Runeberg scan 0045. Publication and the absence of a named author are corroborated by the Swedish national catalogue."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Swedish spelling"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/sv/ordsprak-39-4.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "ordsprak-39-7",
+   "kind": "proverb",
+   "title": "Goda vänner är rikedom nog.",
+   "title_en": "Good friends are wealth enough.",
+   "author": "Traditional; unnamed 1865 collection",
+   "source": {
+    "url": "https://runeberg.org/dsordspr/0045.html",
+    "edition": "Den svenska ordspråksboken innehållande 3160 ordspråk, Stockholm, 1865",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 39. Project Runeberg scan 0045. Publication and the absence of a named author are corroborated by the Swedish national catalogue."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Swedish spelling"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/sv/ordsprak-39-7.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  }
+ ]
+}

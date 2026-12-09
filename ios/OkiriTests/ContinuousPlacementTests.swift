@@ -349,7 +349,9 @@ struct ContinuousPlacementTests {
         #expect(app.beginContinuousLessonAttempt(question, previouslyExposed: false, now: now) == nil)
         app.startContinuousPlacement(now: now)
         #expect(app.hasStartedContinuousPlacement)
-        #expect(!app.hasCompletedAssessment)
+        // "Figure it out" places the learner as a declared beginner (never unplaced).
+        #expect(app.hasCompletedAssessment)
+        #expect(!app.needsPlacementChoice)
         #expect(app.continuousPlacementStartingPoint(now: now) == nil)
         #expect(app.beginContinuousLessonAttempt(question, previouslyExposed: true, now: now) == nil)
         var generated = question
@@ -374,7 +376,32 @@ struct ContinuousPlacementTests {
         #expect(app.levelFloor == floor)
         #expect(app.certifiedLevel == certified)
         #expect(app.concept(conceptID)?.isVerifiedMastered == false)
+        #expect(app.hasCompletedAssessment)
+    }
+
+    @Test func figureItOutPlacesTheLearnerAndACommittedStartingPointOnlyRaisesTheLevel() throws {
+        let app = AppStore(persistence: nil)
         #expect(!app.hasCompletedAssessment)
+        app.startContinuousPlacement(now: now)
+        #expect(app.hasCompletedAssessment)
+        #expect(app.hasStartedContinuousPlacement)
+        #expect(app.assessedLevel == .A1)
+        #expect(app.levelFloor == .A1)
+        // Nothing committed yet: the level stays at the declared-beginner floor.
+        #expect(app.commitContinuousStartingPoint(now: now) == nil)
+        #expect(app.assessedLevel == .A1)
+        // Starting again is idempotent and never re-places the learner.
+        app.startContinuousPlacement(now: now)
+        #expect(app.hasCompletedAssessment)
+        #expect(app.assessedLevel == .A1)
+    }
+
+    @Test func aLearnerPlacedByATestGetsNoContinuousLedger() {
+        let app = AppStore(persistence: nil)
+        app.placeAsDeclaredBeginner(now: now)
+        #expect(app.hasCompletedAssessment)
+        app.startContinuousPlacement(now: now)
+        #expect(!app.hasStartedContinuousPlacement)
     }
 
     @Test func aDaySevenRetentionProbeUsesADifferentVariantAndItsOwnResult() throws {

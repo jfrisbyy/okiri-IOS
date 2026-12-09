@@ -39,8 +39,19 @@ extension LearningLoopJourneyTests {
         let early = await page(store, at: due - 1)
         #expect(!early.items.contains { $0.quickCheck?.recall?.gapId == saved.id })
 
+        var rng = LessonRandom(seed: 17)
+        let eligible = store.feedRecallChecks(targets: store.feedProvingTargets(now: due), now: due, rng: &rng)
+        #expect(eligible.contains { $0.quickCheck?.recall?.gapId == saved.id })
         let onTime = await page(store, at: due)
-        let card = try #require(onTime.items.first { $0.quickCheck?.recall?.gapId == saved.id })
+        // Another word already supplied this concept's recall proof. Earlier slots may
+        // serve other needs before the individually scheduled expression wins a slot.
+        for _ in 1..<8 {
+            if onTime.items.contains(where: { $0.quickCheck?.recall?.gapId == saved.id }) { break }
+            await onTime.loadMoreIfNeeded(currentIndex: onTime.items.count - 1, now: due)
+        }
+        let slot = try #require(onTime.items.firstIndex { $0.quickCheck?.recall?.gapId == saved.id })
+        let card = onTime.items[slot]
+        print("LearningLoop same-skill exact due UTC=\(due) first eligible retrieval scroll=\(slot + 1)")
         let prompt = try #require(card.quickCheck?.recall)
         #expect(prompt.practiceOrigin == entry.evidenceOrigin)
         #expect(onTime.answerRecallCheck(card, typed: prompt.answer, now: due) == .correct)

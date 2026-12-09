@@ -70,7 +70,7 @@ struct LearningLoopJourneyTests {
         return gap
     }
 
-    private enum JourneyError: Error { case missingCapture, missingBooking }
+    private enum JourneyError: Error { case missingCapture, missingBooking, missingOffer }
 
     func context(for store: AppStore) -> SpeakJournalContext {
         let owner = store.speakJournalContext
@@ -124,6 +124,23 @@ struct LearningLoopJourneyTests {
         let feed = FeedModel(store: store, sources: catalogue, seed: 17)
         await feed.load(now: date)
         return feed
+    }
+
+    /// Move through the unlocked tail as the feed view does. A media exit may
+    /// recompose the next cards, so resolve each position after the prior exit.
+    private func scroll(_ feed: FeedModel, from date: Date,
+                        until matches: (FeedItem) -> Bool) async throws -> (card: FeedItem, position: Int, at: Date) {
+        for index in 0..<(4 * Tuning.feedPageSize) {
+            let shownAt = date + Double(index * 4)
+            await feed.loadMoreIfNeeded(currentIndex: index, now: shownAt)
+            guard feed.items.indices.contains(index) else { break }
+            let card = feed.items[index]
+            feed.cardDidAppear(card, awaitingFrame: card.kind.isVideo, now: shownAt)
+            if card.kind.isVideo { feed.cardPlaybackBecameUseful(card, now: shownAt) }
+            if matches(card) { return (card, index + 1, shownAt) }
+            feed.cardDidDisappear(card, watchedSeconds: card.kind.isVideo ? 3 : nil, now: shownAt + 3)
+        }
+        throw JourneyError.missingOffer
     }
 
     /// Compare actions and concepts across accounts. The Library assigns its own
@@ -204,19 +221,21 @@ struct LearningLoopJourneyTests {
             #expect(Set(eligibleMedia.map(\.topic)).count >= 3)
             #expect(Set(eligibleMedia.map(\.kind)).count >= 2)
             #expect(store.concept(conceptID)?.proof.isEmpty == true, "preload gives no proof")
+            #expect(!model.items.contains { $0.quickCheck?.recall?.gapId == saved.id })
+            let shown = try await scroll(model, from: beforeRecognition) { $0.quickCheck?.gapId == saved.id }
             if i != 2 {
-                let index = try #require(model.items.firstIndex { $0.quickCheck?.gapId == saved.id })
-                let card = model.items[index]
+                let card = shown.card
                 let check = try #require(card.quickCheck)
-                print("LearningLoop \(names[i]) first meaning check scroll=\(index + 1) reason=\(card.why ?? "unknown") savedDueUTC=\(saved.nextReviewAt)")
-                #expect(index > 0 && model.items[..<index].contains { $0.kind.isContent })
+                print("LearningLoop \(names[i]) first meaning check scroll=\(shown.position) reason=\(card.why ?? "unknown") savedDueUTC=\(saved.nextReviewAt)")
+                #expect(shown.position > 1 && model.items.prefix(shown.position - 1).contains { $0.kind.isContent })
                 #expect(check.conceptId == conceptID && !check.isRecall)
                 let choice = try #require(check.options.firstIndex(of: "Hello"))
-                #expect(model.answerQuickCheck(card, optionIndex: choice, now: beforeRecognition) == true)
+                #expect(model.answerQuickCheck(card, optionIndex: choice, now: shown.at) == true)
                 #expect(store.concept(conceptID)?.proof.recognitionDays == [store.dayKey(start)])
                 #expect(store.concept(conceptID)?.proof.productiveDays.isEmpty == true)
                 #expect(store.gaps.first { $0.id == saved.id }?.nextReviewAt == saved.nextReviewAt)
             }
+            model.cardDidDisappear(shown.card, now: shown.at + 1)
             store.save(pushToCloud: false)
             store.flush()
         }
@@ -243,35 +262,36 @@ struct LearningLoopJourneyTests {
                     #expect(store.concept(conceptID)?.proof.isEmpty == true)
                 } else {
                     #expect(store.concept(conceptID)?.proof.recognitionDays == [store.dayKey(start)])
-                    let generic = try #require(model.items.first { $0.quickCheck?.recall?.conceptId == conceptID })
-                    #expect(generic.quickCheck?.recall?.gapId == "greetings-politeness.2")
-                    #expect(generic.quickCheck?.recall?.practiceOrigin == nil)
+                    let generic = try await scroll(model, from: dayTwo) { $0.quickCheck?.recall?.conceptId == conceptID }
+                    #expect(generic.card.quickCheck?.recall?.gapId == "greetings-politeness.2")
+                    #expect(generic.card.quickCheck?.recall?.practiceOrigin == nil)
+                    print("LearningLoop recognition-only first authored recall scroll=\(generic.position)")
                 }
                 continue
             }
-            let index = try #require(positions.first)
-            let card = model.items[index]
+            let shown = try await scroll(model, from: dayTwo) { $0.quickCheck?.recall?.gapId == savedIDs[i] }
+            let card = shown.card
             let prompt = try #require(card.quickCheck?.recall)
-            print("LearningLoop \(names[i]) first due recall scroll=\(index + 1) reason=\(card.why ?? "unknown") event=\(prompt.practiceOrigin?.eventId ?? "missing")")
-            #expect(index > 0 && card.proving?.requirement == .recall)
+            print("LearningLoop \(names[i]) first due recall scroll=\(shown.position) reason=\(card.why ?? "unknown") event=\(prompt.practiceOrigin?.eventId ?? "missing")")
+            #expect(shown.position > 1 && card.proving?.requirement == .recall)
             #expect(prompt.gapId == savedIDs[i])
             #expect(prompt.practiceOrigin?.eventId == keys[i].sessionID)
             #expect(prompt.practiceOrigin?.dayKey == store.dayKey(journalAt))
             #expect(store.feedConceptTargets(now: dayTwo)[conceptID]?.servableEvidence.contains(.recall) == true)
             let before = try #require(store.gaps.first { $0.id == prompt.gapId })
-            model.cardDidAppear(card, now: dayTwo)
             if i == 0 {
-                model.cardDidDisappear(card, now: dayTwo + 0.5)
+                model.cardDidDisappear(card, now: shown.at + 0.5)
                 #expect(store.concept(conceptID)?.proof.recallDays.isEmpty == true)
                 #expect(store.gaps.first { $0.id == before.id }?.nextReviewAt == before.nextReviewAt)
             } else {
-                #expect(model.answerRecallCheck(card, typed: "bonjour", now: dayTwo) == .correct)
-                #expect(model.answerRecallCheck(card, typed: "bonjour", now: dayTwo) == nil)
+                #expect(model.answerRecallCheck(card, typed: "bonjour", now: shown.at) == .correct)
+                #expect(model.answerRecallCheck(card, typed: "bonjour", now: shown.at) == nil)
                 let after = try #require(store.gaps.first { $0.id == before.id })
                 #expect(after.reviewCount == before.reviewCount + 1)
                 #expect(after.nextReviewAt > dayTwo)
                 #expect(store.concept(conceptID)?.proof.recallDays == [store.dayKey(dayTwo)])
                 #expect(store.concept(conceptID)?.proof.productiveDays == [store.dayKey(dayTwo)])
+                model.cardDidDisappear(card, now: shown.at + 0.5)
                 nextDue = after.nextReviewAt
                 print("LearningLoop loop-b reviewCount=\(after.reviewCount) nextDueUTC=\(after.nextReviewAt)")
             }
@@ -283,15 +303,17 @@ struct LearningLoopJourneyTests {
         print("LearningLoop day2 vs recognition-only first divergent scroll=\(matched.offset + 1) assisted=\(matched.element.0) matchedControl=\(matched.element.1)")
 
         let due = try #require(nextDue)
+        let dayThree = try #require(utc.date(byAdding: .day, value: 1, to: dayTwo))
+        #expect(dayThree < due)
         var afterOffers: [[(position: Int, action: String)]] = []
         for (i, disk) in disks.enumerated() {
             let store = try open(disk, content: content)
-            let model = await page(store, at: dayTwo + 60)
+            let model = await page(store, at: dayThree)
             let trace = actions(model)
             afterOffers.append(model.items.enumerated().compactMap { index, item in
                 FeedFlow.isLearning(item) ? (index + 1, trace[index]) : nil
             })
-            let stillOwed = store.feedConceptTargets(now: dayTwo + 60)[conceptID]?.servableEvidence.contains(.recall) == true
+            let stillOwed = store.feedConceptTargets(now: dayThree)[conceptID]?.servableEvidence.contains(.recall) == true
             #expect(stillOwed == (i == 0 || i == 3))
             #expect(model.items.contains { $0.quickCheck?.recall?.practiceOrigin != nil } == (i == 0))
             if i == 1 {

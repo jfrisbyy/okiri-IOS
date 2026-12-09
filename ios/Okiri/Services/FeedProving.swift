@@ -233,7 +233,7 @@ extension AppStore {
         let receipts = activePackSpeakReceipts.filter { $0.origin.occurredAt <= now }
         var retrieved: [String: Date] = [:]
         for receipt in receipts {
-            for link in receipt.independentLibraryMatches {
+            for link in receipt.independentLibraryMatches where eligibleJournalCard(for: link) != nil {
                 let at = receipt.origin.occurredAt
                 retrieved[link.gapID] = max(retrieved[link.gapID] ?? at, at)
             }

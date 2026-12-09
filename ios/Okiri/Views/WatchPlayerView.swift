@@ -1471,7 +1471,7 @@ private struct PlayerButtons: View {
 private struct FloatingSubtitle: View {
     let text: String
     let savedKeys: Set<String>
-    var fontSize: CGFloat = PlayerLayout.landscapeLineSize
+    var fontSize: CGFloat = 30
     var lookupEnabled: Bool = true
     let onWordTap: (String) -> Void
 

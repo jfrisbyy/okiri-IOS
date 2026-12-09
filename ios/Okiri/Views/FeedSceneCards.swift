@@ -4,11 +4,12 @@
 //
 //  The Talk and Text cards of For you (docs/redesign-pass3-notes.md, "Talk and
 //  Text cards in For you"):
-//   • Talk: a short situation, the character's opening line, and "Answer out
-//     loud". The learner's spoken reply is transcribed and sent; the
-//     character's lines are spoken.
+//   • Talk: an incoming call. Picked up, the call runs inside the post
+//     (`FeedInlineTalkCall`, ConverseView.swift); scrolling away ends it the
+//     way the full-screen call's leave does, and the post shows what it saved.
 //   • Text: an incoming message thread. The learner replies with a suggested
-//     reply or by typing, and the thread continues.
+//     reply or by typing, and the thread continues. Some posts open on a
+//     scenario quote card (`FeedTextSceneOpening`) until the scene starts.
 //
 //  Cards only draw `FeedSceneState` and call `FeedSceneController`
 //  (`Services/FeedScenes.swift`), which judges every reply, books the evidence

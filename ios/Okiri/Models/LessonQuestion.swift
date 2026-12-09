@@ -79,6 +79,19 @@ nonisolated enum FrenchAccentKeys {
 
 // MARK: - Question
 
+/// Approved per-item data supplied by the script exercise. Aliases belong only
+/// to this item and are used only when its target is active.
+nonisolated struct LessonScriptExercise: Sendable {
+    enum Tiles: Sendable {
+        case letters([String])
+        case morphemes([String])
+    }
+
+    let targetCode: String
+    var tiles: Tiles?
+    var transliterations: [String] = []
+}
+
 nonisolated struct LessonQuestion: Identifiable {
     /// Kept for source compatibility with the existing view (`LessonQuestion.Kind`).
     typealias Kind = QuestionKind
@@ -118,6 +131,7 @@ nonisolated struct LessonQuestion: Identifiable {
     /// fill-blank, the content note otherwise.
     var explanation: String? = nil
     var source: QuestionSource = .local
+    var scriptExercise: LessonScriptExercise? = nil
 
     var conceptId: String? { gap.conceptId }
     var level: QuestionLevel { kind.level }

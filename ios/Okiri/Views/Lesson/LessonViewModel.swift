@@ -27,10 +27,9 @@ final class LessonViewModel {
     // MARK: Per-question UI state (reset when a question loads)
 
     var selectedOption: String? = nil
-    var textAnswer = ""
-    /// The typed field's cursor / selection, so an accent key inserts where the
-    /// learner is typing rather than at the end (UX-21).
-    var textSelection: TextSelection? = nil
+    private(set) var textAnswer = ""
+    private(set) var hasMarkedAnswerText = false
+    @ObservationIgnored weak var answerTextField: UITextField?
     private(set) var arranged: [String] = []
     /// The match round's right column, shuffled ONCE when the round loads (C4).
     private(set) var matchRights: [GapItem] = []
@@ -121,7 +120,8 @@ final class LessonViewModel {
         guard let q = current, !revealed, !session.isOver else { return false }
         switch q.kind {
         case .multipleChoice, .trueFalse: return selectedOption != nil
-        case .fillBlank, .translation: return !textAnswer.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        case .fillBlank, .translation:
+            return !hasMarkedAnswerText && !textAnswer.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
         case .arrange: return arranged.count == q.correctOrder.count
         case .match: return false
         }
@@ -225,7 +225,8 @@ final class LessonViewModel {
     private func loadQuestion() {
         selectedOption = nil
         textAnswer = ""
-        textSelection = nil
+        hasMarkedAnswerText = false
+        answerTextField = nil
         arranged = []
         matchSelectedLeft = nil
         matchWrongRight = nil
@@ -249,16 +250,20 @@ final class LessonViewModel {
         selectedOption = option
     }
 
-    /// An accent key (UX-21): type the letter at the cursor, over any selected
-    /// text, and leave the cursor just after it.
-    func insertAccent(_ key: String) {
-        guard !revealed, let q = current, q.kind.isTyped else { return }
-        var range: Range<String.Index>? = nil
-        if let selection = textSelection, case .selection(let r) = selection.indices { range = r }
-        let result = FrenchAccentKeys.insert(key, into: textAnswer, replacing: range)
-        textAnswer = result.text
-        let offset = min(result.cursorOffset, textAnswer.count)
-        textSelection = TextSelection(insertionPoint: textAnswer.index(textAnswer.startIndex, offsetBy: offset))
+    func readAnswerField(_ field: UITextField, for questionID: UUID) {
+        guard !revealed, answerTextField === field, current?.id == questionID else { return }
+        hasMarkedAnswerText = field.markedTextRange != nil
+        if !hasMarkedAnswerText { textAnswer = field.text ?? "" }
+    }
+
+    /// Both letter keys and authored tiles insert at the native cursor. A tap
+    /// during IME composition leaves the candidate and its selection alone.
+    func insertAnswerText(_ text: String, for questionID: UUID) {
+        guard !revealed, current?.id == questionID, let field = answerTextField,
+              field.markedTextRange == nil else { return }
+        field.becomeFirstResponder()
+        field.insertText(text)
+        readAnswerField(field, for: questionID)
         Haptics.tap()
     }
 
@@ -283,13 +288,21 @@ final class LessonViewModel {
     }
 
     func check(store: AppStore) {
-        guard let q = current, canSubmit else { return }
+        guard let q = current else { return }
+        if q.kind.isTyped {
+            guard let field = answerTextField else { return }
+            readAnswerField(field, for: q.id)
+            guard canSubmit, let outcome = session.submitTyped(textAnswer, hasMarkedText: field.markedTextRange != nil,
+                                                                target: store.currentTargetLanguage) else { return }
+            apply(outcome, store: store)
+            return
+        }
+        guard canSubmit else { return }
         let answer: LessonAnswer
         switch q.kind {
         case .multipleChoice, .trueFalse: answer = .option(selectedOption ?? "")
-        case .fillBlank, .translation: answer = .typed(textAnswer)
         case .arrange: answer = .arranged(arranged)
-        case .match: return
+        case .match, .fillBlank, .translation: return
         }
         guard let outcome = session.submit(answer) else { return }
         apply(outcome, store: store)
@@ -297,6 +310,10 @@ final class LessonViewModel {
 
     /// "Show me" (C12): the answer is shown and a miss is recorded — never an error-log entry.
     func reveal(store: AppStore) {
+        if let q = current, q.kind.isTyped {
+            guard answerTextField?.markedTextRange == nil,
+                  GraderLanguageRules.targetCode(forGap: q.gap) == store.currentTargetLanguage.code else { return }
+        }
         guard let outcome = session.reveal() else { return }
         apply(outcome, store: store)
     }

@@ -13,6 +13,7 @@
 //
 
 import SwiftUI
+import UIKit
 
 struct LessonQuestionBody: View {
     let model: LessonViewModel
@@ -174,10 +175,14 @@ struct LessonOptionRow: View {
 // MARK: - Typed answers (C22)
 
 struct LessonTypedAnswer: View {
-    @Bindable var model: LessonViewModel
+    let model: LessonViewModel
     let question: LessonQuestion
     @Environment(AppStore.self) private var store
-    @FocusState private var typing: Bool
+    @State private var typing = false
+
+    private var target: TargetLanguageConfig { store.currentTargetLanguage }
+    private var rules: GraderLanguageRules { .rules(for: target) }
+    private var isActiveTarget: Bool { GraderLanguageRules.targetCode(forGap: question.gap) == target.code }
 
     /// The field's state: plain while typing, green or red once checked.
     private var fieldState: LessonOptionState {
@@ -186,60 +191,73 @@ struct LessonTypedAnswer: View {
     }
 
     private var placeholder: String {
-        question.kind == .fillBlank ? "The missing word" : "Type it in French"
+        question.kind == .fillBlank ? "The missing word" : "Type it in \(target.displayName)"
+    }
+
+    private var accessibilityLabel: String {
+        question.kind == .fillBlank ? "Missing word" : "\(target.displayName) translation"
     }
 
     var body: some View {
         VStack(alignment: .leading, spacing: Space.md) {
             field
-            if !model.revealed {
-                accentKeys
+            if !model.revealed && isActiveTarget {
+                inputKeys
+                if !model.hasMarkedAnswerText,
+                   let native = GraderLanguageRules.transliteratedAnswer(model.textAnswer, for: question, target: target) {
+                    Text(native)
+                        .foregroundStyle(Theme.text)
+                    if question.conceptId?.hasPrefix("script-") == true {
+                        Text("Enter the answer in \(target.displayName) script to check spelling.")
+                            .foregroundStyle(Theme.textSecondary)
+                    }
+                }
             }
             if let hint = question.hint, !hint.isEmpty, !model.revealed {
                 LessonTipChip(text: hint)
             }
         }
-        .onAppear { typing = !model.revealed }
-        .onChange(of: model.revealed) { _, revealed in
-            if revealed { typing = false }
-        }
     }
 
     private var field: some View {
-        TextField(placeholder, text: $model.textAnswer, selection: $model.textSelection)
-            .scaledFont(20, weight: .semibold)
-            .foregroundStyle(Theme.text)
-            .tint(Theme.primary)
-            .autocorrectionDisabled()
-            .textInputAutocapitalization(.never)
-            .submitLabel(.done)
-            .focused($typing)
-            .onSubmit {
-                if model.canSubmit { model.check(store: store) }
-            }
-            .disabled(model.revealed)
+        LessonIMEField(model: model, questionID: question.id, placeholder: placeholder,
+                       label: accessibilityLabel, enabled: !model.revealed && isActiveTarget,
+                       onFocus: { typing = $0 }, onSubmit: { model.check(store: store) })
             .padding(.horizontal, Space.lg)
             .padding(.vertical, Space.lg)
             .glassSurface(in: LessonAnswerStyle.rowShape,
                           tint: model.revealed ? LessonAnswerStyle.tint(fieldState) : nil)
             .overlay(LessonAnswerStyle.rowShape.strokeBorder(LessonAnswerStyle.stroke(fieldState), lineWidth: 2))
-            .accessibilityLabel(question.kind == .fillBlank ? "Missing word" : "French translation")
     }
 
-    /// The accent key row (UX-21). Drawn right under the field, so it sits above
-    /// the keyboard while typing; a keyboard toolbar is not used because the lesson
-    /// is a full-screen cover with no navigation stack, where that toolbar is not
-    /// reliably shown. Each key inserts at the cursor and keeps the keyboard up.
-    private var accentKeys: some View {
+    @ViewBuilder
+    private var inputKeys: some View {
+        switch GraderLanguageRules.scriptExercise(for: question, target: target)?.tiles {
+        case .some(.letters(let letters)):
+            keyRow(letters, label: "Letter tiles")
+        case .some(.morphemes(let morphemes)):
+            keyRow(morphemes, label: "Word part tiles")
+        case nil:
+            if rules.scriptComparison == .legacy && !rules.supplementalKeys.isEmpty {
+                keyRow(rules.supplementalKeys, label: "Accented letters")
+            } else if !rules.supplementalKeys.isEmpty {
+                DisclosureGroup("\(target.displayName) letters") {
+                    keyRow(rules.supplementalKeys, label: "Letters")
+                }
+            }
+        }
+    }
+
+    private func keyRow(_ keys: [String], label: String) -> some View {
         FlowLayout(spacing: 6, lineSpacing: 6) {
-            ForEach(FrenchAccentKeys.characters, id: \.self) { key in
+            ForEach(Array(keys.enumerated()), id: \.offset) { _, key in
                 Button {
-                    model.insertAccent(key)
-                    typing = true
+                    model.insertAnswerText(key, for: question.id)
                 } label: {
                     Text(key)
                         .scaledFont(20, weight: .medium)
                         .foregroundStyle(Theme.text)
+                        .padding(.horizontal, Space.sm)
                         .frame(minWidth: Theme.minimumHitTarget, minHeight: Theme.minimumHitTarget)
                         .background(LessonLayout.panelFill, in: Capsule())
                         .overlay(Capsule().strokeBorder(Theme.border, lineWidth: 1))
@@ -247,11 +265,99 @@ struct LessonTypedAnswer: View {
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(key)
-                .accessibilityHint("Types this letter at the cursor")
+                .accessibilityHint("Inserts this at the cursor")
             }
         }
+        .disabled(model.hasMarkedAnswerText)
         .accessibilityElement(children: .contain)
-        .accessibilityLabel("Accented letters")
+        .accessibilityLabel(label)
+    }
+}
+
+/// Uses the system field's live marked-text range, which SwiftUI's text
+/// binding does not expose. Only committed text is copied out to the lesson.
+private struct LessonIMEField: UIViewRepresentable {
+    let model: LessonViewModel
+    let questionID: UUID
+    let placeholder: String
+    let label: String
+    let enabled: Bool
+    let onFocus: (Bool) -> Void
+    let onSubmit: () -> Void
+
+    func makeUIView(context: Context) -> AutoFocusField {
+        let field = AutoFocusField()
+        field.delegate = context.coordinator
+        field.addTarget(context.coordinator, action: #selector(Coordinator.textChanged(_:)), for: .editingChanged)
+        field.font = UIFontMetrics(forTextStyle: .body).scaledFont(for: .systemFont(ofSize: 20, weight: .semibold))
+        field.adjustsFontForContentSizeCategory = true
+        field.autocorrectionType = .no
+        field.autocapitalizationType = .none
+        field.returnKeyType = .done
+        field.isEnabled = enabled
+        if model.current?.id == questionID { model.answerTextField = field }
+        return field
+    }
+
+    func updateUIView(_ field: AutoFocusField, context: Context) {
+        context.coordinator.parent = self
+        field.placeholder = placeholder
+        field.accessibilityLabel = label
+        field.textColor = UIColor(Theme.text)
+        field.tintColor = UIColor(Theme.primary)
+        field.isEnabled = enabled
+        if !enabled && field.isFirstResponder {
+            Task { @MainActor in
+                if !field.isEnabled { field.resignFirstResponder() }
+            }
+        }
+    }
+
+    func sizeThatFits(_ proposal: ProposedViewSize, uiView: AutoFocusField, context: Context) -> CGSize? {
+        guard let width = proposal.width else { return nil }
+        return CGSize(width: width, height: max(24, uiView.intrinsicContentSize.height))
+    }
+
+    func makeCoordinator() -> Coordinator { Coordinator(parent: self) }
+
+    final class AutoFocusField: UITextField {
+        private var attemptedInitialFocus = false
+
+        override func didMoveToWindow() {
+            super.didMoveToWindow()
+            guard window != nil, !attemptedInitialFocus else { return }
+            attemptedInitialFocus = true
+            Task { @MainActor in
+                if self.window != nil && self.isEnabled { self.becomeFirstResponder() }
+            }
+        }
+    }
+
+    final class Coordinator: NSObject, UITextFieldDelegate {
+        var parent: LessonIMEField
+
+        init(parent: LessonIMEField) { self.parent = parent }
+
+        @objc func textChanged(_ field: UITextField) {
+            parent.model.readAnswerField(field, for: parent.questionID)
+        }
+
+        func textFieldDidChangeSelection(_ textField: UITextField) { textChanged(textField) }
+
+        func textFieldDidBeginEditing(_ textField: UITextField) { parent.onFocus(true) }
+
+        func textFieldDidEndEditing(_ textField: UITextField) {
+            textChanged(textField)
+            Task { @MainActor in
+                if !textField.isFirstResponder { self.parent.onFocus(false) }
+            }
+        }
+
+        func textFieldShouldReturn(_ textField: UITextField) -> Bool {
+            guard textField.markedTextRange == nil, parent.model.current?.id == parent.questionID else { return false }
+            parent.onSubmit()
+            return false
+        }
     }
 }
 

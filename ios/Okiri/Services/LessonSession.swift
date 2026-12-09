@@ -400,6 +400,26 @@ nonisolated struct LessonSession {
         return resolve(q, correct: graded.correct, verdict: graded.verdict, given: graded.given, revealed: false)
     }
 
+    /// Both Check and keyboard Done enter here. The field reports live IME
+    /// composition, and a stale question cannot write to a different target.
+    mutating func submitTyped(_ text: String, hasMarkedText: Bool,
+                              target: TargetLanguageConfig) -> LessonAnswerOutcome? {
+        guard !hasMarkedText, !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+              end == nil, !currentAnswered, let q = current, q.kind.isTyped,
+              GraderLanguageRules.targetCode(forGap: q.gap) == target.code else { return nil }
+        let verdict: AnswerVerdict
+        if let native = GraderLanguageRules.transliteratedAnswer(text, for: q, target: target) {
+            // Transliteration can review the content. A script concept still
+            // needs a native-script answer, so this submission changes no state.
+            guard q.conceptId?.hasPrefix("script-") != true else { return nil }
+            verdict = .closeEnough(expected: native)
+        } else {
+            verdict = AnswerGrader.grade(typed: text, against: q.gap, expected: q.correctAnswer,
+                                         kind: q.kind, rules: .rules(for: target))
+        }
+        return resolve(q, correct: verdict.countsAsCorrect, verdict: verdict, given: text, revealed: false)
+    }
+
     /// "Show me": the answer is shown, the miss is recorded with `firstTry: false`,
     /// nothing is logged as an error (C12).
     mutating func reveal() -> LessonAnswerOutcome? {

@@ -465,10 +465,9 @@ struct PoolFeedTests {
                 "no sample news in the starter set")
     }
 
-    /// With no content at all a guest's first page is the Today card and an honest notice. Mini lessons, quick
-    /// checks and speaking prompts only join between content cards today; composing them alone here is the
-    /// `FeedModel` edit that waits for "R6 landed" (checklist A15b).
-    @Test func aGuestWithNoPoolGetsTodayAndAnHonestNotice() async throws {
+    /// The bundled starter set: with no content at all, a guest's first page is Today and Okiri's own practice
+    /// cards, never a scene or Say-it card (they need a session), with an honest notice.
+    @Test func aGuestWithNoPoolStillGetsOkirisOwnCards() async throws {
         let store = EngineFixtures.store()
         let transport = StubPoolTransport([], fallback: .failed(.network))
         let sources = FeedSources(
@@ -476,7 +475,11 @@ struct PoolFeedTests {
             transcript: { _ in .noCaptions })
         let model = FeedModel(store: store, language: .french, sources: sources, seed: 3)
         await model.load(now: now)
-        #expect(model.items.first?.kind == .today, "kinds: \(model.items.map(\.kind.rawValue))")
+        let kinds = model.items.map(\.kind)
+        #expect(kinds.first == .today && kinds.filter { $0 == .today }.count == 1, "kinds: \(kinds.map(\.rawValue))")
+        #expect(kinds.contains { $0 == .microLesson || $0 == .quickCheck || $0 == .speakPrompt }, "kinds: \(kinds.map(\.rawValue))")
+        #expect(!kinds.contains(.talkScene) && !kinds.contains(.textScene))
+        #expect(!model.items.contains { $0.kind.isContent })
         #expect(model.fallbackNotice == VideoFeedCopy.title(.offline), "never the no-key notice")
     }
 

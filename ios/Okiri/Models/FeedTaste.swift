@@ -748,7 +748,7 @@ nonisolated struct FeedTaste: Codable, Hashable, Sendable {
 
     /// The write rule with lazy decay: the node gets the delta and the impressions,
     /// its parent `feedTasteParentShare` of both; siblings never.
-    private mutating func applyNode(delta: Double, impressions: Double, kind: FeedKind, to id: Int, tree: FeedTopicTree, now: Date) {
+    private mutating func applyNode(delta: Double, impressions: Double, kind: FeedKind? = nil, to id: Int, tree: FeedTopicTree, now: Date) {
         guard tree.contains(id) else { return }
         var writes: [(Int, Double)] = [(id, 1)]
         if let parent = tree.parent(of: id), Tuning.feedTasteParentShare != 0 { writes.append((parent, Tuning.feedTasteParentShare)) }
@@ -791,7 +791,7 @@ nonisolated struct FeedTaste: Codable, Hashable, Sendable {
         }
     }
 
-    private mutating func markNotInterested(nodes: [FeedTopicWeight], creatorKey: String, topic: FeedTopic,
+    private mutating func markNotInterested(nodes: [FeedTopicWeight], creatorKey: String, topic: FeedTopic?,
                                             tree: FeedTopicTree, now: Date) {
         let level2 = nodes.map { t -> Int in
             (tree.depth(of: t.id) ?? 1) >= 3 ? (tree.parent(of: t.id) ?? t.id) : t.id
@@ -878,8 +878,8 @@ nonisolated struct FeedTaste: Codable, Hashable, Sendable {
         }
         let rawNodes = (try? c.decodeIfPresent([String: [Double]].self, forKey: .nodeEvidence)) ?? [:]
         for (k, triple) in rawNodes { if let id = Int(k), let e = evidence(triple) { nodeEvidence[id] = e } }
-        let rawKinds = (try? c.decodeIfPresent([String: [String: Double]].self, forKey: .nodeKinds)) ?? [:]
-        for (k, seen) in rawKinds {
+        let rawNodeKinds = (try? c.decodeIfPresent([String: [String: Double]].self, forKey: .nodeKinds)) ?? [:]
+        for (k, seen) in rawNodeKinds {
             guard let id = Int(k), var e = nodeEvidence[id] else { continue }
             for (raw, w) in seen {
                 if let kind = FeedKind(rawValue: raw), kind.isContent, w.isFinite, w > 0 { e.kinds[kind] = min(w, e.weight) }

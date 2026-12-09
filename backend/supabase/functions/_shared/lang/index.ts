@@ -39,6 +39,8 @@ export function hasOwnPlugin(code: string, plugins: Readonly<Record<string, Lang
 }
 
 const graphemes = new Intl.Segmenter(undefined, { granularity: "grapheme" });
+// In Unicode mode, a valid surrogate pair is matched as one supplementary scalar.
+const unpairedSurrogate = /[\uD800-\uDFFF]/u;
 
 function referenceFields(reference: SourceTextReference): readonly string[] {
   const { targetLanguage, itemId, cueId, textRevision, sourceLanguage } = reference;
@@ -48,7 +50,9 @@ function referenceFields(reference: SourceTextReference): readonly string[] {
 function sameReference(a: SourceTextReference | undefined, b: SourceTextReference): boolean {
   if (!a || typeof a !== "object") return false;
   const fields = referenceFields(b);
-  return referenceFields(a).every((value, index) => typeof value === "string" && value.length > 0 && value === fields[index]);
+  return referenceFields(a).every((value, index) =>
+    typeof value === "string" && value.length > 0 && !unpairedSurrogate.test(value) && value === fields[index]
+  );
 }
 
 function graphemeBoundaries(text: string): Set<number> {
@@ -64,7 +68,7 @@ function isGraphemeSpan(start: number, end: number, boundaries: ReadonlySet<numb
 
 /** Resolves a selection only against its original cue and revision. */
 export function sourceSpanText(cue: SourceTextCue, span: SourceTextSpan): string | undefined {
-  if (span.offsetUnit !== "utf16" || !sameReference(span.reference, cue.reference)) return undefined;
+  if (span.offsetUnit !== "utf16" || !sameReference(span.reference, cue.reference) || unpairedSurrogate.test(cue.text)) return undefined;
   if (!isGraphemeSpan(span.start, span.end, graphemeBoundaries(cue.text))) return undefined;
   return cue.text.slice(span.start, span.end);
 }
@@ -75,6 +79,7 @@ export function validateSourceSegmentation(cue: SourceTextCue, input: unknown): 
   const batch = input as Partial<SourceSegmentation>;
   if (
     batch.offsetUnit !== "utf16" || !sameReference(batch.reference, cue.reference) ||
+    unpairedSurrogate.test(cue.text) ||
     typeof batch.segmenterId !== "string" || !batch.segmenterId ||
     (batch.granularity !== "word" && batch.granularity !== "morpheme") ||
     !Array.isArray(batch.segments) || batch.segments.length === 0

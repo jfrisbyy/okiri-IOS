@@ -30,6 +30,9 @@ Deno.test("source span preserves the exact original UTF-16 text and revision", (
   for (const [start, end] of [[-1, 1], [5, 5], [9, 5], [5, Number.MAX_SAFE_INTEGER], [5, 8.5]]) {
     assertEquals(sourceSpanText(cue, { ...span, start, end }), undefined);
   }
+  assertEquals(sourceSpanText({ ...cue, text: cue.text + "\uD800" }, span), undefined);
+  const invalidReference = { ...cue.reference, cueId: "\uD800" };
+  assertEquals(sourceSpanText({ ...cue, reference: invalidReference }, { ...span, reference: invalidReference }), undefined);
 });
 
 Deno.test("validation distinguishes grapheme boundaries from synthetic linguistic batches", () => {
@@ -84,6 +87,7 @@ Deno.test("source analyser lookup and segmentation cache separate target, cue re
   assert(!validateSourceSegmentation(cue, { ...a, segments: [...a.segments, ...a.segments] }));
   assert(!validateSourceSegmentation(cue, { ...a, segments: [null] }));
   assert(!validateSourceSegmentation(cue, { ...a, segments: undefined }));
+  assert(!validateSourceSegmentation({ ...cue, text: cue.text + "\uD800" }, a));
   assertEquals(cue.text, alternate.text);
 
   assertEquals(await sourceSegmentation(cue), { status: "unavailable", reason: "no_segmenter" });

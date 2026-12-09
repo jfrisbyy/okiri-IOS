@@ -6,7 +6,7 @@ import Testing
 /// by synthetic reviewed cues, so this does not measure UIKit hit testing.
 @MainActor
 struct ScriptSelectionJourneyTests {
-    private struct Fixture: Sendable {
+    nonisolated private struct Fixture: Sendable {
         let language: String
         let source: String
         let tokenBounds: [Range<Int>]
@@ -14,7 +14,7 @@ struct ScriptSelectionJourneyTests {
         let expectedUTF16: Range<Int>
     }
 
-    private static let fixtures = [
+    nonisolated private static let fixtures = [
         Fixture(language: "ja", source: "私は食べました", tokenBounds: [0..<1, 1..<2, 2..<4, 4..<7],
                 expectedSelection: "食べました", expectedUTF16: 2..<7),
         Fixture(language: "zh", source: "我喜欢中文", tokenBounds: [0..<1, 1..<3, 3..<4, 4..<5],
@@ -75,9 +75,9 @@ struct ScriptSelectionJourneyTests {
             .select(through: first, current: original))
         #expect(forward.exactlyMatches(backward))
         #expect(gesture.select(through: last, current: replacement) == nil)
-        let displayOnly = try selectionSource(host(revision: "synthetic-r1", includeAuthority: false))
-        #expect(displayOnly.cues.first?.text.utf8.elementsEqual(fixture.source.utf8) == true)
-        #expect(gesture.select(through: last, current: displayOnly) == nil)
+        let displayOnly = try host(revision: "synthetic-r1", includeAuthority: false)
+        #expect(displayOnly.cues.first?.original.text.utf8.elementsEqual(fixture.source.utf8) == true)
+        #expect(displayOnly.selectionSource(activeTarget: fixture.language, activePack: pack) == nil)
 
         let span = try #require(forward.spans.first)
         let logicalCue = SourceTextCue(
@@ -110,8 +110,7 @@ struct ScriptSelectionJourneyTests {
         if fixture.language == "ar" {
             let normalizedHost = try host(revision: "synthetic-r1",
                                           text: fixture.source.precomposedStringWithCanonicalMapping)
-            let normalized = try selectionSource(normalizedHost)
-            #expect(gesture.select(through: last, current: normalized) == nil)
+            #expect(normalizedHost.selectionSource(activeTarget: fixture.language, activePack: pack) == nil)
             store.setReviewedScriptSurface(normalizedHost, for: route)
             #expect(store.capture(forwardDraft, now: EngineFixtures.now) == .rejected)
         }

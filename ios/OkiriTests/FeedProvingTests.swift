@@ -211,6 +211,31 @@ struct FeedProvingTests {
         #expect(s.concept(cid)?.proof.has(.recall) == true && s.concept(cid)?.proof.has(.productive) == true)
     }
 
+    @Test func staleRecallCannotGradeACollidingGapOrANewVisitToFrench() async throws {
+        let skill = "present-er-verbs"
+        let s = AppStore(persistence: nil, languageRegistry: [.french, .synthetic("es")])
+        s.foundationContent = EngineFixtures.syntheticContent(for: [skill], itemsEach: 6)
+        s.gaps = s.foundationContent(now)
+        s.recordConceptAnswer(conceptId: skill, correct: true, evidence: [.recognition], now: now.addingTimeInterval(-day))
+        let model = FeedModel(store: s, sources: stubSources(prefix: "activation"), seed: 17)
+        await model.load(now: now)
+        let card = try #require(model.items.first { $0.quickCheck?.recall?.conceptId == skill })
+        let prompt = try #require(card.quickCheck?.recall)
+        let original = try #require(s.gaps.first { $0.id == prompt.gapId })
+
+        try #require(s.switchTargetLanguage(to: "es", now: now))
+        var collision = original
+        collision.language = "es"
+        s.gaps = [collision]
+        #expect(model.answerRecallCheck(card, typed: prompt.answer, now: now) == nil)
+        #expect(s.gaps == [collision])
+
+        try #require(s.switchTargetLanguage(to: "fr", now: now))
+        #expect(model.answerRecallCheck(card, typed: prompt.answer, now: now) == nil)
+        #expect(s.gaps.first { $0.id == prompt.gapId } == original)
+        #expect(s.concept(skill)?.proof.has(.recall) == false)
+    }
+
     @Test func assistedRecognitionLeavesDayTwoRecallOwedAndIndependentRecallClearsIt() async throws {
         let conceptID = "present-er-verbs"
         let assisted = store([conceptID])

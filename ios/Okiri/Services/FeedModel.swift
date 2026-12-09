@@ -1622,7 +1622,7 @@ final class FeedModel {
     /// lesson answer would be (D6); otherwise it only counts the day (pass 2).
     @discardableResult
     func answerQuickCheck(_ item: FeedItem, optionIndex: Int, now: Date = Date()) -> Bool? {
-        guard let check = item.quickCheck, !check.isRecall, quickCheckChoices[item.id] == nil,
+        guard readsActiveLearningTarget, let check = item.quickCheck, !check.isRecall, quickCheckChoices[item.id] == nil,
               check.options.indices.contains(optionIndex) else { return nil }
         quickCheckChoices[item.id] = optionIndex
         let correct = check.isCorrect(optionIndex)
@@ -1647,10 +1647,15 @@ final class FeedModel {
     /// empty, or its item is gone.
     @discardableResult
     func answerRecallCheck(_ item: FeedItem, typed text: String, now: Date = Date()) -> AnswerVerdict? {
-        guard let prompt = (self.item(id: item.id) ?? item).quickCheck?.recall,
+        guard readsActiveLearningTarget, let prompt = (self.item(id: item.id) ?? item).quickCheck?.recall,
               recallCheckAnswers[item.id] == nil,
               !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
               let gap = store.gaps.first(where: { $0.id == prompt.gapId }) else { return nil }
+        if let origin = prompt.practiceOrigin {
+            guard gap.nextReviewAt <= now, store.pendingSpeakPractice(at: now).contains(where: {
+                $0.origin == origin && $0.gap?.id == gap.id
+            }) else { return nil }
+        }
         let verdict = FeedProving.grade(text, prompt: prompt, gap: gap)
         recallCheckAnswers[item.id] = FeedTypedAnswer(text: text, verdict: verdict)
         recordFlow(.answer(correct: verdict.countsAsCorrect), onScreen: items.firstIndex { $0.id == item.id })
@@ -1700,7 +1705,7 @@ final class FeedModel {
     /// card is not a Say-it card or nothing was heard.
     @discardableResult
     func recordSayItAttempt(_ item: FeedItem, transcript: String, now: Date = Date()) -> FeedSayItResult? {
-        guard let sayIt = (self.item(id: item.id) ?? item).sayIt,
+        guard readsActiveLearningTarget, let sayIt = (self.item(id: item.id) ?? item).sayIt,
               !transcript.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return nil }
         let result = SayItGrader.grade(attempt: transcript, sayIt: sayIt)
         sayItResults[item.id] = result
@@ -1728,7 +1733,7 @@ final class FeedModel {
     /// an index is out of range.
     @discardableResult
     func answerMicroLesson(_ item: FeedItem, itemIndex: Int, optionIndex: Int, now: Date = Date()) -> Bool? {
-        guard let lesson = (self.item(id: item.id) ?? item).microLesson,
+        guard readsActiveLearningTarget, let lesson = (self.item(id: item.id) ?? item).microLesson,
               lesson.items.indices.contains(itemIndex) else { return nil }
         let question = lesson.items[itemIndex]
         guard !question.isTyped, question.options.indices.contains(optionIndex),
@@ -1754,7 +1759,7 @@ final class FeedModel {
     @discardableResult
     func answerMicroLessonTyped(_ item: FeedItem, itemIndex: Int, typed text: String,
                                 now: Date = Date()) -> AnswerVerdict? {
-        guard let lesson = (self.item(id: item.id) ?? item).microLesson,
+        guard readsActiveLearningTarget, let lesson = (self.item(id: item.id) ?? item).microLesson,
               lesson.items.indices.contains(itemIndex),
               let prompt = lesson.items[itemIndex].typed,
               microLessonTyped[item.id]?[itemIndex] == nil,

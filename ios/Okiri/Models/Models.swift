@@ -142,6 +142,8 @@ nonisolated struct GapItem: Codable, Identifiable, Hashable {
     var reviewCount: Int
     var consecutiveCorrect: Int
     var lastReviewedAt: Date?
+    /// Successful independent recall on this item, used to resolve an exact contextual practice need.
+    var lastIndependentRecallAt: Date? = nil
     var nextReviewAt: Date
     var masteredAt: Date?
     var createdAt: Date
@@ -212,18 +214,20 @@ nonisolated struct GapItem: Codable, Identifiable, Hashable {
     /// content's; nil means the authored-content language (every card from before languages
     /// were recorded is one). The grader reads the language's rules from it (`GraderLanguageRules`).
     var language: String? = nil
+    var contextualSelection: ContextualCaptureSelection? = nil
+    var reviewedSense: ReviewedSense? = nil
 
     /// Explicit keys so the tolerant decoder below and the synthesized encoder agree.
     enum CodingKeys: String, CodingKey {
         case id, frenchWord, englishTranslation, explanation, exampleSentence, exampleTranslation
         case pronunciation, sourceType, category, difficulty, reviewCount, consecutiveCorrect
-        case lastReviewedAt, nextReviewAt, masteredAt, createdAt, cefrLevel, easeFactor
+        case lastReviewedAt, lastIndependentRecallAt, nextReviewAt, masteredAt, createdAt, cefrLevel, easeFactor
         case currentInterval, irtDifficulty, fsrs, originalContext, confusionLinks
         case partOfSpeech, gender, article, baseForm, register, relatedWords, conceptId
         case isProbe, blankForm, acceptedAnswers, isTestable, tagConfidence, needsTranslation
         case probeOptions, probePrompt, contentFingerprint, contentItemId
         case lemmaId, frequencyBand
-        case language
+        case language, contextualSelection, reviewedSense
     }
 
     /// The mastery badge (`Tuning.gapMasteryStreak` consecutive correct). A badge,
@@ -308,6 +312,7 @@ nonisolated extension GapItem {
         reviewCount = try c.decodeIfPresent(Int.self, forKey: .reviewCount) ?? 0
         consecutiveCorrect = try c.decodeIfPresent(Int.self, forKey: .consecutiveCorrect) ?? 0
         lastReviewedAt = try c.decodeIfPresent(Date.self, forKey: .lastReviewedAt)
+        lastIndependentRecallAt = try c.decodeIfPresent(Date.self, forKey: .lastIndependentRecallAt)
         let created = try c.decodeIfPresent(Date.self, forKey: .createdAt)
         nextReviewAt = try c.decodeIfPresent(Date.self, forKey: .nextReviewAt) ?? created ?? Date()
         masteredAt = try c.decodeIfPresent(Date.self, forKey: .masteredAt)
@@ -339,6 +344,8 @@ nonisolated extension GapItem {
         lemmaId = try? c.decodeIfPresent(Int.self, forKey: .lemmaId)
         frequencyBand = try? c.decodeIfPresent(Int.self, forKey: .frequencyBand)
         language = try? c.decodeIfPresent(String.self, forKey: .language)
+        contextualSelection = try c.decodeIfPresent(ContextualCaptureSelection.self, forKey: .contextualSelection)
+        reviewedSense = try c.decodeIfPresent(ReviewedSense.self, forKey: .reviewedSense)
     }
 }
 

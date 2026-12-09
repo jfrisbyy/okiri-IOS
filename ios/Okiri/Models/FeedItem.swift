@@ -303,6 +303,8 @@ nonisolated struct FeedTypedPrompt: Hashable, Sendable {
     /// Lenient forms accepted as close enough, with the exact `answer` shown alongside
     /// (a library item's checked `closeEnough` list; empty for authored content).
     var closeEnough: [String] = []
+    /// A staged contextual recall must still belong to an eligible need at grading time.
+    var practiceOrigin: SpeakEvidenceOrigin? = nil
 }
 
 // MARK: - Say it (a concept line, said from the English)

@@ -1,10 +1,10 @@
 // The third-party AI consent (AS-2): the proxies' gate, the consent function, and the hook in handleLlm/handleStt.
 
 import { assert, assertEquals } from "jsr:@std/assert@1.0.13";
-import { APP_STORE_CONFIG } from "../_shared/config.ts";
+import { APP_STORE_CONFIG, CONFIG } from "../_shared/config.ts";
 import { aiConsentGate, consentEnforced, handleConsent, hasLiveConsent, parseConsentRequest } from "../_shared/ai_consent.ts";
 import type { ConsentDeps, ConsentRow } from "../_shared/ai_consent.ts";
-import { handleLlm, handleStt } from "../_shared/proxy.ts";
+import { handleLlm, handleStt, handleTts } from "../_shared/proxy.ts";
 import type { ProxyDeps } from "../_shared/proxy.ts";
 
 const USER = "11111111-2222-4333-8444-555555555555";
@@ -84,6 +84,20 @@ Deno.test("hook: handleStt always needs consent (a recording is the learner's vo
   assertEquals((await handleStt(sttReq(), proxyDeps(false, log))).status, 403);
   assertEquals(log, []);
   assertEquals((await handleStt(sttReq(), proxyDeps(undefined, []))).status, 429, "not wired: unchanged behaviour");
+});
+
+Deno.test("hook: private Talk synthesis rejects revoked consent before metering or provider access", async () => {
+  const make = (marked: boolean) => new Request("https://x.test/functions/v1/tts-proxy", {
+    method: "POST",
+    headers: { "content-type": "application/json", ...(marked ? { [APP_STORE_CONFIG.aiConsent.learnerContentHeader]: "1" } : {}) },
+    body: JSON.stringify({ text: "Bonjour", voice_id: CONFIG.proxy.tts.allowedVoices[0] }),
+  });
+  const log: string[] = [];
+  assertEquals((await handleTts(make(true), proxyDeps(false, log))).status, 403);
+  assertEquals(log, []);
+  assertEquals((await handleTts(make(true), proxyDeps(true, log))).status, 429);
+  assertEquals((await handleTts(make(false), proxyDeps(false, log))).status, 429);
+  assertEquals(log, ["limit", "limit"]);
 });
 
 function consentDeps(rows: ConsentRow[], log: string[], user: string | null = USER): ConsentDeps {

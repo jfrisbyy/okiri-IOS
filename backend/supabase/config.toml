@@ -76,6 +76,9 @@ verify_jwt = false
 [functions.speak-transcribe]
 verify_jwt = false
 
+[functions.speak-assist]
+verify_jwt = false
+
 [functions.speak-route]
 verify_jwt = false
 

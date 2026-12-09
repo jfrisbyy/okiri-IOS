@@ -217,38 +217,15 @@ actor ElevenLabsTTS {
 
     // MARK: - Network
 
-    /// Keep call responses out of the shared voice cache and let the reply task own cancellation.
-    /// The existing proxy returns one complete MP3 via the authorized voice allow-list.
+    /// The live host supplies the original account and a current grant check.
     @MainActor
-    static func talkReplyProviders(voice: NaturalVoiceID = .female) -> ConverseReplyProviders {
-        ConverseReplyProviders(dialogue: ConverseService.approvedDialogue) { text, _ in
-            try Task.checkCancellation()
-            let result = await download(text: text, voice: voice)
-            try Task.checkCancellation()
-            switch result {
-            case .audio(let data):
-                return AsyncThrowingStream { stream in
-                    stream.yield(data)
-                    stream.finish()
-                }
-            case .unavailable(let failure):
-                throw failure
-            }
-        }
+    static func talkReplyProviders(voice: NaturalVoiceID = .female, accountID: String,
+                                   isAuthorized: @escaping @MainActor () -> Bool) -> ConverseReplyProviders {
+        TalkScopedProxy.providers(accountID: accountID, voiceID: voice.rawValue, isAuthorized: isAuthorized)
     }
 
     private static func download(text: String, voice: NaturalVoiceID) async -> NaturalVoiceFetch {
-        let payload: [String: Any] = [
-            "text": text,
-            "voice_id": voice.rawValue,
-            "model_id": Tuning.proxyTTSModel,
-            "voice_settings": [
-                "stability": Tuning.naturalVoiceStability,
-                "similarity_boost": Tuning.naturalVoiceSimilarityBoost,
-                "style": Tuning.naturalVoiceStyle,
-                "use_speaker_boost": true,
-            ],
-        ]
+        let payload = TalkScopedProxy.synthesisPayload(text, voiceID: voice.rawValue)
         // Signed out reads as "no key": the proxy needs the learner's session.
         guard let request = await ProxyClient.post(Tuning.proxyTTSFunction, json: payload, accept: "audio/mpeg",
                                                    timeout: Tuning.ttsFetchTimeout) else { return .unavailable(.noKey) }

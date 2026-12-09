@@ -1295,6 +1295,8 @@ export const CONFIG = {
         ln: "chunked", ht: "chunked", ig: "chunked",
       } as Record<string, "liveTagged" | "liveTarget" | "chunked">,
     },
+    /** Contextual speech assistance uses transient, bounded text and a fast model. */
+    assist: { model: "google/gemini-3.1-flash-lite", timeoutMs: 8_000 },
     /** speak-transcribe: audio chunks uploaded while the learner speaks → the speech worker → words in the session
      *  contract. The limits are a SAFETY CAP against a bug or abuse looping a recording, never a product limit. */
     transcribe: {

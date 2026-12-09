@@ -83,6 +83,10 @@ Services/TalkSupport.swift
 Services/SpeechCaptureScope.swift
 Services/TalkLiveSession.swift
 Services/TalkProviderAudio.swift
+Services/FrenchVoiceCaptureBindings.swift
+Services/TalkScopedProxy.swift
+Services/VoiceProxyTransport.swift
+Services/DeepgramStreamingClient.swift
 Services/TalkCallReplay.swift
 Services/TranscriptService.swift
 Services/TranslationCache.swift
@@ -162,6 +166,10 @@ Services/LearnerProfileStore.swift  # FE-17 the observable per-language profile 
 Services/ProfilingAsks.swift        # FE-23 the ask catalogue, the scheduler, profileCompleteness, English copy
 Services/FeedProfiling.swift        # FE-17/FE-23 inside FeedModel: priors on requests and composes, ask cards, answers
 Services/SpeakTranscriptClient.swift # wave 4 speaking device client: the speak-route table client, the transcript plan per tier, backoff, the result
+Services/SpeakJournalRecognitionAdapter.swift
+Services/SpeakTranscriptTimeline.swift
+Services/SpeakHintScheduler.swift
+Services/SpeakAssistClient.swift
 Services/SpeakFrenchRecognitionAdapter.swift
 Services/TalkFrenchRecognition.swift
 Services/VideoSpeedScrub.swift      # wave 4 speed scrub sideways on every video: gesture → rate, the 1× snap, remembered speeds, caption replay

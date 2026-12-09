@@ -89,12 +89,18 @@ nonisolated enum TalkModelClient {
 
     /// The reply in a proxy answer: the guardrails' verdict first (a withheld reply
     /// is a `.safetyDeclined` failure, never an empty "bad response"), then the text.
-    static func interpret(_ data: Data, resources: @autoclosure () -> CrisisResources = .current) -> Result<String, TalkServiceFailure> {
+    static func interpret(_ data: Data, resources: @autoclosure () -> CrisisResources = .current,
+                          requireModeration: Bool = false) -> Result<String, TalkServiceFailure> {
         guard let decoded = try? JSONDecoder().decode(ChatCompletionResponse.self, from: data) else {
             return .failure(.badResponse)
         }
         if let safety = decoded.safety, let notice = SafetyNotice.from(safety, resources: resources()) {
             return .failure(.safetyDeclined(notice))
+        }
+        if requireModeration {
+            guard let safety = decoded.safety, safety.v == Tuning.safetyWireVersion, safety.checked, safety.action == .allow else {
+                return .failure(.serviceUnavailable)
+            }
         }
         guard let content = decoded.choices.first?.message.content,
               !content.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
@@ -229,7 +235,7 @@ nonisolated struct ConverseDialogueRequest {
     let messages: [[String: String]]
     let mode: SpeakCallMode
     let language: String
-    fileprivate let concepts: [Concept]
+    let concepts: [Concept]
 }
 
 /// Only text cleared by the dialogue provider's safety gate can enter this stream.

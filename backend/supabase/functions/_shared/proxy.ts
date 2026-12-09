@@ -403,6 +403,7 @@ export async function handleTts(req: Request, deps: ProxyDeps): Promise<Response
   const c = CONFIG.proxy.tts;
   const who = await begin(req, deps, ["POST"]);
   if (isResponse(who)) return who;
+  { const gate = await aiConsentGate(deps, who.userId, req, false); if (gate) return gate; }
   const v = validateTts(await readJson(req));
   if (!v.ok) return fail(400, v.reason);
   const limited = await rateLimit(deps, who.userId, "tts", c.limits);

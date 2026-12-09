@@ -12736,10 +12736,10 @@
         {
           "id": "diminutives-and-augmentatives.4",
           "fr": "O cachorrinho dormiu.",
-          "en": "The puppy fell asleep.",
+          "en": "The little dog fell asleep.",
           "note": "The endings -inho and -zinho can indicate small size, affection, or a softer request. The augmentative -ão can suggest large size. Context tells whether a cafezinho is literally small or simply a friendly offer.",
           "ex": "O cachorrinho dormiu.",
-          "exEn": "The puppy fell asleep.",
+          "exEn": "The little dog fell asleep.",
           "blank": "cachorrinho",
           "alts": [],
           "testable": true
@@ -13043,7 +13043,7 @@
         "examples": [
           {
             "fr": "Eu durmo pouco.",
-            "en": "I sleep little.",
+            "en": "I don't sleep much.",
             "note": "Some frequent present-tense verbs change their stem in the eu form. Compare durmo with dormimos, peço with pedimos, and ouço with ouvimos. Learn each changed form with its infinitive and another person."
           },
           {
@@ -13065,10 +13065,10 @@
         {
           "id": "present-stem-changing-verbs.1",
           "fr": "Eu durmo pouco.",
-          "en": "I sleep little.",
+          "en": "I don't sleep much.",
           "note": "Some frequent present-tense verbs change their stem in the eu form. Compare durmo with dormimos, peço with pedimos, and ouço with ouvimos. Learn each changed form with its infinitive and another person.",
           "ex": "Eu durmo pouco.",
-          "exEn": "I sleep little.",
+          "exEn": "I don't sleep much.",
           "blank": "durmo",
           "alts": [],
           "testable": true
@@ -13926,8 +13926,8 @@
         },
         {
           "id": "travel-transport-vocab.p3",
-          "fr": "Atenção: o trem sai agora da plataforma quatro.",
-          "ask": "What did the notice change? «Atenção: o trem sai agora da plataforma quatro.»",
+          "fr": "Atenção: mudança de plataforma. O trem sai da plataforma quatro, e não da dois.",
+          "ask": "What did the notice change? «Atenção: mudança de plataforma. O trem sai da plataforma quatro, e não da dois.»",
           "en": "the departure platform",
           "options": [
             "the fare",
@@ -14183,10 +14183,10 @@
         },
         {
           "id": "daily-routine-vocab.4",
-          "fr": "Tomo banho antes do café.",
+          "fr": "Tomo banho antes do café da manhã.",
           "en": "I shower before breakfast.",
           "note": "Put a sequence of daily actions around their times: acordar comes before levantar if you wake up before getting out of bed. Escovar os dentes, tomar banho and pegar o ônibus describe distinct stages.",
-          "ex": "Tomo banho antes do café.",
+          "ex": "Tomo banho antes do café da manhã.",
           "exEn": "I shower before breakfast.",
           "blank": "banho",
           "alts": [],
@@ -16289,6 +16289,1819 @@
           ],
           "ex": "Aprendi o ritmo da música.",
           "exEn": "I learned the rhythm of the music."
+        }
+      ]
+    },
+    {
+      "id": "oral-diphthongs-pt",
+      "category": "pronunciation",
+      "level": "A2",
+      "teaching": {
+        "rule": "In an oral diphthong, two vowel sounds share one syllable. Open éi, éu and ói carry an accent in stressed final syllables such as papéis, chapéu and herói. In words like ideia the open diphthong is still present without an accent.",
+        "examples": [
+          {
+            "fr": "O céu está claro.",
+            "en": "The sky is clear.",
+            "note": "In an oral diphthong, two vowel sounds share one syllable. Open éi, éu and ói carry an accent in stressed final syllables such as papéis, chapéu and herói. In words like ideia the open diphthong is still present without an accent."
+          },
+          {
+            "fr": "Achei seu chapéu.",
+            "en": "I found your hat.",
+            "note": "In an oral diphthong, two vowel sounds share one syllable. Open éi, éu and ói carry an accent in stressed final syllables such as papéis, chapéu and herói. In words like ideia the open diphthong is still present without an accent."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Guarde estes papéis.",
+            "en": "Put these papers away.",
+            "note": "In an oral diphthong, two vowel sounds share one syllable. Open éi, éu and ói carry an accent in stressed final syllables such as papéis, chapéu and herói. In words like ideia the open diphthong is still present without an accent."
+          }
+        ],
+        "commonMistake": "Write ideia and assembleia without an acute accent in today's spelling. A missing written accent does not close the diphthong."
+      },
+      "items": [
+        {
+          "id": "oral-diphthongs-pt.1",
+          "fr": "O céu está claro.",
+          "en": "The sky is clear.",
+          "note": "In an oral diphthong, two vowel sounds share one syllable. Open éi, éu and ói carry an accent in stressed final syllables such as papéis, chapéu and herói. In words like ideia the open diphthong is still present without an accent.",
+          "ex": "O céu está claro.",
+          "exEn": "The sky is clear.",
+          "blank": "céu",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "oral-diphthongs-pt.2",
+          "fr": "Achei seu chapéu.",
+          "en": "I found your hat.",
+          "note": "In an oral diphthong, two vowel sounds share one syllable. Open éi, éu and ói carry an accent in stressed final syllables such as papéis, chapéu and herói. In words like ideia the open diphthong is still present without an accent.",
+          "ex": "Achei seu chapéu.",
+          "exEn": "I found your hat.",
+          "blank": "chapéu",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "oral-diphthongs-pt.3",
+          "fr": "Guarde estes papéis.",
+          "en": "Put these papers away.",
+          "note": "In an oral diphthong, two vowel sounds share one syllable. Open éi, éu and ói carry an accent in stressed final syllables such as papéis, chapéu and herói. In words like ideia the open diphthong is still present without an accent.",
+          "ex": "Guarde estes papéis.",
+          "exEn": "Put these papers away.",
+          "blank": "papéis",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "oral-diphthongs-pt.4",
+          "fr": "O herói voltou.",
+          "en": "The hero returned.",
+          "note": "In an oral diphthong, two vowel sounds share one syllable. Open éi, éu and ói carry an accent in stressed final syllables such as papéis, chapéu and herói. In words like ideia the open diphthong is still present without an accent.",
+          "ex": "O herói voltou.",
+          "exEn": "The hero returned.",
+          "blank": "herói",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "oral-diphthongs-pt.5",
+          "fr": "Tive uma ideia nova.",
+          "en": "I had a new idea.",
+          "note": "In an oral diphthong, two vowel sounds share one syllable. Open éi, éu and ói carry an accent in stressed final syllables such as papéis, chapéu and herói. In words like ideia the open diphthong is still present without an accent.",
+          "ex": "Tive uma ideia nova.",
+          "exEn": "I had a new idea.",
+          "blank": "ideia",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "oral-diphthongs-pt.6",
+          "fr": "A assembleia começa às dez.",
+          "en": "The meeting starts at ten.",
+          "note": "In an oral diphthong, two vowel sounds share one syllable. Open éi, éu and ói carry an accent in stressed final syllables such as papéis, chapéu and herói. In words like ideia the open diphthong is still present without an accent.",
+          "ex": "A assembleia começa às dez.",
+          "exEn": "The meeting starts at ten.",
+          "blank": "assembleia",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "oral-diphthongs-pt.7",
+          "fr": "Comprei um boi de brinquedo.",
+          "en": "I bought a toy ox.",
+          "note": "In an oral diphthong, two vowel sounds share one syllable. Open éi, éu and ói carry an accent in stressed final syllables such as papéis, chapéu and herói. In words like ideia the open diphthong is still present without an accent.",
+          "ex": "Comprei um boi de brinquedo.",
+          "exEn": "I bought a toy ox.",
+          "blank": "boi",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "oral-diphthongs-pt.8",
+          "fr": "A caixa está vazia.",
+          "en": "The box is empty.",
+          "note": "In an oral diphthong, two vowel sounds share one syllable. Open éi, éu and ói carry an accent in stressed final syllables such as papéis, chapéu and herói. In words like ideia the open diphthong is still present without an accent.",
+          "ex": "A caixa está vazia.",
+          "exEn": "The box is empty.",
+          "blank": "caixa",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "oral-diphthongs-pt.9",
+          "fr": "Meu pai chegou ontem.",
+          "en": "My father arrived yesterday.",
+          "note": "In an oral diphthong, two vowel sounds share one syllable. Open éi, éu and ói carry an accent in stressed final syllables such as papéis, chapéu and herói. In words like ideia the open diphthong is still present without an accent.",
+          "ex": "Meu pai chegou ontem.",
+          "exEn": "My father arrived yesterday.",
+          "blank": "pai",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "oral-diphthongs-pt.10",
+          "fr": "Ela foi ao banco cedo.",
+          "en": "She went to the bank early.",
+          "note": "In an oral diphthong, two vowel sounds share one syllable. Open éi, éu and ói carry an accent in stressed final syllables such as papéis, chapéu and herói. In words like ideia the open diphthong is still present without an accent.",
+          "ex": "Ela foi ao banco cedo.",
+          "exEn": "She went to the bank early.",
+          "blank": "foi",
+          "alts": [],
+          "testable": false
+        }
+      ],
+      "probes": [
+        {
+          "id": "oral-diphthongs-pt.p1",
+          "fr": "uma nova ___",
+          "ask": "Which spelling is current for idea? «uma nova ___»",
+          "en": "ideia",
+          "options": [
+            "idéia",
+            "ideía",
+            "ideiá"
+          ],
+          "ex": "Essa ideia funciona.",
+          "exEn": "That idea works."
+        },
+        {
+          "id": "oral-diphthongs-pt.p2",
+          "fr": "herói / ideia",
+          "ask": "Which word has an accented stressed final open diphthong? «herói / ideia»",
+          "en": "herói",
+          "options": [
+            "ideia",
+            "both words",
+            "neither word"
+          ],
+          "ex": "O herói da história voltou.",
+          "exEn": "The hero of the story returned."
+        },
+        {
+          "id": "oral-diphthongs-pt.p3",
+          "fr": "chapéu",
+          "ask": "How many syllables contain the two final vowel sounds of chapéu?",
+          "en": "one syllable, péu",
+          "options": [
+            "two separate syllables, pé and u",
+            "three syllables",
+            "no vowel sounds"
+          ],
+          "ex": "Seu chapéu ficou na sala.",
+          "exEn": "Your hat stayed in the living room."
+        }
+      ]
+    },
+    {
+      "id": "spoken-reductions-br",
+      "category": "pronunciation",
+      "level": "A2",
+      "teaching": {
+        "rule": "Conversational Brazilian Portuguese often uses tá for está, tô for estou, pra for para and pro for para o. Né can invite agreement. Read these as clues to a speaker's meaning; formal edited prose commonly uses the fuller forms.",
+        "examples": [
+          {
+            "fr": "Tô em casa agora.",
+            "en": "I'm home now.",
+            "note": "Conversational Brazilian Portuguese often uses tá for está, tô for estou, pra for para and pro for para o. Né can invite agreement. Read these as clues to a speaker's meaning; formal edited prose commonly uses the fuller forms."
+          },
+          {
+            "fr": "A Ana tá na rua.",
+            "en": "Ana is outside.",
+            "note": "Conversational Brazilian Portuguese often uses tá for está, tô for estou, pra for para and pro for para o. Né can invite agreement. Read these as clues to a speaker's meaning; formal edited prose commonly uses the fuller forms."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Vou pra escola cedo.",
+            "en": "I'm going to school early.",
+            "note": "Conversational Brazilian Portuguese often uses tá for está, tô for estou, pra for para and pro for para o. Né can invite agreement. Read these as clues to a speaker's meaning; formal edited prose commonly uses the fuller forms."
+          }
+        ],
+        "commonMistake": "Cê addresses one person as você in varieties that use it. Different speakers use different reductions, so do not require every learner to produce a particular one."
+      },
+      "items": [
+        {
+          "id": "spoken-reductions-br.1",
+          "fr": "Tô em casa agora.",
+          "en": "I'm home now.",
+          "note": "Conversational Brazilian Portuguese often uses tá for está, tô for estou, pra for para and pro for para o. Né can invite agreement. Read these as clues to a speaker's meaning; formal edited prose commonly uses the fuller forms.",
+          "ex": "Tô em casa agora.",
+          "exEn": "I'm home now.",
+          "blank": "Tô",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "spoken-reductions-br.2",
+          "fr": "A Ana tá na rua.",
+          "en": "Ana is outside.",
+          "note": "Conversational Brazilian Portuguese often uses tá for está, tô for estou, pra for para and pro for para o. Né can invite agreement. Read these as clues to a speaker's meaning; formal edited prose commonly uses the fuller forms.",
+          "ex": "A Ana tá na rua.",
+          "exEn": "Ana is outside.",
+          "blank": "tá",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "spoken-reductions-br.3",
+          "fr": "Vou pra escola cedo.",
+          "en": "I'm going to school early.",
+          "note": "Conversational Brazilian Portuguese often uses tá for está, tô for estou, pra for para and pro for para o. Né can invite agreement. Read these as clues to a speaker's meaning; formal edited prose commonly uses the fuller forms.",
+          "ex": "Vou pra escola cedo.",
+          "exEn": "I'm going to school early.",
+          "blank": "pra",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "spoken-reductions-br.4",
+          "fr": "Ele foi pro trabalho.",
+          "en": "He went to work.",
+          "note": "Conversational Brazilian Portuguese often uses tá for está, tô for estou, pra for para and pro for para o. Né can invite agreement. Read these as clues to a speaker's meaning; formal edited prose commonly uses the fuller forms.",
+          "ex": "Ele foi pro trabalho.",
+          "exEn": "He went to work.",
+          "blank": "pro",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "spoken-reductions-br.5",
+          "fr": "Bonito, né?",
+          "en": "Pretty, isn't it?",
+          "note": "Conversational Brazilian Portuguese often uses tá for está, tô for estou, pra for para and pro for para o. Né can invite agreement. Read these as clues to a speaker's meaning; formal edited prose commonly uses the fuller forms.",
+          "ex": "Bonito, né?",
+          "exEn": "Pretty, isn't it?",
+          "blank": "né",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "spoken-reductions-br.6",
+          "fr": "Cê vai também?",
+          "en": "Are you going too?",
+          "note": "Conversational Brazilian Portuguese often uses tá for está, tô for estou, pra for para and pro for para o. Né can invite agreement. Read these as clues to a speaker's meaning; formal edited prose commonly uses the fuller forms.",
+          "ex": "Cê vai também?",
+          "exEn": "Are you going too?",
+          "blank": "Cê",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "spoken-reductions-br.7",
+          "fr": "Tô com frio hoje.",
+          "en": "I'm cold today.",
+          "note": "Conversational Brazilian Portuguese often uses tá for está, tô for estou, pra for para and pro for para o. Né can invite agreement. Read these as clues to a speaker's meaning; formal edited prose commonly uses the fuller forms.",
+          "ex": "Tô com frio hoje.",
+          "exEn": "I'm cold today.",
+          "blank": "Tô",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "spoken-reductions-br.8",
+          "fr": "O café tá pronto.",
+          "en": "The coffee is ready.",
+          "note": "Conversational Brazilian Portuguese often uses tá for está, tô for estou, pra for para and pro for para o. Né can invite agreement. Read these as clues to a speaker's meaning; formal edited prose commonly uses the fuller forms.",
+          "ex": "O café tá pronto.",
+          "exEn": "The coffee is ready.",
+          "blank": "tá",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "spoken-reductions-br.9",
+          "fr": "Isso é pra você.",
+          "en": "This is for you.",
+          "note": "Conversational Brazilian Portuguese often uses tá for está, tô for estou, pra for para and pro for para o. Né can invite agreement. Read these as clues to a speaker's meaning; formal edited prose commonly uses the fuller forms.",
+          "ex": "Isso é pra você.",
+          "exEn": "This is for you.",
+          "blank": "pra",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "spoken-reductions-br.10",
+          "fr": "Foi bom, né?",
+          "en": "That was good, wasn't it?",
+          "note": "Conversational Brazilian Portuguese often uses tá for está, tô for estou, pra for para and pro for para o. Né can invite agreement. Read these as clues to a speaker's meaning; formal edited prose commonly uses the fuller forms.",
+          "ex": "Foi bom, né?",
+          "exEn": "That was good, wasn't it?",
+          "blank": "né",
+          "alts": [],
+          "testable": false
+        }
+      ],
+      "probes": [
+        {
+          "id": "spoken-reductions-br.p1",
+          "fr": "Tô esperando.",
+          "ask": "Which fuller form preserves the speaker and meaning? «Tô esperando.»",
+          "en": "Estou esperando.",
+          "options": [
+            "Está esperando.",
+            "Estamos esperando.",
+            "Estive esperando."
+          ],
+          "ex": "Tô esperando o ônibus.",
+          "exEn": "I'm waiting for the bus."
+        },
+        {
+          "id": "spoken-reductions-br.p2",
+          "fr": "Vou pro centro.",
+          "ask": "What does pro stand for here? «Vou pro centro.»",
+          "en": "para o",
+          "options": [
+            "pelo",
+            "de um",
+            "com o"
+          ],
+          "ex": "Vou pro centro amanhã.",
+          "exEn": "I'm going downtown tomorrow."
+        },
+        {
+          "id": "spoken-reductions-br.p3",
+          "fr": "Foi uma boa ideia, né?",
+          "ask": "What can né invite here? «Foi uma boa ideia, né?»",
+          "en": "agreement from the listener",
+          "options": [
+            "the listener's full name",
+            "an exact price",
+            "an instruction to leave"
+          ],
+          "ex": "A festa foi boa, né?",
+          "exEn": "The party was good, wasn't it?"
+        }
+      ]
+    },
+    {
+      "id": "everyday-connectors",
+      "category": "phrasing",
+      "level": "A2",
+      "teaching": {
+        "rule": "Use e to add, mas for contrast, porque for a reason and então for a result or next step. Aí is common in spoken stories. Depois orders events in time and quando introduces a time clause.",
+        "examples": [
+          {
+            "fr": "Queria sair, mas choveu.",
+            "en": "I wanted to go out, but it rained.",
+            "note": "Use e to add, mas for contrast, porque for a reason and então for a result or next step. Aí is common in spoken stories. Depois orders events in time and quando introduces a time clause."
+          },
+          {
+            "fr": "Fiquei em casa porque choveu.",
+            "en": "I stayed home because it rained.",
+            "note": "Use e to add, mas for contrast, porque for a reason and então for a result or next step. Aí is common in spoken stories. Depois orders events in time and quando introduces a time clause."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Perdi o ônibus, então fui a pé.",
+            "en": "I missed the bus, so I walked.",
+            "note": "Use e to add, mas for contrast, porque for a reason and então for a result or next step. Aí is common in spoken stories. Depois orders events in time and quando introduces a time clause."
+          }
+        ],
+        "commonMistake": "Porque gives the explanation for an event. In perdi o ônibus, então fui a pé, the second part tells the result."
+      },
+      "items": [
+        {
+          "id": "everyday-connectors.1",
+          "fr": "Queria sair, mas choveu.",
+          "en": "I wanted to go out, but it rained.",
+          "note": "Use e to add, mas for contrast, porque for a reason and então for a result or next step. Aí is common in spoken stories. Depois orders events in time and quando introduces a time clause.",
+          "ex": "Queria sair, mas choveu.",
+          "exEn": "I wanted to go out, but it rained.",
+          "blank": "mas",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-connectors.2",
+          "fr": "Fiquei em casa porque choveu.",
+          "en": "I stayed home because it rained.",
+          "note": "Use e to add, mas for contrast, porque for a reason and então for a result or next step. Aí is common in spoken stories. Depois orders events in time and quando introduces a time clause.",
+          "ex": "Fiquei em casa porque choveu.",
+          "exEn": "I stayed home because it rained.",
+          "blank": "porque",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-connectors.3",
+          "fr": "Perdi o ônibus, então fui a pé.",
+          "en": "I missed the bus, so I walked.",
+          "note": "Use e to add, mas for contrast, porque for a reason and então for a result or next step. Aí is common in spoken stories. Depois orders events in time and quando introduces a time clause.",
+          "ex": "Perdi o ônibus, então fui a pé.",
+          "exEn": "I missed the bus, so I walked.",
+          "blank": "então",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-connectors.4",
+          "fr": "Ela entrou e sentou.",
+          "en": "She came in and sat down.",
+          "note": "Use e to add, mas for contrast, porque for a reason and então for a result or next step. Aí is common in spoken stories. Depois orders events in time and quando introduces a time clause.",
+          "ex": "Ela entrou e sentou.",
+          "exEn": "She came in and sat down.",
+          "blank": "e",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-connectors.5",
+          "fr": "Depois do almoço, voltei.",
+          "en": "After lunch I came back.",
+          "note": "Use e to add, mas for contrast, porque for a reason and então for a result or next step. Aí is common in spoken stories. Depois orders events in time and quando introduces a time clause.",
+          "ex": "Depois do almoço, voltei.",
+          "exEn": "After lunch I came back.",
+          "blank": "Depois",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-connectors.6",
+          "fr": "Quando cheguei, ele saiu.",
+          "en": "When I arrived, he left.",
+          "note": "Use e to add, mas for contrast, porque for a reason and então for a result or next step. Aí is common in spoken stories. Depois orders events in time and quando introduces a time clause.",
+          "ex": "Quando cheguei, ele saiu.",
+          "exEn": "When I arrived, he left.",
+          "blank": "Quando",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-connectors.7",
+          "fr": "Peguei a chave, aí abri a porta.",
+          "en": "I got the key, then I opened the door.",
+          "note": "Use e to add, mas for contrast, porque for a reason and então for a result or next step. Aí is common in spoken stories. Depois orders events in time and quando introduces a time clause.",
+          "ex": "Peguei a chave, aí abri a porta.",
+          "exEn": "I got the key, then I opened the door.",
+          "blank": "aí",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-connectors.8",
+          "fr": "Gosto de chá, mas prefiro café.",
+          "en": "I like tea, but I prefer coffee.",
+          "note": "Use e to add, mas for contrast, porque for a reason and então for a result or next step. Aí is common in spoken stories. Depois orders events in time and quando introduces a time clause.",
+          "ex": "Gosto de chá, mas prefiro café.",
+          "exEn": "I like tea, but I prefer coffee.",
+          "blank": "mas",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-connectors.9",
+          "fr": "Vou cedo porque moro longe.",
+          "en": "I'm going early because I live far away.",
+          "note": "Use e to add, mas for contrast, porque for a reason and então for a result or next step. Aí is common in spoken stories. Depois orders events in time and quando introduces a time clause.",
+          "ex": "Vou cedo porque moro longe.",
+          "exEn": "I'm going early because I live far away.",
+          "blank": "porque",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-connectors.10",
+          "fr": "Ele leu o aviso e esperou.",
+          "en": "He read the notice and waited.",
+          "note": "Use e to add, mas for contrast, porque for a reason and então for a result or next step. Aí is common in spoken stories. Depois orders events in time and quando introduces a time clause.",
+          "ex": "Ele leu o aviso e esperou.",
+          "exEn": "He read the notice and waited.",
+          "blank": "e",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "everyday-connectors.p1",
+          "fr": "Fiquei em casa ___ estava doente.",
+          "ask": "Choose the reason connector. «Fiquei em casa ___ estava doente.»",
+          "en": "porque",
+          "options": [
+            "mas",
+            "depois",
+            "então"
+          ],
+          "ex": "Fiquei em casa porque estava com febre.",
+          "exEn": "I stayed home because I had a fever."
+        },
+        {
+          "id": "everyday-connectors.p2",
+          "fr": "Abri a janela, aí ouvi a música.",
+          "ask": "What sequence does the speaker give? «Abri a janela, aí ouvi a música.»",
+          "en": "opened the window and then heard music",
+          "options": [
+            "heard music before opening the window",
+            "refused to open the window",
+            "played music before hearing it"
+          ],
+          "ex": "Saí, aí encontrei a Lia.",
+          "exEn": "I went out, then I ran into Lia."
+        },
+        {
+          "id": "everyday-connectors.p3",
+          "fr": "Quero ajudar, mas não tenho tempo.",
+          "ask": "Which word signals contrast? «Quero ajudar, mas não tenho tempo.»",
+          "en": "mas",
+          "options": [
+            "quero",
+            "ajudar",
+            "tempo"
+          ],
+          "ex": "Eu iria, mas preciso trabalhar.",
+          "exEn": "I'd go, but I need to work."
+        }
+      ]
+    },
+    {
+      "id": "invitations-and-arrangements",
+      "category": "phrasing",
+      "level": "A2",
+      "teaching": {
+        "rule": "Invite someone with vamos ...? or quer ...? A firm acceptance can set a place and time. A gente combina can leave details open. A polite refusal may give a reason or suggest another day.",
+        "examples": [
+          {
+            "fr": "Vamos tomar café amanhã?",
+            "en": "Shall we have coffee tomorrow?",
+            "note": "Invite someone with vamos ...? or quer ...? A firm acceptance can set a place and time. A gente combina can leave details open. A polite refusal may give a reason or suggest another day."
+          },
+          {
+            "fr": "Você quer jantar com a gente?",
+            "en": "Would you like to have dinner with us?",
+            "note": "Invite someone with vamos ...? or quer ...? A firm acceptance can set a place and time. A gente combina can leave details open. A polite refusal may give a reason or suggest another day."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Combinado, às seis.",
+            "en": "Agreed, at six.",
+            "note": "Invite someone with vamos ...? or quer ...? A firm acceptance can set a place and time. A gente combina can leave details open. A polite refusal may give a reason or suggest another day."
+          }
+        ],
+        "commonMistake": "A gente marca is often tentative. When planning a meeting, check whether anyone actually agreed to a time and place."
+      },
+      "items": [
+        {
+          "id": "invitations-and-arrangements.1",
+          "fr": "Vamos tomar café amanhã?",
+          "en": "Shall we have coffee tomorrow?",
+          "note": "Invite someone with vamos ...? or quer ...? A firm acceptance can set a place and time. A gente combina can leave details open. A polite refusal may give a reason or suggest another day.",
+          "ex": "Vamos tomar café amanhã?",
+          "exEn": "Shall we have coffee tomorrow?",
+          "blank": "Vamos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "invitations-and-arrangements.2",
+          "fr": "Você quer jantar com a gente?",
+          "en": "Would you like to have dinner with us?",
+          "note": "Invite someone with vamos ...? or quer ...? A firm acceptance can set a place and time. A gente combina can leave details open. A polite refusal may give a reason or suggest another day.",
+          "ex": "Você quer jantar com a gente?",
+          "exEn": "Would you like to have dinner with us?",
+          "blank": "quer",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "invitations-and-arrangements.3",
+          "fr": "Combinado, às seis.",
+          "en": "Agreed, at six.",
+          "note": "Invite someone with vamos ...? or quer ...? A firm acceptance can set a place and time. A gente combina can leave details open. A polite refusal may give a reason or suggest another day.",
+          "ex": "Combinado, às seis.",
+          "exEn": "Agreed, at six.",
+          "blank": "Combinado",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "invitations-and-arrangements.4",
+          "fr": "Hoje não posso, trabalho até tarde.",
+          "en": "I can't today; I work late.",
+          "note": "Invite someone with vamos ...? or quer ...? A firm acceptance can set a place and time. A gente combina can leave details open. A polite refusal may give a reason or suggest another day.",
+          "ex": "Hoje não posso, trabalho até tarde.",
+          "exEn": "I can't today; I work late.",
+          "blank": "posso",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "invitations-and-arrangements.5",
+          "fr": "Que tal sábado de manhã?",
+          "en": "How about Saturday morning?",
+          "note": "Invite someone with vamos ...? or quer ...? A firm acceptance can set a place and time. A gente combina can leave details open. A polite refusal may give a reason or suggest another day.",
+          "ex": "Que tal sábado de manhã?",
+          "exEn": "How about Saturday morning?",
+          "blank": "sábado",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "invitations-and-arrangements.6",
+          "fr": "A gente combina depois.",
+          "en": "We'll sort it out later.",
+          "note": "Invite someone with vamos ...? or quer ...? A firm acceptance can set a place and time. A gente combina can leave details open. A polite refusal may give a reason or suggest another day.",
+          "ex": "A gente combina depois.",
+          "exEn": "We'll sort it out later.",
+          "blank": "combina",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "invitations-and-arrangements.7",
+          "fr": "Te espero na entrada.",
+          "en": "I'll wait for you at the entrance.",
+          "note": "Invite someone with vamos ...? or quer ...? A firm acceptance can set a place and time. A gente combina can leave details open. A polite refusal may give a reason or suggest another day.",
+          "ex": "Te espero na entrada.",
+          "exEn": "I'll wait for you at the entrance.",
+          "blank": "espero",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "invitations-and-arrangements.8",
+          "fr": "Pode ser mais tarde?",
+          "en": "Could it be later?",
+          "note": "Invite someone with vamos ...? or quer ...? A firm acceptance can set a place and time. A gente combina can leave details open. A polite refusal may give a reason or suggest another day.",
+          "ex": "Pode ser mais tarde?",
+          "exEn": "Could it be later?",
+          "blank": "mais tarde",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "invitations-and-arrangements.9",
+          "fr": "Fechado, às oito no café.",
+          "en": "That's settled, eight at the café.",
+          "note": "Invite someone with vamos ...? or quer ...? A firm acceptance can set a place and time. A gente combina can leave details open. A polite refusal may give a reason or suggest another day.",
+          "ex": "Fechado, às oito no café.",
+          "exEn": "That's settled, eight at the café.",
+          "blank": "Fechado",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "invitations-and-arrangements.10",
+          "fr": "Obrigado pelo convite, mas vou viajar.",
+          "en": "Thanks for the invitation, but I'm going away.",
+          "note": "Invite someone with vamos ...? or quer ...? A firm acceptance can set a place and time. A gente combina can leave details open. A polite refusal may give a reason or suggest another day.",
+          "ex": "Obrigado pelo convite, mas vou viajar.",
+          "exEn": "Thanks for the invitation, but I'm going away.",
+          "blank": "convite",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "invitations-and-arrangements.p1",
+          "fr": "Vamos marcar o encontro?",
+          "ask": "Which reply confirms both time and place? «Vamos marcar o encontro?»",
+          "en": "Combinado, sexta às seis no café.",
+          "options": [
+            "A gente vê.",
+            "Talvez outra hora.",
+            "Vamos conversar depois."
+          ],
+          "ex": "Ficou combinado: sexta no café.",
+          "exEn": "It's settled: Friday at the café."
+        },
+        {
+          "id": "invitations-and-arrangements.p2",
+          "fr": "Hoje não dá. Pode ser domingo?",
+          "ask": "What does the friend propose? «Hoje não dá. Pode ser domingo?»",
+          "en": "meeting on Sunday instead",
+          "options": [
+            "meeting earlier today",
+            "cancelling all future meetings",
+            "meeting every evening"
+          ],
+          "ex": "Domingo pode ser às nove.",
+          "exEn": "Sunday at nine could work."
+        },
+        {
+          "id": "invitations-and-arrangements.p3",
+          "fr": "uma caminhada",
+          "ask": "Which invitation asks someone to join a walk? «uma caminhada»",
+          "en": "Quer caminhar comigo?",
+          "options": [
+            "Já voltei da caminhada.",
+            "Eu não posso caminhar hoje.",
+            "Foi uma caminhada longa."
+          ],
+          "ex": "Vamos caminhar no parque?",
+          "exEn": "Shall we walk in the park?"
+        }
+      ]
+    },
+    {
+      "id": "online-transactions",
+      "category": "phrasing",
+      "level": "A2",
+      "teaching": {
+        "rule": "In an online order, distinguish an item in the carrinho, an address for entrega, a payment confirmation, and a delivery status. Retirada means pickup. A completed payment does not itself say the order has arrived.",
+        "examples": [
+          {
+            "fr": "Adicionei o livro ao carrinho.",
+            "en": "I added the book to the cart.",
+            "note": "In an online order, distinguish an item in the carrinho, an address for entrega, a payment confirmation, and a delivery status. Retirada means pickup. A completed payment does not itself say the order has arrived."
+          },
+          {
+            "fr": "Confira o endereço de entrega.",
+            "en": "Check the delivery address.",
+            "note": "In an online order, distinguish an item in the carrinho, an address for entrega, a payment confirmation, and a delivery status. Retirada means pickup. A completed payment does not itself say the order has arrived."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "O pagamento foi aprovado.",
+            "en": "The payment was approved.",
+            "note": "In an online order, distinguish an item in the carrinho, an address for entrega, a payment confirmation, and a delivery status. Retirada means pickup. A completed payment does not itself say the order has arrived."
+          }
+        ],
+        "commonMistake": "Saiu para entrega means the parcel is out for delivery. Entregue means it was delivered. Do not treat those as the same status."
+      },
+      "items": [
+        {
+          "id": "online-transactions.1",
+          "fr": "Adicionei o livro ao carrinho.",
+          "en": "I added the book to the cart.",
+          "note": "In an online order, distinguish an item in the carrinho, an address for entrega, a payment confirmation, and a delivery status. Retirada means pickup. A completed payment does not itself say the order has arrived.",
+          "ex": "Adicionei o livro ao carrinho.",
+          "exEn": "I added the book to the cart.",
+          "blank": "carrinho",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "online-transactions.2",
+          "fr": "Confira o endereço de entrega.",
+          "en": "Check the delivery address.",
+          "note": "In an online order, distinguish an item in the carrinho, an address for entrega, a payment confirmation, and a delivery status. Retirada means pickup. A completed payment does not itself say the order has arrived.",
+          "ex": "Confira o endereço de entrega.",
+          "exEn": "Check the delivery address.",
+          "blank": "entrega",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "online-transactions.3",
+          "fr": "O pagamento foi aprovado.",
+          "en": "The payment was approved.",
+          "note": "In an online order, distinguish an item in the carrinho, an address for entrega, a payment confirmation, and a delivery status. Retirada means pickup. A completed payment does not itself say the order has arrived.",
+          "ex": "O pagamento foi aprovado.",
+          "exEn": "The payment was approved.",
+          "blank": "pagamento",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "online-transactions.4",
+          "fr": "Seu pedido foi enviado.",
+          "en": "Your order was shipped.",
+          "note": "In an online order, distinguish an item in the carrinho, an address for entrega, a payment confirmation, and a delivery status. Retirada means pickup. A completed payment does not itself say the order has arrived.",
+          "ex": "Seu pedido foi enviado.",
+          "exEn": "Your order was shipped.",
+          "blank": "pedido",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "online-transactions.5",
+          "fr": "Prefiro a retirada na loja.",
+          "en": "I prefer in-store pickup.",
+          "note": "In an online order, distinguish an item in the carrinho, an address for entrega, a payment confirmation, and a delivery status. Retirada means pickup. A completed payment does not itself say the order has arrived.",
+          "ex": "Prefiro a retirada na loja.",
+          "exEn": "I prefer in-store pickup.",
+          "blank": "retirada",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "online-transactions.6",
+          "fr": "Usei um cupom de desconto.",
+          "en": "I used a discount code.",
+          "note": "In an online order, distinguish an item in the carrinho, an address for entrega, a payment confirmation, and a delivery status. Retirada means pickup. A completed payment does not itself say the order has arrived.",
+          "ex": "Usei um cupom de desconto.",
+          "exEn": "I used a discount code.",
+          "blank": "cupom",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "online-transactions.7",
+          "fr": "O frete custa cinco reais.",
+          "en": "Shipping costs five reais.",
+          "note": "In an online order, distinguish an item in the carrinho, an address for entrega, a payment confirmation, and a delivery status. Retirada means pickup. A completed payment does not itself say the order has arrived.",
+          "ex": "O frete custa cinco reais.",
+          "exEn": "Shipping costs five reais.",
+          "blank": "frete",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "online-transactions.8",
+          "fr": "Digite a senha para entrar.",
+          "en": "Enter the password to sign in.",
+          "note": "In an online order, distinguish an item in the carrinho, an address for entrega, a payment confirmation, and a delivery status. Retirada means pickup. A completed payment does not itself say the order has arrived.",
+          "ex": "Digite a senha para entrar.",
+          "exEn": "Enter the password to sign in.",
+          "blank": "senha",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "online-transactions.9",
+          "fr": "Salvei o comprovante do Pix.",
+          "en": "I saved the Pix confirmation.",
+          "note": "In an online order, distinguish an item in the carrinho, an address for entrega, a payment confirmation, and a delivery status. Retirada means pickup. A completed payment does not itself say the order has arrived.",
+          "ex": "Salvei o comprovante do Pix.",
+          "exEn": "I saved the Pix confirmation.",
+          "blank": "comprovante",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "online-transactions.10",
+          "fr": "Quero cancelar este pedido.",
+          "en": "I want to cancel this order.",
+          "note": "In an online order, distinguish an item in the carrinho, an address for entrega, a payment confirmation, and a delivery status. Retirada means pickup. A completed payment does not itself say the order has arrived.",
+          "ex": "Quero cancelar este pedido.",
+          "exEn": "I want to cancel this order.",
+          "blank": "cancelar",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "online-transactions.p1",
+          "fr": "Pedido saiu para entrega.",
+          "ask": "What is the delivery status? «Pedido saiu para entrega.»",
+          "en": "out for delivery",
+          "options": [
+            "delivered",
+            "cancelled",
+            "awaiting payment"
+          ],
+          "ex": "Seu pacote saiu para entrega hoje.",
+          "exEn": "Your package went out for delivery today."
+        },
+        {
+          "id": "online-transactions.p2",
+          "fr": "Como quer receber?",
+          "ask": "Which option means collect it yourself? «Como quer receber?»",
+          "en": "Retirar na loja.",
+          "options": [
+            "Receber em casa.",
+            "Enviar pelo correio.",
+            "Entregar no trabalho."
+          ],
+          "ex": "Você pode retirar na loja amanhã.",
+          "exEn": "You can pick it up at the store tomorrow."
+        },
+        {
+          "id": "online-transactions.p3",
+          "fr": "Pagamento aprovado.",
+          "ask": "What changed when this notice appeared? «Pagamento aprovado.»",
+          "en": "the payment was accepted",
+          "options": [
+            "the parcel arrived",
+            "the address changed",
+            "the item was returned"
+          ],
+          "ex": "Seu pagamento foi aprovado agora.",
+          "exEn": "Your payment has just been approved."
+        }
+      ]
+    },
+    {
+      "id": "relaying-the-main-point",
+      "category": "phrasing",
+      "level": "A2",
+      "teaching": {
+        "rule": "To relay a short notice, identify the action someone must take and any condition that changes it. Keep the right day, location or exception. Summarize the practical point in a short message that your friend can act on.",
+        "examples": [
+          {
+            "fr": "A aula mudou de sala.",
+            "en": "Class has moved to a different room.",
+            "note": "To relay a short notice, identify the action someone must take and any condition that changes it. Keep the right day, location or exception. Summarize the practical point in a short message that your friend can act on."
+          },
+          {
+            "fr": "O evento foi adiado para terça.",
+            "en": "The event was postponed until Tuesday.",
+            "note": "To relay a short notice, identify the action someone must take and any condition that changes it. Keep the right day, location or exception. Summarize the practical point in a short message that your friend can act on."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Só entra quem tem ingresso.",
+            "en": "Only ticket holders can enter.",
+            "note": "To relay a short notice, identify the action someone must take and any condition that changes it. Keep the right day, location or exception. Summarize the practical point in a short message that your friend can act on."
+          }
+        ],
+        "commonMistake": "A notice can move a meeting without cancelling it. Preserve the new place or date instead of passing on only “there is a change.”"
+      },
+      "items": [
+        {
+          "id": "relaying-the-main-point.1",
+          "fr": "A aula mudou de sala.",
+          "en": "Class has moved to a different room.",
+          "note": "To relay a short notice, identify the action someone must take and any condition that changes it. Keep the right day, location or exception. Summarize the practical point in a short message that your friend can act on.",
+          "ex": "A aula mudou de sala.",
+          "exEn": "Class has moved to a different room.",
+          "blank": "mudou",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relaying-the-main-point.2",
+          "fr": "O evento foi adiado para terça.",
+          "en": "The event was postponed until Tuesday.",
+          "note": "To relay a short notice, identify the action someone must take and any condition that changes it. Keep the right day, location or exception. Summarize the practical point in a short message that your friend can act on.",
+          "ex": "O evento foi adiado para terça.",
+          "exEn": "The event was postponed until Tuesday.",
+          "blank": "adiado",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relaying-the-main-point.3",
+          "fr": "Só entra quem tem ingresso.",
+          "en": "Only ticket holders can enter.",
+          "note": "To relay a short notice, identify the action someone must take and any condition that changes it. Keep the right day, location or exception. Summarize the practical point in a short message that your friend can act on.",
+          "ex": "Só entra quem tem ingresso.",
+          "exEn": "Only ticket holders can enter.",
+          "blank": "ingresso",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relaying-the-main-point.4",
+          "fr": "A entrada principal está fechada.",
+          "en": "The main entrance is closed.",
+          "note": "To relay a short notice, identify the action someone must take and any condition that changes it. Keep the right day, location or exception. Summarize the practical point in a short message that your friend can act on.",
+          "ex": "A entrada principal está fechada.",
+          "exEn": "The main entrance is closed.",
+          "blank": "fechada",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relaying-the-main-point.5",
+          "fr": "Use a porta lateral.",
+          "en": "Use the side door.",
+          "note": "To relay a short notice, identify the action someone must take and any condition that changes it. Keep the right day, location or exception. Summarize the practical point in a short message that your friend can act on.",
+          "ex": "Use a porta lateral.",
+          "exEn": "Use the side door.",
+          "blank": "lateral",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relaying-the-main-point.6",
+          "fr": "O ônibus sai mais cedo hoje.",
+          "en": "The bus leaves earlier today.",
+          "note": "To relay a short notice, identify the action someone must take and any condition that changes it. Keep the right day, location or exception. Summarize the practical point in a short message that your friend can act on.",
+          "ex": "O ônibus sai mais cedo hoje.",
+          "exEn": "The bus leaves earlier today.",
+          "blank": "mais cedo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relaying-the-main-point.7",
+          "fr": "A água volta amanhã.",
+          "en": "The water comes back tomorrow.",
+          "note": "To relay a short notice, identify the action someone must take and any condition that changes it. Keep the right day, location or exception. Summarize the practical point in a short message that your friend can act on.",
+          "ex": "A água volta amanhã.",
+          "exEn": "The water comes back tomorrow.",
+          "blank": "amanhã",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relaying-the-main-point.8",
+          "fr": "O jogo foi cancelado por causa da chuva.",
+          "en": "The match was cancelled due to rain.",
+          "note": "To relay a short notice, identify the action someone must take and any condition that changes it. Keep the right day, location or exception. Summarize the practical point in a short message that your friend can act on.",
+          "ex": "O jogo foi cancelado por causa da chuva.",
+          "exEn": "The match was cancelled due to rain.",
+          "blank": "cancelado",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relaying-the-main-point.9",
+          "fr": "Guarde a senha até ser chamado.",
+          "en": "Keep the ticket number until you're called.",
+          "note": "To relay a short notice, identify the action someone must take and any condition that changes it. Keep the right day, location or exception. Summarize the practical point in a short message that your friend can act on.",
+          "ex": "Guarde a senha até ser chamado.",
+          "exEn": "Keep the ticket number until you're called.",
+          "blank": "senha",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relaying-the-main-point.10",
+          "fr": "Traga um documento com foto.",
+          "en": "Bring photo identification.",
+          "note": "To relay a short notice, identify the action someone must take and any condition that changes it. Keep the right day, location or exception. Summarize the practical point in a short message that your friend can act on.",
+          "ex": "Traga um documento com foto.",
+          "exEn": "Bring photo identification.",
+          "blank": "documento",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "relaying-the-main-point.p1",
+          "fr": "A reunião de sexta passou para sábado, no mesmo local.",
+          "ask": "Which message preserves the change? «A reunião de sexta passou para sábado, no mesmo local.»",
+          "en": "Agora é sábado, no mesmo lugar.",
+          "options": [
+            "Agora é sexta, em outro lugar.",
+            "Foi cancelada.",
+            "Agora é domingo, no mesmo lugar."
+          ],
+          "ex": "A reunião será sábado no mesmo local.",
+          "exEn": "The meeting will be on Saturday at the same place."
+        },
+        {
+          "id": "relaying-the-main-point.p2",
+          "fr": "A entrada principal está em obras. Use a lateral.",
+          "ask": "What should your friend do? «A entrada principal está em obras. Use a lateral.»",
+          "en": "enter through the side door",
+          "options": [
+            "enter through the main door",
+            "enter through any door",
+            "wait for next week"
+          ],
+          "ex": "Hoje a entrada é pela lateral.",
+          "exEn": "Today's entrance is through the side."
+        },
+        {
+          "id": "relaying-the-main-point.p3",
+          "fr": "Sem documento com foto não há atendimento.",
+          "ask": "Which detail must be relayed? «Sem documento com foto não há atendimento.»",
+          "en": "bring photo identification",
+          "options": [
+            "bring cash only",
+            "come in the morning",
+            "bring a second ticket"
+          ],
+          "ex": "Para o atendimento, leve um documento com foto.",
+          "exEn": "For the appointment, bring photo identification."
+        }
+      ]
+    },
+    {
+      "id": "group-task-language",
+      "category": "phrasing",
+      "level": "A2",
+      "teaching": {
+        "rule": "In a shared task, ask for opinions, propose an action and offer to take a specific role. Posso anotar as ideias volunteers to take notes; quem quer apresentar? asks who will present. Match your reply to the role requested.",
+        "examples": [
+          {
+            "fr": "O que vocês acham disso?",
+            "en": "What do you all think about this?",
+            "note": "In a shared task, ask for opinions, propose an action and offer to take a specific role. Posso anotar as ideias volunteers to take notes; quem quer apresentar? asks who will present. Match your reply to the role requested."
+          },
+          {
+            "fr": "Eu posso anotar as ideias.",
+            "en": "I can write down the ideas.",
+            "note": "In a shared task, ask for opinions, propose an action and offer to take a specific role. Posso anotar as ideias volunteers to take notes; quem quer apresentar? asks who will present. Match your reply to the role requested."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Quem quer apresentar o trabalho?",
+            "en": "Who wants to present the work?",
+            "note": "In a shared task, ask for opinions, propose an action and offer to take a specific role. Posso anotar as ideias volunteers to take notes; quem quer apresentar? asks who will present. Match your reply to the role requested."
+          }
+        ],
+        "commonMistake": "An offer and an assignment are different. Eu anoto volunteers the speaker, while você pode anotar? asks someone else to do it."
+      },
+      "items": [
+        {
+          "id": "group-task-language.1",
+          "fr": "O que vocês acham disso?",
+          "en": "What do you all think about this?",
+          "note": "In a shared task, ask for opinions, propose an action and offer to take a specific role. Posso anotar as ideias volunteers to take notes; quem quer apresentar? asks who will present. Match your reply to the role requested.",
+          "ex": "O que vocês acham disso?",
+          "exEn": "What do you all think about this?",
+          "blank": "acham",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "group-task-language.2",
+          "fr": "Eu posso anotar as ideias.",
+          "en": "I can write down the ideas.",
+          "note": "In a shared task, ask for opinions, propose an action and offer to take a specific role. Posso anotar as ideias volunteers to take notes; quem quer apresentar? asks who will present. Match your reply to the role requested.",
+          "ex": "Eu posso anotar as ideias.",
+          "exEn": "I can write down the ideas.",
+          "blank": "anotar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "group-task-language.3",
+          "fr": "Quem quer apresentar o trabalho?",
+          "en": "Who wants to present the work?",
+          "note": "In a shared task, ask for opinions, propose an action and offer to take a specific role. Posso anotar as ideias volunteers to take notes; quem quer apresentar? asks who will present. Match your reply to the role requested.",
+          "ex": "Quem quer apresentar o trabalho?",
+          "exEn": "Who wants to present the work?",
+          "blank": "apresentar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "group-task-language.4",
+          "fr": "Vamos dividir as tarefas.",
+          "en": "Let's divide up the tasks.",
+          "note": "In a shared task, ask for opinions, propose an action and offer to take a specific role. Posso anotar as ideias volunteers to take notes; quem quer apresentar? asks who will present. Match your reply to the role requested.",
+          "ex": "Vamos dividir as tarefas.",
+          "exEn": "Let's divide up the tasks.",
+          "blank": "dividir",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "group-task-language.5",
+          "fr": "Você pode ler o enunciado?",
+          "en": "Can you read the instructions?",
+          "note": "In a shared task, ask for opinions, propose an action and offer to take a specific role. Posso anotar as ideias volunteers to take notes; quem quer apresentar? asks who will present. Match your reply to the role requested.",
+          "ex": "Você pode ler o enunciado?",
+          "exEn": "Can you read the instructions?",
+          "blank": "ler",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "group-task-language.6",
+          "fr": "Eu cuido dos desenhos.",
+          "en": "I'll handle the drawings.",
+          "note": "In a shared task, ask for opinions, propose an action and offer to take a specific role. Posso anotar as ideias volunteers to take notes; quem quer apresentar? asks who will present. Match your reply to the role requested.",
+          "ex": "Eu cuido dos desenhos.",
+          "exEn": "I'll handle the drawings.",
+          "blank": "cuido",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "group-task-language.7",
+          "fr": "Concordo com a Bia.",
+          "en": "I agree with Bia.",
+          "note": "In a shared task, ask for opinions, propose an action and offer to take a specific role. Posso anotar as ideias volunteers to take notes; quem quer apresentar? asks who will present. Match your reply to the role requested.",
+          "ex": "Concordo com a Bia.",
+          "exEn": "I agree with Bia.",
+          "blank": "Concordo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "group-task-language.8",
+          "fr": "Tenho outra sugestão.",
+          "en": "I have another suggestion.",
+          "note": "In a shared task, ask for opinions, propose an action and offer to take a specific role. Posso anotar as ideias volunteers to take notes; quem quer apresentar? asks who will present. Match your reply to the role requested.",
+          "ex": "Tenho outra sugestão.",
+          "exEn": "I have another suggestion.",
+          "blank": "sugestão",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "group-task-language.9",
+          "fr": "Podemos rever o texto juntos.",
+          "en": "We can review the text together.",
+          "note": "In a shared task, ask for opinions, propose an action and offer to take a specific role. Posso anotar as ideias volunteers to take notes; quem quer apresentar? asks who will present. Match your reply to the role requested.",
+          "ex": "Podemos rever o texto juntos.",
+          "exEn": "We can review the text together.",
+          "blank": "rever",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "group-task-language.10",
+          "fr": "Quem vai enviar o arquivo?",
+          "en": "Who's going to send the file?",
+          "note": "In a shared task, ask for opinions, propose an action and offer to take a specific role. Posso anotar as ideias volunteers to take notes; quem quer apresentar? asks who will present. Match your reply to the role requested.",
+          "ex": "Quem vai enviar o arquivo?",
+          "exEn": "Who's going to send the file?",
+          "blank": "enviar",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "group-task-language.p1",
+          "fr": "Quem pode anotar as ideias?",
+          "ask": "Which reply volunteers to take notes? «Quem pode anotar as ideias?»",
+          "en": "Eu anoto.",
+          "options": [
+            "Eu apresento.",
+            "Eu leio em voz alta.",
+            "Eu envio o arquivo."
+          ],
+          "ex": "Eu anoto enquanto vocês falam.",
+          "exEn": "I'll take notes while you talk."
+        },
+        {
+          "id": "group-task-language.p2",
+          "fr": "O que vocês acham do título?",
+          "ask": "What does the speaker request? «O que vocês acham do título?»",
+          "en": "the group's opinion on the title",
+          "options": [
+            "the group's signatures",
+            "a photo from each person",
+            "a new file format"
+          ],
+          "ex": "Vocês gostam desse título?",
+          "exEn": "Do you all like that title?"
+        },
+        {
+          "id": "group-task-language.p3",
+          "fr": "Eu desenho, a Lia revisa e o Rui envia o arquivo.",
+          "ask": "Who will send the file? «Eu desenho, a Lia revisa e o Rui envia o arquivo.»",
+          "en": "Rui",
+          "options": [
+            "Lia",
+            "the speaker",
+            "nobody"
+          ],
+          "ex": "Rui ficou de enviar o arquivo.",
+          "exEn": "Rui agreed to send the file."
+        }
+      ]
+    },
+    {
+      "id": "polite-requests",
+      "category": "register",
+      "level": "A2",
+      "teaching": {
+        "rule": "To soften a request, use por favor or a conditional such as poderia. Você pode ...? is also common and can be polite with appropriate tone. Choose the form of address the listener normally uses.",
+        "examples": [
+          {
+            "fr": "Poderia falar mais devagar?",
+            "en": "Could you speak more slowly?",
+            "note": "To soften a request, use por favor or a conditional such as poderia. Você pode ...? is also common and can be polite with appropriate tone. Choose the form of address the listener normally uses."
+          },
+          {
+            "fr": "Pode fechar a porta, por favor?",
+            "en": "Could you close the door, please?",
+            "note": "To soften a request, use por favor or a conditional such as poderia. Você pode ...? is also common and can be polite with appropriate tone. Choose the form of address the listener normally uses."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "O senhor pode assinar aqui?",
+            "en": "Could you sign here, sir?",
+            "note": "To soften a request, use por favor or a conditional such as poderia. Você pode ...? is also common and can be polite with appropriate tone. Choose the form of address the listener normally uses."
+          }
+        ],
+        "commonMistake": "A conditional request does not normally ask what someone was physically capable of in the past. Could you close the door? is a present request in this setting."
+      },
+      "items": [
+        {
+          "id": "polite-requests.1",
+          "fr": "Poderia falar mais devagar?",
+          "en": "Could you speak more slowly?",
+          "note": "To soften a request, use por favor or a conditional such as poderia. Você pode ...? is also common and can be polite with appropriate tone. Choose the form of address the listener normally uses.",
+          "ex": "Poderia falar mais devagar?",
+          "exEn": "Could you speak more slowly?",
+          "blank": "Poderia",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "polite-requests.2",
+          "fr": "Pode fechar a porta, por favor?",
+          "en": "Could you close the door, please?",
+          "note": "To soften a request, use por favor or a conditional such as poderia. Você pode ...? is also common and can be polite with appropriate tone. Choose the form of address the listener normally uses.",
+          "ex": "Pode fechar a porta, por favor?",
+          "exEn": "Could you close the door, please?",
+          "blank": "por favor",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "polite-requests.3",
+          "fr": "O senhor pode assinar aqui?",
+          "en": "Could you sign here, sir?",
+          "note": "To soften a request, use por favor or a conditional such as poderia. Você pode ...? is also common and can be polite with appropriate tone. Choose the form of address the listener normally uses.",
+          "ex": "O senhor pode assinar aqui?",
+          "exEn": "Could you sign here, sir?",
+          "blank": "assinar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "polite-requests.4",
+          "fr": "A senhora poderia esperar um momento?",
+          "en": "Could you wait a moment, ma'am?",
+          "note": "To soften a request, use por favor or a conditional such as poderia. Você pode ...? is also common and can be polite with appropriate tone. Choose the form of address the listener normally uses.",
+          "ex": "A senhora poderia esperar um momento?",
+          "exEn": "Could you wait a moment, ma'am?",
+          "blank": "esperar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "polite-requests.5",
+          "fr": "Você se importa de abrir a janela?",
+          "en": "Do you mind opening the window?",
+          "note": "To soften a request, use por favor or a conditional such as poderia. Você pode ...? is also common and can be polite with appropriate tone. Choose the form of address the listener normally uses.",
+          "ex": "Você se importa de abrir a janela?",
+          "exEn": "Do you mind opening the window?",
+          "blank": "importa",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "polite-requests.6",
+          "fr": "Queria pedir uma informação.",
+          "en": "I'd like to ask for some information.",
+          "note": "To soften a request, use por favor or a conditional such as poderia. Você pode ...? is also common and can be polite with appropriate tone. Choose the form of address the listener normally uses.",
+          "ex": "Queria pedir uma informação.",
+          "exEn": "I'd like to ask for some information.",
+          "blank": "Queria",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "polite-requests.7",
+          "fr": "Você pode me mostrar o caminho?",
+          "en": "Could you show me the way?",
+          "note": "To soften a request, use por favor or a conditional such as poderia. Você pode ...? is also common and can be polite with appropriate tone. Choose the form of address the listener normally uses.",
+          "ex": "Você pode me mostrar o caminho?",
+          "exEn": "Could you show me the way?",
+          "blank": "mostrar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "polite-requests.8",
+          "fr": "Poderia repetir a pergunta?",
+          "en": "Could you repeat the question?",
+          "note": "To soften a request, use por favor or a conditional such as poderia. Você pode ...? is also common and can be polite with appropriate tone. Choose the form of address the listener normally uses.",
+          "ex": "Poderia repetir a pergunta?",
+          "exEn": "Could you repeat the question?",
+          "blank": "repetir",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "polite-requests.9",
+          "fr": "Pode me emprestar uma caneta?",
+          "en": "Could you lend me a pen?",
+          "note": "To soften a request, use por favor or a conditional such as poderia. Você pode ...? is also common and can be polite with appropriate tone. Choose the form of address the listener normally uses.",
+          "ex": "Pode me emprestar uma caneta?",
+          "exEn": "Could you lend me a pen?",
+          "blank": "emprestar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "polite-requests.10",
+          "fr": "Com licença, há lugar aqui?",
+          "en": "Excuse me, is there room here?",
+          "note": "To soften a request, use por favor or a conditional such as poderia. Você pode ...? is also common and can be polite with appropriate tone. Choose the form of address the listener normally uses.",
+          "ex": "Com licença, há lugar aqui?",
+          "exEn": "Excuse me, is there room here?",
+          "blank": "Com licença",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "polite-requests.p1",
+          "fr": "Poderia repetir o endereço, por favor?",
+          "ask": "What is the speaker asking the listener to do? «Poderia repetir o endereço, por favor?»",
+          "en": "repeat the address",
+          "options": [
+            "write a new address",
+            "move to another address",
+            "confirm a payment"
+          ],
+          "ex": "Pode repetir a rua, por favor?",
+          "exEn": "Could you repeat the street name, please?"
+        },
+        {
+          "id": "polite-requests.p2",
+          "fr": "o som está alto",
+          "ask": "Which request asks politely for less volume? «o som está alto»",
+          "en": "Poderia baixar o volume?",
+          "options": [
+            "Quer aumentar o volume?",
+            "O volume já baixou.",
+            "Você ouviu o som?"
+          ],
+          "ex": "Pode baixar o som um pouco?",
+          "exEn": "Could you turn the sound down a little?"
+        },
+        {
+          "id": "polite-requests.p3",
+          "fr": "___ poderia entrar agora, dona Bia?",
+          "ask": "Choose respectful direct address to this woman. «___ poderia entrar agora, dona Bia?»",
+          "en": "A senhora",
+          "options": [
+            "O senhor",
+            "Eles",
+            "Nós"
+          ],
+          "ex": "A senhora poderia sentar aqui?",
+          "exEn": "Could you sit here, ma'am?"
+        }
+      ]
+    },
+    {
+      "id": "informal-messages",
+      "category": "register",
+      "level": "A2",
+      "teaching": {
+        "rule": "In everyday messages, vc usually represents você and tb or tbm means também. A reader uses context to recover the full words. A short response such as já chego can mean the person will arrive soon.",
+        "examples": [
+          {
+            "fr": "Vc já chegou?",
+            "en": "Have you arrived yet?",
+            "note": "In everyday messages, vc usually represents você and tb or tbm means também. A reader uses context to recover the full words. A short response such as já chego can mean the person will arrive soon."
+          },
+          {
+            "fr": "Eu tb vou.",
+            "en": "I'm going too.",
+            "note": "In everyday messages, vc usually represents você and tb or tbm means também. A reader uses context to recover the full words. A short response such as já chego can mean the person will arrive soon."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Tbm gostei da foto.",
+            "en": "I liked the photo too.",
+            "note": "In everyday messages, vc usually represents você and tb or tbm means também. A reader uses context to recover the full words. A short response such as já chego can mean the person will arrive soon."
+          }
+        ],
+        "commonMistake": "Keep abbreviated forms for informal messages. In a formal application or school letter, write você and também in full."
+      },
+      "items": [
+        {
+          "id": "informal-messages.1",
+          "fr": "Vc já chegou?",
+          "en": "Have you arrived yet?",
+          "note": "In everyday messages, vc usually represents você and tb or tbm means também. A reader uses context to recover the full words. A short response such as já chego can mean the person will arrive soon.",
+          "ex": "Vc já chegou?",
+          "exEn": "Have you arrived yet?",
+          "blank": "Vc",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "informal-messages.2",
+          "fr": "Eu tb vou.",
+          "en": "I'm going too.",
+          "note": "In everyday messages, vc usually represents você and tb or tbm means também. A reader uses context to recover the full words. A short response such as já chego can mean the person will arrive soon.",
+          "ex": "Eu tb vou.",
+          "exEn": "I'm going too.",
+          "blank": "tb",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "informal-messages.3",
+          "fr": "Tbm gostei da foto.",
+          "en": "I liked the photo too.",
+          "note": "In everyday messages, vc usually represents você and tb or tbm means também. A reader uses context to recover the full words. A short response such as já chego can mean the person will arrive soon.",
+          "ex": "Tbm gostei da foto.",
+          "exEn": "I liked the photo too.",
+          "blank": "Tbm",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "informal-messages.4",
+          "fr": "Já chego, tô perto.",
+          "en": "I'll be there soon; I'm close.",
+          "note": "In everyday messages, vc usually represents você and tb or tbm means também. A reader uses context to recover the full words. A short response such as já chego can mean the person will arrive soon.",
+          "ex": "Já chego, tô perto.",
+          "exEn": "I'll be there soon; I'm close.",
+          "blank": "chego",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "informal-messages.5",
+          "fr": "Pode mandar a localização?",
+          "en": "Can you send the location?",
+          "note": "In everyday messages, vc usually represents você and tb or tbm means também. A reader uses context to recover the full words. A short response such as já chego can mean the person will arrive soon.",
+          "ex": "Pode mandar a localização?",
+          "exEn": "Can you send the location?",
+          "blank": "localização",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "informal-messages.6",
+          "fr": "Valeu pela ajuda!",
+          "en": "Thanks for the help!",
+          "note": "In everyday messages, vc usually represents você and tb or tbm means também. A reader uses context to recover the full words. A short response such as já chego can mean the person will arrive soon.",
+          "ex": "Valeu pela ajuda!",
+          "exEn": "Thanks for the help!",
+          "blank": "ajuda",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "informal-messages.7",
+          "fr": "A gente se fala amanhã.",
+          "en": "We'll talk tomorrow.",
+          "note": "In everyday messages, vc usually represents você and tb or tbm means também. A reader uses context to recover the full words. A short response such as já chego can mean the person will arrive soon.",
+          "ex": "A gente se fala amanhã.",
+          "exEn": "We'll talk tomorrow.",
+          "blank": "fala",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "informal-messages.8",
+          "fr": "Chego em dez minutos.",
+          "en": "I'll arrive in ten minutes.",
+          "note": "In everyday messages, vc usually represents você and tb or tbm means também. A reader uses context to recover the full words. A short response such as já chego can mean the person will arrive soon.",
+          "ex": "Chego em dez minutos.",
+          "exEn": "I'll arrive in ten minutes.",
+          "blank": "dez",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "informal-messages.9",
+          "fr": "Foi mal pelo atraso.",
+          "en": "Sorry about being late.",
+          "note": "In everyday messages, vc usually represents você and tb or tbm means também. A reader uses context to recover the full words. A short response such as já chego can mean the person will arrive soon.",
+          "ex": "Foi mal pelo atraso.",
+          "exEn": "Sorry about being late.",
+          "blank": "mal",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "informal-messages.10",
+          "fr": "Até mais, Bia!",
+          "en": "See you later, Bia!",
+          "note": "In everyday messages, vc usually represents você and tb or tbm means também. A reader uses context to recover the full words. A short response such as já chego can mean the person will arrive soon.",
+          "ex": "Até mais, Bia!",
+          "exEn": "See you later, Bia!",
+          "blank": "mais",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "informal-messages.p1",
+          "fr": "Vc vem hoje?",
+          "ask": "Which full word fits vc in this chat? «Vc vem hoje?»",
+          "en": "você",
+          "options": [
+            "vocês",
+            "vamos",
+            "valeu"
+          ],
+          "ex": "Você vem hoje também?",
+          "exEn": "Are you coming today too?"
+        },
+        {
+          "id": "informal-messages.p2",
+          "fr": "A Ana vai. Eu tb vou.",
+          "ask": "Who is going? «A Ana vai. Eu tb vou.»",
+          "en": "Ana and the writer",
+          "options": [
+            "only Ana",
+            "only the writer",
+            "nobody"
+          ],
+          "ex": "Eu também vou com a Ana.",
+          "exEn": "I'm going with Ana too."
+        },
+        {
+          "id": "informal-messages.p3",
+          "fr": "Tô perto. Chego em dez minutos.",
+          "ask": "When does the friend say they will arrive? «Tô perto. Chego em dez minutos.»",
+          "en": "in ten minutes",
+          "options": [
+            "ten minutes ago",
+            "at ten o'clock exactly",
+            "tomorrow morning"
+          ],
+          "ex": "Ela disse que chega em dez minutos.",
+          "exEn": "She said she'd arrive in ten minutes."
+        }
+      ]
+    },
+    {
+      "id": "tu-regional-variety",
+      "category": "register",
+      "level": "A2",
+      "teaching": {
+        "rule": "Some Brazilian speakers use tu in informal address. Depending on region and speaker, tu can accompany a second-person form such as tu falas or a form also used with você, as in tu fala. Recognize the addressee without requiring one regional choice in production.",
+        "examples": [
+          {
+            "fr": "Tu vai também?",
+            "en": "Are you going too?",
+            "note": "Some Brazilian speakers use tu in informal address. Depending on region and speaker, tu can accompany a second-person form such as tu falas or a form also used with você, as in tu fala. Recognize the addressee without requiring one regional choice in production."
+          },
+          {
+            "fr": "Tu vais amanhã?",
+            "en": "Are you going tomorrow?",
+            "note": "Some Brazilian speakers use tu in informal address. Depending on region and speaker, tu can accompany a second-person form such as tu falas or a form also used with você, as in tu fala. Recognize the addressee without requiring one regional choice in production."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Tu gosta de música?",
+            "en": "Do you like music?",
+            "note": "Some Brazilian speakers use tu in informal address. Depending on region and speaker, tu can accompany a second-person form such as tu falas or a form also used with você, as in tu fala. Recognize the addressee without requiring one regional choice in production."
+          }
+        ],
+        "commonMistake": "A third-person-shaped verb next to tu does not mean somebody is talking about a third person. Listen to who is being addressed. This unit is receptive."
+      },
+      "items": [
+        {
+          "id": "tu-regional-variety.1",
+          "fr": "Tu vai também?",
+          "en": "Are you going too?",
+          "note": "Some Brazilian speakers use tu in informal address. Depending on region and speaker, tu can accompany a second-person form such as tu falas or a form also used with você, as in tu fala. Recognize the addressee without requiring one regional choice in production.",
+          "ex": "Tu vai também?",
+          "exEn": "Are you going too?",
+          "blank": "Tu",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "tu-regional-variety.2",
+          "fr": "Tu vais amanhã?",
+          "en": "Are you going tomorrow?",
+          "note": "Some Brazilian speakers use tu in informal address. Depending on region and speaker, tu can accompany a second-person form such as tu falas or a form also used with você, as in tu fala. Recognize the addressee without requiring one regional choice in production.",
+          "ex": "Tu vais amanhã?",
+          "exEn": "Are you going tomorrow?",
+          "blank": "vais",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "tu-regional-variety.3",
+          "fr": "Tu gosta de música?",
+          "en": "Do you like music?",
+          "note": "Some Brazilian speakers use tu in informal address. Depending on region and speaker, tu can accompany a second-person form such as tu falas or a form also used with você, as in tu fala. Recognize the addressee without requiring one regional choice in production.",
+          "ex": "Tu gosta de música?",
+          "exEn": "Do you like music?",
+          "blank": "Tu",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "tu-regional-variety.4",
+          "fr": "Tu gostas de ler?",
+          "en": "Do you like reading?",
+          "note": "Some Brazilian speakers use tu in informal address. Depending on region and speaker, tu can accompany a second-person form such as tu falas or a form also used with você, as in tu fala. Recognize the addressee without requiring one regional choice in production.",
+          "ex": "Tu gostas de ler?",
+          "exEn": "Do you like reading?",
+          "blank": "gostas",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "tu-regional-variety.5",
+          "fr": "Tu mora aqui perto?",
+          "en": "Do you live nearby?",
+          "note": "Some Brazilian speakers use tu in informal address. Depending on region and speaker, tu can accompany a second-person form such as tu falas or a form also used with você, as in tu fala. Recognize the addressee without requiring one regional choice in production.",
+          "ex": "Tu mora aqui perto?",
+          "exEn": "Do you live nearby?",
+          "blank": "Tu",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "tu-regional-variety.6",
+          "fr": "Tu moras no centro?",
+          "en": "Do you live downtown?",
+          "note": "Some Brazilian speakers use tu in informal address. Depending on region and speaker, tu can accompany a second-person form such as tu falas or a form also used with você, as in tu fala. Recognize the addressee without requiring one regional choice in production.",
+          "ex": "Tu moras no centro?",
+          "exEn": "Do you live downtown?",
+          "blank": "moras",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "tu-regional-variety.7",
+          "fr": "Tu sabe o caminho?",
+          "en": "Do you know the way?",
+          "note": "Some Brazilian speakers use tu in informal address. Depending on region and speaker, tu can accompany a second-person form such as tu falas or a form also used with você, as in tu fala. Recognize the addressee without requiring one regional choice in production.",
+          "ex": "Tu sabe o caminho?",
+          "exEn": "Do you know the way?",
+          "blank": "Tu",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "tu-regional-variety.8",
+          "fr": "Tu sabes a hora?",
+          "en": "Do you know what time it is?",
+          "note": "Some Brazilian speakers use tu in informal address. Depending on region and speaker, tu can accompany a second-person form such as tu falas or a form also used with você, as in tu fala. Recognize the addressee without requiring one regional choice in production.",
+          "ex": "Tu sabes a hora?",
+          "exEn": "Do you know what time it is?",
+          "blank": "sabes",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "tu-regional-variety.9",
+          "fr": "Tu quer café?",
+          "en": "Would you like coffee?",
+          "note": "Some Brazilian speakers use tu in informal address. Depending on region and speaker, tu can accompany a second-person form such as tu falas or a form also used with você, as in tu fala. Recognize the addressee without requiring one regional choice in production.",
+          "ex": "Tu quer café?",
+          "exEn": "Would you like coffee?",
+          "blank": "Tu",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "tu-regional-variety.10",
+          "fr": "Tu queres mais água?",
+          "en": "Would you like more water?",
+          "note": "Some Brazilian speakers use tu in informal address. Depending on region and speaker, tu can accompany a second-person form such as tu falas or a form also used with você, as in tu fala. Recognize the addressee without requiring one regional choice in production.",
+          "ex": "Tu queres mais água?",
+          "exEn": "Would you like more water?",
+          "blank": "queres",
+          "alts": [],
+          "testable": false
+        }
+      ],
+      "probes": [
+        {
+          "id": "tu-regional-variety.p1",
+          "fr": "Tu mora aqui?",
+          "ask": "Whom does the speaker address in this regional usage? «Tu mora aqui?»",
+          "en": "one familiar listener",
+          "options": [
+            "the speaker alone",
+            "several strangers",
+            "someone absent"
+          ],
+          "ex": "Tu mora perto da escola?",
+          "exEn": "Do you live near the school?",
+          "mode": "recognition"
+        },
+        {
+          "id": "tu-regional-variety.p2",
+          "fr": "Tu gostas? / Tu gosta?",
+          "ask": "What difference can these two familiar questions reflect? «Tu gostas? / Tu gosta?»",
+          "en": "regional or individual verb agreement with tu",
+          "options": [
+            "past versus future time",
+            "one versus several listeners",
+            "a change from you to he"
+          ],
+          "ex": "Tu gostas desse lugar?",
+          "exEn": "Do you like this place?",
+          "mode": "recognition"
+        },
+        {
+          "id": "tu-regional-variety.p3",
+          "fr": "Tu quer vir?",
+          "ask": "Which question has the same basic meaning in a você variety? «Tu quer vir?»",
+          "en": "Você quer vir?",
+          "options": [
+            "Ela quer vir?",
+            "Vocês querem vir?",
+            "Eu quero vir?"
+          ],
+          "ex": "Tu quer vir com a gente?",
+          "exEn": "Do you want to come along with us?",
+          "mode": "recognition"
         }
       ]
     }

@@ -16561,6 +16561,1846 @@
           "ask": "Which activity is suggested? Satranç oynayalım mı?"
         }
       ]
+    },
+    {
+      "id": "describing-people",
+      "level": "A2",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "Describe people with ordinary adjectives and phrases naming appearance or character. Uzun boylu describes height and gözlüklü describes someone wearing glasses. Character and temporary mood use different words.",
+        "examples": [
+          {
+            "fr": "Dayım uzun boylu.",
+            "en": "My uncle is tall.",
+            "note": "Uzun boylu describes height."
+          },
+          {
+            "fr": "Ece kısa saçlı.",
+            "en": "Ece has short hair.",
+            "note": "-lı makes a descriptive phrase."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Can bugün sessiz.",
+            "en": "Can is quiet today.",
+            "note": "Bugün marks a temporary observation."
+          }
+        ],
+        "commonMistake": "Güler yüzlü means friendly or smiling. Today someone can be üzgün, sad, even if usually güler yüzlü."
+      },
+      "items": [
+        {
+          "id": "describing-people.1",
+          "fr": "Dayım uzun boylu.",
+          "en": "My uncle is tall.",
+          "ex": "Dayım uzun boylu.",
+          "exEn": "My uncle is tall.",
+          "blank": "uzun boylu",
+          "note": "Uzun boylu describes height.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "describing-people.2",
+          "fr": "Ece kısa saçlı.",
+          "en": "Ece has short hair.",
+          "ex": "Ece kısa saçlı.",
+          "exEn": "Ece has short hair.",
+          "blank": "kısa saçlı",
+          "note": "-lı makes a descriptive phrase.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "describing-people.3",
+          "fr": "Can bugün sessiz.",
+          "en": "Can is quiet today.",
+          "ex": "Can bugün sessiz.",
+          "exEn": "Can is quiet today.",
+          "blank": "sessiz",
+          "note": "Bugün marks a temporary observation.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "describing-people.4",
+          "fr": "Arkadaşım güler yüzlü.",
+          "en": "My friend has a friendly smile.",
+          "ex": "Arkadaşım güler yüzlü.",
+          "exEn": "My friend has a friendly smile.",
+          "blank": "güler yüzlü",
+          "note": "Güler yüzlü describes a welcoming manner.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "describing-people.5",
+          "fr": "Kapıdaki kişi gözlüklü.",
+          "en": "The person at the door is wearing glasses.",
+          "ex": "Kapıdaki kişi gözlüklü.",
+          "exEn": "The person at the door is wearing glasses.",
+          "blank": "gözlüklü",
+          "note": "-lü means having glasses.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "describing-people.6",
+          "fr": "Ablam çok sabırlı.",
+          "en": "My older sister is very patient.",
+          "ex": "Ablam çok sabırlı.",
+          "exEn": "My older sister is very patient.",
+          "blank": "sabırlı",
+          "note": "Sabırlı describes character.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "describing-people.7",
+          "fr": "Bu çocuk meraklı.",
+          "en": "This child is curious.",
+          "ex": "Bu çocuk meraklı.",
+          "exEn": "This child is curious.",
+          "blank": "meraklı",
+          "note": "Meraklı describes curiosity.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "describing-people.8",
+          "fr": "Dedem beyaz saçlı.",
+          "en": "My grandfather has white hair.",
+          "ex": "Dedem beyaz saçlı.",
+          "exEn": "My grandfather has white hair.",
+          "blank": "beyaz saçlı",
+          "note": "Saçlı is used with a hair description.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "describing-people.9",
+          "fr": "Yeni komşumuz yardımsever.",
+          "en": "Our new neighbor is helpful.",
+          "ex": "Yeni komşumuz yardımsever.",
+          "exEn": "Our new neighbor is helpful.",
+          "blank": "yardımsever",
+          "note": "Yardımsever describes willingness to help.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "describing-people.10",
+          "fr": "Ali biraz utangaç.",
+          "en": "Ali is a little shy.",
+          "ex": "Ali biraz utangaç.",
+          "exEn": "Ali is a little shy.",
+          "blank": "utangaç",
+          "note": "Utangaç describes shyness.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "describing-people.p1",
+          "fr": "Gözlüklü bir kadın.",
+          "en": "A woman wearing glasses.",
+          "options": [
+            "A woman with short hair.",
+            "A very tall woman.",
+            "A woman wearing a hat."
+          ],
+          "ex": "Gözlüklü bir kadın geldi.",
+          "exEn": "A woman wearing glasses arrived.",
+          "mode": "recognition",
+          "ask": "Which identifying feature is given? Gözlüklü bir kadın."
+        },
+        {
+          "id": "describing-people.p2",
+          "fr": "Uzun boylu.",
+          "en": "Tall.",
+          "options": [
+            "Patient.",
+            "Curious.",
+            "Quiet."
+          ],
+          "ex": "O uzun boylu.",
+          "exEn": "That person is tall.",
+          "mode": "recognition",
+          "ask": "Which quality does the phrase express? Uzun boylu."
+        },
+        {
+          "id": "describing-people.p3",
+          "fr": "Çok sabırlı.",
+          "en": "Very patient.",
+          "options": [
+            "Very short.",
+            "Very shy.",
+            "Very tired."
+          ],
+          "ex": "Ablam çok sabırlı.",
+          "exEn": "My older sister is very patient.",
+          "mode": "recognition",
+          "ask": "Which character trait is described? Çok sabırlı."
+        }
+      ]
+    },
+    {
+      "id": "feelings-vocab",
+      "level": "A2",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "Use emotion words with their usual complements. Birine kızmak means to be angry with someone, and bir şeyden korkmak means to fear something. Canım sıkılıyor expresses feeling bored.",
+        "examples": [
+          {
+            "fr": "Bugün çok sevinçliyim.",
+            "en": "I am very happy today.",
+            "note": "Sevinçli expresses joy."
+          },
+          {
+            "fr": "Biraz üzgünüm.",
+            "en": "I am a little sad.",
+            "note": "Üzgün takes the first-person ending."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Canım sıkılıyor.",
+            "en": "I am bored.",
+            "note": "The whole expression describes boredom."
+          }
+        ],
+        "commonMistake": "Look at what has caused the feeling. Kızmak often uses a dative target, while korkmak uses the ablative for the source of fear."
+      },
+      "items": [
+        {
+          "id": "feelings-vocab.1",
+          "fr": "Bugün çok sevinçliyim.",
+          "en": "I am very happy today.",
+          "ex": "Bugün çok sevinçliyim.",
+          "exEn": "I am very happy today.",
+          "blank": "sevinçliyim",
+          "note": "Sevinçli expresses joy.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "feelings-vocab.2",
+          "fr": "Biraz üzgünüm.",
+          "en": "I am a little sad.",
+          "ex": "Biraz üzgünüm.",
+          "exEn": "I am a little sad.",
+          "blank": "üzgünüm",
+          "note": "Üzgün takes the first-person ending.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "feelings-vocab.3",
+          "fr": "Canım sıkılıyor.",
+          "en": "I am bored.",
+          "ex": "Canım sıkılıyor.",
+          "exEn": "I am bored.",
+          "blank": "Canım sıkılıyor",
+          "note": "The whole expression describes boredom.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "feelings-vocab.4",
+          "fr": "Sana kızmadım.",
+          "en": "I was not angry with you.",
+          "ex": "Sana kızmadım.",
+          "exEn": "I was not angry with you.",
+          "blank": "kızmadım",
+          "note": "Sana is the target of the feeling.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "feelings-vocab.5",
+          "fr": "Karanlıktan korkuyorum.",
+          "en": "I am afraid of the dark.",
+          "ex": "Karanlıktan korkuyorum.",
+          "exEn": "I am afraid of the dark.",
+          "blank": "korkuyorum",
+          "note": "Karanlıktan gives the source of fear.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "feelings-vocab.6",
+          "fr": "Sınav için heyecanlıyım.",
+          "en": "I am excited about the exam.",
+          "ex": "Sınav için heyecanlıyım.",
+          "exEn": "I am excited about the exam.",
+          "blank": "heyecanlıyım",
+          "note": "Heyecanlı can describe anticipation.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "feelings-vocab.7",
+          "fr": "Eve dönünce rahatladım.",
+          "en": "I felt relieved when I got home.",
+          "ex": "Eve dönünce rahatladım.",
+          "exEn": "I felt relieved when I got home.",
+          "blank": "rahatladım",
+          "note": "Rahatlamak is to feel relief.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "feelings-vocab.8",
+          "fr": "Bunu duyunca şaşırdık.",
+          "en": "We were surprised to hear this.",
+          "ex": "Bunu duyunca şaşırdık.",
+          "exEn": "We were surprised to hear this.",
+          "blank": "şaşırdık",
+          "note": "The ending identifies we.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "feelings-vocab.9",
+          "fr": "Arkadaşlarımı özledim.",
+          "en": "I miss my friends.",
+          "ex": "Arkadaşlarımı özledim.",
+          "exEn": "I miss my friends.",
+          "blank": "özledim",
+          "note": "Özlemek takes the people missed as its direct object.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "feelings-vocab.10",
+          "fr": "Kardeşin için endişeleniyor musun?",
+          "en": "Are you worried about your sibling?",
+          "ex": "Kardeşin için endişeleniyor musun?",
+          "exEn": "Are you worried about your sibling?",
+          "blank": "endişeleniyor musun",
+          "note": "İçin identifies who the concern is about.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "feelings-vocab.p1",
+          "fr": "Canım sıkılıyor.",
+          "en": "I am bored.",
+          "options": [
+            "I am relieved.",
+            "I am full.",
+            "I am delighted."
+          ],
+          "ex": "Evde canım sıkılıyor.",
+          "exEn": "I am bored at home.",
+          "mode": "recognition",
+          "ask": "Which feeling is expressed? Canım sıkılıyor."
+        },
+        {
+          "id": "feelings-vocab.p2",
+          "fr": "Ali ___ kızdı. (ben)",
+          "en": "bana",
+          "options": [
+            "beni",
+            "benden",
+            "bende"
+          ],
+          "ex": "Ali bana kızdı.",
+          "exEn": "Ali got angry with me.",
+          "mode": "recognition",
+          "ask": "Choose the target of anger. Ali ___ kızdı. (ben)"
+        },
+        {
+          "id": "feelings-vocab.p3",
+          "fr": "___ korkuyorum. (köpekler)",
+          "en": "Köpeklerden",
+          "options": [
+            "Köpeklere",
+            "Köpekleri",
+            "Köpeklerde"
+          ],
+          "ex": "Köpeklerden korkuyorum.",
+          "exEn": "I am afraid of dogs.",
+          "mode": "recognition",
+          "ask": "Choose the source of fear. ___ korkuyorum. (köpekler)"
+        }
+      ]
+    },
+    {
+      "id": "nature-and-animals-vocab",
+      "level": "A2",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "Use words for landscapes, plants and animals to describe an outing. A noun compound can make a more specific place, as in deniz kıyısı. Learn the basic terms with a location or movement phrase.",
+        "examples": [
+          {
+            "fr": "Deniz kıyısında yürüdük.",
+            "en": "We walked along the seashore.",
+            "note": "Deniz kıyısı is a compound."
+          },
+          {
+            "fr": "Ormanda kuşlar var.",
+            "en": "There are birds in the forest.",
+            "note": "Orman takes the location ending."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Gölün suyu soğuk.",
+            "en": "The water in the lake is cold.",
+            "note": "Göl names a lake."
+          }
+        ],
+        "commonMistake": "Distinguish göl, a lake, and deniz, a sea. A phrase such as gölün kıyısında locates you beside a particular lake."
+      },
+      "items": [
+        {
+          "id": "nature-and-animals-vocab.1",
+          "fr": "Deniz kıyısında yürüdük.",
+          "en": "We walked along the seashore.",
+          "ex": "Deniz kıyısında yürüdük.",
+          "exEn": "We walked along the seashore.",
+          "blank": "Deniz kıyısında",
+          "note": "Deniz kıyısı is a compound.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "nature-and-animals-vocab.2",
+          "fr": "Ormanda kuşlar var.",
+          "en": "There are birds in the forest.",
+          "ex": "Ormanda kuşlar var.",
+          "exEn": "There are birds in the forest.",
+          "blank": "Ormanda",
+          "note": "Orman takes the location ending.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "nature-and-animals-vocab.3",
+          "fr": "Gölün suyu soğuk.",
+          "en": "The water in the lake is cold.",
+          "ex": "Gölün suyu soğuk.",
+          "exEn": "The water in the lake is cold.",
+          "blank": "Gölün",
+          "note": "Göl names a lake.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "nature-and-animals-vocab.4",
+          "fr": "Dağın üstünde kar var.",
+          "en": "There is snow on the mountain.",
+          "ex": "Dağın üstünde kar var.",
+          "exEn": "There is snow on the mountain.",
+          "blank": "kar",
+          "note": "Dağ is a mountain.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "nature-and-animals-vocab.5",
+          "fr": "Bahçede bir kelebek gördüm.",
+          "en": "I saw a butterfly in the garden.",
+          "ex": "Bahçede bir kelebek gördüm.",
+          "exEn": "I saw a butterfly in the garden.",
+          "blank": "kelebek",
+          "note": "Kelebek names the insect.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "nature-and-animals-vocab.6",
+          "fr": "Nehir denize akıyor.",
+          "en": "The river flows to the sea.",
+          "ex": "Nehir denize akıyor.",
+          "exEn": "The river flows to the sea.",
+          "blank": "Nehir",
+          "note": "Nehir is a river.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "nature-and-animals-vocab.7",
+          "fr": "Yapraklar sarardı.",
+          "en": "The leaves turned yellow.",
+          "ex": "Yapraklar sarardı.",
+          "exEn": "The leaves turned yellow.",
+          "blank": "Yapraklar",
+          "note": "Yaprak is a leaf.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "nature-and-animals-vocab.8",
+          "fr": "Koyunlar tarlada.",
+          "en": "The sheep are in the field.",
+          "ex": "Koyunlar tarlada.",
+          "exEn": "The sheep are in the field.",
+          "blank": "Koyunlar",
+          "note": "Koyun is a sheep.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "nature-and-animals-vocab.9",
+          "fr": "Küçük bir balık yüzüyor.",
+          "en": "A small fish is swimming.",
+          "ex": "Küçük bir balık yüzüyor.",
+          "exEn": "A small fish is swimming.",
+          "blank": "balık",
+          "note": "Balık names a fish.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "nature-and-animals-vocab.10",
+          "fr": "Arılar çiçeklere geliyor.",
+          "en": "Bees are coming to the flowers.",
+          "ex": "Arılar çiçeklere geliyor.",
+          "exEn": "Bees are coming to the flowers.",
+          "blank": "Arılar",
+          "note": "Arı is a bee.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "nature-and-animals-vocab.p1",
+          "fr": "Orman.",
+          "en": "Forest.",
+          "options": [
+            "River.",
+            "Lake.",
+            "Sea."
+          ],
+          "ex": "Ormanda yürüdük.",
+          "exEn": "We walked in the forest.",
+          "mode": "recognition",
+          "ask": "Which landscape is named? Orman."
+        },
+        {
+          "id": "nature-and-animals-vocab.p2",
+          "fr": "Kelebek gördük.",
+          "en": "We saw a butterfly.",
+          "options": [
+            "We saw a sheep.",
+            "We saw a bee.",
+            "We saw a fish."
+          ],
+          "ex": "Bir kelebek gördük.",
+          "exEn": "We saw a butterfly.",
+          "mode": "recognition",
+          "ask": "Which animal did they see? Kelebek gördük."
+        },
+        {
+          "id": "nature-and-animals-vocab.p3",
+          "fr": "Gölün kıyısında.",
+          "en": "On the shore of the lake.",
+          "options": [
+            "In the forest.",
+            "Under the mountain.",
+            "Across the city."
+          ],
+          "ex": "Gölün kıyısında oturduk.",
+          "exEn": "We sat on the shore of the lake.",
+          "mode": "recognition",
+          "ask": "Where did they sit? Gölün kıyısında."
+        }
+      ]
+    },
+    {
+      "id": "circumflex-and-loan-vowel-length",
+      "level": "A2",
+      "category": "pronunciation",
+      "teaching": {
+        "rule": "In some borrowed words a circumflex distinguishes words or guides pronunciation. Kar means snow and kâr means profit. Hala means a father's sister, while hâlâ means still. Learn the marked word and its pronunciation together.",
+        "examples": [
+          {
+            "fr": "Şirket kâr etti.",
+            "en": "The company made a profit.",
+            "note": "Kâr is profit."
+          },
+          {
+            "fr": "Dün kar yağdı.",
+            "en": "It snowed yesterday.",
+            "note": "Unmarked kar is snow."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Hâlâ burada mısın?",
+            "en": "Are you still here?",
+            "note": "Hâlâ is the adverb still."
+          }
+        ],
+        "commonMistake": "Do not assume the circumflex always signals exactly the same sound change. In some words it also helps signal the quality of the consonant before it."
+      },
+      "items": [
+        {
+          "id": "circumflex-and-loan-vowel-length.1",
+          "fr": "Şirket kâr etti.",
+          "en": "The company made a profit.",
+          "ex": "Şirket kâr etti.",
+          "exEn": "The company made a profit.",
+          "blank": "kâr",
+          "note": "Kâr is profit.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "circumflex-and-loan-vowel-length.2",
+          "fr": "Dün kar yağdı.",
+          "en": "It snowed yesterday.",
+          "ex": "Dün kar yağdı.",
+          "exEn": "It snowed yesterday.",
+          "blank": "kar",
+          "note": "Unmarked kar is snow.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "circumflex-and-loan-vowel-length.3",
+          "fr": "Hâlâ burada mısın?",
+          "en": "Are you still here?",
+          "ex": "Hâlâ burada mısın?",
+          "exEn": "Are you still here?",
+          "blank": "Hâlâ",
+          "note": "Hâlâ is the adverb still.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "circumflex-and-loan-vowel-length.4",
+          "fr": "Halam bizi çağırdı.",
+          "en": "My paternal aunt invited us over.",
+          "ex": "Halam bizi çağırdı.",
+          "exEn": "My paternal aunt invited us over.",
+          "blank": "Halam",
+          "note": "Hala is a family word without a circumflex.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "circumflex-and-loan-vowel-length.5",
+          "fr": "Bu kâğıt ince.",
+          "en": "This paper is thin.",
+          "ex": "Bu kâğıt ince.",
+          "exEn": "This paper is thin.",
+          "blank": "kâğıt",
+          "note": "The standard spelling of kâğıt has â.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "circumflex-and-loan-vowel-length.6",
+          "fr": "Hikâye burada bitiyor.",
+          "en": "The story ends here.",
+          "ex": "Hikâye burada bitiyor.",
+          "exEn": "The story ends here.",
+          "blank": "Hikâye",
+          "note": "Hikâye carries â in standard spelling.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "circumflex-and-loan-vowel-length.7",
+          "fr": "Oda hâlâ boş.",
+          "en": "The room is still empty.",
+          "ex": "Oda hâlâ boş.",
+          "exEn": "The room is still empty.",
+          "blank": "hâlâ",
+          "note": "Hâlâ says the situation continues.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "circumflex-and-loan-vowel-length.8",
+          "fr": "Bu işten kâr bekliyorlar.",
+          "en": "They expect a profit from this work.",
+          "ex": "Bu işten kâr bekliyorlar.",
+          "exEn": "They expect a profit from this work.",
+          "blank": "kâr",
+          "note": "The context selects the financial word.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "circumflex-and-loan-vowel-length.9",
+          "fr": "Bütün gece kar yağmış.",
+          "en": "It appears it snowed all night.",
+          "ex": "Bütün gece kar yağmış.",
+          "exEn": "It appears it snowed all night.",
+          "blank": "kar",
+          "note": "The weather context selects kar.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "circumflex-and-loan-vowel-length.10",
+          "fr": "Dükkân erken açılıyor.",
+          "en": "The shop opens early.",
+          "ex": "Dükkân erken açılıyor.",
+          "exEn": "The shop opens early.",
+          "blank": "Dükkân",
+          "note": "Dükkân is a familiar word with â.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "circumflex-and-loan-vowel-length.p1",
+          "fr": "Şirket bu yıl ___ etti.",
+          "en": "kâr",
+          "options": [
+            "kar",
+            "hal",
+            "hala"
+          ],
+          "ex": "Şirket bu yıl kâr etti.",
+          "exEn": "The company made a profit this year.",
+          "mode": "recognition",
+          "ask": "Choose the standard spelling for profit. Şirket bu yıl ___ etti."
+        },
+        {
+          "id": "circumflex-and-loan-vowel-length.p2",
+          "fr": "Otobüs ___ gelmedi.",
+          "en": "hâlâ",
+          "options": [
+            "hala",
+            "halağı",
+            "hal"
+          ],
+          "ex": "Otobüs hâlâ gelmedi.",
+          "exEn": "The bus still hasn't come.",
+          "mode": "recognition",
+          "ask": "Choose the adverb meaning still. Otobüs ___ gelmedi."
+        },
+        {
+          "id": "circumflex-and-loan-vowel-length.p3",
+          "fr": "hala — hâlâ",
+          "en": "paternal aunt — still",
+          "options": [
+            "still — paternal aunt",
+            "snow — profit",
+            "profit — snow"
+          ],
+          "ex": "Halam hâlâ burada.",
+          "exEn": "My paternal aunt is still here.",
+          "mode": "recognition",
+          "ask": "Which pair gives the meanings in order? hala — hâlâ"
+        }
+      ]
+    },
+    {
+      "id": "stress-shifting-suffixes",
+      "level": "A2",
+      "category": "pronunciation",
+      "teaching": {
+        "rule": "Some Turkish endings resist stress. In a negative command the syllable before -ma or -me is prominent. Compare other unstressed elements such as the question particle. Use listening to check the actual realization.",
+        "examples": [
+          {
+            "fr": "Yapma, lütfen.",
+            "en": "Please don't do it.",
+            "note": "The negative -ma follows the prominent syllable."
+          },
+          {
+            "fr": "Gitme, bekle.",
+            "en": "Don't go, wait.",
+            "note": "The negative command puts stress before -me."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Geldin mi, Ece?",
+            "en": "Did you arrive, Ece?",
+            "note": "The neutral question has prominence before the particle."
+          }
+        ],
+        "commonMistake": "The letters ma do not always have the same function. In yazma! they make a negative command, and the command's stress falls before them."
+      },
+      "items": [
+        {
+          "id": "stress-shifting-suffixes.1",
+          "fr": "Yapma, lütfen.",
+          "en": "Please don't do it.",
+          "ex": "Yapma, lütfen.",
+          "exEn": "Please don't do it.",
+          "blank": "Yapma",
+          "note": "The negative -ma follows the prominent syllable.",
+          "testable": false,
+          "alts": []
+        },
+        {
+          "id": "stress-shifting-suffixes.2",
+          "fr": "Gitme, bekle.",
+          "en": "Don't go, wait.",
+          "ex": "Gitme, bekle.",
+          "exEn": "Don't go, wait.",
+          "blank": "Gitme",
+          "note": "The negative command puts stress before -me.",
+          "testable": false,
+          "alts": []
+        },
+        {
+          "id": "stress-shifting-suffixes.3",
+          "fr": "Geldin mi, Ece?",
+          "en": "Did you arrive, Ece?",
+          "ex": "Geldin mi, Ece?",
+          "exEn": "Did you arrive, Ece?",
+          "blank": "Geldin mi",
+          "note": "The neutral question has prominence before the particle.",
+          "testable": false,
+          "alts": []
+        },
+        {
+          "id": "stress-shifting-suffixes.4",
+          "fr": "Bakma şimdi.",
+          "en": "Don't look now.",
+          "ex": "Bakma şimdi.",
+          "exEn": "Don't look now.",
+          "blank": "Bakma",
+          "note": "The stressed syllable is in the stem.",
+          "testable": false,
+          "alts": []
+        },
+        {
+          "id": "stress-shifting-suffixes.5",
+          "fr": "Alma, sana vereyim.",
+          "en": "Don't buy it, let me give it to you.",
+          "ex": "Alma, sana vereyim.",
+          "exEn": "Don't buy it, let me give it to you.",
+          "blank": "Alma",
+          "note": "In this command -ma is unstressed.",
+          "testable": false,
+          "alts": []
+        },
+        {
+          "id": "stress-shifting-suffixes.6",
+          "fr": "Açma, içerisi soğuk.",
+          "en": "Don't open it, it is cold inside.",
+          "ex": "Açma, içerisi soğuk.",
+          "exEn": "Don't open it, it is cold inside.",
+          "blank": "Açma",
+          "note": "The negative -ma is unstressed.",
+          "testable": false,
+          "alts": []
+        },
+        {
+          "id": "stress-shifting-suffixes.7",
+          "fr": "Yazma, ben yazarım.",
+          "en": "Don't write it, I will.",
+          "ex": "Yazma, ben yazarım.",
+          "exEn": "Don't write it, I will.",
+          "blank": "Yazma",
+          "note": "The command places prominence before -ma.",
+          "testable": false,
+          "alts": []
+        },
+        {
+          "id": "stress-shifting-suffixes.8",
+          "fr": "Gülme, ciddiyim.",
+          "en": "Don't laugh, I am serious.",
+          "ex": "Gülme, ciddiyim.",
+          "exEn": "Don't laugh, I am serious.",
+          "blank": "Gülme",
+          "note": "The negative imperative ends in unstressed -me.",
+          "testable": false,
+          "alts": []
+        },
+        {
+          "id": "stress-shifting-suffixes.9",
+          "fr": "Üzülme, geçer.",
+          "en": "Don't worry, it will pass.",
+          "ex": "Üzülme, geçer.",
+          "exEn": "Don't worry, it will pass.",
+          "blank": "Üzülme",
+          "note": "The syllable before the negative ending can carry stress.",
+          "testable": false,
+          "alts": []
+        },
+        {
+          "id": "stress-shifting-suffixes.10",
+          "fr": "Evdeyken aradım.",
+          "en": "I called while I was at home.",
+          "ex": "Evdeyken aradım.",
+          "exEn": "I called while I was at home.",
+          "blank": "Evdeyken",
+          "note": "-ken is one of the endings that resists stress.",
+          "testable": false,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "stress-shifting-suffixes.p1",
+          "fr": "bakma!",
+          "en": "bak",
+          "options": [
+            "ma",
+            "both equally",
+            "neither syllable"
+          ],
+          "ex": "Bakma, lütfen.",
+          "exEn": "Please don't look.",
+          "mode": "recognition",
+          "ask": "Which syllable is stressed in the negative command? bakma!"
+        },
+        {
+          "id": "stress-shifting-suffixes.p2",
+          "fr": "üzülme!",
+          "en": "zül",
+          "options": [
+            "ü",
+            "me",
+            "both outer syllables"
+          ],
+          "ex": "Üzülme, buradayım.",
+          "exEn": "Don't worry, I am here.",
+          "mode": "recognition",
+          "ask": "Which syllable immediately before the negative ending carries the stress? üzülme!"
+        },
+        {
+          "id": "stress-shifting-suffixes.p3",
+          "fr": "Geldin mi?",
+          "en": "The syllable before the question particle.",
+          "options": [
+            "Only mi in every question.",
+            "The first consonant of mi.",
+            "All syllables equally."
+          ],
+          "ex": "Geldin mi?",
+          "exEn": "Did you arrive?",
+          "mode": "recognition",
+          "ask": "Where is the normal pitch peak in this neutral question? Geldin mi?"
+        }
+      ]
+    },
+    {
+      "id": "focus-stress",
+      "level": "A2",
+      "category": "pronunciation",
+      "teaching": {
+        "rule": "In a neutral answer, the new or contrasting information often goes just before the verb and receives sentence prominence. Which word is prominent depends on the question and the situation.",
+        "examples": [
+          {
+            "fr": "Bu çayı Ece yaptı.",
+            "en": "It was Ece who made this tea.",
+            "note": "Ece is the new answer to who."
+          },
+          {
+            "fr": "Ece çay yaptı.",
+            "en": "Ece made tea.",
+            "note": "Çay answers what Ece made."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ece çayı dün yaptı.",
+            "en": "It was yesterday that Ece made the tea.",
+            "note": "Dün answers when."
+          }
+        ],
+        "commonMistake": "A written order suggests a likely focus. To verify spoken emphasis, listen to that sentence in context. Do not always stress the final verb."
+      },
+      "items": [
+        {
+          "id": "focus-stress.1",
+          "fr": "Bu çayı Ece yaptı.",
+          "en": "It was Ece who made this tea.",
+          "ex": "Bu çayı Ece yaptı.",
+          "exEn": "It was Ece who made this tea.",
+          "blank": "Ece",
+          "note": "Ece is the new answer to who.",
+          "testable": false,
+          "alts": []
+        },
+        {
+          "id": "focus-stress.2",
+          "fr": "Ece çay yaptı.",
+          "en": "Ece made tea.",
+          "ex": "Ece çay yaptı.",
+          "exEn": "Ece made tea.",
+          "blank": "çay",
+          "note": "Çay answers what Ece made.",
+          "testable": false,
+          "alts": []
+        },
+        {
+          "id": "focus-stress.3",
+          "fr": "Ece çayı dün yaptı.",
+          "en": "It was yesterday that Ece made the tea.",
+          "ex": "Ece çayı dün yaptı.",
+          "exEn": "It was yesterday that Ece made the tea.",
+          "blank": "dün",
+          "note": "Dün answers when.",
+          "testable": false,
+          "alts": []
+        },
+        {
+          "id": "focus-stress.4",
+          "fr": "Bileti Can aldı.",
+          "en": "It was Can who got the ticket.",
+          "ex": "Bileti Can aldı.",
+          "exEn": "It was Can who got the ticket.",
+          "blank": "Can",
+          "note": "The person's name is immediately before the verb.",
+          "testable": false,
+          "alts": []
+        },
+        {
+          "id": "focus-stress.5",
+          "fr": "Can bilet aldı.",
+          "en": "Can bought a ticket.",
+          "ex": "Can bilet aldı.",
+          "exEn": "Can bought a ticket.",
+          "blank": "bilet",
+          "note": "Bilet answers what he bought.",
+          "testable": false,
+          "alts": []
+        },
+        {
+          "id": "focus-stress.6",
+          "fr": "Otobüsten burada indim.",
+          "en": "It was here that I got off the bus.",
+          "ex": "Otobüsten burada indim.",
+          "exEn": "It was here that I got off the bus.",
+          "blank": "burada",
+          "note": "Burada identifies the relevant place.",
+          "testable": false,
+          "alts": []
+        },
+        {
+          "id": "focus-stress.7",
+          "fr": "Bu resmi ben çizdim.",
+          "en": "It was I who drew this picture.",
+          "ex": "Bu resmi ben çizdim.",
+          "exEn": "It was I who drew this picture.",
+          "blank": "ben",
+          "note": "The explicit pronoun receives focus.",
+          "testable": false,
+          "alts": []
+        },
+        {
+          "id": "focus-stress.8",
+          "fr": "Anahtarı masaya koydum.",
+          "en": "I put the key on the table.",
+          "ex": "Anahtarı masaya koydum.",
+          "exEn": "I put the key on the table.",
+          "blank": "masaya",
+          "note": "Masaya supplies the missing destination.",
+          "testable": false,
+          "alts": []
+        },
+        {
+          "id": "focus-stress.9",
+          "fr": "Biz yarın gidiyoruz.",
+          "en": "We are going tomorrow.",
+          "ex": "Biz yarın gidiyoruz.",
+          "exEn": "We are going tomorrow.",
+          "blank": "yarın",
+          "note": "Yarın can answer when.",
+          "testable": false,
+          "alts": []
+        },
+        {
+          "id": "focus-stress.10",
+          "fr": "Bunu sana verdim.",
+          "en": "It was to you that I gave this.",
+          "ex": "Bunu sana verdim.",
+          "exEn": "It was to you that I gave this.",
+          "blank": "sana",
+          "note": "Sana emphasizes the recipient.",
+          "testable": false,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "focus-stress.p1",
+          "fr": "Kim aldı? Bileti Ece aldı.",
+          "en": "Ece",
+          "options": [
+            "bileti",
+            "aldı",
+            "the verb ending"
+          ],
+          "ex": "Bileti Ece aldı.",
+          "exEn": "It was Ece who bought the ticket.",
+          "mode": "recognition",
+          "ask": "Which word normally carries the answer focus? Kim aldı? Bileti Ece aldı."
+        },
+        {
+          "id": "focus-stress.p2",
+          "fr": "Ne aldı? Ece bilet aldı.",
+          "en": "bilet",
+          "options": [
+            "Ece",
+            "aldı",
+            "the past ending"
+          ],
+          "ex": "Ece bilet aldı.",
+          "exEn": "Ece bought a ticket.",
+          "mode": "recognition",
+          "ask": "Which word should be prominent when answering this question? Ne aldı? Ece bilet aldı."
+        },
+        {
+          "id": "focus-stress.p3",
+          "fr": "Ne zaman aldı? Ece bileti dün aldı.",
+          "en": "dün",
+          "options": [
+            "Ece",
+            "bileti",
+            "aldı"
+          ],
+          "ex": "Ece bileti dün aldı.",
+          "exEn": "Ece bought the ticket yesterday.",
+          "mode": "recognition",
+          "ask": "Which word supplies the focus? Ne zaman aldı? Ece bileti dün aldı."
+        }
+      ]
+    },
+    {
+      "id": "everyday-connectors",
+      "level": "A2",
+      "category": "phrasing",
+      "teaching": {
+        "rule": "Use çünkü to introduce a reason and o yüzden to introduce a result. Sonra moves an account forward in time, and yani can restate what you mean. Choose the connector from the relationship between the two ideas.",
+        "examples": [
+          {
+            "fr": "Evde kaldım çünkü hastaydım.",
+            "en": "I stayed home because I was ill.",
+            "note": "Çünkü introduces the reason."
+          },
+          {
+            "fr": "Hastaydım, o yüzden evde kaldım.",
+            "en": "I was ill, so I stayed home.",
+            "note": "O yüzden introduces the result."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Önce kahvaltı ettik, sonra çıktık.",
+            "en": "First we ate breakfast, then we went out.",
+            "note": "Sonra orders events."
+          }
+        ],
+        "commonMistake": "The cause and consequence can be stated in either order. Evde kaldım çünkü hastaydım gives the reason second. Hastaydım, o yüzden evde kaldım gives the result second."
+      },
+      "items": [
+        {
+          "id": "everyday-connectors.1",
+          "fr": "Evde kaldım çünkü hastaydım.",
+          "en": "I stayed home because I was ill.",
+          "ex": "Evde kaldım çünkü hastaydım.",
+          "exEn": "I stayed home because I was ill.",
+          "blank": "çünkü",
+          "note": "Çünkü introduces the reason.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "everyday-connectors.2",
+          "fr": "Hastaydım, o yüzden evde kaldım.",
+          "en": "I was ill, so I stayed home.",
+          "ex": "Hastaydım, o yüzden evde kaldım.",
+          "exEn": "I was ill, so I stayed home.",
+          "blank": "o yüzden",
+          "note": "O yüzden introduces the result.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "everyday-connectors.3",
+          "fr": "Önce kahvaltı ettik, sonra çıktık.",
+          "en": "First we ate breakfast, then we went out.",
+          "ex": "Önce kahvaltı ettik, sonra çıktık.",
+          "exEn": "First we ate breakfast, then we went out.",
+          "blank": "sonra",
+          "note": "Sonra orders events.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "everyday-connectors.4",
+          "fr": "Gelmek istedim ama işim vardı.",
+          "en": "I wanted to come, but I had work.",
+          "ex": "Gelmek istedim ama işim vardı.",
+          "exEn": "I wanted to come, but I had work.",
+          "blank": "ama",
+          "note": "Ama marks the contrast.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "everyday-connectors.5",
+          "fr": "Yarın tatil, yani okul yok.",
+          "en": "Tomorrow is a holiday, which means there is no school.",
+          "ex": "Yarın tatil, yani okul yok.",
+          "exEn": "Tomorrow is a holiday, which means there is no school.",
+          "blank": "yani",
+          "note": "Yani explains the implication.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "everyday-connectors.6",
+          "fr": "Hem Can hem de Ece geldi.",
+          "en": "Both Can and Ece arrived.",
+          "ex": "Hem Can hem de Ece geldi.",
+          "exEn": "Both Can and Ece arrived.",
+          "blank": "hem de",
+          "note": "Hem … hem de adds both people.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "everyday-connectors.7",
+          "fr": "Dersten sonra kahve içtik.",
+          "en": "We had coffee after class.",
+          "ex": "Dersten sonra kahve içtik.",
+          "exEn": "We had coffee after class.",
+          "blank": "Dersten sonra",
+          "note": "Sonra follows an ablative noun.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "everyday-connectors.8",
+          "fr": "Yağmur vardı, bu yüzden geç kaldık.",
+          "en": "It was raining, so we were late.",
+          "ex": "Yağmur vardı, bu yüzden geç kaldık.",
+          "exEn": "It was raining, so we were late.",
+          "blank": "bu yüzden",
+          "note": "Bu yüzden marks the consequence.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "everyday-connectors.9",
+          "fr": "Ece geldi ve bize yardım etti.",
+          "en": "Ece came and helped us.",
+          "ex": "Ece geldi ve bize yardım etti.",
+          "exEn": "Ece came and helped us.",
+          "blank": "ve",
+          "note": "Ve joins the two actions.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "everyday-connectors.10",
+          "fr": "Sinema ya da tiyatro olabilir.",
+          "en": "It could be cinema or theater.",
+          "ex": "Sinema ya da tiyatro olabilir.",
+          "exEn": "It could be cinema or theater.",
+          "blank": "ya da",
+          "note": "Ya da gives alternatives.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "everyday-connectors.p1",
+          "fr": "Gelmedim ___ işim vardı.",
+          "en": "çünkü",
+          "options": [
+            "o yüzden",
+            "sonra",
+            "ya da"
+          ],
+          "ex": "Gelmedim çünkü işim vardı.",
+          "exEn": "I didn't come because I had work.",
+          "mode": "recognition",
+          "ask": "Choose the reason connector. Gelmedim ___ işim vardı."
+        },
+        {
+          "id": "everyday-connectors.p2",
+          "fr": "Yol kapalıydı. ___ geç kaldık.",
+          "en": "O yüzden",
+          "options": [
+            "Çünkü",
+            "Ya da",
+            "Önce"
+          ],
+          "ex": "Yol kapalıydı. O yüzden geç kaldık.",
+          "exEn": "The road was closed. That is why we were late.",
+          "mode": "recognition",
+          "ask": "Choose the result connector. Yol kapalıydı. ___ geç kaldık."
+        },
+        {
+          "id": "everyday-connectors.p3",
+          "fr": "Önce yazdık, ___ okuduk.",
+          "en": "sonra",
+          "options": [
+            "çünkü",
+            "ama",
+            "ya da"
+          ],
+          "ex": "Önce yazdık, sonra okuduk.",
+          "exEn": "First we wrote, then we read.",
+          "mode": "recognition",
+          "ask": "Choose the time connector. Önce yazdık, ___ okuduk."
+        }
+      ]
+    },
+    {
+      "id": "invitations-and-arrangements",
+      "level": "A2",
+      "category": "phrasing",
+      "teaching": {
+        "rule": "Propose something together with -alım mı or -elim mi. Agree on a time and meeting place. When declining, you can thank the person, give a short reason, and suggest another day.",
+        "examples": [
+          {
+            "fr": "Yarın buluşalım mı?",
+            "en": "Shall we meet tomorrow?",
+            "note": "A shared suggestion."
+          },
+          {
+            "fr": "Saat altı uygun mu?",
+            "en": "Does six o'clock work?",
+            "note": "Uygun asks about convenience."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Teşekkürler, bugün gelemem.",
+            "en": "Thanks, I can't come today.",
+            "note": "A short polite refusal."
+          }
+        ],
+        "commonMistake": "Separate an invitation from a fixed plan. Gelecek misin? asks about the listener's intention, while Buluşalım mı? proposes doing something together."
+      },
+      "items": [
+        {
+          "id": "invitations-and-arrangements.1",
+          "fr": "Yarın buluşalım mı?",
+          "en": "Shall we meet tomorrow?",
+          "ex": "Yarın buluşalım mı?",
+          "exEn": "Shall we meet tomorrow?",
+          "blank": "buluşalım mı",
+          "note": "A shared suggestion.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "invitations-and-arrangements.2",
+          "fr": "Saat altı uygun mu?",
+          "en": "Does six o'clock work?",
+          "ex": "Saat altı uygun mu?",
+          "exEn": "Does six o'clock work?",
+          "blank": "uygun mu",
+          "note": "Uygun asks about convenience.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "invitations-and-arrangements.3",
+          "fr": "Teşekkürler, bugün gelemem.",
+          "en": "Thanks, I can't come today.",
+          "ex": "Teşekkürler, bugün gelemem.",
+          "exEn": "Thanks, I can't come today.",
+          "blank": "gelemem",
+          "note": "A short polite refusal.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "invitations-and-arrangements.4",
+          "fr": "Başka bir gün görüşelim.",
+          "en": "Let's meet another day.",
+          "ex": "Başka bir gün görüşelim.",
+          "exEn": "Let's meet another day.",
+          "blank": "Başka bir gün",
+          "note": "Offer an alternative.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "invitations-and-arrangements.5",
+          "fr": "Sinemaya gelir misin?",
+          "en": "Would you come to the cinema?",
+          "ex": "Sinemaya gelir misin?",
+          "exEn": "Would you come to the cinema?",
+          "blank": "gelir misin",
+          "note": "An invitation to one listener.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "invitations-and-arrangements.6",
+          "fr": "Durakta buluşuruz.",
+          "en": "We can meet at the stop.",
+          "ex": "Durakta buluşuruz.",
+          "exEn": "We can meet at the stop.",
+          "blank": "buluşuruz",
+          "note": "The stop is the meeting place.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "invitations-and-arrangements.7",
+          "fr": "Saat yedi bana uyar.",
+          "en": "Seven works for me.",
+          "ex": "Saat yedi bana uyar.",
+          "exEn": "Seven works for me.",
+          "blank": "uyar",
+          "note": "Bana uyar accepts the time.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "invitations-and-arrangements.8",
+          "fr": "Yarın akşam boş musun?",
+          "en": "Are you free tomorrow evening?",
+          "ex": "Yarın akşam boş musun?",
+          "exEn": "Are you free tomorrow evening?",
+          "blank": "boş musun",
+          "note": "Check availability before suggesting a plan.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "invitations-and-arrangements.9",
+          "fr": "Memnuniyetle gelirim.",
+          "en": "I'd be glad to come.",
+          "ex": "Memnuniyetle gelirim.",
+          "exEn": "I'd be glad to come.",
+          "blank": "Memnuniyetle",
+          "note": "Memnuniyetle accepts warmly.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "invitations-and-arrangements.10",
+          "fr": "Geç kalırsam sana yazarım.",
+          "en": "If I am late, I will message you.",
+          "ex": "Geç kalırsam sana yazarım.",
+          "exEn": "If I am late, I will message you.",
+          "blank": "yazarım",
+          "note": "A useful arrangement for a change of plan.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "invitations-and-arrangements.p1",
+          "fr": "Kahve içelim mi?",
+          "en": "Shall we have coffee?",
+          "options": [
+            "Did you drink coffee?",
+            "Is there any milk?",
+            "I don't want tea."
+          ],
+          "ex": "Kahve içelim mi?",
+          "exEn": "Shall we have coffee?",
+          "mode": "recognition",
+          "ask": "What is being proposed? Kahve içelim mi?"
+        },
+        {
+          "id": "invitations-and-arrangements.p2",
+          "fr": "Saat beş bana uyar.",
+          "en": "Five works for me.",
+          "options": [
+            "Five is too early.",
+            "I cannot come at five.",
+            "The place is closed."
+          ],
+          "ex": "Saat beş bana uyar.",
+          "exEn": "Five works for me.",
+          "mode": "recognition",
+          "ask": "Is the proposed time convenient? Saat beş bana uyar."
+        },
+        {
+          "id": "invitations-and-arrangements.p3",
+          "fr": "Bugün gelemem, yarın olur mu?",
+          "en": "I can't come today. Would tomorrow work?",
+          "options": [
+            "I will be there today.",
+            "What did you do yesterday?",
+            "Will you cancel both days?"
+          ],
+          "ex": "Bugün gelemem, yarın olur mu?",
+          "exEn": "I can't come today. Would tomorrow work?",
+          "mode": "recognition",
+          "ask": "What change does the speaker suggest? Bugün gelemem, yarın olur mu?"
+        }
+      ]
+    },
+    {
+      "id": "online-transactions",
+      "level": "A2",
+      "category": "phrasing",
+      "teaching": {
+        "rule": "Read each field and confirmation before you act. Sepet contains items you intend to buy, teslimat adresi is the delivery address, and siparişiniz alındı means the order was received.",
+        "examples": [
+          {
+            "fr": "Ürün sepete eklendi.",
+            "en": "The item was added to the cart.",
+            "note": "Sepete names the destination."
+          },
+          {
+            "fr": "Teslimat adresi gerekli.",
+            "en": "A delivery address is required.",
+            "note": "This is where the item should go."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Siparişiniz alındı.",
+            "en": "Your order has been received.",
+            "note": "A passive confirmation of the order."
+          }
+        ],
+        "commonMistake": "A cart and a confirmed order are different stages. Sepete eklendi only tells you that an item was added to the cart."
+      },
+      "items": [
+        {
+          "id": "online-transactions.1",
+          "fr": "Ürün sepete eklendi.",
+          "en": "The item was added to the cart.",
+          "ex": "Ürün sepete eklendi.",
+          "exEn": "The item was added to the cart.",
+          "blank": "sepete",
+          "note": "Sepete names the destination.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "online-transactions.2",
+          "fr": "Teslimat adresi gerekli.",
+          "en": "A delivery address is required.",
+          "ex": "Teslimat adresi gerekli.",
+          "exEn": "A delivery address is required.",
+          "blank": "Teslimat adresi",
+          "note": "This is where the item should go.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "online-transactions.3",
+          "fr": "Siparişiniz alındı.",
+          "en": "Your order has been received.",
+          "ex": "Siparişiniz alındı.",
+          "exEn": "Your order has been received.",
+          "blank": "Siparişiniz",
+          "note": "A passive confirmation of the order.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "online-transactions.4",
+          "fr": "Lütfen e-posta adresinizi girin.",
+          "en": "Please enter your email address.",
+          "ex": "Lütfen e-posta adresinizi girin.",
+          "exEn": "Please enter your email address.",
+          "blank": "e-posta adresinizi",
+          "note": "The form asks for electronic contact.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "online-transactions.5",
+          "fr": "Ödeme başarısız oldu.",
+          "en": "The payment failed.",
+          "ex": "Ödeme başarısız oldu.",
+          "exEn": "The payment failed.",
+          "blank": "Ödeme",
+          "note": "Ödeme is the payment stage.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "online-transactions.6",
+          "fr": "Şifremi unuttum.",
+          "en": "I forgot my password.",
+          "ex": "Şifremi unuttum.",
+          "exEn": "I forgot my password.",
+          "blank": "Şifremi",
+          "note": "A common account-recovery link.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "online-transactions.7",
+          "fr": "Sepeti görüntüle.",
+          "en": "View the cart.",
+          "ex": "Sepeti görüntüle.",
+          "exEn": "View the cart.",
+          "blank": "Sepeti",
+          "note": "The button opens the cart.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "online-transactions.8",
+          "fr": "Onay mesajı geldi.",
+          "en": "The confirmation message arrived.",
+          "ex": "Onay mesajı geldi.",
+          "exEn": "The confirmation message arrived.",
+          "blank": "Onay",
+          "note": "Onay is confirmation.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "online-transactions.9",
+          "fr": "Ürün stokta yok.",
+          "en": "The item is out of stock.",
+          "ex": "Ürün stokta yok.",
+          "exEn": "The item is out of stock.",
+          "blank": "stokta",
+          "note": "Stokta yok means unavailable.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "online-transactions.10",
+          "fr": "İade talebi gönderdim.",
+          "en": "I sent a return request.",
+          "ex": "İade talebi gönderdim.",
+          "exEn": "I sent a return request.",
+          "blank": "İade",
+          "note": "İade means return of an item here.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "online-transactions.p1",
+          "fr": "Sepete eklendi.",
+          "en": "It was added to the cart.",
+          "options": [
+            "It was delivered.",
+            "The payment failed.",
+            "The item was returned."
+          ],
+          "ex": "Ürün sepete eklendi.",
+          "exEn": "The item was added to the cart.",
+          "mode": "recognition",
+          "ask": "Which stage is confirmed? Sepete eklendi."
+        },
+        {
+          "id": "online-transactions.p2",
+          "fr": "Ödeme başarısız oldu.",
+          "en": "The payment failed.",
+          "options": [
+            "The password changed.",
+            "The item arrived.",
+            "The order was shipped."
+          ],
+          "ex": "Ödeme başarısız oldu.",
+          "exEn": "The payment failed.",
+          "mode": "recognition",
+          "ask": "What happened? Ödeme başarısız oldu."
+        },
+        {
+          "id": "online-transactions.p3",
+          "fr": "Teslimat adresi.",
+          "en": "Delivery address.",
+          "options": [
+            "Password.",
+            "Birth date.",
+            "Card expiry date."
+          ],
+          "ex": "Teslimat adresini kontrol edin.",
+          "exEn": "Check the delivery address.",
+          "mode": "recognition",
+          "ask": "What does this field ask for? Teslimat adresi."
+        }
+      ]
+    },
+    {
+      "id": "relaying-the-main-point",
+      "level": "A2",
+      "category": "phrasing",
+      "teaching": {
+        "rule": "Pass on what another person or a notice says without changing its time, place or certainty. Diyor introduces a reported message. A form such as kapanmış can signal that you learned about an event indirectly.",
+        "examples": [
+          {
+            "fr": "Mesajda “geç kalacağım” diyor.",
+            "en": "The message says, “I will be late.”",
+            "note": "Diyor introduces the quoted message."
+          },
+          {
+            "fr": "Duyduğuma göre yol kapanmış.",
+            "en": "From what I hear, the road has closed.",
+            "note": "The report identifies its indirect source."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "İlanda dersin saati on yazıyor.",
+            "en": "The notice gives ten as the class time.",
+            "note": "Preserve the time from the notice."
+          }
+        ],
+        "commonMistake": "Keep the source clear. A message saying yarın açılacak is about tomorrow. It does not say that the place opened today."
+      },
+      "items": [
+        {
+          "id": "relaying-the-main-point.1",
+          "fr": "Mesajda “geç kalacağım” diyor.",
+          "en": "The message says, “I will be late.”",
+          "ex": "Mesajda “geç kalacağım” diyor.",
+          "exEn": "The message says, “I will be late.”",
+          "blank": "diyor",
+          "note": "Diyor introduces the quoted message.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "relaying-the-main-point.2",
+          "fr": "Duyduğuma göre yol kapanmış.",
+          "en": "From what I hear, the road has closed.",
+          "ex": "Duyduğuma göre yol kapanmış.",
+          "exEn": "From what I hear, the road has closed.",
+          "blank": "kapanmış",
+          "note": "The report identifies its indirect source.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "relaying-the-main-point.3",
+          "fr": "İlanda dersin saati on yazıyor.",
+          "en": "The notice gives ten as the class time.",
+          "ex": "İlanda dersin saati on yazıyor.",
+          "exEn": "The notice gives ten as the class time.",
+          "blank": "on",
+          "note": "Preserve the time from the notice.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "relaying-the-main-point.4",
+          "fr": "Ece toplantının yerini değiştirmiş.",
+          "en": "I hear Ece changed the meeting place.",
+          "ex": "Ece toplantının yerini değiştirmiş.",
+          "exEn": "I hear Ece changed the meeting place.",
+          "blank": "değiştirmiş",
+          "note": "-miş marks the reported news.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "relaying-the-main-point.5",
+          "fr": "Bana göre değil, habere göre yarın yağmur var.",
+          "en": "It is the news report, not me, that says it will rain tomorrow.",
+          "ex": "Bana göre değil, habere göre yarın yağmur var.",
+          "exEn": "It is the news report, not me, that says it will rain tomorrow.",
+          "blank": "habere göre",
+          "note": "Habere göre attributes the information.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "relaying-the-main-point.6",
+          "fr": "Öğretmen “kitabı getirin” dedi.",
+          "en": "The teacher said, “Bring the book.”",
+          "ex": "Öğretmen “kitabı getirin” dedi.",
+          "exEn": "The teacher said, “Bring the book.”",
+          "blank": "dedi",
+          "note": "Dedi introduces the quoted instruction.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "relaying-the-main-point.7",
+          "fr": "Kapıdaki yazıda “kapalı” yazıyor.",
+          "en": "The sign on the door says “closed.”",
+          "ex": "Kapıdaki yazıda “kapalı” yazıyor.",
+          "exEn": "The sign on the door says “closed.”",
+          "blank": "yazıyor",
+          "note": "Yazıyor reports written content.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "relaying-the-main-point.8",
+          "fr": "Bana trenin geciktiğini söylediler.",
+          "en": "They told me that the train was delayed.",
+          "ex": "Bana trenin geciktiğini söylediler.",
+          "exEn": "They told me that the train was delayed.",
+          "blank": "söylediler",
+          "note": "The speaker attributes the delay report.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "relaying-the-main-point.9",
+          "fr": "Arkadaşım yarın geleceğini söyledi.",
+          "en": "My friend said they would come tomorrow.",
+          "ex": "Arkadaşım yarın geleceğini söyledi.",
+          "exEn": "My friend said they would come tomorrow.",
+          "blank": "söyledi",
+          "note": "The speaker preserves the time.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "relaying-the-main-point.10",
+          "fr": "Kısacası, bugün ders yok.",
+          "en": "In short, there is no class today.",
+          "ex": "Kısacası, bugün ders yok.",
+          "exEn": "In short, there is no class today.",
+          "blank": "Kısacası",
+          "note": "Kısacası gives the main point.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "relaying-the-main-point.p1",
+          "fr": "İlan: Ders yarın saat 9'da.",
+          "en": "Class is tomorrow at nine.",
+          "options": [
+            "Class is today at nine.",
+            "Class is tomorrow at noon.",
+            "Class is canceled."
+          ],
+          "ex": "Ders yarın saat dokuzda.",
+          "exEn": "Class is tomorrow at nine.",
+          "mode": "recognition",
+          "ask": "Which summary preserves both details? İlan: Ders yarın saat 9'da."
+        },
+        {
+          "id": "relaying-the-main-point.p2",
+          "fr": "Ece: Otobüs gecikecek.",
+          "en": "Ece says the bus will be late.",
+          "options": [
+            "Ece says the bus left early.",
+            "The bus was canceled.",
+            "Ece is driving the bus."
+          ],
+          "ex": "Ece otobüsün gecikeceğini söylüyor.",
+          "exEn": "Ece says the bus will be late.",
+          "mode": "recognition",
+          "ask": "Which report preserves the message? Ece: Otobüs gecikecek."
+        },
+        {
+          "id": "relaying-the-main-point.p3",
+          "fr": "Kapıda “bugün kapalı” yazıyor.",
+          "en": "The sign says it is closed today.",
+          "options": [
+            "The sign says it opens early.",
+            "The place closes next month.",
+            "The sign asks for tickets."
+          ],
+          "ex": "Bugün kapalıymış.",
+          "exEn": "I hear it is closed today.",
+          "mode": "recognition",
+          "ask": "Which main point should you pass on? Kapıda “bugün kapalı” yazıyor."
+        }
+      ]
     }
   ]
 }

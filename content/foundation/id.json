@@ -4014,7 +4014,7 @@
           "ex": "Saya pilih yang hitam.",
           "exEn": "I choose the black one.",
           "options": [
-            "Hitam saya siapa?",
+            "Yang hitam berapa?",
             "Ada di mana?",
             "Berapa tas?"
           ],
@@ -4036,15 +4036,15 @@
         },
         {
           "id": "yang-the-one.p3",
-          "fr": "Kami beli ___.",
-          "en": "yang murah",
-          "ask": "Complete the Indonesian for “We buy the inexpensive one.”: Kami beli ___.",
-          "ex": "Kami beli yang murah.",
-          "exEn": "We buy the inexpensive one.",
+          "fr": "Pilih jawaban.",
+          "en": "Yang murah, ya.",
+          "ask": "You have already named the shoes. How do you select the cheap ones?",
+          "ex": "Saya pilih yang murah.",
+          "exEn": "I choose the cheap ones.",
           "options": [
-            "yang mahal",
-            "yang jauh",
-            "yang dingin"
+            "Harganya murah.",
+            "Yang murah berapa?",
+            "Sepatunya mahal."
           ],
           "mode": "recognition"
         }
@@ -5134,7 +5134,7 @@
           "options": [
             "tas hitam",
             "tas hijau",
-            "putih itu siapa"
+            "baju putih"
           ],
           "mode": "recognition"
         },
@@ -6967,14 +6967,14 @@
         {
           "id": "six-vowels.p2",
           "fr": "Pilih jawaban.",
-          "en": "the circumflex",
-          "ask": "Which optional mark in ê identifies a schwa in an Indonesian pronunciation guide?",
-          "ex": "Kata besar diawali bunyi konsonan.",
-          "exEn": "The word besar begins with a consonant sound.",
+          "en": "use the central schwa vowel",
+          "ask": "What does the optional spelling bêrat tell you to do with its first vowel?",
+          "ex": "Tas itu berat.",
+          "exEn": "The bag is heavy.",
           "options": [
-            "a hyphen after e",
-            "a full stop",
-            "doubling the letter e"
+            "use the full mid vowel of meja",
+            "use the high front vowel of ikan",
+            "use the round vowel of obat"
           ],
           "mode": "recognition"
         },
@@ -7165,14 +7165,14 @@
         {
           "id": "full-final-a.p3",
           "fr": "Pilih jawaban.",
-          "en": "the word and the speaker's context",
-          "ask": "If a speaker's last vowel in kota differs slightly, what information is needed before changing its interpretation?",
-          "ex": "Kota itu dekat.",
-          "exEn": "That town is nearby.",
+          "en": "the full final [a]",
+          "ask": "Two practice readings of nama end in [a] and in schwa [ə]. Which ending follows the standard Indonesian model here?",
+          "ex": "Nama saya Dini.",
+          "exEn": "My name is Dini.",
           "options": [
-            "only the loudness of the room",
-            "the number of letters in English",
-            "the price of the trip"
+            "the schwa [ə]",
+            "silence after m",
+            "a full [u] after m"
           ],
           "mode": "recognition"
         }
@@ -7357,6 +7357,2766 @@
             "they both become vowels",
             "they both change the meaning to plural",
             "they require a following a"
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "digraphs-ng-ny-kh-sy",
+      "level": "A1",
+      "category": "pronunciation",
+      "teaching": {
+        "rule": "Indonesian sometimes writes one sound with two letters. Ng in bunga can be pronounced without a following hard g. Ny in nyanyi is a single palatal nasal. Kh and sy are common in loanwords and may vary in everyday speech.",
+        "commonMistake": "Read ny as a unit. In nyanyi the same two letters appear twice, even though they represent two separate occurrences of the sound.",
+        "examples": [
+          {
+            "fr": "Ibu menanam bunga.",
+            "en": "Mum plants flowers.",
+            "note": "Ng between the vowels is a single nasal."
+          },
+          {
+            "fr": "Kami suka nyanyi bersama.",
+            "en": "We like singing together.",
+            "note": "Read each ny together."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Dia sedang ngobrol dengan teman.",
+            "en": "She is chatting with a friend.",
+            "note": "Initial ng is possible in casual forms."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "digraphs-ng-ny-kh-sy.1",
+          "fr": "Ibu menanam bunga.",
+          "en": "Mum plants flowers.",
+          "note": "Ng between the vowels is a single nasal.",
+          "ex": "Ibu menanam bunga.",
+          "exEn": "Mum plants flowers.",
+          "blank": "bunga",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "digraphs-ng-ny-kh-sy.2",
+          "fr": "Kami suka nyanyi bersama.",
+          "en": "We like singing together.",
+          "note": "Read each ny together.",
+          "ex": "Kami suka nyanyi bersama.",
+          "exEn": "We like singing together.",
+          "blank": "nyanyi",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "digraphs-ng-ny-kh-sy.3",
+          "fr": "Dia sedang ngobrol dengan teman.",
+          "en": "She is chatting with a friend.",
+          "note": "Initial ng is possible in casual forms.",
+          "ex": "Dia sedang ngobrol dengan teman.",
+          "exEn": "She is chatting with a friend.",
+          "blank": "ngobrol",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "digraphs-ng-ny-kh-sy.4",
+          "fr": "Angin hari ini kencang.",
+          "en": "The wind is strong today.",
+          "note": "Ng is between two vowel sounds.",
+          "ex": "Angin hari ini kencang.",
+          "exEn": "The wind is strong today.",
+          "blank": "Angin",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "digraphs-ng-ny-kh-sy.5",
+          "fr": "Silakan nyalakan lampunya.",
+          "en": "Please switch on the light.",
+          "note": "Initial ny is one consonant.",
+          "ex": "Silakan nyalakan lampunya.",
+          "exEn": "Please switch on the light.",
+          "blank": "nyalakan",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "digraphs-ng-ny-kh-sy.6",
+          "fr": "Kami pulang siang.",
+          "en": "We return at midday.",
+          "note": "The nasal ng is final.",
+          "ex": "Kami pulang siang.",
+          "exEn": "We return at midday.",
+          "blank": "siang",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "digraphs-ng-ny-kh-sy.7",
+          "fr": "Dia memakai baju khusus.",
+          "en": "She wears special clothing.",
+          "note": "Kh occurs in a loanword.",
+          "ex": "Dia memakai baju khusus.",
+          "exEn": "She wears special clothing.",
+          "blank": "khusus",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "digraphs-ng-ny-kh-sy.8",
+          "fr": "Syarat pertama sudah terpenuhi.",
+          "en": "The first requirement has been met.",
+          "note": "Sy is written as two letters.",
+          "ex": "Syarat pertama sudah terpenuhi.",
+          "exEn": "The first requirement has been met.",
+          "blank": "Syarat",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "digraphs-ng-ny-kh-sy.9",
+          "fr": "Saya menunggu sampai akhir.",
+          "en": "I wait until the end.",
+          "note": "Kh appears inside akhir.",
+          "ex": "Saya menunggu sampai akhir.",
+          "exEn": "I wait until the end.",
+          "blank": "akhir",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "digraphs-ng-ny-kh-sy.10",
+          "fr": "Ada nyamuk di kamar.",
+          "en": "There's a mosquito in the room.",
+          "note": "The first consonant is written ny.",
+          "ex": "Ada nyamuk di kamar.",
+          "exEn": "There's a mosquito in the room.",
+          "blank": "nyamuk",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "digraphs-ng-ny-kh-sy.p1",
+          "fr": "Pilih jawaban.",
+          "en": "ng",
+          "ask": "Which letters in bunga together represent the nasal consonant?",
+          "ex": "Bunganya mekar.",
+          "exEn": "The flower blooms.",
+          "options": [
+            "bu",
+            "ga",
+            "un"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "digraphs-ng-ny-kh-sy.p2",
+          "fr": "Pilih jawaban.",
+          "en": "nyamuk",
+          "ask": "Which word begins with the single palatal nasal usually written ny?",
+          "ex": "Saya lihat nyamuk.",
+          "exEn": "I see a mosquito.",
+          "options": [
+            "nama",
+            "syarat",
+            "angin"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "digraphs-ng-ny-kh-sy.p3",
+          "fr": "Pilih jawaban.",
+          "en": "akhir",
+          "ask": "In which word is the loanword digraph kh written?",
+          "ex": "Ini akhir cerita.",
+          "exEn": "This is the end of the story.",
+          "options": [
+            "angin",
+            "syarat",
+            "nyanyi"
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "r-sound",
+      "level": "A1",
+      "category": "pronunciation",
+      "teaching": {
+        "rule": "In the reference model the tongue tip can tap or trill near the ridge behind the upper teeth for r. The sound can also occur at the end of a word. Compare r and l without forcing an exaggerated trill.",
+        "commonMistake": "Keep the r at the end of pasar. An initial, middle or final r is still written with the same letter.",
+        "examples": [
+          {
+            "fr": "Pasar itu tutup sore ini.",
+            "en": "The market closes this afternoon.",
+            "note": "Listen for r at the end."
+          },
+          {
+            "fr": "Saya beli roti hangat.",
+            "en": "I buy warm bread.",
+            "note": "R is at the start of roti."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ada surat dari keluarga.",
+            "en": "There's a letter from the family.",
+            "note": "The r comes between vowels."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "r-sound.1",
+          "fr": "Pasar itu tutup sore ini.",
+          "en": "The market closes this afternoon.",
+          "note": "Listen for r at the end.",
+          "ex": "Pasar itu tutup sore ini.",
+          "exEn": "The market closes this afternoon.",
+          "blank": "Pasar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "r-sound.2",
+          "fr": "Saya beli roti hangat.",
+          "en": "I buy warm bread.",
+          "note": "R is at the start of roti.",
+          "ex": "Saya beli roti hangat.",
+          "exEn": "I buy warm bread.",
+          "blank": "roti",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "r-sound.3",
+          "fr": "Ada surat dari keluarga.",
+          "en": "There's a letter from the family.",
+          "note": "The r comes between vowels.",
+          "ex": "Ada surat dari keluarga.",
+          "exEn": "There's a letter from the family.",
+          "blank": "surat",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "r-sound.4",
+          "fr": "Kami pesan telur rebus.",
+          "en": "We order a boiled egg.",
+          "note": "Telur has a final r.",
+          "ex": "Kami pesan telur rebus.",
+          "exEn": "We order a boiled egg.",
+          "blank": "telur",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "r-sound.5",
+          "fr": "Gerobak itu punya dua roda.",
+          "en": "That cart has two wheels.",
+          "note": "Initial r uses the tongue tip.",
+          "ex": "Gerobak itu punya dua roda.",
+          "exEn": "That cart has two wheels.",
+          "blank": "roda",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "r-sound.6",
+          "fr": "Ayah membuka layar ponselnya.",
+          "en": "Dad opens his phone screen.",
+          "note": "Layar has initial l and final r.",
+          "ex": "Ayah membuka layar ponselnya.",
+          "exEn": "Dad opens his phone screen.",
+          "blank": "layar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "r-sound.7",
+          "fr": "Besok saya lari pagi.",
+          "en": "Tomorrow I’m going for a morning run.",
+          "note": "Lari starts with l and has an r between the vowels.",
+          "ex": "Besok saya lari pagi.",
+          "exEn": "Tomorrow I’m going for a morning run.",
+          "blank": "lari",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "r-sound.8",
+          "fr": "Kami membeli beras kemarin.",
+          "en": "We bought uncooked rice yesterday.",
+          "note": "Beras contains r between vowels.",
+          "ex": "Kami membeli beras kemarin.",
+          "exEn": "We bought uncooked rice yesterday.",
+          "blank": "beras",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "r-sound.9",
+          "fr": "Adik menggambar ular.",
+          "en": "My younger sibling draws a snake.",
+          "note": "The r is final.",
+          "ex": "Adik menggambar ular.",
+          "exEn": "My younger sibling draws a snake.",
+          "blank": "ular",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "r-sound.10",
+          "fr": "Warna buah ini merah.",
+          "en": "This fruit is red.",
+          "note": "Merah has r between vowels.",
+          "ex": "Warna buah ini merah.",
+          "exEn": "This fruit is red.",
+          "blank": "merah",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "r-sound.p1",
+          "fr": "Pilih jawaban.",
+          "en": "a tap or trill of the tongue tip",
+          "ask": "What movement commonly produces the reference r in roti?",
+          "ex": "Saya beli roti.",
+          "exEn": "I buy bread.",
+          "options": [
+            "closing both lips",
+            "holding the lower lip to the upper teeth",
+            "blocking the nose"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "r-sound.p2",
+          "fr": "Pilih jawaban.",
+          "en": "telur",
+          "ask": "Which word gives practice with r in final position?",
+          "ex": "Telur itu segar.",
+          "exEn": "That egg is fresh.",
+          "options": [
+            "roti",
+            "rumah",
+            "rasa"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "r-sound.p3",
+          "fr": "Pilih jawaban.",
+          "en": "pasar ends in r and kapal in l",
+          "ask": "How do the ends of pasar and kapal differ?",
+          "ex": "Pasar itu dekat kapal.",
+          "exEn": "The market is near the boat.",
+          "options": [
+            "both end in r",
+            "both end in l",
+            "both end with a vowel"
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "even-stress",
+      "level": "A1",
+      "category": "pronunciation",
+      "teaching": {
+        "rule": "Practise familiar words in a short phrase, keeping the syllables clear. In the reference notes stress is light and phrase context matters. Regional rhythm varies. The written examples can guide practice when listening.",
+        "commonMistake": "Do not turn a guessed syllable stress into a rule for marking someone wrong. Let the surrounding phrase and intended emphasis guide practice.",
+        "examples": [
+          {
+            "fr": "Saya membeli buku baru.",
+            "en": "I buy a new book.",
+            "note": "Say the two words together as a phrase."
+          },
+          {
+            "fr": "Buku itu untuk ibu saya.",
+            "en": "That book is for my mother.",
+            "note": "The phrase ends with the person."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Kami menunggu di sini.",
+            "en": "We wait here.",
+            "note": "Keep the vowels in sini audible."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "even-stress.1",
+          "fr": "Saya membeli buku baru.",
+          "en": "I buy a new book.",
+          "note": "Say the two words together as a phrase.",
+          "ex": "Saya membeli buku baru.",
+          "exEn": "I buy a new book.",
+          "blank": "buku baru",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "even-stress.2",
+          "fr": "Buku itu untuk ibu saya.",
+          "en": "That book is for my mother.",
+          "note": "The phrase ends with the person.",
+          "ex": "Buku itu untuk ibu saya.",
+          "exEn": "That book is for my mother.",
+          "blank": "ibu saya",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "even-stress.3",
+          "fr": "Kami menunggu di sini.",
+          "en": "We wait here.",
+          "note": "Keep the vowels in sini audible.",
+          "ex": "Kami menunggu di sini.",
+          "exEn": "We wait here.",
+          "blank": "di sini",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "even-stress.4",
+          "fr": "Sekarang giliran adik saya.",
+          "en": "Now it's my younger sibling's turn.",
+          "note": "Listen to the whole final phrase.",
+          "ex": "Sekarang giliran adik saya.",
+          "exEn": "Now it's my younger sibling's turn.",
+          "blank": "adik saya",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "even-stress.5",
+          "fr": "Saya perlu dua kursi.",
+          "en": "I need two chairs.",
+          "note": "Both syllables in kursi remain recognisable.",
+          "ex": "Saya perlu dua kursi.",
+          "exEn": "I need two chairs.",
+          "blank": "dua kursi",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "even-stress.6",
+          "fr": "Tolong buka pintu depan.",
+          "en": "Please open the front door.",
+          "note": "The phrase ends with the location.",
+          "ex": "Tolong buka pintu depan.",
+          "exEn": "Please open the front door.",
+          "blank": "pintu depan",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "even-stress.7",
+          "fr": "Kami datang besok pagi.",
+          "en": "We're coming tomorrow morning.",
+          "note": "A complete time phrase is the focus.",
+          "ex": "Kami datang besok pagi.",
+          "exEn": "We're coming tomorrow morning.",
+          "blank": "besok pagi",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "even-stress.8",
+          "fr": "Dia sedang makan nasi.",
+          "en": "She is eating rice.",
+          "note": "Keep makan and nasi connected.",
+          "ex": "Dia sedang makan nasi.",
+          "exEn": "She is eating rice.",
+          "blank": "makan nasi",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "even-stress.9",
+          "fr": "Saya membawa satu buku.",
+          "en": "I bring one book.",
+          "note": "The number can receive contrastive attention.",
+          "ex": "Saya membawa satu buku.",
+          "exEn": "I bring one book.",
+          "blank": "satu buku",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "even-stress.10",
+          "fr": "Kita pulang setelah makan.",
+          "en": "We're going home after eating.",
+          "note": "Read the time phrase as a unit.",
+          "ex": "Kita pulang setelah makan.",
+          "exEn": "We're going home after eating.",
+          "blank": "setelah makan",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "even-stress.p1",
+          "fr": "Pilih jawaban.",
+          "en": "listen to the two words in a complete phrase",
+          "ask": "Which practice helps with Indonesian phrase rhythm in buku baru?",
+          "ex": "Buku baru itu di sini.",
+          "exEn": "The new book is here.",
+          "options": [
+            "give every syllable equally strong separate accents",
+            "delete the last vowel of both words",
+            "memorise an English stress rule for baru"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "even-stress.p2",
+          "fr": "Pilih jawaban.",
+          "en": "the number being contrasted",
+          "ask": "When a speaker contrasts dua kursi with satu kursi, what can affect prominence?",
+          "ex": "Saya perlu dua kursi.",
+          "exEn": "I need two chairs.",
+          "options": [
+            "a fixed accent symbol over every u",
+            "the colour of the chairs",
+            "the plural ending of kursi"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "even-stress.p3",
+          "fr": "Pilih jawaban.",
+          "en": "which phrase to practise; listening is needed to assess the sound",
+          "ask": "What can a written example establish about a learner's actual rhythm?",
+          "ex": "Kita pulang setelah makan.",
+          "exEn": "We're going home after eating.",
+          "options": [
+            "the exact audio pitch produced",
+            "a measured duration of each syllable",
+            "proof of a particular regional accent"
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "alphabet-and-spelling-aloud",
+      "level": "A1",
+      "category": "pronunciation",
+      "teaching": {
+        "rule": "Indonesian letter names let you spell an address, a name or a plate. Learn the local names, including ce for c, je for j, ha for h and ye for y. Distinguish the letter name from its sound inside an ordinary word.",
+        "commonMistake": "In spoken spelling the letter c is ce. If someone spells a code, write the letter represented by each name.",
+        "examples": [
+          {
+            "fr": "Huruf pertama Cici adalah C.",
+            "en": "Cici's first letter is C.",
+            "note": "The letter name is ce."
+          },
+          {
+            "fr": "Nama Joko mulai dengan J.",
+            "en": "Joko's name starts with J.",
+            "note": "The letter name is je."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Saya mengeja huruf H.",
+            "en": "I'm spelling the letter H.",
+            "note": "Its name is ha."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "alphabet-and-spelling-aloud.1",
+          "fr": "Huruf pertama Cici adalah C.",
+          "en": "Cici's first letter is C.",
+          "note": "The letter name is ce.",
+          "ex": "Huruf pertama Cici adalah C.",
+          "exEn": "Cici's first letter is C.",
+          "blank": "C",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.2",
+          "fr": "Nama Joko mulai dengan J.",
+          "en": "Joko's name starts with J.",
+          "note": "The letter name is je.",
+          "ex": "Nama Joko mulai dengan J.",
+          "exEn": "Joko's name starts with J.",
+          "blank": "J",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.3",
+          "fr": "Saya mengeja huruf H.",
+          "en": "I'm spelling the letter H.",
+          "note": "Its name is ha.",
+          "ex": "Saya mengeja huruf H.",
+          "exEn": "I'm spelling the letter H.",
+          "blank": "H",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.4",
+          "fr": "Kode itu berakhir dengan Y.",
+          "en": "That code ends in Y.",
+          "note": "The letter name is ye.",
+          "ex": "Kode itu berakhir dengan Y.",
+          "exEn": "That code ends in Y.",
+          "blank": "Y",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.5",
+          "fr": "Huruf setelah A adalah B.",
+          "en": "The letter after A is B.",
+          "note": "Its name is be.",
+          "ex": "Huruf setelah A adalah B.",
+          "exEn": "The letter after A is B.",
+          "blank": "B",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.6",
+          "fr": "Nama Dini diawali huruf D.",
+          "en": "Dini's name begins with D.",
+          "note": "Its name is de.",
+          "ex": "Nama Dini diawali huruf D.",
+          "exEn": "Dini's name begins with D.",
+          "blank": "D",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.7",
+          "fr": "Tuliskan huruf K di sini.",
+          "en": "Write the letter K here.",
+          "note": "Ka names K.",
+          "ex": "Tuliskan huruf K di sini.",
+          "exEn": "Write the letter K here.",
+          "blank": "K",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.8",
+          "fr": "Ada huruf Q dalam kode itu.",
+          "en": "There is a Q in that code.",
+          "note": "Ki names Q in the curriculum reference.",
+          "ex": "Ada huruf Q dalam kode itu.",
+          "exEn": "There is a Q in that code.",
+          "blank": "Q",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.9",
+          "fr": "Pilih tombol X untuk menutup.",
+          "en": "Select the X button to close.",
+          "note": "Its name is eks.",
+          "ex": "Pilih tombol X untuk menutup.",
+          "exEn": "Select the X button to close.",
+          "blank": "X",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.10",
+          "fr": "Huruf terakhir alfabet adalah Z.",
+          "en": "The last letter of the alphabet is Z.",
+          "note": "Its name is zet.",
+          "ex": "Huruf terakhir alfabet adalah Z.",
+          "exEn": "The last letter of the alphabet is Z.",
+          "blank": "Z",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "alphabet-and-spelling-aloud.p1",
+          "fr": "Pilih jawaban.",
+          "en": "C J",
+          "ask": "A friend spells a code with ce, je. Which letters do you write?",
+          "ex": "Kodenya terdiri dari dua huruf.",
+          "exEn": "The code consists of two letters.",
+          "options": [
+            "K G",
+            "S Y",
+            "G C"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.p2",
+          "fr": "Pilih jawaban.",
+          "en": "H",
+          "ask": "Which letter is called ha?",
+          "ex": "Nama itu memakai huruf H.",
+          "exEn": "That name uses the letter H.",
+          "options": [
+            "A",
+            "J",
+            "Y"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.p3",
+          "fr": "Pilih jawaban.",
+          "en": "K Q",
+          "ask": "Someone says ka, then ki while spelling. Which sequence is that?",
+          "ex": "Saya mencatat dua huruf.",
+          "exEn": "I write down two letters.",
+          "options": [
+            "Q K",
+            "C J",
+            "K I"
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "question-intonation",
+      "level": "A1",
+      "category": "pronunciation",
+      "teaching": {
+        "rule": "A statement-shaped yes/no question often ends with a rise in the reference pattern. A question with siapa or another question word can have a level or falling end. Context and regional pronunciation also matter.",
+        "commonMistake": "Kamu pulang. and Kamu pulang? have the same words. Punctuation helps on the page; in conversation listen to the speaker and situation.",
+        "examples": [
+          {
+            "fr": "Kamu ikut besok?",
+            "en": "Are you coming along tomorrow?",
+            "note": "A rise can seek confirmation."
+          },
+          {
+            "fr": "Kamu ikut besok.",
+            "en": "You're coming along tomorrow.",
+            "note": "The words can also make a statement."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Siapa yang ikut besok?",
+            "en": "Who is coming along tomorrow?",
+            "note": "The question word asks for a person."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "question-intonation.1",
+          "fr": "Kamu ikut besok?",
+          "en": "Are you coming along tomorrow?",
+          "note": "A rise can seek confirmation.",
+          "ex": "Kamu ikut besok?",
+          "exEn": "Are you coming along tomorrow?",
+          "blank": "Kamu ikut",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "question-intonation.2",
+          "fr": "Kamu ikut besok.",
+          "en": "You're coming along tomorrow.",
+          "note": "The words can also make a statement.",
+          "ex": "Kamu ikut besok.",
+          "exEn": "You're coming along tomorrow.",
+          "blank": "ikut",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "question-intonation.3",
+          "fr": "Siapa yang ikut besok?",
+          "en": "Who is coming along tomorrow?",
+          "note": "The question word asks for a person.",
+          "ex": "Siapa yang ikut besok?",
+          "exEn": "Who is coming along tomorrow?",
+          "blank": "Siapa",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "question-intonation.4",
+          "fr": "Kita pulang sekarang?",
+          "en": "Are we going home now?",
+          "note": "The speaker requests confirmation of a plan.",
+          "ex": "Kita pulang sekarang?",
+          "exEn": "Are we going home now?",
+          "blank": "Kita pulang",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "question-intonation.5",
+          "fr": "Kita pulang sekarang.",
+          "en": "We're going home now.",
+          "note": "Here the punctuation marks a statement.",
+          "ex": "Kita pulang sekarang.",
+          "exEn": "We're going home now.",
+          "blank": "pulang",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "question-intonation.6",
+          "fr": "Ke mana kalian pergi?",
+          "en": "Where are you all going?",
+          "note": "The missing information is a destination.",
+          "ex": "Ke mana kalian pergi?",
+          "exEn": "Where are you all going?",
+          "blank": "Ke mana",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "question-intonation.7",
+          "fr": "Tehnya sudah dingin?",
+          "en": "Has the tea gone cold already?",
+          "note": "The clause can be spoken as a yes/no question.",
+          "ex": "Tehnya sudah dingin?",
+          "exEn": "Has the tea gone cold already?",
+          "blank": "sudah dingin",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "question-intonation.8",
+          "fr": "Berapa harga jeruknya?",
+          "en": "How much do the oranges cost?",
+          "note": "Berapa itself signals the information request.",
+          "ex": "Berapa harga jeruknya?",
+          "exEn": "How much do the oranges cost?",
+          "blank": "Berapa",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "question-intonation.9",
+          "fr": "Bu Rina sudah tiba?",
+          "en": "Has Ms Rina arrived yet?",
+          "note": "The question asks for confirmation.",
+          "ex": "Bu Rina sudah tiba?",
+          "exEn": "Has Ms Rina arrived yet?",
+          "blank": "sudah tiba",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "question-intonation.10",
+          "fr": "Kapan Ayah berangkat?",
+          "en": "When does Dad leave?",
+          "note": "A time is needed in the reply.",
+          "ex": "Kapan Ayah berangkat?",
+          "exEn": "When does Dad leave?",
+          "blank": "Kapan",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "question-intonation.p1",
+          "fr": "Pilih jawaban.",
+          "en": "the pitch contour and situation",
+          "ask": "Compare Dia datang. and Dia datang? in conversation. Under the reference pattern, what can distinguish them?",
+          "ex": "Dia datang?",
+          "exEn": "Is she coming?",
+          "options": [
+            "a change in the spelling of datang",
+            "an extra plural ending",
+            "a different pronoun is always required"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "question-intonation.p2",
+          "fr": "Pilih jawaban.",
+          "en": "Siapa yang datang?",
+          "ask": "Which question expects a person's name rather than only confirmation?",
+          "ex": "Siapa yang datang?",
+          "exEn": "Who is coming?",
+          "options": [
+            "Dia datang?",
+            "Rani datang?",
+            "Mereka datang?"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "question-intonation.p3",
+          "fr": "Pilih jawaban.",
+          "en": "a level or falling end",
+          "ask": "Which pattern is common at the end of a neutral information question beginning with kapan?",
+          "ex": "Kapan kita berangkat?",
+          "exEn": "When are we leaving?",
+          "options": [
+            "a required extra syllable",
+            "silence instead of the last word",
+            "spelling the last vowel twice"
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "introducing-yourself",
+      "level": "A1",
+      "category": "phrasing",
+      "teaching": {
+        "rule": "Introduce yourself with your name and one or two details. Use saya in a neutral first meeting, asal or dari for where you are from, and tinggal di for where you live now. In friendly settings aku is also common.",
+        "commonMistake": "Asal and tinggal answer different questions. A person can come from one place and now live somewhere else.",
+        "examples": [
+          {
+            "fr": "Nama saya Rina.",
+            "en": "My name is Rina.",
+            "note": "This is a neutral introduction."
+          },
+          {
+            "fr": "Saya berasal dari Medan.",
+            "en": "I come from Medan.",
+            "note": "This gives your origin."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Sekarang saya tinggal di Depok.",
+            "en": "Now I live in Depok.",
+            "note": "This gives your current home."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "introducing-yourself.1",
+          "fr": "Nama saya Rina.",
+          "en": "My name is Rina.",
+          "note": "This is a neutral introduction.",
+          "ex": "Nama saya Rina.",
+          "exEn": "My name is Rina.",
+          "blank": "Nama saya",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "introducing-yourself.2",
+          "fr": "Saya berasal dari Medan.",
+          "en": "I come from Medan.",
+          "note": "This gives your origin.",
+          "ex": "Saya berasal dari Medan.",
+          "exEn": "I come from Medan.",
+          "blank": "berasal dari",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "introducing-yourself.3",
+          "fr": "Sekarang saya tinggal di Depok.",
+          "en": "Now I live in Depok.",
+          "note": "This gives your current home.",
+          "ex": "Sekarang saya tinggal di Depok.",
+          "exEn": "Now I live in Depok.",
+          "blank": "tinggal di",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "introducing-yourself.4",
+          "fr": "Saya bekerja sebagai guru bahasa.",
+          "en": "I work as a language teacher.",
+          "note": "Sebagai introduces a profession.",
+          "ex": "Saya bekerja sebagai guru bahasa.",
+          "exEn": "I work as a language teacher.",
+          "blank": "guru bahasa",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "introducing-yourself.5",
+          "fr": "Saya bisa berbahasa Indonesia.",
+          "en": "I can speak Indonesian.",
+          "note": "This names a language ability.",
+          "ex": "Saya bisa berbahasa Indonesia.",
+          "exEn": "I can speak Indonesian.",
+          "blank": "berbahasa Indonesia",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "introducing-yourself.6",
+          "fr": "Senang berkenalan dengan Ibu.",
+          "en": "It's nice to meet you, ma'am.",
+          "note": "Use an appropriate address title.",
+          "ex": "Senang berkenalan dengan Ibu.",
+          "exEn": "It's nice to meet you, ma'am.",
+          "blank": "Senang berkenalan",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "introducing-yourself.7",
+          "fr": "Kalau kamu, asalnya dari mana?",
+          "en": "What about you, where are you from?",
+          "note": "The question asks about origin.",
+          "ex": "Kalau kamu, asalnya dari mana?",
+          "exEn": "What about you, where are you from?",
+          "blank": "asalnya dari mana",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "introducing-yourself.8",
+          "fr": "Aku biasa dipanggil Dita.",
+          "en": "People usually call me Dita.",
+          "note": "Aku suits a friendly setting.",
+          "ex": "Aku biasa dipanggil Dita.",
+          "exEn": "People usually call me Dita.",
+          "blank": "Dita",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "introducing-yourself.9",
+          "fr": "Kami baru pindah ke sini.",
+          "en": "We have just moved here.",
+          "note": "Pindah introduces the recent move.",
+          "ex": "Kami baru pindah ke sini.",
+          "exEn": "We have just moved here.",
+          "blank": "pindah",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "introducing-yourself.10",
+          "fr": "Boleh tahu nama Bapak?",
+          "en": "May I ask your name, sir?",
+          "note": "The title addresses a man respectfully.",
+          "ex": "Boleh tahu nama Bapak?",
+          "exEn": "May I ask your name, sir?",
+          "blank": "nama Bapak",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "introducing-yourself.p1",
+          "fr": "Pilih jawaban.",
+          "en": "Saya dari Solo dan sekarang tinggal di Bali.",
+          "ask": "You were raised in Solo but live in Bali. Which introduction communicates both facts?",
+          "ex": "Saya dari Solo dan sekarang tinggal di Bali.",
+          "exEn": "I'm from Solo and now live in Bali.",
+          "options": [
+            "Saya dari Bali dan tinggal di Solo.",
+            "Saya mau ke Solo besok.",
+            "Saya belum pernah ke Bali."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "introducing-yourself.p2",
+          "fr": "Senang berkenalan dengan Ibu.",
+          "en": "It's nice to meet you, ma'am.",
+          "ask": "What does this Indonesian sentence mean? “Senang berkenalan dengan Ibu.”",
+          "ex": "Senang berkenalan dengan Ibu.",
+          "exEn": "It's nice to meet you, ma'am.",
+          "options": [
+            "How much is your fare, ma'am?",
+            "Please call my mother.",
+            "I haven't met her yet."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "introducing-yourself.p3",
+          "fr": "Sekarang saya ___ Depok.",
+          "en": "tinggal di",
+          "ask": "Complete the Indonesian for “Now I live in Depok.”: Sekarang saya ___ Depok.",
+          "ex": "Sekarang saya tinggal di Depok.",
+          "exEn": "Now I live in Depok.",
+          "options": [
+            "pulang dari",
+            "akan mengunjungi",
+            "lahir jauh dari"
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "likes-and-dislikes",
+      "level": "A1",
+      "category": "phrasing",
+      "teaching": {
+        "rule": "Say suka for liking and tidak suka or nggak suka for disliking. Senang can express that something makes you happy or that you enjoy an activity. Sekali and casual banget strengthen a preference.",
+        "commonMistake": "Kurang suka is a milder way to say that something is not really to your taste. It differs in strength from benci, meaning hate.",
+        "examples": [
+          {
+            "fr": "Saya suka musik ini.",
+            "en": "I like this music.",
+            "note": "Suka directly introduces the thing liked."
+          },
+          {
+            "fr": "Aku nggak suka kopi pahit.",
+            "en": "I don't like bitter coffee.",
+            "note": "Nggak is conversational negation."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Kami senang bermain bersama.",
+            "en": "We enjoy playing together.",
+            "note": "The preferred activity follows senang."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "likes-and-dislikes.1",
+          "fr": "Saya suka musik ini.",
+          "en": "I like this music.",
+          "note": "Suka directly introduces the thing liked.",
+          "ex": "Saya suka musik ini.",
+          "exEn": "I like this music.",
+          "blank": "suka",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "likes-and-dislikes.2",
+          "fr": "Aku nggak suka kopi pahit.",
+          "en": "I don't like bitter coffee.",
+          "note": "Nggak is conversational negation.",
+          "ex": "Aku nggak suka kopi pahit.",
+          "exEn": "I don't like bitter coffee.",
+          "blank": "nggak suka",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "likes-and-dislikes.3",
+          "fr": "Kami senang bermain bersama.",
+          "en": "We enjoy playing together.",
+          "note": "The preferred activity follows senang.",
+          "ex": "Kami senang bermain bersama.",
+          "exEn": "We enjoy playing together.",
+          "blank": "senang",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "likes-and-dislikes.4",
+          "fr": "Dia suka sekali membaca.",
+          "en": "She really likes reading.",
+          "note": "Sekali intensifies suka.",
+          "ex": "Dia suka sekali membaca.",
+          "exEn": "She really likes reading.",
+          "blank": "sekali",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "likes-and-dislikes.5",
+          "fr": "Aku suka banget film itu.",
+          "en": "I really like that film.",
+          "note": "Banget is casual.",
+          "ex": "Aku suka banget film itu.",
+          "exEn": "I really like that film.",
+          "blank": "banget",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "likes-and-dislikes.6",
+          "fr": "Saya kurang suka makanan manis.",
+          "en": "I'm not very fond of sweet food.",
+          "note": "This softens the dislike.",
+          "ex": "Saya kurang suka makanan manis.",
+          "exEn": "I'm not very fond of sweet food.",
+          "blank": "kurang suka",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "likes-and-dislikes.7",
+          "fr": "Rani tidak suka menunggu.",
+          "en": "Rani doesn't like waiting.",
+          "note": "A verb can follow suka.",
+          "ex": "Rani tidak suka menunggu.",
+          "exEn": "Rani doesn't like waiting.",
+          "blank": "menunggu",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "likes-and-dislikes.8",
+          "fr": "Kamu suka yang pedas?",
+          "en": "Do you like spicy ones?",
+          "note": "The food is already understood.",
+          "ex": "Kamu suka yang pedas?",
+          "exEn": "Do you like spicy ones?",
+          "blank": "yang pedas",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "likes-and-dislikes.9",
+          "fr": "Yang paling saya suka berenang.",
+          "en": "What I like most is swimming.",
+          "note": "The activity is named directly.",
+          "ex": "Yang paling saya suka berenang.",
+          "exEn": "What I like most is swimming.",
+          "blank": "berenang",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "likes-and-dislikes.10",
+          "fr": "Kami lebih suka jalan kaki.",
+          "en": "We prefer walking.",
+          "note": "Lebih suka expresses preference.",
+          "ex": "Kami lebih suka jalan kaki.",
+          "exEn": "We prefer walking.",
+          "blank": "jalan kaki",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "likes-and-dislikes.p1",
+          "fr": "Pilih jawaban.",
+          "en": "Saya kurang suka teh yang terlalu manis.",
+          "ask": "Which phrase gives a mild dislike of very sweet tea?",
+          "ex": "Saya kurang suka teh yang terlalu manis.",
+          "exEn": "I'm not very fond of overly sweet tea.",
+          "options": [
+            "Saya suka sekali teh manis.",
+            "Saya selalu minta tambah gula.",
+            "Saya paling suka teh manis."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "likes-and-dislikes.p2",
+          "fr": "Aku suka ___ film itu.",
+          "en": "banget",
+          "ask": "Complete the Indonesian for “I really like that film.”: Aku suka ___ film itu.",
+          "ex": "Aku suka banget film itu.",
+          "exEn": "I really like that film.",
+          "options": [
+            "kemarin",
+            "sendiri",
+            "besok"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "likes-and-dislikes.p3",
+          "fr": "Kami lebih suka jalan kaki.",
+          "en": "We prefer walking.",
+          "ask": "What does this Indonesian sentence mean? “Kami lebih suka jalan kaki.”",
+          "ex": "Kami lebih suka jalan kaki.",
+          "exEn": "We prefer walking.",
+          "options": [
+            "We dislike being outside.",
+            "We prefer running.",
+            "We have already gone home."
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "everyday-transactions",
+      "level": "A1",
+      "category": "phrasing",
+      "teaching": {
+        "rule": "A small shop exchange can combine a price question, a choice and a way to pay. Bungkus asks for takeaway. At a market you can politely ask whether the price can come down, without assuming every shop bargains.",
+        "commonMistake": "Bungkus and makan di sini indicate different plans. Say which one you want before the food is served.",
+        "examples": [
+          {
+            "fr": "Berapa harga satu mangga ini?",
+            "en": "How much is this mango?",
+            "note": "Berapa asks the price."
+          },
+          {
+            "fr": "Saya ambil yang ini, Bu.",
+            "en": "I'll take this one, ma'am.",
+            "note": "Point to the chosen item."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Bisa kurang sedikit, Bu?",
+            "en": "Could you lower the price a little, ma'am?",
+            "note": "Bu addresses the seller politely."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "everyday-transactions.1",
+          "fr": "Berapa harga satu mangga ini?",
+          "en": "How much is this mango?",
+          "note": "Berapa asks the price.",
+          "ex": "Berapa harga satu mangga ini?",
+          "exEn": "How much is this mango?",
+          "blank": "Berapa",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-transactions.2",
+          "fr": "Saya ambil yang ini, Bu.",
+          "en": "I'll take this one, ma'am.",
+          "note": "Point to the chosen item.",
+          "ex": "Saya ambil yang ini, Bu.",
+          "exEn": "I'll take this one, ma'am.",
+          "blank": "yang ini",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-transactions.3",
+          "fr": "Bisa kurang sedikit, Bu?",
+          "en": "Could you lower the price a little, ma'am?",
+          "note": "Bu addresses the seller politely.",
+          "ex": "Bisa kurang sedikit, Bu?",
+          "exEn": "Could you lower the price a little, ma'am?",
+          "blank": "Bu",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-transactions.4",
+          "fr": "Nasi ayamnya bungkus, ya.",
+          "en": "The chicken and rice is to take away, please.",
+          "note": "Bungkus requests takeaway.",
+          "ex": "Nasi ayamnya bungkus, ya.",
+          "exEn": "The chicken and rice is to take away, please.",
+          "blank": "bungkus",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-transactions.5",
+          "fr": "Kami mau makan di sini.",
+          "en": "We'd like to eat here.",
+          "note": "This is the opposite service choice.",
+          "ex": "Kami mau makan di sini.",
+          "exEn": "We'd like to eat here.",
+          "blank": "makan di sini",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-transactions.6",
+          "fr": "Bayarnya bisa tunai?",
+          "en": "Can I pay in cash?",
+          "note": "Tunai names cash payment.",
+          "ex": "Bayarnya bisa tunai?",
+          "exEn": "Can I pay in cash?",
+          "blank": "tunai",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-transactions.7",
+          "fr": "Saya mau dua porsi.",
+          "en": "I'd like two portions.",
+          "note": "Porsi counts servings.",
+          "ex": "Saya mau dua porsi.",
+          "exEn": "I'd like two portions.",
+          "blank": "porsi",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-transactions.8",
+          "fr": "Ada kembalian untuk uang ini?",
+          "en": "Do you have change for this money?",
+          "note": "Kembalian is change returned.",
+          "ex": "Ada kembalian untuk uang ini?",
+          "exEn": "Do you have change for this money?",
+          "blank": "kembalian",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-transactions.9",
+          "fr": "Saya pilih satu kilo jeruk.",
+          "en": "I'll choose one kilo of oranges.",
+          "note": "The weight comes before the fruit.",
+          "ex": "Saya pilih satu kilo jeruk.",
+          "exEn": "I'll choose one kilo of oranges.",
+          "blank": "jeruk",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-transactions.10",
+          "fr": "Terima kasih, saya lihat-lihat dulu.",
+          "en": "Thank you, I'll just look around first.",
+          "note": "A polite way to keep browsing.",
+          "ex": "Terima kasih, saya lihat-lihat dulu.",
+          "exEn": "Thank you, I'll just look around first.",
+          "blank": "lihat-lihat",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "everyday-transactions.p1",
+          "fr": "Pilih jawaban.",
+          "en": "Bungkus, ya.",
+          "ask": "At a stall you want to take your meal home. What do you say?",
+          "ex": "Nasinya bungkus, ya.",
+          "exEn": "The rice is to take away, please.",
+          "options": [
+            "Makan di sini.",
+            "Tambah kursi.",
+            "Pesan meja."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "everyday-transactions.p2",
+          "fr": "Bisa kurang sedikit, Bu?",
+          "en": "Could you lower the price a little, ma'am?",
+          "ask": "What does this Indonesian sentence mean? “Bisa kurang sedikit, Bu?”",
+          "ex": "Bisa kurang sedikit, Bu?",
+          "exEn": "Could you lower the price a little, ma'am?",
+          "options": [
+            "Could you weigh this for me, ma'am?",
+            "Do you have a bigger one, ma'am?",
+            "Would you like my seat, ma'am?"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "everyday-transactions.p3",
+          "fr": "Bayarnya bisa ___?",
+          "en": "tunai",
+          "ask": "Complete the Indonesian for “Can I pay in cash?”: Bayarnya bisa ___?",
+          "ex": "Bayarnya bisa tunai?",
+          "exEn": "Can I pay in cash?",
+          "options": [
+            "besok pagi",
+            "murah",
+            "sendiri"
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "simple-online-posts",
+      "level": "A1",
+      "category": "phrasing",
+      "teaching": {
+        "rule": "Look at the label before filling in a simple form. Nama lengkap asks for a full name, alamat for an address and kode pos for a postal code. In a post, a brief time word can place an activity without changing the verb.",
+        "commonMistake": "A street address and an alamat email go in different fields. Check which kind of address the label asks for.",
+        "examples": [
+          {
+            "fr": "Isi nama lengkap sesuai paspor.",
+            "en": "Enter your full name as it appears in your passport.",
+            "note": "The form asks for a name."
+          },
+          {
+            "fr": "Tulis alamat email yang aktif.",
+            "en": "Enter an active email address.",
+            "note": "The field is electronic contact information."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Masukkan kode pos di bawah alamat.",
+            "en": "Enter the postal code below the address.",
+            "note": "A postal code belongs with a mailing address."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "simple-online-posts.1",
+          "fr": "Isi nama lengkap sesuai paspor.",
+          "en": "Enter your full name as it appears in your passport.",
+          "note": "The form asks for a name.",
+          "ex": "Isi nama lengkap sesuai paspor.",
+          "exEn": "Enter your full name as it appears in your passport.",
+          "blank": "nama lengkap",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "simple-online-posts.2",
+          "fr": "Tulis alamat email yang aktif.",
+          "en": "Enter an active email address.",
+          "note": "The field is electronic contact information.",
+          "ex": "Tulis alamat email yang aktif.",
+          "exEn": "Enter an active email address.",
+          "blank": "alamat email",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "simple-online-posts.3",
+          "fr": "Masukkan kode pos di bawah alamat.",
+          "en": "Enter the postal code below the address.",
+          "note": "A postal code belongs with a mailing address.",
+          "ex": "Masukkan kode pos di bawah alamat.",
+          "exEn": "Enter the postal code below the address.",
+          "blank": "kode pos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "simple-online-posts.4",
+          "fr": "Ketik nomor paspor tanpa spasi.",
+          "en": "Type the passport number without spaces.",
+          "note": "This asks for a document number.",
+          "ex": "Ketik nomor paspor tanpa spasi.",
+          "exEn": "Type the passport number without spaces.",
+          "blank": "nomor paspor",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "simple-online-posts.5",
+          "fr": "Hari ini aku masak di rumah.",
+          "en": "Today I cooked at home.",
+          "note": "The day is explicit in the post.",
+          "ex": "Hari ini aku masak di rumah.",
+          "exEn": "Today I cooked at home.",
+          "blank": "masak",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "simple-online-posts.6",
+          "fr": "Tadi kami main di taman.",
+          "en": "We played at the park earlier.",
+          "note": "Tadi sets the time.",
+          "ex": "Tadi kami main di taman.",
+          "exEn": "We played at the park earlier.",
+          "blank": "main",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "simple-online-posts.7",
+          "fr": "Foto ini bagus banget!",
+          "en": "This photo is really good!",
+          "note": "A short positive reaction.",
+          "ex": "Foto ini bagus banget!",
+          "exEn": "This photo is really good!",
+          "blank": "bagus",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "simple-online-posts.8",
+          "fr": "Saya suka lagu ini.",
+          "en": "I like this song.",
+          "note": "A post can name the thing liked.",
+          "ex": "Saya suka lagu ini.",
+          "exEn": "I like this song.",
+          "blank": "lagu",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "simple-online-posts.9",
+          "fr": "Tolong periksa alamat rumah Anda.",
+          "en": "Please check your home address.",
+          "note": "This field asks where the home is.",
+          "ex": "Tolong periksa alamat rumah Anda.",
+          "exEn": "Please check your home address.",
+          "blank": "alamat rumah",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "simple-online-posts.10",
+          "fr": "Pilih kirim kalau sudah selesai.",
+          "en": "Select send when you are done.",
+          "note": "Kirim submits the form.",
+          "ex": "Pilih kirim kalau sudah selesai.",
+          "exEn": "Select send when you are done.",
+          "blank": "kirim",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "simple-online-posts.p1",
+          "fr": "Pilih jawaban.",
+          "en": "your postal code",
+          "ask": "A form asks for kode pos. What belongs in that field?",
+          "ex": "Masukkan kode pos Anda.",
+          "exEn": "Enter your postal code.",
+          "options": [
+            "your passport number",
+            "your full name",
+            "your email password"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "simple-online-posts.p2",
+          "fr": "Tulis ___ yang aktif.",
+          "en": "alamat email",
+          "ask": "Complete the Indonesian for “Enter an active email address.”: Tulis ___ yang aktif.",
+          "ex": "Tulis alamat email yang aktif.",
+          "exEn": "Enter an active email address.",
+          "options": [
+            "alamat rumah",
+            "nomor telepon",
+            "nama lengkap"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "simple-online-posts.p3",
+          "fr": "Tadi kami main di taman.",
+          "en": "We played at the park earlier.",
+          "ask": "What does this Indonesian sentence mean? “Tadi kami main di taman.”",
+          "ex": "Tadi kami main di taman.",
+          "exEn": "We played at the park earlier.",
+          "options": [
+            "We will play at the park tomorrow.",
+            "We never play in the park.",
+            "We play at home all day."
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "relaying-simple-information",
+      "level": "A1",
+      "category": "phrasing",
+      "teaching": {
+        "rule": "Pass on the exact place, amount or time from a sign or short message. Keep the unit when repeating a number. Says or reads can be introduced with tertulis or a short report of what someone said.",
+        "commonMistake": "Check both the number and the unit. Jam dua is two o'clock, while dua jam is two hours.",
+        "examples": [
+          {
+            "fr": "Di papan tertulis pukul tujuh.",
+            "en": "The board says seven o'clock.",
+            "note": "Pukul marks a clock time."
+          },
+          {
+            "fr": "Kata Rina, tempatnya di ruang dua.",
+            "en": "Rina says the place is in room two.",
+            "note": "Keep the room number."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Satu tiket harganya sepuluh ribu rupiah.",
+            "en": "One ticket costs ten thousand rupiah.",
+            "note": "Give the amount and currency."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "relaying-simple-information.1",
+          "fr": "Di papan tertulis pukul tujuh.",
+          "en": "The board says seven o'clock.",
+          "note": "Pukul marks a clock time.",
+          "ex": "Di papan tertulis pukul tujuh.",
+          "exEn": "The board says seven o'clock.",
+          "blank": "pukul tujuh",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relaying-simple-information.2",
+          "fr": "Kata Rina, tempatnya di ruang dua.",
+          "en": "Rina says the place is in room two.",
+          "note": "Keep the room number.",
+          "ex": "Kata Rina, tempatnya di ruang dua.",
+          "exEn": "Rina says the place is in room two.",
+          "blank": "ruang dua",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relaying-simple-information.3",
+          "fr": "Satu tiket harganya sepuluh ribu rupiah.",
+          "en": "One ticket costs ten thousand rupiah.",
+          "note": "Give the amount and currency.",
+          "ex": "Satu tiket harganya sepuluh ribu rupiah.",
+          "exEn": "One ticket costs ten thousand rupiah.",
+          "blank": "sepuluh ribu rupiah",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relaying-simple-information.4",
+          "fr": "Busnya berangkat dari pintu tiga.",
+          "en": "The bus leaves from gate three.",
+          "note": "Pass on the correct gate.",
+          "ex": "Busnya berangkat dari pintu tiga.",
+          "exEn": "The bus leaves from gate three.",
+          "blank": "pintu tiga",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relaying-simple-information.5",
+          "fr": "Menurut pesan itu, besok libur.",
+          "en": "According to that message, tomorrow is a day off.",
+          "note": "Report the main fact.",
+          "ex": "Menurut pesan itu, besok libur.",
+          "exEn": "According to that message, tomorrow is a day off.",
+          "blank": "libur",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relaying-simple-information.6",
+          "fr": "Katanya kita tunggu di depan apotek.",
+          "en": "They say we should wait in front of the pharmacy.",
+          "note": "Preserve the location detail.",
+          "ex": "Katanya kita tunggu di depan apotek.",
+          "exEn": "They say we should wait in front of the pharmacy.",
+          "blank": "depan apotek",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relaying-simple-information.7",
+          "fr": "Ada dua nama di daftar itu.",
+          "en": "There are two names on that list.",
+          "note": "Daftar identifies the source.",
+          "ex": "Ada dua nama di daftar itu.",
+          "exEn": "There are two names on that list.",
+          "blank": "daftar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relaying-simple-information.8",
+          "fr": "Lama perjalanan dua jam.",
+          "en": "The journey takes two hours.",
+          "note": "An amount before jam is a duration.",
+          "ex": "Lama perjalanan dua jam.",
+          "exEn": "The journey takes two hours.",
+          "blank": "dua jam",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relaying-simple-information.9",
+          "fr": "Mereka tiba jam dua siang.",
+          "en": "They arrive at two in the afternoon.",
+          "note": "Siang disambiguates the time.",
+          "ex": "Mereka tiba jam dua siang.",
+          "exEn": "They arrive at two in the afternoon.",
+          "blank": "dua siang",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relaying-simple-information.10",
+          "fr": "Alamatnya nomor empat belas.",
+          "en": "The address is number fourteen.",
+          "note": "Belas gives fourteen.",
+          "ex": "Alamatnya nomor empat belas.",
+          "exEn": "The address is number fourteen.",
+          "blank": "empat belas",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "relaying-simple-information.p1",
+          "fr": "Pilih jawaban.",
+          "en": "enter through gate three",
+          "ask": "A notice reads Pintu 2 tutup. Masuk lewat pintu 3. What should your friend do?",
+          "ex": "Silakan masuk lewat pintu tiga.",
+          "exEn": "Please enter through gate three.",
+          "options": [
+            "wait at gate two",
+            "leave at three o'clock",
+            "buy two tickets"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "relaying-simple-information.p2",
+          "fr": "Pilih jawaban.",
+          "en": "eight o'clock in front of the school",
+          "ask": "A message says Tunggu pukul delapan di depan sekolah. What must you relay?",
+          "ex": "Tunggu pukul delapan di depan sekolah.",
+          "exEn": "Wait at eight in front of the school.",
+          "options": [
+            "eight hours at home",
+            "two o'clock behind the school",
+            "eight tickets at the gate"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "relaying-simple-information.p3",
+          "fr": "Lama perjalanan dua jam.",
+          "en": "The journey takes two hours.",
+          "ask": "What does this Indonesian sentence mean? “Lama perjalanan dua jam.”",
+          "ex": "Lama perjalanan dua jam.",
+          "exEn": "The journey takes two hours.",
+          "options": [
+            "The journey starts at two.",
+            "They need two tickets.",
+            "They will travel in two days."
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "greetings-politeness",
+      "level": "A1",
+      "category": "register",
+      "teaching": {
+        "rule": "Choose a greeting for the part of the day. Use terima kasih for thanks, sama-sama when receiving thanks, permisi for getting someone's attention or passing, and maaf to apologise. Religious greetings depend on the people and occasion.",
+        "commonMistake": "Selamat malam greets someone in the evening. Selamat tidur wishes them well as they go to sleep.",
+        "examples": [
+          {
+            "fr": "Selamat pagi, Bu Rina.",
+            "en": "Good morning, Ms Rina.",
+            "note": "Greet someone in the morning."
+          },
+          {
+            "fr": "Selamat siang, Pak.",
+            "en": "Good afternoon, sir.",
+            "note": "This suits the middle of the day."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Selamat sore, teman-teman.",
+            "en": "Good late afternoon, everyone.",
+            "note": "Sore is later than siang."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "greetings-politeness.1",
+          "fr": "Selamat pagi, Bu Rina.",
+          "en": "Good morning, Ms Rina.",
+          "note": "Greet someone in the morning.",
+          "ex": "Selamat pagi, Bu Rina.",
+          "exEn": "Good morning, Ms Rina.",
+          "blank": "Selamat pagi",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "greetings-politeness.2",
+          "fr": "Selamat siang, Pak.",
+          "en": "Good afternoon, sir.",
+          "note": "This suits the middle of the day.",
+          "ex": "Selamat siang, Pak.",
+          "exEn": "Good afternoon, sir.",
+          "blank": "Selamat siang",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "greetings-politeness.3",
+          "fr": "Selamat sore, teman-teman.",
+          "en": "Good late afternoon, everyone.",
+          "note": "Sore is later than siang.",
+          "ex": "Selamat sore, teman-teman.",
+          "exEn": "Good late afternoon, everyone.",
+          "blank": "Selamat sore",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "greetings-politeness.4",
+          "fr": "Selamat malam, Bu Dita.",
+          "en": "Good evening, Ms Dita.",
+          "note": "Use it when arriving in the evening.",
+          "ex": "Selamat malam, Bu Dita.",
+          "exEn": "Good evening, Ms Dita.",
+          "blank": "Selamat malam",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "greetings-politeness.5",
+          "fr": "Selamat tidur, Nak.",
+          "en": "Sleep well, dear.",
+          "note": "This is a wish at bedtime.",
+          "ex": "Selamat tidur, Nak.",
+          "exEn": "Sleep well, dear.",
+          "blank": "Selamat tidur",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "greetings-politeness.6",
+          "fr": "Terima kasih atas bantuannya.",
+          "en": "Thank you for your help.",
+          "note": "This expresses thanks.",
+          "ex": "Terima kasih atas bantuannya.",
+          "exEn": "Thank you for your help.",
+          "blank": "Terima kasih",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "greetings-politeness.7",
+          "fr": "Sama-sama, Pak Deni.",
+          "en": "You're welcome, Mr Deni.",
+          "note": "Reply to someone's thanks.",
+          "ex": "Sama-sama, Pak Deni.",
+          "exEn": "You're welcome, Mr Deni.",
+          "blank": "Sama-sama",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "greetings-politeness.8",
+          "fr": "Permisi, saya mau lewat.",
+          "en": "Excuse me, I'd like to get past.",
+          "note": "Use permisi to request passage.",
+          "ex": "Permisi, saya mau lewat.",
+          "exEn": "Excuse me, I'd like to get past.",
+          "blank": "Permisi",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "greetings-politeness.9",
+          "fr": "Maaf, saya salah nomor.",
+          "en": "Sorry, I called the wrong number.",
+          "note": "Maaf acknowledges a mistake.",
+          "ex": "Maaf, saya salah nomor.",
+          "exEn": "Sorry, I called the wrong number.",
+          "blank": "Maaf",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "greetings-politeness.10",
+          "fr": "Halo, apa kabar?",
+          "en": "Hello, how are you?",
+          "note": "A common friendly opening.",
+          "ex": "Halo, apa kabar?",
+          "exEn": "Hello, how are you?",
+          "blank": "Halo",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "greetings-politeness.p1",
+          "fr": "Pilih jawaban.",
+          "en": "Sama-sama.",
+          "ask": "A neighbour has thanked you for carrying a bag. Which reply fits?",
+          "ex": "Sama-sama, Bu.",
+          "exEn": "You're welcome, ma'am.",
+          "options": [
+            "Selamat tidur.",
+            "Maaf, salah nomor.",
+            "Permisi, saya mau lewat."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "greetings-politeness.p2",
+          "fr": "___, Nak.",
+          "en": "Selamat tidur",
+          "ask": "Complete the Indonesian for “Sleep well, dear.”: ___, Nak.",
+          "ex": "Selamat tidur, Nak.",
+          "exEn": "Sleep well, dear.",
+          "options": [
+            "Selamat pagi",
+            "Selamat siang",
+            "Selamat datang"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "greetings-politeness.p3",
+          "fr": "Permisi, saya mau lewat.",
+          "en": "Excuse me, I'd like to get past.",
+          "ask": "What does this Indonesian sentence mean? “Permisi, saya mau lewat.”",
+          "ex": "Permisi, saya mau lewat.",
+          "exEn": "Excuse me, I'd like to get past.",
+          "options": [
+            "Goodbye, I'll see you tonight.",
+            "I'm sorry I forgot your name.",
+            "Thank you for waiting for me."
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "address-terms",
+      "level": "A1",
+      "category": "register",
+      "teaching": {
+        "rule": "In first meetings, a respectful title frequently replaces English you. Pak and Bu are familiar respectful choices for adults. Kak is common in many shops and online exchanges. Choose the term by relationship, region and how the person is addressed.",
+        "commonMistake": "A close friend's kamu is different from addressing an unfamiliar older adult. Standard writing capitalises a title used to address someone directly.",
+        "examples": [
+          {
+            "fr": "Pak, bus ini ke pasar?",
+            "en": "Sir, does this bus go to the market?",
+            "note": "Pak is short for Bapak."
+          },
+          {
+            "fr": "Bu, apakah kursi ini kosong?",
+            "en": "Ma'am, is this seat free?",
+            "note": "Bu is short for Ibu."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Pesanannya sudah siap, Kak.",
+            "en": "Your order is ready.",
+            "note": "Kak often addresses a customer without specifying gender."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "address-terms.1",
+          "fr": "Pak, bus ini ke pasar?",
+          "en": "Sir, does this bus go to the market?",
+          "note": "Pak is short for Bapak.",
+          "ex": "Pak, bus ini ke pasar?",
+          "exEn": "Sir, does this bus go to the market?",
+          "blank": "Pak",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "address-terms.2",
+          "fr": "Bu, apakah kursi ini kosong?",
+          "en": "Ma'am, is this seat free?",
+          "note": "Bu is short for Ibu.",
+          "ex": "Bu, apakah kursi ini kosong?",
+          "exEn": "Ma'am, is this seat free?",
+          "blank": "Bu",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "address-terms.3",
+          "fr": "Pesanannya sudah siap, Kak.",
+          "en": "Your order is ready.",
+          "note": "Kak often addresses a customer without specifying gender.",
+          "ex": "Pesanannya sudah siap, Kak.",
+          "exEn": "Your order is ready.",
+          "blank": "Kak",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "address-terms.4",
+          "fr": "Mbak, boleh tanya sebentar?",
+          "en": "Miss, may I ask a quick question?",
+          "note": "Mbak is common in some settings, especially with Javanese influence.",
+          "ex": "Mbak, boleh tanya sebentar?",
+          "exEn": "Miss, may I ask a quick question?",
+          "blank": "Mbak",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "address-terms.5",
+          "fr": "Mas, kopinya satu, ya.",
+          "en": "One coffee, please.",
+          "note": "Mas is used for a man in appropriate local settings.",
+          "ex": "Mas, kopinya satu, ya.",
+          "exEn": "One coffee, please.",
+          "blank": "Mas",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "address-terms.6",
+          "fr": "Dik, tasnya jatuh.",
+          "en": "Your bag fell, kiddo.",
+          "note": "Dik can address someone younger.",
+          "ex": "Dik, tasnya jatuh.",
+          "exEn": "Your bag fell, kiddo.",
+          "blank": "Dik",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "address-terms.7",
+          "fr": "Terima kasih, Om Anton.",
+          "en": "Thank you, Uncle Anton.",
+          "note": "Om is familiar and relational.",
+          "ex": "Terima kasih, Om Anton.",
+          "exEn": "Thank you, Uncle Anton.",
+          "blank": "Om",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "address-terms.8",
+          "fr": "Tante Mira, ini untuk Tante.",
+          "en": "Auntie Mira, this is for you.",
+          "note": "A familiar aunt-like title is used directly.",
+          "ex": "Tante Mira, ini untuk Tante.",
+          "exEn": "Auntie Mira, this is for you.",
+          "blank": "ini untuk Tante",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "address-terms.9",
+          "fr": "Silakan isi nama Anda.",
+          "en": "Please fill in your name.",
+          "note": "Anda is common in written instructions.",
+          "ex": "Silakan isi nama Anda.",
+          "exEn": "Please fill in your name.",
+          "blank": "Anda",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "address-terms.10",
+          "fr": "Bang, berapa ongkosnya?",
+          "en": "How much is the fare, sir?",
+          "note": "Bang is a familiar address for a man in some regions.",
+          "ex": "Bang, berapa ongkosnya?",
+          "exEn": "How much is the fare, sir?",
+          "blank": "Bang",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "address-terms.p1",
+          "fr": "Pilih jawaban.",
+          "en": "Permisi, Bu.",
+          "ask": "You are asking an unfamiliar older woman for directions. Which opening best fits this neutral scene?",
+          "ex": "Permisi, Bu, saya mau bertanya.",
+          "exEn": "Excuse me, ma'am, I'd like to ask something.",
+          "options": [
+            "Hei, kamu!",
+            "Lo ke mana?",
+            "Dik, sini!"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "address-terms.p2",
+          "fr": "Pilih jawaban.",
+          "en": "Kak",
+          "ask": "Which word is common as a neutral customer address in online shopping messages?",
+          "ex": "Sudah kami kirim, Kak.",
+          "exEn": "We've sent it.",
+          "options": [
+            "Nak",
+            "gue",
+            "dia"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "address-terms.p3",
+          "fr": "Silakan isi nama Anda.",
+          "en": "Please fill in your name.",
+          "ask": "What does this Indonesian sentence mean? “Silakan isi nama Anda.”",
+          "ex": "Silakan isi nama Anda.",
+          "exEn": "Please fill in your name.",
+          "options": [
+            "Please write my name.",
+            "Please call her by name.",
+            "Please erase your address."
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "formal-and-colloquial-pairs",
+      "level": "A1",
+      "category": "register",
+      "teaching": {
+        "rule": "Recognise frequent pairs such as tidak and nggak, sudah and udah, saja and aja, bagaimana and gimana, seperti and kayak, or membuat and bikin. A formal written instruction and a friend's message may convey the same meaning with different words.",
+        "commonMistake": "Do not assume a friend is introducing a new tense or meaning when they use udah for sudah. Match the form to both the meaning and the setting.",
+        "examples": [
+          {
+            "fr": "Saya tidak membawa payung.",
+            "en": "I'm not carrying an umbrella.",
+            "note": "Tidak is the usual neutral written form."
+          },
+          {
+            "fr": "Aku nggak bawa payung hari ini.",
+            "en": "I'm not bringing an umbrella today.",
+            "note": "Nggak is conversational."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Kami sudah memesan kamar.",
+            "en": "We've already booked a room.",
+            "note": "Sudah indicates the booking is complete."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "formal-and-colloquial-pairs.1",
+          "fr": "Saya tidak membawa payung.",
+          "en": "I'm not carrying an umbrella.",
+          "note": "Tidak is the usual neutral written form.",
+          "ex": "Saya tidak membawa payung.",
+          "exEn": "I'm not carrying an umbrella.",
+          "blank": "tidak",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "formal-and-colloquial-pairs.2",
+          "fr": "Aku nggak bawa payung hari ini.",
+          "en": "I'm not bringing an umbrella today.",
+          "note": "Nggak is conversational.",
+          "ex": "Aku nggak bawa payung hari ini.",
+          "exEn": "I'm not bringing an umbrella today.",
+          "blank": "nggak",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "formal-and-colloquial-pairs.3",
+          "fr": "Kami sudah memesan kamar.",
+          "en": "We've already booked a room.",
+          "note": "Sudah indicates the booking is complete.",
+          "ex": "Kami sudah memesan kamar.",
+          "exEn": "We've already booked a room.",
+          "blank": "sudah",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "formal-and-colloquial-pairs.4",
+          "fr": "Aku udah pesan kamar juga.",
+          "en": "I've already booked a room too.",
+          "note": "Udah conveys the same aspect in casual speech.",
+          "ex": "Aku udah pesan kamar juga.",
+          "exEn": "I've already booked a room too.",
+          "blank": "udah",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "formal-and-colloquial-pairs.5",
+          "fr": "Air putih saja, terima kasih.",
+          "en": "Just water, thank you.",
+          "note": "Saja narrows the choice.",
+          "ex": "Air putih saja, terima kasih.",
+          "exEn": "Just water, thank you.",
+          "blank": "saja",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "formal-and-colloquial-pairs.6",
+          "fr": "Yang biru aja, ya.",
+          "en": "Just the blue one, okay?",
+          "note": "Aja is conversational.",
+          "ex": "Yang biru aja, ya.",
+          "exEn": "Just the blue one, okay?",
+          "blank": "aja",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "formal-and-colloquial-pairs.7",
+          "fr": "Bagaimana keadaan Ibu sekarang?",
+          "en": "How are you now, ma'am?",
+          "note": "Bagaimana fits this respectful inquiry.",
+          "ex": "Bagaimana keadaan Ibu sekarang?",
+          "exEn": "How are you now, ma'am?",
+          "blank": "Bagaimana",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "formal-and-colloquial-pairs.8",
+          "fr": "Gimana kabar kamu sekarang?",
+          "en": "How are things with you now?",
+          "note": "Gimana is conversational.",
+          "ex": "Gimana kabar kamu sekarang?",
+          "exEn": "How are things with you now?",
+          "blank": "Gimana",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "formal-and-colloquial-pairs.9",
+          "fr": "Bentuknya seperti bintang.",
+          "en": "Its shape is like a star.",
+          "note": "Seperti makes a comparison.",
+          "ex": "Bentuknya seperti bintang.",
+          "exEn": "Its shape is like a star.",
+          "blank": "seperti",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "formal-and-colloquial-pairs.10",
+          "fr": "Warnanya kayak daun muda.",
+          "en": "Its colour is like a young leaf.",
+          "note": "Kayak is conversational.",
+          "ex": "Warnanya kayak daun muda.",
+          "exEn": "Its colour is like a young leaf.",
+          "blank": "kayak",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "formal-and-colloquial-pairs.p1",
+          "fr": "Pilih jawaban.",
+          "en": "sudah",
+          "ask": "Which writing form matches a friend's udah in Aku udah pesan?",
+          "ex": "Saya sudah pesan.",
+          "exEn": "I've already ordered.",
+          "options": [
+            "sedang",
+            "belum",
+            "besok"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "formal-and-colloquial-pairs.p2",
+          "fr": "Pilih jawaban.",
+          "en": "gimana",
+          "ask": "Which conversational word matches bagaimana when asking how something went?",
+          "ex": "Gimana hasilnya?",
+          "exEn": "How did it turn out?",
+          "options": [
+            "kayak",
+            "bikin",
+            "aja"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "formal-and-colloquial-pairs.p3",
+          "fr": "Warnanya kayak daun muda.",
+          "en": "Its colour is like a young leaf.",
+          "ask": "What does this Indonesian sentence mean? “Warnanya kayak daun muda.”",
+          "ex": "Warnanya kayak daun muda.",
+          "exEn": "Its colour is like a young leaf.",
+          "options": [
+            "It fell from a young tree.",
+            "It feels like rough cloth.",
+            "It used to be a darker colour."
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "place-nouns-atas-bawah-dalam",
+      "level": "A1",
+      "category": "grammar",
+      "teaching": {
+        "rule": "A preposition can join a location word such as atas, bawah, dalam or luar. Use di for where something is, ke for movement toward a spot and dari for movement away. A following noun identifies the reference point.",
+        "commonMistake": "Di atas meja means on top of the table. Di meja is possible without specifying the exact relation.",
+        "examples": [
+          {
+            "fr": "Piringnya di atas lemari.",
+            "en": "The plate is on top of the cupboard.",
+            "note": "Atas names the upper surface."
+          },
+          {
+            "fr": "Tas itu di bawah kursi.",
+            "en": "The bag is under the chair.",
+            "note": "Bawah gives the lower location."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Uangnya ada di dalam dompet.",
+            "en": "The money is inside the wallet.",
+            "note": "Dalam names the interior."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "place-nouns-atas-bawah-dalam.1",
+          "fr": "Piringnya di atas lemari.",
+          "en": "The plate is on top of the cupboard.",
+          "note": "Atas names the upper surface.",
+          "ex": "Piringnya di atas lemari.",
+          "exEn": "The plate is on top of the cupboard.",
+          "blank": "atas",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "place-nouns-atas-bawah-dalam.2",
+          "fr": "Tas itu di bawah kursi.",
+          "en": "The bag is under the chair.",
+          "note": "Bawah gives the lower location.",
+          "ex": "Tas itu di bawah kursi.",
+          "exEn": "The bag is under the chair.",
+          "blank": "bawah",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "place-nouns-atas-bawah-dalam.3",
+          "fr": "Uangnya ada di dalam dompet.",
+          "en": "The money is inside the wallet.",
+          "note": "Dalam names the interior.",
+          "ex": "Uangnya ada di dalam dompet.",
+          "exEn": "The money is inside the wallet.",
+          "blank": "dalam",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "place-nouns-atas-bawah-dalam.4",
+          "fr": "Anak-anak menunggu di luar kelas.",
+          "en": "The children wait outside the classroom.",
+          "note": "Luar is outside.",
+          "ex": "Anak-anak menunggu di luar kelas.",
+          "exEn": "The children wait outside the classroom.",
+          "blank": "luar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "place-nouns-atas-bawah-dalam.5",
+          "fr": "Kami duduk di depan panggung.",
+          "en": "We sit in front of the stage.",
+          "note": "Depan locates us relative to the stage.",
+          "ex": "Kami duduk di depan panggung.",
+          "exEn": "We sit in front of the stage.",
+          "blank": "depan",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "place-nouns-atas-bawah-dalam.6",
+          "fr": "Ada kebun di belakang rumah.",
+          "en": "There's a garden behind the house.",
+          "note": "Belakang names the rear.",
+          "ex": "Ada kebun di belakang rumah.",
+          "exEn": "There's a garden behind the house.",
+          "blank": "belakang",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "place-nouns-atas-bawah-dalam.7",
+          "fr": "Toko itu di samping bank.",
+          "en": "That shop is beside the bank.",
+          "note": "Samping gives the side position.",
+          "ex": "Toko itu di samping bank.",
+          "exEn": "That shop is beside the bank.",
+          "blank": "samping",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "place-nouns-atas-bawah-dalam.8",
+          "fr": "Kursinya di antara dua meja.",
+          "en": "The chair is between two tables.",
+          "note": "Antara uses two reference points here.",
+          "ex": "Kursinya di antara dua meja.",
+          "exEn": "The chair is between two tables.",
+          "blank": "antara",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "place-nouns-atas-bawah-dalam.9",
+          "fr": "Ayo masuk ke dalam dulu.",
+          "en": "Let's go inside first.",
+          "note": "Ke gives direction of movement.",
+          "ex": "Ayo masuk ke dalam dulu.",
+          "exEn": "Let's go inside first.",
+          "blank": "dalam",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "place-nouns-atas-bawah-dalam.10",
+          "fr": "Dia datang dari luar kota.",
+          "en": "She comes from outside the city.",
+          "note": "Dari gives the starting point.",
+          "ex": "Dia datang dari luar kota.",
+          "exEn": "She comes from outside the city.",
+          "blank": "luar",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "place-nouns-atas-bawah-dalam.p1",
+          "fr": "Tas itu di ___ kursi.",
+          "en": "bawah",
+          "ask": "Complete the Indonesian for “The bag is under the chair.”: Tas itu di ___ kursi.",
+          "ex": "Tas itu di bawah kursi.",
+          "exEn": "The bag is under the chair.",
+          "options": [
+            "atas",
+            "depan",
+            "dalam"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "place-nouns-atas-bawah-dalam.p2",
+          "fr": "Kursinya di antara dua meja.",
+          "en": "The chair is between two tables.",
+          "ask": "What does this Indonesian sentence mean? “Kursinya di antara dua meja.”",
+          "ex": "Kursinya di antara dua meja.",
+          "exEn": "The chair is between two tables.",
+          "options": [
+            "The table is behind two chairs.",
+            "Both tables are under the chair.",
+            "Two chairs are beside the table."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "place-nouns-atas-bawah-dalam.p3",
+          "fr": "Pilih jawaban.",
+          "en": "ke luar",
+          "ask": "You are walking from indoors to outside. Which short phrase describes your destination?",
+          "ex": "Kami berjalan ke luar.",
+          "exEn": "We walk outside.",
+          "options": [
+            "dari luar",
+            "di dalam",
+            "dari dalam"
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "unaspirated-stops-and-final-h",
+      "level": "A1",
+      "category": "pronunciation",
+      "teaching": {
+        "rule": "Initial p, t and k in the reference model have little of the puff of air often heard in stressed English syllables. H can remain audible between vowels and at the end of a word. Read these examples as prompts for later listening.",
+        "commonMistake": "A puff of air can reflect an accent. A written choice about aspiration does not measure how someone actually pronounced a word.",
+        "examples": [
+          {
+            "fr": "Saya beli pita untuk hadiah.",
+            "en": "I buy ribbon for a gift.",
+            "note": "Practise initial p without a strong puff."
+          },
+          {
+            "fr": "Toko sepatu itu kecil.",
+            "en": "That shoe shop is small.",
+            "note": "Listen to the initial t."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Kami membaca kata ini.",
+            "en": "We read this word.",
+            "note": "Initial k uses little aspiration in the model."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "unaspirated-stops-and-final-h.1",
+          "fr": "Saya beli pita untuk hadiah.",
+          "en": "I buy ribbon for a gift.",
+          "note": "Practise initial p without a strong puff.",
+          "ex": "Saya beli pita untuk hadiah.",
+          "exEn": "I buy ribbon for a gift.",
+          "blank": "pita",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "unaspirated-stops-and-final-h.2",
+          "fr": "Toko sepatu itu kecil.",
+          "en": "That shoe shop is small.",
+          "note": "Listen to the initial t.",
+          "ex": "Toko sepatu itu kecil.",
+          "exEn": "That shoe shop is small.",
+          "blank": "Toko",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "unaspirated-stops-and-final-h.3",
+          "fr": "Kami membaca kata ini.",
+          "en": "We read this word.",
+          "note": "Initial k uses little aspiration in the model.",
+          "ex": "Kami membaca kata ini.",
+          "exEn": "We read this word.",
+          "blank": "kata",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "unaspirated-stops-and-final-h.4",
+          "fr": "Tehnya pahit sekali.",
+          "en": "The tea is very bitter.",
+          "note": "H occurs between vowels.",
+          "ex": "Tehnya pahit sekali.",
+          "exEn": "The tea is very bitter.",
+          "blank": "pahit",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "unaspirated-stops-and-final-h.5",
+          "fr": "Biarkan kopinya dingin dahulu.",
+          "en": "Let the coffee cool first.",
+          "note": "The h in dahulu is inside the word.",
+          "ex": "Biarkan kopinya dingin dahulu.",
+          "exEn": "Let the coffee cool first.",
+          "blank": "dahulu",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "unaspirated-stops-and-final-h.6",
+          "fr": "Ini rumah murah dekat kampus.",
+          "en": "This is an inexpensive house near campus.",
+          "note": "Murah ends in a light h.",
+          "ex": "Ini rumah murah dekat kampus.",
+          "exEn": "This is an inexpensive house near campus.",
+          "blank": "murah",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "unaspirated-stops-and-final-h.7",
+          "fr": "Jalan itu jauh dari sini.",
+          "en": "That road is far from here.",
+          "note": "H ends jauh.",
+          "ex": "Jalan itu jauh dari sini.",
+          "exEn": "That road is far from here.",
+          "blank": "jauh",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "unaspirated-stops-and-final-h.8",
+          "fr": "Kami bermain di tanah kosong.",
+          "en": "We play on an empty plot.",
+          "note": "Tanah has a final h.",
+          "ex": "Kami bermain di tanah kosong.",
+          "exEn": "We play on an empty plot.",
+          "blank": "tanah",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "unaspirated-stops-and-final-h.9",
+          "fr": "Pohon ini tegak.",
+          "en": "This tree stands upright.",
+          "note": "Practise its initial t.",
+          "ex": "Pohon ini tegak.",
+          "exEn": "This tree stands upright.",
+          "blank": "tegak",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "unaspirated-stops-and-final-h.10",
+          "fr": "Kakak membeli kain baru.",
+          "en": "My older sibling buys new fabric.",
+          "note": "Practise initial k before a vowel.",
+          "ex": "Kakak membeli kain baru.",
+          "exEn": "My older sibling buys new fabric.",
+          "blank": "kain",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "unaspirated-stops-and-final-h.p1",
+          "fr": "Pilih jawaban.",
+          "en": "with little puff of air",
+          "ask": "How are initial p, t and k usually modelled in these familiar Indonesian words?",
+          "ex": "Pita itu kuning.",
+          "exEn": "That ribbon is yellow.",
+          "options": [
+            "with a long h before each word",
+            "as silent consonants",
+            "with a following extra syllable"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "unaspirated-stops-and-final-h.p2",
+          "fr": "Pilih jawaban.",
+          "en": "murah",
+          "ask": "Which word provides practice with an audible final h?",
+          "ex": "Harganya murah.",
+          "exEn": "The price is low.",
+          "options": [
+            "kain",
+            "pita",
+            "kata"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "unaspirated-stops-and-final-h.p3",
+          "fr": "Pilih jawaban.",
+          "en": "it may occur between vowels or at a word end",
+          "ask": "What do the spellings pahit and tanah illustrate about h?",
+          "ex": "Tanah itu masih basah.",
+          "exEn": "The ground is still wet.",
+          "options": [
+            "it is always an initial prefix",
+            "it appears only in loanwords",
+            "it always forms a pair with k"
           ],
           "mode": "recognition"
         }

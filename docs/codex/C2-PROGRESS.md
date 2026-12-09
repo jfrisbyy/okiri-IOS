@@ -24,7 +24,7 @@
 
 ## Next step
 
-Continue the active Indonesian, Turkish, and Brazilian Portuguese authoring lanes; start Swedish when the next one completes. Integrate independent A/B findings and rerun per-level coverage on changed candidates.
+Continue active Indonesian, Turkish and Swedish authoring; complete fresh accuracy and pedagogy reviews of the full Portuguese pack. Integrate independent A/B findings and rerun per-level coverage on changed candidates.
 
 
 
@@ -54,6 +54,7 @@ Continue the active Indonesian, Turkish, and Brazilian Portuguese authoring lane
 - 7c70e88 Complete Portuguese A1, confirm Indonesian subform policy and publish eight-language evidence
 - 099db45 Extend Portuguese and Indonesian; integrate Turkish, Dutch, and reviewer updates
 - d164b58 Expand active Foundation packs and attribute independent review of the new concept groups
+- 62d9429 Extend Portuguese, Turkish and Indonesian and reconcile reviewed fixes
 
 ## Current structural inventory
 
@@ -62,11 +63,11 @@ Continue the active Indonesian, Turkish, and Brazilian Portuguese authoring lane
 | es | 55/55 | 48/48 | 1030 | 309 |
 | de | 55/55 | 47/47 | 1020 | 306 |
 | it | 52/52 | 45/45 | 970 | 291 |
-| pt-BR | 51/51 | 39/49 | 900 | 270 |
+| pt-BR | 51/51 | 49/49 | 1000 | 300 |
 | nl | 56/56 | 47/47 | 1030 | 309 |
 | sv | 0/58 | 0/47 | 0 | 0 |
 | pl | 61/61 | 46/46 | 1070 | 321 |
-| tr | 65/65 | 25/47 | 900 | 270 |
-| id | 40/55 | 0/46 | 400 | 120 |
+| tr | 65/65 | 35/47 | 1000 | 300 |
+| id | 55/55 | 0/46 | 550 | 165 |
 
 The report and individual review files identify the exact stage reached.

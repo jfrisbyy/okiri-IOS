@@ -7,14 +7,14 @@ Working candidate on codex/p24-content. Counts identify authored skill blocks in
 | es | 55/55 | 48/48 | 1030 | 309 |
 | de | 55/55 | 47/47 | 1020 | 306 |
 | it | 52/52 | 45/45 | 970 | 291 |
-| pt-BR | 51/51 | 39/49 | 900 | 270 |
+| pt-BR | 51/51 | 49/49 | 1000 | 300 |
 | nl | 56/56 | 47/47 | 1030 | 309 |
 | sv | 0/58 | 0/47 | 0 | 0 |
 | pl | 61/61 | 46/46 | 1070 | 321 |
-| tr | 65/65 | 25/47 | 900 | 270 |
-| id | 40/55 | 0/46 | 400 | 120 |
+| tr | 65/65 | 35/47 | 1000 | 300 |
+| id | 55/55 | 0/46 | 550 | 165 |
 
-There are 732/930 mapped A1/A2 skills with draft material. Each present skill must pass the shared structural validator. Use the language-specific review receipts and resolution documents in this directory for the reviewed scope, open findings and immutable source identifiers. The vocabulary-band supplement at a0355c9 identifies unresolved items that structural tests cannot settle. The written pronunciation material has no acoustic observation; hearing and speech judgments remain separate.
+There are 767/930 mapped A1/A2 skills with draft material. Each present skill must pass the shared structural validator. Use the language-specific review receipts and resolution documents in this directory for the reviewed scope, open findings and immutable source identifiers. The vocabulary-band supplement at a0355c9 identifies unresolved items that structural tests cannot settle. The written pronunciation material has no acoustic observation; hearing and speech judgments remain separate.
 
 Rerun a complete level with `python ios/tools/validate_language_content.py content/foundation/<code>.json --lang <code> --level A1 --full`, substituting the real code. Repeat with A2. A nonzero result names the missing or malformed concepts. Shared validator regressions run with `python -m unittest discover -s content/foundation/tests`.
 
@@ -27,12 +27,12 @@ Counts are reviewer observations by recorded severity, including repaired observ
 | es | 0 | 5 | 8 | 9 | 6 | 6 | 8 | [C2-es-resolution.md](C2-es-resolution.md) |
 | de | 0 | 7 | 14 | 5 | 9 | 2 | 7 | [C2-de-resolution.md](C2-de-resolution.md) |
 | it | 0 | 2 | 10 | 4 | 2 | 4 | 7 | [C2-it-resolution.md](C2-it-resolution.md) |
-| pt-BR | 0 | 1 | 11 | 20 | 0 | 4 | 9 | [C2-pt-BR-resolution.md](C2-pt-BR-resolution.md) |
+| pt-BR | 0 | 1 | 13 | 22 | 0 | 4 | 12 | [C2-pt-BR-resolution.md](C2-pt-BR-resolution.md) |
 | nl | 0 | 1 | 9 | 10 | 0 | 4 | 5 | [C2-nl-resolution.md](C2-nl-resolution.md) |
 | sv | 0 | 0 | 0 | 0 | 0 | 0 | 0 | Pending |
 | pl | 0 | 0 | 6 | 10 | 0 | 2 | 6 | [C2-pl-resolution.md](C2-pl-resolution.md) |
-| tr | 0 | 0 | 8 | 8 | 0 | 3 | 6 | [C2-tr-resolution.md](C2-tr-resolution.md) |
-| id | 0 | 0 | 2 | 4 | 0 | 0 | 2 | [C2-id-resolution.md](C2-id-resolution.md) |
+| tr | 0 | 0 | 8 | 8 | 0 | 3 | 8 | [C2-tr-resolution.md](C2-tr-resolution.md) |
+| id | 0 | 0 | 2 | 4 | 0 | 0 | 4 | [C2-id-resolution.md](C2-id-resolution.md) |
 
 ## Unwritten concepts
 
@@ -41,11 +41,11 @@ The lists below identify exact mapped concepts still queued for the writer. Thes
 - **es** All A1/A2 blocks are present.
 - **de** All A1/A2 blocks are present.
 - **it** All A1/A2 blocks are present.
-- **pt-BR** ‘oral-diphthongs-pt’, ‘spoken-reductions-br’, ‘everyday-connectors’, ‘invitations-and-arrangements’, ‘online-transactions’, ‘relaying-the-main-point’, ‘group-task-language’, ‘polite-requests’, ‘informal-messages’, ‘tu-regional-variety’
+- **pt-BR** All A1/A2 blocks are present.
 - **nl** All A1/A2 blocks are present.
 - **sv** ‘noun-gender-en-ett’, ‘definite-suffix’, ‘noun-plurals’, ‘personal-pronouns’, ‘present-tense-r’, ‘vara-and-ha’, ‘verb-second-word-order’, ‘questions-and-inversion’, ‘inte-placement’, ‘ja-nej-jo’, ‘modal-verbs-bare-infinitive’, ‘infinitive-with-att’, ‘imperative-forms’, ‘object-pronouns’, ‘possessive-determiners’, ‘genitive-s’, ‘predicative-adjective-agreement’, ‘det-finns-existential’, ‘basic-prepositions-time-place’, ‘conjunctions-och-men-eller-for’, ‘compound-nouns’, ‘past-tense-frequent-verbs’, ‘gilla-and-tycka-om’, ‘demonstratives-den-har’, ‘everyday-vocab’, ‘numbers-time’, ‘family-vocab’, ‘food-drink-vocab’, ‘home-vocab’, ‘colors-vocab’, ‘body-vocab’, ‘clothing-vocab’, ‘weather-vocab’, ‘places-town-vocab’, ‘directions-vocab’, ‘jobs-vocab’, ‘days-months-seasons’, ‘common-adjectives’, ‘common-verbs’, ‘vowel-length-and-quantity’, ‘nine-vowels’, ‘pitch-accent-1-and-2’, ‘sj-and-tj-sounds’, ‘soft-k-g-sk’, ‘retroflex-clusters’, ‘word-stress’, ‘spoken-reduced-forms’, ‘alphabet-and-spelling-aloud’, ‘question-intonation’, ‘j-sound-spellings’, ‘consonant-clusters-and-r’, ‘introducing-yourself’, ‘likes-and-dislikes’, ‘everyday-transactions’, ‘simple-online-posts’, ‘relaying-simple-information’, ‘greetings-politeness’, ‘du-as-default’, ‘past-tense-verb-groups’, ‘supine-and-perfect’, ‘perfect-vs-past’, ‘future-ska-and-kommer-att’, ‘attributive-adjective-indefinite’, ‘double-definiteness’, ‘comparative-superlative’, ‘reflexive-verbs’, ‘sin-vs-hans’, ‘subordinate-clause-order’, ‘subordinating-conjunctions’, ‘relative-som’, ‘time-prepositions’, ‘particle-verbs’, ‘modal-forms-past’, ‘man-generic’, ‘indefinite-pronouns’, ‘skulle-vilja-politeness’, ‘tag-questions-va-eller-hur’, ‘article-use-bare-nouns’, ‘place-vs-direction-adverbs’, ‘position-and-placement-verbs’, ‘habit-and-progress-periphrases’, ‘adverbs-from-adjectives’, ‘quantifiers-mycket-manga’, ‘weak-adjective-after-possessive’, ‘shopping-money-vocab’, ‘travel-transport-vocab’, ‘health-vocab’, ‘daily-routine-vocab’, ‘leisure-sports-vocab’, ‘describing-people’, ‘feelings-vocab’, ‘nature-and-animals-vocab’, ‘confusable-everyday-verbs’, ‘particle-verb-stress’, ‘compound-word-accent’, ‘double-consonant-spelling’, ‘everyday-connectors’, ‘invitations-and-arrangements’, ‘online-transactions’, ‘relaying-the-main-point’, ‘group-task-language’, ‘telling-what-you-did’, ‘polite-requests’, ‘informal-messages’, ‘thanking-routines’
 - **pl** All A1/A2 blocks are present.
-- **tr** ‘describing-people’, ‘feelings-vocab’, ‘nature-and-animals-vocab’, ‘circumflex-and-loan-vowel-length’, ‘stress-shifting-suffixes’, ‘focus-stress’, ‘everyday-connectors’, ‘invitations-and-arrangements’, ‘online-transactions’, ‘relaying-the-main-point’, ‘group-task-language’, ‘telling-what-you-did’, ‘situational-formulas’, ‘polite-requests’, ‘informal-messages’, ‘fictive-kin-address’, ‘olmak-as-be’, ‘third-person-imperative-sin’, ‘duration-dir-and-dan-beri’, ‘ordinals-distributives-tane’, ‘holidays-and-religious-expressions’, ‘double-consonants’
-- **id** ‘digraphs-ng-ny-kh-sy’, ‘r-sound’, ‘even-stress’, ‘alphabet-and-spelling-aloud’, ‘question-intonation’, ‘introducing-yourself’, ‘likes-and-dislikes’, ‘everyday-transactions’, ‘simple-online-posts’, ‘relaying-simple-information’, ‘greetings-politeness’, ‘address-terms’, ‘formal-and-colloquial-pairs’, ‘place-nouns-atas-bawah-dalam’, ‘unaspirated-stops-and-final-h’, ‘men-prefix’, ‘ber-prefix’, ‘di-passive’, ‘di-joined-or-apart’, ‘suffix-kan’, ‘ter-prefix’, ‘belum-pernah-masih’, ‘yang-relative-clauses’, ‘comparatives’, ‘conjunctions-and-sequence’, ‘kalau-and-waktu’, ‘nya-functions’, ‘doubling-for-meaning’, ‘juga-and-pun’, ‘purpose-untuk-and-biar’, ‘pe-and-an-nouns’, ‘nasal-prefix-colloquial’, ‘shopping-money-vocab’, ‘travel-transport-vocab’, ‘health-vocab’, ‘daily-routine-vocab’, ‘leisure-sports-vocab’, ‘describing-people’, ‘feelings-vocab’, ‘nature-and-animals-vocab’, ‘two-e-sounds’, ‘diphthongs-ai-au-ei-oi’, ‘loanword-sounds’, ‘everyday-connectors’, ‘invitations-and-arrangements’, ‘online-transactions’, ‘relaying-the-main-point’, ‘group-task-language’, ‘telling-what-you-did’, ‘polite-requests’, ‘informal-messages’, ‘everyday-religious-formulas’, ‘indonesia-malaysia-differences’, ‘jakarta-gue-lo’, ‘negative-pronouns-and-scope’, ‘frequency-and-habit-words’, ‘ordinals-fractions-and-approximates’, ‘verb-chains’, ‘holidays-and-calendar-vocab’, ‘tahu-kenal-and-confusable-verbs’, ‘beliau-and-respectful-reference’
+- **tr** ‘group-task-language’, ‘telling-what-you-did’, ‘situational-formulas’, ‘polite-requests’, ‘informal-messages’, ‘fictive-kin-address’, ‘olmak-as-be’, ‘third-person-imperative-sin’, ‘duration-dir-and-dan-beri’, ‘ordinals-distributives-tane’, ‘holidays-and-religious-expressions’, ‘double-consonants’
+- **id** ‘men-prefix’, ‘ber-prefix’, ‘di-passive’, ‘di-joined-or-apart’, ‘suffix-kan’, ‘ter-prefix’, ‘belum-pernah-masih’, ‘yang-relative-clauses’, ‘comparatives’, ‘conjunctions-and-sequence’, ‘kalau-and-waktu’, ‘nya-functions’, ‘doubling-for-meaning’, ‘juga-and-pun’, ‘purpose-untuk-and-biar’, ‘pe-and-an-nouns’, ‘nasal-prefix-colloquial’, ‘shopping-money-vocab’, ‘travel-transport-vocab’, ‘health-vocab’, ‘daily-routine-vocab’, ‘leisure-sports-vocab’, ‘describing-people’, ‘feelings-vocab’, ‘nature-and-animals-vocab’, ‘two-e-sounds’, ‘diphthongs-ai-au-ei-oi’, ‘loanword-sounds’, ‘everyday-connectors’, ‘invitations-and-arrangements’, ‘online-transactions’, ‘relaying-the-main-point’, ‘group-task-language’, ‘telling-what-you-did’, ‘polite-requests’, ‘informal-messages’, ‘everyday-religious-formulas’, ‘indonesia-malaysia-differences’, ‘jakarta-gue-lo’, ‘negative-pronouns-and-scope’, ‘frequency-and-habit-words’, ‘ordinals-fractions-and-approximates’, ‘verb-chains’, ‘holidays-and-calendar-vocab’, ‘tahu-kenal-and-confusable-verbs’, ‘beliau-and-respectful-reference’
 
 Cross-language release gates remain independent review of the complete version and admissibility of incidental vocabulary in the C1 frequency bands. The written packs provide no acoustic or physical-device qualification.

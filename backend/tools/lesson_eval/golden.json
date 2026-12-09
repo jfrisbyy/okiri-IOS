@@ -322,6 +322,45 @@
     }
    },
    "nativeLanguage": "en"
+  },
+  {
+   "id": "ml-conditionnel-passe-en",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "B2",
+    "conceptId": "conditionnel-passe",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "ml-dropped-ne-in-speech-es",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "A2",
+    "conceptId": "dropped-ne-in-speech",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "es"
+  },
+  {
+   "id": "ml-imparfait-vs-pc-en",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "B1",
+    "conceptId": "imparfait-vs-pc",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "en"
   }
  ]
 }

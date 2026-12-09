@@ -105,7 +105,8 @@ function typeBrief(need: LessonNeed, l: Langs): string {
   const intro =
     `"intro": {"rule": the concept's rule in one or two plain lines in ${l.native}, "example": ONE ${l.target} sentence showing the rule, "exampleMeaning": its meaning in ${l.native}, "commonMistake": the typical learner error in ${l.native}, or null}`;
   const exampleRule =
-    "The intro example is a different sentence from every question: it uses different nouns and verbs, and it never contains a typed question's answer together with the words around its blank, or a translate question's answer.";
+    "The intro example is a different sentence from every question: it uses different nouns and verbs, and it never contains a typed question's answer together with the words around its blank, or a translate question's answer. " +
+    "The same holds for the rule and the common mistake: none of the intro's lines may contain a question's sentence, claim or answer.";
   const entry = (what: string) =>
     `{"form": the ${l.target} ${what} in its dictionary form, "meaning": its meaning in ${l.native}, "example": one short ${l.target} sentence using it, "exampleMeaning": that sentence's meaning in ${l.native}}`;
   const drill =
@@ -141,7 +142,9 @@ function conceptLine(need: LessonNeed, brief: ConceptBrief | null): string | nul
   if (!brief) return `CONCEPT (course-map id): ${need.conceptId}. Teach exactly this; every question tests it.`;
   const cat = CATEGORY_TEXT[brief.category] ?? "";
   return `CONCEPT: "${brief.name}" — ${brief.description} (course-map id ${brief.id}, a ${brief.category} concept the map places at ${brief.level}). ` +
-    `Teach exactly this concept and nothing broader; every question tests it. ${cat}`;
+    `Teach exactly this concept and nothing broader; every question tests THIS concept, not a neighbouring one. ${cat} ` +
+    "If the concept is a CHOICE between forms (two tenses, formal or informal address, two verbs or words that are easy to confuse), " +
+    "no hint, translate statement or meaning may decide that choice for the learner: describe the situation instead of giving a translation whose own grammar or wording shows which form to pick.";
 }
 
 export interface GenerationInput {
@@ -221,7 +224,8 @@ export function lessonJudgePrompt(item: LibraryItem, sourceText: string | null):
     "each tap question has exactly one defensible answer and its key (correctIndex or correct) is right",
     `each typed question: the answer is right and is ${target}; a translate question goes from the learner's language into ${target}; a fill-blank sentence with its answer filled in is correct; ` +
     '"accepted" holds ONLY other fully correct answers (a wrong form there is "wrong_key"); "closeEnough" holds only the answer with a little extra text',
-    "no question gives its answer away (in its sentence, hint, statement or the intro example)",
+    "no question gives its answer away (in its sentence, hint, statement, or anywhere in the intro: rule, example or common mistake); " +
+    "when the concept is a choice between forms, a hint or translation whose own wording decides that choice is a giveaway (code \"ambiguous\")",
     `the item fits CEFR ${item.level}`,
   ];
   if (sourceText) checks.push("every comprehension answer is decided by the source text alone");

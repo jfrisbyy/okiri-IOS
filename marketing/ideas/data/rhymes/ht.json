@@ -146,6 +146,382 @@
    "sensitivity": [],
    "note_en": "The trickster pair every Haitian child knows. Blocked until a public-domain text is found.",
    "status": "needs_source"
+  },
+  {
+   "id": "hearn-11",
+   "kind": "proverb",
+   "title": "Babiez mouche, babiez viande.",
+   "title_en": "Scold the flies, scold the meat.",
+   "author": "Traditional; collected by Lafcadio Hearn",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/44866/pg44866.txt",
+    "edition": "Lafcadio Hearn, Gombo Zhèbes, Will H. Coleman, New York, 1885",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Entry 11, source marks territory “Hayti.” Glosses, note anchors, and editorial asterisks excluded from the quoted wording."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Haitian Creole transcription",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ht/hearn-11.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "hearn-115",
+   "kind": "proverb",
+   "title": "Croquez maconte ou oueti main ou ka rivé.",
+   "title_en": "Hang your woven bag where your hand can reach.",
+   "author": "Traditional; collected by Lafcadio Hearn",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/44866/pg44866.txt",
+    "edition": "Lafcadio Hearn, Gombo Zhèbes, Will H. Coleman, New York, 1885",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Entry 115, source marks territory “Hayti.” Glosses, note anchors, and editorial asterisks excluded from the quoted wording."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Haitian Creole transcription",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ht/hearn-115.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "hearn-116",
+   "kind": "proverb",
+   "title": "D’abord vous guetté poux de bois mangé bouteille, croquez calabasse vous haut.",
+   "title_en": "When you see woodlice eating the bottle, hang your gourd up high.",
+   "author": "Traditional; collected by Lafcadio Hearn",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/44866/pg44866.txt",
+    "edition": "Lafcadio Hearn, Gombo Zhèbes, Will H. Coleman, New York, 1885",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Entry 116, source marks territory “Hayti.” Glosses, note anchors, and editorial asterisks excluded from the quoted wording."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Haitian Creole transcription",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ht/hearn-116.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "hearn-120",
+   "kind": "proverb",
+   "title": "Dent mordé langue.",
+   "title_en": "The teeth bite the tongue.",
+   "author": "Traditional; collected by Lafcadio Hearn",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/44866/pg44866.txt",
+    "edition": "Lafcadio Hearn, Gombo Zhèbes, Will H. Coleman, New York, 1885",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Entry 120, source marks territory “Hayti.” Glosses, note anchors, and editorial asterisks excluded from the quoted wording."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Haitian Creole transcription",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ht/hearn-120.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "hearn-153",
+   "kind": "proverb",
+   "title": "Joudui pou ous, demain pou moin.",
+   "title_en": "Today for you, tomorrow for me.",
+   "author": "Traditional; collected by Lafcadio Hearn",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/44866/pg44866.txt",
+    "edition": "Lafcadio Hearn, Gombo Zhèbes, Will H. Coleman, New York, 1885",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Entry 153, source marks territory “Hayti.” Glosses, note anchors, and editorial asterisks excluded from the quoted wording."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Haitian Creole transcription",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ht/hearn-153.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "hearn-190",
+   "kind": "proverb",
+   "title": "Maite cabrite mandé li; ous pas capabe di li plainda.",
+   "title_en": "The owner asks for the young goat; you cannot complain about it.",
+   "author": "Traditional; collected by Lafcadio Hearn",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/44866/pg44866.txt",
+    "edition": "Lafcadio Hearn, Gombo Zhèbes, Will H. Coleman, New York, 1885",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Entry 190, source marks territory “Hayti.” Glosses, note anchors, and editorial asterisks excluded from the quoted wording."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Haitian Creole transcription",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ht/hearn-190.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "hearn-220",
+   "kind": "proverb",
+   "title": "Nîon doight pas jamain mangé calalou.",
+   "title_en": "One finger alone never eats callaloo.",
+   "author": "Traditional; collected by Lafcadio Hearn",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/44866/pg44866.txt",
+    "edition": "Lafcadio Hearn, Gombo Zhèbes, Will H. Coleman, New York, 1885",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Entry 220, source marks territory “Hayti.” Glosses, note anchors, and editorial asterisks excluded from the quoted wording."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Haitian Creole transcription",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ht/hearn-220.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "hearn-225",
+   "kind": "proverb",
+   "title": "Ou faché avec gan chemin, que côté ou va passé?",
+   "title_en": "If you get angry with the main road, which way will you go?",
+   "author": "Traditional; collected by Lafcadio Hearn",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/44866/pg44866.txt",
+    "edition": "Lafcadio Hearn, Gombo Zhèbes, Will H. Coleman, New York, 1885",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Entry 225, source marks territory “Hayti.” Glosses, note anchors, and editorial asterisks excluded from the quoted wording."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Haitian Creole transcription",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ht/hearn-225.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "hearn-47",
+   "kind": "proverb",
+   "title": "Ça qui gagné piti mil dehors, veillé laplie.",
+   "title_en": "The one who has a little millet outside keeps watch for rain.",
+   "author": "Traditional; collected by Lafcadio Hearn",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/44866/pg44866.txt",
+    "edition": "Lafcadio Hearn, Gombo Zhèbes, Will H. Coleman, New York, 1885",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Entry 47, source marks territory “Hayti.” Glosses, note anchors, and editorial asterisks excluded from the quoted wording."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Haitian Creole transcription",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ht/hearn-47.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "hearn-51",
+   "kind": "proverb",
+   "title": "Ça qui pas bon pou sac pas bon pour maconte.",
+   "title_en": "What is no good for the sack is no good for the basket.",
+   "author": "Traditional; collected by Lafcadio Hearn",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/44866/pg44866.txt",
+    "edition": "Lafcadio Hearn, Gombo Zhèbes, Will H. Coleman, New York, 1885",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Entry 51, source marks territory “Hayti.” Glosses, note anchors, and editorial asterisks excluded from the quoted wording."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Haitian Creole transcription",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ht/hearn-51.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "hearn-63",
+   "kind": "proverb",
+   "title": "Cabrite qui pas malin mangé nen pié morne.",
+   "title_en": "The goat that is not clever eats at the foot of the hill.",
+   "author": "Traditional; collected by Lafcadio Hearn",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/44866/pg44866.txt",
+    "edition": "Lafcadio Hearn, Gombo Zhèbes, Will H. Coleman, New York, 1885",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Entry 63, source marks territory “Hayti.” Glosses, note anchors, and editorial asterisks excluded from the quoted wording."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Haitian Creole transcription",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ht/hearn-63.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "hearn-77",
+   "kind": "proverb",
+   "title": "C’est cuiller qui allé lacail gamelle; gamelle pas jamain allé lacail cuiller.",
+   "title_en": "It is the spoon that goes to the bowl’s house; the bowl never goes to the spoon’s house.",
+   "author": "Traditional; collected by Lafcadio Hearn",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/44866/pg44866.txt",
+    "edition": "Lafcadio Hearn, Gombo Zhèbes, Will H. Coleman, New York, 1885",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Entry 77, source marks territory “Hayti.” Glosses, note anchors, and editorial asterisks excluded from the quoted wording."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Haitian Creole transcription",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ht/hearn-77.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "hearn-78",
+   "kind": "proverb",
+   "title": "C’est douvant tambou nion connaitt Zamba.",
+   "title_en": "It is in front of the drum that one recognizes Zamba.",
+   "author": "Traditional; collected by Lafcadio Hearn",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/44866/pg44866.txt",
+    "edition": "Lafcadio Hearn, Gombo Zhèbes, Will H. Coleman, New York, 1885",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Entry 78, source marks territory “Hayti.” Glosses, note anchors, and editorial asterisks excluded from the quoted wording."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Haitian Creole transcription",
+    "figurative language",
+    "historical context: the edition names Zamba without identifying the person"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ht/hearn-78.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "hearn-87",
+   "kind": "proverb",
+   "title": "Chien connaitt comment li fait pou manger zos.",
+   "title_en": "The dog knows how it goes about eating bones.",
+   "author": "Traditional; collected by Lafcadio Hearn",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/44866/pg44866.txt",
+    "edition": "Lafcadio Hearn, Gombo Zhèbes, Will H. Coleman, New York, 1885",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Entry 87, source marks territory “Hayti.” Glosses, note anchors, and editorial asterisks excluded from the quoted wording."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Haitian Creole transcription",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ht/hearn-87.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "hearn-96",
+   "kind": "proverb",
+   "title": "Ciramon pas donne calabasse.",
+   "title_en": "A pumpkin does not produce a calabash.",
+   "author": "Traditional; collected by Lafcadio Hearn",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/44866/pg44866.txt",
+    "edition": "Lafcadio Hearn, Gombo Zhèbes, Will H. Coleman, New York, 1885",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Entry 96, source marks territory “Hayti.” Glosses, note anchors, and editorial asterisks excluded from the quoted wording."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Haitian Creole transcription",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ht/hearn-96.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
   }
  ]
 }

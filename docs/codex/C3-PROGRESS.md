@@ -1,12 +1,12 @@
 # C3 progress
 
 - [x] 1. Open progress ledger.
-- [ ] 2. Design and specification mapping.
-- [ ] 3. Stream and validate the thirteen catalogue inputs.
-- [ ] 4. Classify per-edition rights and storefront restrictions.
-- [ ] 5. Reconcile abstract works while retaining distinct editions.
-- [ ] 6. Create versioned atoms from authorized local text.
-- [ ] 7. Compute source withdrawal plans through derivative lineage.
+- [x] 2. Design and specification mapping.
+- [x] 3. Stream and validate the thirteen catalogue inputs.
+- [x] 4. Classify per-edition rights and storefront restrictions.
+- [x] 5. Reconcile abstract works while retaining distinct editions.
+- [x] 6. Create versioned atoms from authorized local text.
+- [x] 7. Compute source withdrawal plans through derivative lineage.
 - [ ] 8. Run all catalogues, capture counts and a reproducible 200-row sample.
 - [ ] 9. Write draft-only schema.
 - [ ] 10. Write final report.
@@ -18,8 +18,8 @@ Use the catalogue snapshot as metadata. An item-level licence string and a publi
 
 ## Next step
 
-Implement offline reader and rights classifier.
+Complete full-run comparison, SQL draft and final receipt.
 
 ## Commit log
 
-See the branch history for immutable commit IDs.
+39e848d opened the ledger. The branch history records each implementation checkpoint and exact object ID.

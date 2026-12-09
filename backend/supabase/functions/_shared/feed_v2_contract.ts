@@ -140,7 +140,8 @@ export interface FeedV2Request {
   news: FeedV2NewsPrefs;
   /** True for the designed first sessions (§2.8; wave 5): the first-open mix (`FIRST_OPEN_CONFIG.stageShares`). */
   starter: boolean;
-  /** Recently seen item ids not yet synced to `user_seen`. */
+  /** Recently seen item ids not yet synced to `user_seen`, most important first (held cards, then newest seen):
+   *  the server keeps the first `maxExclude` (D18). */
   exclude: string[];
   limit: number;
   seed: number;

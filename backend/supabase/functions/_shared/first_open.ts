@@ -9,7 +9,7 @@
 //    each row as a summary card (wire kind `news`, `news.bucket` = `discover` / `story`,
 //    `origin.source` = `discover`), merged into the response AFTER assembly on its own quota
 //    (as the official accounts are), so no other source's ordering changes. `buildResponse` fills
-//    the discover slots from the pool first and `withDiscoverItems` makes room, so a short discover
+//    the discover slots from the pool first (as interest) and `withDiscoverItems` takes them back (`makeRoom`), so a short discover
 //    shelf never shortens the page. A piece without a ready version is queued for the `level_versions` job like a news story.
 // 2. News in the first sessions is easy and safe: a story whose `tone_ok` is false (the news
 //    package's tone classification; absent reads as true) or that sits on a sensitive topic node
@@ -22,8 +22,8 @@
 import { CONFIG, FIRST_OPEN_CONFIG } from "./config.ts";
 import type { CefrBand } from "./config.ts";
 import { ARTICLE_BUCKETS, FEED_CONTRACT_VERSION } from "./feed_v2_contract.ts";
-import type { ArticleBucket, CandidateSource, FeedV2Item, FeedV2Request, FeedV2Response } from "./feed_v2_contract.ts";
-import { newsImage, wireTopics } from "./feed_v2_select.ts";
+import type { ArticleBucket, FeedV2Item, FeedV2Request, FeedV2Response } from "./feed_v2_contract.ts";
+import { makeRoom, newsImage, wireTopics, withPagePropensities } from "./feed_v2_select.ts";
 import type { NewsCandidateRow, Quotas } from "./feed_v2_select.ts";
 import { wireLexFromRow } from "./lexicon.ts";
 import { itemPriors } from "./smoothing.ts";
@@ -194,7 +194,7 @@ function keepDiscover(tree: TopicTree, row: DiscoverCandidateRow, starter: boole
 
 /**
  * The response with up to `quotas.discover` discover pieces added (never one already present). When
- * the page is full, the last items make room. Every item's propensity and `countsBySource` are
+ * the page is full, its slack makes room (`makeRoom`, interest first). Every item's propensity and `countsBySource` are
  * recomputed, as `withOfficialItems` does.
  */
 export function withDiscoverItems(
@@ -218,14 +218,9 @@ export function withDiscoverItems(
     picked.push(item);
   }
   if (picked.length === 0) return response;
-  const room = Math.max(0, req.limit - picked.length);
-  const items = [...response.items.slice(0, room), ...picked];
-  const counts: Partial<Record<CandidateSource, number>> = {};
-  for (const it of items) counts[it.origin.source] = (counts[it.origin.source] ?? 0) + 1;
-  const withPropensity = items.map((it) => ({
-    ...it, origin: { ...it.origin, propensity: round4((counts[it.origin.source] ?? 0) / items.length) },
-  }));
-  return { ...response, countsBySource: counts, items: withPropensity };
+  // D1 (engine audit): room comes from the page's slack (`makeRoom`: interest first), never its tail.
+  const kept = makeRoom(response.items, response.items.length + picked.length - req.limit);
+  return withPagePropensities(response, [...kept, ...picked]);
 }
 
 // ---------------------------------------------------------------------------

@@ -157,6 +157,9 @@ export function parseFeedRequestV2(
   const newsOutlets = strings(n.outlets, OUTLET_ID, cfg.maxNewsOutlets);
   if (!newsOutlets) return { ok: false, error: "news.outlets must be a string array" };
 
+  // D18 (engine audit): `exclude` is in priority order, most important first (the app sends its held
+  // cards, then unplayable videos, then its seen list NEWEST first: PoolFeedRequests.exclusions), so
+  // the cap keeps the first `maxExclude` ids. A client must never send its seen list oldest-first.
   const exclude = strings(r.exclude, ITEM_ID, cfg.maxExclude);
   if (!exclude) return { ok: false, error: "exclude must be a string array" };
 
@@ -290,6 +293,24 @@ export function expandNodes(tree: TopicTree, ids: readonly number[]): number[] {
   return [...out];
 }
 
+/**
+ * D6 (engine audit): whether the request dislikes `id`. The nearest node at or above `id` that carries a
+ * session affinity decides: a negative one dislikes the node and its whole subtree, unless a node
+ * nearer to `id` is liked explicitly (a liked niche under a disliked topic stays liked).
+ */
+export function isDisliked(tree: TopicTree, id: number, affinity: ReadonlyMap<number, number>): boolean {
+  for (const n of [id, ...ancestorsOf(tree, id)]) {
+    const a = affinity.get(n);
+    if (a !== undefined && a !== 0) return a < 0;
+  }
+  return false;
+}
+
+/** The request's session affinities by node, for `isDisliked`. */
+export function affinityMap(req: Pick<FeedV2Request, "topics">): Map<number, number> {
+  return new Map(req.topics.map((t) => [t.id, t.a]));
+}
+
 /** Whether `id` sits at or below any of `blocked`. */
 function isBlocked(tree: TopicTree, id: number, blocked: ReadonlySet<number>): boolean {
   return blocked.has(id) || ancestorsOf(tree, id).some((a) => blocked.has(a));
@@ -302,9 +323,13 @@ function isBlocked(tree: TopicTree, id: number, blocked: ReadonlySet<number>): b
  */
 export function sampleTopics(tree: TopicTree, req: FeedV2Request, seed: number, cfg: FeedV2Config = CONFIG.feedV2): TopicAffinity[] {
   const blocked = new Set(req.blocked.topics);
+  // D6 (engine audit): a session dislike (negative affinity) on a node or above it vetoes the profile weight.
+  const affinity = affinityMap(req);
   const pool = new Map<number, number>();
   for (const t of req.topics) if (t.a >= cfg.interestMinAffinity) pool.set(t.id, t.a);
-  for (const p of req.profileTopics) if (p.w >= cfg.interestMinAffinity && !pool.has(p.id)) pool.set(p.id, p.w);
+  for (const p of req.profileTopics) {
+    if (p.w >= cfg.interestMinAffinity && !pool.has(p.id) && !isDisliked(tree, p.id, affinity)) pool.set(p.id, p.w);
+  }
   for (const id of req.follows.topics) pool.set(id, 1);
   const random = seededRandom(seed);
   const keyed = [...pool.entries()]
@@ -445,10 +470,14 @@ export function planRequest(
   const blockedTopics = expandNodes(tree, req.blocked.topics);
   const blocked = new Set(blockedTopics);
   const keep = (ids: number[]) => ids.filter((id) => !blocked.has(id) && isTasteNode(tree, id));
+  // D6 (engine audit): a node the request dislikes (and everything below it) is never nominated by
+  // expanding a liked ancestor (interest) or a neighbour (adjacent, explore). Follows and searches are explicit.
+  const affinity = affinityMap(req);
+  const keepLiked = (ids: number[]) => keep(ids).filter((id) => !isDisliked(tree, id, affinity));
 
   const sampled = sampleTopics(tree, req, req.seed, cfg);
   const interest = new Map<number, number>();
-  for (const t of sampled) for (const id of keep(expandNodes(tree, [t.id]))) interest.set(id, Math.max(interest.get(id) ?? 0, t.a));
+  for (const t of sampled) for (const id of keepLiked(expandNodes(tree, [t.id]))) interest.set(id, Math.max(interest.get(id) ?? 0, t.a));
   const followTopics = keep(expandNodes(tree, req.follows.topics));
   const limits: Partial<Record<PoolSource, number>> = {};
   for (const s of POOL_SOURCES) {
@@ -479,8 +508,8 @@ export function planRequest(
       followChannels: req.follows.channels,
       followTopics,
       interest: [...interest.entries()].map(([id, a]) => ({ id, a })),
-      adjacent: keep(expandNodes(tree, adjacentNodes(tree, req, cfg))),
-      explore: keep(expandNodes(tree, banditExploreDomains(tree, req, cfg))),
+      adjacent: keepLiked(expandNodes(tree, adjacentNodes(tree, req, cfg))),
+      explore: keepLiked(expandNodes(tree, banditExploreDomains(tree, req, cfg))),
       search: keep(expandNodes(tree, req.searchTopics)),
       learningLemmaIds: req.learningLemmaIds,
       starter: req.starter,
@@ -782,6 +811,58 @@ export function groupBySource<R extends { source: string }>(rows: readonly R[]):
 }
 
 /**
+ * The news rows that fill the news slots, bucket by bucket (country, interests, intl), each in the
+ * database's order, and the stories met on the way that have no level version yet (to queue).
+ * - D4 (engine audit): a story the buckets share (a country story is also in `intl` or `interests`)
+ *   takes one slot only; the bucket goes on to its next row instead of losing the slot.
+ * - D5: a row is counted only when it builds into a servable item (`newsItemV2`: a link, an outlet,
+ *   text that never names the outlet), so a refused row is replaced by the next over-fetched one.
+ * - Slots a bucket still cannot fill are then offered to the other buckets' remaining rows, in the
+ *   same bucket order, so the news quota is met whenever enough stories are servable.
+ */
+export function servableNews(
+  tree: TopicTree,
+  req: FeedV2Request,
+  plan: Pick<PlannedRequest, "newsSlots">,
+  newsRows: readonly NewsCandidateRow[],
+  smoothing: SmoothingConfig = CONFIG.stats,
+  cfg: Pick<FeedV2Config, "newsFallbackTopic"> = CONFIG.feedV2,
+): { servable: NewsCandidateRow[]; missing: string[] } {
+  const servable: NewsCandidateRow[] = [];
+  const missing: string[] = [];
+  const seen = new Set<string>();
+  const buckets: NewsBucket[] = ["country", "interests", "intl"];
+  const byBucket = new Map<NewsBucket, NewsCandidateRow[]>(buckets.map((b) => [b, newsRows.filter((r) => r.bucket === b)]));
+  const cursor = new Map<NewsBucket, number>();
+  const take = (b: NewsBucket, want: number): number => {
+    const rows = byBucket.get(b) ?? [];
+    let i = cursor.get(b) ?? 0, got = 0;
+    for (; i < rows.length && got < want; i++) {
+      const row = rows[i];
+      const id = row.original_id.toLowerCase();
+      if (seen.has(id)) continue;
+      if (!row.version_headline || !row.version_paragraphs?.length) {
+        if (!missing.includes(row.original_id)) missing.push(row.original_id);
+        continue;
+      }
+      seen.add(id);
+      if (newsItemV2(tree, row, 0, req.language, req.level, smoothing, cfg) === null) continue;
+      servable.push(row);
+      got++;
+    }
+    cursor.set(b, i);
+    return got;
+  };
+  let unfilled = 0;
+  for (const b of buckets) unfilled += plan.newsSlots[b] - take(b, plan.newsSlots[b]);
+  for (const b of buckets) {
+    if (unfilled <= 0) break;
+    unfilled -= take(b, unfilled);
+  }
+  return { servable, missing };
+}
+
+/**
  * The whole response from the database rows: pool rows and news rows (tagged `source: "news"`
  * by the caller) assembled under one set of quotas, then built into wire items. Also returns the
  * stories in the news quota that have no level version yet, for the request to queue.
@@ -800,26 +881,13 @@ export function buildResponse(
   const bySource = new Map<CandidateSource, AnyRow[]>();
   for (const [s, rows] of groupBySource(poolRows)) bySource.set(s, rows.map((row) => ({ id: `yt:${row.id}`, source_score: row.source_score, kind: "pool", row })));
   // News: learner outlets first inside each bucket is the database's order; buckets interleave by their slots.
-  const servable: AnyRow[] = [];
-  const missing: string[] = [];
-  const buckets: NewsBucket[] = ["country", "interests", "intl"];
-  const byBucket = new Map<NewsBucket, NewsCandidateRow[]>(buckets.map((b) => [b, newsRows.filter((r) => r.bucket === b)]));
-  for (const b of buckets) {
-    let served = 0;
-    for (const row of byBucket.get(b) ?? []) {
-      if (served >= plan.newsSlots[b]) break;
-      if (row.version_headline && row.version_paragraphs?.length) {
-        servable.push({ id: `news:${row.original_id}`, source_score: row.source_score, kind: "news", row });
-        served++;
-      } else if (!missing.includes(row.original_id)) {
-        missing.push(row.original_id);
-      }
-    }
-  }
-  bySource.set("news", servable);
+  const { servable: newsServable, missing } = servableNews(tree, req, plan, newsRows, smoothing, cfg);
+  bySource.set("news", newsServable.map((row) => ({ id: `news:${row.original_id}`, source_score: row.source_score, kind: "news", row })));
   const channelOf = (r: AnyRow) => (r.kind === "pool" ? r.row.channel_id ?? r.row.channel_title : `outlet:${r.row.outlet_id ?? ""}`);
   // Wave 5: discover pieces join after assembly (`first_open.withDiscoverItems`, which makes room);
-  // their slots fill here first, so a short discover shelf never shortens the page.
+  // their slots fill here first (as `interest`), so a short discover shelf never shortens the page.
+  // The merges after assembly (official, discover, reverse) take their room with `makeRoom`, from
+  // `interest` first: never from the page's tail, where news, search and vocab sit (D1).
   const quotas: Quotas = { ...plan.quotas, interest: (plan.quotas.interest ?? 0) + (plan.quotas.discover ?? 0) };
   delete quotas.discover;
   const asm = assemble(bySource, quotas, channelOf, cfg);
@@ -849,6 +917,54 @@ export function buildResponse(
       packs: [],
     },
     missingVersions: missing,
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Merges after assembly (official, discover, reverse)
+
+/**
+ * D1 (engine audit): which items a full page gives up to the sources merged after assembly.
+ * The broad pool sources (`ROOM_BROAD`) give first, the one holding the most items each time
+ * (ties in `ROOM_BROAD` order): `interest` absorbs the discover quota and every unfilled slot
+ * (`assemble`'s fill), so its slack goes first, then the broad sources give evenly. Only when they
+ * are empty do the others give, in `ROOM_LAST` order: the curated starter set, the learner's own
+ * sources (follows, search, vocab), news, then the merged sources. Within a source its last
+ * (lowest-ranked) item goes first. Never simply the page's tail, where news, search and vocab sit.
+ */
+export const ROOM_BROAD: readonly CandidateSource[] = ["interest", "explore", "fresh", "trending", "adjacent"];
+export const ROOM_LAST: readonly CandidateSource[] = ["starter", "follows", "search", "vocab", "packs", "news", "discover", "official", "reverse"];
+
+/** The page without `n` items, chosen as `ROOM_BROAD` / `ROOM_LAST` describe (unknown sources last); order is kept. */
+export function makeRoom<T extends { origin: { source: string } }>(items: readonly T[], n: number): T[] {
+  if (n <= 0) return [...items];
+  if (n >= items.length) return [];
+  const left = items.map((it, index) => ({ index, source: it.origin.source }));
+  const drop = new Set<number>();
+  const count = (s: string) => left.filter((x) => x.source === s).length;
+  for (let k = 0; k < n; k++) {
+    let source: string | null = null, most = 0;
+    for (const s of ROOM_BROAD) {
+      const c = count(s);
+      if (c > most) [source, most] = [s, c];
+    }
+    if (source === null) source = ROOM_LAST.find((s) => count(s) > 0) ?? left[left.length - 1].source;
+    let at = -1;
+    for (let i = left.length - 1; i >= 0; i--) if (left[i].source === source) { at = i; break; }
+    drop.add(left[at].index);
+    left.splice(at, 1);
+  }
+  return items.filter((_, i) => !drop.has(i));
+}
+
+/** Every item's propensity (its source's share of the page) and the page's `countsBySource`, recomputed. */
+export function withPagePropensities(response: FeedV2Response, items: readonly FeedV2Item[]): FeedV2Response {
+  const counts: Partial<Record<CandidateSource, number>> = {};
+  for (const it of items) counts[it.origin.source] = (counts[it.origin.source] ?? 0) + 1;
+  return {
+    ...response,
+    countsBySource: counts,
+    items: items.map((it) => ({ ...it, origin: { ...it.origin, propensity: round((counts[it.origin.source] ?? 0) / items.length) } })),
   };
 }
 

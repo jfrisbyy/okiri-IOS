@@ -24,7 +24,7 @@
 
 ## Next step
 
-Continue active Indonesian, Turkish and Swedish authoring; complete fresh accuracy and pedagogy reviews of the full Portuguese pack. Integrate independent A/B findings and rerun per-level coverage on changed candidates.
+Finish Swedish A2 in content/foundation/sv.json, resolve independent Indonesian and Swedish reviews, adjudicate lexical evidence and run both full validator gates for all nine final candidates.
 
 
 
@@ -62,6 +62,7 @@ Continue active Indonesian, Turkish and Swedish authoring; complete fresh accura
 - 9842b65 Extend Indonesian and attach independent Swedish A and B assessments
 - 97c6ae4 Publish final Turkish review fixes, advance Swedish and reconcile severity counts
 - 2f0ad3c Record Swedish level-fit findings and independent Indonesian A1 accuracy coverage
+- 7ed064f Checkpoint Indonesian 85 and add its separate accuracy assessment
 
 ## Current structural inventory
 
@@ -72,9 +73,9 @@ Continue active Indonesian, Turkish and Swedish authoring; complete fresh accura
 | it | 52/52 | 45/45 | 970 | 291 |
 | pt-BR | 51/51 | 49/49 | 1000 | 300 |
 | nl | 56/56 | 47/47 | 1030 | 309 |
-| sv | 40/58 | 0/47 | 400 | 120 |
+| sv | 58/58 | 0/47 | 580 | 174 |
 | pl | 61/61 | 46/46 | 1070 | 321 |
 | tr | 65/65 | 47/47 | 1120 | 336 |
-| id | 55/55 | 30/46 | 850 | 255 |
+| id | 55/55 | 46/46 | 1010 | 303 |
 
 The report and individual review files identify the exact stage reached.

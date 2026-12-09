@@ -15641,6 +15641,2950 @@
           "mode": "recognition"
         }
       ]
+    },
+    {
+      "id": "online-transactions",
+      "level": "A2",
+      "category": "phrasing",
+      "teaching": {
+        "rule": "Follow the status of an online order from the basket through payment, dispatch and receipt. An order confirmation can arrive before payment succeeds. Look at the object of each message to know which step is complete.",
+        "commonMistake": "Pesanan diterima means the order was received. Barang diterima means the goods were received. Check the noun before assuming delivery.",
+        "examples": [
+          {
+            "fr": "Saya menambahkan satu buku ke keranjang.",
+            "en": "I add one book to the basket.",
+            "note": "Keranjang holds items before checkout."
+          },
+          {
+            "fr": "Periksa alamat pengiriman sebelum membayar.",
+            "en": "Check the delivery address before paying.",
+            "note": "This is where the goods should go."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Statusnya masih “menunggu pembayaran”.",
+            "en": "The status still says “awaiting payment.”",
+            "note": "Payment has not been confirmed."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "online-transactions.1",
+          "fr": "Saya menambahkan satu buku ke keranjang.",
+          "en": "I add one book to the basket.",
+          "note": "Keranjang holds items before checkout.",
+          "ex": "Saya menambahkan satu buku ke keranjang.",
+          "exEn": "I add one book to the basket.",
+          "blank": "keranjang",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "online-transactions.2",
+          "fr": "Periksa alamat pengiriman sebelum membayar.",
+          "en": "Check the delivery address before paying.",
+          "note": "This is where the goods should go.",
+          "ex": "Periksa alamat pengiriman sebelum membayar.",
+          "exEn": "Check the delivery address before paying.",
+          "blank": "alamat pengiriman",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "online-transactions.3",
+          "fr": "Statusnya masih “menunggu pembayaran”.",
+          "en": "The status still says “awaiting payment.”",
+          "note": "Payment has not been confirmed.",
+          "ex": "Statusnya masih “menunggu pembayaran”.",
+          "exEn": "The status still says “awaiting payment.”",
+          "blank": "menunggu pembayaran",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "online-transactions.4",
+          "fr": "Di layar tertulis “pembayaran berhasil”.",
+          "en": "The screen says “payment successful.”",
+          "note": "This refers specifically to payment.",
+          "ex": "Di layar tertulis “pembayaran berhasil”.",
+          "exEn": "The screen says “payment successful.”",
+          "blank": "pembayaran berhasil",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "online-transactions.5",
+          "fr": "Saya mendapat nomor pesanan lewat email.",
+          "en": "I receive an order number by email.",
+          "note": "The number identifies the order.",
+          "ex": "Saya mendapat nomor pesanan lewat email.",
+          "exEn": "I receive an order number by email.",
+          "blank": "nomor pesanan",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "online-transactions.6",
+          "fr": "Paket Anda sudah dikirim tadi pagi.",
+          "en": "Your parcel was sent this morning.",
+          "note": "Dispatch does not imply arrival.",
+          "ex": "Paket Anda sudah dikirim tadi pagi.",
+          "exEn": "Your parcel was sent this morning.",
+          "blank": "dikirim",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "online-transactions.7",
+          "fr": "Pesanannya belum sampai di rumah.",
+          "en": "The order hasn't arrived at home yet.",
+          "note": "Sampai means arrive.",
+          "ex": "Pesanannya belum sampai di rumah.",
+          "exEn": "The order hasn't arrived at home yet.",
+          "blank": "sampai",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "online-transactions.8",
+          "fr": "Saya mau membatalkan pesanan kedua.",
+          "en": "I'd like to cancel the second order.",
+          "note": "The intended action is cancellation.",
+          "ex": "Saya mau membatalkan pesanan kedua.",
+          "exEn": "I'd like to cancel the second order.",
+          "blank": "membatalkan",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "online-transactions.9",
+          "fr": "Pilih ambil sendiri jika tidak perlu pengiriman.",
+          "en": "Choose self-pickup if you don't need delivery.",
+          "note": "The customer goes to collect it.",
+          "ex": "Pilih ambil sendiri jika tidak perlu pengiriman.",
+          "exEn": "Choose self-pickup if you don't need delivery.",
+          "blank": "ambil sendiri",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "online-transactions.10",
+          "fr": "Aplikasi meminta konfirmasi sebelum saya keluar.",
+          "en": "The app asks for confirmation before I exit.",
+          "note": "Konfirmasi verifies the choice.",
+          "ex": "Aplikasi meminta konfirmasi sebelum saya keluar.",
+          "exEn": "The app asks for confirmation before I exit.",
+          "blank": "konfirmasi",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "online-transactions.p1",
+          "fr": "Pilih jawaban.",
+          "en": "payment",
+          "ask": "A message reads Pesanan diterima. Menunggu pembayaran. What still has to happen?",
+          "ex": "Pesanan diterima. Menunggu pembayaran.",
+          "exEn": "Order received. Awaiting payment.",
+          "options": [
+            "the customer must choose an item",
+            "the parcel has to be returned",
+            "the seller must refund the money"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "online-transactions.p2",
+          "fr": "Paket Anda sudah dikirim tadi pagi.",
+          "en": "Your parcel was sent this morning.",
+          "ask": "What does this Indonesian sentence mean? “Paket Anda sudah dikirim tadi pagi.”",
+          "ex": "Paket Anda sudah dikirim tadi pagi.",
+          "exEn": "Your parcel was sent this morning.",
+          "options": [
+            "Your parcel was received at home this morning.",
+            "You need to order the parcel tomorrow.",
+            "Your parcel was cancelled yesterday."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "online-transactions.p3",
+          "fr": "Periksa ___ sebelum membayar.",
+          "en": "alamat pengiriman",
+          "ask": "Complete the Indonesian for “Check the delivery address before paying.”: Periksa ___ sebelum membayar.",
+          "ex": "Periksa alamat pengiriman sebelum membayar.",
+          "exEn": "Check the delivery address before paying.",
+          "options": [
+            "alamat lama teman",
+            "nomor kursi",
+            "jadwal kerja"
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "relaying-the-main-point",
+      "level": "A2",
+      "category": "phrasing",
+      "teaching": {
+        "rule": "When passing on a notice or message, keep the instruction, the change and any essential time or place. Katanya and menurut pesan itu identify the source. The listener needs the practical consequence, especially when a plan changes.",
+        "commonMistake": "If the room changes but the hour stays the same, tell your friend the new room. Do not turn a change of room into a change of day.",
+        "examples": [
+          {
+            "fr": "Menurut pesan itu, rapat pindah ke ruang empat.",
+            "en": "According to the message, the meeting is moving to room four.",
+            "note": "Retain the new room number."
+          },
+          {
+            "fr": "Katanya kelas hari ini dibatalkan.",
+            "en": "They say today's class is cancelled.",
+            "note": "There is no class today."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Di pintu tertulis, “Masuk lewat samping.”",
+            "en": "The door says, “Enter from the side.”",
+            "note": "The route is the actionable detail."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "relaying-the-main-point.1",
+          "fr": "Menurut pesan itu, rapat pindah ke ruang empat.",
+          "en": "According to the message, the meeting is moving to room four.",
+          "note": "Retain the new room number.",
+          "ex": "Menurut pesan itu, rapat pindah ke ruang empat.",
+          "exEn": "According to the message, the meeting is moving to room four.",
+          "blank": "pindah ke ruang empat",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relaying-the-main-point.2",
+          "fr": "Katanya kelas hari ini dibatalkan.",
+          "en": "They say today's class is cancelled.",
+          "note": "There is no class today.",
+          "ex": "Katanya kelas hari ini dibatalkan.",
+          "exEn": "They say today's class is cancelled.",
+          "blank": "dibatalkan",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relaying-the-main-point.3",
+          "fr": "Di pintu tertulis, “Masuk lewat samping.”",
+          "en": "The door says, “Enter from the side.”",
+          "note": "The route is the actionable detail.",
+          "ex": "Di pintu tertulis, “Masuk lewat samping.”",
+          "exEn": "The door says, “Enter from the side.”",
+          "blank": "samping",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relaying-the-main-point.4",
+          "fr": "Kereta itu terlambat dua puluh menit.",
+          "en": "That train is twenty minutes late.",
+          "note": "Keep the amount and unit.",
+          "ex": "Kereta itu terlambat dua puluh menit.",
+          "exEn": "That train is twenty minutes late.",
+          "blank": "dua puluh menit",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relaying-the-main-point.5",
+          "fr": "Menurut papan, toko tutup pukul tiga.",
+          "en": "According to the sign, the shop closes at three.",
+          "note": "Pukul signals a clock time.",
+          "ex": "Menurut papan, toko tutup pukul tiga.",
+          "exEn": "According to the sign, the shop closes at three.",
+          "blank": "pukul tiga",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relaying-the-main-point.6",
+          "fr": "Kata petugas, kami harus antre di luar.",
+          "en": "The attendant says we must queue outside.",
+          "note": "Retain both the action and location.",
+          "ex": "Kata petugas, kami harus antre di luar.",
+          "exEn": "The attendant says we must queue outside.",
+          "blank": "antre di luar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relaying-the-main-point.7",
+          "fr": "Pesan dari Rani bilang besok libur.",
+          "en": "Rani's message says tomorrow is a day off.",
+          "note": "The day matters.",
+          "ex": "Pesan dari Rani bilang besok libur.",
+          "exEn": "Rani's message says tomorrow is a day off.",
+          "blank": "besok libur",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relaying-the-main-point.8",
+          "fr": "Harga sudah termasuk makan siang.",
+          "en": "The price includes lunch.",
+          "note": "The listener need not pay separately for lunch.",
+          "ex": "Harga sudah termasuk makan siang.",
+          "exEn": "The price includes lunch.",
+          "blank": "Harga sudah termasuk makan",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relaying-the-main-point.9",
+          "fr": "Kita diminta membawa botol sendiri.",
+          "en": "We're asked to bring our own bottles.",
+          "note": "Each person brings one.",
+          "ex": "Kita diminta membawa botol sendiri.",
+          "exEn": "We're asked to bring our own bottles.",
+          "blank": "botol sendiri",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relaying-the-main-point.10",
+          "fr": "Pengumuman itu menyebut pintu masuk baru.",
+          "en": "The announcement mentions a new entrance.",
+          "note": "The entry route has changed.",
+          "ex": "Pengumuman itu menyebut pintu masuk baru.",
+          "exEn": "The announcement mentions a new entrance.",
+          "blank": "pintu masuk baru",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "relaying-the-main-point.p1",
+          "fr": "Pilih jawaban.",
+          "en": "the room is now five",
+          "ask": "A notice reads Kursus tetap Rabu pukul sembilan. Mulai pekan ini di ruang lima, bukan dua. What changed?",
+          "ex": "Kursus pindah ke ruang lima.",
+          "exEn": "The course moves to room five.",
+          "options": [
+            "the course day is now Tuesday",
+            "the start time is now five",
+            "the course is cancelled"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "relaying-the-main-point.p2",
+          "fr": "Pilih jawaban.",
+          "en": "at eight or later",
+          "ask": "A note says Jangan datang sebelum pukul delapan. When may your friend arrive?",
+          "ex": "Kita boleh datang mulai pukul delapan.",
+          "exEn": "We can arrive from eight onward.",
+          "options": [
+            "only before eight",
+            "at seven thirty",
+            "only tomorrow"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "relaying-the-main-point.p3",
+          "fr": "Kereta itu terlambat dua puluh menit.",
+          "en": "That train is twenty minutes late.",
+          "ask": "What does this Indonesian sentence mean? “Kereta itu terlambat dua puluh menit.”",
+          "ex": "Kereta itu terlambat dua puluh menit.",
+          "exEn": "That train is twenty minutes late.",
+          "options": [
+            "The train leaves at twenty past two.",
+            "The train is two minutes early.",
+            "The train has been cancelled."
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "group-task-language",
+      "level": "A2",
+      "category": "phrasing",
+      "teaching": {
+        "rule": "A group can ask for suggestions, divide roles, agree on an order and check the result. Yuk or ayo invites joint action. Use saya or aku when offering to take your own task, and kita when including the listener.",
+        "commonMistake": "Siapa yang mau mencatat? asks for a volunteer. Saya yang mencatat assigns the job to the speaker.",
+        "examples": [
+          {
+            "fr": "Bagaimana pendapat kalian tentang rencana ini?",
+            "en": "What do you all think of this plan?",
+            "note": "Kalian addresses several people."
+          },
+          {
+            "fr": "Ayo kita bagi tugas dulu.",
+            "en": "Let's divide up the tasks first.",
+            "note": "The group acts together."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Saya yang mencatat jawaban.",
+            "en": "I'll be the one to write down the answers.",
+            "note": "The speaker volunteers."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "group-task-language.1",
+          "fr": "Bagaimana pendapat kalian tentang rencana ini?",
+          "en": "What do you all think of this plan?",
+          "note": "Kalian addresses several people.",
+          "ex": "Bagaimana pendapat kalian tentang rencana ini?",
+          "exEn": "What do you all think of this plan?",
+          "blank": "Bagaimana pendapat kalian",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "group-task-language.2",
+          "fr": "Ayo kita bagi tugas dulu.",
+          "en": "Let's divide up the tasks first.",
+          "note": "The group acts together.",
+          "ex": "Ayo kita bagi tugas dulu.",
+          "exEn": "Let's divide up the tasks first.",
+          "blank": "Ayo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "group-task-language.3",
+          "fr": "Saya yang mencatat jawaban.",
+          "en": "I'll be the one to write down the answers.",
+          "note": "The speaker volunteers.",
+          "ex": "Saya yang mencatat jawaban.",
+          "exEn": "I'll be the one to write down the answers.",
+          "blank": "Saya yang mencatat",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "group-task-language.4",
+          "fr": "Siapa yang mau membaca petunjuknya?",
+          "en": "Who wants to read the instructions?",
+          "note": "The job is offered to the group.",
+          "ex": "Siapa yang mau membaca petunjuknya?",
+          "exEn": "Who wants to read the instructions?",
+          "blank": "membaca",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "group-task-language.5",
+          "fr": "Menurut saya, kita mulai dari gambar pertama.",
+          "en": "I think we should start with the first picture.",
+          "note": "The speaker offers an order.",
+          "ex": "Menurut saya, kita mulai dari gambar pertama.",
+          "exEn": "I think we should start with the first picture.",
+          "blank": "gambar pertama",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "group-task-language.6",
+          "fr": "Aku setuju dengan ide itu.",
+          "en": "I agree with that idea.",
+          "note": "The reply supports a proposal.",
+          "ex": "Aku setuju dengan ide itu.",
+          "exEn": "I agree with that idea.",
+          "blank": "Aku setuju",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "group-task-language.7",
+          "fr": "Boleh saya tambahkan satu contoh?",
+          "en": "May I add one example?",
+          "note": "The speaker requests a turn.",
+          "ex": "Boleh saya tambahkan satu contoh?",
+          "exEn": "May I add one example?",
+          "blank": "satu contoh",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "group-task-language.8",
+          "fr": "Kita periksa bersama sebelum dikirim.",
+          "en": "Let's check it together before it is sent.",
+          "note": "Together includes the group.",
+          "ex": "Kita periksa bersama sebelum dikirim.",
+          "exEn": "Let's check it together before it is sent.",
+          "blank": "bersama",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "group-task-language.9",
+          "fr": "Kamu urus foto, saya urus teks.",
+          "en": "You handle the photo; I'll handle the text.",
+          "note": "Two roles are assigned.",
+          "ex": "Kamu urus foto, saya urus teks.",
+          "exEn": "You handle the photo; I'll handle the text.",
+          "blank": "teks",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "group-task-language.10",
+          "fr": "Setelah selesai, kita bandingkan hasilnya.",
+          "en": "After we finish, let's compare the results.",
+          "note": "The comparison follows completion.",
+          "ex": "Setelah selesai, kita bandingkan hasilnya.",
+          "exEn": "After we finish, let's compare the results.",
+          "blank": "bandingkan",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "group-task-language.p1",
+          "fr": "Pilih jawaban.",
+          "en": "Saya yang mencatat.",
+          "ask": "Which reply volunteers to take the notes?",
+          "ex": "Saya yang mencatat hari ini.",
+          "exEn": "I'll be the one taking the notes today.",
+          "options": [
+            "Siapa yang mencatat?",
+            "Tolong kamu yang mencatat.",
+            "Catatannya ada di mana?"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "group-task-language.p2",
+          "fr": "Bagaimana pendapat kalian tentang rencana ini?",
+          "en": "What do you all think of this plan?",
+          "ask": "What does this Indonesian sentence mean? “Bagaimana pendapat kalian tentang rencana ini?”",
+          "ex": "Bagaimana pendapat kalian tentang rencana ini?",
+          "exEn": "What do you all think of this plan?",
+          "options": [
+            "What have I written on this plan?",
+            "How much time did this plan take?",
+            "Why will nobody come to the meeting?"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "group-task-language.p3",
+          "fr": "Pilih jawaban.",
+          "en": "kita",
+          "ask": "Which pronoun in Kita periksa bersama includes the people being addressed?",
+          "ex": "Kita periksa bersama.",
+          "exEn": "Let's check it together.",
+          "options": [
+            "kami",
+            "dia",
+            "mereka"
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "telling-what-you-did",
+      "level": "A2",
+      "category": "phrasing",
+      "teaching": {
+        "rule": "Use a time expression to establish a past event, then link the steps. Kemarin names yesterday, tadi refers to an earlier point and terus or setelah itu moves to the following event. Sudah or casual udah can say an action is complete.",
+        "commonMistake": "Past time does not require a new ending on the verb. A story starting with kemarin can continue across several verbs with unchanged forms.",
+        "examples": [
+          {
+            "fr": "Kemarin kami pergi ke pantai.",
+            "en": "Yesterday we went to the beach.",
+            "note": "Kemarin sets the story in the past."
+          },
+          {
+            "fr": "Tadi pagi saya membeli roti.",
+            "en": "I bought bread earlier this morning.",
+            "note": "The phrase specifies the earlier part of today."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Pertama kami mencari tempat duduk.",
+            "en": "First we looked for seats.",
+            "note": "Pertama marks the first step."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "telling-what-you-did.1",
+          "fr": "Kemarin kami pergi ke pantai.",
+          "en": "Yesterday we went to the beach.",
+          "note": "Kemarin sets the story in the past.",
+          "ex": "Kemarin kami pergi ke pantai.",
+          "exEn": "Yesterday we went to the beach.",
+          "blank": "Kemarin",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "telling-what-you-did.2",
+          "fr": "Tadi pagi saya membeli roti.",
+          "en": "I bought bread earlier this morning.",
+          "note": "The phrase specifies the earlier part of today.",
+          "ex": "Tadi pagi saya membeli roti.",
+          "exEn": "I bought bread earlier this morning.",
+          "blank": "Tadi pagi",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "telling-what-you-did.3",
+          "fr": "Pertama kami mencari tempat duduk.",
+          "en": "First we looked for seats.",
+          "note": "Pertama marks the first step.",
+          "ex": "Pertama kami mencari tempat duduk.",
+          "exEn": "First we looked for seats.",
+          "blank": "mencari",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "telling-what-you-did.4",
+          "fr": "Terus kami membuka bekal.",
+          "en": "Then we opened our packed food.",
+          "note": "Terus moves to the next event.",
+          "ex": "Terus kami membuka bekal.",
+          "exEn": "Then we opened our packed food.",
+          "blank": "Terus",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "telling-what-you-did.5",
+          "fr": "Setelah itu hujan mulai turun.",
+          "en": "After that it started raining.",
+          "note": "The next event interrupts the outing.",
+          "ex": "Setelah itu hujan mulai turun.",
+          "exEn": "After that it started raining.",
+          "blank": "Setelah itu",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "telling-what-you-did.6",
+          "fr": "Kami udah sampai sebelum gelap.",
+          "en": "We had already arrived before dark.",
+          "note": "Udah marks completion in conversational speech.",
+          "ex": "Kami udah sampai sebelum gelap.",
+          "exEn": "We had already arrived before dark.",
+          "blank": "udah",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "telling-what-you-did.7",
+          "fr": "Waktu pulang, kami naik bus.",
+          "en": "We took the bus on the way home.",
+          "note": "The travel action remains uninflected.",
+          "ex": "Waktu pulang, kami naik bus.",
+          "exEn": "We took the bus on the way home.",
+          "blank": "naik bus",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "telling-what-you-did.8",
+          "fr": "Sebelum tidur, aku kirim foto ke Dita.",
+          "en": "Before bed I sent a photo to Dita.",
+          "note": "The sequencing word supplies the time relation.",
+          "ex": "Sebelum tidur, aku kirim foto ke Dita.",
+          "exEn": "Before bed I sent a photo to Dita.",
+          "blank": "kirim foto",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "telling-what-you-did.9",
+          "fr": "Akhirnya kami sampai di rumah.",
+          "en": "Finally we arrived home.",
+          "note": "Akhirnya introduces the end.",
+          "ex": "Akhirnya kami sampai di rumah.",
+          "exEn": "Finally we arrived home.",
+          "blank": "sampai di rumah",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "telling-what-you-did.10",
+          "fr": "Minggu lalu dia mengunjungi neneknya.",
+          "en": "Last week she visited her grandmother.",
+          "note": "The time phrase gives the past reading.",
+          "ex": "Minggu lalu dia mengunjungi neneknya.",
+          "exEn": "Last week she visited her grandmother.",
+          "blank": "mengunjungi",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "telling-what-you-did.p1",
+          "fr": "Pilih jawaban.",
+          "en": "the meal",
+          "ask": "In Kemarin kami makan, terus naik bus, which event came first?",
+          "ex": "Kemarin kami makan, terus naik bus.",
+          "exEn": "Yesterday we ate and then got on a bus.",
+          "options": [
+            "the bus ride",
+            "the arrival tomorrow",
+            "both events must have happened together"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "telling-what-you-did.p2",
+          "fr": "Pilih jawaban.",
+          "en": "tadi",
+          "ask": "Which word explicitly places Saya beli roti at a previous time in Tadi saya beli roti?",
+          "ex": "Tadi saya beli roti.",
+          "exEn": "I bought bread earlier.",
+          "options": [
+            "saya",
+            "beli",
+            "roti"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "telling-what-you-did.p3",
+          "fr": "Akhirnya kami sampai di rumah.",
+          "en": "Finally we arrived home.",
+          "ask": "What does this Indonesian sentence mean? “Akhirnya kami sampai di rumah.”",
+          "ex": "Akhirnya kami sampai di rumah.",
+          "exEn": "Finally we arrived home.",
+          "options": [
+            "First we left the house.",
+            "We're still searching for a house.",
+            "We will arrive home next week."
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "polite-requests",
+      "level": "A2",
+      "category": "register",
+      "teaching": {
+        "rule": "Match the request to the relationship. Tolong asks for help, boleh asks for permission and minta can introduce the thing requested. Silakan signals an invitation. Passive forms such as silakan diisi occur in polite instructions.",
+        "commonMistake": "Bisa ... nggak? can fit a casual conversation, but a requester speaking to an unfamiliar adult can use an address title and a gentler opening.",
+        "examples": [
+          {
+            "fr": "Tolong bukakan pintu ini, Pak.",
+            "en": "Please open this door for me, sir.",
+            "note": "The request names the benefit."
+          },
+          {
+            "fr": "Boleh saya meminjam pena sebentar?",
+            "en": "May I borrow a pen for a moment?",
+            "note": "The speaker asks permission."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Saya minta satu gelas air, Bu.",
+            "en": "I'd like a glass of water, ma'am.",
+            "note": "Minta introduces the item."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "polite-requests.1",
+          "fr": "Tolong bukakan pintu ini, Pak.",
+          "en": "Please open this door for me, sir.",
+          "note": "The request names the benefit.",
+          "ex": "Tolong bukakan pintu ini, Pak.",
+          "exEn": "Please open this door for me, sir.",
+          "blank": "Tolong bukakan",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "polite-requests.2",
+          "fr": "Boleh saya meminjam pena sebentar?",
+          "en": "May I borrow a pen for a moment?",
+          "note": "The speaker asks permission.",
+          "ex": "Boleh saya meminjam pena sebentar?",
+          "exEn": "May I borrow a pen for a moment?",
+          "blank": "Boleh saya",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "polite-requests.3",
+          "fr": "Saya minta satu gelas air, Bu.",
+          "en": "I'd like a glass of water, ma'am.",
+          "note": "Minta introduces the item.",
+          "ex": "Saya minta satu gelas air, Bu.",
+          "exEn": "I'd like a glass of water, ma'am.",
+          "blank": "minta",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "polite-requests.4",
+          "fr": "Bisa bantu aku sebentar, nggak?",
+          "en": "Can you help me for a moment?",
+          "note": "A casual request to a friend.",
+          "ex": "Bisa bantu aku sebentar, nggak?",
+          "exEn": "Can you help me for a moment?",
+          "blank": "sebentar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "polite-requests.5",
+          "fr": "Silakan diisi bagian ini dahulu.",
+          "en": "Please fill in this section first.",
+          "note": "A passive form appears in the instruction.",
+          "ex": "Silakan diisi bagian ini dahulu.",
+          "exEn": "Please fill in this section first.",
+          "blank": "Silakan diisi",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "polite-requests.6",
+          "fr": "Formulirnya tolong ditandatangani di sini.",
+          "en": "Please sign the form here.",
+          "note": "The requested action is signing.",
+          "ex": "Formulirnya tolong ditandatangani di sini.",
+          "exEn": "Please sign the form here.",
+          "blank": "ditandatangani",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "polite-requests.7",
+          "fr": "Tunggu di depan, ya, Pak.",
+          "en": "Please wait in front, sir, okay?",
+          "note": "Ya softens the instruction.",
+          "ex": "Tunggu di depan, ya, Pak.",
+          "exEn": "Please wait in front, sir, okay?",
+          "blank": "ya",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "polite-requests.8",
+          "fr": "Bantu pegang tas ini dong.",
+          "en": "Give me a hand holding this bag, would you?",
+          "note": "Dong can be familiar and insistent.",
+          "ex": "Bantu pegang tas ini dong.",
+          "exEn": "Give me a hand holding this bag, would you?",
+          "blank": "dong",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "polite-requests.9",
+          "fr": "Maaf, boleh saya lewat sebentar?",
+          "en": "Excuse me, may I get past?",
+          "note": "The speaker asks for passage.",
+          "ex": "Maaf, boleh saya lewat sebentar?",
+          "exEn": "Excuse me, may I get past?",
+          "blank": "lewat",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "polite-requests.10",
+          "fr": "Bisa tunjukkan ruang tunggu, Bu?",
+          "en": "Could you show me the waiting room, ma'am?",
+          "note": "Tunjukkan asks someone to show a place.",
+          "ex": "Bisa tunjukkan ruang tunggu, Bu?",
+          "exEn": "Could you show me the waiting room, ma'am?",
+          "blank": "tunjukkan",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "polite-requests.p1",
+          "fr": "Pilih jawaban.",
+          "en": "sign here",
+          "ask": "On a form, what should you do when the clerk says Silakan ditandatangani di sini?",
+          "ex": "Tolong ditandatangani di sini.",
+          "exEn": "Please sign here.",
+          "options": [
+            "wait outside",
+            "read it out loud",
+            "cross out your name"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "polite-requests.p2",
+          "fr": "Pilih jawaban.",
+          "en": "Boleh saya pakai kursi ini?",
+          "ask": "Which line asks permission for the speaker to use a chair?",
+          "ex": "Boleh saya pakai kursi ini?",
+          "exEn": "May I use this chair?",
+          "options": [
+            "Tolong pindahkan kursi ini.",
+            "Silakan duduk, Pak.",
+            "Kursinya ada di mana?"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "polite-requests.p3",
+          "fr": "Bantu pegang tas ini dong.",
+          "en": "Give me a hand holding this bag, would you?",
+          "ask": "What does this Indonesian sentence mean? “Bantu pegang tas ini dong.”",
+          "ex": "Bantu pegang tas ini dong.",
+          "exEn": "Give me a hand holding this bag, would you?",
+          "options": [
+            "Where should I buy this bag?",
+            "Thanks for bringing your own bag.",
+            "Please don't touch this bag."
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "informal-messages",
+      "level": "A2",
+      "category": "register",
+      "teaching": {
+        "rule": "A short message among friends may abbreviate yang as yg, dengan as dgn, sudah as udh and banget as bgt. Gak and ga represent casual negation. Read the intended full message before replying and use full spellings for formal writing.",
+        "commonMistake": "An abbreviation is not a new grammar rule. From the text, identify what happened and whether it has already happened.",
+        "examples": [
+          {
+            "fr": "Aku udh di depan.",
+            "en": "I'm already out front.",
+            "note": "Recognition only: udh represents sudah or udah in chat."
+          },
+          {
+            "fr": "Pilih yg biru aja.",
+            "en": "Just choose the blue one.",
+            "note": "Recognition only: yg represents yang."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Aku datang dgn Rani.",
+            "en": "I'm coming with Rani.",
+            "note": "Recognition only: dgn represents dengan."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "informal-messages.1",
+          "fr": "Aku udh di depan.",
+          "en": "I'm already out front.",
+          "note": "Recognition only: udh represents sudah or udah in chat.",
+          "ex": "Aku udh di depan.",
+          "exEn": "I'm already out front.",
+          "blank": "udh",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "informal-messages.2",
+          "fr": "Pilih yg biru aja.",
+          "en": "Just choose the blue one.",
+          "note": "Recognition only: yg represents yang.",
+          "ex": "Pilih yg biru aja.",
+          "exEn": "Just choose the blue one.",
+          "blank": "yg",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "informal-messages.3",
+          "fr": "Aku datang dgn Rani.",
+          "en": "I'm coming with Rani.",
+          "note": "Recognition only: dgn represents dengan.",
+          "ex": "Aku datang dgn Rani.",
+          "exEn": "I'm coming with Rani.",
+          "blank": "dgn",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "informal-messages.4",
+          "fr": "Bagus bgt fotonya!",
+          "en": "The photo is really good!",
+          "note": "Recognition only: bgt represents banget.",
+          "ex": "Bagus bgt fotonya!",
+          "exEn": "The photo is really good!",
+          "blank": "bgt",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "informal-messages.5",
+          "fr": "Aku gak bisa ikut malam ini.",
+          "en": "I can't join in tonight.",
+          "note": "Recognition only: gak is a casual spelling of nggak.",
+          "ex": "Aku gak bisa ikut malam ini.",
+          "exEn": "I can't join in tonight.",
+          "blank": "gak",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "informal-messages.6",
+          "fr": "Wkwk, lucu juga ceritanya.",
+          "en": "Haha, the story is pretty funny.",
+          "note": "Recognition only: wkwk represents laughter in chat.",
+          "ex": "Wkwk, lucu juga ceritanya.",
+          "exEn": "Haha, the story is pretty funny.",
+          "blank": "Wkwk",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "informal-messages.7",
+          "fr": "Kirim link acaranya, ya.",
+          "en": "Send the event link, okay?",
+          "note": "Link is an English insertion in this chat.",
+          "ex": "Kirim link acaranya, ya.",
+          "exEn": "Send the event link, okay?",
+          "blank": "link",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "informal-messages.8",
+          "fr": "Nanti aku balas setelah kelas.",
+          "en": "I'll reply after class.",
+          "note": "Balas names the intended action.",
+          "ex": "Nanti aku balas setelah kelas.",
+          "exEn": "I'll reply after class.",
+          "blank": "balas",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "informal-messages.9",
+          "fr": "Aku sudah sampai di halte.",
+          "en": "I've already arrived at the bus stop.",
+          "note": "The full form is suitable in an ordinary message.",
+          "ex": "Aku sudah sampai di halte.",
+          "exEn": "I've already arrived at the bus stop.",
+          "blank": "sudah",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "informal-messages.10",
+          "fr": "Pesan untuk guru: saya akan datang dengan teman.",
+          "en": "Message to the teacher: I will come with a friend.",
+          "note": "Choose the full spelling in a more formal message.",
+          "ex": "Pesan untuk guru: saya akan datang dengan teman.",
+          "exEn": "Message to the teacher: I will come with a friend.",
+          "blank": "dengan",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "informal-messages.p1",
+          "fr": "Pilih jawaban.",
+          "en": "they have already arrived",
+          "ask": "A friend texts udh sampai. What do they mean?",
+          "ex": "Aku sudah sampai.",
+          "exEn": "I've already arrived.",
+          "options": [
+            "they will arrive tomorrow",
+            "they cannot find the place",
+            "they have only just left"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "informal-messages.p2",
+          "fr": "Pilih jawaban.",
+          "en": "dengan",
+          "ask": "Expand dgn in the message datang dgn Rani.",
+          "ex": "Saya datang dengan Rani.",
+          "exEn": "I come with Rani.",
+          "options": [
+            "jangan",
+            "belum",
+            "ingin"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "informal-messages.p3",
+          "fr": "Aku gak bisa ikut malam ini.",
+          "en": "I can't join in tonight.",
+          "ask": "What does this Indonesian sentence mean? “Aku gak bisa ikut malam ini.”",
+          "ex": "Aku gak bisa ikut malam ini.",
+          "exEn": "I can't join in tonight.",
+          "options": [
+            "I can come tonight after all.",
+            "I'm already there tonight.",
+            "I might be free next month."
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "everyday-religious-formulas",
+      "level": "A2",
+      "category": "register",
+      "teaching": {
+        "rule": "Some speakers use religious greetings, gratitude or expressions of hope in daily exchanges. Insyaallah can express hope or intention subject to God's will, and alhamdulillah gratitude or relief. Learn to recognise the occasion. People can choose neutral greetings too.",
+        "commonMistake": "Do not assume a listener's religion or treat a formula as a scheduling guarantee. Selamat pagi is a neutral morning greeting that works across settings.",
+        "examples": [
+          {
+            "fr": "“Insyaallah saya datang,” jawab Rani.",
+            "en": "“God willing, I'll come,” Rani replied.",
+            "note": "Recognition only: the expression qualifies an intention."
+          },
+          {
+            "fr": "“Alhamdulillah, kami sehat,” kata Pak Ali.",
+            "en": "“Thank God, we're well,” said Mr Ali.",
+            "note": "Recognition only: this expresses gratitude."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ia menyapa, “Assalamualaikum.”",
+            "en": "He greeted them with “Peace be upon you.”",
+            "note": "Recognition only: an Islamic greeting."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "everyday-religious-formulas.1",
+          "fr": "“Insyaallah saya datang,” jawab Rani.",
+          "en": "“God willing, I'll come,” Rani replied.",
+          "note": "Recognition only: the expression qualifies an intention.",
+          "ex": "“Insyaallah saya datang,” jawab Rani.",
+          "exEn": "“God willing, I'll come,” Rani replied.",
+          "blank": "Insyaallah",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "everyday-religious-formulas.2",
+          "fr": "“Alhamdulillah, kami sehat,” kata Pak Ali.",
+          "en": "“Thank God, we're well,” said Mr Ali.",
+          "note": "Recognition only: this expresses gratitude.",
+          "ex": "“Alhamdulillah, kami sehat,” kata Pak Ali.",
+          "exEn": "“Thank God, we're well,” said Mr Ali.",
+          "blank": "Alhamdulillah",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "everyday-religious-formulas.3",
+          "fr": "Ia menyapa, “Assalamualaikum.”",
+          "en": "He greeted them with “Peace be upon you.”",
+          "note": "Recognition only: an Islamic greeting.",
+          "ex": "Ia menyapa, “Assalamualaikum.”",
+          "exEn": "He greeted them with “Peace be upon you.”",
+          "blank": "Assalamualaikum",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "everyday-religious-formulas.4",
+          "fr": "Temannya menjawab, “Waalaikumsalam.”",
+          "en": "The friend replied, “And peace be upon you.”",
+          "note": "Recognition only: a conventional response from a speaker who uses it.",
+          "ex": "Temannya menjawab, “Waalaikumsalam.”",
+          "exEn": "The friend replied, “And peace be upon you.”",
+          "blank": "Waalaikumsalam",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "everyday-religious-formulas.5",
+          "fr": "Pemimpin acara mengucapkan “Salam sejahtera.”",
+          "en": "The host offered greetings of well-being.",
+          "note": "Recognition only: this formula may be heard at public events.",
+          "ex": "Pemimpin acara mengucapkan “Salam sejahtera.”",
+          "exEn": "The host offered greetings of well-being.",
+          "blank": "Salam sejahtera",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "everyday-religious-formulas.6",
+          "fr": "Terdengar salam “Om swastiastu” saat acara dimulai.",
+          "en": "The greeting “Om swastiastu” was heard as the event began.",
+          "note": "Recognition only: a Hindu greeting heard in Indonesian contexts.",
+          "ex": "Terdengar salam “Om swastiastu” saat acara dimulai.",
+          "exEn": "The greeting “Om swastiastu” was heard as the event began.",
+          "blank": "Om swastiastu",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "everyday-religious-formulas.7",
+          "fr": "Acara dibuka dengan “Namo Buddhaya.”",
+          "en": "The event opened with a Buddhist greeting.",
+          "note": "Recognition only: recognise the greeting in the situation.",
+          "ex": "Acara dibuka dengan “Namo Buddhaya.”",
+          "exEn": "The event opened with a Buddhist greeting.",
+          "blank": "Namo Buddhaya",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "everyday-religious-formulas.8",
+          "fr": "Mereka mengucapkan “Selamat Natal” kepada teman yang merayakan.",
+          "en": "They wished friends who celebrate a Merry Christmas.",
+          "note": "Recognition only: the greeting is tied to the occasion.",
+          "ex": "Mereka mengucapkan “Selamat Natal” kepada teman yang merayakan.",
+          "exEn": "They wished friends who celebrate a Merry Christmas.",
+          "blank": "Selamat Natal",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "everyday-religious-formulas.9",
+          "fr": "Kami memilih sapaan “Selamat pagi” di kelas.",
+          "en": "We chose “Good morning” as the classroom greeting.",
+          "note": "This is a neutral choice.",
+          "ex": "Kami memilih sapaan “Selamat pagi” di kelas.",
+          "exEn": "We chose “Good morning” as the classroom greeting.",
+          "blank": "Selamat pagi",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-religious-formulas.10",
+          "fr": "Dia menyampaikan terima kasih atas kabar baik itu.",
+          "en": "She expressed thanks for the good news.",
+          "note": "A general expression of thanks is also available.",
+          "ex": "Dia menyampaikan terima kasih atas kabar baik itu.",
+          "exEn": "She expressed thanks for the good news.",
+          "blank": "terima kasih",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "everyday-religious-formulas.p1",
+          "fr": "Pilih jawaban.",
+          "en": "they hope or intend to come, God willing",
+          "ask": "Someone says Insyaallah saya datang. What intention do they express?",
+          "ex": "Insyaallah saya datang.",
+          "exEn": "God willing, I'll come.",
+          "options": [
+            "they have already arrived",
+            "they are refusing the invitation",
+            "they are demanding a new date"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "everyday-religious-formulas.p2",
+          "fr": "Pilih jawaban.",
+          "en": "Selamat pagi.",
+          "ask": "Which greeting can a learner choose in a mixed morning classroom without assuming anyone’s faith?",
+          "ex": "Selamat pagi, semuanya.",
+          "exEn": "Good morning, everyone.",
+          "options": [
+            "Selamat tidur.",
+            "Selamat malam.",
+            "Sampai besok malam."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "everyday-religious-formulas.p3",
+          "fr": "“Alhamdulillah, kami sehat,” kata Pak Ali.",
+          "en": "“Thank God, we're well,” said Mr Ali.",
+          "ask": "What does this Indonesian sentence mean? ““Alhamdulillah, kami sehat,” kata Pak Ali.”",
+          "ex": "“Alhamdulillah, kami sehat,” kata Pak Ali.",
+          "exEn": "“Thank God, we're well,” said Mr Ali.",
+          "options": [
+            "Mr Ali asks the family to leave.",
+            "Mr Ali gives directions to a clinic.",
+            "Mr Ali says he is coming tomorrow."
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "indonesia-malaysia-differences",
+      "level": "A2",
+      "category": "register",
+      "teaching": {
+        "rule": "Standard Indonesian and Malaysian Malay share much vocabulary and also have familiar differences. Indonesian mobil is a car, kantor an office and gratis free of charge. A Malaysian text can use kereta for a car, pejabat for an office, and percuma for free. Read the locale and context.",
+        "commonMistake": "Indonesian kereta often refers to a train in a transport context. Malaysian kereta can refer to a car. A learner using Indonesian can say kereta api for a train and mobil for a car.",
+        "examples": [
+          {
+            "fr": "Kami menyewa mobil untuk dua hari.",
+            "en": "We rent a car for two days.",
+            "note": "Mobil is the ordinary Indonesian term."
+          },
+          {
+            "fr": "Ayah berangkat ke kantor pagi-pagi.",
+            "en": "Dad goes to the office early.",
+            "note": "Kantor identifies the workplace."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Masuk taman ini gratis.",
+            "en": "Entry to this park is free of charge.",
+            "note": "Gratis is unambiguous for the intended price."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "indonesia-malaysia-differences.1",
+          "fr": "Kami menyewa mobil untuk dua hari.",
+          "en": "We rent a car for two days.",
+          "note": "Mobil is the ordinary Indonesian term.",
+          "ex": "Kami menyewa mobil untuk dua hari.",
+          "exEn": "We rent a car for two days.",
+          "blank": "mobil",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "indonesia-malaysia-differences.2",
+          "fr": "Ayah berangkat ke kantor pagi-pagi.",
+          "en": "Dad goes to the office early.",
+          "note": "Kantor identifies the workplace.",
+          "ex": "Ayah berangkat ke kantor pagi-pagi.",
+          "exEn": "Dad goes to the office early.",
+          "blank": "kantor",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "indonesia-malaysia-differences.3",
+          "fr": "Masuk taman ini gratis.",
+          "en": "Entry to this park is free of charge.",
+          "note": "Gratis is unambiguous for the intended price.",
+          "ex": "Masuk taman ini gratis.",
+          "exEn": "Entry to this park is free of charge.",
+          "blank": "gratis",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "indonesia-malaysia-differences.4",
+          "fr": "Kami naik kereta api ke Bandung.",
+          "en": "We take the train to Bandung.",
+          "note": "Kereta api clearly names rail transport.",
+          "ex": "Kami naik kereta api ke Bandung.",
+          "exEn": "We take the train to Bandung.",
+          "blank": "kereta api",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "indonesia-malaysia-differences.5",
+          "fr": "Dalam iklan Malaysia, kereta itu dijual murah.",
+          "en": "In a Malaysian ad, that car is offered cheaply.",
+          "note": "Recognition only: identify the Malaysian use in context.",
+          "ex": "Dalam iklan Malaysia, kereta itu dijual murah.",
+          "exEn": "In a Malaysian ad, that car is offered cheaply.",
+          "blank": "kereta",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "indonesia-malaysia-differences.6",
+          "fr": "Teman dari Malaysia menulis “pejabat” untuk kantornya.",
+          "en": "A friend from Malaysia writes pejabat for the office.",
+          "note": "Recognition only: the locale changes the usual meaning.",
+          "ex": "Teman dari Malaysia menulis “pejabat” untuk kantornya.",
+          "exEn": "A friend from Malaysia writes pejabat for the office.",
+          "blank": "pejabat",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "indonesia-malaysia-differences.7",
+          "fr": "Iklan Malaysia itu menawarkan tiket “percuma”.",
+          "en": "That Malaysian ad offers free tickets.",
+          "note": "Recognition only: read the regional usage.",
+          "ex": "Iklan Malaysia itu menawarkan tiket “percuma”.",
+          "exEn": "That Malaysian ad offers free tickets.",
+          "blank": "percuma",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "indonesia-malaysia-differences.8",
+          "fr": "Di Indonesia, ia seorang pejabat pemerintah.",
+          "en": "In Indonesia, he is a government official.",
+          "note": "Here the word names a person.",
+          "ex": "Di Indonesia, ia seorang pejabat pemerintah.",
+          "exEn": "In Indonesia, he is a government official.",
+          "blank": "pejabat",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "indonesia-malaysia-differences.9",
+          "fr": "Percuma kita datang kalau tokonya tutup.",
+          "en": "It's pointless for us to come if the shop is closed.",
+          "note": "In Indonesian the word can mean futile.",
+          "ex": "Percuma kita datang kalau tokonya tutup.",
+          "exEn": "It's pointless for us to come if the shop is closed.",
+          "blank": "Percuma",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "indonesia-malaysia-differences.10",
+          "fr": "Di stasiun kami menunggu kereta.",
+          "en": "At the station we wait for the train.",
+          "note": "The station identifies the transport context.",
+          "ex": "Di stasiun kami menunggu kereta.",
+          "exEn": "At the station we wait for the train.",
+          "blank": "kereta",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "indonesia-malaysia-differences.p1",
+          "fr": "Pilih jawaban.",
+          "en": "mobil",
+          "ask": "In an Indonesian city you need a rental car. Which ordinary word should you use?",
+          "ex": "Saya ingin menyewa mobil.",
+          "exEn": "I'd like to rent a car.",
+          "options": [
+            "kereta api",
+            "sepeda",
+            "kapal"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "indonesia-malaysia-differences.p2",
+          "fr": "Pilih jawaban.",
+          "en": "a government official",
+          "ask": "In Indonesia, Dia seorang pejabat pemerintah refers to what?",
+          "ex": "Ia pejabat pemerintah.",
+          "exEn": "He is a government official.",
+          "options": [
+            "a room in an office",
+            "a car for hire",
+            "a train station"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "indonesia-malaysia-differences.p3",
+          "fr": "Percuma kita datang kalau tokonya tutup.",
+          "en": "It's pointless for us to come if the shop is closed.",
+          "ask": "What does this Indonesian sentence mean? “Percuma kita datang kalau tokonya tutup.”",
+          "ex": "Percuma kita datang kalau tokonya tutup.",
+          "exEn": "It's pointless for us to come if the shop is closed.",
+          "options": [
+            "We can enter this shop free of charge.",
+            "We got free tickets from the shop.",
+            "The shop will open when we arrive."
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "jakarta-gue-lo",
+      "level": "A2",
+      "category": "register",
+      "teaching": {
+        "rule": "Gue for I and lo or lu for you are common in some close-peer Jakarta conversations and online media. Understand the relationship before choosing them. Aku and kamu can suit friends, while saya and an address title fit a respectful first meeting.",
+        "commonMistake": "Hearing lo in a video does not mean it is suitable for the older stranger helping you at a station. Choose a form that fits the actual relationship.",
+        "examples": [
+          {
+            "fr": "“Gue udah sampai,” tulis teman dekat Dita.",
+            "en": "“I've arrived,” wrote Dita's close friend.",
+            "note": "Gue is casual first person in this peer exchange."
+          },
+          {
+            "fr": "“Lo mau ikut?” tanya seorang teman di Jakarta.",
+            "en": "“Want to join in?” asked a friend in Jakarta.",
+            "note": "Lo addresses a familiar peer."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "“Lu di mana?” muncul di layar.",
+            "en": "“Where are you?” appears on the screen.",
+            "note": "Lu is a variant in a casual chat."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "jakarta-gue-lo.1",
+          "fr": "“Gue udah sampai,” tulis teman dekat Dita.",
+          "en": "“I've arrived,” wrote Dita's close friend.",
+          "note": "Gue is casual first person in this peer exchange.",
+          "ex": "“Gue udah sampai,” tulis teman dekat Dita.",
+          "exEn": "“I've arrived,” wrote Dita's close friend.",
+          "blank": "Gue",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "jakarta-gue-lo.2",
+          "fr": "“Lo mau ikut?” tanya seorang teman di Jakarta.",
+          "en": "“Want to join in?” asked a friend in Jakarta.",
+          "note": "Lo addresses a familiar peer.",
+          "ex": "“Lo mau ikut?” tanya seorang teman di Jakarta.",
+          "exEn": "“Want to join in?” asked a friend in Jakarta.",
+          "blank": "Lo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "jakarta-gue-lo.3",
+          "fr": "“Lu di mana?” muncul di layar.",
+          "en": "“Where are you?” appears on the screen.",
+          "note": "Lu is a variant in a casual chat.",
+          "ex": "“Lu di mana?” muncul di layar.",
+          "exEn": "“Where are you?” appears on the screen.",
+          "blank": "Lu",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "jakarta-gue-lo.4",
+          "fr": "Aku lagi di jalan, Rin.",
+          "en": "I'm on the way, Rin.",
+          "note": "Aku is an ordinary informal first person.",
+          "ex": "Aku lagi di jalan, Rin.",
+          "exEn": "I'm on the way, Rin.",
+          "blank": "Aku",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "jakarta-gue-lo.5",
+          "fr": "Kamu sudah makan, Dit?",
+          "en": "Have you eaten, Dit?",
+          "note": "A familiar greeting to a friend.",
+          "ex": "Kamu sudah makan, Dit?",
+          "exEn": "Have you eaten, Dit?",
+          "blank": "Kamu",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "jakarta-gue-lo.6",
+          "fr": "Pak, boleh saya tanya arah?",
+          "en": "Sir, may I ask the way?",
+          "note": "A title fits an unfamiliar adult.",
+          "ex": "Pak, boleh saya tanya arah?",
+          "exEn": "Sir, may I ask the way?",
+          "blank": "Pak",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "jakarta-gue-lo.7",
+          "fr": "Saya baru pertama kali ke sini, Bu.",
+          "en": "This is my first time here, ma'am.",
+          "note": "Saya fits a polite request.",
+          "ex": "Saya baru pertama kali ke sini, Bu.",
+          "exEn": "This is my first time here, ma'am.",
+          "blank": "Saya",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "jakarta-gue-lo.8",
+          "fr": "“Gue tunggu lo di depan,” katanya.",
+          "en": "“I'll wait for you out front,” the speaker said.",
+          "note": "Lo is the person being waited for.",
+          "ex": "“Gue tunggu lo di depan,” katanya.",
+          "exEn": "“I'll wait for you out front,” the speaker said.",
+          "blank": "lo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "jakarta-gue-lo.9",
+          "fr": "Kalau ke dosen, aku biasa memakai kata “saya”.",
+          "en": "When speaking to my lecturer, I usually use saya.",
+          "note": "The relationship guides the choice.",
+          "ex": "Kalau ke dosen, aku biasa memakai kata “saya”.",
+          "exEn": "When speaking to my lecturer, I usually use saya.",
+          "blank": "saya",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "jakarta-gue-lo.10",
+          "fr": "Teman itu menyapa, “Lo sehat?”",
+          "en": "That friend greets the other with “Are you well?”",
+          "note": "This line belongs to a close-peer context.",
+          "ex": "Teman itu menyapa, “Lo sehat?”",
+          "exEn": "That friend greets the other with “Are you well?”",
+          "blank": "Lo sehat",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "jakarta-gue-lo.p1",
+          "fr": "Pilih jawaban.",
+          "en": "the speaker",
+          "ask": "In Gue tunggu lo, who is waiting?",
+          "ex": "Gue tunggu lo di depan.",
+          "exEn": "I'll wait for you out front.",
+          "options": [
+            "the listener",
+            "a lecturer",
+            "both are asking directions"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "jakarta-gue-lo.p2",
+          "fr": "Pilih jawaban.",
+          "en": "Permisi, Pak.",
+          "ask": "Choose a neutral opening for asking an unfamiliar older man for directions.",
+          "ex": "Permisi, Pak, stasiunnya di mana?",
+          "exEn": "Excuse me, sir, where is the station?",
+          "options": [
+            "Gue cari stasiun, lo tahu?",
+            "Lo ikut gue?",
+            "Lu ke mana?"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "jakarta-gue-lo.p3",
+          "fr": "Kamu sudah makan, Dit?",
+          "en": "Have you eaten, Dit?",
+          "ask": "What does this Indonesian sentence mean? “Kamu sudah makan, Dit?”",
+          "ex": "Kamu sudah makan, Dit?",
+          "exEn": "Have you eaten, Dit?",
+          "options": [
+            "Did my teacher eat, Dit?",
+            "Are we going to buy lunch, Dit?",
+            "What time did the shop open, Dit?"
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "negative-pronouns-and-scope",
+      "level": "A2",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Tidak ada yang can introduce nobody or nothing according to the rest of the clause. Negative statements also use siapa-siapa and apa-apa. Sama sekali strengthens the negative. Position changes which part of the statement is being corrected.",
+        "commonMistake": "Bukan Rina yang menelepon corrects the caller's identity. Rina tidak menelepon denies the act of calling by Rina.",
+        "examples": [
+          {
+            "fr": "Tidak ada yang menjawab telepon.",
+            "en": "Nobody answers the phone.",
+            "note": "The following verb normally has a person as its subject."
+          },
+          {
+            "fr": "Saya tidak membawa apa-apa.",
+            "en": "I'm not bringing anything.",
+            "note": "Apa-apa follows the negative for things."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Dia tidak mengenal siapa-siapa di sini.",
+            "en": "She doesn't know anyone here.",
+            "note": "Siapa-siapa refers to people."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "negative-pronouns-and-scope.1",
+          "fr": "Tidak ada yang menjawab telepon.",
+          "en": "Nobody answers the phone.",
+          "note": "The following verb normally has a person as its subject.",
+          "ex": "Tidak ada yang menjawab telepon.",
+          "exEn": "Nobody answers the phone.",
+          "blank": "Tidak ada yang",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "negative-pronouns-and-scope.2",
+          "fr": "Saya tidak membawa apa-apa.",
+          "en": "I'm not bringing anything.",
+          "note": "Apa-apa follows the negative for things.",
+          "ex": "Saya tidak membawa apa-apa.",
+          "exEn": "I'm not bringing anything.",
+          "blank": "apa-apa",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "negative-pronouns-and-scope.3",
+          "fr": "Dia tidak mengenal siapa-siapa di sini.",
+          "en": "She doesn't know anyone here.",
+          "note": "Siapa-siapa refers to people.",
+          "ex": "Dia tidak mengenal siapa-siapa di sini.",
+          "exEn": "She doesn't know anyone here.",
+          "blank": "siapa-siapa",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "negative-pronouns-and-scope.4",
+          "fr": "Saya tidak lapar sama sekali.",
+          "en": "I'm not hungry at all.",
+          "note": "Sama sekali strengthens the denial.",
+          "ex": "Saya tidak lapar sama sekali.",
+          "exEn": "I'm not hungry at all.",
+          "blank": "sama sekali",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "negative-pronouns-and-scope.5",
+          "fr": "Bukan Rina yang mengambil buku itu.",
+          "en": "It wasn't Rina who took that book.",
+          "note": "The person's identity is corrected.",
+          "ex": "Bukan Rina yang mengambil buku itu.",
+          "exEn": "It wasn't Rina who took that book.",
+          "blank": "Bukan Rina",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "negative-pronouns-and-scope.6",
+          "fr": "Rina tidak mengambil buku itu.",
+          "en": "Rina didn't take that book.",
+          "note": "The action is denied.",
+          "ex": "Rina tidak mengambil buku itu.",
+          "exEn": "Rina didn't take that book.",
+          "blank": "tidak mengambil",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "negative-pronouns-and-scope.7",
+          "fr": "Di dalam kotak tidak ada apa-apa.",
+          "en": "There's nothing inside the box.",
+          "note": "The negative refers to contents.",
+          "ex": "Di dalam kotak tidak ada apa-apa.",
+          "exEn": "There's nothing inside the box.",
+          "blank": "apa-apa",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "negative-pronouns-and-scope.8",
+          "fr": "Mereka belum melihat siapa-siapa.",
+          "en": "They haven't seen anyone yet.",
+          "note": "Siapa-siapa is a person.",
+          "ex": "Mereka belum melihat siapa-siapa.",
+          "exEn": "They haven't seen anyone yet.",
+          "blank": "siapa-siapa",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "negative-pronouns-and-scope.9",
+          "fr": "Yang saya pesan bukan kopi, tapi teh.",
+          "en": "What I ordered was not coffee but tea.",
+          "note": "The correction is between two drinks.",
+          "ex": "Yang saya pesan bukan kopi, tapi teh.",
+          "exEn": "What I ordered was not coffee but tea.",
+          "blank": "bukan kopi",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "negative-pronouns-and-scope.10",
+          "fr": "Masalah itu tidak sulit sama sekali.",
+          "en": "The problem is not difficult at all.",
+          "note": "The adjective is negated.",
+          "ex": "Masalah itu tidak sulit sama sekali.",
+          "exEn": "The problem is not difficult at all.",
+          "blank": "tidak sulit",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "negative-pronouns-and-scope.p1",
+          "fr": "Pilih jawaban.",
+          "en": "Bukan Rani yang menelepon.",
+          "ask": "Which denies the caller's identity while allowing that someone else called?",
+          "ex": "Bukan Rani yang menelepon.",
+          "exEn": "It wasn't Rani who called.",
+          "options": [
+            "Rani belum punya telepon.",
+            "Telepon Rani rusak.",
+            "Rani sedang menelepon."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "negative-pronouns-and-scope.p2",
+          "fr": "Saya tidak membawa ___.",
+          "en": "apa-apa",
+          "ask": "Complete the Indonesian for “I'm not bringing anything.”: Saya tidak membawa ___.",
+          "ex": "Saya tidak membawa apa-apa.",
+          "exEn": "I'm not bringing anything.",
+          "options": [
+            "siapa-siapa",
+            "kapan saja",
+            "mana pun"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "negative-pronouns-and-scope.p3",
+          "fr": "Saya tidak lapar sama sekali.",
+          "en": "I'm not hungry at all.",
+          "ask": "What does this Indonesian sentence mean? “Saya tidak lapar sama sekali.”",
+          "ex": "Saya tidak lapar sama sekali.",
+          "exEn": "I'm not hungry at all.",
+          "options": [
+            "I'm only a little hungry.",
+            "I'm very hungry already.",
+            "I have not had anything to drink."
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "frequency-and-habit-words",
+      "level": "A2",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Frequency words tell you how often something happens. Selalu is always, sering often, kadang-kadang sometimes, jarang rarely and tidak pernah never. Setiap identifies each repeated period, while selama gives a duration.",
+        "commonMistake": "Selama dua jam means for two hours. Setiap dua jam means every two hours, which gives the interval between repetitions.",
+        "examples": [
+          {
+            "fr": "Saya selalu cek kunci sebelum pergi.",
+            "en": "I always check the key before leaving.",
+            "note": "The routine happens every time."
+          },
+          {
+            "fr": "Kami sering naik bus ke kantor.",
+            "en": "We often take the bus to work.",
+            "note": "Sering is frequent but allows exceptions."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Biasanya Rina sarapan di rumah.",
+            "en": "Rina usually has breakfast at home.",
+            "note": "Biasanya describes the usual pattern."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "frequency-and-habit-words.1",
+          "fr": "Saya selalu cek kunci sebelum pergi.",
+          "en": "I always check the key before leaving.",
+          "note": "The routine happens every time.",
+          "ex": "Saya selalu cek kunci sebelum pergi.",
+          "exEn": "I always check the key before leaving.",
+          "blank": "selalu",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "frequency-and-habit-words.2",
+          "fr": "Kami sering naik bus ke kantor.",
+          "en": "We often take the bus to work.",
+          "note": "Sering is frequent but allows exceptions.",
+          "ex": "Kami sering naik bus ke kantor.",
+          "exEn": "We often take the bus to work.",
+          "blank": "sering",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "frequency-and-habit-words.3",
+          "fr": "Biasanya Rina sarapan di rumah.",
+          "en": "Rina usually has breakfast at home.",
+          "note": "Biasanya describes the usual pattern.",
+          "ex": "Biasanya Rina sarapan di rumah.",
+          "exEn": "Rina usually has breakfast at home.",
+          "blank": "Biasanya",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "frequency-and-habit-words.4",
+          "fr": "Dia kadang-kadang datang lebih awal.",
+          "en": "She sometimes comes early.",
+          "note": "The frequency is occasional.",
+          "ex": "Dia kadang-kadang datang lebih awal.",
+          "exEn": "She sometimes comes early.",
+          "blank": "kadang-kadang",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "frequency-and-habit-words.5",
+          "fr": "Kakek jarang minum kopi malam-malam.",
+          "en": "Grandpa rarely drinks coffee late at night.",
+          "note": "Jarang means it does happen occasionally.",
+          "ex": "Kakek jarang minum kopi malam-malam.",
+          "exEn": "Grandpa rarely drinks coffee late at night.",
+          "blank": "jarang",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "frequency-and-habit-words.6",
+          "fr": "Saya tidak pernah bekerja hari Minggu.",
+          "en": "I never work on Sundays.",
+          "note": "The frequency is zero in this use.",
+          "ex": "Saya tidak pernah bekerja hari Minggu.",
+          "exEn": "I never work on Sundays.",
+          "blank": "tidak pernah",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "frequency-and-habit-words.7",
+          "fr": "Pasar itu buka setiap pagi.",
+          "en": "That market opens every morning.",
+          "note": "Setiap covers each morning.",
+          "ex": "Pasar itu buka setiap pagi.",
+          "exEn": "That market opens every morning.",
+          "blank": "setiap",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "frequency-and-habit-words.8",
+          "fr": "Kami belajar selama dua jam.",
+          "en": "We study for two hours.",
+          "note": "Selama gives the duration.",
+          "ex": "Kami belajar selama dua jam.",
+          "exEn": "We study for two hours.",
+          "blank": "selama",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "frequency-and-habit-words.9",
+          "fr": "Tiap dua jam saya beristirahat sebentar.",
+          "en": "Every two hours I take a short break.",
+          "note": "Tiap gives the interval.",
+          "ex": "Tiap dua jam saya beristirahat sebentar.",
+          "exEn": "Every two hours I take a short break.",
+          "blank": "dua jam",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "frequency-and-habit-words.10",
+          "fr": "Dia suka lupa membawa kunci.",
+          "en": "She tends to forget to bring her keys.",
+          "note": "Recognition only: contextual habitual suka need not mean enjoyment.",
+          "ex": "Dia suka lupa membawa kunci.",
+          "exEn": "She tends to forget to bring her keys.",
+          "blank": "suka",
+          "alts": [],
+          "testable": false
+        }
+      ],
+      "probes": [
+        {
+          "id": "frequency-and-habit-words.p1",
+          "fr": "Pilih jawaban.",
+          "en": "every two days",
+          "ask": "A class meets setiap dua hari. How often is that?",
+          "ex": "Kelas diadakan setiap dua hari.",
+          "exEn": "Class takes place every two days.",
+          "options": [
+            "for two days only",
+            "twice every day",
+            "only on the second of the month"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "frequency-and-habit-words.p2",
+          "fr": "Kami belajar ___ dua jam.",
+          "en": "selama",
+          "ask": "Complete the Indonesian for “We study for two hours.”: Kami belajar ___ dua jam.",
+          "ex": "Kami belajar selama dua jam.",
+          "exEn": "We study for two hours.",
+          "options": [
+            "setiap",
+            "tiap",
+            "sebelum"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "frequency-and-habit-words.p3",
+          "fr": "Pilih jawaban.",
+          "en": "tidak pernah",
+          "ask": "Compare jarang and tidak pernah. Which explicitly reports zero occurrences?",
+          "ex": "Saya tidak pernah ikut lomba itu.",
+          "exEn": "I never enter that competition.",
+          "options": [
+            "jarang",
+            "kadang-kadang",
+            "sering"
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "ordinals-fractions-and-approximates",
+      "level": "A2",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Pertama means first. Use ke- with a number after the noun for an ordinal such as hari kedua, and a hyphen before digits in ke-2. Setengah and seperempat express fractions. Puluhan and ratusan give approximate magnitudes.",
+        "commonMistake": "Dua hari is two days. Hari kedua is the second day. Order and form determine whether you are counting or giving a position.",
+        "examples": [
+          {
+            "fr": "Pada hari pertama, kami saling berkenalan.",
+            "en": "On the first day we got to know each other.",
+            "note": "Pertama identifies a position."
+          },
+          {
+            "fr": "Saya duduk di baris kedua.",
+            "en": "I sit in the second row.",
+            "note": "The ordinal follows baris."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Buka halaman ke-3 pada formulir itu.",
+            "en": "Open the third page of that form.",
+            "note": "Use a hyphen before the figure."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "ordinals-fractions-and-approximates.1",
+          "fr": "Pada hari pertama, kami saling berkenalan.",
+          "en": "On the first day we got to know each other.",
+          "note": "Pertama identifies a position.",
+          "ex": "Pada hari pertama, kami saling berkenalan.",
+          "exEn": "On the first day we got to know each other.",
+          "blank": "pertama",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ordinals-fractions-and-approximates.2",
+          "fr": "Saya duduk di baris kedua.",
+          "en": "I sit in the second row.",
+          "note": "The ordinal follows baris.",
+          "ex": "Saya duduk di baris kedua.",
+          "exEn": "I sit in the second row.",
+          "blank": "kedua",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ordinals-fractions-and-approximates.3",
+          "fr": "Buka halaman ke-3 pada formulir itu.",
+          "en": "Open the third page of that form.",
+          "note": "Use a hyphen before the figure.",
+          "ex": "Buka halaman ke-3 pada formulir itu.",
+          "exEn": "Open the third page of that form.",
+          "blank": "ke-3",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ordinals-fractions-and-approximates.4",
+          "fr": "Saya hanya makan setengah roti itu.",
+          "en": "I eat only half that loaf.",
+          "note": "Setengah is one half.",
+          "ex": "Saya hanya makan setengah roti itu.",
+          "exEn": "I eat only half that loaf.",
+          "blank": "setengah",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ordinals-fractions-and-approximates.5",
+          "fr": "Isi botol sampai seperempat bagiannya.",
+          "en": "Fill the bottle to a quarter of its capacity.",
+          "note": "Seperempat is one fourth.",
+          "ex": "Isi botol sampai seperempat bagiannya.",
+          "exEn": "Fill the bottle to a quarter of its capacity.",
+          "blank": "seperempat",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ordinals-fractions-and-approximates.6",
+          "fr": "Harga mangga ini dua puluh ribu per kilo.",
+          "en": "These mangoes cost twenty thousand per kilo.",
+          "note": "Per gives the unit for the price.",
+          "ex": "Harga mangga ini dua puluh ribu per kilo.",
+          "exEn": "These mangoes cost twenty thousand per kilo.",
+          "blank": "per",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ordinals-fractions-and-approximates.7",
+          "fr": "Puluhan orang menunggu di luar.",
+          "en": "Dozens of people are waiting outside.",
+          "note": "Puluhan gives an approximate size.",
+          "ex": "Puluhan orang menunggu di luar.",
+          "exEn": "Dozens of people are waiting outside.",
+          "blank": "Puluhan",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ordinals-fractions-and-approximates.8",
+          "fr": "Ada ratusan kursi di gedung itu.",
+          "en": "There are hundreds of chairs in that building.",
+          "note": "Ratusan is not an exact count.",
+          "ex": "Ada ratusan kursi di gedung itu.",
+          "exEn": "There are hundreds of chairs in that building.",
+          "blank": "ratusan",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ordinals-fractions-and-approximates.9",
+          "fr": "Dua tas ini bagus. Saya pilih kedua-duanya.",
+          "en": "Both these bags are good. I choose both.",
+          "note": "Kedua-duanya includes the complete pair.",
+          "ex": "Dua tas ini bagus. Saya pilih kedua-duanya.",
+          "exEn": "Both these bags are good. I choose both.",
+          "blank": "kedua-duanya",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ordinals-fractions-and-approximates.10",
+          "fr": "Tiga anak itu hadir. Ketiganya duduk di depan.",
+          "en": "The three children are present. All three sit in front.",
+          "note": "Ketiganya includes all three.",
+          "ex": "Tiga anak itu hadir. Ketiganya duduk di depan.",
+          "exEn": "The three children are present. All three sit in front.",
+          "blank": "Ketiganya",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "ordinals-fractions-and-approximates.p1",
+          "fr": "Pilih jawaban.",
+          "en": "lantai kedua",
+          "ask": "Which means the second floor, rather than two floors?",
+          "ex": "Kami bertemu di lantai kedua.",
+          "exEn": "We meet on the second floor.",
+          "options": [
+            "dua lantai",
+            "kedua lantai itu",
+            "lantai pertama"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "ordinals-fractions-and-approximates.p2",
+          "fr": "Pilih jawaban.",
+          "en": "one quarter",
+          "ask": "What fraction is seperempat?",
+          "ex": "Saya ambil seperempat bagian.",
+          "exEn": "I take one quarter.",
+          "options": [
+            "one half",
+            "three quarters",
+            "one tenth"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "ordinals-fractions-and-approximates.p3",
+          "fr": "Ada ratusan kursi di gedung itu.",
+          "en": "There are hundreds of chairs in that building.",
+          "ask": "What does this Indonesian sentence mean? “Ada ratusan kursi di gedung itu.”",
+          "ex": "Ada ratusan kursi di gedung itu.",
+          "exEn": "There are hundreds of chairs in that building.",
+          "options": [
+            "There are exactly one hundred chairs in that building.",
+            "There are ten chairs in the building.",
+            "They are removing chairs from the building."
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "verb-chains",
+      "level": "A2",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Two actions can follow one another without an equivalent of English to or and, especially with motion verbs and a purpose. In pergi beli roti the same person goes and buys the bread. Use a fuller clause if actors or intended timing would otherwise be unclear.",
+        "commonMistake": "In datang mengambil buku, datang sets the motion and mengambil gives the purpose. A second verb need not be a past or infinitive ending on the first.",
+        "examples": [
+          {
+            "fr": "Aku mau pergi beli roti.",
+            "en": "I want to go and buy bread.",
+            "note": "Two verbs describe a single plan."
+          },
+          {
+            "fr": "Dia datang mengambil buku pesanannya.",
+            "en": "She comes to collect the book she ordered.",
+            "note": "The second verb names the purpose."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Kami pulang makan di rumah.",
+            "en": "We go home to eat at home.",
+            "note": "The eating happens at home."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "verb-chains.1",
+          "fr": "Aku mau pergi beli roti.",
+          "en": "I want to go and buy bread.",
+          "note": "Two verbs describe a single plan.",
+          "ex": "Aku mau pergi beli roti.",
+          "exEn": "I want to go and buy bread.",
+          "blank": "pergi beli",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "verb-chains.2",
+          "fr": "Dia datang mengambil buku pesanannya.",
+          "en": "She comes to collect the book she ordered.",
+          "note": "The second verb names the purpose.",
+          "ex": "Dia datang mengambil buku pesanannya.",
+          "exEn": "She comes to collect the book she ordered.",
+          "blank": "datang mengambil",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "verb-chains.3",
+          "fr": "Kami pulang makan di rumah.",
+          "en": "We go home to eat at home.",
+          "note": "The eating happens at home.",
+          "ex": "Kami pulang makan di rumah.",
+          "exEn": "We go home to eat at home.",
+          "blank": "pulang makan",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "verb-chains.4",
+          "fr": "Ayo duduk makan bersama.",
+          "en": "Let's sit and eat together.",
+          "note": "Both actions share a subject.",
+          "ex": "Ayo duduk makan bersama.",
+          "exEn": "Let's sit and eat together.",
+          "blank": "duduk makan",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "verb-chains.5",
+          "fr": "Rina pergi mencari adiknya.",
+          "en": "Rina goes to look for her younger sibling.",
+          "note": "Mencari supplies the purpose.",
+          "ex": "Rina pergi mencari adiknya.",
+          "exEn": "Rina goes to look for her younger sibling.",
+          "blank": "pergi mencari",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "verb-chains.6",
+          "fr": "Saya mau keluar beli air.",
+          "en": "I want to go out to buy water.",
+          "note": "Beli follows the motion verb.",
+          "ex": "Saya mau keluar beli air.",
+          "exEn": "I want to go out to buy water.",
+          "blank": "keluar beli",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "verb-chains.7",
+          "fr": "Tadi dia datang membawa kabar baik.",
+          "en": "Earlier he came bringing good news.",
+          "note": "The carried news accompanies the arrival.",
+          "ex": "Tadi dia datang membawa kabar baik.",
+          "exEn": "Earlier he came bringing good news.",
+          "blank": "datang membawa",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "verb-chains.8",
+          "fr": "Tolong pergi panggil Pak Ali.",
+          "en": "Please go and call Mr Ali.",
+          "note": "The request gives two related actions.",
+          "ex": "Tolong pergi panggil Pak Ali.",
+          "exEn": "Please go and call Mr Ali.",
+          "blank": "pergi panggil",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "verb-chains.9",
+          "fr": "Mereka masuk melihat kamar itu.",
+          "en": "They go in to see that room.",
+          "note": "One group both enters and looks.",
+          "ex": "Mereka masuk melihat kamar itu.",
+          "exEn": "They go in to see that room.",
+          "blank": "masuk melihat",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "verb-chains.10",
+          "fr": "Kakak turun mengambil tasnya.",
+          "en": "My older sibling goes down to get the bag.",
+          "note": "The first verb provides the direction.",
+          "ex": "Kakak turun mengambil tasnya.",
+          "exEn": "My older sibling goes down to get the bag.",
+          "blank": "turun mengambil",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "verb-chains.p1",
+          "fr": "Pilih jawaban.",
+          "en": "to collect her umbrella",
+          "ask": "In Dia datang mengambil payungnya, why does she come?",
+          "ex": "Dia datang mengambil payungnya.",
+          "exEn": "She comes to collect her umbrella.",
+          "options": [
+            "to lend her coat",
+            "to wait for a friend",
+            "to ask someone to buy a bag"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "verb-chains.p2",
+          "fr": "Saya mau keluar beli air.",
+          "en": "I want to go out to buy water.",
+          "ask": "What does this Indonesian sentence mean? “Saya mau keluar beli air.”",
+          "ex": "Saya mau keluar beli air.",
+          "exEn": "I want to go out to buy water.",
+          "options": [
+            "I want to go outside to spill water.",
+            "I want to sell water indoors.",
+            "I bought water before coming home."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "verb-chains.p3",
+          "fr": "Pilih jawaban.",
+          "en": "Rina",
+          "ask": "In Rina pergi mencari adiknya, who both goes and searches?",
+          "ex": "Rina pergi mencari adiknya.",
+          "exEn": "Rina goes to look for her younger sibling.",
+          "options": [
+            "only her sibling",
+            "an unnamed driver",
+            "two different people"
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "holidays-and-calendar-vocab",
+      "level": "A2",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "Read a calendar by event and date. Lebaran, Natal, Nyepi, Waisak and Imlek name different holidays. Cuti bersama describes designated collective leave and THR is a holiday allowance. People differ in what they celebrate and how they spend a holiday.",
+        "commonMistake": "Some observances follow calendars whose dates move on the civil calendar. Use the actual year's notice before passing on a date or closure.",
+        "examples": [
+          {
+            "fr": "Keluarga kami berkumpul saat Lebaran.",
+            "en": "Our family gathers at Eid al-Fitr.",
+            "note": "Lebaran commonly refers to Eid al-Fitr."
+          },
+          {
+            "fr": "Teman saya merayakan Natal bersama keluarganya.",
+            "en": "My friend celebrates Christmas with family.",
+            "note": "Natal is Christmas."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Kalender mencantumkan Hari Raya Nyepi.",
+            "en": "The calendar lists the Day of Silence.",
+            "note": "Nyepi is a Hindu holy day observed especially in Bali."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "holidays-and-calendar-vocab.1",
+          "fr": "Keluarga kami berkumpul saat Lebaran.",
+          "en": "Our family gathers at Eid al-Fitr.",
+          "note": "Lebaran commonly refers to Eid al-Fitr.",
+          "ex": "Keluarga kami berkumpul saat Lebaran.",
+          "exEn": "Our family gathers at Eid al-Fitr.",
+          "blank": "Lebaran",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "holidays-and-calendar-vocab.2",
+          "fr": "Teman saya merayakan Natal bersama keluarganya.",
+          "en": "My friend celebrates Christmas with family.",
+          "note": "Natal is Christmas.",
+          "ex": "Teman saya merayakan Natal bersama keluarganya.",
+          "exEn": "My friend celebrates Christmas with family.",
+          "blank": "Natal",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "holidays-and-calendar-vocab.3",
+          "fr": "Kalender mencantumkan Hari Raya Nyepi.",
+          "en": "The calendar lists the Day of Silence.",
+          "note": "Nyepi is a Hindu holy day observed especially in Bali.",
+          "ex": "Kalender mencantumkan Hari Raya Nyepi.",
+          "exEn": "The calendar lists the Day of Silence.",
+          "blank": "Nyepi",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "holidays-and-calendar-vocab.4",
+          "fr": "Sekolah memasang pengumuman libur Waisak.",
+          "en": "The school posts a Vesak holiday notice.",
+          "note": "Waisak is a Buddhist observance.",
+          "ex": "Sekolah memasang pengumuman libur Waisak.",
+          "exEn": "The school posts a Vesak holiday notice.",
+          "blank": "Waisak",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "holidays-and-calendar-vocab.5",
+          "fr": "Mereka berkumpul untuk merayakan Imlek.",
+          "en": "They gather to celebrate Lunar New Year.",
+          "note": "Imlek is the holiday name in Indonesian.",
+          "ex": "Mereka berkumpul untuk merayakan Imlek.",
+          "exEn": "They gather to celebrate Lunar New Year.",
+          "blank": "Imlek",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "holidays-and-calendar-vocab.6",
+          "fr": "Dia menjalankan puasa pada bulan Ramadan.",
+          "en": "He is fasting during Ramadan.",
+          "note": "Puasa means fasting.",
+          "ex": "Dia menjalankan puasa pada bulan Ramadan.",
+          "exEn": "He is fasting during Ramadan.",
+          "blank": "puasa",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "holidays-and-calendar-vocab.7",
+          "fr": "Banyak orang mudik menjelang Lebaran.",
+          "en": "Many people travel to their hometowns before Eid.",
+          "note": "Mudik is a homecoming journey.",
+          "ex": "Banyak orang mudik menjelang Lebaran.",
+          "exEn": "Many people travel to their hometowns before Eid.",
+          "blank": "mudik",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "holidays-and-calendar-vocab.8",
+          "fr": "Kantor tutup karena cuti bersama.",
+          "en": "The office is closed for collective leave.",
+          "note": "The phrase tells you why the office is closed.",
+          "ex": "Kantor tutup karena cuti bersama.",
+          "exEn": "The office is closed for collective leave.",
+          "blank": "cuti bersama",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "holidays-and-calendar-vocab.9",
+          "fr": "Pekerja itu menerima THR sebelum hari raya.",
+          "en": "That worker receives a holiday allowance before the holiday.",
+          "note": "THR abbreviates tunjangan hari raya.",
+          "ex": "Pekerja itu menerima THR sebelum hari raya.",
+          "exEn": "That worker receives a holiday allowance before the holiday.",
+          "blank": "THR",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "holidays-and-calendar-vocab.10",
+          "fr": "Kami mengibarkan bendera pada Hari Kemerdekaan.",
+          "en": "We raise the flag on Independence Day.",
+          "note": "This is the name of a national commemoration.",
+          "ex": "Kami mengibarkan bendera pada Hari Kemerdekaan.",
+          "exEn": "We raise the flag on Independence Day.",
+          "blank": "Hari Kemerdekaan",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "holidays-and-calendar-vocab.p1",
+          "fr": "Pilih jawaban.",
+          "en": "the office is closed for collective leave",
+          "ask": "A notice says Kantor tutup karena cuti bersama. What practical information does it give?",
+          "ex": "Kantor tutup karena cuti bersama.",
+          "exEn": "The office is closed for collective leave.",
+          "options": [
+            "the office is hiring temporary staff",
+            "everyone must move home",
+            "the holiday allowance has doubled"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "holidays-and-calendar-vocab.p2",
+          "fr": "Pilih jawaban.",
+          "en": "mudik",
+          "ask": "Which word describes travelling home for a holiday visit?",
+          "ex": "Saya akan mudik bersama keluarga.",
+          "exEn": "I'll travel home with my family.",
+          "options": [
+            "puasa",
+            "rapat",
+            "cuti sakit"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "holidays-and-calendar-vocab.p3",
+          "fr": "Pekerja itu menerima THR sebelum hari raya.",
+          "en": "That worker receives a holiday allowance before the holiday.",
+          "ask": "What does this Indonesian sentence mean? “Pekerja itu menerima THR sebelum hari raya.”",
+          "ex": "Pekerja itu menerima THR sebelum hari raya.",
+          "exEn": "That worker receives a holiday allowance before the holiday.",
+          "options": [
+            "The worker books a pilgrimage before the holiday.",
+            "The worker loses a travel ticket.",
+            "The worker is told to work extra hours."
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "tahu-kenal-and-confusable-verbs",
+      "level": "A2",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "Use tahu for a fact or information and kenal for familiarity with a person. Pinjam or meminjam is borrow, while meminjamkan means lend. Membawa can describe carrying either toward or away from someone. Berangkat focuses on setting off.",
+        "commonMistake": "If you know a person's address, that information takes tahu. If you know the person herself, use kenal or mengenal.",
+        "examples": [
+          {
+            "fr": "Saya tahu alamat toko itu.",
+            "en": "I know that shop's address.",
+            "note": "An address is information."
+          },
+          {
+            "fr": "Saya kenal guru itu sejak dulu.",
+            "en": "I've known that teacher for a long time.",
+            "note": "The familiarity is with a person."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Boleh saya pinjam pena kamu?",
+            "en": "May I borrow your pen?",
+            "note": "The speaker receives the pen temporarily."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "tahu-kenal-and-confusable-verbs.1",
+          "fr": "Saya tahu alamat toko itu.",
+          "en": "I know that shop's address.",
+          "note": "An address is information.",
+          "ex": "Saya tahu alamat toko itu.",
+          "exEn": "I know that shop's address.",
+          "blank": "tahu",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "tahu-kenal-and-confusable-verbs.2",
+          "fr": "Saya kenal guru itu sejak dulu.",
+          "en": "I've known that teacher for a long time.",
+          "note": "The familiarity is with a person.",
+          "ex": "Saya kenal guru itu sejak dulu.",
+          "exEn": "I've known that teacher for a long time.",
+          "blank": "kenal",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "tahu-kenal-and-confusable-verbs.3",
+          "fr": "Boleh saya pinjam pena kamu?",
+          "en": "May I borrow your pen?",
+          "note": "The speaker receives the pen temporarily.",
+          "ex": "Boleh saya pinjam pena kamu?",
+          "exEn": "May I borrow your pen?",
+          "blank": "pinjam",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "tahu-kenal-and-confusable-verbs.4",
+          "fr": "Dita meminjamkan jaketnya kepada Rina.",
+          "en": "Dita lends her jacket to Rina.",
+          "note": "Dita gives it for temporary use.",
+          "ex": "Dita meminjamkan jaketnya kepada Rina.",
+          "exEn": "Dita lends her jacket to Rina.",
+          "blank": "meminjamkan",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "tahu-kenal-and-confusable-verbs.5",
+          "fr": "Aku membawa payung dari rumah.",
+          "en": "I bring an umbrella from home.",
+          "note": "Membawa describes carrying.",
+          "ex": "Aku membawa payung dari rumah.",
+          "exEn": "I bring an umbrella from home.",
+          "blank": "membawa",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "tahu-kenal-and-confusable-verbs.6",
+          "fr": "Kami berangkat tepat pukul enam.",
+          "en": "We set off at exactly six.",
+          "note": "The departure moment is central.",
+          "ex": "Kami berangkat tepat pukul enam.",
+          "exEn": "We set off at exactly six.",
+          "blank": "berangkat",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "tahu-kenal-and-confusable-verbs.7",
+          "fr": "Mereka pergi ke sekolah setelah makan.",
+          "en": "They go to school after eating.",
+          "note": "Pergi gives the movement away.",
+          "ex": "Mereka pergi ke sekolah setelah makan.",
+          "exEn": "They go to school after eating.",
+          "blank": "pergi",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "tahu-kenal-and-confusable-verbs.8",
+          "fr": "Dia tidak tahu kapan kelas mulai.",
+          "en": "He doesn't know when class starts.",
+          "note": "A fact about a time is missing.",
+          "ex": "Dia tidak tahu kapan kelas mulai.",
+          "exEn": "He doesn't know when class starts.",
+          "blank": "tahu",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "tahu-kenal-and-confusable-verbs.9",
+          "fr": "Nina sudah mengenal tetangga barunya.",
+          "en": "Nina is already acquainted with her new neighbour.",
+          "note": "Mengenal names familiarity.",
+          "ex": "Nina sudah mengenal tetangga barunya.",
+          "exEn": "Nina is already acquainted with her new neighbour.",
+          "blank": "mengenal",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "tahu-kenal-and-confusable-verbs.10",
+          "fr": "Saya meminjam buku dari teman.",
+          "en": "I borrow a book from a friend.",
+          "note": "Dari identifies the lender.",
+          "ex": "Saya meminjam buku dari teman.",
+          "exEn": "I borrow a book from a friend.",
+          "blank": "meminjam",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "tahu-kenal-and-confusable-verbs.p1",
+          "fr": "Saya ___ alamat toko itu.",
+          "en": "tahu",
+          "ask": "Complete the Indonesian for “I know that shop's address.”: Saya ___ alamat toko itu.",
+          "ex": "Saya tahu alamat toko itu.",
+          "exEn": "I know that shop's address.",
+          "options": [
+            "pinjam",
+            "berangkat",
+            "bawa"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "tahu-kenal-and-confusable-verbs.p2",
+          "fr": "Pilih jawaban.",
+          "en": "Ali",
+          "ask": "In Ali meminjamkan sepeda kepada Dita, who is lending the bicycle?",
+          "ex": "Ali meminjamkan sepeda kepada Dita.",
+          "exEn": "Ali lends Dita a bicycle.",
+          "options": [
+            "Dita",
+            "both of them rent it from a shop",
+            "a third person"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "tahu-kenal-and-confusable-verbs.p3",
+          "fr": "Pilih jawaban.",
+          "en": "berangkat",
+          "ask": "Which verb stresses departure at a specific time in Kami ___ pukul enam?",
+          "ex": "Kami berangkat pukul enam.",
+          "exEn": "We set off at six.",
+          "options": [
+            "tahu",
+            "mengenal",
+            "meminjamkan"
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "beliau-and-respectful-reference",
+      "level": "A2",
+      "category": "register",
+      "teaching": {
+        "rule": "Beliau can refer respectfully to an older or respected person. Bapak or Ibu followed by a name can also refer to or address someone according to context. Choose an ordinary pronoun for a close peer and attend to the social setting.",
+        "commonMistake": "Beliau refers to the person being spoken about. It is not the first-person form for the learner speaking about themself.",
+        "examples": [
+          {
+            "fr": "Ibu Rina mendirikan sekolah itu. Beliau masih mengajar.",
+            "en": "Ms Rina founded that school. She still teaches there.",
+            "note": "Beliau refers respectfully to Ms Rina."
+          },
+          {
+            "fr": "Pak Arif sudah tiba. Beliau menunggu di kantor.",
+            "en": "Mr Arif has arrived. He is waiting in the office.",
+            "note": "The second sentence refers back to him."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Menurut Ibu Sari, kelas mulai Jumat.",
+            "en": "According to Ms Sari, class starts Friday.",
+            "note": "A title and name identify the source."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "beliau-and-respectful-reference.1",
+          "fr": "Ibu Rina mendirikan sekolah itu. Beliau masih mengajar.",
+          "en": "Ms Rina founded that school. She still teaches there.",
+          "note": "Beliau refers respectfully to Ms Rina.",
+          "ex": "Ibu Rina mendirikan sekolah itu. Beliau masih mengajar.",
+          "exEn": "Ms Rina founded that school. She still teaches there.",
+          "blank": "Beliau",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "beliau-and-respectful-reference.2",
+          "fr": "Pak Arif sudah tiba. Beliau menunggu di kantor.",
+          "en": "Mr Arif has arrived. He is waiting in the office.",
+          "note": "The second sentence refers back to him.",
+          "ex": "Pak Arif sudah tiba. Beliau menunggu di kantor.",
+          "exEn": "Mr Arif has arrived. He is waiting in the office.",
+          "blank": "Beliau",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "beliau-and-respectful-reference.3",
+          "fr": "Menurut Ibu Sari, kelas mulai Jumat.",
+          "en": "According to Ms Sari, class starts Friday.",
+          "note": "A title and name identify the source.",
+          "ex": "Menurut Ibu Sari, kelas mulai Jumat.",
+          "exEn": "According to Ms Sari, class starts Friday.",
+          "blank": "Ibu Sari",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "beliau-and-respectful-reference.4",
+          "fr": "Semalam kami berbicara dengan Pak Dedi.",
+          "en": "Last night we spoke with Mr Dedi.",
+          "note": "The name is accompanied by a title.",
+          "ex": "Semalam kami berbicara dengan Pak Dedi.",
+          "exEn": "Last night we spoke with Mr Dedi.",
+          "blank": "Pak Dedi",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "beliau-and-respectful-reference.5",
+          "fr": "Apa Bapak mau duduk di sini?",
+          "en": "Would you like to sit here, sir?",
+          "note": "The title directly addresses the listener.",
+          "ex": "Apa Bapak mau duduk di sini?",
+          "exEn": "Would you like to sit here, sir?",
+          "blank": "Bapak",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "beliau-and-respectful-reference.6",
+          "fr": "Guru kami datang. Kami menyambut beliau di pintu.",
+          "en": "Our teacher arrives. We greet her at the door.",
+          "note": "Beliau can also be the object.",
+          "ex": "Guru kami datang. Kami menyambut beliau di pintu.",
+          "exEn": "Our teacher arrives. We greet her at the door.",
+          "blank": "beliau",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "beliau-and-respectful-reference.7",
+          "fr": "Kepala sekolah memberi sambutan. Beliau berterima kasih kepada para guru.",
+          "en": "The principal gives a welcome. She thanks the teachers.",
+          "note": "The title gives the reference.",
+          "ex": "Kepala sekolah memberi sambutan. Beliau berterima kasih kepada para guru.",
+          "exEn": "The principal gives a welcome. She thanks the teachers.",
+          "blank": "Beliau",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "beliau-and-respectful-reference.8",
+          "fr": "Dina teman sekelas saya. Dia duduk di depan.",
+          "en": "Dina is my classmate. She sits in front.",
+          "note": "Dia is ordinary for a peer here.",
+          "ex": "Dina teman sekelas saya. Dia duduk di depan.",
+          "exEn": "Dina is my classmate. She sits in front.",
+          "blank": "Dia",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "beliau-and-respectful-reference.9",
+          "fr": "Pak Rahman akan menjelaskan hasil rapat.",
+          "en": "Mr Rahman will explain the meeting results.",
+          "note": "The title plus name works in third person.",
+          "ex": "Pak Rahman akan menjelaskan hasil rapat.",
+          "exEn": "Mr Rahman will explain the meeting results.",
+          "blank": "Pak Rahman",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "beliau-and-respectful-reference.10",
+          "fr": "Kami berharap beliau bisa hadir kembali.",
+          "en": "We hope the respected guest can attend again.",
+          "note": "Context supplies the guest being discussed.",
+          "ex": "Kami berharap beliau bisa hadir kembali.",
+          "exEn": "We hope the respected guest can attend again.",
+          "blank": "beliau",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "beliau-and-respectful-reference.p1",
+          "fr": "Pilih jawaban.",
+          "en": "beliau",
+          "ask": "You are speaking respectfully about your retired teacher. Which third-person form best fits this register?",
+          "ex": "Beliau pernah mengajar saya.",
+          "exEn": "She used to teach me.",
+          "options": [
+            "gue",
+            "lo",
+            "aku"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "beliau-and-respectful-reference.p2",
+          "fr": "Pilih jawaban.",
+          "en": "Pak Hasan",
+          "ask": "Pak Hasan sudah tiba. Beliau sedang menunggu. Who is waiting?",
+          "ex": "Beliau sedang menunggu.",
+          "exEn": "He is waiting.",
+          "options": [
+            "the person speaking",
+            "both listeners",
+            "the teacher's child"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "beliau-and-respectful-reference.p3",
+          "fr": "Apa Bapak mau duduk di sini?",
+          "en": "Would you like to sit here, sir?",
+          "ask": "What does this Indonesian sentence mean? “Apa Bapak mau duduk di sini?”",
+          "ex": "Apa Bapak mau duduk di sini?",
+          "exEn": "Would you like to sit here, sir?",
+          "options": [
+            "Would she like to sit with her father?",
+            "Where does your father work?",
+            "Is this his own chair?"
+          ],
+          "mode": "recognition"
+        }
+      ]
     }
   ]
 }

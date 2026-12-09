@@ -2523,11 +2523,11 @@
         },
         {
           "id": "object-pronouns.10",
-          "fr": "Läraren hälsar på henne.",
-          "en": "The teacher greets her.",
+          "fr": "Läraren tackar henne.",
+          "en": "The teacher thanks her.",
           "note": "Use mig, dig, honom, henne, oss, er or dem when a person is the object of an action. In ordinary speech mig, dig and dem often sound like mej, dej and dom. Sig refers back to a third-person subject in a reflexive expression.",
-          "ex": "Läraren hälsar på henne.",
-          "exEn": "The teacher greets her.",
+          "ex": "Läraren tackar henne.",
+          "exEn": "The teacher thanks her.",
           "blank": "henne",
           "testable": true,
           "alts": []
@@ -2895,7 +2895,7 @@
           "note": "Swedish can mark an owner by adding -s. The next noun normally stays indefinite: Annas bok, the book belonging to Anna. If a name already ends in s, its possessive is commonly written without another s.",
           "ex": "Min väns hus är gult.",
           "exEn": "My friend's house is yellow.",
-          "blank": "Min",
+          "blank": "väns",
           "testable": true,
           "alts": []
         }
@@ -3857,7 +3857,7 @@
           "options": [
             "skol dörr",
             "dörrskol",
-            "skol-d-örr"
+            "skoladörr"
           ],
           "mode": "recognition",
           "ask": "en skola + en dörr — Which is the usual written compound for a school door?"
@@ -4053,17 +4053,17 @@
       "category": "grammar",
       "level": "A1",
       "teaching": {
-        "rule": "Gilla and tycka om both express liking. Vill ha expresses wanting to have something, while tycker att introduces an opinion. In a normal finite clause keep om after the verb or its object-free verb position.",
+        "rule": "Gilla and tycka om both express liking. Vill ha expresses wanting to have something, while tycker att introduces an opinion. The particle om stays with the expression. Compare jag tycker om te with tycker du om te?",
         "examples": [
           {
             "fr": "Jag gillar gröna äpplen.",
             "en": "I like green apples.",
-            "note": "Gilla and tycka om both express liking. Vill ha expresses wanting to have something, while tycker att introduces an opinion. In a normal finite clause keep om after the verb or its object-free verb position."
+            "note": "Gilla and tycka om both express liking. Vill ha expresses wanting to have something, while tycker att introduces an opinion. The particle om stays with the expression. Compare jag tycker om te with tycker du om te?"
           },
           {
             "fr": "Hon tycker om att sjunga.",
             "en": "She likes to sing.",
-            "note": "Gilla and tycka om both express liking. Vill ha expresses wanting to have something, while tycker att introduces an opinion. In a normal finite clause keep om after the verb or its object-free verb position."
+            "note": "Gilla and tycka om both express liking. Vill ha expresses wanting to have something, while tycker att introduces an opinion. The particle om stays with the expression. Compare jag tycker om te with tycker du om te?"
           }
         ],
         "contrast": [
@@ -4080,7 +4080,7 @@
           "id": "gilla-and-tycka-om.1",
           "fr": "Jag gillar gröna äpplen.",
           "en": "I like green apples.",
-          "note": "Gilla and tycka om both express liking. Vill ha expresses wanting to have something, while tycker att introduces an opinion. In a normal finite clause keep om after the verb or its object-free verb position.",
+          "note": "Gilla and tycka om both express liking. Vill ha expresses wanting to have something, while tycker att introduces an opinion. The particle om stays with the expression. Compare jag tycker om te with tycker du om te?",
           "ex": "Jag gillar gröna äpplen.",
           "exEn": "I like green apples.",
           "blank": "gillar",
@@ -4091,7 +4091,7 @@
           "id": "gilla-and-tycka-om.2",
           "fr": "Hon tycker om att sjunga.",
           "en": "She likes to sing.",
-          "note": "Gilla and tycka om both express liking. Vill ha expresses wanting to have something, while tycker att introduces an opinion. In a normal finite clause keep om after the verb or its object-free verb position.",
+          "note": "Gilla and tycka om both express liking. Vill ha expresses wanting to have something, while tycker att introduces an opinion. The particle om stays with the expression. Compare jag tycker om te with tycker du om te?",
           "ex": "Hon tycker om att sjunga.",
           "exEn": "She likes to sing.",
           "blank": "om",
@@ -4113,7 +4113,7 @@
           "id": "gilla-and-tycka-om.4",
           "fr": "Vi gillar vår nya lärare.",
           "en": "We like our new teacher.",
-          "note": "Gilla and tycka om both express liking. Vill ha expresses wanting to have something, while tycker att introduces an opinion. In a normal finite clause keep om after the verb or its object-free verb position.",
+          "note": "Gilla and tycka om both express liking. Vill ha expresses wanting to have something, while tycker att introduces an opinion. The particle om stays with the expression. Compare jag tycker om te with tycker du om te?",
           "ex": "Vi gillar vår nya lärare.",
           "exEn": "We like our new teacher.",
           "blank": "gillar",
@@ -4124,7 +4124,7 @@
           "id": "gilla-and-tycka-om.5",
           "fr": "Vad tycker du om boken?",
           "en": "What do you think of the book?",
-          "note": "Gilla and tycka om both express liking. Vill ha expresses wanting to have something, while tycker att introduces an opinion. In a normal finite clause keep om after the verb or its object-free verb position.",
+          "note": "Gilla and tycka om both express liking. Vill ha expresses wanting to have something, while tycker att introduces an opinion. The particle om stays with the expression. Compare jag tycker om te with tycker du om te?",
           "ex": "Vad tycker du om boken?",
           "exEn": "What do you think of the book?",
           "blank": "om",
@@ -4135,7 +4135,7 @@
           "id": "gilla-and-tycka-om.6",
           "fr": "Han tycker att filmen är rolig.",
           "en": "He thinks the film is funny.",
-          "note": "Gilla and tycka om both express liking. Vill ha expresses wanting to have something, while tycker att introduces an opinion. In a normal finite clause keep om after the verb or its object-free verb position.",
+          "note": "Gilla and tycka om both express liking. Vill ha expresses wanting to have something, while tycker att introduces an opinion. The particle om stays with the expression. Compare jag tycker om te with tycker du om te?",
           "ex": "Han tycker att filmen är rolig.",
           "exEn": "He thinks the film is funny.",
           "blank": "att",
@@ -4146,7 +4146,7 @@
           "id": "gilla-and-tycka-om.7",
           "fr": "De tycker om varm soppa.",
           "en": "They like hot soup.",
-          "note": "Gilla and tycka om both express liking. Vill ha expresses wanting to have something, while tycker att introduces an opinion. In a normal finite clause keep om after the verb or its object-free verb position.",
+          "note": "Gilla and tycka om both express liking. Vill ha expresses wanting to have something, while tycker att introduces an opinion. The particle om stays with the expression. Compare jag tycker om te with tycker du om te?",
           "ex": "De tycker om varm soppa.",
           "exEn": "They like hot soup.",
           "blank": "om",
@@ -4157,7 +4157,7 @@
           "id": "gilla-and-tycka-om.8",
           "fr": "Vill ni ha mer tid?",
           "en": "Do you want more time?",
-          "note": "Gilla and tycka om both express liking. Vill ha expresses wanting to have something, while tycker att introduces an opinion. In a normal finite clause keep om after the verb or its object-free verb position.",
+          "note": "Gilla and tycka om both express liking. Vill ha expresses wanting to have something, while tycker att introduces an opinion. The particle om stays with the expression. Compare jag tycker om te with tycker du om te?",
           "ex": "Vill ni ha mer tid?",
           "exEn": "Do you want more time?",
           "blank": "ha",
@@ -4168,7 +4168,7 @@
           "id": "gilla-and-tycka-om.9",
           "fr": "Min syster gillar att läsa.",
           "en": "My sister likes to read.",
-          "note": "Gilla and tycka om both express liking. Vill ha expresses wanting to have something, while tycker att introduces an opinion. In a normal finite clause keep om after the verb or its object-free verb position.",
+          "note": "Gilla and tycka om both express liking. Vill ha expresses wanting to have something, while tycker att introduces an opinion. The particle om stays with the expression. Compare jag tycker om te with tycker du om te?",
           "ex": "Min syster gillar att läsa.",
           "exEn": "My sister likes to read.",
           "blank": "gillar",
@@ -4179,7 +4179,7 @@
           "id": "gilla-and-tycka-om.10",
           "fr": "Jag tycker om dig.",
           "en": "I like you.",
-          "note": "Gilla and tycka om both express liking. Vill ha expresses wanting to have something, while tycker att introduces an opinion. In a normal finite clause keep om after the verb or its object-free verb position.",
+          "note": "Gilla and tycka om both express liking. Vill ha expresses wanting to have something, while tycker att introduces an opinion. The particle om stays with the expression. Compare jag tycker om te with tycker du om te?",
           "ex": "Jag tycker om dig.",
           "exEn": "I like you.",
           "blank": "om",
@@ -4345,7 +4345,7 @@
           "ex": "Jag har läst denna bok.",
           "exEn": "I have read this book.",
           "blank": "denna",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -4356,7 +4356,7 @@
           "ex": "Detta är mitt rum.",
           "exEn": "This is my room.",
           "blank": "Detta",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -4770,17 +4770,17 @@
         },
         {
           "id": "numbers-time.p3",
-          "fr": "Filmen börjar halv nio.",
-          "en": "8:30",
-          "ex": "Filmen börjar halv nio.",
-          "exEn": "The film starts at half past eight.",
+          "fr": "Tjugofyra kronor och femtio öre.",
+          "en": "24,50 kr",
+          "ex": "Priset är tjugofyra kronor och femtio öre.",
+          "exEn": "The price is twenty-four kronor and fifty öre.",
           "options": [
-            "9:30",
-            "8:45",
-            "9:15"
+            "42,50 kr",
+            "24,05 kr",
+            "25,40 kr"
           ],
           "mode": "recognition",
-          "ask": "Filmen börjar halv nio. — What starting time should you write down?"
+          "ask": "Tjugofyra kronor och femtio öre. — Which amount should you pay?"
         }
       ]
     },
@@ -6514,10 +6514,10 @@
         },
         {
           "id": "jobs-vocab.5",
-          "fr": "Hon är sjuksköterska på natten.",
+          "fr": "Hon arbetar som sjuksköterska på natten.",
           "en": "She works as a nurse at night.",
           "note": "Many Swedish job titles use the same noun for people of different genders. When saying someone's profession after är, a bare noun is common: hon är lärare. A longer description can take an article.",
-          "ex": "Hon är sjuksköterska på natten.",
+          "ex": "Hon arbetar som sjuksköterska på natten.",
           "exEn": "She works as a nurse at night.",
           "blank": "sjuksköterska",
           "testable": true,
@@ -6644,8 +6644,8 @@
         ],
         "contrast": [
           {
-            "fr": "Jag var där i måndags.",
-            "en": "I was there last Monday.",
+            "fr": "Jag kom hit i måndags.",
+            "en": "I came here last Monday.",
             "note": "I måndags locates an event in the past."
           }
         ],
@@ -6676,11 +6676,11 @@
         },
         {
           "id": "days-months-seasons.3",
-          "fr": "Jag var där i måndags.",
-          "en": "I was there last Monday.",
+          "fr": "Jag kom hit i måndags.",
+          "en": "I came here last Monday.",
           "note": "I måndags locates an event in the past.",
-          "ex": "Jag var där i måndags.",
-          "exEn": "I was there last Monday.",
+          "ex": "Jag kom hit i måndags.",
+          "exEn": "I came here last Monday.",
           "blank": "måndags",
           "testable": true,
           "alts": []
@@ -6782,8 +6782,8 @@
           "id": "days-months-seasons.p2",
           "fr": "Jag kom hit i måndags.",
           "en": "last Monday",
-          "ex": "Jag var där i måndags.",
-          "exEn": "I was there last Monday.",
+          "ex": "Jag kom hit i måndags.",
+          "exEn": "I came here last Monday.",
           "options": [
             "next Monday",
             "every Monday",
@@ -7357,6 +7357,3317 @@
           ],
           "mode": "recognition",
           "ask": "Hon tar en ___ med choklad. — Choose the short-vowel word for ice cream."
+        }
+      ]
+    },
+    {
+      "id": "nine-vowels",
+      "category": "pronunciation",
+      "level": "A1",
+      "teaching": {
+        "rule": "Swedish writes nine vowel letters: a, e, i, o, u, y, å, ä and ö. Several are rounded. Y and ö are front vowels; Swedish u is rounded and more central. Short e and ä commonly coincide in Central Standard Swedish. The letters alone do not establish actual pronunciation.",
+        "examples": [
+          {
+            "fr": "Vi bor i en liten by.",
+            "en": "We live in a small village.",
+            "note": "By has the rounded front vowel y."
+          },
+          {
+            "fr": "Hennes hus är gult.",
+            "en": "Her house is yellow.",
+            "note": "The long Swedish u is a rounded central vowel."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "En biograf ligger här.",
+            "en": "There is a cinema here.",
+            "note": "The initial i is unrounded, unlike y."
+          }
+        ],
+        "commonMistake": "Do not exchange y, u and i in writing because a distinction is hard to hear. By, bu and bi do not represent one interchangeable vowel."
+      },
+      "items": [
+        {
+          "id": "nine-vowels.1",
+          "fr": "Vi bor i en liten by.",
+          "en": "We live in a small village.",
+          "note": "By has the rounded front vowel y.",
+          "ex": "Vi bor i en liten by.",
+          "exEn": "We live in a small village.",
+          "blank": "by",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "nine-vowels.2",
+          "fr": "Hennes hus är gult.",
+          "en": "Her house is yellow.",
+          "note": "The long Swedish u is a rounded central vowel.",
+          "ex": "Hennes hus är gult.",
+          "exEn": "Her house is yellow.",
+          "blank": "hus",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "nine-vowels.3",
+          "fr": "En biograf ligger här.",
+          "en": "There is a cinema here.",
+          "note": "The initial i is unrounded, unlike y.",
+          "ex": "En biograf ligger här.",
+          "exEn": "There is a cinema here.",
+          "blank": "biograf",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "nine-vowels.4",
+          "fr": "Jag vill ha öl till maten.",
+          "en": "I would like beer with the meal.",
+          "note": "Swedish writes nine vowel letters: a, e, i, o, u, y, å, ä and ö. Several are rounded. Y and ö are front vowels; Swedish u is rounded and more central. Short e and ä commonly coincide in Central Standard Swedish. The letters alone do not establish actual pronunciation.",
+          "ex": "Jag vill ha öl till maten.",
+          "exEn": "I would like beer with the meal.",
+          "blank": "öl",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "nine-vowels.5",
+          "fr": "Där finns en ö i sjön.",
+          "en": "There is an island in the lake.",
+          "note": "Swedish writes nine vowel letters: a, e, i, o, u, y, å, ä and ö. Several are rounded. Y and ö are front vowels; Swedish u is rounded and more central. Short e and ä commonly coincide in Central Standard Swedish. The letters alone do not establish actual pronunciation.",
+          "ex": "Där finns en ö i sjön.",
+          "exEn": "There is an island in the lake.",
+          "blank": "ö",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "nine-vowels.6",
+          "fr": "Ett får betar där.",
+          "en": "A sheep grazes there.",
+          "note": "Swedish writes nine vowel letters: a, e, i, o, u, y, å, ä and ö. Several are rounded. Y and ö are front vowels; Swedish u is rounded and more central. Short e and ä commonly coincide in Central Standard Swedish. The letters alone do not establish actual pronunciation.",
+          "ex": "Ett får betar där.",
+          "exEn": "A sheep grazes there.",
+          "blank": "får",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "nine-vowels.7",
+          "fr": "Ät innan du går.",
+          "en": "Eat before you leave.",
+          "note": "Swedish writes nine vowel letters: a, e, i, o, u, y, å, ä and ö. Several are rounded. Y and ö are front vowels; Swedish u is rounded and more central. Short e and ä commonly coincide in Central Standard Swedish. The letters alone do not establish actual pronunciation.",
+          "ex": "Ät innan du går.",
+          "exEn": "Eat before you leave.",
+          "blank": "Ät",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "nine-vowels.8",
+          "fr": "Vi ser ljuset.",
+          "en": "We see the light.",
+          "note": "Swedish writes nine vowel letters: a, e, i, o, u, y, å, ä and ö. Several are rounded. Y and ö are front vowels; Swedish u is rounded and more central. Short e and ä commonly coincide in Central Standard Swedish. The letters alone do not establish actual pronunciation.",
+          "ex": "Vi ser ljuset.",
+          "exEn": "We see the light.",
+          "blank": "ser",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "nine-vowels.9",
+          "fr": "Min sko står i hallen.",
+          "en": "My shoe is in the hall.",
+          "note": "Written o can represent a sound unlike the English letter name o.",
+          "ex": "Min sko står i hallen.",
+          "exEn": "My shoe is in the hall.",
+          "blank": "sko",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "nine-vowels.10",
+          "fr": "Jag kan vänta en stund.",
+          "en": "I can wait a while.",
+          "note": "Swedish writes nine vowel letters: a, e, i, o, u, y, å, ä and ö. Several are rounded. Y and ö are front vowels; Swedish u is rounded and more central. Short e and ä commonly coincide in Central Standard Swedish. The letters alone do not establish actual pronunciation.",
+          "ex": "Jag kan vänta en stund.",
+          "exEn": "I can wait a while.",
+          "blank": "kan",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "nine-vowels.p1",
+          "fr": "hus",
+          "en": "a rounded, relatively central vowel",
+          "ex": "Hennes hus är gult.",
+          "exEn": "Her house is yellow.",
+          "options": [
+            "an unrounded i",
+            "a consonant like English w",
+            "two separate vowels with a pause"
+          ],
+          "mode": "recognition",
+          "ask": "hus — Which description fits the long stressed u in this word in the reference variety?"
+        },
+        {
+          "id": "nine-vowels.p2",
+          "fr": "ö / e",
+          "en": "ö",
+          "ex": "Där finns en ö i sjön.",
+          "exEn": "There is an island in the lake.",
+          "options": [
+            "e",
+            "i",
+            "a"
+          ],
+          "mode": "recognition",
+          "ask": "ö / e — Which letter represents the rounded front vowel in the word meaning island?"
+        },
+        {
+          "id": "nine-vowels.p3",
+          "fr": "en by",
+          "en": "i",
+          "ex": "Det är en ny by på kartan.",
+          "exEn": "There is a new village on the map.",
+          "options": [
+            "u",
+            "å",
+            "ö"
+          ],
+          "mode": "recognition",
+          "ask": "en by — Which letter could replace y to give bi, the word for a bee, with an unrounded vowel?"
+        }
+      ]
+    },
+    {
+      "id": "pitch-accent-1-and-2",
+      "category": "pronunciation",
+      "level": "A1",
+      "teaching": {
+        "rule": "In Central Standard Swedish, many words have one of two word melodies. Stress and word melody are related but distinct. Anden can be “the duck” or “the spirit”; the context and, in varieties with the contrast, the melody can distinguish them.",
+        "examples": [
+          {
+            "fr": "Anden simmar i dammen.",
+            "en": "The duck swims in the pond.",
+            "note": "The definite form of and, duck, has accent 1 in the reference variety."
+          },
+          {
+            "fr": "I sagan flyger anden genom väggen.",
+            "en": "In the fairy tale the spirit flies through the wall.",
+            "note": "The definite form of ande, spirit, has accent 2 in the reference variety."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Hon gillar tanken att dela huset.",
+            "en": "She likes the idea of sharing the house.",
+            "note": "Tanken can refer to a thought in this context."
+          }
+        ],
+        "commonMistake": "The printed form alone does not tell you which anden is meant. In much Finland Swedish this melody distinction is absent and other context carries the meaning."
+      },
+      "items": [
+        {
+          "id": "pitch-accent-1-and-2.1",
+          "fr": "Anden simmar i dammen.",
+          "en": "The duck swims in the pond.",
+          "note": "The definite form of and, duck, has accent 1 in the reference variety.",
+          "ex": "Anden simmar i dammen.",
+          "exEn": "The duck swims in the pond.",
+          "blank": "Anden",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "pitch-accent-1-and-2.2",
+          "fr": "I sagan flyger anden genom väggen.",
+          "en": "In the fairy tale the spirit flies through the wall.",
+          "note": "The definite form of ande, spirit, has accent 2 in the reference variety.",
+          "ex": "I sagan flyger anden genom väggen.",
+          "exEn": "In the fairy tale the spirit flies through the wall.",
+          "blank": "anden",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "pitch-accent-1-and-2.3",
+          "fr": "Hon gillar tanken att dela huset.",
+          "en": "She likes the idea of sharing the house.",
+          "note": "Tanken can refer to a thought in this context.",
+          "ex": "Hon gillar tanken att dela huset.",
+          "exEn": "She likes the idea of sharing the house.",
+          "blank": "tanken",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "pitch-accent-1-and-2.4",
+          "fr": "Fyll tanken innan vi kör.",
+          "en": "Fill the tank before we drive.",
+          "note": "In Central Standard Swedish, many words have one of two word melodies. Stress and word melody are related but distinct. Anden can be “the duck” or “the spirit”; the context and, in varieties with the contrast, the melody can distinguish them.",
+          "ex": "Fyll tanken innan vi kör.",
+          "exEn": "Fill the tank before we drive.",
+          "blank": "tanken",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "pitch-accent-1-and-2.5",
+          "fr": "Barnen ser tomten med en säck.",
+          "en": "The children see Santa carrying a sack.",
+          "note": "The context points to the figure called tomten.",
+          "ex": "Barnen ser tomten med en säck.",
+          "exEn": "The children see Santa carrying a sack.",
+          "blank": "tomten",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "pitch-accent-1-and-2.6",
+          "fr": "Vi ska bygga på tomten vid sjön.",
+          "en": "We are going to build on the plot by the lake.",
+          "note": "In Central Standard Swedish, many words have one of two word melodies. Stress and word melody are related but distinct. Anden can be “the duck” or “the spirit”; the context and, in varieties with the contrast, the melody can distinguish them.",
+          "ex": "Vi ska bygga på tomten vid sjön.",
+          "exEn": "We are going to build on the plot by the lake.",
+          "blank": "tomten",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "pitch-accent-1-and-2.7",
+          "fr": "En flicka vinkar till oss.",
+          "en": "A girl waves to us.",
+          "note": "Flicka exemplifies accent 2.",
+          "ex": "En flicka vinkar till oss.",
+          "exEn": "A girl waves to us.",
+          "blank": "flicka",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "pitch-accent-1-and-2.8",
+          "fr": "En pojke går förbi.",
+          "en": "A boy walks past.",
+          "note": "Pojke is another accent 2 word.",
+          "ex": "En pojke går förbi.",
+          "exEn": "A boy walks past.",
+          "blank": "pojke",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "pitch-accent-1-and-2.9",
+          "fr": "Min cykel är grön.",
+          "en": "My bicycle is green.",
+          "note": "Cykel illustrates an accent 1 word.",
+          "ex": "Min cykel är grön.",
+          "exEn": "My bicycle is green.",
+          "blank": "cykel",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "pitch-accent-1-and-2.10",
+          "fr": "Vi pratar om bilen.",
+          "en": "We are talking about the car.",
+          "note": "A singular monosyllabic base bil keeps accent 1 in bilen.",
+          "ex": "Vi pratar om bilen.",
+          "exEn": "We are talking about the car.",
+          "blank": "bilen",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "pitch-accent-1-and-2.p1",
+          "fr": "I sagan flyger anden genom väggen.",
+          "en": "the spirit",
+          "ex": "I sagan flyger anden genom väggen.",
+          "exEn": "In the fairy tale the spirit flies through the wall.",
+          "options": [
+            "the duck",
+            "the water",
+            "the wall"
+          ],
+          "mode": "recognition",
+          "ask": "I sagan flyger anden genom väggen. — Which meaning fits this story?"
+        },
+        {
+          "id": "pitch-accent-1-and-2.p2",
+          "fr": "Fyll tanken innan vi kör.",
+          "en": "the vehicle's tank",
+          "ex": "Fyll tanken innan vi kör.",
+          "exEn": "Fill the tank before we drive.",
+          "options": [
+            "an idea",
+            "a drawing",
+            "the drive itself"
+          ],
+          "mode": "recognition",
+          "ask": "Fyll tanken innan vi kör. — Which sense of tanken makes sense?"
+        },
+        {
+          "id": "pitch-accent-1-and-2.p3",
+          "fr": "Jag matar anden vid vattnet.",
+          "en": "accent 1, from and",
+          "ex": "Jag matar anden vid vattnet.",
+          "exEn": "I feed the duck by the water.",
+          "options": [
+            "accent 2, from ande",
+            "both meanings must have accent 2",
+            "the noun has no stressed syllable"
+          ],
+          "mode": "recognition",
+          "ask": "Jag matar anden vid vattnet. — For the word meaning “the duck”, which reference word accent is expected?"
+        }
+      ]
+    },
+    {
+      "id": "sj-and-tj-sounds",
+      "category": "pronunciation",
+      "level": "A1",
+      "teaching": {
+        "rule": "In the reference variety, the sj and tj sounds are distinct. Sj can be written sj, skj or stj, and tj can be written tj or kj. Sk and k can represent these sounds before front vowels. The exact way sj sounds varies by speaker and region.",
+        "examples": [
+          {
+            "fr": "Vi badar i en sjö.",
+            "en": "We swim in a lake.",
+            "note": "Sjö begins with the sj sound."
+          },
+          {
+            "fr": "Hon köper en kjol.",
+            "en": "She buys a skirt.",
+            "note": "Kj in kjol represents the tj sound."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Jag har tjugo kronor kvar.",
+            "en": "I have twenty kronor left.",
+            "note": "The beginning sounds like that of kjol in the reference variety."
+          }
+        ],
+        "commonMistake": "The same sound can have several spellings. Tjugo and kjol start with the tj sound although the letters differ. A written quiz cannot verify what a learner actually produces."
+      },
+      "items": [
+        {
+          "id": "sj-and-tj-sounds.1",
+          "fr": "Vi badar i en sjö.",
+          "en": "We swim in a lake.",
+          "note": "Sjö begins with the sj sound.",
+          "ex": "Vi badar i en sjö.",
+          "exEn": "We swim in a lake.",
+          "blank": "sjö",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "sj-and-tj-sounds.2",
+          "fr": "Hon köper en kjol.",
+          "en": "She buys a skirt.",
+          "note": "Kj in kjol represents the tj sound.",
+          "ex": "Hon köper en kjol.",
+          "exEn": "She buys a skirt.",
+          "blank": "kjol",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "sj-and-tj-sounds.3",
+          "fr": "Jag har tjugo kronor kvar.",
+          "en": "I have twenty kronor left.",
+          "note": "The beginning sounds like that of kjol in the reference variety.",
+          "ex": "Jag har tjugo kronor kvar.",
+          "exEn": "I have twenty kronor left.",
+          "blank": "tjugo",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "sj-and-tj-sounds.4",
+          "fr": "Himlen har en klar stjärna.",
+          "en": "There is a bright star in the sky.",
+          "note": "In the reference variety, the sj and tj sounds are distinct. Sj can be written sj, skj or stj, and tj can be written tj or kj. Sk and k can represent these sounds before front vowels. The exact way sj sounds varies by speaker and region.",
+          "ex": "Himlen har en klar stjärna.",
+          "exEn": "There is a bright star in the sky.",
+          "blank": "stjärna",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "sj-and-tj-sounds.5",
+          "fr": "Han bär en blå skjorta.",
+          "en": "He wears a blue shirt.",
+          "note": "In the reference variety, the sj and tj sounds are distinct. Sj can be written sj, skj or stj, and tj can be written tj or kj. Sk and k can represent these sounds before front vowels. The exact way sj sounds varies by speaker and region.",
+          "ex": "Han bär en blå skjorta.",
+          "exEn": "He wears a blue shirt.",
+          "blank": "skjorta",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "sj-and-tj-sounds.6",
+          "fr": "Jag behöver en sked.",
+          "en": "I need a spoon.",
+          "note": "In the reference variety, the sj and tj sounds are distinct. Sj can be written sj, skj or stj, and tj can be written tj or kj. Sk and k can represent these sounds before front vowels. The exact way sj sounds varies by speaker and region.",
+          "ex": "Jag behöver en sked.",
+          "exEn": "I need a spoon.",
+          "blank": "sked",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "sj-and-tj-sounds.7",
+          "fr": "Mitt kök är litet.",
+          "en": "My kitchen is small.",
+          "note": "In the reference variety, the sj and tj sounds are distinct. Sj can be written sj, skj or stj, and tj can be written tj or kj. Sk and k can represent these sounds before front vowels. The exact way sj sounds varies by speaker and region.",
+          "ex": "Mitt kök är litet.",
+          "exEn": "My kitchen is small.",
+          "blank": "kök",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "sj-and-tj-sounds.8",
+          "fr": "Vi är sju i laget.",
+          "en": "There are seven of us on the team.",
+          "note": "In the reference variety, the sj and tj sounds are distinct. Sj can be written sj, skj or stj, and tj can be written tj or kj. Sk and k can represent these sounds before front vowels. The exact way sj sounds varies by speaker and region.",
+          "ex": "Vi är sju i laget.",
+          "exEn": "There are seven of us on the team.",
+          "blank": "sju",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "sj-and-tj-sounds.9",
+          "fr": "Min kind är kall.",
+          "en": "My cheek is cold.",
+          "note": "In the reference variety, the sj and tj sounds are distinct. Sj can be written sj, skj or stj, and tj can be written tj or kj. Sk and k can represent these sounds before front vowels. The exact way sj sounds varies by speaker and region.",
+          "ex": "Min kind är kall.",
+          "exEn": "My cheek is cold.",
+          "blank": "kind",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "sj-and-tj-sounds.10",
+          "fr": "När börjar vår lektion?",
+          "en": "When does our lesson begin?",
+          "note": "In the reference variety, the sj and tj sounds are distinct. Sj can be written sj, skj or stj, and tj can be written tj or kj. Sk and k can represent these sounds before front vowels. The exact way sj sounds varies by speaker and region.",
+          "ex": "När börjar vår lektion?",
+          "exEn": "When does our lesson begin?",
+          "blank": "lektion",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "sj-and-tj-sounds.p1",
+          "fr": "kjol",
+          "en": "tjugo",
+          "ex": "Hon köper en kjol.",
+          "exEn": "She buys a skirt.",
+          "options": [
+            "sjö",
+            "sko",
+            "sol"
+          ],
+          "mode": "recognition",
+          "ask": "kjol — Which word shares the initial tj sound in the reference variety?"
+        },
+        {
+          "id": "sj-and-tj-sounds.p2",
+          "fr": "skjorta",
+          "en": "stj in stjärna",
+          "ex": "Han bär en blå skjorta.",
+          "exEn": "He wears a blue shirt.",
+          "options": [
+            "tj in tjugo",
+            "k in katt",
+            "j in jag"
+          ],
+          "mode": "recognition",
+          "ask": "skjorta — Which other spelling normally represents its initial sound?"
+        },
+        {
+          "id": "sj-and-tj-sounds.p3",
+          "fr": "tjock",
+          "en": "kind",
+          "ex": "Skär brödet i en tjock skiva.",
+          "exEn": "Cut the bread into a thick slice.",
+          "options": [
+            "sjö",
+            "sked",
+            "kaka"
+          ],
+          "mode": "recognition",
+          "ask": "tjock — Which word begins with the same reference consonant?"
+        }
+      ]
+    },
+    {
+      "id": "soft-k-g-sk",
+      "category": "pronunciation",
+      "level": "A1",
+      "teaching": {
+        "rule": "Before a stressed front vowel, k, g and sk often have soft sounds, as in kind, ge and sked. In words such as katt, gata and sko their sounds are hard. Some loanwords depart from the common pattern.",
+        "examples": [
+          {
+            "fr": "Hon vill ge mig tid.",
+            "en": "She wants to give me time.",
+            "note": "Ge begins with a j-like sound."
+          },
+          {
+            "fr": "Min gata är lugn.",
+            "en": "My street is quiet.",
+            "note": "Gata begins with hard g."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "De sjunger i en kör.",
+            "en": "They sing in a choir.",
+            "note": "The noun kör has hard k, unlike the ordinary verb meaning drives."
+          }
+        ],
+        "commonMistake": "Check the whole word. A hard k in kör, meaning a choir, contrasts with soft k in kör, meaning drives. Context also identifies the sense."
+      },
+      "items": [
+        {
+          "id": "soft-k-g-sk.1",
+          "fr": "Hon vill ge mig tid.",
+          "en": "She wants to give me time.",
+          "note": "Ge begins with a j-like sound.",
+          "ex": "Hon vill ge mig tid.",
+          "exEn": "She wants to give me time.",
+          "blank": "ge",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "soft-k-g-sk.2",
+          "fr": "Min gata är lugn.",
+          "en": "My street is quiet.",
+          "note": "Gata begins with hard g.",
+          "ex": "Min gata är lugn.",
+          "exEn": "My street is quiet.",
+          "blank": "gata",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "soft-k-g-sk.3",
+          "fr": "De sjunger i en kör.",
+          "en": "They sing in a choir.",
+          "note": "The noun kör has hard k, unlike the ordinary verb meaning drives.",
+          "ex": "De sjunger i en kör.",
+          "exEn": "They sing in a choir.",
+          "blank": "kör",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "soft-k-g-sk.4",
+          "fr": "Min vän kör en stor buss.",
+          "en": "My friend drives a large bus.",
+          "note": "Before a stressed front vowel, k, g and sk often have soft sounds, as in kind, ge and sked. In words such as katt, gata and sko their sounds are hard. Some loanwords depart from the common pattern.",
+          "ex": "Min vän kör en stor buss.",
+          "exEn": "My friend drives a large bus.",
+          "blank": "kör",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "soft-k-g-sk.5",
+          "fr": "Jag fryser om min kind.",
+          "en": "My cheek feels cold.",
+          "note": "Before a stressed front vowel, k, g and sk often have soft sounds, as in kind, ge and sked. In words such as katt, gata and sko their sounds are hard. Some loanwords depart from the common pattern.",
+          "ex": "Jag fryser om min kind.",
+          "exEn": "My cheek feels cold.",
+          "blank": "kind",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "soft-k-g-sk.6",
+          "fr": "Jag ser en svart katt.",
+          "en": "I see a black cat.",
+          "note": "Before a stressed front vowel, k, g and sk often have soft sounds, as in kind, ge and sked. In words such as katt, gata and sko their sounds are hard. Some loanwords depart from the common pattern.",
+          "ex": "Jag ser en svart katt.",
+          "exEn": "I see a black cat.",
+          "blank": "katt",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "soft-k-g-sk.7",
+          "fr": "Ge mig en liten sked.",
+          "en": "Give me a small spoon.",
+          "note": "Before a stressed front vowel, k, g and sk often have soft sounds, as in kind, ge and sked. In words such as katt, gata and sko their sounds are hard. Some loanwords depart from the common pattern.",
+          "ex": "Ge mig en liten sked.",
+          "exEn": "Give me a small spoon.",
+          "blank": "sked",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "soft-k-g-sk.8",
+          "fr": "Han har en ny sko.",
+          "en": "He has a new shoe.",
+          "note": "Before a stressed front vowel, k, g and sk often have soft sounds, as in kind, ge and sked. In words such as katt, gata and sko their sounds are hard. Some loanwords depart from the common pattern.",
+          "ex": "Han har en ny sko.",
+          "exEn": "He has a new shoe.",
+          "blank": "sko",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "soft-k-g-sk.9",
+          "fr": "Vi tar emot en gäst.",
+          "en": "We welcome a guest.",
+          "note": "Before a stressed front vowel, k, g and sk often have soft sounds, as in kind, ge and sked. In words such as katt, gata and sko their sounds are hard. Some loanwords depart from the common pattern.",
+          "ex": "Vi tar emot en gäst.",
+          "exEn": "We welcome a guest.",
+          "blank": "gäst",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "soft-k-g-sk.10",
+          "fr": "Hon bor vid en skog.",
+          "en": "She lives by a forest.",
+          "note": "Before a stressed front vowel, k, g and sk often have soft sounds, as in kind, ge and sked. In words such as katt, gata and sko their sounds are hard. Some loanwords depart from the common pattern.",
+          "ex": "Hon bor vid en skog.",
+          "exEn": "She lives by a forest.",
+          "blank": "skog",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "soft-k-g-sk.p1",
+          "fr": "gata / ge",
+          "en": "gata",
+          "ex": "Min gata är lugn.",
+          "exEn": "My street is quiet.",
+          "options": [
+            "ge",
+            "båda",
+            "inget av dem"
+          ],
+          "mode": "recognition",
+          "ask": "gata / ge — Which word starts with a hard g?"
+        },
+        {
+          "id": "soft-k-g-sk.p2",
+          "fr": "Vi sjunger i en kör.",
+          "en": "katt",
+          "ex": "De sjunger i en kör.",
+          "exEn": "They sing in a choir.",
+          "options": [
+            "kind",
+            "kök",
+            "känna"
+          ],
+          "mode": "recognition",
+          "ask": "Vi sjunger i en kör. — Which word has the same kind of initial hard k as the noun kör?"
+        },
+        {
+          "id": "soft-k-g-sk.p3",
+          "fr": "karta / kind",
+          "en": "kind",
+          "ex": "Jag har en karta över ön.",
+          "exEn": "I have a map of the island.",
+          "options": [
+            "karta",
+            "båda",
+            "inget av dem"
+          ],
+          "mode": "recognition",
+          "ask": "karta / kind — Which has a soft initial k in the reference reading?"
+        }
+      ]
+    },
+    {
+      "id": "retroflex-clusters",
+      "category": "pronunciation",
+      "level": "A1",
+      "teaching": {
+        "rule": "In many central Swedish pronunciations, r followed by t, d, n, s or l can fuse into a consonant produced farther back. This can happen inside a word or across a boundary. Southern and Finland Swedish varieties may keep the parts separate.",
+        "examples": [
+          {
+            "fr": "Det står barn på gården.",
+            "en": "There are children in the yard.",
+            "note": "Written rn can be realised as one retroflex nasal."
+          },
+          {
+            "fr": "Min fart är låg.",
+            "en": "My speed is low.",
+            "note": "Rt can fuse into a retroflex stop."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Han går för sent till skolan.",
+            "en": "He goes to school too late.",
+            "note": "Here r and s can meet across a word boundary."
+          }
+        ],
+        "commonMistake": "Do not change the spelling or mark a regional pronunciation wrong merely because the parts do not fuse. Read the two written letters in their word context."
+      },
+      "items": [
+        {
+          "id": "retroflex-clusters.1",
+          "fr": "Det står barn på gården.",
+          "en": "There are children in the yard.",
+          "note": "Written rn can be realised as one retroflex nasal.",
+          "ex": "Det står barn på gården.",
+          "exEn": "There are children in the yard.",
+          "blank": "barn",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "retroflex-clusters.2",
+          "fr": "Min fart är låg.",
+          "en": "My speed is low.",
+          "note": "Rt can fuse into a retroflex stop.",
+          "ex": "Min fart är låg.",
+          "exEn": "My speed is low.",
+          "blank": "fart",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "retroflex-clusters.3",
+          "fr": "Han går för sent till skolan.",
+          "en": "He goes to school too late.",
+          "note": "Here r and s can meet across a word boundary.",
+          "ex": "Han går för sent till skolan.",
+          "exEn": "He goes to school too late.",
+          "blank": "för sent",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "retroflex-clusters.4",
+          "fr": "Ljuset är hårt mot ögonen.",
+          "en": "The light is harsh on the eyes.",
+          "note": "In many central Swedish pronunciations, r followed by t, d, n, s or l can fuse into a consonant produced farther back. This can happen inside a word or across a boundary. Southern and Finland Swedish varieties may keep the parts separate.",
+          "ex": "Ljuset är hårt mot ögonen.",
+          "exEn": "The light is harsh on the eyes.",
+          "blank": "hårt",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "retroflex-clusters.5",
+          "fr": "Vi bor i norr.",
+          "en": "We live in the north.",
+          "note": "There is no following t, d, n, s or l in this isolated word.",
+          "ex": "Vi bor i norr.",
+          "exEn": "We live in the north.",
+          "blank": "norr",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "retroflex-clusters.6",
+          "fr": "Min skjorta ligger på stolen.",
+          "en": "My shirt lies on the chair.",
+          "note": "In many central Swedish pronunciations, r followed by t, d, n, s or l can fuse into a consonant produced farther back. This can happen inside a word or across a boundary. Southern and Finland Swedish varieties may keep the parts separate.",
+          "ex": "Min skjorta ligger på stolen.",
+          "exEn": "My shirt lies on the chair.",
+          "blank": "skjorta",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "retroflex-clusters.7",
+          "fr": "Det är ett svenskt ord.",
+          "en": "It is a Swedish word.",
+          "note": "The spelling rd is relevant here.",
+          "ex": "Det är ett svenskt ord.",
+          "exEn": "It is a Swedish word.",
+          "blank": "ord",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "retroflex-clusters.8",
+          "fr": "Är dörren farlig att öppna?",
+          "en": "Is the door dangerous to open?",
+          "note": "The sequence rl can fuse.",
+          "ex": "Är dörren farlig att öppna?",
+          "exEn": "Is the door dangerous to open?",
+          "blank": "farlig",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "retroflex-clusters.9",
+          "fr": "Jag kommer snart tillbaka.",
+          "en": "I will be back soon.",
+          "note": "In many central Swedish pronunciations, r followed by t, d, n, s or l can fuse into a consonant produced farther back. This can happen inside a word or across a boundary. Southern and Finland Swedish varieties may keep the parts separate.",
+          "ex": "Jag kommer snart tillbaka.",
+          "exEn": "I will be back soon.",
+          "blank": "snart",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "retroflex-clusters.10",
+          "fr": "Maten har en sur smak.",
+          "en": "The food has a sour taste.",
+          "note": "R and s can meet across the words.",
+          "ex": "Maten har en sur smak.",
+          "exEn": "The food has a sour taste.",
+          "blank": "sur",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "retroflex-clusters.p1",
+          "fr": "barn",
+          "en": "rn",
+          "ex": "Det står barn på gården.",
+          "exEn": "There are children in the yard.",
+          "options": [
+            "ba",
+            "ar",
+            "an"
+          ],
+          "mode": "recognition",
+          "ask": "barn — Which written sequence can fuse into a retroflex nasal?"
+        },
+        {
+          "id": "retroflex-clusters.p2",
+          "fr": "för sent",
+          "en": "r followed by s",
+          "ex": "Han går för sent till skolan.",
+          "exEn": "He goes to school too late.",
+          "options": [
+            "s followed by r",
+            "r followed by t",
+            "f followed by s"
+          ],
+          "mode": "recognition",
+          "ask": "för sent — Which sounds meet across the boundary?"
+        },
+        {
+          "id": "retroflex-clusters.p3",
+          "fr": "bord",
+          "en": "They can be using different accepted regional pronunciations.",
+          "ex": "Vi har ett bord till.",
+          "exEn": "We have one more table.",
+          "options": [
+            "They must mean different objects.",
+            "The second speaker must write bort.",
+            "The plural must change."
+          ],
+          "mode": "recognition",
+          "ask": "bord — One speaker fuses rd and another keeps the sounds more separate. What can follow from this alone?"
+        }
+      ]
+    },
+    {
+      "id": "word-stress",
+      "category": "pronunciation",
+      "level": "A1",
+      "teaching": {
+        "rule": "Many native Swedish words have stress on their first syllable. Borrowed endings such as -tion and -ist often carry stress, and verbs ending in -era often stress the e. Listen to the particular word, because a spelling pattern is only a guide.",
+        "examples": [
+          {
+            "fr": "Min mamma är hemma.",
+            "en": "My mother is at home.",
+            "note": "Mamma has stress on the first syllable."
+          },
+          {
+            "fr": "Vi ses på vår station.",
+            "en": "We will meet at our station.",
+            "note": "Station has stress on the final syllable."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Hon är pianist.",
+            "en": "She is a pianist.",
+            "note": "The final -ist is stressed."
+          }
+        ],
+        "commonMistake": "Do not confuse the syllable that is strongest with which pitch accent a word has. A printed stress question is a preparation for listening, not recorded speech evidence."
+      },
+      "items": [
+        {
+          "id": "word-stress.1",
+          "fr": "Min mamma är hemma.",
+          "en": "My mother is at home.",
+          "note": "Mamma has stress on the first syllable.",
+          "ex": "Min mamma är hemma.",
+          "exEn": "My mother is at home.",
+          "blank": "mamma",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "word-stress.2",
+          "fr": "Vi ses på vår station.",
+          "en": "We will meet at our station.",
+          "note": "Station has stress on the final syllable.",
+          "ex": "Vi ses på vår station.",
+          "exEn": "We will meet at our station.",
+          "blank": "station",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "word-stress.3",
+          "fr": "Hon är pianist.",
+          "en": "She is a pianist.",
+          "note": "The final -ist is stressed.",
+          "ex": "Hon är pianist.",
+          "exEn": "She is a pianist.",
+          "blank": "pianist",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "word-stress.4",
+          "fr": "Jag vill studera svenska.",
+          "en": "I want to study Swedish.",
+          "note": "The e in -era is stressed.",
+          "ex": "Jag vill studera svenska.",
+          "exEn": "I want to study Swedish.",
+          "blank": "studera",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "word-stress.5",
+          "fr": "Ett litet äpple faller.",
+          "en": "A little apple falls.",
+          "note": "The first syllable is stressed.",
+          "ex": "Ett litet äpple faller.",
+          "exEn": "A little apple falls.",
+          "blank": "äpple",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "word-stress.6",
+          "fr": "Vi gillar vår sommar.",
+          "en": "We like our summer.",
+          "note": "Sommar has first-syllable stress.",
+          "ex": "Vi gillar vår sommar.",
+          "exEn": "We like our summer.",
+          "blank": "sommar",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "word-stress.7",
+          "fr": "Vad gör en journalist?",
+          "en": "What does a journalist do?",
+          "note": "The final syllable is stressed.",
+          "ex": "Vad gör en journalist?",
+          "exEn": "What does a journalist do?",
+          "blank": "journalist",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "word-stress.8",
+          "fr": "Han kan reparera min cykel.",
+          "en": "He can repair my bike.",
+          "note": "Stress falls on the e of -era.",
+          "ex": "Han kan reparera min cykel.",
+          "exEn": "He can repair my bike.",
+          "blank": "reparera",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "word-stress.9",
+          "fr": "Hennes syster kommer hit.",
+          "en": "Her sister is coming here.",
+          "note": "The first syllable is stressed.",
+          "ex": "Hennes syster kommer hit.",
+          "exEn": "Her sister is coming here.",
+          "blank": "syster",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "word-stress.10",
+          "fr": "Alla väntar på ett besked.",
+          "en": "Everyone is waiting for an answer.",
+          "note": "The second syllable is stressed.",
+          "ex": "Alla väntar på ett besked.",
+          "exEn": "Everyone is waiting for an answer.",
+          "blank": "besked",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "word-stress.p1",
+          "fr": "station",
+          "en": "on the final syllable",
+          "ex": "Vi ses på vår station.",
+          "exEn": "We will meet at our station.",
+          "options": [
+            "on the first syllable",
+            "equally on both syllables",
+            "outside the word"
+          ],
+          "mode": "recognition",
+          "ask": "station — Where is the main stress in this word?"
+        },
+        {
+          "id": "word-stress.p2",
+          "fr": "pianist",
+          "en": "journalist",
+          "ex": "Hon är pianist.",
+          "exEn": "She is a pianist.",
+          "options": [
+            "syster",
+            "station",
+            "äpple"
+          ],
+          "mode": "recognition",
+          "ask": "pianist — Which other word also ends in a stressed -ist?"
+        },
+        {
+          "id": "word-stress.p3",
+          "fr": "lektion",
+          "en": "main stress on the final syllable",
+          "ex": "Vi har en lektion till.",
+          "exEn": "We have one more lesson.",
+          "options": [
+            "main stress on the first syllable",
+            "stress moves to a missing article",
+            "the ending is always silent"
+          ],
+          "mode": "recognition",
+          "ask": "lektion — Which reference pattern does this word share with station?"
+        }
+      ]
+    },
+    {
+      "id": "spoken-reduced-forms",
+      "category": "pronunciation",
+      "level": "A1",
+      "teaching": {
+        "rule": "Informal speech often reduces words: jag can sound like ja, och and infinitive att like å, and något like nåt. Mig and dig are widely pronounced mej and dej. Listen to the whole phrase to work out the corresponding written form.",
+        "examples": [
+          {
+            "fr": "”Nåt är fel”, säger Bo.",
+            "en": "“Something is wrong,” says Bo.",
+            "note": "Nåt corresponds to något."
+          },
+          {
+            "fr": "”Vi ses sen”, säger hon.",
+            "en": "“See you later,” she says.",
+            "note": "Sen here corresponds to sedan."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Jag ser dig härifrån.",
+            "en": "I can see you from here.",
+            "note": "Dig commonly sounds like dej."
+          }
+        ],
+        "commonMistake": "De and dem are both commonly pronounced dom. A sound alone need not distinguish their written grammatical roles."
+      },
+      "items": [
+        {
+          "id": "spoken-reduced-forms.1",
+          "fr": "”Nåt är fel”, säger Bo.",
+          "en": "“Something is wrong,” says Bo.",
+          "note": "Nåt corresponds to något.",
+          "ex": "”Nåt är fel”, säger Bo.",
+          "exEn": "“Something is wrong,” says Bo.",
+          "blank": "Nåt",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "spoken-reduced-forms.2",
+          "fr": "”Vi ses sen”, säger hon.",
+          "en": "“See you later,” she says.",
+          "note": "Sen here corresponds to sedan.",
+          "ex": "”Vi ses sen”, säger hon.",
+          "exEn": "“See you later,” she says.",
+          "blank": "sen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "spoken-reduced-forms.3",
+          "fr": "Jag ser dig härifrån.",
+          "en": "I can see you from here.",
+          "note": "Dig commonly sounds like dej.",
+          "ex": "Jag ser dig härifrån.",
+          "exEn": "I can see you from here.",
+          "blank": "dig",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "spoken-reduced-forms.4",
+          "fr": "Hör du mig nu?",
+          "en": "Can you hear me now?",
+          "note": "Informal speech often reduces words: jag can sound like ja, och and infinitive att like å, and något like nåt. Mig and dig are widely pronounced mej and dej. Listen to the whole phrase to work out the corresponding written form.",
+          "ex": "Hör du mig nu?",
+          "exEn": "Can you hear me now?",
+          "blank": "mig",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "spoken-reduced-forms.5",
+          "fr": "Hon klär på sig.",
+          "en": "She is getting dressed.",
+          "note": "Informal speech often reduces words: jag can sound like ja, och and infinitive att like å, and något like nåt. Mig and dig are widely pronounced mej and dej. Listen to the whole phrase to work out the corresponding written form.",
+          "ex": "Hon klär på sig.",
+          "exEn": "She is getting dressed.",
+          "blank": "sig",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "spoken-reduced-forms.6",
+          "fr": "Vi ska gå ut och äta.",
+          "en": "We will go out and eat.",
+          "note": "Informal speech often reduces words: jag can sound like ja, och and infinitive att like å, and något like nåt. Mig and dig are widely pronounced mej and dej. Listen to the whole phrase to work out the corresponding written form.",
+          "ex": "Vi ska gå ut och äta.",
+          "exEn": "We will go out and eat.",
+          "blank": "och",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "spoken-reduced-forms.7",
+          "fr": "Det är kul att läsa.",
+          "en": "Reading is fun.",
+          "note": "Informal speech often reduces words: jag can sound like ja, och and infinitive att like å, and något like nåt. Mig and dig are widely pronounced mej and dej. Listen to the whole phrase to work out the corresponding written form.",
+          "ex": "Det är kul att läsa.",
+          "exEn": "Reading is fun.",
+          "blank": "att",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "spoken-reduced-forms.8",
+          "fr": "Jag kommer strax hem.",
+          "en": "I will be home shortly.",
+          "note": "Informal speech often reduces words: jag can sound like ja, och and infinitive att like å, and något like nåt. Mig and dig are widely pronounced mej and dej. Listen to the whole phrase to work out the corresponding written form.",
+          "ex": "Jag kommer strax hem.",
+          "exEn": "I will be home shortly.",
+          "blank": "Jag",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "spoken-reduced-forms.9",
+          "fr": "”Dom bor här”, säger hon.",
+          "en": "“They live here,” she says.",
+          "note": "Informal speech often reduces words: jag can sound like ja, och and infinitive att like å, and något like nåt. Mig and dig are widely pronounced mej and dej. Listen to the whole phrase to work out the corresponding written form.",
+          "ex": "”Dom bor här”, säger hon.",
+          "exEn": "“They live here,” she says.",
+          "blank": "Dom",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "spoken-reduced-forms.10",
+          "fr": "”Jag känner dom”, svarar han.",
+          "en": "“I know them,” he answers.",
+          "note": "Informal speech often reduces words: jag can sound like ja, och and infinitive att like å, and något like nåt. Mig and dig are widely pronounced mej and dej. Listen to the whole phrase to work out the corresponding written form.",
+          "ex": "”Jag känner dom”, svarar han.",
+          "exEn": "“I know them,” he answers.",
+          "blank": "dom",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "spoken-reduced-forms.p1",
+          "fr": "”Nåt är fel.”",
+          "en": "något",
+          "ex": "”Nåt är fel”, säger Bo.",
+          "exEn": "“Something is wrong,” says Bo.",
+          "options": [
+            "någon",
+            "några",
+            "ingen"
+          ],
+          "mode": "recognition",
+          "ask": "”Nåt är fel.” — Which full written form does nåt correspond to here?"
+        },
+        {
+          "id": "spoken-reduced-forms.p2",
+          "fr": "”Dom bor här.”",
+          "en": "De",
+          "ex": "”Dom bor här”, säger hon.",
+          "exEn": "“They live here,” she says.",
+          "options": [
+            "Dem",
+            "Det",
+            "Den"
+          ],
+          "mode": "recognition",
+          "ask": "”Dom bor här.” — Choose the edited spelling of the subject in this sentence."
+        },
+        {
+          "id": "spoken-reduced-forms.p3",
+          "fr": "”Vill du ha nåt mer?”",
+          "en": "Vill du ha något mer?",
+          "ex": "”Vill du ha nåt mer?” frågar hon.",
+          "exEn": "“Would you like anything else?” she asks.",
+          "options": [
+            "Vill du ha någon här?",
+            "Vill du ha några fler personer?",
+            "Vill du inte ha mer?"
+          ],
+          "mode": "recognition",
+          "ask": "”Vill du ha nåt mer?” — Which full form keeps the same meaning?"
+        }
+      ]
+    },
+    {
+      "id": "alphabet-and-spelling-aloud",
+      "category": "pronunciation",
+      "level": "A1",
+      "teaching": {
+        "rule": "The Swedish alphabet ends with three separate letters å, ä and ö after z. When giving an address, snabel-a names @ and punkt names a full stop. Bindestreck and understreck refer to different marks.",
+        "examples": [
+          {
+            "fr": "Är det å som i åtta?",
+            "en": "Is it å as in eight?",
+            "note": "The Swedish alphabet ends with three separate letters å, ä and ö after z. When giving an address, snabel-a names @ and punkt names a full stop. Bindestreck and understreck refer to different marks."
+          },
+          {
+            "fr": "Skriv ä som i äpple.",
+            "en": "Write ä as in apple.",
+            "note": "The Swedish alphabet ends with three separate letters å, ä and ö after z. When giving an address, snabel-a names @ and punkt names a full stop. Bindestreck and understreck refer to different marks."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Sista bokstaven är ö.",
+            "en": "The last letter is ö.",
+            "note": "Ö is a letter in its own right."
+          }
+        ],
+        "commonMistake": "A dot above a letter or a ring can change a word. Ask which letter the speaker means before recording an address or name."
+      },
+      "items": [
+        {
+          "id": "alphabet-and-spelling-aloud.1",
+          "fr": "Är det å som i åtta?",
+          "en": "Is it å as in eight?",
+          "note": "The Swedish alphabet ends with three separate letters å, ä and ö after z. When giving an address, snabel-a names @ and punkt names a full stop. Bindestreck and understreck refer to different marks.",
+          "ex": "Är det å som i åtta?",
+          "exEn": "Is it å as in eight?",
+          "blank": "å",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.2",
+          "fr": "Skriv ä som i äpple.",
+          "en": "Write ä as in apple.",
+          "note": "The Swedish alphabet ends with three separate letters å, ä and ö after z. When giving an address, snabel-a names @ and punkt names a full stop. Bindestreck and understreck refer to different marks.",
+          "ex": "Skriv ä som i äpple.",
+          "exEn": "Write ä as in apple.",
+          "blank": "ä",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.3",
+          "fr": "Sista bokstaven är ö.",
+          "en": "The last letter is ö.",
+          "note": "Ö is a letter in its own right.",
+          "ex": "Sista bokstaven är ö.",
+          "exEn": "The last letter is ö.",
+          "blank": "ö",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.4",
+          "fr": "Säg punkt efter namnet.",
+          "en": "Say dot after the name.",
+          "note": "The Swedish alphabet ends with three separate letters å, ä and ö after z. When giving an address, snabel-a names @ and punkt names a full stop. Bindestreck and understreck refer to different marks.",
+          "ex": "Säg punkt efter namnet.",
+          "exEn": "Say dot after the name.",
+          "blank": "punkt",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.5",
+          "fr": "Min adress har ett bindestreck.",
+          "en": "My address has a hyphen.",
+          "note": "The Swedish alphabet ends with three separate letters å, ä and ö after z. When giving an address, snabel-a names @ and punkt names a full stop. Bindestreck and understreck refer to different marks.",
+          "ex": "Min adress har ett bindestreck.",
+          "exEn": "My address has a hyphen.",
+          "blank": "bindestreck",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.6",
+          "fr": "Det ska vara ett understreck.",
+          "en": "It should be an underscore.",
+          "note": "The Swedish alphabet ends with three separate letters å, ä and ö after z. When giving an address, snabel-a names @ and punkt names a full stop. Bindestreck and understreck refer to different marks.",
+          "ex": "Det ska vara ett understreck.",
+          "exEn": "It should be an underscore.",
+          "blank": "understreck",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.7",
+          "fr": "Vad heter snabel-a på engelska?",
+          "en": "What is the at sign called in English?",
+          "note": "The Swedish alphabet ends with three separate letters å, ä and ö after z. When giving an address, snabel-a names @ and punkt names a full stop. Bindestreck and understreck refer to different marks.",
+          "ex": "Vad heter snabel-a på engelska?",
+          "exEn": "What is the at sign called in English?",
+          "blank": "snabel-a",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.8",
+          "fr": "Hur stavar du namnet?",
+          "en": "How do you spell the name?",
+          "note": "The Swedish alphabet ends with three separate letters å, ä and ö after z. When giving an address, snabel-a names @ and punkt names a full stop. Bindestreck and understreck refer to different marks.",
+          "ex": "Hur stavar du namnet?",
+          "exEn": "How do you spell the name?",
+          "blank": "stavar",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.9",
+          "fr": "Skriv ett dubbel-v först.",
+          "en": "Write a w first.",
+          "note": "Dubbel-v is a common way to say the letter name.",
+          "ex": "Skriv ett dubbel-v först.",
+          "exEn": "Write a w first.",
+          "blank": "dubbel-v",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.10",
+          "fr": "Efter e kommer f.",
+          "en": "After e comes f.",
+          "note": "The Swedish alphabet ends with three separate letters å, ä and ö after z. When giving an address, snabel-a names @ and punkt names a full stop. Bindestreck and understreck refer to different marks.",
+          "ex": "Efter e kommer f.",
+          "exEn": "After e comes f.",
+          "blank": "f",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "alphabet-and-spelling-aloud.p1",
+          "fr": "å, ä, ___",
+          "en": "ö",
+          "ex": "Sista bokstaven är ö.",
+          "exEn": "The last letter is ö.",
+          "options": [
+            "o",
+            "å",
+            "z"
+          ],
+          "mode": "recognition",
+          "ask": "å, ä, ___ — Which letter follows ä at the end of the Swedish alphabet?"
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.p2",
+          "fr": "ett bindestreck",
+          "en": "a hyphen (-)",
+          "ex": "Min adress har ett bindestreck.",
+          "exEn": "My address has a hyphen.",
+          "options": [
+            "an underscore ( _ )",
+            "an at sign (@)",
+            "a dot (.)"
+          ],
+          "mode": "recognition",
+          "ask": "ett bindestreck — Which symbol should you write?"
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.p3",
+          "fr": "ö som i öga",
+          "en": "ö",
+          "ex": "Min gata börjar med ö som i öga.",
+          "exEn": "My street starts with ö as in eye.",
+          "options": [
+            "å",
+            "ä",
+            "o"
+          ],
+          "mode": "recognition",
+          "ask": "ö som i öga — Which letter should be written?"
+        }
+      ]
+    },
+    {
+      "id": "question-intonation",
+      "category": "pronunciation",
+      "level": "A1",
+      "teaching": {
+        "rule": "A Swedish question need not end with a strong rise. Wording, word order, context and pitch all contribute. A statement-form echo question such as Du kommer? can invite confirmation and may sound different from the corresponding statement.",
+        "examples": [
+          {
+            "fr": "Du kommer ikväll?",
+            "en": "You are coming tonight?",
+            "note": "The statement word order can express an echo or confirmation question."
+          },
+          {
+            "fr": "Du kommer ikväll.",
+            "en": "You are coming tonight.",
+            "note": "The written full stop signals a statement."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Vem kommer i morgon?",
+            "en": "Who is coming tomorrow?",
+            "note": "The question word already identifies the request for information."
+          }
+        ],
+        "commonMistake": "Do not rely on the rule that every question rises. Vem kommer? already asks for a person even when it has a falling ending."
+      },
+      "items": [
+        {
+          "id": "question-intonation.1",
+          "fr": "Du kommer ikväll?",
+          "en": "You are coming tonight?",
+          "note": "The statement word order can express an echo or confirmation question.",
+          "ex": "Du kommer ikväll?",
+          "exEn": "You are coming tonight?",
+          "blank": "ikväll",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "question-intonation.2",
+          "fr": "Du kommer ikväll.",
+          "en": "You are coming tonight.",
+          "note": "The written full stop signals a statement.",
+          "ex": "Du kommer ikväll.",
+          "exEn": "You are coming tonight.",
+          "blank": "ikväll",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "question-intonation.3",
+          "fr": "Vem kommer i morgon?",
+          "en": "Who is coming tomorrow?",
+          "note": "The question word already identifies the request for information.",
+          "ex": "Vem kommer i morgon?",
+          "exEn": "Who is coming tomorrow?",
+          "blank": "Vem",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "question-intonation.4",
+          "fr": "Har du tid nu?",
+          "en": "Do you have time now?",
+          "note": "A Swedish question need not end with a strong rise. Wording, word order, context and pitch all contribute. A statement-form echo question such as Du kommer? can invite confirmation and may sound different from the corresponding statement.",
+          "ex": "Har du tid nu?",
+          "exEn": "Do you have time now?",
+          "blank": "tid",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "question-intonation.5",
+          "fr": "Du har tid nu?",
+          "en": "You have time now?",
+          "note": "A Swedish question need not end with a strong rise. Wording, word order, context and pitch all contribute. A statement-form echo question such as Du kommer? can invite confirmation and may sound different from the corresponding statement.",
+          "ex": "Du har tid nu?",
+          "exEn": "You have time now?",
+          "blank": "tid",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "question-intonation.6",
+          "fr": "Är bussen sen?",
+          "en": "Is the bus late?",
+          "note": "A Swedish question need not end with a strong rise. Wording, word order, context and pitch all contribute. A statement-form echo question such as Du kommer? can invite confirmation and may sound different from the corresponding statement.",
+          "ex": "Är bussen sen?",
+          "exEn": "Is the bus late?",
+          "blank": "sen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "question-intonation.7",
+          "fr": "Bussen är sen?",
+          "en": "The bus is late?",
+          "note": "A Swedish question need not end with a strong rise. Wording, word order, context and pitch all contribute. A statement-form echo question such as Du kommer? can invite confirmation and may sound different from the corresponding statement.",
+          "ex": "Bussen är sen?",
+          "exEn": "The bus is late?",
+          "blank": "sen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "question-intonation.8",
+          "fr": "Var ligger ditt hus?",
+          "en": "Where is your house?",
+          "note": "A Swedish question need not end with a strong rise. Wording, word order, context and pitch all contribute. A statement-form echo question such as Du kommer? can invite confirmation and may sound different from the corresponding statement.",
+          "ex": "Var ligger ditt hus?",
+          "exEn": "Where is your house?",
+          "blank": "hus",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "question-intonation.9",
+          "fr": "Du tog den sista?",
+          "en": "You took the last one?",
+          "note": "A Swedish question need not end with a strong rise. Wording, word order, context and pitch all contribute. A statement-form echo question such as Du kommer? can invite confirmation and may sound different from the corresponding statement.",
+          "ex": "Du tog den sista?",
+          "exEn": "You took the last one?",
+          "blank": "sista",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "question-intonation.10",
+          "fr": "Vill du stanna här?",
+          "en": "Would you like to stay here?",
+          "note": "A Swedish question need not end with a strong rise. Wording, word order, context and pitch all contribute. A statement-form echo question such as Du kommer? can invite confirmation and may sound different from the corresponding statement.",
+          "ex": "Vill du stanna här?",
+          "exEn": "Would you like to stay here?",
+          "blank": "Vill",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "question-intonation.p1",
+          "fr": "Du kommer ikväll?",
+          "en": "confirmation that the person will come",
+          "ex": "Du kommer ikväll?",
+          "exEn": "You are coming tonight?",
+          "options": [
+            "the visitor's name",
+            "the cost of travel",
+            "the reason the person left"
+          ],
+          "mode": "recognition",
+          "ask": "Du kommer ikväll? — What is the speaker commonly asking for?"
+        },
+        {
+          "id": "question-intonation.p2",
+          "fr": "Vem kommer i morgon?",
+          "en": "the visitor's identity",
+          "ex": "Vem kommer i morgon?",
+          "exEn": "Who is coming tomorrow?",
+          "options": [
+            "the arrival time",
+            "the destination",
+            "the ticket price"
+          ],
+          "mode": "recognition",
+          "ask": "Vem kommer i morgon? — Which information is requested even with a falling ending?"
+        },
+        {
+          "id": "question-intonation.p3",
+          "fr": "Tåget går nu?",
+          "en": "whether the train leaves now",
+          "ex": "Tåget går nu?",
+          "exEn": "The train leaves now?",
+          "options": [
+            "which station is named",
+            "how the track was built",
+            "where to buy a bicycle"
+          ],
+          "mode": "recognition",
+          "ask": "Tåget går nu? — What can this question ask someone to confirm?"
+        }
+      ]
+    },
+    {
+      "id": "j-sound-spellings",
+      "category": "pronunciation",
+      "level": "A1",
+      "teaching": {
+        "rule": "The Swedish j sound occurs with spellings such as j in jul, hj in hjul, lj in ljus, dj in djur and gj in gjord. Initial g often has this sound before a front vowel, as in ge. Context distinguishes words that sound the same.",
+        "examples": [
+          {
+            "fr": "Vi firar jul hos farfar.",
+            "en": "We celebrate Christmas at Grandpa's house.",
+            "note": "The Swedish j sound occurs with spellings such as j in jul, hj in hjul, lj in ljus, dj in djur and gj in gjord. Initial g often has this sound before a front vowel, as in ge. Context distinguishes words that sound the same."
+          },
+          {
+            "fr": "Cykeln har två hjul.",
+            "en": "The bicycle has two wheels.",
+            "note": "The Swedish j sound occurs with spellings such as j in jul, hj in hjul, lj in ljus, dj in djur and gj in gjord. Initial g often has this sound before a front vowel, as in ge. Context distinguishes words that sound the same."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Tänd ett ljus.",
+            "en": "Light a candle.",
+            "note": "The initial lj normally sounds like j."
+          }
+        ],
+        "commonMistake": "In hjul the letters hj are not pronounced like two independent consonants. Jul and hjul have distinct spellings and meanings."
+      },
+      "items": [
+        {
+          "id": "j-sound-spellings.1",
+          "fr": "Vi firar jul hos farfar.",
+          "en": "We celebrate Christmas at Grandpa's house.",
+          "note": "The Swedish j sound occurs with spellings such as j in jul, hj in hjul, lj in ljus, dj in djur and gj in gjord. Initial g often has this sound before a front vowel, as in ge. Context distinguishes words that sound the same.",
+          "ex": "Vi firar jul hos farfar.",
+          "exEn": "We celebrate Christmas at Grandpa's house.",
+          "blank": "jul",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "j-sound-spellings.2",
+          "fr": "Cykeln har två hjul.",
+          "en": "The bicycle has two wheels.",
+          "note": "The Swedish j sound occurs with spellings such as j in jul, hj in hjul, lj in ljus, dj in djur and gj in gjord. Initial g often has this sound before a front vowel, as in ge. Context distinguishes words that sound the same.",
+          "ex": "Cykeln har två hjul.",
+          "exEn": "The bicycle has two wheels.",
+          "blank": "hjul",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "j-sound-spellings.3",
+          "fr": "Tänd ett ljus.",
+          "en": "Light a candle.",
+          "note": "The initial lj normally sounds like j.",
+          "ex": "Tänd ett ljus.",
+          "exEn": "Light a candle.",
+          "blank": "ljus",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "j-sound-spellings.4",
+          "fr": "Får man ha djur här?",
+          "en": "Are animals allowed here?",
+          "note": "The Swedish j sound occurs with spellings such as j in jul, hj in hjul, lj in ljus, dj in djur and gj in gjord. Initial g often has this sound before a front vowel, as in ge. Context distinguishes words that sound the same.",
+          "ex": "Får man ha djur här?",
+          "exEn": "Are animals allowed here?",
+          "blank": "djur",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "j-sound-spellings.5",
+          "fr": "Den är gjord av trä.",
+          "en": "It is made of wood.",
+          "note": "The Swedish j sound occurs with spellings such as j in jul, hj in hjul, lj in ljus, dj in djur and gj in gjord. Initial g often has this sound before a front vowel, as in ge. Context distinguishes words that sound the same.",
+          "ex": "Den är gjord av trä.",
+          "exEn": "It is made of wood.",
+          "blank": "gjord",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "j-sound-spellings.6",
+          "fr": "Min gäst väntar nere.",
+          "en": "My guest is waiting downstairs.",
+          "note": "The Swedish j sound occurs with spellings such as j in jul, hj in hjul, lj in ljus, dj in djur and gj in gjord. Initial g often has this sound before a front vowel, as in ge. Context distinguishes words that sound the same.",
+          "ex": "Min gäst väntar nere.",
+          "exEn": "My guest is waiting downstairs.",
+          "blank": "gäst",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "j-sound-spellings.7",
+          "fr": "De väger jäst till degen.",
+          "en": "They weigh yeast for the dough.",
+          "note": "The Swedish j sound occurs with spellings such as j in jul, hj in hjul, lj in ljus, dj in djur and gj in gjord. Initial g often has this sound before a front vowel, as in ge. Context distinguishes words that sound the same.",
+          "ex": "De väger jäst till degen.",
+          "exEn": "They weigh yeast for the dough.",
+          "blank": "jäst",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "j-sound-spellings.8",
+          "fr": "Min hjälm är vit.",
+          "en": "My helmet is white.",
+          "note": "The Swedish j sound occurs with spellings such as j in jul, hj in hjul, lj in ljus, dj in djur and gj in gjord. Initial g often has this sound before a front vowel, as in ge. Context distinguishes words that sound the same.",
+          "ex": "Min hjälm är vit.",
+          "exEn": "My helmet is white.",
+          "blank": "hjälm",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "j-sound-spellings.9",
+          "fr": "Det är ljust i köket.",
+          "en": "It is light in the kitchen.",
+          "note": "The Swedish j sound occurs with spellings such as j in jul, hj in hjul, lj in ljus, dj in djur and gj in gjord. Initial g often has this sound before a front vowel, as in ge. Context distinguishes words that sound the same.",
+          "ex": "Det är ljust i köket.",
+          "exEn": "It is light in the kitchen.",
+          "blank": "ljust",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "j-sound-spellings.10",
+          "fr": "Din jacka ligger kvar här.",
+          "en": "Your jacket is still here.",
+          "note": "The Swedish j sound occurs with spellings such as j in jul, hj in hjul, lj in ljus, dj in djur and gj in gjord. Initial g often has this sound before a front vowel, as in ge. Context distinguishes words that sound the same.",
+          "ex": "Din jacka ligger kvar här.",
+          "exEn": "Your jacket is still here.",
+          "blank": "jacka",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "j-sound-spellings.p1",
+          "fr": "Cykeln har två ___.",
+          "en": "hjul",
+          "ex": "Cykeln har två hjul.",
+          "exEn": "The bicycle has two wheels.",
+          "options": [
+            "jul",
+            "djur",
+            "ljus"
+          ],
+          "mode": "recognition",
+          "ask": "Cykeln har två ___. — Which spelling means wheels?"
+        },
+        {
+          "id": "j-sound-spellings.p2",
+          "fr": "ljus",
+          "en": "hj in hjärta",
+          "ex": "Tänd ett ljus.",
+          "exEn": "Light a candle.",
+          "options": [
+            "sj in sjö",
+            "tj in tjugo",
+            "sk in sko"
+          ],
+          "mode": "recognition",
+          "ask": "ljus — Which other spelling starts with the same reference sound?"
+        },
+        {
+          "id": "j-sound-spellings.p3",
+          "fr": "Vi behöver ett nytt hjul till vagnen.",
+          "en": "jul",
+          "ex": "Vi behöver ett nytt hjul till vagnen.",
+          "exEn": "We need a new wheel for the cart.",
+          "options": [
+            "jäst",
+            "djur",
+            "ljus"
+          ],
+          "mode": "recognition",
+          "ask": "Vi behöver ett nytt hjul till vagnen. — Which word sounds like hjul but means Christmas?"
+        }
+      ]
+    },
+    {
+      "id": "consonant-clusters-and-r",
+      "category": "pronunciation",
+      "level": "A1",
+      "teaching": {
+        "rule": "Several consonants can occur together in Swedish, for example at the start of skriva or the end of stark. R may be tapped, rolled or pronounced farther back depending on the variety. Keep v distinct from b. Use print to map sounds to spellings before listening.",
+        "examples": [
+          {
+            "fr": "Nu ska jag skriva hem.",
+            "en": "Now I am going to write home.",
+            "note": "Skr begins the word."
+          },
+          {
+            "fr": "Kaffet är starkt idag.",
+            "en": "The coffee is strong today.",
+            "note": "Several consonants follow the vowel."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Vi behöver bröd till maten.",
+            "en": "We need bread with the meal.",
+            "note": "The initial b and r form a cluster."
+          }
+        ],
+        "commonMistake": "Do not insert an extra vowel just to separate every written consonant in a cluster. A paper exercise cannot judge regional r or actual speech timing."
+      },
+      "items": [
+        {
+          "id": "consonant-clusters-and-r.1",
+          "fr": "Nu ska jag skriva hem.",
+          "en": "Now I am going to write home.",
+          "note": "Skr begins the word.",
+          "ex": "Nu ska jag skriva hem.",
+          "exEn": "Now I am going to write home.",
+          "blank": "skriva",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "consonant-clusters-and-r.2",
+          "fr": "Kaffet är starkt idag.",
+          "en": "The coffee is strong today.",
+          "note": "Several consonants follow the vowel.",
+          "ex": "Kaffet är starkt idag.",
+          "exEn": "The coffee is strong today.",
+          "blank": "starkt",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "consonant-clusters-and-r.3",
+          "fr": "Vi behöver bröd till maten.",
+          "en": "We need bread with the meal.",
+          "note": "The initial b and r form a cluster.",
+          "ex": "Vi behöver bröd till maten.",
+          "exEn": "We need bread with the meal.",
+          "blank": "bröd",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "consonant-clusters-and-r.4",
+          "fr": "Bilen är svart.",
+          "en": "The car is black.",
+          "note": "Several consonants can occur together in Swedish, for example at the start of skriva or the end of stark. R may be tapped, rolled or pronounced farther back depending on the variety. Keep v distinct from b. Use print to map sounds to spellings before listening.",
+          "ex": "Bilen är svart.",
+          "exEn": "The car is black.",
+          "blank": "svart",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "consonant-clusters-and-r.5",
+          "fr": "Hon ser ett träd.",
+          "en": "She sees a tree.",
+          "note": "Several consonants can occur together in Swedish, for example at the start of skriva or the end of stark. R may be tapped, rolled or pronounced farther back depending on the variety. Keep v distinct from b. Use print to map sounds to spellings before listening.",
+          "ex": "Hon ser ett träd.",
+          "exEn": "She sees a tree.",
+          "blank": "träd",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "consonant-clusters-and-r.6",
+          "fr": "Den vita vasen är tom.",
+          "en": "The white vase is empty.",
+          "note": "Several consonants can occur together in Swedish, for example at the start of skriva or the end of stark. R may be tapped, rolled or pronounced farther back depending on the variety. Keep v distinct from b. Use print to map sounds to spellings before listening.",
+          "ex": "Den vita vasen är tom.",
+          "exEn": "The white vase is empty.",
+          "blank": "vasen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "consonant-clusters-and-r.7",
+          "fr": "Vi lyfter en sten.",
+          "en": "We lift a stone.",
+          "note": "Several consonants can occur together in Swedish, for example at the start of skriva or the end of stark. R may be tapped, rolled or pronounced farther back depending on the variety. Keep v distinct from b. Use print to map sounds to spellings before listening.",
+          "ex": "Vi lyfter en sten.",
+          "exEn": "We lift a stone.",
+          "blank": "sten",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "consonant-clusters-and-r.8",
+          "fr": "En stjärna lyser där.",
+          "en": "A star shines there.",
+          "note": "Written letter count need not equal sound count.",
+          "ex": "En stjärna lyser där.",
+          "exEn": "A star shines there.",
+          "blank": "stjärna",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "consonant-clusters-and-r.9",
+          "fr": "Deras gräs är vått.",
+          "en": "Their grass is wet.",
+          "note": "Several consonants can occur together in Swedish, for example at the start of skriva or the end of stark. R may be tapped, rolled or pronounced farther back depending on the variety. Keep v distinct from b. Use print to map sounds to spellings before listening.",
+          "ex": "Deras gräs är vått.",
+          "exEn": "Their grass is wet.",
+          "blank": "gräs",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "consonant-clusters-and-r.10",
+          "fr": "Hon talar svenska hemma.",
+          "en": "She speaks Swedish at home.",
+          "note": "Several consonants can occur together in Swedish, for example at the start of skriva or the end of stark. R may be tapped, rolled or pronounced farther back depending on the variety. Keep v distinct from b. Use print to map sounds to spellings before listening.",
+          "ex": "Hon talar svenska hemma.",
+          "exEn": "She speaks Swedish at home.",
+          "blank": "svenska",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "consonant-clusters-and-r.p1",
+          "fr": "skriva",
+          "en": "s, k and r",
+          "ex": "Nu ska jag skriva hem.",
+          "exEn": "Now I am going to write home.",
+          "options": [
+            "s and r only",
+            "s and k only",
+            "k and r only"
+          ],
+          "mode": "recognition",
+          "ask": "skriva — Which letters come before the first vowel?"
+        },
+        {
+          "id": "consonant-clusters-and-r.p2",
+          "fr": "svart",
+          "en": "a v sound",
+          "ex": "Bilen är svart.",
+          "exEn": "The car is black.",
+          "options": [
+            "a b sound",
+            "an extra vowel",
+            "a p sound"
+          ],
+          "mode": "recognition",
+          "ask": "svart — Which sound immediately follows the initial s in the reference pronunciation?"
+        },
+        {
+          "id": "consonant-clusters-and-r.p3",
+          "fr": "språk",
+          "en": "språk",
+          "ex": "Skriv ordet språk först.",
+          "exEn": "Write the word language first.",
+          "options": [
+            "sepråk",
+            "sipråk",
+            "sepårk"
+          ],
+          "mode": "recognition",
+          "ask": "språk — Which spelling keeps the initial cluster intact?"
+        }
+      ]
+    },
+    {
+      "id": "introducing-yourself",
+      "category": "phrasing",
+      "level": "A1",
+      "teaching": {
+        "rule": "Give your name with jag heter and your home with jag bor i. Jag kommer från gives your origin, which can differ from where you live now. Use är for age and for an ordinary profession without an article.",
+        "examples": [
+          {
+            "fr": "Jag heter Ella.",
+            "en": "My name is Ella.",
+            "note": "Give your name with jag heter and your home with jag bor i. Jag kommer från gives your origin, which can differ from where you live now. Use är for age and for an ordinary profession without an article."
+          },
+          {
+            "fr": "Jag bor i Lund.",
+            "en": "I live in Lund.",
+            "note": "Give your name with jag heter and your home with jag bor i. Jag kommer från gives your origin, which can differ from where you live now. Use är for age and for an ordinary profession without an article."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Jag kommer från Polen.",
+            "en": "I come from Poland.",
+            "note": "Från gives the place of origin."
+          }
+        ],
+        "commonMistake": "Vad heter du? asks for a name. Var bor du? asks for a present home. A city can be a valid answer to a different question about origin."
+      },
+      "items": [
+        {
+          "id": "introducing-yourself.1",
+          "fr": "Jag heter Ella.",
+          "en": "My name is Ella.",
+          "note": "Give your name with jag heter and your home with jag bor i. Jag kommer från gives your origin, which can differ from where you live now. Use är for age and for an ordinary profession without an article.",
+          "ex": "Jag heter Ella.",
+          "exEn": "My name is Ella.",
+          "blank": "heter",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "introducing-yourself.2",
+          "fr": "Jag bor i Lund.",
+          "en": "I live in Lund.",
+          "note": "Give your name with jag heter and your home with jag bor i. Jag kommer från gives your origin, which can differ from where you live now. Use är for age and for an ordinary profession without an article.",
+          "ex": "Jag bor i Lund.",
+          "exEn": "I live in Lund.",
+          "blank": "bor",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "introducing-yourself.3",
+          "fr": "Jag kommer från Polen.",
+          "en": "I come from Poland.",
+          "note": "Från gives the place of origin.",
+          "ex": "Jag kommer från Polen.",
+          "exEn": "I come from Poland.",
+          "blank": "från",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "introducing-yourself.4",
+          "fr": "Min syster är tjugo år.",
+          "en": "My sister is twenty years old.",
+          "note": "Give your name with jag heter and your home with jag bor i. Jag kommer från gives your origin, which can differ from where you live now. Use är for age and for an ordinary profession without an article.",
+          "ex": "Min syster är tjugo år.",
+          "exEn": "My sister is twenty years old.",
+          "blank": "är",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "introducing-yourself.5",
+          "fr": "Jag arbetar som lärare.",
+          "en": "I work as a teacher.",
+          "note": "Give your name with jag heter and your home with jag bor i. Jag kommer från gives your origin, which can differ from where you live now. Use är for age and for an ordinary profession without an article.",
+          "ex": "Jag arbetar som lärare.",
+          "exEn": "I work as a teacher.",
+          "blank": "arbetar",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "introducing-yourself.6",
+          "fr": "Jag talar både svenska och tyska.",
+          "en": "I speak both Swedish and German.",
+          "note": "Give your name with jag heter and your home with jag bor i. Jag kommer från gives your origin, which can differ from where you live now. Use är for age and for an ordinary profession without an article.",
+          "ex": "Jag talar både svenska och tyska.",
+          "exEn": "I speak both Swedish and German.",
+          "blank": "talar",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "introducing-yourself.7",
+          "fr": "Vad heter du i efternamn?",
+          "en": "What is your surname?",
+          "note": "Give your name with jag heter and your home with jag bor i. Jag kommer från gives your origin, which can differ from where you live now. Use är for age and for an ordinary profession without an article.",
+          "ex": "Vad heter du i efternamn?",
+          "exEn": "What is your surname?",
+          "blank": "Vad",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "introducing-yourself.8",
+          "fr": "Jag är student här.",
+          "en": "I am a student here.",
+          "note": "Give your name with jag heter and your home with jag bor i. Jag kommer från gives your origin, which can differ from where you live now. Use är for age and for an ordinary profession without an article.",
+          "ex": "Jag är student här.",
+          "exEn": "I am a student here.",
+          "blank": "student",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "introducing-yourself.9",
+          "fr": "Vi är nya i stan.",
+          "en": "We are new in town.",
+          "note": "Give your name with jag heter and your home with jag bor i. Jag kommer från gives your origin, which can differ from where you live now. Use är for age and for an ordinary profession without an article.",
+          "ex": "Vi är nya i stan.",
+          "exEn": "We are new in town.",
+          "blank": "nya",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "introducing-yourself.10",
+          "fr": "Trevligt att träffas, jag heter Ali.",
+          "en": "Nice to meet you, my name is Ali.",
+          "note": "Give your name with jag heter and your home with jag bor i. Jag kommer från gives your origin, which can differ from where you live now. Use är for age and for an ordinary profession without an article.",
+          "ex": "Trevligt att träffas, jag heter Ali.",
+          "exEn": "Nice to meet you, my name is Ali.",
+          "blank": "träffas",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "introducing-yourself.p1",
+          "fr": "Vad heter du?",
+          "en": "Jag heter Ella.",
+          "ex": "Jag heter Ella.",
+          "exEn": "My name is Ella.",
+          "options": [
+            "Jag bor i Lund.",
+            "Jag är arton år.",
+            "Jag pluggar här."
+          ],
+          "mode": "recognition",
+          "ask": "Vad heter du? — Which reply gives a name?"
+        },
+        {
+          "id": "introducing-yourself.p2",
+          "fr": "Jag arbetar som lärare.",
+          "en": "I work as a teacher.",
+          "ex": "Jag arbetar som lärare.",
+          "exEn": "I work as a teacher.",
+          "options": [
+            "I live with a teacher.",
+            "I study with a teacher.",
+            "I call a teacher."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "introducing-yourself.p3",
+          "fr": "Jag bor i Lund men kommer från Oslo.",
+          "en": "in Lund",
+          "ex": "Jag bor i Lund men kommer från Oslo.",
+          "exEn": "I live in Lund but come from Oslo.",
+          "options": [
+            "in Oslo",
+            "in both cities",
+            "the speaker gives only their age"
+          ],
+          "mode": "recognition",
+          "ask": "Jag bor i Lund men kommer från Oslo. — Where does the speaker live now?"
+        }
+      ]
+    },
+    {
+      "id": "likes-and-dislikes",
+      "category": "phrasing",
+      "level": "A1",
+      "teaching": {
+        "rule": "Use gillar or tycker om for liking an activity, and put inte in a main clause to deny it. Gillar du att springa? asks about a general preference. Vill du springa nu? asks about taking part now.",
+        "examples": [
+          {
+            "fr": "Jag gillar att laga mat.",
+            "en": "I like cooking.",
+            "note": "Use gillar or tycker om for liking an activity, and put inte in a main clause to deny it. Gillar du att springa? asks about a general preference. Vill du springa nu? asks about taking part now."
+          },
+          {
+            "fr": "Han tycker inte om kaffe.",
+            "en": "He does not like coffee.",
+            "note": "Use gillar or tycker om for liking an activity, and put inte in a main clause to deny it. Gillar du att springa? asks about a general preference. Vill du springa nu? asks about taking part now."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Vill du gå ut nu?",
+            "en": "Would you like to go out now?",
+            "note": "This checks an immediate wish."
+          }
+        ],
+        "commonMistake": "Do not assume everyone who likes an activity wants to do it immediately. Listen for a preference or a request in the whole sentence."
+      },
+      "items": [
+        {
+          "id": "likes-and-dislikes.1",
+          "fr": "Jag gillar att laga mat.",
+          "en": "I like cooking.",
+          "note": "Use gillar or tycker om for liking an activity, and put inte in a main clause to deny it. Gillar du att springa? asks about a general preference. Vill du springa nu? asks about taking part now.",
+          "ex": "Jag gillar att laga mat.",
+          "exEn": "I like cooking.",
+          "blank": "gillar",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "likes-and-dislikes.2",
+          "fr": "Han tycker inte om kaffe.",
+          "en": "He does not like coffee.",
+          "note": "Use gillar or tycker om for liking an activity, and put inte in a main clause to deny it. Gillar du att springa? asks about a general preference. Vill du springa nu? asks about taking part now.",
+          "ex": "Han tycker inte om kaffe.",
+          "exEn": "He does not like coffee.",
+          "blank": "om",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "likes-and-dislikes.3",
+          "fr": "Vill du gå ut nu?",
+          "en": "Would you like to go out now?",
+          "note": "This checks an immediate wish.",
+          "ex": "Vill du gå ut nu?",
+          "exEn": "Would you like to go out now?",
+          "blank": "nu",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "likes-and-dislikes.4",
+          "fr": "Min vän älskar att sjunga.",
+          "en": "My friend loves singing.",
+          "note": "Use gillar or tycker om for liking an activity, and put inte in a main clause to deny it. Gillar du att springa? asks about a general preference. Vill du springa nu? asks about taking part now.",
+          "ex": "Min vän älskar att sjunga.",
+          "exEn": "My friend loves singing.",
+          "blank": "älskar",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "likes-and-dislikes.5",
+          "fr": "Vi tycker om att spela kort.",
+          "en": "We like playing cards.",
+          "note": "Use gillar or tycker om for liking an activity, and put inte in a main clause to deny it. Gillar du att springa? asks about a general preference. Vill du springa nu? asks about taking part now.",
+          "ex": "Vi tycker om att spela kort.",
+          "exEn": "We like playing cards.",
+          "blank": "tycker",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "likes-and-dislikes.6",
+          "fr": "Jag gillar inte hög musik.",
+          "en": "I do not like loud music.",
+          "note": "Use gillar or tycker om for liking an activity, and put inte in a main clause to deny it. Gillar du att springa? asks about a general preference. Vill du springa nu? asks about taking part now.",
+          "ex": "Jag gillar inte hög musik.",
+          "exEn": "I do not like loud music.",
+          "blank": "inte",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "likes-and-dislikes.7",
+          "fr": "Vilken mat gillar du mest?",
+          "en": "Which food do you like most?",
+          "note": "Use gillar or tycker om for liking an activity, and put inte in a main clause to deny it. Gillar du att springa? asks about a general preference. Vill du springa nu? asks about taking part now.",
+          "ex": "Vilken mat gillar du mest?",
+          "exEn": "Which food do you like most?",
+          "blank": "mest",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "likes-and-dislikes.8",
+          "fr": "Hon föredrar te framför kaffe.",
+          "en": "She prefers tea to coffee.",
+          "note": "Use gillar or tycker om for liking an activity, and put inte in a main clause to deny it. Gillar du att springa? asks about a general preference. Vill du springa nu? asks about taking part now.",
+          "ex": "Hon föredrar te framför kaffe.",
+          "exEn": "She prefers tea to coffee.",
+          "blank": "te",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "likes-and-dislikes.9",
+          "fr": "De tycker om långa promenader.",
+          "en": "They enjoy long walks.",
+          "note": "Use gillar or tycker om for liking an activity, and put inte in a main clause to deny it. Gillar du att springa? asks about a general preference. Vill du springa nu? asks about taking part now.",
+          "ex": "De tycker om långa promenader.",
+          "exEn": "They enjoy long walks.",
+          "blank": "om",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "likes-and-dislikes.10",
+          "fr": "Jag ogillar att vänta ute.",
+          "en": "I dislike waiting outside.",
+          "note": "Use gillar or tycker om for liking an activity, and put inte in a main clause to deny it. Gillar du att springa? asks about a general preference. Vill du springa nu? asks about taking part now.",
+          "ex": "Jag ogillar att vänta ute.",
+          "exEn": "I dislike waiting outside.",
+          "blank": "ogillar",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "likes-and-dislikes.p1",
+          "fr": "Han tycker inte om kaffe.",
+          "en": "He dislikes coffee.",
+          "ex": "Han tycker inte om kaffe.",
+          "exEn": "He does not like coffee.",
+          "options": [
+            "He wants a coffee now.",
+            "He likes coffee best.",
+            "He only drinks coffee."
+          ],
+          "mode": "recognition",
+          "ask": "Han tycker inte om kaffe. — What is his preference?"
+        },
+        {
+          "id": "likes-and-dislikes.p2",
+          "fr": "Vilken mat gillar du mest?",
+          "en": "your favourite food",
+          "ex": "Vilken mat gillar du mest?",
+          "exEn": "Which food do you like most?",
+          "options": [
+            "what time you eat",
+            "where you buy food",
+            "what you ate yesterday"
+          ],
+          "mode": "recognition",
+          "ask": "Vilken mat gillar du mest? — What does the speaker want to learn?"
+        },
+        {
+          "id": "likes-and-dislikes.p3",
+          "fr": "Jag gillar att dansa, men i kväll vill jag vila.",
+          "en": "rest",
+          "ex": "Jag gillar att dansa, men i kväll vill jag vila.",
+          "exEn": "I like dancing, but tonight I want to rest.",
+          "options": [
+            "dance",
+            "cook",
+            "go for a walk"
+          ],
+          "mode": "recognition",
+          "ask": "Jag gillar att dansa, men i kväll vill jag vila. — What does the speaker want to do tonight?"
+        }
+      ]
+    },
+    {
+      "id": "everyday-transactions",
+      "category": "phrasing",
+      "level": "A1",
+      "teaching": {
+        "rule": "At a counter, kan jag få ...? requests an item and jag tar ... tells the server what you choose. Vad kostar ...? asks for the price. A card, a mobile payment and cash are different means of paying.",
+        "examples": [
+          {
+            "fr": "Kan jag få en kaffe?",
+            "en": "Could I have a coffee?",
+            "note": "At a counter, kan jag få ...? requests an item and jag tar ... tells the server what you choose. Vad kostar ...? asks for the price. A card, a mobile payment and cash are different means of paying."
+          },
+          {
+            "fr": "Jag tar dagens soppa.",
+            "en": "I will have today's soup.",
+            "note": "At a counter, kan jag få ...? requests an item and jag tar ... tells the server what you choose. Vad kostar ...? asks for the price. A card, a mobile payment and cash are different means of paying."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Kan jag få kvittot, tack?",
+            "en": "Could I have the receipt, please?",
+            "note": "The receipt records a purchase."
+          }
+        ],
+        "commonMistake": "Kvitto means the receipt after purchase. Nota can mean the bill in a restaurant before you pay."
+      },
+      "items": [
+        {
+          "id": "everyday-transactions.1",
+          "fr": "Kan jag få en kaffe?",
+          "en": "Could I have a coffee?",
+          "note": "At a counter, kan jag få ...? requests an item and jag tar ... tells the server what you choose. Vad kostar ...? asks for the price. A card, a mobile payment and cash are different means of paying.",
+          "ex": "Kan jag få en kaffe?",
+          "exEn": "Could I have a coffee?",
+          "blank": "få",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "everyday-transactions.2",
+          "fr": "Jag tar dagens soppa.",
+          "en": "I will have today's soup.",
+          "note": "At a counter, kan jag få ...? requests an item and jag tar ... tells the server what you choose. Vad kostar ...? asks for the price. A card, a mobile payment and cash are different means of paying.",
+          "ex": "Jag tar dagens soppa.",
+          "exEn": "I will have today's soup.",
+          "blank": "tar",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "everyday-transactions.3",
+          "fr": "Kan jag få kvittot, tack?",
+          "en": "Could I have the receipt, please?",
+          "note": "The receipt records a purchase.",
+          "ex": "Kan jag få kvittot, tack?",
+          "exEn": "Could I have the receipt, please?",
+          "blank": "kvittot",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "everyday-transactions.4",
+          "fr": "Hur mycket kostar det här?",
+          "en": "How much does this cost?",
+          "note": "At a counter, kan jag få ...? requests an item and jag tar ... tells the server what you choose. Vad kostar ...? asks for the price. A card, a mobile payment and cash are different means of paying.",
+          "ex": "Hur mycket kostar det här?",
+          "exEn": "How much does this cost?",
+          "blank": "kostar",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "everyday-transactions.5",
+          "fr": "Kan jag betala med kort?",
+          "en": "Can I pay by card?",
+          "note": "At a counter, kan jag få ...? requests an item and jag tar ... tells the server what you choose. Vad kostar ...? asks for the price. A card, a mobile payment and cash are different means of paying.",
+          "ex": "Kan jag betala med kort?",
+          "exEn": "Can I pay by card?",
+          "blank": "kort",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "everyday-transactions.6",
+          "fr": "Vi vill gärna ha notan.",
+          "en": "We would like the bill.",
+          "note": "At a counter, kan jag få ...? requests an item and jag tar ... tells the server what you choose. Vad kostar ...? asks for the price. A card, a mobile payment and cash are different means of paying.",
+          "ex": "Vi vill gärna ha notan.",
+          "exEn": "We would like the bill.",
+          "blank": "notan",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "everyday-transactions.7",
+          "fr": "Jag betalar kontant.",
+          "en": "I am paying cash.",
+          "note": "At a counter, kan jag få ...? requests an item and jag tar ... tells the server what you choose. Vad kostar ...? asks for the price. A card, a mobile payment and cash are different means of paying.",
+          "ex": "Jag betalar kontant.",
+          "exEn": "I am paying cash.",
+          "blank": "kontant",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "everyday-transactions.8",
+          "fr": "Går det att swisha?",
+          "en": "Is it possible to pay by Swish?",
+          "note": "At a counter, kan jag få ...? requests an item and jag tar ... tells the server what you choose. Vad kostar ...? asks for the price. A card, a mobile payment and cash are different means of paying.",
+          "ex": "Går det att swisha?",
+          "exEn": "Is it possible to pay by Swish?",
+          "blank": "swisha",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "everyday-transactions.9",
+          "fr": "Jag vill ha en påse också.",
+          "en": "I would like a bag as well.",
+          "note": "At a counter, kan jag få ...? requests an item and jag tar ... tells the server what you choose. Vad kostar ...? asks for the price. A card, a mobile payment and cash are different means of paying.",
+          "ex": "Jag vill ha en påse också.",
+          "exEn": "I would like a bag as well.",
+          "blank": "påse",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "everyday-transactions.10",
+          "fr": "Vad blir det sammanlagt?",
+          "en": "How much is it altogether?",
+          "note": "At a counter, kan jag få ...? requests an item and jag tar ... tells the server what you choose. Vad kostar ...? asks for the price. A card, a mobile payment and cash are different means of paying.",
+          "ex": "Vad blir det sammanlagt?",
+          "exEn": "How much is it altogether?",
+          "blank": "sammanlagt",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "everyday-transactions.p1",
+          "fr": "Jag har betalat. Kan jag få kvittot?",
+          "en": "the receipt",
+          "ex": "Kan jag få kvittot, tack?",
+          "exEn": "Could I have the receipt, please?",
+          "options": [
+            "the menu",
+            "the bill before paying",
+            "change for a bus"
+          ],
+          "mode": "recognition",
+          "ask": "Jag har betalat. Kan jag få kvittot? — What is the customer asking for?"
+        },
+        {
+          "id": "everyday-transactions.p2",
+          "fr": "Kan jag betala med kort?",
+          "en": "card",
+          "ex": "Kan jag betala med kort?",
+          "exEn": "Can I pay by card?",
+          "options": [
+            "coins",
+            "banknotes",
+            "a Swish transfer"
+          ],
+          "mode": "recognition",
+          "ask": "Kan jag betala med kort? — Which payment method is mentioned?"
+        },
+        {
+          "id": "everyday-transactions.p3",
+          "fr": "Två te och en smörgås, tack.",
+          "en": "two teas and one sandwich",
+          "ex": "Två te och en smörgås, tack.",
+          "exEn": "Two teas and a sandwich, please.",
+          "options": [
+            "one tea and two sandwiches",
+            "two coffees and one sandwich",
+            "three teas"
+          ],
+          "mode": "recognition",
+          "ask": "Två te och en smörgås, tack. — Which order should the server prepare?"
+        }
+      ]
+    },
+    {
+      "id": "simple-online-posts",
+      "category": "phrasing",
+      "level": "A1",
+      "teaching": {
+        "rule": "A short post can describe an activity or react to a photo with a simple comment. A form instead asks for specific information: förnamn is a given name, efternamn a surname and personnummer a Swedish personal identity number.",
+        "examples": [
+          {
+            "fr": "Vilken fin bild!",
+            "en": "What a lovely picture!",
+            "note": "A short post can describe an activity or react to a photo with a simple comment. A form instead asks for specific information: förnamn is a given name, efternamn a surname and personnummer a Swedish personal identity number."
+          },
+          {
+            "fr": "Jag gillade konserten igår.",
+            "en": "I liked the concert yesterday.",
+            "note": "A short post can describe an activity or react to a photo with a simple comment. A form instead asks for specific information: förnamn is a given name, efternamn a surname and personnummer a Swedish personal identity number."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Skriv ditt förnamn här.",
+            "en": "Write your first name here.",
+            "note": "A form field asks for a specific kind of information."
+          }
+        ],
+        "commonMistake": "Do not put a surname in the field förnamn. Use synthetic details for a practice form; the vocabulary can be learned without entering a real identity number."
+      },
+      "items": [
+        {
+          "id": "simple-online-posts.1",
+          "fr": "Vilken fin bild!",
+          "en": "What a lovely picture!",
+          "note": "A short post can describe an activity or react to a photo with a simple comment. A form instead asks for specific information: förnamn is a given name, efternamn a surname and personnummer a Swedish personal identity number.",
+          "ex": "Vilken fin bild!",
+          "exEn": "What a lovely picture!",
+          "blank": "bild",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "simple-online-posts.2",
+          "fr": "Jag gillade konserten igår.",
+          "en": "I liked the concert yesterday.",
+          "note": "A short post can describe an activity or react to a photo with a simple comment. A form instead asks for specific information: förnamn is a given name, efternamn a surname and personnummer a Swedish personal identity number.",
+          "ex": "Jag gillade konserten igår.",
+          "exEn": "I liked the concert yesterday.",
+          "blank": "gillade",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "simple-online-posts.3",
+          "fr": "Skriv ditt förnamn här.",
+          "en": "Write your first name here.",
+          "note": "A form field asks for a specific kind of information.",
+          "ex": "Skriv ditt förnamn här.",
+          "exEn": "Write your first name here.",
+          "blank": "förnamn",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "simple-online-posts.4",
+          "fr": "Mitt efternamn börjar på S.",
+          "en": "My last name starts with S.",
+          "note": "A short post can describe an activity or react to a photo with a simple comment. A form instead asks for specific information: förnamn is a given name, efternamn a surname and personnummer a Swedish personal identity number.",
+          "ex": "Mitt efternamn börjar på S.",
+          "exEn": "My last name starts with S.",
+          "blank": "efternamn",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "simple-online-posts.5",
+          "fr": "Det finns ett fält för personnummer.",
+          "en": "There is a field for a personal identity number.",
+          "note": "A short post can describe an activity or react to a photo with a simple comment. A form instead asks for specific information: förnamn is a given name, efternamn a surname and personnummer a Swedish personal identity number.",
+          "ex": "Det finns ett fält för personnummer.",
+          "exEn": "There is a field for a personal identity number.",
+          "blank": "personnummer",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "simple-online-posts.6",
+          "fr": "Tack för ditt svar!",
+          "en": "Thanks for your reply!",
+          "note": "A short post can describe an activity or react to a photo with a simple comment. A form instead asks for specific information: förnamn is a given name, efternamn a surname and personnummer a Swedish personal identity number.",
+          "ex": "Tack för ditt svar!",
+          "exEn": "Thanks for your reply!",
+          "blank": "svar",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "simple-online-posts.7",
+          "fr": "Vi hade roligt på resan.",
+          "en": "We had fun on the trip.",
+          "note": "A short post can describe an activity or react to a photo with a simple comment. A form instead asks for specific information: förnamn is a given name, efternamn a surname and personnummer a Swedish personal identity number.",
+          "ex": "Vi hade roligt på resan.",
+          "exEn": "We had fun on the trip.",
+          "blank": "roligt",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "simple-online-posts.8",
+          "fr": "Jag lägger upp ett foto på maten.",
+          "en": "I am posting a photo of the food.",
+          "note": "A short post can describe an activity or react to a photo with a simple comment. A form instead asks for specific information: förnamn is a given name, efternamn a surname and personnummer a Swedish personal identity number.",
+          "ex": "Jag lägger upp ett foto på maten.",
+          "exEn": "I am posting a photo of the food.",
+          "blank": "foto",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "simple-online-posts.9",
+          "fr": "Det där vill jag prova!",
+          "en": "I want to try that!",
+          "note": "A short post can describe an activity or react to a photo with a simple comment. A form instead asks for specific information: förnamn is a given name, efternamn a surname and personnummer a Swedish personal identity number.",
+          "ex": "Det där vill jag prova!",
+          "exEn": "I want to try that!",
+          "blank": "prova",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "simple-online-posts.10",
+          "fr": "När tog du bilden?",
+          "en": "When did you take the picture?",
+          "note": "A short post can describe an activity or react to a photo with a simple comment. A form instead asks for specific information: förnamn is a given name, efternamn a surname and personnummer a Swedish personal identity number.",
+          "ex": "När tog du bilden?",
+          "exEn": "When did you take the picture?",
+          "blank": "bilden",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "simple-online-posts.p1",
+          "fr": "Jag gillade konserten igår.",
+          "en": "They liked it.",
+          "ex": "Jag gillade konserten igår.",
+          "exEn": "I liked the concert yesterday.",
+          "options": [
+            "They wanted to cancel it.",
+            "They did not go.",
+            "They disliked it."
+          ],
+          "mode": "recognition",
+          "ask": "Jag gillade konserten igår. — How did the writer feel about the concert?"
+        },
+        {
+          "id": "simple-online-posts.p2",
+          "fr": "personnummer",
+          "en": "a personal identity number",
+          "ex": "Det finns ett fält för personnummer.",
+          "exEn": "There is a field for a personal identity number.",
+          "options": [
+            "a phone number",
+            "a postcode",
+            "a room number"
+          ],
+          "mode": "recognition",
+          "ask": "personnummer — What would a Swedish form mean by this field?"
+        },
+        {
+          "id": "simple-online-posts.p3",
+          "fr": "Efternamn",
+          "en": "the surname",
+          "ex": "Fältet heter efternamn.",
+          "exEn": "The field is labelled surname.",
+          "options": [
+            "the given name",
+            "the job title",
+            "the street name"
+          ],
+          "mode": "recognition",
+          "ask": "Efternamn — Which part of a name belongs in this field?"
+        }
+      ]
+    },
+    {
+      "id": "relaying-simple-information",
+      "category": "phrasing",
+      "level": "A1",
+      "teaching": {
+        "rule": "When passing on a short notice, preserve the stated time, place, price or instruction. Det står att ... is one way to tell someone what is written. Use exactly the detail that answers the other person's question.",
+        "examples": [
+          {
+            "fr": "Bussen går klockan fem.",
+            "en": "The bus leaves at five.",
+            "note": "When passing on a short notice, preserve the stated time, place, price or instruction. Det står att ... is one way to tell someone what is written. Use exactly the detail that answers the other person's question."
+          },
+          {
+            "fr": "Inträdet kostar tio kronor.",
+            "en": "Admission costs ten kronor.",
+            "note": "When passing on a short notice, preserve the stated time, place, price or instruction. Det står att ... is one way to tell someone what is written. Use exactly the detail that answers the other person's question."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Dörren öppnar klockan åtta.",
+            "en": "The door opens at eight.",
+            "note": "Öppnar gives the opening time."
+          }
+        ],
+        "commonMistake": "A start time differs from a closing time. Read the verb next to a time before passing the message on."
+      },
+      "items": [
+        {
+          "id": "relaying-simple-information.1",
+          "fr": "Bussen går klockan fem.",
+          "en": "The bus leaves at five.",
+          "note": "When passing on a short notice, preserve the stated time, place, price or instruction. Det står att ... is one way to tell someone what is written. Use exactly the detail that answers the other person's question.",
+          "ex": "Bussen går klockan fem.",
+          "exEn": "The bus leaves at five.",
+          "blank": "fem",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "relaying-simple-information.2",
+          "fr": "Inträdet kostar tio kronor.",
+          "en": "Admission costs ten kronor.",
+          "note": "When passing on a short notice, preserve the stated time, place, price or instruction. Det står att ... is one way to tell someone what is written. Use exactly the detail that answers the other person's question.",
+          "ex": "Inträdet kostar tio kronor.",
+          "exEn": "Admission costs ten kronor.",
+          "blank": "tio",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "relaying-simple-information.3",
+          "fr": "Dörren öppnar klockan åtta.",
+          "en": "The door opens at eight.",
+          "note": "Öppnar gives the opening time.",
+          "ex": "Dörren öppnar klockan åtta.",
+          "exEn": "The door opens at eight.",
+          "blank": "åtta",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "relaying-simple-information.4",
+          "fr": "Vi ska vara i sal tre.",
+          "en": "We should be in room three.",
+          "note": "When passing on a short notice, preserve the stated time, place, price or instruction. Det står att ... is one way to tell someone what is written. Use exactly the detail that answers the other person's question.",
+          "ex": "Vi ska vara i sal tre.",
+          "exEn": "We should be in room three.",
+          "blank": "sal tre",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "relaying-simple-information.5",
+          "fr": "Vi har möte nästa tisdag.",
+          "en": "We have a meeting next Tuesday.",
+          "note": "When passing on a short notice, preserve the stated time, place, price or instruction. Det står att ... is one way to tell someone what is written. Use exactly the detail that answers the other person's question.",
+          "ex": "Vi har möte nästa tisdag.",
+          "exEn": "We have a meeting next Tuesday.",
+          "blank": "tisdag",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "relaying-simple-information.6",
+          "fr": "Ta med en penna.",
+          "en": "Bring a pen.",
+          "note": "When passing on a short notice, preserve the stated time, place, price or instruction. Det står att ... is one way to tell someone what is written. Use exactly the detail that answers the other person's question.",
+          "ex": "Ta med en penna.",
+          "exEn": "Bring a pen.",
+          "blank": "penna",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "relaying-simple-information.7",
+          "fr": "Tåget går från spår två.",
+          "en": "The train leaves from track two.",
+          "note": "When passing on a short notice, preserve the stated time, place, price or instruction. Det står att ... is one way to tell someone what is written. Use exactly the detail that answers the other person's question.",
+          "ex": "Tåget går från spår två.",
+          "exEn": "The train leaves from track two.",
+          "blank": "spår två",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "relaying-simple-information.8",
+          "fr": "Biblioteket är stängt idag.",
+          "en": "The library is closed today.",
+          "note": "When passing on a short notice, preserve the stated time, place, price or instruction. Det står att ... is one way to tell someone what is written. Use exactly the detail that answers the other person's question.",
+          "ex": "Biblioteket är stängt idag.",
+          "exEn": "The library is closed today.",
+          "blank": "stängt",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "relaying-simple-information.9",
+          "fr": "Filmen tar två timmar.",
+          "en": "The film lasts two hours.",
+          "note": "When passing on a short notice, preserve the stated time, place, price or instruction. Det står att ... is one way to tell someone what is written. Use exactly the detail that answers the other person's question.",
+          "ex": "Filmen tar två timmar.",
+          "exEn": "The film lasts two hours.",
+          "blank": "två timmar",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "relaying-simple-information.10",
+          "fr": "Gå in genom sidodörren.",
+          "en": "Go in through the side door.",
+          "note": "When passing on a short notice, preserve the stated time, place, price or instruction. Det står att ... is one way to tell someone what is written. Use exactly the detail that answers the other person's question.",
+          "ex": "Gå in genom sidodörren.",
+          "exEn": "Go in through the side door.",
+          "blank": "sidodörren",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "relaying-simple-information.p1",
+          "fr": "Buss till Lund: avgång 17.00.",
+          "en": "It leaves at five in the afternoon.",
+          "ex": "Bussen går klockan fem.",
+          "exEn": "The bus leaves at five.",
+          "options": [
+            "It arrives at five in the morning.",
+            "It leaves at seven in the evening.",
+            "It costs seventeen kronor."
+          ],
+          "mode": "recognition",
+          "ask": "Buss till Lund: avgång 17.00. — What should you tell your friend?"
+        },
+        {
+          "id": "relaying-simple-information.p2",
+          "fr": "Dagens möte: sal 3.",
+          "en": "to room three",
+          "ex": "Vi ska vara i sal tre.",
+          "exEn": "We should be in room three.",
+          "options": [
+            "to track three",
+            "to room thirteen",
+            "to room thirty"
+          ],
+          "mode": "recognition",
+          "ask": "Dagens möte: sal 3. — Where should someone go?"
+        },
+        {
+          "id": "relaying-simple-information.p3",
+          "fr": "Provet börjar kvart över nio.",
+          "en": "9:15",
+          "ex": "Provet börjar kvart över nio.",
+          "exEn": "The test starts at a quarter past nine.",
+          "options": [
+            "9:45",
+            "8:45",
+            "10:15"
+          ],
+          "mode": "recognition",
+          "ask": "Provet börjar kvart över nio. — Which start time should you pass on?"
+        }
+      ]
+    },
+    {
+      "id": "greetings-politeness",
+      "category": "register",
+      "level": "A1",
+      "teaching": {
+        "rule": "Hej works in many Swedish everyday encounters. God morgon, god kväll and god natt have different time and social settings. Tack can thank someone or help make a request polite, while ursäkta and förlåt serve different purposes in context.",
+        "examples": [
+          {
+            "fr": "Hej, vad roligt att se dig!",
+            "en": "Hello, how lovely to see you!",
+            "note": "Hej works in many Swedish everyday encounters. God morgon, god kväll and god natt have different time and social settings. Tack can thank someone or help make a request polite, while ursäkta and förlåt serve different purposes in context."
+          },
+          {
+            "fr": "God morgon, har du sovit gott?",
+            "en": "Good morning, did you sleep well?",
+            "note": "Hej works in many Swedish everyday encounters. God morgon, god kväll and god natt have different time and social settings. Tack can thank someone or help make a request polite, while ursäkta and förlåt serve different purposes in context."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "God natt, sov gott.",
+            "en": "Good night, sleep well.",
+            "note": "This is a bedtime wish."
+          }
+        ],
+        "commonMistake": "God natt is normally said when someone is going to sleep. It is not the ordinary greeting when you arrive for an evening meal."
+      },
+      "items": [
+        {
+          "id": "greetings-politeness.1",
+          "fr": "Hej, vad roligt att se dig!",
+          "en": "Hello, how lovely to see you!",
+          "note": "Hej works in many Swedish everyday encounters. God morgon, god kväll and god natt have different time and social settings. Tack can thank someone or help make a request polite, while ursäkta and förlåt serve different purposes in context.",
+          "ex": "Hej, vad roligt att se dig!",
+          "exEn": "Hello, how lovely to see you!",
+          "blank": "Hej",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "greetings-politeness.2",
+          "fr": "God morgon, har du sovit gott?",
+          "en": "Good morning, did you sleep well?",
+          "note": "Hej works in many Swedish everyday encounters. God morgon, god kväll and god natt have different time and social settings. Tack can thank someone or help make a request polite, while ursäkta and förlåt serve different purposes in context.",
+          "ex": "God morgon, har du sovit gott?",
+          "exEn": "Good morning, did you sleep well?",
+          "blank": "morgon",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "greetings-politeness.3",
+          "fr": "God natt, sov gott.",
+          "en": "Good night, sleep well.",
+          "note": "This is a bedtime wish.",
+          "ex": "God natt, sov gott.",
+          "exEn": "Good night, sleep well.",
+          "blank": "natt",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "greetings-politeness.4",
+          "fr": "Ursäkta, är den här platsen ledig?",
+          "en": "Excuse me, is this seat free?",
+          "note": "Hej works in many Swedish everyday encounters. God morgon, god kväll and god natt have different time and social settings. Tack can thank someone or help make a request polite, while ursäkta and förlåt serve different purposes in context.",
+          "ex": "Ursäkta, är den här platsen ledig?",
+          "exEn": "Excuse me, is this seat free?",
+          "blank": "Ursäkta",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "greetings-politeness.5",
+          "fr": "Förlåt att jag kom sent.",
+          "en": "Sorry that I arrived late.",
+          "note": "Hej works in many Swedish everyday encounters. God morgon, god kväll and god natt have different time and social settings. Tack can thank someone or help make a request polite, while ursäkta and förlåt serve different purposes in context.",
+          "ex": "Förlåt att jag kom sent.",
+          "exEn": "Sorry that I arrived late.",
+          "blank": "Förlåt",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "greetings-politeness.6",
+          "fr": "Tack för hjälpen igår.",
+          "en": "Thanks for your help yesterday.",
+          "note": "Hej works in many Swedish everyday encounters. God morgon, god kväll and god natt have different time and social settings. Tack can thank someone or help make a request polite, while ursäkta and förlåt serve different purposes in context.",
+          "ex": "Tack för hjälpen igår.",
+          "exEn": "Thanks for your help yesterday.",
+          "blank": "Tack",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "greetings-politeness.7",
+          "fr": "Varsågod, här är din bok.",
+          "en": "Here you are; here is your book.",
+          "note": "Hej works in many Swedish everyday encounters. God morgon, god kväll and god natt have different time and social settings. Tack can thank someone or help make a request polite, while ursäkta and förlåt serve different purposes in context.",
+          "ex": "Varsågod, här är din bok.",
+          "exEn": "Here you are; here is your book.",
+          "blank": "Varsågod",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "greetings-politeness.8",
+          "fr": "Vi ses på fredag!",
+          "en": "See you on Friday!",
+          "note": "Hej works in many Swedish everyday encounters. God morgon, god kväll and god natt have different time and social settings. Tack can thank someone or help make a request polite, while ursäkta and förlåt serve different purposes in context.",
+          "ex": "Vi ses på fredag!",
+          "exEn": "See you on Friday!",
+          "blank": "ses",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "greetings-politeness.9",
+          "fr": "En kopp kaffe, tack.",
+          "en": "A cup of coffee, please.",
+          "note": "Hej works in many Swedish everyday encounters. God morgon, god kväll and god natt have different time and social settings. Tack can thank someone or help make a request polite, while ursäkta and förlåt serve different purposes in context.",
+          "ex": "En kopp kaffe, tack.",
+          "exEn": "A cup of coffee, please.",
+          "blank": "tack",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "greetings-politeness.10",
+          "fr": "Hej då, ha en bra dag!",
+          "en": "Goodbye, have a good day!",
+          "note": "Hej works in many Swedish everyday encounters. God morgon, god kväll and god natt have different time and social settings. Tack can thank someone or help make a request polite, while ursäkta and förlåt serve different purposes in context.",
+          "ex": "Hej då, ha en bra dag!",
+          "exEn": "Goodbye, have a good day!",
+          "blank": "Hej då",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "greetings-politeness.p1",
+          "fr": "Du vill få en främmande persons uppmärksamhet.",
+          "en": "Ursäkta …",
+          "ex": "Ursäkta, är den här platsen ledig?",
+          "exEn": "Excuse me, is this seat free?",
+          "options": [
+            "Sov gott!",
+            "Grattis!",
+            "Hej då!"
+          ],
+          "mode": "recognition",
+          "ask": "Du vill få en främmande persons uppmärksamhet. — Which opening politely gets their attention?"
+        },
+        {
+          "id": "greetings-politeness.p2",
+          "fr": "Förlåt att jag kom sent.",
+          "en": "apologising for being late",
+          "ex": "Förlåt att jag kom sent.",
+          "exEn": "Sorry that I arrived late.",
+          "options": [
+            "asking for the time",
+            "saying good night",
+            "congratulating a friend"
+          ],
+          "mode": "recognition",
+          "ask": "Förlåt att jag kom sent. — What is the speaker doing?"
+        },
+        {
+          "id": "greetings-politeness.p3",
+          "fr": "Nu går jag och lägger mig.",
+          "en": "Sov gott!",
+          "ex": "Nu går jag och lägger mig. God natt!",
+          "exEn": "I am going to bed now. Good night!",
+          "options": [
+            "God morgon!",
+            "Välkommen!",
+            "Grattis!"
+          ],
+          "mode": "recognition",
+          "ask": "Nu går jag och lägger mig. — Which reply wishes this person a good night's sleep?"
+        }
+      ]
+    },
+    {
+      "id": "du-as-default",
+      "category": "register",
+      "level": "A1",
+      "teaching": {
+        "rule": "In contemporary Swedish, du is the usual singular form even with many strangers or officials. Ni ordinarily addresses several people. Some speakers use singular ni in service encounters, but people differ in how formal or distant it sounds.",
+        "examples": [
+          {
+            "fr": "Har du tid ett ögonblick?",
+            "en": "Do you have a moment?",
+            "note": "In contemporary Swedish, du is the usual singular form even with many strangers or officials. Ni ordinarily addresses several people. Some speakers use singular ni in service encounters, but people differ in how formal or distant it sounds."
+          },
+          {
+            "fr": "Hej allihop, vill ni sitta här?",
+            "en": "Hello everyone, would you like to sit here?",
+            "note": "In contemporary Swedish, du is the usual singular form even with many strangers or officials. Ni ordinarily addresses several people. Some speakers use singular ni in service encounters, but people differ in how formal or distant it sounds."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ursäkta, vet du var tåget går?",
+            "en": "Excuse me, do you know where the train leaves from?",
+            "note": "Singular du is possible when politely asking a stranger."
+          }
+        ],
+        "commonMistake": "Do not assume that a stranger must be ni because other languages have a compulsory formal pronoun. Use the number and the relationship in the scene."
+      },
+      "items": [
+        {
+          "id": "du-as-default.1",
+          "fr": "Har du tid ett ögonblick?",
+          "en": "Do you have a moment?",
+          "note": "In contemporary Swedish, du is the usual singular form even with many strangers or officials. Ni ordinarily addresses several people. Some speakers use singular ni in service encounters, but people differ in how formal or distant it sounds.",
+          "ex": "Har du tid ett ögonblick?",
+          "exEn": "Do you have a moment?",
+          "blank": "du",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "du-as-default.2",
+          "fr": "Hej allihop, vill ni sitta här?",
+          "en": "Hello everyone, would you like to sit here?",
+          "note": "In contemporary Swedish, du is the usual singular form even with many strangers or officials. Ni ordinarily addresses several people. Some speakers use singular ni in service encounters, but people differ in how formal or distant it sounds.",
+          "ex": "Hej allihop, vill ni sitta här?",
+          "exEn": "Hello everyone, would you like to sit here?",
+          "blank": "ni",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "du-as-default.3",
+          "fr": "Ursäkta, vet du var tåget går?",
+          "en": "Excuse me, do you know where the train leaves from?",
+          "note": "Singular du is possible when politely asking a stranger.",
+          "ex": "Ursäkta, vet du var tåget går?",
+          "exEn": "Excuse me, do you know where the train leaves from?",
+          "blank": "du",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "du-as-default.4",
+          "fr": "Vad heter du i förnamn?",
+          "en": "What is your first name?",
+          "note": "In contemporary Swedish, du is the usual singular form even with many strangers or officials. Ni ordinarily addresses several people. Some speakers use singular ni in service encounters, but people differ in how formal or distant it sounds.",
+          "ex": "Vad heter du i förnamn?",
+          "exEn": "What is your first name?",
+          "blank": "du",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "du-as-default.5",
+          "fr": "Lina och Ali, kan ni komma hit?",
+          "en": "Lina and Ali, can you come here?",
+          "note": "In contemporary Swedish, du is the usual singular form even with many strangers or officials. Ni ordinarily addresses several people. Some speakers use singular ni in service encounters, but people differ in how formal or distant it sounds.",
+          "ex": "Lina och Ali, kan ni komma hit?",
+          "exEn": "Lina and Ali, can you come here?",
+          "blank": "ni",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "du-as-default.6",
+          "fr": "Behöver du en påse?",
+          "en": "Do you need a bag?",
+          "note": "In contemporary Swedish, du is the usual singular form even with many strangers or officials. Ni ordinarily addresses several people. Some speakers use singular ni in service encounters, but people differ in how formal or distant it sounds.",
+          "ex": "Behöver du en påse?",
+          "exEn": "Do you need a bag?",
+          "blank": "du",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "du-as-default.7",
+          "fr": "Är ni klara, barn?",
+          "en": "Are you ready, children?",
+          "note": "In contemporary Swedish, du is the usual singular form even with many strangers or officials. Ni ordinarily addresses several people. Some speakers use singular ni in service encounters, but people differ in how formal or distant it sounds.",
+          "ex": "Är ni klara, barn?",
+          "exEn": "Are you ready, children?",
+          "blank": "ni",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "du-as-default.8",
+          "fr": "Jag skickar filen till dig, Bo.",
+          "en": "I will send the file to you, Bo.",
+          "note": "In contemporary Swedish, du is the usual singular form even with many strangers or officials. Ni ordinarily addresses several people. Some speakers use singular ni in service encounters, but people differ in how formal or distant it sounds.",
+          "ex": "Jag skickar filen till dig, Bo.",
+          "exEn": "I will send the file to you, Bo.",
+          "blank": "dig",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "du-as-default.9",
+          "fr": "Jag visar er vägen, allesammans.",
+          "en": "I will show you all the way.",
+          "note": "In contemporary Swedish, du is the usual singular form even with many strangers or officials. Ni ordinarily addresses several people. Some speakers use singular ni in service encounters, but people differ in how formal or distant it sounds.",
+          "ex": "Jag visar er vägen, allesammans.",
+          "exEn": "I will show you all the way.",
+          "blank": "er",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "du-as-default.10",
+          "fr": "Vill du ha hjälp med väskan?",
+          "en": "Would you like help with the bag?",
+          "note": "In contemporary Swedish, du is the usual singular form even with many strangers or officials. Ni ordinarily addresses several people. Some speakers use singular ni in service encounters, but people differ in how formal or distant it sounds.",
+          "ex": "Vill du ha hjälp med väskan?",
+          "exEn": "Would you like help with the bag?",
+          "blank": "du",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "du-as-default.p1",
+          "fr": "Hej allihop, vill ___ sitta här?",
+          "en": "ni",
+          "ex": "Hej allihop, vill ni sitta här?",
+          "exEn": "Hello everyone, would you like to sit here?",
+          "options": [
+            "du",
+            "han",
+            "hon"
+          ],
+          "mode": "recognition",
+          "ask": "Hej allihop, vill ___ sitta här? — Which pronoun addresses this whole group?"
+        },
+        {
+          "id": "du-as-default.p2",
+          "fr": "Ursäkta, vet du var tåget går?",
+          "en": "The speaker addresses one person; this can be polite.",
+          "ex": "Ursäkta, vet du var tåget går?",
+          "exEn": "Excuse me, do you know where the train leaves from?",
+          "options": [
+            "The speaker must be addressing several people.",
+            "The listener is definitely a child.",
+            "The speaker is insulting a stranger."
+          ],
+          "mode": "recognition",
+          "ask": "Ursäkta, vet du var tåget går? — What does singular du imply on its own here?"
+        },
+        {
+          "id": "du-as-default.p3",
+          "fr": "Hej elever, ser ni tavlan?",
+          "en": "the group of students",
+          "ex": "Hej elever, ser ni tavlan?",
+          "exEn": "Hello students, can you see the board?",
+          "options": [
+            "one absent teacher",
+            "the speaker alone",
+            "the board"
+          ],
+          "mode": "recognition",
+          "ask": "Hej elever, ser ni tavlan? — Who is ni addressing?"
         }
       ]
     }

@@ -3,3 +3,7 @@
 [V-doc] Curriculum and notes e88933bd. Swedish accuracy A and pedagogy B for the first ten at 9ec502e found that English “read” allowed the past. The probe now uses an explicitly ongoing present. The subject de is no longer printed as the answer in the question about spoken dom. The negative-clause question now requires preserving the modal and the action as well as the subject, and the neuter reference example uses a glass. The original ten concepts had twenty familiar probe examples and ten new ones. Familiar questions establish practice, while evidence of transfer requires unseen examples.
 
 [V-doc] B for lessons 11–20 at d4d0c83. The modal sitt(a) prompt now compares sitta / att sitta and an unseen cykla question compares cykla / att cykla after kan.
+
+[V-doc] B for concepts 21–30 at 97c6ae4. One of the three clock questions now tests the amount due in kronor and öre using four prices with comma decimals. The skoldörr question now contrasts skoldörr, skol dörr, dörrskol and skoladörr. The matched family relationships are retained.
+
+[V-doc] Accuracy A 11–40 at 7ed064f. The teacher thanks the learner unambiguously, väns is now the genitive blank, and paired statement/question examples explain tycker om. Formal reading-only denna/detta teaching rows have testable false. The nurse works the night shift, and the last-Monday probe and explanation both use “Jag kom hit i måndags.”

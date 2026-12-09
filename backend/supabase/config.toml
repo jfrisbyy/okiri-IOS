@@ -153,3 +153,8 @@ verify_jwt = false
 
 [functions.pack_pregen]
 verify_jwt = false
+
+# Okiri Kids (migration 0044, docs/okiri-kids-v1-build.md §4): parents authorise in code (a signed-in adult's JWT),
+# devices with their own paired token (X-Kids-Device); the gateway's JWT check would refuse the device calls.
+[functions.kids]
+verify_jwt = false

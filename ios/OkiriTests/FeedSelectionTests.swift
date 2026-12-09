@@ -75,7 +75,8 @@ struct FeedSelectionTests {
         #expect(model.hasLoaded)
         #expect(model.items.isEmpty)
         #expect(model.emptyInventoryMessage == "Follow creators or topics to see their posts here.")
-        #expect(await pages.requests.isEmpty)
+        let requests = await pages.requests
+        #expect(requests.isEmpty)
     }
 
     @Test func restoreRevalidatesAnItemFoundOnALaterPage() async {

@@ -27,7 +27,7 @@ jobs:
           device=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; d=json.load(sys.stdin)["devices"]; print(next(x["udid"] for r,group in sorted(d.items(), reverse=True) if ".iOS-" in r for x in group if x["name"].startswith("iPhone")))')
           xcrun simctl boot "$device"
           xcrun simctl bootstatus "$device" -b
-          xcodebuild test -project ios/Okiri.xcodeproj -scheme Okiri \
+          if xcodebuild test -project ios/Okiri.xcodeproj -scheme Okiri \
             -destination "platform=iOS Simulator,id=$device" CODE_SIGNING_ALLOWED=NO \
             -parallel-testing-enabled NO -resultBundlePath native-ui.xcresult \
             -only-testing:OkiriTests/StoreModeTests \
@@ -42,7 +42,22 @@ jobs:
             -only-testing:OkiriUITests/TalkReplayUITests \
             -only-testing:OkiriUITests/TalkRecognitionFallbackUITests \
             -only-testing:OkiriUITests/SpeakJournalUITests \
-            -only-testing:OkiriUITests/SpeakArchiveUITests
+            -only-testing:OkiriUITests/SpeakArchiveUITests 2>&1 | tee native-ui-xcodebuild.log; then
+            echo "Okiri simulator test command succeeded at $GITHUB_SHA."
+          else
+            result=$?
+            python3 - <<'PYTHON'
+          from pathlib import Path
+
+          log = Path("native-ui-xcodebuild.log").read_text(errors="replace").splitlines()
+          diagnostics = list(dict.fromkeys(
+              line.strip() for line in log if "error:" in line or "Assertion Failure" in line
+          ))
+          for line in diagnostics[:16]:
+              print("::error title=Okiri simulator::" + line[:1000].replace("%", "%25"))
+          PYTHON
+            exit "$result"
+          fi
       - name: Export simulator evidence
         if: always()
         shell: bash
@@ -58,4 +73,5 @@ jobs:
           path: |
             native-ui.xcresult
             native-ui-summary.json
+            native-ui-xcodebuild.log
             native-ui-attachments

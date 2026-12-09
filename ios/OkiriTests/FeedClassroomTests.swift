@@ -41,11 +41,12 @@ struct FeedClassroomTests {
                     FeedClassProgress(assignments: 0, completedAssignments: 0, attempts: 0))
         let aggregate = Data(#"{"result":{"visibility":"aggregate","totals":{}}}"#.utf8)
         #expect(FeedClassroomClient.decodeProgress(aggregate, membership: expected) == nil)
-        let mixed = try JSONSerialization.data(withJSONObject: ["result": [
-            "visibility": "detail", "rows": [],
-            "activity": [["class_id": UUID().uuidString, "student_id": expected.accountID.uuidString,
-                          "target_language": expected.target, "attempts": 5]]
-        ]])
+        let foreignActivity: [String: Any] = [
+            "class_id": UUID().uuidString, "student_id": expected.accountID.uuidString,
+            "target_language": expected.target, "attempts": 5
+        ]
+        let result: [String: Any] = ["visibility": "detail", "rows": [String](), "activity": [foreignActivity]]
+        let mixed = try JSONSerialization.data(withJSONObject: ["result": result])
         #expect(FeedClassroomClient.decodeProgress(mixed, membership: expected) == nil)
     }
 

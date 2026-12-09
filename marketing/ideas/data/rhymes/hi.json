@@ -1,0 +1,431 @@
+{
+ "_doc": "Edition-checked Rhymes & tales texts. See content/rhymes/ for the original, gloss, rights basis, and suitability.",
+ "lang": "hi",
+ "items": [
+  {
+   "id": "choose-your-words",
+   "kind": "verse",
+   "title": "बोलै बोल बिचारि के, बैठै ठौर सँभारि",
+   "title_en": "Choose your words",
+   "author": "Kabir, traditional attribution",
+   "source": {
+    "url": "https://archive.org/download/dli.ministry.29057/page/n171.jpg",
+    "edition": "कबीर साखी संग्रह (Kabīr sākhī saṅgrah), Belvedere, Allahabad, 1912. Ministry of Culture scan",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 161, speech section, numbered verse 10. The entry number is cited here and omitted from the quoted lines. Editorial footnote signs, where present, are excluded."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical devotional Hindi / Sant poetry",
+    "period spelling, not modern Hindi prose",
+    "original sacred-poetry context"
+   ],
+   "note_en": "Verse. Read the exact text and literal gloss in content/rhymes/hi/choose-your-words.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "elephant-and-dog",
+   "kind": "verse",
+   "title": "कबीर धीरज के धरे, हाथी मन भर खाय",
+   "title_en": "Elephant and dog",
+   "author": "Kabir, traditional attribution",
+   "source": {
+    "url": "https://archive.org/download/dli.ministry.29057/page/n166.jpg",
+    "edition": "कबीर साखी संग्रह (Kabīr sākhī saṅgrah), Belvedere, Allahabad, 1912. Ministry of Culture scan",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 156, patience section, numbered verse 3. The entry number is cited here and omitted from the quoted lines. Editorial footnote signs, where present, are excluded."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical devotional Hindi / Sant poetry",
+    "period spelling, not modern Hindi prose",
+    "original sacred-poetry context",
+    "discuss the imagery without ranking or shaming children",
+    "मन is a historical unit of weight here"
+   ],
+   "note_en": "Verse. Read the exact text and literal gloss in content/rhymes/hi/elephant-and-dog.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "gold-and-glass",
+   "kind": "verse",
+   "title": "कबीर लज्जा लोक की, बोलै नाहीं साँच",
+   "title_en": "Gold and glass",
+   "author": "Kabir, traditional attribution",
+   "source": {
+    "url": "https://archive.org/download/dli.ministry.29057/page/n169.jpg",
+    "edition": "कबीर साखी संग्रह (Kabīr sākhī saṅgrah), Belvedere, Allahabad, 1912. Ministry of Culture scan",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 159, truth section, numbered verse 15. The entry number is cited here and omitted from the quoted lines. Editorial footnote signs, where present, are excluded."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical devotional Hindi / Sant poetry",
+    "period spelling, not modern Hindi prose",
+    "original sacred-poetry context"
+   ],
+   "note_en": "Verse. Read the exact text and literal gloss in content/rhymes/hi/gold-and-glass.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "losing-and-winning",
+   "kind": "verse",
+   "title": "मन के हारे हार है, मन के जीते जीत",
+   "title_en": "Losing and winning",
+   "author": "Kabir, traditional attribution",
+   "source": {
+    "url": "https://archive.org/download/dli.ministry.29057/page/n179.jpg",
+    "edition": "कबीर साखी संग्रह (Kabīr sākhī saṅgrah), Belvedere, Allahabad, 1912. Ministry of Culture scan",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 169, mind section, numbered verse 66. The entry number is cited here and omitted from the quoted lines. Editorial footnote signs, where present, are excluded."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical devotional Hindi / Sant poetry",
+    "period spelling, not modern Hindi prose",
+    "original sacred-poetry context",
+    "the Beloved is spiritual; outcomes are not a measure of a learner’s willpower"
+   ],
+   "note_en": "Verse. Read the exact text and literal gloss in content/rhymes/hi/losing-and-winning.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "one-insult",
+   "kind": "verse",
+   "title": "आवत गारी एक है, उलटत होय अनेक",
+   "title_en": "One insult",
+   "author": "Kabir, traditional attribution",
+   "source": {
+    "url": "https://archive.org/download/dli.ministry.29057/page/n164.jpg",
+    "edition": "कबीर साखी संग्रह (Kabīr sākhī saṅgrah), Belvedere, Allahabad, 1912. Ministry of Culture scan",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 154, forgiveness section, numbered verse 5. The entry number is cited here and omitted from the quoted lines. Editorial footnote signs, where present, are excluded."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical devotional Hindi / Sant poetry",
+    "period spelling, not modern Hindi prose",
+    "original sacred-poetry context",
+    "never use to discourage seeking help or reporting harm"
+   ],
+   "note_en": "Verse. Read the exact text and literal gloss in content/rhymes/hi/one-insult.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "sharing-a-piece-of-bread",
+   "kind": "verse",
+   "title": "सतही में सत बाँटई, रोटी में तैं टूक",
+   "title_en": "Sharing a piece of bread",
+   "author": "Kabir, traditional attribution",
+   "source": {
+    "url": "https://archive.org/download/dli.ministry.29057/page/n90.jpg",
+    "edition": "कबीर साखी संग्रह (Kabīr sākhī saṅgrah), Belvedere, Allahabad, 1912. Ministry of Culture scan",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 80, generosity section, numbered verse 9. The entry number is cited here and omitted from the quoted lines. Editorial footnote signs, where present, are excluded."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical devotional Hindi / Sant poetry",
+    "period spelling, not modern Hindi prose",
+    "original sacred-poetry context"
+   ],
+   "note_en": "Verse. Read the exact text and literal gloss in content/rhymes/hi/sharing-a-piece-of-bread.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-ant-and-the-elephant",
+   "kind": "verse",
+   "title": "दाया दिल में राखिये, तू क्यों निरदइ होय",
+   "title_en": "The ant and the elephant",
+   "author": "Kabir, traditional attribution",
+   "source": {
+    "url": "https://archive.org/download/dli.ministry.29057/page/n167.jpg",
+    "edition": "कबीर साखी संग्रह (Kabīr sākhī saṅgrah), Belvedere, Allahabad, 1912. Ministry of Culture scan",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 157, compassion section, numbered verse 2. The entry number is cited here and omitted from the quoted lines. Editorial footnote signs, where present, are excluded."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical devotional Hindi / Sant poetry",
+    "period spelling, not modern Hindi prose",
+    "original sacred-poetry context",
+    "reference to the Lord"
+   ],
+   "note_en": "Verse. Read the exact text and literal gloss in content/rhymes/hi/the-ant-and-the-elephant.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-colours-of-the-mind",
+   "kind": "verse",
+   "title": "मन के बहुतक रंग हैं, छिन छिन बदलै सोय",
+   "title_en": "The colours of the mind",
+   "author": "Kabir, traditional attribution",
+   "source": {
+    "url": "https://archive.org/download/dli.ministry.29057/page/n176.jpg",
+    "edition": "कबीर साखी संग्रह (Kabīr sākhī saṅgrah), Belvedere, Allahabad, 1912. Ministry of Culture scan",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 166, mind section, numbered verse 30. The entry number is cited here and omitted from the quoted lines. Editorial footnote signs, where present, are excluded."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical devotional Hindi / Sant poetry",
+    "period spelling, not modern Hindi prose",
+    "original sacred-poetry context"
+   ],
+   "note_en": "Verse. Read the exact text and literal gloss in content/rhymes/hi/the-colours-of-the-mind.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-date-palm",
+   "kind": "verse",
+   "title": "बड़ा हुआ तो क्या हुआ, जैसे पेड़ खजूर",
+   "title_en": "The date palm",
+   "author": "Kabir, traditional attribution",
+   "source": {
+    "url": "https://archive.org/download/dli.ministry.29057/page/n160.jpg",
+    "edition": "कबीर साखी संग्रह (Kabīr sākhī saṅgrah), Belvedere, Allahabad, 1912. Ministry of Culture scan",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 150, pride section, numbered verse 10. The entry number is cited here and omitted from the quoted lines. Editorial footnote signs, where present, are excluded."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical devotional Hindi / Sant poetry",
+    "period spelling, not modern Hindi prose",
+    "original sacred-poetry context",
+    "discuss the imagery without ranking or shaming children"
+   ],
+   "note_en": "Verse. Read the exact text and literal gloss in content/rhymes/hi/the-date-palm.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-gardener-and-the-season",
+   "kind": "verse",
+   "title": "धीरे धीरे रे मना, धीरे सब कछु होय",
+   "title_en": "The gardener and the season",
+   "author": "Kabir, traditional attribution",
+   "source": {
+    "url": "https://archive.org/download/dli.ministry.29057/page/n165.jpg",
+    "edition": "कबीर साखी संग्रह (Kabīr sākhī saṅgrah), Belvedere, Allahabad, 1912. Ministry of Culture scan",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 155, patience section, numbered verse 2. The entry number is cited here and omitted from the quoted lines. Editorial footnote signs, where present, are excluded."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical devotional Hindi / Sant poetry",
+    "period spelling, not modern Hindi prose",
+    "original sacred-poetry context",
+    "discuss the imagery without ranking or shaming children"
+   ],
+   "note_en": "Verse. Read the exact text and literal gloss in content/rhymes/hi/the-gardener-and-the-season.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-heavier-scale",
+   "kind": "verse",
+   "title": "कबीर नवै सो आप को, पर को नवै न कोय",
+   "title_en": "The heavier scale",
+   "author": "Kabir, traditional attribution",
+   "source": {
+    "url": "https://archive.org/download/dli.ministry.29057/page/n166.jpg",
+    "edition": "कबीर साखी संग्रह (Kabīr sākhī saṅgrah), Belvedere, Allahabad, 1912. Ministry of Culture scan",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 156, humility section, numbered verse 6. The entry number is cited here and omitted from the quoted lines. Editorial footnote signs, where present, are excluded."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical devotional Hindi / Sant poetry",
+    "period spelling, not modern Hindi prose",
+    "original sacred-poetry context",
+    "discuss the imagery without ranking or shaming children"
+   ],
+   "note_en": "Verse. Read the exact text and literal gloss in content/rhymes/hi/the-heavier-scale.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-river-and-the-gift",
+   "kind": "verse",
+   "title": "दान दिये धन ना घटै, नदी न घटै नीर",
+   "title_en": "The river and the gift",
+   "author": "Kabir, traditional attribution",
+   "source": {
+    "url": "https://archive.org/download/dli.ministry.29057/page/n90.jpg",
+    "edition": "कबीर साखी संग्रह (Kabīr sākhī saṅgrah), Belvedere, Allahabad, 1912. Ministry of Culture scan",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 80, generosity section, numbered verse 8. The entry number is cited here and omitted from the quoted lines. Editorial footnote signs, where present, are excluded."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical devotional Hindi / Sant poetry",
+    "period spelling, not modern Hindi prose",
+    "original sacred-poetry context"
+   ],
+   "note_en": "Verse. Read the exact text and literal gloss in content/rhymes/hi/the-river-and-the-gift.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "truth-in-the-heart",
+   "kind": "verse",
+   "title": "साँच बराबर तप नहीं, झूठ बराबर पाप",
+   "title_en": "Truth in the heart",
+   "author": "Kabir, traditional attribution",
+   "source": {
+    "url": "https://archive.org/download/dli.ministry.29057/page/n168.jpg",
+    "edition": "कबीर साखी संग्रह (Kabīr sākhī saṅgrah), Belvedere, Allahabad, 1912. Ministry of Culture scan",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 158, truth section, numbered verse 1. The entry number is cited here and omitted from the quoted lines. Editorial footnote signs, where present, are excluded."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical devotional Hindi / Sant poetry",
+    "period spelling, not modern Hindi prose",
+    "original sacred-poetry context"
+   ],
+   "note_en": "Verse. Read the exact text and literal gloss in content/rhymes/hi/truth-in-the-heart.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "water-in-a-boat",
+   "kind": "verse",
+   "title": "जो जल बाढ़ै नाव में, घर में बाढ़ै दाम",
+   "title_en": "Water in a boat",
+   "author": "Kabir, traditional attribution",
+   "source": {
+    "url": "https://archive.org/download/dli.ministry.29057/page/n90.jpg",
+    "edition": "कबीर साखी संग्रह (Kabīr sākhī saṅgrah), Belvedere, Allahabad, 1912. Ministry of Culture scan",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 80, generosity section, numbered verse 3. The entry number is cited here and omitted from the quoted lines. Editorial footnote signs, where present, are excluded."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical devotional Hindi / Sant poetry",
+    "period spelling, not modern Hindi prose",
+    "original sacred-poetry context"
+   ],
+   "note_en": "Verse. Read the exact text and literal gloss in content/rhymes/hi/water-in-a-boat.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "water-seeks-low-ground",
+   "kind": "verse",
+   "title": "ऊँचे पानी ना टिकै, नीचे ही ठहराय",
+   "title_en": "Water seeks low ground",
+   "author": "Kabir, traditional attribution",
+   "source": {
+    "url": "https://archive.org/download/dli.ministry.29057/page/n167.jpg",
+    "edition": "कबीर साखी संग्रह (Kabīr sākhī saṅgrah), Belvedere, Allahabad, 1912. Ministry of Culture scan",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 157, humility section, numbered verse 8. The entry number is cited here and omitted from the quoted lines. Editorial footnote signs, where present, are excluded."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical devotional Hindi / Sant poetry",
+    "period spelling, not modern Hindi prose",
+    "original sacred-poetry context",
+    "discuss the imagery without ranking or shaming children"
+   ],
+   "note_en": "Verse. Read the exact text and literal gloss in content/rhymes/hi/water-seeks-low-ground.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "wealth-of-contentment",
+   "kind": "verse",
+   "title": "गोधन गजधन बाजधन, और रतन धन खान",
+   "title_en": "Wealth of contentment",
+   "author": "Kabir, traditional attribution",
+   "source": {
+    "url": "https://archive.org/download/dli.ministry.29057/page/n165.jpg",
+    "edition": "कबीर साखी संग्रह (Kabīr sākhī saṅgrah), Belvedere, Allahabad, 1912. Ministry of Culture scan",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 155, contentment section, numbered verse 6. The entry number is cited here and omitted from the quoted lines. Editorial footnote signs, where present, are excluded."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical devotional Hindi / Sant poetry",
+    "period spelling, not modern Hindi prose",
+    "original sacred-poetry context"
+   ],
+   "note_en": "Verse. Read the exact text and literal gloss in content/rhymes/hi/wealth-of-contentment.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  }
+ ]
+}

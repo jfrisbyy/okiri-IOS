@@ -31,7 +31,7 @@
 [x] 27. ja — 19 independently checked pieces.
 [x] 28. ko — 16 independently checked pieces.
 [x] 29. zh — 17 independently checked pieces.
-[ ] 30. hi — verify 15–30 eligible pieces.
+[x] 30. hi — 16 independently checked pieces.
 [x] 31. ar — 18 independently checked pieces.
 [x] 32. ms — 18 independently checked pieces.
 [x] 33. vi — 21 independently checked pieces.

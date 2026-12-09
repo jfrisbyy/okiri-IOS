@@ -164,9 +164,7 @@ nonisolated struct Concept: Codable, Identifiable, Hashable {
         let proofKinds = productive ? evidence : evidence.intersection([.recognition])
         if correct && !untested && !proofKinds.isEmpty && !dayKey.isEmpty {
             proof.record(proofKinds, dayKey: dayKey)
-            if !isProvisional {
-                lastQualifyingEvidenceAt = max(lastQualifyingEvidenceAt ?? now, now)
-            }
+            lastQualifyingEvidenceAt = max(lastQualifyingEvidenceAt ?? now, now)
         }
         // Wave 2 hysteresis: mastery the rule counted is held until it really slips.
         settleMasteryHold(wasMastered: wasProvenMastered, graded: !untested, now: now)

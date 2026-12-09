@@ -50,7 +50,7 @@ struct ScopedMasteryRuleTests {
         #expect(MasteryRule.needs(concept) == [.estimate])
     }
 
-    @Test func aRetryAndAProvisionalAnswerCannotSetIndependentRecency() throws {
+    @Test func aRetryCannotSetIndependentRecency() throws {
         let id = "present-er-verbs"
         var gap = EngineFixtures.gap("synthetic-grammar-gap", concept: id)
         gap.lemmaId = 13
@@ -69,13 +69,27 @@ struct ScopedMasteryRuleTests {
                                  isCheckIn: false, now: now, firstTry: false)
         #expect(store.concept(id)?.proof.isEmpty == true)
         #expect(store.vocabularyModel.trackedCount == 0)
+    }
 
-        store.concepts[0].isProvisional = true
+    @Test func aPlacementSeedHasNoSignalUntilAnIndependentVerificationAnswer() throws {
+        let id = "present-er-verbs"
+        let store = EngineFixtures.store()
+        store.foundationContent = EngineFixtures.syntheticContent(for: [id])
+        let result = PlacementResult(vocabBand: 1, grammarBand: 1, estimatedLevel: .A1, isTrueBeginner: false,
+                                     masteredConceptIds: [id], missedGaps: [], askedCount: 3, correctCount: 3)
+        store.applyPlacement(result, isFirstRun: true, now: now)
+        let seed = try #require(store.concept(id))
+        #expect(seed.isProvisional)
+        #expect(seed.lastQualifyingEvidenceAt == nil)
+
+        let gap = try #require(store.gaps(forConcept: id).first)
+        let when = now.addingTimeInterval(Tuning.seedVerificationDays * EngineFixtures.day)
         store.recordAnswer(gapId: gap.id, correct: true, format: .translation, firstTry: true,
-                           isCheckIn: true, now: now)
-        let provisional = try #require(store.concept(id))
-        #expect(provisional.isProvisional)
-        #expect(provisional.lastQualifyingEvidenceAt == nil)
+                           isCheckIn: true, now: when)
+        let stillProvisional = try #require(store.concept(id))
+        #expect(stillProvisional.isProvisional)
+        #expect(stillProvisional.lastQualifyingEvidenceAt == when)
+        #expect(store.masteryNeeds(id).contains(.verification))
     }
 
     @Test func mergingTheSameConceptPreservesProofAndAnEarnedStampWithoutAddingCounts() {

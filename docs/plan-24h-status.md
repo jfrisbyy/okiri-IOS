@@ -280,3 +280,6 @@ store mode stays off live, caption pulls continue; this session changes neither)
   `Package.resolved` after that run; its macOS run is the one triggered by this push. Lints and
   `union_registries --check` clean at the merge. Not verified: anything on a phone, including the "Sign in" button
   opening the account sheet. Owner-only rows O1–O12 are unchanged.
+- 2026-12-09 23:57 — (phase B session) macOS run 48417828286 (attempt 2; attempt 1 never got a runner) is **green on
+  `dbdd9d0`**, the handover commit: Xcode build with the reader word-sheet edit and the committed `Package.resolved`,
+  and 8 screens × 2 captured. Phase B has nothing unconfirmed on macOS. Still not run on a phone.

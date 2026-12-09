@@ -71,6 +71,14 @@ the app's dark look and any light-mode token change.
 
 NewsService (NewsAPI, retired) is not used.
 
+### Typed catalogue discovery
+
+`POST /functions/v1/typed-search` accepts `{v: 1, language: "fr", scope: {kind: "personal"}, query: {kind: "hashtag", value: "#example"}}`. A whole authored tag uses Unicode NFC and lowercase while preserving accents and script. `C#` is a text query. `lookup` remains delegated to the existing lesson and language lookup surfaces.
+
+A response echoes the query kind, target language and scope. `matched` carries typed hits, `empty` means the selected catalogue had no eligible match, and `unsupported` means the selected catalogue or query kind is unavailable in this configuration. A reviewed tag can return a numeric topic route and eligible video, publisher, story and source hits. The tag’s personal Follow handle uses `kind: "topic"` and the topic ID as a decimal string. Preview and deep open send `target` and `purpose` (`preview` or `open`) in place of `query`, and resolve the target against the current eligible catalogue.
+
+The pinned public adapter reads eligible pool videos and channels explicitly attached to eligible videos. It excludes follower-only or otherwise unavailable videos before returning hits. Reviewed tag mappings, broader reviewed catalogue items and verified classroom membership depend on the relevant backing catalogues. The paired fixture uses synthetic approvals, rights and scope IDs. Classroom requests require a matching server-verified scope and target language, recheck membership before returning, and have no public or provider fallback. Responses use `Cache-Control: private, no-store`.
+
 ### `web-search` contract
 
 ```

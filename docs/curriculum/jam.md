@@ -164,17 +164,17 @@ before content is written on it; *(judgement)* a placement or design decision of
 | | A1 | A2 | B1 | B2 | C1 | C2 |
 |---|---|---|---|---|---|---|
 | **In one line** | Greets, introduces self, buys at a shop and takes a route taxi with help; reads everyday-spelled captions | Talks about the past, habits and plans with *did*, *don*, *neva* and *a go*; handles routine exchanges | Independent on familiar topics; follows call-ins and comedy at moderate speed; moves along the continuum | Follows fast talk, interviews and most lyrics; argues and focuses with verb doubling | Practical fluency: proverbs, humour, quarrel and gossip genres, sung Patwa | Understands everything, including deep rural speech; mediates between Jamaica, the diaspora and outsiders |
-| **Concepts** | 48 | 36 | 38 | 26 | 24 | 16 |
-| Grammar | 17 | 18 | 13 | 5 | 2 | 1 |
+| **Concepts** | 48 | 37 | 38 | 26 | 24 | 16 |
+| Grammar | 17 | 19 | 13 | 5 | 2 | 1 |
 | Vocabulary | 15 | 8 | 7 | 7 | 4 | 2 |
 | Pronunciation | 9 | 2 | 2 | 1 | 2 | 2 |
 | Phrasing | 5 | 5 | 12 | 10 | 10 | 7 |
 | Register | 2 | 3 | 4 | 3 | 6 | 4 |
-| **Counted for level-up** (pronunciation excluded, D8) | 39 | 34 | 36 | 25 | 22 | 14 |
+| **Counted for level-up** (pronunciation excluded, D8) | 39 | 35 | 36 | 25 | 22 | 14 |
 | **Receptive vocabulary target, cumulative lemmas** (planning numbers, not measured) | ~1,000 | ~2,000 | ~3,000 | ~4,500 | ~6,500+ | ~9,000+ |
 | **Feed media** | Learner channels, slow vlogs, children's stories, song hooks with captions | Cooking and family vlogs, simple interviews, comedy skits with captions | Talk-radio call-ins, vox pops, comedy, podcasts, reggae lyrics | Interviews, fast comedy, dancehall lyrics, political speech | Deejaying, verbal quarrels on camera, satire, dub poetry | Anything: rural storytelling, dense lyric wordplay, overlapping argument |
 
-**Total:** 188 concepts (182 before the 9 December revision). Morphology is light, so grammar shrinks fast above B1 and phrasing
+**Total:** 189 concepts (182 before the 9 December revision; 188 after it; 189 since the migration to `docs/languages/STANDARD.md` added `adverbs-jam`). Morphology is light, so grammar shrinks fast above B1 and phrasing
 and register carry the upper levels, as in the Haitian Creole and Lingala maps *(judgement)*.
 
 **Shared ids.** All of `can-do.md` §2's shared ids are used at their default levels.
@@ -272,7 +272,7 @@ unanalysed recognition chunks so that first clips are readable: *nah* (`negation
 
 Can-do statements: `can-do.md` §1, A2 (`cando.a2.*`).
 
-- Grammar (18): `anterior-did`, `marker-combinations`, `completive-don`, `habitual-yuusta`, `negation-with-markers`, `negative-concord-jam`, `fi-possessive`, `demonstratives-dis-dat`, `reflexive-self`, `comparatives-dan`, `serial-verbs-jam`, `haffi-obligation`, `fi-purpose`, `time-clauses-wen`, `quantifiers-nuff`, `associative-plural-dem`, `indefinite-pronouns-jam`, `tag-questions-jam`.
+- Grammar (19): `anterior-did`, `marker-combinations`, `completive-don`, `habitual-yuusta`, `negation-with-markers`, `negative-concord-jam`, `fi-possessive`, `demonstratives-dis-dat`, `reflexive-self`, `comparatives-dan`, `serial-verbs-jam`, `haffi-obligation`, `fi-purpose`, `time-clauses-wen`, `quantifiers-nuff`, `associative-plural-dem`, `indefinite-pronouns-jam`, `tag-questions-jam`, `adverbs-jam`.
 - Vocabulary (8): `shopping-money-vocab`, `travel-transport-vocab`, `health-vocab`, `daily-routine-vocab`, `leisure-sports-vocab`, `describing-people`, `feelings-vocab`, `nature-and-animals-vocab`.
 - Pronunciation (2): `nasal-vowels-jam`, `stress-and-rhythm-jam`.
 - Phrasing (5): `everyday-connectors`, `invitations-and-arrangements`, `online-transactions`, `relaying-the-main-point`, `group-task-language`.
@@ -298,6 +298,7 @@ Can-do statements: `can-do.md` §1, A2 (`cando.a2.*`).
 | `associative-plural-dem` | grammar | dem after a person's name for "that person and the people with them", the same marker as the plural; an dem after a noun or name for "and the rest" | *-dem* / *-dem* [V AP8 ex 8-36]; *an dem* [I] | `plural-dem` | AP8 F24 (associative = additive plural marker), F25 [V] |
 | `indefinite-pronouns-jam` | grammar | Somebody, something, everybody and anything as single words (smaddy, sinting); with no they give the negative forms of negative concord | *smaddy, sinting* / *smadi, sinting* [V AP8 ex 8-159 smadi; FW2 smadi 142×, smaddy 85×, sinting 78× [V computed]] | `pronouns-jam`, `negation-no`, `negative-concord-jam` | AP8 ex 8-159 [V]; FW2 [V computed]; others [I] |
 | `tag-questions-jam` | grammar | Tags that ask for agreement at the end of a statement (iihn, and a tag built on no plus true), and nuh after a command or request to soften or urge it | *iihn* [V WO 8 Dec; FW2 47× [V computed]]; tag on *no* + *true*, softening *nuh* [I] | `questions-jam`, `negation-no`, `imperative-mek-wi` | WO [V 8 Dec]; FW2 [V computed]; [I] |
+| `adverbs-jam` | grammar | Adverbs of frequency and manner come after the verb and its object; degree words sit before a predicate adjective (tuu, "too") or after it (bad, "very"), and only predicative adjectives take them; no adverb-forming ending is needed | *aaftin* "often" after the object [V AP8 ex 8-13]; *tuu* before, *bad* after the adjective [V AP8 F8 comment, ex 8-9, 8-10] | `common-adjectives`, `common-verbs` | AP8 F8 (50/50 before/after), F11 (verb-object-adverb), ex 8-9, 8-10, 8-13 [V 9 Dec]; no adverb-forming ending [I] |
 | `shopping-money-vocab` | vocabulary | Shops, markets, prices in Jamaican dollars, change, phone credit and bank apps | — | `numbers-time` | CEFR; [I] |
 | `travel-transport-vocab` | vocabulary | Route taxis, buses, roads, parishes and travelling between town and country | — | `directions-vocab` | CEFR; [I] |
 | `health-vocab` | vocabulary | Symptoms, the clinic and the pharmacy, and home remedies; the body part as the subject of "hurt" | — | `body-vocab` | CEFR; AP8 F66 [V] |
@@ -326,7 +327,9 @@ many uses of *fi* (W lists four) [V]; *fi* for "should" waits for B1. `respect-a
 is a register concept because Patwa pronouns carry no politeness distinction (AP8 F18) [V].
 The 9 December additions fill checklist gaps found in the completeness pass: the associative
 plural (AP8 F24) [V], indefinite pronouns, and tags with the softening *nuh* (G10 tags, G27 at
-A2) *(judgement)*.
+A2) *(judgement)*. `adverbs-jam` (added in the STANDARD migration, 9 December) answers the
+checklist domain `g-adverbs`, which no concept covered: adverb and degree-word placement
+(AP8 F8, F11) [V].
 
 ### B1: Threshold
 
@@ -770,7 +773,7 @@ greetings-politeness | Greetings and politeness | register | A1 | - | cando.a1.i
 patwa-and-english | Patwa, English and who uses which | register | A1 | - | cando.a1.mediation, cando.a1.reading | Patwa is a full language and the everyday language of most Jamaicans; English is the official language of writing, school and the state; speakers move along a continuum between them
 ```
 
-### A2 (36 concepts)
+### A2 (37 concepts)
 
 ```concepts
 anterior-did | Past with did | grammar | A2 | bare-verb-reading-jam | cando.a2.grammar, cando.a2.speaking | did before a state verb or adjective for the past, and before an action verb for a past before the past or a completed past; the everyday town form
@@ -791,6 +794,7 @@ quantifiers-nuff | Quantity words | grammar | A2 | plural-dem | cando.a2.grammar
 associative-plural-dem | Name plus dem: "X and company" | grammar | A2 | plural-dem | cando.a2.grammar, cando.a2.listening | dem after a person's name for "that person and the people with them", the same marker as the plural; an dem after a noun or name for "and the rest"
 indefinite-pronouns-jam | Somebody, something, everybody | grammar | A2 | pronouns-jam, negation-no, negative-concord-jam | cando.a2.grammar, cando.a2.speaking | Somebody, something, everybody and anything as single words (smaddy, sinting); with no they give the negative forms of negative concord
 tag-questions-jam | Tags and the softening nuh | grammar | A2 | questions-jam, negation-no, imperative-mek-wi | cando.a2.grammar, cando.a2.interaction | Tags that ask for agreement at the end of a statement (iihn, and a tag built on no plus true), and nuh after a command or request to soften or urge it
+adverbs-jam | Adverbs and degree words | grammar | A2 | common-adjectives, common-verbs | cando.a2.grammar | Adverbs of frequency and manner come after the verb and its object; degree words sit before a predicate adjective (tuu, "too") or after it (bad, "very"), and only predicative adjectives take them; no adverb-forming ending is needed
 shopping-money-vocab | Shopping and money | vocabulary | A2 | numbers-time | cando.a2.vocabulary, cando.a2.reading | Shops, markets, prices in Jamaican dollars, change, phone credit and bank apps
 travel-transport-vocab | Travel and transport | vocabulary | A2 | directions-vocab | cando.a2.vocabulary | Route taxis, buses, roads, parishes and travelling between town and country
 health-vocab | Health | vocabulary | A2 | body-vocab | cando.a2.vocabulary | Symptoms, the clinic and the pharmacy, and home remedies; the body part as the subject of "hurt"

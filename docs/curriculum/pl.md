@@ -37,6 +37,18 @@ pronunciation concepts. Prerequisites added: `accusative-singular` for `days-mon
 `adverbs-from-adjectives`. Promises of native, teacher or community review were removed. Totals
 are unchanged at 225 concepts (203 for level-up); per level now 61/45/45/33/24/17.
 
+**Migration (9 Dec 2026, session 8).** Moved to the shared standard `docs/languages/STANDARD.md`.
+This map gains the `## Completeness checklist` section with its ```` ```coverage ```` block (built
+from the old completeness table of the notes and checked against STANDARD §3.3). One concept
+added, none renamed, deleted or re-levelled: A2 `wiedziec-znac-umiec`, because the universal
+domain `v-confusable-verbs` names the know/know contrast and Polish had no concept for
+*wiedzieć*, *znać* and *umieć* (only a contrast line in the `modal-verbs` notes). The reviewers did
+not see it; it is logged under "Post-review changes" in `docs/curriculum/reviews/pl.md`. Totals
+now 226 concepts (204 for level-up); per level 61/46/45/33/24/17. The teaching notes, the
+phonology notes and the frequency plan are now three files (`notes/pl.md`, `phonology/pl.md`,
+`frequency/pl.md`). The former open items of the review are owner items 12–21 in "Judgement
+calls to verify".
+
 **Launch level.** The owner decided on 8 December 2026 that every launch language ships at
 full launch level, with no beta label (`redesign-pass3-notes.md`, "The full launch list").
 Nothing in this map is labelled beta. Routing, sources and the build checklist are in
@@ -757,6 +769,35 @@ In rough order of impact:
     film subtitles; re-check the placements against a spoken list (§2 of the brief) when it
     exists.
 
+Owner items carried over from the review's disagreement log (`docs/curriculum/reviews/pl.md`,
+status `owner`) at the migration to the shared standard, 9 December 2026:
+
+12. **Placements no reference inventory has confirmed** (log 3, 4): `ordinals-and-dates` (A2),
+    `two-way-prepositions` (B1), `powinien-should` (A2), `wiedziec-znac-umiec` (A2, added in the
+    migration) and the cases-as-chunks plan; check against PRG and the PSO requirements
+    (Dz.U. 2016 poz. 405), which no one has read.
+13. **Per-block productive frames** for the grammar concepts (log 6): the notes map every
+    mastery line onto `MasteryRule` by one convention; the exact frame per block is written with
+    the content.
+14. **Native-language pitfalls** for the A2–C2 grammar entries that still have only a general
+    line (log 7); the contrast notes above apply by id in the meantime.
+15. **FrequencyWords as the interim primary** against the brief's pool-captions-first order and
+    `vocabulary-frequency-plan.md` §1.3(6) (log 8; `docs/curriculum/frequency/pl.md`).
+16. **Spelling-norm details** (log 9): the RJP 2026 rule for *by* after conjunctions, the
+    capitalisation of feast and custom names, *tą* for *tę* in speech-like tasks and *Witam* in
+    emails; cite the RJP rule items and PWN *Poradnia*.
+17. **Share-alike and provenance** (log 10): ship a CC BY-SA rank file or keep ranks server-side
+    only; OpenSubtitles provenance as for Lexique.
+18. **FE-21 exemption** (log 11) for `mobile-person-endings-recognition` and
+    `literary-forms-recognition`; the `productive` flag false for the other six recognition-only
+    concepts.
+19. **Unread licences** (log 12): the licence file inside the NKJP 1M archive, the Leipzig terms
+    and any tagger model, before use.
+20. **The index `docs/curriculum/README.md`** (log 13) still lists pl at 216 concepts; it should
+    read 226 (61/46/45/33/24/17) with the pl recognition-only list. Outside this session's files.
+21. **Category of typing concepts** across languages (log 14): `typing-polish-diacritics` is
+    pronunciation here (excluded from level-up), grammar in Greek; STANDARD.md does not settle it.
+
 ---
 
 ## Sources
@@ -803,6 +844,122 @@ In rough order of impact:
   `docs/curriculum/es.md` (structure, chunk-first cases); `docs/launch-languages.md` §1–3
   (Wave C, planning ids); `docs/redesign-pass3-notes.md` (owner decisions of 8 December 2026);
   `docs/languages/pl.md`.
+
+---
+
+## Completeness checklist
+
+The shared standard's checklist (`docs/languages/STANDARD.md` §3), built at the migration of
+9 December 2026 from the completeness table of the interim notes (G1–G30, P1–P6, V1–V4, R1–R4,
+S1–S3) and this map. One row per universal domain of STANDARD §3.3; all 103 shared ids of
+`can-do.md` §2 are in the map, so there are no `shared:` rows; the `specific` rows list the
+Polish concepts that no domain names. No domain is `n/a`: where Polish lacks the category the
+French reference shows (articles, a subjunctive, a pluperfect, a future perfect, a sequence of
+tenses, auxiliary periphrases), the row names the concepts that teach how Polish does without it.
+
+```coverage
+g-nominal-classification | noun-gender-and-endings, virile-plural | Three genders in the singular with masculine animacy; the plural splits virile (groups with a man) from non-virile
+g-determiners-definiteness | no-articles, demonstratives-ten-ta-to | No articles; definiteness from context and word order, with ten, ta, to doing some of the work
+g-number | nominative-plural-basic, virile-plural, irregular-and-mixed-nouns | Plural endings, the virile plural at A2, irregular plurals at B2; number with numerals is in g-quantity
+g-personal-reference | personal-pronouns-and-drop, pronoun-case-forms | Pro-drop; short and long pronoun forms and the n- forms after prepositions
+g-present-nonpast | present-conjugation-types | Three present types learnt from the first- and second-person forms; the perfective present is the future (g-future-simple)
+g-core-irregular-verbs | byc-present, motion-verbs-isc-jechac | być, and iść and jechać with their futures; mieć and chcieć are taught inside present-conjugation-types and modal-verbs
+g-copula-existential | byc-present, to-jest-and-instrumental-chunks, genitive-of-negation | Identity and location with być; to jest for pointing; być with the instrumental for roles; negated existence nie ma with the genitive
+g-possession | possessives-moj-twoj, reflexive-swoj | Possessive adjectives, then swój for the subject's own; have is mieć, a regular verb of the -m, -sz type
+g-negation-basic | negation-nie-and-double, genitive-of-negation | nie before the verb, negative concord, and the genitive of negation
+g-questions-basic | yes-no-questions-czy, question-words | czy in written yes/no questions, rising melody in speech, tag questions; question words
+g-modification-basic | adjective-agreement-basic, adjective-declension-singular, common-adjectives | Adjectives agree in gender, number and case and normally precede the noun
+g-space-basic | locative-basic, motion-to-places, instrumental-z, two-way-prepositions | Prepositions with cases, as chunks at A1; the full location and direction system at B1
+g-modality-basic | modal-verbs | chcieć, móc, musieć, mieć, and the impersonal trzeba and można with the infinitive
+g-future-near | motion-verbs-isc-jechac, future-tense | No separate near future: plans use the present or the perfective future; pójdę and pojadę are the first futures (A1), the future system follows at A2
+g-past-core | past-tense-gender, aspect-pairs | One past tense with gender endings (A1); aspect chooses completed or not (A2)
+g-past-aspect | aspect-pairs, aspect-in-narrative-and-commands, iterative-verbs-and-aspect-nuance | Aspect is lexical (pairs of verbs), not a separate past tense
+g-future-simple | future-tense | Compound future with będę and the perfective present as future
+g-object-reference | accusative-singular, pronoun-case-forms | Object case on nouns and the clitic object pronouns
+g-reflexive-middle | reflexive-sie, reflexive-siebie-and-reciprocals | się verbs at A1; siebie in all cases and reciprocals at B1
+g-imperative | imperative-basic, imperative-full-and-niech, aspect-in-narrative-and-commands | Service imperatives as chunks at A1, formation and niech at A2, aspect in commands at B1
+g-comparison | comparative-superlative, adverbs-from-adjectives, correlative-structures | -szy, -ejszy, naj-, bardziej; adverb comparatives; im ... tym in correlative-structures
+g-adverbs | adverbs-from-adjectives | Adverbs in -o and -e or -ie with stem changes; predicative adverbs of states
+g-time-relations | time-expressions, time-clauses-zanim-dopoki | temu for ago, przez and od for duration, za for in; in-progress is the imperfective (g-past-aspect)
+g-deixis | demonstratives-ten-ta-to | ten, ta, to and tamten
+g-quantity | genitive-after-quantities, numerals-and-case, ordinals-and-dates, numeral-declension | Quantity words and numerals govern case: chunks at A1, the numeral rule at A2, numerals in all cases at B2
+g-relative-basic | relative-ktory | który agreeing with its noun, its case from its own clause; spoken co recognised
+g-necessity-obligation | modal-verbs, powinien-should | musieć, trzeba and the gender-inflected powinien
+g-word-order-clauses | word-order-and-emphasis, sie-and-clitic-placement, stylistic-word-order | Free SVO-based order with given before new; clitic się and short pronouns never first; subordinate clauses keep main-clause order
+g-case-system | case-system-intro, accusative-singular, genitive-case, dative-case, locative-case-full, instrumental-case-full, vocative-in-address, consonant-alternations, plural-cases-basic, plural-declension-full, verb-government | Seven cases, started at A1 as chunks and taught as singular paradigms at A2, plural at B1
+g-conditional-hypothesis | conditional-polite, conditional-full, if-clauses-jesli-gdyby | jeśli for real conditions, gdyby with the conditional for unreal ones; one conditional form serves present and future
+g-mood-intro | zeby-clauses, conditional-full | No subjunctive: irrealis is the conditional (-by) and żeby with the -ł form for wishes, purpose and requests
+g-anteriority-past | aspect-in-narrative-and-commands, time-clauses-zanim-dopoki | No living pluperfect: anteriority is marked by perfective aspect and time clauses; the archaic pluperfect is recognised in literary-forms-recognition
+g-pronoun-system-extended | question-words, reflexive-swoj, indefinite-and-negative-pronouns, reflexive-siebie-and-reciprocals | Interrogative pronouns at A1; swój, siebie and the indefinite series at B1; possessive pronouns are the possessive adjectives used alone
+g-relative-extended | relative-ktory, correlative-structures | który takes any case and preposition from its own clause (A2); correlatives (to, co; ten, kto) at B2
+g-nonfinite-basic | modal-verbs, subordinators-basic, verbal-nouns-nie | Infinitive after modals and verbs; żeby or aby with an infinitive for purpose; verbal nouns in -nie and -cie
+g-reported-speech-basic | indirect-speech-and-questions | że and czy; the original tense is kept
+g-negation-extended | indefinite-and-negative-pronouns, negation-nie-and-double | nikt, nic, nigdy with nie (concord), and the indefinite series
+g-passive | passive-and-impersonal, passive-participles, passive-and-nominal-style | Impersonal -no, -to and się preferred; być or zostać with a passive participle
+g-counterfactual-past | conditional-past-and-concession | The conditional with past reference; the past conditional with był recognised in conditional-full
+g-mood-full | zeby-clauses, conditional-full, conditional-past-and-concession, reported-speech-podobno | No subjunctive mood: the conditional and żeby carry irrealis; concessive conjunctions with the indicative; reportive particles are lexical
+g-reported-speech-full | indirect-speech-and-questions, reported-speech-podobno | No backshift; reported questions with czy; podobno, ponoć and stance-marking reporting verbs at B2
+g-future-anteriority | future-tense, aspect-pairs | No future perfect: the perfective future expresses completion before a future point
+g-causative | causation-kazac-pozwolic | kazać, pozwolić, dać with an infinitive; zmusić do
+g-information-structure | word-order-and-emphasis, stylistic-word-order, colloquial-syntax | Given-new order, sentence-final focus, topic-first speech
+g-nonfinite-advanced | active-participles, adverbial-participles-in-writing, passive-participles | -ący, -ąc, -ny, -ty participles; -wszy recognised
+g-indefinites | indefinite-and-negative-pronouns | ktoś, coś, jakiś, ktokolwiek, byle
+g-literary-forms | active-participles, literary-forms-recognition | The -wszy participle recognised at B2 (active-participles); the pluperfect, short adjectives and older case forms at C2, recognition only
+g-sequence-of-tenses | indirect-speech-and-questions, reported-speech-podobno | Polish has no sequence of tenses: reported clauses keep the tense of the original, taught as a contrast with English
+g-formal-syntax | complex-sentence-architecture, adverbial-participles-in-writing, passive-and-nominal-style | Long written sentences, participle phrases with the same-subject rule, impersonal and nominal style
+g-aspectual-periphrases | iterative-verbs-and-aspect-nuance, prefix-figurative-meanings | Phase and Aktionsart are marked by prefixes (za-, roz- ... się, na- ... się) and iterative verbs rather than auxiliaries; zacząć and przestać with an infinitive are inside iterative-verbs-and-aspect-nuance
+g-nominal-style | passive-and-nominal-style, verbal-nouns-nie, verb-noun-collocations | Nominalisations and verb-noun collocations of news, reports and official Polish
+p-segmental-inventory | sibilant-series, soft-consonants-and-i, y-vs-i-vowel, nasal-vowels, nasal-vowel-variants, consonant-clusters | Three sibilant series, soft consonants, y against i, nasal vowels, clusters
+p-sound-spelling | letter-sound-correspondence, voicing-assimilation, spelling-o-u-rz-z-ch-h, orthography-and-norm-points | Near one-to-one from spelling to sound; the reverse needs ó/u, rz/ż, ch/h (B1) and the norm points (C2)
+p-alphabet-script | alphabet-and-spelling-aloud, typing-polish-diacritics | Latin alphabet with nine diacritic letters; spelling aloud and typing; no script track
+p-prosody-word | penultimate-stress, stress-exceptions-and-variation | Fixed penultimate stress with careful-norm exceptions; no length, tone or pitch accent
+p-intonation | question-intonation, intonation-patterns, expressive-intonation, prosody-for-precision | Rise on yes/no questions without czy; falling statements; attitude contours
+p-connected-speech | assimilation-across-words, connected-speech-reductions, reading-aloud-standard | Voicing across word boundaries, one-letter prepositions, fast-speech reductions (recognition only)
+p-varieties | regional-standard-pronunciation, dialect-pronunciation, regional-accents | Kraków and Poznań sandhi voicing, dialects and regional speech; recognition only
+r-address-system | pan-pani-formal, titles-and-address, vocative-in-address, greetings-politeness | ty against pan, pani, państwo with third-person verbs; titles and the vocative in address
+r-spoken-vs-written | everyday-spoken-forms, informal-messages, spoken-vs-written-polish | Spoken forms accepted from A1; the contrast taught explicitly at B1
+r-register-levels | formal-register, everyday-colloquial-polish, register-switching, professional-writing-register | Formal letters at B1, colloquial Polish at B2, switching at C1
+r-informal-and-youth | everyday-slang-and-loans, colloquial-lexicon, strong-language-awareness, online-tone-and-register | Slang from B1; strong language recognition only (C1)
+v-variety-and-borrowing | everyday-slang-and-loans, technology-internet-vocab, regions-and-regional-languages, feminine-titles-and-forms | English loans with Polish endings (B1); regional words and languages (C1); newer feminine forms (B2)
+v-confusable-verbs | lubic-and-podobac-sie, motion-verbs-isc-jechac, motion-verbs-determinate, wiedziec-znac-umiec | iść against jechać (A1), lubić against podobać się (A1), wiedzieć, znać and umieć (A2, added in the migration), the prefixed motion verbs for leave and come (A2)
+v-institutional-lexicon | everyday-admin-vocab, official-polish, society-politics-vocab | Offices, forms and PESEL at B1; letters from offices at C1
+specific | conjunctions-i-a-ale, connector-adverbs | Coordination and connector adverbs (interim checklist G17, G18); no universal domain
+specific | dative-experiencer | Feelings and states with a dative person; Polish-specific construction
+specific | diminutives, word-formation, prefixed-verbs-meaning | Word formation: diminutives, productive suffixes and prefixes, prefixes changing meaning as well as aspect (interim G26)
+specific | mobile-person-endings-recognition | Person endings moved onto an earlier word in casual speech; recognition only
+specific | discourse-particles | Particles that shape talk (no, przecież, chyba, -że); interim G27
+specific | holidays-and-customs-vocab, telling-what-you-did, indirect-politeness, media-register | Vocabulary, phrasing and register concepts of the map that are not shared ids
+```
+
+**Language-specific needs** (from the interim notes §1), with the concepts that carry them:
+
+| Need | Concept ids |
+|---|---|
+| Seven cases taught as chunks first, paradigms later | `case-system-intro`, `locative-basic`, `motion-to-places`, `genitive-after-quantities`, `genitive-of-negation`, `instrumental-z`, `to-jest-and-instrumental-chunks` |
+| Vocative in daily address | `vocative-in-address`, `titles-and-address` |
+| Virile (masculine-personal) plural | `virile-plural`, `numerals-and-case` |
+| Aspect pairs and prefixes | `aspect-pairs`, `prefixed-verbs-meaning`, `prefix-figurative-meanings`, `iterative-verbs-and-aspect-nuance` |
+| Verbs of motion | `motion-verbs-isc-jechac`, `motion-verbs-determinate`, `two-way-prepositions` |
+| Consonant and vowel alternations in stems | `consonant-alternations` |
+| Gendered first and second person in past and conditional | `past-tense-gender`, `conditional-full`, `powinien-should` |
+| Mobile person endings | `mobile-person-endings-recognition` |
+| Impersonal *-no*, *-to* and impersonal *się* | `passive-and-impersonal` |
+| Clitic *się* and short pronouns | `reflexive-sie`, `sie-and-clitic-placement` |
+| Three sibilant series and nasal vowels | `sibilant-series`, `nasal-vowels`, `nasal-vowel-variants` |
+| 2026 spelling reform | `orthography-and-norm-points` |
+| Feminine job titles debate | `feminine-titles-and-forms` |
+| Regional languages (Kashubian, Silesian) | `regions-and-regional-languages` |
+| Three verbs for know | `wiedziec-znac-umiec` (added at the migration) |
+
+**Not a concept, by design.** Reading aids (interim S3): Polish spelling is close to phonemic and
+stress is predictable, so the only aids are an optional stress dot on the exceptions of
+`stress-exceptions-and-variation` and a softness hint for `soft-consonants-and-i`; both fade by
+B1 *(judgement)*. Polish has no length, tone or pitch accent, no grammatical evidential (*podobno*
+is lexical, `reported-speech-podobno`), no applicative, no serial verbs and no productive
+reduplication [I].
+
+**Quantity floors** (STANDARD §3.6): 61 concepts at A1 and 17 at C2; every level has every
+category, with pronunciation present at B2 and C1 as well.
 
 ---
 

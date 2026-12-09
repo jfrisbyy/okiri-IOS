@@ -12692,9 +12692,9 @@
           "ex": "När klockan ringer, börjar lektionen.",
           "exEn": "When the bell rings, the lesson starts.",
           "options": [
-            "lektionen börjar den",
+            "lektionen börjar",
             "börja lektionen",
-            "började lektionen börjar"
+            "lektionen börja"
           ],
           "mode": "recognition",
           "ask": "När klockan ringer, ___. — Which order gives the ordinary main clause?"
@@ -13633,8 +13633,8 @@
             "note": "Use någon with a singular common-gender noun, något with a neuter noun and några for plural things. Ingen, inget and inga are negative counterparts. In speech the forms can sound shorter, such as nån or nåt."
           },
           {
-            "fr": "Har du något papper?",
-            "en": "Do you have any paper?",
+            "fr": "Har du något vatten kvar?",
+            "en": "Do you have any water left?",
             "note": "Use någon with a singular common-gender noun, något with a neuter noun and några for plural things. Ingen, inget and inga are negative counterparts. In speech the forms can sound shorter, such as nån or nåt."
           }
         ],
@@ -13661,11 +13661,11 @@
         },
         {
           "id": "indefinite-pronouns.2",
-          "fr": "Har du något papper?",
-          "en": "Do you have any paper?",
+          "fr": "Har du något vatten kvar?",
+          "en": "Do you have any water left?",
           "note": "Use någon with a singular common-gender noun, något with a neuter noun and några for plural things. Ingen, inget and inga are negative counterparts. In speech the forms can sound shorter, such as nån or nåt.",
-          "ex": "Har du något papper?",
-          "exEn": "Do you have any paper?",
+          "ex": "Har du något vatten kvar?",
+          "exEn": "Do you have any water left?",
           "blank": "något",
           "testable": true,
           "alts": []
@@ -13762,17 +13762,17 @@
       "probes": [
         {
           "id": "indefinite-pronouns.p1",
-          "fr": "Har du ___ papper?",
+          "fr": "Har du ___ vatten kvar?",
           "en": "något",
-          "ex": "Har du något papper?",
-          "exEn": "Do you have any paper?",
+          "ex": "Har du något vatten kvar?",
+          "exEn": "Do you have any water left?",
           "options": [
             "någon",
             "några",
             "inga"
           ],
           "mode": "recognition",
-          "ask": "Complete the Swedish sentence for “Do you have any paper?”: Har du ___ papper?"
+          "ask": "Complete the Swedish sentence for “Do you have any water left?”: Har du ___ vatten kvar?"
         },
         {
           "id": "indefinite-pronouns.p2",
@@ -14351,6 +14351,1848 @@
           ],
           "mode": "recognition",
           "ask": "Mira spelar gitarr efter skolan. — What does Mira do after school?"
+        }
+      ]
+    },
+    {
+      "id": "place-vs-direction-adverbs",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "Separate where someone is from where they are going. Hemma is at home, hem is homeward. Compare inne and in, ute and ut, uppe and upp, där and dit, här and hit. The verb and the intended movement guide the choice.",
+        "examples": [
+          {
+            "fr": "Vi väntar hemma efter lunch.",
+            "en": "We will wait at home after lunch.",
+            "note": "Separate where someone is from where they are going. Hemma is at home, hem is homeward. Compare inne and in, ute and ut, uppe and upp, där and dit, här and hit. The verb and the intended movement guide the choice."
+          },
+          {
+            "fr": "Jag går hem efter lunch.",
+            "en": "I am going home after lunch.",
+            "note": "Separate where someone is from where they are going. Hemma is at home, hem is homeward. Compare inne and in, ute and ut, uppe and upp, där and dit, här and hit. The verb and the intended movement guide the choice."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Hon går in i affären.",
+            "en": "She goes into the shop.",
+            "note": "In describes entering."
+          }
+        ],
+        "commonMistake": "Jag stannar hemma describes remaining at home. Jag går hem describes travelling home. English “home” may express either."
+      },
+      "items": [
+        {
+          "id": "place-vs-direction-adverbs.1",
+          "fr": "Vi väntar hemma efter lunch.",
+          "en": "We will wait at home after lunch.",
+          "note": "Separate where someone is from where they are going. Hemma is at home, hem is homeward. Compare inne and in, ute and ut, uppe and upp, där and dit, här and hit. The verb and the intended movement guide the choice.",
+          "ex": "Vi väntar hemma efter lunch.",
+          "exEn": "We will wait at home after lunch.",
+          "blank": "hemma",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "place-vs-direction-adverbs.2",
+          "fr": "Jag går hem efter lunch.",
+          "en": "I am going home after lunch.",
+          "note": "Separate where someone is from where they are going. Hemma is at home, hem is homeward. Compare inne and in, ute and ut, uppe and upp, där and dit, här and hit. The verb and the intended movement guide the choice.",
+          "ex": "Jag går hem efter lunch.",
+          "exEn": "I am going home after lunch.",
+          "blank": "hem",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "place-vs-direction-adverbs.3",
+          "fr": "Hon går in i affären.",
+          "en": "She goes into the shop.",
+          "note": "In describes entering.",
+          "ex": "Hon går in i affären.",
+          "exEn": "She goes into the shop.",
+          "blank": "in",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "place-vs-direction-adverbs.4",
+          "fr": "Barnen är inne i huset.",
+          "en": "The children are inside the house.",
+          "note": "Separate where someone is from where they are going. Hemma is at home, hem is homeward. Compare inne and in, ute and ut, uppe and upp, där and dit, här and hit. The verb and the intended movement guide the choice.",
+          "ex": "Barnen är inne i huset.",
+          "exEn": "The children are inside the house.",
+          "blank": "inne",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "place-vs-direction-adverbs.5",
+          "fr": "Kom hit så får du se.",
+          "en": "Come here and you can see.",
+          "note": "Separate where someone is from where they are going. Hemma is at home, hem is homeward. Compare inne and in, ute and ut, uppe and upp, där and dit, här and hit. The verb and the intended movement guide the choice.",
+          "ex": "Kom hit så får du se.",
+          "exEn": "Come here and you can see.",
+          "blank": "hit",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "place-vs-direction-adverbs.6",
+          "fr": "Jag stannar här en stund.",
+          "en": "I will stay here for a while.",
+          "note": "Separate where someone is from where they are going. Hemma is at home, hem is homeward. Compare inne and in, ute and ut, uppe and upp, där and dit, här and hit. The verb and the intended movement guide the choice.",
+          "ex": "Jag stannar här en stund.",
+          "exEn": "I will stay here for a while.",
+          "blank": "här",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "place-vs-direction-adverbs.7",
+          "fr": "De åker dit på lördag.",
+          "en": "They are going there on Saturday.",
+          "note": "Separate where someone is from where they are going. Hemma is at home, hem is homeward. Compare inne and in, ute and ut, uppe and upp, där and dit, här and hit. The verb and the intended movement guide the choice.",
+          "ex": "De åker dit på lördag.",
+          "exEn": "They are going there on Saturday.",
+          "blank": "dit",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "place-vs-direction-adverbs.8",
+          "fr": "Han bor där nu.",
+          "en": "He lives there now.",
+          "note": "Separate where someone is from where they are going. Hemma is at home, hem is homeward. Compare inne and in, ute and ut, uppe and upp, där and dit, här and hit. The verb and the intended movement guide the choice.",
+          "ex": "Han bor där nu.",
+          "exEn": "He lives there now.",
+          "blank": "där",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "place-vs-direction-adverbs.9",
+          "fr": "Katten springer ut.",
+          "en": "The cat runs outside.",
+          "note": "Separate where someone is from where they are going. Hemma is at home, hem is homeward. Compare inne and in, ute and ut, uppe and upp, där and dit, här and hit. The verb and the intended movement guide the choice.",
+          "ex": "Katten springer ut.",
+          "exEn": "The cat runs outside.",
+          "blank": "ut",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "place-vs-direction-adverbs.10",
+          "fr": "Vi sitter ute och äter.",
+          "en": "We are sitting outside eating.",
+          "note": "Separate where someone is from where they are going. Hemma is at home, hem is homeward. Compare inne and in, ute and ut, uppe and upp, där and dit, här and hit. The verb and the intended movement guide the choice.",
+          "ex": "Vi sitter ute och äter.",
+          "exEn": "We are sitting outside eating.",
+          "blank": "ute",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "place-vs-direction-adverbs.p1",
+          "fr": "Vi väntar ___ efter lunch.",
+          "en": "hemma",
+          "ex": "Vi väntar hemma efter lunch.",
+          "exEn": "We will wait at home after lunch.",
+          "options": [
+            "hem",
+            "dit",
+            "ut"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Swedish sentence for “We will wait at home after lunch.”: Vi väntar ___ efter lunch."
+        },
+        {
+          "id": "place-vs-direction-adverbs.p2",
+          "fr": "Hon går ___ i affären.",
+          "en": "in",
+          "ex": "Hon går in i affären.",
+          "exEn": "She goes into the shop.",
+          "options": [
+            "inne",
+            "där",
+            "hemma"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Swedish sentence for “She goes into the shop.”: Hon går ___ i affären."
+        },
+        {
+          "id": "place-vs-direction-adverbs.p3",
+          "fr": "Är hon uppe på vinden redan?",
+          "en": "location upstairs",
+          "ex": "Är hon uppe på vinden redan?",
+          "exEn": "Is she up in the attic already?",
+          "options": [
+            "movement upstairs",
+            "movement downstairs",
+            "leaving the attic"
+          ],
+          "mode": "recognition",
+          "ask": "Är hon uppe på vinden redan? — Does uppe describe movement or location here?"
+        }
+      ]
+    },
+    {
+      "id": "position-and-placement-verbs",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "Swedish uses stå, ligga, sitta and hänga for position. Their placing counterparts include ställa, lägga, sätta and hänga. Compare boken låg där with jag la boken där: one tells where it was and the other who put it there.",
+        "examples": [
+          {
+            "fr": "Flaskan står på bordet.",
+            "en": "The bottle stands on the table.",
+            "note": "Swedish uses stå, ligga, sitta and hänga for position. Their placing counterparts include ställa, lägga, sätta and hänga. Compare boken låg där with jag la boken där: one tells where it was and the other who put it there."
+          },
+          {
+            "fr": "Jag ställer flaskan på bordet.",
+            "en": "I set the bottle on the table.",
+            "note": "Swedish uses stå, ligga, sitta and hänga for position. Their placing counterparts include ställa, lägga, sätta and hänga. Compare boken låg där with jag la boken där: one tells where it was and the other who put it there."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Brevet ligger på golvet.",
+            "en": "The letter is lying on the floor.",
+            "note": "This describes its resulting position."
+          }
+        ],
+        "commonMistake": "A bottle can stand upright or lie on its side. The position and action matter as much as the type of object."
+      },
+      "items": [
+        {
+          "id": "position-and-placement-verbs.1",
+          "fr": "Flaskan står på bordet.",
+          "en": "The bottle stands on the table.",
+          "note": "Swedish uses stå, ligga, sitta and hänga for position. Their placing counterparts include ställa, lägga, sätta and hänga. Compare boken låg där with jag la boken där: one tells where it was and the other who put it there.",
+          "ex": "Flaskan står på bordet.",
+          "exEn": "The bottle stands on the table.",
+          "blank": "står",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "position-and-placement-verbs.2",
+          "fr": "Jag ställer flaskan på bordet.",
+          "en": "I set the bottle on the table.",
+          "note": "Swedish uses stå, ligga, sitta and hänga for position. Their placing counterparts include ställa, lägga, sätta and hänga. Compare boken låg där with jag la boken där: one tells where it was and the other who put it there.",
+          "ex": "Jag ställer flaskan på bordet.",
+          "exEn": "I set the bottle on the table.",
+          "blank": "ställer",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "position-and-placement-verbs.3",
+          "fr": "Brevet ligger på golvet.",
+          "en": "The letter is lying on the floor.",
+          "note": "This describes its resulting position.",
+          "ex": "Brevet ligger på golvet.",
+          "exEn": "The letter is lying on the floor.",
+          "blank": "ligger",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "position-and-placement-verbs.4",
+          "fr": "Han lägger brevet i lådan.",
+          "en": "He puts the letter into the box.",
+          "note": "Swedish uses stå, ligga, sitta and hänga for position. Their placing counterparts include ställa, lägga, sätta and hänga. Compare boken låg där with jag la boken där: one tells where it was and the other who put it there.",
+          "ex": "Han lägger brevet i lådan.",
+          "exEn": "He puts the letter into the box.",
+          "blank": "lägger",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "position-and-placement-verbs.5",
+          "fr": "Nyckeln sitter i låset.",
+          "en": "The key is in the lock.",
+          "note": "Swedish uses stå, ligga, sitta and hänga for position. Their placing counterparts include ställa, lägga, sätta and hänga. Compare boken låg där with jag la boken där: one tells where it was and the other who put it there.",
+          "ex": "Nyckeln sitter i låset.",
+          "exEn": "The key is in the lock.",
+          "blank": "sitter",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "position-and-placement-verbs.6",
+          "fr": "Jag sätter nyckeln i låset.",
+          "en": "I put the key into the lock.",
+          "note": "Swedish uses stå, ligga, sitta and hänga for position. Their placing counterparts include ställa, lägga, sätta and hänga. Compare boken låg där with jag la boken där: one tells where it was and the other who put it there.",
+          "ex": "Jag sätter nyckeln i låset.",
+          "exEn": "I put the key into the lock.",
+          "blank": "sätter",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "position-and-placement-verbs.7",
+          "fr": "Jackan hänger bakom dörren.",
+          "en": "The jacket is hanging behind the door.",
+          "note": "Swedish uses stå, ligga, sitta and hänga for position. Their placing counterparts include ställa, lägga, sätta and hänga. Compare boken låg där with jag la boken där: one tells where it was and the other who put it there.",
+          "ex": "Jackan hänger bakom dörren.",
+          "exEn": "The jacket is hanging behind the door.",
+          "blank": "hänger",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "position-and-placement-verbs.8",
+          "fr": "Hon hänger jackan på en krok.",
+          "en": "She hangs the jacket on a hook.",
+          "note": "Swedish uses stå, ligga, sitta and hänga for position. Their placing counterparts include ställa, lägga, sätta and hänga. Compare boken låg där with jag la boken där: one tells where it was and the other who put it there.",
+          "ex": "Hon hänger jackan på en krok.",
+          "exEn": "She hangs the jacket on a hook.",
+          "blank": "hänger",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "position-and-placement-verbs.9",
+          "fr": "Tidningen låg där igår.",
+          "en": "The newspaper was lying there yesterday.",
+          "note": "Swedish uses stå, ligga, sitta and hänga for position. Their placing counterparts include ställa, lägga, sätta and hänga. Compare boken låg där with jag la boken där: one tells where it was and the other who put it there.",
+          "ex": "Tidningen låg där igår.",
+          "exEn": "The newspaper was lying there yesterday.",
+          "blank": "låg",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "position-and-placement-verbs.10",
+          "fr": "Vi la filten på marken.",
+          "en": "We laid the blanket on the ground.",
+          "note": "Swedish uses stå, ligga, sitta and hänga for position. Their placing counterparts include ställa, lägga, sätta and hänga. Compare boken låg där with jag la boken där: one tells where it was and the other who put it there.",
+          "ex": "Vi la filten på marken.",
+          "exEn": "We laid the blanket on the ground.",
+          "blank": "la",
+          "testable": true,
+          "alts": [
+            "lade"
+          ]
+        }
+      ],
+      "probes": [
+        {
+          "id": "position-and-placement-verbs.p1",
+          "fr": "Jag ___ flaskan på bordet.",
+          "en": "ställer",
+          "ex": "Jag ställer flaskan på bordet.",
+          "exEn": "I set the bottle on the table.",
+          "options": [
+            "står",
+            "ligger",
+            "sitter"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Swedish sentence for “I set the bottle on the table.”: Jag ___ flaskan på bordet."
+        },
+        {
+          "id": "position-and-placement-verbs.p2",
+          "fr": "Tidningen ___ där igår.",
+          "en": "låg",
+          "ex": "Tidningen låg där igår.",
+          "exEn": "The newspaper was lying there yesterday.",
+          "options": [
+            "la",
+            "ställde",
+            "hängde"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Swedish sentence for “The newspaper was lying there yesterday.”: Tidningen ___ där igår."
+        },
+        {
+          "id": "position-and-placement-verbs.p3",
+          "fr": "Stolen stod nära fönstret.",
+          "en": "where the chair was",
+          "ex": "Stolen stod nära fönstret.",
+          "exEn": "The chair stood near the window.",
+          "options": [
+            "who put it there",
+            "where the chair will be taken",
+            "who sat in it"
+          ],
+          "mode": "recognition",
+          "ask": "Stolen stod nära fönstret. — Which situation is reported?"
+        }
+      ]
+    },
+    {
+      "id": "habit-and-progress-periphrases",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "Brukar plus an infinitive commonly describes a habit. Håller på att plus an infinitive focuses on an activity in progress, and håller på med can introduce a noun. A posture verb with och can also portray an ongoing scene.",
+        "examples": [
+          {
+            "fr": "Jag brukar läsa på kvällen.",
+            "en": "I usually read in the evening.",
+            "note": "Brukar plus an infinitive commonly describes a habit. Håller på att plus an infinitive focuses on an activity in progress, and håller på med can introduce a noun. A posture verb with och can also portray an ongoing scene."
+          },
+          {
+            "fr": "Vi håller på att packa.",
+            "en": "We are in the middle of packing.",
+            "note": "Brukar plus an infinitive commonly describes a habit. Håller på att plus an infinitive focuses on an activity in progress, and håller på med can introduce a noun. A posture verb with och can also portray an ongoing scene."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Han sitter och läser sin bok.",
+            "en": "He is sitting reading his book.",
+            "note": "Both sits and reads are present forms."
+          }
+        ],
+        "commonMistake": "Sitter och läser contains two finite verbs connected by och. Do not turn the second one into the bare infinitive after och."
+      },
+      "items": [
+        {
+          "id": "habit-and-progress-periphrases.1",
+          "fr": "Jag brukar läsa på kvällen.",
+          "en": "I usually read in the evening.",
+          "note": "Brukar plus an infinitive commonly describes a habit. Håller på att plus an infinitive focuses on an activity in progress, and håller på med can introduce a noun. A posture verb with och can also portray an ongoing scene.",
+          "ex": "Jag brukar läsa på kvällen.",
+          "exEn": "I usually read in the evening.",
+          "blank": "brukar",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "habit-and-progress-periphrases.2",
+          "fr": "Vi håller på att packa.",
+          "en": "We are in the middle of packing.",
+          "note": "Brukar plus an infinitive commonly describes a habit. Håller på att plus an infinitive focuses on an activity in progress, and håller på med can introduce a noun. A posture verb with och can also portray an ongoing scene.",
+          "ex": "Vi håller på att packa.",
+          "exEn": "We are in the middle of packing.",
+          "blank": "att",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "habit-and-progress-periphrases.3",
+          "fr": "Han sitter och läser sin bok.",
+          "en": "He is sitting reading his book.",
+          "note": "Both sits and reads are present forms.",
+          "ex": "Han sitter och läser sin bok.",
+          "exEn": "He is sitting reading his book.",
+          "blank": "läser",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "habit-and-progress-periphrases.4",
+          "fr": "Vad håller du på med?",
+          "en": "What are you working on?",
+          "note": "Brukar plus an infinitive commonly describes a habit. Håller på att plus an infinitive focuses on an activity in progress, and håller på med can introduce a noun. A posture verb with och can also portray an ongoing scene.",
+          "ex": "Vad håller du på med?",
+          "exEn": "What are you working on?",
+          "blank": "med",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "habit-and-progress-periphrases.5",
+          "fr": "Vi brukar handla efter jobbet.",
+          "en": "We usually shop after work.",
+          "note": "Brukar plus an infinitive commonly describes a habit. Håller på att plus an infinitive focuses on an activity in progress, and håller på med can introduce a noun. A posture verb with och can also portray an ongoing scene.",
+          "ex": "Vi brukar handla efter jobbet.",
+          "exEn": "We usually shop after work.",
+          "blank": "brukar",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "habit-and-progress-periphrases.6",
+          "fr": "Jag står och väntar vid entrén.",
+          "en": "I am standing waiting at the entrance.",
+          "note": "Brukar plus an infinitive commonly describes a habit. Håller på att plus an infinitive focuses on an activity in progress, and håller på med can introduce a noun. A posture verb with och can also portray an ongoing scene.",
+          "ex": "Jag står och väntar vid entrén.",
+          "exEn": "I am standing waiting at the entrance.",
+          "blank": "väntar",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "habit-and-progress-periphrases.7",
+          "fr": "Hon brukar simma på lördagar.",
+          "en": "She usually swims on Saturdays.",
+          "note": "Brukar plus an infinitive commonly describes a habit. Håller på att plus an infinitive focuses on an activity in progress, and håller på med can introduce a noun. A posture verb with och can also portray an ongoing scene.",
+          "ex": "Hon brukar simma på lördagar.",
+          "exEn": "She usually swims on Saturdays.",
+          "blank": "simma",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "habit-and-progress-periphrases.8",
+          "fr": "De håller på med ett arbete i skolan.",
+          "en": "They are working on a project at school.",
+          "note": "Brukar plus an infinitive commonly describes a habit. Håller på att plus an infinitive focuses on an activity in progress, and håller på med can introduce a noun. A posture verb with och can also portray an ongoing scene.",
+          "ex": "De håller på med ett arbete i skolan.",
+          "exEn": "They are working on a project at school.",
+          "blank": "arbete",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "habit-and-progress-periphrases.9",
+          "fr": "Han ligger och vilar på soffan.",
+          "en": "He is lying resting on the sofa.",
+          "note": "Brukar plus an infinitive commonly describes a habit. Håller på att plus an infinitive focuses on an activity in progress, and håller på med can introduce a noun. A posture verb with och can also portray an ongoing scene.",
+          "ex": "Han ligger och vilar på soffan.",
+          "exEn": "He is lying resting on the sofa.",
+          "blank": "vilar",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "habit-and-progress-periphrases.10",
+          "fr": "Vi sitter och pratar i köket.",
+          "en": "We are sitting talking in the kitchen.",
+          "note": "Brukar plus an infinitive commonly describes a habit. Håller på att plus an infinitive focuses on an activity in progress, and håller på med can introduce a noun. A posture verb with och can also portray an ongoing scene.",
+          "ex": "Vi sitter och pratar i köket.",
+          "exEn": "We are sitting talking in the kitchen.",
+          "blank": "pratar",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "habit-and-progress-periphrases.p1",
+          "fr": "Jag brukar läsa på kvällen.",
+          "en": "It is a habit.",
+          "ex": "Jag brukar läsa på kvällen.",
+          "exEn": "I usually read in the evening.",
+          "options": [
+            "It is forbidden.",
+            "It is happening only once.",
+            "It is a future promise."
+          ],
+          "mode": "recognition",
+          "ask": "Jag brukar läsa på kvällen. — What does brukar tell us?"
+        },
+        {
+          "id": "habit-and-progress-periphrases.p2",
+          "fr": "Han sitter och ___ sin bok.",
+          "en": "läser",
+          "ex": "Han sitter och läser sin bok.",
+          "exEn": "He is sitting reading his book.",
+          "options": [
+            "läsa",
+            "läst",
+            "att läsa"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Swedish sentence for “He is sitting reading his book.”: Han sitter och ___ sin bok."
+        },
+        {
+          "id": "habit-and-progress-periphrases.p3",
+          "fr": "Just nu håller de på att bygga ett hus.",
+          "en": "the work is in progress",
+          "ex": "Just nu håller de på att bygga ett hus.",
+          "exEn": "Right now they are building a house.",
+          "options": [
+            "the house is already finished",
+            "they are asking permission",
+            "they used to build houses"
+          ],
+          "mode": "recognition",
+          "ask": "Just nu håller de på att bygga ett hus. — What is happening?"
+        }
+      ]
+    },
+    {
+      "id": "adverbs-from-adjectives",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "Many manner adverbs use the -t form of an adjective, as in tala lugnt. Use them to describe how an action happens. Sentence adverbs such as inte have a different role and often a different position. Words ending in -vis can function as adverbs too.",
+        "examples": [
+          {
+            "fr": "Hon talar lugnt till barnet.",
+            "en": "She speaks calmly to the child.",
+            "note": "Many manner adverbs use the -t form of an adjective, as in tala lugnt. Use them to describe how an action happens. Sentence adverbs such as inte have a different role and often a different position. Words ending in -vis can function as adverbs too."
+          },
+          {
+            "fr": "Han öppnar dörren försiktigt.",
+            "en": "He opens the door carefully.",
+            "note": "Many manner adverbs use the -t form of an adjective, as in tala lugnt. Use them to describe how an action happens. Sentence adverbs such as inte have a different role and often a different position. Words ending in -vis can function as adverbs too."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Det är en snabb bil.",
+            "en": "It is a fast car.",
+            "note": "Here the adjective describes the noun rather than an action."
+          }
+        ],
+        "commonMistake": "Compare en snabb bil with bilen kör snabbt. The adjective describes the car and the adverb describes the driving."
+      },
+      "items": [
+        {
+          "id": "adverbs-from-adjectives.1",
+          "fr": "Hon talar lugnt till barnet.",
+          "en": "She speaks calmly to the child.",
+          "note": "Many manner adverbs use the -t form of an adjective, as in tala lugnt. Use them to describe how an action happens. Sentence adverbs such as inte have a different role and often a different position. Words ending in -vis can function as adverbs too.",
+          "ex": "Hon talar lugnt till barnet.",
+          "exEn": "She speaks calmly to the child.",
+          "blank": "lugnt",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "adverbs-from-adjectives.2",
+          "fr": "Han öppnar dörren försiktigt.",
+          "en": "He opens the door carefully.",
+          "note": "Many manner adverbs use the -t form of an adjective, as in tala lugnt. Use them to describe how an action happens. Sentence adverbs such as inte have a different role and often a different position. Words ending in -vis can function as adverbs too.",
+          "ex": "Han öppnar dörren försiktigt.",
+          "exEn": "He opens the door carefully.",
+          "blank": "försiktigt",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "adverbs-from-adjectives.3",
+          "fr": "Det är en snabb bil.",
+          "en": "It is a fast car.",
+          "note": "Here the adjective describes the noun rather than an action.",
+          "ex": "Det är en snabb bil.",
+          "exEn": "It is a fast car.",
+          "blank": "snabb",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "adverbs-from-adjectives.4",
+          "fr": "Vi arbetar tyst i rummet.",
+          "en": "We work quietly in the room.",
+          "note": "Many manner adverbs use the -t form of an adjective, as in tala lugnt. Use them to describe how an action happens. Sentence adverbs such as inte have a different role and often a different position. Words ending in -vis can function as adverbs too.",
+          "ex": "Vi arbetar tyst i rummet.",
+          "exEn": "We work quietly in the room.",
+          "blank": "tyst",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "adverbs-from-adjectives.5",
+          "fr": "Barnen springer snabbt hem.",
+          "en": "The children run home quickly.",
+          "note": "Many manner adverbs use the -t form of an adjective, as in tala lugnt. Use them to describe how an action happens. Sentence adverbs such as inte have a different role and often a different position. Words ending in -vis can function as adverbs too.",
+          "ex": "Barnen springer snabbt hem.",
+          "exEn": "The children run home quickly.",
+          "blank": "snabbt",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "adverbs-from-adjectives.6",
+          "fr": "Skriv adressen tydligt.",
+          "en": "Write the address clearly.",
+          "note": "Many manner adverbs use the -t form of an adjective, as in tala lugnt. Use them to describe how an action happens. Sentence adverbs such as inte have a different role and often a different position. Words ending in -vis can function as adverbs too.",
+          "ex": "Skriv adressen tydligt.",
+          "exEn": "Write the address clearly.",
+          "blank": "tydligt",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "adverbs-from-adjectives.7",
+          "fr": "De svarade vänligt på frågan.",
+          "en": "They answered the question kindly.",
+          "note": "Many manner adverbs use the -t form of an adjective, as in tala lugnt. Use them to describe how an action happens. Sentence adverbs such as inte have a different role and often a different position. Words ending in -vis can function as adverbs too.",
+          "ex": "De svarade vänligt på frågan.",
+          "exEn": "They answered the question kindly.",
+          "blank": "vänligt",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "adverbs-from-adjectives.8",
+          "fr": "Jag läser långsamt idag.",
+          "en": "I am reading slowly today.",
+          "note": "Many manner adverbs use the -t form of an adjective, as in tala lugnt. Use them to describe how an action happens. Sentence adverbs such as inte have a different role and often a different position. Words ending in -vis can function as adverbs too.",
+          "ex": "Jag läser långsamt idag.",
+          "exEn": "I am reading slowly today.",
+          "blank": "långsamt",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "adverbs-from-adjectives.9",
+          "fr": "Vanligtvis går vi till fots.",
+          "en": "Usually we go on foot.",
+          "note": "Many manner adverbs use the -t form of an adjective, as in tala lugnt. Use them to describe how an action happens. Sentence adverbs such as inte have a different role and often a different position. Words ending in -vis can function as adverbs too.",
+          "ex": "Vanligtvis går vi till fots.",
+          "exEn": "Usually we go on foot.",
+          "blank": "Vanligtvis",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "adverbs-from-adjectives.10",
+          "fr": "Det tar förhoppningsvis inte lång tid.",
+          "en": "Hopefully it will not take long.",
+          "note": "Many manner adverbs use the -t form of an adjective, as in tala lugnt. Use them to describe how an action happens. Sentence adverbs such as inte have a different role and often a different position. Words ending in -vis can function as adverbs too.",
+          "ex": "Det tar förhoppningsvis inte lång tid.",
+          "exEn": "Hopefully it will not take long.",
+          "blank": "förhoppningsvis",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "adverbs-from-adjectives.p1",
+          "fr": "Hon talar ___ till barnet.",
+          "en": "lugnt",
+          "ex": "Hon talar lugnt till barnet.",
+          "exEn": "She speaks calmly to the child.",
+          "options": [
+            "lugn",
+            "lugna",
+            "lugnaste"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Swedish sentence for “She speaks calmly to the child.”: Hon talar ___ till barnet."
+        },
+        {
+          "id": "adverbs-from-adjectives.p2",
+          "fr": "Skriv adressen ___.",
+          "en": "tydligt",
+          "ex": "Skriv adressen tydligt.",
+          "exEn": "Write the address clearly.",
+          "options": [
+            "tydlig",
+            "tydliga",
+            "tydligare"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Swedish sentence for “Write the address clearly.”: Skriv adressen ___."
+        },
+        {
+          "id": "adverbs-from-adjectives.p3",
+          "fr": "Stäng locket försiktigt.",
+          "en": "how to close it",
+          "ex": "Stäng locket försiktigt.",
+          "exEn": "Close the lid carefully.",
+          "options": [
+            "who owns it",
+            "when to open it",
+            "how heavy it is"
+          ],
+          "mode": "recognition",
+          "ask": "Stäng locket försiktigt. — What does försiktigt specify?"
+        }
+      ]
+    },
+    {
+      "id": "quantifiers-mycket-manga",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "Use mycket or lite with an amount such as water or time, and många or få with countable plural nouns. Mer compares an amount and fler a count. Alla, allt and hela refer to different ways of including a complete group or whole.",
+        "examples": [
+          {
+            "fr": "Vi har mycket tid idag.",
+            "en": "We have a lot of time today.",
+            "note": "Use mycket or lite with an amount such as water or time, and många or få with countable plural nouns. Mer compares an amount and fler a count. Alla, allt and hela refer to different ways of including a complete group or whole."
+          },
+          {
+            "fr": "Det finns många lediga rum.",
+            "en": "There are many free rooms.",
+            "note": "Use mycket or lite with an amount such as water or time, and många or få with countable plural nouns. Mer compares an amount and fler a count. Alla, allt and hela refer to different ways of including a complete group or whole."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Kan jag få mer vatten?",
+            "en": "May I have more water?",
+            "note": "Vatten is measured as an amount here."
+          }
+        ],
+        "commonMistake": "Mer vatten and fler glas are a useful contrast. Glasses can be counted while the water itself is measured as an amount."
+      },
+      "items": [
+        {
+          "id": "quantifiers-mycket-manga.1",
+          "fr": "Vi har mycket tid idag.",
+          "en": "We have a lot of time today.",
+          "note": "Use mycket or lite with an amount such as water or time, and många or få with countable plural nouns. Mer compares an amount and fler a count. Alla, allt and hela refer to different ways of including a complete group or whole.",
+          "ex": "Vi har mycket tid idag.",
+          "exEn": "We have a lot of time today.",
+          "blank": "mycket",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "quantifiers-mycket-manga.2",
+          "fr": "Det finns många lediga rum.",
+          "en": "There are many free rooms.",
+          "note": "Use mycket or lite with an amount such as water or time, and många or få with countable plural nouns. Mer compares an amount and fler a count. Alla, allt and hela refer to different ways of including a complete group or whole.",
+          "ex": "Det finns många lediga rum.",
+          "exEn": "There are many free rooms.",
+          "blank": "många",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "quantifiers-mycket-manga.3",
+          "fr": "Kan jag få mer vatten?",
+          "en": "May I have more water?",
+          "note": "Vatten is measured as an amount here.",
+          "ex": "Kan jag få mer vatten?",
+          "exEn": "May I have more water?",
+          "blank": "mer",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "quantifiers-mycket-manga.4",
+          "fr": "Vi behöver fler glas.",
+          "en": "We need more glasses.",
+          "note": "Use mycket or lite with an amount such as water or time, and många or få with countable plural nouns. Mer compares an amount and fler a count. Alla, allt and hela refer to different ways of including a complete group or whole.",
+          "ex": "Vi behöver fler glas.",
+          "exEn": "We need more glasses.",
+          "blank": "fler",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "quantifiers-mycket-manga.5",
+          "fr": "Det finns lite mjölk kvar.",
+          "en": "There is a little milk left.",
+          "note": "Use mycket or lite with an amount such as water or time, and många or få with countable plural nouns. Mer compares an amount and fler a count. Alla, allt and hela refer to different ways of including a complete group or whole.",
+          "ex": "Det finns lite mjölk kvar.",
+          "exEn": "There is a little milk left.",
+          "blank": "lite",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "quantifiers-mycket-manga.6",
+          "fr": "Få platser är lediga på fredag.",
+          "en": "Few seats are available on Friday.",
+          "note": "Use mycket or lite with an amount such as water or time, and många or få with countable plural nouns. Mer compares an amount and fler a count. Alla, allt and hela refer to different ways of including a complete group or whole.",
+          "ex": "Få platser är lediga på fredag.",
+          "exEn": "Few seats are available on Friday.",
+          "blank": "Få",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "quantifiers-mycket-manga.7",
+          "fr": "Alla gäster är här.",
+          "en": "All the guests are here.",
+          "note": "Use mycket or lite with an amount such as water or time, and många or få with countable plural nouns. Mer compares an amount and fler a count. Alla, allt and hela refer to different ways of including a complete group or whole.",
+          "ex": "Alla gäster är här.",
+          "exEn": "All the guests are here.",
+          "blank": "Alla",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "quantifiers-mycket-manga.8",
+          "fr": "Jag åt hela äpplet.",
+          "en": "I ate the whole apple.",
+          "note": "Use mycket or lite with an amount such as water or time, and många or få with countable plural nouns. Mer compares an amount and fler a count. Alla, allt and hela refer to different ways of including a complete group or whole.",
+          "ex": "Jag åt hela äpplet.",
+          "exEn": "I ate the whole apple.",
+          "blank": "hela",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "quantifiers-mycket-manga.9",
+          "fr": "Båda mina systrar kommer.",
+          "en": "Both of my sisters are coming.",
+          "note": "Use mycket or lite with an amount such as water or time, and många or få with countable plural nouns. Mer compares an amount and fler a count. Alla, allt and hela refer to different ways of including a complete group or whole.",
+          "ex": "Båda mina systrar kommer.",
+          "exEn": "Both of my sisters are coming.",
+          "blank": "Båda",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "quantifiers-mycket-manga.10",
+          "fr": "Varje barn får ett kort.",
+          "en": "Each child gets a card.",
+          "note": "Use mycket or lite with an amount such as water or time, and många or få with countable plural nouns. Mer compares an amount and fler a count. Alla, allt and hela refer to different ways of including a complete group or whole.",
+          "ex": "Varje barn får ett kort.",
+          "exEn": "Each child gets a card.",
+          "blank": "Varje",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "quantifiers-mycket-manga.p1",
+          "fr": "Det finns ___ lediga rum.",
+          "en": "många",
+          "ex": "Det finns många lediga rum.",
+          "exEn": "There are many free rooms.",
+          "options": [
+            "mycket",
+            "lite",
+            "allt"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Swedish sentence for “There are many free rooms.”: Det finns ___ lediga rum."
+        },
+        {
+          "id": "quantifiers-mycket-manga.p2",
+          "fr": "Vi behöver ___ glas.",
+          "en": "fler",
+          "ex": "Vi behöver fler glas.",
+          "exEn": "We need more glasses.",
+          "options": [
+            "mer",
+            "mycket",
+            "allt"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Swedish sentence for “We need more glasses.”: Vi behöver ___ glas."
+        },
+        {
+          "id": "quantifiers-mycket-manga.p3",
+          "fr": "Jag lägger allt i min väska.",
+          "en": "everything",
+          "ex": "Jag lägger allt i min väska.",
+          "exEn": "I put everything in my bag.",
+          "options": [
+            "both people",
+            "one bag each",
+            "a few things"
+          ],
+          "mode": "recognition",
+          "ask": "Jag lägger allt i min väska. — What does allt mean?"
+        }
+      ]
+    },
+    {
+      "id": "weak-adjective-after-possessive",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "After a possessive or genitive, the adjective usually has its weak form ending in -a, while the noun stays indefinite: min nya bil. Similar noun patterns occur after samma, nästa and denna; compare förra veckan, with a definite noun.",
+        "examples": [
+          {
+            "fr": "Min nya jacka är varm.",
+            "en": "My new jacket is warm.",
+            "note": "After a possessive or genitive, the adjective usually has its weak form ending in -a, while the noun stays indefinite: min nya bil. Similar noun patterns occur after samma, nästa and denna; compare förra veckan, with a definite noun."
+          },
+          {
+            "fr": "Vi läser Lisas gamla brev.",
+            "en": "We are reading Lisa's old letter.",
+            "note": "After a possessive or genitive, the adjective usually has its weak form ending in -a, while the noun stays indefinite: min nya bil. Similar noun patterns occur after samma, nästa and denna; compare förra veckan, with a definite noun."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Den nya jackan är varm.",
+            "en": "The new jacket is warm.",
+            "note": "Without the possessive, this definite phrase has a definite noun."
+          }
+        ],
+        "commonMistake": "Do not copy both endings from den nya bilen into min nya bil. The adjective stays in its weak form but the noun changes."
+      },
+      "items": [
+        {
+          "id": "weak-adjective-after-possessive.1",
+          "fr": "Min nya jacka är varm.",
+          "en": "My new jacket is warm.",
+          "note": "After a possessive or genitive, the adjective usually has its weak form ending in -a, while the noun stays indefinite: min nya bil. Similar noun patterns occur after samma, nästa and denna; compare förra veckan, with a definite noun.",
+          "ex": "Min nya jacka är varm.",
+          "exEn": "My new jacket is warm.",
+          "blank": "nya",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "weak-adjective-after-possessive.2",
+          "fr": "Vi läser Lisas gamla brev.",
+          "en": "We are reading Lisa's old letter.",
+          "note": "After a possessive or genitive, the adjective usually has its weak form ending in -a, while the noun stays indefinite: min nya bil. Similar noun patterns occur after samma, nästa and denna; compare förra veckan, with a definite noun.",
+          "ex": "Vi läser Lisas gamla brev.",
+          "exEn": "We are reading Lisa's old letter.",
+          "blank": "gamla",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "weak-adjective-after-possessive.3",
+          "fr": "Den nya jackan är varm.",
+          "en": "The new jacket is warm.",
+          "note": "Without the possessive, this definite phrase has a definite noun.",
+          "ex": "Den nya jackan är varm.",
+          "exEn": "The new jacket is warm.",
+          "blank": "jackan",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "weak-adjective-after-possessive.4",
+          "fr": "Hans lilla hund sover.",
+          "en": "His little dog is asleep.",
+          "note": "After a possessive or genitive, the adjective usually has its weak form ending in -a, while the noun stays indefinite: min nya bil. Similar noun patterns occur after samma, nästa and denna; compare förra veckan, with a definite noun.",
+          "ex": "Hans lilla hund sover.",
+          "exEn": "His little dog is asleep.",
+          "blank": "lilla",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "weak-adjective-after-possessive.5",
+          "fr": "Mitt stora rum är ljust.",
+          "en": "My large room is bright.",
+          "note": "After a possessive or genitive, the adjective usually has its weak form ending in -a, while the noun stays indefinite: min nya bil. Similar noun patterns occur after samma, nästa and denna; compare förra veckan, with a definite noun.",
+          "ex": "Mitt stora rum är ljust.",
+          "exEn": "My large room is bright.",
+          "blank": "stora",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "weak-adjective-after-possessive.6",
+          "fr": "Hon går samma väg varje dag.",
+          "en": "She takes the same road every day.",
+          "note": "After a possessive or genitive, the adjective usually has its weak form ending in -a, while the noun stays indefinite: min nya bil. Similar noun patterns occur after samma, nästa and denna; compare förra veckan, with a definite noun.",
+          "ex": "Hon går samma väg varje dag.",
+          "exEn": "She takes the same road every day.",
+          "blank": "väg",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "weak-adjective-after-possessive.7",
+          "fr": "Nästa vecka är jag ledig.",
+          "en": "I am off next week.",
+          "note": "After a possessive or genitive, the adjective usually has its weak form ending in -a, while the noun stays indefinite: min nya bil. Similar noun patterns occur after samma, nästa and denna; compare förra veckan, with a definite noun.",
+          "ex": "Nästa vecka är jag ledig.",
+          "exEn": "I am off next week.",
+          "blank": "vecka",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "weak-adjective-after-possessive.8",
+          "fr": "Förra veckan var jag sjuk.",
+          "en": "I was ill last week.",
+          "note": "After a possessive or genitive, the adjective usually has its weak form ending in -a, while the noun stays indefinite: min nya bil. Similar noun patterns occur after samma, nästa and denna; compare förra veckan, with a definite noun.",
+          "ex": "Förra veckan var jag sjuk.",
+          "exEn": "I was ill last week.",
+          "blank": "veckan",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "weak-adjective-after-possessive.9",
+          "fr": "Majas röda bil hörs utanför.",
+          "en": "Maja's red car can be heard outside.",
+          "note": "After a possessive or genitive, the adjective usually has its weak form ending in -a, while the noun stays indefinite: min nya bil. Similar noun patterns occur after samma, nästa and denna; compare förra veckan, with a definite noun.",
+          "ex": "Majas röda bil hörs utanför.",
+          "exEn": "Maja's red car can be heard outside.",
+          "blank": "röda",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "weak-adjective-after-possessive.10",
+          "fr": "Deras långa resa är slut.",
+          "en": "Their long trip is over.",
+          "note": "After a possessive or genitive, the adjective usually has its weak form ending in -a, while the noun stays indefinite: min nya bil. Similar noun patterns occur after samma, nästa and denna; compare förra veckan, with a definite noun.",
+          "ex": "Deras långa resa är slut.",
+          "exEn": "Their long trip is over.",
+          "blank": "långa",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "weak-adjective-after-possessive.p1",
+          "fr": "Min ___ jacka är varm.",
+          "en": "nya",
+          "ex": "Min nya jacka är varm.",
+          "exEn": "My new jacket is warm.",
+          "options": [
+            "ny",
+            "nytt",
+            "nyast"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Swedish sentence for “My new jacket is warm.”: Min ___ jacka är varm."
+        },
+        {
+          "id": "weak-adjective-after-possessive.p2",
+          "fr": "Mitt ___ rum är ljust.",
+          "en": "stora",
+          "ex": "Mitt stora rum är ljust.",
+          "exEn": "My large room is bright.",
+          "options": [
+            "stort",
+            "stor",
+            "störst"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Swedish sentence for “My large room is bright.”: Mitt ___ rum är ljust."
+        },
+        {
+          "id": "weak-adjective-after-possessive.p3",
+          "fr": "ett nytt rum → mitt ___",
+          "en": "mitt nya rum",
+          "ex": "Vår första lektion börjar nu.",
+          "exEn": "Our first lesson is starting now.",
+          "options": [
+            "mitt nytt rum",
+            "mitt nya rummet",
+            "mitt ny rum"
+          ],
+          "mode": "recognition",
+          "ask": "ett nytt rum → mitt ___ — Which full phrase means “my new room”?"
+        }
+      ]
+    },
+    {
+      "id": "shopping-money-vocab",
+      "category": "vocabulary",
+      "level": "A2",
+      "teaching": {
+        "rule": "Look for the price, any discount, how you will pay and what you receive afterwards. A kvitto records a completed sale; växel is money returned after a cash payment. In Sweden many shops accept cards or Swish, depending on the shop.",
+        "examples": [
+          {
+            "fr": "Jag betalar med kort.",
+            "en": "I am paying by card.",
+            "note": "Look for the price, any discount, how you will pay and what you receive afterwards. A kvitto records a completed sale; växel is money returned after a cash payment. In Sweden many shops accept cards or Swish, depending on the shop."
+          },
+          {
+            "fr": "Har du ett kvitto på köpet?",
+            "en": "Do you have a receipt for the purchase?",
+            "note": "Look for the price, any discount, how you will pay and what you receive afterwards. A kvitto records a completed sale; växel is money returned after a cash payment. In Sweden many shops accept cards or Swish, depending on the shop."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Du får tio kronor i växel.",
+            "en": "You get ten kronor in change.",
+            "note": "The cashier returns this amount after a cash payment."
+          }
+        ],
+        "commonMistake": "En rabatt lowers the price. En avgift adds a charge. Look carefully at the amount named on the label."
+      },
+      "items": [
+        {
+          "id": "shopping-money-vocab.1",
+          "fr": "Jag betalar med kort.",
+          "en": "I am paying by card.",
+          "note": "Look for the price, any discount, how you will pay and what you receive afterwards. A kvitto records a completed sale; växel is money returned after a cash payment. In Sweden many shops accept cards or Swish, depending on the shop.",
+          "ex": "Jag betalar med kort.",
+          "exEn": "I am paying by card.",
+          "blank": "kort",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "shopping-money-vocab.2",
+          "fr": "Har du ett kvitto på köpet?",
+          "en": "Do you have a receipt for the purchase?",
+          "note": "Look for the price, any discount, how you will pay and what you receive afterwards. A kvitto records a completed sale; växel is money returned after a cash payment. In Sweden many shops accept cards or Swish, depending on the shop.",
+          "ex": "Har du ett kvitto på köpet?",
+          "exEn": "Do you have a receipt for the purchase?",
+          "blank": "kvitto",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "shopping-money-vocab.3",
+          "fr": "Du får tio kronor i växel.",
+          "en": "You get ten kronor in change.",
+          "note": "The cashier returns this amount after a cash payment.",
+          "ex": "Du får tio kronor i växel.",
+          "exEn": "You get ten kronor in change.",
+          "blank": "växel",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "shopping-money-vocab.4",
+          "fr": "Vi får rabatt på jackan.",
+          "en": "We get a discount on the jacket.",
+          "note": "Look for the price, any discount, how you will pay and what you receive afterwards. A kvitto records a completed sale; växel is money returned after a cash payment. In Sweden many shops accept cards or Swish, depending on the shop.",
+          "ex": "Vi får rabatt på jackan.",
+          "exEn": "We get a discount on the jacket.",
+          "blank": "rabatt",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "shopping-money-vocab.5",
+          "fr": "Vad är priset per kilo?",
+          "en": "What is the price per kilogram?",
+          "note": "Look for the price, any discount, how you will pay and what you receive afterwards. A kvitto records a completed sale; växel is money returned after a cash payment. In Sweden many shops accept cards or Swish, depending on the shop.",
+          "ex": "Vad är priset per kilo?",
+          "exEn": "What is the price per kilogram?",
+          "blank": "priset",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "shopping-money-vocab.6",
+          "fr": "Det tillkommer en avgift.",
+          "en": "There is an extra fee.",
+          "note": "Look for the price, any discount, how you will pay and what you receive afterwards. A kvitto records a completed sale; växel is money returned after a cash payment. In Sweden many shops accept cards or Swish, depending on the shop.",
+          "ex": "Det tillkommer en avgift.",
+          "exEn": "There is an extra fee.",
+          "blank": "avgift",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "shopping-money-vocab.7",
+          "fr": "Kan jag swisha dig för kaffet?",
+          "en": "Can I pay you by Swish for the coffee?",
+          "note": "Look for the price, any discount, how you will pay and what you receive afterwards. A kvitto records a completed sale; växel is money returned after a cash payment. In Sweden many shops accept cards or Swish, depending on the shop.",
+          "ex": "Kan jag swisha dig för kaffet?",
+          "exEn": "Can I pay you by Swish for the coffee?",
+          "blank": "swisha",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "shopping-money-vocab.8",
+          "fr": "Jag har bara kontanter med mig.",
+          "en": "I only have cash with me.",
+          "note": "Look for the price, any discount, how you will pay and what you receive afterwards. A kvitto records a completed sale; växel is money returned after a cash payment. In Sweden many shops accept cards or Swish, depending on the shop.",
+          "ex": "Jag har bara kontanter med mig.",
+          "exEn": "I only have cash with me.",
+          "blank": "kontanter",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "shopping-money-vocab.9",
+          "fr": "Vill du ha en påse till varorna?",
+          "en": "Would you like a bag for the goods?",
+          "note": "Look for the price, any discount, how you will pay and what you receive afterwards. A kvitto records a completed sale; växel is money returned after a cash payment. In Sweden many shops accept cards or Swish, depending on the shop.",
+          "ex": "Vill du ha en påse till varorna?",
+          "exEn": "Would you like a bag for the goods?",
+          "blank": "påse",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "shopping-money-vocab.10",
+          "fr": "Jag vill byta den här tröjan.",
+          "en": "I want to exchange this jumper.",
+          "note": "Look for the price, any discount, how you will pay and what you receive afterwards. A kvitto records a completed sale; växel is money returned after a cash payment. In Sweden many shops accept cards or Swish, depending on the shop.",
+          "ex": "Jag vill byta den här tröjan.",
+          "exEn": "I want to exchange this jumper.",
+          "blank": "byta",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "shopping-money-vocab.p1",
+          "fr": "Du får tio kronor i växel.",
+          "en": "change",
+          "ex": "Du får tio kronor i växel.",
+          "exEn": "You get ten kronor in change.",
+          "options": [
+            "fee",
+            "discount",
+            "deposit"
+          ],
+          "mode": "recognition",
+          "ask": "Du får tio kronor i växel. — In this sentence, what does “växel” mean?"
+        },
+        {
+          "id": "shopping-money-vocab.p2",
+          "fr": "Vi får rabatt på jackan.",
+          "en": "discount",
+          "ex": "Vi får rabatt på jackan.",
+          "exEn": "We get a discount on the jacket.",
+          "options": [
+            "loan",
+            "refund",
+            "fee"
+          ],
+          "mode": "recognition",
+          "ask": "Vi får rabatt på jackan. — In this sentence, what does “rabatt” mean?"
+        },
+        {
+          "id": "shopping-money-vocab.p3",
+          "fr": "Styckpris: 5 kr. Du tar två.",
+          "en": "10 kr",
+          "ex": "Här står styckpris fem kronor.",
+          "exEn": "It says unit price five kronor here.",
+          "options": [
+            "5 kr",
+            "2,50 kr",
+            "15 kr"
+          ],
+          "mode": "recognition",
+          "ask": "Styckpris: 5 kr. Du tar två. — How much do two cost altogether?"
+        }
+      ]
+    },
+    {
+      "id": "travel-transport-vocab",
+      "category": "vocabulary",
+      "level": "A2",
+      "teaching": {
+        "rule": "Read a departure using its destination, track or platform and any delay. Byte means a change of service. A biljett can be a single or return ticket. Med tells how a person travels, as in med buss.",
+        "examples": [
+          {
+            "fr": "Vilket spår går tåget från?",
+            "en": "Which track does the train leave from?",
+            "note": "Read a departure using its destination, track or platform and any delay. Byte means a change of service. A biljett can be a single or return ticket. Med tells how a person travels, as in med buss."
+          },
+          {
+            "fr": "Vi har ett byte i Uppsala.",
+            "en": "We have a change of trains in Uppsala.",
+            "note": "Read a departure using its destination, track or platform and any delay. Byte means a change of service. A biljett can be a single or return ticket. Med tells how a person travels, as in med buss."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Bussen är tio minuter försenad.",
+            "en": "The bus is ten minutes late.",
+            "note": "A delay changes the time of travel."
+          }
+        ],
+        "commonMistake": "Avresa or avgång concerns leaving; ankomst concerns arriving. A timetable may show both for the same train."
+      },
+      "items": [
+        {
+          "id": "travel-transport-vocab.1",
+          "fr": "Vilket spår går tåget från?",
+          "en": "Which track does the train leave from?",
+          "note": "Read a departure using its destination, track or platform and any delay. Byte means a change of service. A biljett can be a single or return ticket. Med tells how a person travels, as in med buss.",
+          "ex": "Vilket spår går tåget från?",
+          "exEn": "Which track does the train leave from?",
+          "blank": "spår",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "travel-transport-vocab.2",
+          "fr": "Vi har ett byte i Uppsala.",
+          "en": "We have a change of trains in Uppsala.",
+          "note": "Read a departure using its destination, track or platform and any delay. Byte means a change of service. A biljett can be a single or return ticket. Med tells how a person travels, as in med buss.",
+          "ex": "Vi har ett byte i Uppsala.",
+          "exEn": "We have a change of trains in Uppsala.",
+          "blank": "byte",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "travel-transport-vocab.3",
+          "fr": "Bussen är tio minuter försenad.",
+          "en": "The bus is ten minutes late.",
+          "note": "A delay changes the time of travel.",
+          "ex": "Bussen är tio minuter försenad.",
+          "exEn": "The bus is ten minutes late.",
+          "blank": "försenad",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "travel-transport-vocab.4",
+          "fr": "Jag behöver en enkelbiljett.",
+          "en": "I need a one-way ticket.",
+          "note": "Read a departure using its destination, track or platform and any delay. Byte means a change of service. A biljett can be a single or return ticket. Med tells how a person travels, as in med buss.",
+          "ex": "Jag behöver en enkelbiljett.",
+          "exEn": "I need a one-way ticket.",
+          "blank": "enkelbiljett",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "travel-transport-vocab.5",
+          "fr": "Nästa avgång är klockan fem.",
+          "en": "The next departure is at five.",
+          "note": "Read a departure using its destination, track or platform and any delay. Byte means a change of service. A biljett can be a single or return ticket. Med tells how a person travels, as in med buss.",
+          "ex": "Nästa avgång är klockan fem.",
+          "exEn": "The next departure is at five.",
+          "blank": "avgång",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "travel-transport-vocab.6",
+          "fr": "På skärmen står ankomst 18.10.",
+          "en": "The screen says arrival at 18:10.",
+          "note": "Read a departure using its destination, track or platform and any delay. Byte means a change of service. A biljett can be a single or return ticket. Med tells how a person travels, as in med buss.",
+          "ex": "På skärmen står ankomst 18.10.",
+          "exEn": "The screen says arrival at 18:10.",
+          "blank": "ankomst",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "travel-transport-vocab.7",
+          "fr": "Vi går ner till perrongen.",
+          "en": "We go down to the platform.",
+          "note": "Read a departure using its destination, track or platform and any delay. Byte means a change of service. A biljett can be a single or return ticket. Med tells how a person travels, as in med buss.",
+          "ex": "Vi går ner till perrongen.",
+          "exEn": "We go down to the platform.",
+          "blank": "perrongen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "travel-transport-vocab.8",
+          "fr": "Ta bussen från nästa hållplats.",
+          "en": "Take the bus from the next stop.",
+          "note": "Read a departure using its destination, track or platform and any delay. Byte means a change of service. A biljett can be a single or return ticket. Med tells how a person travels, as in med buss.",
+          "ex": "Ta bussen från nästa hållplats.",
+          "exEn": "Take the bus from the next stop.",
+          "blank": "hållplats",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "travel-transport-vocab.9",
+          "fr": "Kan jag visa biljetten i appen?",
+          "en": "Can I show the ticket in the app?",
+          "note": "Read a departure using its destination, track or platform and any delay. Byte means a change of service. A biljett can be a single or return ticket. Med tells how a person travels, as in med buss.",
+          "ex": "Kan jag visa biljetten i appen?",
+          "exEn": "Can I show the ticket in the app?",
+          "blank": "appen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "travel-transport-vocab.10",
+          "fr": "Jag reser med tåg till stan.",
+          "en": "I travel by train into town.",
+          "note": "Read a departure using its destination, track or platform and any delay. Byte means a change of service. A biljett can be a single or return ticket. Med tells how a person travels, as in med buss.",
+          "ex": "Jag reser med tåg till stan.",
+          "exEn": "I travel by train into town.",
+          "blank": "med",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "travel-transport-vocab.p1",
+          "fr": "Vi har ett byte i Uppsala.",
+          "en": "change of trains",
+          "ex": "Vi har ett byte i Uppsala.",
+          "exEn": "We have a change of trains in Uppsala.",
+          "options": [
+            "seat reservation",
+            "return fare",
+            "ticket inspection"
+          ],
+          "mode": "recognition",
+          "ask": "Vi har ett byte i Uppsala. — In this sentence, what does “byte” mean?"
+        },
+        {
+          "id": "travel-transport-vocab.p2",
+          "fr": "Nästa avgång är klockan fem.",
+          "en": "departure",
+          "ex": "Nästa avgång är klockan fem.",
+          "exEn": "The next departure is at five.",
+          "options": [
+            "arrival",
+            "delay",
+            "stopover"
+          ],
+          "mode": "recognition",
+          "ask": "Nästa avgång är klockan fem. — In this sentence, what does “avgång” mean?"
+        },
+        {
+          "id": "travel-transport-vocab.p3",
+          "fr": "Tåget är inställt idag.",
+          "en": "cancelled",
+          "ex": "Tåget är inställt idag.",
+          "exEn": "The train is cancelled today.",
+          "options": [
+            "late",
+            "full",
+            "boarding"
+          ],
+          "mode": "recognition",
+          "ask": "Tåget är inställt idag. — In this sentence, what does “inställt” mean?"
+        }
+      ]
+    },
+    {
+      "id": "health-vocab",
+      "category": "vocabulary",
+      "level": "A2",
+      "teaching": {
+        "rule": "Use jag har ont i ... to locate pain and describe how long symptoms have lasted. Vårdcentral is a primary care centre; an apotek supplies medicines. Sweden's 1177 can give health advice, and 112 is used for emergencies.",
+        "examples": [
+          {
+            "fr": "Jag har feber i dag.",
+            "en": "I have a fever today.",
+            "note": "Use jag har ont i ... to locate pain and describe how long symptoms have lasted. Vårdcentral is a primary care centre; an apotek supplies medicines. Sweden's 1177 can give health advice, and 112 is used for emergencies."
+          },
+          {
+            "fr": "Hon har ont i halsen.",
+            "en": "She has a sore throat.",
+            "note": "Use jag har ont i ... to locate pain and describe how long symptoms have lasted. Vårdcentral is a primary care centre; an apotek supplies medicines. Sweden's 1177 can give health advice, and 112 is used for emergencies."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Vi ringer vårdcentralen för att boka en tid.",
+            "en": "We call the health centre to book an appointment.",
+            "note": "This is where ordinary primary care is booked."
+          }
+        ],
+        "commonMistake": "A time you book for a visit is en tid. An apotek is not ordinarily the place where you book a GP appointment."
+      },
+      "items": [
+        {
+          "id": "health-vocab.1",
+          "fr": "Jag har feber i dag.",
+          "en": "I have a fever today.",
+          "note": "Use jag har ont i ... to locate pain and describe how long symptoms have lasted. Vårdcentral is a primary care centre; an apotek supplies medicines. Sweden's 1177 can give health advice, and 112 is used for emergencies.",
+          "ex": "Jag har feber i dag.",
+          "exEn": "I have a fever today.",
+          "blank": "feber",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "health-vocab.2",
+          "fr": "Hon har ont i halsen.",
+          "en": "She has a sore throat.",
+          "note": "Use jag har ont i ... to locate pain and describe how long symptoms have lasted. Vårdcentral is a primary care centre; an apotek supplies medicines. Sweden's 1177 can give health advice, and 112 is used for emergencies.",
+          "ex": "Hon har ont i halsen.",
+          "exEn": "She has a sore throat.",
+          "blank": "halsen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "health-vocab.3",
+          "fr": "Vi ringer vårdcentralen för att boka en tid.",
+          "en": "We call the health centre to book an appointment.",
+          "note": "This is where ordinary primary care is booked.",
+          "ex": "Vi ringer vårdcentralen för att boka en tid.",
+          "exEn": "We call the health centre to book an appointment.",
+          "blank": "vårdcentralen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "health-vocab.4",
+          "fr": "Jag hämtar medicin på apoteket.",
+          "en": "I collect medicine at the pharmacy.",
+          "note": "Use jag har ont i ... to locate pain and describe how long symptoms have lasted. Vårdcentral is a primary care centre; an apotek supplies medicines. Sweden's 1177 can give health advice, and 112 is used for emergencies.",
+          "ex": "Jag hämtar medicin på apoteket.",
+          "exEn": "I collect medicine at the pharmacy.",
+          "blank": "apoteket",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "health-vocab.5",
+          "fr": "Han hostar och har huvudvärk.",
+          "en": "He is coughing and has a headache.",
+          "note": "Use jag har ont i ... to locate pain and describe how long symptoms have lasted. Vårdcentral is a primary care centre; an apotek supplies medicines. Sweden's 1177 can give health advice, and 112 is used for emergencies.",
+          "ex": "Han hostar och har huvudvärk.",
+          "exEn": "He is coughing and has a headache.",
+          "blank": "huvudvärk",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "health-vocab.6",
+          "fr": "Mitt knä gör ont när jag går.",
+          "en": "My knee hurts when I walk.",
+          "note": "Use jag har ont i ... to locate pain and describe how long symptoms have lasted. Vårdcentral is a primary care centre; an apotek supplies medicines. Sweden's 1177 can give health advice, and 112 is used for emergencies.",
+          "ex": "Mitt knä gör ont när jag går.",
+          "exEn": "My knee hurts when I walk.",
+          "blank": "knä",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "health-vocab.7",
+          "fr": "Jag behöver förnya mitt recept.",
+          "en": "I need to renew my prescription.",
+          "note": "Use jag har ont i ... to locate pain and describe how long symptoms have lasted. Vårdcentral is a primary care centre; an apotek supplies medicines. Sweden's 1177 can give health advice, and 112 is used for emergencies.",
+          "ex": "Jag behöver förnya mitt recept.",
+          "exEn": "I need to renew my prescription.",
+          "blank": "recept",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "health-vocab.8",
+          "fr": "Sjuksköterskan frågar om mina besvär.",
+          "en": "The nurse asks about my symptoms.",
+          "note": "Use jag har ont i ... to locate pain and describe how long symptoms have lasted. Vårdcentral is a primary care centre; an apotek supplies medicines. Sweden's 1177 can give health advice, and 112 is used for emergencies.",
+          "ex": "Sjuksköterskan frågar om mina besvär.",
+          "exEn": "The nurse asks about my symptoms.",
+          "blank": "besvär",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "health-vocab.9",
+          "fr": "Har du någon allergi?",
+          "en": "Do you have an allergy?",
+          "note": "Use jag har ont i ... to locate pain and describe how long symptoms have lasted. Vårdcentral is a primary care centre; an apotek supplies medicines. Sweden's 1177 can give health advice, and 112 is used for emergencies.",
+          "ex": "Har du någon allergi?",
+          "exEn": "Do you have an allergy?",
+          "blank": "allergi",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "health-vocab.10",
+          "fr": "Jag känner mig yr när jag reser mig.",
+          "en": "I feel dizzy when I stand up.",
+          "note": "Use jag har ont i ... to locate pain and describe how long symptoms have lasted. Vårdcentral is a primary care centre; an apotek supplies medicines. Sweden's 1177 can give health advice, and 112 is used for emergencies.",
+          "ex": "Jag känner mig yr när jag reser mig.",
+          "exEn": "I feel dizzy when I stand up.",
+          "blank": "yr",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "health-vocab.p1",
+          "fr": "Jag har feber i dag.",
+          "en": "fever",
+          "ex": "Jag har feber i dag.",
+          "exEn": "I have a fever today.",
+          "options": [
+            "cough",
+            "cold",
+            "rash"
+          ],
+          "mode": "recognition",
+          "ask": "Jag har feber i dag. — In this sentence, what does “feber” mean?"
+        },
+        {
+          "id": "health-vocab.p2",
+          "fr": "Jag behöver förnya mitt recept.",
+          "en": "prescription",
+          "ex": "Jag behöver förnya mitt recept.",
+          "exEn": "I need to renew my prescription.",
+          "options": [
+            "receipt",
+            "bill",
+            "advice line"
+          ],
+          "mode": "recognition",
+          "ask": "Jag behöver förnya mitt recept. — In this sentence, what does “recept” mean?"
+        },
+        {
+          "id": "health-vocab.p3",
+          "fr": "Jag måste boka om mitt besök.",
+          "en": "the appointment time",
+          "ex": "Jag måste boka om mitt besök.",
+          "exEn": "I have to reschedule my appointment.",
+          "options": [
+            "the medication dose",
+            "the doctor's name",
+            "the cost of the visit"
+          ],
+          "mode": "recognition",
+          "ask": "Jag måste boka om mitt besök. — What does the speaker need to change?"
+        }
+      ]
+    },
+    {
+      "id": "daily-routine-vocab",
+      "category": "vocabulary",
+      "level": "A2",
+      "teaching": {
+        "rule": "Tell a routine by placing actions in order: vakna is waking, stiga upp is getting out of bed and klä på sig is getting dressed. A reflexive pronoun changes with the person. Use time phrases to distinguish a habit from today's exception.",
+        "examples": [
+          {
+            "fr": "Jag vaknar av väckarklockan.",
+            "en": "I wake up to the alarm.",
+            "note": "Tell a routine by placing actions in order: vakna is waking, stiga upp is getting out of bed and klä på sig is getting dressed. A reflexive pronoun changes with the person. Use time phrases to distinguish a habit from today's exception."
+          },
+          {
+            "fr": "Jag stiger upp en stund senare.",
+            "en": "I get up a little later.",
+            "note": "Tell a routine by placing actions in order: vakna is waking, stiga upp is getting out of bed and klä på sig is getting dressed. A reflexive pronoun changes with the person. Use time phrases to distinguish a habit from today's exception."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Sedan klär jag på mig.",
+            "en": "Then I get dressed.",
+            "note": "Mig belongs to the speaker who gets dressed."
+          }
+        ],
+        "commonMistake": "Waking up does not mean you have already got out of bed. A person may ligga kvar, stay lying down, after the alarm rings."
+      },
+      "items": [
+        {
+          "id": "daily-routine-vocab.1",
+          "fr": "Jag vaknar av väckarklockan.",
+          "en": "I wake up to the alarm.",
+          "note": "Tell a routine by placing actions in order: vakna is waking, stiga upp is getting out of bed and klä på sig is getting dressed. A reflexive pronoun changes with the person. Use time phrases to distinguish a habit from today's exception.",
+          "ex": "Jag vaknar av väckarklockan.",
+          "exEn": "I wake up to the alarm.",
+          "blank": "vaknar",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "daily-routine-vocab.2",
+          "fr": "Jag stiger upp en stund senare.",
+          "en": "I get up a little later.",
+          "note": "Tell a routine by placing actions in order: vakna is waking, stiga upp is getting out of bed and klä på sig is getting dressed. A reflexive pronoun changes with the person. Use time phrases to distinguish a habit from today's exception.",
+          "ex": "Jag stiger upp en stund senare.",
+          "exEn": "I get up a little later.",
+          "blank": "upp",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "daily-routine-vocab.3",
+          "fr": "Sedan klär jag på mig.",
+          "en": "Then I get dressed.",
+          "note": "Mig belongs to the speaker who gets dressed.",
+          "ex": "Sedan klär jag på mig.",
+          "exEn": "Then I get dressed.",
+          "blank": "mig",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "daily-routine-vocab.4",
+          "fr": "Vi duschar före frukosten.",
+          "en": "We shower before breakfast.",
+          "note": "Tell a routine by placing actions in order: vakna is waking, stiga upp is getting out of bed and klä på sig is getting dressed. A reflexive pronoun changes with the person. Use time phrases to distinguish a habit from today's exception.",
+          "ex": "Vi duschar före frukosten.",
+          "exEn": "We shower before breakfast.",
+          "blank": "duschar",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "daily-routine-vocab.5",
+          "fr": "Jag borstar tänderna vid handfatet.",
+          "en": "I brush my teeth at the sink.",
+          "note": "Tell a routine by placing actions in order: vakna is waking, stiga upp is getting out of bed and klä på sig is getting dressed. A reflexive pronoun changes with the person. Use time phrases to distinguish a habit from today's exception.",
+          "ex": "Jag borstar tänderna vid handfatet.",
+          "exEn": "I brush my teeth at the sink.",
+          "blank": "borstar",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "daily-routine-vocab.6",
+          "fr": "Hon packar väskan till jobbet.",
+          "en": "She packs her bag for work.",
+          "note": "Tell a routine by placing actions in order: vakna is waking, stiga upp is getting out of bed and klä på sig is getting dressed. A reflexive pronoun changes with the person. Use time phrases to distinguish a habit from today's exception.",
+          "ex": "Hon packar väskan till jobbet.",
+          "exEn": "She packs her bag for work.",
+          "blank": "packar",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "daily-routine-vocab.7",
+          "fr": "Barnen äter frukost tillsammans.",
+          "en": "The children eat breakfast together.",
+          "note": "Tell a routine by placing actions in order: vakna is waking, stiga upp is getting out of bed and klä på sig is getting dressed. A reflexive pronoun changes with the person. Use time phrases to distinguish a habit from today's exception.",
+          "ex": "Barnen äter frukost tillsammans.",
+          "exEn": "The children eat breakfast together.",
+          "blank": "äter",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "daily-routine-vocab.8",
+          "fr": "Jag hämtar min son efter jobbet.",
+          "en": "I pick up my son after work.",
+          "note": "Tell a routine by placing actions in order: vakna is waking, stiga upp is getting out of bed and klä på sig is getting dressed. A reflexive pronoun changes with the person. Use time phrases to distinguish a habit from today's exception.",
+          "ex": "Jag hämtar min son efter jobbet.",
+          "exEn": "I pick up my son after work.",
+          "blank": "hämtar",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "daily-routine-vocab.9",
+          "fr": "Vi diskar efter middagen.",
+          "en": "We wash the dishes after dinner.",
+          "note": "Tell a routine by placing actions in order: vakna is waking, stiga upp is getting out of bed and klä på sig is getting dressed. A reflexive pronoun changes with the person. Use time phrases to distinguish a habit from today's exception.",
+          "ex": "Vi diskar efter middagen.",
+          "exEn": "We wash the dishes after dinner.",
+          "blank": "diskar",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "daily-routine-vocab.10",
+          "fr": "Han lägger sig tidigt på vardagarna.",
+          "en": "He goes to bed early on weekdays.",
+          "note": "Tell a routine by placing actions in order: vakna is waking, stiga upp is getting out of bed and klä på sig is getting dressed. A reflexive pronoun changes with the person. Use time phrases to distinguish a habit from today's exception.",
+          "ex": "Han lägger sig tidigt på vardagarna.",
+          "exEn": "He goes to bed early on weekdays.",
+          "blank": "sig",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "daily-routine-vocab.p1",
+          "fr": "Jag vaknar och stiger sedan upp.",
+          "en": "getting out of bed",
+          "ex": "Jag stiger upp en stund senare.",
+          "exEn": "I get up a little later.",
+          "options": [
+            "waking up",
+            "going to sleep",
+            "having breakfast"
+          ],
+          "mode": "recognition",
+          "ask": "Jag vaknar och stiger sedan upp. — What happens second?"
+        },
+        {
+          "id": "daily-routine-vocab.p2",
+          "fr": "Jag borstar tänderna vid handfatet.",
+          "en": "brush",
+          "ex": "Jag borstar tänderna vid handfatet.",
+          "exEn": "I brush my teeth at the sink.",
+          "options": [
+            "wash",
+            "count",
+            "hurt"
+          ],
+          "mode": "recognition",
+          "ask": "Jag borstar tänderna vid handfatet. — In this sentence, what does “borstar” mean?"
+        },
+        {
+          "id": "daily-routine-vocab.p3",
+          "fr": "Jag vaknar tidigt men ligger kvar i sängen.",
+          "en": "still in bed",
+          "ex": "Jag vaknar tidigt men ligger kvar i sängen.",
+          "exEn": "I wake early but stay in bed.",
+          "options": [
+            "at work",
+            "in the shower",
+            "at breakfast"
+          ],
+          "mode": "recognition",
+          "ask": "Jag vaknar tidigt men ligger kvar i sängen. — Where is the speaker after waking?"
         }
       ]
     }

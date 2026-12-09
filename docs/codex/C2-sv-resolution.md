@@ -13,3 +13,5 @@
 [V-doc] A/B 41–58 at 24f4ddc. The vowel contrast now uses en by / ett bi, the star example uses ordinary wording, the train request names its departure track, and the soft-k feedback gives kind. The cluster probe no longer prints its key; an unfamiliar solist question tests the position of the stress. Pitch-accent and other print tasks demonstrate written recognition only.
 
 [V-doc] A/B 59–68 at 75196e0. Unqualified sa/la blanks accept sade/lade. A novel supine task contrasts a stated participle with a blank and gives the correct explanatory supine. A complete noun phrase now tests all three portions of double definiteness. The helst gloss retains “buy”.
+
+[V-doc] B 69–78 at 47d6c9b. The något question now uses water as an unambiguous mass noun. The main-clause inversion distractors include the grammatical declarative sequence lektionen börjar in the position where ordinary fronting requires börjar lektionen.

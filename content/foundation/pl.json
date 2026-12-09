@@ -1411,16 +1411,16 @@
       "probes": [
         {
           "id": "case-system-intro.p1",
-          "ask": "Which question asks for the recipient in Daję Ani chleb?",
-          "fr": "Daję Ani chleb.",
-          "en": "Komu daję chleb?",
+          "ask": "Which question asks for the recipient in Daję Ani książkę?",
+          "fr": "Daję Ani książkę.",
+          "en": "Komu daję książkę?",
           "options": [
-            "Kto daje chleb?",
+            "Kto daje książkę?",
             "Z kim idę?",
             "O kim mówię?"
           ],
-          "ex": "Daję Ani chleb.",
-          "exEn": "I give Ania bread."
+          "ex": "Daję Ani książkę.",
+          "exEn": "I give Ania a book."
         },
         {
           "id": "case-system-intro.p2",
@@ -3888,10 +3888,10 @@
         },
         {
           "id": "modal-verbs.6",
-          "fr": "Tu można płacić kartą.",
-          "en": "You can pay by card here.",
-          "ex": "Tu można płacić kartą.",
-          "exEn": "You can pay by card here.",
+          "fr": "Tutaj można czytać.",
+          "en": "You can read here.",
+          "ex": "Tutaj można czytać.",
+          "exEn": "You can read here.",
           "note": "Można describes a general possibility.",
           "blank": "można",
           "alts": [],
@@ -4930,11 +4930,11 @@
         },
         {
           "id": "conjunctions-i-a-ale.2",
-          "fr": "Chleb i mleko są w domu.",
-          "en": "Bread and milk are at home.",
-          "ex": "Chleb i mleko są w domu.",
-          "exEn": "Bread and milk are at home.",
-          "note": "I joins two things.",
+          "fr": "Moja siostra i mój brat są w domu.",
+          "en": "My sister and my brother are at home.",
+          "ex": "Moja siostra i mój brat są w domu.",
+          "exEn": "My sister and my brother are at home.",
+          "note": "I joins two people here.",
           "blank": "i",
           "alts": [],
           "testable": true
@@ -4996,11 +4996,11 @@
         },
         {
           "id": "conjunctions-i-a-ale.8",
-          "fr": "Można płacić kartą lub gotówką.",
-          "en": "You may pay by card or in cash.",
-          "ex": "Można płacić kartą lub gotówką.",
-          "exEn": "You may pay by card or in cash.",
-          "note": "Lub gives a choice between methods.",
+          "fr": "Można przyjść dziś lub w sobotę.",
+          "en": "You can come today or on Saturday.",
+          "ex": "Można przyjść dziś lub w sobotę.",
+          "exEn": "You can come today or on Saturday.",
+          "note": "Lub offers two possible days.",
           "blank": "lub",
           "alts": [],
           "testable": true
@@ -6138,8 +6138,8 @@
             "yellow",
             "brown"
           ],
-          "ex": "To niebieski kubek.",
-          "exEn": "It is a blue mug."
+          "ex": "To niebieski samochód.",
+          "exEn": "It is a blue car."
         },
         {
           "id": "colors-vocab.p3",
@@ -6976,10 +6976,10 @@
         },
         {
           "id": "directions-vocab.7",
-          "fr": "Kino jest naprzeciwko szkoły.",
-          "en": "The cinema is opposite the school.",
-          "ex": "Kino jest naprzeciwko szkoły.",
-          "exEn": "The cinema is opposite the school.",
+          "fr": "Dom jest naprzeciwko szkoły.",
+          "en": "The house is opposite the school.",
+          "ex": "Dom jest naprzeciwko szkoły.",
+          "exEn": "The house is opposite the school.",
           "note": "Naprzeciwko means opposite.",
           "blank": "naprzeciwko",
           "alts": [],
@@ -7497,10 +7497,10 @@
         },
         {
           "id": "common-adjectives.5",
-          "fr": "To stary most.",
-          "en": "It is an old bridge.",
-          "ex": "To stary most.",
-          "exEn": "It is an old bridge.",
+          "fr": "To stary dom.",
+          "en": "It is an old house.",
+          "ex": "To stary dom.",
+          "exEn": "It is an old house.",
           "note": "Stary means old.",
           "blank": "stary",
           "alts": [],
@@ -9819,16 +9819,16 @@
             "note": "Use an infinitive after lubię for an activity."
           },
           {
-            "fr": "Nie lubię hałasu.",
-            "en": "I do not like noise.",
+            "fr": "Nie lubię muzyki.",
+            "en": "I do not like music.",
             "note": "Nie lubię takes the genitive here."
           }
         ],
         "contrast": [
           {
-            "fr": "Podoba mi się ten pomysł.",
-            "en": "I like this idea.",
-            "note": "A particular idea appeals to the speaker."
+            "fr": "Podoba mi się ten dom.",
+            "en": "I like this house.",
+            "note": "A particular house appeals to the speaker."
           }
         ],
         "commonMistake": "Do not put a noun into the positive object form after nie lubię. Learn the useful pair lubię kawę and nie lubię kawy."
@@ -9847,23 +9847,23 @@
         },
         {
           "id": "likes-and-dislikes.2",
-          "fr": "Nie lubię hałasu.",
-          "en": "I do not like noise.",
-          "ex": "Nie lubię hałasu.",
-          "exEn": "I do not like noise.",
+          "fr": "Nie lubię muzyki.",
+          "en": "I do not like music.",
+          "ex": "Nie lubię muzyki.",
+          "exEn": "I do not like music.",
           "note": "Nie lubię takes the genitive here.",
-          "blank": "hałasu",
+          "blank": "muzyki",
           "alts": [],
           "testable": true
         },
         {
           "id": "likes-and-dislikes.3",
-          "fr": "Podoba mi się ten pomysł.",
-          "en": "I like this idea.",
-          "ex": "Podoba mi się ten pomysł.",
-          "exEn": "I like this idea.",
-          "note": "A particular idea appeals to the speaker.",
-          "blank": "pomysł",
+          "fr": "Podoba mi się ten dom.",
+          "en": "I like this house.",
+          "ex": "Podoba mi się ten dom.",
+          "exEn": "I like this house.",
+          "note": "A particular house appeals to the speaker.",
+          "blank": "dom",
           "alts": [],
           "testable": true
         },
@@ -9880,12 +9880,12 @@
         },
         {
           "id": "likes-and-dislikes.5",
-          "fr": "Bardzo lubię kino.",
-          "en": "I really like the cinema.",
-          "ex": "Bardzo lubię kino.",
-          "exEn": "I really like the cinema.",
+          "fr": "Bardzo lubię filmy.",
+          "en": "I really like films.",
+          "ex": "Bardzo lubię filmy.",
+          "exEn": "I really like films.",
           "note": "Bardzo strengthens the general preference.",
-          "blank": "kino",
+          "blank": "filmy",
           "alts": [],
           "testable": true
         },
@@ -9935,12 +9935,12 @@
         },
         {
           "id": "likes-and-dislikes.10",
-          "fr": "Też lubię pływać.",
-          "en": "I like swimming too.",
-          "ex": "Też lubię pływać.",
-          "exEn": "I like swimming too.",
+          "fr": "Też lubię czytać.",
+          "en": "I like reading too.",
+          "ex": "Też lubię czytać.",
+          "exEn": "I like reading too.",
           "note": "Też signals a shared preference.",
-          "blank": "pływać",
+          "blank": "czytać",
           "alts": [],
           "testable": true
         }
@@ -9948,16 +9948,16 @@
       "probes": [
         {
           "id": "likes-and-dislikes.p1",
-          "ask": "Which statement rejects noise as a general preference?",
-          "fr": "noise",
-          "en": "Nie lubię hałasu.",
+          "ask": "Which statement expresses a general dislike of music?",
+          "fr": "music",
+          "en": "Nie lubię muzyki.",
           "options": [
-            "Lubię hałas.",
-            "Słyszę hałas.",
-            "Co to za hałas?"
+            "Lubię muzykę.",
+            "Słyszę muzykę.",
+            "Co to za muzyka?"
           ],
-          "ex": "Nie lubię hałasu.",
-          "exEn": "I do not like noise."
+          "ex": "Nie lubię muzyki.",
+          "exEn": "I do not like music."
         },
         {
           "id": "likes-and-dislikes.p2",
@@ -9976,14 +9976,14 @@
           "id": "likes-and-dislikes.p3",
           "ask": "Which reply names an activity you enjoy?",
           "fr": "Co lubisz robić?",
-          "en": "Lubię pływać.",
+          "en": "Lubię czytać.",
           "options": [
             "Mam rower.",
             "To moja mama.",
             "Jest wtorek."
           ],
-          "ex": "Lubię pływać.",
-          "exEn": "I like swimming."
+          "ex": "Lubię czytać.",
+          "exEn": "I like reading."
         }
       ]
     },
@@ -14449,10 +14449,10 @@
         },
         {
           "id": "relative-ktory.9",
-          "fr": "To ławka, na której siedzę.",
-          "en": "That is the bench on which I am sitting.",
-          "ex": "To ławka, na której siedzę.",
-          "exEn": "That is the bench on which I am sitting.",
+          "fr": "To strona, na której jest lista.",
+          "en": "This is the page that the list is on.",
+          "ex": "To strona, na której jest lista.",
+          "exEn": "This is the page that the list is on.",
           "note": "Stationary na takes której here.",
           "blank": "której",
           "alts": [],
@@ -17691,10 +17691,10 @@
         },
         {
           "id": "stress-exceptions-and-variation.7",
-          "fr": "Czy moglibyśmy wejść?",
-          "en": "Could we come in?",
-          "ex": "Czy moglibyśmy wejść?",
-          "exEn": "Could we come in?",
+          "fr": "Czy moglibyśmy pomóc?",
+          "en": "Could we help?",
+          "ex": "Czy moglibyśmy pomóc?",
+          "exEn": "Could we help?",
           "note": "A careful conditional can keep stress farther from the end.",
           "blank": "moglibyśmy",
           "alts": [],

@@ -266,7 +266,7 @@ nonisolated enum SpeakEvidencePlanner {
         let already = Set((ledger.booked[plannerSessionId] ?? []) + (ledger.booked[session.id] ?? []))
         var newKeys: [String] = []
         let weight = Tuning.speakEvidenceWeight
-        let guarded = analysis.map { response in
+        let guarded: [GuardedIssue] = analysis.map { response in
             SpeechEvidenceGuard.guardIssues(response.issues, context).map { item in
                 guard item.counts, let previous = blockedMatches.first(where: {
                     $0.conceptId == item.issue.conceptId && $0.range.overlaps(item.issue.range)
@@ -275,7 +275,8 @@ nonisolated enum SpeakEvidencePlanner {
                                     asBetterPhrasing: item.asBetterPhrasing, failed: previous.failed)
             }
         } ?? []
-        let verdicts = Dictionary(grouping: analysis?.uses ?? [], by: \.m).mapValues { Set($0.map(\.verdict)) }
+        let verdicts: [String: Set<SpeakUseVerdict>] = Dictionary(grouping: analysis?.uses ?? [], by: \.m)
+            .mapValues { Set($0.map(\.verdict)) }
         let guardedMatches = matches.map { match in
             if let previous = blockedMatches.first(where: { $0.conceptId == match.conceptId && $0.range.overlaps(match.range) }) {
                 return previous

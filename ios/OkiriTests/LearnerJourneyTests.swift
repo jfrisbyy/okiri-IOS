@@ -71,6 +71,7 @@ struct LearnerJourneyTests {
             .appendingPathComponent("Resources/FoundationContent.json")
         let content = try FoundationContentLoader.file ?? FoundationContentLoader.load(from: fixtureURL)
         let gap = try #require(FoundationContentLoader.gaps(from: content, now: later).first { $0.contentItemId == "negation.1" })
+        independent.gaps.removeAll { $0.id == gap.id }
         independent.gaps.append(gap)
         let verdict = AnswerGrader.grade(typed: "ne parle pas", against: gap, expected: "ne parle pas", kind: .fillBlank)
         #expect(verdict == .correct)

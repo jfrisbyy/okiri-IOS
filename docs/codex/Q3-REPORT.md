@@ -31,7 +31,16 @@ A "real error" is a wrong or unnatural target string, an inaccurate teaching cla
 
 ## 2. Lessons — full read (languages that failed the gate)
 
-_pending: nl_
+### nl — all 103 skills read (the 16 sampled plus the other 87)
+
+| Read | Real errors | Minor | Verdict |
+|---:|---:|---:|---|
+| 103 | 1 | 2 | **stands after the one correction** (0.97 % of skills) |
+
+The single real error is the `er-is-er-zijn` teaching rule reported in section 1. Everything else in the pack is correct Dutch: articles, plurals, verb-second and verb-final order, separable verbs, 't kofschip, hen/hun, pronoun gender reference, zo'n/zulke, the pronunciation skills' claims (final devoicing, voicing assimilation, schwa, regional g and r). Two further minor notes:
+
+- `r-variants.p3` · the example sentence (*De ring past goed.*) does not contain the probed word *deur*; use *De deur is zwaar.*
+- `invitations-and-arrangements.6` · *Schikt donderdagmiddag voor jou?* is colloquial; *Schikt donderdagmiddag jou?* or *Komt donderdagmiddag jou gelegen?* is the standard form. Acceptable as is.
 
 ## 3. Rhymes
 

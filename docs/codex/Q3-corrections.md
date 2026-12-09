@@ -11,6 +11,8 @@ Format: `file · id · field · current → corrected · reason`. Q3 does not ed
 - **bulk** · `content/foundation/{de,it,nl,sv,tr,id}.json` · every probe · `mode` · "recognition" on probes of skills that have any `testable: true` item → remove the key · README contract: only recognition-only skills carry `mode: "recognition"`. Leave the key on probes of skills whose items are all `testable: false`.
 - **bulk** · `content/foundation/{es,pt-BR}.json` · probes of skills whose items are all `testable: false` (es 11 skills, pt-BR 15 skills) · `mode` · absent → "recognition" · same contract.
 
+- `content/foundation/nl.json` · `r-variants.p3` · `ex`, `exEn` · "De ring past goed." / "The ring fits well." → "De deur is zwaar." / "The door is heavy." · the example should contain the probed word. (minor)
+
 ## Rhymes
 
 _pending_

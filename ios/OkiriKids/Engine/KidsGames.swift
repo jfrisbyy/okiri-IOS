@@ -349,13 +349,15 @@ nonisolated extension KidsGames {
     static func wholeWordRange(of form: String, in text: String) -> Range<String.Index>? {
         var searchStart = text.startIndex
         while let r = text.range(of: form, options: [.caseInsensitive], range: searchStart..<text.endIndex) {
-            let beforeOK = r.lowerBound == text.startIndex || !text[text.index(before: r.lowerBound)].isLetter
-            let afterOK = r.upperBound == text.endIndex || !text[r.upperBound].isLetter
+            let beforeOK = r.lowerBound == text.startIndex || !isWordCharacter(text[text.index(before: r.lowerBound)])
+            let afterOK = r.upperBound == text.endIndex || !isWordCharacter(text[r.upperBound])
             if beforeOK && afterOK { return r }
             searchStart = text.index(after: r.lowerBound)
         }
         return nil
     }
+
+    private static func isWordCharacter(_ c: Character) -> Bool { c.isLetter || c.isNumber }
 }
 
 // MARK: - Home hunt
@@ -365,9 +367,9 @@ nonisolated struct HomeHuntPrompt: Hashable, Sendable {
     var target: String              // spoken with the word's audio after the fox's "Find something…"
     var english: String
     var picture: String
-    /// The scripted fox line that introduces it; the colour word itself comes from the pack.
-    static let foxLineId = "homeHunt.find"
-    static let foundFoxLineId = "homeHunt.found"
+    /// The scripted fox line that introduces it ("Find something…"); the colour word itself comes
+    /// from the pack, with its own audio.
+    static let foxLineId = "intro.homeHunt"
 
     /// "Found it!" — practice only, nothing is photographed or checked.
     func foundEvidence(day: String) -> KidsEvidence {

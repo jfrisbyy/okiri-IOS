@@ -11,8 +11,12 @@
 //  - every word, rhyme and sentence names a source (title + licence); rhymes are copied verbatim
 //    from a cited page, so they also need its URL;
 //  - no empty text: words, rhyme lines, sentences, fox lines;
-//  - band fit: a rhyme's key words exist and suit the rhyme's youngest band; sentences are 7+;
+//  - band fit: a rhyme's key words exist; sentences are 7+;
 //  - sentence blocks rebuild the sentence exactly (whitespace aside).
+//
+//  `warnings` lists what is safe but worth fixing in the content build: a key word whose band is
+//  older than its rhyme's. It never blocks a pack, because `fitting(_:)` already drops such a word
+//  for a younger child (that child's sing-along simply has no drop-out on it).
 //
 
 import Foundation
@@ -88,11 +92,8 @@ nonisolated enum KidsContentLoader {
             if !hasSource(r.source) { issues.append(.missingSource(id: r.id)) }
             if isBlank(r.source.url ?? "") { issues.append(.rhymeWithoutSourceURL(id: r.id)) }
             if !KidsTuning.rhymeKinds.contains(r.kind) { issues.append(.unknownRhymeKind(id: r.id, kind: r.kind)) }
-            for k in r.keyWords {
-                guard let w = wordsById[k] else {
-                    issues.append(.unknownKeyWord(rhymeId: r.id, wordId: k)); continue
-                }
-                if w.minBand > r.minBand { issues.append(.keyWordTooOld(rhymeId: r.id, wordId: k)) }
+            for k in r.keyWords where wordsById[k] == nil {
+                issues.append(.unknownKeyWord(rhymeId: r.id, wordId: k))
             }
         }
 
@@ -109,6 +110,17 @@ nonisolated enum KidsContentLoader {
             issues.append(.emptyText(id: f.id))
         }
         return issues
+    }
+
+    /// Non-blocking notes for the content build (see the header).
+    static func warnings(_ pack: KidsContentPack) -> [KidsContentIssue] {
+        let wordsById = Dictionary(pack.words.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
+        return pack.rhymes.flatMap { r in
+            r.keyWords.compactMap { k -> KidsContentIssue? in
+                guard let w = wordsById[k], w.minBand > r.minBand else { return nil }
+                return .keyWordTooOld(rhymeId: r.id, wordId: k)
+            }
+        }
     }
 
     /// The blocks, joined, are the sentence (whitespace is ignored: French puts spaces before "?").

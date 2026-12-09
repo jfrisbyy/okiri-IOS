@@ -52,9 +52,14 @@ for f in "$TESTS"/*.swift "$TESTS"/*/*.swift; do
   cp "$f" "$T/Tests/OkiriKidsTests/$(basename "$f")"
 done
 
+# The shipped content packs: tests look for them at <cwd>/Resources/KidsContent-*.json (next to
+# the test sources on the Mac), and validate every one with the real loader.
+mkdir -p "$T/Resources"
+cp "$SRC"/Resources/KidsContent-*.json "$T/Resources/" 2>/dev/null || true
+
 docker run --rm -v "$T":/work -w /work "$IMAGE" swift test "$@" > "$T/log.txt" 2>&1
 code=$?
 grep -E "error:|warning:|✘|Test run with|Build complete|Fatal error" "$T/log.txt" | grep -v '^\s*|' | sort -u | head -80
 echo "--- exit=$code  full log: $T/log.txt"
-rm -rf "$T/.build" "$T/Sources" "$T/Tests"
+rm -rf "$T/.build" "$T/Sources" "$T/Tests" "$T/Resources"
 exit $code

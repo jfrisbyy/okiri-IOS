@@ -65,8 +65,8 @@ nonisolated struct KidsFamilyState: Codable, Hashable, Sendable {
     // MARK: Profiles
 
     mutating func addProfile(_ profile: KidProfile, controls: KidsControls? = nil) throws {
-        guard records.count < KidsTuning.maxProfiles else { throw KidsFamilyError.tooManyProfiles }
         guard record(for: profile.id) == nil else { return }
+        guard records.count < KidsTuning.maxProfiles else { throw KidsFamilyError.tooManyProfiles }
         records.append(KidsProfileRecord(profile: profile, controls: controls))
         if activeProfileId == nil { activeProfileId = profile.id }
     }

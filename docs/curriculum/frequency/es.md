@@ -10,6 +10,11 @@ Spanish, in the format of `docs/languages/STANDARD.md` §2.4. The concept map it
 with the method stated; **[I]** my knowledge or judgement, unverified. Licence reasoning is not legal
 advice (as in `vocabulary-frequency-plan.md` §1.5).
 
+**Revised 2026-12-09 (review resolution, `docs/curriculum/reviews/es.md`):** the variety flag
+thresholds, the numbers pinned list, the part-of-speech and domain sources (§Build 11), the
+vocabulary mastery rule (§Lessons and feed), the description of the analysis scripts (§Build 10)
+and the band-edge wiring note were added or corrected. No computed figure changed.
+
 **No new Spanish.** This file names words only as single-word labels or data points read from the
 lists (for example a form and its rank). It contains no example sentences.
 
@@ -216,7 +221,8 @@ not by frequency [I].
 
 **8. Variety flags** (map variety policy [V-doc `es.md`]):
 - `variety:ES` for Peninsular-only forms that the learner recognises but does not produce:
-  `vosotros` (rank 765), `os` (344) [V computed ranks]; the vosotros verb endings fold to their
+  `vosotros` (rank 765), `os` (344) [V computed ranks]; recognition targets from **A2**, the level
+  of the map's `vosotros-recognition` [V-doc `es.md`]; the vosotros verb endings fold to their
   verb lemma (they are inflections), so the flag sits on the pronoun lemmas.
 - Lexical pairs where the regions differ (car, computer, mobile phone, and others from the map's
   `regional-lexical-variation`) get a reviewed `pair` link; the Latin American member takes the
@@ -224,11 +230,12 @@ not by frequency [I].
   `coche` 408 against `carro` 2,412, `móvil` 2,244 against `celular` 2,492, while `computadora`
   2,249 outranks `ordenador` 3,218 [V computed form ranks].
 - `variety:AR` (voseo forms `vos`, `tenés`, `sos`; ranks 1,351, 7,202, 5,404 [V computed]) for
-  recognition from B1, as the map says. `sos` also collides with the distress-signal reading [I].
+  recognition from **B1**, the level of the map's `voseo-recognition` [V-doc `es.md`]. `sos` also collides with the distress-signal reading [I].
 
 **9. Hand-pinned lists** (always in the rank table, ranked at least into the band of their concept,
 whatever their count; labels and closed-class words only):
-- **Numbers:** cardinals to a thousand and the hundreds, ordinals to the tenth (`numbers-time`).
+- **Numbers:** cardinals to a million (the hundreds, *mil*, *millón*), the forms used to read years,
+  and ordinals to the tenth with *primer* and *tercer* (`numbers-time`, as extended on 2026-12-09).
 - **Pronouns:** subject (including usted, ustedes), object, reflexive, prepositional with conmigo and
   contigo (`prepositional-pronouns`); vos and vosotros flagged for recognition.
 - **Function words:** articles, demonstratives, possessives, the simple prepositions, the frequent
@@ -238,11 +245,40 @@ whatever their count; labels and closed-class words only):
   `greetings-politeness`).
 - Each pinned list is a reviewed file under `ios/tools/frequency/es/`, versioned with the build.
 
-**10. Version pin.** The gate block pins the repo commits and checksums; the build writes them into
-the TSV header and the licence file. Downloads live in the scratchpad
-(`/tmp/claude-0/s/135755728672/scratchpad/dl/`), parsed as text with `python3 -I`; the analysis
-scripts used today are in `/tmp/claude-0/s/135755728672/scratchpad/tools/` (`cov.py`, `lem2.py`,
-`unk.py`). The scratchpad can be wiped; the builder should be committed under `ios/tools/`.
+**10. Version pin and reproducibility.** The gate block pins the repo commits and checksums; the
+build writes them into the TSV header and the licence file. The figures marked [V computed] in this
+file came from three throwaway analysis scripts run in a session scratchpad, which is not kept;
+**they are provisional until the builder is committed under `ios/tools/`** and recomputes them
+(reviewer A re-derived the checksum, line, byte and token counts, the ranks quoted and the raw
+coverage figures independently on 2026-12-09 [V-doc `reviews/es.md`]). What each script did, so
+that the builder can reproduce it:
+- **`cov.py` (raw coverage):** read `es_full.txt` (`form count` per line), sum all counts for the
+  token total, sort by count descending, and report the cumulative share of tokens at the top N
+  forms (N = 500 … 20,000); also count forms with count 1 (singletons).
+- **`lem2.py` (approximate lemma coverage):** keep letter-only forms (§Build 1 test); map each form
+  to a lemma by (1) the identity rule: a form on the 60-word pinned function-word list, or a form
+  that is itself a lemma in the ODbL table, maps to itself; (2) otherwise the ODbL table's lemma
+  (how ambiguous forms were resolved in this approximation was not recorded [I]); (3) otherwise the form itself. Sum counts per
+  lemma, rank, and report the cumulative share of letter-only tokens at the top N lemmas. Names are
+  not removed and enclitics not split.
+- **`unk.py` (gaps):** list the top-5,000 forms absent from the ODbL table, count those ending in a
+  clitic-like string, and list the forms failing the letter test; this gave the 811, 259 and 95
+  figures.
+- **Ranks quoted** (variety pairs, `ok`, `vale`, voseo forms) are positions in `es_full.txt`
+  sorted by count, 1-based.
+
+**11. Part of speech and domains** (needed by §Lessons and feed; neither source provides them:
+FrequencyWords is form plus count, the ODbL list lemma plus form [V computed]):
+- **POS:** each lemma's main part of speech is taken from UD Spanish-AnCora (CC BY 4.0 per
+  simplemma's licence notes [V]; licence to be read at source before use [I]) by majority tag of the
+  lemma; lemmas absent from AnCora, and the top 5,000 lemmas in any case, get their POS confirmed
+  in the review pass. The result fills the `pos` column of the rank file.
+- **Domains:** a reviewed, Okiri-owned file `ios/tools/frequency/es/domains.tsv` (`lemma | concept
+  id`) covers at least the top 3,000 lemmas. Rule: one owning concept per lemma; a lemma with no
+  thematic owner belongs to `everyday-vocab` (nouns and other words), `common-verbs` (verbs) or
+  `common-adjectives` (adjectives) by its POS. Survival words of a thematic A1/A2 concept are listed
+  there whatever their rank. Assignment is by AI review against the map's concept descriptions, not
+  by formula [I, a proposal].
 
 ---
 
@@ -285,7 +321,10 @@ bandEdges: [500, 1_000, 2_000, 3_000, 5_000, 8_000, 12_000]
 ```
 
 Seven ascending edges, eight bands, as `bandEdgesProblems` and the languages test require
-[V-doc `lexicon.ts`, `languages_test.ts`]. Band 1 = ranks 1–500, band 8 = beyond 12,000. Bands
+[V-doc `lexicon.ts`, `languages_test.ts`]. When Spanish is wired, the same edges go into **both**
+`TargetLanguageConfig` (device; the French edges are mirrored there, `TargetLanguageConfig.swift`
+[V-doc via reviewer A, `reviews/es.md`]) and `CONFIG.gatedLanguages` / `CONFIG.languages` on the
+server; the acceptance suite's R2 check compares the two. Band 1 = ranks 1–500, band 8 = beyond 12,000. Bands
 use the **coverage rank**; teaching order uses the **teaching rank** (coverage rank with the
 reviewed holds, flags and variety pairs of §Build), as in `vocabulary-frequency-plan.md` §3.6
 [V-doc].
@@ -298,8 +337,16 @@ reviewed holds, flags and variety pairs of §Build), as in `vocabulary-frequency
 vocabulary concept are ordered by teaching rank; a level's new-word introduction draws from the
 band it owns first, then from lower bands not yet known; survival words of a thematic A1/A2 concept
 are taught at the concept's level whatever their rank; flagged lemmas (`name`, `foreign`,
-`vulgar`, `teaching_hold`) are not taught proactively; `variety:ES` and `variety:AR` lemmas are
-recognition-only.
+`vulgar`, `teaching_hold`) are not taught proactively; `variety:ES` lemmas are recognition targets
+from A2 and `variety:AR` lemmas from B1, never production targets. Which lemmas belong to which
+concept, and their part of speech, come from §Build 11.
+
+**Mastery of a vocabulary field** (shared with `notes/es.md`): a thematic vocabulary concept
+(including `everyday-vocab`, `common-verbs`, `common-adjectives`, `colors-vocab` and
+`days-months-seasons`) is mastered when the learner has produced **N distinct lemmas from the
+concept's band list** below, each once in a typed or spoken answer: N = 8 at A1–A2, 10 at B1 and
+above [I, a proposal]. Contrast concepts (`saber-vs-conocer`, `false-friends`,
+`motion-verbs-deixis`, `confusable-verb-pairs`) keep the proofs in their notes.
 
 **Which bands each vocabulary concept draws from** (all 46 vocabulary concepts of `es.md`):
 
@@ -334,8 +381,9 @@ recognition-only.
   first. Spanish subtitle tokens are lemmatised with the same rules (contractions, enclitics), on
   the server, or on the device with the ODbL form map (case B2).
 - **Clip ranking:** clip comprehensibility uses coverage ranks and the per-clip band shares
-  (`freq_profile`). Clips tagged es-ES or es-AR are not penalised for `variety:*` lemmas at B1 and
-  above (they are recognition targets); below B1 they count as unknown [I, a proposal].
+  (`freq_profile`). Clips tagged es-ES are not penalised for `variety:ES` lemmas from A2, and clips
+  tagged es-AR not for `variety:AR` lemmas from B1 (they are recognition targets then); below those
+  levels they count as unknown [I, a proposal].
 - **Quick checks and tap-to-learn badges:** "top 100 / 500 / 1,000 / 2,000 word" from coverage
   rank; never on `vulgar`, `name` or `foreign` lemmas.
 
@@ -356,7 +404,7 @@ recognition-only.
 | 12,000 | 92.5% | 96.4% |
 | 20,000 | 94.8% | 97.7% |
 
-Method: sum of counts per line (`cov.py`); lemma column as in § Targets and bands (`lem2.py`), with
+Method: sum of counts per line (`cov.py`, §Build 10); lemma column as in § Targets and bands (`lem2.py`, §Build 10), with
 names unremoved and enclitics unsplit. 570,410 of the 1,202,520 forms (47%) occur once [V
 computed]; they are noise for ranking and are cut at the build.
 

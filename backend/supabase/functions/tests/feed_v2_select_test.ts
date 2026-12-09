@@ -6,7 +6,8 @@ import { CONFIG } from "../_shared/config.ts";
 import { feedV2ItemProblems, feedV2ResponseProblems, lexProblems } from "../_shared/feed_v2_contract.ts";
 import type { CandidateSource, FeedV2Request } from "../_shared/feed_v2_contract.ts";
 import {
-  adjacentNodes, allocateQuotas, apportion, assemble, banditExploreDomains, buildResponse, demandTopics, expandNodes, finalizeFeedPage, newsItemV2, newsSplit,
+  adjacentNodes, allocateQuotas, apportion, assemble, banditExploreDomains, buildResponse, candidateRejection, demandTopics, expandNodes,
+  finalizeFeedPage, newsItemV2, newsSplit,
   parseFeedRequestV2, planRequest, sampleTopics, toFeedItemV2,
 } from "../_shared/feed_v2_select.ts";
 import type { NewsCandidateRow, PoolCandidateRow } from "../_shared/feed_v2_select.ts";
@@ -357,6 +358,8 @@ Deno.test("final supply keeps a Spanish twin eligible after French withdrawal an
   const frenchResponse = buildResponse(TOPIC_TREE, french, frenchPlan, [], [], null).response;
   const beforeWithdrawal = toFeedItemV2(TOPIC_TREE, twin, "official", 1, "fr");
   const blocked = toFeedItemV2(TOPIC_TREE, { ...twin, id: "BLOCKVIDEO1" }, "reverse", 1, "fr");
+  const screenFrench = candidateRejection(french, frenchPlan);
+  assertEquals([screenFrench(beforeWithdrawal), screenFrench(blocked)], ["excluded-item", "blocked-creator"]);
   const empty = finalizeFeedPage(french, frenchPlan, { ...frenchResponse, items: [beforeWithdrawal, blocked] });
   assertEquals(empty.response.items.map(({ id }) => id), []);
   assertEquals(empty.response.countsBySource, {});

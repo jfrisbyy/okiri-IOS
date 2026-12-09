@@ -18,6 +18,7 @@ evidence_sources_fetched: 18
 evidence_sources_unreachable: 2
 evidence_tags_upgraded: 25
 evidence_claims_corrected: 3
+q2_check: 5 sampled, 0 errors, upgrades stand
 ```
 
 **What was reviewed.** `docs/curriculum/zu.md` (the map, 215 concepts after the author's 18
@@ -448,3 +449,15 @@ The DBE CAPS isiZulu Second Additional Language PDF (https://www.education.gov.z
 | D1 (downgrade) | `phonology/zu.md` | Inventory, Vowels | "Five vowels, no reduction [V, secondary]" | "Five vowels [V, secondary]; no vowel reduction [I, not stated on the page]" | the page's Vowels section says five vowels and the /ɛ/ /ɔ/ raising rule, nothing about reduction |
 
 Other observations, not edited: the Wikipedia page says each click articulation covers five consonants "for a total of 18", but its table lists 15 clicks; the files never use the 18. The Tone paragraph on the page cites no source and carries "clarification needed" tags; the tags on it stay `[V, secondary]`, as the phonology Status paragraph already says.
+
+## Q2 spot-check (Fable 5.1, 2026-12-09)
+
+**Q2: 5 sampled, 0 errors, upgrades stand.** Claims upgraded by the evidence pass were listed by diff of the four content files between `d0240afd` and the branch head (27 new `[V]`/`[V-att]` tags, duplicates on one line counted separately); sample = `random.Random("Q2-zu-2026-12-09").sample`, at least 10 % and at least 5. Each cited source was re-fetched by the checker itself with curl (WebFetch was not available in the session); PDFs were read with pdftotext or rendered to images; Wikipedia pages as raw wikitext. Error = the fetched text does not state the tagged claim or the cited section. Gate: at most 5 % errors.
+
+| # | file:line | tag (short) | result | what the source says |
+|---|---|---|---|---|
+| 1 | `zu.md:280` | [V Wikipedia "Zulu language", en.wikipedia.org/wiki/Zulu_lan… | hold | Zulu language raw: stress on the penultimate syllable with allophonic lengthening; lengthening only phrase-final |
+| 8 | `zu.md:352` | [V Wikipedia "Zulu language", en.wikipedia.org/wiki/Zulu_lan… | hold | raw: syllabic m̩ acts as a true syllable; Prenasalisation section |
+| 15 | `notes/zu.md:721` | [V Wikipedia "Zulu language", en.wikipedia.org/wiki/Zulu_lan… | hold | raw orthography table |
+| 16 | `notes/zu.md:728` | [V Wikipedia "Zulu language", en.wikipedia.org/wiki/Zulu_lan… | hold | raw: depressor consonants lower tone |
+| 23 | `phonology/zu.md:161` | [V Wikipedia "Zulu language", en.wikipedia.org/wiki/Zulu_lan… | hold | raw Standard vs Urban Zulu: urban speakers use loanwords abundantly; the tag already notes the page names no city |

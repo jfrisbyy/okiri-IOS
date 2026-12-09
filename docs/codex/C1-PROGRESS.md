@@ -47,7 +47,7 @@
 - [x] ha — measured 42 lemmas and 45 form–lemma rows. [Report](../../backend/tools/lexicon/languages/ha/BUILD-REPORT.md)
 - [x] am — measured 481 lemmas and 503 form–lemma rows. [Report](../../backend/tools/lexicon/languages/am/BUILD-REPORT.md)
 - [x] zu — measured 1,080 lemmas and 4,106 form–lemma rows. [Report](../../backend/tools/lexicon/languages/zu/BUILD-REPORT.md)
-- [ ] fr source, grant, mapping, measurement.
+- [x] fr — measured 65,141 lemmas and 181,223 form–lemma rows. [Report](../../backend/tools/lexicon/languages/fr/BUILD-REPORT.md)
 - [ ] Emit per-language report and loader/rights exceptions.
 - [ ] Reconcile every item and publish final branch.
 
@@ -57,7 +57,7 @@ Track the supplied roster by unique code (43 non-French plus French). Rank input
 
 ## Next step
 
-Publish checked report for fr.
+Reconcile all 44 receipts and publish the aggregate report.
 
 ## Commits
 

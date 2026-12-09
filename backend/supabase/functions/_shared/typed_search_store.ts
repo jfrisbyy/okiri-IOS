@@ -12,6 +12,7 @@ export async function publicTypedCatalogue(
   selector: CatalogueSelector,
   cfg: Config,
   signal: AbortSignal,
+  connect = adminClient,
 ): Promise<CatalogueSnapshot | null> {
   const targetLanguage = languageConfig(cfg, language);
   if (!targetLanguage) return null;
@@ -23,7 +24,8 @@ export async function publicTypedCatalogue(
 
   const country = headerCountry(request.headers, cfg.availability);
   // Without a country, only unrestricted videos can be considered available here.
-  let eligible = adminClient().rpc("feed_v2_eligible", {
+  const db = connect();
+  let eligible = db.rpc("feed_v2_eligible", {
     p: {
       language,
       kinds: ["short", "clip"],
@@ -50,8 +52,23 @@ export async function publicTypedCatalogue(
   ).order("published_at", { ascending: false, nullsFirst: false })
     .order("id").limit(Math.min(50, cfg.search.poolLimit)).abortSignal(signal);
   if (error) throw new Error("Public catalogue lookup failed");
+  if (!data?.length) return { tags: [], records: [] };
+
+  const channelIds = [...new Set(data.map((row) => row.channel_id).filter((id): id is string => typeof id === "string"))];
+  // These reads are limited to the returned pool rows. The pool availability RPC checks
+  // reports and regions, while rejection and channel curation can change independently.
+  const [rejectedVideos, rejectedChannels] = await Promise.all([
+    db.from("rejected_videos").select("id").in("id", data.map((row) => row.id)).abortSignal(signal),
+    channelIds.length
+      ? db.from("channels").select("id").eq("status", "rejected").in("id", channelIds).abortSignal(signal)
+      : { data: [], error: null },
+  ]);
+  if (rejectedVideos.error || rejectedChannels.error) throw new Error("Public catalogue exclusion lookup failed");
+  const blockedVideos = new Set(rejectedVideos.data?.map(({ id }) => id));
+  const blockedChannels = new Set(rejectedChannels.data?.map(({ id }) => id));
   const records: CatalogueRecord[] = [];
-  for (const row of data ?? []) {
+  for (const row of data) {
+    if (blockedVideos.has(row.id) || blockedChannels.has(row.channel_id)) continue;
     const eligibility = { language, visibility: { kind: "personal" }, rights: "allowed", availability: "available", topicIds: [] } as const;
     records.push({ ...eligibility, title: row.title, target: { kind: "video", id: row.id } });
     if (row.channel_id && row.channel_title && CHANNEL_REF.test(row.channel_id)) {

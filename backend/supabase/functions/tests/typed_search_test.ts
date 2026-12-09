@@ -1,4 +1,7 @@
 import { assert, assertEquals } from "jsr:@std/assert@1.0.13";
+import type { Db } from "../_shared/runtime.ts";
+import { CONFIG } from "../_shared/config.ts";
+import { publicTypedCatalogue } from "../_shared/typed_search_store.ts";
 import {
   type CatalogueDependencies,
   type CatalogueRecord,
@@ -15,7 +18,7 @@ import {
 type Case = { name: string; request: CatalogueRequest; response?: CatalogueResponse; sameResponseAs?: string };
 type Fixture = { languages: string[]; cases: Case[]; tags: Record<string, ReviewedTag[]>; records: CatalogueRecord[] };
 const fixture: Fixture = JSON.parse(
-  await Deno.readTextFile(
+  Deno.readTextFileSync(
     new URL(
       "../../../../ios/OkiriTests/Fixtures/typed_catalogue_v1.json",
       import.meta.url,
@@ -155,4 +158,60 @@ Deno.test("typed catalogue: malformed intent and missing adapters are distinct f
   assertEquals((await run({ ...base, query: { kind: "lookup", value: "écoute" } })).status, "unsupported");
   deps.personal = undefined;
   assertEquals((await run({ ...base, query: { kind: "text", value: "C#" } })).status, "unsupported");
+});
+
+Deno.test("typed public pool: current video and channel rejection also gate target open", async () => {
+  const channel = "UCaaaaaaaaaaaaaaaaaaaaaa";
+  const video = "aaaaaaaaaaa";
+  let rejectedVideo = false;
+  let rejectedChannel = false;
+  const poolRow = { id: video, title: "C# catalogue", channel_id: channel, channel_title: "C# channel" };
+  type QueryResult = { data: { id: string }[]; error: null };
+  const query = (result: (filters: Map<string, unknown[]>) => QueryResult) => {
+    const filters = new Map<string, unknown[]>();
+    const builder = { then: (resolve: (result: QueryResult) => void) => resolve(result(filters)) };
+    for (const name of ["eq", "not", "is", "or", "in", "select", "order", "limit", "abortSignal"]) {
+      Object.assign(builder, {
+        [name]: (...args: unknown[]) => {
+          filters.set(name, args);
+          return builder;
+        },
+      });
+    }
+    return builder;
+  };
+  const db = {
+    rpc(name: string) {
+      assertEquals(name, "feed_v2_eligible");
+      return query(() => ({ data: [poolRow], error: null }));
+    },
+    from(table: string) {
+      return query((filters) => {
+        if (table === "rejected_videos") {
+          assertEquals(filters.get("in"), ["id", [video]]);
+          return { data: rejectedVideo ? [{ id: video }] : [], error: null };
+        }
+        assertEquals(table, "channels");
+        assertEquals(filters.get("eq"), ["status", "rejected"]);
+        assertEquals(filters.get("in"), ["id", [channel]]);
+        return { data: rejectedChannel ? [{ id: channel }] : [], error: null };
+      });
+    },
+  } as unknown as Db;
+  const scope = { kind: "personal" } as const;
+  const { deps, run } = runner({ scope, language: "fr", principalId: null });
+  deps.personal = (access, selector, signal) => publicTypedCatalogue(httpRequest, access.language, selector, CONFIG, signal, () => db);
+  const base = { v: 1, language: "fr", scope } as const;
+  const sourceOpen = { ...base, purpose: "open", target: { kind: "source", source: { kind: "video", id: channel } } } as const;
+  const videoOpen = { ...base, purpose: "open", target: { kind: "video", id: video } } as const;
+  const search = { ...base, query: { kind: "text", value: "C#" } } as const;
+  assertEquals((await run(search)).hits.map(({ kind }) => kind), ["video", "source"]);
+  assertEquals((await run(sourceOpen)).status, "matched");
+  rejectedVideo = true;
+  assertEquals((await run(videoOpen)).status, "empty");
+  rejectedVideo = false;
+  rejectedChannel = true;
+  assertEquals((await run(search)).status, "empty");
+  assertEquals((await run(videoOpen)).status, "empty");
+  assertEquals((await run(sourceOpen)).status, "empty");
 });

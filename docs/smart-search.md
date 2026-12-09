@@ -77,7 +77,7 @@ NewsService (NewsAPI, retired) is not used.
 
 A response echoes the query kind, target language and scope. `matched` carries typed hits, `empty` means the selected catalogue had no eligible match, and `unsupported` means the selected catalogue or query kind is unavailable in this configuration. A reviewed tag can return a numeric topic route and eligible video, publisher, story and source hits. The tag’s personal Follow handle uses `kind: "topic"` and the topic ID as a decimal string. Preview and deep open send `target` and `purpose` (`preview` or `open`) in place of `query`, and resolve the target against the current eligible catalogue.
 
-The pinned public adapter reads eligible pool videos and channels explicitly attached to eligible videos. It excludes follower-only or otherwise unavailable videos before returning hits. Reviewed tag mappings, broader reviewed catalogue items and verified classroom membership depend on the relevant backing catalogues. The paired fixture uses synthetic approvals, rights and scope IDs. Classroom requests require a matching server-verified scope and target language, recheck membership before returning, and have no public or provider fallback. Responses use `Cache-Control: private, no-store`.
+The pinned public adapter reads eligible pool videos and channels explicitly attached to eligible videos. It excludes follower-only, rejected or otherwise unavailable videos and videos from rejected channels before returning hits. Reviewed tag mappings, broader reviewed catalogue items and verified classroom membership depend on the relevant backing catalogues. The paired fixture uses synthetic approvals, rights and scope IDs. Classroom requests require a matching server-verified scope and target language, recheck membership before returning, and have no public or provider fallback. Responses use `Cache-Control: private, no-store`.
 
 ### `web-search` contract
 
@@ -127,8 +127,8 @@ workstream owns. See the follow-ups.
 
 - Search history and search topics stay on the device in UserDefaults (`ff.searchHistory.v1`),
   beside the feed taste. "Clear" removes both.
-- The query text goes only to `search` and `web-search`, which need it. Each keeps it only in its
-  shared cache, never with a user, install or IP.
+- Legacy `search` and `web-search` keep queries only in their shared caches, without a user, install
+  or IP. Typed catalogue queries are uncached.
 - The rate limiter stores `i:<install uuid>` and `ip:<salted sha-256, 40 hex>`, never an address,
   in `anon_usage`, and prunes the rows daily.
 

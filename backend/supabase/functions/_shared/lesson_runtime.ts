@@ -56,6 +56,8 @@ export function bandProfiler(db: Db): BandProfiler {
       const band = Number(lex.bands[i]);
       if (band >= 1 && band <= counts.length) counts[band - 1] += Number(lex.counts[i]) || 0;
     }
+    // Out-of-lexicon words are unknown: they count in the last band, as the video profile does (audit D10).
+    counts[counts.length - 1] += Math.max(0, Number(result?.oov) || 0);
     return counts.some((c) => c > 0) ? counts : null;
   };
 }

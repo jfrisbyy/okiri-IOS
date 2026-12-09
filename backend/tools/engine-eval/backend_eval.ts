@@ -271,8 +271,10 @@ await check("backend-lexicon", "D12.answer_daccord", 1, "eq", "answerForms(['d'a
 
 // ---------------------------------------------------------------- D15: tokenisation edge cases
 
+// Hyphen compounds stay whole in textTokens and are split by expandCompounds when the lexicon does
+// not list them (as with an ASCII "-"), so the split is checked after expandCompounds.
 await check("backend-lexicon", "D15.nonascii_hyphen", 1, "eq", "'est‑à‑dire' (U+2011 hyphens) tokenises to est, à, dire", () => {
-  const forms = L.textTokens(["est‑à‑dire"], fr.lexical).map((t: { form: string }) => t.form.toLowerCase());
+  const forms = L.expandCompounds(L.textTokens(["est‑à‑dire"], fr.lexical), lex, fr.lexical).map((t: { form: string }) => t.form.toLowerCase());
   return b(JSON.stringify(forms) === JSON.stringify(["est", "à", "dire"]));
 });
 await check("backend-lexicon", "D15.title_abbrev_name", 1, "eq", "'Bonjour M. Homme est là': Homme after the title abbreviation M. is a name",

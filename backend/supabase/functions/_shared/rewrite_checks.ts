@@ -119,15 +119,41 @@ export function checkRewrite(candidate: { headline: string; paragraphs: string[]
   return { ok: problems.length === 0, problems, metrics: { ...m, words, sourceWords, longestSentence } };
 }
 
+const OUTLET_APOSTROPHES = /[’ʼ‘`´]/gu;
+/** Text before a match that ends a sentence (or starts the text): a capital there may be the sentence's. */
+const SENTENCE_START_BEFORE = /(?:^|[.!?…:\n]["»”')\]]*)\s*["«“(]*\s*$/u;
+/** Attribution right before a match ("selon …", "d'après …"): a mention even in lower case. */
+const ATTRIBUTION_BEFORE = /(?:^|[^\p{L}\p{N}'])(?:selon|d'après)\s+$/iu;
+
 /**
- * Whether `text` names the outlet as a whole word or phrase, case-insensitively ("AP" matches
- * "AP said" but not "happen"). Names shorter than 2 characters never match.
+ * Whether `text` names the outlet (audit D3). Apostrophes are folded on both sides (’ → '), and the
+ * name must stand as whole words ("AP" matches "AP said" but not "happen"). Many outlet names are
+ * everyday phrases ("le monde", "l'équipe", "le point", "20 minutes", "libération"), so a match is
+ * a mention only when:
+ *   • it carries the outlet's own casing ("Le Monde", "L'Équipe") and is not at a sentence start,
+ *     or is at one but has a capital a sentence start does not explain ("Le Monde rapporte");
+ *   • or it follows an attribution ("selon le monde", "d'après Libération"), in any case;
+ *   • or the name is several words, none of them a number or a short (≤ 3 letters) word such as an
+ *     article ("Harbour Times", "Financial Times"): such a name is not an everyday phrase, so any
+ *     casing is a mention.
+ * Names shorter than 2 characters never match.
  */
 export function namesOutlet(text: string, outletName: string): boolean {
-  const name = outletName.trim();
+  const name = outletName.trim().replace(OUTLET_APOSTROPHES, "'");
   if (name.length < 2) return false;
+  const t = text.replace(OUTLET_APOSTROPHES, "'");
   const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\s+/g, "\\s+");
-  return new RegExp(`(?<![\\p{L}\\p{N}])${escaped}(?![\\p{L}\\p{N}])`, "iu").test(text);
+  const exact = new RegExp(`^${escaped}$`, "u");
+  const innerCapital = /\p{Lu}/u.test([...name].slice(1).join(""));
+  const words = name.split(/[\s']+/u).filter((w) => w !== "");
+  const distinctive = words.length >= 2 && words.every((w) => !/\p{N}/u.test(w) && [...w].length > 3);
+  for (const m of t.matchAll(new RegExp(`(?<![\\p{L}\\p{N}])${escaped}(?![\\p{L}\\p{N}])`, "giu"))) {
+    if (distinctive) return true;
+    const before = t.slice(0, m.index);
+    if (exact.test(m[0]) && (innerCapital || !SENTENCE_START_BEFORE.test(before))) return true;
+    if (ATTRIBUTION_BEFORE.test(before)) return true;
+  }
+  return false;
 }
 
 /** Quality misses that may still be served after the last attempt; every other problem refuses the rewrite. */

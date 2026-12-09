@@ -89,6 +89,83 @@ Deno.test("the most frequent reading, unless a determiner or pronoun prefers ano
   assertEquals(chooseReading([], "DET", lexicalRules(fr), LEX_CFG), null);
 });
 
+// Audit D2, D8, D12, D15: French sentences over a small French lexicon, stored the way the build
+// tool writes it (ligatures folded: "coeur").
+const frRow = (form: string, lemma_id: number, pos: string, share = 1, band = 1) => ({ form, lemma_id, share, pos, band, syllables: 1 });
+const frLex = new InMemoryLexicon([
+  frRow("on", 1, "PRON"), frRow("je", 2, "PRON"), frRow("il", 3, "PRON"),
+  frRow("le", 10, "DET", 0.8), frRow("le", 11, "PRON", 0.2),
+  frRow("la", 12, "DET", 0.8), frRow("la", 13, "PRON", 0.2),
+  frRow("les", 14, "DET", 0.8), frRow("les", 15, "PRON", 0.2),
+  frRow("l'", 16, "DET", 0.7), frRow("l'", 17, "PRON", 0.3),
+  frRow("fait", 20, "VERB", 0.9), frRow("fait", 21, "NOUN", 0.1, 2),
+  frRow("porte", 22, "VERB", 0.5), frRow("porte", 23, "NOUN", 0.5),
+  frRow("aime", 24, "VERB"), frRow("chat", 25, "NOUN"), frRow("vois", 26, "VERB"),
+  frRow("mon", 30, "DET"), frRow("coeur", 31, "NOUN", 1, 2), frRow("soeur", 32, "NOUN", 1, 2),
+  frRow("d'", 40, "ADP"), frRow("accord", 41, "NOUN", 1, 2), frRow("d'accord", 42, "ADV"), frRow("abord", 43, "NOUN", 1, 3),
+  frRow("c'", 44, "PRON"), frRow("est", 45, "AUX"), frRow("à", 46, "ADP"), frRow("dire", 47, "VERB"),
+  frRow("homme", 50, "NOUN"), frRow("là", 51, "ADV"), frRow("bonjour", 52, "INTJ"),
+]);
+/** "form:POS:id" of each resolved token of a French text (kind instead of POS when not a lemma). */
+function frResolve(text: string, lexicon = frLex): string[] {
+  const rules = lexicalRules(fr);
+  return resolveTokens(textTokens([text], rules), lexicon, rules, LEX_CFG)
+    .map((t) => (t.kind === "lemma" ? `${t.form}:${t.reading!.pos}:${t.reading!.lemmaId}` : `${t.form}:${t.kind}`));
+}
+
+Deno.test("an object clitic after a subject pronoun and before a verb is a pronoun; the verb keeps its verb reading (D8)", () => {
+  assertEquals(frResolve("On le fait."), ["on:PRON:1", "le:PRON:11", "fait:VERB:20"]);
+  assertEquals(frResolve("Je le porte."), ["je:PRON:2", "le:PRON:11", "porte:VERB:22"]);
+  assertEquals(frResolve("Il la porte."), ["il:PRON:3", "la:PRON:13", "porte:VERB:22"]);
+  assertEquals(frResolve("On les aime."), ["on:PRON:1", "les:PRON:15", "aime:VERB:24"]);
+  assertEquals(frResolve("Je l'aime."), ["je:PRON:2", "l':PRON:17", "aime:VERB:24"]);
+});
+
+Deno.test("determiners stay determiners: le chat, la porte, after a verb, and before a form with no verb reading (D8)", () => {
+  assertEquals(frResolve("Le chat."), ["le:DET:10", "chat:NOUN:25"]);
+  assertEquals(frResolve("La porte."), ["la:DET:12", "porte:NOUN:23"]);
+  assertEquals(frResolve("Je vois la porte."), ["je:PRON:2", "vois:VERB:26", "la:DET:12", "porte:NOUN:23"]);
+  assertEquals(frResolve("Il aime le chat."), ["il:PRON:3", "aime:VERB:24", "le:DET:10", "chat:NOUN:25"]);
+  assertEquals(frResolve("On le chat."), ["on:PRON:1", "le:DET:10", "chat:NOUN:25"], "no verb reading next: not a clitic");
+  assertEquals(frResolve("Le fait."), ["le:DET:10", "fait:NOUN:21"], "no pronoun before: the noun after a determiner");
+  // Neutral rules (no plug-in context preference) never apply the clitic rule.
+  const xr = lexicalRules(xx);
+  assertEquals(resolveTokens(textTokens(["On le fait."], xr), frLex, xr, LEX_CFG).map((t) => t.reading?.pos), ["PRON", "DET", "VERB"]);
+});
+
+Deno.test("words written with œ resolve to the rows stored as oe; the form map keeps the written form (D2)", () => {
+  const p = lexicalProfile(["Mon cœur bat pour ma Sœur."], frLex, { plugin: fr, cfg: LEX_CFG, spanSeconds: null });
+  assertEquals(p.forms["cœur"], 31);
+  assertEquals(p.forms["sœur"], 32);
+  const rules = lexicalRules(fr);
+  const keys = lookupForms(textTokens(["Mon cœur, ma sœur."], rules), rules);
+  assert(keys.includes("coeur") && keys.includes("soeur") && !keys.includes("cœur"), "lookups use the stored spelling");
+  assertEquals(frResolve("Mon cœur."), ["mon:DET:30", "cœur:NOUN:31"]);
+});
+
+Deno.test("an elided fixed expression the lexicon lists whole resolves whole; others still split (D12)", () => {
+  assertEquals(frResolve("D'accord."), ["d'accord:ADV:42"]);
+  assertEquals(frResolve("Il dit d’accord."), ["il:PRON:3", "dit:oov", "d'accord:ADV:42"], "typographic apostrophe");
+  assertEquals(frResolve("D'abord."), ["d':ADP:40", "abord:NOUN:43"], "not listed whole: clitic and word");
+  const listed = new InMemoryLexicon([frRow("c'est-à-dire", 60, "ADV"), frRow("c'", 44, "PRON"), frRow("est", 45, "AUX")]);
+  assertEquals(frResolve("C'est-à-dire.", listed), ["c'est-à-dire:ADV:60"]);
+  assertEquals(frResolve("C'est-à-dire."), ["c':PRON:44", "est:AUX:45", "à:ADP:46", "dire:VERB:47"], "unlisted: elision, then hyphens");
+  const rules = lexicalRules(fr);
+  assert(lookupForms(textTokens(["D'accord"], rules), rules).includes("d'accord"), "the whole elided form is looked up");
+});
+
+Deno.test("Unicode hyphens split like '-'; a capitalised word after a title abbreviation is a name (D15)", () => {
+  assertEquals(frResolve("C'est‑à‑dire."), frResolve("C'est-à-dire."));
+  assertEquals(frResolve("C'est‐à‐dire."), frResolve("C'est-à-dire."));
+  assertEquals(frResolve("Bonjour M. Homme est là."), ["bonjour:INTJ:52", "m:name", "homme:name", "est:AUX:45", "là:ADV:51"]);
+  assertEquals(frResolve("Bonjour Mme Homme."), ["bonjour:INTJ:52", "mme:name", "homme:name"]);
+  const rules = lexicalRules(fr);
+  const t = textTokens(["Bonjour M. Homme est là. Homme"], rules);
+  assertEquals(t.map((x) => x.sentenceInitial), [true, false, false, false, false, true], "M. does not end the sentence");
+  assertEquals(frResolve("Il est là. Homme."), ["il:PRON:3", "est:AUX:45", "là:ADV:51", "homme:NOUN:50"], "a real full stop: the sentence's capital");
+  assertEquals(frResolve("Il est là m. Homme."), ["il:PRON:3", "est:AUX:45", "là:ADV:51", "m:oov", "homme:NOUN:50"], "a lower-case m. is not a title");
+});
+
 Deno.test("the window profile on the synthetic transcripts: ids, counts, bands, forms, rates (fr and xx)", () => {
   for (const { code } of languageRuns()) {
     const plugin = languagePlugin(code);

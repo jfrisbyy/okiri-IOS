@@ -42,6 +42,9 @@ export const FR_LEXICAL_RULES: LexicalRules = {
   hyphenJoiners: ["t"],
   contextPreference: true,
   hasCase: true,
+  // Civility and professional titles (M., Mme, Mlle, MM., Dr, Pr): the closed class of French
+  // abbreviations written before a surname.
+  titleAbbreviations: ["m", "mm", "mme", "mmes", "mlle", "mlles", "dr", "pr"],
 };
 
 export const fr: LanguagePlugin = {

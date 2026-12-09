@@ -745,6 +745,12 @@ export const CONFIG = {
     verbalContextPos: ["PRON"] as string[],
     /** Parts of speech preferred after a subject pronoun. */
     verbalPos: ["VERB", "AUX"] as string[],
+    /**
+     * Parts of speech of an object clitic: after a pronoun and directly before a form with a
+     * `verbalPos` reading, a form with such a reading takes it ("subject + object + verb"), and the
+     * verb preference carries over to the next form (audit D8).
+     */
+    objectCliticPos: ["PRON"] as string[],
     /** Share of word tokens that need a syllable count before syllables per second is reported (else null). */
     spsMinKnownShare: 0.9,
     /** Ready items a run re-profiles after a new lexicon version (one transcript credit each, inside the daily cap). */

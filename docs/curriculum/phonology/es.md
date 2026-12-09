@@ -273,8 +273,7 @@ measured, and every "can catch" below assumes it is not.
 - **Scoring:** a transcript catches a vowel only when it yields another word (*peso* heard as
   *piso*); reduction, gliding and quality drift that still yield the right word cannot be
   caught. Vowel purity needs phone-level scoring (D8).
-- **Sources:** JIPA 2003, vowels and word list [V]; Hualde 2005, ch. on vowels [I]; PCIC
-  Pronunciación A1 [I]; `docs/curriculum/es.md` contrast notes [V-doc].
+- **Sources:** JIPA 2003, vowels and word list [V]; Hualde 2005, ch. on vowels [I]; PCIC Pronunciación y prosodia A1–A2 (5.1, vowels) [V, PCIC Pronunciación y prosodia A1–A2 inventory, cvc.cervantes.es, read 2026-12-09]; the inventory bands A1 and A2 together, so the A1 placement is *(judgement)*; `docs/curriculum/es.md` contrast notes [V-doc].
 
 ### `letter-sound-correspondences`
 
@@ -324,8 +323,7 @@ measured, and every "can catch" below assumes it is not.
 - **Scoring:** the tap-for-trill error can be caught when it yields the other word of a pair
   (*pero* for *perro*), and only if the recogniser does not correct from context. A uvular or
   approximant r that still yields the right word cannot be caught. Not measured.
-- **Sources:** JIPA 2003, trill and tap convention and word list [V]; Hualde 2005 [I]; PCIC
-  Pronunciación A1–A2 [I]; `docs/curriculum/es.md` contrast notes [V-doc].
+- **Sources:** JIPA 2003, trill and tap convention and word list [V]; Hualde 2005 [I]; PCIC Pronunciación y prosodia A1–A2 (5.2.1, simple and multiple vibrant) [V, PCIC Pronunciación y prosodia A1–A2 inventory, cvc.cervantes.es, read 2026-12-09]; `docs/curriculum/es.md` contrast notes [V-doc].
 
 ### `b-v-merger`
 
@@ -470,7 +468,7 @@ measured, and every "can catch" below assumes it is not.
 - **Scoring:** transcripts do not carry the melody; a question mark in the transcript is the
   recogniser's punctuation guess and is not evidence [I]. Not scorable today; needs pitch
   analysis (D8). Recognition items (statement or question?) scored as choices.
-- **Sources:** JIPA 2003, Prosody: intonation [V]; Sosa 1999 [I]; PCIC Pronunciación A1 [I].
+- **Sources:** JIPA 2003, Prosody: intonation [V]; Sosa 1999 [I]; PCIC Pronunciación y prosodia A1–A2 (2.3, interrogative intonation) [V, PCIC Pronunciación y prosodia A1–A2 inventory, cvc.cervantes.es, read 2026-12-09]; the inventory bands A1 and A2 together, so the A1 placement is *(judgement)*.
 
 ### `spirant-b-d-g`
 
@@ -489,7 +487,7 @@ measured, and every "can catch" below assumes it is not.
   flapped d sounds like r: *todo*/*toro*, *cada*/*cara*, *modo*/*moro* [I].
 - **Scoring:** not visible in a transcript except when a d flap yields an r word (*cara* for
   *cada*), and even that is often corrected from context [I]. Needs phone-level scoring (D8).
-- **Sources:** JIPA 2003, Conventions [V]; Hualde 2005 [I]; PCIC Pronunciación A2 [I].
+- **Sources:** JIPA 2003, Conventions [V]; Hualde 2005 [I]; PCIC Pronunciación y prosodia B1–B2 (5.2.2, fricative or approximant allophones alternating with stops) [V, PCIC Pronunciación y prosodia B1–B2 inventory, cvc.cervantes.es, read 2026-12-09]; A1–A2 (5.2.1) lists only the stop and fricative contrasts [V, PCIC Pronunciación y prosodia A1–A2 inventory, cvc.cervantes.es, read 2026-12-09]; A2 placement *(judgement)*.
 
 ### `linking-and-synalepha`
 
@@ -511,8 +509,7 @@ measured, and every "can catch" below assumes it is not.
 - **Scoring:** a transcript cannot show linking (spelling is the same); it helps recognition
   rather than hurting it. Listening items (where are the word boundaries?) are scored as choices.
   Not measured.
-- **Sources:** JIPA 2003, Diphthongs and the transcribed passage [V]; Hualde 2005 [I]; PCIC
-  Pronunciación A2 [I].
+- **Sources:** JIPA 2003, Diphthongs and the transcribed passage [V]; Hualde 2005 [I]; PCIC Pronunciación y prosodia A1–A2 (5.3, linking of vowels and the sirrema) [V, PCIC Pronunciación y prosodia A1–A2 inventory, cvc.cervantes.es, read 2026-12-09]; the inventory bands A1 and A2 together.
 
 ### `diphthongs-and-hiatus`
 
@@ -550,8 +547,7 @@ measured, and every "can catch" below assumes it is not.
 - **Minimal pairs:** not segmental; melody pairs on one word, as in `question-intonation` [I].
 - **Scoring:** not visible in a transcript (D8). Recognition items scored as choices; production
   needs pitch tracking against reference audio, not built.
-- **Sources:** JIPA 2003, Prosody: intonation (citing Sosa 1999) [V]; Sosa 1999 [I]; PCIC
-  Pronunciación B1 [I].
+- **Sources:** JIPA 2003, Prosody: intonation (citing Sosa 1999) [V]; Sosa 1999 [I]; PCIC Pronunciación y prosodia B1–B2 (2.2.4 and 2.3) [V, PCIC Pronunciación y prosodia B1–B2 inventory, cvc.cervantes.es, read 2026-12-09]; the inventory bands B1 and B2 together.
 
 ### `regional-consonant-variation`
 
@@ -589,7 +585,7 @@ measured, and every "can catch" below assumes it is not.
   avoid invented sentences [I].
 - **Scoring:** not visible in a transcript; the word order part can be checked in text (which
   constituent ends the clause). Prosody needs audio scoring (D8).
-- **Sources:** Hualde 2005 [I]; Zubizarreta 1998 [I]; PCIC Pronunciación B2 [I].
+- **Sources:** Hualde 2005 [I]; Zubizarreta 1998 [I]; PCIC Pronunciación y prosodia C1–C2 (3.2.3, stress for emphasis) [V, PCIC Pronunciación y prosodia C1–C2 inventory, cvc.cervantes.es, read 2026-12-09]; B2 placement *(judgement)*.
 
 ### `connected-speech-reductions`
 
@@ -624,7 +620,7 @@ measured, and every "can catch" below assumes it is not.
 - **Scoring:** not visible in a transcript; needs audio comparison with reference (D8).
   Recognition items (which attitude?) scored as choices.
 - **Sources:** Sosa 1999 [I]; Prieto and Roseano 2010 [I]; CEFR shared id [V-doc
-  `docs/curriculum/can-do.md`]; PCIC Pronunciación C1 [I].
+  `docs/curriculum/can-do.md`]; PCIC Pronunciación y prosodia C1–C2 (2.4, expressive speech acts and exclamations of surprise) [V, PCIC Pronunciación y prosodia C1–C2 inventory, cvc.cervantes.es, read 2026-12-09]; the inventory bands C1 and C2 together.
 
 ### `prosody-for-precision`
 

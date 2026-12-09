@@ -3,7 +3,7 @@
 ```gate
 language: fi
 variety: Standard Finnish in two registers taught side by side from A1, kirjakieli (written standard, Kotus norms) and puhekieli (general colloquial Finnish of the capital region and national media); regional colloquial Finnish heard from B1 and accepted
-inventory_source: Suomi, Toivanen & Ylitalo (2008), Finnish Sound Structure (Studia Humaniora Ouluensia 9, Oulu University Press, ISBN 978-951-42-8984-2) [I: open PDF at jultika.oulu.fi returned 403 on 2026-12-09, not read]; vowel and consonant tables as reproduced from it and from Iivonen & Harnud (2005, JIPA 35(1): 59-71) in Wikipedia "Finnish phonology" [V, read 2026-12-09]; letter values cross-checked against Korpela, "Pronunciation of Finnish in a nutshell" [V, read 2026-12-09]; no JIPA "Illustrations of the IPA" article for Finnish is known to the author [I]
+inventory_source: Suomi, Toivanen & Ylitalo (2008), Finnish Sound Structure (Studia Humaniora Ouluensia 9, Oulu University Press, ISBN 978-951-42-8984-2) [I: open PDF at jultika.oulu.fi returned 403 on 2026-12-09, not read]; vowel and consonant tables as reproduced from it and from Iivonen & Harnud (2005, JIPA 35(1): 59-71) in Wikipedia "Finnish phonology" [V, read 2026-12-09]; letter values cross-checked against Korpela, "Pronunciation of Finnish in a nutshell" [V, read 2026-12-09]; the IPA's list of the Illustrations of the IPA published in JIPA since 1998 names no Finnish entry, so no JIPA Illustration for Finnish exists to cite [V IPA Illustrations list, https://www.internationalphoneticassociation.org/content/audio-files-illustrations-ipa-public, read 2026-12-09]
 pronunciation_concepts: 22
 written_by: Claude (Opus 5.5), 2026-12-09
 ```
@@ -24,6 +24,7 @@ concepts.
 - **[V WIKT]**: the English Wiktionary entry for the word (Finnish section), read 2026-12-09
   via `https://en.wiktionary.org/w/index.php?title=<word>&action=raw`. Used to confirm that a
   minimal-pair word exists with the gloss given.
+- **[V-att PSK]**: a form attested in the course page *Puhutsä suomee?* (part of the DIGIJOUJOU project), https://sites.google.com/view/puhekielikurssi/puhekielen-verkkokurssi/for-students, read 2026-12-09. Only the forms that appear in its module titles are claimed: *mä*, *sä*, *sul*, *oot*, *Onks*, *Meneeks*, *Mennäänks*, *muuttanu*.
 - **[V-doc]**: another Okiri document, named.
 - **[I]**: the author's knowledge, unverified.
 - Primary references not read today (all [I] as to content): STY = Suomi, Toivanen & Ylitalo
@@ -224,13 +225,13 @@ uses less pitch movement than English [I; STY; ISK].
 4. **Tapped r and voiced s** between vowels in fast speech [V KORP].
 5. **Puhekieli reductions** (Okiri teaches them for production from A1) [V-doc:
    `docs/curriculum/fi.md`, two-track rules; forms [I]]:
-   - short pronouns *mä, sä*;
-   - short verb forms *oon, oot*;
+   - short pronouns *mä, sä* [V-att PSK];
+   - short verb forms *oon, oot* (*oot* [V-att PSK]; *oon* [I]);
    - final *-i* lost in *kaks, viis, kuus*;
    - final *-ä/-a* lost in *tääl, siel*;
-   - *-ks* from *-ko* + the clitic *-s* (*onkos* > *onks*) [I];
+   - *-ks* question forms *onks*, *meneeks*, *mennäänks* [V-att PSK]; their derivation from *-ko* + the clitic *-s* (*onkos* > *onks*) [I];
    - *et* for *että*;
-   - the participle without final *-t* (*ostanu*).
+   - the participle without final *-t* (*ostanu*; the course page shows *muuttanu* [V-att PSK]).
 6. **Fast-speech merges** (recognition only, `connected-speech-reductions`): pronoun and verb
    run together, case endings shortened, medial consonants dropped [I; UK]. Helsinki speech
    leaves a lost final consonant only as gemination of the next sound (*ny* + *se* → [nysːe])

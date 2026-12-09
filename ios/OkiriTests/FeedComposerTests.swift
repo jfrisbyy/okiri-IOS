@@ -449,7 +449,10 @@ struct FeedRecomposeTests {
         }
         let current = FeedScopedReturn(id: UUID(), scope: restored.followScope, itemID: clip.id)
         var reached: [FeedScopedReturn] = []
-        restored.onQualifiedReturn = { reached.append($0) }
+        restored.onQualifiedReturn = { receipt in
+            reached.append(receipt.request)
+            return true
+        }
         #expect(restored.stageReturn(current) == nil)
         await restored.load(now: dayTwo)
         #expect(restored.items.first(where: { $0.kind.isContent })?.id == clip.id)

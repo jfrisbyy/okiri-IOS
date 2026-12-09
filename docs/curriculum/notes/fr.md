@@ -781,7 +781,7 @@ This file holds one grammar and usage entry per concept of the French map (`docs
 ### `si-clauses-imperfect`
 - **Form:** si + imparfait, main clause in the conditional; clauses may swap order; si + imparfait alone as a suggestion (recognition).
 - **Use:** unreal or unlikely present/future conditions; advice frame si j'étais toi.
-- **Pitfalls:** conditional after si (all, and colloquial native speech, which the grader must reject in writing); es si + imperfect subjunctive and pt-BR se + imperfect subjunctive lead to *si je fusse/subjunctive attempts or to *si j'aurais (es, pt-BR); en "if I would" transfer.
+- **Pitfalls:** conditional after si (all, and colloquial native speech, which the grader must reject in writing); es si + imperfect subjunctive and pt-BR se + imperfect subjunctive lead to a subjunctive or a conditional after si (es, pt-BR); en "if I would" transfer.
 - **Teach and prove:** choose the tense pair, typed completion, transform real → unreal condition. Productive use = a typed or spoken unreal condition with imparfait + conditional.
 - **Sources:** [V-doc FC `si-clauses-imperfect`]; es/pt-BR subjunctive transfer [I].
 

@@ -228,7 +228,7 @@ uses less pitch movement than English [I; STY; ISK].
    - short verb forms *oon, oot*;
    - final *-i* lost in *kaks, viis, kuus*;
    - final *-ä/-a* lost in *tääl, siel*;
-   - *-ks* for *-ko + s(e)* (*onks*);
+   - *-ks* from *-ko* + the clitic *-s* (*onkos* > *onks*) [I];
    - *et* for *että*;
    - the participle without final *-t* (*ostanu*).
 6. **Fast-speech merges** (recognition only, `connected-speech-reductions`): pronoun and verb
@@ -267,7 +267,8 @@ heard and accepted, never required, and never marked wrong when absent [V-doc:
   - **/d/** has many dialect realisations: [r], [l], [ð], [j], [v] or nothing [V WP for the
     variety; examples I].
 - **Helsinki slang** (*stadin slangi*) has its own vocabulary and Swedish and Russian loans. It is
-  heard in the feed, not taught for production [I; PAU in map].
+  heard in the feed and taught for recognition first; optional production in informal chat from
+  B2 (`everyday-colloquial-finnish`) [I; PAU in map].
 - **Finland Swedish-influenced Finnish** and **Finnish in Sweden** (and the separate languages
   Meänkieli and Kven) are not taught [I].
 - The grader accepts regional pronoun forms and regional pronunciation, and never marks them
@@ -511,11 +512,11 @@ heard and accepted, never required, and never marked wrong when absent [V-doc:
 - **Target:** Say the letter names and spell a name or email address aloud. The letter names
   are all [I]:
   - *aa, bee, see, dee, ee, äf, gee, hoo, ii, jii, koo, äl, äm, än, oo, pee, kuu, är, äs, tee,
-    uu, vee, kaksois-vee, äks, yy, tset*;
+    uu, vee, kaksoisvee, äks, yy, tset*;
   - *ruotsalainen oo* (*å*), *ää*, *öö*.
 
   The symbols, also [I]:
-  - *@* as *ät* (also called *miukumauku*);
+  - *@* as *ät* or *at-merkki* (also called *miukumauku*), pending Kielitoimiston ohjepankki;
   - *piste* for the dot;
   - *viiva* or *väliviiva* for the hyphen;
   - *alaviiva* for the underscore.
@@ -678,8 +679,11 @@ heard and accepted, never required, and never marked wrong when absent [V-doc:
   - *n* → [ŋ] before *k* (*sen kanssa*);
   - *n* → [m] before *p* (*menenpä*);
   - [ɱ] before *v/f*;
-  - full assimilation of *n* before *l*, *r*, *m* and approximants in connected speech (*mun* +
-    *vaimo* → [muʋːɑi̯mo], dialectal) [V WP; V KORP].
+  - full assimilation of *n* before *l*, *r* and *m* in connected speech [I; to verify in
+    Karlsson 1982 or ISK; neither WP nor KORP states it, checked by reviewer A on 2026-12-09];
+  - before an approximant, the dialectal example *mu* + *vaimo* → [muʋːɑi̯mo] with the lost /n/
+    fully assimilated [V WP];
+  - (KORP gives only *n* → [ŋ], [m] or [ɱ] by the next consonant and dental *n* before [t̪] [V KORP].)
 - **Common errors:**
   - all: not heard, so the genitive *-n* is missed in listening (it is hidden by assimilation)
     [I].

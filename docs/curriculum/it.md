@@ -552,7 +552,8 @@ above and dialect clips to C1 and above.
 - **Double consonants** (`double-consonants`): the single most important feature. Length is
   distinctive; the preceding stressed vowel is shorter. Graded strictly where length changes
   the word, leniently otherwise. *gli*, *gn*, *sc* (before *e*, *i*) and *z* are always long
-  between vowels (`gli-gn-sc-digraphs`).
+  between vowels (`gli-gn-sc-digraphs`). Today a transcript checks length only partly (real-word
+  minimal pairs); see the Scoring field in `phonology/it.md` [V-doc].
 - **C and g before e and i** (`c-g-before-e-i`): soft before front vowels, hard elsewhere; *h*
   keeps them hard; a silent *i* keeps them soft before *a*, *o*, *u*. Spelling is a good guide
   to sound, so reading aloud is reliable from A1.

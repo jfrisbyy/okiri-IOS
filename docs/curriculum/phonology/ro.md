@@ -6,24 +6,26 @@ concepts). It deepens the map's §4 "Pronunciation inventory notes" and the pron
 its §5 contrast notes; it does not change the map.
 
 **How to read the tags.** [V] = read today, 9 December 2026, at the URL given in §Sources at the
-end. [V, secondary] = read today in a secondary source (Wikipedia) that cites the primary
-reference named next to it; the primary itself was not opened. [V-doc] = from another Okiri
+end. [V: en.wikipedia.org/wiki/Romanian_phonology, read 9 December 2026] = read today in the
+Wikipedia article "Romanian phonology", which cites the primary reference named next to the tag;
+the primary itself was not opened (the resolver re-read the article on 9 December 2026; the
+reviews are in `docs/curriculum/reviews/ro.md`). [V-doc] = from another Okiri
 document (named). [I] = the author's knowledge, unverified, to be checked. Minimal pairs are single
 words or written units (including hyphenated clitic groups), never sentences.
 
 ```gate
 language: ro
 variety: Standard Romanian (limba română literară) as spoken in Romania and the Republic of Moldova, taught in its real spoken form; Moldovan pronunciation accepted (map header)
-inventory_source: Chițoran, I. (2001), The Phonology of Romanian: A Constraint-based Approach, Mouton de Gruyter, pp. 7 and 10, with Sarlin, M. (2014), Romanian Grammar, 2nd ed., ch. "Sounds of Romanian and their spelling" [V, secondary: tables and citations read 9 December 2026 at https://en.wikipedia.org/wiki/Romanian_phonology; primaries not opened]; no JIPA "Illustrations of the IPA" article for Romanian was found [V, search 9 December 2026, see Sources]
+inventory_source: Chițoran, I. (2001), The Phonology of Romanian: A Constraint-based Approach, Mouton de Gruyter, pp. 7 and 10, with Sarlin, M. (2014), Romanian Grammar, 2nd ed., ch. "Sounds of Romanian and their spelling" [V: en.wikipedia.org/wiki/Romanian_phonology, read 9 December 2026; tables and citations read 9 December 2026 at https://en.wikipedia.org/wiki/Romanian_phonology; primaries not opened]; no JIPA "Illustrations of the IPA" article for Romanian was found [I: search incomplete, 9 December 2026, see Sources]
 pronunciation_concepts: 20
 ```
 
 **On the inventory source.** A search today for a Journal of the IPA "Illustrations of the IPA"
 article on Romanian found none; Cambridge's free-content listing pages returned by the search name
 other languages, and the unofficial full list (richardbeare.github.io) could not be read in full
-(truncated fetch) [V, search 9 December 2026]. So the inventory below rests on Chițoran (2001), the
+(truncated fetch), so the absence is not confirmed [I: search incomplete, 9 December 2026]. So the inventory below rests on Chițoran (2001), the
 standard modern phonology of Romanian in English, as tabulated and cited by the Wikipedia article
-read today [V, secondary]. Before the pronunciation card ships, one reviewer pass should open
+read today [V: en.wikipedia.org/wiki/Romanian_phonology, read 9 December 2026]. Before the pronunciation card ships, one reviewer pass should open
 Chițoran (2001) pp. 7–11 and the GBLR phonology chapter (Academia Română, *Gramatica de bază a
 limbii române*, 2010/2016) [I] and confirm the tables; DOOM3 (2021) is the norm for spelling and
 for the stress of individual words where it marks it [I].
@@ -34,7 +36,7 @@ for the stress of individual words where it marks it [I].
 
 ### Vowels
 
-Seven monophthongs [V, secondary: Chițoran 2001, p. 7; vowel chart from Sarlin 2014, p. 18].
+Seven monophthongs [V: en.wikipedia.org/wiki/Romanian_phonology, read 9 December 2026; Chițoran 2001, p. 7; vowel chart from Sarlin 2014, p. 18].
 
 | Height | Front | Central | Back |
 |---|---|---|---|
@@ -43,17 +45,17 @@ Seven monophthongs [V, secondary: Chițoran 2001, p. 7; vowel chart from Sarlin 
 | Open | | /a/ ⟨a⟩ | |
 
 Notes:
-- /ə/ is phonetically open-mid and somewhat retracted, [ɜ̠] [V, secondary: Sarlin 2014].
+- /ə/ is phonetically open-mid and somewhat retracted, [ɜ̠] [V: en.wikipedia.org/wiki/Romanian_phonology, read 9 December 2026; Sarlin 2014].
 - Unstressed vowels keep their quality; there is no English- or Portuguese-style reduction to
   schwa, and /ə/ itself occurs in stressed syllables [I] (map §4 [V-doc: `docs/curriculum/ro.md`]).
 - Stress drives alternations in the stem: stressed /e̯a/, /o̯a/, /a/ against unstressed /e/, /o/,
-  /ə/ [V, secondary: Romanian phonology, stress section]. Learners meet these as vowel changes
+  /ə/ [V: en.wikipedia.org/wiki/Romanian_phonology, read 9 December 2026; Romanian phonology, stress section]. Learners meet these as vowel changes
   inside one word's forms (single-word illustrations in §Concept notes are [I]).
 - No phonemic vowel length and no nasal vowels [I].
 
 ### Glides, diphthongs and triphthongs
 
-[V, secondary: Romanian phonology, diphthong section, citing Chițoran 2001 for the analysis.]
+[V: en.wikipedia.org/wiki/Romanian_phonology, read 9 December 2026; Romanian phonology, diphthong section, citing Chițoran 2001 for the analysis.]
 
 - **Glides:** /j/ (written ⟨i⟩, ⟨e⟩ before a vowel) and /w/ (written ⟨u⟩, ⟨o⟩ before a vowel);
   the non-syllabic front and back mid vowels [e̯], [o̯] in ⟨ea⟩, ⟨oa⟩.
@@ -68,7 +70,7 @@ Notes:
 
 ### Consonants
 
-[V, secondary: Chițoran 2001, p. 10, as tabulated on the page read today. The page's text says
+[V: en.wikipedia.org/wiki/Romanian_phonology, read 9 December 2026; Chițoran 2001, p. 10, as tabulated on the page read today. The page's text says
 "twenty consonant phonemes" while its table shows 22 symbols including the glides /j/, /w/: the 20
 below are the non-glide consonants.]
 
@@ -87,19 +89,19 @@ below are the non-glide consonants.]
 Main allophones:
 - **Palatalised consonants** [Cʲ] before an underlying word-final /i/ that is not pronounced as a
   syllable (the `final-non-syllabic-i` concept); /s/, /t/, /d/ in that position surface as [ʃʲ],
-  [t͡sʲ], [zʲ] [V, secondary: Chițoran 2001, p. 11]. This is how plural and second-person endings
+  [t͡sʲ], [zʲ] [V: en.wikipedia.org/wiki/Romanian_phonology, read 9 December 2026; Chițoran 2001, p. 11]. This is how plural and second-person endings
   are heard.
-- **/n/ → [ŋ]** before /k/, /ɡ/, /h/ [V, secondary].
+- **/n/ → [ŋ]** before /k/, /ɡ/, /h/ [V: en.wikipedia.org/wiki/Romanian_phonology, read 9 December 2026].
 - **/h/ → [x]** word-finally and before consonants; **/h/ → [ç]** before [i] and [j] and for final
-  underlying /hi/ [V, secondary].
-- **/r/:** listed as an alveolar trill [V, secondary]; in running speech it is very often a single
+  underlying /hi/ [V: en.wikipedia.org/wiki/Romanian_phonology, read 9 December 2026].
+- **/r/:** listed as an alveolar trill [V: en.wikipedia.org/wiki/Romanian_phonology, read 9 December 2026]; in running speech it is very often a single
   tap [ɾ], with a full trill in emphatic or initial position [I]. Uvular r is idiosyncratic, not
   standard [I].
 - **/t/, /d/, /n/** are dental, not alveolar [I] (map §5 Hindi note [V-doc]).
 - **/l/** is clear (not velarised) in all positions [I].
 - Voiceless plosives are unaspirated [I].
 - A non-syllabic labial marker /ʷ/ existed in Old Romanian and survives in some local speech; no
-  longer common [V, secondary].
+  longer common [V: en.wikipedia.org/wiki/Romanian_phonology, read 9 December 2026].
 
 ### Tone and pitch accent
 
@@ -115,10 +117,11 @@ Romanian spelling is close to phonemic; most learner errors come from a handful 
 **Letters and diacritics (`letters-and-diacritics`).**
 - 31 letters: the 26 Latin letters plus ⟨ă, â, î, ș, ț⟩; ⟨k, q, w, x, y⟩ appear mainly in loans
   and names [I].
-- ⟨ă⟩ = /ə/; ⟨î⟩ and ⟨â⟩ = /ɨ/ (one sound, two letters); ⟨ș⟩ = /ʃ/; ⟨ț⟩ = /t͡s/ [V, secondary].
+- ⟨ă⟩ = /ə/; ⟨î⟩ and ⟨â⟩ = /ɨ/ (one sound, two letters); ⟨ș⟩ = /ʃ/; ⟨ț⟩ = /t͡s/ [V: en.wikipedia.org/wiki/Romanian_phonology, read 9 December 2026].
 - **î or â** (the 1993 Academy rule, kept in DOOM3): ⟨î⟩ at the start and end of a word and at the
-  start of a compound element (e.g. *neînțeles*), ⟨â⟩ inside a word; ⟨â⟩ also in *român* and its
-  family, and the verb forms *sunt*, *suntem*, *sunteți* replace *sînt* [I] (map [V-doc]).
+  start of a compound element (e.g. *neînțeles*, *preaînalt*), ⟨â⟩ elsewhere inside a word, and
+  the verb forms *sunt*, *suntem*, *sunteți* replace *sînt* [I] (map [V-doc]). The special
+  treatment of *român* belonged to the 1964–1993 rule, not the current one (`older-spellings`) [I].
 - **Comma below, not cedilla:** ⟨ș, ț⟩ are U+0219 and U+021B; the look-alikes ⟨ş, ţ⟩ (U+015F,
   U+0163, cedilla) are legacy encodings still common in older digital text [I]. Okiri produces the
   comma letters and accepts both from learners (map §6.5 [V-doc]).
@@ -134,7 +137,7 @@ Romanian spelling is close to phonemic; most learner errors come from a handful 
 | ge, gi | /d͡ʒ/ | e, i |
 | ghe, ghi | /ɡ/ ([ɡʲ]) | e, i |
 
-[V, secondary for the letter–sound values; the table layout is the author's, I.] The ⟨h⟩ in
+[V: en.wikipedia.org/wiki/Romanian_phonology, read 9 December 2026; for the letter–sound values; the table layout is the author's, I.] The ⟨h⟩ in
 *ch*, *gh* and the ⟨i⟩ in *ci*, *gi* before another vowel (*ciorbă*, *giulgiu*) are often silent
 diacritics of the consonant, not sounds of their own [I].
 
@@ -142,7 +145,7 @@ diacritics of the consonant, not sounds of their own [I].
 1. syllabic /i/ (*vin*, *mic*);
 2. the glide /j/ before or after a vowel (*iar*, *mai*);
 3. word-final after a consonant, no syllable at all: only palatalisation of the consonant
-   (*lupi* [lupʲ], *pomi* [pomʲ]) [V, secondary for the rule; transcriptions I]. Two letters
+   (*lupi* [lupʲ], *pomi* [pomʲ]) [V: en.wikipedia.org/wiki/Romanian_phonology, read 9 December 2026; for the rule; transcriptions I]. Two letters
    ⟨-ii⟩ give one syllabic [i] plus the palatal glide (*pomii*), three ⟨-iii⟩ appear in
    articulated plurals (DOOM3 *copiii*, syllabified *-pi-ii*) [V: dexonline, DOOM3 entry for
    *copil*].
@@ -150,13 +153,13 @@ diacritics of the consonant, not sounds of their own [I].
 **The letter e.** Word-initial ⟨e⟩ in the personal pronouns (*el*, *ea*, *ei*, *ele*, *eu*) and
 in forms of *a fi* (*este*, *e*, *eram*, *ești*) is said with a /j/ glide: [jel], [jeste] [I].
 Elsewhere, initial ⟨e⟩ is a plain vowel (*elev*, *ecran*) [I]. ⟨ea⟩ = /e̯a/; ⟨eo⟩,
-⟨eu⟩ glide sequences [V, secondary].
+⟨eu⟩ glide sequences [V: en.wikipedia.org/wiki/Romanian_phonology, read 9 December 2026].
 
 **The letter x.** /ks/ mostly, /ɡz/ in some words beginning *ex-* + vowel (*examen*, *exact*) [I].
 
 **Irregular or learned spellings** [I]: loans keep their source spelling (*week-end*, *site*,
 *show*, *jazz*) and are said approximately as in the source language; *whisky* and *week-end* vary
-between /wi/ and /uj/ in dictionaries [V, secondary]. Names and abbreviations: see §Speech
+between /wi/ and /uj/ in dictionaries [V: en.wikipedia.org/wiki/Romanian_phonology, read 9 December 2026]. Names and abbreviations: see §Speech
 technology notes.
 
 **What spelling does not show** [I]: word stress (never marked in ordinary text), the hiatus or
@@ -170,12 +173,12 @@ diphthong status of ⟨ie⟩, ⟨ia⟩ in some words, the initial glide of *el*,
 **Word stress (`word-stress`, `stress-and-meaning-pairs`).**
 - Free and unmarked in writing; usually on the last syllable of the stem (root plus derivational
   suffixes, inflections excluded), with lexically marked penultimate stress in some words
-  [V, secondary: Romanian phonology, stress section].
+  [V: en.wikipedia.org/wiki/Romanian_phonology, read 9 December 2026; Romanian phonology, stress section].
 - Stress shifts inside paradigms (verb conjugation, noun declension), and stress triggers the
-  vowel alternations listed in §Inventory [V, secondary].
-- Secondary stress on alternate syllables from the first, not next to the primary [V, secondary].
+  vowel alternations listed in §Inventory [V: en.wikipedia.org/wiki/Romanian_phonology, read 9 December 2026].
+- Secondary stress on alternate syllables from the first, not next to the primary [V: en.wikipedia.org/wiki/Romanian_phonology, read 9 December 2026].
 - Homographs differing in stress exist and are occasionally marked with an acute in print; the
-  Wikipedia page gives *súflă* (blows) against *suflắ* (blew) [V, secondary]. Others commonly cited
+  Wikipedia page gives *súflă* (blows) against *suflắ* (blew) [V: en.wikipedia.org/wiki/Romanian_phonology, read 9 December 2026]. Others commonly cited
   (all [I]): *cópii* (copies) / *copíi* (children); *ácele* (the needles) / *acéle* (those);
   *módele* (fashions) / *modéle* (models); *véselă* (crockery) / *vesélă* (cheerful, f.).
 - Most common stress patterns for learners: penultimate in words ending in a vowel, final in many
@@ -187,7 +190,7 @@ and syllable-timed; unstressed vowels are not reduced, so it sounds more even th
 Clitics (*mi*, *îl*, *l-*, *s-*, *se*) are unstressed and lean on the verb [I].
 
 **Intonation (`question-intonation`, `expressive-intonation`, `prosody-for-precision`).**
-[V, secondary: Romanian phonology, intonation section.]
+[V: en.wikipedia.org/wiki/Romanian_phonology, read 9 December 2026; Romanian phonology, intonation section.]
 - Declaratives and yes/no questions have the same word order; intonation alone marks the
   question.
 - Neutral yes/no question: pitch rises up to the last stressed syllable; unstressed syllables
@@ -222,7 +225,7 @@ today; a phonetician-level primary source is still to be opened.
   written with an apostrophe in informal text [I] (map [V-doc]).
 - **Voicing assimilation** in clusters at word boundaries and inside words (e.g. /s/ → [z] before
   a voiced consonant in some prefixes: *desface* against *dezbate*, which the spelling marks) [I].
-- **[ŋ]** for /n/ before velars (*bancă*, *lung*) [V, secondary].
+- **[ŋ]** for /n/ before velars (*bancă*, *lung*) [V: en.wikipedia.org/wiki/Romanian_phonology, read 9 December 2026].
 - **Fast-speech reductions** heard in vlogs and talk shows [I]: shortened common words (*bine* with a weak final vowel, *acuma*/*acu'* for *acum*),
   merged clitic clusters (*mi l-a*, *ți-l*), devoiced or whispered final -i and -u after a
   consonant. These are described from knowledge only; examples in content must come from
@@ -235,14 +238,20 @@ today; a phonetician-level primary source is still to be opened.
 **Taught:** Standard Romanian as described above; the standard reference accent is that of
 national TV and radio, neither regional nor Bucharest slang [I] (map header [V-doc]).
 
-**Accepted in grading** (`moldovan-standard-pronunciation`) [I unless tagged]:
-- Moldovan and north-eastern (Moldavian) features: unstressed final ⟨e⟩ raised towards [i] and
-  unstressed ⟨o⟩ towards [u]; ⟨ce⟩, ⟨ci⟩ as [ʃe], [ʃi] or a softened affricate, ⟨ge⟩, ⟨gi⟩ as
-  [ʒe], [ʒi]; *îs* for *sunt*; palatalised labials in some rural speakers (a labial before ⟨i⟩ heard with a
-  palatal or velar-like onset, recognition only). Moldovan Romanian is the same standard
-  language, legally named Romanian since March 2023 [V-doc: map, citing RFE/RL].
+**Accepted in grading** (`moldovan-standard-pronunciation` for educated Moldovan speech,
+`regional-accents` for dialect features) [I unless tagged]:
+- Educated Moldovan speech (B1, `moldovan-standard-pronunciation`): mainly closer unstressed
+  vowels and Moldovan intonation [I], to be confirmed from tagged Moldovan TV clips ([V-att] when
+  added). Moldovan Romanian is the same standard language; the 2023 law replacing "Moldovan"
+  with "Romanian" [V-doc: map, citing RFE/RL, read 9 December 2026].
+- Moldavian dialect features (C2, `regional-accents`, recognition only): unstressed final ⟨e⟩
+  raised towards [i] and unstressed ⟨o⟩ towards [u]; ⟨ce⟩, ⟨ci⟩ as [ʃe], [ʃi] or a softened
+  affricate, ⟨ge⟩, ⟨gi⟩ as [ʒe], [ʒi]; palatalised labials in some rural speakers (a labial before
+  ⟨i⟩ heard with a palatal or velar-like onset). *îs* for *sunt* is morphology, taught in
+  `regional-morphology-recognition` (C1, map). No dialectology source was read; a description of
+  the Moldavian subdialect (*Tratat de dialectologie românească*) should be checked [I].
 - Transylvanian features: slower tempo, the yes/no question peak at the start of the question
-  [V, secondary: intonation section]; some open front vowels [I].
+  [V: en.wikipedia.org/wiki/Romanian_phonology, read 9 December 2026; intonation section]; some open front vowels [I].
 - Banat and Oltenia: Oltenian use of the simple past in speech (grammar, not pronunciation);
   Banat palatalisation of dentals (*frate* with a palatal [tʲ]-like stop) [I].
 - Muntenian (Bucharest) speech is closest to the standard; urban casual reductions apply [I].
@@ -262,7 +271,7 @@ speech, as long as the word is recognisable (map §4 "feedback only" [V-doc]).
 ### `central-vowels`
 
 - **Target:** distinguish and produce /ə/ ⟨ă⟩ and /ɨ/ ⟨î, â⟩ from /a/, /e/, /i/ and /u/, in
-  stressed and unstressed syllables; seven vowels, none reduced [V, secondary: Chițoran 2001].
+  stressed and unstressed syllables; seven vowels, none reduced [V: en.wikipedia.org/wiki/Romanian_phonology, read 9 December 2026; Chițoran 2001].
 - **Common errors:** en: ⟨ă⟩ said as the full /a/ when stressed and every unstressed vowel reduced
   to schwa; /ɨ/ said as [ɪ] or [u]. es, pt-BR: /ə/ and /ɨ/ replaced by /a/ and /i/ (five or seven
   oral vowels without central ones); pt-BR also reduces final unstressed vowels. fr: ⟨ă⟩ close to
@@ -277,7 +286,7 @@ speech, as long as the word is recognisable (map §4 "feedback only" [V-doc]).
   a mispronounced vowel to the expected word; so a match does not prove the vowel was right.
   Phoneme-level scoring (MMS or Omnilingual, D8) is needed for the vowel itself. Outside level-up
   (D8) [V-doc: `docs/curriculum-map.md` D8; map §4].
-- **Sources:** Chițoran (2001) p. 7 and Sarlin (2014) p. 18 [V, secondary: Wikipedia, Romanian
+- **Sources:** Chițoran (2001) p. 7 and Sarlin (2014) p. 18 [V: en.wikipedia.org/wiki/Romanian_phonology, read 9 December 2026; Wikipedia, Romanian
   phonology]; contrast notes from map §5 [V-doc]; pairs [I].
 
 ### `letters-and-diacritics`
@@ -293,7 +302,7 @@ speech, as long as the word is recognisable (map §4 "feedback only" [V-doc]).
 - **Scoring:** spoken: transcript matching catches ⟨ș⟩–⟨s⟩ and ⟨ț⟩–⟨t⟩ only when the result is a
   different word; written: diacritics are fully checkable by string comparison, with cedilla
   letters normalised to comma letters before comparison [I].
-- **Sources:** letter values [V, secondary: Romanian phonology]; 1993 rule and DOOM3 [I, map
+- **Sources:** letter values [V: en.wikipedia.org/wiki/Romanian_phonology, read 9 December 2026; Romanian phonology]; 1993 rule and DOOM3 [I, map
   V-doc]; Unicode code points [I].
 
 ### `c-and-g-spelling`
@@ -309,7 +318,7 @@ speech, as long as the word is recognisable (map §4 "feedback only" [V-doc]).
   near pair *ceai* (tea) / *chei* (keys) [I].
 - **Scoring:** transcript matching catches the pairs above (different words) reliably; reading
   errors in unknown words are invisible to it. Good candidate for phoneme scoring [I].
-- **Sources:** letter–sound values [V, secondary: Romanian phonology, consonant table]; pairs and
+- **Sources:** letter–sound values [V: en.wikipedia.org/wiki/Romanian_phonology, read 9 December 2026; Romanian phonology, consonant table]; pairs and
   error notes [I].
 
 ### `final-non-syllabic-i`
@@ -322,13 +331,13 @@ speech, as long as the word is recognisable (map §4 "feedback only" [V-doc]).
   syllable is the usual error; en: dropping it. pt-BR: palatal [t͡ʃ] for ⟨ti⟩ carried over (*frați*
   is already [t͡sʲ], not [t͡ʃi]). All [I].
 - **Minimal pairs:** *lup* / *lupi* (wolf / wolves); *pom* / *pomi* / *pomii* (tree / trees / the
-  trees); *fi* / *fii* [V, secondary: Romanian phonology]; *copii* / *copiii* (children / the
+  trees); *fi* / *fii* [V: en.wikipedia.org/wiki/Romanian_phonology, read 9 December 2026; Romanian phonology]; *copii* / *copiii* (children / the
   children; DOOM3 syllabifies *-pi-ii*) [V: dexonline, *copil*]; *pleci* (you leave) / *plec* (I
   leave) [I].
 - **Scoring:** hard. ASR often normalises singular and plural to the expected text, and the
   acoustic difference is a short palatal release; transcript matching cannot catch it reliably.
   Feedback only until phoneme scoring is tested (map §4 "with care") [V-doc; I].
-- **Sources:** Chițoran (2001) p. 11 on palatalisation [V, secondary]; DOOM3 via dexonline
+- **Sources:** Chițoran (2001) p. 11 on palatalisation [V: en.wikipedia.org/wiki/Romanian_phonology, read 9 December 2026]; DOOM3 via dexonline
   [V]; error notes [I].
 
 ### `diphthongs-and-glides`
@@ -340,11 +349,11 @@ speech, as long as the word is recognisable (map §4 "feedback only" [V-doc]).
   helpful; ⟨oa⟩ new. hi: two-syllable split. All: *el* and *este* without the initial glide
   (understood, but marks an accent). All [I].
 - **Minimal pairs:** *sare* (salt) / *soare* (sun); *sta* (to stay) / *stea* (star); *car* (I
-  carry) / *chiar* (even) [V, secondary: Romanian phonology, rhythm section]; *e* (is) / *ea*
+  carry) / *chiar* (even) [V: en.wikipedia.org/wiki/Romanian_phonology, read 9 December 2026; Romanian phonology, rhythm section]; *e* (is) / *ea*
   (she) [I].
 - **Scoring:** transcript matching catches the listed pairs (different words); a split ⟨ea⟩ that
   ASR still maps to the right word is invisible [I].
-- **Sources:** diphthong inventory and pairs [V, secondary: Romanian phonology, citing Chițoran
+- **Sources:** diphthong inventory and pairs [V: en.wikipedia.org/wiki/Romanian_phonology, read 9 December 2026; Romanian phonology, citing Chițoran
   2001]; glide in *el*, *este* [I].
 
 ### `word-stress`
@@ -355,19 +364,19 @@ speech, as long as the word is recognisable (map §4 "feedback only" [V-doc]).
   cognate carried over (often right, sometimes wrong); stress read from Spanish written accents.
   en: stress on the first syllable of long words; reduced unstressed vowels. zh-Hans: all syllables
   equal, or tone-like pitch per syllable. hi: stress on heavy syllables by Hindi rules. All [I].
-- **Minimal pairs:** *súflă* / *suflắ* (blows / blew) [V, secondary]; verb pairs of the same type
+- **Minimal pairs:** *súflă* / *suflắ* (blows / blew) [V: en.wikipedia.org/wiki/Romanian_phonology, read 9 December 2026]; verb pairs of the same type
   with present against simple past [I]; see `stress-and-meaning-pairs`.
 - **Scoring:** transcript matching cannot see stress unless the wrong stress makes a different
   word; ASR usually maps misplaced stress to the right word. Stress scoring needs acoustic
   analysis; map §4 lists stress "on known words" as scorable by phoneme scoring, untested
   [V-doc; I].
-- **Sources:** stress rules [V, secondary: Romanian phonology, stress section]; DOOM3 for
+- **Sources:** stress rules [V: en.wikipedia.org/wiki/Romanian_phonology, read 9 December 2026; Romanian phonology, stress section]; DOOM3 for
   per-word stress [I].
 
 ### `high-frequency-spoken-forms`
 
 - **Target:** recognise and produce the everyday reduced forms: *e* for *este*, *nu-i*, *n-am*,
-  *s-a*, *l-am*, *mi-a*, dropped -l in *-ul*; recognise *îs* from Moldova.
+  *s-a*, *l-am*, *mi-a*, dropped -l in *-ul* (*îs* is regional, `regional-morphology-recognition`).
 - **Common errors:** all: over-careful full forms (*nu este*, *nu am*) where speech uses the
   short ones (understood, sounds bookish); not hearing *e* as a word at all; es, pt-BR, fr:
   mapping *e* to "and". All [I].
@@ -386,7 +395,7 @@ speech, as long as the word is recognisable (map §4 "feedback only" [V-doc]).
   distinguished as "â din a" and "î din i") [I]; en, es, fr, pt-BR: own letter names for ⟨j⟩,
   ⟨g⟩, ⟨h⟩, ⟨y⟩, ⟨w⟩. All [I].
 - **Minimal pairs:** letter names *a* / *ă*; *i* / *î*; *s* / *ș*; *t* / *ț* [I]. Email symbols
-  as single words: *arond* (@, informal), *punct* (dot), *liniuță* (hyphen) [I].
+  as single words: *a rond* (@, informal; spelling as in the notes, to verify), *punct* (dot), *liniuță* (hyphen) [I].
 - **Scoring:** letter names in isolation are poorly recognised by general ASR (short words,
   no context); use multiple-choice or typed answers, not speech scoring [I].
 - **Sources:** letter names and email vocabulary [I]; DOOM3 for the official names [I].
@@ -403,7 +412,7 @@ speech, as long as the word is recognisable (map §4 "feedback only" [V-doc]).
   segmental pair. Labels only [I].
 - **Scoring:** transcript matching cannot catch intonation at all; ASR punctuation (question
   mark) is not reliable evidence. Feedback only, never scored (map §4) [V-doc].
-- **Sources:** intonation patterns [V, secondary: Romanian phonology, intonation section]; errors
+- **Sources:** intonation patterns [V: en.wikipedia.org/wiki/Romanian_phonology, read 9 December 2026; Romanian phonology, intonation section]; errors
   [I].
 
 ### `vowel-hiatus-and-triphthongs`
@@ -413,10 +422,10 @@ speech, as long as the word is recognisable (map §4 "feedback only" [V-doc]).
 - **Common errors:** all: merging the double ⟨ee⟩ of the articulated feminine (*ideea*) into one
   vowel, losing the article; fr, pt-BR: breaking triphthongs into two syllables; en: inserting a
   [j] or [w] glide in every hiatus. All [I].
-- **Minimal pairs:** *idee* / *ideea* (an idea / the idea) [I]; *fi* / *fii* [V, secondary].
+- **Minimal pairs:** *idee* / *ideea* (an idea / the idea) [I]; *fi* / *fii* [V: en.wikipedia.org/wiki/Romanian_phonology, read 9 December 2026].
 - **Scoring:** ASR usually outputs the expected form whether or not the article vowel is
   pronounced; transcript matching cannot catch the missing hiatus vowel reliably [I].
-- **Sources:** triphthong list [V, secondary: Romanian phonology]; examples from the map row
+- **Sources:** triphthong list [V: en.wikipedia.org/wiki/Romanian_phonology, read 9 December 2026; Romanian phonology]; examples from the map row
   [V-doc]; hiatus pairs [I].
 
 ### `connected-speech-elision`
@@ -438,23 +447,23 @@ speech, as long as the word is recognisable (map §4 "feedback only" [V-doc]).
 - **Common errors:** es, pt-BR: prothetic e- before s + consonant (*stea* as *estea*); hi:
   prothetic or epenthetic vowel (*is-* before *st*-); zh-Hans: vowels inserted between and after
   consonants; fr, en: few problems. All [I].
-- **Minimal pairs:** *pic* / *plic*; *cec* / *cerc*; *zic* / *zinc* [V, secondary: Romanian
-  phonology, rhythm section]; *sta* / *stea* [V, secondary].
+- **Minimal pairs:** *pic* / *plic*; *cec* / *cerc*; *zic* / *zinc* [V: en.wikipedia.org/wiki/Romanian_phonology, read 9 December 2026; Romanian
+  phonology, rhythm section]; *sta* / *stea* [V: en.wikipedia.org/wiki/Romanian_phonology, read 9 December 2026].
 - **Scoring:** an inserted vowel sometimes produces a non-word that ASR rejects or maps to
   another word; transcript matching catches some cases; map §4 lists inserted vowels as
   scorable with phoneme scoring [V-doc; I].
-- **Sources:** pairs [V, secondary]; error notes [I].
+- **Sources:** pairs [V: en.wikipedia.org/wiki/Romanian_phonology, read 9 December 2026]; error notes [I].
 
 ### `moldovan-standard-pronunciation`
 
 - **Target:** understand standard Romanian spoken with a Moldovan accent; never mark a learner
   wrong for it.
-- **Common errors:** all: not recognising words with raised unstressed vowels ([i] for final ⟨e⟩,
-  [u] for ⟨o⟩) or with [ʃ] for ⟨ce, ci⟩; taking *îs* for another verb. Learners from all six
-  native languages are affected equally [I].
-- **Minimal pairs:** recognition pairs, labels only: *îs* / *sunt* (same meaning) [I]; standard
-  and Moldovan realisations of the same word, from transcribed Moldovan clips only [V-att when
-  added].
+- **Common errors:** all: not recognising words with closer unstressed vowels. Learners from all
+  six native languages are affected equally [I]. The dialect features (fricative ⟨ce, ci, ge, gi⟩,
+  labial palatalisation) belong to `regional-accents`, and *îs* to the C1 grammar concept
+  `regional-morphology-recognition`.
+- **Minimal pairs:** recognition pairs only: standard and Moldovan broadcast realisations of the
+  same word, from transcribed Moldovan clips only [V-att when added].
 - **Scoring:** listening only; no production scoring. ASR accuracy on Moldovan speech is not
   measured [I]; the brief lists Moldovan broadcasters for test clips [V-doc: `docs/languages/ro.md`].
 - **Sources:** variety features [I]; legal name [V-doc: map, RFE/RL]; map row [V-doc].
@@ -468,18 +477,18 @@ speech, as long as the word is recognisable (map §4 "feedback only" [V-doc]).
   rather than stress. All [I].
 - **Minimal pairs:** prosodic only; no segmental pair [I].
 - **Scoring:** transcript matching cannot catch it; feedback only [V-doc: map §4].
-- **Sources:** rhythm and clitics [I]; secondary stress [V, secondary].
+- **Sources:** rhythm and clitics [I]; secondary stress [V: en.wikipedia.org/wiki/Romanian_phonology, read 9 December 2026].
 
 ### `stress-and-meaning-pairs`
 
 - **Target:** read stress homographs from context and say both members.
 - **Common errors:** all: reading the more frequent member in every context (*copii* always as
   children). TTS makes the same error (§Speech technology notes). All [I].
-- **Minimal pairs:** *súflă* / *suflắ* [V, secondary]; *cópii* / *copíi*, *ácele* / *acéle*,
+- **Minimal pairs:** *súflă* / *suflắ* [V: en.wikipedia.org/wiki/Romanian_phonology, read 9 December 2026]; *cópii* / *copíi*, *ácele* / *acéle*,
   *módele* / *modéle*, *véselă* / *vesélă* [I; check each in DOOM3 before use].
 - **Scoring:** transcript matching cannot distinguish homographs (same spelling); a reading task
   must be checked acoustically or by a choice item [I].
-- **Sources:** [V, secondary: Romanian phonology]; other pairs [I].
+- **Sources:** [V: en.wikipedia.org/wiki/Romanian_phonology, read 9 December 2026; Romanian phonology]; other pairs [I].
 
 ### `fast-speech-reductions`
 
@@ -515,12 +524,13 @@ speech, as long as the word is recognisable (map §4 "feedback only" [V-doc]).
 
 - **Target:** follow the main regional accents (Moldova and the north-east, Transylvania, Banat,
   Oltenia, Maramureș) at speed.
-- **Common errors:** all: taking regional vowel qualities or the Transylvanian early question
-  peak for a different meaning [I].
+- **Common errors:** all: taking regional vowel qualities, the Moldavian fricative ⟨ce, ci, ge,
+  gi⟩ ([ʃ], [ʒ]), raised final ⟨e⟩ and ⟨o⟩, palatalised labials, or the Transylvanian early
+  question peak for a different meaning [I].
 - **Minimal pairs:** none; recognition from real clips with country and region tags [I].
 - **Scoring:** listening only. ElevenLabs regional library voices (`ro-transylvanian`,
   `ro-banat`) exist for C1 listening; none for Moldova [V-doc: `docs/languages/ro.md` §4].
-- **Sources:** Transylvanian question peak [V, secondary]; other features [I].
+- **Sources:** Transylvanian question peak [V: en.wikipedia.org/wiki/Romanian_phonology, read 9 December 2026]; other features [I].
 
 ### `older-spellings`
 
@@ -592,12 +602,12 @@ Read today, 9 December 2026:
 - Wikipedia, "Romanian phonology", https://en.wikipedia.org/wiki/Romanian_phonology (read via
   fetch; vowel table citing Chițoran 2001 p. 7 and Sarlin 2014 p. 18; consonant table citing
   Chițoran 2001 p. 10; allophones; diphthongs and triphthongs; stress; rhythm pairs; intonation).
-  Secondary source: every [V, secondary] tag above refers to it.
+  Every [V: en.wikipedia.org/wiki/Romanian_phonology …] tag above refers to it.
 - dexonline, entry *copil*, https://dexonline.ro/definitie/copil (DOOM3: plural *copii*,
   articulated *copiii*, syllabified *-pi-ii*). [V]
 - Web search for a JIPA "Illustrations of the IPA" Romanian article (Cambridge Core listing pages
   returned, none for Romanian); https://richardbeare.github.io/marijatabain/ipa_illustrations_all.html
-  fetched but truncated, so the absence is not confirmed. [V, search]
+  fetched but truncated, so the absence is not confirmed. [I, search incomplete]
 
 Primary references named, not opened today [I]:
 - Chițoran, Ioana (2001). *The Phonology of Romanian: A Constraint-based Approach*. Berlin and

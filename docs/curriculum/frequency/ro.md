@@ -117,20 +117,23 @@ plug-in. Input pinned by the sha256 in the gate block; the build fails if the ha
    `texting-without-diacritics`). The unmarked forms *sa*, *si*, *in*, *asa* carry 14.6%, 18.8%,
    10.5% and 19.4% of their pair's tokens [V computed: unmarked count over unmarked plus marked,
    e.g. *sa* 1,344,576 against *să* 7,859,247]. Rules [I]:
-   - an unmarked form that is **not** itself a Romanian word (*asa*, *dupa*, *si*) goes to its
-     marked form;
+   - an unmarked form that is **not** itself a Romanian word (*asa*, *dupa*) goes to its marked
+     form; *si* is also a DOOM word (the musical note), but that sense is ignored by rule and *si*
+     goes to *și* directly;
    - an unmarked form that **is** also a word (*sa* the possessive, *ca* "as", *in* "flax",
      *fata* and *fată*) is split by the ratio measured in context on the OPUS sample (step 6),
      and flagged for review in the top 5,000;
    - the check uses the lemmatiser's own lexicon, never a guess.
 4. **Split clitic clusters at the hyphen.** Hyphenated forms are 247,529 entries and 13,440,108
-   tokens (4.0%); the most frequent are *s-a*, *nu-i*, *să-l*, *m-am*, *să-ți*, *n-am*, *mi-a*,
-   *l-am*, *într-o*, *du-te* [V computed]. Each part counts toward its own lemma: the clitic
+   tokens (4.0%); after the cedilla merge the ten most frequent are *s-a*, *nu-i*, *să-l*, *să-ți*,
+   *m-am*, *să-i*, *n-am*, *să-mi*, *mi-a*, *s-o*, with *l-am* 11th, *într-o* 13th and *du-te*
+   15th [V computed, re-run 9 December 2026 by the review resolver]. Each part counts toward its own lemma: the clitic
    (*s-* to *se*, *m-* to *mă*, *l-* to *el* or the object clitic lemma chosen in the build, *n-* to
    *nu*), the auxiliary or verb, and *într-* to *în* plus *un*. Imperative plus clitic (*du-te*)
    counts toward the verb and the pronoun. The spoken contractions the A1 concept
-   `high-frequency-spoken-forms` teaches (*e*, *nu-i*, *n-am*, *îs*) keep a display row for the
-   spoken-form table, linked to their lemmas.
+   `high-frequency-spoken-forms` teaches (*e*, *nu-i*, *n-am*) keep a display row for the
+   spoken-form table, linked to their lemmas; the regional *îs* (form rank 12,025 [V computed
+   9 December 2026]) keeps one for the C1 concept `regional-morphology-recognition` only.
 5. **Article and case endings** are removed by the lemmatiser, never by a suffix cut: *-ul*, *-lui*,
    *-le*, *-a*, *-i*, *-lor* also end many stems [V-doc map §3, itself I]. The genitive-dative
    and vocative forms (*doctore*, *căpitane* in the top 1,000 [V computed]) count toward the noun.
@@ -199,7 +202,8 @@ band 7 8,001–12,000, band 8 beyond. No language-specific change [I].
 ## Lessons and feed
 
 **Lessons.** Each vocabulary concept of the map draws its words from these bands, topic-filtered by
-the generator and ordered by rank inside the band (map ids unchanged):
+the generator and ordered by rank inside the band (map ids unchanged). This table is the single
+authority for bands: the notes' Form lines point here.
 
 | Concept (level) | Bands |
 |---|---|
@@ -209,10 +213,22 @@ the generator and ordered by rank inside the band (map ids unchanged):
 | `shopping-money-vocab`, `travel-transport-vocab`, `health-vocab`, `daily-routine-vocab`, `leisure-sports-vocab`, `describing-people`, `feelings-vocab`, `nature-and-animals-vocab` (A2) | 2–3, up to 4 for topic words |
 | `work-and-study-vocab`, `technology-internet-vocab`, `housing-vocab`, `everyday-admin-vocab` (B1) | 3–4 |
 | `false-friends`, `confusable-verbs` (B1) | picked by contrast (per native language for false friends), then ordered by rank; mostly bands 1–4 |
-| `romania-moldova-lexical-variation` (B1) | reviewed pin list until pool captions give country-tagged ranks; recognition only |
+| `romania-moldova-lexical-variation` (B1) | reviewed pin list until pool captions give country-tagged ranks; the other country's member of each pair is recognised |
 | `news-and-media-vocab`, `society-politics-vocab`, `business-and-economy-vocab`, `science-environment-vocab`, `arts-culture-vocab`, `word-building`, `anglicisms-in-work-speech` (B2) | 4–5, with the FineWeb-2 written rank for news and institutional words |
-| `academic-lexicon`, `proverbs-and-references`, `synonym-precision`, `word-origins` (C1) | 5–6, written rank first for `academic-lexicon` |
+| `academic-lexicon`, `synonym-precision` (C1) | 5–6, written rank first for `academic-lexicon` |
+| `proverbs-and-references`, `word-origins` (C1) | not banded: proverbs and references chosen by how often they are met in media (attested in pool captions or OpenSubtitles, [V-att]); origins chosen for sort tasks |
 | `connotation-and-nuance`, `rare-and-literary-lexicon` (C2) | 7–8 |
+
+**Lexical concepts outside the vocabulary category** (phrasing, register and two grammar
+concepts that are mostly word lists):
+
+| Concept (level) | Rule |
+|---|---|
+| `hai-gata-and-other-particles` (A2), `spoken-fillers` (B1) | pinned list (*hai*, *gata*, *păi*, *lasă*, *ba*, *deci*, *adică* …), forced into bands 1–2, introduced at the concept's level |
+| `vreun-and-ori-indefinites`, `adjectival-article-cel` (A2) | the forms themselves, bands 1–3 by rank (*orice* 203, *cel* 122 [V computed 9 December 2026]) |
+| `idioms` (B1), `verb-noun-collocations` (B2), `idiomatic-fluency` (C1), `slang-and-youth-language` (C1) | only items attested in pool captions or OpenSubtitles ([V-att], corpus named), whose content lemmas fall within the bands of the level (B1: up to band 4; B2: up to 5; C1: up to 6), checked by hand in dexonline; never items written from memory |
+| `diminutives-in-speech` (B1) | counted toward the base lemma's band; a diminutive is taught only if its base is already in the learner's bands |
+| `informal-messages` (A2) | chat abbreviations from a reviewed pin list, attested in pool captions or comments ([V-att]) |
 
 The spoken-form table (top 200 lemmas with their reduced forms) feeds `high-frequency-spoken-forms`
 and is reviewed per the brief §2.2 [V-doc].

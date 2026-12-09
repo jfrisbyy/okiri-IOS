@@ -54,7 +54,7 @@ oversight. Frequency bands in vocabulary Forms follow `docs/curriculum/frequency
 - **Use:** Obligatory, in almost every sentence; town names with an article contract too (da Coruña, ao Carballiño). Both spellings ao and ó are accepted and both are pronounced as an open o.
 - **Pitfalls:** Spanish speakers write con el, con la, en el, en la, a la, de la (no contraction exists in Spanish for those) and confuse á (contraction) with a (preposition or article). Portuguese speakers write com o, com a, num, numa, pelo, pela. English, Chinese and Hindi speakers find the fused forms hard to segment when listening.
 - **Teach and prove:** Build-the-contraction tiles, choose-the-form, then typed fill-blank inside a phrase, and listening segmentation. One productive use: a correct contraction typed or said where the preposition and article are not both given.
-- **Sources:** Normas §14.1.2.1 and §14.2.2 (contractions with the definite and indefinite article) and §2.7.1 (á, ó, co, do, no in the diacritic list), §14.1.2.2 (có, cá) [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101]; `docs/curriculum/gl.md` §5 [V-doc].
+- **Sources:** Normas §14.1.2.1 and §14.2.2 (contractions with the definite and indefinite article) and §2.7.1 (á, ó, co, do, no in the diacritic list), §14.1.2.2 (có, cá) [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101]; `docs/curriculum/gl.md` §5 [V-doc]; learner errors by native language [I].
 
 ### `indefinite-articles`
 - **Form:** un, unha, uns, unhas; nh in unha is the velar nasal (`nh-velar-nasal`). Contractions cun, dun, nun and their forms (`article-contractions`). No article for an unqualified job, nationality or religion after ser.
@@ -68,7 +68,7 @@ oversight. Frequency bands in vocabulary Forms follow `docs/curriculum/frequency
 - **Use:** Mostly left out (`subject-pronoun-dropping`); used for contrast, emphasis and after prepositions in the tonic set (min, ti, el; comigo, contigo, connosco, convosco). The register choice is in `ti-vostede-vos`.
 - **Pitfalls:** Spanish speakers write yo, tú, nosotros, usted; tu without an accent is not Galician (the form is ti). Portuguese speakers write tu, você, nós with Portuguese spelling, and ele. French speakers use the pronoun on every verb.
 - **Teach and prove:** Matching pronoun to person, then choose-the-pronoun with verb forms. One productive use: the correct pronoun typed in a contrastive slot or after a preposition (con + ti = contigo).
-- **Sources:** Normas §15.1.1 (tonic series, courtesy forms, contigo, connosco) [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101].
+- **Sources:** Normas §15.1.1 (tonic series, courtesy forms, contigo, connosco) [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101]; learner errors by native language [I].
 
 ### `present-regular`
 - **Form:** Three conjugations: -ar (ando, andas, anda, andamos, andades, andan), -er (varro, varres, varre, varremos, varredes, varren), -ir (parto, partes, parte, partimos, partides, parten). The second person plural ends in -ades, -edes, -ides. In -er verbs with e or o in the stem, the stressed vowel is open in the second and third persons singular and the third plural (bebes, comes) and closed elsewhere (bebo, como); this is not written. Some -ir verbs alternate the stem vowel in the present (Normas §17.2.5.2) [V]: e to i where the root is stressed and in the whole present subjunctive (advertir: advirto, advirtes; also pedir, repetir, vestir); a triple pattern in servir, sentir, mentir, seguir (sirvo, serves, serve); and u to open o in the 2nd and 3rd singular and 3rd plural in fuxir, subir, cubrir, durmir, sufrir and others (fuxo, foxes, foxe, foxen; subo, sobes, sobe).
@@ -187,7 +187,7 @@ oversight. Frequency bands in vocabulary Forms follow `docs/curriculum/frequency
 - **Use:** Three distances (near the speaker, near the listener, far); the neuter forms point to things not named or to ideas.
 - **Pitfalls:** Spanish speakers write esto, eso, aquello for isto, iso, aquilo and de este for deste; they may also accent the pronoun use (éste). Portuguese speakers write isso. English speakers have two distances.
 - **Teach and prove:** Picture-distance items, choose-the-form, build-the-contraction. One productive use: a correctly agreeing demonstrative or contraction typed for a known noun.
-- **Sources:** Normas §15.3.1–§15.3.3 (paradigm, outro compounds, contractions) and §2.7.4 (no accent) [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101].
+- **Sources:** Normas §15.3.1–§15.3.3 (paradigm, outro compounds, contractions) and §2.7.4 (no accent) [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101]; learner errors by native language [I].
 
 ### `basic-prepositions`
 - **Form:** a, en, de, con, desde or dende, ata (also até), para, por; the contractions with articles are in `article-contractions`.
@@ -197,7 +197,7 @@ oversight. Frequency bands in vocabulary Forms follow `docs/curriculum/frequency
 - **Sources:** Normas §19 (list of prepositions: ata, até, dende, desde) [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101]; uses [I].
 
 ### `everyday-vocab`
-- **Form:** The top of the frequency list (roughly ranks 1–500) of everyday spoken Galician, in standard form: function words, the commonest nouns (casa, home, muller, día, cousa), adverbs (agora, aquí, xa, aínda, tamén) and connectors.
+- **Form:** The top of the frequency list, bands 1–2 (the top 1,000 lemmas) [V-doc: frequency/gl.md], of everyday Galician, in standard form: function words, the commonest nouns (casa, home, muller, día, cousa), adverbs (agora, aquí, xa, aínda, tamén) and connectors.
 - **Use:** The vocabulary of every A1 lesson; order follows the spoken frequency list (`docs/curriculum/frequency/gl.md`).
 - **Pitfalls:** Spanish speakers substitute Spanish words (todavía for aínda, ahora for agora, cosa for cousa). Portuguese speakers use Portuguese spellings (coisa, agora is shared). Gender traps as in `noun-gender`.
 - **Teach and prove:** Flashcards with audio, choose-the-meaning, typed recall. One productive use: the word recalled and typed (or said) from a picture or native-language gloss.
@@ -211,70 +211,70 @@ oversight. Frequency bands in vocabulary Forms follow `docs/curriculum/frequency
 - **Sources:** Normas §16.1 (cardinals, dous/dúas, the hundreds, vowel fusion in vinte e) and §16.2 (ordinals) [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101]; time expressions [I].
 
 ### `family-vocab`
-- **Form:** About 25 words, top 1,000: pai, nai, fillo, filla, irmán, irmá, avó, avoa, tío, tía, curmán, curmá, neto, neta, home, muller, parella, sogro, cuñado.
+- **Form:** Bands 1–2, topic words up to band 3 [V-doc: frequency/gl.md]: pai, nai, fillo, filla, irmán, irmá, avó, avoa, tío, tía, curmán, curmá, neto, neta, home, muller, parella, sogro, cuñado.
 - **Use:** Introductions, describing your family, talking about people in clips.
 - **Pitfalls:** Spanish speakers say hermano, abuela, primo (Galician irmán, avoa, curmán) and padre, madre (pai, nai). The feminine of irmán is irmá, not *irmana. Portuguese speakers write irmã, avó for grandmother (Galician avoa; avó is grandfather).
 - **Teach and prove:** Family tree items, choose-the-word, typed recall. One productive use: a family word recalled and typed with its article.
 - **Sources:** irmán/irmá, curmán/curmá: Normas §9.14; avó/avoa: §12.2 [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101]; the rest of the field [I].
 
 ### `food-drink-vocab`
-- **Form:** About 50 words, top 2,000: pan, auga, leite, viño, café, queixo, peixe, carne, ovo, mazá, polbo, empanada, marisco, caldo, almorzo, xantar, cea.
+- **Form:** Bands 1–2, topic words up to band 3 [V-doc: frequency/gl.md]: pan, auga, leite, viño, café, queixo, peixe, carne, ovo, mazá, polbo, empanada, marisco, caldo, almorzo, xantar, cea.
 - **Use:** Ordering, shopping, meals; Galician dishes and produce for local settings.
 - **Pitfalls:** Spanish speakers: o leite is masculine (la leche); almorzo is breakfast, xantar is lunch, cea is dinner, so Spanish almuerzo misleads; polbo (octopus) against Spanish pulpo. Portuguese speakers: almoço is lunch in Portuguese but almorzo is breakfast in Galician [I].
 - **Teach and prove:** Picture flashcards, menu reading, typed recall with article. One productive use: a food word with correct article produced in an ordering scene.
 - **Sources:** mazá: Normas §2.2 example; auga: §2.7.2 example [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101]; meanings of almorzo, xantar, cea and the rest [I].
 
 ### `home-vocab`
-- **Form:** About 30 words, top 2,000: casa, cociña, cuarto, baño, sala, porta, fiestra or ventá, mesa, cadeira, cama, chan, teito.
+- **Form:** Bands 1–2, topic words up to band 3 [V-doc: frequency/gl.md]: casa, cociña, cuarto, baño, sala, porta, fiestra or ventá, mesa, cadeira, cama, chan, teito.
 - **Use:** Describing where you live, finding things in the house.
 - **Pitfalls:** Spanish speakers say silla (cadeira), suelo (chan), techo (teito), cocina (cociña). Portuguese speakers write janela, cozinha, chão.
 - **Teach and prove:** Labelled picture, choose-the-word, typed recall with article. One productive use: a home word recalled and typed with its article.
 - **Sources:** Field contents [I]; mesa as a plural example: Normas §11.1 [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101].
 
 ### `colors-vocab`
-- **Form:** About 12 words: branco, negro, vermello, azul, verde, amarelo, laranxa, rosa, gris, marrón, morado. Agreement as in `adjective-agreement`; azul plural azuis.
+- **Form:** Bands 1–2, topic words up to band 3 [V-doc: frequency/gl.md]: branco, negro, vermello, azul, verde, amarelo, laranxa, rosa, gris, marrón, morado. Agreement as in `adjective-agreement`; azul plural azuis.
 - **Use:** Clothes, objects, describing.
 - **Pitfalls:** Spanish speakers say rojo, blanco, amarillo (vermello, branco, amarelo) and azules for azuis. Portuguese speakers say preto, vermelho, amarelo, azuis.
 - **Teach and prove:** Colour swatches, choose-the-form with agreement, typed recall. One productive use: a colour word with correct agreement for a known noun.
 - **Sources:** azul, azuis: Normas §11.5 [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101]; field contents [I].
 
 ### `body-vocab`
-- **Form:** About 25 words, top 3,000: cabeza, ollo, orella, nariz, boca, dente, man (plural mans), brazo, perna, pé, costas.
+- **Form:** Bands 1–2, topic words up to band 3 [V-doc: frequency/gl.md]: cabeza, ollo, orella, nariz, boca, dente, man (plural mans), brazo, perna, pé, costas.
 - **Use:** Health and description; body parts take the article, not a possessive (A2 `health-vocab`).
 - **Pitfalls:** Spanish speakers: o nariz is masculine (la nariz); a man is feminine with plural mans (las manos); pé has an accent. Portuguese speakers write mão, olho. English speakers use the possessive with body parts.
 - **Teach and prove:** Picture labelling, choose-the-word, typed recall with article. One productive use: a body word with its article in a short description.
 - **Sources:** pé: Normas §2.7.1 [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101]; field and genders [I].
 
 ### `clothing-vocab`
-- **Form:** About 20 words, top 3,000: camisa, camiseta, pantalón, saia, vestido, zapatos, chaqueta, abrigo, calcetíns, gorro.
+- **Form:** Bands 1–2, topic words up to band 3 [V-doc: frequency/gl.md]: camisa, camiseta, pantalón, saia, vestido, zapatos, chaqueta, abrigo, calcetíns, gorro.
 - **Use:** Shopping and describing what someone wears.
 - **Pitfalls:** Spanish speakers say falda (saia), calcetines (calcetíns, -ns plural). Portuguese speakers say saia, which is shared.
 - **Teach and prove:** Picture flashcards, shop scene items, typed recall. One productive use: a clothing word with article and colour agreement.
 - **Sources:** zapatos: Normas §15.2 example [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101]; field contents [I].
 
 ### `weather-vocab`
-- **Form:** About 20 words: chuvia, chover (chove), orballo (fine drizzle), sol, vento, néboa, frío, calor, nubes, treboada; the many rain words are a cultural feature.
+- **Form:** Bands 1–2, topic words up to band 3 [V-doc: frequency/gl.md]: chuvia, chover (chove), orballo (fine drizzle), sol, vento, néboa, frío, calor, nubes, treboada; the many rain words are a cultural feature.
 - **Use:** Small talk, forecasts on TVG.
 - **Pitfalls:** Spanish speakers say lluvia, llover (chuvia, chover), niebla (néboa). Portuguese speakers write chuva, névoa.
 - **Teach and prove:** Weather icons, forecast listening, typed recall. One productive use: a weather phrase recalled for a pictured situation.
 - **Sources:** sol: Normas §11.5 [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101]; field contents and rain words [I].
 
 ### `places-town-vocab`
-- **Form:** About 30 words, top 2,000: rúa, praza, igrexa, mercado, tenda, farmacia, hospital, estación, parada, concello, praia, porto.
+- **Form:** Bands 1–2, topic words up to band 3 [V-doc: frequency/gl.md]: rúa, praza, igrexa, mercado, tenda, farmacia, hospital, estación, parada, concello, praia, porto.
 - **Use:** Finding your way; reading Galician and bilingual signs.
 - **Pitfalls:** Spanish speakers say calle (rúa), iglesia (igrexa), ayuntamiento (concello), playa (praia). Portuguese speakers write igreja, câmara.
 - **Teach and prove:** Map items, sign reading, typed recall. One productive use: a place word recalled with the right article in a directions scene.
 - **Sources:** Field contents [I]; concello: `docs/curriculum/gl.md` B1 table [V-doc].
 
 ### `directions-vocab`
-- **Form:** About 15 words and phrases: esquerda, dereita, recto or dereito, preto, lonxe, diante, detrás, enfronte, xirar, seguir, cruzar.
+- **Form:** Bands 1–2, topic words up to band 3 [V-doc: frequency/gl.md]: esquerda, dereita, recto or dereito, preto, lonxe, diante, detrás, enfronte, xirar, seguir, cruzar.
 - **Use:** Asking for and giving simple directions.
 - **Pitfalls:** Spanish speakers say izquierda, derecha, cerca, lejos. Portuguese speakers say perto, longe. Learners confuse dereita (right) with dereito (straight, right as in law).
 - **Teach and prove:** Map tasks, listen-and-follow, typed recall. One productive use: a direction phrase produced for a map route.
 - **Sources:** preto, lonxe, diante, detrás, en fronte: Normas §18.1 [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101]; the rest [I].
 
 ### `jobs-vocab`
-- **Form:** About 25 words, top 3,000, with feminine forms: mestre, mestra; médico, médica; camareiro, camareira; enfermeiro, enfermeira; avogado, avogada; dependente, dependenta; presidente, presidenta.
+- **Form:** Bands 1–2, topic words up to band 3 [V-doc: frequency/gl.md], with feminine forms: mestre, mestra; médico, médica; camareiro, camareira; enfermeiro, enfermeira; avogado, avogada; dependente, dependenta; presidente, presidenta.
 - **Use:** Saying what you do; no article after ser (`indefinite-articles`).
 - **Pitfalls:** Spanish speakers say -ero for -eiro (camarero) and maestro for mestre. Portuguese speakers write -eiro but advogado. Feminine forms in -enta (presidenta) are standard.
 - **Teach and prove:** Picture flashcards, choose masculine or feminine, typed recall. One productive use: a job word with correct gender after ser.
@@ -288,14 +288,14 @@ oversight. Frequency bands in vocabulary Forms follow `docs/curriculum/frequency
 - **Sources:** luns, martes, xoves, mércores (invariable plurals): Normas §11.3; xaneiro: §1.9; verán: §9.14; inverno: §1.6 [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101]; the other names and the lower-case rule [I].
 
 ### `common-adjectives`
-- **Form:** About 60 adjectives, top 1,500, in opposite pairs: bo/mao (fem. boa, má), grande/pequeno, novo/vello, longo/curto, alto/baixo, caro/barato, fácil/difícil, quente/frío.
+- **Form:** Bands 1–2 (the top 1,000 lemmas) [V-doc: frequency/gl.md], in opposite pairs: bo/mao (fem. boa, má), grande/pequeno, novo/vello, longo/curto, alto/baixo, caro/barato, fácil/difícil, quente/frío.
 - **Use:** Description at A1; comparatives at A2.
 - **Pitfalls:** Spanish speakers say bueno, malo, viejo, largo; Galician largo means wide and longo means long [I]. Portuguese speakers say bom, mau, velho. Plural of difícil is difíciles.
 - **Teach and prove:** Opposite pairs, choose-the-form, typed recall with agreement. One productive use: a correctly agreeing adjective recalled from a picture.
 - **Sources:** bo, malo or mao, grande, pequeno: Normas §13; mao/má: §12.2; difícil/difíciles: §11.5 [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101]; largo/longo [I].
 
 ### `common-verbs`
-- **Form:** About 80 verbs, top 1,000, as infinitive plus present: falar, comer, vivir, traballar, estudar, coñecer, levar, traer, chegar, saír, durmir, mercar, coller, deixar, gustar.
+- **Form:** Bands 1–2 (the top 1,000 lemmas) [V-doc: frequency/gl.md], as infinitive plus present: falar, comer, vivir, traballar, estudar, coñecer, levar, traer, chegar, saír, durmir, mercar, coller, deixar, gustar.
 - **Use:** The verbs of every A1 scene.
 - **Pitfalls:** Spanish speakers say hablar, comprar, dormir, coger (Galician falar, mercar, durmir, coller). Portuguese speakers say dormir, comprar, conhecer.
 - **Teach and prove:** Flashcards with present forms, choose-the-form, typed recall. One productive use: a verb recalled and conjugated in the present.
@@ -327,7 +327,7 @@ oversight. Frequency bands in vocabulary Forms follow `docs/curriculum/frequency
 - **Use:** Reading aloud and spelling dictation.
 - **Pitfalls:** Spanish speakers write j and y in native words (*jamón, *yo); Portuguese speakers write lh, nh, ç. English speakers pronounce h and distinguish b and v.
 - **Teach and prove:** Read-aloud, dictation, spelling choose-the-form. Pronunciation is excluded from level-up; spelling slips are shown with the RAG form.
-- **Sources:** Normas §1.1, §1.3–§1.9 (b and v, g, h, ll and ñ, implosive n and m, nh, r and rr, x) [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101]; the j, k, w, y statement [V-doc: `docs/languages/gl.md` §1, tagged I there].
+- **Sources:** Normas §1.1, §1.3–§1.9 (b and v, g, h, ll and ñ, implosive n and m, nh, r and rr, x) [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101]; the j, k, w, y statement [V-doc: `docs/languages/gl.md` §1, tagged I there]; learner errors by native language [I].
 
 ### `theta-and-seseo`
 - **Form:** Standard z and c before e, i are /θ/ (th). In seseo areas (western dialects: S1, p. 119 [V-doc: phonology/gl.md §Varieties, S1 read 2026-12-09]) they are /s/.
@@ -341,7 +341,7 @@ oversight. Frequency bands in vocabulary Forms follow `docs/curriculum/frequency
 - **Use:** Reading stress correctly and writing typed answers.
 - **Pitfalls:** Spanish speakers accent monosyllables and diphthong-final words by Spanish rules and write papéis or papéles; they miss é (is). Portuguese speakers use circumflex and grave accents (ê, à) that Galician does not have.
 - **Teach and prove:** Stress-marking items, choose the accented form, dictation; missing accents get a gentle prompt in typed answers. Pronunciation is excluded from level-up.
-- **Sources:** Normas §2.1–§2.5 (accent rules) and §2.7.1 (diacritic accents) [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101]; grading policy [V-doc: `docs/languages/gl.md` §1].
+- **Sources:** Normas §2.1–§2.5 (accent rules) and §2.7.1 (diacritic accents) [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101]; grading policy [V-doc: `docs/languages/gl.md` §1]; learner errors by native language [I].
 
 ### `alphabet-and-spelling-aloud`
 - **Form:** The letter names (a, be, ce, de, e, efe, gue, hache, i, ele, eme, ene, eñe, o, pe, que, erre, ese, te, u, uve, xe, zeta) and the symbols arroba, punto, guión, barra.
@@ -390,7 +390,7 @@ oversight. Frequency bands in vocabulary Forms follow `docs/curriculum/frequency
 - **Use:** Passing a time, price or place from a sign or a person to someone else.
 - **Pitfalls:** Learners copy the whole notice instead of the key fact; Spanish speakers say dice que (di que).
 - **Teach and prove:** Read a sign, then type or say the key fact for another person. One productive use: one fact relayed correctly in Galician.
-- **Sources:** CEFR shared id [V-doc: `can-do.md` §2]; di as the third person of dicir: Normas §17.3.5 [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101].
+- **Sources:** CEFR shared id [V-doc: `can-do.md` §2]; di as the third person of dicir: Normas §17.3.5 [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101]; learner errors by native language [I].
 
 ### `greetings-politeness`
 - **Form:** ola, bos días, boas tardes, boas noites, grazas, moitas grazas, de nada, por favor, desculpe, perdón, ata logo, ata mañá, adeus.
@@ -420,7 +420,7 @@ oversight. Frequency bands in vocabulary Forms follow `docs/curriculum/frequency
 - **Use:** The commonest past forms in narration.
 - **Pitfalls:** Spanish speakers use tuve, hice, dije, pude, supe, quise, traje, puse (Galician tiven, fixen, dixen, puiden, souben, quixen, trouxen, puxen). vin is both I saw and I came; context decides. Portuguese speakers say tive, fiz, disse, pude, soube, quis, trouxe, pus, vi, vim.
 - **Teach and prove:** Stem cards, choose-the-form, typed fill-blank, story retelling. One productive use: a correct irregular preterite produced in context.
-- **Sources:** Normas §17.3.4–§17.3.28 (irregular paradigms of dar, dicir, estar, facer, haber, ir, poder, poñer, querer, saber, ser, ter, traer, ver, vir) [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101].
+- **Sources:** Normas §17.3.4–§17.3.28 (irregular paradigms of dar, dicir, estar, facer, haber, ir, poder, poñer, querer, saber, ser, ter, traer, ver, vir) [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101]; learner errors by native language [I].
 
 ### `past-without-perfect`
 - **Form:** No new forms: the simple preterite. ter plus participle (with the participle agreeing with the object [I]) is not a past perfect but expresses a repeated or accumulated action. Participles: -ado for -ar verbs, -ido for -er and -ir verbs, agreeing in gender and number in ter plus participle and in the ser passive (`passive-and-impersonal-se`, B1); irregular feito (facer), dito (dicir), visto (ver), posto (pór), escrito (escribir), aberto (abrir), vido (vir) [I, to check against the Normas §17.3 paradigms before items grade them].
@@ -525,14 +525,14 @@ oversight. Frequency bands in vocabulary Forms follow `docs/curriculum/frequency
 - **Use:** Combining two clauses; describing people and places. After que the pronoun goes before the verb (`proclisis-triggers`).
 - **Pitfalls:** English speakers omit the relative (Galician never does). Spanish speakers write donde. Learners keep the pronoun after the verb after que. Hindi speakers use the correlative pattern (jo … vo) and may add a demonstrative or resumptive pronoun in the main clause [I]. French speakers transfer que well and need only learn that Galician que also covers the French qui [I].
 - **Teach and prove:** Combine two sentences, choose que or onde, typed fill-blank. One productive use: a relative clause with que or onde correctly formed.
-- **Sources:** Normas §15.5 (que as relative) and §20.9 (onde) [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101].
+- **Sources:** Normas §15.5 (que as relative) and §20.9 (onde) [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101]; learner errors by native language [I].
 
 ### `adverbs-mente`
 - **Form:** Feminine singular adjective plus -mente (rapidamente, facilmente); never accented, because they are paroxytones ending in a vowel; when coordinated, only the last carries -mente and the first keeps its accent.
 - **Use:** Manner and attitude.
 - **Pitfalls:** Spanish speakers keep the adjective's accent (*fácilmente, *rápidamente). Portuguese speakers transfer well. English speakers form from the masculine.
 - **Teach and prove:** Transform adjective to adverb, typed spelling items (accent-free). One productive use: a correctly spelt -mente adverb in context.
-- **Sources:** Normas §2.7.3 (no accent on -mente adverbs; coordination) [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101].
+- **Sources:** Normas §2.7.3 (no accent on -mente adverbs; coordination) [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101]; learner errors by native language [I].
 
 ### `future-simple`
 - **Form:** Infinitive plus -ei, -ás, -á, -emos, -edes, -án (andarei, andarás); irregular stems: direi (dicir), farei (facer); others regular on the infinitive (terei, virei, poderei, quererei, saberei).
@@ -552,7 +552,7 @@ oversight. Frequency bands in vocabulary Forms follow `docs/curriculum/frequency
 - **Form:** o or a before a first name in everyday speech (o Xan, a Uxía); contracts with prepositions (co Xan, da Uxía).
 - **Use:** Natural and neutral in speech across Galicia; not used in formal writing, news, or direct address.
 - **Pitfalls:** Spanish speakers associate it with rural or vulgar speech in Spanish and avoid it or mock it; Portuguese speakers know it (European Portuguese uses it). English, Chinese and Hindi speakers find it odd.
-- **Teach and prove:** Recognition in clips; production in casual-speech scenes only, never graded wrong if left out. Recognition only for grading purposes; one productive use in a casual scene counts but is not required.
+- **Teach and prove:** Recognition in clips; production in casual-speech scenes only, never graded wrong if left out. Recognition only (map, review 2026-12-09): production in casual scenes is accepted but never required or counted.
 - **Sources:** Map policy `docs/curriculum/gl.md` header and A2 placement [V-doc]; usage and register [I].
 
 ### `quantifiers`
@@ -563,56 +563,56 @@ oversight. Frequency bands in vocabulary Forms follow `docs/curriculum/frequency
 - **Sources:** Normas §15.4.1 (quantifier forms, including abondo, cada, varios) [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101]; usage [I].
 
 ### `shopping-money-vocab`
-- **Form:** About 40 words, top 3,000: tenda, mercado, prezo, euro, céntimo, tarxeta, diñeiro, cambio, recibo, oferta, caro, barato, mercar, pagar, custar.
+- **Form:** Band 3, topic words up to band 4 [V-doc: frequency/gl.md]: tenda, mercado, prezo, euro, céntimo, tarxeta, diñeiro, cambio, recibo, oferta, caro, barato, mercar, pagar, custar.
 - **Use:** Shops, markets, paying.
 - **Pitfalls:** Spanish speakers say comprar (mercar is the common Galician verb; comprar also exists [I]), dinero, tarjeta. Portuguese speakers say dinheiro, cartão.
 - **Teach and prove:** Shop scene, prices listening, typed recall. One productive use: a shopping word used correctly in a transaction scene.
 - **Sources:** CEFR shared id [V-doc: `can-do.md` §2]; field contents [I].
 
 ### `travel-transport-vocab`
-- **Form:** About 40 words, top 3,000: tren, autobús, estación, billete, andén, saída, chegada, viaxe (feminine), peregrino, albergue, Camiño.
+- **Form:** Band 3, topic words up to band 4 [V-doc: frequency/gl.md]: tren, autobús, estación, billete, andén, saída, chegada, viaxe (feminine), peregrino, albergue, Camiño.
 - **Use:** Travel, timetables, announcements, the Camino.
 - **Pitfalls:** Spanish speakers say el viaje (a viaxe), llegada (chegada), salida (saída). Portuguese speakers say comboio or trem, a viagem.
 - **Teach and prove:** Announcement listening, ticket scene, typed recall. One productive use: a travel word correctly used in a ticket or timetable scene.
 - **Sources:** autobús: Normas §2.6 [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101]; viaxe ending: §9.13 [V, same]; field and gender [I].
 
 ### `health-vocab`
-- **Form:** About 35 words, top 4,000: doer (dóeme, dóenme plus article plus body part), febre, tose, catarro, constipado, farmacia, centro de saúde, receita, médico.
+- **Form:** Band 3, topic words up to band 4 [V-doc: frequency/gl.md]: doer (dóeme, dóenme plus article plus body part), febre, tose, catarro, constipado, farmacia, centro de saúde, receita, médico.
 - **Use:** Describing symptoms, at the pharmacy or health centre; body part with the article and dóeme.
 - **Pitfalls:** Spanish speakers say salud (saúde), receta. English speakers: constipado means having a cold [I]. Learners use a possessive with the body part.
 - **Teach and prove:** Symptom matching, pharmacy scene, Say-it. One productive use: a symptom described with doer and the article.
 - **Sources:** CEFR shared id [V-doc: `can-do.md` §2]; field contents [I].
 
 ### `daily-routine-vocab`
-- **Form:** About 30 items: espertar, erguerse, ducharse, almorzar, xantar, cear, traballar, deitarse; pola mañá, pola tarde, pola noite.
+- **Form:** Band 3, topic words up to band 4 [V-doc: frequency/gl.md]: espertar, erguerse, ducharse, almorzar, xantar, cear, traballar, deitarse; pola mañá, pola tarde, pola noite.
 - **Use:** Describing a day, habits.
 - **Pitfalls:** Spanish speakers say despertarse, levantarse, por la mañana (pola mañá). almorzar is to have breakfast [I].
 - **Teach and prove:** Timeline ordering, typed recall, Say-it about your day. One productive use: a routine verb correctly conjugated with pronoun placement.
 - **Sources:** CEFR shared id [V-doc: `can-do.md` §2]; field contents [I].
 
 ### `leisure-sports-vocab`
-- **Form:** About 40 words: xogar, fútbol, praia, festa, romaría, concerto, ler, camiñar, nadar, saír.
+- **Form:** Band 3, topic words up to band 4 [V-doc: frequency/gl.md]: xogar, fútbol, praia, festa, romaría, concerto, ler, camiñar, nadar, saír.
 - **Use:** Free time, festivals, going out.
 - **Pitfalls:** Spanish speakers say jugar, fiesta, romería. Learners use tocar and xogar like Spanish (tocar an instrument, xogar a game is the same split [I]).
 - **Teach and prove:** Picture flashcards, Say-it about hobbies. One productive use: a leisure word used with gustar or ir.
 - **Sources:** CEFR shared id [V-doc: `can-do.md` §2]; field contents [I].
 
 ### `describing-people`
-- **Form:** About 40 adjectives and nouns: alto, baixo, delgado, gordo, loiro, moreno, rapaz, rapaza, simpático, intelixente, tímido, traballador.
+- **Form:** Band 3, topic words up to band 4 [V-doc: frequency/gl.md]: alto, baixo, delgado, gordo, loiro, moreno, rapaz, rapaza, simpático, intelixente, tímido, traballador.
 - **Use:** Describing appearance and character with ser and ter.
 - **Pitfalls:** Spanish speakers say chico for rapaz, inteligente (intelixente). Brazilian Portuguese speakers know rapaz but may avoid rapariga, which is vulgar in Brazil and neutral (girl) in Galician [I].
 - **Teach and prove:** Describe a picture, choose-the-adjective, typed recall with agreement. One productive use: a description with two correctly agreeing adjectives.
 - **Sources:** CEFR shared id [V-doc: `can-do.md` §2]; field contents and rapariga [I].
 
 ### `feelings-vocab`
-- **Form:** About 30 words: contento, ledo, triste, canso, preocupado, nervioso, enfadado, medo, morriña, saudade.
+- **Form:** Band 3, topic words up to band 4 [V-doc: frequency/gl.md]: contento, ledo, triste, canso, preocupado, nervioso, enfadado, medo, morriña, saudade.
 - **Use:** Moods with estar; morriña as longing for home.
 - **Pitfalls:** Spanish speakers say cansado, alegre is shared; ledo (happy) is unfamiliar. English speakers use ser for moods.
 - **Teach and prove:** Emotion faces, choose-the-word, Say-it. One productive use: a feeling expressed with estar and correct agreement.
 - **Sources:** CEFR shared id [V-doc: `can-do.md` §2]; morriña [V-doc: `docs/curriculum/gl.md` A2 table]; field contents [I].
 
 ### `nature-and-animals-vocab`
-- **Form:** About 40 words: mar, ría, río, monte, praia, árbore (feminine), flor, can, gato, vaca, galiña, paxaro, peixe.
+- **Form:** Band 3, topic words up to band 4 [V-doc: frequency/gl.md]: mar, ría, río, monte, praia, árbore (feminine), flor, can, gato, vaca, galiña, paxaro, peixe.
 - **Use:** Landscape, the coast, animals.
 - **Pitfalls:** Spanish speakers say el árbol (a árbore), perro (can), pájaro (paxaro). Portuguese speakers say cão, pássaro.
 - **Teach and prove:** Picture flashcards, typed recall with article. One productive use: a nature word recalled with the right article.
@@ -630,14 +630,14 @@ oversight. Frequency bands in vocabulary Forms follow `docs/curriculum/frequency
 - **Use:** Listening to natural speech; the norm recommends the lo/la pronunciation even when not written.
 - **Pitfalls:** All learners fail to segment the merged forms; Spanish speakers pronounce every vowel separately.
 - **Teach and prove:** Listening (how many words?), dictation from clips, imitation. Pronunciation is excluded from level-up.
-- **Sources:** Normas §10.6 (vowel encounters and elision), §14.1.1 (recommended pronunciation of the article after -r, -s) and §16.1 (vinte e fusion) [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101].
+- **Sources:** Normas §10.6 (vowel encounters and elision), §14.1.1 (recommended pronunciation of the article after -r, -s) and §16.1 (vinte e fusion) [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101]; learner errors by native language [I].
 
 ### `everyday-connectors`
 - **Form:** e, pero, mais, ou, porque, logo, despois, entón, así que; also tamén.
 - **Use:** Linking simple sentences in speech and short texts.
 - **Pitfalls:** Spanish speakers say y, o is shared, después, entonces, pues. mais without accent is but, máis with accent is more. Portuguese speakers say mas, depois, então.
 - **Teach and prove:** Join two sentences, choose the connector, typed short texts. One productive use: two clauses correctly joined with a connector.
-- **Sources:** Normas §2.7.1 (mais against máis), §20.6–§20.7 (porque, logo, entón, así que), §18.2 (despois, logo, entón) [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101].
+- **Sources:** Normas §2.7.1 (mais against máis), §20.6–§20.7 (porque, logo, entón, así que), §18.2 (despois, logo, entón) [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101]; learner errors by native language [I].
 
 ### `invitations-and-arrangements`
 - **Form:** queres plus infinitive, imos plus infinitive, apetéceche, vale is heard (contact form), de acordo, quedamos ás plus time, onde quedamos.
@@ -679,7 +679,7 @@ oversight. Frequency bands in vocabulary Forms follow `docs/curriculum/frequency
 - **Use:** Polite requests to strangers and in service. At A2 podería and gustaríame are taught as fixed chunks, before the conditional (`conditional`, B1).
 - **Pitfalls:** English speakers overuse por favor and translate could you literally. Spanish speakers say me gustaría (gustaríame), podría (podería).
 - **Teach and prove:** Transform direct to polite, scene target. One productive use: a request with podería, gustaríame or quería.
-- **Sources:** CEFR shared id [V-doc: `can-do.md` §2]; conditional of poder: Normas §17.3.15 (podería) [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101].
+- **Sources:** CEFR shared id [V-doc: `can-do.md` §2]; conditional of poder: Normas §17.3.15 (podería) [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101]; learner errors by native language [I].
 
 ### `informal-messages`
 - **Form:** Short messages with ola, que tal, bicos, apertas, ata logo; common chat abbreviations (q for que, xq or pq for porque [I, to be checked against real chat samples]).
@@ -716,14 +716,14 @@ oversight. Frequency bands in vocabulary Forms follow `docs/curriculum/frequency
 - **Use:** Politeness (podería, gustaríame), advice (deberías), hypotheticals (`if-clauses`), future in the past (reported speech).
 - **Pitfalls:** Spanish speakers accent -íamos, -íais and use Spanish irregular stems (*podría, *tendría, *querría, *sabría, *vendría). Portuguese speakers write poderia, teria. English speakers use would with an infinitive.
 - **Teach and prove:** Transform requests to polite form, choose-the-form, typed fill-blank. One productive use: a correct conditional form of a verb that is irregular in Spanish but regular in Galician.
-- **Sources:** Normas §17.1 (pospretérito) and §17.3 (diría, faría, podería, querería, sabería, tería, viría) [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101].
+- **Sources:** Normas §17.1 (pospretérito) and §17.3 (diría, faría, podería, querería, sabería, tería, viría) [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101]; learner errors by native language [I].
 
 ### `imperfect-subjunctive`
 - **Form:** Third person plural preterite stem plus -se: andase, andases, andase, andásemos, andásedes, andasen; varrese; partise; fose (ser and ir), tivese, estivese, fixese, dixese, puidese, quixese, soubese, viñese, dese, houbese. Only the -se form exists; the -ra form is the indicative pluperfect (`pluperfect-simple`).
 - **Use:** Unreal conditions with se (`if-clauses`), past wishes and requests (quería que), como se.
 - **Pitfalls:** Spanish speakers use the -ra form (*tivera for tivese), which in Galician means had had: the single most misleading Spanish transfer at B1. Portuguese speakers write tivesse with double s. English speakers use the simple past.
 - **Teach and prove:** Choose -se or -ra in context, typed fill-blank, transform from present to past wish. One productive use: a correct -se form in an unreal condition or past wish.
-- **Sources:** Normas §17.1 (pretérito de subxuntivo in -se; antepretérito in -ra) and §17.3 (irregular forms) [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101].
+- **Sources:** Normas §17.1 (pretérito de subxuntivo in -se; antepretérito in -ra) and §17.3 (irregular forms) [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101]; learner errors by native language [I].
 
 ### `if-clauses`
 - **Form:** se plus present indicative plus present, future or imperative (real); se plus imperfect subjunctive plus conditional (unreal present or future). se is also the pronoun; context separates them. The norm lists many other conditional conjunctions (a non ser que, sempre que, con tal de que) [V].
@@ -751,7 +751,7 @@ oversight. Frequency bands in vocabulary Forms follow `docs/curriculum/frequency
 - **Use:** Answering with both objects replaced (I give it to you); very frequent in speech.
 - **Pitfalls:** Spanish speakers use se lo for llo and put the pair before the verb. Portuguese speakers know mo, to, lho (lho against Galician llo). English speakers keep a preposition (to him).
 - **Teach and prove:** Build-the-contraction tiles, transform (replace both nouns), typed fill-blank with placement. One productive use: a correct fused pronoun in the right position.
-- **Sources:** Normas §15.1.2 (table of dative plus accusative combinations) and §2.7.1 (cha/chá, ma/má) [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101].
+- **Sources:** Normas §15.1.2 (table of dative plus accusative combinations) and §2.7.1 (cha/chá, ma/má) [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101]; learner errors by native language [I].
 
 ### `haber-de-future`
 - **Form:** haber present (hei, has, ha, habemos, habedes, han) plus de plus infinitive.
@@ -793,7 +793,7 @@ oversight. Frequency bands in vocabulary Forms follow `docs/curriculum/frequency
 - **Use:** Relative clauses with prepositions, and headless relatives (o que = what).
 - **Pitfalls:** English speakers strand the preposition at the end. Spanish speakers write el que, la cual, cuyo. Learners forget the contraction (de o que for do que).
 - **Teach and prove:** Combine sentences with a preposition, choose the relative, typed fill-blank. One productive use: a preposition plus relative correctly contracted.
-- **Sources:** Normas §15.5 (que, quen, cal and cales, canto, cuxo) and §14.1.2.1 (contractions) [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101].
+- **Sources:** Normas §15.5 (que, quen, cal and cales, canto, cuxo) and §14.1.2.1 (contractions) [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101]; learner errors by native language [I].
 
 ### `verbs-with-prepositions`
 - **Form:** Verbs with a fixed preposition: acordarse de, esquecerse de, pensar en, confiar en, casar con, soñar con, aprender a, comezar a, axudar a, depender de; the preposition contracts with a following article (penso no, acórdome da).
@@ -803,28 +803,28 @@ oversight. Frequency bands in vocabulary Forms follow `docs/curriculum/frequency
 - **Sources:** Álvarez and Xove, *Gramática*, chapter on verb complements [I]; contractions: Normas §14.1.2.1 [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101].
 
 ### `work-and-study-vocab`
-- **Form:** About 60 words, top 5,000: traballo, emprego, contrato, salario or soldo, xefe, compañeiro, entrevista, curso, materia, exame, universidade, instituto, colexio.
+- **Form:** Band 4, topic words up to band 5 [V-doc: frequency/gl.md]: traballo, emprego, contrato, salario or soldo, xefe, compañeiro, entrevista, curso, materia, exame, universidade, instituto, colexio.
 - **Use:** Jobs, interviews, studies, the education system in Galicia.
 - **Pitfalls:** Spanish speakers say trabajo, empleo, examen (exame, plural exames). Portuguese speakers say emprego, exame (shared).
 - **Teach and prove:** Scene targets (an interview, talking about studies), typed recall. One productive use: a work or study word used correctly in a scene.
 - **Sources:** exame: Normas §9.13 [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101]; CEFR shared id [V-doc: `can-do.md` §2]; field contents [I].
 
 ### `technology-internet-vocab`
-- **Form:** About 40 words: móbil, ordenador, rede, wifi, aplicación, contrasinal, correo electrónico, ligazón, descargar, arquivo, pantalla.
+- **Form:** Band 4, topic words up to band 5 [V-doc: frequency/gl.md]: móbil, ordenador, rede, wifi, aplicación, contrasinal, correo electrónico, ligazón, descargar, arquivo, pantalla.
 - **Use:** Devices, apps, problems with technology; Galician terms appear in interfaces.
 - **Pitfalls:** Spanish speakers say contraseña, enlace (ligazón), archivo. Spelling: móbil carries an accent (paroxytone ending in -l).
 - **Teach and prove:** Interface reading, typed recall. One productive use: a technology word used correctly in a problem-reporting scene.
 - **Sources:** móbil: Normas §2.3 [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101]; CEFR shared id [V-doc: `can-do.md` §2]; field contents [I].
 
 ### `housing-vocab`
-- **Form:** About 40 words: piso, aluguer, alugar, fianza, contrato, veciño, casa de aldea, reforma, avaría, fontaneiro, calefacción.
+- **Form:** Band 4, topic words up to band 5 [V-doc: frequency/gl.md]: piso, aluguer, alugar, fianza, contrato, veciño, casa de aldea, reforma, avaría, fontaneiro, calefacción.
 - **Use:** Renting, describing a home, reporting repairs.
 - **Pitfalls:** Spanish speakers say alquiler (aluguer), vecino (veciño). Portuguese speakers say aluguel or arrendamento.
 - **Teach and prove:** Flat-hunting scene, typed recall. One productive use: a housing word used correctly in a rental or repair scene.
 - **Sources:** CEFR shared id [V-doc: `can-do.md` §2]; field contents [I].
 
 ### `everyday-admin-vocab`
-- **Form:** About 40 words: concello, Xunta, formulario or impreso, solicitude, cita previa, empadroamento, banco, conta, sinatura, DNI.
+- **Form:** Band 4, topic words up to band 5 [V-doc: frequency/gl.md]: concello, Xunta, formulario or impreso, solicitude, cita previa, empadroamento, banco, conta, sinatura, DNI.
 - **Use:** Forms, banks, appointments, local administration.
 - **Pitfalls:** Spanish speakers say ayuntamiento, solicitud, firma (sinatura), empadronamiento. English speakers expect one surname.
 - **Teach and prove:** Form-filling tasks, reading official notices. One productive use: a correctly completed form or admin request.
@@ -856,7 +856,7 @@ oversight. Frequency bands in vocabulary Forms follow `docs/curriculum/frequency
 - **Use:** Recognition in context; context almost always disambiguates.
 - **Pitfalls:** Spanish speakers do not hear the difference; Portuguese and French speakers hear it but map it to their own vowels.
 - **Teach and prove:** Listening discrimination (which word?), reading the diacritic. Feedback only, never scored; pronunciation is excluded from level-up.
-- **Sources:** Normas §2.7.1 (diacritic list: óso/oso, póla/pola, bóla/bola, présa/presa) and §17.2.5.1 (cóme/come) [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101].
+- **Sources:** Normas §2.7.1 (diacritic list: óso/oso, póla/pola, bóla/bola, présa/presa) and §17.2.5.1 (cóme/come) [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101]; learner errors by native language [I].
 
 ### `gheada-awareness`
 - **Form:** Chiefly in the western half of the Galician-speaking area (S1, pp. 119–120 [V-doc: phonology/gl.md §Varieties, S1 read 2026-12-09]), g (before a, o, u and in gu) is pronounced as a voiceless fricative similar to h or the Spanish j sound, instead of a stop or approximant [I].
@@ -877,14 +877,14 @@ oversight. Frequency bands in vocabulary Forms follow `docs/curriculum/frequency
 - **Use:** Understanding natural speech; producing a few common ones.
 - **Pitfalls:** Learners translate Spanish or English idioms word for word; Spanish speakers assume the Spanish idiom exists in Galician.
 - **Teach and prove:** Clip-based recognition, choose-the-meaning, then a scene where the idiom fits. One productive use: an attested idiom used appropriately.
-- **Sources:** CEFR shared id [V-doc: `can-do.md` §2]; idiom list to be built from the clip pool with [V-att] tags at authoring time [I]. Interim (review 2026-12-09): until the pool exists, idioms may be quoted only from one citable source chosen by the owner after its licence is read (candidates [I]: RAG dictionary phraseology entries, Galician Wiktionary, Galician Wikiquote); minimum seed 30 idioms at B1, each tagged [V-att: source, entry]. The concept is pending until that source is chosen (map §6, item 11).
+- **Sources:** CEFR shared id [V-doc: `can-do.md` §2]; idiom list to be built from the clip pool with [V-att] tags at authoring time [I]. Interim (review 2026-12-09): until the pool exists, idioms may be quoted only from one citable source chosen by the owner after its licence is read (candidates [I]: RAG dictionary phraseology entries, Galician Wiktionary, Galician Wikiquote); minimum seed 30 idioms at B1, each tagged [V-att: source, entry]. Items for this concept wait for that source (map §6, item 11).
 
 ### `sequencing-a-story`
 - **Form:** primeiro, despois, logo, entón, ao final, de súpeto, mentres; preterite for events, imperfect for background, pluperfect for earlier events.
 - **Use:** Telling what happened in order.
 - **Pitfalls:** Spanish speakers say después, de repente (also Galician), al final (ao final). English speakers overuse then (entón).
 - **Teach and prove:** Order events, retell a clip, typed short narrative. One productive use: a three-event story with correct connectors and tenses.
-- **Sources:** CEFR shared id [V-doc: `can-do.md` §2]; despois, logo, entón, de súpeto, de repente: Normas §18.2, §18.4 [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101].
+- **Sources:** CEFR shared id [V-doc: `can-do.md` §2]; despois, logo, entón, de súpeto, de repente: Normas §18.2, §18.4 [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101]; learner errors by native language [I].
 
 ### `expressing-opinion`
 - **Form:** creo que, penso que, paréceme que, para min, na miña opinión; non creo que and non penso que plus subjunctive.
@@ -898,7 +898,7 @@ oversight. Frequency bands in vocabulary Forms follow `docs/curriculum/frequency
 - **Use:** Explaining reasons and results.
 - **Pitfalls:** Spanish speakers say ya que, por eso, por lo tanto (polo tanto). Learners confuse xa que (since) with xa que logo (so).
 - **Teach and prove:** Join cause and effect, choose the connector. One productive use: a cause or consequence correctly linked.
-- **Sources:** Normas §20.6 (causal: como, pois, porque, dado que, xa que) and §20.7 (consecutive: polo tanto, así que, de xeito que, xa que logo) [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101].
+- **Sources:** Normas §20.6 (causal: como, pois, porque, dado que, xa que) and §20.7 (consecutive: polo tanto, así que, de xeito que, xa que logo) [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101]; learner errors by native language [I].
 
 ### `complaints-and-problems`
 - **Form:** hai un problema con, non funciona, queixarse de, sería posible, desculpe pero; conditional for politeness.
@@ -1029,35 +1029,35 @@ oversight. Frequency bands in vocabulary Forms follow `docs/curriculum/frequency
 - **Sources:** GLG Gramática, focus and topic structures [I]; map B2 table [V-doc map].
 
 ### `news-and-media-vocab`
-- **Form:** About 120 lemmas in the B2 band (about 3,000–5,000 cumulative, map §3): *xornal*, *xornalista*, *noticia*, *titular*, *reportaxe* (f.), *entrevista*, *informativo*, *cadea*, *emisión*, *rolda de prensa*, *enquisa* [I]. Media names as recognition: TVG, Radio Galega, G24 [V-doc brief §3.2].
+- **Form:** Band 5, topic words up to band 6 [V-doc: frequency/gl.md]: *xornal*, *xornalista*, *noticia*, *titular*, *reportaxe* (f.), *entrevista*, *informativo*, *cadea*, *emisión*, *rolda de prensa*, *enquisa* [I]. Media names as recognition: TVG, Radio Galega, G24 [V-doc brief §3.2].
 - **Use:** Following TV and radio news and reading Galician outlets; production in summaries and opinion answers [I].
 - **Pitfalls:** Spanish speakers use *periódico*, *reportaje* (m.) and *encuesta*; Galician prefers *xornal*, *a reportaxe*, *enquisa* [I]. Portuguese speakers spell *jornal*, *notícia* [I]. English *journal* is a false friend for *xornal* (newspaper) [I].
 - **Teach and prove:** Match word to definition; typed fill-blank in a headline gap; Say-it summary of a clip. One productive use = the word used correctly (gender included) in a typed or spoken answer.
 - **Sources:** Map §3 bands [V-doc map]; brief §3.2–3.3 [V-doc brief]; RAG dictionary for forms [I].
 
 ### `society-politics-vocab`
-- **Form:** About 120 lemmas: *Xunta*, *Parlamento*, *concello*, *deputación*, *alcalde*/*alcaldesa*, *goberno*, *eleccións*, *votación*, *lei*, *veciñanza*, *partido*, *sindicato*, *folga* [I]. Spanish-level institutions named in Galician (*Congreso*, *Goberno central*) [I].
+- **Form:** Band 5, topic words up to band 6 [V-doc: frequency/gl.md]: *Xunta*, *Parlamento*, *concello*, *deputación*, *alcalde*/*alcaldesa*, *goberno*, *eleccións*, *votación*, *lei*, *veciñanza*, *partido*, *sindicato*, *folga* [I]. Spanish-level institutions named in Galician (*Congreso*, *Goberno central*) [I].
 - **Use:** Reading and listening to public debate; presented neutrally, with political topics never auto-published [V-doc brief §6].
 - **Pitfalls:** Spanish speakers use *ayuntamiento*, *huelga*, *elecciones*; Galician *concello*, *folga*, *eleccións* [I]. English speakers confuse *concello* (municipality and its council) with a single council meeting [I]. Brazilian Portuguese *prefeito* does not map to *alcalde* by form [I].
 - **Teach and prove:** Match institutions to roles; typed fill-blank in a news sentence frame; relay task from a clip. One productive use = correct use of the term in a summary or opinion answer.
 - **Sources:** Brief §6 sensitivity notes [V-doc brief]; RAG dictionary [I].
 
 ### `business-and-economy-vocab`
-- **Form:** About 120 lemmas: *empresa*, *traballador*, *soldo*, *salario*, *paro*, *contrato*, *factura*, *cooperativa*, and Galicia's sectors: *pesca*, *lonxa*, *marisqueo*, *conserveira*, *gandería*, *estaleiro*, *téxtil* [I].
+- **Form:** Band 5, topic words up to band 6 [V-doc: frequency/gl.md]: *empresa*, *traballador*, *soldo*, *salario*, *paro*, *contrato*, *factura*, *cooperativa*, and Galicia's sectors: *pesca*, *lonxa*, *marisqueo*, *conserveira*, *gandería*, *estaleiro*, *téxtil* [I].
 - **Use:** News about the economy and work; professional emails (`professional-writing-register`) [I].
 - **Pitfalls:** Spanish speakers use *trabajador*, *sueldo*, *astillero* spellings; Galician uses *x*, *ll*, *ñ* spellings and its own words (*estaleiro*) [I]. Portuguese speakers write *empresa* correctly but *trabalhador* with *lh* [I]. English *factory* / *fábrica* is fine, but *a factura* is the bill (invoice) [I].
 - **Teach and prove:** Word-to-picture or definition match; typed fill-blank; Say-it about a job. One productive use = the word used correctly in context.
 - **Sources:** Map B2 description [V-doc map]; RAG dictionary [I].
 
 ### `science-environment-vocab`
-- **Form:** About 120 lemmas: *clima*, *cambio climático*, *contaminación*, *incendio*, *lume*, *monte*, *eucalipto*, *ría*, *marea*, *seca*, *enerxía eólica*, *aeroxerador*, *residuos* [I].
+- **Form:** Band 5, topic words up to band 6 [V-doc: frequency/gl.md]: *clima*, *cambio climático*, *contaminación*, *incendio*, *lume*, *monte*, *eucalipto*, *ría*, *marea*, *seca*, *enerxía eólica*, *aeroxerador*, *residuos* [I].
 - **Use:** News about forest fires, the sea and energy, which are frequent Galician news topics [I].
 - **Pitfalls:** *monte* in Galicia usually means hill or common woodland, not mountain only [I]. Spanish speakers write *energía*, *fuego*; Galician *enerxía*, *lume* [I]. *ría* is a specific coastal landform, not a river [I].
 - **Teach and prove:** Definition match, typed fill-blank, short Say-it about weather or a fire report. One productive use = correct use in a summary.
 - **Sources:** Map B2 description [V-doc map]; RAG dictionary [I].
 
 ### `arts-culture-vocab`
-- **Form:** About 100 lemmas: *literatura*, *poesía*, *novela*, *banda deseñada*, *gaita*, *pandeireta*, *festa*, *romaría*, *concerto*, *curtametraxe* (f.), *escritor*, *Día das Letras Galegas* [V-doc romance.md §6.1 for the day; I otherwise].
+- **Form:** Band 5, topic words up to band 6 [V-doc: frequency/gl.md]: *literatura*, *poesía*, *novela*, *banda deseñada*, *gaita*, *pandeireta*, *festa*, *romaría*, *concerto*, *curtametraxe* (f.), *escritor*, *Día das Letras Galegas* [V-doc romance.md §6.1 for the day; I otherwise].
 - **Use:** Talking about books, music and festivals; reading culture pages [I].
 - **Pitfalls:** Spanish speakers say *cómic* and *cortometraje* (m.); Galician *banda deseñada* and *a curtametraxe* [I]. Portuguese speakers write *banda desenhada* [I]. *romaría* is a local religious-festive pilgrimage, not a romance [I].
 - **Teach and prove:** Match, fill-blank, Say-it about a favourite artist. One productive use = correct use in context.
@@ -1192,7 +1192,7 @@ oversight. Frequency bands in vocabulary Forms follow `docs/curriculum/frequency
 - **Sources:** GLG Gramática, subordinate clauses and non-finite forms [I]; map C1 [V-doc map].
 
 ### `academic-lexicon`
-- **Form:** About 150 lemmas in the C1 band (map §3: ~8,000+ cumulative): *análise* (f.), *hipótese* (f.), *eido* (field), *achega* (contribution), *salientar* (stress, point out), *abordar*, *ámbito*, *enfoque*, *xeito* [I].
+- **Form:** Band 6, topic words up to band 7 from the companion [V-doc: frequency/gl.md]: *análise* (f.), *hipótese* (f.), *eido* (field), *achega* (contribution), *salientar* (stress, point out), *abordar*, *ámbito*, *enfoque*, *xeito* [I].
 - **Use:** Academic and specialist texts and formal presentations [I].
 - **Pitfalls:** Spanish speakers make *análise* masculine (Spanish *el análisis*) and write *-sis* [I]. *achega* is a false friend for Spanish speakers, who read it as approach [I]. Brazilian Portuguese speakers get *análise* and *hipótese* right (feminine in Portuguese too), a positive transfer [I]. English speakers misread *eido* and *salientar* as unknown and need them glossed [I].
 - **Teach and prove:** Definition match, gender choice, typed fill-blank in an abstract. One productive use = the word used correctly, gender included, in a formal answer.

@@ -29,9 +29,9 @@ the downloadable NoTa-Oslo transcriptions are **CC BY-NC-SA 4.0** (Språkbanken 
 `oai-tekstlab-uio-no-nota-oslo-transcriptions` [V]), and the full corpus is under a CLARIN
 ACA-NC-ND academic licence [V]. NonCommercial fails the licence rule, so NoTa-Oslo becomes an
 **internal cross-check** and the spoken-like primary is the OpenSubtitles list. The NoWaC lists
-also fail (CC BY-NC-SA 2.0 [V]). The owners of `docs/curriculum/nb.md` §3 and
-`docs/languages/nb.md` §2 should update their source tables to match; this file does not edit
-them.
+also fail (CC BY-NC-SA 2.0 [V]). The map's §3 was brought into line with this file on
+9 December 2026 by the review resolution (`docs/curriculum/reviews/nb.md`); the readiness brief
+`docs/languages/nb.md` §2 still names NoTa-Oslo as primary and should be updated by its owner.
 
 **Catalogue source for licence statements below.** Språkbanken's resource catalogue data file,
 https://www.nb.no/sprakbanken/ressurskatalog/resources.json (208 records, fetched 2026-12-09),
@@ -157,8 +157,12 @@ appears in NorNE named entities (CC0 [V catalogue]) [method I]. English tokens (
 [I]); others are dropped.
 
 **5. Hand-pinned lists** (rank fixed at the top band whatever the counts):
-- numbers: *null* to *tolv*, the tens, *hundre*, *tusen*, *million*, and the older units-first
-  forms for recognition (`old-counting-order`);
+- numbers: *null* to *tolv*, the teens *tretten* to *nitten*, the tens, *hundre*, *tusen*,
+  *million*, and the older units-first forms for recognition (`old-counting-order`);
+- ordinals *første* to *trettiførste* (`ordinals-and-dates`) [I for the list; *første* in
+  Bokmålsordboka, https://ord.uib.no/bm/article/18754.json, read 2026-12-09 [V]];
+- days (*mandag* to *søndag*), months (*januar* to *desember*) and seasons (*vår*, *sommer*,
+  *høst*, *vinter*) for `days-months-seasons` [I];
 - personal pronouns and their object and possessive forms (*jeg, meg, min; du, deg, din; han,
   ham; hun, henne; den, det; vi, oss, vår; dere, deres; de, dem; seg, sin*);
 - modal particles (*jo, vel, nok, da, altså, liksom, bare*) [V-doc: brief §2.2];
@@ -205,7 +209,7 @@ the targets after the full build and change the edges only with a documented rea
 | Level | Concept | Bands drawn from |
 |---|---|---|
 | A1 | `everyday-vocab`, `common-verbs`, `common-adjectives` | 1–2 (the core of the ranking; nouns with gender and plural) |
-| A1 | `numbers-time`, `days-months-seasons` | hand-pinned list, then 1–3 |
+| A1 | `numbers-time`, `ordinals-and-dates`, `days-months-seasons` | hand-pinned lists (numbers, ordinals, days, months, seasons), then 1–3 |
 | A1 | `old-counting-order` | hand-pinned list (recognition only; rank not used) |
 | A1 | `family-vocab`, `food-drink-vocab`, `home-vocab`, `colors-vocab`, `body-vocab`, `clothing-vocab`, `weather-vocab`, `places-town-vocab`, `directions-vocab`, `jobs-vocab` | 1–3, with topic survival words from 4–5 allowed |
 | A2 | `shopping-money-vocab`, `travel-transport-vocab`, `health-vocab`, `daily-routine-vocab`, `leisure-sports-vocab`, `describing-people`, `feelings-vocab`, `nature-and-animals-vocab` | 3, then 4; particle verbs for `daily-routine-vocab` from the bigram ranking |
@@ -219,6 +223,34 @@ the targets after the full build and change the edges only with a documented rea
 | C1 | `colloquial-lexicon` | 5–7 of the subtitle ranking where the written profile is much lower (spoken-only words) |
 | C2 | `connotation-and-nuance` | 6–7 |
 | C2 | `rare-and-literary-lexicon` | 7–8, written profile |
+
+**One owner per lemma** (build step, added 9 December 2026 after review B) *(judgement)*:
+1. **Closed-class words go to grammar.** Every lemma whose Ordbank or hand-list part of speech is
+   PRON, DET, ADP, CCONJ, SCONJ, AUX or PART, and the modal particles, is owned by the grammar
+   concept that teaches it (for example *ikke* → `negation-ikke`, *på* → `basic-prepositions`,
+   *denne* → `demonstratives-spoken`, *kan* → `modal-verbs`). Vocabulary concepts never draw them.
+2. **Open-class words go to one vocabulary concept.** Each NOUN, VERB, ADJ, ADV and INTJ lemma
+   is tagged with one semantic field from a hand-made field table (food, family, home, body,
+   clothing, weather, town, directions, jobs, time, shopping, transport, health, routine,
+   leisure, people, feelings, nature, work, technology, housing, admin, news, politics, economy,
+   science, arts). Its owning concept is the field's concept at the lowest level whose band range
+   contains the lemma's rank; a lemma with no field goes to `everyday-vocab` (A1, ranks 1–1,000),
+   `common-verbs` or `common-adjectives` by part of speech, or above rank 1,000 to the feed only
+   (pre-teaching, not a lesson concept).
+3. **No lemma is taught twice:** a lemma already owned at a lower level is reviewed, not re-taught.
+4. **Quotas** (planning numbers, to be re-checked after the full build [I]):
+
+| Level | Grammar-owned closed class | Field concepts | Catch-all concepts | Feed only | Total (= D5 step) |
+|---|---|---|---|---|---|
+| A1 | ~150 | ~300 (10 field concepts, ~30 each) | ~470 (`everyday-vocab` ~280, `common-verbs` ~110, `common-adjectives` ~80) | 0 (numbers, ordinals, days and months are hand-pinned inside `numbers-time`, `ordinals-and-dates`, `days-months-seasons`, ~80) | 1,000 |
+| A2 | ~60 | ~600 (8 field concepts, ~75 each) | — | ~340 | 1,000 |
+| B1 | ~40 | ~400 (4 field concepts, ~100 each) plus `false-friends`, `confusable-verbs`, `particle-verb-meanings` (~100) | — | ~460 | 1,000 |
+| B2 | ~20 | ~1,000 (5 field concepts, ~200 each) | — | ~980 | 2,000 |
+| C1–C2 | — | ~1,400 (C1 and C2 lexical concepts) | — | the rest of the step | 3,000 and 4,000 |
+
+   The cumulative receptive targets of D5 count every lemma met by the learner (lessons plus
+   feed pre-teaching), so the feed-only share completes each level's step; the A1 row is
+   fully owned by lessons because A1 has no feed pre-teaching outside learner clips [I].
 
 **Feed.**
 - **Clip ranking:** each clip's share of tokens outside the learner's known bands (band shares

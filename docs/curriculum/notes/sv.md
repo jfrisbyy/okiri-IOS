@@ -291,7 +291,7 @@ This file holds one grammar and usage note per concept of the Swedish curriculum
 - **Sources:** `docs/curriculum/sv.md`, pronunciation inventory notes [V-doc]; Riad, *The Phonology of Swedish* (2014), quantity [I].
 
 ### `nine-vowels`
-- **Form:** Vowel letters *a, e, i, o, u, y, å, ä, ö*, each long and short, giving about 17 vowel qualities [I]. *o* is often /uː/ (*sol*, *bo*) and sometimes /oː/; long *u* is a close central rounded vowel; *y* is a close front rounded vowel; short *e* and *ä* merge in central Swedish; *ä* and *ö* open before *r* [I].
+- **Form:** Vowel letters *a, e, i, o, u, y, å, ä, ö*, each long and short: 17 vowel phonemes in EUR's count, 18 in Wikipedia's for most dialects, where short *e* and *ä* stay apart [V-doc: `docs/curriculum/phonology/sv.md` § Inventory]. *o* is often /uː/ (*sol*, *bo*) and sometimes /oː/; long *u* is a close central rounded vowel; *y* is a close front rounded vowel; short *e* and *ä* merge in central Swedish; *ä* and *ö* open before *r* [I].
 - **Use:** Vowel quality separates words (*ful* vs *fyl*-type pairs, *sju* vs *sjö*) [I].
 - **Pitfalls:** es, pt-BR and hi speakers lack front rounded vowels and say *y* as *i* or *u*; en speakers diphthongise; zh-Hans speakers can use pinyin *ü* for *y* (positive); fr speakers have *y*/*u*/*eu* (positive for *y* and *ö*) but map Swedish *u* to French *u* [y], merging *u* and *y* (the prediction of `docs/curriculum/phonology/sv.md`) [I].
 - **Teach and prove:** Listen-and-pick, forced-choice or constrained-vocabulary minimal-pair items (*lys* / *lus*), Say-it with feedback only until phoneme scoring exists (phonology Scoring field). Practice evidence; not counted for level-up (D8).
@@ -1068,296 +1068,296 @@ This file holds one grammar and usage note per concept of the Swedish curriculum
 ## B2
 
 ### `passive-forms-advanced`
-- **Form:** The s-passive after a modal is the infinitive plus *-s* (*kan ses*, *måste* göras, *ska betalas*), and in the perfect *it* is *ha plus* the supine plus *-s* (*har gjorts*, *hade skrivits*, *har byggts*) [I]. The present s-passive drops the *-r* (*kallas*, *byggs*); verbs of group 2 have a formal *-es* and a short form (stärkes beside stärks), but stems ending in *-s* keep *-es* (*läses*) [V, read 2026-12-09: https://en.wikipedia.org/wiki/Swedish_grammar, Verbs]. The *få* passive (*få* + object + participle, having something done to one, with a subject other than the usual one) is recognised [V, read 2026-12-09: https://en.wikipedia.org/wiki/Swedish_grammar, Passive voice, the fourth way]. The *bli* passive runs through all tenses: *blir*, *blev*, *har blivit*, *kommer att bli plus* the participle, which agrees with the subject (*blev stulen*, *blev stulet*, *blev stulna*) [I].
-- **Use:** The s-passive is the general, neutral passive of writing, rules and news, and the normal one after modals and for generic *or* repeated actions [I]. The *bli* passive stresses a single event and *its* result and is more frequent in speech; *vara plus* the participle describes a state, not an event [I]. Choosing between them is a matter of tendency, not a strict rule, so lessons present the tendency and accept both where both *are* natural [I].
-- **Pitfalls:** Speakers of en, es, pt-BR and fr overuse *bli* because *it* resembles "be/ser/être + participle", and put a reflexive *sig* where Swedish wants *-s* (from es *se*, pt-BR *se*, fr *se*) [I]. *zh*-Hans speakers link the passive to an adverse meaning (from 被) and avoid *it* for neutral events [I]. Learners *at* every level confuse the s-passive with deponent verbs (*hoppas*, *finnas*) and forget the *-s* on the supine (*har gjort* instead of *har gjorts*) [I].
-- **Teach and prove:** Transform active to s-passive after a modal and in the perfect; choose-the-form between s-passive, *bli* passive and *vara plus* participle, with notices and news headlines *as* input; typed fill-blank of the participle agreement after *bli*. One productive use is a correctly formed s-passive after a modal *or* in the perfect, *or* a *bli* passive with the right agreement, in a typed *or* spoken answer.
+- **Form:** The s-passive after a modal is the infinitive plus *-s* (*kan ses*, *måste göras*, *ska betalas*), and in the perfect it is *ha* plus the supine plus *-s* (*har gjorts*, *hade skrivits*, *har byggts*) [I]. The present s-passive drops the *-r* (*kallas*, *byggs*); verbs of group 2 have a formal *-es* and a short form (*stärkes* beside *stärks*), but stems ending in *-s* keep *-es* (*läses*) [V, read 2026-12-09: https://en.wikipedia.org/wiki/Swedish_grammar, Verbs]. The *få* passive (*få* + object + participle, having something done to one, with a subject other than the usual one) is recognised [V, read 2026-12-09: https://en.wikipedia.org/wiki/Swedish_grammar, Passive voice, the fourth way]. The *bli* passive runs through all tenses: *blir*, *blev*, *har blivit*, *kommer att bli* plus the participle, which agrees with the subject (*blev stulen*, *blev stulet*, *blev stulna*) [I].
+- **Use:** The s-passive is the general, neutral passive of writing, rules and news, and the normal one after modals and for generic or repeated actions [I]. The *bli* passive stresses a single event and its result and is more frequent in speech; *vara* plus the participle describes a state, not an event [I]. Choosing between them is a matter of tendency, not a strict rule, so lessons present the tendency and accept both where both are natural [I].
+- **Pitfalls:** Speakers of en, es, pt-BR and fr overuse *bli* because it resembles "be/ser/être + participle", and put a reflexive *sig* where Swedish wants *-s* (from es *se*, pt-BR *se*, fr *se*) [I]. zh-Hans speakers link the passive to an adverse meaning (from 被) and avoid it for neutral events [I]. Learners at every level confuse the s-passive with deponent verbs (*hoppas*, *finnas*) and forget the *-s* on the supine (*har gjort* instead of *har gjorts*) [I].
+- **Teach and prove:** Transform active to s-passive after a modal and in the perfect; choose-the-form between s-passive, *bli* passive and *vara* plus participle, with notices and news headlines as input; typed fill-blank of the participle agreement after *bli*. One productive use is a correctly formed s-passive after a modal or in the perfect, or a *bli* passive with the right agreement, in a typed or spoken answer.
 - **Sources:** SAG, volume 4 (clause types, passive) [I]; HH, chapter on the passive voice [I]; map row `passive-forms-advanced` [V-doc: docs/curriculum/sv.md].
 
 ### `ha-deletion`
-- **Form:** In a subordinate clause the finite auxiliary *har or hade* may be left out, so the supine stands alone after the subject (when + subject + supine, *as* in the pattern *som* + subject + supine) [I]. It applies only to the perfect and pluperfect auxiliary *ha*, and only in subordinate clauses; a main clause always keeps *it* [I].
-- **Use:** Very frequent in written Swedish of every kind (news, reports, fiction) and possible in careful speech [I]. It carries no meaning difference: the reader restores *har or hade* from the context of the main clause [I]. In speech the auxiliary is usually kept [I].
-- **Pitfalls:** Learners who meet a bare supine read *it as* a past tense *or as* a participle (all six native languages), and some overgeneralise the deletion to main clauses, where *it* is ungrammatical [I]. Whether *har or hade* is meant must be read from the main clause; en and fr speakers tend to assume the pluperfect [I].
-- **Teach and prove:** Recognition first: reading items that ask which auxiliary was dropped; then transform a subordinate clause with *har or hade* into the deleted form in a formal-writing task. One productive use is a correct deletion in a subordinate clause of a written answer, with no deletion in the main clause.
+- **Form:** In a subordinate clause the finite auxiliary *har* or *hade* may be left out, so the supine stands alone after the subject (when + subject + supine, as in the pattern *som* + subject + supine) [I]. It applies only to the perfect and pluperfect auxiliary *ha*, and only in subordinate clauses; a main clause always keeps it [I].
+- **Use:** Very frequent in written Swedish of every kind (news, reports, fiction) and possible in careful speech [I]. It carries no meaning difference: the reader restores *har* or *hade* from the context of the main clause [I]. In speech the auxiliary is usually kept [I].
+- **Pitfalls:** Learners who meet a bare supine read it as a past tense or as a participle (all six native languages), and some overgeneralise the deletion to main clauses, where it is ungrammatical [I]. Whether *har* or *hade* is meant must be read from the main clause; en and fr speakers tend to assume the pluperfect [I].
+- **Teach and prove:** Recognition first: reading items that ask which auxiliary was dropped; then transform a subordinate clause with *har* or *hade* into the deleted form in a formal-writing task. One productive use is a correct deletion in a subordinate clause of a written answer, with no deletion in the main clause.
 - **Sources:** SAG, volume 4 (the auxiliary in subordinate clauses) [I]; HH, chapter on the perfect and pluperfect [I]; map placement note, B2 [V-doc: docs/curriculum/sv.md].
 
 ### `participle-attributes`
-- **Form:** A participle with *its* own complements stands between the determiner and the noun: determiner + complement (often an *av*-phrase *or* adverbial) + participle + noun [I]. Past participles take the adjective endings, with *-a* (*or* *-e* for a male person) in the definite and plural, and present participles in -*ande or* -*ende* do not inflect [I]. Double definiteness applies: *den*, *det or de* before, the definite suffix on the noun [I].
+- **Form:** A participle with its own complements stands between the determiner and the noun: determiner + complement (often an *av*-phrase or adverbial) + participle + noun [I]. Past participles take the adjective endings, with *-a* (or *-e* for a male person) in the definite and plural, and present participles in *-ande* or *-ende* do not inflect [I]. Double definiteness applies: *den*, *det* or *de* before, the definite suffix on the noun [I].
 - **Use:** A compact written style of reports, news and official texts that packs a relative clause into the noun phrase [I]. Speech and plain-language writing prefer a *som*-clause instead [I].
-- **Pitfalls:** en, es, pt-BR and fr speakers expect the participle after the noun and lose the thread of a long prenominal phrase; *zh*-Hans speakers recognise the left-branching order from 的 phrases but miss the agreement ending [I]. hi speakers have prenominal participles too (positive transfer) but must add the double definiteness [I].
+- **Pitfalls:** en, es, pt-BR and fr speakers expect the participle after the noun and lose the thread of a long prenominal phrase; zh-Hans speakers recognise the left-branching order from 的 phrases but miss the agreement ending [I]. hi speakers have prenominal participles too (positive transfer) but must add the double definiteness [I].
 - **Teach and prove:** Reading items that unpack a participial attribute into a *som*-clause (choose the matching paraphrase); transform a *som*-clause into an attribute in a formal-writing task. Productive use: one correctly ordered and inflected participial attribute in written output; the receptive part is scored separately.
 - **Sources:** SAG, volume 3 (noun phrases, attributes) [I]; HH, chapter on participles [I].
 
 ### `nominalisation`
-- **Form:** Derived nouns from verbs and adjectives: *-ning* (en-words, plural -*ar*), -*else* (gender varies: en händelse, *ett* fängelse), -*het* (en-words, plural *-er*), and -*ande or* -*ende* in two types: neuter abstract and event nouns *are ett*-words with an *-n* plural (*ett meddelande*, *meddelanden*; *ett* påstående, påståenden), while common-gender person nouns *are* zero-plural (*en studerande*, *studerande*; en sökande) [I]. Loans in -*tion are en*-words with stress on the suffix [I]. Many verbs also have a bare-stem noun (*ett köp*, *ett* besök) [I].
-- **Use:** Nominal style dominates reports, official letters and academic text: actions become nouns with genitives and prepositional phrases [I]. The plain-language rules for authorities advise using verbs instead where possible, so recognising and unpacking nominalisations matters *as* much *as* producing them [I].
-- **Pitfalls:** Learners guess the gender of -*else* and -*ande* nouns from the English *or* Romance suffix (all six languages), and choose the wrong suffix for a stem (*-ning* vs -*ande* vs -*else*) [I]. fr and es speakers transfer -*tion* nouns where Swedish prefers a *-ning* noun *or* a verb [I].
-- **Teach and prove:** Choose-the-suffix items with the gender; a typed plural item for each -*ande* type (*meddelanden* vs *studerande*); transform verb-to-noun and noun-to-verb in short written tasks. One productive use is a correctly formed derived noun with the right gender and plural in a written answer.
+- **Form:** Derived nouns from verbs and adjectives: *-ning* (*en*-words, plural *-ar*), *-else* (gender varies: *en händelse*, *ett fängelse*), *-het* (*en*-words, plural *-er*), and *-ande* or *-ende* in two types: neuter abstract and event nouns are *ett*-words with an *-n* plural (*ett meddelande*, *meddelanden*; *ett påstående*, *påståenden*), while common-gender person nouns are zero-plural (*en studerande*, *studerande*; *en sökande*) [I]. Loans in *-tion* are *en*-words with stress on the suffix [I]. Many verbs also have a bare-stem noun (*ett köp*, *ett besök*) [I].
+- **Use:** Nominal style dominates reports, official letters and academic text: actions become nouns with genitives and prepositional phrases [I]. The plain-language rules for authorities advise using verbs instead where possible, so recognising and unpacking nominalisations matters as much as producing them [I].
+- **Pitfalls:** Learners guess the gender of *-else* and *-ande* nouns from the English or Romance suffix (all six languages), and choose the wrong suffix for a stem (*-ning* vs *-ande* vs *-else*) [I]. fr and es speakers transfer *-tion* nouns where Swedish prefers a *-ning* noun or a verb [I].
+- **Teach and prove:** Choose-the-suffix items with the gender; a typed plural item for each *-ande* type (*meddelanden* vs *studerande*); transform verb-to-noun and noun-to-verb in short written tasks. One productive use is a correctly formed derived noun with the right gender and plural in a written answer.
 - **Sources:** SAG, volume 2 (word formation) [I]; Språklag (2009:600) §11 on plain official language, https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/spraklag-2009600_sfs-2009-600/ [V, read 2026-12-09].
 
 ### `verb-first-conditionals`
-- **Form:** A condition without *om*, with the finite verb first and the subject after *it* (verb + subject + rest), followed by the main clause, which often opens with *så or* has the verb straight after the condition [I]. The common openers *are har*, *är*, *kan*, *vill*, *skulle* (for a remote possibility) and *hade* (for an unreal past, see `unreal-past-conditionals`) [I].
-- **Use:** Frequent in instructions and notices and in conversation, especially with *skulle* for "should it happen that" and *hade* for counterfactuals [I]. It has the same meaning *as* an *om*-clause and a slightly more compact feel [I].
-- **Pitfalls:** All learners read the verb-first clause *as* a yes/no question, since the order is the same [I]. en speakers know only the formal inversion of "had I known" and do not expect *it* with the present; es, pt-BR, fr and hi have no verb-first condition *at* all [I].
-- **Teach and prove:** Listening and reading items that ask whether a verb-first clause is a question *or* a condition; transform an *om*-clause into the verb-first form. One productive use is a correct verb-first condition with a correctly ordered main clause.
+- **Form:** A condition without *om*, with the finite verb first and the subject after it (verb + subject + rest), followed by the main clause, which often opens with *så* or has the verb straight after the condition [I]. The common openers are *har*, *är*, *kan*, *vill*, *skulle* (for a remote possibility) and *hade* (for an unreal past, see `unreal-past-conditionals`) [I].
+- **Use:** Frequent in instructions and notices and in conversation, especially with *skulle* for "should it happen that" and *hade* for counterfactuals [I]. It has the same meaning as an *om*-clause and a slightly more compact feel [I].
+- **Pitfalls:** All learners read the verb-first clause as a yes/no question, since the order is the same [I]. en speakers know only the formal inversion of "had I known" and do not expect it with the present; es, pt-BR, fr and hi have no verb-first condition at all [I].
+- **Teach and prove:** Listening and reading items that ask whether a verb-first clause is a question or a condition; transform an *om*-clause into the verb-first form. One productive use is a correct verb-first condition with a correctly ordered main clause.
 - **Sources:** SAG, volume 4 (conditional clauses) [I]; HH, chapter on conditional clauses [I].
 
 ### `unreal-past-conditionals`
-- **Form:** *om* + *hade* + supine in the condition, and *hade* + supine *or skulle ha* + supine in the main clause; in speech *hade* is common in both clauses [I]. The verb-first variant opens with *hade* [I]. *skulle ha* is often reduced in speech (said roughly *as skulle* a) [I].
-- **Use:** Counterfactual past conditions: regrets, reproaches and speculation about what did not happen [I]. Both main-clause variants *are* standard; *skulle ha* is felt *as* slightly more explicit [I].
-- **Pitfalls:** fr and es speakers put a conditional (*skulle ha*) in the *om*-clause because their languages mark *it* differently, *or* a simple past instead of *hade*; pt-BR speakers transfer the subjunctive pattern [I]. en speakers write *om* ... *skulle ha* in both clauses from "would have" [I]. *zh*-Hans and hi speakers mark counterfactuals mainly by context and omit *hade* [I].
+- **Form:** *om* + *hade* + supine in the condition, and *hade* + supine or *skulle ha* + supine in the main clause; in speech *hade* is common in both clauses [I]. The verb-first variant opens with *hade* [I]. *skulle ha* is often reduced in speech (said roughly as *skulle* a) [I].
+- **Use:** Counterfactual past conditions: regrets, reproaches and speculation about what did not happen [I]. Both main-clause variants are standard; *skulle ha* is felt as slightly more explicit [I].
+- **Pitfalls:** fr and es speakers put a conditional (*skulle ha*) in the *om*-clause because their languages mark it differently, or a simple past instead of *hade*; pt-BR speakers transfer the subjunctive pattern [I]. en speakers write *om* ... *skulle ha* in both clauses from "would have" [I]. zh-Hans and hi speakers mark counterfactuals mainly by context and omit *hade* [I].
 - **Teach and prove:** Typed fill-blank of *hade* and *skulle ha* in a two-clause frame; transform a real condition into an unreal past one; Say-it of a regret in a scene. One productive use is a correct *om* + *hade* + supine condition with either main-clause form.
 - **Sources:** SAG, volume 4 (conditional clauses, tense) [I]; HH, chapter on the conditional [I].
 
 ### `subjunctive-remnants`
-- **Form:** *vore*, the past subjunctive of *vara*, is still produced, chiefly after *om* and in wishes (*om jag vore*, *det vore*) [I]. Present subjunctive forms survive in fixed formulas: *leve*, *ske*, *vare*, *bevare*, give [I]. Other past subjunctives (*finge*, *ginge*) *are* literary [I].
-- **Use:** *vore* marks a hypothetical in careful speech and writing, where *var* is the everyday alternative with the same meaning [I]. The fixed forms appear in toasts, hymns, ceremonies and set phrases and *are* not productive [I].
-- **Pitfalls:** es, pt-BR and fr speakers expect a full subjunctive and try to build one for other verbs [I]. en speakers equate *vore* with "were" and overuse *it* in casual speech, where *it* sounds formal [I]. *zh*-Hans and hi speakers have no category to anchor *it* to and miss *it* in reading [I].
-- **Teach and prove:** *vore*: choose-the-form between *var* and *vore* by register, and one Say-it *or* written hypothetical using *vore*. The fixed forms: recognition only (reading and listening items that ask for the meaning). One productive use is *vore* in a hypothetical *om*-clause *or* main clause.
+- **Form:** *vore*, the past subjunctive of *vara*, is still produced, chiefly after *om* and in wishes (*om jag vore*, *det vore*) [I]. Present subjunctive forms survive in fixed formulas: *leve*, *ske*, *vare*, *bevare*, give [I]. Other past subjunctives (*finge*, *ginge*) are literary [I].
+- **Use:** *vore* marks a hypothetical in careful speech and writing, where *var* is the everyday alternative with the same meaning [I]. The fixed forms appear in toasts, hymns, ceremonies and set phrases and are not productive [I].
+- **Pitfalls:** es, pt-BR and fr speakers expect a full subjunctive and try to build one for other verbs [I]. en speakers equate *vore* with "were" and overuse it in casual speech, where it sounds formal [I]. zh-Hans and hi speakers have no category to anchor it to and miss it in reading [I].
+- **Teach and prove:** *vore*: choose-the-form between *var* and *vore* by register, and one Say-it or written hypothetical using *vore*. The fixed forms: recognition only (reading and listening items that ask for the meaning). One productive use is *vore* in a hypothetical *om*-clause or main clause.
 - **Sources:** SAG, volume 2 (verb inflection, mood) [I]; recognition policy in the map's spoken-forms decision [V-doc: docs/curriculum/sv.md].
 
 ### `concessive-clauses`
-- **Form:** Subordinators *även om* (even if, even though), *trots att* (although; *trots* alone takes a noun), fast (although, informal), and *hur* + adjective *or* adverb + *än* (however) [I]. The adverb *ändå* (still, nevertheless) in the main clause, causing inversion when *it* comes first [I]. Subordinate clauses keep subordinate order with *inte* before the finite verb; with fast, main-clause order is frequent in speech [I].
-- **Use:** Conceding a fact while asserting something against *it*; *även om* also covers hypothetical concession [I]. fast is spoken and informal, *trots att* and *även om* neutral, *hur* ... *än* more formal [I].
-- **Pitfalls:** en speakers use *trots att* and *trots* interchangeably and write *trots* + clause [I]. es, pt-BR and fr speakers look for a subjunctive after the concessive and misplace *inte* after the verb in the clause [I]. hi and *zh*-Hans speakers use a pair (although ... but) and add men after the clause, which Swedish does not need [I].
+- **Form:** Subordinators *även om* (even if, even though), *trots att* (although; *trots* alone takes a noun), fast (although, informal), and *hur* + adjective or adverb + *än* (however) [I]. The adverb *ändå* (still, nevertheless) in the main clause, causing inversion when it comes first [I]. Subordinate clauses keep subordinate order with *inte* before the finite verb; with fast, main-clause order is frequent in speech [I].
+- **Use:** Conceding a fact while asserting something against it; *även om* also covers hypothetical concession [I]. fast is spoken and informal, *trots att* and *även om* neutral, *hur* ... *än* more formal [I].
+- **Pitfalls:** en speakers use *trots att* and *trots* interchangeably and write *trots* + clause [I]. es, pt-BR and fr speakers look for a subjunctive after the concessive and misplace *inte* after the verb in the clause [I]. hi and zh-Hans speakers use a pair (although ... but) and add men after the clause, which Swedish does not need [I].
 - **Teach and prove:** Choose-the-connector items with a register cue; typed fill-blank checking subordinate order; transform two clauses with men into a concessive clause. One productive use is a concessive clause with the right connector and order.
 - **Sources:** SAG, volume 4 (adverbial clauses, concession) [I]; HH, chapter on subordinate clauses [I].
 
 ### `ju-desto`
-- **Form:** *ju* + comparative opens a subordinate clause (subordinate order), then *desto* + comparative opens the main clause with the finite verb straight after *it* (inversion) [I]. In speech the second half often repeats *ju* instead of *desto*; the idiom *ju* förr *desto bättre* is a fixed form [I].
+- **Form:** *ju* + comparative opens a subordinate clause (subordinate order), then *desto* + comparative opens the main clause with the finite verb straight after it (inversion) [I]. In speech the second half often repeats *ju* instead of *desto*; the idiom *ju förr desto bättre* is a fixed form [I].
 - **Use:** Proportional comparison (the more ..., the more ...) [I]. *desto* is standard in writing; *ju* ... *ju* is colloquial [I].
-- **Pitfalls:** en speakers translate "the" twice and get the order wrong in the second clause; fr and es speakers use plus ... *plus or cuanto* más ... más word for word [I]. All learners forget the inversion after *desto* [I].
+- **Pitfalls:** en speakers translate "the" twice and get the order wrong in the second clause; fr and es speakers use plus ... plus or *cuanto* más ... más word for word [I]. All learners forget the inversion after *desto* [I].
 - **Teach and prove:** Typed fill-blank of *ju* and *desto* with the comparative; a word-order check on the *desto* clause. One productive use is a complete *ju* ... *desto* sentence with the inversion.
 - **Sources:** SAG, volume 4 (comparative clauses) [I]; HH, chapter on comparison [I].
 
 ### `particle-vs-prefixed-verbs`
-- **Form:** Many particle verbs have a prefixed counterpart: *stryka under* / *understryka*, *gå igenom* / genomgå, *se över* / överse, *ta upp* / *uppta* [I]. Participles and many derived nouns of particle verbs put the particle in front: *bjuda* in gives *inbjuden*, *stänga av* gives avstängd, slå *på* gives påslagen [I].
-- **Use:** The particle verb is usually spoken, concrete *or* literal; the prefixed verb written, abstract *or* figurative, and sometimes a different meaning (*se över* = review, överse *med* = excuse) [I]. The prefixed participle is the normal attributive and predicative form even in speech [I].
-- **Pitfalls:** Learners form the participle with the particle after *it* (all six languages), and assume a prefixed verb means the same *as* the particle verb [I]. en speakers trust the phrasal-verb parallel and miss the meaning split [I].
-- **Teach and prove:** Choose between the particle and the prefixed verb by register and meaning; transform a particle verb into *its* participle. One productive use is a correctly formed participle from a particle verb, *or* the right member of a pair in context.
+- **Form:** Many particle verbs have a prefixed counterpart: *stryka under* / *understryka*, *gå igenom* / *genomgå*, *se över* / *överse*, *ta upp* / *uppta* [I]. Participles and many derived nouns of particle verbs put the particle in front: *bjuda* in gives *inbjuden*, *stänga av* gives *avstängd*, *slå på* gives *påslagen* [I].
+- **Use:** The particle verb is usually spoken, concrete or literal; the prefixed verb written, abstract or figurative, and sometimes a different meaning (*se över* = review, *överse med* = excuse) [I]. The prefixed participle is the normal attributive and predicative form even in speech [I].
+- **Pitfalls:** Learners form the participle with the particle after it (all six languages), and assume a prefixed verb means the same as the particle verb [I]. en speakers trust the phrasal-verb parallel and miss the meaning split [I].
+- **Teach and prove:** Choose between the particle and the prefixed verb by register and meaning; transform a particle verb into its participle. One productive use is a correctly formed participle from a particle verb, or the right member of a pair in context.
 - **Sources:** SAG, volume 2 (word formation, particle verbs) [I]; HH, chapter on particle verbs [I].
 
 ### `extraposition-and-det`
-- **Form:** *det as* a formal subject pointing forward to an *att*-clause *or* an infinitive phrase (*det är viktigt att* ...) [I]. *det as* a formal subject with a postponed indefinite logical subject after intransitive verbs of existence, position and arrival (*det sitter*, *det kom*, *det står*) [I]. The postponed subject must be indefinite [I].
-- **Use:** It keeps a heavy *or* new subject out of first position and is the normal way to introduce new referents [I]. In first position *det* is the subject, so in inversion *it* follows the verb (*är det*) [I].
-- **Pitfalls:** es, pt-BR and hi speakers leave out the formal subject (pro-drop *or* no dummy); *zh*-Hans speakers leave *it* out because Mandarin has no dummy subject [I]. en speakers use *det* only with *är* and *finns* and put a definite noun after the verb, which is ungrammatical [I]. fr speakers handle il y a and il est but over-use *det finns* for posture verbs [I].
-- **Teach and prove:** Transform a sentence with a heavy subject into the *det* form; choose between *det finns* and a posture verb with *det*; typed fill-blank of *det*. One productive use is a correct *det*-extraposition *or* presentational *det* with an indefinite subject.
+- **Form:** *det* as a formal subject pointing forward to an *att*-clause or an infinitive phrase (*det är viktigt att* ...) [I]. *det* as a formal subject with a postponed indefinite logical subject after intransitive verbs of existence, position and arrival (*det sitter*, *det kom*, *det står*) [I]. The postponed subject must be indefinite [I].
+- **Use:** It keeps a heavy or new subject out of first position and is the normal way to introduce new referents [I]. In first position *det* is the subject, so in inversion it follows the verb (*är det*) [I].
+- **Pitfalls:** es, pt-BR and hi speakers leave out the formal subject (pro-drop or no dummy); zh-Hans speakers leave it out because Mandarin has no dummy subject [I]. en speakers use *det* only with *är* and *finns* and put a definite noun after the verb, which is ungrammatical [I]. fr speakers handle il y a and il est but over-use *det finns* for posture verbs [I].
+- **Teach and prove:** Transform a sentence with a heavy subject into the *det* form; choose between *det finns* and a posture verb with *det*; typed fill-blank of *det*. One productive use is a correct *det*-extraposition or presentational *det* with an indefinite subject.
 - **Sources:** SAG, volume 4 (formal subject, presentational sentences) [I]; HH, chapter on word order [I].
 
 ### `left-dislocation-and-resumptive`
-- **Form:** A phrase is put before the clause and picked up by a pronoun in first position (noun phrase, then *den*, *det*, *han or hon*, then the verb) [I]. Right dislocation adds the full phrase after the clause, repeating a pronoun inside *it* [I]. The resumptive pronoun fills the first position, so V2 holds [I].
-- **Use:** Frequent in conversation to announce a topic *or* clarify a referent; rare in formal writing [I].
-- **Pitfalls:** Learners take *it as* an error, *or* break V2 by putting the verb third after the dislocated phrase (all six languages) [I]. fr speakers know dislocation and transfer *it* well (positive), but put the pronoun in the wrong place [I]. *zh*-Hans speakers transfer topic-comment order without the resumptive pronoun [I].
+- **Form:** A phrase is put before the clause and picked up by a pronoun in first position (noun phrase, then *den*, *det*, *han* or *hon*, then the verb) [I]. Right dislocation adds the full phrase after the clause, repeating a pronoun inside it [I]. The resumptive pronoun fills the first position, so V2 holds [I].
+- **Use:** Frequent in conversation to announce a topic or clarify a referent; rare in formal writing [I].
+- **Pitfalls:** Learners take it as an error, or break V2 by putting the verb third after the dislocated phrase (all six languages) [I]. fr speakers know dislocation and transfer it well (positive), but put the pronoun in the wrong place [I]. zh-Hans speakers transfer topic-comment order without the resumptive pronoun [I].
 - **Teach and prove:** Listening items that ask what the pronoun refers to; recognition in clips first, then Say-it in a scene with a topic phrase and resumptive pronoun. One productive use is a dislocated phrase with a resumptive pronoun and V2 preserved.
 - **Sources:** SAG, volume 4 (dislocation) [I]; map placement note, B2 [V-doc: docs/curriculum/sv.md].
 
 ### `reported-speech-advanced`
-- **Form:** *ska ha* + supine for what someone is said *or* alleged to have done, and *ska* + infinitive for what is said to be the case [I]. lär + infinitive for "reportedly" *or* "probably" [I]. The s-forms sägs and *uppges* + infinitive, and the reporting verbs of the news: *uppger*, *meddelar*, hävdar, påstår, *menar*, *enligt* [I].
+- **Form:** *ska ha* + supine for what someone is said or alleged to have done, and *ska* + infinitive for what is said to be the case [I]. *lär* + infinitive for "reportedly" or "probably" [I]. The s-forms *sägs* and *uppges* + infinitive, and the reporting verbs of the news: *uppger*, *meddelar*, *hävdar*, *påstår*, *menar*, *enligt* [I].
 - **Use:** News and reports distance themselves from unconfirmed claims with these forms [I]. *ska ha* is the standard hearsay form of crime and court reporting [I].
-- **Pitfalls:** All learners read *ska ha as* a future *or* an obligation, and read lär *as* "learn" (*lära*) [I]. en speakers confuse hävdar (claims, a stronger verb) with *menar* (means, holds) [I].
-- **Teach and prove:** Reading and listening items on news text: who claims what, and how certain *it* is; transform a direct claim into the *ska ha* form. One productive use is a correct hearsay form (*ska ha or* sägs) in a written relay of a news item.
+- **Pitfalls:** All learners read *ska ha* as a future or an obligation, and read *lär* as "learn" (*lära*) [I]. en speakers confuse *hävdar* (claims, a stronger verb) with *menar* (means, holds) [I].
+- **Teach and prove:** Reading and listening items on news text: who claims what, and how certain it is; transform a direct claim into the *ska ha* form. One productive use is a correct hearsay form (*ska ha* or *sägs*) in a written relay of a news item.
 - **Sources:** SAG, volume 4 (modal verbs, evidential use) [I]; HH, chapter on modal verbs [I].
 
 ### `complex-verb-chains`
-- **Form:** modal finite verb + *ha* + supine (*borde ha*, *måste ha*, *kan ha*, lär *ha*), and with a modal inside the chain: *skulle ha kunnat*, *skulle ha velat*, *hade behövt* [I]. The supines of the modals *are kunnat*, *velat*, *fått*, *behövt*, and måst for *måste* [I].
+- **Form:** modal finite verb + *ha* + supine (*borde ha*, *måste ha*, *kan ha*, *lär ha*), and with a modal inside the chain: *skulle ha kunnat*, *skulle ha velat*, *hade behövt* [I]. The supines of the modals are *kunnat*, *velat*, *fått*, *behövt*, and *måst* for *måste* [I].
 - **Use:** Speculation about the past (*måste ha* for a confident inference, *kan ha* for a possibility), regret and reproach (*borde ha*, *skulle ha kunnat*) [I].
-- **Pitfalls:** en speakers put the modal in the infinitive after *ha* (from "should have been able to") *or* drop *ha*; es, pt-BR and fr speakers render "debería haber" with the wrong modal *or* tense [I]. All learners misplace *inte*, which goes after the finite modal in a main clause [I].
-- **Teach and prove:** Typed fill-blank of the chain; choose-the-meaning items (inference vs regret); Say-it of a regret in a scene. One productive use is a correct three- *or* four-verb chain with *ha* and the supine.
+- **Pitfalls:** en speakers put the modal in the infinitive after *ha* (from "should have been able to") or drop *ha*; es, pt-BR and fr speakers render "debería haber" with the wrong modal or tense [I]. All learners misplace *inte*, which goes after the finite modal in a main clause [I].
+- **Teach and prove:** Typed fill-blank of the chain; choose-the-meaning items (inference vs regret); Say-it of a regret in a scene. One productive use is a correct three- or four-verb chain with *ha* and the supine.
 - **Sources:** SAG, volume 4 (verb chains) [I]; HH, chapter on modal verbs [I].
 
 ### `negation-scope`
-- **Form:** *inte* after the finite verb negates the clause; *inte* before a phrase negates that phrase, often with *utan* in the correction (*inte* X *utan* Y) [I]. With a perfect *or* a modal, *ingen* and *inget* cannot stand after the supine *or* infinitive: Swedish uses *inte* + *någon* instead [I]. In subordinate clauses *inte* precedes the finite verb [I]. Unstressed pronoun objects may move before *inte* with a simple verb (object shift) [I].
+- **Form:** *inte* after the finite verb negates the clause; *inte* before a phrase negates that phrase, often with *utan* in the correction (*inte* X *utan* Y) [I]. With a perfect or a modal, *ingen* and *inget* cannot stand after the supine or infinitive: Swedish uses *inte* + *någon* instead [I]. In subordinate clauses *inte* precedes the finite verb [I]. Unstressed pronoun objects may move before *inte* with a simple verb (object shift) [I].
 - **Use:** Precise control of what is denied; correction with *utan* [I].
 - **Pitfalls:** en and fr speakers write the object after the supine with *ingen* [I]; es and pt-BR speakers use double negation (*inte* ... *ingen*) from no ... *nada* [I]. All learners confuse *utan* (but rather, after a negation) with men [I].
-- **Teach and prove:** Choose between *ingen* and *inte någon* in perfect and modal frames; transform a clause negation into a phrase negation with *utan*. One productive use is a correct *inte någon* after a perfect *or* modal, *or* a correct *inte* ... *utan* contrast.
+- **Teach and prove:** Choose between *ingen* and *inte någon* in perfect and modal frames; transform a clause negation into a phrase negation with *utan*. One productive use is a correct *inte någon* after a perfect or modal, or a correct *inte* ... *utan* contrast.
 - **Sources:** SAG, volume 4 (negation, sentence adverbials) [I]; HH, chapter on negation [I].
 
 ### `future-perfect`
-- **Form:** *kommer att ha* + supine for what will have happened by a point in the future; *ska ha* + supine can also carry this planned meaning in speech, but *it* is mostly hearsay (see `reported-speech-advanced`), so context decides [I]. In *när*, *innan*, *tills* and *efter att* clauses about the future, the perfect (*har* + supine) is used [I].
+- **Form:** *kommer att ha* + supine for what will have happened by a point in the future; *ska ha* + supine can also carry this planned meaning in speech, but it is mostly hearsay (see `reported-speech-advanced`), so context decides [I]. In *när*, *innan*, *tills* and *efter att* clauses about the future, the perfect (*har* + supine) is used [I].
 - **Use:** Deadlines and projections; the *när*-clause perfect is very frequent in instructions and plans [I].
-- **Pitfalls:** en speakers translate "will have" *as vill ha*, which means "want" (a false friend) [I]. fr, es and pt-BR speakers put a future in the *när*-clause (from *quand* + *futur antérieur or cuando* + subjunctive) [I]. *zh*-Hans and hi speakers omit the perfect and rely on a time word [I].
-- **Teach and prove:** Typed fill-blank of *kommer att ha* + supine; choose the tense in a *när*-clause about the future. One productive use is a correct future perfect *or* a correct perfect in a future *när*-clause.
+- **Pitfalls:** en speakers translate "will have" as *vill ha*, which means "want" (a false friend) [I]. fr, es and pt-BR speakers put a future in the *när*-clause (from *quand* + *futur antérieur* or *cuando* + subjunctive) [I]. zh-Hans and hi speakers omit the perfect and rely on a time word [I].
+- **Teach and prove:** Typed fill-blank of *kommer att ha* + supine; choose the tense in a *när*-clause about the future. One productive use is a correct future perfect or a correct perfect in a future *när*-clause.
 - **Sources:** SAG, volume 4 (tense, future reference) [I]; HH, chapter on the future [I].
 
 ### `causative-lata-and-fa`
-- **Form:** låta + bare infinitive for having something done *or* allowing *it* (låta *bygga*, låta *bli*); *få* + object + *att* + infinitive for getting someone to act; *göra* + object + adjective for making someone feel something (*göra glad*, *göra arg*) [I]. *få* + infinitive alone means "be allowed to" *or* "get to", a different construction [I].
-- **Use:** låta is also "let"; the reading (cause vs allow) comes from context [I]. *få* ... *att* is the normal "make/get someone to do" [I].
-- **Pitfalls:** en speakers say *göra* + person + verb from "make someone do"; fr speakers transfer *faire* + infinitive the same way; es and pt-BR speakers from *hacer* / *fazer* [I]. hi speakers have a morphological causative and look for one; *zh*-Hans speakers map 让 to låta in every sense [I]. Learners add *att* after låta [I].
-- **Teach and prove:** Choose between låta, *få* ... *att* and *göra* + adjective; typed fill-blank checking no *att* after låta. One productive use is one correct causative of any of the three types.
+- **Form:** *låta* + bare infinitive for having something done or allowing it (*låta bygga*, *låta bli*); *få* + object + *att* + infinitive for getting someone to act; *göra* + object + adjective for making someone feel something (*göra glad*, *göra arg*) [I]. *få* + infinitive alone means "be allowed to" or "get to", a different construction [I].
+- **Use:** *låta* is also "let"; the reading (cause vs allow) comes from context [I]. *få* ... *att* is the normal "make/get someone to do" [I].
+- **Pitfalls:** en speakers say *göra* + person + verb from "make someone do"; fr speakers transfer *faire* + infinitive the same way; es and pt-BR speakers from *hacer* / *fazer* [I]. hi speakers have a morphological causative and look for one; zh-Hans speakers map 让 to *låta* in every sense [I]. Learners add *att* after *låta* [I].
+- **Teach and prove:** Choose between *låta*, *få* ... *att* and *göra* + adjective; typed fill-blank checking no *att* after *låta*. One productive use is one correct causative of any of the three types.
 - **Sources:** SAG, volume 4 (infinitive constructions) [I]; HH, chapter on verbs with infinitives [I].
 
 ### `news-and-media-vocab`
-- **Form:** Press and broadcast words: *nyheter*, *rubrik*, ingress, reporter, källa, *uppgift*, public service, *tittare*, *lyssnare*, sändning, *granska*, avslöja [I]. Mostly the 2,000–5,000 band of a frequency list, with the reporting verbs of `reported-speech-advanced` [I].
+- **Form:** Press and broadcast words: *nyheter*, *rubrik*, ingress, reporter, *källa*, *uppgift*, public service, *tittare*, *lyssnare*, *sändning*, *granska*, *avslöja* [I]. Mostly the 2,000–5,000 band of a frequency list, with the reporting verbs of `reported-speech-advanced` [I].
 - **Use:** Following broadcast news, press articles and the media debate [I].
 - **Pitfalls:** *uppgift* means both "task" and "piece of information" (all learners); *aktuell* means current, not actual (en, fr, es, pt-BR all have the trap) [I]. Gender of loans (en reporter) must be learnt [I].
 - **Teach and prove:** Word cards with gender and plural; listening items from news clips; translate headlines. One productive use is a word used correctly in a relay of a news item.
 - **Sources:** CEFR B2 vocabulary can-dos [V-doc: docs/curriculum/can-do.md]; Kelly list for band placement [V-doc: docs/curriculum/sv.md, Vocabulary targets]; forms [I].
 
 ### `society-politics-vocab`
-- **Form:** *riksdag*, *regering*, *statsminister*, *myndighet*, region, *kommun*, *val*, *parti*, välfärd, migration, *asyl*, *skatt* [I]. Mostly the 2,000–5,000 band [I].
-- **Use:** Following politics and public debate; Swedish government agencies (*myndigheter*) *are* separate from ministries (*departement*), a distinction learners need for the news [I].
-- **Pitfalls:** region is the newer name of the former *landsting* [I]. en speakers confuse *regering* (the government, the cabinet) with *riksdag* (parliament) [I]. Topics such *as* migration need neutral wording (see `connotation-and-nuance`) [I].
+- **Form:** *riksdag*, *regering*, *statsminister*, *myndighet*, region, *kommun*, *val*, *parti*, *välfärd*, migration, *asyl*, *skatt* [I]. Mostly the 2,000–5,000 band [I].
+- **Use:** Following politics and public debate; Swedish government agencies (*myndigheter*) are separate from ministries (*departement*), a distinction learners need for the news [I].
+- **Pitfalls:** region is the newer name of the former *landsting* [I]. en speakers confuse *regering* (the government, the cabinet) with *riksdag* (parliament) [I]. Topics such as migration need neutral wording (see `connotation-and-nuance`) [I].
 - **Teach and prove:** Word cards with gender; matching institution to role; reading items from news. One productive use is a correct term in a written summary.
 - **Sources:** CEFR B2 [V-doc: docs/curriculum/can-do.md]; map row [V-doc: docs/curriculum/sv.md]; institutional facts [I].
 
 ### `business-and-economy-vocab`
-- **Form:** företag, *bolag*, *arbetsmarknad*, *kollektivavtal*, fackförbund, *lön*, *vinst*, förlust, ränta, inflation, *handel*, export [I]. Mostly the 2,000–5,000 band [I].
-- **Use:** The economy in the news and working life; collective agreements and unions *are* central to Swedish working life [I].
-- **Pitfalls:** *fack* (union, also compartment) and *bolag* vs företag (*bolag* is the legal company form) [I]. en speakers read *lön as* "loan" (lån) [I].
-- **Teach and prove:** Word cards; reading items from business news; translate. One productive use is a correct term in a written *or* spoken answer.
+- **Form:** *företag*, *bolag*, *arbetsmarknad*, *kollektivavtal*, *fackförbund*, *lön*, *vinst*, *förlust*, *ränta*, inflation, *handel*, export [I]. Mostly the 2,000–5,000 band [I].
+- **Use:** The economy in the news and working life; collective agreements and unions are central to Swedish working life [I].
+- **Pitfalls:** *fack* (union, also compartment) and *bolag* vs *företag* (*bolag* is the legal company form) [I]. en speakers read *lön* as "loan" (*lån*) [I].
+- **Teach and prove:** Word cards; reading items from business news; translate. One productive use is a correct term in a written or spoken answer.
 - **Sources:** CEFR B2 [V-doc: docs/curriculum/can-do.md]; forms and facts [I].
 
 ### `science-environment-vocab`
-- **Form:** *klimat*, utsläpp, *energi*, förnybar, återvinning, *forskning*, *studie*, *forskare*, miljö, hållbar [I]. Mostly the 2,000–5,000 band; many compounds (klimatförändring, återvinningsstation) [I].
+- **Form:** *klimat*, *utsläpp*, *energi*, *förnybar*, *återvinning*, *forskning*, *studie*, *forskare*, *miljö*, *hållbar* [I]. Mostly the 2,000–5,000 band; many compounds (*klimatförändring*, *återvinningsstation*) [I].
 - **Use:** Climate, energy and research in the news; recycling routines in daily life [I].
-- **Pitfalls:** miljö means environment and also surroundings; *studie* vs *studier* (study, studies *as* education) [I]. Long compounds must be split into parts to be read (see `word-building`) [I].
+- **Pitfalls:** *miljö* means environment and also surroundings; *studie* vs *studier* (study, studies as education) [I]. Long compounds must be split into parts to be read (see `word-building`) [I].
 - **Teach and prove:** Word cards; compound-splitting items; listening from science news. One productive use is a correct term in context.
 - **Sources:** CEFR B2 [V-doc: docs/curriculum/can-do.md]; forms [I].
 
 ### `arts-culture-vocab`
-- **Form:** *roman*, författare, föreställning, utställning, *recension*, regissör, skådespelare, konstnär, *formgivning* [I]. Mostly the 2,000–5,000 band [I].
+- **Form:** *roman*, *författare*, *föreställning*, *utställning*, *recension*, *regissör*, *skådespelare*, *konstnär*, *formgivning* [I]. Mostly the 2,000–5,000 band [I].
 - **Use:** Talking about books, film, music and design, and reading reviews [I].
-- **Pitfalls:** *roman* (novel) is transparent for fr (*roman*) and pt-BR (*romance*), not for *en or* es; *novell* means short story, a trap for en (novel) and es and pt-BR (*novela*) speakers and positive for fr (*nouvelle*) [I]. föreställning vs uppträdande [I].
+- **Pitfalls:** *roman* (novel) is transparent for fr (*roman*) and pt-BR (*romance*), not for en or es; *novell* means short story, a trap for en (novel) and es and pt-BR (*novela*) speakers and positive for fr (*nouvelle*) [I]. *föreställning* vs *uppträdande* [I].
 - **Teach and prove:** Word cards; reading items from reviews; Say-it of an opinion about a film. One productive use is a correct term in a review-style answer.
 - **Sources:** CEFR B2 [V-doc: docs/curriculum/can-do.md]; forms [I].
 
 ### `word-building`
-- **Form:** Prefixes: *o*- (negation), miss-, be-, *för*-, an-, sam- [I]. Suffixes: *-lig*, -*ig*, *-bar*, *-sam*, -*aktig*, *-lös*, -*fri*, *-skap*, -*dom*, *-eri*, -*are* [I]. Compounds: the last part decides gender and plural; joints with -s-, -e-, -a-, -*u*- *or* none, and a final *-a* dropped in the first part (*flicka* gives flick-) [I].
+- **Form:** Prefixes: *o*- (negation), miss-, be-, *för*-, an-, sam- [I]. Suffixes: *-lig*, *-ig*, *-bar*, *-sam*, *-aktig*, *-lös*, *-fri*, *-skap*, *-dom*, *-eri*, *-are* [I]. Compounds: the last part decides gender and plural; joints with -s-, -e-, -a-, -u- or none, and a final *-a* dropped in the first part (*flicka* gives flick-) [I].
 - **Use:** Understanding new words, especially long compounds, and forming transparent ones [I].
-- **Pitfalls:** Learners use the wrong joint (all six languages) and write compounds *as* two words (*särskrivning*), which can change the meaning; en speakers *are* most prone [I]. es, pt-BR and fr speakers read the compound in reverse order [I].
-- **Teach and prove:** Split-the-compound items; choose the joint; form a word from a stem and affix. One productive use is a correctly formed derivation *or* compound written *as* one word.
+- **Pitfalls:** Learners use the wrong joint (all six languages) and write compounds as two words (*särskrivning*), which can change the meaning; en speakers are most prone [I]. es, pt-BR and fr speakers read the compound in reverse order [I].
+- **Teach and prove:** Split-the-compound items; choose the joint; form a word from a stem and affix. One productive use is a correctly formed derivation or compound written as one word.
 - **Sources:** SAG, volume 2 (word formation) [I]; Språkrådet, *Svenska skrivregler* (compounds) [I].
 
 ### `contrastive-focus-accent`
-- **Form:** The focal (sentence) accent, a high pitch added on the stressed syllable of the focused word, is moved to the word that is contrasted *or* corrected [I]. In central Swedish the focal accent combines with the word accent (accent 2 gets *its* second peak) [I].
-- **Use:** Correcting *or* contrasting a single element (this, not that) without changing word order [I].
-- **Pitfalls:** fr speakers mark contrast with a cleft *or* phrase-final stress; *zh*-Hans speakers use lexical tone and may flatten the word accent; es and pt-BR speakers stress the last word of the phrase by default [I].
+- **Form:** The focal (sentence) accent, a high pitch added on the stressed syllable of the focused word, is moved to the word that is contrasted or corrected [I]. In central Swedish the focal accent combines with the word accent (accent 2 gets its second peak) [I].
+- **Use:** Correcting or contrasting a single element (this, not that) without changing word order [I].
+- **Pitfalls:** fr speakers mark contrast with a cleft or phrase-final stress; zh-Hans speakers use lexical tone and may flatten the word accent; es and pt-BR speakers stress the last word of the phrase by default [I].
 - **Teach and prove:** Listening items: which word is contrasted; Say-it with reference audio. Feedback only, not counted for level-up (owner decision D8).
 - **Sources:** RIAD (Riad 2014), chapter on intonation [I]; D8 in docs/curriculum-map.md as cited by the map [V-doc: docs/curriculum/sv.md].
 
 ### `pitch-accent-in-inflection`
-- **Form:** Monosyllables have accent 1; the definite suffix keeps accent 1, while most syllabic plural endings (-*ar*, -*or*) give accent 2 [I]. Vowel-change plurals in *-er* keep accent 1 (*händer*) [I]. A few pairs differ only in accent, the textbook case being *anden* (accent 1, the duck) vs *anden* (accent 2, the spirit) [I].
+- **Form:** Monosyllables have accent 1; the definite suffix keeps accent 1, while most syllabic plural endings (*-ar*, *-or*) give accent 2 [I]. Vowel-change plurals in *-er* keep accent 1 (*händer*) [I]. A few pairs differ only in accent, the textbook case being *anden* (accent 1, the duck) vs *anden* (accent 2, the spirit) [I].
 - **Use:** Native-like melody in inflected forms; meaning differences in a handful of pairs, nearly always also clear from context [I].
-- **Pitfalls:** All learners use one melody for all words; *zh*-Hans speakers hear the contrast best but may assign a tone per syllable; Finland Swedish has no tonal word accents, so *it* is not an error there [I].
+- **Pitfalls:** All learners use one melody for all words; zh-Hans speakers hear the contrast best but may assign a tone per syllable; Finland Swedish has no tonal word accents, so it is not an error there [I].
 - **Teach and prove:** Listening discrimination of pairs; Say-it with reference audio. Feedback only, not scored, not counted for level-up (D8).
 - **Sources:** RIAD, chapter on word accents [I]; map pronunciation notes [V-doc: docs/curriculum/sv.md].
 
 ### `argument-connectors`
-- **Form:** Adding: *dessutom*, *vidare*, *även*, *också*; contrasting: däremot, *dock*, *emellertid*, men; concluding: *alltså*, således, därmed, *sammanfattningsvis* [I]. Adverbs first in the clause cause inversion; the conjunctions men, *och*, *för* and *så* do not; *dock* and *emellertid are* most often placed after the finite verb [I].
-- **Use:** Signposting in essays, reports and spoken argument; *dock*, *emellertid* and således *are* formal [I].
+- **Form:** Adding: *dessutom*, *vidare*, *även*, *också*; contrasting: *däremot*, *dock*, *emellertid*, men; concluding: *alltså*, *således*, *därmed*, *sammanfattningsvis* [I]. Adverbs first in the clause cause inversion; the conjunctions men, *och*, *för* and *så* do not; *dock* and *emellertid* are most often placed after the finite verb [I].
+- **Use:** Signposting in essays, reports and spoken argument; *dock*, *emellertid* and *således* are formal [I].
 - **Pitfalls:** en speakers break V2 after a fronted connector (the most persistent error) [I]. All learners confuse *för* (because, conjunction) with *därför* (therefore, adverb with inversion) and with *eftersom* [I].
 - **Teach and prove:** Choose the connector by function and register; typed fill-blank with a word-order check. One productive use is a connector with correct word order in an argued text.
 - **Sources:** CEFR B2 [V-doc: docs/curriculum/can-do.md]; SAG, volume 4 (adverbials and conjunctions) [I].
 
 ### `concession-and-opposition`
-- **Form:** *visserligen* ... men for conceding; däremot and i stället for contrast; *medan* for "whereas"; *å ena sidan* / *å andra sidan*; tvärtom [I]. Word order follows `concessive-clauses` and `argument-connectors` [I].
+- **Form:** *visserligen* ... men for conceding; *däremot* and *i stället* for contrast; *medan* for "whereas"; *å ena sidan* / *å andra sidan*; *tvärtom* [I]. Word order follows `concessive-clauses` and `argument-connectors` [I].
 - **Use:** Acknowledging a point and stating the opposing view, a key move in Swedish discussion style [I].
-- **Pitfalls:** *medan* means both "while" and "whereas" (all learners use only the time sense) [I]; en speakers use däremot for "however" in every position [I].
-- **Teach and prove:** Choose the connector; transform two statements into a concessive pair. One productive use is a *visserligen* ... *men or medan* structure with correct order.
+- **Pitfalls:** *medan* means both "while" and "whereas" (all learners use only the time sense) [I]; en speakers use *däremot* for "however" in every position [I].
+- **Teach and prove:** Choose the connector; transform two statements into a concessive pair. One productive use is a *visserligen* ... men or *medan* structure with correct order.
 - **Sources:** CEFR B2 [V-doc: docs/curriculum/can-do.md]; SAG [I].
 
 ### `facilitating-a-discussion`
 - **Form:** Open questions (*vad tycker du*, *hur ser du på*), invitations (*vill du*, *någon annan*), building on (*bygga vidare på*, *precis som*) and indirect questions with subordinate order [I].
-- **Use:** Running a meeting *or* group task; Swedish meetings expect everyone to be invited to speak [I].
+- **Use:** Running a meeting or group task; Swedish meetings expect everyone to be invited to speak [I].
 - **Pitfalls:** Direct-question habits from es, pt-BR and hi can sound pushy; word order in indirect questions is the grammar error to watch (all six) [I].
-- **Teach and prove:** Scene target: lead a short discussion with an AI group; choose-the-phrase items. One productive use is an invitation *or* build-on move in a scene.
+- **Teach and prove:** Scene target: lead a short discussion with an AI group; choose-the-phrase items. One productive use is an invitation or build-on move in a scene.
 - **Sources:** CEFR B2 mediation can-dos [V-doc: docs/curriculum/can-do.md]; cultural norm [I].
 
 ### `hedging-and-nuance`
-- **Form:** *kanske*, *nog*, *väl*, *lite*, *ganska*, *typ*, *skulle* (*jag skulle säga*), verbs *tror*, *verkar*, känns [I]. *inte så* + adjective *as* a softened negative evaluation [I].
+- **Form:** *kanske*, *nog*, *väl*, *lite*, *ganska*, *typ*, *skulle* (*jag skulle säga*), verbs *tror*, *verkar*, *känns* [I]. *inte så* + adjective as a softened negative evaluation [I].
 - **Use:** Swedish conversation prefers understated claims; unhedged statements can sound blunt [I].
-- **Pitfalls:** es, pt-BR, fr and hi speakers may sound categorical; en speakers over-hedge with literal "I think that" chains. *ganska* can mean "quite" *or* "rather", and the reading depends on intonation [I].
+- **Pitfalls:** es, pt-BR, fr and hi speakers may sound categorical; en speakers over-hedge with literal "I think that" chains. *ganska* can mean "quite" or "rather", and the reading depends on intonation [I].
 - **Teach and prove:** Transform a blunt claim into a hedged one; Say-it in a disagreement scene. One productive use is a hedge that fits the situation.
 - **Sources:** CEFR B2 [V-doc: docs/curriculum/can-do.md]; pragmatic norm [I].
 
 ### `online-collaboration`
-- **Form:** The phrases of shared documents and chat threads: *tagga*, *kommentera*, *dela*, *svara i* tråden, återkoppling, input (loan) [I].
+- **Form:** The phrases of shared documents and chat threads: *tagga*, *kommentera*, *dela*, *svara i tråden*, *återkoppling*, input (loan) [I].
 - **Use:** Group work in chats and documents, clarifying misunderstandings politely [I].
-- **Pitfalls:** Anglicisms (input, feedback) *are* common and accepted, but formal contexts prefer återkoppling; tone can read *as* curt without a softener [I].
+- **Pitfalls:** Anglicisms (input, feedback) are common and accepted, but formal contexts prefer *återkoppling*; tone can read as curt without a softener [I].
 - **Teach and prove:** Scene target: reply in a shared thread; choose-the-reply items. One productive use is a reply that links to another's contribution.
 - **Sources:** CEFR B2 online can-dos [V-doc: docs/curriculum/can-do.md]; forms [I].
 
 ### `polite-disagreement`
-- **Form:** Acknowledge first (*det* stämmer, *absolut*, *visst*), then disagree with a hedge (men, *samtidigt*, *jag är inte riktigt* säker), with *skulle* and *kanske* [I].
+- **Form:** Acknowledge first (*det stämmer*, *absolut*, *visst*), then disagree with a hedge (men, *samtidigt*, *jag är inte riktigt säker*), with *skulle* and *kanske* [I].
 - **Use:** The consensus-seeking style: disagreement is indirect and the other view is acknowledged first [I].
-- **Pitfalls:** es, pt-BR, fr and hi speakers can sound confrontational with direct contradiction; *zh*-Hans speakers may avoid disagreeing *at* all [I]. *visst at* the start is a concession, not agreement [I].
+- **Pitfalls:** es, pt-BR, fr and hi speakers can sound confrontational with direct contradiction; zh-Hans speakers may avoid disagreeing at all [I]. *visst* at the start is a concession, not agreement [I].
 - **Teach and prove:** Scene target with an AI partner holding an opposite view; choose the more polite reply. One productive use is an acknowledged and hedged disagreement in a scene.
 - **Sources:** CEFR B2 [V-doc: docs/curriculum/can-do.md]; cultural norm [I].
 
 ### `reformulating`
 - **Form:** *alltså*, *jag menar*, *med andra ord*, *det vill säga* (*dvs*.), *eller snarare* [I].
 - **Use:** Clarifying, correcting yourself and checking that the listener follows [I].
-- **Pitfalls:** *alltså* is both "that is" and a filler; learners overuse *it as* a filler (all six) [I].
+- **Pitfalls:** *alltså* is both "that is" and a filler; learners overuse it as a filler (all six) [I].
 - **Teach and prove:** Say-it: rephrase a statement in simpler words; choose the reformulation marker. One productive use is a reformulation with a marker in a scene.
 - **Sources:** CEFR B2 [V-doc: docs/curriculum/can-do.md]; forms [I].
 
 ### `relaying-detailed-arguments`
-- **Form:** Reporting verbs (*menar*, hävdar, framhåller, påpekar, *anser*), *enligt* + source, *att*-clauses with tense shift in writing, and the hearsay forms of `reported-speech-advanced` [I].
+- **Form:** Reporting verbs (*menar*, *hävdar*, *framhåller*, *påpekar*, *anser*), *enligt* + source, *att*-clauses with tense shift in writing, and the hearsay forms of `reported-speech-advanced` [I].
 - **Use:** Passing on the arguments of a complex text in the learner's field, keeping the source's stance clear [I].
-- **Pitfalls:** Choosing a reporting verb that changes the stance (hävdar suggests doubt); subordinate order in *att*-clauses (all six) [I].
+- **Pitfalls:** Choosing a reporting verb that changes the stance (*hävdar* suggests doubt); subordinate order in *att*-clauses (all six) [I].
 - **Teach and prove:** Mediation task: relay a source's argument in writing; choose the reporting verb. One productive use is a relayed argument with a correct reporting verb and *att*-clause order.
 - **Sources:** CEFR B2 mediation [V-doc: docs/curriculum/can-do.md]; SAG [I].
 
 ### `structuring-an-argument`
-- **Form:** *för det första*, *för det andra*, *slutligen*, *å ena sidan*, *å andra sidan*, *sammanfattningsvis*; *för*- *och nackdelar* written with the hyphen for the shared part of a compound [I].
+- **Form:** *för det första*, *för det andra*, *slutligen*, *å ena sidan*, *å andra sidan*, *sammanfattningsvis*; *för- och nackdelar* written with the hyphen for the shared part of a compound [I].
 - **Use:** Introducing, developing and concluding an argument in writing and speech [I].
 - **Pitfalls:** Missing inversion after fronted structuring phrases (all six); writing the coordinated compound without the hyphen [I].
 - **Teach and prove:** Write a short argued text with a structure checklist; order-the-paragraphs items. One productive use is a structured paragraph with correct inversion.
 - **Sources:** CEFR B2 [V-doc: docs/curriculum/can-do.md]; Språkrådet, *Svenska skrivregler* (hyphen) [I].
 
 ### `verb-noun-collocations`
-- **Form:** *fatta ett beslut*, *ta* ställning, *göra skillnad*, *ställa en* fråga, *dra en slutsats*, *ta* hänsyn *till*, *ställa krav*, *ta ansvar*, *hålla ett tal*, föra *protokoll* [I].
+- **Form:** *fatta ett beslut*, *ta ställning*, *göra skillnad*, *ställa en fråga*, *dra en slutsats*, *ta hänsyn till*, *ställa krav*, *ta ansvar*, *hålla ett tal*, *föra protokoll* [I].
 - **Use:** Fixed verb choices of everyday and written Swedish; *fatta ett beslut* is formal, *ta ett beslut* common in speech [I].
-- **Pitfalls:** en speakers say *göra ett beslut* and fråga en fråga (calques of make a decision, ask a question); fr and es speakers use the verb for "take" *or* "make" by analogy [I].
-- **Teach and prove:** Choose-the-verb items; typed fill-blank of the verb. One productive use is a correct collocation in a written *or* spoken answer.
+- **Pitfalls:** en speakers say *göra ett beslut* and *fråga en fråga* (calques of make a decision, ask a question); fr and es speakers use the verb for "take" or "make" by analogy [I].
+- **Teach and prove:** Choose-the-verb items; typed fill-blank of the verb. One productive use is a correct collocation in a written or spoken answer.
 - **Sources:** CEFR B2 [V-doc: docs/curriculum/can-do.md]; collocations [I].
 
 ### `professional-writing-register`
-- **Form:** Openings with *Hej* and the name; closings *Med vänliga hälsningar or Vänliga hälsningar* (*mvh*); *du* to the reader; *ansökan*, *personligt brev*, CV; plain verbs over nominal chains [I].
+- **Form:** Openings with *Hej* and the name; closings *Med vänliga hälsningar* or *Vänliga hälsningar* (*mvh*); *du* to the reader; *ansökan*, *personligt brev*, CV; plain verbs over nominal chains [I].
 - **Use:** Work emails, applications and reports: neutral, brief and plain, following the plain-language ideal [I].
-- **Pitfalls:** es, pt-BR, fr and hi speakers use elaborate formulas and *ni*, which read *as* stiff; *zh*-Hans speakers may add hierarchical courtesy that is out of place [I].
-- **Teach and prove:** Write a work email *or* a cover letter with a checklist (greeting, *du*, closing, plain style). One productive use is a work email with the expected formulas.
+- **Pitfalls:** es, pt-BR, fr and hi speakers use elaborate formulas and *ni*, which read as stiff; zh-Hans speakers may add hierarchical courtesy that is out of place [I].
+- **Teach and prove:** Write a work email or a cover letter with a checklist (greeting, *du*, closing, plain style). One productive use is a work email with the expected formulas.
 - **Sources:** CEFR B2 [V-doc: docs/curriculum/can-do.md]; Språklag (2009:600) §11 [V, read 2026-12-09, riksdagen.se, see `nominalisation`]; conventions [I].
 
 ### `everyday-colloquial-swedish`
-- **Form:** Intensifiers *sjukt*, *fett*, jätte-, *skit*- (*as* a prefix: *skitbra*), *as*- [I]; slang käka, *plugga*, *grej*, *snubbe*, *kille*, *tjej* [I]; the reductions of `spoken-reduced-forms`; *ba*, *typ*, *liksom*, *asså* [I].
-- **Use:** The colloquial standard of films, series and conversation among peers [I]. *skit*- and *as*- *are* vulgar-tinged and avoided in formal settings [I].
-- **Pitfalls:** Learners use slang in formal contexts *or* mix registers (all six); en speakers read *sjukt* literally [I].
+- **Form:** Intensifiers *sjukt*, *fett*, *jätte*-, *skit*- (as a prefix: *skitbra*), as- [I]; slang *käka*, *plugga*, *grej*, *snubbe*, *kille*, *tjej* [I]; the reductions of `spoken-reduced-forms`; *ba*, *typ*, *liksom*, *asså* [I].
+- **Use:** The colloquial standard of films, series and conversation among peers [I]. *skit*- and as- are vulgar-tinged and avoided in formal settings [I].
+- **Pitfalls:** Learners use slang in formal contexts or mix registers (all six); en speakers read *sjukt* literally [I].
 - **Teach and prove:** Listening items from clips; choose the register-appropriate word; Say-it in an informal scene. One productive use is a colloquial form used in a fitting informal context.
 - **Sources:** KOT (Kotsinas, *Ungdomsspråk*, 1994) [I]; forms [I].
 
 ### `gender-neutral-hen`
-- **Form:** *hen* (subject), *hen as* the object form with *henom* also in use, *hens* (possessive) [V, read 2026-12-09: https://sv.wikipedia.org/wiki/Hen_(pronomen)].
-- **Use:** For a person whose gender is unknown, irrelevant *or* non-binary; added to SAOL in *its* 14th edition (April 2015) [V, same page]. Common in official and media texts, used variably in speech, and some readers still react to *it* [I].
-- **Pitfalls:** Learners use *den or det* for people; en speakers transfer singular they *as de* [I]. Never present *it as* a political marker; Okiri accepts *hen* and *han eller hon* alike [I].
-- **Teach and prove:** A register task: choose between *hen*, *han eller hon* and a rephrasing for a given text type and audience; reading media and official texts that use *hen*. The forms themselves *are* met *at* A1 (`personal-pronouns`). One productive use is a context-appropriate choice in a written task [I].
+- **Form:** *hen* (subject), *hen* as the object form with *henom* also in use, *hens* (possessive) [V, read 2026-12-09: https://sv.wikipedia.org/wiki/Hen_(pronomen)].
+- **Use:** For a person whose gender is unknown, irrelevant or non-binary; added to SAOL in its 14th edition (April 2015) [V, same page]. Common in official and media texts, used variably in speech, and some readers still react to it [I].
+- **Pitfalls:** Learners use *den* or *det* for people; en speakers transfer singular they as *de* [I]. Never present it as a political marker; Okiri accepts *hen* and *han eller hon* alike [I].
+- **Teach and prove:** A register task: choose between *hen*, *han eller hon* and a rephrasing for a given text type and audience; reading media and official texts that use *hen*. The forms themselves are met at A1 (`personal-pronouns`). One productive use is a context-appropriate choice in a written task [I].
 - **Sources:** Wikipedia, "Hen (pronomen)", https://sv.wikipedia.org/wiki/Hen_(pronomen) [V, read 2026-12-09, a secondary source to be checked against SAOL]; SAOL 14th ed. [I].
 
 ## C1
 
 ### `nominal-vs-verbal-style`
-- **Form:** Nominal style: derived nouns (*-ning*, -*het*, -*ande*), genitives, prepositional chains (*av*, *för*, *vid*) and participle attributes [I]. Verbal style: finite verbs, active voice and short clauses [I].
+- **Form:** Nominal style: derived nouns (*-ning*, *-het*, *-ande*), genitives, prepositional chains (*av*, *för*, *vid*) and participle attributes [I]. Verbal style: finite verbs, active voice and short clauses [I].
 - **Use:** Reports and official texts lean nominal; plain-language guidance and speech prefer verbal [I]. A C1 learner unpacks a dense noun phrase into clauses and the reverse [I].
-- **Pitfalls:** fr and es speakers carry nominal style from their academic writing into Swedish where verbal style is expected; *zh*-Hans speakers struggle with long prepositional chains [I].
+- **Pitfalls:** fr and es speakers carry nominal style from their academic writing into Swedish where verbal style is expected; zh-Hans speakers struggle with long prepositional chains [I].
 - **Teach and prove:** Rewrite tasks (nominal to verbal and back) checked by the *grader*; reading items. One productive use is a correct rewrite of a nominal phrase into a clause.
 - **Sources:** SAG, volume 3 (noun phrases) [I]; Språklag (2009:600) §11 [V, read 2026-12-09, riksdagen.se].
 
 ### `topic-drop-and-ellipsis`
-- **Form:** The first-position element (a pronoun such *as jag or det*, *or* an object *det*) can be dropped, so the clause starts with the finite verb [I]. Only the first position can be emptied [I]. Answers and messages also drop the verb *or* the subject with clear context [I].
+- **Form:** The first-position element (a pronoun such as *jag* or *det*, or an object *det*) can be dropped, so the clause starts with the finite verb [I]. Only the first position can be emptied [I]. Answers and messages also drop the verb or the subject with clear context [I].
 - **Use:** Casual speech, chat and diaries; inappropriate in formal writing [I].
 - **Pitfalls:** es and pt-BR speakers, who drop subjects freely, drop them in other positions, which Swedish does not allow; en and fr speakers miss that a verb-first clause can be a statement [I].
-- **Teach and prove:** Listening items (is this a question *or* a statement with a dropped pronoun); informal message tasks. One productive use is a correct topic drop in an informal message.
+- **Teach and prove:** Listening items (is this a question or a statement with a dropped pronoun); informal message tasks. One productive use is a correct topic drop in an informal message.
 - **Sources:** SAG, volume 4 (ellipsis) [I].
 
 ### `spoken-syntax-features`
-- **Form:** Main-clause order (*inte* after the verb) after *att* and *eftersom* in casual speech; *så as* a link after a fronted clause; *som* in indirect questions (*vem som*); *ba as* a quotative; repeated subject pronouns [I].
+- **Form:** Main-clause order (*inte* after the verb) after *att* and *eftersom* in casual speech; *så* as a link after a fronted clause; *som* in indirect questions (*vem som*); *ba* as a quotative; repeated subject pronouns [I].
 - **Use:** Fast conversation; recognised by all learners, produced in informal speech, not in writing [I].
 - **Pitfalls:** Learners who notice main-clause order after *att* in speech conclude that subordinate order is optional in writing (all six) [I].
 - **Teach and prove:** Listening items with clips; contrast spoken and written versions. Productive use: a spoken-style pattern used in an informal Say-it, with written answers still graded on standard order.
 - **Sources:** SAG, volume 4 [I]; KOT [I].
 
 ### `formal-written-syntax`
-- **Form:** *samt* (and, formal), *varvid*, *varigenom*, *vilket* (referring to a whole clause), *ha*-deletion, s-passive chains and nominal phrases; formulas such *as med anledning av*, *i enlighet med*, beträffande [I].
+- **Form:** *samt* (and, formal), *varvid*, *varigenom*, *vilket* (referring to a whole clause), *ha*-deletion, s-passive chains and nominal phrases; formulas such as *med anledning av*, *i enlighet med*, *beträffande* [I].
 - **Use:** Official, legal and administrative texts [I].
 - **Pitfalls:** Learners lose the referent of *vilket* and *varvid*; es, pt-BR and fr speakers produce over-long sentences that break plain-language norms [I].
 - **Teach and prove:** Reading comprehension of official texts; paraphrase items. Productive use: one correct formal linker (*samt*, *vilket*) in a formal written task.
@@ -1366,62 +1366,62 @@ This file holds one grammar and usage note per concept of the Swedish curriculum
 ### `information-structure`
 - **Form:** Given before new; the first position for the link to the previous sentence; *det*-extraposition and presentational *det* for new subjects; clefts (*det är* ... *som*); passives to keep the topic; object shift of unstressed pronouns before *inte* [I].
 - **Use:** Cohesive, natural-sounding texts and speech [I].
-- **Pitfalls:** en speakers always start with the subject; *zh*-Hans speakers topicalise without V2; fr speakers overuse clefts [I].
+- **Pitfalls:** en speakers always start with the subject; zh-Hans speakers topicalise without V2; fr speakers overuse clefts [I].
 - **Teach and prove:** Choose the best next sentence for a text; reorder items. One productive use is a fronted linking element with V2 in a written text.
 - **Sources:** SAG, volume 4 (information structure) [I].
 
 ### `academic-lexicon`
-- **Form:** *avhandling*, *uppsats*, *hypotes*, *metod*, undersökning, *studie*, *analysera*, påvisa, *belysa*, utgå *från*; -*era* verbs and -*tion* nouns with their stress on the suffix [I]. The 5,000–8,000 band and beyond [I].
+- **Form:** *avhandling*, *uppsats*, *hypotes*, *metod*, *undersökning*, *studie*, *analysera*, *påvisa*, *belysa*, *utgå från*; *-era* verbs and *-tion* nouns with their stress on the suffix [I]. The 5,000–8,000 band and beyond [I].
 - **Use:** Essays, reports and lectures [I].
-- **Pitfalls:** Romance speakers overuse Latinate words where Swedish prefers a native one (undersöka for *analysera*) [I].
+- **Pitfalls:** Romance speakers overuse Latinate words where Swedish prefers a native one (*undersöka* for *analysera*) [I].
 - **Teach and prove:** Word cards; synonym choice by register; reading. One productive use is a correct academic term in an essay task.
 - **Sources:** CEFR C1 [V-doc: docs/curriculum/can-do.md]; forms [I].
 
 ### `proverbs-and-references`
-- **Form:** Proverbs, labelled by key word (*lagom*; *ko på isen*) and references to Astrid Lindgren characters, Evert Taube songs, Allsång *på* Skansen, Donald Duck on Christmas Eve TV [I]. Proverbs *are* quoted only from a cited collection in lessons [I].
+- **Form:** Proverbs, labelled by key word (*lagom*; *ko på isen*) and references to Astrid Lindgren characters, Evert Taube songs, *Allsång på* Skansen, Donald Duck on Christmas Eve TV [I]. Proverbs are quoted only from a cited collection in lessons [I].
 - **Use:** Recognising allusions natives make in speech and the media [I].
 - **Pitfalls:** Learners translate proverbs from their own language word for word (all six) [I].
 - **Teach and prove:** Recognition items (what does this allusion mean); explain-the-reference tasks. One productive use is explaining a reference correctly.
 - **Sources:** CEFR C1 [V-doc: docs/curriculum/can-do.md]; references [I].
 
 ### `synonym-precision`
-- **Form:** Near-synonym sets: *tycka* / *tro* / *anse* / *mena*; ändra / förändra; *börja* / påbörja / *inleda*; *sluta* / *avsluta* / upphöra; *få* / erhålla [I].
+- **Form:** Near-synonym sets: *tycka* / *tro* / *anse* / *mena*; *ändra* / *förändra*; *börja* / *påbörja* / *inleda*; *sluta* / *avsluta* / *upphöra*; *få* / *erhålla* [I].
 - **Use:** Choosing by meaning, register and collocation [I].
-- **Pitfalls:** All learners use one member for all; en speakers mix ändra (alter) and förändra (transform) [I].
+- **Pitfalls:** All learners use one member for all; en speakers mix *ändra* (alter) and *förändra* (transform) [I].
 - **Teach and prove:** Choose-the-word items with context; typed fill-blank. One productive use is the right member of a set in context.
 - **Sources:** CEFR C1 [V-doc: docs/curriculum/can-do.md]; SAOL for forms [I].
 
 ### `colloquial-lexicon`
-- **Form:** General slang (*snubbe*, käk, nice, random, cringe) and words from multiethnolectal Swedish in general use: *jalla*, *len*, *keff*, *guss*, *para*, *wallah* [I].
+- **Form:** General slang (*snubbe*, *käk*, nice, random, cringe) and words from multiethnolectal Swedish in general use: *jalla*, *len*, *keff*, *guss*, *para*, *wallah* [I].
 - **Use:** Understanding series and youth speech; producing only the general ones in informal contexts [I].
-- **Pitfalls:** Learners use dated *or* group-marked slang out of place (all six) [I].
-- **Teach and prove:** Listening items; register sorting. Production only for general slang in informal scenes; group-marked words *are* recognition only. One productive use is a general slang word used in an informal scene where *it* fits [I].
+- **Pitfalls:** Learners use dated or group-marked slang out of place (all six) [I].
+- **Teach and prove:** Listening items; register sorting. Production only for general slang in informal scenes; group-marked words are recognition only. One productive use is a general slang word used in an informal scene where it fits [I].
 - **Sources:** KOT [I]; forms [I].
 
 ### `expressive-intonation`
 - **Form:** Pitch range, focal accent placement and final melody for surprise, irony, impatience and emphasis [I].
 - **Use:** Conveying attitude in speech [I].
-- **Pitfalls:** *zh*-Hans speakers keep a narrow range on the word accents; es and pt-BR speakers transfer a wider Romance range that can sound exaggerated [I].
+- **Pitfalls:** zh-Hans speakers keep a narrow range on the word accents; es and pt-BR speakers transfer a wider Romance range that can sound exaggerated [I].
 - **Teach and prove:** Listening items (which attitude); Say-it with reference audio. Feedback only, not counted for level-up (D8).
 - **Sources:** RIAD, chapter on intonation [I].
 
 ### `regional-standard-pronunciation`
 - **Form:** Southern Swedish: uvular r, diphthongised long vowels; Finland Swedish: no tonal word accents, no retroflex fusion, a different *sj*-sound; Gotland: distinct diphthongs; Gothenburg and Norrland features [I].
-- **Use:** Following these varieties *at* natural speed; all *are* accepted in grading [I].
-- **Pitfalls:** Learners assume their own uvular *or* front r is wrong; fr speakers benefit from the uvular r (positive) [I].
+- **Use:** Following these varieties at natural speed; all are accepted in grading [I].
+- **Pitfalls:** Learners assume their own uvular or front r is wrong; fr speakers benefit from the uvular r (positive) [I].
 - **Teach and prove:** Listening items tagged by variety; identification items. Recognition only; not counted for level-up (D8).
 - **Sources:** RIAD [I]; variety policy [V-doc: docs/curriculum/sv.md].
 
 ### `modal-particle-nuance`
-- **Form:** *ju* (shared knowledge), *väl* (seeking agreement, assumption), *nog* (unstressed: probably; stressed: certainly, concessive), *då* (softener *or* impatience), and combinations (*ju ändå*, *väl ändå*, *nog ändå*) [I].
+- **Form:** *ju* (shared knowledge), *väl* (seeking agreement, assumption), *nog* (unstressed: probably; stressed: certainly, concessive), *då* (softener or impatience), and combinations (*ju ändå*, *väl ändå*, *nog ändå*) [I].
 - **Use:** Fine attitudes in conversation [I].
 - **Pitfalls:** All learners overuse *ju* and misread stressed *nog*; en speakers equate *väl* with "well" [I].
 - **Teach and prove:** Listening items (what is the attitude); choose-the-particle items. One productive use is a particle that fits the attitude in a scene.
 - **Sources:** SAG, volume 4 (modal adverbials) [I].
 
 ### `debate-and-persuasion`
-- **Form:** Argument connectors, concessions, rhetorical questions and anticipation of objections (*man kan* invända *att*, *visserligen*) [I].
-- **Use:** Arguing a case *at* length [I].
+- **Form:** Argument connectors, concessions, rhetorical questions and anticipation of objections (*man kan invända att*, *visserligen*) [I].
+- **Use:** Arguing a case at length [I].
 - **Pitfalls:** Overly direct style for Swedish norms (es, pt-BR, fr, hi); V2 errors under pressure (all six) [I].
 - **Teach and prove:** Scene target: a debate with an AI opponent. One productive use is an argument that anticipates an objection.
 - **Sources:** CEFR C1 [V-doc: docs/curriculum/can-do.md]; style norm [I].
@@ -1429,7 +1429,7 @@ This file holds one grammar and usage note per concept of the Swedish curriculum
 ### `explaining-cultural-references`
 - **Form:** Concepts: *lagom*, *allemansrätten*, *fika*, Melodifestivalen, *midsommar*, Lucia, *mellandagarna* [I].
 - **Use:** Explaining them to outsiders without caricature [I].
-- **Pitfalls:** Stereotyping; *jantelagen* used *as* a put-down (see the readiness brief) [V-doc: docs/languages/sv.md §6].
+- **Pitfalls:** Stereotyping; *jantelagen* used as a put-down (see the readiness brief) [V-doc: docs/languages/sv.md §6].
 - **Teach and prove:** Mediation task: explain a reference to a friend. One productive use is a correct, non-stereotyped explanation.
 - **Sources:** CEFR C1 [V-doc: docs/curriculum/can-do.md]; sensitivity notes [V-doc: docs/languages/sv.md §6].
 
@@ -1441,42 +1441,42 @@ This file holds one grammar and usage note per concept of the Swedish curriculum
 - **Sources:** CEFR C1 [V-doc: docs/curriculum/can-do.md].
 
 ### `irony-and-understatement`
-- **Form:** Understatement (*inte helt fel*, *inte så dumt as* praise), ironic *toppen or snyggt* with flat intonation [I].
+- **Form:** Understatement (*inte helt fel*, *inte så dumt* as praise), ironic *toppen* or *snyggt* with flat intonation [I].
 - **Use:** Dry humour of Swedish conversation [I].
 - **Pitfalls:** Learners take understatement literally (all six, especially hi and es) [I].
-- **Teach and prove:** Listening items (literal *or* ironic); Say-it. One productive use is an understatement used appropriately.
+- **Teach and prove:** Listening items (literal or ironic); Say-it. One productive use is an understatement used appropriately.
 - **Sources:** CEFR C1 [V-doc: docs/curriculum/can-do.md]; pragmatic norm [I].
 
 ### `steering-a-discussion`
-- **Form:** Open questions, summaries (*om jag sammanfattar*), redirections (*för att* återgå *till*) [I].
+- **Form:** Open questions, summaries (*om jag sammanfattar*), redirections (*för att återgå till*) [I].
 - **Use:** Guiding a group towards a decision [I].
 - **Pitfalls:** Too directive for Swedish norms (es, pt-BR, hi) [I].
-- **Teach and prove:** Scene target: chair a meeting. One productive use is a summary *or* redirection in a scene.
+- **Teach and prove:** Scene target: chair a meeting. One productive use is a summary or redirection in a scene.
 - **Sources:** CEFR C1 [V-doc: docs/curriculum/can-do.md].
 
 ### `storytelling-and-anecdote`
-- **Form:** Historic present, *ba as* a quotative, *och så*, *helt* plötsligt, and listener checks (*fattar du*) [I].
+- **Form:** Historic present, *ba* as a quotative, *och så*, *helt plötsligt*, and listener checks (*fattar du*) [I].
 - **Use:** Vivid anecdotes [I].
 - **Pitfalls:** Tense switching that confuses; V2 after time adverbials (all six) [I].
 - **Teach and prove:** Say-it of an anecdote with a checklist. One productive use is a told anecdote with correct V2.
 - **Sources:** CEFR C1 [V-doc: docs/curriculum/can-do.md]; forms [I].
 
 ### `synthesis-of-sources`
-- **Form:** *enligt*, *menar*, hävdar, *i likhet med*, *till skillnad från*, *medan* [I].
+- **Form:** *enligt*, *menar*, *hävdar*, *i likhet med*, *till skillnad från*, *medan* [I].
 - **Use:** Combining several sources into one account with attribution [I].
 - **Pitfalls:** Losing attribution; reporting-verb stance errors (all six) [I].
-- **Teach and prove:** Writing task from two *or* three short texts. One productive use is a synthesis with correct attribution.
+- **Teach and prove:** Writing task from two or three short texts. One productive use is a synthesis with correct attribution.
 - **Sources:** CEFR C1 [V-doc: docs/curriculum/can-do.md].
 
 ### `wordplay-and-humour`
-- **Form:** Compound-based puns and split-compound jokes (rökfritt vs rök *fritt*, *sjuksköterska* vs *sjuk* sköterska *as* the well-known *särskrivning* cases) [I].
+- **Form:** Compound-based puns and split-compound jokes (*rökfritt* vs *rök fritt*, *sjuksköterska* vs *sjuk sköterska* as the well-known *särskrivning* cases) [I].
 - **Use:** Understanding jokes, comedy and ads [I].
 - **Pitfalls:** Missing the compound split (all six) [I].
 - **Teach and prove:** Recognition items (explain the joke). One productive use is explaining a pun correctly.
 - **Sources:** CEFR C1 [V-doc: docs/curriculum/can-do.md]; examples [I].
 
 ### `written-cohesion`
-- **Form:** *denna*, *detta*, *dessa*; *den senare*, förstnämnda, sistnämnda; därmed, härav; linking first positions [I].
+- **Form:** *denna*, *detta*, *dessa*; *den senare*, *förstnämnda*, *sistnämnda*; *därmed*, *härav*; linking first positions [I].
 - **Use:** Long coherent texts [I].
 - **Pitfalls:** *denna* is followed by an indefinite noun in standard writing; learners add the definite suffix (all six) [I].
 - **Teach and prove:** Writing task with cohesion checks; fill-blank of reference words. One productive use is a correct *denna* + noun reference.
@@ -1493,13 +1493,13 @@ This file holds one grammar and usage note per concept of the Swedish curriculum
 - **Form:** Platform norms: lower case, emoji, *mvh*, *tjena*, *Hej*! [I].
 - **Use:** Adapting tone to platform and audience [I].
 - **Pitfalls:** Curt messages without softeners; over-formality on social media (all six) [I].
-- **Teach and prove:** Write posts for different platforms. One productive use is a *post* in the fitting tone.
+- **Teach and prove:** Write posts for different platforms. One productive use is a post in the fitting tone.
 - **Sources:** CEFR C1 [V-doc: docs/curriculum/can-do.md].
 
 ### `strong-language-awareness`
-- **Form:** Swearing based mainly on the devil and hell (fan, jävla, *helvete*, *satan*) and on bodily words (*skit*) [I]. Swedish has few illness-based curses (*pest as* a mild insult) [I]; the map description no longer mentions them (corrected on review).
+- **Form:** Swearing based mainly on the devil and hell (fan, *jävla*, *helvete*, *satan*) and on bodily words (*skit*) [I]. Swedish has few illness-based curses (*pest* as a mild insult) [I]; the map description no longer mentions them (corrected on review).
 - **Use:** Recognising strength and social impact [I].
-- **Pitfalls:** Learners underestimate jävla and use *it* casually (all six) [I].
+- **Pitfalls:** Learners underestimate *jävla* and use it casually (all six) [I].
 - **Teach and prove:** Recognition only: strength-ranking items.
 - **Sources:** CEFR C1 [V-doc: docs/curriculum/can-do.md]; forms [I].
 
@@ -1512,50 +1512,50 @@ This file holds one grammar and usage note per concept of the Swedish curriculum
 
 ### `multiethnolect-recognition`
 - **Form:** Lexis drawn from many languages (*jalla*, *len*, *keff*, *wallah*, *para*), a staccato, more syllable-timed rhythm with a reduced accent 2 contrast, and a fronted adverbial followed by the subject without inversion [I].
-- **Use:** Recognising a way of speaking of multilingual urban areas, used for identity and solidarity among peers, with *its* own social meaning; often called förortssvenska [I].
-- **Pitfalls:** Treating *it as* broken Swedish; imitating *it* for comedy (all six) [V-doc: docs/languages/sv.md §6].
+- **Use:** Recognising a way of speaking of multilingual urban areas, used for identity and solidarity among peers, with its own social meaning; often called *förortssvenska* [I].
+- **Pitfalls:** Treating it as broken Swedish; imitating it for comedy (all six) [V-doc: docs/languages/sv.md §6].
 - **Teach and prove:** Recognition only: listening items tagged by variety.
 - **Sources:** KOT [I]; sensitivity notes [V-doc: docs/languages/sv.md §6].
 
 ### `official-swedish-and-klarsprak`
-- **Form:** The vocabulary of decisions and letters: *beslut*, *ansökan*, handläggare, ärende, överklaga, *intyg*, *deklaration*, *delgivning* [I]. Språklag (2009:600) §11 requires that the language of public activity be "vårdat, enkelt och begripligt" [V, read 2026-12-09, riksdagen.se]; authorities address the reader with *du* [I].
-- **Use:** Reading letters, contracts and decisions, finding what is decided, by when and how to appeal, and explaining *it* to someone *else* in plain words [I].
-- **Pitfalls:** Learners miss the appeal section and *its* deadline, and read ärende *as* "errand" (all six) [I]. Nominal chains and *ha*-deletion hide who does what (see `nominal-vs-verbal-style`) [I].
+- **Form:** The vocabulary of decisions and letters: *beslut*, *ansökan*, *handläggare*, *ärende*, *överklaga*, *intyg*, *deklaration*, *delgivning* [I]. *Språklag* (2009:600) §11 requires that the language of public activity be "vårdat, enkelt och begripligt" [V, read 2026-12-09, riksdagen.se]; authorities address the reader with *du* [I].
+- **Use:** Reading letters, contracts and decisions, finding what is decided, by when and how to appeal, and explaining it to someone else in plain words [I].
+- **Pitfalls:** Learners miss the appeal section and its deadline, and read *ärende* as "errand" (all six) [I]. Nominal chains and *ha*-deletion hide who does what (see `nominal-vs-verbal-style`) [I].
 - **Teach and prove:** Reading and mediation tasks. One productive use is a plain-language explanation.
 - **Sources:** Språklag §11, riksdagen.se [V, read 2026-12-09].
 
 ## C2
 
 ### `literary-and-archaic-forms`
-- **Form:** Plural verb forms of written Swedish before the mid-20th century (äro, *voro*, *hava*, *gingo*, *kunna* and *vilja as* plurals) [I]. Subjunctives beyond *vore* (*finge*, *ginge*; *leve*, *vare*, *ske* in formulas) and dative *or* genitive case remnants in fixed phrases (*sinom*, *stundom*, *fots*, sjöss) [I].
+- **Form:** Plural verb forms of written Swedish before the mid-20th century (*äro*, *voro*, *hava*, *gingo*, *kunna* and *vilja* as plurals) [I]. Subjunctives beyond *vore* (*finge*, *ginge*; *leve*, *vare*, *ske* in formulas) and dative or genitive case remnants in fixed phrases (*sinom*, *stundom*, *fots*, *sjöss*) [I].
 - **Use:** Met in older literature, hymns, Bible translations, legal formulas and fixed phrases; never produced in modern prose except for effect [I].
-- **Pitfalls:** Learners read plural forms such *as kunna* and *vilja as* infinitives, and take the case remnants for typos (all six languages) [I]. es, pt-BR and fr speakers over-interpret the subjunctives through their own living mood systems [I].
+- **Pitfalls:** Learners read plural forms such as *kunna* and *vilja* as infinitives, and take the case remnants for typos (all six languages) [I]. es, pt-BR and fr speakers over-interpret the subjunctives through their own living mood systems [I].
 - **Teach and prove:** Recognition only: reading items.
 - **Sources:** SAG, volume 2 [I]; recognition policy [V-doc: docs/curriculum/sv.md].
 
 ### `stylistic-word-order`
-- **Form:** Fronting of a predicative, an object *or* a whole verb phrase; when a bare verb is fronted, *gör* fills the finite position (fronted verb, then *gör*, then the subject) [I]. Heavy phrases moved to the end of the clause; adverbials placed for rhythm in the middle field [I].
+- **Form:** Fronting of a predicative, an object or a whole verb phrase; when a bare verb is fronted, *gör* fills the finite position (fronted verb, then *gör*, then the subject) [I]. Heavy phrases moved to the end of the clause; adverbials placed for rhythm in the middle field [I].
 - **Use:** Emphasis, contrast and rhythm in essays, speeches and literary prose, keeping information structure clear across long sentences [I].
 - **Pitfalls:** Learners overuse marked orders so that every sentence sounds emphatic (all six languages); en speakers fronting a verb forget the *gör* support [I].
 - **Teach and prove:** Rewrite tasks. One productive use is a correctly marked order.
 - **Sources:** SAG, volume 4 [I].
 
 ### `orthography-and-norm-variants`
-- **Form:** Variant spellings listed side by side in SAOL; the spoken spellings *dom*, *mej*, *dej*, *nåt*, *sen* and their status in writing; compounds written apart (*särskrivning*) *as* the best-known norm error [I]. Spellings from before the 1906 reform in older texts (hv- for v-, f *or* fv for v, *-dt* for -*tt*) [I].
+- **Form:** Variant spellings listed side by side in SAOL; the spoken spellings *dom*, *mej*, *dej*, *nåt*, *sen* and their status in writing; compounds written apart (*särskrivning*) as the best-known norm error [I]. Spellings from before the 1906 reform in older texts (hv- for v-, f or fv for v, *-dt* for *-tt*) [I].
 - **Use:** Choosing the variant the text type expects (standard forms in formal writing, spoken spellings only where informality is intended) and reading older texts without stumbling [I].
-- **Pitfalls:** Split compounds, most frequent with en speakers, *as* English writes compounds apart [I]. Learners treat every spoken spelling *as* wrong *or*, the reverse, use them in formal texts (all six) [I].
+- **Pitfalls:** Split compounds, most frequent with en speakers, as English writes compounds apart [I]. Learners treat every spoken spelling as wrong or, the reverse, use them in formal texts (all six) [I].
 - **Teach and prove:** Error-spotting items. One productive use is a correct norm choice.
 - **Sources:** SAOL [I]; Svenska skrivregler [I].
 
 ### `connotation-and-nuance`
-- **Form:** Loaded words: *zigenare* (now rom), *lapp* (now same), *handikappad* vs funktionsnedsättning [I].
+- **Form:** Loaded words: *zigenare* (now rom), *lapp* (now same), *handikappad* vs *funktionsnedsättning* [I].
 - **Use:** Choosing respectful terms [I].
 - **Pitfalls:** Using dated terms from old texts (all six) [I].
 - **Teach and prove:** Choose-the-term items. One productive use is a respectful term.
 - **Sources:** CEFR C2 [V-doc: docs/curriculum/can-do.md]; terms [I].
 
 ### `rare-and-literary-lexicon`
-- **Form:** förvisso, *icke*, *ty*, *ej*, såsom, *ehuru*, *emedan*, *blott*, *huru* [I].
+- **Form:** *förvisso*, *icke*, *ty*, *ej*, *såsom*, *ehuru*, *emedan*, *blott*, *huru* [I].
 - **Use:** Reading literature and essays [I].
 - **Pitfalls:** *emedan* means because, not while (all six) [I].
 - **Teach and prove:** Recognition items. Productive use: *ej* in formal writing.
@@ -1569,7 +1569,7 @@ This file holds one grammar and usage note per concept of the Swedish curriculum
 - **Sources:** RIAD [I].
 
 ### `regional-accents`
-- **Form:** Skånska, göteborgska, norrländska, gotländska, dalmål, Finland Swedish [I].
+- **Form:** *Skånska*, *göteborgska*, *norrländska*, *gotländska*, *dalmål*, Finland Swedish [I].
 - **Use:** Following dialect-coloured speech [I].
 - **Pitfalls:** Marking variants wrong [I].
 - **Teach and prove:** Recognition only; listening items (D8).
@@ -1583,7 +1583,7 @@ This file holds one grammar and usage note per concept of the Swedish curriculum
 - **Sources:** CEFR C2 [V-doc: docs/curriculum/can-do.md].
 
 ### `building-consensus`
-- **Form:** förankra, *landa i*, *gemensam linje* [I].
+- **Form:** *förankra*, *landa i*, *gemensam linje* [I].
 - **Use:** Swedish meeting culture expects anchoring decisions [I].
 - **Pitfalls:** Pushing decisions too fast (es, pt-BR, hi) [I].
 - **Teach and prove:** Scene target. One productive use is a consensus summary.
@@ -1597,9 +1597,9 @@ This file holds one grammar and usage note per concept of the Swedish curriculum
 - **Sources:** CEFR C2 [V-doc: docs/curriculum/can-do.md].
 
 ### `fine-modification`
-- **Form:** Degree words (*ganska*, *rätt*, någorlunda, *synnerligen*), particles [I].
+- **Form:** Degree words (*ganska*, *rätt*, *någorlunda*, *synnerligen*), particles [I].
 - **Use:** Finer shades of meaning [I].
-- **Pitfalls:** *rätt as* "quite" misread *as* "right" (all six) [I].
+- **Pitfalls:** *rätt* as "quite" misread as "right" (all six) [I].
 - **Teach and prove:** Choose-the-modifier items. One productive use is a correct modifier.
 - **Sources:** CEFR C2 [V-doc: docs/curriculum/can-do.md].
 
@@ -1625,21 +1625,21 @@ This file holds one grammar and usage note per concept of the Swedish curriculum
 - **Sources:** CEFR C2 [V-doc: docs/curriculum/can-do.md].
 
 ### `social-meaning-of-variation`
-- **Form:** Regional, social, generational and multiethnolectal variation; Finland Swedish *as* an official standard [I].
+- **Form:** Regional, social, generational and multiethnolectal variation; Finland Swedish as an official standard [I].
 - **Use:** Understanding what variation signals [I].
 - **Pitfalls:** Ranking varieties (all six) [I].
 - **Teach and prove:** Recognition and discussion items. One productive use is an accurate explanation.
 - **Sources:** KOT [I]; variety policy [V-doc: docs/curriculum/sv.md].
 
 ### `institutional-and-diplomatic-register`
-- **Form:** Herr *talman*, statsråd, *departement*, *remiss*, betänkande, proposition, SOU [I].
+- **Form:** Herr *talman*, *statsråd*, *departement*, *remiss*, *betänkande*, proposition, SOU [I].
 - **Use:** Institutional and formal public speech [I].
-- **Pitfalls:** Confusing proposition (bill) with a proposal (förslag) (en, fr, es, pt-BR) [I].
+- **Pitfalls:** Confusing proposition (bill) with a proposal (*förslag*) (en, fr, es, pt-BR) [I].
 - **Teach and prove:** Reading items; formal speech task. One productive use is a correct institutional term.
 - **Sources:** CEFR C2 [V-doc: docs/curriculum/can-do.md]; terms [I].
 
 ### `cross-cultural-mediation`
-- **Form:** Norms of directness, consensus, punctuality, personal space; *du as* default [I].
+- **Form:** Norms of directness, consensus, punctuality, personal space; *du* as default [I].
 - **Use:** Mediating between Swedish and other norms [I].
 - **Pitfalls:** Stereotyping (all six) [V-doc: docs/languages/sv.md §6].
 - **Teach and prove:** Mediation scene. One productive use is a fair explanation.

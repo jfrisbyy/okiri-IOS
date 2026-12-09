@@ -4,8 +4,8 @@
 language: sv
 variety: Central Standard Swedish (rikssvenska), Stockholm and Mälardalen based; Finland Swedish and the regional standards accepted
 inventory_source: Engstrand, O. (1990). Illustrations of the IPA: Swedish. Journal of the International Phonetic Association 20(1), Cambridge University Press (pages given as 41–42 by PHOIBLE and 42–44 by eurphon.info) [V, secondary: the article's inventory read on 2026-12-09 through eurphon.info lang_id=26 and the Wikipedia article "Swedish phonology", which credits its vowel chart to Engstrand 1990: 42; the article itself was not read]
-pronunciation_concepts: 23
-written_by: Claude (session 7, stage 3 phonology), 2026-12-09
+pronunciation_concepts: 24
+written_by: Claude (session 7, stage 3 phonology), 2026-12-09; review resolution 2026-12-09 (docs/curriculum/reviews/sv.md)
 ```
 
 **Status.** Written 9 December 2026 for the readiness gate (STANDARD §2.3, check C4). Documents
@@ -38,12 +38,15 @@ consonant phonemes and nine vowel letters in long–short pairs [V, secondary: W
 
 ### Vowels
 
-Seventeen vowel phonemes in the standard analysis: nine long, eight short (long /ɛː/ has no
-distinct short partner, short /ɛ/ serves both *e* and *ä*) [V, secondary: WP; EUR].
+EUR lists 17 vowel phonemes (nine long, eight short), reflecting the central merger of short *e*
+and *ä*: long /ɛː/ has no distinct short partner, and short /ɛ/ serves both *e* and *ä*
+[V, secondary: EUR]. Wikipedia counts 18 vowel phonemes "in most dialects", where short *e* and
+*ä* stay apart [V, read 2026-12-09: https://en.wikipedia.org/w/index.php?title=Swedish_phonology&action=raw,
+lead]. The taught variety (central) has the merger, so 17 is the working count.
 
 | Letter | Long | Short | Pair (long / short) | Notes |
 |---|---|---|---|---|
-| i | /iː/ | /ɪ/ | *sil* / *sill* [V, secondary: WP] | Long /iː/ often ends in a fricated glide [ij] [V, secondary: EUR] |
+| i | /iː/ | /ɪ/ | *sil* / *sill* [V, secondary: WP] | Long /iː/ is often diphthongised [ij] [V, secondary: EUR]; any frication of the glide is [I] |
 | y | /yː/ | /ʏ/ | *syl* / *syll* [V, secondary: WP] | Out-rounded (lips pushed forward) [V, secondary: EUR] |
 | u | /ʉː/ | /ɵ/ | *ful* / *full* [V, secondary: WP] | In-rounded (lips compressed); the central "Swedish u" [V, secondary: EUR]. Long /ʉː/ glides [ʉβ] [V, secondary: EUR] |
 | o | /uː/ | /ʊ/ | *lo* / *lomma* [V, secondary: WP] | Letter *o* is also /oː/, /ɔ/ in many words (*son*, *kom*) [I] |
@@ -271,7 +274,7 @@ not measured.
 - **Sources:** Engstrand 1990 via [V, secondary: EUR; WP]; Riad 2014 [I].
 
 ### `nine-vowels`
-- **Target:** Nine vowel letters, seventeen vowel phonemes; the rounded front vowels /yː ʏ øː œ/;
+- **Target:** Nine vowel letters, seventeen vowel phonemes in the central count (EUR; WP has 18 for most dialects); the rounded front vowels /yː ʏ øː œ/;
   the central /ʉː ɵ/ for *u*; *o* as /uː ʊ/ in most words; short *e* = short *ä*; lowering of
   *ä*, *ö* before *r* [V, secondary: WP; EUR].
 - **Common errors:** en, es, pt-BR, hi: no front rounded vowels, so *y* becomes [i] or [u], *ö*
@@ -346,9 +349,9 @@ not measured.
   uvular [ʁ] plus the consonant (accepted, as southern Swedish) [I]. hi: has native retroflex [ʈ ɖ
   ɳ ʂ] (positive), but may add an [r] before them [I]. zh-Hans: *sh* [ʂ] is a ready retroflex
   (positive); *r* + *t* clusters may get an inserted vowel [I].
-- **Minimal pairs:** *bord* / *bod*, *fart* / *fat* (r-cluster / plain dental) [I]. The contrast is *r* present or absent; fusion itself is not contrastive.
-- **Scoring:** Transcript matching catches a missing *r* when it yields another word (*fat* for
-  *fart*); it cannot tell fused from unfused, and should not: both are accepted. Score presence of
+- **Minimal pairs:** *bord* / *bod* (r-cluster / plain dental) [I]; *fart* / *fat* is near-minimal only (short [a] + [ʈː] against long [ɑː] + [t]) [I]. The contrast is *r* present or absent; fusion itself is not contrastive.
+- **Scoring:** Transcript matching catches a missing *r* when it yields another word (*bod* for
+  *bord*); it cannot tell fused from unfused, and should not: both are accepted. Score presence of
   the cluster, not fusion. Not in level-up (D8).
 - **Sources:** [V, secondary: WP]; Riad 2014 [I].
 
@@ -369,7 +372,10 @@ not measured.
 ### `spoken-reduced-forms`
 - **Target:** Say the forms everyone says: *ja* for *jag*, *å* for *och* and *att*, *de* for
   *det*, *mej, dej, sej* for *mig, dig, sig*, *dom* for *de* and *dem*, *nåt* for *något*, *sen*
-  for *sedan* [V-doc: `docs/curriculum/sv.md` spoken-forms decision].
+  for *sedan* [V-doc: `docs/curriculum/sv.md` spoken-forms decision]. For recognition: the final
+  *-t* of the definite neuter suffix is silent in most dialects [V, read 2026-12-09:
+  https://en.wikipedia.org/wiki/Swedish_grammar, Articles and definite forms]; *dag*, *-ig*
+  adjectives and *mycket* often lose the final consonant [I].
 - **Common errors:** All six: spelling pronunciation of the written forms (*jag* with [ɡ], *mig*
   with [ɡ], *det* with [t], *och* with [k]) [I]. en, fr: *de* read as English or French [I].
 - **Minimal pairs:** None (the point is written vs spoken form). Label pairs: *mig* / *mej*, *de* /
@@ -399,8 +405,8 @@ not measured.
   rise. A final rise marks declarative-form and echo questions [I].
 - **Common errors:** en, es, pt-BR, fr: rise on every yes/no question, or questions made by rising
   intonation on a statement order (fr, pt-BR, es especially) instead of inversion [I]. zh-Hans: a
-  final particle habit has no Swedish equivalent; flat melody [I]. hi: final question particle
-  *kya* habit; rising pitch [I].
+  final particle habit has no Swedish equivalent; flat melody [I]. hi: clause-initial yes/no particle
+  *kyā* plus a final rise [I] (as in the notes, `questions-and-inversion`).
 - **Minimal pairs:** n/a: no lexical minimal pairs; the contrast is word order plus melody.
 - **Scoring:** Transcript matching checks word order (the grammar point) but not melody. Melody is
   feedback only [V-doc: `docs/curriculum/sv.md`]. Not in level-up (D8).
@@ -418,6 +424,24 @@ not measured.
   rejected; pronouncing a silent *d* or *h* usually still maps to the target word, so it passes.
   Phoneme scoring would catch the inserted segment; not built. Not in level-up (D8).
 - **Sources:** SSR [I]; Riad 2014 [I].
+
+### `consonant-clusters-and-r`
+- **Target:** Initial clusters (*sp*, *st*, *sk*, *str*, *skr*) and final clusters said without an
+  inserted vowel; the front *r* as a tap, trill or approximant (fricative [ʐ] also common in
+  central Swedish), uvular accepted; /v/ as labiodental [v], distinct from [w] and [b]
+  [V, read 2026-12-09: https://en.wikipedia.org/wiki/Swedish_phonology, rhotic variants; the
+  rest I].
+- **Common errors:** es: prothetic *e* before *s* + consonant; [b] and [β] for *v* [I]. pt-BR:
+  vowel added after final consonants; *t*, *d* palatalised before *i* [I]. zh-Hans: vowels
+  inserted inside clusters and after final consonants [I]. hi: *v* and *w* as one sound; a vowel
+  before *s* + consonant [I]. en: [ɹ] for *r* (accepted) [I]. fr: uvular *r* (accepted) [I].
+- **Minimal pairs:** *vin* / *bin* (v / b) [I]; cluster vs inserted vowel has no real-word pairs,
+  so it is taught by listening and imitation [I].
+- **Scoring:** Transcript matching catches *b* for *v* when it yields another real word
+  (*bin* for *vin*) and some inserted vowels when the result is rejected; it does not judge the
+  *r* (all variants are accepted anyway). Phoneme scoring would catch inserted vowels; not
+  built. Not in level-up (D8).
+- **Sources:** `docs/curriculum/sv.md`, contrast notes [V-doc]; [V] as tagged; Riad 2014 [I].
 
 **A2**
 
@@ -438,9 +462,10 @@ not measured.
 ### `compound-word-accent`
 - **Target:** Compounds take accent 2, with main stress on the first part and secondary stress on
   the last; in central Swedish the second accent peak falls on the secondary stress [I].
-- **Common errors:** All: stress on the last part (fr), or equal stress on both parts (es, pt-BR,
-  zh-Hans, hi) [I]. en: English compound stress is also first-part (positive); accent 2 melody
-  new [I].
+- **Common errors:** en: English compound stress is also first-part (positive), but the accent 2
+  melody is flattened [I]. fr: stress on the last part [I]. es, pt-BR: main stress shifted towards
+  the last part, as in their own compounds [I]. zh-Hans: a tone on each syllable [I]. hi: equal
+  stress on both parts [I]. (One prediction per language, shared with the notes entry.)
 - **Minimal pairs:** Compound vs phrase, labels: *'stor-stad* / *stor 'stad* (compound vs
   adjective + noun) [I]. No lexical pairs needed.
 - **Scoring:** Transcript matching cannot catch it. Feedback only, like `pitch-accent-1-and-2`

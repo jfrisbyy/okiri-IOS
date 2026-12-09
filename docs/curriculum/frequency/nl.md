@@ -58,7 +58,7 @@ version_pin: hermitdave/FrequencyWords commit 525f9b560de45753a5ea01069454e72e9a
 | 2 | **wordfreq** (Robyn Speer), Dutch | Blended Zipf frequencies, forms only | Wikipedia, subtitles, news, web, Twitter (5 sources for Dutch, "Large" list) [V README table] | Not counted | Data CC BY-SA 4.0, code Apache [V https://raw.githubusercontent.com/rspeer/wordfreq/master/README.md]; data "unlikely to be updated again" [V same]; the author asks that it not be converted to CSV because attribution gets stripped [V-doc `vocabulary-frequency-plan.md` §1.1] | [V] README read; package not installed | **Companion cross-check**: rank agreement (Checks) and a written-plus-spoken second opinion; never the ranking source (sunset, forms only) |
 | 3 | **SUBTLEX-NL** (Keuleers, Brysbaert & New 2010) | Subtitle word frequencies with contextual diversity | Film and TV subtitles, ~44M words [V-doc `docs/languages/nl.md` §2.1, I] | — | **Unread:** the Center for Reading Research site "had to [be] remove[d]" and is "under reconstruction" [V http://crr.ugent.be/]; the old SUBTLEX-NL URL returns 404 [V]. wordfreq states Brysbaert gave permission by e-mail to distribute SUBTLEX lists **within wordfreq** "for any purpose" with credit [V wordfreq README] | Licence of the stand-alone list not verifiable today | **Cross-check internal** only (through wordfreq, which bundles it); never primary, never shipped on its own |
 | 4 | **Corpus Gesproken Nederlands (CGN) 2.0.3** (Taalunie, via the Instituut voor de Nederlandse Taal) | Spontaneous and prepared speech NL and BE, transcripts, POS, lexica and frequency lists | ~900 hours spoken Dutch [V] | ~9M words [V-doc `docs/languages/nl.md` §2.1] | "This product is free, but signing a license agreement is required"; "For commercial use, see the commercial product page" [V https://taalmaterialen.ivdnt.org/download/tstc-corpus-gesproken-nederlands/]; commercial terms not read | [V] product page; licence text not read (it is inside the download) | **Cross-check internal**, and only once the licence is signed; a candidate future companion for spoken BE/NL balance if the commercial licence allows derived counts |
-| 5 | **NT2Lex** (Tack et al. 2018) | Frequencies graded A1–C1 from Dutch-as-a-foreign-language textbooks | NT2 textbooks and readers | 15,227 / 17,743 entries [V-doc `docs/curriculum/nl.md` §3, secondary] | Licence not visible [V-doc same]; https://cental.uclouvain.be/cefrlex/nt2lex/ did not answer today (connection failed) [V] | Unverified | **Cross-check internal** for level placement only |
+| 5 | **NT2Lex** (Tack et al. 2018) | Frequencies graded A1–C1 from Dutch-as-a-foreign-language textbooks | NT2 textbooks and readers | 17,743 words and expressions; 11,999 senses and 8,934 synsets linked to Open Dutch WordNet [V https://aclanthology.org/W18-0514/, abstract read 2026-12-09] | Licence not visible [V-doc same]; https://cental.uclouvain.be/cefrlex/nt2lex/ did not answer today (connection failed) [V] | Unverified | **Cross-check internal** for level placement only |
 | 6 | **Leipzig Corpora Collection**, Dutch news and web | Word counts from news and web | Leipzig | Not checked | Wiktionary lists Leipzig as "CC BY-4.0" [V https://en.wiktionary.org/wiki/Wiktionary:Frequency_lists/Dutch]; Leipzig's own terms **not read**: https://wortschatz.uni-leipzig.de/en/download/Dutch served a "Making sure you're not a bot!" page to scripts and https://downloads.wortschatz-leipzig.de/corpora/ returned 403 [V]. I did not try to get round the check | Licence unverified at source | **Not used** until the terms are read in a browser; then a candidate companion for the written profile (B2+ reading) |
 | 7 | **OPUS OpenSubtitles v2018, monolingual `nl`** | Running subtitle text (keeps apostrophes, context for separable verbs) | OpenSubtitles | `https://object.pouta.csc.fi/OPUS-OpenSubtitles/v2018/mono/nl.txt.gz` exists, 990,401,894 bytes, last-modified 17 Nov 2018 [V HTTP HEAD]; not downloaded | No formal licence stated [V-doc `vocabulary-frequency-plan.md` §1.1, inferred there]; the OPUS landing pages returned 404 today [V] | [V] file exists | **Cross-check internal** only (apostrophe-clitic and particle-verb ratios, Build); never ranks, never ships |
 | 8 | **UD Dutch-Alpino** and **UD Dutch-LassySmall** | Lemmatised, tagged, parsed text | News (Alpino), Wikipedia (LassySmall) | 208,613 and 297,065 tokens [V UD pages] | "License: CC BY-SA 4.0" on both UD pages [V https://universaldependencies.org/treebanks/nl_alpino/index.html, …/nl_lassysmall/index.html]; Alpino's LICENSE.txt is the CC BY-SA 4.0 text [V]. LassySmall's LICENSE.txt says CC BY-SA 4.0 but links the **by-nc-sa** URLs [V https://raw.githubusercontent.com/UniversalDependencies/UD_Dutch-LassySmall/master/LICENSE.txt] | [V] | Lemmatiser training data (via Stanza or spaCy), lemma sanity check and POS shares for ambiguous forms; too small to rank |
@@ -150,14 +150,20 @@ Adapted Material) read as quoted there [V].
    *'s* are not in the list at all [V computed]. Rules *(judgement; ratios to be measured in OPUS
    v2018 text, source 7, internally)*:
    - *z* → *z'n* → lemma *zijn* (possessive). *m* → *m'n* (possessive *mijn*) and *'m* (reduced
-     *hem*) [I], split by the OPUS ratio. *d* and most of *r* → *d'r* → *haar* [I].
+     *hem*) [I], split by the OPUS ratio. *d* and *r* → *d'r*/*'r*, which stands both for *haar*
+     (pronoun and possessive) and for *er* (presentative, locative and with prepositions) [I]:
+     split between *haar* and *er* by the OPUS v2018 ratio measured on apostrophe-bearing running
+     text (review A9).
    - *n* → the article *'n* (reduced *een*) plus the second half of *m'n* and *z'n*: subtract the
      *m'n* and *z'n* counts and give the rest to *een*.
    - *t* → *'t* → *het*. *k* → *'k* → *ik* [V-doc `docs/languages/nl.md` §2.3 for the forms].
-   - *s* → three sources: the *'s* of time adverbs (*'s ochtends*), the reduced *is*, and the
-     plural or genitive *-'s* after a vowel (*auto's*, *Anna's*) [V-doc same, I]. The plural half
-     is already absorbed: *auto* (rank 247) includes the split plurals, which is harmless for lemma
-     counting. Give *s* to *is* by the OPUS ratio and drop the remainder *(judgement)*.
+   - *s* → four sources: *'s* as the usual written reduction of *eens* (the modal particle, as in
+     the pinned particle list) [I], the *'s* of time adverbs (*'s ochtends*), the plural or genitive
+     *-'s* after a vowel (*auto's*, *Anna's*) [V-doc same, I], and a rarer reduced *is* [I]. The
+     plural half is already absorbed: *auto* (rank 247) includes the split plurals, which is
+     harmless for lemma counting. Split *s* between *eens*, the time adverbs
+     and *is* by the OPUS v2018 ratio measured on apostrophe-bearing running text, and drop
+     the plural/genitive remainder *(judgement; review A9)*.
    - The reduced forms are also **pinned** (step 7), so their teaching order does not depend on
      the repair.
 4. **Filter artefacts, names and English.**
@@ -186,7 +192,10 @@ Adapted Material) read as quoted there [V].
    - **Strong language:** *verdomme* 316, *klootzak* 594, *shit* 921, *kanker* 1,971 (also the
      disease word), *godverdomme* 2,280, *fuck* 2,464 [V computed]. Flag `vulgar`: never taught
      proactively, register label on tap; they feed only `strong-language-awareness` (C1,
-     recognition only) [V-doc map]. The disease-based curses are a separate high-offence flag [V-doc
+     recognition only) [V-doc map]. The flag is **sense-level** for dual-use forms (review B24):
+     *kanker* stays teachable in its medical sense for `health-vocab` (A2) and
+     `science-environment-vocab` (B2), and only the curse use carries the high-offence label;
+     the review of the list adds any other dual-use form it finds *(judgement)*. The disease-based curses are a separate high-offence flag [V-doc
      map, `strong-language-awareness`].
    - **Interjections and hesitations** (*oh*, *uh*, *eh*, *ah*, *um*, *ha*) [V computed in the
      top 2,300]: flag `interjection`; coverage rank only.
@@ -220,7 +229,12 @@ Adapted Material) read as quoted there [V].
      verbs comes from the map concepts `separable-verbs` and `particle-verb-families` [V-doc map].
 6. **Rank** lemmas by summed counts; keep two ranks, as French §3.6 [V-doc]: the **coverage
    rank** (raw) and the **teaching rank** (genre and `vulgar` adjustments, pinned lists).
-7. **Hand-pinned lists** (teaching rank fixed at the top of their band, whatever the counts):
+7. **Hand-pinned lists** (teaching rank fixed at the top of their band, whatever the counts). A
+   pinned item's band is the band of the lowest-level concept that teaches it, not its count band
+   (review B23): numbers, pronouns, possessives, function words, greetings, days, months, seasons
+   and colours band 1 (A1); ordinals band 1 (A1, `numbers-time`); *even*, *maar*, *eens* band 3
+   (A2, `softening-even-maar-eens`); the other modal particles band 4 (B1, `modal-particles`);
+   *men* band 4 (B1, recognised) *(judgement)*:
    - **Numbers** 0–20, tens, *honderd*, *duizend*, ordinals, and the clock words *half*, *kwart*,
      *voor*, *over* [V-doc map `numbers-time`].
    - **Pronouns**, full and reduced: *ik*, *jij*/*je*, *u*, *hij*, *zij*/*ze*, *het*, *wij*/*we*,
@@ -236,8 +250,14 @@ Adapted Material) read as quoted there [V].
      *alstublieft* [I] (native check of the set).
    - **Days, months, seasons** and **colours** (map A1 concepts) [V-doc map].
 8. **Variety tag.** Each lemma NL, BE or shared [V-doc brief §2.2 step 3]. FrequencyWords mixes
-   both and is probably Netherlands-heavy [I]; Belgian lexis is under-ranked and is taken from
-   the map's `flemish-everyday-recognition` list, not from these counts *(judgement)*.
+   both and is probably Netherlands-heavy [I]; Belgian lexis is under-ranked and is taken from a
+   reviewed **NL–BE pair file**, not from these counts *(judgement; review B22)*. The map has no
+   such list today (its `flemish-everyday-recognition` row is a description), so the file is
+   authored and reviewed under `flemish-everyday-recognition` and `synonym-precision`, or built
+   from Van Dale or Taalunie labels if a licence allows; owner decision, map §6 call 15. Location
+   and format: `docs/curriculum/frequency/nl-variants.tsv`, columns `lemma_nl`, `lemma_be`,
+   `concept_id`, `note`. Until it exists, step 8 tags only the lemmas the notes name and the
+   variant-pair feed rule is off.
 9. **Output** the CC BY-SA TSV (columns as French §3.1 [V-doc]: `lemma`, `rank`, `coverage_rank`,
    `pos`, `band`, `flags`, plus `article` (de/het) and `variety`), the form-to-lemma map, and the
    licence file. Glosses go to the separate Okiri file (Licence obligations, D).
@@ -303,9 +323,9 @@ exception [V-doc]). Concept ids and levels are from `docs/curriculum/nl.md` [V-d
 
 | Concept(s) | Level | Draws first from | Notes |
 |---|---|---|---|
-| `everyday-vocab`, `common-verbs`, `common-adjectives` | A1 | bands 1–2 | The spine of A1; `common-verbs` marks separable and irregular verbs (the `split_underestimate` flag, Build 5) |
+| `everyday-vocab`, `common-verbs`, `common-adjectives` | A1 | bands 1–2 | The spine of A1 (ranks 1–1,000, matching the notes since 2026-12-09, review B25); `common-verbs` marks separable and irregular verbs (the `split_underestimate` flag, Build 5) |
 | `numbers-time`, `days-months-seasons`, `colors-vocab` | A1 | pinned lists | Closed sets, taught whole |
-| `family-vocab`, `food-drink-vocab`, `home-vocab`, `body-vocab`, `clothing-vocab`, `weather-vocab`, `places-town-vocab`, `directions-vocab`, `jobs-vocab` | A1 | bands 1–3, then situational | Theme sets; each noun with *de* or *het* (`de-vs-het`); lexicalised diminutives from the exception list for drinks and snacks |
+| `family-vocab`, `food-drink-vocab`, `home-vocab`, `body-vocab`, `clothing-vocab`, `weather-vocab`, `places-town-vocab`, `directions-vocab`, `jobs-vocab` | A1 | bands 1–3, then situational | Theme sets; band-3 words only as situational exceptions (French §3.7 [V-doc]); each noun with *de* or *het* (`de-vs-het`); lexicalised diminutives from the exception list for drinks and snacks |
 | `shopping-money-vocab`, `travel-transport-vocab`, `health-vocab`, `daily-routine-vocab`, `leisure-sports-vocab`, `describing-people`, `feelings-vocab`, `nature-and-animals-vocab`, `confusable-verbs` | A2 | band 3, then bands 1–2 not yet taught, then situational | `daily-routine-vocab` depends on particle-verb rejoining; until then its verbs are chosen from the map, ordered by joined-form rank |
 | `work-and-study-vocab`, `technology-internet-vocab`, `housing-vocab`, `everyday-admin-vocab`, `false-friends`, `particle-verb-families` | B1 | band 4, then gaps below | `technology-internet-vocab` uses the English-loan tag (loans with Dutch inflection count as Dutch lemmas [V-doc map §3]); `false-friends` is keyed by native language (en, es, zh-Hans, hi, pt-BR, fr) and is not rank-driven |
 | `news-and-media-vocab`, `society-politics-vocab`, `business-and-economy-vocab`, `science-environment-vocab`, `arts-culture-vocab`, `word-building` | B2 | band 5, then gaps below | Subtitle ranks under-rate news words; once a written companion is licensed (Leipzig, if verified) the written rank breaks ties *(judgement)*. `word-building` uses the compound splitter's head and affix counts |
@@ -333,7 +353,7 @@ seeded in teaching-rank order, because 42 vocabulary concepts cannot carry 12,00
 - **Dutch-specific:** the device lemmatiser must rejoin separable verbs within a caption line
   (particle at the end of the clause) before looking up ranks, or the feed will over-rate clips
   full of particle verbs as easy *(judgement)*; and NL/BE variant pairs count as one known item
-  before B1 [V-doc map §3].
+  before B1 [V-doc map §3], once the pair file of Build step 8 exists.
 
 ---
 
@@ -372,8 +392,9 @@ seeded in teaching-rank order, because 42 vocabulary concepts cannot carry 12,00
   at or below that level? Flags placement outliers, not ranks.
 - **Lemmatiser agreement:** Stanza vs spaCy on the top 12,000 forms; report the disagreement
   rate and review the top 2,000 by hand.
-- **Repair ratios:** the apostrophe-clitic and particle-verb ratios measured on OPUS v2018
-  running text (internal) and logged with the build.
+- **Repair ratios:** the apostrophe-clitic ratios (*s* → *eens* / time adverbs / *is*; *d*, *r* →
+  *haar* / *er*; *m* → *mijn* / *hem*) and particle-verb ratios measured on OPUS v2018 running
+  text (internal) and logged with the build.
 - **Lemma coverage curve:** recompute the table in Targets and bands on lemmas, after filters,
   and replace the form figures.
 - **Map audit:** every map vocabulary concept gets at least its band's share of top-ranked

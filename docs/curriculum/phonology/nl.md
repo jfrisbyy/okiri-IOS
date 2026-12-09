@@ -26,15 +26,16 @@ pronunciation_concepts: 23
 - **P3** Wikipedia, "Dutch phonology", raw wikitext read 2026-12-09 at
   https://en.wikipedia.org/w/index.php?title=Dutch_phonology&action=raw . A secondary source; the
   claims used here are the ones it attributes to Collins & Mees (2003), Booij (1999), Gussenhoven
-  (1999, 2007) and Sebregts (2014). Tagged [V, secondary]: what P3 says was read today, the
-  underlying books were not.
+  (1999, 2007) and Sebregts (2014). Tagged [V P3 (Wikipedia)]: verified today, but the verified
+  source is Wikipedia, a secondary source; the underlying books were not read (review A7,
+  2026-12-09).
 - **P4** Taalportaal (Instituut voor de Nederlandse Taal), Dutch phonology table of contents, read
   2026-12-09 at https://www.taalportaal.org/taalportaal/topic/link/syntax__Dutch__phonology.13.html .
   Only the topic list was read (it lists final devoicing, voice assimilation, n-deletion, schwa
   epenthesis and deletion, degemination, casual speech, word stress, compound stress, intonation).
   [V, TOC only]; use it as the place to check the [I] claims below.
 - **P5** ToDI (Transcription of Dutch Intonation), second edition, https://todi.cls.ru.nl/ ,
-  reachable 2026-12-09 (only the title page was read). [V site; content I]
+  reachable 2026-12-09 (only the title page was read). [I; URL as a pointer]
 - Books not read today: Collins, B. & Mees, I. M. (2003). *The Phonetics of English and Dutch*,
   5th ed., Brill [I]; Booij, G. (1995). *The Phonology of Dutch*, OUP [I]; Gussenhoven, C. (1999).
   Dutch. In *Handbook of the IPA*, CUP, 74–77 (the reprint of P1, as P2's reference list states
@@ -70,7 +71,7 @@ P1's key words (single words, attested in P1 [V-att P1]): *pen*, *ben*, *mens*, 
 Main allophones and remarks, all from P1 [V P1] unless tagged otherwise:
 - /p t k/ are voiceless **unaspirated**; /b d/ are fully voiced. There is no native /g/: "marginal
   [g] … occurs in a small number of loans"; [g] also arises from /k/ before /b d/ (P3 gives
-  *zakdoek* [V, secondary]; P2 gives *zakdoek* and *dekbed* for Belgian Dutch [V P2]).
+  *zakdoek* [V P3 (Wikipedia)]; P2 gives *zakdoek* and *dekbed* for Belgian Dutch [V P2]).
 - Alveolars except /r/ are laminal; /s z/ may have "only mid-to-low pitched friction" in the
   Netherlands. [c ɲ ʃ] are /t n s/ before /j/, so P1 analyses them as sequences with /j/.
 - /ɦ/ "tends to be only weakly voiced". /ʋ/ is labiodental and is realised as [β] in the coda.
@@ -82,7 +83,7 @@ Main allophones and remarks, all from P1 [V P1] unless tagged otherwise:
   south and Belgium keep two fricatives, voiced [ɣ] and voiceless [x], at a velar or post-palatal
   place (the "soft g"): P2 lists *chijl* [x] and *geil* [ɣ] and says Belgian Dutch "has a voiced
   and voiceless velar fricative: these are absent in the Netherlands", where "a voiceless uvular
-  fricative … does not occur in Belgian Dutch" [V P2]; P3 gives the same split [V, secondary].
+  fricative … does not occur in Belgian Dutch" [V P2]; P3 gives the same split [V P3 (Wikipedia)].
 - **Phonotactics:** "Voiced obstruents and /ɦ/ do not occur in the coda" (final devoicing); /v/ is
   restricted to positions between voiced segments in the word [V P1]. Word-final fricatives are
   always voiceless in Belgian Dutch too [V P2].
@@ -115,7 +116,7 @@ three wide diphthongs. P1's key words in brackets [V-att P1].
 - Belgian Dutch has twelve monophthongs and three diphthongs; P2 notes Antwerp speakers bring [i]
   and [ɪ], [a] and [ɑ], [y] and [ʏ] close together [V P2].
 - **Polder Dutch** (Randstad and around): /ɛi œy ʌu/ start lower, near [aɪ aʏ aʊ], with
-  /eː øː oː/ lowered towards [ɛɪ œʏ ɔʊ] [V, secondary P3; Stroop 1998 I].
+  /eː øː oː/ lowered towards [ɛɪ œʏ ɔʊ] [V P3 (Wikipedia); Stroop 1998 I].
 
 **Tone and pitch accent:** none lexically. Dutch is a stress language with intonational pitch
 accents placed by focus [V P1].
@@ -136,12 +137,12 @@ spelling (woordenlijst.org) is the reference for spellings [V-doc `nl.md` header
   letters. *ee* at the end of a word stays double (*zee*); *ie*, *oe*, *eu* are never single.
 - Unstressed *e* is usually schwa: the *-e*, *-en*, *-el*, *-er* endings, prefixes *be-*, *ge-*,
   *ver-*, *te-*. The *-ig* and *-lijk* endings have schwa (*-lijk* is [lək]); the article *een* is
-  [ən], the numeral *één* is [eːn] (the accents are written to separate them) [V, secondary P3 for
+  [ən], the numeral *één* is [eːn] (the accents are written to separate them) [V P3 (Wikipedia) for
   *een*/*één*; rest I].
 - Diaeresis (*trema*) marks a new syllable where letters would otherwise merge: *geërgerd*,
   *ruïne*, *België* [I].
 - Acute accents mark emphasis or the numeral (*één*, *dé*), and occur in French loans (*café*);
-  the grave occurs in a handful of words (*hè*, *è*) [I].
+  the grave occurs in the interjection *hè* and in French loans (*crème*, *scène*) [I].
 
 **Diphthongs and spelling pairs** (`diphthongs-ui-eu-ij`) [I]:
 - *ij* and *ei* are the same sound /ɛi/; *ou* and *au* are the same sound /ʌu/. The choice is
@@ -154,12 +155,12 @@ spelling (woordenlijst.org) is the reference for spellings [V-doc `nl.md` header
 
 **Consonants** [I unless tagged]:
 - *g* and *ch* = /χ/ (Netherlands) or [ɣ]/[x] (south, Belgium) [V P1, P2]; *g* = [ʒ] in French
-  loans (*garage*), [g] in English loans (*goal*) [V, secondary P3 for *goal*].
+  loans (*garage*), [g] in English loans (*goal*) [V P3 (Wikipedia) for *goal*].
 - *ng* = /ŋ/ (*eng*) [V-att P1]; *nk* = [ŋk].
 - *sch* at the start of a syllable = /sχ/; word-final *-isch* = /is/ (*logisch*) and *-sche* =
   /sə/; *schr-* = /sχr/.
 - *w* = /ʋ/ (Netherlands), [w]-like in Belgium [V P1, P2]; *v* = /v/ often devoiced to [f] in the
-  Netherlands; *z* = /z/ [V, secondary P3].
+  Netherlands; *z* = /z/ [V P3 (Wikipedia)].
 - *j* = /j/ (*jas*) [V-att P1]; *tj* = [c] (*ketjap*), *sj* = [ʃ] (*chef* is spelled with *ch*)
   [V P1]. Diminutive *-tje*, *-je*: [cə]/[jə] [I].
 - *th* = /t/ (*thee*); *ph* = /f/; *c* = /k/ or /s/ in loans; *qu* = /kʋ/; *x* = /ks/ [I].
@@ -167,7 +168,7 @@ spelling (woordenlijst.org) is the reference for spellings [V-doc `nl.md` header
   spelling keeps *d* by analogy with the plural (*hond*, *honden*) [V P1 for the rule; spelling I].
 - Past tense *-te* vs *-de* follows the stem's underlying final consonant (the "'t kofschip" rule
   taught in schools) [I; P3 gives *lachte*/*loogde* as evidence that /χ/ and /ɣ/ remain distinct
-  underlyingly, V, secondary].
+  underlyingly, V P3 (Wikipedia)].
 
 **Irregular and loan spellings learners meet early** [I]: *bureau*, *cadeau*, *jus* (French),
 *computer*, *meeting* (English, English vowels kept), *jury* [ʒ] (P1 [V-att P1]), and names.
@@ -179,19 +180,19 @@ spelling (woordenlijst.org) is the reference for spellings [V-doc `nl.md` header
 **Word stress** (`word-stress`, `compound-and-prefix-stress`):
 - P1's rule: main stress falls on the antepenult, penult or final syllable if the penult is open,
   and on the penult or final syllable if the penult is closed [V P1]. In practice native Germanic
-  words stress the root, usually the first syllable [V, secondary P3].
+  words stress the root, usually the first syllable [V P3 (Wikipedia)].
 - Prefixes *be-*, *ge-*, *ver-*, *ont-*, *her-*, *er-* are unstressed; separable particles are
   stressed (*opbellen*), inseparable prefixes are not [I].
 - Stress minimal pairs are rare; P1's examples: *canon* (first-syllable stress) vs *kanon*
   (final), *Servisch* vs *servies* [V P1].
-- Compounds stress the first element (P3 gives *appeltaart*, *luidspreker*) [V, secondary P3].
+- Compounds stress the first element (P3 gives *appeltaart*, *luidspreker*) [V P3 (Wikipedia)].
   Verb pairs differ by particle vs stem stress: *voorkomen* (to occur, particle stressed) vs
   *voorkomen* (to prevent, stem stressed) [I].
 - Loanwords keep their source stress (French final: *cadeau*; Latinate *-iteit*, *-tie*, *-eur*
   stress-bearing) [I; P4 lists "stress-bearing suffixes", TOC only].
 
 **Rhythm** (`sentence-stress-and-rhythm`): stress-timed with a trochaic preference; unstressed
-vowels reduce to schwa [V, secondary P3].
+vowels reduce to schwa [V P3 (Wikipedia)].
 
 **Intonation** (`question-intonation`, `intonation-patterns`, `contrastive-focus-accent`,
 `expressive-intonation`):
@@ -213,19 +214,19 @@ vowels reduce to schwa [V, secondary P3].
 Processes heard in the feed, with their status for Okiri:
 - **Final devoicing** across the board: voiced obstruents do not occur in the coda [V P1].
 - **Progressive devoicing:** a fricative after an obstruent is devoiced (*het vee* is given as
-  [(ɦ)ət feː] by P3) [V P1 for the rule; V, secondary P3 for the example].
+  [(ɦ)ət feː] by P3) [V P1 for the rule; V P3 (Wikipedia) for the example].
 - **Regressive voicing:** obstruents may be voiced before /b d/ (P3 gives *ik ben* with [ɡ]; P2
-  *zakdoek*, *dekbed*) [V P1, P2; V, secondary P3].
+  *zakdoek*, *dekbed*) [V P1, P2; V P3 (Wikipedia)].
 - **Voicing of final fricatives before vowels:** "post-sonorant word-final fricatives, particularly
   /s/, may be voiced before vowels" [V P1].
 - **Degemination:** identical consonants across a boundary are said once [V P1].
 - **n-deletion:** the *n* of *-en* is usually dropped in the Netherlands, making *-en* and *-e*
   sound alike; north-east and south-west speakers keep *n* and drop the schwa instead
-  [V, secondary P3; P4 lists n-deletion, TOC only].
+  [V P3 (Wikipedia); P4 lists n-deletion, TOC only].
 - **Schwa epenthesis:** a schwa between /l r/ and a final consonant, *melk* as [mɛlək]; P3 says it
-  occurs in all types of Dutch [V, secondary P3]. Accepted, never required.
-- **Schwa and vowel reduction** in unstressed syllables, stronger in fast and casual speech [V,
-  secondary P3; P4 lists "vowel reduction in unstressed syllables", TOC only].
+  occurs in all types of Dutch [V P3 (Wikipedia)]. Accepted, never required.
+- **Schwa and vowel reduction** in unstressed syllables, stronger in fast and casual speech [V P3
+  (Wikipedia); P4 lists "vowel reduction in unstressed syllables", TOC only].
 - **Weak forms** (`weak-forms`): *'t*, *'n*, *je*, *ze*, *we*, *m'n*, *z'n*, *d'r*, *'k* [I];
   P1's own transcription writes *'t* as [ət] [V-att P1].
 - **Heavy reductions** (`connected-speech-reductions`): dropped *t* after consonants (*niet*,
@@ -244,12 +245,12 @@ Processes heard in the feed, with their status for Okiri:
 - **Accepted in grading, never marked wrong:** Belgian Standard Dutch (*VRT-Nederlands*) with
   monophthongal /eː øː oː/, [w], alveolar trilled /r/, soft *g* with /ɣ/–/x/ contrast, voiced *v*
   and *z*, kept final *n* [V P2 for the phonetics; V-doc `nl.md` header for the policy].
-  Surinamese Dutch pronunciation (P3 reports [w] in Suriname, V, secondary) [V-doc `nl.md`].
+  Surinamese Dutch pronunciation (P3 reports [w] in Suriname, V P3 (Wikipedia)) [V-doc `nl.md`].
 - **Netherlands variation also accepted:** devoiced *v* (P3: hardly any Northern speakers
-  consistently contrast /v/ and /f/, citing Collins & Mees [V, secondary]); approximant
-  ("Gooise") *r* in the coda, rising in the Randstad [V, secondary P3; Sebregts I]; uvular *r*
+  consistently contrast /v/ and /f/, citing Collins & Mees [V P3 (Wikipedia)]); approximant
+  ("Gooise") *r* in the coda, rising in the Randstad [V P3 (Wikipedia); Sebregts I]; uvular *r*
   (majority per P1 [V P1]); Polder Dutch lowered *ei*, *ui*, *ou* (heard and accepted, not
-  modelled) [V, secondary P3; V-doc `nl.md` §4].
+  modelled) [V P3 (Wikipedia); V-doc `nl.md` §4].
 - **Recognition only:** regional accents (Limburg, Brabant, West Flanders, Amsterdam,
   Rotterdam), *tussentaal*, dialects (`regional-accents`, `variety-and-dialect-awareness`)
   [V-doc `nl.md`].
@@ -287,20 +288,24 @@ Processes heard in the feed, with their status for Okiri:
 
 - **Target:** *g* and *ch* as a fricative: uvular /χ/ in the Netherlands target, velar or
   post-palatal [x]/[ɣ] (soft *g*) accepted (A1). Never a plosive [g] in native words; [g] only in
-  English loans (*goal*) and from assimilation (*zakdoek*) [V P1, P2; V, secondary P3].
+  English loans (*goal*) and from assimilation (*zakdoek*) [V P1, P2; V P3 (Wikipedia)].
 - **Common errors:** en, pt-BR, fr, zh-Hans: plosive [g] from spelling, or [k] for *ch*; English
   speakers may say [h] [I]. es: Spanish *j* is close to the northern sound (positive) [V-doc
   `nl.md` §5]. zh-Hans: pinyin *h* is close (positive) [V-doc]. hi: the fricative exists in
   Urdu-origin words (positive) [V-doc]. pt-BR: initial *r* as [x] or [h] helps (positive) [V-doc].
   fr: confusing it with the uvular *r* [I]. All: dropping it before consonants (*gr-*, *-cht*) [I].
+  *h* [ɦ] (concept widened to "g, ch and h", review B8): fr speakers drop it [V-doc `nl.md` §5];
+  es (no [ɦ]) and pt-BR (no word-initial *h*) drop it or say it as their *j* or *r*, merging it
+  with *g* [I].
 - **Minimal pairs:** *kat*–*gat* (/k/–/χ/) [V-att P1]; *chijl*–*geil* (Belgian /x/–/ɣ/) [V-att
-  P2]; *goal*–*kool* (loan /g/–/k/) [V, secondary P3]; *goud*–*koud*, *geel*–*keel*, and with /ɦ/:
-  *goed*–*hoed*, *geel*–*heel* [I].
+  P2]; *goal*–*kool* (loan /g/–/k/) [V P3 (Wikipedia)]; *goud*–*koud*, *geel*–*keel*, and with /ɦ/:
+  *goed*–*hoed*, *geel*–*heel* [I]; listening for a dropped *h* uses *hoed*–*goed* and *heel*–*geel* [I].
 - **Scoring:** Transcript matching catches *g*/*k* swaps that make another word (*koud* for
   *goud*) and *g*/*h* swaps (*hoed* for *goed*); a plosive [g] in a word with no [g]-twin is
-  probably transcribed as the target and passes [I]. Phoneme scoring rates fricative vs plosive
-  reliably [V-doc `nl.md` §4]. Soft and hard *g* both accepted, never marked wrong.
-- **Sources:** P1, P2 [V]; P3 [V, secondary]; `nl.md` §4–§5 [V-doc].
+  probably transcribed as the target and passes [I]; a dropped *h* is caught only where it makes
+  another word [I]. Phoneme scoring, once built, rates fricative vs plosive reliably [V-doc
+  `nl.md` §4]. Today: listening minimal pairs are the primary check, Say-it is feedback. Soft and hard *g* both accepted, never marked wrong.
+- **Sources:** P1, P2 [V]; P3 [V P3 (Wikipedia)]; `nl.md` §4–§5 [V-doc].
 
 ### `diphthongs-ui-eu-ij`
 
@@ -319,32 +324,32 @@ Processes heard in the feed, with their status for Okiri:
   *zuid*); it cannot see *ij*/*ei* or *ou*/*au* errors at all because they are homophones, so
   spelling drills, not speech, test those [I]. Phoneme scoring rates *ui* vs *ou*/*au* and *eu* vs
   *oe* reliably, *ij* vs *ee* with care [V-doc `nl.md` §4].
-- **Sources:** P1, P2 [V]; P3 (Polder Dutch) [V, secondary]; `nl.md` §4–§5 [V-doc].
+- **Sources:** P1, P2 [V]; P3 (Polder Dutch) [V P3 (Wikipedia)]; `nl.md` §4–§5 [V-doc].
 
 ### `schwa-and-final-n`
 
 - **Target:** Schwa in unstressed *e*, *-lijk*, *-ig*, the article *een*; *-en* said [ə] in the
-  Netherlands target, [ən] or syllabic [n] accepted (Belgian, north-east) (A1) [V, secondary P3;
+  Netherlands target, [ən] or syllabic [n] accepted (Belgian, north-east) (A1) [V P3 (Wikipedia);
   policy V-doc `nl.md`].
 - **Common errors:** es, pt-BR, hi: full vowel [e] for every written *e* [I]. fr: nasalising
   *-en* [V-doc `nl.md` §5]. pt-BR: nasal vowels carried into *-en* [V-doc]. en: generally good
   with schwa (positive), but may stress the ending [I]. zh-Hans: adding a full vowel after final
-  *n* [I]. All: saying *een* as *één* (changes "a" into "one") [V, secondary P3 for the contrast].
+  *n* [I]. All: saying *een* as *één* (changes "a" into "one") [V P3 (Wikipedia) for the contrast].
 - **Minimal pairs:** *een*–*één* (schwa vs full vowel, written apart by the accent) [V, secondary
   P3]. No minimal pair for final *n*: *-en* and *-e* forms become homophones in the Netherlands
-  [V, secondary P3]; label contrast "*lopen* with and without [n]" [I].
+  [V P3 (Wikipedia)]; label contrast "*lopen* with and without [n]" [I].
 - **Scoring:** Transcript matching cannot hear dropped or kept *n*: the recogniser writes *-en*
   either way, and both are accepted [I]. Schwa vs full vowel: not visible in a transcript except
   *een*/*één*, which recognisers usually write without accents (so not reliable) [I]. Phoneme
   scoring "with care" for schwa; final *-n* feedback only [V-doc `nl.md` §4].
-- **Sources:** P1 (schwa as a phoneme) [V]; P3 (n-deletion, *een*/*één*) [V, secondary]; P4
+- **Sources:** P1 (schwa as a phoneme) [V]; P3 (n-deletion, *een*/*één*) [V P3 (Wikipedia)]; P4
   [V, TOC only]; `nl.md` [V-doc].
 
 ### `r-variants`
 
 - **Target:** Any of the accepted *r* sounds: alveolar tap or trill, uvular trill or approximant,
   and the coda approximant of much Netherlands speech; the learner keeps *r* audible (A1)
-  [V P1, P2; V, secondary P3].
+  [V P1, P2; V P3 (Wikipedia)].
 - **Common errors:** en: dropping coda *r* entirely (non-rhotic accents) or using the English
   [ɹ] in onsets (accepted in coda only) [I]. zh-Hans: *r*/*l* confusion and pinyin *r* [ʐ] [I].
   es, pt-BR: Spanish trill fine (positive); pt-BR initial *r* as [h] may sound like Dutch *h* [I].
@@ -354,24 +359,25 @@ Processes heard in the feed, with their status for Okiri:
 - **Scoring:** Transcript matching catches only *r*→*l* or dropped *r* that make another word
   (*lat* for *rat*) [I]. The *r* variant itself is not scored, feedback only, every variant
   accepted [V-doc `nl.md` §4].
-- **Sources:** P1, P2 [V]; P3 (Sebregts' city figures) [V, secondary]; Sebregts 2015 [I].
+- **Sources:** P1, P2 [V]; P3 (Sebregts' city figures) [V P3 (Wikipedia)]; Sebregts 2015 [I].
 
 ### `w-v-f-z-s-sounds`
 
-- **Target:** *w* as labiodental [ʋ] (Netherlands) or [w]-like (Belgium, accepted), never English
-  [w]; *v* and *z* voiced or devoiced, both accepted; *f* and *s* voiceless (A1) [V P1, P2; V,
-  secondary P3].
-- **Common errors:** en: English rounded [w] for *w*; voicing *v*/*z* is fine, devoicing optional
+- **Target:** *w* as labiodental [ʋ] (Netherlands target); labial-velar [w] (Belgian and
+  Surinamese Dutch) accepted [V P2; V P3 (Wikipedia) for Suriname]; *v* and *z* voiced or devoiced, both accepted; *f* and *s* voiceless (A1) [V P1, P2; V P3
+  (Wikipedia)].
+- **Common errors:** en: English rounded [w] for *w*, which is accepted because Belgian and
+  Surinamese Dutch use [w]; only a *w*/*v* swap that makes another word is corrected; voicing *v*/*z* is fine, devoicing optional
   [V-doc `nl.md` §5; detail I]. es: *b*/*v* merger, so *v* as [b] or [β], *w* as [gw] [V-doc
   `nl.md` §5; detail I]. hi: *v*/*w* one sound close to Dutch *w* (positive) but may use it for
   *v* too [V-doc]. pt-BR, fr: *w* as [w] or [v] in loans [I]. zh-Hans: *v* as [w] [I].
 - **Minimal pairs:** *fel*–*vel*, *ceel*–*zeel* (Belgian voicing contrast) [V-att P2]; *wet*–*vet*,
   *wol*–*vol* [I]; *wang* as P1's /ʋ/ key word [V-att P1].
 - **Scoring:** Transcript matching catches *w*/*v* swaps that make another word (*vet* for
-  *wet*); it cannot see English [w] vs [ʋ] or *v*/*f* voicing [I]. Labiodental *w* vs English *w*
-  is listed as reliably scorable with phoneme scoring; *v*/*z* voicing is feedback only [V-doc
-  `nl.md` §4].
-- **Sources:** P1, P2 [V]; P3 (Collins & Mees on /v/–/f/) [V, secondary]; `nl.md` §4–§5 [V-doc].
+  *wet*); it cannot see English [w] vs [ʋ] or *v*/*f* voicing [I]. *w* quality is feedback only:
+  [ʋ] and [w] are both accepted, so neither is ever marked wrong (review A2); *v*/*z* voicing is
+  feedback only [V-doc `nl.md` §4].
+- **Sources:** P1, P2 [V]; P3 (Collins & Mees on /v/–/f/) [V P3 (Wikipedia)]; `nl.md` §4–§5 [V-doc].
 
 ### `sch-and-clusters`
 
@@ -395,12 +401,15 @@ Processes heard in the feed, with their status for Okiri:
   occur in the coda"].
 - **Common errors:** en, fr, pt-BR, es: voiced final [d] from spelling [I]; zh-Hans, pt-BR, hi:
   a vowel added after the final consonant [V-doc `nl.md` §5]; zh-Hans: final stops unreleased or
-  dropped [I].
+  dropped [I]. Unaspirated *p*, *t*, *k* (concept widened, review B8): en speakers aspirate
+  them [V-doc `nl.md` §5]; hi and zh-Hans speakers, whose languages contrast aspiration, may
+  hear Dutch *p*/*t*/*k* as *b*/*d*/*g* [I]. Dutch voiceless stops are unaspirated [I].
 - **Minimal pairs:** homophones show the rule: *rat*–*rad*, *hard*–*hart* [I]; *dak*, *bed* in
   P1's key words end in written *k*, *d* both voiceless [V-att P1].
 - **Scoring:** Transcript matching cannot catch a voiced final *d*: the word is written the same
   either way [I]. A dropped final consonant or an added vowel may change the transcript [I].
-  Phoneme scoring needed; feedback first *(judgement)*.
+  Aspiration cannot be seen in a transcript: feedback only [I]. Phoneme scoring needed;
+  feedback first *(judgement)*.
 - **Sources:** P1, P2 [V]; P4 [V, TOC only]; `nl.md` §5 [V-doc].
 
 ### `alphabet-and-spelling-aloud`
@@ -428,13 +437,13 @@ Processes heard in the feed, with their status for Okiri:
 - **Minimal pairs:** none segmental; prosodic label pair "*ja.*" (fall) vs "*ja?*" (rise) [I].
 - **Scoring:** Transcript matching cannot hear intonation at all [I]. Pitch tracking could check
   a final rise; not built. Feedback only [V-doc `nl.md` §4].
-- **Sources:** P2 [V]; P5 ToDI [V site; content I]; 't Hart et al. 1990 [I].
+- **Sources:** P2 [V]; P5 ToDI [I; title page only]; 't Hart et al. 1990 [I].
 
 ### `word-stress`
 
 - **Target:** First-syllable (root) stress in native words, stress on separable particles, none
-  on *be-*, *ge-*, *ver-*, *ont-*, final stress in many loans (A2) [V P1 for the weight rule; V,
-  secondary P3 for root stress; prefixes I].
+  on *be-*, *ge-*, *ver-*, *ont-*, final stress in many loans (A2) [V P1 for the weight rule; V P3
+  (Wikipedia) for root stress; prefixes I].
 - **Common errors:** fr: phrase-final stress carried over [V-doc `nl.md` §5]. es, pt-BR: stress on
   the penult by habit, and on *-tie*/*-ie* loans [I]. zh-Hans: equal syllable weight [I]. en: good
   for native words (positive), but English stress kept on shared loans [I]. hi: weight-based
@@ -443,7 +452,7 @@ Processes heard in the feed, with their status for Okiri:
 - **Scoring:** Transcript matching catches stress only where it changes the word recognised
   (rare, as P1 notes) [V P1; I]. Word stress position is listed as reliably scorable by phoneme
   and prosody scoring [V-doc `nl.md` §4].
-- **Sources:** P1 [V]; P3 [V, secondary]; P4 [V, TOC only].
+- **Sources:** P1 [V]; P3 [V P3 (Wikipedia)]; P4 [V, TOC only].
 
 ### `weak-forms`
 
@@ -466,10 +475,10 @@ Processes heard in the feed, with their status for Okiri:
 - **Common errors:** all: over-careful spelling pronunciation (no assimilation), which is
   intelligible and accepted [I]. es, pt-BR, fr: voicing *s* before voiced consonants in the
   wrong places [I].
-- **Minimal pairs:** none needed; P1/P3 examples as labels: *zakdoek* [g] [V, secondary P3; V
-  P2], *dekbed* [V-att P2], *het vee* [ət feː] [V, secondary P3].
+- **Minimal pairs:** none needed; P1/P3 examples as labels: *zakdoek* [g] [V P3 (Wikipedia); V
+  P2], *dekbed* [V-att P2], *het vee* [ət feː] [V P3 (Wikipedia)].
 - **Scoring:** Not scored; transcript matching cannot see it; feedback only [V-doc `nl.md` §4].
-- **Sources:** P1, P2 [V]; P3 [V, secondary]; P4 [V, TOC only].
+- **Sources:** P1, P2 [V]; P3 [V P3 (Wikipedia)]; P4 [V, TOC only].
 
 ### `vowel-minimal-pairs`
 
@@ -489,14 +498,14 @@ Processes heard in the feed, with their status for Okiri:
 ### `sentence-stress-and-rhythm`
 
 - **Target:** Stress-timed rhythm, the main accent on new information, weak function words (B1)
-  [V, secondary P3 for stress timing; V P1 for focus-driven pitch accents].
+  [V P3 (Wikipedia) for stress timing; V P1 for focus-driven pitch accents].
 - **Common errors:** es, pt-BR, fr: syllable-timed rhythm, every syllable full [I]. zh-Hans: equal
   weight per syllable [I]. hi: close in rhythm but full vowels [I]. en: positive [I].
-- **Minimal pairs:** none; labels: accented vs unaccented function word (*de* vs *dé*) [V,
-  secondary P3 lists stressed *dé*].
+- **Minimal pairs:** none; labels: accented vs unaccented function word (*de* vs *dé*) [V P3
+  (Wikipedia) lists stressed *dé*].
 - **Scoring:** Not catchable by transcript matching; feedback only until prosody scoring exists
   [I; V-doc `nl.md` §4].
-- **Sources:** P1 [V]; P3 [V, secondary].
+- **Sources:** P1 [V]; P3 [V P3 (Wikipedia)].
 
 ### `intonation-patterns`
 
@@ -506,19 +515,19 @@ Processes heard in the feed, with their status for Okiri:
   rises on statements read as uncertain [I]. hi: final-fall habits close [I].
 - **Minimal pairs:** none; contour labels: fall vs continuation rise at a phrase end [I].
 - **Scoring:** Not scored; transcript matching cannot see it; feedback only [V-doc `nl.md` §4].
-- **Sources:** P2 [V]; P5 [V site]; 't Hart, Collier & Cohen 1990 [I].
+- **Sources:** P2 [V]; P5 [I; title page only]; 't Hart, Collier & Cohen 1990 [I].
 
 ### `connected-speech-reductions`
 
 - **Target:** Recognise heavy reductions in natural speech: dropped *t* and *n*, merged pronoun
-  and verb forms, reduced *-lijk*, schwa deletion (B1, recognition only) [V, secondary P3 for
+  and verb forms, reduced *-lijk*, schwa deletion (B1, recognition only) [V P3 (Wikipedia) for
   n-deletion; P4 lists casual speech, TOC only; rest I].
 - **Common errors:** all: not recognising the reduced form in listening; producing the reductions
   too early is not an error but is not modelled [I].
 - **Minimal pairs:** none; full vs reduced labels: *niet*–[ni], *lopen*–[loːpə] [I].
 - **Scoring:** Recognition only: tested by listening items (choose the full form), never by
   speech scoring [V-doc `nl.md` map row].
-- **Sources:** P3 [V, secondary]; P4 [V, TOC only]; `nl.md` [V-doc].
+- **Sources:** P3 [V P3 (Wikipedia)]; P4 [V, TOC only]; `nl.md` [V-doc].
 
 ### `contrastive-focus-accent`
 
@@ -533,14 +542,14 @@ Processes heard in the feed, with their status for Okiri:
 ### `compound-and-prefix-stress`
 
 - **Target:** First-element stress in compounds; verb pairs that differ by particle stress
-  (separable) vs stem stress (inseparable) (B2) [V, secondary P3 for compounds; verb pairs I].
+  (separable) vs stem stress (inseparable) (B2) [V P3 (Wikipedia) for compounds; verb pairs I].
 - **Common errors:** fr, es, pt-BR: final stress on compounds [I]. en: positive for compounds
   [I]. zh-Hans: equal weight [I]. All: stressing *ver-*, *be-* [I].
 - **Minimal pairs:** *voorkomen* (particle) vs *voorkomen* (stem) [I]; compound labels
-  *appeltaart*, *luidspreker* [V, secondary P3].
+  *appeltaart*, *luidspreker* [V P3 (Wikipedia)].
 - **Scoring:** Not visible in a transcript (same spelling) [I]; prosody scoring needed; feedback
   only [V-doc `nl.md` §4].
-- **Sources:** P3 [V, secondary]; P4 [V, TOC only: "compound stress rule"].
+- **Sources:** P3 [V P3 (Wikipedia)]; P4 [V, TOC only: "compound stress rule"].
 
 ### `expressive-intonation`
 
@@ -550,20 +559,20 @@ Processes heard in the feed, with their status for Okiri:
   sarcasm) [I].
 - **Minimal pairs:** none; contour labels (neutral vs surprised *ja*) [I].
 - **Scoring:** Not scored; listening and feedback only [V-doc `nl.md` §4].
-- **Sources:** ANS [I]; P5 [V site; content I].
+- **Sources:** ANS [I]; P5 [I; title page only].
 
 ### `standard-pronunciation-variation`
 
 - **Target:** Follow both standards: Netherlands (diphthongal *ee*/*eu*/*oo*, uvular *g*, devoiced
   *v*/*z*, coda approximant *r*, Polder Dutch *ei*) and Belgian (monophthongs, soft *g*, [w],
-  trilled *r*), plus Surinamese Dutch (C1, recognition) [V P1, P2; V, secondary P3].
+  trilled *r*), plus Surinamese Dutch (C1, recognition) [V P1, P2; V P3 (Wikipedia)].
 - **Common errors:** all: hearing the Belgian monophthong *ee* as *i*, or the Polder *ei* as
   *aai* [I]; treating Belgian forms as mistakes [I].
 - **Minimal pairs:** none; variety labels per sound: *g* [χ] vs [ɣ], *w* [ʋ] vs [w], *ee* [ei] vs
   [eː] [V P1, P2].
 - **Scoring:** Listening only; in production every listed variant is accepted, never marked
   wrong [V-doc `nl.md` §4].
-- **Sources:** P1, P2 [V]; P3 [V, secondary]; Stroop 1998, Sebregts 2015 [I].
+- **Sources:** P1, P2 [V]; P3 [V P3 (Wikipedia)]; Stroop 1998, Sebregts 2015 [I].
 
 ### `prosody-for-precision`
 
@@ -580,10 +589,10 @@ Processes heard in the feed, with their status for Okiri:
   Flemish regions (C2, recognition) [V-doc `nl.md`].
 - **Common errors:** all: losing words in fast regional speech; Antwerp vowel mergers and
   Limburg uvular trills surprise learners [V P2 for those features; learner effect I].
-- **Minimal pairs:** none; feature labels (Amsterdam dark *l* in all positions, P3 [V,
-  secondary]; Belgian uvular trill in Ghent and Brussels [V P2]).
+- **Minimal pairs:** none; feature labels (Amsterdam dark *l* in all positions, P3 [V P3
+  (Wikipedia)]; Belgian uvular trill in Ghent and Brussels [V P2]).
 - **Scoring:** Listening only; not scored in speech [V-doc `nl.md`].
-- **Sources:** P2 [V]; P3 [V, secondary]; SAND [I].
+- **Sources:** P2 [V]; P3 [V P3 (Wikipedia)]; SAND [I].
 
 ---
 

@@ -67,7 +67,7 @@ version_pin: hermitdave/FrequencyWords commit 525f9b560de45753a5ea01069454e72e9a
 | 8 | **Voikko** (libvoikko 4.3) | Analyser and spell checker | — | — | GPLv2+ / LGPLv2+ / MPL 1.1 per PyPI classifiers [V https://pypi.org/pypi/libvoikko/json] | [V] classifiers | Fallback analyser, server-side only |
 | 9 | **wordfreq** (rspeer) | Blended word-form frequencies (Wikipedia, subtitles, news, web, Twitter, Reddit) | Many, to about 2021 | — | Data CC BY-SA 4.0, code Apache [V https://raw.githubusercontent.com/rspeer/wordfreq/master/README.md]; "the data is unlikely to be updated again" [V same]; the author says conversion to CSV "does not follow the CC-By-SA license" [V same] | [V]: Finnish `fi` is in its table with 6 sources, "Large" [V same] | **Cross-check internal** (written-profile sanity); not primary: sunset, forms only, its subtitle part overlaps source 1 |
 | 10 | **Kotus, *Frequency List of Written Finnish Word Forms*** (Parole) | Written word forms | Finnish Parole corpus | 17M running words [V https://www.kielipankki.fi/?p=17145] | Licence on the metadata record http://urn.fi/urn:nbn:fi:lb-20140730146: **not read**, the record and kaino.kotus.fi returned a Cloudflare JavaScript check (403) today [V] | Licence unverified | **Cross-check internal** until the licence is read in a browser |
-| 11 | **Frequency Lexicon of the Finnish Newspaper Language** (*taajuussanasto9996*) | Newspaper word frequencies | Newspapers | — | "License: CC BY-ND-NC 1.0" [V https://www.kielipankki.fi/download/taajuussanasto9996/README.txt] | [V] | **Cross-check internal** only (NC and ND); never ranks, never ships |
+| 11 | **Frequency Lexicon of the Finnish Newspaper Language** (*taajuussanasto9996*) | Newspaper **lemma** frequencies (already lemmatised) | Newspapers | 9,996 lemmas from 43,999,826 words, compiled 2004 [V README, read 2026-12-09] | "License: CC BY-ND-NC 1.0" [V https://www.kielipankki.fi/download/taajuussanasto9996/README.txt] | [V] | **Cross-check internal** only (NC and ND): the only lemma-level cross-check, for the lemmatiser bake-off and the top-1,000 lemma overlap; never ranks, never ships |
 | 12 | **Suomi24 corpus** (Kielipankki) | Written colloquial Finnish from forums | Suomi24 | about 123M tokens (2015 version) [V-doc `docs/languages/fi.md` S14] | Versions PUB or ACA per https://www.kielipankki.fi/corpora/suomi24 [V]; CLARIN ACA+NC for the versions the brief read [V-doc]; the brief's licence URL returned 404 today [V] | Partly verified | **Cross-check internal** for puhekieli spellings only; never ranks, never ships |
 | 13 | **Lahjoita puhetta** (Donate Speech) | Colloquial spontaneous speech, transcribed | Kielipankki | about 1,600 h transcribed [V-doc `docs/languages/fi.md` S11] | Commercial use for a licence fee [V-doc same] | Not checked today | **Future spoken re-rank** only if a commercial licence is bought (owner decision) |
 | 14 | **OPUS OpenSubtitles v2024, monolingual `fi`** | Running subtitle text | OpenSubtitles | 139,983 documents [V https://opus.nlpl.eu/opusapi/?corpus=OpenSubtitles&source=fi&preprocessing=mono&version=latest]; not downloaded | No licence stated for OpenSubtitles data [I] | [V] API read | **Cross-check internal** (running text for clitic and compound rules); never ranks, never ships |
@@ -171,12 +171,25 @@ Rights"; it has no NonCommercial term [V].
      1,000: *john*, *jack*, *michael*, *sam*, *frank*, *charlie*, *tom*, *david*, *george*,
      *mike*, *peter*, *new* [V computed]. Use a names list (Wikipedia titles of people and places,
      source 2) plus a hand pass of the top 5,000. **Do not drop *anna*** (rank 89): it is also the
-     imperative of *antaa*, give [I]; the lemmatiser decides in running text, and for source 1
-     the count goes to *antaa* *(judgement)*.
+     imperative of *antaa*, give, and a frequent first name in subtitles [I]; its source-1 count
+     is split between the name and *antaa* by the running-text ratio, as for the other ambiguous
+     forms in step 4 *(judgement)*.
    - **Genre bias** of translated film and TV: titles and roles such as *herra* (102), *tohtori*
      (309), *kapteeni* (483), *agentti* (864), *kuningas* (1,019), *sheriffi* (2,553), *prinssi*
-     (2,659) rank high [V computed]. Down-weight a hand list of genre words below rank 3,000
-     *(judgement)*.
+     (2,659) rank high [V computed]. These get the **`teaching_hold`** flag
+     (`vocabulary-frequency-plan.md` §3.6 [V-doc]): moved down `vocabTeachingHoldBands` bands in
+     teaching order after a reviewed hand list, never by formula *(judgement)*.
+   - **Vulgar words** sit high in the list: form ranks *paska* 469, *helvetti* 578, *vittu* 709,
+     *jumalauta* 1,840, *saatana* 2,080, *perkele* 2,422 [V computed: line number in the pinned
+     `fi_full.txt`, sha256 as in the gate block, recomputed 2026-12-09 by the review resolver].
+     These lemmas and their inflected forms (a reviewed hand list, at least these six) get the
+     **`vulgar`** flag (`vocabulary-frequency-plan.md` §3.1 and §3.6 [V-doc]): removed from
+     proactive teaching, never used for pre-teaching, a register label instead of a tap badge.
+     They are reached only through `strong-language-awareness` (C1, recognition only for the
+     strong words) [V-doc map].
+   - **Situational** flag: an item a vocabulary concept needs from beyond its level's owned bands
+     (Lessons and feed) is kept and flagged `situational`, ordered after the concept's ranked
+     items (`vocabulary-frequency-plan.md` §3.3 [V-doc]).
 4. **Lemmatise** with Stanza's Finnish model (or the Turku pipeline, by the bake-off), then Okiri's
    rules:
    - **Case and number endings, possessive suffixes and clitics** all go to the lemma: the clitics
@@ -191,8 +204,8 @@ Rights"; it has no NonCommercial term [V].
    - **The negative verb** (*en*, *et*, *ei*, *emme*, *ette*, *eivät*, and *eikö*) is one lemma,
      *ei* [I]; its forms *en* (6), *et* (30) and *ei* (2) [V computed] make it a band-1 pin.
      Note *et* is also spoken *että* (step 5).
-   - **Ambiguous forms** (*on*, *anna*, *voi* as can and as butter, *kuusi* as six and as spruce,
-     *tuli* as came and as fire) [I] cannot be split from a form list. For source 1, split the
+   - **Ambiguous forms** (*on*, *anna* as give and as a first name, *voi* as can and as butter,
+     *kuusi* as six and as spruce, *tuli* as came and as fire) [I] cannot be split from a form list. For source 1, split the
      count by the ratio the lemmatiser finds in running text (sources 2 and 3, or OPUS for an
      internal estimate) *(judgement)*.
 5. **Colloquial-to-standard normaliser** (okiri-own, the brief's critical piece [V-doc
@@ -291,9 +304,9 @@ Build step 8) *(judgement)*:
 | A1 | `days-months-seasons` | pinned | Closed sets |
 | A1 | `colors-vocab` | pinned + 2–4 | Closed set |
 | A1 | `directions-vocab` | 1–3 | Position words (postpositions) are high-frequency function words [I] |
-| A1 | `food-drink-vocab`, `home-vocab`, `body-vocab`, `weather-vocab`, `places-town-vocab`, `jobs-vocab` | 2–4 | Topic sets ordered by rank; survival words below band 4 allowed, flagged |
+| A1 | `food-drink-vocab`, `home-vocab`, `body-vocab`, `weather-vocab`, `places-town-vocab`, `jobs-vocab` | 2–4 | Topic sets ordered by rank; survival words below band 4 allowed, flagged; *sauna* pinned in `home-vocab` for culture (form rank 39,046 [V computed]) |
 | A1 | `clothing-vocab` | 3–5 | Subtitles under-represent clothing [I] |
-| A2 | `shopping-money-vocab`, `travel-transport-vocab`, `health-vocab`, `daily-routine-vocab`, `leisure-sports-vocab`, `describing-people`, `feelings-vocab`, `nature-and-animals-vocab` | 2–5 | Most new items from bands 3–4; *sauna* and *mökki* are rare in subtitles (forms at ranks 39,046 and 11,962 [V computed]) and are pinned for culture *(judgement)* |
+| A2 | `shopping-money-vocab`, `travel-transport-vocab`, `health-vocab`, `daily-routine-vocab`, `leisure-sports-vocab`, `describing-people`, `feelings-vocab`, `nature-and-animals-vocab` | 2–5 | Most new items from bands 3–4; *mökki* is rare in subtitles (form rank 11,962 [V computed]) and is pinned in `leisure-sports-vocab` for culture; *sauna* is pinned at A1 (`home-vocab`) and reused here *(judgement)* |
 | B1 | `work-and-study-vocab`, `technology-internet-vocab`, `housing-vocab`, `everyday-admin-vocab` | 3–5 | Admin words (*kela* form rank 66,599 [V computed]) weighted by source 2 and pinned from the map's list |
 | B1 | `false-friends` | any band ≤ 5 | Keyed by native language; selection by contrast, order by rank |
 | B1 | `everyday-slang-and-loans` | 1–5 | Ranked by source 3; source 1 under-counts them (*duuni* form rank 39,764, *fiilis* 22,377, *kiva* 427 [V computed]) |
@@ -306,8 +319,33 @@ Build step 8) *(judgement)*:
 | C2 | `connotation-and-nuance` | 5–8 | |
 | C2 | `rare-and-literary-lexicon` | 7–8 | Source 2 dominates beyond 12,000 |
 
-**Lessons.** New items are ordered by lemma rank inside each concept; a concept counts as covered
-when its band's items are proven, as `vocabulary-frequency-plan.md` §3.3 and §3.7 describe [V-doc].
+**Bands each level owns** (as `vocabulary-frequency-plan.md` §3.7 [V-doc], with Finnish band
+numbers) *(judgement)*:
+
+| Level | A1 | A2 | B1 | B2 | C1 | C2 | beyond |
+|---|---|---|---|---|---|---|---|
+| Owned bands | 1–2 (ranks 1–1,000) | 3 (1,001–2,000) | 4 (2,001–3,000) | 5 (3,001–5,000) | 6 (5,001–8,000) | 7 (8,001–12,000) | 8 |
+
+"Owned" means the level's new-word introduction draws from that band first. **The learner's
+band** is the band their current level owns; "band + 1" in the feed is the next level's band.
+The per-concept bands in the table above can reach beyond the owned bands (for example A1
+`clothing-vocab`, bands 3–5): such items are taught at the concept's level as survival
+vocabulary and flagged `situational` (Build step 3), as French does for A1/A2 situational words.
+
+**Which lemmas belong to which topic concept.** A rank list has no topics. Each lemma in bands
+1–6 is classified into at most one vocabulary concept (or none) in a lemma-to-concept table,
+drafted by an LLM and reviewed like the French §2.4 authoring backlog
+(`vocabulary-frequency-plan.md` §3.3 [V-doc]); classification is allowed, inventing words is
+not. A topic concept carries about 15–40 items *(judgement)*; rank orders the items inside the
+concept.
+
+**Lessons.** New items are ordered by lemma rank inside each concept, situational items last
+(`vocabulary-frequency-plan.md` §3.3 [V-doc]). Thematic concepts cannot carry 1,000–2,000 lemmas
+per level, so the bulk of each level's lemmas comes through the **core-words track** of §3.3, in
+rank order, outside the concept map. The level gate is the §3.3 **vocabulary gate**: a level is
+passed only when its concept lessons are passed **and** the vocabulary estimate shows at least
+`vocabLevelGateShare` (0.8) of the level's cumulative target known [V-doc §3.3, §3.9]. `vulgar`
+lemmas are never lesson items, never pre-taught and carry no tap badge (Build step 3).
 Each lemma carries both register forms where they differ, and the lesson shows the form its
 register needs (`kirjakieli-and-puhekieli` in the map [V-doc]). Rare survival and culture words
 stay where the can-do needs them, as French does [V-doc `vocabulary-frequency-plan.md` §2.5].
@@ -353,8 +391,10 @@ form's rank is inherited from its standard lemma *(judgement)*.
 - **Lemmatiser bake-off:** Stanza vs the Turku pipeline on the UD Finnish-TDT test split (lemma
   accuracy) and on 500 pool-caption tokens in puhekieli after the normaliser; pick the better one
   and record the scores here as [V computed].
-- **Top-1,000 lemma overlap** with wordfreq `fi` (source 9, internal) and, if its licence is read,
-  the Kotus Parole list (source 10, internal). Both share written or subtitle sources with ours,
+- **Top-1,000 lemma overlap** with the newspaper lexicon *taajuussanasto9996* (source 11,
+  internal only, ND and NC; it is already lemmatised, so it is the one lemma-level sanity check),
+  with wordfreq `fi` (source 9, internal) and, if its licence is read, the Kotus Parole list
+  (source 10, internal). Both share written or subtitle sources with ours,
   so the check is for extraction errors, not independent [I].
 - **Spoken check:** top-500 lemma overlap with the first 2M words of pool captions (source 3).
 
@@ -375,7 +415,8 @@ form's rank is inherited from its standard lemma *(judgement)*.
 9. **Licences not read today:** Kotus Parole (Cloudflare check), Leipzig (Anubis check), the
    Suomi24 licence file (404) [V]; all stay internal or unused until read in a browser.
 
-**Tests for the build** *(judgement)*: the sha256 pin matches; no output lemma contains a digit or
+**Tests for the build** *(judgement)*: the sha256 pin matches; no `vulgar` lemma appears in the
+item list of any A1–B2 concept or in the core-words track; no output lemma contains a digit or
 a dot; *olla*, *ei*, *minä* and *se* are in band 1; *ä* and *ö* are never folded (*tämä* and a
 folded form are not merged); every pinned word is present; *mä* resolves to *minä* and *kaks* to
 *kaksi*; the English-artefact and site-credit lists above are absent; the band edges pass

@@ -8,6 +8,8 @@ written_by: workflow notes agents, 2026-12-09
 
 This file holds one grammar and usage entry per concept of the Dutch map (`docs/curriculum/nl.md`), in the order of its implementation list and grouped by level, in the format of `docs/languages/STANDARD.md` §2.2: Form, Use, Pitfalls (with the native languages en, es, zh-Hans, hi, pt-BR and fr in mind), Teach and prove, and Sources. It was written by AI notes agents on 9 December 2026 in two parts (A1–B1 and B2–C2) and merged here. "e-ANS §n" refers to the online *Algemene Nederlandse Spraakkunst* (https://e-ans.ivdnt.org); the agents read only its table of contents on 2026-12-09, so section numbers and titles are tagged [V], while every rule stated from those sections is the writers' knowledge, [I]. The map and its contrast notes are cited as [V-doc]. Every factual claim carries an evidence tag: [V] verified today with the source named, [V-doc] taken from an Okiri doc, [V-att] attested in a named corpus, [I] the writer's own knowledge, not verified. No native speaker has checked this file; [I] claims should be reviewed before they are treated as settled. Dutch material is limited to labels, morphemes, function words and single-word forms; there are no invented example sentences.
 
+**Resolution pass, 2026-12-09** (`docs/curriculum/reviews/nl.md`). In the A1–B1 entries, a factual sentence in Form, Use or Pitfalls that carries no tag of its own is the writers' knowledge, [I], unless the entry's Sources tag it otherwise (review A15); the entries edited in the resolution pass are tagged inline. Pronunciation proofs: today's Say-it scoring is transcript matching, which catches an error only where it makes another word; the listening item is the primary check until phoneme scoring exists (D8; `phonology/nl.md` Scoring) (review B11, B12).
+
 ## A1
 
 ### `de-vs-het`
@@ -19,8 +21,8 @@ This file holds one grammar and usage entry per concept of the Dutch map (`docs/
 
 ### `indefinite-article-een`
 - **Form:** *een* for every gender, pronounced as a schwa [I]. No indefinite article in the plural. *één* (with accents) only when the number one must be distinguished from the article [I]. No article for a job, nationality or role after *zijn* or *worden* (*leraar*, *student*) [I].
-- **Use:** First mention of a countable noun. Zero article for plurals and mass nouns. *één* in writing when the count matters.
-- **Pitfalls:** Pronouncing *een* as the number (a full vowel) is the most common error for all learners reading from spelling [I]. en, es, pt-BR and fr speakers add an article before a job (English *a teacher*; French usage differs but learners still over-apply) [I]; zh-Hans and hi speakers omit *een* where it is required [I].
+- **Use:** First mention of a countable noun. Zero article for plurals and mass nouns. *één* in writing when the count matters [I].
+- **Pitfalls:** Pronouncing *een* as the number (a full vowel) is the most common error for all learners reading from spelling [I]. en speakers add an article before a job (English *a teacher*) [I]; es, pt-BR and fr use the bare profession after the copula, a positive transfer, with one caution for fr: the *c'est un* construction can pull in *een* [I]; zh-Hans and hi learners who know English may copy the English article, and they omit *een* where it is required [I].
 - **Teach and prove:** Choose-the-form (*een*, *één*, none); Say-it for the schwa; typed fill-blank in self-introductions with a job. One productive use = a correct zero article before a job, or a correctly reduced *een*, in a self-description.
 - **Sources:** e-ANS §4.4 *Het lidwoord van onbepaaldheid: bijzondere gebruikswijzen* and §4.5 *Afwezigheid van een lidwoord* [V: e-ANS contents, read 2026-12-09]; rules [I]; accent spelling per Woordenlijst [I].
 
@@ -41,7 +43,7 @@ This file holds one grammar and usage entry per concept of the Dutch map (`docs/
 ### `verb-stem-spelling`
 - **Form:** The stem is the infinitive minus *-en*, respelled: long vowel doubled in the now-closed syllable (*lopen* → *loop*), double consonant simplified (*zitten* → *zit*), final *v* → *f* (*leven* → *leef*) and final *z* → *s* (*reizen* → *reis*) [I].
 - **Use:** Needed for writing every *ik*, *jij* and *hij* form and, later, the simple past and participles (`imperfect-weak-verbs`, `verb-spelling-d-and-t`).
-- **Pitfalls:** Writing *ik loop* as *lop*, *ik zit* as *zitt*, *ik leef* as *leev* — all learners, especially when reading-from-English intuition is absent (zh-Hans, hi) or when the learner spells by ear (es, pt-BR) [I]. This is a writing issue; speech is unaffected.
+- **Pitfalls:** Writing *ik loop* as *lop*, *ik zit* as *zitt*, *ik leef* as *leev* — all learners, especially when reading-from-English intuition is absent (zh-Hans, hi) or when the learner spells by ear (es, pt-BR) [I]. This is a writing issue; speech is unaffected [I].
 - **Teach and prove:** Rule card with the open/closed syllable picture (shared with `vowel-length-and-spelling`); typed fill-blank of the *ik* form from an infinitive; error-spotting. One productive use = a correctly spelled respelled stem typed in a free-writing task.
 - **Sources:** e-ANS §1.8 *Fonologie en spelling* [V: e-ANS contents, read 2026-12-09]; Woordenlijst/Leidraad spelling rules [I].
 
@@ -55,7 +57,7 @@ This file holds one grammar and usage entry per concept of the Dutch map (`docs/
 ### `zijn-and-hebben`
 - **Form:** *zijn*: *ben*, *bent* (*ben jij*), *is*, *zijn*; *u bent* (also *u is*, recognised) [I]. *hebben*: *heb*, *hebt* (*heb jij*), *heeft*, *hebben*; *u hebt* or *u heeft*, both standard [I].
 - **Use:** *zijn* for identity, origin, job, location of people, age (*zijn* + number, optional *jaar*). *hebben* for possession and states such as *honger*, *dorst*, *tijd* [I]. Being cold or warm as a person is *het koud hebben* in standard usage [I].
-- **Pitfalls:** es and pt-BR speakers say age with *hebben* (from *tener*/*ter*); fr speakers do the same (*avoir … ans*) [I; es noted map §5 V-doc]. es speakers look for a ser/estar split that Dutch lacks (map §5 [V-doc]). en, es, pt-BR speakers say *ik ben koud* for "I am cold", which means something else [I].
+- **Pitfalls:** es and pt-BR speakers say age with *hebben* (from *tener*/*ter*); fr speakers do the same (*avoir … ans*) [I; es noted map §5 V-doc]. es speakers look for a ser/estar split that Dutch lacks (map §5 [V-doc]). en speakers say *ik ben koud* for "I am cold", which means something else [I]; es and fr speakers (*tengo frío*, *j'ai froid*) say *ik heb koud*, missing *het*, which is also heard in Belgian speech, so it is treated per the variety policy (accepted in speech, *het koud hebben* modelled) [I]; pt-BR speakers (*estou com frio*) may say *ik ben koud* or *ik ben met koud* [I].
 - **Teach and prove:** Paradigm as choose-the-form; translate short labels (age, hunger) into the right verb; Say-it self-introduction. One productive use = age or a state expressed with the correct verb in free production.
 - **Sources:** e-ANS §2.3.6 *De onregelmatige werkwoorden-b: hebben, kunnen, mogen, willen, zijn (wezen), zullen* [V: e-ANS contents, read 2026-12-09]; usage [I]; map §5 [V-doc].
 
@@ -67,9 +69,9 @@ This file holds one grammar and usage entry per concept of the Dutch map (`docs/
 - **Sources:** e-ANS §21.3 *De eerste zinsplaats* and §21.1 *Algemene principes* [V: e-ANS contents, read 2026-12-09]; rules [I]; LL §3.4 [V-doc].
 
 ### `questions-and-question-words`
-- **Form:** Yes/no questions put the finite verb first. Question words *wat*, *wie*, *waar*, *wanneer*, *hoe*, *hoeveel*, *hoe laat*, *waarom*, *welk*/*welke* go first, the verb second [I]. *welk* before a *het*-word singular, *welke* otherwise [I].
+- **Form:** Yes/no questions put the finite verb first. Question words *wat*, *wie*, *waar*, *wanneer*, *hoe*, *hoeveel*, *hoe laat*, *waarom*, *welk*/*welke* go first, the verb second [I]. *welk* before a *het*-word singular, *welke* otherwise [I]. *wat voor* (*een*) asks "what kind of": *een* with a singular countable noun, none with plurals and mass nouns [I].
 - **Use:** All information questions; intonation alone can also mark a statement-form question (`question-intonation`).
-- **Pitfalls:** zh-Hans speakers keep the question word in place (map §5 [V-doc]); hi speakers place the question word mid-clause [I]. en speakers insert a *do*-equivalent (*doen*) [I]. *welk*/*welke* errors for everyone, since it depends on *de*/*het* [I].
+- **Pitfalls:** zh-Hans speakers keep the question word in place (map §5 [V-doc]); hi speakers place the question word mid-clause [I]. en speakers insert a *do*-equivalent (*doen*) [I]. *welk*/*welke* errors for everyone, since it depends on *de*/*het* [I]. *wat voor* is translated word by word or replaced by *welk* (en *what kind of*, es *qué tipo de*, pt-BR *que tipo de*) [I].
 - **Teach and prove:** Match question word to answer type; word-tile questions; transform statement → question; Say-it asking for personal details. One productive use = a well-formed question-word question in a scene target.
 - **Sources:** e-ANS §5.7 *Het vragend voornaamwoord* and §21.2 *Indeling in zinstypes naar de vorm* [V: e-ANS contents, read 2026-12-09]; rules [I]; map §5 [V-doc].
 
@@ -82,13 +84,13 @@ This file holds one grammar and usage entry per concept of the Dutch map (`docs/
 
 ### `plurals-en-and-s`
 - **Form:** *-en* is the default (*boeken*), with spelling changes: long vowel written single in an open syllable (*maan* → *manen*), short vowel's consonant doubled (*man* → *mannen*), *f* → *v* and *s* → *z* in many words (*brief* → *brieven*, *huis* → *huizen*) [I]. *-s* after unstressed *-el*, *-em*, *-en*, *-er*, *-je* and in many loans (*tafels*, *meisjes*); *'s* after a final single vowel *a*, *i*, *o*, *u*, *y* (*auto's*) [I]. Irregulars: *kind* → *kinderen*, *ei* → *eieren*, *stad* → *steden*, *schip* → *schepen*, *-heid* → *-heden* [I]; some short vowels lengthen (*dag* → *dagen*, spelled with one *a*).
-- **Use:** All plural nouns take *de*.
+- **Use:** All plural nouns take *de* [I].
 - **Pitfalls:** zh-Hans speakers omit plural marking (map §5 [V-doc]). en, es, pt-BR, fr speakers over-use *-s* [I]. Everyone mis-spells the vowel and consonant changes [I].
 - **Teach and prove:** Rule cards; choose-the-ending; typed plural from singular. One productive use = a correctly spelled plural produced in a typed answer outside a plural drill.
 - **Sources:** e-ANS §3.5 *Meervoudsvorming*, §3.5.2 *Meervoud op -en*, §3.5.3 *Meervoud op -s* [V: e-ANS contents, read 2026-12-09]; rules [I].
 
 ### `diminutive-je`
-- **Form:** Allomorphs *-je* (*boekje*), *-tje* (after a long vowel or diphthong, and after *l*, *n*, *r*, *w* in many words: *stoeltje*), *-pje* (after *m* following a long vowel: *boompje*), *-etje* (after a short vowel + *l*, *m*, *n*, *r*, *ng*: *balletje*, *ringetje*), *-kje* (after unstressed *-ing*: *koninkje*) [I]. Every diminutive is a *het*-word and takes *-s* in the plural.
+- **Form:** Allomorphs *-je* (*boekje*), *-tje* (after a long vowel or diphthong, and after *l*, *n*, *r*, *w* in many words: *stoeltje*), *-pje* (after *m* following a long vowel: *boompje*), *-etje* (after a short vowel + *l*, *m*, *n*, *r*, *ng*: *balletje*, *ringetje*), *-kje* (after unstressed *-ing*: *koninkje*) [I]. Every diminutive is a *het*-word and takes *-s* in the plural [I].
 - **Use:** Smallness, endearment, casualness, and downplaying a request; very frequent in speech. Many words exist mainly or only as diminutives or have a lexicalised meaning (*meisje*, *beetje*, *kopje*, *biertje*, *momentje*) [I].
 - **Pitfalls:** Using *de* with a diminutive (all learners) [I]. Choosing the wrong allomorph by spelling rather than sound [I]. es and pt-BR speakers know productive diminutives (positive transfer for use) but may over-apply affectionate meaning [I]. en and zh-Hans speakers under-use them and sound stiff [I].
 - **Teach and prove:** Recognition in listening first; choose-the-allomorph; fixed diminutive words learnt as vocabulary. One productive use = a correct diminutive with *het* or a correct allomorph in a typed or spoken answer.
@@ -96,9 +98,9 @@ This file holds one grammar and usage entry per concept of the Dutch map (`docs/
 
 ### `possessives-and-reduced-forms`
 - **Form:** *mijn* (spoken *m'n*), *jouw* (*je*), *uw*, *zijn* (*z'n*), *haar* (*d'r*, *'r*), *ons*/*onze*, *jullie* (*je*), *hun* [I]. *ons* before a *het*-word singular, *onze* before *de*-words and plurals [I].
-- **Use:** Reduced forms are the unmarked spoken default; *m'n* and *z'n* also appear in informal writing [I]. The full form carries contrastive stress.
+- **Use:** Reduced forms are the unmarked spoken default; *m'n* and *z'n* also appear in informal writing [I]. The full form carries contrastive stress [I]. Possession with a noun or name from the first family lesson: *van* + noun or name, and name + *-s* in writing (*Jans*, *Anna's*) [I]; *die van mij* and *de mijne* wait for B1 (`possessive-pronouns-van-mij`) [V-doc map].
 - **Pitfalls:** *ons*/*onze* errors for all learners (gender again). *zijn* (his) confused with *zijn* (to be) by all, and *haar* (her) with *haar* (hair) [I]. es, pt-BR, fr speakers agree the possessive with the possessor's gender incorrectly or expect agreement with the noun as in their language [I]. *jouw* vs *je* stress errors [I].
-- **Teach and prove:** Choose-the-form (*ons*/*onze*, full vs reduced); listening for *m'n*, *z'n*, *d'r*; family-tree scene. One productive use = a correct possessive (incl. *ons*/*onze*) in a family description.
+- **Teach and prove:** Choose-the-form (*ons*/*onze*, full vs reduced); listening for *m'n*, *z'n*, *d'r*; family-tree scene with *van* + name and name + *-s* as choose-the-form items. One productive use = a correct possessive (incl. *ons*/*onze*) in a family description.
 - **Sources:** e-ANS §5.5 *Het bezittelijk voornaamwoord*, §5.5.3 *Volle en gereduceerde vormen*, §5.5.4 *Vormovereenkomst* [V: e-ANS contents, read 2026-12-09]; rules [I].
 
 ### `separable-verbs`
@@ -138,8 +140,8 @@ This file holds one grammar and usage entry per concept of the Dutch map (`docs/
 
 ### `basic-prepositions`
 - **Form:** *in*, *op*, *aan*, *bij*, *naar*, *van*, *met*, *uit*, *voor*, *om* [I]. Times: *om* + clock time, *op* + day, *in* + month, season, year [I]. Places: *naar* for direction to a place, *bij* for at a person's home or business, *op* with many institutions (*op school*, *op het station*) where English says *at* [I].
-- **Use:** Locating people and events and giving times.
-- **Pitfalls:** Preposition choice is lexical and does not match en *at*/*in*/*on*, es/pt-BR *en*/*em*, fr *à*/*en* [I]. *naar* vs *in* for motion (es, pt-BR, fr) [I]. zh-Hans speakers omit prepositions or use post-position logic [I]; hi speakers use postpositions (word-order transfer) [I].
+- **Use:** Locating people and events and giving times [I]. Directional postpositions and circumpositions after a noun (*op*, *in*, *uit*, *af*, *door* for motion; *naar ... toe*, *van ... af*; *naar binnen*, *naar buiten*) are recognised from A1 in directions and produced from A2 [I].
+- **Pitfalls:** Preposition choice is lexical and does not match en *at*/*in*/*on*, es/pt-BR *en*/*em*, fr *à*/*en* [I]. *naar* vs *in* for motion (es, pt-BR, fr) [I]. zh-Hans speakers omit prepositions or use post-position logic [I]; hi speakers use postpositions (word-order transfer) [I]. All learners confuse a directional postposition with a separable particle, since both stand after the noun [I].
 - **Teach and prove:** Choose-the-preposition in collocation chunks with nouns; map/scene items. One productive use = a correct time or place preposition in a free answer to *waar* or *wanneer*.
 - **Sources:** e-ANS §9.1.1 *Ruimtelijke voorzetsels*, §9.1.2 *Temporele voorzetsels*, §9.1.5 *Een overzicht van de voorzetsels* [V: e-ANS contents, read 2026-12-09]; rules [I].
 
@@ -153,7 +155,7 @@ This file holds one grammar and usage entry per concept of the Dutch map (`docs/
 ### `coordinating-conjunctions`
 - **Form:** *en*, *maar*, *of*, *want* join main clauses and keep main-clause (V2) order; *dus* behaves either as a conjunction or as an adverb with inversion (both accepted) [I].
 - **Use:** Adding, contrasting, giving alternatives and giving a reason (*want*, spoken and written) before subordinate clauses arrive.
-- **Pitfalls:** Learners invert after *en* or *maar* after hearing V2 rules (over-correction, all) [I]. Later, learners send the verb to the end after *want* by analogy with *omdat* [I]. *of* (or / whether) confusion appears at A2.
+- **Pitfalls:** Learners invert after *en* or *maar* after hearing V2 rules (over-correction, all) [I]. Later, learners send the verb to the end after *want* by analogy with *omdat* [I]. *of* (or / whether) confusion appears at A2 [I].
 - **Teach and prove:** Combine-two-sentences transform; choose *want*/*maar*/*en*. One productive use = two main clauses joined with a coordinator, order intact, in free writing.
 - **Sources:** e-ANS §10.2 *Nevenschikkende voegwoorden* [V: e-ANS contents, read 2026-12-09]; rules [I].
 
@@ -161,7 +163,7 @@ This file holds one grammar and usage entry per concept of the Dutch map (`docs/
 - **Form:** *hebben* or *zijn* (finite, second position) + past participle at the end. Regular participles *ge-* + stem + *-t*/*-d* (*gewerkt*, *gewoond*) by the 't kofschip rule; frequent irregulars learnt as units (*gegaan*, *gekomen*, *gezien*, *gedaan*, *gegeten*, *gedronken*, *geweest*, *gehad*) [I]. *zijn* with verbs of change of state and with motion towards a goal (*gaan*, *komen*, *worden*, *blijven*, *vertrekken*); motion verbs like *fietsen*, *lopen* take *hebben* without a goal and *zijn* with one [I].
 - **Use:** The most frequent spoken past for completed events, not equivalent to the English present perfect [I].
 - **Pitfalls:** en speakers avoid it for finished past events with a time word (map §5 [V-doc]); pt-BR speakers read it as a repeated or continuing action (map §5 [V-doc]); fr speakers transfer the *être*/*avoir* split, close but not identical (map §5 [V-doc]); es and zh-Hans speakers find *zijn* selection new [I; es map §5 V-doc]. Participle not moved to the end (all) [I].
-- **Teach and prove:** Choose the auxiliary; typed participle; tile ordering; Say-it "what did you do". One productive use = a perfect with correct auxiliary and final participle in free production.
+- **Teach and prove:** Choose the auxiliary; typed participle limited at A1 to irregular participles and regular ones where *-t*/*-d* is not in doubt (the 't kofschip rule is taught minimally, full spelling at A2 in `verb-spelling-d-and-t`); tile ordering; Say-it "what did you do". One productive use = a perfect with correct auxiliary and final participle in free production.
 - **Sources:** e-ANS §2.4.6 *Het voltooid deelwoord* and §2.4.8 *De werkwoordstijden van de indicatief* [V: e-ANS contents, read 2026-12-09]; rules [I]; map §5 [V-doc].
 
 ### `was-and-had`
@@ -179,14 +181,14 @@ This file holds one grammar and usage entry per concept of the Dutch map (`docs/
 - **Sources:** e-ANS §12.4 *De vorming van substantieven* [V: e-ANS contents, read 2026-12-09]; linking-*n* rule per Leidraad [I].
 
 ### `everyday-vocab`
-- **Form:** The core high-frequency nouns, pronouns, adverbs and function words for people, things and daily life, roughly the first 500 lemmas of the spoken frequency list, each noun with *de*/*het* [I; build order in brief §2 V-doc].
+- **Form:** The core high-frequency nouns, pronouns, adverbs and function words for people, things and daily life, bands 1–2 (ranks 1–1,000) of the frequency list, each noun with *de*/*het* [V-doc `frequency/nl.md` Lessons and feed].
 - **Use:** Survival comprehension and production in every A1 scene.
 - **Pitfalls:** Cognates whose meanings shift for en speakers (*slim* = clever, *bellen* = phone, *wil* = want) [I]; gender of each noun (see `de-vs-het`).
 - **Teach and prove:** Flashcard SRS with audio and article; picture choice; typed recall. One productive use = the word recalled (with article for nouns) in a production item.
-- **Sources:** Frequency list plan `docs/languages/nl.md` §2 [V-doc]; NT2Lex A1 as a cross-check, map §3 [V-doc].
+- **Sources:** Frequency plan `docs/curriculum/frequency/nl.md` (FrequencyWords 2018, CC BY-SA 4.0) [V-doc]; NT2Lex A1 as a cross-check, map §3 [V-doc].
 
 ### `numbers-time`
-- **Form:** Numbers 0–1,000,000, written as one word up to *duizend* combinations; units before tens joined with *en* (*eenentwintig*), *ë* where vowels meet (*tweeënveertig*) [I]. Prices in euros; 24-hour clock in announcements; informal clock with *kwart*, *over*, *voor* and *half*, where *half drie* is 2.30 [I]; *tien voor half* style times; dates with day before month.
+- **Form:** Numbers 0–1,000,000, written as one word up to *duizend* combinations; units before tens joined with *en* (*eenentwintig*), *ë* where vowels meet (*tweeënveertig*) [I]. Prices in euros; 24-hour clock in announcements; informal clock with *kwart*, *over*, *voor* and *half*, where *half drie* is 2.30 [I]; *tien voor half* style times; dates with day before month [I]; ordinals with *-de* (*tweede*, *vierde*) and *-ste* (*achtste*, *twintigste*), irregular *eerste* and *derde*, for dates and floors [I].
 - **Use:** Prices, phone numbers, timetables, appointments.
 - **Pitfalls:** *half drie* read as 3.30 (en speakers, and others thinking in "half past") [I]; units-before-tens reversed by en, es, pt-BR, fr, zh-Hans speakers (hi also says units first, positive) [I]. Mis-hearing *zeven*/*negen* [I].
 - **Teach and prove:** Listening dictation of numbers and times; clock-face choose; typed price. One productive use = a time said or typed correctly in the informal system, including a *half* time.
@@ -258,7 +260,7 @@ This file holds one grammar and usage entry per concept of the Dutch map (`docs/
 ### `jobs-vocab`
 - **Form:** About 30 jobs, with feminine forms in use (*leraar*/*lerares*) and neutral ones gaining ground (*docent*, *verpleegkundige*) [I]. No article after *zijn* with a job.
 - **Use:** Introductions.
-- **Pitfalls:** Article before a job (en, es, pt-BR) [I]; using dated feminine forms [I].
+- **Pitfalls:** Article before a job: en speakers (*a teacher*), and zh-Hans and hi learners working through English [I]; es, pt-BR and fr bare-profession use is a positive transfer [I]; using dated feminine forms [I].
 - **Teach and prove:** Picture choice; self-introduction. One productive use = own job stated without an article.
 - **Sources:** CEFR topic, map A1 table [V-doc]; e-ANS §4.5 *Afwezigheid van een lidwoord* [V: e-ANS contents, read 2026-12-09].
 
@@ -287,21 +289,21 @@ This file holds one grammar and usage entry per concept of the Dutch map (`docs/
 - **Form:** Short/long pairs *a*–*aa*, *e*–*ee*, *o*–*oo*, *u*–*uu* that distinguish words (*man*/*maan*, *zon*/*zoon*, *vel*/*veel*) [I]. Spelling: a long vowel is single in an open syllable, double in a closed one; a short vowel is followed by a doubled consonant before another vowel [I].
 - **Use:** Intelligibility from the first word; the same rule drives plural and verb spelling.
 - **Pitfalls:** es, pt-BR speakers lack phonemic length (map §5 [V-doc]); en speakers diphthongise *ee* and *oo* [I]; fr speakers lack length contrast [I]; hi vowel length is a positive transfer (map §5 [V-doc]).
-- **Teach and prove:** Minimal-pair listening; Say-it with automatic length scoring (map §4 says reliably scoreable); spelling transform. Pronunciation is not counted for level-up (D8).
+- **Teach and prove:** Minimal-pair listening; Say-it: transcript match only where the error makes another word (see `phonology/nl.md` Scoring); phoneme scoring when built; spelling transform. Pronunciation is not counted for level-up (D8).
 - **Sources:** e-ANS §1.1 *De klanken van het Nederlands* and §1.8 *Fonologie en spelling* [V: e-ANS contents, read 2026-12-09]; content [I]; map §4 [V-doc].
 
 ### `g-and-ch-sounds`
-- **Form:** *g* and *ch* as a fricative: velar/uvular and often voiceless in the northern Netherlands, softer palatal in the south and Flanders, both accepted; a plosive *g* only in loans and in *-ng* (which is [ŋ]) [I].
+- **Form:** *g* and *ch* as a fricative: velar/uvular and often voiceless in the northern Netherlands; a softer velar or post-palatal fricative, with a voiced [ɣ] / voiceless [x] contrast, in the south and Flanders [V-doc `phonology/nl.md`, P2]; both accepted. A plosive [g] only in a few loans (*goal*) and before *b* or *d* by assimilation (*zakdoek*); *ng* is the nasal [ŋ] [V-doc `phonology/nl.md`, P1 Gussenhoven 1992]. *h* is a breathy [ɦ], kept apart from *g* [I].
 - **Use:** In very frequent words (*goed*, *graag*, *gaan*, *nog*); a plosive *g* is the main intelligibility cue of a foreign accent [I].
-- **Pitfalls:** en, fr, zh-Hans speakers use a plosive [g] [I]; es speakers' *j* and pt-BR initial *r* and zh-Hans pinyin *h* are close (positive, map §5 [V-doc]); hi speakers can use the Urdu-derived fricative (positive, map §5 [V-doc]).
-- **Teach and prove:** Model both varieties; Say-it with fricative vs plosive scoring (reliably scoreable, map §4). Not counted for level-up.
+- **Pitfalls:** en, fr, zh-Hans speakers use a plosive [g] [I]; es speakers' *j* and pt-BR initial *r* and zh-Hans pinyin *h* are close (positive, map §5 [V-doc]); hi speakers can use the Urdu-derived fricative (positive, map §5 [V-doc]). fr speakers drop *h* (map §5 [V-doc]); es speakers have no [ɦ] and pt-BR no word-initial *h*, so they drop it or say it as their *j* or *r*, which merges *h* with *g* [I].
+- **Teach and prove:** Model both varieties; listening minimal pairs (*g*/*k*, *g*/*h*) as the primary check; Say-it: transcript match only where the error makes another word (see `phonology/nl.md` Scoring); phoneme scoring when built. Not counted for level-up.
 - **Sources:** e-ANS §1.1 [V: e-ANS contents, read 2026-12-09]; content [I]; LL §3.4 [V-doc]; map §4–5 [V-doc].
 
 ### `diphthongs-ui-eu-ij`
 - **Form:** *ui*, *eu* (no English model), *ij*/*ei* (same sound), *ou*/*au* (same sound); *oe* and *ie* are single vowels [I].
 - **Use:** Very frequent words (*huis*, *uit*, *jij*, *zijn*, *neus*, *goed*).
 - **Pitfalls:** *ui* said as *ou* or as English "ow" (en, es, pt-BR) [I]; *eu* as *oe* (es, pt-BR, zh-Hans; fr *eu* is a positive, map §5 [V-doc]); *ij* as English "eye" is acceptable-ish but often too wide, while Polder Dutch lowering is heard and accepted [I].
-- **Teach and prove:** Listening discrimination; Say-it scored for *ui*/*ou*/*au* and *eu*/*oe* (map §4). Not counted for level-up.
+- **Teach and prove:** Listening discrimination as the primary check; Say-it: transcript match only where the error makes another word (see `phonology/nl.md` Scoring); phoneme scoring when built. Not counted for level-up.
 - **Sources:** e-ANS §1.1 [V: e-ANS contents, read 2026-12-09]; Stroop 1998 via map §4 [V-doc; content I].
 
 ### `schwa-and-final-n`
@@ -319,23 +321,23 @@ This file holds one grammar and usage entry per concept of the Dutch map (`docs/
 - **Sources:** Sebregts 2015 via map §4 [V-doc; content I]; e-ANS §1.1 [V: e-ANS contents, read 2026-12-09].
 
 ### `w-v-f-z-s-sounds`
-- **Form:** *w* labiodental (lips–teeth), not English rounded [w]; *v* and *z* often devoiced in the Netherlands, voiced in Flanders, both accepted [I].
+- **Form:** *w* labiodental [ʋ] (lips–teeth) in the Netherlands; labial-velar [w] in Belgian and Surinamese Dutch, accepted [V-doc `phonology/nl.md`, P2]; *v* and *z* often devoiced in the Netherlands, voiced in Flanders, both accepted [I].
 - **Use:** Intelligibility of *w* words (*wat*, *waar*, *werk*).
-- **Pitfalls:** en and zh-Hans speakers use bilabial [w] [I]; es speakers merge *b*/*v* (map §5 [V-doc]); hi *v*/*w* is close (positive, map §5 [V-doc]).
-- **Teach and prove:** Say-it scored for labiodental vs English *w* (map §4); *v*/*z* voicing feedback only. Not counted for level-up.
+- **Pitfalls:** en and zh-Hans speakers use a rounded [w]; this is the Belgian and Surinamese form, so it is accepted, and only a *w*/*v* swap that makes another word is corrected [I]; es speakers merge *b*/*v* (map §5 [V-doc]); hi *v*/*w* is close (positive, map §5 [V-doc]).
+- **Teach and prove:** Listening *w*/*v* minimal pairs as the primary check; Say-it feedback only for *w* quality (both [ʋ] and [w] accepted, map §4) and for *v*/*z* voicing. Not counted for level-up.
 - **Sources:** e-ANS §1.1 [V: e-ANS contents, read 2026-12-09]; content [I]; map §4–5 [V-doc].
 
 ### `sch-and-clusters`
 - **Form:** Initial *sch* = [s] + the *g* sound (*school*); final *-isch* = [is] (*logisch*); consonant clusters without inserted vowels [I].
 - **Use:** Frequent words (*school*, *schrijven*).
 - **Pitfalls:** *sch* said as [ʃ] (en, fr, pt-BR) [I]; epenthetic *e* before *s*-clusters (es, map §5 [V-doc]); inserted vowels in clusters (zh-Hans, pt-BR, map §5 [V-doc]).
-- **Teach and prove:** Say-it scored for cluster epenthesis and *sch* onset (map §4). Not counted for level-up.
+- **Teach and prove:** Listening for *sch* vs [ʃ] as the primary check; Say-it: transcript match only where the error makes another word (see `phonology/nl.md` Scoring); phoneme scoring when built. Not counted for level-up.
 - **Sources:** e-ANS §1.2 *De fonotaxis van het Nederlands* [V: e-ANS contents, read 2026-12-09]; content [I].
 
 ### `final-devoicing`
 - **Form:** Word-final *b*, *d* (and *v*, *z* never written finally) are voiceless: *hond* ends in [t], *web* in [p]; the voiced sound returns in the plural (*honden*) [I].
 - **Use:** Explains spelling–sound mismatches and the *d*/*t* spelling issue.
-- **Pitfalls:** Voicing final stops (en, fr, pt-BR) [I]; adding a vowel after the final consonant (zh-Hans, pt-BR, map §5 [V-doc]).
+- **Pitfalls:** Voicing final stops (en, fr, pt-BR) [I]; adding a vowel after the final consonant (zh-Hans, pt-BR, map §5 [V-doc]). *p*, *t*, *k* are unaspirated in Dutch; en speakers aspirate them (map §5 [V-doc]), and hi and zh-Hans speakers, whose languages contrast aspiration, may hear Dutch *p*/*t*/*k* as *b*/*d*/*g* [I]; feedback only.
 - **Teach and prove:** Listening (singular vs plural); Say-it feedback. Not counted for level-up.
 - **Sources:** e-ANS §1.3 *Woordfonologie* [V: e-ANS contents, read 2026-12-09]; content [I].
 
@@ -356,7 +358,7 @@ This file holds one grammar and usage entry per concept of the Dutch map (`docs/
 ### `introducing-yourself`
 - **Form:** Chunks: *ik heet*, *mijn naam is*, *ik kom uit*, *ik woon in*, *ik ben* + age / job, *ik spreek*; questions *hoe heet je*, *waar kom je vandaan*, *wat doe je* (job) [I].
 - **Use:** First meetings; *jij* by default in the Netherlands, *u* with older strangers (`u-vs-jij`). Handshake and full name said in formal first meetings [I].
-- **Pitfalls:** *waar kom je vandaan* split circumposition (all) [I]; *u*/*jij* choice (all); article before job (en, es, pt-BR) [I].
+- **Pitfalls:** *waar kom je vandaan* split circumposition (all) [I]; *u*/*jij* choice (all) [I]; article before a job (en, and zh-Hans or hi learners via English; es, pt-BR, fr positive transfer) [I].
 - **Teach and prove:** Scene target (meeting someone at a birthday or course); Say-it. One productive use = a self-introduction with at least three facts in the scene.
 - **Sources:** CEFR, shared id `can-do.md` §2 [V-doc]; chunks [I].
 
@@ -421,7 +423,7 @@ This file holds one grammar and usage entry per concept of the Dutch map (`docs/
 ### `imperfect-strong-verbs`
 - **Form:** About 30 frequent strong and irregular pasts with their participles: *ging*/*gegaan*, *kwam*/*gekomen*, *zag*/*gezien*, *zei*/*gezegd*, *deed*/*gedaan*, *kon*, *moest*, *wilde* (spoken *wou*), *mocht*, *at*, *dronk*, *sliep*, *liep*, *schreef*, *las*, *nam*, *gaf*, *vond*, *kreeg*, *bleef*, *werd*, *kocht*, *dacht*, *bracht* [I]. Plural with vowel or consonant changes (*kwamen*, *lazen*, *gaven*) [I].
 - **Use:** Narrating with the most frequent verbs.
-- **Pitfalls:** Regularising (*gaande*, *kwamde*) (all) [I]; plural vowel changes missed [I]; *kocht*/*dacht* mixed up (all) [I].
+- **Pitfalls:** Regularising (*kwamde*; *zegde* exists but is an archaic or Flemish variant of *zei*, so it is accepted, not corrected) (all) [I]; plural vowel changes missed [I]; *kocht*/*dacht* mixed up (all) [I]. en speakers have a strong-verb parallel (positive: *ging*/went, *zag*/saw); zh-Hans speakers have no tense inflection and need the most drill; es, pt-BR and fr speakers have irregular pasts too but expect person endings [I].
 - **Teach and prove:** Learn as triplets (infinitive–past–participle) in SRS; choose-the-form; typed narrative fill. One productive use = a strong past used correctly in a free narrative.
 - **Sources:** e-ANS §2.3.4 and §2.3.5 *Lijsten van onregelmatige werkwoorden-a* [V: e-ANS contents, read 2026-12-09]; frequency order to come from the spoken list (`docs/languages/nl.md` §2) [V-doc].
 
@@ -461,9 +463,9 @@ This file holds one grammar and usage entry per concept of the Dutch map (`docs/
 - **Sources:** e-ANS §5.3 *Het wederkerend voornaamwoord* and §2.2.4 [V: e-ANS contents, read 2026-12-09]; rules [I].
 
 ### `demonstratives-deze-die-dit-dat`
-- **Form:** *deze* (near) and *die* (far) with *de*-words and plurals; *dit* (near) and *dat* (far) with *het*-words [I]. As a presentational pronoun, *dit*/*dat* is used whatever the noun's gender or number (*dit is*, *dat zijn*) [I].
+- **Form:** *deze* (near) and *die* (far) with *de*-words and plurals; *dit* (near) and *dat* (far) with *het*-words [I]. As a presentational pronoun, *dit*/*dat* is used whatever the noun's gender or number (*dit is*, *dat zijn*) [I]. *zo'n* (such a, with singular countable nouns of either gender), *zulk* (before a *het*-word singular without article) and *zulke* (other cases) [I].
 - **Use:** Pointing and choosing in shops; *die* as the everyday spoken "that one/him/her".
-- **Pitfalls:** Gender errors (all); *deze*/*dit* used for plural *het*-words (all) [I]; en speakers use *dat* for everything (*that*) [I].
+- **Pitfalls:** Gender errors (all); *deze*/*dit* used for plural *het*-words (all) [I]; en speakers use *dat* for everything (*that*) [I]; en, es and pt-BR speakers build "such a" word by word (*zulk een*) instead of *zo'n*, and *zulk*/*zulke* follows *de*/*het* like the adjective ending (all) [I].
 - **Teach and prove:** Choose-the-form in a shop scene with near/far pictures. One productive use = a correct demonstrative with a *het*-word and a plural.
 - **Sources:** e-ANS §5.6.3 *Het gebruik van deze/dit - die/dat* [V: e-ANS contents, read 2026-12-09]; rules [I].
 
@@ -554,7 +556,7 @@ This file holds one grammar and usage entry per concept of the Dutch map (`docs/
 ### `daily-routine-vocab`
 - **Form:** About 30 verbs and phrases: *opstaan*, *zich wassen*, *douchen*, *zich aankleden*, *ontbijten*, *boodschappen doen*, *koken*, *afwassen*, *naar bed gaan* [I].
 - **Use:** Describing a day.
-- **Pitfalls:** Separable and reflexive structure errors (all) [I].
+- **Pitfalls:** Separable structure errors (all) [I]; es, pt-BR and fr have reflexive routine verbs (positive), while en and zh-Hans speakers omit *zich* [I]; Dutch-only reflexives (*zich aankleden*) and non-reflexive *douchen* need explicit contrast (all) [I].
 - **Teach and prove:** Routine timeline scene. One productive use = a routine described with one separable and one reflexive verb.
 - **Sources:** CEFR topic, map A2 table [V-doc]; lexis [I].
 
@@ -568,7 +570,7 @@ This file holds one grammar and usage entry per concept of the Dutch map (`docs/
 ### `describing-people`
 - **Form:** About 40 adjectives: *lang*, *klein*, *slank*, *blond*, *aardig*, *vriendelijk*, *lief*, *grappig*, *eerlijk*, *verlegen*, *direct* [I], with attributive endings.
 - **Use:** Describing appearance and character.
-- **Pitfalls:** *lang* = tall (es, pt-BR *largo*) [I]; *aardig*/*lief* nuances [I]; endings (`adjective-ending-e`).
+- **Pitfalls:** *lang* = tall for people (es *largo* = long; pt-BR *largo* = wide, *comprido* = long, a different trap) [I]; *aardig*/*lief* nuances [I]; endings (`adjective-ending-e`).
 - **Teach and prove:** Describe-a-person scene. One productive use = an attributive adjective with correct ending describing a person.
 - **Sources:** CEFR topic, map A2 table [V-doc]; lexis [I].
 
@@ -590,7 +592,7 @@ This file holds one grammar and usage entry per concept of the Dutch map (`docs/
 - **Form:** First-syllable stress in native words; stress on separable particles (*OPbellen*); unstressed *be-*, *ge-*, *ver-*, *ont-*; final stress in many loans (*station*) [I].
 - **Use:** Distinguishes separable from inseparable verbs with the same particle (recognition) [I].
 - **Pitfalls:** fr speakers stress the final syllable (map §5 [V-doc]); es, pt-BR penultimate habits [I].
-- **Teach and prove:** Stress-marking listening; Say-it with stress scoring (reliable, map §4). Not counted for level-up.
+- **Teach and prove:** Stress-marking listening; Say-it: transcript match only where the error makes another word (see `phonology/nl.md` Scoring); phoneme scoring when built. Not counted for level-up.
 - **Sources:** e-ANS §1.6 *Woordklemtoon* [V: e-ANS contents, read 2026-12-09]; content [I].
 
 ### `weak-forms`
@@ -611,13 +613,13 @@ This file holds one grammar and usage entry per concept of the Dutch map (`docs/
 - **Form:** Pairs learners merge: *a*/*aa* (*tak*/*taak*), *o*/*oo* (*zon*/*zoon*), *e*/*ee* (*vel*/*veel*), *u*/*uu*, *ui*/*ou*, *eu*/*oe* [I]; pair words for the last three to be drawn from the frequency list.
 - **Use:** Meaning distinctions.
 - **Pitfalls:** As `vowel-length-and-spelling` and `diphthongs-ui-eu-ij` [I].
-- **Teach and prove:** Same-or-different listening; Say-it scored (map §4). Not counted for level-up.
+- **Teach and prove:** Same-or-different listening as the primary check; Say-it: transcript match only where the error makes another word (see `phonology/nl.md` Scoring); phoneme scoring when built. Not counted for level-up.
 - **Sources:** e-ANS §1.1 [V: e-ANS contents, read 2026-12-09]; content [I].
 
 ### `everyday-connectors`
 - **Form:** *en*, *maar*, *want*, *omdat*, *als*, *dan*, *daarna*, *eerst* [I].
 - **Use:** Linking simple sentences in speech and writing, with the word order each demands (V2, verb-final, inversion after *daarna*/*dan*).
-- **Pitfalls:** Order after each connector (all) [I].
+- **Pitfalls:** en, es, pt-BR, fr and zh-Hans speakers keep V2 after *omdat* and *als* and miss the inversion after *daarna*/*dan* [I]; hi speakers find the verb-final order natural (positive, map §5 [V-doc]) but may skip the inversion after a fronted clause [I]; *want* given verb-final order by analogy with *omdat* (all) [I].
 - **Teach and prove:** Combine-sentences tasks; short connected writing. One productive use = three linked sentences with correct order after each connector.
 - **Sources:** CEFR, shared id `can-do.md` §2 [V-doc]; e-ANS §8.5 *Voegwoordelijke bijwoorden* [V: e-ANS contents, read 2026-12-09].
 
@@ -727,14 +729,14 @@ This file holds one grammar and usage entry per concept of the Dutch map (`docs/
 - **Sources:** Map A2 implementation list [V-doc]; meanings [I].
 
 
-## B1
-
 ### `relative-clauses-die-dat`
 - **Form:** Relative pronoun *die* after *de*-words and all plurals, *dat* after *het*-words singular; *wat* after *alles*, *iets*, *niets*, *veel*, a superlative and a whole clause; *waar* for places; *wie* after a preposition for persons; *waar* + preposition (*waarmee*, *waarover*) for things after a preposition [I]. The finite verb goes to the end of the relative clause, which normally follows its noun directly [I].
-- **Use:** Identifying and adding information about a noun; the main tool for longer descriptions at B1. *welke* as a relative is formal and rare [I].
+- **Use:** Identifying and adding information about a noun; the main tool for longer descriptions from A2 (re-levelled from B1 on 2026-12-09, review B4 [V-doc docs/curriculum/nl.md]); A2 teaches *die*, *dat* and *waar*; *wat* after *alles*/*iets*/*niets*, *wie* and *waar*+preposition follow in `advanced-relative-clauses` (B2) and are recognised meanwhile [I]. *welke* as a relative is formal and rare [I].
 - **Pitfalls:** The choice depends on *de*/*het*, so every gender error resurfaces (en, es, pt-BR, fr, hi, zh-Hans; map §5 [V-doc]). zh-Hans speakers put modifiers before the noun and hi speakers use a correlative structure (map §5 [V-doc]). en speakers use *wat* for "which/that" after nouns and omit the pronoun as English can [I]. *die* used for persons after a preposition instead of *wie* (all) [I].
-- **Teach and prove:** Choose *die*/*dat*/*wat*; combine-two-sentences transform; verb-final tile ordering. One productive use = a relative clause with the right pronoun and the verb at the end in free writing.
+- **Teach and prove:** Choose *die*/*dat*/*waar* (A2 scope); combine-two-sentences transform; verb-final tile ordering. One productive use = a relative clause with the right pronoun and the verb at the end in free writing.
 - **Sources:** e-ANS §5.8 *Het betrekkelijk voornaamwoord*, §5.8.3 *Het antecedent*, §5.8.5 [V: e-ANS contents, read 2026-12-09]; rules [I]; map §5 [V-doc].
+
+## B1
 
 ### `er-uses`
 - **Form:** Four uses of unstressed *er*: locative (there), presentative (empty subject with an indefinite subject, and with the impersonal passive, *er wordt*), prepositional (with a preposition, *erop*, *ermee*), and quantitative (with a number or quantifier) [I]. When two uses meet in one clause, one *er* serves both [I].
@@ -753,7 +755,7 @@ This file holds one grammar and usage entry per concept of the Dutch map (`docs/
 ### `verb-clusters`
 - **Form:** In a subordinate clause (and with two or more non-finite verbs in a main clause) the verbs stand together at the end. With an auxiliary and a participle both orders are standard: auxiliary first or participle first [I]. With a modal and an infinitive the modal normally comes first [I]. A separable particle may stand inside the cluster [I].
 - **Use:** Every subordinate clause in a compound tense, and every main clause with modal + perfect.
-- **Pitfalls:** Learners scatter verbs through the clause (en, es, pt-BR, fr, zh-Hans) or reverse an infinitive cluster [I]. Learners taught one order mark the other as wrong; Okiri accepts both perfect orders and the Belgian preference for auxiliary-first (map `belgian-dutch-features`) [I].
+- **Pitfalls:** Learners scatter verbs through the clause (en, es, pt-BR, fr, zh-Hans) or reverse an infinitive cluster [I]. Learners taught one order mark the other as wrong; Okiri accepts both perfect orders: both are standard, participle-first is the most usual order in informal speech and auxiliary-first is spreading in journalistic writing [V https://taaladvies.net/werkwoordvolgorde-in-werkwoordgroepen-groepen-van-twee-werkwoorden-algemeen/, read 2026-12-09]; Belgian usage favours participle-first more often [I, verify, e.g. De Sutter 2005; map §6 call 14]. Okiri models auxiliary-first in production and accepts both [I].
 - **Teach and prove:** Tile ordering accepting both perfect orders; transform main → subordinate. One productive use = a correct two-verb cluster at clause end in free writing.
 - **Sources:** e-ANS §18.5 *Werkwoordgroepen binnen de werkwoordelijke constituent* and §21.6 *De tweede pool* [V: e-ANS contents, read 2026-12-09]; rules [I]; SAND via map [V-doc; content I].
 
@@ -765,7 +767,7 @@ This file holds one grammar and usage entry per concept of the Dutch map (`docs/
 - **Sources:** e-ANS §18.5 [V: e-ANS contents, read 2026-12-09]; rule [I].
 
 ### `conditional-zou`
-- **Form:** *zou*/*zouden* + infinitive for the conditional; unreal conditions with *als* + simple past in the condition and *zou* + infinitive (or simple past) in the result; unreal past with *zou … hebben* + participle or *had* + participle [I]. Verb-first conditions without *als* recognised [I].
+- **Form:** *zou*/*zouden* + infinitive for the conditional; unreal conditions with *als* + simple past in the condition and *zou* + infinitive (or simple past) in the result [I]. The unreal past (*zou … hebben* + participle, *had* + participle) belongs to `conditional-past` (B2) [V-doc map]. Verb-first conditions without *als* recognised [I].
 - **Use:** Wishes, advice (*ik zou …*), hypotheticals, polite distance; *zou* for reported or unconfirmed claims (hearsay) recognised at B1 [I].
 - **Pitfalls:** *zou* in the *als*-clause as well as the result (en *would*, all) [I]; es, pt-BR, fr speakers look for a subjunctive [I]; zh-Hans and hi speakers mark the hypothetical lexically only [I].
 - **Teach and prove:** Transform real → unreal; advice scene; choose *als*-clause form. One productive use = an unreal condition with *als* + past and *zou* in the result.
@@ -781,7 +783,7 @@ This file holds one grammar and usage entry per concept of the Dutch map (`docs/
 ### `passive-worden`
 - **Form:** Present *wordt*/*worden* and past *werd*/*werden* + participle; the agent with *door* [I]. The perfect passive is *is*/*zijn* + participle without *geworden* in the standard [I]. Impersonal passive *er wordt* + participle with intransitive verbs [I].
 - **Use:** Focus on the process or the patient; news, notices, instructions.
-- **Pitfalls:** *zijn* + participle used as a process passive (en *be*), which makes it a state or a perfect [I]; agent with *van* or *bij* instead of *door* (en, fr *de*) [I]; *is … geworden* (all) [I].
+- **Pitfalls:** *zijn* + participle used as a process passive (en *be*), which makes it a state or a perfect [I]; agent with *van* or *bij* instead of *door* (en, fr *de*) [I]; *is … geworden* (all): not recommended in the standard, not an error, so Belgian input is not marked wrong [V https://taaladvies.net/geworden-in-zinnen-in-de-lijdende-vorm/, read 2026-12-09].
 - **Teach and prove:** Active → passive transform; choose *wordt*/*is*. One productive use = a process passive with *worden* and correct participle.
 - **Sources:** e-ANS §22 *Actieve en passieve zinnen*, §22.2, §22.3 [V: e-ANS contents, read 2026-12-09]; rules [I].
 
@@ -956,7 +958,7 @@ This file holds one grammar and usage entry per concept of the Dutch map (`docs/
 ### `complaints-and-problems`
 - **Form:** *het probleem is dat*, *zou u*, *kunt u*, indirect questions, *helaas* [I].
 - **Use:** Explaining a problem and asking for a solution politely.
-- **Pitfalls:** Too blunt (en, zh-Hans) or too indirect for Dutch norms (hi, zh-Hans) [I].
+- **Pitfalls:** hi and zh-Hans speakers tend to hint at the problem without making a request, which Dutch listeners may miss [I]; en speakers over-apologise and add hedges that sound indirect to Dutch ears [I]; es, pt-BR and fr speakers may escalate in tone where a plain request is expected [I].
 - **Teach and prove:** Complaint scene (shop, landlord). One productive use = a polite complaint with a request.
 - **Sources:** CEFR, map B1 table [V-doc]; usage [I].
 
@@ -1010,7 +1012,7 @@ This file holds one grammar and usage entry per concept of the Dutch map (`docs/
 - **Sources:** Taaladvies [I]; policy, map header [V-doc].
 
 ### `belgian-dutch-features`
-- **Form:** Belgian lexis, softer *g*, voiced *v*/*z*, kept final *n*, wider *u*, auxiliary-first cluster preference [I].
+- **Form:** Belgian lexis, softer *g*, voiced *v*/*z*, labial-velar [w], kept final *n*, wider *u* [I]; both verb-cluster orders are standard [V https://taaladvies.net/werkwoordvolgorde-in-werkwoordgroepen-groepen-van-twee-werkwoorden-algemeen/, read 2026-12-09], and Belgian usage favours participle-first more often [I, verify; map §6 call 14].
 - **Use:** Accepting the Belgian standard in grading. Recognition only.
 - **Pitfalls:** Marking Belgian forms as errors (all) [I].
 - **Teach and prove:** Listening match; recognition only.
@@ -1040,7 +1042,7 @@ This file holds one grammar and usage entry per concept of the Dutch map (`docs/
 ## B2
 
 ### `passive-tenses-and-modals`
-- **Form:** Present passive *wordt/worden* + participle (prerequisite); simple past *werd/werden* + participle; perfect passive *is/zijn* + participle, with *geworden* normally left out in the Netherlands (the form with *geworden* is heard more in Belgium and in careful writing); past perfect *was/waren* + participle; modal passive: modal + participle + *worden* (cluster order *moet ... gedaan worden* or *moet ... worden gedaan*). The agent is introduced with *door*. *Is* + participle is ambiguous between the perfect passive and a state (the state reading of *gesloten*, *getrouwd*) [I].
+- **Form:** Present passive *wordt/worden* + participle (prerequisite); simple past *werd/werden* + participle; perfect passive *is/zijn* + participle; *geworden* is superfluous in the standard and not recommended in ordinary language; it occurs across the language area, more in Belgium than in the Netherlands, especially in official (*ambtelijke*) texts [V https://taaladvies.net/geworden-in-zinnen-in-de-lijdende-vorm/, read 2026-12-09], so it is recognised, not modelled; the Belgian perfect passive with *geweest* is not standard (same page [V]) and is recognition only; past perfect *was/waren* + participle; modal passive: modal + participle + *worden* (cluster order *moet ... gedaan worden* or *moet ... worden gedaan*). The agent is introduced with *door*. *Is* + participle is ambiguous between the perfect passive and a state (the state reading of *gesloten*, *getrouwd*) [I].
 - **Use:** News, reports, instructions and procedures, where the actor is unknown or unimportant. In speech the perfect passive is the normal past passive; *werd/werden* is the narrative and written past. The modal passive is the standard way to state rules and requirements (what must or can be done) [I].
 - **Pitfalls:** English speakers build the perfect passive with *hebben* or with an obligatory *geworden* (calquing *has been*); French speakers calque *a été* into *heeft ... geweest*; Spanish and Portuguese speakers map *ser/estar* onto *worden/zijn* and pick *zijn* for processes. Chinese speakers either avoid the passive (Mandarin *bei* is marked and often adverse) or overuse it; Hindi speakers mostly carry over English habits. All groups misplace the participle in the verb cluster [I].
 - **Teach and prove:** Choose-the-form across tenses (*wordt/werd/is/was*), transform active to passive in all tenses and with a modal, typed fill-blank of the auxiliary, translate from the native language. One productive use = a correct perfect or modal passive (right auxiliary, participle and cluster position) in a typed or spoken answer.
@@ -1096,7 +1098,7 @@ This file holds one grammar and usage entry per concept of the Dutch map (`docs/
 - **Sources:** e-ANS ch. 28 "Modaliteit" (heading read 2026-12-09 [V]; content [I]); map row and placement note [V-doc docs/curriculum/nl.md].
 
 ### `epistemic-modals`
-- **Form:** *Moeten* for a confident inference ("must be") and also for hearsay ("is said to"); *kunnen* and *zou kunnen* for possibility; *zal wel* for "probably"; *mogen* in its concessive epistemic use (granting a point). Past inference: modal + *hebben/zijn* + participle (*moet ... gedaan hebben*) [I]. (The map row lists *mogen* "for may in hearsay"; this note treats hearsay as a *moeten* reading and *mogen* as concessive, flagged for the map review [I].)
+- **Form:** *Moeten* for a confident inference ("must be") and also for hearsay ("is said to"); *kunnen* and *zou kunnen* for possibility; *zal wel* for "probably"; *mogen* in its concessive epistemic use (granting a point). Past inference: modal + *hebben/zijn* + participle (*moet ... gedaan hebben*) [I]. The map row was corrected to match on 2026-12-09 (review A4) [V-doc docs/curriculum/nl.md].
 - **Use:** Speculation, deduction and hedging in conversation and argument; *zal wel* is very frequent in speech and can sound dismissive with the wrong intonation [I].
 - **Pitfalls:** English speakers read *zal wel* as a future and miss the hearsay *moeten*. Spanish *deber de* is a positive bridge for inference. French and Portuguese speakers translate *devoir* / *dever* well for inference but not for hearsay. Chinese and Hindi speakers tend to use adverbs only (*misschien*), so the modal reading needs explicit contrast. Cluster order in the past is an error for all groups [I].
 - **Teach and prove:** Choose the modal for a degree of certainty, transform an adverb (*waarschijnlijk*) into a modal, Say-it guesses about a scene. One productive use = a correct epistemic modal (present or past cluster) in a speculation task.
@@ -1142,7 +1144,7 @@ This file holds one grammar and usage entry per concept of the Dutch map (`docs/
 - **Use:** Following and summarising news in print, broadcast and online; recognising which country's media a text comes from [I].
 - **Pitfalls:** *Actueel* means current (positive for Spanish *actual* and French *actuel*, a false friend for English *actual*); *eventueel* means possibly (false friend for English and Portuguese speakers); gender traps such as *het nieuws*, *het bericht*, *de kop* [I].
 - **Teach and prove:** Match word and definition, listening gist from headlines, typed fill-blank in a news summary. One productive use = the word used correctly (form and article) in a summary or Say-it answer.
-- **Sources:** map row [V-doc docs/curriculum/nl.md]; NT2Lex B2 band as the check list (Tack et al. 2018, cited in the map [V, secondary]); band estimate and words [I].
+- **Sources:** map row [V-doc docs/curriculum/nl.md]; NT2Lex B2 band as the check list (Tack et al. 2018; 17,743 words and expressions [V https://aclanthology.org/W18-0514/, abstract read 2026-12-09]); band estimate and words [I].
 
 ### `society-politics-vocab`
 - **Form:** About 150–250 B2 lemmas [I]: Netherlands *de Tweede Kamer*, *de Eerste Kamer*, *het kabinet*, *de minister-president*, *de gemeente*, *de provincie*; Belgium *de Kamer*, *het federale parlement*, *het gewest*, *de gemeenschap*; shared *de coalitie*, *de oppositie*, *de verkiezingen*, *de partij*, *het asiel*, *de inburgering* [I].
@@ -1183,7 +1185,7 @@ This file holds one grammar and usage entry per concept of the Dutch map (`docs/
 - **Form:** The pitch accent moves to the contrasted or corrected word; given material is deaccented. Accented particles change meaning: accented *wél* contradicts a negation, accented *tóch* insists, accented *níet* denies; writing can mark them with an accent mark [I].
 - **Use:** Correcting, contrasting and contradicting in conversation [I].
 - **Pitfalls:** French speakers keep phrase-final prominence; Spanish and Portuguese speakers stress the last content word regardless of focus; Chinese speakers rely on lexical tone and under-use sentence accent; Hindi speakers use focus particles instead of accent. English speakers transfer well (positive) [I].
-- **Teach and prove:** Listen and choose the meaning from the accent; Say-it with contrast prompts scored for accent placement. One productive use = a Say-it answer with the accent on the contrasted word.
+- **Teach and prove:** Listen and choose the meaning from the accent (the proof); Say-it with contrast prompts as feedback only, since prosody is not scored (`phonology/nl.md`, D8). One proof = the meaning chosen correctly from the accent in a listening item.
 - **Sources:** 't Hart, Collier and Cohen 1990 [I]; e-ANS ch. 1 "De klankleer van het Nederlands" (heading read 2026-12-09 [V]; content [I]).
 
 ### `compound-and-prefix-stress`
@@ -1264,7 +1266,7 @@ This file holds one grammar and usage entry per concept of the Dutch map (`docs/
 - **Sources:** Van Dale collocation entries [I]; map row [V-doc docs/curriculum/nl.md].
 
 ### `professional-writing-register`
-- **Form:** Openings *Geachte heer/mevrouw* + surname, *Beste* + first name (common in Netherlands work email); closes *Met vriendelijke groet* (Belgian usage often *groeten*); a *Betreft* line in letters; short sentences, active verbs, *u* or *je* by context; capital *U* is Belgian and older usage [I].
+- **Form:** Openings *Geachte heer/mevrouw* + surname, *Beste* + first name (common in Netherlands work email); closes *Met vriendelijke groet* (Belgian usage often *groeten*); a *Betreft* line in letters; short sentences, active verbs, *u* or *je* by context [I]; capital *U* for address is old-fashioned: lower-case *u* is the norm, capital only for God or a holy person [V https://taaladvies.net/u-hoofdletter/, read 2026-12-09].
 - **Use:** Reports, applications and work emails in the plain, direct style Dutch and Belgian workplaces expect; Netherlands government follows plain-language advice [I].
 - **Pitfalls:** Over-long formulae (Spanish, Portuguese, French and Hindi letter habits); *Hoogachtend* where a neutral close is expected; Chinese speakers keep high deference throughout; English speakers write *Dear* as *Lieve* [I].
 - **Teach and prove:** Choose the opening and close for a recipient, rewrite a heavy paragraph in plain style, write a short work email. One productive use = a work email with a correct opening, close and consistent register.
@@ -1322,8 +1324,8 @@ This file holds one grammar and usage entry per concept of the Dutch map (`docs/
 - **Sources:** e-ANS ch. 27 "De samentrekking" and ch. 21 "Woordvolgorde in de zin" (headings read 2026-12-09 [V]; content [I]).
 
 ### `verb-cluster-variation`
-- **Form:** With an auxiliary and a participle both orders are standard (*heeft gedaan* and *gedaan heeft* in subordinate clauses). Belgian usage and writing in general prefer the participle first more often than Netherlands speech [I]. Modal + infinitive keeps the modal first in the standard. In three- and four-verb clusters the order is more fixed, with the double infinitive (`infinitive-for-participle`). Flemish speech can place other material inside the cluster (recognition only) [I].
-- **Use:** Recognising variation in reading and listening. Production uses one standard order consistently [I].
+- **Form:** With an auxiliary and a participle both orders are standard (*heeft gedaan* and *gedaan heeft* in subordinate clauses). Participle-first is the most usual order in informal speech, auxiliary-first is spreading in journalistic writing, and both are correct [V https://taaladvies.net/werkwoordvolgorde-in-werkwoordgroepen-groepen-van-twee-werkwoorden-algemeen/, read 2026-12-09]. Belgian usage favours participle-first more often than Netherlands usage [I, verify; map §6 call 14]. Modal + infinitive keeps the modal first in the standard. In three- and four-verb clusters the order is more fixed, with the double infinitive (`infinitive-for-participle`). Flemish speech can place other material inside the cluster (recognition only) [I].
+- **Use:** Recognising variation in reading and listening. Production uses one standard order consistently: Okiri models auxiliary-first for two-verb clusters (as `verb-clusters`) and accepts both [I].
 - **Pitfalls:** Hindi speakers carry over strict head-final order and put every verb at the end in reverse order. English, Spanish, Portuguese and French speakers scatter the verbs. All groups mix orders within one text [I].
 - **Teach and prove:** Recognise acceptable and unacceptable orders, order-the-words for three-verb clusters, typed fill-blank. One productive use = a correct three-verb cluster in a typed answer.
 - **Sources:** e-ANS ch. 18, §18.5.7.3.iv "Eindgroepen met vier of meer werkwoorden" (heading read 2026-12-09 [V]; content [I]); Barbiers et al., SAND [I].
@@ -1333,7 +1335,7 @@ This file holds one grammar and usage entry per concept of the Dutch map (`docs/
 - **Use:** Reports, essays, lectures and university study in Dutch [I].
 - **Pitfalls:** Article errors on Latinate cognates (*de analyse*, *het proces*, *het systeem*). *Mits* (provided that) is confused with *tenzij* (unless). Spanish, Portuguese and French speakers over-trust cognates. English speakers misuse *eventueel* and *respectievelijk* [I].
 - **Teach and prove:** Match the word to its definition, typed fill-blank in an academic paragraph, paraphrase. One productive use = correct use, with its article, in a written answer.
-- **Sources:** NT2Lex C1 band as a check list (Tack et al. 2018, cited in the map [V, secondary]); words [I].
+- **Sources:** NT2Lex C1 band as a check list (Tack et al. 2018; 17,743 words and expressions [V https://aclanthology.org/W18-0514/, abstract read 2026-12-09]); words [I].
 
 ### `proverbs-and-references`
 - **Form:** Common proverbs and sayings, quoted whole only from a cited collection (none are quoted here, per the ground rules). Cultural references are given as names: *Sinterklaas*, *Koningsdag*, *de Elfstedentocht*, *Kuifje*, *Suske en Wiske*, *Annie M.G. Schmidt* [I].
@@ -1360,7 +1362,7 @@ This file holds one grammar and usage entry per concept of the Dutch map (`docs/
 - **Form:** A wide pitch range and a high peak for surprise. A flat or exaggerated contour for irony and boredom. A rise on tags such as *hè*. Accented particles (*nou*, *toch*, *wel*) carry attitude [I].
 - **Use:** Signalling surprise, irony, impatience and emphasis in speech [I].
 - **Pitfalls:** Chinese speakers map pitch onto lexical tone and under-use phrase melody. Spanish and Portuguese speakers use a narrower range for surprise. French speakers rise at the end of the phrase by default. Hindi speakers keep a flat contour for irony, which Dutch listeners miss [I].
-- **Teach and prove:** Listen and choose the attitude, Say-it with an attitude prompt. One productive use = a Say-it answer scored as carrying the target attitude.
+- **Teach and prove:** Listen and choose the attitude (the proof); Say-it with an attitude prompt as feedback only until prosody scoring exists (D8). One proof = the attitude chosen correctly from the contour in a listening item.
 - **Sources:** 't Hart, Collier and Cohen 1990 [I]; e-ANS ch. 1 (heading read 2026-12-09 [V]; content [I]).
 
 ### `standard-pronunciation-variation`
@@ -1458,7 +1460,7 @@ This file holds one grammar and usage entry per concept of the Dutch map (`docs/
 - **Form:** Disease-based curses of the Netherlands, which are very offensive, plus religious and sexual swearwords and mild euphemisms. Writers name them only in the content filter, never in lessons [I].
 - **Use:** Recognition only, never in exercises (map row [V-doc docs/curriculum/nl.md]).
 - **Pitfalls:** All groups underestimate how strong the disease-based curses are. English speakers transfer their own scale of offensiveness [I].
-- **Teach and prove:** Recognition only: rate strength in an explanation card.
+- **Teach and prove:** Recognition only. The proof is a "how strong is this word" rating item on euphemised or masked forms, scored against the reviewed strength scale; the explanation card is teaching only. The concept counts for level-up only after the owner's FE-21 exemption (map §6 call 12) [V-doc docs/curriculum/nl.md].
 - **Sources:** usage [I]; map row [V-doc docs/curriculum/nl.md].
 
 ### `literary-and-journalistic-register`
@@ -1499,7 +1501,7 @@ This file holds one grammar and usage entry per concept of the Dutch map (`docs/
 - **Sources:** e-ANS ch. 21 "Woordvolgorde in de zin", §21.1.2 "Woordvolgorde en informatieve geleding van een zin" (headings read 2026-12-09 [V]; content [I]).
 
 ### `spelling-rules-and-reforms`
-- **Form:** The linking *-e-* / *-en-* in compounds under the 1995 rules and the 2005 revision (*pannenkoek*; 2005 forms such as *paardenbloem*, *ruggengraat*), linking *-s-*, hyphen and diaeresis rules, the *d/t* verb spelling (`verb-spelling-d-and-t`). Older spellings in earlier texts: *sch* in word endings and doubled vowels in open syllables before the mid-twentieth-century reforms, *ae* and *y* in names. The alternative *Witte Boekje* (Genootschap Onze Taal) spellings some media use [I].
+- **Form:** The linking *-e-* / *-en-* in compounds under the 1995 rules and the 2005 revision (*pannenkoek* and *ruggengraat* as 1995 forms; *paardenbloem* from the 2005 change, which removed the 1995 exception for plant and animal names; the exception for unique referents such as *zonneschijn* remains) [I, verify against the Leidraad and the Woordenlijst history], linking *-s-*, hyphen and diaeresis rules, the *d/t* verb spelling (`verb-spelling-d-and-t`). Older spellings in earlier texts: *sch* in word endings and doubled vowels in open syllables before the mid-twentieth-century reforms, *ae* and *y* in names. The alternative *Witte Boekje* (Genootschap Onze Taal) spellings some media use [I].
 - **Use:** Writing to the official norm of the Woordenlijst and reading older or alternatively spelled texts without taking them for errors (map header [V-doc docs/curriculum/nl.md]).
 - **Pitfalls:** All groups misspell linking *-en-* by ear, since the *n* is usually not pronounced; native Dutch writers err here too. English speakers write compounds as two words; Spanish, Portuguese and French speakers insert hyphens [I].
 - **Teach and prove:** Choose the official spelling of a compound, recognise an old or alternative spelling, typed fill-blank. One productive use = a correctly spelled compound with a linking element in a typed answer.
@@ -1523,7 +1525,7 @@ This file holds one grammar and usage entry per concept of the Dutch map (`docs/
 - **Form:** Full control of accent placement (including on particles and on negation to change its scope), rhythm and melody: the rise-fall patterns of the IPO intonation model, deaccenting of given material, pauses to set off parentheses [I].
 - **Use:** Signalling fine distinctions of meaning (scope, contrast, irony, presupposition) in speech [I].
 - **Pitfalls:** French speakers default to phrase-final prominence; Chinese speakers use lexical-tone habits; Spanish, Portuguese and Hindi speakers use syllable-timed rhythm that blurs accent; English speakers are closest (positive) [I].
-- **Teach and prove:** Listen and choose the meaning carried by prosody; Say-it with a meaning target. One productive use = a Say-it answer whose prosody carries the target distinction.
+- **Teach and prove:** Listen and choose the meaning carried by prosody (the proof); Say-it with a meaning target as feedback only until prosody scoring exists (D8). One proof = the meaning chosen correctly from the prosody in a listening item.
 - **Sources:** 't Hart, Collier and Cohen 1990 [I]; e-ANS ch. 1 (heading read 2026-12-09 [V]; content [I]).
 
 ### `regional-accents`

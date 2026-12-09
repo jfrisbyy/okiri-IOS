@@ -75,6 +75,9 @@ final class LessonViewModel {
     @ObservationIgnored private var masteryTask: Task<Void, Never>? = nil
     @ObservationIgnored private var popTask: Task<Void, Never>? = nil
     @ObservationIgnored private var timer = LessonTimer()
+    @ObservationIgnored private var placementAttempt: (questionId: UUID, attempt: ContinuousPlacementAttempt, assisted: Bool)?
+    @ObservationIgnored private var presentedGapIds: Set<String> = []
+    @ObservationIgnored private var taughtConceptIds: Set<String> = []
     /// Whether today already counted toward the streak when practice started, so
     /// the completion screen celebrates only the lesson that added today (UX-05).
     @ObservationIgnored private var practisedBeforeLesson = false
@@ -153,9 +156,16 @@ final class LessonViewModel {
     /// which would leave an empty carousel between the intro and the questions.
     func begin(store: AppStore) {
         guard !gaps.isEmpty else { return }
+        // The intro preview prints meanings for teachable items in its first five rows.
+        presentedGapIds.formUnion(gaps.filter { !$0.isProbe }.prefix(5).filter(session.mayTeach).map(\.id))
         if isCapstone || (conceptBlocks.isEmpty && teachingGaps.isEmpty) {
             startPractice(store: store)
         } else {
+            // Cards are available before practice. Treat their words, worked examples
+            // and concepts as exposed even when the learner skips ahead in the carousel.
+            presentedGapIds.formUnion(teachingGaps.map(\.id))
+            presentedGapIds.formUnion(conceptBlocks.compactMap { $0.example?.id })
+            taughtConceptIds.formUnion(conceptBlocks.map(\.id))
             withAnimation(motion(.spring(response: 0.4, dampingFraction: 0.85))) { stage = .teaching }
             startPrefetch(store: store)
         }
@@ -219,10 +229,12 @@ final class LessonViewModel {
         practisedBeforeLesson = store.practisedOn(now)
         timer.start(at: now)
         loadQuestion()
+        beginPlacementAttempt(store: store, now: now)
         withAnimation(motion(.spring(response: 0.4, dampingFraction: 0.85))) { stage = .practice }
     }
 
     private func loadQuestion() {
+        placementAttempt = nil
         selectedOption = nil
         textAnswer = ""
         textSelection = nil
@@ -239,6 +251,46 @@ final class LessonViewModel {
         } else {
             matchRights = []
         }
+    }
+
+    /// Capture exposure at the transition that presents a question, before any answer
+    /// or mastery write can change the eligibility of that encounter.
+    private func beginPlacementAttempt(store: AppStore, now: Date = Date()) {
+        guard let question = current else { return }
+        if question.isInterstitial {
+            presentedGapIds.formUnion(question.matchGaps.map(\.id))
+            return
+        }
+        let previouslyPresented = !presentedGapIds.insert(question.gap.id).inserted
+        guard question.source == .local, !question.isRemedial else { return }
+        let previouslyExposed = previouslyPresented || !question.gap.isNew ||
+            question.conceptId.map(taughtConceptIds.contains) == true
+        guard let attempt = store.beginContinuousLessonAttempt(question, previouslyExposed: previouslyExposed, now: now) else { return }
+        placementAttempt = (question.id, attempt, showsPlacementAssistance(for: question))
+    }
+
+    /// Match the pre-answer UI: option rows can mark the answer, typed and
+    /// arrange bodies print their hint, and the card may display a concept rule.
+    private func showsPlacementAssistance(for question: LessonQuestion) -> Bool {
+        switch question.kind {
+        case .multipleChoice, .trueFalse:
+            if question.showsAnswer { return true }
+        case .fillBlank, .translation, .arrange:
+            if let hint = question.hint, !hint.isEmpty { return true }
+        case .match: return false
+        }
+        return LessonCopy.cardFooter(for: question, revealed: false,
+                                     blocks: conceptBlocks, explanations: conceptExplanations) != nil
+    }
+
+    private func recordPlacementOutcome(for question: LessonQuestion, outcome: LessonAnswerOutcome,
+                                        revealed: Bool, store: AppStore) {
+        guard let captured = placementAttempt, captured.questionId == question.id else { return }
+        placementAttempt = nil
+        // A teaching explanation can arrive after the question opens. Recheck what
+        // was available before submission and retain assistance shown at presentation.
+        let assisted = revealed || captured.assisted || !outcome.firstTry || showsPlacementAssistance(for: question)
+        store.recordContinuousLessonOutcome(captured.attempt, correct: outcome.correct, assisted: assisted)
     }
 
     // MARK: Answer intents
@@ -292,12 +344,14 @@ final class LessonViewModel {
         case .match: return
         }
         guard let outcome = session.submit(answer) else { return }
+        recordPlacementOutcome(for: q, outcome: outcome, revealed: false, store: store)
         apply(outcome, store: store)
     }
 
     /// "Show me" (C12): the answer is shown and a miss is recorded — never an error-log entry.
     func reveal(store: AppStore) {
-        guard let outcome = session.reveal() else { return }
+        guard let q = current, let outcome = session.reveal() else { return }
+        recordPlacementOutcome(for: q, outcome: outcome, revealed: true, store: store)
         apply(outcome, store: store)
     }
 
@@ -349,6 +403,7 @@ final class LessonViewModel {
         guard revealed else { return }
         if session.advance() {
             withAnimation(motion(.spring(response: 0.4, dampingFraction: 0.85))) { loadQuestion() }
+            beginPlacementAttempt(store: store)
         } else {
             finish(store: store)
         }
@@ -485,6 +540,7 @@ final class LessonViewModel {
 
     /// Drop every in-flight task (the cover is going away or the lesson is over).
     func cancelPending() {
+        placementAttempt = nil
         generation?.cancel()
         generation = nil
         explaining?.cancel()

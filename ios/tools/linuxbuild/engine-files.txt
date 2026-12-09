@@ -215,3 +215,5 @@ Services/FeedClassroomClient.swift
 Services/ClassroomSocialClient.swift
 Models/SourceTextSpan.swift
 Services/ScriptReadingAid.swift
+Services/ContinuousPlacementEstimator.swift
+Services/ContinuousPlacementStore.swift

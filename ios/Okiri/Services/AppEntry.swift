@@ -165,7 +165,7 @@ nonisolated enum OnboardingCopy {
     static let placementTestTitle = "Take a placement test"
     static let placementTestDetail = "A few quick questions that adapt to you, so you start at the right level."
     static let figureItOutTitle = "Let Okiri figure it out"
-    static let figureItOutDetail = "Start from the first words. Your level adapts as you watch, answer and practise."
+    static let figureItOutDetail = "Start learning now. Okiri uses your answers to find a starting point."
 
     static let guestRecoveryTitle = "We couldn't read the progress saved on this device"
     static let guestRecoveryMessage = "Carry on with the part that could be read, or sign in if this device's progress was backed up to an account. The unreadable copy is kept on this device."

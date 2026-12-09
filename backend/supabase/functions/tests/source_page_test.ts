@@ -235,7 +235,8 @@ Deno.test("source v2: overlapping provider pages produce a retryable scoped delt
   const token = first.pagination.cursor;
   const nextURL = `${channelV2}&cursor=${token}`;
   assert(!JSON.stringify(first).includes('"NEXT"'));
-  for (const mismatch of [nextURL.replace(CH, CH2), nextURL.replace("lang=fr", "lang=xx"), `${nextURL}&country=CA`, `${nextURL}&scope=personal`]) {
+  for (const mismatch of [nextURL.replace(CH, CH2), nextURL.replace("lang=fr", "lang=xx"), `${nextURL}&country=CA`,
+    `${nextURL}&scope=personal`, `${nextURL}&workspaceId=personal`]) {
     const rejected = await handleSourcePage(get(mismatch), f.deps);
     assertEquals(rejected.status, 400);
     assertEquals(await rejected.json(), { status: "invalid_cursor" });
@@ -273,10 +274,12 @@ Deno.test("source v2: class reads and first plays fail closed before catalogue o
   const f = fake(CONFIG, { cache: freshCache([upload(1)]), inPool: [vid(1)] });
   f.deps.channel = () => { throw new Error("unexpected catalogue"); };
   f.deps.inPool = () => { throw new Error("unexpected pool lookup"); };
-  for (const suffix of ["&scope=class&classId=class-A", "&scope=class&classId=class-B", "&scope=public&class_id=class-A"]) {
+  for (const suffix of ["&scope=class&classId=class-A", "&scope=class&classId=class-B", "&scope=public&class_id=class-A",
+    "&workspaceId=a0000000-0000-4000-8000-00000000000a", "&workspaceId=personal&workspaceId=a0000000-0000-4000-8000-00000000000b"]) {
     assertEquals((await handleSourcePage(get(channelV2 + suffix), f.deps)).status, 403);
   }
-  for (const explicitClass of [{ scope: "class" }, { scope: { kind: "class", id: "class-A" } }, { classId: "class-B" }]) {
+  for (const explicitClass of [{ scope: "class" }, { scope: { kind: "class", id: "class-A" } }, { classId: "class-B" },
+    { workspaceId: "a0000000-0000-4000-8000-00000000000a" }]) {
     const response = await handleSourcePage(play({ action: "play", videoId: vid(1), channelId: CH, language: "fr", ...explicitClass }), f.deps);
     assertEquals(response.status, 403);
   }
@@ -287,7 +290,8 @@ Deno.test("source v2: class reads and first plays fail closed before catalogue o
 Deno.test("source v2: entry checks validate a fresh upload and exact moment, without fetching or writing", async () => {
   const item = poolRow(1, "fr", { clip_start: 49, clip_end: 95 });
   const f = fake(CONFIG, {
-    pool: [item], cache: freshCache([upload(2), upload(3), upload(4, { privacy: "unlisted" }), upload(5, { privacy: "private" })]),
+    pool: [item], cache: freshCache([upload(2), upload(3), upload(4, { privacy: "unlisted" }), upload(5, { privacy: "private" }),
+      upload(6, { channel: CH2 })]),
     excluded: [vid(3)],
   });
   const moment = `${channelV2}&entryId=episode:${vid(1)}&start=49&end=95`;
@@ -298,8 +302,9 @@ Deno.test("source v2: entry checks validate a fresh upload and exact moment, wit
     handleSourcePage(get(`${channelV2}&entryId=episode:${vid(3)}`), f.deps),
     handleSourcePage(get(`${channelV2}&entryId=episode:${vid(4)}`), f.deps),
     handleSourcePage(get(`${channelV2}&entryId=episode:${vid(5)}`), f.deps),
+    handleSourcePage(get(`${channelV2}&entryId=episode:${vid(6)}`), f.deps),
   ]);
-  assertEquals(results.map((response) => response.status), [200, 404, 200, 404, 404, 404]);
+  assertEquals(results.map((response) => response.status), [200, 404, 200, 404, 404, 404, 404]);
   assertEquals(await results[0].json(), { status: "available" });
   f.deps.poolVideos = () => Promise.resolve([]);
   assertEquals((await handleSourcePage(get(moment), f.deps)).status, 404);

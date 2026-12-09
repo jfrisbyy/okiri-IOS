@@ -161,6 +161,7 @@ export async function handleSourcePage(req: Request, deps: SourcePageDeps): Prom
 
 function classScopeRequested(req: Request, params: URLSearchParams): boolean {
   return params.getAll("scope").some((scope) => scope !== "public" && scope !== "personal") ||
+    params.getAll("workspaceId").some((workspace) => workspace !== "personal") ||
     ["classId", "class_id", "class"].some((key) => params.has(key)) || req.headers.has("x-okiri-class-id");
 }
 
@@ -368,7 +369,7 @@ async function channelPage(
     if (!upload) return null;
     const ctx = uploadContext(request.language, request.id, channel?.status ?? null, channel?.language ?? null, deps.cfg, now);
     const result = judgeUpload(upload, ctx, request.country, await deps.exclusions([entry.id], request.country));
-    return result.ok && catalogueRegionAllows(request, result.row)
+    return result.ok && catalogueUploadAllows(request, result.row)
       ? buildPage(request, channelProfile(cache, channel, poolRows), [uploadEpisode(result.row)], [], "none", false, p)
       : null;
   }
@@ -406,8 +407,9 @@ async function channelPage(
   return buildPage(request, channelProfile(cache, channel, poolRows), episodes, [], uploadsState, more, p);
 }
 
-function catalogueRegionAllows(request: SourcePageRequest, row: { region_allowed: string[] | null; region_blocked: string[] | null }): boolean {
-  return request.country !== null || (row.region_allowed === null && !row.region_blocked?.length);
+function catalogueUploadAllows(request: SourcePageRequest, row: VideoRow): boolean {
+  return row.channel_id === request.id &&
+    (request.country !== null || (row.region_allowed === null && !row.region_blocked?.length));
 }
 
 function channelProfile(cache: SourcePageCacheRow | null, channel: ChannelInfo | null, poolRows: SourceVideoRow[]): PageProfile {
@@ -479,7 +481,7 @@ async function pagedChannel(
     if (!item.id || poolIds.has(item.id) || cache.profile.staleUploadIds?.includes(item.id)) continue;
     const result = judgeUpload(item, ctx, request.country, excluded);
     if (!result.ok) continue;
-    if (!catalogueRegionAllows(request, result.row)) continue;
+    if (!catalogueUploadAllows(request, result.row)) continue;
     episodes.push(uploadEpisode(result.row));
   }
   const cachedContinuation = offset < cache.uploads.length;
@@ -693,6 +695,7 @@ async function postPlay(req: Request, deps: SourcePageDeps): Promise<Response> {
     return reply({ error: "body must be JSON" }, 400);
   }
   if (body && typeof body === "object" && ("classId" in body || "class_id" in body || "class" in body ||
+    ("workspaceId" in body && body.workspaceId !== "personal") ||
     ("scope" in body && body.scope !== "public" && body.scope !== "personal"))) {
     return reply({ status: "unavailable" }, 403);
   }

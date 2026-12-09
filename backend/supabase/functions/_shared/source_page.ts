@@ -107,7 +107,7 @@ export function parseSourcePageRequest(
     return { ok: false, error: "cursor requires pageVersion=2" };
   }
   if (version === "2" && more) return { ok: false, error: "pageVersion=2 uses cursor" };
-  const scope = params.get("scope") ?? "public";
+  const scope = params.get("scope") ?? (params.get("workspaceId") === "personal" ? "personal" : "public");
   if (scope !== "public" && scope !== "personal") return { ok: false, error: "scope unavailable" };
   return {
     ok: true,

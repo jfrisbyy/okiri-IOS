@@ -18,3 +18,6 @@
   tl, jam, pcm, so, tw (interim format, committed). Migration to STANDARD (five files, gate
   blocks, coverage block) running for those 12, with the acceptance suite as the judge.
   Still in author/review: hr, el, tr, hi, ja, ko, zh, ar, ceb, sw, ln, ht, kea, ha, am, zu.
+- 9 Dec ~19:00: the author → two reviewers → resolver pass is finished for all 28 languages
+  (interim format, committed). Migration to STANDARD running for all 28 in 7 batches; each
+  language's agent loops on `acceptance.py --lang <code> -v` until C1–C6 pass.

@@ -18,6 +18,7 @@ evidence_sources_fetched: 8
 evidence_sources_unreachable: 3
 evidence_tags_upgraded: 4
 evidence_claims_corrected: 0
+q2_check: 4 sampled, 0 errors, upgrades stand
 ```
 
 **Date:** 9 December 2026 (session 8, languages B). **Files reviewed:** `docs/curriculum/vi.md`
@@ -399,3 +400,14 @@ Rows 7 and 8 together account for 4 upgrades: the *ă*/*â* length claim (`phono
 |---|---|---|---|---|---|
 
 No claim was contradicted by a fetched source.
+
+## Q2 spot-check (Fable 5.1, 2026-12-09)
+
+**Q2: 4 sampled, 0 errors, upgrades stand.** Claims upgraded by the evidence pass were listed by diff of the four content files between `d0240afd` and the branch head (4 new `[V]`/`[V-att]` tags, duplicates on one line counted separately); sample = `random.Random("Q2-vi-2026-12-09").sample`, at least 10 % and at least 5. Each cited source was re-fetched by the checker itself with curl (WebFetch was not available in the session); PDFs were read with pdftotext or rendered to images; Wikipedia pages as raw wikitext. Error = the fetched text does not state the tagged claim or the cited section. Gate: at most 5 % errors.
+
+| # | file:line | tag (short) | result | what the source says |
+|---|---|---|---|---|
+| 0 | `vi.md:138` | [V JIPA 41(3) 381–392, doi 10.1017/S0025100311000181, cambri… | hold | Cambridge landing page: JIPA Volume 41 Issue 3 |
+| 1 | `vi.md:843` | [V cambridge.org landing page, https://www.cambridge.org/cor… | hold | as [0] |
+| 2 | `phonology/vi.md:65` | [V Wikipedia "Vietnamese phonology", en.wikipedia.org, read … | hold | Vietnamese phonology raw: short vowels only occur in closed syllables |
+| 3 | `frequency/vi.md:41` | [V wordfreq README, github.com/rspeer/wordfreq, read 2026-12… | hold | wordfreq README: vi 3 sources; Vietnamese not among the tokenisation exceptions |

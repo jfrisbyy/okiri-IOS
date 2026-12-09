@@ -21,6 +21,7 @@ declare
   school_id uuid := gen_random_uuid();
   room_a uuid := gen_random_uuid();
   room_b uuid := gen_random_uuid();
+  teen_room uuid := gen_random_uuid();
   kids_room uuid := gen_random_uuid();
   teacher uuid := gen_random_uuid();
   coteacher uuid := gen_random_uuid();
@@ -29,6 +30,7 @@ declare
   late uuid := gen_random_uuid();
   other uuid := gen_random_uuid();
   young uuid := gen_random_uuid();
+  teen uuid := gen_random_uuid();
   host_grant uuid := gen_random_uuid();
   alice_grant uuid := gen_random_uuid();
   kids_grant uuid := gen_random_uuid();
@@ -50,22 +52,26 @@ declare
   audience_options jsonb := '[{"id":"a","text":"Un"},{"id":"b","text":"Deux"}]';
   draft_question jsonb;
 begin
-  insert into auth.users(id) values (teacher),(coteacher),(alice),(bob),(late),(other),(young);
+  insert into auth.users(id) values (teacher),(coteacher),(alice),(bob),(late),(other),(young),(teen);
   insert into school.orgs(id,kind) values (school_id,'school');
   insert into public.classrooms (id,organization_id,name,target_language,target_level,grade,
     term_starts_at,term_ends_at,lifecycle_state,lifecycle_effective_at)
   values
     (room_a,school_id,'Synthetic Live A','fr','A1','higher_ed',t-interval '1 day',t+interval '2 days','active',t-interval '1 hour'),
     (room_b,school_id,'Synthetic Live B','fr','A1','adult_programme',t-interval '1 day',t+interval '2 days','active',t-interval '1 hour'),
+    (teen_room,school_id,'Synthetic Teen College','fr','A1','higher_ed',t-interval '1 day',t+interval '2 days','active',t-interval '1 hour'),
     (kids_room,school_id,'Synthetic Kids','fr','A1','K',t-interval '1 day',t+interval '2 days','active',t-interval '1 hour');
   insert into school.class_memberships (id,class_id,actor_id,role,age_band,valid_from)
   values
     (host_grant,room_a,teacher,'teacher',null,t-interval '10 minutes'),
     (gen_random_uuid(),room_a,coteacher,'co_teacher',null,t-interval '10 minutes'),
+    (gen_random_uuid(),room_a,coteacher,'student','18_plus',t-interval '10 minutes'),
     (alice_grant,room_a,alice,'student','18_plus',t-interval '10 minutes'),
     (gen_random_uuid(),room_a,bob,'student','18_plus',t-interval '10 minutes'),
     (gen_random_uuid(),room_a,late,'student','18_plus',t-interval '10 minutes'),
     (gen_random_uuid(),room_b,other,'student','18_plus',t-interval '10 minutes'),
+    (gen_random_uuid(),teen_room,teacher,'teacher',null,t-interval '10 minutes'),
+    (gen_random_uuid(),teen_room,teen,'student','13_17',t-interval '10 minutes'),
     (kids_grant,kids_room,teacher,'teacher',null,t-interval '10 minutes'),
     (gen_random_uuid(),kids_room,young,'student','under_13',t-interval '10 minutes');
   insert into school.live_class_cards(class_id,source_id,source_revision,target_language,policy_revision,audience,prompt,caption,valid_until)
@@ -164,6 +170,10 @@ begin
   perform pg_temp.live_assert(school.live_class_dispatch('snapshot',scoped,t+interval '1 second')->>'sequence' = '3',
     'withdrawal not repeatedly sequenced');
   perform pg_temp.live_actor(coteacher,'aal2');
+  perform pg_temp.live_assert(school.live_class_dispatch('snapshot',scoped,t+interval '2 seconds')->>'role' = 'student',
+    'dual grant uses restricted learner projection by default');
+  perform pg_temp.live_assert(school.live_class_dispatch('snapshot',scoped || '{"role":"host"}',t+interval '2 seconds')->>'role' = 'host',
+    'explicit role may narrow to separately authorized current staff grant');
   state := school.live_class_dispatch('command',scoped || jsonb_build_object('action','close','expectedSequence',3,'commandID',gen_random_uuid()),t+interval '2 seconds');
   perform pg_temp.live_assert(state->>'sequence' = '4','current co-teacher may close');
   state := school.live_class_dispatch('command',scoped || jsonb_build_object('action','advance','expectedSequence',4,'commandID',gen_random_uuid()),t+interval '2 seconds');
@@ -204,11 +214,14 @@ begin
   perform pg_temp.live_assert(state->'step'->>'id' = 'checked' and not (state->'step' ? 'correctOptionID')
     and not (state ? 'board') and not (state ? 'result'),'pre-reveal host projection excludes key and board');
   perform pg_temp.live_actor(alice);
+  perform school.live_class_dispatch('snapshot',scoped,t+interval '6 seconds');
   data := scoped || jsonb_build_object('stepID','checked','optionID','a','elapsedMs',1500,'nickname','private name');
   state := school.live_class_dispatch('submit',data,t+interval '8 seconds');
   perform pg_temp.live_assert(state#>>'{submission,status}' = 'accepted' and state#>>'{self,answered}' = 'true',
     'stable option ID grades independent of display order');
   perform pg_temp.live_actor(bob);
+  perform school.live_class_dispatch('snapshot',scoped,t+interval '6 seconds');
+  perform school.live_class_dispatch('snapshot',scoped,t+interval '7.9 seconds');
   state := school.live_class_dispatch('submit',data || '{"elapsedMs":1990}',t+interval '8 seconds');
   perform pg_temp.live_assert(state#>>'{submission,status}' = 'accepted','different admissible elapsed times accepted');
   perform pg_temp.live_actor(late);
@@ -223,6 +236,11 @@ begin
     'valid elapsed times share score, implausible elapsed degrades to accuracy, pseudonyms only');
   perform pg_temp.live_assert((select sum(s.recognition_count) from school.live_class_scores s where s.session_id = room) = 3,
     'checked item earns one recognition per qualified accepted participant');
+  perform pg_temp.live_assert((select s.participation_seconds from school.live_class_scores s where s.session_id = room and s.student_id = bob) = 2
+    and (select s.participation_seconds from school.live_class_scores s where s.session_id = room and s.student_id = late) = 0,
+    'participation time uses first real issuance, survives reconnect unchanged, and is absent without issuance');
+  perform pg_temp.live_assert(not exists(select from school.live_class_answers a where a.session_id = room and a.first_issued_at is not null),
+    'first-issue timestamps are cleared along with each raw ballot');
   seq_before := (state->>'sequence')::bigint;
   update school.class_memberships set revoked_at = t+interval '11 seconds' where id = alice_grant;
   state := school.live_class_dispatch('snapshot',scoped,t+interval '11 seconds');
@@ -268,6 +286,29 @@ begin
   exception when sqlstate 'OK403' then null;
   end;
 
+  perform pg_temp.live_actor(teacher,'aal2');
+  insert into school.live_class_cards(class_id,source_id,source_revision,target_language,policy_revision,audience,prompt,caption,valid_until)
+    values (teen_room,'adult-only-card','r1','fr',1,'adult','Internal adult source','Adult-only synthetic caption',t+interval '8 hours');
+  start_body := jsonb_build_object('classID',teen_room,'commandID',gen_random_uuid(),'steps',jsonb_build_array(
+    jsonb_build_object('id','card','kind','card','sourceID','adult-only-card','sourceRevision','r1')));
+  begin
+    perform school.live_class_dispatch('start',start_body,t+interval '20 seconds');
+    raise exception 'adult-only source admitted to teen college audience';
+  exception when sqlstate 'OK403' then null;
+  end;
+  state := school.live_class_dispatch('start',start_body || jsonb_build_object('steps',jsonb_build_array(draft_question)),t+interval '20 seconds');
+  scoped := jsonb_build_object('classID',teen_room,'sessionID',state->>'sessionID');
+  state := school.live_class_dispatch('command',scoped || jsonb_build_object('action','open','expectedSequence',1,'commandID',gen_random_uuid()),t+interval '20 seconds');
+  perform pg_temp.live_actor(teen);
+  state := school.live_class_dispatch('snapshot',scoped,t+interval '21 seconds');
+  perform pg_temp.live_assert(state->>'role' = 'student' and (state#>>'{step,showCountdown}')::boolean and not (state ? 'board'),
+    'teen college learner uses guarded timed path with board off by default');
+  update public.classrooms set lifecycle_state = 'archiving' where id = teen_room;
+  begin
+    perform school.live_class_dispatch('snapshot',scoped,t+interval '22 seconds');
+    raise exception 'archiving classroom still exposed its open prompt';
+  exception when sqlstate 'OK403' then null;
+  end;
   perform pg_temp.live_actor(teacher,'aal2');
   start_body := jsonb_build_object('classID',kids_room,'commandID',gen_random_uuid(),'board','individual','steps',jsonb_build_array(draft_question));
   begin

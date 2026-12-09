@@ -91,6 +91,8 @@ create table if not exists school.live_class_answers (
   step_id text not null,
   student_id uuid not null references auth.users(id) on delete cascade,
   grant_id uuid not null references school.class_memberships(id) on delete cascade,
+  first_issued_at timestamptz,
+  accepted boolean not null default false,
   option_id text,
   speed_points integer,
   participation_seconds integer,
@@ -428,7 +430,8 @@ begin
     points = existing.points + excluded.points,
     recognition_count = existing.recognition_count + excluded.recognition_count,
     participation_seconds = existing.participation_seconds + excluded.participation_seconds;
-  update school.live_class_answers set option_id = null, speed_points = null, participation_seconds = null
+  delete from school.live_class_answers where session_id = p_room.id and step_id = v_id and not accepted;
+  update school.live_class_answers set first_issued_at = null, option_id = null, speed_points = null, participation_seconds = null
     where session_id = p_room.id and step_id = v_id;
 end
 $$;
@@ -533,7 +536,7 @@ begin
       where s.session_id = p_room.id and s.student_id = p_actor and s.grant_id = p_grant;
     v_self := jsonb_strip_nulls(jsonb_build_object('answered',exists (
       select from school.live_class_answers a where a.session_id = p_room.id
-        and a.step_id = v_step->>'id' and a.student_id = p_actor and a.grant_id = p_grant
+        and a.step_id = v_step->>'id' and a.student_id = p_actor and a.grant_id = p_grant and a.accepted
     ),'points',coalesce(v_points,0),'rank',v_rank));
   end if;
   return jsonb_strip_nulls(jsonb_build_object('classID',p_class.id,'sessionID',p_room.id,
@@ -603,6 +606,7 @@ declare
   v_option_id text;
   v_token text;
   v_submission text;
+  v_issued timestamptz;
   v_elapsed numeric;
   v_observed_ms integer;
   v_speed integer := 0;
@@ -761,6 +765,14 @@ begin
   v_step := v_room.steps->v_room.step_index;
   v_step_id := v_step->>'id';
   if p_operation in ('snapshot','display') then
+    if v_role = 'student' and v_room.phase = 'open' and not v_room.step_unavailable and v_step->>'kind' <> 'card'
+       and (v_room.closes_at is null or p_now <= v_room.closes_at) then
+      insert into school.live_class_answers as existing (session_id,step_id,student_id,grant_id,first_issued_at)
+        values (v_room.id,v_step_id,v_actor,v_grant.id,greatest(p_now,v_room.opened_at))
+        on conflict (session_id,step_id,student_id) do update set grant_id = excluded.grant_id,
+          first_issued_at = excluded.first_issued_at
+        where not existing.accepted and existing.grant_id <> excluded.grant_id;
+    end if;
     return school.live_class_projection(v_room,v_class,v_role,v_grant.id,v_actor,p_now);
   end if;
 
@@ -837,7 +849,7 @@ begin
     raise exception using errcode = 'OK400', message = 'invalid_answer';
   end if;
   if exists (select from school.live_class_answers a
-    where a.session_id = v_room.id and a.step_id = p_body->>'stepID' and a.student_id = v_actor) then
+    where a.session_id = v_room.id and a.step_id = p_body->>'stepID' and a.student_id = v_actor and a.accepted) then
     v_submission := 'duplicate';
   elsif v_step_id is distinct from p_body->>'stepID' or v_room.phase not in ('open','closed')
      or v_room.step_unavailable or v_step->>'kind' = 'card'
@@ -848,19 +860,28 @@ begin
     if not exists (select from jsonb_array_elements(v_step->'options') o where o->>'id' = v_option_id) then
       raise exception using errcode = 'OK400', message = 'invalid_option';
     end if;
-    v_observed_ms := greatest(0,least(28800000,floor(extract(epoch from p_now - v_room.opened_at) * 1000)))::integer;
-    v_seconds := least(coalesce((v_step->>'seconds')::integer,300),v_observed_ms / 1000);
+    select a.first_issued_at into v_issued from school.live_class_answers a
+      where a.session_id = v_room.id and a.step_id = v_step_id and a.student_id = v_actor and a.grant_id = v_grant.id;
+    if v_issued is not null and p_now >= v_issued then
+      v_observed_ms := least(28800000,floor(extract(epoch from p_now - v_issued) * 1000))::integer;
+    end if;
+    v_seconds := least(coalesce((v_step->>'seconds')::integer,300),coalesce(v_observed_ms,0) / 1000);
     if jsonb_typeof(p_body->'elapsedMs') = 'number' then v_elapsed := (p_body->>'elapsedMs')::numeric; end if;
     -- A client time qualifies only inside the server-observed envelope. Speed
     -- uses the full observed floor, in 2-second buckets, so an earlier claimed
     -- time cannot increase the same receipt's score. Wider uncertainty falls
     -- back to accuracy. Equal total scores share competition rank.
-    if v_room.scoring = 'speed' and v_elapsed between greatest(0,v_observed_ms - 750) and v_observed_ms then
+    if v_room.scoring = 'speed' and v_observed_ms is not null
+       and v_elapsed between greatest(0,v_observed_ms - 750) and v_observed_ms then
       v_speed := greatest(0,30 - (v_observed_ms / 2000) * 3);
     end if;
-    insert into school.live_class_answers(session_id,step_id,student_id,grant_id,option_id,speed_points,participation_seconds)
-      values (v_room.id,v_step_id,v_actor,v_grant.id,v_option_id,v_speed,v_seconds)
-      on conflict do nothing;
+    insert into school.live_class_answers as existing
+      (session_id,step_id,student_id,grant_id,first_issued_at,accepted,option_id,speed_points,participation_seconds)
+      values (v_room.id,v_step_id,v_actor,v_grant.id,v_issued,true,v_option_id,v_speed,v_seconds)
+      on conflict (session_id,step_id,student_id) do update set grant_id = excluded.grant_id,
+        first_issued_at = excluded.first_issued_at, accepted = true, option_id = excluded.option_id,
+        speed_points = excluded.speed_points, participation_seconds = excluded.participation_seconds
+      where not existing.accepted;
     get diagnostics v_rows = row_count;
     v_submission := case when v_rows = 1 then 'accepted' else 'duplicate' end;
   end if;

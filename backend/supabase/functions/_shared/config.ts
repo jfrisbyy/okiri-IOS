@@ -65,7 +65,7 @@ export const CONFIG = {
       tokenizerId: "fr-elision-v1",
       allowedVarieties: ["standard-european"],
       bandEdges: [500, 1_000, 2_000, 3_000, 5_000, 8_000, 12_000],
-      lexiconVersion: null,
+      lexiconVersion: 1, // matches languages.lexicon_version = 1 (French lexicon loaded 9 Dec 2026: 65,141 lemmas)
     },
   } as Record<string, LanguageConfig>,
 

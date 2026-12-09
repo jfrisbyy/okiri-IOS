@@ -1,7 +1,7 @@
 name: Backend tests
 on:
   push:
-    branches: [claude/okiri-ios-handoff-f2gnkx]
+    branches: [main, claude/okiri-ios-handoff-f2gnkx, 'claude/p24-*']
     paths: ['backend/**', '.github/workflows/backend-tests.yml']
 permissions:
   contents: read
@@ -17,3 +17,20 @@ jobs:
         with:
           node-version: '22'
       - run: node --experimental-strip-types --no-warnings backend/tools/node-test-shim/run.mjs backend/supabase/functions/tests
+      - run: node --experimental-strip-types --no-warnings backend/tools/node-test-shim/smoke.mjs
+  deno:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: backend/supabase/functions
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      # The Deno version is pinned in backend/supabase/functions/.dvmrc (type checks change between releases).
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version-file: backend/supabase/functions/.dvmrc
+      - run: deno task check
+      - run: deno task test

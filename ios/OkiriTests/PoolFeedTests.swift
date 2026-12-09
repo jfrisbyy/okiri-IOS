@@ -44,6 +44,37 @@ nonisolated final class StubPoolTransport: PoolFeedTransport, @unchecked Sendabl
     }
 }
 
+private actor DelayedFrenchPoolTransport: PoolFeedTransport {
+    let french: FeedV2Response
+    let spanish: FeedV2Response
+    private var frenchReply: CheckedContinuation<PoolFetchResult, Never>?
+    private var start: CheckedContinuation<Void, Never>?
+
+    init(french: FeedV2Response, spanish: FeedV2Response) {
+        self.french = french
+        self.spanish = spanish
+    }
+
+    func fetch(_ request: FeedV2Request) async -> PoolFetchResult {
+        guard request.language == "fr" else { return .response(spanish) }
+        return await withCheckedContinuation { continuation in
+            frenchReply = continuation
+            start?.resume()
+            start = nil
+        }
+    }
+
+    func waitForFrenchRequest() async {
+        guard frenchReply == nil else { return }
+        await withCheckedContinuation { start = $0 }
+    }
+
+    func finishFrenchRequest() {
+        frenchReply?.resume(returning: .response(french))
+        frenchReply = nil
+    }
+}
+
 /// Counts the fallback paths' calls.
 nonisolated final class FallbackLog: @unchecked Sendable {
     private let lock = NSLock()
@@ -321,6 +352,7 @@ struct PoolFeedTests {
             direct: { request in
                 log.hit("direct", page: request.page)
                 var batch = FeedSourceBatch()
+                batch.fallbackLanguageCode = request.language.code
                 batch.items = [FeedItem(id: "yt:DIRECT00001", kind: .short, topic: .comedy, level: nil, title: "d",
                                         source: FeedSource(creator: "d", platform: .youtube, url: nil),
                                         video: FeedVideo(videoId: "DIRECT00001", durationSeconds: 30, isShort: true, thumbnailUrl: "",
@@ -330,6 +362,7 @@ struct PoolFeedTests {
             curated: { request in
                 log.hit("curated", page: request.page)
                 var batch = FeedSourceBatch()
+                batch.fallbackLanguageCode = request.language.code
                 batch.items = [curatedCard]
                 return batch
             },
@@ -339,6 +372,7 @@ struct PoolFeedTests {
     private func request(_ language: TargetLanguageConfig, page: Int = 0, requestId: String) throws -> FeedSourceRequest {
         var poolInputs = inputs(language)
         poolInputs.requestId = requestId
+        poolInputs.exclude = []
         let wire: FeedV2Request = try #require(PoolFeedRequests.request(poolInputs))
         var request = FeedSourceRequest(language: language, page: page)
         request.pool = wire
@@ -393,16 +427,90 @@ struct PoolFeedTests {
         let log = FallbackLog()
         let circuit = PoolFeedCircuit(retryAfter: 300)
         let clock = StubClock(now)
+        let scope = PoolFeedScope(languageCode: "fr")
         let fetch = try source(transport, circuit: circuit, clock: clock, log: log)
         let later = await fetch(try request(.french, page: 3, requestId: empty.requestId))
-        #expect(later.poolFailure == .emptyFirstPage && circuit.allows(clock.now), "a later page that ran dry keeps the pool on")
+        #expect(later.poolFailure == .emptyFirstPage && circuit.allows(clock.now, scope: scope), "a later page that ran dry keeps the pool on")
         let first = await fetch(try request(.french, page: 0, requestId: empty.requestId))
-        #expect(first.poolFailure == .emptyFirstPage && !circuit.allows(clock.now) && log.count("direct") == 2)
+        #expect(first.poolFailure == .emptyFirstPage && !circuit.allows(clock.now, scope: scope) && log.count("direct") == 2)
         let mismatched = StubPoolTransport([.response(try fixture(.synthetic()))])
         let other = try source(mismatched, circuit: PoolFeedCircuit(), clock: clock, log: log)
         #expect(await other(try request(.french, requestId: empty.requestId)).poolFailure == .invalidResponse)
         let noPool = await other(FeedSourceRequest(language: .french, page: 0))
         #expect(noPool.poolFailure == .disabled && mismatched.requests.count == 1)
+    }
+
+    @Test func lateFrenchWithdrawalDoesNotRestTheSpanishPool() async throws {
+        let french = try scopedTwinResponse("fr")
+        let spanish = try scopedTwinResponse("es")
+        let tree = try tree()
+        let stableID = try #require(french.items.first?.id)
+        let creator = try #require(french.items.first?.channelId)
+        let transport = DelayedFrenchPoolTransport(french: french, spanish: spanish)
+        let clock = StubClock(now)
+        let fetch = PoolFeedService.poolFirst(transport: transport, circuit: PoolFeedCircuit(), tree: tree, enabled: true,
+                                              directFallback: true, direct: { _ in FeedSourceBatch() },
+                                              curated: { _ in FeedSourceBatch() }, clock: { clock.now })
+        var frenchRequest = try request(.french, requestId: french.requestId)
+        frenchRequest.pool?.exclude = [stableID]
+        frenchRequest.pool?.blocked.creators = [creator]
+        let frenchTask = Task { [frenchRequest] in await fetch(frenchRequest) }
+        await transport.waitForFrenchRequest()
+
+        let spanishRequest = try request(.synthetic("es"), requestId: spanish.requestId)
+        let beforeLateFrench = await fetch(spanishRequest)
+        await transport.finishFrenchRequest()
+        let lateFrench = await frenchTask.value
+        let afterLateFrench = await fetch(spanishRequest)
+        #expect(beforeLateFrench.items.map(\.id) == [stableID])
+        #expect(beforeLateFrench.items.first?.channelId == creator)
+        #expect(lateFrench.items.isEmpty && lateFrench.poolFailure == .emptyFirstPage)
+        #expect(afterLateFrench.items == beforeLateFrench.items && afterLateFrench.poolFailure == nil)
+    }
+
+    @Test func failuresKeepSeenUnavailableAndBlockedCardsOutOfTheFallback() async throws {
+        let wire = try scopedTwinResponse("fr")
+        let template = try #require(wire.items.first)
+        let card = try #require(PoolFeedDecoding.item(from: template, language: .french, tree: try tree()))
+        func sibling(_ id: String, channel: String? = nil, video: FeedVideo? = nil) -> FeedItem {
+            var item = FeedItem(id: id, kind: card.kind, topic: card.topic, level: card.level, title: card.title,
+                                source: card.source, video: video)
+            item.channelId = channel
+            return item
+        }
+        let allowed = sibling("yt:ALLOWVIDEO1", channel: "UCallowed00000000000000a")
+        let seen = sibling("yt:SEENVIDEO01", channel: allowed.channelId)
+        let unavailable = sibling("yt:OFFVIDEO001", channel: allowed.channelId, video: card.video)
+        let unidentified = sibling("yt:NOCHAN00001")
+        var taste = FeedTaste()
+        taste.markSeen(seen.id)
+        taste.markUnplayable(videoId: try #require(card.video?.videoId))
+        var request = try request(.french, requestId: wire.requestId)
+        request.pool?.blocked.creators = [try #require(card.channelId)]
+        request.poolEligibility = PoolFeedEligibility(taste: taste, excludedIds: [])
+        let transport = StubPoolTransport([.failed(.network)])
+        let fallback = PoolFeedService.poolFirst(transport: transport, circuit: PoolFeedCircuit(), tree: try tree(), enabled: true,
+                                                  directFallback: true, direct: { _ in
+            FeedSourceBatch(items: [allowed, seen, unavailable, card, unidentified], chartTokens: ["all": "french-token"],
+                            fallbackLanguageCode: "fr")
+        }, curated: { _ in FeedSourceBatch() })
+        let frozen = await fallback(request)
+        #expect(frozen.items.map(\.id) == [allowed.id] && frozen.poolFailure == .network)
+
+        let spanish = try self.request(.synthetic("es"), requestId: wire.requestId)
+        let wrongLanguage = await fallback(spanish)
+        #expect(wrongLanguage.items.isEmpty && wrongLanguage.chartTokens.isEmpty,
+                "a French fallback batch cannot answer or advance a Spanish request")
+    }
+
+    private func scopedTwinResponse(_ language: String) throws -> FeedV2Response {
+        var response = try #require(FeedContractFixtures.json("feed_v2_response.json") as? [String: Any])
+        var twin = try #require((response["items"] as? [[String: Any]])?.first)
+        twin["language"] = language
+        response["language"] = language
+        response["items"] = [twin]
+        response["countsBySource"] = ["follows": 1]
+        return try PoolFeedDecoding.response(from: JSONSerialization.data(withJSONObject: response))
     }
 
     @Test func theTimeoutRaceGivesUp() async {

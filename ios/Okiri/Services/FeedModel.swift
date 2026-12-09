@@ -387,9 +387,11 @@ final class FeedModel {
             shortsQueryOffset: shortsQueryOffset
         )
         let requestId = store.telemetry.makeId()
+        let held = items.filter { $0.kind.isContent }.map(\.id) + pool.map(\.id)
+        request.poolScope = PoolFeedScope(languageCode: language.code, activationID: store.feedActivationID)
+        request.poolEligibility = PoolFeedEligibility(taste: store.allFeedTastes[language.code] ?? FeedTaste(), excludedIds: Set(held))
         // FE-8: the shared pool's request (the source asks it first, then falls back).
         if Tuning.feedPoolEnabled {
-            let held = items.filter { $0.kind.isContent }.map(\.id) + pool.map(\.id)
             var inputs = store.poolFeedInputs(language: language, requestId: requestId, held: held, now: now)
             inputs.follows = followList.wireFollows   // FE-22: the server's follows source and followed outlets
             applyProfile(to: &inputs, now: now)   // FE-17: profile nodes; a stated band for a learner not yet placed

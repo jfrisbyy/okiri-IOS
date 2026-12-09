@@ -166,6 +166,8 @@ function covered(c: Column): boolean {
 
   if (Object.hasOwn(SCHOOL_SCOPE, schoolColumn) || SCHOOL_RECORDS.has(schoolColumn)) return true;
   if (schoolColumn === "school.class_export_audit.actor_id") return c.type === "uuid"; // 0052 purge_class_export_audit.
+  // 0080: an HQ owner-admin's audit row keeps the bare uuid (no FK) after their account goes; never a learner.
+  if (schoolColumn === "public.hq_audit_log.actor_id") return c.type === "uuid" && !c.authFk;
   if (schoolColumn === "public.classroom_assignments.subject_id") return c.type === "text"; // Content item or concept.
   if (EXPLICIT.includes(`${c.table}.${c.column}`)) return true;
   if (c.table === "school.classroom_join_codes" && (c.column === "issuer_id" || c.column === "learner_id")) {

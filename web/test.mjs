@@ -136,7 +136,7 @@ test("production build with filled values: no placeholders, indexable, YouTube r
   const headers = fs.readFileSync(path.join(out, "_headers"), "utf8");
   assert.match(headers, /Strict-Transport-Security: max-age=\d+; includeSubDomains; preload/);
   assert.match(headers, /Content-Security-Policy: default-src 'none'/);
-  assert.doesNotMatch(headers, /X-Robots-Tag/);
+  assert.doesNotMatch(headers.split("\n/hq/*\n")[0], /X-Robots-Tag/, "the public pages must be indexable (only /hq/* is noindex)");
 });
 
 test("--include merges a prebuilt site without losing the legal pages", () => {
@@ -176,4 +176,53 @@ test("markdown: headings with ids, nested lists, tables, hard breaks", () => {
   assert.match(html, /<p>A <strong>b<\/strong><br>\nC <a href="https:\/\/e\.example">d<\/a><\/p>/);
   assert.match(html, /<ul><li>one<ul><li>nested<\/li><\/ul><\/li><li>two continued<\/li><\/ul>/);
   assert.match(html, /<th scope="col">a<\/th>.*<td>2<\/td>/s);
+});
+
+test("Okiri HQ: published under /hq/ with self-hosted scripts, its own CSP, and kept out of search", () => {
+  for (const [mode, opts] of [["draft", { draft: true, company: COMPANY }], ["production", { draft: false, company: filledCompany() }]]) {
+    const out = tmp(`hq-${mode}`);
+    build({ ...opts, out, quiet: true });
+    const page = path.join(out, "hq", "index.html");
+    assert.ok(fs.existsSync(page), `${mode}: dist/hq/index.html missing`);
+    const html = fs.readFileSync(page, "utf8");
+    const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
+    assert.ok(scripts.length >= 3, `${mode}: expected the vendored supabase-js, config.js and hq.js`);
+    for (const [, attrs, bodyText] of scripts) {
+      const src = attrs.match(/\ssrc="([^"]+)"/);
+      assert.ok(src, `${mode}: inline <script> in hq/index.html (the CSP blocks it)`);
+      assert.equal(bodyText.trim(), "", `${mode}: <script src> with a body`);
+      assert.doesNotMatch(src[1], /^(https?:)?\/\//, `${mode}: third-party script ${src[1]}`);
+      assert.ok(fs.existsSync(path.join(out, "hq", src[1])), `${mode}: script ${src[1]} not published`);
+    }
+    for (const m of html.matchAll(/<link\b[^>]*href="([^"]+)"/gi)) assert.doesNotMatch(m[1], /^(https?:)?\/\//, `${mode}: external ${m[1]}`);
+    assert.doesNotMatch(html, /\sstyle="|<style\b|\son[a-z]+="/i, `${mode}: inline style or handler in hq/index.html`);
+    assert.match(html, /<meta name="robots" content="noindex, nofollow">/);
+    assert.ok(!fs.existsSync(path.join(out, "hq", "test")), `${mode}: hq/test must not be published`);
+    assert.ok(!fs.existsSync(path.join(out, "hq", "README.md")), `${mode}: hq/README.md must not be published`);
+    const js = fs.readFileSync(path.join(out, "hq", "hq.js"), "utf8");
+    assert.doesNotMatch(js, /\.innerHTML\s*=|insertAdjacentHTML|document\.write|setAttribute\(\s*["']style/, `${mode}: hq.js writes HTML or inline styles`);
+
+    const headers = fs.readFileSync(path.join(out, "_headers"), "utf8");
+    const block = headers.split(/\n(?=\S)/).find((b) => b.startsWith("/hq/*\n"));
+    assert.ok(block, `${mode}: no /hq/* block in _headers`);
+    assert.match(block, /^ {2}! Content-Security-Policy$/m);
+    assert.match(block, /^ {2}Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https:\/\/ubclvjqvddglcsvgxlaz\.supabase\.co; base-uri 'none'; form-action 'none'; frame-ancestors 'none'$/m);
+    assert.match(block, /^ {2}X-Robots-Tag: noindex, nofollow$/m);
+    assert.match(block, /^ {2}Cache-Control: no-store$/m);
+    assert.match(block, /^ {2}X-Frame-Options: DENY$/m);
+    assert.match(block, /^ {2}Referrer-Policy: no-referrer$/m);
+
+    assert.match(fs.readFileSync(path.join(out, "robots.txt"), "utf8"), /^Disallow: \/hq\/$/m, `${mode}: robots.txt must disallow /hq/`);
+    assert.doesNotMatch(fs.readFileSync(path.join(out, "sitemap.xml"), "utf8"), /\/hq/, `${mode}: /hq in the sitemap`);
+  }
+});
+
+test("Okiri HQ: --include keeps the /hq/* block and its CSP", () => {
+  const extra = tmp("hq-extra");
+  fs.writeFileSync(path.join(extra, "index.html"), "<!doctype html><title>x</title>");
+  const out = tmp("hq-merged");
+  build({ draft: false, out, company: filledCompany(), include: extra, quiet: true });
+  assert.ok(fs.existsSync(path.join(out, "hq", "index.html")));
+  assert.match(fs.readFileSync(path.join(out, "_headers"), "utf8"), /\/hq\/\*\n {2}! Content-Security-Policy\n[\s\S]*?connect-src https:\/\/ubclvjqvddglcsvgxlaz\.supabase\.co/);
+  assert.match(fs.readFileSync(path.join(out, "robots.txt"), "utf8"), /Disallow: \/hq\//);
 });

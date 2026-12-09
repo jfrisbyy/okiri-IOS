@@ -1,0 +1,3229 @@
+{
+ "asOf": "2026-12-09",
+ "whoami_admin": {
+  "signed_in": true,
+  "aal": "aal2",
+  "listed": true,
+  "admin": true
+ },
+ "whoami_aal1": {
+  "signed_in": true,
+  "aal": "aal1",
+  "listed": true,
+  "admin": false
+ },
+ "whoami_unlisted": {
+  "signed_in": true,
+  "aal": "aal1",
+  "listed": false,
+  "admin": false
+ },
+ "overview": {
+  "generated_at": "2026-12-09T12:00:00.000+00:00",
+  "accounts": {
+   "total": 1843,
+   "anonymous": 1210,
+   "new_1d": 37,
+   "new_7d": 241,
+   "new_30d": 902,
+   "signed_in_7d": 388
+  },
+  "active": {
+   "dau": 412,
+   "wau": 1307,
+   "mau": 2650,
+   "installs_30d": 2480,
+   "signed_in_30d": 610
+  },
+  "first_opens": {
+   "d1": 58,
+   "d7": 377,
+   "d30": 1404
+  },
+  "by_language": [
+   {
+    "language": "fr",
+    "users": 1320,
+    "events": 88210
+   },
+   {
+    "language": "es",
+    "users": 802,
+    "events": 40122
+   },
+   {
+    "language": "ht",
+    "users": 211,
+    "events": 9050
+   },
+   {
+    "language": "?",
+    "users": 40,
+    "events": 610
+   }
+  ],
+  "entitlements": {
+   "plus:active": 41,
+   "max:active": 9,
+   "plus:expired": 12,
+   "plus:in_grace": 2
+  },
+  "revenue_30d": {
+   "events": 63,
+   "proceeds_usd": 512.37
+  },
+  "support": {
+   "ai_reports_open": 3,
+   "deletions_pending": 1,
+   "unplayable_videos_7d": 14
+  }
+ },
+ "usage": {
+  "days": 14,
+  "daily_active": [
+   {
+    "day": "2026-11-26",
+    "active": 363,
+    "signed_in": 109,
+    "events": 17061
+   },
+   {
+    "day": "2026-11-27",
+    "active": 277,
+    "signed_in": 83,
+    "events": 10249
+   },
+   {
+    "day": "2026-11-28",
+    "active": 352,
+    "signed_in": 106,
+    "events": 15840
+   },
+   {
+    "day": "2026-11-29",
+    "active": 268,
+    "signed_in": 80,
+    "events": 15008
+   },
+   {
+    "day": "2026-11-30",
+    "active": 386,
+    "signed_in": 116,
+    "events": 16212
+   },
+   {
+    "day": "2026-12-01",
+    "active": 315,
+    "signed_in": 95,
+    "events": 16695
+   },
+   {
+    "day": "2026-12-02",
+    "active": 401,
+    "signed_in": 120,
+    "events": 12832
+   },
+   {
+    "day": "2026-12-03",
+    "active": 365,
+    "signed_in": 110,
+    "events": 13505
+   },
+   {
+    "day": "2026-12-04",
+    "active": 405,
+    "signed_in": 122,
+    "events": 14175
+   },
+   {
+    "day": "2026-12-05",
+    "active": 379,
+    "signed_in": 114,
+    "events": 17055
+   },
+   {
+    "day": "2026-12-06",
+    "active": 291,
+    "signed_in": 87,
+    "events": 9312
+   },
+   {
+    "day": "2026-12-07",
+    "active": 466,
+    "signed_in": 140,
+    "events": 27494
+   },
+   {
+    "day": "2026-12-08",
+    "active": 278,
+    "signed_in": 83,
+    "events": 11954
+   },
+   {
+    "day": "2026-12-09",
+    "active": 470,
+    "signed_in": 141,
+    "events": 16920
+   }
+  ],
+  "events_by_name": [
+   {
+    "name": "video_view",
+    "n": 120400,
+    "actors": 2400
+   },
+   {
+    "name": "word_tap",
+    "n": 64012,
+    "actors": 1802
+   },
+   {
+    "name": "first_session_start",
+    "n": 640,
+    "actors": 640
+   },
+   {
+    "name": "lesson_complete",
+    "n": 5120,
+    "actors": 704
+   },
+   {
+    "name": "paywall_view",
+    "n": 2003,
+    "actors": 1100
+   },
+   {
+    "name": "kiri_message",
+    "n": 9120,
+    "actors": 380
+   }
+  ],
+  "signed_in_calls": [
+   {
+    "day": "2026-11-26",
+    "service": "llm",
+    "calls": 389,
+    "users": 68
+   },
+   {
+    "day": "2026-11-26",
+    "service": "tts",
+    "calls": 611,
+    "users": 37
+   },
+   {
+    "day": "2026-11-26",
+    "service": "stt",
+    "calls": 170,
+    "users": 118
+   },
+   {
+    "day": "2026-11-26",
+    "service": "youtube",
+    "calls": 412,
+    "users": 32
+   },
+   {
+    "day": "2026-11-26",
+    "service": "transcript",
+    "calls": 501,
+    "users": 43
+   },
+   {
+    "day": "2026-11-27",
+    "service": "llm",
+    "calls": 155,
+    "users": 94
+   },
+   {
+    "day": "2026-11-27",
+    "service": "tts",
+    "calls": 329,
+    "users": 45
+   },
+   {
+    "day": "2026-11-27",
+    "service": "stt",
+    "calls": 90,
+    "users": 112
+   },
+   {
+    "day": "2026-11-27",
+    "service": "youtube",
+    "calls": 230,
+    "users": 107
+   },
+   {
+    "day": "2026-11-27",
+    "service": "transcript",
+    "calls": 434,
+    "users": 32
+   },
+   {
+    "day": "2026-11-28",
+    "service": "llm",
+    "calls": 551,
+    "users": 51
+   },
+   {
+    "day": "2026-11-28",
+    "service": "tts",
+    "calls": 688,
+    "users": 80
+   },
+   {
+    "day": "2026-11-28",
+    "service": "stt",
+    "calls": 140,
+    "users": 31
+   },
+   {
+    "day": "2026-11-28",
+    "service": "youtube",
+    "calls": 416,
+    "users": 15
+   },
+   {
+    "day": "2026-11-28",
+    "service": "transcript",
+    "calls": 62,
+    "users": 52
+   },
+   {
+    "day": "2026-11-29",
+    "service": "llm",
+    "calls": 619,
+    "users": 79
+   },
+   {
+    "day": "2026-11-29",
+    "service": "tts",
+    "calls": 861,
+    "users": 42
+   },
+   {
+    "day": "2026-11-29",
+    "service": "stt",
+    "calls": 406,
+    "users": 62
+   },
+   {
+    "day": "2026-11-29",
+    "service": "youtube",
+    "calls": 406,
+    "users": 101
+   },
+   {
+    "day": "2026-11-29",
+    "service": "transcript",
+    "calls": 417,
+    "users": 56
+   },
+   {
+    "day": "2026-11-30",
+    "service": "llm",
+    "calls": 252,
+    "users": 32
+   },
+   {
+    "day": "2026-11-30",
+    "service": "tts",
+    "calls": 674,
+    "users": 20
+   },
+   {
+    "day": "2026-11-30",
+    "service": "stt",
+    "calls": 258,
+    "users": 93
+   },
+   {
+    "day": "2026-11-30",
+    "service": "youtube",
+    "calls": 775,
+    "users": 116
+   },
+   {
+    "day": "2026-11-30",
+    "service": "transcript",
+    "calls": 836,
+    "users": 104
+   },
+   {
+    "day": "2026-12-01",
+    "service": "llm",
+    "calls": 678,
+    "users": 79
+   },
+   {
+    "day": "2026-12-01",
+    "service": "tts",
+    "calls": 508,
+    "users": 8
+   },
+   {
+    "day": "2026-12-01",
+    "service": "stt",
+    "calls": 305,
+    "users": 46
+   },
+   {
+    "day": "2026-12-01",
+    "service": "youtube",
+    "calls": 209,
+    "users": 50
+   },
+   {
+    "day": "2026-12-01",
+    "service": "transcript",
+    "calls": 624,
+    "users": 90
+   },
+   {
+    "day": "2026-12-02",
+    "service": "llm",
+    "calls": 255,
+    "users": 115
+   },
+   {
+    "day": "2026-12-02",
+    "service": "tts",
+    "calls": 26,
+    "users": 46
+   },
+   {
+    "day": "2026-12-02",
+    "service": "stt",
+    "calls": 535,
+    "users": 56
+   },
+   {
+    "day": "2026-12-02",
+    "service": "youtube",
+    "calls": 99,
+    "users": 119
+   },
+   {
+    "day": "2026-12-02",
+    "service": "transcript",
+    "calls": 422,
+    "users": 105
+   },
+   {
+    "day": "2026-12-03",
+    "service": "llm",
+    "calls": 537,
+    "users": 59
+   },
+   {
+    "day": "2026-12-03",
+    "service": "tts",
+    "calls": 130,
+    "users": 96
+   },
+   {
+    "day": "2026-12-03",
+    "service": "stt",
+    "calls": 809,
+    "users": 35
+   },
+   {
+    "day": "2026-12-03",
+    "service": "youtube",
+    "calls": 41,
+    "users": 23
+   },
+   {
+    "day": "2026-12-03",
+    "service": "transcript",
+    "calls": 642,
+    "users": 85
+   },
+   {
+    "day": "2026-12-04",
+    "service": "llm",
+    "calls": 601,
+    "users": 105
+   },
+   {
+    "day": "2026-12-04",
+    "service": "tts",
+    "calls": 222,
+    "users": 101
+   },
+   {
+    "day": "2026-12-04",
+    "service": "stt",
+    "calls": 168,
+    "users": 9
+   },
+   {
+    "day": "2026-12-04",
+    "service": "youtube",
+    "calls": 92,
+    "users": 7
+   },
+   {
+    "day": "2026-12-04",
+    "service": "transcript",
+    "calls": 493,
+    "users": 101
+   },
+   {
+    "day": "2026-12-05",
+    "service": "llm",
+    "calls": 762,
+    "users": 22
+   },
+   {
+    "day": "2026-12-05",
+    "service": "tts",
+    "calls": 455,
+    "users": 11
+   },
+   {
+    "day": "2026-12-05",
+    "service": "stt",
+    "calls": 266,
+    "users": 61
+   },
+   {
+    "day": "2026-12-05",
+    "service": "youtube",
+    "calls": 76,
+    "users": 46
+   },
+   {
+    "day": "2026-12-05",
+    "service": "transcript",
+    "calls": 223,
+    "users": 39
+   },
+   {
+    "day": "2026-12-06",
+    "service": "llm",
+    "calls": 716,
+    "users": 21
+   },
+   {
+    "day": "2026-12-06",
+    "service": "tts",
+    "calls": 165,
+    "users": 5
+   },
+   {
+    "day": "2026-12-06",
+    "service": "stt",
+    "calls": 569,
+    "users": 15
+   },
+   {
+    "day": "2026-12-06",
+    "service": "youtube",
+    "calls": 375,
+    "users": 18
+   },
+   {
+    "day": "2026-12-06",
+    "service": "transcript",
+    "calls": 441,
+    "users": 53
+   },
+   {
+    "day": "2026-12-07",
+    "service": "llm",
+    "calls": 27,
+    "users": 92
+   },
+   {
+    "day": "2026-12-07",
+    "service": "tts",
+    "calls": 417,
+    "users": 90
+   },
+   {
+    "day": "2026-12-07",
+    "service": "stt",
+    "calls": 317,
+    "users": 112
+   },
+   {
+    "day": "2026-12-07",
+    "service": "youtube",
+    "calls": 651,
+    "users": 79
+   },
+   {
+    "day": "2026-12-07",
+    "service": "transcript",
+    "calls": 256,
+    "users": 46
+   },
+   {
+    "day": "2026-12-08",
+    "service": "llm",
+    "calls": 88,
+    "users": 106
+   },
+   {
+    "day": "2026-12-08",
+    "service": "tts",
+    "calls": 93,
+    "users": 13
+   },
+   {
+    "day": "2026-12-08",
+    "service": "stt",
+    "calls": 184,
+    "users": 40
+   },
+   {
+    "day": "2026-12-08",
+    "service": "youtube",
+    "calls": 46,
+    "users": 74
+   },
+   {
+    "day": "2026-12-08",
+    "service": "transcript",
+    "calls": 407,
+    "users": 48
+   },
+   {
+    "day": "2026-12-09",
+    "service": "llm",
+    "calls": 495,
+    "users": 109
+   },
+   {
+    "day": "2026-12-09",
+    "service": "tts",
+    "calls": 485,
+    "users": 53
+   },
+   {
+    "day": "2026-12-09",
+    "service": "stt",
+    "calls": 126,
+    "users": 108
+   },
+   {
+    "day": "2026-12-09",
+    "service": "youtube",
+    "calls": 603,
+    "users": 62
+   },
+   {
+    "day": "2026-12-09",
+    "service": "transcript",
+    "calls": 818,
+    "users": 83
+   }
+  ],
+  "guest_calls": [
+   {
+    "day": "2026-11-26",
+    "service": "llm",
+    "calls": 189,
+    "subjects": 194
+   },
+   {
+    "day": "2026-11-26",
+    "service": "tts",
+    "calls": 356,
+    "subjects": 86
+   },
+   {
+    "day": "2026-11-26",
+    "service": "transcript",
+    "calls": 204,
+    "subjects": 142
+   },
+   {
+    "day": "2026-11-27",
+    "service": "llm",
+    "calls": 317,
+    "subjects": 183
+   },
+   {
+    "day": "2026-11-27",
+    "service": "tts",
+    "calls": 223,
+    "subjects": 198
+   },
+   {
+    "day": "2026-11-27",
+    "service": "transcript",
+    "calls": 258,
+    "subjects": 167
+   },
+   {
+    "day": "2026-11-28",
+    "service": "llm",
+    "calls": 182,
+    "subjects": 20
+   },
+   {
+    "day": "2026-11-28",
+    "service": "tts",
+    "calls": 389,
+    "subjects": 113
+   },
+   {
+    "day": "2026-11-28",
+    "service": "transcript",
+    "calls": 264,
+    "subjects": 81
+   },
+   {
+    "day": "2026-11-29",
+    "service": "llm",
+    "calls": 303,
+    "subjects": 158
+   },
+   {
+    "day": "2026-11-29",
+    "service": "tts",
+    "calls": 206,
+    "subjects": 92
+   },
+   {
+    "day": "2026-11-29",
+    "service": "transcript",
+    "calls": 354,
+    "subjects": 146
+   },
+   {
+    "day": "2026-11-30",
+    "service": "llm",
+    "calls": 30,
+    "subjects": 77
+   },
+   {
+    "day": "2026-11-30",
+    "service": "tts",
+    "calls": 192,
+    "subjects": 198
+   },
+   {
+    "day": "2026-11-30",
+    "service": "transcript",
+    "calls": 267,
+    "subjects": 35
+   },
+   {
+    "day": "2026-12-01",
+    "service": "llm",
+    "calls": 274,
+    "subjects": 38
+   },
+   {
+    "day": "2026-12-01",
+    "service": "tts",
+    "calls": 88,
+    "subjects": 108
+   },
+   {
+    "day": "2026-12-01",
+    "service": "transcript",
+    "calls": 133,
+    "subjects": 9
+   },
+   {
+    "day": "2026-12-02",
+    "service": "llm",
+    "calls": 384,
+    "subjects": 105
+   },
+   {
+    "day": "2026-12-02",
+    "service": "tts",
+    "calls": 24,
+    "subjects": 81
+   },
+   {
+    "day": "2026-12-02",
+    "service": "transcript",
+    "calls": 82,
+    "subjects": 133
+   },
+   {
+    "day": "2026-12-03",
+    "service": "llm",
+    "calls": 101,
+    "subjects": 149
+   },
+   {
+    "day": "2026-12-03",
+    "service": "tts",
+    "calls": 129,
+    "subjects": 182
+   },
+   {
+    "day": "2026-12-03",
+    "service": "transcript",
+    "calls": 244,
+    "subjects": 82
+   },
+   {
+    "day": "2026-12-04",
+    "service": "llm",
+    "calls": 334,
+    "subjects": 40
+   },
+   {
+    "day": "2026-12-04",
+    "service": "tts",
+    "calls": 144,
+    "subjects": 86
+   },
+   {
+    "day": "2026-12-04",
+    "service": "transcript",
+    "calls": 359,
+    "subjects": 116
+   },
+   {
+    "day": "2026-12-05",
+    "service": "llm",
+    "calls": 43,
+    "subjects": 37
+   },
+   {
+    "day": "2026-12-05",
+    "service": "tts",
+    "calls": 199,
+    "subjects": 54
+   },
+   {
+    "day": "2026-12-05",
+    "service": "transcript",
+    "calls": 167,
+    "subjects": 104
+   },
+   {
+    "day": "2026-12-06",
+    "service": "llm",
+    "calls": 139,
+    "subjects": 10
+   },
+   {
+    "day": "2026-12-06",
+    "service": "tts",
+    "calls": 34,
+    "subjects": 150
+   },
+   {
+    "day": "2026-12-06",
+    "service": "transcript",
+    "calls": 188,
+    "subjects": 113
+   },
+   {
+    "day": "2026-12-07",
+    "service": "llm",
+    "calls": 361,
+    "subjects": 25
+   },
+   {
+    "day": "2026-12-07",
+    "service": "tts",
+    "calls": 168,
+    "subjects": 49
+   },
+   {
+    "day": "2026-12-07",
+    "service": "transcript",
+    "calls": 162,
+    "subjects": 11
+   },
+   {
+    "day": "2026-12-08",
+    "service": "llm",
+    "calls": 60,
+    "subjects": 147
+   },
+   {
+    "day": "2026-12-08",
+    "service": "tts",
+    "calls": 342,
+    "subjects": 11
+   },
+   {
+    "day": "2026-12-08",
+    "service": "transcript",
+    "calls": 219,
+    "subjects": 59
+   },
+   {
+    "day": "2026-12-09",
+    "service": "llm",
+    "calls": 145,
+    "subjects": 50
+   },
+   {
+    "day": "2026-12-09",
+    "service": "tts",
+    "calls": 296,
+    "subjects": 101
+   },
+   {
+    "day": "2026-12-09",
+    "service": "transcript",
+    "calls": 100,
+    "subjects": 127
+   }
+  ],
+  "searches": [
+   {
+    "day": "2026-11-26",
+    "live_searches": 163,
+    "users": 67
+   },
+   {
+    "day": "2026-11-27",
+    "live_searches": 87,
+    "users": 67
+   },
+   {
+    "day": "2026-11-28",
+    "live_searches": 150,
+    "users": 35
+   },
+   {
+    "day": "2026-11-29",
+    "live_searches": 43,
+    "users": 23
+   },
+   {
+    "day": "2026-11-30",
+    "live_searches": 50,
+    "users": 53
+   },
+   {
+    "day": "2026-12-01",
+    "live_searches": 118,
+    "users": 68
+   },
+   {
+    "day": "2026-12-02",
+    "live_searches": 71,
+    "users": 31
+   },
+   {
+    "day": "2026-12-03",
+    "live_searches": 78,
+    "users": 20
+   },
+   {
+    "day": "2026-12-04",
+    "live_searches": 168,
+    "users": 47
+   },
+   {
+    "day": "2026-12-05",
+    "live_searches": 149,
+    "users": 52
+   },
+   {
+    "day": "2026-12-06",
+    "live_searches": 71,
+    "users": 45
+   },
+   {
+    "day": "2026-12-07",
+    "live_searches": 50,
+    "users": 53
+   },
+   {
+    "day": "2026-12-08",
+    "live_searches": 174,
+    "users": 47
+   },
+   {
+    "day": "2026-12-09",
+    "live_searches": 80,
+    "users": 30
+   }
+  ]
+ },
+ "spend": {
+  "days": 14,
+  "llm": [
+   {
+    "day": "2026-11-26",
+    "task": "rewrite",
+    "calls": 227,
+    "micro_usd": 702204,
+    "prompt_tokens": 120250,
+    "completion_tokens": 79267
+   },
+   {
+    "day": "2026-11-26",
+    "task": "piece",
+    "calls": 332,
+    "micro_usd": 904657,
+    "prompt_tokens": 479287,
+    "completion_tokens": 106384
+   },
+   {
+    "day": "2026-11-26",
+    "task": "story",
+    "calls": 248,
+    "micro_usd": 491883,
+    "prompt_tokens": 87501,
+    "completion_tokens": 30019
+   },
+   {
+    "day": "2026-11-26",
+    "task": "research",
+    "calls": 157,
+    "micro_usd": 1110797,
+    "prompt_tokens": 680941,
+    "completion_tokens": 185061
+   },
+   {
+    "day": "2026-11-26",
+    "task": "judge",
+    "calls": 185,
+    "micro_usd": 1043497,
+    "prompt_tokens": 402694,
+    "completion_tokens": 19066
+   },
+   {
+    "day": "2026-11-26",
+    "task": "proxy",
+    "calls": 356,
+    "micro_usd": 3133123,
+    "prompt_tokens": 230661,
+    "completion_tokens": 50257
+   },
+   {
+    "day": "2026-11-27",
+    "task": "rewrite",
+    "calls": 30,
+    "micro_usd": 454575,
+    "prompt_tokens": 318669,
+    "completion_tokens": 195521
+   },
+   {
+    "day": "2026-11-27",
+    "task": "piece",
+    "calls": 328,
+    "micro_usd": 756411,
+    "prompt_tokens": 490916,
+    "completion_tokens": 12415
+   },
+   {
+    "day": "2026-11-27",
+    "task": "story",
+    "calls": 190,
+    "micro_usd": 230057,
+    "prompt_tokens": 439747,
+    "completion_tokens": 63161
+   },
+   {
+    "day": "2026-11-27",
+    "task": "research",
+    "calls": 105,
+    "micro_usd": 650206,
+    "prompt_tokens": 516767,
+    "completion_tokens": 44648
+   },
+   {
+    "day": "2026-11-27",
+    "task": "judge",
+    "calls": 239,
+    "micro_usd": 810066,
+    "prompt_tokens": 447286,
+    "completion_tokens": 20431
+   },
+   {
+    "day": "2026-11-27",
+    "task": "proxy",
+    "calls": 10,
+    "micro_usd": 4410248,
+    "prompt_tokens": 418092,
+    "completion_tokens": 2732
+   },
+   {
+    "day": "2026-11-28",
+    "task": "rewrite",
+    "calls": 252,
+    "micro_usd": 164354,
+    "prompt_tokens": 88569,
+    "completion_tokens": 62441
+   },
+   {
+    "day": "2026-11-28",
+    "task": "piece",
+    "calls": 179,
+    "micro_usd": 821128,
+    "prompt_tokens": 865137,
+    "completion_tokens": 175113
+   },
+   {
+    "day": "2026-11-28",
+    "task": "story",
+    "calls": 75,
+    "micro_usd": 53416,
+    "prompt_tokens": 759030,
+    "completion_tokens": 198970
+   },
+   {
+    "day": "2026-11-28",
+    "task": "research",
+    "calls": 341,
+    "micro_usd": 913688,
+    "prompt_tokens": 517408,
+    "completion_tokens": 182902
+   },
+   {
+    "day": "2026-11-28",
+    "task": "judge",
+    "calls": 18,
+    "micro_usd": 406264,
+    "prompt_tokens": 557803,
+    "completion_tokens": 14462
+   },
+   {
+    "day": "2026-11-28",
+    "task": "proxy",
+    "calls": 256,
+    "micro_usd": 3367002,
+    "prompt_tokens": 275894,
+    "completion_tokens": 189875
+   },
+   {
+    "day": "2026-11-29",
+    "task": "rewrite",
+    "calls": 242,
+    "micro_usd": 214874,
+    "prompt_tokens": 616618,
+    "completion_tokens": 142028
+   },
+   {
+    "day": "2026-11-29",
+    "task": "piece",
+    "calls": 15,
+    "micro_usd": 332141,
+    "prompt_tokens": 118618,
+    "completion_tokens": 66478
+   },
+   {
+    "day": "2026-11-29",
+    "task": "story",
+    "calls": 32,
+    "micro_usd": 345294,
+    "prompt_tokens": 452017,
+    "completion_tokens": 107446
+   },
+   {
+    "day": "2026-11-29",
+    "task": "research",
+    "calls": 216,
+    "micro_usd": 1134578,
+    "prompt_tokens": 89531,
+    "completion_tokens": 71822
+   },
+   {
+    "day": "2026-11-29",
+    "task": "judge",
+    "calls": 42,
+    "micro_usd": 215426,
+    "prompt_tokens": 140913,
+    "completion_tokens": 67161
+   },
+   {
+    "day": "2026-11-29",
+    "task": "proxy",
+    "calls": 54,
+    "micro_usd": 2986719,
+    "prompt_tokens": 100732,
+    "completion_tokens": 83684
+   },
+   {
+    "day": "2026-11-30",
+    "task": "rewrite",
+    "calls": 132,
+    "micro_usd": 989467,
+    "prompt_tokens": 419481,
+    "completion_tokens": 104282
+   },
+   {
+    "day": "2026-11-30",
+    "task": "piece",
+    "calls": 357,
+    "micro_usd": 822784,
+    "prompt_tokens": 328024,
+    "completion_tokens": 148510
+   },
+   {
+    "day": "2026-11-30",
+    "task": "story",
+    "calls": 191,
+    "micro_usd": 339023,
+    "prompt_tokens": 705374,
+    "completion_tokens": 52589
+   },
+   {
+    "day": "2026-11-30",
+    "task": "research",
+    "calls": 250,
+    "micro_usd": 546209,
+    "prompt_tokens": 419801,
+    "completion_tokens": 173409
+   },
+   {
+    "day": "2026-11-30",
+    "task": "judge",
+    "calls": 52,
+    "micro_usd": 620884,
+    "prompt_tokens": 383283,
+    "completion_tokens": 46525
+   },
+   {
+    "day": "2026-11-30",
+    "task": "proxy",
+    "calls": 314,
+    "micro_usd": 6252732,
+    "prompt_tokens": 189274,
+    "completion_tokens": 146160
+   },
+   {
+    "day": "2026-12-01",
+    "task": "rewrite",
+    "calls": 50,
+    "micro_usd": 571468,
+    "prompt_tokens": 683826,
+    "completion_tokens": 15203
+   },
+   {
+    "day": "2026-12-01",
+    "task": "piece",
+    "calls": 165,
+    "micro_usd": 376390,
+    "prompt_tokens": 10023,
+    "completion_tokens": 91208
+   },
+   {
+    "day": "2026-12-01",
+    "task": "story",
+    "calls": 293,
+    "micro_usd": 417938,
+    "prompt_tokens": 35768,
+    "completion_tokens": 100398
+   },
+   {
+    "day": "2026-12-01",
+    "task": "research",
+    "calls": 183,
+    "micro_usd": 681913,
+    "prompt_tokens": 24887,
+    "completion_tokens": 157663
+   },
+   {
+    "day": "2026-12-01",
+    "task": "judge",
+    "calls": 177,
+    "micro_usd": 855971,
+    "prompt_tokens": 691578,
+    "completion_tokens": 18557
+   },
+   {
+    "day": "2026-12-01",
+    "task": "proxy",
+    "calls": 387,
+    "micro_usd": 7198375,
+    "prompt_tokens": 838187,
+    "completion_tokens": 47303
+   },
+   {
+    "day": "2026-12-02",
+    "task": "rewrite",
+    "calls": 128,
+    "micro_usd": 494210,
+    "prompt_tokens": 816318,
+    "completion_tokens": 138790
+   },
+   {
+    "day": "2026-12-02",
+    "task": "piece",
+    "calls": 348,
+    "micro_usd": 526293,
+    "prompt_tokens": 351281,
+    "completion_tokens": 158573
+   },
+   {
+    "day": "2026-12-02",
+    "task": "story",
+    "calls": 76,
+    "micro_usd": 965371,
+    "prompt_tokens": 519865,
+    "completion_tokens": 118874
+   },
+   {
+    "day": "2026-12-02",
+    "task": "research",
+    "calls": 145,
+    "micro_usd": 775026,
+    "prompt_tokens": 91454,
+    "completion_tokens": 90583
+   },
+   {
+    "day": "2026-12-02",
+    "task": "judge",
+    "calls": 158,
+    "micro_usd": 154022,
+    "prompt_tokens": 472466,
+    "completion_tokens": 49255
+   },
+   {
+    "day": "2026-12-02",
+    "task": "proxy",
+    "calls": 11,
+    "micro_usd": 8806981,
+    "prompt_tokens": 564136,
+    "completion_tokens": 51112
+   },
+   {
+    "day": "2026-12-03",
+    "task": "rewrite",
+    "calls": 104,
+    "micro_usd": 1141026,
+    "prompt_tokens": 223626,
+    "completion_tokens": 145043
+   },
+   {
+    "day": "2026-12-03",
+    "task": "piece",
+    "calls": 257,
+    "micro_usd": 505825,
+    "prompt_tokens": 758465,
+    "completion_tokens": 20604
+   },
+   {
+    "day": "2026-12-03",
+    "task": "story",
+    "calls": 62,
+    "micro_usd": 64656,
+    "prompt_tokens": 674333,
+    "completion_tokens": 174017
+   },
+   {
+    "day": "2026-12-03",
+    "task": "research",
+    "calls": 265,
+    "micro_usd": 58878,
+    "prompt_tokens": 26169,
+    "completion_tokens": 38170
+   },
+   {
+    "day": "2026-12-03",
+    "task": "judge",
+    "calls": 125,
+    "micro_usd": 1198368,
+    "prompt_tokens": 22613,
+    "completion_tokens": 6620
+   },
+   {
+    "day": "2026-12-03",
+    "task": "proxy",
+    "calls": 98,
+    "micro_usd": 5111883,
+    "prompt_tokens": 553790,
+    "completion_tokens": 25588
+   },
+   {
+    "day": "2026-12-04",
+    "task": "rewrite",
+    "calls": 109,
+    "micro_usd": 595249,
+    "prompt_tokens": 92415,
+    "completion_tokens": 99964
+   },
+   {
+    "day": "2026-12-04",
+    "task": "piece",
+    "calls": 21,
+    "micro_usd": 698319,
+    "prompt_tokens": 638242,
+    "completion_tokens": 139302
+   },
+   {
+    "day": "2026-12-04",
+    "task": "story",
+    "calls": 380,
+    "micro_usd": 399126,
+    "prompt_tokens": 795839,
+    "completion_tokens": 133826
+   },
+   {
+    "day": "2026-12-04",
+    "task": "research",
+    "calls": 285,
+    "micro_usd": 66805,
+    "prompt_tokens": 125698,
+    "completion_tokens": 66424
+   },
+   {
+    "day": "2026-12-04",
+    "task": "judge",
+    "calls": 207,
+    "micro_usd": 922345,
+    "prompt_tokens": 528686,
+    "completion_tokens": 154651
+   },
+   {
+    "day": "2026-12-04",
+    "task": "proxy",
+    "calls": 388,
+    "micro_usd": 8046415,
+    "prompt_tokens": 213813,
+    "completion_tokens": 36731
+   },
+   {
+    "day": "2026-12-05",
+    "task": "rewrite",
+    "calls": 273,
+    "micro_usd": 390213,
+    "prompt_tokens": 719352,
+    "completion_tokens": 69551
+   },
+   {
+    "day": "2026-12-05",
+    "task": "piece",
+    "calls": 161,
+    "micro_usd": 337111,
+    "prompt_tokens": 287278,
+    "completion_tokens": 184667
+   },
+   {
+    "day": "2026-12-05",
+    "task": "story",
+    "calls": 380,
+    "micro_usd": 52115,
+    "prompt_tokens": 291047,
+    "completion_tokens": 64302
+   },
+   {
+    "day": "2026-12-05",
+    "task": "research",
+    "calls": 333,
+    "micro_usd": 1182140,
+    "prompt_tokens": 686710,
+    "completion_tokens": 43344
+   },
+   {
+    "day": "2026-12-05",
+    "task": "judge",
+    "calls": 145,
+    "micro_usd": 859284,
+    "prompt_tokens": 507352,
+    "completion_tokens": 163349
+   },
+   {
+    "day": "2026-12-05",
+    "task": "proxy",
+    "calls": 229,
+    "micro_usd": 2693910,
+    "prompt_tokens": 730874,
+    "completion_tokens": 150540
+   },
+   {
+    "day": "2026-12-06",
+    "task": "rewrite",
+    "calls": 336,
+    "micro_usd": 909251,
+    "prompt_tokens": 621104,
+    "completion_tokens": 119804
+   },
+   {
+    "day": "2026-12-06",
+    "task": "piece",
+    "calls": 27,
+    "micro_usd": 955531,
+    "prompt_tokens": 892240,
+    "completion_tokens": 24699
+   },
+   {
+    "day": "2026-12-06",
+    "task": "story",
+    "calls": 193,
+    "micro_usd": 556955,
+    "prompt_tokens": 346627,
+    "completion_tokens": 31445
+   },
+   {
+    "day": "2026-12-06",
+    "task": "research",
+    "calls": 151,
+    "micro_usd": 338215,
+    "prompt_tokens": 225869,
+    "completion_tokens": 34931
+   },
+   {
+    "day": "2026-12-06",
+    "task": "judge",
+    "calls": 68,
+    "micro_usd": 242520,
+    "prompt_tokens": 255276,
+    "completion_tokens": 98714
+   },
+   {
+    "day": "2026-12-06",
+    "task": "proxy",
+    "calls": 143,
+    "micro_usd": 987701,
+    "prompt_tokens": 621638,
+    "completion_tokens": 37016
+   },
+   {
+    "day": "2026-12-07",
+    "task": "rewrite",
+    "calls": 38,
+    "micro_usd": 235697,
+    "prompt_tokens": 94338,
+    "completion_tokens": 118725
+   },
+   {
+    "day": "2026-12-07",
+    "task": "piece",
+    "calls": 138,
+    "micro_usd": 636915,
+    "prompt_tokens": 79794,
+    "completion_tokens": 121397
+   },
+   {
+    "day": "2026-12-07",
+    "task": "story",
+    "calls": 338,
+    "micro_usd": 1146981,
+    "prompt_tokens": 369243,
+    "completion_tokens": 101254
+   },
+   {
+    "day": "2026-12-07",
+    "task": "research",
+    "calls": 257,
+    "micro_usd": 218364,
+    "prompt_tokens": 819844,
+    "completion_tokens": 107185
+   },
+   {
+    "day": "2026-12-07",
+    "task": "judge",
+    "calls": 107,
+    "micro_usd": 605385,
+    "prompt_tokens": 69127,
+    "completion_tokens": 26746
+   },
+   {
+    "day": "2026-12-07",
+    "task": "proxy",
+    "calls": 258,
+    "micro_usd": 5911122,
+    "prompt_tokens": 182773,
+    "completion_tokens": 158158
+   },
+   {
+    "day": "2026-12-08",
+    "task": "rewrite",
+    "calls": 288,
+    "micro_usd": 1052883,
+    "prompt_tokens": 325720,
+    "completion_tokens": 132312
+   },
+   {
+    "day": "2026-12-08",
+    "task": "piece",
+    "calls": 234,
+    "micro_usd": 914595,
+    "prompt_tokens": 816608,
+    "completion_tokens": 144761
+   },
+   {
+    "day": "2026-12-08",
+    "task": "story",
+    "calls": 165,
+    "micro_usd": 1055525,
+    "prompt_tokens": 655563,
+    "completion_tokens": 141730
+   },
+   {
+    "day": "2026-12-08",
+    "task": "research",
+    "calls": 392,
+    "micro_usd": 55921,
+    "prompt_tokens": 95299,
+    "completion_tokens": 128105
+   },
+   {
+    "day": "2026-12-08",
+    "task": "judge",
+    "calls": 391,
+    "micro_usd": 1181213,
+    "prompt_tokens": 245571,
+    "completion_tokens": 13444
+   },
+   {
+    "day": "2026-12-08",
+    "task": "proxy",
+    "calls": 316,
+    "micro_usd": 2547506,
+    "prompt_tokens": 600945,
+    "completion_tokens": 183968
+   },
+   {
+    "day": "2026-12-09",
+    "task": "rewrite",
+    "calls": 48,
+    "micro_usd": 294143,
+    "prompt_tokens": 721916,
+    "completion_tokens": 28566
+   },
+   {
+    "day": "2026-12-09",
+    "task": "piece",
+    "calls": 57,
+    "micro_usd": 1021905,
+    "prompt_tokens": 729348,
+    "completion_tokens": 160793
+   },
+   {
+    "day": "2026-12-09",
+    "task": "story",
+    "calls": 194,
+    "micro_usd": 665921,
+    "prompt_tokens": 612253,
+    "completion_tokens": 20872
+   },
+   {
+    "day": "2026-12-09",
+    "task": "research",
+    "calls": 296,
+    "micro_usd": 234218,
+    "prompt_tokens": 128903,
+    "completion_tokens": 163692
+   },
+   {
+    "day": "2026-12-09",
+    "task": "judge",
+    "calls": 271,
+    "micro_usd": 53337,
+    "prompt_tokens": 191273,
+    "completion_tokens": 124809
+   },
+   {
+    "day": "2026-12-09",
+    "task": "proxy",
+    "calls": 57,
+    "micro_usd": 2830186,
+    "prompt_tokens": 392821,
+    "completion_tokens": 180444
+   }
+  ],
+  "quota": [
+   {
+    "day": "2026-11-26",
+    "provider": "youtube",
+    "kind": "ingest",
+    "units": 3663,
+    "calls": 81
+   },
+   {
+    "day": "2026-11-26",
+    "provider": "youtube",
+    "kind": "search",
+    "units": 1598,
+    "calls": 9
+   },
+   {
+    "day": "2026-11-26",
+    "provider": "supadata",
+    "kind": "transcript",
+    "units": 58,
+    "calls": 47
+   },
+   {
+    "day": "2026-11-27",
+    "provider": "youtube",
+    "kind": "ingest",
+    "units": 2353,
+    "calls": 54
+   },
+   {
+    "day": "2026-11-27",
+    "provider": "youtube",
+    "kind": "search",
+    "units": 977,
+    "calls": 8
+   },
+   {
+    "day": "2026-11-27",
+    "provider": "supadata",
+    "kind": "transcript",
+    "units": 75,
+    "calls": 40
+   },
+   {
+    "day": "2026-11-28",
+    "provider": "youtube",
+    "kind": "ingest",
+    "units": 2682,
+    "calls": 116
+   },
+   {
+    "day": "2026-11-28",
+    "provider": "youtube",
+    "kind": "search",
+    "units": 906,
+    "calls": 10
+   },
+   {
+    "day": "2026-11-28",
+    "provider": "supadata",
+    "kind": "transcript",
+    "units": 79,
+    "calls": 92
+   },
+   {
+    "day": "2026-11-29",
+    "provider": "youtube",
+    "kind": "ingest",
+    "units": 2650,
+    "calls": 52
+   },
+   {
+    "day": "2026-11-29",
+    "provider": "youtube",
+    "kind": "search",
+    "units": 1953,
+    "calls": 4
+   },
+   {
+    "day": "2026-11-29",
+    "provider": "supadata",
+    "kind": "transcript",
+    "units": 90,
+    "calls": 44
+   },
+   {
+    "day": "2026-11-30",
+    "provider": "youtube",
+    "kind": "ingest",
+    "units": 3257,
+    "calls": 49
+   },
+   {
+    "day": "2026-11-30",
+    "provider": "youtube",
+    "kind": "search",
+    "units": 1285,
+    "calls": 14
+   },
+   {
+    "day": "2026-11-30",
+    "provider": "supadata",
+    "kind": "transcript",
+    "units": 66,
+    "calls": 95
+   },
+   {
+    "day": "2026-12-01",
+    "provider": "youtube",
+    "kind": "ingest",
+    "units": 2503,
+    "calls": 55
+   },
+   {
+    "day": "2026-12-01",
+    "provider": "youtube",
+    "kind": "search",
+    "units": 1167,
+    "calls": 10
+   },
+   {
+    "day": "2026-12-01",
+    "provider": "supadata",
+    "kind": "transcript",
+    "units": 88,
+    "calls": 86
+   },
+   {
+    "day": "2026-12-02",
+    "provider": "youtube",
+    "kind": "ingest",
+    "units": 4388,
+    "calls": 95
+   },
+   {
+    "day": "2026-12-02",
+    "provider": "youtube",
+    "kind": "search",
+    "units": 467,
+    "calls": 15
+   },
+   {
+    "day": "2026-12-02",
+    "provider": "supadata",
+    "kind": "transcript",
+    "units": 57,
+    "calls": 96
+   },
+   {
+    "day": "2026-12-03",
+    "provider": "youtube",
+    "kind": "ingest",
+    "units": 3912,
+    "calls": 117
+   },
+   {
+    "day": "2026-12-03",
+    "provider": "youtube",
+    "kind": "search",
+    "units": 1451,
+    "calls": 19
+   },
+   {
+    "day": "2026-12-03",
+    "provider": "supadata",
+    "kind": "transcript",
+    "units": 51,
+    "calls": 85
+   },
+   {
+    "day": "2026-12-04",
+    "provider": "youtube",
+    "kind": "ingest",
+    "units": 2074,
+    "calls": 68
+   },
+   {
+    "day": "2026-12-04",
+    "provider": "youtube",
+    "kind": "search",
+    "units": 1286,
+    "calls": 9
+   },
+   {
+    "day": "2026-12-04",
+    "provider": "supadata",
+    "kind": "transcript",
+    "units": 92,
+    "calls": 74
+   },
+   {
+    "day": "2026-12-05",
+    "provider": "youtube",
+    "kind": "ingest",
+    "units": 2876,
+    "calls": 52
+   },
+   {
+    "day": "2026-12-05",
+    "provider": "youtube",
+    "kind": "search",
+    "units": 538,
+    "calls": 8
+   },
+   {
+    "day": "2026-12-05",
+    "provider": "supadata",
+    "kind": "transcript",
+    "units": 79,
+    "calls": 83
+   },
+   {
+    "day": "2026-12-06",
+    "provider": "youtube",
+    "kind": "ingest",
+    "units": 4316,
+    "calls": 99
+   },
+   {
+    "day": "2026-12-06",
+    "provider": "youtube",
+    "kind": "search",
+    "units": 1475,
+    "calls": 5
+   },
+   {
+    "day": "2026-12-06",
+    "provider": "supadata",
+    "kind": "transcript",
+    "units": 91,
+    "calls": 70
+   },
+   {
+    "day": "2026-12-07",
+    "provider": "youtube",
+    "kind": "ingest",
+    "units": 4395,
+    "calls": 73
+   },
+   {
+    "day": "2026-12-07",
+    "provider": "youtube",
+    "kind": "search",
+    "units": 1263,
+    "calls": 6
+   },
+   {
+    "day": "2026-12-07",
+    "provider": "supadata",
+    "kind": "transcript",
+    "units": 90,
+    "calls": 58
+   },
+   {
+    "day": "2026-12-08",
+    "provider": "youtube",
+    "kind": "ingest",
+    "units": 4113,
+    "calls": 83
+   },
+   {
+    "day": "2026-12-08",
+    "provider": "youtube",
+    "kind": "search",
+    "units": 468,
+    "calls": 16
+   },
+   {
+    "day": "2026-12-08",
+    "provider": "supadata",
+    "kind": "transcript",
+    "units": 95,
+    "calls": 64
+   },
+   {
+    "day": "2026-12-09",
+    "provider": "youtube",
+    "kind": "ingest",
+    "units": 4470,
+    "calls": 74
+   },
+   {
+    "day": "2026-12-09",
+    "provider": "youtube",
+    "kind": "search",
+    "units": 1358,
+    "calls": 7
+   },
+   {
+    "day": "2026-12-09",
+    "provider": "supadata",
+    "kind": "transcript",
+    "units": 67,
+    "calls": 50
+   }
+  ],
+  "counters": [
+   {
+    "day": "2026-11-26",
+    "kind": "tts_chars",
+    "used": 246187,
+    "rows": 1
+   },
+   {
+    "day": "2026-11-26",
+    "kind": "tts_chars:*",
+    "used": 219394,
+    "rows": 53
+   },
+   {
+    "day": "2026-11-26",
+    "kind": "supadata_credits",
+    "used": 55,
+    "rows": 1
+   },
+   {
+    "day": "2026-11-26",
+    "kind": "stt_calls",
+    "used": 687,
+    "rows": 1
+   },
+   {
+    "day": "2026-11-26",
+    "kind": "news_calls",
+    "used": 283,
+    "rows": 1
+   },
+   {
+    "day": "2026-11-27",
+    "kind": "tts_chars",
+    "used": 91465,
+    "rows": 1
+   },
+   {
+    "day": "2026-11-27",
+    "kind": "tts_chars:*",
+    "used": 363221,
+    "rows": 88
+   },
+   {
+    "day": "2026-11-27",
+    "kind": "supadata_credits",
+    "used": 19,
+    "rows": 1
+   },
+   {
+    "day": "2026-11-27",
+    "kind": "stt_calls",
+    "used": 199,
+    "rows": 1
+   },
+   {
+    "day": "2026-11-27",
+    "kind": "news_calls",
+    "used": 54,
+    "rows": 1
+   },
+   {
+    "day": "2026-11-28",
+    "kind": "tts_chars",
+    "used": 349149,
+    "rows": 1
+   },
+   {
+    "day": "2026-11-28",
+    "kind": "tts_chars:*",
+    "used": 88344,
+    "rows": 53
+   },
+   {
+    "day": "2026-11-28",
+    "kind": "supadata_credits",
+    "used": 24,
+    "rows": 1
+   },
+   {
+    "day": "2026-11-28",
+    "kind": "stt_calls",
+    "used": 860,
+    "rows": 1
+   },
+   {
+    "day": "2026-11-28",
+    "kind": "news_calls",
+    "used": 239,
+    "rows": 1
+   },
+   {
+    "day": "2026-11-29",
+    "kind": "tts_chars",
+    "used": 112575,
+    "rows": 1
+   },
+   {
+    "day": "2026-11-29",
+    "kind": "tts_chars:*",
+    "used": 188097,
+    "rows": 40
+   },
+   {
+    "day": "2026-11-29",
+    "kind": "supadata_credits",
+    "used": 40,
+    "rows": 1
+   },
+   {
+    "day": "2026-11-29",
+    "kind": "stt_calls",
+    "used": 536,
+    "rows": 1
+   },
+   {
+    "day": "2026-11-29",
+    "kind": "news_calls",
+    "used": 172,
+    "rows": 1
+   },
+   {
+    "day": "2026-11-30",
+    "kind": "tts_chars",
+    "used": 175074,
+    "rows": 1
+   },
+   {
+    "day": "2026-11-30",
+    "kind": "tts_chars:*",
+    "used": 95812,
+    "rows": 74
+   },
+   {
+    "day": "2026-11-30",
+    "kind": "supadata_credits",
+    "used": 34,
+    "rows": 1
+   },
+   {
+    "day": "2026-11-30",
+    "kind": "stt_calls",
+    "used": 293,
+    "rows": 1
+   },
+   {
+    "day": "2026-11-30",
+    "kind": "news_calls",
+    "used": 186,
+    "rows": 1
+   },
+   {
+    "day": "2026-12-01",
+    "kind": "tts_chars",
+    "used": 309981,
+    "rows": 1
+   },
+   {
+    "day": "2026-12-01",
+    "kind": "tts_chars:*",
+    "used": 264824,
+    "rows": 36
+   },
+   {
+    "day": "2026-12-01",
+    "kind": "supadata_credits",
+    "used": 22,
+    "rows": 1
+   },
+   {
+    "day": "2026-12-01",
+    "kind": "stt_calls",
+    "used": 398,
+    "rows": 1
+   },
+   {
+    "day": "2026-12-01",
+    "kind": "news_calls",
+    "used": 114,
+    "rows": 1
+   },
+   {
+    "day": "2026-12-02",
+    "kind": "tts_chars",
+    "used": 290629,
+    "rows": 1
+   },
+   {
+    "day": "2026-12-02",
+    "kind": "tts_chars:*",
+    "used": 128465,
+    "rows": 22
+   },
+   {
+    "day": "2026-12-02",
+    "kind": "supadata_credits",
+    "used": 20,
+    "rows": 1
+   },
+   {
+    "day": "2026-12-02",
+    "kind": "stt_calls",
+    "used": 318,
+    "rows": 1
+   },
+   {
+    "day": "2026-12-02",
+    "kind": "news_calls",
+    "used": 290,
+    "rows": 1
+   },
+   {
+    "day": "2026-12-03",
+    "kind": "tts_chars",
+    "used": 230350,
+    "rows": 1
+   },
+   {
+    "day": "2026-12-03",
+    "kind": "tts_chars:*",
+    "used": 140070,
+    "rows": 53
+   },
+   {
+    "day": "2026-12-03",
+    "kind": "supadata_credits",
+    "used": 45,
+    "rows": 1
+   },
+   {
+    "day": "2026-12-03",
+    "kind": "stt_calls",
+    "used": 319,
+    "rows": 1
+   },
+   {
+    "day": "2026-12-03",
+    "kind": "news_calls",
+    "used": 297,
+    "rows": 1
+   },
+   {
+    "day": "2026-12-04",
+    "kind": "tts_chars",
+    "used": 242479,
+    "rows": 1
+   },
+   {
+    "day": "2026-12-04",
+    "kind": "tts_chars:*",
+    "used": 412971,
+    "rows": 84
+   },
+   {
+    "day": "2026-12-04",
+    "kind": "supadata_credits",
+    "used": 16,
+    "rows": 1
+   },
+   {
+    "day": "2026-12-04",
+    "kind": "stt_calls",
+    "used": 668,
+    "rows": 1
+   },
+   {
+    "day": "2026-12-04",
+    "kind": "news_calls",
+    "used": 218,
+    "rows": 1
+   },
+   {
+    "day": "2026-12-05",
+    "kind": "tts_chars",
+    "used": 100349,
+    "rows": 1
+   },
+   {
+    "day": "2026-12-05",
+    "kind": "tts_chars:*",
+    "used": 380501,
+    "rows": 68
+   },
+   {
+    "day": "2026-12-05",
+    "kind": "supadata_credits",
+    "used": 45,
+    "rows": 1
+   },
+   {
+    "day": "2026-12-05",
+    "kind": "stt_calls",
+    "used": 833,
+    "rows": 1
+   },
+   {
+    "day": "2026-12-05",
+    "kind": "news_calls",
+    "used": 137,
+    "rows": 1
+   },
+   {
+    "day": "2026-12-06",
+    "kind": "tts_chars",
+    "used": 257293,
+    "rows": 1
+   },
+   {
+    "day": "2026-12-06",
+    "kind": "tts_chars:*",
+    "used": 155994,
+    "rows": 27
+   },
+   {
+    "day": "2026-12-06",
+    "kind": "supadata_credits",
+    "used": 52,
+    "rows": 1
+   },
+   {
+    "day": "2026-12-06",
+    "kind": "stt_calls",
+    "used": 279,
+    "rows": 1
+   },
+   {
+    "day": "2026-12-06",
+    "kind": "news_calls",
+    "used": 138,
+    "rows": 1
+   },
+   {
+    "day": "2026-12-07",
+    "kind": "tts_chars",
+    "used": 146645,
+    "rows": 1
+   },
+   {
+    "day": "2026-12-07",
+    "kind": "tts_chars:*",
+    "used": 192784,
+    "rows": 56
+   },
+   {
+    "day": "2026-12-07",
+    "kind": "supadata_credits",
+    "used": 53,
+    "rows": 1
+   },
+   {
+    "day": "2026-12-07",
+    "kind": "stt_calls",
+    "used": 873,
+    "rows": 1
+   },
+   {
+    "day": "2026-12-07",
+    "kind": "news_calls",
+    "used": 52,
+    "rows": 1
+   },
+   {
+    "day": "2026-12-08",
+    "kind": "tts_chars",
+    "used": 221737,
+    "rows": 1
+   },
+   {
+    "day": "2026-12-08",
+    "kind": "tts_chars:*",
+    "used": 264203,
+    "rows": 37
+   },
+   {
+    "day": "2026-12-08",
+    "kind": "supadata_credits",
+    "used": 17,
+    "rows": 1
+   },
+   {
+    "day": "2026-12-08",
+    "kind": "stt_calls",
+    "used": 481,
+    "rows": 1
+   },
+   {
+    "day": "2026-12-08",
+    "kind": "news_calls",
+    "used": 214,
+    "rows": 1
+   },
+   {
+    "day": "2026-12-09",
+    "kind": "tts_chars",
+    "used": 255903,
+    "rows": 1
+   },
+   {
+    "day": "2026-12-09",
+    "kind": "tts_chars:*",
+    "used": 143585,
+    "rows": 65
+   },
+   {
+    "day": "2026-12-09",
+    "kind": "supadata_credits",
+    "used": 55,
+    "rows": 1
+   },
+   {
+    "day": "2026-12-09",
+    "kind": "stt_calls",
+    "used": 172,
+    "rows": 1
+   },
+   {
+    "day": "2026-12-09",
+    "kind": "news_calls",
+    "used": 207,
+    "rows": 1
+   }
+  ],
+  "lesson_rejections": [
+   {
+    "day": "2026-11-26",
+    "stage": "parse",
+    "n": 10
+   },
+   {
+    "day": "2026-11-26",
+    "stage": "rules",
+    "n": 7
+   },
+   {
+    "day": "2026-11-26",
+    "stage": "judge",
+    "n": 0
+   },
+   {
+    "day": "2026-11-27",
+    "stage": "parse",
+    "n": 7
+   },
+   {
+    "day": "2026-11-27",
+    "stage": "rules",
+    "n": 2
+   },
+   {
+    "day": "2026-11-27",
+    "stage": "judge",
+    "n": 3
+   },
+   {
+    "day": "2026-11-28",
+    "stage": "parse",
+    "n": 8
+   },
+   {
+    "day": "2026-11-28",
+    "stage": "rules",
+    "n": 1
+   },
+   {
+    "day": "2026-11-28",
+    "stage": "judge",
+    "n": 9
+   },
+   {
+    "day": "2026-11-29",
+    "stage": "parse",
+    "n": 6
+   },
+   {
+    "day": "2026-11-29",
+    "stage": "rules",
+    "n": 11
+   },
+   {
+    "day": "2026-11-29",
+    "stage": "judge",
+    "n": 11
+   },
+   {
+    "day": "2026-11-30",
+    "stage": "parse",
+    "n": 5
+   },
+   {
+    "day": "2026-11-30",
+    "stage": "rules",
+    "n": 1
+   },
+   {
+    "day": "2026-11-30",
+    "stage": "judge",
+    "n": 1
+   },
+   {
+    "day": "2026-12-01",
+    "stage": "parse",
+    "n": 11
+   },
+   {
+    "day": "2026-12-01",
+    "stage": "rules",
+    "n": 10
+   },
+   {
+    "day": "2026-12-01",
+    "stage": "judge",
+    "n": 10
+   },
+   {
+    "day": "2026-12-02",
+    "stage": "parse",
+    "n": 5
+   },
+   {
+    "day": "2026-12-02",
+    "stage": "rules",
+    "n": 9
+   },
+   {
+    "day": "2026-12-02",
+    "stage": "judge",
+    "n": 6
+   },
+   {
+    "day": "2026-12-03",
+    "stage": "parse",
+    "n": 3
+   },
+   {
+    "day": "2026-12-03",
+    "stage": "rules",
+    "n": 3
+   },
+   {
+    "day": "2026-12-03",
+    "stage": "judge",
+    "n": 5
+   },
+   {
+    "day": "2026-12-04",
+    "stage": "parse",
+    "n": 11
+   },
+   {
+    "day": "2026-12-04",
+    "stage": "rules",
+    "n": 7
+   },
+   {
+    "day": "2026-12-04",
+    "stage": "judge",
+    "n": 2
+   },
+   {
+    "day": "2026-12-05",
+    "stage": "parse",
+    "n": 9
+   },
+   {
+    "day": "2026-12-05",
+    "stage": "rules",
+    "n": 4
+   },
+   {
+    "day": "2026-12-05",
+    "stage": "judge",
+    "n": 0
+   },
+   {
+    "day": "2026-12-06",
+    "stage": "parse",
+    "n": 3
+   },
+   {
+    "day": "2026-12-06",
+    "stage": "rules",
+    "n": 10
+   },
+   {
+    "day": "2026-12-06",
+    "stage": "judge",
+    "n": 6
+   },
+   {
+    "day": "2026-12-07",
+    "stage": "parse",
+    "n": 10
+   },
+   {
+    "day": "2026-12-07",
+    "stage": "rules",
+    "n": 7
+   },
+   {
+    "day": "2026-12-07",
+    "stage": "judge",
+    "n": 11
+   },
+   {
+    "day": "2026-12-08",
+    "stage": "parse",
+    "n": 10
+   },
+   {
+    "day": "2026-12-08",
+    "stage": "rules",
+    "n": 11
+   },
+   {
+    "day": "2026-12-08",
+    "stage": "judge",
+    "n": 10
+   },
+   {
+    "day": "2026-12-09",
+    "stage": "parse",
+    "n": 9
+   },
+   {
+    "day": "2026-12-09",
+    "stage": "rules",
+    "n": 3
+   },
+   {
+    "day": "2026-12-09",
+    "stage": "judge",
+    "n": 6
+   }
+  ]
+ },
+ "content": {
+  "languages": [
+   {
+    "code": "es",
+    "display_name_en": "Spanish",
+    "enabled": true,
+    "feed_ready": true,
+    "lexicon_version": 3
+   },
+   {
+    "code": "fr",
+    "display_name_en": "French",
+    "enabled": true,
+    "feed_ready": true,
+    "lexicon_version": 4
+   },
+   {
+    "code": "ht",
+    "display_name_en": "Haitian Creole",
+    "enabled": true,
+    "feed_ready": false,
+    "lexicon_version": 1
+   },
+   {
+    "code": "sw",
+    "display_name_en": "Swahili",
+    "enabled": false,
+    "feed_ready": false,
+    "lexicon_version": null
+   }
+  ],
+  "videos": [
+   {
+    "language": "es",
+    "pool_status": "candidate",
+    "n": 2964,
+    "shorts": 19,
+    "native_transcript": 692,
+    "lexicon_profiled": 1393
+   },
+   {
+    "language": "es",
+    "pool_status": "ready",
+    "n": 1980,
+    "shorts": 72,
+    "native_transcript": 13,
+    "lexicon_profiled": 868
+   },
+   {
+    "language": "es",
+    "pool_status": "rejected",
+    "n": 2313,
+    "shorts": 574,
+    "native_transcript": 287,
+    "lexicon_profiled": 1445
+   },
+   {
+    "language": "es",
+    "pool_status": "retired",
+    "n": 713,
+    "shorts": 818,
+    "native_transcript": 111,
+    "lexicon_profiled": 337
+   },
+   {
+    "language": "fr",
+    "pool_status": "candidate",
+    "n": 468,
+    "shorts": 461,
+    "native_transcript": 22,
+    "lexicon_profiled": 514
+   },
+   {
+    "language": "fr",
+    "pool_status": "ready",
+    "n": 2092,
+    "shorts": 24,
+    "native_transcript": 1330,
+    "lexicon_profiled": 75
+   },
+   {
+    "language": "fr",
+    "pool_status": "rejected",
+    "n": 2006,
+    "shorts": 191,
+    "native_transcript": 1469,
+    "lexicon_profiled": 554
+   },
+   {
+    "language": "fr",
+    "pool_status": "retired",
+    "n": 2167,
+    "shorts": 818,
+    "native_transcript": 807,
+    "lexicon_profiled": 1266
+   },
+   {
+    "language": "ht",
+    "pool_status": "candidate",
+    "n": 764,
+    "shorts": 535,
+    "native_transcript": 1487,
+    "lexicon_profiled": 644
+   },
+   {
+    "language": "ht",
+    "pool_status": "ready",
+    "n": 2856,
+    "shorts": 525,
+    "native_transcript": 1275,
+    "lexicon_profiled": 52
+   },
+   {
+    "language": "ht",
+    "pool_status": "rejected",
+    "n": 101,
+    "shorts": 843,
+    "native_transcript": 374,
+    "lexicon_profiled": 1133
+   },
+   {
+    "language": "ht",
+    "pool_status": "retired",
+    "n": 322,
+    "shorts": 19,
+    "native_transcript": 260,
+    "lexicon_profiled": 1156
+   }
+  ],
+  "transcripts": [
+   {
+    "language": "es",
+    "transcript_status": "native",
+    "n": 1511
+   },
+   {
+    "language": "es",
+    "transcript_status": "auto",
+    "n": 1394
+   },
+   {
+    "language": "es",
+    "transcript_status": "none",
+    "n": 703
+   },
+   {
+    "language": "es",
+    "transcript_status": "?",
+    "n": 1761
+   },
+   {
+    "language": "fr",
+    "transcript_status": "native",
+    "n": 1495
+   },
+   {
+    "language": "fr",
+    "transcript_status": "auto",
+    "n": 526
+   },
+   {
+    "language": "fr",
+    "transcript_status": "none",
+    "n": 1619
+   },
+   {
+    "language": "fr",
+    "transcript_status": "?",
+    "n": 1480
+   },
+   {
+    "language": "ht",
+    "transcript_status": "native",
+    "n": 1840
+   },
+   {
+    "language": "ht",
+    "transcript_status": "auto",
+    "n": 1915
+   },
+   {
+    "language": "ht",
+    "transcript_status": "none",
+    "n": 187
+   },
+   {
+    "language": "ht",
+    "transcript_status": "?",
+    "n": 1487
+   }
+  ],
+  "captions": [
+   {
+    "lang": "es",
+    "source": "supadata",
+    "n": 1830
+   },
+   {
+    "lang": "fr",
+    "source": "supadata",
+    "n": 2620
+   },
+   {
+    "lang": "fr",
+    "source": "youtube",
+    "n": 140
+   },
+   {
+    "lang": "ht",
+    "source": "llm",
+    "n": 77
+   }
+  ],
+  "originals": [
+   {
+    "language": "es",
+    "kind": "news",
+    "n": 300,
+    "new_1d": 3,
+    "expired": 6
+   },
+   {
+    "language": "es",
+    "kind": "story",
+    "n": 237,
+    "new_1d": 6,
+    "expired": 22
+   },
+   {
+    "language": "es",
+    "kind": "discover",
+    "n": 357,
+    "new_1d": 6,
+    "expired": 15
+   },
+   {
+    "language": "fr",
+    "kind": "news",
+    "n": 43,
+    "new_1d": 5,
+    "expired": 0
+   },
+   {
+    "language": "fr",
+    "kind": "story",
+    "n": 237,
+    "new_1d": 10,
+    "expired": 36
+   },
+   {
+    "language": "fr",
+    "kind": "discover",
+    "n": 322,
+    "new_1d": 1,
+    "expired": 19
+   },
+   {
+    "language": "ht",
+    "kind": "news",
+    "n": 71,
+    "new_1d": 7,
+    "expired": 4
+   },
+   {
+    "language": "ht",
+    "kind": "story",
+    "n": 35,
+    "new_1d": 10,
+    "expired": 10
+   },
+   {
+    "language": "ht",
+    "kind": "discover",
+    "n": 377,
+    "new_1d": 2,
+    "expired": 12
+   }
+  ],
+  "level_versions": [
+   {
+    "language": "es",
+    "status": "ready",
+    "n": 185
+   },
+   {
+    "language": "es",
+    "status": "queued",
+    "n": 6
+   },
+   {
+    "language": "es",
+    "status": "failed",
+    "n": 611
+   },
+   {
+    "language": "fr",
+    "status": "ready",
+    "n": 246
+   },
+   {
+    "language": "fr",
+    "status": "queued",
+    "n": 725
+   },
+   {
+    "language": "fr",
+    "status": "failed",
+    "n": 729
+   }
+  ],
+  "lessons": [
+   {
+    "language": "es",
+    "type": "vocab",
+    "status": "live",
+    "n": 168
+   },
+   {
+    "language": "es",
+    "type": "vocab",
+    "status": "draft",
+    "n": 289
+   },
+   {
+    "language": "es",
+    "type": "listening",
+    "status": "live",
+    "n": 31
+   },
+   {
+    "language": "es",
+    "type": "listening",
+    "status": "draft",
+    "n": 145
+   },
+   {
+    "language": "fr",
+    "type": "vocab",
+    "status": "live",
+    "n": 269
+   },
+   {
+    "language": "fr",
+    "type": "vocab",
+    "status": "draft",
+    "n": 294
+   },
+   {
+    "language": "fr",
+    "type": "listening",
+    "status": "live",
+    "n": 139
+   },
+   {
+    "language": "fr",
+    "type": "listening",
+    "status": "draft",
+    "n": 6
+   }
+  ],
+  "lexicon": [
+   {
+    "language": "es",
+    "lemmas": 12040,
+    "version": 3
+   },
+   {
+    "language": "fr",
+    "lemmas": 15022,
+    "version": 4
+   },
+   {
+    "language": "ht",
+    "lemmas": 2310,
+    "version": 1
+   }
+  ],
+  "official_items": [
+   {
+    "language": "fr",
+    "status": "live",
+    "n": 12
+   },
+   {
+    "language": "fr",
+    "status": "draft",
+    "n": 4
+   },
+   {
+    "language": "ht",
+    "status": "live",
+    "n": 3
+   }
+  ]
+ },
+ "jobs": {
+  "hours": 24,
+  "ingest_jobs": [
+   {
+    "job": "enrich",
+    "runs": 24,
+    "ok": 22,
+    "partial": 2,
+    "failed": 0,
+    "stuck": 0,
+    "last_started_at": "2026-12-09T11:30:00.000+00:00",
+    "last_status": "ok",
+    "last_stats": {
+     "videos": 40
+    }
+   },
+   {
+    "job": "ingest",
+    "runs": 24,
+    "ok": 20,
+    "partial": 1,
+    "failed": 2,
+    "stuck": 1,
+    "last_started_at": "2026-12-09T11:00:00.000+00:00",
+    "last_status": "error",
+    "last_stats": {
+     "error": "quota"
+    }
+   },
+   {
+    "job": "news",
+    "runs": 6,
+    "ok": 5,
+    "partial": 0,
+    "failed": 0,
+    "stuck": 1,
+    "last_started_at": "2026-12-09T10:00:00.000+00:00",
+    "last_status": null,
+    "last_stats": null
+   },
+   {
+    "job": "level_versions",
+    "runs": 12,
+    "ok": 12,
+    "partial": 0,
+    "failed": 0,
+    "stuck": 0,
+    "last_started_at": "2026-12-09T11:48:00.000+00:00",
+    "last_status": "ok",
+    "last_stats": {}
+   }
+  ],
+  "recent_runs": [
+   {
+    "id": 90812,
+    "job": "ingest",
+    "language": "fr",
+    "started_at": "2026-12-09T11:00:00.000+00:00",
+    "finished_at": "2026-12-09T11:03:00.000+00:00",
+    "status": "error",
+    "stuck": false,
+    "stats": {
+     "error": "YouTube quota exceeded",
+     "channels": 12,
+     "fetched": 0
+    }
+   },
+   {
+    "id": 90790,
+    "job": "news",
+    "language": "es",
+    "started_at": "2026-12-09T10:00:00.000+00:00",
+    "finished_at": null,
+    "status": null,
+    "stuck": true,
+    "stats": null
+   },
+   {
+    "id": 90777,
+    "job": "enrich",
+    "language": "ht",
+    "started_at": "2026-12-09T07:00:00.000+00:00",
+    "finished_at": "2026-12-09T07:06:00.000+00:00",
+    "status": "partial",
+    "stuck": false,
+    "stats": {
+     "transcripts": 4,
+     "skipped": 11,
+     "reason": "supadata daily cap"
+    }
+   }
+  ],
+  "cron": [
+   {
+    "jobname": "ingest-hourly",
+    "schedule": "5 * * * *",
+    "runs": 24,
+    "succeeded": 23,
+    "failed": 1,
+    "last_run_at": "2026-12-09T11:06:00.000+00:00",
+    "last_status": "succeeded"
+   },
+   {
+    "jobname": "enrich-hourly",
+    "schedule": "20 * * * *",
+    "runs": 24,
+    "succeeded": 24,
+    "failed": 0,
+    "last_run_at": "2026-12-09T11:24:00.000+00:00",
+    "last_status": "succeeded"
+   },
+   {
+    "jobname": "news-6h",
+    "schedule": "0 */6 * * *",
+    "runs": 4,
+    "succeeded": 3,
+    "failed": 1,
+    "last_run_at": "2026-12-09T10:00:00.000+00:00",
+    "last_status": "failed"
+   }
+  ],
+  "net": {
+   "total": 1203,
+   "non_2xx": 17,
+   "by_status": {
+    "200": 1186,
+    "500": 9,
+    "504": 6,
+    "none": 2
+   }
+  }
+ },
+ "config": {
+  "switches": [
+   {
+    "key": "captions_overlay",
+    "value": true,
+    "description": "Kill switch: Okiri subtitles drawn over feed videos.",
+    "updated_at": "2026-12-08T09:12:44.123456+00:00"
+   },
+   {
+    "key": "features",
+    "value": {
+     "new_paywall": false,
+     "story_mode": true
+    },
+    "description": "New-feature flags: {\"flag_name\": true|false}.",
+    "updated_at": "2026-12-08T09:12:44.123456+00:00"
+   },
+   {
+    "key": "kiri_chat",
+    "value": true,
+    "description": "Kill switch: Kiri and AI chat (Converse, Talk and Text scenes). false hides them.",
+    "updated_at": "2026-12-08T09:12:44.123456+00:00"
+   },
+   {
+    "key": "news",
+    "value": true,
+    "description": "Kill switch: tailored news cards in the feed (stories and discover stay).",
+    "updated_at": "2026-12-08T09:12:44.123456+00:00"
+   },
+   {
+    "key": "player_identity",
+    "value": "honest",
+    "description": "YouTube player identity: \"honest\" (the app's bundle-ID origin) or \"legacy_origin\" (rollback; ignored in store mode).",
+    "updated_at": "2026-12-08T09:12:44.123456+00:00"
+   },
+   {
+    "key": "reverse_videos",
+    "value": false,
+    "description": "Kill switch: reverse videos (native audio, AI target subtitles).",
+    "updated_at": "2026-12-09T07:01:02.5+00:00"
+   },
+   {
+    "key": "smart_search",
+    "value": true,
+    "description": "Kill switch: smart search (the search icon on For you). false hides it.",
+    "updated_at": "2026-12-08T09:12:44.123456+00:00"
+   },
+   {
+    "key": "speech",
+    "value": true,
+    "description": "Kill switch: speech (Speak, Say it, speak prompts, Talk scenes). false hides them.",
+    "updated_at": "2026-12-08T09:12:44.123456+00:00"
+   },
+   {
+    "key": "store_mode",
+    "value": false,
+    "description": "YouTube store mode (docs/youtube-quota-application.md): unobstructed player, YouTube captions, no Supadata captions for YouTube videos.",
+    "updated_at": "2026-12-08T09:12:44.123456+00:00"
+   }
+  ],
+  "audit": [
+   {
+    "id": 2,
+    "at": "2026-12-09T07:00:00.000+00:00",
+    "action": "remote_config.set",
+    "target": "reverse_videos",
+    "old_value": true,
+    "new_value": false,
+    "reason": "Subtitles drifting on <b>long</b> clips",
+    "aal": "aal2",
+    "by_me": true
+   },
+   {
+    "id": 1,
+    "at": "2026-12-08T06:00:00.000+00:00",
+    "action": "remote_config.set",
+    "target": "features",
+    "old_value": {
+     "story_mode": false
+    },
+    "new_value": {
+     "story_mode": true,
+     "new_paywall": false
+    },
+    "reason": "Beta cohort",
+    "aal": "aal2",
+    "by_me": false
+   }
+  ]
+ },
+ "logs_connected": {
+  "connected": true,
+  "functions": [
+   {
+    "name": "llm-proxy",
+    "total": 9120,
+    "errors": 14,
+    "by_status": {
+     "500": 9,
+     "502": 5
+    },
+    "last_error_at": "2026-12-09T11:36:00.000+00:00",
+    "samples": [
+     {
+      "at": "2026-12-09T11:36:00.000+00:00",
+      "status": 502,
+      "message": "upstream timeout after 45000 ms"
+     },
+     {
+      "at": "2026-12-09T09:00:00.000+00:00",
+      "status": 500,
+      "message": "<script>alert(1)</script> must render as text"
+     }
+    ]
+   },
+   {
+    "name": "feed",
+    "total": 30211,
+    "errors": 0,
+    "by_status": {},
+    "last_error_at": null,
+    "samples": []
+   },
+   {
+    "name": "captions",
+    "total": 4410,
+    "errors": 3,
+    "by_status": {
+     "503": 3
+    },
+    "last_error_at": "2026-12-09T06:00:00.000+00:00",
+    "samples": [
+     {
+      "at": "2026-12-09T06:00:00.000+00:00",
+      "status": 503,
+      "message": "supadata daily cap reached"
+     }
+    ]
+   }
+  ]
+ },
+ "logs_disconnected": {
+  "connected": false,
+  "reason": "HQ_MANAGEMENT_TOKEN is not set (owner: add a Supabase management token as a function secret)."
+ }
+}

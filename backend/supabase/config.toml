@@ -202,3 +202,7 @@ verify_jwt = false
 
 [functions.health_smoke]
 verify_jwt = false
+
+# Okiri HQ (docs/okiri-hq.md): hq-logs verifies the owner's aal2 session and hq_admins row in the handler.
+[functions.hq-logs]
+verify_jwt = false

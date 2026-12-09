@@ -35,6 +35,37 @@ export const DOC_PAGES = [
 
 export const ROUTES = ["/", ...DOC_PAGES.map((p) => p.route)];
 
+/** Okiri HQ, the owner dashboard (web/hq/): copied as-is to /hq/, never in the sitemap, disallowed in robots.txt,
+ *  and served with its own strict CSP (web/hq/README.md). Its tests, fixtures and READMEs are not published. */
+export const HQ_DIR = path.join(WEB_DIR, "hq");
+const HQ_UNPUBLISHED = (entry) => (entry.isDirectory() && entry.name === "test") || (entry.isFile() && entry.name === "README.md");
+
+/** The /hq/* CSP: scripts and styles from the site only, and connections only to the Supabase project in
+ *  web/hq/config.js (read from that file, so the URL lives in one place). */
+export function hqCsp(configFile = path.join(HQ_DIR, "config.js")) {
+  const m = fs.readFileSync(configFile, "utf8").match(/SUPABASE_URL:\s*"(https:\/\/[a-z0-9.-]+)\/?"/i);
+  if (!m) throw new Error(`${path.relative(REPO_DIR, configFile)}: SUPABASE_URL: "https://<ref>.supabase.co" not found`);
+  const origin = new URL(m[1]).origin;
+  return `default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src ${origin}; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`;
+}
+
+/** Cloudflare Pages rules for /hq/*: detach the site-wide values ("! Name") and set HQ's own. */
+export function hqHeaderBlock() {
+  return [
+    "/hq/*",
+    "  ! Content-Security-Policy",
+    "  ! X-Frame-Options",
+    "  ! Referrer-Policy",
+    "  ! Cache-Control",
+    "  ! X-Robots-Tag",
+    `  Content-Security-Policy: ${hqCsp()}`,
+    "  X-Frame-Options: DENY",
+    "  Referrer-Policy: no-referrer",
+    "  Cache-Control: no-store",
+    "  X-Robots-Tag: noindex, nofollow",
+  ];
+}
+
 const PLACEHOLDER = /\{\{([A-Z0-9_]+)\}\}/g;
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -57,11 +88,12 @@ function writeFile(file, content) {
   fs.writeFileSync(file, content);
 }
 
-function copyDir(from, to) {
+function copyDir(from, to, skip = () => false) {
   for (const entry of fs.readdirSync(from, { withFileTypes: true })) {
     const a = path.join(from, entry.name);
     const b = path.join(to, entry.name);
-    if (entry.isDirectory()) copyDir(a, b);
+    if (skip(entry)) continue;
+    if (entry.isDirectory()) copyDir(a, b, skip);
     else { fs.mkdirSync(to, { recursive: true }); fs.copyFileSync(a, b); }
   }
 }
@@ -386,11 +418,15 @@ export function build({ draft = false, landing = false, out, company, include = 
     fs.mkdirSync(path.join(out, "static"), { recursive: true });
     fs.copyFileSync(path.join(WEB_DIR, "static", f), path.join(out, "static", f));
   }
+  if (fs.existsSync(HQ_DIR)) {
+    fs.rmSync(path.join(out, "hq"), { recursive: true, force: true });
+    copyDir(HQ_DIR, path.join(out, "hq"), HQ_UNPUBLISHED);
+  }
 
   const site = values.site_url;
   writeFile(path.join(out, "robots.txt"), draft
-    ? "User-agent: *\nDisallow: /\n"
-    : `User-agent: *\nAllow: /\n\nSitemap: ${site}/sitemap.xml\n${extraSitemap ? `Sitemap: ${site}/${extraSitemap}\n` : ""}`);
+    ? "User-agent: *\nDisallow: /\nDisallow: /hq/\n"
+    : `User-agent: *\nAllow: /\nDisallow: /hq/\n\nSitemap: ${site}/sitemap.xml\n${extraSitemap ? `Sitemap: ${site}/${extraSitemap}\n` : ""}`);
   writeFile(path.join(out, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${
     (landing ? ["/"] : ROUTES).map((r) => `  <url><loc>${esc(site + r)}</loc></url>`).join("\n")}\n</urlset>\n`);
 
@@ -411,6 +447,7 @@ export function build({ draft = false, landing = false, out, company, include = 
     "/static/*",
     "  Cache-Control: public, max-age=86400",
     ...(include ? ours.flatMap((r) => [r, "  X-Frame-Options: DENY", `  Content-Security-Policy: ${csp}`]) : []),
+    ...hqHeaderBlock(),
   ].join("\n") + "\n";
   // Keep the merged site's own rules except its catch-all (ours replaces it).
   const keptIncluded = includedHeaders.split(/\n(?=\S)/).filter((block) => block.trim() && !block.startsWith("/*\n") && block.trim() !== "/*").join("\n");

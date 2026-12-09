@@ -2196,3 +2196,32 @@ export const RELIABILITY_CONFIG = {
   /** Optional owner alert webhook (any URL that accepts a JSON POST, e.g. a Slack or email relay). Secret name. */
   alertWebhookSecret: "OPS_ALERT_WEBHOOK_URL",
 };
+
+// MARK: - Okiri HQ: Edge Function error logs (the `hq-logs` function, _shared/hq_logs.ts; docs/okiri-hq.md).
+// Edit only inside this block.
+
+export const HQ_LOGS_CONFIG = {
+  /** The look-back window in hours: the `hours` query parameter is clamped to [min, max]; missing or bad = default. */
+  hours: { min: 1, default: 24, max: 168 },
+  /** The Management API is asked in windows of at most this many hours (its logs endpoint caps one query's range). */
+  chunkHours: 24,
+  /** The Supabase Management API base URL (logs: /v1/projects/{ref}/analytics/endpoints/logs.all). */
+  managementApiBase: "https://api.supabase.com",
+  /** Secrets read by name: the owner's personal access token, and an optional project ref (else from SUPABASE_URL). */
+  tokenSecret: "HQ_MANAGEMENT_TOKEN",
+  projectRefSecret: "HQ_PROJECT_REF",
+  /** "1" also allows http://localhost:<port> as a CORS origin (local development of the HQ page only). */
+  allowLocalhostSecret: "HQ_ALLOW_LOCALHOST",
+  /** The HQ page's origin, the only browser origin allowed in production. */
+  allowedOrigin: "https://okiri.app",
+  /** Row caps of the aggregated per-function/status query and of the error-message query (per window). */
+  countRowLimit: 1_000,
+  sampleRowLimit: 300,
+  /** Error messages returned per function, and their length after redaction. */
+  samplesPerFunction: 3,
+  sampleChars: 200,
+  /** Characters of an upstream error body echoed back (redacted) when the Management API fails. */
+  upstreamDetailChars: 200,
+  /** Milliseconds one Management API request may take. */
+  upstreamTimeoutMs: 10_000,
+} as const;

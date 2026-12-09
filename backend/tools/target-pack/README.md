@@ -38,6 +38,14 @@ Place the reviewed export at `backend/supabase/functions/_shared/active_target_p
 
 The schema-1 example is in [fixtures/eo-v1/manifest.json](fixtures/eo-v1/manifest.json). Its `assets` table binds a media type and relative file path to a SHA-256 digest. Its source records bind origin provider and ID to rights evidence. Playable items bind review evidence and assets to an item revision. Nested references join media to cues, senses and concepts, probes to prompts and concepts and speaking routes to prompts. Starter, placement, speaking and feed capability declarations carry the referenced data each path uses.
 
+### Current placement eligibility
+
+Capture `{ target, variety, contentVersion }` from the installed Foundation file when a quiz opens. At grading, call `packedPlacementDecision` against the latest authoritative registry before writing learner credit. Its version-1 response carries the exact pack reference and an eligibility decision. A denial reports `invalid_pack_ref`, `inactive_target`, `variety_mismatch`, `revision_mismatch`, `synthetic_pack`, or `placement_unavailable`.
+
+The exact active revision must carry a placement declaration, probe and concept references, and ready placement evidence. Older schema-1 exports still serve feed and starter consumers. Placement stays unavailable when the required evidence is absent. Synthetic packs fail the production decision even if a fixture declares readiness. The isolated quiz replay supplies simulated authority in its own process.
+
+Use the current activated export at the grading boundary. An installed copy identifies the historical content and may survive a withdrawal. Refresh the deployed registry on activation and withdrawal, and withhold pack grading whenever the current activation is unavailable. The decision qualifies the pack only. The grading consumer still checks the learner's authority and quiz identity.
+
 ## Isolated verification
 
 ```sh

@@ -26,6 +26,13 @@ from pathlib import Path
 directory = Path(sys.argv[1])
 path = directory / "manifest.json"
 original = json.loads(path.read_text())
+original["target"]["admission"] = {
+    "capabilities": [],
+    "surfaces": {"placement": {
+        "status": "ready", "reason": "Synthetic placement replay",
+        "evidence": "fixture:placement-probe",
+    }},
+}
 example = {
     "fr": "Saluton, cafe\u0301",
     "en": "Synthetic example",
@@ -104,6 +111,7 @@ if pack export "$store" "$registry" 2>"$work/error"; then
 fi
 rg -F SYNTHETIC_EXPORT "$work/error"
 pack export "$store" "$registry" --allow-synthetic
+cp "$registry" "$work/placement-active-v1.json"
 node --experimental-strip-types --no-warnings "$tool/replay.mjs" "$work/edge" active
 python3 -B ios/tools/content-staging/import_foundation_pack.py \
   "$registry" eo standard "$work" --allow-synthetic > "$work/foundation-report.json"
@@ -131,7 +139,9 @@ assert profile == next(row for row in registry["targetProfiles"] if row["code"] 
 assert profile["code"] == "eo" and profile["provenance"] == "synthetic"
 assert profile["packVersion"] == "1" and profile["textLanguageTag"] == "eo"
 assert profile["rightToLeft"] is False and "analyzerID" not in profile
-assert profile["capabilities"] == [] and profile["surfaces"] == {}
+assert profile["capabilities"] == [] and profile["surfaces"] == {
+    "placement": {"status": "ready", "reason": "Synthetic placement replay"},
+}
 print("Admission profile preserves identity and leaves unmeasured readiness to the consumer")
 PY
 pack registration-sql "$store" "$work/registration.sql" --allow-synthetic
@@ -184,10 +194,15 @@ from pathlib import Path
 path = Path(sys.argv[1])
 manifest = json.loads(path.read_text())
 manifest["contentVersion"] = 2
+manifest["target"]["capabilities"]["placement"] = False
+manifest["target"]["admission"]["surfaces"]["placement"] = {
+    "status": "blocked", "reason": "Fixture placement disabled", "evidence": "fixture:placement-disable",
+}
 path.write_text(json.dumps(manifest))
 PY
 pack stage "$store" "$work/mutated"
 pack activate "$store" eo 2
+pack export "$store" "$work/placement-active-v2.json" --allow-synthetic
 pack rollback "$store" eo 1
 pack activate "$store" eo 2
 
@@ -199,6 +214,7 @@ from pathlib import Path
 
 manifest = json.loads(Path(sys.argv[1]).read_text())
 manifest["contentVersion"] = 3
+manifest["target"]["capabilities"]["placement"] = False
 Path(sys.argv[2]).write_text(json.dumps(manifest))
 PY
 pack stage "$store" "$work/withdrawn"
@@ -208,7 +224,9 @@ if pack rollback "$store" eo 1 2>"$work/error"; then
 fi
 rg -F WITHDRAWN_ITEM "$work/error"
 pack export "$store" "$registry" --allow-synthetic
+cp "$registry" "$work/placement-withdrawn.json"
 node --experimental-strip-types --no-warnings "$tool/replay.mjs" "$work/edge" withdrawn
+node --experimental-strip-types --no-warnings "$tool/placement_replay.mjs" "$work"
 
 python3 - "$store" "$registry" <<'PY'
 import json

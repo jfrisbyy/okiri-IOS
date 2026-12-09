@@ -5,12 +5,16 @@ import type { CefrBand, LanguageConfig } from "./config.ts";
 import active from "./active_target_packs.json" with { type: "json" };
 
 interface ActiveTargetPack {
+  schemaVersion: number;
+  contentVersion: number;
+  synthetic: boolean;
   target: {
     code: string;
     variety: string;
     registration: Omit<LanguageConfig, "code" | "allowedVarieties">;
-    capabilities: { feed: boolean; lessonStarter: boolean };
-    refs: { conceptIds: string[] };
+    capabilities: { feed: boolean; lessonStarter: boolean; placement?: boolean };
+    refs: { conceptIds: string[]; probeIds?: string[] };
+    admission?: { surfaces?: { placement?: { status: string; evidence: string } } };
   };
   concepts: { id: string; level: CefrBand }[];
 }
@@ -65,4 +69,55 @@ export function packedStarterConcepts(language: string): ActiveTargetPack["conce
   if (!pack.target.capabilities.lessonStarter) return null;
   const ids = new Set(pack.target.refs.conceptIds);
   return pack.concepts.filter(({ id }) => ids.has(id)).map(({ id, level }) => ({ id, level }));
+}
+
+/** Capture this pack identity from the installed Foundation file when a quiz opens. */
+export interface PlacementPackRef {
+  target: string;
+  variety: string;
+  contentVersion: number;
+}
+
+type PlacementPackDenial = "inactive_target" | "variety_mismatch" | "revision_mismatch" | "synthetic_pack" | "placement_unavailable";
+
+export type PlacementPackDecision =
+  & { v: 1 }
+  & (
+    | { eligible: true; pack: PlacementPackRef }
+    | { eligible: false; pack: PlacementPackRef; reason: PlacementPackDenial }
+    | { eligible: false; pack: null; reason: "invalid_pack_ref" }
+  );
+
+/** Sample the authority's active export at grading time, before committing learner credit. */
+export function packedPlacementDecision(pack: PlacementPackRef | null | undefined): PlacementPackDecision {
+  if (
+    !pack || typeof pack.target !== "string" || typeof pack.variety !== "string" ||
+    !/^[a-z]{2,3}$/.test(pack.target) || !/^[a-z0-9][a-z0-9_-]{0,63}$/.test(pack.variety) ||
+    !Number.isSafeInteger(pack.contentVersion) || pack.contentVersion < 1
+  ) {
+    return { v: 1, eligible: false, pack: null, reason: "invalid_pack_ref" };
+  }
+
+  const identity = { v: 1 as const, pack: { ...pack } };
+  const deny = (reason: PlacementPackDenial): PlacementPackDecision => ({
+    ...identity,
+    eligible: false,
+    reason,
+  });
+
+  const activePack = byCode.get(pack.target);
+  if (active.schemaVersion !== 1 || activePack?.schemaVersion !== 1) return deny("inactive_target");
+  if (activePack.target.variety !== pack.variety) return deny("variety_mismatch");
+  if (activePack.contentVersion !== pack.contentVersion) return deny("revision_mismatch");
+  if (activePack.synthetic !== false) return deny("synthetic_pack");
+
+  const { capabilities, refs, admission } = activePack.target;
+  const placement = admission?.surfaces?.placement;
+  if (
+    capabilities?.placement !== true || !refs?.probeIds?.length || !refs?.conceptIds?.length ||
+    placement?.status !== "ready" || typeof placement.evidence !== "string" || !placement.evidence.trim()
+  ) {
+    return deny("placement_unavailable");
+  }
+  return { ...identity, eligible: true };
 }

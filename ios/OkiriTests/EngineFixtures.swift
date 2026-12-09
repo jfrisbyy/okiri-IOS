@@ -29,7 +29,7 @@ enum EngineFixtures {
     /// the active learner activation, so a feed model built for another language reads and
     /// writes nothing; tests that loop over `testRuns` must select the language first.
     static func store(selecting language: TargetLanguageConfig, now: Date = now) -> AppStore {
-        let s = AppStore(persistence: nil, languageRegistry: TargetLanguageConfig.testRuns)
+        let s = AppStore(persistence: nil, languageRegistry: TargetLanguageConfig.testRuns, allowsSyntheticLanguages: true)
         let switched = s.switchTargetLanguage(to: language.code, now: now)
         precondition(switched, "the test registry offers \(language.code)")
         s.probeContent = syntheticProbes

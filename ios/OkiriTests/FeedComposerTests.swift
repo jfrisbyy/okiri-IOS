@@ -404,7 +404,7 @@ struct FeedRecomposeTests {
         let now = EngineFixtures.now
         let dayTwo = now.addingTimeInterval(EngineFixtures.day)
         let spanish = TargetLanguageConfig.synthetic("es")
-        let store = AppStore(persistence: nil, languageRegistry: [.french, spanish])
+        let store = AppStore(persistence: nil, languageRegistry: [.french, spanish], allowsSyntheticLanguages: true)
         let conceptID = "present-er-verbs"
         store.foundationContent = EngineFixtures.syntheticContent(for: [conceptID], itemsEach: 6)
         store.gaps = store.foundationContent(now)

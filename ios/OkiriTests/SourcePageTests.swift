@@ -518,7 +518,7 @@ struct SourcePageTests {
     }
 
     @Test func sourcePageTasteAndFollowStayInTheQualifiedActivation() async throws {
-        let store = AppStore(persistence: nil, languageRegistry: languages)
+        let store = AppStore(persistence: nil, languageRegistry: languages, allowsSyntheticLanguages: true)
         let card = clipCard(channelId: channel)
         let model = FeedModel(store: store, sources: FeedSources(
             fetch: { _ in FeedSourceBatch(items: [card]) }, transcript: { _ in .noCaptions }

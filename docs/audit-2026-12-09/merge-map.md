@@ -21,7 +21,7 @@ My recommendation:
 
 No migration-number clash reaches production: production is at 0035. One duplicate **does** exist between branches. `0058_native_classroom_directory.sql` (native-ui, live-class-projector) and `0059_native_classroom_directory.sql` (classroom-social) are byte-identical. Git folds them into 0059 as a rename, but two pg-check scripts still reference 0058.
 
-The scan found no duplicate Swift types and no conflicting Tuning or config values. The edge-function registries (`config.toml`, the one-line `deno.json` check task, `engine-files.txt`) conflict on almost every merge but are always a union. The backend and iOS test results on the hub candidate are in §2: the subagent running them had not reported when this was written.
+The scan found no duplicate Swift types and no conflicting Tuning or config values. The edge-function registries (`config.toml`, the one-line `deno.json` check task, `engine-files.txt`) conflict on almost every merge but are always a union. The hub candidate passes all backend tests when run without type-checking: 804 passed. The type-check errors it does have also appear on main and come from the Deno version. It has 8 iOS test failures, all timed-out waits in new tests that pass when run alone. It also has 4 Foundation-lint violations and 3 fixtures missing from the backend copy, all small fixes.
 
 ## 2. Items
 
@@ -197,7 +197,32 @@ These verdicts cover merge mechanics only. Code-quality verdicts come from the c
 | website-redesign | merge-ready (mechanically) | `web/` only, 5 files, clean on top of main's `0abc9c2` | – |
 | claude/okiri-ios-handoff-f2gnkx | merge-ready | 2 doc commits (deploy record, audit brief) | – |
 
-**Hub tests.** The subagent running the backend `deno task test`, the iOS linuxbuild harness and the lints on `tHUBr` and on origin/main had not reported when this was written. Neither deno nor the Swift toolchain is preinstalled in the container. **Not verified here.** See the `main-and-production` and `codex-school-0912` reports for test runs on the individual branches.
+**Hub tests.** Run on `tHUBr` @ 039a983 and on origin/main a3355e0, with Deno 2.9.9 installed from npm and the `swift:6.2-noble` Docker image.
+
+| Check | Hub (`tHUBr`) | origin/main |
+|---|---|---|
+| `deno task test` / `deno task check` | FAIL: type check, 2 errors | FAIL: type check, 3 errors |
+| `deno test --no-check` | **804 passed, 0 failed** | 652 passed, 0 failed |
+| Node shim `run.mjs` | 803 passed, 0 failed | 652 passed, 0 failed |
+| Node shim `smoke.mjs` | 35 ok, 1 FAIL | 35 ok, 1 FAIL (same test) |
+| iOS `run.sh` | 1802 tests, **8 failed** in the full run; all pass when run alone | 1622 passed |
+| `foundation_lint.py` | **FAIL: 4 files** | clean |
+| `import_lint.py`, `language_lint.py`, `privacy_manifest_lint.py` | clean | clean |
+| `sync_feed_fixtures.py --check` | **FAIL: 3 fixtures** | clean |
+
+- **The type-check failure is not caused by the merge.** The same errors appear on main: TS2769 at `_shared/apple_auth.ts:81` and TS2345 at `tests/apple_auth_test.ts:76`, from the TypeScript 6 that ships in this Deno. The `smoke.mjs` failure (`ingest: allowance net of today's ledger`) is also on main.
+- **iOS failures look like timing problems.** The 8 failures are timed-out waits in tests that main doesn't have:
+  - `SmartSearchTests.swift`: 4 tests, including `rapidSearchAcrossTargetsRejectsLateResultsAndPriorActions`.
+  - `SpeakJournalTests`: 2 tests, at line 432.
+  - `SpeakHintSchedulerTests`: 2 tests, at line 148.
+
+  Run on their own, those three suites gave 26 of 26 passing in 1.3 s. They still need tolerant waits before landing, because they fail in a normal full run.
+- **Two problems the merge introduces:**
+  - **Foundation lint:** `NativeClassroomReview.swift`, `NativeClassroomSocialActions.swift`, `NativeClassroomComposer.swift` and `NativeClassroomStaffVerification.swift` (in `ios/Okiri/Views/`, from classroom-social commit `3de708c`) are missing `import Foundation`.
+  - **Fixture sync:** `discovery_matrix_v1.json`, `typed_catalogue_v1.json` (`a7a8eeb`) and `source-text-span-v1.json` (`9d8c9af`) exist in `ios/OkiriTests/Fixtures/` but not in `backend/supabase/functions/tests/fixtures`.
+
+  Both are fixes of about 15 minutes each, and belong in R2.
+- **Not covered:** iOS views, audio and sign-in code, which the Linux test run doesn't compile.
 
 ## 3. Launch blockers (merge-related, most severe first)
 
@@ -223,7 +248,7 @@ Integrators can work in parallel: **4 in phase 1** (separate branches, no shared
 |---|---|---|---|---|---|
 | R0 | Integration branch and tooling | Create `integration/2026-12-10` from main. Add a `.gitattributes`-free union helper for `engine-files.txt` (de-duplicate by path), `deno.json` check line and `config.toml` sections. Re-run the overlap scripts. | 1 | – | `ios/tools/linuxbuild/engine-files.txt`, `backend/supabase/{config.toml,functions/deno.json}` |
 | R1 | **Batch 0: independents** | Merge s09, s00, website-redesign and handoff. Zero conflicts (verified). | 0.5 | R0 | `backend/**` (kids), `.github/`, `web/`, `docs/` |
-| R2 | **Batch 1: hub** (integrator A) | Merge native-ui → live-class-projector → classroom-social. Resolve the 4 union conflicts as in `tHUBr`. Fix the 0058→0059 references in the 2 pg-check scripts and the doc. Run deno tests, the linuxbuild harness, the lints and the pg-checks. | 3 | R1 | `ios/Okiri/Views/AppHomeView.swift`, `backend/tools/pg-check/*`, `docs/live-class-verification.md` |
+| R2 | **Batch 1: hub** (integrator A) | Merge native-ui → live-class-projector → classroom-social. Resolve the 4 union conflicts as in `tHUBr`. Fix the 0058→0059 references in the 2 pg-check scripts and the doc. Add `import Foundation` to the 4 `NativeClassroom*` views, copy the 3 fixtures to the backend fixtures directory, and make the 8 timing-sensitive tests (SmartSearch, SpeakJournal, SpeakHintScheduler) wait longer. Run deno tests, the linuxbuild harness, the lints and the pg-checks. | 4 | R1 | `ios/Okiri/Views/AppHomeView.swift`, `backend/tools/pg-check/*`, `docs/live-class-verification.md` |
 | R3 | Phase 1 (parallel, integrator B): s02 line | On a side branch, merge beginner-feed + adaptive-material + learning-loop (1 conflict, FeedModel). Squash. Then merge or rebase onto R2: 17 files, 112 hunks. Keep the hub's Speak journal / evidence (the s04 lineage) and port learning-loop deltas onto it. | 7 | R2 for the second half | FeedModel, FeedView, FeedSourceService, FollowSync, AppStore, Gloss, CaptureBuilder, Speak* |
 | R4 | Phase 1 (parallel, integrator C): s05 line | Combine script-teaching + script-language-runtime (1 conflict, AppStore). Squash. Onto the hub: 16 files, 73 hunks. Reconcile `_shared/target_pack.ts` / `starter_transforms.ts` / `captions.ts` / `lessons/index.ts` / `manifest.py` with the hub's s06 design, and the config.ts `TargetAdmissionProfile` removal. | 6 | R2 | MediaSupport, WatchPlayerView, ContentScreens, `backend/supabase/functions/_shared/*`, `backend/tools/target-pack/` |
 | R5 | Phase 1 (parallel, integrator D): salvage pack | Onto the hub: cherry-pick `5a8795b` (content-intake), `95bcbe0` (continuous-placement: 3 files / 6 hunks), the hub-missing files of `c53675d` (voice-provider, if D5 = yes), path-checkout of s08's family backend, pg-checks, privacy block and doc (add `[functions.family]` and the deno entry), and the s06 lost test. | 5 | R2 | `backend/tools/content-intake/`, `ios/Okiri/Services/ContinuousPlacement*`, `ios/Okiri/Services/{Deepgram*,VoiceProxy*,TalkScopedProxy,FrenchVoiceCaptureBindings}.swift`, `backend/supabase/functions/{family,_shared/family_*}`, `backend/tools/{family-local-check,pg-check}` |
@@ -232,6 +257,6 @@ Integrators can work in parallel: **4 in phase 1** (separate branches, no shared
 | R8 | Ordered prod deploy plan | Migrations 0036 → 0068 in name order, then the 12 new functions; remove `tmp_lexicon_load`. Owner-approved; not part of this audit. | 1 (plan) | R6 | `docs/deploy-*.md` |
 | R9 | Retire branches | After R6 is on main, mark the 8 superseded branches (s01, s03, s04, s07, s10, s11, s12, school-services) as superseded in `docs/session-state.md`. Don't delete them until the owner agrees. | 0.25 | R6 | docs |
 
-Total is about 29 h of agent work. Wall-clock is about 12–14 h: R0–R2 (about 4.5 h) are serial, then R3, R4 and R5 run in parallel (about 7 h), then R6 (about 3 h).
+Total is about 30 h of agent work. Wall-clock is about 12–14 h: R0–R2 (about 4.5 h) are serial, then R3, R4 and R5 run in parallel (about 7 h), then R6 (about 3 h).
 
 **Reproduce.** Scratch scripts are in this session's scratchpad: `seq.sh` (sequential trials), `pairwise.txt`, `files/` (per-branch file lists), `migs.txt` and `dup/`. The commands are plain `git merge --no-commit --no-ff` from origin/main in a detached worktree. `tHUBr`, `tHUB`, `tL2`, `tL5`, `tLV` and `tLS` are local-only trial refs and were not pushed.

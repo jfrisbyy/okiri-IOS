@@ -12,6 +12,11 @@ rejected: 0
 owner: 5
 blockers: 0
 open: 0
+evidence_pass: 2026-12-09
+evidence_sources_fetched: 11
+evidence_sources_unreachable: 3
+evidence_tags_upgraded: 10
+evidence_claims_corrected: 2
 ```
 
 **Date:** 9 December 2026 (session 8, languages B). **Files reviewed:** `docs/curriculum/ms.md`
@@ -136,6 +141,7 @@ Every point where the reviewers disagreed or a finding was only partly applied. 
 | 8 | Overlaps (A18 with B13; A16 with the A1 spoken-pairs policy) | "eight" vs ten; *camtu*/*je* taught twice | "eight" vs ten | Both fixed once | Same fix; no contradiction between A's linguistic and B's design findings elsewhere | resolved |
 | 9 | FE-21 exemption for recognition-only grammar ids (from B2) | not raised | Recognition-only flags must be machine-readable | Flags applied; `pronoun-clitics-ku-mu`, `classical-sentence-markers`, `classical-malay-reading` need the owner's FE-21 exemption to count for level-up | The exemption is an owner decision by definition (STANDARD §2.1) (map §6, item 15) | owner |
 | 10 | `confusable-verb-pairs` (added in the migration) | not seen | not seen | Added at A2 to cover the STANDARD domain `v-confusable-verbs`; checked by reviewer C after the migration (C1, C2 below): level, prerequisites and pairs kept, colloquial *pinjam* for lend accepted in speech | The later review pass this row asked for has been done; nothing left for the owner (map §6, item 16, struck) | resolved |
+| 11 | `even-stress` word-stress target (evidence pass) | not raised | not raised | Target corrected from "usually penultimate unless the penult has schwa" to "no reliable word stress; English listeners perceive penultimate unless the penult has schwa" (map, notes, phonology) | Wikipedia "Malay phonology", "Stress", read 2026-12-09: accounts conflict and instrumental work finds no phonemic or predictable stress; reviewer C's check ("no stress" matches) agrees | resolved |
 
 ---
 
@@ -305,3 +311,44 @@ remaining part is outside this session's files (B6).
 **Result:** 10 findings (1 major, 9 minor), all applied, none for the owner; no blocker. No id
 was added, renamed, deleted or re-levelled; counts unchanged (219 concepts). The gate block
 counts above are for reviewers A and B and are unchanged; open stays 0.
+
+---
+
+## Evidence pass (sources fetched)
+
+Evidence pass of 2026-12-09 (session 8, evidence reviewer). Each source below was fetched and read
+on 2026-12-09 before any tag was changed. Existing `[V]` tags that cite these sources were checked
+against what was read and stand, apart from the two corrections listed.
+
+| # | source | URL | result | claims checked | upgraded | corrected |
+|---|---|---|---|---|---|---|
+| 1 | Wikipedia, "Malay phonology" | https://en.wikipedia.org/wiki/Malay_phonology | fetched 2026-12-09 | consonant and vowel inventories, loan-only phonemes, coda /k/, /t/, /r/, /h/, final voiced stops, final /a/, diphthongs, stress, rhythm, Baku history, orthography, source list | 9 | 2 |
+| 2 | FrequencyWords README | https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/README.md | fetched 2026-12-09 | licence ("MIT License for code. CC-by-sa-4.0 for content."), OpenSubtitles 2018 source | 0 (already [V]) | 0 |
+| 3 | FrequencyWords LICENSE | https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/LICENSE | fetched 2026-12-09 | MIT, "Copyright (c) 2016 Hermit Dave" | 0 (already [V]) | 0 |
+| 4 | wordfreq README | https://github.com/rspeer/wordfreq | fetched 2026-12-09 | `ms` with 3 sources, CC BY-SA 4.0 data, "unlikely to be updated again", no CSV conversion | 0 (already [V]) | 0 |
+| 5 | Malaya LICENSE | https://raw.githubusercontent.com/huseinzol05/malaya/master/LICENSE | fetched 2026-12-09 | MIT, "Copyright (c) 2018 huseinzol05" | 0 (already [V]) | 0 |
+| 6 | Sastrawi LICENSE | https://raw.githubusercontent.com/sastrawi/sastrawi/master/LICENSE | fetched 2026-12-09 | MIT | 0 (already [V]) | 0 |
+| 7 | CC BY-SA 4.0 legal code | https://creativecommons.org/licenses/by-sa/4.0/legalcode.en | fetched 2026-12-09 | Section 2(a)(1) grant, Section 3(b) ShareAlike, Section 4 database rights, commercial use allowed | 0 (already [V]) | 0 |
+| 8 | OPUS OpenSubtitles page | https://opus.nlpl.eu/legacy/OpenSubtitles.php | fetched 2026-12-09 (first 100,000 of 773,720 characters read; no licence text seen there) | attribution request (link to opensubtitles.org), Lison and Tiedemann (2016) | 0 (already [V]) | 0 |
+| 9 | MALINDO Morph, SEACrowd mirror (API) | https://huggingface.co/api/datasets/SEACrowd/malindo_morph | fetched 2026-12-09 | `license:cc-by-4.0` on the mirror | 0 (already [V, secondary]) | 0 |
+| 10 | PRPM (DBP) | https://prpm.dbp.gov.my | fetched 2026-12-09 (home page only: reference portal, nothing on pronunciation or *sebutan baku*) | whether the site states pronunciation rules | 0 (rules stay [I]) | 0 |
+| 11 | Leipzig Corpora Collection download page | https://wortschatz.uni-leipzig.de/en/download | fetched 2026-12-09: Anubis bot-check page only, no licence text | the "not cleared" status | 1 (status tag) | 0 |
+| 12 | Clynes and Deterding 2011, JIPA 41(2) | https://www.cambridge.org/core/journals/journal-of-the-international-phonetic-association/ | unreachable: HTTP 500 (article URL guessed; DOI not located); Brunei facts used only through Wikipedia | n/a | 0 | 0 |
+| 13 | NIE repository / Lim Kit Siang statement on *sebutan baku* | https://www.limkitsiang.com/archive/2000/jan00/lks0137.htm | unreachable: HTTP 403 (the NIE repository URL has no path in the files) | n/a | 0 | 0 |
+| 14 | *Tatabahasa Dewan* 3rd ed. (DBP), Asmah Haji Omar | none | unreachable: print works with no URL; not opened | n/a | 0 | 0 |
+
+Rows 12 to 14 are the 3 unreachable sources in the gate block; rows 1 to 11 are the 11 fetched.
+The 10 upgrades are 9 `[I]` to `[V]` tags in `phonology/ms.md` (concepts `h-sound`, `six-vowels`,
+`final-a-as-schwa`, `final-k-glottal-stop`, `r-sound`, `unaspirated-stops`, `two-e-sounds`,
+`loanword-sounds`, `vowel-sequences`) and 1 in `frequency/ms.md` (Leipzig status). A neighbouring
+`[I]` clause was left as `[I]` wherever the page does not state it (for example *d* dental, recent
+English loans keeping *k*, clusters in English loans).
+
+### Corrections and downgrades
+
+| # | file | concept or section | before | after | source |
+|---|---|---|---|---|---|
+| 1 | `phonology/ms.md`, `notes/ms.md`, `ms.md` (scope text, section 4 row and the prosody summary row) | `even-stress` | "weak lexical stress, usually penultimate unless the penult has schwa" | no reliable word stress (instrumental work finds none); English listeners perceive penultimate stress unless the penult has schwa; phrase-final prominence kept [I] | Wikipedia "Malay phonology", "Stress", read 2026-12-09 |
+| 2 | `phonology/ms.md` | Inventory, vowels | diphthongs "in open final syllables" | "in open syllables" | Wikipedia "Malay phonology", "Diphthongs", read 2026-12-09 |
+
+No existing `[V]` tag was downgraded: every `[V]` that cites a fetched source matched it.

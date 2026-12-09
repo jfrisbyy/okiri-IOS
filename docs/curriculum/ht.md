@@ -69,15 +69,12 @@ that differs (see judgement call 4). Diaspora speech (Miami, New York, Boston, M
 with English or French insertions is recognised at B1 (`code-switching-awareness`).
 
 **Orthography policy.** The **official 1979 orthography** devised at the Institut
-Pédagogique National (IPN) and given legal status in 1979–1980 [V that the IPN spelling was
-made official in 1979, secondary source; the exact legal instrument (verify)]: one letter or
+Pédagogique National (IPN) and given legal status in 1979–1980 [V AKA Second Resolution, akademikreyol.net, read 2026-12-09: the Law of 18 September 1979 had the Ministry of Education test the official spelling for four years, and a Ministry circular of 31 January 1980 set it out; Wikipedia "Haitian Creole" agrees that the orthography was standardised in 1979, read 2026-12-09]: one letter or
 digraph per sound, no silent letters, accented *è* and *ò*, the nasal-vowel digraphs *an*,
 *en*, *on*, and *en* (nasal) distinct from *èn* (oral vowel plus *n*). Everything Okiri
 writes uses it, and the grader accepts only it for production from A2 (with a lenient
-policy at A1 for accents; judgement call 6). The **Akademi Kreyòl Ayisyen** (AKA), formed
-in December 2014 under a 2014 law, is the current standardising body [V, secondary]; it put
-forward spelling adjustments in 2017 [V, secondary], which most writers have not adopted
-[V, secondary]. Okiri follows the 1979 norm and tracks AKA decisions (judgement call 7).
+policy at A1 for accents; judgement call 6). The **Akademi Kreyòl Ayisyen** (AKA), created by the Law of 7 April 2014 and installed in
+2014 (Wikipedia gives 4 December 2014 as its formation date), is the current standardising body [V AKA Second Resolution, akademikreyol.net, read 2026-12-09; V Wikipedia "Akademi Kreyòl Ayisyen", en.wikipedia.org/wiki/Akademi_Kreyòl_Ayisyen, read 2026-12-09]; it published its First Resolution on orthography in June 2017, which re-endorsed the 1979–1980 system, and a Second Resolution (adopted January 2023, dated September 2023) that refines it and takes priority where the two differ [V AKA Second Resolution, Introduction, read 2026-12-09]; how far writers have adopted them is not stated in the sources read [I]. Okiri follows the 1979 norm and tracks AKA decisions (judgement call 7).
 Learners will meet French-influenced and ad-hoc spellings online; these are taught for
 recognition (`informal-messages`), never produced.
 
@@ -112,7 +109,7 @@ en.
   only [I].
 - **Const. 1987** (Kreyòl co-official, article 5) and **ORT79** (the 1979 orthography) [I,
   except as stated above].
-- **AKA**: the Akademi Kreyòl Ayisyen [V, secondary].
+- **AKA**: the Akademi Kreyòl Ayisyen [V Wikipedia "Akademi Kreyòl Ayisyen", en.wikipedia.org/wiki/Akademi_Kreyòl_Ayisyen, read 2026-12-09]; its Second Resolution on orthography: https://assets.zyrosite.com/A0xVkRMJGJsZ9qOx/dezyem-rezolisyon-a2tograf_ofisyel-aka-YNqrZp6qpbTlBo2e.pdf (linked from https://akademikreyol.net/) [V, read 2026-12-09].
 - **CEFR**: a communicative target taken from `can-do.md` §2, as in the French map.
 
 **Evidence tags.** [V] checked in this drafting session (the source is named, and "secondary"
@@ -208,7 +205,7 @@ a *tap-tap* or moto-taxi, the *lakou*, church; prices quoted in gourdes or in th
 | `common-adjectives` | vocabulary | The most frequent describing words, used as predicates with no linking verb | `zero-copula` | CEFR; frequency list |
 | `common-verbs` | vocabulary | The most frequent verbs, each with one invariable form (some with short and long variants) | `invariant-verbs` | CEFR; frequency list |
 | `oral-vowels-ht` | pronunciation | *i*, *e*, *è*, *a*, *ò*, *o*, *ou*: the open and closed mid vowels are distinct sounds and distinct letters, and each letter has one value | — | V15; APiCS 49 [I] |
-| `nasal-vowels-ht` | pronunciation | The three nasal vowels written *an*, *en*, *on*, the marginal *oun* (a few words, mostly of African origin) and other rare high nasal vowels, and the nasal colouring that oral vowels take next to a nasal consonant | `oral-vowels-ht` | V15; APiCS 49 ("present in a limited way") [V]; marginal vowels (verify) |
+| `nasal-vowels-ht` | pronunciation | The three nasal vowels written *an*, *en*, *on*, the marginal *oun* (a few words, mostly of African origin) and other rare high nasal vowels, and the nasal colouring that oral vowels take next to a nasal consonant | `oral-vowels-ht` | V15; APiCS 49 ("present in a limited way") [V APiCS Online 49, apics-online.info/contributions/49, read 2026-12-09]; marginal vowels (verify) |
 | `no-front-rounded-vowels` | pronunciation | The French front rounded vowels correspond to unrounded *i*, *e*, *è* in everyday Kreyòl; rounded pronunciations are a Frenchified, socially marked variant (C2) | `oral-vowels-ht` | V15 [I] |
 | `r-w-y-glides` | pronunciation | *r* as a light velar or uvular glide, never trilled, which becomes *w* before rounded vowels; *w* and *y* glides; no final *r* after vowels in Port-au-Prince speech (verify) | `oral-vowels-ht` | V15; VD07 [I] |
 | `official-1979-spelling` | pronunciation | The 1979 spelling: 32 symbols, one letter or digraph per sound, no silent letters; accented *è* and *ò*; *ch*, *j*, *ou*, *ng*, the rare *ui* and *oun*, and *h* in a few words; *en* (nasal) against *èn* (oral vowel plus *n*), the grave accent on *à* before *n* for an oral vowel; no French spellings. Below C1, older printed spellings appear only as labelled images beside the 1979 form | `oral-vowels-ht`, `nasal-vowels-ht` | ORT79; V15 [I] |
@@ -412,7 +409,7 @@ Can-do statements: `can-do.md` §1, B2 (`cando.b2.*`).
 | `structuring-an-argument` | phrasing | Introducing, developing and concluding an argument | `argument-connectors` | CEFR |
 | `verb-noun-collocations` | phrasing | Fixed verb plus noun combinations, many with *fè*, *bay*, *pran* and *mete* | `causative-fe` | CEFR; [I] |
 | `professional-writing-register` | register | Letters, reports and emails in Kreyòl, and when the reader expects French | `formal-register` | CEFR; [I] |
-| `standard-orthography-in-writing` | register | Word division, hyphenation and the determiner in careful writing; the 1979 spelling as the norm and the AKA's 2017 proposals | `official-1979-spelling`, `determiner-allomorphs` | ORT79; AKA [V for 2017 proposal, secondary] |
+| `standard-orthography-in-writing` | register | Word division, hyphenation and the determiner in careful writing; the 1979 spelling as the norm and the AKA's 2017 and 2023 orthography resolutions | `official-1979-spelling`, `determiner-allomorphs` | ORT79 [I]; AKA First and Second Resolutions [V AKA Second Resolution, akademikreyol.net, read 2026-12-09] |
 | `media-kreyol-register` | register | The Kreyòl of radio news and the press, with French-derived terms and calques | `code-switching-awareness` | V15 [I] |
 
 **Placement.** *(judgement)* Grammar at B2 is consolidation and focus: the predicate cleft,
@@ -548,10 +545,9 @@ They are planning numbers, not research findings.
 ## Pronunciation inventory notes (for the pronunciation card)
 
 - **Seven oral vowels** (`oral-vowels-ht`): *i*, *e*, *è*, *a*, *ò*, *o*, *ou*. Closed and
-  open mid vowels are separate phonemes and separate letters [I, V15].
+  open mid vowels are separate phonemes and separate letters [V AKA Dezyèm Rezolisyon sou Òtograf (Sept 2023) §1.3, akademikreyol.net, read 2026-12-09]; V15 [I].
 - **Nasal vowels** (`nasal-vowels-ht`): three written *an*, *en*, *on*, plus the rare *oun*
-  in a few words mostly of African origin [V, secondary: Wikipedia "Haitian Creole", 9 Dec
-  2026] and other marginal high nasal vowels (verify); APiCS codes nasal vowels as "present in a limited way" [V]. Vowels next to a
+  in a few words mostly of African origin [V Wikipedia "Haitian Creole", en.wikipedia.org/wiki/Haitian_Creole, read 2026-12-09] and other marginal high nasal vowels (verify); APiCS codes nasal vowels as "present in a limited way" [V APiCS Online 49, apics-online.info/contributions/49 and its CLDF row 49-122-2 / code 122-2, read 2026-12-09]. Vowels next to a
   nasal consonant take nasal colouring (`nasal-assimilation`), which drives the determiner
   shapes.
 - **No French front rounded vowels** (`no-front-rounded-vowels`): French [y], [ø], [œ]
@@ -684,8 +680,8 @@ Notes on concepts, not new concepts; keyed to ids.
 5. **Reflexives** (`reflexive-tet-ko`): the distribution of *tèt* against *kò* (verify).
 6. **Accent leniency at A1.** I propose accepting a missing grave accent at A1 with a
    correction, and requiring it from A2 *(judgement)*.
-7. **AKA spelling proposals** (`standard-orthography-in-writing`): whether any of the 2017
-   proposals has been adopted by schools or the press; if so, accept both forms.
+7. **AKA spelling resolutions** (`standard-orthography-in-writing`): whether the refinements of
+   the 2017 First and 2023 Second Resolutions have been adopted by schools or the press; if so, accept both forms.
 8. **Upper levels** (B2–C2): placements of `predicate-cleft`, `tma-full-system`,
    `indirectness-and-pwen` and `academic-kreyol-register` rest on judgement and on register
    descriptions, not on a reference description.
@@ -762,8 +758,8 @@ owner rows there too.
   History, Structure, Use, and Education.* Lanham: Lexington Books, 2010. [I]
 - Fattier, Dominique. "Haitian Creole structure dataset." In Michaelis, Susanne Maria,
   Philippe Maurer, Martin Haspelmath and Magnus Huber (eds.), *Atlas of Pidgin and Creole
-  Language Structures Online* (APiCS Online), language 49. apics-online.info. CC BY 4.0.
-  [V: dataset, contributor and the nasal-vowel value]
+  Language Structures Online* (APiCS Online), language 49. https://apics-online.info/contributions/49. CC BY 4.0.
+  [V APiCS Online 49, apics-online.info/contributions/49, read 2026-12-09: dataset, contributor Dominique Fattier, CC BY 4.0, and the nasal-vowel value (CLDF row 49-122-2, https://github.com/cldf-datasets/apics)]
 - Foreign Service Institute. *Haitian Creole Basic Course.* Washington, DC. [I]
 - ACTFL. *ACTFL Proficiency Guidelines 2012* (and 2024 revision), as used by US
   university Haitian Creole programs. [I]
@@ -771,8 +767,8 @@ owner rows there too.
   languages). [I]
 - The 1979 IPN orthography and its legal recognition (1979–1980). [V that the IPN spelling
   became official in 1979, from a secondary summary; instrument (verify)]
-- Akademi Kreyòl Ayisyen (AKA): founding in December 2014 and the 2017 spelling proposals.
-  [V, secondary: Wikipedia, "Akademi Kreyòl Ayisyen"]
+- Akademi Kreyòl Ayisyen (AKA): founding in 2014 (Law of 7 April 2014), the First Resolution on orthography (June 2017) and the Second Resolution (Sept 2023).
+  [V AKA Second Resolution, Introduction, read 2026-12-09; V Wikipedia "Akademi Kreyòl Ayisyen", en.wikipedia.org/wiki/Akademi_Kreyòl_Ayisyen, read 2026-12-09]
 - Council of Europe. *Common European Framework of Reference for Languages: Companion
   Volume.* Strasbourg, 2020 (via `can-do.md`).
 - Corpora: CMU Haitian Creole speech and text data; FineWeb-2 `hat_Latn`; Wikipedia ht;

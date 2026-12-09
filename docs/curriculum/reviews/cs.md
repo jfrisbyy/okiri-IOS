@@ -10,6 +10,11 @@ applied: 33
 rejected: 0
 owner: 1
 open: 0
+evidence_pass: 2026-12-09
+evidence_sources_fetched: 10
+evidence_sources_unreachable: 2
+evidence_tags_upgraded: 3
+evidence_claims_corrected: 2
 ```
 
 # Czech (cs): reviews and disagreement log
@@ -358,3 +363,39 @@ No native speaker or Czech linguist took part.
 concept added, renamed, re-levelled or deleted, no open item. The gate counts above are those of
 reviewers A and B and are unchanged; open stays 0. No owner row of the disagreement log asked for
 this check, so none was removed.
+
+---
+
+## Evidence pass (sources fetched)
+
+Evidence pass of 9 December 2026 (STANDARD ground rules): the external sources the five Czech
+files cite were fetched and read; a tag was upgraded only where the fetched text states the claim.
+Existing [V] tags whose sources were re-read were also re-dated and given the full tag form
+(8 such retags, not counted as upgrades). Dankovičová (1997) is the earlier JIPA illustration; the
+file's inventory rests on the 2012 illustration, which updates it.
+
+| # | source | URL | result | claims checked | upgraded | corrected |
+|---|---|---|---|---|---|---|
+| 1 | Šimáčková, Podlipský, Chládková (2012), "Czech spoken in Bohemia and Moravia", JIPA 42(2) 225–232 | http://www.fon.hum.uva.nl/katerina/documents/illustration-of-Czech.pdf | fetched 2026-12-09 (PDF, text extracted) | consonant and vowel tables; prevoicing, non-retroflex sibilants, /r̝/ as obstruent, syllabic r/l, final devoicing, assimilation, *v*, glottal stop, stress, rhythm, 1.3 and 1.7 length ratios, all quoted words; *ů*; *ý/í* for *é* | 1 | 1 |
+| 2 | CC BY 4.0 legal code | https://creativecommons.org/licenses/by/4.0/legalcode.en | fetched 2026-12-09 | §2(a)(1) grant, §3(a)(1) attribution, no NC, no share-alike | 0 | 0 |
+| 3 | CNC comparative frequency lists (SYN2000 to SYN2015) | https://wiki.korpus.cz/doku.php/seznamy:srovnavaci_seznamy | fetched 2026-12-09 | licence line, 100 million words per corpus, eight columns, frequency at least 10, page date 2016-09-14, citation text | 0 | 0 |
+| 4 | CNC ORTOFON page | https://wiki.korpus.cz/doku.php/en:cnk:ortofon | fetched 2026-12-09 | v3 tokens 2,976,742, 243 h, 1,121 speakers, two-tier transcription | 0 | 0 |
+| 5 | Čermák and Křen, *A Frequency Dictionary of Czech* (Routledge) | https://routledge.com/9780415576628 | fetched 2026-12-09 | 5,000 words, 2011, 296 pages, print and eBook, 100-million-word corpus | 2 | 0 |
+| 6 | Azure Speech language support | https://learn.microsoft.com/en-us/azure/ai-services/speech-service/language-support | fetched 2026-12-09 | pronunciation assessment list of 33 locales has no cs-CZ | 0 | 0 |
+| 7 | Internetová jazyková příručka (ÚJČ) | https://prirucka.ujc.cas.cz | fetched 2026-12-09 | site exists, run by the ÚJČ, has a Výslovnost chapter; no pronunciation claim of the files was checked against an article | 0 | 0 |
+| 8 | MVČR, Czech language exam | https://mvcr.cz/npo/clanek/czech-language-exam.aspx | fetched 2026-12-09 (archived page) | exam certificate required for permanent residence; no level or date stated | 0 | 1 |
+| 9 | Čeština pro cizince, exam portal | https://cestina-pro-cizince.cz/trvaly-pobyt/en/ | fetched 2026-12-09 | the permanent-residence exam is the A2 exam; date not stated | 0 | (see row 8) |
+| 10 | Government Regulation 31/2016 (extra check, not cited) | https://www.zakonyprolidi.cz/cs/2016-31 | fetched 2026-12-09 | §2: level at least A2 of the CEFR; no start date | 0 | 0 |
+| 11 | MŠMT reference levels for Czech as a foreign language (A1, A2, B1, B2) | https://msmt.gov.cz/vzdelavani/skolstvi-v-cr/referencni-urovne-pro-cestinu-jako-cizi-jazyk | unreachable: page returns only its title (content loaded by script) with WebFetch and curl | none | 0 | 0 |
+| 12 | Dankovičová (1997), "Czech", JIPA 27(1–2) 77–80 | https://doi.org/10.1017/S0025100300005442 | unreachable (text): Cambridge landing page read (bibliography confirmed), article body paywalled | bibliographic details only | 0 | 0 |
+
+Tags upgraded from [I] to [V]: `cs.md` Vocabulary targets, Frequency Dictionary "5,000 most
+frequent words"; `frequency/cs.md` source table, same row, corpus and format; `phonology/cs.md`
+Connected speech, *ý*/*í* for *é* in Common Czech sound changes.
+
+| # | file | concept or section | before | after | source |
+|---|---|---|---|---|---|
+| 1 | phonology | Sound and spelling, *ů* = *ú* | "JIPA 2012 lists both as /uː/ [V]" | [I]; JIPA 2012's vowel table lists only *ú* (*úd*) and does not mention *ů* (downgrade) | Šimáčková et al. (2012), p. 229 |
+| 2 | map | Reference descriptions, RP-TP | "Since 1 September 2021 the permanent-residence exam is at A2 [V, Ministry of the Interior]" | A2 stays [V Čeština pro cizince portal]; the date 1 September 2021 is [I] (downgrade: neither fetched page states it) | cestina-pro-cizince.cz/trvaly-pobyt/en/, mvcr.cz page |
+
+No row of the disagreement log was contradicted; no new log row was needed.

@@ -3,7 +3,7 @@
 ```gate
 language: ar
 variety: dual track: Cairene Egyptian Arabic for listening and speaking; Modern Standard Arabic for reading and news, read aloud in pausal form (map header)
-inventory_source: MSA phonemes as tabulated in Wikipedia "Standard Arabic phonology" (consonant and vowel tables, citing Thelwall 1990, "Illustrations of the IPA: Arabic", JIPA 20(2): 37–41, and Watson 2002), read 2026-12-09 [V, secondary]; Cairene correspondences from Watson 2002 and Woidich 2006 [I, not opened]
+inventory_source: MSA phonemes as tabulated in Wikipedia "Standard Arabic phonology" (consonant and vowel tables, citing Thelwall 1990, "Illustrations of the IPA: Arabic" by Thelwall and Sa'adeddin, JIPA 20(2): 37–39, doi 10.1017/S0025100300004266, and Watson 2002), read 2026-12-09 [V, secondary]; Cairene correspondences from Wikipedia "Egyptian Arabic phonology" (citing Watson 2002 and Woidich 2006), read 2026-12-09 [V, secondary]; the JIPA article itself was not opened (Cambridge page gave metadata only)
 pronunciation_concepts: 40
 ```
 
@@ -32,8 +32,8 @@ emphatics and pharyngeals, and for MSA items the note that Egyptian g for ج is 
 
 **MSA consonants** (28 phonemes). Source: Wikipedia, "Standard Arabic phonology", table "Modern
 Standard Arabic consonant phonemes", read 9 December 2026
-(https://en.wikipedia.org/wiki/Standard_Arabic_phonology), which cites Thelwall 1990 and Watson
-2002 [V, secondary]. Letters as in the source table; values in brackets are allophones or
+(https://en.wikipedia.org/wiki/Standard_Arabic_phonology), which cites Thelwall and Sa'adeddin 1990 and Watson
+2002 [V, secondary]. Letters as in the source table (which lists ع as the approximant [ʕ̞]); values in brackets are allophones or
 regional standard pronunciations.
 
 | | Labial | Dental | Alveolar plain | Alveolar emphatic | Postalveolar / palatal | Velar | Uvular | Pharyngeal | Glottal |
@@ -42,16 +42,19 @@ regional standard pronunciations.
 | Plosive, voiceless | | | t ت | tˤ ط | | k ك | q ق | | ʔ ء / أ |
 | Plosive or affricate, voiced | b ب | | d د | dˤ ض | d͡ʒ ج ([ɡ] in Egypt) | | | | |
 | Fricative, voiceless | f ف | θ ث | s س | sˤ ص | ʃ ش | x ~ χ خ | | ħ ح | h ه |
-| Fricative, voiced | | ð ذ | z ز | ðˤ ظ ([zˤ] in Egypt) | | ɣ ~ ʁ غ | | ʕ ع | |
-| Approximant | | | l ل | (ɫ) | j ي | w و | | | |
+| Fricative, voiced | | ð ذ | z ز | ðˤ ظ ([zˤ] in Egypt) | | ɣ ~ ʁ غ | | | |
+| Approximant | | | l ل | (ɫ) | j ي | w و | | ʕ̞ ع | |
 | Trill | | | r ر | | | | | | |
 
 The source says MSA ج is [ɡ] in Egypt and ظ is sometimes [zˤ] in Egypt and Lebanon, and that
 /t k/ are aspirated while /tˤ q/ are not [V, secondary].
 
-**Cairene Egyptian correspondences** (what changes against the MSA table). Source: the old notes
-§3 and the map, resting on Watson 2002 and Woidich 2006 [I, not opened]; the [ɡ] value of ج is
-also in the Wikipedia table above [V, secondary].
+**Cairene Egyptian correspondences** (what changes against the MSA table). Source: Wikipedia, "Egyptian Arabic phonology"
+(https://en.wikipedia.org/wiki/Egyptian_Arabic_phonology), read 2026-12-09, which cites Watson 2002
+and Woidich 2006 [V, secondary]: ق is [ʔ] in Cairo and kept as a marginal /q/ in learned words
+(its "learned" value in the table below); ج is [ɡ] in Cairo, even in literary Arabic; ث is /t/ in
+inherited words and can be /s/ in learned borrowings, ذ is /d/ or /z/ and ظ is /dˤ/ or /zˤ/ the
+same way; the [ɡ] value of ج is also in the MSA table above.
 
 | MSA letter | MSA value | Cairo everyday words | Cairo learned words | Concept |
 |---|---|---|---|---|
@@ -61,19 +64,19 @@ also in the Wikipedia table above [V, secondary].
 | ذ | ð | d | z | `qaf-jim-and-interdentals` |
 | ظ | ðˤ | dˤ | zˤ | `qaf-jim-and-interdentals` |
 
-Egyptian also has marginal v, p and emphatic r, l, m, b in some words [I]. Gemination is
+Egyptian also has marginal v, p and ʒ (mainly names and loanwords) and emphatic r, l, m, b in some words [V Wikipedia Egyptian Arabic phonology, en.wikipedia.org/wiki/Egyptian_Arabic_phonology, read 2026-12-09]. Gemination is
 contrastive for every consonant (`gemination`) [I].
 
 **Vowels.** Source: Wikipedia, "Standard Arabic phonology", section "Vowels", read 9 December
 2026: MSA has six vowel phonemes in three short/long pairs and two diphthongs; many spoken
-varieties add /eː/ and /oː/ [V, secondary]. Cairene values [I].
+varieties add /eː/ and /oː/ [V, secondary]. Cairene values: eː oː as in the last row [V], the rest [I].
 
 | | Front | Central / back | Notes |
 |---|---|---|---|
 | MSA short | i | a, u | a retracted to [ɑ] next to emphatics [V, secondary] |
 | MSA long | iː | aː, uː | |
 | MSA diphthongs | aj | aw | |
-| Cairo additions | eː | oː | where MSA has aj and aw (`long-ee-oo-and-diphthongs`) [I] |
+| Cairo additions | eː | oː | where MSA has aj and aw (`long-ee-oo-and-diphthongs`) [V Wikipedia Egyptian Arabic phonology, en.wikipedia.org/wiki/Egyptian_Arabic_phonology: eː oː derive from Classical /aj/ /aw/ in closed syllables, read 2026-12-09] |
 
 **Tone and length.** No tone and no pitch accent; vowel length and consonant length are phonemic
 [I]. Emphatics, q, kh, gh and r back neighbouring vowels; in Cairo speech emphasis spreads over
@@ -104,7 +107,7 @@ audible cue for emphasis.
   rule. It differs between Cairene and MSA/Levantine in some word shapes (Cairene madrása against
   mádrasa) and moves when suffixes are added (`word-stress-egy`) [I]. The Wikipedia source states
   for MSA that "the final heavy syllable of a root is stressed" [V, secondary].
-- **Length:** in Cairo speech long vowels occur only in stressed syllables, so they shorten when
+- **Length:** in Cairo speech long vowels occur only in stressed syllables [V Wikipedia Egyptian Arabic phonology, read 2026-12-09: long vowels "always stressed", shortened when unstressed], so they shorten when
   a suffix moves the stress away, and before two consonants (`vowel-length`).
 - **Intonation:** yes/no questions keep statement order and rise (`question-intonation`); wh-
   questions fall; Egyptian uses a wide pitch range for surprise, teasing and irony
@@ -473,10 +476,20 @@ sources S1–S8]:
 
 - Wikipedia, "Standard Arabic phonology", https://en.wikipedia.org/wiki/Standard_Arabic_phonology,
   raw wikitext read 9 December 2026 (HTTP 200): consonant table, vowel section, notes on ج in
-  Egypt and ظ, aspiration, emphasis spread, stress [V, secondary]. It cites Thelwall, R. (1990)
-  "Illustrations of the IPA: Arabic", *Journal of the International Phonetic Association* 20(2):
-  37–41, and Watson 2002 (both not opened [I]). The Wikipedia article "Egyptian Arabic phonology"
-  returned HTTP 429 (rate limit) on three tries and was **not** read.
+  Egypt and ظ, aspiration, emphasis spread, stress [V, secondary]. It cites Thelwall and Sa'adeddin (1990) and Watson 2002 (Watson not opened [I]). The Wikipedia article "Egyptian Arabic phonology"
+  (https://en.wikipedia.org/wiki/Egyptian_Arabic_phonology), which returned HTTP 429 earlier, was
+  read 2026-12-09 (first 100,000 of 113,794 characters) [V, secondary]: Cairene consonant and
+  vowel inventory, reflexes of q, jīm, θ, ð, ðˤ, origin of eː oː, marginal p v ʒ and emphatic
+  r l m b, stress. It cites Watson 2002, Woidich 2006, Behnstedt and Woidich 1985 and Mitchell
+  1978 (not opened [I]).
+- Thelwall, R. and Sa'adeddin, M. A. (1990) "Illustrations of the IPA: Arabic", *Journal of the
+  International Phonetic Association* 20(2): 37–39, doi 10.1017/S0025100300004266
+  (https://www.cambridge.org/core/journals/journal-of-the-international-phonetic-association/article/arabic/D54098F7BBE7821861A80617B872FA24):
+  bibliographic page read 2026-12-09 (metadata only; the article text needs access, so no claim
+  rests on it directly). PHOIBLE lists it as the source of its Standard Arabic inventory
+  (https://phoible.org/inventories/view/2157, read 2026-12-09; the PHOIBLE list is a pooled
+  superset and was not used to check phoneme claims). The earlier "37–41" in this file was the
+  Wikipedia citation range; Cambridge gives 37–39.
 - From knowledge, not checked [I]: Watson (2002) *The Phonology and Morphology of Arabic*;
   Woidich (2006) *Das Kairenisch-Arabische*; Abdel-Massih et al. *A Reference Grammar of Egyptian
   Arabic*; Ryding (2005); Hinds & Badawi (1986).

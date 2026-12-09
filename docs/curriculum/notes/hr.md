@@ -381,7 +381,7 @@ Native-language codes: en, es, zh-Hans, hi, pt-BR, fr.
 - **Use:** The 30 letters of the Latin alphabet (gajica), including č, ć, dž, đ, š, ž, and the two-letter units lj and nj, each one sound [V-doc: map row, `docs/curriculum/hr.md`].
 - **Pitfalls:** Reading lj and nj as two sounds; dropping diacritics in typed answers; en speakers reading c as k and j as the English j. [I; written in the STANDARD migration]
 - **Teach and prove:** letter-sound audio grid; dictation of single words. Scoring: transcript-only today (did ASR return the right letters?); phoneme scoring later. Mastery: outside level-up (D8); lessons: 8/10 listen-and-choose items on the contrast; feed: 3 graded clip items; speaking is scored only where `phonology/hr.md` says the contrast is scored.
-- **Sources:** ZHJ [V]; Pravopis [I]. Notes text: author and resolver, 9 Dec 2026, reviewed in `reviews/hr.md`; Croatian forms are labels and [I] unless tagged.
+- **Sources:** ZHJ [V]; Pravopis (letter count: 27 single letters and 3 digraphs) [V Hrvatski pravopis §2 Slova, pravopis.hr/slova/, read 2026-12-09]. Notes text: author and resolver, 9 Dec 2026, reviewed in `reviews/hr.md`; Croatian forms are labels and [I] unless tagged.
 
 ### `one-letter-one-sound`
 - **Form:** Contrast: spelling = sound, including written assimilation.
@@ -1062,7 +1062,7 @@ Native-language codes: en, es, zh-Hans, hi, pt-BR, fr.
 - **Sources:** frequency list (`frequency/hr.md`); *(judgement)*. Notes text: author and resolver, 9 Dec 2026, reviewed in `reviews/hr.md`; Croatian forms are labels and [I] unless tagged.
 
 ### `pitch-accent-recognition`
-- **Form:** Contrast: four accents (short/long, falling/rising) plus post-accent length; distribution: falling accents only on the first syllable or a one-syllable word, rising accents never on the last syllable [I]. Reading aid: the four dictionary accent marks are introduced here, not before (A1–A2 cards use a neutral stress mark and a macron for length) *(judgement)*.
+- **Form:** Contrast: four accents (short/long, falling/rising) plus post-accent length; distribution: falling accents generally only on the first syllable or a one-syllable word, rising accents generally on any syllable except the last [V Wikipedia Serbo-Croatian phonology (tabulating Landau et al. 1999), en.wikipedia.org/wiki/Serbo-Croatian_phonology, read 2026-12-09]. Reading aid: the four dictionary accent marks are introduced here, not before (A1–A2 cards use a neutral stress mark and a macron for length) *(judgement)*.
 - **Use:** The four accents of the standard (short and long, falling and rising) heard in broadcasting, and the many speakers, including in Zagreb, who use stress without tone; the four dictionary accent marks are introduced here; never scored; recognition only [V-doc: map row, `docs/curriculum/hr.md`].
 - **Pitfalls:** Over-investing in producing tones that many natives, including much of Zagreb, do not use; zh-Hans speakers mapping pitch accent onto lexical tone. [I; written in the STANDARD migration]
 - **Teach and prove:** listening exposure with standard broadcast audio; awareness only. Scoring: never scored. **Recognition only.** Mastery: lessons: 7/10 comprehension or identification items; feed: 3 graded clip or text items (identify the form, its meaning or its variety) on 2 different days; no recall or productive use is required (needs the FE-21 exemption, §1).

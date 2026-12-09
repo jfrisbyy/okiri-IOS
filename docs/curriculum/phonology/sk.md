@@ -1,7 +1,7 @@
 ```gate
 language: sk
 variety: Standard Slovak (spisovná slovenčina) in its real spoken form, to the JÚĽŠ SAV norm; accepted in speech: l for ľ, e for ä, regional colour
-inventory_source: Hanulíková, A. & Hamann, S. (2010). Slovak. Journal of the International Phonetic Association 40(3), 373–378, "Illustrations of the IPA", doi:10.1017/S0025100310000162 [V, PDF read 9 Dec 2026]
+inventory_source: Hanulíková, A. & Hamann, S. (2010). Slovak. Journal of the International Phonetic Association 40(3), 373–378, "Illustrations of the IPA", doi:10.1017/S0025100310000162 [V HH 2010 JIPA Slovak, cambridge.org, read 2026-12-09]
 pronunciation_concepts: 23
 ```
 
@@ -33,7 +33,7 @@ fonológia* (1979); Štolc, *Atlas slovenského jazyka* (1968); Short (1993) in 
 
 ## Inventory
 
-**Consonants** (HH 2010, consonant chart and text [V]; symbols as there):
+**Consonants** (HH 2010, consonant chart and text [V HH 2010 JIPA Slovak, cambridge.org, read 2026-12-09]; symbols as there):
 
 | | Bilabial | Labiodental | Alveolar | Postalveolar | Palatal | Velar | Glottal |
 |---|---|---|---|---|---|---|---|
@@ -45,7 +45,7 @@ fonológia* (1979); Štolc, *Atlas slovenského jazyka* (1968); Short (1993) in 
 | Approximant | | | | | j | | |
 | Lateral approximant | | | l, long l̩ː (*ĺ*) | | ʎ (*ľ*) | | |
 
-Notes from HH 2010 [V]:
+Notes from HH 2010 [V HH 2010 JIPA Slovak, cambridge.org, read 2026-12-09]:
 - Plosives: four voiceless **unaspirated** and four fully voiced. The palatal stops and nasal are
   more accurately alveolo-palatal. The postalveolars are often apical (could be called retroflex).
 - *n* is [ŋ] before velars and [m] before labials.
@@ -59,7 +59,7 @@ Notes from HH 2010 [V]:
 - The glottal stop is not a phoneme; it may occur before vowel-initial words and after a prefix.
 - [d͡z] is not word-initial except in two rare words; [d͡ʒ] is mostly in loans (*džús* [V]).
 
-**Vowels** (HH 2010, vowel section and figure [V]):
+**Vowels** (HH 2010, vowel section and figure [V HH 2010 JIPA Slovak, cambridge.org, read 2026-12-09]):
 
 | | Short | Long |
 |---|---|---|
@@ -80,7 +80,7 @@ Notes from HH 2010 [V]:
 - **Syllabic liquids:** *r, l* and long *ŕ, ĺ* as nuclei, as in *krk*, *vlk*, *mŕtvy*, *mĺkvy* [V].
 - **Length** is phonemic, written with the acute, independent of stress; eastern dialects lack
   phonemic quantity [V].
-- **No tone, no pitch accent** [V: HH 2010 describes stress and quantity only].
+- **No tone, no pitch accent** [I]; HH 2010 describes stress and quantity only and does not state this.
 
 ---
 
@@ -156,7 +156,7 @@ grading.
   western speech breaking the rhythmic law [V] and without *ä*, *ô* [I]; central speech closest to
   the standard [I] (`dialect-pronunciation`, `regional-accents`). Three dialect regions, eastern,
   central and western [V].
-- **Czech** is understood by most Slovaks and heard in Slovak media [V: HH 2010 introduction]; Czech
+- **Czech** and Slovak are mutually intelligible, depending on exposure, and Czech reaches Slovak speakers through Slovak media [V HH 2010 JIPA Slovak, cambridge.org, read 2026-12-09: introduction]; Czech
   sounds (*ř*, *ě*, *ů*) are never accepted as Slovak (`czech-in-slovak-life`).
 
 **Hard contrasts per native language** (from the interim notes §3) [I]:
@@ -375,8 +375,8 @@ From the interim notes §3 and the readiness brief [V-doc: `docs/languages/sk.md
 
 - Hanulíková, A. & Hamann, S. (2010). Slovak. *Journal of the International Phonetic Association*
   40(3), 373–378. doi:10.1017/S0025100310000162. PDF read 9 December 2026 at
-  https://www.cambridge.org/core/services/aop-cambridge-core/content/view/S0025100310000162 [V];
-  metadata confirmed at https://api.crossref.org/works/10.1017/S0025100310000162 [V].
+  https://www.cambridge.org/core/services/aop-cambridge-core/content/view/S0025100310000162 [V HH 2010 JIPA Slovak, cambridge.org, read 2026-12-09];
+  metadata confirmed at https://api.crossref.org/works/10.1017/S0025100310000162 [V Crossref API, api.crossref.org, read 2026-12-09].
 - Named, not opened [I]: Kráľ, *Pravidlá slovenskej výslovnosti*; PSP (2013); Pauliny (1979);
   Štolc (1968); Short (1993).
 - Okiri [V-doc]: `docs/curriculum/sk.md`, `docs/curriculum/notes/sk.md`, `docs/languages/sk.md`,

@@ -8,7 +8,7 @@ licence_checked: 2026-12-09 [V] (legal code read with curl today; the source's g
 commercial_use: yes
 share_alike: yes
 lemmatised: no
-lemmatiser: Stanza 1.15.1 (Stanford NLP, Apache License 2.0 [V, https://pypi.org/pypi/stanza/json read 2026-12-09]) with its Slovak model trained on UD_Slovak-SNK (CC BY-SA 4.0 [V]); model-weight terms not read, treated as CC BY-SA-derived
+lemmatiser: Stanza 1.15.1 (Stanford NLP, Apache License 2.0 [V, https://pypi.org/pypi/stanza/json read 2026-12-09]) with its Slovak model trained on UD_Slovak-SNK (CC BY-SA 4.0 [V UD_Slovak-SNK page, universaldependencies.org, read 2026-12-09]); model-weight terms not read, treated as CC BY-SA-derived
 version_pin: hermitdave/FrequencyWords master, content/2018/sk/sk_full.txt, sha256 83e57bd891ba644afee82cddcb8cdc209df2b69bdb6c6771a83907f490348632, 750,446 lines, 50,858,874 tokens [V computed 2026-12-09]
 ```
 
@@ -20,7 +20,7 @@ session 8, 9 December 2026, from §4 of the interim notes, which both AI reviewe
 `docs/vocabulary-frequency-plan.md` (French) to Slovak: the most-used words surface first, in
 lessons and in the feed (owner decision D4).
 
-**Licence check today (9 December 2026, migration)** [V]: the CC BY-SA 4.0 legal code was read
+**Licence check today (9 December 2026, migration; re-read 2026-12-09)** [V CC BY-SA 4.0 legal code, creativecommons.org, read 2026-12-09]: the CC BY-SA 4.0 legal code was read
 with curl at the `licence_url` above. Its grant (§2(a)(1)) lets the licensee "reproduce and Share
 the Licensed Material, in whole or in part; and produce, reproduce, and Share Adapted Material",
 with no non-commercial limit; §3(b) ShareAlike requires that "The Adapter's License You apply must
@@ -41,14 +41,14 @@ from the named file; [V-doc] another Okiri document; [I] unchecked; *(judgement)
 
 | Name | What it gives | Corpus | Size | Licence | Status | Use |
 |---|---|---|---|---|---|---|
-| FrequencyWords 2018 `sk_full` (H. Dave) | word forms with counts | OpenSubtitles 2018 via OPUS, mostly translated films | 50,858,874 tokens, 750,446 types [V computed] | CC BY-SA 4.0 content, MIT code [V] | [V] | **primary (interim)**, lemmatised by Okiri |
+| FrequencyWords 2018 `sk_full` (H. Dave) | word forms with counts | OpenSubtitles 2018 via OPUS, mostly translated films | 50,858,874 tokens, 750,446 types [V computed] | CC BY-SA 4.0 content, MIT code [V FrequencyWords README, raw.githubusercontent.com, read 2026-12-09] | [V] | **primary (interim)**, lemmatised by Okiri |
 | Okiri pool captions | Okiri's own counts of what learners hear | the clip pool | target about 2M running words [V-doc: `docs/languages/sk.md` §2.1] | okiri-own, counting only, never redistributed | planned | future primary (roles swap, owner decision) |
-| UD_Slovak-SNK + Stanza 1.15.1 | lemmatiser model and program | SNK treebank | — | CC BY-SA 4.0 (treebank) [V]; Apache 2.0 (Stanza) [V]; weights not read | [V] | lemmatiser |
-| SNK spoken lemma list `s-hovor-6.0` | spoken lemma frequencies | Slovak spoken corpus | 90,946 lemmas, 5,469,884 word tokens [V computed] | no licence stated on the list page or in the file; corpora page: research use free after registration [V] | [V] | **cross-check internal only**, never stored or shipped, until JÚĽŠ SAV gives written terms |
-| SNK written lists `prim-11.0-public-all` | written lemma and form frequencies | main written corpus | 1,859 million tokens [V] | as above | [V] | cross-check internal only, same condition |
-| wordfreq (`sk`) | word-form frequencies | Wikipedia, subtitles, web | — | CC BY-SA 4.0 data, "unlikely to be updated again" [V] | [V] | rejected: same licence, forms only, frozen |
+| UD_Slovak-SNK + Stanza 1.15.1 | lemmatiser model and program | SNK treebank | — | CC BY-SA 4.0 (treebank) [V UD_Slovak-SNK page, universaldependencies.org, read 2026-12-09]; Apache 2.0 (Stanza) [V Stanza PyPI JSON, pypi.org, read 2026-12-09]; weights not read | [V] | lemmatiser |
+| SNK spoken lemma list `s-hovor-6.0` | spoken lemma frequencies | Slovak spoken corpus | 90,946 lemmas, 5,469,884 word tokens [V computed] | no licence stated on the list page or in the file; corpora page: research use free, search access after registration [V SNK corpora page, korpus.sk, read 2026-12-09] | [V] | **cross-check internal only**, never stored or shipped, until JÚĽŠ SAV gives written terms |
+| SNK written lists `prim-11.0-public-all` | written lemma and form frequencies | main written corpus | 1,859 million tokens (the corpora page says over 1.85 billion for prim-11.0) [V SNK corpora page, korpus.sk, read 2026-12-09] | as above | [V] | cross-check internal only, same condition |
+| wordfreq (`sk`) | word-form frequencies | Wikipedia, subtitles, web | — | CC BY-SA 4.0 data, "unlikely to be updated again" [V wordfreq README, raw.githubusercontent.com, read 2026-12-09] | [V] | rejected: same licence, forms only, frozen |
 | Leipzig Corpora Collection | form frequencies | news and web | — | CC BY per earlier Okiri notes [V-doc: `vocabulary-frequency-plan.md` §1.1]; the Slovak page returned an anti-bot page, terms not read | [I] | rejected until read |
-| Common Voice `sk` | read sentences | crowd-read text | 57 validated hours [V-doc: map §3] | CC0 [V-doc] | [V-doc] | rejected for ranking (too small, read-aloud) |
+| Common Voice `sk` | read sentences | crowd-read text | 57 validated hours [V Common Voice stats API, commonvoice.mozilla.org, read 2026-12-09] | CC0 [V-doc] | [V-doc] | rejected for ranking (too small, read-aloud) |
 | SUBTLEX-style Slovak lists | — | — | none known [I] | — | [I] | none |
 
 **Why this primary** *(judgement)*: it is the only sizeable, current, subtitle-based Slovak list
@@ -83,7 +83,7 @@ plans use the same source, so one pipeline serves all three.
 
 ## Licence obligations
 
-Following `vocabulary-frequency-plan.md` §1.2, with the CC BY-SA 4.0 §3(b) text read today [V]:
+Following `vocabulary-frequency-plan.md` §1.2, with the CC BY-SA 4.0 §3(b) text read today [V CC BY-SA 4.0 legal code, creativecommons.org, read 2026-12-09]:
 - **Server-side ranking only** (Supabase `word_frequency`; clients receive "teach next" and per-clip
   band shares): the list is used, not distributed, so share-alike does not trigger; attribution as
   good practice. Confidence is High for copyright but only **Medium** for the database right if
@@ -108,7 +108,7 @@ Following `vocabulary-frequency-plan.md` §1.2, with the CC BY-SA 4.0 §3(b) tex
 
 ## Build
 
-**Lemmatiser:** Stanza 1.15.1, licence "Apache License 2.0" [V], with its Slovak model trained on
+**Lemmatiser:** Stanza 1.15.1, licence "Apache License 2.0" [V Stanza PyPI JSON, pypi.org, read 2026-12-09], with its Slovak model trained on
 UD_Slovak-SNK, whose `LICENSE.txt` reads: "The treebank is licensed under the Creative Commons
 License Attribution-ShareAlike 4.0 International." [V]. The licence of the trained weights was not
 read; treat outputs used in a shipped file as falling under the same share-alike *(judgement; map

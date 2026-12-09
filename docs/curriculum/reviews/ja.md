@@ -11,6 +11,11 @@ applied: 22
 rejected: 0
 owner: 3
 open: 0
+evidence_pass: 2026-12-09
+evidence_sources_fetched: 9
+evidence_sources_unreachable: 2
+evidence_tags_upgraded: 4
+evidence_claims_corrected: 0
 ```
 
 # Japanese (ja): reviews and disagreement log
@@ -308,3 +313,35 @@ phonetician or teacher checked this pass either; every Japanese form stays [I] u
 rejected. The gate block's `findings_a`, `findings_b`, `applied`, `rejected` and `owner` keep
 counting the two original reviews; `open` stays 0. No id was renamed, removed or re-levelled; no
 target-language sentence was added.
+
+## Evidence pass (sources fetched)
+
+| # | source | URL | result | claims checked | upgraded | corrected |
+|---|---|---|---|---|---|---|
+| 1 | Okada 1991, "Japanese", Illustrations of the IPA, JIPA 21(2) 94–96 | https://doi.org/10.1017/S002510030000445X (PDF: https://www.cambridge.org/core/services/aop-cambridge-core/content/view/EF0E01DD40A1B2779F3ADFF96B5D97E3/S002510030000445Xa.pdf/japanese.pdf) | fetched 2026-12-09 (3-page PDF, text extracted) | five vowels, compressed /u/, vowel length, /ɡ/ as [ŋ], /N/ allophones, aspiration, devoicing, pitch-accent description | 4 | 0 |
+| 2 | Wikipedia, Japanese phonology | https://en.wikipedia.org/wiki/Japanese_phonology | fetched 2026-12-09 (first 100,000 of 135,122 characters, plus the devoicing/pitch passage after it) | consonant and vowel tables, Smith/Okada/Vance counts, /N/, /Q/, aspiration, devoicing, /h/ /t/ /s/ allophones, centralisation | 0 (existing [V, secondary] confirmed) | 0 |
+| 3 | Jōyō kanji table (Cabinet notice, 30 Nov 2010) | https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kijun/naikaku/kanji/ and https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kijun/naikaku/pdf/joyokanjihyo_20101130.pdf | fetched 2026-12-09 | notice date; 2,136 characters ("字種 2136 字" in the PDF front matter) | 0 (secondary tag replaced by the primary) | 0 |
+| 4 | JF Standard site | https://www.jfstandard.jpf.go.jp/ (redirects to http://www.jfstandard.jpf.go.jp/top/ja/render.do) | fetched 2026-12-09 | CEFR as basis, Minna no Can-do site; levels A1–C2 and Marugoto not listed on the page | 0 (existing [V] confirmed) | 0 |
+| 5 | wordfreq README | https://raw.githubusercontent.com/rspeer/wordfreq/master/README.md | fetched 2026-12-09 (also curl) | licence section, "snapshot ... through about 2021 ... unlikely to be updated again", CSV answer, ja row (Large, WP, Subs, Web, Twitter, Reddit) | 0 (existing [V] confirmed) | 0 |
+| 6 | wordfreq NOTICE.md | https://raw.githubusercontent.com/rspeer/wordfreq/master/NOTICE.md | fetched 2026-12-09 | credit naming, "serious violation" | 0 (confirmed) | 0 |
+| 7 | BCCWJ frequency list | https://clrd.ninjal.ac.jp/bccwj/freq-list.html | fetched 2026-12-09 | free for research and education; commercial use not stated on the page; Version 1.0, marked obsolete | 0 (confirmed) | 0 |
+| 8 | Tatoeba terms of use | https://tatoeba.org/en/terms_of_use | fetched 2026-12-09 | CC BY 2.0 FR default, CC0 rule, "not generally opposed to ... commercial purposes" | 0 (confirmed) | 0 |
+| 9 | NINJAL UniDic commercial use | https://clrd.ninjal.ac.jp/unidic/commerce_use.html | fetched 2026-12-09 | GPL 2.0 / LGPL 2.1 / modified BSD triple licence, commercial use free | 0 (confirmed) | 0 |
+| 10 | JLPT CEFR reference page (English) | https://www.jlpt.jp/e/about/cefr_reference.html | unreachable: HTTP 302 to a maintenance page | JLPT/CEFR claim (map call 17) | 0 | 0 |
+| 11 | JLPT CEFR reference page (Japanese) | https://www.jlpt.jp/about/cefr_reference.html | unreachable: HTTP 302 to https://www.jlpt.jp/maintenance.html | same | 0 | 0 |
+
+Not fetched: the CC BY-SA 4.0 legal code (the `licence_checked` date stays as recorded by the
+migration, which read it with curl); Okada 1999, Vance 2008, Labrune 2012 (print); Leipzig and the
+Reference Framework PDF (earlier failures, not retried). The brief named Okada 1991; the
+phonology gate cited Okada 1999 through Wikipedia, so both now appear.
+
+| # | file | concept or section | before | after | source |
+|---|---|---|---|---|---|
+| 1 | phonology/ja.md | Inventory, /ɡ/ | "[ŋ] word-internally is older Tokyo usage ... [I]" | "[ŋ] medially except among younger speakers, who often use [ɣ] between vowels" [V Okada 1991] | Okada 1991 p. 95 |
+| 2 | phonology/ja.md | Prosody, pitch accent | first two morae differ, lexical fall, flat words have no fall (untagged [I]) | tagged [V Okada 1991]; "four patterns" stays [I] | Okada 1991 pp. 95–96 |
+
+No claim was contradicted by a fetched source. Rows 1–2 are upgrades with a refined wording, not
+corrections. Two additions of nuance, not tag changes: Okada 1991 says /p t ts k/ are "weakly if
+ever aspirated" (Wikipedia: "slightly aspirated"), recorded beside the existing tag; and devoicing
+does not occur in accented or lengthened syllables, final unaccented /su/ often reduces to [s].
+The JLPT hedge (log D8) stays open to the owner because jlpt.jp was in maintenance again.

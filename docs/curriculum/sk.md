@@ -533,10 +533,10 @@ Goethe lists [I]. Okiri's targets are the same planning numbers as French D5: ab
 |---|---|---|---|
 | Okiri clip pool captions (manual captions, then automatic captions and Scribe) | What learners actually hear | Counting only, never redistributed | [I] |
 | OpenSubtitles Slovak (OPUS) | Scripted film and TV dialogue at volume | No formal licence; counts only, server-side (`vocabulary-frequency-plan.md` §1.1) | [I] |
-| Slovak National Corpus: the Slovak spoken corpus, and published frequency lists of lemmas and word forms | Real spoken Slovak, and lemma frequencies | Free for research after registration; commercial terms to ask | [V that both exist; licence I] |
-| SNK main written corpus prim-11.0 (over 1.85 billion tokens, released 11 April 2025) | Written profile for reading | As above | [V] |
-| Common Voice `sk` (57 validated hours, 274 speakers) | Read sentences with transcripts | CC0 | [V] |
-| Slovak Wikipedia (262,801 articles) | Written register | CC BY-SA 4.0 | [V count] |
+| Slovak National Corpus: the Slovak spoken corpus, and published frequency lists of lemmas and word forms | Real spoken Slovak, and lemma frequencies | Research use free, search access after registration (SNK page); commercial terms to ask | [V SNK corpora page, korpus.sk, read 2026-12-09 that both exist and for the research-use statement; commercial terms I] |
+| SNK main written corpus prim-11.0 (over 1.85 billion tokens, released 11 April 2025) | Written profile for reading | As above | [V SNK corpora page, korpus.sk, read 2026-12-09] |
+| Common Voice `sk` (57 validated hours, 274 speakers) | Read sentences with transcripts | CC0 [I] | [V Common Voice stats API, commonvoice.mozilla.org, read 2026-12-09 for hours and speakers; licence not on that page] |
+| Slovak Wikipedia (262,837 articles) | Written register | CC BY-SA 4.0 [I] | [V Slovak Wikipedia siteinfo API, sk.wikipedia.org, read 2026-12-09 for the count; licence not on that page] |
 
 **Ranking rule** *(judgement)*: rank lemmas by spoken frequency (pool captions and OpenSubtitles),
 check against the SNK spoken corpus and frequency lists, break ties by written frequency, and flag
@@ -556,19 +556,19 @@ so that frequent bohemisms can be taught for recognition.
 
 The full notes are `docs/curriculum/phonology/sk.md`; at the migration (9 December 2026) the
 inventory, voicing, stress, rhythmic-law and regional points were checked there against the JIPA
-illustration of Slovak (Hanulíková and Hamann 2010) [V]. The summary below is kept as reviewed.
+illustration of Slovak (Hanulíková and Hamann 2010) [V HH 2010 JIPA Slovak, cambridge.org, read 2026-12-09]. The summary below is kept as reviewed.
 
 **Vowels.** Five short vowels and their long counterparts, *ä*, and the diphthongs *ia, ie, iu, ô*
-(`vowel-length`, `diphthongs-and-a-umlaut`) [I]. Length is written and independent of stress; the
+(`vowel-length`, `diphthongs-and-a-umlaut`) [V HH 2010 JIPA Slovak, cambridge.org, read 2026-12-09]. Length is written and independent of stress; the
 rhythmic law limits long syllables in a row (`rhythmic-law`).
 
-**Consonants.** The soft *ď, ť, ň, ľ*, including soft *d, t, n, l* before *e* and *i* in native words
-(`soft-consonants`); syllabic *r* and *l* and their long forms (`syllabic-r-l`); *dz*, *dž* and *ch*
-(`dz-dz-and-ch`); voicing assimilation, final devoicing and the voicing carried across words
-(`consonant-clusters-and-voicing`, `assimilation-across-words`) [I].
+**Consonants.** The soft *ď, ť, ň, ľ* [V HH 2010 JIPA Slovak, cambridge.org, read 2026-12-09], including soft *d, t, n, l* before *e* and *i* in native words
+(`soft-consonants`) [I]; syllabic *r* and *l* and their long forms (`syllabic-r-l`) [V HH 2010 JIPA Slovak, cambridge.org, read 2026-12-09]; *dz*, *dž* and *ch*
+(`dz-dz-and-ch`) [V HH 2010 JIPA Slovak, cambridge.org, read 2026-12-09]; voicing assimilation, final devoicing and the voicing carried across words
+(`consonant-clusters-and-voicing`, `assimilation-across-words`) [V HH 2010 JIPA Slovak, cambridge.org, read 2026-12-09].
 
 **Stress and prosody.** Stress on the first syllable (`first-syllable-stress`), with eastern dialects
-stressing the second-to-last [I].
+stressing the second-to-last [V HH 2010 JIPA Slovak, cambridge.org, read 2026-12-09].
 
 **What can be scored automatically** *(judgement; verify with the MMS-based scorer)*:
 - reliably: long against short vowels, *ď, ť, ň* against *d, t, n*, *ch*, syllabic *r* and *l*, stress
@@ -648,7 +648,7 @@ In rough order of impact:
    Ukrainian communities against those communities' own published style guidance, read by AI, so
    that it is respectful.
 8. **Vocabulary numbers.** No open official word list per level is known; confirm.
-9. **SNK licence.** The corpus is free for research after registration [V]; ask JÚĽŠ for commercial
+9. **SNK licence.** Use for research is free and search access follows registration [V SNK corpora page, korpus.sk, read 2026-12-09]; ask JÚĽŠ for commercial
    terms before using its frequency lists in a product.
 
 Added at the migration to `docs/languages/STANDARD.md` (9 December 2026): every item the interim
@@ -688,25 +688,26 @@ review left open is an `owner` row of the disagreement log in `docs/curriculum/r
 
 ## 7. Sources
 
-- Jazykovedný ústav Ľudovíta Štúra SAV. https://www.juls.savba.sk [site reachable, V]; dictionary
-  portal https://slovnik.juls.savba.sk [site reachable, V; contents I]
+- Jazykovedný ústav Ľudovíta Štúra SAV. https://www.juls.savba.sk [V juls.savba.sk, read 2026-12-09: reachable; no licence or terms page listed]; dictionary
+  portal https://slovnik.juls.savba.sk [V slovnik.juls.savba.sk, read 2026-12-09: lists Krátky slovník slovenského jazyka (2003) and Pravidlá slovenského pravopisu (2013)]
 - Slovenský národný korpus, corpora page: prim-11.0 created 26 February 2025, released 11 April 2025,
-  over 1.85 billion tokens, free for research after registration; frequency lists of lemmas and word
+  over 1.85 billion tokens, research use free and search access after registration; frequency lists of lemmas and word
   forms; the Slovak spoken corpus; the ERRKORP learner corpus.
-  https://korpus.sk/korpusy-a-databazy/korpusy-snk/ [V, read 8 December 2026]
+  https://korpus.sk/korpusy-a-databazy/korpusy-snk/ [V SNK corpora page, korpus.sk, read 2026-12-09]
 - *Pravidlá slovenského pravopisu*, 4th edition (2013); *Krátky slovník slovenského jazyka*;
   *Morfológia slovenského jazyka* (1966); Pauliny, *Slovenská gramatika*; Kráľ, *Pravidlá slovenskej
   výslovnosti*. [I]
-- Slovake.eu, free Slovak course and dictionary. https://slovake.eu [site reachable, V]
+- Slovake.eu, free Slovak course and dictionary. https://slovake.eu [V slovake.eu, read 2026-12-09: "entirely free", courses A1 to B2]
 - Universal Dependencies, UD_Slovak-SNK treebank.
-  https://universaldependencies.org/treebanks/sk_snk/index.html [V: CC BY-SA 4.0]
+  https://universaldependencies.org/treebanks/sk_snk/index.html [V UD_Slovak-SNK page, universaldependencies.org, read 2026-12-09: CC BY-SA 4.0]
 - Mozilla Common Voice language statistics (`sk`: 57 validated hours, 274 speakers).
-  https://commonvoice.mozilla.org/api/v1/stats/languages [V, 8 December 2026]
-- Slovak Wikipedia statistics (262,801 articles).
-  https://sk.wikipedia.org/w/api.php?action=query&meta=siteinfo&siprop=statistics [V, 8 December 2026]
+  https://commonvoice.mozilla.org/api/v1/stats/languages [V Common Voice stats API, commonvoice.mozilla.org, read 2026-12-09]
+- Slovak Wikipedia statistics (262,837 articles on 9 December 2026; 262,801 on 8 December).
+  https://sk.wikipedia.org/w/api.php?action=query&meta=siteinfo&siprop=statistics [V Slovak Wikipedia siteinfo API, sk.wikipedia.org, read 2026-12-09]
 - Hanulíková, A. & Hamann, S. (2010). Slovak. *Journal of the International Phonetic Association*
-  40(3), 373–378, doi:10.1017/S0025100310000162 [V, read 9 December 2026 at the migration; see
-  `docs/curriculum/phonology/sk.md`]
+  40(3), 373–378, doi:10.1017/S0025100310000162, PDF at
+  https://www.cambridge.org/core/services/aop-cambridge-core/content/view/S0025100310000162 [V HH 2010 JIPA Slovak, cambridge.org, read 2026-12-09] (first read at the migration; see
+  `docs/curriculum/phonology/sk.md`)
 - Council of Europe (2020). *CEFR Companion Volume*. (Via `can-do.md`.)
 - Internal: `docs/curriculum/can-do.md`; `docs/curriculum/es.md`, `de.md` (format); `ro.md`, `cs.md`
   (sibling maps of this round); `docs/launch-languages.md` §2–3; `docs/vocabulary-frequency-plan.md`

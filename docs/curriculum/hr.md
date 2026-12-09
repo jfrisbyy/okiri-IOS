@@ -229,7 +229,7 @@ Can-dos: `cando.a1.*` (`can-do.md` §1, A1).
 | `days-months-seasons` | vocabulary | Days and seasons, and the Croatian month names, which are Slavic words (siječanj, veljača ...) rather than the Latin names used in neighbouring standards; dates with an ordinal and a full stop | `numbers-time` | Pravopis [I]; HG [I] |
 | `common-adjectives` | vocabulary | The most frequent adjectives with their agreeing forms | `adjective-agreement` | frequency list (§3) |
 | `common-verbs` | vocabulary | The most frequent verbs in speech, each with its present stem and l-participle | `present-tense-classes` | frequency list (§3) |
-| `letters-and-diacritics` | pronunciation | The 30 letters of the Latin alphabet (gajica), including č, ć, dž, đ, š, ž, and the two-letter units lj and nj, each one sound | — | ZHJ [V]; Pravopis [I] |
+| `letters-and-diacritics` | pronunciation | The 30 letters of the Latin alphabet (gajica), including č, ć, dž, đ, š, ž, and the two-letter units lj and nj, each one sound | — | ZHJ [V]; Pravopis (letter count) [V Hrvatski pravopis §2 Slova, pravopis.hr/slova/, read 2026-12-09] |
 | `one-letter-one-sound` | pronunciation | Spelling is close to one letter for one sound, with assimilated consonants also written, so a learner can read aloud from day one | `letters-and-diacritics` | Pravopis [I] |
 | `c-and-c-pairs` | pronunciation | The harder č and dž against the softer ć and đ; many speakers merge them, so the pairs are taught for spelling and recognition and are not scored in speech | `letters-and-diacritics` | Pravopis [I]; spoken-usage note [I] |
 | `syllabic-r` | pronunciation | r as the vowel of a syllable between consonants (trg, prst, the first syllable of Hrvatska) | `letters-and-diacritics` | HG (phonology) [I] |

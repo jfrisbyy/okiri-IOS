@@ -3,7 +3,7 @@
 ```gate
 language: hr
 variety: Standard Croatian (hrvatski standardni jezik), Štokavian-based, ijekavian, Latin script (gajica); Hrvatski pravopis (IHJJ 2013) as the orthographic reference
-inventory_source: Landau, Lončarić, Horga & Škarić (1999), "Croatian", Handbook of the International Phonetic Association, pp. 66–68, as tabulated at https://en.wikipedia.org/wiki/Serbo-Croatian_phonology [V, secondary: read 2026-12-09; the Handbook itself was not opened]
+inventory_source: Landau, Lončarić, Horga & Škarić (1999), "Croatian", Handbook of the International Phonetic Association, pp. 66–69, as tabulated at https://en.wikipedia.org/wiki/Serbo-Croatian_phonology [V, secondary: read 2026-12-09; the Handbook itself was not opened]
 pronunciation_concepts: 24
 ```
 
@@ -20,7 +20,7 @@ are [I] unless tagged. No example sentences.
 **Vowels.** Five qualities, each short or long; length is distinctive and not written outside
 dictionaries. Unstressed vowels are shorter than stressed ones. Syllabic *r* is the nucleus of a
 syllable between consonants (`syllabic-r`); it can be short or long. Schwa occurs only as an
-allophone (the glide around syllabic *r*). [V, secondary: en.wikipedia.org/wiki/Serbo-Croatian_phonology, read 9 Dec 2026, which tabulates Landau, Lončarić, Horga & Škarić 1999, "Croatian", *Handbook of the International Phonetic Association*, pp. 66–68]
+allophone; the vocalic glide around syllabic *r* is of indeterminate quality and is not identified with any phoneme. [V, secondary: en.wikipedia.org/wiki/Serbo-Croatian_phonology, read 9 Dec 2026, which tabulates Landau, Lončarić, Horga & Škarić 1999, "Croatian", *Handbook of the International Phonetic Association*, pp. 66–69]
 
 | | Front | Central | Back |
 |---|---|---|---|
@@ -28,7 +28,7 @@ allophone (the glide around syllabic *r*). [V, secondary: en.wikipedia.org/wiki/
 | Mid | /e/ /eː/ *e* | | /o/ /oː/ *o* |
 | Open | | /a/ /aː/ *a* | |
 
-Source of the table: [V, secondary: en.wikipedia.org/wiki/Serbo-Croatian_phonology, read 9 Dec 2026, which tabulates Landau, Lončarić, Horga & Škarić 1999, "Croatian", *Handbook of the International Phonetic Association*, pp. 66–68]
+Source of the table: [V, secondary: en.wikipedia.org/wiki/Serbo-Croatian_phonology, read 9 Dec 2026, which tabulates Landau, Lončarić, Horga & Škarić 1999, "Croatian", *Handbook of the International Phonetic Association*, pp. 66–69]
 
 **The long jat reflex *ije*.** Its status is disputed: the IHJJ grammar (Barić, Lončarić, Malić, Znika
 1997) describes it as a diphthong, and phoneticians (Kapović 2007) reject that as having no basis in
@@ -51,17 +51,17 @@ orthoepic norm, two syllables are widespread and accepted, the count is feedback
 | Lateral | | /l/ *l* | | /ʎ/ *lj* | |
 | Trill | | /r/ *r* | | | |
 
-Source of the table: [V, secondary: en.wikipedia.org/wiki/Serbo-Croatian_phonology, read 9 Dec 2026, which tabulates Landau, Lončarić, Horga & Škarić 1999, "Croatian", *Handbook of the International Phonetic Association*, pp. 66–68]. The page notes that *v* is phonetically a weak fricative but patterns as a
+Source of the table: [V, secondary: en.wikipedia.org/wiki/Serbo-Croatian_phonology, read 9 Dec 2026, which tabulates Landau, Lončarić, Horga & Škarić 1999, "Croatian", *Handbook of the International Phonetic Association*, pp. 66–69]. The page notes that *v* is phonetically a weak fricative but patterns as a
 sonorant (it does not take part in voicing assimilation as a fricative would).
 
-**Main allophones** (same source, Landau et al. 1999 pp. 67–68) [V, secondary]: /m/ is labiodental
+**Main allophones** (same source, Landau et al. 1999 pp. 66–69) [V, secondary]: /m/ is labiodental
 before /f, v/; /n/ is velar before /k, ɡ/; /t͡s, f, x/ are voiced before voiced consonants; *š*, *ž* are
 retracted before *ć*, *đ*; /x/ may be [h] at the start of a cluster; a glottal stop may separate vowels
 across a word boundary.
 
 **Pitch accent.** The standard is described with four accents on the stressed syllable (short falling,
 short rising, long falling, long rising) plus post-accent length; pretonic syllables are short
-[V, secondary: same page, section "Pitch accent"]. The same page says most speakers in Croatia do not
+[V, secondary: same page, section "Pitch accent"]. The same page says most speakers in Serbia and Croatia do not
 distinguish short rising from short falling and shorten most unstressed long vowels [V, secondary].
 This is why Okiri never scores tone.
 
@@ -73,9 +73,10 @@ This is why Okiri never scores tone.
 
 - **Letters:** 30 letters of the Latin alphabet (*gajica*), with *č, ć, dž, đ, š, ž* and the
   two-letter units *lj*, *nj*, *dž*, each one sound; the Croatian Language Act makes Latin script the
-  script of official use [V-doc: map header, ZHJ read 8 Dec 2026] (`letters-and-diacritics`).
+  script of official use [V-doc: map header, ZHJ read 8 Dec 2026] (`letters-and-diacritics`). The count
+  (27 single letters and 3 digraphs, *dž*, *lj*, *nj*) is [V Hrvatski pravopis §2 Slova, pravopis.hr/slova/, read 2026-12-09].
 - **Assimilation is written:** voicing assimilation shows in spelling (the *sladak*/*slatka* type),
-  with the exceptions Pravopis keeps (`voicing-assimilation`) [I].
+  with the exceptions Pravopis keeps (`voicing-assimilation`) [V Hrvatski pravopis §3.2.1 Jednačenje po zvučnosti, pravopis.hr/pravilo/jednacenje-po-zvucnosti/6/, read 2026-12-09: the rule is written, and the page lists the cases where assimilation is pronounced but not written, such as *d* before *c č ć s š* and Latin *sub-* before *p* and *ad-*; the *sladak*/*slatka* pair itself is not on the page, the type is shown by *vrabac*/*vrapca*].
 - **Jat in spelling:** long *ije* against short *je*, and the alternations inside a word's forms
   (*re* after consonant plus *r*; *lj*, *nj* before short jat) are in `ije-je-spelling` and
   `sound-changes-in-endings` [V-doc: map rows, review A3].
@@ -90,9 +91,9 @@ This is why Okiri never scores tone.
 - **Prosody:** free stress, not on the final syllable of polysyllables in the standard; four pitch
   accents (short falling, short rising, long falling, long rising) and post-accent length in the
   described standard; many speakers, including much of Zagreb, have stress without tonal
-  contrast. Distribution [I]: falling accents only on the first syllable or a one-syllable word,
-  rising accents never on the last syllable, which is why stress is never final in the standard and
-  why stress can move onto a proclitic (`proclitic-stress-shift`). Okiri teaches stress and length,
+  contrast. Distribution: falling tone generally only on the first syllable or a one-syllable word,
+  rising tone generally on any syllable except the last, which is why stress is rarely final in the
+  standard [V Wikipedia Serbo-Croatian phonology, en.wikipedia.org/wiki/Serbo-Croatian_phonology, read 2026-12-09]; the same page says a proclitic may take a falling tone from the next word but that this is "almost absent from Croatian Neo-Shtokavian idioms", so the shift (`proclitic-stress-shift`) is recognition only and rare in Croatian speech [V, same page]. Okiri teaches stress and length,
   treats tone as listening only (map judgement call 5).
 
 Secondary source check [V, secondary: same page, read 9 Dec 2026]: "the accent can be on any syllable,
@@ -146,7 +147,7 @@ clipped infinitives (*ić*, *doć*) and dropped *h* in colloquial speech.
 - **Common errors:** Reading lj and nj as two sounds; dropping diacritics in typed answers; en speakers reading c as k and j as the English j. [I]
 - **Minimal pairs:** label families *s*/*š*, *z*/*ž*, *c*/*č*, *l*/*lj*, *n*/*nj*; single-word pairs to be drawn from HJP when items are written, none invented here [I].
 - **Scoring:** transcript-only today (did ASR return the right letters?); phoneme scoring later.
-- **Sources:** ZHJ [V]; Pravopis [I]. Notes text: `notes/hr.md` (author and resolver, 9 Dec 2026, reviewed in `reviews/hr.md`).
+- **Sources:** ZHJ [V]; Pravopis (letter count) [V Hrvatski pravopis §2 Slova, pravopis.hr/slova/, read 2026-12-09]. Notes text: `notes/hr.md` (author and resolver, 9 Dec 2026, reviewed in `reviews/hr.md`).
 
 ### `one-letter-one-sound`
 - **Target:** spelling = sound, including written assimilation.
@@ -181,10 +182,10 @@ clipped infinitives (*ić*, *doć*) and dropped *h* in colloquial speech.
 - **Common errors:** reading *ije* as two full syllables (en, es); writing *je* for *ije* and vice versa.
 - **Minimal pairs:** alternations inside one word's forms rather than minimal pairs: the *dijete*/*djeca*, *vrijeme*/*vremena*, *lijep*/*ljepši* types [V-doc: map row, review A3].
 - **Scoring:** transcript-only; ASR usually returns the standard spelling regardless.
-- **Sources:** Pravopis [I]. Notes text: `notes/hr.md` (author and resolver, 9 Dec 2026, reviewed in `reviews/hr.md`).
+- **Sources:** Pravopis §3.3 Ije/je/e, pravopis.hr/pravilo/ije-je-e/9/: long syllable written *ije*, short syllable written *je* [V Hrvatski pravopis §3.3, pravopis.hr/pravilo/ije-je-e/9/, read 2026-12-09]; the one-syllable norm and the *re*, *lj*, *nj* alternations are not on that page [I]. Notes text: `notes/hr.md` (author and resolver, 9 Dec 2026, reviewed in `reviews/hr.md`).
 
 ### `stress-placement`
-- **Target:** free stress, never on the last syllable of polysyllables in the standard. Reading aid: at A1–A2 new words carry a neutral stress mark (bold or underline) and a macron on long vowels, faded at B1; the four dictionary accent diacritics, which encode pitch accent, appear only from `pitch-accent-recognition` (B1) *(judgement)*. Distribution: falling accents only on the first syllable or a one-syllable word; rising accents never on the last syllable; hence "never final" [I].
+- **Target:** free stress, never on the last syllable of polysyllables in the standard. Reading aid: at A1–A2 new words carry a neutral stress mark (bold or underline) and a macron on long vowels, faded at B1; the four dictionary accent diacritics, which encode pitch accent, appear only from `pitch-accent-recognition` (B1) *(judgement)*. Distribution: falling accents generally only on the first syllable or a one-syllable word; rising accents generally on any syllable except the last; hence stress is rarely final ([V Wikipedia Serbo-Croatian phonology (tabulating Landau et al. 1999), en.wikipedia.org/wiki/Serbo-Croatian_phonology, read 2026-12-09]); loanwords with final stress are learnt per word [I].
 - **Common errors:** fr final stress; es and pt-BR penultimate habit.
 - **Minimal pairs:** none used: stress-only pairs are rare; stress is shown per word on the card [I].
 - **Scoring:** stress position on known words (with care, MMS-based later).
@@ -240,7 +241,7 @@ clipped infinitives (*ić*, *doć*) and dropped *h* in colloquial speech.
 - **Sources:** HG (phonology) [I]. Notes text: `notes/hr.md` (author and resolver, 9 Dec 2026, reviewed in `reviews/hr.md`).
 
 ### `pitch-accent-recognition`
-- **Target:** four accents (short/long, falling/rising) plus post-accent length; distribution: falling accents only on the first syllable or a one-syllable word, rising accents never on the last syllable [I]. Reading aid: the four dictionary accent marks are introduced here, not before (A1–A2 cards use a neutral stress mark and a macron for length) *(judgement)*.
+- **Target:** four accents (short/long, falling/rising) plus post-accent length; distribution: falling accents generally only on the first syllable or a one-syllable word, rising accents generally on any syllable except the last [V Wikipedia Serbo-Croatian phonology (tabulating Landau et al. 1999), en.wikipedia.org/wiki/Serbo-Croatian_phonology, read 2026-12-09]. Reading aid: the four dictionary accent marks are introduced here, not before (A1–A2 cards use a neutral stress mark and a macron for length) *(judgement)*.
 - **Common errors:** Over-investing in producing tones that many natives, including much of Zagreb, do not use; zh-Hans speakers mapping pitch accent onto lexical tone. [I]
 - **Minimal pairs:** the four accents heard on one word's forms: *lònac* (short rising), *lónca* (long rising), *lȏnci* (long falling), *lȍnācā* (short falling) [V, secondary: the phonology page cited under Inventory, read 9 Dec 2026].
 - **Scoring:** never scored. Recognition only.
@@ -261,7 +262,7 @@ clipped infinitives (*ić*, *doć*) and dropped *h* in colloquial speech.
 - **Sources:** spoken-usage note [I]. Notes text: `notes/hr.md` (author and resolver, 9 Dec 2026, reviewed in `reviews/hr.md`).
 
 ### `proclitic-stress-shift`
-- **Target:** stress moving to a preposition or *ne* in careful standard speech.
+- **Target:** stress moving to a preposition or *ne* in careful standard speech (the source describes the shift as "almost absent from Croatian Neo-Shtokavian idioms", so it stays a recognition-only item [V Wikipedia Serbo-Croatian phonology, en.wikipedia.org/wiki/Serbo-Croatian_phonology, read 2026-12-09]).
 - **Common errors:** Expecting the stress to move in all speech (it is a careful-standard feature, recognition only); missing the word boundary when a preposition carries the stress. [I]
 - **Minimal pairs:** preposition plus noun with and without the stress on the preposition (the *u grad* type), by label [V-doc: map row].
 - **Scoring:** never scored; recognition. Recognition only.

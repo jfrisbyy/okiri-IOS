@@ -36,15 +36,15 @@ the Ľudovít Štúr Institute of Linguistics (JÚĽŠ SAV); accepted spoken var
   level-up; 229 and 206 after the migration), `validate.py` OK; all 103 shared ids of `can-do.md` §2 present [V computed: `python3
   docs/curriculum/validate.py docs/curriculum/sk.md`, and an id-by-id check against `can-do.md` §2].
 - FrequencyWords: the repository `README.md` ("MIT License for code. CC-by-sa-4.0 for content.") and
-  `LICENSE` (MIT), and the file `content/2018/sk/sk_full.txt`, downloaded and counted [V; V computed].
+  `LICENSE` (MIT), and the file `content/2018/sk/sk_full.txt`, downloaded and counted [V; V computed]; README quote re-read [V FrequencyWords README, raw.githubusercontent.com, read 2026-12-09].
 - The Slovak National Corpus (SNK) frequency-list page and the spoken-corpus page: the lists are
   openly downloadable, but **no licence or terms of use are stated** on the list page; the
   downloaded spoken lemma list `s-hovor-6.0-lemma_frequency.txt` has no licence header [V; V
-  computed]. The corpora page states that use for research purposes is free after registration [V].
-- UD_Slovak-SNK `LICENSE.txt` (CC BY-SA 4.0) and Stanza 1.15.1 on PyPI (Apache License 2.0) [V].
+  computed]. The corpora page states that use for research purposes is free and that search access follows registration [V SNK corpora page, korpus.sk, read 2026-12-09].
+- UD_Slovak-SNK `LICENSE.txt` (CC BY-SA 4.0; the treebank page confirms the licence [V UD_Slovak-SNK page, universaldependencies.org, read 2026-12-09]) and Stanza 1.15.1 on PyPI (Apache License 2.0 [V Stanza PyPI JSON, pypi.org, read 2026-12-09]).
 - wordfreq README: Slovak is supported from three sources, data under CC BY-SA 4.0, and the data is
-  "unlikely to be updated again" [V].
-- The CC BY-SA 4.0 legal code, §3(b) ShareAlike [V].
+  "unlikely to be updated again" [V wordfreq README, raw.githubusercontent.com, read 2026-12-09].
+- The CC BY-SA 4.0 legal code, §3(b) ShareAlike [V CC BY-SA 4.0 legal code, creativecommons.org, read 2026-12-09].
 - The Leipzig Corpora Collection Slovak download page could **not** be read: it returned an
   anti-bot ("Making sure you're not a bot!") page to the script. Leipzig is not cleared here.
 
@@ -395,42 +395,42 @@ the same ids and apply to the entries below even where an entry names no native 
 - **Use:** length separates words and endings; hearing and reading case endings depends on it.
 - **Pitfalls:** en: stressed vowels lengthened and unstressed ones shortened; es, pt-BR, fr: length ignored; zh-Hans: length heard as tone.
 - **Teach and prove:** clap-length listening, then minimal-pair choice. Mastery: hears length in endings. Scoring: transcript-only where length changes the word; duration scoring later (MMS). Full target, errors and scoring: `docs/curriculum/phonology/sk.md`.
-- **Sources:** PSP [I]; Kráľ [I]; map row and contrast notes [V-doc: `docs/curriculum/sk.md`]; Slovak forms named here [I]; Use and Pitfalls lines added at the migration [I], Pitfalls drawn from the hard-contrast table (`docs/curriculum/phonology/sk.md`, Concept notes) [I]
+- **Sources:** HH 2010 [V HH 2010 JIPA Slovak, cambridge.org, read 2026-12-09: five short and five long vowels, length written with the acute, Eastern dialects without phonemic quantity]; PSP [I]; Kráľ [I]; map row and contrast notes [V-doc: `docs/curriculum/sk.md`]; Slovak forms named here [I]; Use and Pitfalls lines added at the migration [I], Pitfalls drawn from the hard-contrast table (`docs/curriculum/phonology/sk.md`, Concept notes) [I]
 
 ### `rhythmic-law`
 - **Form:** no two long syllables in a row inside a word; endings shorten after a long syllable; listed exceptions (third plural *-ia*, some *-iu* forms, some nouns) [I]. Minimal-pair families: adjective endings after long stems; verb first person *-am*/*-im* after a long syllable; *-ia* as an exception.
 - **Use:** choosing the short ending after a long syllable in writing and in careful speech.
 - **Pitfalls:** the long ending kept after a long syllable; the law applied to its exceptions (third plural *-ia*).
 - **Teach and prove:** spot-the-long-syllable drills (recognition), typed endings on unseen long-stem words (recall). Mastery: correct short endings in typed answers. Scoring: spelling-based in writing; feedback only in speech. Full target, errors and scoring: `docs/curriculum/phonology/sk.md`.
-- **Sources:** PSP [I]; map row and contrast notes [V-doc: `docs/curriculum/sk.md`]; Slovak forms named here [I]; Use and Pitfalls lines added at the migration [I], Pitfalls drawn from the hard-contrast table (`docs/curriculum/phonology/sk.md`, Concept notes) [I]
+- **Sources:** HH 2010 [V HH 2010 JIPA Slovak, cambridge.org, read 2026-12-09: the law of rhythmical shortening and the biely/malý contrast; the exception lists are named there but not given]; PSP [I]; map row and contrast notes [V-doc: `docs/curriculum/sk.md`]; Slovak forms named here [I]; Use and Pitfalls lines added at the migration [I], Pitfalls drawn from the hard-contrast table (`docs/curriculum/phonology/sk.md`, Concept notes) [I]
 
 ### `soft-consonants`
 - **Form:** *ď ť ň ľ* against *d t n l*; *de, te, ne, le, di, ti, ni, li* soft in native words, except a short native list (*ten*, *tento*, *jeden*, *teda*, *vtedy*) and the adjective endings *-é, -ého, -ému*, which are hard, and many loans [I; to verify in Kráľ]. Minimal-pair families: soft against hard before *e* and *i*; native rule against the native exception list and loans.
 - **Use:** reading *de, te, ne, le, di, ti, ni, li* in native words and the háček letters from the first lesson.
 - **Pitfalls:** en, es, fr: plain *d, t, n* before *e* and *i*; softness applied to the native exception list and to loans; hi: *ť, ď* said as the affricates of *č, dž*.
 - **Teach and prove:** reading rule with a native exception list plus loans; the softness reading aid never marks the exceptions (`docs/curriculum/phonology/sk.md`, Sound and spelling). Mastery: chooses soft or hard reading of native words and exceptions (recognition) and reads them with softness (feedback). Scoring: *ď ť ň* scored later by phoneme scorer; *ľ* against *l* never scored (western plain *l* accepted). Full target, errors and scoring: `docs/curriculum/phonology/sk.md`.
-- **Sources:** PSP [I]; Kráľ [I]; spoken-usage note [I]; map row and contrast notes [V-doc: `docs/curriculum/sk.md`]; Slovak forms named here [I]; Use and Pitfalls lines added at the migration [I], Pitfalls drawn from the hard-contrast table (`docs/curriculum/phonology/sk.md`, Concept notes) [I]
+- **Sources:** HH 2010 [V HH 2010 JIPA Slovak, cambridge.org, read 2026-12-09: l/ľ contrast neutralised before front vowels, and before all vowels in Western dialects; the native exception list is not in this source]; PSP [I]; Kráľ [I]; spoken-usage note [I]; map row and contrast notes [V-doc: `docs/curriculum/sk.md`]; Slovak forms named here [I]; Use and Pitfalls lines added at the migration [I], Pitfalls drawn from the hard-contrast table (`docs/curriculum/phonology/sk.md`, Concept notes) [I]
 
 ### `diphthongs-and-a-umlaut`
 - **Form:** *ia, ie, iu, ô* as rising diphthongs; *ä* as open vowel or as *e*. Minimal-pair families: *ie* against *é*; *ô* against *ó*.
 - **Use:** reading words with *ia, ie, iu, ô* as one syllable, and *ä* in either accepted way.
 - **Pitfalls:** a diphthong split into two syllables; *ô* read as *o*; *ä* read as *a*.
 - **Teach and prove:** listening and reading aloud. Mastery: reads diphthongs as one syllable. Scoring: diphthongs with care; *ä* never scored. Full target, errors and scoring: `docs/curriculum/phonology/sk.md`.
-- **Sources:** PSP [I]; Kráľ [I]; map row and contrast notes [V-doc: `docs/curriculum/sk.md`]; Slovak forms named here [I]; Use and Pitfalls lines added at the migration [I], Pitfalls drawn from the hard-contrast table (`docs/curriculum/phonology/sk.md`, Concept notes) [I]
+- **Sources:** HH 2010 [V HH 2010 JIPA Slovak, cambridge.org, read 2026-12-09: four rising diphthongs ia, ie, iu, ô; ä listed but often merged with e]; PSP [I]; Kráľ [I]; map row and contrast notes [V-doc: `docs/curriculum/sk.md`]; Slovak forms named here [I]; Use and Pitfalls lines added at the migration [I], Pitfalls drawn from the hard-contrast table (`docs/curriculum/phonology/sk.md`, Concept notes) [I]
 
 ### `syllabic-r-l`
 - **Form:** *r* and *l* as syllable nuclei; long *ŕ*, *ĺ*. Minimal-pair families: one-syllable words with no vowel letter.
 - **Use:** saying and hearing frequent words with no vowel letter.
 - **Pitfalls:** zh-Hans, es, pt-BR, hi: a vowel inserted before or after the *r* or *l*; en: a vowel-like *r*.
 - **Teach and prove:** syllable counting and repetition. Mastery: says the words without inserted vowels. Scoring: transcript-only (word identity); later syllable count. Full target, errors and scoring: `docs/curriculum/phonology/sk.md`.
-- **Sources:** Kráľ [I]; map row and contrast notes [V-doc: `docs/curriculum/sk.md`]; Slovak forms named here [I]; Use and Pitfalls lines added at the migration [I], Pitfalls drawn from the hard-contrast table (`docs/curriculum/phonology/sk.md`, Concept notes) [I]
+- **Sources:** HH 2010 [V HH 2010 JIPA Slovak, cambridge.org, read 2026-12-09: syllabic r, l and long ŕ, ĺ as nuclei (krk, vlk, mŕtvy, mĺkvy)]; Kráľ [I]; map row and contrast notes [V-doc: `docs/curriculum/sk.md`]; Slovak forms named here [I]; Use and Pitfalls lines added at the migration [I], Pitfalls drawn from the hard-contrast table (`docs/curriculum/phonology/sk.md`, Concept notes) [I]
 
 ### `first-syllable-stress`
 - **Form:** fixed initial stress; a one-syllable preposition takes the stress of the phrase. Minimal-pair families: stress against length (a long vowel need not be stressed).
 - **Use:** every word and preposition phrase; it makes speech sound Slovak and keeps word boundaries clear.
 - **Pitfalls:** fr: final stress; en, es, pt-BR: the stress of a cognate transferred; a long vowel taken for the stressed one.
 - **Teach and prove:** tapping the stressed syllable. Mastery: no final or penultimate stress habit. Scoring: feedback only for now. Full target, errors and scoring: `docs/curriculum/phonology/sk.md`.
-- **Sources:** Kráľ [I]; map row and contrast notes [V-doc: `docs/curriculum/sk.md`]; Slovak forms named here [I]; Use and Pitfalls lines added at the migration [I], Pitfalls drawn from the hard-contrast table (`docs/curriculum/phonology/sk.md`, Concept notes) [I]
+- **Sources:** HH 2010 [V HH 2010 JIPA Slovak, cambridge.org, read 2026-12-09: primary stress on the first syllable of the phonological word; prepositions with a vowel attract it]; Kráľ [I]; map row and contrast notes [V-doc: `docs/curriculum/sk.md`]; Slovak forms named here [I]; Use and Pitfalls lines added at the migration [I], Pitfalls drawn from the hard-contrast table (`docs/curriculum/phonology/sk.md`, Concept notes) [I]
 
 ### `high-frequency-spoken-forms`
 - **Form:** written forms against what is heard: *hej*, *no*, *jj*, *čau*, *ahoj*, *vďaka*, reduced *dobre*. Minimal-pair families: yes-words; greeting and thanks forms.
@@ -810,14 +810,14 @@ the same ids and apply to the entries below even where an entry names no native 
 - **Use:** saying cluster words and reading written voiced consonants that are said voiceless, and the reverse.
 - **Pitfalls:** the written letter said at the end of a word; *v* said as a full English *v* before a consonant; a vowel inserted in clusters.
 - **Teach and prove:** listen-and-spell items linked to `spelling-s-z-and-voicing`. Mastery: no epenthetic vowels in clusters. Scoring: feedback only; ASR hides voicing. Full target, errors and scoring: `docs/curriculum/phonology/sk.md`.
-- **Sources:** Kráľ [I]; map row and contrast notes [V-doc: `docs/curriculum/sk.md`]; Slovak forms named here [I]; Use and Pitfalls lines added at the migration [I], Pitfalls drawn from the hard-contrast table (`docs/curriculum/phonology/sk.md`, Concept notes) [I]
+- **Sources:** HH 2010 [V HH 2010 JIPA Slovak, cambridge.org, read 2026-12-09: final devoicing, regressive voice assimilation, the allophones of v]; Kráľ [I]; map row and contrast notes [V-doc: `docs/curriculum/sk.md`]; Slovak forms named here [I]; Use and Pitfalls lines added at the migration [I], Pitfalls drawn from the hard-contrast table (`docs/curriculum/phonology/sk.md`, Concept notes) [I]
 
 ### `dz-dz-and-ch`
 - **Form:** *dz*, *dž* as single sounds; *ch* as velar fricative and one letter after *h* in the alphabet. Minimal-pair families: *ch* against *h* and *k*.
 - **Use:** reading and alphabetising words with *dz*, *dž* and *ch*.
 - **Pitfalls:** *dz* read as *d* plus *z*; *ch* read as English *ch* or as *k*; es: *ch* read as Spanish *ch*.
 - **Teach and prove:** reading and dictionary-order items. Mastery: correct *ch* and dictionary lookup. Scoring: *ch* scorable; *dz*, *dž* with care. Full target, errors and scoring: `docs/curriculum/phonology/sk.md`.
-- **Sources:** PSP [I]; map row and contrast notes [V-doc: `docs/curriculum/sk.md`]; Slovak forms named here [I]; Use and Pitfalls lines added at the migration [I], Pitfalls drawn from the hard-contrast table (`docs/curriculum/phonology/sk.md`, Concept notes) [I]
+- **Sources:** HH 2010 [V HH 2010 JIPA Slovak, cambridge.org, read 2026-12-09: dz and dž as affricates, ch as velar x; the alphabetical order of ch is not in this source]; PSP [I]; map row and contrast notes [V-doc: `docs/curriculum/sk.md`]; Slovak forms named here [I]; Use and Pitfalls lines added at the migration [I], Pitfalls drawn from the hard-contrast table (`docs/curriculum/phonology/sk.md`, Concept notes) [I]
 
 ### `everyday-connectors`
 - **Form:** *a, ale, lebo, potom, tak, preto*.
@@ -1102,11 +1102,11 @@ the same ids and apply to the entries below even where an entry names no native 
 - **Sources:** spoken-usage note [I]; map row and contrast notes [V-doc: `docs/curriculum/sk.md`]; Slovak forms named here [I]; Use and Pitfalls lines added at the migration [I], Pitfalls drawn from the hard-contrast table (`docs/curriculum/phonology/sk.md`, Concept notes) [I]
 
 ### `assimilation-across-words`
-- **Form:** voicing carried over word boundaries before vowels and sonorants (a Slovak feature) [I]. Minimal-pair families: final obstruent + vowel-initial word.
+- **Form:** voicing carried over word boundaries before vowels [V HH 2010 JIPA Slovak, cambridge.org, read 2026-12-09] and sonorants [I] (a Slovak feature). Minimal-pair families: final obstruent + vowel-initial word.
 - **Use:** hearing word boundaries in fluent speech and linking words naturally.
 - **Pitfalls:** each word said in isolation; voicing across the boundary missed in listening.
 - **Teach and prove:** listening. Mastery: links phrases naturally. Scoring: feedback only. Full target, errors and scoring: `docs/curriculum/phonology/sk.md`.
-- **Sources:** Kráľ [I]; map row and contrast notes [V-doc: `docs/curriculum/sk.md`]; Slovak forms named here [I]; Use and Pitfalls lines added at the migration [I], Pitfalls drawn from the hard-contrast table (`docs/curriculum/phonology/sk.md`, Concept notes) [I]
+- **Sources:** HH 2010 [V HH 2010 JIPA Slovak, cambridge.org, read 2026-12-09: voicing assimilation across word boundaries, also before a vowel (vlak ide)]; Kráľ [I]; map row and contrast notes [V-doc: `docs/curriculum/sk.md`]; Slovak forms named here [I]; Use and Pitfalls lines added at the migration [I], Pitfalls drawn from the hard-contrast table (`docs/curriculum/phonology/sk.md`, Concept notes) [I]
 
 ### `spoken-fillers`
 - **Form:** *no, akože, proste, vlastne, teda, že*.
@@ -1470,11 +1470,11 @@ the same ids and apply to the entries below even where an entry names no native 
 - **Sources:** CEFR can-do layer (shared id) [V-doc: `docs/curriculum/can-do.md`]; map row and contrast notes [V-doc: `docs/curriculum/sk.md`]; Slovak forms named here [I]; Use and Pitfalls lines added at the migration [I], Pitfalls drawn from the hard-contrast table (`docs/curriculum/phonology/sk.md`, Concept notes) [I]
 
 ### `dialect-pronunciation`
-- **Form:** eastern penultimate stress and no phonemic vowel length (and none of the standard diphthongs); western speech without *ľ*, *ä*, *ô* or the rhythmic law; central speech closest to the standard (review A7) [I]. Minimal-pair families: region labels.
+- **Form:** eastern penultimate stress and no phonemic vowel length [V HH 2010 JIPA Slovak, cambridge.org, read 2026-12-09] (and none of the standard diphthongs [I]); western speech without *ľ* and often breaking the rhythmic law [V HH 2010 JIPA Slovak, cambridge.org, read 2026-12-09], without *ä*, *ô* [I]; central speech closest to the standard (review A7) [I]. Minimal-pair families: region labels.
 - **Use:** understanding eastern and western speakers in clips, comedy and travel; recognition only.
 - **Pitfalls:** eastern penultimate stress taken for an error or for another language.
 - **Teach and prove:** region-identification from real tagged clips only; a note that eastern speech sounds "short" because it has no length. Mastery: recognition only. Scoring: recognition only; never scored. Full target, errors and scoring: `docs/curriculum/phonology/sk.md`.
-- **Sources:** dialectology [I]; map row and contrast notes [V-doc: `docs/curriculum/sk.md`]; Slovak forms named here [I]; Use and Pitfalls lines added at the migration [I], Pitfalls drawn from the hard-contrast table (`docs/curriculum/phonology/sk.md`, Concept notes) [I]
+- **Sources:** HH 2010 [V HH 2010 JIPA Slovak, cambridge.org, read 2026-12-09: Eastern penultimate stress and no phonemic quantity; Western l for ľ and breaking of the rhythmic law]; dialectology [I]; map row and contrast notes [V-doc: `docs/curriculum/sk.md`]; Slovak forms named here [I]; Use and Pitfalls lines added at the migration [I], Pitfalls drawn from the hard-contrast table (`docs/curriculum/phonology/sk.md`, Concept notes) [I]
 
 ### `debate-and-persuasion`
 - **Form:** rebuttal and floor-holding frames.

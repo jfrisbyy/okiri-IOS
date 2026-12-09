@@ -258,7 +258,8 @@ def swift_configs() -> dict[str, dict]:
 
 
 def ts_language_blocks(text: str, key: str) -> dict[str, dict]:
-    m = re.search(r"\n  " + key + r":\s*\{", text)
+    # `languages: {` or, since the script line, `languages: packedFeedLanguages({`.
+    m = re.search(r"\n  " + key + r":\s*(?:\w+\()?\{", text)
     if not m:
         return {}
     i, depth = m.end(), 1

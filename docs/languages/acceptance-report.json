@@ -2,7 +2,7 @@
  {
   "code": "fr",
   "curriculum": true,
-  "runtime": false,
+  "runtime": true,
   "wired": "shipped",
   "evidence": {
    "grade": "B",
@@ -45,16 +45,12 @@
     "messages": []
    },
    "R2": {
-    "ok": false,
-    "messages": [
-     "no CONFIG.languages / CONFIG.gatedLanguages entry fr"
-    ]
+    "ok": true,
+    "messages": []
    },
    "R3": {
-    "ok": false,
-    "messages": [
-     "lexiconVersion not set"
-    ]
+    "ok": true,
+    "messages": []
    },
    "R4": {
     "ok": true,

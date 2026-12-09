@@ -696,6 +696,7 @@ struct SourcePageView: View {
     }
 
     private var mayOpenContent: Bool {
+        guard case .page = phase else { return false }
         if case .refresh = appendPhase { return false }
         return request.scope == .personal || request.revalidate != nil
     }

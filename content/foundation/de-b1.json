@@ -1748,6 +1748,1757 @@
           ]
         }
       ]
+    },
+    {
+      "id": "zu-infinitive",
+      "level": "B1",
+      "category": "grammar",
+      "prerequisites": [
+        "modal-verb-final-infinitive",
+        "separable-verbs"
+      ],
+      "teaching": {
+        "rule": "After many verbs, nouns and adjectives, introduce a second action with zu plus the infinitive. With a separable verb, put zu between the prefix and stem. A modal or lassen instead takes a bare infinitive. Use context to identify who performs the second action.",
+        "examples": [
+          {
+            "fr": "Die Tür klemmte. Ich versuchte, sie aufzumachen.",
+            "en": "The door was stuck. I tried to open it.",
+            "note": "Aufmachen has a separable prefix."
+          },
+          {
+            "fr": "Er hat wenig Zeit. Trotzdem hofft er, mitzukommen.",
+            "en": "He has little time. Even so, he hopes to come along.",
+            "note": "Hoffen introduces a zu-infinitive."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Das Kind ist müde. Es möchte schlafen.",
+            "en": "The child is tired. The child wants to sleep.",
+            "note": "Möchte takes a bare infinitive."
+          }
+        ],
+        "commonMistake": "Keep aufzumachen together. Write mitmachen after möchte, but mitzumachen after versucht. The position of zu depends on the verb and its prefix."
+      },
+      "items": [
+        {
+          "id": "zu-infinitive.1",
+          "fr": "Die Tür klemmte. Ich versuchte, sie aufzumachen.",
+          "en": "The door was stuck. I tried to open it.",
+          "ex": "Die Tür klemmte. Ich versuchte, sie aufzumachen.",
+          "exEn": "The door was stuck. I tried to open it.",
+          "blank": "aufzumachen",
+          "note": "Aufmachen has a separable prefix.",
+          "testable": true
+        },
+        {
+          "id": "zu-infinitive.2",
+          "fr": "Er hat wenig Zeit. Trotzdem hofft er, mitzukommen.",
+          "en": "He has little time. Even so, he hopes to come along.",
+          "ex": "Er hat wenig Zeit. Trotzdem hofft er, mitzukommen.",
+          "exEn": "He has little time. Even so, he hopes to come along.",
+          "blank": "mitzukommen",
+          "note": "Hoffen introduces a zu-infinitive.",
+          "testable": true
+        },
+        {
+          "id": "zu-infinitive.3",
+          "fr": "Das Kind ist müde. Es möchte schlafen.",
+          "en": "The child is tired. The child wants to sleep.",
+          "ex": "Das Kind ist müde. Es möchte schlafen.",
+          "exEn": "The child is tired. The child wants to sleep.",
+          "blank": "schlafen",
+          "note": "Möchte takes a bare infinitive.",
+          "testable": true
+        },
+        {
+          "id": "zu-infinitive.4",
+          "fr": "Der Brief ist fertig. Ich habe nur vergessen, ihn abzuschicken.",
+          "en": "The letter is finished. I just forgot to send it.",
+          "ex": "Der Brief ist fertig. Ich habe nur vergessen, ihn abzuschicken.",
+          "exEn": "The letter is finished. I just forgot to send it.",
+          "blank": "abzuschicken",
+          "note": "Zu goes between ab and schicken.",
+          "testable": true
+        },
+        {
+          "id": "zu-infinitive.5",
+          "fr": "Unsere Freundin ist wach. Wir hören sie singen.",
+          "en": "Our friend is awake. We can hear her singing.",
+          "ex": "Unsere Freundin ist wach. Wir hören sie singen.",
+          "exEn": "Our friend is awake. We can hear her singing.",
+          "blank": "singen",
+          "note": "Hören takes a bare infinitive for the perceived action.",
+          "testable": true
+        },
+        {
+          "id": "zu-infinitive.6",
+          "fr": "Wir haben morgen frei. Es macht Spaß, zusammen zu kochen.",
+          "en": "We have tomorrow off. It's fun to cook together.",
+          "ex": "Wir haben morgen frei. Es macht Spaß, zusammen zu kochen.",
+          "exEn": "We have tomorrow off. It's fun to cook together.",
+          "blank": "zu kochen",
+          "note": "Kochen has no separable prefix.",
+          "testable": true
+        },
+        {
+          "id": "zu-infinitive.7",
+          "fr": "Der Zug fährt um neun. Wir planen, früh aufzustehen.",
+          "en": "The train leaves at nine. We plan to get up early.",
+          "ex": "Der Zug fährt um neun. Wir planen, früh aufzustehen.",
+          "exEn": "The train leaves at nine. We plan to get up early.",
+          "blank": "aufzustehen",
+          "note": "Separable aufstehen becomes aufzustehen.",
+          "testable": true
+        },
+        {
+          "id": "zu-infinitive.8",
+          "fr": "Der Tisch ist zu schwer. Lass ihn bitte hier stehen.",
+          "en": "The table is too heavy. Please leave it standing here.",
+          "ex": "Der Tisch ist zu schwer. Lass ihn bitte hier stehen.",
+          "exEn": "The table is too heavy. Please leave it standing here.",
+          "blank": "stehen",
+          "note": "Lassen takes the bare infinitive.",
+          "testable": true
+        },
+        {
+          "id": "zu-infinitive.9",
+          "fr": "Die Aufgabe ist neu. Es ist nicht leicht, alles sofort zu verstehen.",
+          "en": "The assignment is new. It isn't easy to understand everything immediately.",
+          "ex": "Die Aufgabe ist neu. Es ist nicht leicht, alles sofort zu verstehen.",
+          "exEn": "The assignment is new. It isn't easy to understand everything immediately.",
+          "blank": "zu verstehen",
+          "note": "Ver- is inseparable, so zu comes before the whole verb.",
+          "testable": true
+        },
+        {
+          "id": "zu-infinitive.10",
+          "fr": "Ben hat lange Arbeitstage. Sein Wunsch, weniger zu arbeiten, ist verständlich.",
+          "en": "Ben works long days. His wish to work less is understandable.",
+          "ex": "Ben hat lange Arbeitstage. Sein Wunsch, weniger zu arbeiten, ist verständlich.",
+          "exEn": "Ben works long days. His wish to work less is understandable.",
+          "blank": "zu arbeiten",
+          "note": "The noun Wunsch can introduce a zu-infinitive.",
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "zu-infinitive.p1",
+          "fr": "Die Gruppe wartet schon. Ich versuche, sie ___.",
+          "ask": "Which form of anrufen follows versuche? «Die Gruppe wartet schon. Ich versuche, sie ___.»",
+          "en": "anzurufen",
+          "ex": "Die Gruppe wartet schon. Ich versuche, sie anzurufen.",
+          "exEn": "The group is already waiting. I'm trying to call them.",
+          "options": [
+            "zu anrufen",
+            "anrufen zu",
+            "anzuruft"
+          ]
+        },
+        {
+          "id": "zu-infinitive.p2",
+          "fr": "Das Bild ist noch nass. Lass es bitte ___.",
+          "ask": "Choose the verb form after lass. «Das Bild ist noch nass. Lass es bitte ___.»",
+          "en": "trocknen",
+          "ex": "Das Bild ist noch nass. Lass es bitte trocknen.",
+          "exEn": "The picture is still wet. Please let it dry.",
+          "options": [
+            "zu trocknen",
+            "getrocknet",
+            "trocknet"
+          ]
+        },
+        {
+          "id": "zu-infinitive.p3",
+          "fr": "Es wird spät. Ich habe vor, ___.",
+          "ask": "Choose the infinitive expression after habe vor. «Es wird spät. Ich habe vor, ___.»",
+          "en": "zu gehen",
+          "ex": "Es wird spät. Ich habe vor, zu gehen.",
+          "exEn": "It's getting late. I intend to leave.",
+          "options": [
+            "gehe",
+            "gehen zu",
+            "gegangen"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "purpose-um-zu-and-damit",
+      "level": "B1",
+      "category": "grammar",
+      "prerequisites": [
+        "modal-verb-final-infinitive",
+        "separable-verbs",
+        "verb-final-subordinate-clauses"
+      ],
+      "teaching": {
+        "rule": "Explain a goal with um … zu when the same person performs both actions. Use damit and a finite verb when someone else should do the second action. Damit can also be used with the same subject. Ohne … zu means without doing and statt … zu gives a replaced action.",
+        "examples": [
+          {
+            "fr": "Ich ging früher los, um den Zug zu erreichen. So musste ich nicht rennen.",
+            "en": "I left earlier in order to catch the train. That way I didn't have to run.",
+            "note": "Both actions belong to ich."
+          },
+          {
+            "fr": "Ich hielt die Tür auf, damit meine Schwester hineingehen konnte. Sie hatte beide Hände voll.",
+            "en": "I held the door open so my sister could go in. Her hands were full.",
+            "note": "Two different people act."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Er ging vorbei, ohne uns zu sehen. Erst später rief er an.",
+            "en": "He walked past without seeing us. He called later.",
+            "note": "The action of seeing never took place."
+          }
+        ],
+        "commonMistake": "A different subject needs a finite clause: Ich öffne die Tür, damit du eintreten kannst. Do not switch the subject silently inside an um clause."
+      },
+      "items": [
+        {
+          "id": "purpose-um-zu-and-damit.1",
+          "fr": "Ich ging früher los, um den Zug zu erreichen. So musste ich nicht rennen.",
+          "en": "I left earlier in order to catch the train. That way I didn't have to run.",
+          "ex": "Ich ging früher los, um den Zug zu erreichen. So musste ich nicht rennen.",
+          "exEn": "I left earlier in order to catch the train. That way I didn't have to run.",
+          "blank": "um",
+          "note": "Both actions belong to ich.",
+          "testable": true
+        },
+        {
+          "id": "purpose-um-zu-and-damit.2",
+          "fr": "Ich hielt die Tür auf, damit meine Schwester hineingehen konnte. Sie hatte beide Hände voll.",
+          "en": "I held the door open so my sister could go in. Her hands were full.",
+          "ex": "Ich hielt die Tür auf, damit meine Schwester hineingehen konnte. Sie hatte beide Hände voll.",
+          "exEn": "I held the door open so my sister could go in. Her hands were full.",
+          "blank": "damit",
+          "note": "Two different people act.",
+          "testable": true
+        },
+        {
+          "id": "purpose-um-zu-and-damit.3",
+          "fr": "Er ging vorbei, ohne uns zu sehen. Erst später rief er an.",
+          "en": "He walked past without seeing us. He called later.",
+          "ex": "Er ging vorbei, ohne uns zu sehen. Erst später rief er an.",
+          "exEn": "He walked past without seeing us. He called later.",
+          "blank": "ohne",
+          "note": "The action of seeing never took place.",
+          "testable": true
+        },
+        {
+          "id": "purpose-um-zu-and-damit.4",
+          "fr": "Statt den Bus zu nehmen, ging sie zu Fuß. Die Sonne schien.",
+          "en": "Instead of taking the bus she walked. The sun was shining.",
+          "ex": "Statt den Bus zu nehmen, ging sie zu Fuß. Die Sonne schien.",
+          "exEn": "Instead of taking the bus she walked. The sun was shining.",
+          "blank": "Statt",
+          "note": "The walk replaces the bus ride.",
+          "testable": true
+        },
+        {
+          "id": "purpose-um-zu-and-damit.5",
+          "fr": "Ich schrieb den Namen groß, damit alle ihn lesen konnten. Der Raum war ziemlich lang.",
+          "en": "I wrote the name in large letters so everyone could read it. The room was quite long.",
+          "ex": "Ich schrieb den Namen groß, damit alle ihn lesen konnten. Der Raum war ziemlich lang.",
+          "exEn": "I wrote the name in large letters so everyone could read it. The room was quite long.",
+          "blank": "damit",
+          "note": "The readers differ from the writer.",
+          "testable": true
+        },
+        {
+          "id": "purpose-um-zu-and-damit.6",
+          "fr": "Wir schlossen das Fenster, um in Ruhe zu reden. Draußen war viel Verkehr.",
+          "en": "We closed the window so we could talk in peace. There was a lot of traffic outside.",
+          "ex": "Wir schlossen das Fenster, um in Ruhe zu reden. Draußen war viel Verkehr.",
+          "exEn": "We closed the window so we could talk in peace. There was a lot of traffic outside.",
+          "blank": "um",
+          "note": "Wir performs both actions.",
+          "testable": true
+        },
+        {
+          "id": "purpose-um-zu-and-damit.7",
+          "fr": "Der Gast setzte sich, ohne etwas zu sagen. Wir brachten ihm Wasser.",
+          "en": "The guest sat down without saying anything. We brought him water.",
+          "ex": "Der Gast setzte sich, ohne etwas zu sagen. Wir brachten ihm Wasser.",
+          "exEn": "The guest sat down without saying anything. We brought him water.",
+          "blank": "ohne",
+          "note": "Ohne excludes the second action.",
+          "testable": true
+        },
+        {
+          "id": "purpose-um-zu-and-damit.8",
+          "fr": "Statt sofort zu antworten, dachte ich kurz nach. Dann schrieb ich zurück.",
+          "en": "Instead of replying immediately I thought for a moment. Then I wrote back.",
+          "ex": "Statt sofort zu antworten, dachte ich kurz nach. Dann schrieb ich zurück.",
+          "exEn": "Instead of replying immediately I thought for a moment. Then I wrote back.",
+          "blank": "Statt",
+          "note": "Thinking replaces an immediate reply.",
+          "testable": true
+        },
+        {
+          "id": "purpose-um-zu-and-damit.9",
+          "fr": "Die Lehrerin wartete, damit auch der letzte Schüler ankam. Dann begann die Stunde.",
+          "en": "The teacher waited so the last student could arrive too. Then the lesson began.",
+          "ex": "Die Lehrerin wartete, damit auch der letzte Schüler ankam. Dann begann die Stunde.",
+          "exEn": "The teacher waited so the last student could arrive too. Then the lesson began.",
+          "blank": "damit",
+          "note": "The second subject is der letzte Schüler.",
+          "testable": true
+        },
+        {
+          "id": "purpose-um-zu-and-damit.10",
+          "fr": "Sie nahm einen Stift, um die Nummer aufzuschreiben. Ihr Handy war zu Hause.",
+          "en": "She took a pen to write the number down. Her phone was at home.",
+          "ex": "Sie nahm einen Stift, um die Nummer aufzuschreiben. Ihr Handy war zu Hause.",
+          "exEn": "She took a pen to write the number down. Her phone was at home.",
+          "blank": "um",
+          "note": "With an um clause, aufschreiben becomes aufzuschreiben.",
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "purpose-um-zu-and-damit.p1",
+          "fr": "Er öffnet die Karte, ___ den Weg zu suchen. Sein Freund wartet draußen.",
+          "ask": "Which connector introduces the goal before this zu-infinitive? «Er öffnet die Karte, ___ den Weg zu suchen. Sein Freund wartet draußen.»",
+          "en": "um",
+          "ex": "Er öffnet die Karte, um den Weg zu suchen. Sein Freund wartet draußen.",
+          "exEn": "He opens the map to look for the way. His friend is waiting outside.",
+          "options": [
+            "damit",
+            "obwohl",
+            "weil"
+          ]
+        },
+        {
+          "id": "purpose-um-zu-and-damit.p2",
+          "fr": "Wir sprechen langsam, ___ unser Gast alles versteht. Er lernt seit April Deutsch.",
+          "ask": "Which conjunction expresses a goal with a different subject? «Wir sprechen langsam, ___ unser Gast alles versteht. Er lernt seit April Deutsch.»",
+          "en": "damit",
+          "ex": "Wir sprechen langsam, damit unser Gast alles versteht. Er lernt seit April Deutsch.",
+          "exEn": "We speak slowly so our guest understands everything. He's been learning German since April.",
+          "options": [
+            "um",
+            "ohne",
+            "als"
+          ]
+        },
+        {
+          "id": "purpose-um-zu-and-damit.p3",
+          "fr": "Sie ging nach Hause, ___ den Brief mitzunehmen. Er lag noch auf dem Tisch.",
+          "ask": "Which word means “without” here? «Sie ging nach Hause, ___ den Brief mitzunehmen. Er lag noch auf dem Tisch.»",
+          "en": "ohne",
+          "ex": "Sie ging nach Hause, ohne den Brief mitzunehmen. Er lag noch auf dem Tisch.",
+          "exEn": "She went home without taking the letter. It was still on the table.",
+          "options": [
+            "um",
+            "statt",
+            "damit"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "konjunktiv-ii-present",
+      "level": "B1",
+      "category": "grammar",
+      "prerequisites": [
+        "konjunktiv-ii-politeness",
+        "verb-final-subordinate-clauses"
+      ],
+      "teaching": {
+        "rule": "Imagine a different present or soften a suggestion with Konjunktiv II. Many verbs use würde plus infinitive. For sein, haben and modal verbs, common forms include wäre, hätte, könnte and sollte. In a condition the word wenn can introduce the imagined situation.",
+        "examples": [
+          {
+            "fr": "Ich habe heute Dienst. Sonst würde ich mit euch kommen.",
+            "en": "I'm on duty today. Otherwise I would come with you.",
+            "note": "Würde with kommen expresses an imagined alternative."
+          },
+          {
+            "fr": "Das Zimmer ist voll. Ich wäre lieber draußen.",
+            "en": "The room is full. I'd rather be outside.",
+            "note": "Wäre expresses a wish with sein."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Meine Tasche ist klein. Mit einem Koffer hätte ich mehr Platz.",
+            "en": "My bag is small. With a suitcase I'd have more room.",
+            "note": "Hätte is the hypothetical form of haben."
+          }
+        ],
+        "commonMistake": "Distinguish fact from possibility. Ich bin zu Hause reports reality; ich wäre gern zu Hause expresses a wish. With würde, the other verb stays in the infinitive."
+      },
+      "items": [
+        {
+          "id": "konjunktiv-ii-present.1",
+          "fr": "Ich habe heute Dienst. Sonst würde ich mit euch kommen.",
+          "en": "I'm on duty today. Otherwise I would come with you.",
+          "ex": "Ich habe heute Dienst. Sonst würde ich mit euch kommen.",
+          "exEn": "I'm on duty today. Otherwise I would come with you.",
+          "blank": "würde",
+          "note": "Würde with kommen expresses an imagined alternative.",
+          "testable": true
+        },
+        {
+          "id": "konjunktiv-ii-present.2",
+          "fr": "Das Zimmer ist voll. Ich wäre lieber draußen.",
+          "en": "The room is full. I'd rather be outside.",
+          "ex": "Das Zimmer ist voll. Ich wäre lieber draußen.",
+          "exEn": "The room is full. I'd rather be outside.",
+          "blank": "wäre",
+          "note": "Wäre expresses a wish with sein.",
+          "testable": true
+        },
+        {
+          "id": "konjunktiv-ii-present.3",
+          "fr": "Meine Tasche ist klein. Mit einem Koffer hätte ich mehr Platz.",
+          "en": "My bag is small. With a suitcase I'd have more room.",
+          "ex": "Meine Tasche ist klein. Mit einem Koffer hätte ich mehr Platz.",
+          "exEn": "My bag is small. With a suitcase I'd have more room.",
+          "blank": "hätte",
+          "note": "Hätte is the hypothetical form of haben.",
+          "testable": true
+        },
+        {
+          "id": "konjunktiv-ii-present.4",
+          "fr": "Wir kennen die Gegend kaum. An eurer Stelle würden wir nach dem Weg fragen.",
+          "en": "We hardly know the area. In your position we'd ask for directions.",
+          "ex": "Wir kennen die Gegend kaum. An eurer Stelle würden wir nach dem Weg fragen.",
+          "exEn": "We hardly know the area. In your position we'd ask for directions.",
+          "blank": "würden",
+          "note": "The plural auxiliary agrees with wir.",
+          "testable": true
+        },
+        {
+          "id": "konjunktiv-ii-present.5",
+          "fr": "Mein Bruder hat ein Auto. Er könnte dich morgen mitnehmen.",
+          "en": "My brother has a car. He could give you a ride tomorrow.",
+          "ex": "Mein Bruder hat ein Auto. Er könnte dich morgen mitnehmen.",
+          "exEn": "My brother has a car. He could give you a ride tomorrow.",
+          "blank": "könnte",
+          "note": "Könnte suggests a possibility.",
+          "testable": true
+        },
+        {
+          "id": "konjunktiv-ii-present.6",
+          "fr": "Du arbeitest seit Stunden. Du solltest eine Pause machen.",
+          "en": "You've been working for hours. You ought to take a break.",
+          "ex": "Du arbeitest seit Stunden. Du solltest eine Pause machen.",
+          "exEn": "You've been working for hours. You ought to take a break.",
+          "blank": "solltest",
+          "note": "Sollte gives advice.",
+          "testable": true
+        },
+        {
+          "id": "konjunktiv-ii-present.7",
+          "fr": "Wenn ich näher wohnen würde, käme ich öfter vorbei. Leider ist der Weg lang.",
+          "en": "If I lived closer, I'd visit more often. Unfortunately it's a long way.",
+          "ex": "Wenn ich näher wohnen würde, käme ich öfter vorbei. Leider ist der Weg lang.",
+          "exEn": "If I lived closer, I'd visit more often. Unfortunately it's a long way.",
+          "blank": "würde",
+          "note": "Würde is clause-final after the infinitive in the wenn-clause.",
+          "testable": true
+        },
+        {
+          "id": "konjunktiv-ii-present.8",
+          "fr": "Wir sitzen im Zug. Am See wären wir jetzt viel lieber.",
+          "en": "We're sitting on the train. We'd much rather be at the lake now.",
+          "ex": "Wir sitzen im Zug. Am See wären wir jetzt viel lieber.",
+          "exEn": "We're sitting on the train. We'd much rather be at the lake now.",
+          "blank": "wären",
+          "note": "Wären is the plural hypothetical of sein.",
+          "testable": true
+        },
+        {
+          "id": "konjunktiv-ii-present.9",
+          "fr": "Ihr habt morgen frei. Könntet ihr die Karten abholen?",
+          "en": "You all have tomorrow off. Could you pick up the tickets?",
+          "ex": "Ihr habt morgen frei. Könntet ihr die Karten abholen?",
+          "exEn": "You all have tomorrow off. Could you pick up the tickets?",
+          "blank": "Könntet",
+          "note": "Könntet softens a plural request.",
+          "testable": true
+        },
+        {
+          "id": "konjunktiv-ii-present.10",
+          "fr": "Ich sehe den Plan zum ersten Mal. Was würdest du an meiner Stelle tun?",
+          "en": "This is my first time seeing the plan. What would you do in my place?",
+          "ex": "Ich sehe den Plan zum ersten Mal. Was würdest du an meiner Stelle tun?",
+          "exEn": "This is my first time seeing the plan. What would you do in my place?",
+          "blank": "würdest",
+          "note": "Würdest agrees with du alongside tun.",
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "konjunktiv-ii-present.p1",
+          "fr": "Das Rad ist kaputt. Wenn es ganz ___, führe ich damit zur Arbeit.",
+          "ask": "Choose the Konjunktiv II of sein for this bicycle. «Das Rad ist kaputt. Wenn es ganz ___, führe ich damit zur Arbeit.»",
+          "en": "wäre",
+          "ex": "Das Rad ist kaputt. Wenn es ganz wäre, führe ich damit zur Arbeit.",
+          "exEn": "The bicycle is broken. If it were in working order, I'd ride it to work.",
+          "options": [
+            "ist",
+            "warst",
+            "seid"
+          ]
+        },
+        {
+          "id": "konjunktiv-ii-present.p2",
+          "fr": "Wir haben keine Zeit. Sonst ___ wir beim Umzug helfen.",
+          "ask": "Which hypothetical form of können fits wir? «Wir haben keine Zeit. Sonst ___ wir beim Umzug helfen.»",
+          "en": "könnten",
+          "ex": "Wir haben keine Zeit. Sonst könnten wir beim Umzug helfen.",
+          "exEn": "We have no time. Otherwise we could help with the move.",
+          "options": [
+            "kann",
+            "könntest",
+            "konnte"
+          ]
+        },
+        {
+          "id": "konjunktiv-ii-present.p3",
+          "fr": "An deiner Stelle ___ ich vor der Fahrt tanken. Die Strecke ist lang.",
+          "ask": "Which form builds this hypothetical with ich? «An deiner Stelle ___ ich vor der Fahrt tanken. Die Strecke ist lang.»",
+          "en": "würde",
+          "ex": "An deiner Stelle würde ich vor der Fahrt tanken. Die Strecke ist lang.",
+          "exEn": "In your place I would fill the tank before leaving. It's a long route.",
+          "options": [
+            "werde",
+            "wurdest",
+            "geworden"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "passive-werden",
+      "level": "B1",
+      "category": "grammar",
+      "prerequisites": [
+        "perfekt-participle-types",
+        "praeteritum-modals-and-spoken-past"
+      ],
+      "teaching": {
+        "rule": "In a process passive the action matters more than its performer. Use wird or werden plus a past participle for a present process, and wurde or wurden for a past one. A von phrase can name the performer. Some verbs allow an impersonal passive with no subject.",
+        "examples": [
+          {
+            "fr": "Das Dach wird gerade repariert. Darum ist der Hof gesperrt.",
+            "en": "The roof is being repaired. That's why the yard is closed.",
+            "note": "Wird and repariert describe a present process."
+          },
+          {
+            "fr": "Die Briefe wurden gestern abgeschickt. Heute sind sie schon da.",
+            "en": "The letters were mailed yesterday. Today they've already arrived.",
+            "note": "Plural past passive uses wurden."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Die Tür ist schon geschlossen. Am Abend wird sie wieder geöffnet.",
+            "en": "The door is already closed. In the evening it will be opened again.",
+            "note": "Ist geschlossen is a state; wird geöffnet is a process."
+          }
+        ],
+        "commonMistake": "Distinguish the result from the process: Die Tür ist geschlossen describes the resulting state; Die Tür wird geschlossen describes what someone does to it."
+      },
+      "items": [
+        {
+          "id": "passive-werden.1",
+          "fr": "Das Dach wird gerade repariert. Darum ist der Hof gesperrt.",
+          "en": "The roof is being repaired. That's why the yard is closed.",
+          "ex": "Das Dach wird gerade repariert. Darum ist der Hof gesperrt.",
+          "exEn": "The roof is being repaired. That's why the yard is closed.",
+          "blank": "wird",
+          "note": "Wird and repariert describe a present process.",
+          "testable": true
+        },
+        {
+          "id": "passive-werden.2",
+          "fr": "Die Briefe wurden gestern abgeschickt. Heute sind sie schon da.",
+          "en": "The letters were mailed yesterday. Today they've already arrived.",
+          "ex": "Die Briefe wurden gestern abgeschickt. Heute sind sie schon da.",
+          "exEn": "The letters were mailed yesterday. Today they've already arrived.",
+          "blank": "wurden",
+          "note": "Plural past passive uses wurden.",
+          "testable": true
+        },
+        {
+          "id": "passive-werden.3",
+          "fr": "Die Tür ist schon geschlossen. Am Abend wird sie wieder geöffnet.",
+          "en": "The door is already closed. In the evening it will be opened again.",
+          "ex": "Die Tür ist schon geschlossen. Am Abend wird sie wieder geöffnet.",
+          "exEn": "The door is already closed. In the evening it will be opened again.",
+          "blank": "wird",
+          "note": "Ist geschlossen is a state; wird geöffnet is a process.",
+          "testable": true
+        },
+        {
+          "id": "passive-werden.4",
+          "fr": "Hier wird bis acht gearbeitet. Danach ist das Büro leer.",
+          "en": "People work here until eight. After that the office is empty.",
+          "ex": "Hier wird bis acht gearbeitet. Danach ist das Büro leer.",
+          "exEn": "People work here until eight. After that the office is empty.",
+          "blank": "wird",
+          "note": "This is an impersonal passive with no subject.",
+          "testable": true
+        },
+        {
+          "id": "passive-werden.5",
+          "fr": "Die Fragen werden von der Klasse gesammelt. Anschließend liest die Lehrerin sie vor.",
+          "en": "The questions are collected by the class. Then the teacher reads them aloud.",
+          "ex": "Die Fragen werden von der Klasse gesammelt. Anschließend liest die Lehrerin sie vor.",
+          "exEn": "The questions are collected by the class. Then the teacher reads them aloud.",
+          "blank": "gesammelt",
+          "note": "Von der Klasse names the performer.",
+          "testable": true
+        },
+        {
+          "id": "passive-werden.6",
+          "fr": "Der Gast wurde am Bahnhof abgeholt. Sein Koffer war leicht.",
+          "en": "The guest was picked up at the station. His suitcase was light.",
+          "ex": "Der Gast wurde am Bahnhof abgeholt. Sein Koffer war leicht.",
+          "exEn": "The guest was picked up at the station. His suitcase was light.",
+          "blank": "wurde",
+          "note": "The past process refers to one person.",
+          "testable": true
+        },
+        {
+          "id": "passive-werden.7",
+          "fr": "Zwei Räume werden gerade gestrichen. Wir haben heute nebenan Unterricht.",
+          "en": "Two rooms are being painted. We have class next door today.",
+          "ex": "Zwei Räume werden gerade gestrichen. Wir haben heute nebenan Unterricht.",
+          "exEn": "Two rooms are being painted. We have class next door today.",
+          "blank": "werden",
+          "note": "Werden agrees with a plural subject.",
+          "testable": true
+        },
+        {
+          "id": "passive-werden.8",
+          "fr": "Das Essen wurde früh bestellt. Trotzdem mussten wir lange warten.",
+          "en": "The food was ordered early. Even so we had to wait a long time.",
+          "ex": "Das Essen wurde früh bestellt. Trotzdem mussten wir lange warten.",
+          "exEn": "The food was ordered early. Even so we had to wait a long time.",
+          "blank": "bestellt",
+          "note": "The past participle belongs at the end.",
+          "testable": true
+        },
+        {
+          "id": "passive-werden.9",
+          "fr": "Im Haus wurde früher viel gesungen. Meine Oma erinnert sich noch daran.",
+          "en": "People used to sing a lot in the house. My grandmother still remembers it.",
+          "ex": "Im Haus wurde früher viel gesungen. Meine Oma erinnert sich noch daran.",
+          "exEn": "People used to sing a lot in the house. My grandmother still remembers it.",
+          "blank": "wurde",
+          "note": "No singing subject is named in the German passive.",
+          "testable": true
+        },
+        {
+          "id": "passive-werden.10",
+          "fr": "Der Fehler wird von einer Kollegin geprüft. Danach bekommt ihr Bescheid.",
+          "en": "A colleague is checking the error. You'll hear back afterward.",
+          "ex": "Der Fehler wird von einer Kollegin geprüft. Danach bekommt ihr Bescheid.",
+          "exEn": "A colleague is checking the error. You'll hear back afterward.",
+          "blank": "geprüft",
+          "note": "The von phrase marks the person doing the checking.",
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "passive-werden.p1",
+          "fr": "Die neuen Tische ___ letzte Woche geliefert. Jetzt stehen sie im Saal.",
+          "ask": "Choose the plural simple-past auxiliary for the passive. «Die neuen Tische ___ letzte Woche geliefert. Jetzt stehen sie im Saal.»",
+          "en": "wurden",
+          "ex": "Die neuen Tische wurden letzte Woche geliefert. Jetzt stehen sie im Saal.",
+          "exEn": "The new tables were delivered last week. Now they're in the hall.",
+          "options": [
+            "wird",
+            "wurde",
+            "werdet"
+          ]
+        },
+        {
+          "id": "passive-werden.p2",
+          "fr": "Hier wird heute viel ___. Alle haben gute Laune.",
+          "ask": "Which form of lachen completes the passive? «Hier wird heute viel ___. Alle haben gute Laune.»",
+          "en": "gelacht",
+          "ex": "Hier wird heute viel gelacht. Alle haben gute Laune.",
+          "exEn": "There's a lot of laughter here today. Everyone is in a good mood.",
+          "options": [
+            "lachen",
+            "lacht",
+            "lachte"
+          ]
+        },
+        {
+          "id": "passive-werden.p3",
+          "fr": "Das Kind wird von ___ begrüßt. Seine Familie wartet am Eingang.",
+          "ask": "Which phrase after von means “the male teacher”? «Das Kind wird von ___ begrüßt. Seine Familie wartet am Eingang.»",
+          "en": "dem Lehrer",
+          "ex": "Das Kind wird von dem Lehrer begrüßt. Seine Familie wartet am Eingang.",
+          "exEn": "The child is greeted by the teacher. The child's family is waiting at the entrance.",
+          "options": [
+            "den Lehrer",
+            "der Lehrer",
+            "des Lehrers"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "werden-functions",
+      "level": "B1",
+      "category": "grammar",
+      "prerequisites": [
+        "perfekt-participle-types",
+        "praeteritum-modals-and-spoken-past",
+        "present-for-future-and-werden"
+      ],
+      "teaching": {
+        "rule": "Look after werden to identify its role. An adjective or a noun can describe a change of state; an infinitive allows a future prediction or assumption; a past participle forms the process passive. Time and context tell you whether an event is happening now or is expected later.",
+        "examples": [
+          {
+            "fr": "Die Milch wird kalt. Stell sie wieder auf den Herd.",
+            "en": "The milk is getting cold. Put it back on the stove.",
+            "note": "Werden plus an adjective means become."
+          },
+          {
+            "fr": "Tom wird anrufen. Seine Nachricht hat er mir schon versprochen.",
+            "en": "Tom will call. He's already promised to get in touch.",
+            "note": "Anrufen is an infinitive and signals a prediction."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Der Raum wird gereinigt. Wir warten draußen.",
+            "en": "The room is being cleaned. We're waiting outside.",
+            "note": "Gereinigt is the passive participle."
+          }
+        ],
+        "commonMistake": "A sentence mentioning tomorrow is not automatically grammatical future tense. Morgen wird die Tür geöffnet is a passive scheduled for tomorrow; morgen wird er die Tür öffnen uses an infinitive as future."
+      },
+      "items": [
+        {
+          "id": "werden-functions.1",
+          "fr": "Die Milch wird kalt. Stell sie wieder auf den Herd.",
+          "en": "The milk is getting cold. Put it back on the stove.",
+          "ex": "Die Milch wird kalt. Stell sie wieder auf den Herd.",
+          "exEn": "The milk is getting cold. Put it back on the stove.",
+          "blank": "wird kalt",
+          "note": "Werden plus an adjective means become.",
+          "testable": true
+        },
+        {
+          "id": "werden-functions.2",
+          "fr": "Tom wird anrufen. Seine Nachricht hat er mir schon versprochen.",
+          "en": "Tom will call. He's already promised to get in touch.",
+          "ex": "Tom wird anrufen. Seine Nachricht hat er mir schon versprochen.",
+          "exEn": "Tom will call. He's already promised to get in touch.",
+          "blank": "wird anrufen",
+          "note": "Anrufen is an infinitive and signals a prediction.",
+          "testable": true
+        },
+        {
+          "id": "werden-functions.3",
+          "fr": "Der Raum wird gereinigt. Wir warten draußen.",
+          "en": "The room is being cleaned. We're waiting outside.",
+          "ex": "Der Raum wird gereinigt. Wir warten draußen.",
+          "exEn": "The room is being cleaned. We're waiting outside.",
+          "blank": "wird gereinigt",
+          "note": "Gereinigt is the passive participle.",
+          "testable": true
+        },
+        {
+          "id": "werden-functions.4",
+          "fr": "Meine Tochter wird Ärztin. Sie beendet bald ihr Studium.",
+          "en": "My daughter is becoming a doctor. She'll finish her studies soon.",
+          "ex": "Meine Tochter wird Ärztin. Sie beendet bald ihr Studium.",
+          "exEn": "My daughter is becoming a doctor. She'll finish her studies soon.",
+          "blank": "wird Ärztin",
+          "note": "A noun names the future role.",
+          "testable": true
+        },
+        {
+          "id": "werden-functions.5",
+          "fr": "Es wird dunkel. Wir machen das Licht an.",
+          "en": "It's getting dark. We're turning on the light.",
+          "ex": "Es wird dunkel. Wir machen das Licht an.",
+          "exEn": "It's getting dark. We're turning on the light.",
+          "blank": "wird dunkel",
+          "note": "Dunkel describes a change of state.",
+          "testable": true
+        },
+        {
+          "id": "werden-functions.6",
+          "fr": "Die Pakete werden abgeholt. Der Wagen steht bereits vor der Tür.",
+          "en": "The packages are being collected. The van is already outside the door.",
+          "ex": "Die Pakete werden abgeholt. Der Wagen steht bereits vor der Tür.",
+          "exEn": "The packages are being collected. The van is already outside the door.",
+          "blank": "werden abgeholt",
+          "note": "Abgeholt is a participle.",
+          "testable": true
+        },
+        {
+          "id": "werden-functions.7",
+          "fr": "Wir werden warten. Ihr könnt also in Ruhe essen.",
+          "en": "We'll wait. So you can eat without rushing.",
+          "ex": "Wir werden warten. Ihr könnt also in Ruhe essen.",
+          "exEn": "We'll wait. So you can eat without rushing.",
+          "blank": "werden warten",
+          "note": "The infinitive warten pairs with the future auxiliary.",
+          "testable": true
+        },
+        {
+          "id": "werden-functions.8",
+          "fr": "Es wird wärmer. Bald können wir draußen sitzen.",
+          "en": "It's getting warmer. Soon we'll be able to sit outside.",
+          "ex": "Es wird wärmer. Bald können wir draußen sitzen.",
+          "exEn": "It's getting warmer. Soon we'll be able to sit outside.",
+          "blank": "wird wärmer",
+          "note": "The comparative adjective follows ordinary werden.",
+          "testable": true
+        },
+        {
+          "id": "werden-functions.9",
+          "fr": "Der Bahnhof wird umgebaut. Darum halten einige Züge heute woanders.",
+          "en": "The station is being rebuilt. That's why some trains are stopping elsewhere today.",
+          "ex": "Der Bahnhof wird umgebaut. Darum halten einige Züge heute woanders.",
+          "exEn": "The station is being rebuilt. That's why some trains are stopping elsewhere today.",
+          "blank": "wird umgebaut",
+          "note": "Umgebaut indicates a passive construction.",
+          "testable": true
+        },
+        {
+          "id": "werden-functions.10",
+          "fr": "Die Kinder werden müde. Wir gehen bald heim.",
+          "en": "The children are getting tired. We'll go home soon.",
+          "ex": "Die Kinder werden müde. Wir gehen bald heim.",
+          "exEn": "The children are getting tired. We'll go home soon.",
+          "blank": "werden müde",
+          "note": "Müde describes their changing state.",
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "werden-functions.p1",
+          "fr": "Morgen wird die Schule ___. Der Unterricht beginnt um neun.",
+          "ask": "Choose the infinitive for a future construction. «Morgen wird die Schule ___. Der Unterricht beginnt um neun.»",
+          "en": "öffnen",
+          "ex": "Morgen wird die Schule öffnen. Der Unterricht beginnt um neun.",
+          "exEn": "The school will open tomorrow. Classes start at nine.",
+          "options": [
+            "geöffnet",
+            "offen",
+            "öffnete"
+          ]
+        },
+        {
+          "id": "werden-functions.p2",
+          "fr": "Das neue Haus wird ___. Auf dem Grundstück arbeiten drei Leute.",
+          "ask": "Which form of bauen makes a process passive? «Das neue Haus wird ___. Auf dem Grundstück arbeiten drei Leute.»",
+          "en": "gebaut",
+          "ex": "Das neue Haus wird gebaut. Auf dem Grundstück arbeiten drei Leute.",
+          "exEn": "The new house is being built. Three people are working on the site.",
+          "options": [
+            "bauen",
+            "baute",
+            "baut"
+          ]
+        },
+        {
+          "id": "werden-functions.p3",
+          "fr": "Das Wasser wird warm. Bald können wir darin baden.",
+          "ask": "What function does werden have here? «Das Wasser wird warm. Bald können wir darin baden.»",
+          "en": "change of state",
+          "ex": "Das Wasser wird warm. Bald können wir darin baden.",
+          "exEn": "The water is getting warm. Soon we'll be able to swim in it.",
+          "options": [
+            "passive action",
+            "future with infinitive",
+            "command"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "indirect-questions",
+      "level": "B1",
+      "category": "grammar",
+      "prerequisites": [
+        "questions-w-and-verb-first",
+        "verb-final-subordinate-clauses"
+      ],
+      "teaching": {
+        "rule": "An indirect question is part of another sentence. Use ob for a yes/no question and keep the original question word for an information question. Put the finite verb last in the embedded clause. The main clause can make a direct question into a courteous request for information.",
+        "examples": [
+          {
+            "fr": "Ich kenne den Fahrplan nicht. Weißt du, wann der Bus kommt?",
+            "en": "I don't know the timetable. Do you know when the bus comes?",
+            "note": "The question word stays and kommt moves to the end."
+          },
+          {
+            "fr": "Das Licht ist aus. Frag bitte, ob das Büro offen ist.",
+            "en": "The light is off. Please ask whether the office is open.",
+            "note": "A yes/no question is introduced with ob."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Die nächste Straße ist gesperrt. Können Sie mir sagen, wie ich zum Markt komme?",
+            "en": "The next street is closed. Can you tell me how to get to the market?",
+            "note": "The embedded question ends in komme, after the destination."
+          }
+        ],
+        "commonMistake": "English if can also express a condition. Use ob when reporting a yes/no question and wenn when stating a condition. Do not preserve direct-question inversion inside the embedded clause."
+      },
+      "items": [
+        {
+          "id": "indirect-questions.1",
+          "fr": "Ich kenne den Fahrplan nicht. Weißt du, wann der Bus kommt?",
+          "en": "I don't know the timetable. Do you know when the bus comes?",
+          "ex": "Ich kenne den Fahrplan nicht. Weißt du, wann der Bus kommt?",
+          "exEn": "I don't know the timetable. Do you know when the bus comes?",
+          "blank": "wann der Bus kommt",
+          "note": "The question word stays and kommt moves to the end.",
+          "testable": true
+        },
+        {
+          "id": "indirect-questions.2",
+          "fr": "Das Licht ist aus. Frag bitte, ob das Büro offen ist.",
+          "en": "The light is off. Please ask whether the office is open.",
+          "ex": "Das Licht ist aus. Frag bitte, ob das Büro offen ist.",
+          "exEn": "The light is off. Please ask whether the office is open.",
+          "blank": "ob das Büro offen ist",
+          "note": "A yes/no question is introduced with ob.",
+          "testable": true
+        },
+        {
+          "id": "indirect-questions.3",
+          "fr": "Die nächste Straße ist gesperrt. Können Sie mir sagen, wie ich zum Markt komme?",
+          "en": "The next street is closed. Can you tell me how to get to the market?",
+          "ex": "Die nächste Straße ist gesperrt. Können Sie mir sagen, wie ich zum Markt komme?",
+          "exEn": "The next street is closed. Can you tell me how to get to the market?",
+          "blank": "wie ich zum Markt komme",
+          "note": "The embedded question ends in komme, after the destination.",
+          "testable": true
+        },
+        {
+          "id": "indirect-questions.4",
+          "fr": "Im Flur steht ein Paket. Ich möchte wissen, wem es gehört.",
+          "en": "There's a package in the hall. I'd like to know who it belongs to.",
+          "ex": "Im Flur steht ein Paket. Ich möchte wissen, wem es gehört.",
+          "exEn": "There's a package in the hall. I'd like to know who it belongs to.",
+          "blank": "wem es gehört",
+          "note": "Gehören takes a dative possessor, hence wem.",
+          "testable": true
+        },
+        {
+          "id": "indirect-questions.5",
+          "fr": "Die Liste fehlt. Niemand weiß, wer heute fehlt.",
+          "en": "The list is missing. Nobody knows who is absent today.",
+          "ex": "Die Liste fehlt. Niemand weiß, wer heute fehlt.",
+          "exEn": "The list is missing. Nobody knows who is absent today.",
+          "blank": "wer heute fehlt",
+          "note": "Wer is the subject of the embedded question.",
+          "testable": true
+        },
+        {
+          "id": "indirect-questions.6",
+          "fr": "Hier gibt es zwei Türen. Ich frage mich, welche wir nehmen sollen.",
+          "en": "There are two doors here. I wonder which we should take.",
+          "ex": "Hier gibt es zwei Türen. Ich frage mich, welche wir nehmen sollen.",
+          "exEn": "There are two doors here. I wonder which we should take.",
+          "blank": "welche wir nehmen sollen",
+          "note": "With a modal, sollen closes the embedded question.",
+          "testable": true
+        },
+        {
+          "id": "indirect-questions.7",
+          "fr": "Der Kurs klingt gut. Hast du gefragt, wie viel er kostet?",
+          "en": "The course sounds good. Did you ask how much it costs?",
+          "ex": "Der Kurs klingt gut. Hast du gefragt, wie viel er kostet?",
+          "exEn": "The course sounds good. Did you ask how much it costs?",
+          "blank": "wie viel er kostet",
+          "note": "Wie viel introduces the price question.",
+          "testable": true
+        },
+        {
+          "id": "indirect-questions.8",
+          "fr": "Die Einladung ist da. Lara will wissen, ob sie jemanden mitbringen darf.",
+          "en": "The invitation is here. Lara wants to know whether she may bring someone.",
+          "ex": "Die Einladung ist da. Lara will wissen, ob sie jemanden mitbringen darf.",
+          "exEn": "The invitation is here. Lara wants to know whether she may bring someone.",
+          "blank": "ob sie jemanden mitbringen darf",
+          "note": "A permission question has a yes/no answer.",
+          "testable": true
+        },
+        {
+          "id": "indirect-questions.9",
+          "fr": "Ich sehe den Schlüssel nicht. Sag mir bitte, wo du ihn hingelegt hast.",
+          "en": "I can't see the key. Please tell me where you put it.",
+          "ex": "Ich sehe den Schlüssel nicht. Sag mir bitte, wo du ihn hingelegt hast.",
+          "exEn": "I can't see the key. Please tell me where you put it.",
+          "blank": "wo du ihn hingelegt hast",
+          "note": "The auxiliary hast follows the participle.",
+          "testable": true
+        },
+        {
+          "id": "indirect-questions.10",
+          "fr": "Sie ist noch nicht zurück. Ich habe gefragt, warum es so lange dauert.",
+          "en": "She isn't back yet. I asked why it's taking so long.",
+          "ex": "Sie ist noch nicht zurück. Ich habe gefragt, warum es so lange dauert.",
+          "exEn": "She isn't back yet. I asked why it's taking so long.",
+          "blank": "warum es so lange dauert",
+          "note": "Warum preserves the question about a reason.",
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "indirect-questions.p1",
+          "fr": "Das Museum ist dunkel. Wissen Sie, ___ es heute geschlossen ist?",
+          "ask": "Which word introduces this yes/no question? «Das Museum ist dunkel. Wissen Sie, ___ es heute geschlossen ist?»",
+          "en": "ob",
+          "ex": "Das Museum ist dunkel. Wissen Sie, ob es heute geschlossen ist?",
+          "exEn": "The museum is dark. Do you know whether it's closed today?",
+          "options": [
+            "wenn",
+            "wann",
+            "wo"
+          ]
+        },
+        {
+          "id": "indirect-questions.p2",
+          "fr": "Unser Zug fährt bald. Können Sie mir sagen, ___?",
+          "ask": "Which embedded word order asks for the location? «Unser Zug fährt bald. Können Sie mir sagen, ___?»",
+          "en": "wo er hält",
+          "ex": "Unser Zug fährt bald. Können Sie mir sagen, wo er hält?",
+          "exEn": "Our train leaves soon. Can you tell me where it stops?",
+          "options": [
+            "wo hält er",
+            "hält er wo",
+            "er wo hält"
+          ]
+        },
+        {
+          "id": "indirect-questions.p3",
+          "fr": "Zwei Menschen haben angerufen. Lea fragt, ___ zuerst an der Reihe ist.",
+          "ask": "Which question word asks for that person? «Zwei Menschen haben angerufen. Lea fragt, ___ zuerst an der Reihe ist.»",
+          "en": "wer",
+          "ex": "Zwei Menschen haben angerufen. Lea fragt, wer zuerst an der Reihe ist.",
+          "exEn": "Two people called. Lea asks who goes first.",
+          "options": [
+            "wann",
+            "ob",
+            "wie"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prepositional-object-verbs",
+      "level": "B1",
+      "category": "grammar",
+      "prerequisites": [
+        "reflexive-verbs",
+        "two-way-prepositions"
+      ],
+      "teaching": {
+        "rule": "Some German verbs select a particular preposition and case. Learn these pieces together: warten auf plus accusative, teilnehmen an plus dative, denken an plus accusative. Sich freuen auf looks forward to something; sich freuen über expresses pleasure at an existing fact or gift.",
+        "examples": [
+          {
+            "fr": "Seit zehn Minuten warte ich auf den Bus. Die Anzeige ist leer.",
+            "en": "I've been waiting for the bus for ten minutes. The display is blank.",
+            "note": "Warten selects auf with the accusative."
+          },
+          {
+            "fr": "Der Kurs beginnt am Montag. Ich nehme an dem Kurs teil.",
+            "en": "The course starts on Monday. I'm taking part in it.",
+            "note": "Teilnehmen selects an with the dative; am is its contraction."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Die Ferien liegen noch vor uns. Wir freuen uns auf die Reise.",
+            "en": "The vacation is still ahead of us. We're looking forward to the trip.",
+            "note": "Auf looks toward a future experience."
+          }
+        ],
+        "commonMistake": "Do not choose the preposition by translating the English verb alone. The two freuen expressions can both refer to an event, but they present it from different perspectives."
+      },
+      "items": [
+        {
+          "id": "prepositional-object-verbs.1",
+          "fr": "Seit zehn Minuten warte ich auf den Bus. Die Anzeige ist leer.",
+          "en": "I've been waiting for the bus for ten minutes. The display is blank.",
+          "ex": "Seit zehn Minuten warte ich auf den Bus. Die Anzeige ist leer.",
+          "exEn": "I've been waiting for the bus for ten minutes. The display is blank.",
+          "blank": "auf den Bus",
+          "note": "Warten selects auf with the accusative.",
+          "testable": true
+        },
+        {
+          "id": "prepositional-object-verbs.2",
+          "fr": "Der Kurs beginnt am Montag. Ich nehme an dem Kurs teil.",
+          "en": "The course starts on Monday. I'm taking part in it.",
+          "ex": "Der Kurs beginnt am Montag. Ich nehme an dem Kurs teil.",
+          "exEn": "The course starts on Monday. I'm taking part in it.",
+          "blank": "an dem Kurs",
+          "note": "Teilnehmen selects an with the dative; am is its contraction.",
+          "testable": true
+        },
+        {
+          "id": "prepositional-object-verbs.3",
+          "fr": "Die Ferien liegen noch vor uns. Wir freuen uns auf die Reise.",
+          "en": "The vacation is still ahead of us. We're looking forward to the trip.",
+          "ex": "Die Ferien liegen noch vor uns. Wir freuen uns auf die Reise.",
+          "exEn": "The vacation is still ahead of us. We're looking forward to the trip.",
+          "blank": "auf die Reise",
+          "note": "Auf looks toward a future experience.",
+          "testable": true
+        },
+        {
+          "id": "prepositional-object-verbs.4",
+          "fr": "Dein Brief ist angekommen. Ich freue mich über deine Nachricht.",
+          "en": "Your letter arrived. I'm happy about your message.",
+          "ex": "Dein Brief ist angekommen. Ich freue mich über deine Nachricht.",
+          "exEn": "Your letter arrived. I'm happy about your message.",
+          "blank": "über deine Nachricht",
+          "note": "Über responds to news already received.",
+          "testable": true
+        },
+        {
+          "id": "prepositional-object-verbs.5",
+          "fr": "Morgen ist die Prüfung. Denk bitte an deinen Ausweis.",
+          "en": "The exam is tomorrow. Please remember your ID.",
+          "ex": "Morgen ist die Prüfung. Denk bitte an deinen Ausweis.",
+          "exEn": "The exam is tomorrow. Please remember your ID.",
+          "blank": "an deinen Ausweis",
+          "note": "Denken an requires accusative.",
+          "testable": true
+        },
+        {
+          "id": "prepositional-object-verbs.6",
+          "fr": "Ihr versteht eine Aufgabe nicht. Fragt die Lehrerin nach einem Beispiel.",
+          "en": "You don't understand an assignment. Ask the teacher for an example.",
+          "ex": "Ihr versteht eine Aufgabe nicht. Fragt die Lehrerin nach einem Beispiel.",
+          "exEn": "You don't understand an assignment. Ask the teacher for an example.",
+          "blank": "nach einem Beispiel",
+          "note": "Fragen nach takes dative.",
+          "testable": true
+        },
+        {
+          "id": "prepositional-object-verbs.7",
+          "fr": "Mein Zug war zu spät. Ich entschuldigte mich für die Verspätung.",
+          "en": "My train was late. I apologized for being late.",
+          "ex": "Mein Zug war zu spät. Ich entschuldigte mich für die Verspätung.",
+          "exEn": "My train was late. I apologized for being late.",
+          "blank": "für die Verspätung",
+          "note": "Für marks the thing the speaker apologizes for.",
+          "testable": true
+        },
+        {
+          "id": "prepositional-object-verbs.8",
+          "fr": "Der Bericht ist fertig. Er handelt von einer Schule am Meer.",
+          "en": "The report is finished. It's about a school by the sea.",
+          "ex": "Der Bericht ist fertig. Er handelt von einer Schule am Meer.",
+          "exEn": "The report is finished. It's about a school by the sea.",
+          "blank": "von einer Schule",
+          "note": "Handeln von takes dative.",
+          "testable": true
+        },
+        {
+          "id": "prepositional-object-verbs.9",
+          "fr": "Die Sitzung dauert lange. Wir sprechen gerade über den neuen Plan.",
+          "en": "The meeting is taking a long time. We're discussing the new plan.",
+          "ex": "Die Sitzung dauert lange. Wir sprechen gerade über den neuen Plan.",
+          "exEn": "The meeting is taking a long time. We're discussing the new plan.",
+          "blank": "über den neuen Plan",
+          "note": "Sprechen über takes an accusative topic.",
+          "testable": true
+        },
+        {
+          "id": "prepositional-object-verbs.10",
+          "fr": "Mara hört gern Jazz. Sie interessiert sich auch für klassische Musik.",
+          "en": "Mara likes listening to jazz. She's also interested in classical music.",
+          "ex": "Mara hört gern Jazz. Sie interessiert sich auch für klassische Musik.",
+          "exEn": "Mara likes listening to jazz. She's also interested in classical music.",
+          "blank": "für klassische Musik",
+          "note": "Sich interessieren für takes accusative.",
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "prepositional-object-verbs.p1",
+          "fr": "Wir bekommen morgen Besuch. Die Kinder freuen sich schon ___.",
+          "ask": "Which phrase expresses anticipation of the male visitor? «Wir bekommen morgen Besuch. Die Kinder freuen sich schon ___.»",
+          "en": "auf ihn",
+          "ex": "Wir bekommen morgen Besuch. Die Kinder freuen sich schon auf ihn.",
+          "exEn": "We're getting a visitor tomorrow. The children are already looking forward to seeing him.",
+          "options": [
+            "an ihm",
+            "aus ihm",
+            "mit ihm"
+          ]
+        },
+        {
+          "id": "prepositional-object-verbs.p2",
+          "fr": "Das Paket ist da. Eva freut sich ___, das gestern ankam.",
+          "ask": "Which phrase looks back at the gift she received? «Das Paket ist da. Eva freut sich ___, das gestern ankam.»",
+          "en": "über das Geschenk",
+          "ex": "Das Paket ist da. Eva freut sich über das Geschenk, das gestern ankam.",
+          "exEn": "The package is here. Eva is happy about the present that arrived yesterday.",
+          "options": [
+            "auf dem Geschenk",
+            "mit das Geschenk",
+            "an das Geschenk"
+          ]
+        },
+        {
+          "id": "prepositional-object-verbs.p3",
+          "fr": "Die Runde beginnt gleich. Sechs Kinder nehmen ___ teil.",
+          "ask": "Which phrase correctly follows teilnehmen? «Die Runde beginnt gleich. Sechs Kinder nehmen ___ teil.»",
+          "en": "am Spiel",
+          "ex": "Die Runde beginnt gleich. Sechs Kinder nehmen am Spiel teil.",
+          "exEn": "The round is starting soon. Six children are taking part in the game.",
+          "options": [
+            "ans Spiel",
+            "aufs Spiel",
+            "beim Spiel"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "da-and-wo-compounds",
+      "level": "B1",
+      "category": "grammar",
+      "prerequisites": [
+        "reflexive-verbs",
+        "two-way-prepositions"
+      ],
+      "teaching": {
+        "rule": "Use da- plus a preposition to refer back to a thing or situation, and wo- plus a preposition to ask about it. Insert r before a vowel: darauf, worauf. For people use a preposition and a personal pronoun or wer in its appropriate case.",
+        "examples": [
+          {
+            "fr": "Der Termin ist morgen. Ich denke schon lange daran.",
+            "en": "The appointment is tomorrow. I've been thinking about it for a long time.",
+            "note": "Daran stands for an den Termin."
+          },
+          {
+            "fr": "Die Kinder warten auf das Essen. Worauf warten die Erwachsenen?",
+            "en": "The children are waiting for the food. What are the adults waiting for?",
+            "note": "Auf begins with a vowel, so add r."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Lisa wartet auf Max. Auf wen wartet ihr?",
+            "en": "Lisa is waiting for Max. Who are you waiting for?",
+            "note": "Ask about a person with auf wen."
+          }
+        ],
+        "commonMistake": "Mit wem asks about a person. Womit asks about a thing or means. Do not add r before a consonant: damit and wovon are the ordinary forms."
+      },
+      "items": [
+        {
+          "id": "da-and-wo-compounds.1",
+          "fr": "Der Termin ist morgen. Ich denke schon lange daran.",
+          "en": "The appointment is tomorrow. I've been thinking about it for a long time.",
+          "ex": "Der Termin ist morgen. Ich denke schon lange daran.",
+          "exEn": "The appointment is tomorrow. I've been thinking about it for a long time.",
+          "blank": "daran",
+          "note": "Daran stands for an den Termin.",
+          "testable": true
+        },
+        {
+          "id": "da-and-wo-compounds.2",
+          "fr": "Die Kinder warten auf das Essen. Worauf warten die Erwachsenen?",
+          "en": "The children are waiting for the food. What are the adults waiting for?",
+          "ex": "Die Kinder warten auf das Essen. Worauf warten die Erwachsenen?",
+          "exEn": "The children are waiting for the food. What are the adults waiting for?",
+          "blank": "Worauf",
+          "note": "Auf begins with a vowel, so add r.",
+          "testable": true
+        },
+        {
+          "id": "da-and-wo-compounds.3",
+          "fr": "Lisa wartet auf Max. Auf wen wartet ihr?",
+          "en": "Lisa is waiting for Max. Who are you waiting for?",
+          "ex": "Lisa wartet auf Max. Auf wen wartet ihr?",
+          "exEn": "Lisa is waiting for Max. Who are you waiting for?",
+          "blank": "Auf wen",
+          "note": "Ask about a person with auf wen.",
+          "testable": true
+        },
+        {
+          "id": "da-and-wo-compounds.4",
+          "fr": "Ich brauche einen Stift. Damit möchte ich die Adresse aufschreiben.",
+          "en": "I need a pen. I want to write down the address with it.",
+          "ex": "Ich brauche einen Stift. Damit möchte ich die Adresse aufschreiben.",
+          "exEn": "I need a pen. I want to write down the address with it.",
+          "blank": "Damit",
+          "note": "Damit refers to a tool.",
+          "testable": true
+        },
+        {
+          "id": "da-and-wo-compounds.5",
+          "fr": "Im Radio ging es um den Streik. Am Abend sprachen wir darüber.",
+          "en": "The radio report was about the strike. We talked about it in the evening.",
+          "ex": "Im Radio ging es um den Streik. Am Abend sprachen wir darüber.",
+          "exEn": "The radio report was about the strike. We talked about it in the evening.",
+          "blank": "darüber",
+          "note": "Darüber replaces über den Streik.",
+          "testable": true
+        },
+        {
+          "id": "da-and-wo-compounds.6",
+          "fr": "Das Geschenk war eine Überraschung. Eva hat sich sehr darüber gefreut.",
+          "en": "The present was a surprise. Eva was very pleased about it.",
+          "ex": "Das Geschenk war eine Überraschung. Eva hat sich sehr darüber gefreut.",
+          "exEn": "The present was a surprise. Eva was very pleased about it.",
+          "blank": "darüber",
+          "note": "The expression is sich freuen über.",
+          "testable": true
+        },
+        {
+          "id": "da-and-wo-compounds.7",
+          "fr": "Wir haben nur kurz Zeit. Womit sollen wir anfangen?",
+          "en": "We only have a little time. What should we start with?",
+          "ex": "Wir haben nur kurz Zeit. Womit sollen wir anfangen?",
+          "exEn": "We only have a little time. What should we start with?",
+          "blank": "Womit",
+          "note": "Anfangen mit becomes womit in the question.",
+          "testable": true
+        },
+        {
+          "id": "da-and-wo-compounds.8",
+          "fr": "Er erzählt von seiner Kindheit. Ich höre gern mehr davon.",
+          "en": "He's talking about his childhood. I'd like to hear more about it.",
+          "ex": "Er erzählt von seiner Kindheit. Ich höre gern mehr davon.",
+          "exEn": "He's talking about his childhood. I'd like to hear more about it.",
+          "blank": "davon",
+          "note": "Von gives davon without an r.",
+          "testable": true
+        },
+        {
+          "id": "da-and-wo-compounds.9",
+          "fr": "Hier ist die Bank. Daneben steht der Briefkasten.",
+          "en": "Here's the bench. The mailbox is next to it.",
+          "ex": "Hier ist die Bank. Daneben steht der Briefkasten.",
+          "exEn": "Here's the bench. The mailbox is next to it.",
+          "blank": "Daneben",
+          "note": "Daneben points to the bench as a location.",
+          "testable": true
+        },
+        {
+          "id": "da-and-wo-compounds.10",
+          "fr": "Du hast den Plan geändert. Warum hast du nichts davon gesagt?",
+          "en": "You changed the plan. Why didn't you say anything about it?",
+          "ex": "Du hast den Plan geändert. Warum hast du nichts davon gesagt?",
+          "exEn": "You changed the plan. Why didn't you say anything about it?",
+          "blank": "davon",
+          "note": "Davon refers back to the changed plan; warum asks for a reason.",
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "da-and-wo-compounds.p1",
+          "fr": "Alle warten auf eine Nachricht. ___ warten sie genau?",
+          "ask": "Choose the compound for auf plus a question about a thing. «Alle warten auf eine Nachricht. ___ warten sie genau?»",
+          "en": "Worauf",
+          "ex": "Alle warten auf eine Nachricht. Worauf warten sie genau?",
+          "exEn": "Everyone is waiting for a message. What exactly are they waiting for?",
+          "options": [
+            "Womit",
+            "Wovon",
+            "Woran"
+          ]
+        },
+        {
+          "id": "da-and-wo-compounds.p2",
+          "fr": "Das Werkzeug liegt hier. ___ können wir das Rad reparieren.",
+          "ask": "Which da-compound means “with them”? «Das Werkzeug liegt hier. ___ können wir das Rad reparieren.»",
+          "en": "Damit",
+          "ex": "Das Werkzeug liegt hier. Damit können wir das Rad reparieren.",
+          "exEn": "The tools are here. We can repair the bicycle with them.",
+          "options": [
+            "Daran",
+            "Darauf",
+            "Darunter"
+          ]
+        },
+        {
+          "id": "da-and-wo-compounds.p3",
+          "fr": "Ich war mit meiner Schwester im Kino. ___ warst du dort?",
+          "ask": "Which question asks about a person rather than a thing? «Ich war mit meiner Schwester im Kino. ___ warst du dort?»",
+          "en": "Mit wem",
+          "ex": "Ich war mit meiner Schwester im Kino. Mit wem warst du dort?",
+          "exEn": "I was at the movies with my sister. Who were you there with?",
+          "options": [
+            "Womit",
+            "Worüber",
+            "Woran"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dative-reflexives",
+      "level": "B1",
+      "category": "grammar",
+      "prerequisites": [
+        "dative-case",
+        "reflexive-verbs"
+      ],
+      "teaching": {
+        "rule": "With one's own body parts or possessions, German often uses a dative reflexive for the person affected and the definite article for the thing. Ich wasche mir die Hände has both objects. In Ich wasche mich, the person alone is the accusative object.",
+        "examples": [
+          {
+            "fr": "Meine Hände sind frei. Ich wasche mir schnell das Gesicht.",
+            "en": "My hands are free. I quickly wash my face.",
+            "note": "Das Gesicht is the direct object and mir the affected person."
+          },
+          {
+            "fr": "Du kommst aus dem Garten. Wasch dir bitte die Hände.",
+            "en": "You've come in from the garden. Please wash your hands.",
+            "note": "Die Hände takes the direct-object role."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Nach dem Sport dusche ich mich. Danach esse ich etwas.",
+            "en": "After exercising I shower. Then I eat something.",
+            "note": "Here the person alone is the object, so use accusative."
+          }
+        ],
+        "commonMistake": "The difference is visible with ich and du: mich versus mir and dich versus dir. In other persons a form such as sich does not by itself tell you which case it represents."
+      },
+      "items": [
+        {
+          "id": "dative-reflexives.1",
+          "fr": "Meine Hände sind frei. Ich wasche mir schnell das Gesicht.",
+          "en": "My hands are free. I quickly wash my face.",
+          "ex": "Meine Hände sind frei. Ich wasche mir schnell das Gesicht.",
+          "exEn": "My hands are free. I quickly wash my face.",
+          "blank": "mir",
+          "note": "Das Gesicht is the direct object and mir the affected person.",
+          "testable": true
+        },
+        {
+          "id": "dative-reflexives.2",
+          "fr": "Du kommst aus dem Garten. Wasch dir bitte die Hände.",
+          "en": "You've come in from the garden. Please wash your hands.",
+          "ex": "Du kommst aus dem Garten. Wasch dir bitte die Hände.",
+          "exEn": "You've come in from the garden. Please wash your hands.",
+          "blank": "dir",
+          "note": "Die Hände takes the direct-object role.",
+          "testable": true
+        },
+        {
+          "id": "dative-reflexives.3",
+          "fr": "Nach dem Sport dusche ich mich. Danach esse ich etwas.",
+          "en": "After exercising I shower. Then I eat something.",
+          "ex": "Nach dem Sport dusche ich mich. Danach esse ich etwas.",
+          "exEn": "After exercising I shower. Then I eat something.",
+          "blank": "mich",
+          "note": "Here the person alone is the object, so use accusative.",
+          "testable": true
+        },
+        {
+          "id": "dative-reflexives.4",
+          "fr": "Die Luft ist kalt. Ich ziehe mir eine Jacke an.",
+          "en": "The air is cold. I put a jacket on.",
+          "ex": "Die Luft ist kalt. Ich ziehe mir eine Jacke an.",
+          "exEn": "The air is cold. I put a jacket on.",
+          "blank": "mir",
+          "note": "Eine Jacke is the thing put on.",
+          "testable": true
+        },
+        {
+          "id": "dative-reflexives.5",
+          "fr": "Dein Haar ist noch nass. Trockne dir erst die Haare.",
+          "en": "Your hair is still wet. Dry your hair first.",
+          "ex": "Dein Haar ist noch nass. Trockne dir erst die Haare.",
+          "exEn": "Your hair is still wet. Dry your hair first.",
+          "blank": "dir",
+          "note": "Dir refers back to the person addressed.",
+          "testable": true
+        },
+        {
+          "id": "dative-reflexives.6",
+          "fr": "Lea ist müde. Sie reibt sich die Augen.",
+          "en": "Lea is tired. She rubs her eyes.",
+          "ex": "Lea ist müde. Sie reibt sich die Augen.",
+          "exEn": "Lea is tired. She rubs her eyes.",
+          "blank": "sich",
+          "note": "Die Augen is the accusative object; sich is dative here.",
+          "testable": true
+        },
+        {
+          "id": "dative-reflexives.7",
+          "fr": "Das Foto hängt im Flur. Wir sehen uns das Bild genauer an.",
+          "en": "The photo is hanging in the hall. We take a closer look at it.",
+          "ex": "Das Foto hängt im Flur. Wir sehen uns das Bild genauer an.",
+          "exEn": "The photo is hanging in the hall. We take a closer look at it.",
+          "blank": "uns",
+          "note": "Sich etwas ansehen has an affected-person dative.",
+          "testable": true
+        },
+        {
+          "id": "dative-reflexives.8",
+          "fr": "Der Stuhl ist frei. Ich setze mich ans Fenster.",
+          "en": "The chair is free. I sit down by the window.",
+          "ex": "Der Stuhl ist frei. Ich setze mich ans Fenster.",
+          "exEn": "The chair is free. I sit down by the window.",
+          "blank": "mich",
+          "note": "There is no second object; sitting down uses accusative sich setzen.",
+          "testable": true
+        },
+        {
+          "id": "dative-reflexives.9",
+          "fr": "Ihr kommt vom Strand. Zieht euch zuerst die nassen Schuhe aus.",
+          "en": "You've come back from the beach. Take your wet shoes off first.",
+          "ex": "Ihr kommt vom Strand. Zieht euch zuerst die nassen Schuhe aus.",
+          "exEn": "You've come back from the beach. Take your wet shoes off first.",
+          "blank": "euch",
+          "note": "The shoes are the object being removed.",
+          "testable": true
+        },
+        {
+          "id": "dative-reflexives.10",
+          "fr": "Ich habe schlecht geschlafen. Im Bad sehe ich mir mein Gesicht an.",
+          "en": "I slept badly. In the bathroom I take a look at my face.",
+          "ex": "Ich habe schlecht geschlafen. Im Bad sehe ich mir mein Gesicht an.",
+          "exEn": "I slept badly. In the bathroom I take a look at my face.",
+          "blank": "mir",
+          "note": "Sich etwas ansehen takes a dative person.",
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "dative-reflexives.p1",
+          "fr": "Der Tee ist heiß. Ich habe ___ die Zunge verbrannt.",
+          "ask": "Choose the first-person dative reflexive. «Der Tee ist heiß. Ich habe ___ die Zunge verbrannt.»",
+          "en": "mir",
+          "ex": "Der Tee ist heiß. Ich habe mir die Zunge verbrannt.",
+          "exEn": "The tea is hot. I burned my tongue.",
+          "options": [
+            "mich",
+            "dich",
+            "ihm"
+          ]
+        },
+        {
+          "id": "dative-reflexives.p2",
+          "fr": "Die Seife liegt bereit. Wäschst du ___ vor dem Essen?",
+          "ask": "Choose the second-person accusative reflexive. «Die Seife liegt bereit. Wäschst du ___ vor dem Essen?»",
+          "en": "dich",
+          "ex": "Die Seife liegt bereit. Wäschst du dich vor dem Essen?",
+          "exEn": "The soap is ready. Are you washing yourself before eating?",
+          "options": [
+            "dir",
+            "mir",
+            "ihn"
+          ]
+        },
+        {
+          "id": "dative-reflexives.p3",
+          "fr": "Deine Brille ist schmutzig. Putz ___ bitte die Brille.",
+          "ask": "Which reflexive form fits the person addressed? «Deine Brille ist schmutzig. Putz ___ bitte die Brille.»",
+          "en": "dir",
+          "ex": "Deine Brille ist schmutzig. Putz dir bitte die Brille.",
+          "exEn": "Your glasses are dirty. Please clean your glasses.",
+          "options": [
+            "dich",
+            "mich",
+            "ihm"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "positional-verb-pairs",
+      "level": "B1",
+      "category": "grammar",
+      "prerequisites": [
+        "two-way-prepositions"
+      ],
+      "teaching": {
+        "rule": "Use stehen, liegen, sitzen or hängen to describe a position. Use stellen, legen, setzen or hängen to put something or someone into a position. With a two-way preposition, the destination takes accusative and the resulting location takes dative.",
+        "examples": [
+          {
+            "fr": "Das Glas steht auf dem Tisch. Bitte lass es dort.",
+            "en": "The glass is standing on the table. Please leave it there.",
+            "note": "Stehen describes an upright position."
+          },
+          {
+            "fr": "Hier ist ein Glas. Ich stelle es auf den Tisch.",
+            "en": "Here's a glass. I put it on the table.",
+            "note": "Stellen names the action of placing it upright."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Das Buch liegt neben der Tasche. Nimm es bitte mit.",
+            "en": "The book is lying beside the bag. Please take it with you.",
+            "note": "Liegen describes the resting position."
+          }
+        ],
+        "commonMistake": "Movement is not enough to decide the case. The question is whether the prepositional phrase gives a destination or a location. Contrast Ich lege das Buch auf den Tisch with Es liegt auf dem Tisch."
+      },
+      "items": [
+        {
+          "id": "positional-verb-pairs.1",
+          "fr": "Das Glas steht auf dem Tisch. Bitte lass es dort.",
+          "en": "The glass is standing on the table. Please leave it there.",
+          "ex": "Das Glas steht auf dem Tisch. Bitte lass es dort.",
+          "exEn": "The glass is standing on the table. Please leave it there.",
+          "blank": "steht",
+          "note": "Stehen describes an upright position.",
+          "testable": true
+        },
+        {
+          "id": "positional-verb-pairs.2",
+          "fr": "Hier ist ein Glas. Ich stelle es auf den Tisch.",
+          "en": "Here's a glass. I put it on the table.",
+          "ex": "Hier ist ein Glas. Ich stelle es auf den Tisch.",
+          "exEn": "Here's a glass. I put it on the table.",
+          "blank": "stelle",
+          "note": "Stellen names the action of placing it upright.",
+          "testable": true
+        },
+        {
+          "id": "positional-verb-pairs.3",
+          "fr": "Das Buch liegt neben der Tasche. Nimm es bitte mit.",
+          "en": "The book is lying beside the bag. Please take it with you.",
+          "ex": "Das Buch liegt neben der Tasche. Nimm es bitte mit.",
+          "exEn": "The book is lying beside the bag. Please take it with you.",
+          "blank": "liegt",
+          "note": "Liegen describes the resting position.",
+          "testable": true
+        },
+        {
+          "id": "positional-verb-pairs.4",
+          "fr": "Ich lege die Rechnung ins Fach. Dort findest du sie morgen.",
+          "en": "I put the bill in the compartment. You'll find it there tomorrow.",
+          "ex": "Ich lege die Rechnung ins Fach. Dort findest du sie morgen.",
+          "exEn": "I put the bill in the compartment. You'll find it there tomorrow.",
+          "blank": "lege",
+          "note": "Legen places a flat object somewhere.",
+          "testable": true
+        },
+        {
+          "id": "positional-verb-pairs.5",
+          "fr": "Das Kind sitzt am Fenster. Es sieht den Bus schon kommen.",
+          "en": "The child is sitting by the window. The child can already see the bus coming.",
+          "ex": "Das Kind sitzt am Fenster. Es sieht den Bus schon kommen.",
+          "exEn": "The child is sitting by the window. The child can already see the bus coming.",
+          "blank": "sitzt",
+          "note": "Sitzen describes a seated position.",
+          "testable": true
+        },
+        {
+          "id": "positional-verb-pairs.6",
+          "fr": "Der Platz ist frei. Wir setzen uns auf die Bank.",
+          "en": "The seat is free. We sit down on the bench.",
+          "ex": "Der Platz ist frei. Wir setzen uns auf die Bank.",
+          "exEn": "The seat is free. We sit down on the bench.",
+          "blank": "setzen",
+          "note": "Sich setzen describes taking a seat.",
+          "testable": true
+        },
+        {
+          "id": "positional-verb-pairs.7",
+          "fr": "Das Bild hängt an der Wand. Es gehört meiner Schwester.",
+          "en": "The picture is hanging on the wall. It belongs to my sister.",
+          "ex": "Das Bild hängt an der Wand. Es gehört meiner Schwester.",
+          "exEn": "The picture is hanging on the wall. It belongs to my sister.",
+          "blank": "hängt",
+          "note": "An der Wand describes a location.",
+          "testable": true
+        },
+        {
+          "id": "positional-verb-pairs.8",
+          "fr": "Sie hängt den Mantel an den Haken. Danach wäscht sie die Hände.",
+          "en": "She hangs the coat on the hook. Then she washes her hands.",
+          "ex": "Sie hängt den Mantel an den Haken. Danach wäscht sie die Hände.",
+          "exEn": "She hangs the coat on the hook. Then she washes her hands.",
+          "blank": "hängt",
+          "note": "The object moves to an accusative destination.",
+          "testable": true
+        },
+        {
+          "id": "positional-verb-pairs.9",
+          "fr": "Die Schlüssel lagen noch vor der Tür. Jemand hatte sie dort verloren.",
+          "en": "The keys were still lying outside the door. Somebody had lost them there.",
+          "ex": "Die Schlüssel lagen noch vor der Tür. Jemand hatte sie dort verloren.",
+          "exEn": "The keys were still lying outside the door. Somebody had lost them there.",
+          "blank": "lagen",
+          "note": "Lagen is the past of static liegen.",
+          "testable": true
+        },
+        {
+          "id": "positional-verb-pairs.10",
+          "fr": "Wir stellten die Stühle in einen Kreis. Bald begann das Gespräch.",
+          "en": "We arranged the chairs in a circle. Soon the conversation began.",
+          "ex": "Wir stellten die Stühle in einen Kreis. Bald begann das Gespräch.",
+          "exEn": "We arranged the chairs in a circle. Soon the conversation began.",
+          "blank": "stellten",
+          "note": "Stellen describes arranging the chairs.",
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "positional-verb-pairs.p1",
+          "fr": "Wo ist der Schlüssel? Er ___ unter dem Stuhl.",
+          "ask": "Which form describes the key's position? «Wo ist der Schlüssel? Er ___ unter dem Stuhl.»",
+          "en": "liegt",
+          "ex": "Wo ist der Schlüssel? Er liegt unter dem Stuhl.",
+          "exEn": "Where is the key? It's lying under the chair.",
+          "options": [
+            "legt",
+            "legen",
+            "stellte"
+          ]
+        },
+        {
+          "id": "positional-verb-pairs.p2",
+          "fr": "Die Tasse ist leer. Ich ___ sie in den Schrank.",
+          "ask": "Choose the verb for placing the cup upright. «Die Tasse ist leer. Ich ___ sie in den Schrank.»",
+          "en": "stelle",
+          "ex": "Die Tasse ist leer. Ich stelle sie in den Schrank.",
+          "exEn": "The cup is empty. I put it in the cupboard.",
+          "options": [
+            "stehe",
+            "sitze",
+            "liege"
+          ]
+        },
+        {
+          "id": "positional-verb-pairs.p3",
+          "fr": "Der Mantel ist trocken. Häng ihn bitte ___.",
+          "ask": "Which phrase gives the destination? «Der Mantel ist trocken. Häng ihn bitte ___.»",
+          "en": "an die Tür",
+          "ex": "Der Mantel ist trocken. Häng ihn bitte an die Tür.",
+          "exEn": "The coat is dry. Please hang it on the door.",
+          "options": [
+            "an der Tür",
+            "von der Tür",
+            "mit der Tür"
+          ]
+        }
+      ]
     }
   ]
 }
